@@ -510,6 +510,16 @@
    ]
   },
   {
+   "title": "Graphical Linear Programming (Decision Maths DD2, in development)",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "**For:** drawing and optimising two-variable linear programming problems, the AQA 7367 DD2 skill, in exact fractions. **How it works:** one tool with four sub-tools. **Draw the region** (three levels): plot each constraint from two points, shade out the unwanted side, label R, and find every vertex by solving two lines. **Solve a problem** (three levels): maximise, maximise with a negative coefficient, or minimise a cost, by a sliding objective line or a vertex table (a display switch, so the same question changes without redrawing). **Integer solutions** (two levels): the best whole-number point is one of the four around the optimum, and at Level 2 the nearest whole point is not the best; maximise or minimise. **Reasoning** (two levels): which constraint is redundant and why, which constraints are binding, and what changes when the objective or a limit changes or a limit is added. Options include Starting From (inequalities, a situation, or the region drawn), Shading (shade out or shade in), Method, Integer Method and Working Shown (full working, answer and vertices, or answer only). The graph is one clean picture: the equations sit in a key under it, corner coordinates show on hover or tap, and the unwanted side is a translucent grey. **Where:** `/lp-graphical`, behind Developing-tools mode."
+    }
+   ]
+  },
+  {
    "title": "Further Mechanics hub: planned sub-tools",
    "level": 3,
    "blocks": [
@@ -4242,7 +4252,7 @@
    "changes": [
     {
      "date": "2026-11-28",
-     "title": "Graphical linear programming (DD2): the brief and chunks G0 (the maths), G1 (the picture) G2 (the tool), G3 (Solve a problem) and G4 (Integer solutions)"
+     "title": "Graphical linear programming (DD2) built, dev-gated; Formulating and the Simplex Algorithm go live"
     },
     {
      "date": "2026-11-22",
@@ -4270,7 +4280,11 @@
     },
     {
      "date": "2026-11-28",
-     "title": "Graphical linear programming (DD2): the brief and chunks G0 (the maths), G1 (the picture) G2 (the tool), G3 (Solve a problem) and G4 (Integer solutions)"
+     "title": "Simplex: Read a tableau in context at both levels; 4 × 4 removed"
+    },
+    {
+     "date": "2026-11-28",
+     "title": "Graphical linear programming (DD2) built, dev-gated; Formulating and the Simplex Algorithm go live"
     },
     {
      "date": "2026-11-22",
@@ -4279,10 +4293,6 @@
     {
      "date": "2026-11-22",
      "title": "The Simplex Algorithm: \"Is it practical?\" (whole-number solutions), not live"
-    },
-    {
-     "date": "2026-11-22",
-     "title": "The Simplex Algorithm: a pivot given, and the data as a table, not live"
     }
    ]
   },
@@ -4290,7 +4300,7 @@
    "changes": [
     {
      "date": "2026-11-28",
-     "title": "Graphical linear programming (DD2): the brief and chunks G0 (the maths), G1 (the picture) G2 (the tool), G3 (Solve a problem) and G4 (Integer solutions)"
+     "title": "Graphical linear programming (DD2) built, dev-gated; Formulating and the Simplex Algorithm go live"
     }
    ]
   },

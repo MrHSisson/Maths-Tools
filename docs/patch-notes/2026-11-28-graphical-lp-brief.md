@@ -1,8 +1,8 @@
 Strand: Maths
 
-## 2026-11-28 — Graphical linear programming (DD2): the brief and chunks G0 (the maths), G1 (the picture) G2 (the tool), G3 (Solve a problem) and G4 (Integer solutions)
+## 2026-11-28 — Graphical linear programming (DD2) built, dev-gated; Formulating and the Simplex Algorithm go live
 
-Branch `ccr-bf77c579-nv8nom`. Area: `specs/linear-programming-graphical.md`, `docs/pathways/linear-programming.md`. Plus `src/shared/decision/lpGraph.ts`, `lpGraphView.ts`, `LpGraphPicture.tsx` and their tests.
+Branch `ccr-bf77c579-nv8nom`. Area: `specs/linear-programming-graphical.md`, `docs/pathways/linear-programming.md`, `docs/FEATURES.md`, `src/registry.ts`, `src/tools/Decision/GraphicalLP.tsx`, `src/tools/Decision/decisionSpec.ts`, and `src/shared/decision/lpGraph*.ts`, `LpGraphPicture.tsx`, `GxWorking.tsx` with their tests (`src/tests/lpGraph*.test.ts`). Also small edits to `types.ts`, `QuestionText.tsx` and `LpWorking.tsx`.
 
 - **New brief `specs/linear-programming-graphical.md`, status `ready`**, written after Harry's answers. Three skill sub-tools: Draw the region, Solve a problem, Integer solutions. The sliding line (default) and the vertex table are a display switch on the same question, not a regeneration. Starting From (A Situation, Inequalities, Diagram Given) covers form-draw-solve, draw-solve and just solve. Shade out by default with R in an enclosed region; Shade In is a tick.
 - **Scope:** two variables, at most four constraints (five with a bound such as x ≥ 3), at most three of the form ax ± by, whole-number coefficients, no simplex. Levels are kinds of region and line (origin side; bounds, vertical or horizontal lines and a negative coefficient; a region away from the origin, a line through the origin, a minimise). The integer best point is one of the four around the optimum; Level 2 is the case where it is not the nearest.
@@ -18,7 +18,7 @@ Branch `ccr-bf77c579-nv8nom`. Area: `specs/linear-programming-graphical.md`, `do
 - **Live:** Formulating (`lp-formulate`) and the Simplex Algorithm (`lp-simplex`) are now live (`enabled: false` removed). `lp-graphical` and `lp-roadmap` stay behind Developing-tools mode.
 - **Known:** `src/tests/power.test.ts` (forcespeed) fails now and then on an unseeded draw, with or without these changes; not touched here.
 - **Deliberately not done:** range, redundant constraints, a From Formulating start and the exam-style chain stay later.
-- **Still outstanding from the last session:** the simplex tools have not been looked at in the browser on phone, tablet and laptop, nor printed on a real printer; the dashboard notes for those tools and a planner Build Log block were not written.
+- **Still to do after merge:** a look at the Graphical tool and the simplex tools on a real phone, tablet and printer (none done); the dashboard Review for Formulating, Simplex and Graphical (not written: no `DEVELOPING_TOOLS_API_KEY` in this environment); Reasoning Level 3 (the range of k, parametric redundancy); deck content for Graphical (G5); the go-live of Graphical (G6, Harry's decision); publishing the two simplex decks and then the Simplex Roadmap page.
 
 Agent: Claude Code
-Notes: no planner Build Log block yet for this session (to add).
+Notes: planner Build Log block "Graphical Linear Programming, Formulating and Simplex live (Claude Code)".
