@@ -18,14 +18,16 @@ export default function ProjectWorkspace({ enabled, children }: { enabled: boole
     try { return sessionStorage.getItem(OPEN_KEY) === "1"; } catch { return false; }
   });
   const [preferredWidth, setPreferredWidth] = useState<number>();
+  const [fullscreen, setFullscreen] = useState(false);
   const visible = enabled && open;
   const width = useSyncExternalStore(visible ? subscribeToResize : ignoreResize, viewportWidth);
-  const docked = visible && width >= DOCK_MIN_WIDTH;
+  const canDock = width >= DOCK_MIN_WIDTH;
+  const expanded = visible && canDock && fullscreen;
+  const docked = visible && canDock && !expanded;
   const defaultWidth = Math.min(384, Math.round(width * 0.27));
   const minWidth = Math.min(280, defaultWidth);
   const maxWidth = Math.floor(width / 2);
   const panelWidth = docked ? Math.max(minWidth, Math.min(preferredWidth ?? defaultWidth, maxWidth)) : 0;
-  const wide = panelWidth > defaultWidth;
   const scale = docked ? (width - panelWidth) / width : 1;
   const site = useRef<HTMLDivElement>(null);
   const scroll = useRef(0);
@@ -52,18 +54,19 @@ export default function ProjectWorkspace({ enabled, children }: { enabled: boole
     if (docked && site.current) scroll.current = site.current.scrollTop;
     else scroll.current = window.scrollY;
     try { sessionStorage.setItem(OPEN_KEY, next ? "1" : "0"); } catch { /* Storage is unavailable. */ }
+    if (!next) setFullscreen(false);
     setOpen(next);
   }, [docked]);
 
   return <>
     {enabled && <Suspense fallback={null}>
-      <ProjectPlanPanel open={open} setOpen={changeOpen} panelWidth={panelWidth} wide={wide}
+      <ProjectPlanPanel open={open} setOpen={changeOpen} panelWidth={panelWidth} fullscreen={expanded} canDock={canDock}
         minWidth={minWidth} maxWidth={maxWidth}
         onResize={next => setPreferredWidth(Math.max(minWidth, Math.min(Math.round(next), maxWidth)))}
-        toggleWidth={() => setPreferredWidth(wide ? undefined : Math.min(540, Math.round(width * 0.38)))} />
+        setFullscreen={setFullscreen} />
     </Suspense>}
     <div
-      className={docked ? "fixed inset-y-0 right-0 overflow-hidden print:!static print:!overflow-visible" : undefined}
+      className={docked ? "fixed inset-y-0 right-0 overflow-hidden print:!static print:!overflow-visible" : expanded ? "invisible print:visible" : undefined}
       style={docked ? { left: panelWidth, backgroundColor: PAGE_BG } : undefined}
     >
       <div

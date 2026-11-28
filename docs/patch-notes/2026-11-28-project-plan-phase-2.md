@@ -7,13 +7,13 @@ Strand: Maths
 - Write overviews as up to three short bullets.
 - Label subtools and planned or live features. Tick off tasks.
 - Use Site, Tasks, Pathways and Features. The tracker fits the panel with vertical headings and roomy rows.
-- Expand area cards in the tree. Tap a title to open its details. Tool cards show the first three open items. Existing review requests are only shown from the card menu.
+- Expand branches in the tree or inside a card. Tap a title to open its details. Existing review requests are only shown from the card menu.
 - Open the guides in the plan. Keep teaching decks in their own section.
 - Keep Site rows short. Show descriptions on the cards and group the guides next to the tree.
-- Open short subtool summaries on tool cards. Go from a Mechanics tool to the Further Mechanics checklist.
+- Open short subtool summaries on tool cards. Go from a Mechanics tool to the Further Mechanics card.
 - Moved four pathways and 20 open tasks from Admin into the shared plan.
-- Dock the Project Plan from top to bottom. Drag the divider up to half the window.
-- Track five standard deliverables with green dots on the Decision and Further Mechanics subject and chapter cards.
+- Dock the Project Plan from top to bottom. Drag the divider up to half the window, or expand to full screen and return to the same docked width.
+- See labelled feature dots on tool and chapter cards. Toggle the five chapter deliverables on a chapter card or by expanding the chapter in the tree.
 
 Agent: Codex
 Notes: Project Plan Phase 2 (Codex), Maths Tools — Build Log.
