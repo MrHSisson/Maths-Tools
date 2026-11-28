@@ -23,14 +23,14 @@ const COMBINE_RATIOS: ToolMultiSelect = {
   ],
 };
 const COMBINE_WORDING: ToolMultiSelect = {
-  key: "wording", tab: "questions", label: "Wording", balanced: true,
+  key: "wording", tab: "display", label: "Wording", balanced: true,
   options: [
     { value: "letters", label: "Letters", defaultActive: true },
     { value: "context", label: "Context", defaultActive: false },
   ],
 };
 const COMBINE_ORDER: ToolMultiSelect = {
-  key: "order", tab: "questions", label: "Order", exclusive: true,
+  key: "order", tab: "display", label: "Order", exclusive: true,
   options: [
     { value: "anyOrder", label: "Any Order", defaultActive: true },
     { value: "lastFirst", label: "Last and First", defaultActive: false },
