@@ -26,15 +26,24 @@ function viewOf(p: DecisionProblem, step: SolveStep | undefined, all?: boolean):
   const v = step?.gxView;
   // a region that is given is drawn from the start; its corners are for the student to find
   const given = d.start === "diagram";
+  // Reasoning, change: the graph shows the original problem (its optimum is given) until the change, then the changed one, with the old line of a changed limit ghosted
+  const ch = d.reason?.type === "change" ? d.reason : undefined;
+  const old = !!ch && !all && (!v || v.version === "before");
+  const lines = ch && old ? ch.before.lines : d.lines;
+  const objective = ch && old ? ch.before.obj : d.obj;
+  const best = ch && old ? ch.before.best : d.best;
+  const corners = ch && old ? ch.before.vertices : d.vertices;
   return {
-    lines: d.lines, shading: d.shading, win: d.win, grid: true,
-    drawn: all || given ? d.lines.length : v?.drawn ?? 0,
-    shaded: all || given ? d.lines.length : v?.shaded ?? 0,
+    lines, shading: d.shading, win: d.win, grid: true,
+    drawn: all || given ? lines.length : v?.drawn ?? 0,
+    shaded: all || given ? lines.length : v?.shaded ?? 0,
     region: all || given ? true : v?.region ?? false,
-    vertices: all ? d.vertices : v ? d.vertices.slice(0, v.vertices) : undefined,
+    vertices: all ? corners : v ? corners.slice(0, v.vertices) : undefined,
     labels: all ? "always" : "hover",
-    objective: d.obj && v?.objective ? { o: d.obj, ks: v.objective.ks.map((k) => [k[0], k[1]] as const), arrow: v.objective.arrow } : all && d.obj && d.value ? { o: d.obj, ks: [d.value], arrow: false } : undefined,
-    mark: d.best && (all || v?.mark) ? d.best : undefined,
+    ghost: ch && ch.how === "limit" && ch.was && !old && (all || v?.ghost) ? [ch.was] : undefined,
+    keySlots: ch ? Math.max(ch.before.lines.length, d.lines.length) + (ch.how === "limit" ? 1 : 0) : undefined,
+    objective: objective && v?.objective ? { o: objective, ks: v.objective.ks.map((k) => [k[0], k[1]] as const), arrow: v.objective.arrow } : all && objective && d.value ? { o: objective, ks: [d.value], arrow: false } : undefined,
+    mark: best && (all || v?.mark) ? best : undefined,
     // Integer solutions: the whole points of the region, the four around the optimum, and the best whole point
     lattice: d.integer && d.best && (all || v?.lattice)
       ? {
@@ -100,7 +109,10 @@ export function GxPrintFigure({ p }: { p: DecisionProblem }) {
   if (!d) return null;
   // a given region is printed drawn (its corners left for the student); otherwise the axes are blank for the student to draw on
   const given = d.start === "diagram";
-  return <div style={{ width: "100%", maxWidth: 520 }}><LpGraphPicture view={{ lines: d.lines, drawn: given ? d.lines.length : 0, shaded: given ? d.lines.length : 0, region: given, shading: d.shading, win: d.win, grid: true }} /></div>;
+  // a change question prints the ORIGINAL problem; the change is in the words
+  const lines = d.reason?.type === "change" ? d.reason.before.lines : d.lines;
+  const keySlots = d.reason?.type === "change" ? Math.max(d.reason.before.lines.length, d.lines.length) + (d.reason.how === "limit" ? 1 : 0) : undefined;
+  return <div style={{ width: "100%", maxWidth: 520 }}><LpGraphPicture view={{ lines, drawn: given ? lines.length : 0, shaded: given ? lines.length : 0, region: given, shading: d.shading, win: d.win, grid: true, keySlots }} /></div>;
 }
 /** on the answers page: the finished graph, every corner labelled */
 export function GxPrintWorking({ p }: { p: DecisionProblem }) {

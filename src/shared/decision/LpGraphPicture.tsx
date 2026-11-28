@@ -26,6 +26,10 @@ export interface GraphView {
   /** one point picked out (the optimum) */
   mark?: Pt;
   grid?: boolean;
+  /** lines as they were before a change: faint grey dashes, and a "was" entry in the key */
+  ghost?: readonly GLine[];
+  /** how many key entries to leave room for (the most any step of the question has), so the picture keeps one size when the number of lines changes */
+  keySlots?: number;
   /** corner coordinates: shown when the point is hovered, tapped or focused (the default), or always (print, and a step that is about them) */
   labels?: "hover" | "always";
   /** pass the same window to every step of a question; by default it is worked out from the lines */
@@ -56,7 +60,9 @@ export default function LpGraphPicture({ view, qIndex }: { view: GraphView; qInd
   const cy = regionVs.length ? regionVs.reduce((s, v) => s + toNum(v[1]), 0) / regionVs.length : 0;
   const dot = (p: Pt) => [X(toNum(p[0])), Y(toNum(p[1]))] as const;
   // the key below the graph has a row for every line of the problem (and the objective), so its height, and the picture's, is the same at every step
-  const keyRows = Math.ceil(lines.length / 2) + (view.objective?.label ? 1 : 0);
+  const ghost = view.ghost ?? [];
+  const slots = view.keySlots ?? lines.length + ghost.length;
+  const keyRows = Math.ceil(slots / 2) + (view.objective?.label ? 1 : 0);
   const H = PLOT_H + keyRows * KEY_ROW + 6;
   return (
     <svg
@@ -100,6 +106,10 @@ export default function LpGraphPicture({ view, qIndex }: { view: GraphView; qInd
           if (!seg) return null;
           return <line key={i} x1={X(seg[0][0])} y1={Y(seg[0][1])} x2={X(seg[1][0])} y2={Y(seg[1][1])} stroke={LINE_COLOURS[i % LINE_COLOURS.length]} strokeDasharray={isStrictLine(l) ? "3 6" : undefined} strokeLinecap="round" data-line={i} data-dotted={isStrictLine(l) ? "" : undefined} />;
         })}
+        {ghost.map((g, i) => {
+          const seg = lineSegment(g, win);
+          return seg ? <line key={`g${i}`} x1={X(seg[0][0])} y1={Y(seg[0][1])} x2={X(seg[1][0])} y2={Y(seg[1][1])} stroke="#94a3b8" strokeWidth="2" strokeDasharray="8 6" data-ghost={i} /> : null;
+        })}
         {view.objective && view.objective.ks.map((k, i) => {
           const o = view.objective!.o;
           const seg = lineSegment({ a: o.p, b: o.q, c: toNum(k) }, win);
@@ -131,7 +141,18 @@ export default function LpGraphPicture({ view, qIndex }: { view: GraphView; qInd
             </g>
           );
         })}
-        {view.objective?.label && <text x={ML} y={PLOT_H + Math.ceil(lines.length / 2) * KEY_ROW + 18} fill={OBJ}>{view.objective.label}</text>}
+        {ghost.map((g, k) => {
+          const i = slots - ghost.length + k; // the last slots: the old line, where the new one has replaced it
+          const col = i % 2, row = Math.floor(i / 2);
+          const x = ML + col * (PW / 2), y = PLOT_H + row * KEY_ROW + 18;
+          return (
+            <g key={`gk${k}`} data-ghost-key="">
+              <line x1={x} y1={y - 5} x2={x + 26} y2={y - 5} stroke="#94a3b8" strokeWidth="2.6" strokeDasharray="8 6" strokeLinecap="round" />
+              <text x={x + 34} y={y} fill={MUTED}>was{"  "}{constraintText(g)}</text>
+            </g>
+          );
+        })}
+        {view.objective?.label && <text x={ML} y={PLOT_H + Math.ceil(slots / 2) * KEY_ROW + 18} fill={OBJ}>{view.objective.label}</text>}
       </g>
       {/* the arrow of increasing objective value */}
       {view.objective?.arrow && (() => {

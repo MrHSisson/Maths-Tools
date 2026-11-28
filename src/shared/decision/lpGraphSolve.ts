@@ -126,7 +126,7 @@ const crossings = (o: Objective, k: Fr): LpRow[] => [
 /** Solve: the region (unless it is given), then the objective by the sliding line and/or the vertex table, then the statement of the answer */
 function buildOptimise(p: DecisionProblem): SolveStep[] {
   const d = p.gx;
-  if (!d || !d.obj || !d.best || !d.value || !d.ks) return [];
+  if (!d || !d.obj || !d.best || !d.value) return [];
   const o = d.obj, maxim = o.sense === "max", L = maxim ? "P" : "C";
   const steps = buildRegion(p, d.start === "diagram");
   const last = steps[steps.length - 1].gxView!;
@@ -141,7 +141,7 @@ function buildOptimise(p: DecisionProblem): SolveStep[] {
     if (extra.lattice) curLattice = extra.lattice;
     steps.push({ caption, edgeStates: {}, gxView: { ...base, rows: [...rows], fresh: add.length, ...extra, objective: current, lattice: curLattice } });
   };
-  const [k1, k2] = d.ks;
+  const [k1, k2] = d.ks ?? [fr(0), fr(0)]; // the objective lines are only drawn when the sliding line is the method, and a solve question always has them
   const bestTex = ptTex(d.best), valueTex = fracTex(d.value);
   const methods = d.methods ?? ["line"];
   const better = maxim ? "larger" : "smaller";
@@ -284,6 +284,83 @@ function buildReason(p: DecisionProblem): SolveStep[] {
   return steps;
 }
 
+type GxView = NonNullable<SolveStep["gxView"]>;
+/** Reasoning, change: the original optimum (given), the change, whether the old optimum is still allowed, the changed problem solved by the same working as Solve (corners, table, answer), then the comparison */
+function buildChange(p: DecisionProblem): SolveStep[] {
+  const d = p.gx;
+  if (!d || d.reason?.type !== "change" || !d.obj || !d.best || !d.value) return [];
+  const { how, index, was, before } = d.reason;
+  const n0 = before.lines.length, n1 = d.lines.length;
+  const steps: SolveStep[] = [];
+  const rows: LpRow[] = [];
+  const push = (caption: string, add: LpRow[], view: Partial<GxView>): void => {
+    rows.push(...add);
+    steps.push({ caption, edgeStates: {}, gxView: { drawn: n1, shaded: n1, region: true, vertices: 0, ...view, rows: [...rows], fresh: add.length } });
+  };
+  const lhs = (x: GLine): string => `${term(x.a, "x", true)}${term(x.b, "y", x.a === 0)}`;
+  const line = index !== undefined ? d.lines[index] : undefined;
+  const ghost = how === "limit";
+
+  push(`The original problem has its optimum at $${ptTex(before.best)}$.`, [
+    { k: "head", t: "Before the change" },
+    { k: "words", t: `$P=${objLhs(before.obj)}$ is greatest at $${ptTex(before.best)}$, where $P=${fracTex(before.value)}$.` },
+  ], { version: "before", drawn: n0, shaded: n0, mark: true });
+
+  // the change
+  if (how === "objective") {
+    push("The objective changes. The region stays the same.", [
+      { k: "head", t: "The change" },
+      { k: "tex", t: `P=${objLhs(before.obj)}\\;\\to\\;P=${objLhs(d.obj)}` },
+      { k: "words", t: "The constraints have not changed, so the region and its corners are the same: only the value of the objective at each corner changes." },
+    ], { version: "after" });
+  } else if (how === "limit" && line && was) {
+    push(`Constraint ${NAME[index!]} changes: the new line is parallel to the old one.`, [
+      { k: "head", t: "The change" },
+      { k: "tex", t: `${texLine(was)}\\;\\to\\;${texLine(line)}` },
+      { k: "words", t: `The new line crosses the axes at $${wholeTex(line.c / line.a, 0)}$ and $${wholeTex(0, line.c / line.b)}$; the old one is shown dashed.` },
+    ], { version: "after", ghost: true });
+  } else if (line) {
+    push("A new constraint is added.", [
+      { k: "head", t: "The change" },
+      { k: "tex", t: texLine(line) },
+      { k: "words", t: line.b === 0 ? `A vertical line through $${wholeTex(line.c, 0)}$.` : line.a === 0 ? `A horizontal line through $${wholeTex(0, line.c)}$.` : `It crosses the axes at $${wholeTex(line.c / line.a, 0)}$ and $${wholeTex(0, line.c / line.b)}$.` },
+    ], { version: "after" });
+  }
+
+  // is the old optimum still allowed?
+  let allowed = true;
+  if (how === "objective") {
+    push("The old optimum is still in the region, but it may no longer be the best point.", [
+      { k: "words", t: `$${ptTex(before.best)}$ is still allowed, because the region has not changed. Test every corner with the new objective.` },
+    ], { version: "after" });
+  } else if (line) {
+    const val = fadd(fmul(fr(line.a), before.best[0]), fmul(fr(line.b), before.best[1]));
+    allowed = toNum(val) <= line.c; // a changed or added limit is always a ≤ line
+    push(`Is the old optimum $${ptTex(before.best)}$ still allowed?`, [
+      { k: "tex", t: `${lhs(line)}=${fracTex(val)}\\;${allowed ? "\\le" : ">"}\\;${line.c}` },
+      { k: "words", t: allowed ? "It still satisfies the constraint, so it is still in the region." : "It breaks the constraint, so it is no longer in the region: the optimum must move." },
+    ], { version: "after", ghost });
+  }
+
+  // the changed problem, solved as in Solve (the region is known, so it starts at the corners)
+  const changed: DecisionProblem = { ...p, gx: { ...d, kind: "solve", start: "diagram", methods: ["table"], show: "full", reason: undefined } };
+  for (const st of buildOptimise(changed)) {
+    const v = st.gxView!;
+    rows.push(...v.rows.slice(v.rows.length - v.fresh)); // each step of the changed problem's working is the page so far, so only the rows it added are new here
+    steps.push({ ...st, gxView: { ...v, rows: [...rows], version: "after", ghost } });
+  }
+
+  // the comparison
+  const moved = `The optimal point moves from $${ptTex(before.best)}$ to $${ptTex(d.best)}$.`;
+  const value = toNum(d.value) > toNum(before.value) ? "rises" : "falls";
+  push("Compare the new optimum with the old one.", [
+    { k: "head", t: "Comparison" },
+    { k: "words", t: how === "objective" ? `${moved} The maximum of the new objective is $P=${fracTex(d.value)}$.` : `${moved} The maximum ${value} from $P=${fracTex(before.value)}$ to $P=${fracTex(d.value)}$.` },
+    { k: "words", t: how === "objective" ? "The old optimum is still allowed, but it is no longer the best point." : allowed ? "The old optimum is still allowed, but it is no longer the best point." : "The old optimum is no longer allowed." },
+  ], { version: "after", ghost, vertices: d.vertices.length, mark: true });
+  return steps;
+}
+
 /** Working Shown: every step; the step that lists the corners and the answer; or the answer alone. A kept step shows only the rows it adds (the page so far is the work of the steps left out), on the graph as it stands then. */
 function shown(steps: SolveStep[], show: "full" | "vertices" | "answer" | undefined): SolveStep[] {
   if (!show || show === "full" || steps.length <= 1) return steps;
@@ -297,4 +374,4 @@ function shown(steps: SolveStep[], show: "full" | "vertices" | "answer" | undefi
 }
 export const solveRegion = (p: DecisionProblem): SolveStep[] => shown(buildRegion(p), p.gx?.show);
 export const solveOptimise = (p: DecisionProblem): SolveStep[] => shown(buildOptimise(p), p.gx?.show);
-export const solveReason = (p: DecisionProblem): SolveStep[] => shown(p.gx?.reason?.type === "redundant" ? buildReason(p) : buildOptimise(p), p.gx?.show);
+export const solveReason = (p: DecisionProblem): SolveStep[] => shown(p.gx?.reason?.type === "redundant" ? buildReason(p) : p.gx?.reason?.type === "change" ? buildChange(p) : buildOptimise(p), p.gx?.show);

@@ -39,7 +39,11 @@ export interface GxData {
   /** Working Shown: every step, the corners and the answer, or the answer only (display only: the question is the same) */
   show?: "full" | "vertices" | "answer";
   /** Reasoning: which question this is. "redundant": one line (`index`) makes no difference to the region, and `proof` is why (an implied bound, a looser sum of two lines, or a looser parallel line). "binding": a Solve question that also asks which limits are used up. */
-  reason?: { type: "redundant"; index: number; proof: GxProof } | { type: "binding" };
+  reason?:
+    | { type: "redundant"; index: number; proof: GxProof }
+    | { type: "binding" }
+    /** Change (Level 2): `lines`, `obj`, `best` and `value` of the data are the problem AFTER the change; `before` is the original (its optimum is given). `index` is the limit that changed or was added, `was` the line it used to be (for a changed limit). */
+    | { type: "change"; how: "objective" | "limit" | "added"; index?: number; was?: GLine; before: { lines: GLine[]; obj: Objective; best: Pt; value: Fr; vertices: Pt[] } };
 }
 export type GxProof =
   | { how: "bound"; axis: "x" | "y"; via: number }

@@ -8,14 +8,14 @@ import { solveOptimise, solveReason, solveRegion } from "../../shared/decision/l
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // Graphical Linear Programming — Decision Maths DD2 (AQA 7367), on DecisionShell with a graph and the written working as its picture. Brief:
-// specs/linear-programming-graphical.md. Sub-tools: Draw the region and Solve a problem (three levels each), Integer solutions (two levels) and Reasoning (one level so far).
+// specs/linear-programming-graphical.md. Sub-tools: Draw the region and Solve a problem (three levels each), Integer solutions (two levels) and Reasoning (two levels so far).
 // ═══════════════════════════════════════════════════════════════════════════════
 
 const SUB_TOOLS = [
   { key: "region", label: "Draw the region", levels: 3, blurb: "Draw the lines, shade out, label R and find the vertices" },
   { key: "solve", label: "Solve a problem", levels: 3, blurb: "Optimise by the sliding objective line or a table of the vertices" },
   { key: "integer", label: "Integer solutions", levels: 2, blurb: "The best whole-number point, and why rounding is not enough" },
-  { key: "reason", label: "Reasoning", levels: 1, blurb: "Which constraint is redundant? Which are binding?" },
+  { key: "reason", label: "Reasoning", levels: 2, blurb: "Redundant and binding constraints; what changes when the problem changes" },
 ];
 
 const ticked = (v: string | undefined, fallback: string): string[] => (v ? v : fallback).split(",").filter(Boolean);
@@ -23,7 +23,7 @@ const ticked = (v: string | undefined, fallback: string): string[] => (v ? v : f
 function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const o = ctx?.options ?? {};
   if (ctx?.subTool === "reason") {
-    const q = generateReason(level, { start: ticked(o.gxStartR, "diagram"), shading: ticked(o.gxShade, "out"), show: o.gxShow, types: ticked(o.gxRType, "redundant,binding") });
+    const q = generateReason(level, { start: ticked(o.gxStartR, "diagram"), shading: ticked(o.gxShade, "out"), show: o.gxShow, types: ticked(o.gxRType, "redundant,binding"), changes: ticked(o.gxCType, "objective,limit,added") });
     return { kind: "reason", level, gx: q.data, prompt: q.prompt, answer: { text: q.answerText }, matrixMode: "off" };
   }
   if (ctx?.subTool === "integer") {
@@ -70,13 +70,18 @@ const OPTIONS: ShellOption[] = [
   },
   {
     key: "gxRType", label: "Question Types", info: "Which reasoning question is asked: spot the constraint that makes no difference to the region and say why, or find the optimum and say which constraints are used up and how much slack the others have. Tick one or both.",
-    forSubTools: ["reason"], multi: true, defaultFor: () => "redundant,binding",
+    forSubTools: ["reason"], forLevels: [1], multi: true, defaultFor: () => "redundant,binding",
     choices: [{ value: "redundant", label: "Redundant Constraint" }, { value: "binding", label: "Binding Constraints" }],
   },
   {
     key: "gxStartR", label: "Starting From", info: "Whether the student reads the graph, is given the inequalities, or forms them from a situation. Reading the graph is the default: this skill is about noticing what the picture shows.",
     forSubTools: ["reason"], multi: true, defaultFor: () => "diagram",
-    choices: [{ value: "diagram", label: "Diagram Given", sub: "the region is drawn" }, { value: "bare", label: "Inequalities" }, { value: "story", label: "A Situation", sub: "in sentences" }],
+    choices: [{ value: "diagram", label: "Diagram Given", sub: "the region is drawn" }, { value: "bare", label: "Inequalities" }, { value: "story", label: "A Situation", sub: "in sentences", forLevels: [1] }],
+  },
+  {
+    key: "gxCType", label: "Question Types", info: "What changes in the problem the student then solves again: the objective, a limit that moves to a new value, or a new limit that cuts off the old optimum. Tick any. The old optimum is given, and the optimal point always moves.",
+    forSubTools: ["reason"], forLevels: [2], multi: true, defaultFor: () => "objective,limit,added",
+    choices: [{ value: "objective", label: "Objective Changes" }, { value: "limit", label: "A Limit Changes" }, { value: "added", label: "A Limit Is Added" }],
   },
   {
     key: "gxStartI", label: "Starting From", info: "Whether the student is given the inequalities, forms them from a situation, or is given the region already drawn. Level 2 is a situation by default.",
@@ -118,7 +123,7 @@ export default function App() {
           region: ["Sloped lines on the origin side", "Adds bounds and vertical or horizontal lines, up to five constraints", "A region away from the origin, or a line through it"],
           solve: ["Maximise over a region on the origin side", "Maximise with a negative coefficient, over a region with bounds", "Minimise a cost over a region away from the origin"],
           integer: ["The nearest whole-number point is the best", "The nearest whole-number point is not the best, maximising or minimising"],
-          reason: ["Notice: a redundant constraint, or which constraints are binding"],
+          reason: ["Notice: a redundant constraint, or which constraints are binding", "Change: the objective changes, a limit changes or a new limit is added, and the problem is solved again"],
           default: ["One question"],
         },
         subTools: SUB_TOOLS,

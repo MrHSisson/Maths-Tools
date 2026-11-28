@@ -9,6 +9,7 @@ import { CONTEXTS, type Context, letDef, pick, ri, shuffled } from "./lpGen";
 import type { Var } from "./lp";
 import { type GxData, type GxProof, type GxQuestion, type GxStart, plainPt, showOf, sloped, styleOf, texLine, usable, usesResources, words } from "./lpGraphGen";
 import { generateSolve } from "./lpGraphSolveGen";
+import { generateChange } from "./lpGraphChangeGen";
 import { constraintText } from "./lpGraphView";
 
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : Math.abs(a));
@@ -47,8 +48,10 @@ function redundantFor(base: readonly GLine[]): Redundant | null {
   return { line: { a: p, b: q, op: "≤", c }, proof: (n) => ({ how: "sum", parts: [[m1, n[i]], [m2, n[j]]], sum: { a: p, b: q, c: r0 } }) };
 }
 
-interface ReasonOptions { start: string[]; shading: string[]; show?: string; types: string[] }
-export function generateReason(_level: number, o: ReasonOptions): GxQuestion {
+interface ReasonOptions { start: string[]; shading: string[]; show?: string; types: string[]; changes?: string[] }
+export function generateReason(level: number, o: ReasonOptions): GxQuestion {
+  // Level 2 is the change questions (its own generator); Level 1 is noticing
+  if (level === 2) return generateChange({ start: o.start, shading: o.shading, show: o.show, types: o.changes ?? [] });
   const type = pick(o.types.length ? o.types : ["redundant"]) === "binding" ? "binding" : "redundant";
   if (type === "binding") return binding(o);
   const startPick = pick(o.start.length ? o.start : ["diagram"]);

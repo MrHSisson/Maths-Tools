@@ -98,6 +98,9 @@ interface GxViewState {
   lattice?: { pts: boolean; around: boolean; best: boolean };
   /** the step that lists the corners of the region, kept by Working Shown: Answer And Vertices */
   tag?: "corners";
+  /** Reasoning, change: which version of the problem the graph shows (the original, or the changed one), and whether the old line of a changed limit is ghosted */
+  version?: "before" | "after";
+  ghost?: boolean;
 }
 
 export interface DecisionProblem {
