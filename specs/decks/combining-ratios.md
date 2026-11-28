@@ -3,7 +3,7 @@
 **Status:** draft plan (nothing built). Written from the repo docs, not from running a generator.
 **Deck id:** `combining-ratios` · **Tool:** `ratio-manipulation` (new tab `combiningRatios`, `specs/ratio-manipulation-combining.md`) · **Representation:** the ratio table, three columns wide (four for three ratios), given rows first, then scaled rows with arrows
 
-**Class:** Year 9, 45-minute lessons.
+**Class:** Year 9 middle band, 45-minute lessons, **no calculators** (numbers are times-table facts; the common-multiples listing slide carries Section 3).
 
 **The one idea:** to join A : B and B : C, make the shared part (B) the same number in both ratios, then write them as one. Everything in the lesson is that sentence, a little harder each time.
 
@@ -13,20 +13,20 @@
 
 ## Slide plan
 
-Built for Year 9's 45-minute lessons: Sections 1 and 2 are likely one lesson and Section 3 the next, with the divider before Section 3 as the pick-up point. Each divider is a pick-up point; the slide after it is a four-question recap. Sets are sized for that: five or six fixed questions plus the stretch question, and book work of 12 in 3 × 4 unless Harry wants nine for the time.
+Built for Year 9's 45-minute lessons: Sections 1 and 2 are likely one lesson and Section 3 the next, with the divider before Section 3 as the pick-up point. Each divider is a pick-up point; the slide after it is a four-question recap. Sets are sized for that: five or six fixed questions plus the stretch question, and book work of 12 in 3 × 4. **Two book works** (one after Section 2, one after Section 3), the second harder, replace the A4 worksheet.
 
 | Section | Slides | Picture | Question slides (brief) |
 |---|---|---|---|
 | Opening | Title · Learning objective | | |
 | 1. Joining ratios (the shared part matches) | Divider · discussion: "red : blue = 2 : 3 and blue : green = 3 : 5. Is there a ratio of red : blue : green?" · Key definition: the **shared part** is the letter that is in both ratios (the link) · board: the two rows go in, B is 3 in both, the answer row appears · fixed set · generator | ratio table, three wide (Structure only, built by click) | Fixed set (Level 1): the linking part already matches; tests joining without repeating B. Generator: Level 1. |
 | 2. Scaling one ratio | Divider · discussion: "2 : 3 and 6 : 5: the B's are different. Can we still join them?" · board: `5 : 2` and `4 : 5`, the arrow `× 2` from row 1 to row 3 · "Which ratio do we scale, and why?" (the one whose shared part is smaller) · fixed set · generator · book work (3 × 4) | ratio table with an arrow that skips a row | Fixed set (Level 2): tests spotting the ratio to scale and the factor; larger part sometimes in the first ratio, sometimes the second. Generator: Level 2. |
-| 3. Scaling both | Divider · discussion: "5 and 3: no whole number takes one to the other" · common multiples of 5 and 3, listed (a link to the Multiples deck) · board: `2 : 5` and `3 : 4`, two arrows (`× 3` from row 1, `× 5` from row 2), the two B's turn the same colour · "Why 15?" · fixed set · generator · pinned worksheet (A4, 12, with answers) | the same table, two arrows (left and right gutter) | Fixed set (Level 3): both ratios need scaling; tests the multiple, not just "multiply by the other one". Generator: Level 3. |
+| 3. Scaling both | Divider · discussion: "5 and 3: no whole number takes one to the other" · common multiples of 5 and 3, listed (a link to the Multiples deck) · board: `2 : 5` and `3 : 4`, two arrows (`× 3` from row 1, `× 5` from row 2), the two B's turn the same colour · "Why 15?" · fixed set · generator · book work 2 (3 × 4) | the same table, two arrows (left and right gutter) | Fixed set (Level 3): both ratios need scaling; tests the multiple, not just "multiply by the other one". Generator: Level 3. |
 | Language and wording | Context wording ("red : blue" instead of A : B) appears from Section 1; a short "reading the wording" slide before the Level 3 set (which letter is the shared one?) | | |
 | End | Summary · Depth cards (at the end of Sections 2 and 3; never three Depth slides in a row, R44) | | |
 
 **Order is dispersed through the practice, not taught as a section** (decided with Harry). From the first fixed set, ratios are given in mixed orders (`B : A`, the shared letter first or last in both, answers asked as `B : C : A`) and no slide ever states a position rule ("the shared part is last in the first ratio"). Pupils find the shared part as **the letter that appears in both ratios**, and the ratio table does the rest: its columns are the answer's letters in the order asked (`A : C : B` gives `A | C | B`), and each given goes under its own letters, so a ratio written `B : A = 2 : 5` is entered as `A = 5`, `B = 2` and the answer row reads straight off. The first worked board is in natural order (there is nothing yet to compare); the boards after it are not. A Depth card or two on order (the numbers must follow their letters, e.g. "is `6 : 15 : 20` the same as `B : C : A`?") goes at the end of Sections 2 and 3.
 
-**Three ratios are a stretch, not a section** (decided with Harry). The last question of each authored set, and the last question or two of each worksheet, has three ratios, with one letter shared by all three (for example `B : A = 2 : 3`, `C : B = 5 : 4`, `B : D = 12 : 7`, where the 2 and the 4 are both scaled up to 12). The three-ratio picture is the same table with a fourth column. Generator slides stay at two ratios (the tool's "Ratios" option can be set to Three by a teacher).
+**Three ratios are a stretch, not a section** (decided with Harry). The last question of each authored set and each book work has three ratios, in either shape: one letter shared by all three (for example `B : A = 2 : 3`, `C : B = 5 : 4`, `B : D = 12 : 7`, where the 2 and the 4 are both scaled up to 12) or a chain (`A : B`, `B : C`, `C : D`, for example `2 : 3`, `6 : 5`, `1 : 4`). The three-ratio picture is the same table with a fourth column. Generator slides stay at two ratios (the tool's "Ratios" option can be set to Three by a teacher).
 
 Q-slide layouts: the fixed sets use **Workspace right** (the table builds on the right as the steps unfold); generator slides use the same. Book work and worksheet slides carry no title (`docs/design/LESSON_STYLE.md`).
 
@@ -53,9 +53,9 @@ The routine in `docs/design/DECK_BUILD_CHECKLIST.md` applies: plan the ladder an
 
 | Set | Rungs, easiest first | Traps to build in |
 |---|---|---|
-| 1. Joining | shared part matches; shared part 1; the second ratio written the other way (`B : A`); shared letter first in both ratios; shared letter last in both; answer asked in a different order (`B : C : A`); a context; **stretch: three ratios, all shared values equal** | stacking (`5 : 2 : 2 : 9`); putting a given under the wrong letter |
-| 2. Scale one | factor 2 on the first ratio; factor 2 on the second; factor 3 with a ratio written the other way; factor 4 with the shared letter last in both; the shared part 1 scaled to 5 (a `1 : 5`); a different answer order; a context; **stretch: three ratios, the largest shared value already there, one or two scaled** | adding the gap; scaling the wrong ratio; joining in the order the ratios are listed |
-| 3. Scale both | 5 and 3; 3 and 4 with the shared letter first in both; 4 and 5; 2 and 9 with a ratio the other way; 7 and 3 with a different answer order; a context; **stretch: three ratios, all three scaled (e.g. shared values 2, 3, 5; the numbers get large, so a Level 2 three-ratio question may suit here)** | scaling each by its own shared part; stopping when two match without checking the third |
+| 1. Joining | shared part matches; shared part 1; the second ratio written the other way (`B : A`); shared letter first in both ratios; shared letter last in both; answer asked in a different order (`B : C : A`); a context; **stretch: three ratios (chain), all shared values equal** | stacking (`5 : 2 : 2 : 9`); putting a given under the wrong letter |
+| 2. Scale one | factor 2 on the first ratio; factor 2 on the second; factor 3 with a ratio written the other way; factor 4 with the shared letter last in both; the shared part 1 scaled to 5 (a `1 : 5`); a different answer order; a context; **stretch: three ratios, the largest shared value already there, one or two scaled (either shape)** | adding the gap; scaling the wrong ratio; joining in the order the ratios are listed |
+| 3. Scale both | 5 and 3; 3 and 4 with the shared letter first in both; 4 and 5; 2 and 9 with a ratio the other way; 7 and 3 with a different answer order; a context; **stretch: three ratios, all scaled (a chain such as `2 : 3`, `4 : 5`, `3 : 7`; or shared values 2, 3, 5 with parts at most 6)** | scaling each by its own shared part; stopping when two match without checking the third |
 
 Numbers already used by the worked examples and discussions are not asked about again (the build script asserts it). Candidates: 2 : 3 and 3 : 5 (Section 1 discussion), 5 : 2 and 4 : 5 (Section 2 board), 2 : 5 and 3 : 4 (Section 3 board).
 
@@ -63,9 +63,8 @@ Numbers already used by the worked examples and discussions are not asked about 
 
 ## What I need from Harry (the lesson plan template, `docs/design/templates/LESSON_PLAN_TEMPLATE.md`)
 
-Settled with Harry: Year 9, 45-minute lessons; three ratios as a stretch question at the end of authored sets and worksheets; order mixed into the practice; Level 1 is just combining; the common-factor case is left out.
+Settled with Harry: Year 9 middle band, 45-minute lessons, no calculators; two book works of 3 × 4; three ratios (chain or sharing a letter) as the last question of authored sets and book works; order mixed into the practice; Level 1 is just combining; the common-factor case is left out.
 
 Still to agree before the ladders are written:
-1. **Book work or worksheet** for each section (one take-home piece per idea, not both). Draft above: book work after Section 2, an A4 worksheet after Section 3. Book work of 12 or nine for the time?
-2. **The set's class profile** (the template asks): the set or attainment, and the calculator.
-3. The open questions in `specs/ratio-manipulation-combining.md` §7.
+1. **Unsimplified givens** (your `6 : 10`): open question 1 in `specs/ratio-manipulation-combining.md` §7.
+2. The remaining open questions there (stretch size, the three-arrow picture).
