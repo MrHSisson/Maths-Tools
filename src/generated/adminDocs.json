@@ -3429,6 +3429,15 @@
      ]
     },
     {
+     "name": "Combining Ratios",
+     "purpose": "Join ratios that share a part into one ratio.",
+     "levels": [
+      "The shared part already matches: join the ratios",
+      "Scale one or two ratios to a value another already has, then join",
+      "Scale every ratio to a common multiple, then join"
+     ]
+    },
+    {
      "name": "Forming Ratios",
      "purpose": "Write a ratio from counts, totals or clues.",
      "levels": [
