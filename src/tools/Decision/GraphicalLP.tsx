@@ -3,23 +3,29 @@ import type { ShellOption } from "../../shared/decision/types";
 import GxCanvas, { GxSolution, GxPrintFigure, GxPrintWorking, GxStageFigure } from "../../shared/decision/GxWorking";
 import { generateRegion } from "../../shared/decision/lpGraphGen";
 import { generateSolve } from "../../shared/decision/lpGraphSolveGen";
-import { solveOptimise, solveRegion } from "../../shared/decision/lpGraphSolve";
+import { generateReason } from "../../shared/decision/lpGraphReasonGen";
+import { solveOptimise, solveReason, solveRegion } from "../../shared/decision/lpGraphSolve";
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // Graphical Linear Programming — Decision Maths DD2 (AQA 7367), on DecisionShell with a graph and the written working as its picture. Brief:
-// specs/linear-programming-graphical.md. Sub-tools: Draw the region and Solve a problem (three levels each), and Integer solutions (two levels).
+// specs/linear-programming-graphical.md. Sub-tools: Draw the region and Solve a problem (three levels each), Integer solutions (two levels) and Reasoning (one level so far).
 // ═══════════════════════════════════════════════════════════════════════════════
 
 const SUB_TOOLS = [
   { key: "region", label: "Draw the region", levels: 3, blurb: "Draw the lines, shade out, label R and find the vertices" },
   { key: "solve", label: "Solve a problem", levels: 3, blurb: "Optimise by the sliding objective line or a table of the vertices" },
   { key: "integer", label: "Integer solutions", levels: 2, blurb: "The best whole-number point, and why rounding is not enough" },
+  { key: "reason", label: "Reasoning", levels: 1, blurb: "Which constraint is redundant? Which are binding?" },
 ];
 
 const ticked = (v: string | undefined, fallback: string): string[] => (v ? v : fallback).split(",").filter(Boolean);
 
 function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const o = ctx?.options ?? {};
+  if (ctx?.subTool === "reason") {
+    const q = generateReason(level, { start: ticked(o.gxStartR, "diagram"), shading: ticked(o.gxShade, "out"), show: o.gxShow, types: ticked(o.gxRType, "redundant,binding") });
+    return { kind: "reason", level, gx: q.data, prompt: q.prompt, answer: { text: q.answerText }, matrixMode: "off" };
+  }
   if (ctx?.subTool === "integer") {
     const q = generateSolve(level, { start: ticked(o.gxStartI, level === 2 ? "story" : "bare"), shading: ticked(o.gxShade, "out"), methods: ["line"], show: o.gxShow }, { imethods: ticked(o.gxIntMethod, "grid"), senses: ticked(o.gxAim, "max,min") });
     return { kind: "integer", level, gx: q.data, prompt: q.prompt, answer: { text: q.answerText }, matrixMode: "off" };
@@ -32,7 +38,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   return { kind: "region", level, gx: q.data, prompt: q.prompt, answer: { text: q.answerText }, matrixMode: "off" };
 }
 
-const solve = (p: DecisionProblem): SolveStep[] => (p.gx?.kind === "solve" || p.gx?.kind === "integer" ? solveOptimise(p) : solveRegion(p));
+const solve = (p: DecisionProblem): SolveStep[] => (p.gx?.kind === "reason" ? solveReason(p) : p.gx?.kind === "solve" || p.gx?.kind === "integer" ? solveOptimise(p) : solveRegion(p));
 const renderCanvas = (p: DecisionProblem, step: SolveStep | undefined) => <GxCanvas p={p} step={step} />;
 const renderSolution = (p: DecisionProblem, steps: SolveStep[]) => <GxSolution p={p} steps={steps} />;
 
@@ -44,7 +50,7 @@ const OPTIONS: ShellOption[] = [
   },
   {
     key: "gxShade", label: "Shading", info: "Which side of each line is shaded: the unwanted side, so the feasible region is left clear, or the side that satisfies it, so the region is where the tints overlap. Only the picture changes: the question stays the same.",
-    forSubTools: ["region", "solve", "integer"], multi: true, displayOnly: true, tab: "display", defaultFor: () => "out",
+    forSubTools: ["region", "solve", "integer", "reason"], multi: true, displayOnly: true, tab: "display", defaultFor: () => "out",
     choices: [{ value: "out", label: "Shade Out" }, { value: "in", label: "Shade In" }],
   },
   {
@@ -59,8 +65,18 @@ const OPTIONS: ShellOption[] = [
   },
   {
     key: "gxShow", label: "Working Shown", info: "How much of the working is written out: every step, only the step that finds the vertices and the answer, or the answer alone. Only the working changes: the question stays the same.",
-    forSubTools: ["region", "solve", "integer"], displayOnly: true, tab: "display", defaultFor: () => "full",
+    forSubTools: ["region", "solve", "integer", "reason"], displayOnly: true, tab: "display", defaultFor: () => "full",
     choices: [{ value: "full", label: "Full Working" }, { value: "vertices", label: "Answer And Vertices" }, { value: "answer", label: "Answer Only" }],
+  },
+  {
+    key: "gxRType", label: "Question Types", info: "Which reasoning question is asked: spot the constraint that makes no difference to the region and say why, or find the optimum and say which constraints are used up and how much slack the others have. Tick one or both.",
+    forSubTools: ["reason"], multi: true, defaultFor: () => "redundant,binding",
+    choices: [{ value: "redundant", label: "Redundant Constraint" }, { value: "binding", label: "Binding Constraints" }],
+  },
+  {
+    key: "gxStartR", label: "Starting From", info: "Whether the student reads the graph, is given the inequalities, or forms them from a situation. Reading the graph is the default: this skill is about noticing what the picture shows.",
+    forSubTools: ["reason"], multi: true, defaultFor: () => "diagram",
+    choices: [{ value: "diagram", label: "Diagram Given", sub: "the region is drawn" }, { value: "bare", label: "Inequalities" }, { value: "story", label: "A Situation", sub: "in sentences" }],
   },
   {
     key: "gxStartI", label: "Starting From", info: "Whether the student is given the inequalities, forms them from a situation, or is given the region already drawn. Level 2 is a situation by default.",
@@ -102,6 +118,7 @@ export default function App() {
           region: ["Sloped lines on the origin side", "Adds bounds and vertical or horizontal lines, up to five constraints", "A region away from the origin, or a line through it"],
           solve: ["Maximise over a region on the origin side", "Maximise with a negative coefficient, over a region with bounds", "Minimise a cost over a region away from the origin"],
           integer: ["The nearest whole-number point is the best", "The nearest whole-number point is not the best, maximising or minimising"],
+          reason: ["Notice: a redundant constraint, or which constraints are binding"],
           default: ["One question"],
         },
         subTools: SUB_TOOLS,

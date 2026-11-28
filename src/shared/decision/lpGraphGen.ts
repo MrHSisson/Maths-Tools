@@ -13,7 +13,7 @@ export type GxStart = "situation" | "inequalities" | "diagram";
 /** what kind of line each constraint is, for the working */
 type GxStyle = "slope" | "supply" | "vbound" | "hbound" | "relation";
 export interface GxData {
-  kind: "region" | "solve" | "integer";
+  kind: "region" | "solve" | "integer" | "reason";
   level: number;
   lines: GLine[];
   styles: GxStyle[];
@@ -38,13 +38,19 @@ export interface GxData {
   imethods?: Array<"grid" | "table">;
   /** Working Shown: every step, the corners and the answer, or the answer only (display only: the question is the same) */
   show?: "full" | "vertices" | "answer";
+  /** Reasoning: which question this is. "redundant": one line (`index`) makes no difference to the region, and `proof` is why (an implied bound, a looser sum of two lines, or a looser parallel line). "binding": a Solve question that also asks which limits are used up. */
+  reason?: { type: "redundant"; index: number; proof: GxProof } | { type: "binding" };
 }
+export type GxProof =
+  | { how: "bound"; axis: "x" | "y"; via: number }
+  | { how: "sum"; parts: [[number, number], [number, number]]; sum: { a: number; b: number; c: number } }
+  | { how: "parallel"; of: number };
 export interface GxQuestion { prompt: string; answerText: string; data: GxData }
 
 // ── the pieces ───────────────────────────────────────────────────────────────
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 /** px + qy ≤ c from whole axis crossings ix and iy: both crossings are whole and the coefficients are small */
-function sloped(op: "≤" | "≥", lo: number, hi: number): GLine {
+export function sloped(op: "≤" | "≥", lo: number, hi: number): GLine {
   const ix = ri(lo, hi), iy = ri(lo, hi);
   const g = gcd(ix, iy);
   return { a: iy / g, b: ix / g, op, c: (ix * iy) / g };

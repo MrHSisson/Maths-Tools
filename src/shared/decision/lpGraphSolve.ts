@@ -1,9 +1,9 @@
 // The working of a Graphical LP "Draw the region" question: write the constraints (from a situation), draw each line from two points, test a point to see which
 // side to shade, label the region R, then find every corner by solving the two lines that meet there. Every number comes from the exact maths of lpGraph.ts.
-import { type Fr, fadd, fdiv, fmul, feq, fr } from "./dim";
+import { type Fr, fadd, fdiv, fmul, fsub, feq, fr } from "./dim";
 import { frTex } from "./dimTex";
 import { type GLine, type Objective, type Pt, greatestYTable, leastYTable, nearestWhole, objValue, surroundingPoints, testPoint, toNum } from "./lpGraph";
-import { texEq, texLine } from "./lpGraphGen";
+import { term, texEq, texLine } from "./lpGraphGen";
 import { objLhs, objTex } from "./lpGraphSolveGen";
 import type { DecisionProblem, LpRow, SolveStep } from "./types";
 
@@ -212,6 +212,75 @@ function buildOptimise(p: DecisionProblem): SolveStep[] {
     { k: "result", t: `${L}_{\\${maxim ? "max" : "min"}}=${valueTex}\\quad\\mathrm{at}\\quad${bestTex}` },
     ...(unit && noun ? [{ k: "words", t: `Make $${fracTex(d.best[0])}$ ${noun[0].plural} and $${fracTex(d.best[1])}$ ${noun[1].plural} for a ${unit} of £$${valueTex}$.` } as LpRow] : []),
   ], { mark: true });
+  if (d.reason?.type === "binding") {
+    // which limits are used up at the optimum, and how much of the others is left
+    const lhs = (l: GLine): string => `${term(l.a, "x", true)}${term(l.b, "y", l.a === 0)}`;
+    const rowsB = d.lines.map((l, i): LpRow => {
+      const val = fadd(fmul(fr(l.a), d.best![0]), fmul(fr(l.b), d.best![1]));
+      const slack = fsub(fr(l.c), val);
+      return { k: "tex", t: `${NAME[i]}:\\;${lhs(l)}=${fracTex(val)}${slack[0] === 0 ? `=${l.c}\\quad\\mathrm{binding}` : `<${l.c}\\quad\\mathrm{slack}=${fracTex(slack)}`}` };
+    });
+    const binding = d.lines.map((l, i) => (feq(fadd(fmul(fr(l.a), d.best![0]), fmul(fr(l.b), d.best![1])), fr(l.c)) ? NAME[i] : "")).filter(Boolean);
+    const loose = d.lines.map((_, i) => NAME[i]).filter((n) => !binding.includes(n));
+    push("Put the optimum into each constraint: a binding constraint is an equality.", [
+      { k: "head", t: "Binding constraints" },
+      ...rowsB,
+      { k: "words", t: `${binding.join(" and ")} ${binding.length === 1 ? "is" : "are"} binding${d.start === "situation" ? " (used up completely)" : ""}. ${loose.length ? `${loose.join(" and ")} ${loose.length === 1 ? "has" : "have"} slack: ${d.start === "situation" ? "some is left over" : "the constraint is not at its limit"}.` : ""}` },
+    ], { mark: true });
+  }
+  return steps;
+}
+
+/** Reasoning, redundant constraint: the region as usual, then test the corners in the extra line, then say why it follows from the others */
+function buildReason(p: DecisionProblem): SolveStep[] {
+  const d = p.gx;
+  if (!d || d.reason?.type !== "redundant") return [];
+  const { index, proof } = d.reason;
+  const l = d.lines[index], name = NAME[index];
+  const steps = buildRegion(p, d.start === "diagram");
+  const rows: LpRow[] = [...steps[steps.length - 1].gxView!.rows];
+  const base = { drawn: d.lines.length, shaded: d.lines.length, region: true, vertices: d.vertices.length };
+  const push = (caption: string, add: LpRow[]): void => {
+    rows.push(...add);
+    steps.push({ caption, edgeStates: {}, gxView: { ...base, rows: [...rows], fresh: add.length } });
+  };
+  const lhs = (x: GLine): string => `${term(x.a, "x", true)}${term(x.b, "y", x.a === 0)}`;
+  const at = (x: GLine, v: Pt): Fr => fadd(fmul(fr(x.a), v[0]), fmul(fr(x.b), v[1]));
+  const body = d.vertices.map((v) => `${ptTex(v)} & ${fracTex(at(l, v))} & <${l.c}`).join(" \\\\ \\hline ");
+  push(`Line ${name} does not touch $R$: test the corners of $R$ in $${texLine(l)}$.`, [
+    { k: "head", t: `Corners in ${name}` },
+    { k: "tex", t: `\\begin{array}{|c|c|c|}\\hline \\mathrm{Corner} & ${lhs(l)} & \\mathrm{Limit} \\\\ \\hline ${body} \\\\ \\hline \\end{array}` },
+    { k: "words", t: `Every corner is strictly inside line ${name}, so the whole of $R$ is: ${name} cuts nothing off.` },
+  ]);
+  const why: LpRow[] = [{ k: "head", t: `Why ${name} follows from the others` }];
+  if (proof.how === "bound") {
+    const v = d.lines[proof.via], k = proof.axis === "x" ? v.a : v.b, other = proof.axis === "x" ? v.b : v.a, o = proof.axis === "x" ? "y" : "x", me = proof.axis;
+    why.push(
+      { k: "tex", t: texLine(v) },
+      { k: "tex", t: `${k === 1 ? "" : k}${me}\\le ${v.c}-${other === 1 ? "" : other}${o}\\le ${v.c}` },
+      { k: "tex", t: `${me}\\le ${fracTex(fr(v.c, k))}<${l.c}` },
+      { k: "words", t: `Since $${o}\\ge 0$, the term in $${o}$ can only reduce the left side, so $${me}$ is already at most $${fracTex(fr(v.c, k))}$, which is less than $${l.c}$.` },
+    );
+  } else if (proof.how === "sum") {
+    const [[m1, i], [m2, j]] = proof.parts, A = d.lines[i], B = d.lines[j];
+    const mult = (m: number, s: string): string => (m === 1 ? `(${s})` : `${m}(${s})`);
+    why.push(
+      { k: "tex", t: `${mult(m1, lhs(A))}+${mult(m2, lhs(B))}\\le ${m1 === 1 ? "" : `${m1}\\times `}${A.c}+${m2 === 1 ? "" : `${m2}\\times `}${B.c}` },
+      { k: "tex", t: `${lhs({ a: proof.sum.a, b: proof.sum.b, op: "≤", c: 0 })}\\le ${proof.sum.c}<${l.c}` },
+      { k: "words", t: `Adding ${m1 === 1 ? "" : `${m1} times `}${NAME[i]} to ${m2 === 1 ? "" : `${m2} times `}${NAME[j]} gives a constraint that is always true on $R$, and its limit $${proof.sum.c}$ is less than $${l.c}$.` },
+    );
+  } else {
+    const v = d.lines[proof.of];
+    why.push(
+      { k: "tex", t: `${lhs(v)}\\le ${v.c}<${l.c}` },
+      { k: "words", t: `${NAME[proof.of]} already says $${lhs(v)}\\le ${v.c}$, which is less than $${l.c}$, so ${name} says nothing new.` },
+    );
+  }
+  push(`Explain why ${name} is redundant: it follows from the other constraints.`, why);
+  push(`So constraint ${name} is redundant.`, [
+    { k: "result", t: texLine(l) },
+    { k: "words", t: `Removing ${name} leaves $R$ unchanged, so ${name} is redundant.` },
+  ]);
   return steps;
 }
 
@@ -228,3 +297,4 @@ function shown(steps: SolveStep[], show: "full" | "vertices" | "answer" | undefi
 }
 export const solveRegion = (p: DecisionProblem): SolveStep[] => shown(buildRegion(p), p.gx?.show);
 export const solveOptimise = (p: DecisionProblem): SolveStep[] => shown(buildOptimise(p), p.gx?.show);
+export const solveReason = (p: DecisionProblem): SolveStep[] => shown(p.gx?.reason?.type === "redundant" ? buildReason(p) : buildOptimise(p), p.gx?.show);

@@ -7,8 +7,9 @@
 1. **Draw the region** (`region`): from the constraints, draw each line (continuous for a non-strict boundary, dotted for a strict one), shade out the unwanted side, label the feasible region **R** when it is enclosed, and find the exact vertices.
 2. **Solve a problem** (`solve`): optimise a two-variable objective over the region, to maximise or minimise. The method is **sliding objective line (default) or vertex table, switched on the same question without regenerating it** (section 5).
 3. **Integer solutions** (`integer`): the optimum is not whole, the items are, so find the best whole-number point.
+4. **Reasoning** (`reason`, added 2026-11-28 at Harry's suggestion): the thinking about a problem rather than its solving, collected in one sub-tool whose levels are different kinds of reasoning. **Level 1, notice (built):** which constraint is redundant and why (a line added after the region, strictly outside it, made as an implied constraint: a looser bound implied by one line and x, y ≥ 0, a looser sum of two lines, or a looser parallel line, so the working has a real argument), and which constraints are binding at the optimum and how much slack the others have (Question Types pool; Starting From defaults to Diagram Given). **Level 2, change (not built):** L31, a constraint or the objective changes and the problem is solved again. **Level 3, a parameter (not built):** for what values of k is a point optimal (L30), for what value of a parameter is a constraint redundant. Level 3 is the biggest job: it needs a generator that builds ties on purpose.
 
-Later (not in this brief's build): `range` (the values of k for which the optimal vertex changes: corpus L30), `redundant` (corpus L32), a "From Formulating" start, and the exam-style chain (L33). Corpus rows covered here: L10, L13 (the real-profit remark), L20 to L22, L23 to L29, L31.
+Corpus rows covered: L13 (the real-profit remark), L20 to L25, L27 dropped (no fractional or decimal coefficients), L28, L29 (as the four-points trap), and in Reasoning L32 (Level 1 redundant constraints). **Out of scope, decided by Harry 2026-11-28:** a "From Formulating" start, the exam-style chain (L33), L10 (which point is not in the region) and L26 (the optimal vertex is given). **Still to build, in Reasoning:** Level 2 (L31, change and solve again) and Level 3 (L30, the range of k; the parameter form of L32).
 
 Sources: textbook chapter 4 sections 1 and 2, Exercises 4A and 4B (corpus rows above; the textbook is copyright and in Harry's private Drive, see `specs/sources.md`), the AQA specification DD2, `specs/linear-programming.md` section 9a.
 
@@ -113,7 +114,11 @@ Never random constraints solved afterwards. The generator **builds the region an
 | **G5** | deck content (a graphical-LP teaching deck; after the code is merged: see AGENTS.md "Deck data format") | |
 | **G6** | the switch (go live), dashboard Review, planner Build Log, the three screen sizes and the print on a real printer | Harry's decision |
 
-After these: `range`, `redundant`, a "From Formulating" start, and the exam-style chain (L33).
+| **G7** | `reason` Level 1 (redundant constraint, binding constraints) | **Built 2026-11-28** |
+| **G8** | `reason` Level 2 (change a constraint or the objective, L31) | not built |
+| **G9** | `reason` Level 3 (the range of k, a parameter that makes a constraint redundant) | not built; the biggest |
+
+Out of scope: a "From Formulating" start, the exam-style chain, L10 and L26 (Harry, 2026-11-28).
 
 ## 10. Contexts and wording
 
