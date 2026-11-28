@@ -101,6 +101,8 @@ describe("Combining Ratios: every level and option setting", () => {
         const spec = drawSpec(c.level, msvOf(c));
         expect(spec, "a question can always be drawn").not.toBeNull();
         const s = spec as CombineSpec, sol = solve(s), n = s.names.length;
+        const pairKeys = s.givens.map((g) => `${Math.min(g.x, g.y)}-${Math.max(g.x, g.y)}`);
+        expect(new Set(pairKeys).size, `two given ratios are the same pair of numbers: ${pairKeys.join(" ")}`).toBe(s.givens.length);
         // the answer: by a second route, in simplest form, no calculator
         expect(sol.answer).toEqual(brute(s));
         expect(gcdAll(sol.answer)).toBe(1);
@@ -188,6 +190,25 @@ describe("Combining Ratios: every level and option setting", () => {
         expect(unsimplifiedButSimplest, level).toBeGreaterThan(0);
       }
     });
+  });
+
+  it("the ratio shapes can be ticked together, and a mixed set has all three", () => {
+    withSeededRandom(17, () => {
+      const all = { two: true, chain: true, star: true, letters: true, context: false, anyOrder: true, lastFirst: false };
+      let two = 0, chain = 0, star = 0;
+      const N = 600;
+      for (let i = 0; i < N; i++) {
+        const s = drawSpec("level2", all) as CombineSpec, links = solve(s).links;
+        if (s.names.length === 3) two++; else if (links.length === 2) chain++; else star++;
+      }
+      for (const [name, n] of [["two", two], ["chain", chain], ["star", star]] as const) expect(n / N, name).toBeGreaterThan(0.2);
+    });
+  });
+
+  it("with the default options only two ratios are drawn, and the Ratios group is not single-choice", () => {
+    expect(COMBINE_POOLS[0].key).toBe("ratios");
+    expect(COMBINE_POOLS[0].exclusive).toBeUndefined();
+    withSeededRandom(19, () => { for (let i = 0; i < 100; i++) expect((drawSpec("level1") as CombineSpec).names.length).toBe(3); });
   });
 
   it("offers the three option groups, one default each", () => {

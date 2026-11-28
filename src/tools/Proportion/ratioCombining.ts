@@ -14,7 +14,7 @@ import {
 // ── Question Options ──────────────────────────────────────────────────────────
 
 const COMBINE_RATIOS: ToolMultiSelect = {
-  key: "ratios", tab: "questions", label: "Ratios", exclusive: true,
+  key: "ratios", tab: "questions", label: "Ratios", balanced: true,
   options: [
     { value: "two", label: "Two", defaultActive: true },
     { value: "chain", label: "Three in a Chain", defaultActive: false },
@@ -349,6 +349,9 @@ export const drawSpec = (level: DifficultyLevel, msv: Record<string, boolean> = 
     if (!draw) continue;
     const names = wording === "context" ? shuffle(pick(COMBINE_CONTEXTS)).slice(0, n) : LETTERS.slice(0, n);
     const spec = place(draw, anyOrder, names);
+    // two given ratios that are the same pair of numbers (1 : 7 and 1 : 7, or 3 : 4 and 4 : 3) look like one ratio said twice: draw again
+    const pairs = spec.givens.map((g) => `${Math.min(g.x, g.y)}-${Math.max(g.x, g.y)}`);
+    if (new Set(pairs).size < pairs.length) continue;
     const sol = solve(spec);
     // no calculators: every part of the joined ratio stays within 100, and no part is zero
     if (Math.max(...sol.joined) > 100 || sol.joined.some((v) => !(v > 0))) continue;

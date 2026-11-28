@@ -22,7 +22,7 @@ export const ABOUT: ToolAbout = {
     "answerSize": "Whether the fraction is less than 1 or more than 1.",
     "numerical": "Switch on to work it with numbers only, leaving out the bar model.",
     "fractionGiven": "Whether the fraction given is of the total or of the other part.",
-    "ratios": "How many ratios are joined, and how they link up.",
+    "ratios": "How many ratios are joined, and how they link up (tick more than one to mix them).",
     "wording": "Whether the ratios are about letters or about things with names (tick both to mix them).",
     "order": "Whether the ratios and the answer are in the plain order, or mixed up so the shared letter is not always in the same place."
   },
