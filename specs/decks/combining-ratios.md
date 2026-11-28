@@ -1,6 +1,6 @@
 # Deck plan: Combining ratios
 
-**Status:** draft plan (nothing built). Written from the repo docs, not from running a generator.
+**Status:** built in the repo copy (2026-11-28): `src/decks/data/combining-ratios.json`, 26 slides, from `specs/decks/combining-ratios.build.ts` (questions and their checks: `specs/decks/combining-ratios-sets.ts`, `src/tests/combiningRatiosSets.test.ts`). NOT yet on the shared deck service: it needs the ratio-table change (arrows that skip rows) merged first, and Harry's yes to the look. As built: three ratios are the stretch question of each set and book work (no section of their own); two book works of 3 x 4 after Sections 2 and 3 (no worksheet); Depth cards after the two book works; order mixed in from the first set. Not done: the tablet and phone look, printing, the real class.
 **Deck id:** `combining-ratios` · **Tool:** `ratio-manipulation` (new tab `combiningRatios`, `specs/ratio-manipulation-combining.md`) · **Representation:** the ratio table, three columns wide (four for three ratios), given rows first, then scaled rows with arrows
 
 **Class:** Year 9 middle band, 45-minute lessons, **no calculators** (numbers are times-table facts; the common-multiples listing slide carries Section 3).

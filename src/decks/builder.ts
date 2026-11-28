@@ -65,11 +65,11 @@ export const Q = {
     return fromWorked(q, { id, tool: "ratio-manipulation", level });
   },
 
-  /** A Combining Ratios question, made by the tool's own code (its wording and its ratio table: the given ratios first, then the scaled rows, the joined row and, when needed, the simplified row). `names` are the items in natural order (letters, or a context's words), each given is [name, name, x, y], and `ask` is the order the answer is asked in (default: natural). The answer is checked against every given ratio and for simplest form. */
-  ratioCombine: (id: string, level: Level, input: CombineInput): CuratedQuestion => {
+  /** A Combining Ratios question, made by the tool's own code (its wording and its ratio table: the given ratios first, then the scaled rows, the joined row and, when needed, the simplified row). `names` are the items in natural order (letters, or a context's words), each given is [name, name, x, y], and `ask` is the order the answer is asked in (default: natural). `short` leaves "in its simplest form" off the last line, for book work whose instruction says it once. The answer is checked against every given ratio and for simplest form. */
+  ratioCombine: (id: string, level: Level, input: CombineInput, opts: { short?: boolean } = {}): CuratedQuestion => {
     const spec = specFromInput(input);
     checkCombineAnswer(spec, id);
-    return fromWorked(combineQuestion(spec, level), { id, tool: "ratio-manipulation", level });
+    return fromWorked(combineQuestion(spec, level, opts), { id, tool: "ratio-manipulation", level });
   },
 
   /** A Fraction to Ratio question (Level 1), made by the tool's own code: "2/5 are red and the rest blue" (`of: "total"`) or "red is 2/3 of blue" (`of: "part"`). */

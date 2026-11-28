@@ -1,6 +1,6 @@
 # Tool Spec: Ratio Manipulation — Combining Ratios (new tab)
 
-**Status:** draft <!-- Open questions in section 7 must be answered before this is marked `ready`. -->
+**Status:** implemented (2026-11-28), as specified, with these changes: (1) the unsimplified givens at Levels 1 and 2 are drawn three ways: none (about two in three), one ratio, or **every ratio by the same factor** (about one in six each), because with only one unsimplified ratio a Level 1 answer can never need simplifying (the other ratio's end is coprime to the shared part); (2) the table's matching cells and answer row use the new `marks` and `emphasis` fields of the ratio table, and an arrow in an outer lane is tied back to the table by thin lines; (3) a Level 3 chain's third ratio may need no scaling (it can already match the new C); (4) `Q.ratioCombine` takes `{ short: true }`, which leaves "in its simplest form" off the last line for book work whose instruction says it once; (5) the Depth bank has twelve items (`cr-*`, `src/tools/Proportion/RatioManipulationDepth.ts`) and eight new misconception tags (`combine-*`). Tests: `src/tests/ratioCombining.test.ts` (a brute-force second route to every answer, every level and option setting), `ratioCombiningDepth.test.ts`, `ratioTableSpans.test.ts` and `combiningRatiosSets.test.ts`.
 
 A delta to `specs/ratio-manipulation.md`: it adds one sub-tool (a sixth tab) to the existing Ratio Manipulation tool. Nothing else about the tool changes.
 
@@ -192,8 +192,8 @@ A chain of four ratios (five letters).
 
 ---
 
-## 7. Open questions
+## 7. Settled with Harry (2026-11-28)
 
-1. **"Early on" = Levels 1 and 2** (Level 3 givens stay simplest so scaling is the one new load). Right, or should unsimplified givens appear in Level 1 only?
-2. **Level 3 stretch numbers** are capped at 100 and use small parts, for no calculators. Say if you want them lower still.
-3. **Technical (mine):** the three-ratio table needs up to three arrows that skip rows (3.2b check 4); I will report back if the component cannot do it.
+1. "Early on" for unsimplified givens means Levels 1 and 2; Level 3 givens are always in simplest form.
+2. Three ratios come in two shapes (a chain, and three sharing a letter); Level 3 numbers are capped for no calculators (a joined ratio never has a part over 100).
+3. The table needs up to three arrows that skip rows: built (two gutters and a lane), checked on a fixture only; check on a phone.

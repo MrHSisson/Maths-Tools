@@ -882,6 +882,7 @@
    "tests": true,
    "about": true,
    "decks": [
+    "combining-ratios",
     "manipulating-ratios"
    ],
    "skillLinks": true,
@@ -2070,7 +2071,7 @@
    "shell": "DecisionShell",
    "subTools": 5,
    "levels": 3,
-   "lines": 210,
+   "lines": 221,
    "depth": false,
    "teach": false,
    "lessons": false,

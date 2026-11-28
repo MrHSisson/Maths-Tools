@@ -30,8 +30,8 @@ describe("Combining Ratios Depth: the numbers", () => {
     expect(correct("cr-join")).toBe("$3 : 4 : 7$");
   });
 
-  it("6 : 15 : 20 as B : C : A is 15 : 20 : 6, and the wrong options are A : B : C and C : B : A", () => {
-    const [a, b, c] = [6, 15, 20];
+  it("4 : 10 : 7 as B : C : A is 10 : 7 : 4, and the wrong options are A : B : C and C : B : A", () => {
+    const [a, b, c] = [4, 10, 7];
     expect(correct("cr-reorder")).toBe(`$${b} : ${c} : ${a}$`);
     expect(item("cr-reorder").options!.map((o) => o.text)).toContain(`$${a} : ${b} : ${c}$`);
     expect(item("cr-reorder").options!.map((o) => o.text)).toContain(`$${c} : ${b} : ${a}$`);
@@ -41,11 +41,11 @@ describe("Combining Ratios Depth: the numbers", () => {
     expect(joined(ABC, [["A", "C", 2, 3], ["B", "C", 5, 3]])).toBe("2 : 5 : 3");
   });
 
-  it("5 : 2 and 4 : 5 give 10 : 4 : 5; adding 2 to each part of 5 : 2 is not an equivalent ratio", () => {
-    expect(joined(ABC, [["A", "B", 5, 2], ["B", "C", 4, 5]])).toBe("10 : 4 : 5");
-    expect(correct("cr-add-gap")).toBe("$10 : 4 : 5$");
-    expect(7 * 2).not.toBe(5 * 4);
-    expect(5 * 4).toBe(10 * 2);
+  it("3 : 5 and 10 : 7 give 6 : 10 : 7; adding 5 to each part of 3 : 5 is not an equivalent ratio, and nor is changing only the 5", () => {
+    expect(joined(ABC, [["A", "B", 3, 5], ["B", "C", 10, 7]])).toBe("6 : 10 : 7");
+    expect(correct("cr-add-gap")).toBe("$6 : 10 : 7$");
+    expect(8 * 5).not.toBe(10 * 3);
+    expect(6 * 5).toBe(10 * 3);
   });
 
   it("3 : 4 and 2 : 7: scale B : C by 2, giving 3 : 4 : 14", () => {
@@ -67,13 +67,13 @@ describe("Combining Ratios Depth: the numbers", () => {
     expect(gcd(gcd(4, 6), 5)).toBe(1);
   });
 
-  it("2 : 5 and 3 : 4: each ratio's own shared part leaves B as 25 and 9; the lowest common multiple 15 gives 6 : 15 : 20; 30 gives 12 : 30 : 40", () => {
-    expect([2 * 5, 5 * 5, 3 * 3, 4 * 3]).toEqual([10, 25, 9, 12]);
-    expect(lcm(5, 3)).toBe(15);
-    expect(joined(ABC, [["A", "B", 2, 5], ["B", "C", 3, 4]])).toBe("6 : 15 : 20");
-    expect([2 * 6, 5 * 6, 3 * 10, 4 * 10]).toEqual([12, 30, 30, 40]);
-    expect(gcd(gcd(12, 30), 40)).toBe(2);
-    expect(correct("cr-own-factor")).toBe("$B$ is $25$ in one ratio and $9$ in the other");
+  it("3 : 5 and 2 : 7: each ratio's own shared part leaves B as 25 and 4; the lowest common multiple 10 gives 6 : 10 : 35; 20 gives 12 : 20 : 70", () => {
+    expect([3 * 5, 5 * 5, 2 * 2, 7 * 2]).toEqual([15, 25, 4, 14]);
+    expect(lcm(5, 2)).toBe(10);
+    expect(joined(ABC, [["A", "B", 3, 5], ["B", "C", 2, 7]])).toBe("6 : 10 : 35");
+    expect([3 * 4, 5 * 4, 2 * 10, 7 * 10]).toEqual([12, 20, 20, 70]);
+    expect(gcd(gcd(12, 20), 70)).toBe(2);
+    expect(correct("cr-own-factor")).toBe("$B$ is $25$ in one ratio and $4$ in the other");
   });
 
   it("3 : 4 and 6 : 5: the lowest common multiple of 4 and 6 is 12, giving 9 : 12 : 10; 24 gives 18 : 24 : 20", () => {

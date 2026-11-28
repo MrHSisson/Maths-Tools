@@ -182,8 +182,8 @@ export const tableFor = (spec: CombineSpec, sol: Solution) => {
 const keyOf = (spec: CombineSpec, level: DifficultyLevel) =>
   `cmb-${level}-${spec.names.join("_")}-${spec.givens.map((g) => `${g.a}${g.b}_${g.x}_${g.y}`).join("-")}-${spec.order.join("")}`;
 
-/** The question and working for one fully chosen spec. The generator and the deck builder both make questions here. */
-export const combineQuestion = (spec: CombineSpec, level: DifficultyLevel): WordedQuestion => {
+/** The question and working for one fully chosen spec. The generator and the deck builder both make questions here. `short` leaves "in its simplest form" off the last line (book work says it once, above the grid). */
+export const combineQuestion = (spec: CombineSpec, level: DifficultyLevel, style: { short?: boolean } = {}): WordedQuestion => {
   const sol = solve(spec);
   const { headers, rows, ops, opts } = tableFor(spec, sol);
   const name = (i: number) => spec.names[i];
@@ -192,7 +192,7 @@ export const combineQuestion = (spec: CombineSpec, level: DifficultyLevel): Word
     kind: "worded",
     lines: [
       ...spec.givens.map((g) => `${name(g.a)} : ${name(g.b)} = $${ratioText(g.x, g.y)}$`),
-      `Write ${spec.order.map(name).join(" : ")} in its simplest form.`,
+      `Write ${spec.order.map(name).join(" : ")}${style.short ? "" : " in its simplest form"}.`,   // book work says "simplest form" once, above the grid
     ],
     answer: ans.replace(/\s/g, ""), answerLatex: ans,
     working: rStepBuild("Write the ratios", headers, rows, ops, opts),

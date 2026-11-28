@@ -1,0 +1,2535 @@
+{
+ "id": "combining-ratios",
+ "title": "Combining ratios",
+ "strand": "Ratio & Proportion",
+ "tool": "ratio-manipulation",
+ "questionVersion": 2,
+ "summary": "Combine ratios that share a part into one ratio, written as A : B : C. The shared part is the letter in both ratios; scale so it is the same number in each, join, and give the answer in simplest form. Joining first, then scaling one ratio, then scaling both, with order mixed in from the start and three ratios as the stretch in each set.",
+ "slides": [
+  {
+   "id": "cr-title",
+   "family": "structure",
+   "title": "Combining ratios",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 290,
+     "w": 1400,
+     "h": 170,
+     "text": "Combining ratios",
+     "size": 120,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "cr-title-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 480,
+     "w": 1400,
+     "h": 90,
+     "text": "Make the shared part the same",
+     "size": 56,
+     "colour": "#64748b",
+     "align": "center",
+     "id": "cr-title-2"
+    }
+   ],
+   "built": "1xlfjr4"
+  },
+  {
+   "id": "cr-objective",
+   "family": "structure",
+   "title": "Learning objective",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 1400,
+     "h": 50,
+     "text": "LEARNING OBJECTIVE",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "id": "cr-objective-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 170,
+     "w": 1400,
+     "h": 230,
+     "text": "Combine ratios that share a part into one ratio.",
+     "size": 60,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "cr-objective-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 440,
+     "w": 1400,
+     "h": 380,
+     "text": "•  Find the shared part: the letter that is in both ratios\n•  Scale the ratios so the shared part is the same number in each\n•  Write the combined ratio in its simplest form",
+     "size": 44,
+     "colour": "#334155",
+     "id": "cr-objective-3"
+    }
+   ],
+   "built": "gqc2gp"
+  },
+  {
+   "id": "cr-d-join",
+   "family": "structure",
+   "title": "Joining ratios",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 330,
+     "w": 1400,
+     "h": 150,
+     "text": "Joining ratios",
+     "size": 96,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "cr-d-join-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 500,
+     "w": 1400,
+     "h": 80,
+     "text": "The shared part already matches",
+     "size": 48,
+     "colour": "#64748b",
+     "align": "center",
+     "id": "cr-d-join-2"
+    }
+   ],
+   "built": "axvt6l"
+  },
+  {
+   "id": "cr-disc-join",
+   "family": "discussion",
+   "title": "Discuss",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 660,
+     "h": 50,
+     "text": "DISCUSS",
+     "size": 30,
+     "colour": "#be185d",
+     "bold": true,
+     "id": "cr-disc-join-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 170,
+     "w": 660,
+     "h": 300,
+     "text": "Red : blue $= 2 : 3$ and blue : green $= 3 : 5$. Is there a ratio of red : blue : green? How do you know?",
+     "size": 48,
+     "colour": "#0f172a",
+     "id": "cr-disc-join-2"
+    },
+    {
+     "kind": "line",
+     "x": 800,
+     "y": 100,
+     "w": 0,
+     "h": 720,
+     "colour": "#e2e8f0",
+     "width": 4,
+     "id": "cr-disc-join-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 520,
+     "w": 660,
+     "h": 50,
+     "text": "KEY POINT",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 1,
+     "id": "cr-disc-join-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 580,
+     "w": 660,
+     "h": 260,
+     "text": "Blue is $3$ in both ratios, so the ratios agree about blue. The shared part is the part that is in both ratios.",
+     "size": 44,
+     "colour": "#0f172a",
+     "bold": true,
+     "step": 1,
+     "id": "cr-disc-join-5"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 100,
+     "w": 640,
+     "h": 50,
+     "text": "QUESTION",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 2,
+     "id": "cr-disc-join-6"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 170,
+     "w": 640,
+     "h": 260,
+     "text": "Write red : blue : green.",
+     "size": 52,
+     "colour": "#0f172a",
+     "step": 2,
+     "id": "cr-disc-join-7"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 520,
+     "w": 640,
+     "h": 50,
+     "text": "ANSWER",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 3,
+     "id": "cr-disc-join-8"
+    },
+    {
+     "kind": "maths",
+     "x": 860,
+     "y": 580,
+     "w": 640,
+     "h": 200,
+     "latex": "2 : 3 : 5",
+     "size": 96,
+     "colour": "#1e3a8a",
+     "align": "left",
+     "step": 3,
+     "id": "cr-disc-join-9"
+    }
+   ],
+   "built": "yfr04g"
+  },
+  {
+   "id": "cr-def",
+   "family": "language",
+   "title": "Combining ratios",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 120,
+     "w": 1400,
+     "h": 50,
+     "text": "KEY DEFINITION",
+     "size": 30,
+     "colour": "#6d28d9",
+     "bold": true,
+     "id": "cr-def-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 190,
+     "w": 1400,
+     "h": 140,
+     "text": "Combining ratios",
+     "size": 96,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "cr-def-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 370,
+     "w": 1400,
+     "h": 420,
+     "text": "To combine ratios, find the part that is in both of them, the shared part. Make the shared part the same number in each ratio, then write the ratios as one. Give the answer in its simplest form.",
+     "size": 52,
+     "colour": "#0f172a",
+     "id": "cr-def-3"
+    }
+   ],
+   "built": "1w8t1hi"
+  },
+  {
+   "id": "cr-board-join",
+   "family": "teach",
+   "title": "Join the ratios",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Join the ratios",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "cr-board-join-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 165,
+     "w": 1400,
+     "h": 60,
+     "text": "Blue is in both. It is $3$ in both, so write it once.",
+     "size": 40,
+     "colour": "#64748b",
+     "id": "cr-board-join-2"
+    },
+    {
+     "kind": "ratioTable",
+     "x": 200,
+     "y": 250,
+     "w": 1200,
+     "h": 580,
+     "table": {
+      "headers": [
+       "Red",
+       "Blue",
+       "Green"
+      ],
+      "given": 1,
+      "rows": [
+       [
+        "2",
+        "3",
+        " "
+       ],
+       [
+        " ",
+        "3",
+        "5"
+       ],
+       [
+        "2",
+        "3",
+        "5"
+       ]
+      ],
+      "operations": [],
+      "spans": [],
+      "emphasis": [
+       2
+      ],
+      "marks": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     },
+     "fill": "filled",
+     "size": 60,
+     "staged": true,
+     "id": "cr-board-join-3"
+    }
+   ],
+   "built": "1sgrlb0"
+  },
+  {
+   "id": "cr-set-1",
+   "family": "practice",
+   "title": "Join the ratios",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "size": 46,
+     "items": [
+      {
+       "version": 2,
+       "id": "cr-s1-1",
+       "title": "A : B = 3 : 4 B : C = 4 : 7 Write A : B : C in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $3 : 4$",
+        "B : C = $4 : 7$",
+        "Write A : B : C in its simplest form."
+       ],
+       "answer": [
+        "$3 : 4 : 7$"
+       ],
+       "explanation": [
+        "Write A : B = 3 : 4\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"4\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Write B : C = 4 : 7\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"4\",\"7\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1],[1,1]]}",
+        "The shared parts already match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"4\",\"7\"],[\"3\",\"4\",\"7\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[2],\"marks\":[[0,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s1-2",
+       "title": "red : blue = 5 : 2 blue : green = 2 : 9 Write red : blue : green in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "red : blue = $5 : 2$",
+        "blue : green = $2 : 9$",
+        "Write red : blue : green in its simplest form."
+       ],
+       "answer": [
+        "$5 : 2 : 9$"
+       ],
+       "explanation": [
+        "Write red : blue = 5 : 2\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"5\",\"2\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Write blue : green = 2 : 9\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"5\",\"2\",\" \"],[\" \",\"2\",\"9\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1],[1,1]]}",
+        "The shared parts already match, so write them as one ratio\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"5\",\"2\",\" \"],[\" \",\"2\",\"9\"],[\"5\",\"2\",\"9\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[2],\"marks\":[[0,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s1-3",
+       "title": "A : B = 2 : 5 C : B = 7 : 5 Write A : B : C in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $2 : 5$",
+        "C : B = $7 : 5$",
+        "Write A : B : C in its simplest form."
+       ],
+       "answer": [
+        "$2 : 5 : 7$"
+       ],
+       "explanation": [
+        "Write A : B = 2 : 5\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\"5\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Write C : B = 7 : 5\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\"5\",\" \"],[\" \",\"5\",\"7\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1],[1,1]]}",
+        "The shared parts already match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\"5\",\" \"],[\" \",\"5\",\"7\"],[\"2\",\"5\",\"7\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[2],\"marks\":[[0,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s1-4",
+       "title": "B : A = 4 : 3 B : C = 4 : 9 Write A : B : C in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "B : A = $4 : 3$",
+        "B : C = $4 : 9$",
+        "Write A : B : C in its simplest form."
+       ],
+       "answer": [
+        "$3 : 4 : 9$"
+       ],
+       "explanation": [
+        "Write B : A = 4 : 3\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"4\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Write B : C = 4 : 9\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"4\",\"9\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1],[1,1]]}",
+        "The shared parts already match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"4\",\"9\"],[\"3\",\"4\",\"9\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[2],\"marks\":[[0,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s1-5",
+       "title": "A : B = 8 : 6 B : C = 6 : 4 Write A : B : C in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $8 : 6$",
+        "B : C = $6 : 4$",
+        "Write A : B : C in its simplest form."
+       ],
+       "answer": [
+        "$4 : 3 : 2$"
+       ],
+       "explanation": [
+        "Write A : B = 8 : 6\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"8\",\"6\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Write B : C = 6 : 4\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"8\",\"6\",\" \"],[\" \",\"6\",\"4\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1],[1,1]]}",
+        "The shared parts already match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"8\",\"6\",\" \"],[\" \",\"6\",\"4\"],[\"8\",\"6\",\"4\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1],[1,1]]}",
+        "Every part divides by 2: simplest form\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"8\",\"6\",\" \"],[\" \",\"6\",\"4\"],[\"8\",\"6\",\"4\"],[\"4\",\"3\",\"2\"]],\"operations\":[\"\\\\div 2\"],\"grow\":true,\"spans\":[[2,3]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[0,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s1-6",
+       "title": "B : A = 3 : 2 B : C = 3 : 7 Write C : A : B in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "B : A = $3 : 2$",
+        "B : C = $3 : 7$",
+        "Write C : A : B in its simplest form."
+       ],
+       "answer": [
+        "$7 : 2 : 3$"
+       ],
+       "explanation": [
+        "Write B : A = 3 : 2\n@ratiotable {\"headers\":[\"C\",\"A\",\"B\"],\"rows\":[[\" \",\"2\",\"3\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,2]]}",
+        "Write B : C = 3 : 7\n@ratiotable {\"headers\":[\"C\",\"A\",\"B\"],\"rows\":[[\" \",\"2\",\"3\"],[\"7\",\" \",\"3\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,2],[1,2]]}",
+        "The shared parts already match, so write them as one ratio\n@ratiotable {\"headers\":[\"C\",\"A\",\"B\"],\"rows\":[[\" \",\"2\",\"3\"],[\"7\",\" \",\"3\"],[\"7\",\"2\",\"3\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[2],\"marks\":[[0,2],[1,2]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s1-7",
+       "title": "A : B = 4 : 5 B : C = 5 : 2 C : D = 2 : 9 Write A : B : C : D in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $4 : 5$",
+        "B : C = $5 : 2$",
+        "C : D = $2 : 9$",
+        "Write A : B : C : D in its simplest form."
+       ],
+       "answer": [
+        "$4 : 5 : 2 : 9$"
+       ],
+       "explanation": [
+        "Write A : B = 4 : 5\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"4\",\"5\",\" \",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Write B : C = 5 : 2\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"4\",\"5\",\" \",\" \"],[\" \",\"5\",\"2\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1],[1,1],[1,2]]}",
+        "Write C : D = 2 : 9\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"4\",\"5\",\" \",\" \"],[\" \",\"5\",\"2\",\" \"],[\" \",\" \",\"2\",\"9\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1],[1,1],[1,2],[2,2]]}",
+        "The shared parts already match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"4\",\"5\",\" \",\" \"],[\" \",\"5\",\"2\",\" \"],[\" \",\" \",\"2\",\"9\"],[\"4\",\"5\",\"2\",\"9\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[3],\"marks\":[[0,1],[1,1],[1,2],[2,2]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "cr-set-1-1"
+    }
+   ],
+   "brief": "Joining ratios whose shared part already matches: the shared part is the letter in both ratios, written once; a ratio written the other way round, the answer asked in another order; and a stretch of three ratios.",
+   "built": "223q41"
+  },
+  {
+   "id": "cr-gen-1",
+   "family": "practice",
+   "title": "Whiteboards: join the ratios",
+   "els": [
+    {
+     "id": "cr-gen-1-1",
+     "kind": "generator",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "tool": "ratio-manipulation",
+     "preset": {
+      "sub": "combiningRatios",
+      "level": "level1"
+     },
+     "seed": 11,
+     "presentation": "whiteboard",
+     "visualiser": true
+    }
+   ],
+   "brief": "The tool at Level 1, Any Order: the shared part already matches, with ratios written either way round and answers asked in any order.",
+   "built": "1uvejk7"
+  },
+  {
+   "id": "cr-d-one",
+   "family": "structure",
+   "title": "Scaling one ratio",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 330,
+     "w": 1400,
+     "h": 150,
+     "text": "Scaling one ratio",
+     "size": 96,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "cr-d-one-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 500,
+     "w": 1400,
+     "h": 80,
+     "text": "The shared part is not the same, but one gets to the other",
+     "size": 48,
+     "colour": "#64748b",
+     "align": "center",
+     "id": "cr-d-one-2"
+    }
+   ],
+   "built": "14f5gwm"
+  },
+  {
+   "id": "cr-disc-one",
+   "family": "discussion",
+   "title": "Discuss",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 660,
+     "h": 50,
+     "text": "DISCUSS",
+     "size": 30,
+     "colour": "#be185d",
+     "bold": true,
+     "id": "cr-disc-one-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 170,
+     "w": 660,
+     "h": 300,
+     "text": "$A : B = 2 : 3$ and $B : C = 6 : 5$. $B$ is $3$ in one ratio and $6$ in the other. Can we still join them?",
+     "size": 48,
+     "colour": "#0f172a",
+     "id": "cr-disc-one-2"
+    },
+    {
+     "kind": "line",
+     "x": 800,
+     "y": 100,
+     "w": 0,
+     "h": 720,
+     "colour": "#e2e8f0",
+     "width": 4,
+     "id": "cr-disc-one-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 520,
+     "w": 660,
+     "h": 50,
+     "text": "KEY POINT",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 1,
+     "id": "cr-disc-one-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 580,
+     "w": 660,
+     "h": 260,
+     "text": "$B$ has to be the same number in both ratios. $3 \\times 2 = 6$, so multiply every part of $A : B$ by $2$.",
+     "size": 44,
+     "colour": "#0f172a",
+     "bold": true,
+     "step": 1,
+     "id": "cr-disc-one-5"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 100,
+     "w": 640,
+     "h": 50,
+     "text": "QUESTION",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 2,
+     "id": "cr-disc-one-6"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 170,
+     "w": 640,
+     "h": 260,
+     "text": "Write $A : B : C$.",
+     "size": 52,
+     "colour": "#0f172a",
+     "step": 2,
+     "id": "cr-disc-one-7"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 520,
+     "w": 640,
+     "h": 50,
+     "text": "ANSWER",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 3,
+     "id": "cr-disc-one-8"
+    },
+    {
+     "kind": "maths",
+     "x": 860,
+     "y": 580,
+     "w": 640,
+     "h": 200,
+     "latex": "4 : 6 : 5",
+     "size": 96,
+     "colour": "#1e3a8a",
+     "align": "left",
+     "step": 3,
+     "id": "cr-disc-one-9"
+    }
+   ],
+   "built": "1aiwxnr"
+  },
+  {
+   "id": "cr-board-one",
+   "family": "teach",
+   "title": "Scale one ratio",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Scale one ratio",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "cr-board-one-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 165,
+     "w": 1400,
+     "h": 60,
+     "text": "Make $B$ the same in both ratios, then join them.",
+     "size": 40,
+     "colour": "#64748b",
+     "id": "cr-board-one-2"
+    },
+    {
+     "kind": "ratioTable",
+     "x": 200,
+     "y": 250,
+     "w": 1200,
+     "h": 580,
+     "table": {
+      "headers": [
+       "A",
+       "B",
+       "C"
+      ],
+      "given": 1,
+      "rows": [
+       [
+        "5",
+        "2",
+        " "
+       ],
+       [
+        " ",
+        "4",
+        "5"
+       ],
+       [
+        "10",
+        "4",
+        " "
+       ],
+       [
+        "10",
+        "4",
+        "5"
+       ]
+      ],
+      "operations": [
+       "\\times 2"
+      ],
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ],
+      "sides": [
+       "left"
+      ],
+      "emphasis": [
+       3
+      ],
+      "marks": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     },
+     "fill": "filled",
+     "size": 60,
+     "staged": true,
+     "id": "cr-board-one-3"
+    }
+   ],
+   "built": "1is4yx5"
+  },
+  {
+   "id": "cr-disc-which",
+   "family": "discussion",
+   "title": "Discuss",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 660,
+     "h": 50,
+     "text": "DISCUSS",
+     "size": 30,
+     "colour": "#be185d",
+     "bold": true,
+     "id": "cr-disc-which-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 170,
+     "w": 660,
+     "h": 300,
+     "text": "$A : B = 3 : 4$ and $B : C = 2 : 7$. Which ratio do we scale, and why?",
+     "size": 48,
+     "colour": "#0f172a",
+     "id": "cr-disc-which-2"
+    },
+    {
+     "kind": "line",
+     "x": 800,
+     "y": 100,
+     "w": 0,
+     "h": 720,
+     "colour": "#e2e8f0",
+     "width": 4,
+     "id": "cr-disc-which-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 520,
+     "w": 660,
+     "h": 50,
+     "text": "KEY POINT",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 1,
+     "id": "cr-disc-which-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 580,
+     "w": 660,
+     "h": 260,
+     "text": "Scale the ratio whose shared part is smaller, so that it reaches the other one. Here $2 \\times 2 = 4$, so scale $B : C$.",
+     "size": 44,
+     "colour": "#0f172a",
+     "bold": true,
+     "step": 1,
+     "id": "cr-disc-which-5"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 100,
+     "w": 640,
+     "h": 50,
+     "text": "QUESTION",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 2,
+     "id": "cr-disc-which-6"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 170,
+     "w": 640,
+     "h": 260,
+     "text": "Write $A : B : C$.",
+     "size": 52,
+     "colour": "#0f172a",
+     "step": 2,
+     "id": "cr-disc-which-7"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 520,
+     "w": 640,
+     "h": 50,
+     "text": "ANSWER",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 3,
+     "id": "cr-disc-which-8"
+    },
+    {
+     "kind": "maths",
+     "x": 860,
+     "y": 580,
+     "w": 640,
+     "h": 200,
+     "latex": "3 : 4 : 14",
+     "size": 96,
+     "colour": "#1e3a8a",
+     "align": "left",
+     "step": 3,
+     "id": "cr-disc-which-9"
+    }
+   ],
+   "built": "xot3gl"
+  },
+  {
+   "id": "cr-set-2",
+   "family": "practice",
+   "title": "Scale one ratio",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "size": 46,
+     "items": [
+      {
+       "version": 2,
+       "id": "cr-s2-1",
+       "title": "A : B = 4 : 3 B : C = 6 : 5 Write A : B : C in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $4 : 3$",
+        "B : C = $6 : 5$",
+        "Write A : B : C in its simplest form."
+       ],
+       "answer": [
+        "$8 : 6 : 5$"
+       ],
+       "explanation": [
+        "Write A : B = 4 : 3\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"3\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 6 : 5\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"3\",\" \"],[\" \",\"6\",\"5\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1]]}",
+        "Multiply every part by 2, so B becomes 6\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"3\",\" \"],[\" \",\"6\",\"5\"],[\"8\",\"6\",\" \"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1],[1,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"3\",\" \"],[\" \",\"6\",\"5\"],[\"8\",\"6\",\" \"],[\"8\",\"6\",\"5\"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[2,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s2-2",
+       "title": "cats : dogs = 5 : 6 dogs : rabbits = 3 : 7 Write cats : dogs : rabbits in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "cats : dogs = $5 : 6$",
+        "dogs : rabbits = $3 : 7$",
+        "Write cats : dogs : rabbits in its simplest form."
+       ],
+       "answer": [
+        "$5 : 6 : 14$"
+       ],
+       "explanation": [
+        "Write cats : dogs = 5 : 6\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\"],\"rows\":[[\"5\",\"6\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Write dogs : rabbits = 3 : 7\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\"],\"rows\":[[\"5\",\"6\",\" \"],[\" \",\"3\",\"7\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Multiply every part by 2, so dogs becomes 6\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\"],\"rows\":[[\"5\",\"6\",\" \"],[\" \",\"3\",\"7\"],[\" \",\"6\",\"14\"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[1,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[0,1],[2,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\"],\"rows\":[[\"5\",\"6\",\" \"],[\" \",\"3\",\"7\"],[\" \",\"6\",\"14\"],[\"5\",\"6\",\"14\"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[1,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[0,1],[2,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s2-3",
+       "title": "A : B = 7 : 9 C : B = 4 : 3 Write A : B : C in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $7 : 9$",
+        "C : B = $4 : 3$",
+        "Write A : B : C in its simplest form."
+       ],
+       "answer": [
+        "$7 : 9 : 12$"
+       ],
+       "explanation": [
+        "Write A : B = 7 : 9\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"7\",\"9\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Write C : B = 4 : 3\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"7\",\"9\",\" \"],[\" \",\"3\",\"4\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Multiply every part by 3, so B becomes 9\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"7\",\"9\",\" \"],[\" \",\"3\",\"4\"],[\" \",\"9\",\"12\"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[1,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[0,1],[2,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"7\",\"9\",\" \"],[\" \",\"3\",\"4\"],[\" \",\"9\",\"12\"],[\"7\",\"9\",\"12\"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[1,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[0,1],[2,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s2-4",
+       "title": "A : B = 3 : 4 B : C = 8 : 6 Write A : B : C in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $3 : 4$",
+        "B : C = $8 : 6$",
+        "Write A : B : C in its simplest form."
+       ],
+       "answer": [
+        "$3 : 4 : 3$"
+       ],
+       "explanation": [
+        "Write A : B = 3 : 4\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"4\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 8 : 6\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"8\",\"6\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1]]}",
+        "Multiply every part by 2, so B becomes 8\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"8\",\"6\"],[\"6\",\"8\",\" \"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1],[1,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"8\",\"6\"],[\"6\",\"8\",\" \"],[\"6\",\"8\",\"6\"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1],[1,1]]}",
+        "Every part divides by 2: simplest form\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"8\",\"6\"],[\"6\",\"8\",\" \"],[\"6\",\"8\",\"6\"],[\"3\",\"4\",\"3\"]],\"operations\":[\"\\\\times 2\",\"\\\\div 2\"],\"grow\":true,\"spans\":[[0,2],[3,4]],\"opSides\":[\"left\",\"left\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s2-5",
+       "title": "A : C = 5 : 2 B : C = 3 : 8 Write B : A : C in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : C = $5 : 2$",
+        "B : C = $3 : 8$",
+        "Write B : A : C in its simplest form."
+       ],
+       "answer": [
+        "$3 : 20 : 8$"
+       ],
+       "explanation": [
+        "Write A : C = 5 : 2\n@ratiotable {\"headers\":[\"B\",\"A\",\"C\"],\"rows\":[[\" \",\"5\",\"2\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 3 : 8\n@ratiotable {\"headers\":[\"B\",\"A\",\"C\"],\"rows\":[[\" \",\"5\",\"2\"],[\"3\",\" \",\"8\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,2]]}",
+        "Multiply every part by 4, so C becomes 8\n@ratiotable {\"headers\":[\"B\",\"A\",\"C\"],\"rows\":[[\" \",\"5\",\"2\"],[\"3\",\" \",\"8\"],[\" \",\"20\",\"8\"]],\"operations\":[\"\\\\times 4\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,2],[1,2]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"B\",\"A\",\"C\"],\"rows\":[[\" \",\"5\",\"2\"],[\"3\",\" \",\"8\"],[\" \",\"20\",\"8\"],[\"3\",\"20\",\"8\"]],\"operations\":[\"\\\\times 4\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[2,2],[1,2]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s2-6",
+       "title": "A : B = 4 : 1 B : C = 5 : 3 Write A : B : C in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $4 : 1$",
+        "B : C = $5 : 3$",
+        "Write A : B : C in its simplest form."
+       ],
+       "answer": [
+        "$20 : 5 : 3$"
+       ],
+       "explanation": [
+        "Write A : B = 4 : 1\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"1\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 5 : 3\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"1\",\" \"],[\" \",\"5\",\"3\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1]]}",
+        "Multiply every part by 5, so B becomes 5\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"1\",\" \"],[\" \",\"5\",\"3\"],[\"20\",\"5\",\" \"]],\"operations\":[\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1],[1,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"1\",\" \"],[\" \",\"5\",\"3\"],[\"20\",\"5\",\" \"],[\"20\",\"5\",\"3\"]],\"operations\":[\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[2,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s2-7",
+       "title": "A : B = 2 : 3 B : C = 6 : 10 C : D = 5 : 3 Write A : B : C : D in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $2 : 3$",
+        "B : C = $6 : 10$",
+        "C : D = $5 : 3$",
+        "Write A : B : C : D in its simplest form."
+       ],
+       "answer": [
+        "$2 : 3 : 5 : 3$"
+       ],
+       "explanation": [
+        "Write A : B = 2 : 3\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"2\",\"3\",\" \",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 6 : 10\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"6\",\"10\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1],[1,2]]}",
+        "Write C : D = 5 : 3\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"6\",\"10\",\" \"],[\" \",\" \",\"5\",\"3\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1],[1,2]]}",
+        "Multiply every part by 2, so B becomes 6\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"6\",\"10\",\" \"],[\" \",\" \",\"5\",\"3\"],[\"4\",\"6\",\" \",\" \"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,3]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[3,1],[1,1],[1,2]]}",
+        "Multiply every part by 2, so C becomes 10\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"6\",\"10\",\" \"],[\" \",\" \",\"5\",\"3\"],[\"4\",\"6\",\" \",\" \"],[\" \",\" \",\"10\",\"6\"]],\"operations\":[\"\\\\times 2\",\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,3],[2,4]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[3,1],[1,1],[1,2],[4,2]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"6\",\"10\",\" \"],[\" \",\" \",\"5\",\"3\"],[\"4\",\"6\",\" \",\" \"],[\" \",\" \",\"10\",\"6\"],[\"4\",\"6\",\"10\",\"6\"]],\"operations\":[\"\\\\times 2\",\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,3],[2,4]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[3,1],[1,1],[1,2],[4,2]]}",
+        "Every part divides by 2: simplest form\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"6\",\"10\",\" \"],[\" \",\" \",\"5\",\"3\"],[\"4\",\"6\",\" \",\" \"],[\" \",\" \",\"10\",\"6\"],[\"4\",\"6\",\"10\",\"6\"],[\"2\",\"3\",\"5\",\"3\"]],\"operations\":[\"\\\\times 2\",\"\\\\times 2\",\"\\\\div 2\"],\"grow\":true,\"spans\":[[0,3],[2,4],[5,6]],\"opSides\":[\"left\",\"right\",\"left\"],\"lanes\":[0,0,0],\"emphasis\":[6],\"marks\":[[3,1],[1,1],[1,2],[4,2]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "cr-set-2-1"
+    }
+   ],
+   "brief": "Scaling one ratio so the shared part matches, then joining (and simplifying when the joined ratio has a common factor). Which ratio to scale varies, as does the order the ratios are written; the stretch has three ratios.",
+   "built": "1xvwnzs"
+  },
+  {
+   "id": "cr-gen-2",
+   "family": "practice",
+   "title": "Whiteboards: scale one ratio",
+   "els": [
+    {
+     "id": "cr-gen-2-1",
+     "kind": "generator",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "tool": "ratio-manipulation",
+     "preset": {
+      "sub": "combiningRatios",
+      "level": "level2"
+     },
+     "seed": 12,
+     "presentation": "whiteboard",
+     "visualiser": true
+    }
+   ],
+   "brief": "The tool at Level 2, Any Order: one or two ratios scaled to a value the other already has; some ratios are not in simplest form.",
+   "built": "1y2hexx"
+  },
+  {
+   "id": "cr-book-1",
+   "family": "retrieval",
+   "title": "Book work",
+   "els": [
+    {
+     "kind": "text",
+     "x": 60,
+     "y": 46,
+     "w": 1480,
+     "h": 64,
+     "text": "Copy into books and combine. Give each answer in its simplest form.",
+     "size": 38,
+     "colour": "#64748b",
+     "id": "cr-book-1-1"
+    },
+    {
+     "kind": "grid",
+     "x": 60,
+     "y": 124,
+     "w": 1480,
+     "h": 748,
+     "bank": [],
+     "items": [
+      {
+       "version": 2,
+       "id": "cr-b1-1",
+       "title": "A : B = 3 : 2 B : C = 4 : 9 Write A : B : C.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $3 : 2$",
+        "B : C = $4 : 9$",
+        "Write A : B : C."
+       ],
+       "answer": [
+        "$6 : 4 : 9$"
+       ],
+       "explanation": [
+        "Write A : B = 3 : 2\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"2\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 4 : 9\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"2\",\" \"],[\" \",\"4\",\"9\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1]]}",
+        "Multiply every part by 2, so B becomes 4\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"2\",\" \"],[\" \",\"4\",\"9\"],[\"6\",\"4\",\" \"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1],[1,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"2\",\" \"],[\" \",\"4\",\"9\"],[\"6\",\"4\",\" \"],[\"6\",\"4\",\"9\"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[2,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b1-2",
+       "title": "A : B = 7 : 4 B : C = 2 : 5 Write A : B : C.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $7 : 4$",
+        "B : C = $2 : 5$",
+        "Write A : B : C."
+       ],
+       "answer": [
+        "$7 : 4 : 10$"
+       ],
+       "explanation": [
+        "Write A : B = 7 : 4\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"7\",\"4\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Write B : C = 2 : 5\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"7\",\"4\",\" \"],[\" \",\"2\",\"5\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Multiply every part by 2, so B becomes 4\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"7\",\"4\",\" \"],[\" \",\"2\",\"5\"],[\" \",\"4\",\"10\"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[1,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[0,1],[2,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"7\",\"4\",\" \"],[\" \",\"2\",\"5\"],[\" \",\"4\",\"10\"],[\"7\",\"4\",\"10\"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[1,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[0,1],[2,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b1-3",
+       "title": "B : A = 3 : 5 B : C = 9 : 4 Write A : B : C.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "B : A = $3 : 5$",
+        "B : C = $9 : 4$",
+        "Write A : B : C."
+       ],
+       "answer": [
+        "$15 : 9 : 4$"
+       ],
+       "explanation": [
+        "Write B : A = 3 : 5\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"5\",\"3\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 9 : 4\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"5\",\"3\",\" \"],[\" \",\"9\",\"4\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1]]}",
+        "Multiply every part by 3, so B becomes 9\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"5\",\"3\",\" \"],[\" \",\"9\",\"4\"],[\"15\",\"9\",\" \"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1],[1,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"5\",\"3\",\" \"],[\" \",\"9\",\"4\"],[\"15\",\"9\",\" \"],[\"15\",\"9\",\"4\"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[2,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b1-4",
+       "title": "red : blue = 7 : 2 blue : green = 8 : 5 Write red : blue : green.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "red : blue = $7 : 2$",
+        "blue : green = $8 : 5$",
+        "Write red : blue : green."
+       ],
+       "answer": [
+        "$28 : 8 : 5$"
+       ],
+       "explanation": [
+        "Write red : blue = 7 : 2\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"7\",\"2\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write blue : green = 8 : 5\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"7\",\"2\",\" \"],[\" \",\"8\",\"5\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1]]}",
+        "Multiply every part by 4, so blue becomes 8\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"7\",\"2\",\" \"],[\" \",\"8\",\"5\"],[\"28\",\"8\",\" \"]],\"operations\":[\"\\\\times 4\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1],[1,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"7\",\"2\",\" \"],[\" \",\"8\",\"5\"],[\"28\",\"8\",\" \"],[\"28\",\"8\",\"5\"]],\"operations\":[\"\\\\times 4\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[2,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b1-5",
+       "title": "A : B = 4 : 6 B : C = 18 : 5 Write A : B : C.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $4 : 6$",
+        "B : C = $18 : 5$",
+        "Write A : B : C."
+       ],
+       "answer": [
+        "$12 : 18 : 5$"
+       ],
+       "explanation": [
+        "Write A : B = 4 : 6\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"6\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 18 : 5\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"6\",\" \"],[\" \",\"18\",\"5\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1]]}",
+        "Multiply every part by 3, so B becomes 18\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"6\",\" \"],[\" \",\"18\",\"5\"],[\"12\",\"18\",\" \"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1],[1,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"6\",\" \"],[\" \",\"18\",\"5\"],[\"12\",\"18\",\" \"],[\"12\",\"18\",\"5\"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[2,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b1-6",
+       "title": "A : B = 5 : 3 B : C = 6 : 4 Write A : B : C.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $5 : 3$",
+        "B : C = $6 : 4$",
+        "Write A : B : C."
+       ],
+       "answer": [
+        "$5 : 3 : 2$"
+       ],
+       "explanation": [
+        "Write A : B = 5 : 3\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"5\",\"3\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 6 : 4\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"5\",\"3\",\" \"],[\" \",\"6\",\"4\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1]]}",
+        "Multiply every part by 2, so B becomes 6\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"5\",\"3\",\" \"],[\" \",\"6\",\"4\"],[\"10\",\"6\",\" \"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1],[1,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"5\",\"3\",\" \"],[\" \",\"6\",\"4\"],[\"10\",\"6\",\" \"],[\"10\",\"6\",\"4\"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1],[1,1]]}",
+        "Every part divides by 2: simplest form\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"5\",\"3\",\" \"],[\" \",\"6\",\"4\"],[\"10\",\"6\",\" \"],[\"10\",\"6\",\"4\"],[\"5\",\"3\",\"2\"]],\"operations\":[\"\\\\times 2\",\"\\\\div 2\"],\"grow\":true,\"spans\":[[0,2],[3,4]],\"opSides\":[\"left\",\"left\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b1-7",
+       "title": "A : C = 3 : 2 B : C = 5 : 6 Write A : B : C.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : C = $3 : 2$",
+        "B : C = $5 : 6$",
+        "Write A : B : C."
+       ],
+       "answer": [
+        "$9 : 5 : 6$"
+       ],
+       "explanation": [
+        "Write A : C = 3 : 2\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\" \",\"2\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 5 : 6\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\" \",\"2\"],[\" \",\"5\",\"6\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,2]]}",
+        "Multiply every part by 3, so C becomes 6\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\" \",\"2\"],[\" \",\"5\",\"6\"],[\"9\",\" \",\"6\"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,2],[1,2]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\" \",\"2\"],[\" \",\"5\",\"6\"],[\"9\",\" \",\"6\"],[\"9\",\"5\",\"6\"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[2,2],[1,2]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b1-8",
+       "title": "C : B = 7 : 5 A : B = 2 : 10 Write A : B : C.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "C : B = $7 : 5$",
+        "A : B = $2 : 10$",
+        "Write A : B : C."
+       ],
+       "answer": [
+        "$1 : 5 : 7$"
+       ],
+       "explanation": [
+        "Write C : B = 7 : 5\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\" \",\"5\",\"7\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write A : B = 2 : 10\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\" \",\"5\",\"7\"],[\"2\",\"10\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1]]}",
+        "Multiply every part by 2, so B becomes 10\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\" \",\"5\",\"7\"],[\"2\",\"10\",\" \"],[\" \",\"10\",\"14\"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1],[1,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\" \",\"5\",\"7\"],[\"2\",\"10\",\" \"],[\" \",\"10\",\"14\"],[\"2\",\"10\",\"14\"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1],[1,1]]}",
+        "Every part divides by 2: simplest form\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\" \",\"5\",\"7\"],[\"2\",\"10\",\" \"],[\" \",\"10\",\"14\"],[\"2\",\"10\",\"14\"],[\"1\",\"5\",\"7\"]],\"operations\":[\"\\\\times 2\",\"\\\\div 2\"],\"grow\":true,\"spans\":[[0,2],[3,4]],\"opSides\":[\"left\",\"left\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b1-9",
+       "title": "A : B = 6 : 5 B : C = 10 : 7 Write C : A : B.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $6 : 5$",
+        "B : C = $10 : 7$",
+        "Write C : A : B."
+       ],
+       "answer": [
+        "$7 : 12 : 10$"
+       ],
+       "explanation": [
+        "Write A : B = 6 : 5\n@ratiotable {\"headers\":[\"C\",\"A\",\"B\"],\"rows\":[[\" \",\"6\",\"5\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 10 : 7\n@ratiotable {\"headers\":[\"C\",\"A\",\"B\"],\"rows\":[[\" \",\"6\",\"5\"],[\"7\",\" \",\"10\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,2]]}",
+        "Multiply every part by 2, so B becomes 10\n@ratiotable {\"headers\":[\"C\",\"A\",\"B\"],\"rows\":[[\" \",\"6\",\"5\"],[\"7\",\" \",\"10\"],[\" \",\"12\",\"10\"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,2],[1,2]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"C\",\"A\",\"B\"],\"rows\":[[\" \",\"6\",\"5\"],[\"7\",\" \",\"10\"],[\" \",\"12\",\"10\"],[\"7\",\"12\",\"10\"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[2,2],[1,2]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b1-10",
+       "title": "B : A = 2 : 3 B : C = 8 : 5 Write A : B : C.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "B : A = $2 : 3$",
+        "B : C = $8 : 5$",
+        "Write A : B : C."
+       ],
+       "answer": [
+        "$12 : 8 : 5$"
+       ],
+       "explanation": [
+        "Write B : A = 2 : 3\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"2\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 8 : 5\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"2\",\" \"],[\" \",\"8\",\"5\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1]]}",
+        "Multiply every part by 4, so B becomes 8\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"2\",\" \"],[\" \",\"8\",\"5\"],[\"12\",\"8\",\" \"]],\"operations\":[\"\\\\times 4\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1],[1,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"2\",\" \"],[\" \",\"8\",\"5\"],[\"12\",\"8\",\" \"],[\"12\",\"8\",\"5\"]],\"operations\":[\"\\\\times 4\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[2,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b1-11",
+       "title": "A : B = 2 : 9 B : C = 3 : 4 Write A : B : C.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $2 : 9$",
+        "B : C = $3 : 4$",
+        "Write A : B : C."
+       ],
+       "answer": [
+        "$2 : 9 : 12$"
+       ],
+       "explanation": [
+        "Write A : B = 2 : 9\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\"9\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Write B : C = 3 : 4\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\"9\",\" \"],[\" \",\"3\",\"4\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Multiply every part by 3, so B becomes 9\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\"9\",\" \"],[\" \",\"3\",\"4\"],[\" \",\"9\",\"12\"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[1,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[0,1],[2,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\"9\",\" \"],[\" \",\"3\",\"4\"],[\" \",\"9\",\"12\"],[\"2\",\"9\",\"12\"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[1,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[0,1],[2,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b1-12",
+       "title": "B : A = 3 : 4 B : C = 6 : 5 D : B = 7 : 3 Write A : B : C : D.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "B : A = $3 : 4$",
+        "B : C = $6 : 5$",
+        "D : B = $7 : 3$",
+        "Write A : B : C : D."
+       ],
+       "answer": [
+        "$8 : 6 : 5 : 14$"
+       ],
+       "explanation": [
+        "Write B : A = 3 : 4\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"4\",\"3\",\" \",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 6 : 5\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"4\",\"3\",\" \",\" \"],[\" \",\"6\",\"5\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1]]}",
+        "Write D : B = 7 : 3\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"4\",\"3\",\" \",\" \"],[\" \",\"6\",\"5\",\" \"],[\" \",\"3\",\" \",\"7\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1]]}",
+        "Multiply every part by 2, so B becomes 6\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"4\",\"3\",\" \",\" \"],[\" \",\"6\",\"5\",\" \"],[\" \",\"3\",\" \",\"7\"],[\"8\",\"6\",\" \",\" \"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,3]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[3,1],[1,1]]}",
+        "Multiply every part by 2, so B becomes 6\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"4\",\"3\",\" \",\" \"],[\" \",\"6\",\"5\",\" \"],[\" \",\"3\",\" \",\"7\"],[\"8\",\"6\",\" \",\" \"],[\" \",\"6\",\" \",\"14\"]],\"operations\":[\"\\\\times 2\",\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,3],[2,4]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[3,1],[1,1],[4,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"4\",\"3\",\" \",\" \"],[\" \",\"6\",\"5\",\" \"],[\" \",\"3\",\" \",\"7\"],[\"8\",\"6\",\" \",\" \"],[\" \",\"6\",\" \",\"14\"],[\"8\",\"6\",\"5\",\"14\"]],\"operations\":[\"\\\\times 2\",\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,3],[2,4]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[5],\"marks\":[[3,1],[1,1],[4,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "cols": 3,
+     "id": "cr-book-1-2"
+    }
+   ],
+   "built": "14ku93w"
+  },
+  {
+   "id": "cr-depth-1",
+   "family": "depth",
+   "title": "Make B match",
+   "els": [
+    {
+     "kind": "depth",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "tool": "ratio-manipulation",
+     "item": "cr-add-gap",
+     "id": "cr-depth-1-1"
+    }
+   ],
+   "built": "1k90vjm"
+  },
+  {
+   "id": "cr-depth-2",
+   "family": "depth",
+   "title": "Move the letters",
+   "els": [
+    {
+     "kind": "depth",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "tool": "ratio-manipulation",
+     "item": "cr-reorder",
+     "id": "cr-depth-2-1"
+    }
+   ],
+   "built": "1icj1on"
+  },
+  {
+   "id": "cr-d-both",
+   "family": "structure",
+   "title": "Scaling both ratios",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 330,
+     "w": 1400,
+     "h": 150,
+     "text": "Scaling both ratios",
+     "size": 96,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "cr-d-both-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 500,
+     "w": 1400,
+     "h": 80,
+     "text": "No whole number gets from one shared part to the other",
+     "size": 48,
+     "colour": "#64748b",
+     "align": "center",
+     "id": "cr-d-both-2"
+    }
+   ],
+   "built": "1lfz7i8"
+  },
+  {
+   "id": "cr-disc-both",
+   "family": "discussion",
+   "title": "Discuss",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 660,
+     "h": 50,
+     "text": "DISCUSS",
+     "size": 30,
+     "colour": "#be185d",
+     "bold": true,
+     "id": "cr-disc-both-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 170,
+     "w": 660,
+     "h": 300,
+     "text": "$A : B = 5 : 3$ and $B : C = 4 : 7$. $B$ is $3$ in one ratio and $4$ in the other. No whole number takes $3$ to $4$. What could $B$ be in both?",
+     "size": 48,
+     "colour": "#0f172a",
+     "id": "cr-disc-both-2"
+    },
+    {
+     "kind": "line",
+     "x": 800,
+     "y": 100,
+     "w": 0,
+     "h": 720,
+     "colour": "#e2e8f0",
+     "width": 4,
+     "id": "cr-disc-both-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 520,
+     "w": 660,
+     "h": 50,
+     "text": "KEY POINT",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 1,
+     "id": "cr-disc-both-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 580,
+     "w": 660,
+     "h": 260,
+     "text": "$B$ can be any number that both $3$ and $4$ go into. The multiples of $3$ are $3, 6, 9, 12$ and the multiples of $4$ are $4, 8, 12$. The smallest in both lists is $12$.",
+     "size": 44,
+     "colour": "#0f172a",
+     "bold": true,
+     "step": 1,
+     "id": "cr-disc-both-5"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 100,
+     "w": 640,
+     "h": 50,
+     "text": "QUESTION",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 2,
+     "id": "cr-disc-both-6"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 170,
+     "w": 640,
+     "h": 260,
+     "text": "Write $A : B : C$.",
+     "size": 52,
+     "colour": "#0f172a",
+     "step": 2,
+     "id": "cr-disc-both-7"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 520,
+     "w": 640,
+     "h": 50,
+     "text": "ANSWER",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 3,
+     "id": "cr-disc-both-8"
+    },
+    {
+     "kind": "maths",
+     "x": 860,
+     "y": 580,
+     "w": 640,
+     "h": 200,
+     "latex": "20 : 12 : 21",
+     "size": 96,
+     "colour": "#1e3a8a",
+     "align": "left",
+     "step": 3,
+     "id": "cr-disc-both-9"
+    }
+   ],
+   "built": "146qwxr"
+  },
+  {
+   "id": "cr-board-both",
+   "family": "teach",
+   "title": "Scale both ratios",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Scale both ratios",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "cr-board-both-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 165,
+     "w": 1400,
+     "h": 60,
+     "text": "Make $B$ the same in both ratios, then join them.",
+     "size": 40,
+     "colour": "#64748b",
+     "id": "cr-board-both-2"
+    },
+    {
+     "kind": "ratioTable",
+     "x": 200,
+     "y": 250,
+     "w": 1200,
+     "h": 580,
+     "table": {
+      "headers": [
+       "A",
+       "B",
+       "C"
+      ],
+      "given": 1,
+      "rows": [
+       [
+        "2",
+        "5",
+        " "
+       ],
+       [
+        " ",
+        "3",
+        "4"
+       ],
+       [
+        "6",
+        "15",
+        " "
+       ],
+       [
+        " ",
+        "15",
+        "20"
+       ],
+       [
+        "6",
+        "15",
+        "20"
+       ]
+      ],
+      "operations": [
+       "\\times 3",
+       "\\times 5"
+      ],
+      "spans": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      "sides": [
+       "left",
+       "right"
+      ],
+      "emphasis": [
+       4
+      ],
+      "marks": [
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     },
+     "fill": "filled",
+     "size": 60,
+     "staged": true,
+     "id": "cr-board-both-3"
+    }
+   ],
+   "built": "pwc4tb"
+  },
+  {
+   "id": "cr-set-3",
+   "family": "practice",
+   "title": "Scale both ratios",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "size": 46,
+     "items": [
+      {
+       "version": 2,
+       "id": "cr-s3-1",
+       "title": "A : B = 4 : 5 B : C = 3 : 8 Write A : B : C in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $4 : 5$",
+        "B : C = $3 : 8$",
+        "Write A : B : C in its simplest form."
+       ],
+       "answer": [
+        "$12 : 15 : 40$"
+       ],
+       "explanation": [
+        "Write A : B = 4 : 5\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"5\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 3 : 8\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"5\",\" \"],[\" \",\"3\",\"8\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "3 and 5 both go into 15. Multiply every part by 3, so B becomes 15\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"5\",\" \"],[\" \",\"3\",\"8\"],[\"12\",\"15\",\" \"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1]]}",
+        "Multiply every part by 5, so B becomes 15\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"5\",\" \"],[\" \",\"3\",\"8\"],[\"12\",\"15\",\" \"],[\" \",\"15\",\"40\"]],\"operations\":[\"\\\\times 3\",\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,1],[3,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"5\",\" \"],[\" \",\"3\",\"8\"],[\"12\",\"15\",\" \"],[\" \",\"15\",\"40\"],[\"12\",\"15\",\"40\"]],\"operations\":[\"\\\\times 3\",\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[3,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s3-2",
+       "title": "B : A = 3 : 2 B : C = 4 : 5 Write A : B : C in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "B : A = $3 : 2$",
+        "B : C = $4 : 5$",
+        "Write A : B : C in its simplest form."
+       ],
+       "answer": [
+        "$8 : 12 : 15$"
+       ],
+       "explanation": [
+        "Write B : A = 3 : 2\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\"3\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 4 : 5\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\"3\",\" \"],[\" \",\"4\",\"5\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "3 and 4 both go into 12. Multiply every part by 4, so B becomes 12\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\"3\",\" \"],[\" \",\"4\",\"5\"],[\"8\",\"12\",\" \"]],\"operations\":[\"\\\\times 4\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1]]}",
+        "Multiply every part by 3, so B becomes 12\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\"3\",\" \"],[\" \",\"4\",\"5\"],[\"8\",\"12\",\" \"],[\" \",\"12\",\"15\"]],\"operations\":[\"\\\\times 4\",\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,1],[3,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\"3\",\" \"],[\" \",\"4\",\"5\"],[\"8\",\"12\",\" \"],[\" \",\"12\",\"15\"],[\"8\",\"12\",\"15\"]],\"operations\":[\"\\\\times 4\",\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[3,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s3-3",
+       "title": "A : B = 3 : 4 B : C = 5 : 7 Write A : B : C in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $3 : 4$",
+        "B : C = $5 : 7$",
+        "Write A : B : C in its simplest form."
+       ],
+       "answer": [
+        "$15 : 20 : 28$"
+       ],
+       "explanation": [
+        "Write A : B = 3 : 4\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"4\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 5 : 7\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"5\",\"7\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "4 and 5 both go into 20. Multiply every part by 5, so B becomes 20\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"5\",\"7\"],[\"15\",\"20\",\" \"]],\"operations\":[\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1]]}",
+        "Multiply every part by 4, so B becomes 20\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"5\",\"7\"],[\"15\",\"20\",\" \"],[\" \",\"20\",\"28\"]],\"operations\":[\"\\\\times 5\",\"\\\\times 4\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,1],[3,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"5\",\"7\"],[\"15\",\"20\",\" \"],[\" \",\"20\",\"28\"],[\"15\",\"20\",\"28\"]],\"operations\":[\"\\\\times 5\",\"\\\\times 4\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[3,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s3-4",
+       "title": "A : B = 5 : 2 C : B = 4 : 9 Write A : B : C in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $5 : 2$",
+        "C : B = $4 : 9$",
+        "Write A : B : C in its simplest form."
+       ],
+       "answer": [
+        "$45 : 18 : 8$"
+       ],
+       "explanation": [
+        "Write A : B = 5 : 2\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"5\",\"2\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write C : B = 4 : 9\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"5\",\"2\",\" \"],[\" \",\"9\",\"4\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "2 and 9 both go into 18. Multiply every part by 9, so B becomes 18\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"5\",\"2\",\" \"],[\" \",\"9\",\"4\"],[\"45\",\"18\",\" \"]],\"operations\":[\"\\\\times 9\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1]]}",
+        "Multiply every part by 2, so B becomes 18\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"5\",\"2\",\" \"],[\" \",\"9\",\"4\"],[\"45\",\"18\",\" \"],[\" \",\"18\",\"8\"]],\"operations\":[\"\\\\times 9\",\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,1],[3,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"5\",\"2\",\" \"],[\" \",\"9\",\"4\"],[\"45\",\"18\",\" \"],[\" \",\"18\",\"8\"],[\"45\",\"18\",\"8\"]],\"operations\":[\"\\\\times 9\",\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[3,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s3-5",
+       "title": "A : B = 2 : 7 B : C = 3 : 5 Write C : B : A in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $2 : 7$",
+        "B : C = $3 : 5$",
+        "Write C : B : A in its simplest form."
+       ],
+       "answer": [
+        "$35 : 21 : 6$"
+       ],
+       "explanation": [
+        "Write A : B = 2 : 7\n@ratiotable {\"headers\":[\"C\",\"B\",\"A\"],\"rows\":[[\" \",\"7\",\"2\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 3 : 5\n@ratiotable {\"headers\":[\"C\",\"B\",\"A\"],\"rows\":[[\" \",\"7\",\"2\"],[\"5\",\"3\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "3 and 7 both go into 21. Multiply every part by 3, so B becomes 21\n@ratiotable {\"headers\":[\"C\",\"B\",\"A\"],\"rows\":[[\" \",\"7\",\"2\"],[\"5\",\"3\",\" \"],[\" \",\"21\",\"6\"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1]]}",
+        "Multiply every part by 7, so B becomes 21\n@ratiotable {\"headers\":[\"C\",\"B\",\"A\"],\"rows\":[[\" \",\"7\",\"2\"],[\"5\",\"3\",\" \"],[\" \",\"21\",\"6\"],[\"35\",\"21\",\" \"]],\"operations\":[\"\\\\times 3\",\"\\\\times 7\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,1],[3,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"C\",\"B\",\"A\"],\"rows\":[[\" \",\"7\",\"2\"],[\"5\",\"3\",\" \"],[\" \",\"21\",\"6\"],[\"35\",\"21\",\" \"],[\"35\",\"21\",\"6\"]],\"operations\":[\"\\\\times 3\",\"\\\\times 7\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[3,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s3-6",
+       "title": "cats : dogs = 2 : 5 dogs : rabbits = 7 : 3 Write cats : dogs : rabbits in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "cats : dogs = $2 : 5$",
+        "dogs : rabbits = $7 : 3$",
+        "Write cats : dogs : rabbits in its simplest form."
+       ],
+       "answer": [
+        "$14 : 35 : 15$"
+       ],
+       "explanation": [
+        "Write cats : dogs = 2 : 5\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\"],\"rows\":[[\"2\",\"5\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write dogs : rabbits = 7 : 3\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\"],\"rows\":[[\"2\",\"5\",\" \"],[\" \",\"7\",\"3\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "5 and 7 both go into 35. Multiply every part by 7, so dogs becomes 35\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\"],\"rows\":[[\"2\",\"5\",\" \"],[\" \",\"7\",\"3\"],[\"14\",\"35\",\" \"]],\"operations\":[\"\\\\times 7\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1]]}",
+        "Multiply every part by 5, so dogs becomes 35\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\"],\"rows\":[[\"2\",\"5\",\" \"],[\" \",\"7\",\"3\"],[\"14\",\"35\",\" \"],[\" \",\"35\",\"15\"]],\"operations\":[\"\\\\times 7\",\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,1],[3,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\"],\"rows\":[[\"2\",\"5\",\" \"],[\" \",\"7\",\"3\"],[\"14\",\"35\",\" \"],[\" \",\"35\",\"15\"],[\"14\",\"35\",\"15\"]],\"operations\":[\"\\\\times 7\",\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[3,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s3-7",
+       "title": "A : B = 2 : 3 B : C = 4 : 5 C : D = 3 : 7 Write A : B : C : D in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $2 : 3$",
+        "B : C = $4 : 5$",
+        "C : D = $3 : 7$",
+        "Write A : B : C : D in its simplest form."
+       ],
+       "answer": [
+        "$8 : 12 : 15 : 35$"
+       ],
+       "explanation": [
+        "Write A : B = 2 : 3\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"2\",\"3\",\" \",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 4 : 5\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"4\",\"5\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write C : D = 3 : 7\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"4\",\"5\",\" \"],[\" \",\" \",\"3\",\"7\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Multiply every part by 4, so B becomes 12\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"4\",\"5\",\" \"],[\" \",\" \",\"3\",\"7\"],[\"8\",\"12\",\" \",\" \"]],\"operations\":[\"\\\\times 4\"],\"grow\":true,\"spans\":[[0,3]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[3,1]]}",
+        "Multiply every part by 3, so B becomes 12 and C becomes 15\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"4\",\"5\",\" \"],[\" \",\" \",\"3\",\"7\"],[\"8\",\"12\",\" \",\" \"],[\" \",\"12\",\"15\",\" \"]],\"operations\":[\"\\\\times 4\",\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,3],[1,4]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[3,1],[4,1],[4,2]]}",
+        "Multiply every part by 5, so C becomes 15\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"4\",\"5\",\" \"],[\" \",\" \",\"3\",\"7\"],[\"8\",\"12\",\" \",\" \"],[\" \",\"12\",\"15\",\" \"],[\" \",\" \",\"15\",\"35\"]],\"operations\":[\"\\\\times 4\",\"\\\\times 3\",\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,3],[1,4],[2,5]],\"opSides\":[\"left\",\"right\",\"left\"],\"lanes\":[0,0,1],\"emphasis\":[],\"marks\":[[3,1],[4,1],[4,2],[5,2]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"4\",\"5\",\" \"],[\" \",\" \",\"3\",\"7\"],[\"8\",\"12\",\" \",\" \"],[\" \",\"12\",\"15\",\" \"],[\" \",\" \",\"15\",\"35\"],[\"8\",\"12\",\"15\",\"35\"]],\"operations\":[\"\\\\times 4\",\"\\\\times 3\",\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,3],[1,4],[2,5]],\"opSides\":[\"left\",\"right\",\"left\"],\"lanes\":[0,0,1],\"emphasis\":[6],\"marks\":[[3,1],[4,1],[4,2],[5,2]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "cr-set-3-1"
+    }
+   ],
+   "brief": "Scaling both ratios to a common multiple of the shared parts, which have no common factor. Mixed orders as before; the stretch joins three ratios in a chain, where scaling one link changes the next.",
+   "built": "141o61f"
+  },
+  {
+   "id": "cr-gen-3",
+   "family": "practice",
+   "title": "Whiteboards: scale both ratios",
+   "els": [
+    {
+     "id": "cr-gen-3-1",
+     "kind": "generator",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "tool": "ratio-manipulation",
+     "preset": {
+      "sub": "combiningRatios",
+      "level": "level3"
+     },
+     "seed": 13,
+     "presentation": "whiteboard",
+     "visualiser": true
+    }
+   ],
+   "brief": "The tool at Level 3, Any Order: every ratio scaled to a common multiple of shared parts that have no common factor.",
+   "built": "1vr0eg4"
+  },
+  {
+   "id": "cr-book-2",
+   "family": "retrieval",
+   "title": "Book work",
+   "els": [
+    {
+     "kind": "text",
+     "x": 60,
+     "y": 46,
+     "w": 1480,
+     "h": 64,
+     "text": "Copy into books and combine. Give each answer in its simplest form.",
+     "size": 38,
+     "colour": "#64748b",
+     "id": "cr-book-2-1"
+    },
+    {
+     "kind": "grid",
+     "x": 60,
+     "y": 124,
+     "w": 1480,
+     "h": 748,
+     "bank": [],
+     "items": [
+      {
+       "version": 2,
+       "id": "cr-b2-1",
+       "title": "A : B = 5 : 7 B : C = 2 : 3 Write A : B : C.",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $5 : 7$",
+        "B : C = $2 : 3$",
+        "Write A : B : C."
+       ],
+       "answer": [
+        "$10 : 14 : 21$"
+       ],
+       "explanation": [
+        "Write A : B = 5 : 7\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"5\",\"7\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 2 : 3\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"5\",\"7\",\" \"],[\" \",\"2\",\"3\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "2 and 7 both go into 14. Multiply every part by 2, so B becomes 14\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"5\",\"7\",\" \"],[\" \",\"2\",\"3\"],[\"10\",\"14\",\" \"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1]]}",
+        "Multiply every part by 7, so B becomes 14\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"5\",\"7\",\" \"],[\" \",\"2\",\"3\"],[\"10\",\"14\",\" \"],[\" \",\"14\",\"21\"]],\"operations\":[\"\\\\times 2\",\"\\\\times 7\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,1],[3,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"5\",\"7\",\" \"],[\" \",\"2\",\"3\"],[\"10\",\"14\",\" \"],[\" \",\"14\",\"21\"],[\"10\",\"14\",\"21\"]],\"operations\":[\"\\\\times 2\",\"\\\\times 7\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[3,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b2-2",
+       "title": "A : B = 2 : 3 B : C = 4 : 7 Write A : B : C.",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $2 : 3$",
+        "B : C = $4 : 7$",
+        "Write A : B : C."
+       ],
+       "answer": [
+        "$8 : 12 : 21$"
+       ],
+       "explanation": [
+        "Write A : B = 2 : 3\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\"3\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 4 : 7\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\"3\",\" \"],[\" \",\"4\",\"7\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "3 and 4 both go into 12. Multiply every part by 4, so B becomes 12\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\"3\",\" \"],[\" \",\"4\",\"7\"],[\"8\",\"12\",\" \"]],\"operations\":[\"\\\\times 4\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1]]}",
+        "Multiply every part by 3, so B becomes 12\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\"3\",\" \"],[\" \",\"4\",\"7\"],[\"8\",\"12\",\" \"],[\" \",\"12\",\"21\"]],\"operations\":[\"\\\\times 4\",\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,1],[3,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\"3\",\" \"],[\" \",\"4\",\"7\"],[\"8\",\"12\",\" \"],[\" \",\"12\",\"21\"],[\"8\",\"12\",\"21\"]],\"operations\":[\"\\\\times 4\",\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[3,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b2-3",
+       "title": "B : A = 5 : 3 B : C = 4 : 7 Write A : B : C.",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "B : A = $5 : 3$",
+        "B : C = $4 : 7$",
+        "Write A : B : C."
+       ],
+       "answer": [
+        "$12 : 20 : 35$"
+       ],
+       "explanation": [
+        "Write B : A = 5 : 3\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"5\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 4 : 7\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"5\",\" \"],[\" \",\"4\",\"7\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "4 and 5 both go into 20. Multiply every part by 4, so B becomes 20\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"5\",\" \"],[\" \",\"4\",\"7\"],[\"12\",\"20\",\" \"]],\"operations\":[\"\\\\times 4\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1]]}",
+        "Multiply every part by 5, so B becomes 20\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"5\",\" \"],[\" \",\"4\",\"7\"],[\"12\",\"20\",\" \"],[\" \",\"20\",\"35\"]],\"operations\":[\"\\\\times 4\",\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,1],[3,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"5\",\" \"],[\" \",\"4\",\"7\"],[\"12\",\"20\",\" \"],[\" \",\"20\",\"35\"],[\"12\",\"20\",\"35\"]],\"operations\":[\"\\\\times 4\",\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[3,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b2-4",
+       "title": "cats : dogs = 3 : 2 dogs : rabbits = 5 : 3 Write cats : dogs : rabbits.",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "cats : dogs = $3 : 2$",
+        "dogs : rabbits = $5 : 3$",
+        "Write cats : dogs : rabbits."
+       ],
+       "answer": [
+        "$15 : 10 : 6$"
+       ],
+       "explanation": [
+        "Write cats : dogs = 3 : 2\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\"],\"rows\":[[\"3\",\"2\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write dogs : rabbits = 5 : 3\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\"],\"rows\":[[\"3\",\"2\",\" \"],[\" \",\"5\",\"3\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "2 and 5 both go into 10. Multiply every part by 5, so dogs becomes 10\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\"],\"rows\":[[\"3\",\"2\",\" \"],[\" \",\"5\",\"3\"],[\"15\",\"10\",\" \"]],\"operations\":[\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1]]}",
+        "Multiply every part by 2, so dogs becomes 10\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\"],\"rows\":[[\"3\",\"2\",\" \"],[\" \",\"5\",\"3\"],[\"15\",\"10\",\" \"],[\" \",\"10\",\"6\"]],\"operations\":[\"\\\\times 5\",\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,1],[3,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\"],\"rows\":[[\"3\",\"2\",\" \"],[\" \",\"5\",\"3\"],[\"15\",\"10\",\" \"],[\" \",\"10\",\"6\"],[\"15\",\"10\",\"6\"]],\"operations\":[\"\\\\times 5\",\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[3,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b2-5",
+       "title": "A : B = 4 : 5 B : C = 10 : 3 Write A : B : C.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $4 : 5$",
+        "B : C = $10 : 3$",
+        "Write A : B : C."
+       ],
+       "answer": [
+        "$8 : 10 : 3$"
+       ],
+       "explanation": [
+        "Write A : B = 4 : 5\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"5\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 10 : 3\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"5\",\" \"],[\" \",\"10\",\"3\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1]]}",
+        "Multiply every part by 2, so B becomes 10\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"5\",\" \"],[\" \",\"10\",\"3\"],[\"8\",\"10\",\" \"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1],[1,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"4\",\"5\",\" \"],[\" \",\"10\",\"3\"],[\"8\",\"10\",\" \"],[\"8\",\"10\",\"3\"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[2,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b2-6",
+       "title": "A : C = 2 : 9 B : C = 5 : 3 Write A : B : C.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : C = $2 : 9$",
+        "B : C = $5 : 3$",
+        "Write A : B : C."
+       ],
+       "answer": [
+        "$2 : 15 : 9$"
+       ],
+       "explanation": [
+        "Write A : C = 2 : 9\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\" \",\"9\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,2]]}",
+        "Write B : C = 5 : 3\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\" \",\"9\"],[\" \",\"5\",\"3\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,2]]}",
+        "Multiply every part by 3, so C becomes 9\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\" \",\"9\"],[\" \",\"5\",\"3\"],[\" \",\"15\",\"9\"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[1,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[0,2],[2,2]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"2\",\" \",\"9\"],[\" \",\"5\",\"3\"],[\" \",\"15\",\"9\"],[\"2\",\"15\",\"9\"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[1,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[0,2],[2,2]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b2-7",
+       "title": "C : B = 6 : 7 A : B = 5 : 2 Write B : C : A.",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "C : B = $6 : 7$",
+        "A : B = $5 : 2$",
+        "Write B : C : A."
+       ],
+       "answer": [
+        "$14 : 12 : 35$"
+       ],
+       "explanation": [
+        "Write C : B = 6 : 7\n@ratiotable {\"headers\":[\"B\",\"C\",\"A\"],\"rows\":[[\"7\",\"6\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write A : B = 5 : 2\n@ratiotable {\"headers\":[\"B\",\"C\",\"A\"],\"rows\":[[\"7\",\"6\",\" \"],[\"2\",\" \",\"5\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "2 and 7 both go into 14. Multiply every part by 2, so B becomes 14\n@ratiotable {\"headers\":[\"B\",\"C\",\"A\"],\"rows\":[[\"7\",\"6\",\" \"],[\"2\",\" \",\"5\"],[\"14\",\"12\",\" \"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,0]]}",
+        "Multiply every part by 7, so B becomes 14\n@ratiotable {\"headers\":[\"B\",\"C\",\"A\"],\"rows\":[[\"7\",\"6\",\" \"],[\"2\",\" \",\"5\"],[\"14\",\"12\",\" \"],[\"14\",\" \",\"35\"]],\"operations\":[\"\\\\times 2\",\"\\\\times 7\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,0],[3,0]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"B\",\"C\",\"A\"],\"rows\":[[\"7\",\"6\",\" \"],[\"2\",\" \",\"5\"],[\"14\",\"12\",\" \"],[\"14\",\" \",\"35\"],[\"14\",\"12\",\"35\"]],\"operations\":[\"\\\\times 2\",\"\\\\times 7\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,0],[3,0]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b2-8",
+       "title": "A : B = 3 : 8 B : C = 5 : 6 Write A : B : C.",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $3 : 8$",
+        "B : C = $5 : 6$",
+        "Write A : B : C."
+       ],
+       "answer": [
+        "$15 : 40 : 48$"
+       ],
+       "explanation": [
+        "Write A : B = 3 : 8\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"8\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 5 : 6\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"8\",\" \"],[\" \",\"5\",\"6\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "5 and 8 both go into 40. Multiply every part by 5, so B becomes 40\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"8\",\" \"],[\" \",\"5\",\"6\"],[\"15\",\"40\",\" \"]],\"operations\":[\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1]]}",
+        "Multiply every part by 8, so B becomes 40\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"8\",\" \"],[\" \",\"5\",\"6\"],[\"15\",\"40\",\" \"],[\" \",\"40\",\"48\"]],\"operations\":[\"\\\\times 5\",\"\\\\times 8\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,1],[3,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"3\",\"8\",\" \"],[\" \",\"5\",\"6\"],[\"15\",\"40\",\" \"],[\" \",\"40\",\"48\"],[\"15\",\"40\",\"48\"]],\"operations\":[\"\\\\times 5\",\"\\\\times 8\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[3,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b2-9",
+       "title": "A : B = 6 : 9 B : C = 3 : 2 Write A : B : C.",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $6 : 9$",
+        "B : C = $3 : 2$",
+        "Write A : B : C."
+       ],
+       "answer": [
+        "$2 : 3 : 2$"
+       ],
+       "explanation": [
+        "Write A : B = 6 : 9\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"6\",\"9\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Write B : C = 3 : 2\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"6\",\"9\",\" \"],[\" \",\"3\",\"2\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Multiply every part by 3, so B becomes 9\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"6\",\"9\",\" \"],[\" \",\"3\",\"2\"],[\" \",\"9\",\"6\"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[1,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[0,1],[2,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"6\",\"9\",\" \"],[\" \",\"3\",\"2\"],[\" \",\"9\",\"6\"],[\"6\",\"9\",\"6\"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[1,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[0,1],[2,1]]}",
+        "Every part divides by 3: simplest form\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"6\",\"9\",\" \"],[\" \",\"3\",\"2\"],[\" \",\"9\",\"6\"],[\"6\",\"9\",\"6\"],[\"2\",\"3\",\"2\"]],\"operations\":[\"\\\\times 3\",\"\\\\div 3\"],\"grow\":true,\"spans\":[[1,2],[3,4]],\"opSides\":[\"left\",\"left\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[0,1],[2,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b2-10",
+       "title": "B : A = 2 : 7 C : B = 9 : 4 Write A : B : C.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "B : A = $2 : 7$",
+        "C : B = $9 : 4$",
+        "Write A : B : C."
+       ],
+       "answer": [
+        "$14 : 4 : 9$"
+       ],
+       "explanation": [
+        "Write B : A = 2 : 7\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"7\",\"2\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write C : B = 9 : 4\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"7\",\"2\",\" \"],[\" \",\"4\",\"9\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1]]}",
+        "Multiply every part by 2, so B becomes 4\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"7\",\"2\",\" \"],[\" \",\"4\",\"9\"],[\"14\",\"4\",\" \"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1],[1,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"7\",\"2\",\" \"],[\" \",\"4\",\"9\"],[\"14\",\"4\",\" \"],[\"14\",\"4\",\"9\"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[2,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b2-11",
+       "title": "A : B = 7 : 3 B : C = 5 : 4 Write A : B : C.",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $7 : 3$",
+        "B : C = $5 : 4$",
+        "Write A : B : C."
+       ],
+       "answer": [
+        "$35 : 15 : 12$"
+       ],
+       "explanation": [
+        "Write A : B = 7 : 3\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"7\",\"3\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 5 : 4\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"7\",\"3\",\" \"],[\" \",\"5\",\"4\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "3 and 5 both go into 15. Multiply every part by 5, so B becomes 15\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"7\",\"3\",\" \"],[\" \",\"5\",\"4\"],[\"35\",\"15\",\" \"]],\"operations\":[\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1]]}",
+        "Multiply every part by 3, so B becomes 15\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"7\",\"3\",\" \"],[\" \",\"5\",\"4\"],[\"35\",\"15\",\" \"],[\" \",\"15\",\"12\"]],\"operations\":[\"\\\\times 5\",\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,1],[3,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\"],\"rows\":[[\"7\",\"3\",\" \"],[\" \",\"5\",\"4\"],[\"35\",\"15\",\" \"],[\" \",\"15\",\"12\"],[\"35\",\"15\",\"12\"]],\"operations\":[\"\\\\times 5\",\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[3,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-b2-12",
+       "title": "A : B = 3 : 2 B : C = 3 : 5 C : D = 2 : 7 Write A : B : C : D.",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "A : B = $3 : 2$",
+        "B : C = $3 : 5$",
+        "C : D = $2 : 7$",
+        "Write A : B : C : D."
+       ],
+       "answer": [
+        "$9 : 6 : 10 : 35$"
+       ],
+       "explanation": [
+        "Write A : B = 3 : 2\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"3\",\"2\",\" \",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write B : C = 3 : 5\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"3\",\"2\",\" \",\" \"],[\" \",\"3\",\"5\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write C : D = 2 : 7\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"3\",\"2\",\" \",\" \"],[\" \",\"3\",\"5\",\" \"],[\" \",\" \",\"2\",\"7\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Multiply every part by 3, so B becomes 6\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"3\",\"2\",\" \",\" \"],[\" \",\"3\",\"5\",\" \"],[\" \",\" \",\"2\",\"7\"],[\"9\",\"6\",\" \",\" \"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,3]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[3,1]]}",
+        "Multiply every part by 2, so B becomes 6 and C becomes 10\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"3\",\"2\",\" \",\" \"],[\" \",\"3\",\"5\",\" \"],[\" \",\" \",\"2\",\"7\"],[\"9\",\"6\",\" \",\" \"],[\" \",\"6\",\"10\",\" \"]],\"operations\":[\"\\\\times 3\",\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,3],[1,4]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[3,1],[4,1],[4,2]]}",
+        "Multiply every part by 5, so C becomes 10\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"3\",\"2\",\" \",\" \"],[\" \",\"3\",\"5\",\" \"],[\" \",\" \",\"2\",\"7\"],[\"9\",\"6\",\" \",\" \"],[\" \",\"6\",\"10\",\" \"],[\" \",\" \",\"10\",\"35\"]],\"operations\":[\"\\\\times 3\",\"\\\\times 2\",\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,3],[1,4],[2,5]],\"opSides\":[\"left\",\"right\",\"left\"],\"lanes\":[0,0,1],\"emphasis\":[],\"marks\":[[3,1],[4,1],[4,2],[5,2]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"A\",\"B\",\"C\",\"D\"],\"rows\":[[\"3\",\"2\",\" \",\" \"],[\" \",\"3\",\"5\",\" \"],[\" \",\" \",\"2\",\"7\"],[\"9\",\"6\",\" \",\" \"],[\" \",\"6\",\"10\",\" \"],[\" \",\" \",\"10\",\"35\"],[\"9\",\"6\",\"10\",\"35\"]],\"operations\":[\"\\\\times 3\",\"\\\\times 2\",\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,3],[1,4],[2,5]],\"opSides\":[\"left\",\"right\",\"left\"],\"lanes\":[0,0,1],\"emphasis\":[6],\"marks\":[[3,1],[4,1],[4,2],[5,2]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "cols": 3,
+     "id": "cr-book-2-2"
+    }
+   ],
+   "built": "1sy8i97"
+  },
+  {
+   "id": "cr-depth-3",
+   "family": "depth",
+   "title": "What goes wrong?",
+   "els": [
+    {
+     "kind": "depth",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "tool": "ratio-manipulation",
+     "item": "cr-own-factor",
+     "id": "cr-depth-3-1"
+    }
+   ],
+   "built": "1ejks95"
+  },
+  {
+   "id": "cr-depth-4",
+   "family": "depth",
+   "title": "Whose way works?",
+   "els": [
+    {
+     "kind": "depth",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "tool": "ratio-manipulation",
+     "item": "cr-two-ways",
+     "id": "cr-depth-4-1"
+    }
+   ],
+   "built": "btmmwk"
+  },
+  {
+   "id": "cr-summary",
+   "family": "structure",
+   "title": "Summary",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 1400,
+     "h": 110,
+     "text": "Summary",
+     "size": 72,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "cr-summary-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 260,
+     "w": 1400,
+     "h": 560,
+     "text": "•  Find the shared part: the letter that is in both ratios.\n•  Scale every part of a ratio by the same number, so the shared part is the same in each.\n•  Write the ratios as one, and give the answer in its simplest form.",
+     "size": 50,
+     "colour": "#0f172a",
+     "id": "cr-summary-2"
+    }
+   ],
+   "built": "ia6fn2"
+  }
+ ],
+ "toolPath": "/ratio-manipulation"
+}
