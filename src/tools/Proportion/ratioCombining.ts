@@ -13,7 +13,7 @@ import {
 
 // ── Question Options ──────────────────────────────────────────────────────────
 
-export const COMBINE_RATIOS: ToolMultiSelect = {
+const COMBINE_RATIOS: ToolMultiSelect = {
   key: "ratios", tab: "questions", label: "Ratios", exclusive: true,
   options: [
     { value: "two", label: "Two", defaultActive: true },
@@ -21,14 +21,14 @@ export const COMBINE_RATIOS: ToolMultiSelect = {
     { value: "star", label: "Three Sharing a Letter", defaultActive: false },
   ],
 };
-export const COMBINE_WORDING: ToolMultiSelect = {
+const COMBINE_WORDING: ToolMultiSelect = {
   key: "wording", tab: "questions", label: "Wording", balanced: true,
   options: [
     { value: "letters", label: "Letters", defaultActive: true },
     { value: "context", label: "Context", defaultActive: false },
   ],
 };
-export const COMBINE_ORDER: ToolMultiSelect = {
+const COMBINE_ORDER: ToolMultiSelect = {
   key: "order", tab: "questions", label: "Order", exclusive: true,
   options: [
     { value: "anyOrder", label: "Any Order", defaultActive: true },
@@ -109,7 +109,7 @@ export const solve = (spec: CombineSpec): Solution => {
 
 const LETTERS = ["A", "B", "C", "D"];
 /** Four things in each context, so a three-ratio question has a name for every item. */
-export const COMBINE_CONTEXTS: string[][] = [
+const COMBINE_CONTEXTS: string[][] = [
   ["red", "blue", "green", "yellow"], ["apples", "pears", "plums", "grapes"], ["cats", "dogs", "rabbits", "hamsters"],
   ["pop", "rock", "jazz", "folk"], ["science", "maths", "English", "history"],
 ];
