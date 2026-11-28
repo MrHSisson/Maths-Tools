@@ -201,6 +201,33 @@ describe("whole numbers: is it practical?", () => {
       expect(p.data.at).toBeLessThan(runSpec(p.data.spec).tabs.length - 1);
     }
   });
+  it("Read a tableau can come with its situation, so each slack variable is said in words", () => {
+    for (const [n, m] of [[2, 2], [3, 3]] as Array<[number, number]>) for (let i = 0; i < 15; i++) {
+      const q = generateSimplex(n - 1, OPT("interpret", { anySize: true, sizes: [[n, m]], forms: ["standard"], context: ["story"], tableau: "optimal" }));
+      expect(q.data.story).toBeTruthy();
+      expect(q.prompt).toMatch(/for this problem/);
+      const text = solveSimplex(asProblem(q)).flatMap((st) => st.sxView?.blocks ?? []).flatMap((b) => (b.k === "rows" ? b.rows : [])).map((r) => r.t).join(" ");
+      expect(text).toMatch(/is used: the constraint is binding|is not used/);
+    }
+    // writing the problem from a tableau names the quantities and each slack in the situation's words too
+    for (const [n, m] of [[2, 2], [3, 3]] as Array<[number, number]>) for (let i = 0; i < 15; i++) {
+      const q = generateSimplex(n - 1, OPT("reverse", { anySize: true, sizes: [[n, m]], forms: ["standard"], context: ["story"] }));
+      expect(q.data.story).toBeTruthy();
+      expect(q.prompt).toMatch(/in that order/);
+      const text = solveSimplex(asProblem(q)).flatMap((st) => st.sxView?.blocks ?? []).flatMap((b) => (b.k === "rows" ? b.rows : [])).map((r) => r.t).join(" ");
+      expect(text).toMatch(/is the unused/);
+    }
+  });
+  it("Is it practical?: the Round Down And Add method works at every level, including when rounding down is already the best plan", () => {
+    for (const level of [1, 2, 3]) for (const method of ["room", "points"] as const) for (let i = 0; i < 20; i++) {
+      const q = generateSimplex(level, OPT("practical", { forms: ["standard"], context: ["bare"], wholeMethods: [method] }));
+      expect(q.data.whole?.method).toBe(method);
+      const steps = solveSimplex(asProblem(q));
+      const last = steps[steps.length - 1];
+      expect(last.caption).toMatch(/upper bound/);
+      if (method === "room") expect(steps.some((st) => /Round every variable down/.test(st.caption))).toBe(true);
+    }
+  });
   it("Solve can ask the whole-number question too, and the question says so", () => {
     for (const kind of ["solve"] as SxKind[]) {
       const q = generateSimplex(2, OPT(kind, { whole: true, forms: ["standard"] }));
@@ -210,10 +237,10 @@ describe("whole numbers: is it practical?", () => {
       expect(steps.map((s) => s.caption).join(" ")).toMatch(/practical solution|is practical/);
     }
   });
-  it("with three or more fractional variables the working uses the room left, not every combination, and the set it finds fits", () => {
+  it("with three fractional variables the Round Down And Add method uses the room left, not every combination, and the set it finds fits", () => {
     let seen = 0;
     for (let i = 0; i < 80 && seen < 8; i++) {
-      const q = generateSimplex(3, OPT("practical", { forms: ["standard"], vars: [3, 4], cons: [3, 4], context: ["bare"] }));
+      const q = generateSimplex(3, OPT("practical", { forms: ["standard"], vars: [3, 4], cons: [3, 4], context: ["bare"], wholeMethods: ["room"] }));
       const run = runSpec(q.data.spec);
       const w = wholeAnalysis(q.data.spec, run);
       if (w.frac.length < 3) continue;

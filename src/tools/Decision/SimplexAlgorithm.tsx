@@ -38,8 +38,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const FORMS_BY_LEVEL: Record<number, string[]> = { 1: ["lower"], 2: ["min", "ge"], 3: ["eq"] };
   const levelForms = FORMS_BY_LEVEL[level] ?? ["ge"];
   const pickedForms = ticked(o.sxForms, levelForms.join(",")).filter((f) => levelForms.includes(f));
-  // a situation has at most three limits, so at Level 3 it is drawn with three constraints
-  const contexts = kind === "pivot" ? ["bare"] : nonStandard ? ticked(o.sxCtxF, "bare") : key === "practical" ? ticked(o.sxCtxP, level === 2 ? "story,table" : "bare") : ticked(o.sxContext, level === 2 ? "story,table" : level === 3 && (key === "setup" || key === "solve") ? "story" : "bare");
+  const contexts = kind === "pivot" ? ["bare"] : key === "interpret" ? ticked(o.sxCtxR, "story,table") : nonStandard ? ticked(o.sxCtxF, "bare") : key === "practical" ? ticked(o.sxCtxP, level === 2 ? "story,table" : "bare") : ticked(o.sxContext, level === 2 ? "story,table" : level === 3 && (key === "setup" || key === "solve") ? "story" : "bare");
   const wordsAtL3 = !contexts.includes("bare");
   // Read a tableau: its own size is drawn from the ticked ones, and the problem is designed and judged at that size (two variables is Level 1's, three Level 2's, four Level 3's)
   const readSize = key === "interpret" ? pickSize(ticked(o.sxSizeR, "2x2,3x3")) : undefined;
@@ -52,7 +51,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
     tableau: key === "interpret" && kind === "interpret" ? (tableauTicks.length === 1 ? (tableauTicks[0] as "optimal" | "part") : "either") : undefined,
     vars: [],
     cons: [],
-    sizes: readSize ? [readSize] : ticked(o.sxSize, level === 1 ? "2x2" : "3x3").map((z): [number, number] => { const [a, b] = z.split("x").map(Number); return [a, b]; }).map(([n, m]): [number, number] => (nonStandard && wordsAtL3 ? [n, Math.min(m, 2)] : [n, m])).filter(([, m]) => !(level === 3 && wordsAtL3 && m > 3 && !nonStandard)),
+    sizes: readSize ? [readSize] : ticked(o.sxSize, level === 1 ? "2x2" : "3x3").map((z): [number, number] => { const [a, b] = z.split("x").map(Number); return [a, b]; }).map(([n, m]): [number, number] => (nonStandard && wordsAtL3 ? [n, Math.min(m, 2)] : [n, m])),
     hard: level === 3 && (key === "setup" || key === "solve") ? ticked(o.sxHard, "percent,either") : undefined,
     nonStandard: changes,
     forms: !changes ? ["standard"] : pickedForms.length ? pickedForms : levelForms,
@@ -61,6 +60,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
     context: contexts,
     pivotGiven: o.sxPivot === "given" || o.sxPivotF === "given",
     whole: o.sxWhole === "on",
+    wholeMethods: ticked(key === "solve" ? o.sxWholeMS : o.sxWholeM, "points"),
     given: o.sxGiven !== "find",
     layout: o.sxLayout === "B" ? "B" : "A",
   });
@@ -73,10 +73,10 @@ const renderSolution = (_p: DecisionProblem, steps: SolveStep[]) => <SxSolution 
 
 const OPTIONS: ShellOption[] = [
   {
-    key: "sxSize", label: "Size", info: "How many variables and how many constraints the problem has (so how many rows the tableau has): 2 × 3 is two variables and three constraints. Level 1 has two variables, Level 2 has three, and Level 3 has three or four. Tick any of them and each question draws one. An asterisk marks an extension that is unlikely to come up.",
-    forSubTools: ["setup", "solve", "forms", "practical"], forLevels: [1, 3], multi: true, defaultFor: (lv: number) => (lv === 1 ? "2x2" : "3x3"),
+    key: "sxSize", label: "Size", info: "How many variables and how many constraints the problem has (so how many rows the tableau has): 2 × 3 is two variables and three constraints. Level 1 has two variables and Levels 2 and 3 have three. At Level 1 tick either or both and each question draws one.",
+    forSubTools: ["setup", "solve", "forms", "practical"], forLevels: [1], multi: true, defaultFor: () => "2x2",
     choices: [
-      { value: "2x2", label: "2 × 2", forLevels: [1] }, { value: "2x3", label: "2 × 3", forLevels: [1] }, { value: "3x3", label: "3 × 3", forLevels: [3] }, { value: "4x4", label: "4 × 4*", forLevels: [3] },
+      { value: "2x2", label: "2 × 2" }, { value: "2x3", label: "2 × 3" },
     ],
   },
   {
@@ -103,14 +103,19 @@ const OPTIONS: ShellOption[] = [
     choices: [{ value: "initial", label: "The Initial Tableau" }, { value: "later", label: "A Later Tableau" }],
   },
   {
+    key: "sxCtxR", label: "Wording", info: "Whether the question comes with the situation the tableau was built from, so that each slack variable is said in the situation's own words (9 hours of printing time not used), or with the inequalities only. Reading a tableau shows the data in sentences or in a table; writing the problem from a tableau names the quantities in sentences.",
+    forSubTools: ["interpret"], multi: true, defaultFor: () => "story,table",
+    choices: [{ value: "bare", label: "Inequalities" }, { value: "story", label: "A Situation", sub: "in sentences" }, { value: "table", label: "A Table", sub: "the data in a table" }],
+  },
+  {
     key: "sxCtxP", label: "Wording", info: "Whether the student is given the inequalities or must first form them from a situation, in sentences or a table. Level 2 is a situation by default.",
     forSubTools: ["practical"], multi: true, defaultFor: (lv: number) => (lv === 2 ? "story,table" : "bare"),
     choices: [{ value: "bare", label: "Inequalities" }, { value: "story", label: "A Situation", sub: "in sentences" }, { value: "table", label: "A Table", sub: "the data in a table" }],
   },
   {
-    key: "sxSizeR", label: "Size", info: "How many variables and constraints the tableau has. Tick any of them and each question draws one. An asterisk marks an extension that is unlikely to come up.",
+    key: "sxSizeR", label: "Size", info: "How many variables and constraints the tableau has. Tick either or both and each question draws one.",
     forSubTools: ["interpret"], multi: true, defaultFor: () => "2x2,3x3",
-    choices: [{ value: "2x2", label: "2 × 2" }, { value: "3x3", label: "3 × 3" }, { value: "4x4", label: "4 × 4*" }],
+    choices: [{ value: "2x2", label: "2 × 2" }, { value: "3x3", label: "3 × 3" }],
   },
   {
     key: "sxTableau", label: "Which Tableau", info: "Which tableau of the run the question gives. Tick one or both and each question draws one. Reading a tableau that is not yet optimal means saying why, and which column comes next.",
@@ -154,6 +159,16 @@ const OPTIONS: ShellOption[] = [
     key: "sxWhole", label: "Whole Numbers", info: "Whether the question goes on to ask if the solution is practical when only whole numbers make sense, and for the best practical plan if it is not. The optimum may be whole or have a fraction in it. Levels 1 and 2 only: at Level 3 the whole-number question is the Is it practical? sub-tool. An asterisk marks an extension that is unlikely to come up.",
     forSubTools: ["solve"], forLevels: [1, 2], when: { key: "sxWork", values: ["optimum"] }, defaultFor: () => "off",
     choices: [{ value: "off", label: "Not Asked" }, { value: "on", label: "Ask If Practical*" }],
+  },
+  {
+    key: "sxWholeM", label: "Method", info: "How the best whole-number plan is found. Tick one or both and each question draws one; the answer is the same either way.",
+    forSubTools: ["practical"], multi: true, defaultFor: () => "points",
+    choices: [{ value: "points", label: "Test The Nearby Points", sub: "round each down and up, tick the feasible" }, { value: "room", label: "Round Down And Add", sub: "the room left, then what fits" }],
+  },
+  {
+    key: "sxWholeMS", label: "Method", info: "How the best whole-number plan is found. Tick one or both and each question draws one; the answer is the same either way.",
+    forSubTools: ["solve"], when: [{ key: "sxWork", values: ["optimum"] }, { key: "sxWhole", values: ["on"] }], multi: true, defaultFor: () => "points",
+    choices: [{ value: "points", label: "Test The Nearby Points", sub: "round each down and up, tick the feasible" }, { value: "room", label: "Round Down And Add", sub: "the room left, then what fits" }],
   },
   {
     key: "sxGiven", label: "Optimum", info: "Whether the question gives the optimal solution of the linear programme, or asks for it first with the simplex algorithm.",

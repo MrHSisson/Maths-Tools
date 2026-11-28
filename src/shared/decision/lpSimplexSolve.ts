@@ -273,14 +273,18 @@ function wholeSteps(d: SxData, run: Run, push: (caption: string, show: SxBlock[]
   if (!w.nearest.ok) notes.push(N(`Rounding to the nearest whole number gives (${w.nearest.pt.join(", ")}), which breaks a constraint, so rounding to the nearest is not safe: every candidate must be tested.`));
   const b = w.best;
   let text: string;
-  if (w.frac.length >= 3) {
-    // three or more fractional variables: not every combination, but the room left once everything is rounded down, and which sets of additions reach the bound
+  if (d.whole?.method === "room") {
+    // round everything down, see how much room is left in each constraint, and which sets of additions reach the bound
     const dn = w.down;
     const room = sp.cons.map((k, i) => k.b - dn.lhs[i]);
     const roomTab: SxBlock = { k: "tab", head: ["\\text{Uses}", "\\text{Limit}", "\\text{Room left}"], label: sp.cons.map((k) => termsTex(k.a, orig)), labelHead: "", rows: sp.cons.map((k, i) => [String(dn.lhs[i]), String(k.b), String(room[i])]) };
     push(`Round every variable down to (${dn.pt.join(", ")}). This is always practical, because it uses less than the optimum did. Work out how much room is left in each constraint.`, [roomTab, rowsOf(W(`Rounding down gives $P = ${dn.p}$.`), ...notes)], 2);
     const need = w.bound - dn.p;
     const idx = w.frac;
+    if (need === 0) {
+      push(`Rounding down already gives $P = ${dn.p}$, which is the upper bound of ${w.bound}, so no practical plan can do better.`, [rowsOf(R(`${orig.map((v, j) => `${v} = ${dn.pt[j]}`).join(",\\ ")},\\ P = ${dn.p}`))], 1);
+      return;
+    }
     const sets: number[][] = [];
     for (let mask = 1; mask < 1 << idx.length; mask++) {
       const set = idx.filter((_, t) => mask & (1 << t));
@@ -321,8 +325,8 @@ export function solveSimplex(p: DecisionProblem): SolveStep[] {
     push(`Read the columns: $P$, $${cols.slice(0, d.spec.c.length).join(", ")}$ are the variables, $${cols.slice(d.spec.c.length).join(", ")}$ are slack variables, and the last column is the right-hand side. So there are ${d.spec.c.length} variables and ${m} constraints.`, [tabBlock(run, 0, d, ids)], 1);
     const rows: LpRow[] = [H("Each row is an equation"), ...t.rows.slice(1).map((r, i) => T(`${termsTex(r.slice(1, 1 + d.spec.c.length).map((v) => v[0]), vars)} + ${sub(i)} = ${frTex(r[vc(t)])}`))];
     push("Each constraint row is an equation with a slack variable in it.", [rowsOf(...rows)], 1);
-    push("The slack variables are at least 0, so each equation is an inequality: leave the slack out and replace = with ≤.", [rowsOf(H("Constraints"), ...t.rows.slice(1).map((r) => T(`${termsTex(r.slice(1, 1 + d.spec.c.length).map((v) => v[0]), vars)} \\le ${frTex(r[vc(t)])}`)))], 1);
-    push("The objective row says P minus the terms is 0, so P equals the terms with their signs changed.", [rowsOf(H("Objective"), R(`\\text{Maximise } P = ${termsTex(d.spec.c, vars)}`), ...d.spec.cons.map((_, i) => N(`$${sub(i)}$ is the amount of constraint ${i + 1} not used.`)))], 1);
+    push("The slack variables are at least 0, so each equation is an inequality: leave the slack out and replace = with ≤.", [rowsOf(H("Constraints"), ...t.rows.slice(1).flatMap((r, i) => [...(d.story ? [N(`${cap(d.story.res[i].label)}`)] : []), T(`${termsTex(r.slice(1, 1 + d.spec.c.length).map((v) => v[0]), vars)} \\le ${frTex(r[vc(t)])}`)]))], 1);
+    push("The objective row says P minus the terms is 0, so P equals the terms with their signs changed.", [rowsOf(H("Objective"), R(`\\text{Maximise } P = ${termsTex(d.spec.c, vars)}`), ...(d.story ? d.story.items.slice(0, d.spec.c.length).map((it, j) => N(`$${vars[j]}$ is the number of ${it.plural}.`)) : []), ...d.spec.cons.map((_, i) => N(d.story ? `$${sub(i)}$ is the unused ${d.story.res[i].of} (${d.story.res[i].unit}).` : `$${sub(i)}$ is the amount of constraint ${i + 1} not used.`)))], 1);
   } else if (d.kind === "practical") {
     if (!d.whole?.given) {
       setupSteps(d, run, ids, push);
