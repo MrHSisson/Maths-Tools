@@ -448,11 +448,14 @@ function ChapterMatrix({ chapters, index, plan, save, select, showChapter }: {
   chapters: { node: PlanNode; deliverables: PlanNode[] }[];
   index: PlanIndex; plan: ProjectPlan; save: Save; select: (id: string) => void; showChapter: boolean;
 }) {
-  return <div className="mt-3 overflow-hidden rounded-lg border border-slate-200">
+  return <div className="mt-3 overflow-hidden rounded-lg border border-slate-200 [container-type:inline-size]">
     <table aria-label="Chapter features" className="w-full table-fixed border-separate border-spacing-0 text-xs">
       <thead className="bg-slate-50 text-slate-700">
         <tr>
-          {showChapter && <th scope="col" className="px-2 py-2 text-left align-bottom">Chapter</th>}
+          {showChapter && <th scope="col" aria-label="Chapter" className="px-2 py-2 text-left align-bottom">
+            <span className="[@container(min-width:240px)]:hidden">Spec</span>
+            <span className="hidden [@container(min-width:240px)]:inline">Chapter</span>
+          </th>}
           {chapters[0].deliverables.map(entry => <th key={entry.id} scope="col"
             className={`border-l border-slate-200 py-2 align-bottom first:border-l-0 ${showChapter ? "w-6" : ""}`}>
             <span className="mx-auto block rotate-180 whitespace-nowrap [writing-mode:vertical-rl]">{entry.title}</span>
@@ -462,7 +465,10 @@ function ChapterMatrix({ chapters, index, plan, save, select, showChapter }: {
       <tbody>{chapters.map(chapter => <tr key={chapter.node.id}>
         {showChapter && <th scope="row" className="border-t border-slate-200 px-2 text-left font-medium">
           <button type="button" className="min-h-11 w-full break-words py-2 text-left text-teal-800 hover:underline"
-            onClick={() => select(chapter.node.id)}>{chapter.node.title}</button>
+            aria-label={chapter.node.title} title={chapter.node.title} onClick={() => select(chapter.node.id)}>
+            <span aria-hidden="true" className="[@container(min-width:240px)]:hidden">{chapter.node.id.slice("spec:".length)}</span>
+            <span aria-hidden="true" className="hidden [@container(min-width:240px)]:inline">{chapter.node.title}</span>
+          </button>
         </th>}
         {chapter.deliverables.map(entry => {
           const done = index.byId.get(entry.id)?.done ?? entry.done;
