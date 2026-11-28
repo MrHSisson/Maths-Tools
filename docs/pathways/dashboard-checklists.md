@@ -10,7 +10,8 @@
 
 - Tools open their own checklist. On a laptop the plan docks beside the tool.
 - Browse Site or Developments. Tap the arrow to expand or the title to open the card.
-- Features has the green-dot tracker and both guides. The tracker uses the full width.
+- Features has the green-dot tracker and both guides. Vertical headings fit the sidebar.
+- Decision and Further Mechanics chapters track Flashcards, Topic on a Page, Exam Question Generator, Subtools and Student Roadmap.
 - Tasks has one list with a Show completed option. Pathways shows the active developments.
 - Teaching decks have their own section outside the plan.
 - Cards show descriptions, progress and the area’s own tree. Task rows stay short.

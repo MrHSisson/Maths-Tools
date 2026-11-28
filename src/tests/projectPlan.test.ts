@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BlobPreconditionFailedError, get, head, put } from "@vercel/blob";
 import { GET, POST } from "../../api/project-plan";
 import { deletePlanTask, emptyPlan, isProjectPlan, makeNode } from "../../api/_projectPlan";
+import { chapterDeliverableIds, withCatalogue } from "../projectPlan/catalogue";
 
 vi.mock("@vercel/blob", async importOriginal => ({
   ...await importOriginal<typeof import("@vercel/blob")>(),
@@ -29,6 +30,24 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("shared project plan", () => {
+  it("adds five editable deliverables to each Decision and Mechanics chapter", () => {
+    const saved = { ...tool, parent: "further-mechanics", overview: "An existing note" };
+    const initial = withCatalogue({ ...emptyPlan, nodes: [saved] });
+    expect(isProjectPlan(initial)).toBe(true);
+    expect(initial.nodes.find(node => node.id === tool.id)).toEqual({ ...saved, parent: "spec:MC" });
+    expect(chapterDeliverableIds.size).toBe(60);
+    for (const chapter of initial.nodes.filter(node => /^spec:[DM][A-G]$/.test(node.id))) {
+      expect(initial.nodes.filter(node => node.parent === chapter.id && chapterDeliverableIds.has(node.id))
+        .map(node => node.title)).toEqual(["Flashcards", "Topic on a Page", "Exam Question Generator", "Subtools", "Student Roadmap"]);
+    }
+    expect(initial.nodes.find(node => node.id === "spec:MC:flashcards")?.done).toBe(true);
+    expect(initial.nodes.find(node => node.id === "spec:MA:exam")?.done).toBe(true);
+    expect(initial.nodes.find(node => node.id === "spec:MB:exam")?.done).toBe(false);
+    expect(initial.nodes.find(node => node.id === "spec:DD:roadmap")?.done).toBe(false);
+    const edited = { ...initial, nodes: initial.nodes.map(node => node.id === "spec:MC:flashcards" ? { ...node, done: false } : node) };
+    expect(withCatalogue(edited)).toEqual(edited);
+  });
+
   it("rejects circular plans and duplicate review requests", () => {
     expect(isProjectPlan(plan)).toBe(true);
     expect(isProjectPlan({ ...plan, nodes: [{ ...tool, parent: check.id }, check] })).toBe(false);

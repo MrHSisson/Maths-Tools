@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { ArrowRight, ChevronDown, ChevronRight, GitFork, Home, Maximize2, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
+import { chapterDeliverableIds, deliverablesForChapter, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan } from "../../api/_projectPlan";
 import { useProjectPlan } from "./useProjectPlan";
 import { FEATURES, TOOLS } from "../admin/facts";
@@ -72,7 +72,11 @@ function Overview({ text }: { text: string }) {
 }
 
 function PlanProgress({ index, id }: { index: PlanIndex; id: string }) {
-  const result = index.progress.get(id);
+  const deliverables = deliverablesForChapter(id);
+  const result = deliverables ? {
+    total: deliverables.length,
+    done: deliverables.filter(entry => index.byId.get(entry.id)?.done).length,
+  } : index.progress.get(id);
   if (!result?.total) return null;
   return <span className="inline-flex items-center gap-2 whitespace-nowrap text-xs tabular-nums text-slate-600">
     <progress className="h-1.5 w-10 accent-teal-600" value={result.done} max={result.total} aria-label="Checklist progress" />
@@ -143,7 +147,7 @@ function MapNode({ node, index, select, expandedIds, toggle, area = false, showS
   expandedIds: ReadonlySet<string>; toggle: (id: string) => void; area?: boolean; showSummary?: boolean;
 }) {
   const expanded = expandedIds.has(node.id);
-  const children = index.children.get(node.id) ?? [];
+  const children = (index.children.get(node.id) ?? []).filter(child => !chapterDeliverableIds.has(child.id));
   const summary = showSummary ? overviewLines(node.overview)[0] : undefined;
   const rowStyle = area
     ? "rounded-xl border border-slate-200 bg-white hover:border-teal-500 focus-within:border-teal-500"
@@ -217,7 +221,7 @@ function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIn
   const [query, setQuery] = useState("");
   const needle = query.trim().toLowerCase();
   const tasks = plan.nodes.filter(node => {
-    if (node.kind !== "task" || index.deckItems.has(node.id)) return false;
+    if (node.kind !== "task" || index.deckItems.has(node.id) || chapterDeliverableIds.has(node.id)) return false;
     const parent = node.parent ? index.byId.get(node.parent)?.title : undefined;
     return node.title.toLowerCase().includes(needle) || !!parent?.toLowerCase().includes(needle);
   });
@@ -457,7 +461,8 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
     parents.unshift(parent);
     parent = parent.parent ? index.byId.get(parent.parent) : undefined;
   }
-  const children = index.children.get(node.id) ?? [];
+  const children = (index.children.get(node.id) ?? []).filter(child => !chapterDeliverableIds.has(child.id));
+  const deliverables = deliverablesForChapter(node.id);
   const isTool = toolFactsById.has(node.id);
   const shownNeeds = node.needs.filter(id => !index.deckItems.has(id));
   const checklist = isTool ? [...children.filter(child => child.kind === "task"), ...children.filter(child => child.kind === "branch")] : children;
@@ -516,6 +521,19 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
           <li key={id}><button className="min-h-11 break-words text-left text-teal-800 hover:underline" onClick={() => select(id)}>{index.byId.get(id)?.title}</button></li>
         ))}</ul>
       </div>}
+      {deliverables && <section aria-label="Chapter checklist" className="mt-3 border-t border-slate-200 pt-3">
+        <h4 className="text-sm font-semibold">Chapter checklist</h4>
+        <ul className="divide-y divide-slate-200">{deliverables.map(entry => {
+          const done = index.byId.get(entry.id)?.done ?? entry.done;
+          return <li key={entry.id}>
+            <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+              <input className="size-4 shrink-0 accent-teal-700" type="checkbox" checked={done}
+                onChange={event => void save(updateNode(plan, entry.id, { done: event.target.checked }))} />
+              {entry.title}
+            </label>
+          </li>;
+        })}</ul>
+      </section>}
       <div className="mt-3 border-t border-slate-200">
         <div className="flex flex-wrap items-start justify-between gap-x-3">
           <AddItem parent={node.id} plan={plan} save={save} />
