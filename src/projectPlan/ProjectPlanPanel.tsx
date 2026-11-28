@@ -6,6 +6,7 @@ import { branchClassifications, deletePlanTask, descendants, makeNode, type Bran
 import { useProjectPlan } from "./useProjectPlan";
 import { FEATURES, TOOLS } from "../admin/facts";
 import { ToolsSection } from "../admin/ToolsSection";
+import { Dot } from "../admin/ui";
 import { emptyStore } from "../admin/notes";
 import { PlanReference, isPlanReference } from "./PlanReference";
 import { MECHANICS_PAIRINGS } from "../tools/FurtherMechanics/mechanicsSpec";
@@ -443,6 +444,42 @@ function ToolReferences({ id, close, select }: { id: string; close: () => void; 
   </div>;
 }
 
+function ChapterMatrix({ chapters, index, plan, save, select, showChapter }: {
+  chapters: { node: PlanNode; deliverables: PlanNode[] }[];
+  index: PlanIndex; plan: ProjectPlan; save: Save; select: (id: string) => void; showChapter: boolean;
+}) {
+  return <div className="mt-3 overflow-hidden rounded-lg border border-slate-200">
+    <table aria-label="Chapter features" className="w-full table-fixed border-separate border-spacing-0 text-xs">
+      <thead className="bg-slate-50 text-slate-700">
+        <tr>
+          {showChapter && <th scope="col" className="px-2 py-2 text-left align-bottom">Chapter</th>}
+          {chapters[0].deliverables.map(entry => <th key={entry.id} scope="col"
+            className={`border-l border-slate-200 py-2 align-bottom first:border-l-0 ${showChapter ? "w-6" : ""}`}>
+            <span className="mx-auto block rotate-180 whitespace-nowrap [writing-mode:vertical-rl]">{entry.title}</span>
+          </th>)}
+        </tr>
+      </thead>
+      <tbody>{chapters.map(chapter => <tr key={chapter.node.id}>
+        {showChapter && <th scope="row" className="border-t border-slate-200 px-2 text-left font-medium">
+          <button type="button" className="min-h-11 w-full break-words py-2 text-left text-teal-800 hover:underline"
+            onClick={() => select(chapter.node.id)}>{chapter.node.title}</button>
+        </th>}
+        {chapter.deliverables.map(entry => {
+          const done = index.byId.get(entry.id)?.done ?? entry.done;
+          return <td key={entry.id} className="border-l border-t border-slate-200 first:border-l-0">
+            <button type="button" aria-label={`${chapter.node.title}, ${entry.title}`} aria-pressed={done}
+              title={`${entry.title}: ${done ? "Complete" : "To do"}`}
+              className="grid min-h-11 w-full place-items-center hover:bg-slate-100 focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-teal-700"
+              onClick={() => void save(updateNode(plan, entry.id, { done: !done }))}>
+              <span aria-hidden="true" className="flex"><Dot on={done} label={entry.title} /></span>
+            </button>
+          </td>;
+        })}
+      </tr>)}</tbody>
+    </table>
+  </div>;
+}
+
 function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle, close, showReview }: {
   node: PlanNode; index: PlanIndex; plan: ProjectPlan; save: Save; select: (id: string) => void;
   back: () => void; expandedIds: ReadonlySet<string>; toggle: (id: string) => void;
@@ -463,9 +500,14 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
   }
   const children = (index.children.get(node.id) ?? []).filter(child => !chapterDeliverableIds.has(child.id));
   const deliverables = deliverablesForChapter(node.id);
+  const chapters = deliverables ? [{ node, deliverables }] : children.flatMap(child => {
+    const entries = deliverablesForChapter(child.id);
+    return entries ? [{ node: child, deliverables: entries }] : [];
+  });
   const isTool = toolFactsById.has(node.id);
   const shownNeeds = node.needs.filter(id => !index.deckItems.has(id));
-  const checklist = isTool ? [...children.filter(child => child.kind === "task"), ...children.filter(child => child.kind === "branch")] : children;
+  const checklist = isTool ? [...children.filter(child => child.kind === "task"), ...children.filter(child => child.kind === "branch")]
+    : children.filter(child => !deliverablesForChapter(child.id));
   return <section className="relative min-w-0 rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
     <nav aria-label="Project branch" className="flex flex-wrap items-center gap-x-2 text-xs text-slate-600">
       <button className="min-h-11 text-teal-800 hover:underline" onClick={back}>Project Plan</button>
@@ -521,19 +563,7 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
           <li key={id}><button className="min-h-11 break-words text-left text-teal-800 hover:underline" onClick={() => select(id)}>{index.byId.get(id)?.title}</button></li>
         ))}</ul>
       </div>}
-      {deliverables && <section aria-label="Chapter checklist" className="mt-3 border-t border-slate-200 pt-3">
-        <h4 className="text-sm font-semibold">Chapter checklist</h4>
-        <ul className="divide-y divide-slate-200">{deliverables.map(entry => {
-          const done = index.byId.get(entry.id)?.done ?? entry.done;
-          return <li key={entry.id}>
-            <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
-              <input className="size-4 shrink-0 accent-teal-700" type="checkbox" checked={done}
-                onChange={event => void save(updateNode(plan, entry.id, { done: event.target.checked }))} />
-              {entry.title}
-            </label>
-          </li>;
-        })}</ul>
-      </section>}
+      {chapters.length > 0 && <ChapterMatrix chapters={chapters} index={index} plan={plan} save={save} select={select} showChapter={!deliverables} />}
       <div className="mt-3 border-t border-slate-200">
         <div className="flex flex-wrap items-start justify-between gap-x-3">
           <AddItem parent={node.id} plan={plan} save={save} />

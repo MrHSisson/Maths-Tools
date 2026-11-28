@@ -13,7 +13,7 @@ Strand: Maths
 - Open short subtool summaries on tool cards. Go from a Mechanics tool to the Further Mechanics checklist.
 - Moved four pathways and 20 open tasks from Admin into the shared plan.
 - Dock the Project Plan from top to bottom. Drag the divider up to half the window.
-- Track five standard deliverables on each Decision and Further Mechanics chapter card.
+- Track five standard deliverables with green dots on the Decision and Further Mechanics subject and chapter cards.
 
 Agent: Codex
 Notes: Project Plan Phase 2 (Codex), Maths Tools — Build Log.
