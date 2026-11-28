@@ -55,6 +55,16 @@ export interface RatioTableSpec {
   rows: string[][];
   operations: string[];
   given?: number;
+  /** Optional: operation `i` runs from row `spans[i][0]` to row `spans[i][1]` (rows from 0), skipping rows between, instead of from row `i` to row `i + 1`. Then `operations` has one entry per arrow, in order of end row. A cell holding a single space is left empty (not "?"). */
+  spans?: ([number, number] | null)[];
+  /** Optional: the side each arrow is drawn on (default both). */
+  sides?: ("left" | "right" | "both")[];
+  /** Optional: the lane of each arrow (0 nearest the table), so overlapping arrows on one side sit side by side. */
+  lanes?: number[];
+  /** Optional: rows drawn as the answer (bold, light green). */
+  emphasis?: number[];
+  /** Optional: cells [row, col] drawn highlighted. */
+  marks?: [number, number][];
 }
 
 /** One pen stroke: its colour, its width in slide units, and its points as a flat list x0, y0, x1, y1 … (whole numbers). */

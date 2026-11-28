@@ -118,6 +118,8 @@ function RatioTableEl({ el, fill, stage }: { el: Extract<DeckElement, { kind: "r
   const rows = t.rows.map((r, i) => (fill === "filled" || (fill === "structure" && i < given) ? r : r.map(() => "")));
   const data: RatioTableData = {
     headers: t.headers, rows, operations: t.operations,
+    ...(t.spans ? { spans: t.spans } : {}), ...(t.lanes ? { lanes: t.lanes } : {}),
+    ...(fill === "filled" ? { ...(t.emphasis ? { emphasis: t.emphasis } : {}), ...(t.marks ? { marks: t.marks } : {}), ...(t.sides ? { opSides: t.sides } : {}) } : {}),
     ...(fill === "filled" ? (staged ? { hideFrom: shownLast + 1 } : {}) : { opSides: t.operations.map(() => "none" as const) }),
   };
   const inner = useRef<HTMLDivElement>(null);
