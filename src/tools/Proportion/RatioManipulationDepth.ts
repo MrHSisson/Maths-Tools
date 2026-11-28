@@ -13,6 +13,8 @@ import type { DepthItem } from "../../shared";
 const BASICS = ["formingRatios", "simplifying", "equivalentRatios"];
 /** Tabs that move between a ratio and a fraction. */
 const FRACTIONS = ["ratioToFraction", "fractionToRatio"];
+/** The Combining Ratios tab. */
+const COMBINE = "combiningRatios";
 
 export const DEPTH_ITEMS: DepthItem[] = [
   // ───────────────────────── Level 1 — Reading a ratio ─────────────────────────
@@ -319,5 +321,187 @@ export const DEPTH_ITEMS: DepthItem[] = [
       "The same ratio, two fractions: $\\frac34$ of the blue and $\\frac37$ of all.",
     ],
     ifNotSecure: "rm-of-the-blue",
+  },
+  // ───────────────── Combining Ratios (the tab's own items; no "Start here", the bank has one per level) ─────────────────
+  {
+    id: "cr-join", level: "level1", tool: COMBINE, purpose: "diagnose",
+    title: "Join them",
+    question: ["$A : B = 3 : 4$ and $B : C = 4 : 7$.", "Which is $A : B : C$?"],
+    options: [
+      { text: "$3 : 4 : 7$", correct: true },
+      { text: "$3 : 4 : 4 : 7$", misconception: "Writes the two ratios one after the other, so the shared part is there twice", tag: "combine-stack" },
+      { text: "$3 : 7$", misconception: "Joins the first part of one ratio to the last of the other and loses the shared part", tag: "combine-stack" },
+    ],
+    answer: [
+      "$B$ is $4$ in both ratios, so the ratios agree about $B$ and can be joined.",
+      "$A : B : C$ has one $4$ for $B$: $3 : 4 : 7$.",
+      "$3 : 4 : 4 : 7$ has four parts, but $A$, $B$ and $C$ are three things.",
+    ],
+    ifNotSecure: "cr-shared-letter", ifSecure: "cr-reorder",
+  },
+  {
+    id: "cr-reorder", level: "level1", tool: COMBINE, purpose: "diagnose",
+    title: "Move the letters",
+    question: ["$A : B : C = 6 : 15 : 20$.", "Which is $B : C : A$?"],
+    options: [
+      { text: "$15 : 20 : 6$", correct: true },
+      { text: "$6 : 15 : 20$", misconception: "Keeps the numbers where they were when the letters move", tag: "combine-order" },
+      { text: "$20 : 15 : 6$", misconception: "Reverses the numbers, which puts $C$ first, not $B$", tag: "combine-order" },
+    ],
+    answer: [
+      "Every number belongs to its letter: $A$ is $6$, $B$ is $15$, $C$ is $20$.",
+      "$B : C : A$ means $B$ first, then $C$, then $A$: $15 : 20 : 6$.",
+      "$6 : 15 : 20$ is still $A : B : C$, and $20 : 15 : 6$ is $C : B : A$.",
+    ],
+    ifNotSecure: "cr-join", ifSecure: "cr-sometimes",
+  },
+  {
+    id: "cr-shared-letter", level: "level1", tool: COMBINE, purpose: "explain",
+    title: "Which letter is shared?",
+    speakers: [{ name: "Mei", says: ["$A : C = 2 : 3$ and $B : C = 5 : 3$.", "They share no letter, because $C$ is last in both."] }],
+    question: ["Is Mei right? Explain."],
+    answer: [
+      "Mei is not right: $C$ is in both ratios, so $C$ is the shared part.",
+      "It does not matter where the letter is written. Look for the letter that is in both ratios.",
+      "$C$ is $3$ in both, so $A : B : C = 2 : 5 : 3$.",
+    ],
+    ifNotSecure: "cr-join", ifSecure: "cr-sometimes",
+  },
+  {
+    id: "cr-sometimes", level: "level1", tool: COMBINE, purpose: "extend",
+    title: "Always, sometimes or never?",
+    question: ["Always, sometimes or never true?", "To join two ratios you just write them one after the other."],
+    answer: [
+      "Sometimes.",
+      "When the shared part is the same number in both, as in $3 : 4$ and $4 : 7$, join them and write the shared part once: $3 : 4 : 7$.",
+      "When it is different, as in $5 : 2$ and $4 : 5$, one of the ratios has to be scaled first.",
+    ],
+    ifNotSecure: "cr-join", ifSecure: "cr-add-gap",
+  },
+  {
+    id: "cr-add-gap", level: "level2", tool: COMBINE, purpose: "diagnose",
+    title: "Make B match",
+    question: ["$A : B = 5 : 2$ and $B : C = 4 : 5$.", "Which is $A : B : C$?"],
+    options: [
+      { text: "$10 : 4 : 5$", correct: true },
+      { text: "$7 : 4 : 5$", misconception: "Adds $2$ to make the $2$ into a $4$, instead of multiplying by $2$", tag: "combine-add-gap" },
+      { text: "$5 : 4 : 5$", misconception: "Changes the shared part to match and leaves the rest of the ratio as it was", tag: "ratio-one-part" },
+    ],
+    answer: [
+      "$B$ is $2$ in one ratio and $4$ in the other. $2 \\times 2 = 4$, so multiply every part of $5 : 2$ by $2$.",
+      "$5 : 2 = 10 : 4$, and $B : C$ is $4 : 5$ already, so $A : B : C = 10 : 4 : 5$.",
+      "$7 : 4$ adds $2$ to each part, which is not the same ratio as $5 : 2$. $5 : 4$ changes only one part, so it is not the same ratio either.",
+    ],
+    ifNotSecure: "cr-join", ifSecure: "cr-which",
+  },
+  {
+    id: "cr-which", level: "level2", tool: COMBINE, purpose: "explain",
+    title: "Which one do we scale?",
+    speakers: [{ name: "Kofi", says: ["$A : B = 3 : 4$ and $B : C = 2 : 7$.", "I scale $A : B$, because it comes first."] }],
+    question: ["Is that the ratio to scale? Explain."],
+    answer: [
+      "$B$ is $4$ in the first ratio and $2$ in the second. To make them match, the $2$ has to become $4$.",
+      "So $B : C$ is the ratio to scale, by $2$: $2 : 7$ becomes $4 : 14$.",
+      "Which ratio comes first does not matter. $A : B : C = 3 : 4 : 14$.",
+    ],
+    ifNotSecure: "cr-add-gap", ifSecure: "cr-own-factor",
+  },
+  {
+    id: "cr-three-match", level: "level2", tool: COMBINE, needs: ["star"], purpose: "diagnose",
+    title: "Three that must match",
+    question: ["$B$ is $2$, $4$ and $12$ in three ratios.", "Which scalings make $B$ the same in all three?"],
+    options: [
+      { text: "$\\times 6$ on the $2$ and $\\times 3$ on the $4$", correct: true },
+      { text: "$\\times 2$ on the $2$, to make $4$", misconception: "Makes the shared part match in two of the ratios and stops, with the $12$ still different", tag: "combine-stops-early" },
+      { text: "$\\times 12$ on the $2$ and on the $4$", misconception: "Multiplies by the value to reach, not by the number that gets there", tag: "combine-factor-target" },
+    ],
+    answer: [
+      "$12$ is already in one ratio, so scale the other two to $12$.",
+      "$2 \\times 6 = 12$ and $4 \\times 3 = 12$.",
+      "$\\times 2$ turns the $2$ into $4$ but the $12$ is still waiting. $\\times 12$ would make $24$ and $48$.",
+    ],
+    ifNotSecure: "cr-which", ifSecure: "cr-own-factor",
+  },
+  {
+    id: "cr-simplest", level: "level2", tool: COMBINE, purpose: "diagnose",
+    title: "Simplest form?",
+    question: ["$A : B = 4 : 6$ and $B : C = 6 : 10$.", "Which is $A : B : C$ in its simplest form?"],
+    options: [
+      { text: "$2 : 3 : 5$", correct: true },
+      { text: "$4 : 6 : 10$", misconception: "Joins the ratios and stops, without checking for a common factor", tag: "combine-not-simplest" },
+      { text: "$2 : 3 : 10$", misconception: "Divides only the first two parts by $2$, not all three", tag: "ratio-factor-of-two" },
+    ],
+    answer: [
+      "$B$ is $6$ in both ratios, so join them: $4 : 6 : 10$.",
+      "Every part divides by $2$: $2 : 3 : 5$. The answer is asked in its simplest form.",
+      "$4 : 6 : 10$ is the right ratio but not the simplest. $2 : 3 : 10$ divides only two of the three parts.",
+    ],
+    ifNotSecure: "cr-add-gap", ifSecure: "cr-simplest-always",
+  },
+  {
+    id: "cr-simplest-always", level: "level2", tool: COMBINE, purpose: "extend",
+    title: "Does it always need simplifying?",
+    question: ["Always, sometimes or never true?", "If one of the ratios you start with is not in simplest form, the joined ratio needs simplifying."],
+    answer: [
+      "Sometimes.",
+      "$A : B = 4 : 6$ and $B : C = 6 : 10$ join to $4 : 6 : 10$, which divides by $2$.",
+      "$A : B = 4 : 6$ and $B : C = 6 : 5$ join to $4 : 6 : 5$, and no number divides all three.",
+    ],
+    ifNotSecure: "cr-simplest", ifSecure: "cr-own-factor",
+  },
+  {
+    id: "cr-own-factor", level: "level3", tool: COMBINE, purpose: "diagnose",
+    title: "What goes wrong?",
+    speakers: [{ name: "Priya", says: ["$A : B = 2 : 5$ and $B : C = 3 : 4$.", "I multiply $2 : 5$ by $5$ and $3 : 4$ by $3$."] }],
+    question: ["What goes wrong?"],
+    options: [
+      { text: "$B$ is $25$ in one ratio and $9$ in the other", correct: true },
+      { text: "She should multiply both ratios by the same number", misconception: "Thinks both ratios are scaled by the same number", tag: "combine-same-factor" },
+      { text: "Nothing: that works", misconception: "Scales each ratio by its own shared part, so the shared parts still differ", tag: "combine-own-factor" },
+    ],
+    answer: [
+      "$2 : 5$ times $5$ is $10 : 25$, so $B$ is $25$. $3 : 4$ times $3$ is $9 : 12$, so $B$ is $9$.",
+      "The shared part still does not match. $B$ needs the same number in both: $5$ and $3$ both go into $15$.",
+      "So multiply $2 : 5$ by $3$ and $3 : 4$ by $5$: $6 : 15$ and $15 : 20$, giving $6 : 15 : 20$.",
+    ],
+    ifNotSecure: "cr-which", ifSecure: "cr-smaller",
+  },
+  {
+    id: "cr-why15", level: "level3", tool: COMBINE, purpose: "explain",
+    title: "Whose way works?",
+    speakers: [
+      { name: "Priya", says: ["$A : B = 2 : 5$ and $B : C = 3 : 4$.", "I make $B$ equal to $15$."] },
+      { name: "Mei", says: ["$A : B = 2 : 5$ and $B : C = 3 : 4$.", "I make $B$ equal to $30$."] },
+    ],
+    question: ["Whose way works? Explain."],
+    answer: [
+      "Both work: $15$ and $30$ are both numbers that $5$ and $3$ go into, so $B$ matches in both ratios.",
+      "Priya's $15$ is the smallest, so her answer $6 : 15 : 20$ is already in simplest form.",
+      "Mei's $30$ gives $12 : 30 : 40$, which divides by $2$ to give the same $6 : 15 : 20$.",
+    ],
+    ifNotSecure: "cr-own-factor", ifSecure: "cr-smaller",
+  },
+  {
+    id: "cr-smaller", level: "level3", tool: COMBINE, purpose: "extend",
+    title: "A smaller common value",
+    question: ["$A : B = 3 : 4$ and $B : C = 6 : 5$.", "$4 \\times 6 = 24$ would make $B$ match.", "Is there a smaller value of $B$ that works? Find $A : B : C$."],
+    answer: [
+      "The smallest number that $4$ and $6$ both go into is $12$, not $24$.",
+      "$3 : 4$ times $3$ is $9 : 12$ and $6 : 5$ times $2$ is $12 : 10$, so $A : B : C = 9 : 12 : 10$.",
+      "Using $24$ gives $18 : 24 : 20$, which divides by $2$ to give the same $9 : 12 : 10$.",
+    ],
+    ifNotSecure: "cr-why15",
+  },
+  {
+    id: "cr-chain", level: "level3", tool: COMBINE, needs: ["chain"], purpose: "explain",
+    title: "Is Leo finished?",
+    speakers: [{ name: "Leo", says: ["$A : B = 2 : 3$, $B : C = 4 : 5$ and $C : D = 3 : 7$.", "$B$ is $3$ and $4$, so I make $B$ equal to $12$.", "$A : B : C = 8 : 12 : 15$, so I am done."] }],
+    question: ["What has Leo not done yet?"],
+    answer: [
+      "Leo has joined the first two ratios, but $C$ is now $15$, and in $C : D$ it is $3$.",
+      "Scale $C : D$ by $5$: $3 : 7$ becomes $15 : 35$.",
+      "Now $C$ matches: $A : B : C : D = 8 : 12 : 15 : 35$.",
+    ],
+    ifNotSecure: "cr-why15",
   },
 ];
