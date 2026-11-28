@@ -82,6 +82,25 @@ describe("Combining Ratios Depth: the numbers", () => {
     expect([3 * 6, 4 * 6, 6 * 4, 5 * 4]).toEqual([18, 24, 24, 20]);
   });
 
+  it("3 : 4 and 8 : 3 give A : C = 6 : 3, which is 2 : 1; taking A and C straight from the ratios gives 3 : 3", () => {
+    const spec = specFromInput({ names: ABC, givens: [["A", "B", 3, 4], ["B", "C", 8, 3]], ask: ["A", "C"] });
+    const sol = solve(spec);
+    expect(sol.joined).toEqual([6, 8, 3]);
+    expect(sol.asked.join(" : ")).toBe("2 : 1");
+    expect(correct("cr-leave-out")).toBe("$2 : 1$");
+    const texts = item("cr-leave-out").options!.map((o) => o.text);
+    expect(texts).toContain("$6 : 3$");
+    expect(texts).toContain("$3 : 3$");
+    expect(gcd(6, 3)).toBe(3);
+  });
+
+  it("4 : 9 : 6 is in simplest form, but A : C = 4 : 6 divides by 2 to 2 : 3", () => {
+    expect(gcd(gcd(4, 9), 6)).toBe(1);
+    expect(gcd(4, 6)).toBe(2);
+    expect([4 / 2, 6 / 2]).toEqual([2, 3]);
+    expect(item("cr-ac-simplest").needs).toEqual(["someParts"]);
+  });
+
   it("the chain 2 : 3, 4 : 5, 3 : 7 gives 8 : 12 : 15 : 35, with C : D scaled by 5 after B is made 12", () => {
     expect(joined(ABCD, [["A", "B", 2, 3], ["B", "C", 4, 5], ["C", "D", 3, 7]])).toBe("8 : 12 : 15 : 35");
     expect([2 * 4, 3 * 4, 4 * 3, 5 * 3]).toEqual([8, 12, 12, 15]);

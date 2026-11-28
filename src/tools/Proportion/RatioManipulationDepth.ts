@@ -450,6 +450,34 @@ export const DEPTH_ITEMS: DepthItem[] = [
     ifNotSecure: "cr-simplest", ifSecure: "cr-own-factor",
   },
   {
+    id: "cr-leave-out", level: "level2", tool: COMBINE, needs: ["someParts"], purpose: "diagnose",
+    title: "Leave one out",
+    question: ["$A : B = 3 : 4$ and $B : C = 8 : 3$.", "Which is $A : C$, in its simplest form?"],
+    options: [
+      { text: "$2 : 1$", correct: true },
+      { text: "$3 : 3$", misconception: "Takes $A$ from the first ratio and $C$ from the second, before $B$ matches", tag: "combine-skip-middle" },
+      { text: "$6 : 3$", misconception: "Finds $A$ and $C$ but does not divide the pair by its common factor", tag: "combine-not-simplest" },
+    ],
+    answer: [
+      "$B$ is $4$ in one ratio and $8$ in the other, so multiply $A : B$ by $2$ to get $6 : 8$.",
+      "Now $A : B : C = 6 : 8 : 3$, so $A : C = 6 : 3$.",
+      "$6 : 3$ divides by $3$ to give $2 : 1$. $3 : 3$ takes $A$ and $C$ straight from the given ratios, where $B$ was not yet the same.",
+    ],
+    ifNotSecure: "cr-join", ifSecure: "cr-ac-simplest",
+  },
+  {
+    id: "cr-ac-simplest", level: "level3", tool: COMBINE, needs: ["someParts"], purpose: "explain",
+    title: "Simplest for which parts?",
+    speakers: [{ name: "Ruby", says: ["$A : B : C = 4 : 9 : 6$.", "So $A : C = 4 : 6$, and that is in simplest form because $4 : 9 : 6$ is."] }],
+    question: ["Is Ruby right? Explain."],
+    answer: [
+      "Ruby is not right: $4 : 9 : 6$ is in simplest form because no number divides all three parts, but $A : C$ has only two parts.",
+      "$4$ and $6$ both divide by $2$, so $A : C = 2 : 3$.",
+      "A ratio is simplified for its own parts: leaving $B$ out can open up a common factor.",
+    ],
+    ifNotSecure: "cr-leave-out", ifSecure: "cr-smaller",
+  },
+  {
     id: "cr-own-factor", level: "level3", tool: COMBINE, purpose: "diagnose",
     title: "What goes wrong?",
     speakers: [{ name: "Priya", says: ["$A : B = 3 : 5$ and $B : C = 2 : 7$.", "I multiply $3 : 5$ by $5$ and $2 : 7$ by $2$."] }],

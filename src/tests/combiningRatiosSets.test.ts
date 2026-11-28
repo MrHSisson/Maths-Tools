@@ -5,7 +5,7 @@ import { solve, specFromInput, type CombineSpec } from "../tools/Proportion/rati
 import { ALL_SETS, type SetQ } from "../../specs/decks/combining-ratios-sets";
 
 // The answer by a second route: search for whole-number multipliers that make every shared part agree, then simplify.
-const brute = (spec: CombineSpec): number[] => {
+const bruteAsked = (spec: CombineSpec): number[] => {
   const search = (i: number, vals: Map<number, number>): Map<number, number> | null => {
     if (i === spec.givens.length) return vals;
     const g = spec.givens[i];
@@ -20,19 +20,19 @@ const brute = (spec: CombineSpec): number[] => {
   const found = search(0, new Map());
   if (!found) throw new Error("no scaling found");
   const joined = spec.names.map((_, i) => found.get(i) as number);
-  const g = gcdAll(joined);
-  return joined.map((v) => v / g);
+  const parts = spec.order.map((i) => joined[i]), g = gcdAll(parts);
+  return parts.map((v) => v / g);          // the parts asked for, in the order asked, in their own simplest form
 };
 
 const all: [string, SetQ][] = Object.entries(ALL_SETS).flatMap(([name, qs]) => qs.map((q) => [name, q] as [string, SetQ]));
-const inOrder = (spec: CombineSpec, v: number[]) => spec.order.map((i) => v[i]).join(" : ");
+const asked = (sol: ReturnType<typeof solve>) => sol.asked.join(" : ");
 
 describe("the Combining ratios deck: every fixed question", () => {
   it.each(all)("%s %s is right by two routes and by the tool's own builder", (_set, q) => {
     const spec = specFromInput(q.input);
     const sol = solve(spec);
-    expect(inOrder(spec, brute(spec)), "by brute force").toBe(q.answer);
-    expect(inOrder(spec, sol.answer), "by the tool").toBe(q.answer);
+    expect(bruteAsked(spec).join(" : "), "by brute force").toBe(q.answer);
+    expect(asked(sol), "by the tool").toBe(q.answer);
     expect(gcdAll(sol.answer)).toBe(1);
     expect(Math.max(...sol.joined), "no calculator").toBeLessThanOrEqual(100);
     const built = Q.ratioCombine(q.id, q.level, q.input);        // also checks the answer against every given ratio and for simplest form
@@ -76,8 +76,8 @@ describe("the Combining ratios deck: every fixed question", () => {
 
   it("the traps give a different answer from the right one", () => {
     for (const [, q] of all) {
-      const spec = specFromInput(q.input), sol = solve(spec), right = inOrder(spec, sol.answer);
-      const natural = sol.answer.join(" : ");
+      const spec = specFromInput(q.input), sol = solve(spec), right = asked(sol);
+      const natural = sol.answer.join(" : ");        // the whole joined ratio in the natural order
       if (q.trap === "combine-stack") {
         // the ratios one after the other, with the shared part written twice
         const stacked = spec.givens.map((g) => `${g.x} : ${g.y}`).join(" : ");
@@ -88,8 +88,17 @@ describe("the Combining ratios deck: every fixed question", () => {
         expect([...spec.order]).not.toEqual(spec.names.map((_, i) => i));
       }
       if (q.trap === "combine-not-simplest") {
-        expect(sol.g, `${q.id}: the joined ratio must divide`).toBeGreaterThan(1);
-        expect(sol.joined.join(" : "), q.id).not.toBe(natural);
+        const g = spec.order.length < spec.names.length ? sol.askedG : sol.g;
+        expect(g, `${q.id}: what is asked for must divide`).toBeGreaterThan(1);
+        const parts = spec.order.map((i) => sol.joined[i]).join(" : ");
+        expect(parts, `${q.id}: left undivided, it is a different answer`).not.toBe(right);
+      }
+      if (q.trap === "combine-skip-middle") {
+        // the letters asked for taken straight from the first given ratio each appears in, before the shared part matches
+        expect(spec.order.length, `${q.id}: some of the parts asked for`).toBeLessThan(spec.names.length);
+        const straight = spec.order.map((item) => { const g = spec.givens.find((x) => x.a === item || x.b === item)!; return g.a === item ? g.x : g.y; });
+        const d = gcdAll(straight);
+        expect(straight.map((v) => v / d).join(" : "), `${q.id}: skipping the matching lands on the right answer by chance`).not.toBe(right);
       }
       if (q.trap === "combine-add-gap" || q.trap === "ratio-one-part") {
         // one ratio scaled: adding the gap, or changing only the shared part, does not give the answer

@@ -42,6 +42,7 @@ export const MISCONCEPTIONS: Record<string, Misconception> = {
   "combine-stops-early": { label: "Makes the shared part match in some of the ratios and stops, with one still different", example: "$2 \\to 4$ done, the $12$ left" },
   "combine-factor-target": { label: "Multiplies by the value to reach, not by the number that gets there", example: "$2$ to $12$ is $\\times 12$" },
   "combine-same-factor": { label: "Thinks both ratios are scaled by the same number", example: "$2 : 5$ and $3 : 4$ both $\\times 3$" },
+  "combine-skip-middle": { label: "Takes the two letters asked for straight from the given ratios, before the shared part matches", example: "$A : B = 3 : 4$ and $B : C = 8 : 3$ give $A : C = 3 : 3$" },
   "combine-own-factor": { label: "Scales each ratio by its own shared part, so the shared parts still differ", example: "$2 : 5$ by $5$ and $3 : 4$ by $3$ leave $25$ and $9$" },
   "sharing-divide-by-part": { label: "Divides the total by one ratio number, or by the number of people, not by the total number of parts", example: "$\\pounds 60$ in $2 : 3$: $60 \\div 2 = 30$" },
   "sharing-no-multiply": { label: "Finds the value of one part and stops, or gives it as a share", example: "$\\pounds 60$ in $2 : 3$: $\\pounds 12$ each" },

@@ -1,11 +1,12 @@
 // Ratio Manipulation → Combining Ratios. Join ratios that share a letter into one ratio, by making the shared part the same number in
 // every ratio. The LEVEL is how much scaling is needed (1 none, 2 one or two ratios scaled to a value one of them already has, 3 every ratio
 // scaled to the lowest common multiple); Question Options choose how many ratios (two, a chain of three, three sharing a letter), the wording
-// (letters or a context) and the order (Any Order, the default, or Last and First). Brief: specs/ratio-manipulation-combining.md.
+// (letters or a context), the order (Any Order, the default, or Last and First) and the parts asked for (all of them, or some: A : C from A : B and
+// B : C, which leaves the shared letter out and is simplified on its own). Brief: specs/ratio-manipulation-combining.md.
 //
 // The working is one ratio table: the given ratios first, then the scaled rows (an arrow from each given row to its scaled row, skipping the rows
 // between), then the joined row, then a simplified row when the joined ratio has a common factor. Its columns are the answer's letters in the
-// order asked, so a given written `B : A` is entered under the right letters and the answer row reads straight off.
+// order asked (then any letters left out), so a given written `B : A` is entered under the right letters and the answer row reads straight off.
 import {
   rStepBuild, randInt, pick, pickActive, gcd, gcdAll, lcm, resolveMultiSelectValues, withExtras,
   type DifficultyLevel, type WordedQuestion, type ToolMultiSelect, type RStepBuildOptions,
@@ -35,7 +36,14 @@ const COMBINE_ORDER: ToolMultiSelect = {
     { value: "lastFirst", label: "Last and First", defaultActive: false },
   ],
 };
-export const COMBINE_POOLS = [COMBINE_RATIOS, COMBINE_WORDING, COMBINE_ORDER];
+const COMBINE_ASKED: ToolMultiSelect = {
+  key: "askedParts", tab: "questions", label: "Parts Asked For", balanced: true,
+  options: [
+    { value: "allParts", label: "All The Parts", defaultActive: true },
+    { value: "someParts", label: "Some Of The Parts", defaultActive: false },
+  ],
+};
+export const COMBINE_POOLS = [COMBINE_RATIOS, COMBINE_WORDING, COMBINE_ORDER, COMBINE_ASKED];
 
 // ── The question: items, given ratios, the order asked ────────────────────────
 
@@ -44,9 +52,11 @@ export interface Given { a: number; b: number; x: number; y: number }
 export interface CombineSpec {
   /** The name of each item in natural order: letters, or a context's words. */
   names: string[];
+  /** A short line first, for a context: "Fruit in a bowl." Absent for letters. */
+  intro?: string;
   /** The given ratios, in the order they are listed in the question. */
   givens: Given[];
-  /** The items in the order the answer is asked: a permutation of 0 … names.length − 1. */
+  /** The items the answer asks for, in the order asked: all of them, or some (at least two). Leaving a letter out, A : C from A : B and B : C, is simplified on its own. */
   order: number[];
 }
 
@@ -61,6 +71,10 @@ export interface Solution {
   factors: number[];
   /** The items that appear in more than one given ratio. */
   links: number[];
+  /** The parts asked for, in the order asked, in their own simplest form (the same as `answer` when every part is asked for). */
+  asked: number[];
+  /** The common factor of the asked parts (1 when they are already in simplest form). */
+  askedG: number;
 }
 
 const valueOf = (g: Given, item: number) => (g.a === item ? g.x : g.b === item ? g.y : 0);
@@ -102,16 +116,20 @@ export const solve = (spec: CombineSpec): Solution => {
   } else throw new Error("combining ratios: the given ratios must share one letter, or form a chain of three");
 
   const g = gcdAll(joined);
-  return { joined, g, answer: joined.map((v) => v / g), factors, links };
+  const askedParts = spec.order.map((i) => joined[i]), askedG = gcdAll(askedParts);
+  return { joined, g, answer: joined.map((v) => v / g), factors, links, asked: askedParts.map((v) => v / askedG), askedG };
 };
 
 // ── Wording ───────────────────────────────────────────────────────────────────
 
 const LETTERS = ["A", "B", "C", "D"];
 /** Four things in each context, so a three-ratio question has a name for every item. */
-const COMBINE_CONTEXTS: string[][] = [
-  ["red", "blue", "green", "yellow"], ["apples", "pears", "plums", "grapes"], ["cats", "dogs", "rabbits", "hamsters"],
-  ["pop", "rock", "jazz", "folk"], ["science", "maths", "English", "history"],
+const COMBINE_CONTEXTS: { intro: string; names: string[] }[] = [
+  { intro: "Counters in a bag.", names: ["red", "blue", "green", "yellow"] },
+  { intro: "Fruit in a bowl.", names: ["apples", "pears", "plums", "grapes"] },
+  { intro: "Pets at a vet.", names: ["cats", "dogs", "rabbits", "hamsters"] },
+  { intro: "Songs on a playlist.", names: ["pop", "rock", "jazz", "folk"] },
+  { intro: "Books on a shelf.", names: ["science", "maths", "English", "history"] },
 ];
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const shuffle = <T,>(xs: T[]): T[] => { const a = [...xs]; for (let i = a.length - 1; i > 0; i--) { const j = randInt(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -138,11 +156,14 @@ const placeArrows = (spans: [number, number][]) => {
 export const tableFor = (spec: CombineSpec, sol: Solution) => {
   const { names, givens, order } = spec;
   const name = (i: number) => names[i];
-  const row = (vals: Map<number, number>) => order.map((item) => (vals.has(item) ? String(vals.get(item)) : " "));
+  // the columns are the letters asked for, in the order asked, then any left out
+  const omitted = names.map((_, i) => i).filter((i) => !order.includes(i));
+  const columns = [...order, ...omitted];
+  const row = (vals: Map<number, number>) => columns.map((item) => (vals.has(item) ? String(vals.get(item)) : " "));
   const givenVals = (g: Given, f = 1) => new Map<number, number>([[g.a, g.x * f], [g.b, g.y * f]]);
   const rows: string[][] = [], ops: string[] = [], spans: [number, number][] = [], captions: string[] = [];
   const marks: [number, number][] = [];
-  const col = (item: number) => order.indexOf(item);
+  const col = (item: number) => columns.indexOf(item);
 
   givens.forEach((g) => { rows.push(row(givenVals(g))); captions.push(`Write ${name(g.a)} : ${name(g.b)} = ${ratioText(g.x, g.y)}`); });
   // Where each ratio's shared parts finish up: its scaled row, or its own given row when it is not scaled.
@@ -167,14 +188,32 @@ export const tableFor = (spec: CombineSpec, sol: Solution) => {
   givens.forEach((g, i) => shared.filter((s) => g.a === s || g.b === s).forEach((s) => marks.push([rowOf[i], col(s)])));
   rows.push(row(new Map(sol.joined.map((v, i) => [i, v] as [number, number]))));
   captions.push(anyScaled ? "The shared parts now match, so write them as one ratio" : "The shared parts already match, so write them as one ratio");
-  if (sol.g > 1) {
-    spans.push([rows.length - 1, rows.length]); ops.push(`\\div ${sol.g}`);
-    rows.push(row(new Map(sol.answer.map((v, i) => [i, v] as [number, number]))));
-    captions.push(`Every part divides by ${sol.g}: simplest form`);
+  const joinedRow = rows.length - 1;
+  let emphasis: number[];
+  if (omitted.length === 0) {
+    if (sol.g > 1) {
+      spans.push([joinedRow, rows.length]); ops.push(`\\div ${sol.g}`);
+      rows.push(row(new Map(sol.answer.map((v, i) => [i, v] as [number, number]))));
+      captions.push(`Every part divides by ${sol.g}: simplest form`);
+    }
+    emphasis = [rows.length - 1];
+  } else {
+    // only some parts are asked for: they are simplified on their own, whatever the joined ratio does
+    const askedNames = order.map(name).join(" : ");
+    if (sol.askedG > 1) {
+      spans.push([joinedRow, rows.length]); ops.push(`\\div ${sol.askedG}`);
+      rows.push(row(new Map(order.map((item, k) => [item, sol.asked[k]] as [number, number]))));
+      captions.push(`Leave out ${omitted.map(name).join(" and ")}, then divide by ${sol.askedG}: ${askedNames} = ${ratioText(...sol.asked)}`);
+      emphasis = [rows.length - 1];
+    } else {
+      order.forEach((item) => marks.push([joinedRow, col(item)]));
+      captions[joinedRow] += `. Leave out ${omitted.map(name).join(" and ")}: ${askedNames} = ${ratioText(...sol.asked)}`;
+      emphasis = [];
+    }
   }
   const { sides, lanes } = placeArrows(spans);
-  const opts: RStepBuildOptions = { spans, sides, lanes, emphasis: [rows.length - 1], marks, captions };
-  return { headers: order.map((i) => cap(name(i))), rows, ops, opts };
+  const opts: RStepBuildOptions = { spans, sides, lanes, emphasis, marks, captions };
+  return { headers: columns.map((i) => cap(name(i))), rows, ops, opts };
 };
 
 // ── Building the question ─────────────────────────────────────────────────────
@@ -187,10 +226,11 @@ export const combineQuestion = (spec: CombineSpec, level: DifficultyLevel, style
   const sol = solve(spec);
   const { headers, rows, ops, opts } = tableFor(spec, sol);
   const name = (i: number) => spec.names[i];
-  const ans = ratioText(...spec.order.map((i) => sol.answer[i]));
+  const ans = ratioText(...sol.asked);
   return {
     kind: "worded",
     lines: [
+      ...(spec.intro ? [spec.intro] : []),
       ...spec.givens.map((g) => `${name(g.a)} : ${name(g.b)} = $${ratioText(g.x, g.y)}$`),
       `Write ${spec.order.map(name).join(" : ")}${style.short ? "" : " in its simplest form"}.`,   // book work says "simplest form" once, above the grid
     ],
@@ -201,12 +241,12 @@ export const combineQuestion = (spec: CombineSpec, level: DifficultyLevel, style
 };
 
 /** The input a deck author gives: the names in natural order, each given as [name, name, x, y], and the order asked (default: natural). */
-export interface CombineInput { names: string[]; givens: [string, string, number, number][]; ask?: string[] }
+export interface CombineInput { names: string[]; givens: [string, string, number, number][]; ask?: string[]; /** A short line first, for a context: "Fruit in a bowl." */ intro?: string }
 export const specFromInput = (input: CombineInput): CombineSpec => {
   const idx = (n: string) => { const i = input.names.indexOf(n); if (i < 0) throw new Error(`combining ratios: no item named ${n}`); return i; };
   const order = (input.ask ?? input.names).map(idx);
-  if (order.length !== input.names.length || new Set(order).size !== order.length) throw new Error("combining ratios: the answer must name every item once");
-  return { names: input.names, givens: input.givens.map(([a, b, x, y]) => ({ a: idx(a), b: idx(b), x, y })), order };
+  if (order.length < 2 || order.length > input.names.length || new Set(order).size !== order.length) throw new Error("combining ratios: the answer must name at least two of the items, each once");
+  return { names: input.names, ...(input.intro ? { intro: input.intro } : {}), givens: input.givens.map(([a, b, x, y]) => ({ a: idx(a), b: idx(b), x, y })), order };
 };
 
 /** A check for a fixed question: the answer satisfies every given ratio (parts cross-multiply equal), has whole positive parts and is in simplest form. It does not
@@ -218,6 +258,25 @@ export const checkCombineAnswer = (spec: CombineSpec, label = "question"): void 
   }
   if (sol.answer.some((v) => !Number.isInteger(v) || v <= 0)) throw new Error(`${label}: the answer has a part that is not a positive whole number`);
   if (gcdAll(sol.answer) !== 1) throw new Error(`${label}: the answer ${sol.answer.join(" : ")} is not in simplest form`);
+  // the parts asked for: each pair is in the joined ratio's proportion, whole, and in simplest form
+  const { order } = spec;
+  for (let a = 0; a < order.length; a++) for (let b = a + 1; b < order.length; b++) {
+    if (sol.asked[a] * sol.joined[order[b]] !== sol.asked[b] * sol.joined[order[a]]) throw new Error(`${label}: ${sol.asked.join(" : ")} is not ${order.map((i) => spec.names[i]).join(" : ")} in the joined ratio ${sol.joined.join(" : ")}`);
+  }
+  if (sol.asked.some((v) => !Number.isInteger(v) || v <= 0) || gcdAll(sol.asked) !== 1) throw new Error(`${label}: the asked parts ${sol.asked.join(" : ")} are not whole numbers in simplest form`);
+  if (!needsEveryGiven(spec)) throw new Error(`${label}: one of the given ratios is not needed to find ${order.map((i) => spec.names[i]).join(" : ")}`);
+};
+
+/** Does finding the parts asked for use every given ratio? (A : C from A : B and B : C does; A : B from the same two does not: it is given.) Asked for with a ratio left out,
+ *  the letters asked for would still be linked: so that ratio was not needed. */
+export const needsEveryGiven = (spec: CombineSpec): boolean => {
+  const linked = (skip: number) => {
+    const group = new Map<number, number>(spec.names.map((_, i) => [i, i] as [number, number]));
+    const root = (i: number): number => (group.get(i) === i ? i : root(group.get(i) as number));
+    spec.givens.forEach((g, k) => { if (k !== skip) group.set(root(g.a), root(g.b)); });
+    return spec.order.every((i) => root(i) === root(spec.order[0]));
+  };
+  return linked(-1) && spec.givens.every((_, k) => !linked(k));
 };
 
 // ── Drawing the numbers ───────────────────────────────────────────────────────
@@ -343,18 +402,33 @@ export const drawSpec = (level: DifficultyLevel, msv: Record<string, boolean> = 
   const shape = pickActive(values, COMBINE_RATIOS.options) as "two" | "chain" | "star";
   const wording = pickActive(values, COMBINE_WORDING.options);
   const anyOrder = pickActive(values, COMBINE_ORDER.options) === "anyOrder";
+  const askSome = pickActive(values, COMBINE_ASKED.options) === "someParts";
   const n = shape === "two" ? 3 : 4;
   for (let attempt = 0; attempt < 600; attempt++) {
     const draw = shape === "chain" ? drawChain(level) : drawStar(level, shape === "two" ? 2 : 3);
     if (!draw) continue;
-    const names = wording === "context" ? shuffle(pick(COMBINE_CONTEXTS)).slice(0, n) : LETTERS.slice(0, n);
-    const spec = place(draw, anyOrder, names);
+    const context = wording === "context" ? pick(COMBINE_CONTEXTS) : null;
+    const names = context ? shuffle(context.names).slice(0, n) : LETTERS.slice(0, n);
+    let spec = { ...place(draw, anyOrder, names), ...(context ? { intro: context.intro } : {}) };
+    if (askSome) {
+      // some of the letters: at least two, and the ones that need every given ratio (a letter pair that is given directly is no question)
+      const items = names.map((_, i) => i);
+      let order: number[] | null = null;
+      for (let t = 0; t < 40 && !order; t++) {
+        const pickedItems = shuffle(items).slice(0, n === 3 ? 2 : randInt(2, 3));
+        const candidate = anyOrder ? pickedItems : [...pickedItems].sort((p, q) => p - q);
+        if (needsEveryGiven({ ...spec, order: candidate })) order = candidate;
+      }
+      if (!order) continue;
+      spec = { ...spec, order };
+    }
     // two given ratios that are the same pair of numbers (1 : 7 and 1 : 7, or 3 : 4 and 4 : 3) look like one ratio said twice: draw again
     const pairs = spec.givens.map((g) => `${Math.min(g.x, g.y)}-${Math.max(g.x, g.y)}`);
     if (new Set(pairs).size < pairs.length) continue;
     const sol = solve(spec);
     // no calculators: every part of the joined ratio stays within 100, and no part is zero
     if (Math.max(...sol.joined) > 100 || sol.joined.some((v) => !(v > 0))) continue;
+    if (askSome && new Set(sol.asked).size === 1) continue;      // not 1 : 1: a ratio that says nothing
     return spec;
   }
   return null;

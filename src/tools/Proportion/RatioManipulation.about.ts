@@ -24,7 +24,8 @@ export const ABOUT: ToolAbout = {
     "fractionGiven": "Whether the fraction given is of the total or of the other part.",
     "ratios": "How many ratios are joined, and how they link up (tick more than one to mix them).",
     "wording": "Whether the ratios are about letters or about things with names (tick both to mix them).",
-    "order": "Whether the ratios and the answer are in the plain order, or mixed up so the shared letter is not always in the same place."
+    "order": "Whether the ratios and the answer are in the plain order, or mixed up so the shared letter is not always in the same place.",
+    "askedParts": "Whether the answer is the whole joined ratio, or only some of its letters (tick both to mix them)."
   },
   tools: {
     simplifying: {
