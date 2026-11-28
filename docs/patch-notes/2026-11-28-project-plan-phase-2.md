@@ -13,7 +13,7 @@ Strand: Maths
 - Open short subtool summaries on tool cards. Go from a Mechanics tool to the Further Mechanics card.
 - Moved four pathways and 20 open tasks from Admin into the shared plan.
 - Dock the Project Plan from top to bottom. Drag the divider up to half the window, or expand to full screen and return to the same docked width.
-- See labelled feature dots on tool and chapter cards. Toggle the five chapter deliverables on a chapter card or by expanding the chapter in the tree.
+- See labelled feature dots on tool and chapter cards. Toggle the five chapter deliverables on the chapter card.
 
 Agent: Codex
 Notes: Project Plan Phase 2 (Codex), Maths Tools — Build Log.

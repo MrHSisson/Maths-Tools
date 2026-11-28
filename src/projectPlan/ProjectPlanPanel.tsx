@@ -149,14 +149,13 @@ function MapNode({ node, index, select, expandedIds, toggle, plan, save, area = 
 }) {
   const expanded = expandedIds.has(node.id);
   const children = (index.children.get(node.id) ?? []).filter(child => !chapterDeliverableIds.has(child.id));
-  const deliverables = deliverablesForChapter(node.id);
   const summary = showSummary ? overviewLines(node.overview)[0] : undefined;
   const rowStyle = area
     ? "rounded-xl border border-slate-200 bg-white hover:border-teal-500 focus-within:border-teal-500"
     : "border-b border-slate-200";
   return <li className="min-w-0">
     <div className={`relative flex min-w-0 items-start gap-1 pr-3 ${rowStyle}`}>
-      {children.length > 0 || deliverables ? (
+      {children.length > 0 ? (
         <button type="button" className={`${iconButton} relative z-[1]`} aria-label={`${expanded ? "Collapse" : "Expand"} ${node.title}`}
           aria-expanded={expanded} onClick={() => toggle(node.id)}>
           {expanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
@@ -177,12 +176,9 @@ function MapNode({ node, index, select, expandedIds, toggle, plan, save, area = 
         {summary && <p className="mb-2 line-clamp-2 break-words text-xs text-slate-600">{summary}</p>}
       </div>
     </div>
-    {expanded && <div className="ml-3 border-l border-slate-300 pl-2 sm:ml-4">
-      {deliverables && <ChapterFeatures title={node.title} entries={deliverables} index={index} plan={plan} save={save} />}
-      {children.length > 0 && <ul>
-        {children.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} plan={plan} save={save} />)}
-      </ul>}
-    </div>}
+    {expanded && children.length > 0 && <ul className="ml-3 border-l border-slate-300 pl-2 sm:ml-4">
+      {children.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} plan={plan} save={save} />)}
+    </ul>}
   </li>;
 }
 
