@@ -30,12 +30,13 @@ describe("Book sheet", () => {
     expect(q.split('<section class="page">')[2]).toContain("Part &lt;c&gt;");
     expect(q.split('<section class="page">')[2]).not.toContain("Part &lt;b&gt;");
   });
-  it("prints the questions in two columns unless the sheet asks for one (full sentences), and the answers stay as they were", () => {
-    expect(bookSheetHtml(sheet(), "questions")).toContain("column-count:2;column-gap");
-    const one = bookSheetHtml({ ...sheet(), columns: 1 }, "both");
-    expect(one).toContain("column-count:1;column-gap");
-    expect(one).not.toContain("column-count:2;column-gap:9mm}\n  .ans ol");
-    expect(one).toContain(".ans ol{column-count:1}");
+  it("runs the lettered parts down two columns, or across them ((a) (b), then (c) (d)) when the sheet asks, with its answer page", () => {
+    expect(bookSheetHtml(sheet(), "questions")).toContain("column-count:2;column-gap:9mm}");
+    expect(bookSheetHtml(sheet(), "questions")).not.toContain("display:grid;grid-template-columns:1fr 1fr");
+    const across = bookSheetHtml({ ...sheet(), across: true }, "both");
+    expect(across).toContain("ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:9mm}");
+    expect(across).toContain(".ans ol{display:grid;grid-template-columns:1fr 1fr");
+    expect(across).not.toContain("list-style:none;column-count:2");
   });
   it("escapes titles and wording; maths goes between dollar signs", () => {
     const h = bookSheetHtml(sheet(), "questions");

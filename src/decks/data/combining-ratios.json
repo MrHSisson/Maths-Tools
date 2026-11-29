@@ -4,7 +4,7 @@
  "strand": "Ratio & Proportion",
  "tool": "ratio-manipulation",
  "questionVersion": 2,
- "summary": "Combine ratios that share a part into one ratio. The shared part is the part in both ratios; scale so it is the same number in each, join, and give the answer in simplest form, or just the parts asked for (the first and last, leaving the middle out). Joining first, then scaling one ratio, then scaling both, in contexts, with order mixed in from the start, three ratios as the stretch in each set, and two textbook-style worksheets (full sentences, one column) whose slides are the answer keys.",
+ "summary": "Combine ratios that share a part into one ratio. The shared part is the part in both ratios; scale so it is the same number in each, join, and give the answer in simplest form, or just the parts asked for (the first and last, leaving the middle out). Joining first, then scaling one ratio, then scaling both, in contexts, with order mixed in from the start, three ratios as the stretch in each set, and two textbook-style worksheets (twelve parts in full sentences, two columns reading across) whose slides are the answer keys.",
  "slides": [
   {
    "id": "cr-title",
@@ -1349,7 +1349,7 @@
   {
    "id": "cr-sheet-1",
    "family": "practice",
-   "title": "Scale one ratio and Mixed questions",
+   "title": "Combine the ratios",
    "els": [
     {
      "id": "cr-sheet-1-1",
@@ -1374,66 +1374,59 @@
      "bookSheet": {
       "title": "Worksheet 1: scaling one ratio",
       "note": "Work in your book.",
-      "columns": 1,
+      "across": true,
       "parts": [
        {
         "id": "a",
-        "title": "Scale one ratio",
-        "tip": "Give each answer in its simplest form.",
-        "items": [
-         {
-          "text": "Pets at a vet. The ratio of cats to dogs is $3 : 2$ and the ratio of dogs to rabbits is $4 : 9$. Write the ratio cats : rabbits in its simplest form.",
-          "answer": "$2 : 3$"
-         },
-         {
-          "text": "Fruit in a bowl. The ratio of apples to pears is $7 : 4$ and the ratio of pears to plums is $2 : 5$. Write the ratio apples : pears : plums in its simplest form.",
-          "answer": "$7 : 4 : 10$"
-         },
-         {
-          "text": "Songs on a playlist. The ratio of rock to pop is $3 : 5$ and the ratio of rock to jazz is $9 : 4$. Write the ratio pop : rock : jazz in its simplest form.",
-          "answer": "$15 : 9 : 4$"
-         },
-         {
-          "text": "Counters in a bag. The ratio of red to blue is $7 : 2$ and the ratio of blue to green is $8 : 5$. Write the ratio red : green in its simplest form.",
-          "answer": "$28 : 5$"
-         },
-         {
-          "text": "Books on a shelf. The ratio of science to maths is $4 : 6$ and the ratio of maths to English is $18 : 5$. Write the ratio science : maths : English in its simplest form.",
-          "answer": "$12 : 18 : 5$"
-         },
-         {
-          "text": "Fruit in a bowl. The ratio of apples to pears is $5 : 3$ and the ratio of pears to plums is $6 : 4$. Write the ratio apples : plums in its simplest form.",
-          "answer": "$5 : 2$"
-         }
-        ]
-       },
-       {
-        "id": "b",
-        "title": "Mixed questions",
+        "title": "Combine the ratios",
         "tip": "Give each answer in its simplest form. The last one has three ratios.",
         "items": [
          {
-          "text": "Pets at a vet. The ratio of cats to rabbits is $3 : 2$ and the ratio of dogs to rabbits is $5 : 6$. Write the ratio cats : dogs : rabbits in its simplest form.",
+          "text": "Among the pets at a vet's, the ratio between cats and dogs is $3 : 2$ and the ratio between dogs and rabbits is $4 : 9$. Write the ratio cats : rabbits in its simplest form.",
+          "answer": "$2 : 3$"
+         },
+         {
+          "text": "In a fruit bowl, the ratio between apples and pears is $7 : 4$ and the ratio between pears and plums is $2 : 5$. Write the ratio apples : pears : plums in its simplest form.",
+          "answer": "$7 : 4 : 10$"
+         },
+         {
+          "text": "On a playlist, the ratio between rock and pop is $3 : 5$ and the ratio between rock and jazz is $9 : 4$. Write the ratio pop : rock : jazz in its simplest form.",
+          "answer": "$15 : 9 : 4$"
+         },
+         {
+          "text": "In a bag of counters, the ratio between red and blue is $7 : 2$ and the ratio between blue and green is $8 : 5$. Write the ratio red : green in its simplest form.",
+          "answer": "$28 : 5$"
+         },
+         {
+          "text": "On a bookshelf, the ratio between science and maths is $4 : 6$ and the ratio between maths and English is $18 : 5$. Write the ratio science : maths : English in its simplest form.",
+          "answer": "$12 : 18 : 5$"
+         },
+         {
+          "text": "In a fruit bowl, the ratio between apples and pears is $5 : 3$ and the ratio between pears and plums is $6 : 4$. Write the ratio apples : plums in its simplest form.",
+          "answer": "$5 : 2$"
+         },
+         {
+          "text": "Among the pets at a vet's, the ratio between cats and rabbits is $3 : 2$ and the ratio between dogs and rabbits is $5 : 6$. Write the ratio cats : dogs : rabbits in its simplest form.",
           "answer": "$9 : 5 : 6$"
          },
          {
-          "text": "Songs on a playlist. The ratio of jazz to rock is $7 : 5$ and the ratio of pop to rock is $2 : 10$. Write the ratio pop : jazz in its simplest form.",
+          "text": "On a playlist, the ratio between jazz and rock is $7 : 5$ and the ratio between pop and rock is $2 : 10$. Write the ratio pop : jazz in its simplest form.",
           "answer": "$1 : 7$"
          },
          {
-          "text": "Books on a shelf. The ratio of science to maths is $6 : 5$ and the ratio of maths to English is $10 : 7$. Write the ratio English : science : maths in its simplest form.",
+          "text": "On a bookshelf, the ratio between science and maths is $6 : 5$ and the ratio between maths and English is $10 : 7$. Write the ratio English : science : maths in its simplest form.",
           "answer": "$7 : 12 : 10$"
          },
          {
-          "text": "Counters in a bag. The ratio of blue to red is $2 : 3$ and the ratio of blue to green is $8 : 5$. Write the ratio red : blue : green in its simplest form.",
+          "text": "In a bag of counters, the ratio between blue and red is $2 : 3$ and the ratio between blue and green is $8 : 5$. Write the ratio red : blue : green in its simplest form.",
           "answer": "$12 : 8 : 5$"
          },
          {
-          "text": "Fruit in a bowl. The ratio of apples to pears is $2 : 9$ and the ratio of pears to plums is $3 : 4$. Write the ratio apples : pears : plums in its simplest form.",
+          "text": "In a fruit bowl, the ratio between apples and pears is $2 : 9$ and the ratio between pears and plums is $3 : 4$. Write the ratio apples : pears : plums in its simplest form.",
           "answer": "$2 : 9 : 12$"
          },
          {
-          "text": "Pets at a vet. The ratio of dogs to cats is $3 : 4$, the ratio of dogs to rabbits is $6 : 5$ and the ratio of hamsters to dogs is $7 : 3$. Write the ratio cats : dogs : rabbits : hamsters in its simplest form.",
+          "text": "Among the pets at a vet's, the ratio between dogs and cats is $3 : 4$, the ratio between dogs and rabbits is $6 : 5$ and the ratio between hamsters and dogs is $7 : 3$. Write the ratio cats : dogs : rabbits : hamsters in its simplest form.",
           "answer": "$8 : 6 : 5 : 14$"
          }
         ]
@@ -1442,8 +1435,8 @@
      }
     }
    ],
-   "brief": "Twelve questions in full sentences, in one column on two A4 pages (File > Worksheets): one ratio scaled, with joining, simplifying and the first-and-last questions mixed in; the last has three ratios. The slide is the answer key, on a click.",
-   "built": "1lb1yi2"
+   "brief": "One question of twelve parts in full sentences, two columns reading across, on one A4 page (File > Worksheets): one ratio scaled, with joining, simplifying and the first-and-last questions mixed in; the last has three ratios. The slide is the answer key, on a click.",
+   "built": "1cddj0g"
   },
   {
    "id": "cr-depth-1",
@@ -2130,7 +2123,7 @@
   {
    "id": "cr-sheet-2",
    "family": "practice",
-   "title": "Scale both ratios and Mixed questions",
+   "title": "Combine the ratios",
    "els": [
     {
      "id": "cr-sheet-2-1",
@@ -2155,66 +2148,59 @@
      "bookSheet": {
       "title": "Worksheet 2: scaling both ratios",
       "note": "Work in your book.",
-      "columns": 1,
+      "across": true,
       "parts": [
        {
         "id": "a",
-        "title": "Scale both ratios",
-        "tip": "Give each answer in its simplest form.",
-        "items": [
-         {
-          "text": "Songs on a playlist. The ratio of pop to rock is $5 : 7$ and the ratio of rock to jazz is $2 : 3$. Write the ratio pop : jazz in its simplest form.",
-          "answer": "$10 : 21$"
-         },
-         {
-          "text": "Counters in a bag. The ratio of red to blue is $2 : 3$ and the ratio of blue to green is $4 : 7$. Write the ratio red : blue : green in its simplest form.",
-          "answer": "$8 : 12 : 21$"
-         },
-         {
-          "text": "Books on a shelf. The ratio of maths to science is $5 : 3$ and the ratio of maths to English is $4 : 7$. Write the ratio science : maths : English in its simplest form.",
-          "answer": "$12 : 20 : 35$"
-         },
-         {
-          "text": "Pets at a vet. The ratio of cats to dogs is $3 : 2$ and the ratio of dogs to rabbits is $5 : 3$. Write the ratio cats : rabbits in its simplest form.",
-          "answer": "$5 : 2$"
-         },
-         {
-          "text": "Fruit in a bowl. The ratio of apples to pears is $4 : 5$ and the ratio of pears to plums is $10 : 3$. Write the ratio apples : pears : plums in its simplest form.",
-          "answer": "$8 : 10 : 3$"
-         },
-         {
-          "text": "Counters in a bag. The ratio of red to green is $2 : 9$ and the ratio of blue to green is $5 : 3$. Write the ratio red : blue : green in its simplest form.",
-          "answer": "$2 : 15 : 9$"
-         }
-        ]
-       },
-       {
-        "id": "b",
-        "title": "Mixed questions",
+        "title": "Combine the ratios",
         "tip": "Give each answer in its simplest form. The last one has three ratios in a chain.",
         "items": [
          {
-          "text": "Songs on a playlist. The ratio of jazz to rock is $6 : 7$ and the ratio of pop to rock is $5 : 2$. Write the ratio rock : jazz : pop in its simplest form.",
+          "text": "On a playlist, the ratio between pop and rock is $5 : 7$ and the ratio between rock and jazz is $2 : 3$. Write the ratio pop : jazz in its simplest form.",
+          "answer": "$10 : 21$"
+         },
+         {
+          "text": "In a bag of counters, the ratio between red and blue is $2 : 3$ and the ratio between blue and green is $4 : 7$. Write the ratio red : blue : green in its simplest form.",
+          "answer": "$8 : 12 : 21$"
+         },
+         {
+          "text": "On a bookshelf, the ratio between maths and science is $5 : 3$ and the ratio between maths and English is $4 : 7$. Write the ratio science : maths : English in its simplest form.",
+          "answer": "$12 : 20 : 35$"
+         },
+         {
+          "text": "Among the pets at a vet's, the ratio between cats and dogs is $3 : 2$ and the ratio between dogs and rabbits is $5 : 3$. Write the ratio cats : rabbits in its simplest form.",
+          "answer": "$5 : 2$"
+         },
+         {
+          "text": "In a fruit bowl, the ratio between apples and pears is $4 : 5$ and the ratio between pears and plums is $10 : 3$. Write the ratio apples : pears : plums in its simplest form.",
+          "answer": "$8 : 10 : 3$"
+         },
+         {
+          "text": "In a bag of counters, the ratio between red and green is $2 : 9$ and the ratio between blue and green is $5 : 3$. Write the ratio red : blue : green in its simplest form.",
+          "answer": "$2 : 15 : 9$"
+         },
+         {
+          "text": "On a playlist, the ratio between jazz and rock is $6 : 7$ and the ratio between pop and rock is $5 : 2$. Write the ratio rock : jazz : pop in its simplest form.",
           "answer": "$14 : 12 : 35$"
          },
          {
-          "text": "Books on a shelf. The ratio of science to maths is $3 : 8$ and the ratio of maths to English is $5 : 6$. Write the ratio science : English in its simplest form.",
+          "text": "On a bookshelf, the ratio between science and maths is $3 : 8$ and the ratio between maths and English is $5 : 6$. Write the ratio science : English in its simplest form.",
           "answer": "$5 : 16$"
          },
          {
-          "text": "Fruit in a bowl. The ratio of apples to pears is $6 : 9$ and the ratio of pears to plums is $3 : 2$. Write the ratio apples : pears : plums in its simplest form.",
+          "text": "In a fruit bowl, the ratio between apples and pears is $6 : 9$ and the ratio between pears and plums is $3 : 2$. Write the ratio apples : pears : plums in its simplest form.",
           "answer": "$2 : 3 : 2$"
          },
          {
-          "text": "Pets at a vet. The ratio of dogs to cats is $2 : 7$ and the ratio of rabbits to dogs is $9 : 4$. Write the ratio cats : dogs : rabbits in its simplest form.",
+          "text": "Among the pets at a vet's, the ratio between dogs and cats is $2 : 7$ and the ratio between rabbits and dogs is $9 : 4$. Write the ratio cats : dogs : rabbits in its simplest form.",
           "answer": "$14 : 4 : 9$"
          },
          {
-          "text": "Counters in a bag. The ratio of red to blue is $7 : 3$ and the ratio of blue to green is $5 : 4$. Write the ratio red : blue : green in its simplest form.",
+          "text": "In a bag of counters, the ratio between red and blue is $7 : 3$ and the ratio between blue and green is $5 : 4$. Write the ratio red : blue : green in its simplest form.",
           "answer": "$35 : 15 : 12$"
          },
          {
-          "text": "Songs on a playlist. The ratio of pop to rock is $3 : 2$, the ratio of rock to jazz is $3 : 5$ and the ratio of jazz to folk is $2 : 7$. Write the ratio pop : rock : jazz : folk in its simplest form.",
+          "text": "On a playlist, the ratio between pop and rock is $3 : 2$, the ratio between rock and jazz is $3 : 5$ and the ratio between jazz and folk is $2 : 7$. Write the ratio pop : rock : jazz : folk in its simplest form.",
           "answer": "$9 : 6 : 10 : 35$"
          }
         ]
@@ -2223,8 +2209,8 @@
      }
     }
    ],
-   "brief": "Twelve questions in full sentences, in one column on two A4 pages (File > Worksheets): both ratios scaled, with the earlier kinds mixed in; the last has three ratios in a chain. The slide is the answer key, on a click.",
-   "built": "127larp"
+   "brief": "One question of twelve parts in full sentences, two columns reading across, on one A4 page (File > Worksheets): both ratios scaled, with the earlier kinds mixed in; the last has three ratios in a chain. The slide is the answer key, on a click.",
+   "built": "1crp1ml"
   },
   {
    "id": "cr-depth-3",
