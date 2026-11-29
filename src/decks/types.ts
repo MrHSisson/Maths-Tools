@@ -98,9 +98,9 @@ type TextAlign = "left" | "center" | "right";
 export type DeckElement = Box & (
   | { kind: "text"; text: string; size: number; fixed?: boolean; bold?: boolean; colour?: string; align?: TextAlign; middle?: boolean }
   | { kind: "maths"; latex: string; size: number; fixed?: boolean; colour?: string; align?: TextAlign }
-  | { kind: "shape"; shape: "rect" | "ellipse"; fill?: string; stroke?: string; strokeWidth?: number; radius?: number }
+  | { kind: "shape"; shape: "rect" | "ellipse"; fill?: string; stroke?: string; strokeWidth?: number; radius?: number; movable?: boolean }
   | { kind: "line"; colour?: string; width?: number; arrow?: boolean }
-  | { kind: "image"; src: string }
+  | { kind: "image"; src: string; movable?: boolean }
   | { kind: "board"; grid: BoardGrid; fill?: FillMode; size?: number; fixed?: boolean }
   /** The site's ratio table as a slide piece. `fill` as a board (Filled in / Structure only / Blank); `staged` brings it in one row
    *  per click after the element's own click. `size` is the cell text size. */

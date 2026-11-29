@@ -829,22 +829,70 @@ function ElementViewInner({ el, live, fill, depthSlide, stage }: { el: DeckEleme
 const placeStyle = (el: DeckElement): CSSProperties =>
   el.kind === "line" ? { position: "absolute", left: el.x, top: el.y, width: 0, height: 0 } : { position: "absolute", left: el.x, top: el.y, width: el.w, height: el.h };
 
-export function SlideCanvas({ slide, scale, live = false, fills, hidden, upTo, reportSizes = false, forceAnswers = false, children }: {
-  slide: Slide; scale: number; live?: boolean; fills?: Record<string, FillMode>;
+/** Positions are local to the presentation, so replaying a slide restores the authored layout. */
+function MovablePiece({ el, scale, turned, concealed, raise, children }: {
+  el: DeckElement; scale: number; turned: boolean; concealed: boolean; raise: () => number; children: ReactNode;
+}) {
+  const [position, setPosition] = useState({ x: el.x, y: el.y });
+  const [order, setOrder] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const grab = useRef<{ id: number; clientX: number; clientY: number; x: number; y: number } | null>(null);
+
+  const start = (e: PointerEvent<HTMLDivElement>) => {
+    if (grab.current || e.button !== 0) return;
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    grab.current = { id: e.pointerId, clientX: e.clientX, clientY: e.clientY, ...position };
+    setOrder(raise());
+    setDragging(true);
+  };
+  const move = (e: PointerEvent<HTMLDivElement>) => {
+    const start = grab.current;
+    if (start?.id !== e.pointerId) return;
+    const dx = (e.clientX - start.clientX) / scale;
+    const dy = (e.clientY - start.clientY) / scale;
+    setPosition({
+      x: Math.max(0, Math.min(CANVAS_W - el.w, start.x + (turned ? dy : dx))),
+      y: Math.max(0, Math.min(CANVAS_H - el.h, start.y + (turned ? -dx : dy))),
+    });
+  };
+  const end = (e: PointerEvent<HTMLDivElement>) => {
+    if (grab.current?.id !== e.pointerId) return;
+    grab.current = null;
+    setDragging(false);
+  };
+
+  return (
+    <div data-movable-piece="" data-no-swipe="" onPointerDown={start} onPointerMove={move}
+      onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}
+      style={{ ...placeStyle(el), left: position.x, top: position.y, zIndex: order, visibility: concealed ? "hidden" : undefined,
+        cursor: dragging ? "grabbing" : "grab", touchAction: "none", userSelect: "none" }}>
+      {children}
+      {el.w < 44 && <div aria-hidden style={{ position: "absolute", inset: `0 ${(el.w - 44) / 2}px` }} />}
+    </div>
+  );
+}
+
+export function SlideCanvas({ slide, scale, turned = false, live = false, fills, hidden, upTo, reportSizes = false, forceAnswers = false, children }: {
+  slide: Slide; scale: number; turned?: boolean; live?: boolean; fills?: Record<string, FillMode>;
   /** Presenting: only elements whose click (`step`) is at most this are shown; the rest keep their space, unseen. */ upTo?: number;
   /** The editor's main canvas: elements tell the editor what text size they are drawn at (see `shownSize.ts`). */ reportSizes?: boolean;
   /** The editor's Answers view: every book activity and grid shows its answers. */ forceAnswers?: boolean;
   /** Elements drawn invisibly (the editor hides a text box while it is being typed into). */ hidden?: ReadonlySet<string>; children?: ReactNode;
 }) {
+  const pieceOrder = useRef(0);
   return (
     <ReportSizesCtx.Provider value={reportSizes}><ForceAnswersCtx.Provider value={forceAnswers}><FitShareProvider><div data-slide-canvas="" style={{ width: CANVAS_W * scale, height: CANVAS_H * scale, position: "relative", overflow: "hidden" }}>
-      <div style={{ width: CANVAS_W, height: CANVAS_H, transform: `scale(${scale})`, transformOrigin: "0 0", position: "absolute", left: 0, top: 0, background: DECK_SURFACE, "--deck-surface": DECK_SURFACE } as CSSProperties}>
+      <div style={{ width: CANVAS_W, height: CANVAS_H, transform: `scale(${scale})`, transformOrigin: "0 0", position: "absolute", left: 0, top: 0, background: DECK_SURFACE, isolation: "isolate", "--deck-surface": DECK_SURFACE } as CSSProperties}>
         <div style={{ position: "absolute", left: 0, top: 0, right: 0, height: ACCENT_H, background: FAMILY_STYLE[slide.family].colour }} />
-        {slide.els.map((el) => (
-          <div key={el.id} style={{ ...placeStyle(el), pointerEvents: live ? "auto" : "none", visibility: hidden?.has(el.id) || (el.step ?? 0) > (upTo ?? Infinity) ? "hidden" : undefined }}>
-            <ElementView el={el} live={live} depthSlide={slide.family === "depth"} fill={fills?.[el.id]} stage={(upTo ?? Infinity) - (el.step ?? 0)} />
-          </div>
-        ))}
+        {slide.els.map((el) => {
+          const concealed = hidden?.has(el.id) || (el.step ?? 0) > (upTo ?? Infinity);
+          const content = <ElementView el={el} live={live} depthSlide={slide.family === "depth"} fill={fills?.[el.id]} stage={(upTo ?? Infinity) - (el.step ?? 0)} />;
+          if (live && (el.kind === "shape" || el.kind === "image") && el.movable) {
+            return <MovablePiece key={el.id} el={el} scale={scale} turned={turned} concealed={concealed} raise={() => ++pieceOrder.current}>{content}</MovablePiece>;
+          }
+          return <div key={el.id} style={{ ...placeStyle(el), pointerEvents: live ? "auto" : "none", visibility: concealed ? "hidden" : undefined }}>{content}</div>;
+        })}
         {children}
       </div>
     </div></FitShareProvider></ForceAnswersCtx.Provider></ReportSizesCtx.Provider>
