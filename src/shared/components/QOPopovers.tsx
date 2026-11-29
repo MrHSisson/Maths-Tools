@@ -111,9 +111,11 @@ export const OptionGrid = ({
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const widest = Math.max(...items.map((it) => approxBtnWidth(it.label)));
+  // a `sub` line may wrap to two lines, so it counts for half its length; a button with a long sub still keeps two to a row
+  const subWidth = (sub?: string) => (sub ? Math.ceil(sub.length / 2) * 6.4 + 30 : 0);
+  const widest = Math.max(...items.map((it) => Math.max(approxBtnWidth(it.label), subWidth(it.sub))));
   const fits = (c: number) => width > 0 && c * widest + (c - 1) * GRID_GAP <= width;
-  const cols = items.some((it) => it.sub) || items.length < 3 ? 2 : items.length >= 4 && fits(4) ? 4 : fits(3) ? 3 : 2;
+  const cols = items.length < 3 ? 2 : items.length >= 4 && fits(4) ? 4 : fits(3) ? 3 : 2;
   return (
     <div ref={ref} className="flex flex-wrap justify-center gap-2">
       {items.map((it) => (

@@ -292,6 +292,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
   }, [narrow, narrowStage]);
   const optionsAt = (lv: number) => (config.options ?? []).filter(o => !o.top && shownFor(subTool, options, lv)(o)).map(o => levelOption(o, lv)).filter(o => o.choices.length > 1);
   const visibleOptions = optionsAt(level);
+  const optionsSplit = optionsSplitFor(visibleOptions);
   const qBg = getQuestionBg(colorScheme);
   // level labels may differ by question type (the TSP table question has no "complete network" level)
   const levelLabelList = Array.isArray(config.levelLabels) ? config.levelLabels : config.levelLabels?.[subTool] ?? config.levelLabels?.default;
@@ -619,8 +620,8 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
               <ChevronDown size={18} style={{ transition: "transform 0.2s", transform: optionsPop.open ? "rotate(180deg)" : "rotate(0)" }} />
             </button>
             {optionsPop.open && visibleOptions.length > 0 && (
-              <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-white rounded-xl shadow-card border border-slate-300 z-50 p-5 w-[min(38rem,92vw)] max-h-[70dvh] overflow-y-auto">
-                <DecisionOptionGroups groups={visibleOptions} options={options} level={level} sub={subTool} onChange={changeOption} />
+              <div className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-white rounded-xl shadow-card border border-slate-300 z-50 p-5 max-h-[85dvh] overflow-y-auto ${optionsSplit ? "w-[min(54rem,calc(100vw-2rem))]" : "w-[min(38rem,92vw)]"}`}>
+                <DecisionOptionGroups groups={visibleOptions} options={options} level={level} sub={subTool} onChange={changeOption} split={optionsSplit} />
               </div>
             )}
           </div>
@@ -1271,9 +1272,17 @@ function OptionHeading({ o, sheet }: { o: { label: string }; sheet?: boolean }) 
 }
 
 /** The same category tabs on the desktop popover and touch settings sheet. */
-function DecisionOptionGroups({ groups, options, level, sub, onChange, sheet = false }: {
+/** Whether these groups are shown on tabs (many choices over two or more tabs) rather than all at once. */
+const optionsTabbed = (groups: NonNullable<DecisionShellProps["config"]["options"]>): boolean => {
+  const tabs = new Set(groups.map((o) => o.tab ?? "questions"));
+  return tabs.size > 1 && groups.reduce((n, o) => n + o.choices.length, 0) > QO_TABS_ABOVE;
+};
+/** A long untabbed list splits into two columns with a thin grey divider, as in ToolShell (the Split QO layout). */
+const optionsSplitFor = (groups: NonNullable<DecisionShellProps["config"]["options"]>): boolean => !optionsTabbed(groups) && groups.length > 4;
+
+function DecisionOptionGroups({ groups, options, level, sub, onChange, sheet = false, split = false }: {
   groups: NonNullable<DecisionShellProps["config"]["options"]>; options: Record<string, string>;
-  level: number; sub: string; onChange: (o: { key: string; displayOnly?: boolean }, value: string) => void; sheet?: boolean;
+  level: number; sub: string; onChange: (o: { key: string; displayOnly?: boolean }, value: string) => void; sheet?: boolean; split?: boolean;
 }) {
   const [picked, setPicked] = useState<QOTab | null>(null);
   const order: QOTab[] = ["questions", "numbers", "method", "display"];
@@ -1281,12 +1290,13 @@ function DecisionOptionGroups({ groups, options, level, sub, onChange, sheet = f
   const tabbed = tabs.length > 1 && groups.reduce((n, o) => n + o.choices.length, 0) > QO_TABS_ABOVE;
   const active = tabbed ? picked && tabs.includes(picked) ? picked : tabs[0] : null;
   const shown = order.flatMap(t => groups.filter(o => (o.tab ?? "questions") === t && (!active || t === active)));
+  const blocks = shown.map(o => <div key={o.key} className={sheet ? "bg-white rounded-2xl border border-slate-300 p-4" : split ? "break-inside-avoid mb-5" : ""}>
+    <OptionHeading o={o} sheet={sheet} />
+    <OptionControl o={o} value={options[o.key]} all={options} level={level} sub={sub} onChange={v => onChange(o, v)} />
+  </div>);
   return <div className={`flex flex-col gap-4 ${sheet ? "[&_button]:min-h-10" : ""}`}>
     <QOTabs tabs={tabs} active={active} onPick={setPicked} />
-    {shown.map(o => <div key={o.key} className={sheet ? "bg-white rounded-2xl border border-slate-300 p-4" : ""}>
-      <OptionHeading o={o} sheet={sheet} />
-      <OptionControl o={o} value={options[o.key]} all={options} level={level} sub={sub} onChange={v => onChange(o, v)} />
-    </div>)}
+    {split && !sheet ? <div style={{ columnCount: 2, columnGap: "2.5rem", columnRule: "1px solid #d1d5db" }}>{blocks}</div> : blocks}
   </div>;
 }
 
