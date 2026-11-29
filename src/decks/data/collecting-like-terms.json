@@ -2023,18 +2023,20 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 770,
+     "y": 703,
      "w": 1400,
-     "h": 78,
+     "h": 165,
      "text": "$3b^2+2y^2$",
-     "size": 48,
+     "size": 112,
      "colour": "#0f172a",
-     "bold": true,
+     "align": "center",
+     "middle": true,
+     "fixed": true,
      "step": 1,
      "id": "collecting-like-terms-write-colours-8"
     }
    ],
-   "built": "dr6gyh"
+   "built": "1tzsmvg"
   },
   {
    "id": "collecting-like-terms-write-powers",
@@ -2139,18 +2141,20 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 770,
+     "y": 703,
      "w": 1400,
-     "h": 78,
+     "h": 165,
      "text": "$3b+b^2+2b^3$",
-     "size": 48,
+     "size": 112,
      "colour": "#0f172a",
-     "bold": true,
+     "align": "center",
+     "middle": true,
+     "fixed": true,
      "step": 1,
      "id": "collecting-like-terms-write-powers-9"
     }
    ],
-   "built": "1f4067i"
+   "built": "2umudd"
   },
   {
    "id": "collecting-like-terms-write-mixed",
@@ -2268,18 +2272,20 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 770,
+     "y": 703,
      "w": 1400,
-     "h": 78,
+     "h": 165,
      "text": "$2r^2+2b^3+b^2+2y$",
-     "size": 48,
+     "size": 112,
      "colour": "#0f172a",
-     "bold": true,
+     "align": "center",
+     "middle": true,
+     "fixed": true,
      "step": 1,
      "id": "collecting-like-terms-write-mixed-10"
     }
    ],
-   "built": "1g2kw1b"
+   "built": "eseude"
   },
   {
    "id": "collecting-like-terms-parts",
