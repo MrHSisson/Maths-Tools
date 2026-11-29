@@ -29,6 +29,9 @@ export interface BookSheet {
   parts: BookPart[];
   /** Parts the slide shows (ids); every part when absent. The printed sheet always has every part. */
   show?: string[];
+  /** The lettered parts of a question run across two columns, (a) (b) then (c) (d) and so on, on the printed sheet, its answer page and the slide. By default
+   *  they run down the first column and then the second (the older sheets). */
+  across?: boolean;
 }
 
 /** The two printed pages of questions: the first holds the first two parts, the second the rest. */
@@ -104,8 +107,8 @@ export function bookSheetHtml(sheet: BookSheet, mode: PrintMode): string {
   h2{display:flex;align-items:baseline;gap:3mm;margin:0 0 1.5mm;padding-bottom:1.2mm;border-bottom:.35mm solid #cbd5e1;font-size:17px;color:#1e3a8a}
   h2 b{font-size:1.25em}
   .tip{margin:0 0 .5mm;font-size:13px;color:#475569}
-  ol{margin:0;padding:0;list-style:none;column-count:2;column-gap:9mm}
-  .ans ol{column-count:1}
+  ol{margin:0;padding:0;list-style:none;${sheet.across ? "display:grid;grid-template-columns:1fr 1fr;column-gap:9mm" : "column-count:2;column-gap:9mm"}}
+  .ans ol{column-count:1}${sheet.across ? "\n  .ans ol{display:grid;grid-template-columns:1fr 1fr;column-gap:9mm;column-count:auto}" : ""}
   .ask{display:block;margin-top:.6mm;font-weight:600;color:#0f172a}
   li{break-inside:avoid;text-align:left;hyphens:none;text-wrap:pretty}
   li{display:flex;align-items:baseline;padding:2mm 0;font-size:var(--fs,15px);line-height:1.34;color:#334155}

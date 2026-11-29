@@ -9,6 +9,7 @@ import { DEPTH_ITEMS } from "./RatioManipulationDepth";
 import { SIMPLIFY_TYPES, SIMPLIFY_ASK, SIMPLIFY_METHOD, genSimplifying, type SimplifyMethod } from "./ratioSimplifying";
 import { EQ_ASKED, EQ_DIRECTION, genEquivalent } from "./ratioEquivalent";
 import { fractionOfSettings, genRatioToFraction } from "./ratioFractionOf";
+import { COMBINE_POOLS, genCombining } from "./ratioCombining";
 import { rLatex, simplifyRatioParts, getSimplificationSteps, fractionOfTotalToRatio, fractionOfPartToRatio, formTwoPartRatio } from "./ratioFromFraction";
 import { getDevMode } from "../../devMode";
 import { gcd, lcm } from "../../shared";
@@ -19,7 +20,7 @@ import { gcd, lcm } from "../../shared";
 
 // ── 1. Types ──────────────────────────────────────────────────────────────────
 
-type ToolType = "formingRatios" | "simplifying" | "equivalentRatios" | "fractionToRatio" | "ratioToFraction";
+type ToolType = "formingRatios" | "simplifying" | "equivalentRatios" | "combiningRatios" | "fractionToRatio" | "ratioToFraction";
 
 // Fraction to Ratio, Level 1: is the fraction of the total ("2/5 are red, the rest blue") or of the other part ("red is 2/3 of blue")?
 const FRACTION_GIVEN: ToolMultiSelect = {
@@ -59,6 +60,11 @@ const TOOL_CONFIG: ToolConfig = {
         level2: { multiSelect: [EQ_ASKED, EQ_DIRECTION] },
         level3: { multiSelect: EQ_ASKED },
       },
+    },
+    combiningRatios: {
+      name: "Combining Ratios",
+      variables: [], dropdown: null, difficultySettings: null,
+      multiSelect: COMBINE_POOLS,
     },
     fractionToRatio: {
       name: "Fraction to Ratio",
@@ -476,6 +482,7 @@ const generateQuestion = (
   const t = tool as ToolType;
   if (t === "simplifying") return genSimplifying(level, multiSelectValues, dropdownValue as SimplifyMethod);
   if (t === "equivalentRatios") return genEquivalent(level, multiSelectValues);
+  if (t === "combiningRatios") return genCombining(level, multiSelectValues);
   if (t === "ratioToFraction") return genRatioToFraction(level, variables, multiSelectValues);
   if (t === "fractionToRatio") return genFractionToRatio(level, variables, dropdownValue, multiSelectValues);
   return genFormingRatios(level, variables);
@@ -510,7 +517,7 @@ export default function App() {
       stepVisualRenderer={stepVisual}
       printables={PRINTABLES}
       depthItems={DEPTH_ITEMS}
-      defaults={{ displayFontSize: 2, worksheetFontSize: 1, numQuestions: 5, numColumns: 2, maxColumns: 4, toolTabRows: [3, 2] }}
+      defaults={{ displayFontSize: 2, worksheetFontSize: 1, numQuestions: 5, numColumns: 2, maxColumns: 4, toolTabRows: [3, 3] }}
     />
   );
 }

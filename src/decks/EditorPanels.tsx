@@ -261,15 +261,26 @@ export function RatioTableProps({ el, set }: { el: ElOf<"ratioTable">; set: (p: 
             {t.rows.flatMap((row, r) => [
               <tr key={`r${r}`}>
                 {row.map((cell, c) => <td key={c} className="p-0.5"><input value={cell} spellCheck={false} onChange={(e) => setCell(r, c, e.target.value)} className={`${input} font-mono`} aria-label={`Row ${r + 1}, column ${c + 1}`} /></td>)}
-                <td><button className={small} onClick={() => setTable({ rows: t.rows.filter((_, i) => i !== r), operations: t.operations.filter((_, i) => i !== Math.min(r, t.operations.length - 1)) })} disabled={t.rows.length < 2} aria-label="Remove row"><X size={12} /></button></td>
+                <td><button className={small} onClick={() => setTable({ rows: t.rows.filter((_, i) => i !== r), operations: t.operations.filter((_, i) => i !== Math.min(r, t.operations.length - 1)) })} disabled={t.rows.length < 2 || !!t.spans} aria-label="Remove row"><X size={12} /></button></td>
               </tr>,
-              ...(r < t.rows.length - 1 ? [<tr key={`o${r}`}><td colSpan={cols} className="p-0.5"><input value={t.operations[r] ?? ""} spellCheck={false} onChange={(e) => setOp(r, e.target.value)} placeholder="factor, e.g. \\times 3" className={`${input} font-mono !bg-slate-50 text-slate-500`} aria-label={`Factor between rows ${r + 1} and ${r + 2}`} /></td><td /></tr>] : []),
+              ...(!t.spans && r < t.rows.length - 1 ? [<tr key={`o${r}`}><td colSpan={cols} className="p-0.5"><input value={t.operations[r] ?? ""} spellCheck={false} onChange={(e) => setOp(r, e.target.value)} placeholder="factor, e.g. \\times 3" className={`${input} font-mono !bg-slate-50 text-slate-500`} aria-label={`Factor between rows ${r + 1} and ${r + 2}`} /></td><td /></tr>] : []),
             ])}
           </tbody>
         </table>
       </div>
+      {t.spans && (
+        <>
+          <Label>Arrows (each runs from one row to a later one)</Label>
+          {t.operations.map((op, i) => (
+            <div key={i} className="mb-1 flex items-center gap-1 text-xs text-slate-500">
+              <span className="w-24 shrink-0">Row {(t.spans?.[i]?.[0] ?? i) + 1} → row {(t.spans?.[i]?.[1] ?? i + 1) + 1}</span>
+              <input value={op} spellCheck={false} onChange={(e) => setOp(i, e.target.value)} className={`${input} font-mono`} aria-label={`Factor for arrow ${i + 1}`} />
+            </div>
+          ))}
+        </>
+      )}
       <div className="mt-2 flex flex-wrap gap-1">
-        <button className={small} onClick={() => setTable({ rows: [...t.rows, Array(cols).fill("")], operations: [...t.operations, ""] })}><Plus size={12} />Row</button>
+        <button className={small} disabled={!!t.spans} onClick={() => setTable({ rows: [...t.rows, Array(cols).fill("")], operations: [...t.operations, ""] })}><Plus size={12} />Row</button>
         <button className={small} onClick={() => setTable({ headers: [...t.headers, ""], rows: t.rows.map((r) => [...r, ""]) })}><Plus size={12} />Column</button>
         <button className={small} disabled={cols < 2} onClick={() => setTable({ headers: t.headers.slice(0, -1), rows: t.rows.map((r) => r.slice(0, -1)) })}><Minus size={12} />Column</button>
       </div>
