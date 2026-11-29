@@ -338,7 +338,7 @@ function PlayerShow({ deck, onEdit, badge, backTo, phone }: PlayerProps & { phon
       <div className="flex min-h-0 flex-1 flex-col">
       <div ref={stage} className="relative flex min-h-0 flex-1 items-center justify-center">
         <div className={full ? "relative overflow-hidden" : "relative overflow-hidden rounded-2xl border border-slate-300 shadow-card"}>
-          <SlideCanvas key={slide.id} slide={slide} scale={full ? scale : scale * 0.995} live upTo={beat} fills={fills} />
+          <SlideCanvas key={slide.id} slide={slide} scale={full ? scale : scale * 0.995} turned={turned} live upTo={beat} fills={fills} />
         </div>
         {jump && (
           <div className="absolute inset-0 z-20 overflow-auto rounded-2xl bg-white/95 p-6">
