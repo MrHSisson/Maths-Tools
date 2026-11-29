@@ -1816,7 +1816,7 @@
    "title": "Linear Programming (Decision Maths, chapter DD)",
    "status": "building",
    "measure": "",
-   "updated": "2026-11-28",
+   "updated": "2026-11-29",
    "sections": [
     {
      "title": "Intention",
@@ -1965,7 +1965,8 @@
         "2026-11-28 (Graphical: minimise whole numbers, and Working Shown). **Integer solutions** Level 2 can now minimise a cost (new option Objective: Maximise A Profit, Minimise A Cost, both on by default; Level 1 always maximises): the region is away from the origin and enclosed, the best whole point usually rounds up, the Greatest y table becomes Least y (the option is now called Best y For Each x), and the closing note says the real cost can be higher than the model's. To give a minimise a fractional corner, Level 3 regions gained a style with two lower limits that meet at a fraction and an upper limit that closes the region (it also appears in Draw the region and Solve at Level 3). **Working Shown** on all three sub-tools (display only, in the Display tab): Full Working, Answer And Vertices (the step that lists the corners, then the answer) and Answer Only; the question is the same, and a kept step shows only the rows it adds on the graph as it stands then. Tests: `lpGraphShow.test.ts` and a minimise block in `lpGraphInt.test.ts`.",
         "2026-11-28 (Formulating and the Simplex Algorithm go live). Harry asked for both to be live; `enabled: false` is removed from `lp-formulate` and `lp-simplex` in the registry, so teachers see them on the Decision hub's DD card and the landing page without Developing-tools mode. Graphical LP (`lp-graphical`) and the Simplex Roadmap page (`lp-roadmap`, whose deck buttons point at decks that are still unpublished) stay behind Developing-tools mode. Checked: build, lint, the whole suite and the shell smoke check at every size for both tools. Not checked: the simplex tools on a real phone, tablet or printer (still outstanding), and the dashboard Review for both tools.",
         "2026-11-28 (Graphical: Reasoning, Level 1). A fourth sub-tool, **Reasoning**, with Level 1 built (one level so far; Level 2 change-and-resolve, L31, and Level 3 the range of k and parametric redundancy, L30, come later). Harry's idea: collect the reasoning questions in one sub-tool whose levels are kinds of thinking. Level 1 has two question types (option Question Types): **Redundant Constraint** (one line is added after the region is built, strictly outside it and made as an implied constraint: a looser bound from one line and x, y ≥ 0, a looser sum of two lines, or a looser parallel line; the working tests the corners in it and then writes the algebraic reason) and **Binding Constraints** (a Level 1 Solve question that also asks which limits are used up and how much slack the others have). Starting From defaults to Diagram Given (reading the graph is the skill). Decisions recorded in the brief: out of scope are a From Formulating start, the exam-style chain, L10 and L26. Tests: `lpGraphReason.test.ts`.",
-        "2026-11-28 (Graphical: Reasoning, Level 2). **Change** (L31): a Level 1 problem is solved, then changed and solved again. Option Question Types: Objective Changes, A Limit Changes (a parallel line, one or two steps, whole intercepts), A Limit Is Added (cuts off the old optimum). The original optimum is given; every changed problem is sound and its optimal point moves (checked against a fine-grid scan of both problems). The working: the original optimum, the change (the picture ghosts the old line and the key says \"was …\"), whether the old optimum is still allowed, the changed problem worked as in Solve, a comparison. Starting From is Diagram Given or Inequalities (no situation yet). The picture gained a ghost line and key slots so it keeps one size when the number of lines changes. Tests: `lpGraphChange.test.ts`. Reasoning Level 3 (the range of k, parametric redundancy) is still to build."
+        "2026-11-28 (Graphical: Reasoning, Level 2). **Change** (L31): a Level 1 problem is solved, then changed and solved again. Option Question Types: Objective Changes, A Limit Changes (a parallel line, one or two steps, whole intercepts), A Limit Is Added (cuts off the old optimum). The original optimum is given; every changed problem is sound and its optimal point moves (checked against a fine-grid scan of both problems). The working: the original optimum, the change (the picture ghosts the old line and the key says \"was …\"), whether the old optimum is still allowed, the changed problem worked as in Solve, a comparison. Starting From is Diagram Given or Inequalities (no situation yet). The picture gained a ghost line and key slots so it keeps one size when the number of lines changes. Tests: `lpGraphChange.test.ts`. Reasoning Level 3 (the range of k, parametric redundancy) is still to build.",
+        "2026-11-29 (Simplex: 4 × 4 back in Is it practical?, Level 3 only). Harry asked for four variables back as a deliberate stretch size in Is it practical? at Level 3 alone, ticked as \"4 × 4*\" (default stays 3 × 3; Size shows again at Level 3 for this sub-tool only). Every other sub-tool and level stays at three variables, and Level 1 and 2 never draw it. A 4 × 4 is always bare inequalities (a situation has at most three limits), and both methods work, with no cap on the nearby-points table (up to 16 rows, kept on purpose to show why Round Down And Add is the better method). Four variables needed a constructive design in `designWhole` (a random corner is almost never positive with positive prices: about 1 try in 2,000 gave a design, and a question could throw); it now searches for the corner and the prices (about 120 ms a question, no throws over 400 questions). With the room method about a third of questions have more than one set to choose from."
        ]
       }
      ]
@@ -4279,6 +4280,10 @@
   "lp-simplex": {
    "changes": [
     {
+     "date": "2026-11-29",
+     "title": "Simplex: 4 × 4 back in Is it practical? (Level 3 only)"
+    },
+    {
      "date": "2026-11-28",
      "title": "Simplex restructure: Non-standard problems, One pivot folded into Solve, harder Level 3 wording"
     },
@@ -4293,10 +4298,6 @@
     {
      "date": "2026-11-22",
      "title": "The Simplex Algorithm: engine, designed numbers and four sub-tools (chunks S0 to S5), not live"
-    },
-    {
-     "date": "2026-11-22",
-     "title": "The Simplex Algorithm: \"Is it practical?\" (whole-number solutions), not live"
     }
    ]
   },

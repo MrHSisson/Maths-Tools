@@ -108,10 +108,28 @@ function designWhole(n: number, m: number, pool: number[]): Base | null {
   if (A.some((r) => r.every((v) => v === 0)) || Array.from({ length: n }, (_, j) => A.every((r) => r[j] === 0)).some(Boolean)) return null;
   if (new Set(A.map((r) => r.join())).size < m) return null;
   const binding = shuffled(Array.from({ length: m }, (_, i) => i)).slice(0, n);
-  const bB = binding.map(() => ri(4, 40));
-  const x = solveFr(binding.map((i, r) => [...A[i].map((v) => fr(v)), fr(bB[r])]));
+  let bB = binding.map(() => ri(4, 40));
+  let x = solveFr(binding.map((i, r) => [...A[i].map((v) => fr(v)), fr(bB[r])]));
+  let c = Array.from({ length: n }, () => ri(1, 12));
+  if (n >= 4) {
+    // four variables: a random corner is almost never positive with positive prices, so look for one (the same checks, tried on many right-hand sides and prices)
+    x = null;
+    // then a corner with every variable positive and a fraction in it
+    for (let t = 0; t < 300 && !x; t++) {
+      bB = binding.map(() => ri(4, 40));
+      const xs = solveFr(binding.map((i, r) => [...A[i].map((v) => fr(v)), fr(bB[r])]));
+      if (xs && xs.every((v) => v[0] > 0) && !xs.every((v) => v[1] === 1)) x = xs;
+    }
+    // and prices for which every shadow price is positive, so that this corner is the unique best
+    let priced = false;
+    for (let t = 0; t < 300 && x && !priced; t++) {
+      const cc = Array.from({ length: n }, () => ri(1, 12));
+      const yy = solveFr(Array.from({ length: n }, (_, j) => [...binding.map((i) => fr(A[i][j])), fr(cc[j])]));
+      if (yy && yy.every((v) => v[0] > 0)) { c = cc; priced = true; }
+    }
+    if (!priced) x = null;
+  }
   if (!x || x.some((v) => v[0] <= 0) || x.every((v) => v[1] === 1)) return null;
-  const c = Array.from({ length: n }, () => ri(1, 12));
   // the dual: A_B^T y = c, and every y must be positive for the point to be the unique best
   const y = solveFr(Array.from({ length: n }, (_, j) => [...binding.map((i) => fr(A[i][j])), fr(c[j])]));
   if (!y || y.some((v) => v[0] <= 0)) return null;
@@ -292,9 +310,11 @@ function attempt(level: number, o: SxOptions, askFraction: boolean): SxQuestion 
   const whole = kind === "practical" || (o.whole && kind === "solve" && level < 3);
   // the Is it practical? sub-tool always has a fraction in the optimum; Solve and Read a tableau ask the whole-number question of any optimum, whole or not
   const fractional = whole && (kind === "practical" || askFraction);
-  const caps = { n: level === 1 ? 2 : 3, m: 3 };
-  // each level has its own number of variables: two at Level 1, three at Levels 2 and 3
-  const ownN = level === 1 ? [2] : [3];
+  // Is it practical? at Level 3 alone may also be four variables (a deliberate extension: the room-left method makes four workable)
+  const fourOk = kind === "practical" && level === 3;
+  const caps = { n: level === 1 ? 2 : fourOk ? 4 : 3, m: fourOk ? 4 : 3 };
+  // each level has its own number of variables: two at Level 1, three at Levels 2 and 3 (and four in Is it practical? at Level 3)
+  const ownN = level === 1 ? [2] : fourOk ? [3, 4] : [3];
   const okN = (v: number): boolean => (o.anySize ? v >= 2 && v <= 3 : v >= 2 && v <= caps.n && ownN.includes(v));
   const fitting = (o.sizes ?? []).filter(([sn, sm]) => okN(sn) && sm >= 2 && sm <= caps.m);
   const fallback: [number, number] = level === 1 ? [2, 2] : [3, 3];

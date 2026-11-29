@@ -255,6 +255,27 @@ describe("whole numbers: is it practical?", () => {
     }
     expect(seen).toBeGreaterThan(0);
   });
+  it("Is it practical? at Level 3 can draw four variables (4 × 4), with either method, and always as bare inequalities", () => {
+    for (const method of ["points", "room"]) {
+      for (let i = 0; i < 6; i++) {
+        const q = generateSimplex(3, OPT("practical", { forms: ["standard"], vars: [], cons: [], sizes: [[4, 4]], context: ["story", "table"], wholeMethods: [method] }));
+        expect(q.data.spec.c.length).toBe(4);
+        expect(q.data.spec.cons.length).toBe(4);
+        expect(q.data.story).toBeUndefined();
+        const w = wholeAnalysis(q.data.spec, runSpec(q.data.spec));
+        expect(wholeNice(w, 3)).toBe(true);
+        const steps = solveSimplex(asProblem(q));
+        expect(steps.length).toBeGreaterThan(0);
+        for (const s of steps) for (const b of s.sxView!.blocks) if (b.k === "tab") for (const r of b.rows) for (const c of r) expect(() => katex.renderToString(String(c).replace(/^\$|\$$/g, ""), { throwOnError: true })).not.toThrow();
+      }
+    }
+  });
+  it("no other sub-tool or level draws four variables, even when 4 × 4 is asked for", () => {
+    for (const [lv, kind] of [[2, "practical"], [3, "setup"], [3, "solve"]] as Array<[number, SxKind]>) {
+      const q = generateSimplex(lv, OPT(kind, { forms: ["standard"], vars: [], cons: [], sizes: [[4, 4]], context: ["bare"] }));
+      expect(q.data.spec.c.length).toBe(3);
+    }
+  });
   it("when the optimum is not given, the working solves with the simplex algorithm first", () => {
     for (let i = 0; i < 10; i++) {
       const q = W(2, { given: false });
