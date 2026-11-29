@@ -45,3 +45,7 @@ Neither is published; publish only if students should see them.
 1. Run each stage's level, with the option named, until the class is secure, then move on. The tool's worked solutions use the same layout as the books (the Cambridge style by default; **Tableau Layout** switches to the Oxford style).
 2. If a stage is too easy, go to the next level of the same sub-tool, not back: the levels do not overlap.
 3. An option button with an asterisk (for example **Ask If Practical\***) is an extension that is unlikely to come up. Leave it for the last.
+
+## Graphical linear programming (not part of this route)
+
+The graphical method (DD2) is its own tool, `/lp-graphical` (Draw the region, Solve a problem, Integer solutions, Reasoning), and is not a stage of this simplex roadmap. It is behind Developing-tools mode; the brief is `specs/linear-programming-graphical.md`. When it goes live it is the natural lead-in to Formulating and to the simplex: the same kind of problem drawn first, then solved by the algorithm.

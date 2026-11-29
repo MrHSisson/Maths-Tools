@@ -41,12 +41,13 @@ const hung = (tag: "th" | "td", content: ReactNode, style: CSSProperties) => {
 function Tableau({ b, colour, size = "0.85em", hang = false }: { b: SxTabView; colour: string; size?: string; hang?: boolean }) {
   const cell: CSSProperties = { padding: "0.18em 0.55em", textAlign: "center", whiteSpace: "nowrap", minWidth: "2.1em" };
   const last = b.head.length - 1;
+  const ruled = (j: number): boolean => j === last || !!b.rules?.includes(j);
   return (
     <table style={{ borderCollapse: "collapse", fontSize: size, color: colour }}>
       <thead>
         <tr style={{ borderBottom: `2px solid ${colour}` }}>
           {b.label && <th style={{ ...cell, fontSize: "0.7em", color: GIVEN, textAlign: "left" }}>{b.labelHead}</th>}
-          {b.head.map((h, j) => <th key={j} style={{ ...cell, fontWeight: 600, borderLeft: j === last ? `2px solid ${colour}` : undefined, background: b.hi === j || b.pivot?.[1] === j ? "#fef9c3" : undefined }}>{h ? <Tex t={h} /> : null}</th>)}
+          {b.head.map((h, j) => <th key={j} style={{ ...cell, fontWeight: 600, borderLeft: ruled(j) ? `2px solid ${colour}` : undefined, background: b.hi === j || b.pivot?.[1] === j ? "#fef9c3" : undefined }}>{h ? <Tex t={h} /> : null}</th>)}
           {b.ops && (hang ? hung("th", b.opsHead ? <Tex t={b.opsHead} /> : null, { fontSize: "0.7em", color: GIVEN }) : <th style={{ ...cell, fontSize: "0.7em", color: GIVEN, textAlign: "left", paddingLeft: "1em" }}>{b.opsHead ? <Tex t={b.opsHead} /> : null}</th>)}
         </tr>
       </thead>
@@ -57,7 +58,7 @@ function Tableau({ b, colour, size = "0.85em", hang = false }: { b: SxTabView; c
             {r.map((v, j) => {
               const isPivot = b.pivot && b.pivot[0] === i && b.pivot[1] === j;
               const tint = b.pivot ? (b.pivot[0] === i || b.pivot[1] === j) : b.hi === j;
-              return <td key={j} style={{ ...cell, borderLeft: j === last ? `2px solid ${colour}` : undefined, background: isPivot ? "#fde047" : tint ? "#fef9c3" : undefined, outline: isPivot ? "2px solid #ca8a04" : undefined, fontWeight: isPivot ? 700 : 400 }}><Tex t={v} /></td>;
+              return <td key={j} style={{ ...cell, borderLeft: ruled(j) ? `2px solid ${colour}` : undefined, background: isPivot ? "#fde047" : tint ? "#fef9c3" : undefined, outline: isPivot ? "2px solid #ca8a04" : undefined, fontWeight: isPivot ? 700 : 400 }}><Tex t={v} /></td>;
             })}
             {b.ops && (hang ? hung("td", b.ops[i] ? <Tex t={b.ops[i]} /> : null, { color: colour === INK ? GIVEN : colour, fontSize: "0.85em" }) : <td style={{ ...cell, textAlign: "left", paddingLeft: "1em", color: colour === INK ? GIVEN : colour, fontSize: "0.85em" }}>{b.ops[i] ? <Tex t={b.ops[i]} /> : null}</td>)}
           </tr>
