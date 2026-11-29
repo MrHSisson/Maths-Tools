@@ -510,6 +510,16 @@
    ]
   },
   {
+   "title": "Graphical Linear Programming (Decision Maths DD2, in development)",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "**For:** drawing and optimising two-variable linear programming problems, the AQA 7367 DD2 skill, in exact fractions. **How it works:** one tool with four sub-tools. **Draw the region** (three levels): plot each constraint from two points, shade out the unwanted side, label R, and find every vertex by solving two lines. **Solve a problem** (three levels): maximise, maximise with a negative coefficient, or minimise a cost, by a sliding objective line or a vertex table (a display switch, so the same question changes without redrawing). **Integer solutions** (two levels): the best whole-number point is one of the four around the optimum, and at Level 2 the nearest whole point is not the best; maximise or minimise. **Reasoning** (two levels): which constraint is redundant and why, which constraints are binding, and what changes when the objective or a limit changes or a limit is added. Options include Starting From (inequalities, a situation, or the region drawn), Shading (shade out or shade in), Method, Integer Method and Working Shown (full working, answer and vertices, or answer only). The graph is one clean picture: the equations sit in a key under it, corner coordinates show on hover or tap, and the unwanted side is a translucent grey. **Where:** `/lp-graphical`, behind Developing-tools mode."
+    }
+   ]
+  },
+  {
    "title": "Further Mechanics hub: planned sub-tools",
    "level": 3,
    "blocks": [
@@ -1178,7 +1188,7 @@
    "title": "Project Plan",
    "status": "building",
    "measure": "",
-   "updated": "2026-11-28",
+   "updated": "2026-11-29",
    "sections": [
     {
      "title": "Intention",
@@ -1199,17 +1209,17 @@
       {
        "t": "ul",
        "items": [
-        "Tools open their own checklist. On a laptop the plan docks beside the tool.",
-        "Browse Site or Developments. Tap the arrow to expand or the title to open the card.",
+        "Tools open their own card. On a laptop the plan docks beside the tool and can expand to full screen.",
+        "Browse Site or Pathways. Tap the arrow to expand or the title to open the card.",
         "Features has the green-dot tracker and both guides. Vertical headings fit the sidebar.",
-        "Decision and Further Mechanics chapters track Flashcards, Topic on a Page, Exam Question Generator, Subtools and Student Roadmap.",
+        "Decision and Further Mechanics chapter cards track Flashcards, Topic on a Page, Exam Question Generator, Subtools and Student Roadmap with labelled dots.",
         "Tasks has one list with a Show completed option. Pathways shows the active developments.",
         "Teaching decks have their own section outside the plan.",
         "Cards show descriptions, progress and the area’s own tree. Task rows stay short.",
         "Subtools and features have labels. Tasks have checkboxes.",
         "Add a task by name. Edit its name or overview on the card. Delete it from the card menu.",
         "The Developing tools unlock covers the plan, Admin and the deck editor.",
-        "Codex verified read and write access on production."
+        "Codex verified read and write access on production and imported the active pathways and tasks."
        ]
       }
      ]
@@ -1224,9 +1234,7 @@
         "[ ] Try the new cards on a phone with Discrete.",
         "[ ] Check the Developing tools unlock across the plan, Admin and deck editor on a preview.",
         "[ ] Check Claude can read the live plan with its configured key.",
-        "[ ] Pilot Further Mechanics with a few real tasks.",
-        "[ ] Move other active tasks in small batches. Keep links to older notes where needed.",
-        "[ ] Check the migrated views before removing Admin."
+        "[ ] Before retiring Admin, check that the standalone Decks section covers the old dashboard's deck actions and update remaining links to Admin."
        ]
       }
      ]
@@ -1808,7 +1816,7 @@
    "title": "Linear Programming (Decision Maths, chapter DD)",
    "status": "building",
    "measure": "",
-   "updated": "2026-11-22",
+   "updated": "2026-11-28",
    "sections": [
     {
      "title": "Intention",
@@ -1945,7 +1953,19 @@
       {
        "t": "ul",
        "items": [
-        "2026-11-26 (stage 5 deck). `lp-simplex-whole` built (10 slides, every number asserted against the engine and brute force) and pushed, unpublished; the roadmap page links to it. Both roadmap decks now exist."
+        "2026-11-26 (stage 5 deck). `lp-simplex-whole` built (10 slides, every number asserted against the engine and brute force) and pushed, unpublished; the roadmap page links to it. Both roadmap decks now exist.",
+        "2026-11-28 (Simplex restructure). Harry: the levels of Set up and Solve were really \"how much forming\", and the change of form deserved its own sub-tool. Built: **Non-standard problems** (Level 1 a lower bound, Level 2 a minimise or a ≥ constraint, Level 3 an equality; Work Through, Starting Form, Method, Wording as a situation); Set up and Solve Level 3 is now a situation with percentage and either-or limits (option Limit Types); **One pivot folded into Solve** (Work Through: One Iteration, Start From, Pivot); **Read a tableau** has two levels (read, write the problem) with Size and Which Tableau; Is it practical? keeps three levels, its Wording an option at every level. Generator fixes: no limit smaller than a coefficient, single-variable optima the exception. Degenerate cases are treated as normal (no option, not built on purpose, not rejected). The unused Formulating Capacity Method option is removed. Not done: ratios and a percentage of a total (zero right-hand side), mixed changes of form in one question.",
+        "2026-11-28 (Graphical brief). `specs/linear-programming-graphical.md` written and marked `ready` after Harry's answers: three skill sub-tools (`region`, `solve`, `integer`) with the sliding line vs vertex table as a display switch on the same question; Starting From (A Situation, Inequalities, Diagram Given); shade out by default with R in an enclosed region; two variables, at most four constraints (five with a bound), at most three sloped, whole-number coefficients; the integer best point is one of the four around the optimum; a new SVG region picture (R27 reason in the brief); build chunks G0 to G6. Nothing built.",
+        "2026-11-28 (Graphical G0 built). `src/shared/decision/lpGraph.ts` and `src/tests/lpGraph.test.ts`: the maths core for the Graphical tool (ordered vertices, enclosed or open, the test point for shading out, intercepts, the objective line and vertex table, the whole points and the four around an optimum, the constraint-count rule), reusing `vertices`, `bestVertices` and `opHolds`. Tested on the textbook's ferry problem and 150 seeded random regions against the grapher's own clipped polygon, `optimiseLinear`, a 1/12 grid scan and a brute-force whole-point search. Library only: no picture, no tool. Next: G1, the region picture.",
+        "2026-11-28 (Graphical G1 built). The region picture: `LpGraphPicture.tsx` (axes, labelled continuous or dotted lines, shade out or shade in, R in an enclosed region, corner points, sliding objective lines with an arrow, whole points with the best ringed), `lpGraphView.ts` (the window, clipped half-planes, a line's visible segment, constraint and coordinate text), `src/tests/lpGraphPicture.test.ts`, and its R27 paragraph in `docs/reference/pictures.md`. One svg with `data-q-index` and no fixed height; the same viewBox at every step; looked at once at phone width. Not wired to any tool yet. Next: G2, the tool with `region`.",
+        "2026-11-28 (picture revised on Harry's notes). The area hatching is gone, ticks along each boundary were tried and dropped, and shade out is now a translucent grey block on the unwanted side of each line (overlaps darker). Corner coordinates appear on hover, tap or focus. The equations moved out of the graph into a key below it, each line carrying a letter A, B, C. The picture's height is still the same at every step (the key has a row for every line from the start).",
+        "2026-11-28 (Graphical G2 built, not live). The tool `/lp-graphical` (`enabled: false`, on the Decision hub's DD card, DD2 now lists it) with its first sub-tool, **Draw the region**, three levels: Level 1 sloped ≤ lines on the origin side; Level 2 adds bounds and vertical or horizontal lines (one may be strict, dotted), up to five constraints; Level 3 a region away from the origin (a ≥ line), a line through the origin, or an open region (no R). Options Starting From (Inequalities, A Situation) and Shading (Shade Out, Shade In; display only, the same question replays). Files: `lpGraphGen.ts` (designed regions: whole intercepts, small corners, every line active), `lpGraphSolve.ts` (draw, test a point, shade, R, each corner by solving two lines), `GxWorking.tsx` (the graph stays in view beside the working; the phone shows the finished graph then the working), `GraphicalLP.tsx`, tests `lpGraphGen.test.ts`. Print: blank axes under each question, the finished graph on the answers page. Checked by the shell smoke test at every size and by eye at laptop and phone. Not done: Solve and Integer solutions (G3, G4), a tablet look, a real printer, the dashboard Review.",
+        "2026-11-28 (Graphical G3 built, not live). **Solve a problem**, three levels: Level 1 maximise with positive coefficients; Level 2 maximise with one negative coefficient (the negative sits on a variable that has a lower bound, so the best corner is on that bound); Level 3 minimise a cost over a region away from the origin. Options: Starting From (Inequalities, A Situation at Levels 1 and 3 only, Diagram Given: the region is drawn and the corners are left to find), Method (Sliding Line default, Vertex Table; two display-only ticks, so the same question is switched without regenerating) and Shading. Objectives are whole numbers with a single best corner, never on a strict line, never the origin, and an axis optimum is decided once per question (about 1 in 8). The sliding-line working draws two objective lines at whole-number intercepts, shows the arrow towards the better value, rings the last corner touched and then the line through it; the table works the objective at every corner. Also: bounds now cut the region they are added to (Level 2 regions were about 1% usable before; the generators use far fewer draws). Files: `lpGraphSolveGen.ts`, `solveOptimise` in `lpGraphSolve.ts`, `lpGraphSolve.test.ts`. Not done: Integer solutions (G4), a tablet look, a real printer, the dashboard Review.",
+        "2026-11-28 (Graphical G4 built, not live). **Integer solutions**, two levels: Level 1 the nearest whole point to the optimum is the best; Level 2 the trap, where it is not (outside R, or in R but worse). The optimum is always fractional in both coordinates, the best whole point is single and is always one of the four around the optimum (checked against a plain search over every whole point), and the region has at most 150 whole points. Options: Starting From (Inequalities, A Situation, Diagram Given; Level 2 a situation by default), Integer Method (Lattice Grid: the four points around the optimum with whether each is in R and its value; Greatest y For Each x: a table near the optimum; two display-only ticks) and Shading. The working finds the optimum by the sliding line first, then the whole points (faint dots), the four around it, names the trap, rings the best whole point and says the real value is lower than the model's. Also: a situation can now use a decimal-measured resource (ink, wax, paint, cheese) as its third limit, which makes three-limit situations possible (before, none could be drawn). Not done: a minimise whole-number question; a tablet look; a real printer; the dashboard Review; go-live.",
+        "2026-11-28 (Graphical: minimise whole numbers, and Working Shown). **Integer solutions** Level 2 can now minimise a cost (new option Objective: Maximise A Profit, Minimise A Cost, both on by default; Level 1 always maximises): the region is away from the origin and enclosed, the best whole point usually rounds up, the Greatest y table becomes Least y (the option is now called Best y For Each x), and the closing note says the real cost can be higher than the model's. To give a minimise a fractional corner, Level 3 regions gained a style with two lower limits that meet at a fraction and an upper limit that closes the region (it also appears in Draw the region and Solve at Level 3). **Working Shown** on all three sub-tools (display only, in the Display tab): Full Working, Answer And Vertices (the step that lists the corners, then the answer) and Answer Only; the question is the same, and a kept step shows only the rows it adds on the graph as it stands then. Tests: `lpGraphShow.test.ts` and a minimise block in `lpGraphInt.test.ts`.",
+        "2026-11-28 (Formulating and the Simplex Algorithm go live). Harry asked for both to be live; `enabled: false` is removed from `lp-formulate` and `lp-simplex` in the registry, so teachers see them on the Decision hub's DD card and the landing page without Developing-tools mode. Graphical LP (`lp-graphical`) and the Simplex Roadmap page (`lp-roadmap`, whose deck buttons point at decks that are still unpublished) stay behind Developing-tools mode. Checked: build, lint, the whole suite and the shell smoke check at every size for both tools. Not checked: the simplex tools on a real phone, tablet or printer (still outstanding), and the dashboard Review for both tools.",
+        "2026-11-28 (Graphical: Reasoning, Level 1). A fourth sub-tool, **Reasoning**, with Level 1 built (one level so far; Level 2 change-and-resolve, L31, and Level 3 the range of k and parametric redundancy, L30, come later). Harry's idea: collect the reasoning questions in one sub-tool whose levels are kinds of thinking. Level 1 has two question types (option Question Types): **Redundant Constraint** (one line is added after the region is built, strictly outside it and made as an implied constraint: a looser bound from one line and x, y ≥ 0, a looser sum of two lines, or a looser parallel line; the working tests the corners in it and then writes the algebraic reason) and **Binding Constraints** (a Level 1 Solve question that also asks which limits are used up and how much slack the others have). Starting From defaults to Diagram Given (reading the graph is the skill). Decisions recorded in the brief: out of scope are a From Formulating start, the exam-style chain, L10 and L26. Tests: `lpGraphReason.test.ts`.",
+        "2026-11-28 (Graphical: Reasoning, Level 2). **Change** (L31): a Level 1 problem is solved, then changed and solved again. Option Question Types: Objective Changes, A Limit Changes (a parallel line, one or two steps, whole intercepts), A Limit Is Added (cuts off the old optimum). The original optimum is given; every changed problem is sound and its optimal point moves (checked against a fine-grid scan of both problems). The working: the original optimum, the change (the picture ghosts the old line and the key says \"was …\"), whether the old optimum is still allowed, the changed problem worked as in Solve, a comparison. Starting From is Diagram Given or Inequalities (no situation yet). The picture gained a ghost line and key slots so it keeps one size when the number of lines changes. Tests: `lpGraphChange.test.ts`. Reasoning Level 3 (the range of k, parametric redundancy) is still to build."
        ]
       }
      ]
@@ -1959,7 +1979,7 @@
        "items": [
         "Confirm the `problem` section of the brief against what is built (strict inequalities with \"integers\", the kinds above); decide whether per-packet scaling and pence to pounds are wanted (the three-variables-reduced case is now built as the substituted-out style).",
         "**F8**: set the brief's status, check on a real printer, update the dashboard notes, and go live.",
-        "**Simplex:** check on a tablet and a real printer (the print now has tableaux and working), have Harry try the four sub-tools, then decide the deferred items (practical plans that do not reach the bound, a guided search for four variables, exam-style chains), update the dashboard notes and go live. Write the Graphical brief from `specs/linear-programming-tools.md` and the corpus.",
+        "**Simplex:** check on a tablet and a real printer (the print now has tableaux and working), have Harry try the sub-tools (Set up, Solve, Non-standard problems, Read a tableau, Is it practical?), then decide the deferred items (practical plans that do not reach the bound, a guided search for four variables, exam-style chains), update the dashboard notes and go live. Write the Graphical brief from `specs/linear-programming-tools.md` and the corpus.",
         "**Roadmap decks:** both built (`lp-simplex-not-origin`, `lp-simplex-whole`); publish them if students should see them. Also: place Oxford 30.1A and 30.1B once Harry has checked their questions against the book; add which Level 1 questions to run before and after the deck.",
         "Read the AQA 7367/3D examiner reports in full for the misconceptions to name in the working (before the exam-style pass).",
         "Fill the Decision hub's DD chapter card (its `toolIds` is empty) when the first sub-tool is built."
@@ -4235,6 +4255,10 @@
   "lp-formulate": {
    "changes": [
     {
+     "date": "2026-11-28",
+     "title": "Graphical linear programming (DD2) built, dev-gated; Formulating and the Simplex Algorithm go live"
+    },
+    {
      "date": "2026-11-22",
      "title": "Simplex: an equation as a row, a lower bound as a row, and every level has its own questions, not live"
     },
@@ -4249,15 +4273,23 @@
     {
      "date": "2026-11-22",
      "title": "Formulating Linear Programmes: a kind that is exactly a multiple of the others, substituted out (problem, Level 3), not live"
-    },
-    {
-     "date": "2026-11-22",
-     "title": "Formulating: fractions of capacity only; the single aim is off by default, not live"
     }
    ]
   },
   "lp-simplex": {
    "changes": [
+    {
+     "date": "2026-11-28",
+     "title": "Simplex restructure: Non-standard problems, One pivot folded into Solve, harder Level 3 wording"
+    },
+    {
+     "date": "2026-11-28",
+     "title": "Simplex: Read a tableau in context at both levels; 4 × 4 removed"
+    },
+    {
+     "date": "2026-11-28",
+     "title": "Graphical linear programming (DD2) built, dev-gated; Formulating and the Simplex Algorithm go live"
+    },
     {
      "date": "2026-11-22",
      "title": "The Simplex Algorithm: engine, designed numbers and four sub-tools (chunks S0 to S5), not live"
@@ -4265,18 +4297,14 @@
     {
      "date": "2026-11-22",
      "title": "The Simplex Algorithm: \"Is it practical?\" (whole-number solutions), not live"
-    },
+    }
+   ]
+  },
+  "lp-graphical": {
+   "changes": [
     {
-     "date": "2026-11-22",
-     "title": "The Simplex Algorithm: a pivot given, and the data as a table, not live"
-    },
-    {
-     "date": "2026-11-22",
-     "title": "Simplex: an equation as a row, a lower bound as a row, and every level has its own questions, not live"
-    },
-    {
-     "date": "2026-11-22",
-     "title": "Linear Programming audit applied: balance, arbitrariness, asterisks, not live"
+     "date": "2026-11-28",
+     "title": "Graphical linear programming (DD2) built, dev-gated; Formulating and the Simplex Algorithm go live"
     }
    ]
   },

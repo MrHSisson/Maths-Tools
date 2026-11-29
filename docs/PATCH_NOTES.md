@@ -31,6 +31,35 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-11-28 — Simplex restructure: Non-standard problems, One pivot folded into Solve, harder Level 3 wording
+
+Branch `claude/sleepy-keller-ntgciq`. Area: `src/tools/Decision/SimplexAlgorithm.tsx`, `src/tools/Decision/SimplexRoadmap.tsx`, `src/shared/decision/lpSimplexGen.ts`, `lpSimplexSolve.ts`, `src/tests/lp*`, `docs/roadmaps/linear-programming.md`, `docs/pathways/linear-programming.md`.
+
+- **New sub-tool Non-standard problems.** Each level is its own change of form: Level 1 a lower bound, Level 2 a minimise or a ≥ constraint, Level 3 an equality. Options: Work Through (To The Optimum, First Pivot, Set Up Only), Starting Form (Level 2), Method (Substitute And Split, or Use As Rows) and Wording (inequalities, or a situation: "at least 2 soups", "at least 40 minutes must be used", "exactly 13 metres"). A minimise is always given as inequalities (a mixed-sign cost has no natural situation). A two-variable minimise always finishes in one pivot, so minimise starts at Level 2.
+- **Set up and Solve no longer change form.** Level 3 is now a situation with harder limits: a percentage of a whole ("each flyer needs 20% of the printing time", 100% available) or an either-or limit ("enough for 6 posters or 3 leaflets"). New option Limit Types (both on by default); at least one limit in a question is one of them. The working shows the fractions and the clearing, and slack variables are read in the limit's own terms. A table of the data stays Level 2.
+- **One pivot is no longer a sub-tool.** Solve has Work Through (To The Optimum, One Iteration), Start From (The Initial Tableau, A Later Tableau; two ticks) and Pivot (Student Chooses, Pivot Given). Non-standard problems has Work Through: First Pivot (the old Level 3 negative right-hand side).
+- **Read a tableau has two levels:** Level 1 reads any tableau, Level 2 writes the problem the tableau shows. New options Size (2 × 2, 3 × 3, 4 × 4) and Which Tableau (The Optimal Tableau, One Not Yet Optimal; two ticks). Level 2 of the old tool could never be optimal; now it can.
+- **Is it practical?** keeps its three levels (round down is best; it is not; rounding to the nearest breaks a constraint). Wording is now its own option at every level.
+- **Generator fixes:** no limit is smaller than one of its own coefficients (10x + 50y ≤ 40 is gone); an optimum with a single non-zero variable is the exception (about 1 in 8) not the rule; a Level 2 data table no longer has a double rule under its first row; Read a tableau questions now state the whole situation (and show its table).
+- **Degenerate cases are treated as normal.** They are no longer built on purpose or rejected (about 4% of Level 2 and 10% of Level 3 Solve questions are degenerate naturally); the working still explains a tie and a θ of 0. A Degenerate Cases option was built and then removed for this reason.
+- **Formulating LP:** the unused Capacity Method option (its Common Units choice was never built) is removed.
+- **Checked:** `npm run build` and the whole test suite pass; main merged in (no conflicts). The roadmap page and `docs/roadmaps/linear-programming.md` follow the new sub-tools and options.
+- **Deliberately not done:** ratios and a percentage of a total in the simplex situations (a zero right-hand side gives a degenerate start); mixed changes of form in one question (the generator draws one); looking at the tools in the browser or the print on a real printer.
+
+Agent: Claude Code
+Notes: no planner Build Log block yet for this session (to add).
+
+## 2026-11-28 — Simplex: Read a tableau in context at both levels; 4 × 4 removed
+
+Branch `claude/sleepy-keller-ntgciq`. Area: `src/tools/Decision/SimplexAlgorithm.tsx`, `src/shared/decision/lpSimplexGen.ts`, `lpSimplexSolve.ts`, `src/tests/lpSimplex.test.ts`, `docs/roadmaps/linear-programming.md`.
+
+- **Read a tableau can be in context at both levels** (new Wording option: inequalities, a situation, a table). Reading a tableau gives the whole situation, and the working says each slack variable in its words ("40 hours of labour is not used"). Writing the problem from a tableau names the quantities in order ("the limits on labour, paint and timber, in that order"), and the working says what each variable and each slack stands for. This had been lost when Read a tableau went to two levels.
+- **4 × 4 is removed everywhere.** The Size option is now only 2 × 2 or 2 × 3 at Level 1; Levels 2 and 3 are three variables and three constraints. The generator no longer draws four variables. Read a tableau's own Size is 2 × 2 or 3 × 3.
+- **AGENTS.md:** an agent ends every push with the branch's Vercel preview link.
+
+Agent: Claude Code
+Notes: no planner Build Log block yet for this session (to add).
+
 ## 2026-11-28 — Project Plan cards and checklists
 
 - Open the same card from the overview or the full tree. Browse an area’s own tree from its card.
@@ -49,6 +78,29 @@ Keep the split even when a session only touches one.
 
 Agent: Codex
 Notes: Project Plan Phase 2 (Codex), Maths Tools — Build Log.
+
+## 2026-11-28 — Graphical linear programming (DD2) built, dev-gated; Formulating and the Simplex Algorithm go live
+
+Branch `ccr-bf77c579-nv8nom`. Area: `specs/linear-programming-graphical.md`, `docs/pathways/linear-programming.md`, `docs/FEATURES.md`, `src/registry.ts`, `src/tools/Decision/GraphicalLP.tsx`, `src/tools/Decision/decisionSpec.ts`, and `src/shared/decision/lpGraph*.ts`, `LpGraphPicture.tsx`, `GxWorking.tsx` with their tests (`src/tests/lpGraph*.test.ts`). Also small edits to `types.ts`, `QuestionText.tsx` and `LpWorking.tsx`.
+
+- **New brief `specs/linear-programming-graphical.md`, status `ready`**, written after Harry's answers. Three skill sub-tools: Draw the region, Solve a problem, Integer solutions. The sliding line (default) and the vertex table are a display switch on the same question, not a regeneration. Starting From (A Situation, Inequalities, Diagram Given) covers form-draw-solve, draw-solve and just solve. Shade out by default with R in an enclosed region; Shade In is a tick.
+- **Scope:** two variables, at most four constraints (five with a bound such as x ≥ 3), at most three of the form ax ± by, whole-number coefficients, no simplex. Levels are kinds of region and line (origin side; bounds, vertical or horizontal lines and a negative coefficient; a region away from the origin, a line through the origin, a minimise). The integer best point is one of the four around the optimum; Level 2 is the case where it is not the nearest.
+- **Picture:** a new SVG region picture with its R27 reason, `data-q-index` and no fixed height (R31). Build chunks G0 (shared maths and test) to G6 (go live) are in the brief.
+- **G0 built:** `lpGraph.ts`, the exact maths for the Graphical tool (ordered vertices, enclosed or open region, shade-out test point, intercepts, objective line, vertex table, whole points, the four points around an optimum, the constraint-count rule), reusing `vertices`, `bestVertices` and `opHolds`. Its test checks the ferry problem by hand and 150 seeded random regions against the grapher's own clipped polygon, `optimiseLinear`, a fine-grid scan and a brute-force whole-point search. No picture or tool yet.
+- **G1 built:** the region picture `LpGraphPicture.tsx` with `lpGraphView.ts` (window, clipped half-planes, labels) and `src/tests/lpGraphPicture.test.ts`; its R27 reason is in `docs/reference/pictures.md`. One svg with `data-q-index`, no fixed height, one size at every step, dotted strict lines, R only in an enclosed region. Revised on Harry's note: shade out is a translucent grey block on the unwanted side of each line (hatching and then ticks were tried and dropped), and the equations are in a key below the graph with a letter on each line; corner coordinates show on hover, tap or focus (always in print). Not wired to a tool yet.
+- **G2 built, not live:** `/lp-graphical` (`enabled: false`, on the Decision hub's DD card) with Draw the region at three levels (Level 1 sloped ≤ lines; Level 2 bounds and vertical or horizontal lines, one may be strict; Level 3 a ≥ line, a line through the origin or an open region) and options Starting From and Shading (display only). The working draws each line, tests a point, shades, labels R and finds each corner; the graph stays in view beside the working. New: `lpGraphGen.ts`, `lpGraphSolve.ts`, `GxWorking.tsx`, `src/tools/Decision/GraphicalLP.tsx`, `src/tests/lpGraphGen.test.ts`; small edits to `types.ts` (`gx`, `gxView`), `QuestionText.tsx` ("Draw" is a task word), `LpWorking.tsx` (exports `Row`, `Prose`), the registry and `decisionSpec.ts`.
+- **G3 built, not live:** the Solve sub-tool of `/lp-graphical` at three levels (maximise; maximise with a negative coefficient; minimise a cost), with Starting From (Inequalities, A Situation, Diagram Given), Method (Sliding Line, Vertex Table, display only) and Shading. New: `lpGraphSolveGen.ts`, `solveOptimise`, `src/tests/lpGraphSolve.test.ts`; the region generator's bounds now cut the region they are added to.
+- **G4 built, not live:** Integer solutions at two levels (the nearest whole point is the best; the trap, where it is not), with Starting From, Integer Method (Lattice Grid, Greatest y For Each x; display only) and Shading. The best whole point is checked against a plain search and is always one of the four around the optimum. Situations can now take a decimal-measured resource as a third limit (three-limit situations were impossible before).
+- **Minimise whole numbers and Working Shown:** Integer solutions Level 2 can minimise a cost (option Objective); Level 3 regions gained a closed style (two lower limits and an upper one) that gives a minimise a fractional corner. Working Shown (Full Working, Answer And Vertices, Answer Only; display only) on all three sub-tools.
+- **Reasoning, Level 1:** a fourth sub-tool of `/lp-graphical` (one level so far). Question Types: Redundant Constraint (a line added after the region, strictly outside it, made as an implied constraint so the working has an algebraic reason) and Binding Constraints (which limits are used up and the slack of the others). New: `lpGraphReasonGen.ts`, `buildReason` and a binding step in `lpGraphSolve.ts`, `src/tests/lpGraphReason.test.ts`. The brief records that a From Formulating start, the exam-style chain, L10 and L26 are out of scope, and that Reasoning Levels 2 (L31) and 3 (the range of k) are still to build.
+- **Reasoning, Level 2 (change):** Objective Changes, A Limit Changes, A Limit Is Added; the original optimum is given and the optimal point always moves. New: `lpGraphChangeGen.ts`, `buildChange` in `lpGraphSolve.ts`, a ghost line and key slots in `LpGraphPicture.tsx`, `src/tests/lpGraphChange.test.ts`. No situation start yet. Level 3 (the range of k) is still to build.
+- **Live:** Formulating (`lp-formulate`) and the Simplex Algorithm (`lp-simplex`) are now live (`enabled: false` removed). `lp-graphical` and `lp-roadmap` stay behind Developing-tools mode.
+- **Known:** `src/tests/power.test.ts` (forcespeed) fails now and then on an unseeded draw, with or without these changes; not touched here.
+- **Deliberately not done:** range, redundant constraints, a From Formulating start and the exam-style chain stay later.
+- **Still to do after merge:** a look at the Graphical tool and the simplex tools on a real phone, tablet and printer (none done); the dashboard Review for Formulating, Simplex and Graphical (not written: no `DEVELOPING_TOOLS_API_KEY` in this environment); Reasoning Level 3 (the range of k, parametric redundancy); deck content for Graphical (G5); the go-live of Graphical (G6, Harry's decision); publishing the two simplex decks and then the Simplex Roadmap page.
+
+Agent: Claude Code
+Notes: planner Build Log block "Graphical Linear Programming, Formulating and Simplex live (Claude Code)".
 
 ## 2026-11-26 — Sharing in a Ratio: one textbook-style book sheet instead of three worksheets
 

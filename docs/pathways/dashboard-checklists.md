@@ -1,6 +1,6 @@
 # Project Plan
 - **Status:** building
-- **Updated:** 2026-11-28
+- **Updated:** 2026-11-29
 
 ## Intention
 
@@ -8,26 +8,24 @@
 
 ## Progress
 
-- Tools open their own checklist. On a laptop the plan docks beside the tool.
-- Browse Site or Developments. Tap the arrow to expand or the title to open the card.
+- Tools open their own card. On a laptop the plan docks beside the tool and can expand to full screen.
+- Browse Site or Pathways. Tap the arrow to expand or the title to open the card.
 - Features has the green-dot tracker and both guides. Vertical headings fit the sidebar.
-- Decision and Further Mechanics chapters track Flashcards, Topic on a Page, Exam Question Generator, Subtools and Student Roadmap.
+- Decision and Further Mechanics chapter cards track Flashcards, Topic on a Page, Exam Question Generator, Subtools and Student Roadmap with labelled dots.
 - Tasks has one list with a Show completed option. Pathways shows the active developments.
 - Teaching decks have their own section outside the plan.
 - Cards show descriptions, progress and the area’s own tree. Task rows stay short.
 - Subtools and features have labels. Tasks have checkboxes.
 - Add a task by name. Edit its name or overview on the card. Delete it from the card menu.
 - The Developing tools unlock covers the plan, Admin and the deck editor.
-- Codex verified read and write access on production.
+- Codex verified read and write access on production and imported the active pathways and tasks.
 
 ## Next steps
 
 - [ ] Try the new cards on a phone with Discrete.
 - [ ] Check the Developing tools unlock across the plan, Admin and deck editor on a preview.
 - [ ] Check Claude can read the live plan with its configured key.
-- [ ] Pilot Further Mechanics with a few real tasks.
-- [ ] Move other active tasks in small batches. Keep links to older notes where needed.
-- [ ] Check the migrated views before removing Admin.
+- [ ] Before retiring Admin, check that the standalone Decks section covers the old dashboard's deck actions and update remaining links to Admin.
 
 ## Writing entries
 
