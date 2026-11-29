@@ -73,10 +73,10 @@ const renderSolution = (_p: DecisionProblem, steps: SolveStep[]) => <SxSolution 
 
 const OPTIONS: ShellOption[] = [
   {
-    key: "sxSize", label: "Size", info: "How many variables and how many constraints the problem has (so how many rows the tableau has): 2 × 3 is two variables and three constraints. Level 1 has two variables and Levels 2 and 3 have three. At Level 1 tick either or both and each question draws one.",
-    forSubTools: ["setup", "solve", "forms", "practical"], forLevels: [1], multi: true, defaultFor: () => "2x2",
+    key: "sxSize", label: "Size", info: "How many variables and how many constraints the problem has (so how many rows the tableau has): 2 × 3 is two variables and three constraints. Level 1 has two variables and Levels 2 and 3 have three. At Level 1 tick either or both and each question draws one; in Is it practical? at Level 3 you can also tick four variables. An asterisk marks an extension that is unlikely to come up.",
+    forSubTools: ["setup", "solve", "forms", "practical"], forSubToolLevels: { setup: [1], solve: [1], forms: [1], practical: [1, 3] }, multi: true, defaultFor: (lv: number) => (lv === 1 ? "2x2" : "3x3"),
     choices: [
-      { value: "2x2", label: "2 × 2" }, { value: "2x3", label: "2 × 3" },
+      { value: "2x2", label: "2 × 2", forLevels: [1] }, { value: "2x3", label: "2 × 3", forLevels: [1] }, { value: "3x3", label: "3 × 3", forLevels: [3] }, { value: "4x4", label: "4 × 4*", forLevels: [3] },
     ],
   },
   {
@@ -108,7 +108,7 @@ const OPTIONS: ShellOption[] = [
     choices: [{ value: "bare", label: "Inequalities" }, { value: "story", label: "A Situation", sub: "in sentences" }, { value: "table", label: "A Table", sub: "the data in a table" }],
   },
   {
-    key: "sxCtxP", label: "Wording", info: "Whether the student is given the inequalities or must first form them from a situation, in sentences or a table. Level 2 is a situation by default.",
+    key: "sxCtxP", label: "Wording", info: "Whether the student is given the inequalities or must first form them from a situation, in sentences or a table. Level 2 is a situation by default. A situation can have only three limits, so a 4 × 4 is always given as inequalities, whatever is ticked.",
     forSubTools: ["practical"], multi: true, defaultFor: (lv: number) => (lv === 2 ? "story,table" : "bare"),
     choices: [{ value: "bare", label: "Inequalities" }, { value: "story", label: "A Situation", sub: "in sentences" }, { value: "table", label: "A Table", sub: "the data in a table" }],
   },
@@ -161,7 +161,7 @@ const OPTIONS: ShellOption[] = [
     choices: [{ value: "off", label: "Not Asked" }, { value: "on", label: "Ask If Practical*" }],
   },
   {
-    key: "sxWholeM", label: "Method", info: "How the best whole-number plan is found. Tick one or both and each question draws one; the answer is the same either way.",
+    key: "sxWholeM", label: "Method", info: "How the best whole-number plan is found. Tick one or both and each question draws one; the answer is the same either way. With four variables the nearby-points table can have up to 16 rows, which shows why Round Down And Add is the better method there.",
     forSubTools: ["practical"], multi: true, defaultFor: () => "points",
     choices: [{ value: "points", label: "Test The Nearby Points", sub: "round each down and up, tick the feasible" }, { value: "room", label: "Round Down And Add", sub: "the room left, then what fits" }],
   },

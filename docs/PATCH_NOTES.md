@@ -31,6 +31,18 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-11-29 — Simplex: 4 × 4 back in Is it practical? (Level 3 only)
+
+Area: `src/tools/Decision/SimplexAlgorithm.tsx`, `src/shared/decision/lpSimplexGen.ts`, `src/tests/lpSimplex.test.ts`, `docs/pathways/linear-programming.md`.
+
+- **Is it practical? at Level 3 has a Size option again:** 3 × 3 (the default) and **4 × 4\*** (an extension unlikely to come up, ticked on purpose). Size stays hidden at Level 3 for every other sub-tool, and Level 1 and 2 never draw four variables.
+- **Both methods work at 4 × 4.** Round Down And Add uses the room left (a table of the sets of additions); Test The Nearby Points lists every nearby point, which at four variables can be 16 rows. That is left uncapped on purpose, and the Method help text says why Round Down And Add is the better choice there.
+- **A 4 × 4 is always bare inequalities**, whatever Wording says (a situation can only have three limits); the Wording help text says so.
+- **Generator:** four variables needed a constructive design (a random corner was almost never positive with positive prices, so a question could take seconds or fail). It now searches for the corner and prices first; the three-variable path is unchanged. About 120 ms a question, no failures over 400 questions at 4 × 4, every KaTeX string renders, and the tables fit a phone.
+
+Agent: Claude Code
+Notes: no planner Build Log block yet for this session (to add).
+
 ## 2026-11-28 — Simplex restructure: Non-standard problems, One pivot folded into Solve, harder Level 3 wording
 
 Branch `claude/sleepy-keller-ntgciq`. Area: `src/tools/Decision/SimplexAlgorithm.tsx`, `src/tools/Decision/SimplexRoadmap.tsx`, `src/shared/decision/lpSimplexGen.ts`, `lpSimplexSolve.ts`, `src/tests/lp*`, `docs/roadmaps/linear-programming.md`, `docs/pathways/linear-programming.md`.
