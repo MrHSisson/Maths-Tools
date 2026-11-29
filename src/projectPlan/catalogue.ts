@@ -81,7 +81,6 @@ const initialNodes = [
   }),
   ...chapterNodes,
   ...deliverableNodes,
-  makeNode("project:delivery", null, "Site and workflow", "branch", "Make changes easier to build, check and share."),
   makeNode("mechanics-exam-questions", "further-mechanics", "Exam-style questions", "branch", "Build linked question parts from past-paper examples."),
   makeNode("mechanics-print-check", "further-mechanics", "Print a sample worksheet from the live tools", "task"),
 ];

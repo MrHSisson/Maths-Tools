@@ -14,6 +14,7 @@ Strand: Maths
 - Moved four pathways and 20 open tasks from Admin into the shared plan.
 - Dock the Project Plan from top to bottom. Drag the divider up to half the window, or expand to full screen and return to the same docked width.
 - See labelled feature dots on tool and chapter cards. Toggle the five chapter deliverables on the chapter card.
+- Retire the Site and workflow default pathway.
 
 Agent: Codex
 Notes: Project Plan Phase 2 (Codex), Maths Tools — Build Log.
