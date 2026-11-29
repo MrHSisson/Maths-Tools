@@ -1,9 +1,9 @@
 import { lazy, Suspense, useCallback, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { PAGE_BG } from "../shared/colors";
 
 const ProjectPlanPanel = lazy(() => import("./ProjectPlanPanel"));
 const OPEN_KEY = "mt-project-plan-open";
 const DOCK_MIN_WIDTH = 860;
-const FRAME_GUTTER = 16;
 
 function subscribeToResize(notify: () => void) {
   window.addEventListener("resize", notify);
@@ -17,12 +17,18 @@ export default function ProjectWorkspace({ enabled, children }: { enabled: boole
   const [open, setOpen] = useState(() => {
     try { return sessionStorage.getItem(OPEN_KEY) === "1"; } catch { return false; }
   });
-  const [wide, setWide] = useState(false);
+  const [preferredWidth, setPreferredWidth] = useState<number>();
+  const [fullscreen, setFullscreen] = useState(false);
   const visible = enabled && open;
   const width = useSyncExternalStore(visible ? subscribeToResize : ignoreResize, viewportWidth);
-  const docked = visible && width >= DOCK_MIN_WIDTH;
-  const panelWidth = docked ? Math.min(wide ? 540 : 384, Math.round(width * (wide ? 0.38 : 0.27))) : 0;
-  const scale = docked ? (width - panelWidth - 2 * FRAME_GUTTER) / width : 1;
+  const canDock = width >= DOCK_MIN_WIDTH;
+  const expanded = visible && canDock && fullscreen;
+  const docked = visible && canDock && !expanded;
+  const defaultWidth = Math.min(384, Math.round(width * 0.27));
+  const minWidth = Math.min(280, defaultWidth);
+  const maxWidth = Math.floor(width / 2);
+  const panelWidth = docked ? Math.max(minWidth, Math.min(preferredWidth ?? defaultWidth, maxWidth)) : 0;
+  const scale = docked ? (width - panelWidth) / width : 1;
   const site = useRef<HTMLDivElement>(null);
   const scroll = useRef(0);
   const wasDocked = useRef(false);
@@ -48,29 +54,29 @@ export default function ProjectWorkspace({ enabled, children }: { enabled: boole
     if (docked && site.current) scroll.current = site.current.scrollTop;
     else scroll.current = window.scrollY;
     try { sessionStorage.setItem(OPEN_KEY, next ? "1" : "0"); } catch { /* Storage is unavailable. */ }
+    if (!next) setFullscreen(false);
     setOpen(next);
   }, [docked]);
 
   return <>
     {enabled && <Suspense fallback={null}>
-      <ProjectPlanPanel open={open} setOpen={changeOpen} panelWidth={panelWidth} wide={wide} toggleWidth={() => setWide(value => !value)} />
+      <ProjectPlanPanel open={open} setOpen={changeOpen} panelWidth={panelWidth} fullscreen={expanded} canDock={canDock}
+        minWidth={minWidth} maxWidth={maxWidth}
+        onResize={next => setPreferredWidth(Math.max(minWidth, Math.min(Math.round(next), maxWidth)))}
+        setFullscreen={setFullscreen} />
     </Suspense>}
     <div
-      className={docked ? "fixed inset-0 overflow-hidden bg-slate-100 print:!static print:!overflow-visible" : undefined}
+      className={docked ? "fixed inset-y-0 right-0 overflow-hidden print:!static print:!overflow-visible" : expanded ? "invisible print:visible" : undefined}
+      style={docked ? { left: panelWidth, backgroundColor: PAGE_BG } : undefined}
     >
       <div
-        className={docked ? "absolute overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-slate-300 print:!static print:!h-auto print:!transform-none print:!overflow-visible print:!shadow-none print:!ring-0" : undefined}
-        style={docked ? { inset: FRAME_GUTTER, left: panelWidth + FRAME_GUTTER } : undefined}
+        ref={site}
+        data-project-workspace={docked ? "docked" : "full"}
+        onScroll={docked ? event => { scroll.current = event.currentTarget.scrollTop; } : undefined}
+        className={docked ? "absolute left-0 top-0 origin-top-left overflow-x-hidden overflow-y-auto print:!static print:!h-auto print:!w-auto print:!transform-none print:!overflow-visible" : undefined}
+        style={docked ? { width, height: `calc(100dvh * ${1 / scale})`, transform: `scale(${scale})` } : undefined}
       >
-        <div
-          ref={site}
-          data-project-workspace={docked ? "docked" : "full"}
-          onScroll={docked ? event => { scroll.current = event.currentTarget.scrollTop; } : undefined}
-          className={docked ? "absolute left-0 top-0 origin-top-left overflow-x-hidden overflow-y-auto print:!static print:!h-auto print:!w-auto print:!transform-none print:!overflow-visible" : undefined}
-          style={docked ? { width, height: `calc((100dvh - ${2 * FRAME_GUTTER}px) * ${1 / scale})`, transform: `scale(${scale})` } : undefined}
-        >
-          {children}
-        </div>
+        {children}
       </div>
     </div>
   </>;

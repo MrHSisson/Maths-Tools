@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BlobPreconditionFailedError, get, head, put } from "@vercel/blob";
 import { GET, POST } from "../../api/project-plan";
-import { emptyPlan, isProjectPlan, makeNode } from "../../api/_projectPlan";
+import { deletePlanTask, emptyPlan, isProjectPlan, makeNode } from "../../api/_projectPlan";
+import { chapterDeliverableIds, withCatalogue } from "../projectPlan/catalogue";
 
 vi.mock("@vercel/blob", async importOriginal => ({
   ...await importOriginal<typeof import("@vercel/blob")>(),
@@ -29,11 +30,54 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("shared project plan", () => {
+  it("adds five editable deliverables to each Decision and Mechanics chapter", () => {
+    const saved = { ...tool, parent: "further-mechanics", overview: "An existing note" };
+    const initial = withCatalogue({ ...emptyPlan, nodes: [saved] });
+    expect(isProjectPlan(initial)).toBe(true);
+    expect(initial.nodes.find(node => node.id === tool.id)).toEqual({ ...saved, parent: "spec:MC" });
+    expect(chapterDeliverableIds.size).toBe(60);
+    for (const chapter of initial.nodes.filter(node => /^spec:[DM][A-G]$/.test(node.id))) {
+      expect(initial.nodes.filter(node => node.parent === chapter.id && chapterDeliverableIds.has(node.id))
+        .map(node => node.title)).toEqual(["Flashcards", "Topic on a Page", "Exam Question Generator", "Subtools", "Student Roadmap"]);
+    }
+    expect(initial.nodes.find(node => node.id === "spec:MC:flashcards")?.done).toBe(true);
+    expect(initial.nodes.find(node => node.id === "spec:MA:exam")?.done).toBe(true);
+    expect(initial.nodes.find(node => node.id === "spec:MB:exam")?.done).toBe(false);
+    expect(initial.nodes.find(node => node.id === "spec:DD:roadmap")?.done).toBe(false);
+    const edited = { ...initial, nodes: initial.nodes.map(node => node.id === "spec:MC:flashcards" ? { ...node, done: false } : node) };
+    expect(withCatalogue(edited)).toEqual(edited);
+  });
+
   it("rejects circular plans and duplicate review requests", () => {
     expect(isProjectPlan(plan)).toBe(true);
     expect(isProjectPlan({ ...plan, nodes: [{ ...tool, parent: check.id }, check] })).toBe(false);
     expect(isProjectPlan({ ...plan, nodes: [{ ...tool, needs: [check.id] }, { ...check, needs: [tool.id] }] })).toBe(false);
     expect(isProjectPlan({ ...plan, reviews: [...plan.reviews, ...plan.reviews] })).toBe(false);
+  });
+
+  it("keeps typed branches compatible with existing tasks", () => {
+    for (const classification of ["subtool", "planned-feature", "live-feature"]) {
+      expect(isProjectPlan({ ...plan, nodes: [{ ...tool, classification }, check] })).toBe(true);
+      expect(isProjectPlan({ ...plan, nodes: [tool, { ...check, classification }] })).toBe(false);
+    }
+    expect(isProjectPlan({ ...plan, nodes: [{ ...tool, classification: "unknown" }, check] })).toBe(false);
+  });
+
+  it("accepts a tree for new items and keeps older records valid", () => {
+    for (const tree of ["site", "developments", "resources"]) {
+      expect(isProjectPlan({ ...plan, nodes: [{ ...tool, tree }, check] })).toBe(true);
+    }
+    expect(isProjectPlan({ ...plan, nodes: [{ ...tool, tree: "archive" }, check] })).toBe(false);
+    expect(isProjectPlan(plan)).toBe(true);
+  });
+
+  it("deletes a task and preserves its children and other work", () => {
+    const child = { ...makeNode("child", check.id, "A subtask", "task"), needs: [check.id] };
+    const next = deletePlanTask({ ...plan, nodes: [tool, check, child] }, check.id);
+    expect(next.nodes).toEqual([tool, { ...child, parent: tool.id, needs: [] }]);
+    expect(next.reviews).toEqual([]);
+    expect(isProjectPlan(next)).toBe(true);
+    expect(deletePlanTask(plan, tool.id)).toBe(plan);
   });
 
   it("requires the plan key before reading or writing", async () => {
@@ -51,8 +95,12 @@ describe("shared project plan", () => {
     }) as Awaited<ReturnType<typeof get>>);
     vi.mocked(head).mockResolvedValue({ etag: '"strong"' } as Awaited<ReturnType<typeof head>>);
     expect(await (await GET(request())).json()).toEqual(stored);
-    const response = await POST(request({ ...stored, reviews: [] }));
-    expect(await response.json()).toEqual({ ...stored, reviews: [], revision: 2 });
+    const updated = { ...stored, nodes: [...stored.nodes, {
+      ...makeNode("gravity", tool.id, "Work against gravity", "branch"),
+      classification: "subtool",
+    }], reviews: [] };
+    const response = await POST(request(updated));
+    expect(await response.json()).toEqual({ ...updated, revision: 2 });
     expect(put).toHaveBeenCalledWith("project-plan.json", expect.any(String), expect.objectContaining({ ifMatch: '"strong"', access: "private" }));
   });
 
