@@ -43,7 +43,7 @@ Area: `src/tools/Decision/SimplexAlgorithm.tsx`, `src/shared/decision/lpSimplexG
 - **Whole-number working tables** (nearby points, room left, sets to add): the tableau's objective-row rule is gone from them (a line above and below the first row, which is not the objective row), leaving the header rule and a vertical rule between the variables and the values or outputs.
 
 Agent: Claude Code
-Notes: no planner Build Log block yet for this session (to add).
+Notes: planner Build Log block "Simplex: 4 × 4 back in Is it practical?, options popover split, table lines (Claude Code)"; pull request 186.
 
 ## 2026-11-28 — Simplex restructure: Non-standard problems, One pivot folded into Solve, harder Level 3 wording
 
