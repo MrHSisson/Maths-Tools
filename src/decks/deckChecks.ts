@@ -93,7 +93,11 @@ export async function checkDeckContent(deck: DeckDef): Promise<DeckReport> {
       if (el.kind === "ratioTable") {
         const t = el.table;
         if (t.rows.some((r) => r.length !== t.headers.length)) problems.push(`${where}: a ratio table row does not match its headings`);
-        if (t.operations.length !== Math.max(0, t.rows.length - 1)) problems.push(`${where}: a ratio table needs one factor between each pair of rows`);
+        if (t.spans) {
+          const bad = t.operations.length !== t.spans.length || t.spans.some((sp) => sp && !(Number.isInteger(sp[0]) && Number.isInteger(sp[1]) && sp[0] >= 0 && sp[0] < sp[1] && sp[1] < t.rows.length));
+          if (bad) problems.push(`${where}: a ratio table with arrows that skip rows needs one factor per arrow, each running from a row to a later row`);
+          else if (t.spans.some((sp, i) => i > 0 && sp && t.spans?.[i - 1] && sp[1] < (t.spans[i - 1] as [number, number])[1])) problems.push(`${where}: a ratio table's arrows must be listed in order of the row they end at`);
+        } else if (t.operations.length !== Math.max(0, t.rows.length - 1)) problems.push(`${where}: a ratio table needs one factor between each pair of rows`);
         for (const cell of [...t.rows.flat(), ...t.operations].filter(Boolean)) renders(where, cell);
         t.headers.forEach((h) => numbersIn(h).forEach((n) => used.add(n)));
       }

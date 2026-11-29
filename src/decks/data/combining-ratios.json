@@ -1,0 +1,2284 @@
+{
+ "id": "combining-ratios",
+ "title": "Combining ratios",
+ "strand": "Ratio & Proportion",
+ "tool": "ratio-manipulation",
+ "questionVersion": 2,
+ "summary": "Combine ratios that share a part into one ratio. The shared part is the part in both ratios; scale so it is the same number in each, join, and give the answer in simplest form, or just the parts asked for (the first and last, leaving the middle out). Joining first, then scaling one ratio, then scaling both, in contexts, with order mixed in from the start, three ratios as the stretch in each set, and two textbook-style worksheets (twelve parts in full sentences, two columns reading across) whose slides are the answer keys.",
+ "slides": [
+  {
+   "id": "cr-title",
+   "family": "structure",
+   "title": "Combining ratios",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 290,
+     "w": 1400,
+     "h": 170,
+     "text": "Combining ratios",
+     "size": 120,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "cr-title-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 480,
+     "w": 1400,
+     "h": 90,
+     "text": "Make the shared part the same",
+     "size": 56,
+     "colour": "#64748b",
+     "align": "center",
+     "id": "cr-title-2"
+    }
+   ],
+   "built": "1xlfjr4"
+  },
+  {
+   "id": "cr-objective",
+   "family": "structure",
+   "title": "Learning objective",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 1400,
+     "h": 50,
+     "text": "LEARNING OBJECTIVE",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "id": "cr-objective-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 170,
+     "w": 1400,
+     "h": 230,
+     "text": "Combine ratios that share a part into one ratio.",
+     "size": 60,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "cr-objective-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 440,
+     "w": 1400,
+     "h": 380,
+     "text": "•  Find the shared part: the part that is in both ratios\n•  Scale the ratios so the shared part is the same number in each\n•  Write the combined ratio, or just the parts asked for, in its simplest form",
+     "size": 44,
+     "colour": "#334155",
+     "id": "cr-objective-3"
+    }
+   ],
+   "built": "1u4wzix"
+  },
+  {
+   "id": "cr-d-join",
+   "family": "structure",
+   "title": "Joining ratios",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 330,
+     "w": 1400,
+     "h": 150,
+     "text": "Joining ratios",
+     "size": 96,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "cr-d-join-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 500,
+     "w": 1400,
+     "h": 80,
+     "text": "The shared part already matches",
+     "size": 48,
+     "colour": "#64748b",
+     "align": "center",
+     "id": "cr-d-join-2"
+    }
+   ],
+   "built": "axvt6l"
+  },
+  {
+   "id": "cr-disc-join",
+   "family": "discussion",
+   "title": "Discuss",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 660,
+     "h": 50,
+     "text": "DISCUSS",
+     "size": 30,
+     "colour": "#be185d",
+     "bold": true,
+     "id": "cr-disc-join-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 170,
+     "w": 660,
+     "h": 300,
+     "text": "Red : blue $= 2 : 3$ and blue : green $= 3 : 5$. Is there a ratio of red : blue : green? How do you know?",
+     "size": 48,
+     "colour": "#0f172a",
+     "id": "cr-disc-join-2"
+    },
+    {
+     "kind": "line",
+     "x": 800,
+     "y": 100,
+     "w": 0,
+     "h": 720,
+     "colour": "#e2e8f0",
+     "width": 4,
+     "id": "cr-disc-join-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 520,
+     "w": 660,
+     "h": 50,
+     "text": "KEY POINT",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 1,
+     "id": "cr-disc-join-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 580,
+     "w": 660,
+     "h": 260,
+     "text": "Blue is $3$ in both ratios, so the ratios agree about blue. The shared part is the part that is in both ratios.",
+     "size": 44,
+     "colour": "#0f172a",
+     "bold": true,
+     "step": 1,
+     "id": "cr-disc-join-5"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 100,
+     "w": 640,
+     "h": 50,
+     "text": "QUESTION",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 2,
+     "id": "cr-disc-join-6"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 170,
+     "w": 640,
+     "h": 260,
+     "text": "Write red : blue : green.",
+     "size": 52,
+     "colour": "#0f172a",
+     "step": 2,
+     "id": "cr-disc-join-7"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 520,
+     "w": 640,
+     "h": 50,
+     "text": "ANSWER",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 3,
+     "id": "cr-disc-join-8"
+    },
+    {
+     "kind": "maths",
+     "x": 860,
+     "y": 580,
+     "w": 640,
+     "h": 200,
+     "latex": "2 : 3 : 5",
+     "size": 96,
+     "colour": "#1e3a8a",
+     "align": "left",
+     "step": 3,
+     "id": "cr-disc-join-9"
+    }
+   ],
+   "built": "yfr04g"
+  },
+  {
+   "id": "cr-def",
+   "family": "language",
+   "title": "Combining ratios",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 120,
+     "w": 1400,
+     "h": 50,
+     "text": "KEY DEFINITION",
+     "size": 30,
+     "colour": "#6d28d9",
+     "bold": true,
+     "id": "cr-def-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 190,
+     "w": 1400,
+     "h": 140,
+     "text": "Combining ratios",
+     "size": 96,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "cr-def-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 370,
+     "w": 1400,
+     "h": 420,
+     "text": "To combine ratios, find the part that is in both of them, the shared part. Make the shared part the same number in each ratio, then write the ratios as one. Give the answer in its simplest form.",
+     "size": 52,
+     "colour": "#0f172a",
+     "id": "cr-def-3"
+    }
+   ],
+   "built": "1w8t1hi"
+  },
+  {
+   "id": "cr-board-join",
+   "family": "teach",
+   "title": "Join the ratios",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Join the ratios",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "cr-board-join-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 165,
+     "w": 1400,
+     "h": 60,
+     "text": "Blue is in both. It is $3$ in both, so write it once.",
+     "size": 40,
+     "colour": "#64748b",
+     "id": "cr-board-join-2"
+    },
+    {
+     "kind": "ratioTable",
+     "x": 200,
+     "y": 250,
+     "w": 1200,
+     "h": 580,
+     "table": {
+      "headers": [
+       "Red",
+       "Blue",
+       "Green"
+      ],
+      "rows": [
+       [
+        "2",
+        "3",
+        " "
+       ],
+       [
+        " ",
+        "3",
+        "5"
+       ],
+       [
+        "2",
+        "3",
+        "5"
+       ]
+      ],
+      "operations": [],
+      "given": 2,
+      "spans": [],
+      "sides": [],
+      "lanes": [],
+      "emphasis": [
+       2
+      ],
+      "marks": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     },
+     "fill": "filled",
+     "size": 60,
+     "staged": true,
+     "id": "cr-board-join-3"
+    }
+   ],
+   "built": "1me5bn0"
+  },
+  {
+   "id": "cr-disc-some",
+   "family": "discussion",
+   "title": "Discuss",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 660,
+     "h": 50,
+     "text": "DISCUSS",
+     "size": 30,
+     "colour": "#be185d",
+     "bold": true,
+     "id": "cr-disc-some-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 170,
+     "w": 660,
+     "h": 300,
+     "text": "Red : blue $= 2 : 3$ and blue : green $= 3 : 5$. Someone only wants red : green. What happens to blue?",
+     "size": 48,
+     "colour": "#0f172a",
+     "id": "cr-disc-some-2"
+    },
+    {
+     "kind": "line",
+     "x": 800,
+     "y": 100,
+     "w": 0,
+     "h": 720,
+     "colour": "#e2e8f0",
+     "width": 4,
+     "id": "cr-disc-some-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 520,
+     "w": 660,
+     "h": 50,
+     "text": "KEY POINT",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 1,
+     "id": "cr-disc-some-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 580,
+     "w": 660,
+     "h": 260,
+     "text": "Join the ratios first. Then leave blue out and write only the parts that are asked for: red : green.",
+     "size": 44,
+     "colour": "#0f172a",
+     "bold": true,
+     "step": 1,
+     "id": "cr-disc-some-5"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 100,
+     "w": 640,
+     "h": 50,
+     "text": "QUESTION",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 2,
+     "id": "cr-disc-some-6"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 170,
+     "w": 640,
+     "h": 260,
+     "text": "Write red : green.",
+     "size": 52,
+     "colour": "#0f172a",
+     "step": 2,
+     "id": "cr-disc-some-7"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 520,
+     "w": 640,
+     "h": 50,
+     "text": "ANSWER",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 3,
+     "id": "cr-disc-some-8"
+    },
+    {
+     "kind": "maths",
+     "x": 860,
+     "y": 580,
+     "w": 640,
+     "h": 200,
+     "latex": "2 : 5",
+     "size": 96,
+     "colour": "#1e3a8a",
+     "align": "left",
+     "step": 3,
+     "id": "cr-disc-some-9"
+    }
+   ],
+   "built": "1dcxuxm"
+  },
+  {
+   "id": "cr-set-1",
+   "family": "practice",
+   "title": "Join the ratios",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "size": 46,
+     "items": [
+      {
+       "version": 2,
+       "id": "cr-s1-1",
+       "title": "Counters in a bag. red : blue = 3 : 4 blue : green = 4 : 7 Write red : blue : green in its simplest ",
+       "tool": "ratio-manipulation",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Counters in a bag.",
+        "red : blue = $3 : 4$",
+        "blue : green = $4 : 7$",
+        "Write red : blue : green in its simplest form."
+       ],
+       "answer": [
+        "$3 : 4 : 7$"
+       ],
+       "explanation": [
+        "Write red : blue = 3 : 4\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"3\",\"4\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Write blue : green = 4 : 7\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"4\",\"7\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1],[1,1]]}",
+        "The shared parts already match, so write them as one ratio\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"4\",\"7\"],[\"3\",\"4\",\"7\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[2],\"marks\":[[0,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s1-2",
+       "title": "Fruit in a bowl. apples : pears = 5 : 2 pears : plums = 2 : 9 Write apples : plums in its simplest f",
+       "tool": "ratio-manipulation",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Fruit in a bowl.",
+        "apples : pears = $5 : 2$",
+        "pears : plums = $2 : 9$",
+        "Write apples : plums in its simplest form."
+       ],
+       "answer": [
+        "$5 : 9$"
+       ],
+       "explanation": [
+        "Write apples : pears = 5 : 2\n@ratiotable {\"headers\":[\"Apples\",\"Plums\",\"Pears\"],\"rows\":[[\"5\",\" \",\"2\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,2]]}",
+        "Write pears : plums = 2 : 9\n@ratiotable {\"headers\":[\"Apples\",\"Plums\",\"Pears\"],\"rows\":[[\"5\",\" \",\"2\"],[\" \",\"9\",\"2\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,2],[1,2]]}",
+        "The shared parts already match, so write them as one ratio. Leave out pears: apples : plums = 5 : 9\n@ratiotable {\"headers\":[\"Apples\",\"Plums\",\"Pears\"],\"rows\":[[\"5\",\" \",\"2\"],[\" \",\"9\",\"2\"],[\"5\",\"9\",\"2\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,2],[1,2],[2,0],[2,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s1-3",
+       "title": "Pets at a vet. cats : dogs = 2 : 5 rabbits : dogs = 7 : 5 Write cats : dogs : rabbits in its simples",
+       "tool": "ratio-manipulation",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Pets at a vet.",
+        "cats : dogs = $2 : 5$",
+        "rabbits : dogs = $7 : 5$",
+        "Write cats : dogs : rabbits in its simplest form."
+       ],
+       "answer": [
+        "$2 : 5 : 7$"
+       ],
+       "explanation": [
+        "Write cats : dogs = 2 : 5\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\"],\"rows\":[[\"2\",\"5\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Write rabbits : dogs = 7 : 5\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\"],\"rows\":[[\"2\",\"5\",\" \"],[\" \",\"5\",\"7\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1],[1,1]]}",
+        "The shared parts already match, so write them as one ratio\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\"],\"rows\":[[\"2\",\"5\",\" \"],[\" \",\"5\",\"7\"],[\"2\",\"5\",\"7\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[2],\"marks\":[[0,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s1-4",
+       "title": "Songs on a playlist. rock : pop = 4 : 3 rock : jazz = 4 : 9 Write pop : jazz in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Songs on a playlist.",
+        "rock : pop = $4 : 3$",
+        "rock : jazz = $4 : 9$",
+        "Write pop : jazz in its simplest form."
+       ],
+       "answer": [
+        "$1 : 3$"
+       ],
+       "explanation": [
+        "Write rock : pop = 4 : 3\n@ratiotable {\"headers\":[\"Pop\",\"Jazz\",\"Rock\"],\"rows\":[[\"3\",\" \",\"4\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,2]]}",
+        "Write rock : jazz = 4 : 9\n@ratiotable {\"headers\":[\"Pop\",\"Jazz\",\"Rock\"],\"rows\":[[\"3\",\" \",\"4\"],[\" \",\"9\",\"4\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,2],[1,2]]}",
+        "The shared parts already match, so write them as one ratio\n@ratiotable {\"headers\":[\"Pop\",\"Jazz\",\"Rock\"],\"rows\":[[\"3\",\" \",\"4\"],[\" \",\"9\",\"4\"],[\"3\",\"9\",\"4\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,2],[1,2]]}",
+        "Leave out rock, then divide by 3: pop : jazz = 1 : 3\n@ratiotable {\"headers\":[\"Pop\",\"Jazz\",\"Rock\"],\"rows\":[[\"3\",\" \",\"4\"],[\" \",\"9\",\"4\"],[\"3\",\"9\",\"4\"],[\"1\",\"3\",\" \"]],\"operations\":[\"\\\\div 3\"],\"grow\":true,\"spans\":[[2,3]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[0,2],[1,2]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s1-5",
+       "title": "Books on a shelf. science : maths = 8 : 6 maths : English = 6 : 4 Write science : maths : English in",
+       "tool": "ratio-manipulation",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Books on a shelf.",
+        "science : maths = $8 : 6$",
+        "maths : English = $6 : 4$",
+        "Write science : maths : English in its simplest form."
+       ],
+       "answer": [
+        "$4 : 3 : 2$"
+       ],
+       "explanation": [
+        "Write science : maths = 8 : 6\n@ratiotable {\"headers\":[\"Science\",\"Maths\",\"English\"],\"rows\":[[\"8\",\"6\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Write maths : English = 6 : 4\n@ratiotable {\"headers\":[\"Science\",\"Maths\",\"English\"],\"rows\":[[\"8\",\"6\",\" \"],[\" \",\"6\",\"4\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1],[1,1]]}",
+        "The shared parts already match, so write them as one ratio\n@ratiotable {\"headers\":[\"Science\",\"Maths\",\"English\"],\"rows\":[[\"8\",\"6\",\" \"],[\" \",\"6\",\"4\"],[\"8\",\"6\",\"4\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1],[1,1]]}",
+        "Every part divides by 2: simplest form\n@ratiotable {\"headers\":[\"Science\",\"Maths\",\"English\"],\"rows\":[[\"8\",\"6\",\" \"],[\" \",\"6\",\"4\"],[\"8\",\"6\",\"4\"],[\"4\",\"3\",\"2\"]],\"operations\":[\"\\\\div 2\"],\"grow\":true,\"spans\":[[2,3]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[0,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s1-6",
+       "title": "Counters in a bag. blue : red = 3 : 2 blue : green = 3 : 7 Write green : red : blue in its simplest ",
+       "tool": "ratio-manipulation",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Counters in a bag.",
+        "blue : red = $3 : 2$",
+        "blue : green = $3 : 7$",
+        "Write green : red : blue in its simplest form."
+       ],
+       "answer": [
+        "$7 : 2 : 3$"
+       ],
+       "explanation": [
+        "Write blue : red = 3 : 2\n@ratiotable {\"headers\":[\"Green\",\"Red\",\"Blue\"],\"rows\":[[\" \",\"2\",\"3\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,2]]}",
+        "Write blue : green = 3 : 7\n@ratiotable {\"headers\":[\"Green\",\"Red\",\"Blue\"],\"rows\":[[\" \",\"2\",\"3\"],[\"7\",\" \",\"3\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,2],[1,2]]}",
+        "The shared parts already match, so write them as one ratio\n@ratiotable {\"headers\":[\"Green\",\"Red\",\"Blue\"],\"rows\":[[\" \",\"2\",\"3\"],[\"7\",\" \",\"3\"],[\"7\",\"2\",\"3\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[2],\"marks\":[[0,2],[1,2]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s1-7",
+       "title": "Pets at a vet. cats : dogs = 4 : 5 dogs : rabbits = 5 : 2 rabbits : hamsters = 2 : 9 Write cats : do",
+       "tool": "ratio-manipulation",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Pets at a vet.",
+        "cats : dogs = $4 : 5$",
+        "dogs : rabbits = $5 : 2$",
+        "rabbits : hamsters = $2 : 9$",
+        "Write cats : dogs : rabbits : hamsters in its simplest form."
+       ],
+       "answer": [
+        "$4 : 5 : 2 : 9$"
+       ],
+       "explanation": [
+        "Write cats : dogs = 4 : 5\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\",\"Hamsters\"],\"rows\":[[\"4\",\"5\",\" \",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Write dogs : rabbits = 5 : 2\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\",\"Hamsters\"],\"rows\":[[\"4\",\"5\",\" \",\" \"],[\" \",\"5\",\"2\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1],[1,1],[1,2]]}",
+        "Write rabbits : hamsters = 2 : 9\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\",\"Hamsters\"],\"rows\":[[\"4\",\"5\",\" \",\" \"],[\" \",\"5\",\"2\",\" \"],[\" \",\" \",\"2\",\"9\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1],[1,1],[1,2],[2,2]]}",
+        "The shared parts already match, so write them as one ratio\n@ratiotable {\"headers\":[\"Cats\",\"Dogs\",\"Rabbits\",\"Hamsters\"],\"rows\":[[\"4\",\"5\",\" \",\" \"],[\" \",\"5\",\"2\",\" \"],[\" \",\" \",\"2\",\"9\"],[\"4\",\"5\",\"2\",\"9\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[3],\"marks\":[[0,1],[1,1],[1,2],[2,2]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "cr-set-1-1"
+    }
+   ],
+   "brief": "Joining ratios whose shared part already matches: the shared part is the part in both ratios, written once; a ratio written the other way round, the answer asked in another order, or only some of the parts asked for (the first and last, with the middle left out); and a stretch of three ratios.",
+   "built": "1kyu1et"
+  },
+  {
+   "id": "cr-gen-1",
+   "family": "practice",
+   "title": "Whiteboards: join the ratios",
+   "els": [
+    {
+     "id": "cr-gen-1-1",
+     "kind": "generator",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "tool": "ratio-manipulation",
+     "preset": {
+      "sub": "combiningRatios",
+      "level": "level1",
+      "multiSelect": {
+       "letters": false,
+       "context": true,
+       "allParts": true,
+       "someParts": true
+      }
+     },
+     "seed": 11,
+     "presentation": "whiteboard",
+     "visualiser": true
+    }
+   ],
+   "brief": "The tool at Level 1, in a context, Any Order: the shared part already matches; ratios either way round, answers in any order, and some questions ask for only some of the parts.",
+   "built": "cvazjy"
+  },
+  {
+   "id": "cr-d-one",
+   "family": "structure",
+   "title": "Scaling one ratio",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 330,
+     "w": 1400,
+     "h": 150,
+     "text": "Scaling one ratio",
+     "size": 96,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "cr-d-one-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 500,
+     "w": 1400,
+     "h": 80,
+     "text": "The shared part is not the same, but one gets to the other",
+     "size": 48,
+     "colour": "#64748b",
+     "align": "center",
+     "id": "cr-d-one-2"
+    }
+   ],
+   "built": "14f5gwm"
+  },
+  {
+   "id": "cr-disc-one",
+   "family": "discussion",
+   "title": "Discuss",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 660,
+     "h": 50,
+     "text": "DISCUSS",
+     "size": 30,
+     "colour": "#be185d",
+     "bold": true,
+     "id": "cr-disc-one-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 170,
+     "w": 660,
+     "h": 300,
+     "text": "Apples : pears $= 2 : 3$ and pears : plums $= 6 : 5$. Pears is $3$ in one ratio and $6$ in the other. Can we still join them?",
+     "size": 48,
+     "colour": "#0f172a",
+     "id": "cr-disc-one-2"
+    },
+    {
+     "kind": "line",
+     "x": 800,
+     "y": 100,
+     "w": 0,
+     "h": 720,
+     "colour": "#e2e8f0",
+     "width": 4,
+     "id": "cr-disc-one-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 520,
+     "w": 660,
+     "h": 50,
+     "text": "KEY POINT",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 1,
+     "id": "cr-disc-one-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 580,
+     "w": 660,
+     "h": 260,
+     "text": "Pears has to be the same number in both ratios. $3 \\times 2 = 6$, so multiply every part of apples : pears by $2$.",
+     "size": 44,
+     "colour": "#0f172a",
+     "bold": true,
+     "step": 1,
+     "id": "cr-disc-one-5"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 100,
+     "w": 640,
+     "h": 50,
+     "text": "QUESTION",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 2,
+     "id": "cr-disc-one-6"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 170,
+     "w": 640,
+     "h": 260,
+     "text": "Write apples : pears : plums.",
+     "size": 52,
+     "colour": "#0f172a",
+     "step": 2,
+     "id": "cr-disc-one-7"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 520,
+     "w": 640,
+     "h": 50,
+     "text": "ANSWER",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 3,
+     "id": "cr-disc-one-8"
+    },
+    {
+     "kind": "maths",
+     "x": 860,
+     "y": 580,
+     "w": 640,
+     "h": 200,
+     "latex": "4 : 6 : 5",
+     "size": 96,
+     "colour": "#1e3a8a",
+     "align": "left",
+     "step": 3,
+     "id": "cr-disc-one-9"
+    }
+   ],
+   "built": "1jpn2kl"
+  },
+  {
+   "id": "cr-board-one",
+   "family": "teach",
+   "title": "Scale one ratio",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Scale one ratio",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "cr-board-one-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 165,
+     "w": 1400,
+     "h": 60,
+     "text": "Make dogs the same in both ratios, then join them.",
+     "size": 40,
+     "colour": "#64748b",
+     "id": "cr-board-one-2"
+    },
+    {
+     "kind": "ratioTable",
+     "x": 200,
+     "y": 250,
+     "w": 1200,
+     "h": 580,
+     "table": {
+      "headers": [
+       "Cats",
+       "Dogs",
+       "Rabbits"
+      ],
+      "rows": [
+       [
+        "5",
+        "2",
+        " "
+       ],
+       [
+        " ",
+        "4",
+        "5"
+       ],
+       [
+        "10",
+        "4",
+        " "
+       ],
+       [
+        "10",
+        "4",
+        "5"
+       ]
+      ],
+      "operations": [
+       "\\times 2"
+      ],
+      "given": 2,
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ],
+      "sides": [
+       "left"
+      ],
+      "lanes": [
+       0
+      ],
+      "emphasis": [
+       3
+      ],
+      "marks": [
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     },
+     "fill": "filled",
+     "size": 60,
+     "staged": true,
+     "id": "cr-board-one-3"
+    }
+   ],
+   "built": "1as45zf"
+  },
+  {
+   "id": "cr-disc-which",
+   "family": "discussion",
+   "title": "Discuss",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 660,
+     "h": 50,
+     "text": "DISCUSS",
+     "size": 30,
+     "colour": "#be185d",
+     "bold": true,
+     "id": "cr-disc-which-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 170,
+     "w": 660,
+     "h": 300,
+     "text": "Science : maths $= 3 : 4$ and maths : English $= 2 : 7$. Which ratio do we scale, and why?",
+     "size": 48,
+     "colour": "#0f172a",
+     "id": "cr-disc-which-2"
+    },
+    {
+     "kind": "line",
+     "x": 800,
+     "y": 100,
+     "w": 0,
+     "h": 720,
+     "colour": "#e2e8f0",
+     "width": 4,
+     "id": "cr-disc-which-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 520,
+     "w": 660,
+     "h": 50,
+     "text": "KEY POINT",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 1,
+     "id": "cr-disc-which-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 580,
+     "w": 660,
+     "h": 260,
+     "text": "Scale the ratio whose shared part is smaller, so that it reaches the other one. Here $2 \\times 2 = 4$, so scale maths : English.",
+     "size": 44,
+     "colour": "#0f172a",
+     "bold": true,
+     "step": 1,
+     "id": "cr-disc-which-5"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 100,
+     "w": 640,
+     "h": 50,
+     "text": "QUESTION",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 2,
+     "id": "cr-disc-which-6"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 170,
+     "w": 640,
+     "h": 260,
+     "text": "Write science : maths : English.",
+     "size": 52,
+     "colour": "#0f172a",
+     "step": 2,
+     "id": "cr-disc-which-7"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 520,
+     "w": 640,
+     "h": 50,
+     "text": "ANSWER",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 3,
+     "id": "cr-disc-which-8"
+    },
+    {
+     "kind": "maths",
+     "x": 860,
+     "y": 580,
+     "w": 640,
+     "h": 200,
+     "latex": "3 : 4 : 14",
+     "size": 96,
+     "colour": "#1e3a8a",
+     "align": "left",
+     "step": 3,
+     "id": "cr-disc-which-9"
+    }
+   ],
+   "built": "1wksbpk"
+  },
+  {
+   "id": "cr-set-2",
+   "family": "practice",
+   "title": "Scale one ratio",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "size": 46,
+     "items": [
+      {
+       "version": 2,
+       "id": "cr-s2-1",
+       "title": "Fruit in a bowl. apples : pears = 4 : 3 pears : plums = 6 : 5 Write apples : pears : plums in its si",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Fruit in a bowl.",
+        "apples : pears = $4 : 3$",
+        "pears : plums = $6 : 5$",
+        "Write apples : pears : plums in its simplest form."
+       ],
+       "answer": [
+        "$8 : 6 : 5$"
+       ],
+       "explanation": [
+        "Write apples : pears = 4 : 3\n@ratiotable {\"headers\":[\"Apples\",\"Pears\",\"Plums\"],\"rows\":[[\"4\",\"3\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write pears : plums = 6 : 5\n@ratiotable {\"headers\":[\"Apples\",\"Pears\",\"Plums\"],\"rows\":[[\"4\",\"3\",\" \"],[\" \",\"6\",\"5\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1]]}",
+        "Multiply every part by 2, so pears becomes 6\n@ratiotable {\"headers\":[\"Apples\",\"Pears\",\"Plums\"],\"rows\":[[\"4\",\"3\",\" \"],[\" \",\"6\",\"5\"],[\"8\",\"6\",\" \"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1],[1,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"Apples\",\"Pears\",\"Plums\"],\"rows\":[[\"4\",\"3\",\" \"],[\" \",\"6\",\"5\"],[\"8\",\"6\",\" \"],[\"8\",\"6\",\"5\"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[2,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s2-2",
+       "title": "Pets at a vet. cats : dogs = 5 : 6 dogs : rabbits = 3 : 7 Write cats : rabbits in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Pets at a vet.",
+        "cats : dogs = $5 : 6$",
+        "dogs : rabbits = $3 : 7$",
+        "Write cats : rabbits in its simplest form."
+       ],
+       "answer": [
+        "$5 : 14$"
+       ],
+       "explanation": [
+        "Write cats : dogs = 5 : 6\n@ratiotable {\"headers\":[\"Cats\",\"Rabbits\",\"Dogs\"],\"rows\":[[\"5\",\" \",\"6\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,2]]}",
+        "Write dogs : rabbits = 3 : 7\n@ratiotable {\"headers\":[\"Cats\",\"Rabbits\",\"Dogs\"],\"rows\":[[\"5\",\" \",\"6\"],[\" \",\"7\",\"3\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,2]]}",
+        "Multiply every part by 2, so dogs becomes 6\n@ratiotable {\"headers\":[\"Cats\",\"Rabbits\",\"Dogs\"],\"rows\":[[\"5\",\" \",\"6\"],[\" \",\"7\",\"3\"],[\" \",\"14\",\"6\"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[1,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[0,2],[2,2]]}",
+        "The shared parts now match, so write them as one ratio. Leave out dogs: cats : rabbits = 5 : 14\n@ratiotable {\"headers\":[\"Cats\",\"Rabbits\",\"Dogs\"],\"rows\":[[\"5\",\" \",\"6\"],[\" \",\"7\",\"3\"],[\" \",\"14\",\"6\"],[\"5\",\"14\",\"6\"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[1,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[0,2],[2,2],[3,0],[3,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s2-3",
+       "title": "Songs on a playlist. pop : rock = 7 : 9 jazz : rock = 4 : 3 Write pop : rock : jazz in its simplest ",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Songs on a playlist.",
+        "pop : rock = $7 : 9$",
+        "jazz : rock = $4 : 3$",
+        "Write pop : rock : jazz in its simplest form."
+       ],
+       "answer": [
+        "$7 : 9 : 12$"
+       ],
+       "explanation": [
+        "Write pop : rock = 7 : 9\n@ratiotable {\"headers\":[\"Pop\",\"Rock\",\"Jazz\"],\"rows\":[[\"7\",\"9\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Write jazz : rock = 4 : 3\n@ratiotable {\"headers\":[\"Pop\",\"Rock\",\"Jazz\"],\"rows\":[[\"7\",\"9\",\" \"],[\" \",\"3\",\"4\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[0,1]]}",
+        "Multiply every part by 3, so rock becomes 9\n@ratiotable {\"headers\":[\"Pop\",\"Rock\",\"Jazz\"],\"rows\":[[\"7\",\"9\",\" \"],[\" \",\"3\",\"4\"],[\" \",\"9\",\"12\"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[1,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[0,1],[2,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"Pop\",\"Rock\",\"Jazz\"],\"rows\":[[\"7\",\"9\",\" \"],[\" \",\"3\",\"4\"],[\" \",\"9\",\"12\"],[\"7\",\"9\",\"12\"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[1,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[0,1],[2,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s2-4",
+       "title": "Books on a shelf. science : maths = 3 : 4 maths : English = 8 : 6 Write science : maths : English in",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Books on a shelf.",
+        "science : maths = $3 : 4$",
+        "maths : English = $8 : 6$",
+        "Write science : maths : English in its simplest form."
+       ],
+       "answer": [
+        "$3 : 4 : 3$"
+       ],
+       "explanation": [
+        "Write science : maths = 3 : 4\n@ratiotable {\"headers\":[\"Science\",\"Maths\",\"English\"],\"rows\":[[\"3\",\"4\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write maths : English = 8 : 6\n@ratiotable {\"headers\":[\"Science\",\"Maths\",\"English\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"8\",\"6\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1]]}",
+        "Multiply every part by 2, so maths becomes 8\n@ratiotable {\"headers\":[\"Science\",\"Maths\",\"English\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"8\",\"6\"],[\"6\",\"8\",\" \"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1],[1,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"Science\",\"Maths\",\"English\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"8\",\"6\"],[\"6\",\"8\",\" \"],[\"6\",\"8\",\"6\"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1],[1,1]]}",
+        "Every part divides by 2: simplest form\n@ratiotable {\"headers\":[\"Science\",\"Maths\",\"English\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"8\",\"6\"],[\"6\",\"8\",\" \"],[\"6\",\"8\",\"6\"],[\"3\",\"4\",\"3\"]],\"operations\":[\"\\\\times 2\",\"\\\\div 2\"],\"grow\":true,\"spans\":[[0,2],[3,4]],\"opSides\":[\"left\",\"left\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[1,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s2-5",
+       "title": "Counters in a bag. red : green = 5 : 2 blue : green = 3 : 8 Write blue : red : green in its simplest",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Counters in a bag.",
+        "red : green = $5 : 2$",
+        "blue : green = $3 : 8$",
+        "Write blue : red : green in its simplest form."
+       ],
+       "answer": [
+        "$3 : 20 : 8$"
+       ],
+       "explanation": [
+        "Write red : green = 5 : 2\n@ratiotable {\"headers\":[\"Blue\",\"Red\",\"Green\"],\"rows\":[[\" \",\"5\",\"2\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write blue : green = 3 : 8\n@ratiotable {\"headers\":[\"Blue\",\"Red\",\"Green\"],\"rows\":[[\" \",\"5\",\"2\"],[\"3\",\" \",\"8\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,2]]}",
+        "Multiply every part by 4, so green becomes 8\n@ratiotable {\"headers\":[\"Blue\",\"Red\",\"Green\"],\"rows\":[[\" \",\"5\",\"2\"],[\"3\",\" \",\"8\"],[\" \",\"20\",\"8\"]],\"operations\":[\"\\\\times 4\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,2],[1,2]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"Blue\",\"Red\",\"Green\"],\"rows\":[[\" \",\"5\",\"2\"],[\"3\",\" \",\"8\"],[\" \",\"20\",\"8\"],[\"3\",\"20\",\"8\"]],\"operations\":[\"\\\\times 4\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[3],\"marks\":[[2,2],[1,2]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s2-6",
+       "title": "Fruit in a bowl. apples : pears = 4 : 1 pears : plums = 5 : 3 Write apples : plums in its simplest f",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Fruit in a bowl.",
+        "apples : pears = $4 : 1$",
+        "pears : plums = $5 : 3$",
+        "Write apples : plums in its simplest form."
+       ],
+       "answer": [
+        "$20 : 3$"
+       ],
+       "explanation": [
+        "Write apples : pears = 4 : 1\n@ratiotable {\"headers\":[\"Apples\",\"Plums\",\"Pears\"],\"rows\":[[\"4\",\" \",\"1\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write pears : plums = 5 : 3\n@ratiotable {\"headers\":[\"Apples\",\"Plums\",\"Pears\"],\"rows\":[[\"4\",\" \",\"1\"],[\" \",\"3\",\"5\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,2]]}",
+        "Multiply every part by 5, so pears becomes 5\n@ratiotable {\"headers\":[\"Apples\",\"Plums\",\"Pears\"],\"rows\":[[\"4\",\" \",\"1\"],[\" \",\"3\",\"5\"],[\"20\",\" \",\"5\"]],\"operations\":[\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,2],[1,2]]}",
+        "The shared parts now match, so write them as one ratio. Leave out pears: apples : plums = 20 : 3\n@ratiotable {\"headers\":[\"Apples\",\"Plums\",\"Pears\"],\"rows\":[[\"4\",\" \",\"1\"],[\" \",\"3\",\"5\"],[\"20\",\" \",\"5\"],[\"20\",\"3\",\"5\"]],\"operations\":[\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,2],[1,2],[3,0],[3,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s2-7",
+       "title": "Songs on a playlist. pop : rock = 2 : 3 rock : jazz = 6 : 10 jazz : folk = 5 : 3 Write pop : rock : ",
+       "tool": "ratio-manipulation",
+       "level": "level2",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Songs on a playlist.",
+        "pop : rock = $2 : 3$",
+        "rock : jazz = $6 : 10$",
+        "jazz : folk = $5 : 3$",
+        "Write pop : rock : jazz : folk in its simplest form."
+       ],
+       "answer": [
+        "$2 : 3 : 5 : 3$"
+       ],
+       "explanation": [
+        "Write pop : rock = 2 : 3\n@ratiotable {\"headers\":[\"Pop\",\"Rock\",\"Jazz\",\"Folk\"],\"rows\":[[\"2\",\"3\",\" \",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write rock : jazz = 6 : 10\n@ratiotable {\"headers\":[\"Pop\",\"Rock\",\"Jazz\",\"Folk\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"6\",\"10\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1],[1,2]]}",
+        "Write jazz : folk = 5 : 3\n@ratiotable {\"headers\":[\"Pop\",\"Rock\",\"Jazz\",\"Folk\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"6\",\"10\",\" \"],[\" \",\" \",\"5\",\"3\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[[1,1],[1,2]]}",
+        "Multiply every part by 2, so rock becomes 6\n@ratiotable {\"headers\":[\"Pop\",\"Rock\",\"Jazz\",\"Folk\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"6\",\"10\",\" \"],[\" \",\" \",\"5\",\"3\"],[\"4\",\"6\",\" \",\" \"]],\"operations\":[\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,3]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[3,1],[1,1],[1,2]]}",
+        "Multiply every part by 2, so jazz becomes 10\n@ratiotable {\"headers\":[\"Pop\",\"Rock\",\"Jazz\",\"Folk\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"6\",\"10\",\" \"],[\" \",\" \",\"5\",\"3\"],[\"4\",\"6\",\" \",\" \"],[\" \",\" \",\"10\",\"6\"]],\"operations\":[\"\\\\times 2\",\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,3],[2,4]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[3,1],[1,1],[1,2],[4,2]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"Pop\",\"Rock\",\"Jazz\",\"Folk\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"6\",\"10\",\" \"],[\" \",\" \",\"5\",\"3\"],[\"4\",\"6\",\" \",\" \"],[\" \",\" \",\"10\",\"6\"],[\"4\",\"6\",\"10\",\"6\"]],\"operations\":[\"\\\\times 2\",\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,3],[2,4]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[3,1],[1,1],[1,2],[4,2]]}",
+        "Every part divides by 2: simplest form\n@ratiotable {\"headers\":[\"Pop\",\"Rock\",\"Jazz\",\"Folk\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"6\",\"10\",\" \"],[\" \",\" \",\"5\",\"3\"],[\"4\",\"6\",\" \",\" \"],[\" \",\" \",\"10\",\"6\"],[\"4\",\"6\",\"10\",\"6\"],[\"2\",\"3\",\"5\",\"3\"]],\"operations\":[\"\\\\times 2\",\"\\\\times 2\",\"\\\\div 2\"],\"grow\":true,\"spans\":[[0,3],[2,4],[5,6]],\"opSides\":[\"left\",\"right\",\"left\"],\"lanes\":[0,0,0],\"emphasis\":[6],\"marks\":[[3,1],[1,1],[1,2],[4,2]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "cr-set-2-1"
+    }
+   ],
+   "brief": "Scaling one ratio so the shared part matches, then joining (and simplifying when what is asked divides). Which ratio to scale varies, as does the order the ratios are written, and some questions ask for the first and last only; the stretch has three ratios.",
+   "built": "1ora49v"
+  },
+  {
+   "id": "cr-gen-2",
+   "family": "practice",
+   "title": "Whiteboards: scale one ratio",
+   "els": [
+    {
+     "id": "cr-gen-2-1",
+     "kind": "generator",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "tool": "ratio-manipulation",
+     "preset": {
+      "sub": "combiningRatios",
+      "level": "level2",
+      "multiSelect": {
+       "letters": false,
+       "context": true,
+       "allParts": true,
+       "someParts": true
+      }
+     },
+     "seed": 12,
+     "presentation": "whiteboard",
+     "visualiser": true
+    }
+   ],
+   "brief": "The tool at Level 2, in a context, Any Order: one or two ratios scaled to a value the other already has; some ratios are not in simplest form.",
+   "built": "ivgqqz"
+  },
+  {
+   "id": "cr-sheet-1",
+   "family": "practice",
+   "title": "Combine the ratios",
+   "els": [
+    {
+     "id": "cr-sheet-1-1",
+     "kind": "worksheet",
+     "x": 40,
+     "y": 30,
+     "w": 1520,
+     "h": 840,
+     "tool": "ratio-manipulation",
+     "preset": {
+      "sub": "mixed",
+      "level": "level2"
+     },
+     "count": 12,
+     "cols": 1,
+     "pin": {
+      "title": "Worksheet 1: scaling one ratio",
+      "paper": "A4",
+      "layout": "list",
+      "borders": false
+     },
+     "bookSheet": {
+      "title": "Worksheet 1: scaling one ratio",
+      "note": "Work in your book.",
+      "across": true,
+      "parts": [
+       {
+        "id": "a",
+        "title": "Combine the ratios",
+        "tip": "Give each answer in its simplest form. The last one has three ratios.",
+        "items": [
+         {
+          "text": "Among the pets at a vet's, the ratio between cats and dogs is $3 : 2$ and the ratio between dogs and rabbits is $4 : 9$. Write the ratio cats : rabbits in its simplest form.",
+          "answer": "$2 : 3$"
+         },
+         {
+          "text": "In a fruit bowl, the ratio between apples and pears is $7 : 4$ and the ratio between pears and plums is $2 : 5$. Write the ratio apples : pears : plums in its simplest form.",
+          "answer": "$7 : 4 : 10$"
+         },
+         {
+          "text": "On a playlist, the ratio between rock and pop is $3 : 5$ and the ratio between rock and jazz is $9 : 4$. Write the ratio pop : rock : jazz in its simplest form.",
+          "answer": "$15 : 9 : 4$"
+         },
+         {
+          "text": "In a bag of counters, the ratio between red and blue is $7 : 2$ and the ratio between blue and green is $8 : 5$. Write the ratio red : green in its simplest form.",
+          "answer": "$28 : 5$"
+         },
+         {
+          "text": "On a bookshelf, the ratio between science and maths is $4 : 6$ and the ratio between maths and English is $18 : 5$. Write the ratio science : maths : English in its simplest form.",
+          "answer": "$12 : 18 : 5$"
+         },
+         {
+          "text": "In a fruit bowl, the ratio between apples and pears is $5 : 3$ and the ratio between pears and plums is $6 : 4$. Write the ratio apples : plums in its simplest form.",
+          "answer": "$5 : 2$"
+         },
+         {
+          "text": "Among the pets at a vet's, the ratio between cats and rabbits is $3 : 2$ and the ratio between dogs and rabbits is $5 : 6$. Write the ratio cats : dogs : rabbits in its simplest form.",
+          "answer": "$9 : 5 : 6$"
+         },
+         {
+          "text": "On a playlist, the ratio between jazz and rock is $7 : 5$ and the ratio between pop and rock is $2 : 10$. Write the ratio pop : jazz in its simplest form.",
+          "answer": "$1 : 7$"
+         },
+         {
+          "text": "On a bookshelf, the ratio between science and maths is $6 : 5$ and the ratio between maths and English is $10 : 7$. Write the ratio English : science : maths in its simplest form.",
+          "answer": "$7 : 12 : 10$"
+         },
+         {
+          "text": "In a bag of counters, the ratio between blue and red is $2 : 3$ and the ratio between blue and green is $8 : 5$. Write the ratio red : blue : green in its simplest form.",
+          "answer": "$12 : 8 : 5$"
+         },
+         {
+          "text": "In a fruit bowl, the ratio between apples and pears is $2 : 9$ and the ratio between pears and plums is $3 : 4$. Write the ratio apples : pears : plums in its simplest form.",
+          "answer": "$2 : 9 : 12$"
+         },
+         {
+          "text": "Among the pets at a vet's, the ratio between dogs and cats is $3 : 4$, the ratio between dogs and rabbits is $6 : 5$ and the ratio between hamsters and dogs is $7 : 3$. Write the ratio cats : dogs : rabbits : hamsters in its simplest form.",
+          "answer": "$8 : 6 : 5 : 14$"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "brief": "One question of twelve parts in full sentences, two columns reading across, on one A4 page (File > Worksheets): one ratio scaled, with joining, simplifying and the first-and-last questions mixed in; the last has three ratios. The slide is the answer key, on a click.",
+   "built": "1cddj0g"
+  },
+  {
+   "id": "cr-depth-1",
+   "family": "depth",
+   "title": "Make B match",
+   "els": [
+    {
+     "kind": "depth",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "tool": "ratio-manipulation",
+     "item": "cr-add-gap",
+     "id": "cr-depth-1-1"
+    }
+   ],
+   "built": "1k90vjm"
+  },
+  {
+   "id": "cr-depth-2",
+   "family": "depth",
+   "title": "Move the letters",
+   "els": [
+    {
+     "kind": "depth",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "tool": "ratio-manipulation",
+     "item": "cr-reorder",
+     "id": "cr-depth-2-1"
+    }
+   ],
+   "built": "1icj1on"
+  },
+  {
+   "id": "cr-d-both",
+   "family": "structure",
+   "title": "Scaling both ratios",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 330,
+     "w": 1400,
+     "h": 150,
+     "text": "Scaling both ratios",
+     "size": 96,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "cr-d-both-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 500,
+     "w": 1400,
+     "h": 80,
+     "text": "No whole number gets from one shared part to the other",
+     "size": 48,
+     "colour": "#64748b",
+     "align": "center",
+     "id": "cr-d-both-2"
+    }
+   ],
+   "built": "1lfz7i8"
+  },
+  {
+   "id": "cr-disc-both",
+   "family": "discussion",
+   "title": "Discuss",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 660,
+     "h": 50,
+     "text": "DISCUSS",
+     "size": 30,
+     "colour": "#be185d",
+     "bold": true,
+     "id": "cr-disc-both-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 170,
+     "w": 660,
+     "h": 300,
+     "text": "Red : blue $= 5 : 3$ and blue : green $= 4 : 7$. Blue is $3$ in one ratio and $4$ in the other. No whole number takes $3$ to $4$. What could blue be in both?",
+     "size": 48,
+     "colour": "#0f172a",
+     "id": "cr-disc-both-2"
+    },
+    {
+     "kind": "line",
+     "x": 800,
+     "y": 100,
+     "w": 0,
+     "h": 720,
+     "colour": "#e2e8f0",
+     "width": 4,
+     "id": "cr-disc-both-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 520,
+     "w": 660,
+     "h": 50,
+     "text": "KEY POINT",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 1,
+     "id": "cr-disc-both-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 580,
+     "w": 660,
+     "h": 260,
+     "text": "Blue can be any number that both $3$ and $4$ go into. The multiples of $3$ are $3, 6, 9, 12$ and the multiples of $4$ are $4, 8, 12$. The smallest in both lists is $12$.",
+     "size": 44,
+     "colour": "#0f172a",
+     "bold": true,
+     "step": 1,
+     "id": "cr-disc-both-5"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 100,
+     "w": 640,
+     "h": 50,
+     "text": "QUESTION",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 2,
+     "id": "cr-disc-both-6"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 170,
+     "w": 640,
+     "h": 260,
+     "text": "Write red : blue : green.",
+     "size": 52,
+     "colour": "#0f172a",
+     "step": 2,
+     "id": "cr-disc-both-7"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 520,
+     "w": 640,
+     "h": 50,
+     "text": "ANSWER",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 3,
+     "id": "cr-disc-both-8"
+    },
+    {
+     "kind": "maths",
+     "x": 860,
+     "y": 580,
+     "w": 640,
+     "h": 200,
+     "latex": "20 : 12 : 21",
+     "size": 96,
+     "colour": "#1e3a8a",
+     "align": "left",
+     "step": 3,
+     "id": "cr-disc-both-9"
+    }
+   ],
+   "built": "oaewoj"
+  },
+  {
+   "id": "cr-board-both",
+   "family": "teach",
+   "title": "Scale both ratios",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Scale both ratios",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "cr-board-both-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 165,
+     "w": 1400,
+     "h": 60,
+     "text": "Make rock the same in both ratios, then join them.",
+     "size": 40,
+     "colour": "#64748b",
+     "id": "cr-board-both-2"
+    },
+    {
+     "kind": "ratioTable",
+     "x": 200,
+     "y": 250,
+     "w": 1200,
+     "h": 580,
+     "table": {
+      "headers": [
+       "Pop",
+       "Rock",
+       "Jazz"
+      ],
+      "rows": [
+       [
+        "2",
+        "5",
+        " "
+       ],
+       [
+        " ",
+        "3",
+        "4"
+       ],
+       [
+        "6",
+        "15",
+        " "
+       ],
+       [
+        " ",
+        "15",
+        "20"
+       ],
+       [
+        "6",
+        "15",
+        "20"
+       ]
+      ],
+      "operations": [
+       "\\times 3",
+       "\\times 5"
+      ],
+      "given": 2,
+      "spans": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      "sides": [
+       "left",
+       "right"
+      ],
+      "lanes": [
+       0,
+       0
+      ],
+      "emphasis": [
+       4
+      ],
+      "marks": [
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     },
+     "fill": "filled",
+     "size": 60,
+     "staged": true,
+     "id": "cr-board-both-3"
+    }
+   ],
+   "built": "1sd5fnh"
+  },
+  {
+   "id": "cr-board-some",
+   "family": "teach",
+   "title": "Only some of the parts",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Only some of the parts",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "cr-board-some-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 165,
+     "w": 1400,
+     "h": 60,
+     "text": "The same ratios: write pop : jazz. Leave rock out, then simplify.",
+     "size": 40,
+     "colour": "#64748b",
+     "id": "cr-board-some-2"
+    },
+    {
+     "kind": "ratioTable",
+     "x": 200,
+     "y": 250,
+     "w": 1200,
+     "h": 580,
+     "table": {
+      "headers": [
+       "Pop",
+       "Jazz",
+       "Rock"
+      ],
+      "rows": [
+       [
+        "2",
+        " ",
+        "5"
+       ],
+       [
+        " ",
+        "4",
+        "3"
+       ],
+       [
+        "6",
+        " ",
+        "15"
+       ],
+       [
+        " ",
+        "20",
+        "15"
+       ],
+       [
+        "6",
+        "20",
+        "15"
+       ],
+       [
+        "3",
+        "10",
+        " "
+       ]
+      ],
+      "operations": [
+       "\\times 3",
+       "\\times 5",
+       "\\div 2"
+      ],
+      "given": 2,
+      "spans": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        4,
+        5
+       ]
+      ],
+      "sides": [
+       "left",
+       "right",
+       "left"
+      ],
+      "lanes": [
+       0,
+       0,
+       0
+      ],
+      "emphasis": [
+       5
+      ],
+      "marks": [
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     },
+     "fill": "filled",
+     "size": 60,
+     "staged": true,
+     "id": "cr-board-some-3"
+    }
+   ],
+   "built": "1uuynm8"
+  },
+  {
+   "id": "cr-set-3",
+   "family": "practice",
+   "title": "Scale both ratios",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "size": 46,
+     "items": [
+      {
+       "version": 2,
+       "id": "cr-s3-1",
+       "title": "Books on a shelf. science : maths = 4 : 5 maths : English = 3 : 8 Write science : English in its sim",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Books on a shelf.",
+        "science : maths = $4 : 5$",
+        "maths : English = $3 : 8$",
+        "Write science : English in its simplest form."
+       ],
+       "answer": [
+        "$3 : 10$"
+       ],
+       "explanation": [
+        "Write science : maths = 4 : 5\n@ratiotable {\"headers\":[\"Science\",\"English\",\"Maths\"],\"rows\":[[\"4\",\" \",\"5\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write maths : English = 3 : 8\n@ratiotable {\"headers\":[\"Science\",\"English\",\"Maths\"],\"rows\":[[\"4\",\" \",\"5\"],[\" \",\"8\",\"3\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "3 and 5 both go into 15. Multiply every part by 3, so maths becomes 15\n@ratiotable {\"headers\":[\"Science\",\"English\",\"Maths\"],\"rows\":[[\"4\",\" \",\"5\"],[\" \",\"8\",\"3\"],[\"12\",\" \",\"15\"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,2]]}",
+        "Multiply every part by 5, so maths becomes 15\n@ratiotable {\"headers\":[\"Science\",\"English\",\"Maths\"],\"rows\":[[\"4\",\" \",\"5\"],[\" \",\"8\",\"3\"],[\"12\",\" \",\"15\"],[\" \",\"40\",\"15\"]],\"operations\":[\"\\\\times 3\",\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,2],[3,2]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"Science\",\"English\",\"Maths\"],\"rows\":[[\"4\",\" \",\"5\"],[\" \",\"8\",\"3\"],[\"12\",\" \",\"15\"],[\" \",\"40\",\"15\"],[\"12\",\"40\",\"15\"]],\"operations\":[\"\\\\times 3\",\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,2],[3,2]]}",
+        "Leave out maths, then divide by 4: science : English = 3 : 10\n@ratiotable {\"headers\":[\"Science\",\"English\",\"Maths\"],\"rows\":[[\"4\",\" \",\"5\"],[\" \",\"8\",\"3\"],[\"12\",\" \",\"15\"],[\" \",\"40\",\"15\"],[\"12\",\"40\",\"15\"],[\"3\",\"10\",\" \"]],\"operations\":[\"\\\\times 3\",\"\\\\times 5\",\"\\\\div 4\"],\"grow\":true,\"spans\":[[0,2],[1,3],[4,5]],\"opSides\":[\"left\",\"right\",\"left\"],\"lanes\":[0,0,0],\"emphasis\":[5],\"marks\":[[2,2],[3,2]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s3-2",
+       "title": "Counters in a bag. blue : red = 3 : 2 blue : green = 4 : 5 Write red : blue : green in its simplest ",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Counters in a bag.",
+        "blue : red = $3 : 2$",
+        "blue : green = $4 : 5$",
+        "Write red : blue : green in its simplest form."
+       ],
+       "answer": [
+        "$8 : 12 : 15$"
+       ],
+       "explanation": [
+        "Write blue : red = 3 : 2\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"2\",\"3\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write blue : green = 4 : 5\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"2\",\"3\",\" \"],[\" \",\"4\",\"5\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "3 and 4 both go into 12. Multiply every part by 4, so blue becomes 12\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"2\",\"3\",\" \"],[\" \",\"4\",\"5\"],[\"8\",\"12\",\" \"]],\"operations\":[\"\\\\times 4\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1]]}",
+        "Multiply every part by 3, so blue becomes 12\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"2\",\"3\",\" \"],[\" \",\"4\",\"5\"],[\"8\",\"12\",\" \"],[\" \",\"12\",\"15\"]],\"operations\":[\"\\\\times 4\",\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,1],[3,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"2\",\"3\",\" \"],[\" \",\"4\",\"5\"],[\"8\",\"12\",\" \"],[\" \",\"12\",\"15\"],[\"8\",\"12\",\"15\"]],\"operations\":[\"\\\\times 4\",\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[3,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s3-3",
+       "title": "Songs on a playlist. pop : rock = 3 : 4 rock : jazz = 5 : 7 Write pop : rock : jazz in its simplest ",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Songs on a playlist.",
+        "pop : rock = $3 : 4$",
+        "rock : jazz = $5 : 7$",
+        "Write pop : rock : jazz in its simplest form."
+       ],
+       "answer": [
+        "$15 : 20 : 28$"
+       ],
+       "explanation": [
+        "Write pop : rock = 3 : 4\n@ratiotable {\"headers\":[\"Pop\",\"Rock\",\"Jazz\"],\"rows\":[[\"3\",\"4\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write rock : jazz = 5 : 7\n@ratiotable {\"headers\":[\"Pop\",\"Rock\",\"Jazz\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"5\",\"7\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "4 and 5 both go into 20. Multiply every part by 5, so rock becomes 20\n@ratiotable {\"headers\":[\"Pop\",\"Rock\",\"Jazz\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"5\",\"7\"],[\"15\",\"20\",\" \"]],\"operations\":[\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1]]}",
+        "Multiply every part by 4, so rock becomes 20\n@ratiotable {\"headers\":[\"Pop\",\"Rock\",\"Jazz\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"5\",\"7\"],[\"15\",\"20\",\" \"],[\" \",\"20\",\"28\"]],\"operations\":[\"\\\\times 5\",\"\\\\times 4\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,1],[3,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"Pop\",\"Rock\",\"Jazz\"],\"rows\":[[\"3\",\"4\",\" \"],[\" \",\"5\",\"7\"],[\"15\",\"20\",\" \"],[\" \",\"20\",\"28\"],[\"15\",\"20\",\"28\"]],\"operations\":[\"\\\\times 5\",\"\\\\times 4\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[3,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s3-4",
+       "title": "Pets at a vet. cats : dogs = 5 : 2 rabbits : dogs = 4 : 9 Write cats : rabbits in its simplest form.",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Pets at a vet.",
+        "cats : dogs = $5 : 2$",
+        "rabbits : dogs = $4 : 9$",
+        "Write cats : rabbits in its simplest form."
+       ],
+       "answer": [
+        "$45 : 8$"
+       ],
+       "explanation": [
+        "Write cats : dogs = 5 : 2\n@ratiotable {\"headers\":[\"Cats\",\"Rabbits\",\"Dogs\"],\"rows\":[[\"5\",\" \",\"2\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write rabbits : dogs = 4 : 9\n@ratiotable {\"headers\":[\"Cats\",\"Rabbits\",\"Dogs\"],\"rows\":[[\"5\",\" \",\"2\"],[\" \",\"4\",\"9\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "2 and 9 both go into 18. Multiply every part by 9, so dogs becomes 18\n@ratiotable {\"headers\":[\"Cats\",\"Rabbits\",\"Dogs\"],\"rows\":[[\"5\",\" \",\"2\"],[\" \",\"4\",\"9\"],[\"45\",\" \",\"18\"]],\"operations\":[\"\\\\times 9\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,2]]}",
+        "Multiply every part by 2, so dogs becomes 18\n@ratiotable {\"headers\":[\"Cats\",\"Rabbits\",\"Dogs\"],\"rows\":[[\"5\",\" \",\"2\"],[\" \",\"4\",\"9\"],[\"45\",\" \",\"18\"],[\" \",\"8\",\"18\"]],\"operations\":[\"\\\\times 9\",\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,2],[3,2]]}",
+        "The shared parts now match, so write them as one ratio. Leave out dogs: cats : rabbits = 45 : 8\n@ratiotable {\"headers\":[\"Cats\",\"Rabbits\",\"Dogs\"],\"rows\":[[\"5\",\" \",\"2\"],[\" \",\"4\",\"9\"],[\"45\",\" \",\"18\"],[\" \",\"8\",\"18\"],[\"45\",\"8\",\"18\"]],\"operations\":[\"\\\\times 9\",\"\\\\times 2\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,2],[3,2],[4,0],[4,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s3-5",
+       "title": "Fruit in a bowl. apples : pears = 2 : 7 pears : plums = 3 : 5 Write plums : pears : apples in its si",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Fruit in a bowl.",
+        "apples : pears = $2 : 7$",
+        "pears : plums = $3 : 5$",
+        "Write plums : pears : apples in its simplest form."
+       ],
+       "answer": [
+        "$35 : 21 : 6$"
+       ],
+       "explanation": [
+        "Write apples : pears = 2 : 7\n@ratiotable {\"headers\":[\"Plums\",\"Pears\",\"Apples\"],\"rows\":[[\" \",\"7\",\"2\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write pears : plums = 3 : 5\n@ratiotable {\"headers\":[\"Plums\",\"Pears\",\"Apples\"],\"rows\":[[\" \",\"7\",\"2\"],[\"5\",\"3\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "3 and 7 both go into 21. Multiply every part by 3, so pears becomes 21\n@ratiotable {\"headers\":[\"Plums\",\"Pears\",\"Apples\"],\"rows\":[[\" \",\"7\",\"2\"],[\"5\",\"3\",\" \"],[\" \",\"21\",\"6\"]],\"operations\":[\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1]]}",
+        "Multiply every part by 7, so pears becomes 21\n@ratiotable {\"headers\":[\"Plums\",\"Pears\",\"Apples\"],\"rows\":[[\" \",\"7\",\"2\"],[\"5\",\"3\",\" \"],[\" \",\"21\",\"6\"],[\"35\",\"21\",\" \"]],\"operations\":[\"\\\\times 3\",\"\\\\times 7\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,1],[3,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"Plums\",\"Pears\",\"Apples\"],\"rows\":[[\" \",\"7\",\"2\"],[\"5\",\"3\",\" \"],[\" \",\"21\",\"6\"],[\"35\",\"21\",\" \"],[\"35\",\"21\",\"6\"]],\"operations\":[\"\\\\times 3\",\"\\\\times 7\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[3,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s3-6",
+       "title": "Counters in a bag. red : blue = 2 : 5 blue : green = 7 : 3 Write red : blue : green in its simplest ",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Counters in a bag.",
+        "red : blue = $2 : 5$",
+        "blue : green = $7 : 3$",
+        "Write red : blue : green in its simplest form."
+       ],
+       "answer": [
+        "$14 : 35 : 15$"
+       ],
+       "explanation": [
+        "Write red : blue = 2 : 5\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"2\",\"5\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write blue : green = 7 : 3\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"2\",\"5\",\" \"],[\" \",\"7\",\"3\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "5 and 7 both go into 35. Multiply every part by 7, so blue becomes 35\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"2\",\"5\",\" \"],[\" \",\"7\",\"3\"],[\"14\",\"35\",\" \"]],\"operations\":[\"\\\\times 7\"],\"grow\":true,\"spans\":[[0,2]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[2,1]]}",
+        "Multiply every part by 5, so blue becomes 35\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"2\",\"5\",\" \"],[\" \",\"7\",\"3\"],[\"14\",\"35\",\" \"],[\" \",\"35\",\"15\"]],\"operations\":[\"\\\\times 7\",\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[2,1],[3,1]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"Red\",\"Blue\",\"Green\"],\"rows\":[[\"2\",\"5\",\" \"],[\" \",\"7\",\"3\"],[\"14\",\"35\",\" \"],[\" \",\"35\",\"15\"],[\"14\",\"35\",\"15\"]],\"operations\":[\"\\\\times 7\",\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,2],[1,3]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[4],\"marks\":[[2,1],[3,1]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "cr-s3-7",
+       "title": "Books on a shelf. science : maths = 2 : 3 maths : English = 4 : 5 English : history = 3 : 7 Write sc",
+       "tool": "ratio-manipulation",
+       "level": "level3",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Books on a shelf.",
+        "science : maths = $2 : 3$",
+        "maths : English = $4 : 5$",
+        "English : history = $3 : 7$",
+        "Write science : maths : English : history in its simplest form."
+       ],
+       "answer": [
+        "$8 : 12 : 15 : 35$"
+       ],
+       "explanation": [
+        "Write science : maths = 2 : 3\n@ratiotable {\"headers\":[\"Science\",\"Maths\",\"English\",\"History\"],\"rows\":[[\"2\",\"3\",\" \",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write maths : English = 4 : 5\n@ratiotable {\"headers\":[\"Science\",\"Maths\",\"English\",\"History\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"4\",\"5\",\" \"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Write English : history = 3 : 7\n@ratiotable {\"headers\":[\"Science\",\"Maths\",\"English\",\"History\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"4\",\"5\",\" \"],[\" \",\" \",\"3\",\"7\"]],\"operations\":[],\"grow\":true,\"spans\":[],\"opSides\":[],\"lanes\":[],\"emphasis\":[],\"marks\":[]}",
+        "Multiply every part by 4, so maths becomes 12\n@ratiotable {\"headers\":[\"Science\",\"Maths\",\"English\",\"History\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"4\",\"5\",\" \"],[\" \",\" \",\"3\",\"7\"],[\"8\",\"12\",\" \",\" \"]],\"operations\":[\"\\\\times 4\"],\"grow\":true,\"spans\":[[0,3]],\"opSides\":[\"left\"],\"lanes\":[0],\"emphasis\":[],\"marks\":[[3,1]]}",
+        "Multiply every part by 3, so maths becomes 12 and English becomes 15\n@ratiotable {\"headers\":[\"Science\",\"Maths\",\"English\",\"History\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"4\",\"5\",\" \"],[\" \",\" \",\"3\",\"7\"],[\"8\",\"12\",\" \",\" \"],[\" \",\"12\",\"15\",\" \"]],\"operations\":[\"\\\\times 4\",\"\\\\times 3\"],\"grow\":true,\"spans\":[[0,3],[1,4]],\"opSides\":[\"left\",\"right\"],\"lanes\":[0,0],\"emphasis\":[],\"marks\":[[3,1],[4,1],[4,2]]}",
+        "Multiply every part by 5, so English becomes 15\n@ratiotable {\"headers\":[\"Science\",\"Maths\",\"English\",\"History\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"4\",\"5\",\" \"],[\" \",\" \",\"3\",\"7\"],[\"8\",\"12\",\" \",\" \"],[\" \",\"12\",\"15\",\" \"],[\" \",\" \",\"15\",\"35\"]],\"operations\":[\"\\\\times 4\",\"\\\\times 3\",\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,3],[1,4],[2,5]],\"opSides\":[\"left\",\"right\",\"left\"],\"lanes\":[0,0,1],\"emphasis\":[],\"marks\":[[3,1],[4,1],[4,2],[5,2]]}",
+        "The shared parts now match, so write them as one ratio\n@ratiotable {\"headers\":[\"Science\",\"Maths\",\"English\",\"History\"],\"rows\":[[\"2\",\"3\",\" \",\" \"],[\" \",\"4\",\"5\",\" \"],[\" \",\" \",\"3\",\"7\"],[\"8\",\"12\",\" \",\" \"],[\" \",\"12\",\"15\",\" \"],[\" \",\" \",\"15\",\"35\"],[\"8\",\"12\",\"15\",\"35\"]],\"operations\":[\"\\\\times 4\",\"\\\\times 3\",\"\\\\times 5\"],\"grow\":true,\"spans\":[[0,3],[1,4],[2,5]],\"opSides\":[\"left\",\"right\",\"left\"],\"lanes\":[0,0,1],\"emphasis\":[6],\"marks\":[[3,1],[4,1],[4,2],[5,2]]}"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "cr-set-3-1"
+    }
+   ],
+   "brief": "Scaling both ratios to a common multiple of shared parts that have no common factor. Mixed orders as before, with the first and last asked for on some (taken from the joined ratio, then divided on their own); the stretch joins three ratios in a chain, where scaling one link changes the next.",
+   "built": "124akd1"
+  },
+  {
+   "id": "cr-gen-3",
+   "family": "practice",
+   "title": "Whiteboards: scale both ratios",
+   "els": [
+    {
+     "id": "cr-gen-3-1",
+     "kind": "generator",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "tool": "ratio-manipulation",
+     "preset": {
+      "sub": "combiningRatios",
+      "level": "level3",
+      "multiSelect": {
+       "letters": false,
+       "context": true,
+       "allParts": true,
+       "someParts": true
+      }
+     },
+     "seed": 13,
+     "presentation": "whiteboard",
+     "visualiser": true
+    }
+   ],
+   "brief": "The tool at Level 3, in a context, Any Order: every ratio scaled to a common multiple of shared parts that have no common factor; some questions ask for only some of the parts.",
+   "built": "1ih4e68"
+  },
+  {
+   "id": "cr-sheet-2",
+   "family": "practice",
+   "title": "Combine the ratios",
+   "els": [
+    {
+     "id": "cr-sheet-2-1",
+     "kind": "worksheet",
+     "x": 40,
+     "y": 30,
+     "w": 1520,
+     "h": 840,
+     "tool": "ratio-manipulation",
+     "preset": {
+      "sub": "mixed",
+      "level": "level2"
+     },
+     "count": 12,
+     "cols": 1,
+     "pin": {
+      "title": "Worksheet 2: scaling both ratios",
+      "paper": "A4",
+      "layout": "list",
+      "borders": false
+     },
+     "bookSheet": {
+      "title": "Worksheet 2: scaling both ratios",
+      "note": "Work in your book.",
+      "across": true,
+      "parts": [
+       {
+        "id": "a",
+        "title": "Combine the ratios",
+        "tip": "Give each answer in its simplest form. The last one has three ratios in a chain.",
+        "items": [
+         {
+          "text": "On a playlist, the ratio between pop and rock is $5 : 7$ and the ratio between rock and jazz is $2 : 3$. Write the ratio pop : jazz in its simplest form.",
+          "answer": "$10 : 21$"
+         },
+         {
+          "text": "In a bag of counters, the ratio between red and blue is $2 : 3$ and the ratio between blue and green is $4 : 7$. Write the ratio red : blue : green in its simplest form.",
+          "answer": "$8 : 12 : 21$"
+         },
+         {
+          "text": "On a bookshelf, the ratio between maths and science is $5 : 3$ and the ratio between maths and English is $4 : 7$. Write the ratio science : maths : English in its simplest form.",
+          "answer": "$12 : 20 : 35$"
+         },
+         {
+          "text": "Among the pets at a vet's, the ratio between cats and dogs is $3 : 2$ and the ratio between dogs and rabbits is $5 : 3$. Write the ratio cats : rabbits in its simplest form.",
+          "answer": "$5 : 2$"
+         },
+         {
+          "text": "In a fruit bowl, the ratio between apples and pears is $4 : 5$ and the ratio between pears and plums is $10 : 3$. Write the ratio apples : pears : plums in its simplest form.",
+          "answer": "$8 : 10 : 3$"
+         },
+         {
+          "text": "In a bag of counters, the ratio between red and green is $2 : 9$ and the ratio between blue and green is $5 : 3$. Write the ratio red : blue : green in its simplest form.",
+          "answer": "$2 : 15 : 9$"
+         },
+         {
+          "text": "On a playlist, the ratio between jazz and rock is $6 : 7$ and the ratio between pop and rock is $5 : 2$. Write the ratio rock : jazz : pop in its simplest form.",
+          "answer": "$14 : 12 : 35$"
+         },
+         {
+          "text": "On a bookshelf, the ratio between science and maths is $3 : 8$ and the ratio between maths and English is $5 : 6$. Write the ratio science : English in its simplest form.",
+          "answer": "$5 : 16$"
+         },
+         {
+          "text": "In a fruit bowl, the ratio between apples and pears is $6 : 9$ and the ratio between pears and plums is $3 : 2$. Write the ratio apples : pears : plums in its simplest form.",
+          "answer": "$2 : 3 : 2$"
+         },
+         {
+          "text": "Among the pets at a vet's, the ratio between dogs and cats is $2 : 7$ and the ratio between rabbits and dogs is $9 : 4$. Write the ratio cats : dogs : rabbits in its simplest form.",
+          "answer": "$14 : 4 : 9$"
+         },
+         {
+          "text": "In a bag of counters, the ratio between red and blue is $7 : 3$ and the ratio between blue and green is $5 : 4$. Write the ratio red : blue : green in its simplest form.",
+          "answer": "$35 : 15 : 12$"
+         },
+         {
+          "text": "On a playlist, the ratio between pop and rock is $3 : 2$, the ratio between rock and jazz is $3 : 5$ and the ratio between jazz and folk is $2 : 7$. Write the ratio pop : rock : jazz : folk in its simplest form.",
+          "answer": "$9 : 6 : 10 : 35$"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "brief": "One question of twelve parts in full sentences, two columns reading across, on one A4 page (File > Worksheets): both ratios scaled, with the earlier kinds mixed in; the last has three ratios in a chain. The slide is the answer key, on a click.",
+   "built": "1crp1ml"
+  },
+  {
+   "id": "cr-depth-3",
+   "family": "depth",
+   "title": "What goes wrong?",
+   "els": [
+    {
+     "kind": "depth",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "tool": "ratio-manipulation",
+     "item": "cr-own-factor",
+     "id": "cr-depth-3-1"
+    }
+   ],
+   "built": "1ejks95"
+  },
+  {
+   "id": "cr-depth-4",
+   "family": "depth",
+   "title": "Leave one out",
+   "els": [
+    {
+     "kind": "depth",
+     "x": 24,
+     "y": 24,
+     "w": 1552,
+     "h": 852,
+     "tool": "ratio-manipulation",
+     "item": "cr-leave-out",
+     "id": "cr-depth-4-1"
+    }
+   ],
+   "built": "aenaeu"
+  },
+  {
+   "id": "cr-summary",
+   "family": "structure",
+   "title": "Summary",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 1400,
+     "h": 110,
+     "text": "Summary",
+     "size": 72,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "cr-summary-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 260,
+     "w": 1400,
+     "h": 560,
+     "text": "•  Find the shared part: the part that is in both ratios.\n•  Scale every part of a ratio by the same number, so the shared part is the same in each.\n•  Write the ratios as one. If only some of the parts are asked for, leave the rest out, then simplify those parts on their own.",
+     "size": 50,
+     "colour": "#0f172a",
+     "id": "cr-summary-2"
+    }
+   ],
+   "built": "1jxlv16"
+  }
+ ],
+ "toolPath": "/ratio-manipulation"
+}

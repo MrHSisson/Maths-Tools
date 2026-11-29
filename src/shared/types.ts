@@ -103,6 +103,14 @@ export interface RatioTableData {
   hideFrom?: number;
   /** Set by `rStepSolve`: the cell [row, col] filled at this step, drawn highlighted. An empty-string cell is an unknown, drawn as "?". */
   fresh?: [number, number];
+  /** Operation `i` runs from row `spans[i][0]` to row `spans[i][1]` (data rows, from 0), skipping any rows between. Omitted, or a null entry: from row `i` to row `i + 1`. List operations in order of their end row. */
+  spans?: ([number, number] | null)[];
+  /** The lane of each operation's arrow: 0 (default) is nearest the table; a higher lane sits further out, so two arrows on one side that overlap in height can sit side by side. */
+  lanes?: number[];
+  /** Rows drawn as the answer (bold, light green). */
+  emphasis?: number[];
+  /** Cells [row, col] drawn highlighted, as `fresh` is (for example two shared values that now match). */
+  marks?: [number, number][];
 }
 
 /** The tabs of the options popover, in this order. A popover shows them only when its groups fall on two or more.

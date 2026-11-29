@@ -42,6 +42,21 @@ const opCaption = (op: string, columns = 2): string => {
   return m ? `${m[1] === "div" ? "Divide" : "Multiply"} ${every} by ${m[2]}` : "Scale all quantities";
 };
 
+export interface RStepBuildOptions {
+  /** `spans[i]`: operation `i` runs from this row to that row, skipping rows between (see `RatioTableData.spans`). List operations in order of their end row. */
+  spans?: ([number, number] | null)[];
+  /** Which side of the table each operation's arrow is drawn on (default both). */
+  sides?: ("left" | "right" | "both")[];
+  /** The lane of each arrow: 0 nearest the table, higher further out. */
+  lanes?: number[];
+  /** Rows drawn as the answer. */
+  emphasis?: number[];
+  /** Cells drawn highlighted from the step their row appears. */
+  marks?: [number, number][];
+  /** One caption per row-step (replaces "Divide both by 2…" for that step). */
+  captions?: string[];
+}
+
 /**
  * The developing version of `rStep`: ONE table that grows a row per step, instead of a full table per
  * step. Returns `rows.length` steps — the first shows only the known row (captioned with `label`), each
@@ -49,17 +64,28 @@ const opCaption = (op: string, columns = 2): string => {
  * `ratioTableStepVisual` as ToolShell's `stepVisualRenderer`: the table then updates in place beside a
  * caption timeline, like the place value table. Each snapshot is a prefix of the same table, so the
  * final one equals what `rStep` would have drawn.
+ * `opts` (optional) lets an arrow run between rows that are not neighbours (`spans`), sit on one side or in a lane, and
+ * marks answer rows and matching cells (the Combining Ratios tab uses it); without it the table is exactly as before.
  */
 export const rStepBuild = (
   label: string,
   headers: string[],
   rows: (string | number)[][],
   operations: string[],
+  opts: RStepBuildOptions = {},
 ): WorkingStep[] => {
   const strRows = rows.map((r) => r.map(String));
+  // An operation appears with its end row (the next row, unless `spans` says otherwise).
+  const endRow = (i: number) => opts.spans?.[i]?.[1] ?? i + 1;
   return strRows.map((_, k) => {
-    const caption = k === 0 ? stripSkillMarkers(label).replace(/:\s*$/, "") : opCaption(operations[k - 1] ?? "", headers.length);
-    const data: RatioTableData = { headers, rows: strRows.slice(0, k + 1), operations: operations.slice(0, k), grow: true };
+    const n = operations.filter((_, i) => endRow(i) <= k).length;
+    const caption = opts.captions?.[k] ?? (k === 0 ? stripSkillMarkers(label).replace(/:\s*$/, "") : opCaption(operations[k - 1] ?? "", headers.length));
+    const data: RatioTableData = { headers, rows: strRows.slice(0, k + 1), operations: operations.slice(0, n), grow: true };
+    if (opts.spans) data.spans = opts.spans.slice(0, n);
+    if (opts.sides) data.opSides = opts.sides.slice(0, n);
+    if (opts.lanes) data.lanes = opts.lanes.slice(0, n);
+    if (opts.emphasis) data.emphasis = opts.emphasis.filter((r) => r <= k);
+    if (opts.marks) data.marks = opts.marks.filter(([r]) => r <= k);
     return { type: "ratioTable", latex: "", plain: caption, label: caption, extra: data };
   });
 };

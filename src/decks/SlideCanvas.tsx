@@ -118,6 +118,8 @@ function RatioTableEl({ el, fill, stage }: { el: Extract<DeckElement, { kind: "r
   const rows = t.rows.map((r, i) => (fill === "filled" || (fill === "structure" && i < given) ? r : r.map(() => "")));
   const data: RatioTableData = {
     headers: t.headers, rows, operations: t.operations,
+    ...(t.spans ? { spans: t.spans } : {}), ...(t.lanes ? { lanes: t.lanes } : {}),
+    ...(fill === "filled" ? { ...(t.emphasis ? { emphasis: t.emphasis } : {}), ...(t.marks ? { marks: t.marks } : {}), ...(t.sides ? { opSides: t.sides } : {}) } : {}),
     ...(fill === "filled" ? (staged ? { hideFrom: shownLast + 1 } : {}) : { opSides: t.operations.map(() => "none" as const) }),
   };
   const inner = useRef<HTMLDivElement>(null);
@@ -550,7 +552,7 @@ function BookSheetEl({ el, live }: { el: Extract<DeckElement, { kind: "worksheet
   }, [live]);
   const B = live ? "button" : "span";
   const parts = shownParts(bs), visible = shown || forced;
-  const n = parts.reduce((k, { p }) => k + p.items.length, 0), cols = n > 9 ? 3 : 2;
+  const n = parts.reduce((k, { p }) => k + p.items.length, 0), cols = bs.across ? 2 : n > 9 ? 3 : 2;
   const size = Math.max(26, Math.min(48, Math.floor(el.h / (Math.ceil(n / cols) * 1.9 + parts.length * 2.2))));
   return (
     <div style={{ height: "100%", display: "flex", flexDirection: "column" }}>
@@ -558,7 +560,7 @@ function BookSheetEl({ el, live }: { el: Extract<DeckElement, { kind: "worksheet
         {parts.map(({ p, i }) => (
           <div key={p.id} style={{ marginBottom: size * 0.4 }}>
             <div style={{ fontSize: size * 0.8, fontWeight: 700, color: "#1e3a8a", marginBottom: size * 0.2 }}>Question {questionNumber(i)} · {p.title} <span style={{ fontWeight: 400, color: "#94a3b8", fontSize: size * 0.6 }}>answers</span></div>
-            <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, 1fr)`, gridAutoFlow: "column", gridTemplateRows: `repeat(${Math.ceil(p.items.length / cols)}, auto)`, columnGap: 40, rowGap: size * 0.14 }}>
+            <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, 1fr)`, ...(bs.across ? {} : { gridAutoFlow: "column", gridTemplateRows: `repeat(${Math.ceil(p.items.length / cols)}, auto)` }), columnGap: 40, rowGap: size * 0.14 }}>
               {p.items.map((it, k) => (
                 <div key={k} style={{ display: "flex", alignItems: "baseline", gap: size * 0.5, fontSize: size, borderBottom: "1px solid #e2e8f0", visibility: visible ? "visible" : "hidden" }}>
                   <b style={{ minWidth: size * 1.4, color: "#94a3b8", fontSize: size * 0.7 }}>{itemLetter(k)}</b>

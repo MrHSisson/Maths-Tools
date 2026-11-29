@@ -51,7 +51,10 @@ interface Segment { top: number; height: number }
 // Sized to be read from the back of a room: `scale` multiplies the whole table (text, padding, arrows); 1 is the
 // default step size, the fullscreen worked example passes more.
 export const RatioTable = ({ data, label, scale = 1 }: { data: RatioTableData; label?: string; scale?: number }) => {
-  const { headers, rows, operations, opSides, fresh, hideFrom } = data;
+  const { headers, rows, operations, opSides, fresh, hideFrom, spans, lanes, emphasis, marks } = data;
+  // An operation runs from row `from` to row `to` (default: the row below). It may skip rows.
+  const spanOf = (i: number): [number, number] => spans?.[i] ?? [i, i + 1];
+  const maxLane = lanes && lanes.length ? Math.max(0, ...lanes) : 0;
   const wrapperRef = useRef<HTMLDivElement>(null);
   const rowRefs = useRef<(HTMLTableRowElement | null)[]>([]);
   const [segments, setSegments] = useState<Segment[]>([]);
@@ -71,8 +74,9 @@ export const RatioTable = ({ data, label, scale = 1 }: { data: RatioTableData; l
       };
       setSegments(
         operations.map((_, i) => {
-          const top = centreOf(rowRefs.current[i]);
-          const bottom = centreOf(rowRefs.current[i + 1]);
+          const [from, to] = spanOf(i);
+          const top = centreOf(rowRefs.current[from]);
+          const bottom = centreOf(rowRefs.current[to]);
           return { top, height: Math.max(bottom - top, 0) };
         }),
       );
@@ -81,16 +85,17 @@ export const RatioTable = ({ data, label, scale = 1 }: { data: RatioTableData; l
     const ro = new ResizeObserver(measure);
     ro.observe(wrapper);
     return () => ro.disconnect();
-  }, [rows, operations]);
+  }, [rows, operations, spans]); // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: spanOf only reads `spans`
 
   // rStepSolve hides an arrow's sides until their step; ordinary tables show both.
   const sideShown = (side: "left" | "right", i: number) => {
-    if (hideFrom !== undefined && i >= hideFrom - 1) return false;
+    if (hideFrom !== undefined && spanOf(i)[1] >= hideFrom) return false;
     const s = opSides?.[i] ?? "both";
     return s === "both" || s === side;
   };
 
   const opLabel = (side: "left" | "right", seg: Segment, op: string, i: number) => {
+    const lane = lanes?.[i] ?? 0;
     const arrow = <ArrowGlyph key="arrow" height={seg.height} side={side} w={Math.round(26 * scale)} />;
     const text = (
       <span key="text" style={{ color: "#6b7280", fontWeight: 600, fontSize: `${1.25 * scale}rem`, whiteSpace: "nowrap" }}>
@@ -100,16 +105,22 @@ export const RatioTable = ({ data, label, scale = 1 }: { data: RatioTableData; l
     // Reading outward from the table: arrow (nearest), then the operation
     // label (outermost) — on both sides, so the whole row reads
     // "operation ← arrow ← ROW → arrow → operation".
+    // An arrow in an outer lane is tied back to the table by a thin line at each end, so it is clear which rows it joins.
+    const tie = (y: number, k: string) => (
+      <div key={k} style={{ position: "absolute", top: y, height: 2, background: "#9ca3af", width: `calc(0.5rem + ${lane * 5.4}em + ${Math.round(26 * scale * 0.55)}px)`, ...(side === "left" ? { right: "100%" } : { left: "100%" }) }} />
+    );
     return (
+      <div key={`${side}-${i}`} style={{ display: "contents" }}>
+      {lane > 0 && [tie(seg.top - 1, "t"), tie(seg.top + seg.height - 1, "b")]}
       <div
-        key={`${side}-${i}`}
         style={{
           position: "absolute", top: seg.top, height: seg.height,
-          ...(side === "left" ? { right: "100%", marginRight: "0.5rem" } : { left: "100%", marginLeft: "0.5rem" }),
+          ...(side === "left" ? { right: "100%", marginRight: `calc(0.5rem + ${lane * 5.4}em)` } : { left: "100%", marginLeft: `calc(0.5rem + ${lane * 5.4}em)` }),
           display: "flex", alignItems: "center", gap: "0.35rem",
         }}
       >
         {side === "left" ? [text, arrow] : [arrow, text]}
+      </div>
       </div>
     );
   };
@@ -117,7 +128,7 @@ export const RatioTable = ({ data, label, scale = 1 }: { data: RatioTableData; l
   return (
     <div className="flex flex-col items-center gap-2" style={{ fontSize: `${scale}rem` }}>
       {label && <span className="text-left w-full font-bold" style={{ color: "#000" }}>{label}</span>}
-      <div style={{ display: "inline-block", padding: operations.length ? "0 5.6em" : 0 }}>{/* room for the arrows + factors, so anything measuring or fitting the table counts them */}
+      <div style={{ display: "inline-block", padding: operations.length ? `0 ${5.6 + maxLane * 5.4}em` : 0 }}>{/* room for the arrows + factors, so anything measuring or fitting the table counts them */}
       <div ref={wrapperRef} style={{ position: "relative", display: "inline-block" }}>
         <table style={{ borderCollapse: "collapse" }}>
           <tbody>
@@ -131,10 +142,11 @@ export const RatioTable = ({ data, label, scale = 1 }: { data: RatioTableData; l
             {rows.map((row, ri) => (
               <tr key={ri} ref={(el) => { rowRefs.current[ri] = el; }} style={hideFrom !== undefined && ri >= hideFrom ? { visibility: "hidden" } : undefined}>
                 {row.map((c, ci) => {
-                  const isFresh = fresh?.[0] === ri && fresh?.[1] === ci;
+                  const isFresh = (fresh?.[0] === ri && fresh?.[1] === ci) || !!marks?.some(([mr, mc]) => mr === ri && mc === ci);
+                  const isAnswer = !!emphasis?.includes(ri);
                   return (
-                    <td key={ci} style={{ border: hideFrom !== undefined && ri >= hideFrom ? "2px solid transparent" : BORDER, padding: "0.45em 1.2em", textAlign: "center", fontSize: "1.6em", ...(isFresh ? { background: "#dcfce7", color: "#166534", fontWeight: 700 } : {}) }}>
-                      {c === "" ? <span style={{ color: "#9ca3af", fontWeight: 700 }}>?</span> : <MathRenderer latex={c} />}
+                    <td key={ci} style={{ border: hideFrom !== undefined && ri >= hideFrom ? "2px solid transparent" : BORDER, padding: "0.45em 1.2em", textAlign: "center", fontSize: "1.6em", ...(isFresh || isAnswer ? { background: "#dcfce7", color: "#166534", fontWeight: 700 } : {}) }}>
+                      {c === "" ? <span style={{ color: "#9ca3af", fontWeight: 700 }}>?</span> : c === " " ? null /* a part this ratio does not mention: left empty, not "?" */ : <MathRenderer latex={c} />}
                     </td>
                   );
                 })}

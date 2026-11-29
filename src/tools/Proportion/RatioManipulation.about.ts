@@ -22,6 +22,10 @@ export const ABOUT: ToolAbout = {
     "answerSize": "Whether the fraction is less than 1 or more than 1.",
     "numerical": "Switch on to work it with numbers only, leaving out the bar model.",
     "fractionGiven": "Whether the fraction given is of the total or of the other part.",
+    "ratios": "How many ratios are joined, and how they link up (tick more than one to mix them).",
+    "wording": "Whether the ratios are about letters or about things with names (tick both to mix them).",
+    "order": "Whether the ratios and the answer are in the plain order, or mixed up so the shared letter is not always in the same place.",
+    "askedParts": "Whether the answer is the whole joined ratio, or only some of its letters (tick both to mix them)."
   },
   tools: {
     simplifying: {
@@ -38,6 +42,14 @@ export const ABOUT: ToolAbout = {
         "Pick the equivalent ratio from four options",
         "Scale directly by a whole number to find a missing value",
         "Simplify first, then scale, to find a missing value",
+      ],
+    },
+    combiningRatios: {
+      purpose: "Join ratios that share a part into one ratio.",
+      levels: [
+        "The shared part already matches: join the ratios",
+        "Scale one or two ratios to a value another already has, then join",
+        "Scale every ratio to a common multiple, then join",
       ],
     },
     formingRatios: {

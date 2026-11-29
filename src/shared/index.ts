@@ -60,6 +60,7 @@ export { randInt, pick, fracStr, mStr, pickActive, normalizeMultiSelect, resolve
 // Ratio table — core representation for proportional scaling (speed/distance/
 // time, currency conversion, recipe scaling…). See src/shared/ratioTable.ts.
 export { rStep, rStepBuild, rStepSolve } from "./ratioTable";
+export type { RStepBuildOptions } from "./ratioTable";
 export { RatioTable, ratioTableStepRenderer, ratioTableStepVisual } from "./components/RatioTable";
 // Bar model — core representation for fractions, ratio and proportion (boxes, braces). See src/shared/barModel.ts.
 export { BAR_TONES, MAX_BAR_UNITS, barUnits, barStages, barAtStage, braceRows, rowsBarNatural, barProblems, type BarModelData, type BarPart, type BarBrace, type BarFill } from "./barModel";
