@@ -8,6 +8,8 @@ Area: `src/tools/Decision/SimplexAlgorithm.tsx`, `src/shared/decision/lpSimplexG
 - **Both methods work at 4 × 4.** Round Down And Add uses the room left (a table of the sets of additions); Test The Nearby Points lists every nearby point, which at four variables can be 16 rows. That is left uncapped on purpose, and the Method help text says why Round Down And Add is the better choice there.
 - **A 4 × 4 is always bare inequalities**, whatever Wording says (a situation can only have three limits); the Wording help text says so.
 - **Generator:** four variables needed a constructive design (a random corner was almost never positive with positive prices, so a question could take seconds or fail). It now searches for the corner and prices first; the three-variable path is unchanged. About 120 ms a question, no failures over 400 questions at 4 × 4, every KaTeX string renders, and the tables fit a phone.
+- **Question Options popover (Decision tools):** it no longer scrolls on a normal laptop screen. More than four groups with no tabs now give the wider two-column popover with a thin divider (as in ToolShell, which the docs already said the Decision popover did), and the button grid takes three to a row when the labels fit even where a choice has a smaller line under it. Swept every Decision tool, sub-tool and level at 1366 × 768: none scrolls.
+- **Whole-number working tables** (nearby points, room left, sets to add): the tableau's objective-row rule is gone from them (a line above and below the first row, which is not the objective row), leaving the header rule and a vertical rule between the variables and the values or outputs.
 
 Agent: Claude Code
 Notes: no planner Build Log block yet for this session (to add).
