@@ -15,6 +15,7 @@ import {
 import type { CpaHome } from "./cpaHomes";
 import { generate, EXAM_CHAIN, CHART_SUBS } from "./cpaGenerate";
 import { generateInWorker } from "./cpaAsync";
+import { useDevMode } from "../../devMode";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Critical Path Analysis — Decision Maths (AQA Further Maths, Discrete / Edexcel D1). Activity ON NODE, no dummy activities, total float
@@ -40,6 +41,8 @@ import { generateInWorker } from "./cpaAsync";
 //   Cascade chart        — draw the Gantt chart from the network: critical activities (one row or own rows), floats dashed, early or late starts.
 // ═══════════════════════════════════════════════════════════════════════════
 
+/** Sub-tools shown only in Developing-tools mode: worker allocation is not in the current specification (legacy papers only). */
+const DEV_ONLY_SUBS = ["alloc", "exAlloc"];
 const AS_ONLY = { key: "course", values: ["as"] };
 const A_ONLY = { key: "course", values: ["a"] };
 const SKILLS = { key: "practice", values: ["skills"] };
@@ -545,9 +548,12 @@ function CpaKey({ p }: { p?: DecisionProblem }) {
 /** One of the five Critical Path tools (`home` in cpaHomes.ts): its tabs, and only the Question Options those tabs use. The four skill tools show their tabs as one row of pills; the exam-style questions (eleven chains) are picked from a chooser in two groups, AS and A-level. */
 export function CpaTool({ home }: { home: CpaHome }) {
   const exam = home.id === "cpa-exam";
-  const subTools = home.subs.flatMap((k) => SUB_TOOLS.filter((t) => t.key === k)).map((t) => ({ ...t, when: undefined }));
+  const dev = useDevMode();
+  // Worker allocation (and the exam chain that ends with it) is from the older papers only: Developing-tools mode only
+  const subKeys = dev ? home.subs : home.subs.filter((k) => !DEV_ONLY_SUBS.includes(k));
+  const subTools = subKeys.flatMap((k) => SUB_TOOLS.filter((t) => t.key === k)).map((t) => ({ ...t, when: undefined }));
   const scopeOptions = <T extends { key: string; forSubTools?: string[] }>(os: T[]): T[] =>
-    os.filter((o) => !o.forSubTools || o.forSubTools.some((k) => home.subs.includes(k)));
+    os.filter((o) => !o.forSubTools || o.forSubTools.some((k) => subKeys.includes(k)));
   return (
     <DecisionShell
       generate={generate}
@@ -586,7 +592,7 @@ export function CpaTool({ home }: { home: CpaHome }) {
           filters: [],
           groups: [
             { title: "AS exam style questions", keys: ["exAsAny", "exBuild", "exClaim", "exChange", "exClock"] },
-            { title: "A-level exam style questions", keys: ["exAlAny", "exCascade", "exTable", "exHist", "exShorten", "exAlloc"] },
+            { title: "A-level exam style questions", keys: ["exAlAny", "exCascade", "exTable", "exHist", "exShorten", "exAlloc"].filter((k) => subKeys.includes(k)) },
           ],
         } : undefined,
         hideMatrix: true,
