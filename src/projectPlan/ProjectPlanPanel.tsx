@@ -411,7 +411,7 @@ function ToolReferences({ id, close, select }: { id: string; close: () => void; 
   const link = "inline-flex min-h-11 items-center break-words text-sm text-teal-800 hover:underline";
 
   return <>
-    {tool.kind === "tool" && <FeatureDots label="Has">
+    {tool.kind === "tool" && tool.subject === "GCSE Maths" && <FeatureDots label="Has">
       {FEATURES.map(feature => <li key={feature.key} className="flex min-w-0 items-center gap-2 py-1">
         <span className="flex shrink-0"><Dot on={!!tool[feature.key]} label={feature.label} /></span>
         <span className={tool[feature.key] ? "" : "text-slate-500"}>{feature.label}</span>
