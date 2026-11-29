@@ -35,8 +35,11 @@ for (const { s, n } of pinned) for (const button of ["Print sheet", "Answer shee
   await page.getByRole("button", { name: button }).first().click();
   await page.waitForFunction(() => document.getElementById("print-frame")?.contentDocument?.querySelectorAll(".page").length, null, { timeout: 15000 }).catch(() => {});
   const { pages } = await page.evaluate(() => { const d = document.getElementById("print-frame")?.contentDocument; return { pages: d?.querySelectorAll(".page").length ?? 0 }; });
-  const ok = pages === 1;
-  console.log(`${ok ? "ok " : "BAD"} slide ${n} (${s.id}) ${button}: ${pages} page${pages === 1 ? "" : "s"}${pages === 0 ? " (nothing was drawn)" : ""}`);
+  // a book sheet prints as two pages of questions (one when it has a single question) and one of answers, by design; every other sheet is one page
+  const bs = s.els.find((e) => e.kind === "worksheet" && e.pin)?.bookSheet;
+  const expected = bs && button === "Print sheet" ? Math.min(2, bs.parts.length) : 1;
+  const ok = pages === expected;
+  console.log(`${ok ? "ok " : "BAD"} slide ${n} (${s.id}) ${button}: ${pages} page${pages === 1 ? "" : "s"}${pages === 0 ? " (nothing was drawn)" : expected > 1 ? " (a book sheet: two pages of questions)" : ""}`);
   if (!ok) bad++;
   await ctx.close();
 }

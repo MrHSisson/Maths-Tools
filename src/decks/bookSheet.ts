@@ -29,6 +29,8 @@ export interface BookSheet {
   parts: BookPart[];
   /** Parts the slide shows (ids); every part when absent. The printed sheet always has every part. */
   show?: string[];
+  /** Columns of lettered parts on the printed questions: 2 (the default, for short questions) or 1 (full sentences, a part to a line or two). The answers stay as they were. */
+  columns?: 1 | 2;
 }
 
 /** The two printed pages of questions: the first holds the first two parts, the second the rest. */
@@ -104,7 +106,7 @@ export function bookSheetHtml(sheet: BookSheet, mode: PrintMode): string {
   h2{display:flex;align-items:baseline;gap:3mm;margin:0 0 1.5mm;padding-bottom:1.2mm;border-bottom:.35mm solid #cbd5e1;font-size:17px;color:#1e3a8a}
   h2 b{font-size:1.25em}
   .tip{margin:0 0 .5mm;font-size:13px;color:#475569}
-  ol{margin:0;padding:0;list-style:none;column-count:2;column-gap:9mm}
+  ol{margin:0;padding:0;list-style:none;column-count:${sheet.columns ?? 2};column-gap:9mm}
   .ans ol{column-count:1}
   .ask{display:block;margin-top:.6mm;font-weight:600;color:#0f172a}
   li{break-inside:avoid;text-align:left;hyphens:none;text-wrap:pretty}

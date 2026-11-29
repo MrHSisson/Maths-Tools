@@ -4,7 +4,7 @@
  "strand": "Ratio & Proportion",
  "tool": "ratio-manipulation",
  "questionVersion": 2,
- "summary": "Combine ratios that share a part into one ratio. The shared part is the part in both ratios; scale so it is the same number in each, join, and give the answer in simplest form, or just the parts asked for (the first and last, leaving the middle out). Joining first, then scaling one ratio, then scaling both, in contexts, with order mixed in from the start, three ratios as the stretch in each set, and two printable worksheets whose slides show the answers.",
+ "summary": "Combine ratios that share a part into one ratio. The shared part is the part in both ratios; scale so it is the same number in each, join, and give the answer in simplest form, or just the parts asked for (the first and last, leaving the middle out). Joining first, then scaling one ratio, then scaling both, in contexts, with order mixed in from the start, three ratios as the stretch in each set, and two textbook-style worksheets (full sentences, one column) whose slides are the answer keys.",
  "slides": [
   {
    "id": "cr-title",
@@ -1347,509 +1347,103 @@
    "built": "ivgqqz"
   },
   {
-   "id": "cr-ws-1",
+   "id": "cr-sheet-1",
    "family": "practice",
-   "title": "Worksheet 1: scaling one ratio",
+   "title": "Scale one ratio and Mixed questions",
    "els": [
     {
-     "kind": "text",
-     "x": 100,
-     "y": 50,
-     "w": 1400,
-     "h": 100,
-     "text": "Worksheet 1: scaling one ratio",
-     "size": 64,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "cr-ws-1-1"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 150,
-     "w": 1400,
-     "h": 56,
-     "text": "Hand out the worksheet. Press A for the answers.",
-     "size": 36,
-     "colour": "#64748b",
-     "id": "cr-ws-1-2"
-    },
-    {
+     "id": "cr-sheet-1-1",
      "kind": "worksheet",
-     "x": 100,
-     "y": 230,
-     "w": 1400,
-     "h": 630,
+     "x": 40,
+     "y": 30,
+     "w": 1520,
+     "h": 840,
      "tool": "ratio-manipulation",
      "preset": {
-      "sub": "combiningRatios",
+      "sub": "mixed",
       "level": "level2"
      },
      "count": 12,
-     "cols": 3,
-     "seed": 21,
-     "view": "key",
+     "cols": 1,
      "pin": {
-      "title": "Worksheet 1: scaling one ratio. Combine the ratios; give each answer in its simplest form.",
+      "title": "Worksheet 1: scaling one ratio",
       "paper": "A4",
-      "layout": "grid",
-      "borders": true,
-      "fontPx": 19
+      "layout": "list",
+      "borders": false
      },
-     "id": "cr-ws-1-3",
-     "prompt": "",
-     "frozen": {
-      "sig": "[\"ratio-manipulation\",{\"sub\":\"combiningRatios\",\"level\":\"level2\"},12,21]",
-      "questions": [
+     "bookSheet": {
+      "title": "Worksheet 1: scaling one ratio",
+      "note": "Work in your book.",
+      "columns": 1,
+      "parts": [
        {
-        "kind": "worded",
-        "lines": [
-         "Pets at a vet.",
-         "cats : dogs = $3 : 2$",
-         "dogs : rabbits = $4 : 9$",
-         "Write cats : rabbits."
-        ],
-        "answer": "2:3",
-        "answerLatex": "2 : 3",
-        "working": [],
-        "key": "cr-ws-1-cr-w1-1",
-        "difficulty": "level2"
+        "id": "a",
+        "title": "Scale one ratio",
+        "tip": "Give each answer in its simplest form.",
+        "items": [
+         {
+          "text": "Pets at a vet. The ratio of cats to dogs is $3 : 2$ and the ratio of dogs to rabbits is $4 : 9$. Write the ratio cats : rabbits in its simplest form.",
+          "answer": "$2 : 3$"
+         },
+         {
+          "text": "Fruit in a bowl. The ratio of apples to pears is $7 : 4$ and the ratio of pears to plums is $2 : 5$. Write the ratio apples : pears : plums in its simplest form.",
+          "answer": "$7 : 4 : 10$"
+         },
+         {
+          "text": "Songs on a playlist. The ratio of rock to pop is $3 : 5$ and the ratio of rock to jazz is $9 : 4$. Write the ratio pop : rock : jazz in its simplest form.",
+          "answer": "$15 : 9 : 4$"
+         },
+         {
+          "text": "Counters in a bag. The ratio of red to blue is $7 : 2$ and the ratio of blue to green is $8 : 5$. Write the ratio red : green in its simplest form.",
+          "answer": "$28 : 5$"
+         },
+         {
+          "text": "Books on a shelf. The ratio of science to maths is $4 : 6$ and the ratio of maths to English is $18 : 5$. Write the ratio science : maths : English in its simplest form.",
+          "answer": "$12 : 18 : 5$"
+         },
+         {
+          "text": "Fruit in a bowl. The ratio of apples to pears is $5 : 3$ and the ratio of pears to plums is $6 : 4$. Write the ratio apples : plums in its simplest form.",
+          "answer": "$5 : 2$"
+         }
+        ]
        },
        {
-        "kind": "worded",
-        "lines": [
-         "Fruit in a bowl.",
-         "apples : pears = $7 : 4$",
-         "pears : plums = $2 : 5$",
-         "Write apples : pears : plums."
-        ],
-        "answer": "7:4:10",
-        "answerLatex": "7 : 4 : 10",
-        "working": [],
-        "key": "cr-ws-1-cr-w1-2",
-        "difficulty": "level2"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Songs on a playlist.",
-         "rock : pop = $3 : 5$",
-         "rock : jazz = $9 : 4$",
-         "Write pop : rock : jazz."
-        ],
-        "answer": "15:9:4",
-        "answerLatex": "15 : 9 : 4",
-        "working": [],
-        "key": "cr-ws-1-cr-w1-3",
-        "difficulty": "level2"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Counters in a bag.",
-         "red : blue = $7 : 2$",
-         "blue : green = $8 : 5$",
-         "Write red : green."
-        ],
-        "answer": "28:5",
-        "answerLatex": "28 : 5",
-        "working": [],
-        "key": "cr-ws-1-cr-w1-4",
-        "difficulty": "level2"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Books on a shelf.",
-         "science : maths = $4 : 6$",
-         "maths : English = $18 : 5$",
-         "Write science : maths : English."
-        ],
-        "answer": "12:18:5",
-        "answerLatex": "12 : 18 : 5",
-        "working": [],
-        "key": "cr-ws-1-cr-w1-5",
-        "difficulty": "level2"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Fruit in a bowl.",
-         "apples : pears = $5 : 3$",
-         "pears : plums = $6 : 4$",
-         "Write apples : plums."
-        ],
-        "answer": "5:2",
-        "answerLatex": "5 : 2",
-        "working": [],
-        "key": "cr-ws-1-cr-w1-6",
-        "difficulty": "level2"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Pets at a vet.",
-         "cats : rabbits = $3 : 2$",
-         "dogs : rabbits = $5 : 6$",
-         "Write cats : dogs : rabbits."
-        ],
-        "answer": "9:5:6",
-        "answerLatex": "9 : 5 : 6",
-        "working": [],
-        "key": "cr-ws-1-cr-w1-7",
-        "difficulty": "level2"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Songs on a playlist.",
-         "jazz : rock = $7 : 5$",
-         "pop : rock = $2 : 10$",
-         "Write pop : jazz."
-        ],
-        "answer": "1:7",
-        "answerLatex": "1 : 7",
-        "working": [],
-        "key": "cr-ws-1-cr-w1-8",
-        "difficulty": "level2"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Books on a shelf.",
-         "science : maths = $6 : 5$",
-         "maths : English = $10 : 7$",
-         "Write English : science : maths."
-        ],
-        "answer": "7:12:10",
-        "answerLatex": "7 : 12 : 10",
-        "working": [],
-        "key": "cr-ws-1-cr-w1-9",
-        "difficulty": "level2"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Counters in a bag.",
-         "blue : red = $2 : 3$",
-         "blue : green = $8 : 5$",
-         "Write red : blue : green."
-        ],
-        "answer": "12:8:5",
-        "answerLatex": "12 : 8 : 5",
-        "working": [],
-        "key": "cr-ws-1-cr-w1-10",
-        "difficulty": "level2"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Fruit in a bowl.",
-         "apples : pears = $2 : 9$",
-         "pears : plums = $3 : 4$",
-         "Write apples : pears : plums."
-        ],
-        "answer": "2:9:12",
-        "answerLatex": "2 : 9 : 12",
-        "working": [],
-        "key": "cr-ws-1-cr-w1-11",
-        "difficulty": "level2"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Pets at a vet.",
-         "dogs : cats = $3 : 4$",
-         "dogs : rabbits = $6 : 5$",
-         "hamsters : dogs = $7 : 3$",
-         "Write cats : dogs : rabbits : hamsters."
-        ],
-        "answer": "8:6:5:14",
-        "answerLatex": "8 : 6 : 5 : 14",
-        "working": [],
-        "key": "cr-ws-1-cr-w1-12",
-        "difficulty": "level2"
+        "id": "b",
+        "title": "Mixed questions",
+        "tip": "Give each answer in its simplest form. The last one has three ratios.",
+        "items": [
+         {
+          "text": "Pets at a vet. The ratio of cats to rabbits is $3 : 2$ and the ratio of dogs to rabbits is $5 : 6$. Write the ratio cats : dogs : rabbits in its simplest form.",
+          "answer": "$9 : 5 : 6$"
+         },
+         {
+          "text": "Songs on a playlist. The ratio of jazz to rock is $7 : 5$ and the ratio of pop to rock is $2 : 10$. Write the ratio pop : jazz in its simplest form.",
+          "answer": "$1 : 7$"
+         },
+         {
+          "text": "Books on a shelf. The ratio of science to maths is $6 : 5$ and the ratio of maths to English is $10 : 7$. Write the ratio English : science : maths in its simplest form.",
+          "answer": "$7 : 12 : 10$"
+         },
+         {
+          "text": "Counters in a bag. The ratio of blue to red is $2 : 3$ and the ratio of blue to green is $8 : 5$. Write the ratio red : blue : green in its simplest form.",
+          "answer": "$12 : 8 : 5$"
+         },
+         {
+          "text": "Fruit in a bowl. The ratio of apples to pears is $2 : 9$ and the ratio of pears to plums is $3 : 4$. Write the ratio apples : pears : plums in its simplest form.",
+          "answer": "$2 : 9 : 12$"
+         },
+         {
+          "text": "Pets at a vet. The ratio of dogs to cats is $3 : 4$, the ratio of dogs to rabbits is $6 : 5$ and the ratio of hamsters to dogs is $7 : 3$. Write the ratio cats : dogs : rabbits : hamsters in its simplest form.",
+          "answer": "$8 : 6 : 5 : 14$"
+         }
+        ]
        }
       ]
      }
     }
    ],
-   "brief": "Twelve on an A4 sheet: one ratio scaled, with joining, simplifying and the first-and-last questions mixed in; the last question has three ratios. The slide shows the answers.",
-   "built": "2qcl7r"
-  },
-  {
-   "id": "cr-ans-1",
-   "family": "retrieval",
-   "title": "Worksheet 1: answers",
-   "els": [
-    {
-     "kind": "text",
-     "x": 60,
-     "y": 46,
-     "w": 1480,
-     "h": 64,
-     "text": "Worksheet 1: answers",
-     "size": 38,
-     "colour": "#64748b",
-     "id": "cr-ans-1-1"
-    },
-    {
-     "kind": "grid",
-     "x": 60,
-     "y": 124,
-     "w": 1480,
-     "h": 748,
-     "bank": [],
-     "items": [
-      {
-       "version": 2,
-       "id": "cr-ans-1-cr-w1-1",
-       "title": "Answer a",
-       "tool": "ratio-manipulation",
-       "level": "level2",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$2 : 3$"
-       ],
-       "answer": [
-        "$2 : 3$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-1-cr-w1-2",
-       "title": "Answer b",
-       "tool": "ratio-manipulation",
-       "level": "level2",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$7 : 4 : 10$"
-       ],
-       "answer": [
-        "$7 : 4 : 10$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-1-cr-w1-3",
-       "title": "Answer c",
-       "tool": "ratio-manipulation",
-       "level": "level2",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$15 : 9 : 4$"
-       ],
-       "answer": [
-        "$15 : 9 : 4$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-1-cr-w1-4",
-       "title": "Answer d",
-       "tool": "ratio-manipulation",
-       "level": "level2",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$28 : 5$"
-       ],
-       "answer": [
-        "$28 : 5$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-1-cr-w1-5",
-       "title": "Answer e",
-       "tool": "ratio-manipulation",
-       "level": "level2",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$12 : 18 : 5$"
-       ],
-       "answer": [
-        "$12 : 18 : 5$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-1-cr-w1-6",
-       "title": "Answer f",
-       "tool": "ratio-manipulation",
-       "level": "level2",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$5 : 2$"
-       ],
-       "answer": [
-        "$5 : 2$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-1-cr-w1-7",
-       "title": "Answer g",
-       "tool": "ratio-manipulation",
-       "level": "level2",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$9 : 5 : 6$"
-       ],
-       "answer": [
-        "$9 : 5 : 6$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-1-cr-w1-8",
-       "title": "Answer h",
-       "tool": "ratio-manipulation",
-       "level": "level2",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$1 : 7$"
-       ],
-       "answer": [
-        "$1 : 7$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-1-cr-w1-9",
-       "title": "Answer i",
-       "tool": "ratio-manipulation",
-       "level": "level2",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$7 : 12 : 10$"
-       ],
-       "answer": [
-        "$7 : 12 : 10$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-1-cr-w1-10",
-       "title": "Answer j",
-       "tool": "ratio-manipulation",
-       "level": "level2",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$12 : 8 : 5$"
-       ],
-       "answer": [
-        "$12 : 8 : 5$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-1-cr-w1-11",
-       "title": "Answer k",
-       "tool": "ratio-manipulation",
-       "level": "level2",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$2 : 9 : 12$"
-       ],
-       "answer": [
-        "$2 : 9 : 12$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-1-cr-w1-12",
-       "title": "Answer l",
-       "tool": "ratio-manipulation",
-       "level": "level2",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$8 : 6 : 5 : 14$"
-       ],
-       "answer": [
-        "$8 : 6 : 5 : 14$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      }
-     ],
-     "cols": 3,
-     "id": "cr-ans-1-2",
-     "align": "center",
-     "fixed": true,
-     "size": 100
-    }
-   ],
-   "built": "lm8doy"
+   "brief": "Twelve questions in full sentences, in one column on two A4 pages (File > Worksheets): one ratio scaled, with joining, simplifying and the first-and-last questions mixed in; the last has three ratios. The slide is the answer key, on a click.",
+   "built": "1lb1yi2"
   },
   {
    "id": "cr-depth-1",
@@ -2534,509 +2128,103 @@
    "built": "1ih4e68"
   },
   {
-   "id": "cr-ws-2",
+   "id": "cr-sheet-2",
    "family": "practice",
-   "title": "Worksheet 2: scaling both ratios",
+   "title": "Scale both ratios and Mixed questions",
    "els": [
     {
-     "kind": "text",
-     "x": 100,
-     "y": 50,
-     "w": 1400,
-     "h": 100,
-     "text": "Worksheet 2: scaling both ratios",
-     "size": 64,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "cr-ws-2-1"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 150,
-     "w": 1400,
-     "h": 56,
-     "text": "Hand out the worksheet. Press A for the answers.",
-     "size": 36,
-     "colour": "#64748b",
-     "id": "cr-ws-2-2"
-    },
-    {
+     "id": "cr-sheet-2-1",
      "kind": "worksheet",
-     "x": 100,
-     "y": 230,
-     "w": 1400,
-     "h": 630,
+     "x": 40,
+     "y": 30,
+     "w": 1520,
+     "h": 840,
      "tool": "ratio-manipulation",
      "preset": {
-      "sub": "combiningRatios",
-      "level": "level3"
+      "sub": "mixed",
+      "level": "level2"
      },
      "count": 12,
-     "cols": 3,
-     "seed": 22,
-     "view": "key",
+     "cols": 1,
      "pin": {
-      "title": "Worksheet 2: scaling both ratios. Combine the ratios; give each answer in its simplest form.",
+      "title": "Worksheet 2: scaling both ratios",
       "paper": "A4",
-      "layout": "grid",
-      "borders": true,
-      "fontPx": 19
+      "layout": "list",
+      "borders": false
      },
-     "id": "cr-ws-2-3",
-     "prompt": "",
-     "frozen": {
-      "sig": "[\"ratio-manipulation\",{\"sub\":\"combiningRatios\",\"level\":\"level3\"},12,22]",
-      "questions": [
+     "bookSheet": {
+      "title": "Worksheet 2: scaling both ratios",
+      "note": "Work in your book.",
+      "columns": 1,
+      "parts": [
        {
-        "kind": "worded",
-        "lines": [
-         "Songs on a playlist.",
-         "pop : rock = $5 : 7$",
-         "rock : jazz = $2 : 3$",
-         "Write pop : jazz."
-        ],
-        "answer": "10:21",
-        "answerLatex": "10 : 21",
-        "working": [],
-        "key": "cr-ws-2-cr-w2-1",
-        "difficulty": "level3"
+        "id": "a",
+        "title": "Scale both ratios",
+        "tip": "Give each answer in its simplest form.",
+        "items": [
+         {
+          "text": "Songs on a playlist. The ratio of pop to rock is $5 : 7$ and the ratio of rock to jazz is $2 : 3$. Write the ratio pop : jazz in its simplest form.",
+          "answer": "$10 : 21$"
+         },
+         {
+          "text": "Counters in a bag. The ratio of red to blue is $2 : 3$ and the ratio of blue to green is $4 : 7$. Write the ratio red : blue : green in its simplest form.",
+          "answer": "$8 : 12 : 21$"
+         },
+         {
+          "text": "Books on a shelf. The ratio of maths to science is $5 : 3$ and the ratio of maths to English is $4 : 7$. Write the ratio science : maths : English in its simplest form.",
+          "answer": "$12 : 20 : 35$"
+         },
+         {
+          "text": "Pets at a vet. The ratio of cats to dogs is $3 : 2$ and the ratio of dogs to rabbits is $5 : 3$. Write the ratio cats : rabbits in its simplest form.",
+          "answer": "$5 : 2$"
+         },
+         {
+          "text": "Fruit in a bowl. The ratio of apples to pears is $4 : 5$ and the ratio of pears to plums is $10 : 3$. Write the ratio apples : pears : plums in its simplest form.",
+          "answer": "$8 : 10 : 3$"
+         },
+         {
+          "text": "Counters in a bag. The ratio of red to green is $2 : 9$ and the ratio of blue to green is $5 : 3$. Write the ratio red : blue : green in its simplest form.",
+          "answer": "$2 : 15 : 9$"
+         }
+        ]
        },
        {
-        "kind": "worded",
-        "lines": [
-         "Counters in a bag.",
-         "red : blue = $2 : 3$",
-         "blue : green = $4 : 7$",
-         "Write red : blue : green."
-        ],
-        "answer": "8:12:21",
-        "answerLatex": "8 : 12 : 21",
-        "working": [],
-        "key": "cr-ws-2-cr-w2-2",
-        "difficulty": "level3"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Books on a shelf.",
-         "maths : science = $5 : 3$",
-         "maths : English = $4 : 7$",
-         "Write science : maths : English."
-        ],
-        "answer": "12:20:35",
-        "answerLatex": "12 : 20 : 35",
-        "working": [],
-        "key": "cr-ws-2-cr-w2-3",
-        "difficulty": "level3"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Pets at a vet.",
-         "cats : dogs = $3 : 2$",
-         "dogs : rabbits = $5 : 3$",
-         "Write cats : rabbits."
-        ],
-        "answer": "5:2",
-        "answerLatex": "5 : 2",
-        "working": [],
-        "key": "cr-ws-2-cr-w2-4",
-        "difficulty": "level3"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Fruit in a bowl.",
-         "apples : pears = $4 : 5$",
-         "pears : plums = $10 : 3$",
-         "Write apples : pears : plums."
-        ],
-        "answer": "8:10:3",
-        "answerLatex": "8 : 10 : 3",
-        "working": [],
-        "key": "cr-ws-2-cr-w2-5",
-        "difficulty": "level2"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Counters in a bag.",
-         "red : green = $2 : 9$",
-         "blue : green = $5 : 3$",
-         "Write red : blue : green."
-        ],
-        "answer": "2:15:9",
-        "answerLatex": "2 : 15 : 9",
-        "working": [],
-        "key": "cr-ws-2-cr-w2-6",
-        "difficulty": "level2"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Songs on a playlist.",
-         "jazz : rock = $6 : 7$",
-         "pop : rock = $5 : 2$",
-         "Write rock : jazz : pop."
-        ],
-        "answer": "14:12:35",
-        "answerLatex": "14 : 12 : 35",
-        "working": [],
-        "key": "cr-ws-2-cr-w2-7",
-        "difficulty": "level3"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Books on a shelf.",
-         "science : maths = $3 : 8$",
-         "maths : English = $5 : 6$",
-         "Write science : English."
-        ],
-        "answer": "5:16",
-        "answerLatex": "5 : 16",
-        "working": [],
-        "key": "cr-ws-2-cr-w2-8",
-        "difficulty": "level3"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Fruit in a bowl.",
-         "apples : pears = $6 : 9$",
-         "pears : plums = $3 : 2$",
-         "Write apples : pears : plums."
-        ],
-        "answer": "2:3:2",
-        "answerLatex": "2 : 3 : 2",
-        "working": [],
-        "key": "cr-ws-2-cr-w2-9",
-        "difficulty": "level3"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Pets at a vet.",
-         "dogs : cats = $2 : 7$",
-         "rabbits : dogs = $9 : 4$",
-         "Write cats : dogs : rabbits."
-        ],
-        "answer": "14:4:9",
-        "answerLatex": "14 : 4 : 9",
-        "working": [],
-        "key": "cr-ws-2-cr-w2-10",
-        "difficulty": "level2"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Counters in a bag.",
-         "red : blue = $7 : 3$",
-         "blue : green = $5 : 4$",
-         "Write red : blue : green."
-        ],
-        "answer": "35:15:12",
-        "answerLatex": "35 : 15 : 12",
-        "working": [],
-        "key": "cr-ws-2-cr-w2-11",
-        "difficulty": "level3"
-       },
-       {
-        "kind": "worded",
-        "lines": [
-         "Songs on a playlist.",
-         "pop : rock = $3 : 2$",
-         "rock : jazz = $3 : 5$",
-         "jazz : folk = $2 : 7$",
-         "Write pop : rock : jazz : folk."
-        ],
-        "answer": "9:6:10:35",
-        "answerLatex": "9 : 6 : 10 : 35",
-        "working": [],
-        "key": "cr-ws-2-cr-w2-12",
-        "difficulty": "level3"
+        "id": "b",
+        "title": "Mixed questions",
+        "tip": "Give each answer in its simplest form. The last one has three ratios in a chain.",
+        "items": [
+         {
+          "text": "Songs on a playlist. The ratio of jazz to rock is $6 : 7$ and the ratio of pop to rock is $5 : 2$. Write the ratio rock : jazz : pop in its simplest form.",
+          "answer": "$14 : 12 : 35$"
+         },
+         {
+          "text": "Books on a shelf. The ratio of science to maths is $3 : 8$ and the ratio of maths to English is $5 : 6$. Write the ratio science : English in its simplest form.",
+          "answer": "$5 : 16$"
+         },
+         {
+          "text": "Fruit in a bowl. The ratio of apples to pears is $6 : 9$ and the ratio of pears to plums is $3 : 2$. Write the ratio apples : pears : plums in its simplest form.",
+          "answer": "$2 : 3 : 2$"
+         },
+         {
+          "text": "Pets at a vet. The ratio of dogs to cats is $2 : 7$ and the ratio of rabbits to dogs is $9 : 4$. Write the ratio cats : dogs : rabbits in its simplest form.",
+          "answer": "$14 : 4 : 9$"
+         },
+         {
+          "text": "Counters in a bag. The ratio of red to blue is $7 : 3$ and the ratio of blue to green is $5 : 4$. Write the ratio red : blue : green in its simplest form.",
+          "answer": "$35 : 15 : 12$"
+         },
+         {
+          "text": "Songs on a playlist. The ratio of pop to rock is $3 : 2$, the ratio of rock to jazz is $3 : 5$ and the ratio of jazz to folk is $2 : 7$. Write the ratio pop : rock : jazz : folk in its simplest form.",
+          "answer": "$9 : 6 : 10 : 35$"
+         }
+        ]
        }
       ]
      }
     }
    ],
-   "brief": "Twelve on an A4 sheet: both ratios scaled, with the earlier kinds mixed in; the last question has three ratios in a chain. The slide shows the answers.",
-   "built": "1u89eg4"
-  },
-  {
-   "id": "cr-ans-2",
-   "family": "retrieval",
-   "title": "Worksheet 2: answers",
-   "els": [
-    {
-     "kind": "text",
-     "x": 60,
-     "y": 46,
-     "w": 1480,
-     "h": 64,
-     "text": "Worksheet 2: answers",
-     "size": 38,
-     "colour": "#64748b",
-     "id": "cr-ans-2-1"
-    },
-    {
-     "kind": "grid",
-     "x": 60,
-     "y": 124,
-     "w": 1480,
-     "h": 748,
-     "bank": [],
-     "items": [
-      {
-       "version": 2,
-       "id": "cr-ans-2-cr-w2-1",
-       "title": "Answer a",
-       "tool": "ratio-manipulation",
-       "level": "level3",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$10 : 21$"
-       ],
-       "answer": [
-        "$10 : 21$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-2-cr-w2-2",
-       "title": "Answer b",
-       "tool": "ratio-manipulation",
-       "level": "level3",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$8 : 12 : 21$"
-       ],
-       "answer": [
-        "$8 : 12 : 21$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-2-cr-w2-3",
-       "title": "Answer c",
-       "tool": "ratio-manipulation",
-       "level": "level3",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$12 : 20 : 35$"
-       ],
-       "answer": [
-        "$12 : 20 : 35$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-2-cr-w2-4",
-       "title": "Answer d",
-       "tool": "ratio-manipulation",
-       "level": "level3",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$5 : 2$"
-       ],
-       "answer": [
-        "$5 : 2$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-2-cr-w2-5",
-       "title": "Answer e",
-       "tool": "ratio-manipulation",
-       "level": "level2",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$8 : 10 : 3$"
-       ],
-       "answer": [
-        "$8 : 10 : 3$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-2-cr-w2-6",
-       "title": "Answer f",
-       "tool": "ratio-manipulation",
-       "level": "level2",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$2 : 15 : 9$"
-       ],
-       "answer": [
-        "$2 : 15 : 9$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-2-cr-w2-7",
-       "title": "Answer g",
-       "tool": "ratio-manipulation",
-       "level": "level3",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$14 : 12 : 35$"
-       ],
-       "answer": [
-        "$14 : 12 : 35$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-2-cr-w2-8",
-       "title": "Answer h",
-       "tool": "ratio-manipulation",
-       "level": "level3",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$5 : 16$"
-       ],
-       "answer": [
-        "$5 : 16$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-2-cr-w2-9",
-       "title": "Answer i",
-       "tool": "ratio-manipulation",
-       "level": "level3",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$2 : 3 : 2$"
-       ],
-       "answer": [
-        "$2 : 3 : 2$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-2-cr-w2-10",
-       "title": "Answer j",
-       "tool": "ratio-manipulation",
-       "level": "level2",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$14 : 4 : 9$"
-       ],
-       "answer": [
-        "$14 : 4 : 9$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-2-cr-w2-11",
-       "title": "Answer k",
-       "tool": "ratio-manipulation",
-       "level": "level3",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$35 : 15 : 12$"
-       ],
-       "answer": [
-        "$35 : 15 : 12$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "cr-ans-2-cr-w2-12",
-       "title": "Answer l",
-       "tool": "ratio-manipulation",
-       "level": "level3",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$9 : 6 : 10 : 35$"
-       ],
-       "answer": [
-        "$9 : 6 : 10 : 35$"
-       ],
-       "explanation": [],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      }
-     ],
-     "cols": 3,
-     "id": "cr-ans-2-2",
-     "align": "center",
-     "fixed": true,
-     "size": 100
-    }
-   ],
-   "built": "up8j5q"
+   "brief": "Twelve questions in full sentences, in one column on two A4 pages (File > Worksheets): both ratios scaled, with the earlier kinds mixed in; the last has three ratios in a chain. The slide is the answer key, on a click.",
+   "built": "127larp"
   },
   {
    "id": "cr-depth-3",

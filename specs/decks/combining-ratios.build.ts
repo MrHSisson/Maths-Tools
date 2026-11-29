@@ -3,13 +3,13 @@
 //   npm run deck -- looks specs/decks/combining-ratios.build.ts      the look card (one slide of each kind, every state; the repo is untouched)
 //   npm run deck -- build specs/decks/combining-ratios.build.ts --replace
 //   npm run deck -- review combining-ratios                          contact sheets of every slide: LOOK at them before showing the deck
-// Questions are about things (counters, fruit, pets, songs, books), not bare letters. The two worksheets are printed on A4 (File > Worksheets); their
-// slides show the answers (the worksheet slide on a click, then a slide of answers of its own).
+// Questions are about things (counters, fruit, pets, songs, books), not bare letters. The two worksheets are textbook-style (full sentences, one column),
+// printed on A4 (File > Worksheets); each has one slide, the answer key, shown on a click.
 import { Q, S } from "/src/decks/builder";
-import { pinnedSheetSlide } from "/src/decks/layouts";
+import { bookSheetProblems, bookSheetSlide, type BookSheet } from "/src/decks/bookSheet";
 import { SET1, SET2, SET3, WS1, WS2, type SetQ } from "/specs/decks/combining-ratios-sets";
 import { combineQuestion, solve, specFromInput, tableFor, type CombineInput } from "/src/tools/Proportion/ratioCombining";
-import type { CuratedQuestion, DeckElement, RatioTableSpec, Slide } from "/src/decks/types";
+import type { CuratedQuestion, RatioTableSpec, Slide } from "/src/decks/types";
 
 const ID = "combining-ratios";
 const T = "ratio-manipulation";
@@ -29,22 +29,30 @@ const BOARD_SOME = board({ names: ["pop", "rock", "jazz"], givens: [["pop", "roc
 must(BOARD_ONE.rows[BOARD_ONE.rows.length - 1].join(",") === "10,4,5" && BOARD_BOTH.rows[BOARD_BOTH.rows.length - 1].join(",") === "6,15,20", "the boards' answer rows");
 must(BOARD_SOME.headers.join(",") === "Pop,Jazz,Rock" && BOARD_SOME.rows[BOARD_SOME.rows.length - 1].join(",") === "3,10, ", "the leave-one-out board: pop : jazz = 6 : 20, divided by 2 to 3 : 10");
 
-// ---------- a printable worksheet: twelve questions, A4, 3 across and 4 down, pinned to the lesson; the slide is the answer key ----------
-// The questions are fixed (made by the tool's own code), so the printed sheet and its answers cannot change if a generator does. The instruction is said once, above the grid.
-function worksheet(id: string, title: string, qs: SetQ[], seed: number, brief: string): Slide {
-  must(qs.length === 12, `${id}: a worksheet is twelve, 3 x 4`);
-  const s = pinnedSheetSlide(id, T, { sub: "combiningRatios", level: qs[0].level }, qs.length, 3, title, seed);
-  const sheet = s.els.find((e) => e.kind === "worksheet") as Extract<DeckElement, { kind: "worksheet" }>;
-  // the instruction goes once in the printed title: a prompt would be printed in every cell and the sheet would not fit one page
-  sheet.pin = { title: `${title}. Combine the ratios; give each answer in its simplest form.`, paper: "A4", layout: "grid", borders: true, fontPx: 19 };
-  sheet.prompt = "";
-  const sig = JSON.stringify([sheet.tool, sheet.preset, sheet.count, sheet.seed ?? 1]);
-  sheet.frozen = { sig, questions: qs.map((q) => ({ ...combineQuestion(specFromInput(q.input), q.level, { short: true }), working: [], key: `${id}-${q.id}` })) };
-  return { ...s, brief };
+// ---------- the worksheets: textbook style, printed on A4 (File > Worksheets), the questions as full sentences in ONE column ----------
+// Each worksheet is two numbered questions of six lettered parts, as the Sharing in a ratio deck's book sheet is. The slide is the answer key, numbered as on
+// the paper and hidden until a click (A), so there is one slide for each worksheet and no second slide of answers. The questions are the fixed ones in
+// specs/decks/combining-ratios-sets.ts, written out as sentences ("Counters in a bag. The ratio of red to blue is 5 : 2 and ...").
+const sentence = (q: SetQ): string => {
+  const spec = specFromInput(q.input), nm = (i: number) => spec.names[i];
+  const said = spec.givens.map((g) => `the ratio of ${nm(g.a)} to ${nm(g.b)} is $${g.x} : ${g.y}$`);
+  const list = said.length === 2 ? `${said[0]} and ${said[1]}` : `${said.slice(0, -1).join(", ")} and ${said[said.length - 1]}`;
+  return `${q.input.intro} ${list.charAt(0).toUpperCase()}${list.slice(1)}. Write the ratio ${spec.order.map(nm).join(" : ")} in its simplest form.`;
+};
+const item = (q: SetQ) => ({ text: sentence(q), answer: `$${q.answer}$` });
+function sheetOf(id: string, title: string, qs: SetQ[], titles: [string, string], lastTip: string, brief: string): Slide {
+  must(qs.length === 12, `${id}: a worksheet is twelve, as two questions of six`);
+  const sheet: BookSheet = {
+    title, note: "Work in your book.", columns: 1,
+    parts: [
+      { id: "a", title: titles[0], tip: "Give each answer in its simplest form.", items: qs.slice(0, 6).map(item) },
+      { id: "b", title: titles[1], tip: `Give each answer in its simplest form. ${lastTip}`, items: qs.slice(6).map(item) },
+    ],
+  };
+  const problems = bookSheetProblems(sheet);
+  must(problems.length === 0, `${id}: ${problems.join("; ")}`);
+  return bookSheetSlide(id, sheet, T, { pinned: true, brief });
 }
-/** The answers on a slide of their own, big and numbered: one cell for each question of the worksheet. */
-const answers = (id: string, title: string, qs: SetQ[]): Slide =>
-  S.plainBook(id, qs.map((q, i) => ({ ...Q.open(`${id}-${q.id}`, T, q.level, `$${q.answer}$`, `$${q.answer}$`), title: `Answer ${String.fromCharCode(97 + i)}` })), 3, title, title);
 
 // a live generator slide on a context, mixing all the parts with some of them
 const GEN = { letters: false, context: true, allParts: true, someParts: true };
@@ -53,8 +61,8 @@ const BRIEF = {
   set1: "Joining ratios whose shared part already matches: the shared part is the part in both ratios, written once; a ratio written the other way round, the answer asked in another order, or only some of the parts asked for (the first and last, with the middle left out); and a stretch of three ratios.",
   set2: "Scaling one ratio so the shared part matches, then joining (and simplifying when what is asked divides). Which ratio to scale varies, as does the order the ratios are written, and some questions ask for the first and last only; the stretch has three ratios.",
   set3: "Scaling both ratios to a common multiple of shared parts that have no common factor. Mixed orders as before, with the first and last asked for on some (taken from the joined ratio, then divided on their own); the stretch joins three ratios in a chain, where scaling one link changes the next.",
-  ws1: "Twelve on an A4 sheet: one ratio scaled, with joining, simplifying and the first-and-last questions mixed in; the last question has three ratios. The slide shows the answers.",
-  ws2: "Twelve on an A4 sheet: both ratios scaled, with the earlier kinds mixed in; the last question has three ratios in a chain. The slide shows the answers.",
+  ws1: "Twelve questions in full sentences, in one column on two A4 pages (File > Worksheets): one ratio scaled, with joining, simplifying and the first-and-last questions mixed in; the last has three ratios. The slide is the answer key, on a click.",
+  ws2: "Twelve questions in full sentences, in one column on two A4 pages (File > Worksheets): both ratios scaled, with the earlier kinds mixed in; the last has three ratios in a chain. The slide is the answer key, on a click.",
 };
 
 const slides: Slide[] = [
@@ -94,8 +102,7 @@ const slides: Slide[] = [
     "Write science : maths : English.", "3 : 4 : 14"),
   { ...S.deliberate("cr-set-2", "Scale one ratio", items(SET2)), brief: BRIEF.set2 },
   S.general("cr-gen-2", "Whiteboards: scale one ratio", T, { sub: "combiningRatios", level: "level2", multiSelect: GEN }, 12, "The tool at Level 2, in a context, Any Order: one or two ratios scaled to a value the other already has; some ratios are not in simplest form."),
-  worksheet("cr-ws-1", "Worksheet 1: scaling one ratio", WS1, 21, BRIEF.ws1),
-  answers("cr-ans-1", "Worksheet 1: answers", WS1),
+  sheetOf("cr-sheet-1", "Worksheet 1: scaling one ratio", WS1, ["Scale one ratio", "Mixed questions"], "The last one has three ratios.", BRIEF.ws1),
   S.depth("cr-depth-1", T, "cr-add-gap", "Make B match"),
   S.depth("cr-depth-2", T, "cr-reorder", "Move the letters"),
 
@@ -109,8 +116,7 @@ const slides: Slide[] = [
   S.ratioTable("cr-board-some", "Only some of the parts", "The same ratios: write pop : jazz. Leave rock out, then simplify.", BOARD_SOME, "filled", true),
   { ...S.deliberate("cr-set-3", "Scale both ratios", items(SET3)), brief: BRIEF.set3 },
   S.general("cr-gen-3", "Whiteboards: scale both ratios", T, { sub: "combiningRatios", level: "level3", multiSelect: GEN }, 13, "The tool at Level 3, in a context, Any Order: every ratio scaled to a common multiple of shared parts that have no common factor; some questions ask for only some of the parts."),
-  worksheet("cr-ws-2", "Worksheet 2: scaling both ratios", WS2, 22, BRIEF.ws2),
-  answers("cr-ans-2", "Worksheet 2: answers", WS2),
+  sheetOf("cr-sheet-2", "Worksheet 2: scaling both ratios", WS2, ["Scale both ratios", "Mixed questions"], "The last one has three ratios in a chain.", BRIEF.ws2),
   S.depth("cr-depth-3", T, "cr-own-factor", "What goes wrong?"),
   S.depth("cr-depth-4", T, "cr-leave-out", "Leave one out"),
 
@@ -131,6 +137,6 @@ for (const q of [...SET1, ...SET2, ...SET3, ...WS1, ...WS2]) must(!!q.input.intr
 
 export default () => ({
   id: ID, title: "Combining ratios", strand: "Ratio & Proportion", tool: T, questionVersion: 2,
-  summary: "Combine ratios that share a part into one ratio. The shared part is the part in both ratios; scale so it is the same number in each, join, and give the answer in simplest form, or just the parts asked for (the first and last, leaving the middle out). Joining first, then scaling one ratio, then scaling both, in contexts, with order mixed in from the start, three ratios as the stretch in each set, and two printable worksheets whose slides show the answers.",
+  summary: "Combine ratios that share a part into one ratio. The shared part is the part in both ratios; scale so it is the same number in each, join, and give the answer in simplest form, or just the parts asked for (the first and last, leaving the middle out). Joining first, then scaling one ratio, then scaling both, in contexts, with order mixed in from the start, three ratios as the stretch in each set, and two textbook-style worksheets (full sentences, one column) whose slides are the answer keys.",
   slides,
 });
