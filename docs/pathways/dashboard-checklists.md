@@ -14,8 +14,9 @@
 - Decision and Further Mechanics chapter cards track Flashcards, Topic on a Page, Exam Question Generator, Subtools and Student Roadmap with labelled dots.
 - Tasks has one list with a Show completed option. Pathways shows the active developments.
 - Teaching decks have their own section outside the plan.
-- Cards show descriptions, progress and the area’s own tree. Task rows stay short.
-- Subtools and features have labels. Tasks have checkboxes.
+- The Site tree opens down to subtools. Each subtool has its own card for notes and tasks.
+- Progress is shown as a ring with the completed count beside it. Red numbered badges on tree rows show each card’s open tasks.
+- Cards hold the task checklists and completed tasks. Subtools and features have labels.
 - Add a task by name. Edit its name or overview on the card. Delete it from the card menu.
 - The Developing tools unlock covers the plan, Admin and the deck editor.
 - Codex verified read and write access on production and imported the active pathways and tasks.

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BlobPreconditionFailedError, get, head, put } from "@vercel/blob";
 import { GET, POST } from "../../api/project-plan";
 import { deletePlanTask, emptyPlan, isProjectPlan, makeNode } from "../../api/_projectPlan";
-import { chapterDeliverableIds, withCatalogue } from "../projectPlan/catalogue";
+import { chapterDeliverableIds, routesById, withCatalogue } from "../projectPlan/catalogue";
 
 vi.mock("@vercel/blob", async importOriginal => ({
   ...await importOriginal<typeof import("@vercel/blob")>(),
@@ -45,6 +45,24 @@ describe("shared project plan", () => {
     expect(initial.nodes.find(node => node.id === "spec:MB:exam")?.done).toBe(false);
     expect(initial.nodes.find(node => node.id === "spec:DD:roadmap")?.done).toBe(false);
     const edited = { ...initial, nodes: initial.nodes.map(node => node.id === "spec:MC:flashcards" ? { ...node, done: false } : node) };
+    expect(withCatalogue(edited)).toEqual(edited);
+  });
+
+  it("adds named subtool cards for both shells and preserves existing subtools and tasks", () => {
+    const manual = { ...makeNode("manual-subtool", "work-done", "Force and Distance", "branch"), classification: "subtool" as const };
+    const initial = withCatalogue({ ...plan, nodes: [...plan.nodes, manual] });
+    const cards = initial.nodes.filter(node => node.classification === "subtool");
+    expect(isProjectPlan(initial)).toBe(true);
+    expect(cards.filter(node => node.parent === "work-done")).toHaveLength(5);
+    expect(cards.find(node => node.id === manual.id)).toEqual(manual);
+    expect(initial.nodes.find(node => node.id === check.id)).toEqual(check);
+    for (const id of ["indices", "network-flows", "cpa-exam", "dimensional-analysis"]) {
+      expect(cards.filter(node => node.parent === id).length).toBeGreaterThan(1);
+    }
+    const card = cards.find(node => node.id === "subtool:network-flows:examLower")!;
+    expect(routesById.get(card.id)).toBe("/network-flows?tool=examLower&o_course=a&o_practice=exam");
+    const task = makeNode("subtool-task", card.id, "Review the example", "task");
+    const edited = { ...initial, nodes: [...initial.nodes, task] };
     expect(withCatalogue(edited)).toEqual(edited);
   });
 

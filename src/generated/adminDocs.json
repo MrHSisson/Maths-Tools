@@ -1215,8 +1215,9 @@
         "Decision and Further Mechanics chapter cards track Flashcards, Topic on a Page, Exam Question Generator, Subtools and Student Roadmap with labelled dots.",
         "Tasks has one list with a Show completed option. Pathways shows the active developments.",
         "Teaching decks have their own section outside the plan.",
-        "Cards show descriptions, progress and the area’s own tree. Task rows stay short.",
-        "Subtools and features have labels. Tasks have checkboxes.",
+        "The Site tree opens down to subtools. Each subtool has its own card for notes and tasks.",
+        "Progress is shown as a ring with the completed count beside it. Red numbered badges on tree rows show each card’s open tasks.",
+        "Cards hold the task checklists and completed tasks. Subtools and features have labels.",
         "Add a task by name. Edit its name or overview on the card. Delete it from the card menu.",
         "The Developing tools unlock covers the plan, Admin and the deck editor.",
         "Codex verified read and write access on production and imported the active pathways and tasks."
@@ -2628,6 +2629,7 @@
    "purpose": "Compare and order decimals and negative numbers, and learn to avoid the common slips.",
    "subTools": [
     {
+     "key": "compare",
      "name": "Compare",
      "purpose": "Say which of two numbers is bigger.",
      "levels": [
@@ -2637,6 +2639,7 @@
      ]
     },
     {
+     "key": "order",
      "name": "Order",
      "purpose": "Put a list of numbers in order.",
      "levels": [
@@ -2661,6 +2664,7 @@
    "purpose": "Work with indices: powers and roots, the laws of indices, zero, negative and fractional powers, and equations with a common base.",
    "subTools": [
     {
+     "key": "powersRoots",
      "name": "Powers & Roots",
      "purpose": "Work out squares, cubes, roots and other powers.",
      "levels": [
@@ -2670,6 +2674,7 @@
      ]
     },
     {
+     "key": "writingIndices",
      "name": "Writing Indices",
      "purpose": "Write numbers and roots as powers, and back again.",
      "levels": [
@@ -2679,6 +2684,7 @@
      ]
     },
     {
+     "key": "indexLaws",
      "name": "Index Laws",
      "purpose": "Simplify using the laws of indices.",
      "levels": [
@@ -2688,6 +2694,7 @@
      ]
     },
     {
+     "key": "specialPowers",
      "name": "Negative & Zero Indices",
      "purpose": "Use zero and negative indices.",
      "levels": [
@@ -2697,6 +2704,7 @@
      ]
     },
     {
+     "key": "fractionalIndices",
      "name": "Fractional Indices",
      "purpose": "Use fractional indices.",
      "levels": [
@@ -2706,6 +2714,7 @@
      ]
     },
     {
+     "key": "commonBase",
      "name": "Common Base",
      "purpose": "Solve equations by writing both sides with the same base.",
      "levels": [
@@ -2742,6 +2751,7 @@
    "purpose": "Work with numbers written in standard form: convert them, calculate with them, compare them and put them in order.",
    "subTools": [
     {
+     "key": "converting",
      "name": "Converting",
      "purpose": "Change between ordinary numbers and standard form.",
      "levels": [
@@ -2751,6 +2761,7 @@
      ]
     },
     {
+     "key": "multiplyDivide",
      "name": "Multiplying & Dividing",
      "purpose": "Multiply and divide numbers in standard form.",
      "levels": [
@@ -2760,6 +2771,7 @@
      ]
     },
     {
+     "key": "addSubtract",
      "name": "Adding & Subtracting",
      "purpose": "Add and subtract numbers in standard form.",
      "levels": [
@@ -2769,6 +2781,7 @@
      ]
     },
     {
+     "key": "comparing",
      "name": "Comparing & Ordering",
      "purpose": "Compare two numbers in standard form with < and >, then put a list of them in order.",
      "levels": [
@@ -2796,6 +2809,7 @@
    "purpose": "Multiply and divide by powers of 10 using a place value grid.",
    "subTools": [
     {
+     "key": "directCalc",
      "name": "Direct Calculation",
      "purpose": "Slide the digits along a place value grid.",
      "levels": [
@@ -2816,6 +2830,7 @@
    "purpose": "Round numbers to the nearest 10, 100 or 1000, to decimal places and to significant figures.",
    "subTools": [
     {
+     "key": "nearest",
      "name": "Nearest 10, 100, 1000",
      "purpose": "Round to the nearest 10, 100 or 1000.",
      "levels": [
@@ -2825,6 +2840,7 @@
      ]
     },
     {
+     "key": "dp",
      "name": "Decimal Places",
      "purpose": "Round to a number of decimal places.",
      "levels": [
@@ -2834,6 +2850,7 @@
      ]
     },
     {
+     "key": "identifySf",
      "name": "Identify Sig. Figs",
      "purpose": "Find the significant figures in a number.",
      "levels": [
@@ -2843,6 +2860,7 @@
      ]
     },
     {
+     "key": "sf",
      "name": "Significant Figures",
      "purpose": "Round to a number of significant figures.",
      "levels": [
@@ -2879,6 +2897,7 @@
    "purpose": "Estimate answers by rounding each number first.",
    "subTools": [
     {
+     "key": "estimation",
      "name": "Estimation",
      "purpose": "Round each number to 1 significant figure, then calculate.",
      "levels": [
@@ -2888,6 +2907,7 @@
      ]
     },
     {
+     "key": "orderOfOperations",
      "name": "Order of Operations",
      "purpose": "Round every number to 1 significant figure, then work the rounded expression in the order of operations.",
      "levels": [
@@ -2924,6 +2944,7 @@
    "purpose": "Add and subtract positive and negative numbers on a number line.",
    "subTools": [
     {
+     "key": "addSub",
      "name": "Adding & Subtracting Integers",
      "purpose": "Add and subtract whole numbers, shown as jumps on a number line.",
      "levels": [
@@ -2939,6 +2960,7 @@
    "purpose": "Add and subtract decimals using a place value table.",
    "subTools": [
     {
+     "key": "add",
      "name": "Adding",
      "purpose": "Line up the decimal points and add column by column.",
      "levels": [
@@ -2948,6 +2970,7 @@
      ]
     },
     {
+     "key": "subtract",
      "name": "Subtracting",
      "purpose": "Line up the decimal points and subtract column by column.",
      "levels": [
@@ -2963,6 +2986,7 @@
    "purpose": "Work out expressions in the right order (BIDMAS), and spot or fix mistakes.",
    "subTools": [
     {
+     "key": "evaluate",
      "name": "Evaluate",
      "purpose": "Work out an expression in the right order.",
      "levels": [
@@ -2972,6 +2996,7 @@
      ]
     },
     {
+     "key": "fixIt",
      "name": "Spot the Mistake",
      "purpose": "Find and correct the mistake in a worked answer.",
      "levels": [
@@ -3008,6 +3033,7 @@
    "purpose": "Add and subtract fractions and mixed numbers.",
    "subTools": [
     {
+     "key": "fractions",
      "name": "Fractions",
      "purpose": "Add and subtract fractions.",
      "levels": [
@@ -3017,6 +3043,7 @@
      ]
     },
     {
+     "key": "mixedNumbers",
      "name": "Mixed Numbers",
      "purpose": "Add and subtract mixed numbers.",
      "levels": [
@@ -3032,6 +3059,7 @@
    "purpose": "Multiply and divide fractions and mixed numbers.",
    "subTools": [
     {
+     "key": "multFractions",
      "name": "Fractions",
      "purpose": "Multiply and divide fractions.",
      "levels": [
@@ -3041,6 +3069,7 @@
      ]
     },
     {
+     "key": "multMixed",
      "name": "Mixed Numbers",
      "purpose": "Multiply and divide mixed numbers.",
      "levels": [
@@ -3056,6 +3085,7 @@
    "purpose": "Find percentages of amounts, percentage change and reverse percentages.",
    "subTools": [
     {
+     "key": "findingPercentages",
      "name": "Finding Percentages",
      "purpose": "Find a percentage of an amount.",
      "levels": [
@@ -3065,6 +3095,7 @@
      ]
     },
     {
+     "key": "percentageChange",
      "name": "Percentage Change",
      "purpose": "Increase or decrease an amount by a percentage.",
      "levels": [
@@ -3074,6 +3105,7 @@
      ]
     },
     {
+     "key": "reversePercentages",
      "name": "Reverse Percentages",
      "purpose": "Work back to the original amount after a percentage change.",
      "levels": [
@@ -3089,6 +3121,7 @@
    "purpose": "Spot like terms and simplify expressions by collecting them.",
    "subTools": [
     {
+     "key": "subtool1",
      "name": "Spot the Like Term",
      "purpose": "Pick out which terms are like terms: the same letter to the same power.",
      "levels": [
@@ -3098,6 +3131,7 @@
      ]
     },
     {
+     "key": "subtool2",
      "name": "Single Variable",
      "purpose": "Collect like terms in expressions with one letter.",
      "levels": [
@@ -3107,6 +3141,7 @@
      ]
     },
     {
+     "key": "subtool3",
      "name": "Multiple Variables",
      "purpose": "Collect like terms in expressions with two or more letters.",
      "levels": [
@@ -3122,6 +3157,7 @@
    "purpose": "Multiply out brackets, from a single bracket to a pair of brackets.",
    "subTools": [
     {
+     "key": "expand",
      "name": "Expand Single",
      "purpose": "Multiply a single bracket out.",
      "levels": [
@@ -3131,6 +3167,7 @@
      ]
     },
     {
+     "key": "simplify",
      "name": "Expand & Simplify",
      "purpose": "Expand two brackets that are added or subtracted, then collect like terms.",
      "levels": [
@@ -3140,6 +3177,7 @@
      ]
     },
     {
+     "key": "double",
      "name": "Expand Double",
      "purpose": "Multiply out two brackets, such as (x + a)(x + b).",
      "levels": [
@@ -3155,6 +3193,7 @@
    "purpose": "Simplify and calculate with surds, including expanding brackets and rationalising the denominator.",
    "subTools": [
     {
+     "key": "simplify",
      "name": "Simplifying Surds",
      "purpose": "Write a surd with the smallest possible number under the root.",
      "levels": [
@@ -3164,6 +3203,7 @@
      ]
     },
     {
+     "key": "addSub",
      "name": "Adding & Subtracting",
      "purpose": "Add and subtract surds by simplifying, then combining like surds.",
      "levels": [
@@ -3173,6 +3213,7 @@
      ]
     },
     {
+     "key": "multiplyDivide",
      "name": "Multiplying & Dividing",
      "purpose": "Multiply and divide surds.",
      "levels": [
@@ -3182,6 +3223,7 @@
      ]
     },
     {
+     "key": "expand",
      "name": "Expanding Brackets",
      "purpose": "Expand brackets that contain surds.",
      "levels": [
@@ -3191,6 +3233,7 @@
      ]
     },
     {
+     "key": "rationalise",
      "name": "Rationalising the Denominator",
      "purpose": "Remove the surd from the bottom of a fraction.",
      "levels": [
@@ -3211,6 +3254,7 @@
    "purpose": "Solve linear equations where the unknown appears on both sides.",
    "subTools": [
     {
+     "key": "equations",
      "name": "Unknowns on Both Sides",
      "purpose": "Collect the x terms and the numbers to solve equations like ax + b = cx + d.",
      "levels": [
@@ -3226,6 +3270,7 @@
    "purpose": "Solve pairs of simultaneous equations by elimination.",
    "subTools": [
     {
+     "key": "elimination",
      "name": "Elimination",
      "purpose": "Add or subtract equations whose matching terms already line up.",
      "levels": [
@@ -3235,6 +3280,7 @@
      ]
     },
     {
+     "key": "scaling",
      "name": "Factor Scaling",
      "purpose": "Multiply one equation by a whole number so the terms match, then eliminate.",
      "levels": [
@@ -3244,6 +3290,7 @@
      ]
     },
     {
+     "key": "lcm",
      "name": "LCM Scaling",
      "purpose": "Multiply both equations so the terms reach their lowest common multiple, then eliminate.",
      "levels": [
@@ -3253,6 +3300,7 @@
      ]
     },
     {
+     "key": "worded",
      "name": "Forming & Solving",
      "purpose": "Turn a word problem into two equations, then solve them.",
      "levels": [
@@ -3268,6 +3316,7 @@
    "purpose": "Solve simultaneous equations by substitution, including when one equation is a curve.",
    "subTools": [
     {
+     "key": "linear",
      "name": "Linear",
      "purpose": "Substitute one linear equation into the other.",
      "levels": [
@@ -3277,6 +3326,7 @@
      ]
     },
     {
+     "key": "factorising",
      "name": "Non-Linear (Factorising)",
      "purpose": "Solve a line and a curve where the quadratic factorises.",
      "levels": [
@@ -3286,6 +3336,7 @@
      ]
     },
     {
+     "key": "formula",
      "name": "Non-Linear (Formula)",
      "purpose": "Solve a line and a curve using the quadratic formula.",
      "levels": [
@@ -3306,6 +3357,7 @@
    "purpose": "Write quadratics in completed-square form, and use it to solve them and find turning points.",
    "subTools": [
     {
+     "key": "completing",
      "name": "Completing the Square",
      "purpose": "Rewrite a quadratic in the form a(x + p)² + q.",
      "levels": [
@@ -3315,6 +3367,7 @@
      ]
     },
     {
+     "key": "roots",
      "name": "Finding Roots",
      "purpose": "Solve a quadratic by completing the square.",
      "levels": [
@@ -3324,6 +3377,7 @@
      ]
     },
     {
+     "key": "turning",
      "name": "Turning Points",
      "purpose": "Find the turning point of a quadratic from its completed-square form.",
      "levels": [
@@ -3339,6 +3393,7 @@
    "purpose": "Use iterative formulae to find roots of equations.",
    "subTools": [
     {
+     "key": "numerical",
      "name": "Numerical Processing",
      "purpose": "Apply an iterative formula again and again from a starting value.",
      "levels": [
@@ -3348,6 +3403,7 @@
      ]
     },
     {
+     "key": "rearranging",
      "name": "Rearranging & Solving",
      "purpose": "Rearrange an equation into an iterative formula.",
      "levels": [
@@ -3357,6 +3413,7 @@
      ]
     },
     {
+     "key": "verification",
      "name": "Root Verification",
      "purpose": "Show a root lies in an interval by checking the sign change.",
      "levels": [
@@ -3372,6 +3429,7 @@
    "purpose": "Use coordinates to find gradients, line equations and missing values.",
    "subTools": [
     {
+     "key": "gradient",
      "name": "Gradients",
      "purpose": "Find the gradient between two points.",
      "levels": [
@@ -3381,6 +3439,7 @@
      ]
     },
     {
+     "key": "equation",
      "name": "Line Equations",
      "purpose": "Find the equation of a line from two points.",
      "levels": [
@@ -3390,6 +3449,7 @@
      ]
     },
     {
+     "key": "missing",
      "name": "Missing Values",
      "purpose": "Find a missing coordinate or value on a line.",
      "levels": [
@@ -3405,6 +3465,7 @@
    "purpose": "Find a fraction of an amount, and write one amount as a fraction of another.",
    "subTools": [
     {
+     "key": "findFraction",
      "name": "Finding Amounts",
      "purpose": "Find a fraction of an amount.",
      "levels": [
@@ -3414,6 +3475,7 @@
      ]
     },
     {
+     "key": "worded",
      "name": "Finding Amounts (Worded)",
      "purpose": "Find a fraction of an amount in a word problem.",
      "levels": [
@@ -3423,6 +3485,7 @@
      ]
     },
     {
+     "key": "asFraction",
      "name": "Expressing as a Fraction",
      "purpose": "Write one amount as a fraction of another.",
      "levels": [
@@ -3438,6 +3501,7 @@
    "purpose": "Write, simplify and scale ratios, and change between ratios and fractions.",
    "subTools": [
     {
+     "key": "simplifying",
      "name": "Simplifying",
      "purpose": "Divide every part of a ratio by a common factor.",
      "levels": [
@@ -3447,6 +3511,7 @@
      ]
     },
     {
+     "key": "equivalentRatios",
      "name": "Equivalent Ratios",
      "purpose": "Build a ratio that is equivalent by scaling.",
      "levels": [
@@ -3456,6 +3521,7 @@
      ]
     },
     {
+     "key": "combiningRatios",
      "name": "Combining Ratios",
      "purpose": "Join ratios that share a part into one ratio.",
      "levels": [
@@ -3465,6 +3531,7 @@
      ]
     },
     {
+     "key": "formingRatios",
      "name": "Forming Ratios",
      "purpose": "Write a ratio from counts, totals or clues.",
      "levels": [
@@ -3474,6 +3541,7 @@
      ]
     },
     {
+     "key": "fractionToRatio",
      "name": "Fraction to Ratio",
      "purpose": "Turn fractions into a ratio.",
      "levels": [
@@ -3483,6 +3551,7 @@
      ]
     },
     {
+     "key": "ratioToFraction",
      "name": "Ratio to Fraction",
      "purpose": "Turn a ratio into fractions: of the total, of a part, or a mixture.",
      "levels": [
@@ -3519,6 +3588,7 @@
    "purpose": "Share an amount in a ratio of two or three parts: from the total, from one known share, or from a difference.",
    "subTools": [
     {
+     "key": "sharing",
      "name": "Sharing",
      "purpose": "Share a total in a ratio.",
      "levels": [
@@ -3528,6 +3598,7 @@
      ]
     },
     {
+     "key": "known",
      "name": "Known",
      "purpose": "One person's share is given: find the total or the other share.",
      "levels": [
@@ -3537,6 +3608,7 @@
      ]
     },
     {
+     "key": "difference",
      "name": "Given Difference",
      "purpose": "The difference between two shares is given: find a share or the total.",
      "levels": [
@@ -3546,6 +3618,7 @@
      ]
     },
     {
+     "key": "mixed",
      "name": "Mixed",
      "purpose": "A mix of all three kinds of problem.",
      "levels": [
@@ -3574,6 +3647,7 @@
    "purpose": "Scale recipes up and down, and find the most you can make from the ingredients you have.",
    "subTools": [
     {
+     "key": "linearScaling",
      "name": "Linear Scaling",
      "purpose": "Scale a recipe to a different number of servings.",
      "levels": [
@@ -3583,6 +3657,7 @@
      ]
     },
     {
+     "key": "constraints",
      "name": "Constraints",
      "purpose": "Work out how many servings you can make when an ingredient runs out.",
      "levels": [
@@ -3603,6 +3678,7 @@
    "purpose": "Compare two prices and decide which is better value.",
    "subTools": [
     {
+     "key": "unitCost",
      "name": "Unit Cost",
      "purpose": "Work out the cost per unit to compare two packs.",
      "levels": [
@@ -3612,6 +3688,7 @@
      ]
     },
     {
+     "key": "specialOffers",
      "name": "Special Offers",
      "purpose": "Compare special offers.",
      "levels": [
@@ -3627,6 +3704,7 @@
    "purpose": "Find speed, distance or time using a ratio table or a decimal method.",
    "subTools": [
     {
+     "key": "speed",
      "name": "Speed",
      "purpose": "Find an average speed from a distance and a time.",
      "levels": [
@@ -3636,6 +3714,7 @@
      ]
     },
     {
+     "key": "distance",
      "name": "Distance",
      "purpose": "Find a distance from a speed and a time.",
      "levels": [
@@ -3645,6 +3724,7 @@
      ]
     },
     {
+     "key": "time",
      "name": "Time",
      "purpose": "Find a time from a distance and a speed.",
      "levels": [
@@ -3654,6 +3734,7 @@
      ]
     },
     {
+     "key": "mixed",
      "name": "Mixed",
      "purpose": "A mix of speed, distance and time questions.",
      "levels": [
@@ -3682,6 +3763,7 @@
    "purpose": "Find missing angles using angle facts: right angles, straight lines, around a point and vertically opposite.",
    "subTools": [
     {
+     "key": "rightAngle",
      "name": "Right Angle",
      "purpose": "Angles in a right angle add up to 90°.",
      "levels": [
@@ -3691,6 +3773,7 @@
      ]
     },
     {
+     "key": "straightLine",
      "name": "Straight Line",
      "purpose": "Angles on a straight line add up to 180°.",
      "levels": [
@@ -3700,6 +3783,7 @@
      ]
     },
     {
+     "key": "aroundPoint",
      "name": "Around a Point",
      "purpose": "Angles around a point add up to 360°.",
      "levels": [
@@ -3709,6 +3793,7 @@
      ]
     },
     {
+     "key": "verticallyOpposite",
      "name": "Vertically Opposite",
      "purpose": "Vertically opposite angles are equal.",
      "levels": [
@@ -3718,6 +3803,7 @@
      ]
     },
     {
+     "key": "mixed",
      "name": "Mixed Practice",
      "purpose": "A mix of all the angle facts.",
      "levels": [
@@ -3733,6 +3819,7 @@
    "purpose": "Find missing angles in triangles.",
    "subTools": [
     {
+     "key": "anglesInTriangle",
      "name": "Angles in a Triangle",
      "purpose": "Use the angles of a triangle to find a missing angle.",
      "levels": [
@@ -3748,6 +3835,7 @@
    "purpose": "Find missing angles in quadrilaterals.",
    "subTools": [
     {
+     "key": "anglesInQuad",
      "name": "Angles in a Quadrilateral",
      "purpose": "Use the properties of quadrilaterals to find missing angles.",
      "levels": [
@@ -3763,6 +3851,7 @@
    "purpose": "Find missing angles where a line crosses parallel lines, and give the reason.",
    "subTools": [
     {
+     "key": "parallelLines",
      "name": "Angles in Parallel Lines",
      "purpose": "Use the parallel-line angle rules: corresponding, alternate and co-interior.",
      "levels": [
@@ -3778,6 +3867,7 @@
    "purpose": "Read and give bearings from a diagram.",
    "subTools": [
     {
+     "key": "identify",
      "name": "Identify a Bearing",
      "purpose": "Find the bearing of one point from another.",
      "levels": [
@@ -3798,6 +3888,7 @@
    "purpose": "Find the perimeter and area of shapes, from counting squares to rectilinear shapes and algebra.",
    "subTools": [
     {
+     "key": "grid",
      "name": "Counting on a Grid",
      "purpose": "Count the length round a shape and the squares inside it.",
      "levels": [
@@ -3807,6 +3898,7 @@
      ]
     },
     {
+     "key": "shapes",
      "name": "Standard Shapes",
      "purpose": "Use side lengths and heights to find perimeter and area, or to find a missing length.",
      "levels": [
@@ -3816,6 +3908,7 @@
      ]
     },
     {
+     "key": "compound",
      "name": "Rectilinear Shapes",
      "purpose": "Find the perimeter and area of shapes made from rectangles.",
      "levels": [
@@ -3825,6 +3918,7 @@
      ]
     },
     {
+     "key": "algebraic",
      "name": "With Algebra",
      "purpose": "Write and use perimeter and area with sides in terms of x.",
      "levels": [
@@ -3853,6 +3947,7 @@
    "purpose": "Work with circles: circumference, area and sectors.",
    "subTools": [
     {
+     "key": "circumference",
      "name": "Circumference",
      "purpose": "Find the circumference of a circle.",
      "levels": [
@@ -3862,6 +3957,7 @@
      ]
     },
     {
+     "key": "area",
      "name": "Area",
      "purpose": "Find the area of a circle.",
      "levels": [
@@ -3871,6 +3967,7 @@
      ]
     },
     {
+     "key": "sectors",
      "name": "Sectors",
      "purpose": "Find the arc length and area of part of a circle.",
      "levels": [
@@ -3935,6 +4032,7 @@
    "purpose": "Use the factor theorem to test factors, factorise polynomials and solve f(x) = 0.",
    "subTools": [
     {
+     "key": "y12",
      "name": "Year 12 · (x − c)",
      "purpose": "Work with factors of the form (x − c).",
      "levels": [
@@ -3944,6 +4042,7 @@
      ]
     },
     {
+     "key": "y13",
      "name": "Year 13 · (ax − b)",
      "purpose": "Work with factors of the form (ax − b), where x has a coefficient.",
      "levels": [
@@ -3976,6 +4075,7 @@
    "purpose": "Solve sin, cos and tan equations in a stated range, in degrees or radians, finding every solution, with a graph that builds up beside the working.",
    "subTools": [
     {
+     "key": "solve",
      "name": "Solve",
      "purpose": "Find every solution of a trig equation in a given range.",
      "levels": [
@@ -4000,6 +4100,7 @@
    "purpose": "Split an algebraic fraction into partial fractions.",
    "subTools": [
     {
+     "key": "two",
      "name": "Two fractions",
      "purpose": "Split a fraction with two brackets on the bottom.",
      "levels": [
@@ -4009,6 +4110,7 @@
      ]
     },
     {
+     "key": "three",
      "name": "Three fractions",
      "purpose": "Split a fraction with three brackets on the bottom.",
      "levels": [
@@ -4018,6 +4120,7 @@
      ]
     },
     {
+     "key": "divide",
      "name": "Divide first",
      "purpose": "Divide first when the top is too big, then split what is left.",
      "levels": [
@@ -4054,6 +4157,7 @@
    "purpose": "Expand (a + bx)ⁿ with the binomial series, including negative and fractional powers, and use it for fractions, ranges of validity and approximations.",
    "subTools": [
     {
+     "key": "expand",
      "name": "Expand (a + bx)ⁿ",
      "purpose": "Write out the first terms of (a + bx)ⁿ for any power n.",
      "levels": [
@@ -4063,6 +4167,7 @@
      ]
     },
     {
+     "key": "one",
      "name": "Fractions: one bracket",
      "purpose": "Expand a fraction with one bracket on the bottom by writing it as a power.",
      "levels": [
@@ -4072,6 +4177,7 @@
      ]
     },
     {
+     "key": "power",
      "name": "Power of a fraction",
      "purpose": "Expand a fraction whose bottom bracket is raised to a power.",
      "levels": [
@@ -4081,6 +4187,7 @@
      ]
     },
     {
+     "key": "partial",
      "name": "With partial fractions",
      "purpose": "Split a fraction into partial fractions, then expand each part.",
      "levels": [
@@ -4090,6 +4197,7 @@
      ]
     },
     {
+     "key": "range",
      "name": "Range of validity",
      "purpose": "State the values of x for which an expansion works.",
      "levels": [
@@ -4099,6 +4207,7 @@
      ]
     },
     {
+     "key": "unknown",
      "name": "Find the unknown",
      "purpose": "Use a given coefficient to find an unknown constant.",
      "levels": [
@@ -4108,6 +4217,7 @@
      ]
     },
     {
+     "key": "approx",
      "name": "Approximation",
      "purpose": "Use the first few terms to estimate a value.",
      "levels": [
@@ -4141,6 +4251,26 @@
    ]
   },
   "minimum-spanning-tree": {
+   "subTools": [
+    {
+     "key": "kruskal",
+     "name": "Kruskal's algorithm",
+     "purpose": "Add the cheapest edges that make no cycle",
+     "levels": []
+    },
+    {
+     "key": "primNetwork",
+     "name": "Prim's algorithm",
+     "purpose": "Grow the tree from one vertex on the network",
+     "levels": []
+    },
+    {
+     "key": "primMatrix",
+     "name": "Prim's on a table",
+     "purpose": "Grow the tree from a distance table",
+     "levels": []
+    }
+   ],
    "changes": [
     {
      "date": "2026-11-13",
@@ -4149,6 +4279,32 @@
    ]
   },
   "travelling-salesperson": {
+   "subTools": [
+    {
+     "key": "upper",
+     "name": "Nearest neighbour",
+     "purpose": "Build a tour for an upper bound",
+     "levels": []
+    },
+    {
+     "key": "lower",
+     "name": "Lower bound",
+     "purpose": "Delete a vertex and use a minimum spanning tree",
+     "levels": []
+    },
+    {
+     "key": "bounds",
+     "name": "Both bounds",
+     "purpose": "Find the upper and lower bound together",
+     "levels": []
+    },
+    {
+     "key": "table",
+     "name": "Table of least distances",
+     "purpose": "Fill in the shortest distance between every pair",
+     "levels": []
+    }
+   ],
    "changes": [
     {
      "date": "2026-10-09",
@@ -4173,6 +4329,26 @@
    ]
   },
   "route-inspection": {
+   "subTools": [
+    {
+     "key": "classify",
+     "name": "Degrees & type",
+     "purpose": "Find the odd vertices and say what kind of route is possible",
+     "levels": []
+    },
+    {
+     "key": "closed",
+     "name": "Closed route",
+     "purpose": "Pair up the odd vertices to find the shortest closed route",
+     "levels": []
+    },
+    {
+     "key": "open",
+     "name": "Start and finish",
+     "purpose": "Choose where to start and finish for the shortest route",
+     "levels": []
+    }
+   ],
    "changes": [
     {
      "date": "2026-10-13",
@@ -4189,6 +4365,74 @@
    ]
   },
   "cpa-exam": {
+   "subTools": [
+    {
+     "key": "exAsAny",
+     "name": "Any AS exam question",
+     "purpose": "A mixed multi-part AS question",
+     "levels": []
+    },
+    {
+     "key": "exBuild",
+     "name": "Network, then a change or a claim",
+     "purpose": "Table to network, then a change or a claim",
+     "levels": []
+    },
+    {
+     "key": "exClaim",
+     "name": "Times and Glyn's claim",
+     "purpose": "Times, critical activities, Glyn's claim",
+     "levels": []
+    },
+    {
+     "key": "exChange",
+     "name": "Effect of a change",
+     "purpose": "A completed network and the effect of a change",
+     "levels": []
+    },
+    {
+     "key": "exClock",
+     "name": "Clock times and a second project",
+     "purpose": "Table, times, clock finish, second project",
+     "levels": []
+    },
+    {
+     "key": "exAlAny",
+     "name": "Any A-level exam question",
+     "purpose": "A mixed multi-part A-level question",
+     "levels": []
+    },
+    {
+     "key": "exCascade",
+     "name": "Times and a cascade/Gantt chart",
+     "purpose": "Times, a cascade chart, removing an activity",
+     "levels": []
+    },
+    {
+     "key": "exTable",
+     "name": "Table, histogram and levelling",
+     "purpose": "Table, histogram and a worker limit",
+     "levels": []
+    },
+    {
+     "key": "exHist",
+     "name": "Histogram and levelling",
+     "purpose": "Histogram, then levelling with a limit",
+     "levels": []
+    },
+    {
+     "key": "exShorten",
+     "name": "Which to shorten and a limitation",
+     "purpose": "Which to reduce, and a limitation",
+     "levels": []
+    },
+    {
+     "key": "exAlloc",
+     "name": "Levelling and worker allocation *",
+     "purpose": "Levelling, then who does what (legacy spec only)",
+     "levels": []
+    }
+   ],
    "changes": [
     {
      "date": "2026-11-26",
@@ -4197,6 +4441,20 @@
    ]
   },
   "cpa-networks": {
+   "subTools": [
+    {
+     "key": "network",
+     "name": "Network from a table",
+     "purpose": "Draw the network from a precedence table",
+     "levels": []
+    },
+    {
+     "key": "table",
+     "name": "Table from a network",
+     "purpose": "Read the precedence table off a network",
+     "levels": []
+    }
+   ],
    "changes": [
     {
      "date": "2026-11-26",
@@ -4205,6 +4463,38 @@
    ]
   },
   "cpa-times": {
+   "subTools": [
+    {
+     "key": "forward",
+     "name": "Forward pass",
+     "purpose": "Earliest start times and the minimum time",
+     "levels": []
+    },
+    {
+     "key": "backward",
+     "name": "Backward pass",
+     "purpose": "Latest finish times from the earliest starts",
+     "levels": []
+    },
+    {
+     "key": "full",
+     "name": "Full analysis",
+     "purpose": "Forward and backward pass, critical path",
+     "levels": []
+    },
+    {
+     "key": "floatPaths",
+     "name": "Float and critical paths",
+     "purpose": "Float, every critical path, which starts first",
+     "levels": []
+    },
+    {
+     "key": "unknown",
+     "name": "Missing time",
+     "purpose": "Find a missing time or box value",
+     "levels": []
+    }
+   ],
    "changes": [
     {
      "date": "2026-11-26",
@@ -4213,6 +4503,32 @@
    ]
   },
   "cpa-changes": {
+   "subTools": [
+    {
+     "key": "change",
+     "name": "Delays and changes",
+     "purpose": "A delay, a quicker or removed activity",
+     "levels": []
+    },
+    {
+     "key": "reason",
+     "name": "Explain and justify",
+     "purpose": "Explain a change, judge a claim",
+     "levels": []
+    },
+    {
+     "key": "shorten",
+     "name": "Which to shorten",
+     "purpose": "Which one activity to reduce",
+     "levels": []
+    },
+    {
+     "key": "reasonA",
+     "name": "Limits of the model",
+     "purpose": "A limitation of the model and its effect",
+     "levels": []
+    }
+   ],
    "changes": [
     {
      "date": "2026-11-26",
@@ -4221,6 +4537,32 @@
    ]
   },
   "cpa-charts": {
+   "subTools": [
+    {
+     "key": "cascade",
+     "name": "Cascade/Gantt chart",
+     "purpose": "Draw the chart, floats dashed",
+     "levels": []
+    },
+    {
+     "key": "histogram",
+     "name": "Resource histogram",
+     "purpose": "Workers needed over time",
+     "levels": []
+    },
+    {
+     "key": "level",
+     "name": "Resource levelling",
+     "purpose": "A limit on the workers: the new time",
+     "levels": []
+    },
+    {
+     "key": "alloc",
+     "name": "Worker allocation *",
+     "purpose": "Who does which activity (legacy spec only)",
+     "levels": []
+    }
+   ],
    "changes": [
     {
      "date": "2026-11-26",
@@ -4229,6 +4571,140 @@
    ]
   },
   "network-flows": {
+   "subTools": [
+    {
+     "key": "initialFind",
+     "name": "Find a flow",
+     "purpose": "Build a valid flow from scratch",
+     "levels": []
+    },
+    {
+     "key": "missingFlow",
+     "name": "Missing flow",
+     "purpose": "Flow in = flow out to find an arc",
+     "levels": []
+    },
+    {
+     "key": "potentials",
+     "name": "Flow from potentials",
+     "purpose": "Work out the potential on each arc",
+     "levels": []
+    },
+    {
+     "key": "augment",
+     "name": "Augment flow",
+     "purpose": "Find a flow-augmenting path",
+     "levels": []
+    },
+    {
+     "key": "cutValue",
+     "name": "Cut values",
+     "purpose": "Add up the capacity of a cut",
+     "levels": []
+    },
+    {
+     "key": "cutTable",
+     "name": "Table of cuts",
+     "purpose": "The value of every cut in a list",
+     "levels": []
+    },
+    {
+     "key": "maxInspect",
+     "name": "Max flow by inspection",
+     "purpose": "Find the maximum flow by inspection",
+     "levels": []
+    },
+    {
+     "key": "maxCut",
+     "name": "Max flow = min cut",
+     "purpose": "Show a maximum flow with a minimum cut",
+     "levels": []
+    },
+    {
+     "key": "maxFlow",
+     "name": "Max flow & min cut",
+     "purpose": "Maximum flow and the minimum cut",
+     "levels": []
+    },
+    {
+     "key": "nodeCap",
+     "name": "Node capacities",
+     "purpose": "A limit on the flow through a vertex",
+     "levels": []
+    },
+    {
+     "key": "superAS",
+     "name": "Supersource / supersink",
+     "purpose": "Several sources or sinks into one",
+     "levels": []
+    },
+    {
+     "key": "superST",
+     "name": "Supersource / supersink",
+     "purpose": "Several sources or sinks into one",
+     "levels": []
+    },
+    {
+     "key": "reason",
+     "name": "Explain and justify",
+     "purpose": "Reason about flows, cuts and claims in words",
+     "levels": []
+    },
+    {
+     "key": "examAny",
+     "name": "Any exam question",
+     "purpose": "A mixed multi-part question",
+     "levels": []
+    },
+    {
+     "key": "examCut",
+     "name": "Cuts and bounds",
+     "purpose": "Value of a cut and the bound it gives",
+     "levels": []
+    },
+    {
+     "key": "examFlow",
+     "name": "Flow in = flow out",
+     "purpose": "Missing flows, then prove a maximum",
+     "levels": []
+    },
+    {
+     "key": "examSuper",
+     "name": "Supersource / supersink",
+     "purpose": "Add a supersource / supersink, then a cut",
+     "levels": []
+    },
+    {
+     "key": "examTable",
+     "name": "Table of cuts",
+     "purpose": "Every cut, the maximum flow, a flow that gives it",
+     "levels": []
+    },
+    {
+     "key": "examAug",
+     "name": "Augment and prove",
+     "purpose": "Potentials, augment, prove, comment",
+     "levels": []
+    },
+    {
+     "key": "examAugSuper",
+     "name": "Supersink, augment and prove",
+     "purpose": "Add the supersink first, then augment",
+     "levels": []
+    },
+    {
+     "key": "examLower",
+     "name": "Lower capacities, claims and upgrades",
+     "purpose": "Cuts with minimum capacities, claims",
+     "levels": []
+    },
+    {
+     "key": "examForced",
+     "name": "Forced flows, then augment",
+     "purpose": "Two figures: forced arcs, then augmentation",
+     "levels": []
+    }
+   ],
    "changes": [
     {
      "date": "2026-10-19",
@@ -4256,6 +4732,7 @@
    "purpose": "Find the best mixed strategy and the value of a zero-sum game from its payoff table.",
    "subTools": [
     {
+     "key": "mixed",
      "name": "Mixed Strategies",
      "purpose": "Find Rose's best mix and the value of the game.",
      "levels": [
@@ -4268,6 +4745,20 @@
    "changes": []
   },
   "lp-formulate": {
+   "subTools": [
+    {
+     "key": "constraint",
+     "name": "Write a constraint",
+     "purpose": "One constraint from a short situation",
+     "levels": []
+    },
+    {
+     "key": "problem",
+     "name": "Formulate a problem",
+     "purpose": "The variables, the objective and every constraint",
+     "levels": []
+    }
+   ],
    "changes": [
     {
      "date": "2026-11-28",
@@ -4292,6 +4783,38 @@
    ]
   },
   "lp-simplex": {
+   "subTools": [
+    {
+     "key": "setup",
+     "name": "Set up the tableau",
+     "purpose": "Slack variables, equations and the initial tableau",
+     "levels": []
+    },
+    {
+     "key": "solve",
+     "name": "Solve a problem",
+     "purpose": "The whole simplex algorithm, or one iteration of it",
+     "levels": []
+    },
+    {
+     "key": "forms",
+     "name": "Non-standard problems",
+     "purpose": "Lower bounds, minimise, ≥ constraints and equalities",
+     "levels": []
+    },
+    {
+     "key": "interpret",
+     "name": "Read a tableau",
+     "purpose": "Optimal? The values, the binding constraints",
+     "levels": []
+    },
+    {
+     "key": "practical",
+     "name": "Is it practical?",
+     "purpose": "Whole numbers: why the optimum fails, and the best practical plan",
+     "levels": []
+    }
+   ],
    "changes": [
     {
      "date": "2026-11-29",
@@ -4316,6 +4839,32 @@
    ]
   },
   "lp-graphical": {
+   "subTools": [
+    {
+     "key": "region",
+     "name": "Draw the region",
+     "purpose": "Draw the lines, shade out, label R and find the vertices",
+     "levels": []
+    },
+    {
+     "key": "solve",
+     "name": "Solve a problem",
+     "purpose": "Optimise by the sliding objective line or a table of the vertices",
+     "levels": []
+    },
+    {
+     "key": "integer",
+     "name": "Integer solutions",
+     "purpose": "The best whole-number point, and why rounding is not enough",
+     "levels": []
+    },
+    {
+     "key": "reason",
+     "name": "Reasoning",
+     "purpose": "Redundant and binding constraints; what changes when the problem changes",
+     "levels": []
+    }
+   ],
    "changes": [
     {
      "date": "2026-11-28",
@@ -4324,6 +4873,68 @@
    ]
   },
   "dimensional-analysis": {
+   "subTools": [
+    {
+     "key": "dims",
+     "name": "Find the dimensions",
+     "purpose": "A quantity, an expression or a constant",
+     "levels": []
+    },
+    {
+     "key": "consistent",
+     "name": "Check consistency",
+     "purpose": "Is the formula dimensionally consistent?",
+     "levels": []
+    },
+    {
+     "key": "powers",
+     "name": "Find the powers",
+     "purpose": "Equate the powers of M, L and T and solve",
+     "levels": []
+    },
+    {
+     "key": "exAny",
+     "name": "Exam-style questions",
+     "purpose": "A mixed multi-part question",
+     "levels": []
+    },
+    {
+     "key": "exCircle",
+     "name": "Circle your answer",
+     "purpose": "Dimensions of a quantity, or the consistent formula",
+     "levels": []
+    },
+    {
+     "key": "exFind",
+     "name": "State the dimensions, then find the powers",
+     "purpose": "Dimensions of a quantity, then a model",
+     "levels": []
+    },
+    {
+     "key": "exConstant",
+     "name": "Dimensions of a constant, then predict",
+     "purpose": "Show a constant's dimensions, then use them",
+     "levels": []
+    },
+    {
+     "key": "exConsistent",
+     "name": "Show it is consistent",
+     "purpose": "A consistent formula, then a constant",
+     "levels": []
+    },
+    {
+     "key": "exModels",
+     "name": "Two models, reject one",
+     "purpose": "Which model cannot work, then the powers",
+     "levels": []
+    },
+    {
+     "key": "exZero",
+     "name": "Show a quantity does not matter",
+     "purpose": "Show a power is zero, then the others",
+     "levels": []
+    }
+   ],
    "changes": [
     {
      "date": "2026-11-14",
@@ -4336,6 +4947,38 @@
    ]
   },
   "work-done": {
+   "subTools": [
+    {
+     "key": "fd",
+     "name": "Force and Distance",
+     "purpose": "Work done = force × distance",
+     "levels": []
+    },
+    {
+     "key": "grav",
+     "name": "Work and Gravity",
+     "purpose": "Work done by or against gravity, mgh",
+     "levels": []
+    },
+    {
+     "key": "angle",
+     "name": "Force at an Angle (A2)",
+     "purpose": "Work done = F d cos θ",
+     "levels": []
+    },
+    {
+     "key": "several",
+     "name": "Several Forces",
+     "purpose": "Totals over forces, stages and heights",
+     "levels": []
+    },
+    {
+     "key": "variable",
+     "name": "Variable Force",
+     "purpose": "Work done as an integral",
+     "levels": []
+    }
+   ],
    "changes": [
     {
      "date": "2026-11-22",
@@ -4352,6 +4995,26 @@
    ]
   },
   "energy": {
+   "subTools": [
+    {
+     "key": "kepe",
+     "name": "Kinetic and Potential Energy",
+     "purpose": "KE = ½mv² and GPE = mgh",
+     "levels": []
+    },
+    {
+     "key": "workenergy",
+     "name": "Work-Energy Principle",
+     "purpose": "Work done = change in kinetic energy",
+     "levels": []
+    },
+    {
+     "key": "conserve",
+     "name": "Conservation of Energy",
+     "purpose": "GPE + KE stays the same",
+     "levels": []
+    }
+   ],
    "changes": [
     {
      "date": "2026-11-22",
@@ -4372,6 +5035,32 @@
    ]
   },
   "power": {
+   "subTools": [
+    {
+     "key": "avgpower",
+     "name": "Average Power",
+     "purpose": "Power = work done ÷ time",
+     "levels": []
+    },
+    {
+     "key": "forcespeed",
+     "name": "Force and Speed",
+     "purpose": "Power = driving force × speed",
+     "levels": []
+    },
+    {
+     "key": "powerslope",
+     "name": "Power on a Slope (A2)",
+     "purpose": "Power with the weight resolved along a slope",
+     "levels": []
+    },
+    {
+     "key": "motion",
+     "name": "Power from Motion Data",
+     "purpose": "Power from s(t) or a speed-time graph",
+     "levels": []
+    }
+   ],
    "changes": [
     {
      "date": "2026-11-22",
@@ -4396,6 +5085,26 @@
    ]
   },
   "elastic-strings": {
+   "subTools": [
+    {
+     "key": "hooke",
+     "name": "Hooke's Law",
+     "purpose": "T = λx ÷ l and T = kx",
+     "levels": []
+    },
+    {
+     "key": "epe",
+     "name": "Elastic Potential Energy",
+     "purpose": "Energy stored = λx² ÷ 2l",
+     "levels": []
+    },
+    {
+     "key": "elastic",
+     "name": "Elastic Energy Problems",
+     "purpose": "Conservation of energy with a spring or string",
+     "levels": []
+    }
+   ],
    "changes": [
     {
      "date": "2026-11-22",
@@ -4431,6 +5140,7 @@
    "purpose": "Add binary numbers and shift them, as in OCR J277.",
    "subTools": [
     {
+     "key": "binaryAddition",
      "name": "Binary Addition",
      "purpose": "Add 8-bit binary numbers column by column and check for overflow.",
      "levels": [
@@ -4440,6 +5150,7 @@
      ]
     },
     {
+     "key": "binaryShifts",
      "name": "Binary Shifts",
      "purpose": "Shift an 8-bit number left or right and see what it does to its value.",
      "levels": [
@@ -4454,6 +5165,7 @@
    "purpose": "Convert between denary, binary and hexadecimal, with place-value working.",
    "subTools": [
     {
+     "key": "denBin",
      "name": "Denary ↔ Binary",
      "purpose": "Convert between denary and binary.",
      "levels": [
@@ -4462,6 +5174,7 @@
      ]
     },
     {
+     "key": "denHex",
      "name": "Denary ↔ Hex",
      "purpose": "Convert between denary and hexadecimal.",
      "levels": [
@@ -4470,6 +5183,7 @@
      ]
     },
     {
+     "key": "binHex",
      "name": "Binary ↔ Hex",
      "purpose": "Convert between binary and hexadecimal.",
      "levels": [
@@ -4493,6 +5207,7 @@
    "purpose": "Convert between bits, nibbles, bytes and bigger units, using the OCR J277 scale.",
    "subTools": [
     {
+     "key": "bytesUp",
      "name": "Bytes & Above",
      "purpose": "Convert between bytes and bigger units; every step is ×1000.",
      "levels": [
@@ -4502,6 +5217,7 @@
      ]
     },
     {
+     "key": "bitsNibbles",
      "name": "Bits & Nibbles",
      "purpose": "Convert when a bit or a nibble is at one end, so ×4 and ×2 steps join in.",
      "levels": [
@@ -4526,6 +5242,7 @@
    "purpose": "Work out how much storage text, images and sound need.",
    "subTools": [
     {
+     "key": "text",
      "name": "Text",
      "purpose": "Characters × bits per character gives the file size.",
      "levels": [
@@ -4535,6 +5252,7 @@
      ]
     },
     {
+     "key": "images",
      "name": "Images",
      "purpose": "Pixels × colour depth gives the file size.",
      "levels": [
@@ -4544,6 +5262,7 @@
      ]
     },
     {
+     "key": "sound",
      "name": "Sound",
      "purpose": "Sample rate × time × bit depth gives the file size.",
      "levels": [
@@ -4637,6 +5356,51 @@
     {
      "date": "2026-11-07",
      "title": "Advent Calendar: big reveal and doors that open on their date"
+    }
+   ]
+  },
+  "tool-shell": {
+   "purpose": "TODO: what this tool is for, in one or two plain sentences.",
+   "subTools": [
+    {
+     "key": "tool1",
+     "name": "Sub-Tool 1",
+     "purpose": "TODO: what Sub-Tool 1 is for.",
+     "levels": [
+      "TODO: Level 1",
+      "TODO: Level 2",
+      "TODO: Level 3"
+     ]
+    },
+    {
+     "key": "tool2",
+     "name": "Sub-Tool 2",
+     "purpose": "TODO: what Sub-Tool 2 is for.",
+     "levels": [
+      "TODO: Level 1",
+      "TODO: Level 2",
+      "TODO: Level 3"
+     ]
+    },
+    {
+     "key": "tool3",
+     "name": "Sub-Tool 3",
+     "purpose": "TODO: what Sub-Tool 3 is for.",
+     "levels": [
+      "TODO: Level 1",
+      "TODO: Level 2",
+      "TODO: Level 3"
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "date": "2026-10-25",
+     "title": "Admin tidy, the level (i) on every tool, options keep your question"
+    },
+    {
+     "date": "2026-10-17",
+     "title": "Decision shell toolbar: level buttons always shown, Question Options fixed in place; cascade chart reads bottom to top"
     }
    ]
   }
