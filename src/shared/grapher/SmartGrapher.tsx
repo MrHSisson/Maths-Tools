@@ -19,7 +19,7 @@
 // a ref; drawing is an imperative rAF loop (see usePanZoom + drawGraph).
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Maximize2, Minimize2, Crosshair, Download, X } from "lucide-react";
 import {
@@ -253,11 +253,11 @@ function GraphCanvas({
     });
     framedKeyRef.current = frameKey;
     chooseLegendCorner();
-    requestDraw();
-  }, [fois, curves, config, frameKey, requestDraw, chooseLegendCorner]);
+    paint();
+  }, [fois, curves, config, frameKey, paint, chooseLegendCorner]);
 
-  // Keep the pixel buffer mapped 1:1 to the CSS box, and (re)frame when needed.
-  useEffect(() => {
+  // Resizing clears the canvas. Resize only when needed and paint before the browser can show an empty frame.
+  useLayoutEffect(() => {
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
     if (!wrap || !canvas) return;
@@ -267,26 +267,28 @@ function GraphCanvas({
       const w = wrap.clientWidth;
       const h = wrap.clientHeight;
       if (w <= 0 || h <= 0) return;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
-      const ctx = canvas.getContext("2d");
-      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const width = Math.round(w * dpr);
+      const height = Math.round(h * dpr);
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+      canvas.getContext("2d")?.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (framedKeyRef.current !== frameKey) reframe();
-      else requestDraw();
+      else paint();
     };
 
     sync();
     const ro = new ResizeObserver(sync);
     ro.observe(wrap);
-    return () => ro.disconnect();
-  }, [frameKey, reframe, requestDraw]);
-
-  // Re-frame when the maths changes (new props) — inline graphs track their tool.
-  useEffect(() => {
-    if (framedKeyRef.current !== frameKey) reframe();
-  }, [frameKey, reframe]);
+    return () => {
+      ro.disconnect();
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+  }, [frameKey, reframe, paint]);
 
   // Expose auto-center / export to the toolbar.
   useEffect(() => {

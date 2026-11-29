@@ -11,7 +11,7 @@ import { ScaleToFit } from "./ScaleToFit";
 // or force a horizontal scrollbar — width only, never grows past 1x, so a
 // line that already fits (the overwhelming common case) renders identically
 // to before. Mirrors ToolShell's private ScaleToFit (explicit flex centring +
-// getBoundingClientRect, transform: scale) rather than touching that file —
+// transform: scale) rather than touching that file —
 // this only needs the width axis, for a free-flowing text line, not a bounded
 // diagram box. Deliberately NOT scrollWidth: an inline-block wider than its
 // container, centred only by inherited text-align, overflows on BOTH sides —
@@ -33,15 +33,12 @@ export const FitWidth = ({ children }: { children: ReactNode }) => {
         const o = outerRef.current, n = innerRef.current;
         if (!o || !n) return;
         const availW = o.clientWidth;
-        const prevTransform = n.style.transform;
-        n.style.transform = "none";
-        const box = n.getBoundingClientRect();
-        const natW = box.width;
-        n.style.transform = prevTransform;
+        // Both sizes use layout pixels, including when an enclosing panel is scaled.
+        const natW = n.offsetWidth, height = n.offsetHeight;
         if (!natW || !availW) return;
         const s = Math.min(1, availW / natW);
-        setScale((cur) => (Math.abs(cur - s) > 0.01 ? s : cur));
-        setNatH((cur) => (Math.abs(cur - box.height) > 1 ? box.height : cur));
+        setScale((cur) => (Math.abs(cur - s) > 0.001 ? s : cur));
+        setNatH((cur) => (Math.abs(cur - height) > 1 ? height : cur));
       });
     };
     recompute();
@@ -304,18 +301,21 @@ export const WorkedExampleSteps = ({
   // stepping backwards is exact.
   const stepMaths = (s: WorkingStep, reveal?: number) => {
     const frags = fragsOf(s);
-    if (!frags || reveal === undefined) return <><MathRenderer latex={s.latex} />{s.unit && <span> {s.unit}</span>}</>;
+    if (!frags || (reveal === undefined && !s.wrapMaths)) return <><MathRenderer latex={s.latex} />{s.unit && <span> {s.unit}</span>}</>;
     return (
       <span style={{ display: "inline-flex", alignItems: "baseline", gap: "0.45em", flexWrap: "wrap", justifyContent: "center" }}>
         {frags.map((f, fi) => (
-          <span key={fi} style={{ opacity: fi <= reveal ? 1 : 0, transition: "opacity 0.35s ease" }}>
+          <span key={fi} style={{ opacity: reveal === undefined || fi <= reveal ? 1 : 0, transition: "opacity 0.35s ease" }}>
             <MathRenderer latex={f} />
           </span>
         ))}
-        {s.unit && <span style={{ opacity: reveal >= frags.length - 1 ? 1 : 0, transition: "opacity 0.35s ease" }}> {s.unit}</span>}
+        {s.unit && <span style={{ opacity: reveal === undefined || reveal >= frags.length - 1 ? 1 : 0, transition: "opacity 0.35s ease" }}> {s.unit}</span>}
       </span>
     );
   };
+
+  const fitStepMaths = (s: WorkingStep, reveal?: number) =>
+    s.wrapMaths ? stepMaths(s, reveal) : <FitWidth>{stepMaths(s, reveal)}</FitWidth>;
 
   // `stacked` renders a step at ~90% of its normal size — used for every step
   // in the stacked layout, current and past alike. Size no longer marks a
@@ -366,7 +366,7 @@ export const WorkedExampleSteps = ({
     if (compact && !fullscreen) {
       return (
         <div className="flex h-full min-h-0 flex-col gap-2.5">
-          {vis && <div className="w-full flex-none rounded-2xl border border-slate-200 bg-white" style={{ height: "22dvh" }}><ScaleToFit maxScale={0.85}><div className="px-20">{vis}</div></ScaleToFit></div>}
+          {vis && <div className="w-full flex-none rounded-2xl border border-slate-200 bg-white" style={{ height: "22dvh" }}><ScaleToFit maxScale={0.85}><div className="w-full px-2">{vis}</div></ScaleToFit></div>}
           {phoneList}
         </div>
       );
@@ -446,9 +446,9 @@ export const WorkedExampleSteps = ({
             : s.type === "mStep"
               ? <div className="flex flex-col gap-1">
                   <span className={`text-left ${text}`} style={{ fontWeight: on ? 600 : 400 }}><SkillLabel text={s.label ?? ""} onOpenSkill={onOpenSkill} /></span>
-                  <div className={`text-center ${isAnswer ? `font-bold ${maths}` : maths}`} style={isAnswer ? { color: "#166534" } : undefined}><FitWidth>{stepMaths(s, reveal)}</FitWidth></div>
+                  <div className={`text-center ${isAnswer ? `font-bold ${maths}` : maths}`} style={isAnswer ? { color: "#166534" } : undefined}>{fitStepMaths(s, reveal)}</div>
                 </div>
-              : <div className={`text-center ${isAnswer ? `font-bold ${maths}` : maths}`} style={isAnswer ? { color: "#166534" } : undefined}><FitWidth>{stepMaths(s, reveal)}</FitWidth></div>
+              : <div className={`text-center ${isAnswer ? `font-bold ${maths}` : maths}`} style={isAnswer ? { color: "#166534" } : undefined}>{fitStepMaths(s, reveal)}</div>
           )}
         </div>
       </div>
@@ -484,9 +484,9 @@ export const WorkedExampleSteps = ({
             : s.type === "mStep"
               ? <div className="flex flex-col gap-1">
                   <span className="text-left"><SkillLabel text={s.label ?? ""} onOpenSkill={onOpenSkill} /></span>
-                  <div className="text-center"><FitWidth>{stepMaths(s, reveal)}</FitWidth></div>
+                  <div className="text-center">{fitStepMaths(s, reveal)}</div>
                 </div>
-              : <div className="text-center"><FitWidth>{stepMaths(s, reveal)}</FitWidth></div>
+              : <div className="text-center">{fitStepMaths(s, reveal)}</div>
           )}
         </div>
       </div>

@@ -314,15 +314,18 @@ export function buildTrigQuestion(s: TrigSpec): TrigBuilt | null {
     ? (Math.abs(val - alpha) < 1e-9 ? alphaD : (fn === "sin" ? rnd(rnd(HALF) - alphaD) : rnd(rnd(FULL) - alphaD))) : val);
   const PD = mode === "decimal" ? rnd(P) : P;
   const needPeriod = display.some((x) => x.n !== 0) || bs.some((b) => !display.some((x) => x.n === 0 && Math.abs(x.base - b.val) < 1e-9));
+  const wrapComma = ",\\allowbreak\\ ";
   if (needPeriod) {
     const items = display.map((x, i) => {
-      if (x.n === 0) return `${i === 0 ? `${U} = ` : ",\\ "}${nm(x.ud)}`;
+      const prefix = i === 0 ? `${U} = ` : "";
+      const end = i === display.length - 1 ? "" : wrapComma;
+      if (x.n === 0) return `${prefix}${nm(x.ud)}${end}`;
       const baseTxt = nm(baseDisp(x.base));
       const shift = nm(Math.abs(x.n) * PD);
-      return `${i === 0 ? `${U} = ` : ",\\ "}${baseTxt.startsWith("-") ? `(${baseTxt})` : baseTxt} ${x.n > 0 ? "+" : "-"} ${shift} = ${nm(x.ud)}`;
+      return `${prefix}${baseTxt.startsWith("-") ? `(${baseTxt})` : baseTxt} ${x.n > 0 ? "+" : "-"} ${shift} = ${nm(x.ud)}${end}`;
     });
     const pText = unit === "deg" ? `${fmt(P, 2)}°` : radPlain(P);
-    add(mStep(`Add or subtract multiples of ${pText} to find every solution in the range:`, items), "period");
+    add({ ...mStep(`Add or subtract multiples of ${pText} to find every solution in the range:`, items), wrapMaths: true }, "period");
   }
 
   const finals = display.map((x) => (x.ud - c) / kArg);
@@ -336,11 +339,12 @@ export function buildTrigQuestion(s: TrigSpec): TrigBuilt | null {
     if (kArg === 1) { formula = sub; words = c > 0 ? `Subtract ${cWord} from each solution:` : `Add ${cWord} to each solution:`; }
     else if (kArg === 0.5) { formula = noC ? "2u" : `2\\left(${sub}\\right)`; words = noC ? "Multiply each solution by 2:" : `${c > 0 ? `Subtract ${cWord} from` : `Add ${cWord} to`} each solution, then multiply by 2:`; }
     else { formula = noC ? `\\dfrac{u}{${kArg}}` : `\\dfrac{${sub}}{${kArg}}`; words = noC ? `Divide each solution by ${kArg}:` : `${c > 0 ? `Subtract ${cWord} from` : `Add ${cWord} to`} each solution, then divide by ${kArg}:`; }
-    add(mStep(words, [`\\theta = ${formula}`, `= ${finals.map((x) => finalNum(x, unit, mode)).join(",\\ ")}`]), "reverse");
+    add({ ...mStep(words, [`\\theta = ${formula}`, `= ${finals.map((x) => finalNum(x, unit, mode)).join(wrapComma)}`]), wrapMaths: true }, "reverse");
   }
 
-  const answerLatex = `\\theta = ${finals.map((x) => finalWithUnit(x, unit, mode)).join(",\\ ")}`;
-  add(mStep("Answer:", answerLatex), "answer");
+  const answerItems = finals.map((x) => finalWithUnit(x, unit, mode));
+  const answerLatex = `\\theta = ${answerItems.join(wrapComma)}`;
+  add({ ...mStep("Answer:", answerLatex), wrapMaths: true }, "answer");
 
   // ── The developing picture: y = f(argument) against θ, the line y = k, and the solutions as they are found ──
   const thetaOf = (u: number) => (u - c) / kArg;
@@ -393,5 +397,5 @@ export function buildTrigQuestion(s: TrigSpec): TrigBuilt | null {
 
   const key = `${fn}-${s.form}-${s.kEx ? `${s.kEx.p}/${s.kEx.q}r${s.kEx.r}` : `d${s.kDec}`}-a${A}b${B}-k${kArg}c${s.cDeg}-${Array.isArray(s.range) ? s.range.join("to") : s.range}-${unit}`;
   const display0 = toPlain(`${lhs} = ${rhs},\\quad ${rangeTex}`);
-  return { key, display: display0, displayLatex, answer: toPlain(answerLatex), answerLatex, working, solutions: sols.map((x) => x.theta) };
+  return { key, display: display0, displayLatex, answer: toPlain(answerLatex.replace(/\\allowbreak/g, "")), answerLatex, working, solutions: sols.map((x) => x.theta) };
 }

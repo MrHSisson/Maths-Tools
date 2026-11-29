@@ -113,9 +113,11 @@ type AnyQuestion = SimpleQuestion | WordedQuestion;
 
 **Never use `\text{}` inside `step()` or `mStep()`.** Never put prose words inside `$...$`. <!-- R7 -->
 
+Set `wrapMaths: true` on a working step when a long formula or list needs to wrap at its authored KaTeX break points. In Worked Example, fragments on that step keep the same layout when the step moves into the history or appears in Show All.
+
 ### Working-step fragments — live modelling (author these by default)
 
-`step()` and `mStep()` accept the latex as a **`string[]` of ordered fragments**. In the step-by-step Worked Example (live for every tool), the line then reveals one fragment per press — *live modelling*: the line is written in the order a teacher would write it on the board, and the pause between presses is the class's thinking time. Everywhere else (show-all mode, print, worksheets, tests) the fragments join into one normal KaTeX line, so fragments can never diverge from the printed working. All fragments are laid out immediately (hidden ones at opacity 0), so the line never reflows and ← exactly retraces →. <!-- ref -->
+`step()` and `mStep()` accept the latex as a **`string[]` of ordered fragments**. In the step-by-step Worked Example (live for every tool), the line then reveals one fragment per press — *live modelling*: the line is written in the order a teacher would write it on the board, and the pause between presses is the class's thinking time. The fragments also join into one KaTeX expression for print, worksheets and tests. Show All renders that expression by default. All fragments are laid out immediately (hidden ones at opacity 0), so the line never reflows and ← exactly retraces →. <!-- ref -->
 
 ```ts
 mStep("Convert the first fraction:", ["\\dfrac{1}{11}", "= \\dfrac{1 \\times 13}{11 \\times 13}", "= \\dfrac{13}{143}"])

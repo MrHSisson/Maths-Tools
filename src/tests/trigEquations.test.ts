@@ -36,10 +36,10 @@ describe("Solving trig equations: the acceptance set", () => {
     expect(sol(S({ fn: "sin", kEx: ex(-1, 2), kArg: 2, cDeg: 30 }))).toEqual([90, 150, 270, 330]);
     expect(sol(S({ fn: "tan", kEx: ex(1, 1), kArg: 2, cDeg: -25 }))).toEqual([35, 125, 215, 305]);
     expect(sol(S({ fn: "cos", kEx: ex(-1, 2), kArg: 2, cDeg: -30, unit: "rad" }))).toEqual([75, 135, 255, 315]);
-    expect(buildTrigQuestion(S({ fn: "cos", kEx: ex(1, 2), kArg: 2, cDeg: -40 }))!.answerLatex).toBe("\\theta = 50^\\circ,\\ 170^\\circ,\\ 230^\\circ,\\ 350^\\circ");
+    expect(buildTrigQuestion(S({ fn: "cos", kEx: ex(1, 2), kArg: 2, cDeg: -40 }))!.answerLatex.replace(/\\allowbreak/g, "")).toBe("\\theta = 50^\\circ,\\ 170^\\circ,\\ 230^\\circ,\\ 350^\\circ");
   });
   it("decimal values, rounded once at the end", () => {
-    const a = (s: TrigSpec) => buildTrigQuestion(s)!.answerLatex;
+    const a = (s: TrigSpec) => buildTrigQuestion(s)!.answerLatex.replace(/\\allowbreak/g, "");
     expect(a(S({ fn: "sin", kDec: 30 }))).toBe("\\theta = 17.5^\\circ,\\ 162.5^\\circ");
     expect(a(S({ fn: "cos", kDec: -72 }))).toBe("\\theta = 136.1^\\circ,\\ 223.9^\\circ");
     expect(a(S({ fn: "tan", kDec: 250 }))).toBe("\\theta = 68.2^\\circ,\\ 248.2^\\circ");

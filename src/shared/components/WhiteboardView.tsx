@@ -6,6 +6,7 @@ import type { QuestionKeeperMenu } from "../questionKeeper";
 import { DifficultyToggle } from "./DifficultyToggle";
 import { PinButton } from "./PinButton";
 import { ScaleToFit } from "./ScaleToFit";
+import { FitWidth } from "./WorkedExampleSteps";
 import { useSwapSides } from "../layoutMode";
 import { SwapSidesButton } from "./SwapSidesButton";
 import { QuestionDisplay, AnswerDisplay } from "./QuestionDisplay";
@@ -156,14 +157,15 @@ export function WhiteboardView(props: WhiteboardViewProps) {
     <ScaleToFit maxScale={workingCollapsed && !scaffoldOff ? 3 : 1}>{content}</ScaleToFit>
   );
 
-  // The answer takes the question's place (the worksheet does the same per cell). Both are always laid out in one grid cell, so
-  // the box is sized for the larger of the two and nothing shrinks or jumps when the answer is revealed.
+  // The answer takes the question's place. A hidden answer reserves one line so a long list
+  // cannot shrink the visible question through the panel's height fitting.
+  const questionDisplay = <QuestionDisplay q={currentQuestion} cls={displayFontSizes[displayFontSize]} />;
   const questionOrAnswer = () => (
-    <div style={{ display: "grid", placeItems: "center", width: "100%" }}>
+    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", placeItems: "center", width: "100%" }}>
       <div aria-hidden={showWhiteboardAnswer} style={{ gridArea: "1 / 1", width: "100%", visibility: showWhiteboardAnswer ? "hidden" : "visible" }}>
-        <QuestionDisplay q={currentQuestion} cls={displayFontSizes[displayFontSize]} />
+        {currentQuestion.kind === "simple" && currentQuestion.displayLatex ? <FitWidth>{questionDisplay}</FitWidth> : questionDisplay}
       </div>
-      <div aria-hidden={!showWhiteboardAnswer} className={`${displayFontSizes[displayFontSize]} font-bold text-center`} style={{ gridArea: "1 / 1", width: "100%", color: "#166534", visibility: showWhiteboardAnswer ? "visible" : "hidden" }}>
+      <div aria-hidden={!showWhiteboardAnswer} className={`${displayFontSizes[displayFontSize]} font-bold text-center`} style={{ gridArea: "1 / 1", width: "100%", color: "#166534", visibility: showWhiteboardAnswer ? "visible" : "hidden", whiteSpace: showWhiteboardAnswer ? undefined : "nowrap" }}>
         {answerRenderer ? answerRenderer(currentQuestion, getQOSnapshot()) : <AnswerDisplay q={currentQuestion} />}
       </div>
     </div>

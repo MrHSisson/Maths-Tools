@@ -14,6 +14,8 @@ export interface WorkingStep {
    *  so print/show-all/tests see one normal KaTeX string. Only the dev-gated
    *  step-by-step Worked Example mode walks the fragments one press at a time. */
   frags?: string[];
+  /** Let KaTeX wrap at authored break points in the Worked Example. */
+  wrapMaths?: boolean;
   extra?: unknown;
 }
 
