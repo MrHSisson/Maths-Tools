@@ -12,10 +12,10 @@ import { solveSimplex, questionBlocks } from "../../shared/decision/lpSimplexSol
 
 const SUB_TOOLS = [
   { key: "setup", label: "Set up the tableau", levels: 3, blurb: "Slack variables, equations and the initial tableau" },
+  { key: "interpret", label: "Read a tableau", levels: 2, blurb: "Optimal? The values, the binding constraints" },
+  { key: "practical", label: "Is it practical?", levels: 3, blurb: "Given a fractional optimum, find the best practical plan" },
   { key: "solve", label: "Solve a problem", levels: 3, blurb: "The whole simplex algorithm, or one iteration of it" },
   { key: "forms", label: "Non-standard problems", levels: 3, blurb: "Lower bounds, minimise, ≥ constraints and equalities" },
-  { key: "interpret", label: "Read a tableau", levels: 2, blurb: "Optimal? The values, the binding constraints" },
-  { key: "practical", label: "Is it practical?", levels: 3, blurb: "Whole numbers: why the optimum fails, and the best practical plan" },
 ];
 
 const ticked = (v: string | undefined, fallback: string): string[] => (v ? v : fallback).split(",").filter(Boolean);
@@ -59,9 +59,9 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
     method: o.sxMethod === "rows" ? "rows" : "substitute",
     context: contexts,
     pivotGiven: o.sxPivot === "given" || o.sxPivotF === "given",
-    whole: o.sxWhole === "on",
+    whole: key === "solve" && o.sxWhole === "on",
     wholeMethods: ticked(key === "solve" ? o.sxWholeMS : o.sxWholeM, "points"),
-    given: o.sxGiven !== "find",
+    alwaysFractional: o.sxWholeType === "fractional",
     layout: o.sxLayout === "B" ? "B" : "A",
   });
   return { kind: q.data.kind, level, sx: q.data, prompt: q.prompt, answer: { text: q.answerText }, matrixMode: "off" };
@@ -156,8 +156,8 @@ const OPTIONS: ShellOption[] = [
     choices: [{ value: "substitute", label: "Substitute And Split", sub: "Y = y − 4; two inequalities" }, { value: "rows", label: "Use As Rows", sub: "−y ≤ −4; an equation as a row" }],
   },
   {
-    key: "sxWhole", label: "Whole Numbers", info: "Whether the question goes on to ask if the solution is practical when only whole numbers make sense, and for the best practical plan if it is not. The optimum may be whole or have a fraction in it. Levels 1 and 2 only: at Level 3 the whole-number question is the Is it practical? sub-tool. An asterisk marks an extension that is unlikely to come up.",
-    forSubTools: ["solve"], forLevels: [1, 2], when: { key: "sxWork", values: ["optimum"] }, defaultFor: () => "off",
+    key: "sxWhole", label: "Whole Numbers", info: "Whether the question goes on to ask if the solution is practical when only whole numbers make sense, and for the best practical plan if it is not. Use Optimum to mix whole and fractional solutions or to always get a fractional solution. An asterisk marks an extension that is unlikely to come up.",
+    forSubTools: ["solve"], when: { key: "sxWork", values: ["optimum"] }, defaultFor: () => "off",
     choices: [{ value: "off", label: "Not Asked" }, { value: "on", label: "Ask If Practical*" }],
   },
   {
@@ -166,14 +166,14 @@ const OPTIONS: ShellOption[] = [
     choices: [{ value: "points", label: "Test The Nearby Points", sub: "round each down and up, tick the feasible" }, { value: "room", label: "Round Down And Add", sub: "the room left, then what fits" }],
   },
   {
+    key: "sxWholeType", label: "Optimum", info: "Mixed gives a mix of practical whole-number optima and fractional optima. Always Fractional gives at least one fractional variable every time.",
+    forSubTools: ["solve"], when: [{ key: "sxWork", values: ["optimum"] }, { key: "sxWhole", values: ["on"] }], defaultFor: () => "mixed",
+    choices: [{ value: "mixed", label: "Mixed" }, { value: "fractional", label: "Always Fractional" }],
+  },
+  {
     key: "sxWholeMS", label: "Method", info: "How the best whole-number plan is found. Tick one or both and each question draws one; the answer is the same either way.",
     forSubTools: ["solve"], when: [{ key: "sxWork", values: ["optimum"] }, { key: "sxWhole", values: ["on"] }], multi: true, defaultFor: () => "points",
     choices: [{ value: "points", label: "Test The Nearby Points", sub: "round each down and up, tick the feasible" }, { value: "room", label: "Round Down And Add", sub: "the room left, then what fits" }],
-  },
-  {
-    key: "sxGiven", label: "Optimum", info: "Whether the question gives the optimal solution of the linear programme, or asks for it first with the simplex algorithm.",
-    forSubTools: ["practical"], defaultFor: () => "given",
-    choices: [{ value: "given", label: "Given" }, { value: "find", label: "Find It First" }],
   },
   {
     key: "sxLayout", label: "Tableau Layout", info: "How the tableau and the row operations are written. It changes only the way the same working is laid out, never the numbers.",
@@ -197,7 +197,7 @@ export default function App() {
         levelInfo: true,
         hideMatrix: true,
         skillSheet: true,
-        questionStage: { hasFigure: (p) => questionBlocks(p).length > 0, figure: (p) => <SxStageFigure p={p} /> },
+        questionStage: { paragraphsInCard: true, hasFigure: (p) => questionBlocks(p).length > 0, figure: (p) => <SxStageFigure p={p} /> },
         // on paper the tableau (or the table of data) the question gives is printed under it, each question has a page to work in, and the answers page has the model working
         skillPrint: { figure: (p) => <SxPrintFigure p={p} />, working: (_p, steps) => <SxPrintWorking steps={steps} />, perPage: true, dots: true },
         noSandbox: true,

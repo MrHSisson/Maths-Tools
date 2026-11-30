@@ -76,14 +76,14 @@ function Constraints({ lines, size }: { lines: string[]; size: string }) {
   );
 }
 
-export default function QuestionText({ prompt, size = "text-xl xl:text-2xl" }: { prompt: string; size?: string }): ReactNode {
+export default function QuestionText({ prompt, size = "text-xl xl:text-2xl", compact = false }: { prompt: string; size?: string; compact?: boolean }): ReactNode {
   const q = splitQuestion(prompt);
   return (
-    <div className={`flex flex-col gap-3 text-slate-900 leading-snug ${size}`}>
+    <div className={`min-w-0 flex flex-col ${compact ? "gap-2" : "gap-3"} text-slate-900 leading-snug ${size}`}>
       {q.lp && (
-        <div className="flex flex-col gap-1.5 rounded-xl bg-slate-50 border border-slate-200 px-4 py-3">
-          <div className="flex items-baseline gap-3 font-semibold"><span className="w-24 shrink-0 text-slate-500 text-[0.8em]">{q.lp.sense}</span><InlineMath text={tex(q.lp.objective)} /></div>
-          <div className="flex items-start gap-3"><span className="w-24 shrink-0 pt-0.5 text-slate-500 font-semibold text-[0.8em]">subject to</span><Constraints lines={q.lp.constraints} size="" /></div>
+        <div className={`flex flex-col gap-1.5 rounded-xl border border-slate-200 bg-slate-50 ${compact ? "px-2.5 py-2" : "px-4 py-3"}`}>
+          <div className={`flex items-baseline gap-3 font-semibold ${compact ? "flex-wrap gap-y-1 overflow-x-auto" : ""}`}><span className={`shrink-0 text-slate-500 text-[0.8em] ${compact ? "" : "w-24"}`}>{q.lp.sense}</span><InlineMath text={tex(q.lp.objective)} /></div>
+          <div className={compact ? "flex flex-col items-start gap-1 overflow-x-auto" : "flex items-start gap-3"}><span className={`shrink-0 pt-0.5 text-slate-500 font-semibold text-[0.8em] ${compact ? "" : "w-24"}`}>subject to</span><Constraints lines={q.lp.constraints} size="" /></div>
         </div>
       )}
       {q.paragraphs.map((p, i) => <p key={i} className="font-medium text-slate-800"><InlineMath text={p.join(" ")} /></p>)}
