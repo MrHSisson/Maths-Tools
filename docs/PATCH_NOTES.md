@@ -42,6 +42,13 @@ Keep the split even when a session only touches one.
 Agent: Codex
 Notes: Simplex practical-plan options (Codex)
 
+## 2026-11-30 — Move decks between folders and Not filed
+
+Dragging a deck row or preview card shows the full list of folders in the current view. You can file an unfiled deck in a nested folder or move a filed deck to another branch of the tree. Drop a deck on **Not filed** to clear all its folder placements in the current view.
+
+Agent: Codex
+Notes: Deck folder drag and drop (Codex)
+
 ## 2026-11-29 — Simplex: 4 × 4 back in Is it practical? (Level 3 only)
 
 Area: `src/tools/Decision/SimplexAlgorithm.tsx`, `src/shared/decision/lpSimplexGen.ts`, `src/tests/lpSimplex.test.ts`, `docs/pathways/linear-programming.md`.

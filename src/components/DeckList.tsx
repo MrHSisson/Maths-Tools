@@ -21,10 +21,11 @@ export default function DeckList({ decks, canEdit, sortKey, sortDir, onSort, onR
   /** Takes a deck out of the open folder; left out where there is no folder to take it from (search results, Not filed). */
   onRemove?: (id: string) => void;
   /** Starts putting a deck in a second folder as well (Repeat); left out where that is not offered. */
-  onRepeat?: (deck: FolderDeck) => void; onDragStart: (id: string) => void; onDragEnd: () => void; folderName?: string;
+  onRepeat?: (deck: FolderDeck) => void; onDragStart?: (id: string) => void; onDragEnd?: () => void; folderName?: string;
   /** Where a deck is filed, shown under its title (for search results). */
   pathOf?: (id: string) => string;
 }) {
+  const canDrag = canEdit && !!onDragStart;
   const head = (k: SortKey, label: string, cls = '') => (
     <button onClick={() => onSort(k)} aria-label={`Sort by ${label.toLowerCase()}`} aria-pressed={sortKey === k}
       className={`flex items-center gap-1 text-left text-xs font-semibold uppercase tracking-wide ${sortKey === k ? 'text-blue-900' : 'text-slate-500 hover:text-slate-800'} ${cls}`}>
@@ -39,9 +40,9 @@ export default function DeckList({ decks, canEdit, sortKey, sortDir, onSort, onR
         <span className="w-[6.5rem]" />
       </div>
       {decks.map((d) => (
-        <div role="row" key={d.id} data-deck={d.id} draggable={canEdit}
-          onDragStart={canEdit ? (e) => { e.dataTransfer.setData('text/plain', d.id); e.dataTransfer.effectAllowed = 'move'; onDragStart(d.id); } : undefined} onDragEnd={canEdit ? onDragEnd : undefined}
-          className={`${COLS} border-b border-slate-100 px-3 py-2 last:border-b-0 hover:bg-slate-50 ${canEdit ? 'cursor-grab active:cursor-grabbing' : ''}`}>
+        <div role="row" key={d.id} data-deck={d.id} draggable={canDrag}
+          onDragStart={canDrag ? (e) => { e.dataTransfer.setData('text/plain', d.id); e.dataTransfer.effectAllowed = 'move'; onDragStart(d.id); } : undefined} onDragEnd={canDrag ? onDragEnd : undefined}
+          className={`${COLS} border-b border-slate-100 px-3 py-2 last:border-b-0 hover:bg-slate-50 ${canDrag ? 'cursor-grab active:cursor-grabbing' : ''}`}>
           <Link to={`/decks/${d.id}`} draggable={false} aria-label={`Play ${d.title}`} className="flex min-w-0 items-center gap-2.5">
             <FileText size={20} className="shrink-0 text-slate-400" />
             <span className="min-w-0">
@@ -59,7 +60,7 @@ export default function DeckList({ decks, canEdit, sortKey, sortDir, onSort, onR
           <span className="flex w-[6.5rem] justify-end">
             {canEdit && (
               <>
-                <Link to={`/decks/${d.id}?edit=1`} aria-label={`Edit ${d.title}`} title="Edit this deck" className={iconBtn}><Pencil size={15} /></Link>
+                <Link to={`/decks/${d.id}?edit=1`} draggable={false} aria-label={`Edit ${d.title}`} title="Edit this deck" className={iconBtn}><Pencil size={15} /></Link>
                 {onRepeat && <button onClick={() => onRepeat(d)} aria-label={`Repeat ${d.title} in another folder`} title="Repeat in another folder" className={iconBtn}><CopyPlus size={15} /></button>}
                 {onRemove && <button onClick={() => onRemove(d.id)} aria-label={`Take ${d.title} out of ${folderName ?? 'this folder'}`} title="Take out of this folder" className={`${iconBtn} hover:bg-red-50 hover:text-red-600`}><X size={15} /></button>}
               </>
