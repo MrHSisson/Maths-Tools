@@ -197,7 +197,7 @@ export default function App() {
         levelInfo: true,
         hideMatrix: true,
         skillSheet: true,
-        questionStage: { hasFigure: (p) => questionBlocks(p).length > 0, figure: (p) => <SxStageFigure p={p} /> },
+        questionStage: { paragraphsInCard: true, hasFigure: (p) => questionBlocks(p).length > 0, figure: (p) => <SxStageFigure p={p} /> },
         // on paper the tableau (or the table of data) the question gives is printed under it, each question has a page to work in, and the answers page has the model working
         skillPrint: { figure: (p) => <SxPrintFigure p={p} />, working: (_p, steps) => <SxPrintWorking steps={steps} />, perPage: true, dots: true },
         noSandbox: true,
