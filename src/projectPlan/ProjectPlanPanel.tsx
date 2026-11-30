@@ -9,9 +9,7 @@ import { ToolsSection } from "../admin/ToolsSection";
 import { Dot } from "../admin/ui";
 import { emptyStore } from "../admin/notes";
 import { PlanReference, isPlanReference } from "./PlanReference";
-import { MECHANICS_PAIRINGS } from "../tools/FurtherMechanics/mechanicsSpec";
 import { PAGE_BG } from "../shared/colors";
-import docs from "../generated/adminDocs.json";
 
 const control = "rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-100 disabled:opacity-40";
 const input = "min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm";
@@ -60,6 +58,24 @@ function indexPlan(nodes: PlanNode[]) {
 
 type PlanIndex = ReturnType<typeof indexPlan>;
 
+function branchChildren(index: PlanIndex, id: string): PlanNode[] {
+  return (index.children.get(id) ?? []).flatMap(child =>
+    child.kind === "branch" ? [child] : branchChildren(index, child.id),
+  );
+}
+
+function cardTasks(index: PlanIndex, id: string): PlanNode[] {
+  return (index.children.get(id) ?? []).filter(child => child.kind === "task" && !chapterDeliverableIds.has(child.id));
+}
+
+function TaskCount({ count }: { count: number }) {
+  if (!count) return null;
+  const label = `${count} open ${count === 1 ? "task" : "tasks"}`;
+  return <span className="inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-red-700 px-1 text-xs font-semibold tabular-nums text-white" title={label}>
+    <span className="sr-only">{label}</span><span aria-hidden="true">{count}</span>
+  </span>;
+}
+
 function overviewLines(overview: string) {
   return overview.split(/\r?\n/).map(line => line.trim().replace(/^[-*•]\s+/, "")).filter(Boolean);
 }
@@ -79,9 +95,13 @@ function PlanProgress({ index, id }: { index: PlanIndex; id: string }) {
     done: deliverables.filter(entry => index.byId.get(entry.id)?.done).length,
   } : index.progress.get(id);
   if (!result?.total) return null;
-  return <span className="inline-flex items-center gap-2 whitespace-nowrap text-xs tabular-nums text-slate-600">
-    <progress className="h-1.5 w-10 accent-teal-600" value={result.done} max={result.total} aria-label="Checklist progress" />
-    {result.done}/{result.total} done
+  return <span role="meter" aria-label="Checklist progress" aria-valuemin={0} aria-valuemax={result.total} aria-valuenow={result.done}
+    aria-valuetext={`${result.done} of ${result.total} complete`} className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium tabular-nums text-slate-600">
+    <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-full"
+      style={{ background: `conic-gradient(#0f766e ${result.done / result.total * 100}%, #e2e8f0 0)` }}>
+      <span className="size-3.5 rounded-full bg-white" />
+    </span>
+    {result.done}/{result.total}
   </span>;
 }
 
@@ -143,12 +163,13 @@ function AddItem({ parent, plan, save, branch = false, tree, close }: {
   </div>;
 }
 
-function MapNode({ node, index, select, expandedIds, toggle, plan, save, area = false, showSummary = false }: {
-  node: PlanNode; index: PlanIndex; select: (id: string) => void; plan: ProjectPlan; save: Save;
+function MapNode({ node, index, select, expandedIds, toggle, area = false, showSummary = false }: {
+  node: PlanNode; index: PlanIndex; select: (id: string) => void;
   expandedIds: ReadonlySet<string>; toggle: (id: string) => void; area?: boolean; showSummary?: boolean;
 }) {
   const expanded = expandedIds.has(node.id);
-  const children = (index.children.get(node.id) ?? []).filter(child => !chapterDeliverableIds.has(child.id));
+  const children = branchChildren(index, node.id);
+  const openTasks = cardTasks(index, node.id).filter(task => !task.done).length;
   const summary = showSummary ? overviewLines(node.overview)[0] : undefined;
   const rowStyle = area
     ? "rounded-xl border border-slate-200 bg-white hover:border-teal-500 focus-within:border-teal-500"
@@ -160,24 +181,21 @@ function MapNode({ node, index, select, expandedIds, toggle, plan, save, area = 
           aria-expanded={expanded} onClick={() => toggle(node.id)}>
           {expanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
         </button>
-      ) : node.kind !== "task" && <span className="mx-4 mt-5 size-1.5 shrink-0 rounded-full bg-slate-400" />}
-      {node.kind === "task" && <label className="relative z-[1] grid size-11 shrink-0 cursor-pointer place-items-center">
-        <input type="checkbox" className="size-4 accent-teal-700" checked={node.done} aria-label={node.title}
-          onChange={event => void save(updateNode(plan, node.id, { done: event.target.checked }))} />
-      </label>}
+      ) : <span className="mx-4 mt-5 size-1.5 shrink-0 rounded-full bg-slate-400" />}
       <div className="min-w-0 flex-1">
         <div className="flex min-w-0 items-center gap-2">
           <button type="button" className="min-h-11 min-w-0 flex-1 break-words py-2 text-left text-sm font-medium hover:underline after:absolute after:inset-0"
             onClick={() => select(node.id)}>
             <ItemName node={node} />
           </button>
-          {(node.kind !== "task" || children.length > 0) && <PlanProgress index={index} id={node.id} />}
+          <PlanProgress index={index} id={node.id} />
+          <TaskCount count={openTasks} />
         </div>
         {summary && <p className="mb-2 line-clamp-2 break-words text-xs text-slate-600">{summary}</p>}
       </div>
     </div>
     {expanded && children.length > 0 && <ul className="ml-3 border-l border-slate-300 pl-2 sm:ml-4">
-      {children.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} plan={plan} save={save} />)}
+      {children.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} />)}
     </ul>}
   </li>;
 }
@@ -188,10 +206,10 @@ function ProjectMap({ plan, index, select, save, expandedIds, toggle, tree }: {
 }) {
   const roots = (index.children.get(null) ?? []).filter(node => node.kind === "branch" && treeForRoot(node) === tree);
   const heading = tree === "developments" ? "Pathways" : `${treeLabels[tree]} tree`;
-  const visible = plan.nodes.filter(node => !index.deckItems.has(node.id));
+  const visible = plan.nodes.filter(node => node.kind === "branch" && !index.deckItems.has(node.id));
   const pinned = visible.filter(node => node.pinned);
   const dependencies = visible.flatMap(node => node.needs
-    .filter(id => !index.deckItems.has(id)).map(id => ({ node, prerequisite: index.byId.get(id)! })));
+    .filter(id => !index.deckItems.has(id) && index.byId.get(id)?.kind === "branch").map(id => ({ node, prerequisite: index.byId.get(id)! })));
   return <section aria-label="Project tree" className="space-y-2">
     <h3 className="border-b border-slate-200 py-2 text-sm font-semibold text-slate-900">{heading}</h3>
     {pinned.length > 0 && <details className="border-b border-slate-200">
@@ -205,7 +223,7 @@ function ProjectMap({ plan, index, select, save, expandedIds, toggle, tree }: {
     </details>}
     <ul className="space-y-2">{roots.map(node => (
       <MapNode key={node.id} node={node} index={index} select={select} expandedIds={expandedIds} toggle={toggle}
-        plan={plan} save={save} area showSummary={tree !== "site"} />
+        area showSummary={tree !== "site"} />
     ))}</ul>
     <AddItem key={tree} parent={null} plan={plan} save={save} branch tree={tree} />
     {dependencies.length > 0 && <details className="border-t border-slate-200 pt-2">
@@ -248,16 +266,16 @@ function updateNode(plan: ProjectPlan, id: string, patch: Partial<PlanNode>): Pr
 
 function Checklist({ children, plan, save, select, context }: {
   children: PlanNode[]; plan: ProjectPlan; save: Save; select: (id: string) => void;
-  context: ReadonlyMap<string, PlanNode>;
+  context?: ReadonlyMap<string, PlanNode>;
 }) {
-  const complete = children.filter(node => node.kind === "task" && node.done);
-  const open = children.filter(node => node.kind !== "task" || !node.done);
+  const complete = children.filter(node => node.done);
+  const open = children.filter(node => !node.done);
   function row(node: PlanNode) {
-    const parentTitle = node.parent ? context.get(node.parent)?.title : undefined;
+    const parentTitle = node.parent ? context?.get(node.parent)?.title : undefined;
     return <li key={node.id} className="flex min-w-0 items-center gap-1">
-      {node.kind === "task" ? <label className="grid size-11 shrink-0 cursor-pointer place-items-center">
+      <label className="grid size-11 shrink-0 cursor-pointer place-items-center">
         <input type="checkbox" className="size-4 accent-teal-700" checked={node.done} aria-label={node.title} onChange={event => void save(updateNode(plan, node.id, { done: event.target.checked }))} />
-      </label> : <GitFork size={15} className="mx-3.5 shrink-0 text-slate-400" aria-hidden />}
+      </label>
       <button onClick={() => select(node.id)} className="flex min-h-11 min-w-0 flex-1 items-center justify-between gap-2 py-1.5 text-left text-sm hover:underline">
         <span className="min-w-0">
           <ItemName node={node} />
@@ -397,17 +415,9 @@ function Reviews({ plan, index, save, select }: { plan: ProjectPlan; index: Plan
 }
 
 const toolFactsById = new Map(TOOLS.map(tool => [tool.id, tool]));
-const mechanicsSubtools = Object.values(MECHANICS_PAIRINGS).flat();
-const profileSubtoolsById = new Map(Object.entries(docs.tools).flatMap(([id, profile]) =>
-  "subTools" in profile ? [[id, profile.subTools] as const] : []
-));
-
-function ToolReferences({ id, close, select }: { id: string; close: () => void; select: (id: string) => void }) {
+function ToolReferences({ id, select }: { id: string; select: (id: string) => void }) {
   const tool = toolFactsById.get(id);
   if (!tool) return null;
-  const subtools = [...new Map(mechanicsSubtools.filter(ref => ref.tool === id).map(ref => [ref.sub, ref])).values()];
-  const profileSubtools = profileSubtoolsById.get(id) ?? [];
-  const summary = "min-h-11 cursor-pointer py-3 text-sm font-medium";
   const link = "inline-flex min-h-11 items-center break-words text-sm text-teal-800 hover:underline";
 
   return <>
@@ -418,23 +428,6 @@ function ToolReferences({ id, close, select }: { id: string; close: () => void; 
       </li>)}
     </FeatureDots>}
     <div className="mt-2 divide-y divide-slate-200 border-t border-slate-200">
-      {subtools.length > 0 && <details>
-        <summary className={summary}>Subtools ({subtools.length})</summary>
-        <ul className="pl-3">{subtools.map(ref => (
-          <li key={ref.sub}><Link className={link} to={{ pathname: tool.path, search: new URLSearchParams({
-            tool: ref.sub, ...(ref.practice ? { o_practice: ref.practice } : {}), ...(ref.a2 ? { o_course: "A2" } : {}),
-          }).toString() }} onClick={close}>{ref.label}{ref.a2 ? " (A2)" : ""}</Link></li>
-        ))}</ul>
-      </details>}
-      {subtools.length === 0 && profileSubtools.length > 0 && <details>
-        <summary className={summary}>Subtools ({profileSubtools.length})</summary>
-        <ul className="space-y-2 pb-3 pl-3 text-sm">
-          {profileSubtools.map(subtool => <li key={subtool.name}>
-            <span className="font-medium">{subtool.name}</span>
-            <p className="text-slate-600">{subtool.purpose}</p>
-          </li>)}
-        </ul>
-      </details>}
       <button className={link} onClick={() => select("feature-guide")}>Feature guide</button>
       {contextualTools.some(item => item.id === id && item.hub === "further-mechanics") && (
         <button className={`${link} w-full`} onClick={() => select("further-mechanics")}>Further Mechanics</button>
@@ -485,7 +478,9 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
     parents.unshift(parent);
     parent = parent.parent ? index.byId.get(parent.parent) : undefined;
   }
-  const children = (index.children.get(node.id) ?? []).filter(child => !chapterDeliverableIds.has(child.id));
+  const branches = branchChildren(index, node.id);
+  const tasks = cardTasks(index, node.id);
+  const subtoolRoute = node.classification === "subtool" ? routesById.get(node.id) : undefined;
   const deliverables = deliverablesForChapter(node.id);
   const isTool = toolFactsById.has(node.id);
   const shownNeeds = node.needs.filter(id => !index.deckItems.has(id));
@@ -523,7 +518,7 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
     </div>
     {action === "add" ? <AddItem parent={node.id} plan={plan} save={save} branch close={closeEditor} />
       : action === "delete" ? <div className="space-y-3 border-t border-slate-200 py-3">
-        <p className="text-sm">Delete this task?{children.length > 0 && " Items inside it will move up one level."}</p>
+        <p className="text-sm">Delete this task?{(tasks.length > 0 || branches.length > 0) && " Items inside it will move up one level."}</p>
         <div className="flex gap-2">
           <button type="button" className={control} onClick={closeEditor} autoFocus>Cancel</button>
           <button type="button" className="min-h-11 rounded-lg bg-red-700 px-3 text-sm font-semibold text-white hover:bg-red-800"
@@ -537,6 +532,7 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
         {node.kind === "task" ? <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm">
           <input className="size-4 accent-teal-700" type="checkbox" checked={node.done} onChange={event => void save(updateNode(plan, node.id, { done: event.target.checked }))} /> Complete
         </label> : <PlanProgress id={node.id} index={index} />}
+        {subtoolRoute && <Link className={control} to={subtoolRoute} onClick={close}>Open subtool</Link>}
       </div>
       {shownNeeds.length > 0 && <div className="mt-2 text-sm">
         <p className="font-medium">Depends on</p>
@@ -545,13 +541,17 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
         ))}</ul>
       </div>}
       {deliverables && <ChapterFeatures title={node.title} entries={deliverables} index={index} plan={plan} save={save} />}
-      <div className="mt-3 border-t border-slate-200">
-        <AddItem parent={node.id} plan={plan} save={save} />
-        {children.length > 0 && <ul aria-label={`Items in ${node.title}`}>
-          {children.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} plan={plan} save={save} />)}
-        </ul>}
-      </div>
-      {isTool && <ToolReferences id={node.id} close={close} select={select} />}
+      <section aria-label="Card tasks" className="mt-3 border-t border-slate-200">
+        <div className="flex flex-wrap items-center justify-between gap-x-2">
+          <h4 className="text-sm font-semibold">Tasks</h4>
+          <AddItem parent={node.id} plan={plan} save={save} />
+        </div>
+        <Checklist children={tasks} plan={plan} save={save} select={select} />
+      </section>
+      {branches.length > 0 && <ul className="mt-3 border-t border-slate-200" aria-label={`Branches in ${node.title}`}>
+        {branches.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} />)}
+      </ul>}
+      {isTool && <ToolReferences id={node.id} select={select} />}
     </>}
   </section>;
 }

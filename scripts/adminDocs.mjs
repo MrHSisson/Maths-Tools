@@ -107,9 +107,31 @@ function readAbout(toolFile) {
     };
     return {
       purpose: about.purpose,
-      subTools: Object.entries(about.tools).map(([key, t]) => ({ name: nameOf(key), purpose: t.purpose, levels: t.levels ?? [] })),
+      subTools: Object.entries(about.tools).map(([key, t]) => ({ key, name: nameOf(key), purpose: t.purpose, levels: t.levels ?? [] })),
     };
   } catch { return null; }
+}
+
+/** DecisionShell tabs have literal keys and labels in their own source. CPA routes select from the shared list. */
+function readDecisionTabs(tool) {
+  const shared = /^cpa-/.test(tool.id);
+  const file = shared ? "src/shared/decision/CpaTool.tsx" : tool.file;
+  const source = ts.createSourceFile(file, readFileSync(join(ROOT, file), "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const tabs = source.statements.filter(ts.isVariableStatement).flatMap(statement => statement.declarationList.declarations)
+    .find(declaration => declaration.name.getText(source) === "SUB_TOOLS")?.initializer;
+  if (!tabs || !ts.isArrayLiteralExpression(tabs)) return [];
+  const readText = (object, name) => {
+    const prop = object.properties.find(property => ts.isPropertyAssignment(property) && property.name.getText(source) === name);
+    return prop && ts.isStringLiteralLike(prop.initializer) ? prop.initializer.text : "";
+  };
+  const entries = tabs.elements.filter(ts.isObjectLiteralExpression).flatMap(tab => {
+    const key = readText(tab, "key"), name = readText(tab, "label");
+    return key && name ? [{ key, name, purpose: readText(tab, "blurb"), levels: [] }] : [];
+  });
+  if (!shared) return entries;
+  const homes = readFileSync(join(ROOT, "src/shared/decision/cpaHomes.ts"), "utf8");
+  const keys = homes.slice(homes.indexOf(`id: "${tool.id}"`)).match(/subs:\s*(\[[^\]]*\])/);
+  return keys ? JSON.parse(keys[1]).flatMap(key => entries.filter(entry => entry.key === key)) : [];
 }
 
 /** Every patch-note entry (newest first), from the working file and the October archive. */
@@ -130,12 +152,15 @@ function readToolInfo() {
   const facts = JSON.parse(readFileSync(join(ROOT, "src/generated/toolFacts.json"), "utf8")).tools;
   const entries = readPatchEntries();
   const out = {};
-  for (const t of facts.filter(x => x.kind === "tool" || x.kind === "sandbox" || x.kind === "game")) {
+  for (const t of facts.filter(x => x.kind === "tool" || x.kind === "sandbox" || x.kind === "game" || x.id === "tool-shell")) {
     const base = t.file.split("/").pop().replace(/\.tsx$/, "");
     const named = e => e.title.includes(t.name) || e.text.includes(`\`${t.path}\``) || e.text.includes(`\`${t.id}\``) || e.text.includes(`${base}.`);
     const changes = entries.filter(named).slice(0, 5).map(e => ({ date: e.date, title: e.title }));
     const about = readAbout(t.file);
-    if (about || changes.length) out[t.id] = { ...(about ?? {}), changes };
+    const tabs = t.shell === "DecisionShell" ? readDecisionTabs(t) : [];
+    if (about || changes.length || tabs.length) out[t.id] = {
+      ...about, ...(tabs.length ? { subTools: tabs } : {}), changes,
+    };
   }
   return out;
 }

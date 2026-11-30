@@ -63,7 +63,7 @@ describe("Formulating: Formulate a problem", () => {
 });
 
 describe("The Simplex tool", () => {
-  const ALL: Omit<SxOptions, "kind"> = { vars: [], cons: [], sizes: [[2, 2], [2, 3], [3, 3], [4, 4]], forms: ["standard", "min", "ge", "lower", "eq"], context: ["bare", "story", "table"], whole: false, given: true, pivotGiven: false, layout: "A" };
+  const ALL: Omit<SxOptions, "kind"> = { vars: [], cons: [], sizes: [[2, 2], [2, 3], [3, 3], [4, 4]], forms: ["standard", "min", "ge", "lower", "eq"], context: ["bare", "story", "table"], whole: false, pivotGiven: false, layout: "A" };
   const kinds: SxKind[] = ["setup", "pivot", "solve", "interpret", "practical"];
   it("the number of variables: two at Level 1, three at Level 2, three or four at Level 3", () => {
     for (const kind of kinds) for (let i = 0; i < 30; i++) {
@@ -87,11 +87,11 @@ describe("The Simplex tool", () => {
       for (const level of [1, 2, 3]) expect(forms[level]).toContain(generateSimplex(level, { ...ALL, kind, nonStandard: true, forms: forms[level], context: ["bare"] }).data.startForm);
     }
   });
-  it("Level 3 Solve never asks the whole-number question, even when it is ticked: that is the Is it practical? sub-tool", () => {
-    for (let i = 0; i < 20; i++) {
-      const d = generateSimplex(3, { ...ALL, kind: "solve", whole: true }).data;
-      expect(d.whole).toBeUndefined();
-      expect(d.startForm).toBe("standard");
+  it("Level 3 Solve adds the practical follow-up when requested", () => {
+    for (const whole of [false, true]) {
+      const q = generateSimplex(3, { ...ALL, kind: "solve", whole });
+      expect(Boolean(q.data.whole)).toBe(whole);
+      expect(q.data.startForm).toBe("standard");
     }
   });
   it("One iteration starts from the initial tableau, or part-way through the run when asked; a ≥ start has a negative right-hand side", () => {

@@ -1,6 +1,7 @@
 import { CATEGORIES } from "../registry";
-import { DECISION_CHAPTERS, DECISION_EXAM, DECISION_PAIRINGS } from "../tools/Decision/decisionSpec";
-import { CHAPTERS as MECHANICS_CHAPTERS, MECHANICS_EXAM, MECHANICS_PAIRINGS, MECHANICS_TOOLS } from "../tools/FurtherMechanics/mechanicsSpec";
+import { DECISION_CHAPTERS, DECISION_EXAM, DECISION_GROUPS, DECISION_PAIRINGS } from "../tools/Decision/decisionSpec";
+import { CHAPTERS as MECHANICS_CHAPTERS, MECHANICS_EXAM, MECHANICS_GROUPS, MECHANICS_PAIRINGS, MECHANICS_TOOLS } from "../tools/FurtherMechanics/mechanicsSpec";
+import docs from "../generated/adminDocs.json";
 import { makeNode, type PlanNode, type PlanTree, type ProjectPlan } from "../../api/_projectPlan";
 
 const hubs = new Set(CATEGORIES.flatMap(category => category.tools.flatMap(tool => tool.hub ? [tool.hub] : [])));
@@ -65,6 +66,34 @@ const catalogueNodes = CATEGORIES.flatMap(category => {
   return [group, ...tools];
 });
 
+const decisionRefs = [
+  ...Object.values(DECISION_PAIRINGS).flat(),
+  ...Object.values(DECISION_GROUPS).flatMap(groups => groups.flatMap(group => group.links)),
+  ...Object.values(DECISION_EXAM).map(exam => exam.ref),
+];
+const mechanicsRefs = [
+  ...Object.values(MECHANICS_PAIRINGS).flat(),
+  ...Object.values(MECHANICS_GROUPS).flatMap(groups => groups.flatMap(group => group.links)),
+  ...Object.values(MECHANICS_EXAM).map(exam => exam.ref),
+];
+const subtoolNodes: PlanNode[] = [];
+for (const [tool, profile] of Object.entries(docs.tools)) {
+  const path = routesById.get(tool);
+  if (!path || !("subTools" in profile)) continue;
+  for (const subtool of profile.subTools) {
+    const id = `subtool:${tool}:${subtool.key}`;
+    const decision = decisionRefs.find(ref => ref.tool === tool && ref.sub === subtool.key);
+    const mechanics = mechanicsRefs.find(ref => ref.tool === tool && ref.sub === subtool.key);
+    const query = new URLSearchParams({ tool: subtool.key });
+    if (decision?.course) query.set("o_course", decision.course);
+    if (mechanics?.a2) query.set("o_a2", "on");
+    const practice = decision?.practice ?? mechanics?.practice;
+    if (practice) query.set("o_practice", practice);
+    routesById.set(id, `${path}?${query}`);
+    subtoolNodes.push({ ...makeNode(id, tool, subtool.name, "branch", subtool.purpose.slice(0, 500)), classification: "subtool" });
+  }
+}
+
 const siteIds = new Set(catalogueNodes.map(node => node.id));
 
 export type VisiblePlanTree = Exclude<PlanTree, "resources">;
@@ -92,5 +121,10 @@ export function withCatalogue(plan: ProjectPlan): ProjectPlan {
     // On first load, group existing tools that still sit directly under their hub.
     return chapter && node.parent === chapter.hub && !ids.has(chapter.id) ? { ...node, parent: chapter.id } : node;
   });
-  return { ...plan, nodes: [...nodes, ...initialNodes.filter(node => !ids.has(node.id))] };
+  const existingSubtools = new Set(nodes.filter(node => node.classification === "subtool")
+    .map(node => JSON.stringify([node.parent, node.title.trim().toLowerCase()])));
+  const subtools = subtoolNodes.filter(node =>
+    !ids.has(node.id) && !existingSubtools.has(JSON.stringify([node.parent, node.title.toLowerCase()])),
+  );
+  return { ...plan, nodes: [...nodes, ...initialNodes.filter(node => !ids.has(node.id)), ...subtools] };
 }

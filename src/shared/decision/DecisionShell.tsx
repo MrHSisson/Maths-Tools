@@ -714,6 +714,9 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
   // it is never open on arrival: the enlarge button on the question card opens it (in the page and in fullscreen), and a step, a new question or its own button closes it
   const [stageOpen, setStageOpen] = useState(false);
   useEffect(() => { setStageOpen(false); }, [stepIdx, problem]);
+  const cardPrompt = (size: string) => questionStage.paragraphsInCard
+    ? <QuestionText prompt={problem.prompt} size={size} compact />
+    : <div className={`${size} font-semibold text-gray-900 leading-snug`}><InlineMath text={problem.prompt} /></div>;
   const questionBlock = (big: boolean) => {
     const folded = !atQuestion && (stageOn || !qOpen);
     return (
@@ -724,8 +727,8 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
         )}
         {atQuestion ? (
           <>
-            <div className={`text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5 ${stageOn ? "pr-9" : ""}`}>{config.instruction ?? "Question"}</div>
-            <div className={`${stageOn ? "pr-9 " : ""}${big ? (short ? "text-lg" : "text-xl xl:text-2xl") : "text-base"} font-semibold text-gray-900 leading-snug`}><InlineMath text={problem.prompt} /></div>
+            <div className={`text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5 ${stageOn ? questionStage.paragraphsInCard ? "min-h-7 pr-9" : "pr-9" : ""}`}>{config.instruction ?? "Question"}</div>
+            <div className={questionStage.paragraphsInCard ? "max-h-[42dvh] overflow-y-auto" : stageOn ? "pr-9" : undefined}>{cardPrompt(big ? (short ? "text-lg" : "text-xl xl:text-2xl") : "text-base")}</div>
           </>
         ) : (
           <button type="button" onClick={() => (stageOn ? setStageOpen(true) : setQOpen(!qOpen))} title={stageOn ? "Show the question large" : qOpen ? "Fold the question" : "Show the whole question"} className={`w-full text-left flex items-start gap-2 ${stageOn ? "pr-9" : ""}`}>
@@ -840,7 +843,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
         {legendItems && <div className="shrink-0"><Legend items={legendItems} /></div>}
       </div>
       <div className="flex flex-col gap-3 min-w-0 min-h-0">
-        <div className="shrink-0 rounded-xl border border-gray-200 bg-white px-4 py-3 text-lg font-semibold text-gray-900 leading-snug overflow-y-auto" style={{ maxHeight: "42%" }}><InlineMath text={problem.prompt} /></div>
+        <div className="shrink-0 rounded-xl border border-gray-200 bg-white px-4 py-3 overflow-y-auto" style={{ maxHeight: "42%" }}>{cardPrompt("text-lg")}</div>
         {((current?.list && current.list.items.length > 0) || (current?.route && current.route.length > 0)) && (
           <div className="flex flex-col gap-2 shrink-0 overflow-y-auto" style={{ maxHeight: "16%" }}>{workingExtras}</div>
         )}
@@ -860,7 +863,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
   // the phone's open page: the question as plain text, then (on request) the whole solution, scrolling: no cards, no stepper
   const examplePhoneSolution = (
     <div className="flex flex-col gap-5 px-1 pb-6">
-      <div className="text-lg font-semibold text-gray-900 leading-snug"><InlineMath text={problem.prompt} /></div>
+      {cardPrompt("text-lg")}
       {!atQuestion && renderSolution ? renderSolution(problem, rawSteps) : null}
       {phoneNote}
     </div>
