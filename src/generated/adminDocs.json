@@ -1969,6 +1969,12 @@
         "2026-11-28 (Graphical: Reasoning, Level 2). **Change** (L31): a Level 1 problem is solved, then changed and solved again. Option Question Types: Objective Changes, A Limit Changes (a parallel line, one or two steps, whole intercepts), A Limit Is Added (cuts off the old optimum). The original optimum is given; every changed problem is sound and its optimal point moves (checked against a fine-grid scan of both problems). The working: the original optimum, the change (the picture ghosts the old line and the key says \"was …\"), whether the old optimum is still allowed, the changed problem worked as in Solve, a comparison. Starting From is Diagram Given or Inequalities (no situation yet). The picture gained a ghost line and key slots so it keeps one size when the number of lines changes. Tests: `lpGraphChange.test.ts`. Reasoning Level 3 (the range of k, parametric redundancy) is still to build.",
         "2026-11-29 (Simplex: 4 × 4 back in Is it practical?, Level 3 only). Harry asked for four variables back as a deliberate stretch size in Is it practical? at Level 3 alone, ticked as \"4 × 4*\" (default stays 3 × 3; Size shows again at Level 3 for this sub-tool only). Every other sub-tool and level stays at three variables, and Level 1 and 2 never draw it. A 4 × 4 is always bare inequalities (a situation has at most three limits), and both methods work, with no cap on the nearby-points table (up to 16 rows, kept on purpose to show why Round Down And Add is the better method). Four variables needed a constructive design in `designWhole` (a random corner is almost never positive with positive prices: about 1 try in 2,000 gave a design, and a question could throw); it now searches for the corner and the prices (about 120 ms a question, no throws over 400 questions). With the room method about a third of questions have more than one set to choose from."
        ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        "2026-11-30 (Simplex practical options). Is it practical? gives the fractional optimum on every question. Solve a problem can ask the practical follow-up at all three levels, with Mixed or Always Fractional under Optimum."
+       ]
       }
      ]
     },
