@@ -12,10 +12,10 @@ import { solveSimplex, questionBlocks } from "../../shared/decision/lpSimplexSol
 
 const SUB_TOOLS = [
   { key: "setup", label: "Set up the tableau", levels: 3, blurb: "Slack variables, equations and the initial tableau" },
-  { key: "solve", label: "Solve a problem", levels: 3, blurb: "The whole simplex algorithm, or one iteration of it" },
-  { key: "forms", label: "Non-standard problems", levels: 3, blurb: "Lower bounds, minimise, ≥ constraints and equalities" },
   { key: "interpret", label: "Read a tableau", levels: 2, blurb: "Optimal? The values, the binding constraints" },
   { key: "practical", label: "Is it practical?", levels: 3, blurb: "Given a fractional optimum, find the best practical plan" },
+  { key: "solve", label: "Solve a problem", levels: 3, blurb: "The whole simplex algorithm, or one iteration of it" },
+  { key: "forms", label: "Non-standard problems", levels: 3, blurb: "Lower bounds, minimise, ≥ constraints and equalities" },
 ];
 
 const ticked = (v: string | undefined, fallback: string): string[] => (v ? v : fallback).split(",").filter(Boolean);
