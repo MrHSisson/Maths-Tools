@@ -1,6 +1,6 @@
 # Deck folders
 - **Status:** building
-- **Updated:** 2026-11-25
+- **Updated:** 2026-11-30
 
 ## Intention
 Decks in a file-explorer structure: folders inside folders, to a sensible depth, for the Decks page's two views (By class and By topic), instead of a fixed two-level strand list and a fixed class list. A deck can sit in several folders (like a shortcut; the deck is never copied). One folder engine and one explorer screen serve both views. Decks themselves are never touched by filing, so Harry's decks, their links and their published copies are not disrupted. Decided with Harry, 2026-11-24. All four steps are built.
@@ -13,6 +13,8 @@ Decks in a file-explorer structure: folders inside folders, to a sensible depth,
 - 2026-11-25, **step 4, search (on its branch, not merged):** search across every deck (title or summary; results show each deck's folder; matching folders as chips; also for the signed-out view, published decks only), using the same list and sorting. The two step 4 branches were reconciled on 2026-11-25: one `editedAt` field, one sort, one list view.
 
 - 2026-11-25, **placing a deck in two places (on the branch, not merged):** the "Add a deck…" dropdown is gone. A drag always moves a deck; **Repeat** on a deck starts a placing mode where the folders are browsed and **Place here** adds the second place (one deck in several folders, not a copy). The tree reads no longer carry a list of every deck's title.
+
+- 2026-11-30, **drag destinations:** dragging a deck opens a list of destinations in the current tree. Decks can move from Not filed to any folder and back from any folder. Drops on a folder keep other placements. Drops on Not filed clear all placements in that tree.
 
 ## Next steps
 - **Once By topic has been used for a while:** drop the old `maths.deck_categories` and `maths.deck_filing` tables and the migration that reads them.

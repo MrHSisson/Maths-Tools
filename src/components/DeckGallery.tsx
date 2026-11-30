@@ -40,11 +40,12 @@ export function DeckCard({ d, admin, where, onDragStart, onDragEnd }: {
   d: GalleryDeck; admin?: boolean; where?: string; onDragStart?: (id: string) => void; onDragEnd?: () => void;
 }) {
   const [open, setOpen] = useState(false);
+  const canDrag = !!admin && !!onDragStart;
   return (
-    <div draggable={!!admin} data-deck={d.id}
-      onDragStart={admin ? (e) => { e.dataTransfer.setData('text/plain', d.id); e.dataTransfer.effectAllowed = 'move'; onDragStart?.(d.id); } : undefined}
-      onDragEnd={admin ? () => onDragEnd?.() : undefined}
-      className={`w-full min-w-0 rounded-2xl border border-slate-300 bg-white p-3 shadow-card ${admin ? 'cursor-grab active:cursor-grabbing' : ''}`}>
+    <div draggable={canDrag} data-deck={d.id}
+      onDragStart={canDrag ? (e) => { e.dataTransfer.setData('text/plain', d.id); e.dataTransfer.effectAllowed = 'move'; onDragStart?.(d.id); } : undefined}
+      onDragEnd={canDrag ? () => onDragEnd?.() : undefined}
+      className={`w-full min-w-0 rounded-2xl border border-slate-300 bg-white p-3 shadow-card ${canDrag ? 'cursor-grab active:cursor-grabbing' : ''}`}>
       <div className="relative">
         <Link to={`/decks/${d.id}`} draggable={false} aria-label={`Play ${d.title}`} className="block overflow-hidden rounded-lg border border-slate-200 hover:shadow-lift transition-shadow">
           {d.preview

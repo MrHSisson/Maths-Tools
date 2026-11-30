@@ -1,7 +1,7 @@
 import { useMemo, useState, type DragEvent, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, CopyPlus, Folder as FolderIcon, FolderPlus, LayoutGrid, List, Pencil, Search, Trash2, X } from 'lucide-react';
-import { FIRST_DIR, UNFILED, pathTo, sendFolderOp, setDeckFolders, sortDecks, useFolderDecks, useReload, useSearch, useTree, type Folder, type FolderDeck, type FolderOp, type SortDir, type SortKey, type Tree } from '../decks/folders';
+import { FIRST_DIR, UNFILED, flatten, pathTo, sendFolderOp, setDeckFolders, sortDecks, useFolderDecks, useReload, useSearch, useTree, type Folder, type FolderDeck, type FolderOp, type SortDir, type SortKey, type Tree } from '../decks/folders';
 import type { Pitch, Slide } from '../decks/types';
 import { DeckCard, type GalleryDeck } from './DeckGallery';
 import DeckList from './DeckList';
@@ -57,20 +57,33 @@ export default function FolderView({ tree, canEdit: editable, publicMode = false
   const inSubtree = (id: string, root: string): boolean => { for (let f = byId.get(id), n = 0; f && n < 20; f = f.parent ? byId.get(f.parent) : undefined, n++) if (f.id === root) return true; return false; };
   const label = (f: Folder) => pathTo(folders, f.id).map((x) => x.name).join(' › ');
   const act = async (op: FolderOp) => { const e = await sendFolderOp(op); setError(e); bump(); return e; };
-  const moveDeck = async (deckId: string, target: string) => {
-    if (here === target) return;
-    const next = [...new Set([...(data.byDeck[deckId] ?? []).filter((f) => f !== here), target])];
-    setError(await setDeckFolders(deckId, tree, next)); bump();
+  const canDrop = (destination: string | null) => {
+    if (!canEdit || !drag) return false;
+    if (drag.kind === 'folder') {
+      return destination !== UNFILED && byId.get(drag.id)?.parent !== destination
+        && (destination === null || !inSubtree(destination, drag.id));
+    }
+    return destination !== null && destination !== here;
   };
-  const drop = (target: string | null) => (e: DragEvent) => {
-    e.preventDefault(); e.stopPropagation(); setOver(null);
-    const d = drag; setDrag(null);
-    if (!d || !canEdit) return;
-    if (d.kind === 'folder') { if (target !== UNFILED && d.id !== target && byId.get(d.id)?.parent !== target) void act({ op: 'move', id: d.id, parent: target }); }
-    else if (target === UNFILED) { if (realHere) void unfileDeck(d.id); }
-    else if (target) void moveDeck(d.id, target);
+  const finishDrag = () => { setDrag(null); setOver(null); };
+  const drop = (destination: string | null) => (e: DragEvent) => {
+    if (!drag || !canDrop(destination)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    finishDrag();
+    if (drag.kind === 'folder') {
+      void act({ op: 'move', id: drag.id, parent: destination });
+    } else if (destination !== null) {
+      const otherFolders = (data.byDeck[drag.id] ?? []).filter((id) => id !== realHere);
+      void saveFiling(drag.id, destination === UNFILED ? [] : [...new Set([...otherFolders, destination])]);
+    }
   };
-  const unfileDeck = async (deckId: string) => { setError(await setDeckFolders(deckId, tree, (data.byDeck[deckId] ?? []).filter((f) => f !== realHere))); bump(); };
+  const saveFiling = async (deckId: string, folderIds: string[]) => {
+    const failure = await setDeckFolders(deckId, tree, folderIds);
+    setError(failure);
+    if (!failure) bump();
+  };
+  const unfileDeck = (deckId: string) => saveFiling(deckId, (data.byDeck[deckId] ?? []).filter((f) => f !== realHere));
   /** Start putting a deck in a second folder: the search is cleared so the folders can be browsed, and a bar says what to do. */
   const startPlacing = (d: { id: string; title: string }) => { setPlacing({ id: d.id, title: d.title }); setNotice(null); setQuery(''); setError(null); };
   const placeHere = async () => {
@@ -81,9 +94,14 @@ export default function FolderView({ tree, canEdit: editable, publicMode = false
     if (!e) { setNotice(`“${placing.title}” is now in ${name} as well.`); setPlacing(null); }
     bump();
   };
-  const target = (id: string | null) => canEdit && drag ? {
+  const target = (id: string | null) => canDrop(id) ? {
     onDragOver: (e: DragEvent) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; },
-    onDragEnter: () => setOver(id ?? '__root'), onDragLeave: () => setOver((o) => (o === (id ?? '__root') ? null : o)), onDrop: drop(id),
+    onDragEnter: (e: DragEvent) => { e.preventDefault(); setOver(id ?? '__root'); },
+    onDragLeave: (e: DragEvent) => {
+      if (e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget)) return;
+      setOver((o) => o === (id ?? '__root') ? null : o);
+    },
+    onDrop: drop(id),
   } : {};
   const lit = (id: string | null) => (over === (id ?? '__root') && drag ? 'bg-blue-50 ring-2 ring-blue-400' : '');
 
@@ -95,22 +113,22 @@ export default function FolderView({ tree, canEdit: editable, publicMode = false
     const first = ids.length ? byId.get(ids[0]) : undefined;
     return first ? `${label(first)}${ids.length > 1 ? ` +${ids.length - 1} more` : ''}` : 'Not filed';
   };
-  /** A deck as a card or row. In a folder it can be taken out of that folder; in search results it only has Edit. */
+  /** In a folder, a deck can also be taken out of that folder. */
   const toCard = (d: FolderDeck, inFolder: boolean): GalleryDeck => ({
     id: d.id, title: d.title, summary: d.summary, pitch: d.pitch as Pitch | undefined, slides: d.slides, preview: d.preview as Slide | undefined, ...(inFolder ? {} : { sub: pathText(d.id) }),
     badge: d.published ? undefined : 'Not published', notes: [`made ${dateOf(d.madeAt)}`, `edited ${dateOf(d.editedAt)}`, d.published ? 'published' : 'not published'],
     action: canEdit ? (
       <>
-        <Link to={`/decks/${d.id}?edit=1`} aria-label={`Edit ${d.title}`} title="Edit this deck" className={iconBtn}><Pencil size={16} /></Link>
+        <Link to={`/decks/${d.id}?edit=1`} draggable={false} aria-label={`Edit ${d.title}`} title="Edit this deck" className={iconBtn}><Pencil size={16} /></Link>
         <button onClick={() => startPlacing(d)} aria-label={`Repeat ${d.title} in another folder`} title="Repeat in another folder" className={iconBtn}><CopyPlus size={16} /></button>
         {inFolder && realHere && <button onClick={() => void unfileDeck(d.id)} aria-label={`Take ${d.title} out of ${byId.get(realHere)?.name}`} title="Take out of this folder" className={`${iconBtn} hover:bg-red-50 hover:text-red-600`}><X size={16} /></button>}
       </>
     ) : undefined,
   });
   const cards = (asCards ? sorted ?? [] : []).map((d) => toCard(d, true));
-  const dragProps = { onDragStart: (id: string) => setDrag({ kind: 'deck', id }), onDragEnd: () => { setDrag(null); setOver(null); } };
+  const dragProps = { onDragStart: (id: string) => setDrag({ kind: 'deck', id }), onDragEnd: finishDrag };
   const cardGrid = (list: GalleryDeck[], where?: string) => (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">{list.map((d) => <DeckCard key={d.id} d={d} admin={canEdit} where={where} {...dragProps} />)}</div>
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">{list.map((d) => <DeckCard key={d.id} d={d} admin={canEdit} where={where} {...(where ? dragProps : {})} />)}</div>
   );
   const folderMatches = q ? folders.filter((f) => f.name.toLowerCase().includes(q.toLowerCase())).slice(0, 12) : [];
 
@@ -147,7 +165,7 @@ export default function FolderView({ tree, canEdit: editable, publicMode = false
         {results && results.length === 0 && folderMatches.length === 0 && <p className="mt-4 text-slate-500">No decks match.</p>}
         {results && results.length > 0 && (asCards
           ? <div className="mt-4">{cardGrid(results.map((d) => toCard(d, false)))}</div>
-          : <DeckList decks={sortedResults ?? []} canEdit={canEdit} sortKey={sort.key} sortDir={sort.dir} onSort={onSort} pathOf={pathText} onRepeat={canEdit ? (d) => startPlacing(d) : undefined} {...dragProps} />)}
+          : <DeckList decks={sortedResults ?? []} canEdit={canEdit} sortKey={sort.key} sortDir={sort.dir} onSort={onSort} pathOf={pathText} onRepeat={canEdit ? (d) => startPlacing(d) : undefined} />)}
       </div>
     );
   }
@@ -195,7 +213,7 @@ export default function FolderView({ tree, canEdit: editable, publicMode = false
             <Tile key={f.id} f={f} row={!asCards} canEdit={canEdit} first={i === 0} last={i === tiles.length - 1} decks={subtreeDecks(f.id)} folders={folders.filter((x) => x.parent === f.id).length}
               moveTargets={folders.filter((x) => !inSubtree(x.id, f.id) && x.id !== f.parent)}
               label={label} lit={lit(f.id)} dropProps={target(f.id)} onOpen={() => go(f.id)} onAct={act}
-              onDragStart={() => setDrag({ kind: 'folder', id: f.id })} onDragEnd={() => { setDrag(null); setOver(null); }}
+              onDragStart={() => setDrag({ kind: 'folder', id: f.id })} onDragEnd={finishDrag}
               onDelete={() => { if (window.confirm(`Delete the folder "${f.name}"? Its folders move up one level and its decks go to ${f.parent ? `"${byId.get(f.parent)?.name}"` : 'no folder'}. No deck is deleted.`)) void act({ op: 'delete', id: f.id }); }} />
           ))}
           {!here && (data.unfiled > 0 || canEdit) && (
@@ -208,8 +226,28 @@ export default function FolderView({ tree, canEdit: editable, publicMode = false
           )}
         </div>
       )}
-      {here && tiles.length === 0 && decks && decks.length === 0 && <p className="mt-5 text-slate-500">{canEdit ? 'Empty: drag a deck here, repeat a deck into it, or make a folder.' : 'Nothing in this folder yet.'}</p>}
+      {here && tiles.length === 0 && decks?.length === 0 && <p className="mt-5 text-slate-500">{here === UNFILED ? 'Every deck is filed.' : 'Nothing in this folder yet.'}</p>}
       {!here && tiles.length === 0 && data.unfiled === 0 && <p className="mt-5 text-slate-500">{canEdit ? 'No folders yet: make one with New folder.' : 'Nothing is published yet.'}</p>}
+
+      {canEdit && drag?.kind === 'deck' && (
+        <aside aria-label="Deck drop destinations"
+          className="fixed bottom-4 right-4 z-40 flex max-h-[65vh] w-72 max-w-[calc(100vw-2rem)] flex-col rounded-2xl border border-slate-300 bg-white p-3 shadow-lift">
+          <h4 className="px-2 pb-2 text-sm font-semibold text-slate-900">Drop deck into</h4>
+          {here !== UNFILED && (
+            <div {...target(UNFILED)} className={`mb-2 rounded-lg border border-dashed border-slate-300 px-2 py-2 text-sm font-semibold ${lit(UNFILED)}`}>
+              <span className="block">Not filed</span>
+              <span className="block text-xs font-normal text-slate-600">Remove all folder placements in this view</span>
+            </div>
+          )}
+          <ul className="min-h-0 overflow-y-auto">
+            {flatten(folders).filter(({ folder }) => folder.id !== here).map(({ folder }) => (
+              <li key={folder.id} {...target(folder.id)} className={`rounded-lg px-2 py-2 text-sm text-slate-800 ${lit(folder.id)}`}>
+                {label(folder)}
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
 
       {here && decks === undefined && <p className="mt-5 text-slate-500" role="status">Loading…</p>}
       {here && decks === null && <p className="mt-5 text-slate-500">This folder's decks can't be listed here.</p>}
