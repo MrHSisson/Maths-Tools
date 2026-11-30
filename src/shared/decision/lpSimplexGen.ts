@@ -297,8 +297,8 @@ export interface SxOptions {
   whole: boolean;
   /** the ways the best whole-number plan may be found ("points" and "room"); each question draws one. Default: points. */
   wholeMethods?: string[];
-  /** `practical` only: the question hands over the optimum rather than asking for it */
-  given: boolean;
+  /** Solve with the practical follow-up: always generate at least one fractional optimal variable. */
+  alwaysFractional?: boolean;
   /** One pivot: the pivot is given, not chosen */
   pivotGiven: boolean;
   /** Level 3: a lower bound and an equality are handled by substitution and as two inequalities ("substitute"), or as rows ("rows") */
@@ -307,8 +307,8 @@ export interface SxOptions {
 }
 function attempt(level: number, o: SxOptions, askFraction: boolean): SxQuestion | null {
   const kind = o.kind;
-  const whole = kind === "practical" || (o.whole && kind === "solve" && level < 3);
-  // the Is it practical? sub-tool always has a fraction in the optimum; Solve and Read a tableau ask the whole-number question of any optimum, whole or not
+  const whole = kind === "practical" || (o.whole && kind === "solve");
+  // the Is it practical? sub-tool always has a fraction in the optimum; Solve asks the whole-number question of any optimum, whole or not
   const fractional = whole && (kind === "practical" || askFraction);
   // Is it practical? at Level 3 alone may also be four variables (a deliberate extension: the room-left method makes four workable)
   const fourOk = kind === "practical" && level === 3;
@@ -353,7 +353,7 @@ function attempt(level: number, o: SxOptions, askFraction: boolean): SxQuestion 
   try { run = runSpec(sp); } catch { return null; }
   const w = whole ? wholeAnalysis(sp, run) : undefined;
   // when the optimum is handed over the tableaux are never shown, so only the optimum itself has to read well; otherwise every tableau on the way must
-  if (kind === "practical" && o.given && w) { if ((level < 2 && run.tie) || ![...w.x, w.p].every((v) => BUDGET[level].dens.includes(v[1]))) return null; } else if (!nice(run, w && fractional ? Math.min(3, level + 1) : level)) return null; // a fractional optimum puts fractions all through the tableaux: its path is judged by the next level up
+  if (kind === "practical" && w) { if ((level < 2 && run.tie) || ![...w.x, w.p].every((v) => BUDGET[level].dens.includes(v[1]))) return null; } else if (!nice(run, w && fractional ? Math.min(3, level + 1) : level)) return null; // a fractional optimum puts fractions all through the tableaux: its path is judged by the next level up
   if (w && (fractional ? !wholeNice(w, level) : w.frac.length > 0)) return null;
   // a tableau that is given to be read must show its basic variables: exactly one unit column for each constraint
   if ((kind === "interpret" || kind === "reverse") && run.tabs.some((t) => unitColumns(t) !== t.m)) return null;
@@ -369,7 +369,7 @@ function attempt(level: number, o: SxOptions, askFraction: boolean): SxQuestion 
     if (o.tableau === "part" && !early) return null;
     at = o.tableau === "optimal" || (o.tableau === "either" && (!early || Math.random() < 0.5)) ? last : ri(1, last - 1);
   } else if (kind === "interpret") at = level === 1 ? run.tabs.length - 1 : pick([run.tabs.length - 1, Math.max(1, run.tabs.length - 2)]);
-  const data: SxData = { kind, level, layout: o.layout, spec: sp, startForm: form, story, at, ...(whole ? { whole: { given: kind === "practical" && o.given, method: pick((o.wholeMethods?.length ? o.wholeMethods : ["points"]) as Array<"points" | "room">) } } : {}), ...(table ? { table: true } : {}), ...(kind === "pivot" && o.pivotGiven && run.iters[at] ? { pivotGiven: true } : {}) };
+  const data: SxData = { kind, level, layout: o.layout, spec: sp, startForm: form, story, at, ...(whole ? { whole: { given: kind === "practical", method: pick((o.wholeMethods?.length ? o.wholeMethods : ["points"]) as Array<"points" | "room">) } } : {}), ...(table ? { table: true } : {}), ...(kind === "pivot" && o.pivotGiven && run.iters[at] ? { pivotGiven: true } : {}) };
   const vars = varNames(n);
   const problem = story ? (table ? `${story.intro} The table shows what one of each item needs, how much of each resource is available, and the profit per item.` : storyText(story, sp)) : problemTex(sp);
   let prompt: string;
@@ -383,9 +383,7 @@ function attempt(level: number, o: SxOptions, askFraction: boolean): SxQuestion 
     const asks = "Explain why this is not a practical solution, then find the best practical plan and state its value.";
     const ask = story ? asks.replace("value", "profit") : asks;
     const need = story ? `Only whole numbers of ${list(story.items.slice(0, n).map((it) => it.plural))} can be made.` : `${vars.map((v) => `$${v}$`).join(", ").replace(/, ([^,]*)$/, " and $1")} must be integers.`;
-    prompt = o.given
-      ? `${problem} ${need} ${story ? `Let ${list(vars.map((v, j) => `$${v}$ be the number of ${story.items[j].plural}`))}. ` : ""}The simplex algorithm gives ${solutionText(w!, vars)}. ${ask}`
-      : `${problem} ${need} Use the simplex algorithm to solve the problem without the whole-number condition. ${ask}`;
+    prompt = `${problem} ${need} ${story ? `Let ${list(vars.map((v, j) => `$${v}$ be the number of ${story.items[j].plural}`))}. ` : ""}The simplex algorithm gives ${solutionText(w!, vars)}. ${ask}`;
   } else prompt = `${problem} ${PROMPT.solve}`;
   if (data.pivotGiven) {
     const it = run.iters[at];
@@ -421,8 +419,8 @@ function answerPlain(sp: SxSpec, run: Run, kind: SxKind, at: number): string {
 
 /** The question for a sub-tool at a level. A fixed problem is never used: the rejection loop is bounded, and a failure to find one is an error to fix, not to hide. */
 export function generateSimplex(level: number, o: SxOptions): SxQuestion {
-  // whether a Solve or Read a tableau question with Whole Numbers on has a fraction in its optimum is chosen once, so the rarer kind is not starved by the retries
-  const askFraction = Math.random() < 0.5;
+  // whether a Solve question with Whole Numbers on has a fraction in its optimum is chosen once, so the rarer kind is not starved by the retries
+  const askFraction = Math.random() < 0.5 || o.alwaysFractional === true;
   for (let tries = 0; tries < 400000; tries++) {
     const q = attempt(level, o, askFraction);
     if (q) return q;

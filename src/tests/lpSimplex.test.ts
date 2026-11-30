@@ -7,6 +7,7 @@ import { wholeAnalysis, wholeNice } from "../shared/decision/lpSimplexWhole";
 import { generateSimplex, nice, BUDGET, type SxKind, type SxOptions } from "../shared/decision/lpSimplexGen";
 import { solveSimplex, questionBlocks } from "../shared/decision/lpSimplexSolve";
 import type { DecisionProblem, SxBlock } from "../shared/decision/types";
+import { withSeededRandom } from "./seededRandom";
 
 /** the best value of the question's own objective by trying every vertex (n variables: every choice of n tight constraints from the limits and the lower bounds) */
 function brute(sp: SxSpec): number {
@@ -37,7 +38,7 @@ function brute(sp: SxSpec): number {
   return best ?? NaN;
 }
 
-const OPT = (kind: SxKind, over: Partial<SxOptions> = {}): SxOptions => ({ kind, vars: [2, 3, 4], cons: [2, 3, 4], forms: ["standard", "min", "ge", "lower", "eq"], context: ["bare", "story"], whole: false, given: true, pivotGiven: false, layout: "A", ...over });
+const OPT = (kind: SxKind, over: Partial<SxOptions> = {}): SxOptions => ({ kind, vars: [2, 3, 4], cons: [2, 3, 4], forms: ["standard", "min", "ge", "lower", "eq"], context: ["bare", "story"], whole: false, pivotGiven: false, layout: "A", ...over });
 
 describe("the engine", () => {
   it("finds the optimum a brute-force vertex search finds, in every starting form", () => {
@@ -276,14 +277,29 @@ describe("whole numbers: is it practical?", () => {
       expect(q.data.spec.c.length).toBe(3);
     }
   });
-  it("when the optimum is not given, the working solves with the simplex algorithm first", () => {
-    for (let i = 0; i < 10; i++) {
-      const q = W(2, { given: false });
-      expect(q.prompt).toMatch(/Use the simplex algorithm/);
-      const caps = solveSimplex(asProblem(q)).map((s) => s.caption).join(" ");
-      expect(caps).toMatch(/pivot column/);
-      expect(caps).toMatch(/not a practical solution/);
+  it("the dedicated practical question gives the optimum and starts working with the practical check", () => {
+    for (const level of [1, 2, 3]) {
+      const q = W(level);
+      expect(q.prompt).toMatch(/The simplex algorithm gives/);
+      expect(q.data.whole?.given).toBe(true);
+      expect(solveSimplex(asProblem(q))[0].caption).toMatch(/not a practical solution/);
     }
+  });
+
+  it("Solve can require a fractional optimum at every level, including Level 3 harder limits", () => {
+    withSeededRandom(23, () => {
+      for (const level of [1, 2, 3]) for (let i = 0; i < 10; i++) {
+        const q = generateSimplex(level, OPT("solve", {
+          whole: true, alwaysFractional: true, context: ["story"], hard: ["percent", "either"],
+        }));
+        expect(wholeAnalysis(q.data.spec, runSpec(q.data.spec)).frac.length).toBeGreaterThan(0);
+        expect(q.prompt).toContain("Is the solution practical?");
+        const captions = solveSimplex(asProblem(q)).map(step => step.caption);
+        const pivot = captions.findIndex(text => /pivot column/.test(text));
+        expect(pivot).toBeGreaterThanOrEqual(0);
+        expect(pivot).toBeLessThan(captions.findIndex(text => /not a practical solution/.test(text)));
+      }
+    });
   });
   it("the working ends on the best plan and states the upper bound", () => {
     const q = W(2);
