@@ -56,6 +56,16 @@ Area: `src/tools/Decision/SimplexAlgorithm.tsx`, `src/shared/decision/lpSimplexG
 Agent: Claude Code
 Notes: planner Build Log block "Simplex: 4 × 4 back in Is it practical?, options popover split, table lines (Claude Code)"; pull request 186.
 
+## 2026-11-29 — Project Plan progress rings and subtool cards
+
+- Checklist progress uses a coloured ring with a fraction beside it, such as 3/5.
+- The tree shows a red count for each card with open tasks. Open the card to tick off its checklist or view completed tasks.
+- The Site tree goes down to subtools. Each subtool has its own card and can hold tasks.
+- Branch `codex/project-plan-tree` covers the Project Plan panel, catalogue and generated subtool information.
+
+Agent: Codex
+Notes: Project Plan progress rings and subtool cards (Codex)
+
 ## 2026-11-29 — Identifying Like Terms
 
 - The 14-slide deck moves from sorting coloured bars, squares and cubes to writing expressions and identifying the coefficient, variable and power.
