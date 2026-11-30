@@ -710,6 +710,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
   // question stage (every Decision tool; laptop and tablet landscape only; `config.questionStage` adds a figure): before the steps start the question is shown large and centred over the tool, then shrinks away
   // toward the question card at the top right as the first step begins. It stays mounted and is only hidden, so the shrink is a transition.
   const questionStage = config.questionStage ?? {};   // every Decision tool has the enlarge button; a tool's own `questionStage` only adds its figure
+  const questionOnly = atQuestion && !!questionStage.paragraphsInCard && !problem.exam;
   const stageOn = !narrow && !problem.exam;
   // it is never open on arrival: the enlarge button on the question card opens it (in the page and in fullscreen), and a step, a new question or its own button closes it
   const [stageOpen, setStageOpen] = useState(false);
@@ -717,10 +718,10 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
   const cardPrompt = (size: string) => questionStage.paragraphsInCard
     ? <QuestionText prompt={problem.prompt} size={size} compact />
     : <div className={`${size} font-semibold text-gray-900 leading-snug`}><InlineMath text={problem.prompt} /></div>;
-  const questionBlock = (big: boolean) => {
+  const questionBlock = (big: boolean, controls?: React.ReactNode) => {
     const folded = !atQuestion && (stageOn || !qOpen);
     return (
-      <div className={`relative rounded-xl ${folded ? "px-4 py-2" : big ? (short ? "px-5 py-3" : "px-6 py-4") : "px-4 py-2.5"} flex-shrink-0`} style={{ backgroundColor: qBg, border: "1px solid #e5e7eb" }}>
+      <div className={`relative rounded-xl ${folded ? "px-4 py-2" : big ? (short ? "px-5 py-3" : "px-6 py-4") : "px-4 py-2.5"} ${questionOnly ? "flex flex-1 flex-col" : "shrink-0"}`} style={{ backgroundColor: qBg, border: "1px solid #e5e7eb" }}>
         {stageOn && (
           <button type="button" onClick={() => setStageOpen(true)} aria-label="Show the question large" title="Show the question large"
             className={`absolute right-3 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-lg bg-black/5 hover:bg-black/10`}><PictureInPicture2 size={16} color="#6b7280" /></button>
@@ -728,7 +729,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
         {atQuestion ? (
           <>
             <div className={`text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5 ${stageOn ? questionStage.paragraphsInCard ? "min-h-7 pr-9" : "pr-9" : ""}`}>{config.instruction ?? "Question"}</div>
-            <div className={questionStage.paragraphsInCard ? "max-h-[42dvh] overflow-y-auto" : stageOn ? "pr-9" : undefined}>{cardPrompt(big ? (short ? "text-lg" : "text-xl xl:text-2xl") : "text-base")}</div>
+            <div className={stageOn && !questionOnly ? "pr-9" : undefined}>{cardPrompt(big ? (short ? "text-lg" : "text-xl xl:text-2xl") : "text-base")}</div>
           </>
         ) : (
           <button type="button" onClick={() => (stageOn ? setStageOpen(true) : setQOpen(!qOpen))} title={stageOn ? "Show the question large" : qOpen ? "Fold the question" : "Show the whole question"} className={`w-full text-left flex items-start gap-2 ${stageOn ? "pr-9" : ""}`}>
@@ -739,6 +740,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
             {!stageOn && <ChevronDown size={18} className="mt-1 flex-shrink-0 text-slate-400" style={{ transition: "transform 0.2s", transform: qOpen ? "rotate(180deg)" : "rotate(0)" }} />}
           </button>
         )}
+        {controls && <div className="mt-auto pt-4">{controls}</div>}
       </div>
     );
   };
@@ -843,17 +845,19 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
         {legendItems && <div className="shrink-0"><Legend items={legendItems} /></div>}
       </div>
       <div className="flex flex-col gap-3 min-w-0 min-h-0">
-        <div className="shrink-0 rounded-xl border border-gray-200 bg-white px-4 py-3 overflow-y-auto" style={{ maxHeight: "42%" }}>{cardPrompt("text-lg")}</div>
+        {questionOnly ? questionBlock(false) : questionStage.paragraphsInCard
+          ? <div className="shrink-0 max-h-[42%] overflow-y-auto">{questionBlock(false)}</div>
+          : <div className="shrink-0 rounded-xl border border-gray-200 bg-white px-4 py-3 overflow-y-auto" style={{ maxHeight: "42%" }}>{cardPrompt("text-lg")}</div>}
         {((current?.list && current.list.items.length > 0) || (current?.route && current.route.length > 0)) && (
           <div className="flex flex-col gap-2 shrink-0 overflow-y-auto" style={{ maxHeight: "16%" }}>{workingExtras}</div>
         )}
-        <div className="relative flex-1 min-h-[8rem] rounded-2xl border border-slate-200 bg-slate-50/70 overflow-hidden">
+        {!questionOnly && <div className="relative flex-1 min-h-[8rem] rounded-2xl border border-slate-200 bg-slate-50/70 overflow-hidden">
           <div className="absolute inset-0">
             {atQuestion
               ? <div className="p-5 text-base text-gray-500 leading-snug">Press Show working to work it through, one step at a time.</div>
               : <StepCascade steps={steps} idx={idx} answer={onAnswer ? answerText : null} all={showAll} onOpen={openStep} onClose={closeStep} meta={meta} />}
           </div>
-        </div>
+        </div>}
       </div>
     </div>
   );
@@ -916,15 +920,15 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
       )}
     </div>
   ) : (
-    <div className="p-3 sm:p-4 grid gap-4 sm:gap-5 items-stretch grid-cols-1 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:h-[calc(var(--stage)+2rem)]" style={{ ["--stage" as string]: STAGE_H }}>
+    <div className={`p-3 sm:p-4 grid gap-4 sm:gap-5 items-stretch grid-cols-1 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] ${questionOnly ? "lg:min-h-[calc(var(--stage)+2rem)]" : "lg:h-[calc(var(--stage)+2rem)]"}`} style={{ ["--stage" as string]: STAGE_H }}>
       {/* on a big screen both columns are exactly one laptop screen tall: the picture fills its column, the steps fill theirs; on a narrower one they stack */}
       <div className="flex flex-col gap-3 min-w-0 h-[46dvh] min-h-[300px] lg:min-h-0 lg:h-auto">
         {canvasCol}
       </div>
-      <div className="flex flex-col gap-3 min-w-0 min-h-0 lg:overflow-y-auto">
-        {questionBlock(false)}
+      <div className={`flex flex-col gap-3 min-w-0 min-h-0 ${questionOnly ? "" : "lg:overflow-y-auto"}`}>
+        {questionBlock(false, questionOnly ? stepNav : undefined)}
         {matrixCard}
-        {answerCard}
+        {!questionOnly && answerCard}
         {workingExtras}
       </div>
     </div>
@@ -977,7 +981,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
         {levelInfoDialog}{printOpen && <PrintTemplates onClose={() => setPrintOpen(false)} />}{basket.ui}
         {/* the same level, options and New Question controls as the page, so a class never has to leave fullscreen to change question */}
         <div className="flex-shrink-0 px-4 pt-3 pb-2">{controlRow}</div>
-        <div className="relative flex-1 min-h-0 overflow-auto md:overflow-hidden px-4 pb-4 pt-0 flex flex-col md:flex-row gap-4">
+        <div className={`relative flex-1 min-h-0 overflow-auto px-4 pb-4 pt-0 flex flex-col md:flex-row gap-4 ${questionOnly ? "" : "md:overflow-hidden"}`}>
           {stageEl}
           <div className="flex flex-col gap-2 min-w-0 md:flex-[5] min-h-[60vh] md:min-h-0">
             <div className="relative flex-1 min-h-[320px] rounded-2xl border border-slate-300 shadow-card bg-white overflow-hidden">
@@ -995,10 +999,10 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
             {footer && <div className="flex justify-center flex-shrink-0">{footer}</div>}
             {!atQuestion && legendItems && <div className="flex-shrink-0"><Legend items={legendItems} /></div>}
           </div>
-          <div className="flex flex-col gap-3 min-w-0 min-h-0 md:flex-[3] md:max-w-[620px] md:overflow-y-auto">
-            {questionBlock(true)}
+          <div className={`flex flex-col gap-3 min-w-0 md:flex-[3] md:max-w-[620px] ${questionOnly ? "min-h-min" : "min-h-0 md:overflow-y-auto"}`}>
+            {questionBlock(true, questionOnly ? stepNavFor(true) : undefined)}
             {matrixCard && <div className="flex-shrink-0">{matrixCard}</div>}
-            <div className="rounded-2xl border border-slate-300 shadow-card bg-white overflow-hidden flex flex-col flex-1 min-h-[300px]">
+            {!questionOnly && <div className="rounded-2xl border border-slate-300 shadow-card bg-white overflow-hidden flex flex-col flex-1 min-h-[300px]">
               <div className="px-5 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-slate-400">Working</div>
               <div className="flex-1 min-h-0">
                 {atQuestion ? (
@@ -1008,7 +1012,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
                 )}
               </div>
               {stepNavFor(true)}
-            </div>
+            </div>}
             {current?.list && current.list.items.length > 0 && <div className="flex-shrink-0"><ListCard list={current.list} /></div>}
             {current?.route && current.route.length > 0 && <div className="flex-shrink-0"><RouteCard route={current.route} /></div>}
           </div>
@@ -1091,7 +1095,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
           <div className={isTablet ? "max-w-[68rem] mx-auto" : undefined}>
             {topicChooser && <div className="sticky top-0 z-30 -mx-3 px-3 pb-2 pt-1" style={{ backgroundColor: PAGE_BG }}>{topicChooser}</div>}
             <div className={phoneSolution && !problem.exam ? "" : `${CARD} overflow-clip`} style={
-              phoneSolution && !problem.exam ? undefined : tabletLand && !problem.exam ? { height: `calc(100dvh - ${atQuestion ? "9.5rem" : "12.5rem"} - env(safe-area-inset-bottom))`, minHeight: "24rem" }
+              phoneSolution && !problem.exam ? undefined : tabletLand && questionOnly ? { minHeight: "24rem" } : tabletLand && !problem.exam ? { height: `calc(100dvh - ${atQuestion ? "9.5rem" : "12.5rem"} - env(safe-area-inset-bottom))`, minHeight: "24rem" }
               : atQuestion ? undefined : { height: "calc(100dvh - 12rem - env(safe-area-inset-bottom))", minHeight: "26rem" }}>{body}</div>
           </div>
         </div>
