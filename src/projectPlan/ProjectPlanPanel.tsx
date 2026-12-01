@@ -124,8 +124,8 @@ function ItemName({ node }: { node: PlanNode }) {
   </span>;
 }
 
-function AddItem({ parent, plan, save, branch = false, tree, close }: {
-  parent: string | null; plan: ProjectPlan; save: Save; branch?: boolean; tree?: VisiblePlanTree; close?: () => void;
+function AddItem({ parent, plan, save, branch = false, tree, close, subtask = false }: {
+  parent: string | null; plan: ProjectPlan; save: Save; branch?: boolean; tree?: VisiblePlanTree; close?: () => void; subtask?: boolean;
 }) {
   const [title, setTitle] = useState("");
   const [open, setOpen] = useState(!!close);
@@ -148,8 +148,8 @@ function AddItem({ parent, plan, save, branch = false, tree, close }: {
       <Plus size={16} aria-hidden /> {branch ? tree === "developments" ? "Add pathway" : "Add area" : "Add task"}
     </button>}
     {open && <form onSubmit={submit} className="flex flex-wrap items-center gap-2 pb-2">
-      <input className={`${input} flex-1 basis-36`} aria-label={branch ? "New project branch" : "New checklist item"} placeholder={branch ? "New project branch" : "New checklist item"} maxLength={120} value={title} onChange={event => setTitle(event.target.value)} required autoFocus />
-      {close && <select className={input} aria-label="Item type" name="type" defaultValue="branch">
+      <input className={`${input} flex-1 basis-36`} aria-label={branch ? "New project branch" : subtask ? "New subtask" : "New checklist item"} placeholder={branch ? "New project branch" : subtask ? "New subtask" : "New checklist item"} maxLength={120} value={title} onChange={event => setTitle(event.target.value)} required autoFocus />
+      {close && !subtask && <select className={input} aria-label="Item type" name="type" defaultValue="branch">
         <ClassificationOptions />
       </select>}
       <button className={control} disabled={!title.trim()}>Add</button>
@@ -235,14 +235,18 @@ function ProjectMap({ plan, index, select, save, expandedIds, toggle, tree }: {
 
 }
 
-function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIndex; save: Save; select: (id: string) => void }) {
+const subtasksOf = (index: PlanIndex, id: string) => (index.children.get(id) ?? []).filter(child => child.kind === "task");
+
+function Tasks({ plan, index, save }: { plan: ProjectPlan; index: PlanIndex; save: Save }) {
   const [query, setQuery] = useState("");
   const needle = query.trim().toLowerCase();
-  const tasks = plan.nodes.filter(node => {
-    if (node.kind !== "task" || index.deckItems.has(node.id) || chapterDeliverableIds.has(node.id)) return false;
+  const matches = (node: PlanNode): boolean => {
     const parent = node.parent ? index.byId.get(node.parent)?.title : undefined;
-    return node.title.toLowerCase().includes(needle) || !!parent?.toLowerCase().includes(needle);
-  });
+    return node.title.toLowerCase().includes(needle) || !!parent?.toLowerCase().includes(needle) || subtasksOf(index, node.id).some(matches);
+  };
+  // a subtask is shown inside its task, never on its own
+  const tasks = plan.nodes.filter(node => node.kind === "task" && !index.deckItems.has(node.id) && !chapterDeliverableIds.has(node.id)
+    && (!node.parent || index.byId.get(node.parent)?.kind !== "task") && matches(node));
   return <section className="space-y-2" aria-label="Tasks">
     <div className="flex flex-wrap items-center justify-between gap-x-2 border-b border-slate-200">
       <h3 className="text-sm font-semibold">Tasks</h3>
@@ -251,7 +255,7 @@ function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIn
     <input className={`${input} w-full`} aria-label="Search tasks" placeholder="Search tasks"
       value={query} onChange={event => setQuery(event.target.value)} />
     {!tasks.some(node => !node.done) && <p className="py-2 text-sm text-slate-600">{needle ? "No matching open tasks." : "No open tasks."}</p>}
-    <Checklist children={tasks} plan={plan} save={save} select={select} context={index.byId} />
+    <Checklist children={tasks} plan={plan} save={save} index={index} context={index.byId} />
   </section>;
 }
 
@@ -259,32 +263,96 @@ function updateNode(plan: ProjectPlan, id: string, patch: Partial<PlanNode>): Pr
   return { ...plan, nodes: plan.nodes.map(node => node.id === id ? { ...node, ...patch } : node) };
 }
 
-function Checklist({ children, plan, save, select, context }: {
-  children: PlanNode[]; plan: ProjectPlan; save: Save; select: (id: string) => void;
+/** a task and the subtasks under it (they have no card of their own: a task only expands to show them) */
+function deleteTaskAndSubtasks(plan: ProjectPlan, index: PlanIndex, id: string): ProjectPlan {
+  const ids: string[] = [];
+  const walk = (node: string) => { for (const sub of subtasksOf(index, node)) walk(sub.id); ids.push(node); };
+  walk(id);
+  return ids.reduce((next, task) => deletePlanTask(next, task), plan);
+}
+
+type TaskMode = { id: string; type: "rename" | "add" | "delete" };
+
+function Checklist({ children, plan, save, index, context }: {
+  children: PlanNode[]; plan: ProjectPlan; save: Save; index: PlanIndex;
   context?: ReadonlyMap<string, PlanNode>;
 }) {
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set());
+  const [menu, setMenu] = useState<string>();
+  const [mode, setMode] = useState<TaskMode>();
+  useEffect(() => {
+    if (!menu) return;
+    const close = (event: PointerEvent) => { if (!(event.target as Element).closest("[data-task-menu]")) setMenu(undefined); };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [menu]);
+  const toggle = (id: string, force?: boolean) => setExpanded(current => {
+    const next = new Set(current);
+    if (force ?? !next.has(id)) next.add(id);
+    else next.delete(id);
+    return next;
+  });
   const complete = children.filter(node => node.done);
   const open = children.filter(node => !node.done);
-  function row(node: PlanNode) {
-    const parentTitle = node.parent ? context?.get(node.parent)?.title : undefined;
-    return <li key={node.id} className="flex min-w-0 items-center gap-1">
-      <label className="grid size-11 shrink-0 cursor-pointer place-items-center">
-        <input type="checkbox" className="size-4 accent-teal-700" checked={node.done} aria-label={node.title} onChange={event => void save(updateNode(plan, node.id, { done: event.target.checked }))} />
-      </label>
-      <button onClick={() => select(node.id)} className="flex min-h-11 min-w-0 flex-1 items-center justify-between gap-2 py-1.5 text-left text-sm hover:underline">
-        <span className="min-w-0">
-          <ItemName node={node} />
-          {parentTitle && <span className="block break-words text-xs text-slate-600">{parentTitle}</span>}
-        </span>
-        <ChevronRight size={16} className="shrink-0 text-slate-500" aria-hidden />
-      </button>
+
+  function row(node: PlanNode, depth: number): ReactNode {
+    const parentTitle = depth === 0 && node.parent ? context?.get(node.parent)?.title : undefined;
+    const subs = subtasksOf(index, node.id);
+    const isOpen = expanded.has(node.id);
+    const editing = mode?.id === node.id ? mode.type : undefined;
+    const doneSubs = subs.filter(sub => sub.done).length;
+    return <li key={node.id} className="min-w-0">
+      <div className="flex min-w-0 items-center gap-1">
+        <label className="grid size-11 shrink-0 cursor-pointer place-items-center">
+          <input type="checkbox" className="size-4 accent-teal-700" checked={node.done} aria-label={node.title} onChange={event => void save(updateNode(plan, node.id, { done: event.target.checked }))} />
+        </label>
+        {editing === "rename" ? <form className="flex min-w-0 flex-1 flex-wrap items-center gap-2 py-1" onSubmit={async event => {
+          event.preventDefault();
+          const title = String(new FormData(event.currentTarget).get("title")).trim();
+          if (title && await save(updateNode(plan, node.id, { title }))) setMode(undefined);
+        }}>
+          <input className={`${input} flex-1 basis-32`} name="title" aria-label="Task name" defaultValue={node.title} maxLength={120} required autoFocus />
+          <button className={control}>Save</button>
+          <button type="button" className={control} onClick={() => setMode(undefined)}>Cancel</button>
+        </form> : <>
+          <span className={`min-w-0 flex-1 break-words py-1.5 text-sm ${node.done && depth > 0 ? "text-slate-500 line-through" : ""}`}>
+            {node.title}
+            {parentTitle && <span className="block break-words text-xs text-slate-600 no-underline">{parentTitle}</span>}
+          </span>
+          {subs.length > 0 && <button type="button" className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg px-2 text-xs tabular-nums text-slate-700 hover:bg-slate-100"
+            aria-expanded={isOpen} aria-label={`${isOpen ? "Collapse" : "Expand"} subtasks of ${node.title}`} onClick={() => toggle(node.id)}>
+            {doneSubs}/{subs.length} {isOpen ? <ChevronDown size={14} aria-hidden /> : <ChevronRight size={14} aria-hidden />}
+          </button>}
+          <div className="relative shrink-0" data-task-menu>
+            <button type="button" className={`${iconButton} size-9`} aria-label={`Actions for ${node.title}`} aria-expanded={menu === node.id}
+              onClick={() => setMenu(current => current === node.id ? undefined : node.id)}><MoreHorizontal size={18} aria-hidden /></button>
+            {menu === node.id && <div className="absolute right-0 z-10 w-44 rounded-xl border border-slate-300 bg-white p-1 shadow-lift">
+              <button type="button" className={menuAction} onClick={() => { setMenu(undefined); setMode({ id: node.id, type: "rename" }); }}>Rename</button>
+              {depth === 0 && <button type="button" className={menuAction} onClick={() => { setMenu(undefined); toggle(node.id, true); setMode({ id: node.id, type: "add" }); }}>Add subtask</button>}
+              <button type="button" className={`${menuAction} text-red-700`} onClick={() => { setMenu(undefined); setMode({ id: node.id, type: "delete" }); }}>Delete task</button>
+            </div>}
+          </div>
+        </>}
+      </div>
+      {editing === "delete" && <div className="ml-11 space-y-2 pb-2">
+        <p className="text-sm">Delete this task{subs.length > 0 ? ` and its ${subs.length} ${subs.length === 1 ? "subtask" : "subtasks"}` : ""}?</p>
+        <div className="flex gap-2">
+          <button type="button" className={control} onClick={() => setMode(undefined)} autoFocus>Cancel</button>
+          <button type="button" className="min-h-11 rounded-lg bg-red-700 px-3 text-sm font-semibold text-white hover:bg-red-800"
+            onClick={async () => { if (await save(deleteTaskAndSubtasks(plan, index, node.id))) setMode(undefined); }}>Delete permanently</button>
+        </div>
+      </div>}
+      {isOpen && (subs.length > 0 || editing === "add") && <div className="ml-5 border-l border-slate-300 pl-1">
+        {subs.length > 0 && <ul>{subs.map(sub => row(sub, depth + 1))}</ul>}
+        {editing === "add" && <AddItem parent={node.id} plan={plan} save={save} subtask close={() => setMode(undefined)} />}
+      </div>}
     </li>;
   }
   return <>
-    {open.length > 0 && <ul className="divide-y divide-slate-200">{open.map(row)}</ul>}
+    {open.length > 0 && <ul className="divide-y divide-slate-200">{open.map(task => row(task, 0))}</ul>}
     {complete.length > 0 && <details className="border-t border-slate-200">
       <summary className="min-h-11 cursor-pointer py-3 text-sm text-slate-600">Show completed ({complete.length})</summary>
-      <ul className="divide-y divide-slate-200">{complete.map(row)}</ul>
+      <ul className="divide-y divide-slate-200">{complete.map(task => row(task, 0))}</ul>
     </details>}
   </>;
 }
@@ -451,7 +519,7 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
   back: () => void; expandedIds: ReadonlySet<string>; toggle: (id: string) => void;
   close: () => void; showReview: () => void;
 }) {
-  const [action, setAction] = useState<"edit" | "organise" | "add" | "delete">();
+  const [action, setAction] = useState<"edit" | "organise" | "add">();
   const editButton = useRef<HTMLButtonElement>(null);
   function closeEditor() {
     setAction(undefined);
@@ -493,28 +561,16 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
             {plan.reviews.some(request => !index.deckItems.has(request.item)) && <button type="button"
               className="flex min-h-11 w-full items-center text-left text-sm font-medium text-slate-600 hover:underline"
               onClick={showReview}>View existing review requests</button>}
-            {node.kind === "task" && <button type="button" className={`${menuAction} text-red-700`}
-              onClick={() => setAction("delete")}>Delete task</button>}
           </div>
         </details>
       </div>}
     </div>
     {action === "add" ? <AddItem parent={node.id} plan={plan} save={save} branch close={closeEditor} />
-      : action === "delete" ? <div className="space-y-3 border-t border-slate-200 py-3">
-        <p className="text-sm">Delete this task?{(tasks.length > 0 || branches.length > 0) && " Items inside it will move up one level."}</p>
-        <div className="flex gap-2">
-          <button type="button" className={control} onClick={closeEditor} autoFocus>Cancel</button>
-          <button type="button" className="min-h-11 rounded-lg bg-red-700 px-3 text-sm font-semibold text-white hover:bg-red-800"
-            onClick={async () => { if (await save(deletePlanTask(plan, node.id))) back(); }}>Delete permanently</button>
-        </div>
-      </div>
       : action ? <EditItem key={JSON.stringify([node.title, node.overview, node.classification, node.parent, node.needs])}
         node={node} plan={plan} index={index} save={save} close={closeEditor} organise={action === "organise"} /> : <>
       <Overview text={node.overview} />
       <div className="mt-2 flex flex-wrap items-center gap-x-3">
-        {node.kind === "task" ? <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm">
-          <input className="size-4 accent-teal-700" type="checkbox" checked={node.done} onChange={event => void save(updateNode(plan, node.id, { done: event.target.checked }))} /> Complete
-        </label> : <PlanProgress id={node.id} index={index} />}
+        <PlanProgress id={node.id} index={index} />
         {subtoolRoute && <Link className={control} to={subtoolRoute} onClick={close}>Open subtool</Link>}
       </div>
       {shownNeeds.length > 0 && <div className="mt-2 text-sm">
@@ -526,7 +582,7 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
       {deliverables && <ChapterFeatures title={node.title} entries={deliverables} index={index} plan={plan} save={save} />}
       <Part title="Tasks" label="Card tasks" meta={<ProgressBar done={tasks.filter(task => task.done).length} total={tasks.length} label="Task progress" />}
         action={<AddItem parent={node.id} plan={plan} save={save} />}>
-        {tasks.length ? <Checklist children={tasks} plan={plan} save={save} select={select} /> : <p className="py-3 text-sm text-slate-600">No tasks on this card yet.</p>}
+        {tasks.length ? <Checklist children={tasks} plan={plan} save={save} index={index} /> : <p className="py-3 text-sm text-slate-600">No tasks on this card yet.</p>}
       </Part>
       <Part title="Sub-tree" label={`Branches in ${node.title}`} meta={branches.length ? <span className="text-xs tabular-nums text-slate-600">{branches.length} {branches.length === 1 ? "item" : "items"}</span> : undefined}
         action={<button type="button" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-teal-800 hover:underline" onClick={() => setAction("add")}>
@@ -649,7 +705,10 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
     });
   }
 
-  function select(id: string | null) {
+  function select(requested: string | null) {
+    // a task has no card of its own: a link to one opens the card that holds it
+    let id = requested;
+    for (let node = id ? index.byId.get(id) : undefined; node?.kind === "task"; node = node.parent ? index.byId.get(node.parent) : undefined) id = node.parent;
     if (scroller.current) positions.current.set(viewKey, scroller.current.scrollTop);
     if (isPlanReference(id)) {
       referenceFrom.current = selectedId ?? null;
@@ -785,7 +844,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
               {(!features || (referenceFrom.current && index.byId.has(referenceFrom.current))) && <button className="min-h-11 text-sm text-teal-800 hover:underline" onClick={() => select(referenceFrom.current)}>Back</button>}
               <PlanReference key={selectedId} view={selectedId} />
             </>
-            : selectedId === "all-tasks" ? <Tasks plan={plan} index={index} save={save} select={select} />
+            : selectedId === "all-tasks" ? <Tasks plan={plan} index={index} save={save} />
             : <ProjectMap key="map" plan={plan} index={index} select={select} save={save} expandedIds={expandedIds} toggle={toggleBranch} tree={tree} />}
         </fieldset>}
       </div>
