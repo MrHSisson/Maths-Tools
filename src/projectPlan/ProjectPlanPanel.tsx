@@ -4,7 +4,6 @@ import { Link, useLocation } from "react-router-dom";
 import { chapterDeliverableIds, deliverablesForChapter, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan } from "../../api/_projectPlan";
 import { useProjectPlan } from "./useProjectPlan";
-import { FEATURES, TOOLS } from "../admin/facts";
 import { ToolsSection } from "../admin/ToolsSection";
 import { Dot } from "../admin/ui";
 import { emptyStore } from "../admin/notes";
@@ -68,14 +67,6 @@ function cardTasks(index: PlanIndex, id: string): PlanNode[] {
   return (index.children.get(id) ?? []).filter(child => child.kind === "task" && !chapterDeliverableIds.has(child.id));
 }
 
-function TaskCount({ count }: { count: number }) {
-  if (!count) return null;
-  const label = `${count} open ${count === 1 ? "task" : "tasks"}`;
-  return <span className="inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-red-700 px-1 text-xs font-semibold tabular-nums text-white" title={label}>
-    <span className="sr-only">{label}</span><span aria-hidden="true">{count}</span>
-  </span>;
-}
-
 function overviewLines(overview: string) {
   return overview.split(/\r?\n/).map(line => line.trim().replace(/^[-*•]\s+/, "")).filter(Boolean);
 }
@@ -88,21 +79,25 @@ function Overview({ text }: { text: string }) {
   </ul>;
 }
 
+/** A slim bar and "done/total": fixed widths, so a column of them lines up whatever the numbers. */
+function ProgressBar({ done, total, label = "Checklist progress" }: { done: number; total: number; label?: string }) {
+  if (!total) return null;
+  return <span role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}
+    aria-valuetext={`${done} of ${total} complete`} className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-xs tabular-nums text-slate-600">
+    <span aria-hidden="true" className="block h-1.5 w-14 overflow-hidden rounded-full bg-slate-200">
+      <span className={`block h-full rounded-full ${done === total ? "bg-emerald-600" : "bg-teal-700"}`} style={{ width: `${done / total * 100}%` }} />
+    </span>
+    <span aria-hidden="true" className="w-8 text-right">{done}/{total}</span>
+  </span>;
+}
+
 function PlanProgress({ index, id }: { index: PlanIndex; id: string }) {
   const deliverables = deliverablesForChapter(id);
   const result = deliverables ? {
     total: deliverables.length,
     done: deliverables.filter(entry => index.byId.get(entry.id)?.done).length,
   } : index.progress.get(id);
-  if (!result?.total) return null;
-  return <span role="meter" aria-label="Checklist progress" aria-valuemin={0} aria-valuemax={result.total} aria-valuenow={result.done}
-    aria-valuetext={`${result.done} of ${result.total} complete`} className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium tabular-nums text-slate-600">
-    <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-full"
-      style={{ background: `conic-gradient(#0f766e ${result.done / result.total * 100}%, #e2e8f0 0)` }}>
-      <span className="size-3.5 rounded-full bg-white" />
-    </span>
-    {result.done}/{result.total}
-  </span>;
+  return result ? <ProgressBar done={result.done} total={result.total} /> : null;
 }
 
 const classificationLabels: Record<BranchClassification, string> = {
@@ -172,29 +167,29 @@ function MapNode({ node, index, select, expandedIds, toggle, area = false, showS
   const openTasks = cardTasks(index, node.id).filter(task => !task.done).length;
   const summary = showSummary ? overviewLines(node.overview)[0] : undefined;
   const rowStyle = area
-    ? "rounded-xl border border-slate-200 bg-white hover:border-teal-500 focus-within:border-teal-500"
-    : "border-b border-slate-200";
+    ? "rounded-xl border border-slate-300 bg-white shadow-card hover:border-teal-600 focus-within:border-teal-600"
+    : "border-b border-slate-200 last:border-b-0";
   return <li className="min-w-0">
-    <div className={`relative flex min-w-0 items-start gap-1 pr-3 ${rowStyle}`}>
+    <div className={`relative flex min-w-0 items-start gap-0.5 pr-3 ${rowStyle}`}>
       {children.length > 0 ? (
-        <button type="button" className={`${iconButton} relative z-[1]`} aria-label={`${expanded ? "Collapse" : "Expand"} ${node.title}`}
+        <button type="button" className={`${iconButton} relative z-[1] size-9`} aria-label={`${expanded ? "Collapse" : "Expand"} ${node.title}`}
           aria-expanded={expanded} onClick={() => toggle(node.id)}>
           {expanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
         </button>
-      ) : <span className="mx-4 mt-5 size-1.5 shrink-0 rounded-full bg-slate-400" />}
-      <div className="min-w-0 flex-1">
-        <div className="flex min-w-0 items-center gap-2">
-          <button type="button" className="min-h-11 min-w-0 flex-1 break-words py-2 text-left text-sm font-medium hover:underline after:absolute after:inset-0"
-            onClick={() => select(node.id)}>
-            <ItemName node={node} />
-          </button>
+      ) : <span className="size-3 shrink-0 sm:size-4" aria-hidden="true" />}
+      <div className="min-w-0 flex-1 py-1.5">
+        <button type="button" className="block min-w-0 max-w-full break-words text-left text-sm font-medium hover:underline after:absolute after:inset-0"
+          onClick={() => select(node.id)}>
+          <ItemName node={node} />
+        </button>
+        {summary && <p className="mt-0.5 line-clamp-2 break-words text-xs text-slate-600">{summary}</p>}
+        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 empty:hidden">
           <PlanProgress index={index} id={node.id} />
-          <TaskCount count={openTasks} />
+          {openTasks > 0 && <span className="text-xs text-slate-600">{openTasks} {openTasks === 1 ? "task" : "tasks"} to do</span>}
         </div>
-        {summary && <p className="mb-2 line-clamp-2 break-words text-xs text-slate-600">{summary}</p>}
       </div>
     </div>
-    {expanded && children.length > 0 && <ul className="ml-3 border-l border-slate-300 pl-2 sm:ml-4">
+    {expanded && children.length > 0 && <ul className="ml-5 border-l border-slate-300 pl-2">
       {children.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} />)}
     </ul>}
   </li>;
@@ -414,28 +409,6 @@ function Reviews({ plan, index, save, select }: { plan: ProjectPlan; index: Plan
   </section>;
 }
 
-const toolFactsById = new Map(TOOLS.map(tool => [tool.id, tool]));
-function ToolReferences({ id, select }: { id: string; select: (id: string) => void }) {
-  const tool = toolFactsById.get(id);
-  if (!tool) return null;
-  const link = "inline-flex min-h-11 items-center break-words text-sm text-teal-800 hover:underline";
-
-  return <>
-    {tool.kind === "tool" && tool.subject === "GCSE Maths" && <FeatureDots label="Has">
-      {FEATURES.map(feature => <li key={feature.key} className="flex min-w-0 items-center gap-2 py-1">
-        <span className="flex shrink-0"><Dot on={!!tool[feature.key]} label={feature.label} /></span>
-        <span className={tool[feature.key] ? "" : "text-slate-500"}>{feature.label}</span>
-      </li>)}
-    </FeatureDots>}
-    <div className="mt-2 divide-y divide-slate-200 border-t border-slate-200">
-      <button className={link} onClick={() => select("feature-guide")}>Feature guide</button>
-      {contextualTools.some(item => item.id === id && item.hub === "further-mechanics") && (
-        <button className={`${link} w-full`} onClick={() => select("further-mechanics")}>Further Mechanics</button>
-      )}
-    </div>
-  </>;
-}
-
 function FeatureDots({ label, children }: { label: string; children: ReactNode }) {
   return <section aria-label={label} className="my-3 rounded-xl border border-slate-200 px-3 py-2 [container-type:inline-size]">
     <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-600">{label}</h4>
@@ -461,6 +434,18 @@ function ChapterFeatures({ title, entries, index, plan, save }: {
   </FeatureDots>;
 }
 
+/** One labelled part of a card: a header (title, a meta figure, an action) over its own body. */
+function Part({ title, label, meta, action, children }: { title: string; label: string; meta?: ReactNode; action?: ReactNode; children: ReactNode }) {
+  return <section aria-label={label} className="mt-4 overflow-hidden rounded-xl border border-slate-300 bg-white">
+    <div className="flex min-h-11 flex-wrap items-center gap-x-3 border-b border-slate-200 bg-slate-50 px-3">
+      <h4 className="text-sm font-semibold text-slate-900">{title}</h4>
+      {meta}
+      <span className="ml-auto">{action}</span>
+    </div>
+    <div className="px-1 pb-1">{children}</div>
+  </section>;
+}
+
 function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle, close, showReview }: {
   node: PlanNode; index: PlanIndex; plan: ProjectPlan; save: Save; select: (id: string) => void;
   back: () => void; expandedIds: ReadonlySet<string>; toggle: (id: string) => void;
@@ -482,7 +467,6 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
   const tasks = cardTasks(index, node.id);
   const subtoolRoute = node.classification === "subtool" ? routesById.get(node.id) : undefined;
   const deliverables = deliverablesForChapter(node.id);
-  const isTool = toolFactsById.has(node.id);
   const shownNeeds = node.needs.filter(id => !index.deckItems.has(id));
   return <section className="relative min-w-0 rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
     <nav aria-label="Project branch" className="flex flex-wrap items-center gap-x-2 text-xs text-slate-600">
@@ -503,7 +487,6 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
           </summary>
           <div className="absolute right-3 z-10 w-52 max-w-full rounded-xl border border-slate-300 bg-white p-1 shadow-lift">
             <button type="button" className={menuAction} onClick={() => setAction("organise")}>Location and links</button>
-            <button type="button" className={menuAction} onClick={() => setAction("add")}>Add branch or feature</button>
             <button className={menuAction} aria-pressed={node.pinned} onClick={() => void save(updateNode(plan, node.id, { pinned: !node.pinned }))}>
               <Pin size={17} fill={node.pinned ? "currentColor" : "none"} aria-hidden /> {node.pinned ? "Unpin" : "Pin"}
             </button>
@@ -541,17 +524,18 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
         ))}</ul>
       </div>}
       {deliverables && <ChapterFeatures title={node.title} entries={deliverables} index={index} plan={plan} save={save} />}
-      <section aria-label="Card tasks" className="mt-3 border-t border-slate-200">
-        <div className="flex flex-wrap items-center justify-between gap-x-2">
-          <h4 className="text-sm font-semibold">Tasks</h4>
-          <AddItem parent={node.id} plan={plan} save={save} />
-        </div>
-        <Checklist children={tasks} plan={plan} save={save} select={select} />
-      </section>
-      {branches.length > 0 && <ul className="mt-3 border-t border-slate-200" aria-label={`Branches in ${node.title}`}>
-        {branches.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} />)}
-      </ul>}
-      {isTool && <ToolReferences id={node.id} select={select} />}
+      <Part title="Tasks" label="Card tasks" meta={<ProgressBar done={tasks.filter(task => task.done).length} total={tasks.length} label="Task progress" />}
+        action={<AddItem parent={node.id} plan={plan} save={save} />}>
+        {tasks.length ? <Checklist children={tasks} plan={plan} save={save} select={select} /> : <p className="py-3 text-sm text-slate-600">No tasks on this card yet.</p>}
+      </Part>
+      <Part title="Sub-tree" label={`Branches in ${node.title}`} meta={branches.length ? <span className="text-xs tabular-nums text-slate-600">{branches.length} {branches.length === 1 ? "item" : "items"}</span> : undefined}
+        action={<button type="button" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-teal-800 hover:underline" onClick={() => setAction("add")}>
+          <Plus size={16} aria-hidden /> Add branch
+        </button>}>
+        {branches.length ? <ul>
+          {branches.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} />)}
+        </ul> : <p className="py-3 text-sm text-slate-600">Nothing below this card yet.</p>}
+      </Part>
     </>}
   </section>;
 }
@@ -779,7 +763,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
           {tool && <button className={`${viewControl} ml-auto`} aria-pressed={selectedId === tool.id} onClick={() => select(tool.id)}>This tool</button>}
         </nav>
       </header>
-      <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 sm:px-4" key={pathname}>
+      <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 [scrollbar-gutter:stable] sm:px-4" key={pathname}>
         {error && <div role="alert" className="mb-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm">
           {error} <button className="ml-1 underline" onClick={reload}>Reload plan</button>
         </div>}

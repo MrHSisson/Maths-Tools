@@ -31,6 +31,16 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-01 — Project plan: clearer cards
+
+- A card now has two labelled parts: Tasks (its own checklist, with its progress and Add task) and Sub-tree (the branches inside it, with a count and Add branch). Each shows a short message when empty.
+- Progress is a slim bar with done/total, in fixed widths so a list of them lines up; it sits under each row's title. The red open-task count and the ring are gone: open tasks read "2 tasks to do" in plain text.
+- The feature list and links at the bottom of a tool card are removed (the Features tab is unchanged).
+- The panel keeps its width when a scrollbar appears or goes (`scrollbar-gutter: stable`).
+
+Agent: Claude Code
+Notes: Project plan card layout (Claude Code)
+
 ## 2026-12-01 — Graphical LP: print fits one page, and an option to skip the vertices
 
 - Printing saved Graphical LP questions no longer sprawls: each question used to get the blank graph plus a large extra working box on the same page, which overflowed (three questions took nine pages). The graph is now the working space, so each question is one page and the answers take the rest.
