@@ -1222,6 +1222,7 @@
    "tests": true,
    "about": true,
    "decks": [
+    "composite-shapes-recap",
     "composite-shapes",
     "year7-rectilinear-area"
    ],

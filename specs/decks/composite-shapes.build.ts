@@ -34,7 +34,7 @@ const splitArt = (q: Q): Art => ({ ...q.given, ...q.worked, dims: [...q.given.di
 
 let askCount = 0;
 const ASKS: Record<string, string[]> = { "Work out the area of this shape.": ["Work out the area of this shape.", "Find the area of this shape.", "Calculate the area of this shape."], "Work out the shaded area.": ["Work out the shaded area.", "Find the shaded area.", "Calculate the shaded area."], "Work out the area of this trapezium.": ["Work out the area of this trapezium.", "Find the area of this trapezium.", "Calculate the area of this trapezium."] };
-function questionSlide(q: Q): Slide {
+export function questionSlide(q: Q): Slide {
   check(q);
   q = { ...q, prompt: ASKS[q.prompt]?.[askCount++ % 3] ?? q.prompt };
   const img = (art: Art, step?: number) => ({ kind: "image", x: 40, y: 110, w: 880, h: 700, src: toSrc(drawArt(art)), ...(step ? { step } : {}) }) as DeckElement;
@@ -55,7 +55,7 @@ function questionSlide(q: Q): Slide {
 const apexH = (w: number, h: number, ah: number): Art["outline"] => [[0, 0], [w, 0], [w, h], [w / 2, h + ah], [0, h]];
 /** A house: a rectangle (wall height `h`) with a triangle on top. The picture gives the wall height and the total height; the triangle's height
  *  (`ah`, the difference) is found in the working. */
-function house(id: string, set: string, w: number, h: number, ah: number, o: { slant?: string; brief?: string } = {}): Q {
+export function house(id: string, set: string, w: number, h: number, ah: number, o: { slant?: string; brief?: string } = {}): Q {
   const rectArea = w * h, tri = (w * ah) / 2, total = h + ah;
   const dims: Art["dims"] = [{ a: [0, 0], b: [w, 0], label: `${w} cm`, side: B }, { a: [w, 0], b: [w, h], label: `${h} cm`, side: R }, { a: [0, 0], b: [0, total], label: `${total} cm`, side: L }];
   if (o.slant) dims.push({ a: [w, h], b: [w / 2, total], label: o.slant, side: [0.7, 0.7], off: 30 });
@@ -72,7 +72,7 @@ function house(id: string, set: string, w: number, h: number, ah: number, o: { s
 }
 /** A rectangle (width `w`, height `h`) with a triangle beside it on the right. The picture gives the rectangle's width and the total width; the
  *  triangle's height (`th`, the difference) is found in the working. Its base is the rectangle's side (h). */
-function beside(id: string, set: string, w: number, h: number, th: number, brief: string): Q {
+export function beside(id: string, set: string, w: number, h: number, th: number, brief: string): Q {
   const total = w + th;
   const given: Art = { outline: [[0, 0], [w, 0], [total, h / 2], [w, h], [0, h]], dims: [{ a: [0, 0], b: [total, 0], label: `${total} cm`, side: B }, { a: [0, h], b: [w, h], label: `${w} cm`, side: U }, { a: [0, 0], b: [0, h], label: `${h} cm`, side: L }],
     dashed: [[[total, h / 2], [total, 0]]], right: [[[0, 0], [w, 0], [0, h]], [[0, h], [0, 0], [w, h]]] };
@@ -99,7 +99,7 @@ function shaded(id: string, set: string, outline: P[], hole: P[], dims: Art["dim
   return { id, set, prompt, given, worked: { holeFill: COL.hole }, steps, answer, brief, pieces: [{ pts: outline, fill: COL.shade }, { pts: hole, fill: COL.hole, sign: -1 }] };
 }
 /** A rectangle w × h with a triangular hole (base `tb` along the bottom, height `th`), the hole placed inside. */
-function triHole(id: string, set: string, w: number, h: number, tb: number, th: number, brief: string): Q {
+export function triHole(id: string, set: string, w: number, h: number, tb: number, th: number, brief: string): Q {
   const x0 = (w - tb) / 2, y0 = (h - th) / 2, hole: P[] = [[x0, y0], [x0 + tb, y0], [w / 2, y0 + th]];
   const ra = w * h, ta = (tb * th) / 2;
   return shaded(id, set, rect(0, 0, w, h), hole,
@@ -179,12 +179,12 @@ function parallelogram(id: string, set: string, base: number, rectH: number, ph:
 }
 // Trapezia are never split: pupils already have the formula, so a trapezium here is a piece that gets ½ × (a + b) × h. Every one is symmetrical
 // (bottom edge longer than the top edge, the slanted sides equal), drawn with its perpendicular height.
-const trapArea = (bottom: number, top: number, h: number) => ((bottom + top) * h) / 2;
-const trapPts = (bottom: number, top: number, y0: number, h: number): P[] => { const o = (bottom - top) / 2; return [[0, y0], [bottom, y0], [o + top, y0 + h], [o, y0 + h]]; };
+export const trapArea = (bottom: number, top: number, h: number) => ((bottom + top) * h) / 2;
+export const trapPts = (bottom: number, top: number, y0: number, h: number): P[] => { const o = (bottom - top) / 2; return [[0, y0], [bottom, y0], [o + top, y0 + h], [o, y0 + h]]; };
 
 /** A rectangle (width `w`, height `rh`) with a symmetrical trapezium on top (bottom edge `w`, top edge `top`). The picture gives the rectangle's
  *  height and the total height; the trapezium's height is found by subtraction. */
-function rectAndTrapezium(id: string, set: string, w: number, rh: number, top: number, total: number, brief: string): Q {
+export function rectAndTrapezium(id: string, set: string, w: number, rh: number, top: number, total: number, brief: string): Q {
   const th = total - rh, o = (w - top) / 2, ta = trapArea(w, top, th), ra = w * rh;
   const given: Art = { outline: [[0, 0], [w, 0], [w, rh], [o + top, total], [o, total], [0, rh]], dims: [{ a: [0, 0], b: [w, 0], label: `${w} cm`, side: B }, { a: [w, 0], b: [w, rh], label: `${rh} cm`, side: R }, { a: [o, total], b: [o + top, total], label: `${top} cm`, side: U }, { a: [0, 0], b: [0, total], label: `${total} cm`, side: L }],
     dashed: [[[o, total], [0, total]]], right: [[[0, 0], [w, 0], [0, rh]], [[w, 0], [0, 0], [w, rh]]] };
@@ -242,7 +242,7 @@ const sheetItems: PictureSheetItem[] = W.map(({ q, split }) => {
   const asked: Art = split ? { ...q.given, dashed: [...(q.given.dashed ?? []), ...(q.worked.dashed ?? [])] } : q.given;
   return { src: toSrc(drawArt(asked, 560, 420, 72)), answerSrc: toSrc(drawArt(splitArt(q), 560, 420, 72)), working: q.steps.map(plain), answer: `Area = ${area(q.answer)} cm²` };
 });
-const worksheetSlide = (): Slide => {
+export const worksheetSlide = (): Slide => {
   const s = S.pictureSheet("cs-worksheet", { title: "Composite shapes", note: "Work out the area of each shape. Questions 1 and 2 show the split; after that, split the shape yourself. In question 3 the two triangles are the same. In question 5 the cut-out is a square.", items: sheetItems }, "perimeter-and-area");
   return { ...s, brief: "Eight authored questions, printed four to an A4 page with a worked answer copy. Support fades: the split is drawn for 1 and 2, then it is independent; every house or side-triangle gives the total and the part, so the triangle's height is found by subtraction; 4 is a parallelogram with a triangle on top, 5 a rectangle cut out of a parallelogram, 6 a triangle frame (a triangle cut out of a triangle), 7 is a trapezium with a triangle on top, 8 a trapezium on a rectangle (the trapezium formula is used, never a split). Answers appear on a click." };
 };
@@ -270,7 +270,7 @@ const discussSplit = (): Slide => makeSlide("cs-discuss-split", "discussion", "D
   { kind: "image", x: 800, y: 110, w: 740, h: 700, src: toSrc(drawArt({ ...houseBare(), pieces: [{ pts: rect(0, 0, 6, 4), fill: COL.rect, name: "A" }, { pts: [[0, 4], [6, 4], [3, 7]], fill: COL.tri, name: "B" }], dashed: [[[0, 4], [6, 4]]] }, 740, 700, 110)), step: 1 },
 ] as never, "Opens the lesson: the class finds that a rectangle and a triangle make the house.");
 const trapPicture: Art = { outline: [[0, 0], [10, 0], [5, 12]], dims: [{ a: [0, 0], b: [10, 0], label: "10 cm", side: B }, { a: [10, 0], b: [5, 12], label: "13 cm", side: [0.9, 0.4], off: 40 }, { a: [5, 0], b: [5, 12], label: "12 cm", side: R, off: 36 }], dashed: [[[5, 0], [5, 12]]], right: [[[5, 0], [0, 0], [5, 12]]] };
-const discussTrap = (): Slide => makeSlide("cs-discuss-trap", "discussion", "Discuss", [
+export const discussTrap = (): Slide => makeSlide("cs-discuss-trap", "discussion", "Discuss", [
   textEl(100, 60, 700, 50, "FIND THE MISTAKE", 30, { bold: true, colour: "#be185d" }),
   textEl(100, 130, 700, 330, "Sam says the area is $\\tfrac12 \\times 10 \\times 13 = 65$ cm². What went wrong?", 48),
   textEl(100, 540, 700, 140, "The height must be at right angles to the base. The sloping side is not the height.", 40, { bold: true, step: 1 }),
