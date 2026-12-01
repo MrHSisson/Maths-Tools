@@ -38,6 +38,8 @@ export interface GxData {
   imethods?: Array<"grid" | "table">;
   /** Working Shown: every step, the corners and the answer, or the answer only (display only: the question is the same) */
   show?: "full" | "vertices" | "answer";
+  /** Draw the region, Ask For "Region Only": the corners are not asked for, so the working stops at the region, the picture shows none and the answer has none */
+  noCorners?: boolean;
   /** Reasoning: which question this is. "redundant": one line (`index`) makes no difference to the region, and `proof` is why (an implied bound, a looser sum of two lines, or a looser parallel line). "binding": a Solve question that also asks which limits are used up. */
   reason?:
     | { type: "redundant"; index: number; proof: GxProof }
@@ -170,7 +172,7 @@ export const texEq = (l: GLine): string => `${term(l.a, "x", true)}${term(l.b, "
 export const plainPt = (v: Pt): string => `(${v[0][1] === 1 ? v[0][0] : +(v[0][0] / v[0][1]).toFixed(4)}, ${v[1][1] === 1 ? v[1][0] : +(v[1][0] / v[1][1]).toFixed(4)})`;
 
 // ── the question ─────────────────────────────────────────────────────────────
-export interface GxOptions { start: string[]; shading: string[]; show?: string }
+export interface GxOptions { start: string[]; shading: string[]; show?: string; /** Draw the region only: false leaves the corners out (default true) */ corners?: boolean }
 export const showOf = (v: string | undefined): "full" | "vertices" | "answer" => (v === "vertices" || v === "answer" ? v : "full");
 export function generateRegion(level: number, o: GxOptions): GxQuestion {
   let lines = FALLBACK[level] ?? FALLBACK[1];
@@ -204,7 +206,8 @@ export function generateRegion(level: number, o: GxOptions): GxQuestion {
   const shading = pick(o.shading.length ? o.shading : ["out"]) === "in" ? "in" : "out";
   const data: GxData = {
     kind: "region", level, lines, styles: lines.map(styleOf), start: situation ? "situation" : "inequalities", shading, nouns, sentences,
-    vertices, enclosed, win: graphWindow(lines, vertices), show: showOf(o.show),
+    vertices, enclosed, win: graphWindow(lines, vertices), show: showOf(o.show), ...(o.corners === false ? { noCorners: true } : {}),
   };
-  return { prompt, answerText: `${enclosed ? "Region R" : "An open region"} with vertices ${vertices.map(plainPt).join(", ")}`, data };
+  const regionName = enclosed ? "Region R" : "An open region";
+  return { prompt, answerText: o.corners === false ? regionName : `${regionName} with vertices ${vertices.map(plainPt).join(", ")}`, data };
 }

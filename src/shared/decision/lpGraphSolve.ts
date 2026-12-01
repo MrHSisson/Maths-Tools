@@ -96,6 +96,7 @@ function buildRegion(p: DecisionProblem, diagram = false): SolveStep[] {
     { name: "the $x$-axis", a: 0, b: 1, c: 0, tex: "y=0" },
   ];
   skip = false;
+  if (d.noCorners) return steps; // the corners are not asked for: the working ends with the region
   d.vertices.forEach((vt, j) => {
     const on = all.filter((l) => feq(fadd(fmul(fr(l.a), vt[0]), fmul(fr(l.b), vt[1])), fr(l.c)));
     const first = on[0];

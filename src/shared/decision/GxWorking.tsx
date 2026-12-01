@@ -38,7 +38,7 @@ function viewOf(p: DecisionProblem, step: SolveStep | undefined, all?: boolean):
     drawn: all || given ? lines.length : v?.drawn ?? 0,
     shaded: all || given ? lines.length : v?.shaded ?? 0,
     region: all || given ? true : v?.region ?? false,
-    vertices: all ? corners : v ? corners.slice(0, v.vertices) : undefined,
+    vertices: d.noCorners ? undefined : all ? corners : v ? corners.slice(0, v.vertices) : undefined,
     labels: all ? "always" : "hover",
     ghost: ch && ch.how === "limit" && ch.was && !old && (all || v?.ghost) ? [ch.was] : undefined,
     keySlots: ch ? Math.max(ch.before.lines.length, d.lines.length) + (ch.how === "limit" ? 1 : 0) : undefined,
