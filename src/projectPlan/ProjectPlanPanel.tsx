@@ -158,39 +158,31 @@ function AddItem({ parent, plan, save, branch = false, tree, close, subtask = fa
   </div>;
 }
 
-function MapNode({ node, index, select, expandedIds, toggle, area = false, showSummary = false }: {
+/** One row of the tree. Every row has the same chevron slot (empty when there is nothing inside), the same height and one fixed indent per level, so titles always line up. */
+function MapNode({ node, index, select, expandedIds, toggle, depth = 0, area = false, showSummary = false }: {
   node: PlanNode; index: PlanIndex; select: (id: string) => void;
-  expandedIds: ReadonlySet<string>; toggle: (id: string) => void; area?: boolean; showSummary?: boolean;
+  expandedIds: ReadonlySet<string>; toggle: (id: string) => void; depth?: number; area?: boolean; showSummary?: boolean;
 }) {
   const expanded = expandedIds.has(node.id);
   const children = branchChildren(index, node.id);
-  const openTasks = cardTasks(index, node.id).filter(task => !task.done).length;
   const summary = showSummary ? overviewLines(node.overview)[0] : undefined;
-  const rowStyle = area
-    ? "rounded-xl border border-slate-300 bg-white shadow-card hover:border-teal-600 focus-within:border-teal-600"
-    : "border-b border-slate-200 last:border-b-0";
-  return <li className="min-w-0">
-    <div className={`relative flex min-w-0 items-start gap-0.5 pr-3 ${rowStyle}`}>
-      {children.length > 0 ? (
-        <button type="button" className={`${iconButton} relative z-[1] size-9`} aria-label={`${expanded ? "Collapse" : "Expand"} ${node.title}`}
+  return <li className={`min-w-0 ${area ? "overflow-hidden rounded-xl border border-slate-300 bg-white shadow-card" : ""}`}>
+    <div className={`relative flex min-h-11 min-w-0 items-center gap-1 pr-3 ${area ? "hover:bg-slate-50" : "hover:bg-slate-50/70"}`} style={{ paddingLeft: 4 + depth * 20 }}>
+      {children.length > 0
+        ? <button type="button" className={`${iconButton} relative z-[1] size-9`} aria-label={`${expanded ? "Collapse" : "Expand"} ${node.title}`}
           aria-expanded={expanded} onClick={() => toggle(node.id)}>
           {expanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
         </button>
-      ) : <span className="size-3 shrink-0 sm:size-4" aria-hidden="true" />}
-      <div className="min-w-0 flex-1 py-1.5">
-        <button type="button" className="block min-w-0 max-w-full break-words text-left text-sm font-medium hover:underline after:absolute after:inset-0"
-          onClick={() => select(node.id)}>
-          <ItemName node={node} />
-        </button>
-        {summary && <p className="mt-0.5 line-clamp-2 break-words text-xs text-slate-600">{summary}</p>}
-        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 empty:hidden">
-          <PlanProgress index={index} id={node.id} />
-          {openTasks > 0 && <span className="text-xs text-slate-600">{openTasks} {openTasks === 1 ? "task" : "tasks"} to do</span>}
-        </div>
-      </div>
+        : <span className="size-9 shrink-0" aria-hidden="true" />}
+      <button type="button" className={`min-w-0 flex-1 break-words py-1.5 text-left text-sm hover:underline after:absolute after:inset-0 ${area ? "font-semibold" : "font-medium"}`}
+        onClick={() => select(node.id)}>
+        <ItemName node={node} />
+      </button>
+      <PlanProgress index={index} id={node.id} />
     </div>
-    {expanded && children.length > 0 && <ul className="ml-5 border-l border-slate-300 pl-2">
-      {children.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} />)}
+    {summary && <p className="line-clamp-2 break-words pb-2 pr-3 text-xs text-slate-600" style={{ paddingLeft: 4 + depth * 20 + 40 }}>{summary}</p>}
+    {expanded && children.length > 0 && <ul className={area ? "border-t border-slate-200 py-1" : ""}>
+      {children.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} depth={depth + 1} />)}
     </ul>}
   </li>;
 }
@@ -588,7 +580,7 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
         action={<button type="button" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-teal-800 hover:underline" onClick={() => setAction("add")}>
           <Plus size={16} aria-hidden /> Add branch
         </button>}>
-        {branches.length ? <ul>
+        {branches.length ? <ul className="divide-y divide-slate-200">
           {branches.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} />)}
         </ul> : <p className="py-3 text-sm text-slate-600">Nothing below this card yet.</p>}
       </Part>
