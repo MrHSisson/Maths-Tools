@@ -6,7 +6,7 @@
 //   npm run deck -- review composite-shapes-recap
 import { Q, S, makeSlide, textEl, LOOK } from "/src/decks/builder";
 import { COL, drawArt, shoelace, toSrc, type Art, type P } from "/specs/decks/composite-shapes-art";
-import { beside, discussTrap, house, questionSlide, rectAndTrapezium, trapPts, triHole, worksheetSlide } from "/specs/decks/composite-shapes.build";
+import { bowtie, parallelogram, questionSlide, squareHole, trapPts, triHole, worksheetSlide } from "/specs/decks/composite-shapes.build";
 import type { DeckDef, DeckElement, Slide } from "/src/decks/types";
 
 type Question = Parameters<typeof questionSlide>[0];
@@ -115,30 +115,43 @@ function mistakesSlide(): Slide {
   return makeSlide("rc-mistakes", "discussion", "Discuss", [
     textEl(100, 60, 700, 50, "FIND THE MISTAKES", 30, { bold: true, colour: "#be185d" }),
     textEl(100, 130, 700, 200, "Two pupils find the area of this trapezium. Both are wrong. What did each do?", 44),
-    textEl(100, 340, 700, 90, `Ali: $\\tfrac12 \\times (${bottom} + ${top}) \\times ${slant} = ${ali}$`, 40, { step: 1 }),
-    textEl(100, 440, 700, 90, `Beth: $(${bottom} + ${top}) \\times ${h} = ${beth}$`, 40, { step: 1 }),
-    textEl(100, 560, 700, 150, "Ali used the sloping side as the height. Beth forgot to halve.", 40, { bold: true, step: 2 }),
-    textEl(100, 730, 700, 100, `$\\tfrac12 \\times (${bottom} + ${top}) \\times ${h} = ${right}$ cm²`, 44, { bold: true, colour: LOOK.green, step: 3 }),
+    textEl(100, 330, 700, 110, `Ali: $\\tfrac12 \\times (${bottom} + ${top}) \\times ${slant} = ${ali}$`, 40, { step: 1 }),
+    textEl(100, 450, 700, 110, `Beth: $(${bottom} + ${top}) \\times ${h} = ${beth}$`, 40, { step: 1 }),
+    textEl(100, 580, 700, 160, "Ali used the sloping side as the height. Beth forgot to halve.", 40, { bold: true, step: 2 }),
+    textEl(100, 750, 700, 110, `$\\tfrac12 \\times (${bottom} + ${top}) \\times ${h} = ${right}$ cm²`, 44, { bold: true, colour: LOOK.green, step: 3 }),
     img(art, 800, 110, 740, 700, 120),
   ] as never, "The two commonest errors on one trapezium: the sloping side as the height, and no half.");
 }
 
+/** The sloping-side trap on a triangle (new numbers: base 18, height 12, sloping side 15). */
+function slopeSlide(): Slide {
+  const art: Art = { outline: [[0, 0], [18, 0], [9, 12]], dims: [{ a: [0, 0], b: [18, 0], label: "18 cm", side: B }, { a: [18, 0], b: [9, 12], label: "15 cm", side: [0.9, 0.4] }, { a: [9, 0], b: [9, 12], label: "12 cm", side: R, off: 36 }], dashed: [[[9, 0], [9, 12]]], right: [[[9, 0], [0, 0], [9, 12]]] };
+  must((18 * 12) / 2 === 108 && (18 * 15) / 2 === 135, "the sloping-side slide numbers changed");
+  return makeSlide("rc-slope", "discussion", "Discuss", [
+    textEl(100, 60, 700, 50, "FIND THE MISTAKE", 30, { bold: true, colour: "#be185d" }),
+    textEl(100, 130, 700, 330, "Sam says the area is $\\tfrac12 \\times 18 \\times 15 = 135$ cm². What went wrong?", 48),
+    textEl(100, 490, 700, 210, "The height must be at right angles to the base. The sloping side is not the height.", 40, { bold: true, step: 1 }),
+    textEl(100, 720, 700, 110, "Area $= \\tfrac12 \\times 18 \\times 12 = 108$ cm²", 44, { bold: true, colour: LOOK.green, step: 2 }),
+    img(art, 800, 110, 740, 700, 120),
+  ] as never, "The sloping-side trap, with new numbers from last time's slide.");
+}
+/** A question slide without the small tag above the question ("T · 2", "MODEL"). */
+const plainQ = (q: Question): Slide => { const sl = questionSlide(q); return { ...sl, els: sl.els.filter((e) => !(e.kind === "text" && e.y === 60 && e.size === 28)) } as Slide; };
+
 // ---------- the lesson (60 minutes) ----------
 // Part 1, recap, 20 min: recall grid, the three steps, add (model + one), the sloping-side trap, subtract (model + one).
-const RM1 = house("rm1", "Model", 12, 3, 4, { brief: "Recap model for adding: the triangle's height is found first (7 − 3), then each area, then add." });
-const RA1 = beside("ra1", "Set A", 11, 6, 3, "The triangle sits beside the rectangle: its base is the rectangle's side (6) and its height is found from the widths (14 − 11).");
-const RM2 = triHole("rm2", "Model", 10, 6, 6, 3, "Recap model for subtracting: whole minus the cut-out.");
-const RB1 = triHole("rb1", "Set B", 15, 8, 9, 4, "A bigger cut-out on a bigger rectangle, with no help: whole minus hole.");
+const RM1 = bowtie("rm1", "Model", 10, 4, 3, { brief: "Recap model for adding: a box with an identical triangle on each side. Each triangle's height is found first, (16 − 10) ÷ 2, then each area, then add." });
+const RA1 = parallelogram("ra1", "Set A", 10, 3, 4, 3, { slant: "5 cm", brief: "A parallelogram on a rectangle. The whole height and the rectangle's height are given, so the parallelogram's height is found first (7 − 3); the sloping side (5) is the distractor." });
+const RM2 = squareHole("rm2", "Model", 16, 10, 4, "Recap model for subtracting: whole minus the cut-out, here a square.");
+const RB1 = triHole("rb1", "Set B", 18, 10, 8, 4, "A triangular cut-out in a rectangle, with no help: whole minus hole.");
 // Part 2, trapezium, 20 min: parts, why it works, a model, three positions, the mistakes, then one inside a composite shape.
 const TM = trapezium("tm", "Model", "symmetric", 14, 8, 4, { slant: "5 cm", brief: "Models the four lines of working. The sloping side (5) is marked as the distractor." });
-const T1 = trapezium("t1", "Set T", "symmetric", 17, 9, 5, { brief: "The standard upright trapezium with every length given and no distractor: the four lines of working on their own." });
 const T2 = trapezium("t2", "Set T", "right", 11, 8, 4, { slant: "5 cm", brief: "A right-angled trapezium: the upright side is the height, and the sloping side (5) is the distractor." });
 const T3 = trapezium("t3", "Set T", "side", 10, 4, 6, { brief: "The trapezium on its side: the parallel sides are the upright ones, so the height is the width across. This is the layout pupils miss." });
-const T4 = rectAndTrapezium("t4", "Set T", 12, 3, 6, 7, "A trapezium on a rectangle, as on the worksheet: the trapezium's height is found from the total (7 − 3), then the formula.");
-must([RM1, RA1, RM2, RB1, TM, T1, T2, T3, T4].map((q) => q.answer).join() === [60, 75, 51, 102, 44, 65, 38, 42, 72].join(), `the answers are ${[RM1, RA1, RM2, RB1, TM, T1, T2, T3, T4].map((q) => q.answer).join()}`);
+must([RM1, RA1, RM2, RB1, TM, T2, T3].map((q) => q.answer).join() === [52, 70, 144, 164, 44, 38, 42].join(), `the answers are ${[RM1, RA1, RM2, RB1, TM, T2, T3].map((q) => q.answer).join()}`);
 
 const recall = [
-  Q.open("rc-s1", "perimeter-and-area", "level1", "A rectangle is $16$ cm by $7$ cm. What is its area?", "$112$ cm²"),
+  Q.open("rc-s1", "perimeter-and-area", "level1", "A rectangle is $17$ cm by $6$ cm. What is its area?", "$102$ cm²"),
   Q.open("rc-s2", "perimeter-and-area", "level1", "A triangle has base $8$ cm and perpendicular height $7$ cm. What is its area?", "$28$ cm²"),
   Q.open("rc-s3", "perimeter-and-area", "level1", "A parallelogram has base $9$ cm, height $4$ cm and sloping side $5$ cm. What is its area?", "$36$ cm²"),
   Q.open("rc-s4", "perimeter-and-area", "level1", "A right-angled triangle has sides $20$ cm, $21$ cm and $29$ cm. What is its area?", "$210$ cm²"),
@@ -153,9 +166,9 @@ export default (): Omit<DeckDef, "toolPath"> => ({
     S.divider("rc-d1", "Part 1: Recap", "20 minutes"),
     { ...S.quick("rc-recall", "Quick recall", recall, 2, "Areas of single shapes"), timer: { minutes: 5, auto: false } },
     S.summary("rc-steps", "Three steps", ["Split the shape into rectangles, triangles and parallelograms.", "Find any missing length: subtract.", "Find each area, then add the pieces or take the hole away.", "Every height is at right angles to its base."]),
-    questionSlide(RM1), questionSlide(RA1), discussTrap(), questionSlide(RM2), questionSlide(RB1),
+    plainQ(RM1), plainQ(RA1), slopeSlide(), plainQ(RM2), plainQ(RB1),
     S.divider("rc-d2", "Part 2: Area of a trapezium", "20 minutes"),
-    partsSlide(), whySlide(), questionSlide(TM), questionSlide(T1), questionSlide(T2), questionSlide(T3), mistakesSlide(), questionSlide(T4),
+    partsSlide(), whySlide(), plainQ(TM), plainQ(T2), plainQ(T3), mistakesSlide(),
     S.divider("rc-d3", "Part 3: Worksheet", "20 minutes"),
     S.summary("rc-before", "Before you start", ["Split the shape. Find any missing length first.", "Triangle: $\\tfrac12 \\times b \\times h$", "Trapezium: $\\tfrac12 \\times (a + b) \\times h$", "Hole: whole shape minus the cut-out."]),
     worksheetSlide(),

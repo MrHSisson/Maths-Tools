@@ -11,22 +11,21 @@
 | – | Title, objective | Three success criteria: recall single areas, use the trapezium formula, split / find lengths / add or subtract. |
 | 0–20 | Quick recall (5 min timer, on request) | Rectangle, triangle, parallelogram with a sloping side, a right-angled triangle given by its three sides. |
 | | Three steps | Split, find missing lengths, add or subtract; heights are at right angles. |
-| | Model + A: add | House (60), then a triangle beside a rectangle (75). |
-| | Find the mistake | The sloping side used as the height (reused from the first lesson). |
-| | Model + B: subtract | Triangular hole (51), then a larger one with no help (102). |
+| | Model + question: add | Box with two identical triangles (52), then a parallelogram on a rectangle (70). New shapes and numbers, not last lesson's. |
+| | Find the mistake | The sloping side used as the height, on a new triangle (18, 12, 15: 108; wrong 135). |
+| | Model + question: subtract | Square cut-out (144), then a triangular cut-out with no help (164). |
 | 20–40 | Parts of a trapezium | The parallel sides a and b, the height h, and the sloping sides that are not used. |
 | | Why it works | Two copies make a parallelogram of base a + b and height h: 5, 9, 4 gives 28. By click. |
 | | Model | Four lines of working, sloping side marked as the distractor (14, 8, 4: 44). |
-| | T1 to T3 | Upright with no distractor (17, 9, 5: 65); right-angled with a marked sloping side (11, 8, 4: 38); on its side (10, 4, 6: 42). |
+| | Two questions | Right-angled with a marked sloping side (11, 8, 4: 38); on its side (10, 4, 6: 42). |
 | | Find the mistakes | Ali used the sloping side, Beth forgot to halve (15, 9, 4: 48; wrong answers 60 and 96). |
-| | T4 | A trapezium on a rectangle, as on the worksheet (12, 3, 6, 7: 72). |
 | 40–60 | Before you start, worksheet | The formulas on one slide, then the picture worksheet (print it, or answers on a click). |
 
 ## The traps
 
-1. Using the sloping side as the height (T2, model, mistakes).
+1. Using the sloping side as the height (model, right-angled, mistakes).
 2. Forgetting the half (mistakes, every model line says "Halve it").
-3. Not seeing the parallel sides when the trapezium is turned (T3).
-4. Not finding the trapezium's height from a total (T4, worksheet 7 and 8).
+3. Not seeing the parallel sides when the trapezium is turned (on its side).
+4. Not finding the trapezium's height from a total (practised on the worksheet, questions 7 and 8).
 
 All answers recomputed in the build script from each picture's own outline. No decimals anywhere. No number asked in the recall is shown or worked elsewhere in the deck (`assertFreshNumbers`), and no answer matches a worksheet answer.

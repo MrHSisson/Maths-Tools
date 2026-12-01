@@ -157,16 +157,16 @@
       {
        "version": 2,
        "id": "rc-s1",
-       "title": "A rectangle is $16$ cm by $7$ cm. What is its area?",
+       "title": "A rectangle is $17$ cm by $6$ cm. What is its area?",
        "tool": "perimeter-and-area",
        "level": "level1",
        "purpose": "practice",
        "format": "open",
        "question": [
-        "A rectangle is $16$ cm by $7$ cm. What is its area?"
+        "A rectangle is $17$ cm by $6$ cm. What is its area?"
        ],
        "answer": [
-        "$112$ cm²"
+        "$102$ cm²"
        ],
        "explanation": [],
        "rationale": "",
@@ -241,7 +241,7 @@
     "minutes": 5,
     "auto": false
    },
-   "built": "1x8hf89"
+   "built": "lkvsqg"
   },
   {
    "id": "rc-steps",
@@ -278,27 +278,15 @@
    "id": "cs-rm1",
    "family": "teach",
    "title": "Model RM1",
-   "brief": "Recap model for adding: the triangle's height is found first (7 − 3), then each area, then add.",
+   "brief": "Recap model for adding: a box with an identical triangle on each side. Each triangle's height is found first, (16 − 10) ÷ 2, then each area, then add.",
    "els": [
-    {
-     "kind": "text",
-     "x": 960,
-     "y": 60,
-     "w": 600,
-     "h": 40,
-     "text": "MODEL",
-     "size": 28,
-     "colour": "#64748b",
-     "bold": true,
-     "id": "cs-rm1-1"
-    },
     {
      "kind": "text",
      "x": 960,
      "y": 110,
      "w": 600,
      "h": 150,
-     "text": "Work out the area of this shape.",
+     "text": "Work out the area of this shape. The two triangles are the same.",
      "size": 40,
      "colour": "#0f172a",
      "bold": true,
@@ -310,7 +298,7 @@
      "y": 110,
      "w": 880,
      "h": 700,
-     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22120%2C536.7%20760%2C536.7%20760%2C376.7%20440%2C163.3%20120%2C376.7%22%20fill%3D%22%23e0e7ff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22440%22%20y1%3D%22163.3%22%20x2%3D%22120%22%20y2%3D%22163.3%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22120%2C536.7%20760%2C536.7%20760%2C376.7%20440%2C163.3%20120%2C376.7%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22137%2C536.7%20137%2C519.7%20120%2C519.7%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolyline%20points%3D%22743%2C536.7%20743%2C519.7%20760%2C519.7%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22564.7%22%20x2%3D%22387%22%20y2%3D%22564.7%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22564.7%22%20x2%3D%22493%22%20y2%3D%22564.7%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C564.7%20133%2C559.7%20133%2C569.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22760%2C564.7%20747%2C569.7%20747%2C559.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22564.7%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E12%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22788%22%20y1%3D%22536.7%22%20x2%3D%22788%22%20y2%3D%22497.3%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22788%22%20y1%3D%22376.7%22%20x2%3D%22788%22%20y2%3D%22416.1%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22788%2C536.7%20783%2C523.7%20793%2C523.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22788%2C376.7%20793%2C389.7%20783%2C389.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22788.0%22%20y%3D%22456.7%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%20788.0%20456.7)%22%3E3%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22120%22%20y1%3D%22163.3%22%20x2%3D%2282%22%20y2%3D%22163.3%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%226%205%22%2F%3E%3Cline%20x1%3D%2292%22%20y1%3D%22536.7%22%20x2%3D%2292%22%20y2%3D%22390.6%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%2292%22%20y1%3D%22163.3%22%20x2%3D%2292%22%20y2%3D%22309.40000000000003%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%2292%2C536.7%2087%2C523.7%2097%2C523.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%2292%2C163.3%2097%2C176.3%2087%2C176.3%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%2292.0%22%20y%3D%22350.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%2092.0%20350.0)%22%3E7%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22240%2C430%20640%2C430%20760%2C350%20640%2C270%20240%2C270%20120%2C350%22%20fill%3D%22%23e0e7ff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22240%22%20y1%3D%22430%22%20x2%3D%22240%22%20y2%3D%22270%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cline%20x1%3D%22640%22%20y1%3D%22430%22%20x2%3D%22640%22%20y2%3D%22270%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22350%22%20x2%3D%22120%22%20y2%3D%22430%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22350%22%20x2%3D%22760%22%20y2%3D%22430%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22240%2C430%20640%2C430%20760%2C350%20640%2C270%20240%2C270%20120%2C350%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22257%2C430%20257%2C413%20240%2C413%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolyline%20points%3D%22623%2C430%20623%2C413%20640%2C413%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22430%22%20x2%3D%22120%22%20y2%3D%22468%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%226%205%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22430%22%20x2%3D%22760%22%20y2%3D%22468%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%226%205%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22458%22%20x2%3D%22387%22%20y2%3D%22458%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22458%22%20x2%3D%22493%22%20y2%3D%22458%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C458%20133%2C453%20133%2C463%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22760%2C458%20747%2C463%20747%2C453%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22458.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E16%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22240%22%20y1%3D%22242%22%20x2%3D%22387%22%20y2%3D%22242%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22640%22%20y1%3D%22242%22%20x2%3D%22493%22%20y2%3D%22242%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22240%2C242%20253%2C237%20253%2C247%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22640%2C242%20627%2C247%20627%2C237%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22242.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E10%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22252.0%22%20y%3D%22366.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22start%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E4%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
      "id": "cs-rm1-3"
     },
     {
@@ -319,7 +307,7 @@
      "y": 110,
      "w": 880,
      "h": 700,
-     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22120%2C536.7%20760%2C536.7%20760%2C376.7%20440%2C163.3%20120%2C376.7%22%20fill%3D%22%23e0e7ff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22120%2C536.7%20760%2C536.7%20760%2C376.7%20120%2C376.7%22%20fill%3D%22%23bfdbfe%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22120%2C376.7%20760%2C376.7%20440%2C163.3%22%20fill%3D%22%23fed7aa%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22440%22%20y1%3D%22163.3%22%20x2%3D%22120%22%20y2%3D%22163.3%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22376.7%22%20x2%3D%22760%22%20y2%3D%22376.7%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cline%20x1%3D%22440%22%20y1%3D%22376.7%22%20x2%3D%22440%22%20y2%3D%22163.3%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22120%2C536.7%20760%2C536.7%20760%2C376.7%20440%2C163.3%20120%2C376.7%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22137%2C536.7%20137%2C519.7%20120%2C519.7%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolyline%20points%3D%22743%2C536.7%20743%2C519.7%20760%2C519.7%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22456.7%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%230f172a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3EA%3C%2Ftext%3E%3Ctext%20x%3D%22299.2%22%20y%3D%22305.6%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%230f172a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3EB%3C%2Ftext%3E%3Cline%20x1%3D%22120%22%20y1%3D%22564.7%22%20x2%3D%22387%22%20y2%3D%22564.7%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22564.7%22%20x2%3D%22493%22%20y2%3D%22564.7%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C564.7%20133%2C559.7%20133%2C569.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22760%2C564.7%20747%2C569.7%20747%2C559.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22564.7%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E12%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22788%22%20y1%3D%22536.7%22%20x2%3D%22788%22%20y2%3D%22497.3%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22788%22%20y1%3D%22376.7%22%20x2%3D%22788%22%20y2%3D%22416.1%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22788%2C536.7%20783%2C523.7%20793%2C523.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22788%2C376.7%20793%2C389.7%20783%2C389.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22788.0%22%20y%3D%22456.7%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%20788.0%20456.7)%22%3E3%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22120%22%20y1%3D%22163.3%22%20x2%3D%2282%22%20y2%3D%22163.3%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%226%205%22%2F%3E%3Cline%20x1%3D%2292%22%20y1%3D%22536.7%22%20x2%3D%2292%22%20y2%3D%22390.6%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%2292%22%20y1%3D%22163.3%22%20x2%3D%2292%22%20y2%3D%22309.40000000000003%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%2292%2C536.7%2087%2C523.7%2097%2C523.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%2292%2C163.3%2097%2C176.3%2087%2C176.3%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%2292.0%22%20y%3D%22350.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%2092.0%20350.0)%22%3E7%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22452.0%22%20y%3D%22291.3%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22start%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E4%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22240%2C430%20640%2C430%20760%2C350%20640%2C270%20240%2C270%20120%2C350%22%20fill%3D%22%23e0e7ff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22240%2C430%20640%2C430%20640%2C270%20240%2C270%22%20fill%3D%22%23bfdbfe%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22120%2C350%20240%2C430%20240%2C270%22%20fill%3D%22%23fed7aa%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22640%2C430%20760%2C350%20640%2C270%22%20fill%3D%22%23fed7aa%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22240%22%20y1%3D%22430%22%20x2%3D%22240%22%20y2%3D%22270%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cline%20x1%3D%22640%22%20y1%3D%22430%22%20x2%3D%22640%22%20y2%3D%22270%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22350%22%20x2%3D%22120%22%20y2%3D%22430%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22350%22%20x2%3D%22760%22%20y2%3D%22430%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22350%22%20x2%3D%22240%22%20y2%3D%22350%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22240%2C430%20640%2C430%20760%2C350%20640%2C270%20240%2C270%20120%2C350%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22257%2C430%20257%2C413%20240%2C413%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolyline%20points%3D%22623%2C430%20623%2C413%20640%2C413%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22350.0%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%230f172a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3EA%3C%2Ftext%3E%3Ctext%20x%3D%22220.0%22%20y%3D%22402.0%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%230f172a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3EB%3C%2Ftext%3E%3Ctext%20x%3D%22660.0%22%20y%3D%22402.0%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%230f172a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3EC%3C%2Ftext%3E%3Cline%20x1%3D%22120%22%20y1%3D%22430%22%20x2%3D%22120%22%20y2%3D%22468%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%226%205%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22430%22%20x2%3D%22760%22%20y2%3D%22468%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%226%205%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22458%22%20x2%3D%22387%22%20y2%3D%22458%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22458%22%20x2%3D%22493%22%20y2%3D%22458%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C458%20133%2C453%20133%2C463%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22760%2C458%20747%2C463%20747%2C453%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22458.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E16%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22240%22%20y1%3D%22242%22%20x2%3D%22387%22%20y2%3D%22242%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22640%22%20y1%3D%22242%22%20x2%3D%22493%22%20y2%3D%22242%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22240%2C242%20253%2C237%20253%2C247%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22640%2C242%20627%2C247%20627%2C237%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22242.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E10%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22252.0%22%20y%3D%22366.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22start%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E4%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22180.0%22%20y%3D%22328.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E3%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
      "step": 1,
      "id": "cs-rm1-4"
     },
@@ -328,8 +316,8 @@
      "x": 960,
      "y": 290,
      "w": 600,
-     "h": 88,
-     "text": "Triangle height: $7 - 3 = 4$ cm",
+     "h": 146,
+     "text": "Triangle height: $(16 - 10) \\div 2 = 3$ cm",
      "size": 40,
      "colour": "#0f172a",
      "step": 1,
@@ -338,10 +326,10 @@
     {
      "kind": "text",
      "x": 960,
-     "y": 392,
+     "y": 450,
      "w": 600,
      "h": 88,
-     "text": "A: rectangle  $12 \\times 3 = 36$ cm²",
+     "text": "A: rectangle  $10 \\times 4 = 40$ cm²",
      "size": 40,
      "colour": "#0f172a",
      "step": 2,
@@ -350,10 +338,10 @@
     {
      "kind": "text",
      "x": 960,
-     "y": 494,
+     "y": 552,
      "w": 600,
      "h": 146,
-     "text": "B: triangle  $\\tfrac12 \\times 12 \\times 4 = 24$ cm²",
+     "text": "B and C: two triangles  $2 \\times \\tfrac12 \\times 4 \\times 3 = 12$ cm²",
      "size": 40,
      "colour": "#0f172a",
      "step": 3,
@@ -362,10 +350,10 @@
     {
      "kind": "text",
      "x": 960,
-     "y": 654,
+     "y": 712,
      "w": 600,
      "h": 88,
-     "text": "Total: $36 + 24 = 60$ cm²",
+     "text": "Total: $40 + 12 = 52$ cm²",
      "size": 40,
      "colour": "#15803d",
      "step": 4,
@@ -373,33 +361,21 @@
      "id": "cs-rm1-8"
     }
    ],
-   "built": "ypmjy"
+   "built": "1rboik8"
   },
   {
    "id": "cs-ra1",
    "family": "practice",
    "title": "Set A RA1",
-   "brief": "The triangle sits beside the rectangle: its base is the rectangle's side (6) and its height is found from the widths (14 − 11).",
+   "brief": "A parallelogram on a rectangle. The whole height and the rectangle's height are given, so the parallelogram's height is found first (7 − 3); the sloping side (5) is the distractor.",
    "els": [
-    {
-     "kind": "text",
-     "x": 960,
-     "y": 60,
-     "w": 600,
-     "h": 40,
-     "text": "RA · 1",
-     "size": 28,
-     "colour": "#64748b",
-     "bold": true,
-     "id": "cs-ra1-1"
-    },
     {
      "kind": "text",
      "x": 960,
      "y": 110,
      "w": 600,
      "h": 150,
-     "text": "Find the area of this shape.",
+     "text": "Work out the area of this shape.",
      "size": 40,
      "colour": "#0f172a",
      "bold": true,
@@ -411,7 +387,7 @@
      "y": 110,
      "w": 880,
      "h": 700,
-     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22120%2C487.1%20622.9%2C487.1%20760%2C350%20622.9%2C212.9%20120%2C212.9%22%20fill%3D%22%23e0e7ff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22350%22%20x2%3D%22760%22%20y2%3D%22487.1%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22120%2C487.1%20622.9%2C487.1%20760%2C350%20622.9%2C212.9%20120%2C212.9%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22137%2C487.1%20137%2C470.1%20120%2C470.1%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolyline%20points%3D%22120%2C229.9%20137%2C229.9%20137%2C212.9%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22487.1%22%20x2%3D%22760%22%20y2%3D%22525.1%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%226%205%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22515.1%22%20x2%3D%22387%22%20y2%3D%22515.1%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22515.1%22%20x2%3D%22493%22%20y2%3D%22515.1%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C515.1%20133%2C510.1%20133%2C520.1%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22760%2C515.1%20747%2C520.1%20747%2C510.1%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22515.1%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E14%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22120%22%20y1%3D%22184.9%22%20x2%3D%22318.45%22%20y2%3D%22184.9%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22622.9%22%20y1%3D%22184.9%22%20x2%3D%22424.45%22%20y2%3D%22184.9%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C184.9%20133%2C179.9%20133%2C189.9%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22622.9%2C184.9%20609.9%2C189.9%20609.9%2C179.9%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22371.4%22%20y%3D%22184.9%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E11%20cm%3C%2Ftext%3E%3Cline%20x1%3D%2292%22%20y1%3D%22487.1%22%20x2%3D%2292%22%20y2%3D%22390.6%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%2292%22%20y1%3D%22212.9%22%20x2%3D%2292%22%20y2%3D%22309.40000000000003%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%2292%2C487.1%2087%2C474.1%2097%2C474.1%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%2292%2C212.9%2097%2C225.9%2087%2C225.9%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%2292.0%22%20y%3D%22350.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%2092.0%20350.0)%22%3E6%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22120%2C522.3%20612.3%2C522.3%20612.3%2C374.6%20760%2C177.7%20267.7%2C177.7%20120%2C374.6%22%20fill%3D%22%23e0e7ff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22267.7%22%20y1%3D%22177.7%22%20x2%3D%22120%22%20y2%3D%22177.7%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22120%2C522.3%20612.3%2C522.3%20612.3%2C374.6%20760%2C177.7%20267.7%2C177.7%20120%2C374.6%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22137%2C522.3%20137%2C505.29999999999995%20120%2C505.29999999999995%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolyline%20points%3D%22595.3%2C522.3%20595.3%2C505.29999999999995%20612.3%2C505.29999999999995%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22550.3%22%20x2%3D%22313.15%22%20y2%3D%22550.3%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22612.3%22%20y1%3D%22550.3%22%20x2%3D%22419.15%22%20y2%3D%22550.3%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C550.3%20133%2C545.3%20133%2C555.3%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22612.3%2C550.3%20599.3%2C555.3%20599.3%2C545.3%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22366.1%22%20y%3D%22550.3%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E10%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22640.3%22%20y1%3D%22522.3%22%20x2%3D%22640.3%22%20y2%3D%22489.05%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22640.3%22%20y1%3D%22374.6%22%20x2%3D%22640.3%22%20y2%3D%22407.84999999999997%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22640.3%2C522.3%20635.3%2C509.29999999999995%20645.3%2C509.29999999999995%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22640.3%2C374.6%20645.3%2C387.6%20635.3%2C387.6%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22640.3%22%20y%3D%22448.4%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%20640.3%20448.4)%22%3E3%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22120%22%20y1%3D%22177.7%22%20x2%3D%2282%22%20y2%3D%22177.7%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%226%205%22%2F%3E%3Cline%20x1%3D%2292%22%20y1%3D%22522.3%22%20x2%3D%2292%22%20y2%3D%22390.59999999999997%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%2292%22%20y1%3D%22177.7%22%20x2%3D%2292%22%20y2%3D%22309.4%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%2292%2C522.3%2087%2C509.29999999999995%2097%2C509.29999999999995%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%2292%2C177.7%2097%2C190.7%2087%2C190.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%2292.0%22%20y%3D%22350.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%2092.0%20350.0)%22%3E7%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22706.9%22%20y%3D%22291.8%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-53.1%20706.9%20291.8)%22%3E5%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
      "id": "cs-ra1-3"
     },
     {
@@ -420,7 +396,7 @@
      "y": 110,
      "w": 880,
      "h": 700,
-     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22120%2C487.1%20622.9%2C487.1%20760%2C350%20622.9%2C212.9%20120%2C212.9%22%20fill%3D%22%23e0e7ff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22120%2C487.1%20622.9%2C487.1%20622.9%2C212.9%20120%2C212.9%22%20fill%3D%22%23bfdbfe%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22622.9%2C487.1%20760%2C350%20622.9%2C212.9%22%20fill%3D%22%23fed7aa%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22350%22%20x2%3D%22760%22%20y2%3D%22487.1%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cline%20x1%3D%22622.9%22%20y1%3D%22487.1%22%20x2%3D%22622.9%22%20y2%3D%22212.9%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cline%20x1%3D%22622.9%22%20y1%3D%22350%22%20x2%3D%22760%22%20y2%3D%22350%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22120%2C487.1%20622.9%2C487.1%20760%2C350%20622.9%2C212.9%20120%2C212.9%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22137%2C487.1%20137%2C470.1%20120%2C470.1%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolyline%20points%3D%22120%2C229.9%20137%2C229.9%20137%2C212.9%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Ctext%20x%3D%22371.4%22%20y%3D%22350.0%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%230f172a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3EA%3C%2Ftext%3E%3Ctext%20x%3D%22657.1%22%20y%3D%22414.0%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%230f172a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3EB%3C%2Ftext%3E%3Cline%20x1%3D%22760%22%20y1%3D%22487.1%22%20x2%3D%22760%22%20y2%3D%22525.1%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%226%205%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22515.1%22%20x2%3D%22387%22%20y2%3D%22515.1%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22515.1%22%20x2%3D%22493%22%20y2%3D%22515.1%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C515.1%20133%2C510.1%20133%2C520.1%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22760%2C515.1%20747%2C520.1%20747%2C510.1%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22515.1%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E14%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22120%22%20y1%3D%22184.9%22%20x2%3D%22318.45%22%20y2%3D%22184.9%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22622.9%22%20y1%3D%22184.9%22%20x2%3D%22424.45%22%20y2%3D%22184.9%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C184.9%20133%2C179.9%20133%2C189.9%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22622.9%2C184.9%20609.9%2C189.9%20609.9%2C179.9%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22371.4%22%20y%3D%22184.9%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E11%20cm%3C%2Ftext%3E%3Cline%20x1%3D%2292%22%20y1%3D%22487.1%22%20x2%3D%2292%22%20y2%3D%22390.6%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%2292%22%20y1%3D%22212.9%22%20x2%3D%2292%22%20y2%3D%22309.40000000000003%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%2292%2C487.1%2087%2C474.1%2097%2C474.1%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%2292%2C212.9%2097%2C225.9%2087%2C225.9%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%2292.0%22%20y%3D%22350.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%2092.0%20350.0)%22%3E6%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22691.5%22%20y%3D%22328.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E3%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22120%2C522.3%20612.3%2C522.3%20612.3%2C374.6%20760%2C177.7%20267.7%2C177.7%20120%2C374.6%22%20fill%3D%22%23e0e7ff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22120%2C522.3%20612.3%2C522.3%20612.3%2C374.6%20120%2C374.6%22%20fill%3D%22%23bfdbfe%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22120%2C374.6%20612.3%2C374.6%20760%2C177.7%20267.7%2C177.7%22%20fill%3D%22%23bbf7d0%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22267.7%22%20y1%3D%22177.7%22%20x2%3D%22120%22%20y2%3D%22177.7%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cline%20x1%3D%22267.7%22%20y1%3D%22374.6%22%20x2%3D%22267.7%22%20y2%3D%22177.7%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22374.6%22%20x2%3D%22612.3%22%20y2%3D%22374.6%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22120%2C522.3%20612.3%2C522.3%20612.3%2C374.6%20760%2C177.7%20267.7%2C177.7%20120%2C374.6%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22137%2C522.3%20137%2C505.29999999999995%20120%2C505.29999999999995%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolyline%20points%3D%22595.3%2C522.3%20595.3%2C505.29999999999995%20612.3%2C505.29999999999995%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolyline%20points%3D%22284.7%2C374.6%20284.7%2C357.6%20267.7%2C357.6%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Ctext%20x%3D%22366.2%22%20y%3D%22448.5%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%230f172a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3EA%3C%2Ftext%3E%3Ctext%20x%3D%22513.8%22%20y%3D%22276.2%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%230f172a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3EB%3C%2Ftext%3E%3Cline%20x1%3D%22120%22%20y1%3D%22550.3%22%20x2%3D%22313.15%22%20y2%3D%22550.3%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22612.3%22%20y1%3D%22550.3%22%20x2%3D%22419.15%22%20y2%3D%22550.3%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C550.3%20133%2C545.3%20133%2C555.3%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22612.3%2C550.3%20599.3%2C555.3%20599.3%2C545.3%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22366.1%22%20y%3D%22550.3%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E10%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22640.3%22%20y1%3D%22522.3%22%20x2%3D%22640.3%22%20y2%3D%22489.05%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22640.3%22%20y1%3D%22374.6%22%20x2%3D%22640.3%22%20y2%3D%22407.84999999999997%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22640.3%2C522.3%20635.3%2C509.29999999999995%20645.3%2C509.29999999999995%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22640.3%2C374.6%20645.3%2C387.6%20635.3%2C387.6%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22640.3%22%20y%3D%22448.4%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%20640.3%20448.4)%22%3E3%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22120%22%20y1%3D%22177.7%22%20x2%3D%2282%22%20y2%3D%22177.7%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%226%205%22%2F%3E%3Cline%20x1%3D%2292%22%20y1%3D%22522.3%22%20x2%3D%2292%22%20y2%3D%22390.59999999999997%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%2292%22%20y1%3D%22177.7%22%20x2%3D%2292%22%20y2%3D%22309.4%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%2292%2C522.3%2087%2C509.29999999999995%2097%2C509.29999999999995%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%2292%2C177.7%2097%2C190.7%2087%2C190.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%2292.0%22%20y%3D%22350.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%2092.0%20350.0)%22%3E7%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22706.9%22%20y%3D%22291.8%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-53.1%20706.9%20291.8)%22%3E5%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22279.7%22%20y%3D%22295.8%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22start%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E4%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
      "step": 1,
      "id": "cs-ra1-4"
     },
@@ -430,7 +406,7 @@
      "y": 290,
      "w": 600,
      "h": 146,
-     "text": "Triangle height: $14 - 11 = 3$ cm",
+     "text": "Parallelogram height: $7 - 3 = 4$ cm",
      "size": 40,
      "colour": "#0f172a",
      "step": 1,
@@ -442,7 +418,7 @@
      "y": 450,
      "w": 600,
      "h": 88,
-     "text": "A: rectangle  $11 \\times 6 = 66$ cm²",
+     "text": "A: rectangle  $10 \\times 3 = 30$ cm²",
      "size": 40,
      "colour": "#0f172a",
      "step": 2,
@@ -454,7 +430,7 @@
      "y": 552,
      "w": 600,
      "h": 146,
-     "text": "B: triangle  base $6$, height $3$:  $\\tfrac12 \\times 6 \\times 3 = 9$ cm²",
+     "text": "B: parallelogram  $10 \\times 4 = 40$ cm²",
      "size": 40,
      "colour": "#0f172a",
      "step": 3,
@@ -466,7 +442,7 @@
      "y": 712,
      "w": 600,
      "h": 88,
-     "text": "Total: $66 + 9 = 75$ cm²",
+     "text": "Total: $30 + 40 = 70$ cm²",
      "size": 40,
      "colour": "#15803d",
      "step": 4,
@@ -474,13 +450,13 @@
      "id": "cs-ra1-8"
     }
    ],
-   "built": "1nojdnt"
+   "built": "1qcmr3h"
   },
   {
-   "id": "cs-discuss-trap",
+   "id": "rc-slope",
    "family": "discussion",
    "title": "Discuss",
-   "brief": "The sloping-side trap, named once for the whole lesson.",
+   "brief": "The sloping-side trap, with new numbers from last time's slide.",
    "els": [
     {
      "kind": "text",
@@ -492,7 +468,7 @@
      "size": 30,
      "colour": "#be185d",
      "bold": true,
-     "id": "cs-discuss-trap-1"
+     "id": "rc-slope-1"
     },
     {
      "kind": "text",
@@ -500,36 +476,36 @@
      "y": 130,
      "w": 700,
      "h": 330,
-     "text": "Sam says the area is $\\tfrac12 \\times 10 \\times 13 = 65$ cm². What went wrong?",
+     "text": "Sam says the area is $\\tfrac12 \\times 18 \\times 15 = 135$ cm². What went wrong?",
      "size": 48,
      "colour": "#0f172a",
-     "id": "cs-discuss-trap-2"
+     "id": "rc-slope-2"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 540,
+     "y": 490,
      "w": 700,
-     "h": 140,
+     "h": 210,
      "text": "The height must be at right angles to the base. The sloping side is not the height.",
      "size": 40,
      "colour": "#0f172a",
      "bold": true,
      "step": 1,
-     "id": "cs-discuss-trap-3"
+     "id": "rc-slope-3"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 710,
+     "y": 720,
      "w": 700,
-     "h": 100,
-     "text": "Area $= \\tfrac12 \\times 10 \\times 12 = 60$ cm²",
+     "h": 110,
+     "text": "Area $= \\tfrac12 \\times 18 \\times 12 = 108$ cm²",
      "size": 44,
      "colour": "#15803d",
      "bold": true,
      "step": 2,
-     "id": "cs-discuss-trap-4"
+     "id": "rc-slope-4"
     },
     {
      "kind": "image",
@@ -537,37 +513,25 @@
      "y": 110,
      "w": 740,
      "h": 700,
-     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20740%20700%22%20width%3D%22740%22%20height%3D%22700%22%3E%3Crect%20width%3D%22740%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22178.3%2C580%20561.7%2C580%20370%2C120%22%20fill%3D%22%23e0e7ff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22370%22%20y1%3D%22580%22%20x2%3D%22370%22%20y2%3D%22120%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22178.3%2C580%20561.7%2C580%20370%2C120%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22353%2C580%20353%2C563%20370%2C563%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22178.3%22%20y1%3D%22608%22%20x2%3D%22317%22%20y2%3D%22608%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22561.7%22%20y1%3D%22608%22%20x2%3D%22423%22%20y2%3D%22608%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22178.3%2C608%20191.3%2C603%20191.3%2C613%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22561.7%2C608%20548.7%2C613%20548.7%2C603%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22370.0%22%20y%3D%22608.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E10%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22489.6%22%20y%3D%22339.4%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(67.4%20489.6%20339.4)%22%3E13%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22382.0%22%20y%3D%22396.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22start%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E12%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
-     "id": "cs-discuss-trap-5"
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20740%20700%22%20width%3D%22740%22%20height%3D%22700%22%3E%3Crect%20width%3D%22740%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22120%2C516.7%20620%2C516.7%20370%2C183.3%22%20fill%3D%22%23e0e7ff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22370%22%20y1%3D%22516.7%22%20x2%3D%22370%22%20y2%3D%22183.3%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22120%2C516.7%20620%2C516.7%20370%2C183.3%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22353%2C516.7%20353%2C499.70000000000005%20370%2C499.70000000000005%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22544.7%22%20x2%3D%22317%22%20y2%3D%22544.7%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22620%22%20y1%3D%22544.7%22%20x2%3D%22423%22%20y2%3D%22544.7%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C544.7%20133%2C539.7%20133%2C549.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22620%2C544.7%20607%2C549.7%20607%2C539.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22370.0%22%20y%3D%22544.7%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E18%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22518.8%22%20y%3D%22339.4%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(53.1%20518.8%20339.4)%22%3E15%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22382.0%22%20y%3D%22383.3%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22start%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E12%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "id": "rc-slope-5"
     }
    ],
-   "built": "phynpk"
+   "built": "r9hua1"
   },
   {
    "id": "cs-rm2",
    "family": "teach",
    "title": "Model RM2",
-   "brief": "Recap model for subtracting: whole minus the cut-out.",
+   "brief": "Recap model for subtracting: whole minus the cut-out, here a square.",
    "els": [
-    {
-     "kind": "text",
-     "x": 960,
-     "y": 60,
-     "w": 600,
-     "h": 40,
-     "text": "MODEL",
-     "size": 28,
-     "colour": "#64748b",
-     "bold": true,
-     "id": "cs-rm2-1"
-    },
     {
      "kind": "text",
      "x": 960,
      "y": 110,
      "w": 600,
      "h": 150,
-     "text": "Calculate the shaded area.",
+     "text": "Find the shaded area.",
      "size": 40,
      "colour": "#0f172a",
      "bold": true,
@@ -579,7 +543,7 @@
      "y": 110,
      "w": 880,
      "h": 700,
-     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22120%2C542%20760%2C542%20760%2C158%20120%2C158%22%20fill%3D%22%23fde68a%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22248%2C446%20632%2C446%20440%2C254%22%20fill%3D%22%23ffffff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22440%22%20y1%3D%22446%22%20x2%3D%22440%22%20y2%3D%22254%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22120%2C542%20760%2C542%20760%2C158%20120%2C158%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22248%2C446%20632%2C446%20440%2C254%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22137%2C542%20137%2C525%20120%2C525%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22130%22%20x2%3D%22387%22%20y2%3D%22130%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22130%22%20x2%3D%22493%22%20y2%3D%22130%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C130%20133%2C125%20133%2C135%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22760%2C130%20747%2C135%20747%2C125%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22130.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E10%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22788%22%20y1%3D%22542%22%20x2%3D%22788%22%20y2%3D%22390.6%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22788%22%20y1%3D%22158%22%20x2%3D%22788%22%20y2%3D%22309.4%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22788%2C542%20783%2C529%20793%2C529%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22788%2C158%20793%2C171%20783%2C171%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22788.0%22%20y%3D%22350.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%20788.0%20350.0)%22%3E6%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22470.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E6%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22452.0%22%20y%3D%22369.2%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22start%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E3%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22120%2C550%20760%2C550%20760%2C150%20120%2C150%22%20fill%3D%22%23fde68a%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22360%2C430%20520%2C430%20520%2C270%20360%2C270%22%20fill%3D%22%23ffffff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22120%2C550%20760%2C550%20760%2C150%20120%2C150%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22360%2C430%20520%2C430%20520%2C270%20360%2C270%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22137%2C550%20137%2C533%20120%2C533%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22122%22%20x2%3D%22387%22%20y2%3D%22122%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22122%22%20x2%3D%22493%22%20y2%3D%22122%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C122%20133%2C117%20133%2C127%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22760%2C122%20747%2C127%20747%2C117%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22122.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E16%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22788%22%20y1%3D%22550%22%20x2%3D%22788%22%20y2%3D%22399%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22788%22%20y1%3D%22150%22%20x2%3D%22788%22%20y2%3D%22301%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22788%2C550%20783%2C537%20793%2C537%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22788%2C150%20793%2C163%20783%2C163%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22788.0%22%20y%3D%22350.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%20788.0%20350.0)%22%3E10%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22454.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E4%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22534.0%22%20y%3D%22350.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22start%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E4%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
      "id": "cs-rm2-3"
     },
     {
@@ -588,7 +552,7 @@
      "y": 110,
      "w": 880,
      "h": 700,
-     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22120%2C542%20760%2C542%20760%2C158%20120%2C158%22%20fill%3D%22%23fde68a%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22120%2C542%20760%2C542%20760%2C158%20120%2C158%22%20fill%3D%22%23fde68a%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22248%2C446%20632%2C446%20440%2C254%22%20fill%3D%22%23fecaca%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22440%22%20y1%3D%22446%22%20x2%3D%22440%22%20y2%3D%22254%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22120%2C542%20760%2C542%20760%2C158%20120%2C158%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22248%2C446%20632%2C446%20440%2C254%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22137%2C542%20137%2C525%20120%2C525%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22130%22%20x2%3D%22387%22%20y2%3D%22130%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22130%22%20x2%3D%22493%22%20y2%3D%22130%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C130%20133%2C125%20133%2C135%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22760%2C130%20747%2C135%20747%2C125%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22130.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E10%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22788%22%20y1%3D%22542%22%20x2%3D%22788%22%20y2%3D%22390.6%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22788%22%20y1%3D%22158%22%20x2%3D%22788%22%20y2%3D%22309.4%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22788%2C542%20783%2C529%20793%2C529%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22788%2C158%20793%2C171%20783%2C171%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22788.0%22%20y%3D%22350.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%20788.0%20350.0)%22%3E6%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22470.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E6%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22452.0%22%20y%3D%22369.2%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22start%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E3%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22120%2C550%20760%2C550%20760%2C150%20120%2C150%22%20fill%3D%22%23fde68a%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22120%2C550%20760%2C550%20760%2C150%20120%2C150%22%20fill%3D%22%23fde68a%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22360%2C430%20520%2C430%20520%2C270%20360%2C270%22%20fill%3D%22%23fecaca%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22120%2C550%20760%2C550%20760%2C150%20120%2C150%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22360%2C430%20520%2C430%20520%2C270%20360%2C270%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22137%2C550%20137%2C533%20120%2C533%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22122%22%20x2%3D%22387%22%20y2%3D%22122%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22122%22%20x2%3D%22493%22%20y2%3D%22122%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C122%20133%2C117%20133%2C127%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22760%2C122%20747%2C127%20747%2C117%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22122.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E16%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22788%22%20y1%3D%22550%22%20x2%3D%22788%22%20y2%3D%22399%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22788%22%20y1%3D%22150%22%20x2%3D%22788%22%20y2%3D%22301%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22788%2C550%20783%2C537%20793%2C537%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22788%2C150%20793%2C163%20783%2C163%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22788.0%22%20y%3D%22350.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%20788.0%20350.0)%22%3E10%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22454.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E4%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22534.0%22%20y%3D%22350.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22start%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E4%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
      "step": 1,
      "id": "cs-rm2-4"
     },
@@ -598,7 +562,7 @@
      "y": 290,
      "w": 600,
      "h": 88,
-     "text": "Rectangle: $10 \\times 6 = 60$ cm²",
+     "text": "Rectangle: $16 \\times 10 = 160$ cm²",
      "size": 40,
      "colour": "#0f172a",
      "step": 1,
@@ -610,7 +574,7 @@
      "y": 392,
      "w": 600,
      "h": 88,
-     "text": "Hole: $\\tfrac12 \\times 6 \\times 3 = 9$ cm²",
+     "text": "Hole: $4 \\times 4 = 16$ cm²",
      "size": 40,
      "colour": "#0f172a",
      "step": 2,
@@ -622,7 +586,7 @@
      "y": 494,
      "w": 600,
      "h": 88,
-     "text": "Shaded: $60 - 9 = 51$ cm²",
+     "text": "Shaded: $160 - 16 = 144$ cm²",
      "size": 40,
      "colour": "#15803d",
      "step": 3,
@@ -630,33 +594,21 @@
      "id": "cs-rm2-7"
     }
    ],
-   "built": "2bmhok"
+   "built": "1hjej9a"
   },
   {
    "id": "cs-rb1",
    "family": "practice",
    "title": "Set B RB1",
-   "brief": "A bigger cut-out on a bigger rectangle, with no help: whole minus hole.",
+   "brief": "A triangular cut-out in a rectangle, with no help: whole minus hole.",
    "els": [
-    {
-     "kind": "text",
-     "x": 960,
-     "y": 60,
-     "w": 600,
-     "h": 40,
-     "text": "RB · 1",
-     "size": 28,
-     "colour": "#64748b",
-     "bold": true,
-     "id": "cs-rb1-1"
-    },
     {
      "kind": "text",
      "x": 960,
      "y": 110,
      "w": 600,
      "h": 150,
-     "text": "Work out the shaded area.",
+     "text": "Calculate the shaded area.",
      "size": 40,
      "colour": "#0f172a",
      "bold": true,
@@ -668,7 +620,7 @@
      "y": 110,
      "w": 880,
      "h": 700,
-     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22120%2C520.7%20760%2C520.7%20760%2C179.3%20120%2C179.3%22%20fill%3D%22%23fde68a%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22248%2C435.3%20632%2C435.3%20440%2C264.7%22%20fill%3D%22%23ffffff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22440%22%20y1%3D%22435.3%22%20x2%3D%22440%22%20y2%3D%22264.7%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22120%2C520.7%20760%2C520.7%20760%2C179.3%20120%2C179.3%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22248%2C435.3%20632%2C435.3%20440%2C264.7%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22137%2C520.7%20137%2C503.70000000000005%20120%2C503.70000000000005%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22151.3%22%20x2%3D%22387%22%20y2%3D%22151.3%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22151.3%22%20x2%3D%22493%22%20y2%3D%22151.3%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C151.3%20133%2C146.3%20133%2C156.3%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22760%2C151.3%20747%2C156.3%20747%2C146.3%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22151.3%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E15%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22788%22%20y1%3D%22520.7%22%20x2%3D%22788%22%20y2%3D%22390.6%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22788%22%20y1%3D%22179.3%22%20x2%3D%22788%22%20y2%3D%22309.40000000000003%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22788%2C520.7%20783%2C507.70000000000005%20793%2C507.70000000000005%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22788%2C179.3%20793%2C192.3%20783%2C192.3%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22788.0%22%20y%3D%22350.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%20788.0%20350.0)%22%3E8%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22459.3%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E9%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22452.0%22%20y%3D%22367.1%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22start%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E4%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22120%2C527.8%20760%2C527.8%20760%2C172.2%20120%2C172.2%22%20fill%3D%22%23fde68a%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22297.8%2C421.1%20582.2%2C421.1%20440%2C278.9%22%20fill%3D%22%23ffffff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22440%22%20y1%3D%22421.1%22%20x2%3D%22440%22%20y2%3D%22278.9%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22120%2C527.8%20760%2C527.8%20760%2C172.2%20120%2C172.2%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22297.8%2C421.1%20582.2%2C421.1%20440%2C278.9%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22137%2C527.8%20137%2C510.79999999999995%20120%2C510.79999999999995%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22144.2%22%20x2%3D%22387%22%20y2%3D%22144.2%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22144.2%22%20x2%3D%22493%22%20y2%3D%22144.2%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C144.2%20133%2C139.2%20133%2C149.2%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22760%2C144.2%20747%2C149.2%20747%2C139.2%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22144.2%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E18%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22788%22%20y1%3D%22527.8%22%20x2%3D%22788%22%20y2%3D%22399%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22788%22%20y1%3D%22172.2%22%20x2%3D%22788%22%20y2%3D%22301%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22788%2C527.8%20783%2C514.8%20793%2C514.8%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22788%2C172.2%20793%2C185.2%20783%2C185.2%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22788.0%22%20y%3D%22350.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%20788.0%20350.0)%22%3E10%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22445.1%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E8%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22452.0%22%20y%3D%22364.2%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22start%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E4%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
      "id": "cs-rb1-3"
     },
     {
@@ -677,7 +629,7 @@
      "y": 110,
      "w": 880,
      "h": 700,
-     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22120%2C520.7%20760%2C520.7%20760%2C179.3%20120%2C179.3%22%20fill%3D%22%23fde68a%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22120%2C520.7%20760%2C520.7%20760%2C179.3%20120%2C179.3%22%20fill%3D%22%23fde68a%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22248%2C435.3%20632%2C435.3%20440%2C264.7%22%20fill%3D%22%23fecaca%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22440%22%20y1%3D%22435.3%22%20x2%3D%22440%22%20y2%3D%22264.7%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22120%2C520.7%20760%2C520.7%20760%2C179.3%20120%2C179.3%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22248%2C435.3%20632%2C435.3%20440%2C264.7%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22137%2C520.7%20137%2C503.70000000000005%20120%2C503.70000000000005%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22151.3%22%20x2%3D%22387%22%20y2%3D%22151.3%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22151.3%22%20x2%3D%22493%22%20y2%3D%22151.3%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C151.3%20133%2C146.3%20133%2C156.3%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22760%2C151.3%20747%2C156.3%20747%2C146.3%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22151.3%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E15%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22788%22%20y1%3D%22520.7%22%20x2%3D%22788%22%20y2%3D%22390.6%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22788%22%20y1%3D%22179.3%22%20x2%3D%22788%22%20y2%3D%22309.40000000000003%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22788%2C520.7%20783%2C507.70000000000005%20793%2C507.70000000000005%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22788%2C179.3%20793%2C192.3%20783%2C192.3%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22788.0%22%20y%3D%22350.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%20788.0%20350.0)%22%3E8%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22459.3%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E9%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22452.0%22%20y%3D%22367.1%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22start%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E4%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22120%2C527.8%20760%2C527.8%20760%2C172.2%20120%2C172.2%22%20fill%3D%22%23fde68a%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22120%2C527.8%20760%2C527.8%20760%2C172.2%20120%2C172.2%22%20fill%3D%22%23fde68a%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22297.8%2C421.1%20582.2%2C421.1%20440%2C278.9%22%20fill%3D%22%23fecaca%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22440%22%20y1%3D%22421.1%22%20x2%3D%22440%22%20y2%3D%22278.9%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22120%2C527.8%20760%2C527.8%20760%2C172.2%20120%2C172.2%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22297.8%2C421.1%20582.2%2C421.1%20440%2C278.9%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22137%2C527.8%20137%2C510.79999999999995%20120%2C510.79999999999995%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22144.2%22%20x2%3D%22387%22%20y2%3D%22144.2%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22144.2%22%20x2%3D%22493%22%20y2%3D%22144.2%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C144.2%20133%2C139.2%20133%2C149.2%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22760%2C144.2%20747%2C149.2%20747%2C139.2%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22144.2%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E18%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22788%22%20y1%3D%22527.8%22%20x2%3D%22788%22%20y2%3D%22399%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22788%22%20y1%3D%22172.2%22%20x2%3D%22788%22%20y2%3D%22301%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22788%2C527.8%20783%2C514.8%20793%2C514.8%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22788%2C172.2%20793%2C185.2%20783%2C185.2%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22788.0%22%20y%3D%22350.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%20788.0%20350.0)%22%3E10%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22445.1%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E8%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22452.0%22%20y%3D%22364.2%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22start%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E4%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
      "step": 1,
      "id": "cs-rb1-4"
     },
@@ -687,7 +639,7 @@
      "y": 290,
      "w": 600,
      "h": 88,
-     "text": "Rectangle: $15 \\times 8 = 120$ cm²",
+     "text": "Rectangle: $18 \\times 10 = 180$ cm²",
      "size": 40,
      "colour": "#0f172a",
      "step": 1,
@@ -699,7 +651,7 @@
      "y": 392,
      "w": 600,
      "h": 88,
-     "text": "Hole: $\\tfrac12 \\times 9 \\times 4 = 18$ cm²",
+     "text": "Hole: $\\tfrac12 \\times 8 \\times 4 = 16$ cm²",
      "size": 40,
      "colour": "#0f172a",
      "step": 2,
@@ -711,7 +663,7 @@
      "y": 494,
      "w": 600,
      "h": 88,
-     "text": "Shaded: $120 - 18 = 102$ cm²",
+     "text": "Shaded: $180 - 16 = 164$ cm²",
      "size": 40,
      "colour": "#15803d",
      "step": 3,
@@ -719,7 +671,7 @@
      "id": "cs-rb1-7"
     }
    ],
-   "built": "1bolsbx"
+   "built": "ykbj8y"
   },
   {
    "id": "rc-d2",
@@ -966,22 +918,10 @@
     {
      "kind": "text",
      "x": 960,
-     "y": 60,
-     "w": 600,
-     "h": 40,
-     "text": "MODEL",
-     "size": 28,
-     "colour": "#64748b",
-     "bold": true,
-     "id": "cs-tm-1"
-    },
-    {
-     "kind": "text",
-     "x": 960,
      "y": 110,
      "w": 600,
      "h": 150,
-     "text": "Find the area of this trapezium.",
+     "text": "Work out the area of this trapezium.",
      "size": 40,
      "colour": "#0f172a",
      "bold": true,
@@ -1056,108 +996,7 @@
      "id": "cs-tm-8"
     }
    ],
-   "built": "fillbe"
-  },
-  {
-   "id": "cs-t1",
-   "family": "practice",
-   "title": "Set T T1",
-   "brief": "The standard upright trapezium with every length given and no distractor: the four lines of working on their own.",
-   "els": [
-    {
-     "kind": "text",
-     "x": 960,
-     "y": 60,
-     "w": 600,
-     "h": 40,
-     "text": "T · 1",
-     "size": 28,
-     "colour": "#64748b",
-     "bold": true,
-     "id": "cs-t1-1"
-    },
-    {
-     "kind": "text",
-     "x": 960,
-     "y": 110,
-     "w": 600,
-     "h": 150,
-     "text": "Calculate the area of this trapezium.",
-     "size": 40,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "cs-t1-2"
-    },
-    {
-     "kind": "image",
-     "x": 40,
-     "y": 110,
-     "w": 880,
-     "h": 700,
-     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22120%2C444.1%20760%2C444.1%20609.4%2C255.9%20270.6%2C255.9%22%20fill%3D%22%23e0e7ff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22270.6%22%20y1%3D%22444.1%22%20x2%3D%22270.6%22%20y2%3D%22255.9%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22120%2C444.1%20760%2C444.1%20609.4%2C255.9%20270.6%2C255.9%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22287.6%2C444.1%20287.6%2C427.1%20270.6%2C427.1%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22472.1%22%20x2%3D%22387%22%20y2%3D%22472.1%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22472.1%22%20x2%3D%22493%22%20y2%3D%22472.1%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C472.1%20133%2C467.1%20133%2C477.1%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22760%2C472.1%20747%2C477.1%20747%2C467.1%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22472.1%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E17%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22270.6%22%20y1%3D%22227.9%22%20x2%3D%22395.4%22%20y2%3D%22227.9%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22609.4%22%20y1%3D%22227.9%22%20x2%3D%22484.6%22%20y2%3D%22227.9%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22270.6%2C227.9%20283.6%2C222.9%20283.6%2C232.9%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22609.4%2C227.9%20596.4%2C232.9%20596.4%2C222.9%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22227.9%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E9%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22282.6%22%20y%3D%22368.8%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22start%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E5%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
-     "id": "cs-t1-3"
-    },
-    {
-     "kind": "image",
-     "x": 40,
-     "y": 110,
-     "w": 880,
-     "h": 700,
-     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22120%2C444.1%20760%2C444.1%20609.4%2C255.9%20270.6%2C255.9%22%20fill%3D%22%23e0e7ff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22120%2C444.1%20760%2C444.1%20609.4%2C255.9%20270.6%2C255.9%22%20fill%3D%22%23e9d5ff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22270.6%22%20y1%3D%22444.1%22%20x2%3D%22270.6%22%20y2%3D%22255.9%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22120%2C444.1%20760%2C444.1%20609.4%2C255.9%20270.6%2C255.9%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22287.6%2C444.1%20287.6%2C427.1%20270.6%2C427.1%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22472.1%22%20x2%3D%22387%22%20y2%3D%22472.1%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22472.1%22%20x2%3D%22493%22%20y2%3D%22472.1%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C472.1%20133%2C467.1%20133%2C477.1%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22760%2C472.1%20747%2C477.1%20747%2C467.1%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22472.1%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E17%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22270.6%22%20y1%3D%22227.9%22%20x2%3D%22395.4%22%20y2%3D%22227.9%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22609.4%22%20y1%3D%22227.9%22%20x2%3D%22484.6%22%20y2%3D%22227.9%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22270.6%2C227.9%20283.6%2C222.9%20283.6%2C232.9%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22609.4%2C227.9%20596.4%2C232.9%20596.4%2C222.9%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22227.9%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E9%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22282.6%22%20y%3D%22368.8%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22start%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E5%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
-     "step": 1,
-     "id": "cs-t1-4"
-    },
-    {
-     "kind": "text",
-     "x": 960,
-     "y": 290,
-     "w": 600,
-     "h": 88,
-     "text": "Parallel sides: $17$ and $9$",
-     "size": 40,
-     "colour": "#0f172a",
-     "step": 1,
-     "id": "cs-t1-5"
-    },
-    {
-     "kind": "text",
-     "x": 960,
-     "y": 392,
-     "w": 600,
-     "h": 88,
-     "text": "Add them: $17 + 9 = 26$",
-     "size": 40,
-     "colour": "#0f172a",
-     "step": 2,
-     "id": "cs-t1-6"
-    },
-    {
-     "kind": "text",
-     "x": 960,
-     "y": 494,
-     "w": 600,
-     "h": 88,
-     "text": "Times the height: $26 \\times 5 = 130$",
-     "size": 40,
-     "colour": "#0f172a",
-     "step": 3,
-     "id": "cs-t1-7"
-    },
-    {
-     "kind": "text",
-     "x": 960,
-     "y": 596,
-     "w": 600,
-     "h": 88,
-     "text": "Halve it: $130 \\div 2 = 65$ cm²",
-     "size": 40,
-     "colour": "#15803d",
-     "step": 4,
-     "bold": true,
-     "id": "cs-t1-8"
-    }
-   ],
-   "built": "c250or"
+   "built": "g6p4ml"
   },
   {
    "id": "cs-t2",
@@ -1168,22 +1007,10 @@
     {
      "kind": "text",
      "x": 960,
-     "y": 60,
-     "w": 600,
-     "h": 40,
-     "text": "T · 2",
-     "size": 28,
-     "colour": "#64748b",
-     "bold": true,
-     "id": "cs-t2-1"
-    },
-    {
-     "kind": "text",
-     "x": 960,
      "y": 110,
      "w": 600,
      "h": 150,
-     "text": "Work out the area of this trapezium.",
+     "text": "Find the area of this trapezium.",
      "size": 40,
      "colour": "#0f172a",
      "bold": true,
@@ -1258,7 +1085,7 @@
      "id": "cs-t2-8"
     }
    ],
-   "built": "2vb9jg"
+   "built": "ocm0zu"
   },
   {
    "id": "cs-t3",
@@ -1269,22 +1096,10 @@
     {
      "kind": "text",
      "x": 960,
-     "y": 60,
-     "w": 600,
-     "h": 40,
-     "text": "T · 3",
-     "size": 28,
-     "colour": "#64748b",
-     "bold": true,
-     "id": "cs-t3-1"
-    },
-    {
-     "kind": "text",
-     "x": 960,
      "y": 110,
      "w": 600,
      "h": 150,
-     "text": "Find the area of this trapezium.",
+     "text": "Calculate the area of this trapezium.",
      "size": 40,
      "colour": "#0f172a",
      "bold": true,
@@ -1359,7 +1174,7 @@
      "id": "cs-t3-8"
     }
    ],
-   "built": "klmj1w"
+   "built": "1dgffh3"
   },
   {
    "id": "rc-mistakes",
@@ -1393,9 +1208,9 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 340,
+     "y": 330,
      "w": 700,
-     "h": 90,
+     "h": 110,
      "text": "Ali: $\\tfrac12 \\times (15 + 9) \\times 5 = 60$",
      "size": 40,
      "colour": "#0f172a",
@@ -1405,9 +1220,9 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 440,
+     "y": 450,
      "w": 700,
-     "h": 90,
+     "h": 110,
      "text": "Beth: $(15 + 9) \\times 4 = 96$",
      "size": 40,
      "colour": "#0f172a",
@@ -1417,9 +1232,9 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 560,
+     "y": 580,
      "w": 700,
-     "h": 150,
+     "h": 160,
      "text": "Ali used the sloping side as the height. Beth forgot to halve.",
      "size": 40,
      "colour": "#0f172a",
@@ -1430,9 +1245,9 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 730,
+     "y": 750,
      "w": 700,
-     "h": 100,
+     "h": 110,
      "text": "$\\tfrac12 \\times (15 + 9) \\times 4 = 48$ cm²",
      "size": 44,
      "colour": "#15803d",
@@ -1450,108 +1265,7 @@
      "id": "rc-mistakes-7"
     }
    ],
-   "built": "15da0pq"
-  },
-  {
-   "id": "cs-t4",
-   "family": "practice",
-   "title": "Set T T4",
-   "brief": "A trapezium on a rectangle, as on the worksheet: the trapezium's height is found from the total (7 − 3), then the formula.",
-   "els": [
-    {
-     "kind": "text",
-     "x": 960,
-     "y": 60,
-     "w": 600,
-     "h": 40,
-     "text": "T · 4",
-     "size": 28,
-     "colour": "#64748b",
-     "bold": true,
-     "id": "cs-t4-1"
-    },
-    {
-     "kind": "text",
-     "x": 960,
-     "y": 110,
-     "w": 600,
-     "h": 150,
-     "text": "Calculate the area of this shape.",
-     "size": 40,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "cs-t4-2"
-    },
-    {
-     "kind": "image",
-     "x": 40,
-     "y": 110,
-     "w": 880,
-     "h": 700,
-     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22120%2C536.7%20760%2C536.7%20760%2C376.7%20600%2C163.3%20280%2C163.3%20120%2C376.7%22%20fill%3D%22%23e0e7ff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22280%22%20y1%3D%22163.3%22%20x2%3D%22120%22%20y2%3D%22163.3%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22120%2C536.7%20760%2C536.7%20760%2C376.7%20600%2C163.3%20280%2C163.3%20120%2C376.7%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22137%2C536.7%20137%2C519.7%20120%2C519.7%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolyline%20points%3D%22743%2C536.7%20743%2C519.7%20760%2C519.7%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22564.7%22%20x2%3D%22387%22%20y2%3D%22564.7%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22564.7%22%20x2%3D%22493%22%20y2%3D%22564.7%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C564.7%20133%2C559.7%20133%2C569.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22760%2C564.7%20747%2C569.7%20747%2C559.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22564.7%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E12%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22788%22%20y1%3D%22536.7%22%20x2%3D%22788%22%20y2%3D%22497.3%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22788%22%20y1%3D%22376.7%22%20x2%3D%22788%22%20y2%3D%22416.1%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22788%2C536.7%20783%2C523.7%20793%2C523.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22788%2C376.7%20793%2C389.7%20783%2C389.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22788.0%22%20y%3D%22456.7%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%20788.0%20456.7)%22%3E3%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22280%22%20y1%3D%22135.3%22%20x2%3D%22395.4%22%20y2%3D%22135.3%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22600%22%20y1%3D%22135.3%22%20x2%3D%22484.6%22%20y2%3D%22135.3%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22280%2C135.3%20293%2C130.3%20293%2C140.3%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22600%2C135.3%20587%2C140.3%20587%2C130.3%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22135.3%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E6%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22120%22%20y1%3D%22163.3%22%20x2%3D%2282%22%20y2%3D%22163.3%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%226%205%22%2F%3E%3Cline%20x1%3D%2292%22%20y1%3D%22536.7%22%20x2%3D%2292%22%20y2%3D%22390.6%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%2292%22%20y1%3D%22163.3%22%20x2%3D%2292%22%20y2%3D%22309.40000000000003%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%2292%2C536.7%2087%2C523.7%2097%2C523.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%2292%2C163.3%2097%2C176.3%2087%2C176.3%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%2292.0%22%20y%3D%22350.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%2092.0%20350.0)%22%3E7%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
-     "id": "cs-t4-3"
-    },
-    {
-     "kind": "image",
-     "x": 40,
-     "y": 110,
-     "w": 880,
-     "h": 700,
-     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20880%20700%22%20width%3D%22880%22%20height%3D%22700%22%3E%3Crect%20width%3D%22880%22%20height%3D%22700%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22120%2C536.7%20760%2C536.7%20760%2C376.7%20600%2C163.3%20280%2C163.3%20120%2C376.7%22%20fill%3D%22%23e0e7ff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22120%2C536.7%20760%2C536.7%20760%2C376.7%20120%2C376.7%22%20fill%3D%22%23bfdbfe%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22120%2C376.7%20760%2C376.7%20600%2C163.3%20280%2C163.3%22%20fill%3D%22%23e9d5ff%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22280%22%20y1%3D%22163.3%22%20x2%3D%22120%22%20y2%3D%22163.3%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22376.7%22%20x2%3D%22760%22%20y2%3D%22376.7%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cline%20x1%3D%22280%22%20y1%3D%22376.7%22%20x2%3D%22280%22%20y2%3D%22163.3%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%229%207%22%2F%3E%3Cpolygon%20points%3D%22120%2C536.7%20760%2C536.7%20760%2C376.7%20600%2C163.3%20280%2C163.3%20120%2C376.7%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolyline%20points%3D%22137%2C536.7%20137%2C519.7%20120%2C519.7%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolyline%20points%3D%22743%2C536.7%20743%2C519.7%20760%2C519.7%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%222.5%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22456.7%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%230f172a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3EA%3C%2Ftext%3E%3Ctext%20x%3D%22504.0%22%20y%3D%22270.0%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%230f172a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3EB%3C%2Ftext%3E%3Cline%20x1%3D%22120%22%20y1%3D%22564.7%22%20x2%3D%22387%22%20y2%3D%22564.7%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22564.7%22%20x2%3D%22493%22%20y2%3D%22564.7%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22120%2C564.7%20133%2C559.7%20133%2C569.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22760%2C564.7%20747%2C569.7%20747%2C559.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22564.7%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E12%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22788%22%20y1%3D%22536.7%22%20x2%3D%22788%22%20y2%3D%22497.3%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22788%22%20y1%3D%22376.7%22%20x2%3D%22788%22%20y2%3D%22416.1%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22788%2C536.7%20783%2C523.7%20793%2C523.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22788%2C376.7%20793%2C389.7%20783%2C389.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22788.0%22%20y%3D%22456.7%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%20788.0%20456.7)%22%3E3%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22280%22%20y1%3D%22135.3%22%20x2%3D%22395.4%22%20y2%3D%22135.3%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%22600%22%20y1%3D%22135.3%22%20x2%3D%22484.6%22%20y2%3D%22135.3%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%22280%2C135.3%20293%2C130.3%20293%2C140.3%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%22600%2C135.3%20587%2C140.3%20587%2C130.3%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%22440.0%22%20y%3D%22135.3%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E6%20cm%3C%2Ftext%3E%3Cline%20x1%3D%22120%22%20y1%3D%22163.3%22%20x2%3D%2282%22%20y2%3D%22163.3%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%226%205%22%2F%3E%3Cline%20x1%3D%2292%22%20y1%3D%22536.7%22%20x2%3D%2292%22%20y2%3D%22390.6%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cline%20x1%3D%2292%22%20y1%3D%22163.3%22%20x2%3D%2292%22%20y2%3D%22309.40000000000003%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222.5%22%2F%3E%3Cpolygon%20points%3D%2292%2C536.7%2087%2C523.7%2097%2C523.7%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpolygon%20points%3D%2292%2C163.3%2097%2C176.3%2087%2C176.3%22%20fill%3D%22%231e3a8a%22%2F%3E%3Ctext%20x%3D%2292.0%22%20y%3D%22350.0%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate(-90.0%2092.0%20350.0)%22%3E7%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22292.0%22%20y%3D%22291.3%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20fill%3D%22%231e3a8a%22%20text-anchor%3D%22start%22%20dominant-baseline%3D%22central%22%20font-family%3D%22'Segoe%20UI'%2CArial%2Csans-serif%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20paint-order%3D%22stroke%22%20stroke-linejoin%3D%22round%22%3E4%20cm%3C%2Ftext%3E%3C%2Fsvg%3E",
-     "step": 1,
-     "id": "cs-t4-4"
-    },
-    {
-     "kind": "text",
-     "x": 960,
-     "y": 290,
-     "w": 600,
-     "h": 146,
-     "text": "Trapezium height: $7 - 3 = 4$ cm",
-     "size": 40,
-     "colour": "#0f172a",
-     "step": 1,
-     "id": "cs-t4-5"
-    },
-    {
-     "kind": "text",
-     "x": 960,
-     "y": 450,
-     "w": 600,
-     "h": 88,
-     "text": "A: rectangle  $12 \\times 3 = 36$ cm²",
-     "size": 40,
-     "colour": "#0f172a",
-     "step": 2,
-     "id": "cs-t4-6"
-    },
-    {
-     "kind": "text",
-     "x": 960,
-     "y": 552,
-     "w": 600,
-     "h": 146,
-     "text": "B: trapezium  $\\tfrac12 \\times (12 + 6) \\times 4 = 36$ cm²",
-     "size": 40,
-     "colour": "#0f172a",
-     "step": 3,
-     "id": "cs-t4-7"
-    },
-    {
-     "kind": "text",
-     "x": 960,
-     "y": 712,
-     "w": 600,
-     "h": 88,
-     "text": "Total: $36 + 36 = 72$ cm²",
-     "size": 40,
-     "colour": "#15803d",
-     "step": 4,
-     "bold": true,
-     "id": "cs-t4-8"
-    }
-   ],
-   "built": "1whh0ky"
+   "built": "ngdmye"
   },
   {
    "id": "rc-d3",

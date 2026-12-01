@@ -83,7 +83,7 @@ export function beside(id: string, set: string, w: number, h: number, th: number
 }
 /** A bowtie: a rectangle (width `w`, height `h`) with an identical triangle on each side (base `h`, height `th`). The picture gives the rectangle's
  *  width and the total width; each triangle's height (the difference, halved) is found in the working. The two split lines are drawn. */
-function bowtie(id: string, set: string, w: number, h: number, th: number, o: { slant?: string; brief?: string } = {}): Q {
+export function bowtie(id: string, set: string, w: number, h: number, th: number, o: { slant?: string; brief?: string } = {}): Q {
   const total = w + 2 * th, ra = w * h, ta = (h * th) / 2;
   const dims: Art["dims"] = [{ a: [0, 0], b: [total, 0], label: `${total} cm`, side: B }, { a: [th, h], b: [th + w, h], label: `${w} cm`, side: U }, { a: [th, 0], b: [th, h], label: `${h} cm`, side: R }];
   if (o.slant) dims.push({ a: [0, h / 2], b: [th, h], label: o.slant, side: [-0.7, 0.7] });
@@ -141,7 +141,7 @@ function triParaHole(id: string, set: string, b: number, h: number, pb: number, 
     [`Whole triangle: $\\tfrac12 \\times ${b} \\times ${h} = ${area(oa)}$ cm²`, `Hole: $${pb} \\times ${ph} = ${area(ha)}$ cm²`, `Shaded: $${area(oa)} - ${area(ha)} = ${area(oa - ha)}$ cm²`], oa - ha, brief);
 }
 /** A rectangle w × h with a square hole of side `s`. */
-function squareHole(id: string, set: string, w: number, h: number, s: number, brief: string): Q {
+export function squareHole(id: string, set: string, w: number, h: number, s: number, brief: string): Q {
   const x0 = (w - s) / 2, y0 = (h - s) / 2, ra = w * h;
   return shaded(id, set, rect(0, 0, w, h), rect(x0, y0, x0 + s, y0 + s),
     [{ a: [0, h], b: [w, h], label: `${w} cm`, side: U }, { a: [w, 0], b: [w, h], label: `${h} cm`, side: R }, { a: [x0, y0], b: [x0 + s, y0], label: `${s} cm`, side: B, off: 30 }, { a: [x0 + s, y0], b: [x0 + s, y0 + s], label: `${s} cm`, side: R, off: 24 }],
@@ -149,7 +149,7 @@ function squareHole(id: string, set: string, w: number, h: number, s: number, br
     [`Rectangle: $${w} \\times ${h} = ${area(ra)}$ cm²`, `Hole: $${s} \\times ${s} = ${s * s}$ cm²`, `Shaded: $${area(ra)} - ${s * s} = ${area(ra - s * s)}$ cm²`], ra - s * s, brief);
 }
 /** A rectangle under a parallelogram (base × perpendicular height), or a parallelogram with a rectangular hole. */
-function parallelogram(id: string, set: string, base: number, rectH: number, ph: number, off: number, o: { slant?: string; hole?: [number, number, number, number]; brief: string }): Q {
+export function parallelogram(id: string, set: string, base: number, rectH: number, ph: number, off: number, o: { slant?: string; hole?: [number, number, number, number]; brief: string }): Q {
   const para: P[] = [[0, rectH], [base, rectH], [base + off, rectH + ph], [off, rectH + ph]];
   const lower = rectH > 0, hy = rectH;
   const outline: P[] = lower ? [[0, 0], [base, 0], [base, rectH], [base + off, rectH + ph], [off, rectH + ph], [0, rectH]] : [[0, 0], [base, 0], [base + off, ph], [off, ph]];
