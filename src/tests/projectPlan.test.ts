@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BlobPreconditionFailedError, get, head, put } from "@vercel/blob";
 import { GET, POST } from "../../api/project-plan";
 import { deletePlanTask, emptyPlan, isProjectPlan, makeNode } from "../../api/_projectPlan";
-import { chapterDeliverableIds, routesById, withCatalogue } from "../projectPlan/catalogue";
+import { chapterDeliverableIds, rollouts, routesById, withCatalogue } from "../projectPlan/catalogue";
 
 vi.mock("@vercel/blob", async importOriginal => ({
   ...await importOriginal<typeof import("@vercel/blob")>(),
@@ -30,6 +30,12 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("shared project plan", () => {
+  it("lists every chapter deliverable once, in a rollout, so none has to appear in the tree", () => {
+    const ids = rollouts.flatMap(rollout => rollout.groups.flatMap(group => group.entries.map(entry => entry.id)));
+    expect(ids).toHaveLength(60);
+    expect(new Set(ids)).toEqual(chapterDeliverableIds);
+  });
+
   it("adds five editable deliverables to each Decision and Mechanics chapter", () => {
     const saved = { ...tool, parent: "further-mechanics", overview: "An existing note" };
     const initial = withCatalogue({ ...emptyPlan, nodes: [saved] });

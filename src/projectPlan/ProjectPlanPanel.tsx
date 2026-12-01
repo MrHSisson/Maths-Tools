@@ -1,11 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode, type PointerEvent as ReactPointerEvent } from "react";
 import { ArrowRight, ChevronDown, ChevronRight, GitFork, Home, Maximize2, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { chapterDeliverableIds, deliverablesForChapter, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
+import { chapterDeliverableIds, rollouts, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan } from "../../api/_projectPlan";
 import { useProjectPlan } from "./useProjectPlan";
 import { ToolsSection } from "../admin/ToolsSection";
-import { Dot } from "../admin/ui";
 import { emptyStore } from "../admin/notes";
 import { PlanReference, isPlanReference } from "./PlanReference";
 import { PAGE_BG } from "../shared/colors";
@@ -40,8 +39,10 @@ function indexPlan(nodes: PlanNode[]) {
 
   const progress = new Map<string, { total: number; done: number }>();
   function count(node: PlanNode) {
-    let total = Number(node.kind === "task");
-    let done = Number(node.kind === "task" && node.done);
+    // chapter rollouts are pathway work, listed on the Pathways tab; they never count as tasks in the tree
+    const counts = node.kind === "task" && !chapterDeliverableIds.has(node.id);
+    let total = Number(counts);
+    let done = Number(counts && node.done);
     for (const child of children.get(node.id) ?? []) {
       const result = count(child);
       total += result.total;
@@ -92,11 +93,7 @@ function ProgressBar({ done, total, label = "Checklist progress" }: { done: numb
 }
 
 function PlanProgress({ index, id }: { index: PlanIndex; id: string }) {
-  const deliverables = deliverablesForChapter(id);
-  const result = deliverables ? {
-    total: deliverables.length,
-    done: deliverables.filter(entry => index.byId.get(entry.id)?.done).length,
-  } : index.progress.get(id);
+  const result = index.progress.get(id);
   return result ? <ProgressBar done={result.done} total={result.total} /> : null;
 }
 
@@ -187,6 +184,43 @@ function MapNode({ node, index, select, expandedIds, toggle, depth = 0, area = f
   </li>;
 }
 
+/** Pathway work that repeats for every chapter: one row per kind of work, the chapters ticked off inside it. */
+function Rollouts({ plan, index, save }: { plan: ProjectPlan; index: PlanIndex; save: Save }) {
+  const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set());
+  return <section aria-label="Rollouts" className="space-y-2">
+    <h3 className="border-b border-slate-200 py-2 text-sm font-semibold text-slate-900">Rollouts</h3>
+    <p className="text-xs text-slate-600">Work to finish for every chapter. Tick a chapter when it is done.</p>
+    <ul className="space-y-2">{rollouts.map(rollout => {
+      const entries = rollout.groups.flatMap(group => group.entries);
+      const done = entries.filter(entry => index.byId.get(entry.id)?.done).length;
+      const expanded = open.has(rollout.key);
+      return <li key={rollout.key} className="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-card">
+        <button type="button" className="flex min-h-11 w-full items-center gap-1 pl-1 pr-3 text-left hover:bg-slate-50" aria-expanded={expanded}
+          onClick={() => setOpen(current => { const next = new Set(current); if (!next.delete(rollout.key)) next.add(rollout.key); return next; })}>
+          <span className="grid size-9 shrink-0 place-items-center text-slate-600">{expanded ? <ChevronDown size={16} aria-hidden /> : <ChevronRight size={16} aria-hidden />}</span>
+          <span className="min-w-0 flex-1 text-sm font-semibold">{rollout.title}</span>
+          <ProgressBar done={done} total={entries.length} label={`${rollout.title} rollout progress`} />
+        </button>
+        {expanded && <div className="space-y-2 border-t border-slate-200 px-1 py-2">
+          {rollout.groups.map(group => <div key={group.title}>
+            <h4 className="px-3 text-xs font-semibold uppercase tracking-wide text-slate-600">{group.title}</h4>
+            <ul>{group.entries.map(entry => {
+              const node = index.byId.get(entry.id);
+              return node && <li key={entry.id}><label className="flex min-h-11 min-w-0 cursor-pointer items-center gap-1">
+                <span className="grid size-11 shrink-0 place-items-center">
+                  <input type="checkbox" className="size-4 accent-teal-700" checked={node.done} aria-label={`${rollout.title}: ${entry.chapter}`}
+                    onChange={event => void save(updateNode(plan, node.id, { done: event.target.checked }))} />
+                </span>
+                <span className="min-w-0 break-words text-sm">{entry.chapter}</span>
+              </label></li>;
+            })}</ul>
+          </div>)}
+        </div>}
+      </li>;
+    })}</ul>
+  </section>;
+}
+
 function ProjectMap({ plan, index, select, save, expandedIds, toggle, tree }: {
   plan: ProjectPlan; index: PlanIndex; select: (id: string) => void; save: Save;
   expandedIds: ReadonlySet<string>; toggle: (id: string) => void; tree: VisiblePlanTree;
@@ -197,7 +231,9 @@ function ProjectMap({ plan, index, select, save, expandedIds, toggle, tree }: {
   const pinned = visible.filter(node => node.pinned);
   const dependencies = visible.flatMap(node => node.needs
     .filter(id => !index.deckItems.has(id) && index.byId.get(id)?.kind === "branch").map(id => ({ node, prerequisite: index.byId.get(id)! })));
-  return <section aria-label="Project tree" className="space-y-2">
+  return <div className="space-y-6">
+    {tree === "developments" && <Rollouts plan={plan} index={index} save={save} />}
+    <section aria-label="Project tree" className="space-y-2">
     <h3 className="border-b border-slate-200 py-2 text-sm font-semibold text-slate-900">{heading}</h3>
     {pinned.length > 0 && <details className="border-b border-slate-200">
       <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">Pinned ({pinned.length})</summary>
@@ -223,8 +259,8 @@ function ProjectMap({ plan, index, select, save, expandedIds, toggle, tree }: {
         </li>
       ))}</ul>
     </details>}
-  </section>;
-
+  </section>
+  </div>;
 }
 
 const subtasksOf = (index: PlanIndex, id: string) => (index.children.get(id) ?? []).filter(child => child.kind === "task");
@@ -469,31 +505,6 @@ function Reviews({ plan, index, save, select }: { plan: ProjectPlan; index: Plan
   </section>;
 }
 
-function FeatureDots({ label, children }: { label: string; children: ReactNode }) {
-  return <section aria-label={label} className="my-3 rounded-xl border border-slate-200 px-3 py-2 [container-type:inline-size]">
-    <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-600">{label}</h4>
-    <ul className="grid gap-x-4 text-sm text-slate-700 [@container(min-width:260px)]:grid-cols-2">{children}</ul>
-  </section>;
-}
-
-function ChapterFeatures({ title, entries, index, plan, save }: {
-  title: string; entries: PlanNode[]; index: PlanIndex; plan: ProjectPlan; save: Save;
-}) {
-  return <FeatureDots label="Chapter features">
-    {entries.map(entry => {
-      const done = index.byId.get(entry.id)?.done ?? entry.done;
-      return <li key={entry.id} className="min-w-0">
-        <button type="button" aria-label={`${title}, ${entry.title}`} aria-pressed={done}
-          className={`flex min-h-11 w-full items-center gap-2 rounded-md text-left hover:bg-slate-100 ${done ? "" : "text-slate-500"}`}
-          onClick={() => void save(updateNode(plan, entry.id, { done: !done }))}>
-          <span aria-hidden="true" className="flex shrink-0"><Dot on={done} label={entry.title} /></span>
-          <span>{entry.title}</span>
-        </button>
-      </li>;
-    })}
-  </FeatureDots>;
-}
-
 /** One labelled part of a card: a header (title, a meta figure, an action) over its own body. */
 function Part({ title, label, meta, action, children }: { title: string; label: string; meta?: ReactNode; action?: ReactNode; children: ReactNode }) {
   return <section aria-label={label} className="mt-4 overflow-hidden rounded-xl border border-slate-300 bg-white">
@@ -526,7 +537,6 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
   const branches = branchChildren(index, node.id);
   const tasks = cardTasks(index, node.id);
   const subtoolRoute = node.classification === "subtool" ? routesById.get(node.id) : undefined;
-  const deliverables = deliverablesForChapter(node.id);
   const shownNeeds = node.needs.filter(id => !index.deckItems.has(id));
   return <section className="relative min-w-0 rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
     <nav aria-label="Project branch" className="flex flex-wrap items-center gap-x-2 text-xs text-slate-600">
@@ -571,10 +581,9 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
           <li key={id}><button className="min-h-11 break-words text-left text-teal-800 hover:underline" onClick={() => select(id)}>{index.byId.get(id)?.title}</button></li>
         ))}</ul>
       </div>}
-      {deliverables && <ChapterFeatures title={node.title} entries={deliverables} index={index} plan={plan} save={save} />}
       <Part title="Tasks" label="Card tasks" meta={<ProgressBar done={tasks.filter(task => task.done).length} total={tasks.length} label="Task progress" />}
         action={<AddItem parent={node.id} plan={plan} save={save} />}>
-        {tasks.length ? <Checklist children={tasks} plan={plan} save={save} index={index} /> : <p className="py-3 text-sm text-slate-600">No tasks on this card yet.</p>}
+        {tasks.length ? <Checklist children={tasks} plan={plan} save={save} index={index} /> : <p className="py-3 pl-2 text-sm text-slate-600">No tasks yet. A task is a fix, a change or a review.</p>}
       </Part>
       <Part title="Sub-tree" label={`Branches in ${node.title}`} meta={branches.length ? <span className="text-xs tabular-nums text-slate-600">{branches.length} {branches.length === 1 ? "item" : "items"}</span> : undefined}
         action={<button type="button" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-teal-800 hover:underline" onClick={() => setAction("add")}>

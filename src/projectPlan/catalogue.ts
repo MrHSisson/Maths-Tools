@@ -44,6 +44,22 @@ const chapterNodes = specChapters.map(({ chapter, hub, tools, pairings, exam }) 
 });
 
 const deliverableNodes = [...chapterDeliverables.values()].flat();
+
+/** Work that has to be done for every chapter (all the flashcards, all the roadmaps…). It is a pathway, not a task, so the Pathways tab lists it and the tree does not. */
+const hubTitles: Record<string, string> = { "decision-overview": "Decision Maths", "further-mechanics": "Further Mechanics" };
+export const rollouts = [
+  { key: "flashcards", title: "Flashcards" },
+  { key: "topic-page", title: "Topic on a Page" },
+  { key: "exam", title: "Exam Question Generator" },
+  { key: "subtools", title: "Subtools" },
+  { key: "roadmap", title: "Student Roadmap" },
+].map(kind => ({
+  ...kind,
+  groups: Object.entries(hubTitles).map(([hub, title]) => ({
+    title,
+    entries: specChapters.filter(item => item.hub === hub).map(item => ({ id: `spec:${item.chapter.id}:${kind.key}`, chapter: `${item.chapter.id} · ${item.chapter.name}` })),
+  })),
+}));
 export const chapterDeliverableIds = new Set(deliverableNodes.map(node => node.id));
 export function deliverablesForChapter(id: string) {
   return chapterDeliverables.get(id);
