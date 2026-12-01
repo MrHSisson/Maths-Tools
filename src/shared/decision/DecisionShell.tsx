@@ -721,7 +721,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
   const questionBlock = (big: boolean, controls?: React.ReactNode) => {
     const folded = !atQuestion && (stageOn || !qOpen);
     return (
-      <div className={`relative rounded-xl ${folded ? "px-4 py-2" : big ? (short ? "px-5 py-3" : "px-6 py-4") : "px-4 py-2.5"} ${questionOnly ? "flex flex-1 flex-col" : "shrink-0"}`} style={{ backgroundColor: qBg, border: "1px solid #e5e7eb" }}>
+      <div className={`relative rounded-xl ${folded ? "px-4 py-2" : big ? (short ? "px-5 py-3" : "px-6 py-4") : "px-4 py-2.5"} shrink-0`} style={{ backgroundColor: qBg, border: "1px solid #e5e7eb" }}>
         {stageOn && (
           <button type="button" onClick={() => setStageOpen(true)} aria-label="Show the question large" title="Show the question large"
             className={`absolute right-3 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-lg bg-black/5 hover:bg-black/10`}><PictureInPicture2 size={16} color="#6b7280" /></button>
@@ -740,7 +740,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
             {!stageOn && <ChevronDown size={18} className="mt-1 flex-shrink-0 text-slate-400" style={{ transition: "transform 0.2s", transform: qOpen ? "rotate(180deg)" : "rotate(0)" }} />}
           </button>
         )}
-        {controls && <div className="mt-auto pt-4">{controls}</div>}
+        {controls && <div className="pt-4">{controls}</div>}
       </div>
     );
   };

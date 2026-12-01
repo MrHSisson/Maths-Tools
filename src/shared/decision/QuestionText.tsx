@@ -15,7 +15,7 @@ export function sentences(text: string): string[] {
 const TASK = /^(Draw|Formulate|Use|State|Write|Find|Choose|Explain|Show|Is |Say|Read|Carry|Give|Solve|Determine|Work|Complete|Describe|Then)\b/;
 /** a sentence after which a new paragraph starts: a limit, a fact about the whole problem, the profit, a definition of a letter */
 const ENDS_PARAGRAPH = /^(There (is|are)|The total|The mix|The number|Only |Let |A simplex tableau|The tableau|The initial)|profit of|sells for|must be integers|can be made/;
-const STARTS_PARAGRAPH = /^The simplex algorithm gives/;
+const STARTS_PARAGRAPH = /^(The simplex algorithm gives|Each |All the .* available is enough for)/;
 
 interface QuestionParts {
   /** an optimise-subject-to statement, when the prompt opens with one */
