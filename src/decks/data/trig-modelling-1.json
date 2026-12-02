@@ -9,6 +9,15 @@
    "title": "Modelling with Trigonometric Functions",
    "els": [
     {
+     "id": "tm-title-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
+    {
      "kind": "text",
      "x": 100,
      "y": 290,
@@ -35,7 +44,7 @@
      "id": "tm-title-2"
     }
    ],
-   "built": "t947g2"
+   "built": "12jzald"
   },
   {
    "id": "tm-starter",
@@ -43,6 +52,15 @@
    "title": "Retrieval Starter",
    "brief": "Recall how a stretch, a translation and a change of period move the maximum and minimum points of sine and cosine.",
    "els": [
+    {
+     "id": "tm-starter-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0.00%200V900%22%2F%3E%3Cpath%20d%3D%22M66.67%200V900%22%2F%3E%3Cpath%20d%3D%22M133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M666.67%200V900%22%2F%3E%3Cpath%20d%3D%22M733.33%200V900%22%2F%3E%3Cpath%20d%3D%22M800.00%200V900%22%2F%3E%3Cpath%20d%3D%22M866.67%200V900%22%2F%3E%3Cpath%20d%3D%22M933.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1000.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1066.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M0%200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%2066.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20133.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20266.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20333.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20400.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20466.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20533.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20600.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20666.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20733.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20800.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20866.67H1600%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -167,13 +185,22 @@
      "id": "tm-starter-9"
     }
    ],
-   "built": "az6kkt"
+   "built": "or6mcm"
   },
   {
    "id": "tm-kp78",
    "family": "teach",
    "title": "Key Point 7.8",
    "els": [
+    {
+     "id": "tm-kp78-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -267,7 +294,7 @@
      "id": "tm-kp78-7"
     }
    ],
-   "built": "1sruh05"
+   "built": "c1dir0"
   },
   {
    "id": "tm-we77",
@@ -275,6 +302,15 @@
    "title": "Worked Example 7.7",
    "brief": "Read the amplitude and period straight from y = a cos bx, then link them to the stretches of the graph.",
    "els": [
+    {
+     "id": "tm-we77-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0.00%200V900%22%2F%3E%3Cpath%20d%3D%22M66.67%200V900%22%2F%3E%3Cpath%20d%3D%22M133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M666.67%200V900%22%2F%3E%3Cpath%20d%3D%22M733.33%200V900%22%2F%3E%3Cpath%20d%3D%22M800.00%200V900%22%2F%3E%3Cpath%20d%3D%22M866.67%200V900%22%2F%3E%3Cpath%20d%3D%22M933.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1000.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1066.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M0%200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%2066.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20133.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20266.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20333.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20400.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20466.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20533.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20600.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20666.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20733.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20800.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20866.67H1600%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -414,7 +450,7 @@
      "id": "tm-we77-10"
     }
    ],
-   "built": "cx567z"
+   "built": "77mov1"
   },
   {
    "id": "tm-values",
@@ -422,6 +458,15 @@
    "title": "Board Work - Values",
    "brief": "Use amplitude a and period 2π/b, including a fractional b and a b that contains π.",
    "els": [
+    {
+     "id": "tm-values-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0.00%200V900%22%2F%3E%3Cpath%20d%3D%22M66.67%200V900%22%2F%3E%3Cpath%20d%3D%22M133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M666.67%200V900%22%2F%3E%3Cpath%20d%3D%22M733.33%200V900%22%2F%3E%3Cpath%20d%3D%22M800.00%200V900%22%2F%3E%3Cpath%20d%3D%22M866.67%200V900%22%2F%3E%3Cpath%20d%3D%22M933.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1000.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1066.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M0%200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%2066.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20133.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20266.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20333.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20400.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20466.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20533.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20600.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20666.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20733.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20800.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20866.67H1600%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -532,7 +577,7 @@
      "id": "tm-values-8"
     }
    ],
-   "built": "c6zksx"
+   "built": "1sapdzp"
   },
   {
    "id": "tm-goal1",
@@ -540,6 +585,15 @@
    "title": "Board Work - Goal",
    "brief": "Work backwards from a given amplitude and period to a and b.",
    "els": [
+    {
+     "id": "tm-goal1-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0.00%200V900%22%2F%3E%3Cpath%20d%3D%22M66.67%200V900%22%2F%3E%3Cpath%20d%3D%22M133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M666.67%200V900%22%2F%3E%3Cpath%20d%3D%22M733.33%200V900%22%2F%3E%3Cpath%20d%3D%22M800.00%200V900%22%2F%3E%3Cpath%20d%3D%22M866.67%200V900%22%2F%3E%3Cpath%20d%3D%22M933.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1000.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1066.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M0%200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%2066.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20133.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20266.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20333.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20400.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20466.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20533.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20600.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20666.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20733.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20800.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20866.67H1600%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -636,13 +690,22 @@
      "id": "tm-goal1-7"
     }
    ],
-   "built": "fq81oo"
+   "built": "1rbwub4"
   },
   {
    "id": "tm-we79-graph",
    "family": "teach",
    "title": "Worked Example 7.9",
    "els": [
+    {
+     "id": "tm-we79-graph-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -693,7 +756,7 @@
      "id": "tm-we79-graph-4"
     }
    ],
-   "built": "1cm7jbi"
+   "built": "oj5z2e"
   },
   {
    "id": "tm-we79",
@@ -701,6 +764,15 @@
    "title": "Worked Example 7.9",
    "brief": "Read a from half the distance between maximum and minimum, b from the gap between maxima, and d from the midline.",
    "els": [
+    {
+     "id": "tm-we79-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0.00%200V900%22%2F%3E%3Cpath%20d%3D%22M66.67%200V900%22%2F%3E%3Cpath%20d%3D%22M133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M666.67%200V900%22%2F%3E%3Cpath%20d%3D%22M733.33%200V900%22%2F%3E%3Cpath%20d%3D%22M800.00%200V900%22%2F%3E%3Cpath%20d%3D%22M866.67%200V900%22%2F%3E%3Cpath%20d%3D%22M933.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1000.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1066.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M0%200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%2066.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20133.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20266.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20333.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20400.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20466.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20533.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20600.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20666.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20733.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20800.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20866.67H1600%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -826,7 +898,7 @@
      "id": "tm-we79-9"
     }
    ],
-   "built": "ys1dnw"
+   "built": "1kbpcp8"
   },
   {
    "id": "tm-ctx-graph",
@@ -834,6 +906,15 @@
    "title": "Board Work - Context",
    "brief": "Find a, b and m from the maximum, minimum and the gap between two maxima on a cosine graph with a vertical shift.",
    "els": [
+    {
+     "id": "tm-ctx-graph-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0.00%200V900%22%2F%3E%3Cpath%20d%3D%22M66.67%200V900%22%2F%3E%3Cpath%20d%3D%22M133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M666.67%200V900%22%2F%3E%3Cpath%20d%3D%22M733.33%200V900%22%2F%3E%3Cpath%20d%3D%22M800.00%200V900%22%2F%3E%3Cpath%20d%3D%22M866.67%200V900%22%2F%3E%3Cpath%20d%3D%22M933.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1000.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1066.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M0%200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%2066.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20133.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20266.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20333.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20400.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20466.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20533.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20600.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20666.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20733.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20800.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20866.67H1600%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -926,13 +1007,22 @@
      "id": "tm-ctx-graph-7"
     }
    ],
-   "built": "yi8e9z"
+   "built": "1wgksp"
   },
   {
    "id": "tm-shift-graph",
    "family": "teach",
    "title": "Reading a Horizontal Shift",
    "els": [
+    {
+     "id": "tm-shift-graph-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -983,7 +1073,7 @@
      "id": "tm-shift-graph-4"
     }
    ],
-   "built": "cr56ch"
+   "built": "1mliezv"
   },
   {
    "id": "tm-shift",
@@ -991,6 +1081,15 @@
    "title": "Horizontal Shift - Working",
    "brief": "A horizontal shift moves the maximum of a cosine from x = 0 to x = b, so b is read from where the first maximum sits.",
    "els": [
+    {
+     "id": "tm-shift-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0.00%200V900%22%2F%3E%3Cpath%20d%3D%22M66.67%200V900%22%2F%3E%3Cpath%20d%3D%22M133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M666.67%200V900%22%2F%3E%3Cpath%20d%3D%22M733.33%200V900%22%2F%3E%3Cpath%20d%3D%22M800.00%200V900%22%2F%3E%3Cpath%20d%3D%22M866.67%200V900%22%2F%3E%3Cpath%20d%3D%22M933.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1000.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1066.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M0%200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%2066.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20133.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20266.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20333.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20400.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20466.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20533.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20600.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20666.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20733.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20800.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20866.67H1600%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -1116,13 +1215,22 @@
      "id": "tm-shift-9"
     }
    ],
-   "built": "ihr942"
+   "built": "1vehw50"
   },
   {
    "id": "tm-we710-graph",
    "family": "teach",
    "title": "Worked Example 7.10",
    "els": [
+    {
+     "id": "tm-we710-graph-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -1173,7 +1281,7 @@
      "id": "tm-we710-graph-4"
     }
    ],
-   "built": "1ackyt2"
+   "built": "18epjo6"
   },
   {
    "id": "tm-we710",
@@ -1181,6 +1289,15 @@
    "title": "Worked Example 7.10",
    "brief": "Build h = m + a cos bt from high and low tide, then solve for t using the inverse cosine and the symmetry of the graph.",
    "els": [
+    {
+     "id": "tm-we710-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0.00%200V900%22%2F%3E%3Cpath%20d%3D%22M66.67%200V900%22%2F%3E%3Cpath%20d%3D%22M133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M666.67%200V900%22%2F%3E%3Cpath%20d%3D%22M733.33%200V900%22%2F%3E%3Cpath%20d%3D%22M800.00%200V900%22%2F%3E%3Cpath%20d%3D%22M866.67%200V900%22%2F%3E%3Cpath%20d%3D%22M933.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1000.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1066.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M0%200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%2066.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20133.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20266.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20333.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20400.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20466.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20533.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20600.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20666.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20733.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20800.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20866.67H1600%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -1334,13 +1451,22 @@
      "id": "tm-we710-11"
     }
    ],
-   "built": "1nx4grf"
+   "built": "1kxs803"
   },
   {
    "id": "tm-choose",
    "family": "teach",
    "title": "Choosing Sin or Cos",
    "els": [
+    {
+     "id": "tm-choose-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -1499,7 +1625,7 @@
      "id": "tm-choose-12"
     }
    ],
-   "built": "p9rl0a"
+   "built": "u1ypfs"
   },
   {
    "id": "tm-reflected",
@@ -1507,6 +1633,15 @@
    "title": "Worked Example - Reflected Cosine",
    "brief": "Interpret a negative cosine coefficient: the ball starts at the least height, and the extremes come from cos 2t = 1 and -1.",
    "els": [
+    {
+     "id": "tm-reflected-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0.00%200V900%22%2F%3E%3Cpath%20d%3D%22M66.67%200V900%22%2F%3E%3Cpath%20d%3D%22M133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M666.67%200V900%22%2F%3E%3Cpath%20d%3D%22M733.33%200V900%22%2F%3E%3Cpath%20d%3D%22M800.00%200V900%22%2F%3E%3Cpath%20d%3D%22M866.67%200V900%22%2F%3E%3Cpath%20d%3D%22M933.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1000.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1066.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M0%200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%2066.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20133.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20266.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20333.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20400.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20466.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20533.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20600.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20666.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20733.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20800.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20866.67H1600%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -1646,7 +1781,7 @@
      "id": "tm-reflected-10"
     }
    ],
-   "built": "14pz251"
+   "built": "121imtz"
   },
   {
    "id": "tm-ctx-model",
@@ -1654,6 +1789,15 @@
    "title": "Board Work - Context",
    "brief": "Read the maximum, minimum, period and first maximum from a model of the form m + a sin bt.",
    "els": [
+    {
+     "id": "tm-ctx-model-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0.00%200V900%22%2F%3E%3Cpath%20d%3D%22M66.67%200V900%22%2F%3E%3Cpath%20d%3D%22M133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M666.67%200V900%22%2F%3E%3Cpath%20d%3D%22M733.33%200V900%22%2F%3E%3Cpath%20d%3D%22M800.00%200V900%22%2F%3E%3Cpath%20d%3D%22M866.67%200V900%22%2F%3E%3Cpath%20d%3D%22M933.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1000.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1066.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M0%200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%2066.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20133.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20266.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20333.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20400.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20466.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20533.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20600.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20666.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20733.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20800.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20866.67H1600%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -1764,7 +1908,7 @@
      "id": "tm-ctx-model-8"
     }
    ],
-   "built": "t33zp3"
+   "built": "16zgvdk"
   },
   {
    "id": "tm-goal2",
@@ -1772,6 +1916,15 @@
    "title": "Board Work - Goal",
    "brief": "Build a model m + a cos bt from a description of high and low values and the time between high tides.",
    "els": [
+    {
+     "id": "tm-goal2-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0.00%200V900%22%2F%3E%3Cpath%20d%3D%22M66.67%200V900%22%2F%3E%3Cpath%20d%3D%22M133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M666.67%200V900%22%2F%3E%3Cpath%20d%3D%22M733.33%200V900%22%2F%3E%3Cpath%20d%3D%22M800.00%200V900%22%2F%3E%3Cpath%20d%3D%22M866.67%200V900%22%2F%3E%3Cpath%20d%3D%22M933.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1000.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1066.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M0%200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%2066.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20133.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20266.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20333.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20400.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20466.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20533.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20600.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20666.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20733.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20800.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20866.67H1600%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -1882,13 +2035,22 @@
      "id": "tm-goal2-8"
     }
    ],
-   "built": "1igjkf9"
+   "built": "1tczclq"
   },
   {
    "id": "tm-we711-diagram",
    "family": "teach",
    "title": "Worked Example 7.11",
    "els": [
+    {
+     "id": "tm-we711-diagram-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -1939,7 +2101,7 @@
      "id": "tm-we711-diagram-4"
     }
    ],
-   "built": "1qtx6r3"
+   "built": "bfolwz"
   },
   {
    "id": "tm-we711",
@@ -1947,6 +2109,15 @@
    "title": "Worked Example 7.11",
    "brief": "Write h in terms of the angle first, then link the angle to time using the time for one full rotation.",
    "els": [
+    {
+     "id": "tm-we711-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0.00%200V900%22%2F%3E%3Cpath%20d%3D%22M66.67%200V900%22%2F%3E%3Cpath%20d%3D%22M133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M666.67%200V900%22%2F%3E%3Cpath%20d%3D%22M733.33%200V900%22%2F%3E%3Cpath%20d%3D%22M800.00%200V900%22%2F%3E%3Cpath%20d%3D%22M866.67%200V900%22%2F%3E%3Cpath%20d%3D%22M933.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1000.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1066.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M0%200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%2066.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20133.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20266.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20333.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20400.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20466.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20533.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20600.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20666.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20733.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20800.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20866.67H1600%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -2086,13 +2257,22 @@
      "id": "tm-we711-10"
     }
    ],
-   "built": "ydgpl6"
+   "built": "65vjxv"
   },
   {
    "id": "tm-ferris-diagram",
    "family": "teach",
    "title": "Ferris Wheel",
    "els": [
+    {
+     "id": "tm-ferris-diagram-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -2143,7 +2323,7 @@
      "id": "tm-ferris-diagram-4"
     }
    ],
-   "built": "e87g2w"
+   "built": "59is9u"
   },
   {
    "id": "tm-ferris",
@@ -2151,6 +2331,15 @@
    "title": "Ferris Wheel",
    "brief": "Model a point on a rotating wheel with a reflected cosine, then solve an inequality for the time spent above a given height.",
    "els": [
+    {
+     "id": "tm-ferris-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0.00%200V900%22%2F%3E%3Cpath%20d%3D%22M66.67%200V900%22%2F%3E%3Cpath%20d%3D%22M133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M666.67%200V900%22%2F%3E%3Cpath%20d%3D%22M733.33%200V900%22%2F%3E%3Cpath%20d%3D%22M800.00%200V900%22%2F%3E%3Cpath%20d%3D%22M866.67%200V900%22%2F%3E%3Cpath%20d%3D%22M933.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1000.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1066.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1133.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1200.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1266.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1333.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1400.00%200V900%22%2F%3E%3Cpath%20d%3D%22M1466.67%200V900%22%2F%3E%3Cpath%20d%3D%22M1533.33%200V900%22%2F%3E%3Cpath%20d%3D%22M1600.00%200V900%22%2F%3E%3Cpath%20d%3D%22M0%200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%2066.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20133.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20200.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20266.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20333.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20400.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20466.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20533.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20600.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20666.67H1600%22%2F%3E%3Cpath%20d%3D%22M0%20733.33H1600%22%2F%3E%3Cpath%20d%3D%22M0%20800.00H1600%22%2F%3E%3Cpath%20d%3D%22M0%20866.67H1600%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -2290,13 +2479,22 @@
      "id": "tm-ferris-10"
     }
    ],
-   "built": "o9etnw"
+   "built": "1xpd1jf"
   },
   {
    "id": "tm-exercise",
    "family": "structure",
    "title": "You can now answer",
    "els": [
+    {
+     "id": "tm-exercise-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -2352,13 +2550,22 @@
      "id": "tm-exercise-4"
     }
    ],
-   "built": "1ruu116"
+   "built": "8d7xr3"
   },
   {
    "id": "tm-homework",
    "family": "structure",
    "title": "Homework",
    "els": [
+    {
+     "id": "tm-homework-paper",
+     "kind": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23d9e2f3%22%2F%3E%3Cg%20stroke%3D%22%2396a0b9%22%20stroke-width%3D%221.5%22%20stroke-opacity%3D%220.45%22%20fill%3D%22none%22%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    },
     {
      "kind": "text",
      "x": 300,
@@ -2414,7 +2621,7 @@
      "id": "tm-homework-4"
     }
    ],
-   "built": "aczxol"
+   "built": "1evmf0e"
   }
  ],
  "questionVersion": 2

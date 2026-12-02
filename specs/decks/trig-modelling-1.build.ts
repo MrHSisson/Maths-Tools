@@ -247,9 +247,21 @@ const slides: Slide[] = [
 
 ];
 
+
+// Pale blue paper like the PowerPoint, with squared paper on the question slides (the Key Point, picture, title and homework slides are plain).
+// A deck has no slide-background setting, so the paper is one full-slide picture at the back of each slide.
+const SQUARED = new Set(["tm-starter", "tm-we77", "tm-values", "tm-goal1", "tm-we79", "tm-ctx-graph", "tm-shift", "tm-we710", "tm-reflected", "tm-ctx-model", "tm-goal2", "tm-we711", "tm-ferris"]);
+const paperSrc = (grid: boolean) => {
+  const step = 1600 / 24; // 40 pt squares on a 960 pt slide
+  const lines = grid ? [...Array(25)].map((_, i) => `<path d="M${(i * step).toFixed(2)} 0V900"/>`).join("") + [...Array(14)].map((_, i) => `<path d="M0 ${(i * step).toFixed(2)}H1600"/>`).join("") : "";
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="#d9e2f3"/><g stroke="#96a0b9" stroke-width="1.5" stroke-opacity="0.45" fill="none">${lines}</g></svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+};
+const withPaper = (sl: Slide): Slide => ({ ...sl, els: [{ id: `${sl.id}-paper`, kind: "image", x: 0, y: 0, w: 1600, h: 900, src: paperSrc(SQUARED.has(sl.id)) } as never, ...sl.els] });
+
 export default (): DeckDef => ({
   id: ID,
   title: "Modelling with Trigonometric Functions",
   summary: "Chapter 7 Section 3: fit y = a sin bx + d and y = a cos bx + m to graphs and contexts (tides, springs, a Ferris wheel), and solve for times.",
-  slides,
+  slides: slides.map(withPaper),
 }) as unknown as DeckDef;
