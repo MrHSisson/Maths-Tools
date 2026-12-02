@@ -135,26 +135,32 @@ const oneTypeWorksheet = S.textbookSheet("clt-stage-sheet-4", {
   blocks: [
     block("Adding one type. Fill the first two boxes, then count the copies yourself.", [
       ["m+m", "m+m=\\Box m"], ["t+t+t", "t+t+t=\\Box t"], "p+p+p+p", "h+h+h+h+h",
-    ], 2),
+      "d+d+d", "u+u+u+u+u+u",
+    ], 3),
     block("Add the matching terms. A letter on its own counts as one.", [
       "2b+b", "a+5a", "2g+2g", "3j+4j",
       "6n+n", "9e+7e", "12k+8k", "23r+r",
-    ], 4),
+      "14s+6s", "27v+13v",
+    ], 5),
     block("Add two terms first, then add the third.", [
       "b+b+4b", "3z+z+2z", "12f+5f+3f", "20p+p+p",
-      "ab+ab+ab", "2mn+mn+mn", "3pq+2pq+pq", "10xy+xy+4xy",
-    ], 4),
+      "ab+ab+ab", "7m+2m+m", "4x+x+6x", "10y+y+4y",
+      "q+8q+q", "16d+5d+9d",
+    ], 5),
     block("One type with negatives. Complete the rewrites in (a) and (b), then simplify.", [
       ["n+n+n-n", "n+n+n-n=3n-n=\\Box"],
       ["p+p+p+p-p-p", "p+p+p+p-p-p=4p-\\Box p=\\Box p"],
       "s+s+s-s-s", "w+w-w-w",
+      "k+k+k-k", "j+j-j-j-j",
     ], 2),
     block("Subtract. Pay attention to when the result reaches or passes zero.", [
       "4m-m", "13e-5e", "7t-3t-t", "8p-8p",
       "10c-4c-6c", "2h-3h", "6g-14g", "14u-9u-8u",
-    ], 4),
+      "21x-9x-4x", "12f-18f",
+    ], 5),
     block("Start with a negative term. Simplify.", [
       "-a+(-a)", "-12c-7c", "-9r+9r", "-6v+15v",
+      "-8z+3z", "-4g+9g-2g",
     ], 4),
   ],
 }, tool);
