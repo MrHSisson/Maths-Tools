@@ -40,6 +40,29 @@ Keep the split even when a session only touches one.
 Agent: Claude Code
 Notes: Plan in `specs/decks/composite-shapes.md` (Revision 12); no Build Log block yet.
 
+## 2026-12-02 — Collecting Like Terms question variety and contrast
+
+- Varied the order and number of terms in the independent practice. Added two-digit coefficients in later questions and kept the opening coefficient boxes.
+- Removed the lettered stage prefixes from the deck and worksheet. Teaching captions and textbook worksheet labels and notes use dark ink.
+
+Agent: Codex
+Notes: Collecting Like Terms question variety and contrast (Codex)
+
+## 2026-12-01 — Spotting Like Terms bridge lesson
+
+- Expanded the bridge between Identifying Like Terms and Collecting Like Terms. Read the notation first, then model and practise the variable, power and coefficient checks separately.
+- Added fixed mixed diagnostics with several matches or none, pupil-written examples and near misses, and an independent exit ticket.
+- Follow-up: brought the original blue bars, squares and cubes into the opening and paired the shape groups with algebra on the worked comparisons. Pupils compare count, colour and shape before revealing the corresponding coefficient, variable and power.
+- Follow-up: slide 6 now asks nine one-part questions. Each like-or-unlike pair shares one line. Added a pinned 22-part worksheet with single-part recognition, pairs, matching choices and pupil-written examples, and checked that it and its answer key each fit one A4 page.
+- Follow-up: expanded the worksheet to two A4 sheets and 47 parts. The page uses single instructions per block, answer lines, like/unlike tick boxes, and boxed reference terms with tickable choices underneath.
+- Consolidated the practice into one A4 worksheet. It has nine questions on writing a like term, nine Like/Unlike pairs, and eight sets of four with one matching pair to tick.
+- Added three term-notation prompts to the single A4 worksheet, spaced the Like and Unlike options, and changed Question 3 to circling the two like terms.
+- Moved the term-notation section to Question 1, aligned the terms in the circling sets, and added Question 5 with five-term sets that have two, three or four matches. The worksheet remains one A4 page.
+- Reduced Questions 2 and 4 to six parts each. Question 4 now uses two columns with wider, evenly spaced term positions.
+
+Agent: Codex
+Notes: Codex — Three lesson deck snapshots (Maths Tools — Build Log)
+
 ## 2026-12-01 — Decks push themselves when built
 
 - `npm run deck -- build` now pushes the finished deck to the shared copy, so a new or rebuilt deck is there to open with no separate step. `--no-push` skips it; with no `DEVELOPING_TOOLS_API_KEY` it says so and carries on; a failed push leaves the built file in place. A deck that already exists is merged from its pulled base, as with `push`; one with no base is not overwritten. Publishing is unchanged.
@@ -56,6 +79,25 @@ Notes: No Build Log block yet.
 
 Agent: Claude Code
 Notes: Plan in `specs/decks/composite-shapes-recap.md`; no Build Log block yet.
+
+## 2026-12-01 — Collecting Like Terms deck
+
+- Built a follow-on to Identifying Like Terms. Pupils move from repeated terms and coefficients to powers and then expressions with several groups. Circles and working are revealed one group at a time, with the sign included in each circle.
+- Added five whiteboard sets and cues for the supplied worksheet. The final examples extend the same method to constants and three variables.
+- Checked all 25 whiteboard answers and their working symbolically. Verified the 26 slides in the player and checked the circle count at every reveal on all four colour demonstrations.
+
+Agent: Codex
+Notes: Codex — Three lesson deck snapshots (Maths Tools — Build Log)
+
+## 2026-11-30 — Standard Form 2 deck
+
+- Built one deck on multiplying and dividing in standard form. It retrieves numbers in parts, models and practises both index laws, names commutativity at the factor swap, and models three bus stop divisions one digit at a time.
+- Fixed questions use exact terminating coefficient quotients. Mixed book work uses a 3 × 4 grid with six products and six quotients and answers on a click.
+- Recomputed all 50 authored answers with rational arithmetic and checked all 27 slides in the player, including open working and revealed grid answers.
+- Follow-up: reduced the starter’s question and answer text, enlarged the worked examples and bus stop diagrams, and replaced the mixed book-work slide with one pinned A4 worksheet. It has six multiplication questions, six division questions and six mixed questions, with a separate answer page.
+
+Agent: Codex
+Notes: Codex — Three lesson deck snapshots (Maths Tools — Build Log)
 
 ## 2026-11-30 — Simplex practical-plan options
 
