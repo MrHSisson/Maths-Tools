@@ -63,13 +63,13 @@ export function textbookSheetHtml(sheet: TextbookSheet, mode: PrintMode, paper: 
   *{box-sizing:border-box} @page{size:${paper} portrait;margin:14mm 14mm 12mm}
   body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:#0f172a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .page{break-after:page} .page:last-child{break-after:auto}
-  h1{font-size:${paper === "A4" ? 24 : 20}px;margin:0 0 2mm;padding-bottom:2mm;border-bottom:.5mm solid #1e3a8a;color:#1e3a8a;font-weight:700} h1 span{font-weight:400;color:#64748b;font-size:.7em;margin-left:4mm}
-  .note{margin:0 0 5mm;font-size:13px;color:#64748b}
+  h1{font-size:${paper === "A4" ? 24 : 20}px;margin:0 0 2mm;padding-bottom:2mm;border-bottom:.5mm solid #1e3a8a;color:#1e3a8a;font-weight:700} h1 span{font-weight:400;color:#0f172a;font-size:.7em;margin-left:4mm}
+  .note{margin:0 0 5mm;font-size:13px;color:#0f172a}
   .q{margin-top:${paper === "A4" ? 9 : 6}mm;break-inside:avoid}
   .qh{margin:0 0 4mm;font-size:${paper === "A4" ? 17 : 14}px}
   .parts{display:grid;column-gap:9mm;row-gap:${paper === "A4" ? 7.4 : 4.6}mm}
   .part{display:flex;align-items:baseline;gap:2mm;font-size:${paper === "A4" ? 20 : 15}px;white-space:nowrap}
-  .l{color:#64748b;font-size:.72em;font-weight:600;min-width:8mm}
+  .l{color:#0f172a;font-size:.72em;font-weight:600;min-width:8mm}
   .ans .m{color:#1e3a8a}
   .m .katex{font-size:1.08em}
 </style></head><body>${mode !== "answers" ? section(false) : ""}${mode !== "questions" ? section(true) : ""}
