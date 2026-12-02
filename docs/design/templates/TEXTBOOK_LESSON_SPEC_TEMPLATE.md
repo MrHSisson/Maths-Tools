@@ -11,18 +11,24 @@
 ## What the brief must contain (this is what Claude Code needs)
 
 1. **Lesson header:** title, chapter and section, A-Level or GCSE, the lesson's place in the sequence, and a one-line summary.
-2. **Slides in teaching order**, each with a **type**: Starter (retrieval), Key Point, Worked Example, Board Work, Goal (what we are learning), Exercise, Homework, Plenary.
-3. **For every question:**
+2. **Slides in teaching order, one entry each.** A checkpoint, "you can now answer" or homework slide is its own entry, never a note inside another slide. Types: Starter (retrieval), Key Point, Worked Example, Board Work, Goal (what we are learning), Exercise, Homework, Plenary.
+3. **For every question** (the slide's heading line carries **[Mandatory]** or **[Support]**: never omit it, and never put it anywhere else):
    - the full text, maths in `$...$` (KaTeX: `\dfrac`, `\left(`, `\right)`; no `\text{}` for words);
    - the parts labelled (a), (b), (c), each its own ask;
    - **the working as the lines a teacher would write, one per click**, each a whole mark (not a lone symbol), ending with the final answer;
-   - **the answer** and which textbook working it came from;
-   - **Mandatory or Support** for the slide.
+   - **the answer** and which textbook working it came from.
 4. **A one-sentence "what this slide tests"** for each question slide (becomes its brief in the deck).
-5. **Pictures:** for each, a filename, what it shows, and whether it is **wide** (a graph, wider than tall) or **round/square** (a circle, a wheel); it must be supplied as a **PNG** alongside the brief. State which question it belongs to and any labelled points it must show (for example the maximum at $(0, 7)$). If a picture is missing, say so: do not describe it in words as a substitute.
+5. **Pictures belong to the question, never to a slide of their own.** Do not write a picture-only slide that "leads into" the next one: attach the picture to the question it goes with, and the builder shows the whole question beside the large diagram first, then the working. For each picture give a filename, what it shows, and whether it is **wide** (a graph, wider than tall) or **round/square** (a circle, a wheel); it must be supplied as a **PNG** alongside the brief. State which question it belongs to and any labelled points it must show (for example the maximum at $(0, 7)$). If a picture is missing, say so: do not describe it in words as a substitute.
 6. **Key Points:** the exact statement, boxed or equation, plus the sentence that goes with it.
-7. **Anything to keep as one slide** (quickfire sets, very short two-part questions); otherwise multi-part questions will be split one slide per part.
-8. **Teaching intent worth keeping:** misconceptions to pre-empt, discussion prompts, "pupils attempt before the working is shown" moments. Short notes, no layout.
+7. **A part that asks two things** (for example "write h in terms of t, then find how long…") is fine as one part: put both asks in the part and the working in order; say if you would rather it were two parts.
+8. **Anything to keep as one slide** (quickfire sets, very short two-part questions); otherwise multi-part questions will be split one slide per part.
+9. **Teaching intent worth keeping:** misconceptions to pre-empt, discussion prompts, "pupils attempt before the working is shown" moments. Short notes, no layout.
+
+## Leave out
+
+- Cornell notes, tags, mentions, planner or class-tracking syntax, and anything that belongs to another project: decks have none of these.
+- Slide counts and slide numbers as instructions: parts become separate slides in the deck, so the count changes. Number the entries only for order.
+- Layout words ("centred", "left", "large", sizes, colours).
 
 ## What Claude Code will do with it
 
@@ -48,11 +54,11 @@ Question: <stem with $maths$>
   - <final answer line>
 (b) <ask>
   Working: ...
-Picture: <filename.png> — wide | round — <what it shows; labelled points>
+Picture: <filename.png> — wide | round — <what it shows; labelled points>   (attached to this question; no separate picture slide)
 Keep as one slide: yes | no
 Notes: <teaching intent, misconceptions, discussion prompts>
 
-## Slide 2 — Key Point: <title>
+## Slide 2 — Key Point: <title>      (no Mandatory/Support tag: only question slides have one)
 Statement: <equation or rule>
 Sentence: <the line that goes with it>
 ...
