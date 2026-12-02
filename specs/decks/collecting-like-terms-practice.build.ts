@@ -132,7 +132,6 @@ function block(instruction: string, exercises: Exercise[], cols: number) {
 
 const oneTypeWorksheet = S.textbookSheet("clt-stage-sheet-4", {
   title: "Collecting Like Terms · Page 1 of 2",
-  note: "Work in your book. Example: a + a + a = 3a.",
   blocks: [
     block("Adding one type. Fill the first two boxes, then count the copies yourself.", [
       ["m+m", "m+m=\\Box m"], ["t+t+t", "t+t+t=\\Box t"], "p+p+p+p", "h+h+h+h+h",
@@ -143,10 +142,11 @@ const oneTypeWorksheet = S.textbookSheet("clt-stage-sheet-4", {
     ], 4),
     block("Add two terms first, then add the third.", [
       "b+b+4b", "3z+z+2z", "12f+5f+3f", "20p+p+p",
+      "ab+ab+ab", "2mn+mn+mn", "3pq+2pq+pq", "10xy+xy+4xy",
     ], 4),
     block("One type with negatives. Complete the rewrites in (a) and (b), then simplify.", [
       ["n+n+n-n", "n+n+n-n=3n-n=\\Box"],
-      ["p+p+p+p-p-p", "\\begin{aligned}p+p+p+p-p-p&=4p-\\Box p\\\\&=\\Box p\\end{aligned}"],
+      ["p+p+p+p-p-p", "p+p+p+p-p-p=4p-\\Box p=\\Box p"],
       "s+s+s-s-s", "w+w-w-w",
     ], 2),
     block("Subtract. Pay attention to when the result reaches or passes zero.", [

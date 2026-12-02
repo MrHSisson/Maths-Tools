@@ -3681,13 +3681,12 @@
      "cols": 4,
      "kind": "worksheet",
      "tool": "collecting-like-terms",
-     "count": 32,
+     "count": 36,
      "preset": {
       "sub": "converting",
       "level": "level1"
      },
      "textbook": {
-      "note": "Work in your book. Example: a + a + a = 3a.",
       "title": "Collecting Like Terms · Page 1 of 2",
       "blocks": [
        {
@@ -3732,19 +3731,26 @@
         "instruction": "Add the matching terms. A letter on its own counts as one."
        },
        {
-        "few": true,
         "cols": 4,
         "parts": [
          "b+b+4b",
          "3z+z+2z",
          "12f+5f+3f",
-         "20p+p+p"
+         "20p+p+p",
+         "ab+ab+ab",
+         "2mn+mn+mn",
+         "3pq+2pq+pq",
+         "10xy+xy+4xy"
         ],
         "answers": [
          "6b",
          "6z",
          "20f",
-         "22p"
+         "22p",
+         "3ab",
+         "4mn",
+         "6pq",
+         "15xy"
         ],
         "instruction": "Add two terms first, then add the third."
        },
@@ -3753,7 +3759,7 @@
         "cols": 2,
         "parts": [
          "n+n+n-n=3n-n=\\Box",
-         "\\begin{aligned}p+p+p+p-p-p&=4p-\\Box p\\\\&=\\Box p\\end{aligned}",
+         "p+p+p+p-p-p=4p-\\Box p=\\Box p",
          "s+s+s-s-s",
          "w+w-w-w"
         ],
@@ -3810,7 +3816,7 @@
      }
     }
    ],
-   "built": "1mw162f",
+   "built": "107okpe",
    "title": "Collecting Like Terms · Page 1 of 2",
    "family": "retrieval"
   },
