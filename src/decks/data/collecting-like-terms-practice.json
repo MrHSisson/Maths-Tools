@@ -2,2259 +2,4133 @@
  "id": "collecting-like-terms-practice",
  "tool": "collecting-like-terms",
  "title": "Collecting Like Terms",
- "strand": "Algebra",
- "questionVersion": 2,
- "summary": "Write repeated terms using a coefficient, collect terms with the same powers, and circle signed terms to simplify expressions with multiple groups. Follows the supplied Corbettmaths worksheet.",
  "slides": [
   {
    "id": "clt-title",
-   "family": "structure",
-   "title": "Collecting Like Terms",
    "els": [
     {
-     "kind": "text",
+     "h": 170,
+     "w": 1400,
      "x": 100,
      "y": 290,
-     "w": 1400,
-     "h": 170,
-     "text": "Collecting Like Terms",
-     "size": 120,
-     "colour": "#0f172a",
+     "id": "clt-title-1",
      "bold": true,
+     "kind": "text",
+     "size": 120,
+     "text": "Collecting Like Terms",
      "align": "center",
-     "middle": true,
-     "id": "clt-title-1"
+     "colour": "#0f172a",
+     "middle": true
     },
     {
-     "kind": "text",
+     "h": 90,
+     "w": 1400,
      "x": 100,
      "y": 480,
-     "w": 1400,
-     "h": 90,
-     "text": "Simplifying expressions",
+     "id": "clt-title-2",
+     "kind": "text",
      "size": 56,
-     "colour": "#64748b",
+     "text": "Simplifying expressions",
      "align": "center",
-     "id": "clt-title-2"
+     "colour": "#64748b"
     }
    ],
-   "built": "1trna64"
+   "built": "1trna64",
+   "title": "Collecting Like Terms",
+   "family": "structure"
   },
   {
    "id": "clt-objective",
-   "family": "structure",
-   "title": "Learning objective",
    "els": [
     {
-     "kind": "text",
+     "h": 50,
+     "w": 1400,
      "x": 100,
      "y": 100,
-     "w": 1400,
-     "h": 50,
-     "text": "LEARNING OBJECTIVE",
-     "size": 30,
-     "colour": "#64748b",
+     "id": "clt-objective-1",
      "bold": true,
-     "id": "clt-objective-1"
+     "kind": "text",
+     "size": 30,
+     "text": "LEARNING OBJECTIVE",
+     "colour": "#64748b"
     },
     {
-     "kind": "text",
+     "h": 230,
+     "w": 1400,
      "x": 100,
      "y": 170,
-     "w": 1400,
-     "h": 230,
-     "text": "Simplify an expression by collecting like terms.",
-     "size": 60,
-     "colour": "#0f172a",
+     "id": "clt-objective-2",
      "bold": true,
-     "id": "clt-objective-2"
+     "kind": "text",
+     "size": 60,
+     "text": "Simplify an expression by collecting like terms.",
+     "colour": "#0f172a"
     },
     {
-     "kind": "text",
+     "h": 380,
+     "w": 1400,
      "x": 100,
      "y": 440,
-     "w": 1400,
-     "h": 380,
-     "text": "•  Write repeated terms using a coefficient\n•  Identify terms with the same variables and powers\n•  Collect each group and keep the sign with its term",
+     "id": "clt-objective-3",
+     "kind": "text",
      "size": 44,
-     "colour": "#334155",
-     "id": "clt-objective-3"
+     "text": "•  Collect one type of term, including with negatives\n•  Use different colours to collect different types of terms\n•  Keep the sign with each term",
+     "colour": "#334155"
     }
    ],
-   "built": "ge06f2"
+   "built": "f9ux66",
+   "title": "Learning objective",
+   "family": "structure"
   },
   {
-   "id": "clt-coefficients",
-   "family": "structure",
-   "title": "From repeated terms to a coefficient",
+   "id": "clt-stage-one",
    "els": [
     {
-     "kind": "text",
+     "h": 150,
+     "w": 1400,
      "x": 100,
      "y": 330,
-     "w": 1400,
-     "h": 150,
-     "text": "From repeated terms to a coefficient",
+     "id": "clt-stage-one-1",
+     "bold": true,
+     "kind": "text",
      "size": 96,
-     "colour": "#0f172a",
-     "bold": true,
+     "text": "Part 1A · Adding one type of term",
      "align": "center",
-     "middle": true,
-     "id": "clt-coefficients-1"
+     "colour": "#0f172a",
+     "middle": true
     }
    ],
-   "built": "1l7i9rm"
+   "built": "15ba2h8",
+   "title": "Part 1A · Adding one type of term",
+   "family": "structure"
   },
   {
-   "id": "clt-count",
-   "family": "teach",
-   "title": "Writing a coefficient",
+   "id": "clt-stage-count",
    "els": [
     {
-     "kind": "text",
+     "h": 100,
+     "w": 1400,
      "x": 100,
      "y": 60,
-     "w": 1400,
-     "h": 100,
+     "id": "clt-stage-count-1",
+     "bold": true,
+     "kind": "text",
+     "size": 64,
      "text": "Writing a coefficient",
-     "size": 64,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "clt-count-1"
+     "colour": "#0f172a"
     },
     {
-     "kind": "text",
+     "h": 120,
+     "w": 1400,
      "x": 100,
      "y": 190,
-     "w": 1400,
-     "h": 120,
+     "id": "clt-stage-count-2",
+     "kind": "text",
+     "size": 84,
+     "step": 0,
      "text": "$x+x+x$",
-     "size": 84,
-     "colour": "#0f172a",
      "align": "center",
-     "middle": true,
      "fixed": true,
-     "step": 0,
-     "id": "clt-count-2"
+     "colour": "#0f172a",
+     "middle": true
     },
     {
-     "kind": "text",
+     "h": 120,
+     "w": 1400,
      "x": 100,
      "y": 363,
-     "w": 1400,
-     "h": 120,
+     "id": "clt-stage-count-3",
+     "kind": "text",
+     "size": 80,
+     "step": 1,
      "text": "$=3\\times x$",
-     "size": 80,
-     "colour": "#0f172a",
      "align": "center",
-     "middle": true,
      "fixed": true,
-     "step": 1,
-     "id": "clt-count-3"
+     "colour": "#0f172a",
+     "middle": true
     },
     {
-     "kind": "text",
+     "h": 120,
+     "w": 1400,
      "x": 100,
      "y": 536,
-     "w": 1400,
-     "h": 120,
+     "id": "clt-stage-count-4",
+     "kind": "text",
+     "size": 84,
+     "step": 2,
      "text": "$=3x$",
-     "size": 84,
-     "colour": "#15803d",
      "align": "center",
-     "middle": true,
      "fixed": true,
-     "step": 2,
-     "id": "clt-count-4"
+     "colour": "#15803d",
+     "middle": true
     },
     {
-     "kind": "text",
+     "h": 65,
+     "w": 1400,
      "x": 100,
      "y": 735,
-     "w": 1400,
-     "h": 65,
-     "text": "The coefficient is the number multiplying the variable.",
+     "id": "clt-stage-count-5",
+     "kind": "text",
      "size": 43,
-     "colour": "#64748b",
-     "align": "center",
-     "middle": true,
      "step": 2,
-     "id": "clt-count-5"
+     "text": "The coefficient tells you how many copies of the term there are.",
+     "align": "center",
+     "colour": "#64748b",
+     "middle": true
     }
    ],
-   "built": "1aqwsv1"
+   "built": "cqrksd",
+   "title": "Writing a coefficient",
+   "family": "teach"
   },
   {
-   "id": "clt-count-subtract",
-   "family": "teach",
-   "title": "Adding and subtracting repeated terms",
+   "id": "clt-stage-count-practice",
    "els": [
     {
-     "kind": "text",
-     "x": 100,
-     "y": 60,
-     "w": 1400,
-     "h": 100,
-     "text": "Adding and subtracting repeated terms",
-     "size": 64,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "clt-count-subtract-1"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 190,
-     "w": 1400,
-     "h": 120,
-     "text": "$m+m+m+m-m$",
-     "size": 84,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "clt-count-subtract-2"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 363,
-     "w": 1400,
-     "h": 120,
-     "text": "$=(4-1)m$",
-     "size": 80,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 1,
-     "id": "clt-count-subtract-3"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 536,
-     "w": 1400,
-     "h": 120,
-     "text": "$=3m$",
-     "size": 84,
-     "colour": "#15803d",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 2,
-     "id": "clt-count-subtract-4"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 735,
-     "w": 1400,
-     "h": 65,
-     "text": "Each $m$ adds one. The subtraction takes one away.",
-     "size": 43,
-     "colour": "#64748b",
-     "align": "center",
-     "middle": true,
-     "step": 2,
-     "id": "clt-count-subtract-5"
-    }
-   ],
-   "built": "t025lc"
-  },
-  {
-   "id": "clt-count-practice",
-   "family": "teach",
-   "title": "Write with a coefficient",
-   "els": [
-    {
-     "kind": "questions",
+     "h": 852,
+     "w": 1504,
      "x": 48,
      "y": 24,
-     "w": 1504,
-     "h": 852,
+     "id": "clt-stage-count-practice-1",
+     "kind": "questions",
      "size": 56,
      "items": [
       {
-       "version": 2,
-       "id": "clt-count-practice-1",
-       "title": "$n+n+n$",
+       "id": "clt-stage-count-practice-1",
        "tool": "collecting-like-terms",
        "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$n+n+n$"
-       ],
+       "title": "$n+n$",
        "answer": [
-        "$3n$"
+        "$2n$"
        ],
-       "explanation": [
-        "$n+n+n=3n$"
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$n+n$"
        ],
        "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
+       "explanation": [
+        "$n+n=2n$"
+       ],
+       "expectedErrors": []
       },
       {
-       "version": 2,
-       "id": "clt-count-practice-2",
-       "title": "$t+t+t+t+t$",
+       "id": "clt-stage-count-practice-2",
        "tool": "collecting-like-terms",
        "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$t+t+t+t+t$"
-       ],
+       "title": "$t+t+t$",
        "answer": [
-        "$5t$"
+        "$3t$"
        ],
-       "explanation": [
-        "$t+t+t+t+t=5t$"
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$t+t+t$"
        ],
        "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
+       "explanation": [
+        "$t+t+t=3t$"
+       ],
+       "expectedErrors": []
       },
       {
-       "version": 2,
-       "id": "clt-count-practice-3",
-       "title": "$k+k+k-k$",
+       "id": "clt-stage-count-practice-3",
        "tool": "collecting-like-terms",
        "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$k+k+k-k$"
-       ],
+       "title": "$k+k+k+k$",
        "answer": [
-        "$2k$"
+        "$4k$"
        ],
-       "explanation": [
-        "$k+k+k-k=2k$"
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$k+k+k+k$"
        ],
        "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
+       "explanation": [
+        "$k+k+k+k=4k$"
+       ],
+       "expectedErrors": []
       },
       {
-       "version": 2,
-       "id": "clt-count-practice-4",
-       "title": "$f+f+f+f-f-f$",
+       "id": "clt-stage-count-practice-4",
        "tool": "collecting-like-terms",
        "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$f+f+f+f-f-f$"
-       ],
+       "title": "$g+g+g$",
        "answer": [
-        "$2f$"
+        "$3g$"
        ],
-       "explanation": [
-        "$f+f+f+f-f-f=2f$"
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$g+g+g$"
        ],
        "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
+       "explanation": [
+        "$g+g+g=3g$"
+       ],
+       "expectedErrors": []
       },
       {
-       "version": 2,
-       "id": "clt-count-practice-5",
-       "title": "$c+c-c-c$",
+       "id": "clt-stage-count-practice-5",
        "tool": "collecting-like-terms",
        "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$c+c-c-c$"
-       ],
+       "title": "$c+c+c+c+c$",
        "answer": [
-        "$0$"
+        "$5c$"
        ],
-       "explanation": [
-        "$c+c-c-c=0$"
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$c+c+c+c+c$"
        ],
        "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
+       "explanation": [
+        "$c+c+c+c+c=5c$"
+       ],
+       "expectedErrors": []
       }
      ],
-     "id": "clt-count-practice-1",
      "visualiser": false
     }
    ],
-   "brief": "Count the signed copies of the variable. The final question cancels to zero.",
-   "built": "f2voda"
+   "brief": "Start with repeated copies of one term.",
+   "built": "251qxw",
+   "title": "Write with a coefficient",
+   "family": "teach"
   },
   {
-   "id": "clt-coefficient-add",
-   "family": "teach",
-   "title": "Collecting terms with coefficients",
+   "id": "clt-stage-coefficient",
    "els": [
     {
-     "kind": "text",
+     "h": 100,
+     "w": 1400,
      "x": 100,
      "y": 60,
-     "w": 1400,
-     "h": 100,
-     "text": "Collecting terms with coefficients",
-     "size": 64,
-     "colour": "#0f172a",
+     "id": "clt-stage-coefficient-1",
      "bold": true,
-     "id": "clt-coefficient-add-1"
+     "kind": "text",
+     "size": 64,
+     "text": "Adding terms with coefficients",
+     "colour": "#0f172a"
     },
     {
-     "kind": "text",
+     "h": 120,
+     "w": 1400,
      "x": 100,
      "y": 190,
-     "w": 1400,
-     "h": 120,
+     "id": "clt-stage-coefficient-2",
+     "kind": "text",
+     "size": 84,
+     "step": 0,
      "text": "$4p+6p+p$",
-     "size": 84,
-     "colour": "#0f172a",
      "align": "center",
-     "middle": true,
      "fixed": true,
-     "step": 0,
-     "id": "clt-coefficient-add-2"
+     "colour": "#0f172a",
+     "middle": true
     },
     {
-     "kind": "text",
+     "h": 120,
+     "w": 1400,
      "x": 100,
      "y": 363,
-     "w": 1400,
-     "h": 120,
-     "text": "$=(4+6+1)p$",
+     "id": "clt-stage-coefficient-3",
+     "kind": "text",
      "size": 80,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
      "step": 1,
-     "id": "clt-coefficient-add-3"
+     "text": "$=10p+p$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
     },
     {
-     "kind": "text",
+     "h": 120,
+     "w": 1400,
      "x": 100,
      "y": 536,
-     "w": 1400,
-     "h": 120,
+     "id": "clt-stage-coefficient-4",
+     "kind": "text",
+     "size": 84,
+     "step": 2,
      "text": "$=11p$",
-     "size": 84,
-     "colour": "#15803d",
      "align": "center",
-     "middle": true,
      "fixed": true,
-     "step": 2,
-     "id": "clt-coefficient-add-4"
+     "colour": "#15803d",
+     "middle": true
     },
     {
-     "kind": "text",
+     "h": 65,
+     "w": 1400,
      "x": 100,
      "y": 735,
-     "w": 1400,
-     "h": 65,
+     "id": "clt-stage-coefficient-5",
+     "kind": "text",
+     "size": 43,
+     "step": 2,
      "text": "A letter on its own has a coefficient of 1.",
-     "size": 43,
-     "colour": "#64748b",
      "align": "center",
-     "middle": true,
-     "step": 2,
-     "id": "clt-coefficient-add-5"
+     "colour": "#64748b",
+     "middle": true
     }
    ],
-   "built": "ijlccm"
+   "built": "11au5wo",
+   "title": "Adding terms with coefficients",
+   "family": "teach"
   },
   {
-   "id": "clt-negative",
-   "family": "teach",
-   "title": "When the total is negative",
+   "id": "clt-stage-positive",
    "els": [
     {
-     "kind": "text",
-     "x": 100,
-     "y": 60,
-     "w": 1400,
-     "h": 100,
-     "text": "When the total is negative",
-     "size": 64,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "clt-negative-1"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 190,
-     "w": 1400,
-     "h": 120,
-     "text": "$3r-8r$",
-     "size": 84,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "clt-negative-2"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 363,
-     "w": 1400,
-     "h": 120,
-     "text": "$=(3-8)r$",
-     "size": 80,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 1,
-     "id": "clt-negative-3"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 536,
-     "w": 1400,
-     "h": 120,
-     "text": "$=-5r$",
-     "size": 84,
-     "colour": "#15803d",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 2,
-     "id": "clt-negative-4"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 735,
-     "w": 1400,
-     "h": 65,
-     "text": "Subtract the coefficients. The letter stays the same.",
-     "size": 43,
-     "colour": "#64748b",
-     "align": "center",
-     "middle": true,
-     "step": 2,
-     "id": "clt-negative-5"
-    }
-   ],
-   "built": "1m62d2c"
-  },
-  {
-   "id": "clt-coefficient-practice",
-   "family": "teach",
-   "title": "Collect the coefficients",
-   "els": [
-    {
-     "kind": "questions",
+     "h": 852,
+     "w": 1504,
      "x": 48,
      "y": 24,
-     "w": 1504,
-     "h": 852,
+     "id": "clt-stage-positive-1",
+     "kind": "questions",
      "size": 56,
      "items": [
       {
-       "version": 2,
-       "id": "clt-coefficient-practice-1",
-       "title": "$8m+5m$",
+       "id": "clt-stage-positive-1",
        "tool": "collecting-like-terms",
        "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$8m+5m$"
-       ],
+       "title": "$2m+m$",
        "answer": [
-        "$13m$"
+        "$3m$"
        ],
-       "explanation": [
-        "$8m+5m=13m$"
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$2m+m$"
        ],
        "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
+       "explanation": [
+        "$2m+m=3m$"
+       ],
+       "expectedErrors": []
       },
       {
-       "version": 2,
-       "id": "clt-coefficient-practice-2",
-       "title": "$6b+b$",
+       "id": "clt-stage-positive-2",
        "tool": "collecting-like-terms",
        "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$6b+b$"
-       ],
+       "title": "$3b+b$",
        "answer": [
-        "$7b$"
+        "$4b$"
        ],
-       "explanation": [
-        "$6b+b=7b$"
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$3b+b$"
        ],
        "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
+       "explanation": [
+        "$3b+b=4b$"
+       ],
+       "expectedErrors": []
       },
       {
-       "version": 2,
-       "id": "clt-coefficient-practice-3",
-       "title": "$12d-7d+d$",
+       "id": "clt-stage-positive-3",
        "tool": "collecting-like-terms",
        "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$12d-7d+d$"
-       ],
+       "title": "$4d+2d$",
        "answer": [
         "$6d$"
        ],
-       "explanation": [
-        "$12d-7d+d=6d$"
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$4d+2d$"
        ],
        "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
+       "explanation": [
+        "$4d+2d=6d$"
+       ],
+       "expectedErrors": []
       },
       {
-       "version": 2,
-       "id": "clt-coefficient-practice-4",
-       "title": "$4f-9f$",
+       "id": "clt-stage-positive-4",
        "tool": "collecting-like-terms",
        "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$4f-9f$"
+       "title": "$6f+3f+f$",
+       "answer": [
+        "$10f$"
        ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$6f+3f+f$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$6f+3f+f=10f$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-positive-5",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$2pq+3pq$",
+       "answer": [
+        "$5pq$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$2pq+3pq$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$2pq+3pq=5pq$"
+       ],
+       "expectedErrors": []
+      }
+     ],
+     "visualiser": false
+    }
+   ],
+   "brief": "Use the last question to discuss whether a product of two letters can count as one term type.",
+   "built": "jr1xwr",
+   "title": "Add the matching terms",
+   "family": "teach"
+  },
+  {
+   "id": "clt-stage-sheet-1",
+   "els": [
+    {
+     "h": 840,
+     "w": 1520,
+     "x": 40,
+     "y": 30,
+     "id": "clt-stage-sheet-1-1",
+     "pin": {
+      "paper": "A4",
+      "title": "Collecting Like Terms · 1. Adding one type of term",
+      "layout": "grid",
+      "borders": false
+     },
+     "cols": 4,
+     "kind": "worksheet",
+     "tool": "collecting-like-terms",
+     "count": 24,
+     "preset": {
+      "sub": "converting",
+      "level": "level1"
+     },
+     "textbook": {
+      "note": "Example: a + a + a = 3a. Count how many copies of the same term you have.",
+      "title": "Collecting Like Terms · 1. Adding one type of term",
+      "blocks": [
+       {
+        "cols": 2,
+        "parts": [
+         "m+m=\\Box m",
+         "t+t+t=\\Box t",
+         "p+p+p+p=\\Box p",
+         "h+h+h+h+h=\\Box h",
+         "v+v",
+         "q+q+q"
+        ],
+        "answers": [
+         "2m",
+         "3t",
+         "4p",
+         "5h",
+         "2v",
+         "3q"
+        ],
+        "instruction": "Write each expression as one term. The first four have a box to fill."
+       },
+       {
+        "cols": 3,
+        "parts": [
+         "2b+b",
+         "3c+c",
+         "4d+d",
+         "a+2a",
+         "k+3k",
+         "w+4w",
+         "2g+2g",
+         "3j+2j",
+         "4n+2n"
+        ],
+        "answers": [
+         "3b",
+         "4c",
+         "5d",
+         "3a",
+         "4k",
+         "5w",
+         "4g",
+         "5j",
+         "6n"
+        ],
+        "instruction": "Add the numbers in front of the matching letters. A letter on its own counts as one."
+       },
+       {
+        "cols": 3,
+        "parts": [
+         "3e+4e",
+         "5u+2u",
+         "2s+6s",
+         "b+b+2b",
+         "2k+k+k",
+         "3z+z+2z",
+         "2f+3f+2f",
+         "4r+2r+r",
+         "5y+2y+3y"
+        ],
+        "answers": [
+         "7e",
+         "7u",
+         "8s",
+         "4b",
+         "4k",
+         "6z",
+         "7f",
+         "7r",
+         "10y"
+        ],
+        "instruction": "Simplify. Add two terms first when there are three."
+       }
+      ],
+      "firstQuestion": 1
+     }
+    }
+   ],
+   "built": "o5a6gr",
+   "title": "Collecting Like Terms · 1. Adding one type of term",
+   "family": "retrieval"
+  },
+  {
+   "id": "clt-stage-two",
+   "els": [
+    {
+     "h": 150,
+     "w": 1400,
+     "x": 100,
+     "y": 330,
+     "id": "clt-stage-two-1",
+     "bold": true,
+     "kind": "text",
+     "size": 96,
+     "text": "Part 1B · Subtracting and negative terms",
+     "align": "center",
+     "colour": "#0f172a",
+     "middle": true
+    }
+   ],
+   "built": "v1bpi4",
+   "title": "Part 1B · Subtracting and negative terms",
+   "family": "structure"
+  },
+  {
+   "id": "clt-stage-rewrite",
+   "els": [
+    {
+     "h": 100,
+     "w": 1400,
+     "x": 100,
+     "y": 60,
+     "id": "clt-stage-rewrite-1",
+     "bold": true,
+     "kind": "text",
+     "size": 64,
+     "text": "Count added and subtracted copies",
+     "colour": "#0f172a"
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 190,
+     "id": "clt-stage-rewrite-2",
+     "kind": "text",
+     "size": 84,
+     "step": 0,
+     "text": "$f+f+f+f-f-f$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 363,
+     "id": "clt-stage-rewrite-3",
+     "kind": "text",
+     "size": 80,
+     "step": 1,
+     "text": "$=4f-2f$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 536,
+     "id": "clt-stage-rewrite-4",
+     "kind": "text",
+     "size": 84,
+     "step": 2,
+     "text": "$=2f$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#15803d",
+     "middle": true
+    },
+    {
+     "h": 65,
+     "w": 1400,
+     "x": 100,
+     "y": 735,
+     "id": "clt-stage-rewrite-5",
+     "kind": "text",
+     "size": 43,
+     "step": 2,
+     "text": "Write the four added copies as $4f$ and the two subtracted copies as $-2f$.",
+     "align": "center",
+     "colour": "#64748b",
+     "middle": true
+    }
+   ],
+   "built": "10wo02w",
+   "title": "Count added and subtracted copies",
+   "family": "teach"
+  },
+  {
+   "id": "clt-stage-positive-difference",
+   "els": [
+    {
+     "h": 100,
+     "w": 1400,
+     "x": 100,
+     "y": 60,
+     "id": "clt-stage-positive-difference-1",
+     "bold": true,
+     "kind": "text",
+     "size": 64,
+     "text": "Subtract and stay above zero",
+     "colour": "#0f172a"
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 190,
+     "id": "clt-stage-positive-difference-2",
+     "kind": "text",
+     "size": 84,
+     "step": 0,
+     "text": "$6m-2m$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 363,
+     "id": "clt-stage-positive-difference-3",
+     "kind": "text",
+     "size": 80,
+     "step": 1,
+     "text": "$6-2=4$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 536,
+     "id": "clt-stage-positive-difference-4",
+     "kind": "text",
+     "size": 84,
+     "step": 2,
+     "text": "$=4m$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#15803d",
+     "middle": true
+    },
+    {
+     "h": 65,
+     "w": 1400,
+     "x": 100,
+     "y": 735,
+     "id": "clt-stage-positive-difference-5",
+     "kind": "text",
+     "size": 43,
+     "step": 2,
+     "text": "Start at 6 and move 2 places left. Four copies remain.",
+     "align": "center",
+     "colour": "#64748b",
+     "middle": true
+    }
+   ],
+   "built": "155s1iy",
+   "title": "Subtract and stay above zero",
+   "family": "teach"
+  },
+  {
+   "id": "clt-stage-zero",
+   "els": [
+    {
+     "h": 100,
+     "w": 1400,
+     "x": 100,
+     "y": 60,
+     "id": "clt-stage-zero-1",
+     "bold": true,
+     "kind": "text",
+     "size": 64,
+     "text": "Subtract and land on zero",
+     "colour": "#0f172a"
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 190,
+     "id": "clt-stage-zero-2",
+     "kind": "text",
+     "size": 84,
+     "step": 0,
+     "text": "$5t-5t$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 363,
+     "id": "clt-stage-zero-3",
+     "kind": "text",
+     "size": 80,
+     "step": 1,
+     "text": "$5-5=0$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 536,
+     "id": "clt-stage-zero-4",
+     "kind": "text",
+     "size": 84,
+     "step": 2,
+     "text": "$=0$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#15803d",
+     "middle": true
+    },
+    {
+     "h": 65,
+     "w": 1400,
+     "x": 100,
+     "y": 735,
+     "id": "clt-stage-zero-5",
+     "kind": "text",
+     "size": 43,
+     "step": 2,
+     "text": "All five copies cancel. Write $0$.",
+     "align": "center",
+     "colour": "#64748b",
+     "middle": true
+    }
+   ],
+   "built": "1klim3x",
+   "title": "Subtract and land on zero",
+   "family": "teach"
+  },
+  {
+   "id": "clt-stage-cross-zero",
+   "els": [
+    {
+     "h": 100,
+     "w": 1400,
+     "x": 100,
+     "y": 60,
+     "id": "clt-stage-cross-zero-1",
+     "bold": true,
+     "kind": "text",
+     "size": 64,
+     "text": "Subtract and pass through zero",
+     "colour": "#0f172a"
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 176,
+     "id": "clt-stage-cross-zero-2",
+     "kind": "text",
+     "size": 80,
+     "step": 0,
+     "text": "$3x-8x$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 0,
+     "w": 1100,
+     "x": 250,
+     "y": 540,
+     "id": "clt-stage-cross-zero-3",
+     "kind": "line",
+     "width": 4
+    },
+    {
+     "h": 38,
+     "w": 0,
+     "x": 250,
+     "y": 520,
+     "id": "clt-stage-cross-zero-4",
+     "kind": "line",
+     "width": 4
+    },
+    {
+     "h": 54,
+     "w": 80,
+     "x": 210,
+     "y": 570,
+     "id": "clt-stage-cross-zero-5",
+     "kind": "text",
+     "size": 40,
+     "text": "$-6$",
+     "align": "center",
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 38,
+     "w": 0,
+     "x": 360,
+     "y": 520,
+     "id": "clt-stage-cross-zero-6",
+     "kind": "line",
+     "width": 4
+    },
+    {
+     "h": 54,
+     "w": 80,
+     "x": 320,
+     "y": 570,
+     "id": "clt-stage-cross-zero-7",
+     "kind": "text",
+     "size": 40,
+     "text": "$-5$",
+     "align": "center",
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 38,
+     "w": 0,
+     "x": 470,
+     "y": 520,
+     "id": "clt-stage-cross-zero-8",
+     "kind": "line",
+     "width": 4
+    },
+    {
+     "h": 54,
+     "w": 80,
+     "x": 430,
+     "y": 570,
+     "id": "clt-stage-cross-zero-9",
+     "kind": "text",
+     "size": 40,
+     "text": "$-4$",
+     "align": "center",
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 38,
+     "w": 0,
+     "x": 580,
+     "y": 520,
+     "id": "clt-stage-cross-zero-10",
+     "kind": "line",
+     "width": 4
+    },
+    {
+     "h": 54,
+     "w": 80,
+     "x": 540,
+     "y": 570,
+     "id": "clt-stage-cross-zero-11",
+     "kind": "text",
+     "size": 40,
+     "text": "$-3$",
+     "align": "center",
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 38,
+     "w": 0,
+     "x": 690,
+     "y": 520,
+     "id": "clt-stage-cross-zero-12",
+     "kind": "line",
+     "width": 4
+    },
+    {
+     "h": 54,
+     "w": 80,
+     "x": 650,
+     "y": 570,
+     "id": "clt-stage-cross-zero-13",
+     "kind": "text",
+     "size": 40,
+     "text": "$-2$",
+     "align": "center",
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 38,
+     "w": 0,
+     "x": 800,
+     "y": 520,
+     "id": "clt-stage-cross-zero-14",
+     "kind": "line",
+     "width": 4
+    },
+    {
+     "h": 54,
+     "w": 80,
+     "x": 760,
+     "y": 570,
+     "id": "clt-stage-cross-zero-15",
+     "kind": "text",
+     "size": 40,
+     "text": "$-1$",
+     "align": "center",
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 38,
+     "w": 0,
+     "x": 910,
+     "y": 520,
+     "id": "clt-stage-cross-zero-16",
+     "kind": "line",
+     "width": 4
+    },
+    {
+     "h": 54,
+     "w": 80,
+     "x": 870,
+     "y": 570,
+     "id": "clt-stage-cross-zero-17",
+     "kind": "text",
+     "size": 40,
+     "text": "$0$",
+     "align": "center",
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 38,
+     "w": 0,
+     "x": 1020,
+     "y": 520,
+     "id": "clt-stage-cross-zero-18",
+     "kind": "line",
+     "width": 4
+    },
+    {
+     "h": 54,
+     "w": 80,
+     "x": 980,
+     "y": 570,
+     "id": "clt-stage-cross-zero-19",
+     "kind": "text",
+     "size": 40,
+     "text": "$1$",
+     "align": "center",
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 38,
+     "w": 0,
+     "x": 1130,
+     "y": 520,
+     "id": "clt-stage-cross-zero-20",
+     "kind": "line",
+     "width": 4
+    },
+    {
+     "h": 54,
+     "w": 80,
+     "x": 1090,
+     "y": 570,
+     "id": "clt-stage-cross-zero-21",
+     "kind": "text",
+     "size": 40,
+     "text": "$2$",
+     "align": "center",
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 38,
+     "w": 0,
+     "x": 1240,
+     "y": 520,
+     "id": "clt-stage-cross-zero-22",
+     "kind": "line",
+     "width": 4
+    },
+    {
+     "h": 54,
+     "w": 80,
+     "x": 1200,
+     "y": 570,
+     "id": "clt-stage-cross-zero-23",
+     "kind": "text",
+     "size": 40,
+     "text": "$3$",
+     "align": "center",
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 38,
+     "w": 0,
+     "x": 1350,
+     "y": 520,
+     "id": "clt-stage-cross-zero-24",
+     "kind": "line",
+     "width": 4
+    },
+    {
+     "h": 54,
+     "w": 80,
+     "x": 1310,
+     "y": 570,
+     "id": "clt-stage-cross-zero-25",
+     "kind": "text",
+     "size": 40,
+     "text": "$4$",
+     "align": "center",
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 0,
+     "w": -330,
+     "x": 1240,
+     "y": 482,
+     "id": "clt-stage-cross-zero-26",
+     "kind": "line",
+     "step": 1,
+     "arrow": true,
+     "width": 8,
+     "colour": "#1d4ed8"
+    },
+    {
+     "h": 52,
+     "w": 330,
+     "x": 910,
+     "y": 420,
+     "id": "clt-stage-cross-zero-27",
+     "kind": "text",
+     "size": 37,
+     "step": 1,
+     "text": "3 left to reach 0",
+     "align": "center",
+     "colour": "#1d4ed8",
+     "middle": true
+    },
+    {
+     "h": 0,
+     "w": -550,
+     "x": 910,
+     "y": 482,
+     "id": "clt-stage-cross-zero-28",
+     "kind": "line",
+     "step": 2,
+     "arrow": true,
+     "width": 8,
+     "colour": "#15803d"
+    },
+    {
+     "h": 52,
+     "w": 550,
+     "x": 360,
+     "y": 420,
+     "id": "clt-stage-cross-zero-29",
+     "kind": "text",
+     "size": 37,
+     "step": 2,
+     "text": "5 more left to reach −5",
+     "align": "center",
+     "colour": "#15803d",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 680,
+     "id": "clt-stage-cross-zero-30",
+     "kind": "text",
+     "size": 85,
+     "step": 3,
+     "text": "$=-5x$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#15803d",
+     "middle": true
+    }
+   ],
+   "brief": "Start at 3. Of the 8 places to move left, 3 take you to zero and 5 more take you to negative 5.",
+   "built": "syb1wh",
+   "title": "Subtract and pass through zero",
+   "family": "teach"
+  },
+  {
+   "id": "clt-stage-crossing",
+   "els": [
+    {
+     "h": 852,
+     "w": 1504,
+     "x": 48,
+     "y": 24,
+     "id": "clt-stage-crossing-1",
+     "kind": "questions",
+     "size": 56,
+     "items": [
+      {
+       "id": "clt-stage-crossing-1",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$r+r+r+r-r-r$",
+       "answer": [
+        "$2r$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$r+r+r+r-r-r$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$r+r+r+r-r-r=4r-2r=2r$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-crossing-2",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$5b-2b$",
+       "answer": [
+        "$3b$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$5b-2b$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$5b-2b=3b$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-crossing-3",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$4n-4n$",
+       "answer": [
+        "$0$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$4n-4n$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$4n-4n=0$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-crossing-4",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$2z-5z$",
+       "answer": [
+        "$-3z$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$2z-5z$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$2z-5z=-3z$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-crossing-5",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$4h-9h$",
+       "answer": [
+        "$-5h$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$4h-9h$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$4h-9h=-5h$"
+       ],
+       "expectedErrors": []
+      }
+     ],
+     "visualiser": false
+    }
+   ],
+   "brief": "Read the subtraction as a move left. Include a zero result before crossing zero.",
+   "built": "1k5qtf9",
+   "title": "Stay positive, reach zero, go below zero",
+   "family": "teach"
+  },
+  {
+   "id": "clt-stage-add-negative",
+   "els": [
+    {
+     "h": 100,
+     "w": 1400,
+     "x": 100,
+     "y": 60,
+     "id": "clt-stage-add-negative-1",
+     "bold": true,
+     "kind": "text",
+     "size": 64,
+     "text": "Adding a negative term",
+     "colour": "#0f172a"
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 190,
+     "id": "clt-stage-add-negative-2",
+     "kind": "text",
+     "size": 84,
+     "step": 0,
+     "text": "$-3x+(-2x)$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 363,
+     "id": "clt-stage-add-negative-3",
+     "kind": "text",
+     "size": 80,
+     "step": 1,
+     "text": "$=-3x-2x$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 536,
+     "id": "clt-stage-add-negative-4",
+     "kind": "text",
+     "size": 84,
+     "step": 2,
+     "text": "$=-5x$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#15803d",
+     "middle": true
+    },
+    {
+     "h": 65,
+     "w": 1400,
+     "x": 100,
+     "y": 735,
+     "id": "clt-stage-add-negative-5",
+     "kind": "text",
+     "size": 43,
+     "step": 2,
+     "text": "Start at negative 3. Adding negative 2 moves 2 places left.",
+     "align": "center",
+     "colour": "#64748b",
+     "middle": true
+    }
+   ],
+   "built": "2fh8fy",
+   "title": "Adding a negative term",
+   "family": "teach"
+  },
+  {
+   "id": "clt-stage-start-negative",
+   "els": [
+    {
+     "h": 100,
+     "w": 1400,
+     "x": 100,
+     "y": 60,
+     "id": "clt-stage-start-negative-1",
+     "bold": true,
+     "kind": "text",
+     "size": 64,
+     "text": "Adding a positive from below zero",
+     "colour": "#0f172a"
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 190,
+     "id": "clt-stage-start-negative-2",
+     "kind": "text",
+     "size": 84,
+     "step": 0,
+     "text": "$-2r+5r$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 363,
+     "id": "clt-stage-start-negative-3",
+     "kind": "text",
+     "size": 80,
+     "step": 1,
+     "text": "$-2+2=0\\qquad 0+3=3$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 536,
+     "id": "clt-stage-start-negative-4",
+     "kind": "text",
+     "size": 84,
+     "step": 2,
+     "text": "$=3r$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#15803d",
+     "middle": true
+    },
+    {
+     "h": 65,
+     "w": 1400,
+     "x": 100,
+     "y": 735,
+     "id": "clt-stage-start-negative-5",
+     "kind": "text",
+     "size": 43,
+     "step": 2,
+     "text": "Move right from negative 2. Two places take you to zero, then three more take you to 3.",
+     "align": "center",
+     "colour": "#64748b",
+     "middle": true
+    }
+   ],
+   "built": "1y0ag7b",
+   "title": "Adding a positive from below zero",
+   "family": "teach"
+  },
+  {
+   "id": "clt-stage-leading-negative",
+   "els": [
+    {
+     "h": 852,
+     "w": 1504,
+     "x": 48,
+     "y": 24,
+     "id": "clt-stage-leading-negative-1",
+     "kind": "questions",
+     "size": 56,
+     "items": [
+      {
+       "id": "clt-stage-leading-negative-1",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$-b+(-b)$",
+       "answer": [
+        "$-2b$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$-b+(-b)$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$-b-b=-2b$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-leading-negative-2",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$-2f+(-3f)$",
        "answer": [
         "$-5f$"
        ],
-       "explanation": [
-        "$4f-9f=-5f$"
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$-2f+(-3f)$"
        ],
        "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
+       "explanation": [
+        "$-2f-3f=-5f$"
+       ],
+       "expectedErrors": []
       },
       {
-       "version": 2,
-       "id": "clt-coefficient-practice-5",
-       "title": "$-3k-5k+k$",
+       "id": "clt-stage-leading-negative-3",
        "tool": "collecting-like-terms",
        "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$-3k-5k+k$"
-       ],
+       "title": "$-4k-2k$",
        "answer": [
-        "$-7k$"
+        "$-6k$"
        ],
-       "explanation": [
-        "$-3k-5k+k=-7k$"
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$-4k-2k$"
        ],
        "rationale": "",
-       "expectedErrors": [],
+       "explanation": [
+        "$-4k-2k=-6k$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-leading-negative-4",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$-5d+2d$",
+       "answer": [
+        "$-3d$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
        "followUp": "",
-       "status": "ready"
+       "question": [
+        "$-5d+2d$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$-5d+2d=-3d$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-leading-negative-5",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$-4w+4w$",
+       "answer": [
+        "$0$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$-4w+4w$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$-4w+4w=0$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-leading-negative-6",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$-3e+6e$",
+       "answer": [
+        "$3e$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$-3e+6e$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$-3e+6e=3e$"
+       ],
+       "expectedErrors": []
       }
      ],
-     "id": "clt-coefficient-practice-1",
      "visualiser": false
     }
    ],
-   "brief": "Move from positive coefficients to an implied 1, subtraction and a leading negative term.",
-   "built": "hpb6o4"
+   "brief": "Compare adding a negative term with adding a positive term.",
+   "built": "oo58cl",
+   "title": "Start with a negative term",
+   "family": "teach"
   },
   {
-   "id": "clt-worksheet-linear",
-   "family": "structure",
-   "title": "Worksheet · Question 1(a–t)",
+   "id": "clt-stage-sheet-2",
    "els": [
     {
-     "kind": "text",
+     "h": 840,
+     "w": 1520,
+     "x": 40,
+     "y": 30,
+     "id": "clt-stage-sheet-2-1",
+     "pin": {
+      "paper": "A4",
+      "title": "Collecting Like Terms · 2. Subtracting and negative terms",
+      "layout": "grid",
+      "borders": false
+     },
+     "cols": 4,
+     "kind": "worksheet",
+     "tool": "collecting-like-terms",
+     "count": 24,
+     "preset": {
+      "sub": "converting",
+      "level": "level1"
+     },
+     "textbook": {
+      "note": "Example: a + a + a − a − a = 3a − 2a = a. Count added and subtracted copies separately.",
+      "title": "Collecting Like Terms · 2. Subtracting and negative terms",
+      "blocks": [
+       {
+        "cols": 2,
+        "parts": [
+         "n+n+n-n=3n-n=\\Box",
+         "p+p+p+p-p-p=4p-2p=\\Box",
+         "s+s+s-s-s=\\Box s-\\Box s",
+         "h+h+h+h-h",
+         "k+k+k+k-k-k-k",
+         "w+w-w-w"
+        ],
+        "answers": [
+         "2n",
+         "2p",
+         "s",
+         "3h",
+         "k",
+         "0"
+        ],
+        "instruction": "Complete the rewrite, then simplify. In (d) to (f), do the rewrite yourself."
+       },
+       {
+        "cols": 3,
+        "parts": [
+         "4m-m",
+         "5e-2e",
+         "7t-3t",
+         "2p-2p",
+         "4c-4c",
+         "6d-6d",
+         "2h-3h",
+         "3g-5g",
+         "4u-7u"
+        ],
+        "answers": [
+         "3m",
+         "3e",
+         "4t",
+         "0",
+         "0",
+         "0",
+         "-h",
+         "-2g",
+         "-3u"
+        ],
+        "instruction": "Simplify. First the answer stays positive, then it reaches zero, then it goes below zero."
+       },
+       {
+        "cols": 3,
+        "parts": [
+         "-a+(-a)",
+         "-2b+(-b)",
+         "-2c+(-3c)",
+         "-3d-2d",
+         "-4f-f",
+         "-5j-3j",
+         "-4q+2q",
+         "-3r+3r",
+         "-2v+5v"
+        ],
+        "answers": [
+         "-2a",
+         "-3b",
+         "-5c",
+         "-5d",
+         "-5f",
+         "-8j",
+         "-2q",
+         "0",
+         "3v"
+        ],
+        "instruction": "Simplify. Adding a negative moves left. Adding a positive moves right."
+       }
+      ],
+      "firstQuestion": 4
+     }
+    }
+   ],
+   "built": "1z05751",
+   "title": "Collecting Like Terms · 2. Subtracting and negative terms",
+   "family": "retrieval"
+  },
+  {
+   "id": "clt-stage-three",
+   "els": [
+    {
+     "h": 150,
+     "w": 1400,
      "x": 100,
      "y": 330,
-     "w": 1400,
-     "h": 150,
-     "text": "Worksheet · Question 1(a–t)",
+     "id": "clt-stage-three-1",
+     "bold": true,
+     "kind": "text",
      "size": 96,
+     "text": "Part 2A · Circling different types",
+     "align": "center",
      "colour": "#0f172a",
-     "bold": true,
-     "align": "center",
-     "middle": true,
-     "id": "clt-worksheet-linear-1"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 500,
-     "w": 1400,
-     "h": 80,
-     "text": "Simplify the repeated terms and the terms with coefficients.",
-     "size": 48,
-     "colour": "#64748b",
-     "align": "center",
-     "id": "clt-worksheet-linear-2"
+     "middle": true
     }
    ],
-   "built": "21b736"
+   "built": "hzmhaw",
+   "title": "Part 2A · Circling different types",
+   "family": "structure"
   },
   {
-   "id": "clt-powers-section",
-   "family": "structure",
-   "title": "When terms have powers",
+   "id": "clt-stage-single",
    "els": [
     {
-     "kind": "text",
-     "x": 100,
-     "y": 330,
+     "h": 100,
      "w": 1400,
-     "h": 150,
-     "text": "When terms have powers",
-     "size": 96,
-     "colour": "#0f172a",
-     "bold": true,
-     "align": "center",
-     "middle": true,
-     "id": "clt-powers-section-1"
-    }
-   ],
-   "built": "xarb8c"
-  },
-  {
-   "id": "clt-squared",
-   "family": "teach",
-   "title": "Collecting squared terms",
-   "els": [
-    {
-     "kind": "text",
      "x": 100,
      "y": 60,
-     "w": 1400,
-     "h": 100,
-     "text": "Collecting squared terms",
+     "id": "clt-stage-single-1",
+     "bold": true,
+     "kind": "text",
      "size": 64,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "clt-squared-1"
+     "text": "Circle matching terms",
+     "colour": "#0f172a"
     },
     {
-     "kind": "text",
-     "x": 100,
-     "y": 190,
-     "w": 1400,
      "h": 120,
-     "text": "$6w^2-w^2+3w^2$",
-     "size": 84,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "clt-squared-2"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 363,
-     "w": 1400,
-     "h": 120,
-     "text": "$=(6-1+3)w^2$",
-     "size": 80,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 1,
-     "id": "clt-squared-3"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 536,
-     "w": 1400,
-     "h": 120,
-     "text": "$=8w^2$",
-     "size": 84,
-     "colour": "#15803d",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 2,
-     "id": "clt-squared-4"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 735,
-     "w": 1400,
-     "h": 65,
-     "text": "The power stays 2. Only the coefficient changes.",
-     "size": 43,
-     "colour": "#64748b",
-     "align": "center",
-     "middle": true,
-     "step": 2,
-     "id": "clt-squared-5"
-    }
-   ],
-   "built": "5tfso8"
-  },
-  {
-   "id": "clt-powers",
-   "family": "teach",
-   "title": "Collecting terms with powers",
-   "els": [
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 60,
-     "w": 1400,
-     "h": 100,
-     "text": "Collecting terms with powers",
-     "size": 64,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "clt-powers-1"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 190,
-     "w": 1400,
-     "h": 120,
-     "text": "$2x^2+3x+x^2$",
-     "size": 84,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "clt-powers-2"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 363,
-     "w": 1400,
-     "h": 120,
-     "text": "$=(2+1)x^2+3x$",
-     "size": 80,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 1,
-     "id": "clt-powers-3"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 536,
-     "w": 1400,
-     "h": 120,
-     "text": "$=3x^2+3x$",
-     "size": 84,
-     "colour": "#15803d",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 2,
-     "id": "clt-powers-4"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 735,
-     "w": 1400,
-     "h": 65,
-     "text": "Collect the squared terms. Keep the $x$ term separate.",
-     "size": 43,
-     "colour": "#64748b",
-     "align": "center",
-     "middle": true,
-     "step": 2,
-     "id": "clt-powers-5"
-    }
-   ],
-   "built": "1vlyv9x"
-  },
-  {
-   "id": "clt-powers-practice",
-   "family": "teach",
-   "title": "Same letter, check the power",
-   "els": [
-    {
-     "kind": "questions",
-     "x": 48,
-     "y": 24,
-     "w": 1504,
-     "h": 852,
-     "size": 56,
-     "items": [
-      {
-       "version": 2,
-       "id": "clt-powers-practice-1",
-       "title": "$z^2+z^2+z^2$",
-       "tool": "collecting-like-terms",
-       "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$z^2+z^2+z^2$"
-       ],
-       "answer": [
-        "$3z^2$"
-       ],
-       "explanation": [
-        "$z^2+z^2+z^2=3z^2$"
-       ],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "clt-powers-practice-2",
-       "title": "$9p^2-4p^2$",
-       "tool": "collecting-like-terms",
-       "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$9p^2-4p^2$"
-       ],
-       "answer": [
-        "$5p^2$"
-       ],
-       "explanation": [
-        "$9p^2-4p^2=5p^2$"
-       ],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "clt-powers-practice-3",
-       "title": "$5t^2+2t-t^2$",
-       "tool": "collecting-like-terms",
-       "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$5t^2+2t-t^2$"
-       ],
-       "answer": [
-        "$4t^2+2t$"
-       ],
-       "explanation": [
-        "$5t^2-t^2=4t^2$",
-        "$4t^2+2t$"
-       ],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "clt-powers-practice-4",
-       "title": "$3m+4m^2-5m+m^2$",
-       "tool": "collecting-like-terms",
-       "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$3m+4m^2-5m+m^2$"
-       ],
-       "answer": [
-        "$-2m+5m^2$"
-       ],
-       "explanation": [
-        "$3m-5m=-2m$",
-        "$4m^2+m^2=5m^2$",
-        "$-2m+5m^2$"
-       ],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "clt-powers-practice-5",
-       "title": "$7k^3+k^2-7k^3$",
-       "tool": "collecting-like-terms",
-       "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$7k^3+k^2-7k^3$"
-       ],
-       "answer": [
-        "$k^2$"
-       ],
-       "explanation": [
-        "$7k^3-7k^3=0$",
-        "$k^2$"
-       ],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      }
-     ],
-     "id": "clt-powers-practice-1",
-     "visualiser": false
-    }
-   ],
-   "brief": "Distinguish the coefficient from the exponent. Keep groups for different powers separate, even if one group cancels.",
-   "built": "113uz3l"
-  },
-  {
-   "id": "clt-product",
-   "family": "teach",
-   "title": "When a term has two letters",
-   "els": [
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 60,
-     "w": 1400,
-     "h": 100,
-     "text": "When a term has two letters",
-     "size": 64,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "clt-product-1"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 190,
-     "w": 1400,
-     "h": 120,
-     "text": "$2pq+pq-5pq$",
-     "size": 84,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "clt-product-2"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 363,
-     "w": 1400,
-     "h": 120,
-     "text": "$=(2+1-5)pq$",
-     "size": 80,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 1,
-     "id": "clt-product-3"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 536,
-     "w": 1400,
-     "h": 120,
-     "text": "$=-2pq$",
-     "size": 84,
-     "colour": "#15803d",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 2,
-     "id": "clt-product-4"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 735,
-     "w": 1400,
-     "h": 65,
-     "text": "The variable part is the whole product $pq$.",
-     "size": 43,
-     "colour": "#64748b",
-     "align": "center",
-     "middle": true,
-     "step": 2,
-     "id": "clt-product-5"
-    }
-   ],
-   "built": "185s0m4"
-  },
-  {
-   "id": "clt-worksheet-powers",
-   "family": "structure",
-   "title": "Worksheet · Question 1(u–z) and Question 2",
-   "els": [
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 330,
-     "w": 1400,
-     "h": 150,
-     "text": "Worksheet · Question 1(u–z) and Question 2",
-     "size": 96,
-     "colour": "#0f172a",
-     "bold": true,
-     "align": "center",
-     "middle": true,
-     "id": "clt-worksheet-powers-1"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 500,
-     "w": 1400,
-     "h": 80,
-     "text": "Keep the power or product of letters. Check the signs of the coefficients.",
-     "size": 48,
-     "colour": "#64748b",
-     "align": "center",
-     "id": "clt-worksheet-powers-2"
-    }
-   ],
-   "built": "1l33snp"
-  },
-  {
-   "id": "clt-variables",
-   "family": "structure",
-   "title": "Collecting different variables",
-   "els": [
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 330,
-     "w": 1400,
-     "h": 150,
-     "text": "Collecting different variables",
-     "size": 96,
-     "colour": "#0f172a",
-     "bold": true,
-     "align": "center",
-     "middle": true,
-     "id": "clt-variables-1"
-    }
-   ],
-   "built": "dr2q8g"
-  },
-  {
-   "id": "clt-circle-groups",
-   "family": "teach",
-   "title": "Collect one group at a time",
-   "brief": "Reveal the two blue circles first. Collect those terms. Then identify the remaining green term and keep its sign in the answer.",
-   "els": [
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 60,
-     "w": 1400,
-     "h": 100,
-     "text": "Collect one group at a time",
-     "size": 64,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "clt-circle-groups-1"
-    },
-    {
-     "kind": "text",
-     "x": 420,
-     "y": 180,
-     "w": 200,
-     "h": 120,
-     "text": "$2x$",
-     "size": 85,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "clt-circle-groups-2"
-    },
-    {
-     "kind": "text",
-     "x": 650,
-     "y": 180,
-     "w": 270,
-     "h": 120,
-     "text": "$+4y$",
-     "size": 85,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "clt-circle-groups-3"
-    },
-    {
-     "kind": "text",
-     "x": 950,
-     "y": 180,
-     "w": 250,
-     "h": 120,
-     "text": "$+3x$",
-     "size": 85,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "clt-circle-groups-4"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 421,
-     "y": 179,
-     "w": 198,
-     "h": 119,
-     "stroke": "#1d4ed8",
-     "strokeWidth": 6,
-     "step": 1,
-     "id": "clt-circle-groups-5"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 951,
-     "y": 179,
-     "w": 248,
-     "h": 119,
-     "stroke": "#1d4ed8",
-     "strokeWidth": 6,
-     "step": 1,
-     "id": "clt-circle-groups-6"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 337,
-     "w": 1400,
-     "h": 120,
-     "text": "$2x+3x=5x$",
-     "size": 78,
-     "colour": "#1d4ed8",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 2,
-     "id": "clt-circle-groups-7"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 651,
-     "y": 179,
-     "w": 268,
-     "h": 119,
-     "stroke": "#15803d",
-     "strokeWidth": 6,
-     "step": 3,
-     "id": "clt-circle-groups-8"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 489,
-     "w": 1400,
-     "h": 65,
-     "text": "There is one $y$ term, so keep $+4y$.",
-     "size": 43,
-     "colour": "#64748b",
-     "align": "center",
-     "middle": true,
-     "step": 3,
-     "id": "clt-circle-groups-9"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 587,
-     "w": 1400,
-     "h": 120,
-     "text": "$=5x+4y$",
-     "size": 89,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 4,
-     "id": "clt-circle-groups-10"
-    }
-   ],
-   "built": "1mu0rdz"
-  },
-  {
-   "id": "clt-circle-signs",
-   "family": "teach",
-   "title": "Keep the sign with each term",
-   "brief": "Circle the signs with their terms. Reveal and collect the blue group, then do the same with the green group.",
-   "els": [
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 60,
-     "w": 1400,
-     "h": 100,
-     "text": "Keep the sign with each term",
-     "size": 64,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "clt-circle-signs-1"
-    },
-    {
-     "kind": "text",
-     "x": 280,
-     "y": 180,
-     "w": 170,
-     "h": 120,
-     "text": "$4a$",
-     "size": 83,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "clt-circle-signs-2"
-    },
-    {
-     "kind": "text",
-     "x": 490,
-     "y": 180,
-     "w": 240,
-     "h": 120,
-     "text": "$-2b$",
-     "size": 83,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "clt-circle-signs-3"
-    },
-    {
-     "kind": "text",
-     "x": 770,
-     "y": 180,
-     "w": 240,
-     "h": 120,
-     "text": "$+3a$",
-     "size": 83,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "clt-circle-signs-4"
-    },
-    {
-     "kind": "text",
-     "x": 1050,
-     "y": 180,
-     "w": 240,
-     "h": 120,
-     "text": "$+5b$",
-     "size": 83,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "clt-circle-signs-5"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 281,
-     "y": 179,
-     "w": 168,
-     "h": 119,
-     "stroke": "#1d4ed8",
-     "strokeWidth": 6,
-     "step": 1,
-     "id": "clt-circle-signs-6"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 771,
-     "y": 179,
-     "w": 238,
-     "h": 119,
-     "stroke": "#1d4ed8",
-     "strokeWidth": 6,
-     "step": 1,
-     "id": "clt-circle-signs-7"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 337,
-     "w": 1400,
-     "h": 120,
-     "text": "$4a+3a=7a$",
-     "size": 77,
-     "colour": "#1d4ed8",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 2,
-     "id": "clt-circle-signs-8"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 491,
-     "y": 179,
-     "w": 238,
-     "h": 119,
-     "stroke": "#15803d",
-     "strokeWidth": 6,
-     "step": 3,
-     "id": "clt-circle-signs-9"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1051,
-     "y": 179,
-     "w": 238,
-     "h": 119,
-     "stroke": "#15803d",
-     "strokeWidth": 6,
-     "step": 3,
-     "id": "clt-circle-signs-10"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 478,
-     "w": 1400,
-     "h": 120,
-     "text": "$-2b+5b=3b$",
-     "size": 77,
-     "colour": "#15803d",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 4,
-     "id": "clt-circle-signs-11"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 620,
-     "w": 1400,
-     "h": 120,
-     "text": "$=7a+3b$",
-     "size": 89,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 5,
-     "id": "clt-circle-signs-12"
-    }
-   ],
-   "built": "110lx1s"
-  },
-  {
-   "id": "clt-whiteboards",
-   "family": "teach",
-   "title": "Collecting different variables",
-   "els": [
-    {
-     "kind": "questions",
-     "x": 48,
-     "y": 24,
-     "w": 1504,
-     "h": 852,
-     "size": 56,
-     "items": [
-      {
-       "version": 2,
-       "id": "clt-whiteboards-1",
-       "title": "$6x+2y+x$",
-       "tool": "collecting-like-terms",
-       "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$6x+2y+x$"
-       ],
-       "answer": [
-        "$7x+2y$"
-       ],
-       "explanation": [
-        "$6x+x=7x$",
-        "$7x+2y$"
-       ],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "clt-whiteboards-2",
-       "title": "$4a+3b+2a+5b$",
-       "tool": "collecting-like-terms",
-       "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$4a+3b+2a+5b$"
-       ],
-       "answer": [
-        "$6a+8b$"
-       ],
-       "explanation": [
-        "$4a+2a=6a$",
-        "$3b+5b=8b$",
-        "$6a+8b$"
-       ],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "clt-whiteboards-3",
-       "title": "$8m-2n-3m+n$",
-       "tool": "collecting-like-terms",
-       "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$8m-2n-3m+n$"
-       ],
-       "answer": [
-        "$5m-n$"
-       ],
-       "explanation": [
-        "$8m-3m=5m$",
-        "$-2n+n=-n$",
-        "$5m-n$"
-       ],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "clt-whiteboards-4",
-       "title": "$2p-6q-5p+4q$",
-       "tool": "collecting-like-terms",
-       "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$2p-6q-5p+4q$"
-       ],
-       "answer": [
-        "$-3p-2q$"
-       ],
-       "explanation": [
-        "$2p-5p=-3p$",
-        "$-6q+4q=-2q$",
-        "$-3p-2q$"
-       ],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      },
-      {
-       "version": 2,
-       "id": "clt-whiteboards-5",
-       "title": "$7r-3s-7r+6s$",
-       "tool": "collecting-like-terms",
-       "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$7r-3s-7r+6s$"
-       ],
-       "answer": [
-        "$3s$"
-       ],
-       "explanation": [
-        "$7r-7r=0$",
-        "$-3s+6s=3s$",
-        "$3s$"
-       ],
-       "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
-      }
-     ],
-     "id": "clt-whiteboards-1",
-     "visualiser": false
-    }
-   ],
-   "brief": "Circle the first group and simplify it before circling the next. Include each sign. One group disappears in the final question.",
-   "built": "mmskpv"
-  },
-  {
-   "id": "clt-constants",
-   "family": "teach",
-   "title": "Collecting constants",
-   "brief": "Circle the terms and their signs. Reveal one group and simplify it before moving to the next.",
-   "els": [
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 60,
-     "w": 1400,
-     "h": 100,
-     "text": "Collecting constants",
-     "size": 64,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "clt-constants-1"
-    },
-    {
-     "kind": "text",
-     "x": 352,
-     "y": 170,
      "w": 224,
-     "h": 120,
-     "text": "$5x$",
-     "size": 77,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "clt-constants-2"
-    },
-    {
-     "kind": "text",
-     "x": 576,
-     "y": 170,
-     "w": 224,
-     "h": 120,
-     "text": "$+7$",
-     "size": 77,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "clt-constants-3"
-    },
-    {
-     "kind": "text",
-     "x": 800,
-     "y": 170,
-     "w": 224,
-     "h": 120,
-     "text": "$-2x$",
-     "size": 77,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "clt-constants-4"
-    },
-    {
-     "kind": "text",
-     "x": 1024,
-     "y": 170,
-     "w": 224,
-     "h": 120,
-     "text": "$-4$",
-     "size": 77,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "clt-constants-5"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 370,
-     "y": 171,
-     "w": 188,
-     "h": 118,
-     "stroke": "#1d4ed8",
-     "strokeWidth": 6,
-     "step": 1,
-     "id": "clt-constants-6"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 818,
-     "y": 171,
-     "w": 188,
-     "h": 118,
-     "stroke": "#1d4ed8",
-     "strokeWidth": 6,
-     "step": 1,
-     "id": "clt-constants-7"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 307,
-     "w": 1400,
-     "h": 120,
-     "text": "$5x-2x=3x$",
-     "size": 73,
-     "colour": "#1d4ed8",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 2,
-     "id": "clt-constants-8"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 594,
-     "y": 171,
-     "w": 188,
-     "h": 118,
-     "stroke": "#15803d",
-     "strokeWidth": 6,
-     "step": 3,
-     "id": "clt-constants-9"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1042,
-     "y": 171,
-     "w": 188,
-     "h": 118,
-     "stroke": "#15803d",
-     "strokeWidth": 6,
-     "step": 3,
-     "id": "clt-constants-10"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 427,
-     "w": 1400,
-     "h": 120,
-     "text": "$7-4=3$",
-     "size": 73,
-     "colour": "#15803d",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 4,
-     "id": "clt-constants-11"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 547,
-     "w": 1400,
-     "h": 120,
-     "text": "$=3x+3$",
-     "size": 84,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 5,
-     "id": "clt-constants-12"
-    }
-   ],
-   "built": "3ctek"
-  },
-  {
-   "id": "clt-three-groups",
-   "family": "teach",
-   "title": "Collecting three groups",
-   "brief": "Circle the terms and their signs. Reveal one group and simplify it before moving to the next.",
-   "els": [
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 60,
-     "w": 1400,
-     "h": 100,
-     "text": "Collecting three groups",
-     "size": 64,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "clt-three-groups-1"
-    },
-    {
-     "kind": "text",
-     "x": 240,
-     "y": 170,
-     "w": 224,
-     "h": 120,
-     "text": "$4p$",
-     "size": 77,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "clt-three-groups-2"
-    },
-    {
-     "kind": "text",
      "x": 464,
      "y": 170,
-     "w": 224,
-     "h": 120,
-     "text": "$-3q$",
+     "id": "clt-stage-single-2",
+     "kind": "text",
      "size": 77,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
      "step": 0,
-     "id": "clt-three-groups-3"
+     "text": "$2x$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
     },
     {
-     "kind": "text",
+     "h": 120,
+     "w": 224,
      "x": 688,
      "y": 170,
-     "w": 224,
-     "h": 120,
-     "text": "$+2r$",
+     "id": "clt-stage-single-3",
+     "kind": "text",
      "size": 77,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
      "step": 0,
-     "id": "clt-three-groups-4"
+     "text": "$+4y$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
     },
     {
-     "kind": "text",
+     "h": 120,
+     "w": 224,
      "x": 912,
      "y": 170,
-     "w": 224,
-     "h": 120,
-     "text": "$+p$",
-     "size": 77,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "clt-three-groups-5"
-    },
-    {
+     "id": "clt-stage-single-4",
      "kind": "text",
-     "x": 1136,
-     "y": 170,
-     "w": 224,
-     "h": 120,
-     "text": "$-5r$",
      "size": 77,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
      "step": 0,
-     "id": "clt-three-groups-6"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 258,
-     "y": 171,
-     "w": 188,
-     "h": 118,
-     "stroke": "#1d4ed8",
-     "strokeWidth": 6,
-     "step": 1,
-     "id": "clt-three-groups-7"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 930,
-     "y": 171,
-     "w": 188,
-     "h": 118,
-     "stroke": "#1d4ed8",
-     "strokeWidth": 6,
-     "step": 1,
-     "id": "clt-three-groups-8"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 307,
-     "w": 1400,
-     "h": 120,
-     "text": "$4p+p=5p$",
-     "size": 73,
-     "colour": "#1d4ed8",
+     "text": "$+3x$",
      "align": "center",
-     "middle": true,
      "fixed": true,
-     "step": 2,
-     "id": "clt-three-groups-9"
+     "colour": "#0f172a",
+     "middle": true
     },
     {
-     "kind": "shape",
-     "shape": "ellipse",
+     "h": 118,
+     "w": 188,
      "x": 482,
      "y": 171,
-     "w": 188,
-     "h": 118,
-     "stroke": "#15803d",
-     "strokeWidth": 6,
-     "step": 3,
-     "id": "clt-three-groups-10"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 427,
-     "w": 1400,
-     "h": 120,
-     "text": "$\\text{Keep }-3q$",
-     "size": 73,
-     "colour": "#15803d",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 4,
-     "id": "clt-three-groups-11"
-    },
-    {
+     "id": "clt-stage-single-5",
      "kind": "shape",
+     "step": 1,
      "shape": "ellipse",
+     "stroke": "#1d4ed8",
+     "strokeWidth": 6
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 930,
+     "y": 171,
+     "id": "clt-stage-single-6",
+     "kind": "shape",
+     "step": 1,
+     "shape": "ellipse",
+     "stroke": "#1d4ed8",
+     "strokeWidth": 6
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 307,
+     "id": "clt-stage-single-7",
+     "kind": "text",
+     "size": 73,
+     "step": 2,
+     "text": "$2x+3x=5x$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#1d4ed8",
+     "middle": true
+    },
+    {
+     "h": 118,
+     "w": 188,
      "x": 706,
      "y": 171,
-     "w": 188,
-     "h": 118,
-     "stroke": "#a21caf",
-     "strokeWidth": 6,
-     "step": 5,
-     "id": "clt-three-groups-12"
-    },
-    {
+     "id": "clt-stage-single-8",
      "kind": "shape",
+     "step": 3,
      "shape": "ellipse",
-     "x": 1154,
-     "y": 171,
-     "w": 188,
-     "h": 118,
-     "stroke": "#a21caf",
-     "strokeWidth": 6,
-     "step": 5,
-     "id": "clt-three-groups-13"
+     "stroke": "#15803d",
+     "strokeWidth": 6
     },
     {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 427,
+     "id": "clt-stage-single-9",
      "kind": "text",
+     "size": 73,
+     "step": 4,
+     "text": "$\\text{Keep }+4y$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#15803d",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
      "x": 100,
      "y": 547,
-     "w": 1400,
-     "h": 120,
-     "text": "$2r-5r=-3r$",
-     "size": 73,
-     "colour": "#a21caf",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 6,
-     "id": "clt-three-groups-14"
-    },
-    {
+     "id": "clt-stage-single-10",
      "kind": "text",
-     "x": 100,
-     "y": 667,
-     "w": 1400,
-     "h": 120,
-     "text": "$=5p-3q-3r$",
      "size": 84,
-     "colour": "#0f172a",
+     "step": 5,
+     "text": "$=5x+4y$",
      "align": "center",
-     "middle": true,
      "fixed": true,
-     "step": 7,
-     "id": "clt-three-groups-15"
+     "colour": "#0f172a",
+     "middle": true
     }
    ],
-   "built": "1m1q6p4"
+   "brief": "Circle the terms and their signs. Reveal one group and simplify it before moving to the next.",
+   "built": "1cya0pu",
+   "title": "Circle matching terms",
+   "family": "teach"
   },
   {
-   "id": "clt-mixed-practice",
-   "family": "teach",
-   "title": "Collect all the groups",
+   "id": "clt-stage-positive-groups",
    "els": [
     {
-     "kind": "questions",
+     "h": 100,
+     "w": 1400,
+     "x": 100,
+     "y": 60,
+     "id": "clt-stage-positive-groups-1",
+     "bold": true,
+     "kind": "text",
+     "size": 64,
+     "text": "Use one colour for each group",
+     "colour": "#0f172a"
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 352,
+     "y": 170,
+     "id": "clt-stage-positive-groups-2",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$3a$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 576,
+     "y": 170,
+     "id": "clt-stage-positive-groups-3",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$+2b$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 800,
+     "y": 170,
+     "id": "clt-stage-positive-groups-4",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$+a$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 1024,
+     "y": 170,
+     "id": "clt-stage-positive-groups-5",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$+4b$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 370,
+     "y": 171,
+     "id": "clt-stage-positive-groups-6",
+     "kind": "shape",
+     "step": 1,
+     "shape": "ellipse",
+     "stroke": "#1d4ed8",
+     "strokeWidth": 6
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 818,
+     "y": 171,
+     "id": "clt-stage-positive-groups-7",
+     "kind": "shape",
+     "step": 1,
+     "shape": "ellipse",
+     "stroke": "#1d4ed8",
+     "strokeWidth": 6
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 307,
+     "id": "clt-stage-positive-groups-8",
+     "kind": "text",
+     "size": 73,
+     "step": 2,
+     "text": "$3a+a=4a$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#1d4ed8",
+     "middle": true
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 594,
+     "y": 171,
+     "id": "clt-stage-positive-groups-9",
+     "kind": "shape",
+     "step": 3,
+     "shape": "ellipse",
+     "stroke": "#15803d",
+     "strokeWidth": 6
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 1042,
+     "y": 171,
+     "id": "clt-stage-positive-groups-10",
+     "kind": "shape",
+     "step": 3,
+     "shape": "ellipse",
+     "stroke": "#15803d",
+     "strokeWidth": 6
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 427,
+     "id": "clt-stage-positive-groups-11",
+     "kind": "text",
+     "size": 73,
+     "step": 4,
+     "text": "$2b+4b=6b$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#15803d",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 547,
+     "id": "clt-stage-positive-groups-12",
+     "kind": "text",
+     "size": 84,
+     "step": 5,
+     "text": "$=4a+6b$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    }
+   ],
+   "brief": "Circle the terms and their signs. Reveal one group and simplify it before moving to the next.",
+   "built": "p6dh3i",
+   "title": "Use one colour for each group",
+   "family": "teach"
+  },
+  {
+   "id": "clt-stage-positive-group-practice",
+   "els": [
+    {
+     "h": 852,
+     "w": 1504,
      "x": 48,
      "y": 24,
-     "w": 1504,
-     "h": 852,
+     "id": "clt-stage-positive-group-practice-1",
+     "kind": "questions",
      "size": 56,
      "items": [
       {
-       "version": 2,
-       "id": "clt-mixed-practice-1",
-       "title": "$8a+4+a-3$",
+       "id": "clt-stage-positive-group-practice-1",
        "tool": "collecting-like-terms",
        "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$8a+4+a-3$"
-       ],
+       "title": "$m+2n+m$",
        "answer": [
-        "$9a+1$"
+        "$2m+2n$"
        ],
-       "explanation": [
-        "$8a+a=9a$",
-        "$4-3=1$",
-        "$9a+1$"
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$m+2n+m$"
        ],
        "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
+       "explanation": [
+        "$m+m=2m$",
+        "$2m+2n$"
+       ],
+       "expectedErrors": []
       },
       {
-       "version": 2,
-       "id": "clt-mixed-practice-2",
-       "title": "$9-2t-5+6t$",
+       "id": "clt-stage-positive-group-practice-2",
        "tool": "collecting-like-terms",
        "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$9-2t-5+6t$"
-       ],
+       "title": "$3p+q+q$",
        "answer": [
-        "$4+4t$"
+        "$3p+2q$"
        ],
-       "explanation": [
-        "$9-5=4$",
-        "$-2t+6t=4t$",
-        "$4+4t$"
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$3p+q+q$"
        ],
        "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
+       "explanation": [
+        "$q+q=2q$",
+        "$3p+2q$"
+       ],
+       "expectedErrors": []
       },
       {
-       "version": 2,
-       "id": "clt-mixed-practice-3",
-       "title": "$2m-4n+7-m+6n-2$",
+       "id": "clt-stage-positive-group-practice-3",
        "tool": "collecting-like-terms",
        "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$2m-4n+7-m+6n-2$"
-       ],
+       "title": "$a+3b+2a+b$",
        "answer": [
-        "$m+2n+5$"
+        "$3a+4b$"
        ],
-       "explanation": [
-        "$2m-m=m$",
-        "$-4n+6n=2n$",
-        "$7-2=5$",
-        "$m+2n+5$"
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$a+3b+2a+b$"
        ],
        "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
+       "explanation": [
+        "$a+2a=3a$",
+        "$3b+b=4b$",
+        "$3a+4b$"
+       ],
+       "expectedErrors": []
       },
       {
-       "version": 2,
-       "id": "clt-mixed-practice-4",
-       "title": "$6q-3p+2r-5q-r$",
+       "id": "clt-stage-positive-group-practice-4",
        "tool": "collecting-like-terms",
        "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$6q-3p+2r-5q-r$"
-       ],
+       "title": "$2c+3d+3c+d$",
        "answer": [
-        "$q-3p+r$"
+        "$5c+4d$"
        ],
-       "explanation": [
-        "$6q-5q=q$",
-        "$2r-r=r$",
-        "$q-3p+r$"
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$2c+3d+3c+d$"
        ],
        "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
+       "explanation": [
+        "$2c+3c=5c$",
+        "$3d+d=4d$",
+        "$5c+4d$"
+       ],
+       "expectedErrors": []
       },
       {
-       "version": 2,
-       "id": "clt-mixed-practice-5",
-       "title": "$6x^2-2y+3x-x^2-4y$",
+       "id": "clt-stage-positive-group-practice-5",
        "tool": "collecting-like-terms",
        "level": "level1",
-       "purpose": "practice",
-       "format": "open",
-       "question": [
-        "$6x^2-2y+3x-x^2-4y$"
-       ],
+       "title": "$4u+v+2u+5v$",
        "answer": [
-        "$5x^2-6y+3x$"
+        "$6u+6v$"
        ],
-       "explanation": [
-        "$6x^2-x^2=5x^2$",
-        "$-2y-4y=-6y$",
-        "$5x^2-6y+3x$"
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$4u+v+2u+5v$"
        ],
        "rationale": "",
-       "expectedErrors": [],
-       "followUp": "",
-       "status": "ready"
+       "explanation": [
+        "$4u+2u=6u$",
+        "$v+5v=6v$",
+        "$6u+6v$"
+       ],
+       "expectedErrors": []
       }
      ],
-     "id": "clt-mixed-practice-1",
      "visualiser": false
     }
    ],
-   "brief": "Treat constants as a group, then transfer the same method to three variables and to mixed powers.",
-   "built": "1c7g8qc"
+   "brief": "Circle the terms in two colours. Keep a term with no partner.",
+   "built": "1linpjv",
+   "title": "Circle and collect",
+   "family": "teach"
   },
   {
-   "id": "clt-sheet",
-   "family": "structure",
-   "title": "Worksheet practice",
+   "id": "clt-stage-positive-constants",
    "els": [
     {
-     "kind": "text",
-     "x": 100,
-     "y": 100,
+     "h": 100,
      "w": 1400,
-     "h": 110,
-     "text": "Worksheet practice",
-     "size": 72,
-     "colour": "#0f172a",
+     "x": 100,
+     "y": 60,
+     "id": "clt-stage-positive-constants-1",
      "bold": true,
-     "id": "clt-sheet-1"
+     "kind": "text",
+     "size": 64,
+     "text": "Circle constants together",
+     "colour": "#0f172a"
     },
     {
+     "h": 120,
+     "w": 224,
+     "x": 352,
+     "y": 170,
+     "id": "clt-stage-positive-constants-2",
      "kind": "text",
-     "x": 100,
-     "y": 260,
-     "w": 1400,
-     "h": 560,
-     "text": "•  Question 1 · Repeated terms, coefficients and powers\n•  Question 2 · Negative coefficients and the product $ab$\n•  Question 3 · Collecting separate groups, including constants",
-     "size": 50,
+     "size": 77,
+     "step": 0,
+     "text": "$2k$",
+     "align": "center",
+     "fixed": true,
      "colour": "#0f172a",
-     "id": "clt-sheet-2"
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 576,
+     "y": 170,
+     "id": "clt-stage-positive-constants-3",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$+3$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 800,
+     "y": 170,
+     "id": "clt-stage-positive-constants-4",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$+3k$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 1024,
+     "y": 170,
+     "id": "clt-stage-positive-constants-5",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$+2$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 370,
+     "y": 171,
+     "id": "clt-stage-positive-constants-6",
+     "kind": "shape",
+     "step": 1,
+     "shape": "ellipse",
+     "stroke": "#1d4ed8",
+     "strokeWidth": 6
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 818,
+     "y": 171,
+     "id": "clt-stage-positive-constants-7",
+     "kind": "shape",
+     "step": 1,
+     "shape": "ellipse",
+     "stroke": "#1d4ed8",
+     "strokeWidth": 6
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 307,
+     "id": "clt-stage-positive-constants-8",
+     "kind": "text",
+     "size": 73,
+     "step": 2,
+     "text": "$2k+3k=5k$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#1d4ed8",
+     "middle": true
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 594,
+     "y": 171,
+     "id": "clt-stage-positive-constants-9",
+     "kind": "shape",
+     "step": 3,
+     "shape": "ellipse",
+     "stroke": "#15803d",
+     "strokeWidth": 6
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 1042,
+     "y": 171,
+     "id": "clt-stage-positive-constants-10",
+     "kind": "shape",
+     "step": 3,
+     "shape": "ellipse",
+     "stroke": "#15803d",
+     "strokeWidth": 6
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 427,
+     "id": "clt-stage-positive-constants-11",
+     "kind": "text",
+     "size": 73,
+     "step": 4,
+     "text": "$3+2=5$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#15803d",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 547,
+     "id": "clt-stage-positive-constants-12",
+     "kind": "text",
+     "size": 84,
+     "step": 5,
+     "text": "$=5k+5$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
     }
    ],
-   "built": "1w1fycj"
+   "brief": "Circle the terms and their signs. Reveal one group and simplify it before moving to the next.",
+   "built": "l705zf",
+   "title": "Circle constants together",
+   "family": "teach"
   },
   {
-   "id": "clt-worksheet-variables",
-   "family": "structure",
-   "title": "Worksheet · Question 3",
+   "id": "clt-stage-mixed-powers",
    "els": [
     {
+     "h": 100,
+     "w": 1400,
+     "x": 100,
+     "y": 60,
+     "id": "clt-stage-mixed-powers-1",
+     "bold": true,
      "kind": "text",
+     "size": 64,
+     "text": "Give each power its own colour",
+     "colour": "#0f172a"
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 464,
+     "y": 170,
+     "id": "clt-stage-mixed-powers-2",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$3x^2$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 688,
+     "y": 170,
+     "id": "clt-stage-mixed-powers-3",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$+4x$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 912,
+     "y": 170,
+     "id": "clt-stage-mixed-powers-4",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$+2x^2$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 482,
+     "y": 171,
+     "id": "clt-stage-mixed-powers-5",
+     "kind": "shape",
+     "step": 1,
+     "shape": "ellipse",
+     "stroke": "#1d4ed8",
+     "strokeWidth": 6
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 930,
+     "y": 171,
+     "id": "clt-stage-mixed-powers-6",
+     "kind": "shape",
+     "step": 1,
+     "shape": "ellipse",
+     "stroke": "#1d4ed8",
+     "strokeWidth": 6
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 307,
+     "id": "clt-stage-mixed-powers-7",
+     "kind": "text",
+     "size": 73,
+     "step": 2,
+     "text": "$3x^2+2x^2=5x^2$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#1d4ed8",
+     "middle": true
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 706,
+     "y": 171,
+     "id": "clt-stage-mixed-powers-8",
+     "kind": "shape",
+     "step": 3,
+     "shape": "ellipse",
+     "stroke": "#15803d",
+     "strokeWidth": 6
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 427,
+     "id": "clt-stage-mixed-powers-9",
+     "kind": "text",
+     "size": 73,
+     "step": 4,
+     "text": "$\\text{Keep }+4x$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#15803d",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 547,
+     "id": "clt-stage-mixed-powers-10",
+     "kind": "text",
+     "size": 84,
+     "step": 5,
+     "text": "$=5x^2+4x$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    }
+   ],
+   "brief": "Circle the terms and their signs. Reveal one group and simplify it before moving to the next.",
+   "built": "68la1z",
+   "title": "Give each power its own colour",
+   "family": "teach"
+  },
+  {
+   "id": "clt-stage-positive-powers",
+   "els": [
+    {
+     "h": 852,
+     "w": 1504,
+     "x": 48,
+     "y": 24,
+     "id": "clt-stage-positive-powers-1",
+     "kind": "questions",
+     "size": 56,
+     "items": [
+      {
+       "id": "clt-stage-positive-powers-1",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$3a+2+a$",
+       "answer": [
+        "$4a+2$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$3a+2+a$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$3a+a=4a$",
+        "$4a+2$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-positive-powers-2",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$2h+4+h+3$",
+       "answer": [
+        "$3h+7$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$2h+4+h+3$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$2h+h=3h$",
+        "$4+3=7$",
+        "$3h+7$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-positive-powers-3",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$2p^2+p+2p^2$",
+       "answer": [
+        "$4p^2+p$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$2p^2+p+2p^2$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$2p^2+2p^2=4p^2$",
+        "$4p^2+p$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-positive-powers-4",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$3s+s^2+2s$",
+       "answer": [
+        "$5s+s^2$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$3s+s^2+2s$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$3s+2s=5s$",
+        "$5s+s^2$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-positive-powers-5",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$2t^2+t+t^2+3t$",
+       "answer": [
+        "$3t^2+4t$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$2t^2+t+t^2+3t$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$2t^2+t^2=3t^2$",
+        "$t+3t=4t$",
+        "$3t^2+4t$"
+       ],
+       "expectedErrors": []
+      }
+     ],
+     "visualiser": false
+    }
+   ],
+   "brief": "Use separate colours even when two terms have the same letter with different powers.",
+   "built": "1cgrcbo",
+   "title": "Circle constants or different powers",
+   "family": "teach"
+  },
+  {
+   "id": "clt-stage-sheet-3",
+   "els": [
+    {
+     "h": 840,
+     "w": 1520,
+     "x": 40,
+     "y": 30,
+     "id": "clt-stage-sheet-3-1",
+     "pin": {
+      "paper": "A4",
+      "title": "Collecting Like Terms · 3. Circling different types",
+      "layout": "grid",
+      "borders": false
+     },
+     "cols": 4,
+     "kind": "worksheet",
+     "tool": "collecting-like-terms",
+     "count": 24,
+     "preset": {
+      "sub": "converting",
+      "level": "level1"
+     },
+     "textbook": {
+      "note": "Use two colours. Circle each group, including its signs. Keep any term that has no partner.",
+      "title": "Collecting Like Terms · 3. Circling different types",
+      "blocks": [
+       {
+        "cols": 2,
+        "parts": [
+         "\\textcolor{#1d4ed8}{x}+\\textcolor{#15803d}{y}+\\textcolor{#1d4ed8}{x}=\\Box x+y",
+         "\\textcolor{#1d4ed8}{2a}+\\textcolor{#15803d}{b}+\\textcolor{#1d4ed8}{a}=\\Box a+b",
+         "m+n+m",
+         "3p+q+p",
+         "r+2s+r",
+         "2c+d+3c"
+        ],
+        "answers": [
+         "2x+y",
+         "3a+b",
+         "2m+n",
+         "4p+q",
+         "2r+2s",
+         "5c+d"
+        ],
+        "instruction": "The colours in (a) and (b) show what to circle. Copy the same method in (c) to (f)."
+       },
+       {
+        "cols": 3,
+        "parts": [
+         "a+b+a+b",
+         "m+2n+m+n",
+         "2p+q+p+q",
+         "3c+d+c+2d",
+         "u+2v+3u+v",
+         "2e+3f+e+f",
+         "2h+j+3h+2j",
+         "3r+2s+r+3s",
+         "2w+3z+4w+z"
+        ],
+        "answers": [
+         "2a+2b",
+         "2m+3n",
+         "3p+2q",
+         "4c+3d",
+         "4u+3v",
+         "3e+4f",
+         "5h+3j",
+         "4r+5s",
+         "6w+4z"
+        ],
+        "instruction": "Circle two groups. Simplify one group at a time."
+       },
+       {
+        "cols": 3,
+        "parts": [
+         "b+2+b",
+         "2d+3+d+1",
+         "3+2f+2+f",
+         "m^2+m+m^2",
+         "2p^2+p+p^2",
+         "r+3r^2+r^2",
+         "2s^2+s+3s^2",
+         "t^2+2t+t^2+t",
+         "2v^2+v+v^2+3v"
+        ],
+        "answers": [
+         "2b+2",
+         "3d+4",
+         "5+3f",
+         "2m^2+m",
+         "3p^2+p",
+         "r+4r^2",
+         "5s^2+s",
+         "2t^2+3t",
+         "3v^2+4v"
+        ],
+        "instruction": "Circle constants together. Use separate colours for a letter and its square."
+       }
+      ],
+      "firstQuestion": 7
+     }
+    }
+   ],
+   "built": "17irae1",
+   "title": "Collecting Like Terms · 3. Circling different types",
+   "family": "retrieval"
+  },
+  {
+   "id": "clt-stage-four",
+   "els": [
+    {
+     "h": 150,
+     "w": 1400,
      "x": 100,
      "y": 330,
-     "w": 1400,
-     "h": 150,
-     "text": "Worksheet · Question 3",
-     "size": 96,
-     "colour": "#0f172a",
+     "id": "clt-stage-four-1",
      "bold": true,
-     "align": "center",
-     "middle": true,
-     "id": "clt-worksheet-variables-1"
-    },
-    {
      "kind": "text",
-     "x": 100,
-     "y": 500,
-     "w": 1400,
-     "h": 80,
-     "text": "Circle each group, including the signs. Simplify one group at a time.",
-     "size": 48,
-     "colour": "#64748b",
+     "size": 96,
+     "text": "Part 2B · Circling with negatives",
      "align": "center",
-     "id": "clt-worksheet-variables-2"
+     "colour": "#0f172a",
+     "middle": true
     }
    ],
-   "built": "my0p9n"
+   "built": "gdlje6",
+   "title": "Part 2B · Circling with negatives",
+   "family": "structure"
+  },
+  {
+   "id": "clt-stage-signed-single",
+   "els": [
+    {
+     "h": 100,
+     "w": 1400,
+     "x": 100,
+     "y": 60,
+     "id": "clt-stage-signed-single-1",
+     "bold": true,
+     "kind": "text",
+     "size": 64,
+     "text": "Circle the sign with the term",
+     "colour": "#0f172a"
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 464,
+     "y": 170,
+     "id": "clt-stage-signed-single-2",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$3a$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 688,
+     "y": 170,
+     "id": "clt-stage-signed-single-3",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$-2b$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 912,
+     "y": 170,
+     "id": "clt-stage-signed-single-4",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$+4a$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 482,
+     "y": 171,
+     "id": "clt-stage-signed-single-5",
+     "kind": "shape",
+     "step": 1,
+     "shape": "ellipse",
+     "stroke": "#1d4ed8",
+     "strokeWidth": 6
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 930,
+     "y": 171,
+     "id": "clt-stage-signed-single-6",
+     "kind": "shape",
+     "step": 1,
+     "shape": "ellipse",
+     "stroke": "#1d4ed8",
+     "strokeWidth": 6
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 307,
+     "id": "clt-stage-signed-single-7",
+     "kind": "text",
+     "size": 73,
+     "step": 2,
+     "text": "$3a+4a=7a$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#1d4ed8",
+     "middle": true
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 706,
+     "y": 171,
+     "id": "clt-stage-signed-single-8",
+     "kind": "shape",
+     "step": 3,
+     "shape": "ellipse",
+     "stroke": "#15803d",
+     "strokeWidth": 6
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 427,
+     "id": "clt-stage-signed-single-9",
+     "kind": "text",
+     "size": 73,
+     "step": 4,
+     "text": "$\\text{Keep }-2b$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#15803d",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 547,
+     "id": "clt-stage-signed-single-10",
+     "kind": "text",
+     "size": 84,
+     "step": 5,
+     "text": "$=7a-2b$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    }
+   ],
+   "brief": "Circle the terms and their signs. Reveal one group and simplify it before moving to the next.",
+   "built": "t432p6",
+   "title": "Circle the sign with the term",
+   "family": "teach"
+  },
+  {
+   "id": "clt-stage-signed-groups",
+   "els": [
+    {
+     "h": 100,
+     "w": 1400,
+     "x": 100,
+     "y": 60,
+     "id": "clt-stage-signed-groups-1",
+     "bold": true,
+     "kind": "text",
+     "size": 64,
+     "text": "Collect one signed group at a time",
+     "colour": "#0f172a"
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 352,
+     "y": 170,
+     "id": "clt-stage-signed-groups-2",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$4m$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 576,
+     "y": 170,
+     "id": "clt-stage-signed-groups-3",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$+5n$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 800,
+     "y": 170,
+     "id": "clt-stage-signed-groups-4",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$-m$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 1024,
+     "y": 170,
+     "id": "clt-stage-signed-groups-5",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$-2n$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 370,
+     "y": 171,
+     "id": "clt-stage-signed-groups-6",
+     "kind": "shape",
+     "step": 1,
+     "shape": "ellipse",
+     "stroke": "#1d4ed8",
+     "strokeWidth": 6
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 818,
+     "y": 171,
+     "id": "clt-stage-signed-groups-7",
+     "kind": "shape",
+     "step": 1,
+     "shape": "ellipse",
+     "stroke": "#1d4ed8",
+     "strokeWidth": 6
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 307,
+     "id": "clt-stage-signed-groups-8",
+     "kind": "text",
+     "size": 73,
+     "step": 2,
+     "text": "$4m-m=3m$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#1d4ed8",
+     "middle": true
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 594,
+     "y": 171,
+     "id": "clt-stage-signed-groups-9",
+     "kind": "shape",
+     "step": 3,
+     "shape": "ellipse",
+     "stroke": "#15803d",
+     "strokeWidth": 6
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 1042,
+     "y": 171,
+     "id": "clt-stage-signed-groups-10",
+     "kind": "shape",
+     "step": 3,
+     "shape": "ellipse",
+     "stroke": "#15803d",
+     "strokeWidth": 6
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 427,
+     "id": "clt-stage-signed-groups-11",
+     "kind": "text",
+     "size": 73,
+     "step": 4,
+     "text": "$5n-2n=3n$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#15803d",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 547,
+     "id": "clt-stage-signed-groups-12",
+     "kind": "text",
+     "size": 84,
+     "step": 5,
+     "text": "$=3m+3n$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    }
+   ],
+   "brief": "Circle the terms and their signs. Reveal one group and simplify it before moving to the next.",
+   "built": "17yiihh",
+   "title": "Collect one signed group at a time",
+   "family": "teach"
+  },
+  {
+   "id": "clt-stage-signed-zero",
+   "els": [
+    {
+     "h": 100,
+     "w": 1400,
+     "x": 100,
+     "y": 60,
+     "id": "clt-stage-signed-zero-1",
+     "bold": true,
+     "kind": "text",
+     "size": 64,
+     "text": "When a group cancels",
+     "colour": "#0f172a"
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 352,
+     "y": 170,
+     "id": "clt-stage-signed-zero-2",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$5p$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 576,
+     "y": 170,
+     "id": "clt-stage-signed-zero-3",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$+2q$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 800,
+     "y": 170,
+     "id": "clt-stage-signed-zero-4",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$-5p$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 1024,
+     "y": 170,
+     "id": "clt-stage-signed-zero-5",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$+q$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 370,
+     "y": 171,
+     "id": "clt-stage-signed-zero-6",
+     "kind": "shape",
+     "step": 1,
+     "shape": "ellipse",
+     "stroke": "#1d4ed8",
+     "strokeWidth": 6
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 818,
+     "y": 171,
+     "id": "clt-stage-signed-zero-7",
+     "kind": "shape",
+     "step": 1,
+     "shape": "ellipse",
+     "stroke": "#1d4ed8",
+     "strokeWidth": 6
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 307,
+     "id": "clt-stage-signed-zero-8",
+     "kind": "text",
+     "size": 73,
+     "step": 2,
+     "text": "$5p-5p=0$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#1d4ed8",
+     "middle": true
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 594,
+     "y": 171,
+     "id": "clt-stage-signed-zero-9",
+     "kind": "shape",
+     "step": 3,
+     "shape": "ellipse",
+     "stroke": "#15803d",
+     "strokeWidth": 6
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 1042,
+     "y": 171,
+     "id": "clt-stage-signed-zero-10",
+     "kind": "shape",
+     "step": 3,
+     "shape": "ellipse",
+     "stroke": "#15803d",
+     "strokeWidth": 6
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 427,
+     "id": "clt-stage-signed-zero-11",
+     "kind": "text",
+     "size": 73,
+     "step": 4,
+     "text": "$2q+q=3q$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#15803d",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 547,
+     "id": "clt-stage-signed-zero-12",
+     "kind": "text",
+     "size": 84,
+     "step": 5,
+     "text": "$=3q$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    }
+   ],
+   "brief": "Circle the terms and their signs. Reveal one group and simplify it before moving to the next.",
+   "built": "1i6hq2o",
+   "title": "When a group cancels",
+   "family": "teach"
+  },
+  {
+   "id": "clt-stage-signed-below-zero",
+   "els": [
+    {
+     "h": 100,
+     "w": 1400,
+     "x": 100,
+     "y": 60,
+     "id": "clt-stage-signed-below-zero-1",
+     "bold": true,
+     "kind": "text",
+     "size": 64,
+     "text": "When a group goes below zero",
+     "colour": "#0f172a"
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 352,
+     "y": 170,
+     "id": "clt-stage-signed-below-zero-2",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$3s$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 576,
+     "y": 170,
+     "id": "clt-stage-signed-below-zero-3",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$+2t$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 800,
+     "y": 170,
+     "id": "clt-stage-signed-below-zero-4",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$-8s$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 1024,
+     "y": 170,
+     "id": "clt-stage-signed-below-zero-5",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$+t$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 370,
+     "y": 171,
+     "id": "clt-stage-signed-below-zero-6",
+     "kind": "shape",
+     "step": 1,
+     "shape": "ellipse",
+     "stroke": "#1d4ed8",
+     "strokeWidth": 6
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 818,
+     "y": 171,
+     "id": "clt-stage-signed-below-zero-7",
+     "kind": "shape",
+     "step": 1,
+     "shape": "ellipse",
+     "stroke": "#1d4ed8",
+     "strokeWidth": 6
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 307,
+     "id": "clt-stage-signed-below-zero-8",
+     "kind": "text",
+     "size": 73,
+     "step": 2,
+     "text": "$3s-8s=-5s$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#1d4ed8",
+     "middle": true
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 594,
+     "y": 171,
+     "id": "clt-stage-signed-below-zero-9",
+     "kind": "shape",
+     "step": 3,
+     "shape": "ellipse",
+     "stroke": "#15803d",
+     "strokeWidth": 6
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 1042,
+     "y": 171,
+     "id": "clt-stage-signed-below-zero-10",
+     "kind": "shape",
+     "step": 3,
+     "shape": "ellipse",
+     "stroke": "#15803d",
+     "strokeWidth": 6
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 427,
+     "id": "clt-stage-signed-below-zero-11",
+     "kind": "text",
+     "size": 73,
+     "step": 4,
+     "text": "$2t+t=3t$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#15803d",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 547,
+     "id": "clt-stage-signed-below-zero-12",
+     "kind": "text",
+     "size": 84,
+     "step": 5,
+     "text": "$=-5s+3t$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    }
+   ],
+   "brief": "Circle the terms and their signs. Reveal one group and simplify it before moving to the next.",
+   "built": "jigamn",
+   "title": "When a group goes below zero",
+   "family": "teach"
+  },
+  {
+   "id": "clt-stage-signed-group-practice",
+   "els": [
+    {
+     "h": 852,
+     "w": 1504,
+     "x": 48,
+     "y": 24,
+     "id": "clt-stage-signed-group-practice-1",
+     "kind": "questions",
+     "size": 56,
+     "items": [
+      {
+       "id": "clt-stage-signed-group-practice-1",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$2e-f+3e$",
+       "answer": [
+        "$5e-f$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$2e-f+3e$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$2e+3e=5e$",
+        "$5e-f$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-signed-group-practice-2",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$5h+4j-h-j$",
+       "answer": [
+        "$4h+3j$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$5h+4j-h-j$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$5h-h=4h$",
+        "$4j-j=3j$",
+        "$4h+3j$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-signed-group-practice-3",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$6r+2s-6r+s$",
+       "answer": [
+        "$3s$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$6r+2s-6r+s$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$6r-6r=0$",
+        "$2s+s=3s$",
+        "$3s$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-signed-group-practice-4",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$2k+m-5k+2m$",
+       "answer": [
+        "$-3k+3m$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$2k+m-5k+2m$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$2k-5k=-3k$",
+        "$m+2m=3m$",
+        "$-3k+3m$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-signed-group-practice-5",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$3c+d-c-5d$",
+       "answer": [
+        "$2c-4d$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$3c+d-c-5d$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$3c-c=2c$",
+        "$d-5d=-4d$",
+        "$2c-4d$"
+       ],
+       "expectedErrors": []
+      }
+     ],
+     "visualiser": false
+    }
+   ],
+   "brief": "Compare positive results, cancellation, and crossing zero in a single group.",
+   "built": "uk89ch",
+   "title": "Circle with signs",
+   "family": "teach"
+  },
+  {
+   "id": "clt-stage-signed-powers",
+   "els": [
+    {
+     "h": 100,
+     "w": 1400,
+     "x": 100,
+     "y": 60,
+     "id": "clt-stage-signed-powers-1",
+     "bold": true,
+     "kind": "text",
+     "size": 64,
+     "text": "Circle powers with their signs",
+     "colour": "#0f172a"
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 352,
+     "y": 170,
+     "id": "clt-stage-signed-powers-2",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$2y^2$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 576,
+     "y": 170,
+     "id": "clt-stage-signed-powers-3",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$+3y$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 800,
+     "y": 170,
+     "id": "clt-stage-signed-powers-4",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$-5y^2$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 224,
+     "x": 1024,
+     "y": 170,
+     "id": "clt-stage-signed-powers-5",
+     "kind": "text",
+     "size": 77,
+     "step": 0,
+     "text": "$-y$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 370,
+     "y": 171,
+     "id": "clt-stage-signed-powers-6",
+     "kind": "shape",
+     "step": 1,
+     "shape": "ellipse",
+     "stroke": "#1d4ed8",
+     "strokeWidth": 6
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 818,
+     "y": 171,
+     "id": "clt-stage-signed-powers-7",
+     "kind": "shape",
+     "step": 1,
+     "shape": "ellipse",
+     "stroke": "#1d4ed8",
+     "strokeWidth": 6
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 307,
+     "id": "clt-stage-signed-powers-8",
+     "kind": "text",
+     "size": 73,
+     "step": 2,
+     "text": "$2y^2-5y^2=-3y^2$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#1d4ed8",
+     "middle": true
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 594,
+     "y": 171,
+     "id": "clt-stage-signed-powers-9",
+     "kind": "shape",
+     "step": 3,
+     "shape": "ellipse",
+     "stroke": "#15803d",
+     "strokeWidth": 6
+    },
+    {
+     "h": 118,
+     "w": 188,
+     "x": 1042,
+     "y": 171,
+     "id": "clt-stage-signed-powers-10",
+     "kind": "shape",
+     "step": 3,
+     "shape": "ellipse",
+     "stroke": "#15803d",
+     "strokeWidth": 6
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 427,
+     "id": "clt-stage-signed-powers-11",
+     "kind": "text",
+     "size": 73,
+     "step": 4,
+     "text": "$3y-y=2y$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#15803d",
+     "middle": true
+    },
+    {
+     "h": 120,
+     "w": 1400,
+     "x": 100,
+     "y": 547,
+     "id": "clt-stage-signed-powers-12",
+     "kind": "text",
+     "size": 84,
+     "step": 5,
+     "text": "$=-3y^2+2y$",
+     "align": "center",
+     "fixed": true,
+     "colour": "#0f172a",
+     "middle": true
+    }
+   ],
+   "brief": "Circle the terms and their signs. Reveal one group and simplify it before moving to the next.",
+   "built": "p8aaq1",
+   "title": "Circle powers with their signs",
+   "family": "teach"
+  },
+  {
+   "id": "clt-stage-signed-transfer",
+   "els": [
+    {
+     "h": 852,
+     "w": 1504,
+     "x": 48,
+     "y": 24,
+     "id": "clt-stage-signed-transfer-1",
+     "kind": "questions",
+     "size": 56,
+     "items": [
+      {
+       "id": "clt-stage-signed-transfer-1",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$5b+4-2b-3$",
+       "answer": [
+        "$3b+1$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$5b+4-2b-3$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$5b-2b=3b$",
+        "$4-3=1$",
+        "$3b+1$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-signed-transfer-2",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$4n-5-n+2$",
+       "answer": [
+        "$3n-3$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$4n-5-n+2$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$4n-n=3n$",
+        "$-5+2=-3$",
+        "$3n-3$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-signed-transfer-3",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$2c^2+c-3c^2$",
+       "answer": [
+        "$-c^2+c$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$2c^2+c-3c^2$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$2c^2-3c^2=-c^2$",
+        "$-c^2+c$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-signed-transfer-4",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$3g^2+2g-g^2-5g$",
+       "answer": [
+        "$2g^2-3g$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$3g^2+2g-g^2-5g$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$3g^2-g^2=2g^2$",
+        "$2g-5g=-3g$",
+        "$2g^2-3g$"
+       ],
+       "expectedErrors": []
+      },
+      {
+       "id": "clt-stage-signed-transfer-5",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "title": "$-3j+2j^2-j+3j^2$",
+       "answer": [
+        "$-4j+5j^2$"
+       ],
+       "format": "open",
+       "status": "ready",
+       "purpose": "practice",
+       "version": 2,
+       "followUp": "",
+       "question": [
+        "$-3j+2j^2-j+3j^2$"
+       ],
+       "rationale": "",
+       "explanation": [
+        "$-3j-j=-4j$",
+        "$2j^2+3j^2=5j^2$",
+        "$-4j+5j^2$"
+       ],
+       "expectedErrors": []
+      }
+     ],
+     "visualiser": false
+    }
+   ],
+   "brief": "Treat each power and the constants as separate types.",
+   "built": "8f135x",
+   "title": "Collect powers or constants with signs",
+   "family": "teach"
+  },
+  {
+   "id": "clt-stage-sheet-4",
+   "els": [
+    {
+     "h": 840,
+     "w": 1520,
+     "x": 40,
+     "y": 30,
+     "id": "clt-stage-sheet-4-1",
+     "pin": {
+      "paper": "A4",
+      "title": "Collecting Like Terms · 4. Circling with negatives",
+      "layout": "grid",
+      "borders": false
+     },
+     "cols": 4,
+     "kind": "worksheet",
+     "tool": "collecting-like-terms",
+     "count": 24,
+     "preset": {
+      "sub": "converting",
+      "level": "level1"
+     },
+     "textbook": {
+      "note": "Keep the sign inside each circle. Simplify each group before writing the whole answer.",
+      "title": "Collecting Like Terms · 4. Circling with negatives",
+      "blocks": [
+       {
+        "cols": 2,
+        "parts": [
+         "(4a-a)+b=\\Box a+b",
+         "(2m+m)-3n=\\Box m-3n",
+         "3p+q-p",
+         "2c-d+c",
+         "4h-2j-h",
+         "3r-s+2r"
+        ],
+        "answers": [
+         "3a+b",
+         "3m-3n",
+         "2p+q",
+         "3c-d",
+         "3h-2j",
+         "5r-s"
+        ],
+        "instruction": "Use the given grouping in (a) and (b). Circle the signed groups yourself from (c)."
+       },
+       {
+        "cols": 3,
+        "parts": [
+         "4a+b-a+b",
+         "3m+4n-m-n",
+         "5p+q-2p+q",
+         "2c+d-2c+d",
+         "3u+v-u-v",
+         "2e+3f-2e-3f",
+         "2h+j-5h+j",
+         "3r+s-r-4s",
+         "2w+z-4w-3z"
+        ],
+        "answers": [
+         "3a+2b",
+         "2m+3n",
+         "3p+2q",
+         "2d",
+         "2u",
+         "0",
+         "-3h+2j",
+         "2r-3s",
+         "-2w-2z"
+        ],
+        "instruction": "Circle both signed groups. Some groups reach zero or go below it."
+       },
+       {
+        "cols": 3,
+        "parts": [
+         "4b+3-b-1",
+         "2d-5+d+2",
+         "3-2f-1-f",
+         "3m^2+m-m^2",
+         "p^2+2p-3p^2",
+         "4r-r^2-r",
+         "-2s^2+s-s^2",
+         "3t^2-2t-3t^2+t",
+         "-2v+v^2-v+2v^2"
+        ],
+        "answers": [
+         "3b+2",
+         "3d-3",
+         "2-3f",
+         "2m^2+m",
+         "-2p^2+2p",
+         "3r-r^2",
+         "-3s^2+s",
+         "-t",
+         "-3v+3v^2"
+        ],
+        "instruction": "Keep the powers and constants in their own groups. Simplify."
+       }
+      ],
+      "firstQuestion": 10
+     }
+    }
+   ],
+   "built": "18gvpgv",
+   "title": "Collecting Like Terms · 4. Circling with negatives",
+   "family": "retrieval"
   },
   {
    "id": "clt-summary",
-   "family": "structure",
-   "title": "Summary",
    "els": [
     {
-     "kind": "text",
+     "h": 110,
+     "w": 1400,
      "x": 100,
      "y": 100,
-     "w": 1400,
-     "h": 110,
-     "text": "Summary",
-     "size": 72,
-     "colour": "#0f172a",
+     "id": "clt-summary-1",
      "bold": true,
-     "id": "clt-summary-1"
+     "kind": "text",
+     "size": 72,
+     "text": "Summary",
+     "colour": "#0f172a"
     },
     {
-     "kind": "text",
+     "h": 560,
+     "w": 1400,
      "x": 100,
      "y": 260,
-     "w": 1400,
-     "h": 560,
-     "text": "•  Like terms have the same variables with the same powers.\n•  Add or subtract their coefficients.\n•  Keep the sign with each term as you collect it.",
+     "id": "clt-summary-2",
+     "kind": "text",
      "size": 50,
-     "colour": "#0f172a",
-     "id": "clt-summary-2"
+     "text": "•  For one type of term, combine the signed coefficients.\n•  For different types, circle each group in its own colour.\n•  Keep the sign with each term, and keep any term without a partner.",
+     "colour": "#0f172a"
     }
    ],
-   "built": "qni4yc"
+   "built": "t4q78q",
+   "title": "Summary",
+   "family": "structure"
   }
  ],
- "toolPath": "/collecting-like-terms"
+ "strand": "Algebra",
+ "summary": "Two phases, each with a positive and a signed stage. Collect one type of term, then circle different types in colour. Four practice sheets with answers.",
+ "toolPath": "/collecting-like-terms",
+ "questionVersion": 2
 }
