@@ -3681,7 +3681,7 @@
      "cols": 4,
      "kind": "worksheet",
      "tool": "collecting-like-terms",
-     "count": 36,
+     "count": 48,
      "preset": {
       "sub": "converting",
       "level": "level1"
@@ -3690,24 +3690,27 @@
       "title": "Collecting Like Terms · Page 1 of 2",
       "blocks": [
        {
-        "few": true,
-        "cols": 2,
+        "cols": 3,
         "parts": [
          "m+m=\\Box m",
          "t+t+t=\\Box t",
          "p+p+p+p",
-         "h+h+h+h+h"
+         "h+h+h+h+h",
+         "d+d+d",
+         "u+u+u+u+u+u"
         ],
         "answers": [
          "2m",
          "3t",
          "4p",
-         "5h"
+         "5h",
+         "3d",
+         "6u"
         ],
         "instruction": "Adding one type. Fill the first two boxes, then count the copies yourself."
        },
        {
-        "cols": 4,
+        "cols": 5,
         "parts": [
          "2b+b",
          "a+5a",
@@ -3716,7 +3719,9 @@
          "6n+n",
          "9e+7e",
          "12k+8k",
-         "23r+r"
+         "23r+r",
+         "14s+6s",
+         "27v+13v"
         ],
         "answers": [
          "3b",
@@ -3726,21 +3731,25 @@
          "7n",
          "16e",
          "20k",
-         "24r"
+         "24r",
+         "20s",
+         "40v"
         ],
         "instruction": "Add the matching terms. A letter on its own counts as one."
        },
        {
-        "cols": 4,
+        "cols": 5,
         "parts": [
          "b+b+4b",
          "3z+z+2z",
          "12f+5f+3f",
          "20p+p+p",
          "ab+ab+ab",
-         "2mn+mn+mn",
-         "3pq+2pq+pq",
-         "10xy+xy+4xy"
+         "7m+2m+m",
+         "4x+x+6x",
+         "10y+y+4y",
+         "q+8q+q",
+         "16d+5d+9d"
         ],
         "answers": [
          "6b",
@@ -3748,31 +3757,36 @@
          "20f",
          "22p",
          "3ab",
-         "4mn",
-         "6pq",
-         "15xy"
+         "10m",
+         "11x",
+         "15y",
+         "10q",
+         "30d"
         ],
         "instruction": "Add two terms first, then add the third."
        },
        {
-        "few": true,
         "cols": 2,
         "parts": [
          "n+n+n-n=3n-n=\\Box",
          "p+p+p+p-p-p=4p-\\Box p=\\Box p",
          "s+s+s-s-s",
-         "w+w-w-w"
+         "w+w-w-w",
+         "k+k+k-k",
+         "j+j-j-j-j"
         ],
         "answers": [
          "2n",
          "2p",
          "s",
-         "0"
+         "0",
+         "2k",
+         "-j"
         ],
         "instruction": "One type with negatives. Complete the rewrites in (a) and (b), then simplify."
        },
        {
-        "cols": 4,
+        "cols": 5,
         "parts": [
          "4m-m",
          "13e-5e",
@@ -3781,7 +3795,9 @@
          "10c-4c-6c",
          "2h-3h",
          "6g-14g",
-         "14u-9u-8u"
+         "14u-9u-8u",
+         "21x-9x-4x",
+         "12f-18f"
         ],
         "answers": [
          "3m",
@@ -3791,24 +3807,29 @@
          "0",
          "-h",
          "-8g",
-         "-3u"
+         "-3u",
+         "8x",
+         "-6f"
         ],
         "instruction": "Subtract. Pay attention to when the result reaches or passes zero."
        },
        {
-        "few": true,
         "cols": 4,
         "parts": [
          "-a+(-a)",
          "-12c-7c",
          "-9r+9r",
-         "-6v+15v"
+         "-6v+15v",
+         "-8z+3z",
+         "-4g+9g-2g"
         ],
         "answers": [
          "-2a",
          "-19c",
          "0",
-         "9v"
+         "9v",
+         "-5z",
+         "3g"
         ],
         "instruction": "Start with a negative term. Simplify."
        }
@@ -3816,7 +3837,7 @@
      }
     }
    ],
-   "built": "107okpe",
+   "built": "5p9t5g",
    "title": "Collecting Like Terms · Page 1 of 2",
    "family": "retrieval"
   },
