@@ -95,12 +95,27 @@ function diagramB(pic: Pic, id: string, title: string, question: string, steps: 
   const els = [...q.els, img(pic.name, x0, top + Math.round((bh - ph) / 2), pw, ph), ...work.map((e) => ({ ...e, y: e.y + Math.round((bh - wh) / 2) }))];
   return makeSlide(id, "teach", title, [...head(title, "Mandatory"), ...place(els)], brief);
 }
-const pair = (pic: Pic, id: string, title: string, question: string, steps: string[], brief: string, o: { size?: number; qSize?: number; pw?: number; aSize?: number } = {}): Slide[] => [
-  diagramA(pic, `${id}-diagram`, title, question, "The question and its diagram together, for pupils to read and start before the working is shown.", o.aSize),
-  diagramB(pic, id, `${title} - Working`, question, steps, brief, o),
-];
 const WIDE = (name: string): Pic => ({ name, w: 1680, h: 700 });
 const ROUND = (name: string): Pic => ({ name, w: 1040, h: 920 });
+
+/** CONVENTION: a question with parts (a), (b), (c) is one slide per part, each showing the question's stem and that part only, with its own working.
+ *  A diagram question also has its first slide with the whole question and the large diagram. Quickfire sets (the starter, "Values") stay on one slide. */
+type Part = { ask: string; steps: string[]; brief?: string };
+const LABELS = "abcdefgh";
+const partText = (stem: string, parts: Part[], i: number) => [stem, parts.length > 1 ? `(${LABELS[i]}) ${parts[i].ask}` : parts[i].ask].filter(Boolean).join("\n");
+const fullText = (stem: string, parts: Part[]) => [stem, ...parts.map((p, i) => (parts.length > 1 ? `(${LABELS[i]}) ${p.ask}` : p.ask))].filter(Boolean).join("\n");
+const partId = (id: string, parts: Part[], i: number) => (parts.length > 1 ? `${id}-${LABELS[i]}` : id);
+const partTitle = (title: string, parts: Part[], i: number, single: string) => (parts.length > 1 ? `${title} - Part (${LABELS[i]})` : single);
+type Opts = { size?: number; qSize?: number; pw?: number; aSize?: number };
+const workedParts = (id: string, title: string, stem: string, parts: Part[], brief: string, o: Opts = {}): Slide[] =>
+  parts.map((p, i) => worked(partId(id, parts, i), partTitle(title, parts, i, title), partText(stem, parts, i), p.steps, p.brief ?? brief, o));
+const boardParts = (id: string, title: string, t: "Mandatory" | "Support", stem: string, parts: Part[], brief: string, qSize = 38, aSize = 40): Slide[] =>
+  parts.map((p, i) => board(partId(id, parts, i), partTitle(title, parts, i, title), t, partText(stem, parts, i), p.steps, p.brief ?? brief, qSize, aSize));
+const pairParts = (pic: Pic, id: string, title: string, stem: string, parts: Part[], brief: string, o: Opts = {}): Slide[] => [
+  diagramA(pic, `${id}-diagram`, title, fullText(stem, parts), "The question and its diagram together, for pupils to read and start before the working is shown.", o.aSize),
+  ...parts.map((p, i) => diagramB(pic, partId(id, parts, i), partTitle(title, parts, i, `${title} - Working`), partText(stem, parts, i), p.steps, p.brief ?? brief, o)),
+];
+const pair = (pic: Pic, id: string, title: string, question: string, steps: string[], brief: string, o: Opts = {}): Slide[] => pairParts(pic, id, title, "", [{ ask: question, steps }], brief, o);
 
 const slides: Slide[] = [
   // 1
@@ -127,11 +142,10 @@ const slides: Slide[] = [
   ]),
 
   // 4 - Worked Example 7.7
-  worked("tm-we77", "Worked Example 7.7",
-    "(a) Sketch the graph of $y = 4\\cos\\left(\\frac{x}{3}\\right)$ for $0 \\le x \\le 6\\pi$.\n(b) Write down the amplitude and the period of the function.",
-    ["Vertical stretch, scale factor $4$", "Horizontal stretch, scale factor $3$", "Amplitude $= 4$",
-     "Period $= \\dfrac{2\\pi}{b}$ with $b = \\dfrac{1}{3}$", "Period $= 6\\pi$"],
-    "Read the amplitude and period straight from y = a cos bx, then link them to the stretches of the graph.", { size: 40 }),
+  ...workedParts("tm-we77", "Worked Example 7.7", "", [
+    { ask: "Sketch the graph of $y = 4\\cos\\left(\\frac{x}{3}\\right)$ for $0 \\le x \\le 6\\pi$.", steps: ["Vertical stretch, scale factor $4$", "Horizontal stretch, scale factor $3$"] },
+    { ask: "Write down the amplitude and the period of the function.", steps: ["Amplitude $= 4$", "Period $= \\dfrac{2\\pi}{b}$ with $b = \\dfrac{1}{3}$", "Period $= 6\\pi$"] },
+  ], "Read the amplitude and period straight from y = a cos bx, then link them to the stretches of the graph.", { size: 44, qSize: 40 }),
 
   // 5 - values
   board("tm-values", "Board Work - Values", "Mandatory",
@@ -156,7 +170,7 @@ const slides: Slide[] = [
     { size: 40, qSize: 36, pw: 680 }),
 
   // 9 - context: find a, b and m from a graph
-  diagramB(WIDE("find-a-b-m"), "tm-ctx-graph", "Board Work - Context",
+  ...pair(WIDE("find-a-b-m"), "tm-ctx-graph", "Board Work - Context",
     "The graph shown has the equation $y = a\\cos bx + m$. Find the values of $a$, $b$ and $m$.",
     ["$a = \\dfrac{7 - 3}{2} = 2$", "$m = \\dfrac{7 + 3}{2} = 5$", "Period $= \\dfrac{2\\pi}{3}$, so $b = 3$"],
     "Find a, b and m from the maximum, minimum and the gap between two maxima on a cosine graph with a vertical shift.", { size: 42, qSize: 34, pw: 660 }),
@@ -173,18 +187,15 @@ const slides: Slide[] = [
   // 12 - WE 7.10 graph
 
   // 13 - WE 7.10 working
-  ...pair(WIDE("harbour-we7-10"), "tm-we710", "Worked Example 7.10",
-    "The height of water, $h$ metres, in a harbour is $16$ m at high tide and $10$ m at low tide $6$ hours later.\n" +
-    "(a) Find $h$ in terms of $t$, in the form $h = m + a\\cos bt$, where $t$ is in hours.\n" +
-    "(b) Find the first two times after high tide when $h = 12$.",
-    ["$m = \\dfrac{16 + 10}{2} = 13$,  $a = \\dfrac{16 - 10}{2} = 3$",
-     "Period $= 12$, so $\\dfrac{2\\pi}{b} = 12$ and $b = \\dfrac{\\pi}{6}$",
-     "$h = 13 + 3\\cos\\left(\\dfrac{\\pi t}{6}\\right)$",
-     "$13 + 3\\cos\\left(\\dfrac{\\pi t}{6}\\right) = 12$, so $\\cos\\left(\\dfrac{\\pi t}{6}\\right) = -\\dfrac{1}{3}$",
-     "$\\dfrac{\\pi t}{6} = \\arccos\\left(-\\dfrac{1}{3}\\right) = 1.91$ or $2\\pi - 1.91 = 4.37$",
-     "$t = \\dfrac{1.91 \\times 6}{\\pi} = 3.65$   or  $t = \\dfrac{4.37 \\times 6}{\\pi} = 8.35$"],
-    "Build h = m + a cos bt from high and low tide, then solve for t using the inverse cosine and the symmetry of the graph.",
-    { size: 30, qSize: 28, pw: 560, aSize: 34 }),
+  ...pairParts(WIDE("harbour-we7-10"), "tm-we710", "Worked Example 7.10",
+    "The height of water, $h$ metres, in a harbour is $16$ m at high tide and $10$ m at low tide $6$ hours later.", [
+      { ask: "Find $h$ in terms of $t$, in the form $h = m + a\\cos bt$, where $t$ is in hours.",
+        steps: ["$m = \\dfrac{16 + 10}{2} = 13$,  $a = \\dfrac{16 - 10}{2} = 3$", "Period $= 12$, so $\\dfrac{2\\pi}{b} = 12$ and $b = \\dfrac{\\pi}{6}$", "$h = 13 + 3\\cos\\left(\\dfrac{\\pi t}{6}\\right)$"],
+        brief: "Build h = m + a cos bt from the high and low tide heights and the time between them." },
+      { ask: "Find the first two times after high tide when $h = 12$.",
+        steps: ["$13 + 3\\cos\\left(\\dfrac{\\pi t}{6}\\right) = 12$, so $\\cos\\left(\\dfrac{\\pi t}{6}\\right) = -\\dfrac{1}{3}$", "$\\dfrac{\\pi t}{6} = \\arccos\\left(-\\dfrac{1}{3}\\right) = 1.91$ or $2\\pi - 1.91 = 4.37$", "$t = \\dfrac{1.91 \\times 6}{\\pi} = 3.65$  or  $t = \\dfrac{4.37 \\times 6}{\\pi} = 8.35$"],
+        brief: "Solve for t using the inverse cosine and the symmetry of the graph." },
+    ], "Build the model from high and low tide, then solve for the times.", { size: 34, qSize: 32, pw: 600, aSize: 34 }),
 
   // 14 - choosing sin or cos
   makeSlide("tm-choose", "teach", "Choosing Sin or Cos", [
@@ -199,22 +210,20 @@ const slides: Slide[] = [
   ]),
 
   // 15 - reflected cosine
-  worked("tm-reflected", "Worked Example - Reflected Cosine",
-    "A ball on a spring moves up and down. Its height above the floor, $h$ cm, $t$ seconds after release is $h = 20 - 5\\cos 2t$.\n" +
-    "(a) Find the least and greatest heights of the ball.\n(b) Find the time for one full oscillation.\n" +
-    "(c) Find the first time after release that the ball reaches its greatest height.",
-    ["Least height: $\\cos 2t = 1$, so $h = 20 - 5 = 15$", "Greatest height: $\\cos 2t = -1$, so $h = 20 + 5 = 25$",
-     "Period $= \\dfrac{2\\pi}{2} = \\pi$", "Greatest height when $\\cos 2t = -1$", "$2t = \\pi$, so $t = \\dfrac{\\pi}{2}$"],
-    "Interpret a negative cosine coefficient: the ball starts at the least height, and the extremes come from cos 2t = 1 and -1.",
-    { size: 36, qSize: 32 }),
+  ...workedParts("tm-reflected", "Worked Example - Reflected Cosine",
+    "A ball on a spring moves up and down. Its height above the floor, $h$ cm, $t$ seconds after release is $h = 20 - 5\\cos 2t$.", [
+      { ask: "Find the least and greatest heights of the ball.", steps: ["Least height: $\\cos 2t = 1$, so $h = 20 - 5 = 15$", "Greatest height: $\\cos 2t = -1$, so $h = 20 + 5 = 25$"] },
+      { ask: "Find the time for one full oscillation.", steps: ["Period $= \\dfrac{2\\pi}{2} = \\pi$"] },
+      { ask: "Find the first time after release that the ball reaches its greatest height.", steps: ["Greatest height when $\\cos 2t = -1$", "$2t = \\pi$, so $t = \\dfrac{\\pi}{2}$"] },
+    ], "Interpret a negative cosine coefficient: the ball starts at the least height, and the extremes come from cos 2t = 1 and -1.", { size: 44, qSize: 38 }),
 
   // 16 - context: read a model
-  board("tm-ctx-model", "Board Work - Context", "Mandatory",
-    "The temperature, $T\\,{}^\\circ\\text{C}$, in a greenhouse $t$ hours after midnight is modelled by $T = 18 + 6\\sin\\left(\\dfrac{\\pi t}{12}\\right)$.\n" +
-    "(a) Write down the maximum and minimum temperatures.\n(b) Find the time taken for one full cycle.\n(c) Find the first time the temperature is at its maximum.",
-    ["(a) Maximum $18 + 6 = 24\\,{}^\\circ\\text{C}$, minimum $18 - 6 = 12\\,{}^\\circ\\text{C}$", "(b) Period $= \\dfrac{2\\pi}{\\pi/12} = 24$ hours",
-     "(c) $\\sin\\left(\\dfrac{\\pi t}{12}\\right) = 1$ when $\\dfrac{\\pi t}{12} = \\dfrac{\\pi}{2}$, so $t = 6$ (6 am)"],
-    "Read the maximum, minimum, period and first maximum from a model of the form m + a sin bt.", 36, 34),
+  ...boardParts("tm-ctx-model", "Board Work - Context", "Mandatory",
+    "The temperature, $T\\,{}^\\circ\\text{C}$, in a greenhouse $t$ hours after midnight is modelled by $T = 18 + 6\\sin\\left(\\dfrac{\\pi t}{12}\\right)$.", [
+      { ask: "Write down the maximum and minimum temperatures.", steps: ["Maximum $18 + 6 = 24\\,{}^\\circ\\text{C}$, minimum $18 - 6 = 12\\,{}^\\circ\\text{C}$"] },
+      { ask: "Find the time taken for one full cycle.", steps: ["Period $= \\dfrac{2\\pi}{\\pi/12} = 24$ hours"] },
+      { ask: "Find the first time the temperature is at its maximum.", steps: ["$\\sin\\left(\\dfrac{\\pi t}{12}\\right) = 1$ when $\\dfrac{\\pi t}{12} = \\dfrac{\\pi}{2}$, so $t = 6$ (6 am)"] },
+    ], "Read the maximum, minimum, period and first maximum from a model of the form m + a sin bt."),
 
   // 17 - goal (support)
   board("tm-goal2", "Board Work - Goal", "Support",
@@ -236,15 +245,13 @@ const slides: Slide[] = [
   // 20 - Ferris wheel diagram
 
   // 21 - Ferris wheel working
-  ...pair(ROUND("ferris-wheel"), "tm-ferris", "Ferris Wheel",
-    "A Ferris wheel has radius $10$ m and its centre is $12$ m above the ground. It takes $8$ minutes to complete one full rotation, and a seat starts at the lowest point. $\\theta$ is the angle between the radius to a seat and the downward vertical, and $h$ is the height of the seat above the ground.\n" +
-    "(a) Find an expression for $h$ in terms of $\\theta$.\n(b) Find $\\theta$ in terms of $t$, the time in minutes.\n" +
-    "(c) Write $h$ in terms of $t$. For how long is the seat more than $17$ m above the ground?",
-    ["$h = 12 - 10\\cos\\theta$", "$\\theta = \\dfrac{2\\pi t}{8} = \\dfrac{\\pi t}{4}$, so $h = 12 - 10\\cos\\left(\\dfrac{\\pi t}{4}\\right)$",
-     "$h > 17$: $\\cos\\left(\\dfrac{\\pi t}{4}\\right) < -\\dfrac{1}{2}$", "$\\dfrac{2\\pi}{3} < \\dfrac{\\pi t}{4} < \\dfrac{4\\pi}{3}$, so $\\dfrac{8}{3} < t < \\dfrac{16}{3}$",
-     "Time above $17$ m $= \\dfrac{16}{3} - \\dfrac{8}{3} = \\dfrac{8}{3}$ minutes"],
-    "Model a point on a rotating wheel with a reflected cosine, then solve an inequality for the time spent above a given height.",
-    { size: 34, qSize: 30 }),
+  ...pairParts(ROUND("ferris-wheel"), "tm-ferris", "Ferris Wheel",
+    "A Ferris wheel has radius $10$ m and its centre is $12$ m above the ground. It takes $8$ minutes to complete one full rotation, and a seat starts at the lowest point. $\\theta$ is the angle between the radius to a seat and the downward vertical, and $h$ is the height of the seat above the ground.", [
+      { ask: "Find an expression for $h$ in terms of $\\theta$.", steps: ["$h = 12 - 10\\cos\\theta$"] },
+      { ask: "Find $\\theta$ in terms of $t$, the time in minutes.", steps: ["$\\theta = \\dfrac{2\\pi t}{8} = \\dfrac{\\pi t}{4}$"] },
+      { ask: "Write $h$ in terms of $t$. For how long is the seat more than $17$ m above the ground?",
+        steps: ["$h = 12 - 10\\cos\\left(\\dfrac{\\pi t}{4}\\right)$", "$h > 17$: $\\cos\\left(\\dfrac{\\pi t}{4}\\right) < -\\dfrac{1}{2}$", "$\\dfrac{2\\pi}{3} < \\dfrac{\\pi t}{4} < \\dfrac{4\\pi}{3}$, so $\\dfrac{8}{3} < t < \\dfrac{16}{3}$", "Time above $17$ m $= \\dfrac{16}{3} - \\dfrac{8}{3} = \\dfrac{8}{3}$ minutes"] },
+    ], "Model a point on a rotating wheel with a reflected cosine, then solve an inequality for the time spent above a given height.", { size: 36, qSize: 30, pw: 520, aSize: 34 }),
 
   // 22 - checkpoint
   makeSlide("tm-exercise", "structure", "You can now answer", [
@@ -265,21 +272,9 @@ const slides: Slide[] = [
 ];
 
 
-// Squared paper on the question slides (the title, Key Point, "Choosing Sin or Cos", exercise and homework slides are plain). The paper stays white.
-// A deck has no slide-background setting, so the squares are one full-slide picture at the back of each slide.
-const SQUARED = new Set(["tm-starter", "tm-we77", "tm-values", "tm-goal1", "tm-we79", "tm-ctx-graph", "tm-shift", "tm-we710", "tm-reflected", "tm-ctx-model", "tm-goal2", "tm-we711", "tm-ferris"]);
-const squaredSrc = () => {
-  const step = 1600 / 24; // 40 pt squares on a 960 pt slide
-  const lines = [...Array(25)].map((_, i) => `<path d="M${(i * step).toFixed(2)} 0V900"/>`).join("") + [...Array(14)].map((_, i) => `<path d="M0 ${(i * step).toFixed(2)}H1600"/>`).join("");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><g stroke="#aab4cf" stroke-width="1.5" stroke-opacity="0.55" fill="none">${lines}</g></svg>`;
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-};
-const withPaper = (sl: Slide): Slide => (SQUARED.has(sl.id.replace(/-diagram$/, ""))
-  ? { ...sl, els: [{ id: `${sl.id}-paper`, kind: "image", x: 0, y: 0, w: 1600, h: 900, src: squaredSrc() } as never, ...sl.els] } : sl);
-
 export default (): DeckDef => ({
   id: ID,
   title: "Modelling with Trigonometric Functions",
   summary: "Chapter 7 Section 3: fit y = a sin bx + d and y = a cos bx + m to graphs and contexts (tides, springs, a Ferris wheel), and solve for times.",
-  slides: slides.map(withPaper),
+  slides,
 }) as unknown as DeckDef;
