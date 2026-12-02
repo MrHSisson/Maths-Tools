@@ -10,3 +10,5 @@ The lesson follows Identifying Like Terms. Four stages run from one term type to
 | Circling with negatives | Keep each sign inside its circle. Practise keeping an unpaired term, cancelling a group, and crossing zero. | Page 2, Q9–10. Start with groups already written out, then collect signed groups independently. |
 
 The worksheet has two A4 pupil pages, with 48 parts on page 1 and 32 on page 2. Four columns suit short expressions. Longer expressions and scaffolds use two or three columns. Print the pages and their matching keys from the deck's Worksheets menu.
+
+The teaching sequence pauses after each stage on a worksheet slide. It gives the page and question numbers immediately. One click reveals the answers for that range, drawn from the printed worksheet key.

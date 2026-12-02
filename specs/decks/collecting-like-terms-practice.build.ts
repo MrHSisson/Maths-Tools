@@ -1,5 +1,6 @@
 import { LOOK, Q, S, makeSlide, textEl, titleEls } from "/src/decks/builder";
 import type { Els } from "/src/decks/builder";
+import { partLetter, type TextbookSheet } from "/src/decks/textbookSheet";
 
 const tool = "collecting-like-terms";
 const id = "collecting-like-terms-practice";
@@ -130,7 +131,7 @@ function block(instruction: string, exercises: Exercise[], cols: number) {
   };
 }
 
-const oneTypeWorksheet = S.textbookSheet("clt-stage-sheet-4", {
+const oneTypeWorksheet: TextbookSheet = {
   title: "Collecting Like Terms · Page 1 of 2",
   compactSpacing: true,
   blocks: [
@@ -164,9 +165,9 @@ const oneTypeWorksheet = S.textbookSheet("clt-stage-sheet-4", {
       "-8z+3z", "-4g+9g-2g",
     ], 3),
   ],
-}, tool);
+};
 
-const mixedTypeWorksheet = S.textbookSheet("clt-mixed-type-worksheet", {
+const mixedTypeWorksheet: TextbookSheet = {
   title: "Collecting Like Terms · Page 2 of 2",
   note: "Circle each group in its own colour. Keep every sign with its term.",
   firstQuestion: 7,
@@ -194,7 +195,29 @@ const mixedTypeWorksheet = S.textbookSheet("clt-mixed-type-worksheet", {
       "4b+13-b-18", "p^2+2p-3p^2", "3t^2-2t-3t^2+t",
     ], 3),
   ],
-}, tool);
+};
+
+function worksheetPractice(page: number, sheet: TextbookSheet, start: number, end: number) {
+  const first = (sheet.firstQuestion ?? 1) + start;
+  const last = (sheet.firstQuestion ?? 1) + end - 1;
+  const range = first + "–" + last;
+  const title = "Worksheet · Questions " + range;
+  const elements = [...titleEls(title), textEl(100, 166, 1400, 56, "Page " + page, 38, { colour: LOOK.ink })];
+  const columns = 5;
+  let top = 235;
+  for (const [i, question] of sheet.blocks.slice(start, end).entries()) {
+    elements.push(textEl(100, top, 1400, 52, "Question " + (first + i), 38, { bold: true, step: 1 }));
+    top += 56;
+    question.answers.forEach((answer, j) => {
+      const label = "(" + partLetter(j) + ")  $" + answer + "$";
+      elements.push(textEl(100 + (j % columns) * 280, top + Math.floor(j / columns) * 70, 258, 60, label, 38,
+        { middle: true, step: 1 }));
+    });
+    top += Math.ceil(question.answers.length / columns) * 70 + 12;
+  }
+  return makeSlide("clt-worksheet-questions-" + first, "retrieval", title, elements,
+    "Give pupils time to complete this range, then click once to reveal the answers.");
+}
 
 export default () => ({
   id, tool, title: "Collecting Like Terms", strand: "Algebra", questionVersion: 2,
@@ -216,6 +239,7 @@ export default () => ({
     practice("stage-positive", "Add the matching terms", ["2m+m", "3b+b", "4d+2d", "6f+3f+f", "2pq+3pq"],
       "Use the last question to discuss whether a product of two letters can count as one term type."),
 
+    worksheetPractice(1, oneTypeWorksheet, 0, 3),
     S.divider("clt-stage-two", "Subtracting and negative terms"),
     model("clt-stage-rewrite", "Count added and subtracted copies", "f+f+f+f-f-f", "=4f-2f", "=2f",
       "Write the four added copies as $4f$ and the two subtracted copies as $-2f$."),
@@ -235,6 +259,7 @@ export default () => ({
       "-b+(-b)", "-2f+(-3f)", "-4k-2k", "-5d+2d", "-4w+4w", "-3e+6e",
     ], "Compare adding a negative term with adding a positive term."),
 
+    worksheetPractice(1, oneTypeWorksheet, 3, 6),
     S.divider("clt-stage-three", "Circling different types"),
     groupModel("clt-stage-single", "Circle matching terms", ["2x", "+4y", "+3x"], [
       { indices: [0, 2], working: "2x+3x=5x" },
@@ -259,6 +284,7 @@ export default () => ({
       "3a+2+a", "2h+4+h+3", "2p^2+p+2p^2", "3s+s^2+2s", "2t^2+t+t^2+3t",
     ], "Use separate colours even when two terms have the same letter with different powers."),
 
+    worksheetPractice(2, mixedTypeWorksheet, 0, 2),
     S.divider("clt-stage-four", "Circling with negatives"),
     groupModel("clt-stage-signed-single", "Circle the sign with the term", ["3a", "-2b", "+4a"], [
       { indices: [0, 2], working: "3a+4a=7a" },
@@ -286,8 +312,9 @@ export default () => ({
     practice("stage-signed-transfer", "Collect powers or constants with signs", [
       "5b+4-2b-3", "4n-5-n+2", "2c^2+c-3c^2", "3g^2+2g-g^2-5g", "-3j+2j^2-j+3j^2",
     ], "Treat each power and the constants as separate types."),
-    oneTypeWorksheet,
-    mixedTypeWorksheet,
+    worksheetPractice(2, mixedTypeWorksheet, 2, 4),
+    S.textbookSheet("clt-stage-sheet-4", oneTypeWorksheet, tool),
+    S.textbookSheet("clt-mixed-type-worksheet", mixedTypeWorksheet, tool),
     S.summary("clt-summary", "Summary", [
       "For one type of term, combine the signed coefficients.",
       "For different types, circle each group in its own colour.",
