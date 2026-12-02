@@ -146,7 +146,7 @@ const oneTypeWorksheet = S.textbookSheet("clt-stage-sheet-4", {
     ], 4),
     block("One type with negatives. Complete the rewrites in (a) and (b), then simplify.", [
       ["n+n+n-n", "n+n+n-n=3n-n=\\Box"],
-      ["p+p+p+p-p-p", "p+p+p+p-p-p=4p-\\Box p"],
+      ["p+p+p+p-p-p", "\\begin{aligned}p+p+p+p-p-p&=4p-\\Box p\\\\&=\\Box p\\end{aligned}"],
       "s+s+s-s-s", "w+w-w-w",
     ], 2),
     block("Subtract. Pay attention to when the result reaches or passes zero.", [
