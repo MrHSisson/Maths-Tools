@@ -11,3 +11,6 @@ Strand: Maths
 - Added three term-notation prompts to the single A4 worksheet, spaced the Like and Unlike options, and changed Question 3 to circling the two like terms.
 - Moved the term-notation section to Question 1, aligned the terms in the circling sets, and added Question 5 with five-term sets that have two, three or four matches. The worksheet remains one A4 page.
 - Reduced Questions 2 and 4 to six parts each. Question 4 now uses two columns with wider, evenly spaced term positions.
+
+Agent: Codex
+Notes: Codex — Three lesson deck snapshots (Maths Tools — Build Log)
