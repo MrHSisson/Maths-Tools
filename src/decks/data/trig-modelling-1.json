@@ -52,6 +52,7 @@
      "text": "Retrieval Starter",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-starter-1"
     },
@@ -64,6 +65,7 @@
      "text": "MANDATORY",
      "size": 28,
      "colour": "#64748b",
+     "fixed": true,
      "bold": true,
      "align": "right",
      "id": "tm-starter-2"
@@ -73,16 +75,17 @@
      "x": 100,
      "y": 130,
      "w": 1400,
-     "h": 246,
-     "text": "Sketch each graph for $0 \\le x \\le 2\\pi$. Label the coordinates of the maximum and minimum points.\na   $y = 3\\sin x$          b   $y = \\cos 2x$\nc   $y = \\sin x - 2$          d   $y = \\cos\\left(x - \\frac{\\pi}{4}\\right)$",
+     "h": 363,
+     "text": "Sketch each graph for $0 \\le x \\le 2\\pi$. Label the coordinates of the maximum and minimum points.\n(a) $y = 3\\sin x$\n(b) $y = \\cos 2x$\n(c) $y = \\sin x - 2$\n(d) $y = \\cos\\left(x - \\frac{\\pi}{4}\\right)$",
      "size": 38,
      "colour": "#0f172a",
+     "fixed": true,
      "id": "tm-starter-3"
     },
     {
      "kind": "line",
      "x": 100,
-     "y": 402,
+     "y": 519,
      "w": 1400,
      "h": 0,
      "colour": "#cbd5e1",
@@ -92,53 +95,57 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 426,
+     "y": 543,
      "w": 1400,
-     "h": 65,
-     "text": "a   Maximum $\\left(\\frac{\\pi}{2}, 3\\right)$, minimum $\\left(\\frac{3\\pi}{2}, -3\\right)$",
+     "h": 85,
+     "text": "(a) Maximum $\\left(\\frac{\\pi}{2}, 3\\right)$, minimum $\\left(\\frac{3\\pi}{2}, -3\\right)$",
      "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 1,
      "id": "tm-starter-5"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 497,
+     "y": 634,
      "w": 1400,
-     "h": 65,
-     "text": "b   Maximum at $x = 0, \\pi, 2\\pi$ (value $1$), minimum $\\left(\\frac{\\pi}{2}, -1\\right)$ and $\\left(\\frac{3\\pi}{2}, -1\\right)$",
+     "h": 85,
+     "text": "(b) Maximum at $x = 0, \\pi, 2\\pi$ (value $1$), minimum $\\left(\\frac{\\pi}{2}, -1\\right)$ and $\\left(\\frac{3\\pi}{2}, -1\\right)$",
      "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 2,
      "id": "tm-starter-6"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 568,
+     "y": 725,
      "w": 1400,
-     "h": 65,
-     "text": "c   Maximum $\\left(\\frac{\\pi}{2}, -1\\right)$, minimum $\\left(\\frac{3\\pi}{2}, -3\\right)$",
+     "h": 85,
+     "text": "(c) Maximum $\\left(\\frac{\\pi}{2}, -1\\right)$, minimum $\\left(\\frac{3\\pi}{2}, -3\\right)$",
      "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 3,
      "id": "tm-starter-7"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 639,
+     "y": 816,
      "w": 1400,
-     "h": 65,
-     "text": "d   Maximum $\\left(\\frac{\\pi}{4}, 1\\right)$, minimum $\\left(\\frac{5\\pi}{4}, -1\\right)$",
+     "h": 85,
+     "text": "(d) Maximum $\\left(\\frac{\\pi}{4}, 1\\right)$, minimum $\\left(\\frac{5\\pi}{4}, -1\\right)$",
      "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 4,
      "id": "tm-starter-8"
     }
    ],
-   "built": "1awk1qe"
+   "built": "rtetdm"
   },
   {
    "id": "tm-kp78",
@@ -154,6 +161,7 @@
      "text": "Key Point 7.8",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-kp78-1"
     },
@@ -163,9 +171,10 @@
      "y": 250,
      "w": 1400,
      "h": 140,
-     "text": "$y = a\\sin bx$   and   $y = a\\cos bx$",
+     "text": "$y = a\\sin bx$   and  $y = a\\cos bx$",
      "size": 80,
      "colour": "#0f172a",
+     "fixed": true,
      "align": "center",
      "id": "tm-kp78-2"
     },
@@ -178,13 +187,14 @@
      "text": "These functions have amplitude $a$ and period $\\dfrac{2\\pi}{b}$.",
      "size": 56,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "align": "center",
      "step": 1,
      "id": "tm-kp78-3"
     }
    ],
-   "built": "y57xcz"
+   "built": "17quhrl"
   },
   {
    "id": "tm-we77",
@@ -201,6 +211,7 @@
      "text": "Worked Example 7.7",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-we77-1"
     },
@@ -213,6 +224,7 @@
      "text": "MANDATORY",
      "size": 28,
      "colour": "#64748b",
+     "fixed": true,
      "bold": true,
      "align": "right",
      "id": "tm-we77-2"
@@ -222,75 +234,81 @@
      "x": 100,
      "y": 130,
      "w": 1400,
-     "h": 122,
-     "text": "a   Sketch the graph of $y = 4\\cos\\left(\\frac{x}{3}\\right)$ for $0 \\le x \\le 6\\pi$.\nb   Write down the amplitude and the period of the function.",
-     "size": 36,
+     "h": 134,
+     "text": "(a) Sketch the graph of $y = 4\\cos\\left(\\frac{x}{3}\\right)$ for $0 \\le x \\le 6\\pi$.\n(b) Write down the amplitude and the period of the function.",
+     "size": 40,
      "colour": "#0f172a",
+     "fixed": true,
      "id": "tm-we77-3"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 282,
+     "y": 294,
      "w": 1400,
      "h": 66,
      "text": "Vertical stretch, scale factor $4$",
      "size": 40,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 1,
      "id": "tm-we77-4"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 354,
+     "y": 366,
      "w": 1400,
      "h": 66,
      "text": "Horizontal stretch, scale factor $3$",
      "size": 40,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 2,
      "id": "tm-we77-5"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 426,
+     "y": 438,
      "w": 1400,
      "h": 66,
      "text": "Amplitude $= 4$",
      "size": 40,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 3,
      "id": "tm-we77-6"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 498,
+     "y": 510,
      "w": 1400,
-     "h": 66,
+     "h": 98,
      "text": "Period $= \\dfrac{2\\pi}{b}$ with $b = \\dfrac{1}{3}$",
      "size": 40,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 4,
      "id": "tm-we77-7"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 570,
+     "y": 614,
      "w": 1400,
      "h": 66,
      "text": "Period $= 6\\pi$",
      "size": 40,
      "colour": "#15803d",
+     "fixed": true,
      "step": 5,
      "bold": true,
      "id": "tm-we77-8"
     }
    ],
-   "built": "wbc7n5"
+   "built": "1cq1ljz"
   },
   {
    "id": "tm-values",
@@ -307,6 +325,7 @@
      "text": "Board Work - Values",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-values-1"
     },
@@ -319,6 +338,7 @@
      "text": "MANDATORY",
      "size": 28,
      "colour": "#64748b",
+     "fixed": true,
      "bold": true,
      "align": "right",
      "id": "tm-values-2"
@@ -328,16 +348,17 @@
      "x": 100,
      "y": 130,
      "w": 1400,
-     "h": 196,
-     "text": "State the amplitude and period of each function, where $x$ is in radians.\na   $y = 5\\sin 2x$          b   $y = 3\\cos\\left(\\frac{x}{4}\\right)$          c   $y = \\sin 2\\pi x$",
+     "h": 320,
+     "text": "State the amplitude and period of each function, where $x$ is in radians.\n(a) $y = 5\\sin 2x$\n(b) $y = 3\\cos\\left(\\frac{x}{4}\\right)$\n(c) $y = \\sin 2\\pi x$",
      "size": 40,
      "colour": "#0f172a",
+     "fixed": true,
      "id": "tm-values-3"
     },
     {
      "kind": "line",
      "x": 100,
-     "y": 352,
+     "y": 476,
      "w": 1400,
      "h": 0,
      "colour": "#cbd5e1",
@@ -347,41 +368,44 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 376,
+     "y": 500,
      "w": 1400,
      "h": 63,
-     "text": "a   Amplitude $5$, period $\\pi$",
+     "text": "(a) Amplitude $5$, period $\\pi$",
      "size": 38,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 1,
      "id": "tm-values-5"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 445,
+     "y": 569,
      "w": 1400,
      "h": 63,
-     "text": "b   Amplitude $3$, period $8\\pi$",
+     "text": "(b) Amplitude $3$, period $8\\pi$",
      "size": 38,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 2,
      "id": "tm-values-6"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 514,
+     "y": 638,
      "w": 1400,
      "h": 63,
-     "text": "c   Amplitude $1$, period $1$",
+     "text": "(c) Amplitude $1$, period $1$",
      "size": 38,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 3,
      "id": "tm-values-7"
     }
    ],
-   "built": "1xq0gbt"
+   "built": "6x7bz2"
   },
   {
    "id": "tm-goal1",
@@ -398,6 +422,7 @@
      "text": "Board Work - Goal",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-goal1-1"
     },
@@ -410,6 +435,7 @@
      "text": "SUPPORT",
      "size": 28,
      "colour": "#b45309",
+     "fixed": true,
      "bold": true,
      "align": "right",
      "id": "tm-goal1-2"
@@ -423,6 +449,7 @@
      "text": "A function of the form $y = a\\sin bx$ has amplitude $3$ and period $\\pi$.\nFind the values of $a$ and $b$.",
      "size": 40,
      "colour": "#0f172a",
+     "fixed": true,
      "id": "tm-goal1-3"
     },
     {
@@ -444,6 +471,7 @@
      "text": "$a = 3$",
      "size": 38,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 1,
      "id": "tm-goal1-5"
     },
@@ -452,15 +480,16 @@
      "x": 100,
      "y": 383,
      "w": 1400,
-     "h": 63,
+     "h": 94,
      "text": "$\\dfrac{2\\pi}{b} = \\pi$, so $b = 2$",
      "size": 38,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 2,
      "id": "tm-goal1-6"
     }
    ],
-   "built": "1o75h5m"
+   "built": "5m4puo"
   },
   {
    "id": "tm-we79-graph",
@@ -476,6 +505,7 @@
      "text": "Worked Example 7.9",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-we79-graph-1"
     },
@@ -488,6 +518,7 @@
      "text": "The graph shown has the equation $y = a\\sin(bx) + d$.",
      "size": 40,
      "colour": "#0f172a",
+     "fixed": true,
      "id": "tm-we79-graph-2"
     },
     {
@@ -500,7 +531,7 @@
      "id": "tm-we79-graph-3"
     }
    ],
-   "built": "1o9s3lk"
+   "built": "1wkohyk"
   },
   {
    "id": "tm-we79",
@@ -517,6 +548,7 @@
      "text": "Worked Example 7.9",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-we79-1"
     },
@@ -529,6 +561,7 @@
      "text": "MANDATORY",
      "size": 28,
      "colour": "#64748b",
+     "fixed": true,
      "bold": true,
      "align": "right",
      "id": "tm-we79-2"
@@ -542,6 +575,7 @@
      "text": "Find the values of $a$, $b$ and $d$.",
      "size": 36,
      "colour": "#0f172a",
+     "fixed": true,
      "id": "tm-we79-3"
     },
     {
@@ -558,52 +592,56 @@
      "x": 100,
      "y": 452,
      "w": 1400,
-     "h": 63,
+     "h": 94,
      "text": "Amplitude $= \\dfrac{4 - (-2)}{2} = 3$, so $a = 3$",
      "size": 38,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 1,
      "id": "tm-we79-5"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 521,
+     "y": 552,
      "w": 1400,
-     "h": 63,
+     "h": 94,
      "text": "Period $= \\dfrac{5\\pi}{4} - \\dfrac{\\pi}{4} = \\pi$",
      "size": 38,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 2,
      "id": "tm-we79-6"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 590,
+     "y": 652,
      "w": 1400,
-     "h": 63,
+     "h": 94,
      "text": "$\\dfrac{2\\pi}{b} = \\pi$, so $b = 2$",
      "size": 38,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 3,
      "id": "tm-we79-7"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 659,
+     "y": 752,
      "w": 1400,
-     "h": 63,
+     "h": 94,
      "text": "$d = \\dfrac{4 + (-2)}{2} = 1$",
      "size": 38,
      "colour": "#15803d",
+     "fixed": true,
      "step": 4,
      "bold": true,
      "id": "tm-we79-8"
     }
    ],
-   "built": "1xgsft8"
+   "built": "13kd21b"
   },
   {
    "id": "tm-ctx-graph",
@@ -620,6 +658,7 @@
      "text": "Board Work - Context",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-ctx-graph-1"
     },
@@ -632,6 +671,7 @@
      "text": "MANDATORY",
      "size": 28,
      "colour": "#64748b",
+     "fixed": true,
      "bold": true,
      "align": "right",
      "id": "tm-ctx-graph-2"
@@ -645,6 +685,7 @@
      "text": "The graph shown has the equation $y = a\\cos bx + m$. Find the values of $a$, $b$ and $m$.",
      "size": 40,
      "colour": "#0f172a",
+     "fixed": true,
      "id": "tm-ctx-graph-3"
     },
     {
@@ -661,16 +702,17 @@
      "x": 100,
      "y": 810,
      "w": 1400,
-     "h": 63,
-     "text": "$a = \\dfrac{7 - 3}{2} = 2$,   $m = \\dfrac{7 + 3}{2} = 5$,   period $= \\dfrac{2\\pi}{3}$ so $b = 3$",
+     "h": 94,
+     "text": "$a = \\dfrac{7 - 3}{2} = 2$,  $m = \\dfrac{7 + 3}{2} = 5$,  period $= \\dfrac{2\\pi}{3}$ so $b = 3$",
      "size": 38,
      "colour": "#15803d",
+     "fixed": true,
      "step": 1,
      "bold": true,
      "id": "tm-ctx-graph-5"
     }
    ],
-   "built": "qqtozb"
+   "built": "1y8dmhv"
   },
   {
    "id": "tm-shift-graph",
@@ -686,6 +728,7 @@
      "text": "Reading a Horizontal Shift",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-shift-graph-1"
     },
@@ -698,6 +741,7 @@
      "text": "The graph shown has the equation $y = a\\cos(x - b)$ for $0 \\le x \\le 2\\pi$.",
      "size": 40,
      "colour": "#0f172a",
+     "fixed": true,
      "id": "tm-shift-graph-2"
     },
     {
@@ -710,7 +754,7 @@
      "id": "tm-shift-graph-3"
     }
    ],
-   "built": "y5juc9"
+   "built": "1dvvulp"
   },
   {
    "id": "tm-shift",
@@ -727,6 +771,7 @@
      "text": "Horizontal Shift - Working",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-shift-1"
     },
@@ -739,6 +784,7 @@
      "text": "MANDATORY",
      "size": 28,
      "colour": "#64748b",
+     "fixed": true,
      "bold": true,
      "align": "right",
      "id": "tm-shift-2"
@@ -752,6 +798,7 @@
      "text": "Find the values of $a$ and $b$.",
      "size": 36,
      "colour": "#0f172a",
+     "fixed": true,
      "id": "tm-shift-3"
     },
     {
@@ -768,52 +815,56 @@
      "x": 100,
      "y": 452,
      "w": 1400,
-     "h": 63,
+     "h": 94,
      "text": "Amplitude $= \\dfrac{3 - (-3)}{2} = 3$, so $a = 3$",
      "size": 38,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 1,
      "id": "tm-shift-5"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 521,
+     "y": 552,
      "w": 1400,
      "h": 63,
      "text": "$y = a\\cos x$ has a maximum when $x = 0$",
      "size": 38,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 2,
      "id": "tm-shift-6"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 590,
+     "y": 621,
      "w": 1400,
      "h": 63,
      "text": "$y = a\\cos(x - b)$ has a maximum when $x - b = 0$",
      "size": 38,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 3,
      "id": "tm-shift-7"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 659,
+     "y": 690,
      "w": 1400,
-     "h": 63,
+     "h": 94,
      "text": "The maximum is where $x = \\dfrac{2\\pi}{3}$, so $b = \\dfrac{2\\pi}{3}$",
      "size": 38,
      "colour": "#15803d",
+     "fixed": true,
      "step": 4,
      "bold": true,
      "id": "tm-shift-8"
     }
    ],
-   "built": "1ngi1md"
+   "built": "9ezzpp"
   },
   {
    "id": "tm-we710-graph",
@@ -829,6 +880,7 @@
      "text": "Worked Example 7.10",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-we710-graph-1"
     },
@@ -841,6 +893,7 @@
      "text": "The graph shows the height of the water in a harbour over 12 hours.",
      "size": 40,
      "colour": "#0f172a",
+     "fixed": true,
      "id": "tm-we710-graph-2"
     },
     {
@@ -853,7 +906,7 @@
      "id": "tm-we710-graph-3"
     }
    ],
-   "built": "jjgfrs"
+   "built": "196rsek"
   },
   {
    "id": "tm-we710",
@@ -870,6 +923,7 @@
      "text": "Worked Example 7.10",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-we710-1"
     },
@@ -882,6 +936,7 @@
      "text": "MANDATORY",
      "size": 28,
      "colour": "#64748b",
+     "fixed": true,
      "bold": true,
      "align": "right",
      "id": "tm-we710-2"
@@ -891,87 +946,94 @@
      "x": 100,
      "y": 130,
      "w": 1400,
-     "h": 233,
-     "text": "The height of water, $h$ metres, in a harbour is $16$ m at high tide and $10$ m at low tide $6$ hours later.\na   Find $h$ in terms of $t$, in the form $h = m + a\\cos bt$, where $t$ is in hours.\nb   Find the first two times after high tide when $h = 12$.",
-     "size": 36,
+     "h": 196,
+     "text": "The height of water, $h$ metres, in a harbour is $16$ m at high tide and $10$ m at low tide $6$ hours later.\n(a) Find $h$ in terms of $t$, in the form $h = m + a\\cos bt$, where $t$ is in hours.\n(b) Find the first two times after high tide when $h = 12$.",
+     "size": 30,
      "colour": "#0f172a",
+     "fixed": true,
      "id": "tm-we710-3"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 393,
+     "y": 356,
      "w": 1400,
-     "h": 60,
-     "text": "$m = \\dfrac{16 + 10}{2} = 13$,   $a = \\dfrac{16 - 10}{2} = 3$",
-     "size": 36,
+     "h": 85,
+     "text": "$m = \\dfrac{16 + 10}{2} = 13$,  $a = \\dfrac{16 - 10}{2} = 3$",
+     "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 1,
      "id": "tm-we710-4"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 459,
+     "y": 447,
      "w": 1400,
-     "h": 60,
+     "h": 85,
      "text": "Period $= 12$, so $\\dfrac{2\\pi}{b} = 12$ and $b = \\dfrac{\\pi}{6}$",
-     "size": 36,
+     "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 2,
      "id": "tm-we710-5"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 525,
+     "y": 538,
      "w": 1400,
-     "h": 60,
+     "h": 85,
      "text": "$h = 13 + 3\\cos\\left(\\dfrac{\\pi t}{6}\\right)$",
-     "size": 36,
+     "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 3,
      "id": "tm-we710-6"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 591,
+     "y": 629,
      "w": 1400,
-     "h": 60,
+     "h": 85,
      "text": "$13 + 3\\cos\\left(\\dfrac{\\pi t}{6}\\right) = 12$, so $\\cos\\left(\\dfrac{\\pi t}{6}\\right) = -\\dfrac{1}{3}$",
-     "size": 36,
+     "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 4,
      "id": "tm-we710-7"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 657,
+     "y": 720,
      "w": 1400,
-     "h": 60,
+     "h": 85,
      "text": "$\\dfrac{\\pi t}{6} = \\arccos\\left(-\\dfrac{1}{3}\\right) = 1.91$ or $2\\pi - 1.91 = 4.37$",
-     "size": 36,
+     "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 5,
      "id": "tm-we710-8"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 723,
+     "y": 811,
      "w": 1400,
-     "h": 60,
-     "text": "$t = \\dfrac{1.91 \\times 6}{\\pi} = 3.65$   or   $t = \\dfrac{4.37 \\times 6}{\\pi} = 8.35$",
-     "size": 36,
+     "h": 85,
+     "text": "$t = \\dfrac{1.91 \\times 6}{\\pi} = 3.65$   or  $t = \\dfrac{4.37 \\times 6}{\\pi} = 8.35$",
+     "size": 34,
      "colour": "#15803d",
+     "fixed": true,
      "step": 6,
      "bold": true,
      "id": "tm-we710-9"
     }
    ],
-   "built": "hysyo5"
+   "built": "6d4s6g"
   },
   {
    "id": "tm-choose",
@@ -987,6 +1049,7 @@
      "text": "Choosing Sin or Cos",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-choose-1"
     },
@@ -999,6 +1062,7 @@
      "text": "$a\\cos bt$",
      "size": 72,
      "colour": "#0f172a",
+     "fixed": true,
      "align": "center",
      "step": 1,
      "id": "tm-choose-2"
@@ -1012,6 +1076,7 @@
      "text": "Starts on the maximum",
      "size": 48,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 1,
      "id": "tm-choose-3"
     },
@@ -1035,6 +1100,7 @@
      "text": "$a\\sin bt$",
      "size": 72,
      "colour": "#0f172a",
+     "fixed": true,
      "align": "center",
      "step": 2,
      "id": "tm-choose-5"
@@ -1048,6 +1114,7 @@
      "text": "Starts on the midline, rising",
      "size": 48,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 2,
      "id": "tm-choose-6"
     },
@@ -1071,6 +1138,7 @@
      "text": "$-a\\cos bt$",
      "size": 72,
      "colour": "#0f172a",
+     "fixed": true,
      "align": "center",
      "step": 3,
      "id": "tm-choose-8"
@@ -1084,11 +1152,12 @@
      "text": "Starts on the minimum",
      "size": 48,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 3,
      "id": "tm-choose-9"
     }
    ],
-   "built": "12hphwx"
+   "built": "1bio6ef"
   },
   {
    "id": "tm-reflected",
@@ -1105,6 +1174,7 @@
      "text": "Worked Example - Reflected Cosine",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-reflected-1"
     },
@@ -1117,6 +1187,7 @@
      "text": "MANDATORY",
      "size": 28,
      "colour": "#64748b",
+     "fixed": true,
      "bold": true,
      "align": "right",
      "id": "tm-reflected-2"
@@ -1127,9 +1198,10 @@
      "y": 130,
      "w": 1400,
      "h": 345,
-     "text": "A ball on a spring moves up and down. Its height above the floor, $h$ cm, $t$ seconds after release is $h = 20 - 5\\cos 2t$.\na   Find the least and greatest heights of the ball.\nb   Find the time for one full oscillation.\nc   Find the first time after release that the ball reaches its greatest height.",
+     "text": "A ball on a spring moves up and down. Its height above the floor, $h$ cm, $t$ seconds after release is $h = 20 - 5\\cos 2t$.\n(a) Find the least and greatest heights of the ball.\n(b) Find the time for one full oscillation.\n(c) Find the first time after release that the ball reaches its greatest height.",
      "size": 36,
      "colour": "#0f172a",
+     "fixed": true,
      "id": "tm-reflected-3"
     },
     {
@@ -1141,6 +1213,7 @@
      "text": "Least height: $\\cos 2t = 1$, so $h = 20 - 5 = 15$",
      "size": 38,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 1,
      "id": "tm-reflected-4"
     },
@@ -1153,6 +1226,7 @@
      "text": "Greatest height: $\\cos 2t = -1$, so $h = 20 + 5 = 25$",
      "size": 38,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 2,
      "id": "tm-reflected-5"
     },
@@ -1161,40 +1235,43 @@
      "x": 100,
      "y": 643,
      "w": 1400,
-     "h": 63,
+     "h": 94,
      "text": "Period $= \\dfrac{2\\pi}{2} = \\pi$",
      "size": 38,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 3,
      "id": "tm-reflected-6"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 712,
+     "y": 743,
      "w": 1400,
      "h": 63,
      "text": "Greatest height when $\\cos 2t = -1$",
      "size": 38,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 4,
      "id": "tm-reflected-7"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 781,
+     "y": 812,
      "w": 1400,
-     "h": 63,
+     "h": 94,
      "text": "$2t = \\pi$, so $t = \\dfrac{\\pi}{2}$",
      "size": 38,
      "colour": "#15803d",
+     "fixed": true,
      "step": 5,
      "bold": true,
      "id": "tm-reflected-8"
     }
    ],
-   "built": "1d7g52l"
+   "built": "11k3qqf"
   },
   {
    "id": "tm-ctx-model",
@@ -1211,6 +1288,7 @@
      "text": "Board Work - Context",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-ctx-model-1"
     },
@@ -1223,6 +1301,7 @@
      "text": "MANDATORY",
      "size": 28,
      "colour": "#64748b",
+     "fixed": true,
      "bold": true,
      "align": "right",
      "id": "tm-ctx-model-2"
@@ -1233,9 +1312,10 @@
      "y": 130,
      "w": 1400,
      "h": 289,
-     "text": "The temperature, $T\\,{}^\\circ\\text{C}$, in a greenhouse $t$ hours after midnight is modelled by $T = 18 + 6\\sin\\left(\\dfrac{\\pi t}{12}\\right)$.\na   Write down the maximum and minimum temperatures.\nb   Find the time taken for one full cycle.\nc   Find the first time the temperature is at its maximum.",
+     "text": "The temperature, $T\\,{}^\\circ\\text{C}$, in a greenhouse $t$ hours after midnight is modelled by $T = 18 + 6\\sin\\left(\\dfrac{\\pi t}{12}\\right)$.\n(a) Write down the maximum and minimum temperatures.\n(b) Find the time taken for one full cycle.\n(c) Find the first time the temperature is at its maximum.",
      "size": 36,
      "colour": "#0f172a",
+     "fixed": true,
      "id": "tm-ctx-model-3"
     },
     {
@@ -1253,39 +1333,42 @@
      "x": 100,
      "y": 469,
      "w": 1400,
-     "h": 57,
-     "text": "a   Maximum $18 + 6 = 24\\,{}^\\circ\\text{C}$, minimum $18 - 6 = 12\\,{}^\\circ\\text{C}$",
+     "h": 58,
+     "text": "(a) Maximum $18 + 6 = 24\\,{}^\\circ\\text{C}$, minimum $18 - 6 = 12\\,{}^\\circ\\text{C}$",
      "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 1,
      "id": "tm-ctx-model-5"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 532,
+     "y": 533,
      "w": 1400,
-     "h": 57,
-     "text": "b   Period $= \\dfrac{2\\pi}{\\pi/12} = 24$ hours",
+     "h": 85,
+     "text": "(b) Period $= \\dfrac{2\\pi}{\\pi/12} = 24$ hours",
      "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 2,
      "id": "tm-ctx-model-6"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 595,
+     "y": 624,
      "w": 1400,
-     "h": 57,
-     "text": "c   $\\sin\\left(\\dfrac{\\pi t}{12}\\right) = 1$ when $\\dfrac{\\pi t}{12} = \\dfrac{\\pi}{2}$, so $t = 6$ (6 am)",
+     "h": 85,
+     "text": "(c) $\\sin\\left(\\dfrac{\\pi t}{12}\\right) = 1$ when $\\dfrac{\\pi t}{12} = \\dfrac{\\pi}{2}$, so $t = 6$ (6 am)",
      "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 3,
      "id": "tm-ctx-model-7"
     }
    ],
-   "built": "gs0y4e"
+   "built": "1d3z5r1"
   },
   {
    "id": "tm-goal2",
@@ -1302,6 +1385,7 @@
      "text": "Board Work - Goal",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-goal2-1"
     },
@@ -1314,6 +1398,7 @@
      "text": "SUPPORT",
      "size": 28,
      "colour": "#b45309",
+     "fixed": true,
      "bold": true,
      "align": "right",
      "id": "tm-goal2-2"
@@ -1327,6 +1412,7 @@
      "text": "The depth of water in a bay varies between $3$ m and $9$ m. High tide is at $t = 0$, and the next high tide is $12$ hours later.\nWrite down a model for the depth, $d$ metres, $t$ hours after the first high tide, in the form $d = m + a\\cos bt$.",
      "size": 38,
      "colour": "#0f172a",
+     "fixed": true,
      "id": "tm-goal2-3"
     },
     {
@@ -1344,39 +1430,42 @@
      "x": 100,
      "y": 426,
      "w": 1400,
-     "h": 60,
-     "text": "$m = \\dfrac{9 + 3}{2} = 6$,   $a = \\dfrac{9 - 3}{2} = 3$",
+     "h": 89,
+     "text": "$m = \\dfrac{9 + 3}{2} = 6$,  $a = \\dfrac{9 - 3}{2} = 3$",
      "size": 36,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 1,
      "id": "tm-goal2-5"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 492,
+     "y": 521,
      "w": 1400,
-     "h": 60,
+     "h": 89,
      "text": "Period $= 12$, so $b = \\dfrac{2\\pi}{12} = \\dfrac{\\pi}{6}$",
      "size": 36,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 2,
      "id": "tm-goal2-6"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 558,
+     "y": 616,
      "w": 1400,
-     "h": 60,
+     "h": 89,
      "text": "$d = 6 + 3\\cos\\left(\\dfrac{\\pi t}{6}\\right)$",
      "size": 36,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 3,
      "id": "tm-goal2-7"
     }
    ],
-   "built": "5134dn"
+   "built": "58kdq4"
   },
   {
    "id": "tm-we711-diagram",
@@ -1392,6 +1481,7 @@
      "text": "Worked Example 7.11",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-we711-diagram-1"
     },
@@ -1404,6 +1494,7 @@
      "text": "A point moves round a circle of radius $2$ cm. Let $h$ be the height of the point above the $x$-axis.",
      "size": 40,
      "colour": "#0f172a",
+     "fixed": true,
      "id": "tm-we711-diagram-2"
     },
     {
@@ -1416,7 +1507,7 @@
      "id": "tm-we711-diagram-3"
     }
    ],
-   "built": "18m2h18"
+   "built": "1uuunio"
   },
   {
    "id": "tm-we711",
@@ -1433,6 +1524,7 @@
      "text": "Worked Example 7.11",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-we711-1"
     },
@@ -1445,6 +1537,7 @@
      "text": "MANDATORY",
      "size": 28,
      "colour": "#64748b",
+     "fixed": true,
      "bold": true,
      "align": "right",
      "id": "tm-we711-2"
@@ -1454,75 +1547,81 @@
      "x": 100,
      "y": 130,
      "w": 1400,
-     "h": 221,
+     "h": 196,
      "text": "A point moves with constant speed around a circle of radius $2$ cm, starting from the positive $x$-axis and taking $3$ seconds to complete one full rotation. Let $h$ be the height of the point above the $x$-axis.\nFind an equation for $h$ in terms of time.",
-     "size": 34,
+     "size": 30,
      "colour": "#0f172a",
+     "fixed": true,
      "id": "tm-we711-3"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 381,
+     "y": 356,
      "w": 1400,
-     "h": 60,
+     "h": 58,
      "text": "From the diagram: $h = 2\\sin\\theta$",
-     "size": 36,
+     "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 1,
      "id": "tm-we711-4"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 447,
+     "y": 420,
      "w": 1400,
-     "h": 60,
+     "h": 58,
      "text": "$\\theta = 0$ when $t = 0$",
-     "size": 36,
+     "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 2,
      "id": "tm-we711-5"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 513,
+     "y": 484,
      "w": 1400,
-     "h": 60,
+     "h": 58,
      "text": "$\\theta = 2\\pi$ when $t = 3$",
-     "size": 36,
+     "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 3,
      "id": "tm-we711-6"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 579,
+     "y": 548,
      "w": 1400,
-     "h": 60,
+     "h": 85,
      "text": "So $\\theta = \\dfrac{2\\pi}{3}t$",
-     "size": 36,
+     "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 4,
      "id": "tm-we711-7"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 645,
+     "y": 639,
      "w": 1400,
-     "h": 60,
+     "h": 85,
      "text": "Hence $h = 2\\sin\\left(\\dfrac{2\\pi t}{3}\\right)$",
-     "size": 36,
+     "size": 34,
      "colour": "#15803d",
+     "fixed": true,
      "step": 5,
      "bold": true,
      "id": "tm-we711-8"
     }
    ],
-   "built": "1wo2la0"
+   "built": "8kttpj"
   },
   {
    "id": "tm-ferris-diagram",
@@ -1538,6 +1637,7 @@
      "text": "Ferris Wheel",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-ferris-diagram-1"
     },
@@ -1550,6 +1650,7 @@
      "text": "$\\theta$ is the angle between the radius to a seat and the downward vertical. $h$ is the height of the seat above the ground.",
      "size": 40,
      "colour": "#0f172a",
+     "fixed": true,
      "id": "tm-ferris-diagram-2"
     },
     {
@@ -1562,7 +1663,7 @@
      "id": "tm-ferris-diagram-3"
     }
    ],
-   "built": "1pwkwkf"
+   "built": "1hydcsz"
   },
   {
    "id": "tm-ferris",
@@ -1579,6 +1680,7 @@
      "text": "Ferris Wheel",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-ferris-1"
     },
@@ -1591,6 +1693,7 @@
      "text": "MANDATORY",
      "size": 28,
      "colour": "#64748b",
+     "fixed": true,
      "bold": true,
      "align": "right",
      "id": "tm-ferris-2"
@@ -1600,75 +1703,81 @@
      "x": 100,
      "y": 130,
      "w": 1400,
-     "h": 379,
-     "text": "A Ferris wheel has radius $10$ m and its centre is $12$ m above the ground. It takes $8$ minutes to complete one full rotation, and a seat starts at the lowest point.\na   Find an expression for $h$ in terms of $\\theta$.\nb   Find $\\theta$ in terms of $t$, the time in minutes.\nc   Write $h$ in terms of $t$. For how long is the seat more than $17$ m above the ground?",
-     "size": 34,
+     "h": 243,
+     "text": "A Ferris wheel has radius $10$ m and its centre is $12$ m above the ground. It takes $8$ minutes to complete one full rotation, and a seat starts at the lowest point.\n(a) Find an expression for $h$ in terms of $\\theta$.\n(b) Find $\\theta$ in terms of $t$, the time in minutes.\n(c) Write $h$ in terms of $t$. For how long is the seat more than $17$ m above the ground?",
+     "size": 30,
      "colour": "#0f172a",
+     "fixed": true,
      "id": "tm-ferris-3"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 539,
+     "y": 403,
      "w": 1400,
-     "h": 60,
+     "h": 58,
      "text": "$h = 12 - 10\\cos\\theta$",
-     "size": 36,
+     "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 1,
      "id": "tm-ferris-4"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 605,
+     "y": 467,
      "w": 1400,
-     "h": 60,
+     "h": 85,
      "text": "$\\theta = \\dfrac{2\\pi t}{8} = \\dfrac{\\pi t}{4}$, so $h = 12 - 10\\cos\\left(\\dfrac{\\pi t}{4}\\right)$",
-     "size": 36,
+     "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 2,
      "id": "tm-ferris-5"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 671,
+     "y": 558,
      "w": 1400,
-     "h": 60,
+     "h": 85,
      "text": "$h > 17$: $\\cos\\left(\\dfrac{\\pi t}{4}\\right) < -\\dfrac{1}{2}$",
-     "size": 36,
+     "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 3,
      "id": "tm-ferris-6"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 737,
+     "y": 649,
      "w": 1400,
-     "h": 60,
+     "h": 85,
      "text": "$\\dfrac{2\\pi}{3} < \\dfrac{\\pi t}{4} < \\dfrac{4\\pi}{3}$, so $\\dfrac{8}{3} < t < \\dfrac{16}{3}$",
-     "size": 36,
+     "size": 34,
      "colour": "#0f172a",
+     "fixed": true,
      "step": 4,
      "id": "tm-ferris-7"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 803,
+     "y": 740,
      "w": 1400,
-     "h": 60,
+     "h": 85,
      "text": "Time above $17$ m $= \\dfrac{16}{3} - \\dfrac{8}{3} = \\dfrac{8}{3}$ minutes",
-     "size": 36,
+     "size": 34,
      "colour": "#15803d",
+     "fixed": true,
      "step": 5,
      "bold": true,
      "id": "tm-ferris-8"
     }
    ],
-   "built": "1u88hpe"
+   "built": "14tfmhe"
   },
   {
    "id": "tm-exercise",
@@ -1684,6 +1793,7 @@
      "text": "Exercise 7C",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-exercise-1"
     },
@@ -1696,12 +1806,13 @@
      "text": "Q1 – Q6,  Q8 – Q12\n(in Q2: parts a, b and d)",
      "size": 64,
      "colour": "#0f172a",
+     "fixed": true,
      "align": "center",
      "middle": true,
      "id": "tm-exercise-2"
     }
    ],
-   "built": "iav4oq"
+   "built": "fm287i"
   },
   {
    "id": "tm-homework",
@@ -1717,6 +1828,7 @@
      "text": "Homework",
      "size": 52,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "id": "tm-homework-1"
     },
@@ -1729,6 +1841,7 @@
      "text": "Exercise 7C",
      "size": 72,
      "colour": "#0f172a",
+     "fixed": true,
      "bold": true,
      "align": "center",
      "id": "tm-homework-2"
@@ -1742,6 +1855,7 @@
      "text": "Q1,  Q2 a, b and d,  Q3 – Q6,  Q8 – Q12",
      "size": 56,
      "colour": "#0f172a",
+     "fixed": true,
      "align": "center",
      "id": "tm-homework-3"
     },
@@ -1754,11 +1868,12 @@
      "text": "Stretch:  Q2 c and Q7",
      "size": 56,
      "colour": "#64748b",
+     "fixed": true,
      "align": "center",
      "id": "tm-homework-4"
     }
    ],
-   "built": "1h0euj"
+   "built": "swjbmb"
   }
  ],
  "questionVersion": 2
