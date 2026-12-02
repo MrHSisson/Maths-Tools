@@ -31,6 +31,14 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-02 — Collecting Like Terms question variety and contrast
+
+- Varied the order and number of terms in the independent practice. Added two-digit coefficients in later questions and kept the opening coefficient boxes.
+- Removed the lettered stage prefixes from the deck and worksheet. Teaching captions and textbook worksheet labels and notes use dark ink.
+
+Agent: Codex
+Notes: Collecting Like Terms question variety and contrast (Codex)
+
 ## 2026-12-01 — Spotting Like Terms bridge lesson
 
 - Expanded the bridge between Identifying Like Terms and Collecting Like Terms. Read the notation first, then model and practise the variable, power and coefficient checks separately.
