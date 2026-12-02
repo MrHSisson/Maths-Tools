@@ -211,6 +211,121 @@ function trapAndTriangle(id: string, set: string, bottom: number, top: number, t
     pieces: [{ pts: trapPts(bottom, top, 0, th), fill: COL.trap, name: "A" }, { pts: [[o, th], [o + top, th], [mid, total]], fill: COL.tri, name: "B", dx: -1.1 }] };
 }
 
+// ---------- the trapezium recap (added 2026-12-02: the follow-up lesson folded in) ----------
+export const img = (art: Art, x: number, y: number, w: number, h: number, pad: number, step?: number) =>
+  ({ kind: "image", x, y, w, h, src: toSrc(drawArt(art, w, h, pad)), ...(step ? { step } : {}) }) as DeckElement;
+/** A column of text lines, one per click, each as tall as its wrapped length needs. */
+export function stack(lines: string[], x: number, y0: number, w: number, size = 40, gap = 14, last?: { bold: true; colour: string }): DeckElement[] {
+  let y = y0;
+  return lines.map((t, i) => {
+    const chars = t.replace(/\\[a-z]+|[${}]/g, "").length, n = Math.max(1, Math.ceil((chars * size * 0.5) / w)), h = Math.max(100, Math.round(n * size * 1.5 + 40));
+    const el = textEl(x, y, w, h, t, size, { step: i + 1, ...(i === lines.length - 1 && last ? last : {}) });
+    y += h + gap; return el as DeckElement;
+  });
+}
+
+// ---------- a single trapezium, in three positions ----------
+export type Kind = "symmetric" | "right" | "side";
+/** A trapezium as a worked question. `symmetric`: bottom edge longer, equal sloping sides (the sloping side may be marked as a distractor).
+ *  `right`: one upright side (that side is the height). `side`: the parallel sides are upright, so the height runs across (bottom = the long
+ *  upright side, top = the short one, h = the width). Whole-number lengths only, so no two decimals are ever multiplied. */
+export function trapezium(id: string, set: string, kind: Kind, bottom: number, top: number, h: number, o: { slant?: string; brief: string }): Q {
+  const sum = bottom + top, answer = (sum * h) / 2;
+  must(Number.isInteger(answer), `${id}: the area ${answer} is not a whole number`);
+  let outline: P[], dims: Art["dims"], dashed: [P, P][], right: [P, P, P][];
+  if (kind === "symmetric") {
+    const off = (bottom - top) / 2;
+    outline = trapPts(bottom, top, 0, h);
+    dims = [{ a: [0, 0], b: [bottom, 0], label: `${bottom} cm`, side: B }, { a: [off, h], b: [off + top, h], label: `${top} cm`, side: U }, { a: [off, 0], b: [off, h], label: `${h} cm`, side: R, off: 24 }];
+    if (o.slant) dims.push({ a: [bottom, 0], b: [off + top, h], label: o.slant, side: [0.8, 0.6] });
+    dashed = [[[off, 0], [off, h]]]; right = [[[off, 0], [off + 1, 0], [off, 1]]];
+  } else if (kind === "right") {
+    outline = [[0, 0], [bottom, 0], [top, h], [0, h]];
+    dims = [{ a: [0, 0], b: [bottom, 0], label: `${bottom} cm`, side: B }, { a: [0, h], b: [top, h], label: `${top} cm`, side: U }, { a: [0, 0], b: [0, h], label: `${h} cm`, side: L }];
+    if (o.slant) dims.push({ a: [bottom, 0], b: [top, h], label: o.slant, side: [0.8, 0.6] });
+    dashed = []; right = [[[0, 0], [bottom, 0], [0, h]], [[0, h], [top, h], [0, 0]]];
+  } else {   // the long parallel side is upright on the left (length `bottom`), the short one upright on the right (length `top`); the height is the width `h`
+    const y1 = (bottom - top) / 2;
+    outline = [[0, 0], [h, y1], [h, y1 + top], [0, bottom]];
+    dims = [{ a: [0, 0], b: [0, bottom], label: `${bottom} cm`, side: L }, { a: [h, y1], b: [h, y1 + top], label: `${top} cm`, side: R }, { a: [0, y1], b: [h, y1], label: `${h} cm`, side: B }];
+    dashed = [[[0, y1], [h, y1]]]; right = [[[0, y1], [h, y1], [0, bottom]], [[h, y1], [0, y1], [h, y1 + top]]];
+  }
+  const given: Art = { outline, dims, dashed, right };
+  const steps = [
+    `Parallel sides: $${bottom}$ and $${top}$`,
+    `Add them: $${bottom} + ${top} = ${sum}$`,
+    `Times the height: $${sum} \\times ${h} = ${sum * h}$`,
+    `Halve it: $${sum * h} \\div 2 = ${answer}$ cm²`,
+  ];
+  return { id, set, prompt: "Work out the area of this trapezium.", given, worked: {}, steps, answer, brief: o.brief, pieces: [{ pts: outline, fill: COL.trap }] } as Q;
+}
+
+// ---------- the picture slides that are not questions ----------
+/** Parts of a trapezium: the two parallel sides a and b, the perpendicular height h, and the sloping sides that are not used. */
+export function partsSlide(): Slide {
+  const art: Art = {
+    outline: trapPts(12, 6, 0, 5), base: COL.trap,
+    dims: [{ a: [0, 0], b: [12, 0], label: "b", side: B }, { a: [3, 5], b: [9, 5], label: "a", side: U }, { a: [3, 0], b: [3, 5], label: "h", side: R },
+      { a: [0, 0], b: [3, 5], label: "sloping", side: [-0.8, 0.6] }, { a: [12, 0], b: [9, 5], label: "sloping", side: [0.8, 0.6] }],
+    dashed: [[[3, 0], [3, 5]]], right: [[[3, 0], [4, 0], [3, 1]]],
+  };
+  return makeSlide("rc-parts", "teach", "Parts of a trapezium", [
+    textEl(960, 60, 600, 40, "PARTS OF A TRAPEZIUM", 28, { bold: true, colour: LOOK.grey }),
+    textEl(960, 110, 600, 200, "A trapezium has one pair of parallel sides.", 44, { bold: true }),
+    ...stack(["$a$ and $b$ are the parallel sides.", "$h$ is the height, at right angles to $a$ and $b$.", "The sloping sides are not used."], 960, 340, 600, 40, 14, { bold: true, colour: LOOK.green }),
+    img(art, 40, 110, 880, 700, 120),
+  ] as never, "Names the three things the formula needs and the one thing it does not (the sloping sides), before any numbers.");
+}
+
+/** Why the formula works: two copies of a trapezium make a parallelogram with base a + b and the same height. All three pictures share one frame. */
+export function whySlide(): Slide {
+  const a = 5, b = 9, h = 4, off = (b - a) / 2;   // the trapezium: bottom 9, top 5, height 4 (area 28)
+  const trap = trapPts(b, a, 0, h);
+  const mid: P = [(b + (off + a)) / 2, h / 2];   // the copy is the trapezium turned half a turn about the middle of its right-hand side
+  const turn = (p: P): P => [2 * mid[0] - p[0], 2 * mid[1] - p[1]];
+  const copy = trap.map(turn);
+  const para: P[] = [[0, 0], [b + a, 0], [b + a + off, h], [off, h]];
+  must(Math.abs(shoelace(para) - 2 * shoelace(trap)) < 1e-9, "the two trapezia do not make the parallelogram");
+  const bounds: P[] = [[0, 0], [b + a + off, h]];
+  const first: Art = { outline: trap, base: COL.trap, bounds, dims: [{ a: [0, 0], b: [b, 0], label: `${b} cm`, side: B }, { a: [off, h], b: [off + a, h], label: `${a} cm`, side: U }, { a: [off, 0], b: [off, h], label: `${h} cm`, side: R, off: 24 }], dashed: [[[off, 0], [off, h]]], right: [[[off, 0], [off + 1, 0], [off, 1]]] };
+  const second: Art = { outline: para, bounds, pieces: [{ pts: trap, fill: COL.trap }, { pts: copy, fill: COL.tri }], dims: [], dashed: [], right: [] };
+  const third: Art = { ...second, dims: [{ a: [0, 0], b: [b + a, 0], label: `${b} + ${a} = ${a + b} cm`, side: B }, { a: [off, 0], b: [off, h], label: `${h} cm`, side: R, off: 24 }], dashed: [[[off, 0], [off, h]]], right: [[[off, 0], [off + 1, 0], [off, 1]]] };
+  const whole = (a + b) * h;
+  return makeSlide("rc-why", "teach", "Why the formula works", [
+    textEl(960, 60, 600, 40, "WHY IT WORKS", 28, { bold: true, colour: LOOK.grey }),
+    textEl(960, 110, 600, 100, "Why the formula works", 44, { bold: true }),
+    img(first, 40, 110, 880, 700, 90), img(second, 40, 110, 880, 700, 90, 1), img(third, 40, 110, 880, 700, 90, 2),
+    ...stack([
+      "Copy the trapezium and turn the copy upside down.",
+      `A parallelogram: base $${a} + ${b} = ${a + b}$, height $${h}$`,
+      `Parallelogram: $${a + b} \\times ${h} = ${whole}$ cm²`,
+      `Half of it: $${whole} \\div 2 = ${whole / 2}$ cm²`,
+      "Area $= \\tfrac12 \\times (a + b) \\times h$",
+    ], 960, 225, 600, 40, 6, { bold: true, colour: LOOK.green }),
+  ] as never, "The proof as a picture: a second copy turned over makes a parallelogram of base a + b and height h, so one trapezium is half of (a + b) × h.");
+}
+
+/** Two pupils' mistakes on one trapezium: the sloping side used as the height, and no halving. */
+export function mistakesSlide(): Slide {
+  const bottom = 15, top = 9, h = 4, slant = 5, sum = bottom + top;
+  const art = trapezium("mk", "x", "symmetric", bottom, top, h, { slant: `${slant} cm`, brief: "" }).given;
+  const right = (sum * h) / 2, ali = (sum * slant) / 2, beth = sum * h;
+  must(right === 48 && ali === 60 && beth === 96, "the mistakes slide numbers changed");
+  return makeSlide("rc-mistakes", "discussion", "Discuss", [
+    textEl(100, 60, 700, 50, "FIND THE MISTAKES", 30, { bold: true, colour: "#be185d" }),
+    textEl(100, 130, 700, 200, "Two pupils find the area of this trapezium. Both are wrong. What did each do?", 44),
+    textEl(100, 330, 700, 110, `Ali: $\\tfrac12 \\times (${bottom} + ${top}) \\times ${slant} = ${ali}$`, 40, { step: 1 }),
+    textEl(100, 450, 700, 110, `Beth: $(${bottom} + ${top}) \\times ${h} = ${beth}$`, 40, { step: 1 }),
+    textEl(100, 580, 700, 160, "Ali used the sloping side as the height. Beth forgot to halve.", 40, { bold: true, step: 2 }),
+    textEl(100, 750, 700, 110, `$\\tfrac12 \\times (${bottom} + ${top}) \\times ${h} = ${right}$ cm²`, 44, { bold: true, colour: LOOK.green, step: 3 }),
+    img(art, 800, 110, 740, 700, 120),
+  ] as never, "The two commonest errors on one trapezium: the sloping side as the height, and no half.");
+}
+export const plainQ = (q: Q): Slide => { const sl = questionSlide(q); return { ...sl, els: sl.els.filter((e) => !(e.kind === "text" && e.y === 60 && e.size === 28)) } as Slide; };
+export const TM = trapezium("tm", "Model", "symmetric", 14, 8, 4, { slant: "5 cm", brief: "Models the four lines of working. The sloping side (5) is marked as the distractor." });
+export const T2 = trapezium("t2", "Set T", "right", 11, 8, 4, { slant: "5 cm", brief: "A right-angled trapezium: the upright side is the height, and the sloping side (5) is the distractor." });
+export const T3 = trapezium("t3", "Set T", "side", 10, 4, 6, { brief: "The trapezium on its side: the parallel sides are the upright ones, so the height is the width across. This is the layout pupils miss." });
+
 // ---------- the lesson (about 60 minutes) ----------
 // Add: model + three (house, bowtie with a sloping side, beside) + a parallelogram. Trap. Subtract: model + two. Stretch: model + two. Worksheet (8). Exit.
 const M1 = house("m1", "Model", 8, 3, 3, { brief: "Models splitting a house shape: find the triangle's height from the wall and total heights, then each area, then add." });
@@ -291,7 +406,7 @@ export default (): Omit<DeckDef, "toolPath"> => ({
   summary: "Find the area of a shape made from rectangles, triangles and parallelograms, by adding pieces or taking away a cut-out; trapezia as the stretch.",
   slides: [
     S.title("cs-title", "Composite shapes", "Area of shapes made from simpler shapes"),
-    S.objective("cs-objective", "Work out the area of a shape made from simpler shapes.", ["Split a shape into rectangles, triangles and parallelograms", "Find a missing length before I calculate", "Add the areas, or subtract a cut-out"]),
+    S.objective("cs-objective", "Work out the area of a shape made from simpler shapes.", ["Split a shape into rectangles, triangles and parallelograms", "Find a missing length before I calculate", "Add the areas, or subtract a cut-out", "Use the formula for the area of a trapezium"]),
     S.quick("cs-starter", "Quick recall", startItems, 2, "Areas of single shapes"),
     S.vocab("cs-vocab", [
       { term: "Composite shape", meaning: "A shape made by joining simpler shapes together." },
@@ -299,11 +414,12 @@ export default (): Omit<DeckDef, "toolPath"> => ({
       { term: "Trapezium", meaning: "A quadrilateral with one pair of parallel sides." },
     ]),
     discussSplit(),
-    questionSlide(M1), questionSlide(A1), questionSlide(A2), discussTrap(), questionSlide(A3), questionSlide(C1),
-    questionSlide(M2), questionSlide(B1), questionSlide(B2),
-    questionSlide(M4), questionSlide(D1), questionSlide(D2),
+    plainQ(M1), plainQ(A1), plainQ(A2), discussTrap(), plainQ(A3), plainQ(C1),
+    plainQ(M2), plainQ(B1), plainQ(B2),
+    partsSlide(), whySlide(), plainQ(TM), plainQ(T2), plainQ(T3), mistakesSlide(),
+    plainQ(M4), plainQ(D1), plainQ(D2),
     worksheetSlide(),
     exitSlide(),
-    S.summary("cs-summary", "Summary", ["Split the shape into rectangles, triangles and parallelograms.", "Find any missing length first.", "Add the pieces, or take the hole away.", "The height is always at right angles to the base."]),
+    S.summary("cs-summary", "Summary", ["Split the shape into rectangles, triangles and parallelograms.", "Find any missing length first.", "Add the pieces, or take the hole away.", "Trapezium: $\\tfrac12 \\times (a + b) \\times h$.", "The height is always at right angles to the base."]),
   ],
 });

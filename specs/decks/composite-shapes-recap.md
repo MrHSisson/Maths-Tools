@@ -1,6 +1,6 @@
 # Composite shapes: recap and trapezia — lesson plan
 
-**Status:** implemented (build script `composite-shapes-recap.build.ts`; reuses `composite-shapes.build.ts` and `composite-shapes-art.ts`).
+**Status:** superseded by the combined deck (see `composite-shapes.md`, Revision 12); implemented (build script `composite-shapes-recap.build.ts`; reuses `composite-shapes.build.ts` and `composite-shapes-art.ts`).
 **Audience:** the class that met Composite shapes, did well, struggled with trapezia and did not reach the worksheet. Seen infrequently, so the recap is deliberate.
 **Lesson:** 60 minutes: 20 recap, 20 trapezia, 20 worksheet (the first lesson's pinned worksheet, unchanged: answers 63, 87, 78, 84, 64, 81, 54, 50).
 
