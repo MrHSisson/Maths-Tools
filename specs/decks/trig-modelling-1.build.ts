@@ -24,16 +24,16 @@ const box = (x: number, y: number, w: number, h: number, more: Record<string, un
 
 /** Rows of text a string needs at a size and width, one or more per line. */
 const plainLen = (t: string) => t.replace(/\\[a-zA-Z]+|[${}]/g, "").length;
-const rowsOf = (text: string, size: number, w: number) => text.split("\n").reduce((n, l) => n + Math.max(1, Math.ceil((plainLen(l) * size * 0.52) / w)), 0);
+const rowsOf = (text: string, size: number, w: number) => Math.ceil(text.split("\n").reduce((n, l) => n + Math.max(1, Math.ceil((plainLen(l) * size * 0.5) / w)) + (/\\d?frac|\\left/.test(l) ? 0.5 : 0), 0));
 
 /** Lines of maths, centred, one click each, stacked down the slide. A line is taller when it holds a fraction. */
-function stack(lines: string[], y0: number, size: number, o: { firstStep?: number; lastGreen?: boolean; gap?: number; x?: number; w?: number } = {}) {
+function stack(lines: string[], y0: number, size: number, o: { firstStep?: number; lastGreen?: boolean; gap?: number; x?: number; w?: number; align?: "left" | "center" } = {}) {
   let y = y0;
   const x = o.x ?? 100, w = o.w ?? 1400;
   return lines.map((t, i) => {
-    const wraps = Math.max(1, Math.ceil((plainLen(t) * size * 0.52) / w));
+    const wraps = Math.max(1, Math.ceil((plainLen(t) * size * (w < 1000 && /\\left|\\d?frac/.test(t) ? 0.68 : 0.52)) / w));
     const h = Math.round(wraps * size * (/\\d?frac/.test(t) ? 2.2 : 1.4) + 10);
-    const el = centred(x, y, w, h, t, size, { step: (o.firstStep ?? 1) + i, ...(o.lastGreen && i === lines.length - 1 ? { bold: true, colour: LOOK.green } : {}) });
+    const el = textEl(x, y, w, h, t, size, { align: o.align ?? "center", step: (o.firstStep ?? 1) + i, ...(o.lastGreen && i === lines.length - 1 ? { bold: true, colour: LOOK.green } : {}) });
     y += h + (o.gap ?? 6);
     return el;
   });
@@ -48,7 +48,7 @@ const head = (title: string, t?: "Mandatory" | "Support") => [
 
 /** The question in a bordered card, centred. Returns the elements and where the card ends. */
 function qCard(question: string, size: number, y = 96, w = 1400): { els: never[]; bottom: number } {
-  const h = rowsOf(question, size, w - 60) * Math.round(size * 1.55) + 50;
+  const h = rowsOf(question, size, w - 60) * Math.round(size * 1.4) + 44;
   return { els: [box(100, y, w, h), centred(130, y + 20, w - 60, h - 40, question, size)] as never[], bottom: y + h };
 }
 
@@ -74,6 +74,36 @@ function picture(id: string, title: string, caption: string, name: string, w: nu
     box(100, cy, 1400, ch), centred(130, cy + 20, 1340, ch - 40, caption, 38),
   ]);
 }
+
+
+/** A diagram question comes in two slides. First the question and the diagram together, large, for pupils to read and start; then the same question
+ *  with the diagram smaller on the left and room on the right for the working, which fills in a line to a click. */
+type Pic = { name: string; w: number; h: number };
+function diagramA(pic: Pic, id: string, title: string, question: string, brief: string): Slide {
+  if (pic.h / pic.w > 0.6) { // a round diagram: the question on the left, the diagram large on the right
+    const q = qCard(question, 34, 96, 800), aw = 560, ah = 780, pw = Math.min(aw, Math.round((ah * pic.w) / pic.h)), ph = Math.round((pw * pic.h) / pic.w);
+    return makeSlide(id, "practice", title, [...head(title, "Mandatory"), ...q.els, img(pic.name, 940 + Math.round((aw - pw) / 2), 96 + Math.round((ah - ph) / 2), pw, ph)], brief);
+  }
+  const q = qCard(question, 38);
+  const top = q.bottom + 20, ah = 880 - top, pw = Math.min(1400, Math.round((ah * pic.w) / pic.h)), ph = Math.round((pw * pic.h) / pic.w);
+  return makeSlide(id, "practice", title, [...head(title, "Mandatory"), ...q.els, img(pic.name, Math.round((1600 - pw) / 2), top + Math.round((ah - ph) / 2), pw, ph)], brief);
+}
+function diagramB(pic: Pic, id: string, title: string, question: string, steps: string[], brief: string, o: { size?: number; qSize?: number; pw?: number } = {}): Slide {
+  const q = qCard(question, o.qSize ?? 32);
+  const top = q.bottom + 20, ah = 880 - top, pw = Math.min(o.pw ?? 600, Math.round((ah * pic.w) / pic.h)), ph = Math.round((pw * pic.h) / pic.w);
+  const wx = 100 + pw + 40;
+  return makeSlide(id, "teach", title, [
+    ...head(title, "Mandatory"), ...q.els,
+    img(pic.name, 100, top + 10, pw, ph),
+    ...stack(steps, top, o.size ?? 34, { x: wx, w: 1500 - wx, lastGreen: true, align: "left" }),
+  ], brief);
+}
+const pair = (pic: Pic, id: string, title: string, question: string, steps: string[], brief: string, o: { size?: number; qSize?: number; pw?: number } = {}): Slide[] => [
+  diagramA(pic, `${id}-diagram`, title, question, "The question and its diagram together, for pupils to read and start before the working is shown."),
+  diagramB(pic, id, `${title} - Working`, question, steps, brief, o),
+];
+const WIDE = (name: string): Pic => ({ name, w: 1680, h: 700 });
+const ROUND = (name: string): Pic => ({ name, w: 1040, h: 920 });
 
 const slides: Slide[] = [
   // 1
@@ -120,41 +150,33 @@ const slides: Slide[] = [
     "Work backwards from a given amplitude and period to a and b."),
 
   // 7 - WE 7.9 graph
-  picture("tm-we79-graph", "Worked Example 7.9", "The graph shown has the equation $y = a\\sin(bx) + d$.", "we7-9", 1680, 700),
 
   // 8 - WE 7.9 working
-  worked("tm-we79", "Worked Example 7.9", "Find the values of $a$, $b$ and $d$.",
+  ...pair(WIDE("we7-9"), "tm-we79", "Worked Example 7.9", "The graph shown has the equation $y = a\\sin(bx) + d$.\nFind the values of $a$, $b$ and $d$.",
     ["Amplitude $= \\dfrac{4 - (-2)}{2} = 3$, so $a = 3$", "Period $= \\dfrac{5\\pi}{4} - \\dfrac{\\pi}{4} = \\pi$",
      "$\\dfrac{2\\pi}{b} = \\pi$, so $b = 2$", "$d = \\dfrac{4 + (-2)}{2} = 1$"],
     "Read a from half the distance between maximum and minimum, b from the gap between maxima, and d from the midline.",
-    { size: 38, qSize: 36 }),
+    { size: 40, qSize: 36, pw: 680 }),
 
   // 9 - context: find a, b and m from a graph
-  (() => {
-    const q = qCard("The graph shown has the equation $y = a\\cos bx + m$. Find the values of $a$, $b$ and $m$.", 40);
-    const top = q.bottom + 16, ah = 100, imgH = 880 - ah - 10 - top, iw = Math.min(1300, Math.round(imgH * 2.4)), ih = Math.round(iw / 2.4);
-    return makeSlide("tm-ctx-graph", "practice", "Board Work - Context", [
-      ...head("Board Work - Context", "Mandatory"), ...q.els,
-      img("find-a-b-m", Math.round((1600 - iw) / 2), top + Math.round((imgH - ih) / 2), iw, ih),
-      ...stack(["$a = \\dfrac{7 - 3}{2} = 2$,  $m = \\dfrac{7 + 3}{2} = 5$,  period $= \\dfrac{2\\pi}{3}$ so $b = 3$"], 880 - ah, 38, { lastGreen: true }),
-    ], "Find a, b and m from the maximum, minimum and the gap between two maxima on a cosine graph with a vertical shift.");
-  })(),
+  diagramB(WIDE("find-a-b-m"), "tm-ctx-graph", "Board Work - Context",
+    "The graph shown has the equation $y = a\\cos bx + m$. Find the values of $a$, $b$ and $m$.",
+    ["$a = \\dfrac{7 - 3}{2} = 2$", "$m = \\dfrac{7 + 3}{2} = 5$", "Period $= \\dfrac{2\\pi}{3}$, so $b = 3$"],
+    "Find a, b and m from the maximum, minimum and the gap between two maxima on a cosine graph with a vertical shift.", { size: 42, qSize: 34, pw: 660 }),
 
   // 10 - reading a horizontal shift (graph)
-  picture("tm-shift-graph", "Reading a Horizontal Shift", "The graph shown has the equation $y = a\\cos(x - b)$ for $0 \\le x \\le 2\\pi$.", "horizontal-shift", 1680, 700),
 
   // 11 - horizontal shift working
-  worked("tm-shift", "Horizontal Shift - Working", "Find the values of $a$ and $b$.",
+  ...pair(WIDE("horizontal-shift"), "tm-shift", "Reading a Horizontal Shift", "The graph shown has the equation $y = a\\cos(x - b)$ for $0 \\le x \\le 2\\pi$.\nFind the values of $a$ and $b$.",
     ["Amplitude $= \\dfrac{3 - (-3)}{2} = 3$, so $a = 3$", "$y = a\\cos x$ has a maximum when $x = 0$",
      "$y = a\\cos(x - b)$ has a maximum when $x - b = 0$", "The maximum is where $x = \\dfrac{2\\pi}{3}$, so $b = \\dfrac{2\\pi}{3}$"],
     "A horizontal shift moves the maximum of a cosine from x = 0 to x = b, so b is read from where the first maximum sits.",
-    { size: 38, qSize: 36 }),
+    { size: 36, qSize: 34, pw: 640 }),
 
   // 12 - WE 7.10 graph
-  picture("tm-we710-graph", "Worked Example 7.10", "The graph shows the height of the water in a harbour over 12 hours.", "harbour-we7-10", 1680, 700),
 
   // 13 - WE 7.10 working
-  worked("tm-we710", "Worked Example 7.10",
+  ...pair(WIDE("harbour-we7-10"), "tm-we710", "Worked Example 7.10",
     "The height of water, $h$ metres, in a harbour is $16$ m at high tide and $10$ m at low tide $6$ hours later.\n" +
     "(a) Find $h$ in terms of $t$, in the form $h = m + a\\cos bt$, where $t$ is in hours.\n" +
     "(b) Find the first two times after high tide when $h = 12$.",
@@ -165,7 +187,7 @@ const slides: Slide[] = [
      "$\\dfrac{\\pi t}{6} = \\arccos\\left(-\\dfrac{1}{3}\\right) = 1.91$ or $2\\pi - 1.91 = 4.37$",
      "$t = \\dfrac{1.91 \\times 6}{\\pi} = 3.65$   or  $t = \\dfrac{4.37 \\times 6}{\\pi} = 8.35$"],
     "Build h = m + a cos bt from high and low tide, then solve for t using the inverse cosine and the symmetry of the graph.",
-    { size: 32, qSize: 28 }),
+    { size: 30, qSize: 28, pw: 560 }),
 
   // 14 - choosing sin or cos
   makeSlide("tm-choose", "teach", "Choosing Sin or Cos", [
@@ -206,21 +228,19 @@ const slides: Slide[] = [
     "Build a model m + a cos bt from a description of high and low values and the time between high tides.", 38, 36),
 
   // 18 - WE 7.11 diagram
-  picture("tm-we711-diagram", "Worked Example 7.11", "A point moves round a circle of radius $2$ cm. Let $h$ be the height of the point above the $x$-axis.", "circle-we7-11", 1040, 920),
 
   // 19 - WE 7.11 working
-  worked("tm-we711", "Worked Example 7.11",
+  ...pair(ROUND("circle-we7-11"), "tm-we711", "Worked Example 7.11",
     "A point moves with constant speed around a circle of radius $2$ cm, starting from the positive $x$-axis and taking $3$ seconds to complete one full rotation. Let $h$ be the height of the point above the $x$-axis.\nFind an equation for $h$ in terms of time.",
     ["From the diagram: $h = 2\\sin\\theta$", "$\\theta = 0$ when $t = 0$", "$\\theta = 2\\pi$ when $t = 3$", "So $\\theta = \\dfrac{2\\pi}{3}t$", "Hence $h = 2\\sin\\left(\\dfrac{2\\pi t}{3}\\right)$"],
     "Write h in terms of the angle first, then link the angle to time using the time for one full rotation.",
     { size: 34, qSize: 30 }),
 
   // 20 - Ferris wheel diagram
-  picture("tm-ferris-diagram", "Ferris Wheel", "$\\theta$ is the angle between the radius to a seat and the downward vertical. $h$ is the height of the seat above the ground.", "ferris-wheel", 1040, 920),
 
   // 21 - Ferris wheel working
-  worked("tm-ferris", "Ferris Wheel",
-    "A Ferris wheel has radius $10$ m and its centre is $12$ m above the ground. It takes $8$ minutes to complete one full rotation, and a seat starts at the lowest point.\n" +
+  ...pair(ROUND("ferris-wheel"), "tm-ferris", "Ferris Wheel",
+    "A Ferris wheel has radius $10$ m and its centre is $12$ m above the ground. It takes $8$ minutes to complete one full rotation, and a seat starts at the lowest point. $\\theta$ is the angle between the radius to a seat and the downward vertical, and $h$ is the height of the seat above the ground.\n" +
     "(a) Find an expression for $h$ in terms of $\\theta$.\n(b) Find $\\theta$ in terms of $t$, the time in minutes.\n" +
     "(c) Write $h$ in terms of $t$. For how long is the seat more than $17$ m above the ground?",
     ["$h = 12 - 10\\cos\\theta$", "$\\theta = \\dfrac{2\\pi t}{8} = \\dfrac{\\pi t}{4}$, so $h = 12 - 10\\cos\\left(\\dfrac{\\pi t}{4}\\right)$",
@@ -248,16 +268,17 @@ const slides: Slide[] = [
 ];
 
 
-// Pale blue paper like the PowerPoint, with squared paper on the question slides (the Key Point, picture, title and homework slides are plain).
-// A deck has no slide-background setting, so the paper is one full-slide picture at the back of each slide.
+// Squared paper on the question slides (the title, Key Point, "Choosing Sin or Cos", exercise and homework slides are plain). The paper stays white.
+// A deck has no slide-background setting, so the squares are one full-slide picture at the back of each slide.
 const SQUARED = new Set(["tm-starter", "tm-we77", "tm-values", "tm-goal1", "tm-we79", "tm-ctx-graph", "tm-shift", "tm-we710", "tm-reflected", "tm-ctx-model", "tm-goal2", "tm-we711", "tm-ferris"]);
-const paperSrc = (grid: boolean) => {
+const squaredSrc = () => {
   const step = 1600 / 24; // 40 pt squares on a 960 pt slide
-  const lines = grid ? [...Array(25)].map((_, i) => `<path d="M${(i * step).toFixed(2)} 0V900"/>`).join("") + [...Array(14)].map((_, i) => `<path d="M0 ${(i * step).toFixed(2)}H1600"/>`).join("") : "";
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="#d9e2f3"/><g stroke="#96a0b9" stroke-width="1.5" stroke-opacity="0.45" fill="none">${lines}</g></svg>`;
+  const lines = [...Array(25)].map((_, i) => `<path d="M${(i * step).toFixed(2)} 0V900"/>`).join("") + [...Array(14)].map((_, i) => `<path d="M0 ${(i * step).toFixed(2)}H1600"/>`).join("");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><g stroke="#aab4cf" stroke-width="1.5" stroke-opacity="0.55" fill="none">${lines}</g></svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 };
-const withPaper = (sl: Slide): Slide => ({ ...sl, els: [{ id: `${sl.id}-paper`, kind: "image", x: 0, y: 0, w: 1600, h: 900, src: paperSrc(SQUARED.has(sl.id)) } as never, ...sl.els] });
+const withPaper = (sl: Slide): Slide => (SQUARED.has(sl.id.replace(/-diagram$/, ""))
+  ? { ...sl, els: [{ id: `${sl.id}-paper`, kind: "image", x: 0, y: 0, w: 1600, h: 900, src: squaredSrc() } as never, ...sl.els] } : sl);
 
 export default (): DeckDef => ({
   id: ID,

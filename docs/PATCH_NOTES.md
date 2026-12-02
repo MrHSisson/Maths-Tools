@@ -35,7 +35,7 @@ Keep the split even when a session only touches one.
 
 - Ported Harry's VBA lesson (Chapter 7 Section 3, Deck7_Lesson1) to a 23-slide deck: retrieval starter, Key Point 7.8, Worked Examples 7.7, 7.9, 7.10 and 7.11, a reflected-cosine example, the Ferris wheel, board work and goal slides, exercise and homework.
 - The six supplied pictures (graphs for 7.9, find a, b and m, horizontal shift, 7.10, plus the circle and Ferris wheel diagrams) are embedded as images. Worked examples show working a line per click; board work shows its answers a part per click.
-- Styled to match the PowerPoint build: small centred title with a Mandatory or Support pill, the question in a bordered card, the working centred a line per click, Key Point cards with a blue header band, and picture slides with the caption in a card at the bottom. Pale blue paper on every slide, with squared paper behind the question slides. Filed under A-Level > Maths.
+- Styled to match the PowerPoint build: small centred title with a Mandatory or Support pill, the question in a bordered card, the working centred a line per click, Key Point cards with a blue header band, and picture slides with the caption in a card at the bottom. White paper with squares behind the question slides. Each diagram question is two slides: the question and diagram together, then the same with the diagram smaller and the working building up beside it. Filed under A-Level > Maths.
 - Rechecked every answer in the original working; no errors found. Build script: `specs/decks/trig-modelling-1.build.ts`. Content and layout checks pass.
 
 Agent: Claude Code
