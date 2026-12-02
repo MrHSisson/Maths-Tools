@@ -1,11 +1,12 @@
 # Collecting Like Terms
 
-A follow-on to Identifying Like Terms. The independent work is the supplied Corbettmaths worksheet.
+The lesson follows Identifying Like Terms. Practice is on one A4 pupil sheet with four sections of six parts and a separate one-page answer key.
 
-| Teaching sequence | Progression | Worksheet |
+| Stage | Teaching progression | Worksheet |
 |---|---|---|
-| From repeated terms to a coefficient | Count repeated letters, include subtraction, combine explicit and implied coefficients, then handle a negative total or cancellation. | Question 1(a–t) |
-| When terms have powers | Collect identical squared terms, keep different powers in separate groups, and treat a product such as (pq) as the whole variable part. | Question 1(u–z) and Question 2 |
-| Collecting different variables | Circle the first group with its signs, reveal its total, then do the same for the next group. Begin with one unpaired term, then collect two pairs and extend to constants and three variables. | Question 3 |
+| 1A. Adding one type of term | Count copies, add an implied coefficient of 1, then collect explicit coefficients. Keep the product of two letters as a whiteboard discussion question. | Q1 begins with two coefficient boxes, then moves into adding two and three terms. |
+| 1B. Subtracting and negative terms | Rewrite repeated copies as signed terms, as in 4f − 2f. Model staying above zero, reaching zero and passing through zero, then starting with a negative term. | Q2 begins with a supplied rewrite. The remaining parts cover positive, zero and negative results. |
+| 2A. Circling different types | Circle groups in different colours, keeping the sign and any unpaired term. Model two variables, constants and the same variable with different powers. | Q3 begins with a colour-coded example and extends to two groups, constants and powers. |
+| 2B. Circling with negatives | Practise a negative singleton, a group cancelling and a group crossing zero before moving to signed powers and constants. | Q4 asks pupils to circle each sign with its term and apply the same method. |
 
-Staged teaching uses the deck player's existing shape and text elements. Whiteboard questions are fixed so the signs, powers and cancellations progress in order. Each set has five questions with worked solutions.
+Pupils write in their books. Print the pupil sheet and key from the worksheet slide or the deck's Worksheets menu.
