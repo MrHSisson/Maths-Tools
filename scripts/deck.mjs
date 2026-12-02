@@ -6,7 +6,7 @@
 //   npm run deck -- push <id>             send src/decks/data/<id>.json to the shared copy (devices pick it up the next time they open decks)
 //   npm run deck -- list                  every shared deck
 //   npm run deck -- publish <id>          publish the LIVE copy: a read-only copy for the Decks tab, then back it up into the repo (only when Harry asks; unpublish <id> takes it down; --file publishes the file instead)
-//   npm run deck -- build <script> [--replace]   run a build script (see src/decks/builder.ts), check the deck and write src/decks/data/<id>.json
+//   npm run deck -- build <script> [--replace] [--no-push]   run a build script (see src/decks/builder.ts), check the deck, write src/decks/data/<id>.json and push it to the shared copy (--no-push skips that; no key set also skips it)
 //   npm run deck -- preflight <tool-id>   BEFORE building on a tool: is it ready for a deck (draws everywhere, mixes fairly, has Depth, has a fixed-question builder)?
 //   npm run deck -- diff <id>             which slides were edited in the editor since the last build, and which were added there (pull first)
 //   npm run deck -- builders              the Q builders there are, and the tools they cover
@@ -22,6 +22,13 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import { execSync, spawn, spawnSync } from "node:child_process";
 import { serveDeck } from "./deckPage.mjs";
 import path from "node:path";
+
+// Node's fetch ignores HTTPS_PROXY unless NODE_USE_ENV_PROXY is set at start-up. In a cloud session the proxy is what adds the deck key, so without it
+// every request is a 401. Start again with it set (once) whenever a proxy is configured; on a machine with no proxy nothing changes.
+if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
+  const r = spawnSync(process.execPath, process.argv.slice(1), { stdio: "inherit", env: { ...process.env, NODE_USE_ENV_PROXY: "1", NODE_NO_WARNINGS: "1" } });
+  process.exit(r.status ?? 1);
+}
 
 const args = process.argv.slice(2);
 const flags = new Set(args.filter((a) => a.startsWith("--")));
@@ -40,6 +47,16 @@ function skewWarning() {
       .filter((f) => !f.startsWith("src/tests/") && !f.startsWith("src/decks/data/") && !f.startsWith("src/generated/"));
     if (changed.length) console.warn(`\nWARNING: this branch changes code that is not on main (${changed.slice(0, 8).join(", ")}${changed.length > 8 ? `, and ${changed.length - 8} more` : ""}).\nThe live site runs main, so a deck that relies on any of it will not look there as it does here until the branch is merged and deployed. Merge first, or send Harry the branch preview link with the deck.`);
   } catch { /* no origin/main to compare with */ }
+}
+
+/** After a build, send the deck to the shared copy so it is there to open (devices pick it up next time they open decks). Skipped with --no-push or with
+ *  no key set; a failed push never fails the build (the file is written), it says what to do instead. Uses the normal push, so a deck that already has a
+ *  shared copy is merged into it from its pulled base, and one with no base is left alone rather than overwritten. */
+function autoPush(deckId) {
+  if (flags.has("--no-push")) return console.log(`not pushed (--no-push). Next: npm run deck -- verify ${deckId}, then npm run deck -- push ${deckId}`);
+  if (!process.env.DEVELOPING_TOOLS_API_KEY) return console.log(`not pushed: set DEVELOPING_TOOLS_API_KEY (or run npm run deck -- push ${deckId} where it is set). Next: npm run deck -- verify ${deckId}`);
+  const r = spawnSync(process.execPath, [process.argv[1], "push", deckId], { stdio: "inherit", env: process.env });
+  if (r.status !== 0) console.log(`the build is written but the push did not go through (see above). Pull first if the deck already exists, then npm run deck -- push ${deckId}`);
 }
 
 const remote = () => {
@@ -194,7 +211,8 @@ if (cmd === "list") {
     }
     mkdirSync("src/decks/data", { recursive: true });
     writeFileSync(file(deck.id), JSON.stringify(out, null, 1) + "\n");
-    console.log(`wrote ${file(deck.id)}. Next: npm run deck -- verify ${deck.id}, then npm run deck -- push ${deck.id}`);
+    console.log(`wrote ${file(deck.id)}.`);
+    autoPush(deck.id);
     return 0;
   });
   process.exit(problems ? 1 : 0);

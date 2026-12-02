@@ -31,6 +31,15 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-02 — Composite shapes and the trapezium recap in one deck
+
+- The Composite shapes deck now includes the trapezium recap lesson: parts of a trapezium, why the formula works, a model, two practice shapes (right-angled, and on its side) and a find-the-mistakes slide, placed before the whiteboards that combine trapezia with other shapes. 26 slides.
+- The objective and summary mention the trapezium formula, and the small tags above question slides are gone across the deck. Edits made in the editor (the title) are kept.
+- The separate recap deck is superseded; its build script now shares the helpers with the main one.
+
+Agent: Claude Code
+Notes: Plan in `specs/decks/composite-shapes.md` (Revision 12); no Build Log block yet.
+
 ## 2026-12-02 — Collecting Like Terms question variety and contrast
 
 - Varied the order and number of terms in the independent practice. Added two-digit coefficients in later questions and kept the opening coefficient boxes.
@@ -53,6 +62,23 @@ Notes: Collecting Like Terms question variety and contrast (Codex)
 
 Agent: Codex
 Notes: Codex — Three lesson deck snapshots (Maths Tools — Build Log)
+
+## 2026-12-01 — Decks push themselves when built
+
+- `npm run deck -- build` now pushes the finished deck to the shared copy, so a new or rebuilt deck is there to open with no separate step. `--no-push` skips it; with no `DEVELOPING_TOOLS_API_KEY` it says so and carries on; a failed push leaves the built file in place. A deck that already exists is merged from its pulled base, as with `push`; one with no base is not overwritten. Publishing is unchanged.
+- The deck CLI now starts itself again with `NODE_USE_ENV_PROXY=1` when a proxy is configured. Node's `fetch` ignored the proxy, so in a cloud session the key was never added and every request was a 401.
+
+Agent: Claude Code
+Notes: No Build Log block yet.
+
+## 2026-12-01 — Composite shapes: recap and trapezia deck
+
+- New deck `composite-shapes-recap` (22 slides) for a 60-minute follow-up to Composite shapes: a 20-minute recap (recall grid, the three steps, add and subtract models with one question each, the sloping-side trap), 20 minutes on the area of a trapezium, then the existing worksheet.
+- The trapezium part names a, b and h, shows why the formula works (a second copy turned over makes a parallelogram of base a + b), models the four lines of working, then practises it upright, right-angled and on its side, a find-the-mistakes slide (sloping side as the height, no halving) and one trapezium inside a composite shape.
+- The deck reuses the first lesson's builders and its pinned picture worksheet (so the same sheet prints). `composite-shapes.build.ts` now exports its builders; `composite-shapes-art.ts` has an optional `bounds` so a build-up of pictures shares one frame. The original deck builds unchanged.
+
+Agent: Claude Code
+Notes: Plan in `specs/decks/composite-shapes-recap.md`; no Build Log block yet.
 
 ## 2026-12-01 — Collecting Like Terms deck
 

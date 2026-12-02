@@ -19,6 +19,7 @@ export interface Art {
   dims: Dim[];
   dashed?: [P, P][];
   right?: [P, P, P][];          // right-angle marks: the corner is the first point
+  bounds?: P[];                 // extra points kept inside the picture's frame (so a build-up of pictures all share one scale)
   ticks?: [P, P][];             // edges marked equal: one short dash across the middle of each
   texts?: { at: P; text: string; colour?: string; size?: number }[];
 }
@@ -37,7 +38,7 @@ const edgeOf = (a: P, b: P, poly: P[]) => poly.some((q, i) => { const r = poly[(
 
 /** One picture as an SVG string, `w` × `h` in its own units. */
 export function drawArt(art: Art, w = 880, h = 700, pad = 120): string {
-  const all = [...art.outline, ...(art.hole ?? [])];
+  const all = [...art.outline, ...(art.hole ?? []), ...(art.bounds ?? [])];
   const xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
   const x0 = Math.min(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   let x1 = Math.max(...xs);
