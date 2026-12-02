@@ -1,0 +1,2931 @@
+{
+ "id": "standard-form-mul-div",
+ "tool": "standard-form",
+ "title": "Standard Form 2: Multiplying and Dividing",
+ "strand": "Number",
+ "questionVersion": 2,
+ "summary": "Practise index laws and bus stop division, then use them to multiply and divide numbers in standard form.",
+ "slides": [
+  {
+   "id": "sfmd-title",
+   "family": "structure",
+   "title": "Standard Form",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 290,
+     "w": 1400,
+     "h": 170,
+     "text": "Standard Form",
+     "size": 120,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "sfmd-title-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 480,
+     "w": 1400,
+     "h": 90,
+     "text": "Multiplying and dividing",
+     "size": 56,
+     "colour": "#64748b",
+     "align": "center",
+     "id": "sfmd-title-2"
+    }
+   ],
+   "built": "1el4nno"
+  },
+  {
+   "id": "sfmd-objective",
+   "family": "structure",
+   "title": "Learning objective",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 1400,
+     "h": 50,
+     "text": "LEARNING OBJECTIVE",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "id": "sfmd-objective-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 170,
+     "w": 1400,
+     "h": 230,
+     "text": "Multiply and divide numbers in standard form.",
+     "size": 60,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfmd-objective-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 440,
+     "w": 1400,
+     "h": 380,
+     "text": "•  Use the index laws for powers of ten\n•  Use bus stop division to find exact decimal quotients\n•  Check that the result is in standard form",
+     "size": 44,
+     "colour": "#334155",
+     "id": "sfmd-objective-3"
+    }
+   ],
+   "built": "ll6vny"
+  },
+  {
+   "id": "sfmd-retrieval",
+   "family": "retrieval",
+   "title": "Numbers in parts",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Numbers in parts",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfmd-retrieval-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 160,
+     "w": 1400,
+     "h": 50,
+     "text": "Write each number in standard form.",
+     "size": 34,
+     "colour": "#64748b",
+     "id": "sfmd-retrieval-2"
+    },
+    {
+     "kind": "grid",
+     "x": 100,
+     "y": 230,
+     "w": 1400,
+     "h": 620,
+     "bank": [],
+     "cols": 2,
+     "id": "sfmd-retrieval-3",
+     "items": [
+      {
+       "version": 2,
+       "id": "sfmd-r1",
+       "title": "$42\\times10^{4}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$42\\times10^{4}$"
+       ],
+       "answer": [
+        "$4.2\\times10^{5}$"
+       ],
+       "explanation": [],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-r2",
+       "title": "$0.65\\times10^{7}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$0.65\\times10^{7}$"
+       ],
+       "answer": [
+        "$6.5\\times10^{6}$"
+       ],
+       "explanation": [],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-r3",
+       "title": "$57\\times10^{-2}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$57\\times10^{-2}$"
+       ],
+       "answer": [
+        "$5.7\\times10^{-1}$"
+       ],
+       "explanation": [],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-r4",
+       "title": "$0.28\\times10^{-3}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$0.28\\times10^{-3}$"
+       ],
+       "answer": [
+        "$2.8\\times10^{-4}$"
+       ],
+       "explanation": [],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "fixed": true,
+     "size": 110,
+     "answerFixed": true,
+     "answerSize": 77
+    }
+   ],
+   "built": "ev75d5"
+  },
+  {
+   "id": "sfmd-indices",
+   "family": "structure",
+   "title": "Laws of indices",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 330,
+     "w": 1400,
+     "h": 150,
+     "text": "Laws of indices",
+     "size": 96,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "sfmd-indices-1"
+    }
+   ],
+   "built": "9rj5p4"
+  },
+  {
+   "id": "sfmd-index-product",
+   "family": "teach",
+   "title": "Multiplying powers of ten",
+   "brief": "Count the factors of ten, then extend the law with 10 to the power of minus one.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Multiplying powers of ten",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfmd-index-product-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 164,
+     "w": 1400,
+     "h": 110,
+     "text": "$10^{2}\\times10^{3}$",
+     "size": 82,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfmd-index-product-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 280,
+     "w": 1400,
+     "h": 110,
+     "text": "$= (10\\times10)\\times(10\\times10\\times10)$",
+     "size": 82,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfmd-index-product-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 396,
+     "w": 1400,
+     "h": 110,
+     "text": "$=10^{2+3}$",
+     "size": 82,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-index-product-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 512,
+     "w": 1400,
+     "h": 110,
+     "text": "$=10^5$",
+     "size": 82,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfmd-index-product-5"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 786,
+     "w": 1400,
+     "h": 88,
+     "text": "With the same base, add the exponents.",
+     "size": 44,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "step": 3,
+     "id": "sfmd-index-product-6"
+    }
+   ],
+   "built": "m6xt1a"
+  },
+  {
+   "id": "sfmd-powers-product",
+   "family": "teach",
+   "title": "Multiplying powers of ten",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 48,
+     "y": 24,
+     "w": 1504,
+     "h": 852,
+     "size": 56,
+     "items": [
+      {
+       "version": 2,
+       "id": "sfmd-powers-product-0",
+       "title": "$10^{2}\\times10^{4}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$10^{2}\\times10^{4}$"
+       ],
+       "answer": [
+        "$10^{6}$"
+       ],
+       "explanation": [
+        "$10^{2}\\times10^{4}=10^{2+4}=10^{6}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-powers-product-1",
+       "title": "$10^{3}\\times10^{7}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$10^{3}\\times10^{7}$"
+       ],
+       "answer": [
+        "$10^{10}$"
+       ],
+       "explanation": [
+        "$10^{3}\\times10^{7}=10^{3+7}=10^{10}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-powers-product-2",
+       "title": "$10^{6}\\times10^{-2}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$10^{6}\\times10^{-2}$"
+       ],
+       "answer": [
+        "$10^{4}$"
+       ],
+       "explanation": [
+        "$10^{6}\\times10^{-2}=10^{6+(-2)}=10^{4}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-powers-product-3",
+       "title": "$10^{-3}\\times10^{3}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$10^{-3}\\times10^{3}$"
+       ],
+       "answer": [
+        "$10^{0}$"
+       ],
+       "explanation": [
+        "$10^{-3}\\times10^{3}=10^{-3+3}=10^{0}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-powers-product-4",
+       "title": "$10^{-4}\\times10^{-2}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$10^{-4}\\times10^{-2}$"
+       ],
+       "answer": [
+        "$10^{-6}$"
+       ],
+       "explanation": [
+        "$10^{-4}\\times10^{-2}=10^{-4+(-2)}=10^{-6}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "sfmd-powers-product-1",
+     "visualiser": false
+    }
+   ],
+   "built": "e6pqf8"
+  },
+  {
+   "id": "sfmd-index-quotient",
+   "family": "teach",
+   "title": "Dividing powers of ten",
+   "brief": "Cancel four factors of ten in the numerator and denominator.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Dividing powers of ten",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfmd-index-quotient-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 164,
+     "w": 1400,
+     "h": 166,
+     "text": "$\\frac{10^{6}}{10^{4}}$",
+     "size": 77,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfmd-index-quotient-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 337,
+     "w": 1400,
+     "h": 110,
+     "text": "$=10^{6-4}$",
+     "size": 82,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfmd-index-quotient-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 453,
+     "w": 1400,
+     "h": 110,
+     "text": "$=10^2$",
+     "size": 82,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-index-quotient-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 786,
+     "w": 1400,
+     "h": 88,
+     "text": "With the same base, subtract the divisor’s exponent.",
+     "size": 44,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "step": 2,
+     "id": "sfmd-index-quotient-5"
+    }
+   ],
+   "built": "14zv16d"
+  },
+  {
+   "id": "sfmd-index-negative-divisor",
+   "family": "teach",
+   "title": "Subtracting a negative exponent",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Subtracting a negative exponent",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfmd-index-negative-divisor-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 164,
+     "w": 1400,
+     "h": 166,
+     "text": "$\\frac{10^{2}}{10^{-3}}$",
+     "size": 77,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfmd-index-negative-divisor-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 337,
+     "w": 1400,
+     "h": 110,
+     "text": "$=10^{2-(-3)}$",
+     "size": 82,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfmd-index-negative-divisor-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 453,
+     "w": 1400,
+     "h": 110,
+     "text": "$=10^{2+3}$",
+     "size": 82,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-index-negative-divisor-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 569,
+     "w": 1400,
+     "h": 110,
+     "text": "$=10^5$",
+     "size": 82,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfmd-index-negative-divisor-5"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 786,
+     "w": 1400,
+     "h": 88,
+     "text": "Subtracting a negative exponent is the same as adding its opposite.",
+     "size": 44,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "step": 3,
+     "id": "sfmd-index-negative-divisor-6"
+    }
+   ],
+   "built": "151lb5r"
+  },
+  {
+   "id": "sfmd-powers-quotient",
+   "family": "teach",
+   "title": "Dividing powers of ten",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 48,
+     "y": 24,
+     "w": 1504,
+     "h": 852,
+     "size": 56,
+     "items": [
+      {
+       "version": 2,
+       "id": "sfmd-powers-quotient-0",
+       "title": "$10^{7}\\div10^{3}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$10^{7}\\div10^{3}$"
+       ],
+       "answer": [
+        "$10^{4}$"
+       ],
+       "explanation": [
+        "$10^{7}\\div10^{3}=10^{7-3}=10^{4}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-powers-quotient-1",
+       "title": "$10^{3}\\div10^{5}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$10^{3}\\div10^{5}$"
+       ],
+       "answer": [
+        "$10^{-2}$"
+       ],
+       "explanation": [
+        "$10^{3}\\div10^{5}=10^{3-5}=10^{-2}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-powers-quotient-2",
+       "title": "$10^{6}\\div10^{6}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$10^{6}\\div10^{6}$"
+       ],
+       "answer": [
+        "$10^{0}$"
+       ],
+       "explanation": [
+        "$10^{6}\\div10^{6}=10^{6-6}=10^{0}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-powers-quotient-3",
+       "title": "$10^{4}\\div10^{-2}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$10^{4}\\div10^{-2}$"
+       ],
+       "answer": [
+        "$10^{6}$"
+       ],
+       "explanation": [
+        "$10^{4}\\div10^{-2}=10^{4-(-2)}=10^{6}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-powers-quotient-4",
+       "title": "$10^{-5}\\div10^{-2}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$10^{-5}\\div10^{-2}$"
+       ],
+       "answer": [
+        "$10^{-3}$"
+       ],
+       "explanation": [
+        "$10^{-5}\\div10^{-2}=10^{-5-(-2)}=10^{-3}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "sfmd-powers-quotient-1",
+     "visualiser": false
+    }
+   ],
+   "built": "o41vlf"
+  },
+  {
+   "id": "sfmd-mixed-powers",
+   "family": "retrieval",
+   "title": "Which index law?",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Which index law?",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfmd-mixed-powers-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 160,
+     "w": 1400,
+     "h": 50,
+     "text": "Write each as a single power of ten.",
+     "size": 34,
+     "colour": "#64748b",
+     "id": "sfmd-mixed-powers-2"
+    },
+    {
+     "kind": "grid",
+     "x": 100,
+     "y": 230,
+     "w": 1400,
+     "h": 620,
+     "bank": [],
+     "cols": 2,
+     "id": "sfmd-mixed-powers-3",
+     "items": [
+      {
+       "version": 2,
+       "id": "sfmd-ip1",
+       "title": "$10^{5}\\times10^{-2}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$10^{5}\\times10^{-2}$"
+       ],
+       "answer": [
+        "$10^{3}$"
+       ],
+       "explanation": [],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-ip2",
+       "title": "$10^{4}\\div10^{7}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$10^{4}\\div10^{7}$"
+       ],
+       "answer": [
+        "$10^{-3}$"
+       ],
+       "explanation": [],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-ip3",
+       "title": "$10^{-1}\\times10^{-4}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$10^{-1}\\times10^{-4}$"
+       ],
+       "answer": [
+        "$10^{-5}$"
+       ],
+       "explanation": [],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-ip4",
+       "title": "$10^{-2}\\div10^{-6}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$10^{-2}\\div10^{-6}$"
+       ],
+       "answer": [
+        "$10^{4}$"
+       ],
+       "explanation": [],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ]
+    }
+   ],
+   "built": "iollo6"
+  },
+  {
+   "id": "sfmd-multiply",
+   "family": "structure",
+   "title": "Multiplying in standard form",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 330,
+     "w": 1400,
+     "h": 150,
+     "text": "Multiplying in standard form",
+     "size": 96,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "sfmd-multiply-1"
+    }
+   ],
+   "built": "1jqs9h4"
+  },
+  {
+   "id": "sfmd-commutativity",
+   "family": "teach",
+   "title": "Multiplying in standard form",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Multiplying in standard form",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfmd-commutativity-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 155,
+     "w": 1400,
+     "h": 110,
+     "text": "$3\\times4=4\\times3$",
+     "size": 86,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfmd-commutativity-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 250,
+     "w": 1400,
+     "h": 70,
+     "text": "Commutativity lets us swap the order of factors.",
+     "size": 46,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "id": "sfmd-commutativity-3"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 350,
+     "w": 920,
+     "h": 110,
+     "text": "$(2\\times10^{2})\\times(3\\times10^{4})$",
+     "size": 80,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfmd-commutativity-4"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 463,
+     "w": 920,
+     "h": 110,
+     "text": "$=2\\times3\\times10^{2}\\times10^{4}$",
+     "size": 80,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfmd-commutativity-5"
+    },
+    {
+     "kind": "text",
+     "x": 1080,
+     "y": 463,
+     "w": 440,
+     "h": 100,
+     "text": "Commutativity\nSwap 3 and $10^2$.",
+     "size": 42,
+     "colour": "#0f172a",
+     "middle": true,
+     "step": 1,
+     "id": "sfmd-commutativity-6"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 576,
+     "w": 920,
+     "h": 110,
+     "text": "$=(2\\times3)\\times(10^{2}\\times10^{4})$",
+     "size": 80,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-commutativity-7"
+    },
+    {
+     "kind": "text",
+     "x": 1080,
+     "y": 576,
+     "w": 440,
+     "h": 100,
+     "text": "Associativity\nRegroup the factors.",
+     "size": 42,
+     "colour": "#0f172a",
+     "middle": true,
+     "step": 2,
+     "id": "sfmd-commutativity-8"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 689,
+     "w": 920,
+     "h": 110,
+     "text": "$=6\\times10^{6}$",
+     "size": 80,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfmd-commutativity-9"
+    },
+    {
+     "kind": "text",
+     "x": 1080,
+     "y": 689,
+     "w": 440,
+     "h": 100,
+     "text": "Index law\nAdd the exponents.",
+     "size": 42,
+     "colour": "#0f172a",
+     "middle": true,
+     "step": 3,
+     "id": "sfmd-commutativity-10"
+    }
+   ],
+   "built": "bzngel"
+  },
+  {
+   "id": "sfmd-product-in-range",
+   "family": "teach",
+   "title": "Multiply and regroup",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 48,
+     "y": 24,
+     "w": 1504,
+     "h": 852,
+     "size": 56,
+     "items": [
+      {
+       "version": 2,
+       "id": "sfmd-product-in-range-0",
+       "title": "$(2\\times10^{3})\\times(3\\times10^{5})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(2\\times10^{3})\\times(3\\times10^{5})$"
+       ],
+       "answer": [
+        "$6\\times10^{8}$"
+       ],
+       "explanation": [
+        "$(2\\times3)\\times(10^{3}\\times10^{5})$",
+        "$2\\times3=6$",
+        "$10^{3}\\times10^{5}=10^{3+5}=10^{8}$",
+        "$6\\times10^{8}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-product-in-range-1",
+       "title": "$(4\\times10^{5})\\times(2\\times10^{4})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(4\\times10^{5})\\times(2\\times10^{4})$"
+       ],
+       "answer": [
+        "$8\\times10^{9}$"
+       ],
+       "explanation": [
+        "$(4\\times2)\\times(10^{5}\\times10^{4})$",
+        "$4\\times2=8$",
+        "$10^{5}\\times10^{4}=10^{5+4}=10^{9}$",
+        "$8\\times10^{9}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-product-in-range-2",
+       "title": "$(3\\times10^{7})\\times(3\\times10^{2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(3\\times10^{7})\\times(3\\times10^{2})$"
+       ],
+       "answer": [
+        "$9\\times10^{9}$"
+       ],
+       "explanation": [
+        "$(3\\times3)\\times(10^{7}\\times10^{2})$",
+        "$3\\times3=9$",
+        "$10^{7}\\times10^{2}=10^{7+2}=10^{9}$",
+        "$9\\times10^{9}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-product-in-range-3",
+       "title": "$(2\\times10^{-1})\\times(4\\times10^{6})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(2\\times10^{-1})\\times(4\\times10^{6})$"
+       ],
+       "answer": [
+        "$8\\times10^{5}$"
+       ],
+       "explanation": [
+        "$(2\\times4)\\times(10^{-1}\\times10^{6})$",
+        "$2\\times4=8$",
+        "$10^{-1}\\times10^{6}=10^{-1+6}=10^{5}$",
+        "$8\\times10^{5}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-product-in-range-4",
+       "title": "$(4\\times10^{-2})\\times(2\\times10^{-3})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(4\\times10^{-2})\\times(2\\times10^{-3})$"
+       ],
+       "answer": [
+        "$8\\times10^{-5}$"
+       ],
+       "explanation": [
+        "$(4\\times2)\\times(10^{-2}\\times10^{-3})$",
+        "$4\\times2=8$",
+        "$10^{-2}\\times10^{-3}=10^{-2+(-3)}=10^{-5}$",
+        "$8\\times10^{-5}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "sfmd-product-in-range-1",
+     "visualiser": false
+    }
+   ],
+   "brief": "Ask pupils to write the regrouped expression before working out the product.",
+   "built": "vulg12"
+  },
+  {
+   "id": "sfmd-product-adjust",
+   "family": "teach",
+   "title": "Multiplying in standard form",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Multiplying in standard form",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfmd-product-adjust-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 164,
+     "w": 1400,
+     "h": 110,
+     "text": "$(6\\times10^{2})\\times(4\\times10^{5})$",
+     "size": 82,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfmd-product-adjust-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 280,
+     "w": 1400,
+     "h": 110,
+     "text": "$=(6\\times4)\\times(10^{2}\\times10^{5})$",
+     "size": 82,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfmd-product-adjust-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 396,
+     "w": 1400,
+     "h": 110,
+     "text": "$=24\\times10^{2+5}$",
+     "size": 82,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-product-adjust-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 512,
+     "w": 1400,
+     "h": 110,
+     "text": "$=24\\times10^{7}$",
+     "size": 82,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfmd-product-adjust-5"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 628,
+     "w": 1400,
+     "h": 110,
+     "text": "$=2.4\\times10^{8}$",
+     "size": 82,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 4,
+     "id": "sfmd-product-adjust-6"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 786,
+     "w": 1400,
+     "h": 88,
+     "text": "Numbers in parts: divide the coefficient by 10 and add 1 to the exponent.",
+     "size": 44,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "id": "sfmd-product-adjust-7"
+    }
+   ],
+   "built": "yjz6ao"
+  },
+  {
+   "id": "sfmd-product-adjust-practice",
+   "family": "teach",
+   "title": "Multiply and check the coefficient",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 48,
+     "y": 24,
+     "w": 1504,
+     "h": 852,
+     "size": 56,
+     "items": [
+      {
+       "version": 2,
+       "id": "sfmd-product-adjust-practice-0",
+       "title": "$(5\\times10^{3})\\times(2\\times10^{4})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(5\\times10^{3})\\times(2\\times10^{4})$"
+       ],
+       "answer": [
+        "$1\\times10^{8}$"
+       ],
+       "explanation": [
+        "$(5\\times2)\\times(10^{3}\\times10^{4})$",
+        "$5\\times2=10$",
+        "$10^{3}\\times10^{4}=10^{3+4}=10^{7}$",
+        "$10\\times10^{7}$",
+        "$10\\times10^{7}=1\\times10^{8}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-product-adjust-practice-1",
+       "title": "$(6\\times10^{3})\\times(3\\times10^{4})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(6\\times10^{3})\\times(3\\times10^{4})$"
+       ],
+       "answer": [
+        "$1.8\\times10^{8}$"
+       ],
+       "explanation": [
+        "$(6\\times3)\\times(10^{3}\\times10^{4})$",
+        "$6\\times3=18$",
+        "$10^{3}\\times10^{4}=10^{3+4}=10^{7}$",
+        "$18\\times10^{7}$",
+        "$18\\times10^{7}=1.8\\times10^{8}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-product-adjust-practice-2",
+       "title": "$(4\\times10^{6})\\times(7\\times10^{2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(4\\times10^{6})\\times(7\\times10^{2})$"
+       ],
+       "answer": [
+        "$2.8\\times10^{9}$"
+       ],
+       "explanation": [
+        "$(4\\times7)\\times(10^{6}\\times10^{2})$",
+        "$4\\times7=28$",
+        "$10^{6}\\times10^{2}=10^{6+2}=10^{8}$",
+        "$28\\times10^{8}$",
+        "$28\\times10^{8}=2.8\\times10^{9}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-product-adjust-practice-3",
+       "title": "$(6\\times10^{-2})\\times(7\\times10^{1})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(6\\times10^{-2})\\times(7\\times10^{1})$"
+       ],
+       "answer": [
+        "$4.2\\times10^{0}$"
+       ],
+       "explanation": [
+        "$(6\\times7)\\times(10^{-2}\\times10^{1})$",
+        "$6\\times7=42$",
+        "$10^{-2}\\times10^{1}=10^{-2+1}=10^{-1}$",
+        "$42\\times10^{-1}$",
+        "$42\\times10^{-1}=4.2\\times10^{0}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-product-adjust-practice-4",
+       "title": "$(8\\times10^{-3})\\times(7\\times10^{-1})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(8\\times10^{-3})\\times(7\\times10^{-1})$"
+       ],
+       "answer": [
+        "$5.6\\times10^{-3}$"
+       ],
+       "explanation": [
+        "$(8\\times7)\\times(10^{-3}\\times10^{-1})$",
+        "$8\\times7=56$",
+        "$10^{-3}\\times10^{-1}=10^{-3+(-1)}=10^{-4}$",
+        "$56\\times10^{-4}$",
+        "$56\\times10^{-4}=5.6\\times10^{-3}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "sfmd-product-adjust-practice-1",
+     "visualiser": false
+    }
+   ],
+   "brief": "Start at the boundary coefficient of 10, then practise adjustment with positive and negative exponents.",
+   "built": "1icr4f7"
+  },
+  {
+   "id": "sfmd-decimals",
+   "family": "structure",
+   "title": "Dividing to get a decimal",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 330,
+     "w": 1400,
+     "h": 150,
+     "text": "Dividing to get a decimal",
+     "size": 96,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "sfmd-decimals-1"
+    }
+   ],
+   "built": "1l3kudm"
+  },
+  {
+   "id": "sfmd-bus-halves",
+   "family": "teach",
+   "title": "Bus stop division",
+   "brief": "Put the decimal points in the same column. Append zeros to the dividend and carry the remainder into the next place. Stop when the remainder is zero.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Bus stop division",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfmd-bus-halves-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 150,
+     "w": 1400,
+     "h": 110,
+     "text": "$7\\div2$",
+     "size": 82,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfmd-bus-halves-2"
+    },
+    {
+     "kind": "line",
+     "x": 617.5,
+     "y": 409,
+     "w": 355,
+     "h": 0,
+     "colour": "#0f172a",
+     "width": 6,
+     "id": "sfmd-bus-halves-3"
+    },
+    {
+     "kind": "line",
+     "x": 617.5,
+     "y": 409,
+     "w": 0,
+     "h": 118,
+     "colour": "#0f172a",
+     "width": 6,
+     "id": "sfmd-bus-halves-4"
+    },
+    {
+     "kind": "text",
+     "x": 497.5,
+     "y": 425,
+     "w": 100,
+     "h": 110,
+     "text": "$2$",
+     "size": 91,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfmd-bus-halves-5"
+    },
+    {
+     "kind": "text",
+     "x": 803.5,
+     "y": 290,
+     "w": 52,
+     "h": 110,
+     "text": "$.$",
+     "size": 91,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-bus-halves-6"
+    },
+    {
+     "kind": "text",
+     "x": 803.5,
+     "y": 425,
+     "w": 52,
+     "h": 110,
+     "text": "$.$",
+     "size": 91,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-bus-halves-7"
+    },
+    {
+     "kind": "text",
+     "x": 639.5,
+     "y": 425,
+     "w": 118,
+     "h": 110,
+     "text": "$7$",
+     "size": 91,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfmd-bus-halves-8"
+    },
+    {
+     "kind": "text",
+     "x": 639.5,
+     "y": 290,
+     "w": 118,
+     "h": 110,
+     "text": "$3$",
+     "size": 91,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfmd-bus-halves-9"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 550,
+     "w": 1400,
+     "h": 75,
+     "text": "2 goes into 7 3 times, with 1 left over.",
+     "size": 47,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 1,
+     "id": "sfmd-bus-halves-10"
+    },
+    {
+     "kind": "text",
+     "x": 854.5,
+     "y": 425,
+     "w": 118,
+     "h": 110,
+     "text": "$0$",
+     "size": 91,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-bus-halves-11"
+    },
+    {
+     "kind": "text",
+     "x": 829.5,
+     "y": 422,
+     "w": 42,
+     "h": 62,
+     "text": "1",
+     "size": 40,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-bus-halves-12"
+    },
+    {
+     "kind": "text",
+     "x": 854.5,
+     "y": 290,
+     "w": 118,
+     "h": 110,
+     "text": "$5$",
+     "size": 91,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-bus-halves-13"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 627,
+     "w": 1400,
+     "h": 75,
+     "text": "2 goes into 10 5 times, with no remainder.",
+     "size": 47,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 2,
+     "id": "sfmd-bus-halves-14"
+    }
+   ],
+   "built": "l6v70d"
+  },
+  {
+   "id": "sfmd-bus-stop",
+   "family": "teach",
+   "title": "Bus stop division",
+   "brief": "Put the decimal points in the same column. Append zeros to the dividend and carry the remainder into the next place. Stop when the remainder is zero.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Bus stop division",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfmd-bus-stop-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 150,
+     "w": 1400,
+     "h": 110,
+     "text": "$9\\div4$",
+     "size": 82,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfmd-bus-stop-2"
+    },
+    {
+     "kind": "line",
+     "x": 542.5,
+     "y": 409,
+     "w": 505,
+     "h": 0,
+     "colour": "#0f172a",
+     "width": 6,
+     "id": "sfmd-bus-stop-3"
+    },
+    {
+     "kind": "line",
+     "x": 542.5,
+     "y": 409,
+     "w": 0,
+     "h": 118,
+     "colour": "#0f172a",
+     "width": 6,
+     "id": "sfmd-bus-stop-4"
+    },
+    {
+     "kind": "text",
+     "x": 422.5,
+     "y": 425,
+     "w": 100,
+     "h": 110,
+     "text": "$4$",
+     "size": 91,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfmd-bus-stop-5"
+    },
+    {
+     "kind": "text",
+     "x": 728.5,
+     "y": 290,
+     "w": 52,
+     "h": 110,
+     "text": "$.$",
+     "size": 91,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-bus-stop-6"
+    },
+    {
+     "kind": "text",
+     "x": 728.5,
+     "y": 425,
+     "w": 52,
+     "h": 110,
+     "text": "$.$",
+     "size": 91,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-bus-stop-7"
+    },
+    {
+     "kind": "text",
+     "x": 564.5,
+     "y": 425,
+     "w": 118,
+     "h": 110,
+     "text": "$9$",
+     "size": 91,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfmd-bus-stop-8"
+    },
+    {
+     "kind": "text",
+     "x": 564.5,
+     "y": 290,
+     "w": 118,
+     "h": 110,
+     "text": "$2$",
+     "size": 91,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfmd-bus-stop-9"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 550,
+     "w": 1400,
+     "h": 75,
+     "text": "4 goes into 9 2 times, with 1 left over.",
+     "size": 47,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 1,
+     "id": "sfmd-bus-stop-10"
+    },
+    {
+     "kind": "text",
+     "x": 779.5,
+     "y": 425,
+     "w": 118,
+     "h": 110,
+     "text": "$0$",
+     "size": 91,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-bus-stop-11"
+    },
+    {
+     "kind": "text",
+     "x": 754.5,
+     "y": 422,
+     "w": 42,
+     "h": 62,
+     "text": "1",
+     "size": 40,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-bus-stop-12"
+    },
+    {
+     "kind": "text",
+     "x": 779.5,
+     "y": 290,
+     "w": 118,
+     "h": 110,
+     "text": "$2$",
+     "size": 91,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-bus-stop-13"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 627,
+     "w": 1400,
+     "h": 75,
+     "text": "4 goes into 10 2 times, with 2 left over.",
+     "size": 47,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 2,
+     "id": "sfmd-bus-stop-14"
+    },
+    {
+     "kind": "text",
+     "x": 929.5,
+     "y": 425,
+     "w": 118,
+     "h": 110,
+     "text": "$0$",
+     "size": 91,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfmd-bus-stop-15"
+    },
+    {
+     "kind": "text",
+     "x": 904.5,
+     "y": 422,
+     "w": 42,
+     "h": 62,
+     "text": "2",
+     "size": 40,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfmd-bus-stop-16"
+    },
+    {
+     "kind": "text",
+     "x": 929.5,
+     "y": 290,
+     "w": 118,
+     "h": 110,
+     "text": "$5$",
+     "size": 91,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfmd-bus-stop-17"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 704,
+     "w": 1400,
+     "h": 75,
+     "text": "4 goes into 20 5 times, with no remainder.",
+     "size": 47,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 3,
+     "id": "sfmd-bus-stop-18"
+    }
+   ],
+   "built": "7ten8z"
+  },
+  {
+   "id": "sfmd-bus-eighths",
+   "family": "teach",
+   "title": "Bus stop division",
+   "brief": "Put the decimal points in the same column. Append zeros to the dividend and carry the remainder into the next place. Stop when the remainder is zero.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Bus stop division",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfmd-bus-eighths-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 150,
+     "w": 1400,
+     "h": 110,
+     "text": "$3\\div8$",
+     "size": 82,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfmd-bus-eighths-2"
+    },
+    {
+     "kind": "line",
+     "x": 467.5,
+     "y": 409,
+     "w": 655,
+     "h": 0,
+     "colour": "#0f172a",
+     "width": 6,
+     "id": "sfmd-bus-eighths-3"
+    },
+    {
+     "kind": "line",
+     "x": 467.5,
+     "y": 409,
+     "w": 0,
+     "h": 118,
+     "colour": "#0f172a",
+     "width": 6,
+     "id": "sfmd-bus-eighths-4"
+    },
+    {
+     "kind": "text",
+     "x": 347.5,
+     "y": 425,
+     "w": 100,
+     "h": 110,
+     "text": "$8$",
+     "size": 91,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfmd-bus-eighths-5"
+    },
+    {
+     "kind": "text",
+     "x": 653.5,
+     "y": 290,
+     "w": 52,
+     "h": 110,
+     "text": "$.$",
+     "size": 91,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-bus-eighths-6"
+    },
+    {
+     "kind": "text",
+     "x": 653.5,
+     "y": 425,
+     "w": 52,
+     "h": 110,
+     "text": "$.$",
+     "size": 91,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-bus-eighths-7"
+    },
+    {
+     "kind": "text",
+     "x": 489.5,
+     "y": 425,
+     "w": 118,
+     "h": 110,
+     "text": "$3$",
+     "size": 91,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfmd-bus-eighths-8"
+    },
+    {
+     "kind": "text",
+     "x": 489.5,
+     "y": 290,
+     "w": 118,
+     "h": 110,
+     "text": "$0$",
+     "size": 91,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfmd-bus-eighths-9"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 550,
+     "w": 1400,
+     "h": 75,
+     "text": "8 goes into 3 0 times, with 3 left over.",
+     "size": 47,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 1,
+     "id": "sfmd-bus-eighths-10"
+    },
+    {
+     "kind": "text",
+     "x": 704.5,
+     "y": 425,
+     "w": 118,
+     "h": 110,
+     "text": "$0$",
+     "size": 91,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-bus-eighths-11"
+    },
+    {
+     "kind": "text",
+     "x": 679.5,
+     "y": 422,
+     "w": 42,
+     "h": 62,
+     "text": "3",
+     "size": 40,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-bus-eighths-12"
+    },
+    {
+     "kind": "text",
+     "x": 704.5,
+     "y": 290,
+     "w": 118,
+     "h": 110,
+     "text": "$3$",
+     "size": 91,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-bus-eighths-13"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 627,
+     "w": 1400,
+     "h": 75,
+     "text": "8 goes into 30 3 times, with 6 left over.",
+     "size": 47,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 2,
+     "id": "sfmd-bus-eighths-14"
+    },
+    {
+     "kind": "text",
+     "x": 854.5,
+     "y": 425,
+     "w": 118,
+     "h": 110,
+     "text": "$0$",
+     "size": 91,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfmd-bus-eighths-15"
+    },
+    {
+     "kind": "text",
+     "x": 829.5,
+     "y": 422,
+     "w": 42,
+     "h": 62,
+     "text": "6",
+     "size": 40,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfmd-bus-eighths-16"
+    },
+    {
+     "kind": "text",
+     "x": 854.5,
+     "y": 290,
+     "w": 118,
+     "h": 110,
+     "text": "$7$",
+     "size": 91,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfmd-bus-eighths-17"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 704,
+     "w": 1400,
+     "h": 75,
+     "text": "8 goes into 60 7 times, with 4 left over.",
+     "size": 47,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 3,
+     "id": "sfmd-bus-eighths-18"
+    },
+    {
+     "kind": "text",
+     "x": 1004.5,
+     "y": 425,
+     "w": 118,
+     "h": 110,
+     "text": "$0$",
+     "size": 91,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 4,
+     "id": "sfmd-bus-eighths-19"
+    },
+    {
+     "kind": "text",
+     "x": 979.5,
+     "y": 422,
+     "w": 42,
+     "h": 62,
+     "text": "4",
+     "size": 40,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 4,
+     "id": "sfmd-bus-eighths-20"
+    },
+    {
+     "kind": "text",
+     "x": 1004.5,
+     "y": 290,
+     "w": 118,
+     "h": 110,
+     "text": "$5$",
+     "size": 91,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 4,
+     "id": "sfmd-bus-eighths-21"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 781,
+     "w": 1400,
+     "h": 75,
+     "text": "8 goes into 40 5 times, with no remainder.",
+     "size": 47,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "id": "sfmd-bus-eighths-22"
+    }
+   ],
+   "built": "1qzr8n2"
+  },
+  {
+   "id": "sfmd-bus-practice",
+   "family": "teach",
+   "title": "Bus stop division",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 48,
+     "y": 24,
+     "w": 1504,
+     "h": 852,
+     "size": 56,
+     "items": [
+      {
+       "version": 2,
+       "id": "sfmd-bus1",
+       "title": "$5\\div2$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Use bus stop division.",
+        "$5\\div2$"
+       ],
+       "answer": [
+        "$2.5$"
+       ],
+       "explanation": [
+        "2 goes into 5 2 times, with 1 left over.",
+        "2 goes into 10 5 times, with no remainder.",
+        "$5\\div2=2.5$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-bus2",
+       "title": "$13\\div4$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Use bus stop division.",
+        "$13\\div4$"
+       ],
+       "answer": [
+        "$3.25$"
+       ],
+       "explanation": [
+        "4 goes into 1 0 times, with 1 left over.",
+        "4 goes into 13 3 times, with 1 left over.",
+        "4 goes into 10 2 times, with 2 left over.",
+        "4 goes into 20 5 times, with no remainder.",
+        "$13\\div4=3.25$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-bus3",
+       "title": "$7\\div4$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Use bus stop division.",
+        "$7\\div4$"
+       ],
+       "answer": [
+        "$1.75$"
+       ],
+       "explanation": [
+        "4 goes into 7 once, with 3 left over.",
+        "4 goes into 30 7 times, with 2 left over.",
+        "4 goes into 20 5 times, with no remainder.",
+        "$7\\div4=1.75$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-bus4",
+       "title": "$2\\div5$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Use bus stop division.",
+        "$2\\div5$"
+       ],
+       "answer": [
+        "$0.4$"
+       ],
+       "explanation": [
+        "5 goes into 2 0 times, with 2 left over.",
+        "5 goes into 20 4 times, with no remainder.",
+        "$2\\div5=0.4$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-bus5",
+       "title": "$5\\div8$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Use bus stop division.",
+        "$5\\div8$"
+       ],
+       "answer": [
+        "$0.625$"
+       ],
+       "explanation": [
+        "8 goes into 5 0 times, with 5 left over.",
+        "8 goes into 50 6 times, with 2 left over.",
+        "8 goes into 20 2 times, with 4 left over.",
+        "8 goes into 40 5 times, with no remainder.",
+        "$5\\div8=0.625$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "sfmd-bus-practice-1",
+     "visualiser": false
+    }
+   ],
+   "brief": "Give pupils time to write the bus stop working. Ask them to point to the remainder that is carried and identify where it reaches zero.",
+   "built": "pscd4q"
+  },
+  {
+   "id": "sfmd-divide",
+   "family": "structure",
+   "title": "Dividing in standard form",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 330,
+     "w": 1400,
+     "h": 150,
+     "text": "Dividing in standard form",
+     "size": 96,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "sfmd-divide-1"
+    }
+   ],
+   "built": "11fkteq"
+  },
+  {
+   "id": "sfmd-divide-in-range",
+   "family": "teach",
+   "title": "Dividing in standard form",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Dividing in standard form",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfmd-divide-in-range-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 164,
+     "w": 1400,
+     "h": 110,
+     "text": "$(9\\times10^{6})\\div(4\\times10^{2})$",
+     "size": 82,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfmd-divide-in-range-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 280,
+     "w": 1400,
+     "h": 166,
+     "text": "$=\\frac{9}{4}\\times\\frac{10^{6}}{10^{2}}$",
+     "size": 77,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfmd-divide-in-range-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 453,
+     "w": 1400,
+     "h": 110,
+     "text": "$=2.25\\times10^{6-2}$",
+     "size": 82,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-divide-in-range-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 569,
+     "w": 1400,
+     "h": 110,
+     "text": "$=2.25\\times10^{4}$",
+     "size": 82,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfmd-divide-in-range-5"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 786,
+     "w": 1400,
+     "h": 88,
+     "text": "The fraction separates into two quotients. Keep the dividend and divisor in order.",
+     "size": 44,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "step": 3,
+     "id": "sfmd-divide-in-range-6"
+    }
+   ],
+   "built": "1f9p8vw"
+  },
+  {
+   "id": "sfmd-division",
+   "family": "teach",
+   "title": "Dividing in standard form",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Dividing in standard form",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfmd-division-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 164,
+     "w": 1400,
+     "h": 166,
+     "text": "$\\frac{3\\times10^{6}}{8\\times10^{2}}$",
+     "size": 77,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfmd-division-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 337,
+     "w": 1400,
+     "h": 166,
+     "text": "$=\\frac{3}{8}\\times\\frac{10^{6}}{10^{2}}$",
+     "size": 77,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfmd-division-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 510,
+     "w": 1400,
+     "h": 110,
+     "text": "$=0.375\\times10^{4}$",
+     "size": 82,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfmd-division-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 626,
+     "w": 1400,
+     "h": 110,
+     "text": "$=3.75\\times10^{3}$",
+     "size": 82,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfmd-division-5"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 786,
+     "w": 1400,
+     "h": 88,
+     "text": "Numbers in parts: multiply the coefficient by 10 and take 1 off the exponent.",
+     "size": 44,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "step": 3,
+     "id": "sfmd-division-6"
+    }
+   ],
+   "built": "1cyih6u"
+  },
+  {
+   "id": "sfmd-divide-practice",
+   "family": "teach",
+   "title": "Divide and check the coefficient",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 48,
+     "y": 24,
+     "w": 1504,
+     "h": 852,
+     "size": 56,
+     "items": [
+      {
+       "version": 2,
+       "id": "sfmd-divide-practice-0",
+       "title": "$(8\\times10^{5})\\div(2\\times10^{3})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(8\\times10^{5})\\div(2\\times10^{3})$"
+       ],
+       "answer": [
+        "$4\\times10^{2}$"
+       ],
+       "explanation": [
+        "$\\frac{8}{2}\\times\\frac{10^{5}}{10^{3}}$",
+        "$8\\div2=4$",
+        "$10^{5}\\div10^{3}=10^{5-3}=10^{2}$",
+        "$4\\times10^{2}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-divide-practice-1",
+       "title": "$(7\\times10^{6})\\div(4\\times10^{3})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(7\\times10^{6})\\div(4\\times10^{3})$"
+       ],
+       "answer": [
+        "$1.75\\times10^{3}$"
+       ],
+       "explanation": [
+        "$\\frac{7}{4}\\times\\frac{10^{6}}{10^{3}}$",
+        "$7\\div4=1.75$",
+        "$10^{6}\\div10^{3}=10^{6-3}=10^{3}$",
+        "$1.75\\times10^{3}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-divide-practice-2",
+       "title": "$(1\\times10^{7})\\div(2\\times10^{3})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(1\\times10^{7})\\div(2\\times10^{3})$"
+       ],
+       "answer": [
+        "$5\\times10^{3}$"
+       ],
+       "explanation": [
+        "$\\frac{1}{2}\\times\\frac{10^{7}}{10^{3}}$",
+        "$1\\div2=0.5$",
+        "$10^{7}\\div10^{3}=10^{7-3}=10^{4}$",
+        "$0.5\\times10^{4}$",
+        "$0.5\\times10^{4}=5\\times10^{3}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-divide-practice-3",
+       "title": "$(3\\times10^{2})\\div(4\\times10^{6})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(3\\times10^{2})\\div(4\\times10^{6})$"
+       ],
+       "answer": [
+        "$7.5\\times10^{-5}$"
+       ],
+       "explanation": [
+        "$\\frac{3}{4}\\times\\frac{10^{2}}{10^{6}}$",
+        "$3\\div4=0.75$",
+        "$10^{2}\\div10^{6}=10^{2-6}=10^{-4}$",
+        "$0.75\\times10^{-4}$",
+        "$0.75\\times10^{-4}=7.5\\times10^{-5}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfmd-divide-practice-4",
+       "title": "$(1\\times10^{2})\\div(8\\times10^{-3})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(1\\times10^{2})\\div(8\\times10^{-3})$"
+       ],
+       "answer": [
+        "$1.25\\times10^{4}$"
+       ],
+       "explanation": [
+        "$\\frac{1}{8}\\times\\frac{10^{2}}{10^{-3}}$",
+        "$1\\div8=0.125$",
+        "$10^{2}\\div10^{-3}=10^{2-(-3)}=10^{5}$",
+        "$0.125\\times10^{5}$",
+        "$0.125\\times10^{5}=1.25\\times10^{4}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "sfmd-divide-practice-1",
+     "visualiser": false
+    }
+   ],
+   "brief": "Progress from a whole coefficient to decimals, then to coefficients below 1 and subtraction of a negative exponent.",
+   "built": "jisdsb"
+  },
+  {
+   "id": "sfmd-mixed",
+   "family": "structure",
+   "title": "Mixed practice",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 330,
+     "w": 1400,
+     "h": 150,
+     "text": "Mixed practice",
+     "size": 96,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "sfmd-mixed-1"
+    }
+   ],
+   "built": "ahwnw6"
+  },
+  {
+   "id": "sfmd-mixed-book",
+   "family": "retrieval",
+   "title": "Standard Form: Multiplying and Dividing",
+   "els": [
+    {
+     "id": "sfmd-mixed-book-1",
+     "kind": "worksheet",
+     "x": 40,
+     "y": 30,
+     "w": 1520,
+     "h": 840,
+     "tool": "standard-form",
+     "preset": {
+      "sub": "converting",
+      "level": "level1"
+     },
+     "count": 18,
+     "cols": 2,
+     "pin": {
+      "title": "Standard Form: Multiplying and Dividing",
+      "paper": "A4",
+      "layout": "grid",
+      "borders": false
+     },
+     "textbook": {
+      "title": "Standard Form: Multiplying and Dividing",
+      "note": "Write your answers in your book. Show your working and give each answer in standard form.",
+      "cols": 2,
+      "blocks": [
+       {
+        "instruction": "Multiply. Give each answer in standard form.",
+        "parts": [
+         "(3\\times10^{2})\\times(2\\times10^{6})",
+         "(4\\times10^{3})\\times(2\\times10^{5})",
+         "(5\\times10^{2})\\times(2\\times10^{7})",
+         "(8\\times10^{4})\\times(3\\times10^{3})",
+         "(6\\times10^{-4})\\times(5\\times10^{6})",
+         "(7\\times10^{-3})\\times(4\\times10^{-5})"
+        ],
+        "answers": [
+         "6\\times10^{8}",
+         "8\\times10^{8}",
+         "1\\times10^{10}",
+         "2.4\\times10^{8}",
+         "3\\times10^{3}",
+         "2.8\\times10^{-7}"
+        ]
+       },
+       {
+        "instruction": "Divide. Give each answer in standard form.",
+        "parts": [
+         "(8\\times10^{7})\\div(4\\times10^{3})",
+         "(5\\times10^{6})\\div(2\\times10^{4})",
+         "(7\\times10^{4})\\div(4\\times10^{5})",
+         "(3\\times10^{5})\\div(8\\times10^{2})",
+         "(4\\times10^{3})\\div(5\\times10^{-2})",
+         "(2\\times10^{-6})\\div(5\\times10^{-3})"
+        ],
+        "answers": [
+         "2\\times10^{4}",
+         "2.5\\times10^{2}",
+         "1.75\\times10^{-1}",
+         "3.75\\times10^{2}",
+         "8\\times10^{4}",
+         "4\\times10^{-4}"
+        ]
+       },
+       {
+        "instruction": "Mixed practice. Calculate and give each answer in standard form.",
+        "parts": [
+         "(2\\times10^{3})\\times(4\\times10^{6})",
+         "(7\\times10^{5})\\div(2\\times10^{1})",
+         "(8\\times10^{-3})\\times(4\\times10^{2})",
+         "(5\\times10^{3})\\div(4\\times10^{6})",
+         "(7\\times10^{-3})\\div(8\\times10^{-5})",
+         "(3\\times10^{-6})\\times(8\\times10^{3})"
+        ],
+        "answers": [
+         "8\\times10^{9}",
+         "3.5\\times10^{4}",
+         "3.2\\times10^{0}",
+         "1.25\\times10^{-3}",
+         "8.75\\times10^{1}",
+         "2.4\\times10^{-2}"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "built": "1ognr1r"
+  },
+  {
+   "id": "sfmd-summary",
+   "family": "structure",
+   "title": "Summary",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 1400,
+     "h": 110,
+     "text": "Summary",
+     "size": 72,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfmd-summary-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 260,
+     "w": 1400,
+     "h": 560,
+     "text": "•  Multiply the coefficients and add the exponents.\n•  Divide the coefficients and subtract the divisor’s exponent.\n•  Adjust the coefficient and exponent together so that $1\\le A<10$.",
+     "size": 50,
+     "colour": "#0f172a",
+     "id": "sfmd-summary-2"
+    }
+   ],
+   "built": "u6qqd7"
+  }
+ ],
+ "toolPath": "/standard-form"
+}

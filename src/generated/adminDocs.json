@@ -2804,6 +2804,10 @@
    ],
    "changes": [
     {
+     "date": "2026-11-30",
+     "title": "Standard Form 2 deck"
+    },
+    {
      "date": "2026-11-17",
      "title": "Year 7 rectilinear area: fresh slide 5, lengths inside at 270° corners, a worksheet made to print two to a sheet"
     },
@@ -3163,7 +3167,12 @@
      ]
     }
    ],
-   "changes": []
+   "changes": [
+    {
+     "date": "2026-12-01",
+     "title": "Collecting Like Terms deck"
+    }
+   ]
   },
   "expanding-brackets": {
    "purpose": "Multiply out brackets, from a single bracket to a pair of brackets.",
