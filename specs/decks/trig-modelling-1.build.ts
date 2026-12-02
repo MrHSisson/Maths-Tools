@@ -142,10 +142,11 @@ const slides: Slide[] = [
   ]),
 
   // 4 - Worked Example 7.7
-  ...workedParts("tm-we77", "Worked Example 7.7", "", [
-    { ask: "Sketch the graph of $y = 4\\cos\\left(\\frac{x}{3}\\right)$ for $0 \\le x \\le 6\\pi$.", steps: ["Vertical stretch, scale factor $4$", "Horizontal stretch, scale factor $3$"] },
-    { ask: "Write down the amplitude and the period of the function.", steps: ["Amplitude $= 4$", "Period $= \\dfrac{2\\pi}{b}$ with $b = \\dfrac{1}{3}$", "Period $= 6\\pi$"] },
-  ], "Read the amplitude and period straight from y = a cos bx, then link them to the stretches of the graph.", { size: 44, qSize: 40 }),
+  // Kept as one slide (Harry's call): the two parts are short, so the sketch and the amplitude/period read best together.
+  worked("tm-we77", "Worked Example 7.7",
+    "(a) Sketch the graph of $y = 4\\cos\\left(\\frac{x}{3}\\right)$ for $0 \\le x \\le 6\\pi$.\n(b) Write down the amplitude and the period of the function.",
+    ["(a) Vertical stretch, scale factor $4$", "Horizontal stretch, scale factor $3$", "(b) Amplitude $= 4$", "Period $= \\dfrac{2\\pi}{b}$ with $b = \\dfrac{1}{3}$", "Period $= 6\\pi$"],
+    "Read the amplitude and period straight from y = a cos bx, then link them to the stretches of the graph.", { size: 36, qSize: 38 }),
 
   // 5 - values
   board("tm-values", "Board Work - Values", "Mandatory",
