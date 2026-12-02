@@ -26,6 +26,8 @@ export interface TextbookSheet {
   cols?: number;
   /** The number of the first question (1 when absent), so one worksheet can run across two sheets (Questions 1 to 3, then 4 to 6). */
   firstQuestion?: number;
+  /** Reduce vertical gaps on a full A4 sheet while keeping the standard type size. */
+  compactSpacing?: boolean;
 }
 
 /** (a) ... (z), then (aa), (ab) ... */
@@ -50,6 +52,7 @@ const maths = (latex: string) => `<span class="m" data-latex="${esc(latex)}"></s
 
 /** The printable page: the questions, the answers, or both (answers start a new page). A4 portrait, KaTeX from the same CDN the tool printing uses. */
 export function textbookSheetHtml(sheet: TextbookSheet, mode: PrintMode, paper: "A4" | "A5" = "A4"): string {
+  const compact = paper === "A4" && sheet.compactSpacing;
   const section = (answers: boolean) => `<section class="page${answers ? " ans" : ""}">
   <h1>${esc(sheet.title)}${answers ? " <span>Answers</span>" : ""}</h1>
   ${!answers && sheet.note ? `<p class="note">${esc(sheet.note)}</p>` : ""}
@@ -65,9 +68,9 @@ export function textbookSheetHtml(sheet: TextbookSheet, mode: PrintMode, paper: 
   .page{break-after:page} .page:last-child{break-after:auto}
   h1{font-size:${paper === "A4" ? 24 : 20}px;margin:0 0 2mm;padding-bottom:2mm;border-bottom:.5mm solid #1e3a8a;color:#1e3a8a;font-weight:700} h1 span{font-weight:400;color:#0f172a;font-size:.7em;margin-left:4mm}
   .note{margin:0 0 5mm;font-size:13px;color:#0f172a}
-  .q{margin-top:${paper === "A4" ? 9 : 6}mm;break-inside:avoid}
+  .q{margin-top:${compact ? 5 : paper === "A4" ? 9 : 6}mm;break-inside:avoid}
   .qh{margin:0 0 4mm;font-size:${paper === "A4" ? 17 : 14}px}
-  .parts{display:grid;column-gap:9mm;row-gap:${paper === "A4" ? 7.4 : 4.6}mm}
+  .parts{display:grid;column-gap:${compact ? 6 : 9}mm;row-gap:${paper === "A4" ? (compact ? 5 : 7.4) : 4.6}mm}
   .part{display:flex;align-items:baseline;gap:2mm;font-size:${paper === "A4" ? 20 : 15}px;white-space:nowrap}
   .l{color:#0f172a;font-size:.72em;font-weight:600;min-width:8mm}
   .ans .m{color:#1e3a8a}
