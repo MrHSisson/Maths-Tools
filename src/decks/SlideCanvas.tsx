@@ -521,11 +521,11 @@ function TextbookEl({ el, live }: { el: Extract<DeckElement, { kind: "worksheet"
       <div style={{ flex: 1, minHeight: 0 }}>
         {tb.blocks.map((b, bi) => (
           <div key={bi} style={{ marginBottom: size * 0.5 }}>
-            <div style={{ fontSize: size * 0.62, color: "#64748b", marginBottom: size * 0.2 }}><b>Question {(tb.firstQuestion ?? 1) + bi}:</b> {b.instruction}</div>
+            <div style={{ fontSize: size * 0.62, color: "#0f172a", marginBottom: size * 0.2 }}><b>Question {(tb.firstQuestion ?? 1) + bi}:</b> {b.instruction}</div>
             <div style={{ display: "grid", gridTemplateColumns: `repeat(${blockCols(tb, b)}, 1fr)`, columnGap: 24, rowGap: size * 0.22 }}>
               {b.parts.map((part, i) => (
                 <div key={i} style={{ display: "flex", alignItems: "baseline", gap: size * 0.3, fontSize: size, whiteSpace: "nowrap", color: answers ? "#1e3a8a" : "#0f172a" }}>
-                  <span style={{ fontSize: size * 0.55, color: "#94a3b8", fontWeight: 600, minWidth: size * 1.1 }}>({partLetter(i)})</span>
+                  <span style={{ fontSize: size * 0.55, color: "#0f172a", fontWeight: 600, minWidth: size * 1.1 }}>({partLetter(i)})</span>
                   <InlineMath text={`$${answers ? b.answers[i] : part}$`} />
                 </div>
               ))}
