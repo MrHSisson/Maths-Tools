@@ -31,6 +31,16 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-02 — Collecting Like Terms deck review
+
+- Repeated terms now collect into signed terms before simplifying. The opening model shows four added copies and two subtracted copies on separate reveal steps.
+- The two-letter product is the final whiteboard question in the powers set and opens a discussion.
+- Replaced the external worksheet cues with three sections of an original, pinned worksheet. The first two parts scaffold the rewrite and Question 3 prompts pupils to mark matching terms with their signs.
+- Saved and checked the shared deck. Confirmed that the pupil and answer sheets each print on one A4 page.
+
+Agent: Codex
+Notes: Collecting Like Terms deck review (Codex)
+
 ## 2026-12-01 — Spotting Like Terms bridge lesson
 
 - Expanded the bridge between Identifying Like Terms and Collecting Like Terms. Read the notation first, then model and practise the variable, power and coefficient checks separately.

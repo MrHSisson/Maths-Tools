@@ -84,40 +84,92 @@ function expression(parts: string[]) {
   return parts.map((part, i) => i === 0 || part.startsWith("-") ? part : "+" + part).join("");
 }
 
+function solve(prompt: string) {
+  const pieces = prompt.match(/[+-]?[^+-]+/g) ?? [];
+  const groups = new Map<string, number[]>();
+  for (const piece of pieces) {
+    const match = /^([+-]?)(\d*)((?:[a-z](?:\^\d+)?)*)$/.exec(piece);
+    if (!match || !(match[2] || match[3])) throw new Error("Invalid term " + piece);
+    const [, sign, digits, letters] = match;
+    const coefficient = (sign === "-" ? -1 : 1) * Number(digits || 1);
+    groups.set(letters, [...(groups.get(letters) ?? []), coefficient]);
+  }
+
+  const answers: string[] = [];
+  const working: string[] = [];
+  for (const [letters, coefficients] of groups) {
+    const total = coefficients.reduce((sum, value) => sum + value, 0);
+    if (total !== 0) answers.push(term(total, letters));
+    if (coefficients.length > 1) {
+      const collected = expression(coefficients.map(value => term(value, letters)));
+      const repeated = letters && coefficients.length > 2 && coefficients.every(value => Math.abs(value) === 1);
+      const positive = coefficients.filter(value => value > 0).length;
+      const negative = positive - coefficients.length;
+      const rewrite = repeated
+        ? expression([positive, negative].filter(Boolean).map(value => term(value, letters)))
+        : collected;
+      const result = total === 0 ? "0" : term(total, letters);
+      const steps = [collected, rewrite, result].filter((step, i, all) => i === 0 || step !== all[i - 1]);
+      working.push("$" + steps.join("=") + "$");
+    }
+  }
+  const answer = expression(answers) || "0";
+  if (groups.size > 1) working.push("$" + answer + "$");
+  return { answer, working };
+}
+
 function practice(key: string, title: string, prompts: string[], brief: string) {
   const questions = prompts.map((prompt, i) => {
-    const pieces = prompt.match(/[+-]?[^+-]+/g) ?? [];
-    const groups = new Map<string, number[]>();
-    for (const piece of pieces) {
-      const match = /^([+-]?)(\d*)((?:[a-z](?:\^\d+)?)*)$/.exec(piece);
-      if (!match || !(match[2] || match[3])) throw new Error("Invalid term " + piece);
-      const [, sign, digits, letters] = match;
-      const coefficient = (sign === "-" ? -1 : 1) * Number(digits || 1);
-      groups.set(letters, [...(groups.get(letters) ?? []), coefficient]);
-    }
-    const answers: string[] = [];
-    const working: string[] = [];
-    for (const [letters, coefficients] of groups) {
-      const total = coefficients.reduce((sum, value) => sum + value, 0);
-      if (total !== 0) answers.push(term(total, letters));
-      if (coefficients.length > 1) {
-        const collected = expression(coefficients.map(value => term(value, letters)));
-        working.push("$" + collected + "=" + (total === 0 ? "0" : term(total, letters)) + "$");
-      }
-    }
-    const answer = expression(answers) || "0";
-    if (groups.size > 1) working.push("$" + answer + "$");
+    const { answer, working } = solve(prompt);
     return Q.open("clt-" + key + "-" + (i + 1), tool, "level1", "$" + prompt + "$", "$" + answer + "$", working);
   });
   return S.whiteboard("clt-" + key, title, questions, brief);
 }
+
+const firstBlock = ["h+h+h+h-h", "v+v+v+v+v-v-v", "u+u-u-u", "9c+c-3c", "2j-7j", "-4z+z-2z"];
+const signedRewrite = (prompt: string) => {
+  const { working } = solve(prompt);
+  return working[0].slice(1, -1);
+};
+
+const worksheet = S.textbookSheet("clt-sheet", {
+  title: "Collecting Like Terms · Worksheet",
+  note: "Work in your book. Keep each sign with its term.",
+  cols: 3,
+  blocks: [
+    {
+      instruction: "Simplify. In (a) the first rewrite is given. In (b), complete it first.",
+      cols: 2,
+      parts: [
+        signedRewrite(firstBlock[0]).replace(/=[^=]+$/, "=\\Box"),
+        firstBlock[1] + "=\\Box v-\\Box v",
+        ...firstBlock.slice(2),
+      ],
+      answers: firstBlock.map((prompt, i) => i < 2 ? signedRewrite(prompt) : solve(prompt).answer),
+    },
+    {
+      instruction: "Simplify. Check the power before you collect.",
+      parts: ["s^2+s^2+s^2", "3g^2-8g^2", "4d^2+d+2d^2", "7n-4n^2-2n", "6k^2+k-6k^2", "3ab+ab-2ab"],
+      answers: [],
+    },
+    {
+      instruction: "Simplify. In (a), mark the matching terms with their signs first.",
+      cols: 2,
+      parts: ["3p-2q+5p", "4e+3h-e+2h", "6b+9-4b-7", "3a-5c-3a+c", "5r-3s+4-s+2r-6", "8x+2y-3z-5x-y+z"],
+      answers: [],
+    },
+  ].map(block => ({
+    ...block,
+    answers: block.answers.length ? block.answers : block.parts.map(prompt => solve(prompt).answer),
+  })),
+}, tool);
 
 const cue = (key: string, heading: string, instruction: string) =>
   S.divider("clt-" + key, heading, instruction);
 
 export default () => ({
   id, tool, title: "Collecting Like Terms", strand: "Algebra", questionVersion: 2,
-  summary: "Write repeated terms using a coefficient, collect terms with the same powers, and circle signed terms to simplify expressions with multiple groups. Follows the supplied Corbettmaths worksheet.",
+  summary: "Write repeated terms using a coefficient, collect terms with the same powers, and circle signed terms to simplify expressions with multiple groups. Includes an original scaffolded worksheet.",
   slides: [
     S.title("clt-title", "Collecting Like Terms", "Simplifying expressions"),
     S.objective("clt-objective", "Simplify an expression by collecting like terms.", [
@@ -127,31 +179,29 @@ export default () => ({
     ]),
     S.divider("clt-coefficients", "From repeated terms to a coefficient"),
     model("clt-count", "Writing a coefficient", "x+x+x", "=3\\times x", "=3x", "The coefficient is the number multiplying the variable."),
-    model("clt-count-subtract", "Adding and subtracting repeated terms", "m+m+m+m-m", "=(4-1)m", "=3m",
-      "Each $m$ adds one. The subtraction takes one away."),
+    model("clt-count-subtract", "Adding and subtracting repeated terms", "f+f+f+f-f-f", "=4f-2f", "=2f",
+      "Write the four added copies as $4f$ and the two subtracted copies as $-2f$."),
     practice("count-practice", "Write with a coefficient", [
-      "n+n+n", "t+t+t+t+t", "k+k+k-k", "f+f+f+f-f-f", "c+c-c-c",
+      "n+n+n", "t+t+t+t+t", "k+k+k-k", "g+g+g+g+g-g-g", "c+c-c-c",
     ], "Count the signed copies of the variable. The final question cancels to zero."),
-    model("clt-coefficient-add", "Collecting terms with coefficients", "4p+6p+p", "=(4+6+1)p", "=11p",
+    model("clt-coefficient-add", "Collecting terms with coefficients", "4p+6p+p", "=10p+p", "=11p",
       "A letter on its own has a coefficient of 1."),
-    model("clt-negative", "When the total is negative", "3r-8r", "=(3-8)r", "=-5r",
+    model("clt-negative", "When the total is negative", "3r-8r", "=-5\\times r", "=-5r",
       "Subtract the coefficients. The letter stays the same."),
     practice("coefficient-practice", "Collect the coefficients", [
       "8m+5m", "6b+b", "12d-7d+d", "4f-9f", "-3k-5k+k",
     ], "Move from positive coefficients to an implied 1, subtraction and a leading negative term."),
-    cue("worksheet-linear", "Worksheet · Question 1(a–t)", "Simplify the repeated terms and the terms with coefficients."),
+    cue("worksheet-linear", "Worksheet · Question 1", "Simplify the repeated terms and the terms with coefficients."),
     S.divider("clt-powers-section", "When terms have powers"),
-    model("clt-squared", "Collecting squared terms", "6w^2-w^2+3w^2", "=(6-1+3)w^2", "=8w^2",
+    model("clt-squared", "Collecting squared terms", "6w^2-w^2+3w^2", "=5w^2+3w^2", "=8w^2",
       "The power stays 2. Only the coefficient changes."),
-    model("clt-powers", "Collecting terms with powers", "2x^2+3x+x^2", "=(2+1)x^2+3x", "=3x^2+3x",
+    model("clt-powers", "Collecting terms with powers", "2x^2+3x+x^2", "=2x^2+x^2+3x", "=3x^2+3x",
       "Collect the squared terms. Keep the $x$ term separate."),
     practice("powers-practice", "Same letter, check the power", [
-      "z^2+z^2+z^2", "9p^2-4p^2", "5t^2+2t-t^2", "3m+4m^2-5m+m^2", "7k^3+k^2-7k^3",
-    ], "Distinguish the coefficient from the exponent. Keep groups for different powers separate, even if one group cancels."),
-    model("clt-product", "When a term has two letters", "2pq+pq-5pq", "=(2+1-5)pq", "=-2pq",
-      "The variable part is the whole product $pq$."),
-    cue("worksheet-powers", "Worksheet · Question 1(u–z) and Question 2",
-      "Keep the power or product of letters. Check the signs of the coefficients."),
+      "z^2+z^2+z^2", "9p^2-4p^2", "5t^2+2t-t^2", "3m+4m^2-5m+m^2", "7k^3+k^2-7k^3", "2pq+pq-5pq",
+    ], "Distinguish the coefficient from the exponent. Keep groups for different powers separate, even if one group cancels. Use the last question to discuss what counts as the whole variable part."),
+    cue("worksheet-powers", "Worksheet · Question 2",
+      "Check the powers and the signs before collecting."),
     S.divider("clt-variables", "Collecting different variables"),
     grouping,
     signedGrouping,
@@ -170,11 +220,7 @@ export default () => ({
     practice("mixed-practice", "Collect all the groups", [
       "8a+4+a-3", "9-2t-5+6t", "2m-4n+7-m+6n-2", "6q-3p+2r-5q-r", "6x^2-2y+3x-x^2-4y",
     ], "Treat constants as a group, then transfer the same method to three variables and to mixed powers."),
-    S.summary("clt-sheet", "Worksheet practice", [
-      "Question 1 · Repeated terms, coefficients and powers",
-      "Question 2 · Negative coefficients and the product $ab$",
-      "Question 3 · Collecting separate groups, including constants",
-    ]),
+    worksheet,
     cue("worksheet-variables", "Worksheet · Question 3", "Circle each group, including the signs. Simplify one group at a time."),
     S.summary("clt-summary", "Summary", [
       "Like terms have the same variables with the same powers.",

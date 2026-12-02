@@ -4,7 +4,7 @@
  "title": "Collecting Like Terms",
  "strand": "Algebra",
  "questionVersion": 2,
- "summary": "Write repeated terms using a coefficient, collect terms with the same powers, and circle signed terms to simplify expressions with multiple groups. Follows the supplied Corbettmaths worksheet.",
+ "summary": "Write repeated terms using a coefficient, collect terms with the same powers, and circle signed terms to simplify expressions with multiple groups. Includes an original scaffolded worksheet.",
  "slides": [
   {
    "id": "clt-title",
@@ -207,7 +207,7 @@
      "y": 190,
      "w": 1400,
      "h": 120,
-     "text": "$m+m+m+m-m$",
+     "text": "$f+f+f+f-f-f$",
      "size": 84,
      "colour": "#0f172a",
      "align": "center",
@@ -222,7 +222,7 @@
      "y": 363,
      "w": 1400,
      "h": 120,
-     "text": "$=(4-1)m$",
+     "text": "$=4f-2f$",
      "size": 80,
      "colour": "#0f172a",
      "align": "center",
@@ -237,7 +237,7 @@
      "y": 536,
      "w": 1400,
      "h": 120,
-     "text": "$=3m$",
+     "text": "$=2f$",
      "size": 84,
      "colour": "#15803d",
      "align": "center",
@@ -252,7 +252,7 @@
      "y": 735,
      "w": 1400,
      "h": 65,
-     "text": "Each $m$ adds one. The subtraction takes one away.",
+     "text": "Write the four added copies as $4f$ and the two subtracted copies as $-2f$.",
      "size": 43,
      "colour": "#64748b",
      "align": "center",
@@ -261,7 +261,7 @@
      "id": "clt-count-subtract-5"
     }
    ],
-   "built": "t025lc"
+   "built": "tniupc"
   },
   {
    "id": "clt-count-practice",
@@ -335,7 +335,7 @@
         "$2k$"
        ],
        "explanation": [
-        "$k+k+k-k=2k$"
+        "$k+k+k-k=3k-k=2k$"
        ],
        "rationale": "",
        "expectedErrors": [],
@@ -345,19 +345,19 @@
       {
        "version": 2,
        "id": "clt-count-practice-4",
-       "title": "$f+f+f+f-f-f$",
+       "title": "$g+g+g+g+g-g-g$",
        "tool": "collecting-like-terms",
        "level": "level1",
        "purpose": "practice",
        "format": "open",
        "question": [
-        "$f+f+f+f-f-f$"
+        "$g+g+g+g+g-g-g$"
        ],
        "answer": [
-        "$2f$"
+        "$3g$"
        ],
        "explanation": [
-        "$f+f+f+f-f-f=2f$"
+        "$g+g+g+g+g-g-g=5g-2g=3g$"
        ],
        "rationale": "",
        "expectedErrors": [],
@@ -379,7 +379,7 @@
         "$0$"
        ],
        "explanation": [
-        "$c+c-c-c=0$"
+        "$c+c-c-c=2c-2c=0$"
        ],
        "rationale": "",
        "expectedErrors": [],
@@ -392,7 +392,7 @@
     }
    ],
    "brief": "Count the signed copies of the variable. The final question cancels to zero.",
-   "built": "f2voda"
+   "built": "1picga8"
   },
   {
    "id": "clt-coefficient-add",
@@ -432,7 +432,7 @@
      "y": 363,
      "w": 1400,
      "h": 120,
-     "text": "$=(4+6+1)p$",
+     "text": "$=10p+p$",
      "size": 80,
      "colour": "#0f172a",
      "align": "center",
@@ -471,7 +471,7 @@
      "id": "clt-coefficient-add-5"
     }
    ],
-   "built": "ijlccm"
+   "built": "pncan4"
   },
   {
    "id": "clt-negative",
@@ -511,7 +511,7 @@
      "y": 363,
      "w": 1400,
      "h": 120,
-     "text": "$=(3-8)r$",
+     "text": "$=-5\\times r$",
      "size": 80,
      "colour": "#0f172a",
      "align": "center",
@@ -550,7 +550,7 @@
      "id": "clt-negative-5"
     }
    ],
-   "built": "1m62d2c"
+   "built": "1x4a8pj"
   },
   {
    "id": "clt-coefficient-practice",
@@ -686,7 +686,7 @@
   {
    "id": "clt-worksheet-linear",
    "family": "structure",
-   "title": "Worksheet · Question 1(a–t)",
+   "title": "Worksheet · Question 1",
    "els": [
     {
      "kind": "text",
@@ -694,7 +694,7 @@
      "y": 330,
      "w": 1400,
      "h": 150,
-     "text": "Worksheet · Question 1(a–t)",
+     "text": "Worksheet · Question 1",
      "size": 96,
      "colour": "#0f172a",
      "bold": true,
@@ -715,7 +715,7 @@
      "id": "clt-worksheet-linear-2"
     }
    ],
-   "built": "21b736"
+   "built": "h5f568"
   },
   {
    "id": "clt-powers-section",
@@ -777,7 +777,7 @@
      "y": 363,
      "w": 1400,
      "h": 120,
-     "text": "$=(6-1+3)w^2$",
+     "text": "$=5w^2+3w^2$",
      "size": 80,
      "colour": "#0f172a",
      "align": "center",
@@ -816,7 +816,7 @@
      "id": "clt-squared-5"
     }
    ],
-   "built": "5tfso8"
+   "built": "1n87uvz"
   },
   {
    "id": "clt-powers",
@@ -856,7 +856,7 @@
      "y": 363,
      "w": 1400,
      "h": 120,
-     "text": "$=(2+1)x^2+3x$",
+     "text": "$=2x^2+x^2+3x$",
      "size": 80,
      "colour": "#0f172a",
      "align": "center",
@@ -895,7 +895,7 @@
      "id": "clt-powers-5"
     }
    ],
-   "built": "1vlyv9x"
+   "built": "nm114r"
   },
   {
    "id": "clt-powers-practice",
@@ -1023,98 +1023,41 @@
        "expectedErrors": [],
        "followUp": "",
        "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "clt-powers-practice-6",
+       "title": "$2pq+pq-5pq$",
+       "tool": "collecting-like-terms",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$2pq+pq-5pq$"
+       ],
+       "answer": [
+        "$-2pq$"
+       ],
+       "explanation": [
+        "$2pq+pq-5pq=-2pq$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
       }
      ],
      "id": "clt-powers-practice-1",
      "visualiser": false
     }
    ],
-   "brief": "Distinguish the coefficient from the exponent. Keep groups for different powers separate, even if one group cancels.",
-   "built": "113uz3l"
-  },
-  {
-   "id": "clt-product",
-   "family": "teach",
-   "title": "When a term has two letters",
-   "els": [
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 60,
-     "w": 1400,
-     "h": 100,
-     "text": "When a term has two letters",
-     "size": 64,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "clt-product-1"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 190,
-     "w": 1400,
-     "h": 120,
-     "text": "$2pq+pq-5pq$",
-     "size": 84,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "clt-product-2"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 363,
-     "w": 1400,
-     "h": 120,
-     "text": "$=(2+1-5)pq$",
-     "size": 80,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 1,
-     "id": "clt-product-3"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 536,
-     "w": 1400,
-     "h": 120,
-     "text": "$=-2pq$",
-     "size": 84,
-     "colour": "#15803d",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 2,
-     "id": "clt-product-4"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 735,
-     "w": 1400,
-     "h": 65,
-     "text": "The variable part is the whole product $pq$.",
-     "size": 43,
-     "colour": "#64748b",
-     "align": "center",
-     "middle": true,
-     "step": 2,
-     "id": "clt-product-5"
-    }
-   ],
-   "built": "185s0m4"
+   "brief": "Distinguish the coefficient from the exponent. Keep groups for different powers separate, even if one group cancels. Use the last question to discuss what counts as the whole variable part.",
+   "built": "8j483z"
   },
   {
    "id": "clt-worksheet-powers",
    "family": "structure",
-   "title": "Worksheet · Question 1(u–z) and Question 2",
+   "title": "Worksheet · Question 2",
    "els": [
     {
      "kind": "text",
@@ -1122,7 +1065,7 @@
      "y": 330,
      "w": 1400,
      "h": 150,
-     "text": "Worksheet · Question 1(u–z) and Question 2",
+     "text": "Worksheet · Question 2",
      "size": 96,
      "colour": "#0f172a",
      "bold": true,
@@ -1136,14 +1079,14 @@
      "y": 500,
      "w": 1400,
      "h": 80,
-     "text": "Keep the power or product of letters. Check the signs of the coefficients.",
+     "text": "Check the powers and the signs before collecting.",
      "size": 48,
      "colour": "#64748b",
      "align": "center",
      "id": "clt-worksheet-powers-2"
     }
    ],
-   "built": "1l33snp"
+   "built": "32up8f"
   },
   {
    "id": "clt-variables",
@@ -2161,34 +2104,98 @@
   },
   {
    "id": "clt-sheet",
-   "family": "structure",
-   "title": "Worksheet practice",
+   "family": "retrieval",
+   "title": "Collecting Like Terms · Worksheet",
    "els": [
     {
-     "kind": "text",
-     "x": 100,
-     "y": 100,
-     "w": 1400,
-     "h": 110,
-     "text": "Worksheet practice",
-     "size": 72,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "clt-sheet-1"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 260,
-     "w": 1400,
-     "h": 560,
-     "text": "•  Question 1 · Repeated terms, coefficients and powers\n•  Question 2 · Negative coefficients and the product $ab$\n•  Question 3 · Collecting separate groups, including constants",
-     "size": 50,
-     "colour": "#0f172a",
-     "id": "clt-sheet-2"
+     "id": "clt-sheet-1",
+     "kind": "worksheet",
+     "x": 40,
+     "y": 30,
+     "w": 1520,
+     "h": 840,
+     "tool": "collecting-like-terms",
+     "preset": {
+      "sub": "converting",
+      "level": "level1"
+     },
+     "count": 18,
+     "cols": 3,
+     "pin": {
+      "title": "Collecting Like Terms · Worksheet",
+      "paper": "A4",
+      "layout": "grid",
+      "borders": false
+     },
+     "textbook": {
+      "title": "Collecting Like Terms · Worksheet",
+      "note": "Work in your book. Keep each sign with its term.",
+      "cols": 3,
+      "blocks": [
+       {
+        "instruction": "Simplify. In (a) the first rewrite is given. In (b), complete it first.",
+        "cols": 2,
+        "parts": [
+         "h+h+h+h-h=4h-h=\\Box",
+         "v+v+v+v+v-v-v=\\Box v-\\Box v",
+         "u+u-u-u",
+         "9c+c-3c",
+         "2j-7j",
+         "-4z+z-2z"
+        ],
+        "answers": [
+         "h+h+h+h-h=4h-h=3h",
+         "v+v+v+v+v-v-v=5v-2v=3v",
+         "0",
+         "7c",
+         "-5j",
+         "-5z"
+        ]
+       },
+       {
+        "instruction": "Simplify. Check the power before you collect.",
+        "parts": [
+         "s^2+s^2+s^2",
+         "3g^2-8g^2",
+         "4d^2+d+2d^2",
+         "7n-4n^2-2n",
+         "6k^2+k-6k^2",
+         "3ab+ab-2ab"
+        ],
+        "answers": [
+         "3s^2",
+         "-5g^2",
+         "6d^2+d",
+         "5n-4n^2",
+         "k",
+         "2ab"
+        ]
+       },
+       {
+        "instruction": "Simplify. In (a), mark the matching terms with their signs first.",
+        "cols": 2,
+        "parts": [
+         "3p-2q+5p",
+         "4e+3h-e+2h",
+         "6b+9-4b-7",
+         "3a-5c-3a+c",
+         "5r-3s+4-s+2r-6",
+         "8x+2y-3z-5x-y+z"
+        ],
+        "answers": [
+         "8p-2q",
+         "3e+5h",
+         "2b+2",
+         "-4c",
+         "7r-4s-2",
+         "3x+y-2z"
+        ]
+       }
+      ]
+     }
     }
    ],
-   "built": "1w1fycj"
+   "built": "fd2dsl"
   },
   {
    "id": "clt-worksheet-variables",
