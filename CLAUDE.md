@@ -108,6 +108,8 @@ Prioritise real development, but be deliberate about token use. Two things domin
 
 Each Claude Code session works on its own freshly created branch (e.g. `claude/<session-name>`), branched from an up-to-date `main`. Never push directly to `main`.
 
+**Requirement: every reply that follows a push or a deck update ends with the preview link(s) for Harry** (branch Vercel preview, the direct page link, and for a deck its live deck link). Details and how to look them up are in `AGENTS.md` ("Send Harry the preview link after every push"). Never finish without them; if a preview is still building, say so.
+
 ### The cycle for each session
 
 1. **Run `npm install` first.** The container clones the repo fresh — `node_modules/` does not exist until you install. Without it, `tsc` resolves to the system-global TypeScript and reports thousands of false errors. With it, the build is completely clean.
