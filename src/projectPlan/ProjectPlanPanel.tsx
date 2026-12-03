@@ -727,6 +727,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
         </div>
         <nav aria-label="Project plan views" className="flex items-center gap-x-2 overflow-x-auto">
           <button className={viewControl} aria-pressed={!selectedId && tree === "site"} onClick={() => selectTree("site")}>Site</button>
+          <button className={viewControl} aria-pressed={selectedId === "all-tools"} onClick={() => select("all-tools")}>Tools</button>
           <button className={viewControl} aria-pressed={selectedId === "all-tasks"} onClick={() => select("all-tasks")}>Tasks</button>
           <button className={viewControl} aria-pressed={!selectedId && tree === "developments"} onClick={() => selectTree("developments")}>Pathways</button>
           <button className={viewControl} aria-pressed={features} onClick={() => select("feature-tracker")}>Features</button>
@@ -755,6 +756,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
               {(!features || (referenceFrom.current && index.byId.has(referenceFrom.current))) && <button className="min-h-11 text-sm text-teal-800 hover:underline" onClick={() => select(referenceFrom.current)}>Back</button>}
               <PlanReference key={selectedId} view={selectedId} />
             </>
+            : selectedId === "all-tools" ? <ToolsSection plan store={matrixStore} phone={!fullscreen} onOpen={id => { if (index.byId.has(id)) select(id); }} />
             : selectedId === "all-tasks" ? <Tasks plan={plan} index={index} save={save} />
             : <ProjectMap key="map" plan={plan} index={index} select={select} save={save} expandedIds={expandedIds} toggle={toggleBranch} tree={tree} />}
         </fieldset>}
