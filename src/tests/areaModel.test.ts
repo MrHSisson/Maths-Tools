@@ -4,7 +4,10 @@ import { jumpClick, lineClicks, lineEnd, numberLineProblems, repeatedJumps, tick
 import { S } from "../decks/builder";
 import { checkDeckContent } from "../decks/deckChecks";
 import { stagedClicks } from "../decks/SlideCanvas";
-import type { DeckDef } from "../decks/types";
+import type { DeckDef, DeckElement } from "../decks/types";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { NumberLineEl } from "../decks/NumberLine";
 
 describe("the area model", () => {
   it("21 lots of 12: every box is its row part times its column part and they add to the product", () => {
@@ -94,5 +97,17 @@ describe("the two slide pieces in a deck", () => {
     const out = (await checkDeckContent({ id: "b", title: "t", summary: "s", slides: bad } as DeckDef)).problems.join("\n");
     expect(out).toMatch(/nothing is split/);
     expect(out).toMatch(/bigger one/);
+  });
+});
+
+describe("the number line as drawn", () => {
+  const jumps = [...repeatedJumps(21, 10).map((j) => ({ ...j, click: 1 })), ...repeatedJumps(21, 2).map((j) => ({ from: j.from + 210, to: j.to + 210, click: 2, tone: "b" as const }))];
+  const el = { id: "n", kind: "numberLine", x: 0, y: 0, w: 1500, h: 470, jumps, fill: "filled", staged: true } as Extract<DeckElement, { kind: "numberLine" }>;
+  const shown = (stage: number) => (renderToStaticMarkup(createElement(NumberLineEl, { el, fill: "filled", stage })).match(/data-jump="\d+" style="opacity:1"|style="opacity:1"[^>]*data-jump="\d+"/g) ?? []).length;
+
+  it("none show before the first click, ten on the first, all twelve on the second", () => {
+    expect(shown(0)).toBe(0);
+    expect(shown(1)).toBe(10);
+    expect(shown(2)).toBe(12);
   });
 });

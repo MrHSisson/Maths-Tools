@@ -122,3 +122,7 @@ Held back: 13 × 325 (a 2 × 3 grid) for lesson 2.
 - Whiteboards on slide 9 ask for the partition, not the answer: 4 × 52 (line part written), 5 × 43, 8 × 247, 6 × 305 (a zero in the tens).
 - 12 × 21 number line: ten jumps on the first click, two on the second, with 10 × 21 = 210, 2 × 21 = 42 and the total under it. The chain puts 12 × (20 + 1) and (10 + 2) × 21 on their own lines before combining.
 - The grid slides use more of the slide. A set of three grid whiteboards sits before the book work: 11 × 35 (385, partitions written), 25 × 34 (850), 47 × 38 (1786). Book question 5 is 19 × 53 (1007) because 18 appears on the discuss slide.
+
+## Revision 4
+- Partition Q1 (4 × 52) has no scaffold. 12 × 21 chain is the four lines as written, with brackets and spacing.
+- Grids draw at a natural (smaller) size. Added a place-value slide, a 13 × 325 grid, and method names in every header. 19 slides.

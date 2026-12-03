@@ -76,7 +76,7 @@ function bookQ(id: string, a: number, b: number): CuratedQuestion {
   };
 }
 
-const partitions = [partitionQ(`${P}-p1`, 4, 52, true), partitionQ(`${P}-p2`, 5, 43, false), partitionQ(`${P}-p3`, 8, 247, false), partitionQ(`${P}-p4`, 6, 305, false)];
+const partitions = [partitionQ(`${P}-p1`, 4, 52, false), partitionQ(`${P}-p2`, 5, 43, false), partitionQ(`${P}-p3`, 8, 247, false), partitionQ(`${P}-p4`, 6, 305, false)];
 must(partitions.map((q) => q.answer[0]).join("|") === "$4 \\times 50 + 4 \\times 2$|$5 \\times 40 + 5 \\times 3$|$8 \\times 200 + 8 \\times 40 + 8 \\times 7$|$6 \\times 300 + 6 \\times 5$", "partitions");
 const gridWbs = [gridWbQ(`${P}-g1`, 11, 35, true), gridWbQ(`${P}-g2`, 25, 34, false), gridWbQ(`${P}-g3`, 47, 38, false)];
 must(gridWbs.map((q) => q.answer[0]).join() === "$385$,$850$,$1786$", "grid whiteboards");
@@ -84,11 +84,12 @@ const book = [bookQ(`${P}-b1`, 7, 26), bookQ(`${P}-b2`, 24, 15), bookQ(`${P}-b3`
 must(book.map((q) => q.answer[0]).join() === "$182$,$360$,$864$,$1620$,$1007$,$3424$", "book answers");
 const guided = { across: [10, 4], down: [20, 3] };   // 23 × 14, filled in by the class
 must(sum(guided.across) * sum(guided.down) === 322, "23 x 14");
+must(sum(parts(325)) * sum(parts(13)) === 4225 && [74, 358, 406].every((n) => sum(parts(n)) === n), "13 x 325 and the place-value rows");
 must(9 * 42 === 378 && 9 * 40 + 9 * 2 === 378 && 9 * 40 + 2 === 362, "the try-it error");
 must(12 * 21 === 252 && 10 * 21 + 2 * 21 === 252 && 10 * 20 + 10 * 1 + 2 * 20 + 2 * 1 === 252, "12 x 21");
 
 assertFreshNumbers({
-  worked: [3, 31, 12, 21, 10, 20, 2, 1, 9, 40],
+  worked: [3, 31, 12, 21, 10, 20, 2, 1, 9, 40, 13, 325, 74, 358, 406],
   sections: { partitions, "grid whiteboards": [...gridWbs, bookQ("x-guided", 23, 14)], "book work": book },
 });
 
@@ -131,8 +132,8 @@ const nlJumps = [
   ...repeatedJumps(21, 2).map((j) => ({ from: j.from + 210, to: j.to + 210, tone: "b" as const, click: 2 })),
 ];
 must(nlJumps[nlJumps.length - 1].to === 252, "number line end");
-const splitLine = makeSlide(`${P}-nl-12x21`, "teach", "12 × 21", [
-  ...titleEls("12 × 21"),
+const splitLine = makeSlide(`${P}-nl-12x21`, "teach", "Number line: 12 × 21", [
+  ...titleEls("Number line: 12 × 21"),
   { kind: "numberLine", x: 50, y: 180, w: 1500, h: 470, jumps: nlJumps, fill: "filled", staged: true },
   t(100, 670, 700, 100, "$10 \\times 21 = 210$", 60, { bold: true, colour: BLUE_ARC, align: "center", middle: true, step: 1 }),
   t(800, 670, 700, 100, "$2 \\times 21 = 42$", 60, { bold: true, colour: PURPLE, align: "center", middle: true, step: 2 }),
@@ -148,10 +149,14 @@ const slides: Slide[] = [
   ]),
   stories,
   meaning,
-  S.numberLine(`${P}-nl-12x3`, "12 × 3", repeatedJumps(3, 12), "12 × 3 = 36"),
-  S.numberLine(`${P}-nl-3x12`, "3 × 12", repeatedJumps(12, 3), "3 × 12 = 36"),
+  S.numberLine(`${P}-nl-12x3`, "Number line: 12 × 3", repeatedJumps(3, 12), "12 × 3 = 36"),
+  S.numberLine(`${P}-nl-3x12`, "Number line: 3 × 12", repeatedJumps(12, 3), "3 × 12 = 36"),
 
-  chain(`${P}-chain-3x31`, "3 × 31", [
+  S.board(`${P}-place-value`, "Partitioning: place value", "Split each number by place value.", {
+    head: ["Number", "Hundreds", "Tens", "Ones", "Partition"], given: 1,
+    rows: [["$74$", "$0$", "$7$", "$4$", "$70 + 4$"], ["$358$", "$3$", "$5$", "$8$", "$300 + 50 + 8$"], ["$406$", "$4$", "$0$", "$6$", "$400 + 6$"]],
+  }),
+  chain(`${P}-chain-3x31`, "Partitioning: 3 × 31", [
     "$3 \\times 31 = 31 + 31 + 31$",
     "$= (30 + 1) + (30 + 1) + (30 + 1)$",
     "$= 30 + 30 + 30 + 1 + 1 + 1$",
@@ -159,25 +164,25 @@ const slides: Slide[] = [
     "$= 90 + 3 = 93$",
   ], "Maths only; talk through each step. Does splitting change the total? Why can the 30s be moved together?"),
   nameIt,
-  S.whiteboard(`${P}-partitions`, "Partition", partitions, "Write the multiplication as a partition; the answer is not asked for. Help fades (a partly written line, then nothing). The 3-digit question needs three terms; 6 × 305 has a zero in the tens, so there are only two.", {}),
+  S.whiteboard(`${P}-partitions`, "Partitioning", partitions, "Write the multiplication as a partition; the answer is not asked for. No scaffolding. The 3-digit question needs three terms; 6 × 305 has a zero in the tens, so there are only two.", {}),
 
   splitLine,
-  chain(`${P}-chain-12x21`, "12 × 21", [
-    "$12 \\times 21$",
-    "$12 \\times 21 = 12 \\times (20 + 1)$",
-    "$12 \\times 21 = (10 + 2) \\times 21$",
-    "$12 \\times 21 = (10 + 2) \\times (20 + 1)$",
-    "$= 10 \\times 20 + 10 \\times 1 + 2 \\times 20 + 2 \\times 1$",
-  ], "Each partition on its own line, then both together, then the four products.", [230, 360, 490, 660, 790]),
+  chain(`${P}-chain-12x21`, "Partitioning: 12 × 21", [
+    "$12 \\times 21 = (10 \\times 21) + (2 \\times 21)$",
+    "$10 \\times 21 = (10 \\times 20) + (10 \\times 1)$",
+    "$2 \\times 21 = (2 \\times 20) + (2 \\times 1)$",
+    "$12 \\times 21 = (10 \\times 20) + (10 \\times 1) + (2 \\times 20) + (2 \\times 1)$",
+  ], "Partition the 12 first, then each product on its own line, then all four pieces together.", [250, 400, 520, 700]),
 
-  makeSlide(`${P}-arrange`, "teach", "Four pieces", [
-    ...titleEls("Four pieces"),
+  makeSlide(`${P}-arrange`, "teach", "Partitioning: four pieces", [
+    ...titleEls("Partitioning: four pieces"),
     ...["$10 \\times 20$", "$10 \\times 1$", "$2 \\times 20$", "$2 \\times 1$"].map((s, i) => t(300 + (i % 2) * 560, 250 + Math.floor(i / 2) * 150, 500, 110, s, 72, { bold: true, align: "center", middle: true })),
     t(100, 600, 1400, 190, "How could we arrange these four pieces so that we can see all of them at once?", 56, { align: "center", middle: true, step: 1 }),
   ], "Let pupils suggest arrangements before the grid appears on the next slide."),
-  S.areaModel(`${P}-grid-12x21`, "12 × 21", [20, 1], [10, 2], "filled", true),
-  S.areaModel(`${P}-grid-23x14`, "23 × 14", guided.across, guided.down, "structure", false),
-  S.whiteboard(`${P}-grid-whiteboards`, "Use a grid", gridWbs, "Whiteboards before the book work: 11 × 35 with the partitions written, then 25 × 34 and 47 × 38 with none (47 × 38 has carries when the boxes are added).", {}),
+  S.areaModel(`${P}-grid-12x21`, "Grid method: 12 × 21", [20, 1], [10, 2], "filled", true),
+  S.areaModel(`${P}-grid-23x14`, "Grid method: 23 × 14", guided.across, guided.down, "structure", false),
+  S.areaModel(`${P}-grid-13x325`, "Grid method: 13 × 325", [300, 20, 5], [10, 3], "filled", true),
+  S.whiteboard(`${P}-grid-whiteboards`, "Grid method", gridWbs, "Whiteboards before the book work: 11 × 35 with the partitions written, then 25 × 34 and 47 × 38 with none (47 × 38 has carries when the boxes are added).", {}),
 
   S.plainBook(`${P}-book`, book, 3, "Use a grid to work out each one.", "Grid method"),
 

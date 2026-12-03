@@ -165,7 +165,7 @@
   {
    "id": "mbp-nl-12x3",
    "family": "teach",
-   "title": "12 × 3",
+   "title": "Number line: 12 × 3",
    "els": [
     {
      "kind": "text",
@@ -173,7 +173,7 @@
      "y": 60,
      "w": 1400,
      "h": 100,
-     "text": "12 × 3",
+     "text": "Number line: 12 × 3",
      "size": 64,
      "colour": "#0f172a",
      "bold": true,
@@ -241,12 +241,12 @@
      "id": "mbp-nl-12x3-2"
     }
    ],
-   "built": "rtjgwk"
+   "built": "66fe"
   },
   {
    "id": "mbp-nl-3x12",
    "family": "teach",
-   "title": "3 × 12",
+   "title": "Number line: 3 × 12",
    "els": [
     {
      "kind": "text",
@@ -254,7 +254,7 @@
      "y": 60,
      "w": 1400,
      "h": 100,
-     "text": "3 × 12",
+     "text": "Number line: 3 × 12",
      "size": 64,
      "colour": "#0f172a",
      "bold": true,
@@ -286,12 +286,86 @@
      "id": "mbp-nl-3x12-2"
     }
    ],
-   "built": "6dd4ct"
+   "built": "1g4zexv"
+  },
+  {
+   "id": "mbp-place-value",
+   "family": "teach",
+   "title": "Partitioning: place value",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Partitioning: place value",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "mbp-place-value-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 165,
+     "w": 1400,
+     "h": 60,
+     "text": "Split each number by place value.",
+     "size": 40,
+     "colour": "#64748b",
+     "id": "mbp-place-value-2"
+    },
+    {
+     "kind": "board",
+     "x": 100,
+     "y": 250,
+     "w": 1400,
+     "h": 420,
+     "grid": {
+      "head": [
+       "Number",
+       "Hundreds",
+       "Tens",
+       "Ones",
+       "Partition"
+      ],
+      "given": 1,
+      "rows": [
+       [
+        "$74$",
+        "$0$",
+        "$7$",
+        "$4$",
+        "$70 + 4$"
+       ],
+       [
+        "$358$",
+        "$3$",
+        "$5$",
+        "$8$",
+        "$300 + 50 + 8$"
+       ],
+       [
+        "$406$",
+        "$4$",
+        "$0$",
+        "$6$",
+        "$400 + 6$"
+       ]
+      ]
+     },
+     "fill": "structure",
+     "size": 46,
+     "id": "mbp-place-value-3"
+    }
+   ],
+   "built": "1eg0ea7"
   },
   {
    "id": "mbp-chain-3x31",
    "family": "teach",
-   "title": "3 × 31",
+   "title": "Partitioning: 3 × 31",
    "brief": "Maths only; talk through each step. Does splitting change the total? Why can the 30s be moved together?",
    "els": [
     {
@@ -300,7 +374,7 @@
      "y": 60,
      "w": 1400,
      "h": 100,
-     "text": "3 × 31",
+     "text": "Partitioning: 3 × 31",
      "size": 64,
      "colour": "#0f172a",
      "bold": true,
@@ -377,7 +451,7 @@
      "id": "mbp-chain-3x31-6"
     }
    ],
-   "built": "1sbxe7u"
+   "built": "1nmeice"
   },
   {
    "id": "mbp-name-it",
@@ -501,7 +575,7 @@
   {
    "id": "mbp-partitions",
    "family": "teach",
-   "title": "Partition",
+   "title": "Partitioning",
    "els": [
     {
      "kind": "questions",
@@ -520,8 +594,7 @@
        "purpose": "practice",
        "format": "open",
        "question": [
-        "Partition $4 \\times 52$.",
-        "$4 \\times 52 = 4 \\times 50 + 4 \\times \\Box$"
+        "Partition $4 \\times 52$."
        ],
        "answer": [
         "$4 \\times 50 + 4 \\times 2$"
@@ -613,13 +686,13 @@
      "visualiser": false
     }
    ],
-   "brief": "Write the multiplication as a partition; the answer is not asked for. Help fades (a partly written line, then nothing). The 3-digit question needs three terms; 6 × 305 has a zero in the tens, so there are only two.",
-   "built": "c64apq"
+   "brief": "Write the multiplication as a partition; the answer is not asked for. No scaffolding. The 3-digit question needs three terms; 6 × 305 has a zero in the tens, so there are only two.",
+   "built": "9vrr41"
   },
   {
    "id": "mbp-nl-12x21",
    "family": "teach",
-   "title": "12 × 21",
+   "title": "Number line: 12 × 21",
    "brief": "Ten jumps of 21 on the first click, then two more on the second. Ask why 12 jumps can be split as 10 and 2.",
    "els": [
     {
@@ -628,7 +701,7 @@
      "y": 60,
      "w": 1400,
      "h": 100,
-     "text": "12 × 21",
+     "text": "Number line: 12 × 21",
      "size": 64,
      "colour": "#0f172a",
      "bold": true,
@@ -754,13 +827,13 @@
      "id": "mbp-nl-12x21-5"
     }
    ],
-   "built": "bsaw7m"
+   "built": "1007zuw"
   },
   {
    "id": "mbp-chain-12x21",
    "family": "teach",
-   "title": "12 × 21",
-   "brief": "Each partition on its own line, then both together, then the four products.",
+   "title": "Partitioning: 12 × 21",
+   "brief": "Partition the 12 first, then each product on its own line, then all four pieces together.",
    "els": [
     {
      "kind": "text",
@@ -768,7 +841,7 @@
      "y": 60,
      "w": 1400,
      "h": 100,
-     "text": "12 × 21",
+     "text": "Partitioning: 12 × 21",
      "size": 64,
      "colour": "#0f172a",
      "bold": true,
@@ -777,10 +850,10 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 230,
+     "y": 250,
      "w": 1400,
      "h": 110,
-     "text": "$12 \\times 21$",
+     "text": "$12 \\times 21 = (10 \\times 21) + (2 \\times 21)$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
@@ -790,10 +863,10 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 360,
+     "y": 400,
      "w": 1400,
      "h": 110,
-     "text": "$12 \\times 21 = 12 \\times (20 + 1)$",
+     "text": "$10 \\times 21 = (10 \\times 20) + (10 \\times 1)$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
@@ -804,10 +877,10 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 490,
+     "y": 520,
      "w": 1400,
      "h": 110,
-     "text": "$12 \\times 21 = (10 + 2) \\times 21$",
+     "text": "$2 \\times 21 = (2 \\times 20) + (2 \\times 1)$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
@@ -818,39 +891,25 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 660,
+     "y": 700,
      "w": 1400,
      "h": 110,
-     "text": "$12 \\times 21 = (10 + 2) \\times (20 + 1)$",
-     "size": 64,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "step": 3,
-     "id": "mbp-chain-12x21-5"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 790,
-     "w": 1400,
-     "h": 110,
-     "text": "$= 10 \\times 20 + 10 \\times 1 + 2 \\times 20 + 2 \\times 1$",
+     "text": "$12 \\times 21 = (10 \\times 20) + (10 \\times 1) + (2 \\times 20) + (2 \\times 1)$",
      "size": 64,
      "colour": "#1e3a8a",
      "align": "center",
      "middle": true,
-     "step": 4,
+     "step": 3,
      "bold": true,
-     "id": "mbp-chain-12x21-6"
+     "id": "mbp-chain-12x21-5"
     }
    ],
-   "built": "1lcmquy"
+   "built": "ou9ag0"
   },
   {
    "id": "mbp-arrange",
    "family": "teach",
-   "title": "Four pieces",
+   "title": "Partitioning: four pieces",
    "brief": "Let pupils suggest arrangements before the grid appears on the next slide.",
    "els": [
     {
@@ -859,7 +918,7 @@
      "y": 60,
      "w": 1400,
      "h": 100,
-     "text": "Four pieces",
+     "text": "Partitioning: four pieces",
      "size": 64,
      "colour": "#0f172a",
      "bold": true,
@@ -936,12 +995,12 @@
      "id": "mbp-arrange-6"
     }
    ],
-   "built": "1r8ovi6"
+   "built": "lr028y"
   },
   {
    "id": "mbp-grid-12x21",
    "family": "teach",
-   "title": "12 × 21",
+   "title": "Grid method: 12 × 21",
    "els": [
     {
      "kind": "text",
@@ -949,7 +1008,7 @@
      "y": 60,
      "w": 1400,
      "h": 100,
-     "text": "12 × 21",
+     "text": "Grid method: 12 × 21",
      "size": 64,
      "colour": "#0f172a",
      "bold": true,
@@ -981,12 +1040,12 @@
      "id": "mbp-grid-12x21-2"
     }
    ],
-   "built": "1s91tod"
+   "built": "rn5nlr"
   },
   {
    "id": "mbp-grid-23x14",
    "family": "teach",
-   "title": "23 × 14",
+   "title": "Grid method: 23 × 14",
    "els": [
     {
      "kind": "text",
@@ -994,7 +1053,7 @@
      "y": 60,
      "w": 1400,
      "h": 100,
-     "text": "23 × 14",
+     "text": "Grid method: 23 × 14",
      "size": 64,
      "colour": "#0f172a",
      "bold": true,
@@ -1025,12 +1084,58 @@
      "id": "mbp-grid-23x14-2"
     }
    ],
-   "built": "qgujdg"
+   "built": "ojcvkm"
+  },
+  {
+   "id": "mbp-grid-13x325",
+   "family": "teach",
+   "title": "Grid method: 13 × 325",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Grid method: 13 × 325",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "mbp-grid-13x325-1"
+    },
+    {
+     "kind": "areaModel",
+     "x": 60,
+     "y": 150,
+     "w": 1480,
+     "h": 730,
+     "across": [
+      300,
+      20,
+      5
+     ],
+     "down": [
+      10,
+      3
+     ],
+     "fill": "filled",
+     "staged": true,
+     "stages": [
+      "across",
+      "down",
+      "products",
+      "values",
+      "total"
+     ],
+     "id": "mbp-grid-13x325-2"
+    }
+   ],
+   "built": "18rvrff"
   },
   {
    "id": "mbp-grid-whiteboards",
    "family": "teach",
-   "title": "Use a grid",
+   "title": "Grid method",
    "els": [
     {
      "kind": "questions",
@@ -1128,7 +1233,7 @@
     }
    ],
    "brief": "Whiteboards before the book work: 11 × 35 with the partitions written, then 25 × 34 and 47 × 38 with none (47 × 38 has carries when the boxes are added).",
-   "built": "lpoglr"
+   "built": "17okd5u"
   },
   {
    "id": "mbp-book",
