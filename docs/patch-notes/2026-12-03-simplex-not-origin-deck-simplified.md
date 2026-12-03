@@ -10,4 +10,4 @@ Strand: Maths
 - **Simplex algorithm deck** (`lp-simplex-process`): back to 18 slides, working as before, with idea-led subtitles ("The pivot rewrites every equation from the new corner", "Same question, new table").
 
 Agent: Claude Code
-Notes: Decks `lp-simplex-not-origin` and `lp-simplex-process`; no Build Log block yet.
+Notes: Planner Build Log block "Simplex decks: ideas first, working kept (Claude Code)"; decks `lp-simplex-not-origin` and `lp-simplex-process`.
