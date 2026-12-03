@@ -1,4 +1,4 @@
-import { lineEnd, tickLabels } from "../shared/numberLine";
+import { jumpClick, lineClicks, lineEnd, tickLabels } from "../shared/numberLine";
 import type { DeckElement, FillMode } from "./types";
 
 type El = Extract<DeckElement, { kind: "numberLine" }>;
@@ -12,8 +12,8 @@ const FONT = "'Segoe UI',Arial,sans-serif";
 export function NumberLineEl({ el, fill, stage }: { el: El; fill: FillMode; stage: number }) {
   const max = lineEnd(el.jumps, el.max);
   const staged = !!el.staged && fill === "filled";
-  const shown = (i: number) => fill === "filled" && (!staged || stage >= i + 1);
-  const allIn = fill === "filled" && (!staged || stage >= el.jumps.length);
+  const shown = (i: number) => fill === "filled" && (!staged || stage >= jumpClick(el.jumps[i], i));
+  const allIn = fill === "filled" && (!staged || stage >= lineClicks(el.jumps));
   const sz = el.size ?? 1;
   const PAD = 70, W = el.w, axisY = el.h * 0.68;
   const x = (n: number) => PAD + (n / max) * (W - PAD * 2);

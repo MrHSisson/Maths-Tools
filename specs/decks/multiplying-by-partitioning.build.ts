@@ -1,7 +1,9 @@
 // Build script for "Multiplying by partitioning" (lesson 1 of the multiplication sequence; plan: specs/decks/multiplying-by-partitioning.md).
 //   npm run deck -- looks specs/decks/multiplying-by-partitioning.build.ts      the look card (the repo is untouched)
-//   npm run deck -- build specs/decks/multiplying-by-partitioning.build.ts      only after Harry says yes to the look card
-// Needs the area model and number line slide pieces (src/decks/AreaModel.tsx, NumberLine.tsx) on main before the deck is pushed.
+//   npm run deck -- build specs/decks/multiplying-by-partitioning.build.ts --replace
+// Needs the area model and number line slide pieces (src/decks/AreaModel.tsx, NumberLine.tsx) on main before the deck looks right on the live site.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { LOOK, Q, S, assertCentred, assertFreshNumbers, makeSlide, textEl, titleEls, repeatedJumps } from "/src/decks/builder";
 import type { CuratedQuestion, Slide } from "/src/decks/types";
 
@@ -10,6 +12,7 @@ const P = "mbp";
 const T = ID;
 const { grey, blue } = LOOK;
 const t = textEl;
+const PURPLE = "#7c3aed", BLUE_ARC = "#1d4ed8", PINK = "#be185d";
 
 // ---------- the maths: every answer is computed, then asserted against the plan ----------
 const must = (ok: boolean, msg: string) => { if (!ok) throw new Error(`plan check failed: ${msg}`); };
@@ -17,7 +20,7 @@ const must = (ok: boolean, msg: string) => { if (!ok) throw new Error(`plan chec
 const parts = (n: number) => String(n).split("").map((d, i, a) => Number(d) * 10 ** (a.length - 1 - i)).filter((x) => x > 0);
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
-/** The grid working for a × b (a lots of b: the side is a, the top is b): every box, then the boxes added. */
+/** The grid working for a × b (the first number down the side, the second across the top): every box, then the boxes added. */
 function gridWorking(a: number, b: number): { lines: string[]; answer: number } {
   const down = parts(a), across = parts(b);
   const boxes = down.flatMap((d) => across.map((c) => ({ d, c, v: d * c })));
@@ -34,25 +37,37 @@ function gridWorking(a: number, b: number): { lines: string[]; answer: number } 
 }
 
 // ---------- the questions ----------
-/** Whiteboard: a lots of b by splitting each lot (the lot size) into tens and ones. `help`: a partly written line, or nothing. */
-function lotsQ(id: string, a: number, b: number, help: boolean): CuratedQuestion {
-  const [tens, ones] = [Math.floor(b / 10) * 10, b % 10];
-  const answer = a * tens + a * ones;
-  must(answer === a * b, `${a} lots of ${b}`);
-  const lines = [`Work out $${a}$ lots of $${b}$.`];
-  if (help) lines.push(`$${a} \\times ${b} = ${a} \\times ${tens} + ${a} \\times \\Box$`);
-  assertCentred(lines, `${a} lots of ${b}`);
+/** Whiteboard: write a (one digit) × b (two or three digits) as multiplications added together: the partition, not the answer. */
+function partitionQ(id: string, a: number, b: number, help: boolean): CuratedQuestion {
+  const ps = parts(b);
+  const answer = ps.map((p) => `${a} \\times ${p}`).join(" + ");
+  must(sum(ps) === b, `partition of ${b}`);
+  const lines = [`Partition $${a} \\times ${b}$.`];
+  if (help) lines.push(`$${a} \\times ${b} = ${a} \\times ${ps[0]} + ${a} \\times \\Box$`);
+  assertCentred(lines, `partition ${a} x ${b}`);
   return {
     ...Q.open(id, T, "level1", lines[0], `$${answer}$`, [
-      `$${a} \\times ${b} = ${a} \\times ${tens} + ${a} \\times ${ones}$`,
-      `$${a * tens} + ${a * ones}$`,
-      `$${answer}$`,
+      `Split $${b}$ into $${ps.join(" + ")}$.`,
+      `$${a} \\times ${b} = ${a} \\times (${ps.join(" + ")})$`,
+      `$= ${answer}$`,
     ]),
-    title: `$${a}$ lots of $${b}$`, question: lines, rationale: "Split each lot, multiply each part by the number of lots, then add.",
+    title: `Partition $${a} \\times ${b}$`, question: lines, rationale: "Split the larger number into its place-value parts, then multiply the single digit by each part.",
   };
 }
 
-/** Book work: plain numbers, `a × b` read as a lots of b, worked in a grid. */
+/** Whiteboard: a two-digit × two-digit product with a grid. `help` writes the two partitions. */
+function gridWbQ(id: string, a: number, b: number, help: boolean): CuratedQuestion {
+  const w = gridWorking(a, b);
+  const lines = [`Use a grid to work out $${a} \\times ${b}$.`];
+  if (help) lines.push(`$${a} = ${parts(a).join(" + ")}$ and $${b} = ${parts(b).join(" + ")}$`);
+  assertCentred(lines, `grid ${a} x ${b}`);
+  return {
+    ...Q.open(id, T, "level1", lines[0], `$${w.answer}$`, w.lines),
+    title: `Grid $${a} \\times ${b}$`, question: lines, rationale: "Split both numbers into place value, multiply each pair of parts in a grid, then add the boxes.",
+  };
+}
+
+/** Book work: plain numbers, worked in a grid. */
 function bookQ(id: string, a: number, b: number): CuratedQuestion {
   const w = gridWorking(a, b);
   return {
@@ -61,96 +76,121 @@ function bookQ(id: string, a: number, b: number): CuratedQuestion {
   };
 }
 
-const whiteboards = [lotsQ(`${P}-w1`, 4, 52, true), lotsQ(`${P}-w2`, 5, 43, false), lotsQ(`${P}-w3`, 6, 38, false)];
-must(whiteboards.map((q) => q.answer[0]).join() === "$208$,$215$,$228$", "whiteboard answers");
-const book = [bookQ(`${P}-b1`, 7, 26), bookQ(`${P}-b2`, 24, 15), bookQ(`${P}-b3`, 32, 27), bookQ(`${P}-b4`, 45, 36), bookQ(`${P}-b5`, 18, 53), bookQ(`${P}-b6`, 214, 16)];
-must(book.map((q) => q.answer[0]).join() === "$182$,$360$,$864$,$1620$,$954$,$3424$", "book answers");
-const gridQ = { across: [10, 4], down: [20, 3] };   // 23 lots of 14
-must(sum(gridQ.across) * sum(gridQ.down) === 322, "23 x 14");
+const partitions = [partitionQ(`${P}-p1`, 4, 52, true), partitionQ(`${P}-p2`, 5, 43, false), partitionQ(`${P}-p3`, 8, 247, false), partitionQ(`${P}-p4`, 6, 305, false)];
+must(partitions.map((q) => q.answer[0]).join("|") === "$4 \\times 50 + 4 \\times 2$|$5 \\times 40 + 5 \\times 3$|$8 \\times 200 + 8 \\times 40 + 8 \\times 7$|$6 \\times 300 + 6 \\times 5$", "partitions");
+const gridWbs = [gridWbQ(`${P}-g1`, 11, 35, true), gridWbQ(`${P}-g2`, 25, 34, false), gridWbQ(`${P}-g3`, 47, 38, false)];
+must(gridWbs.map((q) => q.answer[0]).join() === "$385$,$850$,$1786$", "grid whiteboards");
+const book = [bookQ(`${P}-b1`, 7, 26), bookQ(`${P}-b2`, 24, 15), bookQ(`${P}-b3`, 32, 27), bookQ(`${P}-b4`, 45, 36), bookQ(`${P}-b5`, 19, 53), bookQ(`${P}-b6`, 214, 16)];
+must(book.map((q) => q.answer[0]).join() === "$182$,$360$,$864$,$1620$,$1007$,$3424$", "book answers");
+const guided = { across: [10, 4], down: [20, 3] };   // 23 × 14, filled in by the class
+must(sum(guided.across) * sum(guided.down) === 322, "23 x 14");
+must(9 * 42 === 378 && 9 * 40 + 9 * 2 === 378 && 9 * 40 + 2 === 362, "the try-it error");
+must(12 * 21 === 252 && 10 * 21 + 2 * 21 === 252 && 10 * 20 + 10 * 1 + 2 * 20 + 2 * 1 === 252, "12 x 21");
 
 assertFreshNumbers({
-  worked: [3, 31, 12, 21, 10, 20, 2, 1],
-  sections: { "split the lot": [...whiteboards, bookQ("x-grid-1", 23, 14)], "book work": book },
+  worked: [3, 31, 12, 21, 10, 20, 2, 1, 9, 40],
+  sections: { partitions, "grid whiteboards": [...gridWbs, bookQ("x-guided", 23, 14)], "book work": book },
 });
 
 // ---------- the slides ----------
-/** A worked chain: each row is one click (the first is there when the slide opens). Prose is outside the dollar signs. */
-const chain = (id: string, title: string, subtitle: string, rows: string[], brief: string): Slide =>
+/** A worked chain of maths lines: each row is one click (the first is there when the slide opens). `ys` places the rows (a gap groups them). */
+const chain = (id: string, title: string, rows: string[], brief: string, ys?: number[]): Slide =>
   makeSlide(id, "teach", title, [
-    ...titleEls(title, subtitle),
-    ...rows.map((r, i) => t(100, 260 + i * 120, 1400, 100, r, 60, { align: "center", middle: true, ...(i > 0 ? { step: i } : {}), ...(i === rows.length - 1 && i > 0 ? { bold: true, colour: blue } : {}) })),
+    ...titleEls(title),
+    ...rows.map((r, i) => t(100, ys?.[i] ?? 250 + i * 130, 1400, 110, r, 64, { align: "center", middle: true, ...(i > 0 ? { step: i } : {}), ...(i === rows.length - 1 && i > 0 ? { bold: true, colour: blue } : {}) })),
   ], brief);
 
+const checkpointPng = `data:image/png;base64,${readFileSync(join(process.cwd(), "specs/decks/_assets/stories-checkpoint.png")).toString("base64")}`;
 const stories = makeSlide(`${P}-stories`, "teach", "Stories", [
-  ...titleEls("Stories"),
-  t(100, 190, 1400, 80, "A story that fits the calculation $12 + 3$ is:", 46),
-  t(160, 280, 1340, 150, "Carol has 12 biscuits and Richard has 3 biscuits.\nAltogether Carol and Richard have $12 + 3$ biscuits.", 44, { colour: grey }),
-  t(100, 470, 1400, 70, "Write a story that fits each calculation:", 50, { bold: true, step: 1 }),
-  ...["a)  $12 \\times 3$", "b)  $3 \\times 12$"].map((s, i) => t(200, 570 + i * 110, 1200, 100, s, 72, { bold: true, step: 1 })),
-], "Pupils write a story for each, share in pairs, and two or three contrasting ones are shown. Discussion only: do not settle whether the two are the same story. That question is picked up again in the summary.");
+  { kind: "image", x: 10, y: 5, w: 1580, h: 890, src: checkpointPng },
+], "The checkpoint as a picture, as supplied. Pupils write a story for each calculation, share in pairs, and two or three contrasting ones are shown. Discussion only: the question of whether 12 × 3 and 3 × 12 are the same story is left open and picked up again in the summary.");
 
-const meaning = makeSlide(`${P}-meaning`, "teach", "What does $a \\times b$ mean?", [
+const meaning = makeSlide(`${P}-meaning`, "teach", "What does a × b mean?", [
   ...titleEls("What does $a \\times b$ mean?"),
   t(100, 250, 1400, 140, "$a \\times b$ means $a$ lots of $b$", 84, { bold: true, align: "center", middle: true }),
   t(100, 470, 1400, 100, "$12 \\times 3$ is $12$ lots of $3$", 64, { align: "center", middle: true, step: 1 }),
   t(100, 610, 1400, 100, "$3 \\times 12$ is $3$ lots of $12$", 64, { align: "center", middle: true, step: 2 }),
-], "Fix the convention before the number lines. The same total can come from different stories.");
+], "The one place the convention is stated. The number lines that follow show it.");
 
-const checkMul = (a: number, b: number) => must(a * b === 36, `${a} x ${b}`);
-checkMul(12, 3); checkMul(3, 12);
+/** The discussion slide: the prompt and key point on the left, a fresh error to correct on the right (not the question already answered on the left). */
+const nameIt = makeSlide(`${P}-name-it`, "discussion", "Discuss", [
+  t(100, 100, 660, 50, "DISCUSS", 30, { bold: true, colour: PINK }),
+  t(100, 170, 660, 300, "$3 \\times (30 + 1) = 3 \\times 30 + 3 \\times 1$. A pupil writes $3 \\times (30 + 1) = 90 + 1$. What went wrong?", 48),
+  { kind: "line", x: 800, y: 100, w: 0, h: 720, colour: "#e2e8f0", width: 4 },
+  t(100, 520, 660, 50, "KEY POINT", 30, { bold: true, colour: grey, step: 1 }),
+  t(100, 580, 660, 260, "$3 \\times 31$ is $3 \\times 30$ and $3 \\times 1$. Every part is multiplied, not just the first.", 44, { bold: true, step: 1 }),
+  t(860, 100, 640, 50, "TRY IT", 30, { bold: true, colour: grey, step: 2 }),
+  t(860, 170, 640, 300, "A pupil writes $9 \\times (40 + 2) = 360 + 2$. Write it correctly.", 48, { step: 2 }),
+  t(860, 520, 640, 50, "ANSWER", 30, { bold: true, colour: grey, step: 3 }),
+  t(860, 580, 640, 260, "$9 \\times 40 + 9 \\times 2 = 360 + 18 = 378$", 48, { bold: true, colour: blue, step: 3 }),
+], "Left: the error and why. Right: a fresh error to correct, so the class applies the key point rather than hearing the answer again.");
+
+/** 12 × 21 on the number line: ten jumps on the first click, two on the second, with the two products and the total under it. */
+const nlJumps = [
+  ...repeatedJumps(21, 10).map((j) => ({ ...j, click: 1 })),
+  ...repeatedJumps(21, 2).map((j) => ({ from: j.from + 210, to: j.to + 210, tone: "b" as const, click: 2 })),
+];
+must(nlJumps[nlJumps.length - 1].to === 252, "number line end");
+const splitLine = makeSlide(`${P}-nl-12x21`, "teach", "12 × 21", [
+  ...titleEls("12 × 21"),
+  { kind: "numberLine", x: 50, y: 180, w: 1500, h: 470, jumps: nlJumps, fill: "filled", staged: true },
+  t(100, 670, 700, 100, "$10 \\times 21 = 210$", 60, { bold: true, colour: BLUE_ARC, align: "center", middle: true, step: 1 }),
+  t(800, 670, 700, 100, "$2 \\times 21 = 42$", 60, { bold: true, colour: PURPLE, align: "center", middle: true, step: 2 }),
+  t(100, 780, 1400, 100, "$12 \\times 21 = 210 + 42 = 252$", 64, { bold: true, align: "center", middle: true, step: 3 }),
+], "Ten jumps of 21 on the first click, then two more on the second. Ask why 12 jumps can be split as 10 and 2.");
 
 const slides: Slide[] = [
-  S.title(`${P}-title`, "Multiplication: lots of", "Splitting numbers to multiply"),
+  S.title(`${P}-title`, "Multiplication", "Partitioning, and the grid method"),
   S.objective(`${P}-objective`, "Use partitioning and a grid to multiply a number by a number with more than one digit.", [
-    "Explain $a \\times b$ as $a$ lots of $b$",
-    "Split a lot, or the number of lots, without changing the total",
-    "Use a grid to multiply and add the boxes",
+    "Say what $a \\times b$ means",
+    "Split a number without changing the total",
+    "Use a grid to multiply, then add the boxes",
   ]),
   stories,
   meaning,
-  S.numberLine(`${P}-nl-12x3`, "12 lots of 3", repeatedJumps(3, 12), "12 × 3 = 36"),
-  S.numberLine(`${P}-nl-3x12`, "3 lots of 12", repeatedJumps(12, 3), "3 × 12 = 36"),
+  S.numberLine(`${P}-nl-12x3`, "12 × 3", repeatedJumps(3, 12), "12 × 3 = 36"),
+  S.numberLine(`${P}-nl-3x12`, "3 × 12", repeatedJumps(12, 3), "3 × 12 = 36"),
 
-  chain(`${P}-chain-3x31`, "3 lots of 31", "Split each lot, then regroup.", [
+  chain(`${P}-chain-3x31`, "3 × 31", [
     "$3 \\times 31 = 31 + 31 + 31$",
-    "Split each 31: $(30 + 1) + (30 + 1) + (30 + 1)$",
-    "Move the 30s together: $30 + 30 + 30 + 1 + 1 + 1$",
-    "$3 \\times 30 + 3 \\times 1$",
-    "$90 + 3 = 93$",
-  ], "Ask: does splitting change the total? Why am I allowed to move the 30s together?"),
-  S.discuss(`${P}-name-it`, "$3 \\times (30 + 1) = 3 \\times 30 + 3 \\times 1$. A pupil writes $3 \\times (30 + 1) = 90 + 1$. What went wrong?",
-    "$3$ lots of $31$ means $3$ lots of $30$ and $3$ lots of $1$. Every lot is split, not just the first.",
-    "How many lots of $1$ should there be? What is the correct total?", "93"),
-  S.whiteboard(`${P}-whiteboards`, "Split each lot", whiteboards, "Three whiteboards, help fading: a partly written line, then nothing. The traps are 4 × 50 + 2 (forgetting 4 lots of 2) and 6 × 30 + 8 (188 not 228).", { }),
+    "$= (30 + 1) + (30 + 1) + (30 + 1)$",
+    "$= 30 + 30 + 30 + 1 + 1 + 1$",
+    "$= 3 \\times 30 + 3 \\times 1$",
+    "$= 90 + 3 = 93$",
+  ], "Maths only; talk through each step. Does splitting change the total? Why can the 30s be moved together?"),
+  nameIt,
+  S.whiteboard(`${P}-partitions`, "Partition", partitions, "Write the multiplication as a partition; the answer is not asked for. Help fades (a partly written line, then nothing). The 3-digit question needs three terms; 6 × 305 has a zero in the tens, so there are only two.", {}),
 
-  S.numberLine(`${P}-nl-12x21`, "12 lots is 10 lots and 2 more", [...repeatedJumps(21, 10), ...repeatedJumps(21, 2).map((j) => ({ from: j.from + 210, to: j.to + 210, tone: "b" as const }))], "10 lots of 21, then 2 more lots"),
-  chain(`${P}-chain-12x21`, "12 lots of 21", "Split the lot, then split the number of lots.", [
-    "$12 \\times 21$ is 12 lots of 21",
-    "Split each lot: $12 \\times 20 + 12 \\times 1$",
-    "Split the lots: $10 \\times 20 + 10 \\times 1 + 2 \\times 20 + 2 \\times 1$",
-    "10 lots of 20, 10 lots of 1, 2 lots of 20, 2 lots of 1",
-  ], "Four statements, each in words. Ask why 12 lots is the same as 10 lots and 2 more lots (the number line on the slide before shows 10 jumps then 2 more)."),
+  splitLine,
+  chain(`${P}-chain-12x21`, "12 × 21", [
+    "$12 \\times 21$",
+    "$12 \\times 21 = 12 \\times (20 + 1)$",
+    "$12 \\times 21 = (10 + 2) \\times 21$",
+    "$12 \\times 21 = (10 + 2) \\times (20 + 1)$",
+    "$= 10 \\times 20 + 10 \\times 1 + 2 \\times 20 + 2 \\times 1$",
+  ], "Each partition on its own line, then both together, then the four products.", [230, 360, 490, 660, 790]),
 
   makeSlide(`${P}-arrange`, "teach", "Four pieces", [
     ...titleEls("Four pieces"),
-    ...["$10$ lots of $20$", "$10$ lots of $1$", "$2$ lots of $20$", "$2$ lots of $1$"].map((s, i) => t(300 + (i % 2) * 560, 260 + Math.floor(i / 2) * 150, 500, 110, s, 52, { bold: true, align: "center", middle: true })),
+    ...["$10 \\times 20$", "$10 \\times 1$", "$2 \\times 20$", "$2 \\times 1$"].map((s, i) => t(300 + (i % 2) * 560, 250 + Math.floor(i / 2) * 150, 500, 110, s, 72, { bold: true, align: "center", middle: true })),
     t(100, 600, 1400, 190, "How could we arrange these four pieces so that we can see all of them at once?", 56, { align: "center", middle: true, step: 1 }),
   ], "Let pupils suggest arrangements before the grid appears on the next slide."),
-  S.areaModel(`${P}-grid-12x21`, "12 lots of 21", [20, 1], [10, 2], "filled", true, ["across", "down", "words", "values", "total", "area"]),
-  S.areaModel(`${P}-grid-23x14`, "23 lots of 14", gridQ.across, gridQ.down, "structure", false),
+  S.areaModel(`${P}-grid-12x21`, "12 × 21", [20, 1], [10, 2], "filled", true),
+  S.areaModel(`${P}-grid-23x14`, "23 × 14", guided.across, guided.down, "structure", false),
+  S.whiteboard(`${P}-grid-whiteboards`, "Use a grid", gridWbs, "Whiteboards before the book work: 11 × 35 with the partitions written, then 25 × 34 and 47 × 38 with none (47 × 38 has carries when the boxes are added).", {}),
 
   S.plainBook(`${P}-book`, book, 3, "Use a grid to work out each one.", "Grid method"),
 
   S.summary(`${P}-summary`, "Summary", [
-    "$a \\times b$ means $a$ lots of $b$.",
-    "Splitting the lot, or the number of lots, does not change the total.",
-    "A grid shows every piece at once: each box is a lots-of statement.",
-    "Add the boxes for the answer, which is also the area of the rectangle.",
-    "Back to the start: are $12 \\times 3$ and $3 \\times 12$ the same story? Same answer, so what is the same and what is different?",
+    "Split a number without changing the total: $3 \\times 31 = 3 \\times 30 + 3 \\times 1$.",
+    "Split both numbers and every part meets every part.",
+    "A grid shows all the parts of the multiplication at once.",
+    "Add the boxes for the answer. It is also the area of the rectangle.",
+    "Back to the start: are $12 \\times 3$ and $3 \\times 12$ the same story?",
   ]),
 ];
 
 export default () => ({
-  id: ID, title: "Multiplying by partitioning", summary: "Multiplication as lots of, split to multiply, building to the grid method. Lesson 1 for a Year 7 top set, no calculators.",
+  id: ID, title: "Multiplying by partitioning", summary: "Multiplication split into parts, building to the grid method. Lesson 1 for a Year 7 top set, no calculators.",
   pitch: "upper" as const, slides,
 });

@@ -1,15 +1,15 @@
 // The area model (grid method): the pure logic behind the deck's Area model slide piece. One number is split across the top, the other
 // down the side, and every box is its row part times its column part, so a wrong box cannot be authored. No React in here.
 //
-// Convention (the lesson's): a × b means a lots of b, so the side is the number of lots and the top is the size of each lot. The box in
-// the row for 20 and the column for 10 is "20 lots of 10".
+// Convention: a × b has the first number down the side and the second across the top, so the box in the row for 20 and the column for 10
+// is 20 × 10.
 
 /** The clicks of a staged area model, in the order they are listed (each is one click):
- *  `across` the number across the top and its parts · `down` the number down the side and its parts · `words` what each box means
+ *  `across` the number across the top and its parts · `down` the number down the side and its parts · `products` the multiplication each box is ("20 × 10")
  *  ("20 lots of 10") · `values` the value of each box · `total` the boxes added up · `area` the same as the area of a rectangle. */
-export type AreaStage = "across" | "down" | "words" | "values" | "total" | "area";
-export const AREA_STAGES: readonly AreaStage[] = ["across", "down", "words", "values", "total", "area"];
-export const DEFAULT_AREA_STAGES: readonly AreaStage[] = ["across", "down", "words", "values", "total"];
+export type AreaStage = "across" | "down" | "products" | "values" | "total" | "area";
+export const AREA_STAGES: readonly AreaStage[] = ["across", "down", "products", "values", "total", "area"];
+export const DEFAULT_AREA_STAGES: readonly AreaStage[] = ["across", "down", "products", "values", "total"];
 
 export const MAX_AREA_PARTS = 4;
 
@@ -26,8 +26,8 @@ export function areaCells(across: number[], down: number[]): AreaCell[] {
   return down.flatMap((d, row) => across.map((a, col) => ({ row, col, down: d, across: a, value: d * a })));
 }
 
-/** What a box means in words: "20 lots of 10", and "1 lot of 10" for a single lot. */
-export const cellWords = (down: number, across: number): string => `${down} ${down === 1 ? "lot" : "lots"} of ${across}`;
+/** The multiplication a box is: "20 × 10" (the side part, then the top part). */
+export const cellProduct = (down: number, across: number): string => `${down} × ${across}`;
 
 /** The boxes added up in reading order: "200 + 40 + 10 + 2 = 252". */
 export function sumText(across: number[], down: number[]): string {

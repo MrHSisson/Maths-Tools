@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { acrossTotal, areaCells, areaProblems, areaProduct, areaText, cellWords, downTotal, shares, sumText } from "../shared/areaModel";
-import { lineEnd, numberLineProblems, repeatedJumps, tickLabels } from "../shared/numberLine";
+import { acrossTotal, areaCells, areaProblems, areaProduct, areaText, cellProduct, downTotal, shares, sumText } from "../shared/areaModel";
+import { jumpClick, lineClicks, lineEnd, numberLineProblems, repeatedJumps, tickLabels } from "../shared/numberLine";
 import { S } from "../decks/builder";
 import { checkDeckContent } from "../decks/deckChecks";
 import { stagedClicks } from "../decks/SlideCanvas";
@@ -24,9 +24,9 @@ describe("the area model", () => {
     expect(areaCells([300, 20, 5], [10, 3]).reduce((a, c) => a + c.value, 0)).toBe(4225);
   });
 
-  it("the box words say lots of, and one lot is singular", () => {
-    expect(cellWords(20, 10)).toBe("20 lots of 10");
-    expect(cellWords(1, 10)).toBe("1 lot of 10");
+  it("a box is written as its multiplication, side part first", () => {
+    expect(cellProduct(20, 10)).toBe("20 × 10");
+    expect(cellProduct(1, 2)).toBe("1 × 2");
   });
 
   it("the shares add to one, equal by default and to scale with a floor", () => {
@@ -60,6 +60,15 @@ describe("the number line with jumps", () => {
     expect(thin[thin.length - 1]).toBe(252);
     expect(thin.length).toBeLessThan(22);
     expect(tickLabels(repeatedJumps(3, 12), 36, 4)).toEqual([0, 12, 24, 36]);
+  });
+
+  it("jumps can share a click: ten on the first click, then two on the second", () => {
+    const jumps = [...repeatedJumps(21, 10).map((j) => ({ ...j, click: 1 })), ...repeatedJumps(21, 2).map((j) => ({ from: j.from + 210, to: j.to + 210, click: 2 }))];
+    expect(lineEnd(jumps)).toBe(252);
+    expect(jumps.map(jumpClick)).toEqual([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2]);
+    expect(lineClicks(jumps)).toBe(2);
+    expect(lineClicks(repeatedJumps(3, 12))).toBe(12);
+    expect(numberLineProblems([{ from: 0, to: 3, click: 0 }])[0]).toMatch(/click/);
   });
 
   it("names what is wrong: a backwards jump, a jump past the end, too many jumps", () => {

@@ -246,7 +246,7 @@ export function FactorTreeProps({ el, set }: { el: ElOf<"factorTree">; set: (p: 
 /** The area model: the two numbers split into parts (comma-separated, so 12 across is "10, 2"), how it starts, and the clicks. Every box is its row part times its column part. */
 export function AreaModelProps({ el, set }: { el: ElOf<"areaModel">; set: (p: Partial<ElOf<"areaModel">>) => void }) {
   const stages: readonly AreaStage[] = el.stages ?? DEFAULT_AREA_STAGES;
-  const names: Record<AreaStage, string> = { across: "The number across the top", down: "The number down the side", words: "What each box means (20 lots of 10)", values: "The value of each box", total: "The boxes added up", area: "The same as an area" };
+  const names: Record<AreaStage, string> = { across: "The number across the top", down: "The number down the side", products: "The multiplication in each box (20 × 10)", values: "The value of each box", total: "The boxes added up", area: "The same as an area" };
   const toggle = (s: AreaStage, on: boolean) => set({ stages: AREA_STAGES.filter((q) => (q === s ? on : stages.includes(q))) });
   const parse = (v: string) => v.split(/[ ,+]+/).filter(Boolean).map(Number).filter((n) => Number.isFinite(n)).slice(0, MAX_AREA_PARTS);
   const problems = areaProblems(el.across, el.down, stages);

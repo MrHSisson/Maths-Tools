@@ -158,10 +158,10 @@ export const factorTreeSlide = (id: string, title = "Factor tree", tree: TreeNod
 
 /** The area model (grid method): `across` is the number along the top split into parts, `down` the number down the side (a × b is a lots of b: the side is the lots).
  *  Staged, one click each for the top, the side, what each box means, each box's value and the total (`area` adds the same as an area). */
-export const areaModelSlide = (id: string, title = "Area model", across: number[] = [10, 2], down: number[] = [20, 1], fill: FillMode = "filled", staged = true, stages: AreaStage[] = ["across", "down", "words", "values", "total"]) =>
+export const areaModelSlide = (id: string, title = "Area model", across: number[] = [10, 2], down: number[] = [20, 1], fill: FillMode = "filled", staged = true, stages: AreaStage[] = ["across", "down", "products", "values", "total"]) =>
   make(id, "teach", title, [
     text(100, 60, 1400, 100, title, 64, { bold: true }),
-    { kind: "areaModel", x: 150, y: 170, w: 1300, h: 700, across, down, fill, ...(staged ? { staged, stages } : { stages }) },
+    { kind: "areaModel", x: 60, y: 150, w: 1480, h: 730, across, down, fill, ...(staged ? { staged, stages } : { stages }) },
   ]);
 
 /** A number line with jumps (repeated addition): one jump per click, the number it lands on with it, then the caption on the last. */
