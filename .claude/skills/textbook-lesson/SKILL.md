@@ -5,10 +5,10 @@ description: Build a whole-lesson deck from textbook pages or screenshots (for e
 
 Build the lesson as a deck, following the standing convention.
 
-1. Read `docs/design/TEXTBOOK_LESSON_DECKS.md` (the look, the conventions, the steps) and `docs/design/LESSON_STYLE.md`.
-2. Read `specs/decks/trig-modelling-1.build.ts` as the reference build. Import everything from `specs/decks/textbookLesson.ts`; never copy the helpers into a new script.
-3. **Start from a Lesson Brief** (`docs/design/templates/TEXTBOOK_LESSON_SPEC_TEMPLATE.md`) marked `Status: ready`; only build a ready one, and tell Harry what you changed from it and why (merged picture slides, splits, layouts). Fall back to the screenshots only when there is no brief. Work from the brief or screenshots: list the slides in order, save each picture as a PNG in `specs/decks/<deck-id>/`, write `specs/decks/<deck-id>.build.ts`, recheck every answer from the textbook's own working.
-4. Build, run `npm run deck -- check <id> --layout`, look at a few changed slides only, then publish with the curl route in the guide (no `x-admin-key` header), file the deck (A-Level lessons go under `seed-a-level-maths`), and leave it unpublished.
-5. Finish with a patch-notes file, `npm run facts`, commit and push to the session branch, and **send Harry the live deck link and the branch preview link**.
+1. Read `docs/design/TEXTBOOK_LESSON_DECKS.md` (the one-command route, what each slide type becomes, publishing).
+2. **A Lesson Brief marked `Status: ready`** (format: `docs/design/templates/TEXTBOOK_LESSON_SPEC_TEMPLATE.md`) is the input. Save it as `specs/decks/<deck-id>.brief.md` with the PNGs in `specs/decks/<deck-id>/`, then run `npm run deck -- build specs/decks/<deck-id>.brief.md --replace`. It builds the whole deck, picks every size, runs the real layout check and fixes tight slides itself. Do not write a build script unless the lesson needs something the converter cannot do; then extend `specs/decks/briefToDeck.ts` / `textbookLesson.ts` and record it in the guide.
+3. Only build a ready brief. Recheck every answer. Look at a few slides (`npm run deck -- sheet <id> ...`), and tell Harry what the converter changed from the brief and why (merged picture-only slides, splits, anything that would not fit).
+4. Publish with `npm run deck -- push <id>` (after `pull`), file the deck (A-Level lessons go under "A-Level > Maths"), and leave it unpublished.
+5. Patch-notes file, `npm run facts`, commit and push to the session branch, and send Harry the live deck link.
 
-Ask Harry only when something cannot be read from the pages (a missing picture, an unreadable figure). Where the kit cannot do a layout the lesson needs, extend `textbookLesson.ts` and record it in the guide.
+Ask Harry only when something cannot be read from the brief (a missing picture, an unreadable figure).

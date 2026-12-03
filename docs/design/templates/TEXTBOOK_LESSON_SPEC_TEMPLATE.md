@@ -21,7 +21,7 @@
 5. **Pictures belong to the question, never to a slide of their own.** Do not write a picture-only slide that "leads into" the next one: attach the picture to the question it goes with, and the builder shows the whole question beside the large diagram first, then the working. For each picture give a filename, what it shows, and whether it is **wide** (a graph, wider than tall) or **round/square** (a circle, a wheel); it must be supplied as a **PNG** alongside the brief. State which question it belongs to and any labelled points it must show (for example the maximum at $(0, 7)$). If a picture is missing, say so: do not describe it in words as a substitute.
 6. **Key Points:** the exact statement, boxed or equation, plus the sentence that goes with it.
 7. **A part that asks two things** (for example "write h in terms of t, then find how long…") is fine as one part: put both asks in the part and the working in order; say if you would rather it were two parts.
-8. **Anything to keep as one slide** (quickfire sets, very short two-part questions); otherwise multi-part questions will be split one slide per part.
+8. **Anything to keep as one slide** (quickfire sets, very short two-part questions): write `Keep as one slide: yes` and give each part an `Answer:` line, the one short line shown when its answer appears (otherwise the builder guesses from the working). Otherwise multi-part questions are split one slide per part.
 9. **Teaching intent worth keeping:** misconceptions to pre-empt, discussion prompts, "pupils attempt before the working is shown" moments. Short notes, no layout.
 
 ## Leave out
@@ -35,6 +35,10 @@
 - Recheck every answer from the working before building (and report any error found in the brief).
 - Choose sizes, splits and layouts, and tell Harry what it changed from the brief and why.
 - Build, run the layout check, publish unpublished to the shared store, file it under the right folder and send the links.
+
+## Where the brief goes
+
+Save it as `<deck-id>.brief.md` with the pictures in a folder `<deck-id>/` (PNG, named exactly as the brief names them). The builder reads the real picture sizes, so you only need to say what each shows. A single question with no parts needs only `Working:` under the question.
 
 ## Brief format (fill in)
 
@@ -52,6 +56,7 @@ Question: <stem with $maths$>
   - <line 1>
   - <line 2>
   - <final answer line>
+  Answer: <only for a part kept on one slide: the short line shown>
 (b) <ask>
   Working: ...
 Picture: <filename.png> — wide | round — <what it shows; labelled points>   (attached to this question; no separate picture slide)
