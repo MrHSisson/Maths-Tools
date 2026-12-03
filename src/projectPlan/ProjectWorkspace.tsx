@@ -1,5 +1,6 @@
-import { lazy, Suspense, useCallback, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { PAGE_BG } from "../shared/colors";
+import { clearPlanParam, onOpenProjectPlan, planRequestedByUrl } from "./openPlan";
 
 const ProjectPlanPanel = lazy(() => import("./ProjectPlanPanel"));
 const OPEN_KEY = "mt-project-plan-open";
@@ -57,6 +58,21 @@ export default function ProjectWorkspace({ enabled, children }: { enabled: boole
     if (!next) setFullscreen(false);
     setOpen(next);
   }, [docked]);
+
+  // opened from a menu item, a `?plan` link (kept until Developing tools is unlocked, so the link also works from a locked device), or Alt+P
+  const wantsPlan = useRef(planRequestedByUrl());
+  const openRef = useRef(open);
+  openRef.current = open;
+  useEffect(() => {
+    if (!enabled) return;
+    if (wantsPlan.current) { wantsPlan.current = false; clearPlanParam(); changeOpen(true); }
+    const stopListening = onOpenProjectPlan(() => changeOpen(true));
+    const shortcut = (event: KeyboardEvent) => {
+      if (event.altKey && !event.ctrlKey && !event.metaKey && event.code === "KeyP") { event.preventDefault(); changeOpen(!openRef.current); }
+    };
+    document.addEventListener("keydown", shortcut);
+    return () => { stopListening(); document.removeEventListener("keydown", shortcut); };
+  }, [enabled, changeOpen]);
 
   return <>
     {enabled && <Suspense fallback={null}>

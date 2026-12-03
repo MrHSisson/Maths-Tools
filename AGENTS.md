@@ -136,9 +136,9 @@ the old `>>>` … `<<<` delimiters — they render as nested blockquotes and bre
 
 If a step cannot be done (no network to the dashboard, the planner tool is unavailable), write it under *Still to do / next* in your patch-notes entry so the next session picks it up. Never leave it silent, and never state in a final message that something was updated when it was not.
 
-## The floating project plan
+## The project plan
 
-In Developing tools mode, use the floating project button on the left for the live plan. On laptop-sized screens, drag the divider to resize the dock or use the expand button for full screen. Tool pages open their plan card. Home and hubs open the Site tree. Use Tasks for the shared checklist, Pathways for developments and Features for the tracker and guides. Use the arrow to expand an item or its title to open the card. The tree starts from the tool registry. Use Edit to change an item's details and Location and links in the card menu to change its parent or dependencies. Pin and existing review requests are in the card menu. Only add a review request when Harry asks for one.
+In Developing tools mode, open the live plan from the burger menu (landing page, tool and Decision shells: "Project plan"), with Alt+P, or with a `?plan` link on any address (keep `/?plan` on a phone's home screen). Nothing floats on the page. On laptop-sized screens, drag the divider to resize the dock or use the expand button for full screen. Tool pages open their plan card. Home and hubs open the Site tree. Use Tasks for the shared checklist, Pathways for developments and Features for the tracker and guides. Use the arrow to expand an item or its title to open the card. The tree starts from the tool registry. Use Edit to change an item's details and Location and links in the card menu to change its parent or dependencies. Pin and existing review requests are in the card menu. Only add a review request when Harry asks for one.
 
 Use one action per task. Keep overviews to three short bullets at most. In Developments, record what changed and what comes next in plain language.
 

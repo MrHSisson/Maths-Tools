@@ -5,6 +5,7 @@ import { CATEGORIES } from '../registry';
 import { useDevMode, lockDevMode, unlockDevMode } from '../devMode';
 import { setViewOverride, useViewOverride, setSwapSides, useSwapSides, useLayoutMode, type ViewOverride } from '../shared/layoutMode';
 import { resetAboutSeen } from '../shared/about';
+import { openProjectPlan } from '../projectPlan/openPlan';
 
 // Top-level tabs, in display order. Categories declare their subject in the
 // registry (default "GCSE Maths"); the landing page groups them into bands. Classroom is a tab of its own.
@@ -379,6 +380,7 @@ export default function LandingPage(): JSX.Element {
                       </span>
                     </button>
                     {devMode && (<>
+                      <button type="button" onClick={() => { setMenuOpen(false); openProjectPlan(); }} className="mt-2 block w-full rounded-lg px-3 py-2 text-left text-sm font-semibold text-sky-800 hover:bg-sky-50">Project plan</button>
                       <a href="/admin" className="mt-2 block rounded-lg px-3 py-2 text-sm font-semibold text-sky-800 hover:bg-sky-50">Tools dashboard →</a>
                     </>)}
                     {unlockOpen && !devMode && (
