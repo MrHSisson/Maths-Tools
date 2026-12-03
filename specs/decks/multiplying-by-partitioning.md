@@ -1,14 +1,14 @@
 # Multiplying by partitioning (lesson 1 of the multiplication sequence)
 
-**Status: draft plan for review. Nothing is built.** Written from Harry's lesson flow; items marked **?** are for Harry to decide.
+**Status: plan agreed in outline; the two slide pieces are built (2026-12-03), deck content not yet.** Harry's decisions: **top set Year 7**; build both the area model and the number line as real slide pieces; lesson 1 only, in this order: unbranded checkpoint, multiplication as repeated addition, partitioning, the breakdown into the grid method, then questions using the grid method. Items marked **?** are still open.
 
-**Lesson:** Multiplication as lots of, partitioned, into the grid · **Class / year:** ? · **Length:** one standard hour (timings below are adjustable) · **Tool it uses:** none yet (see "What already exists")
+**Lesson:** Multiplication as lots of, partitioned, into the grid · **Class / year:** Year 7, top set · **Length:** one standard hour (timings below are adjustable) · **Tool it uses:** none yet (see "What already exists")
 
 **Objective:** pupils can say what a × b means (a lots of b), split either number and regroup, and connect the four pieces to a 2 × 2 grid and to the area of a rectangle.
 
 **Starting point:** repeated addition; place value (tens and ones). Usual errors: 3 × (30 + 1) = 90 + 1; treating 12 × 3 and 3 × 12 as the same story without asking why.
 
-**Class profile / pitch:** ? (set, calculator, how much writing). Numbers below suit a middle-band class; say if it should be lower or upper.
+**Class profile / pitch:** top set, so upper band: bigger numbers are fine and the 2 × 3 grid (13 × 325) can sit in this lesson as the stretch. **?** calculator and how much writing.
 
 **Next lessons (not in this deck):** 13 × 325 (2 × 3 grid) opens lesson 2 if this one runs long, then column method, lattice, comparison.
 
@@ -34,8 +34,8 @@ Book work: one take-home piece only (house rule), 3 × 4 book work **or** a pinn
 
 | Need | On the site today | Plan |
 |---|---|---|
-| Grid / area model as a slide piece | **No.** "Area model" is listed as not built (`docs/pathways/core-representations.md`, `decks.md`). A Board (table, Structure only) can draw the 2 × 2 but has no per-box click order. | **?** Build the area model as a slide piece first (as its own small merge, with a blank state and a staged click per heading, box meaning and value), or use a Blank slide with shapes and text each carrying a `step`. The piece is the better answer because lessons 2 to 5 of this sequence reuse it. |
-| Number line with jumps | **No** as a slide element (only a Teach-scene `multiples` family). | **?** Same choice. A Blank slide with line and text elements, one jump per click, works for lesson 1 and shows exactly what the piece would need. |
+| Grid / area model as a slide piece | **Built 2026-12-03** (`areaModel`, `S.areaModel`). It was listed as not built (`docs/pathways/core-representations.md`, `decks.md`). A Board (table, Structure only) can draw the 2 × 2 but has no per-box click order. | Done: Filled in / Structure only / Blank, a click each for the top, the side, box meanings, values and total. Merge the code before pushing the deck. |
+| Number line with jumps | **Built 2026-12-03** (`numberLine`, `S.numberLine`): jumps one per click, two colours for "20 jumps then one more". | Done. |
 | Worked chain by click | Yes: any element can carry `step`. | Use Blank slides with text/maths lines. |
 | Fixed questions with matching working | `Q.open` (last resort): no multiplication tool carries partitioned working. `MultiplicationGenerator` exists in `src/tools/Generators` but is not a partition or grid method. | Run `npm run deck -- preflight` on it. The safe route is `Q.open` with authored working, recomputed per the routine. A generator for partition and grid is a later tool, not a blocker. |
 | Depth cards | None for this skill. | Skip, as the checklist allows, unless Harry wants a bank. |
