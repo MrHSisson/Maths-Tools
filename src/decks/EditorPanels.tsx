@@ -2,6 +2,8 @@ import { useState, type ReactNode } from "react";
 import { Minus, Plus, X } from "lucide-react";
 import { GENERATOR_TOOLS } from "./generators";
 import { CANVAS_H, CANVAS_W, type DeckElement, type FillMode, type Slide } from "./types";
+import { AREA_STAGES, DEFAULT_AREA_STAGES, MAX_AREA_PARTS, areaProblems, type AreaStage } from "../shared/areaModel";
+import { MAX_JUMPS, numberLineProblems, repeatedJumps } from "../shared/numberLine";
 import { TREE_REVEALS, autoTree, factorPairs, splitOf, splittable, treeProblems, withSplit, type TreeReveal } from "../shared/factorTree";
 import { splitPrimes } from "../shared/venn";
 import { tileProblems } from "./vennLayout";
@@ -236,6 +238,54 @@ export function FactorTreeProps({ el, set }: { el: ElOf<"factorTree">; set: (p: 
       {TREE_REVEALS.map((r) => <Check key={r} checked={reveal.includes(r)} onChange={(on) => toggle(r, on)}>{names[r]}</Check>)}
       <Check checked={!!el.strip} onChange={(strip) => set({ strip })}>Primes to 20 under the tree</Check>
       <Check checked={!!el.rules} onChange={(rules) => set({ rules })}>Divisibility reminder under the tree</Check>
+      {problems.length > 0 && <p className="mt-2 text-xs font-semibold text-red-700">{problems[0]}</p>}
+    </>
+  );
+}
+
+/** The area model: the two numbers split into parts (comma-separated, so 12 across is "10, 2"), how it starts, and the clicks. Every box is its row part times its column part. */
+export function AreaModelProps({ el, set }: { el: ElOf<"areaModel">; set: (p: Partial<ElOf<"areaModel">>) => void }) {
+  const stages: readonly AreaStage[] = el.stages ?? DEFAULT_AREA_STAGES;
+  const names: Record<AreaStage, string> = { across: "The number across the top", down: "The number down the side", words: "What each box means (20 lots of 10)", values: "The value of each box", total: "The boxes added up", area: "The same as an area" };
+  const toggle = (s: AreaStage, on: boolean) => set({ stages: AREA_STAGES.filter((q) => (q === s ? on : stages.includes(q))) });
+  const parse = (v: string) => v.split(/[ ,+]+/).filter(Boolean).map(Number).filter((n) => Number.isFinite(n)).slice(0, MAX_AREA_PARTS);
+  const problems = areaProblems(el.across, el.down, stages);
+  return (
+    <>
+      <Label>Across the top (the size of each lot)</Label>
+      <input className={input} defaultValue={el.across.join(", ")} key={`a${el.across.join()}`} onBlur={(e) => { const p = parse(e.target.value); if (p.length) set({ across: p }); }} aria-label="Parts across the top" />
+      <Label>Down the side (the number of lots)</Label>
+      <input className={input} defaultValue={el.down.join(", ")} key={`d${el.down.join()}`} onBlur={(e) => { const p = parse(e.target.value); if (p.length) set({ down: p }); }} aria-label="Parts down the side" />
+      <p className="mt-1 text-xs text-slate-500">Type the parts with commas: 12 across the top as "10, 2", 21 down the side as "20, 1". a × b is a lots of b, so the side is the lots.</p>
+      <Label>Starts as</Label>
+      <FillButtons value={el.fill ?? "filled"} onChange={(fill) => set({ fill })} />
+      <p className="mt-1 text-xs text-slate-500">Filled in: what each click has reached. Structure only: the numbers split, with empty boxes to fill in. Blank: the empty grid.</p>
+      <Check checked={!!el.staged} onChange={(staged) => set({ staged })}>One step per click (needs Filled in)</Check>
+      <Check checked={!!el.proportional} onChange={(proportional) => set({ proportional })}>Draw the boxes to scale</Check>
+      <Label>The clicks, in order</Label>
+      {AREA_STAGES.map((s) => <Check key={s} checked={stages.includes(s)} onChange={(on) => toggle(s, on)}>{names[s]}</Check>)}
+      {problems.length > 0 && <p className="mt-2 text-xs font-semibold text-red-700">{problems[0]}</p>}
+    </>
+  );
+}
+
+/** The number line with jumps: a quick "n jumps of m", how it starts, one jump per click, and a caption on the last click. */
+export function NumberLineProps({ el, set }: { el: ElOf<"numberLine">; set: (p: Partial<ElOf<"numberLine">>) => void }) {
+  const first = el.jumps[0], size = first ? first.to - first.from : 3;
+  const problems = numberLineProblems(el.jumps, el.max);
+  return (
+    <>
+      <div className="flex gap-3">
+        <Num label="Jumps" value={el.jumps.length} min={1} onChange={(n) => set({ jumps: repeatedJumps(size, Math.max(1, Math.min(MAX_JUMPS, n))), max: undefined })} />
+        <Num label="Size of each" value={size} min={1} onChange={(m) => set({ jumps: repeatedJumps(Math.max(1, m), el.jumps.length), max: undefined })} />
+      </div>
+      <p className="mt-1 text-xs text-slate-500">This makes equal jumps from 0. Uneven jumps (such as 20 jumps and then one more, in another colour) are set in a deck's build script.</p>
+      <Label>Caption on the last click</Label>
+      <input className={input} value={el.caption ?? ""} onChange={(e) => set({ caption: e.target.value || undefined })} aria-label="Caption" />
+      <Label>Starts as</Label>
+      <FillButtons value={el.fill ?? "filled"} onChange={(fill) => set({ fill })} />
+      <p className="mt-1 text-xs text-slate-500">Filled in: the jumps. Structure only: the line with its numbers, to draw the jumps on. Blank: the line alone.</p>
+      <Check checked={!!el.staged} onChange={(staged) => set({ staged })}>One jump per click (needs Filled in)</Check>
       {problems.length > 0 && <p className="mt-2 text-xs font-semibold text-red-700">{problems[0]}</p>}
     </>
   );

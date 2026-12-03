@@ -5,7 +5,7 @@ import { authoredRectilinear } from "./rectilinear";
 import { roundEstimationOperand as sf1 } from "../shared/estimationWorking";
 import { texNumber } from "../shared/math";
 import { ALL_TOOLS } from "../registry";
-import { barSlide, twoColumnSlide, boardSlide, definitionSlide, depthSlide, discussionSlide, dividerSlide, gridSlide, objectiveSlide, plenarySlide, skillSlide, titleSlide, vocabSlide, numberGridSlide, vennSlide, vennBuildSlide, visualiserSlide, vennRowSlide, factorTreeSlide, inverseTrigSlide, bookWorkSlide, starterSlide, ratioTableSlide, whiteboardSlide, worksheetSlide } from "./layouts";
+import { areaModelSlide, numberLineSlide, barSlide, twoColumnSlide, boardSlide, definitionSlide, depthSlide, discussionSlide, dividerSlide, gridSlide, objectiveSlide, plenarySlide, skillSlide, titleSlide, vocabSlide, numberGridSlide, vennSlide, vennBuildSlide, visualiserSlide, vennRowSlide, factorTreeSlide, inverseTrigSlide, bookWorkSlide, starterSlide, ratioTableSlide, whiteboardSlide, worksheetSlide } from "./layouts";
 import { fromWorked, materializeDeck, newQuestion } from "./questions";
 import { shareQuestion, knownQuestion, diffQuestion } from "./sharingQuestions";
 import { wholeQuestion, type AskFor, type SimplifyMethod } from "../tools/Proportion/ratioSimplifying";
@@ -20,6 +20,7 @@ import { vennSheetSlide } from "./vennSheet";
 import { pictureSheetSlide } from "./pictureSheet";
 // Shared look and rules for build scripts (see pieces.ts and deckRules.ts): sizes and colours that work, hint lines, factor-pair tables, fresh-number assertions.
 export { LOOK, assertCentred, fitsCentred, green, hintLine, lineEl, makeSlide, mathsGrid, mathsStack, quiet, textEl, titleEls, type Els, type Footer, type PairColumn } from "./pieces";
+export { repeatedJumps } from "../shared/numberLine";
 export { assertFreshNumbers, freshNumberProblems, headlineNumbers } from "./deckRules";
 
 type Level = CuratedQuestion["level"];
@@ -133,7 +134,7 @@ export const Q = {
 
 /** Slide kinds, each already laid out; Harry can move anything afterwards. */
 export const S = {
-  title: titleSlide, objective: objectiveSlide, vocab: vocabSlide, definition: definitionSlide, divider: dividerSlide, board: boardSlide, twoColumn: twoColumnSlide, ratioTable: ratioTableSlide, numberGrid: numberGridSlide, venn: vennSlide, vennBuild: vennBuildSlide, visualiser: visualiserSlide, vennRow: vennRowSlide, factorTree: factorTreeSlide, inverseTrig: inverseTrigSlide, bookWork: bookWorkSlide, starter: starterSlide, bar: barSlide, discuss: discussionSlide, summary: plenarySlide,
+  title: titleSlide, objective: objectiveSlide, vocab: vocabSlide, definition: definitionSlide, divider: dividerSlide, board: boardSlide, twoColumn: twoColumnSlide, ratioTable: ratioTableSlide, numberGrid: numberGridSlide, venn: vennSlide, vennBuild: vennBuildSlide, visualiser: visualiserSlide, vennRow: vennRowSlide, factorTree: factorTreeSlide, areaModel: areaModelSlide, numberLine: numberLineSlide, inverseTrig: inverseTrigSlide, bookWork: bookWorkSlide, starter: starterSlide, bar: barSlide, discuss: discussionSlide, summary: plenarySlide,
   /** Deliberate practice: one authored set. */
   deliberate: (id: string, title: string, items: CuratedQuestion[], brief?: string): Slide => ({ ...skillSlide(id, title, items), ...(brief ? { brief } : {}) }),
   /** General practice: the tool's generator, Workspace right. */

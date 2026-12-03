@@ -6,7 +6,7 @@
 Eight shared pictures (bar model, number line, area model, algebra tiles, negative counters, prime factor tiles, place value table, ratio table) used the same way across tools, so a bar model met in fractions reappears in ratio. New visuals must reuse one.
 
 ## Progress
-- Teach-scene families built: bar model (`split`, `combine`, `equivalents`), number line (`multiples`), prime factor tiles, plus Indices and significant-figures scenes. Not yet: area model, algebra tiles, negative counters.
+- Teach-scene families built: bar model (`split`, `combine`, `equivalents`), number line (`multiples`), prime factor tiles, plus Indices and significant-figures scenes. As deck slide elements (2026-12-03): area model and number line with jumps. Not yet: algebra tiles, negative counters, and the area model as a Teach-scene family.
 - Working-step pictures live: place value table (decimals, binary, hex), ratio table (Speed Distance Time), negative counters (`CounterBoard`), the carry ripple. Geometry diagrams and the grapher's labelled `Segment` evolve per step.
 - Direction agreed but mostly not built: progressions (double number line to ratio table; counters to signed bar model to number line) and composites (a step carrying two pictures).
 

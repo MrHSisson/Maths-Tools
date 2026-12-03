@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { loadKaTeX } from "../shared/katex";
 import { autoTree } from "../shared/factorTree";
+import { repeatedJumps } from "../shared/numberLine";
 import { useLayoutMode } from "../shared/layoutMode";
 import { useCloudState } from "./cloud";
 import { fetchPublishedIndex, publishDeck, unpublishDeck, type PublishedEntry } from "./published";
@@ -23,7 +24,7 @@ import { VersionsDialog } from "./VersionsDialog";
 import { applyLayout, loadTemplates, removeTemplate, saveTemplate } from "./relayout";
 import { MAX_PINNED, nextSheetTitle, pinnedSheets } from "./worksheets";
 import { useShownSize } from "./shownSize";
-import { BarProps, BoardProps, FactorTreeProps, GeneratorProps, NumberGridProps, RatioTableProps, VennProps, Num, SNAP, Swatches, inlineErrors, input, readImage, reId, reIdSlide, small, snap, toolBtn, uid } from "./EditorPanels";
+import { AreaModelProps, NumberLineProps, BarProps, BoardProps, FactorTreeProps, GeneratorProps, NumberGridProps, RatioTableProps, VennProps, Num, SNAP, Swatches, inlineErrors, input, readImage, reId, reIdSlide, small, snap, toolBtn, uid } from "./EditorPanels";
 import { BarDivider, Menu, MenuDivider, MenuHeading, MenuItem, ObjectList, RibbonGroup, RibbonPanel, RibbonTabs, ShortcutsDialog, KIND_NAME, SlideStrip, Splitter, usePref } from "./EditorChrome";
 import { GENERATOR_TOOLS } from "./generators";
 import { align, bbox, distribute, intersects, moveIndex, snapBox, snapEdge, snapTargets, unionBox, type AlignHow, type Guide, type Rect } from "./geometry";
@@ -345,6 +346,8 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     { label: "Number grid", icon: <LayoutGrid size={16} />, note: "1 to 100: tap to scribble, finish a times table in one click, or build the sieve click by click.", run: () => addEls([{ id: uid(slide.id), kind: "numberGrid", ...centre(760, 800), fill: "structure" }]) },
     { label: "Venn diagram", icon: <Table2 size={16} />, note: "A box with two circles and cards to drag: words, numbers or prime tiles. Cards can appear one per click, then the HCF and LCM lines.", run: () => addEls([{ id: uid(slide.id), kind: "venn", ...centre(1000, 680), left: "Left rule", right: "Right rule", cards: [{ text: "12" }, { text: "18" }, { text: "30" }] }]) },
     { label: "Factor tree", icon: <Table2 size={16} />, note: "A number splits in two until every branch ends in a circled prime; one split per click.", run: () => addEls([{ id: uid(slide.id), kind: "factorTree", ...centre(1300, 640), tree: autoTree(20), fill: "filled", staged: true }]) },
+    { label: "Area model", icon: <LayoutGrid size={16} />, note: "A grid for multiplying by partitioning: one number across the top, one down the side, every box its row part times its column part.", run: () => addEls([{ id: uid(slide.id), kind: "areaModel", ...centre(1300, 720), across: [10, 2], down: [20, 1], fill: "filled", staged: true, stages: ["across", "down", "words", "values", "total"] }]) },
+    { label: "Number line", icon: <Table2 size={16} />, note: "A number line from 0 with jumps, one per click: repeated addition.", run: () => addEls([{ id: uid(slide.id), kind: "numberLine", ...centre(1500, 600), jumps: repeatedJumps(3, 12), fill: "filled", staged: true }]) },
     { label: "Bar model", icon: <BarChartHorizontal size={16} />, note: "Boxes in coloured parts, with braces for the parts and the total.", run: () => addEls([{ id: uid(slide.id), kind: "bar", ...centre(1200, 420), bar: { parts: [], rows: [{ name: "Red", units: 3 }, { name: "Blue", units: 2 }], sideBrace: { label: "total: 5 parts" } }, fill: "filled", size: 64 }]) },
     { label: "Board", icon: <Table2 size={16} />, run: () => addEls([{ id: uid(slide.id), kind: "board", ...centre(1000, 400), grid: { head: ["", ""], given: 1, rows: [["", ""], ["", ""], ["", ""]] }, fill: "filled", size: 46 }]) },
   ];
@@ -871,14 +874,16 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
           {one.kind === "grid" && <Num label="Columns" value={one.cols} min={1} onChange={(cols) => setEl(one.id, { cols: Math.max(1, Math.min(4, cols)) })} />}
           {(one.kind === "grid" || one.kind === "worksheet") && (["left", "center"] as const).map((al) => <button key={al} className={`${toolBtn} ${iconOn((one.align ?? "left") === al)}`} aria-pressed={(one.align ?? "left") === al} title={`Questions ${al === "left" ? "at the left of" : "centred in"} their cells`} onClick={() => setEl(one.id, { align: al === "left" ? undefined : al })}>{al === "left" ? <AlignLeft size={16} /> : <AlignCenter size={16} />}</button>)}
         </RibbonGroup>}
-        {(one.kind === "board" || one.kind === "ratioTable" || one.kind === "numberGrid" || one.kind === "venn" || one.kind === "factorTree" || one.kind === "bar") && <RibbonGroup label={KIND_NAME[one.kind] ?? one.kind}>
-          <Menu panel label="Edit table" title="The cells, headings and options" button={<><Table2 size={16} /><span className="hidden lg:inline">{one.kind === "bar" ? "Edit bar model" : one.kind === "numberGrid" ? "Grid options" : one.kind === "venn" ? "Venn options" : one.kind === "factorTree" ? "Tree options" : "Edit table"}</span></>}>
+        {(one.kind === "board" || one.kind === "ratioTable" || one.kind === "numberGrid" || one.kind === "venn" || one.kind === "factorTree" || one.kind === "areaModel" || one.kind === "numberLine" || one.kind === "bar") && <RibbonGroup label={KIND_NAME[one.kind] ?? one.kind}>
+          <Menu panel label="Edit table" title="The cells, headings and options" button={<><Table2 size={16} /><span className="hidden lg:inline">{one.kind === "bar" ? "Edit bar model" : one.kind === "numberGrid" ? "Grid options" : one.kind === "venn" ? "Venn options" : one.kind === "factorTree" ? "Tree options" : one.kind === "areaModel" ? "Area model options" : one.kind === "numberLine" ? "Number line options" : "Edit table"}</span></>}>
             {() => <div className="p-2">
               {one.kind === "board" && <BoardProps el={one} set={(pt) => setEl(one.id, pt)} />}
               {one.kind === "ratioTable" && <RatioTableProps el={one} set={(pt) => setEl(one.id, pt)} />}
               {one.kind === "numberGrid" && <NumberGridProps el={one} set={(pt) => setEl(one.id, pt)} />}
               {one.kind === "venn" && <VennProps el={one} set={(pt) => setEl(one.id, pt)} />}
               {one.kind === "factorTree" && <FactorTreeProps el={one} set={(pt) => setEl(one.id, pt)} />}
+              {one.kind === "areaModel" && <AreaModelProps el={one} set={(pt) => setEl(one.id, pt)} />}
+              {one.kind === "numberLine" && <NumberLineProps el={one} set={(pt) => setEl(one.id, pt)} />}
               {one.kind === "bar" && <BarProps el={one} set={(pt) => setEl(one.id, pt)} />}
             </div>}
           </Menu>
