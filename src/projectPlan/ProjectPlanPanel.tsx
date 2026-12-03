@@ -765,7 +765,6 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
               aria-pressed={selectedId === view.id} onClick={() => select(view.id)}>{view.label}</button>)}
           </nav>}
           {trackerOpened && <section hidden={selectedId !== "feature-tracker"} className="space-y-2">
-            <h3 className="text-sm font-semibold">Feature tracker</h3>
             <ToolsSection compact store={matrixStore} phone={panelWidth === 0} onOpen={select} />
           </section>}
           {reviews ? <Reviews key="reviews" plan={plan} index={index} select={select} save={save} />
