@@ -236,10 +236,10 @@ export function ToolsSection({ store, phone, onOpen, compact = false }: {
         </div>
       ) : view === "matrix" ? (
         <div className={`${panel} overflow-x-auto`} role="region" aria-label="Scrollable feature matrix" tabIndex={0}>
-          <table aria-label="Feature matrix" className="w-full text-sm">
+          <table aria-label="Feature matrix" className={`w-full text-sm ${compact ? "table-fixed" : ""}`}>
             <thead className="sticky top-0 z-10 bg-slate-50 text-slate-500">
               <tr>
-                <th className="sticky left-0 z-10 bg-slate-50 px-3 py-3 text-left align-bottom font-semibold sm:px-4">Tool</th>
+                <th className={`sticky left-0 z-10 bg-slate-50 py-3 text-left align-bottom font-semibold ${compact ? "w-[6.25rem] px-2" : "px-3 sm:px-4"}`}>Tool</th>
                 {matrixCols.map(c => (
                   <th key={c.key} title={c.hint} scope="col" className={`${compact ? "px-0.5" : "px-1"} py-3 align-bottom font-semibold`}>
                     <span className="mx-auto block rotate-180 whitespace-nowrap text-xs [writing-mode:vertical-rl]">{c.label}</span>
