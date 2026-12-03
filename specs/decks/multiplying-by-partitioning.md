@@ -79,3 +79,37 @@ Only two practice sets are drafted. **?** whether Harry wants more rungs (I woul
 1. Fix the plan above.
 2. Write the first slide of each kind in a build script and run `npm run deck -- looks <script>`; Harry says yes or what to change on those pictures.
 3. Build with `npm run deck -- build`, then `verify` and `review`, and look at every sheet.
+
+## Revision 2 (2026-12-03): the deck as scripted, after Harry's answers
+
+No calculators; practice kept light (one short whiteboard set, one guided grid, one independent task); transitions between steps are short. Script: `specs/decks/multiplying-by-partitioning.build.ts` (16 slides). Not built to the shared copy yet: it waits for Harry's yes on the look card and for the slide-piece code to be on `main`.
+
+| # | Slide | Notes |
+|---|---|---|
+| 1-2 | Title, learning objective | |
+| 3 | Stories checkpoint | Own wording, no logo; calculations on a click |
+| 4 | What does a × b mean? | a lots of b, then the two examples on clicks |
+| 5-6 | Number lines: 12 lots of 3, 3 lots of 12 | One jump per click; both reach 36 |
+| 7 | 3 lots of 31 chain | Split, regroup, 90 + 3 = 93 |
+| 8 | Discuss: 3 × (30 + 1) = 90 + 1 | Erroneous version |
+| 9 | Whiteboards: 4 lots of 52 (line part written), 5 lots of 43, 6 lots of 38 | 208, 215, 228 |
+| 10 | Number line: 21 lots is 20 lots and 1 more | Static, last jump in a second colour |
+| 11 | 21 lots of 12 chain | Four lots-of statements in words |
+| 12 | Four pieces: how could we arrange them? | Prompt on a click |
+| 13 | Area model, 21 lots of 12 | Six clicks: top, side, meanings, values, total, area |
+| 14 | Area model, 23 lots of 14, Structure only | 322; the class fills it in on whiteboards |
+| 15 | Independent grid work (book work, 3 × 2) | Answers on demand |
+| 16 | Summary | Ends by returning to "same story?" |
+
+**Independent task (recomputed by two routes):**
+
+| # | Question | Grid (down × across) | Answer | Trap |
+|---|---|---|---|---|
+| 1 | 7 × 26 | 7 × (20, 6) | 182 | 7 × 20 + 6 |
+| 2 | 24 × 15 | (20, 4) × (10, 5) | 360 | a box left out |
+| 3 | 32 × 27 | (30, 2) × (20, 7) | 864 | 30 × 20 written as 60 |
+| 4 | 45 × 36 | (40, 5) × (30, 6) | 1620 | carrying when adding the boxes |
+| 5 | 18 × 53 | (10, 8) × (50, 3) | 954 | 8 × 50 = 40 |
+| 6 | 214 × 16 | (200, 10, 4) × (10, 6) | 3424 | stretch: a 3 × 2 grid |
+
+Held back: 13 × 325 (a 2 × 3 grid) for lesson 2.

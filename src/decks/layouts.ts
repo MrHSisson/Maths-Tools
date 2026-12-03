@@ -160,14 +160,14 @@ export const factorTreeSlide = (id: string, title = "Factor tree", tree: TreeNod
  *  Staged, one click each for the top, the side, what each box means, each box's value and the total (`area` adds the same as an area). */
 export const areaModelSlide = (id: string, title = "Area model", across: number[] = [10, 2], down: number[] = [20, 1], fill: FillMode = "filled", staged = true, stages: AreaStage[] = ["across", "down", "words", "values", "total"]) =>
   make(id, "teach", title, [
-    text(70, 36, 1460, 100, title, 64, { bold: true }),
-    { kind: "areaModel", x: 150, y: 150, w: 1300, h: 720, across, down, fill, ...(staged ? { staged, stages } : { stages }) },
+    text(100, 60, 1400, 100, title, 64, { bold: true }),
+    { kind: "areaModel", x: 150, y: 170, w: 1300, h: 700, across, down, fill, ...(staged ? { staged, stages } : { stages }) },
   ]);
 
 /** A number line with jumps (repeated addition): one jump per click, the number it lands on with it, then the caption on the last. */
 export const numberLineSlide = (id: string, title = "Number line", jumps: NumberLineJump[] = repeatedJumps(3, 12), caption = "", fill: FillMode = "filled", staged = true) =>
   make(id, "teach", title, [
-    text(70, 36, 1460, 100, title, 64, { bold: true }),
+    text(100, 60, 1400, 100, title, 64, { bold: true }),
     { kind: "numberLine", x: 50, y: 220, w: 1500, h: 600, jumps, fill, ...(caption ? { caption } : {}), ...(staged ? { staged } : {}) },
   ]);
 
