@@ -1,0 +1,81 @@
+# Multiplying by partitioning (lesson 1 of the multiplication sequence)
+
+**Status: draft plan for review. Nothing is built.** Written from Harry's lesson flow; items marked **?** are for Harry to decide.
+
+**Lesson:** Multiplication as lots of, partitioned, into the grid · **Class / year:** ? · **Length:** one standard hour (timings below are adjustable) · **Tool it uses:** none yet (see "What already exists")
+
+**Objective:** pupils can say what a × b means (a lots of b), split either number and regroup, and connect the four pieces to a 2 × 2 grid and to the area of a rectangle.
+
+**Starting point:** repeated addition; place value (tens and ones). Usual errors: 3 × (30 + 1) = 90 + 1; treating 12 × 3 and 3 × 12 as the same story without asking why.
+
+**Class profile / pitch:** ? (set, calculator, how much writing). Numbers below suit a middle-band class; say if it should be lower or upper.
+
+**Next lessons (not in this deck):** 13 × 325 (2 × 3 grid) opens lesson 2 if this one runs long, then column method, lattice, comparison.
+
+## Flow → slides
+
+Convention fixed in the lesson: **a × b means a lots of b**, so 12 × 3 is 12 lots of 3 and 3 × 12 is 3 lots of 12.
+
+| # | Min | What happens | Slide type | Click order |
+|---|---|---|---|---|
+| 1 | 10 | **Stories checkpoint.** Write a story for 12 × 3 and 3 × 12, share in pairs, show two or three contrasting ones. No resolution. | Title, learning objective, then one Blank (own wording, not a copy of the NCETM slide) | prompt, then the two calculations |
+| 1b | | Fix "a × b = a lots of b". Number line sketch: 12 jumps of 3 against 3 jumps of 12. Leave "same story or not?" open. | Blank with line/shape/text elements, one jump per click | jumps appear in order |
+| 2 | 15 | **Partitioning repeated addition.** 3 lots of 31 = 31 + 31 + 31, each 31 split 30 + 1, regroup to 3 lots of 30 + 3 lots of 1 = 93. | Split discussion (question, then key point) then Blank worked chain, one line per click | chain, one regroup per click |
+| 2b | | Name it: 3 × (30 + 1) = 3 × 30 + 3 × 1. Erroneous version 3 × (30 + 1) = 90 + 1; "How many lots of 1 did we take?" | Split discussion (a claim to test) | claim, error, question, answer |
+| 2c | | Fading practice: 4 lots of 52 (208), 5 lots of 43 (215), then their own. Full chain, partial chain, own. | Fixed question set, Whiteboard layout; help climbs (completed chain, partial, none) | |
+| 3 | 10 | **Partitioning the number of lots.** 21 lots of 12: split the lot size (21 × 10 + 21 × 2), then the count (20 × 10 + 1 × 10, 20 × 2 + 1 × 2). Number line: 20 jumps then one more. | Blank worked chain with steps | four statements built by click, then all four written out in words |
+| 4 | 15 | **Building the grid.** "How could we arrange these four pieces so we can see all of them at once?" Build the 2 × 2 (12 across as 10, 2; 21 down as 20, 1). Say what each box means in words before calculating. Boxes 200, 10, 40, 2 = 252. Link to area of a 21 by 12 rectangle. | Blank (or Board, Structure only) with the grid built by click | headings, box meanings in words, then values, then total |
+| 4b | | Second example with every box non-trivial: 23 × 14 = 322 | Fixed question set, Whiteboard (grid given as Structure only) | |
+| 5 | 5 | **Close.** Return to the stories: a story for 3 × 31 where the 31 splits naturally (3 boxes of 30 pencils and 1 rubber), or exit ticket "Where is '1 lot of 10' in your grid?" | Exit ticket | |
+
+Book work: one take-home piece only (house rule), 3 × 4 book work **or** a pinned worksheet, not both. **?** Which, and does this hour have time for any? Suggest none inside the hour and one set for homework.
+
+## What already exists, against what this needs
+
+| Need | On the site today | Plan |
+|---|---|---|
+| Grid / area model as a slide piece | **No.** "Area model" is listed as not built (`docs/pathways/core-representations.md`, `decks.md`). A Board (table, Structure only) can draw the 2 × 2 but has no per-box click order. | **?** Build the area model as a slide piece first (as its own small merge, with a blank state and a staged click per heading, box meaning and value), or use a Blank slide with shapes and text each carrying a `step`. The piece is the better answer because lessons 2 to 5 of this sequence reuse it. |
+| Number line with jumps | **No** as a slide element (only a Teach-scene `multiples` family). | **?** Same choice. A Blank slide with line and text elements, one jump per click, works for lesson 1 and shows exactly what the piece would need. |
+| Worked chain by click | Yes: any element can carry `step`. | Use Blank slides with text/maths lines. |
+| Fixed questions with matching working | `Q.open` (last resort): no multiplication tool carries partitioned working. `MultiplicationGenerator` exists in `src/tools/Generators` but is not a partition or grid method. | Run `npm run deck -- preflight` on it. The safe route is `Q.open` with authored working, recomputed per the routine. A generator for partition and grid is a later tool, not a blocker. |
+| Depth cards | None for this skill. | Skip, as the checklist allows, unless Harry wants a bank. |
+| Fresh-numbers rule | Enforced by `assertFreshNumbers`. | Numbers used in modelling (3 × 31, 21 × 12, 12 × 3) cannot be asked later. Hence 4 × 52, 5 × 43 and 23 × 14 for practice. 13 × 325 is held back for lesson 2. |
+
+## Recomputed answers (done by hand and by a second route)
+
+| Item | Working | Answer |
+|---|---|---|
+| 12 × 3, 3 × 12 | 36 either way | 36 (different stories: 12 lots of 3, 3 lots of 12) |
+| 3 × 31 | 3 × 30 + 3 × 1 = 90 + 3 | 93 |
+| wrong: 3 × (30 + 1) as 90 + 1 | 1 lot of 1 instead of 3 | 91, differs from 93 |
+| 4 × 52 | 4 × 50 + 4 × 2 = 200 + 8 | 208 |
+| 5 × 43 | 5 × 40 + 5 × 3 = 200 + 15 | 215 |
+| 21 × 12 | 20 × 10 + 20 × 2 + 1 × 10 + 1 × 2 = 200 + 40 + 10 + 2 | 252 |
+| 23 × 14 | 20 × 10 + 20 × 4 + 3 × 10 + 3 × 4 = 200 + 80 + 30 + 12 | 322 |
+| 13 × 325 (lesson 2) | 10 × 300 + 10 × 20 + 10 × 5 + 3 × 300 + 3 × 20 + 3 × 5 = 3000 + 200 + 50 + 900 + 60 + 15 | 4225 |
+
+## Question plan (the checkpoint before any more are written)
+
+| Rung | Question | Trap | Wrong-method result |
+|---|---|---|---|
+| 1 | 4 lots of 52 as a full chain given | multiply the tens only | 4 × 50 = 200 (forgets the 2s) |
+| 2 | 5 lots of 43, chain partly given | 5 × (40 + 3) = 200 + 3 | 203 vs 215 |
+| 3 | own: 6 lots of 38 (228) | 6 × (30 + 8) = 180 + 8 | 188 vs 228 |
+| 4 | 23 × 14 grid, Structure only (322) | the 3 × 10 box written as 3, not 30 | 200 + 80 + 3 + 12 = 295 vs 322 |
+
+Only two practice sets are drafted. **?** whether Harry wants more rungs (I would add one with a zero in the ones, 5 × 306, in lesson 2).
+
+## Open questions for Harry
+
+1. **Pictures:** build the area model and number line as real slide pieces first (small merge, reused across the sequence), or use Blank-slide shapes this time?
+2. **Class and band:** which class, so the numbers and amount of writing are sized correctly.
+3. **Timings:** the hour is full. Is "stop after 21 × 12 and hold 23 × 14 for lesson 2" the planned fallback, or should the deck include 23 × 14?
+4. **NCETM slide:** the image is NCETM-branded. The deck should use our own wording and no logo. Is that right?
+5. **Take-home:** book work, a worksheet or neither?
+6. **One deck or one per lesson?** House rule is one deck per topic, about two lessons. Lesson 1 plus lesson 2 (13 × 325, column method) could be one deck with a section divider at the pick-up point.
+
+## Next steps once these are answered
+
+1. Fix the plan above.
+2. Write the first slide of each kind in a build script and run `npm run deck -- looks <script>`; Harry says yes or what to change on those pictures.
+3. Build with `npm run deck -- build`, then `verify` and `review`, and look at every sheet.
