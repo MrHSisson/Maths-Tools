@@ -3169,68 +3169,6 @@
    "built": "1kriwka"
   },
   {
-   "id": "tm-exercise",
-   "family": "structure",
-   "title": "You can now answer",
-   "els": [
-    {
-     "kind": "text",
-     "x": 300,
-     "y": 24,
-     "w": 1000,
-     "h": 56,
-     "text": "You can now answer",
-     "size": 32,
-     "colour": "#0f172a",
-     "fixed": true,
-     "align": "center",
-     "bold": true,
-     "id": "tm-exercise-1"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 250,
-     "w": 1400,
-     "h": 90,
-     "text": "You can now answer:",
-     "size": 48,
-     "colour": "#64748b",
-     "fixed": true,
-     "align": "center",
-     "id": "tm-exercise-2"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 360,
-     "w": 1400,
-     "h": 100,
-     "text": "Exercise 7C:",
-     "size": 64,
-     "colour": "#0f172a",
-     "fixed": true,
-     "align": "center",
-     "bold": true,
-     "id": "tm-exercise-3"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 480,
-     "w": 1400,
-     "h": 200,
-     "text": "Q1 – Q6,  Q8 – Q12\n(in Q2: parts a, b and d)",
-     "size": 56,
-     "colour": "#0f172a",
-     "fixed": true,
-     "align": "center",
-     "id": "tm-exercise-4"
-    }
-   ],
-   "built": "1ruu116"
-  },
-  {
    "id": "tm-homework",
    "family": "structure",
    "title": "Homework",

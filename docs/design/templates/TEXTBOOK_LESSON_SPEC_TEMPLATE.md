@@ -11,7 +11,7 @@
 ## What the brief must contain (this is what Claude Code needs)
 
 1. **Lesson header:** title, chapter and section, A-Level or GCSE, the lesson's place in the sequence, and a one-line summary.
-2. **Slides in teaching order, one entry each.** A checkpoint, "you can now answer" or homework slide is its own entry, never a note inside another slide. Types: Starter (retrieval), Key Point, Worked Example, Board Work, Goal (what we are learning), Exercise, Homework, Plenary.
+2. **Slides in teaching order, one entry each.** The homework slide is its own entry, never a note inside another slide. Give the homework direction only (the exercise and its questions, and any stretch); no separate "you can now answer" or checkpoint slide. Types: Starter (retrieval), Key Point, Worked Example, Board Work, Goal (what we are learning), Exercise, Homework, Plenary.
 3. **For every question** (the slide's heading line carries **[Mandatory]** or **[Support]**: never omit it, and never put it anywhere else):
    - the full text, maths in `$...$` (KaTeX: `\dfrac`, `\left(`, `\right)`; no `\text{}` for words);
    - the parts labelled (a), (b), (c), each its own ask;

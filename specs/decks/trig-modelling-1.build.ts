@@ -148,14 +148,6 @@ const slides: Slide[] = [
         steps: ["$h = 12 - 10\\cos\\left(\\dfrac{\\pi t}{4}\\right)$", "$h > 17$: $\\cos\\left(\\dfrac{\\pi t}{4}\\right) < -\\dfrac{1}{2}$", "$\\dfrac{2\\pi}{3} < \\dfrac{\\pi t}{4} < \\dfrac{4\\pi}{3}$, so $\\dfrac{8}{3} < t < \\dfrac{16}{3}$", "Time above $17$ m $= \\dfrac{16}{3} - \\dfrac{8}{3} = \\dfrac{8}{3}$ minutes"] },
     ], "Model a point on a rotating wheel with a reflected cosine, then solve an inequality for the time spent above a given height.", { size: 36, qSize: 30, pw: 520, aSize: 34 }),
 
-  // 22 - checkpoint
-  makeSlide("tm-exercise", "structure", "You can now answer", [
-    ...head("You can now answer"),
-    centred(100, 250, 1400, 90, "You can now answer:", 48, { colour: LOOK.grey }),
-    centred(100, 360, 1400, 100, "Exercise 7C:", 64, { bold: true }),
-    centred(100, 480, 1400, 200, "Q1 \u2013 Q6,  Q8 \u2013 Q12\n(in Q2: parts a, b and d)", 56),
-  ]),
-
   // 23 - homework
   makeSlide("tm-homework", "structure", "Homework", [
     ...head("Homework"),
