@@ -1,0 +1,1250 @@
+{
+ "id": "multiplying-by-partitioning",
+ "title": "Multiplying by partitioning",
+ "summary": "Multiplication as lots of, split to multiply, building to the grid method. Lesson 1 for a Year 7 top set, no calculators.",
+ "pitch": "upper",
+ "slides": [
+  {
+   "id": "mbp-title",
+   "family": "structure",
+   "title": "Multiplication: lots of",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 290,
+     "w": 1400,
+     "h": 170,
+     "text": "Multiplication: lots of",
+     "size": 120,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "mbp-title-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 480,
+     "w": 1400,
+     "h": 90,
+     "text": "Splitting numbers to multiply",
+     "size": 56,
+     "colour": "#64748b",
+     "align": "center",
+     "id": "mbp-title-2"
+    }
+   ],
+   "built": "1xfj93p"
+  },
+  {
+   "id": "mbp-objective",
+   "family": "structure",
+   "title": "Learning objective",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 1400,
+     "h": 50,
+     "text": "LEARNING OBJECTIVE",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "id": "mbp-objective-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 170,
+     "w": 1400,
+     "h": 230,
+     "text": "Use partitioning and a grid to multiply a number by a number with more than one digit.",
+     "size": 60,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "mbp-objective-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 440,
+     "w": 1400,
+     "h": 380,
+     "text": "•  Explain $a \\times b$ as $a$ lots of $b$\n•  Split a lot, or the number of lots, without changing the total\n•  Use a grid to multiply and add the boxes",
+     "size": 44,
+     "colour": "#334155",
+     "id": "mbp-objective-3"
+    }
+   ],
+   "built": "14morp6"
+  },
+  {
+   "id": "mbp-stories",
+   "family": "teach",
+   "title": "Stories",
+   "brief": "Pupils write a story for each, share in pairs, and two or three contrasting ones are shown. Discussion only: do not settle whether the two are the same story. That question is picked up again in the summary.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Stories",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "mbp-stories-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 190,
+     "w": 1400,
+     "h": 80,
+     "text": "A story that fits the calculation $12 + 3$ is:",
+     "size": 46,
+     "colour": "#0f172a",
+     "id": "mbp-stories-2"
+    },
+    {
+     "kind": "text",
+     "x": 160,
+     "y": 280,
+     "w": 1340,
+     "h": 150,
+     "text": "Carol has 12 biscuits and Richard has 3 biscuits.\nAltogether Carol and Richard have $12 + 3$ biscuits.",
+     "size": 44,
+     "colour": "#64748b",
+     "id": "mbp-stories-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 470,
+     "w": 1400,
+     "h": 70,
+     "text": "Write a story that fits each calculation:",
+     "size": 50,
+     "colour": "#0f172a",
+     "bold": true,
+     "step": 1,
+     "id": "mbp-stories-4"
+    },
+    {
+     "kind": "text",
+     "x": 200,
+     "y": 570,
+     "w": 1200,
+     "h": 100,
+     "text": "a)  $12 \\times 3$",
+     "size": 72,
+     "colour": "#0f172a",
+     "bold": true,
+     "step": 1,
+     "id": "mbp-stories-5"
+    },
+    {
+     "kind": "text",
+     "x": 200,
+     "y": 680,
+     "w": 1200,
+     "h": 100,
+     "text": "b)  $3 \\times 12$",
+     "size": 72,
+     "colour": "#0f172a",
+     "bold": true,
+     "step": 1,
+     "id": "mbp-stories-6"
+    }
+   ],
+   "built": "y6tzy2"
+  },
+  {
+   "id": "mbp-meaning",
+   "family": "teach",
+   "title": "What does $a \\times b$ mean?",
+   "brief": "Fix the convention before the number lines. The same total can come from different stories.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "What does $a \\times b$ mean?",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "mbp-meaning-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 250,
+     "w": 1400,
+     "h": 140,
+     "text": "$a \\times b$ means $a$ lots of $b$",
+     "size": 84,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "mbp-meaning-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 470,
+     "w": 1400,
+     "h": 100,
+     "text": "$12 \\times 3$ is $12$ lots of $3$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 1,
+     "id": "mbp-meaning-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 610,
+     "w": 1400,
+     "h": 100,
+     "text": "$3 \\times 12$ is $3$ lots of $12$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 2,
+     "id": "mbp-meaning-4"
+    }
+   ],
+   "built": "odxyba"
+  },
+  {
+   "id": "mbp-nl-12x3",
+   "family": "teach",
+   "title": "12 lots of 3",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "12 lots of 3",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "mbp-nl-12x3-1"
+    },
+    {
+     "kind": "numberLine",
+     "x": 50,
+     "y": 220,
+     "w": 1500,
+     "h": 600,
+     "jumps": [
+      {
+       "from": 0,
+       "to": 3
+      },
+      {
+       "from": 3,
+       "to": 6
+      },
+      {
+       "from": 6,
+       "to": 9
+      },
+      {
+       "from": 9,
+       "to": 12
+      },
+      {
+       "from": 12,
+       "to": 15
+      },
+      {
+       "from": 15,
+       "to": 18
+      },
+      {
+       "from": 18,
+       "to": 21
+      },
+      {
+       "from": 21,
+       "to": 24
+      },
+      {
+       "from": 24,
+       "to": 27
+      },
+      {
+       "from": 27,
+       "to": 30
+      },
+      {
+       "from": 30,
+       "to": 33
+      },
+      {
+       "from": 33,
+       "to": 36
+      }
+     ],
+     "fill": "filled",
+     "caption": "12 × 3 = 36",
+     "staged": true,
+     "id": "mbp-nl-12x3-2"
+    }
+   ],
+   "built": "uidpjo"
+  },
+  {
+   "id": "mbp-nl-3x12",
+   "family": "teach",
+   "title": "3 lots of 12",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "3 lots of 12",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "mbp-nl-3x12-1"
+    },
+    {
+     "kind": "numberLine",
+     "x": 50,
+     "y": 220,
+     "w": 1500,
+     "h": 600,
+     "jumps": [
+      {
+       "from": 0,
+       "to": 12
+      },
+      {
+       "from": 12,
+       "to": 24
+      },
+      {
+       "from": 24,
+       "to": 36
+      }
+     ],
+     "fill": "filled",
+     "caption": "3 × 12 = 36",
+     "staged": true,
+     "id": "mbp-nl-3x12-2"
+    }
+   ],
+   "built": "1mruez1"
+  },
+  {
+   "id": "mbp-chain-3x31",
+   "family": "teach",
+   "title": "3 lots of 31",
+   "brief": "Ask: does splitting change the total? Why am I allowed to move the 30s together?",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "3 lots of 31",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "mbp-chain-3x31-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 165,
+     "w": 1400,
+     "h": 60,
+     "text": "Split each lot, then regroup.",
+     "size": 40,
+     "colour": "#64748b",
+     "id": "mbp-chain-3x31-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 260,
+     "w": 1400,
+     "h": 100,
+     "text": "$3 \\times 31 = 31 + 31 + 31$",
+     "size": 60,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "mbp-chain-3x31-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 380,
+     "w": 1400,
+     "h": 100,
+     "text": "Split each 31: $(30 + 1) + (30 + 1) + (30 + 1)$",
+     "size": 60,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 1,
+     "id": "mbp-chain-3x31-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 500,
+     "w": 1400,
+     "h": 100,
+     "text": "Move the 30s together: $30 + 30 + 30 + 1 + 1 + 1$",
+     "size": 60,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 2,
+     "id": "mbp-chain-3x31-5"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 620,
+     "w": 1400,
+     "h": 100,
+     "text": "$3 \\times 30 + 3 \\times 1$",
+     "size": 60,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 3,
+     "id": "mbp-chain-3x31-6"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 740,
+     "w": 1400,
+     "h": 100,
+     "text": "$90 + 3 = 93$",
+     "size": 60,
+     "colour": "#1e3a8a",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "bold": true,
+     "id": "mbp-chain-3x31-7"
+    }
+   ],
+   "built": "skls1p"
+  },
+  {
+   "id": "mbp-name-it",
+   "family": "discussion",
+   "title": "Discuss",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 660,
+     "h": 50,
+     "text": "DISCUSS",
+     "size": 30,
+     "colour": "#be185d",
+     "bold": true,
+     "id": "mbp-name-it-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 170,
+     "w": 660,
+     "h": 300,
+     "text": "$3 \\times (30 + 1) = 3 \\times 30 + 3 \\times 1$. A pupil writes $3 \\times (30 + 1) = 90 + 1$. What went wrong?",
+     "size": 48,
+     "colour": "#0f172a",
+     "id": "mbp-name-it-2"
+    },
+    {
+     "kind": "line",
+     "x": 800,
+     "y": 100,
+     "w": 0,
+     "h": 720,
+     "colour": "#e2e8f0",
+     "width": 4,
+     "id": "mbp-name-it-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 520,
+     "w": 660,
+     "h": 50,
+     "text": "KEY POINT",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 1,
+     "id": "mbp-name-it-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 580,
+     "w": 660,
+     "h": 260,
+     "text": "$3$ lots of $31$ means $3$ lots of $30$ and $3$ lots of $1$. Every lot is split, not just the first.",
+     "size": 44,
+     "colour": "#0f172a",
+     "bold": true,
+     "step": 1,
+     "id": "mbp-name-it-5"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 100,
+     "w": 640,
+     "h": 50,
+     "text": "QUESTION",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 2,
+     "id": "mbp-name-it-6"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 170,
+     "w": 640,
+     "h": 260,
+     "text": "How many lots of $1$ should there be? What is the correct total?",
+     "size": 52,
+     "colour": "#0f172a",
+     "step": 2,
+     "id": "mbp-name-it-7"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 520,
+     "w": 640,
+     "h": 50,
+     "text": "ANSWER",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 3,
+     "id": "mbp-name-it-8"
+    },
+    {
+     "kind": "maths",
+     "x": 860,
+     "y": 580,
+     "w": 640,
+     "h": 200,
+     "latex": "93",
+     "size": 96,
+     "colour": "#1e3a8a",
+     "align": "left",
+     "step": 3,
+     "id": "mbp-name-it-9"
+    }
+   ],
+   "built": "1d9g9uy"
+  },
+  {
+   "id": "mbp-whiteboards",
+   "family": "teach",
+   "title": "Split each lot",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 48,
+     "y": 24,
+     "w": 1504,
+     "h": 852,
+     "size": 56,
+     "items": [
+      {
+       "version": 2,
+       "id": "mbp-w1",
+       "title": "$4$ lots of $52$",
+       "tool": "multiplying-by-partitioning",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Work out $4$ lots of $52$.",
+        "$4 \\times 52 = 4 \\times 50 + 4 \\times \\Box$"
+       ],
+       "answer": [
+        "$208$"
+       ],
+       "explanation": [
+        "$4 \\times 52 = 4 \\times 50 + 4 \\times 2$",
+        "$200 + 8$",
+        "$208$"
+       ],
+       "rationale": "Split each lot, multiply each part by the number of lots, then add.",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "mbp-w2",
+       "title": "$5$ lots of $43$",
+       "tool": "multiplying-by-partitioning",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Work out $5$ lots of $43$."
+       ],
+       "answer": [
+        "$215$"
+       ],
+       "explanation": [
+        "$5 \\times 43 = 5 \\times 40 + 5 \\times 3$",
+        "$200 + 15$",
+        "$215$"
+       ],
+       "rationale": "Split each lot, multiply each part by the number of lots, then add.",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "mbp-w3",
+       "title": "$6$ lots of $38$",
+       "tool": "multiplying-by-partitioning",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "Work out $6$ lots of $38$."
+       ],
+       "answer": [
+        "$228$"
+       ],
+       "explanation": [
+        "$6 \\times 38 = 6 \\times 30 + 6 \\times 8$",
+        "$180 + 48$",
+        "$228$"
+       ],
+       "rationale": "Split each lot, multiply each part by the number of lots, then add.",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "mbp-whiteboards-1",
+     "visualiser": false
+    }
+   ],
+   "brief": "Three whiteboards, help fading: a partly written line, then nothing. The traps are 4 × 50 + 2 (forgetting 4 lots of 2) and 6 × 30 + 8 (188 not 228).",
+   "built": "imbtu7"
+  },
+  {
+   "id": "mbp-nl-12x21",
+   "family": "teach",
+   "title": "12 lots is 10 lots and 2 more",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "12 lots is 10 lots and 2 more",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "mbp-nl-12x21-1"
+    },
+    {
+     "kind": "numberLine",
+     "x": 50,
+     "y": 220,
+     "w": 1500,
+     "h": 600,
+     "jumps": [
+      {
+       "from": 0,
+       "to": 21
+      },
+      {
+       "from": 21,
+       "to": 42
+      },
+      {
+       "from": 42,
+       "to": 63
+      },
+      {
+       "from": 63,
+       "to": 84
+      },
+      {
+       "from": 84,
+       "to": 105
+      },
+      {
+       "from": 105,
+       "to": 126
+      },
+      {
+       "from": 126,
+       "to": 147
+      },
+      {
+       "from": 147,
+       "to": 168
+      },
+      {
+       "from": 168,
+       "to": 189
+      },
+      {
+       "from": 189,
+       "to": 210
+      },
+      {
+       "from": 210,
+       "to": 231,
+       "tone": "b"
+      },
+      {
+       "from": 231,
+       "to": 252,
+       "tone": "b"
+      }
+     ],
+     "fill": "filled",
+     "caption": "10 lots of 21, then 2 more lots",
+     "staged": true,
+     "id": "mbp-nl-12x21-2"
+    }
+   ],
+   "built": "wkfgcw"
+  },
+  {
+   "id": "mbp-chain-12x21",
+   "family": "teach",
+   "title": "12 lots of 21",
+   "brief": "Four statements, each in words. Ask why 12 lots is the same as 10 lots and 2 more lots (the number line on the slide before shows 10 jumps then 2 more).",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "12 lots of 21",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "mbp-chain-12x21-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 165,
+     "w": 1400,
+     "h": 60,
+     "text": "Split the lot, then split the number of lots.",
+     "size": 40,
+     "colour": "#64748b",
+     "id": "mbp-chain-12x21-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 260,
+     "w": 1400,
+     "h": 100,
+     "text": "$12 \\times 21$ is 12 lots of 21",
+     "size": 60,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "mbp-chain-12x21-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 380,
+     "w": 1400,
+     "h": 100,
+     "text": "Split each lot: $12 \\times 20 + 12 \\times 1$",
+     "size": 60,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 1,
+     "id": "mbp-chain-12x21-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 500,
+     "w": 1400,
+     "h": 100,
+     "text": "Split the lots: $10 \\times 20 + 10 \\times 1 + 2 \\times 20 + 2 \\times 1$",
+     "size": 60,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 2,
+     "id": "mbp-chain-12x21-5"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 620,
+     "w": 1400,
+     "h": 100,
+     "text": "10 lots of 20, 10 lots of 1, 2 lots of 20, 2 lots of 1",
+     "size": 60,
+     "colour": "#1e3a8a",
+     "align": "center",
+     "middle": true,
+     "step": 3,
+     "bold": true,
+     "id": "mbp-chain-12x21-6"
+    }
+   ],
+   "built": "q43zzw"
+  },
+  {
+   "id": "mbp-arrange",
+   "family": "teach",
+   "title": "Four pieces",
+   "brief": "Let pupils suggest arrangements before the grid appears on the next slide.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Four pieces",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "mbp-arrange-1"
+    },
+    {
+     "kind": "text",
+     "x": 300,
+     "y": 260,
+     "w": 500,
+     "h": 110,
+     "text": "$10$ lots of $20$",
+     "size": 52,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "mbp-arrange-2"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 260,
+     "w": 500,
+     "h": 110,
+     "text": "$10$ lots of $1$",
+     "size": 52,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "mbp-arrange-3"
+    },
+    {
+     "kind": "text",
+     "x": 300,
+     "y": 410,
+     "w": 500,
+     "h": 110,
+     "text": "$2$ lots of $20$",
+     "size": 52,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "mbp-arrange-4"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 410,
+     "w": 500,
+     "h": 110,
+     "text": "$2$ lots of $1$",
+     "size": 52,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "mbp-arrange-5"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 600,
+     "w": 1400,
+     "h": 190,
+     "text": "How could we arrange these four pieces so that we can see all of them at once?",
+     "size": 56,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 1,
+     "id": "mbp-arrange-6"
+    }
+   ],
+   "built": "1y07qvi"
+  },
+  {
+   "id": "mbp-grid-12x21",
+   "family": "teach",
+   "title": "12 lots of 21",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "12 lots of 21",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "mbp-grid-12x21-1"
+    },
+    {
+     "kind": "areaModel",
+     "x": 150,
+     "y": 170,
+     "w": 1300,
+     "h": 700,
+     "across": [
+      20,
+      1
+     ],
+     "down": [
+      10,
+      2
+     ],
+     "fill": "filled",
+     "staged": true,
+     "stages": [
+      "across",
+      "down",
+      "words",
+      "values",
+      "total",
+      "area"
+     ],
+     "id": "mbp-grid-12x21-2"
+    }
+   ],
+   "built": "1ly9uo7"
+  },
+  {
+   "id": "mbp-grid-23x14",
+   "family": "teach",
+   "title": "23 lots of 14",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "23 lots of 14",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "mbp-grid-23x14-1"
+    },
+    {
+     "kind": "areaModel",
+     "x": 150,
+     "y": 170,
+     "w": 1300,
+     "h": 700,
+     "across": [
+      10,
+      4
+     ],
+     "down": [
+      20,
+      3
+     ],
+     "fill": "structure",
+     "stages": [
+      "across",
+      "down",
+      "words",
+      "values",
+      "total"
+     ],
+     "id": "mbp-grid-23x14-2"
+    }
+   ],
+   "built": "e5wzqt"
+  },
+  {
+   "id": "mbp-book",
+   "family": "retrieval",
+   "title": "Grid method",
+   "els": [
+    {
+     "kind": "text",
+     "x": 60,
+     "y": 46,
+     "w": 1480,
+     "h": 64,
+     "text": "Use a grid to work out each one.",
+     "size": 38,
+     "colour": "#64748b",
+     "id": "mbp-book-1"
+    },
+    {
+     "kind": "grid",
+     "x": 60,
+     "y": 124,
+     "w": 1480,
+     "h": 748,
+     "bank": [],
+     "items": [
+      {
+       "version": 2,
+       "id": "mbp-b1",
+       "title": "$7 \\times 26$",
+       "tool": "multiplying-by-partitioning",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$7 \\times 26$"
+       ],
+       "answer": [
+        "$182$"
+       ],
+       "explanation": [
+        "Split 7 into $7$ and 26 into $20 + 6$.",
+        "$7 \\times 20 = 140$",
+        "$7 \\times 6 = 42$",
+        "Add the boxes: $140 + 42 = 182$"
+       ],
+       "rationale": "Split both numbers into place value, multiply each pair of parts in a grid, then add the boxes.",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "mbp-b2",
+       "title": "$24 \\times 15$",
+       "tool": "multiplying-by-partitioning",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$24 \\times 15$"
+       ],
+       "answer": [
+        "$360$"
+       ],
+       "explanation": [
+        "Split 24 into $20 + 4$ and 15 into $10 + 5$.",
+        "$20 \\times 10 = 200$",
+        "$20 \\times 5 = 100$",
+        "$4 \\times 10 = 40$",
+        "$4 \\times 5 = 20$",
+        "Add the boxes: $200 + 100 + 40 + 20 = 360$"
+       ],
+       "rationale": "Split both numbers into place value, multiply each pair of parts in a grid, then add the boxes.",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "mbp-b3",
+       "title": "$32 \\times 27$",
+       "tool": "multiplying-by-partitioning",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$32 \\times 27$"
+       ],
+       "answer": [
+        "$864$"
+       ],
+       "explanation": [
+        "Split 32 into $30 + 2$ and 27 into $20 + 7$.",
+        "$30 \\times 20 = 600$",
+        "$30 \\times 7 = 210$",
+        "$2 \\times 20 = 40$",
+        "$2 \\times 7 = 14$",
+        "Add the boxes: $600 + 210 + 40 + 14 = 864$"
+       ],
+       "rationale": "Split both numbers into place value, multiply each pair of parts in a grid, then add the boxes.",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "mbp-b4",
+       "title": "$45 \\times 36$",
+       "tool": "multiplying-by-partitioning",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$45 \\times 36$"
+       ],
+       "answer": [
+        "$1620$"
+       ],
+       "explanation": [
+        "Split 45 into $40 + 5$ and 36 into $30 + 6$.",
+        "$40 \\times 30 = 1200$",
+        "$40 \\times 6 = 240$",
+        "$5 \\times 30 = 150$",
+        "$5 \\times 6 = 30$",
+        "Add the boxes: $1200 + 240 + 150 + 30 = 1620$"
+       ],
+       "rationale": "Split both numbers into place value, multiply each pair of parts in a grid, then add the boxes.",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "mbp-b5",
+       "title": "$18 \\times 53$",
+       "tool": "multiplying-by-partitioning",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$18 \\times 53$"
+       ],
+       "answer": [
+        "$954$"
+       ],
+       "explanation": [
+        "Split 18 into $10 + 8$ and 53 into $50 + 3$.",
+        "$10 \\times 50 = 500$",
+        "$10 \\times 3 = 30$",
+        "$8 \\times 50 = 400$",
+        "$8 \\times 3 = 24$",
+        "Add the boxes: $500 + 30 + 400 + 24 = 954$"
+       ],
+       "rationale": "Split both numbers into place value, multiply each pair of parts in a grid, then add the boxes.",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "mbp-b6",
+       "title": "$214 \\times 16$",
+       "tool": "multiplying-by-partitioning",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$214 \\times 16$"
+       ],
+       "answer": [
+        "$3424$"
+       ],
+       "explanation": [
+        "Split 214 into $200 + 10 + 4$ and 16 into $10 + 6$.",
+        "$200 \\times 10 = 2000$",
+        "$200 \\times 6 = 1200$",
+        "$10 \\times 10 = 100$",
+        "$10 \\times 6 = 60$",
+        "$4 \\times 10 = 40$",
+        "$4 \\times 6 = 24$",
+        "Add the boxes: $2000 + 1200 + 100 + 60 + 40 + 24 = 3424$"
+       ],
+       "rationale": "Split both numbers into place value, multiply each pair of parts in a grid, then add the boxes.",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "cols": 3,
+     "id": "mbp-book-2",
+     "align": "center",
+     "fixed": true,
+     "size": 100
+    }
+   ],
+   "built": "1jzmaj6"
+  },
+  {
+   "id": "mbp-summary",
+   "family": "structure",
+   "title": "Summary",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 1400,
+     "h": 110,
+     "text": "Summary",
+     "size": 72,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "mbp-summary-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 260,
+     "w": 1400,
+     "h": 560,
+     "text": "•  $a \\times b$ means $a$ lots of $b$.\n•  Splitting the lot, or the number of lots, does not change the total.\n•  A grid shows every piece at once: each box is a lots-of statement.\n•  Add the boxes for the answer, which is also the area of the rectangle.\n•  Back to the start: are $12 \\times 3$ and $3 \\times 12$ the same story? Same answer, so what is the same and what is different?",
+     "size": 50,
+     "colour": "#0f172a",
+     "id": "mbp-summary-2"
+    }
+   ],
+   "built": "lr1le6"
+  }
+ ],
+ "questionVersion": 2
+}
