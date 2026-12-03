@@ -47,6 +47,8 @@ These are built into `src/decks/pieces.ts` (`LOOK`, `S.whiteboard`, `S.plainBook
 
 - **Hints are quiet.** Small and grey, never as big as the question: a tiny grey line under a number in book work (`Hint: 3 pairs`), the count in small grey brackets after a number on a whiteboard (`60 (6 pairs)`).
 - **Two numbers, one line.** A question about two numbers keeps them on one line (in the sentence, as the headings of a table, or in one expression with their counts). Each factor pair, or step, has its own line, lined up; never two pairs of one number side by side.
+- **Textbook lessons:** see `docs/design/TEXTBOOK_LESSON_DECKS.md` for the kit and the full conventions.
+- **One slide per part.** A question with parts (a), (b), (c) is one slide per part, each showing the stem and that part only, with its own working; a diagram question also opens with a slide of the whole question and the large diagram. Quickfire sets stay on one slide.
 - **Whiteboards are full-width and centred**, with the question kept short (under 170 characters, which is what the player centres), at size 56 (60 with a table), inset 48. Help climbs: partly completed, then a count, then nothing; the last whiteboard in a section has no help and a friendly number.
 - **Whiteboard numbers are bigger than book numbers**, so a factor or answer is not seen at a glance and pupils have to use the method.
 - **Book work is plain big numbers** (size 100, centred) with the instruction once at the top: nine questions, 3 × 3, six with a hint and the last three with none, beginning to stretch. The exit ticket is one question to a row.
