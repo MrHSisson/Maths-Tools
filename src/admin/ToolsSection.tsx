@@ -55,9 +55,8 @@ function ToolCard({ t, hideStrand, onOpen }: { t: ToolFacts; hideStrand?: boolea
   );
 }
 
-/** `compact`: the small feature grid. `plan`: the whole list inside the project plan (every kind of page, no review column, no big heading). */
-export function ToolsSection({ store, phone, onOpen, compact = false, plan = false }: {
-  store: NoteStore; phone: boolean; onOpen: (id: string) => void; compact?: boolean; plan?: boolean;
+export function ToolsSection({ store, phone, onOpen, compact = false }: {
+  store: NoteStore; phone: boolean; onOpen: (id: string) => void; compact?: boolean;
 }) {
   const [kind, setKind] = useState<Kind>("tool");
   const [view, setView] = useState<"list" | "matrix">(compact ? "matrix" : "list");
@@ -107,8 +106,8 @@ export function ToolsSection({ store, phone, onOpen, compact = false, plan = fal
   const colCount = 1 + COLUMNS.filter(c => cols[c.key]).length;
   const matrixCols = useMemo(() => [
     ...featureOptions.filter(f => f.key !== "tests").map(f => ({ key: f.key as string, label: f.label, hint: f.hint, has: (t: ToolFacts, _n?: Note) => !!t[f.key] })),
-    ...(compact || plan ? [] : MATRIX_NOTE_COLS).map(c => ({ key: c.key, label: c.label, hint: c.hint, has: (_t: ToolFacts, n?: Note) => c.has(n) })),
-  ], [compact, plan, featureOptions]);
+    ...(compact ? [] : MATRIX_NOTE_COLS).map(c => ({ key: c.key, label: c.label, hint: c.hint, has: (_t: ToolFacts, n?: Note) => c.has(n) })),
+  ], [compact, featureOptions]);
   const isCollapsed = (name: string) => !!name && collapsed.includes(name);
   const toggle = (name: string) => setCollapsed(p => p.includes(name) ? p.filter(x => x !== name) : [...p, name]);
   const filterCount = (strand !== "all" ? 1 : 0) + (shell !== "all" ? 1 : 0) + (avail !== "all" ? 1 : 0) + Object.values(feat).filter(Boolean).length;
@@ -126,8 +125,7 @@ export function ToolsSection({ store, phone, onOpen, compact = false, plan = fal
 
   return (
     <div>
-      {!compact && !plan && <PageHead title="Tools" sub={`${live} live · ${scoped.length - live} not live`} />}
-      {plan && <p className="mb-3 text-sm text-slate-600">{live} live · {scoped.length - live} not live</p>}
+      {!compact && <PageHead title="Tools" sub={`${live} live · ${scoped.length - live} not live`} />}
 
       <div className="mb-4 flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">

@@ -31,14 +31,6 @@ Keep the split even when a session only touches one.
 
 # Maths
 
-## 2026-12-03 — Project plan: a Tools tab
-
-- A new Tools tab lists every page on the site (teaching tools, sandboxes, games, generators, workshop pages) with live and not-live counts, search, filters by strand, shell, state and feature, a list or a feature grid, and the Teach column. Tapping a tool opens its plan card, and Back returns to the list. The grid has no Reviewed column.
-- The Features tab is unchanged.
-
-Agent: Claude Code
-Notes: Project plan Tools tab (Claude Code)
-
 ## 2026-12-03 — Project plan: no floating button
 
 - The floating plan button is gone. In Developing tools mode the plan opens from a "Project plan" item in the burger menu (landing page, maths tool shell, Decision shell), with Alt+P (which also closes it), or from a `?plan` link on any address. `/?plan` can be kept on a phone's home screen; the link is read once Developing tools is unlocked, then removed from the address.
@@ -78,7 +70,7 @@ Notes: Project plan tree consistency (Claude Code)
 
 - A card now has two labelled parts: Tasks (its own checklist, with its progress and Add task) and Sub-tree (the branches inside it, with a count and Add branch). Each shows a short message when empty.
 - Progress is a slim bar with done/total, in fixed widths so a list of them lines up; it sits under each row's title. The red open-task count and the ring are gone: open tasks read "2 tasks to do" in plain text.
-- The feature list and links at the bottom of a tool card are removed (the Features tab is unchanged).
+- A tool card keeps its green-dot "Has" grid (what the tool has and lacks). The Feature guide and Further Mechanics links that sat under it are removed; the Features tab is unchanged.
 - The panel keeps its width when a scrollbar appears or goes (`scrollbar-gutter: stable`).
 
 Agent: Claude Code

@@ -4,7 +4,9 @@ import { Link, useLocation } from "react-router-dom";
 import { chapterDeliverableIds, rollouts, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan } from "../../api/_projectPlan";
 import { useProjectPlan } from "./useProjectPlan";
+import { FEATURES, TOOLS } from "../admin/facts";
 import { ToolsSection } from "../admin/ToolsSection";
+import { Dot } from "../admin/ui";
 import { emptyStore } from "../admin/notes";
 import { PlanReference, isPlanReference } from "./PlanReference";
 import { PAGE_BG } from "../shared/colors";
@@ -505,6 +507,23 @@ function Reviews({ plan, index, save, select }: { plan: ProjectPlan; index: Plan
   </section>;
 }
 
+const toolFactsById = new Map(TOOLS.map(tool => [tool.id, tool]));
+
+/** A tool card's feature grid: a green dot for each feature the tool has, grey for each it lacks. */
+function ToolFeatures({ id }: { id: string }) {
+  const tool = toolFactsById.get(id);
+  if (!tool || tool.kind !== "tool" || tool.subject !== "GCSE Maths") return null;
+  return <section aria-label="Has" className="mt-4 rounded-xl border border-slate-200 bg-white px-3 py-2 [container-type:inline-size]">
+    <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-600">Has</h4>
+    <ul className="grid gap-x-4 text-sm text-slate-700 [@container(min-width:260px)]:grid-cols-2">
+      {FEATURES.map(feature => <li key={feature.key} className="flex min-w-0 items-center gap-2 py-1">
+        <span className="flex shrink-0"><Dot on={!!tool[feature.key]} label={feature.label} /></span>
+        <span className={tool[feature.key] ? "" : "text-slate-500"}>{feature.label}</span>
+      </li>)}
+    </ul>
+  </section>;
+}
+
 /** One labelled part of a card: a header (title, a meta figure, an action) over its own body. */
 function Part({ title, label, meta, action, children }: { title: string; label: string; meta?: ReactNode; action?: ReactNode; children: ReactNode }) {
   return <section aria-label={label} className="mt-4 overflow-hidden rounded-xl border border-slate-300 bg-white">
@@ -593,6 +612,7 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
           {branches.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} />)}
         </ul> : <p className="py-3 text-sm text-slate-600">Nothing below this card yet.</p>}
       </Part>
+      <ToolFeatures id={node.id} />
     </>}
   </section>;
 }
@@ -727,7 +747,6 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
         </div>
         <nav aria-label="Project plan views" className="flex items-center gap-x-2 overflow-x-auto">
           <button className={viewControl} aria-pressed={!selectedId && tree === "site"} onClick={() => selectTree("site")}>Site</button>
-          <button className={viewControl} aria-pressed={selectedId === "all-tools"} onClick={() => select("all-tools")}>Tools</button>
           <button className={viewControl} aria-pressed={selectedId === "all-tasks"} onClick={() => select("all-tasks")}>Tasks</button>
           <button className={viewControl} aria-pressed={!selectedId && tree === "developments"} onClick={() => selectTree("developments")}>Pathways</button>
           <button className={viewControl} aria-pressed={features} onClick={() => select("feature-tracker")}>Features</button>
@@ -756,7 +775,6 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
               {(!features || (referenceFrom.current && index.byId.has(referenceFrom.current))) && <button className="min-h-11 text-sm text-teal-800 hover:underline" onClick={() => select(referenceFrom.current)}>Back</button>}
               <PlanReference key={selectedId} view={selectedId} />
             </>
-            : selectedId === "all-tools" ? <ToolsSection plan store={matrixStore} phone={!fullscreen} onOpen={id => { if (index.byId.has(id)) select(id); }} />
             : selectedId === "all-tasks" ? <Tasks plan={plan} index={index} save={save} />
             : <ProjectMap key="map" plan={plan} index={index} select={select} save={save} expandedIds={expandedIds} toggle={toggleBranch} tree={tree} />}
         </fieldset>}
