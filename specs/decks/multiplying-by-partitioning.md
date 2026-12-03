@@ -126,3 +126,7 @@ Held back: 13 × 325 (a 2 × 3 grid) for lesson 2.
 ## Revision 4
 - Partition Q1 (4 × 52) has no scaffold. 12 × 21 chain is the four lines as written, with brackets and spacing.
 - Grids draw at a natural (smaller) size. Added a place-value slide, a 13 × 325 grid, and method names in every header. 19 slides.
+
+## Revision 5
+- 12 × 21 chain: the 10-part blue, the 2-part purple. New "Partitioning: 14 × 253" chain and "Grid method: 14 × 253" (2 × 3) slides. 21 slides.
+- Guided grid is now 23 × 18, filled in and staged. Partition Q1 is 7 × 52, no scaffold. First grid whiteboard (11 × 35) has no scaffold.

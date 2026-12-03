@@ -588,21 +588,21 @@
       {
        "version": 2,
        "id": "mbp-p1",
-       "title": "Partition $4 \\times 52$",
+       "title": "Partition $7 \\times 52$",
        "tool": "multiplying-by-partitioning",
        "level": "level1",
        "purpose": "practice",
        "format": "open",
        "question": [
-        "Partition $4 \\times 52$."
+        "Partition $7 \\times 52$."
        ],
        "answer": [
-        "$4 \\times 50 + 4 \\times 2$"
+        "$7 \\times 50 + 7 \\times 2$"
        ],
        "explanation": [
         "Split $52$ into $50 + 2$.",
-        "$4 \\times 52 = 4 \\times (50 + 2)$",
-        "$= 4 \\times 50 + 4 \\times 2$"
+        "$7 \\times 52 = 7 \\times (50 + 2)$",
+        "$= 7 \\times 50 + 7 \\times 2$"
        ],
        "rationale": "Split the larger number into its place-value parts, then multiply the single digit by each part.",
        "expectedErrors": [],
@@ -687,7 +687,7 @@
     }
    ],
    "brief": "Write the multiplication as a partition; the answer is not asked for. No scaffolding. The 3-digit question needs three terms; 6 × 305 has a zero in the tens, so there are only two.",
-   "built": "9vrr41"
+   "built": "13ofhy1"
   },
   {
    "id": "mbp-nl-12x21",
@@ -833,7 +833,7 @@
    "id": "mbp-chain-12x21",
    "family": "teach",
    "title": "Partitioning: 12 × 21",
-   "brief": "Partition the 12 first, then each product on its own line, then all four pieces together.",
+   "brief": "Partition the 12 first (blue is the 10 lots, purple the 2 lots), then each product on its own line, then all four pieces together.",
    "els": [
     {
      "kind": "text",
@@ -853,7 +853,7 @@
      "y": 250,
      "w": 1400,
      "h": 110,
-     "text": "$12 \\times 21 = (10 \\times 21) + (2 \\times 21)$",
+     "text": "$12 \\times 21 = \\textcolor{#1d4ed8}{(10 \\times 21)} + \\textcolor{#7c3aed}{(2 \\times 21)}$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
@@ -866,7 +866,7 @@
      "y": 400,
      "w": 1400,
      "h": 110,
-     "text": "$10 \\times 21 = (10 \\times 20) + (10 \\times 1)$",
+     "text": "$\\textcolor{#1d4ed8}{10 \\times 21 = (10 \\times 20) + (10 \\times 1)}$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
@@ -880,7 +880,7 @@
      "y": 520,
      "w": 1400,
      "h": 110,
-     "text": "$2 \\times 21 = (2 \\times 20) + (2 \\times 1)$",
+     "text": "$\\textcolor{#7c3aed}{2 \\times 21 = (2 \\times 20) + (2 \\times 1)}$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
@@ -894,17 +894,16 @@
      "y": 700,
      "w": 1400,
      "h": 110,
-     "text": "$12 \\times 21 = (10 \\times 20) + (10 \\times 1) + (2 \\times 20) + (2 \\times 1)$",
+     "text": "$12 \\times 21 = \\textcolor{#1d4ed8}{(10 \\times 20) + (10 \\times 1)} + \\textcolor{#7c3aed}{(2 \\times 20) + (2 \\times 1)}$",
      "size": 64,
-     "colour": "#1e3a8a",
+     "colour": "#0f172a",
      "align": "center",
      "middle": true,
      "step": 3,
-     "bold": true,
      "id": "mbp-chain-12x21-5"
     }
    ],
-   "built": "ou9ag0"
+   "built": "1ehafw2"
   },
   {
    "id": "mbp-arrange",
@@ -1043,9 +1042,9 @@
    "built": "rn5nlr"
   },
   {
-   "id": "mbp-grid-23x14",
+   "id": "mbp-grid-23x18",
    "family": "teach",
-   "title": "Grid method: 23 × 14",
+   "title": "Grid method: 23 × 18",
    "els": [
     {
      "kind": "text",
@@ -1053,11 +1052,11 @@
      "y": 60,
      "w": 1400,
      "h": 100,
-     "text": "Grid method: 23 × 14",
+     "text": "Grid method: 23 × 18",
      "size": 64,
      "colour": "#0f172a",
      "bold": true,
-     "id": "mbp-grid-23x14-1"
+     "id": "mbp-grid-23x18-1"
     },
     {
      "kind": "areaModel",
@@ -1067,13 +1066,14 @@
      "h": 730,
      "across": [
       10,
-      4
+      8
      ],
      "down": [
       20,
       3
      ],
-     "fill": "structure",
+     "fill": "filled",
+     "staged": true,
      "stages": [
       "across",
       "down",
@@ -1081,10 +1081,160 @@
       "values",
       "total"
      ],
-     "id": "mbp-grid-23x14-2"
+     "id": "mbp-grid-23x18-2"
     }
    ],
-   "built": "ojcvkm"
+   "built": "1p38yzz"
+  },
+  {
+   "id": "mbp-chain-14x253",
+   "family": "teach",
+   "title": "Partitioning: 14 × 253",
+   "brief": "Partition the 253 into three, then split the 14 inside each product (blue is the 10, purple the 4), then all six pieces together.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Partitioning: 14 × 253",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "mbp-chain-14x253-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 190,
+     "w": 1400,
+     "h": 110,
+     "text": "$14 \\times 253 = (14 \\times 200) + (14 \\times 50) + (14 \\times 3)$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "mbp-chain-14x253-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 300,
+     "w": 1400,
+     "h": 110,
+     "text": "$14 \\times 200 = \\textcolor{#1d4ed8}{(10 \\times 200)} + \\textcolor{#7c3aed}{(4 \\times 200)}$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 1,
+     "id": "mbp-chain-14x253-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 400,
+     "w": 1400,
+     "h": 110,
+     "text": "$14 \\times 50 = \\textcolor{#1d4ed8}{(10 \\times 50)} + \\textcolor{#7c3aed}{(4 \\times 50)}$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 2,
+     "id": "mbp-chain-14x253-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 500,
+     "w": 1400,
+     "h": 110,
+     "text": "$14 \\times 3 = \\textcolor{#1d4ed8}{(10 \\times 3)} + \\textcolor{#7c3aed}{(4 \\times 3)}$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 3,
+     "id": "mbp-chain-14x253-5"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 610,
+     "w": 1400,
+     "h": 110,
+     "text": "$14 \\times 253 = \\textcolor{#1d4ed8}{(10 \\times 200)} + \\textcolor{#7c3aed}{(4 \\times 200)} + \\textcolor{#1d4ed8}{(10 \\times 50)}$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "id": "mbp-chain-14x253-6"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 715,
+     "w": 1400,
+     "h": 110,
+     "text": "$\\quad + \\textcolor{#7c3aed}{(4 \\times 50)} + \\textcolor{#1d4ed8}{(10 \\times 3)} + \\textcolor{#7c3aed}{(4 \\times 3)}$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "id": "mbp-chain-14x253-7"
+    }
+   ],
+   "built": "nziznk"
+  },
+  {
+   "id": "mbp-grid-14x253",
+   "family": "teach",
+   "title": "Grid method: 14 × 253",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Grid method: 14 × 253",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "mbp-grid-14x253-1"
+    },
+    {
+     "kind": "areaModel",
+     "x": 60,
+     "y": 150,
+     "w": 1480,
+     "h": 730,
+     "across": [
+      200,
+      50,
+      3
+     ],
+     "down": [
+      10,
+      4
+     ],
+     "fill": "filled",
+     "staged": true,
+     "stages": [
+      "across",
+      "down",
+      "products",
+      "values",
+      "total"
+     ],
+     "id": "mbp-grid-14x253-2"
+    }
+   ],
+   "built": "t485oh"
   },
   {
    "id": "mbp-grid-13x325",
@@ -1154,8 +1304,7 @@
        "purpose": "practice",
        "format": "open",
        "question": [
-        "Use a grid to work out $11 \\times 35$.",
-        "$11 = 10 + 1$ and $35 = 30 + 5$"
+        "Use a grid to work out $11 \\times 35$."
        ],
        "answer": [
         "$385$"
@@ -1233,7 +1382,7 @@
     }
    ],
    "brief": "Whiteboards before the book work: 11 × 35 with the partitions written, then 25 × 34 and 47 × 38 with none (47 × 38 has carries when the boxes are added).",
-   "built": "17okd5u"
+   "built": "yft27f"
   },
   {
    "id": "mbp-book",

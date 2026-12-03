@@ -76,29 +76,30 @@ function bookQ(id: string, a: number, b: number): CuratedQuestion {
   };
 }
 
-const partitions = [partitionQ(`${P}-p1`, 4, 52, false), partitionQ(`${P}-p2`, 5, 43, false), partitionQ(`${P}-p3`, 8, 247, false), partitionQ(`${P}-p4`, 6, 305, false)];
-must(partitions.map((q) => q.answer[0]).join("|") === "$4 \\times 50 + 4 \\times 2$|$5 \\times 40 + 5 \\times 3$|$8 \\times 200 + 8 \\times 40 + 8 \\times 7$|$6 \\times 300 + 6 \\times 5$", "partitions");
-const gridWbs = [gridWbQ(`${P}-g1`, 11, 35, true), gridWbQ(`${P}-g2`, 25, 34, false), gridWbQ(`${P}-g3`, 47, 38, false)];
+const partitions = [partitionQ(`${P}-p1`, 7, 52, false), partitionQ(`${P}-p2`, 5, 43, false), partitionQ(`${P}-p3`, 8, 247, false), partitionQ(`${P}-p4`, 6, 305, false)];
+must(partitions.map((q) => q.answer[0]).join("|") === "$7 \\times 50 + 7 \\times 2$|$5 \\times 40 + 5 \\times 3$|$8 \\times 200 + 8 \\times 40 + 8 \\times 7$|$6 \\times 300 + 6 \\times 5$", "partitions");
+const gridWbs = [gridWbQ(`${P}-g1`, 11, 35, false), gridWbQ(`${P}-g2`, 25, 34, false), gridWbQ(`${P}-g3`, 47, 38, false)];
 must(gridWbs.map((q) => q.answer[0]).join() === "$385$,$850$,$1786$", "grid whiteboards");
 const book = [bookQ(`${P}-b1`, 7, 26), bookQ(`${P}-b2`, 24, 15), bookQ(`${P}-b3`, 32, 27), bookQ(`${P}-b4`, 45, 36), bookQ(`${P}-b5`, 19, 53), bookQ(`${P}-b6`, 214, 16)];
 must(book.map((q) => q.answer[0]).join() === "$182$,$360$,$864$,$1620$,$1007$,$3424$", "book answers");
-const guided = { across: [10, 4], down: [20, 3] };   // 23 × 14, filled in by the class
-must(sum(guided.across) * sum(guided.down) === 322, "23 x 14");
-must(sum(parts(325)) * sum(parts(13)) === 4225 && [74, 358, 406].every((n) => sum(parts(n)) === n), "13 x 325 and the place-value rows");
+const guided = { across: [10, 8], down: [20, 3] };   // 23 × 18, filled in by the class
+must(sum(guided.across) * sum(guided.down) === 414, "23 x 18");
+must(sum(parts(325)) * sum(parts(13)) === 4225 && sum(parts(253)) * sum(parts(14)) === 3542 && [74, 358, 406].every((n) => sum(parts(n)) === n), "13 x 325 and the place-value rows");
 must(9 * 42 === 378 && 9 * 40 + 9 * 2 === 378 && 9 * 40 + 2 === 362, "the try-it error");
 must(12 * 21 === 252 && 10 * 21 + 2 * 21 === 252 && 10 * 20 + 10 * 1 + 2 * 20 + 2 * 1 === 252, "12 x 21");
 
 assertFreshNumbers({
-  worked: [3, 31, 12, 21, 10, 20, 2, 1, 9, 40, 13, 325, 74, 358, 406],
-  sections: { partitions, "grid whiteboards": [...gridWbs, bookQ("x-guided", 23, 14)], "book work": book },
+  worked: [3, 31, 12, 21, 10, 20, 2, 1, 9, 40, 13, 325, 74, 358, 406, 14, 253, 200, 50, 4],
+  sections: { partitions, "grid whiteboards": [...gridWbs, bookQ("x-guided", 23, 18)], "book work": book },
 });
 
 // ---------- the slides ----------
+const B = (x: string) => `\\textcolor{#1d4ed8}{${x}}`, V = (x: string) => `\\textcolor{#7c3aed}{${x}}`;   // the two middle parts, blue and purple
 /** A worked chain of maths lines: each row is one click (the first is there when the slide opens). `ys` places the rows (a gap groups them). */
 const chain = (id: string, title: string, rows: string[], brief: string, ys?: number[]): Slide =>
   makeSlide(id, "teach", title, [
     ...titleEls(title),
-    ...rows.map((r, i) => t(100, ys?.[i] ?? 250 + i * 130, 1400, 110, r, 64, { align: "center", middle: true, ...(i > 0 ? { step: i } : {}), ...(i === rows.length - 1 && i > 0 ? { bold: true, colour: blue } : {}) })),
+    ...rows.flatMap((row, i) => row.split("\n").map((r, j) => t(100, (ys?.[i] ?? 250 + i * 130) + j * 105, 1400, 110, r, 64, { align: "center", middle: true, ...(i > 0 ? { step: i } : {}), ...(i === rows.length - 1 && i > 0 && !r.includes("textcolor") ? { bold: true, colour: blue } : {}) }))),
   ], brief);
 
 const checkpointPng = `data:image/png;base64,${readFileSync(join(process.cwd(), "specs/decks/_assets/stories-checkpoint.png")).toString("base64")}`;
@@ -168,11 +169,11 @@ const slides: Slide[] = [
 
   splitLine,
   chain(`${P}-chain-12x21`, "Partitioning: 12 × 21", [
-    "$12 \\times 21 = (10 \\times 21) + (2 \\times 21)$",
-    "$10 \\times 21 = (10 \\times 20) + (10 \\times 1)$",
-    "$2 \\times 21 = (2 \\times 20) + (2 \\times 1)$",
-    "$12 \\times 21 = (10 \\times 20) + (10 \\times 1) + (2 \\times 20) + (2 \\times 1)$",
-  ], "Partition the 12 first, then each product on its own line, then all four pieces together.", [250, 400, 520, 700]),
+    `$12 \\times 21 = ${B("(10 \\times 21)")} + ${V("(2 \\times 21)")}$`,
+    `$${B("10 \\times 21 = (10 \\times 20) + (10 \\times 1)")}$`,
+    `$${V("2 \\times 21 = (2 \\times 20) + (2 \\times 1)")}$`,
+    `$12 \\times 21 = ${B("(10 \\times 20) + (10 \\times 1)")} + ${V("(2 \\times 20) + (2 \\times 1)")}$`,
+  ], "Partition the 12 first (blue is the 10 lots, purple the 2 lots), then each product on its own line, then all four pieces together.", [250, 400, 520, 700]),
 
   makeSlide(`${P}-arrange`, "teach", "Partitioning: four pieces", [
     ...titleEls("Partitioning: four pieces"),
@@ -180,7 +181,15 @@ const slides: Slide[] = [
     t(100, 600, 1400, 190, "How could we arrange these four pieces so that we can see all of them at once?", 56, { align: "center", middle: true, step: 1 }),
   ], "Let pupils suggest arrangements before the grid appears on the next slide."),
   S.areaModel(`${P}-grid-12x21`, "Grid method: 12 × 21", [20, 1], [10, 2], "filled", true),
-  S.areaModel(`${P}-grid-23x14`, "Grid method: 23 × 14", guided.across, guided.down, "structure", false),
+  S.areaModel(`${P}-grid-23x18`, "Grid method: 23 × 18", guided.across, guided.down, "filled", true),
+  chain(`${P}-chain-14x253`, "Partitioning: 14 × 253", [
+    "$14 \\times 253 = (14 \\times 200) + (14 \\times 50) + (14 \\times 3)$",
+    `$14 \\times 200 = ${B("(10 \\times 200)")} + ${V("(4 \\times 200)")}$`,
+    `$14 \\times 50 = ${B("(10 \\times 50)")} + ${V("(4 \\times 50)")}$`,
+    `$14 \\times 3 = ${B("(10 \\times 3)")} + ${V("(4 \\times 3)")}$`,
+    `$14 \\times 253 = ${B("(10 \\times 200)")} + ${V("(4 \\times 200)")} + ${B("(10 \\times 50)")}$\n$\\quad + ${V("(4 \\times 50)")} + ${B("(10 \\times 3)")} + ${V("(4 \\times 3)")}$`,
+  ], "Partition the 253 into three, then split the 14 inside each product (blue is the 10, purple the 4), then all six pieces together.", [190, 300, 400, 500, 610]),
+  S.areaModel(`${P}-grid-14x253`, "Grid method: 14 × 253", [200, 50, 3], [10, 4], "filled", true),
   S.areaModel(`${P}-grid-13x325`, "Grid method: 13 × 325", [300, 20, 5], [10, 3], "filled", true),
   S.whiteboard(`${P}-grid-whiteboards`, "Grid method", gridWbs, "Whiteboards before the book work: 11 × 35 with the partitions written, then 25 × 34 and 47 × 38 with none (47 × 38 has carries when the boxes are added).", {}),
 
