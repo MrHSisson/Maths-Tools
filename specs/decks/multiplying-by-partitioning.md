@@ -93,10 +93,10 @@ No calculators; practice kept light (one short whiteboard set, one guided grid, 
 | 7 | 3 lots of 31 chain | Split, regroup, 90 + 3 = 93 |
 | 8 | Discuss: 3 × (30 + 1) = 90 + 1 | Erroneous version |
 | 9 | Whiteboards: 4 lots of 52 (line part written), 5 lots of 43, 6 lots of 38 | 208, 215, 228 |
-| 10 | Number line: 21 lots is 20 lots and 1 more | Static, last jump in a second colour |
-| 11 | 21 lots of 12 chain | Four lots-of statements in words |
-| 12 | Four pieces: how could we arrange them? | Prompt on a click |
-| 13 | Area model, 21 lots of 12 | Six clicks: top, side, meanings, values, total, area |
+| 10 | Number line: 12 lots is 10 lots and 2 more | 12 jumps of 21, one per click, the last two in a second colour (changed from 21 lots of 12, which needed 21 jumps) |
+| 11 | 12 lots of 21 chain | Split each lot (20 + 1), then the lots (10 + 2); four lots-of statements in words |
+| 12 | Four pieces: 10 lots of 20, 10 lots of 1, 2 lots of 20, 2 lots of 1 | Prompt on a click |
+| 13 | Area model, 12 lots of 21 (side 10, 2; top 20, 1; boxes 200, 10, 40, 2 = 252) | Six clicks: top, side, meanings, values, total, area |
 | 14 | Area model, 23 lots of 14, Structure only | 322; the class fills it in on whiteboards |
 | 15 | Independent grid work (book work, 3 × 2) | Answers on demand |
 | 16 | Summary | Ends by returning to "same story?" |

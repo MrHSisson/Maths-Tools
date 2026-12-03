@@ -69,7 +69,7 @@ const gridQ = { across: [10, 4], down: [20, 3] };   // 23 lots of 14
 must(sum(gridQ.across) * sum(gridQ.down) === 322, "23 x 14");
 
 assertFreshNumbers({
-  worked: [3, 31, 12, 21, 10, 20, 2],
+  worked: [3, 31, 12, 21, 10, 20, 2, 1],
   sections: { "split the lot": [...whiteboards, bookQ("x-grid-1", 23, 14)], "book work": book },
 });
 
@@ -123,20 +123,20 @@ const slides: Slide[] = [
     "How many lots of $1$ should there be? What is the correct total?", "93"),
   S.whiteboard(`${P}-whiteboards`, "Split each lot", whiteboards, "Three whiteboards, help fading: a partly written line, then nothing. The traps are 4 × 50 + 2 (forgetting 4 lots of 2) and 6 × 30 + 8 (188 not 228).", { }),
 
-  S.numberLine(`${P}-nl-21x12`, "21 lots is 20 lots and 1 more", [...repeatedJumps(12, 20), { from: 240, to: 252, tone: "b" as const }], "20 lots of 12, then 1 more lot", "filled", false),
-  chain(`${P}-chain-21x12`, "21 lots of 12", "Split the lot, then split the number of lots.", [
-    "$21 \\times 12$ is 21 lots of 12",
-    "Split each lot: $21 \\times 10 + 21 \\times 2$",
-    "Split the lots: $20 \\times 10 + 1 \\times 10 + 20 \\times 2 + 1 \\times 2$",
-    "20 lots of 10, 1 lot of 10, 20 lots of 2, 1 lot of 2",
-  ], "Four statements, each in words. Ask why 21 lots is the same as 20 lots and one more lot (the number line shows 20 jumps then one more)."),
+  S.numberLine(`${P}-nl-12x21`, "12 lots is 10 lots and 2 more", [...repeatedJumps(21, 10), ...repeatedJumps(21, 2).map((j) => ({ from: j.from + 210, to: j.to + 210, tone: "b" as const }))], "10 lots of 21, then 2 more lots"),
+  chain(`${P}-chain-12x21`, "12 lots of 21", "Split the lot, then split the number of lots.", [
+    "$12 \\times 21$ is 12 lots of 21",
+    "Split each lot: $12 \\times 20 + 12 \\times 1$",
+    "Split the lots: $10 \\times 20 + 10 \\times 1 + 2 \\times 20 + 2 \\times 1$",
+    "10 lots of 20, 10 lots of 1, 2 lots of 20, 2 lots of 1",
+  ], "Four statements, each in words. Ask why 12 lots is the same as 10 lots and 2 more lots (the number line on the slide before shows 10 jumps then 2 more)."),
 
   makeSlide(`${P}-arrange`, "teach", "Four pieces", [
     ...titleEls("Four pieces"),
-    ...["$20$ lots of $10$", "$20$ lots of $2$", "$1$ lot of $10$", "$1$ lot of $2$"].map((s, i) => t(300 + (i % 2) * 560, 260 + Math.floor(i / 2) * 150, 500, 110, s, 52, { bold: true, align: "center", middle: true })),
+    ...["$10$ lots of $20$", "$10$ lots of $1$", "$2$ lots of $20$", "$2$ lots of $1$"].map((s, i) => t(300 + (i % 2) * 560, 260 + Math.floor(i / 2) * 150, 500, 110, s, 52, { bold: true, align: "center", middle: true })),
     t(100, 600, 1400, 190, "How could we arrange these four pieces so that we can see all of them at once?", 56, { align: "center", middle: true, step: 1 }),
   ], "Let pupils suggest arrangements before the grid appears on the next slide."),
-  S.areaModel(`${P}-grid-21x12`, "21 lots of 12", [10, 2], [20, 1], "filled", true, ["across", "down", "words", "values", "total", "area"]),
+  S.areaModel(`${P}-grid-12x21`, "12 lots of 21", [20, 1], [10, 2], "filled", true, ["across", "down", "words", "values", "total", "area"]),
   S.areaModel(`${P}-grid-23x14`, "23 lots of 14", gridQ.across, gridQ.down, "structure", false),
 
   S.plainBook(`${P}-book`, book, 3, "Use a grid to work out each one.", "Grid method"),
