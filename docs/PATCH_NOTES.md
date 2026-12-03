@@ -31,6 +31,18 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-03 — Simplex decks: ideas first, working kept
+
+- **Non-standard deck** (`lp-simplex-not-origin`): two new slides, **Why not a negative right-hand side?** (a slack is what is left over, so it cannot be below zero; a negative means a limit is already broken) and **Why an equation has no slack** (3x + 2y = 17: no slack means nothing for the row to read at the start, it says 0 = 17, so pivot in that row first). The equality graph slide now follows the tool's method (first pivot in the row with no slack). 23 slides.
+- The deck is framed as the simplex's **two jobs: get onto the region, then climb**. The first pivot is the same move as every other, with a different aim (be allowed, not higher).
+- Harry asked for the working back after a first, lighter pass: both pivot choices, the row operations, the step tables, the two-signals slide, the lower-bound algebra and its second slide are all restored. Each restored slide now leads with its idea in the subtitle.
+- Later the same day (Harry): a **"The pivot, marked in the table"** slide sits between choosing the entry and the first pivot, and "Moving onto the region" now shows just the new table (the row operations are gone, so the two tables show the change). Two new slides, **An equation as two limits** (2x + 3y = 17 is 2x + 3y ≤ 17 together with 2x + 3y ≥ 17) and **Why that is allowed** (the two shaded sides share only the line), come before the no-slack slides.
+- The non-standard deck now follows the sub-tool's levels: lower bound (Level 1), ≥ limit then minimise (Level 2), equation (Level 3), then the checklist. Objective, summary and checklist reordered to match.
+- **Simplex algorithm deck** (`lp-simplex-process`): back to 18 slides, working as before, with idea-led subtitles ("The pivot rewrites every equation from the new corner", "Same question, new table").
+
+Agent: Claude Code
+Notes: Planner Build Log block "Simplex decks: ideas first, working kept (Claude Code)"; decks `lp-simplex-not-origin` and `lp-simplex-process`.
+
 ## 2026-12-03 — Lesson brief to deck, in one command
 
 - A Lesson Brief (the format in `docs/design/templates/TEXTBOOK_LESSON_SPEC_TEMPLATE.md`) now builds straight into a deck: `npm run deck -- build specs/decks/<id>.brief.md`. `specs/decks/briefToDeck.ts` parses the brief and builds each slide with the shared kit, picks every size itself, then runs the real layout check and rebuilds any slide that spills or overlaps with more room.
@@ -52,6 +64,23 @@ Notes: Claude Code — brief-to-deck converter (not yet in the planner Build Log
 Agent: Claude Code
 Notes: Claude Code — trig modelling deck (not yet in the planner Build Log)
 
+## 2026-12-02 — Composite shapes and the trapezium recap in one deck
+
+- The Composite shapes deck now includes the trapezium recap lesson: parts of a trapezium, why the formula works, a model, two practice shapes (right-angled, and on its side) and a find-the-mistakes slide, placed before the whiteboards that combine trapezia with other shapes. 26 slides.
+- The objective and summary mention the trapezium formula, and the small tags above question slides are gone across the deck. Edits made in the editor (the title) are kept.
+- The separate recap deck is superseded; its build script now shares the helpers with the main one.
+
+Agent: Claude Code
+Notes: Plan in `specs/decks/composite-shapes.md` (Revision 12); no Build Log block yet.
+
+## 2026-12-02 — Collecting Like Terms question variety and contrast
+
+- Varied the order and number of terms in the independent practice. Added two-digit coefficients in later questions and kept the opening coefficient boxes.
+- Removed the lettered stage prefixes from the deck and worksheet. Teaching captions and textbook worksheet labels and notes use dark ink.
+
+Agent: Codex
+Notes: Collecting Like Terms question variety and contrast (Codex)
+
 ## 2026-12-01 — Spotting Like Terms bridge lesson
 
 - Expanded the bridge between Identifying Like Terms and Collecting Like Terms. Read the notation first, then model and practise the variable, power and coefficient checks separately.
@@ -66,6 +95,23 @@ Notes: Claude Code — trig modelling deck (not yet in the planner Build Log)
 
 Agent: Codex
 Notes: Codex — Three lesson deck snapshots (Maths Tools — Build Log)
+
+## 2026-12-01 — Decks push themselves when built
+
+- `npm run deck -- build` now pushes the finished deck to the shared copy, so a new or rebuilt deck is there to open with no separate step. `--no-push` skips it; with no `DEVELOPING_TOOLS_API_KEY` it says so and carries on; a failed push leaves the built file in place. A deck that already exists is merged from its pulled base, as with `push`; one with no base is not overwritten. Publishing is unchanged.
+- The deck CLI now starts itself again with `NODE_USE_ENV_PROXY=1` when a proxy is configured. Node's `fetch` ignored the proxy, so in a cloud session the key was never added and every request was a 401.
+
+Agent: Claude Code
+Notes: No Build Log block yet.
+
+## 2026-12-01 — Composite shapes: recap and trapezia deck
+
+- New deck `composite-shapes-recap` (22 slides) for a 60-minute follow-up to Composite shapes: a 20-minute recap (recall grid, the three steps, add and subtract models with one question each, the sloping-side trap), 20 minutes on the area of a trapezium, then the existing worksheet.
+- The trapezium part names a, b and h, shows why the formula works (a second copy turned over makes a parallelogram of base a + b), models the four lines of working, then practises it upright, right-angled and on its side, a find-the-mistakes slide (sloping side as the height, no halving) and one trapezium inside a composite shape.
+- The deck reuses the first lesson's builders and its pinned picture worksheet (so the same sheet prints). `composite-shapes.build.ts` now exports its builders; `composite-shapes-art.ts` has an optional `bounds` so a build-up of pictures shares one frame. The original deck builds unchanged.
+
+Agent: Claude Code
+Notes: Plan in `specs/decks/composite-shapes-recap.md`; no Build Log block yet.
 
 ## 2026-12-01 — Collecting Like Terms deck
 

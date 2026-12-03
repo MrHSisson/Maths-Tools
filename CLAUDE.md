@@ -109,7 +109,7 @@ Prioritise real development, but be deliberate about token use. Two things domin
 
 Each Claude Code session works on its own freshly created branch (e.g. `claude/<session-name>`), branched from an up-to-date `main`. Never push directly to `main`.
 
-**Requirement: when a push or deck update changes what can be seen on the site (a page, a tool, a deck), end the reply with the preview link(s) for Harry** (branch Vercel preview, the direct page link, and for a deck its live deck link). Details and how to look them up are in `AGENTS.md` ("Send Harry the preview link after any push that changes what can be seen"). Docs, rules, skills and other changes nothing on the live site shows need no link. If a preview is still building, say so.
+**Requirement: when a push or deck update changes what can be seen on the site, end the reply with the right link for Harry.** Code changed: the branch Vercel preview (and the direct page link). Only a deck changed: its deck link on the published site (say working or published copy), no preview. Docs, rules, skills and tests need no link. Details are in `AGENTS.md` ("Which link to send"). If a preview is still building, say so.
 
 ### The cycle for each session
 
