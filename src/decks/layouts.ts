@@ -5,6 +5,8 @@ import type { BarModelData } from "../shared/barModel";
 import { splitPrimes } from "../shared/venn";
 import { BOX_H, BOX_W, LIST_W, PAL_H } from "./vennLayout";
 import { autoTree, type TreeNode, type TreeReveal } from "../shared/factorTree";
+import type { AreaStage } from "../shared/areaModel";
+import { repeatedJumps, type NumberLineJump } from "../shared/numberLine";
 import type { RatioTableSpec, BoardGrid, VennCard, VennLine, CuratedQuestion, DeckElement, DeckFamily, FillMode, GeneratorPreset, Slide } from "./types";
 
 export const INK = "#0f172a";
@@ -154,6 +156,21 @@ export const factorTreeSlide = (id: string, title = "Factor tree", tree: TreeNod
     { kind: "factorTree", x: 70, y: 150, w: 1460, h: 720, tree, fill, ...(staged ? { staged } : {}), ...(reveal.length ? { reveal } : {}), ...(help ? { strip: true, rules: true } : {}) },
   ]);
 
+/** The area model (grid method): `across` is the number along the top split into parts, `down` the number down the side (a × b is a lots of b: the side is the lots).
+ *  Staged, one click each for the top, the side, what each box means, each box's value and the total (`area` adds the same as an area). */
+export const areaModelSlide = (id: string, title = "Area model", across: number[] = [10, 2], down: number[] = [20, 1], fill: FillMode = "filled", staged = true, stages: AreaStage[] = ["across", "down", "products", "values", "total"]) =>
+  make(id, "teach", title, [
+    text(100, 60, 1400, 100, title, 64, { bold: true }),
+    { kind: "areaModel", x: 60, y: 150, w: 1480, h: 730, across, down, fill, ...(staged ? { staged, stages } : { stages }) },
+  ]);
+
+/** A number line with jumps (repeated addition): one jump per click, the number it lands on with it, then the caption on the last. */
+export const numberLineSlide = (id: string, title = "Number line", jumps: NumberLineJump[] = repeatedJumps(3, 12), caption = "", fill: FillMode = "filled", staged = true) =>
+  make(id, "teach", title, [
+    text(100, 60, 1400, 100, title, 64, { bold: true }),
+    { kind: "numberLine", x: 50, y: 220, w: 1500, h: 600, jumps, fill, ...(caption ? { caption } : {}), ...(staged ? { staged } : {}) },
+  ]);
+
 /** The graph of sin x restricted to -π/2 ≤ x ≤ π/2, reflected in y = x and separated into y = arcsin x: four clicks (restrict, mirror line, fold, separate). */
 export const inverseTrigSlide = (id: string, fn: "sin" | "cos" | "tan" = "sin", title = `Inverse of ${fn} x`) =>
   make(id, "teach", title, [
@@ -264,6 +281,8 @@ export const LAYOUTS: { key: string; label: string; family: DeckFamily; group?: 
   { key: "venn-row", label: "Four Venns in a row", family: "teach", use: "Four small prime-tile Venns side by side (a to d) to read: the HCF line under each on a click.", make: (id) => vennRowSlide(id, "HCF: read the Venn", [[12, 18], [10, 15], [8, 12], [9, 18]].map(([a, b]) => { const r = splitPrimes(a, b); const mk = (xs: number[], region: "left" | "middle" | "right"): VennCard[] => xs.map((n) => ({ text: String(n), tile: true, region })); return { left: String(a), right: String(b), cards: [...mk(r.left, "left"), ...mk(r.middle, "middle"), ...mk(r.right, "right")] }; }), ["hcf"]) },
   { key: "inverse-graph", label: "Inverse graph", family: "teach", use: "The graph of sin x restricted to −π/2 ≤ x ≤ π/2, then reflected in y = x and separated into y = arcsin x, as an animation over four clicks.", make: (id) => inverseTrigSlide(id, "sin") },
   { key: "factor-tree", label: "Factor tree", family: "teach", use: "A factor tree: each number splits in two until every branch ends in a circled prime; built a split at a time, with the primes as a product, a tally and the index form on later clicks. Filled in / Structure only / Blank.", make: (id) => factorTreeSlide(id) },
+  { key: "area-model", label: "Area model (grid method)", family: "teach", use: "A grid for multiplying by partitioning: one number split across the top, the other down the side (a × b is a lots of b), every box its row part times its column part; a click each for the top, the side, what each box means, its value and the total. Filled in / Structure only / Blank.", make: (id) => areaModelSlide(id, "21 lots of 12") },
+  { key: "number-line", label: "Number line with jumps", family: "teach", use: "A number line from 0 with one jump per click and the number it lands on: repeated addition, such as 12 jumps of 3.", make: (id) => numberLineSlide(id, "12 jumps of 3", repeatedJumps(3, 12), "12 lots of 3") },
   { key: "ratio-table", label: "Ratio table", family: "teach", use: "A ratio table to model on: headings, a row per step and the factor between rows; Filled in / Structure only / Blank, or one row per click.", make: (id) => ratioTableSlide(id) },
   { key: "bar-model", label: "Bar model", family: "teach", use: "Boxes in coloured parts with braces for the parts and the total; Filled in / Structure only / Blank, or one step per click.", make: (id) => barSlide(id) },
   { key: "practice", group: "Questions", label: "Fixed question set", family: "practice", use: "Write a set of questions for this slide’s skill, with answers and generator-consistent working.", make: (id) => skillSlide(id) },

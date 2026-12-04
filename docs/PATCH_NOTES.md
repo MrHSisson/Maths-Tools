@@ -53,6 +53,14 @@ Notes: Planner Build Log block "Simplex decks: ideas first, working kept (Claude
 Agent: Claude Code
 Notes: Claude Code — brief-to-deck converter (not yet in the planner Build Log)
 
+## 2026-12-03 — Area model and number line as deck slide pieces
+
+- Two new slide pieces for decks: the **area model** (grid method: one number across the top, one down the side, every box its row part times its column part, "20 lots of 10") and the **number line with jumps** (repeated addition, one jump per click, the number it lands on with it). Both lay out at full size from the first click and fade things in, share the Filled in / Structure only / Blank control, and have layouts, builder entries (`S.areaModel`, `S.numberLine`), editor panels, deck checks and tests.
+- Built for the Multiplying by partitioning lesson (`specs/decks/multiplying-by-partitioning.md`); no deck content yet. Merge this code first, then push the deck.
+
+Agent: Claude Code
+Notes: Plan in `specs/decks/multiplying-by-partitioning.md`; no Build Log block yet.
+
 ## 2026-12-02 — Modelling with Trigonometric Functions deck
 
 - Ported Harry's VBA lesson (Chapter 7 Section 3, Deck7_Lesson1) to a 30-slide deck: retrieval starter, Key Point 7.8, Worked Examples 7.7, 7.9, 7.10 and 7.11, a reflected-cosine example, the Ferris wheel, board work and goal slides, homework direction.
