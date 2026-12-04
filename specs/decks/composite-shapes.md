@@ -117,3 +117,7 @@ On worksheet questions 4 and 5 the parallelogram's perpendicular height is drawn
 ## Revision 11 (Harry's feedback, 2026-11-24)
 
 Worksheet question 5: a larger parallelogram (base 10, height 8, slant 2) with a square cut out (side 4). One edge of the square is labelled and all four are marked with a dash to show they are equal (`ticks` in `composite-shapes-art.ts`). Area 80 − 16 = 64. Worksheet answers: 63, 87, 78, 84, 64, 81, 54, 50.
+
+## Revision 12 (Harry's feedback, 2026-12-02): the recap lesson folded in
+
+The follow-up recap lesson (`composite-shapes-recap`) is now part of this deck. Its trapezium block sits after the subtracting set and before the composite-with-trapezia whiteboards (M4, D1, D2): parts of a trapezium (a, b, h), why the formula works (two copies make a parallelogram), a model (14, 8, 4: 44), a right-angled one (11, 8, 4: 38), one on its side (10, 4, 6: 42) and the two-pupil mistakes slide (Ali: sloping side as the height; Beth: no half). The objective and summary gain the trapezium formula. The small tag above each question ("A · 1", "MODEL") is gone from every question slide. 26 slides; about 75 minutes, so it runs across two lessons. The helpers moved into `composite-shapes.build.ts`; `composite-shapes-recap.build.ts` imports them and stays as the way to rebuild the separate recap deck, which is superseded.

@@ -10,6 +10,8 @@ import { pictureSheetProblems } from "./pictureSheet";
 import { SIEVE_PRIMES } from "../shared/numberGrid";
 import { regionsOf, tileProblems } from "./vennLayout";
 import { treeProblems } from "../shared/factorTree";
+import { areaProblems } from "../shared/areaModel";
+import { numberLineProblems } from "../shared/numberLine";
 import { isTimerMinutes } from "./timerMath";
 import katex from "katex";
 import { barProblems } from "../shared/barModel";
@@ -124,6 +126,15 @@ export async function checkDeckContent(deck: DeckDef): Promise<DeckReport> {
         for (const p of treeProblems(el.tree)) problems.push(`${where}: ${p}`);
         if (el.staged && (el.fill ?? "filled") !== "filled") warnings.push(`${where}: a staged factor tree starts as Filled in, or its clicks show nothing`);
         if ((el.reveal?.length ?? 0) > 0 && !el.staged) warnings.push(`${where}: the clicks after the last split (${el.reveal!.join(", ")}) only come one at a time when the tree is staged`);
+      }
+      if (el.kind === "areaModel") {
+        for (const p of areaProblems(el.across, el.down, el.stages)) problems.push(`${where}: ${p}`);
+        if (el.staged && (el.fill ?? "filled") !== "filled") warnings.push(`${where}: a staged area model starts as Filled in, or its clicks show nothing`);
+      }
+      if (el.kind === "numberLine") {
+        for (const p of numberLineProblems(el.jumps, el.max)) problems.push(`${where}: ${p}`);
+        if (el.caption) checkMaths(where, el.caption);
+        if (el.staged && (el.fill ?? "filled") !== "filled") warnings.push(`${where}: a staged number line starts as Filled in, or its clicks show nothing`);
       }
       if (el.kind === "bar") {
         for (const p of barProblems(el.bar)) problems.push(`${where}: ${p}`);

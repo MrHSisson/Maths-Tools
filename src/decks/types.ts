@@ -4,6 +4,8 @@ import type { CuratedQuestion } from "../../api/_questions";
 export type { CuratedQuestion } from "../../api/_questions";
 import type { BarModelData } from "../shared/barModel";
 import type { TreeNode, TreeReveal } from "../shared/factorTree";
+import type { AreaStage } from "../shared/areaModel";
+import type { NumberLineJump } from "../shared/numberLine";
 import type { AnyQuestion } from "../shared";
 import type { TextbookSheet } from "./textbookSheet";
 import type { BookSheet } from "./bookSheet";
@@ -126,6 +128,13 @@ export type DeckElement = Box & (
   | { kind: "visualiser" }
   /** The graph of sin x (restricted to -π/2 ≤ x ≤ π/2), cos x (0 ≤ x ≤ π) or tan x (-π/2 < x < π/2), reflected in y = x and separated into its inverse, as an animation: four clicks (restrict, mirror line, fold, separate). */
   | { kind: "inverseTrig"; fn: "sin" | "cos" | "tan" }
+  /** The area model (grid method): `across` is the number along the top split into parts, `down` the number down the side (a × b is a lots of b: the side is the lots, the top the size of each). Every box is
+   *  its row part times its column part. `fill`: Filled in (per `stages`), Structure only (the numbers split and the empty boxes to fill) or Blank (the empty grid). `staged` brings in one stage per click
+   *  (`stages`, in order; default across, down, words, values, total). `proportional` draws each box's sides to scale (with a floor). `size` scales the whole model (1 by default); it draws at its own natural size, centred in the element. */
+  | { kind: "areaModel"; across: number[]; down: number[]; fill?: FillMode; staged?: boolean; stages?: AreaStage[]; proportional?: boolean; size?: number }
+  /** A number line from 0 with a jump arc for each of `jumps` (repeated addition: 12 jumps of 3). `staged` brings in one jump per click, its landing number with it, and the caption on the last. `fill`:
+   *  Filled in, Structure only (the line with its numbers, no jumps, to draw on) or Blank (the line alone). */
+  | { kind: "numberLine"; jumps: NumberLineJump[]; max?: number; fill?: FillMode; staged?: boolean; caption?: string; labelEvery?: number; size?: number }
   | { kind: "factorTree"; tree: TreeNode; fill?: FillMode; staged?: boolean; reveal?: TreeReveal[]; strip?: boolean; rules?: boolean }
   /** Hand-writing on a slide, drawn with the editor's Pen: one full-slide layer per slide (x 0, y 0, the whole canvas), strokes in slide units. */
   | { kind: "ink"; strokes: InkStroke[] }
