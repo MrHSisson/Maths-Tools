@@ -220,6 +220,7 @@
    "tests": true,
    "about": true,
    "decks": [
+    "standard-form-mul-div",
     "standard-form"
    ],
    "skillLinks": false,
@@ -557,7 +558,10 @@
    "printBasket": false,
    "tests": true,
    "about": true,
-   "decks": [],
+   "decks": [
+    "collecting-like-terms-practice",
+    "like-terms-bridge"
+   ],
    "skillLinks": false,
    "representations": [],
    "spec": true
@@ -1222,6 +1226,7 @@
    "tests": true,
    "about": true,
    "decks": [
+    "composite-shapes-recap",
     "composite-shapes",
     "year7-rectilinear-area"
    ],
