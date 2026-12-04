@@ -4842,6 +4842,10 @@
    ],
    "changes": [
     {
+     "date": "2026-12-04",
+     "title": "Simplex: Make It Feasible stages, and a clearer first pivot"
+    },
+    {
      "date": "2026-11-29",
      "title": "Simplex: 4 × 4 back in Is it practical? (Level 3 only)"
     },
@@ -4856,10 +4860,6 @@
     {
      "date": "2026-11-28",
      "title": "Graphical linear programming (DD2) built, dev-gated; Formulating and the Simplex Algorithm go live"
-    },
-    {
-     "date": "2026-11-22",
-     "title": "The Simplex Algorithm: engine, designed numbers and four sub-tools (chunks S0 to S5), not live"
     }
    ]
   },

@@ -499,3 +499,30 @@ describe("maths in the working is typeset", () => {
     }
   });
 });
+
+describe("Make it feasible (Non-standard problems)", () => {
+  const stages: Array<[SxKind, string]> = [["feasible", "feasible start"], ["feasiblePlus", "one more iteration"]];
+  for (const [kind] of stages) for (const [level, extra] of [[2, { forms: ["ge"] }], [1, { forms: ["lower"], method: "rows" }], [3, { forms: ["eq"], method: "rows" }]] as Array<[number, Partial<SxOptions>]>) {
+    it(`${kind} at Level ${level} is only asked of a start that needs a pivot, and ends at the right tableau`, () => {
+      withSeededRandom(11, () => {
+        for (let i = 0; i < 15; i++) {
+          const q = generateSimplex(level, OPT(kind, { nonStandard: true, ...extra }));
+          const run = runSpec(q.data.spec);
+          const starts = run.iters.filter((x) => x.start).length;
+          expect(starts).toBeGreaterThan(0);
+          expect(q.data.at).toBe(starts + (kind === "feasiblePlus" ? 1 : 0));
+          const steps = solveSimplex({ kind: "", level, sx: q.data, prompt: q.prompt, answer: { text: q.answerText }, matrixMode: "off" } as unknown as DecisionProblem);
+          expect(steps.length).toBeGreaterThan(0);
+          // the tableau the working ends at has no negative right-hand side
+          const end = run.tabs[q.data.at];
+          expect(end.rows.slice(1).every((r) => r[r.length - 1][0] >= 0)).toBe(true);
+        }
+      });
+    });
+  }
+  it("a start that needs no pivot (a minimise) is never drawn for it", () => {
+    withSeededRandom(5, () => {
+      for (let i = 0; i < 30; i++) expect(generateSimplex(2, OPT("feasible", { nonStandard: true, forms: ["min", "ge"] })).data.startForm).toBe("ge");
+    });
+  });
+});

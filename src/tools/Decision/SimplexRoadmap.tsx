@@ -97,7 +97,7 @@ const STAGES: Stage[] = [
       { label: "Non-standard: An equality", sub: "Level 3", href: href("forms", 3), group: "Each starting form on its own" },
       { label: "Lower bound as a row", sub: "Level 1, Method: Use As Rows", href: href("forms", 1, { sxForms: "lower", sxMethod: "rows" }), group: "A second method" },
       { label: "Equality as a row", sub: "Level 3, Method: Use As Rows", href: href("forms", 3, { sxMethod: "rows" }), group: "A second method" },
-      { label: "Non-standard: first pivot", sub: "Level 2: a negative right-hand side", href: href("forms", 2, { sxThrough: "pivot", sxForms: "ge" }), group: "The start, and back again" },
+      { label: "Non-standard: make it feasible", sub: "Level 2: a negative right-hand side", href: href("forms", 2, { sxStage2: "feasible", sxForms: "ge" }), group: "The start, and back again" },
       { label: "Read a tableau", sub: "Level 2: the problem the tableau shows", href: href("interpret", 2), group: "The start, and back again" },
     ],
     deck: DECK_ORIGIN, deckTitle: "The deck: when the origin is not allowed", deckBlurb: "Why a ≥ limit cuts the origin off, the first pivot onto the region, minimising by maximising −C, a lower bound and an equality",

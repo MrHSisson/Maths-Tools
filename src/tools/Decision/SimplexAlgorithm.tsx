@@ -33,7 +33,9 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   // Non-standard problems: each level is its own change of form, set up or solved. (Level 1 a lower bound, Level 2 a minimise or a ≥ constraint, Level 3 an equality.)
   const nonStandard = key === "forms";
   // Solve can stop after one iteration (a pivot question); Non-standard problems can stop at the set-up or the first pivot
-  const kind: SxKind = nonStandard ? (o.sxThrough === "setup" ? "setup" : o.sxThrough === "pivot" ? "pivot" : "solve") : key === "solve" && o.sxWork === "one" ? "pivot" : key === "interpret" && level === 2 ? "reverse" : (key as SxKind);
+  // the "make it feasible" stages are offered only where the start needs a pivot, so the option is absent (never seen here) everywhere else
+  const stage = nonStandard ? (o.sxStage1 ?? o.sxStage2 ?? o.sxStage3) : undefined;
+  const kind: SxKind = nonStandard ? (stage === "feasible" ? "feasible" : stage === "plus" ? "feasiblePlus" : "solve") : key === "solve" && o.sxWork === "one" ? "pivot" : key === "interpret" && level === 2 ? "reverse" : (key as SxKind);
   const changes = nonStandard;
   const FORMS_BY_LEVEL: Record<number, string[]> = { 1: ["lower"], 2: ["min", "ge"], 3: ["eq"] };
   const levelForms = FORMS_BY_LEVEL[level] ?? ["ge"];
@@ -58,7 +60,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
     startAt: key === "solve" && (startTicks.length === 2 ? Math.random() < 0.5 : startTicks[0] === "later") ? "later" : "initial",
     method: o.sxMethod === "rows" ? "rows" : "substitute",
     context: contexts,
-    pivotGiven: o.sxPivot === "given" || o.sxPivotF === "given",
+    pivotGiven: o.sxPivot === "given",
     whole: key === "solve" && o.sxWhole === "on",
     wholeMethods: ticked(key === "solve" ? o.sxWholeMS : o.sxWholeM, "points"),
     alwaysFractional: o.sxWholeType === "fractional",
@@ -133,11 +135,6 @@ const OPTIONS: ShellOption[] = [
     choices: [{ value: "choose", label: "Student Chooses" }, { value: "given", label: "Pivot Given" }],
   },
   {
-    key: "sxPivotF", label: "Pivot", info: "Whether the student chooses the first pivot (the column, the θ-values, the row) or is told the pivot and only carries out the row operations.",
-    forSubTools: ["forms"], when: { key: "sxThrough", values: ["pivot"] }, defaultFor: () => "choose",
-    choices: [{ value: "choose", label: "Student Chooses" }, { value: "given", label: "Pivot Given" }],
-  },
-  {
     key: "sxForms", label: "Starting Form", info: "What has to change before the simplex algorithm can start. Level 2 has two: a minimise (maximise P = −C) and a ≥ constraint (a negative right-hand side to start). Tick either or both and each question draws one. Level 1 is always a lower bound (y ≥ 4) and Level 3 is always an equality.",
     forSubTools: ["forms"], forLevels: [2], multi: true, defaultFor: () => "min,ge",
     choices: [
@@ -145,11 +142,17 @@ const OPTIONS: ShellOption[] = [
       { value: "ge", label: "A ≥ Constraint", sub: "multiply by −1" },
     ],
   },
-  {
-    key: "sxThrough", label: "Work Through", info: "How far through the simplex algorithm the question goes.",
-    forSubTools: ["forms"], defaultFor: () => "solve",
-    choices: [{ value: "solve", label: "To The Optimum" }, { value: "pivot", label: "First Pivot" }, { value: "setup", label: "Set Up Only" }],
-  },
+  // Make It Feasible exists only where the start is not feasible, so it is one option per level, each shown only while its own condition holds:
+  // Level 1 and Level 3 when the lower bound or equality is kept as rows (Method), Level 2 when a ≥ constraint can be drawn (Starting Form)
+  ...[
+    { key: "sxStage1", level: 1, when: { key: "sxMethod", values: ["rows"] } },
+    { key: "sxStage2", level: 2, when: { key: "sxForms", values: ["ge"] } },
+    { key: "sxStage3", level: 3, when: { key: "sxMethod", values: ["rows"] } },
+  ].map(({ key, level, when }): ShellOption => ({
+    key, label: "Work Through", info: "How far through the question goes. Make It Feasible sets up the tableau and carries out the pivot that makes every right-hand side non-negative, because the origin is not a feasible start. Then One Pivot adds one more iteration of the algorithm. This is offered only where the start really does need that pivot.",
+    forSubTools: ["forms"], forLevels: [level], when, defaultFor: () => "solve",
+    choices: [{ value: "solve", label: "To The Optimum" }, { value: "feasible", label: "Make It Feasible" }, { value: "plus", label: "Make It Feasible, Then One Pivot" }],
+  })),
   {
     key: "sxMethod", label: "Method", info: "How a lower bound and an equality are handled. Substitute And Split: a lower bound y ≥ 4 becomes Y = y − 4, and an equality becomes a ≤ and a ≥ constraint. Use As Rows: y ≥ 4 is one more constraint (−y ≤ −4, a negative right-hand side to start), and an equation goes in as a row with no slack variable, with the first pivot in that row. The answer is the same either way.",
     forSubTools: ["forms"], forLevels: [1, 3], defaultFor: () => "substitute",
