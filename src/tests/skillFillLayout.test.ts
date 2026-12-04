@@ -32,3 +32,10 @@ describe("skill print question words", () => {
     expect(html).toContain('class="task"');
   });
 });
+
+describe("answers page speed", () => {
+  it("never puts the answers in a multi-column box (a long working split across its pages made printing take many seconds)", () => {
+    const html = skillSheetHtml("T", [{ prompt: "Q", answer: "x", working: "<b>w</b>" }], { papers: false, layout: { perPage: true, fill: true, space: "dots" } });
+    expect(html).not.toMatch(/\.answers[.a-z]*\s*\{\s*columns:\s*1\b/);
+  });
+});

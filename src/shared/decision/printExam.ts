@@ -67,8 +67,8 @@ const CSS = `
   .skillq.fill .lpgrid .l { text-align: right; } .skillq.fill .lpgrid .wide { grid-column: 1 / -1; } .skillq.fill .lpgrid .dim { color: #64748b; }
   .skillq.fill .qcard .skillfig { grid-column: 2; margin-top: 3mm; font-size: 12pt; }
   .answers { columns: 2; column-gap: 10mm; }
-  .answers.wide { columns: 1; }
-  .answers.perpage { columns: 1; } .answers.perpage .a { break-after: page; break-inside: auto; } .answers.perpage .a:last-child { break-after: auto; }
+  .answers.wide { columns: auto; }   /* not "columns: 1": that is still a multi-column box, and splitting a long working across its pages made a 30-question answers page take 20 s to print */
+  .answers.perpage { columns: auto; } .answers.perpage .a { break-after: page; break-inside: auto; } .answers.perpage .a:last-child { break-after: auto; }
   .answers .working { margin-top: 2mm; font-size: 10.5pt; }
   .answers.wide .a { break-inside: auto; margin-bottom: 6mm; }
   .answers .a { break-inside: avoid; margin-bottom: 3mm; display: grid; grid-template-columns: 9mm 1fr; }
