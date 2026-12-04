@@ -31,6 +31,28 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-03 — Simplex decks: ideas first, working kept
+
+- **Non-standard deck** (`lp-simplex-not-origin`): two new slides, **Why not a negative right-hand side?** (a slack is what is left over, so it cannot be below zero; a negative means a limit is already broken) and **Why an equation has no slack** (3x + 2y = 17: no slack means nothing for the row to read at the start, it says 0 = 17, so pivot in that row first). The equality graph slide now follows the tool's method (first pivot in the row with no slack). 23 slides.
+- The deck is framed as the simplex's **two jobs: get onto the region, then climb**. The first pivot is the same move as every other, with a different aim (be allowed, not higher).
+- Harry asked for the working back after a first, lighter pass: both pivot choices, the row operations, the step tables, the two-signals slide, the lower-bound algebra and its second slide are all restored. Each restored slide now leads with its idea in the subtitle.
+- Later the same day (Harry): a **"The pivot, marked in the table"** slide sits between choosing the entry and the first pivot, and "Moving onto the region" now shows just the new table (the row operations are gone, so the two tables show the change). Two new slides, **An equation as two limits** (2x + 3y = 17 is 2x + 3y ≤ 17 together with 2x + 3y ≥ 17) and **Why that is allowed** (the two shaded sides share only the line), come before the no-slack slides.
+- The non-standard deck now follows the sub-tool's levels: lower bound (Level 1), ≥ limit then minimise (Level 2), equation (Level 3), then the checklist. Objective, summary and checklist reordered to match.
+- **Simplex algorithm deck** (`lp-simplex-process`): back to 18 slides, working as before, with idea-led subtitles ("The pivot rewrites every equation from the new corner", "Same question, new table").
+
+Agent: Claude Code
+Notes: Planner Build Log block "Simplex decks: ideas first, working kept (Claude Code)"; decks `lp-simplex-not-origin` and `lp-simplex-process`.
+
+## 2026-12-03 — Lesson brief to deck, in one command
+
+- A Lesson Brief (the format in `docs/design/templates/TEXTBOOK_LESSON_SPEC_TEMPLATE.md`) now builds straight into a deck: `npm run deck -- build specs/decks/<id>.brief.md`. `specs/decks/briefToDeck.ts` parses the brief and builds each slide with the shared kit, picks every size itself, then runs the real layout check and rebuilds any slide that spills or overlaps with more room.
+- Tested on the trig modelling brief: 31 slides, no problems after one automatic round. Added `Answer:` lines for quickfire parts, a one-sentence-a-line question card, and kit pieces for Key Point, Key Point rows and homework.
+- `npm run deck -- push` and `pull` now work from a cloud session (Node's fetch is pointed at the session proxy, which adds the site's key); no more curl workaround.
+- Parser test in `src/tests/briefToDeck.test.ts`. The `textbook-lesson` skill and the guide describe the one-command route.
+
+Agent: Claude Code
+Notes: Claude Code — brief-to-deck converter (not yet in the planner Build Log)
+
 ## 2026-12-03 — Area model and number line as deck slide pieces
 
 - Two new slide pieces for decks: the **area model** (grid method: one number across the top, one down the side, every box its row part times its column part, "20 lots of 10") and the **number line with jumps** (repeated addition, one jump per click, the number it lands on with it). Both lay out at full size from the first click and fade things in, share the Filled in / Structure only / Blank control, and have layouts, builder entries (`S.areaModel`, `S.numberLine`), editor panels, deck checks and tests.
@@ -38,6 +60,17 @@ Keep the split even when a session only touches one.
 
 Agent: Claude Code
 Notes: Plan in `specs/decks/multiplying-by-partitioning.md`; no Build Log block yet.
+
+## 2026-12-02 — Modelling with Trigonometric Functions deck
+
+- Ported Harry's VBA lesson (Chapter 7 Section 3, Deck7_Lesson1) to a 30-slide deck: retrieval starter, Key Point 7.8, Worked Examples 7.7, 7.9, 7.10 and 7.11, a reflected-cosine example, the Ferris wheel, board work and goal slides, homework direction.
+- The six supplied pictures (graphs for 7.9, find a, b and m, horizontal shift, 7.10, plus the circle and Ferris wheel diagrams) are embedded as images. Worked examples show working a line per click; board work shows its answers a part per click.
+- Styled to match the PowerPoint build: small centred title with a Mandatory or Support pill, the question in a bordered card, the working centred a line per click, Key Point cards with a blue header band, and picture slides with the caption in a card at the bottom. Plain white paper. Each diagram question is two slides: the question and diagram together, then the same with the diagram smaller and the working building up beside it. A question with parts (a), (b), (c) is one slide per part, each with its own working (the quickfire starter, Values and Worked Example 7.7 stay single). Filed under A-Level > Maths.
+- Rechecked every answer in the original working; no errors found. Build script: `specs/decks/trig-modelling-1.build.ts`. Content and layout checks pass.
+- The look and helpers are now a shared kit, `specs/decks/textbookLesson.ts`, with the standing way to build a lesson from textbook screenshots in `docs/design/TEXTBOOK_LESSON_DECKS.md` (linked from CLAUDE.md and LESSON_STYLE.md).
+
+Agent: Claude Code
+Notes: Claude Code — trig modelling deck (not yet in the planner Build Log)
 
 ## 2026-12-02 — Composite shapes and the trapezium recap in one deck
 
