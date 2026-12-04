@@ -1,11 +1,12 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowRight, ChevronDown, ChevronRight, Home, Maximize2, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { chapterDeliverableIds, rollouts, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan, type TaskList } from "../../api/_projectPlan";
 import { useProjectPlan } from "./useProjectPlan";
 import { FEATURES, TOOLS } from "../admin/facts";
 import { ToolsSection } from "../admin/ToolsSection";
+import { DecksSection } from "../admin/DecksSection";
 import { Dot } from "../admin/ui";
 import { emptyStore } from "../admin/notes";
 import { PlanReference, isPlanReference } from "./PlanReference";
@@ -26,6 +27,16 @@ const viewControl = "min-h-11 shrink-0 whitespace-nowrap border-b-2 border-trans
 const menuAction = "flex min-h-11 w-full items-center gap-2 rounded-md px-2 text-left text-sm font-medium hover:bg-slate-100";
 
 type Save = (plan: ProjectPlan) => Promise<boolean>;
+
+/** the views of the full-screen plan: the three lists that open a card beside them, and the two wide ones */
+type FsView = "site" | "developments" | "tasks" | "features" | "decks";
+const fsNav: { view: FsView; label: string; Icon: typeof MapIcon }[] = [
+  { view: "site", label: "Site", Icon: MapIcon },
+  { view: "developments", label: "Pathways", Icon: ListChecks },
+  { view: "tasks", label: "Tasks", Icon: LayoutGrid },
+  { view: "features", label: "Features", Icon: Sparkles },
+  { view: "decks", label: "Decks", Icon: Presentation },
+];
 
 function indexPlan(nodes: PlanNode[]) {
   const deckItems = descendants(nodes, "project:decks");
@@ -690,6 +701,28 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
   const positions = useRef(new Map<string, number>());
   const viewKey = `${pageKey}:${tree}:${selectedId ?? "overview"}`;
   const [expandedIds, setExpandedIds] = useState<ReadonlySet<string>>(() => new Set());
+  const [fsView, setFsView] = useState<FsView>("site");
+  const wasFullscreen = useRef(false);
+
+  // Side panel and full screen are one panel in two shapes, so what you were looking at carries over: the same list, the same open card.
+  useEffect(() => {
+    if (fullscreen === wasFullscreen.current) return;
+    wasFullscreen.current = fullscreen;
+    if (fullscreen) {
+      setFsView(features ? "features" : selectedId === "all-tasks" ? "tasks" : tree);
+      if (features) setTrackerOpened(true);
+      return;
+    }
+    if (fsView === "site" || fsView === "developments") setTree(fsView);
+    if (!selected) select(fsView === "tasks" ? "all-tasks" : fsView === "features" ? "feature-tracker" : null);
+  }, [fullscreen]); // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: runs only when the panel changes between side panel and full screen, reading the view it was in at that moment
+
+  function openFsView(next: FsView) {
+    setFsView(next);
+    if (next === "site" || next === "developments") { setTree(next); if (selectedId && !selected) select(null); }
+    else if (next === "features") { setTrackerOpened(true); select("feature-tracker"); }
+    else if (selectedId && !selected) select(null);
+  }
 
   function toggleBranch(id: string) {
     setExpandedIds(current => {
@@ -742,37 +775,14 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [open, setOpen, fullscreen, setFullscreen]);
 
-  return <div className="print:hidden">
-    {open && <aside id="project-plan-panel" aria-label="Project plan"
-      className={`fixed inset-y-0 left-0 z-[2010] flex w-full flex-col ${panelWidth ? "" : "bg-slate-50 shadow-lift"}`}
-      style={panelWidth ? { width: panelWidth, backgroundColor: PAGE_BG } : undefined}>
-      <header className="border-b border-slate-200 bg-white px-3 sm:px-4">
-        <div className="flex items-center gap-1 pt-1">
-          <h2 className="mr-auto text-lg font-semibold">Project plan</h2>
-          {pathname !== "/" && <Link to="/" className={iconButton} aria-label="Site home"><Home size={17} /></Link>}
-          {canDock && <button type="button" className={iconButton}
-            aria-label={fullscreen ? "Return to side panel" : "Expand Project Plan to full screen"}
-            title={fullscreen ? "Return to side panel" : "Full screen"}
-            onClick={() => setFullscreen(!fullscreen)}>{fullscreen ? <Minimize2 size={17} /> : <Maximize2 size={17} />}</button>}
-          <button ref={closeButton} className={iconButton} aria-label="Close project plan" onClick={() => {
-            setOpen(false);
-              }}><X size={19} /></button>
-        </div>
-        <nav aria-label="Project plan views" className="flex items-center gap-x-2 overflow-x-auto">
-          <button className={viewControl} aria-pressed={!selectedId && tree === "site"} onClick={() => selectTree("site")}>Site</button>
-          <button className={viewControl} aria-pressed={selectedId === "all-tasks"} onClick={() => select("all-tasks")}>Tasks</button>
-          <button className={viewControl} aria-pressed={!selectedId && tree === "developments"} onClick={() => selectTree("developments")}>Pathways</button>
-          <button className={viewControl} aria-pressed={features} onClick={() => select("feature-tracker")}>Features</button>
-          {hereId && <button className={`${viewControl} ml-auto`} aria-pressed={selectedId === hereId} onClick={() => select(hereId)}>{hereId === tool?.id ? "This tool" : "This sub-tool"}</button>}
-        </nav>
-      </header>
+  const sideBody = (
       <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 [scrollbar-gutter:stable] sm:px-4" key={pathname}>
         {error && <div role="alert" className="mb-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm">
           {error} <button className="ml-1 underline" onClick={reload}>Reload plan</button>
         </div>}
         {!plan && !error && <p role="status" className="text-sm text-slate-600">Loading project plan…</p>}
         {saving && <p role="status" className="mb-2 text-xs text-slate-600">Saving…</p>}
-        {plan && <fieldset disabled={saving || loadFailed} className={`min-w-0 ${fullscreen ? "mx-auto w-full max-w-5xl" : ""}`}>
+        {plan && <fieldset disabled={saving || loadFailed} className="min-w-0">
           {features && <nav aria-label="Feature views" className="mb-3 flex gap-2 border-b border-slate-200">
             {featureViews.map(view => <button key={view.id} type="button" className={viewControl}
               aria-pressed={selectedId === view.id} onClick={() => select(view.id)}>{view.label}</button>)}
@@ -790,6 +800,77 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
             : <ProjectMap key="map" plan={plan} index={index} select={select} save={save} expandedIds={expandedIds} toggle={toggleBranch} tree={tree} />}
         </fieldset>}
       </div>
+  );
+  const openCard = (id: string) => { setFsView("site"); setTree("site"); select(id); };
+  const fullBody = (
+    <div className="flex min-h-0 flex-1">
+      <nav aria-label="Project plan sections" className="flex w-48 shrink-0 flex-col gap-1 border-r border-slate-200 bg-white p-3">
+        {fsNav.map(({ view, label, Icon }) => <button key={view} type="button" aria-current={fsView === view ? "page" : undefined} onClick={() => openFsView(view)}
+          className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold ${fsView === view ? "bg-slate-100 text-teal-900" : "text-slate-600 hover:bg-slate-50"}`}>
+          <Icon size={18} aria-hidden />{label}
+        </button>)}
+        {tool && hereId && <button type="button" className="mt-auto flex min-h-11 items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-teal-800 hover:bg-teal-50"
+          onClick={() => { setFsView("site"); setTree("site"); select(hereId); }}>{hereId === tool.id ? "This tool" : "This sub-tool"}</button>}
+      </nav>
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        {error && <div role="alert" className="m-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm">
+          {error} <button className="ml-1 underline" onClick={reload}>Reload plan</button>
+        </div>}
+        {!plan && !error && <p role="status" className="p-4 text-sm text-slate-600">Loading project plan…</p>}
+        {saving && <p role="status" className="px-4 pt-2 text-xs text-slate-600">Saving…</p>}
+        {plan && <fieldset disabled={saving || loadFailed} className="flex min-h-0 min-w-0 flex-1">
+          {(fsView === "site" || fsView === "developments" || fsView === "tasks") && <>
+            <div className="min-h-0 w-[26rem] max-w-[40%] shrink-0 overflow-y-auto border-r border-slate-200 p-4 [scrollbar-gutter:stable]">
+              {fsView === "tasks" ? <Tasks plan={plan} index={index} save={save} />
+                : <ProjectMap key={fsView} plan={plan} index={index} select={select} save={save} expandedIds={expandedIds} toggle={toggleBranch} tree={fsView} />}
+            </div>
+            <div className="min-h-0 min-w-0 flex-1 overflow-y-auto p-5 [scrollbar-gutter:stable]">
+              {selected
+                ? <div className="mx-auto max-w-3xl"><NodeDetail key={selected.id} node={selected} index={index} plan={plan} save={save} select={select} back={() => select(null)} expandedIds={expandedIds} toggle={toggleBranch} close={() => setOpen(false)} /></div>
+                : <p className="mt-16 text-center text-sm text-slate-500">Choose a card on the left to open it here.</p>}
+            </div>
+          </>}
+          {fsView === "features" && <div className="min-h-0 min-w-0 flex-1 overflow-y-auto p-5 [scrollbar-gutter:stable]">
+            <nav aria-label="Feature views" className="mb-3 flex gap-2 border-b border-slate-200">
+              {featureViews.map(view => <button key={view.id} type="button" className={viewControl}
+                aria-pressed={selectedId === view.id} onClick={() => select(view.id)}>{view.label}</button>)}
+            </nav>
+            {trackerOpened && <section hidden={selectedId !== "feature-tracker"} className="space-y-2">
+              <ToolsSection store={matrixStore} phone={false} onOpen={openCard} />
+            </section>}
+            {isPlanReference(selectedId) && <PlanReference key={selectedId} view={selectedId} />}
+          </div>}
+          {fsView === "decks" && <div className="min-h-0 min-w-0 flex-1 overflow-y-auto p-5 [scrollbar-gutter:stable]"><DecksSection /></div>}
+        </fieldset>}
+      </div>
+    </div>
+  );
+
+  return <div className="print:hidden">
+    {open && <aside id="project-plan-panel" aria-label="Project plan"
+      className={`fixed inset-y-0 left-0 z-[2010] flex w-full flex-col ${panelWidth || fullscreen ? "" : "bg-slate-50 shadow-lift"}`}
+      style={panelWidth ? { width: panelWidth, backgroundColor: PAGE_BG } : fullscreen ? { backgroundColor: PAGE_BG } : undefined}>
+      <header className="border-b border-slate-200 bg-white px-3 sm:px-4">
+        <div className="flex items-center gap-1 pt-1">
+          <h2 className="mr-auto text-lg font-semibold">Project plan</h2>
+          {pathname !== "/" && <Link to="/" className={iconButton} aria-label="Site home"><Home size={17} /></Link>}
+          {canDock && <button type="button" className={iconButton}
+            aria-label={fullscreen ? "Return to side panel" : "Expand Project Plan to full screen"}
+            title={fullscreen ? "Return to side panel" : "Full screen"}
+            onClick={() => setFullscreen(!fullscreen)}>{fullscreen ? <Minimize2 size={17} /> : <Maximize2 size={17} />}</button>}
+          <button ref={closeButton} className={iconButton} aria-label="Close project plan" onClick={() => {
+            setOpen(false);
+              }}><X size={19} /></button>
+        </div>
+        {!fullscreen && <nav aria-label="Project plan views" className="flex items-center gap-x-2 overflow-x-auto">
+          <button className={viewControl} aria-pressed={!selectedId && tree === "site"} onClick={() => selectTree("site")}>Site</button>
+          <button className={viewControl} aria-pressed={selectedId === "all-tasks"} onClick={() => select("all-tasks")}>Tasks</button>
+          <button className={viewControl} aria-pressed={!selectedId && tree === "developments"} onClick={() => selectTree("developments")}>Pathways</button>
+          <button className={viewControl} aria-pressed={features} onClick={() => select("feature-tracker")}>Features</button>
+          {hereId && <button className={`${viewControl} ml-auto`} aria-pressed={selectedId === hereId} onClick={() => select(hereId)}>{hereId === tool?.id ? "This tool" : "This sub-tool"}</button>}
+        </nav>}
+      </header>
+      {fullscreen ? fullBody : sideBody}
       {panelWidth > 0 && <PanelDivider width={panelWidth} min={minWidth} max={maxWidth} onResize={onResize} />}
     </aside>}
   </div>;

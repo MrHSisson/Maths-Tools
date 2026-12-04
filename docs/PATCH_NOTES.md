@@ -62,6 +62,16 @@ Branch `claude/zen-dijkstra-u6n644`. Area: `src/shared/decision/lpSimplexGen.ts`
 Agent: Claude Code
 Notes: Build Log block not yet written.
 
+## 2026-12-04 — Project plan: full screen is the dashboard's layout
+
+- Full screen now has a left menu (Site, Pathways, Tasks, Features, Decks), the list in the middle and the open card beside it, instead of one centred column.
+- Features is the full tools matrix and Decks is the decks overview, both only in full screen. Choosing a tool in the matrix opens its card beside the Site tree.
+- The side panel and full screen are one panel in two shapes: expanding keeps the list you were on and the card you had open, and returning to the side panel does the same.
+- The side panel stays the quick one: Now, tasks and the card.
+
+Agent: Claude Code
+Notes: Build Log block not yet written (planner tools unavailable this session)
+
 ## 2026-12-04 — Project plan: cards hold Fixes and Progressions, Now replaces Pinned, review requests removed
 
 - A card now has two lists, **Fixes** (something wrong here) and **Progressions** (something to build or improve here), each with its own tick progress and its own "Add" button. A task with no list (every existing one) shows under Progressions. A task's menu can move it to the other list.
