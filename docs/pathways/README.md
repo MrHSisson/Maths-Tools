@@ -4,7 +4,7 @@ A **pathway** is a large development: something that needs a new environment, or
 
 **Route a pathway follows:** idea → building → rolling out → done. A paused or not-doing pathway sits outside the route, with a reason.
 
-**File shape** (the dashboard reads this, so keep the headings and the two header lines):
+**File shape** (the Project plan reads this, so keep the headings and the two header lines):
 
 ```
 # Title

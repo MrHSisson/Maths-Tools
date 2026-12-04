@@ -21,8 +21,7 @@ Work down it in order. Tick each line in your head, and say in the final message
 - Anything you found and did not fix is added to the right card as a fix or a progression (with Harry's approval).
 - The plan, not your memory, is where the next session finds it.
 
-## 4. The other records (while they exist)
-- Dashboard notes for each tool you touched (Review), through the API.
+## 4. The planner
 - Planner Build Log block, and Overview and Features if teachers see a change.
 - If a tool for one of these is not available in the session, write the missing step under "Still to do / next" in the patch note and say so. Never say something was updated when it was not.
 

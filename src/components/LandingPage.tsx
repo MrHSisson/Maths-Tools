@@ -381,7 +381,6 @@ export default function LandingPage(): JSX.Element {
                     </button>
                     {devMode && (<>
                       <button type="button" onClick={() => { setMenuOpen(false); openProjectPlan(); }} className="mt-2 block w-full rounded-lg px-3 py-2 text-left text-sm font-semibold text-sky-800 hover:bg-sky-50">Project plan</button>
-                      <a href="/admin" className="mt-2 block rounded-lg px-3 py-2 text-sm font-semibold text-sky-800 hover:bg-sky-50">Tools dashboard →</a>
                     </>)}
                     {unlockOpen && !devMode && (
                       <form

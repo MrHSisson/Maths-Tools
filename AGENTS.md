@@ -45,22 +45,22 @@ A session is not finished until build, tests and lint pass. Prefer cheap checks 
 - **Deck data format: merge the code before the content.** The live server validates every deck question with the code on `main`, so a deck that uses a new shape or field (`api/_rectilinear.ts`, deck validators) is refused until that code is merged; a branch preview is behind the Vercel login. Put the code that changes the data format in its own small merge, then push the deck content. See `docs/TASKS.md` ("Decks: see and push deck changes before they are merged") for the plan to make previews pushable. **Since 2026-11-20 the server keeps what only newer code understands** (an unfamiliar question format or rectilinear shape or version), so a push of such content is accepted, prints what it kept, and the site shows "This needs a newer version of the site" until the code is merged; it still refuses anything else malformed. Prefer merging the format code first, but it is no longer blocking.
 - **Do not open a pull request unless Harry asks.** Commit and push to your own branch. **Merging is Harry's decision each time** (no auto-merge, no merge queue): when a branch is ready, say so plainly, with what passed, what is not done, and anything that should be deployed or checked after the merge, and let Harry decide.
 
-## The record: repo, dashboard, planner
+## The record: repo, project plan, planner
 
-### How the three sources work together (repo · notes · admin)
+### How the three sources work together (repo · notes · project plan)
 
-The repo, Harry's planner notes and the Tools dashboard (`/admin`) are three views of the same project. Each has a job, and each points to the others:
+The repo, Harry's planner notes and the Project plan are three views of the same project. Each has a job, and each points to the others:
 
 | Source | Its job | What goes in it |
 |---|---|---|
 | **The repo** | **Everything needed to continue successfully.** A fresh session should be able to pick the work up from the repo alone. | The rules (`CLAUDE.md`), the plan (`docs/TASKS.md`, `docs/pathways/`), what shipped (`docs/PATCH_NOTES.md`, older in `docs/history/`), the specs and the code itself. |
 | **The notes** (Harry's planner) | **The deeper record, session by session**, that the repo can reference. | The Build Log (what changed, what we decided and why, what is next — one block per session), Overview (every tool, what is in progress, what is new), Features (plain English, by section), Representations (picture decisions), Characters, Handoff, and the archive of settled decisions. |
-| **The admin page** (`/admin`) | **The site and its development at a glance** — a friendlier, easier interface. | Facts generated from the code (every tool, its state, what it has), a per-tool Review status Harry and Claude set, and the views over them: List, Matrix. |
+| **The Project plan** (full screen, Developing-tools mode) | **The site and its development at a glance, and what needs doing.** | Facts generated from the code (every tool, its state, what it has) in the Features matrix, the decks overview, pathways and tasks, and each card's Fixes and Progressions. |
 
 How they stay in step:
-- **Link, don't restate.** A `docs/PATCH_NOTES.md` entry ends with a `Notes:` line naming its Build Log block, and the Build Log block names the branch and links back to the repo entry. A doc or note that needs a number the code can produce (how many tools are live, which tools have Depth) points to the dashboard or says "as of <date>" — the dashboard's facts are generated, so they cannot drift.
+- **Link, don't restate.** A `docs/PATCH_NOTES.md` entry ends with a `Notes:` line naming its Build Log block, and the Build Log block names the branch and links back to the repo entry. A doc or note that needs a number the code can produce (how many tools are live, which tools have Depth) points to the Project plan or says "as of <date>" — its facts are generated, so they cannot drift.
 - **Each source can go deeper than the others, but they must not disagree.** If they do: the code is right, then the repo docs, then the notes. Fix the one that is wrong in the same session.
-- **The admin page grows as the front door:** the place to see where the site is and what to do next, with the repo and the notes one click behind it.
+- **The Project plan is the front door:** the place to see where the site is and what to do next, with the repo and the notes one click behind it.
 
 ---
 
@@ -79,7 +79,7 @@ but only in chat; never write it into a doc.
 
 **End of a session — keep the three sources in step** (see "How the three sources work together"):
 1. **Repo:** add the patch-notes session file `docs/patch-notes/YYYY-MM-DD-<slug>.md` (see "Patch notes are one file per session"; the entry ending with an `Agent: Claude Code` or `Agent: Codex` line and a `Notes:` line that names the Build Log block) and update the pathway file in `docs/pathways/` (as above); move or add the task in `docs/TASKS.md` if one changed.
-2. **Admin:** run `npm run facts` if a tool or the registry changed (the facts are generated), then update the **dashboard notes** of each tool the session touched (Review) through the API.
+2. **Project plan:** run `npm run facts` if a tool or the registry changed (the facts are generated), then tick the to-dos you finished on their cards and add what you found and did not fix as a fix or a progression (with Harry's approval).
 3. **Notes (planner)** — use the planner tools (`mcp__Harry_s_Planner__*`; load via ToolSearch):
    - **Build Log** — one block at the top of `Maths Tools — Build Log` for every session that changes something, tagged `agent:claude-code` or `agent:codex` (with an `Agent:` first line and the agent in the title; `AGENTS.md` says how when one agent writes for the other): *What changed for teachers*, *What we decided and why*, *Still to do / next*, branch name, and the matching `docs/PATCH_NOTES.md` entry. This is the deeper record the repo points to.
    - **Overview** — when a tool goes live or a feature ships, update `Maths Tools — Overview` (tools index, being worked on now, added in the last month; drop anything older than a month into the Build Log).
@@ -91,13 +91,13 @@ but only in chat; never write it into a doc.
 
 | When | Do |
 |---|---|
-| **Start** | Read the planner note **Maths Tools — Handoff** and add your branch's block. Read `docs/TASKS.md` and the pathway files for what you will touch, the newest 2–3 `docs/PATCH_NOTES.md` entries, and — if you will touch tools — that tool's dashboard note (`GET /api/tool-notes`). Run `npm run facts` and check `git status`: a changed `toolFacts.json` means the code moved under the docs. |
-| **As you change something** | One change, one home. A rule or API → `CLAUDE.md`. A decision about direction → the pathway file (its Progress or Next steps). A tool gained or lost a feature → run `npm run facts` and commit the JSON (the dashboard updates itself). A new idea → a pathway with status `idea`; a small job or loose end → `docs/TASKS.md`; never a comment in code. |
-| **End** | The three-step routine above (repo entry → admin notes → planner Build Log and the pages you touched), then say in the final message what you updated in each, and what you chose not to. |
+| **Start** | Read the planner note **Maths Tools — Handoff** and add your branch's block. Read `docs/TASKS.md` and the pathway files for what you will touch, the newest 2–3 `docs/PATCH_NOTES.md` entries, and — if you will touch tools — that tool's card in the Project plan. Run `npm run facts` and check `git status`: a changed `toolFacts.json` means the code moved under the docs. |
+| **As you change something** | One change, one home. A rule or API → `CLAUDE.md`. A decision about direction → the pathway file (its Progress or Next steps). A tool gained or lost a feature → run `npm run facts` and commit the JSON (the Project plan updates itself). A new idea → a pathway with status `idea`; a small job or loose end → `docs/TASKS.md`; never a comment in code. |
+| **End** | The three-step routine above (repo entry → project plan → planner Build Log and the pages you touched), then say in the final message what you updated in each, and what you chose not to. |
 
 What belongs where, so nothing is typed twice:
 
-| Event | Repo | Dashboard (`/admin`) | Planner notes |
+| Event | Repo | Project plan | Planner notes |
 |---|---|---|---|
 | New or changed tool (options, levels, sub-tools, state) | `npm run facts` + commit; spec status; `docs/PATCH_NOTES.md` | Facts update by themselves; set its Review if it was reviewed | Build Log block; the Overview and Features if teachers see it |
 | Something teachers see changed (not tied to one tool) | `docs/PATCH_NOTES.md` | — | Features section; Build Log |
@@ -106,15 +106,15 @@ What belongs where, so nothing is typed twice:
 | A rule for building (convention, shared API) | `CLAUDE.md` | — | — |
 | Depth bank, lesson or Teach deck added | `docs/PATCH_NOTES.md`, the Depth or Decks pathway | — | Characters if the cast changed |
 
-**Where the working record lives (decided 2026-10-24).** Per-tool review status is kept **on the dashboard** and updated there as the work happens (through the API, or by Harry in `/admin`). The planner is brought up to date **at each session end** from it: the Build Log block says what changed and what was decided, and the Overview is kept current. There are no per-tool pages in the planner any more (retired 2026-10-28).
+**Where the working record lives (decided 2026-10-24).** What needs doing about a tool is kept **on its card in the Project plan** (fixes and progressions) and updated there as the work happens. The planner is brought up to date **at each session end**: the Build Log block says what changed and what was decided, and the Overview is kept current. There are no per-tool pages in the planner any more (retired 2026-10-28).
 
 Rules for the habit:
-1. **Never type what the code can count.** How many tools are live, which have Depth, which hide the answer step: read it from the dashboard / `toolFacts.json`, or write "as of <date>" beside it. Hand-typed counts rot first.
+1. **Never type what the code can count.** How many tools are live, which have Depth, which hide the answer step: read it from the Project plan's Features view / `toolFacts.json`, or write "as of <date>" beside it. Hand-typed counts rot first.
 2. **If the sources disagree, the code is right, then the repo docs, then the notes.** Fix the wrong one in the same session; do not leave a note saying they differ.
-3. **Link, don't restate.** A `docs/PATCH_NOTES.md` entry ends with a `Notes:` line naming its Build Log block; the Build Log block names the branch and the repo entry. Notes point to the dashboard for current facts.
+3. **Link, don't restate.** A `docs/PATCH_NOTES.md` entry ends with a `Notes:` line naming its Build Log block; the Build Log block names the branch and the repo entry. Notes point to the Project plan for current facts.
 4. **Planner mechanics.** Read a block's `version` first; one edit per block per `batch` call (versions do not advance inside a batch — a second edit to the same block fails the whole batch); locked blocks are left alone; say before deleting (deleted blocks sit in the trash for 30 days); keep language plain, in bullets, table cells holding several items bulleted inside the cell.
-5. **A session is not done until** `npm run build` and `npm test` pass, the repo entry exists, the dashboard facts are regenerated, and the planner reflects what changed. If time runs out, write the missing steps into the Build Log block under "Still to do / next" rather than leaving them silent.
-6. **Check before ending:** `npm run facts` leaves no diff; grep the docs for the old name of anything you renamed; open `/admin` (or fetch `/api/tool-notes`) and confirm a tool you set to "live" really is.
+5. **A session is not done until** `npm run build` and `npm test` pass, the repo entry exists, the facts are regenerated, and the planner reflects what changed. If time runs out, write the missing steps into the Build Log block under "Still to do / next" rather than leaving them silent.
+6. **Check before ending:** `npm run facts` leaves no diff; grep the docs for the old name of anything you renamed; open the Features view of the Project plan and confirm a tool you set to "live" really is.
 
 **The kickoff recipe (used both at session end and on demand).** When the user asks for a
 "kickoff for `<pathway>`" — e.g. when firing off several sessions in a sitting — build one from
@@ -137,7 +137,7 @@ the old `>>>` … `<<<` delimiters — they render as nested blockquotes and bre
 
 **Say who did the work.** Every `docs/PATCH_NOTES.md` entry carries an `Agent: Codex` or `Agent: Claude Code` line (before its `Notes:` line). Every planner Build Log block carries the matching tag, `agent:codex` or `agent:claude-code`, begins with the same `Agent:` line and ends its title with "(Codex)" or "(Claude Code)", so the log can be filtered by agent (`query_blocks` with that tag). Tag the agent that did the work, not the one writing it up: if one agent writes the record for the other, say so in the block's first line ("written by Claude Code on Codex's behalf"). If a session is shared, tag both.
 
-If a step cannot be done (no network to the dashboard, the planner tool is unavailable), write it under *Still to do / next* in your patch-notes entry so the next session picks it up. Never leave it silent, and never state in a final message that something was updated when it was not.
+If a step cannot be done (no network to the Project plan, the planner tool is unavailable), write it under *Still to do / next* in your patch-notes entry so the next session picks it up. Never leave it silent, and never state in a final message that something was updated when it was not.
 
 ## The project plan
 
@@ -149,31 +149,22 @@ When starting project work, read the shared plan as well as the handoff. After c
 
 Agents use `GET /api/project-plan` and `POST /api/project-plan` with the `x-admin-key` header set to `DEVELOPING_TOOLS_API_KEY`. Read the plan, preserve all unrelated entries and stable IDs, and send the amended JSON with the revision you read. The response carries the new revision. On HTTP 409, read again and apply your specific edit to the latest plan. The record format and validation are in `api/_projectPlan.ts`. On the first run the browser adds the tool catalogue and starter branches when it writes the plan. Wait for that first save before editing existing catalogue items through the API.
 
-Set a fresh server-only `DEVELOPING_TOOLS_PASSWORD` in Vercel. The site’s Developing tools prompt sets an HTTP-only session cookie for the plan, dashboard and decks on that site. Set one server-only `DEVELOPING_TOOLS_API_KEY` for Codex and Claude to access the plan, decks and tool notes. Keep it separate from the browser password. The existing private Blob store keeps the plan.
+Set a fresh server-only `DEVELOPING_TOOLS_PASSWORD` in Vercel. The site’s Developing tools prompt sets an HTTP-only session cookie for the plan and decks on that site. Set one server-only `DEVELOPING_TOOLS_API_KEY` for Codex and Claude to access the plan and decks. Keep it separate from the browser password. The existing private Blob store keeps the plan.
 
-## The Tools dashboard (`/admin`) and its notes API
+## What replaced the Tools dashboard
 
-A Developing-tools-gated page (burger menu → Developing tools → **Tools dashboard**, or `/admin`). It does **not** replace the plan docs (`docs/TASKS.md`, `docs/pathways/`) or Harry's planner (the granular written history); it is the interactive, friendlier overview of the same ground. Two halves:
+The Tools dashboard (`/admin`) was retired on 2026-12-04; `/admin` now opens the Project plan. Its jobs moved:
 
-0. **Kinds — what counts as a tool.** Every registry entry gets a `kind` (`kindOf` in `scripts/toolFacts.mjs`: rules by id/category, plus `KIND_OVERRIDES`): `tool` (teaching tools — ToolShell/Decision/CS), `sandbox` (open-ended interactives, visualiser), `game`, `generator` (PDF generators), `workshop` (internal: Tool Shell template, Technique/Skill libraries, technique previews). The dashboard has one tab per kind and opens on **Tools**; counts, strands and feature filters are scoped to the tab, so a technique preview never weighs the same as a whole tool. A new entry that isn't a teaching tool needs a rule or override.
-1. **Facts read from the code** (never edit by hand): `scripts/toolFacts.mjs` reads `src/registry.ts` and each tool file and writes `src/generated/toolFacts.json` — availability (live / in development / hidden / parked), shell, sub-tool count, Depth, lessons, Teach, developing picture, calibration, Smart Progressor, scaffold, smoke tests, spec, pictures used. It runs before every build; **after adding or changing a tool or the registry run `npm run facts`** and commit the JSON (a test fails if it is stale).
-3. **Decks, Developments and the docs views** (read from the docs, never typed in the dashboard): a side menu (a bottom bar on a phone) has **Tools · Decks · Developments · Features · How a tool is built**; clicking a tool anywhere opens its profile in a side panel. **Decks** lists every deck (built-in and teachers' own) with strand, tool, slide count, slides by kind and published state, read from the decks themselves (`src/admin/DecksSection.tsx`); a deck opens in a side panel with Play and Edit. Developments has a drop-down: **Tasks** (`docs/TASKS.md`, smaller to-dos grouped by status), **Pathways** (`docs/pathways/*.md`, one file per large development: status idea / building / rolling out / done / paused, intention, progress, next steps; a rolling-out pathway names a tool fact as its `Measure` and shows x/n live tools) and **Feature tracker** (which tools have each feature beyond the standard, with the tools listed under each). Features shows `docs/FEATURES.md`; How a tool is built shows `docs/HOW_A_TOOL_IS_BUILT.md`. `scripts/adminDocs.mjs` turns those docs into `src/generated/adminDocs.json` (run by `npm run facts` and before every build; a test fails if stale), so **edit the docs, then run `npm run facts`** — never edit the JSON. (`docs/PROJECTS.md`, `docs/TIDY_UP.md` and `docs/FUTURE.md` were retired on 2026-10-28; settled decisions are in the planner archive.)
-2. **Notes written by people** (live, shared): per tool, the profile shows a Review status (not reviewed / reviewing / reviewed: the `review` field), and, generated from the code and the docs, the tool's facts, what it does (its `<Tool>.about.ts`) and its recent patch-note entries, each section foldable. (The older Status, In development, What we want to change, Differs from, Representation and Open questions fields were deleted from the store on 2026-10-28; the API still accepts them but nothing reads them.) Stored as one private Vercel Blob (`tool-notes.json`) behind `api/tool-notes.ts`; the dashboard edits them, and Claude edits them through the same API. Tool ids are the registry `id`s. Until the Blob store is connected the dashboard falls back to notes on that device only (it says so in a banner).
+- **The tools matrix, Features and the guides:** the **Features** view of the full-screen Project plan. The tool facts it shows are read from the code and never edited by hand.
+- **The decks overview:** the **Decks** view of the full-screen Project plan (`src/admin/DecksSection.tsx`).
+- **Pathways and tasks:** the **Pathways** and **Tasks** views. Both still read `docs/pathways/*.md` and `docs/TASKS.md`.
+- **Per-tool Review status and notes:** gone from the interface. What needs doing about a tool is a fix or a progression on its card in the Project plan. `api/tool-notes.ts` and its stored notes still exist, and nothing reads them; do not write to them.
 
-**Claude reading and writing notes** (needs the environment's network policy to allow `maths-tools-phi.vercel.app`; key = the server-only `DEVELOPING_TOOLS_API_KEY` provided to the agent):
+Facts and docs still come from the scripts, so **edit the docs, then run `npm run facts`**; never edit the generated JSON:
 
-```bash
-KEY="$DEVELOPING_TOOLS_API_KEY"; URL=https://maths-tools-phi.vercel.app/api/tool-notes
-curl -s -H "x-admin-key: $KEY" $URL                                    # every tool's notes
-curl -s -X POST -H "x-admin-key: $KEY" -H "content-type: application/json" \
-  -d '{"tool":"indices","by":"Claude","fields":{"wantsToChange":"…"}}' $URL   # merge fields into one tool's note
-curl -s -X POST -H "x-admin-key: $KEY" -H "content-type: application/json" \
-  -d '{"tool":"old-id","remove":true}' $URL                                # delete the note of an id that no longer exists
-```
-
-**On a branch preview** (before the dashboard is merged, or to test API changes): previews sit behind Vercel login, so get past it with the Vercel connector — `list_deployments` (branch filter) for the latest preview URL, then `get_access_to_vercel_url` for a share link, then `curl -c jar -b jar "$PREVIEW/api/tool-notes?_vercel_share=<token>"` repeated every ~5 s until it returns **307** (the cookie is now in `jar`), and add `-b jar` to the GET/POST calls above with `URL=$PREVIEW/api/tool-notes`. Notes are one shared Blob, so a write from a preview shows on every deployment. Runtime errors: `get_runtime_logs` for the deployment.
-
-POST sends only the fields you change (the server merges, so Harry's edits to other fields are kept; writes are ETag-checked). **At the end of a session that changes a tool, set that tool's Review status if it has been reviewed** so the dashboard stays true. The `maths-tools` project uses a private Blob store through `BLOB_READ_WRITE_TOKEN`. Scripts require `DEVELOPING_TOOLS_API_KEY` in Vercel and the caller’s environment. Claude also needs access to `*.vercel.app`. The function keeps the notes logic in `api/_notes.ts` (it must import with `.js` extensions and cannot import from `src/`) and takes the conditional-write ETag from `head()` (a download's ETag turns weak and is rejected).
+0. **Kinds — what counts as a tool.** Every registry entry gets a `kind` (`kindOf` in `scripts/toolFacts.mjs`: rules by id/category, plus `KIND_OVERRIDES`): `tool` (teaching tools — ToolShell/Decision/CS), `sandbox`, `game`, `generator` (PDF generators), `workshop` (internal). A new entry that isn't a teaching tool needs a rule or override.
+1. **Facts read from the code:** `scripts/toolFacts.mjs` reads `src/registry.ts` and each tool file and writes `src/generated/toolFacts.json` (availability, shell, sub-tool count, Depth, lessons, Teach, developing picture, calibration, Smart Progressor, scaffold, smoke tests, spec, pictures used). It runs before every build; after adding or changing a tool or the registry run `npm run facts` and commit the JSON (a test fails if stale).
+2. **Docs read by the plan:** `scripts/adminDocs.mjs` turns `docs/TASKS.md`, `docs/pathways/`, `docs/FEATURES.md` and `docs/HOW_A_TOOL_IS_BUILT.md` into `src/generated/adminDocs.json` (run by `npm run facts` and before every build; a test fails if stale).
 
 ---
 

@@ -205,9 +205,9 @@ export const CATEGORIES: CategoryMeta[] = [
 
 export const ALL_TOOLS: ToolMeta[] = CATEGORIES.flatMap((c) => c.tools);
 
-/** Routes that are not tools: the dashboard and the technique previews. Never on the landing page; reachable by address. */
+/** Routes that are not tools: the old dashboard address (it opens the Project plan) and the technique previews. Never on the landing page; reachable by address. */
 export const PAGES: ToolMeta[] = [
-  { id: 'admin', path: '/admin', name: 'Tools dashboard', description: 'Developing-tools dashboard: every tool, what it has, and the notes on what we want to change', load: () => import('./admin/AdminPage') },
+  { id: 'admin', path: '/admin', name: 'Tools dashboard (moved)', description: 'The old address of the dashboard, now the full-screen Project plan: opens the plan', load: () => import('./projectPlan/OldDashboard') },
   { id: 'technique-preview-quadratic-formula', path: '/techniques/quadratic-formula', name: 'Technique Preview — Quadratic Formula', description: 'A real tool page built around the quadraticFormulaSteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/QuadraticFormulaPreview') },
   { id: 'technique-preview-solving-a-linear-equation', path: '/techniques/solving-a-linear-equation', name: 'Technique Preview — Solving a Linear Equation', description: 'A real tool page built around the solveLinearEquationSteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/SolveLinearEquationPreview') },
   { id: 'technique-preview-reading-roots-from-factors', path: '/techniques/reading-roots-from-factors', name: 'Technique Preview — Reading Roots from Factors', description: 'A real tool page built around the solveFactorsSteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/SolveFactorsPreview') },
