@@ -89,12 +89,22 @@ describe("the Linear Programming roadmap data", () => {
 });
 
 describe("the roadmap page", () => {
-  it("draws every part and topic with its count, and every step as a tick beside a link", () => {
+  it("opens the part the student is up to, one line for the others, and draws its steps in series with a tick beside each link", () => {
     const html = renderToStaticMarkup(createElement(RoadmapPage, { roadmap: LINEAR_PROGRAMMING }));
     const steps = allSteps(LINEAR_PROGRAMMING);
     for (const p of LINEAR_PROGRAMMING.parts) expect(html).toContain(p.title);
-    expect(html).toContain(`0 of ${steps.length}`);
-    for (const s of steps) expect(html).toContain(`href="${s.href.replace(/&/g, "&amp;")}"`);
-    expect((html.match(/aria-pressed="false"/g) ?? []).length).toBe(steps.length);
+    expect(html).toContain(`0 of ${steps.length} steps done`);
+    // nothing ticked: the first part is open and the rest are shut
+    expect((html.match(/aria-expanded="true"/g) ?? []).length).toBeGreaterThanOrEqual(1);
+    expect(html).toContain('id="topic-formulate-constraint"');
+    expect(html).not.toContain('id="topic-simplex-start"');
+    // the first step is the one marked Next, and the page offers it as the way in
+    const first = LINEAR_PROGRAMMING.parts[0].topics[0].steps[0];
+    expect(html).toContain(`Next: ${first.label}`);
+    const open = LINEAR_PROGRAMMING.parts[0].topics.flatMap((t) => t.steps);
+    for (const s of open) expect(html).toContain(`href="${s.href.replace(/&/g, "&amp;")}"`);
+    expect((html.match(/aria-pressed="false"/g) ?? []).length).toBe(open.length);
+    // a topic's detail is behind its (i), not drawn until asked for
+    expect(html).not.toContain("You can…");
   });
 });

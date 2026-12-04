@@ -57,6 +57,8 @@ Branch `claude/zen-dijkstra-u6n644`. Area: `src/shared/decision/lpSimplexGen.ts`
 - **A test of the roadmap's links** (`roadmap.test.ts`): every step opens a real sub-tool and level, every option in its link exists for that sub-tool and has that value, and the tool makes a question from it. It caught that the old roadmap's two lower-bound links set `sxForms=lower`, an option that does not exist at Level 1 (the shell ignored it, so they worked by luck); both are fixed.
 - **Deliberately not done:** a smaller size for Set up, Solve and Is it practical? at Levels 2 and 3 (three variables defines those levels); the Pivot Given option for the first pivot (it went with First Pivot); the dual-simplex ratio rule for choosing among several working columns; the planner, dashboard notes and Build Log (not updated in this session).
 
+- Linear Programming roadmap redesigned for students: one calm column with every step in series down a rail (tick on the rail, next step marked and offered at the top), only the part the student is up to open, each topic's detail behind its (i), teacher notes folded away at the bottom.
+
 Agent: Claude Code
 Notes: Build Log block not yet written.
 
