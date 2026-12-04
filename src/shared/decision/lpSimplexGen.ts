@@ -329,8 +329,8 @@ function attempt(level: number, o: SxOptions, askFraction: boolean): SxQuestion 
     // a change of form is always needed here: a standard-form start is never drawn, whatever is asked
     const changes = (o.forms as string[]).filter((f) => f !== "standard") as StartForm[];
     // a tableau is all that One pivot shows, so only a ≥ constraint or an equality (a start that is not at the origin) makes it a Level 3 question
-    // making the start feasible is only asked where a pivot is needed before the algorithm can start: a ≥ constraint, or a lower bound or an equality kept as rows
-    const needsPivot = (f: StartForm): boolean => f === "ge" || ((f === "lower" || f === "eq") && o.method === "rows");
+    // making the start feasible is only asked where a pivot is needed before the algorithm can start: a ≥ constraint, an equality (a ≥ half with a negative right-hand side, or a row with no slack variable), or a lower bound kept as a constraint
+    const needsPivot = (f: StartForm): boolean => f === "ge" || f === "eq" || (f === "lower" && o.method === "rows");
     const usable = kind === "feasible" || kind === "feasiblePlus" ? changes.filter(needsPivot) : changes;
     const allowed = usable.length ? usable : kind === "pivot" || kind === "feasible" || kind === "feasiblePlus" ? (["ge", "eq"] as StartForm[]) : (["min", "ge", "lower", "eq"] as StartForm[]);
     form = pick(allowed);

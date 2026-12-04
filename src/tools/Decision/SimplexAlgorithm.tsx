@@ -40,7 +40,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const FORMS_BY_LEVEL: Record<number, string[]> = { 1: ["lower"], 2: ["min", "ge"], 3: ["eq"] };
   const levelForms = FORMS_BY_LEVEL[level] ?? ["ge"];
   const pickedForms = ticked(o.sxForms, levelForms.join(",")).filter((f) => levelForms.includes(f));
-  const contexts = kind === "pivot" ? ["bare"] : key === "interpret" ? ticked(o.sxCtxR, "story,table") : nonStandard ? ticked(o.sxCtxF, "bare") : key === "practical" ? ticked(o.sxCtxP, level === 2 ? "story,table" : "bare") : ticked(o.sxContext, level === 2 ? "story,table" : level === 3 && (key === "setup" || key === "solve") ? "story" : "bare");
+  const contexts = kind === "pivot" ? ["bare"] : key === "interpret" ? ticked(o.sxCtxR, "story,table") : nonStandard ? ticked(o.sxCtxF, "bare") : key === "practical" ? ticked(o.sxCtxP, level === 2 ? "story,table" : "bare") : ticked(key === "solve" ? o.sxContextS : o.sxContext, level === 2 ? "story,table" : level === 3 && (key === "setup" || key === "solve") ? "story" : "bare");
   const wordsAtL3 = !contexts.includes("bare");
   // Read a tableau: its own size is drawn from the ticked ones, and the problem is designed and judged at that size (two variables is Level 1's, three Level 2's, four Level 3's)
   const readSize = key === "interpret" ? pickSize(ticked(o.sxSizeR, "2x2,3x3")) : undefined;
@@ -54,7 +54,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
     vars: [],
     cons: [],
     sizes: readSize ? [readSize] : ticked(o.sxSize, level === 1 ? "2x2" : "3x3").map((z): [number, number] => { const [a, b] = z.split("x").map(Number); return [a, b]; }).map(([n, m]): [number, number] => (nonStandard && wordsAtL3 ? [n, Math.min(m, 2)] : [n, m])),
-    hard: level === 3 && (key === "setup" || key === "solve") ? ticked(o.sxHard, "percent,either") : undefined,
+    hard: level === 3 && (key === "setup" || key === "solve") ? ticked(key === "solve" ? o.sxHardS : o.sxHard, "percent,either") : undefined,
     nonStandard: changes,
     forms: !changes ? ["standard"] : pickedForms.length ? pickedForms : levelForms,
     startAt: key === "solve" && (startTicks.length === 2 ? Math.random() < 0.5 : startTicks[0] === "later") ? "later" : "initial",
@@ -83,12 +83,25 @@ const OPTIONS: ShellOption[] = [
   },
   {
     key: "sxContext", label: "Wording", info: "Whether the student is given the inequalities or must first form them from a situation. Level 1 always gives them, Levels 2 and 3 form them by default, and a table of the data is Level 2 only.",
-    forSubTools: ["setup", "solve"], forSubToolLevels: { setup: [2, 3], solve: [2, 3] }, multi: true, defaultFor: (lv: number) => (lv === 2 ? "story,table" : lv === 3 ? "story" : "bare"),
+    forSubTools: ["setup"], forSubToolLevels: { setup: [2, 3] }, multi: true, defaultFor: (lv: number) => (lv === 2 ? "story,table" : lv === 3 ? "story" : "bare"),
     choices: [{ value: "bare", label: "Inequalities", forLevels: [3] }, { value: "story", label: "A Situation", sub: "in sentences" }, { value: "table", label: "A Table", sub: "the data in a table", forLevels: [2] }],
   },
   {
-    key: "sxHard", label: "Limit Types", info: "The harder ways a limit is worded in a Level 3 situation, which the student must turn into an ordinary constraint. At least one limit in each question is one of the ticked types; the others are worded plainly. Tick either or both.",
-    forSubTools: ["setup", "solve"], forLevels: [3], multi: true, defaultFor: () => "percent,either",
+    key: "sxContextS", label: "Wording", info: "Whether the student is given the inequalities or must first form them from a situation. Level 1 always gives them, Levels 2 and 3 form them by default, and a table of the data is Level 2 only. A One Iteration question always gives the tableau, so this applies only when working to the optimum.",
+    forSubTools: ["solve"], forSubToolLevels: { solve: [2, 3] }, when: { key: "sxWork", values: ["optimum"] }, multi: true, defaultFor: (lv: number) => (lv === 2 ? "story,table" : lv === 3 ? "story" : "bare"),
+    choices: [{ value: "bare", label: "Inequalities", forLevels: [3] }, { value: "story", label: "A Situation", sub: "in sentences" }, { value: "table", label: "A Table", sub: "the data in a table", forLevels: [2] }],
+  },
+  {
+    key: "sxHard", label: "Limit Types", info: "The harder ways a limit is worded in a Level 3 situation, which the student must turn into an ordinary constraint. At least one limit in each question is one of the ticked types; the others are worded plainly. Tick either or both. It applies only while A Situation is ticked.",
+    forSubTools: ["setup"], forLevels: [3], when: { key: "sxContext", values: ["story"] }, multi: true, defaultFor: () => "percent,either",
+    choices: [
+      { value: "percent", label: "Percentages Of A Whole", sub: "each uses 5% of the oven time" },
+      { value: "either", label: "Either-Or Limits", sub: "20 chairs or 30 tables" },
+    ],
+  },
+  {
+    key: "sxHardS", label: "Limit Types", info: "The harder ways a limit is worded in a Level 3 situation, which the student must turn into an ordinary constraint. At least one limit in each question is one of the ticked types; the others are worded plainly. Tick either or both. It applies only while A Situation is ticked and the question works to the optimum.",
+    forSubTools: ["solve"], forLevels: [3], when: [{ key: "sxWork", values: ["optimum"] }, { key: "sxContextS", values: ["story"] }], multi: true, defaultFor: () => "percent,either",
     choices: [
       { value: "percent", label: "Percentages Of A Whole", sub: "each uses 5% of the oven time" },
       { value: "either", label: "Either-Or Limits", sub: "20 chairs or 30 tables" },
@@ -111,7 +124,7 @@ const OPTIONS: ShellOption[] = [
   },
   {
     key: "sxCtxP", label: "Wording", info: "Whether the student is given the inequalities or must first form them from a situation, in sentences or a table. Level 2 is a situation by default. A situation can have only three limits, so a 4 × 4 is always given as inequalities, whatever is ticked.",
-    forSubTools: ["practical"], multi: true, defaultFor: (lv: number) => (lv === 2 ? "story,table" : "bare"),
+    forSubTools: ["practical"], forSubToolLevels: { practical: [2, 3] }, multi: true, defaultFor: (lv: number) => (lv === 2 ? "story,table" : "bare"),
     choices: [{ value: "bare", label: "Inequalities" }, { value: "story", label: "A Situation", sub: "in sentences" }, { value: "table", label: "A Table", sub: "the data in a table" }],
   },
   {
@@ -143,11 +156,11 @@ const OPTIONS: ShellOption[] = [
     ],
   },
   // Make It Feasible exists only where the start is not feasible, so it is one option per level, each shown only while its own condition holds:
-  // Level 1 and Level 3 when the lower bound or equality is kept as rows (Method), Level 2 when a ≥ constraint can be drawn (Starting Form)
+  // Level 1 when the lower bound is kept as a constraint (Method), Level 2 when a ≥ constraint can be drawn (Starting Form), Level 3 always (an equality needs a pivot either way)
   ...[
     { key: "sxStage1", level: 1, when: { key: "sxMethod", values: ["rows"] } },
     { key: "sxStage2", level: 2, when: { key: "sxForms", values: ["ge"] } },
-    { key: "sxStage3", level: 3, when: { key: "sxMethod", values: ["rows"] } },
+    { key: "sxStage3", level: 3, when: undefined },
   ].map(({ key, level, when }): ShellOption => ({
     key, label: "Work Through", info: "How far through the question goes. Make It Feasible sets up the tableau and carries out the pivot that makes every right-hand side non-negative, because the origin is not a feasible start. Then One Pivot adds one more iteration of the algorithm. This is offered only where the start really does need that pivot.",
     forSubTools: ["forms"], forLevels: [level], when, defaultFor: () => "solve",

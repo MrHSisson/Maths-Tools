@@ -502,7 +502,7 @@ describe("maths in the working is typeset", () => {
 
 describe("Make it feasible (Non-standard problems)", () => {
   const stages: Array<[SxKind, string]> = [["feasible", "feasible start"], ["feasiblePlus", "one more iteration"]];
-  for (const [kind] of stages) for (const [level, extra] of [[2, { forms: ["ge"] }], [1, { forms: ["lower"], method: "rows" }], [3, { forms: ["eq"], method: "rows" }]] as Array<[number, Partial<SxOptions>]>) {
+  for (const [kind] of stages) for (const [level, extra] of [[2, { forms: ["ge"] }], [1, { forms: ["lower"], method: "rows" }], [3, { forms: ["eq"], method: "rows" }], [3, { forms: ["eq"], method: "substitute" }]] as Array<[number, Partial<SxOptions>]>) {
     it(`${kind} at Level ${level} is only asked of a start that needs a pivot, and ends at the right tableau`, () => {
       withSeededRandom(11, () => {
         for (let i = 0; i < 15; i++) {
