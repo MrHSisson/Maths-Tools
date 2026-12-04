@@ -257,4 +257,4 @@ export default function App() {
   );
 }
 
-export const __seed = { generate, subTools: SUB_TOOLS };
+export const __seed = { generate, subTools: SUB_TOOLS, options: OPTIONS };
