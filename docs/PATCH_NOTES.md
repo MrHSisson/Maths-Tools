@@ -31,6 +31,14 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-04 — Simplex print: the page is the working space
+
+- Printed Simplex questions (all sub-tools, including Non-standard problems) now put the question and any tableau or table in a white card at the top of the page, over a full-page dotted working area, instead of a fixed-height box under them.
+- New `skillPrint.fill` option (`SkillLayout.fill`) in the Decision shell; `docs/reference/shell-extras.md` updated; test `skillFillLayout.test.ts`.
+
+Agent: Claude Code
+Notes: One question to an A4 page, checked as a PDF (six questions gave six pages).
+
 ## 2026-12-03 — Project plan: no floating button
 
 - The floating plan button is gone. In Developing tools mode the plan opens from a "Project plan" item in the burger menu (landing page, maths tool shell, Decision shell), with Alt+P (which also closes it), or from a `?plan` link on any address. `/?plan` can be kept on a phone's home screen; the link is read once Developing tools is unlocked, then removed from the address.
