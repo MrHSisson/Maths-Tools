@@ -546,3 +546,30 @@ describe("Non-standard problems: a small problem", () => {
     });
   });
 });
+
+describe("Is it practical? has two levels", () => {
+  const draw = (level: number, options: Record<string, string>) => { const d = __seed.generate(level, { subTool: "practical", options } as never).sx!; return { d, w: wholeAnalysis(d.spec, runSpec(d.spec)) }; };
+  it("Level 1 is 2 × 2 and rounding down is never the best plan; Level 2 is three or four variables and rounding to the nearest breaks a limit", () => {
+    withSeededRandom(31, () => {
+      expect(__seed.subTools.find((t) => t.key === "practical")?.levels).toBe(2);
+      for (let i = 0; i < 15; i++) {
+        const a = draw(1, {});
+        expect(a.d.spec.c.length).toBe(2);
+        expect(a.w.best.pt.join()).not.toBe(a.w.down.pt.join());
+        const b = draw(2, { sxSize: "3x3,4x4" });
+        expect([3, 4]).toContain(b.d.spec.c.length);
+        expect(b.w.nearest.ok).toBe(false);
+      }
+    });
+  });
+  it("being given the inequalities or forming them from a situation is an option at either level, and a 4 × 4 is always inequalities", () => {
+    withSeededRandom(32, () => {
+      for (let i = 0; i < 10; i++) {
+        expect(draw(1, { sxCtxP: "story" }).d.story).toBeDefined();
+        expect(draw(1, {}).d.story).toBeUndefined();
+        expect(draw(2, { sxCtxP: "story" }).d.story).toBeDefined();
+        expect(draw(2, { sxSize: "4x4", sxCtxP: "story" }).d.story).toBeUndefined();
+      }
+    });
+  });
+});

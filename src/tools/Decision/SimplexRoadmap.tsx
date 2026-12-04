@@ -79,9 +79,8 @@ const STAGES: Stage[] = [
     does: "Asks whether the answer makes sense. A fractional optimum cannot be made, so students use the optimum as an upper bound, look at the whole-number points near it and choose the best practical plan. It is a different kind of thinking from the algorithm, and the point where the tableau stops being the whole story.",
     can: ["Say why a fractional optimum is not practical", "Find the best whole-number plan (round down, add where there is room, check the bound)", "Know that rounding to the nearest can break a constraint"],
     practice: [
-      { label: "Is it practical?", sub: "Level 1", href: href("practical", 1) },
-      { label: "Is it practical?", sub: "Level 2", href: href("practical", 2) },
-      { label: "Is it practical?", sub: "Level 3: rounding to the nearest breaks a constraint", href: href("practical", 3) },
+      { label: "Is it practical?", sub: "Level 1: two variables, test the points around the optimum", href: href("practical", 1) },
+      { label: "Is it practical?", sub: "Level 2: three or four variables, round down and use the room left", href: href("practical", 2) },
     ],
     deck: DECK_WHOLE, deckTitle: "The deck: why rounding fails", deckBlurb: "Why the simplex answer may not be a plan: the bound, the whole-number points around the optimum, and the best practical plan",
     towards: "This closes the loop between the algorithm and the situation it came from; the last stage widens which problems the algorithm can be started on.",

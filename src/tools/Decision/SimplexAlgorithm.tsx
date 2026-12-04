@@ -13,7 +13,7 @@ import { solveSimplex, questionBlocks } from "../../shared/decision/lpSimplexSol
 const SUB_TOOLS = [
   { key: "setup", label: "Set up the tableau", levels: 3, blurb: "Slack variables, equations and the initial tableau" },
   { key: "interpret", label: "Read a tableau", levels: 2, blurb: "Optimal? The values, the binding constraints" },
-  { key: "practical", label: "Is it practical?", levels: 3, blurb: "Given a fractional optimum, find the best practical plan" },
+  { key: "practical", label: "Is it practical?", levels: 2, blurb: "Given a fractional optimum, find the best practical plan" },
   { key: "solve", label: "Solve a problem", levels: 3, blurb: "The whole simplex algorithm, or one iteration of it" },
   { key: "forms", label: "Non-standard problems", levels: 3, blurb: "Lower bounds, minimise, ≥ constraints and equalities" },
 ];
@@ -40,7 +40,9 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const FORMS_BY_LEVEL: Record<number, string[]> = { 1: ["lower"], 2: ["min", "ge"], 3: ["eq"] };
   const levelForms = FORMS_BY_LEVEL[level] ?? ["ge"];
   const pickedForms = ticked(o.sxForms, levelForms.join(",")).filter((f) => levelForms.includes(f));
-  const contexts = kind === "pivot" ? ["bare"] : key === "interpret" ? ticked(o.sxCtxR, "story,table") : nonStandard ? ticked(o.sxCtxF, "bare") : key === "practical" ? ticked(o.sxCtxP, level === 2 ? "story,table" : "bare") : ticked(key === "solve" ? o.sxContextS : o.sxContext, level === 2 ? "story,table" : level === 3 && (key === "setup" || key === "solve") ? "story" : "bare");
+  // Is it practical? draws its size here (left to the generator, a 4 × 4, which is always accepted, crowds out a 3 × 3 that needs a situation); a 4 × 4 is always inequalities
+  const practicalSize = key === "practical" ? pickSize(ticked(o.sxSize, level === 1 ? "2x2" : "3x3")) : undefined;
+  const contexts = kind === "pivot" ? ["bare"] : key === "interpret" ? ticked(o.sxCtxR, "story,table") : nonStandard ? ticked(o.sxCtxF, "bare") : key === "practical" ? (practicalSize![0] === 4 ? ["bare"] : ticked(o.sxCtxP, "bare")) : ticked(key === "solve" ? o.sxContextS : o.sxContext, level === 2 ? "story,table" : level === 3 && (key === "setup" || key === "solve") ? "story" : "bare");
   const wordsAtL3 = !contexts.includes("bare");
   // Read a tableau: its own size is drawn from the ticked ones, and the problem is designed and judged at that size (two variables is Level 1's, three Level 2's, four Level 3's)
   const readSize = key === "interpret" ? pickSize(ticked(o.sxSizeR, "2x2,3x3")) : undefined;
@@ -54,16 +56,18 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const drawnSize = formPick ? pickSize(ticked(o.sxSizeF, "2x2")) : undefined;
   const formsSize: [number, number] | undefined = drawnSize && drawnSize[0] === 2 && !smallOk ? [3, 3] : drawnSize;
   // a two-variable problem is judged by the Level 1 budget for a ≥ constraint and the Level 2 budget for an equality
-  const design = readSize ? (readSize[0] === 2 ? 1 : readSize[0] === 3 ? 2 : 3) : formsSize && formsSize[0] === 2 ? (formPick === "ge" ? 1 : 2) : level;
+  // Is it practical? has two levels: two variables where rounding down is not the best plan (Level 1), and three or four variables where rounding to the nearest also breaks a limit (Level 2)
+  const practicalDesign = key === "practical" ? (level === 1 ? 2 : 3) : undefined;
+  const design = practicalDesign ?? (readSize ? (readSize[0] === 2 ? 1 : readSize[0] === 3 ? 2 : 3) : formsSize && formsSize[0] === 2 ? (formPick === "ge" ? 1 : 2) : level);
   const tableauTicks = ticked(o.sxTableau, "optimal,part");
   const startTicks = ticked(o.sxStart, "initial");
   const q = generateSimplex(design, {
     kind,
-    anySize: !!readSize || !!formsSize,
+    anySize: !!readSize || !!formsSize || (key === "practical" && level === 1),
     tableau: key === "interpret" && kind === "interpret" ? (tableauTicks.length === 1 ? (tableauTicks[0] as "optimal" | "part") : "either") : undefined,
     vars: [],
     cons: [],
-    sizes: readSize ? [readSize] : formsSize ? [formsSize] : ticked(o.sxSize, level === 1 ? "2x2" : "3x3").map((z): [number, number] => { const [a, b] = z.split("x").map(Number); return [a, b]; }).map(([n, m]): [number, number] => (nonStandard && wordsAtL3 ? [n, Math.min(m, 2)] : [n, m])),
+    sizes: readSize ? [readSize] : formsSize ? [formsSize] : practicalSize ? [practicalSize] : ticked(o.sxSize, level === 1 ? "2x2" : "3x3").map((z): [number, number] => { const [a, b] = z.split("x").map(Number); return [a, b]; }).map(([n, m]): [number, number] => (nonStandard && wordsAtL3 ? [n, Math.min(m, 2)] : [n, m])),
     hard: level === 3 && (key === "setup" || key === "solve") ? ticked(key === "solve" ? o.sxHardS : o.sxHard, "percent,either") : undefined,
     nonStandard: changes,
     forms: !changes ? ["standard"] : formPick ? [formPick] : pickedForms.length ? pickedForms : levelForms,
@@ -72,7 +76,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
     context: contexts,
     pivotGiven: o.sxPivot === "given",
     whole: key === "solve" && o.sxWhole === "on",
-    wholeMethods: ticked(key === "solve" ? o.sxWholeMS : o.sxWholeM, "points"),
+    wholeMethods: ticked(key === "solve" ? o.sxWholeMS : o.sxWholeM, key === "practical" && level === 2 ? "room" : "points"),
     alwaysFractional: o.sxWholeType === "fractional",
     layout: o.sxLayout === "B" ? "B" : "A",
   });
@@ -85,10 +89,10 @@ const renderSolution = (_p: DecisionProblem, steps: SolveStep[]) => <SxSolution 
 
 const OPTIONS: ShellOption[] = [
   {
-    key: "sxSize", label: "Size", info: "How many variables and how many constraints the problem has (so how many rows the tableau has): 2 × 3 is two variables and three constraints. Level 1 has two variables and Levels 2 and 3 have three. At Level 1 tick either or both and each question draws one; in Is it practical? at Level 3 you can also tick four variables. An asterisk marks an extension that is unlikely to come up.",
-    forSubTools: ["setup", "solve", "forms", "practical"], forSubToolLevels: { setup: [1], solve: [1], forms: [1], practical: [1, 3] }, multi: true, defaultFor: (lv: number) => (lv === 1 ? "2x2" : "3x3"),
+    key: "sxSize", label: "Size", info: "How many variables and how many constraints the problem has (so how many rows the tableau has): 2 × 3 is two variables and three constraints. Level 1 has two variables and Levels 2 and 3 have three. At Level 1 tick either or both and each question draws one. In Is it practical? Level 1 is always 2 × 2, and Level 2 is 3 × 3 or, as an extension, 4 × 4. An asterisk marks an extension that is unlikely to come up.", 
+    forSubTools: ["setup", "solve", "forms", "practical"], forSubToolLevels: { setup: [1], solve: [1], forms: [1], practical: [2] }, multi: true, defaultFor: (lv: number) => (lv === 1 ? "2x2" : "3x3"),
     choices: [
-      { value: "2x2", label: "2 × 2", forLevels: [1] }, { value: "2x3", label: "2 × 3", forLevels: [1] }, { value: "3x3", label: "3 × 3", forLevels: [3] }, { value: "4x4", label: "4 × 4*", forLevels: [3] },
+      { value: "2x2", label: "2 × 2", forLevels: [1] }, { value: "2x3", label: "2 × 3", forLevels: [1] }, { value: "3x3", label: "3 × 3", forLevels: [2] }, { value: "4x4", label: "4 × 4*", forLevels: [2] },
     ],
   },
   {
@@ -138,10 +142,11 @@ const OPTIONS: ShellOption[] = [
     choices: [{ value: "bare", label: "Inequalities" }, { value: "story", label: "A Situation", sub: "in sentences" }, { value: "table", label: "A Table", sub: "the data in a table" }],
   },
   {
-    key: "sxCtxP", label: "Wording", info: "Whether the student is given the inequalities or must first form them from a situation, in sentences or a table. Level 2 is a situation by default. A situation can have only three limits, so a 4 × 4 is always given as inequalities, whatever is ticked.",
-    forSubTools: ["practical"], forSubToolLevels: { practical: [2, 3] }, multi: true, defaultFor: (lv: number) => (lv === 2 ? "story,table" : "bare"),
+    key: "sxCtxP", label: "Wording", info: "Whether the student is given the inequalities or must first form them from a situation, in sentences or a table. Either way the question then gives the fractional optimum. A situation can have only three limits, so a 4 × 4 is always given as inequalities, whatever is ticked.",
+    forSubTools: ["practical"], multi: true, defaultFor: () => "bare",
     choices: [{ value: "bare", label: "Inequalities" }, { value: "story", label: "A Situation", sub: "in sentences" }, { value: "table", label: "A Table", sub: "the data in a table" }],
   },
+
   {
     key: "sxSizeR", label: "Size", info: "How many variables and constraints the tableau has. Tick either or both and each question draws one.",
     forSubTools: ["interpret"], multi: true, defaultFor: () => "2x2,3x3",
@@ -198,7 +203,7 @@ const OPTIONS: ShellOption[] = [
   },
   {
     key: "sxWholeM", label: "Method", info: "How the best whole-number plan is found. Tick one or both and each question draws one; the answer is the same either way. With four variables the nearby-points table can have up to 16 rows, which shows why Round Down And Add is the better method there.",
-    forSubTools: ["practical"], multi: true, defaultFor: () => "points",
+    forSubTools: ["practical"], multi: true, defaultFor: (lv: number) => (lv === 1 ? "points" : "room"),
     choices: [{ value: "points", label: "Test The Nearby Points", sub: "round each down and up, tick the feasible" }, { value: "room", label: "Round Down And Add", sub: "the room left, then what fits" }],
   },
   {
@@ -242,7 +247,7 @@ export default function App() {
           solve: ["Two variables, the inequalities given", "Three variables, a situation in words or a table", "Three variables, a situation with harder limits: percentages, either-or"],
           forms: ["A lower bound", "A minimise, or a ≥ constraint", "An equality"],
           interpret: ["Read a tableau: is it optimal, the values, the binding constraints", "Write the problem the tableau shows"],
-          practical: ["Two variables, the inequalities given", "Three variables, a situation in words or a table", "Rounding to the nearest breaks a constraint"],
+          practical: ["Two variables: test the whole-number points around the optimum", "Three or four variables: round down, then use the room left"],
           default: ["One question"],
         },
         subTools: SUB_TOOLS,
