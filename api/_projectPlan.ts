@@ -4,10 +4,15 @@ export type BranchClassification = typeof branchClassifications[number];
 export const planTrees = ["site", "developments", "resources"] as const;
 export type PlanTree = typeof planTrees[number];
 
+/** which list of a card a task sits in: something wrong here (fix) or something to build or improve here (progression); a task with none is a progression */
+export const taskLists = ["fix", "progression"] as const;
+export type TaskList = typeof taskLists[number];
+
 export interface PlanNode {
   id: string;
   parent: string | null;
   kind: "branch" | "task";
+  list?: TaskList;
   classification?: BranchClassification;
   tree?: PlanTree;
   title: string;
@@ -17,18 +22,18 @@ export interface PlanNode {
   needs: string[];
 }
 
-export interface ReviewRequest {
-  item: string;
-  prompt: string;
-}
-
 export interface ProjectPlan {
   revision: number;
   nodes: PlanNode[];
-  reviews: ReviewRequest[];
 }
 
-export const emptyPlan: ProjectPlan = { revision: 0, nodes: [], reviews: [] };
+/** Review requests were removed from the plan; an older stored plan or an out-of-date page may still carry them, so drop them rather than keep or reject them. */
+export function withoutReviews<T extends object>(plan: T): Omit<T, "reviews"> {
+  const { reviews: _removed, ...rest } = plan as T & { reviews?: unknown };
+  return rest;
+}
+
+export const emptyPlan: ProjectPlan = { revision: 0, nodes: [] };
 
 export function makeNode(id: string, parent: string | null, title: string, kind: PlanNode["kind"], overview = ""): PlanNode {
   return { id, parent, kind, title, overview, done: false, pinned: false, needs: [] };
@@ -48,7 +53,7 @@ export function deletePlanTask(plan: ProjectPlan, id: string): ProjectPlan {
       needs: node.needs.filter(prerequisite => prerequisite !== id),
     };
   });
-  return { ...plan, nodes, reviews: plan.reviews.filter(review => review.item !== id) };
+  return { ...plan, nodes };
 }
 
 export function descendants(nodes: PlanNode[], id: string): Set<string> {
@@ -101,6 +106,7 @@ function isNode(value: unknown): value is PlanNode {
     && (node.kind === "branch" || node.kind === "task") && isText(node.title, 120, true)
     && (node.classification === undefined || (node.kind === "branch" && branchClassifications.includes(node.classification)))
     && (node.tree === undefined || planTrees.includes(node.tree))
+    && (node.list === undefined || (node.kind === "task" && taskLists.includes(node.list)))
     && isText(node.overview, 500) && typeof node.done === "boolean" && typeof node.pinned === "boolean"
     && Array.isArray(node.needs) && node.needs.length <= 30 && node.needs.every(id => isText(id, 100, true))
     && new Set(node.needs).size === node.needs.length;
@@ -110,14 +116,9 @@ export function isProjectPlan(value: unknown): value is ProjectPlan {
   if (!value || typeof value !== "object") return false;
   const plan = value as ProjectPlan;
   if (!Number.isSafeInteger(plan.revision) || plan.revision < 0 || !Array.isArray(plan.nodes)
-    || plan.nodes.length > 1500 || !plan.nodes.every(isNode) || !Array.isArray(plan.reviews)) return false;
+    || plan.nodes.length > 1500 || !plan.nodes.every(isNode)) return false;
   const ids = new Set(plan.nodes.map(node => node.id));
-  if (ids.size !== plan.nodes.length || plan.reviews.length > ids.size) return false;
-  const seen = new Set<string>();
-  for (const review of plan.reviews) {
-    if (!review || !ids.has(review.item) || seen.has(review.item) || !isText(review.prompt, 240, true)) return false;
-    seen.add(review.item);
-  }
+  if (ids.size !== plan.nodes.length) return false;
   return acyclic(plan.nodes, node => node.parent === null ? [] : [node.parent])
     && acyclic(plan.nodes, node => node.needs);
 }

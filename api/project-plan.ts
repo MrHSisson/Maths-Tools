@@ -1,6 +1,6 @@
 import { hasDevSession, matchesSecret } from "./_devSession.js";
 import { get, head, put, BlobNotFoundError, BlobPreconditionFailedError } from "@vercel/blob";
-import { emptyPlan, isProjectPlan, type ProjectPlan } from "./_projectPlan.js";
+import { emptyPlan, isProjectPlan, withoutReviews, type ProjectPlan } from "./_projectPlan.js";
 
 const path = "project-plan.json";
 const json = (body: unknown, status = 200) => Response.json(body, {
@@ -23,7 +23,7 @@ async function read(forWrite = false): Promise<{ plan: ProjectPlan; etag?: strin
     if (result.statusCode !== 200) throw new Error("Unexpected project plan response");
     const plan: unknown = await new Response(result.stream).json();
     if (!isProjectPlan(plan)) throw new Error("Invalid stored project plan");
-    return { plan, etag };
+    return { plan: withoutReviews(plan) as ProjectPlan, etag };
   } catch (error) {
     if (error instanceof BlobNotFoundError) return { plan: emptyPlan };
     throw error;
@@ -45,7 +45,7 @@ export async function POST(req: Request) {
 
   const current = await read(true);
   if (current.plan.revision !== proposed.revision) return json({ error: "The shared plan changed. Reload it and try again." }, 409);
-  const plan = { ...proposed, revision: proposed.revision + 1 };
+  const plan = { ...withoutReviews(proposed), revision: proposed.revision + 1 };
   try {
     await put(path, JSON.stringify(plan), {
       access: "private", contentType: "application/json", addRandomSuffix: false,

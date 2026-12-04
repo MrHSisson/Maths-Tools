@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BlobPreconditionFailedError, get, head, put } from "@vercel/blob";
 import { GET, POST } from "../../api/project-plan";
-import { deletePlanTask, emptyPlan, isProjectPlan, makeNode } from "../../api/_projectPlan";
+import { deletePlanTask, emptyPlan, isProjectPlan, makeNode, withoutReviews } from "../../api/_projectPlan";
 import { planRequestedByUrl } from "../projectPlan/openPlan";
 import { chapterDeliverableIds, rollouts, routesById, withCatalogue } from "../projectPlan/catalogue";
 
@@ -14,7 +14,7 @@ vi.mock("@vercel/blob", async importOriginal => ({
 
 const tool = makeNode("work-done", null, "Work Done", "branch");
 const check = makeNode("phone", tool.id, "Check labels on a phone", "task");
-const plan = { ...emptyPlan, nodes: [tool, check], reviews: [{ item: check.id, prompt: "Try revealing the diagram on a phone" }] };
+const plan = { ...emptyPlan, nodes: [tool, check] };
 
 function request(body?: unknown, key = "test-key") {
   return new Request("http://localhost/api/project-plan", {
@@ -80,11 +80,25 @@ describe("shared project plan", () => {
     expect(withCatalogue(edited)).toEqual(edited);
   });
 
-  it("rejects circular plans and duplicate review requests", () => {
+  it("rejects circular plans", () => {
     expect(isProjectPlan(plan)).toBe(true);
     expect(isProjectPlan({ ...plan, nodes: [{ ...tool, parent: check.id }, check] })).toBe(false);
     expect(isProjectPlan({ ...plan, nodes: [{ ...tool, needs: [check.id] }, { ...check, needs: [tool.id] }] })).toBe(false);
-    expect(isProjectPlan({ ...plan, reviews: [...plan.reviews, ...plan.reviews] })).toBe(false);
+  });
+
+  it("puts a task in the fixes or the progressions list, and only a task", () => {
+    for (const list of ["fix", "progression"]) {
+      expect(isProjectPlan({ ...plan, nodes: [tool, { ...check, list }] })).toBe(true);
+      expect(isProjectPlan({ ...plan, nodes: [{ ...tool, list }, check] })).toBe(false);
+    }
+    expect(isProjectPlan({ ...plan, nodes: [tool, { ...check, list: "note" }] })).toBe(false);
+    expect(isProjectPlan(plan)).toBe(true);
+  });
+
+  it("drops the review requests an older plan still carries", () => {
+    const legacy = { ...plan, reviews: [{ item: check.id, prompt: "Try it on a phone" }] };
+    expect(isProjectPlan(legacy)).toBe(true);
+    expect(withoutReviews(legacy)).toEqual(plan);
   });
 
   it("keeps typed branches compatible with existing tasks", () => {
@@ -107,7 +121,6 @@ describe("shared project plan", () => {
     const child = { ...makeNode("child", check.id, "A subtask", "task"), needs: [check.id] };
     const next = deletePlanTask({ ...plan, nodes: [tool, check, child] }, check.id);
     expect(next.nodes).toEqual([tool, { ...child, parent: tool.id, needs: [] }]);
-    expect(next.reviews).toEqual([]);
     expect(isProjectPlan(next)).toBe(true);
     expect(deletePlanTask(plan, tool.id)).toBe(plan);
   });
@@ -130,7 +143,7 @@ describe("shared project plan", () => {
     const updated = { ...stored, nodes: [...stored.nodes, {
       ...makeNode("gravity", tool.id, "Work against gravity", "branch"),
       classification: "subtool",
-    }], reviews: [] };
+    }] };
     const response = await POST(request(updated));
     expect(await response.json()).toEqual({ ...updated, revision: 2 });
     expect(put).toHaveBeenCalledWith("project-plan.json", expect.any(String), expect.objectContaining({ ifMatch: '"strong"', access: "private" }));

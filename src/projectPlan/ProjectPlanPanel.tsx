@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, 
 import { ArrowRight, ChevronDown, ChevronRight, Home, Maximize2, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { chapterDeliverableIds, rollouts, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
-import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan } from "../../api/_projectPlan";
+import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan, type TaskList } from "../../api/_projectPlan";
 import { useProjectPlan } from "./useProjectPlan";
 import { FEATURES, TOOLS } from "../admin/facts";
 import { ToolsSection } from "../admin/ToolsSection";
@@ -70,6 +70,25 @@ function cardTasks(index: PlanIndex, id: string): PlanNode[] {
   return (index.children.get(id) ?? []).filter(child => child.kind === "task" && !chapterDeliverableIds.has(child.id));
 }
 
+const listOf = (node: PlanNode): TaskList => node.list ?? "progression";
+const listLabels: Record<TaskList, { title: string; add: string; empty: string }> = {
+  fix: { title: "Fixes", add: "Add fix", empty: "Nothing wrong here that we know of." },
+  progression: { title: "Progressions", add: "Add progression", empty: "Nothing planned for here yet." },
+};
+
+/** open fixes and progressions in a card's whole subtree (its own and every card below it); a subtask is part of its task, so it is not counted twice */
+function openBelow(index: PlanIndex, id: string): Record<TaskList, number> {
+  const counts: Record<TaskList, number> = { fix: 0, progression: 0 };
+  const walk = (node: string) => {
+    for (const child of index.children.get(node) ?? []) {
+      if (child.kind === "task") { if (!child.done && !chapterDeliverableIds.has(child.id) && index.byId.get(node)?.kind !== "task") counts[listOf(child)]++; }
+      else walk(child.id);
+    }
+  };
+  walk(id);
+  return counts;
+}
+
 function overviewLines(overview: string) {
   return overview.split(/\r?\n/).map(line => line.trim().replace(/^[-*•]\s+/, "")).filter(Boolean);
 }
@@ -123,8 +142,8 @@ function ItemName({ node }: { node: PlanNode }) {
   </span>;
 }
 
-function AddItem({ parent, plan, save, branch = false, tree, close, subtask = false }: {
-  parent: string | null; plan: ProjectPlan; save: Save; branch?: boolean; tree?: VisiblePlanTree; close?: () => void; subtask?: boolean;
+function AddItem({ parent, plan, save, branch = false, tree, close, subtask = false, list, label }: {
+  parent: string | null; plan: ProjectPlan; save: Save; branch?: boolean; tree?: VisiblePlanTree; close?: () => void; subtask?: boolean; list?: TaskList; label?: string;
 }) {
   const [title, setTitle] = useState("");
   const [open, setOpen] = useState(!!close);
@@ -135,6 +154,7 @@ function AddItem({ parent, plan, save, branch = false, tree, close, subtask = fa
     const classification = branchClassifications.find(candidate => candidate === type);
     const node = makeNode(crypto.randomUUID(), parent, title.trim(), branch || classification || type === "branch" ? "branch" : "task");
     if (classification) node.classification = classification;
+    if (node.kind === "task" && !subtask && list) node.list = list;
     if (parent === null && tree) node.tree = tree;
     if (await save({ ...plan, nodes: [...plan.nodes, node] })) {
       setTitle("");
@@ -144,7 +164,7 @@ function AddItem({ parent, plan, save, branch = false, tree, close, subtask = fa
   return <div>
     {!close && <button type="button" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-teal-800 hover:underline"
       aria-expanded={open} onClick={() => setOpen(value => !value)}>
-      <Plus size={16} aria-hidden /> {branch ? tree === "developments" ? "Add pathway" : "Add area" : "Add task"}
+      <Plus size={16} aria-hidden /> {label ?? (branch ? tree === "developments" ? "Add pathway" : "Add area" : "Add task")}
     </button>}
     {open && <form onSubmit={submit} className="flex flex-wrap items-center gap-2 pb-2">
       <input className={`${input} flex-1 basis-36`} aria-label={branch ? "New project branch" : subtask ? "New subtask" : "New checklist item"} placeholder={branch ? "New project branch" : subtask ? "New subtask" : "New checklist item"} maxLength={120} value={title} onChange={event => setTitle(event.target.value)} required autoFocus />
@@ -231,21 +251,24 @@ function ProjectMap({ plan, index, select, save, expandedIds, toggle, tree }: {
   const heading = tree === "developments" ? "Pathways" : `${treeLabels[tree]} tree`;
   const visible = plan.nodes.filter(node => node.kind === "branch" && !index.deckItems.has(node.id));
   const pinned = visible.filter(node => node.pinned);
+  const pinnedTasks = plan.nodes.filter(node => node.kind === "task" && node.pinned && !node.done && !index.deckItems.has(node.id) && !chapterDeliverableIds.has(node.id)
+    && index.byId.get(node.parent ?? "")?.kind !== "task");
   const dependencies = visible.flatMap(node => node.needs
     .filter(id => !index.deckItems.has(id) && index.byId.get(id)?.kind === "branch").map(id => ({ node, prerequisite: index.byId.get(id)! })));
   return <div className="space-y-6">
     {tree === "developments" && <Rollouts plan={plan} index={index} save={save} />}
     <section aria-label="Project tree" className="space-y-2">
     <h3 className="border-b border-slate-200 py-2 text-sm font-semibold text-slate-900">{heading}</h3>
-    {pinned.length > 0 && <details className="border-b border-slate-200">
-      <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">Pinned ({pinned.length})</summary>
-      <ul className="divide-y divide-slate-200">{pinned.map(node => <li key={node.id}>
+    {(pinned.length > 0 || pinnedTasks.length > 0) ? <section aria-label="Now" className="rounded-xl border border-teal-700/40 bg-white p-2">
+      <h4 className="px-1 pb-1 text-xs font-semibold uppercase tracking-wide text-teal-900">Now</h4>
+      {pinned.length > 0 && <ul className="divide-y divide-slate-200">{pinned.map(node => <li key={node.id}>
         <button type="button" className="flex min-h-11 w-full items-center gap-2 text-left text-sm text-teal-800 hover:underline"
           onClick={() => select(node.id)}>
           <Pin size={14} className="shrink-0" aria-hidden /> <ItemName node={node} />
         </button>
-      </li>)}</ul>
-    </details>}
+      </li>)}</ul>}
+      {pinnedTasks.length > 0 && <Checklist children={pinnedTasks} plan={plan} save={save} index={index} context={index.byId} />}
+    </section> : <p className="text-xs text-slate-600">Nothing on Now. Put a task or a card on Now to keep it here.</p>}
     <ul className="space-y-2">{roots.map(node => (
       <MapNode key={node.id} node={node} index={index} select={select} expandedIds={expandedIds} toggle={toggle}
         area showSummary={tree !== "site"} />
@@ -347,7 +370,7 @@ function Checklist({ children, plan, save, index, context }: {
         </form> : <>
           <span className={`min-w-0 flex-1 break-words py-1.5 text-sm ${node.done && depth > 0 ? "text-slate-500 line-through" : ""}`}>
             {node.title}
-            {parentTitle && <span className="block break-words text-xs text-slate-600 no-underline">{parentTitle}</span>}
+            {parentTitle && <span className="block break-words text-xs text-slate-600 no-underline">{parentTitle}{" · "}{listLabels[listOf(node)].title.replace(/s$/, "")}</span>}
           </span>
           {subs.length > 0 && <button type="button" className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg px-2 text-xs tabular-nums text-slate-700 hover:bg-slate-100"
             aria-expanded={isOpen} aria-label={`${isOpen ? "Collapse" : "Expand"} subtasks of ${node.title}`} onClick={() => toggle(node.id)}>
@@ -356,9 +379,15 @@ function Checklist({ children, plan, save, index, context }: {
           <div className="relative shrink-0" data-task-menu>
             <button type="button" className={`${iconButton} size-9`} aria-label={`Actions for ${node.title}`} aria-expanded={menu === node.id}
               onClick={() => setMenu(current => current === node.id ? undefined : node.id)}><MoreHorizontal size={18} aria-hidden /></button>
-            {menu === node.id && <div className="absolute right-0 z-10 w-44 rounded-xl border border-slate-300 bg-white p-1 shadow-lift">
+            {menu === node.id && <div className="absolute right-0 z-10 w-52 rounded-xl border border-slate-300 bg-white p-1 shadow-lift">
               <button type="button" className={menuAction} onClick={() => { setMenu(undefined); setMode({ id: node.id, type: "rename" }); }}>Rename</button>
               {depth === 0 && <button type="button" className={menuAction} onClick={() => { setMenu(undefined); toggle(node.id, true); setMode({ id: node.id, type: "add" }); }}>Add subtask</button>}
+              {depth === 0 && <button type="button" className={menuAction} aria-pressed={node.pinned} onClick={() => { setMenu(undefined); void save(updateNode(plan, node.id, { pinned: !node.pinned })); }}>
+                <Pin size={17} fill={node.pinned ? "currentColor" : "none"} aria-hidden /> {node.pinned ? "Take off Now" : "Put on Now"}
+              </button>}
+              {depth === 0 && <button type="button" className={menuAction} onClick={() => { setMenu(undefined); void save(updateNode(plan, node.id, { list: listOf(node) === "fix" ? "progression" : "fix" })); }}>
+                Move to {listLabels[listOf(node) === "fix" ? "progression" : "fix"].title}
+              </button>}
               <button type="button" className={`${menuAction} text-red-700`} onClick={() => { setMenu(undefined); setMode({ id: node.id, type: "delete" }); }}>Delete task</button>
             </div>}
           </div>
@@ -484,29 +513,6 @@ function EditItem({ node, plan, index, save, close, organise }: {
   </form>;
 }
 
-function Reviews({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIndex; save: Save; select: (id: string) => void }) {
-  const { byId, deckItems } = index;
-  const reviews = plan.reviews.filter(review => !deckItems.has(review.item));
-  return <section className="space-y-3">
-    <h3 className="text-sm font-semibold">Harry’s review queue</h3>
-    {reviews.length === 0 && <p className="text-sm text-slate-600">No review requests.</p>}
-    <ul className="space-y-3">{reviews.map(review => {
-      const item = byId.get(review.item)!;
-      let ancestor: PlanNode | undefined = item;
-      while (ancestor && !routesById.has(ancestor.id)) ancestor = ancestor.parent ? byId.get(ancestor.parent) : undefined;
-      const route = ancestor && routesById.get(ancestor.id);
-      return <li key={item.id} className="space-y-2 rounded-xl border border-slate-300 bg-white p-3">
-        <button className="text-left text-sm font-semibold hover:underline" onClick={() => select(item.id)}>{item.title}</button>
-        <p className="break-words text-sm text-slate-700">{review.prompt}</p>
-        <div className="flex flex-wrap gap-2">
-          {route && <Link className={control} to={route} onClick={() => select(ancestor!.id)}>Open {ancestor!.title}</Link>}
-          <button className={control} onClick={() => void save({ ...plan, reviews: plan.reviews.filter(entry => entry.item !== item.id) })}>Mark review complete</button>
-        </div>
-      </li>;
-    })}</ul>
-  </section>;
-}
-
 const toolFactsById = new Map(TOOLS.map(tool => [tool.id, tool]));
 
 /** A tool card's feature grid: a green dot for each feature the tool has, grey for each it lacks. */
@@ -536,10 +542,10 @@ function Part({ title, label, meta, action, children }: { title: string; label: 
   </section>;
 }
 
-function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle, close, showReview }: {
+function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle, close }: {
   node: PlanNode; index: PlanIndex; plan: ProjectPlan; save: Save; select: (id: string) => void;
   back: () => void; expandedIds: ReadonlySet<string>; toggle: (id: string) => void;
-  close: () => void; showReview: () => void;
+  close: () => void;
 }) {
   const [action, setAction] = useState<"edit" | "organise" | "add">();
   const editButton = useRef<HTMLButtonElement>(null);
@@ -555,6 +561,8 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
   }
   const branches = branchChildren(index, node.id);
   const tasks = cardTasks(index, node.id);
+  const lowest = node.classification === "subtool"; // a sub-tool is the lowest level: it holds fixes and progressions, never a tree
+  const below = openBelow(index, node.id);
   const subtoolRoute = node.classification === "subtool" ? routesById.get(node.id) : undefined;
   const shownNeeds = node.needs.filter(id => !index.deckItems.has(id));
   return <section className="relative min-w-0 rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
@@ -579,14 +587,11 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
             <button className={menuAction} aria-pressed={node.pinned} onClick={() => void save(updateNode(plan, node.id, { pinned: !node.pinned }))}>
               <Pin size={17} fill={node.pinned ? "currentColor" : "none"} aria-hidden /> {node.pinned ? "Unpin" : "Pin"}
             </button>
-            {plan.reviews.some(request => !index.deckItems.has(request.item)) && <button type="button"
-              className="flex min-h-11 w-full items-center text-left text-sm font-medium text-slate-600 hover:underline"
-              onClick={showReview}>View existing review requests</button>}
           </div>
         </details>
       </div>}
     </div>
-    {action === "add" ? <AddItem parent={node.id} plan={plan} save={save} branch close={closeEditor} />
+    {action === "add" && !lowest ? <AddItem parent={node.id} plan={plan} save={save} branch close={closeEditor} />
       : action ? <EditItem key={JSON.stringify([node.title, node.overview, node.classification, node.parent, node.needs])}
         node={node} plan={plan} index={index} save={save} close={closeEditor} organise={action === "organise"} /> : <>
       <Overview text={node.overview} />
@@ -600,18 +605,23 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
           <li key={id}><button className="min-h-11 break-words text-left text-teal-800 hover:underline" onClick={() => select(id)}>{index.byId.get(id)?.title}</button></li>
         ))}</ul>
       </div>}
-      <Part title="Tasks" label="Card tasks" meta={<ProgressBar done={tasks.filter(task => task.done).length} total={tasks.length} label="Task progress" />}
-        action={<AddItem parent={node.id} plan={plan} save={save} />}>
-        {tasks.length ? <Checklist children={tasks} plan={plan} save={save} index={index} /> : <p className="py-3 pl-2 text-sm text-slate-600">No tasks yet. A task is a fix, a change or a review.</p>}
-      </Part>
-      <Part title="Sub-tree" label={`Branches in ${node.title}`} meta={branches.length ? <span className="text-xs tabular-nums text-slate-600">{branches.length} {branches.length === 1 ? "item" : "items"}</span> : undefined}
+      {(["fix", "progression"] as const).map(list => {
+        const items = tasks.filter(task => listOf(task) === list);
+        const text = listLabels[list];
+        return <Part key={list} title={text.title} label={`${text.title} on ${node.title}`}
+          meta={<ProgressBar done={items.filter(task => task.done).length} total={items.length} label={`${text.title} progress`} />}
+          action={<AddItem parent={node.id} plan={plan} save={save} list={list} label={text.add} />}>
+          {items.length ? <Checklist children={items} plan={plan} save={save} index={index} /> : <p className="py-3 pl-2 text-sm text-slate-600">{text.empty}</p>}
+        </Part>;
+      })}
+      {!lowest && <Part title="Sub-tree" label={`Branches in ${node.title}`} meta={branches.length ? <span className="text-xs tabular-nums text-slate-600">{branches.length} {branches.length === 1 ? "item" : "items"}{below.fix + below.progression > 0 ? ` · ${below.fix} open ${below.fix === 1 ? "fix" : "fixes"}, ${below.progression} open ${below.progression === 1 ? "progression" : "progressions"} in all` : ""}</span> : undefined}
         action={<button type="button" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-teal-800 hover:underline" onClick={() => setAction("add")}>
           <Plus size={16} aria-hidden /> Add branch
         </button>}>
         {branches.length ? <ul className="divide-y divide-slate-200">
           {branches.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} />)}
         </ul> : <p className="py-3 text-sm text-slate-600">Nothing below this card yet.</p>}
-      </Part>
+      </Part>}
       <ToolFeatures id={node.id} />
     </>}
   </section>;
@@ -659,15 +669,18 @@ function PanelDivider({ width, min, max, onResize }: {
 
 export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen, canDock, minWidth, maxWidth, setFullscreen, onResize }: PanelProps) {
   const { pathname, key: pageKey } = useLocation();
+  const { search } = useLocation();
   const tool = contextualTools.find(item => item.path.toLowerCase() === pathname.replace(/\/$/, "").toLowerCase());
   const [selection, setSelection] = useState<{ route: string; id: string | null }>();
   const closeButton = useRef<HTMLButtonElement>(null);
   const { plan, saving, error, loadFailed, save, reload } = useProjectPlan(open);
 
   const index = useMemo(() => indexPlan(plan?.nodes ?? []), [plan?.nodes]);
-  const selectedId = selection?.route === pageKey ? selection.id : tool?.id;
+  // in a sub-tool the panel opens the sub-tool's own card, so whatever is added belongs to it
+  const subKey = tool ? new URLSearchParams(search).get("tool") : null;
+  const hereId = subKey && tool && index.byId.has(`subtool:${tool.id}:${subKey}`) ? `subtool:${tool.id}:${subKey}` : tool?.id;
+  const selectedId = selection?.route === pageKey ? selection.id : hereId;
   const selected = selectedId ? index.byId.get(selectedId) : undefined;
-  const reviews = selectedId === "review-queue";
   const features = featureViews.some(view => view.id === selectedId);
   const [tree, setTree] = useState<VisiblePlanTree>("site");
   const [trackerOpened, setTrackerOpened] = useState(false);
@@ -750,7 +763,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
           <button className={viewControl} aria-pressed={selectedId === "all-tasks"} onClick={() => select("all-tasks")}>Tasks</button>
           <button className={viewControl} aria-pressed={!selectedId && tree === "developments"} onClick={() => selectTree("developments")}>Pathways</button>
           <button className={viewControl} aria-pressed={features} onClick={() => select("feature-tracker")}>Features</button>
-          {tool && <button className={`${viewControl} ml-auto`} aria-pressed={selectedId === tool.id} onClick={() => select(tool.id)}>This tool</button>}
+          {hereId && <button className={`${viewControl} ml-auto`} aria-pressed={selectedId === hereId} onClick={() => select(hereId)}>{hereId === tool?.id ? "This tool" : "This sub-tool"}</button>}
         </nav>
       </header>
       <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 [scrollbar-gutter:stable] sm:px-4" key={pathname}>
@@ -767,8 +780,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
           {trackerOpened && <section hidden={selectedId !== "feature-tracker"} className="space-y-2">
             <ToolsSection compact store={matrixStore} phone={panelWidth === 0} onOpen={select} />
           </section>}
-          {reviews ? <Reviews key="reviews" plan={plan} index={index} select={select} save={save} />
-            : selected ? <NodeDetail key={selected.id} node={selected} index={index} plan={plan} save={save} select={select} back={() => select(returnView.current)} expandedIds={expandedIds} toggle={toggleBranch} close={() => setOpen(false)} showReview={() => select("review-queue")} />
+          {selected ? <NodeDetail key={selected.id} node={selected} index={index} plan={plan} save={save} select={select} back={() => select(returnView.current)} expandedIds={expandedIds} toggle={toggleBranch} close={() => setOpen(false)} />
             : selectedId === "feature-tracker" ? null
             : isPlanReference(selectedId) ? <>
               {(!features || (referenceFrom.current && index.byId.has(referenceFrom.current))) && <button className="min-h-11 text-sm text-teal-800 hover:underline" onClick={() => select(referenceFrom.current)}>Back</button>}
