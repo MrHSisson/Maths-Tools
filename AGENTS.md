@@ -66,6 +66,8 @@ How they stay in step:
 
 ### Ending a session and kickoffs
 
+**Work down `docs/END_OF_SESSION.md` before you finish**: it is the short checklist; this section has the detail.
+
 The plan lives in **`docs/pathways/`** (the large developments, one file each) and **`docs/TASKS.md`**
 (smaller to-dos). Standing "resume here" prompts are **not** kept in the docs (they rot);
 instead, kickoff blocks are **generated on demand** from a pathway file, and no session's
