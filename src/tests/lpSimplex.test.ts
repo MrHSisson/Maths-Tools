@@ -8,6 +8,7 @@ import { generateSimplex, nice, BUDGET, type SxKind, type SxOptions } from "../s
 import { solveSimplex, questionBlocks } from "../shared/decision/lpSimplexSolve";
 import type { DecisionProblem, SxBlock } from "../shared/decision/types";
 import { withSeededRandom } from "./seededRandom";
+import { __seed } from "../tools/Decision/SimplexAlgorithm";
 
 /** the best value of the question's own objective by trying every vertex (n variables: every choice of n tight constraints from the limits and the lower bounds) */
 function brute(sp: SxSpec): number {
@@ -523,6 +524,25 @@ describe("Make it feasible (Non-standard problems)", () => {
   it("a start that needs no pivot (a minimise) is never drawn for it", () => {
     withSeededRandom(5, () => {
       for (let i = 0; i < 30; i++) expect(generateSimplex(2, OPT("feasible", { nonStandard: true, forms: ["min", "ge"] })).data.startForm).toBe("ge");
+    });
+  });
+});
+
+describe("Non-standard problems: a small problem", () => {
+  const size = (level: number, options: Record<string, string>): string => { const d = __seed.generate(level, { subTool: "forms", options } as never).sx!; return `${d.spec.c.length}v/${d.spec.cons.length}c`; };
+  it("Levels 2 and 3 default to two variables and three constraints where that can be built, and 3 × 3 is one tick away", () => {
+    withSeededRandom(21, () => {
+      for (let i = 0; i < 12; i++) {
+        expect(size(2, { sxForms: "ge" })).toBe("2v/3c");
+        expect(size(2, { sxForms: "ge", sxSizeF: "3x3" })).toBe("3v/4c");
+        expect(size(3, {})).toBe("2v/3c");
+        expect(size(3, { sxSizeF: "3x3" })).toBe("3v/4c");
+        expect(size(2, { sxForms: "ge", sxStage2: "feasible" })).toBe("2v/3c");
+        expect(size(2, { sxForms: "ge", sxStage2: "plus", sxCtxF: "story" })).toMatch(/^2v\/(3|2)c$/);
+        // a minimise and an equality kept as a row cannot be built that small, so they stay three variables whatever size is ticked
+        expect(size(2, { sxForms: "min" })).toBe("3v/3c");
+        expect(size(3, { sxMethod: "rows" })).toBe("3v/4c");
+      }
     });
   });
 });

@@ -44,19 +44,29 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const wordsAtL3 = !contexts.includes("bare");
   // Read a tableau: its own size is drawn from the ticked ones, and the problem is designed and judged at that size (two variables is Level 1's, three Level 2's, four Level 3's)
   const readSize = key === "interpret" ? pickSize(ticked(o.sxSizeR, "2x2,3x3")) : undefined;
-  const design = readSize ? (readSize[0] === 2 ? 1 : readSize[0] === 3 ? 2 : 3) : level;
+  // Non-standard problems at Levels 2 and 3 can be a small problem (two variables): the skill is the change of form, not the size
+  const needsPivot = (f: string): boolean => f === "ge" || f === "eq" || (f === "lower" && o.sxMethod === "rows");
+  // the form is drawn here, so a ticked form is drawn as often as the others (left to the generator, the form that is easiest to build crowds out the rest); a "make it feasible" stage draws only a form that needs the pivot
+  const formPool = (stage === "feasible" || stage === "plus") && pickedForms.some(needsPivot) ? pickedForms.filter(needsPivot) : pickedForms;
+  const formPick = nonStandard && level >= 2 && formPool.length ? formPool[Math.floor(Math.random() * formPool.length)] : undefined;
+  // two variables is possible for a ≥ constraint and for an equality split into two inequalities; a minimise (the best plan uses one variable, so it takes one iteration) and an equality kept as a row cannot be built that small, so they are three variables
+  const smallOk = formPick === "ge" || (formPick === "eq" && o.sxMethod !== "rows");
+  const drawnSize = formPick ? pickSize(ticked(o.sxSizeF, "2x2")) : undefined;
+  const formsSize: [number, number] | undefined = drawnSize && drawnSize[0] === 2 && !smallOk ? [3, 3] : drawnSize;
+  // a two-variable problem is judged by the Level 1 budget for a ≥ constraint and the Level 2 budget for an equality
+  const design = readSize ? (readSize[0] === 2 ? 1 : readSize[0] === 3 ? 2 : 3) : formsSize && formsSize[0] === 2 ? (formPick === "ge" ? 1 : 2) : level;
   const tableauTicks = ticked(o.sxTableau, "optimal,part");
   const startTicks = ticked(o.sxStart, "initial");
   const q = generateSimplex(design, {
     kind,
-    anySize: !!readSize,
+    anySize: !!readSize || !!formsSize,
     tableau: key === "interpret" && kind === "interpret" ? (tableauTicks.length === 1 ? (tableauTicks[0] as "optimal" | "part") : "either") : undefined,
     vars: [],
     cons: [],
-    sizes: readSize ? [readSize] : ticked(o.sxSize, level === 1 ? "2x2" : "3x3").map((z): [number, number] => { const [a, b] = z.split("x").map(Number); return [a, b]; }).map(([n, m]): [number, number] => (nonStandard && wordsAtL3 ? [n, Math.min(m, 2)] : [n, m])),
+    sizes: readSize ? [readSize] : formsSize ? [formsSize] : ticked(o.sxSize, level === 1 ? "2x2" : "3x3").map((z): [number, number] => { const [a, b] = z.split("x").map(Number); return [a, b]; }).map(([n, m]): [number, number] => (nonStandard && wordsAtL3 ? [n, Math.min(m, 2)] : [n, m])),
     hard: level === 3 && (key === "setup" || key === "solve") ? ticked(key === "solve" ? o.sxHardS : o.sxHard, "percent,either") : undefined,
     nonStandard: changes,
-    forms: !changes ? ["standard"] : pickedForms.length ? pickedForms : levelForms,
+    forms: !changes ? ["standard"] : formPick ? [formPick] : pickedForms.length ? pickedForms : levelForms,
     startAt: key === "solve" && (startTicks.length === 2 ? Math.random() < 0.5 : startTicks[0] === "later") ? "later" : "initial",
     method: o.sxMethod === "rows" ? "rows" : "substitute",
     context: contexts,
@@ -80,6 +90,11 @@ const OPTIONS: ShellOption[] = [
     choices: [
       { value: "2x2", label: "2 × 2", forLevels: [1] }, { value: "2x3", label: "2 × 3", forLevels: [1] }, { value: "3x3", label: "3 × 3", forLevels: [3] }, { value: "4x4", label: "4 × 4*", forLevels: [3] },
     ],
+  },
+  {
+    key: "sxSizeF", label: "Size", info: "How many variables and how many limits the problem has before the ≥ constraint or the equality is added, which is one more constraint: 2 × 2 is two variables and two limits, so three constraints in all. The small problem keeps the practice on the change of form. A minimise, and an equality kept as a row, cannot be built that small, so they are always 3 × 3. Tick either or both and each question draws one.",
+    forSubTools: ["forms"], forLevels: [2, 3], multi: true, defaultFor: () => "2x2",
+    choices: [{ value: "2x2", label: "2 × 2", sub: "two variables" }, { value: "3x3", label: "3 × 3", sub: "three variables" }],
   },
   {
     key: "sxContext", label: "Wording", info: "Whether the student is given the inequalities or must first form them from a situation. Level 1 always gives them, Levels 2 and 3 form them by default, and a table of the data is Level 2 only.",

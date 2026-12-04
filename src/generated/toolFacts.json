@@ -2076,7 +2076,7 @@
    "shell": "DecisionShell",
    "subTools": 5,
    "levels": 3,
-   "lines": 242,
+   "lines": 257,
    "depth": false,
    "teach": false,
    "lessons": false,
