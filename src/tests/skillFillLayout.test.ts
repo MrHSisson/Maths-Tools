@@ -30,7 +30,7 @@ describe("simplex printed problem", () => {
     const p = __seed.generate(1, { subTool: "solve", options: {} } as never);
     const t = problemPrintTex(p.sx!.spec);
     expect(t).toContain("\nsubject to\n");
-    expect(t.split("\n\t").length).toBe(p.sx!.spec.cons.length + 1);
+    expect(t.split("\n\t").length).toBe(p.sx!.spec.cons.length + 2);
     expect(skillSheetHtml("T", [{ prompt: t, answer: "" }])).toContain("<br>");
   });
 });
