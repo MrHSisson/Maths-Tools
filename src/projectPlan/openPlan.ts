@@ -8,7 +8,7 @@ export const onOpenProjectPlan = (handler: () => void) => {
 };
 
 /** `?plan` on any address opens the plan (a link to keep on a phone's home screen). */
-export const PLAN_PARAM = "plan";
+const PLAN_PARAM = "plan";
 export const planRequestedByUrl = (search = window.location.search) => new URLSearchParams(search).has(PLAN_PARAM);
 export function clearPlanParam() {
   const url = new URL(window.location.href);

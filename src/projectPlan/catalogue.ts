@@ -61,9 +61,6 @@ export const rollouts = [
   })),
 }));
 export const chapterDeliverableIds = new Set(deliverableNodes.map(node => node.id));
-export function deliverablesForChapter(id: string) {
-  return chapterDeliverables.get(id);
-}
 
 const overviews = new Map([
   ["further-mechanics", "Help teachers cover the full AQA Further Mechanics course with practice tools and exam-style questions."],
