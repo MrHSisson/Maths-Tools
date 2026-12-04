@@ -1,6 +1,6 @@
 {
  "aboutTool.test.ts": 1,
- "adminNotes.test.ts": 0.9,
+ "toolFacts.test.ts": 0.9,
  "barModel.test.ts": 0,
  "binaryTools.test.ts": 0.4,
  "binomialExpansion.test.ts": 0.9,

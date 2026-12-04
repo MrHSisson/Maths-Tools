@@ -158,7 +158,7 @@ The Tools dashboard (`/admin`) was retired on 2026-12-04; `/admin` now opens the
 - **The tools matrix, Features and the guides:** the **Features** view of the full-screen Project plan. The tool facts it shows are read from the code and never edited by hand.
 - **The decks overview:** the **Decks** view of the full-screen Project plan (`src/admin/DecksSection.tsx`).
 - **Pathways and tasks:** the **Pathways** and **Tasks** views. Both still read `docs/pathways/*.md` and `docs/TASKS.md`.
-- **Per-tool Review status and notes:** gone from the interface. What needs doing about a tool is a fix or a progression on its card in the Project plan. `api/tool-notes.ts` and its stored notes still exist, and nothing reads them; do not write to them.
+- **Per-tool Review status and notes:** deleted, with the notes service. What needs doing about a tool is a fix or a progression on its card in the Project plan.
 
 Facts and docs still come from the scripts, so **edit the docs, then run `npm run facts`**; never edit the generated JSON:
 

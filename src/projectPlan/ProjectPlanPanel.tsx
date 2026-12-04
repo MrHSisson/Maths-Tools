@@ -8,7 +8,6 @@ import { FEATURES, TOOLS } from "../admin/facts";
 import { ToolsSection } from "../admin/ToolsSection";
 import { DecksSection } from "../admin/DecksSection";
 import { Dot } from "../admin/ui";
-import { emptyStore } from "../admin/notes";
 import { PlanReference, isPlanReference } from "./PlanReference";
 import { PAGE_BG } from "../shared/colors";
 
@@ -22,7 +21,6 @@ const featureViews = [
   { id: "feature-guide", label: "Guide" },
   { id: "build-guide", label: "Build guide" },
 ] as const;
-const matrixStore = emptyStore();
 const viewControl = "min-h-11 shrink-0 whitespace-nowrap border-b-2 border-transparent px-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 aria-pressed:border-teal-700 aria-pressed:font-semibold aria-pressed:text-teal-900";
 const menuAction = "flex min-h-11 w-full items-center gap-2 rounded-md px-2 text-left text-sm font-medium hover:bg-slate-100";
 
@@ -788,7 +786,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
               aria-pressed={selectedId === view.id} onClick={() => select(view.id)}>{view.label}</button>)}
           </nav>}
           {trackerOpened && <section hidden={selectedId !== "feature-tracker"} className="space-y-2">
-            <ToolsSection compact store={matrixStore} phone={panelWidth === 0} onOpen={select} />
+            <ToolsSection compact phone={panelWidth === 0} onOpen={select} />
           </section>}
           {selected ? <NodeDetail key={selected.id} node={selected} index={index} plan={plan} save={save} select={select} back={() => select(returnView.current)} expandedIds={expandedIds} toggle={toggleBranch} close={() => setOpen(false)} />
             : selectedId === "feature-tracker" ? null
@@ -836,7 +834,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
                 aria-pressed={selectedId === view.id} onClick={() => select(view.id)}>{view.label}</button>)}
             </nav>
             {trackerOpened && <section hidden={selectedId !== "feature-tracker"} className="space-y-2">
-              <ToolsSection store={matrixStore} phone={false} onOpen={openCard} />
+              <ToolsSection phone={false} onOpen={openCard} />
             </section>}
             {isPlanReference(selectedId) && <PlanReference key={selectedId} view={selectedId} />}
           </div>}

@@ -4,7 +4,6 @@ import {
   TOOLS, FEATURES, KINDS, AVAILABILITY_LABEL, availabilityOf,
   type ToolFacts, type Availability, type FeatureKey, type Kind,
 } from "./facts";
-import { REVIEW_OPTIONS, type Note, type NoteStore } from "./notes";
 import { AVAIL_DOT, Dot, PageHead, Status, panel } from "./ui";
 
 type Tri = "has" | "missing" | undefined;
@@ -15,11 +14,6 @@ const hasList = (t: ToolFacts) => FEATURES.filter(f => t[f.key] && f.key !== "te
 
 type ColKey = "state" | "has";
 const COLUMNS: { key: ColKey; label: string }[] = [{ key: "state", label: "State" }, { key: "has", label: "Has" }];
-
-/** The dots in the Matrix view: what a finished tool is expected to have. */
-const MATRIX_NOTE_COLS: { key: string; label: string; hint: string; has: (n?: Note) => boolean }[] = [
-  { key: "rev", label: "Reviewed", hint: "Marked as reviewed", has: n => n?.review === "done" },
-];
 
 /** useState that remembers per device (a convenience only: it works without storage). */
 function usePersisted<T>(key: string, init: T): [T, (v: T | ((p: T) => T)) => void] {
@@ -54,8 +48,8 @@ function ToolCard({ t, hideStrand, onOpen }: { t: ToolFacts; hideStrand?: boolea
   );
 }
 
-export function ToolsSection({ store, phone, onOpen, compact = false }: {
-  store: NoteStore; phone: boolean; onOpen: (id: string) => void; compact?: boolean;
+export function ToolsSection({ phone, onOpen, compact = false }: {
+  phone: boolean; onOpen: (id: string) => void; compact?: boolean;
 }) {
   const [kind, setKind] = useState<Kind>("tool");
   const [view, setView] = useState<"list" | "matrix">(compact ? "matrix" : "list");
@@ -77,7 +71,6 @@ export function ToolsSection({ store, phone, onOpen, compact = false }: {
   const kindCounts = useMemo(() => Object.fromEntries(KINDS.map(k => [k.key, TOOLS.filter(t => t.kind === k.key).length])) as Record<Kind, number>, []);
   const kindInfo = KINDS.find(k => k.key === kind)!;
   const isTool = kind === "tool";
-  const noteOf = (id: string): Note | undefined => store.tools[id];
 
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -103,10 +96,7 @@ export function ToolsSection({ store, phone, onOpen, compact = false }: {
     return [...by].map(([name, items]) => ({ name: by.size > 1 ? name : "", items }));
   }, [rows, sort]);
   const colCount = 1 + COLUMNS.filter(c => cols[c.key]).length;
-  const matrixCols = useMemo(() => [
-    ...featureOptions.filter(f => f.key !== "tests").map(f => ({ key: f.key as string, label: f.label, hint: f.hint, has: (t: ToolFacts, _n?: Note) => !!t[f.key] })),
-    ...(compact ? [] : MATRIX_NOTE_COLS).map(c => ({ key: c.key, label: c.label, hint: c.hint, has: (_t: ToolFacts, n?: Note) => c.has(n) })),
-  ], [compact, featureOptions]);
+  const matrixCols = useMemo(() => featureOptions.filter(f => f.key !== "tests").map(f => ({ key: f.key as string, label: f.label, hint: f.hint, has: (t: ToolFacts) => !!t[f.key] })), [featureOptions]);
   const isCollapsed = (name: string) => !!name && collapsed.includes(name);
   const toggle = (name: string) => setCollapsed(p => p.includes(name) ? p.filter(x => x !== name) : [...p, name]);
   const filterCount = (strand !== "all" ? 1 : 0) + (shell !== "all" ? 1 : 0) + (avail !== "all" ? 1 : 0) + Object.values(feat).filter(Boolean).length;
@@ -256,14 +246,13 @@ export function ToolsSection({ store, phone, onOpen, compact = false }: {
                     </tr>
                   )}
                   {!isCollapsed(g.name) && g.items.map(t => {
-                    const n = noteOf(t.id);
                     return (
                       <tr key={t.id} onClick={() => onOpen(t.id)} className="cursor-pointer border-t border-slate-200 hover:bg-sky-50">
                         <th scope="row" className={`sticky left-0 z-[1] bg-white text-left font-semibold text-slate-900 ${compact ? "px-2" : "px-3 sm:whitespace-nowrap sm:px-4"}`}>
                           <button type="button" onClick={event => { event.stopPropagation(); onOpen(t.id); }}
                             className={`max-w-full break-words text-left hover:underline min-h-10 leading-snug`}>{t.name}</button>
                         </th>
-                        {matrixCols.map(c => <td key={c.key} className={`${compact ? "px-0.5" : "px-1"} py-2 text-center`}><Dot on={c.has(t, n)} label={c.label} /></td>)}
+                        {matrixCols.map(c => <td key={c.key} className={`${compact ? "px-0.5" : "px-1"} py-2 text-center`}><Dot on={c.has(t)} label={c.label} /></td>)}
                       </tr>
                     );
                   })}
@@ -272,7 +261,7 @@ export function ToolsSection({ store, phone, onOpen, compact = false }: {
               {rows.length > 0 && (
                 <tr className="border-t-2 border-slate-300 bg-slate-50 text-xs font-semibold text-slate-600">
                   <td className={`sticky left-0 bg-slate-50 py-2 ${compact ? "px-2" : "px-3 sm:px-4"}`}>Have it</td>
-                  {matrixCols.map(c => <td key={c.key} className={`${compact ? "px-0.5" : "px-1"} py-2 text-center`} title={`${rows.filter(t => c.has(t, noteOf(t.id))).length} of ${rows.length}`}>{rows.filter(t => c.has(t, noteOf(t.id))).length}</td>)}
+                  {matrixCols.map(c => <td key={c.key} className={`${compact ? "px-0.5" : "px-1"} py-2 text-center`} title={`${rows.filter(t => c.has(t)).length} of ${rows.length}`}>{rows.filter(t => c.has(t)).length}</td>)}
                 </tr>
               )}
               {rows.length === 0 && <tr><td colSpan={matrixCols.length + 1} className="px-4 py-10 text-center text-slate-500">Nothing matches these filters.</td></tr>}
@@ -298,7 +287,6 @@ export function ToolsSection({ store, phone, onOpen, compact = false }: {
                     </tr>
                   )}
                   {!isCollapsed(g.name) && g.items.map(t => {
-                    const n = noteOf(t.id);
                     return (
                       <tr key={t.id} onClick={() => onOpen(t.id)} className="cursor-pointer border-t border-slate-200 align-top hover:bg-sky-50">
                         <td className="px-4 py-3">
@@ -308,9 +296,6 @@ export function ToolsSection({ store, phone, onOpen, compact = false }: {
                         {cols.state && (
                           <td className="whitespace-nowrap px-3 py-3">
                             <AvailLabel t={t} />
-                            {n?.review && n.review !== "not-started" && (
-                              <div className="mt-0.5 text-xs text-slate-500">{REVIEW_OPTIONS.find(o => o.value === n.review)?.label}</div>
-                            )}
                           </td>
                         )}
                         {cols.has && <td className="px-3 py-3 text-xs text-slate-600">{hasList(t).join(" · ") || <span className="text-slate-300">—</span>}</td>}

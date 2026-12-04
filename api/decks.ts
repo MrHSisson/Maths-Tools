@@ -16,7 +16,7 @@ import { hasDevSession, matchesSecret } from "./_devSession.js";
 // POST /api/decks {folders: {deckId, tree, folderIds}} → set the folders a deck is in within one tree (api/_folders.ts)
 // POST /api/decks {folderOp: op}          → change the folders: add / rename / move / reorder / delete one (api/_folders.ts); answers with the whole tree
 // POST /api/decks {publish: deck}         → publish a copy of a deck; {unpublish: <id>} → take it down
-// Everything except the published and public folder GETs needs the header  x-admin-key: <DEVELOPING_TOOLS_API_KEY> , like /api/tool-notes.
+// Everything except the published and public folder GETs needs the header  x-admin-key: <DEVELOPING_TOOLS_API_KEY> .
 // Storage is Neon Postgres (api/_db.ts, api/_deckStore.ts), schema `maths`. A save reads the deck with its version, merges, and writes only if the
 // version has not moved (retried if another save got in first), so two devices never overwrite each other.
 import { getDb, ensureSchema } from "./_db.js";
