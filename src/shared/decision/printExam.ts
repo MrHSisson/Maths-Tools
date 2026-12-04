@@ -61,6 +61,7 @@ const CSS = `
   .skillq.fill .qcard .skillfig { grid-column: 2; margin-top: 3mm; font-size: 12pt; }
   .answers { columns: 2; column-gap: 10mm; }
   .answers.wide { columns: 1; }
+  .answers.perpage { columns: 1; } .answers.perpage .a { break-after: page; break-inside: auto; } .answers.perpage .a:last-child { break-after: auto; }
   .answers .working { margin-top: 2mm; font-size: 10.5pt; }
   .answers.wide .a { break-inside: auto; margin-bottom: 6mm; }
   .answers .a { break-inside: avoid; margin-bottom: 3mm; display: grid; grid-template-columns: 9mm 1fr; }
@@ -182,7 +183,7 @@ function skillParts(title: string, subtitle: string | undefined, questions: Skil
     answers: `<div class="markscheme">
     ${frameHeader(title, subtitle, { tag: "answers", who: false })}
     <div class="meta">${count}</div>
-    <div class="answers${questions.some((q) => q.working) ? " wide" : ""}">${questions.map((q, i) => `<div class="a"><b>${i + 1}.</b><div>${mathHtml(q.answer)}${q.working ? `<div class="working">${q.working}</div>` : ""}</div></div>`).join("\n")}</div>
+    <div class="answers${questions.some((q) => q.working) ? " wide" : ""}${layout.fill ? " perpage" : ""}">${questions.map((q, i) => `<div class="a"><b>${i + 1}.</b><div>${mathHtml(q.answer)}${q.working ? `<div class="working">${q.working}</div>` : ""}</div></div>`).join("\n")}</div>
   </div>`,
   };
 }

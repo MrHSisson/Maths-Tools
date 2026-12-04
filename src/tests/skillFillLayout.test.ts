@@ -14,3 +14,11 @@ describe("skill print fill layout", () => {
     expect(html).not.toContain('class="qcard"');
   });
 });
+
+describe("skill print answers", () => {
+  it("gives each answer its own page when the questions are one to a page", () => {
+    const qs = [1, 2].map((i) => ({ prompt: `Q${i}`, answer: "x" }));
+    expect(skillSheetHtml("T", qs, { papers: false, layout: { perPage: true, fill: true, space: "dots" } })).toContain('class="answers perpage"');
+    expect(skillSheetHtml("T", qs, { papers: false })).not.toContain("perpage\"");
+  });
+});
