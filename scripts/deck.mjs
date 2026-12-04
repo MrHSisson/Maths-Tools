@@ -6,7 +6,7 @@
 //   npm run deck -- push <id>             send src/decks/data/<id>.json to the shared copy (devices pick it up the next time they open decks)
 //   npm run deck -- list                  every shared deck
 //   npm run deck -- publish <id>          publish the LIVE copy: a read-only copy for the Decks tab, then back it up into the repo (only when Harry asks; unpublish <id> takes it down; --file publishes the file instead)
-//   npm run deck -- build <script> [--replace] [--no-push]   run a build script (see src/decks/builder.ts), check the deck, write src/decks/data/<id>.json and push it to the shared copy (--no-push skips that; no key set also skips it)
+//   npm run deck -- build <script|brief.md> [--replace] [--no-push]   run a build script, or turn a Lesson Brief (specs/decks/<id>.brief.md) into a deck (see src/decks/builder.ts), check the deck, write src/decks/data/<id>.json and push it to the shared copy (--no-push skips that; no key set also skips it)
 //   npm run deck -- preflight <tool-id>   BEFORE building on a tool: is it ready for a deck (draws everywhere, mixes fairly, has Depth, has a fixed-question builder)?
 //   npm run deck -- diff <id>             which slides were edited in the editor since the last build, and which were added there (pull first)
 //   npm run deck -- builders              the Q builders there are, and the tools they cover
@@ -61,8 +61,8 @@ function autoPush(deckId) {
 
 const remote = () => {
   const key = process.env.DEVELOPING_TOOLS_API_KEY;
-  if (!key) fail("Set DEVELOPING_TOOLS_API_KEY for the site you are connecting to.");
-  return { base: process.env.DECKS_URL ?? "https://maths-tools-phi.vercel.app/api/decks", headers: { "x-admin-key": key, "content-type": "application/json" } };
+  // In a cloud session the proxy injects the admin key for the live site, and a key header sent here would override it (a 401): leave the variable unset there.
+  return { base: process.env.DECKS_URL ?? "https://maths-tools-phi.vercel.app/api/decks", headers: { ...(key ? { "x-admin-key": key } : {}), "content-type": "application/json" } };
 };
 
 /** The live (shared) copy of a deck, or null when there is none. */
@@ -181,8 +181,9 @@ if (cmd === "list") {
 } else if (cmd === "build" && id) {
   const script = path.resolve(id);
   if (!existsSync(script)) fail(`build: ${script} not found`);
+  const fromBrief = /\.brief\.md$/.test(script); // a Lesson Brief builds straight to a deck (specs/decks/briefToDeck.ts)
   const problems = await withVite(async (load) => {
-    const make = (await load(script)).default;
+    const make = fromBrief ? () => load(path.resolve("specs/decks/briefToDeck.ts")).then((m) => m.deckFromBrief(script)) : (await load(script)).default;
     const input = typeof make === "function" ? await make() : make;
     const { buildDeck } = await load("/src/decks/builder.ts");
     const { checkDeckContent } = await load("/src/decks/deckChecks.ts");
@@ -212,6 +213,21 @@ if (cmd === "list") {
     mkdirSync("src/decks/data", { recursive: true });
     writeFileSync(file(deck.id), JSON.stringify(out, null, 1) + "\n");
     console.log(`wrote ${file(deck.id)}.`);
+    if (fromBrief && !flags.has("--no-layout")) {
+      // a brief build measures its own layout: slides the real check finds spilling or overlapping are rebuilt with more room (up to three rounds)
+      const levels = JSON.parse(process.env.BRIEF_TIGHT || "{}"), round = +(process.env.BRIEF_ROUND || 0);
+      const run = spawnSync("node", ["scripts/deck.mjs", "check", deck.id, "--layout"], { encoding: "utf8" });
+      const report = `${run.stdout ?? ""}\n${run.stderr ?? ""}`; // the problems are printed on stderr
+      const bad = [...report.matchAll(/^slide \d+ \(([^)]*)\): .*(?:spills|overlaps|runs off)/gm)].map((m) => /-s(\d+)/.exec(m[1])?.[1]).filter(Boolean);
+      console.log(report.split("\n").filter((l) => /^(ok|slide|warning)/.test(l)).join("\n"));
+      if (bad.length && round < 3) {
+        for (const n of bad) levels[n] = (levels[n] ?? 0) + 1;
+        console.log(`layout: giving slide${bad.length > 1 ? "s" : ""} ${[...new Set(bad)].join(", ")} more room and rebuilding (round ${round + 1})`);
+        const again = spawnSync("node", ["scripts/deck.mjs", "build", id, "--force", ...(flags.has("--no-push") ? ["--no-push"] : [])], { stdio: "inherit", env: { ...process.env, BRIEF_TIGHT: JSON.stringify(levels), BRIEF_ROUND: String(round + 1) } });
+        return again.status ?? 1;
+      }
+      if (bad.length) { console.log("layout: still tight after three rounds; shorten the working on those slides or split them"); return 1; }
+    }
     autoPush(deck.id);
     return 0;
   });
