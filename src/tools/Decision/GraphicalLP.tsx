@@ -34,7 +34,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
     const q = generateSolve(level, { start: ticked(o.gxStartS, level === 3 ? "story" : "bare"), shading: ticked(o.gxShade, "out"), methods: ticked(o.gxMethod, "line"), show: o.gxShow });
     return { kind: "solve", level, gx: q.data, prompt: q.prompt, answer: { text: q.answerText }, matrixMode: "off" };
   }
-  const q = generateRegion(level, { start: ticked(o.gxStart, level === 1 ? "bare" : "story"), shading: ticked(o.gxShade, "out"), show: o.gxShow });
+  const q = generateRegion(level, { start: ticked(o.gxStart, level === 1 ? "bare" : "story"), shading: ticked(o.gxShade, "out"), show: o.gxShow, corners: o.gxAsk !== "region" });
   return { kind: "region", level, gx: q.data, prompt: q.prompt, answer: { text: q.answerText }, matrixMode: "off" };
 }
 
@@ -47,6 +47,11 @@ const OPTIONS: ShellOption[] = [
     key: "gxStart", label: "Starting From", info: "Whether the student is given the inequalities or first forms them from a situation. Level 1 gives the inequalities by default; Levels 2 and 3 give a situation.",
     forSubTools: ["region"], multi: true, defaultFor: (lv: number) => (lv === 1 ? "bare" : "story"),
     choices: [{ value: "bare", label: "Inequalities" }, { value: "story", label: "A Situation", sub: "in sentences" }],
+  },
+  {
+    key: "gxAsk", label: "Ask For", info: "How far the question goes: whether the student also has to find the corner points of the region, or whether the task ends once the region is drawn. The same region is used either way; only the working, the picture and the answer change.",
+    forSubTools: ["region"], displayOnly: true, defaultFor: () => "vertices",
+    choices: [{ value: "vertices", label: "Region And Vertices" }, { value: "region", label: "Region Only", sub: "no corners to find" }],
   },
   {
     key: "gxShade", label: "Shading", info: "Which side of each line is shaded: the unwanted side, so the feasible region is left clear, or the side that satisfies it, so the region is where the tints overlap. Only the picture changes: the question stays the same.",
@@ -117,7 +122,7 @@ export default function App() {
         skillSheet: true,
         questionStage: { hasFigure: (p) => p.gx?.start === "diagram", figure: (p) => <GxStageFigure p={p} /> },
         // on paper the blank axes are printed under each question, one question to a page, and the answers page has the finished graph
-        skillPrint: { figure: (p) => <GxPrintFigure p={p} />, working: (p) => <GxPrintWorking p={p} />, perPage: true, dots: false },
+        skillPrint: { figure: (p) => <GxPrintFigure p={p} />, working: (p) => <GxPrintWorking p={p} />, perPage: true, dots: false, noBox: true },
         noSandbox: true,
         levelLabels: {
           region: ["Sloped lines on the origin side", "Adds bounds and vertical or horizontal lines, up to five constraints", "A region away from the origin, or a line through it"],

@@ -31,6 +31,17 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-04 — Simplex print: the page is the working space
+
+- Printed Simplex questions (all sub-tools, including Non-standard problems) now put the question and any tableau or table in a white card at the top of the page, over a full-page dotted working area, instead of a fixed-height box under them.
+- With `fill`, the answers page prints one answer per page too, so answer n is on page n of the answers.
+- With `fill`, the question words are laid out as the on-screen question card lays them out (shaded objective box, constraints one to a line with the signs lined up, short paragraphs, the task last) using `splitQuestion`, so worded situations read as paragraphs too.
+- Printing a long set no longer stalls: the answers page was a one-column multi-column box, and splitting long workings across its pages took about 20 seconds for 30 Simplex answers (now about 2). Every Decision tool whose answers carry working benefits.
+- New `skillPrint.fill` option (`SkillLayout.fill`) in the Decision shell; `docs/reference/shell-extras.md` updated; test `skillFillLayout.test.ts`.
+
+Agent: Claude Code
+Notes: One question to an A4 page, checked as a PDF (six questions gave six pages).
+
 ## 2026-12-03 — Simplex decks: ideas first, working kept
 
 - **Non-standard deck** (`lp-simplex-not-origin`): two new slides, **Why not a negative right-hand side?** (a slack is what is left over, so it cannot be below zero; a negative means a limit is already broken) and **Why an equation has no slack** (3x + 2y = 17: no slack means nothing for the row to read at the start, it says 0 = 17, so pivot in that row first). The equality graph slide now follows the tool's method (first pivot in the row with no slack). 23 slides.
@@ -42,6 +53,22 @@ Keep the split even when a session only touches one.
 
 Agent: Claude Code
 Notes: Planner Build Log block "Simplex decks: ideas first, working kept (Claude Code)"; decks `lp-simplex-not-origin` and `lp-simplex-process`.
+
+## 2026-12-03 — Project plan: no floating button
+
+- The floating plan button is gone. In Developing tools mode the plan opens from a "Project plan" item in the burger menu (landing page, maths tool shell, Decision shell), with Alt+P (which also closes it), or from a `?plan` link on any address. `/?plan` can be kept on a phone's home screen; the link is read once Developing tools is unlocked, then removed from the address.
+- Pages without the burger menu use Alt+P or the `?plan` link.
+
+Agent: Claude Code
+Notes: Project plan without the floating button (Claude Code)
+
+## 2026-12-03 — Project plan: the feature tracker uses the dashboard layout
+
+- Features → Tracker now uses the same layout as the dashboard's tool tracker: the kind picker, search, filters, List and Matrix switch, sorting, rotated column headings and evenly spaced dots, with the tool name in a fixed left column. It opens on the Matrix, and the Teach column is back. There is no Reviewed column and no big "Tools" heading. The tool name column has a fixed narrow width and long names wrap inside it, so the nine feature columns share the rest of the width evenly and fit in the side panel with no sideways scroll.
+- The extra "Feature tracker" heading above the tracker is removed (the tab already says Tracker).
+
+Agent: Claude Code
+Notes: Project plan feature tracker layout (Claude Code)
 
 ## 2026-12-03 — Lesson brief to deck, in one command
 
@@ -103,6 +130,52 @@ Notes: Collecting Like Terms question variety and contrast (Codex)
 
 Agent: Codex
 Notes: Codex — Three lesson deck snapshots (Maths Tools — Build Log)
+
+## 2026-12-01 — Project plan: tasks and pathways kept apart
+
+- A task is a fix, a change or a review; a pathway is a larger build. The 60 per-chapter items (Flashcards, Topic on a Page, Exam Question Generator, Subtools, Student Roadmap for each Decision and Mechanics chapter) are pathway work, so they no longer count as tasks in the Site tree or appear as dots on chapter cards.
+- The Pathways tab opens with a Rollouts section: one row per kind of work with its progress across the 12 chapters; expand it to tick chapters off, grouped under Decision Maths and Further Mechanics. The saved ticks are the same ones as before.
+- The empty Tasks message on a card says what a task is.
+
+Agent: Claude Code
+Notes: Project plan tasks vs pathways (Claude Code)
+
+## 2026-12-01 — Project plan: tasks are rows, not cards
+
+- A task no longer opens a card or has a sub-tree. It is a row with a checkbox; a task with subtasks shows "1/3" and a chevron that expands the subtasks in place and collapses them again.
+- The row's ⋯ menu has Rename, Add subtask (on a task, not on a subtask) and Delete task. Deleting a task deletes its subtasks too, after a confirmation that says how many.
+- Subtasks appear only inside their task (the Tasks tab no longer lists them separately). A link to a task from a dependency or review request opens the card that holds it.
+
+Agent: Claude Code
+Notes: Project plan tasks as rows (Claude Code)
+
+## 2026-12-01 — Project plan: a consistent tree
+
+- Every row has the same chevron slot (empty when nothing is inside), the same height and one fixed indent per level, so titles line up whether or not an item has parts.
+- Children open inside their parent's card instead of hanging below it behind a vertical line.
+- A row is one line: title on the left, progress on the right. The "tasks to do" text and the second and third lines are gone from rows (the card still shows its tasks).
+
+Agent: Claude Code
+Notes: Project plan tree consistency (Claude Code)
+
+## 2026-12-01 — Project plan: clearer cards
+
+- A card now has two labelled parts: Tasks (its own checklist, with its progress and Add task) and Sub-tree (the branches inside it, with a count and Add branch). Each shows a short message when empty.
+- Progress is a slim bar with done/total, in fixed widths so a list of them lines up; it sits under each row's title. The red open-task count and the ring are gone: open tasks read "2 tasks to do" in plain text.
+- A tool card keeps its green-dot "Has" grid (what the tool has and lacks). The Feature guide and Further Mechanics links that sat under it are removed; the Features tab is unchanged.
+- The panel keeps its width when a scrollbar appears or goes (`scrollbar-gutter: stable`).
+
+Agent: Claude Code
+Notes: Project plan card layout (Claude Code)
+
+## 2026-12-01 — Graphical LP: print fits one page, and an option to skip the vertices
+
+- Printing saved Graphical LP questions no longer sprawls: each question used to get the blank graph plus a large extra working box on the same page, which overflowed (three questions took nine pages). The graph is now the working space, so each question is one page and the answers take the rest.
+- Draw the region has a new Ask For option: Region And Vertices (as before) or Region Only, where the question ends once the region is drawn and labelled. The corners drop out of the step-by-step working, the picture and the answer.
+- Skill printing gained `skillPrint.noBox` for any tool whose figure is the working space.
+
+Agent: Claude Code
+Notes: Graphical LP print layout and Ask For option (Claude Code)
 
 ## 2026-12-01 — Decks push themselves when built
 

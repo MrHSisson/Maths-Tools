@@ -1,3 +1,4 @@
+import { splitQuestion, splitRelation } from "./QuestionText";
 import katex from "katex";
 import katexCss from "katex/dist/katex.min.css?inline";   // the stylesheet is part of the page and its fonts come from the site itself: a printed paper needs no connection
 import type { ExamData } from "./types";
@@ -52,8 +53,22 @@ const CSS = `
   .skillq.single { break-after: page; align-content: start; }
   .skillq.single .box.s { height: 90mm; } .skillq.single .box.m { height: 130mm; } .skillq.single .box.l { height: 170mm; }
   .skillq .skillfig { grid-column: 2; margin-top: 3mm; font-size: 14pt; }
+  .skillq.fill { display: block; position: relative; height: 270mm; margin-bottom: 0; break-inside: avoid; break-after: page; border: 0.3mm solid #cbd5e1; border-radius: 2mm; background-color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skillq.fill:first-of-type { height: 252mm; }
+  .skillq.fill.dots { background-image: radial-gradient(circle, #6b7280 0.28mm, transparent 0.34mm); background-size: 5mm 5mm; background-position: 2.5mm 2.5mm; }
+  .skillq.fill.grid { background-image: linear-gradient(#e5e7eb 0.2mm, transparent 0.2mm), linear-gradient(90deg, #e5e7eb 0.2mm, transparent 0.2mm); background-size: 5mm 5mm; }
+  .skillq.fill.lines { background-image: repeating-linear-gradient(to bottom, #fff 0, #fff 7.6mm, #9ca3af 7.6mm, #9ca3af 7.85mm); }
+  .skillq.fill .qcard { display: grid; grid-template-columns: 9mm 1fr; margin: 4mm; padding: 4mm 5mm; background: #fff; border: 0.3mm solid #94a3b8; border-radius: 2mm; }
+  .skillq.fill .words { font-size: 12.5pt; line-height: 1.4; } .skillq.fill .words p { margin: 0 0 2mm; } .skillq.fill .words p.task { font-weight: 700; margin: 3mm 0 0; }
+  .skillq.fill .lp { background: #f1f5f9; border: 0.3mm solid #cbd5e1; border-radius: 2mm; padding: 2.5mm 4mm; margin: 0 0 3mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skillq.fill .lprow { display: flex; align-items: baseline; gap: 4mm; } .skillq.fill .lprow + .lprow { margin-top: 1.5mm; }
+  .skillq.fill .lpl { flex: 0 0 24mm; font-size: 10pt; font-weight: 700; color: #64748b; }
+  .skillq.fill .lpgrid { display: grid; grid-template-columns: auto auto auto; column-gap: 3mm; row-gap: 1mm; align-items: baseline; }
+  .skillq.fill .lpgrid .l { text-align: right; } .skillq.fill .lpgrid .wide { grid-column: 1 / -1; } .skillq.fill .lpgrid .dim { color: #64748b; }
+  .skillq.fill .qcard .skillfig { grid-column: 2; margin-top: 3mm; font-size: 12pt; }
   .answers { columns: 2; column-gap: 10mm; }
-  .answers.wide { columns: 1; }
+  .answers.wide { columns: auto; }   /* not "columns: 1": that is still a multi-column box, and splitting a long working across its pages made a 30-question answers page take 20 s to print */
+  .answers.perpage { columns: auto; } .answers.perpage .a { break-after: page; break-inside: auto; } .answers.perpage .a:last-child { break-after: auto; }
   .answers .working { margin-top: 2mm; font-size: 10.5pt; }
   .answers.wide .a { break-inside: auto; margin-bottom: 6mm; }
   .answers .a { break-inside: avoid; margin-bottom: 3mm; display: grid; grid-template-columns: 9mm 1fr; }
@@ -144,6 +159,8 @@ interface SkillLayout {
   perPage: boolean;
   /** "auto" gives each kind of question the room it needs; the others make every working area that kind */
   space: "auto" | "s" | "m" | "l" | "lines" | "grid" | "dots" | "none";
+  /** one question to a page: the working space is the whole page (grid, dots or blank) and the question sits in a white card over its top */
+  fill?: boolean;
 }
 interface SkillPrintQuestion {
   prompt: string;
@@ -155,6 +172,19 @@ interface SkillPrintQuestion {
   figure?: string;
   /** the model answer's working, already typeset as HTML, drawn under the short answer on the answers page */
   working?: string;
+}
+/** a question's words laid out as the question card lays them out (QuestionText): an optimise-subject-to box with the signs lined up, short paragraphs, the task last */
+function questionWordsHtml(prompt: string): string {
+  const q = splitQuestion(prompt);
+  const m = (t: string) => mathHtml(`$${t}$`);
+  const lp = q.lp
+    ? `<div class="lp"><div class="lprow"><span class="lpl">${esc(q.lp.sense)}</span><span>${m(q.lp.objective)}</span></div><div class="lprow"><span class="lpl">subject to</span><div class="lpgrid">${q.lp.constraints.map((c, i) => {
+      const r = splitRelation(c);
+      const dim = i === q.lp!.constraints.length - 1 && /^\s*[a-z](\s*,\s*[a-z])*\s*\\ge/.test(c) ? " dim" : "";
+      return r ? `<span class="l${dim}">${m(r.left)}</span><span class="${dim.trim()}">${m(r.op)}</span><span class="r${dim}">${m(r.right)}</span>` : `<span class="wide${dim}">${m(c)}</span>`;
+    }).join("")}</div></div></div>`
+    : "";
+  return `${lp}${q.paragraphs.map((p) => `<p>${mathHtml(p.join(" "))}</p>`).join("")}${q.task.length ? `<p class="task">${mathHtml(q.task.join(" "))}</p>` : ""}`;
 }
 /** the paper and the answers page of a set of skill questions */
 function skillParts(title: string, subtitle: string | undefined, questions: SkillPrintQuestion[], layout: SkillLayout = { perPage: false, space: "auto" }): { paper: string; answers: string } {
@@ -168,12 +198,12 @@ function skillParts(title: string, subtitle: string | undefined, questions: Skil
     paper: `<div class="paper">
     ${frameHeader(title, subtitle)}
     <div class="meta">${count}</div>
-    ${questions.map((q, i) => `<section class="skillq${layout.perPage ? " single" : ""}"><div class="n">${i + 1}.</div><div class="intro" style="margin:0">${mathHtml(q.prompt)}</div>${q.figure ? `<div class="skillfig">${q.figure}</div>` : ""}${area(q)}</section>`).join("\n")}
+    ${layout.fill ? questions.map((q, i) => `<section class="skillq fill ${layout.space === "grid" ? "grid" : layout.space === "lines" ? "lines" : layout.space === "none" ? "" : "dots"}"><div class="qcard"><div class="n">${i + 1}.</div><div class="words">${questionWordsHtml(q.prompt)}</div>${q.figure ? `<div class="skillfig">${q.figure}</div>` : ""}</div></section>`).join("\n") : questions.map((q, i) => `<section class="skillq${layout.perPage ? " single" : ""}"><div class="n">${i + 1}.</div><div class="intro" style="margin:0">${mathHtml(q.prompt)}</div>${q.figure ? `<div class="skillfig">${q.figure}</div>` : ""}${area(q)}</section>`).join("\n")}
   </div>`,
     answers: `<div class="markscheme">
     ${frameHeader(title, subtitle, { tag: "answers", who: false })}
     <div class="meta">${count}</div>
-    <div class="answers${questions.some((q) => q.working) ? " wide" : ""}">${questions.map((q, i) => `<div class="a"><b>${i + 1}.</b><div>${mathHtml(q.answer)}${q.working ? `<div class="working">${q.working}</div>` : ""}</div></div>`).join("\n")}</div>
+    <div class="answers${questions.some((q) => q.working) ? " wide" : ""}${layout.fill ? " perpage" : ""}">${questions.map((q, i) => `<div class="a"><b>${i + 1}.</b><div>${mathHtml(q.answer)}${q.working ? `<div class="working">${q.working}</div>` : ""}</div></div>`).join("\n")}</div>
   </div>`,
   };
 }

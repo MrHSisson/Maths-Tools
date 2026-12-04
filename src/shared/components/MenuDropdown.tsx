@@ -1,7 +1,9 @@
 import { useState, useEffect, useRef } from "react";
-import { ArrowLeftRight, ChevronLeft, ChevronDown, Pin, X } from "lucide-react";
+import { ArrowLeftRight, ChevronLeft, ChevronDown, GitFork, Pin, X } from "lucide-react";
 import type { QuestionKeeperMenu } from "../questionKeeper";
 import { setSwapSides, useSwapSides } from "../layoutMode";
+import { useDevMode } from "../../devMode";
+import { openProjectPlan } from "../../projectPlan/openPlan";
 
 const CLAMP2 = { display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" as const, overflow: "hidden" };
 
@@ -32,6 +34,7 @@ export const MenuDropdown = ({
   keeper?: QuestionKeeperMenu;
 }) => {
   const swapped = useSwapSides();
+  const devMode = useDevMode();
   const [copied, setCopied] = useState(false);
   const [keptOpen, setKeptOpen] = useState(false);   // the recent / pinned questions pop out beside the menu (below it on a phone)
   const ref = useRef<HTMLDivElement>(null);
@@ -164,6 +167,14 @@ export const MenuDropdown = ({
           </button>
         )}
         <div className="border-t border-gray-100 my-1" />
+        {devMode && <button
+          onClick={() => { onClose(); openProjectPlan(); }}
+          title="The project plan: tasks, pathways and the site map (Alt+P)"
+          className="w-full flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+        >
+          <GitFork size={16} className="text-gray-400 flex-shrink-0" />
+          Project plan
+        </button>}
         <button
           onClick={() => { onOpenInfo(); onClose(); }}
           className="w-full flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
