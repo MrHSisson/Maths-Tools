@@ -495,7 +495,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
       return renderToStaticMarkup(<>{node}</>);
     };
     const skillQuestions = await Promise.all(skillProblems.map(async (pr) => ({
-      prompt: pr.prompt, answer: pr.answer?.text ?? "", space: sp ? ("l" as const) : roomFor(pr.dim?.kind),
+      prompt: sp?.prompt ? sp.prompt(pr) : pr.prompt, answer: pr.answer?.text ?? "", space: sp ? ("l" as const) : roomFor(pr.dim?.kind),
       figure: sp?.figure ? await html(sp.figure(pr)) : undefined,
       working: sp?.working ? await html(sp.working(pr, solve ? solve(pr) : [])) : undefined,
     })));

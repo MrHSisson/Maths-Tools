@@ -29,7 +29,7 @@ interface ExamPrintInput {
 /** one formula as HTML (rendered here, so the printed page needs no script and no connection; a formula KaTeX cannot read is shown as its text) */
 const texHtml = (tex: string): string => { try { return katex.renderToString(tex, { throwOnError: false, output: "html" }); } catch { return esc(tex); } };
 /** text with maths between $…$ as HTML: the prose escaped, each formula typeset */
-const mathHtml = (s: string): string => s.split(/(\$[^$]+\$)/g).map((part, i) => (i % 2 === 1 ? texHtml(part.slice(1, -1)) : esc(part))).join("");
+const mathHtml = (s: string): string => s.split(/(\$[^$]+\$)/g).map((part, i) => (i % 2 === 1 ? texHtml(part.slice(1, -1)) : esc(part).replace(/\n/g, "<br>").replace(/\t/g, "&emsp;&emsp;"))).join("");
 const CODE_BG: Record<string, string> = { B: "#1e3a8a", M: "#7c3aed", A: "#166534", E: "#b45309", R: "#b45309" };
 
 const CSS = `

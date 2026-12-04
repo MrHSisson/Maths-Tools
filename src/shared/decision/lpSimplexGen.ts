@@ -254,12 +254,20 @@ export const termsTex = (c: readonly number[], vars: readonly string[]): string 
   return s || "0";
 };
 const OPTEX = { "≤": "\\le", "≥": "\\ge", "=": "=" } as const;
-function problemTex(spec: SxSpec): string {
+export function problemTex(spec: SxSpec): string {
   const vars = varNames(spec.c.length);
   const lines = spec.cons.map((k) => `$${termsTex(k.a, vars)} ${OPTEX[k.op]} ${k.b}$`);
   const lower = spec.lower?.some((v) => v > 0);
   const nonneg = lower ? vars.map((v, j) => `$${v} \\ge ${spec.lower![j]}$`).join(", ") : `$${vars.join(", ")} \\ge 0$`;
   return `${spec.sense === "max" ? "Maximise" : "Minimise"} $${spec.sense === "max" ? "P" : "C"} = ${termsTex(spec.c, vars)}$ subject to ${lines.join(", ")}, ${nonneg}.`;
+}
+
+/** the same problem laid out for paper: the objective, then "subject to" and each constraint on its own line, then the sign restrictions (newlines and tabs are laid out by the print) */
+export function problemPrintTex(spec: SxSpec): string {
+  const vars = varNames(spec.c.length);
+  const lower = spec.lower?.some((v) => v > 0);
+  const nonneg = lower ? vars.map((v, j) => `$${v} \\ge ${spec.lower![j]}$`).join(",  ") : `$${vars.join(", ")} \\ge 0$`;
+  return `${spec.sense === "max" ? "Maximise" : "Minimise"} $${spec.sense === "max" ? "P" : "C"} = ${termsTex(spec.c, vars)}$\nsubject to\n${spec.cons.map((k) => `\t$${termsTex(k.a, vars)} ${OPTEX[k.op]} ${k.b}$`).join("\n")}\n\t${nonneg}\n`;
 }
 
 const PROMPT: Record<SxKind, string> = {

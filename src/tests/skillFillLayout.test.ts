@@ -22,3 +22,15 @@ describe("skill print answers", () => {
     expect(skillSheetHtml("T", qs, { papers: false })).not.toContain("perpage\"");
   });
 });
+
+describe("simplex printed problem", () => {
+  it("lays the constraints out one to a line", async () => {
+    const { problemPrintTex } = await import("../shared/decision/lpSimplexGen");
+    const { __seed } = await import("../tools/Decision/SimplexAlgorithm");
+    const p = __seed.generate(1, { subTool: "solve", options: {} } as never);
+    const t = problemPrintTex(p.sx!.spec);
+    expect(t).toContain("\nsubject to\n");
+    expect(t.split("\n\t").length).toBe(p.sx!.spec.cons.length + 1);
+    expect(skillSheetHtml("T", [{ prompt: t, answer: "" }])).toContain("<br>");
+  });
+});

@@ -1,7 +1,7 @@
 import { DecisionShell, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
 import type { ShellOption } from "../../shared/decision/types";
 import SxCanvas, { SxSolution, SxPrintFigure, SxPrintWorking, SxStageFigure } from "../../shared/decision/SxWorking";
-import { generateSimplex, type SxKind } from "../../shared/decision/lpSimplexGen";
+import { generateSimplex, problemPrintTex, problemTex, type SxKind } from "../../shared/decision/lpSimplexGen";
 import { solveSimplex, questionBlocks } from "../../shared/decision/lpSimplexSolve";
 
 // ═════════════════════════════════════════════════════════════════════════════════════════════
@@ -199,7 +199,7 @@ export default function App() {
         skillSheet: true,
         questionStage: { paragraphsInCard: true, hasFigure: (p) => questionBlocks(p).length > 0, figure: (p) => <SxStageFigure p={p} /> },
         // on paper the tableau (or the table of data) the question gives is printed under it, each question has a page to work in, and the answers page has the model working
-        skillPrint: { figure: (p) => <SxPrintFigure p={p} />, working: (_p, steps) => <SxPrintWorking steps={steps} />, perPage: true, dots: true, fill: true },
+        skillPrint: { figure: (p) => <SxPrintFigure p={p} />, working: (_p, steps) => <SxPrintWorking steps={steps} />, perPage: true, dots: true, fill: true, prompt: (p) => (p.sx?.spec && !p.sx.story && p.prompt.startsWith(problemTex(p.sx.spec)) ? problemPrintTex(p.sx.spec) + p.prompt.slice(problemTex(p.sx.spec).length).trimStart() : p.prompt) },
         noSandbox: true,
         levelLabels: {
           setup: ["Two variables, the inequalities given", "Three variables, a situation in words or a table", "Three variables, a situation with harder limits: percentages, either-or"],
