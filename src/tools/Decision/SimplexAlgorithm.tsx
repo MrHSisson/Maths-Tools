@@ -154,9 +154,14 @@ const OPTIONS: ShellOption[] = [
     choices: [{ value: "solve", label: "To The Optimum" }, { value: "feasible", label: "Make It Feasible" }, { value: "plus", label: "Make It Feasible, Then One Pivot" }],
   })),
   {
-    key: "sxMethod", label: "Method", info: "How a lower bound and an equality are handled. Substitute And Split: a lower bound y ≥ 4 becomes Y = y − 4, and an equality becomes a ≤ and a ≥ constraint. Use As Rows: y ≥ 4 is one more constraint (−y ≤ −4, a negative right-hand side to start), and an equation goes in as a row with no slack variable, with the first pivot in that row. The answer is the same either way.",
+    key: "sxMethod", label: "Method", info: "How the start is handled. At Level 1 a lower bound such as y ≥ 4 is either substituted out (Y = y − 4, so the origin is feasible) or kept as one more constraint (−y ≤ −4, a negative right-hand side to start). At Level 3 an equality is either split into a ≤ and a ≥ constraint, or kept as a row with no slack variable, with the first pivot in that row. The answer is the same either way.",
     forSubTools: ["forms"], forLevels: [1, 3], defaultFor: () => "substitute",
-    choices: [{ value: "substitute", label: "Substitute And Split", sub: "Y = y − 4; two inequalities" }, { value: "rows", label: "Use As Rows", sub: "−y ≤ −4; an equation as a row" }],
+    choices: [
+      { value: "substitute", label: "Substitute", sub: "Y = y − 4", forLevels: [1] },
+      { value: "rows", label: "Keep As A Constraint", sub: "−y ≤ −4", forLevels: [1] },
+      { value: "substitute", label: "Split Into Two Inequalities", sub: "≤ and ≥", forLevels: [3] },
+      { value: "rows", label: "Keep As A Row", sub: "an equation, no slack variable", forLevels: [3] },
+    ],
   },
   {
     key: "sxWhole", label: "Whole Numbers", info: "Whether the question goes on to ask if the solution is practical when only whole numbers make sense, and for the best practical plan if it is not. Use Optimum to mix whole and fractional solutions or to always get a fractional solution. An asterisk marks an extension that is unlikely to come up.",

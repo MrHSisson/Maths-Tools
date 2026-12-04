@@ -7,6 +7,7 @@ Branch `claude/zen-dijkstra-u6n644`. Area: `src/shared/decision/lpSimplexGen.ts`
 - **Non-standard problems, Work Through:** the old choices (To The Optimum, First Pivot, Set Up Only) are replaced by **To The Optimum**, **Make It Feasible** (set up the tableau, then the pivot that makes every right-hand side non-negative) and **Make It Feasible, Then One Pivot**. Set Up Only stopped at a tableau that was not a feasible start, so it is gone from this sub-tool.
 - **Only where required:** the stages are offered only when the start needs a pivot: a ≥ constraint at Level 2, and a lower bound (Level 1) or an equality (Level 3) kept as rows (Method: Use As Rows). With Substitute And Split, or a minimise alone, the option is not shown. The generator never draws a start that is already feasible for these stages.
 - **A clearer first pivot:** the working says why the origin is not feasible, why the pivot must be a negative entry in that row, and tests every negative entry in the row (the right-hand sides each would give, ticked or crossed), noting that more than one can work.
+- **Method buttons are worded per level:** Level 1 says Substitute (Y = y − 4) or Keep As A Constraint (−y ≤ −4); Level 3 says Split Into Two Inequalities or Keep As A Row, since an equality is never substituted.
 - **Deliberately not done:** the Pivot Given option for the first pivot (it went with First Pivot); the dual-simplex ratio rule for choosing among several working columns; the planner, dashboard notes and Build Log (not updated in this session).
 
 Agent: Claude Code
