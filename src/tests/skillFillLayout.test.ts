@@ -23,14 +23,12 @@ describe("skill print answers", () => {
   });
 });
 
-describe("simplex printed problem", () => {
-  it("lays the constraints out one to a line", async () => {
-    const { problemPrintTex } = await import("../shared/decision/lpSimplexGen");
-    const { __seed } = await import("../tools/Decision/SimplexAlgorithm");
-    const p = __seed.generate(1, { subTool: "solve", options: {} } as never);
-    const t = problemPrintTex(p.sx!.spec);
-    expect(t).toContain("\nsubject to\n");
-    expect(t.split("\n\t").length).toBe(p.sx!.spec.cons.length + 2);
-    expect(skillSheetHtml("T", [{ prompt: t, answer: "" }])).toContain("<br>");
+describe("skill print question words", () => {
+  it("lays an optimise-subject-to problem out like the question card", () => {
+    const prompt = "Maximise $P = 8x + 7y$ subject to $2x + y \\le 29$, $y \\le 3$, $x, y \\ge 0$. Use the simplex algorithm to solve the problem.";
+    const html = skillSheetHtml("T", [{ prompt, answer: "" }], { schemes: false, layout: { perPage: true, fill: true, space: "dots" } });
+    expect(html).toContain('class="lp"');
+    expect(html.match(/class="l"/g)?.length).toBe(2);
+    expect(html).toContain('class="task"');
   });
 });

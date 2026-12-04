@@ -55,6 +55,11 @@ export function splitQuestion(prompt: string): QuestionParts {
 const REL = /^(.*?)(\\leq|\\geq|\\le|\\ge|<|>|=)(.*)$/;
 const sym = (op: string): string => (op === "\\leq" ? "\\le" : op === "\\geq" ? "\\ge" : op);
 const tex = (t: string) => `$${t.trim()}$`;
+/** a constraint split at its sign (for the print, which lines the signs up like the question card) */
+export function splitRelation(c: string): { left: string; op: string; right: string } | null {
+  const r = REL.exec(c);
+  return r ? { left: r[1].trim(), op: sym(r[2]), right: r[3].trim() } : null;
+}
 
 /** the constraints as a grid: left side, sign, right side, so the signs line up */
 function Constraints({ lines, size }: { lines: string[]; size: string }) {
