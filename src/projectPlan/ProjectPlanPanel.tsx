@@ -87,19 +87,6 @@ const listLabels: Record<TaskList, { title: string; add: string; empty: string }
   progression: { title: "Progressions", add: "Add progression", empty: "Nothing planned for here yet." },
 };
 
-/** open fixes and progressions in a card's whole subtree (its own and every card below it); a subtask is part of its task, so it is not counted twice */
-function openBelow(index: PlanIndex, id: string): Record<TaskList, number> {
-  const counts: Record<TaskList, number> = { fix: 0, progression: 0 };
-  const walk = (node: string) => {
-    for (const child of index.children.get(node) ?? []) {
-      if (child.kind === "task") { if (!child.done && !chapterDeliverableIds.has(child.id) && index.byId.get(node)?.kind !== "task") counts[listOf(child)]++; }
-      else walk(child.id);
-    }
-  };
-  walk(id);
-  return counts;
-}
-
 function overviewLines(overview: string) {
   return overview.split(/\r?\n/).map(line => line.trim().replace(/^[-*•]\s+/, "")).filter(Boolean);
 }
@@ -153,8 +140,10 @@ function ItemName({ node }: { node: PlanNode }) {
   </span>;
 }
 
-function AddItem({ parent, plan, save, branch = false, tree, close, subtask = false, list, label }: {
+function AddItem({ parent, plan, save, branch = false, tree, close, subtask = false, list, label, inline = false }: {
   parent: string | null; plan: ProjectPlan; save: Save; branch?: boolean; tree?: VisiblePlanTree; close?: () => void; subtask?: boolean; list?: TaskList; label?: string;
+  /** just the form, opened by a button elsewhere (a card part's + button): no type choice, a task in `list` */
+  inline?: boolean;
 }) {
   const [title, setTitle] = useState("");
   const [open, setOpen] = useState(!!close);
@@ -179,7 +168,7 @@ function AddItem({ parent, plan, save, branch = false, tree, close, subtask = fa
     </button>}
     {open && <form onSubmit={submit} className="flex flex-wrap items-center gap-2 pb-2">
       <input className={`${input} flex-1 basis-36`} aria-label={branch ? "New project branch" : subtask ? "New subtask" : "New checklist item"} placeholder={branch ? "New project branch" : subtask ? "New subtask" : "New checklist item"} maxLength={120} value={title} onChange={event => setTitle(event.target.value)} required autoFocus />
-      {close && !subtask && <select className={input} aria-label="Item type" name="type" defaultValue="branch">
+      {close && !subtask && !inline && <select className={input} aria-label="Item type" name="type" defaultValue="branch">
         <ClassificationOptions />
       </select>}
       <button className={control} disabled={!title.trim()}>Add</button>
@@ -283,10 +272,9 @@ function PlaybookIntro({ book }: { book: PlaybookDoc }) {
 
 /** The rest of a playbook (decisions and rules, routines, where to read more, For agents), folded under the card's own lists. */
 function PlaybookBody({ book }: { book: PlaybookDoc }) {
-  return <details className="mt-4 border-t border-slate-200">
-    <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">Decisions, routines and more</summary>
+  return <Collapsible title="Decisions, routines and more" label="Decisions, routines and more" defaultOpen={false}>
     <PlaybookSections book={book} />
-  </details>;
+  </Collapsible>;
 }
 
 function PlaybookSections({ book }: { book: PlaybookDoc }) {
@@ -309,10 +297,8 @@ function Rollouts({ playbook, plan, index, save, select }: { playbook: string; p
   const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set());
   const list = rolloutsFor(playbook);
   if (list.length === 0) return null;
-  return <section aria-label="Rollouts" className="mt-4 space-y-2">
-    <h3 className="border-b border-slate-200 py-2 text-sm font-semibold text-slate-900">Rollouts</h3>
-    <p className="text-xs text-slate-600">Work to finish for every chapter. Tick a chapter when it is done.</p>
-    <ul className="space-y-2">{list.map(rollout => {
+  return <Collapsible title="Rollouts" label="Rollouts" defaultOpen={false}>
+    <ul className="space-y-2 pb-2">{list.map(rollout => {
       const entries = rollout.groups.flatMap(group => group.entries);
       const done = entries.filter(entry => index.byId.get(entry.id)?.done).length;
       const expanded = open.has(rollout.key);
@@ -340,7 +326,7 @@ function Rollouts({ playbook, plan, index, save, select }: { playbook: string; p
         </div>}
       </li>;
     })}</ul>
-  </section>;
+  </Collapsible>;
 }
 
 function ProjectMap({ plan, index, select, save, expandedIds, toggle, tree }: {
@@ -683,27 +669,52 @@ const toolFactsById = new Map(TOOLS.map(tool => [tool.id, tool]));
 function ToolFeatures({ id }: { id: string }) {
   const tool = toolFactsById.get(id);
   if (!tool || tool.kind !== "tool" || tool.subject !== "GCSE Maths") return null;
-  return <section aria-label="Has" className="mt-4 rounded-xl border border-slate-200 bg-white px-3 py-2 [container-type:inline-size]">
-    <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-600">Has</h4>
-    <ul className="grid gap-x-4 text-sm text-slate-700 [@container(min-width:260px)]:grid-cols-2">
+  return <Collapsible title="Has" label="Has" defaultOpen={false}>
+    <ul className="grid gap-x-4 pb-2 pl-2 text-sm text-slate-700 [container-type:inline-size] [@container(min-width:260px)]:grid-cols-2">
       {FEATURES.map(feature => <li key={feature.key} className="flex min-w-0 items-center gap-2 py-1">
         <span className="flex shrink-0"><Dot on={!!tool[feature.key]} label={feature.label} /></span>
         <span className={tool[feature.key] ? "" : "text-slate-500"}>{feature.label}</span>
       </li>)}
     </ul>
+  </Collapsible>;
+}
+
+/** A heading you can fold: a chevron, the title, and room for a small button at the right. No small print in the header. */
+function Collapsible({ title, label, defaultOpen = true, action, children }: { title: string; label: string; defaultOpen?: boolean; action?: ReactNode; children: ReactNode }) {
+  const [open, setOpen] = useState(defaultOpen);
+  return <section aria-label={label} className="border-t border-slate-200">
+    <div className="flex min-h-11 items-center">
+      <button type="button" className="flex min-h-11 min-w-0 flex-1 items-center gap-1 text-left" aria-expanded={open} onClick={() => setOpen(value => !value)}>
+        {open ? <ChevronDown size={18} className="shrink-0 text-slate-500" aria-hidden /> : <ChevronRight size={18} className="shrink-0 text-slate-500" aria-hidden />}
+        <h4 className="text-sm font-semibold text-slate-900">{title}</h4>
+      </button>
+      {action}
+    </div>
+    {open && children}
   </section>;
 }
 
-/** One labelled part of a card: a header (title, a meta figure, an action) over its own body. */
-function Part({ title, label, meta, action, children }: { title: string; label: string; meta?: ReactNode; action?: ReactNode; children: ReactNode }) {
-  return <section aria-label={label} className="mt-4 overflow-hidden rounded-xl border border-slate-300 bg-white">
-    <div className="flex min-h-11 flex-wrap items-center gap-x-3 border-b border-slate-200 bg-slate-50 px-3">
-      <h4 className="text-sm font-semibold text-slate-900">{title}</h4>
-      {meta}
-      <span className="ml-auto">{action}</span>
-    </div>
-    <div className="px-1 pb-1">{children}</div>
-  </section>;
+/** One part of a card (Fixes, Progressions, Sub-tree): a folding heading with a + button; the add form opens under it. */
+function Part({ title, label, defaultOpen, add, onAdd, children }: {
+  title: string; label: string; defaultOpen?: boolean; children: ReactNode;
+  /** the label for the + button; with `form` it opens that form under the heading */
+  add: string; onAdd?: () => void;
+}) {
+  return <Collapsible title={title} label={label} defaultOpen={defaultOpen}
+    action={<button type="button" className={`${iconButton} size-9 text-teal-800`} aria-label={add} onClick={onAdd}><Plus size={18} aria-hidden /></button>}>
+    {children}
+  </Collapsible>;
+}
+
+/** A card's list part with its own + form: Fixes or Progressions. */
+function ListPart({ node, list, items, plan, save, index }: { node: PlanNode; list: TaskList; items: PlanNode[]; plan: ProjectPlan; save: Save; index: PlanIndex }) {
+  const [adding, setAdding] = useState(false);
+  const text = listLabels[list];
+  return <Part title={text.title} label={`${text.title} on ${node.title}`} add={text.add} defaultOpen={items.length > 0 || adding}
+    onAdd={() => setAdding(value => !value)}>
+    {adding && <AddItem parent={node.id} plan={plan} save={save} list={list} inline close={() => setAdding(false)} />}
+    {items.length > 0 && <Checklist children={items} plan={plan} save={save} index={index} />}
+  </Part>;
 }
 
 function NodeDetail({ node, index, plan, save, select, back, backLabel, expandedIds, toggle, close }: {
@@ -727,7 +738,6 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
   const tasks = cardTasks(index, node.id);
   const playbook = isPlaybookNode(node) ? playbookDocs.find(book => playbookNodeId(book.id) === node.id) : undefined;
   const lowest = node.classification === "subtool" || !!playbook; // a sub-tool or a playbook card is the lowest level: it holds fixes and progressions, never a tree
-  const below = openBelow(index, node.id);
   const subtoolRoute = node.classification === "subtool" ? routesById.get(node.id) : undefined;
   const shownNeeds = node.needs.filter(id => !index.deckItems.has(id));
   return <section className="relative min-w-0 rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
@@ -760,8 +770,7 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
       : action ? <EditItem key={JSON.stringify([node.title, node.overview, node.classification, node.parent, node.needs])}
         node={node} plan={plan} index={index} save={save} close={closeEditor} organise={action === "organise"} /> : <>
       {playbook ? <PlaybookIntro book={playbook} /> : <Overview text={node.overview} />}
-      <div className="mt-2 flex flex-wrap items-center gap-x-3">
-        <PlanProgress id={node.id} index={index} />
+      <div className="flex flex-wrap items-center gap-x-3">
         {subtoolRoute && <Link className={control} to={subtoolRoute} onClick={close}>Open subtool</Link>}
       </div>
       {shownNeeds.length > 0 && <div className="mt-2 text-sm">
@@ -770,22 +779,11 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
           <li key={id}><button className="min-h-11 break-words text-left text-teal-800 hover:underline" onClick={() => select(id)}>{index.byId.get(id)?.title}</button></li>
         ))}</ul>
       </div>}
-      {(["fix", "progression"] as const).map(list => {
-        const items = tasks.filter(task => listOf(task) === list);
-        const text = listLabels[list];
-        return <Part key={list} title={text.title} label={`${text.title} on ${node.title}`}
-          meta={<ProgressBar done={items.filter(task => task.done).length} total={items.length} label={`${text.title} progress`} />}
-          action={<AddItem parent={node.id} plan={plan} save={save} list={list} label={text.add} />}>
-          {items.length ? <Checklist children={items} plan={plan} save={save} index={index} /> : <p className="py-3 pl-2 text-sm text-slate-600">{text.empty}</p>}
-        </Part>;
-      })}
-      {!lowest && <Part title="Sub-tree" label={`Branches in ${node.title}`} meta={branches.length ? <span className="text-xs tabular-nums text-slate-600">{branches.length} {branches.length === 1 ? "item" : "items"}{below.fix + below.progression > 0 ? ` · ${below.fix} open ${below.fix === 1 ? "fix" : "fixes"}, ${below.progression} open ${below.progression === 1 ? "progression" : "progressions"} in all` : ""}</span> : undefined}
-        action={<button type="button" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-teal-800 hover:underline" onClick={() => setAction("add")}>
-          <Plus size={16} aria-hidden /> Add branch
-        </button>}>
-        {branches.length ? <ul className="divide-y divide-slate-200">
+      {(["fix", "progression"] as const).map(list => <ListPart key={list} node={node} list={list} items={tasks.filter(task => listOf(task) === list)} plan={plan} save={save} index={index} />)}
+      {!lowest && <Part title="Sub-tree" label={`Branches in ${node.title}`} add="Add branch" onAdd={() => setAction("add")}>
+        {branches.length > 0 && <ul className="divide-y divide-slate-200">
           {branches.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} />)}
-        </ul> : <p className="py-3 text-sm text-slate-600">Nothing below this card yet.</p>}
+        </ul>}
       </Part>}
       {playbook && <Rollouts playbook={playbook.id} plan={plan} index={index} save={save} select={select} />}
       {playbook && <PlaybookBody book={playbook} />}
