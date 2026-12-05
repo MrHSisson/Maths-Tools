@@ -309,7 +309,7 @@ function Rollouts({ playbook, plan, index, save, select }: { playbook: string; p
           <span className="min-w-0 flex-1 text-sm font-medium">{rollout.title}</span>
           <ProgressBar done={done} total={entries.length} label={`${rollout.title} rollout progress`} />
         </button>
-        {expanded && <div className="pb-2 pl-5">
+        {expanded && <div className="pb-2 pl-5 pt-1">
           {rollout.groups.map(group => <div key={group.title}>
             {rollout.groups.length > 1 && <h5 className="pt-1 text-xs font-semibold text-slate-600">{group.title}</h5>}
             <ul>{group.entries.map(entry => {
@@ -341,7 +341,7 @@ function DepthRollout({ index, select }: { index: PlanIndex; select: (id: string
         <span className="min-w-0 flex-1 text-sm font-medium">Depth banks</span>
         <ProgressBar done={done} total={tools.length} label="Depth banks rollout progress" />
       </button>
-      {expanded && <ul className="grid gap-x-4 pb-2 pl-5 [@container(min-width:420px)]:grid-cols-2">
+      {expanded && <ul className="grid gap-x-4 pb-2 pl-5 pt-1 [@container(min-width:420px)]:grid-cols-2">
         {tools.map(tool => <li key={tool.id} className="flex min-h-10 min-w-0 items-center gap-1">
           <span className="grid size-8 shrink-0 place-items-center" role="img" aria-label={tool.depth ? "Has a Depth bank" : "No Depth bank yet"}>
             {tool.depth ? <Check size={16} className="text-emerald-700" aria-hidden /> : <span className="size-2 rounded-full bg-slate-300" aria-hidden />}
@@ -702,7 +702,7 @@ function ToolFeatures({ id }: { id: string }) {
   const tool = toolFactsById.get(id);
   if (!tool || tool.kind !== "tool" || tool.subject !== "GCSE Maths") return null;
   return <Collapsible title="Has" label="Has" defaultOpen={false}>
-    <ul className="grid gap-x-4 pb-2 pl-2 text-sm text-slate-700 [@container(min-width:260px)]:grid-cols-2">
+    <ul className="grid gap-x-4 pl-2 text-sm text-slate-700 [@container(min-width:260px)]:grid-cols-2">
       {FEATURES.map(feature => <li key={feature.key} className="flex min-w-0 items-center gap-2 py-1">
         <span className="flex shrink-0"><Dot on={!!tool[feature.key]} label={feature.label} /></span>
         <span className={tool[feature.key] ? "" : "text-slate-500"}>{feature.label}</span>
@@ -722,7 +722,7 @@ function Collapsible({ title, label, defaultOpen = true, action, children }: { t
       </button>
       {action}
     </div>
-    {open && <div className="border-t border-slate-200">{children}</div>}
+    {open && <div className="mt-1 border-t border-slate-200 px-1 pb-2 pt-2">{children}</div>}
   </section>;
 }
 
@@ -744,7 +744,7 @@ function ListPart({ node, list, items, plan, save, index }: { node: PlanNode; li
   const text = listLabels[list];
   return <Part title={text.title} label={`${text.title} on ${node.title}`} add={text.add} defaultOpen={items.length > 0 || adding}
     onAdd={() => setAdding(value => !value)}>
-    {items.length === 0 && !adding && <p className="pb-3 pl-6 text-sm text-slate-500">{text.empty}</p>}
+    {items.length === 0 && !adding && <p className="px-1 py-1 text-sm text-slate-500">{text.empty}</p>}
     {adding && <AddItem parent={node.id} plan={plan} save={save} list={list} inline close={() => setAdding(false)} />}
     {items.length > 0 && <Checklist children={items} plan={plan} save={save} index={index} />}
   </Part>;
@@ -814,7 +814,7 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
       </div>}
       {(["fix", "progression"] as const).map(list => <ListPart key={list} node={node} list={list} items={tasks.filter(task => listOf(task) === list)} plan={plan} save={save} index={index} />)}
       {!lowest && <Part title="Sub-tree" label={`Branches in ${node.title}`} add="Add branch" onAdd={() => setAction("add")}>
-        {branches.length === 0 && <p className="pb-3 pl-6 text-sm text-slate-500">No branches below this card yet.</p>}
+        {branches.length === 0 && <p className="px-1 py-1 text-sm text-slate-500">No branches below this card yet.</p>}
         {branches.length > 0 && <ul className="divide-y divide-slate-200">
           {branches.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} />)}
         </ul>}
