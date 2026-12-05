@@ -73,8 +73,8 @@ The plan lives in **`docs/playbooks/`** (the large developments, one file each) 
 instead, kickoff blocks are **generated on demand** from a playbook file, and no session's
 kickoff is ever saved to a file.
 
-**When you finish a unit of a multi-session build:** update the moved playbook's
-**Progress** and **Next steps** (and its `Status`, `Updated`) in `docs/playbooks/<name>.md`, and add the patch-notes session file (`docs/patch-notes/`). If the user wants to carry straight on, also output a kickoff block in chat (below) —
+**When you finish a unit of a multi-session build:** update the playbook's
+**Tasks** and **Updated** line (and, if a rule or routine changed, its Decisions and rules or Routines) in `docs/playbooks/<name>.md`; keep the top plain and put detail under **For agents**, and add the patch-notes session file (`docs/patch-notes/`). If the user wants to carry straight on, also output a kickoff block in chat (below) —
 but only in chat; never write it into a doc.
 
 **End of a session — keep the three sources in step** (see "How the three sources work together"):

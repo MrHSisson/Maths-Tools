@@ -220,31 +220,51 @@ function MapNode({ node, index, select, expandedIds, toggle, depth = 0, area = f
 interface PlaybookDoc { id: string; title: string; updated: string; sections: Section[] }
 const playbookDocs = docs.playbooks as unknown as PlaybookDoc[];
 
-/** The playbooks, read from docs/playbooks: one row each, opening to its intention, decisions and rules, routines and tasks. */
+/** The plain text of a playbook's first section's first paragraph, for the closed row. */
+function playbookSummary(book: PlaybookDoc): string {
+  const first = book.sections.find(section => /^intention/i.test(section.title))?.blocks.find(block => block.t === "p");
+  return first && first.t === "p" ? first.s.replace(/[`*]/g, "") : "";
+}
+
+/** How many one-line tasks a playbook lists (none when it says "Nothing yet"). */
+function playbookTaskCount(book: PlaybookDoc): number {
+  const list = book.sections.find(section => /^tasks/i.test(section.title))?.blocks.find(block => block.t === "ul");
+  return list && list.t === "ul" ? list.items.length : 0;
+}
+
+/** The playbooks, read from docs/playbooks: one row each (name, what it is for, how many tasks), opening to its decisions, routines and tasks. */
 function Playbooks() {
   const [open, setOpen] = useState<string>();
   return <section aria-label="Playbooks" className="space-y-2">
     <h3 className="border-b border-slate-200 py-2 text-sm font-semibold text-slate-900">Playbooks</h3>
-    <p className="text-xs text-slate-600">How we handle each essential chunk of the site: the decisions, rules and routines.</p>
+    <p className="text-xs text-slate-600">How we handle each essential chunk of the site: what it is for, the rules we have settled and the routines we follow. Open one to read it.</p>
     <ul className="space-y-2">{playbookDocs.map(book => {
       const expanded = open === book.id;
+      const summary = playbookSummary(book);
+      const tasks = playbookTaskCount(book);
       return <li key={book.id} className="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-card">
-        <button type="button" className="flex min-h-11 w-full items-center gap-1 pl-1 pr-3 text-left hover:bg-slate-50" aria-expanded={expanded}
+        <button type="button" className="flex min-h-11 w-full items-start gap-1 py-1 pl-1 pr-3 text-left hover:bg-slate-50" aria-expanded={expanded}
           onClick={() => setOpen(expanded ? undefined : book.id)}>
           <span className="grid size-9 shrink-0 place-items-center text-slate-600">{expanded ? <ChevronDown size={16} aria-hidden /> : <ChevronRight size={16} aria-hidden />}</span>
-          <span className="min-w-0 flex-1 break-words text-sm font-semibold">{book.title}</span>
-          {book.updated && <span className="shrink-0 text-xs text-slate-500">{book.updated.slice(0, 10)}</span>}
+          <span className="min-w-0 flex-1 py-1.5">
+            <span className="block break-words text-sm font-semibold">{book.title}</span>
+            {summary && !expanded && <span className="mt-0.5 line-clamp-2 block text-xs font-normal text-slate-600">{summary}</span>}
+          </span>
+          {tasks > 0 && <span className="mt-2 shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{tasks} {tasks === 1 ? "task" : "tasks"}</span>}
         </button>
-        {expanded && <div className="space-y-3 border-t border-slate-200 px-4 py-3">
+        {expanded && <div className="space-y-4 border-t border-slate-200 px-4 py-3">
           {book.sections.map(section => /^for agents/i.test(section.title)
             ? <details key={section.title} className="border-t border-slate-200 pt-2">
-              <summary className="min-h-11 cursor-pointer py-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{section.title}</summary>
+              <summary className="min-h-11 cursor-pointer py-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{section.title} (detail for sessions)</summary>
               <Blocks blocks={section.blocks} />
             </details>
-            : <div key={section.title}>
-              <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-600">{section.title}</h4>
-              <Blocks blocks={section.blocks} />
-            </div>)}
+            : /^intention/i.test(section.title)
+              ? <div key={section.title} className="text-base text-slate-900"><Blocks blocks={section.blocks} /></div>
+              : <div key={section.title}>
+                <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-600">{section.title}</h4>
+                <Blocks blocks={section.blocks} />
+              </div>)}
+          {book.updated && <p className="text-xs text-slate-500">Updated {book.updated.slice(0, 10)}</p>}
         </div>}
       </li>;
     })}</ul>

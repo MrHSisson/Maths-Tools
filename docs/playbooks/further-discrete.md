@@ -1,11 +1,39 @@
-# Linear Programming (Decision Maths, chapter DD)
-- **Status:** building
-- **Updated:** 2026-11-29
+# Further Discrete
+- **Updated:** 2026-12-05
 
 ## Intention
+The A-Level Decision Maths tools (linear programming, critical path, resource levelling and the rest) should feel like one set: same layout, same options, same way into exam questions.
+
+## Decisions and rules
+- Each tool teaches one skill with a single row of tabs and only its own options.
+- Old links keep working: they are redirected to the right new tool.
+- Questions are checked against an independent solver before a tool goes live.
+- Every tool is checked on phone, tablet and laptop.
+
+## Routines
+Building or changing a Decision tool follows the exam-style questions playbook, then the viewports routine.
+
+## Tasks
+- Linear Programming: try the sub-tools with a class, check the print on a real printer, then go live.
+- Critical Path: decide what the exam page should become.
+- Resource levelling: check the new steps on a phone and tablet, then merge the branch.
+- Attach the resource-levelling lesson deck to the new Cascade Charts tool (Harry's call).
+
+## Where to read more
+- `docs/architecture/DECISION_SHELL_PLAN.md`
+- `specs/resource-levelling.md`, `specs/cpa-skill-tools.md`
+
+## For agents
+- Critical Path Analysis was split into four skill tools plus an exam page (`/cpa-networks`, `/cpa-times`, `/cpa-changes`, `/cpa-charts`, `/cpa-exam`). Shared code is `src/shared/decision/CpaTool.tsx`, `cpaHomes.ts`, `cpaGenerate.ts`. The map of old tab to new tool is `cpaHomes.ts`.
+- Linear Programming, Resource levelling and Critical Path notes below are the old pathway files, kept whole.
+- The `resource-levelling` lesson deck still names the old tool; to attach it change `tool` and `toolPath` to `cpa-charts` and its path.
+
+**From `linear-programming.md`**
+
+**Intention (older notes)**
 Question generators for AQA 7366 / 7367 section DD: formulating a constrained optimisation problem (DD1), solving it graphically (DD2), the simplex algorithm with slack variables (DD3, A-level) and interpreting a tableau (DD4, A-level). Built like the Mechanics tools: single-skill sub-tools on `DecisionShell`, an independent re-derivation of every answer, exam-style questions as a separate later pass from real past papers. DF6 (a game as a linear programme) is planned with the game theory chapter.
 
-## Progress
+**Progress (older notes)**
 - 2026-11-21. Researched and planned, nothing built. `specs/linear-programming.md` is the draft brief (the specification, what the research found, six proposed sub-tools, equations-first generation with exact fractions, tests, build order, an intake checklist and seven decisions for Harry); `specs/corpus/linear-programming-styles.md` is the empty list of question styles to fill from the textbook chapters Harry is sending. AQA's examiner reports were read only as search fragments.
 - 2026-11-21 (later). Textbook chapter 4 read in full (sections 1 to 3, all exercises and Mixed practice). `specs/corpus/linear-programming-styles.md` is filled (rows L01 to L57, with three UNHOMED styles: a parameter k in the objective, redundant constraints, a parametric tableau) and the brief has a new section 9a with what the textbook settled: formulation conventions, the shade-out versus shade-feasible rule, vertex and sliding-line methods, the integer trap, the simplex layout (objective row first, no basic-variable or θ column, ratios in the working), the pivot rule, minimising by Q = −P, ≥ constraints reaching the simplex only after rewriting as ≤, no sensitivity analysis. The brief is still `draft` until Harry answers section 10.
 
@@ -69,7 +97,7 @@ Question generators for AQA 7366 / 7367 section DD: formulating a constrained op
 
 - 2026-11-30 (Simplex practical options). Is it practical? gives the fractional optimum on every question. Solve a problem can ask the practical follow-up at all three levels, with Mixed or Always Fractional under Optimum.
 
-## Next steps
+**Next steps (older notes)**
 - Confirm the `problem` section of the brief against what is built (strict inequalities with "integers", the kinds above); decide whether per-packet scaling and pence to pounds are wanted (the three-variables-reduced case is now built as the substituted-out style).
 - **F8**: set the brief's status, check on a real printer, update the dashboard notes, and go live.
 - **Simplex:** check on a tablet and a real printer (the print now has tableaux and working), have Harry try the sub-tools (Set up, Solve, Non-standard problems, Read a tableau, Is it practical?), then decide the deferred items (practical plans that do not reach the bound, a guided search for four variables, exam-style chains), update the dashboard notes and go live. Write the Graphical brief from `specs/linear-programming-tools.md` and the corpus.
@@ -77,10 +105,76 @@ Question generators for AQA 7366 / 7367 section DD: formulating a constrained op
 - Read the AQA 7367/3D examiner reports in full for the misconceptions to name in the working (before the exam-style pass).
 - Fill the Decision hub's DD chapter card (its `toolIds` is empty) when the first sub-tool is built.
 
-## Where to read more
+**Where to read more (older notes)**
 - `docs/roadmaps/linear-programming.md`: the simplex teaching roadmap: a sequence of tools and levels with textbook stop-offs.
 - `specs/linear-programming-audit.md`: the audit of both tools (balance, arbitrariness, the asterisked extensions, nine recommendations awaiting Harry).
 - `specs/linear-programming-simplex-coverage.md`: the Simplex tool against the textbooks (coverage by corpus row, the extras we added, the open gaps).
 The two textbook chapters the plan was built from are copyright, so they are not in this public repo: they are in Harry's private Google Drive (Textbooks folder; the list of sources and links is `specs/sources.md`): Chapter 4 "Linear programming" and Chapter 14 "Linear programming and game theory 1" (read section 14.1 only, pages 1 to 13). Read them only when asked; the corpus and the briefs hold what was taken from them. Never commit them.
 
 `specs/linear-programming.md`, `specs/linear-programming-tools.md`, `specs/linear-programming-formulate.md`, `specs/corpus/linear-programming-styles.md`, `specs/exam/spec/aqa-discrete.md`, `docs/architecture/DECISION_SHELL_PLAN.md`, `specs/further-mechanics-mc.md` (the model brief).
+
+**From `critical-path-split.md`**
+
+**Intention (older notes)**
+Critical Path Analysis is one tool with 26 sub-tools. Its top is a collapsible panel of picture tiles with two filter switches (AS / A-level, Skills / Exam style), built before the Decision Maths hub existed, and it pushes the question off a laptop screen. Split it into four skill tools by specification statement, each with a single row of tab pills and only its own Question Options. The hub (DE chapter) does the choosing. The multi-part exam chains leave the tools and are opened from the hub.
+
+| Tool | Tabs | Spec |
+|---|---|---|
+| Activity Networks | Network from a table, Table from a network | DE1 |
+| Times, Float and Critical Paths | Forward pass, Backward pass, Full analysis, Float and critical paths, Missing time | DE2, DE3 |
+| Changes and Reasoning | Delays and changes, Explain and justify, Which to shorten, Limits of the model | DE4 |
+| Cascade Charts and Resources (A-level) | Cascade chart, Resource histogram, Resource levelling, Worker allocation | DE5, DE6 |
+
+Decided with Harry (2026-11-26): the shared generators and solver stay as they are; old `/critical-path?tool=...` links redirect to the right new tool and tab; exam questions are opened from the hub for now (a thin exam page over the existing chains), with a proper exam-paper tool as the eventual aim.
+
+**Progress (older notes)**
+- 2026-11-26: design agreed; current layout reviewed at laptop and phone size.
+- 2026-11-26 (chunk 1): `CriticalPathHomes.ts` (the map of old tab to new tool) and `cpaRedirect`, with `criticalPathSplit.test.ts`.
+- 2026-11-26 (chunk 2): **Times, Float and Critical Paths** (`/cpa-times`, `CpaTimes.tsx`) is live on the hub. The old tool's component is now `CpaTool` in `CriticalPath.tsx`, which takes a `home` (its tabs; a row of pills instead of the topic chooser; no Course or Practice switch; only the options those tabs use), so the remaining tools are a few lines each. `CPA_LIVE` in `CriticalPathHomes.ts` lists the new tools that exist: a tab that has moved opens its new tool from an old link; the other tabs stay in the old tool until their chunk. The hub's DE links for the moved tabs point at the new tool.
+- 2026-11-26 (chunk 3): **Activity Networks** (`/cpa-networks`, `CpaNetworks.tsx`) is live on the hub, built the way the chunk 2 note describes. Print templates now show only on tools that draw charts.
+- 2026-11-26 (chunk 4): **Changes and Reasoning** (`/cpa-changes`, `CpaChanges.tsx`) is live on the hub: four tabs in one row, AS and A-level together.
+- 2026-11-26 (chunk 5): **Cascade Charts and Resources** (`/cpa-charts`, `CpaCharts.tsx`) is live on the hub. Every skill tab has moved; `/critical-path` now holds only the exam-style chains.
+- 2026-11-26 (chunk 6): **Critical Path Exam Questions** (`/cpa-exam`, `CpaExam.tsx`): the eleven chains, picked from a chooser in two groups (AS, A-level) with no Course or Practice switch; the hub's DE exam card opens it. **The old tool is retired:** its code moved to `src/shared/decision/` (`CpaTool.tsx`, `cpaHomes.ts`, `cpaGenerate.ts`, `cpaAsync.ts`, `cpa.worker.ts`), its registry entry is gone, and `/critical-path` is a redirect route in `App.tsx` (`cpaRedirect`) that sends any old link to the tool and tab it names. `CpaTool` now needs a `home`; the old Course and Practice options and the all-in-one chooser are deleted. The dashboard facts read each wrapper together with `CpaTool.tsx` and count only that tool's tabs (`scripts/toolFacts.mjs`).
+
+**Next steps (older notes)**
+Rounding up after the merge (Harry asked for these to be noted, 2026-11-26):
+1. **The exam side needs more work** (Harry). The exam page (`/cpa-exam`) is a thin page over the eleven existing chains; what to change is still to be decided. It is meant to grow into an exam-paper tool (a whole paper, mixed chains). See also `docs/playbooks/exam-style-questions.md`.
+2. **The `resource-levelling` lesson deck is left unattached** (Harry's decision). Its data still names the old tool (`tool: critical-path`, `toolPath: /critical-path`), so Cascade Charts and Resources does not list it and its link goes through the redirect to Activity Networks (it names no tab), not to levelling. To attach it: change both fields to `cpa-charts` and `/cpa-charts` in `src/decks/data/resource-levelling.json` and in the shared copy (`npm run deck`).
+3. **Dashboard Review notes** for the five tools (Activity Networks, Times Float and Critical Paths, Changes and Reasoning, Cascade Charts and Resources, Critical Path Exam Questions), through the dashboard notes API (`AGENTS.md`).
+4. **Phone and tablet look** by eye: Changes and Reasoning and Cascade Charts and Resources on a phone; the exam page on a phone and a tablet. (The shell smoke check passes for all five.)
+5. **Handoff block** "split Critical Path Analysis into four skill tools": delete once merged. Then delete this pathway file when items 1 to 4 are settled, with a summary in the Build Log (the Build Log block for the split is written).
+
+**Where to read more (older notes)**
+`src/shared/decision/CpaTool.tsx`, `cpaHomes.ts`, `cpaGenerate.ts`, `src/tools/Decision/decisionSpec.ts`; `docs/playbooks/further-discrete.md`; `docs/playbooks/exam-style-questions.md`; `docs/architecture/DECISION_SHELL_PLAN.md`.
+
+**From `resource-levelling.md`**
+
+**Intention (older notes)**
+Rework the A-Level **Resource histogram** and **Resource levelling** tabs of the Critical Path tool so that they only generate questions students could reasonably meet in an exam, and so that the levelling walkthrough teaches a method that finds the true minimum (quick sums and one ranked list) with a developing picture. Full design: `specs/resource-levelling.md`.
+
+**Progress (older notes)**
+- 2026-11-07: research and design done with Harry (11 real exam questions, the OUP and Cambridge chapters, several thousand generated questions). The method found the true minimum every time; one-pass rules did not. Real-question data is stored for tests only: `src/tests/fixtures/levelling-real.json`.
+- 2026-11-07 to 2026-11-08: **the tool build is done** (branch `claude/new-session-6gg0my`, on top of `main`, not merged). What exists, and where it departs from the plan (full list in `specs/resource-levelling.md`, "As built"):
+  - **Method:** `levelMethod` (quick sums, one ranked list, tries) beside `levelSchedule` in `cpa.ts`; tested against the fixture, random networks and an independent solver.
+  - **Levelling tab:** three levels and the filters; options *Ask for*, *Workers per activity* and *Question size* (Level 3 ones use the new Decision shell field `forLevels`); the six-step walkthrough (histogram, first clash, quick-sum table, each try drawn with ghost and arrow, a step per knock-on clash, the check, the answer; the "Write it up" card was removed on 2026-11-12 and the list of options is a tab beside the reference pictures).
+  - **Histogram tab:** Level 1 draw (network size option), Level 2 draw with several workers, Level 3 cut the peak within the float (fewest / show N / show N − 1 is not enough (total work ÷ workers, no levelling); worker-days and must-run floors, must-run stretches shaded on the cascade chart).
+  - **Drawing order:** critical along the bottom, then longest first, no holes or overhangs.
+  - **Decided differently from the plan:** no daily totals row; text kept to a line or two per step; Levels 1 and 2 need exactly one try; queue questions are left out by the tries cap, not a rule on heavy tasks (a heavy-task rule would drop Legacy Q11); "new start of the last activity" is not offered at levelling Level 3.
+  - **Later the same day (branch `claude/focused-hopper-nndnwu`):** a fine grid on blank print histograms; **Reload** on each print-basket question; and the histogram Level 3 ask "Show N − 1 is not enough", which needs only the sum (total work ÷ workers) or the must-run activities, no sliding.
+  - **2026-11-25 (branch `claude/stoic-goldberg-xmi9tw`):** (1) the histogram Level 3 "Why no fewer" step always shows overlap: a moment where must-run activities add up, else the shortest window of time whose guaranteed work ÷ its length needs the answer (banded on the cascade chart and histogram), the total-work sum only as the last resort; (2) cut-the-peak questions may move up to three activities (was two); (3) one-worker questions are balanced across 4 → 3, 3 → 2 and 4 → 2 (about 40 / 38 / 22%); (4) Critical Path shows a "Making a new question…" spinner while a slow question is made (`slowGenerate` on the Decision shell).
+  - **Independent testing:** five test agents (accuracy against their own solver, drawn geometry, appearance of each tab, option fuzzing) found no mathematical error and no overlap or hole; their presentation and wording findings are fixed.
+
+- 2026-11-12: **Level 3 Question size** (branch `claude/levelling-question-size`, not merged). "Most tries" is replaced by *Question size*: Short (the knock-on's own best option clears it, 2 tries), Exam (default: one knock-on, 2 tries, may go back to a first-list option that clears at once) and Stretch (up to 2 knock-ons, 3 tries; not encouraged). Quick sums are capped at 6 / 6 / 9. Real questions: Legacy Q4 fits all three, Q11 and Q14 fit Stretch only, Q15 and 29.2B Q1 (3+ knock-ons) are spot-it questions and fit none, by Harry's decision. Supply and speed: 30 questions for each size and workers setting all generated, about 0.2 to 0.4 s each and 1.1 s at most; walkthroughs are 8 steps (Short, Exam) and 8 to 10 (Stretch); Exam goes back to the first list in about 1 question in 10.
+- 2026-11-12: **Lesson deck** `resource-levelling` (8 slides, plain English, LFT given in the quick-sum table; shared copy in Neon, repo backup `src/decks/data/resource-levelling.json`, plan `specs/decks/resource-levelling.md`): the problem, the quick sum and why it helps, working out quick sums, trying the smallest, the routine, a try that leaves another clash and exam technique. Practice is on the generator. Also recorded in the spec: Q2-type queue questions are heuristic and have no question style.
+- 2026-11-12: **Write it up removed; list of options is a tab.** The final step no longer shows a written write-up card. The list of options moved out of a card under the step text (which changed height from step to step) into a tab beside the network, cascade chart, floats and quick sums, so the steps panel and the picture keep their heights. The printed answer sheet keeps the answer, the quick sums and the tries.
+
+**Next steps (older notes)**
+- Check the new levelling and histogram steps on phone and tablet, then merge `claude/new-session-6gg0my` (a PR has not been opened).
+- Generation time: histogram Level 3 one-worker questions now average about 0.7 s and now and then take several seconds (the spinner covers it). If that is still too slow, generate in a background thread.
+- "Last start" is still a selectable wording at levelling Level 3 (the shell cannot hide one choice by level); it asks for the time there.
+- Print basket: questions can be saved and printed later, on this device or by link (`printBasket.ts`).
+- Printing: question and answer sheets exist for the histogram and levelling tabs (one question per A4 page); several questions per sheet and squared-paper histograms are not built.
+- Later, via `docs/playbooks/exam-style-questions.md`: a CPA corpus file and levelling exam parts on the new engine (the exam-style chains still use the older levelling question; plan in the spec; not a priority).
+
+**Where to read more (older notes)**
+`specs/resource-levelling.md` (start with "As built"), `specs/cpa-skill-tools.md`, `specs/exam/critical-path-analysis.md`, `src/shared/decision/cpa.ts` (`levelMethod`, `cutSearch`), `src/shared/decision/cpaSolve.ts` (`solveLevelMethod`, `solveHistogramCut`), `src/shared/decision/CpaTool.tsx`, `src/tests/levellingMethod.test.ts`.

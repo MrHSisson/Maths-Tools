@@ -938,11 +938,11 @@
  ],
  "playbooks": [
   {
-   "id": "accessibility",
-   "title": "Accessibility",
-   "status": "idea",
+   "id": "building-a-tool",
+   "title": "Building a tool",
+   "status": "",
    "measure": "",
-   "updated": "2026-10-28",
+   "updated": "2026-12-05",
    "sections": [
     {
      "title": "Intention",
@@ -950,307 +950,43 @@
      "blocks": [
       {
        "t": "p",
-       "s": "A home for accessibility ideas: colour schemes (projector-friendly or dyslexia-friendly background and contrast), text size, motion, reading support and keyboard use."
+       "s": "Every tool is built the same way from a ready brief, so a new one looks and behaves like the rest."
       }
      ]
     },
     {
-     "title": "Progress",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Not started. The old colour-scheme picker was removed from every tool because the approach was wrong."
-      }
-     ]
-    },
-    {
-     "title": "Next steps",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "A return means rebuilding colour on tokens first."
-      }
-     ]
-    },
-    {
-     "title": "Where to read more",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "`CLAUDE.md` (Visual direction)."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "complexity-stepper",
-   "title": "Complexity stepper",
-   "status": "idea",
-   "measure": "",
-   "updated": "2026-10-28",
-   "sections": [
-    {
-     "title": "Intention",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "A way for a student to move up through a generator's levels without changing them by hand: questions get harder as they succeed."
-      }
-     ]
-    },
-    {
-     "title": "Progress",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Not started. It is a student use case, tangled up with Smart Progressor's difficulty bands, and needs a record of how a student is doing and a rule for stepping up or down."
-      }
-     ]
-    },
-    {
-     "title": "Next steps",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Wait until Smart Progressor has rolled out."
-      }
-     ]
-    },
-    {
-     "title": "Where to read more",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "`docs/playbooks/smart-progressor.md`."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "core-representations",
-   "title": "Core representations",
-   "status": "building",
-   "measure": "",
-   "updated": "2026-10-28",
-   "sections": [
-    {
-     "title": "Intention",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Eight shared pictures (bar model, number line, area model, algebra tiles, negative counters, prime factor tiles, place value table, ratio table) used the same way across tools, so a bar model met in fractions reappears in ratio. New visuals must reuse one."
-      }
-     ]
-    },
-    {
-     "title": "Progress",
+     "title": "Decisions and rules",
      "level": 2,
      "blocks": [
       {
        "t": "ul",
        "items": [
-        "Teach-scene families built: bar model (`split`, `combine`, `equivalents`), number line (`multiples`), prime factor tiles, plus Indices and significant-figures scenes. As deck slide elements (2026-12-03): area model and number line with jumps. Not yet: algebra tiles, negative counters, and the area model as a Teach-scene family.",
-        "Working-step pictures live: place value table (decimals, binary, hex), ratio table (Speed Distance Time), negative counters (`CounterBoard`), the carry ripple. Geometry diagrams and the grapher's labelled `Segment` evolve per step.",
-        "Direction agreed but mostly not built: progressions (double number line to ratio table; counters to signed bar model to number line) and composites (a step carrying two pictures)."
+        "Only a brief marked ready gets built.",
+        "A tool is started from the scaffold command, never by hand.",
+        "Tools register in one place and never edit the landing page.",
+        "Every tool keeps its test hook, so the checks find it.",
+        "Zero build errors before a push."
        ]
       }
      ]
     },
     {
-     "title": "Next steps",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "Missing shared components: a signed bar model, a double number line, an Algebra Tiles representation component.",
-        "A representation switch on tools that span a progression; composite visuals (a small extension to `stepVisualRenderer`).",
-        "Open questions: algebra tiles or the area model first (tiles gate more tools)? Do angle / circle / polygon diagrams need their own representation or are they a legitimate exemption? Is the signed bar model a new family or a bar-model variant?"
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Where to read more",
+     "title": "Routines",
      "level": 2,
      "blocks": [
       {
        "t": "p",
-       "s": "`docs/reference/pictures.md`, planner note Maths Tools - Representations."
+       "s": "**New tool:** scaffold it, write the generator, check on three sizes, add tests, add the patch note."
       }
      ]
-    }
-   ]
-  },
-  {
-   "id": "critical-path-split",
-   "title": "Critical Path Analysis: split into skill tools",
-   "status": "building",
-   "measure": "",
-   "updated": "2026-11-26 (chunk 6: exam page built, old tool retired; merged; rounding-up list below)",
-   "sections": [
+    },
     {
-     "title": "Intention",
+     "title": "Tasks",
      "level": 2,
      "blocks": [
       {
        "t": "p",
-       "s": "Critical Path Analysis is one tool with 26 sub-tools. Its top is a collapsible panel of picture tiles with two filter switches (AS / A-level, Skills / Exam style), built before the Decision Maths hub existed, and it pushes the question off a laptop screen. Split it into four skill tools by specification statement, each with a single row of tab pills and only its own Question Options. The hub (DE chapter) does the choosing. The multi-part exam chains leave the tools and are opened from the hub."
-      },
-      {
-       "t": "table",
-       "head": [
-        "Tool",
-        "Tabs",
-        "Spec"
-       ],
-       "rows": [
-        [
-         "Activity Networks",
-         "Network from a table, Table from a network",
-         "DE1"
-        ],
-        [
-         "Times, Float and Critical Paths",
-         "Forward pass, Backward pass, Full analysis, Float and critical paths, Missing time",
-         "DE2, DE3"
-        ],
-        [
-         "Changes and Reasoning",
-         "Delays and changes, Explain and justify, Which to shorten, Limits of the model",
-         "DE4"
-        ],
-        [
-         "Cascade Charts and Resources (A-level)",
-         "Cascade chart, Resource histogram, Resource levelling, Worker allocation",
-         "DE5, DE6"
-        ]
-       ]
-      },
-      {
-       "t": "p",
-       "s": "Decided with Harry (2026-11-26): the shared generators and solver stay as they are; old `/critical-path?tool=...` links redirect to the right new tool and tab; exam questions are opened from the hub for now (a thin exam page over the existing chains), with a proper exam-paper tool as the eventual aim."
-      }
-     ]
-    },
-    {
-     "title": "Progress",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "2026-11-26: design agreed; current layout reviewed at laptop and phone size.",
-        "2026-11-26 (chunk 1): `CriticalPathHomes.ts` (the map of old tab to new tool) and `cpaRedirect`, with `criticalPathSplit.test.ts`.",
-        "2026-11-26 (chunk 2): **Times, Float and Critical Paths** (`/cpa-times`, `CpaTimes.tsx`) is live on the hub. The old tool's component is now `CpaTool` in `CriticalPath.tsx`, which takes a `home` (its tabs; a row of pills instead of the topic chooser; no Course or Practice switch; only the options those tabs use), so the remaining tools are a few lines each. `CPA_LIVE` in `CriticalPathHomes.ts` lists the new tools that exist: a tab that has moved opens its new tool from an old link; the other tabs stay in the old tool until their chunk. The hub's DE links for the moved tabs point at the new tool.",
-        "2026-11-26 (chunk 3): **Activity Networks** (`/cpa-networks`, `CpaNetworks.tsx`) is live on the hub, built the way the chunk 2 note describes. Print templates now show only on tools that draw charts.",
-        "2026-11-26 (chunk 4): **Changes and Reasoning** (`/cpa-changes`, `CpaChanges.tsx`) is live on the hub: four tabs in one row, AS and A-level together.",
-        "2026-11-26 (chunk 5): **Cascade Charts and Resources** (`/cpa-charts`, `CpaCharts.tsx`) is live on the hub. Every skill tab has moved; `/critical-path` now holds only the exam-style chains.",
-        "2026-11-26 (chunk 6): **Critical Path Exam Questions** (`/cpa-exam`, `CpaExam.tsx`): the eleven chains, picked from a chooser in two groups (AS, A-level) with no Course or Practice switch; the hub's DE exam card opens it. **The old tool is retired:** its code moved to `src/shared/decision/` (`CpaTool.tsx`, `cpaHomes.ts`, `cpaGenerate.ts`, `cpaAsync.ts`, `cpa.worker.ts`), its registry entry is gone, and `/critical-path` is a redirect route in `App.tsx` (`cpaRedirect`) that sends any old link to the tool and tab it names. `CpaTool` now needs a `home`; the old Course and Practice options and the all-in-one chooser are deleted. The dashboard facts read each wrapper together with `CpaTool.tsx` and count only that tool's tabs (`scripts/toolFacts.mjs`)."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Next steps",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Rounding up after the merge (Harry asked for these to be noted, 2026-11-26): 1. **The exam side needs more work** (Harry). The exam page (`/cpa-exam`) is a thin page over the eleven existing chains; what to change is still to be decided. It is meant to grow into an exam-paper tool (a whole paper, mixed chains). See also `docs/playbooks/decision-exam-questions.md`. 2. **The `resource-levelling` lesson deck is left unattached** (Harry's decision). Its data still names the old tool (`tool: critical-path`, `toolPath: /critical-path`), so Cascade Charts and Resources does not list it and its link goes through the redirect to Activity Networks (it names no tab), not to levelling. To attach it: change both fields to `cpa-charts` and `/cpa-charts` in `src/decks/data/resource-levelling.json` and in the shared copy (`npm run deck`). 3. **Dashboard Review notes** for the five tools (Activity Networks, Times Float and Critical Paths, Changes and Reasoning, Cascade Charts and Resources, Critical Path Exam Questions), through the dashboard notes API (`AGENTS.md`). 4. **Phone and tablet look** by eye: Changes and Reasoning and Cascade Charts and Resources on a phone; the exam page on a phone and a tablet. (The shell smoke check passes for all five.) 5. **Handoff block** \"split Critical Path Analysis into four skill tools\": delete once merged. Then delete this pathway file when items 1 to 4 are settled, with a summary in the Build Log (the Build Log block for the split is written)."
-      }
-     ]
-    },
-    {
-     "title": "Where to read more",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "`src/shared/decision/CpaTool.tsx`, `cpaHomes.ts`, `cpaGenerate.ts`, `src/tools/Decision/decisionSpec.ts`; `docs/playbooks/resource-levelling.md`; `docs/playbooks/decision-exam-questions.md`; `docs/architecture/DECISION_SHELL_PLAN.md`."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "dashboard-checklists",
-   "title": "Project Plan",
-   "status": "building",
-   "measure": "",
-   "updated": "2026-11-29",
-   "sections": [
-    {
-     "title": "Intention",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "Keep reminders and next tasks in one place."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Progress",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "Tools open their own card. On a laptop the plan docks beside the tool and can expand to full screen.",
-        "Browse Site or Pathways. Tap the arrow to expand or the title to open the card.",
-        "Features has the green-dot tracker and both guides. Vertical headings fit the sidebar.",
-        "A **task** is a fix, a change or a review (a layout, a Question Option); a **pathway** is a larger build (all the roadmaps, all the flashcards). Tasks live on cards and in the Tasks tab; pathways live in the Pathways tab. Work that repeats for every chapter (Flashcards, Topic on a Page, Exam Question Generator, Subtools, Student Roadmap) is a **rollout** at the top of Pathways, with the 12 Decision and Mechanics chapters ticked inside it. It never counts as a task in the tree.",
-        "Tasks has one list with a Show completed option. Pathways shows the active developments.",
-        "Teaching decks have their own section outside the plan.",
-        "The Site tree opens down to subtools. Each subtool has its own card for notes and tasks.",
-        "Progress is a slim bar with done/total on each tree row, counting real tasks only. A card has a Tasks part (checklist rows; a task expands to its subtasks and has no card of its own) and a Sub-tree part.",
-        "Cards hold the task checklists and completed tasks. Subtools and features have labels.",
-        "Add a task by name. Edit its name or overview on the card. Delete it from the card menu.",
-        "The Developing tools unlock covers the plan, Admin and the deck editor.",
-        "Codex verified read and write access on production and imported the active pathways and tasks."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Next steps",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "[ ] Try the new cards on a phone with Discrete.",
-        "[ ] Check the Developing tools unlock across the plan, Admin and deck editor on a preview.",
-        "[ ] Check Claude can read the live plan with its configured key.",
-        "[ ] Before retiring Admin, check that the standalone Decks section covers the old dashboard's deck actions and update remaining links to Admin."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Writing entries",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "One action per task. Add detail only when it helps someone act.",
-        "Up to three short bullets in an overview.",
-        "Developments updates say what changed and what comes next."
-       ]
+       "s": "Nothing yet."
       }
      ]
     },
@@ -1261,143 +997,19 @@
       {
        "t": "ul",
        "items": [
-        "`AGENTS.md` for the workflow.",
-        "`src/projectPlan/` and `api/project-plan.ts` for the UI and service.",
-        "`docs/TASKS.md` and `docs/playbooks/` for earlier planning notes."
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "decision-exam-questions",
-   "title": "Decision exam-style questions",
-   "status": "building",
-   "measure": "",
-   "updated": "2026-11-16",
-   "sections": [
-    {
-     "title": "Intention",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Exam-style questions are the shape every Decision tool should end up with. A question is an exam chain of parts (intro, marks, minutes, model answer, mark scheme, stepped working behind the (?), a picture per part) composed from a parts library and recipes, shown one part at a time and printed as paper then mark scheme. For the three Decision tools that are not live it is also the route to go-live."
-      }
-     ]
-    },
-    {
-     "title": "Progress",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "2026-11-16. DecisionShell now uses single-question practice and hand-selected basket printing only. Worksheet mode and random batch generation removed, including for Dimensional Analysis; saved exam chains retain their papers and mark schemes.",
-        "Decided 2026-10-26. Network Flows has the full pattern (parts library, recipes, Explain and justify, two-figure questions, Practice and Worksheet).",
-        "Critical Path Analysis has 11 exam chains but is not yet on the parts and recipes pattern.",
-        "Minimum Spanning Tree is live as skill practice only. Travelling Salesperson, Route Inspection and Mixed Strategies are dev-gated with no exam chains.",
-        "Paper questions are tagged as part chains in `specs/corpus/<tool>.md` and checked by a corpus test."
+        "`docs/reference/building-a-tool.md`, `docs/HOW_A_TOOL_IS_BUILT.md`"
        ]
       }
      ]
     },
     {
-     "title": "Next steps",
+     "title": "For agents",
      "level": 2,
      "blocks": [
       {
        "t": "ul",
        "items": [
-        "Move CPA onto the parts library and recipes.",
-        "Exam chains for Minimum Spanning Tree, then Route Inspection and Travelling Salesperson (corpus tagged first).",
-        "Mixed Strategies: an answer check and review, then exam parts (decide whether game theory shares the recipes or only the exam view).",
-        "A go-live checklist per tool: exam chains, corpus, validators that re-derive each answer, phone / tablet / laptop check, then remove `enabled: false`.",
-        "After those: Dijkstra, Route Inspection extras, best lower bound over every vertex for TSP."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Where to read more",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "`docs/architecture/DECISION_SHELL_PLAN.md`, `specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "deck-folders",
-   "title": "Deck folders",
-   "status": "building",
-   "measure": "",
-   "updated": "2026-11-30",
-   "sections": [
-    {
-     "title": "Intention",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Decks in a file-explorer structure: folders inside folders, to a sensible depth, for the Decks page's two views (By class and By topic), instead of a fixed two-level strand list and a fixed class list. A deck can sit in several folders (like a shortcut; the deck is never copied). One folder engine and one explorer screen serve both views. Decks themselves are never touched by filing, so Harry's decks, their links and their published copies are not disrupted. Decided with Harry, 2026-11-24. All four steps are built."
-      }
-     ]
-    },
-    {
-     "title": "Progress",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "2026-11-24, **step 1 (merged, PR 164):** the folder engine (`api/_folders.ts`, tables `maths.deck_folders` and `maths.deck_folder_items`, a `class` and a `topic` tree) and By class running on it. The class tree is seeded once with Harry's years and classes. By class is signed-in only and the default view. A deck's made date is new (`maths.decks.created_at`).",
-        "2026-11-24, **step 2 (merged, PR 164):** the explorer screen: a breadcrumb trail, subfolder tiles beside the deck cards, any depth (capped at 6), New folder, rename, reorder, Move into…, delete (a folder's decks go up to its parent and its subfolders move up a level; no deck is deleted), and drag a deck card or a folder onto a folder tile or a breadcrumb. Rules live in `applyFolderOp` and are tested. A touch screen uses Move into…; a phone browses only.",
-        "2026-11-24, **step 3 (on its branch, not merged):** By topic runs on the same explorer. The existing strands, topics and filing are copied once into the `topic` tree (same ids and order; decks carrying a strand but unfiled are filed under it; the old `deck_categories` and `deck_filing` tables are left in place, no longer read). The old categories code, API reads and writes, Manage categories controls and their tests are removed. New with this step: a **Not filed** tile (so a deck in no folder is always reachable), a read-only **public** explorer for signed-out visitors (published decks, topic tree only), the editor's About the deck as folder checklists for both trees, the dashboard's deck list filtering by topic folder, the `deck` CLI's `categories` and `file` commands on folders, and a brand-new deck filed under the strand it carries on its first save. The New deck / Slide library / Check for changes toolbar is back on the signed-in page (it had been missing from the By class view).",
-        "2026-11-25, **step 4, the list view (merged, PR 169):** a plain **list view** is the default for a folder's decks (title, band tag, slides, made, edited, published; click a column heading to sort), with the preview cards kept as a toggle. Folders are rows in the list, and the list reads no slide pictures. The band is the existing lesson pitch.",
-        "2026-11-25, **step 4, search (on its branch, not merged):** search across every deck (title or summary; results show each deck's folder; matching folders as chips; also for the signed-out view, published decks only), using the same list and sorting. The two step 4 branches were reconciled on 2026-11-25: one `editedAt` field, one sort, one list view."
-       ]
-      },
-      {
-       "t": "ul",
-       "items": [
-        "2026-11-25, **placing a deck in two places (on the branch, not merged):** the \"Add a deck…\" dropdown is gone. A drag always moves a deck; **Repeat** on a deck starts a placing mode where the folders are browsed and **Place here** adds the second place (one deck in several folders, not a copy). The tree reads no longer carry a list of every deck's title."
-       ]
-      },
-      {
-       "t": "ul",
-       "items": [
-        "2026-11-30, **drag destinations:** dragging a deck opens a list of destinations in the current tree. Decks can move from Not filed to any folder and back from any folder. Drops on a folder keep other placements. Drops on Not filed clear all placements in that tree."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Next steps",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "**Once By topic has been used for a while:** drop the old `maths.deck_categories` and `maths.deck_filing` tables and the migration that reads them.",
-        "**Possible:** a New deck made inside the open folder files itself there; reorder decks by hand inside a folder; filter by band; search inside slide text."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Where to read more",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "`docs/reference/decks-building.md` (\"Decks in folders\")",
-        "`docs/FEATURES.md` (\"Decks in folders\")"
+        "Scaffold: `npm run new-tool -- --name \"...\" --category <Folder> --path /url --description \"...\"`. Registry: `src/registry.ts`. Test hook: `export const __test = { TOOL_CONFIG, generateQuestion }`."
        ]
       }
      ]
@@ -1407,9 +1019,9 @@
   {
    "id": "decks",
    "title": "Decks",
-   "status": "building",
+   "status": "",
    "measure": "",
-   "updated": "2026-11-24",
+   "updated": "2026-12-05",
    "sections": [
     {
      "title": "Intention",
@@ -1417,14 +1029,95 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Whole lessons on their own page (`/decks/<id>`, also reached from a tool's burger menu): a stripped-down PowerPoint built around the site's own pieces (boards, practice questions, question grids, Depth cards, live generators). Harry refines the decks Claude builds, adds slides to them and builds his own. This pathway also absorbs the old **Slides** question (which of four slide surfaces survive) and **Lessons and Teach decks**: the plan is to fold the Teach tab and lesson decks into decks, then retire them."
+       "s": "A deck is a whole lesson on one page, like a stripped-down PowerPoint built from the site's own pieces. Harry edits the decks Claude builds, adds his own, and keeps them tidy in folders."
       }
      ]
     },
     {
-     "title": "Progress",
+     "title": "Decisions and rules",
      "level": 2,
      "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Decks are data. The shared copy is the master and the repo copy is a backup.",
+        "Harry's version wins when he and Claude edit the same deck.",
+        "Filing a deck in a folder never changes the deck. A deck can sit in several folders.",
+        "A phone only previews a deck. Editing is for tablet and laptop.",
+        "Each practice slide has at least five fixed questions, and the working matches the tool's method.",
+        "Never put three Depth slides in a row."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Routines",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "**Building a deck from a lesson plan** 1. Read the lesson plan, or the textbook pages Harry sent. 2. Build it with the deck commands, then run the checks. 3. Look at the key slides, then tell Harry where to see it."
+      }
+     ]
+    },
+    {
+     "title": "Tasks",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Teach the Year 9 Estimation deck, note what to change, then publish it.",
+        "Match the slides' look to Harry's PowerPoints (needs one or two examples from him).",
+        "Editor: group and ungroup, rotate, and a proper check on a tablet.",
+        "More slide pieces when a deck needs them: place value table, counters, algebra tiles.",
+        "Decide which slide surfaces survive (decks and Depth stay; Teach tab and lesson decks retire).",
+        "Deck folders: drop the old category tables once By topic has been used for a while."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Where to read more",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`docs/reference/decks.md` and its three topic files",
+        "`docs/design/LESSONS.md`, `docs/design/TEXTBOOK_LESSON_DECKS.md`, `docs/design/DECK_BUILD_CHECKLIST.md`",
+        "`specs/decks/`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Deck pages live at `/decks/<id>`; the list is the folder explorer at `/deck-gallery` (By class, By topic, list view, search). Engine: `api/_folders.ts`, tables `maths.deck_folders` and `maths.deck_folder_items`.",
+        "Folder rules live in `applyFolderOp` and are tested. Deleting a folder moves its decks and subfolders up a level; no deck is deleted. Drop on Not filed clears placements in that tree.",
+        "Build and check with `npm run deck -- build|check|verify|preflight`. Rules in `deckRules.ts`, checks in `deckChecks.ts`, pieces in `src/decks/pieces.ts`.",
+        "Rules R42 to R44 in CLAUDE.md apply. Never put a plan task here that belongs on one tool's card.",
+        "Possible later: a New deck made inside the open folder files itself there; reorder decks inside a folder; filter by band; search inside slide text.",
+        "Remaining old Next steps (not yet tasks): question builders for more tools; remove legacy bank code (`practice`, `grid.bank`, `estimationBank`, `materializeDeck`); teacher notes per slide and an outline view; a visible timer; match-up and sort; draw ratio-table working in generator slides."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**From `decks.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** Whole lessons on their own page (`/decks/<id>`, also reached from a tool's burger menu): a stripped-down PowerPoint built around the site's own pieces (boards, practice questions, question grids, Depth cards, live generators). Harry refines the decks Claude builds, adds slides to them and builds his own. This pathway also absorbs the old **Slides** question (which of four slide surfaces survive) and **Lessons and Teach decks**: the plan is to fold the Teach tab and lesson decks into decks, then retire them."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)**"
+      },
       {
        "t": "ul",
        "items": [
@@ -1432,7 +1125,7 @@
         "Composite shapes (2026-11-24): Year 7 end-of-topic lesson, 20 slides, fully authored (eight whiteboard questions and three models, an eight-question picture worksheet, exit ticket; trapezia worked with the formula, houses give the total height). Pictures are authored SVG images, no site code; plan in `specs/decks/composite-shapes.md`.",
         "Sharing in a ratio (2026-11-15, rebuilt after Harry's first look): 30-slide recap lesson for the middle band, built round the mistakes. Every section runs a Depth card (who is right?), a worked bar model that fills in click by click, five authored whiteboard questions, the tool's live generator at Level 2, then an independent set (a 3 × 3 board grid, then printed sheets of nine, nine and fifteen in the cells layout). All 62 questions authored in difficulty ladders (a : b from the start, no hints) and recomputed by test. Ratio Sharing gained three-part ratios, unsimplified ratios, quantity contexts, a check step and its first Depth bank (15 items). The bar-model slide piece now stages values and shares as separate clicks and a row's total can be `given`; generator slides always centre their question. A working copy in the shared deck store, not published. Plan: `specs/decks/ratio-sharing.md`.",
         "Lesson pitch (2026-11-14): a deck can be labelled Upper, Middle or Lower band (editor's About the deck); shown only in the card's (i); kept in the published listing.",
-        "Deck strands and topics Harry controls (2026-11-14; replaced on 2026-11-24 by deck folders, see `docs/playbooks/deck-folders.md`): replaces the five fixed strands. A two-level tree (strand, then topic) and the filing of each deck live in their own tables (so filing never touches a deck); Manage categories on the Decks page, drag a card onto a heading (or Filed under in its (i) for touch), the same menu in the editor's About the deck, the dashboard filtered by it; the public sees only strands and topics with published decks. Seeded as five maths strands, A-Level (Maths, Further Maths) and Starters. `deck categories` / `deck file` for Claude. Before this the page showed Number as the only strand with decks and put the rest under Other decks.",
+        "Deck strands and topics Harry controls (2026-11-14; replaced on 2026-11-24 by deck folders, see `docs/playbooks/decks.md`): replaces the five fixed strands. A two-level tree (strand, then topic) and the filing of each deck live in their own tables (so filing never touches a deck); Manage categories on the Decks page, drag a card onto a heading (or Filed under in its (i) for touch), the same menu in the editor's About the deck, the dashboard filtered by it; the public sees only strands and topics with published decks. Seeded as five maths strands, A-Level (Maths, Further Maths) and Starters. `deck categories` / `deck file` for Claude. Before this the page showed Number as the only strand with decks and put the rest under Other decks.",
         "Deck quality system (2026-11-14, after an audit of the repeated deck problems: repeated numbers, layout and sizing, pitch and length, answer give-aways, checks that pass without anyone looking, rework from ambiguous feedback): the look card (`deck looks`) and a visual review (`deck review`, `sheet` revealing clicks); shared pieces and `LOOK` tokens (`src/decks/pieces.ts`); build rules (`deckRules.ts`) with `build` failing on a repeated number; layout checks that measure every question, the working-open and answers-shown views and warn on an orphaned number; a title-consistency warning; an unmerged-code warning; `verify`, `sheet` and `check --layout` fixed for decks that exist only as a file; the plan template, lesson style, checklist and reference updated. Worked example: `specs/decks/factors-hcf-systematic-listing.build.ts`.",
         "Factors, common factors and HCF (2026-11-13, reformatted 2026-11-14 after Harry's first look: 17 slides, no drawn calculator, full-width centred whiteboards, factor-pairs tables for two numbers, plain large book sets): Set 6 lesson after the multiples deck, one lesson. List factors, common factors, HCF; Casio fx-85GT CW key-press slides teach the calculator method (whole number means factor, stop when the answer is smaller than the divisor); bigger whiteboard numbers with partly completed working, then a count, then a hint, then none; six-question book sets. All 36 questions authored and recomputed in the build script. Built and in the repo, awaiting Harry's visual check. Plan: `specs/decks/factors-hcf-systematic-listing.md`.",
         "Multiples and common multiples (2026-11-11): 13-slide Set 6 lesson, 45 minutes after Harry's separate TT starter. All 35 questions are authored by hand: listing first, two-list common multiples, then LCM by systematic listing and circling both matches. Repitched after Harry’s review: first five multiples of two-digit numbers (15, 18, 21, 30 etc.) and selected two-digit LCM pairs (12/16, 15/20, 21/14 etc.). Includes fading scaffolds, optional times-table-grid support, nine fresh first-five-multiples book questions before common multiples (3 × 3), then twelve fresh LCM-only book questions and a common-multiple/LCM exit. The addition model uses arrows between terms with +15 underneath. See `specs/decks/multiples-systematic-listing.md`. Alignment refined after review: native definition slides without added footer sentences, aligned list labels/columns/circles and guided answer rows. Saved to the shared Neon-backed deck service and read back with all 13 slides matching; the repo JSON is the backup.",
@@ -1464,13 +1157,11 @@
         "Estimation decimals (2026-11-04): Level 2 gained the Sizes Of Number pool (tenths, both below 1, hundredths, whole numbers); the Decimals section has the \"dividing by less than 1\" discussion, then eight whiteboard questions, then a hand-written 4 × 4 book set of 16 (`y9-bd1…16`). Pushed to the shared copy.",
         "Lessons pilots (dev-gated): Indices (2 lessons) and Rounding (2 lessons); Fractions +/- has a Teach tab. Nothing live yet."
        ]
-      }
-     ]
-    },
-    {
-     "title": "Next steps",
-     "level": 2,
-     "blocks": [
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)**"
+      },
       {
        "t": "ul",
        "items": [
@@ -1483,16 +1174,66 @@
         "Decide which slide surfaces survive (leaning: keep decks and Depth, fold the Teach tab and skill slides in), try the lesson pilots with a class, retire the Teach tab and lesson decks, and decide when decks go live.",
         "Side tasks for decks, done when a deck needs them (not before): more slide pieces (place value table, number line, area model, counters, algebra tiles, prime factor tiles), Depth banks and fixed-question builders for tools that lack them. `npm run deck -- preflight <tool>` shows what a tool is missing."
        ]
-      }
-     ]
-    },
-    {
-     "title": "Where to read more",
-     "level": 2,
-     "blocks": [
+      },
       {
        "t": "p",
-       "s": "`docs/reference/decks.md`, `docs/design/LESSONS.md`, `docs/reference/depth-teach-lessons.md`, `specs/decks/`."
+       "s": "**Where to read more (older notes)** `docs/reference/decks.md`, `docs/design/LESSONS.md`, `docs/reference/depth-teach-lessons.md`, `specs/decks/`."
+      },
+      {
+       "t": "p",
+       "s": "**From `deck-folders.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** Decks in a file-explorer structure: folders inside folders, to a sensible depth, for the Decks page's two views (By class and By topic), instead of a fixed two-level strand list and a fixed class list. A deck can sit in several folders (like a shortcut; the deck is never copied). One folder engine and one explorer screen serve both views. Decks themselves are never touched by filing, so Harry's decks, their links and their published copies are not disrupted. Decided with Harry, 2026-11-24. All four steps are built."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "2026-11-24, **step 1 (merged, PR 164):** the folder engine (`api/_folders.ts`, tables `maths.deck_folders` and `maths.deck_folder_items`, a `class` and a `topic` tree) and By class running on it. The class tree is seeded once with Harry's years and classes. By class is signed-in only and the default view. A deck's made date is new (`maths.decks.created_at`).",
+        "2026-11-24, **step 2 (merged, PR 164):** the explorer screen: a breadcrumb trail, subfolder tiles beside the deck cards, any depth (capped at 6), New folder, rename, reorder, Move into…, delete (a folder's decks go up to its parent and its subfolders move up a level; no deck is deleted), and drag a deck card or a folder onto a folder tile or a breadcrumb. Rules live in `applyFolderOp` and are tested. A touch screen uses Move into…; a phone browses only.",
+        "2026-11-24, **step 3 (on its branch, not merged):** By topic runs on the same explorer. The existing strands, topics and filing are copied once into the `topic` tree (same ids and order; decks carrying a strand but unfiled are filed under it; the old `deck_categories` and `deck_filing` tables are left in place, no longer read). The old categories code, API reads and writes, Manage categories controls and their tests are removed. New with this step: a **Not filed** tile (so a deck in no folder is always reachable), a read-only **public** explorer for signed-out visitors (published decks, topic tree only), the editor's About the deck as folder checklists for both trees, the dashboard's deck list filtering by topic folder, the `deck` CLI's `categories` and `file` commands on folders, and a brand-new deck filed under the strand it carries on its first save. The New deck / Slide library / Check for changes toolbar is back on the signed-in page (it had been missing from the By class view).",
+        "2026-11-25, **step 4, the list view (merged, PR 169):** a plain **list view** is the default for a folder's decks (title, band tag, slides, made, edited, published; click a column heading to sort), with the preview cards kept as a toggle. Folders are rows in the list, and the list reads no slide pictures. The band is the existing lesson pitch.",
+        "2026-11-25, **step 4, search (on its branch, not merged):** search across every deck (title or summary; results show each deck's folder; matching folders as chips; also for the signed-out view, published decks only), using the same list and sorting. The two step 4 branches were reconciled on 2026-11-25: one `editedAt` field, one sort, one list view."
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        "2026-11-25, **placing a deck in two places (on the branch, not merged):** the \"Add a deck…\" dropdown is gone. A drag always moves a deck; **Repeat** on a deck starts a placing mode where the folders are browsed and **Place here** adds the second place (one deck in several folders, not a copy). The tree reads no longer carry a list of every deck's title."
+       ]
+      },
+      {
+       "t": "ul",
+       "items": [
+        "2026-11-30, **drag destinations:** dragging a deck opens a list of destinations in the current tree. Decks can move from Not filed to any folder and back from any folder. Drops on a folder keep other placements. Drops on Not filed clear all placements in that tree."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Once By topic has been used for a while:** drop the old `maths.deck_categories` and `maths.deck_filing` tables and the migration that reads them.",
+        "**Possible:** a New deck made inside the open folder files itself there; reorder decks by hand inside a folder; filter by band; search inside slide text."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Where to read more (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`docs/reference/decks-building.md` (\"Decks in folders\")",
+        "`docs/FEATURES.md` (\"Decks in folders\")"
+       ]
       }
      ]
     }
@@ -1501,9 +1242,9 @@
   {
    "id": "depth",
    "title": "Depth",
-   "status": "rolling out",
-   "measure": "depth",
-   "updated": "2026-11-15",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-05",
    "sections": [
     {
      "title": "Intention",
@@ -1511,14 +1252,84 @@
      "blocks": [
       {
        "t": "p",
-       "s": "A bank of fixed, hand-written questions a teacher dips into by purpose (diagnose, explain, extend) and level, instead of a rigid slide deck."
+       "s": "A bank of fixed, hand-written questions a teacher dips into by purpose (diagnose, explain, extend) instead of a slide deck."
       }
      ]
     },
     {
-     "title": "Progress",
+     "title": "Decisions and rules",
      "level": 2,
      "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Depth items are written by hand, never generated.",
+        "Each wrong answer names the mistake behind it.",
+        "The question never moves when the answer shows.",
+        "Speakers come from the named cast; Feathers the owl is a mascot only.",
+        "Never put three Depth slides in a row in a deck."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Routines",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Writing a bank: use the Depth spec template, one item at a time, then Harry reviews the wording."
+      }
+     ]
+    },
+    {
+     "title": "Tasks",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Harry reviews the live banks for wording and missing mistakes.",
+        "Re-level the Significant Figures bank.",
+        "A printable hinge-question sheet."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Where to read more",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`docs/reference/depth-teach-lessons.md`, `docs/design/CAST.md`, `specs/depth/`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Banks live: Order of Operations, Rounding, Sig. Figs, Speed Distance Time, Indices, Estimation, Ratio Sharing."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**From `depth.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** A bank of fixed, hand-written questions a teacher dips into by purpose (diagnose, explain, extend) and level, instead of a rigid slide deck."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)**"
+      },
       {
        "t": "ul",
        "items": [
@@ -1526,13 +1337,11 @@
         "A cast of eight named speakers, and Feathers the owl as a mascot only (no speech bubbles, no teacher notes, since 2026-11-01). One shared `DepthSlide` draws a card the same on the tool page and on a deck slide: the question never moves when the answer is shown, the level label stays top-left, speakers alternate left and right, one type scale. A card can be opened and tweaked in a deck (**Edit card**, or **Edit in a deck** from the tool's Depth section); the retired `teacherNote` / `prompt` / `takeaway` fields are gone from every bank.",
         "Banks live: Order of Operations, Rounding (with a number-line scaffold), Identify Sig. Figs, Speed Distance & Time (all four tabs), Indices. Estimation has a bank used by its deck. Ratio Sharing (2026-11-15): 15 items in three levels on the ideas (sharing a total, a known share or a difference, choosing and three parts), ten `sharing-…` misconception tags, the cards used as the discussion slides of the Sharing in a Ratio deck."
        ]
-      }
-     ]
-    },
-    {
-     "title": "Next steps",
-     "level": 2,
-     "blocks": [
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)**"
+      },
       {
        "t": "ul",
        "items": [
@@ -1541,27 +1350,21 @@
         "Add a Depth section to the tool spec template, and write a bank as each tool passes its review.",
         "A printable hinge-question sheet from a chosen set of items."
        ]
-      }
-     ]
-    },
-    {
-     "title": "Where to read more",
-     "level": 2,
-     "blocks": [
+      },
       {
        "t": "p",
-       "s": "`docs/reference/depth-teach-lessons.md`, `docs/design/CAST.md`, `docs/design/templates/DEPTH_SPEC_TEMPLATE.md`, `specs/depth/`."
+       "s": "**Where to read more (older notes)** `docs/reference/depth-teach-lessons.md`, `docs/design/CAST.md`, `docs/design/templates/DEPTH_SPEC_TEMPLATE.md`, `specs/depth/`."
       }
      ]
     }
    ]
   },
   {
-   "id": "further-mechanics",
-   "title": "Further Mechanics (AQA 7367 MA–ME)",
-   "status": "building (Dimensional Analysis, Work Done, Energy, Power and Elastic Strings are live on the hub; flashcards are live; reviews and later passes remain)",
+   "id": "exam-style-questions",
+   "title": "Exam-style questions",
+   "status": "",
    "measure": "",
-   "updated": "2026-11-25",
+   "updated": "2026-12-05",
    "sections": [
     {
      "title": "Intention",
@@ -1569,115 +1372,176 @@
      "blocks": [
       {
        "t": "p",
-       "s": "A place for every chapter of the AQA Further Maths mechanics option (MA Dimensional analysis, MB Momentum and collisions, MC Work, energy and power, MD Circular motion, ME Centres of mass and moments), built on the specification, so that teachers can practise exactly what the A-level and AS papers examine. The questions are a mix: generators for the skills that vary by numbers (as in the maths tools) and exam-style chains of parts, a picture per part, a mark scheme and stepped working (as in the Decision tools). The current spec only has about eight years of papers, so each statement is linked back to the legacy AQA M1 to M3 papers (and Edexcel M3 and M4 as extra material), which are a much deeper bank to take question shapes from."
-      },
-      {
-       "t": "p",
-       "s": "The space is Developing-tools only until a chapter is ready; a chapter goes live on its own when its tool does."
+       "s": "Every tool that is ready for exams should offer real exam-style questions: a chain of parts with marks, a model answer, a mark scheme and a picture for each part. This playbook is where we say what that means across the site."
       }
      ]
     },
     {
-     "title": "Progress",
+     "title": "Decisions and rules",
      "level": 2,
      "blocks": [
       {
        "t": "ul",
        "items": [
-        "2026-11-25. **The hub page was redesigned** (shared with Decision Maths): one card per tool with its skills as plain rows and the specification it covers underneath, A2 on its own line, a \"Not built yet\" card for uncovered statements, and the older-papers links hidden (`SHOW_OLDER_PAPERS`). The legacy M2 / D1 labels sit in a Developing-tools-only drawer until the older specification is built out as its own part.",
-        "2026-11-22. **All four Work, Energy and Power tools are live on the hub** (`enabled: false` removed at Harry's request, before his own review). The review, a real phone, tablet and printer check and the dashboard Review status are still to do and now matter more: they are checks on live tools.",
-        "2026-11-22. **The remaining MC gaps are built.** Energy bars (D14) as an optional working picture in Energy and Elastic; Elastic gained a smooth slope, two strings to two fixed points (A2) and a Show That switch; Force and Speed gained a train with coaches and, at A2, work and power from vectors (S63). What remains for MC: Depth and Teach material, calibration, the real phone / tablet / printer check, review and go-live, and the exam-style pass.",
-        "2026-11-22. **Gaps closed in Work Done and Energy.** Several Forces has the slope setting (S97), Variable Force has a stopping-distance ask (a quadratic, a cube root or the cubic solved numerically: S69), and the Work-Energy Principle has a rough slope with friction (A2, including projection up it and finding μ) and the pulley case. Still open: energy-bar pictures (D14), printing, calibration, Depth and Teach material.",
-        "2026-11-22. **Elastic Strings and Springs (MC4, MC6) built, behind Developing-tools mode** (`/elastic-strings`): Hooke's Law, Elastic Potential Energy and Elastic Energy Problems on `DecisionShell`; `elastic` stays one sub-tool (its Setting pool has three values: smooth table, dropped on a string, rough table at A2). Acceptance examples reproduced and every answer re-derived in `src/tests/elastic.test.ts`. Not done: two strings to two points A and B (A2 resolving), a slope or rope in the elastic problems, \"show that\", energy-bar pictures. All four MC tools are now built.",
-        "2026-11-22. **Power (MC7) built, behind Developing-tools mode** (`/power`): Average Power, Force and Speed, Power on a Slope (A2) and Power from Motion Data on `DecisionShell`. Harry confirmed D1 to D7 as built. Acceptance examples reproduced and every answer re-derived in `src/tests/power.test.ts`. Not done: a train with coaches, the vector-displacement work (S63), printing, go-live. Next tool: Elastic strings and springs (MC4, MC6).",
-        "2026-11-21. **Energy (MC2, MC3) built, behind Developing-tools mode** (`/energy`): Kinetic and Potential Energy, Work-Energy Principle, Conservation of Energy, on `DecisionShell` with the mechanics diagrams. Acceptance examples reproduced and every answer closed against its energy equation in `src/tests/energy.test.ts`. Not done: the pulley case, A2 friction on a slope, energy-bar pictures. Next tool: Power (MC7), then Elastic strings and springs (MC4, MC6).",
-        "2026-11-21. **Work Done (MC1, MC5) built, behind Developing-tools mode** (`/work-done`): five sub-tools (Force and Distance, Work and Gravity, Force at an Angle (A2), Several Forces, Variable Force) on `DecisionShell`, drawn with the mechanics diagram system and written working; the hub's MC1 and MC5 buttons now point at it. Every acceptance example of the brief is reproduced and every answer re-derived in `src/tests/workDone.test.ts`. Not done: the S97 slope setting and the S69 cubic, a stopping-distance ask, Harry's go-live review. Next tool: Energy (MC2, MC3, MC6 conservation and work-energy).",
-        "2026-11-21. **Flashcards are live in the hub** (Revision): `/further-maths-flashcards`, the Work, Energy and Power set, in four decks (Formulas, Definitions, Implications, Common mistakes) with three piles shown on each, a card that turns over and two ratings (Not yet, Got it); piles kept on the device. The mechanics diagram system (fifteen templates) is built in `src/shared/mechanics/` but no tool uses it yet.",
-        "2026-11-20. **Work, Energy and Power (MC) planned, nothing built.** 109 question styles from the textbook and its AQA past-paper questions are tagged by skill in `specs/corpus/mechanics-mc-question-styles.md`; `specs/further-mechanics-mc.md` is the draft programme brief (four tools, fifteen sub-tools, the shared mechanics library, the AS / A2 Course setting, exam chains as phase 2) and `docs/architecture/MECHANICS_DIAGRAMS_PLAN.md` plans the diagram system (one scene model, fifteen templates). Seven decisions are waiting for Harry (brief, section 2.2).",
-        "2026-11-16. Hand-selected printing: Dimensional Analysis uses the shared saved-question basket for skills and exam questions. Worksheet mode and random batch generation removed from DecisionShell; only questions explicitly saved with the pin are printed.",
-        "2026-11-06. The specification is in the repo as data: `specs/exam/spec/aqa-mechanics.md` (25 statements quoted from AQA 7367 and, for the AS column, 7366) and the page `src/tools/FurtherMechanics/` at `/further-mechanics` (dev-gated), which shows each chapter's statements, their AS or A2 status, the printed formulae, the legacy module each came from and the question banks found for it.",
-        "AS or A2 is settled from the spec (the same codes in both): ME and MD4 to MD6 are A2 only; the rest is in AS. MB1 to MB3 and MC7 are \"resolving not required\" at AS, and MC1 has no Fd cos θ at AS, so those chapters carry an AS and an A2 version of the same statement.",
-        "The Gemini legacy map was checked against the AQA M1 to M3 combined papers. M1 to M3 hold up with a few changes (vertical circles, variable-force work and centres of mass by integration are in M2, not M4; impulse is in M3). Nothing assigned to M4 or M5 could be checked.",
-        "2026-11-13. **Dimensional Analysis (MA) is built** as the pilot of the whole route, on `DecisionShell` with the written working as its picture (the page a student would write, building a line at a time beside the steps that explain it) (`DecisionProblem.network` is now optional, so a non-network tool carries its own data field): three skill tools (Find the dimensions, Check consistency, Find the powers; the last runs in letters, with named quantities or in ~19 worded situations) and six exam-style chains plus a mixed one, with tests that re-derive every answer independently. Still Developing-tools only (`enabled: false`). Brief: `specs/dimensional-analysis.md`. The hub page now shows the chapter's tool, its exam card and its practice chips (the same layout as Decision Maths).",
-        "2026-11-14. **Dimensional Analysis audited four ways and fixed** (accuracy, structure and design, ease of use, pitch): given quantities are never asked, g is always tagged, dimensionless things are stated, angle and trig are questions, builds fold into one step with a chevron, exam mark splits follow the papers, named and cannot-work powers questions come from real situations, ten more situations, trig consistency formulas, 40px touch targets and keyboard steps. On a phone it is one open scrolling page; the Decision diagram tools got a clean full-screen working view. Still `enabled: false`: it needs a look on a real phone and printer, then Harry's decision. Shell question settled: **`DecisionShell`**, with the written working as the picture and `renderSolution` for the phone page.",
-        "Work Done and Energy are the only other chapter tools so far."
+        "An exam question is a chain of parts shown one at a time, printed as a paper and then a mark scheme.",
+        "Parts come from a shared library and are put together by recipes. Nobody writes a part inside a chain.",
+        "Every exam question is based on real past-paper questions, tagged in `specs/corpus/`.",
+        "A checker re-works every answer before a tool goes live.",
+        "Printing is by hand-picked questions only. There is no random worksheet of exam questions."
        ]
       }
      ]
     },
     {
-     "title": "Proposed structure",
+     "title": "Routines",
      "level": 2,
      "blocks": [
       {
        "t": "p",
-       "s": "One tool per chapter, each with a sub-tool per cluster of statements. This is the starting shape, to be argued with before anything is built."
-      },
-      {
-       "t": "table",
-       "head": [
-        "Tool",
-        "Statements",
-        "Sub-tools (draft)",
-        "AS / A2"
-       ],
-       "rows": [
-        [
-         "Dimensional Analysis",
-         "MA1, MA2",
-         "Find dimensions and check consistency · Predict a formula (find the powers)",
-         "AS"
-        ],
-        [
-         "Momentum and Collisions",
-         "MB1 to MB4",
-         "Conservation of momentum · Restitution and impacts with a smooth surface · Impulse (constant force) · Impulse of a variable force",
-         "AS and A2: resolving is the A2 layer"
-        ],
-        [
-         "Work, Energy and Power",
-         "MC1 to MC7",
-         "Work, GPE, KE and the work-energy principle · Elastic strings and springs (Hooke, EPE) · Work by a variable force · Power",
-         "AS and A2: Fd cos θ and resolving are the A2 layer"
-        ],
-        [
-         "Circular Motion",
-         "MD1 to MD6",
-         "Angular speed, speed and acceleration · Vectors in circular motion · Conical pendulum · Vertical circles",
-         "MD1 to MD3 AS; MD4 to MD6 A2"
-        ],
-        [
-         "Centres of Mass and Moments",
-         "ME1 to ME6",
-         "Particles and composite bodies · By integration (laminas, solids of revolution) · Sliding and toppling · Equilibrium, moments and couples",
-         "A2"
-        ]
-       ]
-      },
-      {
-       "t": "p",
-       "s": "Legacy source for each statement is in the page (M1 for straight-line momentum; M2 for most of work, energy, circles, centres of mass and equilibrium; M3 for dimensions, restitution and impulse)."
+       "s": "**Building exam questions for a tool** (a first draft: Harry to correct) 1. Tag the real past-paper questions in a corpus file for the tool. 2. Write the parts and recipes, and check the first questions by hand. 3. Add checks that re-work each answer, then look at it on a phone, tablet and laptop. 4. Add a go-live tick, remove `enabled: false`, and tell Harry where to see it."
       }
      ]
     },
     {
-     "title": "Next steps",
+     "title": "Tasks",
      "level": 2,
      "blocks": [
       {
+       "t": "ul",
+       "items": [
+        "Move Critical Path onto the parts library and recipes.",
+        "Exam questions for Minimum Spanning Tree, then Route Inspection and Travelling Salesperson (tag the corpus first).",
+        "Mixed Strategies: check its answers, then decide how game theory fits exam parts.",
+        "Further Mechanics exam-style questions, built from the real past papers.",
+        "A go-live checklist per tool."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Where to read more",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`docs/architecture/DECISION_SHELL_PLAN.md`",
+        "`specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Network Flows has the full pattern (parts library, recipes, Explain and justify, two-figure questions).",
+        "Critical Path has 11 exam chains but is not yet on the parts and recipes pattern; its exam page is `/cpa-exam`, a thin page over those chains, meant to grow into a whole-paper tool.",
+        "Minimum Spanning Tree is live as skill practice only. Travelling Salesperson, Route Inspection and Mixed Strategies are dev-gated with no exam chains.",
+        "DecisionShell uses single-question practice and hand-selected basket printing only (2026-11-16).",
+        "After those: Dijkstra, Route Inspection extras, best lower bound over every vertex for TSP."
+       ]
+      },
+      {
        "t": "p",
-       "s": "State at 2026-11-22: Dimensional Analysis (MA), Work Done (MC1, MC5), Energy (MC2, MC3), Power (MC7) and Elastic (MC4, MC6) are all live; flashcards for MC and the hub changes are live on merge. What is left, in order:"
+       "s": "**From `decision-exam-questions.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** Exam-style questions are the shape every Decision tool should end up with. A question is an exam chain of parts (intro, marks, minutes, model answer, mark scheme, stepped working behind the (?), a picture per part) composed from a parts library and recipes, shown one part at a time and printed as paper then mark scheme. For the three Decision tools that are not live it is also the route to go-live."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)**"
       },
       {
        "t": "ul",
        "items": [
-        "**Harry's review of Work Done, Energy, Power and Elastic** (D1 to D7 of `specs/further-mechanics-mc.md` were confirmed by Harry on 2026-11-22; the tools went live the same day, before the review), a real phone / tablet / printer check and the dashboard Review status.",
-        "**Small known roughnesses.** The angle diagram's `F cos θ` and `F sin θ` labels sit oddly at small angles (the generator only draws 10° and above); the Several Forces picture of a road that falls swaps the A and B names on the rising-slope template to fake the direction (see the comment in `workDone/several.ts`); kinetic-energy-only questions in Energy have no picture (display `hidden`). In Power, the force diagram of Power on a Slope is crowded where the resistance lies over the weight's down-slope component (the diagram template draws both at true direction); a smaller diagram or offset labels would fix it. A proper falling-slope option and a velocity-and-body picture would fix these.",
-        "**Gaps inside the built tools.** All the gaps found in the brief are built (2026-11-22). Both: calibration of the level ladders (R25, R26), the Depth and Teach material (the brief's section 7).",
-        "**The MC tools are all built, with their gaps.** A rope in the elastic problems (a string that goes slack) is not a separate case. The corpus (`specs/corpus/mechanics-mc-question-styles.md`) and the brief (§5.9 onwards) say what each holds.",
-        "**Exam-style questions for MC**, a separate pass built from the real past papers (not started).",
-        "**The other chapters:** MB Momentum and collisions, MD Circular motion, ME Centres of mass and moments, each from the textbook and the spec as MC was; flashcard sets for each; flashcard printing.",
-        "**Hub tidying (optional):** remove the legacy tags and \"How the legacy map was checked\" panel (shared with Decision Maths); M4 and M5 legacy mapping still unverified. (The \"Exam-style questions\" tile name and the MC2 / MC3 double listing were done 2026-11-22.)"
+        "2026-11-16. DecisionShell now uses single-question practice and hand-selected basket printing only. Worksheet mode and random batch generation removed, including for Dimensional Analysis; saved exam chains retain their papers and mark schemes.",
+        "Decided 2026-10-26. Network Flows has the full pattern (parts library, recipes, Explain and justify, two-figure questions, Practice and Worksheet).",
+        "Critical Path Analysis has 11 exam chains but is not yet on the parts and recipes pattern.",
+        "Minimum Spanning Tree is live as skill practice only. Travelling Salesperson, Route Inspection and Mixed Strategies are dev-gated with no exam chains.",
+        "Paper questions are tagged as part chains in `specs/corpus/<tool>.md` and checked by a corpus test."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Move CPA onto the parts library and recipes.",
+        "Exam chains for Minimum Spanning Tree, then Route Inspection and Travelling Salesperson (corpus tagged first).",
+        "Mixed Strategies: an answer check and review, then exam parts (decide whether game theory shares the recipes or only the exam view).",
+        "A go-live checklist per tool: exam chains, corpus, validators that re-derive each answer, phone / tablet / laptop check, then remove `enabled: false`.",
+        "After those: Dijkstra, Route Inspection extras, best lower bound over every vertex for TSP."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Where to read more (older notes)** `docs/architecture/DECISION_SHELL_PLAN.md`, `specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "further-discrete",
+   "title": "Further Discrete",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-05",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "The A-Level Decision Maths tools (linear programming, critical path, resource levelling and the rest) should feel like one set: same layout, same options, same way into exam questions."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Each tool teaches one skill with a single row of tabs and only its own options.",
+        "Old links keep working: they are redirected to the right new tool.",
+        "Questions are checked against an independent solver before a tool goes live.",
+        "Every tool is checked on phone, tablet and laptop."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Routines",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Building or changing a Decision tool follows the exam-style questions playbook, then the viewports routine."
+      }
+     ]
+    },
+    {
+     "title": "Tasks",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Linear Programming: try the sub-tools with a class, check the print on a real printer, then go live.",
+        "Critical Path: decide what the exam page should become.",
+        "Resource levelling: check the new steps on a phone and tablet, then merge the branch.",
+        "Attach the resource-levelling lesson deck to the new Cascade Charts tool (Harry's call)."
        ]
       }
      ]
@@ -1687,83 +1551,38 @@
      "level": 2,
      "blocks": [
       {
-       "t": "p",
-       "s": "The MC plan: `specs/further-mechanics-mc.md` (the programme brief), `specs/corpus/mechanics-mc-question-styles.md` (the running list of question styles) and `docs/architecture/MECHANICS_DIAGRAMS_PLAN.md` (the diagrams). `specs/exam/spec/aqa-mechanics.md` (the statements, the AS column and the legacy-map check), `src/tools/FurtherMechanics/mechanicsSpec.ts` (the data behind the page), `docs/playbooks/decision-exam-questions.md` and `docs/architecture/DECISION_SHELL_PLAN.md` (the exam-chain pattern), `specs/corpus/network-flows.md` (a tagged corpus), `docs/reference/pictures.md`."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "layered-question-options",
-   "title": "Layered Question Options popover",
-   "status": "idea",
-   "measure": "",
-   "updated": "2026-10-28",
-   "sections": [
-    {
-     "title": "Intention",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Split the options popover into layers (what is asked, the numbers, notation, method, the answer, support) so a teacher meets a few groups first and opens the rest on demand."
+       "t": "ul",
+       "items": [
+        "`docs/architecture/DECISION_SHELL_PLAN.md`",
+        "`specs/resource-levelling.md`, `specs/cpa-skill-tools.md`"
+       ]
       }
      ]
     },
     {
-     "title": "Progress",
+     "title": "For agents",
      "level": 2,
      "blocks": [
       {
-       "t": "p",
-       "s": "Not started. The six tools with 13 to 20 options (Rounding, Comparing & Ordering, Binomial Expansion, File Sizes, Speed Distance Time, Order of Operations) are covered for now by tabs inside the popover (2026-10-27, tested by `qoTabs.test.ts`)."
-      }
-     ]
-    },
-    {
-     "title": "Next steps",
-     "level": 2,
-     "blocks": [
+       "t": "ul",
+       "items": [
+        "Critical Path Analysis was split into four skill tools plus an exam page (`/cpa-networks`, `/cpa-times`, `/cpa-changes`, `/cpa-charts`, `/cpa-exam`). Shared code is `src/shared/decision/CpaTool.tsx`, `cpaHomes.ts`, `cpaGenerate.ts`. The map of old tab to new tool is `cpaHomes.ts`.",
+        "Linear Programming, Resource levelling and Critical Path notes below are the old pathway files, kept whole.",
+        "The `resource-levelling` lesson deck still names the old tool; to attach it change `tool` and `toolPath` to `cpa-charts` and its path."
+       ]
+      },
       {
        "t": "p",
-       "s": "Revisit once those tools' options have been regrouped into the six groups during each tool's review."
-      }
-     ]
-    },
-    {
-     "title": "Where to read more",
-     "level": 2,
-     "blocks": [
+       "s": "**From `linear-programming.md`**"
+      },
       {
        "t": "p",
-       "s": "`docs/reference/options-and-calibration.md`."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "linear-programming",
-   "title": "Linear Programming (Decision Maths, chapter DD)",
-   "status": "building",
-   "measure": "",
-   "updated": "2026-11-29",
-   "sections": [
-    {
-     "title": "Intention",
-     "level": 2,
-     "blocks": [
+       "s": "**Intention (older notes)** Question generators for AQA 7366 / 7367 section DD: formulating a constrained optimisation problem (DD1), solving it graphically (DD2), the simplex algorithm with slack variables (DD3, A-level) and interpreting a tableau (DD4, A-level). Built like the Mechanics tools: single-skill sub-tools on `DecisionShell`, an independent re-derivation of every answer, exam-style questions as a separate later pass from real past papers. DF6 (a game as a linear programme) is planned with the game theory chapter."
+      },
       {
        "t": "p",
-       "s": "Question generators for AQA 7366 / 7367 section DD: formulating a constrained optimisation problem (DD1), solving it graphically (DD2), the simplex algorithm with slack variables (DD3, A-level) and interpreting a tableau (DD4, A-level). Built like the Mechanics tools: single-skill sub-tools on `DecisionShell`, an independent re-derivation of every answer, exam-style questions as a separate later pass from real past papers. DF6 (a game as a linear programme) is planned with the game theory chapter."
-      }
-     ]
-    },
-    {
-     "title": "Progress",
-     "level": 2,
-     "blocks": [
+       "s": "**Progress (older notes)**"
+      },
       {
        "t": "ul",
        "items": [
@@ -1906,13 +1725,11 @@
        "items": [
         "2026-11-30 (Simplex practical options). Is it practical? gives the fractional optimum on every question. Solve a problem can ask the practical follow-up at all three levels, with Mixed or Always Fractional under Optimum."
        ]
-      }
-     ]
-    },
-    {
-     "title": "Next steps",
-     "level": 2,
-     "blocks": [
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)**"
+      },
       {
        "t": "ul",
        "items": [
@@ -1923,13 +1740,11 @@
         "Read the AQA 7367/3D examiner reports in full for the misconceptions to name in the working (before the exam-style pass).",
         "Fill the Decision hub's DD chapter card (its `toolIds` is empty) when the first sub-tool is built."
        ]
-      }
-     ]
-    },
-    {
-     "title": "Where to read more",
-     "level": 2,
-     "blocks": [
+      },
+      {
+       "t": "p",
+       "s": "**Where to read more (older notes)**"
+      },
       {
        "t": "ul",
        "items": [
@@ -1945,32 +1760,85 @@
       {
        "t": "p",
        "s": "`specs/linear-programming.md`, `specs/linear-programming-tools.md`, `specs/linear-programming-formulate.md`, `specs/corpus/linear-programming-styles.md`, `specs/exam/spec/aqa-discrete.md`, `docs/architecture/DECISION_SHELL_PLAN.md`, `specs/further-mechanics-mc.md` (the model brief)."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "resource-levelling",
-   "title": "Resource histogram and resource levelling",
-   "status": "building",
-   "measure": "",
-   "updated": "2026-11-25 (what props up the fewest workers; three moves; balanced drops; spinner)",
-   "sections": [
-    {
-     "title": "Intention",
-     "level": 2,
-     "blocks": [
+      },
       {
        "t": "p",
-       "s": "Rework the A-Level **Resource histogram** and **Resource levelling** tabs of the Critical Path tool so that they only generate questions students could reasonably meet in an exam, and so that the levelling walkthrough teaches a method that finds the true minimum (quick sums and one ranked list) with a developing picture. Full design: `specs/resource-levelling.md`."
-      }
-     ]
-    },
-    {
-     "title": "Progress",
-     "level": 2,
-     "blocks": [
+       "s": "**From `critical-path-split.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** Critical Path Analysis is one tool with 26 sub-tools. Its top is a collapsible panel of picture tiles with two filter switches (AS / A-level, Skills / Exam style), built before the Decision Maths hub existed, and it pushes the question off a laptop screen. Split it into four skill tools by specification statement, each with a single row of tab pills and only its own Question Options. The hub (DE chapter) does the choosing. The multi-part exam chains leave the tools and are opened from the hub."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Tool",
+        "Tabs",
+        "Spec"
+       ],
+       "rows": [
+        [
+         "Activity Networks",
+         "Network from a table, Table from a network",
+         "DE1"
+        ],
+        [
+         "Times, Float and Critical Paths",
+         "Forward pass, Backward pass, Full analysis, Float and critical paths, Missing time",
+         "DE2, DE3"
+        ],
+        [
+         "Changes and Reasoning",
+         "Delays and changes, Explain and justify, Which to shorten, Limits of the model",
+         "DE4"
+        ],
+        [
+         "Cascade Charts and Resources (A-level)",
+         "Cascade chart, Resource histogram, Resource levelling, Worker allocation",
+         "DE5, DE6"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Decided with Harry (2026-11-26): the shared generators and solver stay as they are; old `/critical-path?tool=...` links redirect to the right new tool and tab; exam questions are opened from the hub for now (a thin exam page over the existing chains), with a proper exam-paper tool as the eventual aim."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "2026-11-26: design agreed; current layout reviewed at laptop and phone size.",
+        "2026-11-26 (chunk 1): `CriticalPathHomes.ts` (the map of old tab to new tool) and `cpaRedirect`, with `criticalPathSplit.test.ts`.",
+        "2026-11-26 (chunk 2): **Times, Float and Critical Paths** (`/cpa-times`, `CpaTimes.tsx`) is live on the hub. The old tool's component is now `CpaTool` in `CriticalPath.tsx`, which takes a `home` (its tabs; a row of pills instead of the topic chooser; no Course or Practice switch; only the options those tabs use), so the remaining tools are a few lines each. `CPA_LIVE` in `CriticalPathHomes.ts` lists the new tools that exist: a tab that has moved opens its new tool from an old link; the other tabs stay in the old tool until their chunk. The hub's DE links for the moved tabs point at the new tool.",
+        "2026-11-26 (chunk 3): **Activity Networks** (`/cpa-networks`, `CpaNetworks.tsx`) is live on the hub, built the way the chunk 2 note describes. Print templates now show only on tools that draw charts.",
+        "2026-11-26 (chunk 4): **Changes and Reasoning** (`/cpa-changes`, `CpaChanges.tsx`) is live on the hub: four tabs in one row, AS and A-level together.",
+        "2026-11-26 (chunk 5): **Cascade Charts and Resources** (`/cpa-charts`, `CpaCharts.tsx`) is live on the hub. Every skill tab has moved; `/critical-path` now holds only the exam-style chains.",
+        "2026-11-26 (chunk 6): **Critical Path Exam Questions** (`/cpa-exam`, `CpaExam.tsx`): the eleven chains, picked from a chooser in two groups (AS, A-level) with no Course or Practice switch; the hub's DE exam card opens it. **The old tool is retired:** its code moved to `src/shared/decision/` (`CpaTool.tsx`, `cpaHomes.ts`, `cpaGenerate.ts`, `cpaAsync.ts`, `cpa.worker.ts`), its registry entry is gone, and `/critical-path` is a redirect route in `App.tsx` (`cpaRedirect`) that sends any old link to the tool and tab it names. `CpaTool` now needs a `home`; the old Course and Practice options and the all-in-one chooser are deleted. The dashboard facts read each wrapper together with `CpaTool.tsx` and count only that tool's tabs (`scripts/toolFacts.mjs`)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)** Rounding up after the merge (Harry asked for these to be noted, 2026-11-26): 1. **The exam side needs more work** (Harry). The exam page (`/cpa-exam`) is a thin page over the eleven existing chains; what to change is still to be decided. It is meant to grow into an exam-paper tool (a whole paper, mixed chains). See also `docs/playbooks/exam-style-questions.md`. 2. **The `resource-levelling` lesson deck is left unattached** (Harry's decision). Its data still names the old tool (`tool: critical-path`, `toolPath: /critical-path`), so Cascade Charts and Resources does not list it and its link goes through the redirect to Activity Networks (it names no tab), not to levelling. To attach it: change both fields to `cpa-charts` and `/cpa-charts` in `src/decks/data/resource-levelling.json` and in the shared copy (`npm run deck`). 3. **Dashboard Review notes** for the five tools (Activity Networks, Times Float and Critical Paths, Changes and Reasoning, Cascade Charts and Resources, Critical Path Exam Questions), through the dashboard notes API (`AGENTS.md`). 4. **Phone and tablet look** by eye: Changes and Reasoning and Cascade Charts and Resources on a phone; the exam page on a phone and a tablet. (The shell smoke check passes for all five.) 5. **Handoff block** \"split Critical Path Analysis into four skill tools\": delete once merged. Then delete this pathway file when items 1 to 4 are settled, with a summary in the Build Log (the Build Log block for the split is written)."
+      },
+      {
+       "t": "p",
+       "s": "**Where to read more (older notes)** `src/shared/decision/CpaTool.tsx`, `cpaHomes.ts`, `cpaGenerate.ts`, `src/tools/Decision/decisionSpec.ts`; `docs/playbooks/further-discrete.md`; `docs/playbooks/exam-style-questions.md`; `docs/architecture/DECISION_SHELL_PLAN.md`."
+      },
+      {
+       "t": "p",
+       "s": "**From `resource-levelling.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** Rework the A-Level **Resource histogram** and **Resource levelling** tabs of the Critical Path tool so that they only generate questions students could reasonably meet in an exam, and so that the levelling walkthrough teaches a method that finds the true minimum (quick sums and one ranked list) with a developing picture. Full design: `specs/resource-levelling.md`."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)**"
+      },
       {
        "t": "ul",
        "items": [
@@ -1993,13 +1861,11 @@
         "2026-11-12: **Lesson deck** `resource-levelling` (8 slides, plain English, LFT given in the quick-sum table; shared copy in Neon, repo backup `src/decks/data/resource-levelling.json`, plan `specs/decks/resource-levelling.md`): the problem, the quick sum and why it helps, working out quick sums, trying the smallest, the routine, a try that leaves another clash and exam technique. Practice is on the generator. Also recorded in the spec: Q2-type queue questions are heuristic and have no question style.",
         "2026-11-12: **Write it up removed; list of options is a tab.** The final step no longer shows a written write-up card. The list of options moved out of a card under the step text (which changed height from step to step) into a tab beside the network, cascade chart, floats and quick sums, so the steps panel and the picture keep their heights. The printed answer sheet keeps the answer, the quick sums and the tries."
        ]
-      }
-     ]
-    },
-    {
-     "title": "Next steps",
-     "level": 2,
-     "blocks": [
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)**"
+      },
       {
        "t": "ul",
        "items": [
@@ -2008,7 +1874,71 @@
         "\"Last start\" is still a selectable wording at levelling Level 3 (the shell cannot hide one choice by level); it asks for the time there.",
         "Print basket: questions can be saved and printed later, on this device or by link (`printBasket.ts`).",
         "Printing: question and answer sheets exist for the histogram and levelling tabs (one question per A4 page); several questions per sheet and squared-paper histograms are not built.",
-        "Later, via `docs/playbooks/decision-exam-questions.md`: a CPA corpus file and levelling exam parts on the new engine (the exam-style chains still use the older levelling question; plan in the spec; not a priority)."
+        "Later, via `docs/playbooks/exam-style-questions.md`: a CPA corpus file and levelling exam parts on the new engine (the exam-style chains still use the older levelling question; plan in the spec; not a priority)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Where to read more (older notes)** `specs/resource-levelling.md` (start with \"As built\"), `specs/cpa-skill-tools.md`, `specs/exam/critical-path-analysis.md`, `src/shared/decision/cpa.ts` (`levelMethod`, `cutSearch`), `src/shared/decision/cpaSolve.ts` (`solveLevelMethod`, `solveHistogramCut`), `src/shared/decision/CpaTool.tsx`, `src/tests/levellingMethod.test.ts`."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "further-mechanics",
+   "title": "Further Mechanics",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-05",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Practice tools for every chapter of the AQA Further Maths mechanics option, built on the specification so teachers practise exactly what the papers ask."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "One tool per chapter, with sub-tools for clusters of statements.",
+        "Each chapter's tools stay behind Developing tools until the chapter is ready.",
+        "Every answer is re-worked by a test before the tool goes live.",
+        "AS and A2 versions of a statement are kept apart."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Routines",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Building a chapter follows the exam-style questions playbook, with flashcards added as a second step."
+      }
+     ]
+    },
+    {
+     "title": "Tasks",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Harry reviews Work Done, Energy, Power and Elastic, and checks them on a phone, tablet and printer.",
+        "Exam-style questions for the work, energy and power chapter.",
+        "Build the other chapters: Momentum, Circular motion, Centres of mass.",
+        "Flashcard sets for the other chapters.",
+        "Calibrate the level ladders, and add Depth and Teach material."
        ]
       }
      ]
@@ -2018,19 +1948,142 @@
      "level": 2,
      "blocks": [
       {
+       "t": "ul",
+       "items": [
+        "`specs/further-mechanics-mc.md`, `specs/corpus/mechanics-mc-question-styles.md`",
+        "`docs/architecture/MECHANICS_DIAGRAMS_PLAN.md`, `specs/exam/spec/aqa-mechanics.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Live on the hub: Dimensional Analysis (MA), Work Done (MC1, MC5), Energy (MC2, MC3), Power (MC7), Elastic Strings (MC4, MC6), and work, energy and power flashcards.",
+        "Spec as data: `src/tools/FurtherMechanics/mechanicsSpec.ts`, page `/further-mechanics`."
+       ]
+      },
+      {
        "t": "p",
-       "s": "`specs/resource-levelling.md` (start with \"As built\"), `specs/cpa-skill-tools.md`, `specs/exam/critical-path-analysis.md`, `src/shared/decision/cpa.ts` (`levelMethod`, `cutSearch`), `src/shared/decision/cpaSolve.ts` (`solveLevelMethod`, `solveHistogramCut`), `src/shared/decision/CpaTool.tsx`, `src/tests/levellingMethod.test.ts`."
+       "s": "**From `further-mechanics.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** A place for every chapter of the AQA Further Maths mechanics option (MA Dimensional analysis, MB Momentum and collisions, MC Work, energy and power, MD Circular motion, ME Centres of mass and moments), built on the specification, so that teachers can practise exactly what the A-level and AS papers examine. The questions are a mix: generators for the skills that vary by numbers (as in the maths tools) and exam-style chains of parts, a picture per part, a mark scheme and stepped working (as in the Decision tools). The current spec only has about eight years of papers, so each statement is linked back to the legacy AQA M1 to M3 papers (and Edexcel M3 and M4 as extra material), which are a much deeper bank to take question shapes from."
+      },
+      {
+       "t": "p",
+       "s": "The space is Developing-tools only until a chapter is ready; a chapter goes live on its own when its tool does."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "2026-11-25. **The hub page was redesigned** (shared with Decision Maths): one card per tool with its skills as plain rows and the specification it covers underneath, A2 on its own line, a \"Not built yet\" card for uncovered statements, and the older-papers links hidden (`SHOW_OLDER_PAPERS`). The legacy M2 / D1 labels sit in a Developing-tools-only drawer until the older specification is built out as its own part.",
+        "2026-11-22. **All four Work, Energy and Power tools are live on the hub** (`enabled: false` removed at Harry's request, before his own review). The review, a real phone, tablet and printer check and the dashboard Review status are still to do and now matter more: they are checks on live tools.",
+        "2026-11-22. **The remaining MC gaps are built.** Energy bars (D14) as an optional working picture in Energy and Elastic; Elastic gained a smooth slope, two strings to two fixed points (A2) and a Show That switch; Force and Speed gained a train with coaches and, at A2, work and power from vectors (S63). What remains for MC: Depth and Teach material, calibration, the real phone / tablet / printer check, review and go-live, and the exam-style pass.",
+        "2026-11-22. **Gaps closed in Work Done and Energy.** Several Forces has the slope setting (S97), Variable Force has a stopping-distance ask (a quadratic, a cube root or the cubic solved numerically: S69), and the Work-Energy Principle has a rough slope with friction (A2, including projection up it and finding μ) and the pulley case. Still open: energy-bar pictures (D14), printing, calibration, Depth and Teach material.",
+        "2026-11-22. **Elastic Strings and Springs (MC4, MC6) built, behind Developing-tools mode** (`/elastic-strings`): Hooke's Law, Elastic Potential Energy and Elastic Energy Problems on `DecisionShell`; `elastic` stays one sub-tool (its Setting pool has three values: smooth table, dropped on a string, rough table at A2). Acceptance examples reproduced and every answer re-derived in `src/tests/elastic.test.ts`. Not done: two strings to two points A and B (A2 resolving), a slope or rope in the elastic problems, \"show that\", energy-bar pictures. All four MC tools are now built.",
+        "2026-11-22. **Power (MC7) built, behind Developing-tools mode** (`/power`): Average Power, Force and Speed, Power on a Slope (A2) and Power from Motion Data on `DecisionShell`. Harry confirmed D1 to D7 as built. Acceptance examples reproduced and every answer re-derived in `src/tests/power.test.ts`. Not done: a train with coaches, the vector-displacement work (S63), printing, go-live. Next tool: Elastic strings and springs (MC4, MC6).",
+        "2026-11-21. **Energy (MC2, MC3) built, behind Developing-tools mode** (`/energy`): Kinetic and Potential Energy, Work-Energy Principle, Conservation of Energy, on `DecisionShell` with the mechanics diagrams. Acceptance examples reproduced and every answer closed against its energy equation in `src/tests/energy.test.ts`. Not done: the pulley case, A2 friction on a slope, energy-bar pictures. Next tool: Power (MC7), then Elastic strings and springs (MC4, MC6).",
+        "2026-11-21. **Work Done (MC1, MC5) built, behind Developing-tools mode** (`/work-done`): five sub-tools (Force and Distance, Work and Gravity, Force at an Angle (A2), Several Forces, Variable Force) on `DecisionShell`, drawn with the mechanics diagram system and written working; the hub's MC1 and MC5 buttons now point at it. Every acceptance example of the brief is reproduced and every answer re-derived in `src/tests/workDone.test.ts`. Not done: the S97 slope setting and the S69 cubic, a stopping-distance ask, Harry's go-live review. Next tool: Energy (MC2, MC3, MC6 conservation and work-energy).",
+        "2026-11-21. **Flashcards are live in the hub** (Revision): `/further-maths-flashcards`, the Work, Energy and Power set, in four decks (Formulas, Definitions, Implications, Common mistakes) with three piles shown on each, a card that turns over and two ratings (Not yet, Got it); piles kept on the device. The mechanics diagram system (fifteen templates) is built in `src/shared/mechanics/` but no tool uses it yet.",
+        "2026-11-20. **Work, Energy and Power (MC) planned, nothing built.** 109 question styles from the textbook and its AQA past-paper questions are tagged by skill in `specs/corpus/mechanics-mc-question-styles.md`; `specs/further-mechanics-mc.md` is the draft programme brief (four tools, fifteen sub-tools, the shared mechanics library, the AS / A2 Course setting, exam chains as phase 2) and `docs/architecture/MECHANICS_DIAGRAMS_PLAN.md` plans the diagram system (one scene model, fifteen templates). Seven decisions are waiting for Harry (brief, section 2.2).",
+        "2026-11-16. Hand-selected printing: Dimensional Analysis uses the shared saved-question basket for skills and exam questions. Worksheet mode and random batch generation removed from DecisionShell; only questions explicitly saved with the pin are printed.",
+        "2026-11-06. The specification is in the repo as data: `specs/exam/spec/aqa-mechanics.md` (25 statements quoted from AQA 7367 and, for the AS column, 7366) and the page `src/tools/FurtherMechanics/` at `/further-mechanics` (dev-gated), which shows each chapter's statements, their AS or A2 status, the printed formulae, the legacy module each came from and the question banks found for it.",
+        "AS or A2 is settled from the spec (the same codes in both): ME and MD4 to MD6 are A2 only; the rest is in AS. MB1 to MB3 and MC7 are \"resolving not required\" at AS, and MC1 has no Fd cos θ at AS, so those chapters carry an AS and an A2 version of the same statement.",
+        "The Gemini legacy map was checked against the AQA M1 to M3 combined papers. M1 to M3 hold up with a few changes (vertical circles, variable-force work and centres of mass by integration are in M2, not M4; impulse is in M3). Nothing assigned to M4 or M5 could be checked.",
+        "2026-11-13. **Dimensional Analysis (MA) is built** as the pilot of the whole route, on `DecisionShell` with the written working as its picture (the page a student would write, building a line at a time beside the steps that explain it) (`DecisionProblem.network` is now optional, so a non-network tool carries its own data field): three skill tools (Find the dimensions, Check consistency, Find the powers; the last runs in letters, with named quantities or in ~19 worded situations) and six exam-style chains plus a mixed one, with tests that re-derive every answer independently. Still Developing-tools only (`enabled: false`). Brief: `specs/dimensional-analysis.md`. The hub page now shows the chapter's tool, its exam card and its practice chips (the same layout as Decision Maths).",
+        "2026-11-14. **Dimensional Analysis audited four ways and fixed** (accuracy, structure and design, ease of use, pitch): given quantities are never asked, g is always tagged, dimensionless things are stated, angle and trig are questions, builds fold into one step with a chevron, exam mark splits follow the papers, named and cannot-work powers questions come from real situations, ten more situations, trig consistency formulas, 40px touch targets and keyboard steps. On a phone it is one open scrolling page; the Decision diagram tools got a clean full-screen working view. Still `enabled: false`: it needs a look on a real phone and printer, then Harry's decision. Shell question settled: **`DecisionShell`**, with the written working as the picture and `renderSolution` for the phone page.",
+        "Work Done and Energy are the only other chapter tools so far."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Proposed structure (older notes)** One tool per chapter, each with a sub-tool per cluster of statements. This is the starting shape, to be argued with before anything is built."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Tool",
+        "Statements",
+        "Sub-tools (draft)",
+        "AS / A2"
+       ],
+       "rows": [
+        [
+         "Dimensional Analysis",
+         "MA1, MA2",
+         "Find dimensions and check consistency · Predict a formula (find the powers)",
+         "AS"
+        ],
+        [
+         "Momentum and Collisions",
+         "MB1 to MB4",
+         "Conservation of momentum · Restitution and impacts with a smooth surface · Impulse (constant force) · Impulse of a variable force",
+         "AS and A2: resolving is the A2 layer"
+        ],
+        [
+         "Work, Energy and Power",
+         "MC1 to MC7",
+         "Work, GPE, KE and the work-energy principle · Elastic strings and springs (Hooke, EPE) · Work by a variable force · Power",
+         "AS and A2: Fd cos θ and resolving are the A2 layer"
+        ],
+        [
+         "Circular Motion",
+         "MD1 to MD6",
+         "Angular speed, speed and acceleration · Vectors in circular motion · Conical pendulum · Vertical circles",
+         "MD1 to MD3 AS; MD4 to MD6 A2"
+        ],
+        [
+         "Centres of Mass and Moments",
+         "ME1 to ME6",
+         "Particles and composite bodies · By integration (laminas, solids of revolution) · Sliding and toppling · Equilibrium, moments and couples",
+         "A2"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Legacy source for each statement is in the page (M1 for straight-line momentum; M2 for most of work, energy, circles, centres of mass and equilibrium; M3 for dimensions, restitution and impulse)."
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)** State at 2026-11-22: Dimensional Analysis (MA), Work Done (MC1, MC5), Energy (MC2, MC3), Power (MC7) and Elastic (MC4, MC6) are all live; flashcards for MC and the hub changes are live on merge. What is left, in order:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Harry's review of Work Done, Energy, Power and Elastic** (D1 to D7 of `specs/further-mechanics-mc.md` were confirmed by Harry on 2026-11-22; the tools went live the same day, before the review), a real phone / tablet / printer check and the dashboard Review status.",
+        "**Small known roughnesses.** The angle diagram's `F cos θ` and `F sin θ` labels sit oddly at small angles (the generator only draws 10° and above); the Several Forces picture of a road that falls swaps the A and B names on the rising-slope template to fake the direction (see the comment in `workDone/several.ts`); kinetic-energy-only questions in Energy have no picture (display `hidden`). In Power, the force diagram of Power on a Slope is crowded where the resistance lies over the weight's down-slope component (the diagram template draws both at true direction); a smaller diagram or offset labels would fix it. A proper falling-slope option and a velocity-and-body picture would fix these.",
+        "**Gaps inside the built tools.** All the gaps found in the brief are built (2026-11-22). Both: calibration of the level ladders (R25, R26), the Depth and Teach material (the brief's section 7).",
+        "**The MC tools are all built, with their gaps.** A rope in the elastic problems (a string that goes slack) is not a separate case. The corpus (`specs/corpus/mechanics-mc-question-styles.md`) and the brief (§5.9 onwards) say what each holds.",
+        "**Exam-style questions for MC**, a separate pass built from the real past papers (not started).",
+        "**The other chapters:** MB Momentum and collisions, MD Circular motion, ME Centres of mass and moments, each from the textbook and the spec as MC was; flashcard sets for each; flashcard printing.",
+        "**Hub tidying (optional):** remove the legacy tags and \"How the legacy map was checked\" panel (shared with Decision Maths); M4 and M5 legacy mapping still unverified. (The \"Exam-style questions\" tile name and the MC2 / MC3 double listing were done 2026-11-22.)"
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Where to read more (older notes)** The MC plan: `specs/further-mechanics-mc.md` (the programme brief), `specs/corpus/mechanics-mc-question-styles.md` (the running list of question styles) and `docs/architecture/MECHANICS_DIAGRAMS_PLAN.md` (the diagrams). `specs/exam/spec/aqa-mechanics.md` (the statements, the AS column and the legacy-map check), `src/tools/FurtherMechanics/mechanicsSpec.ts` (the data behind the page), `docs/playbooks/decision-exam-questions.md` and `docs/architecture/DECISION_SHELL_PLAN.md` (the exam-chain pattern), `specs/corpus/network-flows.md` (a tagged corpus), `docs/reference/pictures.md`."
       }
      ]
     }
    ]
   },
   {
-   "id": "sandboxes-and-viewports",
-   "title": "Sandboxes and viewports",
-   "status": "building",
+   "id": "ideas",
+   "title": "Ideas",
+   "status": "",
    "measure": "",
-   "updated": "2026-10-28",
+   "updated": "2026-12-05",
    "sections": [
     {
      "title": "Intention",
@@ -2038,14 +2091,257 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Build each sandbox as a tool on its own first, usable in a lesson, then build it into question tools as a viewport on the solving. Pattern: standalone tool, then a Developing-tools lab bench that feeds it question data, then an embedded viewport. All share a layout and toolbar (`DrawHotbar`)."
+       "s": "Things we might do one day. Nothing here is planned; it is a parking place so ideas are not lost."
       }
      ]
     },
     {
-     "title": "Progress",
+     "title": "Decisions and rules",
      "level": 2,
      "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "An idea moves to its own playbook or a card only when Harry says so."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Routines",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "None."
+      }
+     ]
+    },
+    {
+     "title": "Tasks",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Nothing yet."
+      }
+     ]
+    },
+    {
+     "title": "Where to read more",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`docs/BACKBENCH.md` for the paused skills library"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Accessibility: colour schemes, text size, motion, reading support, keyboard use. The old colour picker was removed; a return means rebuilding colour on tokens first.",
+        "Complexity stepper: a student moves up through levels as they succeed. Waits for Smart Progressor to roll out.",
+        "Skills library: small slide sequences for prerequisite skills. Paused; code stays, two skills built (`lcm`, `lcm-prime-factors`), browsable at `/skills` in Developing tools."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**From `accessibility.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** A home for accessibility ideas: colour schemes (projector-friendly or dyslexia-friendly background and contrast), text size, motion, reading support and keyboard use."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)** Not started. The old colour-scheme picker was removed from every tool because the approach was wrong."
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)** A return means rebuilding colour on tokens first."
+      },
+      {
+       "t": "p",
+       "s": "**Where to read more (older notes)** `CLAUDE.md` (Visual direction)."
+      },
+      {
+       "t": "p",
+       "s": "**From `complexity-stepper.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** A way for a student to move up through a generator's levels without changing them by hand: questions get harder as they succeed."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)** Not started. It is a student use case, tangled up with Smart Progressor's difficulty bands, and needs a record of how a student is doing and a rule for stepping up or down."
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)** Wait until Smart Progressor has rolled out."
+      },
+      {
+       "t": "p",
+       "s": "**Where to read more (older notes)** `docs/playbooks/smart-progressor.md`."
+      },
+      {
+       "t": "p",
+       "s": "**From `skills-library.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** Small slide sequences that each teach one prerequisite skill, reached from `[[skill|term]]` links in worked examples. Student-led (tier 2) work."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)** Paused: the site is not positioning itself as a self-teaching tool. Code stays; two skills built (`lcm`, `lcm-prime-factors`), CI validates them, browsable at `/skills` in Developing-tools mode."
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)** Revisit when Techniques and Worked solutions are in place; the library may be redesigned rather than resumed. The skill backlog and authoring rules are in `docs/BACKBENCH.md`."
+      },
+      {
+       "t": "p",
+       "s": "**Where to read more (older notes)** `docs/BACKBENCH.md`, `docs/reference/depth-teach-lessons.md`."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pictures",
+   "title": "Pictures",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-05",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Eight shared pictures (bar model, number line, area model, algebra tiles, counters, prime factor tiles, place value table, ratio table) used the same way everywhere, so a bar model met in fractions looks the same in ratio."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "A new picture must reuse one of the eight, unless there is a good reason.",
+        "A picture is a standalone tool first, then built into question tools.",
+        "A picture never relies on colour alone.",
+        "A picture is sized for a phone first."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Routines",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Adding a picture: choose the representation, build it as a standalone, test it, then embed it."
+      }
+     ]
+    },
+    {
+     "title": "Tasks",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "A signed bar model, a double number line and an algebra tiles component.",
+        "A switch between representations on tools that cover a progression.",
+        "Algebra tiles or the area model first (decide).",
+        "SmartGrapher on Completing the Square and Iteration."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Where to read more",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`docs/reference/pictures.md`, `docs/reference/shell-extras.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Embedded sandboxes: Algebra Tiles and Negative Counters standalone; SmartGrapher (`src/shared/grapher/`) is a viewport in three tools; Grapher Lab is its test bench."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**From `core-representations.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** Eight shared pictures (bar model, number line, area model, algebra tiles, negative counters, prime factor tiles, place value table, ratio table) used the same way across tools, so a bar model met in fractions reappears in ratio. New visuals must reuse one."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Teach-scene families built: bar model (`split`, `combine`, `equivalents`), number line (`multiples`), prime factor tiles, plus Indices and significant-figures scenes. As deck slide elements (2026-12-03): area model and number line with jumps. Not yet: algebra tiles, negative counters, and the area model as a Teach-scene family.",
+        "Working-step pictures live: place value table (decimals, binary, hex), ratio table (Speed Distance Time), negative counters (`CounterBoard`), the carry ripple. Geometry diagrams and the grapher's labelled `Segment` evolve per step.",
+        "Direction agreed but mostly not built: progressions (double number line to ratio table; counters to signed bar model to number line) and composites (a step carrying two pictures)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Missing shared components: a signed bar model, a double number line, an Algebra Tiles representation component.",
+        "A representation switch on tools that span a progression; composite visuals (a small extension to `stepVisualRenderer`).",
+        "Open questions: algebra tiles or the area model first (tiles gate more tools)? Do angle / circle / polygon diagrams need their own representation or are they a legitimate exemption? Is the signed bar model a new family or a bar-model variant?"
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Where to read more (older notes)** `docs/reference/pictures.md`, planner note Maths Tools - Representations."
+      },
+      {
+       "t": "p",
+       "s": "**From `sandboxes-and-viewports.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** Build each sandbox as a tool on its own first, usable in a lesson, then build it into question tools as a viewport on the solving. Pattern: standalone tool, then a Developing-tools lab bench that feeds it question data, then an embedded viewport. All share a layout and toolbar (`DrawHotbar`)."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)**"
+      },
       {
        "t": "ul",
        "items": [
@@ -2053,19 +2349,81 @@
         "SmartGrapher (`src/shared/grapher/`) is mature and already a viewport in Properties of Line Equations, Simultaneous Equations (Substitution) and Mixed Strategies. Grapher Lab (`/grapher`, dev) is its test bench and the model for the others.",
         "Parallel Lines Explorer live."
        ]
-      }
-     ]
-    },
-    {
-     "title": "Next steps",
-     "level": 2,
-     "blocks": [
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)**"
+      },
       {
        "t": "ul",
        "items": [
         "Lab benches for counters and tiles; define the viewport pattern (embedded via `questionRenderer` / `stepVisualRenderer`).",
         "Extract an Algebra Tiles representation component; counters as a viewport in Integer Add/Sub.",
         "SmartGrapher on Completing the Square (parabola and vertex) and Iteration (curve and root, the top unwired candidate); an ellipse preset for Simultaneous Equations (Substitution)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Where to read more (older notes)** `docs/reference/pictures.md`, `docs/reference/shell-extras.md`."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "project-plan",
+   "title": "Project plan",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-05",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "One place to see what needs doing on the site and how we handle each chunk of it."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Everything attaches to a card: a tool, sub-tool, deck, page or feature.",
+        "A sub-tool is the lowest card. It has no sub-tree.",
+        "A card has two lists: fixes (something is wrong) and progressions (something new or better).",
+        "Now is the short list of what we are on this week.",
+        "Playbooks hold the rules and routines; cards hold the work.",
+        "Nothing is added to a playbook, task or routine without Harry asking or approving."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Routines",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "**End of a session:** follow `docs/END_OF_SESSION.md`: checks, repo record, plan, final message."
+      }
+     ]
+    },
+    {
+     "title": "Tasks",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Sort existing tasks into Fixes and Progressions.",
+        "Break up long tasks in `docs/TASKS.md`.",
+        "Planner Build Log: a way for Claude to write it."
        ]
       }
      ]
@@ -2075,19 +2433,106 @@
      "level": 2,
      "blocks": [
       {
+       "t": "ul",
+       "items": [
+        "`AGENTS.md`, `docs/END_OF_SESSION.md`",
+        "`src/projectPlan/`, `api/project-plan.ts`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Plan data is a shared blob at `/api/project-plan` (ETag and revision; 409 on conflict). A task without `list` counts as a progression. The Tools dashboard was retired 2026-12-04."
+       ]
+      },
+      {
        "t": "p",
-       "s": "`docs/reference/pictures.md`, `docs/reference/shell-extras.md`."
+       "s": "**From `dashboard-checklists.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Keep reminders and next tasks in one place."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Tools open their own card. On a laptop the plan docks beside the tool and can expand to full screen.",
+        "Browse Site or Pathways. Tap the arrow to expand or the title to open the card.",
+        "Features has the green-dot tracker and both guides. Vertical headings fit the sidebar.",
+        "A **task** is a fix, a change or a review (a layout, a Question Option); a **pathway** is a larger build (all the roadmaps, all the flashcards). Tasks live on cards and in the Tasks tab; pathways live in the Pathways tab. Work that repeats for every chapter (Flashcards, Topic on a Page, Exam Question Generator, Subtools, Student Roadmap) is a **rollout** at the top of Pathways, with the 12 Decision and Mechanics chapters ticked inside it. It never counts as a task in the tree.",
+        "Tasks has one list with a Show completed option. Pathways shows the active developments.",
+        "Teaching decks have their own section outside the plan.",
+        "The Site tree opens down to subtools. Each subtool has its own card for notes and tasks.",
+        "Progress is a slim bar with done/total on each tree row, counting real tasks only. A card has a Tasks part (checklist rows; a task expands to its subtasks and has no card of its own) and a Sub-tree part.",
+        "Cards hold the task checklists and completed tasks. Subtools and features have labels.",
+        "Add a task by name. Edit its name or overview on the card. Delete it from the card menu.",
+        "The Developing tools unlock covers the plan, Admin and the deck editor.",
+        "Codex verified read and write access on production and imported the active pathways and tasks."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "[ ] Try the new cards on a phone with Discrete.",
+        "[ ] Check the Developing tools unlock across the plan, Admin and deck editor on a preview.",
+        "[ ] Check Claude can read the live plan with its configured key.",
+        "[ ] Before retiring Admin, check that the standalone Decks section covers the old dashboard's deck actions and update remaining links to Admin."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Writing entries (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "One action per task. Add detail only when it helps someone act.",
+        "Up to three short bullets in an overview.",
+        "Developments updates say what changed and what comes next."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Where to read more (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`AGENTS.md` for the workflow.",
+        "`src/projectPlan/` and `api/project-plan.ts` for the UI and service.",
+        "`docs/TASKS.md` and `docs/playbooks/` for earlier planning notes."
+       ]
       }
      ]
     }
    ]
   },
   {
-   "id": "saved-questions",
-   "title": "Saved questions",
-   "status": "building",
+   "id": "question-options-selector",
+   "title": "Question Options selector",
+   "status": "",
    "measure": "",
-   "updated": "2026-11-09",
+   "updated": "2026-12-05",
    "sections": [
     {
      "title": "Intention",
@@ -2095,14 +2540,188 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Named lists of questions a teacher wants to come back to, held across lessons and able to mix tools, with printing as something a saved question can do rather than a separate place. Today there are two overlapping ideas: **pinned** questions (any tool, memory only: gone on reload, five at most) and the **print basket** (Decision tools with a printable sheet, kept on the device, thirty at most, printable and shareable by link). Both are \"keep this so I can come back to it\". The basket's idea is the better one: a saved question is a recipe (sub-tool, level, options, seed) and is rebuilt from it, so it survives a reload and goes in a link. Pins should work the same way."
+       "s": "The Question Options popover is how a teacher shapes what a tool asks. It should show a few groups first and keep the rest one tap away."
       }
      ]
     },
     {
-     "title": "Progress",
+     "title": "Decisions and rules",
      "level": 2,
      "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Group by what the choice does: what is asked, the numbers, notation, method, the answer, support.",
+        "Choose the control by whether choices can combine, not by how hard they are.",
+        "A single-choice control always has a default.",
+        "Changing an option never throws the current question away.",
+        "Every option has a one-line explanation."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Routines",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Reviewing a tool's options: regroup into the standard groups, check every option is explained, then calibrate."
+      }
+     ]
+    },
+    {
+     "title": "Tasks",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Layered popover: show a few groups first for the six tools with 13 to 20 options."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Where to read more",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`docs/reference/options-and-calibration.md`, `docs/reference/decision-options-audit.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Rules R11, R14, R19 to R26 in CLAUDE.md apply. Tabs inside the popover cover the six biggest tools for now (`qoTabs.test.ts`)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**From `layered-question-options.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** Split the options popover into layers (what is asked, the numbers, notation, method, the answer, support) so a teacher meets a few groups first and opens the rest on demand."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)** Not started. The six tools with 13 to 20 options (Rounding, Comparing & Ordering, Binomial Expansion, File Sizes, Speed Distance Time, Order of Operations) are covered for now by tabs inside the popover (2026-10-27, tested by `qoTabs.test.ts`)."
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)** Revisit once those tools' options have been regrouped into the six groups during each tool's review."
+      },
+      {
+       "t": "p",
+       "s": "**Where to read more (older notes)** `docs/reference/options-and-calibration.md`."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saved-questions-and-printing",
+   "title": "Saved questions and printing",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-05",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "A teacher can keep a question to come back to, put it in a named list, and print it. Keeping and printing are one idea."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "One Pin button keeps a question; the same list is what the print basket prints.",
+        "Lists are named, can mix tools, and are kept on the device.",
+        "Opening a saved question opens its tool with that exact question.",
+        "If a tool has changed since saving, the list says so.",
+        "A print sheet is a function in `printables.ts`, offered only where students fill in a blank."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Routines",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Adding a printable sheet: write it in `printables.ts`, then check it on a real printer."
+      }
+     ]
+    },
+    {
+     "title": "Tasks",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Check saved questions with a class over a few weeks.",
+        "Printing for Maths tools (only Critical Path has a sheet today).",
+        "Print a mixed list across tools.",
+        "A link that carries a whole list across devices."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Where to read more",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`docs/reference/shell-extras.md`",
+        "`src/shared/questionKeeper.ts`, `src/shared/components/PinButton.tsx`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Pinned questions are saved recipes (30 at most) with a fingerprint; every generator rebuilds the same question from the same seed (`seedReplay.test.ts`, R45).",
+        "Print basket: `src/shared/decision/usePrintBasket.tsx`. Lists: `savedLists.ts`. Picking a question from another tool uses `?pick=`."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**From `saved-questions.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** Named lists of questions a teacher wants to come back to, held across lessons and able to mix tools, with printing as something a saved question can do rather than a separate place. Today there are two overlapping ideas: **pinned** questions (any tool, memory only: gone on reload, five at most) and the **print basket** (Decision tools with a printable sheet, kept on the device, thirty at most, printable and shareable by link). Both are \"keep this so I can come back to it\". The basket's idea is the better one: a saved question is a recipe (sub-tool, level, options, seed) and is rebuilt from it, so it survives a reload and goes in a link. Pins should work the same way."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)**"
+      },
       {
        "t": "ul",
        "items": [
@@ -2116,13 +2735,11 @@
         "2026-11-09: **one saved list.** Pins are now saved recipes kept on the device (30 at most), the very list the Decision print basket prints, in both shells. Each saved question carries a fingerprint, and a restore that no longer matches says the tool has changed. A saved question with no print sheet stays in the list, marked, and is left out of a print. Recent is still memory only.",
         "2026-11-09: **named lists that mix tools.** Saved questions live in site-wide named lists (`savedLists.ts`: new, rename, delete, switch; always one called Saved); each question remembers its tool page, a question from another tool shows with that tool's name and picking it opens that tool with the question restored (`?pick=`); a page's old basket joins the open list on first load. Printing still works only for the tool you are on."
        ]
-      }
-     ]
-    },
-    {
-     "title": "Next steps",
-     "level": 2,
-     "blocks": [
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)**"
+      },
       {
        "t": "ul",
        "items": [
@@ -2131,65 +2748,10 @@
         "Printing a mixed list (the print layouts live in the tool pages, so only this tool's questions print today).",
         "A link that carries a whole list across tools and devices (today's link carries one tool's questions)."
        ]
-      }
-     ]
-    },
-    {
-     "title": "Where to read more",
-     "level": 2,
-     "blocks": [
+      },
       {
        "t": "p",
-       "s": "`docs/reference/shell-extras.md` (recent and pinned questions; print basket), `src/shared/questionKeeper.ts`, `src/shared/components/PinButton.tsx`, `src/shared/decision/usePrintBasket.tsx`, `src/shared/seededGenerate.ts`, `src/tests/seedReplay.test.ts`."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "skills-library",
-   "title": "Skills library",
-   "status": "paused",
-   "measure": "",
-   "updated": "2026-10-28",
-   "sections": [
-    {
-     "title": "Intention",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Small slide sequences that each teach one prerequisite skill, reached from `[[skill|term]]` links in worked examples. Student-led (tier 2) work."
-      }
-     ]
-    },
-    {
-     "title": "Progress",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Paused: the site is not positioning itself as a self-teaching tool. Code stays; two skills built (`lcm`, `lcm-prime-factors`), CI validates them, browsable at `/skills` in Developing-tools mode."
-      }
-     ]
-    },
-    {
-     "title": "Next steps",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Revisit when Techniques and Worked solutions are in place; the library may be redesigned rather than resumed. The skill backlog and authoring rules are in `docs/BACKBENCH.md`."
-      }
-     ]
-    },
-    {
-     "title": "Where to read more",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "`docs/BACKBENCH.md`, `docs/reference/depth-teach-lessons.md`."
+       "s": "**Where to read more (older notes)** `docs/reference/shell-extras.md` (recent and pinned questions; print basket), `src/shared/questionKeeper.ts`, `src/shared/components/PinButton.tsx`, `src/shared/decision/usePrintBasket.tsx`, `src/shared/seededGenerate.ts`, `src/tests/seedReplay.test.ts`."
       }
      ]
     }
@@ -2198,9 +2760,9 @@
   {
    "id": "smart-progressor",
    "title": "Smart Progressor",
-   "status": "rolling out",
-   "measure": "calibrated",
-   "updated": "2026-10-28",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-05",
    "sections": [
     {
      "title": "Intention",
@@ -2208,33 +2770,43 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Order a worksheet easy to hard automatically, so a teacher gets a sensible ramp without choosing the order by hand."
+       "s": "A worksheet orders itself from easy to hard, so the teacher gets a sensible ramp without arranging it by hand."
       }
      ]
     },
     {
-     "title": "Progress",
+     "title": "Decisions and rules",
      "level": 2,
      "blocks": [
       {
        "t": "ul",
        "items": [
-        "Settled 2026-10-25: one mechanism, **calibration**. Each question is scored from the question itself (never from the option that made it); a sample of 1500 per sub-tool and level is cut into eight bands; the worksheet generates a pool and picks evenly across the bands reached (`spreadByBand`).",
-        "Calibrated: Order of Operations (the pilot), Decimal Add/Sub, Speed Distance Time, File Sizes, Factor Theorem, Partial Fractions, Indices, Surds. The dashboard's Calibrated filter lists them.",
-        "Option weights are retired. A `balanced: true` pool keeps variety pools (Rounding's zero kinds, Speed Distance Time's mixed types) roughly even on a short sheet.",
-        "The basis exists. Edits to the mechanism wait until it has been rolled out (Harry, 2026-10-28)."
+        "Difficulty comes from the question itself, never from the option that made it.",
+        "Re-calibrate after any change to a generator.",
+        "Variety pools stay roughly even on a short sheet.",
+        "The mechanism stays as it is until it has been rolled out."
        ]
       }
      ]
     },
     {
-     "title": "Next steps",
+     "title": "Routines",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Calibrating a tool: write a rubric, run a 30-line test with the calibration kit, check a sheet."
+      }
+     ]
+    },
+    {
+     "title": "Tasks",
      "level": 2,
      "blocks": [
       {
        "t": "ul",
        "items": [
-        "Calibrate further tools as each is finished (a rubric and a 30-line test with the `calibrationKit` helper).",
+        "Calibrate more tools as each is finished.",
         "Check a calibrated sheet with a class."
        ]
       }
@@ -2245,19 +2817,69 @@
      "level": 2,
      "blocks": [
       {
+       "t": "ul",
+       "items": [
+        "`docs/reference/options-and-calibration.md`, `docs/calibration/`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Calibrated: Order of Operations, Decimal Add/Sub, Speed Distance Time, File Sizes, Factor Theorem, Partial Fractions, Indices, Surds. 1500 samples per sub-tool and level, eight bands, `spreadByBand`."
+       ]
+      },
+      {
        "t": "p",
-       "s": "`docs/reference/options-and-calibration.md` (Calibrating a tool), `docs/calibration/`, `src/shared/calibration`."
+       "s": "**From `smart-progressor.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** Order a worksheet easy to hard automatically, so a teacher gets a sensible ramp without choosing the order by hand."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Settled 2026-10-25: one mechanism, **calibration**. Each question is scored from the question itself (never from the option that made it); a sample of 1500 per sub-tool and level is cut into eight bands; the worksheet generates a pool and picks evenly across the bands reached (`spreadByBand`).",
+        "Calibrated: Order of Operations (the pilot), Decimal Add/Sub, Speed Distance Time, File Sizes, Factor Theorem, Partial Fractions, Indices, Surds. The dashboard's Calibrated filter lists them.",
+        "Option weights are retired. A `balanced: true` pool keeps variety pools (Rounding's zero kinds, Speed Distance Time's mixed types) roughly even on a short sheet.",
+        "The basis exists. Edits to the mechanism wait until it has been rolled out (Harry, 2026-10-28)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Calibrate further tools as each is finished (a rubric and a 30-line test with the `calibrationKit` helper).",
+        "Check a calibrated sheet with a class."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Where to read more (older notes)** `docs/reference/options-and-calibration.md` (Calibrating a tool), `docs/calibration/`, `src/shared/calibration`."
       }
      ]
     }
    ]
   },
   {
-   "id": "student-roadmaps",
-   "title": "Student roadmaps",
-   "status": "building",
+   "id": "student-revision",
+   "title": "Student Revision",
+   "status": "",
    "measure": "",
-   "updated": "2026-12-04",
+   "updated": "2026-12-05",
    "sections": [
     {
      "title": "Intention",
@@ -2265,30 +2887,46 @@
      "blocks": [
       {
        "t": "p",
-       "s": "A student-facing route through a whole section, one page per section, so a student always knows what to do next. The page is cosmetic: a nested list of parts, topics and steps with a tick on each step (kept on the device only), and each step opens a real tool with the Question Options already set. It does not store questions; it narrows the options so the tool guides the student through the section, and the heavy Question Options are kept off the student. Linear Programming is the first section; the shared page is meant to take any other (Algebra, Mechanics, and so on) from a data file alone."
+       "s": "Things a student uses on their own to revise: a roadmap through a section, a Topic on a Page, and flashcards. Each should tell the student what to do next."
       }
      ]
     },
     {
-     "title": "Progress",
+     "title": "Decisions and rules",
      "level": 2,
      "blocks": [
       {
        "t": "ul",
        "items": [
-        "2026-12-04. Built the first version for Linear Programming at `/lp-roadmap` (Developing-tools mode only): shared code in `src/shared/roadmap/` (`model.ts` counting and storage, `RoadmapPage.tsx`), data in `src/roadmaps/linearProgramming.ts` (3 parts, 12 topics, 45 steps, decks as steps, textbook exercises as teacher notes), ticks in localStorage. `roadmap.test.ts` checks every step opens a real sub-tool, level and option and that the tool makes a question from it.",
-        "2026-12-04 (later). Redesigned as one column in series after Harry found the first layout overwhelming: steps run down a rail, the next step is marked and offered at the top, only the part the student is up to is open, topic detail is behind an (i). Not yet looked at in a browser at phone, tablet and laptop size, and Harry's view is that a lot of work is still to do on it: the content and the structure, not only the layout."
+        "The student sees a short, calm page, never the full set of Question Options.",
+        "A roadmap does not store questions. It opens a real tool with the options already set.",
+        "Ticks are kept on the student's own device.",
+        "Flashcards have piles (Not yet, Got it) kept on the device."
        ]
       }
      ]
     },
     {
-     "title": "Next steps",
+     "title": "Routines",
      "level": 2,
      "blocks": [
       {
        "t": "p",
-       "s": "To be agreed with Harry. Nothing is queued; this pathway holds the idea and what exists so far."
+       "s": "Adding a new roadmap: copy `src/roadmaps/linearProgramming.ts`, run the roadmap test, check it on a phone."
+      }
+     ]
+    },
+    {
+     "title": "Tasks",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Agree the content and structure of the Linear Programming roadmap with Harry.",
+        "Check the roadmap on phone, tablet and laptop.",
+        "Decide how Topic on a Page fits (not started)."
+       ]
       }
      ]
     },
@@ -2299,9 +2937,56 @@
       {
        "t": "ul",
        "items": [
+        "`docs/roadmaps/linear-programming.md`",
+        "`src/shared/roadmap/`, `src/tests/roadmap.test.ts`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Roadmap page: `src/shared/roadmap/RoadmapPage.tsx`, single column in series with a rail, a Next pill and part collapse. Page `/lp-roadmap` (Developing tools).",
+        "Flashcards: `/further-maths-flashcards` (Work, Energy and Power; four decks, three piles)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**From `student-roadmaps.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** A student-facing route through a whole section, one page per section, so a student always knows what to do next. The page is cosmetic: a nested list of parts, topics and steps with a tick on each step (kept on the device only), and each step opens a real tool with the Question Options already set. It does not store questions; it narrows the options so the tool guides the student through the section, and the heavy Question Options are kept off the student. Linear Programming is the first section; the shared page is meant to take any other (Algebra, Mechanics, and so on) from a data file alone."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "2026-12-04. Built the first version for Linear Programming at `/lp-roadmap` (Developing-tools mode only): shared code in `src/shared/roadmap/` (`model.ts` counting and storage, `RoadmapPage.tsx`), data in `src/roadmaps/linearProgramming.ts` (3 parts, 12 topics, 45 steps, decks as steps, textbook exercises as teacher notes), ticks in localStorage. `roadmap.test.ts` checks every step opens a real sub-tool, level and option and that the tool makes a question from it.",
+        "2026-12-04 (later). Redesigned as one column in series after Harry found the first layout overwhelming: steps run down a rail, the next step is marked and offered at the top, only the part the student is up to is open, topic detail is behind an (i). Not yet looked at in a browser at phone, tablet and laptop size, and Harry's view is that a lot of work is still to do on it: the content and the structure, not only the layout."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)** To be agreed with Harry. Nothing is queued; this pathway holds the idea and what exists so far."
+      },
+      {
+       "t": "p",
+       "s": "**Where to read more (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
         "`docs/roadmaps/linear-programming.md` (the stage table the Linear Programming data follows)",
         "`src/shared/roadmap/`, `src/roadmaps/linearProgramming.ts`, `src/tests/roadmap.test.ts`",
-        "`docs/playbooks/linear-programming.md` (the tools the steps open)"
+        "`docs/playbooks/further-discrete.md` (the tools the steps open)"
        ]
       }
      ]
@@ -2309,11 +2994,11 @@
    ]
   },
   {
-   "id": "techniques-engine",
-   "title": "Techniques engine",
-   "status": "rolling out",
-   "measure": "(to add: a `techniques` fact; 3 tools by hand as of 2026-10-28)",
-   "updated": "2026-10-28",
+   "id": "viewports",
+   "title": "Viewports",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-05",
    "sections": [
     {
      "title": "Intention",
@@ -2321,14 +3006,214 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Titled, fragmented, grain-aware (brief, standard, full) working blocks written once and reused, so tools stop hand-rolling thin working."
+       "s": "Every page has to work on a phone, a tablet and a laptop."
       }
      ]
     },
     {
-     "title": "Progress",
+     "title": "Decisions and rules",
      "level": 2,
      "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "There are three sizes and no more: phone, tablet, laptop.",
+        "A tablet works like a phone, just wider. The whiteboard stays on a tablet.",
+        "One switch in the code decides which size we are on. Pages never measure the screen themselves.",
+        "The \"View as\" menu on the home page lets us pretend to be any of the three.",
+        "Buttons are big enough to tap."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Routines",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "**Checking a screen** (a first draft: Harry to correct) 1. Look at it once on each size: phone, tablet, laptop. 2. Quick automatic checks first; a screenshot only when we need to judge the look. 3. Say which sizes you checked, and which you didn't."
+      }
+     ]
+    },
+    {
+     "title": "Tasks",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Nothing yet."
+      }
+     ]
+    },
+    {
+     "title": "Where to read more",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "The rule in `CLAUDE.md` (\"What this project is\")."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Everything below is detail for sessions. It is folded away in the Project plan."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Phone:** up to 640px wide, check at 390×800. ToolShell's phone layout is automatic. DecisionShell uses click-through start screens and a fixed bottom action bar. Bespoke renderers and standalone sandboxes must be checked by hand.",
+        "**Tablet:** 641 to 1180px wide, or a touch-first device (`pointer: coarse`) up to 1400px (an iPad Pro in landscape). Check at 1180×820 and 1024×768, then portrait at 820×1180 and 768×1024 (the phone's stacked layout, with a small \"works best in landscape\" note). Same click-through start screens and fixed bottom bar with text labels; touch targets at least 40px; picture beside question and steps in DecisionShell; two-column worksheet cards and a wider column in ToolShell.",
+        "**Laptop:** check at 1366×768 and 1920×1080. The working area is about one screen tall (`STAGE_H` for Decision tools). Screens 820px high or less get tighter spacing.",
+        "**The switch:** `useLayoutMode()` in `src/shared/layoutMode.ts`. Never read `window.matchMedia(\"(max-width: 640px)\")` in a tool or shell. The shells read it; tools add nothing.",
+        "**View as:** Auto, Mobile, Tablet, Desktop, stored per device by `setViewOverride`. It changes the layout logic only; CSS tied to the real window width (Tailwind `lg:` and so on) still follows the actual window. New device-wide settings go in this menu.",
+        "**Visual direction** (fixed bottom action bar and full-screen option sheets on a phone; pictures and questions sized for the phone, not inheriting desktop size controls) is in `CLAUDE.md`.",
+        "**Do not add a fourth size** without a reason.",
+        "**Cheap checks first:** a headless browser run with a DOM assertion (right controls present, no console errors, nothing off the edge). One screenshot at modest size, only for a layout judgement.",
+        "**Not this:** the old pathway \"Sandboxes and viewports\" was about embedding an interactive picture inside a tool, a different idea; it belongs with the pictures playbook."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "worked-solutions-and-techniques",
+   "title": "Worked solutions and techniques",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-05",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Every Worked Example shows step-by-step working that ends on the answer, with a picture that grows beside it where one fits. Common moves are written once as techniques and reused."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Each step is one mark a teacher would write.",
+        "The last step states the answer.",
+        "A move used by several tools becomes a technique, not a copy.",
+        "Techniques come in three grains: brief, standard, full."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Routines",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Adding a technique: copy an existing one in `src/shared/techniques/`, preview it at `/techniques/<slug>`, use it in a tool."
+      }
+     ]
+    },
+    {
+     "title": "Tasks",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "A closing answer step for tools that lack one.",
+        "A live \"Detailed working\" switch so a teacher can change grain.",
+        "Convert more tools to techniques, most-used moves first.",
+        "More diagram highlighting for geometry tools."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Where to read more",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`docs/reference/pictures.md`, `docs/reference/toolshell.md`",
+        "`src/shared/techniques/`, `specs/techniques/README.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Ten techniques exist (quadratic formula, solve linear equation, solve factors, substitute back, make subject, solve linearly, four surd moves). The technique backlog table is in the old notes below."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**From `worked-solutions.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** Every Worked Example shows step-by-step working that ends on the answer, with a picture that develops beside it where one fits."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Step-by-step reveal with working-step fragments (one written mark per press) is live for every ToolShell tool.",
+        "Developing picture (`stepVisualRenderer`, three layouts) on the tools shown by Matrix → Developing picture.",
+        "Graph builds (SmartGrapher), diagram tools with per-step emphasis (Angles in Triangles is the reference), a single answer step where the last step states the answer (`hideAnswerStep`), rewrite-the-line working (Order of Operations) and the gradient triangle (Properties of Line Equations)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "A closing answer step for the tools that lack one (find them: ToolShell tools without `hideAnswerStep`).",
+        "More diagram highlighting for Quadrilaterals, Basic Angle Facts, Parallel Lines, Bearings, Circles and Perimeter.",
+        "Make the answer-step split automatic and grain-robust (see Techniques engine).",
+        "More pictures: Iteration and Completing the Square graph builds, a Rounding digit-rule picture, Recipes on a ratio table, fractions and percentages on a bar model, Estimation and fractions on a number line.",
+        "Sandbox viewports inside the steps, and picture composites (a step carrying two pictures)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Where to read more (older notes)** `docs/reference/pictures.md`, `docs/reference/toolshell.md`; the dashboard Matrix (Developing picture)."
+      },
+      {
+       "t": "p",
+       "s": "**From `techniques-engine.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** Titled, fragmented, grain-aware (brief, standard, full) working blocks written once and reused, so tools stop hand-rolling thin working."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)**"
+      },
       {
        "t": "ul",
        "items": [
@@ -2337,13 +3222,11 @@
         "Used by Surds, Simultaneous Equations (Substitution, dev-only branch) and Angles in Triangles.",
         "Known gaps: the answer-step split only recognises the full-grain inline chain; no `collectLikeTerms` or angle-facts technique; `GRAIN` is a per-tool constant; Simultaneous Equations (Substitution) keeps its hand-rolled chain for everyone and the `(2x-5)^2` expansion is never shown."
        ]
-      }
-     ]
-    },
-    {
-     "title": "Next steps",
-     "level": 2,
-     "blocks": [
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)**"
+      },
       {
        "t": "ul",
        "items": [
@@ -2351,26 +3234,14 @@
         "Convert more tools, high-frequency moves first (see the backlog below); add a CI shape-check once enough are converted.",
         "Add a `techniques` fact so the x/n comes from the code."
        ]
-      }
-     ]
-    },
-    {
-     "title": "Where to read more",
-     "level": 2,
-     "blocks": [
+      },
       {
        "t": "p",
-       "s": "`src/shared/techniques/`, `specs/techniques/README.md`, `docs/design/templates/TECHNIQUE_SPEC_TEMPLATE.md`."
-      }
-     ]
-    },
-    {
-     "title": "Technique backlog",
-     "level": 2,
-     "blocks": [
+       "s": "**Where to read more (older notes)** `src/shared/techniques/`, `specs/techniques/README.md`, `docs/design/templates/TECHNIQUE_SPEC_TEMPLATE.md`."
+      },
       {
        "t": "p",
-       "s": "Status: built, partial or needed. Rows for tools not yet converted are inferred demand; confirm the exact moves when each tool is reviewed."
+       "s": "**Technique backlog (older notes)** Status: built, partial or needed. Rows for tools not yet converted are inferred demand; confirm the exact moves when each tool is reviewed."
       },
       {
        "t": "table",
@@ -2502,156 +3373,6 @@
          "⬜"
         ]
        ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "viewports",
-   "title": "Viewports",
-   "status": "",
-   "measure": "",
-   "updated": "2026-12-05",
-   "sections": [
-    {
-     "title": "Intention",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Every page has to work on a phone, a tablet and a laptop."
-      }
-     ]
-    },
-    {
-     "title": "Decisions and rules",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "There are three sizes and no more: phone, tablet, laptop.",
-        "A tablet works like a phone, just wider. The whiteboard stays on a tablet.",
-        "One switch in the code decides which size we are on. Pages never measure the screen themselves.",
-        "The \"View as\" menu on the home page lets us pretend to be any of the three.",
-        "Buttons are big enough to tap."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Routines",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "**Checking a screen** (a first draft: Harry to correct) 1. Look at it once on each size: phone, tablet, laptop. 2. Quick automatic checks first; a screenshot only when we need to judge the look. 3. Say which sizes you checked, and which you didn't."
-      }
-     ]
-    },
-    {
-     "title": "Tasks",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Nothing yet."
-      }
-     ]
-    },
-    {
-     "title": "Where to read more",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "The rule in `CLAUDE.md` (\"What this project is\")."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "For agents",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Everything below is detail for sessions. It is folded away in the Project plan."
-      },
-      {
-       "t": "ul",
-       "items": [
-        "**Phone:** up to 640px wide, check at 390×800. ToolShell's phone layout is automatic. DecisionShell uses click-through start screens and a fixed bottom action bar. Bespoke renderers and standalone sandboxes must be checked by hand.",
-        "**Tablet:** 641 to 1180px wide, or a touch-first device (`pointer: coarse`) up to 1400px (an iPad Pro in landscape). Check at 1180×820 and 1024×768, then portrait at 820×1180 and 768×1024 (the phone's stacked layout, with a small \"works best in landscape\" note). Same click-through start screens and fixed bottom bar with text labels; touch targets at least 40px; picture beside question and steps in DecisionShell; two-column worksheet cards and a wider column in ToolShell.",
-        "**Laptop:** check at 1366×768 and 1920×1080. The working area is about one screen tall (`STAGE_H` for Decision tools). Screens 820px high or less get tighter spacing.",
-        "**The switch:** `useLayoutMode()` in `src/shared/layoutMode.ts`. Never read `window.matchMedia(\"(max-width: 640px)\")` in a tool or shell. The shells read it; tools add nothing.",
-        "**View as:** Auto, Mobile, Tablet, Desktop, stored per device by `setViewOverride`. It changes the layout logic only; CSS tied to the real window width (Tailwind `lg:` and so on) still follows the actual window. New device-wide settings go in this menu.",
-        "**Visual direction** (fixed bottom action bar and full-screen option sheets on a phone; pictures and questions sized for the phone, not inheriting desktop size controls) is in `CLAUDE.md`.",
-        "**Do not add a fourth size** without a reason.",
-        "**Cheap checks first:** a headless browser run with a DOM assertion (right controls present, no console errors, nothing off the edge). One screenshot at modest size, only for a layout judgement.",
-        "**Not this:** the old pathway \"Sandboxes and viewports\" was about embedding an interactive picture inside a tool, a different idea; it belongs with the pictures playbook."
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "worked-solutions",
-   "title": "Worked solutions",
-   "status": "rolling out",
-   "measure": "workedSplit",
-   "updated": "2026-10-28",
-   "sections": [
-    {
-     "title": "Intention",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Every Worked Example shows step-by-step working that ends on the answer, with a picture that develops beside it where one fits."
-      }
-     ]
-    },
-    {
-     "title": "Progress",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "Step-by-step reveal with working-step fragments (one written mark per press) is live for every ToolShell tool.",
-        "Developing picture (`stepVisualRenderer`, three layouts) on the tools shown by Matrix → Developing picture.",
-        "Graph builds (SmartGrapher), diagram tools with per-step emphasis (Angles in Triangles is the reference), a single answer step where the last step states the answer (`hideAnswerStep`), rewrite-the-line working (Order of Operations) and the gradient triangle (Properties of Line Equations)."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Next steps",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "A closing answer step for the tools that lack one (find them: ToolShell tools without `hideAnswerStep`).",
-        "More diagram highlighting for Quadrilaterals, Basic Angle Facts, Parallel Lines, Bearings, Circles and Perimeter.",
-        "Make the answer-step split automatic and grain-robust (see Techniques engine).",
-        "More pictures: Iteration and Completing the Square graph builds, a Rounding digit-rule picture, Recipes on a ratio table, fractions and percentages on a bar model, Estimation and fractions on a number line.",
-        "Sandbox viewports inside the steps, and picture composites (a step carrying two pictures)."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Where to read more",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "`docs/reference/pictures.md`, `docs/reference/toolshell.md`; the dashboard Matrix (Developing picture)."
       }
      ]
     }

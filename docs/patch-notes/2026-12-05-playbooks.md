@@ -12,3 +12,4 @@ Strand: Maths
 
 Agent: Claude Code
 Notes: Build Log block not yet written (planner tools unavailable this session)
+- All 21 pathway files are merged into 15 playbooks (Decks, Exam-style questions, Further Discrete, Further Mechanics, Student Revision, Saved questions and printing, Question Options selector, Project plan, Worked solutions and techniques, Building a tool, Pictures, Depth, Smart Progressor, Viewports, Ideas), each with a plain top and a folded For agents section that keeps the full older notes. The Playbooks page shows each playbook's purpose and task count on its closed row.

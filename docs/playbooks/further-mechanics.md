@@ -1,13 +1,41 @@
-# Further Mechanics (AQA 7367 MA–ME)
-- **Status:** building (Dimensional Analysis, Work Done, Energy, Power and Elastic Strings are live on the hub; flashcards are live; reviews and later passes remain)
-- **Updated:** 2026-11-25
+# Further Mechanics
+- **Updated:** 2026-12-05
 
 ## Intention
+Practice tools for every chapter of the AQA Further Maths mechanics option, built on the specification so teachers practise exactly what the papers ask.
+
+## Decisions and rules
+- One tool per chapter, with sub-tools for clusters of statements.
+- Each chapter's tools stay behind Developing tools until the chapter is ready.
+- Every answer is re-worked by a test before the tool goes live.
+- AS and A2 versions of a statement are kept apart.
+
+## Routines
+Building a chapter follows the exam-style questions playbook, with flashcards added as a second step.
+
+## Tasks
+- Harry reviews Work Done, Energy, Power and Elastic, and checks them on a phone, tablet and printer.
+- Exam-style questions for the work, energy and power chapter.
+- Build the other chapters: Momentum, Circular motion, Centres of mass.
+- Flashcard sets for the other chapters.
+- Calibrate the level ladders, and add Depth and Teach material.
+
+## Where to read more
+- `specs/further-mechanics-mc.md`, `specs/corpus/mechanics-mc-question-styles.md`
+- `docs/architecture/MECHANICS_DIAGRAMS_PLAN.md`, `specs/exam/spec/aqa-mechanics.md`
+
+## For agents
+- Live on the hub: Dimensional Analysis (MA), Work Done (MC1, MC5), Energy (MC2, MC3), Power (MC7), Elastic Strings (MC4, MC6), and work, energy and power flashcards.
+- Spec as data: `src/tools/FurtherMechanics/mechanicsSpec.ts`, page `/further-mechanics`.
+
+**From `further-mechanics.md`**
+
+**Intention (older notes)**
 A place for every chapter of the AQA Further Maths mechanics option (MA Dimensional analysis, MB Momentum and collisions, MC Work, energy and power, MD Circular motion, ME Centres of mass and moments), built on the specification, so that teachers can practise exactly what the A-level and AS papers examine. The questions are a mix: generators for the skills that vary by numbers (as in the maths tools) and exam-style chains of parts, a picture per part, a mark scheme and stepped working (as in the Decision tools). The current spec only has about eight years of papers, so each statement is linked back to the legacy AQA M1 to M3 papers (and Edexcel M3 and M4 as extra material), which are a much deeper bank to take question shapes from.
 
 The space is Developing-tools only until a chapter is ready; a chapter goes live on its own when its tool does.
 
-## Progress
+**Progress (older notes)**
 - 2026-11-25. **The hub page was redesigned** (shared with Decision Maths): one card per tool with its skills as plain rows and the specification it covers underneath, A2 on its own line, a "Not built yet" card for uncovered statements, and the older-papers links hidden (`SHOW_OLDER_PAPERS`). The legacy M2 / D1 labels sit in a Developing-tools-only drawer until the older specification is built out as its own part.
 - 2026-11-22. **All four Work, Energy and Power tools are live on the hub** (`enabled: false` removed at Harry's request, before his own review). The review, a real phone, tablet and printer check and the dashboard Review status are still to do and now matter more: they are checks on live tools.
 - 2026-11-22. **The remaining MC gaps are built.** Energy bars (D14) as an optional working picture in Energy and Elastic; Elastic gained a smooth slope, two strings to two fixed points (A2) and a Show That switch; Force and Speed gained a train with coaches and, at A2, work and power from vectors (S63). What remains for MC: Depth and Teach material, calibration, the real phone / tablet / printer check, review and go-live, and the exam-style pass.
@@ -26,7 +54,7 @@ The space is Developing-tools only until a chapter is ready; a chapter goes live
 - 2026-11-14. **Dimensional Analysis audited four ways and fixed** (accuracy, structure and design, ease of use, pitch): given quantities are never asked, g is always tagged, dimensionless things are stated, angle and trig are questions, builds fold into one step with a chevron, exam mark splits follow the papers, named and cannot-work powers questions come from real situations, ten more situations, trig consistency formulas, 40px touch targets and keyboard steps. On a phone it is one open scrolling page; the Decision diagram tools got a clean full-screen working view. Still `enabled: false`: it needs a look on a real phone and printer, then Harry's decision. Shell question settled: **`DecisionShell`**, with the written working as the picture and `renderSolution` for the phone page.
 - Work Done and Energy are the only other chapter tools so far.
 
-## Proposed structure
+**Proposed structure (older notes)**
 One tool per chapter, each with a sub-tool per cluster of statements. This is the starting shape, to be argued with before anything is built.
 
 | Tool | Statements | Sub-tools (draft) | AS / A2 |
@@ -39,7 +67,7 @@ One tool per chapter, each with a sub-tool per cluster of statements. This is th
 
 Legacy source for each statement is in the page (M1 for straight-line momentum; M2 for most of work, energy, circles, centres of mass and equilibrium; M3 for dimensions, restitution and impulse).
 
-## Next steps
+**Next steps (older notes)**
 State at 2026-11-22: Dimensional Analysis (MA), Work Done (MC1, MC5), Energy (MC2, MC3), Power (MC7) and Elastic (MC4, MC6) are all live; flashcards for MC and the hub changes are live on merge. What is left, in order:
 - **Harry's review of Work Done, Energy, Power and Elastic** (D1 to D7 of `specs/further-mechanics-mc.md` were confirmed by Harry on 2026-11-22; the tools went live the same day, before the review), a real phone / tablet / printer check and the dashboard Review status.
 - **Small known roughnesses.** The angle diagram's `F cos θ` and `F sin θ` labels sit oddly at small angles (the generator only draws 10° and above); the Several Forces picture of a road that falls swaps the A and B names on the rising-slope template to fake the direction (see the comment in `workDone/several.ts`); kinetic-energy-only questions in Energy have no picture (display `hidden`). In Power, the force diagram of Power on a Slope is crowded where the resistance lies over the weight's down-slope component (the diagram template draws both at true direction); a smaller diagram or offset labels would fix it. A proper falling-slope option and a velocity-and-body picture would fix these.
@@ -49,5 +77,5 @@ State at 2026-11-22: Dimensional Analysis (MA), Work Done (MC1, MC5), Energy (MC
 - **The other chapters:** MB Momentum and collisions, MD Circular motion, ME Centres of mass and moments, each from the textbook and the spec as MC was; flashcard sets for each; flashcard printing.
 - **Hub tidying (optional):** remove the legacy tags and "How the legacy map was checked" panel (shared with Decision Maths); M4 and M5 legacy mapping still unverified. (The "Exam-style questions" tile name and the MC2 / MC3 double listing were done 2026-11-22.)
 
-## Where to read more
+**Where to read more (older notes)**
 The MC plan: `specs/further-mechanics-mc.md` (the programme brief), `specs/corpus/mechanics-mc-question-styles.md` (the running list of question styles) and `docs/architecture/MECHANICS_DIAGRAMS_PLAN.md` (the diagrams). `specs/exam/spec/aqa-mechanics.md` (the statements, the AS column and the legacy-map check), `src/tools/FurtherMechanics/mechanicsSpec.ts` (the data behind the page), `docs/playbooks/decision-exam-questions.md` and `docs/architecture/DECISION_SHELL_PLAN.md` (the exam-chain pattern), `specs/corpus/network-flows.md` (a tagged corpus), `docs/reference/pictures.md`.

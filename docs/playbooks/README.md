@@ -22,6 +22,6 @@ A playbook can keep its own tasks: things that belong to the whole chunk and not
 ## For agents            the detail for sessions: numbers, names, edge cases, history. Folded away in the Project plan.
 ```
 
-**Moving over from pathways (in progress).** Playbooks used to be called pathways and had a status, a Progress log and Next steps. Files still in that shape keep their `Status`, `Progress` and `Next steps` until they are rewritten: the Progress log is folded into Decisions and rules, and the Next steps become Tasks (for the whole playbook) or progressions on a card (for one tool or feature). Do not add a new section in the old shape.
+**The playbooks.** Decks · Exam-style questions · Further Discrete · Further Mechanics · Student Revision · Saved questions and printing · Question Options selector · Project plan · Worked solutions and techniques · Building a tool · Pictures · Depth · Smart Progressor · Viewports · Ideas. The old pathway files were merged into these; their full older notes are kept at the end of each file's **For agents** section, marked "older notes".
 
 **Never add a playbook, a task or a routine on your own:** only when Harry asks, or after you suggest it in chat and he approves.

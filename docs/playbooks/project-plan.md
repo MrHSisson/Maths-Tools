@@ -1,12 +1,39 @@
-# Project Plan
-- **Status:** building
-- **Updated:** 2026-11-29
+# Project plan
+- **Updated:** 2026-12-05
 
 ## Intention
+One place to see what needs doing on the site and how we handle each chunk of it.
+
+## Decisions and rules
+- Everything attaches to a card: a tool, sub-tool, deck, page or feature.
+- A sub-tool is the lowest card. It has no sub-tree.
+- A card has two lists: fixes (something is wrong) and progressions (something new or better).
+- Now is the short list of what we are on this week.
+- Playbooks hold the rules and routines; cards hold the work.
+- Nothing is added to a playbook, task or routine without Harry asking or approving.
+
+## Routines
+**End of a session:** follow `docs/END_OF_SESSION.md`: checks, repo record, plan, final message.
+
+## Tasks
+- Sort existing tasks into Fixes and Progressions.
+- Break up long tasks in `docs/TASKS.md`.
+- Planner Build Log: a way for Claude to write it.
+
+## Where to read more
+- `AGENTS.md`, `docs/END_OF_SESSION.md`
+- `src/projectPlan/`, `api/project-plan.ts`
+
+## For agents
+- Plan data is a shared blob at `/api/project-plan` (ETag and revision; 409 on conflict). A task without `list` counts as a progression. The Tools dashboard was retired 2026-12-04.
+
+**From `dashboard-checklists.md`**
+
+**Intention (older notes)**
 
 - Keep reminders and next tasks in one place.
 
-## Progress
+**Progress (older notes)**
 
 - Tools open their own card. On a laptop the plan docks beside the tool and can expand to full screen.
 - Browse Site or Pathways. Tap the arrow to expand or the title to open the card.
@@ -21,20 +48,20 @@
 - The Developing tools unlock covers the plan, Admin and the deck editor.
 - Codex verified read and write access on production and imported the active pathways and tasks.
 
-## Next steps
+**Next steps (older notes)**
 
 - [ ] Try the new cards on a phone with Discrete.
 - [ ] Check the Developing tools unlock across the plan, Admin and deck editor on a preview.
 - [ ] Check Claude can read the live plan with its configured key.
 - [ ] Before retiring Admin, check that the standalone Decks section covers the old dashboard's deck actions and update remaining links to Admin.
 
-## Writing entries
+**Writing entries (older notes)**
 
 - One action per task. Add detail only when it helps someone act.
 - Up to three short bullets in an overview.
 - Developments updates say what changed and what comes next.
 
-## Where to read more
+**Where to read more (older notes)**
 
 - `AGENTS.md` for the workflow.
 - `src/projectPlan/` and `api/project-plan.ts` for the UI and service.

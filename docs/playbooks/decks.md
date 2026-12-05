@@ -1,17 +1,56 @@
 # Decks
-- **Status:** building
-- **Updated:** 2026-11-24
+- **Updated:** 2026-12-05
 
 ## Intention
+A deck is a whole lesson on one page, like a stripped-down PowerPoint built from the site's own pieces. Harry edits the decks Claude builds, adds his own, and keeps them tidy in folders.
+
+## Decisions and rules
+- Decks are data. The shared copy is the master and the repo copy is a backup.
+- Harry's version wins when he and Claude edit the same deck.
+- Filing a deck in a folder never changes the deck. A deck can sit in several folders.
+- A phone only previews a deck. Editing is for tablet and laptop.
+- Each practice slide has at least five fixed questions, and the working matches the tool's method.
+- Never put three Depth slides in a row.
+
+## Routines
+**Building a deck from a lesson plan**
+1. Read the lesson plan, or the textbook pages Harry sent.
+2. Build it with the deck commands, then run the checks.
+3. Look at the key slides, then tell Harry where to see it.
+
+## Tasks
+- Teach the Year 9 Estimation deck, note what to change, then publish it.
+- Match the slides' look to Harry's PowerPoints (needs one or two examples from him).
+- Editor: group and ungroup, rotate, and a proper check on a tablet.
+- More slide pieces when a deck needs them: place value table, counters, algebra tiles.
+- Decide which slide surfaces survive (decks and Depth stay; Teach tab and lesson decks retire).
+- Deck folders: drop the old category tables once By topic has been used for a while.
+
+## Where to read more
+- `docs/reference/decks.md` and its three topic files
+- `docs/design/LESSONS.md`, `docs/design/TEXTBOOK_LESSON_DECKS.md`, `docs/design/DECK_BUILD_CHECKLIST.md`
+- `specs/decks/`
+
+## For agents
+- Deck pages live at `/decks/<id>`; the list is the folder explorer at `/deck-gallery` (By class, By topic, list view, search). Engine: `api/_folders.ts`, tables `maths.deck_folders` and `maths.deck_folder_items`.
+- Folder rules live in `applyFolderOp` and are tested. Deleting a folder moves its decks and subfolders up a level; no deck is deleted. Drop on Not filed clears placements in that tree.
+- Build and check with `npm run deck -- build|check|verify|preflight`. Rules in `deckRules.ts`, checks in `deckChecks.ts`, pieces in `src/decks/pieces.ts`.
+- Rules R42 to R44 in CLAUDE.md apply. Never put a plan task here that belongs on one tool's card.
+- Possible later: a New deck made inside the open folder files itself there; reorder decks inside a folder; filter by band; search inside slide text.
+- Remaining old Next steps (not yet tasks): question builders for more tools; remove legacy bank code (`practice`, `grid.bank`, `estimationBank`, `materializeDeck`); teacher notes per slide and an outline view; a visible timer; match-up and sort; draw ratio-table working in generator slides.
+
+**From `decks.md`**
+
+**Intention (older notes)**
 Whole lessons on their own page (`/decks/<id>`, also reached from a tool's burger menu): a stripped-down PowerPoint built around the site's own pieces (boards, practice questions, question grids, Depth cards, live generators). Harry refines the decks Claude builds, adds slides to them and builds his own. This pathway also absorbs the old **Slides** question (which of four slide surfaces survive) and **Lessons and Teach decks**: the plan is to fold the Teach tab and lesson decks into decks, then retire them.
 
-## Progress
+**Progress (older notes)**
 
 - **Combining ratios** (2026-11-28, branch `claude/dazzling-darwin-m310w7`, not merged): a Year 9 lesson on combining ratios that share a part. Built the ratio table's arrows that skip rows (shared table and deck piece), a Combining Ratios tab in Ratio Manipulation, its Depth bank and `Q.ratioCombine`, then the deck (26 slides, three fixed sets, two book works, four Depth cards). Not on the shared service until the table change is merged and Harry has seen the look. Plans: `specs/decks/combining-ratios.md`, `specs/ratio-manipulation-combining.md`.
 - Composite shapes (2026-11-24): Year 7 end-of-topic lesson, 20 slides, fully authored (eight whiteboard questions and three models, an eight-question picture worksheet, exit ticket; trapezia worked with the formula, houses give the total height). Pictures are authored SVG images, no site code; plan in `specs/decks/composite-shapes.md`.
 - Sharing in a ratio (2026-11-15, rebuilt after Harry's first look): 30-slide recap lesson for the middle band, built round the mistakes. Every section runs a Depth card (who is right?), a worked bar model that fills in click by click, five authored whiteboard questions, the tool's live generator at Level 2, then an independent set (a 3 × 3 board grid, then printed sheets of nine, nine and fifteen in the cells layout). All 62 questions authored in difficulty ladders (a : b from the start, no hints) and recomputed by test. Ratio Sharing gained three-part ratios, unsimplified ratios, quantity contexts, a check step and its first Depth bank (15 items). The bar-model slide piece now stages values and shares as separate clicks and a row's total can be `given`; generator slides always centre their question. A working copy in the shared deck store, not published. Plan: `specs/decks/ratio-sharing.md`.
 - Lesson pitch (2026-11-14): a deck can be labelled Upper, Middle or Lower band (editor's About the deck); shown only in the card's (i); kept in the published listing.
-- Deck strands and topics Harry controls (2026-11-14; replaced on 2026-11-24 by deck folders, see `docs/playbooks/deck-folders.md`): replaces the five fixed strands. A two-level tree (strand, then topic) and the filing of each deck live in their own tables (so filing never touches a deck); Manage categories on the Decks page, drag a card onto a heading (or Filed under in its (i) for touch), the same menu in the editor's About the deck, the dashboard filtered by it; the public sees only strands and topics with published decks. Seeded as five maths strands, A-Level (Maths, Further Maths) and Starters. `deck categories` / `deck file` for Claude. Before this the page showed Number as the only strand with decks and put the rest under Other decks.
+- Deck strands and topics Harry controls (2026-11-14; replaced on 2026-11-24 by deck folders, see `docs/playbooks/decks.md`): replaces the five fixed strands. A two-level tree (strand, then topic) and the filing of each deck live in their own tables (so filing never touches a deck); Manage categories on the Decks page, drag a card onto a heading (or Filed under in its (i) for touch), the same menu in the editor's About the deck, the dashboard filtered by it; the public sees only strands and topics with published decks. Seeded as five maths strands, A-Level (Maths, Further Maths) and Starters. `deck categories` / `deck file` for Claude. Before this the page showed Number as the only strand with decks and put the rest under Other decks.
 - Deck quality system (2026-11-14, after an audit of the repeated deck problems: repeated numbers, layout and sizing, pitch and length, answer give-aways, checks that pass without anyone looking, rework from ambiguous feedback): the look card (`deck looks`) and a visual review (`deck review`, `sheet` revealing clicks); shared pieces and `LOOK` tokens (`src/decks/pieces.ts`); build rules (`deckRules.ts`) with `build` failing on a repeated number; layout checks that measure every question, the working-open and answers-shown views and warn on an orphaned number; a title-consistency warning; an unmerged-code warning; `verify`, `sheet` and `check --layout` fixed for decks that exist only as a file; the plan template, lesson style, checklist and reference updated. Worked example: `specs/decks/factors-hcf-systematic-listing.build.ts`.
 - Factors, common factors and HCF (2026-11-13, reformatted 2026-11-14 after Harry's first look: 17 slides, no drawn calculator, full-width centred whiteboards, factor-pairs tables for two numbers, plain large book sets): Set 6 lesson after the multiples deck, one lesson. List factors, common factors, HCF; Casio fx-85GT CW key-press slides teach the calculator method (whole number means factor, stop when the answer is smaller than the divisor); bigger whiteboard numbers with partly completed working, then a count, then a hint, then none; six-question book sets. All 36 questions authored and recomputed in the build script. Built and in the repo, awaiting Harry's visual check. Plan: `specs/decks/factors-hcf-systematic-listing.md`.
 - Multiples and common multiples (2026-11-11): 13-slide Set 6 lesson, 45 minutes after Harry's separate TT starter. All 35 questions are authored by hand: listing first, two-list common multiples, then LCM by systematic listing and circling both matches. Repitched after Harry’s review: first five multiples of two-digit numbers (15, 18, 21, 30 etc.) and selected two-digit LCM pairs (12/16, 15/20, 21/14 etc.). Includes fading scaffolds, optional times-table-grid support, nine fresh first-five-multiples book questions before common multiples (3 × 3), then twelve fresh LCM-only book questions and a common-multiple/LCM exit. The addition model uses arrows between terms with +15 underneath. See `specs/decks/multiples-systematic-listing.md`. Alignment refined after review: native definition slides without added footer sentences, aligned list labels/columns/circles and guided answer rows. Saved to the shared Neon-backed deck service and read back with all 13 slides matching; the repo JSON is the backup.
@@ -43,7 +82,7 @@ Whole lessons on their own page (`/decks/<id>`, also reached from a tool's burge
 - Estimation decimals (2026-11-04): Level 2 gained the Sizes Of Number pool (tenths, both below 1, hundredths, whole numbers); the Decimals section has the "dividing by less than 1" discussion, then eight whiteboard questions, then a hand-written 4 × 4 book set of 16 (`y9-bd1…16`). Pushed to the shared copy.
 - Lessons pilots (dev-gated): Indices (2 lessons) and Rounding (2 lessons); Fractions +/- has a Teach tab. Nothing live yet.
 
-## Next steps
+**Next steps (older notes)**
 - Teach from the Year 9 Estimation deck, note what to change, then publish it (Publish this deck in the editor, after the merge).
 - Match the slides' look to Harry's PowerPoints (needs one or two examples) and fill the "Look" section of `docs/design/LESSON_STYLE.md`.
 - Question builders for more tools as decks need them; refresh the smoke scripts' slide numbers for the new deck.
@@ -53,5 +92,29 @@ Whole lessons on their own page (`/decks/<id>`, also reached from a tool's burge
 - Decide which slide surfaces survive (leaning: keep decks and Depth, fold the Teach tab and skill slides in), try the lesson pilots with a class, retire the Teach tab and lesson decks, and decide when decks go live.
 - Side tasks for decks, done when a deck needs them (not before): more slide pieces (place value table, number line, area model, counters, algebra tiles, prime factor tiles), Depth banks and fixed-question builders for tools that lack them. `npm run deck -- preflight <tool>` shows what a tool is missing.
 
-## Where to read more
+**Where to read more (older notes)**
 `docs/reference/decks.md`, `docs/design/LESSONS.md`, `docs/reference/depth-teach-lessons.md`, `specs/decks/`.
+
+**From `deck-folders.md`**
+
+**Intention (older notes)**
+Decks in a file-explorer structure: folders inside folders, to a sensible depth, for the Decks page's two views (By class and By topic), instead of a fixed two-level strand list and a fixed class list. A deck can sit in several folders (like a shortcut; the deck is never copied). One folder engine and one explorer screen serve both views. Decks themselves are never touched by filing, so Harry's decks, their links and their published copies are not disrupted. Decided with Harry, 2026-11-24. All four steps are built.
+
+**Progress (older notes)**
+- 2026-11-24, **step 1 (merged, PR 164):** the folder engine (`api/_folders.ts`, tables `maths.deck_folders` and `maths.deck_folder_items`, a `class` and a `topic` tree) and By class running on it. The class tree is seeded once with Harry's years and classes. By class is signed-in only and the default view. A deck's made date is new (`maths.decks.created_at`).
+- 2026-11-24, **step 2 (merged, PR 164):** the explorer screen: a breadcrumb trail, subfolder tiles beside the deck cards, any depth (capped at 6), New folder, rename, reorder, Move into…, delete (a folder's decks go up to its parent and its subfolders move up a level; no deck is deleted), and drag a deck card or a folder onto a folder tile or a breadcrumb. Rules live in `applyFolderOp` and are tested. A touch screen uses Move into…; a phone browses only.
+- 2026-11-24, **step 3 (on its branch, not merged):** By topic runs on the same explorer. The existing strands, topics and filing are copied once into the `topic` tree (same ids and order; decks carrying a strand but unfiled are filed under it; the old `deck_categories` and `deck_filing` tables are left in place, no longer read). The old categories code, API reads and writes, Manage categories controls and their tests are removed. New with this step: a **Not filed** tile (so a deck in no folder is always reachable), a read-only **public** explorer for signed-out visitors (published decks, topic tree only), the editor's About the deck as folder checklists for both trees, the dashboard's deck list filtering by topic folder, the `deck` CLI's `categories` and `file` commands on folders, and a brand-new deck filed under the strand it carries on its first save. The New deck / Slide library / Check for changes toolbar is back on the signed-in page (it had been missing from the By class view).
+- 2026-11-25, **step 4, the list view (merged, PR 169):** a plain **list view** is the default for a folder's decks (title, band tag, slides, made, edited, published; click a column heading to sort), with the preview cards kept as a toggle. Folders are rows in the list, and the list reads no slide pictures. The band is the existing lesson pitch.
+- 2026-11-25, **step 4, search (on its branch, not merged):** search across every deck (title or summary; results show each deck's folder; matching folders as chips; also for the signed-out view, published decks only), using the same list and sorting. The two step 4 branches were reconciled on 2026-11-25: one `editedAt` field, one sort, one list view.
+
+- 2026-11-25, **placing a deck in two places (on the branch, not merged):** the "Add a deck…" dropdown is gone. A drag always moves a deck; **Repeat** on a deck starts a placing mode where the folders are browsed and **Place here** adds the second place (one deck in several folders, not a copy). The tree reads no longer carry a list of every deck's title.
+
+- 2026-11-30, **drag destinations:** dragging a deck opens a list of destinations in the current tree. Decks can move from Not filed to any folder and back from any folder. Drops on a folder keep other placements. Drops on Not filed clear all placements in that tree.
+
+**Next steps (older notes)**
+- **Once By topic has been used for a while:** drop the old `maths.deck_categories` and `maths.deck_filing` tables and the migration that reads them.
+- **Possible:** a New deck made inside the open folder files itself there; reorder decks by hand inside a folder; filter by band; search inside slide text.
+
+**Where to read more (older notes)**
+- `docs/reference/decks-building.md` ("Decks in folders")
+- `docs/FEATURES.md` ("Decks in folders")

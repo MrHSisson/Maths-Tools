@@ -1,0 +1,24 @@
+# Building a tool
+- **Updated:** 2026-12-05
+
+## Intention
+Every tool is built the same way from a ready brief, so a new one looks and behaves like the rest.
+
+## Decisions and rules
+- Only a brief marked ready gets built.
+- A tool is started from the scaffold command, never by hand.
+- Tools register in one place and never edit the landing page.
+- Every tool keeps its test hook, so the checks find it.
+- Zero build errors before a push.
+
+## Routines
+**New tool:** scaffold it, write the generator, check on three sizes, add tests, add the patch note.
+
+## Tasks
+Nothing yet.
+
+## Where to read more
+- `docs/reference/building-a-tool.md`, `docs/HOW_A_TOOL_IS_BUILT.md`
+
+## For agents
+- Scaffold: `npm run new-tool -- --name "..." --category <Folder> --path /url --description "..."`. Registry: `src/registry.ts`. Test hook: `export const __test = { TOOL_CONFIG, generateQuestion }`.
