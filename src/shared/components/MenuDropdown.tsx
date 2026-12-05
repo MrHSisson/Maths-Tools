@@ -169,7 +169,7 @@ export const MenuDropdown = ({
         <div className="border-t border-gray-100 my-1" />
         {devMode && <button
           onClick={() => { onClose(); openProjectPlan(); }}
-          title="The project plan: tasks, pathways and the site map (Alt+P)"
+          title="The project plan: tasks, playbooks and the site map (Alt+P)"
           className="w-full flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
         >
           <GitFork size={16} className="text-gray-400 flex-shrink-0" />

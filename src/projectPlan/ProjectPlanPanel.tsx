@@ -9,13 +9,15 @@ import { ToolsSection } from "../admin/ToolsSection";
 import { DecksSection } from "../admin/DecksSection";
 import { Dot } from "../admin/ui";
 import { PlanReference, isPlanReference } from "./PlanReference";
+import { Blocks, type Section } from "../admin/DevelopmentsPage";
+import docs from "../generated/adminDocs.json";
 import { PAGE_BG } from "../shared/colors";
 
 const control = "rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-100 disabled:opacity-40";
 const input = "min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm";
 const iconButton = "inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-30";
 const treeTabs = ["site", "developments"] as const;
-const treeLabels = { site: "Site", developments: "Pathways" };
+const treeLabels = { site: "Site", developments: "Playbooks" };
 const featureViews = [
   { id: "feature-tracker", label: "Tracker" },
   { id: "feature-guide", label: "Guide" },
@@ -30,7 +32,7 @@ type Save = (plan: ProjectPlan) => Promise<boolean>;
 type FsView = "site" | "developments" | "tasks" | "features" | "decks";
 const fsNav: { view: FsView; label: string; Icon: typeof MapIcon }[] = [
   { view: "site", label: "Site", Icon: MapIcon },
-  { view: "developments", label: "Pathways", Icon: ListChecks },
+  { view: "developments", label: "Playbooks", Icon: ListChecks },
   { view: "tasks", label: "Tasks", Icon: LayoutGrid },
   { view: "features", label: "Features", Icon: Sparkles },
   { view: "decks", label: "Decks", Icon: Presentation },
@@ -173,7 +175,7 @@ function AddItem({ parent, plan, save, branch = false, tree, close, subtask = fa
   return <div>
     {!close && <button type="button" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-teal-800 hover:underline"
       aria-expanded={open} onClick={() => setOpen(value => !value)}>
-      <Plus size={16} aria-hidden /> {label ?? (branch ? tree === "developments" ? "Add pathway" : "Add area" : "Add task")}
+      <Plus size={16} aria-hidden /> {label ?? (branch ? tree === "developments" ? "Add playbook card" : "Add area" : "Add task")}
     </button>}
     {open && <form onSubmit={submit} className="flex flex-wrap items-center gap-2 pb-2">
       <input className={`${input} flex-1 basis-36`} aria-label={branch ? "New project branch" : subtask ? "New subtask" : "New checklist item"} placeholder={branch ? "New project branch" : subtask ? "New subtask" : "New checklist item"} maxLength={120} value={title} onChange={event => setTitle(event.target.value)} required autoFocus />
@@ -215,7 +217,36 @@ function MapNode({ node, index, select, expandedIds, toggle, depth = 0, area = f
   </li>;
 }
 
-/** Pathway work that repeats for every chapter: one row per kind of work, the chapters ticked off inside it. */
+interface PlaybookDoc { id: string; title: string; updated: string; sections: Section[] }
+const playbookDocs = docs.playbooks as unknown as PlaybookDoc[];
+
+/** The playbooks, read from docs/playbooks: one row each, opening to its intention, decisions and rules, routines and tasks. */
+function Playbooks() {
+  const [open, setOpen] = useState<string>();
+  return <section aria-label="Playbooks" className="space-y-2">
+    <h3 className="border-b border-slate-200 py-2 text-sm font-semibold text-slate-900">Playbooks</h3>
+    <p className="text-xs text-slate-600">How we handle each essential chunk of the site: the decisions, rules and routines.</p>
+    <ul className="space-y-2">{playbookDocs.map(book => {
+      const expanded = open === book.id;
+      return <li key={book.id} className="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-card">
+        <button type="button" className="flex min-h-11 w-full items-center gap-1 pl-1 pr-3 text-left hover:bg-slate-50" aria-expanded={expanded}
+          onClick={() => setOpen(expanded ? undefined : book.id)}>
+          <span className="grid size-9 shrink-0 place-items-center text-slate-600">{expanded ? <ChevronDown size={16} aria-hidden /> : <ChevronRight size={16} aria-hidden />}</span>
+          <span className="min-w-0 flex-1 break-words text-sm font-semibold">{book.title}</span>
+          {book.updated && <span className="shrink-0 text-xs text-slate-500">{book.updated.slice(0, 10)}</span>}
+        </button>
+        {expanded && <div className="space-y-3 border-t border-slate-200 px-4 py-3">
+          {book.sections.map(section => <div key={section.title}>
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-600">{section.title}</h4>
+            <Blocks blocks={section.blocks} />
+          </div>)}
+        </div>}
+      </li>;
+    })}</ul>
+  </section>;
+}
+
+/** Playbook work that repeats for every chapter: one row per kind of work, the chapters ticked off inside it. */
 function Rollouts({ plan, index, save }: { plan: ProjectPlan; index: PlanIndex; save: Save }) {
   const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set());
   return <section aria-label="Rollouts" className="space-y-2">
@@ -257,7 +288,7 @@ function ProjectMap({ plan, index, select, save, expandedIds, toggle, tree }: {
   expandedIds: ReadonlySet<string>; toggle: (id: string) => void; tree: VisiblePlanTree;
 }) {
   const roots = (index.children.get(null) ?? []).filter(node => node.kind === "branch" && treeForRoot(node) === tree);
-  const heading = tree === "developments" ? "Pathways" : `${treeLabels[tree]} tree`;
+  const heading = tree === "developments" ? "Playbook cards" : `${treeLabels[tree]} tree`;
   const visible = plan.nodes.filter(node => node.kind === "branch" && !index.deckItems.has(node.id));
   const pinned = visible.filter(node => node.pinned);
   const pinnedTasks = plan.nodes.filter(node => node.kind === "task" && node.pinned && !node.done && !index.deckItems.has(node.id) && !chapterDeliverableIds.has(node.id)
@@ -265,6 +296,7 @@ function ProjectMap({ plan, index, select, save, expandedIds, toggle, tree }: {
   const dependencies = visible.flatMap(node => node.needs
     .filter(id => !index.deckItems.has(id) && index.byId.get(id)?.kind === "branch").map(id => ({ node, prerequisite: index.byId.get(id)! })));
   return <div className="space-y-6">
+    {tree === "developments" && <Playbooks />}
     {tree === "developments" && <Rollouts plan={plan} index={index} save={save} />}
     <section aria-label="Project tree" className="space-y-2">
     <h3 className="border-b border-slate-200 py-2 text-sm font-semibold text-slate-900">{heading}</h3>
@@ -863,7 +895,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
         {!fullscreen && <nav aria-label="Project plan views" className="flex items-center gap-x-2 overflow-x-auto">
           <button className={viewControl} aria-pressed={!selectedId && tree === "site"} onClick={() => selectTree("site")}>Site</button>
           <button className={viewControl} aria-pressed={selectedId === "all-tasks"} onClick={() => select("all-tasks")}>Tasks</button>
-          <button className={viewControl} aria-pressed={!selectedId && tree === "developments"} onClick={() => selectTree("developments")}>Pathways</button>
+          <button className={viewControl} aria-pressed={!selectedId && tree === "developments"} onClick={() => selectTree("developments")}>Playbooks</button>
           <button className={viewControl} aria-pressed={features} onClick={() => select("feature-tracker")}>Features</button>
           {hereId && <button className={`${viewControl} ml-auto`} aria-pressed={selectedId === hereId} onClick={() => select(hereId)}>{hereId === tool?.id ? "This tool" : "This sub-tool"}</button>}
         </nav>}

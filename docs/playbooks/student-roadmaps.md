@@ -15,4 +15,4 @@ To be agreed with Harry. Nothing is queued; this pathway holds the idea and what
 ## Where to read more
 - `docs/roadmaps/linear-programming.md` (the stage table the Linear Programming data follows)
 - `src/shared/roadmap/`, `src/roadmaps/linearProgramming.ts`, `src/tests/roadmap.test.ts`
-- `docs/pathways/linear-programming.md` (the tools the steps open)
+- `docs/playbooks/linear-programming.md` (the tools the steps open)

@@ -165,7 +165,7 @@ export const MECHANICS_GROUPS: Record<string, Array<{ heading: string; devOnly?:
 };
 
 /** Sub-tools planned for each statement but not built: shown greyed out on the hub so a teacher can see what is coming (the plan is specs/further-mechanics-mc.md for MC and
- *  docs/pathways/further-mechanics.md for the other chapters). `a2` marks one that exists only at A2. Chapter MA is built, so it has none. */
+ *  docs/playbooks/further-mechanics.md for the other chapters). `a2` marks one that exists only at A2. Chapter MA is built, so it has none. */
 export const MECHANICS_PLANNED: Record<string, { label: string; a2?: boolean }[]> = {
   MB1: [{ label: "Conservation of momentum" }],
   MB2: [{ label: "Restitution and impacts" }],

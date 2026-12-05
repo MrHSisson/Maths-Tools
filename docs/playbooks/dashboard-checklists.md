@@ -38,4 +38,4 @@
 
 - `AGENTS.md` for the workflow.
 - `src/projectPlan/` and `api/project-plan.ts` for the UI and service.
-- `docs/TASKS.md` and `docs/pathways/` for earlier planning notes.
+- `docs/TASKS.md` and `docs/playbooks/` for earlier planning notes.

@@ -34,7 +34,7 @@ Book work: one take-home piece only (house rule), 3 × 4 book work **or** a pinn
 
 | Need | On the site today | Plan |
 |---|---|---|
-| Grid / area model as a slide piece | **Built 2026-12-03** (`areaModel`, `S.areaModel`). It was listed as not built (`docs/pathways/core-representations.md`, `decks.md`). A Board (table, Structure only) can draw the 2 × 2 but has no per-box click order. | Done: Filled in / Structure only / Blank, a click each for the top, the side, box meanings, values and total. Merge the code before pushing the deck. |
+| Grid / area model as a slide piece | **Built 2026-12-03** (`areaModel`, `S.areaModel`). It was listed as not built (`docs/playbooks/core-representations.md`, `decks.md`). A Board (table, Structure only) can draw the 2 × 2 but has no per-box click order. | Done: Filled in / Structure only / Blank, a click each for the top, the side, box meanings, values and total. Merge the code before pushing the deck. |
 | Number line with jumps | **Built 2026-12-03** (`numberLine`, `S.numberLine`): jumps one per click, two colours for "20 jumps then one more". | Done. |
 | Worked chain by click | Yes: any element can carry `step`. | Use Blank slides with text/maths lines. |
 | Fixed questions with matching working | `Q.open` (last resort): no multiplication tool carries partitioned working. `MultiplicationGenerator` exists in `src/tools/Generators` but is not a partition or grid method. | Run `npm run deck -- preflight` on it. The safe route is `Q.open` with authored working, recomputed per the routine. A generator for partition and grid is a later tool, not a blocker. |

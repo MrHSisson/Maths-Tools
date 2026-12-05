@@ -202,7 +202,7 @@ Ink gestures that start on controls pass through without dots, even beside recen
 **For:** one tool at a glance in a side panel: what it is and has (read from the code), what it does and its recent changes (read from its own words and the patch notes), and a Review status you set. Each section can be folded. 
 
 ### Developments
-**For:** the plan in one place, with a drop-down between three views. **Tasks** (`docs/TASKS.md`): smaller to-dos, grouped as in progress, open, recurring and done. **Pathways** (`docs/pathways/`): the larger developments, one card each with intention, progress and next steps, grouped as in progress (building, then rolling out), ideas, done and paused; a rolling-out pathway shows how many live tools have it. **Feature tracker**: by feature, which tools have it.
+**For:** the plan in one place, with a drop-down between three views. **Tasks** (`docs/TASKS.md`): smaller to-dos, grouped as in progress, open, recurring and done. **Pathways** (`docs/playbooks/`): the larger developments, one card each with intention, progress and next steps, grouped as in progress (building, then rolling out), ideas, done and paused; a rolling-out pathway shows how many live tools have it. **Feature tracker**: by feature, which tools have it.
 
 
 

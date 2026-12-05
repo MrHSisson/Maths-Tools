@@ -3,7 +3,7 @@
 //   guide — docs/HOW_A_TOOL_IS_BUILT.md (every "## " section)
 //   features — docs/FEATURES.md (every "## " group and "### " feature)
 //   tasks — docs/TASKS.md (every "### " task under its "## " status heading)
-//   pathways — docs/pathways/*.md (status, measure, updated and the "## " sections of each pathway)
+//   playbooks — docs/playbooks/*.md (updated, and the "## " sections of each playbook; an older file also has status and measure)
 //   tools — per tool: what it says about itself (its <Tool>.about.ts) and the patch-note entries that mention it
 // Run: npm run facts (writes) · node scripts/adminDocs.mjs --check (the stale-docs test uses it).
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
@@ -66,9 +66,9 @@ function readTasks() {
   return out.map(t => ({ status: t.status, title: t.title, blocks: toBlocks(t.lines) }));
 }
 
-/** docs/pathways/*.md → [{ id, title, status, measure, updated, sections }]. */
-function readPathways() {
-  const dir = join(ROOT, "docs/pathways");
+/** docs/playbooks/*.md → [{ id, title, status, measure, updated, sections }]. */
+function readPlaybooks() {
+  const dir = join(ROOT, "docs/playbooks");
   return readdirSync(dir).filter(f => f.endsWith(".md") && f !== "README.md").sort().map(f => {
     const lines = readFileSync(join(dir, f), "utf8").split("\n");
     const head = key => (lines.find(l => l.startsWith(`- **${key}:**`)) ?? "").replace(`- **${key}:**`, "").trim();
@@ -172,7 +172,7 @@ function computeAdminDocs() {
   const featIntro = [];
   for (const l of featSrc.slice(1)) { if (l.startsWith("## ")) break; featIntro.push(l); }
   const features = [{ title: "About this page", level: 1, blocks: toBlocks(featIntro) }, ...sections(featSrc, ["## ", "### "])];
-  return { guide: tidyGuide(guide), features: tidyFeatures(features), tasks: readTasks(), pathways: readPathways(), tools: readToolInfo() };
+  return { guide: tidyGuide(guide), features: tidyFeatures(features), tasks: readTasks(), playbooks: readPlaybooks(), tools: readToolInfo() };
 }
 
 /** The dashboard shows content only: no process notes, build instructions or how-to-use-this-page paragraphs. */
@@ -205,6 +205,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   } else {
     writeFileSync(OUT, next);
     const d = JSON.parse(next);
-    console.log(`adminDocs.json: ${d.guide.length} guide sections, ${d.tasks.length} tasks, ${d.pathways.length} pathways, ${d.features.length} feature sections`);
+    console.log(`adminDocs.json: ${d.guide.length} guide sections, ${d.tasks.length} tasks, ${d.playbooks.length} playbooks, ${d.features.length} feature sections`);
   }
 }

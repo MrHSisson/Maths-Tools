@@ -31,6 +31,16 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-05 — Pathways become Playbooks
+
+- A playbook is where we write down how we handle one essential chunk of the site: its intention, the decisions and rules we have made, and the routines we follow. Concrete work (a fix or a progression) belongs on a card in the Project plan, not in a playbook.
+- `docs/pathways/` is now `docs/playbooks/`, with a new README describing the shape (Intention, Decisions and rules, Routines, Tasks, Where to read more). The existing files keep their old Status, Progress and Next steps until each is rewritten; the two done ones (`delivery-workflow`, `question-options-one-look`) are deleted.
+- The Project plan's Pathways view is now **Playbooks**: the playbooks read from the docs, each opening to its sections, above the existing playbook cards.
+- Not done yet: merging the old pathways into the planned set of playbooks, moving their Next steps onto cards, writing the routines (the exam-generator one first) and splitting the long tasks.
+
+Agent: Claude Code
+Notes: Build Log block not yet written (planner tools unavailable this session)
+
 ## 2026-12-04 — Simplex print: the page is the working space
 
 - Printed Simplex questions (all sub-tools, including Non-standard problems) now put the question and any tableau or table in a white card at the top of the page, over a full-page dotted working area, instead of a fixed-height box under them.

@@ -841,7 +841,7 @@
    "blocks": [
     {
      "t": "p",
-     "s": "Suggested 2026-11-21, approved by Harry. Set the Review status and notes on the Tools dashboard for Flashcards, Work Done, Energy, Power and Elastic Strings once Harry has looked at them (none is set yet), then the go-live check for the four Work, Energy and Power tools: a real phone, tablet and printer check, then remove `enabled: false`. Links: `/admin`, `docs/pathways/further-mechanics.md`."
+     "s": "Suggested 2026-11-21, approved by Harry. Set the Review status and notes on the Tools dashboard for Flashcards, Work Done, Energy, Power and Elastic Strings once Harry has looked at them (none is set yet), then the go-live check for the four Work, Energy and Power tools: a real phone, tablet and printer check, then remove `enabled: false`. Links: `/admin`, `docs/playbooks/further-mechanics.md`."
     }
    ]
   },
@@ -861,7 +861,7 @@
    "blocks": [
     {
      "t": "p",
-     "s": "Banked 2026-11-15 at Harry's request. **Deck built 2026-11-18 and reworked the same day after Harry's first look (`prime-factor-trees`, 19 slides, on the shared copy; merged in PR #141; awaiting his next review).** Earlier:  the plan is `specs/decks/prime-factor-trees.md` (agreed with Harry; he draws the trees himself, so the deck is questions and answers only). A **Factor tree slide piece** was built on branch `ccr-8fd397fb-lwfz38` but this deck does not use it; still to do: the sets and the table for Harry, four misconception tags, the look card, the deck. Original note: A lesson on prime factorisation using factor trees: the Phase 3 sketch in `specs/decks/primes-and-divisibility.md` is the starting point, with the existing `factorTree` Teach scene and the prime factor tiles representation. Needs a lesson plan first (`docs/design/templates/`), then a deck; consider whether a Prime Factorisation tool follows. Links: `specs/decks/primes-and-divisibility.md`, `docs/pathways/decks.md`, `docs/design/LESSON_STYLE.md`."
+     "s": "Banked 2026-11-15 at Harry's request. **Deck built 2026-11-18 and reworked the same day after Harry's first look (`prime-factor-trees`, 19 slides, on the shared copy; merged in PR #141; awaiting his next review).** Earlier:  the plan is `specs/decks/prime-factor-trees.md` (agreed with Harry; he draws the trees himself, so the deck is questions and answers only). A **Factor tree slide piece** was built on branch `ccr-8fd397fb-lwfz38` but this deck does not use it; still to do: the sets and the table for Harry, four misconception tags, the look card, the deck. Original note: A lesson on prime factorisation using factor trees: the Phase 3 sketch in `specs/decks/primes-and-divisibility.md` is the starting point, with the existing `factorTree` Teach scene and the prime factor tiles representation. Needs a lesson plan first (`docs/design/templates/`), then a deck; consider whether a Prime Factorisation tool follows. Links: `specs/decks/primes-and-divisibility.md`, `docs/playbooks/decks.md`, `docs/design/LESSON_STYLE.md`."
     }
    ]
   },
@@ -921,7 +921,7 @@
    "blocks": [
     {
      "t": "p",
-     "s": "Done 2026-11-21 on branch `claude/great-heisenberg-5a3nko` (pull request 146), takes effect when merged and deployed. The deck server now keeps a question that needs newer code (a new question format or rectilinear shape or version), the site shows \"This needs a newer version of the site\" for it, and a branch preview (same storage) draws it properly; a deck with such content cannot be published. A separate preview database and bypass secret were judged not needed; `.claude/settings.json` allows the routine deck commands (whether a push still prompts is to be confirmed after the merge). Tracked in `docs/pathways/delivery-workflow.md`. Links: `scripts/deck.mjs`, `api/_decks.ts`, `docs/reference/decks.md`"
+     "s": "Done 2026-11-21 on branch `claude/great-heisenberg-5a3nko` (pull request 146), takes effect when merged and deployed. The deck server now keeps a question that needs newer code (a new question format or rectilinear shape or version), the site shows \"This needs a newer version of the site\" for it, and a branch preview (same storage) draws it properly; a deck with such content cannot be published. A separate preview database and bypass secret were judged not needed; `.claude/settings.json` allows the routine deck commands (whether a push still prompts is to be confirmed after the merge). Links: `scripts/deck.mjs`, `api/_decks.ts`, `docs/reference/decks.md`"
     }
    ]
   },
@@ -936,7 +936,7 @@
    ]
   }
  ],
- "pathways": [
+ "playbooks": [
   {
    "id": "accessibility",
    "title": "Accessibility",
@@ -1029,7 +1029,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "`docs/pathways/smart-progressor.md`."
+       "s": "`docs/playbooks/smart-progressor.md`."
       }
      ]
     }
@@ -1167,7 +1167,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Rounding up after the merge (Harry asked for these to be noted, 2026-11-26): 1. **The exam side needs more work** (Harry). The exam page (`/cpa-exam`) is a thin page over the eleven existing chains; what to change is still to be decided. It is meant to grow into an exam-paper tool (a whole paper, mixed chains). See also `docs/pathways/decision-exam-questions.md`. 2. **The `resource-levelling` lesson deck is left unattached** (Harry's decision). Its data still names the old tool (`tool: critical-path`, `toolPath: /critical-path`), so Cascade Charts and Resources does not list it and its link goes through the redirect to Activity Networks (it names no tab), not to levelling. To attach it: change both fields to `cpa-charts` and `/cpa-charts` in `src/decks/data/resource-levelling.json` and in the shared copy (`npm run deck`). 3. **Dashboard Review notes** for the five tools (Activity Networks, Times Float and Critical Paths, Changes and Reasoning, Cascade Charts and Resources, Critical Path Exam Questions), through the dashboard notes API (`AGENTS.md`). 4. **Phone and tablet look** by eye: Changes and Reasoning and Cascade Charts and Resources on a phone; the exam page on a phone and a tablet. (The shell smoke check passes for all five.) 5. **Handoff block** \"split Critical Path Analysis into four skill tools\": delete once merged. Then delete this pathway file when items 1 to 4 are settled, with a summary in the Build Log (the Build Log block for the split is written)."
+       "s": "Rounding up after the merge (Harry asked for these to be noted, 2026-11-26): 1. **The exam side needs more work** (Harry). The exam page (`/cpa-exam`) is a thin page over the eleven existing chains; what to change is still to be decided. It is meant to grow into an exam-paper tool (a whole paper, mixed chains). See also `docs/playbooks/decision-exam-questions.md`. 2. **The `resource-levelling` lesson deck is left unattached** (Harry's decision). Its data still names the old tool (`tool: critical-path`, `toolPath: /critical-path`), so Cascade Charts and Resources does not list it and its link goes through the redirect to Activity Networks (it names no tab), not to levelling. To attach it: change both fields to `cpa-charts` and `/cpa-charts` in `src/decks/data/resource-levelling.json` and in the shared copy (`npm run deck`). 3. **Dashboard Review notes** for the five tools (Activity Networks, Times Float and Critical Paths, Changes and Reasoning, Cascade Charts and Resources, Critical Path Exam Questions), through the dashboard notes API (`AGENTS.md`). 4. **Phone and tablet look** by eye: Changes and Reasoning and Cascade Charts and Resources on a phone; the exam page on a phone and a tablet. (The shell smoke check passes for all five.) 5. **Handoff block** \"split Critical Path Analysis into four skill tools\": delete once merged. Then delete this pathway file when items 1 to 4 are settled, with a summary in the Build Log (the Build Log block for the split is written)."
       }
      ]
     },
@@ -1177,7 +1177,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "`src/shared/decision/CpaTool.tsx`, `cpaHomes.ts`, `cpaGenerate.ts`, `src/tools/Decision/decisionSpec.ts`; `docs/pathways/resource-levelling.md`; `docs/pathways/decision-exam-questions.md`; `docs/architecture/DECISION_SHELL_PLAN.md`."
+       "s": "`src/shared/decision/CpaTool.tsx`, `cpaHomes.ts`, `cpaGenerate.ts`, `src/tools/Decision/decisionSpec.ts`; `docs/playbooks/resource-levelling.md`; `docs/playbooks/decision-exam-questions.md`; `docs/architecture/DECISION_SHELL_PLAN.md`."
       }
      ]
     }
@@ -1263,7 +1263,7 @@
        "items": [
         "`AGENTS.md` for the workflow.",
         "`src/projectPlan/` and `api/project-plan.ts` for the UI and service.",
-        "`docs/TASKS.md` and `docs/pathways/` for earlier planning notes."
+        "`docs/TASKS.md` and `docs/playbooks/` for earlier planning notes."
        ]
       }
      ]
@@ -1432,7 +1432,7 @@
         "Composite shapes (2026-11-24): Year 7 end-of-topic lesson, 20 slides, fully authored (eight whiteboard questions and three models, an eight-question picture worksheet, exit ticket; trapezia worked with the formula, houses give the total height). Pictures are authored SVG images, no site code; plan in `specs/decks/composite-shapes.md`.",
         "Sharing in a ratio (2026-11-15, rebuilt after Harry's first look): 30-slide recap lesson for the middle band, built round the mistakes. Every section runs a Depth card (who is right?), a worked bar model that fills in click by click, five authored whiteboard questions, the tool's live generator at Level 2, then an independent set (a 3 × 3 board grid, then printed sheets of nine, nine and fifteen in the cells layout). All 62 questions authored in difficulty ladders (a : b from the start, no hints) and recomputed by test. Ratio Sharing gained three-part ratios, unsimplified ratios, quantity contexts, a check step and its first Depth bank (15 items). The bar-model slide piece now stages values and shares as separate clicks and a row's total can be `given`; generator slides always centre their question. A working copy in the shared deck store, not published. Plan: `specs/decks/ratio-sharing.md`.",
         "Lesson pitch (2026-11-14): a deck can be labelled Upper, Middle or Lower band (editor's About the deck); shown only in the card's (i); kept in the published listing.",
-        "Deck strands and topics Harry controls (2026-11-14; replaced on 2026-11-24 by deck folders, see `docs/pathways/deck-folders.md`): replaces the five fixed strands. A two-level tree (strand, then topic) and the filing of each deck live in their own tables (so filing never touches a deck); Manage categories on the Decks page, drag a card onto a heading (or Filed under in its (i) for touch), the same menu in the editor's About the deck, the dashboard filtered by it; the public sees only strands and topics with published decks. Seeded as five maths strands, A-Level (Maths, Further Maths) and Starters. `deck categories` / `deck file` for Claude. Before this the page showed Number as the only strand with decks and put the rest under Other decks.",
+        "Deck strands and topics Harry controls (2026-11-14; replaced on 2026-11-24 by deck folders, see `docs/playbooks/deck-folders.md`): replaces the five fixed strands. A two-level tree (strand, then topic) and the filing of each deck live in their own tables (so filing never touches a deck); Manage categories on the Decks page, drag a card onto a heading (or Filed under in its (i) for touch), the same menu in the editor's About the deck, the dashboard filtered by it; the public sees only strands and topics with published decks. Seeded as five maths strands, A-Level (Maths, Further Maths) and Starters. `deck categories` / `deck file` for Claude. Before this the page showed Number as the only strand with decks and put the rest under Other decks.",
         "Deck quality system (2026-11-14, after an audit of the repeated deck problems: repeated numbers, layout and sizing, pitch and length, answer give-aways, checks that pass without anyone looking, rework from ambiguous feedback): the look card (`deck looks`) and a visual review (`deck review`, `sheet` revealing clicks); shared pieces and `LOOK` tokens (`src/decks/pieces.ts`); build rules (`deckRules.ts`) with `build` failing on a repeated number; layout checks that measure every question, the working-open and answers-shown views and warn on an orphaned number; a title-consistency warning; an unmerged-code warning; `verify`, `sheet` and `check --layout` fixed for decks that exist only as a file; the plan template, lesson style, checklist and reference updated. Worked example: `specs/decks/factors-hcf-systematic-listing.build.ts`.",
         "Factors, common factors and HCF (2026-11-13, reformatted 2026-11-14 after Harry's first look: 17 slides, no drawn calculator, full-width centred whiteboards, factor-pairs tables for two numbers, plain large book sets): Set 6 lesson after the multiples deck, one lesson. List factors, common factors, HCF; Casio fx-85GT CW key-press slides teach the calculator method (whole number means factor, stop when the answer is smaller than the divisor); bigger whiteboard numbers with partly completed working, then a count, then a hint, then none; six-question book sets. All 36 questions authored and recomputed in the build script. Built and in the repo, awaiting Harry's visual check. Plan: `specs/decks/factors-hcf-systematic-listing.md`.",
         "Multiples and common multiples (2026-11-11): 13-slide Set 6 lesson, 45 minutes after Harry's separate TT starter. All 35 questions are authored by hand: listing first, two-list common multiples, then LCM by systematic listing and circling both matches. Repitched after Harry’s review: first five multiples of two-digit numbers (15, 18, 21, 30 etc.) and selected two-digit LCM pairs (12/16, 15/20, 21/14 etc.). Includes fading scaffolds, optional times-table-grid support, nine fresh first-five-multiples book questions before common multiples (3 × 3), then twelve fresh LCM-only book questions and a common-multiple/LCM exit. The addition model uses arrows between terms with +15 underneath. See `specs/decks/multiples-systematic-listing.md`. Alignment refined after review: native definition slides without added footer sentences, aligned list labels/columns/circles and guided answer rows. Saved to the shared Neon-backed deck service and read back with all 13 slides matching; the repo JSON is the backup.",
@@ -1493,82 +1493,6 @@
       {
        "t": "p",
        "s": "`docs/reference/decks.md`, `docs/design/LESSONS.md`, `docs/reference/depth-teach-lessons.md`, `specs/decks/`."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "delivery-workflow",
-   "title": "Faster builds, smaller merges and a steadier deck workflow",
-   "status": "done",
-   "measure": "",
-   "updated": "2026-11-21",
-   "sections": [
-    {
-     "title": "Intention",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "The repo is big enough that the way work is built, tested and merged slowed everything down. Planned at Harry's request on 2026-11-20 after four problems came together: 1. **Every merge ran every test.** About 7 minutes of tests (10 to 17 minutes of CI), run three times per merge, even for a docs-only change; nearly all of it Decision Maths. 2. **Branches lived too long.** Several chats and Codex work at once, merging was left to the end of a huge edit, and the same few files (patch notes, generated JSON, registry, tasks) conflicted every time. 3. **Decks depended on the merge order.** The live deck service checked decks with the code on `main`, so deck content waited for a code merge, and pushing a deck needed the Auto mode switch. 4. **Decks vanished from the Decks page.** The device's storage (about 5 MB) was full, so downloaded decks were never saved, yet \"Check for changes\" said \"Updated\"."
-      }
-     ]
-    },
-    {
-     "title": "Progress",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "**Complete on branch `claude/great-heisenberg-5a3nko` (pull request 146, latest CI run all green); it takes effect when Harry merges it. After the merge, delete this file (the planner Build Log block of 2026-11-20 holds the summary).**"
-      },
-      {
-       "t": "p",
-       "s": "**Measured**"
-      },
-      {
-       "t": "ul",
-       "items": [
-        "**Test time:** the full suite was about 965 s of work (6 to 7 minutes on the clock, 19 minutes on a GitHub runner); now about 590 s (about 4 minutes locally). The Critical Path generator, the main cost, builds valid Level 3 networks by design: 480 ms to 27 ms a question (Shorten 5.3 s to 0.4 s), every acceptance rule unchanged, the distribution of questions compared before and after.",
-        "**CI on GitHub:** a full run takes 3.6 to 5.3 minutes (10 to 17 before). A change that is not \"run everything\" (docs, a deck, one tool, one Decision topic) runs a fraction of that; estimated test work per change on a laptop: docs 4 s, decks 32 s, one maths tool 108 s, mechanics 73 s, Critical Path 238 s, Network Flows 353 s, the Decision shell itself 536 s, shared code everything. Path filtering, the balanced runners and the browser cache were built after the last full run on GitHub that was timed; the first pull request after the merge should be read for them."
-       ]
-      },
-      {
-       "t": "p",
-       "s": "**Built (the letters are the original plan's steps)**"
-      },
-      {
-       "t": "ul",
-       "items": [
-        "**Tests and CI (A1 to A6):** ten test areas with path rules (`scripts/testAreas.mjs`: Critical Path, Network Flows, graphs, mechanics, Decision shell, cross-tool checks, per-tool tests, decks, CS, docs); only the areas a change touches run, `main` is compared with the previous commit, a nightly and a manual run run everything; the four runners are balanced by recorded time (`scripts/testShards.mjs`, `scripts/testTimes.json`, `npm run test:times`); the checks that loop over every tool run for only the changed tools (`TOOL_FILES`, `src/tests/toolFilter.ts`; a Decision topic's shared files map to their tools); the smoke job caches the browser; the Network Flows layout tests and `levellingMethod` are split into several files; a closed hole (a `FurtherMechanics` change used to skip its own tests) and one found on the way (the graph topics use two flow files).",
-        "**Merge flow (B1, B2, B4):** the small-chunk rule and the parallel-session rule in `AGENTS.md`; patch notes are one file per session in `docs/patch-notes/` (`docs/PATCH_NOTES.md` is generated); generated files get a git merge rule set by `npm install`. **B3 decided:** no auto-merge and no merge queue; Harry decides each merge and the session says when a branch is ready.",
-        "**Decks (C1 to C5):** the stale deck-preview task corrected; a full device frees space and says \"Storage full\"; decks are listed from a small shared summary and fetched when opened, the device keeps the 8 most recently used and never drops unsent work; the deck server keeps a question that needs newer code (a new question format or rectilinear shape or version), refuses anything else malformed and refuses to publish such a deck, and the site shows \"This needs a newer version of the site\" for it; the unused shared question library was removed; `.claude/settings.json` allows the routine deck commands. **C6 decided not needed:** the tolerant server plus the branch preview (same storage) shows new deck content before its code is merged on production.",
-        "**Tokens and checks (D1, D2, E1, E3):** the cost of a long session is the conversation re-read each turn, so no code-graph tool (D3 not done); `CLAUDE.md` 40 KB to 30 KB and the decks reference split into four topic files; 12 Solving Trig Equations questions solved independently in Wolfram, all matched; the Education Skills plugin stays on.",
-        "**Flaky generators:** under 1 in 100, draw again (built into `makeUniqueQ`; Ratio Manipulation's fall-backs are marked `_fallback`); 1 in 100 or more, an authored fall-back; failing most of the time, a 100+ authored set or a generator built to pass. Measured all of Ratio Manipulation: only Level 2 \"1 : n / n : 1\" falls back (about 1 in 10,000), so no bank is needed. `src/tests/fallbackRates.test.ts` measures. The 1-in-1,000 to 1-in-100 band is Harry's call each time.",
-        "**Not done, on purpose:** a separate mechanics or Critical Path shell (no saving beyond the area split, a large refactor); an authored-bank mechanism (nothing needs it yet).",
-        "**Also fixed along the way:** the dashboard read only `###` patch-note headings (now every entry); README and `CLAUDE.md` describe the new CI; a flaky Ratio Manipulation test is seeded."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Next steps",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "1. **Harry: decide the merge of pull request 146.** Afterwards delete this file, and other open branches merge `main` and run `npm run facts` (add a `docs/patch-notes/` file instead of editing `docs/PATCH_NOTES.md`). 2. **Harry: after the merge, tell the session whether a deck push still prompts** (`.claude/settings.json`; cannot be tested from a cloud session). If Auto mode still blocks it, record that in `AGENTS.md`. 3. **Harry: look at a few Level 3 Critical Path questions** (built differently now, slightly tidier networks; the tests cannot judge the look). 4. **Possible later, not needed to call this done:** Level 3 resource levelling questions take about 0.8 s each (about 300 networks are tried per question kept; a redesign of how they are built); read the first CI run after the merge for the balanced runners and the browser cache."
-      }
-     ]
-    },
-    {
-     "title": "Where to read more",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "`.github/workflows/ci.yml`, `scripts/testAreas.mjs`, `scripts/selectTests.mjs`, `scripts/testShards.mjs`, `src/tests/testAreas.test.ts`, `src/shared/decision/cpa.ts` (`candidate`, `acceptable`), `AGENTS.md` (\"Which tests CI runs\", \"Patch notes are one file per session\", \"Decks Harry edits\", \"A test or generator that fails now and then\"), `docs/reference/decks.md` (\"Deck data and the live server\"), `docs/reference/decks-building.md` (\"Sharing one deck between Harry and Claude\"), `docs/reference/questions-and-working.md` (\"When a generator cannot draw what was asked\"), `docs/TASKS.md`, `src/decks/store.ts`, `src/decks/newerCode.tsx`, `api/_decks.ts`."
       }
      ]
     }
@@ -1764,7 +1688,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "The MC plan: `specs/further-mechanics-mc.md` (the programme brief), `specs/corpus/mechanics-mc-question-styles.md` (the running list of question styles) and `docs/architecture/MECHANICS_DIAGRAMS_PLAN.md` (the diagrams). `specs/exam/spec/aqa-mechanics.md` (the statements, the AS column and the legacy-map check), `src/tools/FurtherMechanics/mechanicsSpec.ts` (the data behind the page), `docs/pathways/decision-exam-questions.md` and `docs/architecture/DECISION_SHELL_PLAN.md` (the exam-chain pattern), `specs/corpus/network-flows.md` (a tagged corpus), `docs/reference/pictures.md`."
+       "s": "The MC plan: `specs/further-mechanics-mc.md` (the programme brief), `specs/corpus/mechanics-mc-question-styles.md` (the running list of question styles) and `docs/architecture/MECHANICS_DIAGRAMS_PLAN.md` (the diagrams). `specs/exam/spec/aqa-mechanics.md` (the statements, the AS column and the legacy-map check), `src/tools/FurtherMechanics/mechanicsSpec.ts` (the data behind the page), `docs/playbooks/decision-exam-questions.md` and `docs/architecture/DECISION_SHELL_PLAN.md` (the exam-chain pattern), `specs/corpus/network-flows.md` (a tagged corpus), `docs/reference/pictures.md`."
       }
      ]
     }
@@ -2027,55 +1951,6 @@
    ]
   },
   {
-   "id": "question-options-one-look",
-   "title": "Question Options: one look",
-   "status": "done",
-   "measure": "",
-   "updated": "2026-10-28",
-   "sections": [
-    {
-     "title": "Intention",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Every option set drawn the same way, with short labels and one vocabulary."
-      }
-     ]
-    },
-    {
-     "title": "Progress",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Done: one button look site-wide (four, three or two to a row, asterisk footnote, split popover), group labels on one vocabulary (2026-10-26), tabs inside the popover for long sets (2026-10-27), option sets regrouped on Binomial Expansion. Consistency checks are tests (`levelLabels.test.ts`, `qoTabs.test.ts`)."
-      }
-     ]
-    },
-    {
-     "title": "Next steps",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "None. Further regrouping happens in each tool's review (see Tasks)."
-      }
-     ]
-    },
-    {
-     "title": "Where to read more",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "`docs/reference/options-and-calibration.md`."
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "resource-levelling",
    "title": "Resource histogram and resource levelling",
    "status": "building",
@@ -2133,7 +2008,7 @@
         "\"Last start\" is still a selectable wording at levelling Level 3 (the shell cannot hide one choice by level); it asks for the time there.",
         "Print basket: questions can be saved and printed later, on this device or by link (`printBasket.ts`).",
         "Printing: question and answer sheets exist for the histogram and levelling tabs (one question per A4 page); several questions per sheet and squared-paper histograms are not built.",
-        "Later, via `docs/pathways/decision-exam-questions.md`: a CPA corpus file and levelling exam parts on the new engine (the exam-style chains still use the older levelling question; plan in the spec; not a priority)."
+        "Later, via `docs/playbooks/decision-exam-questions.md`: a CPA corpus file and levelling exam parts on the new engine (the exam-style chains still use the older levelling question; plan in the spec; not a priority)."
        ]
       }
      ]
@@ -2426,7 +2301,7 @@
        "items": [
         "`docs/roadmaps/linear-programming.md` (the stage table the Linear Programming data follows)",
         "`src/shared/roadmap/`, `src/roadmaps/linearProgramming.ts`, `src/tests/roadmap.test.ts`",
-        "`docs/pathways/linear-programming.md` (the tools the steps open)"
+        "`docs/playbooks/linear-programming.md` (the tools the steps open)"
        ]
       }
      ]

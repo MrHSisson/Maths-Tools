@@ -12,4 +12,4 @@ Not started. It is a student use case, tangled up with Smart Progressor's diffic
 Wait until Smart Progressor has rolled out.
 
 ## Where to read more
-`docs/pathways/smart-progressor.md`.
+`docs/playbooks/smart-progressor.md`.

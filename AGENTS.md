@@ -32,8 +32,8 @@ A session is not finished until build, tests and lint pass. Prefer cheap checks 
 
 - **One fresh branch per session, from an up-to-date `main`.** Never push to `main`, never reuse or stack onto an old feature branch, never rewrite history on another agent's branch.
 - **Small chunks, merged early.** A big build is several small merges, not one long branch. Each merge leaves `main` working, but it need not be a finished tool. The usual layers, in order: (1) a shared piece with its test; (2) the tool behind `enabled: false` or Developing-tools mode; (3) deck content (after the code it needs is on `main`: see "Deck data format"); (4) the switch that makes it live. A chunk is ready when build, tests and lint pass and its docs are in; merge it as soon as it is green (when Harry asks for the pull request), and start the next chunk from the new `main` on a new branch. If a chunk cannot be finished in a session, split it so that what is done can merge. Kickoffs (below) ask for one chunk, never "the whole pathway".
-- **Parallel sessions: one worktree and branch each, and the Handoff note is the claim list.** Each Claude chat is its own container; on one machine give every Codex or local session its own worktree (`git worktree add ../mt-<name> -b <branch> origin/main`) so two never share a working folder. Before starting, read the Handoff note and claim the files, tool or pathway you will touch; two sessions never hold the same area. A long-running chunk that touches a shared file (`src/registry.ts`, `src/shared/index.ts`) merges that edit first, in its own small chunk.
-- **Anyone can work anywhere, but one agent per area at a time.** Neither agent owns files or tools. Before starting, read the planner note **Maths Tools — Handoff** and add a block for your branch (agent, branch, goal, the files, tool or pathway you are touching, state). If an unmerged block already covers your area, do not start: tell Harry or wait. At the end, update your block (state, done, deliberately not done, next, blockers); delete it once merged, since the Build Log and `docs/PATCH_NOTES.md` keep the permanent record. If the planner is unreachable, say so and put the same facts at the top of your patch-notes entry.
+- **Parallel sessions: one worktree and branch each, and the Handoff note is the claim list.** Each Claude chat is its own container; on one machine give every Codex or local session its own worktree (`git worktree add ../mt-<name> -b <branch> origin/main`) so two never share a working folder. Before starting, read the Handoff note and claim the files, tool or playbook you will touch; two sessions never hold the same area. A long-running chunk that touches a shared file (`src/registry.ts`, `src/shared/index.ts`) merges that edit first, in its own small chunk.
+- **Anyone can work anywhere, but one agent per area at a time.** Neither agent owns files or tools. Before starting, read the planner note **Maths Tools — Handoff** and add a block for your branch (agent, branch, goal, the files, tool or playbook you are touching, state). If an unmerged block already covers your area, do not start: tell Harry or wait. At the end, update your block (state, done, deliberately not done, next, blockers); delete it once merged, since the Build Log and `docs/PATCH_NOTES.md` keep the permanent record. If the planner is unreachable, say so and put the same facts at the top of your patch-notes entry.
 - **Shared files are the usual collision points**: `src/registry.ts`, `src/shared/index.ts`, `docs/TASKS.md`, `docs/FEATURES.md`, `package-lock.json`. Edit them minimally and add, never reformat.
 - **Generated files** (`src/generated/toolFacts.json`, `src/generated/adminDocs.json`, `docs/PATCH_NOTES.md`) are never merged or edited by hand. `npm install` sets a git merge rule (`.gitattributes`, `scripts/gitSetup.mjs`) that keeps your copy when both sides changed one, so there is no conflict to resolve: after any merge run `npm run facts` and commit what it writes. (If git does stop on one, take either side and run `npm run facts`.)
 - **Patch notes are one file per session**: add `docs/patch-notes/YYYY-MM-DD-<slug>.md` (first line `Strand: Maths` or `Strand: Computer Science`, a blank line, then the entry ending with `Agent:` and `Notes:` lines). `docs/PATCH_NOTES.md` is built from them by `npm run facts` (a test fails if it is stale), so two sessions never edit the same file.
@@ -53,9 +53,9 @@ The repo, Harry's planner notes and the Project plan are three views of the same
 
 | Source | Its job | What goes in it |
 |---|---|---|
-| **The repo** | **Everything needed to continue successfully.** A fresh session should be able to pick the work up from the repo alone. | The rules (`CLAUDE.md`), the plan (`docs/TASKS.md`, `docs/pathways/`), what shipped (`docs/PATCH_NOTES.md`, older in `docs/history/`), the specs and the code itself. |
+| **The repo** | **Everything needed to continue successfully.** A fresh session should be able to pick the work up from the repo alone. | The rules (`CLAUDE.md`), the plan (`docs/TASKS.md`, `docs/playbooks/`), what shipped (`docs/PATCH_NOTES.md`, older in `docs/history/`), the specs and the code itself. |
 | **The notes** (Harry's planner) | **The deeper record, session by session**, that the repo can reference. | The Build Log (what changed, what we decided and why, what is next — one block per session), Overview (every tool, what is in progress, what is new), Features (plain English, by section), Representations (picture decisions), Characters, Handoff, and the archive of settled decisions. |
-| **The Project plan** (full screen, Developing-tools mode) | **The site and its development at a glance, and what needs doing.** | Facts generated from the code (every tool, its state, what it has) in the Features matrix, the decks overview, pathways and tasks, and each card's Fixes and Progressions. |
+| **The Project plan** (full screen, Developing-tools mode) | **The site and its development at a glance, and what needs doing.** | Facts generated from the code (every tool, its state, what it has) in the Features matrix, the decks overview, playbooks and tasks, and each card's Fixes and Progressions. |
 
 How they stay in step:
 - **Link, don't restate.** A `docs/PATCH_NOTES.md` entry ends with a `Notes:` line naming its Build Log block, and the Build Log block names the branch and links back to the repo entry. A doc or note that needs a number the code can produce (how many tools are live, which tools have Depth) points to the Project plan or says "as of <date>" — its facts are generated, so they cannot drift.
@@ -68,17 +68,17 @@ How they stay in step:
 
 **Work down `docs/END_OF_SESSION.md` before you finish**: it is the short checklist; this section has the detail.
 
-The plan lives in **`docs/pathways/`** (the large developments, one file each) and **`docs/TASKS.md`**
+The plan lives in **`docs/playbooks/`** (the large developments, one file each) and **`docs/TASKS.md`**
 (smaller to-dos). Standing "resume here" prompts are **not** kept in the docs (they rot);
-instead, kickoff blocks are **generated on demand** from a pathway file, and no session's
+instead, kickoff blocks are **generated on demand** from a playbook file, and no session's
 kickoff is ever saved to a file.
 
-**When you finish a unit of a multi-session build:** update the moved pathway's
-**Progress** and **Next steps** (and its `Status`, `Updated`) in `docs/pathways/<name>.md`, and add the patch-notes session file (`docs/patch-notes/`). If the user wants to carry straight on, also output a kickoff block in chat (below) —
+**When you finish a unit of a multi-session build:** update the moved playbook's
+**Progress** and **Next steps** (and its `Status`, `Updated`) in `docs/playbooks/<name>.md`, and add the patch-notes session file (`docs/patch-notes/`). If the user wants to carry straight on, also output a kickoff block in chat (below) —
 but only in chat; never write it into a doc.
 
 **End of a session — keep the three sources in step** (see "How the three sources work together"):
-1. **Repo:** add the patch-notes session file `docs/patch-notes/YYYY-MM-DD-<slug>.md` (see "Patch notes are one file per session"; the entry ending with an `Agent: Claude Code` or `Agent: Codex` line and a `Notes:` line that names the Build Log block) and update the pathway file in `docs/pathways/` (as above); move or add the task in `docs/TASKS.md` if one changed.
+1. **Repo:** add the patch-notes session file `docs/patch-notes/YYYY-MM-DD-<slug>.md` (see "Patch notes are one file per session"; the entry ending with an `Agent: Claude Code` or `Agent: Codex` line and a `Notes:` line that names the Build Log block) and update the playbook file in `docs/playbooks/` (as above); move or add the task in `docs/TASKS.md` if one changed.
 2. **Project plan:** run `npm run facts` if a tool or the registry changed (the facts are generated), then tick the to-dos you finished on their cards and add what you found and did not fix as a fix or a progression (with Harry's approval).
 3. **Notes (planner)** — use the planner tools (`mcp__Harry_s_Planner__*`; load via ToolSearch):
    - **Build Log** — one block at the top of `Maths Tools — Build Log` for every session that changes something, tagged `agent:claude-code` or `agent:codex` (with an `Agent:` first line and the agent in the title; `AGENTS.md` says how when one agent writes for the other): *What changed for teachers*, *What we decided and why*, *Still to do / next*, branch name, and the matching `docs/PATCH_NOTES.md` entry. This is the deeper record the repo points to.
@@ -91,8 +91,8 @@ but only in chat; never write it into a doc.
 
 | When | Do |
 |---|---|
-| **Start** | Read the planner note **Maths Tools — Handoff** and add your branch's block. Read `docs/TASKS.md` and the pathway files for what you will touch, the newest 2–3 `docs/PATCH_NOTES.md` entries, and — if you will touch tools — that tool's card in the Project plan. Run `npm run facts` and check `git status`: a changed `toolFacts.json` means the code moved under the docs. |
-| **As you change something** | One change, one home. A rule or API → `CLAUDE.md`. A decision about direction → the pathway file (its Progress or Next steps). A tool gained or lost a feature → run `npm run facts` and commit the JSON (the Project plan updates itself). A new idea → a pathway with status `idea`; a small job or loose end → `docs/TASKS.md`; never a comment in code. |
+| **Start** | Read the planner note **Maths Tools — Handoff** and add your branch's block. Read `docs/TASKS.md` and the playbook files for what you will touch, the newest 2–3 `docs/PATCH_NOTES.md` entries, and — if you will touch tools — that tool's card in the Project plan. Run `npm run facts` and check `git status`: a changed `toolFacts.json` means the code moved under the docs. |
+| **As you change something** | One change, one home. A rule or API → `CLAUDE.md`. A decision about direction → the playbook file (its Decisions and rules, or its Tasks). A tool gained or lost a feature → run `npm run facts` and commit the JSON (the Project plan updates itself). A new idea → a pathway with status `idea`; a small job or loose end → `docs/TASKS.md`; never a comment in code. |
 | **End** | The three-step routine above (repo entry → project plan → planner Build Log and the pages you touched), then say in the final message what you updated in each, and what you chose not to. |
 
 What belongs where, so nothing is typed twice:
@@ -101,10 +101,10 @@ What belongs where, so nothing is typed twice:
 |---|---|---|---|
 | New or changed tool (options, levels, sub-tools, state) | `npm run facts` + commit; spec status; `docs/PATCH_NOTES.md` | Facts update by themselves; set its Review if it was reviewed | Build Log block; the Overview and Features if teachers see it |
 | Something teachers see changed (not tied to one tool) | `docs/PATCH_NOTES.md` | — | Features section; Build Log |
-| A decision or a design choice | The pathway file or `docs/TASKS.md` if it changes the plan | Open question on the tool, if it is about one tool | Build Log "What we decided and why"; Representations if it is about a picture |
+| A decision or a design choice | The playbook file or `docs/TASKS.md` if it changes the plan | Open question on the tool, if it is about one tool | Build Log "What we decided and why"; Representations if it is about a picture |
 | A tool goes live or not live | Registry (the code is the truth) + `npm run facts` | Plan status note | Overview (tools index) |
 | A rule for building (convention, shared API) | `CLAUDE.md` | — | — |
-| Depth bank, lesson or Teach deck added | `docs/PATCH_NOTES.md`, the Depth or Decks pathway | — | Characters if the cast changed |
+| Depth bank, lesson or Teach deck added | `docs/PATCH_NOTES.md`, the Depth or Decks playbook | — | Characters if the cast changed |
 
 **Where the working record lives (decided 2026-10-24).** What needs doing about a tool is kept **on its card in the Project plan** (fixes and progressions) and updated there as the work happens. The planner is brought up to date **at each session end**: the Build Log block says what changed and what was decided, and the Overview is kept current. There are no per-tool pages in the planner any more (retired 2026-10-28).
 
@@ -117,13 +117,13 @@ Rules for the habit:
 6. **Check before ending:** `npm run facts` leaves no diff; grep the docs for the old name of anything you renamed; open the Features view of the Project plan and confirm a tool you set to "live" really is.
 
 **The kickoff recipe (used both at session end and on demand).** When the user asks for a
-"kickoff for `<pathway>`" — e.g. when firing off several sessions in a sitting — build one from
-that pathway's `docs/pathways/<name>.md` file: a fenced code block (triple backtick, language `text`, so
+"kickoff for `<playbook>`" — e.g. when firing off several sessions in a sitting — build one from
+that playbook's `docs/playbooks/<name>.md` file: a fenced code block (triple backtick, language `text`, so
 the paste boundary is unmistakable) containing:
 
-- a one-line **current-state** summary for the pathway;
-- the **exact next task** — the specific option chosen from that pathway's *Next
-  steps* (ask which, if it's not obvious), sized as **one small chunk** that can merge on its own (see "Small chunks, merged early");
+- a one-line **current-state** summary for the playbook;
+- the **exact next task** — the specific option chosen from that playbook's *Tasks*
+  (ask which, if it's not obvious), sized as **one small chunk** that can merge on its own (see "Small chunks, merged early");
 - the **minimal files to read** (and which large files *not* to re-read whole);
 - the **verification bar** before pushing (`npm run build` clean, `npm test`, any eyeball check);
 - the standard setup line (confirm baseline current, `npm install`).
@@ -141,7 +141,7 @@ If a step cannot be done (no network to the Project plan, the planner tool is un
 
 ## The project plan
 
-In Developing tools mode, open the live plan from the burger menu (landing page, tool and Decision shells: "Project plan"), with Alt+P, or with a `?plan` link on any address (keep `/?plan` on a phone's home screen). Nothing floats on the page. On laptop-sized screens, drag the divider to resize the dock or use the expand button for full screen. Full screen is the dashboard's layout: a left menu (Site, Pathways, Tasks, Features, Decks), the list in the middle and the open card beside it; the Features matrix and Decks overview are full screen only, and the panel keeps your list and open card when it changes shape. Tool pages open their plan card. Home and hubs open the Site tree. Use Tasks for the shared checklist, Pathways for developments and Features for the tracker and guides. Use the arrow to expand an item or its title to open the card. The tree starts from the tool registry. Use Edit to change an item's details and Location and links in the card menu to change its parent or dependencies. Pin is in the card menu; a pinned card or task shows under Now on the Site and Pathways views. A card has two lists, **Fixes** (something wrong here) and **Progressions** (something to build or improve here); a task with no list is a progression. A sub-tool card is the lowest level: it has the two lists and no sub-tree. In a sub-tool the panel opens that sub-tool's card. Review requests no longer exist.
+In Developing tools mode, open the live plan from the burger menu (landing page, tool and Decision shells: "Project plan"), with Alt+P, or with a `?plan` link on any address (keep `/?plan` on a phone's home screen). Nothing floats on the page. On laptop-sized screens, drag the divider to resize the dock or use the expand button for full screen. Full screen is the dashboard's layout: a left menu (Site, Playbooks, Tasks, Features, Decks), the list in the middle and the open card beside it; the Features matrix and Decks overview are full screen only, and the panel keeps your list and open card when it changes shape. Tool pages open their plan card. Home and hubs open the Site tree. Use Tasks for the shared checklist, Playbooks for how we handle each chunk of the site and Features for the tracker and guides. Use the arrow to expand an item or its title to open the card. The tree starts from the tool registry. Use Edit to change an item's details and Location and links in the card menu to change its parent or dependencies. Pin is in the card menu; a pinned card or task shows under Now on the Site and Playbooks views. A card has two lists, **Fixes** (something wrong here) and **Progressions** (something to build or improve here); a task with no list is a progression. A sub-tool card is the lowest level: it has the two lists and no sub-tree. In a sub-tool the panel opens that sub-tool's card. Review requests no longer exist.
 
 Use one action per task. Keep overviews to three short bullets at most. In Developments, record what changed and what comes next in plain language.
 
@@ -157,14 +157,14 @@ The Tools dashboard (`/admin`) was retired on 2026-12-04; `/admin` now opens the
 
 - **The tools matrix, Features and the guides:** the **Features** view of the full-screen Project plan. The tool facts it shows are read from the code and never edited by hand.
 - **The decks overview:** the **Decks** view of the full-screen Project plan (`src/admin/DecksSection.tsx`).
-- **Pathways and tasks:** the **Pathways** and **Tasks** views. Both still read `docs/pathways/*.md` and `docs/TASKS.md`.
+- **Playbooks and tasks:** the **Playbooks** and **Tasks** views. Both still read `docs/playbooks/*.md` and `docs/TASKS.md`.
 - **Per-tool Review status and notes:** deleted, with the notes service. What needs doing about a tool is a fix or a progression on its card in the Project plan.
 
 Facts and docs still come from the scripts, so **edit the docs, then run `npm run facts`**; never edit the generated JSON:
 
 0. **Kinds — what counts as a tool.** Every registry entry gets a `kind` (`kindOf` in `scripts/toolFacts.mjs`: rules by id/category, plus `KIND_OVERRIDES`): `tool` (teaching tools — ToolShell/Decision/CS), `sandbox`, `game`, `generator` (PDF generators), `workshop` (internal). A new entry that isn't a teaching tool needs a rule or override.
 1. **Facts read from the code:** `scripts/toolFacts.mjs` reads `src/registry.ts` and each tool file and writes `src/generated/toolFacts.json` (availability, shell, sub-tool count, Depth, lessons, Teach, developing picture, calibration, Smart Progressor, scaffold, smoke tests, spec, pictures used). It runs before every build; after adding or changing a tool or the registry run `npm run facts` and commit the JSON (a test fails if stale).
-2. **Docs read by the plan:** `scripts/adminDocs.mjs` turns `docs/TASKS.md`, `docs/pathways/`, `docs/FEATURES.md` and `docs/HOW_A_TOOL_IS_BUILT.md` into `src/generated/adminDocs.json` (run by `npm run facts` and before every build; a test fails if stale).
+2. **Docs read by the plan:** `scripts/adminDocs.mjs` turns `docs/TASKS.md`, `docs/playbooks/`, `docs/FEATURES.md` and `docs/HOW_A_TOOL_IS_BUILT.md` into `src/generated/adminDocs.json` (run by `npm run facts` and before every build; a test fails if stale).
 
 ---
 

@@ -21,7 +21,7 @@ Title · Learning objective · Starter (retrieval grid, optional) · for each id
 
 ### Side tasks that deck work uncovers (not built until a deck needs them)
 
-More pictures as slide pieces (place value table, number line, area model, counters, algebra tiles, prime factor tiles); Depth banks for tools without one; builders for tools without one. Keep this list in `docs/pathways/decks.md`.
+More pictures as slide pieces (place value table, number line, area model, counters, algebra tiles, prime factor tiles); Depth banks for tools without one; builders for tools without one. Keep this list in `docs/playbooks/decks.md`.
 
 ## Authoring a question set — the routine (with or without a generator)
 

@@ -1,6 +1,6 @@
 # Tasks
 
-Smaller things to do: checks, consistency fixes, tidy-ups and one-off jobs. Larger developments are **pathways** in `docs/pathways/`. Building or reviewing one tool is tracked in that tool's dashboard note, not here.
+Smaller things to do: checks, consistency fixes, tidy-ups and one-off jobs. Larger developments are **pathways** in `docs/playbooks/`. Building or reviewing one tool is tracked in that tool's dashboard note, not here.
 
 **A task is added only when Harry asks for it, or when it has been suggested in chat and Harry approves.** Do not add tasks (or pathway next steps) on your own initiative; suggest them in chat instead.
 
@@ -18,7 +18,7 @@ Links: `src/tools/FurtherMechanics/mechanicsSpec.ts`, `FurtherMechanics.tsx`, `s
 
 ### Dashboard Review for the Further Mechanics tools
 Suggested 2026-11-21, approved by Harry. Set the Review status and notes on the Tools dashboard for Flashcards, Work Done, Energy, Power and Elastic Strings once Harry has looked at them (none is set yet), then the go-live check for the four Work, Energy and Power tools: a real phone, tablet and printer check, then remove `enabled: false`.
-Links: `/admin`, `docs/pathways/further-mechanics.md`.
+Links: `/admin`, `docs/playbooks/further-mechanics.md`.
 
 
 ### Standard Form: finish the tool and take it live
@@ -27,7 +27,7 @@ Links: `src/tools/Number/StandardForm.tsx`, `StandardFormConvert.ts`, `StandardF
 
 ### Prime factorisation lesson (factor trees)
 Banked 2026-11-15 at Harry's request. **Deck built 2026-11-18 and reworked the same day after Harry's first look (`prime-factor-trees`, 19 slides, on the shared copy; merged in PR #141; awaiting his next review).** Earlier:  the plan is `specs/decks/prime-factor-trees.md` (agreed with Harry; he draws the trees himself, so the deck is questions and answers only). A **Factor tree slide piece** was built on branch `ccr-8fd397fb-lwfz38` but this deck does not use it; still to do: the sets and the table for Harry, four misconception tags, the look card, the deck. Original note: A lesson on prime factorisation using factor trees: the Phase 3 sketch in `specs/decks/primes-and-divisibility.md` is the starting point, with the existing `factorTree` Teach scene and the prime factor tiles representation. Needs a lesson plan first (`docs/design/templates/`), then a deck; consider whether a Prime Factorisation tool follows.
-Links: `specs/decks/primes-and-divisibility.md`, `docs/pathways/decks.md`, `docs/design/LESSON_STYLE.md`.
+Links: `specs/decks/primes-and-divisibility.md`, `docs/playbooks/decks.md`, `docs/design/LESSON_STYLE.md`.
 
 ### Deck clicker: try it with Harry's USB clicker
 Banked 2026-11-15. The deck player now reads a USB presentation clicker's keys (Page Down/Up, arrows, Enter, media keys; `.` blanks the screen, F5 full screen, K shows a key test) but has **not been tried with the real clicker**: in a deck press K, press each button and note what shows; if it still does nothing, map the key in `src/decks/clickerKeys.ts`.
@@ -51,7 +51,7 @@ Anything visual is checked at phone, tablet and laptop (see `CLAUDE.md`).
 ## Done (recent)
 
 ### Decks: see new deck content before its code is merged
-Done 2026-11-21 on branch `claude/great-heisenberg-5a3nko` (pull request 146), takes effect when merged and deployed. The deck server now keeps a question that needs newer code (a new question format or rectilinear shape or version), the site shows "This needs a newer version of the site" for it, and a branch preview (same storage) draws it properly; a deck with such content cannot be published. A separate preview database and bypass secret were judged not needed; `.claude/settings.json` allows the routine deck commands (whether a push still prompts is to be confirmed after the merge). Tracked in `docs/pathways/delivery-workflow.md`.
+Done 2026-11-21 on branch `claude/great-heisenberg-5a3nko` (pull request 146), takes effect when merged and deployed. The deck server now keeps a question that needs newer code (a new question format or rectilinear shape or version), the site shows "This needs a newer version of the site" for it, and a branch preview (same storage) draws it properly; a deck with such content cannot be published. A separate preview database and bypass secret were judged not needed; `.claude/settings.json` allows the routine deck commands (whether a push still prompts is to be confirmed after the merge).
 Links: `scripts/deck.mjs`, `api/_decks.ts`, `docs/reference/decks.md`
 
 ### Critical Path: a backward pass of its own
