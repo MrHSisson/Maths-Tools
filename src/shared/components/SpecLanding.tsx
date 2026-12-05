@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { rememberHubView } from "../homeTarget";
 import { Home, ChevronLeft, ChevronRight, Info, FileText, ExternalLink, Lock } from "lucide-react";
 import { PAGE_BG } from "../colors";
 import { useLayoutMode } from "../layoutMode";
@@ -82,6 +83,7 @@ interface SpecLandingProps {
   workspace?: { heading: string; tools: SpecTool[] };
 }
 
+const viewHash = (v: View) => v.kind === "chapter" ? `#${v.id}` : v.kind === "papers" ? "#papers" : "";
 type View = { kind: "home" } | { kind: "chapter"; id: string } | { kind: "papers" };
 
 /** the links out to older papers and question banks (the "Older papers" card and page, each chapter's "Question banks"): hidden for now while the
@@ -213,27 +215,32 @@ function practiceByTool(c: SpecChapter, planning: boolean): { cards: ToolCardDat
 export function SpecLanding(p: SpecLandingProps): JSX.Element {
   const devMode = useDevMode();
   const { phone } = useLayoutMode();
-  // a chapter has an address of its own (#DB), so a link can open straight to it
-  const [view, setViewState] = useState<View>(() => {
-    const id = typeof window === "undefined" ? "" : window.location.hash.slice(1);
-    return id && p.chapters.some(c => c.id === id) ? { kind: "chapter", id } : { kind: "home" };
-  });
+  // a chapter has an address of its own (#DB), so a link can open straight to it, and opening one is a step in the browser history, so Back returns to the hub's front page
+  const viewOf = useCallback((hash: string): View => {
+    const id = hash.replace(/^#/, "");
+    return id === "papers" ? { kind: "papers" } : id && p.chapters.some(c => c.id === id) ? { kind: "chapter", id } : { kind: "home" };
+  }, [p.chapters]);
+  const [view, setViewState] = useState<View>(() => viewOf(typeof window === "undefined" ? "" : window.location.hash));
   const setView = (v: View) => {
     setViewState(v);
-    const url = window.location.pathname + window.location.search + (v.kind === "chapter" ? `#${v.id}` : "");
-    window.history.replaceState(window.history.state, "", url);
+    const url = window.location.pathname + window.location.search + viewHash(v);
+    if (v.kind === "home" && (window.history.state as { mtHub?: boolean } | null)?.mtHub) { window.history.back(); return; }   // leave the entry opening a chapter pushed
+    if (v.kind !== "home" && view.kind === "home") window.history.pushState({ mtHub: true }, "", url);
+    else window.history.replaceState(window.history.state, "", url);
   };
   const [aboutOpen, setAboutOpen] = useState(false);
   useEffect(() => { window.scrollTo(0, 0); }, [view]);
+  // a tool opened from this hub comes back to the chapter it was opened from
+  useEffect(() => { rememberHubView(window.location.pathname, viewHash(view)); }, [view]);
   // a link to another chapter pasted into the address bar of this page opens it without a reload
   useEffect(() => {
     const h = () => {
-      const id = window.location.hash.slice(1);
-      setViewState(id && p.chapters.some(c => c.id === id) ? { kind: "chapter", id } : { kind: "home" });
+      setViewState(viewOf(window.location.hash));
     };
     window.addEventListener("hashchange", h);
-    return () => window.removeEventListener("hashchange", h);
-  }, [p.chapters]);
+    window.addEventListener("popstate", h);
+    return () => { window.removeEventListener("hashchange", h); window.removeEventListener("popstate", h); };
+  }, [viewOf]);
   if (!devMode && !p.public) return <Gate title={p.title} />;
   const planning = devMode;
 

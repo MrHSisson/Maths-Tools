@@ -255,7 +255,9 @@ export default function LandingPage(): JSX.Element {
   const [unlockOpen, setUnlockOpen] = useState(false);
   const [password, setPassword] = useState('');
   const [passwordError, setPasswordError] = useState("");
-  const [subjectFilter, setSubjectFilter] = useState<string>('GCSE Maths');
+  // the tab you were on is still the tab when you come back from a tool (Home or the browser's Back)
+  const [subjectFilter, setSubjectFilterState] = useState<string>(() => { try { return sessionStorage.getItem('mt-landing-tab') || 'GCSE Maths'; } catch { return 'GCSE Maths'; } });
+  const setSubjectFilter = (tab: string) => { setSubjectFilterState(tab); try { sessionStorage.setItem('mt-landing-tab', tab); } catch { /* storage unavailable */ } };
   // the old /?tab=decks address now lands on the Decks page
   useEffect(() => { if (new URLSearchParams(window.location.search).get('tab') === 'decks') navigate('/deck-gallery', { replace: true }); }, [navigate]);
   const [query, setQuery] = useState('');
