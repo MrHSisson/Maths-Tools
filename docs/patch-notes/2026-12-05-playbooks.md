@@ -5,6 +5,8 @@ Strand: Maths
 - A playbook is where we write down how we handle one essential chunk of the site: its intention, the decisions and rules we have made, and the routines we follow. Concrete work (a fix or a progression) belongs on a card in the Project plan, not in a playbook.
 - `docs/pathways/` is now `docs/playbooks/`, with a new README describing the shape (Intention, Decisions and rules, Routines, Tasks, Where to read more). The existing files keep their old Status, Progress and Next steps until each is rewritten; the two done ones (`delivery-workflow`, `question-options-one-look`) are deleted.
 - The Project plan's Pathways view is now **Playbooks**: the playbooks read from the docs, each opening to its sections, above the existing playbook cards.
+- First new playbook: **Viewports** (`docs/playbooks/viewports.md`), the three-size rule's decisions and a first-draft checking routine. The rule itself stays in `CLAUDE.md`.
+- Decided: Saved questions and printing are one playbook.
 - Not done yet: merging the old pathways into the planned set of playbooks, moving their Next steps onto cards, writing the routines (the exam-generator one first) and splitting the long tasks.
 
 Agent: Claude Code
