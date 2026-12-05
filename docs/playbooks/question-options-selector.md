@@ -15,9 +15,6 @@ The Question Options popover is how a teacher shapes what a tool asks. It should
 ## Routines
 Reviewing a tool's options: regroup into the standard groups, check every option is explained, then calibrate.
 
-## Tasks
-- Layered popover: show a few groups first for the six tools with 13 to 20 options.
-
 ## Where to read more
 - `docs/reference/options-and-calibration.md`, `docs/reference/decision-options-audit.md`
 

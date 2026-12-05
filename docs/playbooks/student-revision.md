@@ -14,11 +14,6 @@ Things a student uses on their own to revise: a roadmap through a section, a Top
 ## Routines
 Adding a new roadmap: copy `src/roadmaps/linearProgramming.ts`, run the roadmap test, check it on a phone.
 
-## Tasks
-- Agree the content and structure of the Linear Programming roadmap with Harry.
-- Check the roadmap on phone, tablet and laptop.
-- Decide how Topic on a Page fits (not started).
-
 ## Where to read more
 - `docs/roadmaps/linear-programming.md`
 - `src/shared/roadmap/`, `src/tests/roadmap.test.ts`

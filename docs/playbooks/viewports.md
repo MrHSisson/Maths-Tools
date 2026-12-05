@@ -18,9 +18,6 @@ Every page has to work on a phone, a tablet and a laptop.
 2. Quick automatic checks first; a screenshot only when we need to judge the look.
 3. Say which sizes you checked, and which you didn't.
 
-## Tasks
-Nothing yet.
-
 ## Where to read more
 - The rule in `CLAUDE.md` ("What this project is").
 

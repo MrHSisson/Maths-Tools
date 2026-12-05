@@ -3,7 +3,7 @@ import { BlobPreconditionFailedError, get, head, put } from "@vercel/blob";
 import { GET, POST } from "../../api/project-plan";
 import { deletePlanTask, emptyPlan, isProjectPlan, makeNode, withoutReviews } from "../../api/_projectPlan";
 import { planRequestedByUrl } from "../projectPlan/openPlan";
-import { chapterDeliverableIds, rollouts, routesById, withCatalogue } from "../projectPlan/catalogue";
+import { chapterDeliverableIds, rollouts, rolloutsFor, routesById, withCatalogue } from "../projectPlan/catalogue";
 
 vi.mock("@vercel/blob", async importOriginal => ({
   ...await importOriginal<typeof import("@vercel/blob")>(),
@@ -78,6 +78,43 @@ describe("shared project plan", () => {
     const task = makeNode("subtool-task", card.id, "Review the example", "task");
     const edited = { ...initial, nodes: [...initial.nodes, task] };
     expect(withCatalogue(edited)).toEqual(edited);
+  });
+
+  it("gives every playbook one card, seeds its tasks once, and keeps them once edited", () => {
+    const first = withCatalogue(emptyPlan);
+    const cards = first.nodes.filter(node => node.id.startsWith("playbook:") && node.parent === null);
+    expect(cards).toHaveLength(15);
+    const seeded = first.nodes.filter(node => node.parent === "playbook:decks");
+    expect(seeded.length).toBeGreaterThan(3);
+    expect(seeded.every(node => node.kind === "task" && node.list === "progression")).toBe(true);
+    const edited = { ...first, nodes: first.nodes.filter(node => node.id !== seeded[0].id) };
+    expect(withCatalogue(edited)).toEqual(edited);
+  });
+
+  it("rolls the old pathway cards into their playbook cards and drops the old ids", () => {
+    const old = [
+      makeNode("admin-import:decision-exams", null, "A-Level Exam Questions", "branch"),
+      makeNode("exam-task", "admin-import:decision-exams", "Add exam chains", "task"),
+      makeNode("project:phase-2-student-revision", null, "Revision Materials", "branch"),
+      makeNode("pilot", "project:phase-2-student-revision", "Topic synopsis pages", "branch", "One page per topic"),
+      makeNode("pilot-task", "pilot", "Try a Decision pilot", "task"),
+    ];
+    const rolled = withCatalogue({ ...emptyPlan, nodes: old });
+    const byId = new Map(rolled.nodes.map(node => [node.id, node]));
+    expect(byId.has("admin-import:decision-exams")).toBe(false);
+    expect(byId.get("exam-task")).toMatchObject({ parent: "playbook:exam-style-questions", kind: "task", list: "progression" });
+    expect(byId.get("pilot")).toMatchObject({ parent: "playbook:student-revision", kind: "task", list: "progression", overview: "One page per topic" });
+    expect(byId.get("pilot-task")?.parent).toBe("pilot");
+    expect(isProjectPlan(rolled)).toBe(true);
+    expect(withCatalogue(rolled)).toEqual(rolled);
+  });
+
+  it("puts each rollout in the playbook that owns it", () => {
+    expect(rolloutsFor("student-revision").map(rollout => rollout.key)).toEqual(["flashcards", "topic-page", "roadmap"]);
+    expect(rolloutsFor("exam-style-questions").map(rollout => rollout.key)).toEqual(["exam"]);
+    expect(rolloutsFor("further-discrete").flatMap(rollout => rollout.groups.map(group => group.title))).toEqual(["Decision Maths"]);
+    expect(rolloutsFor("further-mechanics").flatMap(rollout => rollout.groups.map(group => group.title))).toEqual(["Further Mechanics"]);
+    expect(rolloutsFor("depth")).toEqual([]);
   });
 
   it("rejects circular plans", () => {

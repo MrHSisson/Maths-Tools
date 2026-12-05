@@ -14,13 +14,6 @@ Practice tools for every chapter of the AQA Further Maths mechanics option, buil
 ## Routines
 Building a chapter follows the exam-style questions playbook, with flashcards added as a second step.
 
-## Tasks
-- Harry reviews Work Done, Energy, Power and Elastic, and checks them on a phone, tablet and printer.
-- Exam-style questions for the work, energy and power chapter.
-- Build the other chapters: Momentum, Circular motion, Centres of mass.
-- Flashcard sets for the other chapters.
-- Calibrate the level ladders, and add Depth and Teach material.
-
 ## Where to read more
 - `specs/further-mechanics-mc.md`, `specs/corpus/mechanics-mc-question-styles.md`
 - `docs/architecture/MECHANICS_DIAGRAMS_PLAN.md`, `specs/exam/spec/aqa-mechanics.md`

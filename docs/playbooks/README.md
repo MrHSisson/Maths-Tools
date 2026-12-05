@@ -4,7 +4,7 @@ A **playbook** is where we write down how we handle one of the essential chunks 
 
 Concrete work is not a playbook. A fix or a progression for one tool, one deck feature or one screen belongs on that item's card in the Project plan. A playbook is for the overarching decisions, rules and routines around a feature that is new or still growing (decks, exam-style questions, student revision, saved questions, the Question Options selector, worked solutions…).
 
-A playbook can keep its own tasks: things that belong to the whole chunk and not to one card.
+Each playbook has **one card** in the Project plan. Its fixes and progressions (the work for the whole chunk) live on that card, and any per-chapter checklists (a rollout) sit inside it. Tasks are not written in the playbook file.
 
 **Write for a smart 15-year-old.** The top of a playbook is what Harry reads, so it is short, plain and jargon-free: the whole visible part should fit on one screen, each rule is one sentence, a routine is a few plain steps. Anything more (exact numbers, function and file names, edge cases, the long reasoning) goes in the **For agents** section at the end, which the Project plan folds away. A visible section that grows past a few bullets gets cut back, with the detail moved down. A routine too long for a few steps goes in its own file in `docs/routines/`, linked from the playbook.
 
@@ -20,7 +20,6 @@ A playbook can keep its own tasks: things that belong to the whole chunk and not
 ## Intention             one or two plain sentences: what the chunk is for
 ## Decisions and rules   a few one-sentence rules we have settled
 ## Routines              the jobs that come round again, as a few plain steps
-## Tasks                 work for the whole playbook, one line each, with who it waits on if it is waiting
 ## Where to read more    specs, reference docs, tools
 ## For agents            the detail for sessions: numbers, names, edge cases, history. Folded away in the Project plan.
 ```

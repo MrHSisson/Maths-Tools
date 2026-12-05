@@ -19,13 +19,6 @@ Every tool that is ready for exams should offer real exam-style questions: a cha
 3. Add checks that re-work each answer, then look at it on a phone, tablet and laptop.
 4. Add a go-live tick, remove `enabled: false`, and tell Harry where to see it.
 
-## Tasks
-- Move Critical Path onto the parts library and recipes.
-- Exam questions for Minimum Spanning Tree, then Route Inspection and Travelling Salesperson (tag the corpus first).
-- Mixed Strategies: check its answers, then decide how game theory fits exam parts.
-- Further Mechanics exam-style questions, built from the real past papers.
-- A go-live checklist per tool.
-
 ## Where to read more
 - `docs/architecture/DECISION_SHELL_PLAN.md`
 - `specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`

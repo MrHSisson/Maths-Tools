@@ -19,14 +19,6 @@ A deck is a whole lesson on one page, like a stripped-down PowerPoint built from
 2. Build it with the deck commands, then run the checks.
 3. Look at the key slides, then tell Harry where to see it.
 
-## Tasks
-- Teach the Year 9 Estimation deck, note what to change, then publish it.
-- Match the slides' look to Harry's PowerPoints (needs one or two examples from him).
-- Editor: group and ungroup, rotate, and a proper check on a tablet.
-- More slide pieces when a deck needs them: place value table, counters, algebra tiles.
-- Decide which slide surfaces survive (decks and Depth stay; Teach tab and lesson decks retire).
-- Deck folders: drop the old category tables once By topic has been used for a while.
-
 ## Where to read more
 - `docs/reference/decks.md` and its three topic files
 - `docs/design/LESSONS.md`, `docs/design/TEXTBOOK_LESSON_DECKS.md`, `docs/design/DECK_BUILD_CHECKLIST.md`

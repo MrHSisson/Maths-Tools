@@ -11,9 +11,6 @@ Things we might do one day. Nothing here is planned; it is a parking place so id
 ## Routines
 None.
 
-## Tasks
-Nothing yet.
-
 ## Where to read more
 - `docs/BACKBENCH.md` for the paused skills library
 

@@ -14,12 +14,6 @@ The A-Level Decision Maths tools (linear programming, critical path, resource le
 ## Routines
 Building or changing a Decision tool follows the exam-style questions playbook, then the viewports routine.
 
-## Tasks
-- Linear Programming: try the sub-tools with a class, check the print on a real printer, then go live.
-- Critical Path: decide what the exam page should become.
-- Resource levelling: check the new steps on a phone and tablet, then merge the branch.
-- Attach the resource-levelling lesson deck to the new Cascade Charts tool (Harry's call).
-
 ## Where to read more
 - `docs/architecture/DECISION_SHELL_PLAN.md`
 - `specs/resource-levelling.md`, `specs/cpa-skill-tools.md`

@@ -14,12 +14,6 @@ Every Worked Example shows step-by-step working that ends on the answer, with a 
 ## Routines
 Adding a technique: copy an existing one in `src/shared/techniques/`, preview it at `/techniques/<slug>`, use it in a tool.
 
-## Tasks
-- A closing answer step for tools that lack one.
-- A live "Detailed working" switch so a teacher can change grain.
-- Convert more tools to techniques, most-used moves first.
-- More diagram highlighting for geometry tools.
-
 ## Where to read more
 - `docs/reference/pictures.md`, `docs/reference/toolshell.md`
 - `src/shared/techniques/`, `specs/techniques/README.md`

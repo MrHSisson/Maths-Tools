@@ -42,6 +42,7 @@ Keep the split even when a session only touches one.
 - Not done yet: merging the old pathways into the planned set of playbooks, moving their Next steps onto cards, writing the routines (the exam-generator one first) and splitting the long tasks.
 - Each playbook has a Stage (established, developing, conceptual) and the Playbooks page groups by it.
 - All 21 pathway files are merged into 15 playbooks (Decks, Exam-style questions, Further Discrete, Further Mechanics, Student Revision, Saved questions and printing, Question Options selector, Project plan, Worked solutions and techniques, Building a tool, Pictures, Depth, Smart Progressor, Viewports, Ideas), each with a plain top and a folded For agents section that keeps the full older notes. The Playbooks page shows each playbook's purpose and task count on its closed row.
+- Each playbook now has one card in the Project plan (`playbook:<id>`): its fixes and progressions live there, and the Playbooks page opens the card. The separate Rollouts list and the old Playbook cards tree are gone: each rollout sits inside the playbook that owns it (Student Revision, Exam-style questions, Further Discrete, Further Mechanics). The old pathway cards were rolled into their playbook cards, and each playbook's Tasks section moved onto its card.
 
 Agent: Claude Code
 Notes: Build Log block not yet written (planner tools unavailable this session)

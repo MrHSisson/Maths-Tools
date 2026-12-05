@@ -15,9 +15,6 @@ Every tool is built the same way from a ready brief, so a new one looks and beha
 ## Routines
 **New tool:** scaffold it, write the generator, check on three sizes, add tests, add the patch note.
 
-## Tasks
-Nothing yet.
-
 ## Where to read more
 - `docs/reference/building-a-tool.md`, `docs/HOW_A_TOOL_IS_BUILT.md`
 

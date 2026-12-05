@@ -982,16 +982,6 @@
      ]
     },
     {
-     "title": "Tasks",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Nothing yet."
-      }
-     ]
-    },
-    {
      "title": "Where to read more",
      "level": 2,
      "blocks": [
@@ -1059,23 +1049,6 @@
       {
        "t": "p",
        "s": "**Building a deck from a lesson plan** 1. Read the lesson plan, or the textbook pages Harry sent. 2. Build it with the deck commands, then run the checks. 3. Look at the key slides, then tell Harry where to see it."
-      }
-     ]
-    },
-    {
-     "title": "Tasks",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "Teach the Year 9 Estimation deck, note what to change, then publish it.",
-        "Match the slides' look to Harry's PowerPoints (needs one or two examples from him).",
-        "Editor: group and ungroup, rotate, and a proper check on a tablet.",
-        "More slide pieces when a deck needs them: place value table, counters, algebra tiles.",
-        "Decide which slide surfaces survive (decks and Depth stay; Teach tab and lesson decks retire).",
-        "Deck folders: drop the old category tables once By topic has been used for a while."
-       ]
       }
      ]
     },
@@ -1286,20 +1259,6 @@
      ]
     },
     {
-     "title": "Tasks",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "Harry reviews the live banks for wording and missing mistakes.",
-        "Re-level the Significant Figures bank.",
-        "A printable hinge-question sheet."
-       ]
-      }
-     ]
-    },
-    {
      "title": "Where to read more",
      "level": 2,
      "blocks": [
@@ -1403,22 +1362,6 @@
       {
        "t": "p",
        "s": "**Building exam questions for a tool** (a first draft: Harry to correct) 1. Tag the real past-paper questions in a corpus file for the tool. 2. Write the parts and recipes, and check the first questions by hand. 3. Add checks that re-work each answer, then look at it on a phone, tablet and laptop. 4. Add a go-live tick, remove `enabled: false`, and tell Harry where to see it."
-      }
-     ]
-    },
-    {
-     "title": "Tasks",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "Move Critical Path onto the parts library and recipes.",
-        "Exam questions for Minimum Spanning Tree, then Route Inspection and Travelling Salesperson (tag the corpus first).",
-        "Mixed Strategies: check its answers, then decide how game theory fits exam parts.",
-        "Further Mechanics exam-style questions, built from the real past papers.",
-        "A go-live checklist per tool."
-       ]
       }
      ]
     },
@@ -1533,21 +1476,6 @@
       {
        "t": "p",
        "s": "Building or changing a Decision tool follows the exam-style questions playbook, then the viewports routine."
-      }
-     ]
-    },
-    {
-     "title": "Tasks",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "Linear Programming: try the sub-tools with a class, check the print on a real printer, then go live.",
-        "Critical Path: decide what the exam page should become.",
-        "Resource levelling: check the new steps on a phone and tablet, then merge the branch.",
-        "Attach the resource-levelling lesson deck to the new Cascade Charts tool (Harry's call)."
-       ]
       }
      ]
     },
@@ -1934,22 +1862,6 @@
      ]
     },
     {
-     "title": "Tasks",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "Harry reviews Work Done, Energy, Power and Elastic, and checks them on a phone, tablet and printer.",
-        "Exam-style questions for the work, energy and power chapter.",
-        "Build the other chapters: Momentum, Circular motion, Centres of mass.",
-        "Flashcard sets for the other chapters.",
-        "Calibrate the level ladders, and add Depth and Teach material."
-       ]
-      }
-     ]
-    },
-    {
      "title": "Where to read more",
      "level": 2,
      "blocks": [
@@ -2125,16 +2037,6 @@
      ]
     },
     {
-     "title": "Tasks",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Nothing yet."
-      }
-     ]
-    },
-    {
      "title": "Where to read more",
      "level": 2,
      "blocks": [
@@ -2266,21 +2168,6 @@
      ]
     },
     {
-     "title": "Tasks",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "A signed bar model, a double number line and an algebra tiles component.",
-        "A switch between representations on tools that cover a progression.",
-        "Algebra tiles or the area model first (decide).",
-        "SmartGrapher on Completing the Square and Iteration."
-       ]
-      }
-     ]
-    },
-    {
      "title": "Where to read more",
      "level": 2,
      "blocks": [
@@ -2406,6 +2293,7 @@
         "Everything attaches to a card: a tool, sub-tool, deck, page or feature.",
         "A sub-tool is the lowest card. It has no sub-tree.",
         "A card has two lists: fixes (something is wrong) and progressions (something new or better).",
+        "Every playbook has exactly one card, which holds its fixes and progressions. A playbook that has a per-chapter checklist (a rollout) shows it inside that card.",
         "Now is the short list of what we are on this week.",
         "Playbooks hold the rules and routines; cards hold the work.",
         "Nothing is added to a playbook, task or routine without Harry asking or approving."
@@ -2420,20 +2308,6 @@
       {
        "t": "p",
        "s": "**End of a session:** follow `docs/END_OF_SESSION.md`: checks, repo record, plan, final message."
-      }
-     ]
-    },
-    {
-     "title": "Tasks",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "Sort existing tasks into Fixes and Progressions.",
-        "Break up long tasks in `docs/TASKS.md`.",
-        "Planner Build Log: a way for Claude to write it."
-       ]
       }
      ]
     },
@@ -2581,18 +2455,6 @@
      ]
     },
     {
-     "title": "Tasks",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "Layered popover: show a few groups first for the six tools with 13 to 20 options."
-       ]
-      }
-     ]
-    },
-    {
      "title": "Where to read more",
      "level": 2,
      "blocks": [
@@ -2679,21 +2541,6 @@
       {
        "t": "p",
        "s": "Adding a printable sheet: write it in `printables.ts`, then check it on a real printer."
-      }
-     ]
-    },
-    {
-     "title": "Tasks",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "Check saved questions with a class over a few weeks.",
-        "Printing for Maths tools (only Critical Path has a sheet today).",
-        "Print a mixed list across tools.",
-        "A link that carries a whole list across devices."
-       ]
       }
      ]
     },
@@ -2812,19 +2659,6 @@
      ]
     },
     {
-     "title": "Tasks",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "Calibrate more tools as each is finished.",
-        "Check a calibrated sheet with a class."
-       ]
-      }
-     ]
-    },
-    {
      "title": "Where to read more",
      "level": 2,
      "blocks": [
@@ -2926,20 +2760,6 @@
       {
        "t": "p",
        "s": "Adding a new roadmap: copy `src/roadmaps/linearProgramming.ts`, run the roadmap test, check it on a phone."
-      }
-     ]
-    },
-    {
-     "title": "Tasks",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "Agree the content and structure of the Linear Programming roadmap with Harry.",
-        "Check the roadmap on phone, tablet and laptop.",
-        "Decide how Topic on a Page fits (not started)."
-       ]
       }
      ]
     },
@@ -3051,16 +2871,6 @@
      ]
     },
     {
-     "title": "Tasks",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Nothing yet."
-      }
-     ]
-    },
-    {
      "title": "Where to read more",
      "level": 2,
      "blocks": [
@@ -3138,21 +2948,6 @@
       {
        "t": "p",
        "s": "Adding a technique: copy an existing one in `src/shared/techniques/`, preview it at `/techniques/<slug>`, use it in a tool."
-      }
-     ]
-    },
-    {
-     "title": "Tasks",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "A closing answer step for tools that lack one.",
-        "A live \"Detailed working\" switch so a teacher can change grain.",
-        "Convert more tools to techniques, most-used moves first.",
-        "More diagram highlighting for geometry tools."
-       ]
       }
      ]
     },

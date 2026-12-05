@@ -15,12 +15,6 @@ A teacher can keep a question to come back to, put it in a named list, and print
 ## Routines
 Adding a printable sheet: write it in `printables.ts`, then check it on a real printer.
 
-## Tasks
-- Check saved questions with a class over a few weeks.
-- Printing for Maths tools (only Critical Path has a sheet today).
-- Print a mixed list across tools.
-- A link that carries a whole list across devices.
-
 ## Where to read more
 - `docs/reference/shell-extras.md`
 - `src/shared/questionKeeper.ts`, `src/shared/components/PinButton.tsx`

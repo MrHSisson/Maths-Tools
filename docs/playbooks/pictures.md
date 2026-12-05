@@ -14,12 +14,6 @@ Eight shared pictures (bar model, number line, area model, algebra tiles, counte
 ## Routines
 Adding a picture: choose the representation, build it as a standalone, test it, then embed it.
 
-## Tasks
-- A signed bar model, a double number line and an algebra tiles component.
-- A switch between representations on tools that cover a progression.
-- Algebra tiles or the area model first (decide).
-- SmartGrapher on Completing the Square and Iteration.
-
 ## Where to read more
 - `docs/reference/pictures.md`, `docs/reference/shell-extras.md`
 

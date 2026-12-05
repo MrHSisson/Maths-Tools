@@ -15,11 +15,6 @@ A bank of fixed, hand-written questions a teacher dips into by purpose (diagnose
 ## Routines
 Writing a bank: use the Depth spec template, one item at a time, then Harry reviews the wording.
 
-## Tasks
-- Harry reviews the live banks for wording and missing mistakes.
-- Re-level the Significant Figures bank.
-- A printable hinge-question sheet.
-
 ## Where to read more
 - `docs/reference/depth-teach-lessons.md`, `docs/design/CAST.md`, `specs/depth/`
 

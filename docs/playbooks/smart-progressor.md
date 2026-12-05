@@ -14,10 +14,6 @@ A worksheet orders itself from easy to hard, so the teacher gets a sensible ramp
 ## Routines
 Calibrating a tool: write a rubric, run a 30-line test with the calibration kit, check a sheet.
 
-## Tasks
-- Calibrate more tools as each is finished.
-- Check a calibrated sheet with a class.
-
 ## Where to read more
 - `docs/reference/options-and-calibration.md`, `docs/calibration/`
 
