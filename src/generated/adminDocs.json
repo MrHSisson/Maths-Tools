@@ -837,16 +837,6 @@
   },
   {
    "status": "Open",
-   "title": "Dashboard Review for the Further Mechanics tools",
-   "blocks": [
-    {
-     "t": "p",
-     "s": "Suggested 2026-11-21, approved by Harry. Set the Review status and notes on the Tools dashboard for Flashcards, Work Done, Energy, Power and Elastic Strings once Harry has looked at them (none is set yet), then the go-live check for the four Work, Energy and Power tools: a real phone, tablet and printer check, then remove `enabled: false`. Links: `/admin`, `docs/playbooks/further-mechanics.md`."
-    }
-   ]
-  },
-  {
-   "status": "Open",
    "title": "Standard Form: finish the tool and take it live",
    "blocks": [
     {

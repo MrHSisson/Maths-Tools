@@ -95,6 +95,7 @@ describe("shared project plan", () => {
     const old = [
       makeNode("admin-import:decision-exams", null, "A-Level Exam Questions", "branch"),
       makeNode("exam-task", "admin-import:decision-exams", "Add exam chains", "task"),
+      makeNode("admin-import:decision-exams:critical-path", "admin-import:decision-exams", "Expand Critical Path exam practice", "task"),
       makeNode("project:phase-2-student-revision", null, "Revision Materials", "branch"),
       makeNode("pilot", "project:phase-2-student-revision", "Topic synopsis pages", "branch", "One page per topic"),
       makeNode("pilot-task", "pilot", "Try a Decision pilot", "task"),
@@ -103,6 +104,8 @@ describe("shared project plan", () => {
     const byId = new Map(rolled.nodes.map(node => [node.id, node]));
     expect(byId.has("admin-import:decision-exams")).toBe(false);
     expect(byId.get("exam-task")).toMatchObject({ parent: "playbook:exam-style-questions", kind: "task", list: "progression" });
+    expect(byId.get("admin-import:decision-exams:critical-path")).toMatchObject({ parent: "cpa-exam", list: "progression" });
+    expect(byId.get("legacy:lp-roadmap")?.parent).toBe("spec:DD");
     expect(byId.get("pilot")).toMatchObject({ parent: "playbook:student-revision", kind: "task", list: "progression", overview: "One page per topic" });
     expect(byId.get("pilot-task")?.parent).toBe("pilot");
     expect(isProjectPlan(rolled)).toBe(true);

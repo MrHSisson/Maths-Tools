@@ -274,7 +274,7 @@ function PlaybookBody({ book }: { book: PlaybookDoc }) {
         <Blocks blocks={section.blocks} />
       </details>
       : /^intention/i.test(section.title)
-        ? <div key={section.title} className="text-base text-slate-900"><Blocks blocks={section.blocks} /></div>
+        ? <p key={section.title} className="text-base leading-relaxed text-slate-900">{section.blocks.map(block => block.t === "p" ? block.s.replace(/[`*]/g, "") : "").join(" ")}</p>
         : <div key={section.title}>
           <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-600">{section.title}</h4>
           <Blocks blocks={section.blocks} />

@@ -154,25 +154,45 @@ const legacyPathways: Record<string, string> = {
   "admin-import:diagrams": "pictures",
 };
 
+/** Old pathway tasks that are about one tool: they move onto that tool's card, not the playbook card. */
+const legacyTaskHomes: Record<string, string> = {
+  "admin-import:decision-exams:critical-path": "cpa-exam",
+  "admin-import:decision-exams:mixed": "mixed-strategies",
+  "admin-import:practice-depth:banks": "subtool:rounding:sf",
+};
+
+/** Tool-level items from the old pathway notes that had no card of their own. Added once, with the roll-in, and only where the card exists. */
+const legacyExtras: { id: string; parent: string; title: string; overview?: string }[] = [
+  { id: "legacy:cpa-exam-parts", parent: "cpa-exam", title: "Move the Critical Path exam chains onto the parts library and recipes", overview: "Then decide what the exam page should become (a whole-paper tool)." },
+  { id: "legacy:lp-class", parent: "spec:DD", title: "Try the Linear Programming sub-tools with a class and check the print on a real printer" },
+  { id: "legacy:lp-roadmap", parent: "spec:DD", title: "Linear Programming roadmap: agree the content and structure, then check it on phone, tablet and laptop" },
+  { id: "legacy:mc-depth", parent: "further-mechanics", title: "Calibrate the Work, Energy and Power level ladders and add Depth and Teach material" },
+];
+
 /** Roll the old pathway cards into their playbook cards (once; nothing is left under the old ids). */
 function rollLegacyPathways(nodes: PlanNode[]): PlanNode[] {
   const present = Object.keys(legacyPathways).filter(id => nodes.some(node => node.id === id));
   if (present.length === 0) return nodes;
   const gone = new Set(present);
+  const have = new Set(nodes.map(node => node.id));
   const home = (node: PlanNode): string | undefined => {
     for (let at: PlanNode | undefined = node; at; at = nodes.find(other => other.id === at!.parent)) {
       if (legacyPathways[at.id]) return playbookNodeId(legacyPathways[at.id]);
     }
     return undefined;
   };
-  return nodes.filter(node => !gone.has(node.id)).flatMap((node): PlanNode[] => {
+  const moved = nodes.filter(node => !gone.has(node.id)).flatMap((node): PlanNode[] => {
     const target = home(node);
-    if (!target) return [node];
-    // a direct child of an old card moves up under the playbook card; deeper nodes stay where they are
-    if (!gone.has(node.parent ?? "")) return [node];
-    const moved = { ...node, parent: target };
-    return [moved.kind === "task" ? { ...moved, list: moved.list ?? "progression" } : { ...moved, kind: "task", list: "progression", classification: undefined, tree: undefined }];
+    // only a direct child of an old card moves; deeper nodes stay with their parent
+    if (!target || !gone.has(node.parent ?? "")) return [node];
+    const toolCard = legacyTaskHomes[node.id];
+    const parent = toolCard && have.has(toolCard) ? toolCard : target;
+    const next = { ...node, parent };
+    return [next.kind === "task" ? { ...next, list: next.list ?? "progression" } : { ...next, kind: "task", list: "progression", classification: undefined, tree: undefined }];
   });
+  const extras = legacyExtras.filter(extra => have.has(extra.parent) && !have.has(extra.id))
+    .map((extra): PlanNode => ({ ...makeNode(extra.id, extra.parent, extra.title, "task", extra.overview), list: "progression" }));
+  return [...moved, ...extras];
 }
 
 const siteIds = new Set(catalogueNodes.map(node => node.id));
@@ -208,8 +228,9 @@ export function withCatalogue(plan: ProjectPlan): ProjectPlan {
     !ids.has(node.id) && !existingSubtools.has(JSON.stringify([node.parent, node.title.toLowerCase()])),
   );
   const playbooks = playbookBooks.flatMap(book => ids.has(playbookNodeId(book.id)) ? [] : playbookCard(book));
-  const rolled = rollLegacyPathways([...nodes, ...playbooks]);
+  const added = [...playbooks, ...initialNodes.filter(node => !ids.has(node.id)), ...subtools];
+  const rolled = rollLegacyPathways([...nodes, ...added]);
   const live = new Set(rolled.map(node => node.id));
   const tidy = rolled.map(node => node.needs.some(id => !live.has(id) && id in legacyPathways) ? { ...node, needs: node.needs.filter(id => !(id in legacyPathways)) } : node);
-  return { ...plan, nodes: [...tidy, ...initialNodes.filter(node => !ids.has(node.id)), ...subtools] };
+  return { ...plan, nodes: tidy };
 }
