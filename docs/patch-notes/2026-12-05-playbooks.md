@@ -9,8 +9,8 @@ Strand: Maths
 - Playbooks are written in plain language at the top (a smart 15-year-old can read it) with the detail in a **For agents** section that the Playbooks view folds away. Viewports is the first one written that way.
 - Decided: Saved questions and printing are one playbook.
 - Not done yet: merging the old pathways into the planned set of playbooks, moving their Next steps onto cards, writing the routines (the exam-generator one first) and splitting the long tasks.
+- Each playbook has a Stage (established, developing, conceptual) and the Playbooks page groups by it.
+- All 21 pathway files are merged into 15 playbooks (Decks, Exam-style questions, Further Discrete, Further Mechanics, Student Revision, Saved questions and printing, Question Options selector, Project plan, Worked solutions and techniques, Building a tool, Pictures, Depth, Smart Progressor, Viewports, Ideas), each with a plain top and a folded For agents section that keeps the full older notes. The Playbooks page shows each playbook's purpose and task count on its closed row.
 
 Agent: Claude Code
 Notes: Build Log block not yet written (planner tools unavailable this session)
-- Each playbook has a Stage (established, developing, conceptual) and the Playbooks page groups by it.
-- All 21 pathway files are merged into 15 playbooks (Decks, Exam-style questions, Further Discrete, Further Mechanics, Student Revision, Saved questions and printing, Question Options selector, Project plan, Worked solutions and techniques, Building a tool, Pictures, Depth, Smart Progressor, Viewports, Ideas), each with a plain top and a folded For agents section that keeps the full older notes. The Playbooks page shows each playbook's purpose and task count on its closed row.
