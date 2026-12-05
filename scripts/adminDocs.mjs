@@ -75,7 +75,7 @@ function readPlaybooks() {
     const firstSection = lines.findIndex(l => l.startsWith("## "));
     return {
       id: f.replace(/\.md$/, ""), title: lines[0].replace(/^# /, "").trim(),
-      status: head("Status"), measure: head("Measure"), updated: head("Updated"),
+      stage: head("Stage").toLowerCase(), status: head("Status"), measure: head("Measure"), updated: head("Updated"),
       sections: sections(lines.slice(firstSection), ["## "]),
     };
   });

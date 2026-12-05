@@ -217,8 +217,14 @@ function MapNode({ node, index, select, expandedIds, toggle, depth = 0, area = f
   </li>;
 }
 
-interface PlaybookDoc { id: string; title: string; updated: string; sections: Section[] }
+interface PlaybookDoc { id: string; title: string; stage?: string; updated: string; sections: Section[] }
 const playbookDocs = docs.playbooks as unknown as PlaybookDoc[];
+
+const playbookStages = [
+  { key: "established", label: "Established", note: "settled and in use" },
+  { key: "developing", label: "Developing", note: "being built, rules may still move" },
+  { key: "conceptual", label: "Conceptual", note: "an idea, not started" },
+];
 
 /** The plain text of a playbook's first section's first paragraph, for the closed row. */
 function playbookSummary(book: PlaybookDoc): string {
@@ -238,7 +244,11 @@ function Playbooks() {
   return <section aria-label="Playbooks" className="space-y-2">
     <h3 className="border-b border-slate-200 py-2 text-sm font-semibold text-slate-900">Playbooks</h3>
     <p className="text-xs text-slate-600">How we handle each essential chunk of the site: what it is for, the rules we have settled and the routines we follow. Open one to read it.</p>
-    <ul className="space-y-2">{playbookDocs.map(book => {
+    {playbookStages.map(stage => {
+      const books = playbookDocs.filter(book => (playbookStages.some(s => s.key === book.stage) ? book.stage : "developing") === stage.key);
+      return books.length > 0 && <div key={stage.key} className="space-y-2">
+        <h4 className="pt-2 text-xs font-semibold uppercase tracking-wide text-slate-600">{stage.label} <span className="font-normal normal-case text-slate-500">({books.length}): {stage.note}</span></h4>
+    <ul className="space-y-2">{books.map(book => {
       const expanded = open === book.id;
       const summary = playbookSummary(book);
       const tasks = playbookTaskCount(book);
@@ -268,6 +278,8 @@ function Playbooks() {
         </div>}
       </li>;
     })}</ul>
+      </div>;
+    })}
   </section>;
 }
 

@@ -1,4 +1,5 @@
 # Further Discrete
+- **Stage:** developing
 - **Updated:** 2026-12-05
 
 ## Intention

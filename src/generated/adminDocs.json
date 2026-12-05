@@ -940,6 +940,7 @@
   {
    "id": "building-a-tool",
    "title": "Building a tool",
+   "stage": "established",
    "status": "",
    "measure": "",
    "updated": "2026-12-05",
@@ -1019,6 +1020,7 @@
   {
    "id": "decks",
    "title": "Decks",
+   "stage": "developing",
    "status": "",
    "measure": "",
    "updated": "2026-12-05",
@@ -1242,6 +1244,7 @@
   {
    "id": "depth",
    "title": "Depth",
+   "stage": "established",
    "status": "",
    "measure": "",
    "updated": "2026-12-05",
@@ -1362,6 +1365,7 @@
   {
    "id": "exam-style-questions",
    "title": "Exam-style questions",
+   "stage": "developing",
    "status": "",
    "measure": "",
    "updated": "2026-12-05",
@@ -1492,6 +1496,7 @@
   {
    "id": "further-discrete",
    "title": "Further Discrete",
+   "stage": "developing",
    "status": "",
    "measure": "",
    "updated": "2026-12-05",
@@ -1888,6 +1893,7 @@
   {
    "id": "further-mechanics",
    "title": "Further Mechanics",
+   "stage": "developing",
    "status": "",
    "measure": "",
    "updated": "2026-12-05",
@@ -2081,6 +2087,7 @@
   {
    "id": "ideas",
    "title": "Ideas",
+   "stage": "conceptual",
    "status": "",
    "measure": "",
    "updated": "2026-12-05",
@@ -2218,6 +2225,7 @@
   {
    "id": "pictures",
    "title": "Pictures",
+   "stage": "developing",
    "status": "",
    "measure": "",
    "updated": "2026-12-05",
@@ -2373,6 +2381,7 @@
   {
    "id": "project-plan",
    "title": "Project plan",
+   "stage": "developing",
    "status": "",
    "measure": "",
    "updated": "2026-12-05",
@@ -2530,6 +2539,7 @@
   {
    "id": "question-options-selector",
    "title": "Question Options selector",
+   "stage": "established",
    "status": "",
    "measure": "",
    "updated": "2026-12-05",
@@ -2631,6 +2641,7 @@
   {
    "id": "saved-questions-and-printing",
    "title": "Saved questions and printing",
+   "stage": "developing",
    "status": "",
    "measure": "",
    "updated": "2026-12-05",
@@ -2760,6 +2771,7 @@
   {
    "id": "smart-progressor",
    "title": "Smart Progressor",
+   "stage": "established",
    "status": "",
    "measure": "",
    "updated": "2026-12-05",
@@ -2877,6 +2889,7 @@
   {
    "id": "student-revision",
    "title": "Student Revision",
+   "stage": "developing",
    "status": "",
    "measure": "",
    "updated": "2026-12-05",
@@ -2996,6 +3009,7 @@
   {
    "id": "viewports",
    "title": "Viewports",
+   "stage": "established",
    "status": "",
    "measure": "",
    "updated": "2026-12-05",
@@ -3087,6 +3101,7 @@
   {
    "id": "worked-solutions-and-techniques",
    "title": "Worked solutions and techniques",
+   "stage": "developing",
    "status": "",
    "measure": "",
    "updated": "2026-12-05",

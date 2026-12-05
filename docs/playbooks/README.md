@@ -8,10 +8,13 @@ A playbook can keep its own tasks: things that belong to the whole chunk and not
 
 **Write for a smart 15-year-old.** The top of a playbook is what Harry reads, so it is short, plain and jargon-free: the whole visible part should fit on one screen, each rule is one sentence, a routine is a few plain steps. Anything more (exact numbers, function and file names, edge cases, the long reasoning) goes in the **For agents** section at the end, which the Project plan folds away. A visible section that grows past a few bullets gets cut back, with the detail moved down. A routine too long for a few steps goes in its own file in `docs/routines/`, linked from the playbook.
 
+**Stage.** *Established*: how we do it is settled and in use. *Developing*: being built or reshaped now, so the rules may still move. *Conceptual*: an idea we want, not yet started. A playbook moves up a stage only when Harry says so.
+
 **File shape** (the Project plan reads this, so keep the headings and the header line):
 
 ```
 # Title
+- **Stage:** established | developing | conceptual
 - **Updated:** YYYY-MM-DD
 
 ## Intention             one or two plain sentences: what the chunk is for

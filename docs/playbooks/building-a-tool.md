@@ -1,4 +1,5 @@
 # Building a tool
+- **Stage:** established
 - **Updated:** 2026-12-05
 
 ## Intention
