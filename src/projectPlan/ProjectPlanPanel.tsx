@@ -298,28 +298,28 @@ function Rollouts({ playbook, plan, index, save, select }: { playbook: string; p
   const list = rolloutsFor(playbook);
   if (list.length === 0) return null;
   return <Collapsible title="Rollouts" label="Rollouts" defaultOpen={false}>
-    <ul className="space-y-2 pb-2">{list.map(rollout => {
+    <ul className="divide-y divide-slate-200">{list.map(rollout => {
       const entries = rollout.groups.flatMap(group => group.entries);
       const done = entries.filter(entry => index.byId.get(entry.id)?.done).length;
       const expanded = open.has(rollout.key);
-      return <li key={`${rollout.key}`} className="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-card">
-        <button type="button" className="flex min-h-11 w-full items-center gap-1 pl-1 pr-3 text-left hover:bg-slate-50" aria-expanded={expanded}
+      return <li key={rollout.key}>
+        <button type="button" className="flex min-h-11 w-full items-center gap-1 text-left" aria-expanded={expanded}
           onClick={() => setOpen(current => { const next = new Set(current); if (!next.delete(rollout.key)) next.add(rollout.key); return next; })}>
-          <span className="grid size-9 shrink-0 place-items-center text-slate-600">{expanded ? <ChevronDown size={16} aria-hidden /> : <ChevronRight size={16} aria-hidden />}</span>
-          <span className="min-w-0 flex-1 text-sm font-semibold">{rollout.title}</span>
+          {expanded ? <ChevronDown size={16} className="shrink-0 text-slate-500" aria-hidden /> : <ChevronRight size={16} className="shrink-0 text-slate-500" aria-hidden />}
+          <span className="min-w-0 flex-1 text-sm font-medium">{rollout.title}</span>
           <ProgressBar done={done} total={entries.length} label={`${rollout.title} rollout progress`} />
         </button>
-        {expanded && <div className="space-y-2 border-t border-slate-200 px-1 py-2">
+        {expanded && <div className="pb-2 pl-5">
           {rollout.groups.map(group => <div key={group.title}>
-            <h4 className="px-3 text-xs font-semibold uppercase tracking-wide text-slate-600">{group.title}</h4>
+            {rollout.groups.length > 1 && <h5 className="pt-1 text-xs font-semibold text-slate-600">{group.title}</h5>}
             <ul>{group.entries.map(entry => {
               const node = index.byId.get(entry.id);
-              return node && <li key={entry.id} className="flex min-h-11 min-w-0 items-center gap-1">
-                <label className="grid size-11 shrink-0 cursor-pointer place-items-center">
+              return node && <li key={entry.id} className="flex min-h-10 min-w-0 items-center gap-1">
+                <label className="grid size-10 shrink-0 cursor-pointer place-items-center">
                   <input type="checkbox" className="size-4 accent-teal-700" checked={node.done} aria-label={`${rollout.title}: ${entry.chapter}`}
                     onChange={event => void save(updateNode(plan, node.id, { done: event.target.checked }))} />
                 </label>
-                <button type="button" className="min-h-11 min-w-0 break-words text-left text-sm hover:underline" onClick={() => select(entry.id)}>{entry.chapter}</button>
+                <button type="button" className={`min-h-10 min-w-0 break-words text-left text-sm hover:underline ${node.done ? "text-slate-500" : ""}`} onClick={() => select(entry.id)}>{entry.chapter}</button>
               </li>;
             })}</ul>
           </div>)}
@@ -335,19 +335,19 @@ function DepthRollout({ index, select }: { index: PlanIndex; select: (id: string
   const tools = TOOLS.filter(tool => tool.shell === "ToolShell" && tool.kind === "tool" && tool.enabled && tool.subject === "GCSE Maths");
   const done = tools.filter(tool => tool.depth).length;
   return <Collapsible title="Rollouts" label="Rollouts" defaultOpen={false}>
-    <div className="mb-2 overflow-hidden rounded-xl border border-slate-300 bg-white shadow-card">
-      <button type="button" className="flex min-h-11 w-full items-center gap-1 pl-1 pr-3 text-left hover:bg-slate-50" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>
-        <span className="grid size-9 shrink-0 place-items-center text-slate-600">{expanded ? <ChevronDown size={16} aria-hidden /> : <ChevronRight size={16} aria-hidden />}</span>
-        <span className="min-w-0 flex-1 text-sm font-semibold">Depth banks</span>
+    <div>
+      <button type="button" className="flex min-h-11 w-full items-center gap-1 text-left" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>
+        {expanded ? <ChevronDown size={16} className="shrink-0 text-slate-500" aria-hidden /> : <ChevronRight size={16} className="shrink-0 text-slate-500" aria-hidden />}
+        <span className="min-w-0 flex-1 text-sm font-medium">Depth banks</span>
         <ProgressBar done={done} total={tools.length} label="Depth banks rollout progress" />
       </button>
-      {expanded && <ul className="border-t border-slate-200 px-1 py-1">
-        {tools.map(tool => <li key={tool.id} className="flex min-h-11 min-w-0 items-center gap-1">
-          <span className="grid size-11 shrink-0 place-items-center" role="img" aria-label={tool.depth ? "Has a Depth bank" : "No Depth bank yet"}>
+      {expanded && <ul className="grid gap-x-4 pb-2 pl-5 [@container(min-width:420px)]:grid-cols-2">
+        {tools.map(tool => <li key={tool.id} className="flex min-h-10 min-w-0 items-center gap-1">
+          <span className="grid size-8 shrink-0 place-items-center" role="img" aria-label={tool.depth ? "Has a Depth bank" : "No Depth bank yet"}>
             {tool.depth ? <Check size={16} className="text-emerald-700" aria-hidden /> : <span className="size-2 rounded-full bg-slate-300" aria-hidden />}
           </span>
           {index.byId.has(tool.id)
-            ? <button type="button" className="min-h-11 min-w-0 break-words text-left text-sm hover:underline" onClick={() => select(tool.id)}>{tool.name}</button>
+            ? <button type="button" className={`min-h-10 min-w-0 break-words text-left text-sm hover:underline ${tool.depth ? "" : "text-slate-600"}`} onClick={() => select(tool.id)}>{tool.name}</button>
             : <span className="min-w-0 break-words text-sm">{tool.name}</span>}
         </li>)}
       </ul>}
@@ -702,7 +702,7 @@ function ToolFeatures({ id }: { id: string }) {
   const tool = toolFactsById.get(id);
   if (!tool || tool.kind !== "tool" || tool.subject !== "GCSE Maths") return null;
   return <Collapsible title="Has" label="Has" defaultOpen={false}>
-    <ul className="grid gap-x-4 pb-2 pl-2 text-sm text-slate-700 [container-type:inline-size] [@container(min-width:260px)]:grid-cols-2">
+    <ul className="grid gap-x-4 pb-2 pl-2 text-sm text-slate-700 [@container(min-width:260px)]:grid-cols-2">
       {FEATURES.map(feature => <li key={feature.key} className="flex min-w-0 items-center gap-2 py-1">
         <span className="flex shrink-0"><Dot on={!!tool[feature.key]} label={feature.label} /></span>
         <span className={tool[feature.key] ? "" : "text-slate-500"}>{feature.label}</span>
@@ -714,7 +714,7 @@ function ToolFeatures({ id }: { id: string }) {
 /** A heading you can fold: a chevron, the title, and room for a small button at the right. No small print in the header. */
 function Collapsible({ title, label, defaultOpen = true, action, children }: { title: string; label: string; defaultOpen?: boolean; action?: ReactNode; children: ReactNode }) {
   const [open, setOpen] = useState(defaultOpen);
-  return <section aria-label={label} className="border-t border-slate-200">
+  return <section aria-label={label} className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-2 [container-type:inline-size]">
     <div className="flex min-h-11 items-center">
       <button type="button" className="flex min-h-11 min-w-0 flex-1 items-center gap-1 text-left" aria-expanded={open} onClick={() => setOpen(value => !value)}>
         {open ? <ChevronDown size={18} className="shrink-0 text-slate-500" aria-hidden /> : <ChevronRight size={18} className="shrink-0 text-slate-500" aria-hidden />}
@@ -722,7 +722,7 @@ function Collapsible({ title, label, defaultOpen = true, action, children }: { t
       </button>
       {action}
     </div>
-    {open && children}
+    {open && <div className="border-t border-slate-200">{children}</div>}
   </section>;
 }
 

@@ -18,5 +18,6 @@ Strand: Maths
 - Project plan card layout redesigned: Fixes, Progressions, Sub-tree, Rollouts, Has and Decisions are flat sections folded by a chevron, with a small + button instead of a text link; the progress bars and count text in the headers are gone, and empty lists start folded.
 - Task action menus (the ⋯ on a task) open fixed to the screen and flip upward near the bottom, so they no longer fall off; an empty Fixes, Progressions or Sub-tree shows a placeholder line when opened.
 - The Depth playbook card has a Rollouts section again: "Depth banks" lists every live question-generator tool and ticks the ones that have a Depth bank (read from the tools themselves, so it ticks itself as banks land), with a progress bar.
+- Card sections (Fixes, Progressions, Sub-tree, Rollouts, Has, Decisions) each sit in their own soft container, and rollouts are plainer: one row per rollout with its bar, its chapters or tools listed underneath with no boxes inside boxes (Depth banks list in two columns when there is room).
 Agent: Claude Code
 Notes: Build Log block not yet written (planner tools unavailable this session)
