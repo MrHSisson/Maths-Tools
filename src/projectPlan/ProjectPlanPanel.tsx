@@ -714,7 +714,7 @@ function ToolFeatures({ id }: { id: string }) {
 /** A heading you can fold: a chevron, the title, and room for a small button at the right. No small print in the header. */
 function Collapsible({ title, label, defaultOpen = true, action, children }: { title: string; label: string; defaultOpen?: boolean; action?: ReactNode; children: ReactNode }) {
   const [open, setOpen] = useState(defaultOpen);
-  return <section aria-label={label} className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-2 [container-type:inline-size]">
+  return <section aria-label={label} className="mt-3 rounded-xl border border-slate-300 bg-white px-2 shadow-card [container-type:inline-size]">
     <div className="flex min-h-11 items-center">
       <button type="button" className="flex min-h-11 min-w-0 flex-1 items-center gap-1 text-left" aria-expanded={open} onClick={() => setOpen(value => !value)}>
         {open ? <ChevronDown size={18} className="shrink-0 text-slate-500" aria-hidden /> : <ChevronRight size={18} className="shrink-0 text-slate-500" aria-hidden />}
@@ -773,7 +773,7 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
   const lowest = node.classification === "subtool" || !!playbook; // a sub-tool or a playbook card is the lowest level: it holds fixes and progressions, never a tree
   const subtoolRoute = node.classification === "subtool" ? routesById.get(node.id) : undefined;
   const shownNeeds = node.needs.filter(id => !index.deckItems.has(id));
-  return <section className="relative min-w-0 rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
+  return <section className="relative min-w-0">
     <nav aria-label="Project branch" className="flex flex-wrap items-center gap-x-2 text-xs text-slate-600">
       <button className="min-h-11 text-teal-800 hover:underline" onClick={back}>{backLabel}</button>
       {parents.map(item => <span className="inline-flex min-w-0 items-center gap-1" key={item.id}>
