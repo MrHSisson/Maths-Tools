@@ -408,7 +408,7 @@ function AddTaskToCard({ plan, index, save }: { plan: ProjectPlan; index: PlanIn
   const [card, setCard] = useState("");
   const [title, setTitle] = useState("");
   const [list, setList] = useState<TaskList>("progression");
-  const cards = plan.nodes.filter(node => node.kind === "branch" && !index.deckItems.has(node.id));
+  const cards = plan.nodes.filter(node => node.kind === "branch" && !index.deckItems.has(node.id) && !isPlaybookNode(node));
   const match = cards.filter(node => node.title.toLowerCase() === card.trim().toLowerCase());
   const target = match.length === 1 ? match[0] : undefined;
   async function submit(event: FormEvent) {
@@ -422,7 +422,7 @@ function AddTaskToCard({ plan, index, save }: { plan: ProjectPlan; index: PlanIn
       <Plus size={16} aria-hidden /> Add task
     </button>
     {open && <form onSubmit={submit} className="grid gap-2 pb-2">
-      <input className={input} aria-label="Card the task belongs to" placeholder="Which card? (a tool, sub-tool or playbook)" list="task-cards" value={card} onChange={event => setCard(event.target.value)} />
+      <input className={input} aria-label="Card the task belongs to" placeholder="Which card? (a tool or sub-tool)" list="task-cards" value={card} onChange={event => setCard(event.target.value)} />
       <datalist id="task-cards">{cards.map(node => <option key={node.id} value={node.title} />)}</datalist>
       {card.trim() && !target && <p className="text-xs text-slate-600">{match.length > 1 ? "More than one card has that name. Open the card and add the task there." : "Pick a card from the list."}</p>}
       <input className={input} aria-label="New task" placeholder="New task" value={title} onChange={event => setTitle(event.target.value)} maxLength={120} />
@@ -454,7 +454,7 @@ function Tasks({ plan, index, save }: { plan: ProjectPlan; index: PlanIndex; sav
   };
   const passes = (node: PlanNode) => filter === "all" || (filter === "waiting" ? node.waitingOn === "harry" : listOf(node) === filter);
   // a subtask is shown inside its task, never on its own
-  const tasks = plan.nodes.filter(node => node.kind === "task" && !index.deckItems.has(node.id) && !chapterDeliverableIds.has(node.id)
+  const tasks = plan.nodes.filter(node => node.kind === "task" && !index.deckItems.has(node.id) && !chapterDeliverableIds.has(node.id) && !isPlaybookNode({ id: node.parent ?? "" })
     && (!node.parent || index.byId.get(node.parent)?.kind !== "task") && matches(node) && passes(node));
   const byCard = new Map<string, PlanNode[]>();
   if (grouped) for (const task of tasks) byCard.set(task.parent ?? "", [...(byCard.get(task.parent ?? "") ?? []), task]);
@@ -544,7 +544,7 @@ function Checklist({ children, plan, save, index, context }: {
           <span className={`min-w-0 flex-1 break-words py-1.5 text-sm ${node.done && depth > 0 ? "text-slate-500 line-through" : ""}`}>
             {node.title}
             {node.waitingOn === "harry" && <span className="ml-2 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900 no-underline">Waiting on Harry</span>}
-            {parentTitle && <span className="block break-words text-xs text-slate-600 no-underline">{parentTitle}{" · "}{listLabels[listOf(node)].title.replace(/s$/, "")}</span>}
+            {parentTitle && <span className="block break-words text-xs text-slate-600 no-underline">{parentTitle}{" · "}{node.parent && isPlaybookNode({ id: node.parent }) ? `Action ${listLabels[listOf(node)].title.replace(/s$/, "").toLowerCase()}` : listLabels[listOf(node)].title.replace(/s$/, "")}</span>}
           </span>
           {subs.length > 0 && <button type="button" className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg px-2 text-xs tabular-nums text-slate-700 hover:bg-slate-100"
             aria-expanded={isOpen} aria-label={`${isOpen ? "Collapse" : "Expand"} subtasks of ${node.title}`} onClick={() => toggle(node.id)}>
@@ -712,9 +712,9 @@ function ToolFeatures({ id }: { id: string }) {
 }
 
 /** A heading you can fold: a chevron, the title, and room for a small button at the right. No small print in the header. */
-function Collapsible({ title, label, defaultOpen = true, action, children }: { title: string; label: string; defaultOpen?: boolean; action?: ReactNode; children: ReactNode }) {
+function Collapsible({ title, label, defaultOpen = true, action, bare = false, children }: { title: string; label: string; defaultOpen?: boolean; action?: ReactNode; bare?: boolean; children: ReactNode }) {
   const [open, setOpen] = useState(defaultOpen);
-  return <section aria-label={label} className="mt-3 rounded-xl border border-slate-300 bg-white px-2 shadow-card [container-type:inline-size]">
+  return <section aria-label={label} className={bare ? "border-t border-slate-200 first:border-t-0" : "mt-3 rounded-xl border border-slate-300 bg-white px-2 shadow-card [container-type:inline-size]"}>
     <div className="flex min-h-11 items-center">
       <button type="button" className="flex min-h-11 min-w-0 flex-1 items-center gap-1 text-left" aria-expanded={open} onClick={() => setOpen(value => !value)}>
         {open ? <ChevronDown size={18} className="shrink-0 text-slate-500" aria-hidden /> : <ChevronRight size={18} className="shrink-0 text-slate-500" aria-hidden />}
@@ -727,22 +727,22 @@ function Collapsible({ title, label, defaultOpen = true, action, children }: { t
 }
 
 /** One part of a card (Fixes, Progressions, Sub-tree): a folding heading with a + button; the add form opens under it. */
-function Part({ title, label, defaultOpen, add, onAdd, children }: {
-  title: string; label: string; defaultOpen?: boolean; children: ReactNode;
+function Part({ title, label, defaultOpen, add, onAdd, bare, children }: {
+  title: string; label: string; defaultOpen?: boolean; children: ReactNode; bare?: boolean;
   /** the label for the + button; with `form` it opens that form under the heading */
   add: string; onAdd?: () => void;
 }) {
-  return <Collapsible title={title} label={label} defaultOpen={defaultOpen}
+  return <Collapsible title={title} label={label} defaultOpen={defaultOpen} bare={bare}
     action={<button type="button" className={`${iconButton} size-9 text-teal-800`} aria-label={add} onClick={onAdd}><Plus size={18} aria-hidden /></button>}>
     {children}
   </Collapsible>;
 }
 
 /** A card's list part with its own + form: Fixes or Progressions. */
-function ListPart({ node, list, items, plan, save, index }: { node: PlanNode; list: TaskList; items: PlanNode[]; plan: ProjectPlan; save: Save; index: PlanIndex }) {
+function ListPart({ node, list, items, plan, save, index, bare }: { node: PlanNode; list: TaskList; items: PlanNode[]; plan: ProjectPlan; save: Save; index: PlanIndex; bare?: boolean }) {
   const [adding, setAdding] = useState(false);
   const text = listLabels[list];
-  return <Part title={text.title} label={`${text.title} on ${node.title}`} add={text.add} defaultOpen={items.length > 0 || adding}
+  return <Part title={text.title} label={`${text.title} on ${node.title}`} add={text.add} defaultOpen={items.length > 0 || adding} bare={bare}
     onAdd={() => setAdding(value => !value)}>
     {items.length === 0 && !adding && <p className="px-1 py-1 text-sm text-slate-500">{text.empty}</p>}
     {adding && <AddItem parent={node.id} plan={plan} save={save} list={list} inline close={() => setAdding(false)} />}
@@ -812,7 +812,11 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
           <li key={id}><button className="min-h-11 break-words text-left text-teal-800 hover:underline" onClick={() => select(id)}>{index.byId.get(id)?.title}</button></li>
         ))}</ul>
       </div>}
-      {(["fix", "progression"] as const).map(list => <ListPart key={list} node={node} list={list} items={tasks.filter(task => listOf(task) === list)} plan={plan} save={save} index={index} />)}
+      {playbook
+        ? <Collapsible title="Actions" label={`Actions on ${node.title}`} defaultOpen={tasks.length > 0}>
+          {(["fix", "progression"] as const).map(list => <ListPart key={list} bare node={node} list={list} items={tasks.filter(task => listOf(task) === list)} plan={plan} save={save} index={index} />)}
+        </Collapsible>
+        : (["fix", "progression"] as const).map(list => <ListPart key={list} node={node} list={list} items={tasks.filter(task => listOf(task) === list)} plan={plan} save={save} index={index} />)}
       {!lowest && <Part title="Sub-tree" label={`Branches in ${node.title}`} add="Add branch" onAdd={() => setAction("add")}>
         {branches.length === 0 && <p className="px-1 py-1 text-sm text-slate-500">No branches below this card yet.</p>}
         {branches.length > 0 && <ul className="divide-y divide-slate-200">
