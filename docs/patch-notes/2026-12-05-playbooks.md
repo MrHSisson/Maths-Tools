@@ -16,5 +16,6 @@ Strand: Maths
 - Plan fixes: Add task on the Tasks tab now asks for a card; a playbook card shows its intention, then its fixes, progressions and rollouts, with the rules and routines folded below; no Edit on a playbook card; the back link names where you came from; each playbook row shows chapters ticked; the Tasks tab has Fix / Progression / Waiting on Harry filters and Group by card; a task can be marked Waiting on Harry; a rollout chapter opens its chapter card; two people saving at once now keep both edits (the second save is merged on top of the first). Existing tasks were sorted into Fixes and Progressions and the old open `docs/TASKS.md` entries moved onto cards; `docs/TASKS.md` keeps only the recurring jobs and the done log.
 
 - Project plan card layout redesigned: Fixes, Progressions, Sub-tree, Rollouts, Has and Decisions are flat sections folded by a chevron, with a small + button instead of a text link; the progress bars and count text in the headers are gone, and empty lists start folded.
+- Task action menus (the ⋯ on a task) open fixed to the screen and flip upward near the bottom, so they no longer fall off; an empty Fixes, Progressions or Sub-tree shows a placeholder line when opened.
 Agent: Claude Code
 Notes: Build Log block not yet written (planner tools unavailable this session)

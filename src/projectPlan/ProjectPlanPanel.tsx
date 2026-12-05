@@ -478,6 +478,7 @@ function Checklist({ children, plan, save, index, context }: {
 }) {
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set());
   const [menu, setMenu] = useState<string>();
+  const [menuPos, setMenuPos] = useState<{ top?: number; bottom?: number; right: number }>({ right: 8 });
   const [mode, setMode] = useState<TaskMode>();
   useEffect(() => {
     if (!menu) return;
@@ -525,8 +526,13 @@ function Checklist({ children, plan, save, index, context }: {
           </button>}
           <div className="relative shrink-0" data-task-menu>
             <button type="button" className={`${iconButton} size-9`} aria-label={`Actions for ${node.title}`} aria-expanded={menu === node.id}
-              onClick={() => setMenu(current => current === node.id ? undefined : node.id)}><MoreHorizontal size={18} aria-hidden /></button>
-            {menu === node.id && <div className="absolute right-0 z-10 w-52 rounded-xl border border-slate-300 bg-white p-1 shadow-lift">
+              onClick={event => {
+                const rect = event.currentTarget.getBoundingClientRect();
+                const room = window.innerHeight - rect.bottom;
+                setMenuPos({ right: Math.max(8, window.innerWidth - rect.right), ...(room < 340 && rect.top > room ? { bottom: window.innerHeight - rect.top + 4 } : { top: rect.bottom + 4 }) });
+                setMenu(current => current === node.id ? undefined : node.id);
+              }}><MoreHorizontal size={18} aria-hidden /></button>
+            {menu === node.id && <div style={menuPos} className="fixed z-50 max-h-[70vh] w-52 overflow-y-auto rounded-xl border border-slate-300 bg-white p-1 shadow-lift">
               <button type="button" className={menuAction} onClick={() => { setMenu(undefined); setMode({ id: node.id, type: "rename" }); }}>Rename</button>
               {depth === 0 && <button type="button" className={menuAction} onClick={() => { setMenu(undefined); toggle(node.id, true); setMode({ id: node.id, type: "add" }); }}>Add subtask</button>}
               {depth === 0 && <button type="button" className={menuAction} aria-pressed={node.pinned} onClick={() => { setMenu(undefined); void save(updateNode(plan, node.id, { pinned: !node.pinned })); }}>
@@ -712,6 +718,7 @@ function ListPart({ node, list, items, plan, save, index }: { node: PlanNode; li
   const text = listLabels[list];
   return <Part title={text.title} label={`${text.title} on ${node.title}`} add={text.add} defaultOpen={items.length > 0 || adding}
     onAdd={() => setAdding(value => !value)}>
+    {items.length === 0 && !adding && <p className="pb-3 pl-6 text-sm text-slate-500">{text.empty}</p>}
     {adding && <AddItem parent={node.id} plan={plan} save={save} list={list} inline close={() => setAdding(false)} />}
     {items.length > 0 && <Checklist children={items} plan={plan} save={save} index={index} />}
   </Part>;
@@ -781,6 +788,7 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
       </div>}
       {(["fix", "progression"] as const).map(list => <ListPart key={list} node={node} list={list} items={tasks.filter(task => listOf(task) === list)} plan={plan} save={save} index={index} />)}
       {!lowest && <Part title="Sub-tree" label={`Branches in ${node.title}`} add="Add branch" onAdd={() => setAction("add")}>
+        {branches.length === 0 && <p className="pb-3 pl-6 text-sm text-slate-500">No branches below this card yet.</p>}
         {branches.length > 0 && <ul className="divide-y divide-slate-200">
           {branches.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} />)}
         </ul>}
