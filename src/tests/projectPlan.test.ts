@@ -81,15 +81,12 @@ describe("shared project plan", () => {
     expect(withCatalogue(edited)).toEqual(edited);
   });
 
-  it("gives every playbook one card, seeds its tasks once, and keeps them once edited", () => {
+  it("gives every playbook one card, starting empty, and keeps it stable", () => {
     const first = withCatalogue(emptyPlan);
     const cards = first.nodes.filter(node => node.id.startsWith("playbook:") && node.parent === null);
     expect(cards).toHaveLength(15);
-    const seeded = first.nodes.filter(node => node.parent === "playbook:decks");
-    expect(seeded.length).toBeGreaterThan(3);
-    expect(seeded.every(node => node.kind === "task" && node.list === "progression")).toBe(true);
-    const edited = { ...first, nodes: first.nodes.filter(node => node.id !== seeded[0].id) };
-    expect(withCatalogue(edited)).toEqual(edited);
+    expect(first.nodes.filter(node => node.parent === "playbook:decks")).toHaveLength(0);
+    expect(withCatalogue(first)).toEqual(first);
   });
 
   it("rolls the old pathway cards into their playbook cards and drops the old ids", () => {
@@ -106,7 +103,6 @@ describe("shared project plan", () => {
     expect(byId.has("admin-import:decision-exams")).toBe(false);
     expect(byId.get("exam-task")).toMatchObject({ parent: "playbook:exam-style-questions", kind: "task", list: "progression" });
     expect(byId.get("admin-import:decision-exams:critical-path")).toMatchObject({ parent: "cpa-exam", list: "progression" });
-    expect(byId.get("legacy:lp-roadmap")?.parent).toBe("spec:DD");
     expect(byId.get("pilot")).toMatchObject({ parent: "playbook:student-revision", kind: "task", list: "progression", overview: "One page per topic" });
     expect(byId.get("pilot-task")?.parent).toBe("pilot");
     expect(isProjectPlan(rolled)).toBe(true);
@@ -142,8 +138,8 @@ describe("shared project plan", () => {
   it("adds the tool-level items from the old notes once, to the cards they belong on", () => {
     const rolled = withCatalogue({ ...emptyPlan, nodes: [makeNode("project:decks", null, "Teaching decks", "branch")] });
     const byId = new Map(rolled.nodes.map(node => [node.id, node]));
-    expect(byId.get("legacy:deck-clicker")?.parent).toBe("playbook:decks");
-    expect(byId.get("legacy:fit-boxes")).toMatchObject({ parent: "playbook:viewports", list: "fix" });
+    expect(byId.get("legacy:sf-defaults")?.parent).toBe("standard-form");
+    expect(byId.has("legacy:deck-clicker")).toBe(false);
     expect(withCatalogue(rolled)).toEqual(rolled);
   });
 

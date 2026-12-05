@@ -161,21 +161,11 @@ const legacyTaskHomes: Record<string, string> = {
   "admin-import:practice-depth:banks": "subtool:rounding:sf",
 };
 
-/** Tool-level items from the old pathway notes that had no card of their own. Added once, with the roll-in, and only where the card exists. */
+/** The few specific tool-level items from the old pathway notes worth keeping (vague checks and "do more of X" lines were dropped). Added once, with the roll-in, and only where the card exists. */
 const legacyExtras: { id: string; parent: string; title: string; overview?: string; list?: "fix" | "progression" }[] = [
   { id: "legacy:cpa-exam-parts", parent: "cpa-exam", title: "Move the Critical Path exam chains onto the parts library and recipes", overview: "Then decide what the exam page should become (a whole-paper tool)." },
-  { id: "legacy:lp-class", parent: "spec:DD", title: "Try the Linear Programming sub-tools with a class and check the print on a real printer" },
-  { id: "legacy:lp-roadmap", parent: "spec:DD", title: "Linear Programming roadmap: agree the content and structure, then check it on phone, tablet and laptop" },
-  { id: "legacy:sf-spec", parent: "standard-form", title: "Standard Form: write the spec and the About this tool review", overview: "Review notes go on the tool's card." },
-  { id: "legacy:sf-depth", parent: "standard-form", title: "Standard Form: a Depth bank, a Teach deck and lesson, and calibration", overview: "The \"which of these is in standard form?\" question and its misconception options belong in Depth, not the generator." },
   { id: "legacy:sf-defaults", parent: "standard-form", title: "Standard Form: decide whether calculator-style coefficients are on by default", overview: "In Multiplying & Dividing." },
   { id: "legacy:sf-shift", parent: "standard-form", title: "Standard Form: use the place value shift picture in Multiplying & Dividing and Adding & Subtracting?", overview: "Digits slide a column, the power rolls by 1." },
-  { id: "legacy:sf-print", parent: "standard-form", title: "Standard Form: a printable blank place value grid, and a play button for the slide" },
-  { id: "legacy:deck-primes", parent: "playbook:decks", title: "Prime factor trees deck: Harry's next review", overview: "Deck prime-factor-trees (19 slides). Still to do: the sets and table for Harry, four misconception tags, the look card." },
-  { id: "legacy:deck-clicker", parent: "playbook:decks", title: "Try the deck player with Harry's USB clicker", overview: "In a deck press K, press each button and note what shows; if nothing, map the key in src/decks/clickerKeys.ts." },
-  { id: "legacy:print-formats", parent: "playbook:saved-questions-and-printing", title: "Worksheet formats: a textbook-style option that fits 20 to 30 questions on a page", overview: "Flowing columns, thin dividers, lettered parts. Still to settle: printed sheet or book work, page sizes, how many questions a sheet may hold." },
-  { id: "legacy:fit-boxes", parent: "playbook:viewports", title: "Check every tool's questions, working and pictures stay inside their boxes at all three sizes", list: "fix" },
-  { id: "legacy:mc-depth", parent: "further-mechanics", title: "Calibrate the Work, Energy and Power level ladders and add Depth and Teach material" },
 ];
 
 /** Roll the old pathway cards into their playbook cards (once; nothing is left under the old ids). */
