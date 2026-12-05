@@ -92,7 +92,7 @@ but only in chat; never write it into a doc.
 | When | Do |
 |---|---|
 | **Start** | Read the planner note **Maths Tools — Handoff** and add your branch's block. Read `docs/TASKS.md` and the playbook files for what you will touch, the newest 2–3 `docs/PATCH_NOTES.md` entries, and — if you will touch tools — that tool's card in the Project plan. Run `npm run facts` and check `git status`: a changed `toolFacts.json` means the code moved under the docs. |
-| **As you change something** | One change, one home. A rule or API → `CLAUDE.md`. A decision about direction → the playbook file (its Decisions and rules, or its Tasks). A tool gained or lost a feature → run `npm run facts` and commit the JSON (the Project plan updates itself). A new idea → a pathway with status `idea`; a small job or loose end → `docs/TASKS.md`; never a comment in code. |
+| **As you change something** | One change, one home. A rule or API → `CLAUDE.md`. A decision about direction → the playbook file (its Decisions and rules, or Routines). A small task → that tool's card in the Project plan; an across-the-board item → the playbook's card. A tool gained or lost a feature → run `npm run facts` and commit the JSON (the Project plan updates itself). A new idea → a pathway with status `idea`; a small job or loose end → `docs/TASKS.md`; never a comment in code. |
 | **End** | The three-step routine above (repo entry → project plan → planner Build Log and the pages you touched), then say in the final message what you updated in each, and what you chose not to. |
 
 What belongs where, so nothing is typed twice:
@@ -157,7 +157,7 @@ The Tools dashboard (`/admin`) was retired on 2026-12-04; `/admin` now opens the
 
 - **The tools matrix, Features and the guides:** the **Features** view of the full-screen Project plan. The tool facts it shows are read from the code and never edited by hand.
 - **The decks overview:** the **Decks** view of the full-screen Project plan (`src/admin/DecksSection.tsx`).
-- **Playbooks and tasks:** the **Playbooks** and **Tasks** views. Both still read `docs/playbooks/*.md` and `docs/TASKS.md`.
+- **Playbooks and tasks:** the **Playbooks** and **Tasks** views. Playbooks read `docs/playbooks/*.md`; Tasks lists every task on every card, with filters for fixes, progressions and "waiting on Harry".
 - **Per-tool Review status and notes:** deleted, with the notes service. What needs doing about a tool is a fix or a progression on its card in the Project plan.
 
 Facts and docs still come from the scripts, so **edit the docs, then run `npm run facts`**; never edit the generated JSON:

@@ -237,6 +237,12 @@ function playbookOpenCount(index: PlanIndex, book: PlaybookDoc): number {
   return cardTasks(index, playbookNodeId(book.id)).filter(task => !task.done).length;
 }
 
+/** Chapters ticked and in total across a playbook's rollouts (none when it has no rollout). */
+function playbookChapters(index: PlanIndex, book: PlaybookDoc) {
+  const ids = rolloutsFor(book.id).flatMap(rollout => rollout.groups.flatMap(group => group.entries.map(entry => entry.id)));
+  return { total: ids.length, done: ids.filter(id => index.byId.get(id)?.done).length };
+}
+
 /** The playbooks, one card each, grouped by stage. A row shows what it is for and how much is open; opening it opens its card. */
 function Playbooks({ index, select }: { index: PlanIndex; select: (id: string) => void }) {
   return <section aria-label="Playbooks" className="space-y-2">
@@ -249,13 +255,17 @@ function Playbooks({ index, select }: { index: PlanIndex; select: (id: string) =
         <ul className="space-y-2">{books.map(book => {
           const summary = playbookSummary(book);
           const open = playbookOpenCount(index, book);
+          const chapters = playbookChapters(index, book);
           return <li key={book.id} className="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-card">
             <button type="button" className="flex min-h-11 w-full items-start gap-1 py-1 pl-3 pr-3 text-left hover:bg-slate-50" onClick={() => select(playbookNodeId(book.id))}>
               <span className="min-w-0 flex-1 py-1.5">
                 <span className="block break-words text-sm font-semibold">{book.title}</span>
                 {summary && <span className="mt-0.5 line-clamp-2 block text-xs font-normal text-slate-600">{summary}</span>}
               </span>
-              {open > 0 && <span className="mt-2 shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{open} open</span>}
+              <span className="mt-2 flex shrink-0 flex-col items-end gap-1">
+                {open > 0 && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{open} open</span>}
+                {chapters.total > 0 && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs tabular-nums text-slate-600">{chapters.done}/{chapters.total} chapters</span>}
+              </span>
               <ChevronRight size={16} className="mt-3 shrink-0 text-slate-500" aria-hidden />
             </button>
           </li>;
@@ -266,16 +276,27 @@ function Playbooks({ index, select }: { index: PlanIndex; select: (id: string) =
 }
 
 /** A playbook's own words (intention, decisions and rules, routines), read from docs/playbooks. "For agents" is folded away. */
+function PlaybookIntro({ book }: { book: PlaybookDoc }) {
+  const section = book.sections.find(item => /^intention/i.test(item.title));
+  return section ? <p className="mt-2 text-base leading-relaxed text-slate-900">{section.blocks.map(block => block.t === "p" ? block.s.replace(/[`*]/g, "") : "").join(" ")}</p> : null;
+}
+
+/** The rest of a playbook (decisions and rules, routines, where to read more, For agents), folded under the card's own lists. */
 function PlaybookBody({ book }: { book: PlaybookDoc }) {
-  return <div className="mt-2 space-y-4">
-    {book.sections.map(section => /^for agents/i.test(section.title)
+  return <details className="mt-4 border-t border-slate-200">
+    <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">Decisions, routines and more</summary>
+    <PlaybookSections book={book} />
+  </details>;
+}
+
+function PlaybookSections({ book }: { book: PlaybookDoc }) {
+  return <div className="space-y-4 pb-2">
+    {book.sections.filter(section => !/^intention/i.test(section.title)).map(section => /^for agents/i.test(section.title)
       ? <details key={section.title} className="border-t border-slate-200 pt-2">
         <summary className="min-h-11 cursor-pointer py-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{section.title} (detail for sessions)</summary>
         <Blocks blocks={section.blocks} />
       </details>
-      : /^intention/i.test(section.title)
-        ? <p key={section.title} className="text-base leading-relaxed text-slate-900">{section.blocks.map(block => block.t === "p" ? block.s.replace(/[`*]/g, "") : "").join(" ")}</p>
-        : <div key={section.title}>
+      : <div key={section.title}>
           <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-600">{section.title}</h4>
           <Blocks blocks={section.blocks} />
         </div>)}
@@ -284,7 +305,7 @@ function PlaybookBody({ book }: { book: PlaybookDoc }) {
 }
 
 /** Playbook work that repeats for every chapter: one row per kind of work, the chapters ticked off inside it. */
-function Rollouts({ playbook, plan, index, save }: { playbook: string; plan: ProjectPlan; index: PlanIndex; save: Save }) {
+function Rollouts({ playbook, plan, index, save, select }: { playbook: string; plan: ProjectPlan; index: PlanIndex; save: Save; select: (id: string) => void }) {
   const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set());
   const list = rolloutsFor(playbook);
   if (list.length === 0) return null;
@@ -307,13 +328,13 @@ function Rollouts({ playbook, plan, index, save }: { playbook: string; plan: Pro
             <h4 className="px-3 text-xs font-semibold uppercase tracking-wide text-slate-600">{group.title}</h4>
             <ul>{group.entries.map(entry => {
               const node = index.byId.get(entry.id);
-              return node && <li key={entry.id}><label className="flex min-h-11 min-w-0 cursor-pointer items-center gap-1">
-                <span className="grid size-11 shrink-0 place-items-center">
+              return node && <li key={entry.id} className="flex min-h-11 min-w-0 items-center gap-1">
+                <label className="grid size-11 shrink-0 cursor-pointer place-items-center">
                   <input type="checkbox" className="size-4 accent-teal-700" checked={node.done} aria-label={`${rollout.title}: ${entry.chapter}`}
                     onChange={event => void save(updateNode(plan, node.id, { done: event.target.checked }))} />
-                </span>
-                <span className="min-w-0 break-words text-sm">{entry.chapter}</span>
-              </label></li>;
+                </label>
+                <button type="button" className="min-h-11 min-w-0 break-words text-left text-sm hover:underline" onClick={() => select(entry.id)}>{entry.chapter}</button>
+              </li>;
             })}</ul>
           </div>)}
         </div>}
@@ -369,25 +390,85 @@ function ProjectMap({ plan, index, select, save, expandedIds, toggle, tree }: {
 
 const subtasksOf = (index: PlanIndex, id: string) => (index.children.get(id) ?? []).filter(child => child.kind === "task");
 
+/** Add a task from the Tasks tab: it must be attached to a card, so pick the card first. */
+function AddTaskToCard({ plan, index, save }: { plan: ProjectPlan; index: PlanIndex; save: Save }) {
+  const [open, setOpen] = useState(false);
+  const [card, setCard] = useState("");
+  const [title, setTitle] = useState("");
+  const [list, setList] = useState<TaskList>("progression");
+  const cards = plan.nodes.filter(node => node.kind === "branch" && !index.deckItems.has(node.id));
+  const match = cards.filter(node => node.title.toLowerCase() === card.trim().toLowerCase());
+  const target = match.length === 1 ? match[0] : undefined;
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    if (!target || !title.trim()) return;
+    const node = { ...makeNode(crypto.randomUUID(), target.id, title.trim(), "task"), list };
+    if (await save({ ...plan, nodes: [...plan.nodes, node] })) { setTitle(""); setOpen(false); }
+  }
+  return <div>
+    <button type="button" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-teal-800 hover:underline" aria-expanded={open} onClick={() => setOpen(value => !value)}>
+      <Plus size={16} aria-hidden /> Add task
+    </button>
+    {open && <form onSubmit={submit} className="grid gap-2 pb-2">
+      <input className={input} aria-label="Card the task belongs to" placeholder="Which card? (a tool, sub-tool or playbook)" list="task-cards" value={card} onChange={event => setCard(event.target.value)} />
+      <datalist id="task-cards">{cards.map(node => <option key={node.id} value={node.title} />)}</datalist>
+      {card.trim() && !target && <p className="text-xs text-slate-600">{match.length > 1 ? "More than one card has that name. Open the card and add the task there." : "Pick a card from the list."}</p>}
+      <input className={input} aria-label="New task" placeholder="New task" value={title} onChange={event => setTitle(event.target.value)} maxLength={120} />
+      <div className="flex flex-wrap items-center gap-2">
+        <select className={input} aria-label="List" value={list} onChange={event => setList(event.target.value === "fix" ? "fix" : "progression")}>
+          <option value="progression">Progression</option>
+          <option value="fix">Fix</option>
+        </select>
+        <button className={control} disabled={!target || !title.trim()}>Add</button>
+        <button type="button" className={control} onClick={() => setOpen(false)}>Cancel</button>
+      </div>
+    </form>}
+  </div>;
+}
+
+type TaskFilter = "all" | "fix" | "progression" | "waiting";
+const taskFilters: { key: TaskFilter; label: string }[] = [
+  { key: "all", label: "All" }, { key: "fix", label: "Fixes" }, { key: "progression", label: "Progressions" }, { key: "waiting", label: "Waiting on Harry" },
+];
+
 function Tasks({ plan, index, save }: { plan: ProjectPlan; index: PlanIndex; save: Save }) {
   const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<TaskFilter>("all");
+  const [grouped, setGrouped] = useState(false);
   const needle = query.trim().toLowerCase();
   const matches = (node: PlanNode): boolean => {
     const parent = node.parent ? index.byId.get(node.parent)?.title : undefined;
     return node.title.toLowerCase().includes(needle) || !!parent?.toLowerCase().includes(needle) || subtasksOf(index, node.id).some(matches);
   };
+  const passes = (node: PlanNode) => filter === "all" || (filter === "waiting" ? node.waitingOn === "harry" : listOf(node) === filter);
   // a subtask is shown inside its task, never on its own
   const tasks = plan.nodes.filter(node => node.kind === "task" && !index.deckItems.has(node.id) && !chapterDeliverableIds.has(node.id)
-    && (!node.parent || index.byId.get(node.parent)?.kind !== "task") && matches(node));
+    && (!node.parent || index.byId.get(node.parent)?.kind !== "task") && matches(node) && passes(node));
+  const byCard = new Map<string, PlanNode[]>();
+  if (grouped) for (const task of tasks) byCard.set(task.parent ?? "", [...(byCard.get(task.parent ?? "") ?? []), task]);
+  const groups = [...byCard].map(([parent, items]) => ({ parent, title: index.byId.get(parent)?.title ?? "No card", items }))
+    .sort((x, y) => x.title.localeCompare(y.title));
   return <section className="space-y-2" aria-label="Tasks">
     <div className="flex flex-wrap items-center justify-between gap-x-2 border-b border-slate-200">
       <h3 className="text-sm font-semibold">Tasks</h3>
-      <AddItem parent={null} plan={plan} save={save} tree="developments" />
+      <AddTaskToCard plan={plan} index={index} save={save} />
     </div>
     <input className={`${input} w-full`} aria-label="Search tasks" placeholder="Search tasks"
       value={query} onChange={event => setQuery(event.target.value)} />
-    {!tasks.some(node => !node.done) && <p className="py-2 text-sm text-slate-600">{needle ? "No matching open tasks." : "No open tasks."}</p>}
-    <Checklist children={tasks} plan={plan} save={save} index={index} context={index.byId} />
+    <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Show">
+      {taskFilters.map(item => <button key={item.key} type="button" className={`min-h-9 rounded-full border px-3 text-xs ${filter === item.key ? "border-teal-700 bg-teal-50 font-semibold text-teal-900" : "border-slate-300 hover:bg-slate-100"}`}
+        aria-pressed={filter === item.key} onClick={() => setFilter(item.key)}>{item.label}</button>)}
+      <label className="ml-auto flex min-h-9 items-center gap-1 text-xs text-slate-700">
+        <input type="checkbox" className="size-4 accent-teal-700" checked={grouped} onChange={event => setGrouped(event.target.checked)} /> Group by card
+      </label>
+    </div>
+    {!tasks.some(node => !node.done) && <p className="py-2 text-sm text-slate-600">{needle || filter !== "all" ? "No matching open tasks." : "No open tasks."}</p>}
+    {grouped
+      ? groups.map(group => <div key={group.parent}>
+        <h4 className="pt-2 text-xs font-semibold uppercase tracking-wide text-slate-600">{group.title}</h4>
+        <Checklist children={group.items} plan={plan} save={save} index={index} />
+      </div>)
+      : <Checklist children={tasks} plan={plan} save={save} index={index} context={index.byId} />}
   </section>;
 }
 
@@ -449,6 +530,7 @@ function Checklist({ children, plan, save, index, context }: {
         </form> : <>
           <span className={`min-w-0 flex-1 break-words py-1.5 text-sm ${node.done && depth > 0 ? "text-slate-500 line-through" : ""}`}>
             {node.title}
+            {node.waitingOn === "harry" && <span className="ml-2 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900 no-underline">Waiting on Harry</span>}
             {parentTitle && <span className="block break-words text-xs text-slate-600 no-underline">{parentTitle}{" · "}{listLabels[listOf(node)].title.replace(/s$/, "")}</span>}
           </span>
           {subs.length > 0 && <button type="button" className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg px-2 text-xs tabular-nums text-slate-700 hover:bg-slate-100"
@@ -463,6 +545,9 @@ function Checklist({ children, plan, save, index, context }: {
               {depth === 0 && <button type="button" className={menuAction} onClick={() => { setMenu(undefined); toggle(node.id, true); setMode({ id: node.id, type: "add" }); }}>Add subtask</button>}
               {depth === 0 && <button type="button" className={menuAction} aria-pressed={node.pinned} onClick={() => { setMenu(undefined); void save(updateNode(plan, node.id, { pinned: !node.pinned })); }}>
                 <Pin size={17} fill={node.pinned ? "currentColor" : "none"} aria-hidden /> {node.pinned ? "Take off Now" : "Put on Now"}
+              </button>}
+              {depth === 0 && <button type="button" className={menuAction} aria-pressed={node.waitingOn === "harry"} onClick={() => { setMenu(undefined); void save(updateNode(plan, node.id, { waitingOn: node.waitingOn === "harry" ? undefined : "harry" })); }}>
+                {node.waitingOn === "harry" ? "Not waiting on Harry" : "Waiting on Harry"}
               </button>}
               {depth === 0 && <button type="button" className={menuAction} onClick={() => { setMenu(undefined); void save(updateNode(plan, node.id, { list: listOf(node) === "fix" ? "progression" : "fix" })); }}>
                 Move to {listLabels[listOf(node) === "fix" ? "progression" : "fix"].title}
@@ -621,9 +706,9 @@ function Part({ title, label, meta, action, children }: { title: string; label: 
   </section>;
 }
 
-function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle, close }: {
+function NodeDetail({ node, index, plan, save, select, back, backLabel, expandedIds, toggle, close }: {
   node: PlanNode; index: PlanIndex; plan: ProjectPlan; save: Save; select: (id: string) => void;
-  back: () => void; expandedIds: ReadonlySet<string>; toggle: (id: string) => void;
+  back: () => void; backLabel: string; expandedIds: ReadonlySet<string>; toggle: (id: string) => void;
   close: () => void;
 }) {
   const [action, setAction] = useState<"edit" | "organise" | "add">();
@@ -647,7 +732,7 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
   const shownNeeds = node.needs.filter(id => !index.deckItems.has(id));
   return <section className="relative min-w-0 rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
     <nav aria-label="Project branch" className="flex flex-wrap items-center gap-x-2 text-xs text-slate-600">
-      <button className="min-h-11 text-teal-800 hover:underline" onClick={back}>Project Plan</button>
+      <button className="min-h-11 text-teal-800 hover:underline" onClick={back}>{backLabel}</button>
       {parents.map(item => <span className="inline-flex min-w-0 items-center gap-1" key={item.id}>
         <ChevronRight className="shrink-0" size={12} aria-hidden />
         <button className="min-h-11 break-words text-left hover:underline" onClick={() => select(item.id)}>{item.title}</button>
@@ -656,8 +741,8 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
     <div className="flex items-start justify-between gap-2">
       <h3 className="min-w-0 break-words py-2 text-lg font-semibold leading-snug"><ItemName node={node} /></h3>
       {!action && <div className="flex shrink-0 items-center gap-1">
-        <button ref={editButton} type="button" className="min-h-11 rounded-lg px-2 text-sm font-medium text-teal-800 hover:bg-teal-50"
-          onClick={() => setAction("edit")}>Edit</button>
+        {!playbook && <button ref={editButton} type="button" className="min-h-11 rounded-lg px-2 text-sm font-medium text-teal-800 hover:bg-teal-50"
+          onClick={() => setAction("edit")}>Edit</button>}
         <details>
           <summary className={`${iconButton} cursor-pointer list-none [&::-webkit-details-marker]:hidden`} aria-label="Task actions">
             <MoreHorizontal size={20} aria-hidden />
@@ -674,7 +759,7 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
     {action === "add" && !lowest ? <AddItem parent={node.id} plan={plan} save={save} branch close={closeEditor} />
       : action ? <EditItem key={JSON.stringify([node.title, node.overview, node.classification, node.parent, node.needs])}
         node={node} plan={plan} index={index} save={save} close={closeEditor} organise={action === "organise"} /> : <>
-      {playbook ? <PlaybookBody book={playbook} /> : <Overview text={node.overview} />}
+      {playbook ? <PlaybookIntro book={playbook} /> : <Overview text={node.overview} />}
       <div className="mt-2 flex flex-wrap items-center gap-x-3">
         <PlanProgress id={node.id} index={index} />
         {subtoolRoute && <Link className={control} to={subtoolRoute} onClick={close}>Open subtool</Link>}
@@ -702,7 +787,8 @@ function NodeDetail({ node, index, plan, save, select, back, expandedIds, toggle
           {branches.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} />)}
         </ul> : <p className="py-3 text-sm text-slate-600">Nothing below this card yet.</p>}
       </Part>}
-      {playbook && <Rollouts playbook={playbook.id} plan={plan} index={index} save={save} />}
+      {playbook && <Rollouts playbook={playbook.id} plan={plan} index={index} save={save} select={select} />}
+      {playbook && <PlaybookBody book={playbook} />}
       <ToolFeatures id={node.id} />
     </>}
   </section>;
@@ -766,6 +852,8 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
   const [tree, setTree] = useState<VisiblePlanTree>("site");
   const [trackerOpened, setTrackerOpened] = useState(false);
   const returnView = useRef<string | null>(null);
+  const backTo = returnView.current;
+  const backLabel = backTo === "all-tasks" ? "Tasks" : backTo ? index.byId.get(backTo)?.title ?? "Project plan" : tree === "developments" ? "Playbooks" : "Project plan";
   const referenceFrom = useRef<string | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const positions = useRef(new Map<string, number>());
@@ -860,7 +948,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
           {trackerOpened && <section hidden={selectedId !== "feature-tracker"} className="space-y-2">
             <ToolsSection compact phone={panelWidth === 0} onOpen={select} />
           </section>}
-          {selected ? <NodeDetail key={selected.id} node={selected} index={index} plan={plan} save={save} select={select} back={() => select(returnView.current)} expandedIds={expandedIds} toggle={toggleBranch} close={() => setOpen(false)} />
+          {selected ? <NodeDetail key={selected.id} node={selected} index={index} plan={plan} save={save} select={select} back={() => select(returnView.current)} backLabel={backLabel} expandedIds={expandedIds} toggle={toggleBranch} close={() => setOpen(false)} />
             : selectedId === "feature-tracker" ? null
             : isPlanReference(selectedId) ? <>
               {(!features || (referenceFrom.current && index.byId.has(referenceFrom.current))) && <button className="min-h-11 text-sm text-teal-800 hover:underline" onClick={() => select(referenceFrom.current)}>Back</button>}
@@ -896,7 +984,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
             </div>
             <div className="min-h-0 min-w-0 flex-1 overflow-y-auto p-5 [scrollbar-gutter:stable]">
               {selected
-                ? <div className="mx-auto max-w-3xl"><NodeDetail key={selected.id} node={selected} index={index} plan={plan} save={save} select={select} back={() => select(null)} expandedIds={expandedIds} toggle={toggleBranch} close={() => setOpen(false)} /></div>
+                ? <div className="mx-auto max-w-3xl"><NodeDetail key={selected.id} node={selected} index={index} plan={plan} save={save} select={select} back={() => select(null)} backLabel={backLabel} expandedIds={expandedIds} toggle={toggleBranch} close={() => setOpen(false)} /></div>
                 : <p className="mt-16 text-center text-sm text-slate-500">Choose a card on the left to open it here.</p>}
             </div>
           </>}

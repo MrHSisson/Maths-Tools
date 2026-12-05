@@ -3,6 +3,7 @@ import { BlobPreconditionFailedError, get, head, put } from "@vercel/blob";
 import { GET, POST } from "../../api/project-plan";
 import { deletePlanTask, emptyPlan, isProjectPlan, makeNode, withoutReviews } from "../../api/_projectPlan";
 import { planRequestedByUrl } from "../projectPlan/openPlan";
+import { mergeEdit } from "../projectPlan/mergePlan";
 import { chapterDeliverableIds, rollouts, rolloutsFor, routesById, withCatalogue } from "../projectPlan/catalogue";
 
 vi.mock("@vercel/blob", async importOriginal => ({
@@ -118,6 +119,32 @@ describe("shared project plan", () => {
     expect(rolloutsFor("further-discrete").flatMap(rollout => rollout.groups.map(group => group.title))).toEqual(["Decision Maths"]);
     expect(rolloutsFor("further-mechanics").flatMap(rollout => rollout.groups.map(group => group.title))).toEqual(["Further Mechanics"]);
     expect(rolloutsFor("depth")).toEqual([]);
+  });
+
+  it("puts one person's edit on top of another's save", () => {
+    const a = makeNode("a", null, "A", "task"), b = makeNode("b", null, "B", "task"), c = makeNode("c", null, "C", "task");
+    const base = { revision: 1, nodes: [a, b, c] };
+    const mine = { revision: 1, nodes: [{ ...a, done: true }, c, makeNode("d", null, "D", "task")] }; // ticked A, deleted B, added D
+    const theirs = { revision: 2, nodes: [a, { ...b, title: "B2" }, { ...c, pinned: true }, makeNode("e", null, "E", "task")] }; // renamed B, pinned C, added E
+    const merged = mergeEdit(base, mine, theirs);
+    expect(merged.revision).toBe(2);
+    expect(merged.nodes.map(node => node.id)).toEqual(["a", "c", "e", "d"]);
+    expect(merged.nodes.find(node => node.id === "a")?.done).toBe(true);
+    expect(merged.nodes.find(node => node.id === "c")?.pinned).toBe(true);
+  });
+
+  it("accepts waiting on Harry on a task only", () => {
+    const waiting = { ...makeNode("w", null, "Decide", "task"), waitingOn: "harry" as const };
+    expect(isProjectPlan({ revision: 0, nodes: [waiting] })).toBe(true);
+    expect(isProjectPlan({ revision: 0, nodes: [{ ...waiting, kind: "branch" }] })).toBe(false);
+  });
+
+  it("adds the tool-level items from the old notes once, to the cards they belong on", () => {
+    const rolled = withCatalogue({ ...emptyPlan, nodes: [makeNode("project:decks", null, "Teaching decks", "branch")] });
+    const byId = new Map(rolled.nodes.map(node => [node.id, node]));
+    expect(byId.get("legacy:deck-clicker")?.parent).toBe("playbook:decks");
+    expect(byId.get("legacy:fit-boxes")).toMatchObject({ parent: "playbook:viewports", list: "fix" });
+    expect(withCatalogue(rolled)).toEqual(rolled);
   });
 
   it("rejects circular plans", () => {

@@ -28,7 +28,6 @@ export const playbookSeeds: Record<string, string[]> = {
   ],
   "project-plan": [
     "Sort existing tasks into Fixes and Progressions.",
-    "Break up long tasks in docs/TASKS.md.",
     "Planner Build Log: a way for Claude to write it."
   ],
   "question-options-selector": [

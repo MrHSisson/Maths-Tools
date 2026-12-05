@@ -13,6 +13,8 @@ export interface PlanNode {
   parent: string | null;
   kind: "branch" | "task";
   list?: TaskList;
+  /** a task that cannot move until Harry decides, reviews or supplies something */
+  waitingOn?: "harry";
   classification?: BranchClassification;
   tree?: PlanTree;
   title: string;
@@ -107,6 +109,7 @@ function isNode(value: unknown): value is PlanNode {
     && (node.classification === undefined || (node.kind === "branch" && branchClassifications.includes(node.classification)))
     && (node.tree === undefined || planTrees.includes(node.tree))
     && (node.list === undefined || (node.kind === "task" && taskLists.includes(node.list)))
+    && (node.waitingOn === undefined || (node.kind === "task" && node.waitingOn === "harry"))
     && isText(node.overview, 500) && typeof node.done === "boolean" && typeof node.pinned === "boolean"
     && Array.isArray(node.needs) && node.needs.length <= 30 && node.needs.every(id => isText(id, 100, true))
     && new Set(node.needs).size === node.needs.length;
