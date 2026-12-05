@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowRight, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { chapterDeliverableIds, isPlaybookNode, playbookNodeId, rolloutsFor, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan, type TaskList } from "../../api/_projectPlan";
@@ -326,6 +326,32 @@ function Rollouts({ playbook, plan, index, save, select }: { playbook: string; p
         </div>}
       </li>;
     })}</ul>
+  </Collapsible>;
+}
+
+/** Depth's rollout: which question-generator tools have a Depth bank. Read from the tools themselves, so it ticks itself as banks land. */
+function DepthRollout({ index, select }: { index: PlanIndex; select: (id: string) => void }) {
+  const [expanded, setExpanded] = useState(false);
+  const tools = TOOLS.filter(tool => tool.shell === "ToolShell" && tool.kind === "tool" && tool.enabled && tool.subject === "GCSE Maths");
+  const done = tools.filter(tool => tool.depth).length;
+  return <Collapsible title="Rollouts" label="Rollouts" defaultOpen={false}>
+    <div className="mb-2 overflow-hidden rounded-xl border border-slate-300 bg-white shadow-card">
+      <button type="button" className="flex min-h-11 w-full items-center gap-1 pl-1 pr-3 text-left hover:bg-slate-50" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>
+        <span className="grid size-9 shrink-0 place-items-center text-slate-600">{expanded ? <ChevronDown size={16} aria-hidden /> : <ChevronRight size={16} aria-hidden />}</span>
+        <span className="min-w-0 flex-1 text-sm font-semibold">Depth banks</span>
+        <ProgressBar done={done} total={tools.length} label="Depth banks rollout progress" />
+      </button>
+      {expanded && <ul className="border-t border-slate-200 px-1 py-1">
+        {tools.map(tool => <li key={tool.id} className="flex min-h-11 min-w-0 items-center gap-1">
+          <span className="grid size-11 shrink-0 place-items-center" role="img" aria-label={tool.depth ? "Has a Depth bank" : "No Depth bank yet"}>
+            {tool.depth ? <Check size={16} className="text-emerald-700" aria-hidden /> : <span className="size-2 rounded-full bg-slate-300" aria-hidden />}
+          </span>
+          {index.byId.has(tool.id)
+            ? <button type="button" className="min-h-11 min-w-0 break-words text-left text-sm hover:underline" onClick={() => select(tool.id)}>{tool.name}</button>
+            : <span className="min-w-0 break-words text-sm">{tool.name}</span>}
+        </li>)}
+      </ul>}
+    </div>
   </Collapsible>;
 }
 
@@ -794,6 +820,7 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
         </ul>}
       </Part>}
       {playbook && <Rollouts playbook={playbook.id} plan={plan} index={index} save={save} select={select} />}
+      {playbook?.id === "depth" && <DepthRollout index={index} select={select} />}
       {playbook && <PlaybookBody book={playbook} />}
       <ToolFeatures id={node.id} />
     </>}
