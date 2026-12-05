@@ -236,10 +236,15 @@ function Playbooks() {
           {book.updated && <span className="shrink-0 text-xs text-slate-500">{book.updated.slice(0, 10)}</span>}
         </button>
         {expanded && <div className="space-y-3 border-t border-slate-200 px-4 py-3">
-          {book.sections.map(section => <div key={section.title}>
-            <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-600">{section.title}</h4>
-            <Blocks blocks={section.blocks} />
-          </div>)}
+          {book.sections.map(section => /^for agents/i.test(section.title)
+            ? <details key={section.title} className="border-t border-slate-200 pt-2">
+              <summary className="min-h-11 cursor-pointer py-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{section.title}</summary>
+              <Blocks blocks={section.blocks} />
+            </details>
+            : <div key={section.title}>
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-600">{section.title}</h4>
+              <Blocks blocks={section.blocks} />
+            </div>)}
         </div>}
       </li>;
     })}</ul>

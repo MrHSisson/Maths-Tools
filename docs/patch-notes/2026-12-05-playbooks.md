@@ -6,6 +6,7 @@ Strand: Maths
 - `docs/pathways/` is now `docs/playbooks/`, with a new README describing the shape (Intention, Decisions and rules, Routines, Tasks, Where to read more). The existing files keep their old Status, Progress and Next steps until each is rewritten; the two done ones (`delivery-workflow`, `question-options-one-look`) are deleted.
 - The Project plan's Pathways view is now **Playbooks**: the playbooks read from the docs, each opening to its sections, above the existing playbook cards.
 - First new playbook: **Viewports** (`docs/playbooks/viewports.md`), the three-size rule's decisions and a first-draft checking routine. The rule itself stays in `CLAUDE.md`.
+- Playbooks are written in plain language at the top (a smart 15-year-old can read it) with the detail in a **For agents** section that the Playbooks view folds away. Viewports is the first one written that way.
 - Decided: Saved questions and printing are one playbook.
 - Not done yet: merging the old pathways into the planned set of playbooks, moving their Next steps onto cards, writing the routines (the exam-generator one first) and splitting the long tasks.
 

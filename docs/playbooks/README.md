@@ -6,17 +6,20 @@ Concrete work is not a playbook. A fix or a progression for one tool, one deck f
 
 A playbook can keep its own tasks: things that belong to the whole chunk and not to one card.
 
+**Write for a smart 15-year-old.** The top of a playbook is what Harry reads, so it is short, plain and jargon-free: the whole visible part should fit on one screen, each rule is one sentence, a routine is a few plain steps. Anything more (exact numbers, function and file names, edge cases, the long reasoning) goes in the **For agents** section at the end, which the Project plan folds away. A visible section that grows past a few bullets gets cut back, with the detail moved down. A routine too long for a few steps goes in its own file in `docs/routines/`, linked from the playbook.
+
 **File shape** (the Project plan reads this, so keep the headings and the header line):
 
 ```
 # Title
 - **Updated:** YYYY-MM-DD
 
-## Intention             what the chunk is, and what we expect of it
-## Decisions and rules   what we have settled, and the rules that follow; dated when it matters
-## Routines              the steps we follow for the jobs that come round again (building an exam generator, adding a deck…); a long routine goes in docs/routines/ and is linked here
-## Tasks                 work that belongs to the whole playbook, one line each, with who it waits on if it is waiting
+## Intention             one or two plain sentences: what the chunk is for
+## Decisions and rules   a few one-sentence rules we have settled
+## Routines              the jobs that come round again, as a few plain steps
+## Tasks                 work for the whole playbook, one line each, with who it waits on if it is waiting
 ## Where to read more    specs, reference docs, tools
+## For agents            the detail for sessions: numbers, names, edge cases, history. Folded away in the Project plan.
 ```
 
 **Moving over from pathways (in progress).** Playbooks used to be called pathways and had a status, a Progress log and Next steps. Files still in that shape keep their `Status`, `Progress` and `Next steps` until they are rewritten: the Progress log is folded into Decisions and rules, and the Next steps become Tasks (for the whole playbook) or progressions on a card (for one tool or feature). Do not add a new section in the old shape.
