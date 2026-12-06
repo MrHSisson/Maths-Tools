@@ -1,6 +1,6 @@
 # Saved questions and printing
 - **Stage:** developing
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 ## Intention
 A teacher can keep a question to come back to, put it in a named list, and print it. Keeping and printing are one idea.
@@ -10,10 +10,11 @@ A teacher can keep a question to come back to, put it in a named list, and print
 - Lists are named, can mix tools, and are kept on the device.
 - Opening a saved question opens its tool with that exact question.
 - If a tool has changed since saving, the list says so.
-- A print sheet is a function in `printables.ts`, offered only where students fill in a blank.
+- A print sheet is a function in `printables.ts`, offered in a tool's menu only where students fill in a blank.
+- Every sheet is also listed on the Printables page (`/printables`, Classroom tab, `printableLibrary.ts`); a sheet that belongs to no tool lives only there.
 
 ## Routines
-Adding a printable sheet: write it in `printables.ts`, then check it on a real printer.
+Adding a printable sheet: write it in `printables.ts`, add one line to `printableLibrary.ts` (group, plain sentence, tools that also offer it), then check it on a real printer.
 
 ## Where to read more
 - `docs/reference/shell-extras.md`

@@ -333,7 +333,7 @@
    "blocks": [
     {
      "t": "p",
-     "s": "**For:** finding a lesson, now that there are a lot of decks, by the class you are teaching or by topic. **How it works:** once signed in, the Decks page opens on **By class** and also has **By topic**; both work like a file explorer: a trail across the top (Classes › Year 9 › 9M6), the folders inside the one you are in, and its decks below, as a plain list (name, band, slides, made, last edited, published) or as the usual preview cards, most recently made first from the left. By class starts as a folder per year (7, 8, 9, 10, 11, A-Level) holding your classes (7M1; 9M6, 9M3, 9M2; 12FM, 13MA, 13FM); By topic starts as your strands and topics (Number ... Probability & Statistics, A-Level with Maths and Further Maths, Starters), copied from how you had them. You can make folders inside folders (up to six deep), rename them, put them in the order you want, move them, and delete them (deleting a folder never deletes a deck: its decks and folders move up a level). **Drag** a deck or folder onto a folder or breadcrumb to move it. While dragging a deck, you can also drop it into any folder in the destination panel. Drop it on **Not filed** to clear its folder placements in the current view. To have the **same deck in two places**, press **Repeat** on it (the small copy icon): a bar appears, you browse the folders as usual, open the folder where it should also appear and press **Place here**. It is one deck shown in both places (it is not copied, so changing it changes it everywhere), and the cross on a deck takes it out of just that folder. A deck in no folder is under **Not filed** at the top level. In the deck editor, **About the deck** has the same choice as tick boxes. On a touch screen use the **Move into…** menu for folders, and the editor's tick boxes to move a deck. A **search box** at the top looks through every deck in every folder (by a word in its title or summary) and shows which folder each result is in. The list opens by default and the **List / Previews** buttons switch between it and the preview cards (your choice is remembered); the **band** tag is the lesson pitch (Upper, Middle or Lower band), and clicking a column heading (name, band, slides, made, edited) sorts the decks, in the folder and in search results. Only the folder you open loads its decks. A phone browses but does not edit. Signed out, anyone sees only the published decks, in the topic folders, with the same search, list, sorting and previews and nothing to edit."
+     "s": "**For:** finding a lesson, now that there are a lot of decks, by the class you are teaching or by topic. **How it works:** once signed in, the Decks page opens on **By class** and also has **By topic**; both work like a file explorer: a trail across the top (Classes › Year 9 › 9M6), the folders inside the one you are in, and its decks below, as a plain list (name, band, slides, made, last edited, published) or as the usual preview cards, most recently made first from the left. By class starts as a folder per year (7, 8, 9, 10, 11, A-Level) holding your classes (7M1; 9M6, 9M3, 9M2; 12FM, 13MA, 13FM); By topic starts as your strands and topics (Number ... Probability & Statistics, A-Level with Maths and Further Maths, Starters), copied from how you had them. You can make folders inside folders (up to six deep), rename them, put them in the order you want, move them, and delete them (deleting a folder never deletes a deck: its decks and folders move up a level). **Drag** a deck or folder onto a folder or breadcrumb to move it. While dragging a deck, you can also drop it into any folder in the destination panel. Drop it on **Not filed** to clear its folder placements in the current view. You do not have to drag: the **Move to a folder** button on a deck (the small folder-arrow icon) opens a searchable folder picker, and in the list the tick boxes select several decks at once, with a bar at the bottom to **Move to…** them together, so a long Not filed list can be sorted by clicking and scrolling as normal. **Arrange your own order:** drag a folder by its handle onto the top or bottom edge of another folder to put it before or after, or onto the middle to put it inside; a folder's **⋯** menu also renames, moves, reorders and deletes it. In a folder, a **Sort by** menu offers My order, date made, last edited and title; choose **My order** and drag the decks (in the list or the previews) to where you want them. The order is saved, so you can sort another way and come back to it, and a folder you have arranged opens in your order. To have the **same deck in two places**, press **Repeat** on it (the small copy icon): a bar appears, you browse the folders as usual, open the folder where it should also appear and press **Place here**. It is one deck shown in both places (it is not copied, so changing it changes it everywhere), and the cross on a deck takes it out of just that folder. A deck in no folder is under **Not filed** at the top level. In the deck editor, **About the deck** has the same choice as tick boxes. On a touch screen use the **Move into…** menu for folders, and the editor's tick boxes to move a deck. A **search box** at the top looks through every deck in every folder (by a word in its title or summary) and shows which folder each result is in. The list opens by default and the **List / Previews** buttons switch between it and the preview cards (your choice is remembered); the **band** tag is the lesson pitch (Upper, Middle or Lower band), and clicking a column heading (name, band, slides, made, edited) sorts the decks, in the folder and in search results. Only the folder you open loads its decks. A phone browses but does not edit. Signed out, anyone sees only the published decks, in the topic folders, with the same search, list, sorting and previews and nothing to edit."
     }
    ]
   },
@@ -393,7 +393,7 @@
    "blocks": [
     {
      "t": "p",
-     "s": "**For:** ready-made sheets with no generated questions, for the class to fill in: blank number lines, place value tables, binary tables, ratio tables and coordinate grids. **How it works:** a \"Printables\" heading in the burger menu lists the sheets a tool offers; one click opens the A4 page ready to print. **Where:** only tools whose working is built on a blank the student fills in (a number line, place value table, ratio table or graph); the dashboard's Printables filter lists them."
+     "s": "**For:** ready-made sheets with no generated questions, for the class to fill in: blank number lines, place value tables, binary tables, ratio tables and coordinate grids. **How it works:** a \"Printables\" heading in the burger menu lists the sheets a tool offers; one click opens the A4 page ready to print. **Where:** only tools whose working is built on a blank the student fills in (a number line, place value table, ratio table or graph); the dashboard's Printables filter lists them. **The Printables page** (Classroom tab, `/printables`) lists every sheet in one place, including cut-out number lines for pupils (−10 to 10, four sideways strips to a landscape page), a whiteboard number line (−15 to 15, four strips on two landscape pages to cut and tape together) and the 1 to 100 grid, which no tool offers; press Print and choose Save as PDF for a file. A sheet that belongs to no tool lives only there."
     }
    ]
   },
@@ -2436,7 +2436,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-05",
+   "updated": "2026-12-06",
    "sections": [
     {
      "title": "Intention",
@@ -2459,7 +2459,8 @@
         "Lists are named, can mix tools, and are kept on the device.",
         "Opening a saved question opens its tool with that exact question.",
         "If a tool has changed since saving, the list says so.",
-        "A print sheet is a function in `printables.ts`, offered only where students fill in a blank."
+        "A print sheet is a function in `printables.ts`, offered in a tool's menu only where students fill in a blank.",
+        "Every sheet is also listed on the Printables page (`/printables`, Classroom tab, `printableLibrary.ts`); a sheet that belongs to no tool lives only there."
        ]
       }
      ]
@@ -2470,7 +2471,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Adding a printable sheet: write it in `printables.ts`, then check it on a real printer."
+       "s": "Adding a printable sheet: write it in `printables.ts`, add one line to `printableLibrary.ts` (group, plain sentence, tools that also offer it), then check it on a real printer."
       }
      ]
     },
@@ -5856,6 +5857,18 @@
     {
      "date": "2026-11-06",
      "title": "Classroom tab; Name Wheel in the site style with saved wheels; Further Mechanics as a landing page"
+    }
+   ]
+  },
+  "printables": {
+   "changes": [
+    {
+     "date": "2026-12-06",
+     "title": "Printables page, pupil number line strips and a whiteboard number line"
+    },
+    {
+     "date": "2026-10-26",
+     "title": "Printables: ready-made sheets named, wrapped into the shell and put on the tools that warrant them"
     }
    ]
   },

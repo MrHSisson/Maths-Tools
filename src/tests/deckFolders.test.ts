@@ -227,6 +227,28 @@ describe("deck folders", () => {
       expect(kidsOf(first.body, fid(t, "Year 9"))).toEqual(["9M6", "9M2", "9M3"]);
     });
 
+    it("places a folder before a sibling or at the end (drag to arrange), and only among its own siblings", async () => {
+      const t = await tree();
+      const y9 = fid(t, "Year 9");
+      const first = await op({ op: "place", id: fid(t, "9M2"), before: fid(t, "9M6") });
+      expect(kidsOf(first.body, y9)).toEqual(["9M2", "9M6", "9M3"]);
+      const last = await op({ op: "place", id: fid(t, "9M2"), before: null });
+      expect(kidsOf(last.body, y9)).toEqual(["9M6", "9M3", "9M2"]);
+      expect((await op({ op: "place", id: fid(t, "9M2"), before: fid(t, "Year 7") })).status).toBe(400);
+    });
+
+    it("keeps Harry's own order of the decks in a folder, and leaves a deck he has not placed after them", async () => {
+      for (const [id, at] of [["a", "2026-11-01"], ["b", "2026-11-02"], ["c", "2026-11-03"]]) await post({ deck: deck(id, `${at}T10:00:00.000Z`) });
+      const t = await tree();
+      const c96 = fid(t, "9M6");
+      for (const id of ["a", "b", "c"]) await file(id, [c96]);
+      expect((await inFolder(c96)).decks.every((d) => (d as { order?: number }).order === undefined)).toBe(true);
+      const r = await op({ op: "orderDecks", folder: c96, ids: ["b", "a"] });
+      expect(r.status).toBe(200);
+      const decks = (await inFolder(c96)).decks as (FolderDeck & { order?: number })[];
+      expect(Object.fromEntries(decks.map((d) => [d.id, d.order]))).toEqual({ a: 1, b: 0, c: undefined });
+    });
+
     it("deleting a folder moves its decks up to its parent and its subfolders up one level, and touches no deck", async () => {
       await post({ deck: deck("x", "2026-11-01T10:00:00.000Z") });
       await post({ deck: deck("y", "2026-11-02T10:00:00.000Z") });

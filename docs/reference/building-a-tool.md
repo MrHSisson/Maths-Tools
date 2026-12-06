@@ -125,7 +125,7 @@ The full export list is `src/shared/index.ts`; each export is documented in the 
 | Geometry | `src/tools/Geometry/` | amber → orange |
 | Pure Mathematics (A-level) | `src/tools/Algebra/` (Factor Theorem, Partial Fractions, Binomial Expansion) | indigo → blue |
 | Decision Mathematics (A-level) | `src/tools/Decision/` | rose → red |
-| Classroom (Visualiser, Name Wheel, Advent Calendar; its own landing tab) and Workshop (internal pages, Developing-tools mode only, same tab) | `src/tools/TeacherTools/` | violet → purple |
+| Classroom (Visualiser, Name Wheel, Advent Calendar, Printables; its own landing tab) and Workshop (internal pages, Developing-tools mode only, same tab) | `src/tools/TeacherTools/` | violet → purple |
 | Interactive Tools | `src/tools/Interactive/` | lime → green |
 | Computer Science, group "Binary & number bases" (procedural generators on ToolShell) beside group "Computer systems" (CSShell revision topics) | `src/tools/Binary/` and `src/tools/ComputerScience/` | slate → slate |
 | Computer Science | `src/tools/ComputerScience/` | slate → slate |

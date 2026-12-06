@@ -21,21 +21,34 @@ export interface Printable {
   rows: number;
   /** A sheet of different cells (three titled graphs) gives one per slot, in reading order; `cell` is then the first of them. */
   cells?: string[];
+  /** Landscape A4 instead of portrait (a sheet cut up and joined, such as the whiteboard number line). */
+  landscape?: boolean;
+  /** Page margin in mm (default 12). A sheet that is cut out keeps it small so the pieces are big. */
+  margin?: number;
+  /** Space between cells as CSS `row column` (default "3mm 6mm"); "0 0" for strips that sit side by side. */
+  gap?: string;
+  /** Draw a dashed cut line round every cell, for a sheet that is cut up. */
+  cut?: boolean;
+  /** More cells than fit on one page continue on further pages (`cells.length` is then a multiple of `columns × rows`). */
 }
 
-/** The print window's page for a sheet: A4 portrait, the cells on a grid. */
+/** The print window's page for a sheet: A4, the cells on a grid, and as many pages as the cells need. */
 export function printableHtml(p: Printable): string {
   const list = p.cells ?? Array.from({ length: p.columns * p.rows }, () => p.cell);
-  const cells = list.map((c) => `<div class="c">${c}</div>`).join("");
+  const per = p.columns * p.rows, m = p.margin ?? 12, land = p.landscape === true;
+  const pageW = (land ? 297 : 210) - 2 * m, pageH = (land ? 210 : 297) - 2 * m;
+  const pages: string[] = [];
+  for (let i = 0; i < list.length; i += per) pages.push(`<div class="page">${list.slice(i, i + per).map((c) => `<div class="c">${c}</div>`).join("")}</div>`);
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${p.title}</title><style>
   *{margin:0;padding:0;box-sizing:border-box}
-  @page{size:A4 portrait;margin:12mm}
+  @page{size:A4 ${land ? "landscape" : "portrait"};margin:${m}mm}
   body{font-family:"Segoe UI",Arial,sans-serif}
   @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-  .page{width:186mm;height:273mm;display:grid;grid-template-columns:repeat(${p.columns},1fr);grid-template-rows:repeat(${p.rows},1fr);gap:3mm 6mm}
-  .c{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
+  .page{width:${pageW}mm;height:${pageH}mm;display:grid;grid-template-columns:repeat(${p.columns},1fr);grid-template-rows:repeat(${p.rows},1fr);gap:${p.gap ?? "3mm 6mm"};break-after:page}
+  .page:last-child{break-after:auto}
+  .c{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0${p.cut ? ";border:.3mm dashed #64748b" : ""}}
   .c svg{width:100%;height:100%}
-</style></head><body><div class="page">${cells}</div></body></html>`;
+</style></head><body>${pages.join("")}</body></html>`;
 }
 
 /** Opens the sheet in a print window. The one print path for every printable. */
@@ -59,6 +72,49 @@ export function numberLineSheet(): Printable {
       + `<text x="${x}" y="${Y + 38}" font-size="22" font-weight="${major ? 700 : 500}" ${FONT}>${n < 0 ? "−" + -n : n}</text>`;
   }
   return { label: "Print blank number lines (A4)", hint: "One line per row, −10 to 10, room above for jumps", title: "Blank number lines", cell: svg(W, 145, b), columns: 1, rows: 10 };
+}
+
+const MINUS = "\u2212";
+const signed = (n: number) => (n < 0 ? MINUS + -n : String(n));
+/** Cut-out number lines for pupils: four sideways strips on a landscape page, each with room above the line to draw jumps, −10 to 10, one unit = 12 mm so a ruler or a pencil can measure a jump.
+ *  The numbers sit under the line; 0 and every fifth mark are drawn heavier. Cut along the dashed lines. */
+export function numberLineStripsSheet(): Printable {
+  const ROWS = 4, M = 8, W = 297 - 2 * M, H = (210 - 2 * M) / ROWS, UNIT = 12, CX = W / 2, CY = 31;
+  const left = CX - 10 * UNIT - 10, right = CX + 10 * UNIT + 10;
+  const head = (x: number, dx: number) => `<path d="M${x + dx * 5} ${CY - 3.2} L${x} ${CY} L${x + dx * 5} ${CY + 3.2}" fill="none" stroke="${INK}" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let b = `<line x1="${left}" y1="${CY}" x2="${right}" y2="${CY}" stroke="${INK}" stroke-width="0.7" stroke-linecap="round"/>` + head(left, 1) + head(right, -1);
+  for (let n = -10; n <= 10; n++) {
+    const x = CX + n * UNIT, major = n % 5 === 0, half = major ? 4.8 : 3.4;
+    b += `<line x1="${x}" y1="${CY - half}" x2="${x}" y2="${CY + half}" stroke="${INK}" stroke-width="${n === 0 ? 1.1 : major ? 0.9 : 0.6}"/>`
+      + `<text x="${x}" y="${CY + half + 2 + 5}" font-size="6.8" font-weight="${major ? 700 : 500}" font-family="Segoe UI,Arial,sans-serif" fill="${INK}" text-anchor="middle">${signed(n)}</text>`;
+  }
+  return { label: "Print cut-out number lines (A4)", hint: "Four sideways strips, −10 to 10, 12 mm per unit, room above for jumps; cut along the dashed lines", title: "Cut-out number lines, −10 to 10",
+    cell: svg(W, H, b), columns: 1, rows: ROWS, landscape: true, margin: M, gap: "0 0", cut: true };
+}
+
+/** A big number line for the whiteboard, −15 to 15: four strips on two landscape A4 pages, 8 numbers to a strip (35 mm apart, numbers 17 mm tall).
+ *  Cut each strip along its dashed lines and join them left to right with tape; the strips are made so the join falls half way between two marks. */
+export function whiteboardNumberLineSheet(): Printable {
+  const M = 7, W = 297 - 2 * M, H = (210 - 2 * M) / 2, PITCH = W / 8, CY = 40, FS = 17, TICK = 12;
+  const parts = [[-15, -8], [-7, 0], [1, 8], [9, 15]];
+  const cells = parts.map(([from, to], pi) => {
+    const count = to - from + 1, last = pi === parts.length - 1, first = pi === 0;
+    const right = last ? count * PITCH : W - 0.4, left = 0.4;
+    let b = `<rect x="${left}" y="2" width="${right - left}" height="82" fill="none" stroke="#64748b" stroke-width="0.35" stroke-dasharray="2.2 1.6"/>`;
+    const x0 = first ? 3 : left, x1 = last ? count * PITCH - 3 : right;
+    b += `<line x1="${x0}" y1="${CY}" x2="${x1}" y2="${CY}" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>`;
+    if (first) b += `<path d="M${x0 + 11} ${CY - 7} L${x0} ${CY} L${x0 + 11} ${CY + 7}" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if (last) b += `<path d="M${x1 - 11} ${CY - 7} L${x1} ${CY} L${x1 - 11} ${CY + 7}" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    for (let n = from; n <= to; n++) {
+      const x = (n - from + 0.5) * PITCH, zero = n === 0;
+      b += `<line x1="${x}" y1="${CY - TICK}" x2="${x}" y2="${CY + TICK}" stroke="${INK}" stroke-width="${zero ? 2.4 : 1.6}"/>`
+        + `<text x="${x}" y="${CY + TICK + 5 + FS * 0.72}" font-size="${FS}" font-weight="${zero ? 800 : 600}" font-family="Segoe UI,Arial,sans-serif" fill="${INK}" text-anchor="middle">${signed(n)}</text>`;
+    }
+    b += `<text x="${left + 2}" y="${H - 5}" font-size="4.2" font-family="Segoe UI,Arial,sans-serif" fill="${GUIDE}" text-anchor="start">Part ${pi + 1} of ${parts.length}${last ? "" : " \u2192"} · cut along the dashed lines, then join the parts left to right with tape</text>`;
+    return svg(W, H, b);
+  });
+  return { label: "Print whiteboard number line, −15 to 15 (2 × A4 landscape)", hint: "Four strips to cut out and join, about 1.4 m long", title: "Whiteboard number line, −15 to 15",
+    cell: cells[0], cells, columns: 1, rows: 2, landscape: true, margin: M, gap: "0 0" };
 }
 
 /** The decimal place value table: Hundreds, Tens, Ones, point, tenths, hundredths, thousandths, with blank rows. */
@@ -288,7 +344,7 @@ export function vennWorksheet(cells: VennCell[], title: string, note: string | u
 }
 
 /** One question on a printed picture sheet: the picture as given, the picture with its working drawn in, the worked lines and the answer. */
-interface PictureCell { src: string; answerSrc: string; working: string[]; answer: string }
+interface PictureCell { src: string; answerSrc: string; working: string[]; answer: string; /** The line to complete, with ___ for each blank; "Area = ___ cm²" when absent. */ prompt?: string }
 
 /**
  * Printed pages of picture questions (the Composite shapes worksheet): four to an A4 page in a 2 x 2 grid, made to be shrunk to A5 like the
@@ -301,7 +357,7 @@ export function pictureWorksheet(cells: PictureCell[], title: string, note: stri
   const pages = (answers: boolean) => Array.from({ length: Math.ceil(cells.length / PER) }, (_, page) => {
     const body = cells.slice(page * PER, (page + 1) * PER).map((c, i) => `<article${answers ? ' class="key"' : ""}><b class="n">${page * PER + i + 1}</b><div class="pic"><img alt="" src="${esc(answers ? c.answerSrc : c.src)}"></div><div class="work">${answers
       ? c.working.map(t => `<p>${esc(t)}</p>`).join("") + `<p class="final">${esc(c.answer)}</p>`
-      : '<div class="space"><span>Working</span></div><p class="final">Area = <i class="blank long"></i> cm&sup2;</p>'}</div></article>`).join("");
+      : `<div class="space"><span>Working</span></div><p class="final">${(c.prompt ? esc(c.prompt) : "Area = ___ cm\u00b2").replace(/_{2,}/g, '<i class="blank long"></i>')}</p>`}</div></article>`).join("");
     return `<section class="page"><header><h1>${esc(title)}${answers ? " \u2014 worked answers" : ""}</h1>${answers ? "" : '<span class="name">Name <i></i></span>'}</header>${!answers && note ? `<p class="lead">${esc(note)}</p>` : ""}<div class="grid2">${body}</div></section>`;
   }).join("");
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>

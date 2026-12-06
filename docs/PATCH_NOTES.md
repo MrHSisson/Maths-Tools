@@ -40,6 +40,47 @@ Keep the split even when a session only touches one.
 Agent: Claude Code
 Notes: Claude Code — trig modelling deck follow-up (not yet in the planner Build Log)
 
+## 2026-12-06 — Printables page, pupil number line strips and a whiteboard number line
+
+- New **Printables** page in the Classroom tab (`/printables`): every ready-made A4 sheet in one place, with a picture, a plain sentence, the page count and a Print / save as PDF button. Sheets that no tool offers now have a home; sheets a tool offers in its menu appear here too.
+- New sheet: **cut-out number lines, −10 to 10** for pupils. Four sideways strips to a landscape page, 12 mm to a unit, numbers under the line and room above to draw jumps, 0 and every fifth mark heavier, dashed cut lines.
+- New sheet: **whiteboard number line, −15 to 15**. Four strips on two landscape pages (numbers 17 mm tall, 35 mm apart), cut along the dashed lines and join with tape; the join falls half way between two marks.
+- A printable can now be landscape, set its margin and gap, draw cut lines and run over several pages.
+- The 1 to 100 grid sheet, previously offered by no tool, is listed on the page.
+- Not done: a real-printer check of the strips (checked as PDFs only); no way yet to pick a different range or choose how many copies.
+
+Agent: Claude Code
+Notes: Build Log block not yet written (planner tools unavailable this session)
+
+## 2026-12-06 — Expanding single brackets, lesson 1: fading, the unknown, a worksheet
+
+- Lesson 1 of Expanding single brackets now fades the pictures out (whiteboard stories with the picture on a click, some words only), spends much longer on the bag as an unknown called x, reads and draws pieces, and has an eight-question printable worksheet.
+- The sticks and squares now match the real algebra tiles (green stick, yellow square, red negative), with a slide saying the length of the stick is the unknown and the letter, not the colour, names it.
+- A picture-sheet question can now have its own answer line (for example "___ bags and ___ sweets"); the default is still "Area = ___ cm²".
+
+Agent: Claude Code
+Notes: Build Log block not yet written (planner tools unavailable). Deck data for lesson 1 and 2 (recoloured pieces); shared code change in `src/decks/pictureSheet.ts` and `src/shared/printables.ts` needs merging before the worksheet prints with its own lines.
+
+## 2026-12-06 — Expanding single brackets, two lesson decks (9M6)
+
+- Lesson 1 (17 slides): bags and loose sweets in a day-by-day grid, positive stories first (one day, the grid, three whiteboard stories, "how many altogether?" where the bag opens to 6 and 10), then giving away (crossed-out red sweets, two stories side by side), then the first step into the pieces: the bag becomes a stick, a sweet a square, a red square a sweet given away, and the same four days drawn with them (4x and 12). No brackets yet.
+- Lesson 2 (17 slides): retrieval (one positive, one giving away), the same four days with pieces, 4(x + 3) in four boxes, "which picture shows 4(x + 3)?" (4x + 3 against 4x + 12), 4(x − 3) with red squares, an area model drawn from the pieces, six authored practice questions, the Expanding Brackets whiteboard and book work at level 1, an exit ticket and a summary. Dividers are the pick-up points.
+- Every authored answer is computed in the build script and checked by substituting a value; each question has one named wrong answer. Built with `--allow-repeats` (small numbers).
+- Not done: the 3x(2x + 1) extension and an x² tile slide (Harry to decide); no Depth cards (the tool has no bank); the decks are not published; the sweets pictures are fixed images (`specs/decks/sweets-art.ts`).
+
+Agent: Claude Code
+Notes: Build Log block not yet written (planner tools unavailable this session)
+
+## 2026-12-06 — Deck folders: move decks by clicking, not only dragging
+
+- Dragging a deck out of Not filed meant scrolling the folder panel while holding the deck, which does not work. Every deck now has a **Move to a folder** button that opens a searchable folder picker (click to choose), and the deck list has tick boxes (and a select-all) with a bar to **Move to…** several decks at once. Dragging still works.
+- The folder picker is tidier (title, search with an icon, indented folders with deck counts, the folder's path when searching) and also moves folders. Folder tiles have a handle and one **⋯** menu (rename, move into, earlier, later, delete) instead of a row of cramped controls.
+- Arrange by dragging: a folder dropped on the top or bottom edge of another goes before or after it (the middle still puts it inside); in a folder, a **Sort by** menu (My order, date made, last edited, title) and, under My order, decks can be dragged into place in the list or the previews; the order is saved per folder, so it comes back after sorting another way, and a folder you have arranged opens in that order (new folder ops `place` and `orderDecks`; a `position` column on deck filing).
+- Selection clears when you open another folder.
+
+Agent: Claude Code
+Notes: Build Log block not yet written (planner tools unavailable).
+
 ## 2026-12-06 — A-Level Vegas (new game, behind Developing-tools mode)
 
 - New classroom revision game `A-Level Vegas` (`/a-level-vegas`, `src/tools/Interactive/ALevelVegas.tsx`; question bank and betting rules in `ALevelVegasData.ts`), in a new A-Level category `A-Level Games`, `enabled: false` for now. A-Level Bingo (`/a-level-bingo`, `ALevelBingo.tsx`, also `enabled: false`) stays alongside it as a backup: students pick 9 of 25 answers and the teacher asks the questions. Both games read one shared question bank, `ALevelQuestions.ts`, so a fixed question fixes both.

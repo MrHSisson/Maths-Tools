@@ -9,7 +9,7 @@ export const TREES: Tree[] = ["class", "topic"];
 export const validTree = (v: unknown): v is Tree => typeof v === "string" && (TREES as string[]).includes(v);
 export interface Folder { id: string; tree: Tree; name: string; /** null for a top-level folder; another folder's id otherwise. */ parent: string | null; position: number }
 /** A deck as a folder lists it: its summary and its first slide for the card, with when it was made. Only the opened folder's decks are read. */
-export interface FolderDeck { id: string; title: string; summary: string; slides: number; madeAt: string; /** When it was last saved (for the public read, when it was last published). */ editedAt: string; published: boolean; /** The lesson pitch (upper, middle or lower), if set. */ pitch?: string; preview?: unknown }
+export interface FolderDeck { id: string; title: string; summary: string; slides: number; madeAt: string; /** When it was last saved (for the public read, when it was last published). */ editedAt: string; published: boolean; /** The lesson pitch (upper, middle or lower), if set. */ pitch?: string; preview?: unknown; /** Where Harry put it among its folder's decks (drag to arrange), when he has. */ order?: number }
 type Row = Record<string, unknown>;
 
 export const MAX_NAME = 60;
@@ -144,9 +144,10 @@ export async function decksInFolder(db: Db, folderId: string, o: { publicOnly?: 
     param = folderId;
     cond = (id) => `EXISTS (SELECT 1 FROM maths.deck_folder_items i WHERE i.deck_id = ${id} AND i.folder_id = $1)`;
   }
+  const pos = (id: string) => (folderId === UNFILED ? "" : `, (SELECT i.position FROM maths.deck_folder_items i WHERE i.deck_id = ${id} AND i.folder_id = $1) AS pos`);
   const rows = o.publicOnly
-    ? await db.query<Row>(`SELECT ${publicColumns(o.previews !== false)} FROM maths.published_decks p LEFT JOIN maths.decks d ON d.id = p.id WHERE ${cond("p.id")} ORDER BY made DESC, p.id`, [param])
-    : await db.query<Row>(`SELECT ${adminColumns(o.previews !== false)} FROM maths.decks d LEFT JOIN maths.published_decks p ON p.id = d.id WHERE ${cond("d.id")} ORDER BY made DESC, d.id`, [param]);
+    ? await db.query<Row>(`SELECT ${publicColumns(o.previews !== false)}${pos("p.id")} FROM maths.published_decks p LEFT JOIN maths.decks d ON d.id = p.id WHERE ${cond("p.id")} ORDER BY made DESC, p.id`, [param])
+    : await db.query<Row>(`SELECT ${adminColumns(o.previews !== false)}${pos("d.id")} FROM maths.decks d LEFT JOIN maths.published_decks p ON p.id = d.id WHERE ${cond("d.id")} ORDER BY made DESC, d.id`, [param]);
   return rows.map((r) => toDeck(r, !!o.publicOnly));
 }
 
@@ -159,6 +160,7 @@ const publicColumns = (previews: boolean) => `p.id, p.title, p.summary, p.slides
 const toDeck = (r: Row, publicOnly: boolean): FolderDeck => ({
   id: r.id as string, title: r.title as string, summary: r.summary as string, slides: r.slides as number, madeAt: r.made as string, editedAt: r.edited as string,
   published: publicOnly ? true : r.published === true, ...(r.pitch ? { pitch: r.pitch as string } : {}), ...(r.preview ? { preview: r.preview } : {}),
+  ...(r.pos !== null && r.pos !== undefined ? { order: Number(r.pos) } : {}),
 });
 
 export const MAX_SEARCH_RESULTS = 60;
@@ -191,6 +193,8 @@ export type FolderOp =
   | { op: "rename"; id: string; name: string }
   | { op: "move"; id: string; parent: string | null }
   | { op: "reorder"; id: string; direction: "up" | "down" }
+  | { op: "place"; id: string; before: string | null }
+  | { op: "orderDecks"; folder: string; ids: string[] }
   | { op: "delete"; id: string };
 export type TreeData = Awaited<ReturnType<typeof listTree>>;
 export type FolderOpResult = { ok: true; data: TreeData } | { ok: false; error: string; status: number };
@@ -205,6 +209,8 @@ export function parseFolderOp(raw: unknown): FolderOp | null {
     case "rename": return validFolderId(o.id) && typeof o.name === "string" ? { op: "rename", id: o.id, name: o.name } : null;
     case "move": return validFolderId(o.id) && (o.parent === null || validFolderId(o.parent)) ? { op: "move", id: o.id, parent: o.parent as string | null } : null;
     case "reorder": return validFolderId(o.id) && (o.direction === "up" || o.direction === "down") ? { op: "reorder", id: o.id, direction: o.direction } : null;
+    case "place": return validFolderId(o.id) && (o.before === null || validFolderId(o.before)) ? { op: "place", id: o.id, before: o.before as string | null } : null;
+    case "orderDecks": return validFolderId(o.folder) && Array.isArray(o.ids) && o.ids.length <= 1000 && o.ids.every((x) => typeof x === "string" && /^[A-Za-z0-9_-]{1,100}$/.test(x)) ? { op: "orderDecks", folder: o.folder, ids: o.ids as string[] } : null;
     case "delete": return validFolderId(o.id) ? { op: "delete", id: o.id } : null;
     default: return null;
   }
@@ -266,6 +272,26 @@ export async function applyFolderOp(db: Db, op: FolderOp): Promise<FolderOpResul
       if (j < 0 || j >= line.length) return done(f.tree);                    // already first or last
       [line[i], line[j]] = [line[j], line[i]];
       for (const [pos, x] of line.entries()) await db.query(`UPDATE maths.deck_folders SET position = $2 WHERE id = $1`, [x.id, pos]);
+      return done(f.tree);
+    }
+    case "place": {
+      const f = byId.get(op.id);
+      if (!f) return fail("No such folder", 404);
+      const line = kids(f.parent, f.tree).filter((x) => x.id !== f.id);
+      let at = line.length;
+      if (op.before !== null) {
+        const b = byId.get(op.before);
+        if (!b || b.parent !== f.parent || b.tree !== f.tree) return fail("A folder can only be put among the folders beside it");
+        at = line.findIndex((x) => x.id === b.id);
+      }
+      line.splice(at, 0, f);
+      for (const [pos, x] of line.entries()) await db.query(`UPDATE maths.deck_folders SET position = $2 WHERE id = $1`, [x.id, pos]);
+      return done(f.tree);
+    }
+    case "orderDecks": {
+      const f = byId.get(op.folder);
+      if (!f) return fail("No such folder", 404);
+      for (const [pos, id] of op.ids.entries()) await db.query(`UPDATE maths.deck_folder_items SET position = $3 WHERE folder_id = $1 AND deck_id = $2`, [f.id, id, pos]);
       return done(f.tree);
     }
     case "delete": {
