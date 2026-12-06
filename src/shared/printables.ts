@@ -76,19 +76,19 @@ export function numberLineSheet(): Printable {
 
 const MINUS = "\u2212";
 const signed = (n: number) => (n < 0 ? MINUS + -n : String(n));
-/** Cut-out number lines for pupils: eight sideways strips on a landscape page, −10 to 10, one unit = 12 mm so a ruler or a pencil can measure a jump.
+/** Cut-out number lines for pupils: four sideways strips on a landscape page, each with room above the line to draw jumps, −10 to 10, one unit = 12 mm so a ruler or a pencil can measure a jump.
  *  The numbers sit under the line; 0 and every fifth mark are drawn heavier. Cut along the dashed lines. */
 export function numberLineStripsSheet(): Printable {
-  const ROWS = 8, M = 8, W = 297 - 2 * M, H = (210 - 2 * M) / ROWS, UNIT = 12, CX = W / 2, CY = 8.5;
+  const ROWS = 4, M = 8, W = 297 - 2 * M, H = (210 - 2 * M) / ROWS, UNIT = 12, CX = W / 2, CY = 31;
   const left = CX - 10 * UNIT - 10, right = CX + 10 * UNIT + 10;
-  const head = (x: number, dx: number) => `<path d="M${x + dx * 4.6} ${CY - 2.9} L${x} ${CY} L${x + dx * 4.6} ${CY + 2.9}" fill="none" stroke="${INK}" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const head = (x: number, dx: number) => `<path d="M${x + dx * 5} ${CY - 3.2} L${x} ${CY} L${x + dx * 5} ${CY + 3.2}" fill="none" stroke="${INK}" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>`;
   let b = `<line x1="${left}" y1="${CY}" x2="${right}" y2="${CY}" stroke="${INK}" stroke-width="0.7" stroke-linecap="round"/>` + head(left, 1) + head(right, -1);
   for (let n = -10; n <= 10; n++) {
-    const x = CX + n * UNIT, major = n % 5 === 0, half = major ? 4 : 2.8;
+    const x = CX + n * UNIT, major = n % 5 === 0, half = major ? 4.8 : 3.4;
     b += `<line x1="${x}" y1="${CY - half}" x2="${x}" y2="${CY + half}" stroke="${INK}" stroke-width="${n === 0 ? 1.1 : major ? 0.9 : 0.6}"/>`
-      + `<text x="${x}" y="${CY + half + 1.6 + 4.6}" font-size="6.4" font-weight="${major ? 700 : 500}" font-family="Segoe UI,Arial,sans-serif" fill="${INK}" text-anchor="middle">${signed(n)}</text>`;
+      + `<text x="${x}" y="${CY + half + 2 + 5}" font-size="6.8" font-weight="${major ? 700 : 500}" font-family="Segoe UI,Arial,sans-serif" fill="${INK}" text-anchor="middle">${signed(n)}</text>`;
   }
-  return { label: "Print cut-out number lines (A4)", hint: "Eight sideways strips, −10 to 10, 12 mm per unit; cut along the dashed lines", title: "Cut-out number lines, −10 to 10",
+  return { label: "Print cut-out number lines (A4)", hint: "Four sideways strips, −10 to 10, 12 mm per unit, room above for jumps; cut along the dashed lines", title: "Cut-out number lines, −10 to 10",
     cell: svg(W, H, b), columns: 1, rows: ROWS, landscape: true, margin: M, gap: "0 0", cut: true };
 }
 

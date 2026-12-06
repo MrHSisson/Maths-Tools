@@ -31,7 +31,7 @@ const pagesOf = (p: Printable) => Math.max(1, Math.ceil((p.cells?.length ?? p.co
 
 const ENTRIES: Omit<LibrarySheet, "pages">[] = [
   { id: "number-line-strips", group: "Number lines", title: "Cut-out number lines, −10 to 10",
-    about: "Eight sideways strips (one landscape page) for pupils to cut out and keep in their books. 12 mm to a unit, so a pencil or ruler can measure a jump.", alsoIn: [], sheet: numberLineStripsSheet },
+    about: "Four sideways strips (one landscape page) for pupils to cut out and keep in their books, with room above to draw jumps. 12 mm to a unit, so a pencil or ruler can measure a jump.", alsoIn: [], sheet: numberLineStripsSheet },
   { id: "number-line-whiteboard", group: "Number lines", title: "Whiteboard number line, −15 to 15",
     about: "A big line for the board: four strips on two landscape pages. Cut along the dashed lines, join left to right with tape and stick it up with magnets.", alsoIn: [], sheet: whiteboardNumberLineSheet },
   { id: "number-lines-blank", group: "Number lines", title: "Blank number lines, −10 to 10",

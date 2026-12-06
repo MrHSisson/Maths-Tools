@@ -35,9 +35,9 @@ describe("printables", () => {
     expect(wrong).toEqual([]);
   });
 
-  it("the pupil strips are eight sideways cut-out rows, −10 to 10, on one landscape page", () => {
+  it("the pupil strips are four sideways cut-out rows, −10 to 10, on one landscape page", () => {
     const s = numberLineStripsSheet(), html = printableHtml(s);
-    expect(s.rows).toBe(8);
+    expect(s.rows).toBe(4);
     expect(s.cut).toBe(true);
     for (let n = -10; n <= 10; n++) expect(s.cell).toContain(`>${n < 0 ? "−" + -n : n}</text>`);
     expect(html).toContain("size:A4 landscape");
