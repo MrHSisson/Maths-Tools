@@ -112,6 +112,11 @@ export const workedParts = (id: string, title: string, stem: string, parts: Part
   parts.map((p, i) => worked(partId(id, parts, i), partTitle(title, parts, i, title), partText(stem, parts, i), p.steps, p.brief ?? brief, o));
 export const boardParts = (id: string, title: string, t: "Mandatory" | "Support", stem: string, parts: Part[], brief: string, qSize = 38, aSize = 40): Slide[] =>
   parts.map((p, i) => board(partId(id, parts, i), partTitle(title, parts, i, title), t, partText(stem, parts, i), p.steps, p.brief ?? brief, qSize, aSize));
+/** The whole question with every part on show and no working, before the parts are worked one slide at a time (a diagram question already has this as its first slide). */
+export const overview = (id: string, title: string, t: "Mandatory" | "Support", stem: string, parts: Part[], qSize = 40): Slide => {
+  const q = qCard(fullText(stem, parts), qSize);
+  return makeSlide(`${id}-all`, "practice", title, [...head(title, t), ...place(q.els)], "The whole question with every part on show, for pupils to read and plan before the parts are worked one at a time.");
+};
 export const pairParts = (pic: Pic, id: string, title: string, stem: string, parts: Part[], brief: string, o: Opts = {}): Slide[] => [
   diagramA(pic, `${id}-diagram`, title, fullText(stem, parts), "The question and its diagram together, for pupils to read and start before the working is shown.", o.aSize, o.tag),
   ...parts.map((p, i) => diagramB(pic, partId(id, parts, i), partTitle(title, parts, i, `${title} - Working`), partText(stem, parts, i), p.steps, p.brief ?? brief, o)),
