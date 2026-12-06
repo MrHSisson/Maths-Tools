@@ -21,7 +21,7 @@ const INFO_SECTIONS: InfoSection[] = [
     title: "The sets", icon: "📚",
     content: [
       { label: "Set 1: AS Pure", detail: "Quadratics, logs and exponentials, coordinates and circles, trigonometry, differentiation and integration, vectors." },
-      { label: "Set 2: A2 Pure", detail: "Partial fractions, product / chain / parametric / implicit differentiation, integration techniques, series, radians, identities, functions." },
+      { label: "Set 2: A2 Pure", detail: "Proof, functions, transformations, sequences and series, partial fractions and algebraic division, the general binomial expansion, radians, e^x and ln x, the product, quotient and chain rules, implicit differentiation, integration by parts and substitution." },
       { label: "Set 3: Statistics & Mechanics", detail: "AS statistics (data, probability, binomial, hypothesis test) and A2 mechanics (projectiles, variable acceleration, moments, friction, forces). g = 9.8." },
     ],
   },

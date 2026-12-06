@@ -16,7 +16,7 @@ export interface BingoQuestion {
 
 export const BINGO_SETS: { id: 1 | 2 | 3; name: string; blurb: string }[] = [
   { id: 1, name: "Set 1: AS Pure", blurb: "Algebra, coordinates, circles, trigonometry, logs, differentiation, integration, vectors" },
-  { id: 2, name: "Set 2: A2 Pure", blurb: "Partial fractions, calculus techniques, series, radians, trig identities, functions, numerical methods" },
+  { id: 2, name: "Set 2: A2 Pure", blurb: "Proof, functions, transformations, series, partial fractions, binomial expansion, radians, calculus of e^x and ln x, product / quotient / chain rule, integration techniques" },
   { id: 3, name: "Set 3: Statistics & Mechanics", blurb: "AS statistics, then projectiles, variable acceleration, moments, friction and forces" },
 ];
 
@@ -55,11 +55,11 @@ export const QUESTIONS: BingoQuestion[] = [
   Q(2, 1, "Partial fractions", "Express $\\frac{5x+1}{(x-1)(x+2)}$ in partial fractions.", "\\frac{2}{x-1}+\\frac{3}{x+2}"),
   Q(2, 2, "Differentiation", "Use the product rule to differentiate $x^2e^{3x}$.", "xe^{3x}(3x+2)"),
   Q(2, 3, "Differentiation", "Differentiate $\\ln(5x+2)$ with respect to $x$.", "\\frac{5}{5x+2}"),
-  Q(2, 4, "Differentiation", "Differentiate $\\tan x$ with respect to $x$.", "\\sec^2 x"),
-  Q(2, 5, "Integration", "Find $\\int\\cos3x\\,dx$.", "\\tfrac13\\sin3x+c"),
-  Q(2, 6, "Integration", "Use integration by parts to evaluate $\\int_0^1 xe^{2x}\\,dx$.", "\\frac{e^2+1}{4}"),
+  Q(2, 4, "Differentiation", "Use the quotient rule to differentiate $\\frac{x}{x+1}$.", "\\frac{1}{(x+1)^2}"),
+  Q(2, 5, "Integration", "Find $\\int\\frac{2x}{x^2+4}\\,dx$.", "\\ln(x^2+4)+c"),
+  Q(2, 6, "Integration", "Use integration by parts to find $\\int xe^{x}\\,dx$.", "xe^x-e^x+c"),
   Q(2, 7, "Integration", "Use the substitution $u=x^2+1$ to find $\\int 2x(x^2+1)^3\\,dx$.", "\\frac{(x^2+1)^4}{4}+c"),
-  Q(2, 8, "Parametric equations", "A curve has $x=t^2$ and $y=2t$. Find $\\frac{dy}{dx}$ when $t=2$.", "\\frac12"),
+  Q(2, 8, "Sequences and series", "A sequence is defined by $u_{n+1}=2u_n-3$ with $u_1=5$. Find $u_4$.", "19"),
   Q(2, 9, "Implicit differentiation", "A curve has equation $x^2+y^2=25$. Find $\\frac{dy}{dx}$ at $(3,4)$.", "-\\frac34"),
   Q(2, 10, "Binomial expansion", "Find the coefficient of $x^2$ in the expansion of $(1+2x)^{-2}$.", "12"),
   Q(2, 11, "Sequences and series", "Find the sum of the first 20 terms of the arithmetic series with first term 3 and common difference 4.", "820"),
@@ -67,16 +67,16 @@ export const QUESTIONS: BingoQuestion[] = [
   Q(2, 13, "Sequences and series", "Evaluate $\\sum_{r=1}^{10}(3r-1)$.", "155"),
   Q(2, 14, "Radians", "Find the exact length of an arc of a circle of radius 6 cm that subtends an angle of $\\frac{\\pi}{3}$ at the centre.", "2\\pi"),
   Q(2, 15, "Radians", "Find the area, in cm$^2$, of a sector of radius 6 cm and angle 0.5 radians.", "9"),
-  Q(2, 16, "Trig identities", "Use $\\sin(A+B)$ to find the exact value of $\\sin75^\\circ$.", "\\frac{\\sqrt6+\\sqrt2}{4}"),
-  Q(2, 17, "Trig identities", "Write $3\\sin x+4\\cos x$ in the form $R\\sin(x+\\alpha)$. Find $R$.", "5"),
-  Q(2, 18, "Trig identities", "Given $\\sin\\theta=\\frac13$, find the exact value of $\\cos2\\theta$.", "\\frac79"),
-  Q(2, 19, "Numerical methods", "Use one Newton-Raphson step on $f(x)=x^3-x-1$ with $x_0=1.5$ to find $x_1$ to 3 decimal places.", "1.348"),
+  Q(2, 16, "Transformations", "The curve $y=f(x)$ has a maximum point at $(4,7)$. Find the maximum point of $y=2f(x-1)$.", "(5,\\,14)"),
+  Q(2, 17, "Functions", "$f(x)=3x-4$. Find $f^{-1}(11)$.", "5"),
+  Q(2, 18, "Algebraic division", "Write $\\frac{x^2+1}{x-1}$ in the form $x+a+\\frac{b}{x-1}$.", "x+1+\\frac{2}{x-1}"),
+  Q(2, 19, "Binomial expansion", "State the values of $x$ for which the expansion of $(1+3x)^{-2}$ is valid.", "|x|<\\frac13"),
   Q(2, 20, "Functions", "$f(x)=x^2+1$ and $g(x)=2x-3$. Find $fg(3)$.", "10"),
   Q(2, 21, "Modulus", "Solve $|2x-3|=7$.", "x=5,\\ -2"),
   Q(2, 22, "Functions", "Find the range of $f(x)=x^2-4x+7$ for $x\\in\\mathbb{R}$.", "f(x)\\geq3"),
-  Q(2, 23, "Integration", "Evaluate $\\int_0^{\\pi/2}\\sin^2x\\,dx$.", "\\frac{\\pi}{4}"),
-  Q(2, 24, "Differential equations", "Solve $\\frac{dy}{dx}=2y$ given that $y=3$ when $x=0$.", "y=3e^{2x}"),
-  Q(2, 25, "Vectors", "Find the distance between the points $(1,2,3)$ and $(4,6,15)$.", "13"),
+  Q(2, 23, "Integration", "Evaluate $\\int_0^1 e^{2x}\\,dx$.", "\\frac{e^2-1}{2}"),
+  Q(2, 24, "Exponentials and logs", "Solve $e^{2x}=5$, giving an exact answer.", "\\frac12\\ln5"),
+  Q(2, 25, "Proof", "The statement \"$n^2>2n$ for every positive integer $n$\" is false. Find the largest positive integer $n$ that is a counter-example.", "2"),
 
   // ── Set 3: Statistics (AS) and Mechanics (A2) ──────────────────────────────
   Q(3, 1, "Statistics: data", "Find the standard deviation of the data 2, 4, 6, 8, 10 (treat it as the whole population).", "2\\sqrt2"),

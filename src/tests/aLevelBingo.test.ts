@@ -72,28 +72,40 @@ describe("A-Level Bingo answers are right", () => {
     expect(2 * 27 + k * 9 - 21 - 6).toBe(0);
   });
   it("Set 2 numeric answers", () => {
-    expect((5 * 1 + 1) / (1 + 2)).toBe(2);
+    // derivatives and antiderivatives are checked numerically (central difference) at a sample point
+    const d = (f: (x: number) => number, x: number) => (f(x + 1e-5) - f(x - 1e-5)) / 2e-5;
+    expect((5 * 1 + 1) / (1 + 2)).toBe(2);                            // partial fractions: A = 2, B = 3
     expect((5 * -2 + 1) / (-2 - 1)).toBe(3);
-    expect(ans("s2-08")).toBe("\\frac12");
-    expect((-2 * -3) / 2 * 4).toBe(Number(ans("s2-10")));
+    expect(d(x => x * x * Math.exp(3 * x), 0.7)).toBeCloseTo(0.7 * Math.exp(2.1) * (3 * 0.7 + 2), 5);
+    expect(d(x => Math.log(5 * x + 2), 0.7)).toBeCloseTo(5 / (5 * 0.7 + 2), 6);
+    expect(d(x => x / (x + 1), 2)).toBeCloseTo(1 / 9, 6);               // 1/(x+1)²
+    expect(d(x => Math.log(x * x + 4), 1.3)).toBeCloseTo((2 * 1.3) / (1.3 ** 2 + 4), 6);
+    expect(d(x => x * Math.exp(x) - Math.exp(x), 0.9)).toBeCloseTo(0.9 * Math.exp(0.9), 6);   // ∫ x eˣ dx
+    expect(d(x => (x * x + 1) ** 4 / 4, 0.8)).toBeCloseTo(2 * 0.8 * (0.8 * 0.8 + 1) ** 3, 5);
+    let u = 5; for (let i = 1; i < 4; i++) u = 2 * u - 3;
+    close("s2-08", u);                                                  // 5, 7, 11, 19
+    expect(d(x => Math.sqrt(25 - x * x), 3)).toBeCloseTo(-3 / 4, 6);   // x² + y² = 25 at (3, 4), upper branch
+    expect(((-2 * -3) / 2) * 4).toBe(Number(ans("s2-10")));
     close("s2-11", (20 / 2) * (2 * 3 + 19 * 4));
     close("s2-12", 12 / (1 - 1 / 3));
     close("s2-13", Array.from({ length: 10 }, (_, i) => 3 * (i + 1) - 1).reduce((a, b) => a + b, 0));
+    expect((6 * Math.PI) / 3).toBeCloseTo(2 * Math.PI, 12);              // arc length r θ
     close("s2-15", 0.5 * 36 * 0.5);
-    expect(Math.hypot(3, 4)).toBe(Number(ans("s2-17")));
-    expect(1 - 2 / 9).toBeCloseTo(7 / 9, 12);
-    const x0 = 1.5; const x1 = x0 - (x0 ** 3 - x0 - 1) / (3 * x0 ** 2 - 1);
-    expect(x1.toFixed(3)).toBe(ans("s2-19"));
+    expect([4 + 1, 2 * 7]).toEqual([5, 14]);                             // y = 2f(x − 1): shift right 1, stretch ×2
+    close("s2-17", (11 + 4) / 3);
+    [-3, 0.4, 7].forEach(x => expect((x - 1) * (x + 1) + 2).toBeCloseTo(x * x + 1, 12));   // x² + 1 = (x − 1)(x + 1) + 2
+    expect(Math.abs(3 * 0.33)).toBeLessThan(1); expect(Math.abs(3 * 0.34)).toBeGreaterThan(1);   // |x| < 1/3
     close("s2-20", (2 * 3 - 3) ** 2 + 1);
     expect(Math.abs(2 * 5 - 3)).toBe(7);
     expect(Math.abs(2 * -2 - 3)).toBe(7);
-    close("s2-25", Math.hypot(3, 4, 12));
-    // ∫0..1 x e^{2x} dx = (e² + 1)/4 by Simpson's rule
-    const n = 20000; const h = 1 / n; const f = (x: number) => x * Math.exp(2 * x);
-    let s = f(0) + f(1); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(i * h);
-    expect((s * h) / 3).toBeCloseTo((Math.E ** 2 + 1) / 4, 8);
-    // sin(75°) = (√6 + √2)/4
-    expect(Math.sin((75 * Math.PI) / 180)).toBeCloseTo((Math.sqrt(6) + Math.sqrt(2)) / 4, 12);
+    // ∫0..1 e^{2x} dx = (e² − 1)/2 by Simpson's rule
+    const n = 20000; const h = 1 / n; const f = (x: number) => Math.exp(2 * x);
+    let sm = f(0) + f(1); for (let i = 1; i < n; i++) sm += (i % 2 ? 4 : 2) * f(i * h);
+    expect((sm * h) / 3).toBeCloseTo((Math.E ** 2 - 1) / 2, 8);
+    expect(Math.exp(2 * (Math.log(5) / 2))).toBeCloseTo(5, 12);          // e^{2x} = 5
+    // n² > 2n fails for n = 1 and 2 only
+    const fails = Array.from({ length: 1000 }, (_, i) => i + 1).filter(k => !(k * k > 2 * k));
+    expect(Math.max(...fails)).toBe(Number(ans("s2-25")));
   });
   it("Set 3 numeric answers", () => {
     expect(Math.sqrt(([2, 4, 6, 8, 10].reduce((a, x) => a + (x - 6) ** 2, 0)) / 5)).toBeCloseTo(2 * Math.SQRT2, 12);
