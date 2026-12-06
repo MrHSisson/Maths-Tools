@@ -91,6 +91,7 @@ const STANDALONE_BY_DESIGN = [
   "TeacherTools/FullExamplePreview",
   "TeacherTools/MakeSubjectPreview",
   "TeacherTools/NameWheel",
+  "TeacherTools/Printables",
   "TeacherTools/QuadraticFormulaPreview",
   "TeacherTools/RationaliseDenominatorPreview",
   "TeacherTools/SimplifySurdPreview",

@@ -393,7 +393,7 @@
    "blocks": [
     {
      "t": "p",
-     "s": "**For:** ready-made sheets with no generated questions, for the class to fill in: blank number lines, place value tables, binary tables, ratio tables and coordinate grids. **How it works:** a \"Printables\" heading in the burger menu lists the sheets a tool offers; one click opens the A4 page ready to print. **Where:** only tools whose working is built on a blank the student fills in (a number line, place value table, ratio table or graph); the dashboard's Printables filter lists them."
+     "s": "**For:** ready-made sheets with no generated questions, for the class to fill in: blank number lines, place value tables, binary tables, ratio tables and coordinate grids. **How it works:** a \"Printables\" heading in the burger menu lists the sheets a tool offers; one click opens the A4 page ready to print. **Where:** only tools whose working is built on a blank the student fills in (a number line, place value table, ratio table or graph); the dashboard's Printables filter lists them. **The Printables page** (Classroom tab, `/printables`) lists every sheet in one place, including cut-out number lines for pupils (−10 to 10, six strips to a page), a whiteboard number line (−15 to 15, four strips on two landscape pages to cut and tape together) and the 1 to 100 grid, which no tool offers; press Print and choose Save as PDF for a file. A sheet that belongs to no tool lives only there."
     }
    ]
   },
@@ -2436,7 +2436,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-05",
+   "updated": "2026-12-06",
    "sections": [
     {
      "title": "Intention",
@@ -2459,7 +2459,8 @@
         "Lists are named, can mix tools, and are kept on the device.",
         "Opening a saved question opens its tool with that exact question.",
         "If a tool has changed since saving, the list says so.",
-        "A print sheet is a function in `printables.ts`, offered only where students fill in a blank."
+        "A print sheet is a function in `printables.ts`, offered in a tool's menu only where students fill in a blank.",
+        "Every sheet is also listed on the Printables page (`/printables`, Classroom tab, `printableLibrary.ts`); a sheet that belongs to no tool lives only there."
        ]
       }
      ]
@@ -2470,7 +2471,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Adding a printable sheet: write it in `printables.ts`, then check it on a real printer."
+       "s": "Adding a printable sheet: write it in `printables.ts`, add one line to `printableLibrary.ts` (group, plain sentence, tools that also offer it), then check it on a real printer."
       }
      ]
     },
@@ -5840,6 +5841,18 @@
     {
      "date": "2026-11-06",
      "title": "Classroom tab; Name Wheel in the site style with saved wheels; Further Mechanics as a landing page"
+    }
+   ]
+  },
+  "printables": {
+   "changes": [
+    {
+     "date": "2026-12-06",
+     "title": "Printables page, pupil number line strips and a whiteboard number line"
+    },
+    {
+     "date": "2026-10-26",
+     "title": "Printables: ready-made sheets named, wrapped into the shell and put on the tools that warrant them"
     }
    ]
   },
