@@ -1,9 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BlobPreconditionFailedError, get, head, put } from "@vercel/blob";
 import { GET, POST } from "../../api/project-plan";
-import { deletePlanTask, emptyPlan, isProjectPlan, makeNode } from "../../api/_projectPlan";
+import { deletePlanTask, emptyPlan, isProjectPlan, makeNode, withoutReviews } from "../../api/_projectPlan";
 import { planRequestedByUrl } from "../projectPlan/openPlan";
-import { chapterDeliverableIds, rollouts, routesById, withCatalogue } from "../projectPlan/catalogue";
+import { mergeEdit } from "../projectPlan/mergePlan";
+import { chapterDeliverableIds, rollouts, rolloutsFor, routesById, withCatalogue } from "../projectPlan/catalogue";
 
 vi.mock("@vercel/blob", async importOriginal => ({
   ...await importOriginal<typeof import("@vercel/blob")>(),
@@ -14,7 +15,7 @@ vi.mock("@vercel/blob", async importOriginal => ({
 
 const tool = makeNode("work-done", null, "Work Done", "branch");
 const check = makeNode("phone", tool.id, "Check labels on a phone", "task");
-const plan = { ...emptyPlan, nodes: [tool, check], reviews: [{ item: check.id, prompt: "Try revealing the diagram on a phone" }] };
+const plan = { ...emptyPlan, nodes: [tool, check] };
 
 function request(body?: unknown, key = "test-key") {
   return new Request("http://localhost/api/project-plan", {
@@ -80,11 +81,87 @@ describe("shared project plan", () => {
     expect(withCatalogue(edited)).toEqual(edited);
   });
 
-  it("rejects circular plans and duplicate review requests", () => {
+  it("gives every playbook one card, starting empty, and keeps it stable", () => {
+    const first = withCatalogue(emptyPlan);
+    const cards = first.nodes.filter(node => node.id.startsWith("playbook:") && node.parent === null);
+    expect(cards).toHaveLength(15);
+    expect(first.nodes.filter(node => node.parent === "playbook:decks")).toHaveLength(0);
+    expect(withCatalogue(first)).toEqual(first);
+  });
+
+  it("rolls the old pathway cards into their playbook cards and drops the old ids", () => {
+    const old = [
+      makeNode("admin-import:decision-exams", null, "A-Level Exam Questions", "branch"),
+      makeNode("exam-task", "admin-import:decision-exams", "Add exam chains", "task"),
+      makeNode("admin-import:decision-exams:critical-path", "admin-import:decision-exams", "Expand Critical Path exam practice", "task"),
+      makeNode("project:phase-2-student-revision", null, "Revision Materials", "branch"),
+      makeNode("pilot", "project:phase-2-student-revision", "Topic synopsis pages", "branch", "One page per topic"),
+      makeNode("pilot-task", "pilot", "Try a Decision pilot", "task"),
+    ];
+    const rolled = withCatalogue({ ...emptyPlan, nodes: old });
+    const byId = new Map(rolled.nodes.map(node => [node.id, node]));
+    expect(byId.has("admin-import:decision-exams")).toBe(false);
+    expect(byId.get("exam-task")).toMatchObject({ parent: "playbook:exam-style-questions", kind: "task", list: "progression" });
+    expect(byId.get("admin-import:decision-exams:critical-path")).toMatchObject({ parent: "cpa-exam", list: "progression" });
+    expect(byId.get("pilot")).toMatchObject({ parent: "playbook:student-revision", kind: "task", list: "progression", overview: "One page per topic" });
+    expect(byId.get("pilot-task")?.parent).toBe("pilot");
+    expect(isProjectPlan(rolled)).toBe(true);
+    expect(withCatalogue(rolled)).toEqual(rolled);
+  });
+
+  it("puts each rollout in the playbook that owns it", () => {
+    expect(rolloutsFor("student-revision").map(rollout => rollout.key)).toEqual(["flashcards", "topic-page", "roadmap"]);
+    expect(rolloutsFor("exam-style-questions").map(rollout => rollout.key)).toEqual(["exam"]);
+    expect(rolloutsFor("further-discrete").flatMap(rollout => rollout.groups.map(group => group.title))).toEqual(["Decision Maths"]);
+    expect(rolloutsFor("further-mechanics").flatMap(rollout => rollout.groups.map(group => group.title))).toEqual(["Further Mechanics"]);
+    expect(rolloutsFor("depth")).toEqual([]);
+  });
+
+  it("puts one person's edit on top of another's save", () => {
+    const a = makeNode("a", null, "A", "task"), b = makeNode("b", null, "B", "task"), c = makeNode("c", null, "C", "task");
+    const base = { revision: 1, nodes: [a, b, c] };
+    const mine = { revision: 1, nodes: [{ ...a, done: true }, c, makeNode("d", null, "D", "task")] }; // ticked A, deleted B, added D
+    const theirs = { revision: 2, nodes: [a, { ...b, title: "B2" }, { ...c, pinned: true }, makeNode("e", null, "E", "task")] }; // renamed B, pinned C, added E
+    const merged = mergeEdit(base, mine, theirs);
+    expect(merged.revision).toBe(2);
+    expect(merged.nodes.map(node => node.id)).toEqual(["a", "c", "e", "d"]);
+    expect(merged.nodes.find(node => node.id === "a")?.done).toBe(true);
+    expect(merged.nodes.find(node => node.id === "c")?.pinned).toBe(true);
+  });
+
+  it("accepts waiting on Harry on a task only", () => {
+    const waiting = { ...makeNode("w", null, "Decide", "task"), waitingOn: "harry" as const };
+    expect(isProjectPlan({ revision: 0, nodes: [waiting] })).toBe(true);
+    expect(isProjectPlan({ revision: 0, nodes: [{ ...waiting, kind: "branch" }] })).toBe(false);
+  });
+
+  it("adds the tool-level items from the old notes once, to the cards they belong on", () => {
+    const rolled = withCatalogue({ ...emptyPlan, nodes: [makeNode("project:decks", null, "Teaching decks", "branch")] });
+    const byId = new Map(rolled.nodes.map(node => [node.id, node]));
+    expect(byId.get("legacy:sf-defaults")?.parent).toBe("standard-form");
+    expect(byId.has("legacy:deck-clicker")).toBe(false);
+    expect(withCatalogue(rolled)).toEqual(rolled);
+  });
+
+  it("rejects circular plans", () => {
     expect(isProjectPlan(plan)).toBe(true);
     expect(isProjectPlan({ ...plan, nodes: [{ ...tool, parent: check.id }, check] })).toBe(false);
     expect(isProjectPlan({ ...plan, nodes: [{ ...tool, needs: [check.id] }, { ...check, needs: [tool.id] }] })).toBe(false);
-    expect(isProjectPlan({ ...plan, reviews: [...plan.reviews, ...plan.reviews] })).toBe(false);
+  });
+
+  it("puts a task in the fixes or the progressions list, and only a task", () => {
+    for (const list of ["fix", "progression"]) {
+      expect(isProjectPlan({ ...plan, nodes: [tool, { ...check, list }] })).toBe(true);
+      expect(isProjectPlan({ ...plan, nodes: [{ ...tool, list }, check] })).toBe(false);
+    }
+    expect(isProjectPlan({ ...plan, nodes: [tool, { ...check, list: "note" }] })).toBe(false);
+    expect(isProjectPlan(plan)).toBe(true);
+  });
+
+  it("drops the review requests an older plan still carries", () => {
+    const legacy = { ...plan, reviews: [{ item: check.id, prompt: "Try it on a phone" }] };
+    expect(isProjectPlan(legacy)).toBe(true);
+    expect(withoutReviews(legacy)).toEqual(plan);
   });
 
   it("keeps typed branches compatible with existing tasks", () => {
@@ -107,7 +184,6 @@ describe("shared project plan", () => {
     const child = { ...makeNode("child", check.id, "A subtask", "task"), needs: [check.id] };
     const next = deletePlanTask({ ...plan, nodes: [tool, check, child] }, check.id);
     expect(next.nodes).toEqual([tool, { ...child, parent: tool.id, needs: [] }]);
-    expect(next.reviews).toEqual([]);
     expect(isProjectPlan(next)).toBe(true);
     expect(deletePlanTask(plan, tool.id)).toBe(plan);
   });
@@ -130,7 +206,7 @@ describe("shared project plan", () => {
     const updated = { ...stored, nodes: [...stored.nodes, {
       ...makeNode("gravity", tool.id, "Work against gravity", "branch"),
       classification: "subtool",
-    }], reviews: [] };
+    }] };
     const response = await POST(request(updated));
     expect(await response.json()).toEqual({ ...updated, revision: 2 });
     expect(put).toHaveBeenCalledWith("project-plan.json", expect.any(String), expect.objectContaining({ ifMatch: '"strong"', access: "private" }));

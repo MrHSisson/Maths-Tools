@@ -2,6 +2,7 @@ import { CATEGORIES } from "../registry";
 import { DECISION_CHAPTERS, DECISION_EXAM, DECISION_GROUPS, DECISION_PAIRINGS } from "../tools/Decision/decisionSpec";
 import { CHAPTERS as MECHANICS_CHAPTERS, MECHANICS_EXAM, MECHANICS_GROUPS, MECHANICS_PAIRINGS, MECHANICS_TOOLS } from "../tools/FurtherMechanics/mechanicsSpec";
 import docs from "../generated/adminDocs.json";
+import { playbookSeeds } from "./playbookSeeds";
 import { makeNode, type PlanNode, type PlanTree, type ProjectPlan } from "../../api/_projectPlan";
 
 const hubs = new Set(CATEGORIES.flatMap(category => category.tools.flatMap(tool => tool.hub ? [tool.hub] : [])));
@@ -56,10 +57,25 @@ export const rollouts = [
 ].map(kind => ({
   ...kind,
   groups: Object.entries(hubTitles).map(([hub, title]) => ({
-    title,
+    hub, title,
     entries: specChapters.filter(item => item.hub === hub).map(item => ({ id: `spec:${item.chapter.id}:${kind.key}`, chapter: `${item.chapter.id} · ${item.chapter.name}` })),
   })),
 }));
+/** Which playbook card holds each rollout (and, for Subtools, only that playbook's own hub). */
+const rolloutOwners: Record<string, { playbook: string; hub?: string }[]> = {
+  flashcards: [{ playbook: "student-revision" }],
+  "topic-page": [{ playbook: "student-revision" }],
+  roadmap: [{ playbook: "student-revision" }],
+  exam: [{ playbook: "exam-style-questions" }],
+  subtools: [{ playbook: "further-discrete", hub: "decision-overview" }, { playbook: "further-mechanics", hub: "further-mechanics" }],
+};
+
+/** The rollouts a playbook's card carries, each limited to the hubs that playbook owns. */
+export function rolloutsFor(playbook: string) {
+  return rollouts.flatMap(rollout => (rolloutOwners[rollout.key] ?? []).filter(owner => owner.playbook === playbook)
+    .map(owner => ({ ...rollout, groups: rollout.groups.filter(group => !owner.hub || group.hub === owner.hub) })));
+}
+
 export const chapterDeliverableIds = new Set(deliverableNodes.map(node => node.id));
 
 const overviews = new Map([
@@ -107,6 +123,77 @@ for (const [tool, profile] of Object.entries(docs.tools)) {
   }
 }
 
+export const playbookNodeId = (id: string) => `playbook:${id}`;
+export const isPlaybookNode = (node: { id: string }) => node.id.startsWith("playbook:");
+
+/** The plain first paragraph of a playbook's Intention, used as its card's overview. */
+function intentionOf(book: { sections: { title: string; blocks: { t: string; s?: string }[] }[] }): string {
+  const block = book.sections.find(section => /^intention/i.test(section.title))?.blocks.find(item => item.t === "p");
+  return (block?.s ?? "").replace(/[`*]/g, "");
+}
+
+const playbookBooks = docs.playbooks as unknown as { id: string; title: string; sections: { title: string; blocks: { t: string; s?: string }[] }[] }[];
+
+/** Each playbook has exactly one card; its first tasks come from the seed list, once, when the card is created. */
+function playbookCard(book: typeof playbookBooks[number]): PlanNode[] {
+  const id = playbookNodeId(book.id);
+  const card: PlanNode = { ...makeNode(id, null, book.title, "branch", intentionOf(book)), tree: "developments" };
+  const seeded = (playbookSeeds[book.id] ?? []).map((title, i): PlanNode => ({ ...makeNode(`${id}:seed${i + 1}`, id, title, "task"), list: "progression" }));
+  return [card, ...seeded];
+}
+
+/** The old pathway cards, and the playbook card each moves into. Their tasks become progressions on the playbook card; a branch under one becomes a task. */
+const legacyPathways: Record<string, string> = {
+  "project:decks": "decks",
+  "project:phase-2-student-revision": "student-revision",
+  "project:phase-2-student-revision:account": "student-revision",
+  "admin-import:decision-exams": "exam-style-questions",
+  "admin-import:practice-depth": "depth",
+  "admin-import:worked-examples": "worked-solutions-and-techniques",
+  "admin-import:calibration": "smart-progressor",
+  "admin-import:diagrams": "pictures",
+};
+
+/** Old pathway tasks that are about one tool: they move onto that tool's card, not the playbook card. */
+const legacyTaskHomes: Record<string, string> = {
+  "admin-import:decision-exams:critical-path": "cpa-exam",
+  "admin-import:decision-exams:mixed": "mixed-strategies",
+  "admin-import:practice-depth:banks": "subtool:rounding:sf",
+};
+
+/** The few specific tool-level items from the old pathway notes worth keeping (vague checks and "do more of X" lines were dropped). Added once, with the roll-in, and only where the card exists. */
+const legacyExtras: { id: string; parent: string; title: string; overview?: string; list?: "fix" | "progression" }[] = [
+  { id: "legacy:cpa-exam-parts", parent: "cpa-exam", title: "Move the Critical Path exam chains onto the parts library and recipes", overview: "Then decide what the exam page should become (a whole-paper tool)." },
+  { id: "legacy:sf-defaults", parent: "standard-form", title: "Standard Form: decide whether calculator-style coefficients are on by default", overview: "In Multiplying & Dividing." },
+  { id: "legacy:sf-shift", parent: "standard-form", title: "Standard Form: use the place value shift picture in Multiplying & Dividing and Adding & Subtracting?", overview: "Digits slide a column, the power rolls by 1." },
+];
+
+/** Roll the old pathway cards into their playbook cards (once; nothing is left under the old ids). */
+function rollLegacyPathways(nodes: PlanNode[]): PlanNode[] {
+  const present = Object.keys(legacyPathways).filter(id => nodes.some(node => node.id === id));
+  if (present.length === 0) return nodes;
+  const gone = new Set(present);
+  const have = new Set(nodes.map(node => node.id));
+  const home = (node: PlanNode): string | undefined => {
+    for (let at: PlanNode | undefined = node; at; at = nodes.find(other => other.id === at!.parent)) {
+      if (legacyPathways[at.id]) return playbookNodeId(legacyPathways[at.id]);
+    }
+    return undefined;
+  };
+  const moved = nodes.filter(node => !gone.has(node.id)).flatMap((node): PlanNode[] => {
+    const target = home(node);
+    // only a direct child of an old card moves; deeper nodes stay with their parent
+    if (!target || !gone.has(node.parent ?? "")) return [node];
+    const toolCard = legacyTaskHomes[node.id];
+    const parent = toolCard && have.has(toolCard) ? toolCard : target;
+    const next = { ...node, parent };
+    return [next.kind === "task" ? { ...next, list: next.list ?? "progression" } : { ...next, kind: "task", list: "progression", classification: undefined, tree: undefined }];
+  });
+  const extras = legacyExtras.filter(extra => have.has(extra.parent) && !have.has(extra.id))
+    .map((extra): PlanNode => ({ ...makeNode(extra.id, extra.parent, extra.title, "task", extra.overview), list: extra.list ?? "progression" }));
+  return [...moved, ...extras];
+}
+
 const siteIds = new Set(catalogueNodes.map(node => node.id));
 
 export type VisiblePlanTree = Exclude<PlanTree, "resources">;
@@ -139,5 +226,10 @@ export function withCatalogue(plan: ProjectPlan): ProjectPlan {
   const subtools = subtoolNodes.filter(node =>
     !ids.has(node.id) && !existingSubtools.has(JSON.stringify([node.parent, node.title.toLowerCase()])),
   );
-  return { ...plan, nodes: [...nodes, ...initialNodes.filter(node => !ids.has(node.id)), ...subtools] };
+  const playbooks = playbookBooks.flatMap(book => ids.has(playbookNodeId(book.id)) ? [] : playbookCard(book));
+  const added = [...playbooks, ...initialNodes.filter(node => !ids.has(node.id)), ...subtools];
+  const rolled = rollLegacyPathways([...nodes, ...added]);
+  const live = new Set(rolled.map(node => node.id));
+  const tidy = rolled.map(node => node.needs.some(id => !live.has(id) && id in legacyPathways) ? { ...node, needs: node.needs.filter(id => !(id in legacyPathways)) } : node);
+  return { ...plan, nodes: tidy };
 }

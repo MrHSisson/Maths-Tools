@@ -2,7 +2,7 @@
 
 ## What this file is
 
-CLAUDE.md is read automatically by Claude Code at the start of every session. It holds the rules and a short **Rules checklist**, and it points to the reference files in `docs/reference/` that document every interface, type, export and convention in full, so no shared source files need to be read before starting work. **It is deliberately kept small** (a test caps its size): long reference goes in `docs/reference/`, not here. **The session workflow (start and end of a session, the record, the dashboard notes API, kickoffs) is in `AGENTS.md`: read it at the start and end of every session.**
+CLAUDE.md is read automatically by Claude Code at the start of every session. It holds the rules and a short **Rules checklist**, and it points to the reference files in `docs/reference/` that document every interface, type, export and convention in full, so no shared source files need to be read before starting work. **It is deliberately kept small** (a test caps its size): long reference goes in `docs/reference/`, not here. **The session workflow (start and end of a session, the record, kickoffs) is in `AGENTS.md`: read it at the start and end of every session.**
 
 ---
 
@@ -14,14 +14,15 @@ this table first; it tells you where to look and where to write.
 | Doc | Job | Read it when… |
 |---|---|---|
 | **`CLAUDE.md`** (this file) | The rules — conventions, the Rules checklist, the workflow, how to build a tool; and the index to the reference files. | Always (auto-loaded). The default answer to "how do I…". |
-| **`AGENTS.md`** | The workflow, for Claude Code and Codex alike: setup and checks, branches and merge order, the Handoff note, the end-of-session record (repo, dashboard, planner), the dashboard notes API and kickoffs. Read automatically by Codex. | **At the start and end of every session.** |
+| **`AGENTS.md`** | The workflow, for Claude Code and Codex alike: setup and checks, branches and merge order, the Handoff note, the end-of-session record (repo, project plan, planner) and kickoffs. Read automatically by Codex. | **At the start and end of every session.** |
+| **`docs/END_OF_SESSION.md`** | The short checklist for finishing a session: checks, repo record, plan, final message, what has been missed before. | **At the end of every session.** |
 | **`README.md`** | Human-facing project overview, tech stack, local setup. | First orientation; onboarding a person. |
-| **`docs/TASKS.md`** · **`docs/pathways/`** | The plan. Tasks: smaller to-dos (checks, consistency fixes, one-off jobs). Pathways: the larger developments, one file each (status, intention, progress, next steps; shown on the dashboard). **Never add a task, a pathway or a next step on your own: only when Harry asks, or after you suggest it in chat and he approves.** | **Start of a session** (what is open / what is being built). Update the task or pathway you moved at the end. The shape of a pathway file is in `docs/pathways/README.md`. |
+| **`docs/TASKS.md`** · **`docs/playbooks/`** | The plan. Tasks: small to-dos specific to one tool or sub-tool (checks, consistency fixes, one-off jobs), which now live on their tool's card in the Project plan; `docs/TASKS.md` keeps only the recurring jobs and a short done log. Playbooks: how we handle each essential chunk of the site, one file each (intention, decisions and rules, routines, For agents; a playbook's own to-do list is its **Actions**, on its one card in the Project plan; shown in the Project plan). **Never add a task, a playbook or a routine on your own: only when Harry asks, or after you suggest it in chat and he approves.** | **Start of a session** (what is open / what is being built). Update the task or playbook you moved at the end. The shape of a playbook file is in `docs/playbooks/README.md`. |
 | **`docs/BACKBENCH.md`** | Paused work (the Skills library) lifted out of the plan until readdressed. | Only when someone decides to pick the Skills library back up. |
 | **`docs/reference/*.md`** (see the index below) | The shared-library reference that used to live in this file: the `ToolShellProps` interface, question and working-step types, `TOOL_CONFIG` and Question Options, representations and diagram printing, Depth / Teach / lessons, ink / printables / Decision shell. | Before changing or building anything it covers: **read the one file the index below points to.** Its never/always rules are all in the Rules checklist below. |
-| **Tools dashboard** (`/admin`, Developing-tools mode) | The friendly, interactive overview of every tool: live / not live, what it has (Depth, lessons, Teach, developing picture, calibration…), pictures used, plus hand-written notes. **Read and written by both Harry and Claude.** | Overseeing the project; at the end of a session, update the notes for the tools you touched (see `AGENTS.md`). |
-| **`docs/FEATURES.md`** | Plain-language name and purpose of every feature (Whiteboard, Worked Example, Depth, instant reformat, the information (i), Smart Progressor…). Shown on the dashboard (Features). | Describing a feature to a person, or adding one: **add or update its entry in the same session you build it**, then run `npm run facts`. |
-| **`docs/HOW_A_TOOL_IS_BUILT.md`** | Plain-language overview of how the repo builds a tool: what is in a tool file, what each surrounding file is for and what to be aware of. Also shown on the dashboard (Developments → How a tool is built). | Orienting a person (or a fresh session) to the build; keep it true when a shared file is added or its rules change. |
+| **Project plan** (full screen, Developing-tools mode) | The friendly overview of every tool (live / not live, what it has, pictures used), the decks, the playbooks and tasks, and each card's Fixes and Progressions. It replaced the Tools dashboard (`/admin`, retired 2026-12-04). **Read and written by both Harry and Claude.** | Overseeing the project; at the end of a session, tick the to-dos you finished and add what you found (see `AGENTS.md`). |
+| **`docs/FEATURES.md`** | Plain-language name and purpose of every feature (Whiteboard, Worked Example, Depth, instant reformat, the information (i), Smart Progressor…). Shown in the Project plan (Features). | Describing a feature to a person, or adding one: **add or update its entry in the same session you build it**, then run `npm run facts`. |
+| **`docs/HOW_A_TOOL_IS_BUILT.md`** | Plain-language overview of how the repo builds a tool: what is in a tool file, what each surrounding file is for and what to be aware of. Also shown in the Project plan (Features → Build guide). | Orienting a person (or a fresh session) to the build; keep it true when a shared file is added or its rules change. |
 | **`docs/PATCH_NOTES.md`** (generated from `docs/patch-notes/`) · `docs/history/` | What each session shipped, newest first, split Maths / CS. The current file holds only the last few days; `docs/history/` holds older months. The fuller per-session record is the planner Build Log. | Seeing what was actually done — read only the top few entries. **Add a session file in `docs/patch-notes/` at the end of a session.** |
 | **`docs/architecture/CS_SHELL_PLAN.md`** | The `CSShell` architecture and its extraction stages. | Building or extending a CS tool. |
 | **`docs/architecture/DECISION_SHELL_PLAN.md`** | The `DecisionShell` architecture — network-native question generators (MST/TSP/CPA) on a shared representation library. | Building or extending a Decision Maths tool. |
@@ -46,7 +47,7 @@ A React/TypeScript/Vite app of interactive maths tools for teachers. Each tool h
 
 **Purpose:** build complete new tools end-to-end from a spec — writing all the code, registering the route, and pushing. The spec supplies the maths content.
 
-**Always consider three screen sizes — phone, tablet, laptop.** This is a standing rule, not a development pathway. Check by hand (headless Chromium is fine) at one representative size each, plus the in-betweens when something is fiddly:
+**Always consider three screen sizes — phone, tablet, laptop.** This is a standing rule, not a playbook. Check by hand (headless Chromium is fine) at one representative size each, plus the in-betweens when something is fiddly:
 
 | Size | Viewports to check | What it means |
 |---|---|---|
@@ -54,15 +55,15 @@ A React/TypeScript/Vite app of interactive maths tools for teachers. Each tool h
 | **Tablet** | 1180×820 and 1024×768 (landscape — the layout is designed for this), 820×1180 and 768×1024 (portrait: the phone's stacked arrangement, with a small "works best in landscape" note) | **The phone's interaction model, laid out landscape**: the same click-through start screens and fixed bottom action bar (with text labels) and touch targets ≥ 40px, but wider — picture beside question and steps (DecisionShell), 2-column worksheet cards and a wider column (ToolShell) — and **the Whiteboard stays** (phones have none). Chosen by `useLayoutMode()` (`src/shared/layoutMode.ts`): 641–1180px wide, or a touch-first device (`pointer: coarse`) up to 1400px (an iPad Pro in landscape). Both shells read it; tools add nothing. |
 | **Laptop** | 1366×768 (and 1920×1080) | The working area is about one screen tall (`STAGE_H` for Decision tools). Short screens (≤820px high) get tighter spacing. |
 
-Spacing and sizes are chosen for these three; do not add a fourth special case without a reason.
+Spacing and sizes are chosen for these three; do not add a fourth special case without a reason. The decisions and the checking routine are in `docs/playbooks/viewports.md`.
 
 **"View as" (landing page menu).** The burger menu at the top right of the landing page holds **View as: Auto | Mobile | Tablet | Desktop** (stored per device by `setViewOverride` in `src/shared/layoutMode.ts`, read by `useLayoutMode()`, so every shell, sandbox and diagram split honours it) and the **Developing tools** switch (password-protected). It changes the layout *logic*; CSS keyed to the real window width (Tailwind `lg:` etc.) still follows the actual window. New device-wide settings go in this menu. Never read `window.matchMedia("(max-width: 640px)")` directly in a tool or shell: use `useLayoutMode()`.
 
-**In-development work** — what's unfinished, whether behind Developing-tools mode (`enabled: false` tools, lessons and Teach decks, the Technique Library, Grapher Lab) (the Skill Library is simply `enabled: false`) — is tracked as a pathway in `docs/pathways/` (large developments) or a task in `docs/TASKS.md` (smaller jobs). Read the relevant one when picking up feature work; keep its status and progress current as work lands.
+**In-development work** — what's unfinished, whether behind Developing-tools mode (`enabled: false` tools, lessons and Teach decks, the Technique Library, Grapher Lab) (the Skill Library is simply `enabled: false`) — is tracked on a card in the Project plan (a fix or a progression), in a playbook in `docs/playbooks/` (decisions, rules and routines for a chunk of the site) or as a task in `docs/TASKS.md` (smaller jobs). Read the relevant one when picking up feature work; keep its status and progress current as work lands.
 
 **Terminology** — the canonical name for every element (tool, sub-tool, strand, grain, technique, step, skill, deck, QO, …) is in `docs/GLOSSARY.md`. Use those names when discussing or documenting changes.
 
-**Session history** — what each session shipped is in `docs/PATCH_NOTES.md` (Maths and Computer Science strands, newest first); `AGENTS.md` says how to add an entry. `docs/TASKS.md` and `docs/pathways/` are the plan.
+**Session history** — what each session shipped is in `docs/PATCH_NOTES.md` (Maths and Computer Science strands, newest first); `AGENTS.md` says how to add an entry. `docs/TASKS.md` and `docs/playbooks/` are the plan.
 
 ---
 
@@ -76,7 +77,7 @@ default `"GCSE Maths"`; A-Level strands — Pure, Decision — set `subject: 'A-
 |---|---|---|
 | **Tools** | `src/tools/{Generators,Number,Algebra,Proportion,Geometry,TeacherTools,Interactive}` + root | `src/tools/ComputerScience/` |
 | **Shell / how to build** | `ToolShell` (`src/shared/`) — see `docs/reference/toolshell.md` | `CSShell` (`src/shared/cs/`) — a *separate* revision-tool shell; see `docs/architecture/CS_SHELL_PLAN.md` |
-| **Further developments** | `docs/pathways/` and `docs/TASKS.md` | `docs/architecture/CS_SHELL_PLAN.md` (the shell architecture) |
+| **Further developments** | `docs/playbooks/` and `docs/TASKS.md` | `docs/architecture/CS_SHELL_PLAN.md` (the shell architecture) |
 
 The two shells are deliberately separate: `ToolShell` is for **question generators**
 (Whiteboard / Worked Example / Worksheet); `CSShell` is for **knowledge/revision tools**

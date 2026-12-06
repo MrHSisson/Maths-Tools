@@ -1,6 +1,7 @@
 import { Suspense, lazy, useState, useEffect, useRef, useMemo, type ReactNode } from "react";
 import { useDevMode } from "../devMode";
-import { RefreshCw, Eye, Home, Menu, X } from "lucide-react";
+import { RefreshCw, Eye, Home, Menu, X, ChevronLeft } from "lucide-react";
+import { homeTarget } from "./homeTarget";
 import type { DifficultyLevel, AnyQuestion, WorkingStep, ToolConfig, InfoSection, PrintMode, QOSnapshot, ToolShellDefaults } from "./types";
 import { PAGE_BG, getQuestionBg, getStepBg } from "./colors";
 import { commonPrompt, withoutPrompt } from "./prompts";
@@ -885,12 +886,13 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   // hamburger menu, just sized down (compact=true) for the narrow layout's
   // tighter chrome. One definition so a future change to the header (a new
   // menu item, an info-modal tweak) can't land in one layout and not the other.
+  const home = homeTarget();
   const renderNavBar = (compact: boolean, title?: string, crumbs?: Array<{ label: string; onClick: () => void }>) => (
     <div id="tool-nav-bar" className="bg-blue-900 shadow-lg">
       <StatusBarTint barId="tool-nav-bar" />
       <div className={compact ? "px-2 py-1.5 flex justify-between items-center gap-2" : "max-w-6xl mx-auto px-8 py-4 flex justify-between items-center"}>
-        <button onClick={() => { window.location.href = "/"; }} className={compact ? "flex items-center gap-1.5 text-white hover:bg-blue-800 px-2.5 py-1.5 rounded-lg transition-colors" : "flex items-center gap-2 text-white hover:bg-blue-800 px-4 py-2 rounded-lg transition-colors"}>
-          <Home size={compact ? 20 : 24} />{!compact && <span className="font-semibold text-lg">Home</span>}
+        <button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} className={compact ? "flex items-center gap-1.5 text-white hover:bg-blue-800 px-2.5 py-1.5 rounded-lg transition-colors" : "flex items-center gap-2 text-white hover:bg-blue-800 px-4 py-2 rounded-lg transition-colors"}>
+          {home.hub ? <ChevronLeft size={compact ? 20 : 24} /> : <Home size={compact ? 20 : 24} />}{!compact && <span className="font-semibold text-lg">{home.label}</span>}
         </button>
         {compact && title && (
           <div className="flex-1 min-w-0 text-center leading-tight">

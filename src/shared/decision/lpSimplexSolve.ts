@@ -4,7 +4,7 @@
 // column and numbers every row it writes (R5 = R1 + 8 × R6).
 import type { DecisionProblem, LpRow, SolveStep, SxBlock, SxTabView } from "./types";
 import { type Fr, fr, fadd, fneg } from "./dim";
-import { type Run, type Tab, type Iter, pivotColumn, readTab, runSpec, valueCol } from "./lpSimplex";
+import { type Run, type Tab, type Iter, iterate, pivotColumn, readTab, runSpec, valueCol } from "./lpSimplex";
 import { type SxData, termsTex, varNames } from "./lpSimplexGen";
 import { wholeAnalysis } from "./lpSimplexWhole";
 import { list, cap } from "./lpGen";
@@ -185,7 +185,12 @@ function iterationSteps(d: SxData, run: Run, k: number, ids: number[][], push: (
     push(`The pivot is given: ${mt(it.pivot)}, in the $${cols[it.col - 1]}$ column and row ${it.row + 1}. Divide the pivot row by the pivot first.`, [tabBlock(run, k, d, ids, { pivot: [it.row, it.col] })], 1);
   } else if (it.start) {
     const neg = t.rows.slice(1).findIndex((r) => r[vc][0] < 0) + 1;
-    push(`A right-hand side is negative (${mt(t.rows[neg][vc])}), so the origin is not a feasible start. In that row choose a negative entry that makes every right-hand side positive.`, [tabBlock(run, k, d, ids, { pivot: [it.row, it.col] })], 1);
+    push(`A right-hand side is negative (${mt(t.rows[neg][vc])}), so the origin (every variable 0) is not a feasible start: that slack variable would have to be negative. Pivot in that row to fix it. The pivot must be a negative entry, because dividing the row by it turns the negative right-hand side positive (a positive entry would leave it negative).`, [tabBlock(run, k, d, ids, { pivot: [it.row, it.col] })], 1);
+    // every negative entry in the row would fix that row, but a column that pushes another right-hand side below 0 only moves the problem: test each
+    const row = it.row;
+    const tests = cols.map((_, c) => c + 1).filter((j) => t.rows[row][j][0] < 0).map((j) => { const rhs = iterate(t, row, j).to.rows.slice(1).map((r) => r[vc]); return { j, rhs, ok: rhs.every((v) => v[0] >= 0) }; });
+    const picked = tests.filter((x) => x.ok);
+    push(`Test each negative entry in row ${row + 1}: pivot there and see what the right-hand sides become. Choose a column where every right-hand side is at least 0.${picked.length > 1 ? " More than one works, and any of them gives a feasible start. We take the first." : ""}`, [rowsOf(...tests.map((x) => T(`${cols[x.j - 1]}\text{ column } (${frTex(t.rows[row][x.j])}):\quad ${x.rhs.map((v) => frTex(v)).join(",\ ")}\quad ${x.ok ? "\checkmark" : "\times"}`)))], 1);
   } else {
     const col = it.col;
     const tiedCols = cols.filter((_, c) => c + 1 !== col && t.rows[0][c + 1][0] * t.rows[0][col][1] === t.rows[0][col][0] * t.rows[0][c + 1][1]);
@@ -334,6 +339,9 @@ export function solveSimplex(p: DecisionProblem): SolveStep[] {
       push("Read the value of every variable from the value column: a variable in a unit column takes the value in its row, every other variable is 0.", [rowsOf(...readRows(d, run, run.final).values)], 1);
     }
     wholeSteps(d, run, push);
+  } else if (d.kind === "feasible" || d.kind === "feasiblePlus") {
+    setupSteps(d, run, ids, push);
+    for (let k = 0; k < d.at; k++) iterationSteps(d, run, k, ids, push, k === d.at - 1);
   } else if (d.kind === "pivot") {
     const k = d.at;
     if (run.iters[k]) iterationSteps(d, run, k, ids, push, true, !!d.pivotGiven);
@@ -384,7 +392,7 @@ function storyTable(d: SxData): SxTabView {
 export function questionBlocks(p: DecisionProblem): SxBlock[] {
   const d = p.sx;
   if (!d) return [];
-  if (d.kind === "setup" || d.kind === "solve" || d.kind === "practical") return d.table && d.story ? [storyTable(d)] : [];
+  if (d.kind === "setup" || d.kind === "solve" || d.kind === "practical" || d.kind === "feasible" || d.kind === "feasiblePlus") return d.table && d.story ? [storyTable(d)] : [];
   const run = runSpec(d.spec);
   const tb = tabBlock(run, d.kind === "reverse" ? 0 : Math.min(d.at, run.tabs.length - 1), d, rowIds(run));
   return d.kind === "interpret" && d.table && d.story ? [storyTable(d), tb] : [tb];

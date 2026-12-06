@@ -31,6 +31,40 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-05 — Pathways become Playbooks
+
+- A playbook is where we write down how we handle one essential chunk of the site: its intention, the decisions and rules we have made, and the routines we follow. Concrete work (a fix or a progression) belongs on a card in the Project plan, not in a playbook.
+- `docs/pathways/` is now `docs/playbooks/`, with a new README describing the shape (Intention, Decisions and rules, Routines, Tasks, Where to read more). The existing files keep their old Status, Progress and Next steps until each is rewritten; the two done ones (`delivery-workflow`, `question-options-one-look`) are deleted.
+- The Project plan's Pathways view is now **Playbooks**: the playbooks read from the docs, each opening to its sections, above the existing playbook cards.
+- First new playbook: **Viewports** (`docs/playbooks/viewports.md`), the three-size rule's decisions and a first-draft checking routine. The rule itself stays in `CLAUDE.md`.
+- Playbooks are written in plain language at the top (a smart 15-year-old can read it) with the detail in a **For agents** section that the Playbooks view folds away. Viewports is the first one written that way.
+- Decided: Saved questions and printing are one playbook.
+- Not done yet: merging the old pathways into the planned set of playbooks, moving their Next steps onto cards, writing the routines (the exam-generator one first) and splitting the long tasks.
+- Each playbook has a Stage (established, developing, conceptual) and the Playbooks page groups by it.
+- All 21 pathway files are merged into 15 playbooks (Decks, Exam-style questions, Further Discrete, Further Mechanics, Student Revision, Saved questions and printing, Question Options selector, Project plan, Worked solutions and techniques, Building a tool, Pictures, Depth, Smart Progressor, Viewports, Ideas), each with a plain top and a folded For agents section that keeps the full older notes. The Playbooks page shows each playbook's purpose and task count on its closed row.
+- Each playbook now has one card in the Project plan (`playbook:<id>`): its fixes and progressions live there, and the Playbooks page opens the card. The separate Rollouts list and the old Playbook cards tree are gone: each rollout sits inside the playbook that owns it (Student Revision, Exam-style questions, Further Discrete, Further Mechanics). The old pathway cards were rolled into their playbook cards, and each playbook's Tasks section moved onto its card.
+- Reclassified: a task is small and about one tool, so the old pathway tasks that were about one tool moved onto that tool's card (Critical Path exam practice, Mixed Strategies, Significant Figures Depth), a few tool-level items from the old notes were added to their tool cards (Critical Path exam chains, Linear Programming class trial and roadmap, Work, Energy and Power calibration), and the playbook cards keep only across-the-board items. `docs/TASKS.md` stays, and its dead Dashboard Review entry is gone.
+- Plan fixes: Add task on the Tasks tab now asks for a card; a playbook card shows its intention, then its fixes, progressions and rollouts, with the rules and routines folded below; no Edit on a playbook card; the back link names where you came from; each playbook row shows chapters ticked; the Tasks tab has Fix / Progression / Waiting on Harry filters and Group by card; a task can be marked Waiting on Harry; a rollout chapter opens its chapter card; two people saving at once now keep both edits (the second save is merged on top of the first). Existing tasks were sorted into Fixes and Progressions and the old open `docs/TASKS.md` entries moved onto cards; `docs/TASKS.md` keeps only the recurring jobs and the done log.
+
+- Project plan card layout redesigned: Fixes, Progressions, Sub-tree, Rollouts, Has and Decisions are flat sections folded by a chevron, with a small + button instead of a text link; the progress bars and count text in the headers are gone, and empty lists start folded.
+- Task action menus (the ⋯ on a task) open fixed to the screen and flip upward near the bottom, so they no longer fall off; an empty Fixes, Progressions or Sub-tree shows a placeholder line when opened.
+- The Depth playbook card has a Rollouts section again: "Depth banks" lists every live question-generator tool and ticks the ones that have a Depth bank (read from the tools themselves, so it ticks itself as banks land), with a progress bar.
+- Card sections (Fixes, Progressions, Sub-tree, Rollouts, Has, Decisions) each sit in their own container directly on the page (the card itself no longer has a box around it), and rollouts are plainer: one row per rollout with its bar, its chapters or tools listed underneath with no boxes inside boxes (Depth banks list in two columns when there is room).
+- Playbook and tool cards no longer start with seeded fixes and progressions: the playbook seeds are empty and only three specific carried-over items remain (Critical Path exam chains onto the parts library, and the two Standard Form decisions); the vague "check on mobile" and "do more of X" items are gone from the code.
+- Terminology: a **task** is a small to-do specific to one tool or sub-tool (on its card, split into fixes and progressions); a playbook's own to-do list is its **Actions** (also fixes and progressions). A playbook card shows one Actions section; the Tasks tab and its Add task picker now cover tool cards only. Glossary, playbooks README, CLAUDE.md and AGENTS.md use the same words.
+Agent: Claude Code
+Notes: Build Log block not yet written (planner tools unavailable this session)
+
+## 2026-12-05 — Back links
+
+- Browser Back inside a hub now steps back: opening a chapter on Decision Maths or Further Mechanics (DA, DB…) is a step in the history, so Back goes to the hub's front page, not the landing page. The hub's own back arrow does the same.
+- A Decision or Further Mechanics tool's top-left button now reads "Decision Maths" (or "Further Mechanics") with a back arrow and returns to the hub on the chapter it was opened from. Other tools keep Home.
+- Coming back to the landing page keeps the tab you were on (A-Level, Computer Science…) for the rest of the visit.
+- Not done: the other pages with their own Home button (sandboxes, Computer Science, Teacher Tools), the deck gallery folders and the Project plan panel history.
+
+Agent: Claude Code
+Notes: Build Log block not yet written (planner tools unavailable this session)
+
 ## 2026-12-04 — Simplex print: the page is the working space
 
 - Printed Simplex questions (all sub-tools, including Non-standard problems) now put the question and any tableau or table in a white card at the top of the page, over a full-page dotted working area, instead of a fixed-height box under them.
@@ -41,6 +75,57 @@ Keep the split even when a session only touches one.
 
 Agent: Claude Code
 Notes: One question to an A4 page, checked as a PDF (six questions gave six pages).
+
+## 2026-12-04 — Simplex: Make It Feasible stages, and a clearer first pivot
+
+Branch `claude/zen-dijkstra-u6n644`. Area: `src/shared/decision/lpSimplexGen.ts`, `lpSimplexSolve.ts`, `src/tools/Decision/SimplexAlgorithm.tsx`, `SimplexRoadmap.tsx`, `src/tests/lpSimplex.test.ts`, `simplexPrint.test.ts`.
+
+- **Non-standard problems, Work Through:** the old choices (To The Optimum, First Pivot, Set Up Only) are replaced by **To The Optimum**, **Make It Feasible** (set up the tableau, then the pivot that makes every right-hand side non-negative) and **Make It Feasible, Then One Pivot**. Set Up Only stopped at a tableau that was not a feasible start, so it is gone from this sub-tool.
+- **Only where required:** the stages are offered only when the start needs a pivot: a ≥ constraint at Level 2, an equality at Level 3 (either way: split into two inequalities has a ≥ half with a negative right-hand side, kept as a row has no slack variable), and a lower bound at Level 1 only when kept as a constraint (Method). With Substitute, or a minimise alone, the option is not shown. The generator never draws a start that is already feasible for these stages.
+- **A clearer first pivot:** the working says why the origin is not feasible, why the pivot must be a negative entry in that row, and tests every negative entry in the row (the right-hand sides each would give, ticked or crossed), noting that more than one can work.
+- **Method buttons are worded per level:** Level 1 says Substitute (Y = y − 4) or Keep As A Constraint (−y ≤ −4); Level 3 says Split Into Two Inequalities or Keep As A Row, since an equality is never substituted.
+- **Option audit (every option checked against the generator by drawing questions):** Is it practical? Wording offered a situation at Level 1, where none is ever drawn, so it is now Levels 2 and 3 only. Limit Types did nothing unless a situation was ticked, so it now shows only then. Wording and Limit Types did nothing on Solve with One Iteration, so Solve has its own pair (`sxContextS`, `sxHardS`) shown only when working to the optimum; Set up the tableau keeps its own. Old links to Solve's Wording or Limit Types fall back to the default.
+- **A small Non-standard problem:** a new Size option on Non-standard problems at Levels 2 and 3 (2 × 2 or 3 × 3, default 2 × 2). Before, a ≥ constraint or an equality was always three variables and four constraints. Two variables is built for a ≥ constraint and for an equality split into two inequalities; a minimise (its best plan uses one variable, so one iteration) and an equality kept as a row cannot be built that small and stay 3 × 3, which the option's info says. The form is now drawn in the tool, not the generator, so "minimise, ≥ constraint" ticked together draws both evenly (it drew the minimise about 1 time in 8 before).
+- **Is it practical? is now two levels (Harry's design).** Level 1: two variables (always 2 × 2), the points around the optimum tested (Method defaults to Test The Nearby Points); rounding down is never the best plan, so the check is needed every time (the old Level 1, where rounding down was best, was redundant after the introduction). Level 2: three variables, or four as the extension (Size 3 × 3 or 4 × 4*), rounding down and then the room left (Method defaults to Round Down And Add); rounding to the nearest always breaks a limit. Both Methods stay available at both levels. Being given the inequalities or forming them from a situation is now the Wording option at either level (default inequalities; a 4 × 4 is always inequalities), where before Level 2 was a situation by default. The tool draws the size itself, so a 3 × 3 and a 4 × 4 ticked together are drawn evenly (the 4 × 4, always accepted, used to crowd out a 3 × 3 that needed a situation). Old links to Level 3 fall back to Level 2.
+- **One Linear Programming roadmap page, data-driven.** `/lp-roadmap` (Developing-tools) is now the whole section on one page: Formulating, Graphical and the simplex algorithm as three collapsible parts, each made of topics, each topic made of steps with a tick on every one (one per level, or per piece of practice), and a count on each topic, part and the whole page. A step opens the tool on the right sub-tool, level and option, or a deck (ticked as viewed). The ticks stay on the device; a tick on a whole stage in the old page carries over to every step of that topic. About this topic (what it does, what students can do, what it builds towards) is folded under each topic. The page is shared code (`src/shared/roadmap/`) driven by one data file (`src/roadmaps/linearProgramming.ts`), so another section is a new data file. The tool file is renamed `LinearProgrammingRoadmap.tsx` and the entry is "Linear Programming Roadmap". Textbook exercises 4A and 4B now sit with the Formulating and Graphical parts.
+- **A test of the roadmap's links** (`roadmap.test.ts`): every step opens a real sub-tool and level, every option in its link exists for that sub-tool and has that value, and the tool makes a question from it. It caught that the old roadmap's two lower-bound links set `sxForms=lower`, an option that does not exist at Level 1 (the shell ignored it, so they worked by luck); both are fixed.
+- **Deliberately not done:** a smaller size for Set up, Solve and Is it practical? at Levels 2 and 3 (three variables defines those levels); the Pivot Given option for the first pivot (it went with First Pivot); the dual-simplex ratio rule for choosing among several working columns; the planner, dashboard notes and Build Log (not updated in this session).
+
+- Linear Programming roadmap redesigned for students: one calm column with every step in series down a rail (tick on the rail, next step marked and offered at the top), only the part the student is up to open, each topic's detail behind its (i), teacher notes folded away at the bottom.
+
+Agent: Claude Code
+Notes: Build Log block not yet written.
+
+## 2026-12-04 — Project plan: full screen is the dashboard's layout
+
+- Full screen now has a left menu (Site, Pathways, Tasks, Features, Decks), the list in the middle and the open card beside it, instead of one centred column.
+- Features is the full tools matrix and Decks is the decks overview, both only in full screen. Choosing a tool in the matrix opens its card beside the Site tree.
+- The side panel and full screen are one panel in two shapes: expanding keeps the list you were on and the card you had open, and returning to the side panel does the same.
+- The side panel stays the quick one: Now, tasks and the card.
+
+Agent: Claude Code
+Notes: Build Log block not yet written (planner tools unavailable this session)
+
+## 2026-12-04 — Project plan: cards hold Fixes and Progressions, Now replaces Pinned, review requests removed
+
+- A card now has two lists, **Fixes** (something wrong here) and **Progressions** (something to build or improve here), each with its own tick progress and its own "Add" button. A task with no list (every existing one) shows under Progressions. A task's menu can move it to the other list.
+- A sub-tool card is the lowest level: it has the two lists and no sub-tree, and "Add branch" is not offered. A tool or area card shows how many fixes and progressions are open in all the cards below it.
+- In a sub-tool the panel opens that sub-tool's own card (tab "This sub-tool"), so what you add belongs to it.
+- The front view of the Site and Pathways trees starts with **Now**: the cards and tasks you have put on it (the card menu's Pin, and "Put on Now" in a task's menu).
+- Review requests are gone: the Reviews view, the card menu entry and the data. A plan that still carries them is accepted and they are dropped on the next save.
+
+Agent: Claude Code
+Notes: Build Log block not yet written (planner tools unavailable this session)
+
+## 2026-12-04 — The Tools dashboard is retired; the Project plan replaces it
+
+- `/admin` no longer shows the dashboard: an old bookmark opens the Project plan. The "Tools dashboard" link is gone from the Developing tools menu.
+- Its tools matrix, feature tracker and guides are the Project plan's Features view, its decks overview is the Decks view, and pathways and tasks are the Pathways and Tasks views (all in full screen).
+- The per-tool Review status and written notes are deleted, at Harry's request: the notes service (`api/tool-notes.ts`, `api/_notes.ts`) and the notes code are removed. The stored `tool-notes.json` file in the Blob store was not read or deleted from here and can be removed in Vercel. What needs doing about a tool is a fix or a progression on its card. The matrix lost its "Reviewed" column. The tool-facts tests moved to `toolFacts.test.ts`.
+- The docs (`AGENTS.md`, `CLAUDE.md`, `docs/END_OF_SESSION.md`) now say the Project plan, not the dashboard, and no longer ask for dashboard notes at the end of a session.
+
+Agent: Claude Code
+Notes: Build Log block not yet written (planner tools unavailable this session)
 
 ## 2026-12-03 — Simplex decks: ideas first, working kept
 

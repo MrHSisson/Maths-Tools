@@ -1,5 +1,5 @@
 // Critical Path Analysis is being split from one tool (26 sub-tools) into four skill tools by specification statement, with the
-// multi-part exam chains opened from the Decision Maths hub (docs/pathways/critical-path-split.md). This is the one map of where each old
+// multi-part exam chains opened from the Decision Maths hub (docs/playbooks/further-discrete.md). This is the one map of where each old
 // sub-tool lives, and the redirect that keeps every old `/critical-path?tool=…` link (saved lists, printed sheets, the hub) opening the right
 // tool and tab. Pure data and functions: no React, so tests and the router can both use it.
 

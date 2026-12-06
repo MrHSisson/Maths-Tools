@@ -153,7 +153,7 @@ export const CATEGORIES: CategoryMeta[] = [
       { hub: 'decision-overview', id: 'lp-formulate', path: '/lp-formulate', name: 'Formulating Linear Programmes', description: 'Turn a situation into a constraint: resource use and direct comparisons, written in whole numbers and lowest terms, with the working built line by line (AQA 7367 DD1)', load: () => import('./tools/Decision/FormulatingLP') },
       { hub: 'decision-overview', id: 'lp-simplex', path: '/lp-simplex', name: 'The Simplex Algorithm', description: 'Set up a tableau, choose the pivot, solve a problem to its optimum and read a tableau, in exact fractions with the row operations shown (AQA 7367 DD3, DD4)', load: () => import('./tools/Decision/SimplexAlgorithm') },
       { hub: 'decision-overview', id: 'lp-graphical', path: '/lp-graphical', name: 'Graphical Linear Programming', description: 'Draw the feasible region of a linear programming problem: plot each constraint, shade out the unwanted side, label the region and find its vertices exactly (AQA 7367 DD2)', enabled: false, load: () => import('./tools/Decision/GraphicalLP') },
-      { hub: 'decision-overview', id: 'lp-roadmap', path: '/lp-roadmap', name: 'Simplex Roadmap', description: 'The route through the simplex tools for a class, stage by stage: what students can do, the practice to run (each button opens the tool on the right sub-tool and level), the deck, and the textbook stop-offs', enabled: false, load: () => import('./tools/Decision/SimplexRoadmap') },
+      { hub: 'decision-overview', id: 'lp-roadmap', path: '/lp-roadmap', name: 'Linear Programming Roadmap', description: 'The whole Linear Programming section on one page for a class: formulating, graphical and simplex, each with its topics and a tick on every step (one per level), each step opening the tool on the right sub-tool and level, with the decks and the textbook stop-offs', enabled: false, load: () => import('./tools/Decision/LinearProgrammingRoadmap') },
     ],
   },
   {
@@ -205,9 +205,9 @@ export const CATEGORIES: CategoryMeta[] = [
 
 export const ALL_TOOLS: ToolMeta[] = CATEGORIES.flatMap((c) => c.tools);
 
-/** Routes that are not tools: the dashboard and the technique previews. Never on the landing page; reachable by address. */
+/** Routes that are not tools: the old dashboard address (it opens the Project plan) and the technique previews. Never on the landing page; reachable by address. */
 export const PAGES: ToolMeta[] = [
-  { id: 'admin', path: '/admin', name: 'Tools dashboard', description: 'Developing-tools dashboard: every tool, what it has, and the notes on what we want to change', load: () => import('./admin/AdminPage') },
+  { id: 'admin', path: '/admin', name: 'Tools dashboard (moved)', description: 'The old address of the dashboard, now the full-screen Project plan: opens the plan', load: () => import('./projectPlan/OldDashboard') },
   { id: 'technique-preview-quadratic-formula', path: '/techniques/quadratic-formula', name: 'Technique Preview — Quadratic Formula', description: 'A real tool page built around the quadraticFormulaSteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/QuadraticFormulaPreview') },
   { id: 'technique-preview-solving-a-linear-equation', path: '/techniques/solving-a-linear-equation', name: 'Technique Preview — Solving a Linear Equation', description: 'A real tool page built around the solveLinearEquationSteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/SolveLinearEquationPreview') },
   { id: 'technique-preview-reading-roots-from-factors', path: '/techniques/reading-roots-from-factors', name: 'Technique Preview — Reading Roots from Factors', description: 'A real tool page built around the solveFactorsSteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/SolveFactorsPreview') },

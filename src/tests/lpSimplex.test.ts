@@ -8,6 +8,7 @@ import { generateSimplex, nice, BUDGET, type SxKind, type SxOptions } from "../s
 import { solveSimplex, questionBlocks } from "../shared/decision/lpSimplexSolve";
 import type { DecisionProblem, SxBlock } from "../shared/decision/types";
 import { withSeededRandom } from "./seededRandom";
+import { __seed } from "../tools/Decision/SimplexAlgorithm";
 
 /** the best value of the question's own objective by trying every vertex (n variables: every choice of n tight constraints from the limits and the lower bounds) */
 function brute(sp: SxSpec): number {
@@ -497,5 +498,78 @@ describe("maths in the working is typeset", () => {
       }
       expect(outside(p.prompt), p.prompt).not.toMatch(/\bs_|\bs\d/);
     }
+  });
+});
+
+describe("Make it feasible (Non-standard problems)", () => {
+  const stages: Array<[SxKind, string]> = [["feasible", "feasible start"], ["feasiblePlus", "one more iteration"]];
+  for (const [kind] of stages) for (const [level, extra] of [[2, { forms: ["ge"] }], [1, { forms: ["lower"], method: "rows" }], [3, { forms: ["eq"], method: "rows" }], [3, { forms: ["eq"], method: "substitute" }]] as Array<[number, Partial<SxOptions>]>) {
+    it(`${kind} at Level ${level} is only asked of a start that needs a pivot, and ends at the right tableau`, () => {
+      withSeededRandom(11, () => {
+        for (let i = 0; i < 15; i++) {
+          const q = generateSimplex(level, OPT(kind, { nonStandard: true, ...extra }));
+          const run = runSpec(q.data.spec);
+          const starts = run.iters.filter((x) => x.start).length;
+          expect(starts).toBeGreaterThan(0);
+          expect(q.data.at).toBe(starts + (kind === "feasiblePlus" ? 1 : 0));
+          const steps = solveSimplex({ kind: "", level, sx: q.data, prompt: q.prompt, answer: { text: q.answerText }, matrixMode: "off" } as unknown as DecisionProblem);
+          expect(steps.length).toBeGreaterThan(0);
+          // the tableau the working ends at has no negative right-hand side
+          const end = run.tabs[q.data.at];
+          expect(end.rows.slice(1).every((r) => r[r.length - 1][0] >= 0)).toBe(true);
+        }
+      });
+    });
+  }
+  it("a start that needs no pivot (a minimise) is never drawn for it", () => {
+    withSeededRandom(5, () => {
+      for (let i = 0; i < 30; i++) expect(generateSimplex(2, OPT("feasible", { nonStandard: true, forms: ["min", "ge"] })).data.startForm).toBe("ge");
+    });
+  });
+});
+
+describe("Non-standard problems: a small problem", () => {
+  const size = (level: number, options: Record<string, string>): string => { const d = __seed.generate(level, { subTool: "forms", options } as never).sx!; return `${d.spec.c.length}v/${d.spec.cons.length}c`; };
+  it("Levels 2 and 3 default to two variables and three constraints where that can be built, and 3 × 3 is one tick away", () => {
+    withSeededRandom(21, () => {
+      for (let i = 0; i < 12; i++) {
+        expect(size(2, { sxForms: "ge" })).toBe("2v/3c");
+        expect(size(2, { sxForms: "ge", sxSizeF: "3x3" })).toBe("3v/4c");
+        expect(size(3, {})).toBe("2v/3c");
+        expect(size(3, { sxSizeF: "3x3" })).toBe("3v/4c");
+        expect(size(2, { sxForms: "ge", sxStage2: "feasible" })).toBe("2v/3c");
+        expect(size(2, { sxForms: "ge", sxStage2: "plus", sxCtxF: "story" })).toMatch(/^2v\/(3|2)c$/);
+        // a minimise and an equality kept as a row cannot be built that small, so they stay three variables whatever size is ticked
+        expect(size(2, { sxForms: "min" })).toBe("3v/3c");
+        expect(size(3, { sxMethod: "rows" })).toBe("3v/4c");
+      }
+    });
+  });
+});
+
+describe("Is it practical? has two levels", () => {
+  const draw = (level: number, options: Record<string, string>) => { const d = __seed.generate(level, { subTool: "practical", options } as never).sx!; return { d, w: wholeAnalysis(d.spec, runSpec(d.spec)) }; };
+  it("Level 1 is 2 × 2 and rounding down is never the best plan; Level 2 is three or four variables and rounding to the nearest breaks a limit", () => {
+    withSeededRandom(31, () => {
+      expect(__seed.subTools.find((t) => t.key === "practical")?.levels).toBe(2);
+      for (let i = 0; i < 15; i++) {
+        const a = draw(1, {});
+        expect(a.d.spec.c.length).toBe(2);
+        expect(a.w.best.pt.join()).not.toBe(a.w.down.pt.join());
+        const b = draw(2, { sxSize: "3x3,4x4" });
+        expect([3, 4]).toContain(b.d.spec.c.length);
+        expect(b.w.nearest.ok).toBe(false);
+      }
+    });
+  });
+  it("being given the inequalities or forming them from a situation is an option at either level, and a 4 × 4 is always inequalities", () => {
+    withSeededRandom(32, () => {
+      for (let i = 0; i < 10; i++) {
+        expect(draw(1, { sxCtxP: "story" }).d.story).toBeDefined();
+        expect(draw(1, {}).d.story).toBeUndefined();
+        expect(draw(2, { sxCtxP: "story" }).d.story).toBeDefined();
+        expect(draw(2, { sxSize: "4x4", sxCtxP: "story" }).d.story).toBeUndefined();
+      }
+    });
   });
 });

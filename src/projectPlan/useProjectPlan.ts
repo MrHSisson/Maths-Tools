@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { withCatalogue } from "./catalogue";
 import { isProjectPlan, type ProjectPlan } from "../../api/_projectPlan";
+import { mergeEdit } from "./mergePlan";
 
 import { refreshDevMode } from "../devMode";
 
@@ -10,7 +11,7 @@ async function request(init: RequestInit = {}): Promise<ProjectPlan> {
   const result: unknown = await response.json().catch(() => null);
   if (!response.ok || !isProjectPlan(result)) {
     const error = result as { error?: string } | null;
-    throw new Error(error?.error ?? "Could not reach the shared project plan.");
+    throw Object.assign(new Error(error?.error ?? "Could not reach the shared project plan."), { status: response.status });
   }
   return withCatalogue(result);
 }
@@ -21,6 +22,8 @@ export function useProjectPlan(open: boolean) {
   const [saving, setSaving] = useState(false);
   const [loadError, setLoadError] = useState("");
   const writing = useRef(false);
+  const current = useRef<ProjectPlan>();
+  current.current = plan;
 
   const refresh = useCallback(async (signal?: AbortSignal) => {
     if (writing.current) return;
@@ -60,7 +63,17 @@ export function useProjectPlan(open: boolean) {
     setSaveError("");
     let saved = false;
     try {
-      const result = await request({ method: "POST", body: JSON.stringify(next) });
+      let result: ProjectPlan;
+      try {
+        result = await request({ method: "POST", body: JSON.stringify(next) });
+      } catch (error) {
+        // someone else saved first: put this edit on top of their version and try once more
+        if ((error as { status?: number }).status !== 409 || !current.current) throw error;
+        const latest = await request();
+        const merged = mergeEdit(current.current, next, latest);
+        if (!isProjectPlan(merged)) throw new Error("Someone else changed the plan at the same moment. Reload and try again.");
+        result = await request({ method: "POST", body: JSON.stringify(merged) });
+      }
       setPlan(result);
       saved = true;
     } catch (error) {

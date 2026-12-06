@@ -11,7 +11,7 @@
 **Companion documents:**
 - `docs/architecture/MECHANICS_DIAGRAMS_PLAN.md`: how every picture is drawn (read before any sub-tool that needs a diagram).
 - `specs/dimensional-analysis.md` and `src/tools/FurtherMechanics/DimensionalAnalysis.tsx`: the pilot of this route, built on `DecisionShell`. **Read both before writing any code**; they show how a Further Mechanics tool is structured, how the options and exam chains work and how the tests re-derive every answer.
-- `docs/pathways/further-mechanics.md`: where this sits in the chapter plan.
+- `docs/playbooks/further-mechanics.md`: where this sits in the chapter plan.
 
 ---
 
@@ -422,7 +422,7 @@ Exam-style chains (lettered parts, marks, a mark scheme) are **not part of this 
 
 ## 9. Build order, milestones and review points
 
-Each stage ends with something Harry can look at. Nothing goes live until the go-live checklist (the Decision tools' list in `docs/pathways/further-mechanics.md`: exam chains, corpus, validators, phone / tablet / laptop check, then remove `enabled: false`).
+Each stage ends with something Harry can look at. Nothing goes live until the go-live checklist (the Decision tools' list in `docs/playbooks/further-mechanics.md`: exam chains, corpus, validators, phone / tablet / laptop check, then remove `enabled: false`).
 
 | Stage | Builds | Harry reviews |
 |---|---|---|

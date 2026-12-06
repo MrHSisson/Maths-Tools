@@ -8,7 +8,8 @@ import { CONTEXTS, ri, pick, shuffled, unitOf, weighted, list } from "./lpGen";
 import { wholeAnalysis, wholeNice } from "./lpSimplexWhole";
 import { gcdInt } from "./lp";
 
-export type SxKind = "setup" | "reverse" | "pivot" | "solve" | "interpret" | "practical";
+/** `feasible` and `feasiblePlus` are the Non-standard problems that need a first pivot: the problem is given, the student sets up the tableau and pivots until every right-hand side is non-negative (`feasible`), then carries out one more iteration (`feasiblePlus`) */
+export type SxKind = "setup" | "reverse" | "pivot" | "solve" | "interpret" | "practical" | "feasible" | "feasiblePlus";
 type StartForm = "standard" | "min" | "ge" | "lower" | "eq";
 interface SxStory {
   intro: string;
@@ -266,6 +267,8 @@ const PROMPT: Record<SxKind, string> = {
   setup: "Write the problem as equations using slack variables, and write the initial simplex tableau.",
   reverse: "",
   pivot: "",
+  feasible: "",
+  feasiblePlus: "",
   solve: "Use the simplex algorithm to solve the problem. State the value of every variable and of the objective.",
   interpret: "",
   practical: "",
@@ -326,8 +329,10 @@ function attempt(level: number, o: SxOptions, askFraction: boolean): SxQuestion 
     // a change of form is always needed here: a standard-form start is never drawn, whatever is asked
     const changes = (o.forms as string[]).filter((f) => f !== "standard") as StartForm[];
     // a tableau is all that One pivot shows, so only a ≥ constraint or an equality (a start that is not at the origin) makes it a Level 3 question
-    const usable = changes;
-    const allowed = usable.length ? usable : kind === "pivot" ? (["ge", "eq"] as StartForm[]) : (["min", "ge", "lower", "eq"] as StartForm[]);
+    // making the start feasible is only asked where a pivot is needed before the algorithm can start: a ≥ constraint, an equality (a ≥ half with a negative right-hand side, or a row with no slack variable), or a lower bound kept as a constraint
+    const needsPivot = (f: StartForm): boolean => f === "ge" || f === "eq" || (f === "lower" && o.method === "rows");
+    const usable = kind === "feasible" || kind === "feasiblePlus" ? changes.filter(needsPivot) : changes;
+    const allowed = usable.length ? usable : kind === "pivot" || kind === "feasible" || kind === "feasiblePlus" ? (["ge", "eq"] as StartForm[]) : (["min", "ge", "lower", "eq"] as StartForm[]);
     form = pick(allowed);
   }
   const base = fractional ? designWhole(n, m, POOLS[level]) : designBase(n, m, POOLS[level], form === "min");
@@ -351,6 +356,10 @@ function attempt(level: number, o: SxOptions, askFraction: boolean): SxQuestion 
   }
   let run: Run;
   try { run = runSpec(sp); } catch { return null; }
+  // a "make it feasible" question is only asked of a start that is not feasible, and its "one more pivot" needs an iteration of the algorithm proper to follow
+  const feasKind = kind === "feasible" || kind === "feasiblePlus";
+  if (feasKind && !run.iters[0]?.start) return null;
+  if (kind === "feasiblePlus" && run.steps.length < 1) return null;
   const w = whole ? wholeAnalysis(sp, run) : undefined;
   // when the optimum is handed over the tableaux are never shown, so only the optimum itself has to read well; otherwise every tableau on the way must
   if (kind === "practical" && w) { if ((level < 2 && run.tie) || ![...w.x, w.p].every((v) => BUDGET[level].dens.includes(v[1]))) return null; } else if (!nice(run, w && fractional ? Math.min(3, level + 1) : level)) return null; // a fractional optimum puts fractions all through the tableaux: its path is judged by the next level up
@@ -362,6 +371,8 @@ function attempt(level: number, o: SxOptions, askFraction: boolean): SxQuestion 
   // each level has its own tableau: Level 1 the first pivot and the optimal tableau; Level 2 a pivot part-way through and a tableau that is not yet optimal
   // One iteration starts from the initial tableau, or (a standard-form problem only) from one part-way through the run
   if (kind === "pivot") at = form !== "standard" || o.startAt !== "later" ? 0 : ri(1, Math.max(1, run.steps.length - 1));
+  // the tableau the working ends at: after the pivots that make the start feasible, and for feasiblePlus one more
+  else if (feasKind) at = run.iters.filter((i) => i.start).length + (kind === "feasiblePlus" ? 1 : 0);
   else if (kind === "interpret" && o.tableau) {
     // the tableau asked for: the optimal one, one before it (so it is not yet optimal), or either
     const last = run.tabs.length - 1;
@@ -375,7 +386,11 @@ function attempt(level: number, o: SxOptions, askFraction: boolean): SxQuestion 
   let prompt: string;
   if (kind === "setup" && story && form !== "standard") prompt = `${problem} Formulate this as a linear programming problem, write it in standard form for the simplex algorithm (maximising, every constraint a ≤ with a slack variable), and write the initial simplex tableau.`;
   else if (kind === "setup") prompt = story ? `${problem} Formulate this as a linear programming problem, simplify the constraints, write them as equations using slack variables, and write the initial simplex tableau.` : `${problem} ${form === "standard" ? PROMPT.setup : "Write the problem in standard form for the simplex algorithm (maximising, every constraint a ≤ with a slack variable), and write the initial simplex tableau."}`;
-  else if (kind === "reverse" && story) prompt = `${story.intro} The initial simplex tableau for a maximising problem is shown. Its variables are the numbers of ${list(story.items.slice(0, n).map((it) => it.plural))}, in that order, and its constraints are the limits on ${list(story.res.map((r) => r.of))}, in that order. Write down the linear programming problem it represents, with the constraints as inequalities, and say what each slack variable means.`;
+  else if (feasKind) {
+    const tail = kind === "feasible" ? "Because a right-hand side is negative, the origin is not a feasible start: carry out the pivot that makes every right-hand side non-negative, showing the row operations." : "Because a right-hand side is negative, the origin is not a feasible start: carry out the pivot that makes every right-hand side non-negative, then carry out one more iteration of the simplex algorithm, showing the row operations each time.";
+    const lead = story ? `${problem} Formulate this as a linear programming problem, write it in standard form for the simplex algorithm (maximising, every constraint a ≤ with a slack variable), and write the initial simplex tableau.` : `${problem} Write the problem in standard form for the simplex algorithm (maximising, every constraint a ≤ with a slack variable), and write the initial simplex tableau.`;
+    prompt = `${lead} ${tail}`;
+  } else if (kind === "reverse" && story) prompt = `${story.intro} The initial simplex tableau for a maximising problem is shown. Its variables are the numbers of ${list(story.items.slice(0, n).map((it) => it.plural))}, in that order, and its constraints are the limits on ${list(story.res.map((r) => r.of))}, in that order. Write down the linear programming problem it represents, with the constraints as inequalities, and say what each slack variable means.`;
   else if (kind === "reverse") prompt = "The initial simplex tableau for a maximising problem is shown. Write down the linear programming problem it represents, with the constraints as inequalities, and say what each slack variable means.";
   else if (kind === "pivot") prompt = at === 0 && run.iters[0]?.start ? "The tableau shows the problem in standard form, but a right-hand side is negative, so the origin is not feasible. Choose a pivot to reach a feasible start, and carry out the iteration." : `A simplex tableau for a maximising problem is shown. Choose the pivot, showing the θ-values, and carry out one iteration of the simplex algorithm.`;
   else if (kind === "interpret") prompt = `${story ? `${problem} ` : ""}A simplex tableau for a maximising problem is shown${story ? " for this problem" : ""}. Is the solution optimal? Explain how you know. State the value of every variable and of the objective at this stage, which constraints are at their limit, and what each slack variable means.`;
@@ -407,7 +422,7 @@ function answerPlain(sp: SxSpec, run: Run, kind: SxKind, at: number): string {
   const n = sp.c.length;
   const names = [...varNames(n), ...Array.from({ length: run.final.ns }, (_, i) => `s${i + 1}`)];
   const fmt = (v: Fr): string => (v[1] === 1 ? String(v[0]) : `${v[0]}/${v[1]}`);
-  const tab = kind === "interpret" ? run.tabs[Math.min(at, run.tabs.length - 1)] : run.final;
+  const tab = kind === "interpret" || kind === "feasible" || kind === "feasiblePlus" ? run.tabs[Math.min(at, run.tabs.length - 1)] : run.final;
   if (kind === "setup" || kind === "reverse") return kind === "setup" ? `initial tableau with ${n} variables and ${run.final.m} slack variables` : "the problem the tableau represents";
   if (kind === "pivot") {
     const it = run.iters.find((i) => i.from === run.tabs[Math.min(at, run.tabs.length - 1)]);

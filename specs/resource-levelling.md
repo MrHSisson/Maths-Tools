@@ -1,6 +1,6 @@
 # Critical Path Analysis — Resource histogram and Resource levelling (rework spec)
 
-**Status:** implemented (tool build, 2026-11-08): the histogram and levelling tabs, the method, the walkthroughs and the options. Still planned: the exam-style parts (see the last sections) and a phone and tablet check. Pathway: `docs/pathways/resource-levelling.md`.
+**Status:** implemented (tool build, 2026-11-08): the histogram and levelling tabs, the method, the walkthroughs and the options. Still planned: the exam-style parts (see the last sections) and a phone and tablet check. Pathway: `docs/playbooks/resource-levelling.md`.
 
 ## As built (2026-11-08) — where the build differs from the plan below
 
@@ -164,7 +164,7 @@ The cascade chart and float table (earliest start, LFT, float) stay visible besi
 
 ## Exam-style questions — plan (not a priority build)
 
-This belongs to `docs/pathways/decision-exam-questions.md` ("Move CPA onto the parts library and recipes"). When that work starts:
+This belongs to `docs/playbooks/exam-style-questions.md` ("Move CPA onto the parts library and recipes"). When that work starts:
 
 1. Create `specs/corpus/critical-path.md` in the same shape as `specs/corpus/network-flows.md`, tagging every paper question as a chain of parts.
 2. Build the levelling parts on this spec's engine.

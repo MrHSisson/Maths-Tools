@@ -1,10 +1,10 @@
 # Back bench — parked until readdressed
 
 Work that is **deliberately not being developed**. It is not retired and the code stays — it is simply out of the active plan.
-Currently one thing: the **Skills library**. Ideas that are not scheduled and have no code behind them are idea pathways in `docs/pathways/`. (Teach decks used to be benched here; they are active again as lesson decks —
-see `docs/pathways/decks.md` and `docs/design/LESSONS.md`.)
+Currently one thing: the **Skills library**. Ideas that are not scheduled and have no code behind them are idea pathways in `docs/playbooks/`. (Teach decks used to be benched here; they are active again as lesson decks —
+see `docs/playbooks/decks.md` and `docs/design/LESSONS.md`.)
 
-**Revisit when** the Techniques engine and the better worked solutions (see `docs/pathways/`) are in place: both feed Skills directly, so
+**Revisit when** the Techniques engine and the better worked solutions (see `docs/playbooks/`) are in place: both feed Skills directly, so
 the library should be better supported by then and may be redesigned rather than resumed.
 
 ---

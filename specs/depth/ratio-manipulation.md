@@ -2,7 +2,7 @@
 
 **Status:** implemented — `src/tools/Proportion/RatioManipulationDepth.ts`, 21 items.
 
-Bank for the **Ratio Manipulation** tool (`specs/ratio-manipulation.md`, `specs/ratio-manipulation-fraction-of.md`), exposed as `__test.depthItems`. It pairs with the *Manipulating ratios* deck, which uses five of the cards (`docs/pathways/decks.md`).
+Bank for the **Ratio Manipulation** tool (`specs/ratio-manipulation.md`, `specs/ratio-manipulation-fraction-of.md`), exposed as `__test.depthItems`. It pairs with the *Manipulating ratios* deck, which uses five of the cards (`docs/playbooks/decks.md`).
 
 **Structure.** Levels follow the ideas, not the tabs' own levels. Nine general items (no `tool`: three per level, one `startHere` per level) show on every tab; the rest name their tabs: *forming, simplifying, equivalent* (`BASICS`) and *ratio to fraction, fraction to ratio* (`FRACTIONS`). Specific items link only within their group or to a general item.
 

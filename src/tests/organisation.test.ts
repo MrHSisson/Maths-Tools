@@ -59,7 +59,7 @@ const STANDALONE_BY_DESIGN = [
   "Decision/FormulatingLP",
   "Decision/GraphicalLP",
   "Decision/SimplexAlgorithm",
-  "Decision/SimplexRoadmap",
+  "Decision/LinearProgrammingRoadmap",
   "Decision/DecisionOverview",
   "Decision/MinimumSpanningTree",
   "Decision/NetworkFlows",

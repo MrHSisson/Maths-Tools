@@ -21,6 +21,9 @@ discussing changes. If a term here has a code name, that's the one to use.
 | **Registry** | The single source of truth listing every tool. | `src/registry.ts` |
 | **Kind** | What a registry entry is, so a technique preview never counts as a whole tool: **tool**, **sandbox**, **game**, **generator** or **workshop** (internal). | `kind` in `src/generated/toolFacts.json`; `kindOf` in `scripts/toolFacts.mjs` |
 | **Shell** | The shared frame a family of tools runs in: **ToolShell** (maths question generators: modes, options, print…), **DecisionShell** (network-native tools) or **CSShell** (revision tools). Tools render `<ToolShell …/>` etc. | `src/shared/ToolShell.tsx`, `src/shared/decision/`, `src/shared/cs/` |
+| **Task** | A small to-do specific to one tool or sub-tool, kept on that tool's card in the Project plan. Either a **fix** (something wrong) or a **progression** (something to add). | `PlanNode` kind `task` on a tool card; `list` |
+| **Playbook** | How we handle one essential chunk of the site (the file in `docs/playbooks/`), with one card in the Project plan. | `docs/playbooks/`; `playbook:<id>` |
+| **Action** | An item on a playbook's own to-do list (across the whole chunk, not one tool), split into fixes and progressions. A task that is about one tool is a task, never an action. | a task node whose parent is a `playbook:` card |
 
 > ⚠️ **Strand vs Grain.** "Strand" is a topic category. The detail level of working
 > is **grain** (§4). Don't say "strand" for detail level.

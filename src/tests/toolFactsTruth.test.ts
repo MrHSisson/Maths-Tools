@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { TOOLS } from "../admin/facts";
 
-// The dashboard's checklists tick from these facts, so they must be true. Each is checked against a tool whose answer is known (docs/pathways/dashboard-checklists.md).
+// The dashboard's checklists tick from these facts, so they must be true. Each is checked against a tool whose answer is known (docs/playbooks/project-plan.md).
 const tool = (id: string) => { const t = TOOLS.find((x) => x.id === id); if (!t) throw new Error(`no tool ${id}`); return t; };
 
 describe("the generated tool facts are true", () => {

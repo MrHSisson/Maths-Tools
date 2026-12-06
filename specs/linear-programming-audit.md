@@ -1,6 +1,6 @@
 # Linear Programming tools: audit (balance, arbitrariness, relevance)
 
-> **Restructured 2026-11-28.** The sub-tools and levels below describe the first build. Since then One pivot is an option of Solve (Work Through: One Iteration), the changes of form are the sub-tool Non-standard problems, Set up and Solve Level 3 is harder wording, and Read a tableau has two levels. The current shape is in `docs/pathways/linear-programming.md` and `docs/roadmaps/linear-programming.md`.
+> **Restructured 2026-11-28.** The sub-tools and levels below describe the first build. Since then One pivot is an option of Solve (Work Through: One Iteration), the changes of form are the sub-tool Non-standard problems, Set up and Solve Level 3 is harder wording, and Read a tableau has two levels. The current shape is in `docs/playbooks/linear-programming.md` and `docs/roadmaps/linear-programming.md`.
 
 **Written 2026-11-22**, after Formulating (F0 to F7 and the substituted-out relations) and the Simplex tool (S0 to S5, Is it practical?, ties, Pivot Given, tables). **Nothing was changed by this audit.** It lists what is there, what looks unbalanced or arbitrary, and what is unlikely to come up (marked **\***, an extension). Recommendations are for Harry to decide.
 

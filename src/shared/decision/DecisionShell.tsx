@@ -1,5 +1,6 @@
 import { holds, levelForOptions, levelOption, offeredAt, optionValue, profileOptions, resolvedOptions } from "./options";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { homeTarget } from "../homeTarget";
 import { Home, Menu, X, RotateCw, ChevronDown, ChevronLeft, ChevronRight, RefreshCw, Maximize2, Minimize2, PictureInPicture2, FastForward, Move, SlidersHorizontal, Eye } from "lucide-react";
 import type { DecisionProblem, DecisionShellProps, GenerateContext, LegendItem, ShellWhen, SolveStep, StepList, StepListItem } from "./types";
 import { netOf } from "./types";
@@ -533,13 +534,14 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
   const footer = typeof config.canvasFooter === "function" ? config.canvasFooter(problem) : config.canvasFooter;
 
   // ── pieces ────────────────────────────────────────────────────────────────────
+  const home = homeTarget();
   const navBar = (
     <>
     <div className="bg-blue-900 shadow-lg">
       <div className="max-w-[1500px] mx-auto px-2 sm:px-8 py-1.5 sm:py-3 flex justify-between items-center gap-2">
-        <button onClick={() => { window.location.href = "/"; }} aria-label="Home" className="flex items-center gap-1.5 sm:gap-2 text-white hover:bg-blue-800 px-2.5 py-2 min-h-[40px] sm:px-4 rounded-lg transition-colors">
-          <Home size={narrow ? 20 : 24} />
-          {!narrow && <span className="font-semibold text-lg">Home</span>}
+        <button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} className="flex items-center gap-1.5 sm:gap-2 text-white hover:bg-blue-800 px-2.5 py-2 min-h-[40px] sm:px-4 rounded-lg transition-colors">
+          {home.hub ? <ChevronLeft size={narrow ? 20 : 24} /> : <Home size={narrow ? 20 : 24} />}
+          {!narrow && <span className="font-semibold text-lg">{home.label}</span>}
         </button>
         {narrow && (
           <div className="flex-1 min-w-0 text-center leading-tight">
