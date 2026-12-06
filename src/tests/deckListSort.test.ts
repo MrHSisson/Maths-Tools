@@ -33,6 +33,6 @@ describe("sortDecks", () => {
     expect(ids(sortDecks([d("x", "Same", { madeAt: "2026-11-01T00:00:00Z" }), d("y", "Same", { madeAt: "2026-11-09T00:00:00Z" })], "name", "asc"))).toEqual(["y", "x"]);
   });
   it("a column's first click starts newest, biggest or A to Z", () => {
-    expect(FIRST_DIR).toEqual({ name: "asc", band: "asc", slides: "desc", made: "desc", edited: "desc" });
+    expect(FIRST_DIR).toEqual({ mine: "asc", name: "asc", band: "asc", slides: "desc", made: "desc", edited: "desc" });
   });
 });

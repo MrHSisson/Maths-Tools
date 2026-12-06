@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUp, CopyPlus, FileText, FolderInput, Pencil, X } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowDown, ArrowUp, CopyPlus, FileText, FolderInput, GripVertical, Pencil, X } from 'lucide-react';
 import type { FolderDeck, SortDir, SortKey } from '../decks/folders';
 import { PITCH_LABEL, type Pitch } from '../decks/types';
 
@@ -16,7 +17,7 @@ function BandTag({ pitch }: { pitch?: string }) {
 }
 
 /** A folder's decks as a plain list: title (with its summary beneath), band, slides, made, last edited and whether it is published. Click a column to sort. */
-export default function DeckList({ decks, canEdit, sortKey, sortDir, onSort, onRemove, onRepeat, onMove, selected, onToggle, onToggleAll, onDragStart, onDragEnd, folderName, pathOf }: {
+export default function DeckList({ decks, canEdit, sortKey, sortDir, onSort, onRemove, onRepeat, onMove, selected, onToggle, onToggleAll, ordering, dragId, onReorder, onDragStart, onDragEnd, folderName, pathOf }: {
   decks: FolderDeck[]; canEdit: boolean; sortKey: SortKey; sortDir: SortDir; onSort: (k: SortKey) => void;
   /** Takes a deck out of the open folder; left out where there is no folder to take it from (search results, Not filed). */
   onRemove?: (id: string) => void;
@@ -24,10 +25,14 @@ export default function DeckList({ decks, canEdit, sortKey, sortDir, onSort, onR
   onRepeat?: (deck: FolderDeck) => void; onDragStart?: (id: string) => void; onDragEnd?: () => void; folderName?: string;
   /** Opens the folder picker for one deck (Move to…), and ticks for moving several at once; left out where moving is not offered. */
   onMove?: (deck: FolderDeck) => void; selected?: Set<string>; onToggle?: (id: string) => void; onToggleAll?: () => void;
+  /** In Harry's own order: a deck being dragged (`dragId`) can be dropped above or below another, and `onReorder` puts it before that deck (null: at the end). */
+  ordering?: boolean; dragId?: string | null; onReorder?: (dragId: string, beforeId: string | null) => void;
   /** Where a deck is filed, shown under its title (for search results). */
   pathOf?: (id: string) => string;
 }) {
   const canDrag = canEdit && !!onDragStart;
+  const [mark, setMark] = useState<{ id: string; after: boolean } | null>(null);
+  const arranging = !!ordering && !!onReorder && canEdit;
   const head = (k: SortKey, label: string, cls = '') => (
     <button onClick={() => onSort(k)} aria-label={`Sort by ${label.toLowerCase()}`} aria-pressed={sortKey === k}
       className={`flex items-center gap-1 text-left text-xs font-semibold uppercase tracking-wide ${sortKey === k ? 'text-blue-900' : 'text-slate-500 hover:text-slate-800'} ${cls}`}>
@@ -42,12 +47,16 @@ export default function DeckList({ decks, canEdit, sortKey, sortDir, onSort, onR
         <span className="hidden text-xs font-semibold uppercase tracking-wide text-slate-500 md:block">Status</span>
         <span className="w-[8.5rem]" />
       </div>
-      {decks.map((d) => (
+      {decks.map((d, i) => (
         <div role="row" key={d.id} data-deck={d.id} draggable={canDrag}
+          onDragOver={arranging && dragId && dragId !== d.id ? (e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; const r = e.currentTarget.getBoundingClientRect(), after = e.clientY - r.top > r.height / 2; setMark((m) => (m?.id === d.id && m.after === after ? m : { id: d.id, after })); } : undefined}
+          onDragLeave={arranging ? (e) => { if (e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget)) return; setMark((m) => (m?.id === d.id ? null : m)); } : undefined}
+          onDrop={arranging && dragId && dragId !== d.id ? (e) => { e.preventDefault(); e.stopPropagation(); const r = e.currentTarget.getBoundingClientRect(), after = e.clientY - r.top > r.height / 2; setMark(null); onReorder!(dragId, after ? (decks[i + 1]?.id ?? null) : d.id); } : undefined}
           onDragStart={canDrag ? (e) => { e.dataTransfer.setData('text/plain', d.id); e.dataTransfer.effectAllowed = 'move'; onDragStart(d.id); } : undefined} onDragEnd={canDrag ? onDragEnd : undefined}
-          className={`${COLS} border-b border-slate-100 px-3 py-2 last:border-b-0 hover:bg-slate-50 ${selected?.has(d.id) ? 'bg-blue-50' : ''} ${canDrag ? 'cursor-grab active:cursor-grabbing' : ''}`}>
+          className={`${COLS} border-b border-slate-100 px-3 py-2 last:border-b-0 hover:bg-slate-50 ${selected?.has(d.id) ? 'bg-blue-50' : ''} ${mark?.id === d.id ? (mark.after ? 'shadow-[inset_0_-3px_0_0_#3b82f6]' : 'shadow-[inset_0_3px_0_0_#3b82f6]') : ''} ${canDrag ? 'cursor-grab active:cursor-grabbing' : ''}`}>
           {canEdit && onToggle && selected ? <input type="checkbox" aria-label={`Select ${d.title}`} checked={selected.has(d.id)} onChange={() => onToggle(d.id)} className="h-4 w-4" /> : <span />}
           <Link to={`/decks/${d.id}`} draggable={false} aria-label={`Play ${d.title}`} className="flex min-w-0 items-center gap-2.5">
+            {arranging ? <GripVertical size={18} className="shrink-0 text-slate-300" aria-hidden /> : null}
             <FileText size={20} className="shrink-0 text-slate-400" />
             <span className="min-w-0">
               <span className="block truncate font-semibold text-slate-900">{d.title}</span>

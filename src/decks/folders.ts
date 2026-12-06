@@ -88,10 +88,10 @@ export function flatten(folders: Folder[]): { folder: Folder; depth: number }[] 
 
 // ── The list view: sorting and the band tag ──
 
-export type SortKey = "name" | "band" | "slides" | "made" | "edited";
+export type SortKey = "mine" | "name" | "band" | "slides" | "made" | "edited";
 export type SortDir = "asc" | "desc";
 /** What a column sorts by first (a date or a count starts newest or biggest first; a name or a band starts A to Z, upper band first). */
-export const FIRST_DIR: Record<SortKey, SortDir> = { name: "asc", band: "asc", slides: "desc", made: "desc", edited: "desc" };
+export const FIRST_DIR: Record<SortKey, SortDir> = { mine: "asc", name: "asc", band: "asc", slides: "desc", made: "desc", edited: "desc" };
 const BAND_ORDER: Record<string, number> = { upper: 0, middle: 1, lower: 2 };
 
 /** A folder's decks in the order a column asks for. A deck with no band sorts last either way; ties fall back to most recently made, then title. */
@@ -99,6 +99,7 @@ export function sortDecks(decks: FolderDeck[], key: SortKey, dir: SortDir): Fold
   const sign = dir === "asc" ? 1 : -1;
   const cmp = (a: FolderDeck, b: FolderDeck): number => {
     switch (key) {
+      case "mine": return (a.order ?? Infinity) === (b.order ?? Infinity) ? 0 : (a.order ?? Infinity) < (b.order ?? Infinity) ? -1 : 1;       // Harry's own order; decks he has not placed follow
       case "name": return a.title.localeCompare(b.title, "en", { sensitivity: "base", numeric: true }) * sign;
       case "slides": return (a.slides - b.slides) * sign;
       case "made": return a.madeAt.localeCompare(b.madeAt) * sign;

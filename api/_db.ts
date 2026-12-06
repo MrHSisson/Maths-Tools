@@ -80,6 +80,8 @@ const SCHEMA = [
      deck_id text NOT NULL,
      PRIMARY KEY (folder_id, deck_id)
    )`,
+  // Harry's own order of the decks in a folder (drag to arrange); null until he arranges that folder.
+  `ALTER TABLE maths.deck_folder_items ADD COLUMN IF NOT EXISTS position integer`,
   `CREATE TABLE IF NOT EXISTS maths.deck_meta (
      key text PRIMARY KEY,
      value text NOT NULL
