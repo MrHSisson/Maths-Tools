@@ -434,6 +434,8 @@ export const part1 = () => ({
     twoStories,
     S.divider(`${P}-div-fade`, "Without the picture", "Try it first. The picture is there if you need it"),
     ...fadeSweets,
+    S.divider(`${P}-div-sheet`, "Worksheet"),
+    worksheet(),
     S.divider(`${P}-div-algebra`, "From sweets to pieces", "The bag is a number we do not know"),
     unknownBag,
     nameIt,
@@ -445,8 +447,6 @@ export const part1 = () => ({
     ...draws,
     openBag,
     ...fadeAlgebra,
-    S.divider(`${P}-div-sheet`, "Worksheet"),
-    worksheet(),
     S.summary(`${P}-summary`, "Bags and sweets", ["Every bag has the same number of sweets. We do not know how many.", "A number we do not know is an unknown. We give it a letter: x.", "A green stick is x, a yellow square is 1, a red square is taken away. The colour matches the tiles; the letter names the unknown.", "4 bags and 12 sweets is 4x + 12."]),
   ],
 });

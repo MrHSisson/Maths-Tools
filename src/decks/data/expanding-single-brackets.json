@@ -4757,6 +4757,138 @@
    "built": "htw2ff"
   },
   {
+   "id": "esb-div-sheet",
+   "family": "structure",
+   "title": "Worksheet",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 330,
+     "w": 1400,
+     "h": 150,
+     "text": "Worksheet",
+     "size": 96,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "esb-div-sheet-1"
+    }
+   ],
+   "built": "jip4cu"
+  },
+  {
+   "id": "esb-worksheet",
+   "family": "practice",
+   "title": "Bags and sweets",
+   "els": [
+    {
+     "id": "esb-worksheet-1",
+     "kind": "worksheet",
+     "x": 40,
+     "y": 30,
+     "w": 1520,
+     "h": 840,
+     "tool": "expanding-brackets",
+     "preset": {
+      "sub": "compound",
+      "level": "level1"
+     },
+     "count": 8,
+     "cols": 4,
+     "pin": {
+      "title": "Bags and sweets",
+      "paper": "A4",
+      "layout": "grid",
+      "borders": false
+     },
+     "pictureSheet": {
+      "title": "Bags and sweets",
+      "note": "Questions 1 to 3: fill in the picture grid. Questions 4 to 8: draw if it helps. Give your answer as bags and sweets.",
+      "items": [
+       {
+        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%3E%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23fff%22%2F%3E%3Ctext%20x%3D%2246%22%20y%3D%2230%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EEvery%20day%20I%20buy%20a%20bag%20and%204%20sweets.%3C%2Ftext%3E%3Ctext%20x%3D%22160%22%20y%3D%2290%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22middle%22%3EBags%3C%2Ftext%3E%3Ctext%20x%3D%22410%22%20y%3D%2290%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22middle%22%3ESweets%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%2298%22%20x2%3D%22550%22%20y2%3D%2298%22%20stroke%3D%22%2394a3b8%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22270%22%20y1%3D%2268%22%20x2%3D%22270%22%20y2%3D%22308%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22141%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%201%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22168%22%20x2%3D%22550%22%20y2%3D%22168%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22211%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%202%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22238%22%20x2%3D%22550%22%20y2%3D%22238%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22281%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%203%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22308%22%20x2%3D%22550%22%20y2%3D%22308%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22408%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22start%22%3EHow%20many%20after%203%20days%3F%3C%2Ftext%3E%3C%2Fsvg%3E",
+        "working": [
+         "3 days of 1 bag: 3 bags",
+         "3 days of 4 sweets: 4 × 3 = 12 sweets"
+        ],
+        "answer": "3 bags, 12 sweets",
+        "prompt": "___ bags, ___ sweets"
+       },
+       {
+        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%3E%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23fff%22%2F%3E%3Ctext%20x%3D%2246%22%20y%3D%2230%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EEvery%20day%20I%20buy%202%20bags%20and%203%20sweets.%3C%2Ftext%3E%3Ctext%20x%3D%22160%22%20y%3D%2290%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22middle%22%3EBags%3C%2Ftext%3E%3Ctext%20x%3D%22410%22%20y%3D%2290%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22middle%22%3ESweets%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%2298%22%20x2%3D%22550%22%20y2%3D%2298%22%20stroke%3D%22%2394a3b8%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22270%22%20y1%3D%2268%22%20x2%3D%22270%22%20y2%3D%22378%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22141%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%201%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22168%22%20x2%3D%22550%22%20y2%3D%22168%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22211%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%202%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22238%22%20x2%3D%22550%22%20y2%3D%22238%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22281%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%203%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22308%22%20x2%3D%22550%22%20y2%3D%22308%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22351%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%204%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22378%22%20x2%3D%22550%22%20y2%3D%22378%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22408%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22start%22%3EHow%20many%20after%204%20days%3F%3C%2Ftext%3E%3C%2Fsvg%3E",
+        "working": [
+         "4 days of 2 bags: 2 × 4 = 8 bags",
+         "4 days of 3 sweets: 3 × 4 = 12 sweets"
+        ],
+        "answer": "8 bags, 12 sweets",
+        "prompt": "___ bags, ___ sweets"
+       },
+       {
+        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%3E%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23fff%22%2F%3E%3Ctext%20x%3D%2246%22%20y%3D%2230%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EEvery%20day%20I%20buy%20a%20bag%20and%20give%20away%3C%2Ftext%3E%3Ctext%20x%3D%2246%22%20y%3D%2258%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3E2%20sweets.%3C%2Ftext%3E%3Ctext%20x%3D%22160%22%20y%3D%22118%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22middle%22%3EBags%20bought%3C%2Ftext%3E%3Ctext%20x%3D%22410%22%20y%3D%22118%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22middle%22%3ESweets%20given%20away%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22126%22%20x2%3D%22550%22%20y2%3D%22126%22%20stroke%3D%22%2394a3b8%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22270%22%20y1%3D%2296%22%20x2%3D%22270%22%20y2%3D%22336%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22169%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%201%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22196%22%20x2%3D%22550%22%20y2%3D%22196%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22239%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%202%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22266%22%20x2%3D%22550%22%20y2%3D%22266%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22309%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%203%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22336%22%20x2%3D%22550%22%20y2%3D%22336%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22408%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22start%22%3EHow%20many%20after%203%20days%3F%3C%2Ftext%3E%3C%2Fsvg%3E",
+        "working": [
+         "3 days of 1 bag: 3 bags bought",
+         "3 days of 2 sweets: 2 × 3 = 6 sweets given away"
+        ],
+        "answer": "3 bags, 6 given away",
+        "prompt": "___ bags, ___ given away"
+       },
+       {
+        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%3E%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23fff%22%2F%3E%3Ctext%20x%3D%2246%22%20y%3D%2230%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EEvery%20day%20I%20buy%203%20bags%20and%201%20sweet.%3C%2Ftext%3E%3Ctext%20x%3D%2210%22%20y%3D%22408%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22start%22%3EHow%20many%20after%205%20days%3F%3C%2Ftext%3E%3C%2Fsvg%3E",
+        "working": [
+         "5 days of 3 bags: 3 × 5 = 15 bags",
+         "5 days of 1 sweet: 5 sweets"
+        ],
+        "answer": "15 bags, 5 sweets",
+        "prompt": "___ bags, ___ sweets"
+       },
+       {
+        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%3E%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23fff%22%2F%3E%3Ctext%20x%3D%2246%22%20y%3D%2230%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EEvery%20day%20I%20buy%202%20bags%20and%20give%20away%3C%2Ftext%3E%3Ctext%20x%3D%2246%22%20y%3D%2258%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3E3%20sweets.%3C%2Ftext%3E%3Ctext%20x%3D%2210%22%20y%3D%22408%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22start%22%3EHow%20many%20after%206%20days%3F%3C%2Ftext%3E%3C%2Fsvg%3E",
+        "working": [
+         "6 days of 2 bags: 12 bags bought",
+         "6 days of 3 sweets: 3 × 6 = 18 given away"
+        ],
+        "answer": "12 bags, 18 given away",
+        "prompt": "___"
+       },
+       {
+        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%3E%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23fff%22%2F%3E%3Ctext%20x%3D%2246%22%20y%3D%2230%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EEvery%20day%20I%20buy%203%20bags%20and%20give%20away%3C%2Ftext%3E%3Ctext%20x%3D%2246%22%20y%3D%2258%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3E2%20sweets.%3C%2Ftext%3E%3Ctext%20x%3D%2210%22%20y%3D%22408%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22start%22%3EHow%20many%20after%205%20days%3F%3C%2Ftext%3E%3C%2Fsvg%3E",
+        "working": [
+         "5 days of 3 bags: 15 bags bought",
+         "5 days of 2 sweets: 2 × 5 = 10 given away"
+        ],
+        "answer": "15 bags, 10 given away",
+        "prompt": "___"
+       },
+       {
+        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%3E%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23fff%22%2F%3E%3Ctext%20x%3D%2246%22%20y%3D%2230%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EJohn%20buys%203%20bags%20and%202%20sweets%20every%20day.%3C%2Ftext%3E%3Ctext%20x%3D%2246%22%20y%3D%2258%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EWill%20buys%202%20bags%20and%20a%20sweet%20every%20day.%3C%2Ftext%3E%3Ctext%20x%3D%2210%22%20y%3D%22408%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22start%22%3EHow%20many%20between%20them%20after%205%20days%3F%3C%2Ftext%3E%3C%2Fsvg%3E",
+        "working": [
+         "John: 15 bags, 10 sweets",
+         "Will: 10 bags, 5 sweets",
+         "Together: 25 bags, 15 sweets"
+        ],
+        "answer": "25 bags, 15 sweets",
+        "prompt": "___"
+       },
+       {
+        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%3E%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23fff%22%2F%3E%3Ctext%20x%3D%2246%22%20y%3D%2230%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EJohn%20buys%20a%20bag%20every%20day%20and%20gives%20away%3C%2Ftext%3E%3Ctext%20x%3D%2246%22%20y%3D%2258%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3Ea%20sweet.%20Will%20buys%202%20bags%20and%202%20sweets%3C%2Ftext%3E%3Ctext%20x%3D%2246%22%20y%3D%2286%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3Eevery%20day.%3C%2Ftext%3E%3Ctext%20x%3D%2210%22%20y%3D%22408%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22start%22%3EHow%20many%20between%20them%20after%204%20days%3F%3C%2Ftext%3E%3C%2Fsvg%3E",
+        "working": [
+         "John: 4 bags, 4 sweets given away",
+         "Will: 8 bags, 8 sweets",
+         "Together: 12 bags, 8 − 4 = 4 sweets"
+        ],
+        "answer": "12 bags, 4 sweets",
+        "prompt": "___"
+       }
+      ]
+     }
+    }
+   ],
+   "brief": "Eight authored questions, printed four to an A4 page with a worked answer copy: a blank day-by-day grid to fill in (1 to 3), then questions with room to draw (4 to 6, with 5 and 6 giving away), then two people together (7 with giving away, 8 positive). No tiles.  Answers appear on a click.",
+   "built": "e6m8yi"
+  },
+  {
    "id": "esb-div-algebra",
    "family": "structure",
    "title": "From sweets to pieces",
@@ -7059,138 +7191,6 @@
     }
    ],
    "built": "dz83uz"
-  },
-  {
-   "id": "esb-div-sheet",
-   "family": "structure",
-   "title": "Worksheet",
-   "els": [
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 330,
-     "w": 1400,
-     "h": 150,
-     "text": "Worksheet",
-     "size": 96,
-     "colour": "#0f172a",
-     "bold": true,
-     "align": "center",
-     "middle": true,
-     "id": "esb-div-sheet-1"
-    }
-   ],
-   "built": "jip4cu"
-  },
-  {
-   "id": "esb-worksheet",
-   "family": "practice",
-   "title": "Bags and sweets",
-   "els": [
-    {
-     "id": "esb-worksheet-1",
-     "kind": "worksheet",
-     "x": 40,
-     "y": 30,
-     "w": 1520,
-     "h": 840,
-     "tool": "expanding-brackets",
-     "preset": {
-      "sub": "compound",
-      "level": "level1"
-     },
-     "count": 8,
-     "cols": 4,
-     "pin": {
-      "title": "Bags and sweets",
-      "paper": "A4",
-      "layout": "grid",
-      "borders": false
-     },
-     "pictureSheet": {
-      "title": "Bags and sweets",
-      "note": "Questions 1 to 3: fill in the picture grid. Questions 4 to 8: draw if it helps. Give your answer as bags and sweets.",
-      "items": [
-       {
-        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%3E%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23fff%22%2F%3E%3Ctext%20x%3D%2246%22%20y%3D%2230%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EEvery%20day%20I%20buy%20a%20bag%20and%204%20sweets.%3C%2Ftext%3E%3Ctext%20x%3D%22160%22%20y%3D%2290%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22middle%22%3EBags%3C%2Ftext%3E%3Ctext%20x%3D%22410%22%20y%3D%2290%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22middle%22%3ESweets%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%2298%22%20x2%3D%22550%22%20y2%3D%2298%22%20stroke%3D%22%2394a3b8%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22270%22%20y1%3D%2268%22%20x2%3D%22270%22%20y2%3D%22308%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22141%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%201%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22168%22%20x2%3D%22550%22%20y2%3D%22168%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22211%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%202%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22238%22%20x2%3D%22550%22%20y2%3D%22238%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22281%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%203%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22308%22%20x2%3D%22550%22%20y2%3D%22308%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22408%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22start%22%3EHow%20many%20after%203%20days%3F%3C%2Ftext%3E%3C%2Fsvg%3E",
-        "working": [
-         "3 days of 1 bag: 3 bags",
-         "3 days of 4 sweets: 4 × 3 = 12 sweets"
-        ],
-        "answer": "3 bags, 12 sweets",
-        "prompt": "___ bags, ___ sweets"
-       },
-       {
-        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%3E%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23fff%22%2F%3E%3Ctext%20x%3D%2246%22%20y%3D%2230%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EEvery%20day%20I%20buy%202%20bags%20and%203%20sweets.%3C%2Ftext%3E%3Ctext%20x%3D%22160%22%20y%3D%2290%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22middle%22%3EBags%3C%2Ftext%3E%3Ctext%20x%3D%22410%22%20y%3D%2290%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22middle%22%3ESweets%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%2298%22%20x2%3D%22550%22%20y2%3D%2298%22%20stroke%3D%22%2394a3b8%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22270%22%20y1%3D%2268%22%20x2%3D%22270%22%20y2%3D%22378%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22141%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%201%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22168%22%20x2%3D%22550%22%20y2%3D%22168%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22211%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%202%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22238%22%20x2%3D%22550%22%20y2%3D%22238%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22281%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%203%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22308%22%20x2%3D%22550%22%20y2%3D%22308%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22351%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%204%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22378%22%20x2%3D%22550%22%20y2%3D%22378%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22408%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22start%22%3EHow%20many%20after%204%20days%3F%3C%2Ftext%3E%3C%2Fsvg%3E",
-        "working": [
-         "4 days of 2 bags: 2 × 4 = 8 bags",
-         "4 days of 3 sweets: 3 × 4 = 12 sweets"
-        ],
-        "answer": "8 bags, 12 sweets",
-        "prompt": "___ bags, ___ sweets"
-       },
-       {
-        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%3E%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23fff%22%2F%3E%3Ctext%20x%3D%2246%22%20y%3D%2230%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EEvery%20day%20I%20buy%20a%20bag%20and%20give%20away%3C%2Ftext%3E%3Ctext%20x%3D%2246%22%20y%3D%2258%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3E2%20sweets.%3C%2Ftext%3E%3Ctext%20x%3D%22160%22%20y%3D%22118%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22middle%22%3EBags%20bought%3C%2Ftext%3E%3Ctext%20x%3D%22410%22%20y%3D%22118%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22middle%22%3ESweets%20given%20away%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22126%22%20x2%3D%22550%22%20y2%3D%22126%22%20stroke%3D%22%2394a3b8%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22270%22%20y1%3D%2296%22%20x2%3D%22270%22%20y2%3D%22336%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22169%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%201%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22196%22%20x2%3D%22550%22%20y2%3D%22196%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22239%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%202%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22266%22%20x2%3D%22550%22%20y2%3D%22266%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22309%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EDay%203%3C%2Ftext%3E%3Cline%20x1%3D%2210%22%20y1%3D%22336%22%20x2%3D%22550%22%20y2%3D%22336%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%22408%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22start%22%3EHow%20many%20after%203%20days%3F%3C%2Ftext%3E%3C%2Fsvg%3E",
-        "working": [
-         "3 days of 1 bag: 3 bags bought",
-         "3 days of 2 sweets: 2 × 3 = 6 sweets given away"
-        ],
-        "answer": "3 bags, 6 given away",
-        "prompt": "___ bags, ___ given away"
-       },
-       {
-        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%3E%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23fff%22%2F%3E%3Ctext%20x%3D%2246%22%20y%3D%2230%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EEvery%20day%20I%20buy%203%20bags%20and%201%20sweet.%3C%2Ftext%3E%3Ctext%20x%3D%2210%22%20y%3D%22408%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22start%22%3EHow%20many%20after%205%20days%3F%3C%2Ftext%3E%3C%2Fsvg%3E",
-        "working": [
-         "5 days of 3 bags: 3 × 5 = 15 bags",
-         "5 days of 1 sweet: 5 sweets"
-        ],
-        "answer": "15 bags, 5 sweets",
-        "prompt": "___ bags, ___ sweets"
-       },
-       {
-        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%3E%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23fff%22%2F%3E%3Ctext%20x%3D%2246%22%20y%3D%2230%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EEvery%20day%20I%20buy%202%20bags%20and%20give%20away%3C%2Ftext%3E%3Ctext%20x%3D%2246%22%20y%3D%2258%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3E3%20sweets.%3C%2Ftext%3E%3Ctext%20x%3D%2210%22%20y%3D%22408%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22start%22%3EHow%20many%20after%206%20days%3F%3C%2Ftext%3E%3C%2Fsvg%3E",
-        "working": [
-         "6 days of 2 bags: 12 bags bought",
-         "6 days of 3 sweets: 3 × 6 = 18 given away"
-        ],
-        "answer": "12 bags, 18 given away",
-        "prompt": "___"
-       },
-       {
-        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%3E%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23fff%22%2F%3E%3Ctext%20x%3D%2246%22%20y%3D%2230%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EEvery%20day%20I%20buy%203%20bags%20and%20give%20away%3C%2Ftext%3E%3Ctext%20x%3D%2246%22%20y%3D%2258%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3E2%20sweets.%3C%2Ftext%3E%3Ctext%20x%3D%2210%22%20y%3D%22408%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22start%22%3EHow%20many%20after%205%20days%3F%3C%2Ftext%3E%3C%2Fsvg%3E",
-        "working": [
-         "5 days of 3 bags: 15 bags bought",
-         "5 days of 2 sweets: 2 × 5 = 10 given away"
-        ],
-        "answer": "15 bags, 10 given away",
-        "prompt": "___"
-       },
-       {
-        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%3E%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23fff%22%2F%3E%3Ctext%20x%3D%2246%22%20y%3D%2230%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EJohn%20buys%203%20bags%20and%202%20sweets%20every%20day.%3C%2Ftext%3E%3Ctext%20x%3D%2246%22%20y%3D%2258%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EWill%20buys%202%20bags%20and%20a%20sweet%20every%20day.%3C%2Ftext%3E%3Ctext%20x%3D%2210%22%20y%3D%22408%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22start%22%3EHow%20many%20between%20them%20after%205%20days%3F%3C%2Ftext%3E%3C%2Fsvg%3E",
-        "working": [
-         "John: 15 bags, 10 sweets",
-         "Will: 10 bags, 5 sweets",
-         "Together: 25 bags, 15 sweets"
-        ],
-        "answer": "25 bags, 15 sweets",
-        "prompt": "___"
-       },
-       {
-        "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%3E%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23fff%22%2F%3E%3Ctext%20x%3D%2246%22%20y%3D%2230%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3EJohn%20buys%20a%20bag%20every%20day%20and%20gives%20away%3C%2Ftext%3E%3Ctext%20x%3D%2246%22%20y%3D%2258%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3Ea%20sweet.%20Will%20buys%202%20bags%20and%202%20sweets%3C%2Ftext%3E%3Ctext%20x%3D%2246%22%20y%3D%2286%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22600%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22start%22%3Eevery%20day.%3C%2Ftext%3E%3Ctext%20x%3D%2210%22%20y%3D%22408%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231d4fa0%22%20text-anchor%3D%22start%22%3EHow%20many%20between%20them%20after%204%20days%3F%3C%2Ftext%3E%3C%2Fsvg%3E",
-        "working": [
-         "John: 4 bags, 4 sweets given away",
-         "Will: 8 bags, 8 sweets",
-         "Together: 12 bags, 8 − 4 = 4 sweets"
-        ],
-        "answer": "12 bags, 4 sweets",
-        "prompt": "___"
-       }
-      ]
-     }
-    }
-   ],
-   "brief": "Eight authored questions, printed four to an A4 page with a worked answer copy: a blank day-by-day grid to fill in (1 to 3), then questions with room to draw (4 to 6, with 5 and 6 giving away), then two people together (7 with giving away, 8 positive). No tiles.  Answers appear on a click.",
-   "built": "e6m8yi"
   },
   {
    "id": "esb-summary",

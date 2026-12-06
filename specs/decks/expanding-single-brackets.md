@@ -94,5 +94,5 @@ The first build was too much for one lesson, and the sweets need time. Now two d
 - **The unknown:** "What is in the bag?" (open it three ways, the word *unknown*), "A name for the unknown" (x is the number in one bag, 4 bags = 4x), "The colour is not the letter now".
 - **Colour:** pieces now match the real algebra tiles (green stick, yellow square, red for negative). The colour slide says the length of the stick is the unknown and the letter names it, not the colour.
 - **Reading and drawing pieces:** three read slides (expression after the click), two draw slides (pieces after the click), "Open the bag" (4x + 12 with x = 6 and x = 10), then three "Say it with x" fades (one with the pieces as a scaffold, two words only).
-- **Worksheet:** eight picture questions, four to an A4 page: bags and sweets (1, 2), giving away (3, 4), read the pieces (5, 6), draw them (7), a story with x (8). Needs the per-question answer line (`prompt`) on a picture sheet, which is new shared code.
+- **Worksheet:** sits after the sweets fading slides, before the algebra. Eight questions, four to an A4 page: three blank grids to fill in, then questions with room to draw, then two people together. No tiles. The algebra section after it is spoken about and whiteboard work only.
 - Lesson 1 is now 38 slides; the dividers are the pick-up points if it runs into a second sitting.
