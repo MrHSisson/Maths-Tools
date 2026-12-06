@@ -263,7 +263,7 @@ const nest = (svg: string, x: number, y: number, w: number, h: number) => svg.re
 const stext = (t: string, x: number, y: number, size = 22, anchor = "start", fill = "#1e293b", weight = 600) =>
   `<text x="${x}" y="${y}" font-family="Segoe UI,Arial,sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${t}</text>`;
 const sheetUri = (inner: string) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420"><rect width="560" height="420" fill="#fff"/>${inner}</svg>`);
-const storyLines = (lines: string[]) => lines.map((l, i) => stext(l, 10, 30 + i * 28, 22)).join("");
+const storyLines = (lines: string[]) => lines.map((l, i) => stext(l, 46, 30 + i * 28, 22)).join("");
 function sweetScene(lines: string[], st: Story, rows: number, ask: string): string {
   const rowH = Math.min(92, Math.floor((420 - 70 - 40 - (lines.length - 1) * 28) / rows)), top = 40 + lines.length * 28, bh = rowH - 10, bw = Math.round(bh * 0.83);
   let g = storyLines(lines) + `<line x1="270" y1="${top}" x2="270" y2="${top + rows * rowH}" stroke="#cbd5e1" stroke-width="2"/>`;
@@ -288,14 +288,14 @@ function piecesScene(lines: string[], sticks: number, squares: number, negative:
 }
 const textScene = (lines: string[], ask: string) => storyLines(lines) + stext(ask, 10, 408, 22, "start", "#1d4fa0", 700);
 const sheetItems: PictureSheetItem[] = [
-  { src: sheetUri(sweetScene(["Every day I buy a bag and 4 sweets."], { bags: 1, sweets: 4 }, 3, "How many after 3 days?")), working: ["3 days of 1 bag: 3 bags", "3 days of 4 sweets: 4 × 3 = 12 sweets"], answer: "3 bags and 12 sweets", prompt: "___ bags and ___ sweets" },
-  { src: sheetUri(sweetScene(["Every day I buy 2 bags and 3 sweets."], { bags: 2, sweets: 3 }, 2, "How many after 5 days?")), working: ["5 days of 2 bags: 2 × 5 = 10 bags", "5 days of 3 sweets: 3 × 5 = 15 sweets"], answer: "10 bags and 15 sweets", prompt: "___ bags and ___ sweets" },
-  { src: sheetUri(sweetScene(["Every day I buy a bag and give away 2 sweets."], { bags: 1, sweets: 2, away: true }, 3, "How many after 3 days?")), working: ["3 days of 1 bag: 3 bags bought", "3 days of 2 sweets: 2 × 3 = 6 sweets given away"], answer: "3 bags bought and 6 sweets given away", prompt: "___ bags bought and ___ sweets given away" },
-  { src: sheetUri(textScene(["Every day I buy 2 bags and give away", "1 sweet. No picture this time."], "How many after 6 days?")), working: ["6 days of 2 bags: 12 bags bought", "6 days of 1 sweet: 6 sweets given away"], answer: "12 bags bought and 6 sweets given away", prompt: "___ bags bought and ___ sweets given away" },
-  { src: sheetUri(piecesScene(["Each stick is x, each yellow square is 1."], 3, 2, false, "Write what the pieces show.")), working: ["3 sticks: 3x", "2 squares: + 2"], answer: "3x + 2", prompt: "___" },
-  { src: sheetUri(piecesScene(["Each stick is x. The red squares are taken away."], 2, 4, true, "Write what the pieces show.")), working: ["2 sticks: 2x", "4 red squares: − 4"], answer: "2x − 4", prompt: "___" },
-  { src: sheetUri(textScene(["Draw the pieces for 4x + 3 in the box below.", "Use a stick for x and a square for 1."], "Draw it, then check the number of each piece.")), answerSrc: sheetUri(piecesScene(["Draw the pieces for 4x + 3 in the box below."], 4, 3, false, "4 sticks and 3 squares")), working: ["4x is 4 sticks", "+ 3 is 3 squares"], answer: "4 sticks and 3 squares", prompt: "I drew ___ sticks and ___ squares" },
-  { src: sheetUri(textScene(["Every day I buy 3 bags and 2 sweets.", "Each bag has x sweets."], "Write it with x after 4 days.")), working: ["4 days of 3 bags: 12 bags is 12x", "4 days of 2 sweets: 8"], answer: "12x + 8", prompt: "___" },
+  { src: sheetUri(sweetScene(["Every day I buy a bag and 4 sweets."], { bags: 1, sweets: 4 }, 3, "How many after 3 days?")), working: ["3 days of 1 bag: 3 bags", "3 days of 4 sweets: 4 × 3 = 12 sweets"], answer: "3 bags and 12 sweets", prompt: "___ bags, ___ sweets" },
+  { src: sheetUri(sweetScene(["Every day I buy 2 bags and 3 sweets."], { bags: 2, sweets: 3 }, 3, "How many after 3 days?")), working: ["3 days of 2 bags: 2 × 3 = 6 bags", "3 days of 3 sweets: 3 × 3 = 9 sweets"], answer: "6 bags and 9 sweets", prompt: "___ bags, ___ sweets" },
+  { src: sheetUri(sweetScene(["Every day I buy a bag and give away 2 sweets."], { bags: 1, sweets: 2, away: true }, 3, "How many after 3 days?")), working: ["3 days of 1 bag: 3 bags bought", "3 days of 2 sweets: 2 × 3 = 6 sweets given away"], answer: "3 bags, 6 given away", prompt: "___ bags, ___ given away" },
+  { src: sheetUri(textScene(["Every day I buy 2 bags and give away", "1 sweet. No picture this time."], "How many after 6 days?")), working: ["6 days of 2 bags: 12 bags bought", "6 days of 1 sweet: 6 sweets given away"], answer: "12 bags, 6 given away", prompt: "___ bags, ___ given away" },
+  { src: sheetUri(piecesScene(["Each stick is x, each yellow square is 1."], 3, 2, false, "Write what the pieces show.")), working: ["3 sticks: 3x", "2 squares: + 2"], answer: "3x + 2", prompt: "= ___" },
+  { src: sheetUri(piecesScene(["Each stick is x. The red squares are taken away."], 2, 4, true, "Write what the pieces show.")), working: ["2 sticks: 2x", "4 red squares: − 4"], answer: "2x − 4", prompt: "= ___" },
+  { src: sheetUri(textScene(["Draw the pieces for 4x + 3 in the box below.", "Use a stick for x and a square for 1."], "Draw it, then check the number of each piece.")), answerSrc: sheetUri(piecesScene(["Draw the pieces for 4x + 3 in the box below."], 4, 3, false, "4 sticks and 3 squares")), working: ["4x is 4 sticks", "+ 3 is 3 squares"], answer: "4 sticks and 3 squares", prompt: "___ sticks, ___ squares" },
+  { src: sheetUri(textScene(["Every day I buy 3 bags and 2 sweets.", "Each bag has x sweets."], "Write it with x after 4 days.")), working: ["4 days of 3 bags: 12 bags is 12x", "4 days of 2 sweets: 8"], answer: "12x + 8", prompt: "= ___" },
 ];
 const worksheet = () => {
   const s = S.pictureSheet(`${P}-worksheet`, { title: "Bags, sweets and pieces", note: "Work out each answer. Questions 1 to 4 are bags and sweets. Questions 5 and 6 read the pieces. Question 7 is to draw them. In question 8 each bag holds x sweets.", items: sheetItems }, TOOL);
