@@ -76,21 +76,20 @@ export function numberLineSheet(): Printable {
 
 const MINUS = "\u2212";
 const signed = (n: number) => (n < 0 ? MINUS + -n : String(n));
-/** Cut-out number lines for pupils: six vertical strips, −10 to 10, one unit = 12 mm so a ruler or a pencil can measure a jump.
- *  The numbers read upright to the left of the line; 0 and every fifth mark are drawn heavier. Cut along the dashed lines. */
+/** Cut-out number lines for pupils: eight sideways strips on a landscape page, −10 to 10, one unit = 12 mm so a ruler or a pencil can measure a jump.
+ *  The numbers sit under the line; 0 and every fifth mark are drawn heavier. Cut along the dashed lines. */
 export function numberLineStripsSheet(): Printable {
-  const COLS = 6, M = 8, W = (210 - 2 * M) / COLS, H = 297 - 2 * M, UNIT = 12, CY = H / 2, LX = W * 0.66;
-  let b = "";
-  const top = CY - 10 * UNIT - 9, bottom = CY + 10 * UNIT + 9;
-  const head = (y: number, dy: number) => `<path d="M${LX - 2.9} ${y + dy * 4.6} L${LX} ${y} L${LX + 2.9} ${y + dy * 4.6}" fill="none" stroke="${INK}" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>`;
-  b += `<line x1="${LX}" y1="${top}" x2="${LX}" y2="${bottom}" stroke="${INK}" stroke-width="0.7" stroke-linecap="round"/>` + head(top, 1) + head(bottom, -1);
-  for (let n = 10; n >= -10; n--) {
-    const y = CY - n * UNIT, major = n % 5 === 0, half = major ? 4 : 2.8;
-    b += `<line x1="${LX - half}" y1="${y}" x2="${LX + half}" y2="${y}" stroke="${INK}" stroke-width="${n === 0 ? 1.1 : major ? 0.9 : 0.6}"/>`
-      + `<text x="${LX - half - 1.8}" y="${y + 2.3}" font-size="6.4" font-weight="${major ? 700 : 500}" font-family="Segoe UI,Arial,sans-serif" fill="${INK}" text-anchor="end">${signed(n)}</text>`;
+  const ROWS = 8, M = 8, W = 297 - 2 * M, H = (210 - 2 * M) / ROWS, UNIT = 12, CX = W / 2, CY = 8.5;
+  const left = CX - 10 * UNIT - 10, right = CX + 10 * UNIT + 10;
+  const head = (x: number, dx: number) => `<path d="M${x + dx * 4.6} ${CY - 2.9} L${x} ${CY} L${x + dx * 4.6} ${CY + 2.9}" fill="none" stroke="${INK}" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let b = `<line x1="${left}" y1="${CY}" x2="${right}" y2="${CY}" stroke="${INK}" stroke-width="0.7" stroke-linecap="round"/>` + head(left, 1) + head(right, -1);
+  for (let n = -10; n <= 10; n++) {
+    const x = CX + n * UNIT, major = n % 5 === 0, half = major ? 4 : 2.8;
+    b += `<line x1="${x}" y1="${CY - half}" x2="${x}" y2="${CY + half}" stroke="${INK}" stroke-width="${n === 0 ? 1.1 : major ? 0.9 : 0.6}"/>`
+      + `<text x="${x}" y="${CY + half + 1.6 + 4.6}" font-size="6.4" font-weight="${major ? 700 : 500}" font-family="Segoe UI,Arial,sans-serif" fill="${INK}" text-anchor="middle">${signed(n)}</text>`;
   }
-  return { label: "Print cut-out number lines (A4)", hint: "Six vertical strips, −10 to 10, 12 mm per unit; cut along the dashed lines", title: "Cut-out number lines, −10 to 10",
-    cell: svg(W, H, b), columns: COLS, rows: 1, margin: M, gap: "0 0", cut: true };
+  return { label: "Print cut-out number lines (A4)", hint: "Eight sideways strips, −10 to 10, 12 mm per unit; cut along the dashed lines", title: "Cut-out number lines, −10 to 10",
+    cell: svg(W, H, b), columns: 1, rows: ROWS, landscape: true, margin: M, gap: "0 0", cut: true };
 }
 
 /** A big number line for the whiteboard, −15 to 15: four strips on two landscape A4 pages, 8 numbers to a strip (35 mm apart, numbers 17 mm tall).

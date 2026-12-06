@@ -35,12 +35,12 @@ describe("printables", () => {
     expect(wrong).toEqual([]);
   });
 
-  it("the pupil strips are six cut-out columns, −10 to 10, on one portrait page", () => {
+  it("the pupil strips are eight sideways cut-out rows, −10 to 10, on one landscape page", () => {
     const s = numberLineStripsSheet(), html = printableHtml(s);
-    expect(s.columns).toBe(6);
+    expect(s.rows).toBe(8);
     expect(s.cut).toBe(true);
     for (let n = -10; n <= 10; n++) expect(s.cell).toContain(`>${n < 0 ? "−" + -n : n}</text>`);
-    expect(html).toContain("size:A4 portrait");
+    expect(html).toContain("size:A4 landscape");
     expect(html.match(/class="page"/g)!.length).toBe(1);
   });
 
