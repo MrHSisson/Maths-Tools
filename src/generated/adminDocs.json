@@ -5380,6 +5380,14 @@
     }
    ]
   },
+  "a-level-bingo": {
+   "changes": [
+    {
+     "date": "2026-12-06",
+     "title": "A-Level Bingo (new game, behind Developing-tools mode)"
+    }
+   ]
+  },
   "dimensional-analysis": {
    "subTools": [
     {

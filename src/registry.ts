@@ -157,6 +157,13 @@ export const CATEGORIES: CategoryMeta[] = [
     ],
   },
   {
+    name: 'A-Level Games',
+    subject: 'A-Level',
+    tools: [
+      { id: 'a-level-bingo', path: '/a-level-bingo', name: 'A-Level Bingo', description: 'Class bingo for A-level revision: students pick 9 of 25 answers, you ask the questions (AS Pure, A2 Pure, Statistics and Mechanics), and Check bingo verifies a claim', enabled: false, load: () => import('./tools/Interactive/ALevelBingo') },
+    ],
+  },
+  {
     name: 'Further Mechanics',
     subject: 'A-Level',
     tools: [
