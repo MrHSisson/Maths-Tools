@@ -1,9 +1,9 @@
-// A-Level Bingo — the hand-authored question bank (75 questions, three sets of 25) and the win checking.
-// Every question has exactly one answer; the 25 answers in a set are all different, so a board is never ambiguous.
+// A-Level Vegas: the hand-authored question bank (75 questions, three sets of 25) and the betting rules.
+// Groups start with a pot, stake some of it on each question, win the stake if right and lose it if wrong.
 // Questions use $…$ for maths (rendered by InlineMath); answers are plain KaTeX. g = 9.8 throughout.
-// The numeric answers are re-derived independently in src/tests/aLevelBingo.test.ts.
+// The numeric answers are re-derived independently in src/tests/aLevelVegas.test.ts.
 
-export interface BingoQuestion {
+export interface VegasQuestion {
   id: string;
   set: 1 | 2 | 3;
   /** Short strand label shown to the teacher, e.g. "AS Pure". */
@@ -14,16 +14,16 @@ export interface BingoQuestion {
   a: string;
 }
 
-export const BINGO_SETS: { id: 1 | 2 | 3; name: string; blurb: string }[] = [
+export const VEGAS_SETS: { id: 1 | 2 | 3; name: string; blurb: string }[] = [
   { id: 1, name: "Set 1: AS Pure", blurb: "Algebra, coordinates, circles, trigonometry, logs, differentiation, integration, vectors" },
   { id: 2, name: "Set 2: A2 Pure", blurb: "Proof, functions, transformations, series, partial fractions, binomial expansion, radians, calculus of e^x and ln x, product / quotient / chain rule, integration techniques" },
   { id: 3, name: "Set 3: Statistics & Mechanics", blurb: "AS statistics, then projectiles, variable acceleration, moments, friction and forces" },
 ];
 
-const Q = (set: 1 | 2 | 3, n: number, topic: string, q: string, a: string): BingoQuestion =>
+const Q = (set: 1 | 2 | 3, n: number, topic: string, q: string, a: string): VegasQuestion =>
   ({ id: `s${set}-${String(n).padStart(2, "0")}`, set, topic, q, a });
 
-export const QUESTIONS: BingoQuestion[] = [
+export const QUESTIONS: VegasQuestion[] = [
   // ── Set 1: AS Pure ─────────────────────────────────────────────────────────
   Q(1, 1, "Quadratics", "Find the discriminant of $2x^2-3x+5$.", "-31"),
   Q(1, 2, "Quadratics", "Find the positive value of $k$ for which $x^2+kx+9=0$ has equal roots.", "6"),
@@ -106,9 +106,7 @@ export const QUESTIONS: BingoQuestion[] = [
   Q(3, 25, "Mechanics: friction", "A particle is on the point of slipping down a rough plane inclined at $30^\\circ$ to the horizontal. Find the coefficient of friction.", "\\frac{1}{\\sqrt3}"),
 ];
 
-export const BOARD_SIZE = 25;
-
-export const questionsInSet = (set: 1 | 2 | 3): BingoQuestion[] => QUESTIONS.filter(q => q.set === set);
+export const questionsInSet = (set: 1 | 2 | 3): VegasQuestion[] => QUESTIONS.filter(q => q.set === set);
 
 export type Rng = () => number;
 export function mulberry32(seed: number): Rng {
@@ -131,21 +129,36 @@ export function shuffle<T>(arr: readonly T[], rng: Rng): T[] {
   return a;
 }
 
-/** The order the questions are asked in: the whole set, shuffled. */
-export const callOrder = (set: 1 | 2 | 3, rng: Rng): BingoQuestion[] => shuffle(questionsInSet(set), rng);
-
-// ── Winning ──────────────────────────────────────────────────────────────────
-
-export type WinMode = "line" | "corners" | "house";
-
-export const WIN_MODES: { id: WinMode; name: string; count: number; blurb: string }[] = [
-  { id: "line", name: "A line", count: 3, blurb: "3 in a row on the 3×3 grid" },
-  { id: "corners", name: "Four corners", count: 4, blurb: "All 4 corners of the grid" },
-  { id: "house", name: "Full house", count: 9, blurb: "All 9 answers" },
-];
-
-/** A claim is valid when every claimed answer's question has been asked. */
-export function checkClaim(claimed: string[], called: Set<string>): { ok: boolean; missing: string[] } {
-  const missing = claimed.filter(id => !called.has(id));
-  return { ok: claimed.length > 0 && missing.length === 0, missing };
+/** The questions for one game: `set` 0 mixes all three sets; the last one drawn is the final round. */
+export function buildGame(set: 0 | 1 | 2 | 3, count: number, rng: Rng): VegasQuestion[] {
+  const pool = set === 0 ? QUESTIONS : questionsInSet(set);
+  return shuffle(pool, rng).slice(0, Math.min(count, pool.length));
 }
+
+// ── The betting rules ────────────────────────────────────────────────────────
+
+export interface Rules { start: number; min: number; max: number; allInFinal: boolean }
+
+export const DEFAULT_RULES: Rules = { start: 50, min: 1, max: 20, allInFinal: true };
+
+/** The most a group may stake: its stake limit, never more than its pot; in an all-in final round, the whole pot. */
+export const stakeCap = (pot: number, rules: Rules, isFinal: boolean): number =>
+  pot <= 0 ? 0 : isFinal && rules.allInFinal ? pot : Math.min(rules.max, pot);
+
+/** Keep a stake between the minimum (or the whole pot if that is smaller) and the cap. A group with no money stakes nothing. */
+export function clampStake(value: number, pot: number, rules: Rules, isFinal: boolean): number {
+  if (pot <= 0) return 0;
+  const lo = Math.min(rules.min, pot);
+  return Math.max(lo, Math.min(Math.round(value), stakeCap(pot, rules, isFinal)));
+}
+
+/** Right adds the stake to the pot, wrong loses it; a group not marked keeps its pot. */
+export const settle = (pots: number[], stakes: number[], marks: (boolean | null)[]): number[] =>
+  pots.map((p, i) => (marks[i] === true ? p + stakes[i] : marks[i] === false ? p - stakes[i] : p));
+
+export interface Standing { index: number; name: string; pot: number; winnings: number }
+
+/** Highest pot first; groups level on money keep their original order. */
+export const standings = (names: string[], pots: number[], start: number): Standing[] =>
+  names.map((name, index) => ({ index, name, pot: pots[index], winnings: pots[index] - start }))
+    .sort((a, b) => b.pot - a.pot || a.index - b.index);

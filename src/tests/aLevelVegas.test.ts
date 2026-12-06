@@ -1,17 +1,17 @@
 import { describe, it, expect } from "vitest";
 import katex from "katex";
 import {
-  QUESTIONS, BINGO_SETS, BOARD_SIZE, questionsInSet, callOrder, shuffle, mulberry32, checkClaim,
-} from "../tools/Interactive/ALevelBingoData";
+  QUESTIONS, VEGAS_SETS, questionsInSet, buildGame, mulberry32, shuffle, DEFAULT_RULES, stakeCap, clampStake, settle, standings,
+} from "../tools/Interactive/ALevelVegasData";
 
 const SETS = [1, 2, 3] as const;
 const render = (s: string) => katex.renderToString(s, { throwOnError: true });
 
-describe("A-Level Bingo question bank", () => {
+describe("A-Level Vegas question bank", () => {
   it("has three sets of exactly 25 questions with unique ids", () => {
-    expect(BINGO_SETS.length).toBe(3);
+    expect(VEGAS_SETS.length).toBe(3);
     expect(new Set(QUESTIONS.map(q => q.id)).size).toBe(QUESTIONS.length);
-    SETS.forEach(s => expect(questionsInSet(s).length, `set ${s}`).toBe(BOARD_SIZE));
+    SETS.forEach(s => expect(questionsInSet(s).length, `set ${s}`).toBe(25));
   });
   it("renders every answer and every $…$ segment of every question as KaTeX", () => {
     QUESTIONS.forEach(q => {
@@ -21,7 +21,7 @@ describe("A-Level Bingo question bank", () => {
       expect((q.q.match(/\$/g) ?? []).length % 2, `${q.id} unbalanced $`).toBe(0);
     });
   });
-  it("never repeats an answer inside a set, so no board is ambiguous", () => {
+  it("never repeats an answer inside a set, so a group can never be marked right for the wrong question", () => {
     SETS.forEach(s => {
       const answers = questionsInSet(s).map(q => q.a.replace(/\s+/g, ""));
       expect(new Set(answers).size, `set ${s}`).toBe(answers.length);
@@ -42,7 +42,7 @@ describe("A-Level Bingo question bank", () => {
 });
 
 // The numeric answers, re-derived from the question's own numbers (independently of the typed answer).
-describe("A-Level Bingo answers are right", () => {
+describe("A-Level Vegas answers are right", () => {
   const ans = (id: string) => QUESTIONS.find(q => q.id === id)!.a;
   const C = (n: number, k: number) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return r; };
   const g = 9.8;
@@ -136,24 +136,50 @@ describe("A-Level Bingo answers are right", () => {
   });
 });
 
-describe("A-Level Bingo play", () => {
-  it("asks every question of the set exactly once, in a repeatable order", () => {
-    SETS.forEach(s => {
-      const a = callOrder(s, mulberry32(5)).map(q => q.id);
-      const b = callOrder(s, mulberry32(5)).map(q => q.id);
-      expect(a).toEqual(b);
-      expect(new Set(a).size).toBe(BOARD_SIZE);
-      expect(a.every(id => id.startsWith(`s${s}-`))).toBe(true);
+describe("A-Level Vegas play", () => {
+  const R = DEFAULT_RULES;
+  it("builds a repeatable game of distinct questions from one set or all three", () => {
+    ([1, 2, 3] as const).forEach(set => {
+      const a = buildGame(set, 12, mulberry32(5)).map(q => q.id);
+      expect(a).toEqual(buildGame(set, 12, mulberry32(5)).map(q => q.id));
+      expect(new Set(a).size).toBe(12);
+      expect(a.every(id => id.startsWith(`s${set}-`))).toBe(true);
     });
+    const mixed = buildGame(0, 20, mulberry32(9));
+    expect(new Set(mixed.map(q => q.id)).size).toBe(20);
+    expect(new Set(mixed.map(q => q.set)).size).toBeGreaterThan(1);
+    expect(buildGame(1, 100, mulberry32(1)).length).toBe(25);
   });
   it("shuffle keeps every item", () => {
     const xs = [1, 2, 3, 4, 5, 6];
     expect(shuffle(xs, mulberry32(3)).slice().sort()).toEqual(xs);
   });
-  it("checks a claim against the questions asked", () => {
-    const called = new Set(["a", "b", "c"]);
-    expect(checkClaim(["a", "b", "c"], called).ok).toBe(true);
-    expect(checkClaim(["a", "d"], called)).toEqual({ ok: false, missing: ["d"] });
-    expect(checkClaim([], called).ok).toBe(false);
+  it("limits a stake to the maximum and the pot, or the whole pot in an all-in final", () => {
+    expect(stakeCap(50, R, false)).toBe(20);
+    expect(stakeCap(12, R, false)).toBe(12);
+    expect(stakeCap(47, R, true)).toBe(47);
+    expect(stakeCap(47, { ...R, allInFinal: false }, true)).toBe(20);
+    expect(stakeCap(0, R, true)).toBe(0);
+  });
+  it("keeps a stake between the minimum and the cap, and an empty pot stakes nothing", () => {
+    expect(clampStake(0, 50, R, false)).toBe(1);
+    expect(clampStake(99, 50, R, false)).toBe(20);
+    expect(clampStake(99, 50, R, true)).toBe(50);
+    expect(clampStake(5, 3, { ...R, min: 5 }, false)).toBe(3);   // pot smaller than the minimum: stake what is left
+    expect(clampStake(10, 0, R, false)).toBe(0);
+  });
+  it("adds a stake when right and takes it away when wrong (the worked example on the original slide)", () => {
+    // A: 50 → 30 → 40 → 60 and B: 50 → 52 → 32 → 42 (right, wrong, right for B; wrong, right, right for A)
+    let a = [50, 50];
+    a = settle(a, [20, 2], [false, true]); expect(a).toEqual([30, 52]);
+    a = settle(a, [10, 20], [true, false]); expect(a).toEqual([40, 32]);
+    a = settle(a, [20, 10], [true, true]); expect(a).toEqual([60, 42]);
+    expect(settle([10, 10], [5, 5], [null, true])).toEqual([10, 15]);
+  });
+  it("ranks the richest group first and keeps the original order on a tie", () => {
+    const t = standings(["A", "B", "C"], [40, 60, 40], 50);
+    expect(t.map(x => x.name)).toEqual(["B", "A", "C"]);
+    expect(t[0].winnings).toBe(10);
+    expect(t[1].winnings).toBe(-10);
   });
 });

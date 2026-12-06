@@ -5380,11 +5380,11 @@
     }
    ]
   },
-  "a-level-bingo": {
+  "a-level-vegas": {
    "changes": [
     {
      "date": "2026-12-06",
-     "title": "A-Level Bingo (new game, behind Developing-tools mode)"
+     "title": "A-Level Vegas (new game, behind Developing-tools mode)"
     }
    ]
   },

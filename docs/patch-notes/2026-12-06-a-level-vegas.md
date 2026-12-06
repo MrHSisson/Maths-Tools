@@ -1,0 +1,10 @@
+Strand: Maths
+
+## 2026-12-06 — A-Level Vegas (new game, behind Developing-tools mode)
+
+- New classroom revision game `A-Level Vegas` (`/a-level-vegas`, `src/tools/Interactive/ALevelVegas.tsx`; question bank and betting rules in `ALevelVegasData.ts`), in a new A-Level category `A-Level Games`, `enabled: false` for now. It replaces an A-Level Bingo built earlier in the session that never went live.
+- How it plays: each group starts with a pot (£20, £50 or £100); each round shows only the topic, the groups choose a stake (smallest to biggest stake, never more than the pot) and then the question is shown; the answer is revealed and each group is marked right (stake added) or wrong (stake lost); the last question can be all-in (stake up to the whole pot). Standings and winnings at the end, with confetti. Setup: set (Set 1 AS Pure, Set 2 A2 Pure, Set 3 Statistics & Mechanics, or all mixed), 8 to 20 questions, 2 to 8 named groups, the pot and the stake limits. Share link with `?set=&n=&groups=&start=&min=&max=&allin=&seed=`.
+- 75 hand-authored questions in three sets of 25, each answer different within its set, kept to what the class has covered (Set 2 has no further trigonometry, trig calculus, differential equations or numerical methods) and light in tone. g = 9.8; answers carry no units, the unit is in the question. Every numeric answer is re-derived in `src/tests/aLevelVegas.test.ts`, which also tests the betting rules, including the worked example from the Maths Vegas sample slides.
+
+Agent: Claude Code
+Notes: Claude Code — A-Level Vegas (not yet in the planner Build Log)
