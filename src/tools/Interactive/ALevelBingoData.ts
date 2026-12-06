@@ -86,7 +86,7 @@ export const QUESTIONS: BingoQuestion[] = [
   Q(3, 5, "Statistics: binomial", "$X\\sim B(10,0.3)$. Find $P(X=2)$ to 4 decimal places.", "0.2335"),
   Q(3, 6, "Statistics: binomial", "$X\\sim B(40,0.15)$. Find $E(X)$.", "6"),
   Q(3, 7, "Statistics: binomial", "$X\\sim B(40,0.15)$. Find $\\mathrm{Var}(X)$.", "5.1"),
-  Q(3, 8, "Statistics: hypothesis test", "$X\\sim B(20,p)$. Test $H_0:p=0.3$ against $H_1:p>0.3$ at the 5% level. Find the critical region.", "X\\geq10"),
+  Q(3, 8, "Statistics: binomial", "A fair coin is tossed 3 times. Find the probability of exactly 2 heads.", "0.375"),
   Q(3, 9, "Statistics: data", "The coded data $y=\\frac{x-20}{5}$ has mean 6. Find the mean of $x$.", "50"),
   Q(3, 10, "Statistics: probability", "The probability of rain is 0.3. If it rains, the bus is late with probability 0.4; if not, with probability 0.1. Find $P(\\text{late})$.", "0.19"),
   Q(3, 11, "Mechanics: kinematics", "A particle has $u=5$ m s$^{-1}$ and $a=2$ m s$^{-2}$. Find the distance travelled, in metres, in 4 seconds.", "36"),

@@ -45,7 +45,6 @@ describe("A-Level Bingo question bank", () => {
 describe("A-Level Bingo answers are right", () => {
   const ans = (id: string) => QUESTIONS.find(q => q.id === id)!.a;
   const C = (n: number, k: number) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return r; };
-  const tail = (n: number, p: number, k: number) => { let s = 0; for (let i = k; i <= n; i++) s += C(n, i) * p ** i * (1 - p) ** (n - i); return s; };
   const g = 9.8;
   const close = (id: string, expected: number) => expect(Number(ans(id)), id).toBeCloseTo(expected, 9);
 
@@ -115,10 +114,7 @@ describe("A-Level Bingo answers are right", () => {
     expect((C(10, 2) * 0.3 ** 2 * 0.7 ** 8).toFixed(4)).toBe(ans("s3-05"));
     expect(40 * 0.15).toBeCloseTo(Number(ans("s3-06")), 12);
     expect(40 * 0.15 * 0.85).toBeCloseTo(Number(ans("s3-07")), 12);
-    // critical region X ≥ 10: P(X ≥ 10) < 5% < P(X ≥ 9)
-    expect(tail(20, 0.3, 10)).toBeLessThan(0.05);
-    expect(tail(20, 0.3, 9)).toBeGreaterThan(0.05);
-    expect(ans("s3-08")).toBe("X\\geq10");
+    expect(C(3, 2) * 0.5 ** 3).toBeCloseTo(Number(ans("s3-08")), 12);     // 3/8
     close("s3-09", 5 * 6 + 20);
     expect(0.3 * 0.4 + 0.7 * 0.1).toBeCloseTo(Number(ans("s3-10")), 12);
     close("s3-11", 5 * 4 + 0.5 * 2 * 16);
