@@ -37,6 +37,7 @@ export default function FolderView({ tree, canEdit: editable, publicMode = false
   const [picked, setPicked] = useState<Set<string>>(new Set());       // decks ticked in the list, to move together
   const [moving, setMoving] = useState<{ kind: 'decks'; ids: string[]; title: string } | { kind: 'folder'; id: string; title: string } | null>(null);       // the folder picker is open for these decks (or this folder)
   const [mark, setMark] = useState<{ id: string; pos: 'before' | 'after' | 'into' } | null>(null);       // where a dragged folder would land on a tile
+  const [deckMark, setDeckMark] = useState<{ id: string; after: boolean } | null>(null);       // where a dragged deck would land among the cards
   const [sortChosen, setSortChosen] = useState(false);       // true once a column or My order has been picked; until then a folder Harry has arranged opens in his order
   const [pickQuery, setPickQuery] = useState('');
   const wanted = params.get('folder');
@@ -72,7 +73,7 @@ export default function FolderView({ tree, canEdit: editable, publicMode = false
     }
     return destination !== null && destination !== here;
   };
-  const finishDrag = () => { setDrag(null); setOver(null); setMark(null); };
+  const finishDrag = () => { setDrag(null); setOver(null); setMark(null); setDeckMark(null); };
   const drop = (destination: string | null) => (e: DragEvent) => {
     if (!drag || !canDrop(destination)) return;
     e.preventDefault();
@@ -178,8 +179,20 @@ export default function FolderView({ tree, canEdit: editable, publicMode = false
   });
   const cards = (asCards ? sorted ?? [] : []).map((d) => toCard(d, true));
   const dragProps = { onDragStart: (id: string) => setDrag({ kind: 'deck', id }), onDragEnd: finishDrag };
-  const cardGrid = (list: GalleryDeck[], where?: string) => (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">{list.map((d) => <DeckCard key={d.id} d={d} admin={canEdit} where={where} {...(where ? dragProps : {})} />)}</div>
+  const arranging = canEdit && effSort.key === 'mine' && !!realHere;
+  const cardGrid = (list: GalleryDeck[], where?: string, arrange = false) => (
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">{list.map((d, i) => {
+      const live = arrange && arranging && drag?.kind === 'deck' && drag.id !== d.id;
+      const side = (e: DragEvent) => { const r = (e.currentTarget as HTMLElement).getBoundingClientRect(); return e.clientX - r.left > r.width / 2; };
+      return (
+        <div key={d.id} className={`rounded-2xl ${deckMark?.id === d.id ? (deckMark.after ? 'shadow-[4px_0_0_0_#3b82f6]' : 'shadow-[-4px_0_0_0_#3b82f6]') : ''}`}
+          onDragOver={live ? (e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; const after = side(e); setDeckMark((m) => (m?.id === d.id && m.after === after ? m : { id: d.id, after })); } : undefined}
+          onDragLeave={live ? (e) => { if (e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget)) return; setDeckMark((m) => (m?.id === d.id ? null : m)); } : undefined}
+          onDrop={live ? (e) => { e.preventDefault(); e.stopPropagation(); const after = side(e), dragged = drag!.id; setDeckMark(null); finishDrag(); void reorderDecks(dragged, after ? (list[i + 1]?.id ?? null) : d.id); } : undefined}>
+          <DeckCard d={d} admin={canEdit} where={where} {...(where ? dragProps : {})} />
+        </div>
+      );
+    })}</div>
   );
   const folderMatches = q ? folders.filter((f) => f.name.toLowerCase().includes(q.toLowerCase())).slice(0, 12) : [];
 
@@ -359,11 +372,23 @@ export default function FolderView({ tree, canEdit: editable, publicMode = false
 
       {here && decks === undefined && <p className="mt-5 text-slate-500" role="status">Loading…</p>}
       {here && decks === null && <p className="mt-5 text-slate-500">This folder's decks can't be listed here.</p>}
-      {canEdit && realHere && sorted && sorted.length > 1 && (
+      {here && sorted && sorted.length > 1 && (
         <div className="mt-5 flex flex-wrap items-center gap-3 text-sm">
-          <button onClick={() => { setSortChosen(true); setSort({ key: 'mine', dir: 'asc' }); }} aria-pressed={effSort.key === 'mine'}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 font-semibold shadow-card ${effSort.key === 'mine' ? 'border-blue-900 bg-blue-900 text-white' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'}`}><GripVertical size={15} />My order</button>
-          <span className="text-slate-500">{effSort.key === 'mine' ? (asCards ? 'Decks are in your order. Switch to the list to drag them into a new one.' : 'Drag a deck up or down to put it where you want it.') : 'Sorted by a column. Choose My order to arrange the decks yourself.'}</span>
+          <label className="inline-flex items-center gap-2 font-semibold text-slate-700">
+            Sort by
+            <select value={`${effSort.key}:${effSort.dir}`} aria-label="Sort the decks"
+              onChange={(e) => { const [key, dir] = e.target.value.split(':') as [SortKey, SortDir]; setSortChosen(true); setSort({ key, dir }); }}
+              className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 font-semibold text-slate-800 shadow-card">
+              {canEdit && realHere && <option value="mine:asc">My order (drag to arrange)</option>}
+              <option value="made:desc">Date made, newest first</option>
+              <option value="made:asc">Date made, oldest first</option>
+              <option value="edited:desc">Last edited, newest first</option>
+              <option value="name:asc">Title, A to Z</option>
+              <option value="name:desc">Title, Z to A</option>
+              {!(effSort.key === 'mine' || ['made', 'edited', 'name'].includes(effSort.key)) && <option value={`${effSort.key}:${effSort.dir}`}>{effSort.key === 'band' ? 'Band' : 'Slides'}</option>}
+            </select>
+          </label>
+          {canEdit && realHere && <span className="text-slate-500">{effSort.key === 'mine' ? 'Drag a deck to where you want it. Your order is kept when you sort another way.' : 'Choose My order to arrange the decks yourself; your order is saved.'}</span>}
         </div>
       )}
       {here && !asCards && sorted && sorted.length > 0 && (
@@ -372,7 +397,7 @@ export default function FolderView({ tree, canEdit: editable, publicMode = false
       {here && cards.length > 0 && (
         <>
           <h4 className="mb-3 mt-6 text-sm font-semibold uppercase tracking-wide text-slate-500">Decks <span className="font-normal normal-case text-slate-400">most recently made first</span></h4>
-          {cardGrid(cards, here === UNFILED ? 'Not filed' : byId.get(here)?.name)}
+          {cardGrid(cards, here === UNFILED ? 'Not filed' : byId.get(here)?.name, true)}
         </>
       )}
     </div>
