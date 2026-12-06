@@ -177,8 +177,8 @@ const fadeSweets = [
     "Words only, no picture. Click for the answer."),
   fadeSlide(`${P}-fade-4`, "Answer on your whiteboard", "Every day I buy a bag, and give away 3 sweets. How many bags bought and sweets given away after 4 days?", { st: { bags: 1, sweets: 3, away: true }, rows: 4, answer: "4 bags bought, 12 sweets given away" },
     "Whiteboards first. The picture shows every day as a scaffold."),
-  fadeSlide(`${P}-fade-5`, "Answer on your whiteboard", "I buy 2 bags every day for 5 days. At the end I give away 4 sweets. How many bags bought and sweets given away?", { answer: "10 bags bought, 4 sweets given away" },
-    "Words only. The sweets are given away once, at the end, so it is 4 sweets, not 20."),
+  fadeSlide(`${P}-fade-5`, "Answer on your whiteboard", "Every day I buy 3 bags and give away 2 sweets. How many bags bought and sweets given away after 6 days?", { answer: "18 bags bought, 12 sweets given away" },
+    "Words only, no picture. Click for the answer."),
 ];
 
 // ---------- the unknown, and a letter for it ----------
@@ -287,19 +287,27 @@ function piecesScene(lines: string[], sticks: number, squares: number, negative:
   return g + stext(ask, 10, 408, 22, "start", "#1d4fa0", 700);
 }
 const textScene = (lines: string[], ask: string) => storyLines(lines) + stext(ask, 10, 408, 22, "start", "#1d4fa0", 700);
+function blankGrid(lines: string[], head: [string, string], rows: number, ask: string): string {
+  const top = 40 + lines.length * 28 + 30, rowH = Math.min(70, Math.floor((420 - top - 40) / rows));
+  let g = storyLines(lines) + stext(head[0], 160, top - 8, 20, "middle", "#1d4fa0", 700) + stext(head[1], 410, top - 8, 20, "middle", "#1d4fa0", 700)
+    + `<line x1="10" y1="${top}" x2="550" y2="${top}" stroke="#94a3b8" stroke-width="2"/><line x1="270" y1="${top - 30}" x2="270" y2="${top + rows * rowH}" stroke="#cbd5e1" stroke-width="2"/>`;
+  for (let i = 0; i < rows; i++) g += stext(`Day ${i + 1}`, 10, top + i * rowH + rowH / 2 + 8, 20) + `<line x1="10" y1="${top + (i + 1) * rowH}" x2="550" y2="${top + (i + 1) * rowH}" stroke="#cbd5e1" stroke-width="2"/>`;
+  return g + stext(ask, 10, 408, 22, "start", "#1d4fa0", 700);
+}
+const grid3 = (lines: string[], rows: number, ask: string, away = false) => sheetUri(blankGrid(lines, away ? ["Bags bought", "Sweets given away"] : ["Bags", "Sweets"], rows, ask));
 const sheetItems: PictureSheetItem[] = [
-  { src: sheetUri(sweetScene(["Every day I buy a bag and 4 sweets."], { bags: 1, sweets: 4 }, 3, "How many after 3 days?")), working: ["3 days of 1 bag: 3 bags", "3 days of 4 sweets: 4 × 3 = 12 sweets"], answer: "3 bags and 12 sweets", prompt: "___ bags, ___ sweets" },
-  { src: sheetUri(sweetScene(["Every day I buy 2 bags and 3 sweets."], { bags: 2, sweets: 3 }, 3, "How many after 3 days?")), working: ["3 days of 2 bags: 2 × 3 = 6 bags", "3 days of 3 sweets: 3 × 3 = 9 sweets"], answer: "6 bags and 9 sweets", prompt: "___ bags, ___ sweets" },
-  { src: sheetUri(sweetScene(["Every day I buy a bag and give away 2 sweets."], { bags: 1, sweets: 2, away: true }, 3, "How many after 3 days?")), working: ["3 days of 1 bag: 3 bags bought", "3 days of 2 sweets: 2 × 3 = 6 sweets given away"], answer: "3 bags, 6 given away", prompt: "___ bags, ___ given away" },
-  { src: sheetUri(textScene(["Every day I buy 2 bags and give away", "1 sweet. No picture this time."], "How many after 6 days?")), working: ["6 days of 2 bags: 12 bags bought", "6 days of 1 sweet: 6 sweets given away"], answer: "12 bags, 6 given away", prompt: "___ bags, ___ given away" },
-  { src: sheetUri(piecesScene(["Each stick is x, each yellow square is 1."], 3, 2, false, "Write what the pieces show.")), working: ["3 sticks: 3x", "2 squares: + 2"], answer: "3x + 2", prompt: "= ___" },
-  { src: sheetUri(piecesScene(["Each stick is x. The red squares are taken away."], 2, 4, true, "Write what the pieces show.")), working: ["2 sticks: 2x", "4 red squares: − 4"], answer: "2x − 4", prompt: "= ___" },
-  { src: sheetUri(textScene(["Draw the pieces for 4x + 3 in the box below.", "Use a stick for x and a square for 1."], "Draw it, then check the number of each piece.")), answerSrc: sheetUri(piecesScene(["Draw the pieces for 4x + 3 in the box below."], 4, 3, false, "4 sticks and 3 squares")), working: ["4x is 4 sticks", "+ 3 is 3 squares"], answer: "4 sticks and 3 squares", prompt: "___ sticks, ___ squares" },
-  { src: sheetUri(textScene(["Every day I buy 3 bags and 2 sweets.", "Each bag has x sweets."], "Write it with x after 4 days.")), working: ["4 days of 3 bags: 12 bags is 12x", "4 days of 2 sweets: 8"], answer: "12x + 8", prompt: "= ___" },
+  { src: grid3(["Every day I buy a bag and 4 sweets."], 3, "How many after 3 days?"), working: ["3 days of 1 bag: 3 bags", "3 days of 4 sweets: 4 \u00d7 3 = 12 sweets"], answer: "3 bags, 12 sweets", prompt: "___ bags, ___ sweets" },
+  { src: grid3(["Every day I buy 2 bags and 3 sweets."], 4, "How many after 4 days?"), working: ["4 days of 2 bags: 2 \u00d7 4 = 8 bags", "4 days of 3 sweets: 3 \u00d7 4 = 12 sweets"], answer: "8 bags, 12 sweets", prompt: "___ bags, ___ sweets" },
+  { src: grid3(["Every day I buy a bag and give away", "2 sweets."], 3, "How many after 3 days?", true), working: ["3 days of 1 bag: 3 bags bought", "3 days of 2 sweets: 2 \u00d7 3 = 6 sweets given away"], answer: "3 bags, 6 given away", prompt: "___ bags, ___ given away" },
+  { src: sheetUri(textScene(["Every day I buy 3 bags and 1 sweet."], "How many after 5 days?")), working: ["5 days of 3 bags: 3 \u00d7 5 = 15 bags", "5 days of 1 sweet: 5 sweets"], answer: "15 bags, 5 sweets", prompt: "___ bags, ___ sweets" },
+  { src: sheetUri(textScene(["Every day I buy 2 bags and give away", "3 sweets."], "How many after 6 days?")), working: ["6 days of 2 bags: 12 bags bought", "6 days of 3 sweets: 3 \u00d7 6 = 18 given away"], answer: "12 bags, 18 given away", prompt: "___ bags, ___ given away" },
+  { src: sheetUri(textScene(["Every day I buy 3 bags and give away", "2 sweets."], "How many after 5 days?")), working: ["5 days of 3 bags: 15 bags bought", "5 days of 2 sweets: 2 \u00d7 5 = 10 given away"], answer: "15 bags, 10 given away", prompt: "___ bags, ___ given away" },
+  { src: sheetUri(textScene(["John buys a bag every day and gives away", "a sweet. Will buys 2 bags and 2 sweets", "every day."], "How many in total after 4 days?")), working: ["John: 4 bags, 4 sweets given away", "Will: 8 bags, 8 sweets", "Together: 12 bags, 8 \u2212 4 = 4 sweets"], answer: "12 bags, 4 sweets", prompt: "___ bags, ___ sweets" },
+  { src: sheetUri(textScene(["John buys 3 bags and 2 sweets every day.", "Will buys 2 bags and a sweet every day."], "How many in total after 5 days?")), working: ["John: 15 bags, 10 sweets", "Will: 10 bags, 5 sweets", "Together: 25 bags, 15 sweets"], answer: "25 bags, 15 sweets", prompt: "___ bags, ___ sweets" },
 ];
 const worksheet = () => {
-  const s = S.pictureSheet(`${P}-worksheet`, { title: "Bags, sweets and pieces", note: "Work out each answer. Questions 1 to 4 are bags and sweets. Questions 5 and 6 read the pieces. Question 7 is to draw them. In question 8 each bag holds x sweets.", items: sheetItems }, TOOL);
-  return { ...s, brief: "Eight authored questions, printed four to an A4 page with a worked answer copy: bags and sweets (1 and 2), giving away (3 and 4, with 4 in words only), reading the pieces (5 and 6), drawing the pieces (7) and a story written with x (8). Answers appear on a click." };
+  const s = S.pictureSheet(`${P}-worksheet`, { title: "Bags and sweets", note: "Questions 1 to 3: fill in the picture grid. Questions 4 to 8: draw if it helps. Give your answer as bags and sweets.", items: sheetItems }, TOOL);
+  return { ...s, brief: "Eight authored questions, printed four to an A4 page with a worked answer copy: a blank day-by-day grid to fill in (1 to 3), then questions with room to draw (4 to 6, with 5 and 6 giving away), then two people together (7 with giving away, 8 positive). No tiles.  Answers appear on a click." };
 };
 
 // ---------- 5. the bracket ----------
