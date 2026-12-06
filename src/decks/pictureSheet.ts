@@ -15,6 +15,8 @@ export interface PictureSheetItem {
   working: string[];
   /** The final answer, such as "Area = 63 cm²". */
   answer: string;
+  /** The line the pupil completes under the working space, with ___ for each blank (default "Area = ___ cm²"). */
+  prompt?: string;
 }
 export interface PictureSheet { title: string; /** A line under the title. */ note?: string; items: PictureSheetItem[] }
 
@@ -36,7 +38,7 @@ export function pictureSheetProblems(sheet: PictureSheet): string[] {
 }
 
 export const pictureSheetHtml = (sheet: PictureSheet, mode: PrintMode): string =>
-  pictureWorksheet(sheet.items.map((it) => ({ src: it.src, answerSrc: it.answerSrc ?? it.src, working: it.working, answer: it.answer })), sheet.title, sheet.note, mode);
+  pictureWorksheet(sheet.items.map((it) => ({ src: it.src, answerSrc: it.answerSrc ?? it.src, working: it.working, answer: it.answer, prompt: it.prompt })), sheet.title, sheet.note, mode);
 
 /** Opens the print window from the print button (nothing asynchronous before it, so the browser allows it). */
 export function printPictureSheet(sheet: PictureSheet, mode: PrintMode): void {

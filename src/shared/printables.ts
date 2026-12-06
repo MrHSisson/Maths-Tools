@@ -344,7 +344,7 @@ export function vennWorksheet(cells: VennCell[], title: string, note: string | u
 }
 
 /** One question on a printed picture sheet: the picture as given, the picture with its working drawn in, the worked lines and the answer. */
-interface PictureCell { src: string; answerSrc: string; working: string[]; answer: string }
+interface PictureCell { src: string; answerSrc: string; working: string[]; answer: string; /** The line to complete, with ___ for each blank; "Area = ___ cm²" when absent. */ prompt?: string }
 
 /**
  * Printed pages of picture questions (the Composite shapes worksheet): four to an A4 page in a 2 x 2 grid, made to be shrunk to A5 like the
@@ -357,7 +357,7 @@ export function pictureWorksheet(cells: PictureCell[], title: string, note: stri
   const pages = (answers: boolean) => Array.from({ length: Math.ceil(cells.length / PER) }, (_, page) => {
     const body = cells.slice(page * PER, (page + 1) * PER).map((c, i) => `<article${answers ? ' class="key"' : ""}><b class="n">${page * PER + i + 1}</b><div class="pic"><img alt="" src="${esc(answers ? c.answerSrc : c.src)}"></div><div class="work">${answers
       ? c.working.map(t => `<p>${esc(t)}</p>`).join("") + `<p class="final">${esc(c.answer)}</p>`
-      : '<div class="space"><span>Working</span></div><p class="final">Area = <i class="blank long"></i> cm&sup2;</p>'}</div></article>`).join("");
+      : `<div class="space"><span>Working</span></div><p class="final">${(c.prompt ? esc(c.prompt) : "Area = ___ cm\u00b2").replace(/_{2,}/g, '<i class="blank long"></i>')}</p>`}</div></article>`).join("");
     return `<section class="page"><header><h1>${esc(title)}${answers ? " \u2014 worked answers" : ""}</h1>${answers ? "" : '<span class="name">Name <i></i></span>'}</header>${!answers && note ? `<p class="lead">${esc(note)}</p>` : ""}<div class="grid2">${body}</div></section>`;
   }).join("");
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>

@@ -5,7 +5,8 @@
 import { LOOK, Q, S, lineEl, makeSlide, textEl, titleEls } from "/src/decks/builder";
 import type { Els } from "/src/decks/builder";
 import type { CuratedQuestion } from "/src/decks/types";
-import { bagImage, bagWith, sweetImage } from "./sweets-art";
+import { bagImage, bagSvg, bagWith, sweetImage, sweetSvg } from "./sweets-art";
+import type { PictureSheetItem } from "/src/decks/pictureSheet";
 
 const ID = "expanding-single-brackets", P = "esb", TOOL = "expanding-brackets";
 const centre = { align: "center", middle: true };
@@ -16,20 +17,21 @@ const img = (src: string, x: number, y: number, w: number, h: number, step = 0):
 const rect = (x: number, y: number, w: number, h: number, fill: string, stroke: string, step = 0, extra: Record<string, unknown> = {}): El =>
   ({ kind: "shape", shape: "rect", x, y, w, h, fill, stroke, strokeWidth: 4, step, ...extra }) as El;
 
-// ---------- the pieces (the blue stick of the Like Terms Bridge deck, and a unit square for one sweet) ----------
-const stick = (cx: number, y: number, h: number, step = 0): El => rect(cx - 15, y, 30, h, "#347bd9", "#2257a3", step);
+// ---------- the pieces: they match the real algebra tiles (green stick for x, yellow square for 1, red for negative) ----------
+const GREEN = ["#34a853", "#1e7d3a"], YELLOW = ["#fbbf24", "#b45309"], RED = ["#dc454c", "#922b35"];
+const stick = (cx: number, y: number, h: number, step = 0): El => rect(cx - 15, y, 30, h, GREEN[0], GREEN[1], step);
 const unit = (x: number, y: number, size: number, step = 0, negative = false): El =>
-  rect(x, y, size, size, negative ? "#dc454c" : "#fbbf24", negative ? "#922b35" : "#b45309", step);
+  rect(x, y, size, size, negative ? RED[0] : YELLOW[0], negative ? RED[1] : YELLOW[1], step);
 
 // ---------- the grid: a row per day, a column of bags (or sticks) and a column of loose sweets (or squares) ----------
 const COL = { day: 100, bags: 360, sweets: 860, end: 1500 };
 const HEAD_Y = 175, ROW_Y = 235;
 
 interface Story { bags: number; sweets: number; away?: boolean }
-interface GridOpts { head?: [string, string]; rows: number; asked?: string; totals: [string, string]; pieces?: boolean; rowH?: number; final?: string }
+interface GridOpts { head?: [string, string]; rows: number; asked?: string; totals: [string, string]; pieces?: boolean; rowH?: number; final?: string; oy?: number }
 
 function dayRow(i: number, st: Story, step: number, o: GridOpts): Els {
-  const rowH = o.rowH ?? 126, y = ROW_Y + i * rowH, bw = 93, sw = 100, sh = 62;
+  const rowH = o.rowH ?? 126, y = ROW_Y + (o.oy ?? 0) + i * rowH, bh = Math.min(112, rowH - 14), bw = Math.round(bh * 93 / 112), sw = 100, sh = 62;
   const mid = COL.bags + (COL.sweets - COL.bags - 40) / 2;
   const els: Els = [textEl(COL.day, y + (rowH - 80) / 2, 250, 80, `Day ${i + 1}`, 48, { bold: true, middle: true, step })];
   if (o.pieces) {
@@ -37,7 +39,7 @@ function dayRow(i: number, st: Story, step: number, o: GridOpts): Els {
     for (let n = 0; n < st.bags; n++) els.push(stick(mid + (n - (st.bags - 1) / 2) * 60, y + (rowH - sh) / 2, sh, step));
     for (let n = 0; n < st.sweets; n++) els.push(unit(COL.sweets + 40 + n * (sq + gap), y + (rowH - sq) / 2, sq, step));
   } else {
-    for (let n = 0; n < st.bags; n++) els.push(img(bagImage, mid - (st.bags * (bw + 18) - 18) / 2 + n * (bw + 18), y + 7, bw, 112, step));
+    for (let n = 0; n < st.bags; n++) els.push(img(bagImage, mid - (st.bags * (bw + 18) - 18) / 2 + n * (bw + 18), y + 7, bw, bh, step));
     for (let n = 0; n < st.sweets; n++) {
       const x = COL.sweets + 40 + n * (sw + 28);
       els.push(img(sweetImage, x, y + (rowH - sh) / 2, sw, sh, step));
@@ -131,18 +133,173 @@ const piecesSlide = (red: boolean) => makeSlide(`${P}-pieces${red ? "-red" : ""}
   lineEl(440, 304, 200, 0, { colour: LOOK.grey, width: 8, arrow: true, step: 1 }),
   stick(780, 205, 200, 1),
   maths(900, 235, 600, 140, "x", 120, 1, LOOK.blue),
-  textEl(900, 375, 600, 60, "the number in a bag", 40, { colour: LOOK.grey, step: 1 }),
+  textEl(900, 375, 600, 60, "the unknown: the number in a bag", 40, { colour: LOOK.grey, step: 1 }),
   img(sweetImage, 215, 540, 170, 106),
   lineEl(440, 593, 200, 0, { colour: LOOK.grey, width: 8, arrow: true, step: 2 }),
   unit(750, 563, 60, 2),
   maths(900, 520, 600, 150, "1", 120, 2, LOOK.blue),
   textEl(900, 660, 600, 60, "one sweet", 40, { colour: LOOK.grey, step: 2 }),
   ...(red ? [textEl(100, 780, 1400, 80, "A red square is one sweet given away.", 46, { ...centre, colour: LOOK.grey, step: 3 }), unit(1200, 790, 54, 3, true)] : []),
-], "The blue stick is the same piece used in the Like Terms Bridge lesson. The bag stands for a number we do not know, so it gets a letter.");
+], "The green stick and yellow square match the real algebra tiles. The length of the stick is the unknown, and we call it x.");
 
 const piecesGrid = gridSlide(`${P}-pieces-grid`, "The same story with pieces", { bags: 1, sweets: 3 },
   { rows: 4, pieces: true, rowH: 104, totals: ["4x", "12"], final: "4x + 12" },
   "Same four days as before, drawn with the stick and squares. Four sticks and twelve squares is 4x + 12.");
+
+
+// ---------- fading: the story in words, the picture is a scaffold on a click, then the answer ----------
+function fadeSlide(id: string, title: string, story: string, o: { st?: Story; rows?: number; days?: number; answer: string; latex?: boolean; pieces?: boolean }, brief: string) {
+  const els: Els = [...titleEls(title), textEl(100, 165, 1400, 120, story, 44, { ...centre, bold: true })];
+  if (o.st && o.rows) {
+    const g: GridOpts = { rows: o.rows, rowH: 96, oy: 100, totals: ["", ""], pieces: o.pieces };
+    const head = o.st.away ? ["Bags bought", "Sweets given away"] : o.pieces ? ["Sticks", "Squares"] : ["Bags", "Sweets"];
+    els.push(
+      textEl(COL.bags, HEAD_Y + 100, COL.sweets - COL.bags - 40, 60, head[0], 40, { ...centre, bold: true, colour: LOOK.blue, step: 1 }),
+      textEl(COL.sweets, HEAD_Y + 100, COL.end - COL.sweets, 60, head[1], 40, { ...centre, bold: true, colour: LOOK.blue, step: 1 }),
+      lineEl(COL.day, ROW_Y + 100, COL.end - COL.day, 0, { step: 1 }),
+      lineEl(COL.sweets - 20, HEAD_Y + 100, 0, ROW_Y + 100 + o.rows * 96 - HEAD_Y - 100, { colour: "#cbd5e1", step: 1 }),
+      ...Array.from({ length: o.rows }, (_, i) => dayRow(i, o.st!, 1, g)).flat(),
+    );
+    const ay = ROW_Y + 100 + o.rows * 96 + 14;
+    els.push(o.latex ? maths(100, ay, 1400, 100, o.answer, 76, 2, LOOK.green) : textEl(100, ay, 1400, 90, o.answer, 56, { ...centre, bold: true, colour: LOOK.green, step: 2 }));
+  } else {
+    els.push(o.latex ? maths(100, 420, 1400, 140, o.answer, 100, 1, LOOK.green) : textEl(100, 420, 1400, 140, o.answer, 70, { ...centre, bold: true, colour: LOOK.green, step: 1 }));
+  }
+  return makeSlide(id, "teach", title, els, brief);
+}
+const fadeSweets = [
+  fadeSlide(`${P}-fade-1`, "Answer on your whiteboard", "Every day I buy 2 bags and 3 sweets. How many bags and how many sweets after 4 days?", { st: { bags: 2, sweets: 3 }, rows: 4, answer: "8 bags and 12 sweets" },
+    "Whiteboards first. First click: the picture, only if pupils need it. Second click: the answer."),
+  fadeSlide(`${P}-fade-2`, "Answer on your whiteboard", "Every day I buy a bag and 4 sweets. How many bags and how many sweets after 5 days?", { st: { bags: 1, sweets: 4 }, rows: 3, answer: "5 bags and 20 sweets" },
+    "Whiteboards first. The picture shows three days as a scaffold; the question is five."),
+  fadeSlide(`${P}-fade-3`, "Answer on your whiteboard", "Every day I buy 3 bags and 2 sweets. How many bags and how many sweets after 6 days?", { answer: "18 bags and 12 sweets" },
+    "Words only, no picture. Click for the answer."),
+  fadeSlide(`${P}-fade-4`, "Answer on your whiteboard", "Every day I buy a bag, and give away 3 sweets. How many bags bought and sweets given away after 4 days?", { st: { bags: 1, sweets: 3, away: true }, rows: 3, answer: "4 bags bought, 12 sweets given away" },
+    "Whiteboards first. The picture shows three days as a scaffold; the question is four."),
+  fadeSlide(`${P}-fade-5`, "Answer on your whiteboard", "I buy 2 bags every day for 5 days. At the end I give away 4 sweets. How many bags bought and sweets given away?", { answer: "10 bags bought, 4 sweets given away" },
+    "Words only. The sweets are given away once, at the end, so it is 4 sweets, not 20."),
+];
+
+// ---------- the unknown, and a letter for it ----------
+const unknownBag = makeSlide(`${P}-unknown`, "teach", "What is in the bag?", [
+  ...titleEls("What is in the bag?"),
+  img(bagImage, 120, 190, 190, 228),
+  textEl(350, 230, 1150, 150, "We do not know how many sweets are in it.", 56, { middle: true, colour: LOOK.blue }),
+  img(bagWith("6"), 330, 470, 140, 168, 1), img(bagWith("10"), 700, 470, 140, 168, 2), img(bagWith("3"), 1070, 470, 140, 168, 3),
+  textEl(100, 690, 1400, 70, "It could be 6. It could be 10. It could be 3.", 48, { ...centre, colour: LOOK.grey, step: 3 }),
+  textEl(100, 770, 1400, 90, "A number we do not know is called an unknown.", 56, { ...centre, bold: true, colour: LOOK.blue, step: 4 }),
+], "Open the bag three ways. Pupils say what could be inside. The word to land is unknown: a number we do not know.");
+
+const nameIt = makeSlide(`${P}-name-it`, "teach", "A name for the unknown", [
+  ...titleEls("A name for the unknown"),
+  img(bagImage, 130, 200, 170, 204),
+  lineEl(340, 302, 200, 0, { colour: LOOK.grey, width: 8, arrow: true, step: 1 }),
+  maths(580, 215, 300, 190, "x", 140, 1, LOOK.blue),
+  textEl(100, 440, 1400, 80, "We give the unknown a letter. We will call it x.", 52, { ...centre, bold: true, colour: LOOK.blue, step: 1 }),
+  textEl(100, 535, 1400, 70, "x is the number of sweets in one bag. It is the same in every bag.", 42, { ...centre, colour: LOOK.grey, step: 2 }),
+  textEl(100, 625, 1400, 70, "We do not need to know what it is to write it down.", 42, { ...centre, colour: LOOK.grey, step: 3 }),
+  maths(100, 710, 1400, 110, "4\\text{ bags}=4\\times x=4x", 80, 4, LOOK.blue),
+  textEl(100, 820, 1400, 60, "4x means 4 lots of x.", 40, { ...centre, colour: LOOK.grey, step: 4 }),
+], "x is the number of sweets in one bag. It could be 6 or 10 or 3 but it is the same in every bag. Say that 4x means 4 lots of x, not 4 and then x.");
+
+const colourLight = makeSlide(`${P}-colour`, "teach", "The colour is not the letter now", [
+  ...titleEls("The colour is not the letter now"),
+  rect(235, 190, 30, 140, "#2f6fd6", "#1d4fa0"),
+  textEl(330, 190, 1170, 140, "Before, the colour told us the letter. A blue piece meant one letter.", 46, { middle: true }),
+  lineEl(100, 365, 1400, 0, { colour: "#cbd5e1", step: 1 }),
+  stick(250, 400, 200, 1),
+  textEl(330, 400, 1170, 200, "Now the stick is green because that is the colour of the real algebra tiles. The length of the stick is the unknown. We call it x.", 46, { middle: true, step: 1 }),
+  textEl(100, 650, 1400, 150, "The colour does not name it. The letter x does.", 60, { ...centre, bold: true, colour: LOOK.blue, step: 2 }),
+], "Make this explicit: in earlier lessons the colour was the letter. With real algebra tiles the green stick is x, the yellow square is 1 and red is negative; x squared is a different (blue) tile, a big square. The length of the stick is the unknown, and the letter names it.");
+
+// ---------- read the pieces, and draw them ----------
+function piecesRow(sticks: number, squares: number, negative: boolean, step: number): Els {
+  const ws = sticks * 70 - 40, wq = squares * 94 - 24, gap = sticks && squares ? 90 : 0, x0 = 800 - (ws + gap + wq) / 2, top = 200, h = 210, sq = 70;
+  return [
+    ...Array.from({ length: sticks }, (_, i) => stick(x0 + 15 + i * 70, top, h, step)),
+    ...Array.from({ length: squares }, (_, j) => unit(x0 + ws + gap + j * 94, top + h - sq, sq, step, negative)),
+  ];
+}
+function readDraw(id: string, n: number, mode: "read" | "draw", sticks: number, squares: number, negative: boolean, latex: string, brief: string) {
+  return makeSlide(id, "teach", mode === "read" ? `Read the pieces ${n}` : `Draw the pieces ${n}`, [
+    ...titleEls(mode === "read" ? `Read the pieces, picture ${n}` : `Draw the pieces, expression ${n}`),
+    ...piecesRow(sticks, squares, negative, mode === "read" ? 0 : 1),
+    maths(100, 500, 1400, 150, latex, 120, mode === "read" ? 1 : 0, LOOK.blue),
+    textEl(100, 700, 1400, 70, mode === "read" ? "Write it on your whiteboard, then click." : "Draw it on your whiteboard, then click.", 36, { ...centre, colour: LOOK.grey }),
+  ], brief);
+}
+const reads = [
+  readDraw(`${P}-read-1`, 1, "read", 2, 5, false, "2x+5", "Whiteboards: pupils write the expression from the pieces. Say it in words too: 2 sticks and 5 squares."),
+  readDraw(`${P}-read-2`, 2, "read", 4, 2, false, "4x+2", "Whiteboards: 4 sticks and 2 squares."),
+  readDraw(`${P}-read-3`, 3, "read", 3, 2, true, "3x-2", "Whiteboards: red squares are taken away, so the 2 is subtracted."),
+];
+const draws = [
+  readDraw(`${P}-draw-1`, 1, "draw", 3, 4, false, "3x+4", "Whiteboards: pupils draw the pieces from the expression. The picture appears on a click."),
+  readDraw(`${P}-draw-2`, 2, "draw", 4, 1, true, "4x-1", "Whiteboards: draw 4 sticks and 1 red square."),
+];
+
+const openBag = makeSlide(`${P}-open-bag`, "teach", "Open the bag", [
+  ...titleEls("Open the bag to check"),
+  maths(100, 175, 1400, 130, "4x+12", 110, 0, LOOK.blue),
+  img(bagWith("6"), 160, 340, 130, 156, 1),
+  maths(330, 355, 1150, 120, "x=6:\\quad 4\\times 6+12=36", 72, 1),
+  img(bagWith("10"), 160, 540, 130, 156, 2),
+  maths(330, 555, 1150, 120, "x=10:\\quad 4\\times 10+12=52", 72, 2),
+  textEl(100, 760, 1400, 90, "One expression. It gives the total for every bag.", 52, { ...centre, bold: true, colour: LOOK.blue, step: 3 }),
+], "The same four days as the sweets: 4 bags and 12 sweets is 4x + 12. When the bag is opened, x is a number and the total is a number.");
+
+const fadeAlgebra = [
+  fadeSlide(`${P}-fade-x1`, "Say it with x", "Every day I buy 3 bags and 2 sweets. After 4 days, write it with x.", { st: { bags: 3, sweets: 2 }, rows: 3, pieces: true, answer: "12x+8", latex: true },
+    "Whiteboards first. The pieces are a scaffold on the first click; the answer is on the second."),
+  fadeSlide(`${P}-fade-x2`, "Say it with x", "Every day I buy a bag and 4 sweets. After 6 days, write it with x.", { answer: "6x+24", latex: true },
+    "Words only. Click for the answer."),
+  fadeSlide(`${P}-fade-x3`, "Say it with x", "Every day I buy 2 bags and give away 3 sweets. After 5 days, write it with x.", { answer: "10x-15", latex: true },
+    "Words only. The sweets given away are taken away, so it is 10x − 15."),
+];
+
+// ---------- the worksheet: a picture per question, sweets then pieces (printed four to a page) ----------
+const nest = (svg: string, x: number, y: number, w: number, h: number) => svg.replace(/^<svg xmlns="[^"]*"/, `<svg x="${x}" y="${y}" width="${w}" height="${h}"`);
+const stext = (t: string, x: number, y: number, size = 22, anchor = "start", fill = "#1e293b", weight = 600) =>
+  `<text x="${x}" y="${y}" font-family="Segoe UI,Arial,sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${t}</text>`;
+const sheetUri = (inner: string) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420"><rect width="560" height="420" fill="#fff"/>${inner}</svg>`);
+const storyLines = (lines: string[]) => lines.map((l, i) => stext(l, 10, 30 + i * 28, 22)).join("");
+function sweetScene(lines: string[], st: Story, rows: number, ask: string): string {
+  const rowH = Math.min(92, Math.floor((420 - 70 - 40 - (lines.length - 1) * 28) / rows)), top = 40 + lines.length * 28, bh = rowH - 10, bw = Math.round(bh * 0.83);
+  let g = storyLines(lines) + `<line x1="270" y1="${top}" x2="270" y2="${top + rows * rowH}" stroke="#cbd5e1" stroke-width="2"/>`;
+  for (let i = 0; i < rows; i++) {
+    const y = top + i * rowH;
+    g += stext(`Day ${i + 1}`, 10, y + rowH / 2 + 8, 20) + `<line x1="10" y1="${y + rowH}" x2="550" y2="${y + rowH}" stroke="#cbd5e1" stroke-width="2"/>`;
+    for (let n = 0; n < st.bags; n++) g += nest(bagSvg("?"), 90 + n * (bw + 10), y + 5, bw, bh);
+    for (let n = 0; n < st.sweets; n++) {
+      const x = 290 + n * 66, sh = 38, sw = 60;
+      g += nest(sweetSvg, x, y + (rowH - sh) / 2, sw, sh);
+      if (st.away) g += `<line x1="${x - 2}" y1="${y + (rowH - sh) / 2 - 4}" x2="${x + sw + 2}" y2="${y + (rowH + sh) / 2 + 4}" stroke="#dc2626" stroke-width="5"/>`;
+    }
+  }
+  return g + stext(ask, 10, 408, 22, "start", "#1d4fa0", 700);
+}
+function piecesScene(lines: string[], sticks: number, squares: number, negative: boolean, ask: string): string {
+  const ws = sticks * 52, wq = squares * 64, gap = sticks && squares ? 50 : 0, x0 = 280 - (ws + gap + wq) / 2;
+  let g = storyLines(lines);
+  for (let i = 0; i < sticks; i++) g += `<rect x="${x0 + i * 52 + 8}" y="110" width="26" height="170" fill="${GREEN[0]}" stroke="${GREEN[1]}" stroke-width="3"/>`;
+  for (let j = 0; j < squares; j++) g += `<rect x="${x0 + ws + gap + j * 64}" y="${280 - 52}" width="52" height="52" fill="${negative ? RED[0] : YELLOW[0]}" stroke="${negative ? RED[1] : YELLOW[1]}" stroke-width="3"/>`;
+  return g + stext(ask, 10, 408, 22, "start", "#1d4fa0", 700);
+}
+const textScene = (lines: string[], ask: string) => storyLines(lines) + stext(ask, 10, 408, 22, "start", "#1d4fa0", 700);
+const sheetItems: PictureSheetItem[] = [
+  { src: sheetUri(sweetScene(["Every day I buy a bag and 4 sweets."], { bags: 1, sweets: 4 }, 3, "How many after 3 days?")), working: ["3 days of 1 bag: 3 bags", "3 days of 4 sweets: 4 × 3 = 12 sweets"], answer: "3 bags and 12 sweets", prompt: "___ bags and ___ sweets" },
+  { src: sheetUri(sweetScene(["Every day I buy 2 bags and 3 sweets."], { bags: 2, sweets: 3 }, 2, "How many after 5 days?")), working: ["5 days of 2 bags: 2 × 5 = 10 bags", "5 days of 3 sweets: 3 × 5 = 15 sweets"], answer: "10 bags and 15 sweets", prompt: "___ bags and ___ sweets" },
+  { src: sheetUri(sweetScene(["Every day I buy a bag and give away 2 sweets."], { bags: 1, sweets: 2, away: true }, 3, "How many after 3 days?")), working: ["3 days of 1 bag: 3 bags bought", "3 days of 2 sweets: 2 × 3 = 6 sweets given away"], answer: "3 bags bought and 6 sweets given away", prompt: "___ bags bought and ___ sweets given away" },
+  { src: sheetUri(textScene(["Every day I buy 2 bags and give away", "1 sweet. No picture this time."], "How many after 6 days?")), working: ["6 days of 2 bags: 12 bags bought", "6 days of 1 sweet: 6 sweets given away"], answer: "12 bags bought and 6 sweets given away", prompt: "___ bags bought and ___ sweets given away" },
+  { src: sheetUri(piecesScene(["Each stick is x, each yellow square is 1."], 3, 2, false, "Write what the pieces show.")), working: ["3 sticks: 3x", "2 squares: + 2"], answer: "3x + 2", prompt: "___" },
+  { src: sheetUri(piecesScene(["Each stick is x. The red squares are taken away."], 2, 4, true, "Write what the pieces show.")), working: ["2 sticks: 2x", "4 red squares: − 4"], answer: "2x − 4", prompt: "___" },
+  { src: sheetUri(textScene(["Draw the pieces for 4x + 3 in the box below.", "Use a stick for x and a square for 1."], "Draw it, then check the number of each piece.")), answerSrc: sheetUri(piecesScene(["Draw the pieces for 4x + 3 in the box below."], 4, 3, false, "4 sticks and 3 squares")), working: ["4x is 4 sticks", "+ 3 is 3 squares"], answer: "4 sticks and 3 squares", prompt: "I drew ___ sticks and ___ squares" },
+  { src: sheetUri(textScene(["Every day I buy 3 bags and 2 sweets.", "Each bag has x sweets."], "Write it with x after 4 days.")), working: ["4 days of 3 bags: 12 bags is 12x", "4 days of 2 sweets: 8"], answer: "12x + 8", prompt: "___" },
+];
+const worksheet = () => {
+  const s = S.pictureSheet(`${P}-worksheet`, { title: "Bags, sweets and pieces", note: "Work out each answer. Questions 1 to 4 are bags and sweets. Questions 5 and 6 read the pieces. Question 7 is to draw them. In question 8 each bag holds x sweets.", items: sheetItems }, TOOL);
+  return { ...s, brief: "Eight authored questions, printed four to an A4 page with a worked answer copy: bags and sweets (1 and 2), giving away (3 and 4, with 4 in words only), reading the pieces (5 and 6), drawing the pieces (7) and a story written with x (8). Answers appear on a click." };
+};
 
 // ---------- 5. the bracket ----------
 function groupBox(x: number, y: number, negative: boolean, step: number): Els {
@@ -244,11 +401,11 @@ const grid = gridSlide;
 /** Lesson 1: bags and sweets (positive stories only), then the first step into the pieces. */
 export const part1 = () => ({
   id: ID, title: "Expanding single brackets 1: bags and sweets", strand: "Algebra", questionVersion: 2,
-  summary: "Lesson 1 of 2. Bags and loose sweets in a day-by-day grid, how many bags and how many sweets after several days, giving sweets away, then the bag becomes a stick and a sweet a square.",
+  summary: "Lesson 1 of 2. Bags and loose sweets in a day-by-day grid, giving sweets away, whiteboards with the picture faded out, then the bag becomes an unknown called x, a green stick and a yellow square, with reading and drawing the pieces and a worksheet.",
   tool: TOOL,
   slides: [
     S.title(`${P}-title`, "Bags and sweets", "Expanding brackets, lesson 1"),
-    S.objective(`${P}-objective`, "Say how many bags and how many sweets are bought or given away after several days, and start to draw them with pieces.", ["Say bags and sweets as two separate amounts, including sweets given away", "Know why we cannot give one number for the total", "Draw a bag as a stick and a sweet as a square"]),
+    S.objective(`${P}-objective`, "Say how many bags and how many sweets are bought or given away after several days, and start to draw them with pieces.", ["Say bags and sweets as two separate amounts, including sweets given away", "Know why we cannot give one number for the total", "Say that the number in a bag is an unknown and call it x", "Read and draw pieces: a stick is x, a square is 1"]),
     S.divider(`${P}-div-sweets`, "Bags and sweets", "No letters yet"),
     oneDay,
     grid(`${P}-grid-build`, "Every day: a bag and 3 sweets", { bags: 1, sweets: 3 }, { rows: 4, totals: ["4 bags", "12 sweets"] },
@@ -266,10 +423,22 @@ export const part1 = () => ({
     grid(`${P}-grid-away-wb`, "Every day: 2 bags, and 1 sweet given away", { bags: 2, sweets: 1, away: true },
       { rows: 2, totals: ["10 bags", "5 sweets given away"], asked: "How many bags bought and sweets given away after 5 days?" }, "Whiteboards: two days are shown, the question is five."),
     twoStories,
+    S.divider(`${P}-div-fade`, "Without the picture", "Try it first. The picture is there if you need it"),
+    ...fadeSweets,
     S.divider(`${P}-div-algebra`, "From sweets to pieces", "The bag is a number we do not know"),
+    unknownBag,
+    nameIt,
+    colourLight,
     piecesSlide(true),
     piecesGrid,
-    S.summary(`${P}-summary`, "Bags and sweets", ["Every bag has the same number of sweets. We do not know how many.", "Say the bags and the sweets as two separate amounts.", "A stick stands for a bag. A square stands for a sweet. A red square is a sweet given away."]),
+    S.divider(`${P}-div-read`, "Reading and drawing pieces", "Pieces to expression, expression to pieces"),
+    ...reads,
+    ...draws,
+    openBag,
+    ...fadeAlgebra,
+    S.divider(`${P}-div-sheet`, "Worksheet"),
+    worksheet(),
+    S.summary(`${P}-summary`, "Bags and sweets", ["Every bag has the same number of sweets. We do not know how many.", "A number we do not know is an unknown. We give it a letter: x.", "A green stick is x, a yellow square is 1, a red square is taken away. The colour matches the tiles; the letter names the unknown.", "4 bags and 12 sweets is 4x + 12."]),
   ],
 });
 
