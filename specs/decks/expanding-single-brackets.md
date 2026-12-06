@@ -1,6 +1,6 @@
 # Expanding single brackets (9M6)
 
-**Status:** plan, for Harry's review. Nothing is built. Next step after approval: the look card (`npm run deck -- looks`), then the build.
+**Status:** built (25 slides) and checked; look card approved by Harry 2026-12-06. Not yet published. The 3x(2x + 1) extension is left out until Harry decides. Next step after approval: the look card (`npm run deck -- looks`), then the build.
 
 **Idea:** start with no algebra at all, only a story told in pictures: a bag of sweets (a number we do not know, the same in every bag) and single sweets. Pupils say "how many bags and how many sweets" before any letter appears. The bag becomes the stick (x), a sweet becomes a unit, and the same picture turns into 4(x + 3) and then an area model.
 
@@ -70,3 +70,10 @@ Answer form: terms in the order they appear in the bracket, an expanded expressi
 3. How many sweets-only slides is right? The plan has 6 (slides 2 to 7); the whiteboard slide (4) is the one to lengthen if the class needs more.
 4. Is the extension (3x(2x + 1)) in this lesson, or left for the next?
 5. Class pitch for the numbers (upper, middle or lower band)?
+
+## Built (2026-12-06)
+
+- Defaults taken while Harry's answers were open: the bag becomes the **blue stick** (as in Like Terms Bridge), the letter is **x** from the start of the algebra, 3x(2x + 1) is **not** in the deck.
+- The practice set and exit ticket are `Q.open` (the Expanding Brackets tool's own working for a single bracket is a diagram, so there is no builder to extract). Every answer is computed in the build script and checked by substituting x = 7; each question has one named wrong answer ("only the first term multiplied").
+- Built with `--allow-repeats`: with small numbers a no-repeat rule for numbers cannot hold across a set of expressions (2 to 11 as multipliers and constants). No expression and no pair repeats; the worked numbers are 3 and 4 and are not asked in the set.
+- The algebraic area model is drawn from shapes, because the site's Area model piece takes numbers only.

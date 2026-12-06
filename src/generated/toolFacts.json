@@ -593,7 +593,9 @@
    "printBasket": false,
    "tests": true,
    "about": true,
-   "decks": [],
+   "decks": [
+    "expanding-single-brackets"
+   ],
    "skillLinks": false,
    "representations": [],
    "spec": false
