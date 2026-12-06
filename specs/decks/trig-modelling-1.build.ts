@@ -5,11 +5,53 @@
 //   npm run deck -- check trig-modelling-1 --layout
 import { S, makeSlide, lineEl, LOOK } from "/src/decks/builder";
 import type { DeckDef, Slide } from "/src/decks/types";
-import { setPictureDir, textEl, centred, BLUE, img, box, stack, place, head, qCard, board, worked, workedParts, boardParts, pair, pairParts, WIDE, ROUND } from "./textbookLesson";
+import type { Part } from "./textbookLesson";
+import { setPictureDir, textEl, centred, BLUE, img, box, stack, place, head, qCard, board, worked, workedParts, boardParts, pair, pairParts, overview, WIDE, ROUND } from "./textbookLesson";
 
 const ID = "trig-modelling-1";
 setPictureDir(`specs/decks/${ID}`);
 
+
+// A question with parts: the whole question first (every part on show), then one slide per part.
+const reflectedParts: Part[] = [
+  { ask: "Find the least and greatest heights of the ball.", steps: ["Least height: $\\cos 2t = 1$, so $h = 20 - 5 = 15$", "Greatest height: $\\cos 2t = -1$, so $h = 20 + 5 = 25$"] },
+  { ask: "Find the time for one full oscillation.", steps: ["Period $= \\dfrac{2\\pi}{2} = \\pi$"] },
+  { ask: "Find the first time after release that the ball reaches its greatest height.", steps: ["Greatest height when $\\cos 2t = -1$", "$2t = \\pi$, so $t = \\dfrac{\\pi}{2}$"] },
+];
+const reflectedStem = "A ball on a spring moves up and down. Its height above the floor, $h$ cm, $t$ seconds after release is $h = 20 - 5\\cos 2t$.";
+const ctxModelParts: Part[] = [
+  { ask: "Write down the maximum and minimum temperatures.", steps: ["Maximum $18 + 6 = 24\\,{}^\\circ\\text{C}$, minimum $18 - 6 = 12\\,{}^\\circ\\text{C}$"] },
+  { ask: "Find the time taken for one full cycle.", steps: ["Period $= \\dfrac{2\\pi}{\\pi/12} = 24$ hours"] },
+  { ask: "Find the first time the temperature is at its maximum.", steps: ["$\\sin\\left(\\dfrac{\\pi t}{12}\\right) = 1$ when $\\dfrac{\\pi t}{12} = \\dfrac{\\pi}{2}$, so $t = 6$ (6 am)"] },
+];
+const ctxModelStem = "The temperature, $T\\,{}^\\circ\\text{C}$, in a greenhouse $t$ hours after midnight is modelled by $T = 18 + 6\\sin\\left(\\dfrac{\\pi t}{12}\\right)$.";
+
+const springStem = "A mass on a spring moves up and down. Its height above the floor, $h$ cm, $t$ seconds after release is $h = 30 - 8\\cos(\\pi t)$.";
+const springParts: Part[] = [
+  { ask: "Write down the least and greatest heights of the mass.", steps: ["Least height: $\\cos(\\pi t) = 1$, so $h = 30 - 8 = 22$", "Greatest height: $\\cos(\\pi t) = -1$, so $h = 30 + 8 = 38$"] },
+  { ask: "Find the time for one full oscillation.", steps: ["Period $= \\dfrac{2\\pi}{\\pi} = 2$ seconds"] },
+  { ask: "Find the height of the mass $\\dfrac{1}{3}$ of a second after release.", steps: ["$h = 30 - 8\\cos\\left(\\dfrac{\\pi}{3}\\right)$", "$h = 30 - 8 \\times \\dfrac{1}{2} = 26$ cm"] },
+];
+const estuaryStem = "The depth of water, $d$ metres, in an estuary is $7$ m at high tide and $3$ m at low tide $6$ hours later.";
+const estuaryParts: Part[] = [
+  { ask: "Find $d$ in terms of $t$, in the form $d = m + a\\cos bt$, where $t$ is in hours after high tide.",
+    steps: ["$m = \\dfrac{7 + 3}{2} = 5$,  $a = \\dfrac{7 - 3}{2} = 2$", "Period $= 12$, so $\\dfrac{2\\pi}{b} = 12$ and $b = \\dfrac{\\pi}{6}$", "$d = 5 + 2\\cos\\left(\\dfrac{\\pi t}{6}\\right)$"] },
+  { ask: "Find the depth of the water $2$ hours after high tide.", steps: ["$d = 5 + 2\\cos\\left(\\dfrac{\\pi}{3}\\right)$", "$d = 5 + 2 \\times \\dfrac{1}{2} = 6$ m"] },
+  { ask: "Find the first time after high tide that the depth is $4$ m.",
+    steps: ["$5 + 2\\cos\\left(\\dfrac{\\pi t}{6}\\right) = 4$, so $\\cos\\left(\\dfrac{\\pi t}{6}\\right) = -\\dfrac{1}{2}$", "$\\dfrac{\\pi t}{6} = \\dfrac{2\\pi}{3}$", "$t = 4$ hours"] },
+];
+const circleStem = "A point moves at constant speed around a circle of radius $5$ cm centred at the origin. It starts at $(0, 5)$ and takes $4$ seconds for one full rotation. Let $h$ be its height above the $x$-axis.";
+const circleParts: Part[] = [
+  { ask: "Find an equation for $h$ in terms of time, $t$ seconds.", steps: ["The point starts at its maximum, so $h = 5\\cos\\theta$", "$\\theta = 2\\pi$ when $t = 4$, so $\\theta = \\dfrac{\\pi t}{2}$", "Hence $h = 5\\cos\\left(\\dfrac{\\pi t}{2}\\right)$"] },
+  { ask: "Find the first time that the point is on the $x$-axis.", steps: ["$h = 0$, so $\\cos\\left(\\dfrac{\\pi t}{2}\\right) = 0$", "$\\dfrac{\\pi t}{2} = \\dfrac{\\pi}{2}$, so $t = 1$ second"] },
+];
+const wheelStem = "A Ferris wheel has radius $15$ m and its centre is $17$ m above the ground. It takes $12$ minutes to complete one full rotation, and a seat starts at the highest point. $\\theta$ is the angle between the radius to a seat and the upward vertical, and $h$ is the height of the seat above the ground.";
+const wheelParts: Part[] = [
+  { ask: "Find an expression for $h$ in terms of $\\theta$.", steps: ["$h = 17 + 15\\cos\\theta$"] },
+  { ask: "Find $\\theta$ in terms of $t$, the time in minutes.", steps: ["$\\theta = \\dfrac{2\\pi t}{12} = \\dfrac{\\pi t}{6}$"] },
+  { ask: "Write $h$ in terms of $t$. Find the height of the seat after $2$ minutes, and the first time it is level with the centre of the wheel.",
+    steps: ["$h = 17 + 15\\cos\\left(\\dfrac{\\pi t}{6}\\right)$", "$t = 2$: $h = 17 + 15\\cos\\left(\\dfrac{\\pi}{3}\\right) = 17 + 7.5 = 24.5$ m", "Level with the centre: $15\\cos\\left(\\dfrac{\\pi t}{6}\\right) = 0$, so $\\dfrac{\\pi t}{6} = \\dfrac{\\pi}{2}$", "$t = 3$ minutes"] },
+];
 
 const slides: Slide[] = [
   // 1
@@ -92,6 +134,11 @@ const slides: Slide[] = [
         brief: "Solve for t using the inverse cosine and the symmetry of the graph." },
     ], "Build the model from high and low tide, then solve for the times.", { size: 34, qSize: 32, pw: 600, aSize: 34 }),
 
+  // 13b - support: the same idea, new values
+  overview("tm-sup-estuary", "Support - Estuary Tide", "Support", estuaryStem, estuaryParts, 46),
+  ...boardParts("tm-sup-estuary", "Support - Estuary Tide", "Support", estuaryStem, estuaryParts,
+    "Build d = m + a cos bt from high and low water, find a depth by substitution, then solve for a time using exact values.", 36, 38),
+
   // 14 - choosing sin or cos
   makeSlide("tm-choose", "teach", "Choosing Sin or Cos", [
     ...head("Choosing Sin or Cos"),
@@ -104,21 +151,27 @@ const slides: Slide[] = [
     ]),
   ]),
 
-  // 15 - reflected cosine
-  ...workedParts("tm-reflected", "Worked Example - Reflected Cosine",
-    "A ball on a spring moves up and down. Its height above the floor, $h$ cm, $t$ seconds after release is $h = 20 - 5\\cos 2t$.", [
-      { ask: "Find the least and greatest heights of the ball.", steps: ["Least height: $\\cos 2t = 1$, so $h = 20 - 5 = 15$", "Greatest height: $\\cos 2t = -1$, so $h = 20 + 5 = 25$"] },
-      { ask: "Find the time for one full oscillation.", steps: ["Period $= \\dfrac{2\\pi}{2} = \\pi$"] },
-      { ask: "Find the first time after release that the ball reaches its greatest height.", steps: ["Greatest height when $\\cos 2t = -1$", "$2t = \\pi$, so $t = \\dfrac{\\pi}{2}$"] },
-    ], "Interpret a negative cosine coefficient: the ball starts at the least height, and the extremes come from cos 2t = 1 and -1.", { size: 44, qSize: 38 }),
+  // 14b - support: choose the form (quickfire, one slide)
+  board("tm-sup-choose", "Support - Choose the Form", "Support",
+    "Choose $a\\cos bt$, $a\\sin bt$ or $-a\\cos bt$ to model each situation, where $t = 0$ is the start.\n" +
+    "(a) The tide at the middle of its range and rising\n(b) A mass on a spring released from its lowest point\n(c) A pendulum released from its highest point",
+    ["(a) $a\\sin bt$, it starts on the midline and rises", "(b) $-a\\cos bt$, it starts on the minimum", "(c) $a\\cos bt$, it starts on the maximum"],
+    "Decide between a cos bt, a sin bt and -a cos bt from where the quantity starts: maximum, midline rising or minimum.", 38, 38),
+
+  // 15 - reflected cosine: whole question, then a part at a time
+  overview("tm-reflected", "Worked Example - Reflected Cosine", "Mandatory", reflectedStem, reflectedParts, 46),
+  ...workedParts("tm-reflected", "Worked Example - Reflected Cosine", reflectedStem, reflectedParts,
+    "Interpret a negative cosine coefficient: the ball starts at the least height, and the extremes come from cos 2t = 1 and -1.", { size: 44, qSize: 38 }),
+
+  // 15b - support: the same idea, new values
+  overview("tm-sup-spring", "Support - Mass on a Spring", "Support", springStem, springParts, 46),
+  ...boardParts("tm-sup-spring", "Support - Mass on a Spring", "Support", springStem, springParts,
+    "Read a reflected-cosine model with b containing pi: the extremes, the period 2π/b, and a height found by substituting a time.", 38, 40),
 
   // 16 - context: read a model
-  ...boardParts("tm-ctx-model", "Board Work - Context", "Mandatory",
-    "The temperature, $T\\,{}^\\circ\\text{C}$, in a greenhouse $t$ hours after midnight is modelled by $T = 18 + 6\\sin\\left(\\dfrac{\\pi t}{12}\\right)$.", [
-      { ask: "Write down the maximum and minimum temperatures.", steps: ["Maximum $18 + 6 = 24\\,{}^\\circ\\text{C}$, minimum $18 - 6 = 12\\,{}^\\circ\\text{C}$"] },
-      { ask: "Find the time taken for one full cycle.", steps: ["Period $= \\dfrac{2\\pi}{\\pi/12} = 24$ hours"] },
-      { ask: "Find the first time the temperature is at its maximum.", steps: ["$\\sin\\left(\\dfrac{\\pi t}{12}\\right) = 1$ when $\\dfrac{\\pi t}{12} = \\dfrac{\\pi}{2}$, so $t = 6$ (6 am)"] },
-    ], "Read the maximum, minimum, period and first maximum from a model of the form m + a sin bt."),
+  overview("tm-ctx-model", "Board Work - Context", "Mandatory", ctxModelStem, ctxModelParts, 46),
+  ...boardParts("tm-ctx-model", "Board Work - Context", "Mandatory", ctxModelStem, ctxModelParts,
+    "Read the maximum, minimum, period and first maximum from a model of the form m + a sin bt."),
 
   // 17 - goal (support)
   board("tm-goal2", "Board Work - Goal", "Support",
@@ -128,6 +181,13 @@ const slides: Slide[] = [
      "$d = 6 + 3\\cos\\left(\\dfrac{\\pi t}{6}\\right)$"],
     "Build a model m + a cos bt from a description of high and low values and the time between high tides.", 38, 36),
 
+  // 17b - support: build a sine model
+  board("tm-sup-sin", "Support - Build a Sine Model", "Support",
+    "A cold store varies between $2\\,{}^\\circ\\text{C}$ and $10\\,{}^\\circ\\text{C}$. At midnight ($t = 0$) it is at the middle of this range and rising, and one cycle takes $24$ hours.\n" +
+    "Model the temperature, $T\\,{}^\\circ\\text{C}$, $t$ hours after midnight, as $T = m + a\\sin bt$. Find $T$ at $2$ am.",
+    ["$m = \\dfrac{10 + 2}{2} = 6$,  $a = \\dfrac{10 - 2}{2} = 4$", "Period $= 24$, so $b = \\dfrac{2\\pi}{24} = \\dfrac{\\pi}{12}$", "$T = 6 + 4\\sin\\left(\\dfrac{\\pi t}{12}\\right)$", "At $2$ am: $T = 6 + 4\\sin\\left(\\dfrac{\\pi}{6}\\right) = 6 + 2 = 8\\,{}^\\circ\\text{C}$"],
+    "Build a model m + a sin bt when the quantity starts on the midline and rises, then substitute a time.", 30, 34),
+
   // 18 - WE 7.11 diagram
 
   // 19 - WE 7.11 working
@@ -136,6 +196,11 @@ const slides: Slide[] = [
     ["From the diagram: $h = 2\\sin\\theta$", "$\\theta = 0$ when $t = 0$", "$\\theta = 2\\pi$ when $t = 3$", "So $\\theta = \\dfrac{2\\pi}{3}t$", "Hence $h = 2\\sin\\left(\\dfrac{2\\pi t}{3}\\right)$"],
     "Write h in terms of the angle first, then link the angle to time using the time for one full rotation.",
     { size: 34, qSize: 30 }),
+
+  // 19b - support: a point on a circle, new values
+  overview("tm-sup-circle", "Support - Point on a Circle", "Support", circleStem, circleParts, 40),
+  ...boardParts("tm-sup-circle", "Support - Point on a Circle", "Support", circleStem, circleParts,
+    "A point that starts at the top of a circle gives a cosine, not a sine: build h from the angle and the time for one rotation, then solve h = 0.", 30, 36),
 
   // 20 - Ferris wheel diagram
 
@@ -147,6 +212,11 @@ const slides: Slide[] = [
       { ask: "Write $h$ in terms of $t$. For how long is the seat more than $17$ m above the ground?",
         steps: ["$h = 12 - 10\\cos\\left(\\dfrac{\\pi t}{4}\\right)$", "$h > 17$: $\\cos\\left(\\dfrac{\\pi t}{4}\\right) < -\\dfrac{1}{2}$", "$\\dfrac{2\\pi}{3} < \\dfrac{\\pi t}{4} < \\dfrac{4\\pi}{3}$, so $\\dfrac{8}{3} < t < \\dfrac{16}{3}$", "Time above $17$ m $= \\dfrac{16}{3} - \\dfrac{8}{3} = \\dfrac{8}{3}$ minutes"] },
     ], "Model a point on a rotating wheel with a reflected cosine, then solve an inequality for the time spent above a given height.", { size: 36, qSize: 30, pw: 520, aSize: 34 }),
+
+  // 21b - support: a bigger wheel, new values
+  overview("tm-sup-wheel", "Support - Big Wheel", "Support", wheelStem, wheelParts, 36),
+  ...boardParts("tm-sup-wheel", "Support - Big Wheel", "Support", wheelStem, wheelParts,
+    "A wheel whose seat starts at the top gives h = m + a cos, with the sign flipped; then substitute a time and solve for the time level with the centre.", 30, 36),
 
   // 23 - homework
   makeSlide("tm-homework", "structure", "Homework", [
