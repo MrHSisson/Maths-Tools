@@ -5380,6 +5380,22 @@
     }
    ]
   },
+  "a-level-bingo": {
+   "changes": [
+    {
+     "date": "2026-12-06",
+     "title": "A-Level Vegas (new game, behind Developing-tools mode)"
+    }
+   ]
+  },
+  "a-level-vegas": {
+   "changes": [
+    {
+     "date": "2026-12-06",
+     "title": "A-Level Vegas (new game, behind Developing-tools mode)"
+    }
+   ]
+  },
   "dimensional-analysis": {
    "subTools": [
     {

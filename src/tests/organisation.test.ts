@@ -76,6 +76,8 @@ const STANDALONE_BY_DESIGN = [
   "Generators/MultiplicationGenerator",
   "Generators/NegativeOperationsGenerator",
   "Generators/TimesTablesGenerator",
+  "Interactive/ALevelBingo",
+  "Interactive/ALevelVegas",
   "Interactive/AlgebraTiles",
   "Interactive/GrapherLab",
   "Interactive/NegativeCounters",
