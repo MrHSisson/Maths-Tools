@@ -31,6 +31,15 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-06 — Trig modelling deck: all-parts slides and support questions
+
+- Every multi-part question in the modelling half of `trig-modelling-1` now has a slide before its solutions showing the whole question with every part on display (the diagram questions already had this as their first slide). New kit helper `overview` in `specs/decks/textbookLesson.ts`.
+- Added six Support questions after the mandatory examples they follow. Each uses the same skill with a different goal, so pupils do not repeat the worked steps: Estuary Tide (build the model, find a depth at a given time, find the first time a depth is reached, exact values), Choose the Form (quickfire, in an order that differs from the Key Point), Mass on a Spring (b contains pi: extremes, period, a height by substitution), Build a Sine Model (starts on the midline, plus a temperature at 2 am), Point on a Circle (starts at the top, so a cosine, then solve h = 0) and Big Wheel (seat starts at the top, so the sign flips; height after 2 minutes and the first time level with the centre). The deck goes from 30 to 49 slides.
+- Rechecked every new answer by calculation (for example d = 5 + 2cos(pi t/6) gives 6 m at 2 hours and 4 m at t = 4; the wheel gives 24.5 m and t = 3). Layout check passes; the existing slides keep their ids.
+
+Agent: Claude Code
+Notes: Claude Code — trig modelling deck follow-up (not yet in the planner Build Log)
+
 ## 2026-12-06 — Printables page, pupil number line strips and a whiteboard number line
 
 - New **Printables** page in the Classroom tab (`/printables`): every ready-made A4 sheet in one place, with a picture, a plain sentence, the page count and a Print / save as PDF button. Sheets that no tool offers now have a home; sheets a tool offers in its menu appear here too.
@@ -71,6 +80,16 @@ Notes: Build Log block not yet written (planner tools unavailable this session)
 
 Agent: Claude Code
 Notes: Build Log block not yet written (planner tools unavailable).
+
+## 2026-12-06 — A-Level Vegas (new game, behind Developing-tools mode)
+
+- New classroom revision game `A-Level Vegas` (`/a-level-vegas`, `src/tools/Interactive/ALevelVegas.tsx`; question bank and betting rules in `ALevelVegasData.ts`), in a new A-Level category `A-Level Games`, `enabled: false` for now. A-Level Bingo (`/a-level-bingo`, `ALevelBingo.tsx`, also `enabled: false`) stays alongside it as a backup: students pick 9 of 25 answers and the teacher asks the questions. Both games read one shared question bank, `ALevelQuestions.ts`, so a fixed question fixes both.
+- How it plays: each group starts with a pot (£20, £50 or £100); each round shows only the topic, the groups choose a stake (smallest to biggest stake, never more than the pot) and then the question is shown; the answer is revealed and each group is marked right (stake added) or wrong (stake lost); the last question can be all-in (stake up to the whole pot). Standings and winnings at the end, with confetti. Setup: set (Set 1 AS Pure, Set 2 A2 Pure, Set 3 Statistics & Mechanics, or all mixed), 8 to 20 questions, 2 to 8 named groups, the pot and the stake limits. Share link with `?set=&n=&groups=&start=&min=&max=&allin=&seed=`.
+- Styled after the Maths Vegas sample slides: black screen, neon yellow topic and "Answer:" labels, white question text, a gold bulb-lit marquee frame, gold buttons, the slide-1 rules on the title card (live from the settings), and stakes shown as casino chips in each group's colour. The look is self-contained in the tool (`av-` classes), so the rest of the site is unchanged.
+- 75 hand-authored questions in three sets of 25, each answer different within its set, kept to what the class has covered (Set 2 has no further trigonometry, trig calculus, differential equations or numerical methods) and light in tone. g = 9.8; answers carry no units, the unit is in the question. Every numeric answer is re-derived in `src/tests/aLevelVegas.test.ts`, which also tests the betting rules, including the worked example from the Maths Vegas sample slides.
+
+Agent: Claude Code
+Notes: Claude Code — A-Level Vegas (not yet in the planner Build Log)
 
 ## 2026-12-05 — Pathways become Playbooks
 
