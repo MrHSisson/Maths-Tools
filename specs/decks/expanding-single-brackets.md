@@ -4,6 +4,8 @@
 
 **Idea:** start with no algebra at all, only a story told in pictures: a bag of sweets (a number we do not know, the same in every bag) and single sweets. Pupils say "how many bags and how many sweets" before any letter appears. The bag becomes the stick (x), a sweet becomes a unit, and the same picture turns into 4(x + 3) and then an area model.
 
+**The look card is built** (`specs/decks/expanding-single-brackets.build.ts`, pictures in `sweets-art.ts`): three grid slides, so the layout is settled before the rest is made.
+
 **Picture first, words second.** Every sweets slide is a drawing, built up one click at a time, with at most one short line of text. The bag is a drawn bag with a "?" on it; a sweet is a small drawn sweet. Nothing is given away until after three positive stories.
 
 ## Flow
@@ -12,10 +14,10 @@
 |---|---|---|---|
 | 1 | Title, learning objective | "Expanding single brackets" | |
 | 2 | **Sweets 1: one day** | One bag (?) and 3 sweets. "Every bag has the same number of sweets. We do not know how many." | Say what they see |
-| 3 | **Sweets 2: building up** | Day 1, then day 2, 3, 4 appear a row per click. Two tallies on the right: bags, sweets. | Predict each row before the click |
-| 4 | **Sweets 3: whiteboards** | Picture of 2 days or 3 days; frame "___ bags and ___ sweets". Four stories, positive only (a bag and 2 sweets for 3 days; 2 bags and a sweet for 3 days; a bag and 5 sweets for 6 days; picture of 5 days and ask for 10). | Answer on whiteboards, two numbers each |
+| 3 | **Sweets 2: building up** | **A grid:** a row for each of days 1 to 4, a column of bags (drawn bags) and a column of loose sweets (drawn sweets). A row appears per click, then a Total row (4 bags, 12 sweets). | Predict each row before the click |
+| 4 | **Sweets 3: whiteboards** | The same grid, with the Total row left as "___ bags, ___ sweets" to fill in. Positive stories only; some rows are shown and the class says what days further down would be (a bag and 2 sweets for 3 days; 2 bags and a sweet for 3 days; a bag and 5 sweets for 6 days). | Answer on whiteboards, two numbers each |
 | 5 | **Sweets 4: can we say a number?** | The same 4 days with the question "how many sweets altogether?" Then the bag opens: 6 in it, then 10 in it. | See that the total changes with the bag, and 4 bags + 12 does not |
-| 6 | **Sweets 5: giving away** | A bag each day and 2 sweets given away (crossed out, in red). 3 days, then 5 days. Two more stories, picture only. | Say bags bought, sweets given away |
+| 6 | **Sweets 5: giving away** | The same grid with the columns "Bags bought" and "Sweets given away": a bag each day, 2 sweets crossed out in red. 3 days, then 5 days. Two more stories, picture only. | Say bags bought, sweets given away |
 | 7 | **Sweets 6: two stories** | Picture A: bag a day, give 2 away each day. Picture B: bag a day, give 2 away once at the end. Same bags, different sweets given away. | Say which is which and why |
 | 8 | **Divider: from sweets to algebra** | | |
 | 9 | **The pieces** | Bag becomes the blue stick, a sweet becomes a small square; negative sweets in red. The same blue pieces as the Like Terms Bridge deck, so the class has met them. Written beside: x and 1. | Name each piece |
