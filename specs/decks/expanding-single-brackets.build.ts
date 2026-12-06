@@ -35,7 +35,7 @@ function dayRow(i: number, st: Story, step: number, o: GridOpts): Els {
   const mid = COL.bags + (COL.sweets - COL.bags - 40) / 2;
   const els: Els = [textEl(COL.day, y + (rowH - 80) / 2, 250, 80, `Day ${i + 1}`, 48, { bold: true, middle: true, step })];
   if (o.pieces) {
-    const sq = Math.min(62, rowH - 52), gap = 22, sh = rowH - 20;
+    const sq = Math.min(62, rowH - (rowH < 100 ? 30 : 52)), gap = 22, sh = rowH - (rowH < 100 ? 14 : 20);
     for (let n = 0; n < st.bags; n++) els.push(stick(mid + (n - (st.bags - 1) / 2) * 60, y + (rowH - sh) / 2, sh, step));
     for (let n = 0; n < st.sweets; n++) els.push(unit(COL.sweets + 40 + n * (sq + gap), y + (rowH - sq) / 2, sq, step));
   } else {
@@ -50,7 +50,8 @@ function dayRow(i: number, st: Story, step: number, o: GridOpts): Els {
   return els;
 }
 
-function gridSlide(id: string, title: string, st: Story, o: GridOpts, brief?: string) {
+function gridSlide(id: string, title: string, st: Story, o0: GridOpts, brief?: string) {
+  const o: GridOpts = { ...o0, rowH: o0.rowH ?? (o0.rows >= 5 ? 84 : o0.rows === 4 ? 104 : undefined) };
   const rowH = o.rowH ?? 126, head = o.head ?? (st.away ? ["Bags bought", "Sweets given away"] : o.pieces ? ["Sticks", "Squares"] : ["Bags", "Sweets"]);
   const els: Els = [
     ...titleEls(title),
@@ -151,16 +152,16 @@ const piecesGrid = gridSlide(`${P}-pieces-grid`, "The same story with pieces", {
 function fadeSlide(id: string, title: string, story: string, o: { st?: Story; rows?: number; days?: number; answer: string; latex?: boolean; pieces?: boolean }, brief: string) {
   const els: Els = [...titleEls(title), textEl(100, 165, 1400, 120, story, 44, { ...centre, bold: true })];
   if (o.st && o.rows) {
-    const g: GridOpts = { rows: o.rows, rowH: 96, oy: 100, totals: ["", ""], pieces: o.pieces };
+    const rh = Math.min(96, Math.floor(384 / o.rows)), g: GridOpts = { rows: o.rows, rowH: rh, oy: 100, totals: ["", ""], pieces: o.pieces };
     const head = o.st.away ? ["Bags bought", "Sweets given away"] : o.pieces ? ["Sticks", "Squares"] : ["Bags", "Sweets"];
     els.push(
       textEl(COL.bags, HEAD_Y + 100, COL.sweets - COL.bags - 40, 60, head[0], 40, { ...centre, bold: true, colour: LOOK.blue, step: 1 }),
       textEl(COL.sweets, HEAD_Y + 100, COL.end - COL.sweets, 60, head[1], 40, { ...centre, bold: true, colour: LOOK.blue, step: 1 }),
       lineEl(COL.day, ROW_Y + 100, COL.end - COL.day, 0, { step: 1 }),
-      lineEl(COL.sweets - 20, HEAD_Y + 100, 0, ROW_Y + 100 + o.rows * 96 - HEAD_Y - 100, { colour: "#cbd5e1", step: 1 }),
+      lineEl(COL.sweets - 20, HEAD_Y + 100, 0, ROW_Y + 100 + o.rows * rh - HEAD_Y - 100, { colour: "#cbd5e1", step: 1 }),
       ...Array.from({ length: o.rows }, (_, i) => dayRow(i, o.st!, 1, g)).flat(),
     );
-    const ay = ROW_Y + 100 + o.rows * 96 + 14;
+    const ay = ROW_Y + 100 + o.rows * rh + 14;
     els.push(o.latex ? maths(100, ay, 1400, 100, o.answer, 76, 2, LOOK.green) : textEl(100, ay, 1400, 90, o.answer, 56, { ...centre, bold: true, colour: LOOK.green, step: 2 }));
   } else {
     els.push(o.latex ? maths(100, 420, 1400, 140, o.answer, 100, 1, LOOK.green) : textEl(100, 420, 1400, 140, o.answer, 70, { ...centre, bold: true, colour: LOOK.green, step: 1 }));
@@ -170,12 +171,12 @@ function fadeSlide(id: string, title: string, story: string, o: { st?: Story; ro
 const fadeSweets = [
   fadeSlide(`${P}-fade-1`, "Answer on your whiteboard", "Every day I buy 2 bags and 3 sweets. How many bags and how many sweets after 4 days?", { st: { bags: 2, sweets: 3 }, rows: 4, answer: "8 bags and 12 sweets" },
     "Whiteboards first. First click: the picture, only if pupils need it. Second click: the answer."),
-  fadeSlide(`${P}-fade-2`, "Answer on your whiteboard", "Every day I buy a bag and 4 sweets. How many bags and how many sweets after 5 days?", { st: { bags: 1, sweets: 4 }, rows: 3, answer: "5 bags and 20 sweets" },
-    "Whiteboards first. The picture shows three days as a scaffold; the question is five."),
+  fadeSlide(`${P}-fade-2`, "Answer on your whiteboard", "Every day I buy a bag and 4 sweets. How many bags and how many sweets after 5 days?", { st: { bags: 1, sweets: 4 }, rows: 5, answer: "5 bags and 20 sweets" },
+    "Whiteboards first. The picture shows every day as a scaffold."),
   fadeSlide(`${P}-fade-3`, "Answer on your whiteboard", "Every day I buy 3 bags and 2 sweets. How many bags and how many sweets after 6 days?", { answer: "18 bags and 12 sweets" },
     "Words only, no picture. Click for the answer."),
-  fadeSlide(`${P}-fade-4`, "Answer on your whiteboard", "Every day I buy a bag, and give away 3 sweets. How many bags bought and sweets given away after 4 days?", { st: { bags: 1, sweets: 3, away: true }, rows: 3, answer: "4 bags bought, 12 sweets given away" },
-    "Whiteboards first. The picture shows three days as a scaffold; the question is four."),
+  fadeSlide(`${P}-fade-4`, "Answer on your whiteboard", "Every day I buy a bag, and give away 3 sweets. How many bags bought and sweets given away after 4 days?", { st: { bags: 1, sweets: 3, away: true }, rows: 4, answer: "4 bags bought, 12 sweets given away" },
+    "Whiteboards first. The picture shows every day as a scaffold."),
   fadeSlide(`${P}-fade-5`, "Answer on your whiteboard", "I buy 2 bags every day for 5 days. At the end I give away 4 sweets. How many bags bought and sweets given away?", { answer: "10 bags bought, 4 sweets given away" },
     "Words only. The sweets are given away once, at the end, so it is 4 sweets, not 20."),
 ];
@@ -249,7 +250,7 @@ const openBag = makeSlide(`${P}-open-bag`, "teach", "Open the bag", [
 ], "The same four days as the sweets: 4 bags and 12 sweets is 4x + 12. When the bag is opened, x is a number and the total is a number.");
 
 const fadeAlgebra = [
-  fadeSlide(`${P}-fade-x1`, "Say it with x", "Every day I buy 3 bags and 2 sweets. After 4 days, write it with x.", { st: { bags: 3, sweets: 2 }, rows: 3, pieces: true, answer: "12x+8", latex: true },
+  fadeSlide(`${P}-fade-x1`, "Say it with x", "Every day I buy 3 bags and 2 sweets. After 4 days, write it with x.", { st: { bags: 3, sweets: 2 }, rows: 4, pieces: true, answer: "12x+8", latex: true },
     "Whiteboards first. The pieces are a scaffold on the first click; the answer is on the second."),
   fadeSlide(`${P}-fade-x2`, "Say it with x", "Every day I buy a bag and 4 sweets. After 6 days, write it with x.", { answer: "6x+24", latex: true },
     "Words only. Click for the answer."),
@@ -412,16 +413,16 @@ export const part1 = () => ({
       "Each day appears on a click. Pupils say the bags and the sweets for each day before the next click."),
     grid(`${P}-grid-wb1`, "Every day: 2 bags and 1 sweet", { bags: 2, sweets: 1 }, { rows: 3, totals: ["6 bags", "3 sweets"], asked: "How many bags and how many sweets after 3 days?" },
       "Whiteboards: two numbers, bags and sweets."),
-    grid(`${P}-grid-wb2`, "Every day: a bag and 5 sweets", { bags: 1, sweets: 5 }, { rows: 3, totals: ["5 bags", "25 sweets"], asked: "How many bags and how many sweets after 5 days?" },
-      "Whiteboards: three days are shown, the question is five."),
-    grid(`${P}-grid-wb3`, "Every day: 3 bags and 2 sweets", { bags: 3, sweets: 2 }, { rows: 2, totals: ["12 bags", "8 sweets"], asked: "How many bags and how many sweets after 4 days?" },
-      "Whiteboards: two days are shown, the question is four."),
+    grid(`${P}-grid-wb2`, "Every day: a bag and 5 sweets", { bags: 1, sweets: 5 }, { rows: 5, totals: ["5 bags", "25 sweets"], asked: "How many bags and how many sweets after 5 days?" },
+      "Whiteboards: every day is shown."),
+    grid(`${P}-grid-wb3`, "Every day: 3 bags and 2 sweets", { bags: 3, sweets: 2 }, { rows: 4, totals: ["12 bags", "8 sweets"], asked: "How many bags and how many sweets after 4 days?" },
+      "Whiteboards: every day is shown."),
     altogether,
     S.divider(`${P}-div-away`, "Giving sweets away", "After the bags and sweets we buy"),
     grid(`${P}-grid-away`, "Every day: a bag, and 2 sweets given away", { bags: 1, sweets: 2, away: true }, { rows: 3, totals: ["3 bags", "6 sweets given away"] },
       "Giving away comes after the positive stories. Say bags bought and sweets given away."),
     grid(`${P}-grid-away-wb`, "Every day: 2 bags, and 1 sweet given away", { bags: 2, sweets: 1, away: true },
-      { rows: 2, totals: ["10 bags", "5 sweets given away"], asked: "How many bags bought and sweets given away after 5 days?" }, "Whiteboards: two days are shown, the question is five."),
+      { rows: 5, totals: ["10 bags", "5 sweets given away"], asked: "How many bags bought and sweets given away after 5 days?" }, "Whiteboards: every day is shown."),
     twoStories,
     S.divider(`${P}-div-fade`, "Without the picture", "Try it first. The picture is there if you need it"),
     ...fadeSweets,
@@ -451,9 +452,9 @@ export const part2 = () => ({
     S.title(`${P}2-title`, "Expanding single brackets", "Lesson 2"),
     S.objective(`${P}2-objective`, "Expand a single bracket.", ["Show 4(x + 3) with pieces and an area model", "Expand brackets with positive and negative terms"]),
     S.divider(`${P}2-div-recap`, "Back to the sweets", "Bags, sweets and a few given away"),
-    grid(`${P}2-recap`, "Every day: a bag and 2 sweets", { bags: 1, sweets: 2 }, { rows: 3, totals: ["5 bags", "10 sweets"], asked: "How many bags and how many sweets after 5 days?" },
+    grid(`${P}2-recap`, "Every day: a bag and 2 sweets", { bags: 1, sweets: 2 }, { rows: 5, totals: ["5 bags", "10 sweets"], asked: "How many bags and how many sweets after 5 days?" },
       "Quick retrieval from lesson 1."),
-    grid(`${P}2-recap-away`, "Every day: 3 bags, and 1 sweet given away", { bags: 3, sweets: 1, away: true }, { rows: 2, totals: ["12 bags", "4 sweets given away"], asked: "How many bags bought and sweets given away after 4 days?" },
+    grid(`${P}2-recap-away`, "Every day: 3 bags, and 1 sweet given away", { bags: 3, sweets: 1, away: true }, { rows: 4, totals: ["12 bags", "4 sweets given away"], asked: "How many bags bought and sweets given away after 4 days?" },
       "Quick retrieval from lesson 1: giving away."),
     S.divider(`${P}2-div-bracket`, "The bracket", "One day is a bracket"),
     piecesGrid,
