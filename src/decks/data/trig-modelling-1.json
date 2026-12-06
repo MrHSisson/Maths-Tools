@@ -1698,7 +1698,7 @@
      "x": 100,
      "y": 166,
      "w": 1400,
-     "h": 336,
+     "h": 459,
      "shape": "rect",
      "fill": "#ffffff",
      "stroke": "#4472c4",
@@ -1711,8 +1711,8 @@
      "x": 130,
      "y": 183,
      "w": 1340,
-     "h": 302,
-     "text": "The depth of water, $d$ metres, in an estuary is $8$ m at high tide and $2$ m at low tide $5$ hours later.\n(a) Find $d$ in terms of $t$, in the form $d = m + a\\cos bt$, where $t$ is in hours after high tide.\n(b) Find the first two times after high tide when $d = 6$.",
+     "h": 425,
+     "text": "The depth of water, $d$ metres, in an estuary is $7$ m at high tide and $3$ m at low tide $6$ hours later.\n(a) Find $d$ in terms of $t$, in the form $d = m + a\\cos bt$, where $t$ is in hours after high tide.\n(b) Find the depth of the water $2$ hours after high tide.\n(c) Find the first time after high tide that the depth is $4$ m.",
      "size": 46,
      "colour": "#0f172a",
      "fixed": true,
@@ -1720,13 +1720,13 @@
      "id": "tm-sup-estuary-all-5"
     }
    ],
-   "built": "1adbw0e"
+   "built": "rs1ip4"
   },
   {
    "id": "tm-sup-estuary-a",
    "family": "practice",
    "title": "Support - Estuary Tide - Part (a)",
-   "brief": "Build d = m + a cos bt from high and low water and the time between them, then solve for the times with the inverse cosine.",
+   "brief": "Build d = m + a cos bt from high and low water, find a depth by substitution, then solve for a time using exact values.",
    "els": [
     {
      "kind": "text",
@@ -1788,7 +1788,7 @@
      "y": 183,
      "w": 1340,
      "h": 188,
-     "text": "The depth of water, $d$ metres, in an estuary is $8$ m at high tide and $2$ m at low tide $5$ hours later.\n(a) Find $d$ in terms of $t$, in the form $d = m + a\\cos bt$, where $t$ is in hours after high tide.",
+     "text": "The depth of water, $d$ metres, in an estuary is $7$ m at high tide and $3$ m at low tide $6$ hours later.\n(a) Find $d$ in terms of $t$, in the form $d = m + a\\cos bt$, where $t$ is in hours after high tide.",
      "size": 36,
      "colour": "#0f172a",
      "fixed": true,
@@ -1801,7 +1801,7 @@
      "y": 424,
      "w": 1400,
      "h": 94,
-     "text": "$m = \\dfrac{8 + 2}{2} = 5$,  $a = \\dfrac{8 - 2}{2} = 3$",
+     "text": "$m = \\dfrac{7 + 3}{2} = 5$,  $a = \\dfrac{7 - 3}{2} = 2$",
      "size": 38,
      "colour": "#0f172a",
      "fixed": true,
@@ -1815,7 +1815,7 @@
      "y": 524,
      "w": 1400,
      "h": 94,
-     "text": "Period $= 10$, so $\\dfrac{2\\pi}{b} = 10$ and $b = \\dfrac{\\pi}{5}$",
+     "text": "Period $= 12$, so $\\dfrac{2\\pi}{b} = 12$ and $b = \\dfrac{\\pi}{6}$",
      "size": 38,
      "colour": "#0f172a",
      "fixed": true,
@@ -1829,7 +1829,7 @@
      "y": 624,
      "w": 1400,
      "h": 94,
-     "text": "$d = 5 + 3\\cos\\left(\\dfrac{\\pi t}{5}\\right)$",
+     "text": "$d = 5 + 2\\cos\\left(\\dfrac{\\pi t}{6}\\right)$",
      "size": 38,
      "colour": "#0f172a",
      "fixed": true,
@@ -1838,13 +1838,13 @@
      "id": "tm-sup-estuary-a-8"
     }
    ],
-   "built": "t8g0s7"
+   "built": "3hlbkq"
   },
   {
    "id": "tm-sup-estuary-b",
    "family": "practice",
    "title": "Support - Estuary Tide - Part (b)",
-   "brief": "Build d = m + a cos bt from high and low water and the time between them, then solve for the times with the inverse cosine.",
+   "brief": "Build d = m + a cos bt from high and low water, find a depth by substitution, then solve for a time using exact values.",
    "els": [
     {
      "kind": "text",
@@ -1906,7 +1906,7 @@
      "y": 183,
      "w": 1340,
      "h": 140,
-     "text": "The depth of water, $d$ metres, in an estuary is $8$ m at high tide and $2$ m at low tide $5$ hours later.\n(b) Find the first two times after high tide when $d = 6$.",
+     "text": "The depth of water, $d$ metres, in an estuary is $7$ m at high tide and $3$ m at low tide $6$ hours later.\n(b) Find the depth of the water $2$ hours after high tide.",
      "size": 36,
      "colour": "#0f172a",
      "fixed": true,
@@ -1919,7 +1919,7 @@
      "y": 376,
      "w": 1400,
      "h": 94,
-     "text": "$5 + 3\\cos\\left(\\dfrac{\\pi t}{5}\\right) = 6$, so $\\cos\\left(\\dfrac{\\pi t}{5}\\right) = \\dfrac{1}{3}$",
+     "text": "$d = 5 + 2\\cos\\left(\\dfrac{\\pi}{3}\\right)$",
      "size": 38,
      "colour": "#0f172a",
      "fixed": true,
@@ -1933,30 +1933,134 @@
      "y": 476,
      "w": 1400,
      "h": 94,
-     "text": "$\\dfrac{\\pi t}{5} = \\arccos\\left(\\dfrac{1}{3}\\right) = 1.23$ or $2\\pi - 1.23 = 5.05$",
+     "text": "$d = 5 + 2 \\times \\dfrac{1}{2} = 6$ m",
      "size": 38,
      "colour": "#0f172a",
      "fixed": true,
      "align": "center",
      "step": 2,
      "id": "tm-sup-estuary-b-7"
+    }
+   ],
+   "built": "1r8skdf"
+  },
+  {
+   "id": "tm-sup-estuary-c",
+   "family": "practice",
+   "title": "Support - Estuary Tide - Part (c)",
+   "brief": "Build d = m + a cos bt from high and low water, find a depth by substitution, then solve for a time using exact values.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 300,
+     "y": 24,
+     "w": 1000,
+     "h": 56,
+     "text": "Support - Estuary Tide - Part (c)",
+     "size": 32,
+     "colour": "#0f172a",
+     "fixed": true,
+     "align": "center",
+     "bold": true,
+     "id": "tm-sup-estuary-c-1"
+    },
+    {
+     "kind": "shape",
+     "x": 1300,
+     "y": 26,
+     "w": 240,
+     "h": 46,
+     "shape": "rect",
+     "fill": "#ffffff",
+     "stroke": "#4472c4",
+     "strokeWidth": 3,
+     "radius": 23,
+     "id": "tm-sup-estuary-c-2"
+    },
+    {
+     "kind": "text",
+     "x": 1300,
+     "y": 30,
+     "w": 240,
+     "h": 40,
+     "text": "SUPPORT",
+     "size": 26,
+     "colour": "#4472c4",
+     "fixed": true,
+     "align": "center",
+     "bold": true,
+     "id": "tm-sup-estuary-c-3"
+    },
+    {
+     "kind": "shape",
+     "x": 100,
+     "y": 166,
+     "w": 1400,
+     "h": 174,
+     "shape": "rect",
+     "fill": "#ffffff",
+     "stroke": "#4472c4",
+     "strokeWidth": 3,
+     "radius": 14,
+     "id": "tm-sup-estuary-c-4"
+    },
+    {
+     "kind": "text",
+     "x": 130,
+     "y": 183,
+     "w": 1340,
+     "h": 140,
+     "text": "The depth of water, $d$ metres, in an estuary is $7$ m at high tide and $3$ m at low tide $6$ hours later.\n(c) Find the first time after high tide that the depth is $4$ m.",
+     "size": 36,
+     "colour": "#0f172a",
+     "fixed": true,
+     "align": "center",
+     "id": "tm-sup-estuary-c-5"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 376,
+     "w": 1400,
+     "h": 94,
+     "text": "$5 + 2\\cos\\left(\\dfrac{\\pi t}{6}\\right) = 4$, so $\\cos\\left(\\dfrac{\\pi t}{6}\\right) = -\\dfrac{1}{2}$",
+     "size": 38,
+     "colour": "#0f172a",
+     "fixed": true,
+     "align": "center",
+     "step": 1,
+     "id": "tm-sup-estuary-c-6"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 476,
+     "w": 1400,
+     "h": 94,
+     "text": "$\\dfrac{\\pi t}{6} = \\dfrac{2\\pi}{3}$",
+     "size": 38,
+     "colour": "#0f172a",
+     "fixed": true,
+     "align": "center",
+     "step": 2,
+     "id": "tm-sup-estuary-c-7"
     },
     {
      "kind": "text",
      "x": 100,
      "y": 576,
      "w": 1400,
-     "h": 94,
-     "text": "$t = \\dfrac{1.23 \\times 5}{\\pi} = 1.96$  or  $t = \\dfrac{5.05 \\times 5}{\\pi} = 8.04$",
+     "h": 63,
+     "text": "$t = 4$ hours",
      "size": 38,
      "colour": "#0f172a",
      "fixed": true,
      "align": "center",
      "step": 3,
-     "id": "tm-sup-estuary-b-8"
+     "id": "tm-sup-estuary-c-8"
     }
    ],
-   "built": "xnh8nc"
+   "built": "52rpw8"
   },
   {
    "id": "tm-choose",
@@ -2670,7 +2774,7 @@
      "x": 100,
      "y": 166,
      "w": 1400,
-     "h": 398,
+     "h": 459,
      "shape": "rect",
      "fill": "#ffffff",
      "stroke": "#4472c4",
@@ -2683,8 +2787,8 @@
      "x": 130,
      "y": 183,
      "w": 1340,
-     "h": 364,
-     "text": "A mass on a spring moves up and down. Its height above the floor, $h$ cm, $t$ seconds after release is $h = 30 - 8\\cos 3t$.\n(a) Find the least and greatest heights of the mass.\n(b) Find the time for one full oscillation.\n(c) Find the first time after release that the mass reaches its greatest height.",
+     "h": 425,
+     "text": "A mass on a spring moves up and down. Its height above the floor, $h$ cm, $t$ seconds after release is $h = 30 - 8\\cos(\\pi t)$.\n(a) Write down the least and greatest heights of the mass.\n(b) Find the time for one full oscillation.\n(c) Find the height of the mass $\\dfrac{1}{3}$ of a second after release.",
      "size": 46,
      "colour": "#0f172a",
      "fixed": true,
@@ -2692,13 +2796,13 @@
      "id": "tm-sup-spring-all-5"
     }
    ],
-   "built": "1cwfmy1"
+   "built": "crzwtb"
   },
   {
    "id": "tm-sup-spring-a",
    "family": "practice",
    "title": "Support - Mass on a Spring - Part (a)",
-   "brief": "The same reflected-cosine ideas with new values: extremes from cos 3t = 1 and -1, then the period and the first greatest height.",
+   "brief": "Read a reflected-cosine model with b containing pi: the extremes, the period 2π/b, and a height found by substituting a time.",
    "els": [
     {
      "kind": "text",
@@ -2760,7 +2864,7 @@
      "y": 183,
      "w": 1340,
      "h": 148,
-     "text": "A mass on a spring moves up and down. Its height above the floor, $h$ cm, $t$ seconds after release is $h = 30 - 8\\cos 3t$.\n(a) Find the least and greatest heights of the mass.",
+     "text": "A mass on a spring moves up and down. Its height above the floor, $h$ cm, $t$ seconds after release is $h = 30 - 8\\cos(\\pi t)$.\n(a) Write down the least and greatest heights of the mass.",
      "size": 38,
      "colour": "#0f172a",
      "fixed": true,
@@ -2773,7 +2877,7 @@
      "y": 384,
      "w": 1400,
      "h": 66,
-     "text": "Least height: $\\cos 3t = 1$, so $h = 30 - 8 = 22$",
+     "text": "Least height: $\\cos(\\pi t) = 1$, so $h = 30 - 8 = 22$",
      "size": 40,
      "colour": "#0f172a",
      "fixed": true,
@@ -2787,7 +2891,7 @@
      "y": 456,
      "w": 1400,
      "h": 66,
-     "text": "Greatest height: $\\cos 3t = -1$, so $h = 30 + 8 = 38$",
+     "text": "Greatest height: $\\cos(\\pi t) = -1$, so $h = 30 + 8 = 38$",
      "size": 40,
      "colour": "#0f172a",
      "fixed": true,
@@ -2796,13 +2900,13 @@
      "id": "tm-sup-spring-a-7"
     }
    ],
-   "built": "c3cg7l"
+   "built": "1t600gz"
   },
   {
    "id": "tm-sup-spring-b",
    "family": "practice",
    "title": "Support - Mass on a Spring - Part (b)",
-   "brief": "The same reflected-cosine ideas with new values: extremes from cos 3t = 1 and -1, then the period and the first greatest height.",
+   "brief": "Read a reflected-cosine model with b containing pi: the extremes, the period 2π/b, and a height found by substituting a time.",
    "els": [
     {
      "kind": "text",
@@ -2864,7 +2968,7 @@
      "y": 183,
      "w": 1340,
      "h": 148,
-     "text": "A mass on a spring moves up and down. Its height above the floor, $h$ cm, $t$ seconds after release is $h = 30 - 8\\cos 3t$.\n(b) Find the time for one full oscillation.",
+     "text": "A mass on a spring moves up and down. Its height above the floor, $h$ cm, $t$ seconds after release is $h = 30 - 8\\cos(\\pi t)$.\n(b) Find the time for one full oscillation.",
      "size": 38,
      "colour": "#0f172a",
      "fixed": true,
@@ -2877,7 +2981,7 @@
      "y": 384,
      "w": 1400,
      "h": 98,
-     "text": "Period $= \\dfrac{2\\pi}{3}$ seconds",
+     "text": "Period $= \\dfrac{2\\pi}{\\pi} = 2$ seconds",
      "size": 40,
      "colour": "#0f172a",
      "fixed": true,
@@ -2886,13 +2990,13 @@
      "id": "tm-sup-spring-b-6"
     }
    ],
-   "built": "1go9zuh"
+   "built": "109z74o"
   },
   {
    "id": "tm-sup-spring-c",
    "family": "practice",
    "title": "Support - Mass on a Spring - Part (c)",
-   "brief": "The same reflected-cosine ideas with new values: extremes from cos 3t = 1 and -1, then the period and the first greatest height.",
+   "brief": "Read a reflected-cosine model with b containing pi: the extremes, the period 2π/b, and a height found by substituting a time.",
    "els": [
     {
      "kind": "text",
@@ -2940,7 +3044,7 @@
      "x": 100,
      "y": 166,
      "w": 1400,
-     "h": 233,
+     "h": 283,
      "shape": "rect",
      "fill": "#ffffff",
      "stroke": "#4472c4",
@@ -2953,8 +3057,8 @@
      "x": 130,
      "y": 183,
      "w": 1340,
-     "h": 199,
-     "text": "A mass on a spring moves up and down. Its height above the floor, $h$ cm, $t$ seconds after release is $h = 30 - 8\\cos 3t$.\n(c) Find the first time after release that the mass reaches its greatest height.",
+     "h": 249,
+     "text": "A mass on a spring moves up and down. Its height above the floor, $h$ cm, $t$ seconds after release is $h = 30 - 8\\cos(\\pi t)$.\n(c) Find the height of the mass $\\dfrac{1}{3}$ of a second after release.",
      "size": 38,
      "colour": "#0f172a",
      "fixed": true,
@@ -2964,10 +3068,10 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 435,
+     "y": 485,
      "w": 1400,
-     "h": 66,
-     "text": "Greatest height when $\\cos 3t = -1$",
+     "h": 98,
+     "text": "$h = 30 - 8\\cos\\left(\\dfrac{\\pi}{3}\\right)$",
      "size": 40,
      "colour": "#0f172a",
      "fixed": true,
@@ -2978,10 +3082,10 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 507,
+     "y": 589,
      "w": 1400,
      "h": 98,
-     "text": "$3t = \\pi$, so $t = \\dfrac{\\pi}{3}$",
+     "text": "$h = 30 - 8 \\times \\dfrac{1}{2} = 26$ cm",
      "size": 40,
      "colour": "#0f172a",
      "fixed": true,
@@ -2990,7 +3094,7 @@
      "id": "tm-sup-spring-c-7"
     }
    ],
-   "built": "1evl5g0"
+   "built": "45phw6"
   },
   {
    "id": "tm-ctx-model-all",
@@ -3460,7 +3564,7 @@
    "id": "tm-sup-sin",
    "family": "practice",
    "title": "Support - Build a Sine Model",
-   "brief": "Build a model m + a sin bt when the quantity starts on the midline and rises, from its range and the time for one cycle.",
+   "brief": "Build a model m + a sin bt when the quantity starts on the midline and rises, then substitute a time.",
    "els": [
     {
      "kind": "text",
@@ -3508,7 +3612,7 @@
      "x": 100,
      "y": 166,
      "w": 1400,
-     "h": 257,
+     "h": 150,
      "shape": "rect",
      "fill": "#ffffff",
      "stroke": "#4472c4",
@@ -3521,9 +3625,9 @@
      "x": 130,
      "y": 183,
      "w": 1340,
-     "h": 223,
-     "text": "The temperature in a cold store varies between $2\\,{}^\\circ\\text{C}$ and $10\\,{}^\\circ\\text{C}$. At midnight ($t = 0$) it is at the middle of this range and rising, and one full cycle takes $24$ hours.\nWrite down a model for the temperature, $T\\,{}^\\circ\\text{C}$, $t$ hours after midnight, in the form $T = m + a\\sin bt$.",
-     "size": 34,
+     "h": 116,
+     "text": "A cold store varies between $2\\,{}^\\circ\\text{C}$ and $10\\,{}^\\circ\\text{C}$. At midnight ($t = 0$) it is at the middle of this range and rising, and one cycle takes $24$ hours.\nModel the temperature, $T\\,{}^\\circ\\text{C}$, $t$ hours after midnight, as $T = m + a\\sin bt$. Find $T$ at $2$ am.",
+     "size": 30,
      "colour": "#0f172a",
      "fixed": true,
      "align": "center",
@@ -3532,11 +3636,11 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 459,
+     "y": 352,
      "w": 1400,
-     "h": 89,
+     "h": 85,
      "text": "$m = \\dfrac{10 + 2}{2} = 6$,  $a = \\dfrac{10 - 2}{2} = 4$",
-     "size": 36,
+     "size": 34,
      "colour": "#0f172a",
      "fixed": true,
      "align": "center",
@@ -3546,11 +3650,11 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 554,
+     "y": 443,
      "w": 1400,
-     "h": 89,
+     "h": 85,
      "text": "Period $= 24$, so $b = \\dfrac{2\\pi}{24} = \\dfrac{\\pi}{12}$",
-     "size": 36,
+     "size": 34,
      "colour": "#0f172a",
      "fixed": true,
      "align": "center",
@@ -3560,19 +3664,33 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 649,
+     "y": 534,
      "w": 1400,
-     "h": 89,
+     "h": 85,
      "text": "$T = 6 + 4\\sin\\left(\\dfrac{\\pi t}{12}\\right)$",
-     "size": 36,
+     "size": 34,
      "colour": "#0f172a",
      "fixed": true,
      "align": "center",
      "step": 3,
      "id": "tm-sup-sin-8"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 625,
+     "w": 1400,
+     "h": 85,
+     "text": "At $2$ am: $T = 6 + 4\\sin\\left(\\dfrac{\\pi}{6}\\right) = 6 + 2 = 8\\,{}^\\circ\\text{C}$",
+     "size": 34,
+     "colour": "#0f172a",
+     "fixed": true,
+     "align": "center",
+     "step": 4,
+     "id": "tm-sup-sin-9"
     }
    ],
-   "built": "r02m4m"
+   "built": "u9uz8r"
   },
   {
    "id": "tm-we711-diagram",
@@ -3816,10 +3934,10 @@
    "built": "xixh6a"
   },
   {
-   "id": "tm-sup-circle",
+   "id": "tm-sup-circle-all",
    "family": "practice",
    "title": "Support - Point on a Circle",
-   "brief": "Write h in terms of the angle, then link the angle to time using the time for one rotation, with a new radius and a new time.",
+   "brief": "The whole question with every part on show, for pupils to read and plan before the parts are worked one at a time.",
    "els": [
     {
      "kind": "text",
@@ -3833,7 +3951,7 @@
      "fixed": true,
      "align": "center",
      "bold": true,
-     "id": "tm-sup-circle-1"
+     "id": "tm-sup-circle-all-1"
     },
     {
      "kind": "shape",
@@ -3846,7 +3964,7 @@
      "stroke": "#4472c4",
      "strokeWidth": 3,
      "radius": 23,
-     "id": "tm-sup-circle-2"
+     "id": "tm-sup-circle-all-2"
     },
     {
      "kind": "text",
@@ -3860,78 +3978,258 @@
      "fixed": true,
      "align": "center",
      "bold": true,
-     "id": "tm-sup-circle-3"
+     "id": "tm-sup-circle-all-3"
     },
     {
      "kind": "shape",
      "x": 100,
      "y": 166,
      "w": 1400,
-     "h": 211,
+     "h": 296,
      "shape": "rect",
      "fill": "#ffffff",
      "stroke": "#4472c4",
      "strokeWidth": 3,
      "radius": 14,
-     "id": "tm-sup-circle-4"
+     "id": "tm-sup-circle-all-4"
     },
     {
      "kind": "text",
      "x": 130,
      "y": 183,
      "w": 1340,
-     "h": 177,
-     "text": "A point moves with constant speed around a circle of radius $5$ cm, starting from the positive $x$-axis and taking $4$ seconds to complete one full rotation. Let $h$ be the height of the point above the $x$-axis.\nFind an equation for $h$ in terms of time.",
-     "size": 34,
+     "h": 262,
+     "text": "A point moves at constant speed around a circle of radius $5$ cm centred at the origin. It starts at $(0, 5)$ and takes $4$ seconds for one full rotation. Let $h$ be its height above the $x$-axis.\n(a) Find an equation for $h$ in terms of time, $t$ seconds.\n(b) Find the first time that the point is on the $x$-axis.",
+     "size": 40,
      "colour": "#0f172a",
      "fixed": true,
      "align": "center",
-     "id": "tm-sup-circle-5"
+     "id": "tm-sup-circle-all-5"
+    }
+   ],
+   "built": "exz45y"
+  },
+  {
+   "id": "tm-sup-circle-a",
+   "family": "practice",
+   "title": "Support - Point on a Circle - Part (a)",
+   "brief": "A point that starts at the top of a circle gives a cosine, not a sine: build h from the angle and the time for one rotation, then solve h = 0.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 300,
+     "y": 24,
+     "w": 1000,
+     "h": 56,
+     "text": "Support - Point on a Circle - Part (a)",
+     "size": 32,
+     "colour": "#0f172a",
+     "fixed": true,
+     "align": "center",
+     "bold": true,
+     "id": "tm-sup-circle-a-1"
+    },
+    {
+     "kind": "shape",
+     "x": 1300,
+     "y": 26,
+     "w": 240,
+     "h": 46,
+     "shape": "rect",
+     "fill": "#ffffff",
+     "stroke": "#4472c4",
+     "strokeWidth": 3,
+     "radius": 23,
+     "id": "tm-sup-circle-a-2"
+    },
+    {
+     "kind": "text",
+     "x": 1300,
+     "y": 30,
+     "w": 240,
+     "h": 40,
+     "text": "SUPPORT",
+     "size": 26,
+     "colour": "#4472c4",
+     "fixed": true,
+     "align": "center",
+     "bold": true,
+     "id": "tm-sup-circle-a-3"
+    },
+    {
+     "kind": "shape",
+     "x": 100,
+     "y": 166,
+     "w": 1400,
+     "h": 190,
+     "shape": "rect",
+     "fill": "#ffffff",
+     "stroke": "#4472c4",
+     "strokeWidth": 3,
+     "radius": 14,
+     "id": "tm-sup-circle-a-4"
+    },
+    {
+     "kind": "text",
+     "x": 130,
+     "y": 183,
+     "w": 1340,
+     "h": 156,
+     "text": "A point moves at constant speed around a circle of radius $5$ cm centred at the origin. It starts at $(0, 5)$ and takes $4$ seconds for one full rotation. Let $h$ be its height above the $x$-axis.\n(a) Find an equation for $h$ in terms of time, $t$ seconds.",
+     "size": 30,
+     "colour": "#0f172a",
+     "fixed": true,
+     "align": "center",
+     "id": "tm-sup-circle-a-5"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 413,
+     "y": 392,
      "w": 1400,
      "h": 60,
-     "text": "$h = 5\\sin\\theta$",
+     "text": "The point starts at its maximum, so $h = 5\\cos\\theta$",
      "size": 36,
      "colour": "#0f172a",
      "fixed": true,
      "align": "center",
      "step": 1,
-     "id": "tm-sup-circle-6"
+     "id": "tm-sup-circle-a-6"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 479,
+     "y": 458,
      "w": 1400,
      "h": 89,
-     "text": "$\\theta = 2\\pi$ when $t = 4$, so $\\theta = \\dfrac{2\\pi}{4}t = \\dfrac{\\pi t}{2}$",
+     "text": "$\\theta = 2\\pi$ when $t = 4$, so $\\theta = \\dfrac{\\pi t}{2}$",
      "size": 36,
      "colour": "#0f172a",
      "fixed": true,
      "align": "center",
      "step": 2,
-     "id": "tm-sup-circle-7"
+     "id": "tm-sup-circle-a-7"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 574,
+     "y": 553,
      "w": 1400,
      "h": 89,
-     "text": "Hence $h = 5\\sin\\left(\\dfrac{\\pi t}{2}\\right)$",
+     "text": "Hence $h = 5\\cos\\left(\\dfrac{\\pi t}{2}\\right)$",
      "size": 36,
      "colour": "#0f172a",
      "fixed": true,
      "align": "center",
      "step": 3,
-     "id": "tm-sup-circle-8"
+     "id": "tm-sup-circle-a-8"
     }
    ],
-   "built": "w3saa6"
+   "built": "11aoeha"
+  },
+  {
+   "id": "tm-sup-circle-b",
+   "family": "practice",
+   "title": "Support - Point on a Circle - Part (b)",
+   "brief": "A point that starts at the top of a circle gives a cosine, not a sine: build h from the angle and the time for one rotation, then solve h = 0.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 300,
+     "y": 24,
+     "w": 1000,
+     "h": 56,
+     "text": "Support - Point on a Circle - Part (b)",
+     "size": 32,
+     "colour": "#0f172a",
+     "fixed": true,
+     "align": "center",
+     "bold": true,
+     "id": "tm-sup-circle-b-1"
+    },
+    {
+     "kind": "shape",
+     "x": 1300,
+     "y": 26,
+     "w": 240,
+     "h": 46,
+     "shape": "rect",
+     "fill": "#ffffff",
+     "stroke": "#4472c4",
+     "strokeWidth": 3,
+     "radius": 23,
+     "id": "tm-sup-circle-b-2"
+    },
+    {
+     "kind": "text",
+     "x": 1300,
+     "y": 30,
+     "w": 240,
+     "h": 40,
+     "text": "SUPPORT",
+     "size": 26,
+     "colour": "#4472c4",
+     "fixed": true,
+     "align": "center",
+     "bold": true,
+     "id": "tm-sup-circle-b-3"
+    },
+    {
+     "kind": "shape",
+     "x": 100,
+     "y": 166,
+     "w": 1400,
+     "h": 190,
+     "shape": "rect",
+     "fill": "#ffffff",
+     "stroke": "#4472c4",
+     "strokeWidth": 3,
+     "radius": 14,
+     "id": "tm-sup-circle-b-4"
+    },
+    {
+     "kind": "text",
+     "x": 130,
+     "y": 183,
+     "w": 1340,
+     "h": 156,
+     "text": "A point moves at constant speed around a circle of radius $5$ cm centred at the origin. It starts at $(0, 5)$ and takes $4$ seconds for one full rotation. Let $h$ be its height above the $x$-axis.\n(b) Find the first time that the point is on the $x$-axis.",
+     "size": 30,
+     "colour": "#0f172a",
+     "fixed": true,
+     "align": "center",
+     "id": "tm-sup-circle-b-5"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 392,
+     "w": 1400,
+     "h": 89,
+     "text": "$h = 0$, so $\\cos\\left(\\dfrac{\\pi t}{2}\\right) = 0$",
+     "size": 36,
+     "colour": "#0f172a",
+     "fixed": true,
+     "align": "center",
+     "step": 1,
+     "id": "tm-sup-circle-b-6"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 487,
+     "w": 1400,
+     "h": 89,
+     "text": "$\\dfrac{\\pi t}{2} = \\dfrac{\\pi}{2}$, so $t = 1$ second",
+     "size": 36,
+     "colour": "#0f172a",
+     "fixed": true,
+     "align": "center",
+     "step": 2,
+     "id": "tm-sup-circle-b-7"
+    }
+   ],
+   "built": "1ok5q3s"
   },
   {
    "id": "tm-ferris-diagram",
@@ -4412,7 +4710,7 @@
      "x": 100,
      "y": 166,
      "w": 1400,
-     "h": 435,
+     "h": 414,
      "shape": "rect",
      "fill": "#ffffff",
      "stroke": "#4472c4",
@@ -4425,22 +4723,22 @@
      "x": 130,
      "y": 183,
      "w": 1340,
-     "h": 401,
-     "text": "A Ferris wheel has radius $15$ m and its centre is $17$ m above the ground. It takes $12$ minutes to complete one full rotation, and a seat starts at the lowest point. $\\theta$ is the angle between the radius to a seat and the downward vertical, and $h$ is the height of the seat above the ground.\n(a) Find an expression for $h$ in terms of $\\theta$.\n(b) Find $\\theta$ in terms of $t$, the time in minutes.\n(c) Write $h$ in terms of $t$. For how long in one rotation is the seat more than $25$ m above the ground?",
-     "size": 38,
+     "h": 380,
+     "text": "A Ferris wheel has radius $15$ m and its centre is $17$ m above the ground. It takes $12$ minutes to complete one full rotation, and a seat starts at the highest point. $\\theta$ is the angle between the radius to a seat and the upward vertical, and $h$ is the height of the seat above the ground.\n(a) Find an expression for $h$ in terms of $\\theta$.\n(b) Find $\\theta$ in terms of $t$, the time in minutes.\n(c) Write $h$ in terms of $t$. Find the height of the seat after $2$ minutes, and the first time it is level with the centre of the wheel.",
+     "size": 36,
      "colour": "#0f172a",
      "fixed": true,
      "align": "center",
      "id": "tm-sup-wheel-all-5"
     }
    ],
-   "built": "hmipbn"
+   "built": "19efuzz"
   },
   {
    "id": "tm-sup-wheel-a",
    "family": "practice",
    "title": "Support - Big Wheel - Part (a)",
-   "brief": "The Ferris wheel model with new values: h = 17 - 15 cos theta, theta = pi t / 6, then an inequality for the time above 25 m.",
+   "brief": "A wheel whose seat starts at the top gives h = m + a cos, with the sign flipped; then substitute a time and solve for the time level with the centre.",
    "els": [
     {
      "kind": "text",
@@ -4502,7 +4800,7 @@
      "y": 183,
      "w": 1340,
      "h": 196,
-     "text": "A Ferris wheel has radius $15$ m and its centre is $17$ m above the ground. It takes $12$ minutes to complete one full rotation, and a seat starts at the lowest point. $\\theta$ is the angle between the radius to a seat and the downward vertical, and $h$ is the height of the seat above the ground.\n(a) Find an expression for $h$ in terms of $\\theta$.",
+     "text": "A Ferris wheel has radius $15$ m and its centre is $17$ m above the ground. It takes $12$ minutes to complete one full rotation, and a seat starts at the highest point. $\\theta$ is the angle between the radius to a seat and the upward vertical, and $h$ is the height of the seat above the ground.\n(a) Find an expression for $h$ in terms of $\\theta$.",
      "size": 30,
      "colour": "#0f172a",
      "fixed": true,
@@ -4515,7 +4813,7 @@
      "y": 432,
      "w": 1400,
      "h": 60,
-     "text": "$h = 17 - 15\\cos\\theta$",
+     "text": "$h = 17 + 15\\cos\\theta$",
      "size": 36,
      "colour": "#0f172a",
      "fixed": true,
@@ -4524,13 +4822,13 @@
      "id": "tm-sup-wheel-a-6"
     }
    ],
-   "built": "49ovzc"
+   "built": "1nc94kd"
   },
   {
    "id": "tm-sup-wheel-b",
    "family": "practice",
    "title": "Support - Big Wheel - Part (b)",
-   "brief": "The Ferris wheel model with new values: h = 17 - 15 cos theta, theta = pi t / 6, then an inequality for the time above 25 m.",
+   "brief": "A wheel whose seat starts at the top gives h = m + a cos, with the sign flipped; then substitute a time and solve for the time level with the centre.",
    "els": [
     {
      "kind": "text",
@@ -4592,7 +4890,7 @@
      "y": 183,
      "w": 1340,
      "h": 196,
-     "text": "A Ferris wheel has radius $15$ m and its centre is $17$ m above the ground. It takes $12$ minutes to complete one full rotation, and a seat starts at the lowest point. $\\theta$ is the angle between the radius to a seat and the downward vertical, and $h$ is the height of the seat above the ground.\n(b) Find $\\theta$ in terms of $t$, the time in minutes.",
+     "text": "A Ferris wheel has radius $15$ m and its centre is $17$ m above the ground. It takes $12$ minutes to complete one full rotation, and a seat starts at the highest point. $\\theta$ is the angle between the radius to a seat and the upward vertical, and $h$ is the height of the seat above the ground.\n(b) Find $\\theta$ in terms of $t$, the time in minutes.",
      "size": 30,
      "colour": "#0f172a",
      "fixed": true,
@@ -4614,13 +4912,13 @@
      "id": "tm-sup-wheel-b-6"
     }
    ],
-   "built": "1rq8rlp"
+   "built": "1oeums"
   },
   {
    "id": "tm-sup-wheel-c",
    "family": "practice",
    "title": "Support - Big Wheel - Part (c)",
-   "brief": "The Ferris wheel model with new values: h = 17 - 15 cos theta, theta = pi t / 6, then an inequality for the time above 25 m.",
+   "brief": "A wheel whose seat starts at the top gives h = m + a cos, with the sign flipped; then substitute a time and solve for the time level with the centre.",
    "els": [
     {
      "kind": "text",
@@ -4682,7 +4980,7 @@
      "y": 180,
      "w": 1340,
      "h": 236,
-     "text": "A Ferris wheel has radius $15$ m and its centre is $17$ m above the ground. It takes $12$ minutes to complete one full rotation, and a seat starts at the lowest point. $\\theta$ is the angle between the radius to a seat and the downward vertical, and $h$ is the height of the seat above the ground.\n(c) Write $h$ in terms of $t$. For how long in one rotation is the seat more than $25$ m above the ground?",
+     "text": "A Ferris wheel has radius $15$ m and its centre is $17$ m above the ground. It takes $12$ minutes to complete one full rotation, and a seat starts at the highest point. $\\theta$ is the angle between the radius to a seat and the upward vertical, and $h$ is the height of the seat above the ground.\n(c) Write $h$ in terms of $t$. Find the height of the seat after $2$ minutes, and the first time it is level with the centre of the wheel.",
      "size": 30,
      "colour": "#0f172a",
      "fixed": true,
@@ -4695,7 +4993,7 @@
      "y": 469,
      "w": 1400,
      "h": 89,
-     "text": "$h = 17 - 15\\cos\\left(\\dfrac{\\pi t}{6}\\right)$",
+     "text": "$h = 17 + 15\\cos\\left(\\dfrac{\\pi t}{6}\\right)$",
      "size": 36,
      "colour": "#0f172a",
      "fixed": true,
@@ -4709,7 +5007,7 @@
      "y": 564,
      "w": 1400,
      "h": 89,
-     "text": "$h > 25$: $\\cos\\left(\\dfrac{\\pi t}{6}\\right) < -\\dfrac{8}{15}$",
+     "text": "$t = 2$: $h = 17 + 15\\cos\\left(\\dfrac{\\pi}{3}\\right) = 17 + 7.5 = 24.5$ m",
      "size": 36,
      "colour": "#0f172a",
      "fixed": true,
@@ -4723,7 +5021,7 @@
      "y": 659,
      "w": 1400,
      "h": 89,
-     "text": "$2.13 < \\dfrac{\\pi t}{6} < 2\\pi - 2.13 = 4.15$, so $4.07 < t < 7.93$",
+     "text": "Level with the centre: $15\\cos\\left(\\dfrac{\\pi t}{6}\\right) = 0$, so $\\dfrac{\\pi t}{6} = \\dfrac{\\pi}{2}$",
      "size": 36,
      "colour": "#0f172a",
      "fixed": true,
@@ -4737,7 +5035,7 @@
      "y": 754,
      "w": 1400,
      "h": 60,
-     "text": "Time above $25$ m $= 7.93 - 4.07 = 3.85$ minutes",
+     "text": "$t = 3$ minutes",
      "size": 36,
      "colour": "#0f172a",
      "fixed": true,
@@ -4746,7 +5044,7 @@
      "id": "tm-sup-wheel-c-9"
     }
    ],
-   "built": "15soo0t"
+   "built": "1r6y8r8"
   },
   {
    "id": "tm-homework",
