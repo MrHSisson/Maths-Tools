@@ -7,7 +7,7 @@ export function rememberHubView(hubPath: string, hash: string): void {
   try { if (hash) sessionStorage.setItem(key(hubPath), hash); else sessionStorage.removeItem(key(hubPath)); } catch { /* storage unavailable */ }
 }
 
-export interface HomeTarget { label: string; href: string; hub: boolean }
+interface HomeTarget { label: string; href: string; hub: boolean }
 
 /**
  * Where a tool's top-left button goes. A tool opened from a hub (a Decision or Further Mechanics tool) goes back to that hub, on the chapter
