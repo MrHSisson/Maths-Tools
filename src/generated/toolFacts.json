@@ -594,6 +594,7 @@
    "tests": true,
    "about": true,
    "decks": [
+    "expanding-single-brackets-2",
     "expanding-single-brackets"
    ],
    "skillLinks": false,

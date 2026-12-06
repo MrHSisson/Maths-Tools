@@ -77,3 +77,12 @@ Answer form: terms in the order they appear in the bracket, an expanded expressi
 - The practice set and exit ticket are `Q.open` (the Expanding Brackets tool's own working for a single bracket is a diagram, so there is no builder to extract). Every answer is computed in the build script and checked by substituting x = 7; each question has one named wrong answer ("only the first term multiplied").
 - Built with `--allow-repeats`: with small numbers a no-repeat rule for numbers cannot hold across a set of expressions (2 to 11 as multipliers and constants). No expression and no pair repeats; the worked numbers are 3 and 4 and are not asked in the set.
 - The algebraic area model is drawn from shapes, because the site's Area model piece takes numbers only.
+
+## Split into two lessons (Harry, 2026-12-06)
+
+The first build was too much for one lesson, and the sweets need time. Now two decks from `expanding-single-brackets.build.ts` (lesson 1) and `expanding-single-brackets-2.build.ts` (lesson 2):
+
+| Deck | Slides | Content |
+|---|---|---|
+| `expanding-single-brackets` (lesson 1) | 13 | Positive sweets stories only (one day, the grid, three whiteboard stories, how many altogether), then the first step into the pieces: the stick and the square, and the same four days drawn with them (4x and 12). No giving away, no brackets. |
+| `expanding-single-brackets-2` (lesson 2) | 20 | Retrieval, giving away, two stories, the same four days with pieces again, 4(x + 3), which picture, red squares, 4(x − 3), the area model, practice, exit ticket. Dividers (Back to the sweets, The bracket, Practice) are the pick-up points if it runs over two lessons. |

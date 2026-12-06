@@ -125,7 +125,7 @@ const twoStories = makeSlide(`${P}-two-stories`, "teach", "Two stories, two tota
 ], "Same bags, different sweets given away. Ask pupils to say how many bags and how many sweets for each story before the click.");
 
 // ---------- 4. from sweets to algebra ----------
-const pieces = makeSlide(`${P}-pieces`, "teach", "From sweets to pieces", [
+const piecesSlide = (red: boolean) => makeSlide(`${P}-pieces${red ? "-red" : ""}`, "teach", "From sweets to pieces", [
   ...titleEls("From sweets to pieces"),
   img(bagImage, 230, 220, 140, 168),
   lineEl(440, 304, 200, 0, { colour: LOOK.grey, width: 8, arrow: true, step: 1 }),
@@ -137,8 +137,7 @@ const pieces = makeSlide(`${P}-pieces`, "teach", "From sweets to pieces", [
   unit(750, 563, 60, 2),
   maths(900, 520, 600, 150, "1", 120, 2, LOOK.blue),
   textEl(900, 660, 600, 60, "one sweet", 40, { colour: LOOK.grey, step: 2 }),
-  textEl(100, 780, 1400, 80, "A red square is one sweet given away.", 46, { ...centre, colour: LOOK.grey, step: 3 }),
-  unit(1200, 790, 54, 3, true),
+  ...(red ? [textEl(100, 780, 1400, 80, "A red square is one sweet given away.", 46, { ...centre, colour: LOOK.grey, step: 3 }), unit(1200, 790, 54, 3, true)] : []),
 ], "The blue stick is the same piece used in the Like Terms Bridge lesson. The bag stands for a number we do not know, so it gets a letter.");
 
 const piecesGrid = gridSlide(`${P}-pieces-grid`, "The same story with pieces", { bags: 1, sweets: 3 },
@@ -240,41 +239,64 @@ const exit: CuratedQuestion[] = [
     ["$7 \\times x = 7x$", "$7 \\times 5 = 35$", "$7x + 35$"], [{ response: "$7x+5$", reasoning: "Sam multiplied the x but not the 5: the 7 multiplies everything in the bracket." }]),
 ];
 
-export default () => ({
-  id: ID, title: "Expanding single brackets", strand: "Algebra", questionVersion: 2,
-  summary: "From bags of sweets to expanding single brackets: bags and loose sweets in a day-by-day grid, then sticks and squares, the bracket, the area model and practice.",
+const grid = gridSlide;
+
+/** Lesson 1: bags and sweets (positive stories only), then the first step into the pieces. */
+export const part1 = () => ({
+  id: ID, title: "Expanding single brackets 1: bags and sweets", strand: "Algebra", questionVersion: 2,
+  summary: "Lesson 1 of 2. Bags and loose sweets in a day-by-day grid, how many bags and how many sweets after several days, then the bag becomes a stick and a sweet a square.",
   tool: TOOL,
   slides: [
-    S.title(`${P}-title`, "Expanding single brackets", "Start with sweets"),
-    S.objective(`${P}-objective`, "Expand a single bracket.", ["Say how many bags and how many sweets after several days", "Show 4(x + 3) with pieces and an area model", "Expand brackets with positive and negative terms"]),
+    S.title(`${P}-title`, "Bags and sweets", "Expanding brackets, lesson 1"),
+    S.objective(`${P}-objective`, "Say how many bags and how many sweets after several days, and start to draw them with pieces.", ["Say bags and sweets as two separate amounts", "Know why we cannot give one number for the total", "Draw a bag as a stick and a sweet as a square"]),
     S.divider(`${P}-div-sweets`, "Bags and sweets", "No letters yet"),
     oneDay,
-    gridSlide(`${P}-grid-build`, "Every day: a bag and 3 sweets", { bags: 1, sweets: 3 }, { rows: 4, totals: ["4 bags", "12 sweets"] },
+    grid(`${P}-grid-build`, "Every day: a bag and 3 sweets", { bags: 1, sweets: 3 }, { rows: 4, totals: ["4 bags", "12 sweets"] },
       "Each day appears on a click. Pupils say the bags and the sweets for each day before the next click."),
-    gridSlide(`${P}-grid-wb1`, "Every day: 2 bags and 1 sweet", { bags: 2, sweets: 1 }, { rows: 3, totals: ["6 bags", "3 sweets"], asked: "How many bags and how many sweets after 3 days?" },
+    grid(`${P}-grid-wb1`, "Every day: 2 bags and 1 sweet", { bags: 2, sweets: 1 }, { rows: 3, totals: ["6 bags", "3 sweets"], asked: "How many bags and how many sweets after 3 days?" },
       "Whiteboards: two numbers, bags and sweets."),
-    gridSlide(`${P}-grid-wb2`, "Every day: a bag and 5 sweets", { bags: 1, sweets: 5 }, { rows: 3, totals: ["5 bags", "25 sweets"], asked: "How many bags and how many sweets after 5 days?" },
+    grid(`${P}-grid-wb2`, "Every day: a bag and 5 sweets", { bags: 1, sweets: 5 }, { rows: 3, totals: ["5 bags", "25 sweets"], asked: "How many bags and how many sweets after 5 days?" },
       "Whiteboards: three days are shown, the question is five."),
-    gridSlide(`${P}-grid-wb3`, "Every day: 3 bags and 2 sweets", { bags: 3, sweets: 2 }, { rows: 2, totals: ["12 bags", "8 sweets"], asked: "How many bags and how many sweets after 4 days?" },
+    grid(`${P}-grid-wb3`, "Every day: 3 bags and 2 sweets", { bags: 3, sweets: 2 }, { rows: 2, totals: ["12 bags", "8 sweets"], asked: "How many bags and how many sweets after 4 days?" },
       "Whiteboards: two days are shown, the question is four."),
     altogether,
-    gridSlide(`${P}-grid-away`, "Every day: a bag, and 2 sweets given away", { bags: 1, sweets: 2, away: true }, { rows: 3, totals: ["3 bags", "6 sweets given away"] },
+    S.divider(`${P}-div-algebra`, "From sweets to pieces", "The bag is a number we do not know"),
+    piecesSlide(false),
+    piecesGrid,
+    S.summary(`${P}-summary`, "Bags and sweets", ["Every bag has the same number of sweets. We do not know how many.", "Say the bags and the sweets as two separate amounts.", "A stick stands for a bag. A square stands for a sweet."]),
+  ],
+});
+
+/** Lesson 2: giving away, the bracket, the area model and practice. Dividers are the pick-up points. */
+export const part2 = () => ({
+  id: `${ID}-2`, title: "Expanding single brackets 2: the bracket", strand: "Algebra", questionVersion: 2,
+  summary: "Lesson 2 of 2. Giving sweets away, 4(x + 3) with sticks and squares, which picture shows it, 4(x − 3), the area model and practice. The dividers are the pick-up points.",
+  tool: TOOL,
+  slides: [
+    S.title(`${P}2-title`, "Expanding single brackets", "Lesson 2"),
+    S.objective(`${P}2-objective`, "Expand a single bracket.", ["Show 4(x + 3) with pieces and an area model", "Expand brackets with positive and negative terms"]),
+    S.divider(`${P}2-div-recap`, "Back to the sweets", "Bags, sweets and a few given away"),
+    grid(`${P}2-recap`, "Every day: a bag and 2 sweets", { bags: 1, sweets: 2 }, { rows: 3, totals: ["5 bags", "10 sweets"], asked: "How many bags and how many sweets after 5 days?" },
+      "Quick retrieval from lesson 1."),
+    grid(`${P}2-grid-away`, "Every day: a bag, and 2 sweets given away", { bags: 1, sweets: 2, away: true }, { rows: 3, totals: ["3 bags", "6 sweets given away"] },
       "Giving away comes after the positive stories. Say bags bought and sweets given away."),
-    gridSlide(`${P}-grid-away-wb`, "Every day: 2 bags, and 1 sweet given away", { bags: 2, sweets: 1, away: true },
+    grid(`${P}2-grid-away-wb`, "Every day: 2 bags, and 1 sweet given away", { bags: 2, sweets: 1, away: true },
       { rows: 2, totals: ["10 bags", "5 sweets given away"], asked: "How many bags bought and sweets given away after 5 days?" }, "Whiteboards: two days are shown, the question is five."),
     twoStories,
-    S.divider(`${P}-div-algebra`, "From sweets to algebra", "The bag is a number we do not know"),
-    pieces,
+    S.divider(`${P}2-div-bracket`, "The bracket", "One day is a bracket"),
     piecesGrid,
     bracketPlus,
     whichPicture,
+    piecesSlide(true),
     bracketMinus,
     areaModel,
-    S.divider(`${P}-div-practice`, "Practice"),
-    S.deliberate(`${P}-set`, "Expand the bracket", practice, "Six questions climbing one step at a time: positive, bigger multiplier, a coefficient on x, the number first, then negatives. Each wrong answer is the result of multiplying only the first term."),
-    S.general(`${P}-general`, "Whiteboards", TOOL, { sub: "expand", level: "level1", dropdown: "grid" }, 7),
-    S.book(`${P}-book`, "Book work", TOOL, { sub: "expand", level: "level1" }, 12, 3, 11),
-    S.exitRows(`${P}-exit`, exit, "Work on your own."),
-    S.summary(`${P}-summary`, "Expanding a single bracket", ["The number outside multiplies everything inside.", "Bags are the x-terms, single sweets are the numbers.", "A negative number inside gives a negative answer."]),
+    S.divider(`${P}2-div-practice`, "Practice"),
+    S.deliberate(`${P}2-set`, "Expand the bracket", practice, "Six questions climbing one step at a time: positive, bigger multiplier, a coefficient on x, the number first, then negatives. Each wrong answer is the result of multiplying only the first term."),
+    S.general(`${P}2-general`, "Whiteboards", TOOL, { sub: "expand", level: "level1", dropdown: "grid" }, 7),
+    S.book(`${P}2-book`, "Book work", TOOL, { sub: "expand", level: "level1" }, 12, 3, 11),
+    S.exitRows(`${P}2-exit`, exit, "Work on your own."),
+    S.summary(`${P}2-summary`, "Expanding a single bracket", ["The number outside multiplies everything inside.", "Bags are the x-terms, single sweets are the numbers.", "A negative number inside gives a negative answer."]),
   ],
 });
+
+export default part1;
