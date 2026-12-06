@@ -2189,7 +2189,7 @@
      "y": 183,
      "w": 1340,
      "h": 249,
-     "text": "Choose $a\\cos bt$, $a\\sin bt$ or $-a\\cos bt$ to model each situation, where $t = 0$ is the start.\n(a) A pendulum released from its highest point\n(b) The tide at the middle of its range and rising\n(c) A mass on a spring released from its lowest point",
+     "text": "Choose $a\\cos bt$, $a\\sin bt$ or $-a\\cos bt$ to model each situation, where $t = 0$ is the start.\n(a) The tide at the middle of its range and rising\n(b) A mass on a spring released from its lowest point\n(c) A pendulum released from its highest point",
      "size": 38,
      "colour": "#0f172a",
      "fixed": true,
@@ -2202,7 +2202,7 @@
      "y": 485,
      "w": 1400,
      "h": 63,
-     "text": "(a) $a\\cos bt$, it starts on the maximum",
+     "text": "(a) $a\\sin bt$, it starts on the midline and rises",
      "size": 38,
      "colour": "#0f172a",
      "fixed": true,
@@ -2216,7 +2216,7 @@
      "y": 554,
      "w": 1400,
      "h": 63,
-     "text": "(b) $a\\sin bt$, it starts on the midline and rises",
+     "text": "(b) $-a\\cos bt$, it starts on the minimum",
      "size": 38,
      "colour": "#0f172a",
      "fixed": true,
@@ -2230,7 +2230,7 @@
      "y": 623,
      "w": 1400,
      "h": 63,
-     "text": "(c) $-a\\cos bt$, it starts on the minimum",
+     "text": "(c) $a\\cos bt$, it starts on the maximum",
      "size": 38,
      "colour": "#0f172a",
      "fixed": true,
@@ -2239,7 +2239,7 @@
      "id": "tm-sup-choose-8"
     }
    ],
-   "built": "14abhlb"
+   "built": "b7er4f"
   },
   {
    "id": "tm-reflected-all",

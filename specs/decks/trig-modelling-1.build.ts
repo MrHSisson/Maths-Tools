@@ -148,8 +148,8 @@ const slides: Slide[] = [
   // 14b - support: choose the form (quickfire, one slide)
   board("tm-sup-choose", "Support - Choose the Form", "Support",
     "Choose $a\\cos bt$, $a\\sin bt$ or $-a\\cos bt$ to model each situation, where $t = 0$ is the start.\n" +
-    "(a) A pendulum released from its highest point\n(b) The tide at the middle of its range and rising\n(c) A mass on a spring released from its lowest point",
-    ["(a) $a\\cos bt$, it starts on the maximum", "(b) $a\\sin bt$, it starts on the midline and rises", "(c) $-a\\cos bt$, it starts on the minimum"],
+    "(a) The tide at the middle of its range and rising\n(b) A mass on a spring released from its lowest point\n(c) A pendulum released from its highest point",
+    ["(a) $a\\sin bt$, it starts on the midline and rises", "(b) $-a\\cos bt$, it starts on the minimum", "(c) $a\\cos bt$, it starts on the maximum"],
     "Decide between a cos bt, a sin bt and -a cos bt from where the quantity starts: maximum, midline rising or minimum.", 38, 38),
 
   // 15 - reflected cosine: whole question, then a part at a time
