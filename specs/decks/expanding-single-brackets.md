@@ -84,5 +84,5 @@ The first build was too much for one lesson, and the sweets need time. Now two d
 
 | Deck | Slides | Content |
 |---|---|---|
-| `expanding-single-brackets` (lesson 1) | 13 | Positive sweets stories only (one day, the grid, three whiteboard stories, how many altogether), then the first step into the pieces: the stick and the square, and the same four days drawn with them (4x and 12). No giving away, no brackets. |
-| `expanding-single-brackets-2` (lesson 2) | 20 | Retrieval, giving away, two stories, the same four days with pieces again, 4(x + 3), which picture, red squares, 4(x − 3), the area model, practice, exit ticket. Dividers (Back to the sweets, The bracket, Practice) are the pick-up points if it runs over two lessons. |
+| `expanding-single-brackets` (lesson 1) | 17 | Positive sweets stories (one day, the grid, three whiteboard stories, how many altogether), then giving away (two grid slides and the two stories side by side), then the first step into the pieces: the stick, the square and the red square, and the same four days drawn with them (4x and 12). No brackets. |
+| `expanding-single-brackets-2` (lesson 2) | 17 | Retrieval (one positive, one giving away), the same four days with pieces again, 4(x + 3), which picture, 4(x − 3), the area model, practice, exit ticket. Dividers (Back to the sweets, The bracket, Practice) are the pick-up points if it runs over two lessons. |

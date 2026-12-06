@@ -3,7 +3,7 @@
  "title": "Expanding single brackets 1: bags and sweets",
  "strand": "Algebra",
  "questionVersion": 2,
- "summary": "Lesson 1 of 2. Bags and loose sweets in a day-by-day grid, how many bags and how many sweets after several days, then the bag becomes a stick and a sweet a square.",
+ "summary": "Lesson 1 of 2. Bags and loose sweets in a day-by-day grid, how many bags and how many sweets after several days, giving sweets away, then the bag becomes a stick and a sweet a square.",
  "tool": "expanding-brackets",
  "slides": [
   {
@@ -63,7 +63,7 @@
      "y": 170,
      "w": 1400,
      "h": 230,
-     "text": "Say how many bags and how many sweets after several days, and start to draw them with pieces.",
+     "text": "Say how many bags and how many sweets are bought or given away after several days, and start to draw them with pieces.",
      "size": 60,
      "colour": "#0f172a",
      "bold": true,
@@ -75,13 +75,13 @@
      "y": 440,
      "w": 1400,
      "h": 380,
-     "text": "•  Say bags and sweets as two separate amounts\n•  Know why we cannot give one number for the total\n•  Draw a bag as a stick and a sweet as a square",
+     "text": "•  Say bags and sweets as two separate amounts, including sweets given away\n•  Know why we cannot give one number for the total\n•  Draw a bag as a stick and a sweet as a square",
      "size": 44,
      "colour": "#334155",
      "id": "esb-objective-3"
     }
    ],
-   "built": "1cwj019"
+   "built": "v93mzt"
   },
   {
    "id": "esb-div-sweets",
@@ -1636,6 +1636,1102 @@
    "built": "1rbv4fj"
   },
   {
+   "id": "esb-div-away",
+   "family": "structure",
+   "title": "Giving sweets away",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 330,
+     "w": 1400,
+     "h": 150,
+     "text": "Giving sweets away",
+     "size": 96,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "esb-div-away-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 500,
+     "w": 1400,
+     "h": 80,
+     "text": "After the bags and sweets we buy",
+     "size": 48,
+     "colour": "#64748b",
+     "align": "center",
+     "id": "esb-div-away-2"
+    }
+   ],
+   "built": "bujn9h"
+  },
+  {
+   "id": "esb-grid-away",
+   "family": "teach",
+   "title": "Every day: a bag, and 2 sweets given away",
+   "brief": "Giving away comes after the positive stories. Say bags bought and sweets given away.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Every day: a bag, and 2 sweets given away",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "esb-grid-away-1"
+    },
+    {
+     "kind": "text",
+     "x": 360,
+     "y": 175,
+     "w": 460,
+     "h": 60,
+     "text": "Bags bought",
+     "size": 44,
+     "colour": "#1e3a8a",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "esb-grid-away-2"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 175,
+     "w": 640,
+     "h": 60,
+     "text": "Sweets given away",
+     "size": 44,
+     "colour": "#1e3a8a",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "esb-grid-away-3"
+    },
+    {
+     "kind": "line",
+     "x": 100,
+     "y": 235,
+     "w": 1400,
+     "h": 0,
+     "colour": "#cbd5e1",
+     "width": 4,
+     "id": "esb-grid-away-4"
+    },
+    {
+     "kind": "line",
+     "x": 840,
+     "y": 175,
+     "w": 0,
+     "h": 438,
+     "colour": "#cbd5e1",
+     "width": 4,
+     "id": "esb-grid-away-5"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 258,
+     "w": 250,
+     "h": 80,
+     "text": "Day 1",
+     "size": 48,
+     "colour": "#0f172a",
+     "bold": true,
+     "middle": true,
+     "step": 1,
+     "id": "esb-grid-away-6"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20120%22%3E%0A%3Cdefs%3E%3CclipPath%20id%3D%22b%22%3E%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%0A%3Cg%20clip-path%3D%22url(%23b)%22%3E%3Crect%20x%3D%220%22%20y%3D%2220%22%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffffff%22%2F%3E%0A%3Crect%20x%3D%22-2%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2238%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2278%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2298%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%20fill%3D%22none%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M12%2012%20L16%204%20L24%2012%20L32%204%20L40%2012%20L48%204%20L56%2012%20L64%204%20L72%2012%20L80%204%20L84%2012%20L86%2030%20L14%2030%20Z%22%20fill%3D%22%23fecaca%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2276%22%20r%3D%2222%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%2F%3E%0A%3Ctext%20x%3D%2250%22%20y%3D%2288%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22middle%22%3E%3F%3C%2Ftext%3E%0A%3C%2Fsvg%3E",
+     "x": 543.5,
+     "y": 242,
+     "w": 93,
+     "h": 112,
+     "step": 1,
+     "id": "esb-grid-away-7"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2090%2056%22%3E%0A%3Cpath%20d%3D%22M22%2028%20L4%2014%20L8%2028%20L4%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M68%2028%20L86%2014%20L82%2028%20L86%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cellipse%20cx%3D%2245%22%20cy%3D%2228%22%20rx%3D%2226%22%20ry%3D%2223%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M30%2018%20Q37%2010%2048%2011%22%20fill%3D%22none%22%20stroke%3D%22%23fed7aa%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E",
+     "x": 900,
+     "y": 267,
+     "w": 100,
+     "h": 62,
+     "step": 1,
+     "id": "esb-grid-away-8"
+    },
+    {
+     "kind": "line",
+     "x": 896,
+     "y": 259,
+     "w": 108,
+     "h": 82,
+     "colour": "#dc2626",
+     "width": 8,
+     "step": 1,
+     "id": "esb-grid-away-9"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2090%2056%22%3E%0A%3Cpath%20d%3D%22M22%2028%20L4%2014%20L8%2028%20L4%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M68%2028%20L86%2014%20L82%2028%20L86%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cellipse%20cx%3D%2245%22%20cy%3D%2228%22%20rx%3D%2226%22%20ry%3D%2223%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M30%2018%20Q37%2010%2048%2011%22%20fill%3D%22none%22%20stroke%3D%22%23fed7aa%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E",
+     "x": 1028,
+     "y": 267,
+     "w": 100,
+     "h": 62,
+     "step": 1,
+     "id": "esb-grid-away-10"
+    },
+    {
+     "kind": "line",
+     "x": 1024,
+     "y": 259,
+     "w": 108,
+     "h": 82,
+     "colour": "#dc2626",
+     "width": 8,
+     "step": 1,
+     "id": "esb-grid-away-11"
+    },
+    {
+     "kind": "line",
+     "x": 100,
+     "y": 361,
+     "w": 1400,
+     "h": 0,
+     "colour": "#cbd5e1",
+     "width": 4,
+     "step": 1,
+     "id": "esb-grid-away-12"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 384,
+     "w": 250,
+     "h": 80,
+     "text": "Day 2",
+     "size": 48,
+     "colour": "#0f172a",
+     "bold": true,
+     "middle": true,
+     "step": 2,
+     "id": "esb-grid-away-13"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20120%22%3E%0A%3Cdefs%3E%3CclipPath%20id%3D%22b%22%3E%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%0A%3Cg%20clip-path%3D%22url(%23b)%22%3E%3Crect%20x%3D%220%22%20y%3D%2220%22%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffffff%22%2F%3E%0A%3Crect%20x%3D%22-2%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2238%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2278%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2298%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%20fill%3D%22none%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M12%2012%20L16%204%20L24%2012%20L32%204%20L40%2012%20L48%204%20L56%2012%20L64%204%20L72%2012%20L80%204%20L84%2012%20L86%2030%20L14%2030%20Z%22%20fill%3D%22%23fecaca%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2276%22%20r%3D%2222%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%2F%3E%0A%3Ctext%20x%3D%2250%22%20y%3D%2288%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22middle%22%3E%3F%3C%2Ftext%3E%0A%3C%2Fsvg%3E",
+     "x": 543.5,
+     "y": 368,
+     "w": 93,
+     "h": 112,
+     "step": 2,
+     "id": "esb-grid-away-14"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2090%2056%22%3E%0A%3Cpath%20d%3D%22M22%2028%20L4%2014%20L8%2028%20L4%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M68%2028%20L86%2014%20L82%2028%20L86%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cellipse%20cx%3D%2245%22%20cy%3D%2228%22%20rx%3D%2226%22%20ry%3D%2223%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M30%2018%20Q37%2010%2048%2011%22%20fill%3D%22none%22%20stroke%3D%22%23fed7aa%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E",
+     "x": 900,
+     "y": 393,
+     "w": 100,
+     "h": 62,
+     "step": 2,
+     "id": "esb-grid-away-15"
+    },
+    {
+     "kind": "line",
+     "x": 896,
+     "y": 385,
+     "w": 108,
+     "h": 82,
+     "colour": "#dc2626",
+     "width": 8,
+     "step": 2,
+     "id": "esb-grid-away-16"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2090%2056%22%3E%0A%3Cpath%20d%3D%22M22%2028%20L4%2014%20L8%2028%20L4%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M68%2028%20L86%2014%20L82%2028%20L86%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cellipse%20cx%3D%2245%22%20cy%3D%2228%22%20rx%3D%2226%22%20ry%3D%2223%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M30%2018%20Q37%2010%2048%2011%22%20fill%3D%22none%22%20stroke%3D%22%23fed7aa%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E",
+     "x": 1028,
+     "y": 393,
+     "w": 100,
+     "h": 62,
+     "step": 2,
+     "id": "esb-grid-away-17"
+    },
+    {
+     "kind": "line",
+     "x": 1024,
+     "y": 385,
+     "w": 108,
+     "h": 82,
+     "colour": "#dc2626",
+     "width": 8,
+     "step": 2,
+     "id": "esb-grid-away-18"
+    },
+    {
+     "kind": "line",
+     "x": 100,
+     "y": 487,
+     "w": 1400,
+     "h": 0,
+     "colour": "#cbd5e1",
+     "width": 4,
+     "step": 2,
+     "id": "esb-grid-away-19"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 510,
+     "w": 250,
+     "h": 80,
+     "text": "Day 3",
+     "size": 48,
+     "colour": "#0f172a",
+     "bold": true,
+     "middle": true,
+     "step": 3,
+     "id": "esb-grid-away-20"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20120%22%3E%0A%3Cdefs%3E%3CclipPath%20id%3D%22b%22%3E%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%0A%3Cg%20clip-path%3D%22url(%23b)%22%3E%3Crect%20x%3D%220%22%20y%3D%2220%22%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffffff%22%2F%3E%0A%3Crect%20x%3D%22-2%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2238%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2278%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2298%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%20fill%3D%22none%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M12%2012%20L16%204%20L24%2012%20L32%204%20L40%2012%20L48%204%20L56%2012%20L64%204%20L72%2012%20L80%204%20L84%2012%20L86%2030%20L14%2030%20Z%22%20fill%3D%22%23fecaca%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2276%22%20r%3D%2222%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%2F%3E%0A%3Ctext%20x%3D%2250%22%20y%3D%2288%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22middle%22%3E%3F%3C%2Ftext%3E%0A%3C%2Fsvg%3E",
+     "x": 543.5,
+     "y": 494,
+     "w": 93,
+     "h": 112,
+     "step": 3,
+     "id": "esb-grid-away-21"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2090%2056%22%3E%0A%3Cpath%20d%3D%22M22%2028%20L4%2014%20L8%2028%20L4%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M68%2028%20L86%2014%20L82%2028%20L86%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cellipse%20cx%3D%2245%22%20cy%3D%2228%22%20rx%3D%2226%22%20ry%3D%2223%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M30%2018%20Q37%2010%2048%2011%22%20fill%3D%22none%22%20stroke%3D%22%23fed7aa%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E",
+     "x": 900,
+     "y": 519,
+     "w": 100,
+     "h": 62,
+     "step": 3,
+     "id": "esb-grid-away-22"
+    },
+    {
+     "kind": "line",
+     "x": 896,
+     "y": 511,
+     "w": 108,
+     "h": 82,
+     "colour": "#dc2626",
+     "width": 8,
+     "step": 3,
+     "id": "esb-grid-away-23"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2090%2056%22%3E%0A%3Cpath%20d%3D%22M22%2028%20L4%2014%20L8%2028%20L4%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M68%2028%20L86%2014%20L82%2028%20L86%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cellipse%20cx%3D%2245%22%20cy%3D%2228%22%20rx%3D%2226%22%20ry%3D%2223%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M30%2018%20Q37%2010%2048%2011%22%20fill%3D%22none%22%20stroke%3D%22%23fed7aa%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E",
+     "x": 1028,
+     "y": 519,
+     "w": 100,
+     "h": 62,
+     "step": 3,
+     "id": "esb-grid-away-24"
+    },
+    {
+     "kind": "line",
+     "x": 1024,
+     "y": 511,
+     "w": 108,
+     "h": 82,
+     "colour": "#dc2626",
+     "width": 8,
+     "step": 3,
+     "id": "esb-grid-away-25"
+    },
+    {
+     "kind": "line",
+     "x": 100,
+     "y": 613,
+     "w": 1400,
+     "h": 0,
+     "colour": "#cbd5e1",
+     "width": 4,
+     "step": 3,
+     "id": "esb-grid-away-26"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 625,
+     "w": 250,
+     "h": 80,
+     "text": "Total",
+     "size": 48,
+     "colour": "#0f172a",
+     "bold": true,
+     "middle": true,
+     "step": 4,
+     "id": "esb-grid-away-27"
+    },
+    {
+     "kind": "text",
+     "x": 360,
+     "y": 625,
+     "w": 460,
+     "h": 80,
+     "text": "3 bags",
+     "size": 52,
+     "colour": "#1e3a8a",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "step": 4,
+     "id": "esb-grid-away-28"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 625,
+     "w": 640,
+     "h": 80,
+     "text": "6 sweets given away",
+     "size": 52,
+     "colour": "#1e3a8a",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "step": 4,
+     "id": "esb-grid-away-29"
+    }
+   ],
+   "built": "165ecfg"
+  },
+  {
+   "id": "esb-grid-away-wb",
+   "family": "teach",
+   "title": "Every day: 2 bags, and 1 sweet given away",
+   "brief": "Whiteboards: two days are shown, the question is five.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Every day: 2 bags, and 1 sweet given away",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "esb-grid-away-wb-1"
+    },
+    {
+     "kind": "text",
+     "x": 360,
+     "y": 175,
+     "w": 460,
+     "h": 60,
+     "text": "Bags bought",
+     "size": 44,
+     "colour": "#1e3a8a",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "esb-grid-away-wb-2"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 175,
+     "w": 640,
+     "h": 60,
+     "text": "Sweets given away",
+     "size": 44,
+     "colour": "#1e3a8a",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "esb-grid-away-wb-3"
+    },
+    {
+     "kind": "line",
+     "x": 100,
+     "y": 235,
+     "w": 1400,
+     "h": 0,
+     "colour": "#cbd5e1",
+     "width": 4,
+     "id": "esb-grid-away-wb-4"
+    },
+    {
+     "kind": "line",
+     "x": 840,
+     "y": 175,
+     "w": 0,
+     "h": 312,
+     "colour": "#cbd5e1",
+     "width": 4,
+     "id": "esb-grid-away-wb-5"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 258,
+     "w": 250,
+     "h": 80,
+     "text": "Day 1",
+     "size": 48,
+     "colour": "#0f172a",
+     "bold": true,
+     "middle": true,
+     "step": 1,
+     "id": "esb-grid-away-wb-6"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20120%22%3E%0A%3Cdefs%3E%3CclipPath%20id%3D%22b%22%3E%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%0A%3Cg%20clip-path%3D%22url(%23b)%22%3E%3Crect%20x%3D%220%22%20y%3D%2220%22%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffffff%22%2F%3E%0A%3Crect%20x%3D%22-2%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2238%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2278%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2298%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%20fill%3D%22none%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M12%2012%20L16%204%20L24%2012%20L32%204%20L40%2012%20L48%204%20L56%2012%20L64%204%20L72%2012%20L80%204%20L84%2012%20L86%2030%20L14%2030%20Z%22%20fill%3D%22%23fecaca%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2276%22%20r%3D%2222%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%2F%3E%0A%3Ctext%20x%3D%2250%22%20y%3D%2288%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22middle%22%3E%3F%3C%2Ftext%3E%0A%3C%2Fsvg%3E",
+     "x": 488,
+     "y": 242,
+     "w": 93,
+     "h": 112,
+     "step": 1,
+     "id": "esb-grid-away-wb-7"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20120%22%3E%0A%3Cdefs%3E%3CclipPath%20id%3D%22b%22%3E%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%0A%3Cg%20clip-path%3D%22url(%23b)%22%3E%3Crect%20x%3D%220%22%20y%3D%2220%22%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffffff%22%2F%3E%0A%3Crect%20x%3D%22-2%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2238%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2278%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2298%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%20fill%3D%22none%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M12%2012%20L16%204%20L24%2012%20L32%204%20L40%2012%20L48%204%20L56%2012%20L64%204%20L72%2012%20L80%204%20L84%2012%20L86%2030%20L14%2030%20Z%22%20fill%3D%22%23fecaca%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2276%22%20r%3D%2222%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%2F%3E%0A%3Ctext%20x%3D%2250%22%20y%3D%2288%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22middle%22%3E%3F%3C%2Ftext%3E%0A%3C%2Fsvg%3E",
+     "x": 599,
+     "y": 242,
+     "w": 93,
+     "h": 112,
+     "step": 1,
+     "id": "esb-grid-away-wb-8"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2090%2056%22%3E%0A%3Cpath%20d%3D%22M22%2028%20L4%2014%20L8%2028%20L4%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M68%2028%20L86%2014%20L82%2028%20L86%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cellipse%20cx%3D%2245%22%20cy%3D%2228%22%20rx%3D%2226%22%20ry%3D%2223%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M30%2018%20Q37%2010%2048%2011%22%20fill%3D%22none%22%20stroke%3D%22%23fed7aa%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E",
+     "x": 900,
+     "y": 267,
+     "w": 100,
+     "h": 62,
+     "step": 1,
+     "id": "esb-grid-away-wb-9"
+    },
+    {
+     "kind": "line",
+     "x": 896,
+     "y": 259,
+     "w": 108,
+     "h": 82,
+     "colour": "#dc2626",
+     "width": 8,
+     "step": 1,
+     "id": "esb-grid-away-wb-10"
+    },
+    {
+     "kind": "line",
+     "x": 100,
+     "y": 361,
+     "w": 1400,
+     "h": 0,
+     "colour": "#cbd5e1",
+     "width": 4,
+     "step": 1,
+     "id": "esb-grid-away-wb-11"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 384,
+     "w": 250,
+     "h": 80,
+     "text": "Day 2",
+     "size": 48,
+     "colour": "#0f172a",
+     "bold": true,
+     "middle": true,
+     "step": 2,
+     "id": "esb-grid-away-wb-12"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20120%22%3E%0A%3Cdefs%3E%3CclipPath%20id%3D%22b%22%3E%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%0A%3Cg%20clip-path%3D%22url(%23b)%22%3E%3Crect%20x%3D%220%22%20y%3D%2220%22%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffffff%22%2F%3E%0A%3Crect%20x%3D%22-2%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2238%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2278%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2298%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%20fill%3D%22none%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M12%2012%20L16%204%20L24%2012%20L32%204%20L40%2012%20L48%204%20L56%2012%20L64%204%20L72%2012%20L80%204%20L84%2012%20L86%2030%20L14%2030%20Z%22%20fill%3D%22%23fecaca%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2276%22%20r%3D%2222%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%2F%3E%0A%3Ctext%20x%3D%2250%22%20y%3D%2288%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22middle%22%3E%3F%3C%2Ftext%3E%0A%3C%2Fsvg%3E",
+     "x": 488,
+     "y": 368,
+     "w": 93,
+     "h": 112,
+     "step": 2,
+     "id": "esb-grid-away-wb-13"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20120%22%3E%0A%3Cdefs%3E%3CclipPath%20id%3D%22b%22%3E%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%0A%3Cg%20clip-path%3D%22url(%23b)%22%3E%3Crect%20x%3D%220%22%20y%3D%2220%22%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffffff%22%2F%3E%0A%3Crect%20x%3D%22-2%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2238%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2278%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2298%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%20fill%3D%22none%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M12%2012%20L16%204%20L24%2012%20L32%204%20L40%2012%20L48%204%20L56%2012%20L64%204%20L72%2012%20L80%204%20L84%2012%20L86%2030%20L14%2030%20Z%22%20fill%3D%22%23fecaca%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2276%22%20r%3D%2222%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%2F%3E%0A%3Ctext%20x%3D%2250%22%20y%3D%2288%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22middle%22%3E%3F%3C%2Ftext%3E%0A%3C%2Fsvg%3E",
+     "x": 599,
+     "y": 368,
+     "w": 93,
+     "h": 112,
+     "step": 2,
+     "id": "esb-grid-away-wb-14"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2090%2056%22%3E%0A%3Cpath%20d%3D%22M22%2028%20L4%2014%20L8%2028%20L4%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M68%2028%20L86%2014%20L82%2028%20L86%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cellipse%20cx%3D%2245%22%20cy%3D%2228%22%20rx%3D%2226%22%20ry%3D%2223%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M30%2018%20Q37%2010%2048%2011%22%20fill%3D%22none%22%20stroke%3D%22%23fed7aa%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E",
+     "x": 900,
+     "y": 393,
+     "w": 100,
+     "h": 62,
+     "step": 2,
+     "id": "esb-grid-away-wb-15"
+    },
+    {
+     "kind": "line",
+     "x": 896,
+     "y": 385,
+     "w": 108,
+     "h": 82,
+     "colour": "#dc2626",
+     "width": 8,
+     "step": 2,
+     "id": "esb-grid-away-wb-16"
+    },
+    {
+     "kind": "line",
+     "x": 100,
+     "y": 487,
+     "w": 1400,
+     "h": 0,
+     "colour": "#cbd5e1",
+     "width": 4,
+     "step": 2,
+     "id": "esb-grid-away-wb-17"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 499,
+     "w": 250,
+     "h": 80,
+     "text": "Total",
+     "size": 48,
+     "colour": "#0f172a",
+     "bold": true,
+     "middle": true,
+     "step": 3,
+     "id": "esb-grid-away-wb-18"
+    },
+    {
+     "kind": "text",
+     "x": 360,
+     "y": 499,
+     "w": 460,
+     "h": 80,
+     "text": "10 bags",
+     "size": 52,
+     "colour": "#1e3a8a",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "step": 3,
+     "id": "esb-grid-away-wb-19"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 499,
+     "w": 640,
+     "h": 80,
+     "text": "5 sweets given away",
+     "size": 52,
+     "colour": "#1e3a8a",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "step": 3,
+     "id": "esb-grid-away-wb-20"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 594,
+     "w": 1400,
+     "h": 70,
+     "text": "How many bags bought and sweets given away after 5 days?",
+     "size": 46,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "id": "esb-grid-away-wb-21"
+    }
+   ],
+   "built": "iubd0q"
+  },
+  {
+   "id": "esb-two-stories",
+   "family": "teach",
+   "title": "Two stories, two totals",
+   "brief": "Same bags, different sweets given away. Ask pupils to say how many bags and how many sweets for each story before the click.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Two stories: how many sweets given away?",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "esb-two-stories-1"
+    },
+    {
+     "kind": "text",
+     "x": 60,
+     "y": 175,
+     "w": 700,
+     "h": 60,
+     "text": "Story A: a bag a day, and 2 sweets given away each day",
+     "size": 34,
+     "colour": "#1e3a8a",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "esb-two-stories-2"
+    },
+    {
+     "kind": "text",
+     "x": 840,
+     "y": 175,
+     "w": 700,
+     "h": 60,
+     "text": "Story B: a bag a day, and 2 sweets given away once, at the end",
+     "size": 34,
+     "colour": "#1e3a8a",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "esb-two-stories-3"
+    },
+    {
+     "kind": "line",
+     "x": 800,
+     "y": 175,
+     "w": 0,
+     "h": 650,
+     "colour": "#cbd5e1",
+     "width": 4,
+     "id": "esb-two-stories-4"
+    },
+    {
+     "kind": "text",
+     "x": 60,
+     "y": 342,
+     "w": 150,
+     "h": 60,
+     "text": "Day 1",
+     "size": 40,
+     "colour": "#0f172a",
+     "bold": true,
+     "middle": true,
+     "id": "esb-two-stories-5"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20120%22%3E%0A%3Cdefs%3E%3CclipPath%20id%3D%22b%22%3E%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%0A%3Cg%20clip-path%3D%22url(%23b)%22%3E%3Crect%20x%3D%220%22%20y%3D%2220%22%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffffff%22%2F%3E%0A%3Crect%20x%3D%22-2%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2238%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2278%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2298%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%20fill%3D%22none%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M12%2012%20L16%204%20L24%2012%20L32%204%20L40%2012%20L48%204%20L56%2012%20L64%204%20L72%2012%20L80%204%20L84%2012%20L86%2030%20L14%2030%20Z%22%20fill%3D%22%23fecaca%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2276%22%20r%3D%2222%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%2F%3E%0A%3Ctext%20x%3D%2250%22%20y%3D%2288%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22middle%22%3E%3F%3C%2Ftext%3E%0A%3C%2Fsvg%3E",
+     "x": 235,
+     "y": 328,
+     "w": 80,
+     "h": 96,
+     "step": 0,
+     "id": "esb-two-stories-6"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2090%2056%22%3E%0A%3Cpath%20d%3D%22M22%2028%20L4%2014%20L8%2028%20L4%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M68%2028%20L86%2014%20L82%2028%20L86%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cellipse%20cx%3D%2245%22%20cy%3D%2228%22%20rx%3D%2226%22%20ry%3D%2223%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M30%2018%20Q37%2010%2048%2011%22%20fill%3D%22none%22%20stroke%3D%22%23fed7aa%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E",
+     "x": 390,
+     "y": 348,
+     "w": 90,
+     "h": 56,
+     "step": 0,
+     "id": "esb-two-stories-7"
+    },
+    {
+     "kind": "line",
+     "x": 386,
+     "y": 340,
+     "w": 98,
+     "h": 72,
+     "colour": "#dc2626",
+     "width": 7,
+     "id": "esb-two-stories-8"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2090%2056%22%3E%0A%3Cpath%20d%3D%22M22%2028%20L4%2014%20L8%2028%20L4%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M68%2028%20L86%2014%20L82%2028%20L86%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cellipse%20cx%3D%2245%22%20cy%3D%2228%22%20rx%3D%2226%22%20ry%3D%2223%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M30%2018%20Q37%2010%2048%2011%22%20fill%3D%22none%22%20stroke%3D%22%23fed7aa%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E",
+     "x": 510,
+     "y": 348,
+     "w": 90,
+     "h": 56,
+     "step": 0,
+     "id": "esb-two-stories-9"
+    },
+    {
+     "kind": "line",
+     "x": 506,
+     "y": 340,
+     "w": 98,
+     "h": 72,
+     "colour": "#dc2626",
+     "width": 7,
+     "id": "esb-two-stories-10"
+    },
+    {
+     "kind": "line",
+     "x": 60,
+     "y": 438,
+     "w": 700,
+     "h": 0,
+     "colour": "#cbd5e1",
+     "width": 4,
+     "id": "esb-two-stories-11"
+    },
+    {
+     "kind": "text",
+     "x": 60,
+     "y": 460,
+     "w": 150,
+     "h": 60,
+     "text": "Day 2",
+     "size": 40,
+     "colour": "#0f172a",
+     "bold": true,
+     "middle": true,
+     "id": "esb-two-stories-12"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20120%22%3E%0A%3Cdefs%3E%3CclipPath%20id%3D%22b%22%3E%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%0A%3Cg%20clip-path%3D%22url(%23b)%22%3E%3Crect%20x%3D%220%22%20y%3D%2220%22%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffffff%22%2F%3E%0A%3Crect%20x%3D%22-2%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2238%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2278%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2298%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%20fill%3D%22none%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M12%2012%20L16%204%20L24%2012%20L32%204%20L40%2012%20L48%204%20L56%2012%20L64%204%20L72%2012%20L80%204%20L84%2012%20L86%2030%20L14%2030%20Z%22%20fill%3D%22%23fecaca%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2276%22%20r%3D%2222%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%2F%3E%0A%3Ctext%20x%3D%2250%22%20y%3D%2288%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22middle%22%3E%3F%3C%2Ftext%3E%0A%3C%2Fsvg%3E",
+     "x": 235,
+     "y": 446,
+     "w": 80,
+     "h": 96,
+     "step": 0,
+     "id": "esb-two-stories-13"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2090%2056%22%3E%0A%3Cpath%20d%3D%22M22%2028%20L4%2014%20L8%2028%20L4%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M68%2028%20L86%2014%20L82%2028%20L86%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cellipse%20cx%3D%2245%22%20cy%3D%2228%22%20rx%3D%2226%22%20ry%3D%2223%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M30%2018%20Q37%2010%2048%2011%22%20fill%3D%22none%22%20stroke%3D%22%23fed7aa%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E",
+     "x": 390,
+     "y": 466,
+     "w": 90,
+     "h": 56,
+     "step": 0,
+     "id": "esb-two-stories-14"
+    },
+    {
+     "kind": "line",
+     "x": 386,
+     "y": 458,
+     "w": 98,
+     "h": 72,
+     "colour": "#dc2626",
+     "width": 7,
+     "id": "esb-two-stories-15"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2090%2056%22%3E%0A%3Cpath%20d%3D%22M22%2028%20L4%2014%20L8%2028%20L4%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M68%2028%20L86%2014%20L82%2028%20L86%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cellipse%20cx%3D%2245%22%20cy%3D%2228%22%20rx%3D%2226%22%20ry%3D%2223%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M30%2018%20Q37%2010%2048%2011%22%20fill%3D%22none%22%20stroke%3D%22%23fed7aa%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E",
+     "x": 510,
+     "y": 466,
+     "w": 90,
+     "h": 56,
+     "step": 0,
+     "id": "esb-two-stories-16"
+    },
+    {
+     "kind": "line",
+     "x": 506,
+     "y": 458,
+     "w": 98,
+     "h": 72,
+     "colour": "#dc2626",
+     "width": 7,
+     "id": "esb-two-stories-17"
+    },
+    {
+     "kind": "line",
+     "x": 60,
+     "y": 556,
+     "w": 700,
+     "h": 0,
+     "colour": "#cbd5e1",
+     "width": 4,
+     "id": "esb-two-stories-18"
+    },
+    {
+     "kind": "text",
+     "x": 60,
+     "y": 578,
+     "w": 150,
+     "h": 60,
+     "text": "Day 3",
+     "size": 40,
+     "colour": "#0f172a",
+     "bold": true,
+     "middle": true,
+     "id": "esb-two-stories-19"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20120%22%3E%0A%3Cdefs%3E%3CclipPath%20id%3D%22b%22%3E%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%0A%3Cg%20clip-path%3D%22url(%23b)%22%3E%3Crect%20x%3D%220%22%20y%3D%2220%22%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffffff%22%2F%3E%0A%3Crect%20x%3D%22-2%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2238%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2278%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2298%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%20fill%3D%22none%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M12%2012%20L16%204%20L24%2012%20L32%204%20L40%2012%20L48%204%20L56%2012%20L64%204%20L72%2012%20L80%204%20L84%2012%20L86%2030%20L14%2030%20Z%22%20fill%3D%22%23fecaca%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2276%22%20r%3D%2222%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%2F%3E%0A%3Ctext%20x%3D%2250%22%20y%3D%2288%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22middle%22%3E%3F%3C%2Ftext%3E%0A%3C%2Fsvg%3E",
+     "x": 235,
+     "y": 564,
+     "w": 80,
+     "h": 96,
+     "step": 0,
+     "id": "esb-two-stories-20"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2090%2056%22%3E%0A%3Cpath%20d%3D%22M22%2028%20L4%2014%20L8%2028%20L4%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M68%2028%20L86%2014%20L82%2028%20L86%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cellipse%20cx%3D%2245%22%20cy%3D%2228%22%20rx%3D%2226%22%20ry%3D%2223%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M30%2018%20Q37%2010%2048%2011%22%20fill%3D%22none%22%20stroke%3D%22%23fed7aa%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E",
+     "x": 390,
+     "y": 584,
+     "w": 90,
+     "h": 56,
+     "step": 0,
+     "id": "esb-two-stories-21"
+    },
+    {
+     "kind": "line",
+     "x": 386,
+     "y": 576,
+     "w": 98,
+     "h": 72,
+     "colour": "#dc2626",
+     "width": 7,
+     "id": "esb-two-stories-22"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2090%2056%22%3E%0A%3Cpath%20d%3D%22M22%2028%20L4%2014%20L8%2028%20L4%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M68%2028%20L86%2014%20L82%2028%20L86%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cellipse%20cx%3D%2245%22%20cy%3D%2228%22%20rx%3D%2226%22%20ry%3D%2223%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M30%2018%20Q37%2010%2048%2011%22%20fill%3D%22none%22%20stroke%3D%22%23fed7aa%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E",
+     "x": 510,
+     "y": 584,
+     "w": 90,
+     "h": 56,
+     "step": 0,
+     "id": "esb-two-stories-23"
+    },
+    {
+     "kind": "line",
+     "x": 506,
+     "y": 576,
+     "w": 98,
+     "h": 72,
+     "colour": "#dc2626",
+     "width": 7,
+     "id": "esb-two-stories-24"
+    },
+    {
+     "kind": "line",
+     "x": 60,
+     "y": 674,
+     "w": 700,
+     "h": 0,
+     "colour": "#cbd5e1",
+     "width": 4,
+     "id": "esb-two-stories-25"
+    },
+    {
+     "kind": "text",
+     "x": 840,
+     "y": 342,
+     "w": 150,
+     "h": 60,
+     "text": "Day 1",
+     "size": 40,
+     "colour": "#0f172a",
+     "bold": true,
+     "middle": true,
+     "id": "esb-two-stories-26"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20120%22%3E%0A%3Cdefs%3E%3CclipPath%20id%3D%22b%22%3E%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%0A%3Cg%20clip-path%3D%22url(%23b)%22%3E%3Crect%20x%3D%220%22%20y%3D%2220%22%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffffff%22%2F%3E%0A%3Crect%20x%3D%22-2%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2238%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2278%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2298%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%20fill%3D%22none%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M12%2012%20L16%204%20L24%2012%20L32%204%20L40%2012%20L48%204%20L56%2012%20L64%204%20L72%2012%20L80%204%20L84%2012%20L86%2030%20L14%2030%20Z%22%20fill%3D%22%23fecaca%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2276%22%20r%3D%2222%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%2F%3E%0A%3Ctext%20x%3D%2250%22%20y%3D%2288%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22middle%22%3E%3F%3C%2Ftext%3E%0A%3C%2Fsvg%3E",
+     "x": 1015,
+     "y": 328,
+     "w": 80,
+     "h": 96,
+     "step": 0,
+     "id": "esb-two-stories-27"
+    },
+    {
+     "kind": "line",
+     "x": 840,
+     "y": 438,
+     "w": 700,
+     "h": 0,
+     "colour": "#cbd5e1",
+     "width": 4,
+     "id": "esb-two-stories-28"
+    },
+    {
+     "kind": "text",
+     "x": 840,
+     "y": 460,
+     "w": 150,
+     "h": 60,
+     "text": "Day 2",
+     "size": 40,
+     "colour": "#0f172a",
+     "bold": true,
+     "middle": true,
+     "id": "esb-two-stories-29"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20120%22%3E%0A%3Cdefs%3E%3CclipPath%20id%3D%22b%22%3E%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%0A%3Cg%20clip-path%3D%22url(%23b)%22%3E%3Crect%20x%3D%220%22%20y%3D%2220%22%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffffff%22%2F%3E%0A%3Crect%20x%3D%22-2%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2238%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2278%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2298%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%20fill%3D%22none%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M12%2012%20L16%204%20L24%2012%20L32%204%20L40%2012%20L48%204%20L56%2012%20L64%204%20L72%2012%20L80%204%20L84%2012%20L86%2030%20L14%2030%20Z%22%20fill%3D%22%23fecaca%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2276%22%20r%3D%2222%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%2F%3E%0A%3Ctext%20x%3D%2250%22%20y%3D%2288%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22middle%22%3E%3F%3C%2Ftext%3E%0A%3C%2Fsvg%3E",
+     "x": 1015,
+     "y": 446,
+     "w": 80,
+     "h": 96,
+     "step": 0,
+     "id": "esb-two-stories-30"
+    },
+    {
+     "kind": "line",
+     "x": 840,
+     "y": 556,
+     "w": 700,
+     "h": 0,
+     "colour": "#cbd5e1",
+     "width": 4,
+     "id": "esb-two-stories-31"
+    },
+    {
+     "kind": "text",
+     "x": 840,
+     "y": 578,
+     "w": 150,
+     "h": 60,
+     "text": "Day 3",
+     "size": 40,
+     "colour": "#0f172a",
+     "bold": true,
+     "middle": true,
+     "id": "esb-two-stories-32"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20120%22%3E%0A%3Cdefs%3E%3CclipPath%20id%3D%22b%22%3E%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%0A%3Cg%20clip-path%3D%22url(%23b)%22%3E%3Crect%20x%3D%220%22%20y%3D%2220%22%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffffff%22%2F%3E%0A%3Crect%20x%3D%22-2%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2238%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2278%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3Crect%20x%3D%2298%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%22100%22%20fill%3D%22%23f87171%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22M14%2030%20L86%2030%20L92%20112%20Q92%20116%2088%20116%20L12%20116%20Q8%20116%208%20112%20Z%22%20fill%3D%22none%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M12%2012%20L16%204%20L24%2012%20L32%204%20L40%2012%20L48%204%20L56%2012%20L64%204%20L72%2012%20L80%204%20L84%2012%20L86%2030%20L14%2030%20Z%22%20fill%3D%22%23fecaca%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2276%22%20r%3D%2222%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%2F%3E%0A%3Ctext%20x%3D%2250%22%20y%3D%2288%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%20text-anchor%3D%22middle%22%3E%3F%3C%2Ftext%3E%0A%3C%2Fsvg%3E",
+     "x": 1015,
+     "y": 564,
+     "w": 80,
+     "h": 96,
+     "step": 0,
+     "id": "esb-two-stories-33"
+    },
+    {
+     "kind": "line",
+     "x": 840,
+     "y": 674,
+     "w": 700,
+     "h": 0,
+     "colour": "#cbd5e1",
+     "width": 4,
+     "id": "esb-two-stories-34"
+    },
+    {
+     "kind": "text",
+     "x": 840,
+     "y": 696,
+     "w": 170,
+     "h": 60,
+     "text": "At the end",
+     "size": 36,
+     "colour": "#0f172a",
+     "bold": true,
+     "middle": true,
+     "id": "esb-two-stories-35"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2090%2056%22%3E%0A%3Cpath%20d%3D%22M22%2028%20L4%2014%20L8%2028%20L4%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M68%2028%20L86%2014%20L82%2028%20L86%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cellipse%20cx%3D%2245%22%20cy%3D%2228%22%20rx%3D%2226%22%20ry%3D%2223%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M30%2018%20Q37%2010%2048%2011%22%20fill%3D%22none%22%20stroke%3D%22%23fed7aa%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E",
+     "x": 1170,
+     "y": 702,
+     "w": 90,
+     "h": 56,
+     "step": 0,
+     "id": "esb-two-stories-36"
+    },
+    {
+     "kind": "line",
+     "x": 1166,
+     "y": 694,
+     "w": 98,
+     "h": 72,
+     "colour": "#dc2626",
+     "width": 7,
+     "id": "esb-two-stories-37"
+    },
+    {
+     "kind": "image",
+     "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2090%2056%22%3E%0A%3Cpath%20d%3D%22M22%2028%20L4%2014%20L8%2028%20L4%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M68%2028%20L86%2014%20L82%2028%20L86%2042%20Z%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cellipse%20cx%3D%2245%22%20cy%3D%2228%22%20rx%3D%2226%22%20ry%3D%2223%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M30%2018%20Q37%2010%2048%2011%22%20fill%3D%22none%22%20stroke%3D%22%23fed7aa%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E",
+     "x": 1290,
+     "y": 702,
+     "w": 90,
+     "h": 56,
+     "step": 0,
+     "id": "esb-two-stories-38"
+    },
+    {
+     "kind": "line",
+     "x": 1286,
+     "y": 694,
+     "w": 98,
+     "h": 72,
+     "colour": "#dc2626",
+     "width": 7,
+     "id": "esb-two-stories-39"
+    },
+    {
+     "kind": "text",
+     "x": 60,
+     "y": 790,
+     "w": 700,
+     "h": 70,
+     "text": "3 bags, 6 sweets given away",
+     "size": 44,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "step": 1,
+     "id": "esb-two-stories-40"
+    },
+    {
+     "kind": "text",
+     "x": 840,
+     "y": 790,
+     "w": 700,
+     "h": 70,
+     "text": "3 bags, 2 sweets given away",
+     "size": 44,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "step": 1,
+     "id": "esb-two-stories-41"
+    }
+   ],
+   "built": "rf4w1m"
+  },
+  {
    "id": "esb-div-algebra",
    "family": "structure",
    "title": "From sweets to pieces",
@@ -1670,7 +2766,7 @@
    "built": "1rw8cc3"
   },
   {
-   "id": "esb-pieces",
+   "id": "esb-pieces-red",
    "family": "teach",
    "title": "From sweets to pieces",
    "brief": "The blue stick is the same piece used in the Like Terms Bridge lesson. The bag stands for a number we do not know, so it gets a letter.",
@@ -1685,7 +2781,7 @@
      "size": 64,
      "colour": "#0f172a",
      "bold": true,
-     "id": "esb-pieces-1"
+     "id": "esb-pieces-red-1"
     },
     {
      "kind": "image",
@@ -1695,7 +2791,7 @@
      "w": 140,
      "h": 168,
      "step": 0,
-     "id": "esb-pieces-2"
+     "id": "esb-pieces-red-2"
     },
     {
      "kind": "line",
@@ -1707,7 +2803,7 @@
      "width": 8,
      "arrow": true,
      "step": 1,
-     "id": "esb-pieces-3"
+     "id": "esb-pieces-red-3"
     },
     {
      "kind": "shape",
@@ -1720,7 +2816,7 @@
      "stroke": "#2257a3",
      "strokeWidth": 4,
      "step": 1,
-     "id": "esb-pieces-4"
+     "id": "esb-pieces-red-4"
     },
     {
      "kind": "text",
@@ -1735,7 +2831,7 @@
      "middle": true,
      "fixed": true,
      "step": 1,
-     "id": "esb-pieces-5"
+     "id": "esb-pieces-red-5"
     },
     {
      "kind": "text",
@@ -1747,7 +2843,7 @@
      "size": 40,
      "colour": "#64748b",
      "step": 1,
-     "id": "esb-pieces-6"
+     "id": "esb-pieces-red-6"
     },
     {
      "kind": "image",
@@ -1757,7 +2853,7 @@
      "w": 170,
      "h": 106,
      "step": 0,
-     "id": "esb-pieces-7"
+     "id": "esb-pieces-red-7"
     },
     {
      "kind": "line",
@@ -1769,7 +2865,7 @@
      "width": 8,
      "arrow": true,
      "step": 2,
-     "id": "esb-pieces-8"
+     "id": "esb-pieces-red-8"
     },
     {
      "kind": "shape",
@@ -1782,7 +2878,7 @@
      "stroke": "#b45309",
      "strokeWidth": 4,
      "step": 2,
-     "id": "esb-pieces-9"
+     "id": "esb-pieces-red-9"
     },
     {
      "kind": "text",
@@ -1797,7 +2893,7 @@
      "middle": true,
      "fixed": true,
      "step": 2,
-     "id": "esb-pieces-10"
+     "id": "esb-pieces-red-10"
     },
     {
      "kind": "text",
@@ -1809,10 +2905,37 @@
      "size": 40,
      "colour": "#64748b",
      "step": 2,
-     "id": "esb-pieces-11"
+     "id": "esb-pieces-red-11"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 780,
+     "w": 1400,
+     "h": 80,
+     "text": "A red square is one sweet given away.",
+     "size": 46,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "step": 3,
+     "id": "esb-pieces-red-12"
+    },
+    {
+     "kind": "shape",
+     "shape": "rect",
+     "x": 1200,
+     "y": 790,
+     "w": 54,
+     "h": 54,
+     "fill": "#dc454c",
+     "stroke": "#922b35",
+     "strokeWidth": 4,
+     "step": 3,
+     "id": "esb-pieces-red-13"
     }
    ],
-   "built": "8k0yk9"
+   "built": "142hmax"
   },
   {
    "id": "esb-pieces-grid",
@@ -2273,13 +3396,13 @@
      "y": 260,
      "w": 1400,
      "h": 560,
-     "text": "•  Every bag has the same number of sweets. We do not know how many.\n•  Say the bags and the sweets as two separate amounts.\n•  A stick stands for a bag. A square stands for a sweet.",
+     "text": "•  Every bag has the same number of sweets. We do not know how many.\n•  Say the bags and the sweets as two separate amounts.\n•  A stick stands for a bag. A square stands for a sweet. A red square is a sweet given away.",
      "size": 50,
      "colour": "#0f172a",
      "id": "esb-summary-2"
     }
    ],
-   "built": "t54624"
+   "built": "13e1ic7"
   }
  ],
  "toolPath": "/expanding-brackets"
