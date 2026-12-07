@@ -10,7 +10,7 @@ describe("Simplex Non-standard working", () => {
       const p = __seed.generate(level, { subTool: "forms", options: { sxStage1: "feasible", sxStage2: "feasible", sxStage3: "feasible" } } as never);
       for (const st of solveSimplex(p)) for (const b of st.sxView?.blocks ?? []) {
         const cells = b.k === "tab" ? [...b.head, ...b.rows.flat(), ...(b.ops ?? [])] : b.rows.filter((r) => !["words", "note", "head", "gap"].includes(r.k)).map((r) => r.t);
-        for (const c of cells) { expect(c).not.toMatch(/[\t\f\v\b]/); expect(c).not.toMatch(/\bquad\b|checkmark|\bext\{/); }
+        for (const c of cells) { expect(c).not.toMatch(/[\t\f\v\b]/); expect(c).not.toMatch(/(^|[^\\a-z])(quad|checkmark|ext\{)/); }
       }
     });
   });
