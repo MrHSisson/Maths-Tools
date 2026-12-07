@@ -19,6 +19,10 @@ function Tex({ t }: { t: string }) {
   try { html = katex.renderToString(t, { throwOnError: false, output: "html", displayMode: false }); } catch { html = t; }
   return <span dangerouslySetInnerHTML={{ __html: html }} />;
 }
+/** a column heading that may be plain words ("Row operations") or maths: plain words are set as text, not as italic maths */
+function Head({ t }: { t: string }) {
+  return /[\\^_{}$]/.test(t) ? <Tex t={t} /> : <span>{t}</span>;
+}
 function Prose({ text }: { text: string }) {
   return <>{text.split(/(\$[^$]+\$)/g).map((part, i) => (i % 2 === 1 ? <Tex key={i} t={part.slice(1, -1)} /> : <span key={i}>{part}</span>))}</>;
 }
@@ -48,7 +52,7 @@ function Tableau({ b, colour, size = "0.85em", hang = false }: { b: SxTabView; c
         <tr style={{ borderBottom: `2px solid ${colour}` }}>
           {b.label && <th style={{ ...cell, fontSize: "0.7em", color: GIVEN, textAlign: "left" }}>{b.labelHead}</th>}
           {b.head.map((h, j) => <th key={j} style={{ ...cell, fontWeight: 600, borderLeft: ruled(j) ? `2px solid ${colour}` : undefined, background: b.hi === j || b.pivot?.[1] === j ? "#fef9c3" : undefined }}>{h ? <Tex t={h} /> : null}</th>)}
-          {b.ops && (hang ? hung("th", b.opsHead ? <Tex t={b.opsHead} /> : null, { fontSize: "0.7em", color: GIVEN }) : <th style={{ ...cell, fontSize: "0.7em", color: GIVEN, textAlign: "left", paddingLeft: "1em" }}>{b.opsHead ? <Tex t={b.opsHead} /> : null}</th>)}
+          {b.ops && (hang ? hung("th", b.opsHead ? <Head t={b.opsHead} /> : null, { fontSize: "0.7em", color: GIVEN }) : <th style={{ ...cell, fontSize: "0.7em", color: GIVEN, textAlign: "left", paddingLeft: "1em" }}>{b.opsHead ? <Head t={b.opsHead} /> : null}</th>)}
         </tr>
       </thead>
       <tbody>
