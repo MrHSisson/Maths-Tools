@@ -54,6 +54,18 @@ Notes: Claude Code — column multiplication deck (not yet in the planner Build 
 
 **Multiply first, then write; zeros go in with the line (Harry).** On the every-step column each piece now takes clicks to multiply (2 × 3 = 6, then 20 × 30 = 600) and then one click writes the whole answer, zeros included, into the column, so no digit floats. The worked columns do the same: a click for the multiplication (circles over the two digits, the caption), a click for writing it in. The place-holder zero goes in with the first digit of a second line (the 0 beside the 9 of 90, the 0 of 4720). The 64 × 7 slide is gone (13 slides); the partition whiteboards stay where Harry moved them, after the worked examples.
 
+## 2026-12-08 — A-Level Bingo: pool from all three decks, menus match Words Bingo (behind Developing-tools mode)
+
+- A-Level Bingo (`/a-level-bingo`, still `enabled: false`) now draws its 25 answers from any mix of the three decks (AS Pure, A2 Pure, Statistics and Mechanics) and either level (AS / A2), instead of one fixed deck. A pooled board takes an even share from each ticked deck, and two questions with the same answer (for example 10 in two decks) never share a board, so a student can never claim an answer that was not asked. Pure data in `ALevelBingoData.ts`.
+- Setup now follows the Maths Words Bingo: Home, Question bank and Info along the top; a Topics card (the decks, multi-select), a Level card, "Bingo is…" (line, four corners, full house) and thinking time; one full-width button. The board lets you tap an answer to swap its question for a fresh one before play (like cycling out a word), with New questions, Print, Question bank and Setup along the top. The old answer-key view is replaced by a Question bank (deck tabs, AS/A2 toggles, search, "never on the same board as" notes).
+- Share link now carries `packs`, `levels`, `win`, `timer`, `seed` (the old `set` still works). A-Level Vegas is left as it was (dev-gated, unlinked from this work).
+- Question bank expanded from 75 to 225: 75 per deck (50 new each), same difficulty and chapters, as variations on existing skills (different numbers, contexts or equations). Every board draws from a much wider pool. Every new numeric answer is re-derived in `src/tests/aLevelBingo.test.ts`. A-Level Vegas reads the same bank, so it gets them too.
+- Partial fraction and algebraic division questions now ask for the constants ("Find $A$ and $B$", answer `A=2, B=3`) instead of the whole expression, so the answer no longer gives away the working.
+- Second and third games are all new: every question on a started board is remembered on the device (local storage) and left out of later boards, swaps and New questions. Setup shows how many are left out, with "Use every question again" to reset. A shared link still replays its own board.
+
+Agent: Claude Code
+Notes: Claude Code — A-Level Bingo pooled decks (not yet in the planner Build Log)
+
 ## 2026-12-06 — Trig modelling deck: all-parts slides and support questions
 
 - Every multi-part question in the modelling half of `trig-modelling-1` now has a slide before its solutions showing the whole question with every part on display (the diagram questions already had this as their first slide). New kit helper `overview` in `specs/decks/textbookLesson.ts`.
