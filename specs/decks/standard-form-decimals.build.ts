@@ -167,7 +167,7 @@ function worksheet() {
       block("Multiply. Give each answer in standard form.", [
         ["multiply", "2.5", 3, "4", 2], ["multiply", "1.8", 5, "2.5", 2],
         ["multiply", "3.5", -2, "2.4", 5], ["multiply", "6.4", 4, "1.5", -6],
-        ["multiply", "8.1", -3, "2", -2], ["multiply", "5.2", 6, "1.75", 3],
+        ["multiply", "8.3", -3, "2", -2], ["multiply", "5.2", 6, "1.75", 3],
       ]),
       block("Divide. Give each answer in standard form.", [
         ["divide", "9.6", 7, "1.2", 3], ["divide", "5.4", 5, "3.6", 2],
@@ -213,6 +213,7 @@ export default () => ({
       "Multiplying: scale each decimal to a whole number, changing the exponent to match",
       "Dividing: divide the coefficients (scaling a decimal divisor) and subtract the exponents",
       "Convert the result back to standard form",
+      "Work with positive and negative powers of ten",
     ]),
     retrieval(),
     S.divider("sfd-scale", "Scaling to whole numbers"),
@@ -223,6 +224,10 @@ export default () => ({
       "Rewrite $2.4 \\times 10^5$ with a whole-number coefficient.",
       "24 \\times 10^4"),
     scalingTwo,
+    model("scale-negative", "Negative exponents", sf("3.2", -3), [
+      "=" + sf(32, -4),
+    ], "The exponent still goes down by 1, so $-3$ becomes $-4$.",
+    "The trap: -3 becomes -2. Lowering the exponent by 1 moves it further from zero."),
     scaleSet("scale-practice", "Write with a whole-number coefficient", [
       ["8.5", 6], ["1.8", -3], ["5.7", -2], ["4.06", -1], ["9.1", 2],
     ], "Count the decimal places, multiply the coefficient by that power of ten and lower the exponent by the same amount."),
@@ -245,12 +250,26 @@ export default () => ({
       { latex: "=" + e("7.68", 8), label: "Add 2 to the exponent.", final: true },
     ], undefined, "This is the numbers-in-parts move from Standard Form 1."),
     calculationSet("multiply-one", "Multiply: one decimal", [
-      ["multiply", "1.7", 4, "3", 2], ["multiply", "2.7", 6, "2", 3], ["multiply", "2", -3, "4.5", 5],
+      ["multiply", "1.7", 4, "3", 2], ["multiply", "2.9", 6, "2", 3], ["multiply", "2", -3, "4.5", 5],
     ], "Only one number needs scaling. Pupils write the scaled expression before calculating."),
     calculationSet("multiply-both", "Multiply: two decimals", [
       ["multiply", "1.2", 3, "3.1", 4], ["multiply", "4.5", 2, "1.6", 5], ["multiply", "2.5", -3, "3.4", 6],
       ["multiply", "2.6", -2, "2.5", -4], ["multiply", "1.35", 4, "4.4", 2],
     ], "Both numbers are scaled. Include negative exponents and a two-decimal-place coefficient."),
+    stepSlide("multiply-neg-1", "Negative powers: scale", [
+      { latex: brk(e("2.4", 4)) + times + brk(e("3.2", -3)) },
+      { latex: "=" + brk(e("24", 3)) + times + brk(e("32", -4)), label: "Both exponents go down by 1", final: true },
+    ], undefined, "The exponent -3 becomes -4, not -2."),
+    stepSlide("multiply-neg-2", "Negative powers: calculate", [
+      { latex: brk(e("24", 3)) + times + brk(e("32", -4)) },
+      { latex: "=" + brk("24" + times + "32") + times + brk(power(3) + times + power(-4)), label: "Regroup" },
+      { latex: "=" + e("768", -1), label: "3 + (−4) = −1" },
+      { latex: "=" + e("7.68", 1), label: "Convert back: add 2", final: true },
+    ]),
+    calculationSet("multiply-neg", "Multiply: mixed powers", [
+      ["multiply", "1.4", 5, "2.5", -3], ["multiply", "3.5", 2, "1.2", -5], ["multiply", "6.5", -4, "1.6", 3],
+      ["multiply", "4.4", -6, "2.5", -2], ["multiply", "8.5", 3, "1.4", -1],
+    ], "One negative power, then two. Watch the exponent when it crosses zero."),
     S.divider("sfd-divide", "Dividing"),
     model("divide-decimal-divisor", "Dividing by a decimal", "4.2" + div + "1.5", [
       "=" + "42" + div + "15", "=" + "2.8",
@@ -285,12 +304,23 @@ export default () => ({
       ["divide", "5.4", 6, "2", 2], ["divide", "7.2", 8, "1.8", 3], ["divide", "9.6", 5, "1.6", 2],
       ["divide", "1.4", 4, "2.5", 6], ["divide", "3.3", -2, "1.2", 3], ["divide", "6.3", 3, "3.5", -2],
     ], "Whole-number quotients first, then decimal divisors, then a quotient below 1 and a negative exponent."),
+    stepSlide("divide-neg-model", "Negative powers: dividing", [
+      { latex: brk(e("8.1", 3)) + div + brk(e("2.7", -2)) },
+      { latex: "=" + brk("8.1" + div + "2.7") + times + brk(power(3) + div + power(-2)), label: "Separate the two parts" },
+      { latex: "=3" + times + "10^{3-(-2)}", label: "Subtract a negative: add" },
+      { latex: "=" + e("3", 5), final: true },
+    ], undefined, "Subtracting a negative exponent is adding its opposite (Standard Form 2)."),
+    calculationSet("divide-neg", "Divide: negative powers", [
+      ["divide", "5.2", -3, "1.3", -5], ["divide", "6.5", 4, "2.5", -2],
+      ["divide", "2.1", -3, "3.5", -1], ["divide", "9.5", -2, "1.9", 4],
+    ], "Subtracting a negative exponent, and a quotient below 1 with a negative exponent."),
     S.divider("sfd-mixed", "Mixed practice"),
     worksheet(),
     S.summary("sfd-summary", "Summary", [
       "Multiplying: scale each decimal to a whole number. Multiply the coefficient by 10 for each place and lower the exponent by 1 for each.",
       "Multiplying: multiply the whole numbers, then add the exponents.",
       "Dividing: divide the coefficients (make the divisor whole if needed), then subtract the exponents.",
+      "Take care with negative exponents: $-3$ scales to $-4$, and subtracting a negative adds.",
       "Convert back so that $1\\le A<10$.",
     ]),
   ],

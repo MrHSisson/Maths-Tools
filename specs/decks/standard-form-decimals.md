@@ -10,6 +10,8 @@ Follows Standard Form 2 (integer coefficients only, such as 2 × 10³ × 4 × 10
 | Dividing | No scaling of the standard form numbers. Divide the coefficients, subtract the exponents, convert back. Only a decimal divisor is scaled, and both coefficients by the same power of ten: 4.2 ÷ 1.5 = 42 ÷ 15 = 2.8, then bus stop. Model 3.6 × 10⁷ ÷ 4.8 × 10² (3.6 ÷ 4.8 = 36 ÷ 48 = 0.75, converted back). Ladder: whole quotient, decimal divisor, quotient below 1, negative exponent. | Scaling only the divisor, not the dividend; swapping dividend and divisor. |
 | Mixed practice | One pinned A4 worksheet: six multiply, six divide, six mixed. Answer page separate. | Choosing the operation from the signs of the exponents. |
 
-Authored with exact integer arithmetic; every answer was recomputed independently with rational arithmetic (45 questions in all). All quotients terminate within three decimal places. Build script: `standard-form-decimals.build.ts`.
+Authored with exact integer arithmetic; every answer was recomputed independently with rational arithmetic (54 questions in all). All quotients terminate within three decimal places. Build script: `standard-form-decimals.build.ts`.
 
 Layout: models are one step per slide (Scale, Calculate, Convert back; Split, Divide the coefficients, Divide the powers of ten, Combine and convert back), after a "The method" slide.
+
+Negative powers appear in every section: the scaling model (−3 becomes −4), a mixed-power multiply model and set, a divide model that subtracts a negative exponent and its own set, and the worksheet.

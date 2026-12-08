@@ -75,13 +75,13 @@
      "y": 440,
      "w": 1400,
      "h": 380,
-     "text": "•  Multiplying: scale each decimal to a whole number, changing the exponent to match\n•  Dividing: divide the coefficients (scaling a decimal divisor) and subtract the exponents\n•  Convert the result back to standard form",
+     "text": "•  Multiplying: scale each decimal to a whole number, changing the exponent to match\n•  Dividing: divide the coefficients (scaling a decimal divisor) and subtract the exponents\n•  Convert the result back to standard form\n•  Work with positive and negative powers of ten",
      "size": 44,
      "colour": "#334155",
      "id": "sfd-objective-3"
     }
    ],
-   "built": "e2jtk8"
+   "built": "1lhogso"
   },
   {
    "id": "sfd-retrieval",
@@ -478,6 +478,71 @@
     }
    ],
    "built": "wuezyq"
+  },
+  {
+   "id": "sfd-scale-negative",
+   "family": "teach",
+   "title": "Negative exponents",
+   "brief": "The trap: -3 becomes -2. Lowering the exponent by 1 moves it further from zero.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Negative exponents",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-scale-negative-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 164,
+     "w": 1400,
+     "h": 110,
+     "text": "$3.2\\times10^{-3}$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfd-scale-negative-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 268,
+     "w": 1400,
+     "h": 110,
+     "text": "$=32\\times10^{-4}$",
+     "size": 76,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-scale-negative-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 786,
+     "w": 1400,
+     "h": 88,
+     "text": "The exponent still goes down by 1, so $-3$ becomes $-4$.",
+     "size": 44,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "step": 1,
+     "id": "sfd-scale-negative-4"
+    }
+   ],
+   "built": "hwh706"
   },
   {
    "id": "sfd-scale-practice",
@@ -1074,22 +1139,22 @@
       {
        "version": 2,
        "id": "sfd-multiply-one-1",
-       "title": "$(2.7\\times10^{6})\\times(2\\times10^{3})$",
+       "title": "$(2.9\\times10^{6})\\times(2\\times10^{3})$",
        "tool": "standard-form",
        "level": "level1",
        "purpose": "practice",
        "format": "open",
        "question": [
-        "$(2.7\\times10^{6})\\times(2\\times10^{3})$"
+        "$(2.9\\times10^{6})\\times(2\\times10^{3})$"
        ],
        "answer": [
-        "$5.4\\times10^{9}$"
+        "$5.8\\times10^{9}$"
        ],
        "explanation": [
-        "$(27\\times10^{5})\\times(2\\times10^{3})$",
-        "$(27\\times2)\\times(10^{5}\\times10^{3})$",
-        "$54\\times10^{8}$",
-        "$54\\times10^{8}=5.4\\times10^{9}$"
+        "$(29\\times10^{5})\\times(2\\times10^{3})$",
+        "$(29\\times2)\\times(10^{5}\\times10^{3})$",
+        "$58\\times10^{8}$",
+        "$58\\times10^{8}=5.8\\times10^{9}$"
        ],
        "rationale": "",
        "expectedErrors": [],
@@ -1127,7 +1192,7 @@
     }
    ],
    "brief": "Only one number needs scaling. Pupils write the scaled expression before calculating.",
-   "built": "1pftunv"
+   "built": "169bpv"
   },
   {
    "id": "sfd-multiply-both",
@@ -1274,6 +1339,339 @@
    ],
    "brief": "Both numbers are scaled. Include negative exponents and a two-decimal-place coefficient.",
    "built": "18za4xj"
+  },
+  {
+   "id": "sfd-multiply-neg-1",
+   "family": "teach",
+   "title": "Negative powers: scale",
+   "brief": "The exponent -3 becomes -4, not -2.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Negative powers: scale",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-multiply-neg-1-1"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 220,
+     "w": 960,
+     "h": 110,
+     "text": "$(2.4\\times10^{4})\\times(3.2\\times10^{-3})$",
+     "size": 78,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfd-multiply-neg-1-2"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 390,
+     "w": 960,
+     "h": 110,
+     "text": "$=(24\\times10^{3})\\times(32\\times10^{-4})$",
+     "size": 78,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-multiply-neg-1-3"
+    },
+    {
+     "kind": "text",
+     "x": 1080,
+     "y": 390,
+     "w": 440,
+     "h": 110,
+     "text": "Both exponents go down by 1",
+     "size": 42,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-multiply-neg-1-4"
+    }
+   ],
+   "built": "1vy0fxb"
+  },
+  {
+   "id": "sfd-multiply-neg-2",
+   "family": "teach",
+   "title": "Negative powers: calculate",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Negative powers: calculate",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-multiply-neg-2-1"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 220,
+     "w": 960,
+     "h": 110,
+     "text": "$(24\\times10^{3})\\times(32\\times10^{-4})$",
+     "size": 78,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfd-multiply-neg-2-2"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 390,
+     "w": 960,
+     "h": 110,
+     "text": "$=(24\\times32)\\times(10^{3}\\times10^{-4})$",
+     "size": 78,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-multiply-neg-2-3"
+    },
+    {
+     "kind": "text",
+     "x": 1080,
+     "y": 390,
+     "w": 440,
+     "h": 110,
+     "text": "Regroup",
+     "size": 42,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-multiply-neg-2-4"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 560,
+     "w": 960,
+     "h": 110,
+     "text": "$=768\\times10^{-1}$",
+     "size": 78,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfd-multiply-neg-2-5"
+    },
+    {
+     "kind": "text",
+     "x": 1080,
+     "y": 560,
+     "w": 440,
+     "h": 110,
+     "text": "3 + (−4) = −1",
+     "size": 42,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfd-multiply-neg-2-6"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 730,
+     "w": 960,
+     "h": 110,
+     "text": "$=7.68\\times10^{1}$",
+     "size": 78,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfd-multiply-neg-2-7"
+    },
+    {
+     "kind": "text",
+     "x": 1080,
+     "y": 730,
+     "w": 440,
+     "h": 110,
+     "text": "Convert back: add 2",
+     "size": 42,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfd-multiply-neg-2-8"
+    }
+   ],
+   "built": "1hrc0d"
+  },
+  {
+   "id": "sfd-multiply-neg",
+   "family": "teach",
+   "title": "Multiply: mixed powers",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 48,
+     "y": 24,
+     "w": 1504,
+     "h": 852,
+     "size": 56,
+     "items": [
+      {
+       "version": 2,
+       "id": "sfd-multiply-neg-0",
+       "title": "$(1.4\\times10^{5})\\times(2.5\\times10^{-3})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(1.4\\times10^{5})\\times(2.5\\times10^{-3})$"
+       ],
+       "answer": [
+        "$3.5\\times10^{2}$"
+       ],
+       "explanation": [
+        "$(14\\times10^{4})\\times(25\\times10^{-4})$",
+        "$(14\\times25)\\times(10^{4}\\times10^{-4})$",
+        "$350\\times10^{0}$",
+        "$350\\times10^{0}=3.5\\times10^{2}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-multiply-neg-1",
+       "title": "$(3.5\\times10^{2})\\times(1.2\\times10^{-5})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(3.5\\times10^{2})\\times(1.2\\times10^{-5})$"
+       ],
+       "answer": [
+        "$4.2\\times10^{-3}$"
+       ],
+       "explanation": [
+        "$(35\\times10^{1})\\times(12\\times10^{-6})$",
+        "$(35\\times12)\\times(10^{1}\\times10^{-6})$",
+        "$420\\times10^{-5}$",
+        "$420\\times10^{-5}=4.2\\times10^{-3}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-multiply-neg-2",
+       "title": "$(6.5\\times10^{-4})\\times(1.6\\times10^{3})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(6.5\\times10^{-4})\\times(1.6\\times10^{3})$"
+       ],
+       "answer": [
+        "$1.04\\times10^{0}$"
+       ],
+       "explanation": [
+        "$(65\\times10^{-5})\\times(16\\times10^{2})$",
+        "$(65\\times16)\\times(10^{-5}\\times10^{2})$",
+        "$1040\\times10^{-3}$",
+        "$1040\\times10^{-3}=1.04\\times10^{0}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-multiply-neg-3",
+       "title": "$(4.4\\times10^{-6})\\times(2.5\\times10^{-2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(4.4\\times10^{-6})\\times(2.5\\times10^{-2})$"
+       ],
+       "answer": [
+        "$1.1\\times10^{-7}$"
+       ],
+       "explanation": [
+        "$(44\\times10^{-7})\\times(25\\times10^{-3})$",
+        "$(44\\times25)\\times(10^{-7}\\times10^{-3})$",
+        "$1100\\times10^{-10}$",
+        "$1100\\times10^{-10}=1.1\\times10^{-7}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-multiply-neg-4",
+       "title": "$(8.5\\times10^{3})\\times(1.4\\times10^{-1})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(8.5\\times10^{3})\\times(1.4\\times10^{-1})$"
+       ],
+       "answer": [
+        "$1.19\\times10^{3}$"
+       ],
+       "explanation": [
+        "$(85\\times10^{2})\\times(14\\times10^{-2})$",
+        "$(85\\times14)\\times(10^{2}\\times10^{-2})$",
+        "$1190\\times10^{0}$",
+        "$1190\\times10^{0}=1.19\\times10^{3}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "sfd-multiply-neg-1",
+     "visualiser": false
+    }
+   ],
+   "brief": "One negative power, then two. Watch the exponent when it crosses zero.",
+   "built": "tbqec1"
   },
   {
    "id": "sfd-divide",
@@ -1984,6 +2382,233 @@
    "built": "1e2fp1g"
   },
   {
+   "id": "sfd-divide-neg-model",
+   "family": "teach",
+   "title": "Negative powers: dividing",
+   "brief": "Subtracting a negative exponent is adding its opposite (Standard Form 2).",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Negative powers: dividing",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-divide-neg-model-1"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 220,
+     "w": 960,
+     "h": 110,
+     "text": "$(8.1\\times10^{3})\\div(2.7\\times10^{-2})$",
+     "size": 78,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfd-divide-neg-model-2"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 390,
+     "w": 960,
+     "h": 110,
+     "text": "$=(8.1\\div2.7)\\times(10^{3}\\div10^{-2})$",
+     "size": 78,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-divide-neg-model-3"
+    },
+    {
+     "kind": "text",
+     "x": 1080,
+     "y": 390,
+     "w": 440,
+     "h": 110,
+     "text": "Separate the two parts",
+     "size": 42,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-divide-neg-model-4"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 560,
+     "w": 960,
+     "h": 110,
+     "text": "$=3\\times10^{3-(-2)}$",
+     "size": 78,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfd-divide-neg-model-5"
+    },
+    {
+     "kind": "text",
+     "x": 1080,
+     "y": 560,
+     "w": 440,
+     "h": 110,
+     "text": "Subtract a negative: add",
+     "size": 42,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfd-divide-neg-model-6"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 730,
+     "w": 960,
+     "h": 110,
+     "text": "$=3\\times10^{5}$",
+     "size": 78,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfd-divide-neg-model-7"
+    }
+   ],
+   "built": "nk2ah2"
+  },
+  {
+   "id": "sfd-divide-neg",
+   "family": "teach",
+   "title": "Divide: negative powers",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 48,
+     "y": 24,
+     "w": 1504,
+     "h": 852,
+     "size": 56,
+     "items": [
+      {
+       "version": 2,
+       "id": "sfd-divide-neg-0",
+       "title": "$(5.2\\times10^{-3})\\div(1.3\\times10^{-5})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(5.2\\times10^{-3})\\div(1.3\\times10^{-5})$"
+       ],
+       "answer": [
+        "$4\\times10^{2}$"
+       ],
+       "explanation": [
+        "$(5.2\\div1.3)\\times(10^{-3}\\div10^{-5})$",
+        "$5.2\\div1.3=52\\div13=4$",
+        "$4\\times10^{2}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-divide-neg-1",
+       "title": "$(6.5\\times10^{4})\\div(2.5\\times10^{-2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(6.5\\times10^{4})\\div(2.5\\times10^{-2})$"
+       ],
+       "answer": [
+        "$2.6\\times10^{6}$"
+       ],
+       "explanation": [
+        "$(6.5\\div2.5)\\times(10^{4}\\div10^{-2})$",
+        "$6.5\\div2.5=65\\div25=2.6$",
+        "$2.6\\times10^{6}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-divide-neg-2",
+       "title": "$(2.1\\times10^{-3})\\div(3.5\\times10^{-1})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(2.1\\times10^{-3})\\div(3.5\\times10^{-1})$"
+       ],
+       "answer": [
+        "$6\\times10^{-3}$"
+       ],
+       "explanation": [
+        "$(2.1\\div3.5)\\times(10^{-3}\\div10^{-1})$",
+        "$2.1\\div3.5=21\\div35=0.6$",
+        "$0.6\\times10^{-2}$",
+        "$0.6\\times10^{-2}=6\\times10^{-3}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-divide-neg-3",
+       "title": "$(9.5\\times10^{-2})\\div(1.9\\times10^{4})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(9.5\\times10^{-2})\\div(1.9\\times10^{4})$"
+       ],
+       "answer": [
+        "$5\\times10^{-6}$"
+       ],
+       "explanation": [
+        "$(9.5\\div1.9)\\times(10^{-2}\\div10^{4})$",
+        "$9.5\\div1.9=95\\div19=5$",
+        "$5\\times10^{-6}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "sfd-divide-neg-1",
+     "visualiser": false
+    }
+   ],
+   "brief": "Subtracting a negative exponent, and a quotient below 1 with a negative exponent.",
+   "built": "yeklov"
+  },
+  {
    "id": "sfd-mixed",
    "family": "structure",
    "title": "Mixed practice",
@@ -2042,7 +2667,7 @@
          "(1.8\\times10^{5})\\times(2.5\\times10^{2})",
          "(3.5\\times10^{-2})\\times(2.4\\times10^{5})",
          "(6.4\\times10^{4})\\times(1.5\\times10^{-6})",
-         "(8.1\\times10^{-3})\\times(2\\times10^{-2})",
+         "(8.3\\times10^{-3})\\times(2\\times10^{-2})",
          "(5.2\\times10^{6})\\times(1.75\\times10^{3})"
         ],
         "answers": [
@@ -2050,7 +2675,7 @@
          "4.5\\times10^{7}",
          "8.4\\times10^{3}",
          "9.6\\times10^{-2}",
-         "1.62\\times10^{-4}",
+         "1.66\\times10^{-4}",
          "9.1\\times10^{9}"
         ]
        },
@@ -2096,7 +2721,7 @@
      }
     }
    ],
-   "built": "1bpqlnd"
+   "built": "874li7"
   },
   {
    "id": "sfd-summary",
@@ -2121,13 +2746,13 @@
      "y": 260,
      "w": 1400,
      "h": 560,
-     "text": "•  Multiplying: scale each decimal to a whole number. Multiply the coefficient by 10 for each place and lower the exponent by 1 for each.\n•  Multiplying: multiply the whole numbers, then add the exponents.\n•  Dividing: divide the coefficients (make the divisor whole if needed), then subtract the exponents.\n•  Convert back so that $1\\le A<10$.",
+     "text": "•  Multiplying: scale each decimal to a whole number. Multiply the coefficient by 10 for each place and lower the exponent by 1 for each.\n•  Multiplying: multiply the whole numbers, then add the exponents.\n•  Dividing: divide the coefficients (make the divisor whole if needed), then subtract the exponents.\n•  Take care with negative exponents: $-3$ scales to $-4$, and subtracting a negative adds.\n•  Convert back so that $1\\le A<10$.",
      "size": 50,
      "colour": "#0f172a",
      "id": "sfd-summary-2"
     }
    ],
-   "built": "63dcuv"
+   "built": "b7955u"
   }
  ],
  "toolPath": "/standard-form"
