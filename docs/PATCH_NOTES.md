@@ -46,6 +46,8 @@ Notes: Claude Code — column multiplication deck (not yet in the planner Build 
 
 **Carrying simplified (Harry's review).** The two carrying slides drop the "6 × 7 = 42, then a zero" steps. Circle the digits being multiplied, say where they sit ("the 6 is in the tens: 60 × 7 = 420"), then add the carried 2 tens (420 + 20 = 440) and write 4 and 4. Elements with `hideAt` now fade in and out (0.3 s) instead of switching.
 
+**Rebuilt around "multiplicand times each part of the multiplier" (Harry's review).** The digits-first, every-step and collapse slides are gone (14 slides to 11). The deck now runs: partition 23 × 34 as 23 × 4 + 23 × 30 (then each of those split, in colour: multiplicand teal, multiplier orange, the 4 line purple, the 30 line blue); the same partition as a column; the compact column; the two carrying slides; two partition whiteboards (37 × 25, 35 × 43); column whiteboards; book work; summary. Circles now mean something: filled teal over the multiplicand digit, filled orange over the multiplier digit, pink for a carry, and an outline ring for the answer being written.
+
 ## 2026-12-06 — Trig modelling deck: all-parts slides and support questions
 
 - Every multi-part question in the modelling half of `trig-modelling-1` now has a slide before its solutions showing the whole question with every part on display (the diagram questions already had this as their first slide). New kit helper `overview` in `specs/decks/textbookLesson.ts`.
