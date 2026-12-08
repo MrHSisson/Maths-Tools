@@ -129,5 +129,10 @@ export function shuffle<T>(arr: readonly T[], rng: Rng): T[] {
   return a;
 }
 
+/** AS or A2: Set 1 is AS, Set 2 is A2; in Set 3 the statistics is AS and the mechanics is A2. */
+export type Level = "AS" | "A2";
+export const levelOf = (q: AlevelQuestion): Level =>
+  q.set === 1 ? "AS" : q.set === 2 ? "A2" : q.topic.startsWith("Statistics") ? "AS" : "A2";
+
 export type VegasQuestion = AlevelQuestion;
 export type BingoQuestion = AlevelQuestion;

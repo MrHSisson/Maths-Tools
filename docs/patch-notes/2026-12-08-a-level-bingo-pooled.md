@@ -1,0 +1,10 @@
+Strand: Maths
+
+## 2026-12-08 — A-Level Bingo: pool from all three decks, menus match Words Bingo (behind Developing-tools mode)
+
+- A-Level Bingo (`/a-level-bingo`, still `enabled: false`) now draws its 25 answers from any mix of the three decks (AS Pure, A2 Pure, Statistics and Mechanics) and either level (AS / A2), instead of one fixed deck. A pooled board takes an even share from each ticked deck, and two questions with the same answer (for example 10 in two decks) never share a board, so a student can never claim an answer that was not asked. Pure data in `ALevelBingoData.ts`.
+- Setup now follows the Maths Words Bingo: Home, Question bank and Info along the top; a Topics card (the decks, multi-select), a Level card, "Bingo is…" (line, four corners, full house) and thinking time; one full-width button. The board lets you tap an answer to swap its question for a fresh one before play (like cycling out a word), with New questions, Print, Question bank and Setup along the top. The old answer-key view is replaced by a Question bank (deck tabs, AS/A2 toggles, search, "never on the same board as" notes).
+- Share link now carries `packs`, `levels`, `win`, `timer`, `seed` (the old `set` still works). A-Level Vegas is left as it was (dev-gated, unlinked from this work).
+
+Agent: Claude Code
+Notes: Claude Code — A-Level Bingo pooled decks (not yet in the planner Build Log)

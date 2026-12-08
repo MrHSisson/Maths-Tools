@@ -1,49 +1,59 @@
 import { useEffect, useMemo, useState } from "react";
-import { Info, Printer, RefreshCw, Settings, Check, X, LayoutGrid, SkipForward, KeyRound } from "lucide-react";
+import { Info, Printer, RefreshCw, Settings, Check, X, LayoutGrid, SkipForward, Repeat2, BookOpen, Search, Home } from "lucide-react";
 import { InfoModal, InlineMath, MathRenderer, type InfoSection } from "../../shared";
 import { useLayoutMode } from "../../shared/layoutMode";
 import { PAGE_BG } from "../../shared/colors";
+import { optionChip } from "../../shared/mathsWords/WordFilters";
 import {
-  BINGO_SETS, WIN_MODES, QUESTIONS, questionsInSet, callOrder, shuffle, mulberry32, checkClaim,
-  type BingoQuestion, type WinMode,
+  BINGO_DECKS, BINGO_LEVELS, WIN_MODES, QUESTIONS, BOARD_SIZE, buildBoard, maxBoardSize, swapQuestion, callOrder,
+  checkClaim, levelOf, sameAnswerAs, mulberry32, type BingoQuestion, type DeckId, type Level, type QFilter, type WinMode,
 } from "./ALevelBingoData";
 
+// Same shape as the Maths Words Bingo: topics (here the three decks), level, then the game's own options.
 const INFO_SECTIONS: InfoSection[] = [
   {
     title: "How to play", icon: "🎯",
     content: [
-      { label: "The board", detail: "All 25 answers in the set are shown full screen. Students choose 9 and write them in a 3×3 grid." },
+      { label: "The board", detail: "25 answers are shown full screen. Students choose 9 and write them in a 3×3 grid." },
+      { label: "Cycle out topics the class hasn't met", detail: "Tap an answer on the board to swap its question for a fresh one before you start. During the game, Skip for now sends a question to later in the deck." },
       { label: "Calling", detail: "Start collapses the board to leave just the question. Students work it out and cross off the answer if they chose it. Reveal answer shows it." },
       { label: "Winning", detail: "The first student to complete the chosen pattern shouts bingo. Check bingo verifies the answers they claim." },
     ],
   },
   {
-    title: "The sets", icon: "📚",
+    title: "Options", icon: "⚙️",
     content: [
-      { label: "Set 1: AS Pure", detail: "Quadratics, logs and exponentials, coordinates and circles, trigonometry, differentiation and integration, vectors." },
-      { label: "Set 2: A2 Pure", detail: "Proof, functions, transformations, sequences and series, partial fractions and algebraic division, the general binomial expansion, radians, e^x and ln x, the product, quotient and chain rules, implicit differentiation, integration by parts and substitution." },
-      { label: "Set 3: Statistics & Mechanics", detail: "AS statistics (data, probability, binomial) and A2 mechanics (projectiles, variable acceleration, moments, friction, forces). g = 9.8." },
+      { label: "Topics", detail: "Tick one deck or pool several. A pooled board takes an even share from each deck you tick." },
+      { label: "Level", detail: "AS or A2. Untick one to keep the board to a single year." },
+      { label: "Thinking time", detail: "An optional ring counts down on each question and reveals the answer when time is up." },
     ],
   },
   {
     title: "Fair play", icon: "⚖️",
     content: [
-      { label: "No ambiguous boards", detail: "Every answer in a set is different, and every question has just one answer, so a student can never claim an answer that was not asked." },
-      { label: "Answer key", detail: "Opens every question with its answer so you can check any working before you play." },
+      { label: "No ambiguous boards", detail: "Two questions with the same answer (for example 10 in two decks) never appear on the same board, so a student can never claim an answer that was not asked." },
+      { label: "Question bank", detail: "Every question with its answer, so you can check any working before you play." },
+      { label: "Show board", detail: "Brings the 25 answers back up during the game, with the ones already revealed ticked." },
     ],
   },
 ];
 
+const DECK_IDS: DeckId[] = BINGO_DECKS.map(d => d.id);
+const LEVEL_IDS: Level[] = BINGO_LEVELS.map(l => l.id);
 const TIMERS = [0, 30, 60, 90];
+
+const toggle = <T,>(list: T[], v: T): T[] => (list.includes(v) ? list.filter(x => x !== v) : [...list, v]);
 
 const readParams = () => {
   const q = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
-  const set = Number(q.get("set"));
+  const decks = (q.get("packs") ?? q.get("set") ?? "").split(",").map(Number).filter((d): d is DeckId => DECK_IDS.includes(d as DeckId));
+  const levels = (q.get("levels") ?? "").split(",").filter((l): l is Level => LEVEL_IDS.includes(l as Level));
   const win = WIN_MODES.find(w => w.id === q.get("win"))?.id ?? "line";
   const seed = Number(q.get("seed"));
   const timer = Number(q.get("timer"));
   return {
-    set: (set === 2 || set === 3 ? set : 1) as 1 | 2 | 3,
+    decks: decks.length ? decks : DECK_IDS.slice(),
+    levels: levels.length ? levels : LEVEL_IDS.slice(),
     win: win as WinMode,
     timer: TIMERS.includes(timer) ? timer : 0,
     seed: Number.isFinite(seed) && seed > 0 ? seed : 0,
@@ -57,26 +67,34 @@ const CSS = `
 @keyframes ab-flip{0%{opacity:0;transform:perspective(500px) rotateX(-90deg)}100%{opacity:1;transform:perspective(500px) rotateX(0)}}
 @keyframes ab-ring{from{stroke-dashoffset:0}to{stroke-dashoffset:176}}
 @keyframes ab-fall{0%{transform:translateY(-10vh) rotate(0);opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:.9}}
-.ab-pop{animation:ab-pop .45s both}.ab-out{animation:ab-out .45s both}.ab-in{animation:ab-in .4s both}.ab-flip{animation:ab-flip .5s both}
+@keyframes ab-shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ab-pop{animation:ab-pop .45s both}.ab-out{animation:ab-out .45s both}.ab-in{animation:ab-in .4s both}
+.ab-flip{animation:ab-flip .5s both}.ab-shake{animation:ab-shake .35s}
 `;
 
-type Phase = "setup" | "board" | "play" | "key";
+type Phase = "setup" | "board" | "play" | "bank";
 
 /** An answer: KaTeX at the size of its parent (MathRenderer would otherwise shrink non-fractions to 0.826em). */
 const Ans = ({ a }: { a: string }) => <MathRenderer latex={a} style={{ fontSize: "1em" }} />;
+
+const deckName = (id: DeckId) => BINGO_DECKS.find(d => d.id === id)!.name;
 
 export default function ALevelBingo() {
   const init = useMemo(readParams, []);
   const { phone } = useLayoutMode();
 
-  const [set, setSet] = useState<1 | 2 | 3>(init.set);
+  const [decks, setDecks] = useState<DeckId[]>(init.decks);
+  const [levels, setLevels] = useState<Level[]>(init.levels);
+  const filter: QFilter = { decks, levels };
   const [win, setWin] = useState<WinMode>(init.win);
   const [timer, setTimer] = useState(init.timer);
 
   const [phase, setPhase] = useState<Phase>("setup");
-  const [keyFrom, setKeyFrom] = useState<Phase>("setup");
   const [seed, setSeed] = useState(0);
   const [board, setBoard] = useState<BingoQuestion[]>([]);
+  const [cycled, setCycled] = useState<string[]>([]);
+  const [swapKey, setSwapKey] = useState<Record<string, number>>({});
+  const [shake, setShake] = useState("");
   const [collapsing, setCollapsing] = useState(false);
   const [order, setOrder] = useState<BingoQuestion[]>([]);
   const [calls, setCalls] = useState<string[]>([]);
@@ -86,7 +104,14 @@ export default function ALevelBingo() {
   const [showBoard, setShowBoard] = useState(false);
   const [claiming, setClaiming] = useState(false);
   const [info, setInfo] = useState(false);
+  const [bankFrom, setBankFrom] = useState<Phase>("setup");
+  const [bankDeck, setBankDeck] = useState<DeckId | "all">("all");
+  const [query, setQuery] = useState("");
+  const [bankLevels, setBankLevels] = useState<Level[]>(LEVEL_IDS.slice());
 
+  const openBank = (from: Phase) => { setBankFrom(from); setPhase("bank"); };
+
+  const available = maxBoardSize(filter);
   const current = calls.length > 0 ? order.find(q => q.id === calls[calls.length - 1]) ?? null : null;
   const called = useMemo(() => new Set(calls), [calls]);
   const isRevealed = !!current && revealed.includes(current.id);
@@ -100,14 +125,24 @@ export default function ALevelBingo() {
   }, [phase, timer, current, drawing, isRevealed, finished]);
 
   const writeUrl = (s: number) => {
-    const q = new URLSearchParams({ set: String(set), win, timer: String(timer), seed: String(s) });
+    const q = new URLSearchParams({ packs: decks.join(","), levels: levels.join(","), win, timer: String(timer), seed: String(s) });
     window.history.replaceState(null, "", `${window.location.pathname}?${q}`);
   };
 
   const buildNew = (withSeed = 0) => {
     const s = withSeed || Math.floor(Math.random() * 900000) + 100000;
-    setSeed(s); setBoard(shuffle(questionsInSet(set), mulberry32(s))); setPhase("board"); setCollapsing(false);
+    const b = buildBoard(filter, mulberry32(s));
+    if (!b) return;
+    setSeed(s); setBoard(b); setCycled([]); setSwapKey({}); setPhase("board"); setCollapsing(false);
     writeUrl(s);
+  };
+
+  const swap = (id: string) => {
+    const q = swapQuestion(board, id, filter, new Set(cycled), Math.random);
+    if (!q) { setShake(id); window.setTimeout(() => setShake(""), 400); return; }
+    setBoard(board.map(b => (b.id === id ? q : b)));
+    setCycled([...cycled, id]);
+    setSwapKey({ ...swapKey, [q.id]: (swapKey[q.id] ?? 0) + 1 });
   };
 
   const callQuestion = (q: BingoQuestion, prev: string[]) => {
@@ -117,7 +152,7 @@ export default function ALevelBingo() {
   };
 
   const beginRound = (fresh: boolean) => {
-    const ord = callOrder(set, mulberry32((seed || 1) + (fresh ? Math.floor(Math.random() * 1e6) : 1)));
+    const ord = callOrder(board, mulberry32((seed || 1) + (fresh ? Math.floor(Math.random() * 1e6) : 1)));
     setOrder(ord); setRevealed([]); setFinished(false); setClaiming(false); setShowBoard(false);
     setPhase("play");
     callQuestion(ord[0], []);
@@ -149,8 +184,6 @@ export default function ALevelBingo() {
     callQuestion(ord[before.length], before);
   };
 
-  const openKey = (from: Phase) => { setKeyFrom(from); setPhase("key"); };
-
   const printSheet = () => {
     const w2 = window.open("", "_blank");
     if (!w2) return;
@@ -169,115 +202,174 @@ export default function ALevelBingo() {
   };
 
   const topBtn = "flex items-center gap-2 px-3 py-2 rounded-xl font-semibold text-slate-600 hover:bg-white";
-  const chip = (on: boolean) => `text-left rounded-xl border p-4 transition-colors ${on ? "border-blue-900 bg-blue-50" : "border-slate-300 bg-white hover:border-sky-400"}`;
+  const card = "rounded-2xl border border-slate-300 shadow-card bg-white p-5";
 
-  // ── Setup ──────────────────────────────────────────────────────────────────
+  // ── Setup (the same layout as the Maths Words Bingo) ───────────────────────
   if (phase === "setup") {
+    const chip = optionChip;
+    const ok = available >= BOARD_SIZE;
     return (
-      <div className="min-h-screen" style={{ background: PAGE_BG }}>
-        <div className="max-w-3xl mx-auto px-4 sm:px-8 pt-6 pb-24">
-          <div className="flex items-center justify-between mb-4">
-            <a href="/" className={topBtn}>← Home</a>
-            <div className="flex items-center gap-1">
-              <button onClick={() => openKey("setup")} className={topBtn}><KeyRound size={18} />Answer key</button>
-              <button onClick={() => setInfo(true)} aria-label="Information" className="p-2 rounded-xl text-slate-500 hover:bg-white"><Info size={20} /></button>
+      <>
+        <div className="min-h-screen" style={{ background: PAGE_BG }}>
+          <div className="max-w-6xl mx-auto px-4 sm:px-8 pt-4 pb-12">
+            <div className="flex items-center justify-between mb-4">
+              <button onClick={() => { window.location.href = "/"; }} className={topBtn}><Home size={20} /> Home</button>
+              <div className="flex items-center gap-1">
+                <button onClick={() => openBank("setup")} className={topBtn}><BookOpen size={18} />Question bank</button>
+                <button onClick={() => setInfo(true)} aria-label="Information" className="p-2 rounded-xl text-slate-500 hover:bg-white"><Info size={20} /></button>
+              </div>
+            </div>
+            <h1 className="text-3xl font-semibold text-slate-900 mb-1">A-Level Bingo</h1>
+            <p className="text-slate-500 mb-5">Choose 9 answers from the board. Work out the questions.</p>
+
+            <div className="flex flex-col gap-5">
+              <section className={card}>
+                <h2 className="font-semibold text-slate-900 mb-3">Topics</h2>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {BINGO_DECKS.map(d => (
+                    <button key={d.id} className={chip(decks.includes(d.id))} onClick={() => setDecks(toggle(decks, d.id))}>
+                      <div className="font-semibold text-slate-900">{d.name}</div>
+                      <div className="text-sm text-slate-500">{d.blurb}</div>
+                    </button>
+                  ))}
+                </div>
+              </section>
+
+              <div className="grid gap-5 lg:grid-cols-2">
+                <section className={card}>
+                  <h2 className="font-semibold text-slate-900 mb-3">Level</h2>
+                  <div className="grid gap-3">
+                    {BINGO_LEVELS.map(l => (
+                      <button key={l.id} className={chip(levels.includes(l.id))} onClick={() => setLevels(toggle(levels, l.id))}>
+                        <div className="font-semibold text-slate-900">{l.name}</div>
+                        <div className="text-sm text-slate-500">{l.blurb}</div>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+                <section className={card}>
+                  <h2 className="font-semibold text-slate-900 mb-3">Bingo is…</h2>
+                  <div className="grid gap-3">
+                    {WIN_MODES.map(m => (
+                      <button key={m.id} className={chip(win === m.id)} onClick={() => setWin(m.id)}>
+                        <div className="font-semibold text-slate-900">{m.name}</div>
+                        <div className="text-sm text-slate-500">{m.blurb}</div>
+                      </button>
+                    ))}
+                  </div>
+                  <h2 className="font-semibold text-slate-900 mt-5 mb-3">Thinking time per question</h2>
+                  <div className="grid grid-cols-4 gap-2">
+                    {TIMERS.map(t => (
+                      <button key={t} className={`${chip(timer === t)} !p-3 text-center font-semibold text-slate-900`} onClick={() => setTimer(t)}>
+                        {t === 0 ? "Off" : `${t}s`}
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              </div>
+
+              <div>
+                {!ok && (
+                  <p className="text-sm text-amber-700 mb-2">
+                    Only {available} usable questions with these choices: add a topic or level (this game needs {BOARD_SIZE}).
+                  </p>
+                )}
+                <button disabled={!ok} onClick={() => buildNew(init.seed && !seed ? init.seed : 0)}
+                  className="w-full rounded-2xl bg-blue-900 text-white font-semibold py-4 text-xl shadow-lift disabled:opacity-40">
+                  Show the 25 answers
+                </button>
+              </div>
             </div>
           </div>
-          <h1 className="text-3xl font-semibold text-slate-900">A-Level Bingo</h1>
-          <p className="text-slate-500 mt-1 mb-6">Choose 9 answers from the board. Work out the questions.</p>
-
-          <h2 className="font-semibold text-slate-900 mb-3">Set</h2>
-          <div className="grid gap-3">
-            {BINGO_SETS.map(s => (
-              <button key={s.id} className={chip(set === s.id)} onClick={() => setSet(s.id)}>
-                <div className="font-semibold text-slate-900">{s.name}</div>
-                <div className="text-sm text-slate-500">{s.blurb}</div>
-              </button>
-            ))}
-          </div>
-
-          <h2 className="font-semibold text-slate-900 mt-6 mb-3">Bingo is…</h2>
-          <div className="grid gap-3">
-            {WIN_MODES.map(m => (
-              <button key={m.id} className={chip(win === m.id)} onClick={() => setWin(m.id)}>
-                <div className="font-semibold text-slate-900">{m.name}</div>
-                <div className="text-sm text-slate-500">{m.blurb}</div>
-              </button>
-            ))}
-          </div>
-
-          <h2 className="font-semibold text-slate-900 mt-6 mb-3">Thinking time per question</h2>
-          <div className="grid grid-cols-4 gap-2">
-            {TIMERS.map(t => (
-              <button key={t} className={`${chip(timer === t)} !p-3 text-center font-semibold text-slate-900`} onClick={() => setTimer(t)}>
-                {t === 0 ? "Off" : `${t}s`}
-              </button>
-            ))}
-          </div>
-
-          <button onClick={() => buildNew(init.seed && !seed ? init.seed : 0)}
-            className="mt-8 w-full rounded-2xl bg-blue-900 text-white font-semibold py-4 text-xl shadow-lift">
-            Show the 25 answers
-          </button>
         </div>
         {info && <InfoModal infoSections={INFO_SECTIONS} onClose={() => setInfo(false)} />}
-      </div>
+      </>
     );
   }
 
-  // ── Answer key: every question of the chosen set with its answer ───────────
-  if (phase === "key") {
+  // ── Question bank: every question and its answer ───────────────────────────
+  if (phase === "bank") {
+    const q = query.trim().toLowerCase();
+    const shown = QUESTIONS.filter(x =>
+      (bankDeck === "all" || x.set === bankDeck) && bankLevels.includes(levelOf(x)) &&
+      (!q || x.topic.toLowerCase().includes(q) || x.q.toLowerCase().includes(q)));
+    const tab = (on: boolean) => `px-3 py-2 font-semibold border-b-2 whitespace-nowrap ${on ? "border-blue-900 text-blue-900" : "border-transparent text-slate-500 hover:text-slate-800"}`;
     return (
       <div className="min-h-screen" style={{ background: PAGE_BG }}>
-        <div className="max-w-4xl mx-auto px-4 sm:px-8 pt-4 pb-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 pt-4 pb-12">
           <div className="flex items-center justify-between mb-4">
-            <button onClick={() => setPhase(keyFrom)} className={topBtn}><X size={18} />Close</button>
-            <div className="flex gap-1">
-              {BINGO_SETS.map(s => (
-                <button key={s.id} onClick={() => setSet(s.id)}
-                  className={`rounded-lg border px-3 py-1.5 text-sm font-semibold ${set === s.id ? "border-sky-500 bg-sky-50 text-sky-900" : "border-slate-300 bg-white text-slate-500"}`}>
-                  Set {s.id}
+            <button onClick={() => setPhase(bankFrom)} className={topBtn}><X size={18} />Close</button>
+            <span className="text-slate-500 text-sm">{shown.length} of {QUESTIONS.length} questions</span>
+          </div>
+          <h1 className="text-3xl font-semibold text-slate-900 mb-4">Question bank</h1>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 mb-4">
+            <div className="flex overflow-x-auto">
+              <button className={tab(bankDeck === "all")} onClick={() => setBankDeck("all")}>All</button>
+              {BINGO_DECKS.map(d => (
+                <button key={d.id} className={tab(bankDeck === d.id)} onClick={() => setBankDeck(d.id)}>
+                  {d.name} <span className="text-slate-400 font-normal">{QUESTIONS.filter(x => x.set === d.id).length}</span>
                 </button>
               ))}
             </div>
+            <div className="flex gap-1 mb-2">
+              {BINGO_LEVELS.map(l => (
+                <button key={l.id} onClick={() => setBankLevels(toggle(bankLevels, l.id))}
+                  className={`rounded-lg border px-3 py-1.5 text-sm font-semibold ${bankLevels.includes(l.id) ? "border-sky-500 bg-sky-50 text-sky-900" : "border-slate-300 bg-white text-slate-400"}`}>
+                  {l.name}
+                </button>
+              ))}
+            </div>
+            <label className="flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 mb-2">
+              <Search size={16} className="text-slate-400" />
+              <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search topics or questions" className="outline-none text-sm w-56 bg-transparent" />
+            </label>
           </div>
-          <h1 className="text-3xl font-semibold text-slate-900 mb-4">{BINGO_SETS.find(s => s.id === set)!.name}: answer key</h1>
-          <div className="grid gap-3">
-            {questionsInSet(set).map((q, i) => (
-              <div key={q.id} className="rounded-2xl border border-slate-300 shadow-card bg-white p-4 flex flex-wrap items-baseline gap-x-6 gap-y-1">
-                <span className="text-slate-400 font-semibold tabular-nums w-6">{i + 1}</span>
-                <div className="flex-1 min-w-[16rem]">
-                  <div className="text-xs text-slate-400 mb-0.5">{q.topic}</div>
-                  <div className="text-slate-900"><InlineMath text={q.q} /></div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {shown.map(x => {
+              const apart = sameAnswerAs(x);
+              return (
+                <div key={x.id} className="rounded-2xl border border-slate-300 shadow-card bg-white p-4 flex flex-col gap-2">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h2 className="font-semibold text-slate-900">{x.topic}</h2>
+                    <span className="text-xs text-slate-400 whitespace-nowrap">{deckName(x.set)} · {levelOf(x)}</span>
+                  </div>
+                  <div className="rounded-xl bg-slate-50 px-3 py-2 text-slate-800 text-sm"><InlineMath text={x.q} /></div>
+                  <div className="text-xl font-semibold text-emerald-700"><Ans a={x.a} /></div>
+                  {apart.length > 0 && <p className="text-xs text-slate-400">Never on the same board as: {apart.map(o => o.topic).join(", ")} (same answer)</p>}
                 </div>
-                <div className="text-xl font-semibold text-emerald-700"><Ans a={q.a} /></div>
-              </div>
-            ))}
+              );
+            })}
+            {shown.length === 0 && <p className="text-slate-500">No questions match.</p>}
           </div>
-          <p className="text-xs text-slate-400 mt-4">{QUESTIONS.length} questions across three sets. Every answer in a set is different.</p>
         </div>
       </div>
     );
   }
 
-  // ── Board: all 25 answers, full screen ─────────────────────────────────────
-  const boardGrid = (
+  // ── Board: 25 answers, full screen ─────────────────────────────────────────
+  const boardGrid = (interactive: boolean) => (
     <div className={`flex-1 min-h-0 grid gap-2 sm:gap-3 ${phone ? "grid-cols-3 overflow-auto content-start" : "grid-cols-5 grid-rows-5"}`}>
-      {board.map((q, i) => {
-        const done = revealed.includes(q.id);
+      {board.map((qn, i) => {
+        const done = revealed.includes(qn.id);
         return (
-          <div key={q.id}
-            className={`relative rounded-2xl border shadow-card flex items-center justify-center text-center font-semibold leading-tight px-2
-              ${collapsing ? "ab-out" : "ab-pop"}
-              ${done ? "border-emerald-500 bg-emerald-50 text-emerald-800" : "border-slate-300 bg-white text-slate-800"}`}
+          <button
+            key={`${qn.id}-${swapKey[qn.id] ?? 0}`}
+            disabled={!interactive}
+            onClick={() => interactive && swap(qn.id)}
+            className={`relative rounded-2xl border shadow-card flex items-center justify-center text-center font-semibold leading-tight px-2 transition-colors
+              ${collapsing ? "ab-out" : swapKey[qn.id] ? "ab-flip" : "ab-pop"} ${shake === qn.id ? "ab-shake" : ""}
+              ${done ? "border-emerald-500 bg-emerald-50 text-emerald-800" : "border-slate-300 bg-white text-slate-800"}
+              ${interactive ? "hover:border-sky-400 hover:bg-sky-50 active:scale-95" : "cursor-default"}`}
             style={{
-              animationDelay: collapsing ? `${(i % 5) * 30 + Math.floor(i / 5) * 20}ms` : `${i * 22}ms`,
+              animationDelay: collapsing ? `${(i % 5) * 30 + Math.floor(i / 5) * 20}ms` : swapKey[qn.id] ? "0ms" : `${i * 22}ms`,
               fontSize: phone ? "1.1rem" : "clamp(1.1rem, 2.2vw, 2.3rem)",
               minHeight: phone ? 64 : undefined,
-            }}>
-            <Ans a={q.a} />
+            }}
+          >
+            <Ans a={qn.a} />
             {done && <Check size={18} className="absolute top-2 right-2" />}
-          </div>
+            {interactive && !phone && <Repeat2 size={16} className="absolute top-2 right-2 text-slate-300" />}
+          </button>
         );
       })}
     </div>
@@ -289,18 +381,18 @@ export default function ALevelBingo() {
         <style>{CSS}</style>
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <h1 className="text-lg sm:text-3xl font-semibold text-slate-900 leading-tight">Choose 9 answers</h1>
-            <p className="text-sm sm:text-base text-slate-500 truncate">{phone ? `Set ${set}` : `${BINGO_SETS.find(s => s.id === set)!.name}. Write your 9 in a 3×3 grid.`}</p>
+            <h1 className="text-lg sm:text-3xl font-semibold text-slate-900 leading-tight">Choose 9 of these answers</h1>
+            <p className="text-sm sm:text-base text-slate-500">Haven't covered a topic yet? Tap its answer to swap it out.</p>
           </div>
           <div className="flex items-center gap-1">
             <button onClick={printSheet} data-trusted-click title="Print sheet" className={topBtn}><Printer size={18} />{!phone && "Print"}</button>
-            <button onClick={() => openKey("board")} className={topBtn}><KeyRound size={18} />{!phone && "Answer key"}</button>
-            <button onClick={() => buildNew(0)} className={topBtn}><RefreshCw size={18} />{!phone && "Reshuffle"}</button>
+            <button onClick={() => openBank("board")} className={topBtn}><BookOpen size={18} />{!phone && "Question bank"}</button>
+            <button onClick={() => buildNew(0)} className={topBtn}><RefreshCw size={18} />{!phone && "New questions"}</button>
             <button onClick={() => setPhase("setup")} className={topBtn}><Settings size={18} />{!phone && "Setup"}</button>
             <button onClick={() => setInfo(true)} aria-label="Information" className="p-2 rounded-xl text-slate-500 hover:bg-white"><Info size={20} /></button>
           </div>
         </div>
-        {boardGrid}
+        {boardGrid(!collapsing)}
         <button onClick={startCalling} disabled={collapsing}
           className="rounded-2xl bg-blue-900 text-white font-semibold py-3 sm:py-4 text-xl shadow-lift disabled:opacity-60">
           Start calling
@@ -332,8 +424,8 @@ export default function ALevelBingo() {
             <div className="ab-in">
               <div className="text-3xl sm:text-5xl font-semibold text-slate-900">All {order.length} questions asked</div>
               <div className="mt-6 flex gap-3 justify-center flex-wrap">
-                <button onClick={() => beginRound(true)} className="rounded-xl bg-blue-900 text-white font-semibold px-5 py-3">Play again, same board</button>
-                <button onClick={() => buildNew(0)} className="rounded-xl border border-slate-300 font-semibold px-5 py-3">Reshuffle</button>
+                <button onClick={() => beginRound(true)} className="rounded-xl bg-blue-900 text-white font-semibold px-5 py-3">Play again, same answers</button>
+                <button onClick={() => buildNew(0)} className="rounded-xl border border-slate-300 font-semibold px-5 py-3">New questions</button>
               </div>
             </div>
           ) : drawing ? (
@@ -389,7 +481,7 @@ export default function ALevelBingo() {
             <h2 className="text-xl sm:text-3xl font-semibold text-slate-900">The 25 answers</h2>
             <button onClick={() => setShowBoard(false)} aria-label="Close" className="p-2 rounded-xl text-slate-500 hover:bg-white"><X size={24} /></button>
           </div>
-          {boardGrid}
+          {boardGrid(false)}
         </div>
       )}
       {claiming && <Claim board={board} called={called} need={need.count} label={need.name} onClose={() => setClaiming(false)} />}
@@ -398,7 +490,7 @@ export default function ALevelBingo() {
   );
 }
 
-// ── Print helper: KaTeX to HTML for the print window ─────────────────────────
+// ── Print helpers: KaTeX to HTML for the print window ────────────────────────
 
 /** The page's own stylesheets (KaTeX's is bundled with them), as absolute links the print window can load. */
 const pageStyles = (): string =>
@@ -438,14 +530,14 @@ function Claim({ board, called, need, label, onClose }: {
           <button onClick={onClose} aria-label="Close" className="p-2 rounded-lg text-slate-500 hover:bg-slate-100"><X size={20} /></button>
         </div>
         <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
-          {board.map(q => {
-            const on = picked.includes(q.id);
+          {board.map(qn => {
+            const on = picked.includes(qn.id);
             return (
-              <button key={q.id}
-                onClick={() => setPicked(on ? picked.filter(x => x !== q.id) : picked.length < need ? [...picked, q.id] : picked)}
+              <button key={qn.id}
+                onClick={() => setPicked(on ? picked.filter(x => x !== qn.id) : picked.length < need ? [...picked, qn.id] : picked)}
                 className={`rounded-xl border px-2 font-semibold leading-tight ${on ? "border-sky-500 bg-sky-50 text-sky-900" : "border-slate-300 bg-white text-slate-800"}`}
                 style={{ minHeight: 52 }}>
-                <Ans a={q.a} />
+                <Ans a={qn.a} />
               </button>
             );
           })}
@@ -455,7 +547,7 @@ function Claim({ board, called, need, label, onClose }: {
             {result.ok ? <Check size={22} className="mt-0.5" /> : <X size={22} className="mt-0.5" />}
             <div className="font-semibold">
               {result.ok ? "BINGO! Every one of those answers has been asked."
-                : `Not yet. Not asked: ${result.missing.length} of those answers.`}
+                : `Not yet. ${result.missing.length} of those answers ${result.missing.length === 1 ? "has" : "have"} not been asked.`}
             </div>
           </div>
         )}
