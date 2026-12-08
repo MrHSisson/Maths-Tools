@@ -52,6 +52,8 @@ export function auditLayout(root: HTMLElement, els: DeckElement[]): LayoutIssue[
     if (m.text.r > CANVAS_W + 1 || m.text.b > CANVAS_H + 1 || m.text.l < -1 || m.text.t < -1) issues.push({ id: m.el.id, message: `${m.name} runs off the slide` });
   }
   for (let a = 0; a < items.length; a++) for (let b = a + 1; b < items.length; b++) {
+    const ea = items[a].el, eb = items[b].el;
+    if ((ea.hideAt !== undefined && ea.hideAt <= (eb.step ?? 0)) || (eb.hideAt !== undefined && eb.hideAt <= (ea.step ?? 0))) continue;   // one goes away on a click before the other arrives
     const A = items[a].text, B = items[b].text;
     const dx = Math.min(A.r, B.r) - Math.max(A.l, B.l), dy = Math.min(A.b, B.b) - Math.max(A.t, B.t);
     if (dx > OVERLAP && dy > OVERLAP) issues.push({ id: items[a].el.id, other: items[b].el.id, message: `${items[a].name} overlaps ${items[b].name}` });

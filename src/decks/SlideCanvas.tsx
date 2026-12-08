@@ -1,4 +1,5 @@
 import { rectilinearQuestion } from "./rectilinear";
+import { isConcealed } from "./clicks";
 import { ShapeQuestion } from "./ShapeQuestion";
 import { extras } from "../shared/questionExtras";
 import type { Drawing, Focus } from "../shared/shapes/drawing";
@@ -892,12 +893,12 @@ export function SlideCanvas({ slide, scale, turned = false, live = false, fills,
       <div style={{ width: CANVAS_W, height: CANVAS_H, transform: `scale(${scale})`, transformOrigin: "0 0", position: "absolute", left: 0, top: 0, background: DECK_SURFACE, isolation: "isolate", "--deck-surface": DECK_SURFACE } as CSSProperties}>
         <div style={{ position: "absolute", left: 0, top: 0, right: 0, height: ACCENT_H, background: FAMILY_STYLE[slide.family].colour }} />
         {slide.els.map((el) => {
-          const concealed = hidden?.has(el.id) || (el.step ?? 0) > (upTo ?? Infinity);
+          const concealed = hidden?.has(el.id) || isConcealed(el, upTo, reportSizes);
           const content = <ElementView el={el} live={live} depthSlide={slide.family === "depth"} fill={fills?.[el.id]} stage={(upTo ?? Infinity) - (el.step ?? 0)} />;
           if (live && (el.kind === "shape" || el.kind === "image") && el.movable) {
             return <MovablePiece key={el.id} el={el} scale={scale} turned={turned} concealed={concealed} raise={() => ++pieceOrder.current}>{content}</MovablePiece>;
           }
-          return <div key={el.id} style={{ ...placeStyle(el), pointerEvents: live ? "auto" : "none", visibility: concealed ? "hidden" : undefined }}>{content}</div>;
+          return <div key={el.id} style={{ ...placeStyle(el), pointerEvents: live && !concealed ? "auto" : "none", ...(el.hideAt !== undefined ? { opacity: concealed ? 0 : 1, transition: "opacity 0.3s ease" } : { visibility: concealed ? "hidden" : undefined }) }}>{content}</div>;
         })}
         {children}
       </div>
