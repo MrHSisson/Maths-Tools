@@ -5,6 +5,7 @@
  "strand": "Number",
  "questionVersion": 2,
  "summary": "Multiply and divide numbers in standard form when the coefficients are decimals, by scaling to whole numbers first.",
+ "toolPath": "/standard-form",
  "slides": [
   {
    "id": "sfd-title",
@@ -689,6 +690,7 @@
    "family": "teach",
    "title": "Example 1 · Step 1: Scale",
    "brief": "Name the three moves: scale to whole numbers, calculate, convert back.",
+   "built": "nuvw6o",
    "els": [
     {
      "kind": "text",
@@ -747,13 +749,13 @@
      "step": 1,
      "id": "sfd-multiply-1-4"
     }
-   ],
-   "built": "nuvw6o"
+   ]
   },
   {
    "id": "sfd-multiply-2",
    "family": "teach",
    "title": "Example 1 · Step 2: Calculate",
+   "built": "vp25kf",
    "els": [
     {
      "kind": "text",
@@ -841,14 +843,14 @@
      "step": 2,
      "id": "sfd-multiply-2-6"
     }
-   ],
-   "built": "vp25kf"
+   ]
   },
   {
    "id": "sfd-multiply-3",
    "family": "teach",
    "title": "Example 1 · Step 3: Convert back",
    "brief": "This is the numbers-in-parts move from Standard Form 1.",
+   "built": "1khqkd1",
    "els": [
     {
      "kind": "text",
@@ -936,184 +938,7 @@
      "step": 2,
      "id": "sfd-multiply-3-6"
     }
-   ],
-   "built": "1khqkd1"
-  },
-  {
-   "id": "sfd-multiply-neg-1",
-   "family": "teach",
-   "title": "Example 2 · Step 1: Scale",
-   "brief": "The exponent -3 becomes -4, not -2.",
-   "els": [
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 60,
-     "w": 1400,
-     "h": 100,
-     "text": "Example 2 · Step 1: Scale",
-     "size": 64,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "sfd-multiply-neg-1-1"
-    },
-    {
-     "kind": "text",
-     "x": 86.40898437500005,
-     "y": 230,
-     "w": 993.25359375,
-     "h": 125,
-     "text": "$(2.4\\times10^{4})\\times(3.2\\times10^{-3})$",
-     "size": 57,
-     "colour": "#0f172a",
-     "align": "left",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "sfd-multiply-neg-1-2"
-    },
-    {
-     "kind": "text",
-     "x": 796.7625781250001,
-     "y": 230,
-     "w": 801.2374218749999,
-     "h": 125,
-     "text": "$=(24\\times10^{3})\\times(32\\times10^{-4})$",
-     "size": 57,
-     "colour": "#15803d",
-     "align": "left",
-     "middle": true,
-     "fixed": true,
-     "step": 1,
-     "id": "sfd-multiply-neg-1-3"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 345,
-     "w": 1400,
-     "h": 56,
-     "text": "Both exponents go down by 1",
-     "size": 38,
-     "colour": "#64748b",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 1,
-     "id": "sfd-multiply-neg-1-4"
-    }
-   ],
-   "built": "r2cjt8"
-  },
-  {
-   "id": "sfd-multiply-neg-2",
-   "family": "teach",
-   "title": "Example 2 · Steps 2 and 3: Calculate and convert back",
-   "els": [
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 60,
-     "w": 1400,
-     "h": 100,
-     "text": "Example 2 · Steps 2 and 3: Calculate and convert back",
-     "size": 64,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "sfd-multiply-neg-2-1"
-    },
-    {
-     "kind": "text",
-     "x": 91.43484375000003,
-     "y": 230,
-     "w": 970.3259375,
-     "h": 125,
-     "text": "$(24\\times10^{3})\\times(32\\times10^{-4})$",
-     "size": 58,
-     "colour": "#0f172a",
-     "align": "left",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "sfd-multiply-neg-2-2"
-    },
-    {
-     "kind": "text",
-     "x": 779.16078125,
-     "y": 230,
-     "w": 818.83921875,
-     "h": 125,
-     "text": "$=(24\\times32)\\times(10^{3}\\times10^{-4})$",
-     "size": 58,
-     "colour": "#0f172a",
-     "align": "left",
-     "middle": true,
-     "fixed": true,
-     "step": 1,
-     "id": "sfd-multiply-neg-2-3"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 345,
-     "w": 1400,
-     "h": 56,
-     "text": "Regroup",
-     "size": 38,
-     "colour": "#64748b",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 1,
-     "id": "sfd-multiply-neg-2-4"
-    },
-    {
-     "kind": "text",
-     "x": 271.84343749999994,
-     "y": 435,
-     "w": 822.913125,
-     "h": 125,
-     "text": "$=768\\times10^{-1}$",
-     "size": 84,
-     "colour": "#0f172a",
-     "align": "left",
-     "middle": true,
-     "fixed": true,
-     "step": 2,
-     "id": "sfd-multiply-neg-2-5"
-    },
-    {
-     "kind": "text",
-     "x": 819.9565625,
-     "y": 435,
-     "w": 778.0434375,
-     "h": 125,
-     "text": "$=7.68\\times10^{1}$",
-     "size": 84,
-     "colour": "#15803d",
-     "align": "left",
-     "middle": true,
-     "fixed": true,
-     "step": 3,
-     "id": "sfd-multiply-neg-2-6"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 550,
-     "w": 1400,
-     "h": 56,
-     "text": "3 + (−4) = −1, then convert back: add 2",
-     "size": 38,
-     "colour": "#64748b",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 3,
-     "id": "sfd-multiply-neg-2-7"
-    }
-   ],
-   "built": "1snrg0z"
+   ]
   },
   {
    "id": "sfd-discuss-one",
@@ -1453,6 +1278,182 @@
    ],
    "brief": "One decimal, then two, then negative powers woven in. Pupils write the scaled expression before calculating, and watch the exponent when it crosses zero.",
    "built": "87zntf"
+  },
+  {
+   "id": "sfd-multiply-neg-1",
+   "family": "teach",
+   "title": "Example 2 · Step 1: Scale",
+   "brief": "The exponent -3 becomes -4, not -2.",
+   "built": "r2cjt8",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Example 2 · Step 1: Scale",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-multiply-neg-1-1"
+    },
+    {
+     "kind": "text",
+     "x": 86.40898437500005,
+     "y": 230,
+     "w": 993.25359375,
+     "h": 125,
+     "text": "$(2.4\\times10^{4})\\times(3.2\\times10^{-3})$",
+     "size": 57,
+     "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfd-multiply-neg-1-2"
+    },
+    {
+     "kind": "text",
+     "x": 796.7625781250001,
+     "y": 230,
+     "w": 801.2374218749999,
+     "h": 125,
+     "text": "$=(24\\times10^{3})\\times(32\\times10^{-4})$",
+     "size": 57,
+     "colour": "#15803d",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-multiply-neg-1-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 345,
+     "w": 1400,
+     "h": 56,
+     "text": "Both exponents go down by 1",
+     "size": 38,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-multiply-neg-1-4"
+    }
+   ]
+  },
+  {
+   "id": "sfd-multiply-neg-2",
+   "family": "teach",
+   "title": "Example 2 · Steps 2 and 3: Calculate and convert back",
+   "built": "1snrg0z",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Example 2 · Steps 2 and 3: Calculate and convert back",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-multiply-neg-2-1"
+    },
+    {
+     "kind": "text",
+     "x": 91.43484375000003,
+     "y": 230,
+     "w": 970.3259375,
+     "h": 125,
+     "text": "$(24\\times10^{3})\\times(32\\times10^{-4})$",
+     "size": 58,
+     "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfd-multiply-neg-2-2"
+    },
+    {
+     "kind": "text",
+     "x": 779.16078125,
+     "y": 230,
+     "w": 818.83921875,
+     "h": 125,
+     "text": "$=(24\\times32)\\times(10^{3}\\times10^{-4})$",
+     "size": 58,
+     "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-multiply-neg-2-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 345,
+     "w": 1400,
+     "h": 56,
+     "text": "Regroup",
+     "size": 38,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-multiply-neg-2-4"
+    },
+    {
+     "kind": "text",
+     "x": 271.84343749999994,
+     "y": 435,
+     "w": 822.913125,
+     "h": 125,
+     "text": "$=768\\times10^{-1}$",
+     "size": 84,
+     "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfd-multiply-neg-2-5"
+    },
+    {
+     "kind": "text",
+     "x": 819.9565625,
+     "y": 435,
+     "w": 778.0434375,
+     "h": 125,
+     "text": "$=7.68\\times10^{1}$",
+     "size": 84,
+     "colour": "#15803d",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfd-multiply-neg-2-6"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 550,
+     "w": 1400,
+     "h": 56,
+     "text": "3 + (−4) = −1, then convert back: add 2",
+     "size": 38,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfd-multiply-neg-2-7"
+    }
+   ]
   },
   {
    "id": "sfd-divide",
@@ -1911,6 +1912,7 @@
    "family": "teach",
    "title": "Example 1 · Step 3: Combine and convert back",
    "brief": "0.75 is below 1, so convert back.",
+   "built": "1gikols",
    "els": [
     {
      "kind": "text",
@@ -1984,119 +1986,7 @@
      "step": 2,
      "id": "sfd-divide-3-5"
     }
-   ],
-   "built": "1gikols"
-  },
-  {
-   "id": "sfd-divide-neg-model",
-   "family": "teach",
-   "title": "Example 2 · With a negative power",
-   "brief": "Subtracting a negative exponent is adding its opposite (Standard Form 2).",
-   "els": [
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 60,
-     "w": 1400,
-     "h": 100,
-     "text": "Example 2 · With a negative power",
-     "size": 64,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "sfd-divide-neg-model-1"
-    },
-    {
-     "kind": "text",
-     "x": 463.0571875,
-     "y": 230,
-     "w": 549.9465625,
-     "h": 270,
-     "text": "$\\frac{8.1\\times10^{3}}{2.7\\times10^{-2}}$",
-     "size": 74,
-     "colour": "#0f172a",
-     "align": "left",
-     "middle": true,
-     "fixed": true,
-     "step": 0,
-     "id": "sfd-divide-neg-model-2"
-    },
-    {
-     "kind": "text",
-     "x": 735.20375,
-     "y": 230,
-     "w": 701.7390625,
-     "h": 270,
-     "text": "$=\\frac{8.1}{2.7}\\times\\frac{10^{3}}{10^{-2}}$",
-     "size": 74,
-     "colour": "#0f172a",
-     "align": "left",
-     "middle": true,
-     "fixed": true,
-     "step": 1,
-     "id": "sfd-divide-neg-model-3"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 446,
-     "w": 1400,
-     "h": 56,
-     "text": "Separate the coefficients from the powers of ten",
-     "size": 38,
-     "colour": "#64748b",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 1,
-     "id": "sfd-divide-neg-model-4"
-    },
-    {
-     "kind": "text",
-     "x": 324.65187499999996,
-     "y": 530,
-     "w": 844.34625,
-     "h": 125,
-     "text": "$=3\\times10^{3-(-2)}$",
-     "size": 84,
-     "colour": "#0f172a",
-     "align": "left",
-     "middle": true,
-     "fixed": true,
-     "step": 2,
-     "id": "sfd-divide-neg-model-5"
-    },
-    {
-     "kind": "text",
-     "x": 894.1981250000001,
-     "y": 530,
-     "w": 681.15,
-     "h": 125,
-     "text": "$=3\\times10^{5}$",
-     "size": 84,
-     "colour": "#15803d",
-     "align": "left",
-     "middle": true,
-     "fixed": true,
-     "step": 3,
-     "id": "sfd-divide-neg-model-6"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 645,
-     "w": 1400,
-     "h": 56,
-     "text": "Subtract a negative: add",
-     "size": 38,
-     "colour": "#64748b",
-     "align": "center",
-     "middle": true,
-     "fixed": true,
-     "step": 3,
-     "id": "sfd-divide-neg-model-7"
-    }
-   ],
-   "built": "137y5fv"
+   ]
   },
   {
    "id": "sfd-divide-practice",
@@ -2314,6 +2204,117 @@
    "built": "ij1nyn"
   },
   {
+   "id": "sfd-divide-neg-model",
+   "family": "teach",
+   "title": "Example 2 · With a negative power",
+   "brief": "Subtracting a negative exponent is adding its opposite (Standard Form 2).",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Example 2 · With a negative power",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-divide-neg-model-1"
+    },
+    {
+     "kind": "text",
+     "x": 463.0571875,
+     "y": 230,
+     "w": 549.9465625,
+     "h": 270,
+     "text": "$\\frac{8.1\\times10^{3}}{2.7\\times10^{-2}}$",
+     "size": 74,
+     "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfd-divide-neg-model-2"
+    },
+    {
+     "kind": "text",
+     "x": 735.20375,
+     "y": 230,
+     "w": 701.7390625,
+     "h": 270,
+     "text": "$=\\frac{8.1}{2.7}\\times\\frac{10^{3}}{10^{-2}}$",
+     "size": 74,
+     "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-divide-neg-model-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 446,
+     "w": 1400,
+     "h": 56,
+     "text": "Separate the coefficients from the powers of ten",
+     "size": 38,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-divide-neg-model-4"
+    },
+    {
+     "kind": "text",
+     "x": 324.65187499999996,
+     "y": 530,
+     "w": 844.34625,
+     "h": 125,
+     "text": "$=3\\times10^{3-(-2)}$",
+     "size": 84,
+     "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfd-divide-neg-model-5"
+    },
+    {
+     "kind": "text",
+     "x": 894.1981250000001,
+     "y": 530,
+     "w": 681.15,
+     "h": 125,
+     "text": "$=3\\times10^{5}$",
+     "size": 84,
+     "colour": "#15803d",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfd-divide-neg-model-6"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 645,
+     "w": 1400,
+     "h": 56,
+     "text": "Subtract a negative: add",
+     "size": 38,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfd-divide-neg-model-7"
+    }
+   ],
+   "built": "137y5fv"
+  },
+  {
    "id": "sfd-mixed",
    "family": "structure",
    "title": "Mixed practice",
@@ -2459,6 +2460,5 @@
    ],
    "built": "b7955u"
   }
- ],
- "toolPath": "/standard-form"
+ ]
 }
