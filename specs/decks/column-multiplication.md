@@ -1,6 +1,6 @@
 # Column multiplication (lesson 2 of the multiplication sequence)
 
-**Status: built and pushed to the shared copy (2026-12-08), 13 slides; deck id `column-multiplication`.** As built: no starter and no grid (Harry); column sums are single-digit text elements on a place-value grid, no new piece; book Q6 is 436 × 29 (28 is used on the 64 × 7 slide). The tables below are the plan as agreed; the starter row (slide 3) and the 241 × 3 slide's cut option were not used as written.
+**Status: built and pushed to the shared copy (2026-12-08), 13 slides; deck id `column-multiplication`.** **Superseded flow (Harry's review, same day):** show every step, then collapse. Partition 26 × 34 into 20 × 30 + 20 × 4 + 6 × 30 + 6 × 4, write the four pieces as four rows of the column (24, 80, 180, 600), then collapse the two rows from each digit into one line (104 = 26 × 4, 780 = 26 × 30), then the compact column with carries and the place-holder 0. 64 × 7 is the same idea one size smaller. No starter, no grid, no new slide piece (the `column` helper draws digits on a place-value grid). The flow tables below are the earlier plan and are kept for the fresh-number checks; the script is the truth.
 
 **Class / year:** Year 7, top set, no calculators · **Length:** one hour, practice kept light.
 
