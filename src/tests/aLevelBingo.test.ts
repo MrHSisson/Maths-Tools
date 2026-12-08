@@ -127,8 +127,8 @@ describe("A-Level Bingo extra questions are right", () => {
   const g = 9.8;
   const binom = (n: number, p: number, k: number) => C(n, k) * p ** k * (1 - p) ** (n - k);
 
-  it("has a wide bank: at least 50 questions in every deck", () => {
-    [1, 2, 3].forEach(s => expect(QUESTIONS.filter(q => q.set === s).length).toBeGreaterThanOrEqual(50));
+  it("has a wide bank: at least 60 questions in every deck", () => {
+    [1, 2, 3].forEach(s => expect(QUESTIONS.filter(q => q.set === s).length).toBeGreaterThanOrEqual(60));
   });
   it("Set 1", () => {
     close("s1-26", 4 - 4 * 3 * 4);
@@ -254,5 +254,43 @@ describe("answers that would give the working away", () => {
     });
     // (x^2+1)/(x-1) = x+1+2/(x-1): (x+1)(x-1)+2 = x^2+1; (x^2+4)/(x-2) = x+2+8/(x-2): (x+2)(x-2)+8 = x^2+4
     [3, 7].forEach(x => { expect((x + 1) * (x - 1) + 2).toBe(x * x + 1); expect((x + 2) * (x - 2) + 8).toBe(x * x + 4); });
+  });
+});
+
+describe("A-Level Bingo questions 53 to 60 are right", () => {
+  const ans = (id: string) => QUESTIONS.find(q => q.id === id)!.a;
+  const num = (id: string) => Number(ans(id));
+  const C = (n: number, k: number) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return r; };
+  const g = 9.8;
+  it("Set 1", () => {
+    expect(num("s1-53")).toBeCloseTo(30 - 1, 9);          // (x+1)^2 + 29
+    expect(num("s1-54")).toBe(2 ** 7);
+    expect(num("s1-55")).toBe(3 ** 3 - 1 ** 3);
+    expect(num("s1-56")).toBe(5 - 3 * 2);
+    expect(num("s1-57")).toBe(4 * 2 ** 3 - 8);
+    expect(Math.tan(Math.PI / 3)).toBeCloseTo(Math.sqrt(3), 9);
+    expect([2 + 4, 3 - 1]).toEqual([6, 2]);
+    expect(num("s1-60")).toBe(C(7, 3));
+  });
+  it("Set 2", () => {
+    const f = (x: number) => (3 * x + 1) ** 4;
+    expect((f(1 + 1e-6) - f(1 - 1e-6)) / 2e-6).toBeCloseTo(12 * 4 ** 3, 2);
+    expect((Math.exp(4 * 1e-6) - 1) / 1e-6 / 4).toBeCloseTo(1, 4);   // d/dx (e^{4x}/4) = e^{4x}
+    expect(num("s2-55")).toBe(3 * (2 ** 10 - 1));
+    expect(num("s2-56")).toBe(4 ** 2);                    // (1-4x)^-1 = sum (4x)^n
+    expect(150 / 180).toBeCloseTo(5 / 6, 9);
+    expect(2 * (1 ** 2 + 3) - 1).toBe(num("s2-58"));
+    expect([1, 7].map(x => Math.abs(x - 4))).toEqual([3, 3]);
+    expect(Math.log(Math.exp(2))).toBe(2);
+  });
+  it("Set 3", () => {
+    expect(num("s3-53")).toBeCloseTo(0.7 * 0.2, 9);
+    expect(num("s3-54")).toBeCloseTo(45 * 0.2, 9);
+    expect(num("s3-55")).toBeCloseTo(45 * 0.2 * 0.8, 9);
+    expect(num("s3-56")).toBe(2 * 4 + 5);
+    expect(num("s3-57")).toBe(4 + 2.5 * 6);
+    expect(num("s3-58")).toBeCloseTo((2 * 53.9) / g, 9);
+    expect(num("s3-59")).toBe(10 / 4);
+    expect(num("s3-60")).toBeCloseTo(5 * g, 9);
   });
 });

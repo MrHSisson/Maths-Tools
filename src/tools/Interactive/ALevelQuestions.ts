@@ -1,4 +1,4 @@
-// A-Level question bank shared by A-Level Vegas and A-Level Bingo: three sets of hand-authored questions (52 each, the first 25 of each being the original set).
+// A-Level question bank shared by A-Level Vegas and A-Level Bingo: three sets of hand-authored questions (60 each, the first 25 of each being the original set).
 // Fix a question here and both games get it.
 // Questions use $…$ for maths (rendered by InlineMath); answers are plain KaTeX. g = 9.8 throughout.
 // The numeric answers are re-derived independently in src/tests/aLevelVegas.test.ts.
@@ -79,6 +79,14 @@ export const QUESTIONS: AlevelQuestion[] = [
   Q(1, 50, "Transformations", "The point $(2,5)$ lies on $y=f(x)$. Find the image of this point on $y=3f(x)$.", "(2,\\,15)"),
   Q(1, 51, "Differentiation", "Differentiate $4e^{3x}$ with respect to $x$.", "12e^{3x}"),
   Q(1, 52, "Inequalities", "Solve $x^2-5x+4>0$.", "x<1,\\ x>4"),
+  Q(1, 53, "Quadratics", "Find the minimum value of $x^2+2x+30$.", "29"),
+  Q(1, 54, "Logarithms", "Solve $\\log_2 x=7$.", "128"),
+  Q(1, 55, "Integration", "Evaluate $\\int_1^3 3x^2\\,dx$.", "26"),
+  Q(1, 56, "Coordinate geometry", "A line has gradient 3 and passes through $(2,5)$. Find its $y$-intercept.", "-1"),
+  Q(1, 57, "Differentiation", "Given $y=x^4-8x$, find $\\frac{dy}{dx}$ when $x=2$.", "24"),
+  Q(1, 58, "Trigonometry", "Write down the exact value of $\\tan60^\\circ$.", "\\sqrt3"),
+  Q(1, 59, "Vectors", "$\\mathbf{a}=2\\mathbf{i}+3\\mathbf{j}$ and $\\mathbf{b}=4\\mathbf{i}-\\mathbf{j}$. Find $\\mathbf{a}+\\mathbf{b}$.", "6\\mathbf{i}+2\\mathbf{j}"),
+  Q(1, 60, "Binomial expansion", "Find the coefficient of $x^3$ in the expansion of $(1+x)^7$.", "35"),
 
   // ── Set 2: A2 Pure ─────────────────────────────────────────────────────────
   Q(2, 1, "Partial fractions", "Write $\\frac{5x+1}{(x-1)(x+2)}$ in the form $\\frac{A}{x-1}+\\frac{B}{x+2}$. Find $A$ and $B$.", "A=2,\\ B=3"),
@@ -135,6 +143,14 @@ export const QUESTIONS: AlevelQuestion[] = [
   Q(2, 50, "Proof", "The statement \"$n^2<3n$ for every positive integer $n$\" is false. Find the smallest positive integer $n$ that is a counter-example.", "3"),
   Q(2, 51, "Differentiation", "Differentiate $e^{x^2}$ with respect to $x$.", "2xe^{x^2}"),
   Q(2, 52, "Sequences and series", "Find the 12th term of the arithmetic sequence $4,\\ 9,\\ 14,\\ \\dots$", "59"),
+  Q(2, 53, "Differentiation", "Differentiate $(3x+1)^4$ with respect to $x$.", "12(3x+1)^3"),
+  Q(2, 54, "Integration", "Find $\\int e^{4x}\\,dx$.", "\\frac14e^{4x}+c"),
+  Q(2, 55, "Sequences and series", "Find the sum of the first 10 terms of the geometric series with first term 3 and common ratio 2.", "3069"),
+  Q(2, 56, "Binomial expansion", "Find the coefficient of $x^2$ in the expansion of $(1-4x)^{-1}$.", "16"),
+  Q(2, 57, "Radians", "Write $150^\\circ$ in radians, in terms of $\\pi$.", "\\frac{5\\pi}{6}"),
+  Q(2, 58, "Functions", "$f(x)=x^2+3$ and $g(x)=2x-1$. Find $gf(1)$.", "7"),
+  Q(2, 59, "Modulus", "Solve $|x-4|=3$.", "x=1,\\ 7"),
+  Q(2, 60, "Exponentials and logs", "Solve $\\ln x=2$, giving an exact answer.", "e^2"),
 
   // ── Set 3: Statistics (AS) and Mechanics (A2) ──────────────────────────────
   Q(3, 1, "Statistics: data", "Find the standard deviation of the data 2, 4, 6, 8, 10 (treat it as the whole population).", "2\\sqrt2"),
@@ -191,6 +207,14 @@ export const QUESTIONS: AlevelQuestion[] = [
   Q(3, 50, "Mechanics: projectiles", "A ball is projected at 26 m s$^{-1}$ at an angle $\\alpha$ with $\\tan\\alpha=\\frac5{12}$. Find its horizontal speed, in m s$^{-1}$.", "24"),
   Q(3, 51, "Mechanics: friction", "A particle is on the point of slipping down a rough plane inclined at $60^\\circ$ to the horizontal. Find the coefficient of friction.", "\\sqrt3"),
   Q(3, 52, "Mechanics: kinematics", "A particle's speed changes uniformly from 20 m s$^{-1}$ to 8 m s$^{-1}$ in 4 seconds. Find its acceleration, in m s$^{-2}$.", "-3"),
+  Q(3, 53, "Statistics: probability", "$A$ and $B$ are independent, $P(A)=0.7$ and $P(B)=0.2$. Find $P(A\\cap B)$.", "0.14"),
+  Q(3, 54, "Statistics: binomial", "$X\\sim B(45,0.2)$. Find $E(X)$.", "9"),
+  Q(3, 55, "Statistics: binomial", "$X\\sim B(45,0.2)$. Find $\\mathrm{Var}(X)$.", "7.2"),
+  Q(3, 56, "Statistics: data", "The coded data $y=\\frac{x-5}{2}$ has mean 4. Find the mean of $x$.", "13"),
+  Q(3, 57, "Mechanics: kinematics", "A particle has $u=4$ m s$^{-1}$ and $a=2.5$ m s$^{-2}$. Find its speed, in m s$^{-1}$, after 6 seconds.", "19"),
+  Q(3, 58, "Mechanics: projectiles", "A ball is thrown vertically upwards at 53.9 m s$^{-1}$. Find the time, in seconds, until it returns to its starting point.", "11"),
+  Q(3, 59, "Mechanics: forces", "A resultant force of 10 N acts on a particle of mass 4 kg. Find its acceleration, in m s$^{-2}$.", "2.5"),
+  Q(3, 60, "Mechanics: forces", "Find the normal reaction, in newtons, on a 5 kg block at rest on a smooth horizontal surface.", "49"),
 ];
 
 export const questionsInSet = (set: 1 | 2 | 3): AlevelQuestion[] => QUESTIONS.filter(q => q.set === set);
