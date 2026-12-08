@@ -127,8 +127,8 @@ describe("A-Level Bingo extra questions are right", () => {
   const g = 9.8;
   const binom = (n: number, p: number, k: number) => C(n, k) * p ** k * (1 - p) ** (n - k);
 
-  it("has a wide bank: at least 60 questions in every deck", () => {
-    [1, 2, 3].forEach(s => expect(QUESTIONS.filter(q => q.set === s).length).toBeGreaterThanOrEqual(60));
+  it("has a wide bank: at least 75 questions in every deck", () => {
+    [1, 2, 3].forEach(s => expect(QUESTIONS.filter(q => q.set === s).length).toBeGreaterThanOrEqual(75));
   });
   it("Set 1", () => {
     close("s1-26", 4 - 4 * 3 * 4);
@@ -292,5 +292,66 @@ describe("A-Level Bingo questions 53 to 60 are right", () => {
     expect(num("s3-58")).toBeCloseTo((2 * 53.9) / g, 9);
     expect(num("s3-59")).toBe(10 / 4);
     expect(num("s3-60")).toBeCloseTo(5 * g, 9);
+  });
+});
+
+describe("A-Level Bingo questions 61 to 75 are right", () => {
+  const ans = (id: string) => QUESTIONS.find(q => q.id === id)!.a;
+  const num = (id: string) => Number(ans(id));
+  const C = (n: number, k: number) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return r; };
+  const g = 9.8;
+  const binom = (n: number, p: number, k: number) => C(n, k) * p ** k * (1 - p) ** (n - k);
+  it("Set 1", () => {
+    expect(num("s1-61")).toBe(1 - 4 * 2 * 3);
+    expect(28 ** 2 - 4 * 196).toBe(0);
+    expect([3, 4].map(x => x * x - 7 * x + 12)).toEqual([0, 0]);
+    expect(num("s1-64")).toBe(4 ** 3);
+    expect(Math.log2(num("s1-65") + 1)).toBe(5);
+    expect(2 ** num("s1-66")).toBe(1 / 32);
+    expect(num("s1-67")).toBe(C(6, 2) * 2 ** 2);
+    expect((4 - 2) / (5 - 1)).toBe(0.5);
+    expect(num("s1-70")).toBe(12 * 2 ** 3 - 2);
+    expect(num("s1-71")).toBe(4 ** 3 - 6 * 4 ** 2);   // 3x²-12x=0 at x=4
+    expect(num("s1-72")).toBe(2 * 3 ** 2 + 3);
+    expect(Math.cos((120 * Math.PI) / 180)).toBeCloseTo(-0.5, 9);
+    expect(Math.sin((210 * Math.PI) / 180)).toBeCloseTo(-0.5, 9);
+    expect(num("s1-75")).toBe(Math.hypot(9, 12));
+  });
+  it("Set 2", () => {
+    // 3x+7 = A(x+3)+B(x+1); 5x-4 = A(x-2)+B(x-1)
+    expect(2 * (0 + 3) + 1 * (0 + 1)).toBe(7);
+    expect(-1 * (0 - 2) + 6 * (0 - 1)).toBe(-4);
+    expect(-1 + 6).toBe(5);
+    [4, 10].forEach(x => expect((x + 3) * (x - 3) + 15).toBe(x * x + 6));
+    const h = (x: number) => x * x * Math.exp(x);
+    expect((h(1 + 1e-6) - h(1 - 1e-6)) / 2e-6).toBeCloseTo(3 * Math.E, 3);
+    const r = (x: number) => Math.sqrt(2 * x + 1);
+    expect((r(4 + 1e-6) - r(4 - 1e-6)) / 2e-6).toBeCloseTo(1 / 3, 6);
+    expect(Math.exp(Math.log(2)) - 1).toBeCloseTo(num("s2-66"), 9);
+    expect(num("s2-68")).toBe((12 / 2) * (2 * 2 + 11 * 3));
+    expect(num("s2-69")).toBe(3 * 2 ** 7);
+    let sum = 0; for (let r2 = 1; r2 <= 12; r2++) sum += 4 * r2 - 3;
+    expect(num("s2-70")).toBe(sum);
+    expect(((-2) * (-3) * (-4)) / 6).toBe(num("s2-71"));
+    expect(0.5 * 100 * (1 / 5)).toBeCloseTo(10, 9);           // 10π cm²
+    expect(num("s2-74")).toBe((5 + 7) / 2);
+    expect([4, -5].map(x => Math.abs(2 * x + 1))).toEqual([9, 9]);
+  });
+  it("Set 3", () => {
+    expect(num("s3-61")).toBe(20 + 1.5 * (20 - 8));
+    expect(num("s3-62")).toBeCloseTo(0.5 + 0.8 - 0.4, 9);
+    expect(num("s3-63")).toBeCloseTo(0.45 / 0.75, 9);
+    expect(Number(binom(5, 0.2, 2).toFixed(4))).toBe(num("s3-64"));
+    expect(Number(binom(12, 0.1, 0).toFixed(4))).toBe(num("s3-65"));
+    expect(num("s3-66")).toBe(72 * 0.25);
+    expect(num("s3-67")).toBeCloseTo(72 * 0.25 * 0.75, 9);
+    expect(num("s3-68")).toBe(7 * 3 + 6);
+    expect(num("s3-69")).toBe(6 * 5 + 0.5 * 2 * 25);
+    expect(num("s3-70")).toBeCloseTo(35 ** 2 / (2 * g), 9);
+    expect(num("s3-71")).toBeCloseTo(35 ** 2 / g, 9);
+    expect(num("s3-72")).toBe(8 * 3 - 1);
+    expect(num("s3-73")).toBe(3 * 2 ** 2 + 2 * 2);
+    expect(num("s3-74")).toBeCloseTo(36.75 / (5 * g), 9);
+    expect(num("s3-75")).toBe((100 * 4 + 40 * 2) / 8);
   });
 });

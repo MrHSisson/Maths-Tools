@@ -1,4 +1,4 @@
-// A-Level question bank shared by A-Level Vegas and A-Level Bingo: three sets of hand-authored questions (60 each, the first 25 of each being the original set).
+// A-Level question bank shared by A-Level Vegas and A-Level Bingo: three sets of hand-authored questions (75 each, the first 25 of each being the original set).
 // Fix a question here and both games get it.
 // Questions use $…$ for maths (rendered by InlineMath); answers are plain KaTeX. g = 9.8 throughout.
 // The numeric answers are re-derived independently in src/tests/aLevelVegas.test.ts.
@@ -87,6 +87,21 @@ export const QUESTIONS: AlevelQuestion[] = [
   Q(1, 58, "Trigonometry", "Write down the exact value of $\\tan60^\\circ$.", "\\sqrt3"),
   Q(1, 59, "Vectors", "$\\mathbf{a}=2\\mathbf{i}+3\\mathbf{j}$ and $\\mathbf{b}=4\\mathbf{i}-\\mathbf{j}$. Find $\\mathbf{a}+\\mathbf{b}$.", "6\\mathbf{i}+2\\mathbf{j}"),
   Q(1, 60, "Binomial expansion", "Find the coefficient of $x^3$ in the expansion of $(1+x)^7$.", "35"),
+  Q(1, 61, "Quadratics", "Find the discriminant of $2x^2+x+3$.", "-23"),
+  Q(1, 62, "Quadratics", "Find the positive value of $k$ for which $x^2+kx+196=0$ has equal roots.", "28"),
+  Q(1, 63, "Quadratics", "Solve $x^2-7x+12=0$.", "x=3,\\ 4"),
+  Q(1, 64, "Logarithms", "Solve $\\log_4 x=3$.", "64"),
+  Q(1, 65, "Logarithms", "Solve $\\log_2(x+1)=5$.", "31"),
+  Q(1, 66, "Exponentials", "Solve $2^x=\\frac1{32}$.", "-5"),
+  Q(1, 67, "Binomial expansion", "Find the coefficient of $x^2$ in the expansion of $(1+2x)^6$.", "60"),
+  Q(1, 68, "Coordinate geometry", "Find the gradient of the line through $(1,2)$ and $(5,4)$.", "\\frac12"),
+  Q(1, 69, "Circles", "Write down the centre of the circle $x^2+y^2+4x-10y=1$.", "(-2,\\,5)"),
+  Q(1, 70, "Differentiation", "Given $y=3x^4-2x$, find $\\frac{dy}{dx}$ when $x=2$.", "94"),
+  Q(1, 71, "Differentiation", "Find the $y$-coordinate of the minimum point on $y=x^3-6x^2$.", "-32"),
+  Q(1, 72, "Integration", "Evaluate $\\int_0^3 (4x+1)\\,dx$.", "21"),
+  Q(1, 73, "Trigonometry", "Find the smallest positive solution of $\\cos\\theta=-\\frac12$, in degrees.", "120^\\circ"),
+  Q(1, 74, "Trigonometry", "Write down the exact value of $\\sin210^\\circ$.", "-\\frac12"),
+  Q(1, 75, "Vectors", "Find the magnitude of $9\\mathbf{i}+12\\mathbf{j}$.", "15"),
 
   // ── Set 2: A2 Pure ─────────────────────────────────────────────────────────
   Q(2, 1, "Partial fractions", "Write $\\frac{5x+1}{(x-1)(x+2)}$ in the form $\\frac{A}{x-1}+\\frac{B}{x+2}$. Find $A$ and $B$.", "A=2,\\ B=3"),
@@ -151,6 +166,21 @@ export const QUESTIONS: AlevelQuestion[] = [
   Q(2, 58, "Functions", "$f(x)=x^2+3$ and $g(x)=2x-1$. Find $gf(1)$.", "7"),
   Q(2, 59, "Modulus", "Solve $|x-4|=3$.", "x=1,\\ 7"),
   Q(2, 60, "Exponentials and logs", "Solve $\\ln x=2$, giving an exact answer.", "e^2"),
+  Q(2, 61, "Partial fractions", "Write $\\frac{3x+7}{(x+1)(x+3)}$ in the form $\\frac{A}{x+1}+\\frac{B}{x+3}$. Find $A$ and $B$.", "A=2,\\ B=1"),
+  Q(2, 62, "Partial fractions", "Write $\\frac{5x-4}{(x-1)(x-2)}$ in the form $\\frac{A}{x-1}+\\frac{B}{x-2}$. Find $A$ and $B$.", "A=-1,\\ B=6"),
+  Q(2, 63, "Algebraic division", "Write $\\frac{x^2+6}{x-3}$ in the form $x+a+\\frac{b}{x-3}$. Find $a$ and $b$.", "a=3,\\ b=15"),
+  Q(2, 64, "Differentiation", "Find the gradient of $y=x^2e^x$ at $x=1$.", "3e"),
+  Q(2, 65, "Differentiation", "Find the gradient of $y=\\sqrt{2x+1}$ at $x=4$.", "\\frac13"),
+  Q(2, 66, "Integration", "Evaluate $\\int_0^{\\ln2}e^{x}\\,dx$.", "1"),
+  Q(2, 67, "Integration", "Find $\\int\\frac{1}{2x+1}\\,dx$.", "\\frac12\\ln|2x+1|+c"),
+  Q(2, 68, "Sequences and series", "Find the sum of the first 12 terms of the arithmetic series with first term 2 and common difference 3.", "222"),
+  Q(2, 69, "Sequences and series", "Find the 8th term of the geometric sequence $3,\\ 6,\\ 12,\\ \\dots$", "384"),
+  Q(2, 70, "Sequences and series", "Evaluate $\\sum_{r=1}^{12}(4r-3)$.", "276"),
+  Q(2, 71, "Binomial expansion", "Find the coefficient of $x^3$ in the expansion of $(1+x)^{-2}$.", "-4"),
+  Q(2, 72, "Radians", "Find the area, in cm$^2$, of a sector of radius 10 cm and angle $\\frac{\\pi}{5}$ radians.", "10\\pi"),
+  Q(2, 73, "Transformations", "The curve $y=f(x)$ has a maximum point at $(2,6)$. Find the maximum point of $y=f(2x)$.", "(1,\\,6)"),
+  Q(2, 74, "Functions", "$f(x)=2x-7$. Find $f^{-1}(5)$.", "6"),
+  Q(2, 75, "Modulus", "Solve $|2x+1|=9$.", "x=4,\\ -5"),
 
   // ── Set 3: Statistics (AS) and Mechanics (A2) ──────────────────────────────
   Q(3, 1, "Statistics: data", "Find the standard deviation of the data 2, 4, 6, 8, 10 (treat it as the whole population).", "2\\sqrt2"),
@@ -215,6 +245,21 @@ export const QUESTIONS: AlevelQuestion[] = [
   Q(3, 58, "Mechanics: projectiles", "A ball is thrown vertically upwards at 53.9 m s$^{-1}$. Find the time, in seconds, until it returns to its starting point.", "11"),
   Q(3, 59, "Mechanics: forces", "A resultant force of 10 N acts on a particle of mass 4 kg. Find its acceleration, in m s$^{-2}$.", "2.5"),
   Q(3, 60, "Mechanics: forces", "Find the normal reaction, in newtons, on a 5 kg block at rest on a smooth horizontal surface.", "49"),
+  Q(3, 61, "Statistics: data", "A data set has lower quartile 8 and upper quartile 20. Find the upper boundary for outliers, using $Q_3+1.5\\times IQR$.", "38"),
+  Q(3, 62, "Statistics: probability", "$A$ and $B$ are independent, $P(A)=0.5$ and $P(B)=0.8$. Find $P(A\\cup B)$.", "0.9"),
+  Q(3, 63, "Statistics: probability", "$P(A\\cap B)=0.45$ and $P(B)=0.75$. Find $P(A\\mid B)$.", "0.6"),
+  Q(3, 64, "Statistics: binomial", "$X\\sim B(5,0.2)$. Find $P(X=2)$ to 4 decimal places.", "0.2048"),
+  Q(3, 65, "Statistics: binomial", "$X\\sim B(12,0.1)$. Find $P(X=0)$ to 4 decimal places.", "0.2824"),
+  Q(3, 66, "Statistics: binomial", "$X\\sim B(72,0.25)$. Find $E(X)$.", "18"),
+  Q(3, 67, "Statistics: binomial", "$X\\sim B(72,0.25)$. Find $\\mathrm{Var}(X)$.", "13.5"),
+  Q(3, 68, "Statistics: data", "The coded data $y=\\frac{x-6}{3}$ has mean 7. Find the mean of $x$.", "27"),
+  Q(3, 69, "Mechanics: kinematics", "A particle has $u=6$ m s$^{-1}$ and $a=2$ m s$^{-2}$. Find the distance travelled, in metres, in 5 seconds.", "55"),
+  Q(3, 70, "Mechanics: projectiles", "A projectile has an initial vertical speed of 35 m s$^{-1}$. Find the maximum height, in metres, above its starting point.", "62.5"),
+  Q(3, 71, "Mechanics: projectiles", "A ball is projected at 35 m s$^{-1}$ at $45^\\circ$ above the horizontal over level ground. Find its range, in metres.", "125"),
+  Q(3, 72, "Mechanics: variable acceleration", "A particle has velocity $v=4t^2-t$ m s$^{-1}$. Find its acceleration, in m s$^{-2}$, when $t=3$.", "23"),
+  Q(3, 73, "Mechanics: variable acceleration", "A particle has displacement $s=t^3+t^2$ metres. Find its velocity, in m s$^{-1}$, when $t=2$.", "16"),
+  Q(3, 74, "Mechanics: friction", "A 5 kg block on a rough horizontal surface is on the point of sliding when pushed by a horizontal force of 36.75 N. Find the coefficient of friction.", "0.75"),
+  Q(3, 75, "Mechanics: moments", "A uniform rod $AB$ of length 8 m and weight 100 N rests on supports at $A$ and $B$. A 40 N weight is placed 2 m from $A$. Find the reaction, in newtons, at $B$.", "60"),
 ];
 
 export const questionsInSet = (set: 1 | 2 | 3): AlevelQuestion[] => QUESTIONS.filter(q => q.set === set);
