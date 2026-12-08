@@ -244,14 +244,14 @@ const carryOnes = (() => {
   const n = 3;
   return makeSlide(`${P}-carry-ones-64x7`, "teach", "Carrying, the ones: 64 × 7", [
     ...titleEls("Carrying, the ones: 64 × 7"),
-    ...bub(3, 1420, {}, [[2, 2], [3, 2]], PURPLE, 1, 3), ...bub(3, 1420, {}, [[4, 2]], PURPLE, 3), ...bub(3, 1420, {}, [[1, 1, true]], PURPLE, 4, 0),
+    ...bub(3, 1420, {}, [[2, 2], [3, 2]], PURPLE, 1), ...bub(3, 1420, {}, [[4, 2], [1, 1, true]], PURPLE, 2, 0),
     t(40, 220, 840, 110, "$64 \\times 7 = (60 \\times 7) + (4 \\times 7)$", 48, { align: "left", middle: true, fixed: true }),
-    ...slot(40, 400, 840, 130, 54, [{ text: "$4 \\times 7 = 28$", colour: PURPLE }, { text: "$28 = 20 + 8$", colour: PURPLE }, { text: "write the $8$ in the ones" }, { text: "the $20$ is $2$ tens: carry it to the tens", colour: PURPLE }], 1),
+    ...slot(40, 400, 840, 220, 54, [{ text: "the $4$ is in the ones: $4 \\times 7 = 28$", colour: PURPLE }, { text: "write the $8$ and carry the $2$ (it is $2$ tens)", colour: PURPLE }], 1),
     ...column(["H", "T", "O"], 1420, 1, [
       ...digits(2, "64", n), sign(3), ...digits(3, "7", n),
-      ...digits(4, "8", n, { step: 3 }), { r: 1, col: 1, s: "2", small: true, colour: PURPLE, step: 4 },
+      ...digits(4, "8", n, { step: 2 }), { r: 1, col: 1, s: "2", small: true, colour: PURPLE, step: 2 },
     ], [{ r: 4 }]),
-  ], "Slowly: 4 × 7 = 28 is 2 tens and 8 ones. The 8 stays in the ones column. The 20 cannot fit in the ones column, so it moves to the tens column, written small above the 6 so it is added when the tens are done.");
+  ], "The 4 is in the ones, so 4 × 7 = 28. The 8 stays in the ones column; the 20 is 2 tens, so the 2 is carried above the 6 and added when the tens are done.");
 })();
 
 /** Carrying, the tens: 60 × 7 = 420, plus the carried 20 is 440, so 44 tens. */
@@ -259,13 +259,14 @@ const carryTens = (() => {
   const n = 3;
   return makeSlide(`${P}-carry-tens-64x7`, "teach", "Carrying, the tens: 64 × 7", [
     ...titleEls("Carrying, the tens: 64 × 7"),
-    ...bub(3, 1420, {}, [[2, 1], [3, 2]], BLUE, 1), ...bub(3, 1420, {}, [[1, 1, true]], PURPLE, 2, 0),
+    ...bub(3, 1420, {}, [[2, 1], [3, 2]], BLUE, 1), ...bub(3, 1420, {}, [[1, 1, true]], PURPLE, 2, 3),
     ...bub(3, 720, { y0: 480, rh: 90, cw: 110 }, [[0, 0], [0, 1], [0, 2]], BLUE, 2), ...bub(3, 720, { y0: 480, rh: 90, cw: 110 }, [[1, 1], [1, 2]], PURPLE, 2),
-    ...bub(3, 720, { y0: 480, rh: 90, cw: 110 }, [[2, 0], [2, 1], [2, 2]], "#475569", 3),
-    ...bub(3, 1420, {}, [[4, 0], [4, 1]], "#475569", 4, 0),
-    ...slot(40, 210, 840, 220, 48, [
-      { text: "$60 \\times 7$: $6 \\times 7 = 42$, then a zero" }, { text: "$60 \\times 7 = 420$", colour: BLUE },
-      { text: "add the carried $20$ to the $420$" }, { text: "$420 + 20 = 440$" }, { text: "$440$ is $44$ tens: write $4$ in the tens and $4$ in the hundreds" },
+    ...bub(3, 720, { y0: 480, rh: 90, cw: 110 }, [[2, 0], [2, 1], [2, 2]], "#475569", 3, 0),
+    ...bub(3, 1420, {}, [[4, 0], [4, 1]], "#475569", 3, 0),
+    ...slot(40, 210, 840, 220, 52, [
+      { text: "the $6$ is in the tens: $60 \\times 7 = 420$", colour: BLUE },
+      { text: "add the carried $2$ tens: $420 + 20 = 440$", colour: PURPLE },
+      { text: "$440$: write $4$ in the tens and $4$ in the hundreds" },
     ]),
     // the small addition: 420 and the carried 20, one under the other
     ...column(["H", "T", "O"], 720, 0, [
@@ -275,9 +276,9 @@ const carryTens = (() => {
     ...column(["H", "T", "O"], 1420, 1, [
       { r: 1, col: 1, s: "2", small: true, colour: PURPLE },
       ...digits(2, "64", n), sign(3), ...digits(3, "7", n),
-      ...digits(4, "8", n), ...digits(4, "44", n, { end: 1, step: 4 }),
+      ...digits(4, "8", n), ...digits(4, "44", n, { end: 1, step: 3 }),
     ], [{ r: 4 }]),
-  ], "Slowly: 60 × 7 = 420 is 6 × 7 = 42 and a zero. The carried 20 is added to it: 420 + 20 = 440, which is 44 tens. The 4 tens go in the tens column and the 4 hundreds in the hundreds column, making 448 with the 8.");
+  ], "The 6 is in the tens, so 60 × 7 = 420. The carried 2 tens (20) is added: 420 + 20 = 440. Write 4 in the tens and 4 in the hundreds, making 448 with the 8.");
 })();
 
 const slides: Slide[] = [

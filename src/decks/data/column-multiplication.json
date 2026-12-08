@@ -3198,7 +3198,7 @@
    "id": "cm-carry-ones-64x7",
    "family": "teach",
    "title": "Carrying, the ones: 64 × 7",
-   "brief": "Slowly: 4 × 7 = 28 is 2 tens and 8 ones. The 8 stays in the ones column. The 20 cannot fit in the ones column, so it moves to the tens column, written small above the 6 so it is added when the tens are done.",
+   "brief": "The 4 is in the ones, so 4 × 7 = 28. The 8 stays in the ones column; the 20 is 2 tens, so the 2 is carried above the 6 and added when the tens are done.",
    "els": [
     {
      "kind": "text",
@@ -3223,7 +3223,7 @@
      "stroke": "#7c3aed99",
      "strokeWidth": 3,
      "step": 1,
-     "hideAt": 3,
+     "hideAt": 2,
      "id": "cm-carry-ones-64x7-2"
     },
     {
@@ -3237,7 +3237,7 @@
      "stroke": "#7c3aed99",
      "strokeWidth": 3,
      "step": 1,
-     "hideAt": 3,
+     "hideAt": 2,
      "id": "cm-carry-ones-64x7-3"
     },
     {
@@ -3250,8 +3250,7 @@
      "fill": "#7c3aed33",
      "stroke": "#7c3aed99",
      "strokeWidth": 3,
-     "step": 3,
-     "hideAt": 4,
+     "step": 2,
      "id": "cm-carry-ones-64x7-4"
     },
     {
@@ -3264,7 +3263,7 @@
      "fill": "#7c3aed33",
      "stroke": "#7c3aed99",
      "strokeWidth": 3,
-     "step": 4,
+     "step": 2,
      "id": "cm-carry-ones-64x7-5"
     },
     {
@@ -3286,8 +3285,8 @@
      "x": 40,
      "y": 400,
      "w": 840,
-     "h": 130,
-     "text": "$4 \\times 7 = 28$",
+     "h": 220,
+     "text": "the $4$ is in the ones: $4 \\times 7 = 28$",
      "size": 54,
      "colour": "#7c3aed",
      "align": "left",
@@ -3302,47 +3301,15 @@
      "x": 40,
      "y": 400,
      "w": 840,
-     "h": 130,
-     "text": "$28 = 20 + 8$",
+     "h": 220,
+     "text": "write the $8$ and carry the $2$ (it is $2$ tens)",
      "size": 54,
      "colour": "#7c3aed",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 2,
-     "hideAt": 3,
      "id": "cm-carry-ones-64x7-8"
-    },
-    {
-     "kind": "text",
-     "x": 40,
-     "y": 400,
-     "w": 840,
-     "h": 130,
-     "text": "write the $8$ in the ones",
-     "size": 54,
-     "colour": "#0f172a",
-     "align": "left",
-     "middle": true,
-     "fixed": true,
-     "step": 3,
-     "hideAt": 4,
-     "id": "cm-carry-ones-64x7-9"
-    },
-    {
-     "kind": "text",
-     "x": 40,
-     "y": 400,
-     "w": 840,
-     "h": 130,
-     "text": "the $20$ is $2$ tens: carry it to the tens",
-     "size": 54,
-     "colour": "#7c3aed",
-     "align": "left",
-     "middle": true,
-     "fixed": true,
-     "step": 4,
-     "id": "cm-carry-ones-64x7-10"
     },
     {
      "kind": "text",
@@ -3356,7 +3323,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-carry-ones-64x7-11"
+     "id": "cm-carry-ones-64x7-9"
     },
     {
      "kind": "text",
@@ -3370,7 +3337,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-carry-ones-64x7-12"
+     "id": "cm-carry-ones-64x7-10"
     },
     {
      "kind": "text",
@@ -3384,7 +3351,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-carry-ones-64x7-13"
+     "id": "cm-carry-ones-64x7-11"
     },
     {
      "kind": "text",
@@ -3397,7 +3364,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-ones-64x7-14"
+     "id": "cm-carry-ones-64x7-12"
     },
     {
      "kind": "text",
@@ -3410,7 +3377,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-ones-64x7-15"
+     "id": "cm-carry-ones-64x7-13"
     },
     {
      "kind": "text",
@@ -3423,7 +3390,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-ones-64x7-16"
+     "id": "cm-carry-ones-64x7-14"
     },
     {
      "kind": "text",
@@ -3436,7 +3403,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-ones-64x7-17"
+     "id": "cm-carry-ones-64x7-15"
     },
     {
      "kind": "text",
@@ -3449,8 +3416,8 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "step": 3,
-     "id": "cm-carry-ones-64x7-18"
+     "step": 2,
+     "id": "cm-carry-ones-64x7-16"
     },
     {
      "kind": "text",
@@ -3463,8 +3430,8 @@
      "colour": "#7c3aed",
      "align": "center",
      "middle": true,
-     "step": 4,
-     "id": "cm-carry-ones-64x7-19"
+     "step": 2,
+     "id": "cm-carry-ones-64x7-17"
     },
     {
      "kind": "line",
@@ -3474,16 +3441,16 @@
      "h": 0,
      "colour": "#0f172a",
      "width": 5,
-     "id": "cm-carry-ones-64x7-20"
+     "id": "cm-carry-ones-64x7-18"
     }
    ],
-   "built": "1dob44c"
+   "built": "4dsjh6"
   },
   {
    "id": "cm-carry-tens-64x7",
    "family": "teach",
    "title": "Carrying, the tens: 64 × 7",
-   "brief": "Slowly: 60 × 7 = 420 is 6 × 7 = 42 and a zero. The carried 20 is added to it: 420 + 20 = 440, which is 44 tens. The 4 tens go in the tens column and the 4 hundreds in the hundreds column, making 448 with the 8.",
+   "brief": "The 6 is in the tens, so 60 × 7 = 420. The carried 2 tens (20) is added: 420 + 20 = 440. Write 4 in the tens and 4 in the hundreds, making 448 with the 8.",
    "els": [
     {
      "kind": "text",
@@ -3536,6 +3503,7 @@
      "stroke": "#7c3aed99",
      "strokeWidth": 3,
      "step": 2,
+     "hideAt": 3,
      "id": "cm-carry-tens-64x7-4"
     },
     {
@@ -3619,7 +3587,6 @@
      "stroke": "#47556999",
      "strokeWidth": 3,
      "step": 3,
-     "hideAt": 4,
      "id": "cm-carry-tens-64x7-10"
     },
     {
@@ -3633,7 +3600,6 @@
      "stroke": "#47556999",
      "strokeWidth": 3,
      "step": 3,
-     "hideAt": 4,
      "id": "cm-carry-tens-64x7-11"
     },
     {
@@ -3647,7 +3613,6 @@
      "stroke": "#47556999",
      "strokeWidth": 3,
      "step": 3,
-     "hideAt": 4,
      "id": "cm-carry-tens-64x7-12"
     },
     {
@@ -3660,7 +3625,7 @@
      "fill": "#47556933",
      "stroke": "#47556999",
      "strokeWidth": 3,
-     "step": 4,
+     "step": 3,
      "id": "cm-carry-tens-64x7-13"
     },
     {
@@ -3673,7 +3638,7 @@
      "fill": "#47556933",
      "stroke": "#47556999",
      "strokeWidth": 3,
-     "step": 4,
+     "step": 3,
      "id": "cm-carry-tens-64x7-14"
     },
     {
@@ -3682,9 +3647,9 @@
      "y": 210,
      "w": 840,
      "h": 220,
-     "text": "$60 \\times 7$: $6 \\times 7 = 42$, then a zero",
-     "size": 48,
-     "colour": "#0f172a",
+     "text": "the $6$ is in the tens: $60 \\times 7 = 420$",
+     "size": 52,
+     "colour": "#1d4ed8",
      "align": "left",
      "middle": true,
      "fixed": true,
@@ -3697,9 +3662,9 @@
      "y": 210,
      "w": 840,
      "h": 220,
-     "text": "$60 \\times 7 = 420$",
-     "size": 48,
-     "colour": "#1d4ed8",
+     "text": "add the carried $2$ tens: $420 + 20 = 440$",
+     "size": 52,
+     "colour": "#7c3aed",
      "align": "left",
      "middle": true,
      "fixed": true,
@@ -3713,46 +3678,14 @@
      "y": 210,
      "w": 840,
      "h": 220,
-     "text": "add the carried $20$ to the $420$",
-     "size": 48,
+     "text": "$440$: write $4$ in the tens and $4$ in the hundreds",
+     "size": 52,
      "colour": "#0f172a",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 2,
-     "hideAt": 3,
      "id": "cm-carry-tens-64x7-17"
-    },
-    {
-     "kind": "text",
-     "x": 40,
-     "y": 210,
-     "w": 840,
-     "h": 220,
-     "text": "$420 + 20 = 440$",
-     "size": 48,
-     "colour": "#0f172a",
-     "align": "left",
-     "middle": true,
-     "fixed": true,
-     "step": 3,
-     "hideAt": 4,
-     "id": "cm-carry-tens-64x7-18"
-    },
-    {
-     "kind": "text",
-     "x": 40,
-     "y": 210,
-     "w": 840,
-     "h": 220,
-     "text": "$440$ is $44$ tens: write $4$ in the tens and $4$ in the hundreds",
-     "size": 48,
-     "colour": "#0f172a",
-     "align": "left",
-     "middle": true,
-     "fixed": true,
-     "step": 4,
-     "id": "cm-carry-tens-64x7-19"
     },
     {
      "kind": "text",
@@ -3766,7 +3699,7 @@
      "align": "center",
      "middle": true,
      "step": 2,
-     "id": "cm-carry-tens-64x7-20"
+     "id": "cm-carry-tens-64x7-18"
     },
     {
      "kind": "text",
@@ -3780,7 +3713,7 @@
      "align": "center",
      "middle": true,
      "step": 2,
-     "id": "cm-carry-tens-64x7-21"
+     "id": "cm-carry-tens-64x7-19"
     },
     {
      "kind": "text",
@@ -3794,7 +3727,7 @@
      "align": "center",
      "middle": true,
      "step": 2,
-     "id": "cm-carry-tens-64x7-22"
+     "id": "cm-carry-tens-64x7-20"
     },
     {
      "kind": "text",
@@ -3808,7 +3741,7 @@
      "align": "center",
      "middle": true,
      "step": 2,
-     "id": "cm-carry-tens-64x7-23"
+     "id": "cm-carry-tens-64x7-21"
     },
     {
      "kind": "text",
@@ -3822,7 +3755,7 @@
      "align": "center",
      "middle": true,
      "step": 2,
-     "id": "cm-carry-tens-64x7-24"
+     "id": "cm-carry-tens-64x7-22"
     },
     {
      "kind": "text",
@@ -3836,7 +3769,7 @@
      "align": "center",
      "middle": true,
      "step": 2,
-     "id": "cm-carry-tens-64x7-25"
+     "id": "cm-carry-tens-64x7-23"
     },
     {
      "kind": "text",
@@ -3850,7 +3783,7 @@
      "align": "center",
      "middle": true,
      "step": 3,
-     "id": "cm-carry-tens-64x7-26"
+     "id": "cm-carry-tens-64x7-24"
     },
     {
      "kind": "text",
@@ -3864,7 +3797,7 @@
      "align": "center",
      "middle": true,
      "step": 3,
-     "id": "cm-carry-tens-64x7-27"
+     "id": "cm-carry-tens-64x7-25"
     },
     {
      "kind": "text",
@@ -3878,7 +3811,7 @@
      "align": "center",
      "middle": true,
      "step": 3,
-     "id": "cm-carry-tens-64x7-28"
+     "id": "cm-carry-tens-64x7-26"
     },
     {
      "kind": "line",
@@ -3889,7 +3822,7 @@
      "colour": "#0f172a",
      "width": 5,
      "step": 3,
-     "id": "cm-carry-tens-64x7-29"
+     "id": "cm-carry-tens-64x7-27"
     },
     {
      "kind": "text",
@@ -3903,7 +3836,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-carry-tens-64x7-30"
+     "id": "cm-carry-tens-64x7-28"
     },
     {
      "kind": "text",
@@ -3917,7 +3850,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-carry-tens-64x7-31"
+     "id": "cm-carry-tens-64x7-29"
     },
     {
      "kind": "text",
@@ -3931,7 +3864,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-carry-tens-64x7-32"
+     "id": "cm-carry-tens-64x7-30"
     },
     {
      "kind": "text",
@@ -3944,7 +3877,7 @@
      "colour": "#7c3aed",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-tens-64x7-33"
+     "id": "cm-carry-tens-64x7-31"
     },
     {
      "kind": "text",
@@ -3957,7 +3890,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-tens-64x7-34"
+     "id": "cm-carry-tens-64x7-32"
     },
     {
      "kind": "text",
@@ -3970,7 +3903,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-tens-64x7-35"
+     "id": "cm-carry-tens-64x7-33"
     },
     {
      "kind": "text",
@@ -3983,7 +3916,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-tens-64x7-36"
+     "id": "cm-carry-tens-64x7-34"
     },
     {
      "kind": "text",
@@ -3996,7 +3929,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-tens-64x7-37"
+     "id": "cm-carry-tens-64x7-35"
     },
     {
      "kind": "text",
@@ -4009,7 +3942,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-tens-64x7-38"
+     "id": "cm-carry-tens-64x7-36"
     },
     {
      "kind": "text",
@@ -4022,8 +3955,8 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "step": 4,
-     "id": "cm-carry-tens-64x7-39"
+     "step": 3,
+     "id": "cm-carry-tens-64x7-37"
     },
     {
      "kind": "text",
@@ -4036,8 +3969,8 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "step": 4,
-     "id": "cm-carry-tens-64x7-40"
+     "step": 3,
+     "id": "cm-carry-tens-64x7-38"
     },
     {
      "kind": "line",
@@ -4047,10 +3980,10 @@
      "h": 0,
      "colour": "#0f172a",
      "width": 5,
-     "id": "cm-carry-tens-64x7-41"
+     "id": "cm-carry-tens-64x7-39"
     }
    ],
-   "built": "hk4ajn"
+   "built": "p0n2ky"
   },
   {
    "id": "cm-whiteboards",

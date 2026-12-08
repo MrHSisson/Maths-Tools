@@ -44,6 +44,8 @@ Notes: Claude Code — column multiplication deck (not yet in the planner Build 
 
 **Later pass (Harry's review: circles, cleaner).** The translucent highlights are now one round circle per digit being used (a smaller one over a carried digit), not ovals around a row, and the solid tinted rectangles are gone. Captions that explain a step now take over from each other in one place (`hideAt`) instead of stacking down the slide. The layout checks (`scripts/deckLayoutSmoke.mjs`, `src/decks/layoutAudit.ts`) no longer count two texts as overlapping when one goes away on a click before the other arrives.
 
+**Carrying simplified (Harry's review).** The two carrying slides drop the "6 × 7 = 42, then a zero" steps. Circle the digits being multiplied, say where they sit ("the 6 is in the tens: 60 × 7 = 420"), then add the carried 2 tens (420 + 20 = 440) and write 4 and 4. Elements with `hideAt` now fade in and out (0.3 s) instead of switching.
+
 ## 2026-12-06 — Trig modelling deck: all-parts slides and support questions
 
 - Every multi-part question in the modelling half of `trig-modelling-1` now has a slide before its solutions showing the whole question with every part on display (the diagram questions already had this as their first slide). New kit helper `overview` in `specs/decks/textbookLesson.ts`.

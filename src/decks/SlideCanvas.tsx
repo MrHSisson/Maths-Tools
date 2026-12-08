@@ -898,7 +898,7 @@ export function SlideCanvas({ slide, scale, turned = false, live = false, fills,
           if (live && (el.kind === "shape" || el.kind === "image") && el.movable) {
             return <MovablePiece key={el.id} el={el} scale={scale} turned={turned} concealed={concealed} raise={() => ++pieceOrder.current}>{content}</MovablePiece>;
           }
-          return <div key={el.id} style={{ ...placeStyle(el), pointerEvents: live ? "auto" : "none", visibility: concealed ? "hidden" : undefined }}>{content}</div>;
+          return <div key={el.id} style={{ ...placeStyle(el), pointerEvents: live && !concealed ? "auto" : "none", ...(el.hideAt !== undefined ? { opacity: concealed ? 0 : 1, transition: "opacity 0.3s ease" } : { visibility: concealed ? "hidden" : undefined }) }}>{content}</div>;
         })}
         {children}
       </div>
