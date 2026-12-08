@@ -213,22 +213,22 @@ const collapse23 = (() => {
 const compact23 = (() => {
   const n = 4;
   const steps = [
-    ["$4 \\times 3 = 12$: write the $2$, carry the $1$ ten", PURPLE], ["$4 \\times 2$ tens $= 8$ tens, plus $1$ ten is $9$ tens", PURPLE],
-    ["$\\times 30$ is $\\times 3$ then $\\times 10$: the $0$ holds the ones", BLUE], ["$3 \\times 3 = 9$: in the tens, because of the $0$", BLUE],
-    ["$3 \\times 2 = 6$: in the hundreds", BLUE], ["$92 + 690 = 782$", "#0f172a"],
+    ["$3 \\times 4 = 12$: write the $2$ and carry the $1$ ten", PURPLE], ["the $2$ is in the tens: $20 \\times 4 = 80$, plus the carried $10$ is $90$, so write $9$", PURPLE],
+    ["the $3$ of $34$ is in the tens: put a $0$ in the ones", BLUE], ["$3 \\times 3 = 9$: it is in the tens, so write $9$", BLUE],
+    ["$2 \\times 3 = 6$: it is in the hundreds, so write $6$", BLUE], ["$92 + 690 = 782$", "#0f172a"],
   ] as const;
   const o: Opts = {};
   const at = (cells: [number, number, boolean?][], c: string, st: number, hide?: number) => bub(n, 1420, o, cells, c, st, hide);
   return makeSlide(`${P}-compact-23x34`, "teach", "Column method: 23 × 34", [
     ...titleEls("Column method: 23 × 34"),
     // what each click works on: the two digits multiplied (and a carry), and the digit it gives
-    ...at([[2, 3], [3, 3]], PURPLE, 1), ...at([[4, 3]], PURPLE, 1), ...at([[1, 2, true]], PURPLE, 1),
-    ...at([[2, 2]], PURPLE, 2), ...at([[3, 3]], PURPLE, 2), ...at([[1, 2, true]], PURPLE, 2), ...at([[4, 2]], PURPLE, 2),
+    ...at([[2, 3], [3, 3]], PURPLE, 1), ...at([[4, 3]], PURPLE, 1), ...at([[1, 2, true]], PURPLE, 1, 3),
+    ...at([[2, 2]], PURPLE, 2), ...at([[3, 3]], PURPLE, 2), ...at([[4, 2]], PURPLE, 2),
     ...at([[5, 3]], BLUE, 3),
     ...at([[2, 3]], BLUE, 4), ...at([[3, 2]], BLUE, 4), ...at([[5, 2]], BLUE, 4),
     ...at([[2, 2], [3, 2]], BLUE, 5), ...at([[5, 1]], BLUE, 5),
     ...at([[4, 2], [4, 3]], PURPLE, 6, 0), ...at([[5, 1], [5, 2], [5, 3]], BLUE, 6, 0), ...at([[6, 1], [6, 2], [6, 3]], "#475569", 6, 0),
-    ...slot(40, 330, 840, 220, 46, steps.map(([text, colour]) => ({ text, colour })), 1),
+    ...slot(40, 330, 860, 220, 42, steps.map(([text, colour]) => ({ text, colour })), 1),
     ...column(["Th", "H", "T", "O"], 1420, 0.3, [
       { r: 1, col: 2, s: "1", small: true, colour: PURPLE, step: 1 },
       ...digits(2, "23", n), sign(3), ...digits(3, "34", n),
