@@ -2170,7 +2170,7 @@
    "description": "Class bingo for A-level revision: the board of 25 answers pools from any of the three decks (AS Pure, A2 Pure, Statistics and Mechanics) and either level; students pick 9, you ask the questions, and Check bingo verifies a claim",
    "category": "A-Level Games",
    "subject": "A-Level",
-   "enabled": false,
+   "enabled": true,
    "file": "src/tools/Interactive/ALevelBingo.tsx",
    "kind": "tool",
    "shell": "Standalone",
