@@ -17,7 +17,7 @@
 3. **Rows or columns?** Lesson 1 puts the first number down the side, so 23 × 14 has 23 split down the side and 14 across the top. The column method multiplies 23 by 4 and then by 10, so its two lines are the grid's **columns** (the 4 column and the 10 column), not its rows. Recommendation: keep the lesson-1 grid and say "column of the grid" (it is the same fact; turning the grid would break lesson 1's convention). Say if you would rather have rows, which means writing the sum 14 × 23 with 14 down the side.
 4. **Starter numbers.** 23 × 14 as you suggested. The product was never asked in lesson 1, but each number was seen there (23 × 18, 14 × 253), and `assertFreshNumbers` only checks within one deck, so this is a judgement. Recommendation: keep 23 × 14. If you would rather no number repeats, 29 × 17 = 493 is fully fresh (29 × 7 = 203, 29 × 10 = 290).
 
-## Flow → slides (13) — revised 2026-12-08 after Harry's steer
+## Flow → slides (14) — revised 2026-12-08 after Harry's steer
 
 **Spine (Harry, 2026-12-08):** the worked example is **45 × 32** (no 1s). Think of the multiplier as a two-part partition: 45 × 32 = 45 × 30 + 45 × 2. Then 45 × 2 is 2 × 5 and 2 × 40: 2 × 5 = 10, so write the 0 and carry the 1; 2 × 40 = 80, so there is a 0 in the ones column that we do not need to think about, and the 8 goes in the tens column (with the carried 1: 9). 45 × 30 is 45 × 3 with the place-holder 0, and the two lines are added to give 1440.
 
