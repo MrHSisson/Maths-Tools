@@ -27,19 +27,21 @@
 |---|---|---|---|
 | 1-2 | Title, objective | "Column method"; set out short and long multiplication, say where each product's digits go, explain the zero and carrying | |
 | 3 | Starter: 23 × 14 | Whiteboards: partition and grid (retrieval, no scaffold); 322 | answer on a click |
-| 4 | Partitioning: 45 × 32 | Maths only: 45 × 32 = (45 × 30) + (45 × 2), blue for the 30 part, purple for the 2 part | one line per click |
-| 5 | Place value of a product | Maths only, a small table. Ones × ones: 2 × 5 = 10 (ones, and a ten). Ones × tens: 2 × 40 = 80, 3 × 40 = 120 (always a tens number or more: the ones digit is 0). Ones × hundreds: 2 × 300 = 600, 4 × 300 = 1200 (always hundreds or more: ones and tens digits are 0). The rule on the last click | row per click, then the rule |
-| 6 | The two parts: 45 × 2 | 45 × 2 = (2 × 5) + (2 × 40) = 10 + 80 = 90. Then, in the column: 2 × 5 = 10, write 0, carry 1; 2 × 40 = 80: the ones is 0 and already used, so the 8 goes in the tens column, plus the carried 1 = 9 | one step per click |
-| 7 | The tens part: 45 × 30 | 45 × 30 = 45 × 3 × 10: the place-holder 0 holds the ones column; 3 × 5 = 15 (write 5, carry 1), 3 × 40 = 120 (the 2 in the tens column, the 1 in the hundreds), 135, then × 10 = 1350 | one step per click |
-| 8 | Column method: 45 × 32 | The finished column sum: 90 (purple), 1350 (blue, with its 0), added = 1440; grid beside it with its two columns (30 and 2) highlighted to match the lines | line, zero, line, total |
-| 9 | Link back: 23 × 14 | The starter's grid beside its column sum: each digit step is a box, each line a grid column | together |
-| 10 | Short multiplication: 241 × 3 | One digit multiplier: a single line, each digit step a box (600, 120, 3); the place-value rule again (3 × 40 ends in 0, so it lands in the tens column) | digit by digit |
-| 11 | Carrying is partitioning: 64 × 7 | 7 × 4 = 28 = 20 + 8: write 8, carry the 2 tens; 7 × 60 = 420 (a hundreds and tens number); beside it 420 + 28 = 448 | carry on a click |
-| 12 | Whiteboards | Four questions in columns | |
+| 4 | Short multiplication: 64 × 7 (headers **T O**) | The first column sum, one line. 7 × 4 = 28: ones × ones, but 28 is 2 tens and 8 ones, so write 8 and carry the 2 tens. 7 × 60 = 420: a digit times tens is tens or more, so the ones digit is 0 and the 4 goes in the hundreds. Beside it the partition 7 × 60 + 7 × 4 = 420 + 28 = 448 | each step on a click |
+| 5 | Place value of a product | Maths only, small table: ones × ones (2 × 5 = 10), ones × tens (2 × 40 = 80, 3 × 40 = 120: always tens or more, ones digit 0), ones × hundreds (2 × 300 = 600, 4 × 300 = 1200: always hundreds or more). The rule on the last click | row per click, then the rule |
+| 6 | Short multiplication: 241 × 3 (headers **H T O**) | Same set-out with a hundreds column: 3 × 1 = 3, 3 × 40 = 120, 3 × 200 = 600, each landing where its place value says; the grid row beside it (600, 120, 3) | digit by digit |
+| 7 | Partitioning: 45 × 32 | Maths only: 45 × 32 = (45 × 30) + (45 × 2), blue for the 30 part, purple for the 2 part | one line per click |
+| 8 | The 2 part: 45 × 2 (headers **T O**) | (2 × 5) + (2 × 40) = 10 + 80 = 90. In the column: 2 × 5 = 10, write 0, carry 1; 2 × 40 = 80, the ones is already 0, so the 8 goes in the tens column, plus the carried 1 = 9 | one step per click |
+| 9 | The 30 part: 45 × 30 (headers **Th H T O**, fainter) | 45 × 30 = 45 × 3 × 10: the place-holder 0 holds the ones column; 3 × 5 = 15 (write 5, carry 1), 3 × 40 = 120 (the 2 in the tens column, the 1 in the hundreds) → 135, then × 10 = 1350 | one step per click |
+| 10 | Column method: 45 × 32 (headers faded off) | The finished column sum: 90 (purple), 1350 (blue, with its 0), added = 1440; the grid beside it with its two columns (30 and 2) highlighted to match the lines | line, zero, line, total |
+| 11 | Link back: 23 × 14 (no headers) | The starter's grid beside its column sum: each digit step is a box, each line a grid column | together |
+| 12 | Whiteboards | Four questions in columns, no headers, no scaffold | |
 | 13 | Book work | Six questions, 3 × 2, no scaffold | answers on demand |
 | 14 | Summary | The partition, the place-value rule (tens × digit is tens or more), the zero is "× 10", carrying is partitioning, boxes and columns | |
 
-Slides 4 to 11 are worked: maths only, Harry talks through (with a "carry" hint in the column only where a carry happens). The old 34 × 26 slide is dropped: 45 × 32 and 64 × 7 already show a carry in each line. Units line first in the column; the partition on slide 4 is written tens part first, as Harry wrote it. If the hour runs long, slide 9 can go.
+**Place-value headers, then fading (Harry):** the column sum starts with place-value column headers (T O, then H T O, then Th H T O in a lighter grey), the headers fade across slides 4 to 10, and they are gone by the link slide and the whiteboards. They are the first row of the same KaTeX array, so they cost nothing in alignment (this is also why decision 1 needs no new piece).
+
+Slides 4 to 11 are worked (slide 5 is the place-value rule): maths only, Harry talks through (with a "carry" hint in the column only where a carry happens). Units line first in the column; the partition on slide 4 is written tens part first, as Harry wrote it. If the hour runs long, slide 11 can go.
 
 ## Fresh-number table
 
