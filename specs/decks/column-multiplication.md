@@ -4,7 +4,7 @@
 
 **Class / year:** Year 7, top set, no calculators · **Length:** one hour, practice kept light.
 
-**Objective:** pupils can set out and complete short (one digit by two or three digits) and long (two digit by two digit) multiplication in columns, and say where each part of the column method sits in the grid they already know.
+**Objective:** pupils can set out and complete short (one digit by two or three digits) and long (two digit by two digit) multiplication in columns, and say where each part of the column method sits in the partition they already know.
 
 **Aim:** column multiplication is the same partitioning laid out compactly. Each column slide is built from the partition on the slide before it: every digit-by-digit multiplication in the column is one of the multiplications in the partition, and every line of the column is one part of the partition added up. **No grid method in this lesson (Harry, 2026-12-08).** Lesson 1's grid is not revisited.
 
