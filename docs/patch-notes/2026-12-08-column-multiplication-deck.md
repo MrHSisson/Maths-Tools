@@ -10,3 +10,5 @@ Strand: Maths
 
 Agent: Claude Code
 Notes: Claude Code — column multiplication deck (not yet in the planner Build Log)
+
+**Later pass (Harry's review: circles, cleaner).** The translucent highlights are now one round circle per digit being used (a smaller one over a carried digit), not ovals around a row, and the solid tinted rectangles are gone. Captions that explain a step now take over from each other in one place (`hideAt`) instead of stacking down the slide. The layout checks (`scripts/deckLayoutSmoke.mjs`, `src/decks/layoutAudit.ts`) no longer count two texts as overlapping when one goes away on a click before the other arrives.

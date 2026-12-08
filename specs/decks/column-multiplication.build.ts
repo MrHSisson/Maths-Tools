@@ -72,21 +72,22 @@ const digits = (r: number, s: string, nCols: number, o: { end?: number; step?: n
 const sign = (r: number): Item => ({ r, col: -1, s: "\\times" });
 
 
-/** A translucent bubble over the digits being worked on. `cells` are `[row, column]` pairs of the column grid (`n` columns, ones column centred on `x`, same options as `column`);
- *  the bubble is the smallest rounded box round them. It shows on click `step` and goes on click `hideAt` (default the next click; 0 keeps it). */
-const bub = (n: number, x: number, o: Opts, cells: [number, number][], hex: string, step: number, hideAt = step + 1) => {
-  const cw = o.cw ?? 120, rh = o.rh ?? 96, y0 = o.y0 ?? 170;
-  const rs = cells.map((c) => c[0]), cs = cells.map((c) => c[1]);
-  const r0 = Math.min(...rs), r1 = Math.max(...rs), c0 = Math.min(...cs), c1 = Math.max(...cs);
-  const w = (c1 - c0 + 1) * cw - cw * 0.3, h = (r1 - r0 + 1) * rh - rh * 0.22;
-  return { kind: "shape", shape: "rect", x: x - (n - 1 - c0) * cw - cw / 2 + cw * 0.15, y: y0 + r0 * rh + rh * 0.11, w, h, fill: `${hex}38`, stroke: `${hex}99`, strokeWidth: 3, radius: Math.min(w, h) / 2, step, ...(hideAt ? { hideAt } : {}) } as never;
-};
+/** Translucent circles over the digits being worked on: one round circle per cell. `cells` are `[row, column]` (a third `true` for a small carry digit) in the column grid (`n` columns,
+ *  ones column centred on `x`, same options as `column`). It shows on click `step` and goes on click `hideAt` (default the next click; 0 keeps it). */
+const bub = (n: number, x: number, o: Opts, cells: [number, number, boolean?][], hex: string, step: number, hideAt = step + 1) =>
+  cells.map(([r, c, small]) => {
+    const cw = o.cw ?? 120, rh = o.rh ?? 96, y0 = o.y0 ?? 170, d = (small ? 0.58 : 0.86) * Math.min(cw, rh);
+    return { kind: "shape", shape: "ellipse", x: x - (n - 1 - c) * cw - d / 2, y: y0 + r * rh + rh / 2 + (small ? 8 : 0) - d / 2, w: d, h: d, fill: `${hex}33`, stroke: `${hex}99`, strokeWidth: 3, step, ...(hideAt ? { hideAt } : {}) } as never;
+  });
+/** Lines of working in one place on the slide: each takes over from the one before (the last stays). The first appears on click `from` (0: with the slide). */
+const slot = (x: number, y: number, w: number, h: number, size: number, items: { text: string; colour?: string }[], from = 0) =>
+  items.map((it, i) => t(x, y, w, h, it.text, size, { align: "left", middle: true, fixed: true, ...(it.colour ? { colour: it.colour } : {}), ...(from + i > 0 ? { step: from + i } : {}), ...(i < items.length - 1 ? { hideAt: from + i + 1 } : {}) }));
 
 /** A line of working at the left, level with a row of the column (`r`), on the same click. */
 const side = (text: string, r: number, o: { step?: number; colour?: string; y0?: number; rh?: number; size?: number } = {}) =>
   t(40, (o.y0 ?? 170) + r * (o.rh ?? 96), 840, o.rh ?? 96, text, o.size ?? 50, { align: "left", middle: true, fixed: true, ...(o.colour ? { colour: o.colour } : {}), ...(o.step ? { step: o.step } : {}) });
 /** A small caption under a column, one per click (`i` places it). */
-const note = (text: string, step: number, colour: string, x: number, y: number, w = 700) => t(x, y, w, 56, text, 36, { align: "center", middle: true, colour, step, fixed: true });
+const note = (text: string, step: number, colour: string, x: number, y: number, w = 700, hideAt?: number) => t(x, y, w, 56, text, 36, { align: "center", middle: true, colour, step, fixed: true, ...(hideAt ? { hideAt } : {}) });
 
 /** A worked chain of maths lines (as in lesson 1): each row is one click, the first is there when the slide opens. */
 const chain = (id: string, title: string, rows: string[], brief: string, ys: number[]): Slide =>
@@ -99,9 +100,6 @@ const chain = (id: string, title: string, rows: string[], brief: string, ys: num
 /** Left-aligned lines of working, one per click (the first is there when the slide opens), level with `y0 + i * pitch`. */
 const lines = (rows: string[], o: { y0?: number; pitch?: number; size?: number; w?: number; colours?: (string | undefined)[] } = {}) =>
   rows.map((r, i) => t(40, (o.y0 ?? 230) + i * (o.pitch ?? 110), o.w ?? 840, o.pitch ?? 110, r, o.size ?? 56, { align: "left", middle: true, fixed: true, ...(o.colours?.[i] ? { colour: o.colours[i] } : {}), ...(i > 0 ? { step: i } : {}) }));
-const TINT_P = "#7c3aed33", TINT_B = "#1d4ed833";   // translucent purple and blue over the pieces they belong to
-const tint = (x: number, y: number, w: number, h: number, fill: string, step: number) => ({ kind: "shape", shape: "rect", x, y, w, h, fill, stroke: fill, strokeWidth: 0, radius: 12, step } as never);
-
 const part23 = chain(`${P}-partition-23x34`, "Partitioning: 23 × 34", [
   `$23 \\times 34 = (20 \\times 34) + (3 \\times 34)$`,
   `$20 \\times 34 = ${B("(20 \\times 30)")} + ${V("(20 \\times 4)")}$`,
@@ -118,7 +116,7 @@ function zerosSlide(id: string, title: string, a: number, b: number, rowsText: s
   return makeSlide(id, "teach", title, [
     ...titleEls(title),
     ...lines(rowsText, { y0: 220, pitch: 120, size: 50 }),
-    bub(n, 1420, o, [[1, 2]], BLUE, 4), bub(n, 1420, o, result.split("").map((_, i) => [2, n - result.length + i] as [number, number]), BLUE, 5, 0),
+    ...bub(n, 1420, o, [[1, 2]], BLUE, 4), ...bub(n, 1420, o, result.split("").map((_, i) => [2, n - result.length + i] as [number, number]), BLUE, 5, 0),
     ...column(["H", "T", "O"], 1420, 1, [
       ...digits(1, digitsProduct, n, { step: 4, colour: "#64748b" }),
       ...digits(2, result, n, { step: 5, colour: BLUE }),
@@ -159,7 +157,7 @@ const every23 = (() => {
   const els: Slide["elements"] = [], items: Item[] = [];
   // the digits each piece multiplies: [row, column] in the 4-column grid (top number row 1, multiplier row 2), and where its answer digits sit
   const used: [number, number][][][] = [[[[1, 3], [2, 3]]], [[[1, 2]], [[2, 3]]], [[[1, 3]], [[2, 2]]], [[[1, 2], [2, 2]]]];
-  const bubbleAt = (cells: [number, number][], c: string, st: number) => els.push(bub(n, 1420, o, cells, c, st));
+  const bubbleAt = (cells: [number, number][], c: string, st: number) => els.push(...bub(n, 1420, o, cells, c, st));
   pieces.forEach((pc, i) => {
     const r = 3 + i;
     if (!pc.full) {   // 3 × 4: no zeros, one click
@@ -194,7 +192,7 @@ const collapse23 = (() => {
   const n = 4, o = { rh: 80, size: 64, y0: 165 };
   return makeSlide(`${P}-collapse-23x34`, "teach", "Column method, collapsed: 23 × 34", [
     ...titleEls("Column method, collapsed: 23 × 34"),
-    tint(110, 165 + 3 * 80 + 6, 610, 2 * 80 - 8, TINT_P, 1), tint(110, 165 + 5 * 80 + 6, 610, 2 * 80 - 8, TINT_B, 3),
+    ...bub(4, 640, o, [[3, 2], [3, 3], [4, 2], [4, 3]], PURPLE, 1, 0), ...bub(4, 640, o, [[5, 2], [5, 3], [6, 1], [6, 2], [6, 3]], BLUE, 3, 0),
     ...column(["Th", "H", "T", "O"], 640, 0.6, [
       ...digits(1, "23", n), sign(2), ...digits(2, "34", n),
       ...digits(3, "12", n, { colour: PURPLE }), ...digits(4, "80", n, { colour: PURPLE }), ...digits(5, "90", n, { colour: BLUE }), ...digits(6, "600", n, { colour: BLUE }), ...digits(7, "782", n),
@@ -203,11 +201,11 @@ const collapse23 = (() => {
       ...digits(1, "23", n), sign(2), ...digits(2, "34", n),
       ...digits(3, "92", n, { step: 2, colour: PURPLE }), ...digits(4, "690", n, { step: 4, colour: BLUE }), ...digits(5, "782", n, { step: 5 }),
     ], [{ r: 3 }, { r: 5, step: 5 }], o),
-    bub(4, 1480, o, [[3, 2], [3, 3]], PURPLE, 2, 0), bub(4, 1480, o, [[4, 1], [4, 2], [4, 3]], BLUE, 4, 0),
-    note("the pieces from the $4$: $12 + 80$", 1, PURPLE, 880, 670, 680),
-    note("$12 + 80 = 92 = 23 \\times 4$", 2, PURPLE, 880, 725, 680),
-    note("the pieces from the $30$: $90 + 600$", 3, BLUE, 880, 780, 680),
-    note("$90 + 600 = 690 = 23 \\times 30$", 4, BLUE, 880, 835, 680),
+    ...bub(4, 1480, o, [[3, 2], [3, 3]], PURPLE, 2, 0), ...bub(4, 1480, o, [[4, 1], [4, 2], [4, 3]], BLUE, 4, 0),
+    note("the pieces from the $4$: $12 + 80$", 1, PURPLE, 880, 690, 680, 2),
+    note("$12 + 80 = 92 = 23 \\times 4$", 2, PURPLE, 880, 690, 680),
+    note("the pieces from the $30$: $90 + 600$", 3, BLUE, 880, 770, 680, 4),
+    note("$90 + 600 = 690 = 23 \\times 30$", 4, BLUE, 880, 770, 680),
   ], "The four rows fold into two by regrouping: the two pieces that came from the 4 together, and the two that came from the 30 together. 12 + 80 is every piece from the 4, which is just 23 × 4 = 92; 90 + 600 is every piece from the 30, which is 23 × 30 = 690. Then 92 + 690 = 782.");
 })();
 
@@ -220,17 +218,17 @@ const compact23 = (() => {
     ["$3 \\times 2 = 6$: in the hundreds", BLUE], ["$92 + 690 = 782$", "#0f172a"],
   ] as const;
   const o: Opts = {};
-  const at = (cells: [number, number][], c: string, st: number, hide?: number) => bub(n, 1420, o, cells, c, st, hide);
+  const at = (cells: [number, number, boolean?][], c: string, st: number, hide?: number) => bub(n, 1420, o, cells, c, st, hide);
   return makeSlide(`${P}-compact-23x34`, "teach", "Column method: 23 × 34", [
     ...titleEls("Column method: 23 × 34"),
     // what each click works on: the two digits multiplied (and a carry), and the digit it gives
-    at([[2, 3], [3, 3]], PURPLE, 1), at([[4, 3]], PURPLE, 1), at([[1, 2]], PURPLE, 1),
-    at([[2, 2]], PURPLE, 2), at([[3, 3]], PURPLE, 2), at([[1, 2]], PURPLE, 2), at([[4, 2]], PURPLE, 2),
-    at([[5, 3]], BLUE, 3),
-    at([[2, 3]], BLUE, 4), at([[3, 2]], BLUE, 4), at([[5, 2]], BLUE, 4),
-    at([[2, 2], [3, 2]], BLUE, 5), at([[5, 1]], BLUE, 5),
-    at([[4, 2], [4, 3]], PURPLE, 6, 0), at([[5, 1], [5, 2], [5, 3]], BLUE, 6, 0), at([[6, 1], [6, 2], [6, 3]], "#475569", 6, 0),
-    ...steps.map(([text, colour], i) => t(40, 230 + i * 100, 840, 90, text, 40, { align: "left", middle: true, fixed: true, colour, step: i + 1 })),
+    ...at([[2, 3], [3, 3]], PURPLE, 1), ...at([[4, 3]], PURPLE, 1), ...at([[1, 2, true]], PURPLE, 1),
+    ...at([[2, 2]], PURPLE, 2), ...at([[3, 3]], PURPLE, 2), ...at([[1, 2, true]], PURPLE, 2), ...at([[4, 2]], PURPLE, 2),
+    ...at([[5, 3]], BLUE, 3),
+    ...at([[2, 3]], BLUE, 4), ...at([[3, 2]], BLUE, 4), ...at([[5, 2]], BLUE, 4),
+    ...at([[2, 2], [3, 2]], BLUE, 5), ...at([[5, 1]], BLUE, 5),
+    ...at([[4, 2], [4, 3]], PURPLE, 6, 0), ...at([[5, 1], [5, 2], [5, 3]], BLUE, 6, 0), ...at([[6, 1], [6, 2], [6, 3]], "#475569", 6, 0),
+    ...slot(40, 330, 840, 220, 46, steps.map(([text, colour]) => ({ text, colour })), 1),
     ...column(["Th", "H", "T", "O"], 1420, 0.3, [
       { r: 1, col: 2, s: "1", small: true, colour: PURPLE, step: 1 },
       ...digits(2, "23", n), sign(3), ...digits(3, "34", n),
@@ -246,9 +244,9 @@ const carryOnes = (() => {
   const n = 3;
   return makeSlide(`${P}-carry-ones-64x7`, "teach", "Carrying, the ones: 64 × 7", [
     ...titleEls("Carrying, the ones: 64 × 7"),
-    tint(30, 340, 580, 110, TINT_P, 1),
-    bub(3, 1420, {}, [[2, 2], [3, 2]], PURPLE, 1), bub(3, 1420, {}, [[4, 2]], PURPLE, 3), bub(3, 1420, {}, [[1, 1]], PURPLE, 4, 0),
-    ...lines(["$64 \\times 7 = (60 \\times 7) + (4 \\times 7)$", `$4 \\times 7 = ${V("28")}$`, `$28 = ${V("20")} + 8$`, "write the $8$ in the ones", `the $${V("20")}$ is $2$ tens: carry it to the tens`], { y0: 220, pitch: 120, size: 48 }),
+    ...bub(3, 1420, {}, [[2, 2], [3, 2]], PURPLE, 1, 3), ...bub(3, 1420, {}, [[4, 2]], PURPLE, 3), ...bub(3, 1420, {}, [[1, 1, true]], PURPLE, 4, 0),
+    t(40, 220, 840, 110, "$64 \\times 7 = (60 \\times 7) + (4 \\times 7)$", 48, { align: "left", middle: true, fixed: true }),
+    ...slot(40, 400, 840, 130, 54, [{ text: "$4 \\times 7 = 28$", colour: PURPLE }, { text: "$28 = 20 + 8$", colour: PURPLE }, { text: "write the $8$ in the ones" }, { text: "the $20$ is $2$ tens: carry it to the tens", colour: PURPLE }], 1),
     ...column(["H", "T", "O"], 1420, 1, [
       ...digits(2, "64", n), sign(3), ...digits(3, "7", n),
       ...digits(4, "8", n, { step: 3 }), { r: 1, col: 1, s: "2", small: true, colour: PURPLE, step: 4 },
@@ -261,13 +259,14 @@ const carryTens = (() => {
   const n = 3;
   return makeSlide(`${P}-carry-tens-64x7`, "teach", "Carrying, the tens: 64 × 7", [
     ...titleEls("Carrying, the tens: 64 × 7"),
-    tint(30, 290, 480, 90, TINT_B, 1),
-    bub(3, 1420, {}, [[2, 1]], BLUE, 1), bub(3, 1420, {}, [[3, 2]], BLUE, 1),
-    bub(3, 1420, {}, [[1, 1]], PURPLE, 2), bub(3, 720, { y0: 480, rh: 90, cw: 110 }, [[0, 0], [0, 1], [0, 2]], BLUE, 2), bub(3, 720, { y0: 480, rh: 90, cw: 110 }, [[1, 1], [1, 2]], PURPLE, 2),
-    bub(3, 720, { y0: 480, rh: 90, cw: 110 }, [[2, 0], [2, 1], [2, 2]], "#475569", 3),
-    bub(3, 1420, {}, [[4, 0], [4, 1]], "#475569", 4, 0),
-    ...lines(["$60 \\times 7$: $6 \\times 7 = 42$, then a zero", `$60 \\times 7 = ${B("420")}$`, "add the carried $20$ to the $420$"].map((x) => x), { y0: 200, pitch: 90, size: 44 }),
-    t(40, 780, 840, 100, "$440$ is $44$ tens: write $4$ in the tens and $4$ in the hundreds", 40, { align: "left", middle: true, fixed: true, step: 4 }),
+    ...bub(3, 1420, {}, [[2, 1], [3, 2]], BLUE, 1), ...bub(3, 1420, {}, [[1, 1, true]], PURPLE, 2, 0),
+    ...bub(3, 720, { y0: 480, rh: 90, cw: 110 }, [[0, 0], [0, 1], [0, 2]], BLUE, 2), ...bub(3, 720, { y0: 480, rh: 90, cw: 110 }, [[1, 1], [1, 2]], PURPLE, 2),
+    ...bub(3, 720, { y0: 480, rh: 90, cw: 110 }, [[2, 0], [2, 1], [2, 2]], "#475569", 3),
+    ...bub(3, 1420, {}, [[4, 0], [4, 1]], "#475569", 4, 0),
+    ...slot(40, 210, 840, 220, 48, [
+      { text: "$60 \\times 7$: $6 \\times 7 = 42$, then a zero" }, { text: "$60 \\times 7 = 420$", colour: BLUE },
+      { text: "add the carried $20$ to the $420$" }, { text: "$420 + 20 = 440$" }, { text: "$440$ is $44$ tens: write $4$ in the tens and $4$ in the hundreds" },
+    ]),
     // the small addition: 420 and the carried 20, one under the other
     ...column(["H", "T", "O"], 720, 0, [
       ...digits(0, "420", n, { step: 2, colour: BLUE }), { r: 1, col: -1, s: "+", step: 2 }, ...digits(1, "20", n, { step: 2, colour: PURPLE }),
