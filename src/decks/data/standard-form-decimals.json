@@ -1,0 +1,1462 @@
+{
+ "id": "standard-form-decimals",
+ "tool": "standard-form",
+ "title": "Standard Form 3: Decimal Coefficients",
+ "strand": "Number",
+ "questionVersion": 2,
+ "summary": "Multiply and divide numbers in standard form when the coefficients are decimals, by scaling to whole numbers first.",
+ "slides": [
+  {
+   "id": "sfd-title",
+   "family": "structure",
+   "title": "Standard Form",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 290,
+     "w": 1400,
+     "h": 170,
+     "text": "Standard Form",
+     "size": 120,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "sfd-title-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 480,
+     "w": 1400,
+     "h": 90,
+     "text": "Decimal coefficients",
+     "size": 56,
+     "colour": "#64748b",
+     "align": "center",
+     "id": "sfd-title-2"
+    }
+   ],
+   "built": "l83lq7"
+  },
+  {
+   "id": "sfd-objective",
+   "family": "structure",
+   "title": "Learning objective",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 1400,
+     "h": 50,
+     "text": "LEARNING OBJECTIVE",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "id": "sfd-objective-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 170,
+     "w": 1400,
+     "h": 230,
+     "text": "Multiply and divide standard form numbers with decimal coefficients.",
+     "size": 60,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-objective-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 440,
+     "w": 1400,
+     "h": 380,
+     "text": "•  Scale a decimal coefficient to a whole number, changing the exponent to match\n•  Multiply or divide the whole numbers and the powers of ten separately\n•  Convert the result back to standard form",
+     "size": 44,
+     "colour": "#334155",
+     "id": "sfd-objective-3"
+    }
+   ],
+   "built": "whp355"
+  },
+  {
+   "id": "sfd-retrieval",
+   "family": "retrieval",
+   "title": "Last lesson",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Last lesson",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-retrieval-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 160,
+     "w": 1400,
+     "h": 50,
+     "text": "Give each answer in standard form.",
+     "size": 34,
+     "colour": "#64748b",
+     "id": "sfd-retrieval-2"
+    },
+    {
+     "kind": "grid",
+     "x": 100,
+     "y": 230,
+     "w": 1400,
+     "h": 620,
+     "bank": [],
+     "cols": 2,
+     "id": "sfd-retrieval-3",
+     "items": [
+      {
+       "version": 2,
+       "id": "sfd-r1",
+       "title": "$530\\times10^{4}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$530\\times10^{4}$"
+       ],
+       "answer": [
+        "$5.3\\times10^{6}$"
+       ],
+       "explanation": [],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-r2",
+       "title": "$(3\\times10^{4})\\times(2\\times10^{5})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(3\\times10^{4})\\times(2\\times10^{5})$"
+       ],
+       "answer": [
+        "$6\\times10^{9}$"
+       ],
+       "explanation": [],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-r3",
+       "title": "$64\\times10^{-5}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$64\\times10^{-5}$"
+       ],
+       "answer": [
+        "$6.4\\times10^{-4}$"
+       ],
+       "explanation": [],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-r4",
+       "title": "$(6\\times10^{3})\\div(4\\times10^{5})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(6\\times10^{3})\\div(4\\times10^{5})$"
+       ],
+       "answer": [
+        "$1.5\\times10^{-2}$"
+       ],
+       "explanation": [],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "fixed": true,
+     "size": 90,
+     "answerFixed": true,
+     "answerSize": 77
+    }
+   ],
+   "built": "veva0v"
+  },
+  {
+   "id": "sfd-scale",
+   "family": "structure",
+   "title": "Scaling to whole numbers",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 330,
+     "w": 1400,
+     "h": 150,
+     "text": "Scaling to whole numbers",
+     "size": 96,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "sfd-scale-1"
+    }
+   ],
+   "built": "v0k4t4"
+  },
+  {
+   "id": "sfd-scale-one",
+   "family": "teach",
+   "title": "Scaling to a whole number",
+   "brief": "Show that moving the decimal point right is balanced by lowering the exponent.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Scaling to a whole number",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-scale-one-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 164,
+     "w": 1400,
+     "h": 110,
+     "text": "$2.4\\times10^{5}$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfd-scale-one-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 268,
+     "w": 1400,
+     "h": 110,
+     "text": "$=24\\times10^{4}$",
+     "size": 76,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-scale-one-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 786,
+     "w": 1400,
+     "h": 88,
+     "text": "Multiply the coefficient by 10 and take 1 off the exponent. The value does not change.",
+     "size": 44,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "step": 1,
+     "id": "sfd-scale-one-4"
+    }
+   ],
+   "built": "yb5syt"
+  },
+  {
+   "id": "sfd-discuss-scale",
+   "family": "discussion",
+   "title": "Discuss",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 660,
+     "h": 50,
+     "text": "DISCUSS",
+     "size": 30,
+     "colour": "#be185d",
+     "bold": true,
+     "id": "sfd-discuss-scale-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 170,
+     "w": 660,
+     "h": 300,
+     "text": "Sam writes $2.4 \\times 10^5 = 24 \\times 10^6$. What has gone wrong?",
+     "size": 48,
+     "colour": "#0f172a",
+     "id": "sfd-discuss-scale-2"
+    },
+    {
+     "kind": "line",
+     "x": 800,
+     "y": 100,
+     "w": 0,
+     "h": 720,
+     "colour": "#e2e8f0",
+     "width": 4,
+     "id": "sfd-discuss-scale-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 520,
+     "w": 660,
+     "h": 50,
+     "text": "KEY POINT",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 1,
+     "id": "sfd-discuss-scale-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 580,
+     "w": 660,
+     "h": 260,
+     "text": "Making the coefficient 10 times bigger must be balanced by making the power of ten 10 times smaller, so the exponent goes down by 1.",
+     "size": 44,
+     "colour": "#0f172a",
+     "bold": true,
+     "step": 1,
+     "id": "sfd-discuss-scale-5"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 100,
+     "w": 640,
+     "h": 50,
+     "text": "QUESTION",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 2,
+     "id": "sfd-discuss-scale-6"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 170,
+     "w": 640,
+     "h": 260,
+     "text": "Rewrite $2.4 \\times 10^5$ with a whole-number coefficient.",
+     "size": 52,
+     "colour": "#0f172a",
+     "step": 2,
+     "id": "sfd-discuss-scale-7"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 520,
+     "w": 640,
+     "h": 50,
+     "text": "ANSWER",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 3,
+     "id": "sfd-discuss-scale-8"
+    },
+    {
+     "kind": "maths",
+     "x": 860,
+     "y": 580,
+     "w": 640,
+     "h": 200,
+     "latex": "24 \\times 10^4",
+     "size": 96,
+     "colour": "#1e3a8a",
+     "align": "left",
+     "step": 3,
+     "id": "sfd-discuss-scale-9"
+    }
+   ],
+   "built": "1pqlghj"
+  },
+  {
+   "id": "sfd-scale-two",
+   "family": "teach",
+   "title": "More than one decimal place",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "More than one decimal place",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-scale-two-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 164,
+     "w": 1400,
+     "h": 110,
+     "text": "$1.25\\times10^{4}$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfd-scale-two-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 268,
+     "w": 1400,
+     "h": 110,
+     "text": "$=125\\times10^{2}$",
+     "size": 76,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-scale-two-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 786,
+     "w": 1400,
+     "h": 88,
+     "text": "Two decimal places: multiply the coefficient by 100 and take 2 off the exponent.",
+     "size": 44,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "step": 1,
+     "id": "sfd-scale-two-4"
+    }
+   ],
+   "built": "wuezyq"
+  },
+  {
+   "id": "sfd-scale-practice",
+   "family": "teach",
+   "title": "Write with a whole-number coefficient",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 48,
+     "y": 24,
+     "w": 1504,
+     "h": 852,
+     "size": 56,
+     "items": [
+      {
+       "version": 2,
+       "id": "sfd-scale-practice-0",
+       "title": "$8.5\\times10^{6}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$8.5\\times10^{6}$"
+       ],
+       "answer": [
+        "$85\\times10^{5}$"
+       ],
+       "explanation": [
+        "$8.5\\times10^{6}=85\\times10^{5}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-scale-practice-1",
+       "title": "$1.8\\times10^{-3}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$1.8\\times10^{-3}$"
+       ],
+       "answer": [
+        "$18\\times10^{-4}$"
+       ],
+       "explanation": [
+        "$1.8\\times10^{-3}=18\\times10^{-4}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-scale-practice-2",
+       "title": "$5.7\\times10^{-2}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$5.7\\times10^{-2}$"
+       ],
+       "answer": [
+        "$57\\times10^{-3}$"
+       ],
+       "explanation": [
+        "$5.7\\times10^{-2}=57\\times10^{-3}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-scale-practice-3",
+       "title": "$4.06\\times10^{-1}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$4.06\\times10^{-1}$"
+       ],
+       "answer": [
+        "$406\\times10^{-3}$"
+       ],
+       "explanation": [
+        "$4.06\\times10^{-1}=406\\times10^{-3}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-scale-practice-4",
+       "title": "$9.1\\times10^{2}$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$9.1\\times10^{2}$"
+       ],
+       "answer": [
+        "$91\\times10^{1}$"
+       ],
+       "explanation": [
+        "$9.1\\times10^{2}=91\\times10^{1}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "sfd-scale-practice-1",
+     "visualiser": false
+    }
+   ],
+   "brief": "Count the decimal places, multiply the coefficient by that power of ten and lower the exponent by the same amount.",
+   "built": "aale76"
+  },
+  {
+   "id": "sfd-multiply",
+   "family": "structure",
+   "title": "Multiplying",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 330,
+     "w": 1400,
+     "h": 150,
+     "text": "Multiplying",
+     "size": 96,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "sfd-multiply-1"
+    }
+   ],
+   "built": "i5jwo6"
+  },
+  {
+   "id": "sfd-multiply-model",
+   "family": "teach",
+   "title": "Multiplying with decimal coefficients",
+   "brief": "Name the three moves: scale to integers, calculate the whole numbers and the powers of ten separately, convert back.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Multiplying with decimal coefficients",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-multiply-model-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 164,
+     "w": 1400,
+     "h": 110,
+     "text": "$(2.4\\times10^{5})\\times(3.2\\times10^{3})$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfd-multiply-model-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 268,
+     "w": 1400,
+     "h": 110,
+     "text": "$=(24\\times10^{4})\\times(32\\times10^{2})$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-multiply-model-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 372,
+     "w": 1400,
+     "h": 110,
+     "text": "$=(24\\times32)\\times(10^{4}\\times10^{2})$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfd-multiply-model-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 476,
+     "w": 1400,
+     "h": 110,
+     "text": "$=768\\times10^{6}$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfd-multiply-model-5"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 580,
+     "w": 1400,
+     "h": 110,
+     "text": "$=7.68\\times10^{8}$",
+     "size": 76,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 4,
+     "id": "sfd-multiply-model-6"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 786,
+     "w": 1400,
+     "h": 88,
+     "text": "Scale both numbers, regroup, then convert 768 back to standard form: add 2 to the exponent.",
+     "size": 44,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "id": "sfd-multiply-model-7"
+    }
+   ],
+   "built": "1c5539b"
+  },
+  {
+   "id": "sfd-multiply-one",
+   "family": "teach",
+   "title": "Multiply: one decimal",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 48,
+     "y": 24,
+     "w": 1504,
+     "h": 852,
+     "size": 56,
+     "items": [
+      {
+       "version": 2,
+       "id": "sfd-multiply-one-0",
+       "title": "$(1.5\\times10^{4})\\times(3\\times10^{2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(1.5\\times10^{4})\\times(3\\times10^{2})$"
+       ],
+       "answer": [
+        "$4.5\\times10^{6}$"
+       ],
+       "explanation": [
+        "$(15\\times10^{3})\\times(3\\times10^{2})$",
+        "$(15\\times3)\\times(10^{3}\\times10^{2})$",
+        "$15\\times3=45$",
+        "$10^{3}\\times10^{2}=10^{3+2}=10^{5}$",
+        "$45\\times10^{5}$",
+        "$45\\times10^{5}=4.5\\times10^{6}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-multiply-one-1",
+       "title": "$(2.7\\times10^{6})\\times(2\\times10^{3})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(2.7\\times10^{6})\\times(2\\times10^{3})$"
+       ],
+       "answer": [
+        "$5.4\\times10^{9}$"
+       ],
+       "explanation": [
+        "$(27\\times10^{5})\\times(2\\times10^{3})$",
+        "$(27\\times2)\\times(10^{5}\\times10^{3})$",
+        "$27\\times2=54$",
+        "$10^{5}\\times10^{3}=10^{5+3}=10^{8}$",
+        "$54\\times10^{8}$",
+        "$54\\times10^{8}=5.4\\times10^{9}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-multiply-one-2",
+       "title": "$(2\\times10^{-3})\\times(4.5\\times10^{5})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(2\\times10^{-3})\\times(4.5\\times10^{5})$"
+       ],
+       "answer": [
+        "$9\\times10^{2}$"
+       ],
+       "explanation": [
+        "$(2\\times10^{-3})\\times(45\\times10^{4})$",
+        "$(2\\times45)\\times(10^{-3}\\times10^{4})$",
+        "$2\\times45=90$",
+        "$10^{-3}\\times10^{4}=10^{-3+4}=10^{1}$",
+        "$90\\times10^{1}$",
+        "$90\\times10^{1}=9\\times10^{2}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "sfd-multiply-one-1",
+     "visualiser": false
+    }
+   ],
+   "brief": "Only one number needs scaling. Pupils write the scaled expression before calculating.",
+   "built": "5xdg4v"
+  },
+  {
+   "id": "sfd-multiply-both",
+   "family": "teach",
+   "title": "Multiply: two decimals",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 48,
+     "y": 24,
+     "w": 1504,
+     "h": 852,
+     "size": 56,
+     "items": [
+      {
+       "version": 2,
+       "id": "sfd-multiply-both-0",
+       "title": "$(1.2\\times10^{3})\\times(3.1\\times10^{4})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(1.2\\times10^{3})\\times(3.1\\times10^{4})$"
+       ],
+       "answer": [
+        "$3.72\\times10^{7}$"
+       ],
+       "explanation": [
+        "$(12\\times10^{2})\\times(31\\times10^{3})$",
+        "$(12\\times31)\\times(10^{2}\\times10^{3})$",
+        "$12\\times31=372$",
+        "$10^{2}\\times10^{3}=10^{2+3}=10^{5}$",
+        "$372\\times10^{5}$",
+        "$372\\times10^{5}=3.72\\times10^{7}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-multiply-both-1",
+       "title": "$(4.5\\times10^{2})\\times(1.6\\times10^{5})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(4.5\\times10^{2})\\times(1.6\\times10^{5})$"
+       ],
+       "answer": [
+        "$7.2\\times10^{7}$"
+       ],
+       "explanation": [
+        "$(45\\times10^{1})\\times(16\\times10^{4})$",
+        "$(45\\times16)\\times(10^{1}\\times10^{4})$",
+        "$45\\times16=720$",
+        "$10^{1}\\times10^{4}=10^{1+4}=10^{5}$",
+        "$720\\times10^{5}$",
+        "$720\\times10^{5}=7.2\\times10^{7}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-multiply-both-2",
+       "title": "$(2.5\\times10^{-3})\\times(3.4\\times10^{6})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(2.5\\times10^{-3})\\times(3.4\\times10^{6})$"
+       ],
+       "answer": [
+        "$8.5\\times10^{3}$"
+       ],
+       "explanation": [
+        "$(25\\times10^{-4})\\times(34\\times10^{5})$",
+        "$(25\\times34)\\times(10^{-4}\\times10^{5})$",
+        "$25\\times34=850$",
+        "$10^{-4}\\times10^{5}=10^{-4+5}=10^{1}$",
+        "$850\\times10^{1}$",
+        "$850\\times10^{1}=8.5\\times10^{3}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-multiply-both-3",
+       "title": "$(2.8\\times10^{-2})\\times(2.5\\times10^{-4})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(2.8\\times10^{-2})\\times(2.5\\times10^{-4})$"
+       ],
+       "answer": [
+        "$7\\times10^{-6}$"
+       ],
+       "explanation": [
+        "$(28\\times10^{-3})\\times(25\\times10^{-5})$",
+        "$(28\\times25)\\times(10^{-3}\\times10^{-5})$",
+        "$28\\times25=700$",
+        "$10^{-3}\\times10^{-5}=10^{-3+(-5)}=10^{-8}$",
+        "$700\\times10^{-8}$",
+        "$700\\times10^{-8}=7\\times10^{-6}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-multiply-both-4",
+       "title": "$(1.35\\times10^{4})\\times(4.4\\times10^{2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(1.35\\times10^{4})\\times(4.4\\times10^{2})$"
+       ],
+       "answer": [
+        "$5.94\\times10^{6}$"
+       ],
+       "explanation": [
+        "$(135\\times10^{2})\\times(44\\times10^{1})$",
+        "$(135\\times44)\\times(10^{2}\\times10^{1})$",
+        "$135\\times44=5940$",
+        "$10^{2}\\times10^{1}=10^{2+1}=10^{3}$",
+        "$5940\\times10^{3}$",
+        "$5940\\times10^{3}=5.94\\times10^{6}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "sfd-multiply-both-1",
+     "visualiser": false
+    }
+   ],
+   "brief": "Both numbers are scaled. Include negative exponents and a two-decimal-place coefficient.",
+   "built": "1fqlce5"
+  },
+  {
+   "id": "sfd-divide",
+   "family": "structure",
+   "title": "Dividing",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 330,
+     "w": 1400,
+     "h": 150,
+     "text": "Dividing",
+     "size": 96,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "sfd-divide-1"
+    }
+   ],
+   "built": "1ld0os0"
+  },
+  {
+   "id": "sfd-divide-model",
+   "family": "teach",
+   "title": "Dividing with decimal coefficients",
+   "brief": "The quotient 0.75 is below 1, so it has to be converted back: multiply by 10 and take 1 off the exponent.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Dividing with decimal coefficients",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-divide-model-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 164,
+     "w": 1400,
+     "h": 110,
+     "text": "$(3.6\\times10^{7})\\div(4.8\\times10^{2})$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfd-divide-model-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 268,
+     "w": 1400,
+     "h": 110,
+     "text": "$=(36\\times10^{6})\\div(48\\times10^{1})$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-divide-model-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 372,
+     "w": 1400,
+     "h": 166,
+     "text": "$=\\frac{36}{48}\\times\\frac{10^{6}}{10^{1}}$",
+     "size": 70,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfd-divide-model-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 530,
+     "w": 1400,
+     "h": 110,
+     "text": "$=0.75\\times10^{5}$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "sfd-divide-model-5"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 634,
+     "w": 1400,
+     "h": 110,
+     "text": "$=7.5\\times10^{4}$",
+     "size": 76,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 4,
+     "id": "sfd-divide-model-6"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 786,
+     "w": 1400,
+     "h": 88,
+     "text": "Scale both numbers, divide the whole numbers and the powers of ten separately, then convert back.",
+     "size": 44,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "id": "sfd-divide-model-7"
+    }
+   ],
+   "built": "1yu36s9"
+  },
+  {
+   "id": "sfd-divide-practice",
+   "family": "teach",
+   "title": "Divide with decimal coefficients",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 48,
+     "y": 24,
+     "w": 1504,
+     "h": 852,
+     "size": 56,
+     "items": [
+      {
+       "version": 2,
+       "id": "sfd-divide-practice-0",
+       "title": "$(5.4\\times10^{6})\\div(2\\times10^{2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(5.4\\times10^{6})\\div(2\\times10^{2})$"
+       ],
+       "answer": [
+        "$2.7\\times10^{4}$"
+       ],
+       "explanation": [
+        "$(54\\times10^{5})\\div(2\\times10^{2})$",
+        "$\\frac{54}{2}\\times\\frac{10^{5}}{10^{2}}$",
+        "$54\\div2=27$",
+        "$10^{5}\\div10^{2}=10^{5-2}=10^{3}$",
+        "$27\\times10^{3}$",
+        "$27\\times10^{3}=2.7\\times10^{4}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-divide-practice-1",
+       "title": "$(7.2\\times10^{8})\\div(1.5\\times10^{3})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(7.2\\times10^{8})\\div(1.5\\times10^{3})$"
+       ],
+       "answer": [
+        "$4.8\\times10^{5}$"
+       ],
+       "explanation": [
+        "$(72\\times10^{7})\\div(15\\times10^{2})$",
+        "$\\frac{72}{15}\\times\\frac{10^{7}}{10^{2}}$",
+        "$72\\div15=4.8$",
+        "$10^{7}\\div10^{2}=10^{7-2}=10^{5}$",
+        "$4.8\\times10^{5}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-divide-practice-2",
+       "title": "$(9.6\\times10^{5})\\div(1.6\\times10^{2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(9.6\\times10^{5})\\div(1.6\\times10^{2})$"
+       ],
+       "answer": [
+        "$6\\times10^{3}$"
+       ],
+       "explanation": [
+        "$(96\\times10^{4})\\div(16\\times10^{1})$",
+        "$\\frac{96}{16}\\times\\frac{10^{4}}{10^{1}}$",
+        "$96\\div16=6$",
+        "$10^{4}\\div10^{1}=10^{4-1}=10^{3}$",
+        "$6\\times10^{3}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-divide-practice-3",
+       "title": "$(1.5\\times10^{4})\\div(2.5\\times10^{6})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(1.5\\times10^{4})\\div(2.5\\times10^{6})$"
+       ],
+       "answer": [
+        "$6\\times10^{-3}$"
+       ],
+       "explanation": [
+        "$(15\\times10^{3})\\div(25\\times10^{5})$",
+        "$\\frac{15}{25}\\times\\frac{10^{3}}{10^{5}}$",
+        "$15\\div25=0.6$",
+        "$10^{3}\\div10^{5}=10^{3-5}=10^{-2}$",
+        "$0.6\\times10^{-2}$",
+        "$0.6\\times10^{-2}=6\\times10^{-3}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-divide-practice-4",
+       "title": "$(3.3\\times10^{-2})\\div(1.2\\times10^{3})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(3.3\\times10^{-2})\\div(1.2\\times10^{3})$"
+       ],
+       "answer": [
+        "$2.75\\times10^{-5}$"
+       ],
+       "explanation": [
+        "$(33\\times10^{-3})\\div(12\\times10^{2})$",
+        "$\\frac{33}{12}\\times\\frac{10^{-3}}{10^{2}}$",
+        "$33\\div12=2.75$",
+        "$10^{-3}\\div10^{2}=10^{-3-2}=10^{-5}$",
+        "$2.75\\times10^{-5}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-divide-practice-5",
+       "title": "$(6.3\\times10^{3})\\div(1.8\\times10^{-2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(6.3\\times10^{3})\\div(1.8\\times10^{-2})$"
+       ],
+       "answer": [
+        "$3.5\\times10^{5}$"
+       ],
+       "explanation": [
+        "$(63\\times10^{2})\\div(18\\times10^{-3})$",
+        "$\\frac{63}{18}\\times\\frac{10^{2}}{10^{-3}}$",
+        "$63\\div18=3.5$",
+        "$10^{2}\\div10^{-3}=10^{2-(-3)}=10^{5}$",
+        "$3.5\\times10^{5}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "sfd-divide-practice-1",
+     "visualiser": false
+    }
+   ],
+   "brief": "Whole-number quotients first, then decimal quotients, then a quotient below 1 and a negative exponent.",
+   "built": "q43iym"
+  },
+  {
+   "id": "sfd-mixed",
+   "family": "structure",
+   "title": "Mixed practice",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 330,
+     "w": 1400,
+     "h": 150,
+     "text": "Mixed practice",
+     "size": 96,
+     "colour": "#0f172a",
+     "bold": true,
+     "align": "center",
+     "middle": true,
+     "id": "sfd-mixed-1"
+    }
+   ],
+   "built": "1vdgov0"
+  },
+  {
+   "id": "sfd-mixed-book",
+   "family": "retrieval",
+   "title": "Standard Form: Decimal Coefficients",
+   "els": [
+    {
+     "id": "sfd-mixed-book-1",
+     "kind": "worksheet",
+     "x": 40,
+     "y": 30,
+     "w": 1520,
+     "h": 840,
+     "tool": "standard-form",
+     "preset": {
+      "sub": "converting",
+      "level": "level1"
+     },
+     "count": 18,
+     "cols": 2,
+     "pin": {
+      "title": "Standard Form: Decimal Coefficients",
+      "paper": "A4",
+      "layout": "grid",
+      "borders": false
+     },
+     "textbook": {
+      "title": "Standard Form: Decimal Coefficients",
+      "note": "Write your answers in your book. Scale each decimal to a whole number, show your working and give each answer in standard form.",
+      "cols": 2,
+      "blocks": [
+       {
+        "instruction": "Multiply. Give each answer in standard form.",
+        "parts": [
+         "(2.5\\times10^{3})\\times(4\\times10^{2})",
+         "(1.8\\times10^{5})\\times(2.5\\times10^{2})",
+         "(3.5\\times10^{-2})\\times(2.4\\times10^{5})",
+         "(6.4\\times10^{4})\\times(1.5\\times10^{-6})",
+         "(8.1\\times10^{-3})\\times(2\\times10^{-2})",
+         "(5.2\\times10^{6})\\times(1.75\\times10^{3})"
+        ],
+        "answers": [
+         "1\\times10^{6}",
+         "4.5\\times10^{7}",
+         "8.4\\times10^{3}",
+         "9.6\\times10^{-2}",
+         "1.62\\times10^{-4}",
+         "9.1\\times10^{9}"
+        ]
+       },
+       {
+        "instruction": "Divide. Give each answer in standard form.",
+        "parts": [
+         "(9.6\\times10^{7})\\div(1.2\\times10^{3})",
+         "(5.4\\times10^{5})\\div(3.6\\times10^{2})",
+         "(2.1\\times10^{6})\\div(8.4\\times10^{2})",
+         "(4.5\\times10^{-3})\\div(1.8\\times10^{4})",
+         "(7.8\\times10^{2})\\div(1.5\\times10^{-3})",
+         "(3.9\\times10^{-5})\\div(7.5\\times10^{-2})"
+        ],
+        "answers": [
+         "8\\times10^{4}",
+         "1.5\\times10^{3}",
+         "2.5\\times10^{3}",
+         "2.5\\times10^{-7}",
+         "5.2\\times10^{5}",
+         "5.2\\times10^{-4}"
+        ]
+       },
+       {
+        "instruction": "Mixed practice. Calculate and give each answer in standard form.",
+        "parts": [
+         "(1.6\\times10^{3})\\times(2.5\\times10^{4})",
+         "(8.4\\times10^{5})\\div(2.1\\times10^{2})",
+         "(7.5\\times10^{-4})\\times(2.4\\times10^{2})",
+         "(1.8\\times10^{3})\\div(7.2\\times10^{5})",
+         "(4.2\\times10^{6})\\times(3.5\\times10^{-2})",
+         "(6.4\\times10^{-3})\\div(1.6\\times10^{-1})"
+        ],
+        "answers": [
+         "4\\times10^{7}",
+         "4\\times10^{3}",
+         "1.8\\times10^{-1}",
+         "2.5\\times10^{-3}",
+         "1.47\\times10^{5}",
+         "4\\times10^{-2}"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "built": "1d7tvdl"
+  },
+  {
+   "id": "sfd-summary",
+   "family": "structure",
+   "title": "Summary",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 1400,
+     "h": 110,
+     "text": "Summary",
+     "size": 72,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-summary-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 260,
+     "w": 1400,
+     "h": 560,
+     "text": "•  Scale each decimal to a whole number: multiply the coefficient by 10 for each place and lower the exponent by 1 for each.\n•  Multiply or divide the whole numbers, then combine the powers of ten.\n•  Convert back so that $1\\le A<10$.",
+     "size": 50,
+     "colour": "#0f172a",
+     "id": "sfd-summary-2"
+    }
+   ],
+   "built": "1uabhj4"
+  }
+ ],
+ "toolPath": "/standard-form"
+}

@@ -3288,6 +3288,10 @@
    ],
    "changes": [
     {
+     "date": "2026-12-08",
+     "title": "Standard Form 3 deck (decimal coefficients)"
+    },
+    {
      "date": "2026-11-30",
      "title": "Standard Form 2 deck"
     },

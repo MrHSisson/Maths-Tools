@@ -1,0 +1,219 @@
+import { LOOK, Q, S, makeSlide, textEl, titleEls } from "/src/decks/builder";
+import { exactCoef, standardise } from "/src/tools/Number/StandardFormCore";
+
+const tool = "standard-form";
+const id = "standard-form-decimals";
+const q = (key: string, prompt: string, answer: string, working: string[] = []) =>
+  Q.open(`sfd-${key}`, tool, "level1", `$${prompt}$`, `$${answer}$`, working);
+const centre = { align: "center", middle: true };
+const isFraction = (latex: string) => latex.includes("\\frac");
+const math = (x: number, y: number, w: number, latex: string, size: number, step = 0, final = false) =>
+  textEl(x, y, w, isFraction(latex) ? 166 : 110, "$" + latex + "$", size,
+    { ...centre, colour: final ? LOOK.green : LOOK.ink, fixed: true, step });
+const times = String.raw`\times`;
+const div = String.raw`\div`;
+const power = (n: number) => `10^{${n}}`;
+const fraction = (top: string | number, bottom: string | number) => "\\frac{" + top + "}{" + bottom + "}";
+const line = (latex: string) => "$" + latex + "$";
+const sf = (a: string | number, n: number) => `${a}${times}${power(n)}`;
+
+type Operation = "multiply" | "divide";
+/** Coefficients are strings so that "2.4" and "4" print exactly as written. */
+type Calculation = [Operation, string, number, string, number];
+
+/** "2.4" becomes the whole number 24 with one decimal place. */
+function whole(coefficient: string) {
+  const places = coefficient.split(".")[1]?.length ?? 0;
+  return { n: Number(coefficient.replace(".", "")), places };
+}
+
+function exact(n: number, d: number) {
+  const result = exactCoef(n, d, 3);
+  if (result === null) throw new Error("Expected a terminating decimal within three places: " + n + "/" + d);
+  return result;
+}
+
+function indexWork(op: Operation, m: number, n: number) {
+  const divide = op === "divide";
+  const exponent = divide ? m - n : m + n;
+  const second = n < 0 ? "(" + n + ")" : n;
+  return power(m) + (divide ? div : times) + power(n) + "=10^{" +
+    m + (divide ? "-" : "+") + second + "}=" + power(exponent);
+}
+
+/** Scaling a decimal coefficient to a whole number: times 10 for each place, exponent down by one for each. */
+function scale(coefficient: string, m: number) {
+  const { n, places } = whole(coefficient);
+  return { n, m: m - places, places, text: sf(n, m - places), original: sf(coefficient, m) };
+}
+
+function calculation([op, a, m, b, n]: Calculation) {
+  const divide = op === "divide";
+  const symbol = divide ? div : times;
+  const A = scale(a, m);
+  const B = scale(b, n);
+  const numerator = divide ? A.n : A.n * B.n;
+  const denominator = divide ? B.n : 1;
+  const raw = Number(exact(numerator, denominator));
+  const exponent = divide ? A.m - B.m : A.m + B.m;
+  const { cN, cD, k } = standardise(numerator, denominator);
+  const answer = sf(Number(exact(cN, cD)), exponent + k);
+  const prompt = "(" + A.original + ")" + symbol + "(" + B.original + ")";
+  const scaled = "(" + A.text + ")" + symbol + "(" + B.text + ")";
+  const split = divide
+    ? fraction(A.n, B.n) + times + fraction(power(A.m), power(B.m))
+    : "(" + A.n + times + B.n + ")" + times + "(" + power(A.m) + times + power(B.m) + ")";
+  const working = [
+    line(scaled),
+    line(split),
+    line(A.n + symbol + B.n + "=" + raw),
+    line(indexWork(op, A.m, B.m)),
+    line(sf(raw, exponent)),
+  ];
+  if (k !== 0) working.push(line(sf(raw, exponent) + "=" + answer));
+  return { prompt, answer, working, scaled, split, raw, exponent, adjustment: k, A, B };
+}
+
+function calculationSet(key: string, title: string, inputs: Calculation[], brief: string) {
+  return S.whiteboard("sfd-" + key, title, inputs.map((input, i) => {
+    const { prompt, answer, working } = calculation(input);
+    return q(key + "-" + i, prompt, answer, working);
+  }), brief);
+}
+
+function model(key: string, title: string, question: string, rows: string[], note: string, brief?: string) {
+  let y = 164;
+  const equations = [question, ...rows].map((row, i) => {
+    const equation = math(100, y, 1400, row, isFraction(row) ? 70 : 76, i, i === rows.length);
+    y += isFraction(row) ? 158 : 104;
+    return equation;
+  });
+  return makeSlide("sfd-" + key, "teach", title, [
+    ...titleEls(title),
+    ...equations,
+    textEl(100, 786, 1400, 88, note, 44, { ...centre, colour: LOOK.grey, step: rows.length }),
+  ], brief);
+}
+
+function operationModel(key: string, input: Calculation, note: string, brief?: string) {
+  const [op] = input;
+  const { prompt, scaled, split, raw, exponent, answer, adjustment } = calculation(input);
+  return model(key, op === "divide" ? "Dividing with decimal coefficients" : "Multiplying with decimal coefficients",
+    prompt, [
+      "=" + scaled,
+      "=" + split,
+      "=" + sf(raw, exponent),
+      ...(adjustment === 0 ? [] : ["=" + answer]),
+    ], note, brief);
+}
+
+/** Rewriting one number: the question, then the whole-number form. */
+function scaleSet(key: string, title: string, inputs: [string, number][], brief: string) {
+  return S.whiteboard("sfd-" + key, title, inputs.map(([c, m], i) => {
+    const s = scale(c, m);
+    return q(key + "-" + i, s.original, s.text, [
+      line(c + times + power(m) + "=" + s.n + times + power(s.m)),
+    ]);
+  }), brief);
+}
+
+function worksheet() {
+  const block = (instruction: string, inputs: Calculation[]) => {
+    const questions = inputs.map(calculation);
+    return { instruction, parts: questions.map(x => x.prompt), answers: questions.map(x => x.answer) };
+  };
+  return S.textbookSheet("sfd-mixed-book", {
+    title: "Standard Form: Decimal Coefficients",
+    note: "Write your answers in your book. Scale each decimal to a whole number, show your working and give each answer in standard form.",
+    cols: 2,
+    blocks: [
+      block("Multiply. Give each answer in standard form.", [
+        ["multiply", "2.5", 3, "4", 2], ["multiply", "1.8", 5, "2.5", 2],
+        ["multiply", "3.5", -2, "2.4", 5], ["multiply", "6.4", 4, "1.5", -6],
+        ["multiply", "8.1", -3, "2", -2], ["multiply", "5.2", 6, "1.75", 3],
+      ]),
+      block("Divide. Give each answer in standard form.", [
+        ["divide", "9.6", 7, "1.2", 3], ["divide", "5.4", 5, "3.6", 2],
+        ["divide", "2.1", 6, "8.4", 2], ["divide", "4.5", -3, "1.8", 4],
+        ["divide", "7.8", 2, "1.5", -3], ["divide", "3.9", -5, "7.5", -2],
+      ]),
+      block("Mixed practice. Calculate and give each answer in standard form.", [
+        ["multiply", "1.6", 3, "2.5", 4], ["divide", "8.4", 5, "2.1", 2],
+        ["multiply", "7.5", -4, "2.4", 2], ["divide", "1.8", 3, "7.2", 5],
+        ["multiply", "4.2", 6, "3.5", -2], ["divide", "6.4", -3, "1.6", -1],
+      ]),
+    ],
+  }, tool);
+}
+
+function retrieval() {
+  const slide = S.quick("sfd-retrieval", "Last lesson", [
+    q("r1", "530" + times + power(4), sf(5.3, 6)),
+    q("r2", "(" + sf(3, 4) + ")" + times + "(" + sf(2, 5) + ")", sf(6, 9)),
+    q("r3", "64" + times + power(-5), sf(6.4, -4)),
+    q("r4", "(" + sf(6, 3) + ")" + div + "(" + sf(4, 5) + ")", sf(1.5, -2)),
+  ], 2, "Give each answer in standard form.");
+  return { ...slide, els: slide.els.map(el => el.kind === "grid"
+    ? { ...el, fixed: true, size: 90, answerFixed: true, answerSize: 77 }
+    : el) };
+}
+
+const scaling = model("scale-one", "Scaling to a whole number", sf("2.4", 5), [
+  "=" + sf(24, 4),
+], "Multiply the coefficient by 10 and take 1 off the exponent. The value does not change.",
+"Show that moving the decimal point right is balanced by lowering the exponent.");
+
+const scalingTwo = model("scale-two", "More than one decimal place", sf("1.25", 4), [
+  "=" + sf(125, 2),
+], "Two decimal places: multiply the coefficient by 100 and take 2 off the exponent.");
+
+export default () => ({
+  id, tool, title: "Standard Form 3: Decimal Coefficients", strand: "Number", questionVersion: 2,
+  summary: "Multiply and divide numbers in standard form when the coefficients are decimals, by scaling to whole numbers first.",
+  slides: [
+    S.title("sfd-title", "Standard Form", "Decimal coefficients"),
+    S.objective("sfd-objective", "Multiply and divide standard form numbers with decimal coefficients.", [
+      "Scale a decimal coefficient to a whole number, changing the exponent to match",
+      "Multiply or divide the whole numbers and the powers of ten separately",
+      "Convert the result back to standard form",
+    ]),
+    retrieval(),
+    S.divider("sfd-scale", "Scaling to whole numbers"),
+    scaling,
+    S.discuss("sfd-discuss-scale",
+      "Sam writes $2.4 \\times 10^5 = 24 \\times 10^6$. What has gone wrong?",
+      "Making the coefficient 10 times bigger must be balanced by making the power of ten 10 times smaller, so the exponent goes down by 1.",
+      "Rewrite $2.4 \\times 10^5$ with a whole-number coefficient.",
+      "24 \\times 10^4"),
+    scalingTwo,
+    scaleSet("scale-practice", "Write with a whole-number coefficient", [
+      ["8.5", 6], ["1.8", -3], ["5.7", -2], ["4.06", -1], ["9.1", 2],
+    ], "Count the decimal places, multiply the coefficient by that power of ten and lower the exponent by the same amount."),
+    S.divider("sfd-multiply", "Multiplying"),
+    operationModel("multiply-model", ["multiply", "2.4", 5, "3.2", 3],
+      "Scale both numbers, regroup, then convert 768 back to standard form: add 2 to the exponent.",
+      "Name the three moves: scale to integers, calculate the whole numbers and the powers of ten separately, convert back."),
+    calculationSet("multiply-one", "Multiply: one decimal", [
+      ["multiply", "1.5", 4, "3", 2], ["multiply", "2.7", 6, "2", 3], ["multiply", "2", -3, "4.5", 5],
+    ], "Only one number needs scaling. Pupils write the scaled expression before calculating."),
+    calculationSet("multiply-both", "Multiply: two decimals", [
+      ["multiply", "1.2", 3, "3.1", 4], ["multiply", "4.5", 2, "1.6", 5], ["multiply", "2.5", -3, "3.4", 6],
+      ["multiply", "2.8", -2, "2.5", -4], ["multiply", "1.35", 4, "4.4", 2],
+    ], "Both numbers are scaled. Include negative exponents and a two-decimal-place coefficient."),
+    S.divider("sfd-divide", "Dividing"),
+    operationModel("divide-model", ["divide", "3.6", 7, "4.8", 2],
+      "Scale both numbers, divide the whole numbers and the powers of ten separately, then convert back.",
+      "The quotient 0.75 is below 1, so it has to be converted back: multiply by 10 and take 1 off the exponent."),
+    calculationSet("divide-practice", "Divide with decimal coefficients", [
+      ["divide", "5.4", 6, "2", 2], ["divide", "7.2", 8, "1.5", 3], ["divide", "9.6", 5, "1.6", 2],
+      ["divide", "1.5", 4, "2.5", 6], ["divide", "3.3", -2, "1.2", 3], ["divide", "6.3", 3, "1.8", -2],
+    ], "Whole-number quotients first, then decimal quotients, then a quotient below 1 and a negative exponent."),
+    S.divider("sfd-mixed", "Mixed practice"),
+    worksheet(),
+    S.summary("sfd-summary", "Summary", [
+      "Scale each decimal to a whole number: multiply the coefficient by 10 for each place and lower the exponent by 1 for each.",
+      "Multiply or divide the whole numbers, then combine the powers of ten.",
+      "Convert back so that $1\\le A<10$.",
+    ]),
+  ],
+});
