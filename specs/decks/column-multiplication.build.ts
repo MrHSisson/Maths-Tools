@@ -141,37 +141,23 @@ const part23 = revealRows(`${P}-partition-23x34`, "Partitioning: 23 × 34", [
   ["23 \\times 34 = ", U(BLUE, bk("20 \\times 30") + " + " + bk("20 \\times 4")), " + ", U(GREEN, bk("3 \\times 30") + " + " + bk("3 \\times 4"))],
 ], [250, 360, 470, 600], "Lesson 1's partitioning, left as a partition (nothing is worked out): split the 23 into 20 and 3 and multiply each by the whole 34 (blue and green), then split the 34 inside each. Four multiplications to carry into the column method. The right-hand side arrives a part at a time. Maths only; talk through each step.");
 
-/** 23 × 34, every step: each piece arrives in two clicks, the digit product in its column, then its zeros. */
+/** 23 × 34, every step: each piece takes clicks to multiply (the digits, then the full value) and then one click to write the whole answer, zeros included, into the column. */
 const every23 = (() => {
   const n = 4, o = { rh: 80, size: 64, y0: 165 };
-  const pieces: { dg: string; full: string; ans: string; c: string; d: string }[] = [
-    { dg: "3 \\times 4 = 12", full: "", ans: "12", c: GREEN, d: "12" },
-    { dg: "2 \\times 4 = 8", full: "20 \\times 4 = 80", ans: "80", c: BLUE, d: "8" },
-    { dg: "3 \\times 3 = 9", full: "3 \\times 30 = 90", ans: "90", c: GREEN, d: "9" },
-    { dg: "2 \\times 3 = 6", full: "20 \\times 30 = 600", ans: "600", c: BLUE, d: "6" },
+  const pieces: { dg: string; full: string; ans: string; c: string; used: [number, number][] }[] = [
+    { dg: "3 \\times 4 = 12", full: "", ans: "12", c: GREEN, used: [[1, 3], [2, 3]] },
+    { dg: "2 \\times 4 = 8", full: "20 \\times 4 = 80", ans: "80", c: BLUE, used: [[1, 2], [2, 3]] },
+    { dg: "3 \\times 3 = 9", full: "3 \\times 30 = 90", ans: "90", c: GREEN, used: [[1, 3], [2, 2]] },
+    { dg: "2 \\times 3 = 6", full: "20 \\times 30 = 600", ans: "600", c: BLUE, used: [[1, 2], [2, 2]] },
   ];
   let step = 0;
   const els: Slide["elements"] = [], items: Item[] = [];
-  // the digits each piece multiplies: [row, column] in the 4-column grid (top number row 1, multiplier row 2), and where its answer digits sit
-  const used: [number, number][][][] = [[[[1, 3], [2, 3]]], [[[1, 2]], [[2, 3]]], [[[1, 3]], [[2, 2]]], [[[1, 2], [2, 2]]]];
-  const bubbleAt = (cells: [number, number][], c: string, st: number) => els.push(...bub(n, 1420, o, cells, c, st));
   pieces.forEach((pc, i) => {
-    const r = 3 + i;
-    if (!pc.full) {   // 3 × 4: no zeros, one click
-      step += 1;
-      els.push(t(40, 165 + r * 80, 400, 80, `$${pc.dg}$`, 50, { align: "left", middle: true, fixed: true, colour: pc.c, step }));
-      items.push(...digits(r, pc.ans, n, { step, colour: pc.c }));
-      used[i].forEach((cells) => bubbleAt(cells, pc.c, step));
-    } else {
-      step += 1;
-      els.push(t(40, 165 + r * 80, 400, 80, `$${pc.dg}$`, 50, { align: "left", middle: true, fixed: true, colour: pc.c, step }));
-      const first = n - pc.ans.length;   // the column of the answer's first digit
-      items.push(...digits(r, pc.d, n, { end: first, step, colour: pc.c }));
-      used[i].forEach((cells) => bubbleAt(cells, pc.c, step));
-      step += 1;
-      els.push(t(440, 165 + r * 80, 440, 80, `$${pc.full}$`, 42, { align: "left", middle: true, fixed: true, colour: pc.c, step }));
-      items.push(...digits(r, "0".repeat(pc.ans.length - 1), n, { step, colour: pc.c }));
-    }
+    const r = 3 + i, s1 = ++step, s2 = pc.full ? ++step : 0, sw = ++step;
+    els.push(t(40, 165 + r * 80, 400, 80, `$${pc.dg}$`, 50, { align: "left", middle: true, fixed: true, colour: pc.c, step: s1 }));
+    if (pc.full) els.push(t(440, 165 + r * 80, 440, 80, `$${pc.full}$`, 42, { align: "left", middle: true, fixed: true, colour: pc.c, step: s2 }));
+    els.push(...bub(n, 1420, o, pc.used, pc.c, s1, sw));   // over the digits being multiplied, until the answer is written
+    items.push(...digits(r, pc.ans, n, { step: sw, colour: pc.c }));
   });
   step += 1;
   els.push(side("$12 + 80 + 90 + 600 = 782$", 7, { step, ...o, size: 50 }));
@@ -180,7 +166,7 @@ const every23 = (() => {
     ...titleEls("Column method, every step: 23 × 34"),
     ...els,
     ...column(["Th", "H", "T", "O"], 1420, 1, [...digits(1, "23", n), sign(2), ...digits(2, "34", n), ...items], [{ r: 3 }, { r: 7, step }], o),
-  ], "Each piece is two digits multiplied, then its zeros. 2 × 4 = 8 goes in the tens column, and then the 0 fills the ones; 2 × 3 = 6 goes in the hundreds, and then the two 0s fill the tens and ones. Blue pieces come from the 20 of the 23, green from the 3.");
+  ], "Each piece is two digits multiplied (2 × 3 = 6), then what they are really worth (20 × 30 = 600), and only then is the whole answer written into the column, zeros included. Blue pieces come from the 20 of the 23, green from the 3.");
 })();
 
 /** 23 × 34, shorter: the two rows from the 4 add to one line (23 × 4), the two rows from the 30 to another (23 × 30), each in a soft section. */
@@ -223,21 +209,23 @@ function workedColumn(id: string, a: number, b: number, o: { title: string; tone
     lineStart.push(step + 1);
     let carry = 0;
     aD.forEach((da, j) => {
-      step += 1;
       const place = 10 ** (j + m), last = j === aD.length - 1, total = da * db + carry, c = PIECE[j];
       const digs = String(total).split("").map(Number).reverse();   // lowest first
       const written = last ? digs : [digs[0]], next = last ? 0 : Math.floor(total / 10);
       const A = da * 10 ** j, Bv = db * 10 ** m;
       const who = j > 0 && m > 0 ? `the $${da}$ and the $${db}$ are in the ${placeName(10 ** j)}: ` : j > 0 ? `the $${da}$ is in the ${placeName(10 ** j)}: ` : m > 0 ? `the $${db}$ of $${b}$ is in the ${placeName(10 ** m)}: ` : "";
-      let text = `${who}$${A} \\times ${Bv} = ${A * Bv}$`;
-      if (carry > 0) text += `, plus the carried $${carry * place}$ is $${total * place}$`;
-      text += `, so write ${written.map((d, i) => `$${d}$ in the ${placeName(place * 10 ** i)}`).join(" and ")}`;
-      if (next > 0) text += `, carry $${next}$ ${unitName(place * 10, next)}`;
-      caps.push({ text, colour: c });
-      written.forEach((d, i) => items.push({ r: 4 + m, col: n - 1 - (j + m + i), s: String(d), colour: c, step }));
-      els.push(...bub(n, X, g, [[2, n - 1 - j], [3, n - 1 - m]], c, step));
-      if (carry > 0) els.push(...bub(n, X, g, [[1, n - 1 - (j + m), true]], PIECE[j - 1], step));
-      if (next > 0) items.push({ r: 1, col: n - 1 - (j + m + 1), s: String(next), small: true, colour: c, step });
+      let say = `${who}$${A} \\times ${Bv} = ${A * Bv}$`;
+      if (carry > 0) say += `, plus the carried $${carry * place}$ is $${total * place}$`;
+      let write = `, so write ${written.map((d, i) => `$${d}$ in the ${placeName(place * 10 ** i)}`).join(" and ")}`;
+      if (m > 0 && j === 0) write += `, with a $0$ in the ones`;
+      if (next > 0) write += `, carry $${next}$ ${unitName(place * 10, next)}`;
+      const sM = ++step, sW = ++step;   // multiply first (sM), then write it into the column (sW)
+      caps.push({ text: say, colour: c }, { text: say + write, colour: c });
+      written.forEach((d, i) => items.push({ r: 4 + m, col: n - 1 - (j + m + i), s: String(d), colour: c, step: sW }));
+      if (m > 0 && j === 0) for (let z = 0; z < m; z++) items.push({ r: 4 + m, col: n - 1 - z, s: "0", step: sW });   // the place-holder zero, with the first digit of the line
+      els.push(...bub(n, X, g, [[2, n - 1 - j], [3, n - 1 - m]], c, sM, sW + 1));
+      if (carry > 0) els.push(...bub(n, X, g, [[1, n - 1 - (j + m), true]], PIECE[j - 1], sM, sW + 1));
+      if (next > 0) items.push({ r: 1, col: n - 1 - (j + m + 1), s: String(next), small: true, colour: c, step: sW });
       carry = next;
     });
     sum += a * db * 10 ** m;
@@ -262,8 +250,6 @@ function workedColumn(id: string, a: number, b: number, o: { title: string; tone
 }
 const compact23 = workedColumn(`${P}-compact-23x34`, 23, 34, { title: "Column method: 23 × 34", tone: 0.6,
   brief: "The shorter column, built a pair of digits at a time, with no place-holder zero: each time ask what the digits are worth. 3 × 4 = 12; 20 × 4 = 80 and the carried 10 makes 90; the 3 of 34 is in the tens so 3 × 30 = 90; 2 and 3 are both in the tens so 20 × 30 = 600. Colour is the part of the 23 in use." });
-const carry64 = workedColumn(`${P}-carry-64x7`, 64, 7, { title: "Column method with carrying: 64 × 7", tone: 0.6, intro: "$64 \\times 7 = (60 \\times 7) + (4 \\times 7)$",
-  brief: "4 × 7 = 28: write the 8 and carry the 2 tens. The 6 is in the tens, so 60 × 7 = 420, plus the carried 20 makes 440: write 4 in the tens and 4 in the hundreds." });
 const ex79 = workedColumn(`${P}-column-79x3`, 79, 3, { title: "Column method: 79 × 3", tone: 0.3,
   brief: "Same approach. 9 × 3 = 27, carry 2 tens. 70 × 3 = 210, plus the carried 20 makes 230: write 3 in the tens and 2 in the hundreds." });
 const ex158 = workedColumn(`${P}-column-158x9`, 158, 9, { title: "Column method, three digits: 158 × 9", tone: 0.3,
@@ -279,8 +265,8 @@ const slides: Slide[] = [
     "Say what each pair of digits is worth, and carry",
   ]),
   part23,
-  S.whiteboard(`${P}-partitions`, "Partitioning", partitions, "Partitions to do on mini whiteboards straight after the worked partition: four multiplications each, nothing worked out.", {}),
-  every23, collapse23, compact23, carry64, ex79, ex158, ex236,
+  every23, collapse23, compact23, ex79, ex158, ex236,
+  S.whiteboard(`${P}-partitions`, "Partitioning", partitions, "Partitions to do on mini whiteboards before the column practice: four multiplications each, nothing worked out.", {}),
   S.whiteboard(`${P}-whiteboards`, "Column method", whiteboards, "Whiteboards before the book work: set each out in columns. No scaffolding. 365 × 8 has two carries; 41 × 62 and 52 × 46 need the place-holder 0.", {}),
   S.plainBook(`${P}-book`, book, 3, "Use the column method to work out each one.", "Column method"),
   S.summary(`${P}-summary`, "Summary", [
