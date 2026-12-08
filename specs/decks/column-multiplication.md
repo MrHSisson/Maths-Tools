@@ -1,6 +1,6 @@
 # Column multiplication (lesson 2 of the multiplication sequence)
 
-**Status: plan revised for Harry's two-part partition spine, waiting for Harry's yes (2026-12-08). Nothing built.** Follows lesson 1, "Multiplying by partitioning" (`specs/decks/multiplying-by-partitioning.md`, deck id `multiplying-by-partitioning`, merged). Script to write: `specs/decks/column-multiplication.build.ts`, deck id `column-multiplication`, slide prefix `cm`.
+**Status: built and pushed to the shared copy (2026-12-08), 13 slides; deck id `column-multiplication`.** As built: no starter and no grid (Harry); column sums are single-digit text elements on a place-value grid, no new piece; book Q6 is 436 × 29 (28 is used on the 64 × 7 slide). The tables below are the plan as agreed; the starter row (slide 3) and the 241 × 3 slide's cut option were not used as written.
 
 **Class / year:** Year 7, top set, no calculators · **Length:** one hour, practice kept light.
 
