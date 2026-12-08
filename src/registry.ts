@@ -160,7 +160,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: 'A-Level Games',
     subject: 'A-Level',
     tools: [
-      { id: 'a-level-bingo', path: '/a-level-bingo', name: 'A-Level Bingo', description: 'Class bingo for A-level revision: students pick 9 of 25 answers, you ask the questions (AS Pure, A2 Pure, Statistics and Mechanics), and Check bingo verifies a claim', enabled: false, load: () => import('./tools/Interactive/ALevelBingo') },
+      { id: 'a-level-bingo', path: '/a-level-bingo', name: 'A-Level Bingo', description: 'Class bingo for A-level revision: the board of 25 answers pools from any of the three decks (AS Pure, A2 Pure, Statistics and Mechanics) and either level; students pick 9, you ask the questions, and Check bingo verifies a claim', enabled: true, load: () => import('./tools/Interactive/ALevelBingo') },
       { id: 'a-level-vegas', path: '/a-level-vegas', name: 'A-Level Vegas', description: 'Revision betting game: groups stake play money on a topic, then answer the question: right wins the stake, wrong loses it, with an all-in final round (AS Pure, A2 Pure, Statistics and Mechanics)', enabled: false, load: () => import('./tools/Interactive/ALevelVegas') },
     ],
   },

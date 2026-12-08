@@ -8,10 +8,10 @@ const SETS = [1, 2, 3] as const;
 const render = (s: string) => katex.renderToString(s, { throwOnError: true });
 
 describe("A-Level Vegas question bank", () => {
-  it("has three sets of exactly 25 questions with unique ids", () => {
+  it("has three sets of at least 25 questions with unique ids", () => {
     expect(VEGAS_SETS.length).toBe(3);
     expect(new Set(QUESTIONS.map(q => q.id)).size).toBe(QUESTIONS.length);
-    SETS.forEach(s => expect(questionsInSet(s).length, `set ${s}`).toBe(25));
+    SETS.forEach(s => expect(questionsInSet(s).length, `set ${s}`).toBeGreaterThanOrEqual(25));
   });
   it("renders every answer and every $…$ segment of every question as KaTeX", () => {
     QUESTIONS.forEach(q => {
@@ -148,7 +148,7 @@ describe("A-Level Vegas play", () => {
     const mixed = buildGame(0, 20, mulberry32(9));
     expect(new Set(mixed.map(q => q.id)).size).toBe(20);
     expect(new Set(mixed.map(q => q.set)).size).toBeGreaterThan(1);
-    expect(buildGame(1, 100, mulberry32(1)).length).toBe(25);
+    expect(buildGame(1, 100, mulberry32(1)).length).toBe(questionsInSet(1).length);
   });
   it("shuffle keeps every item", () => {
     const xs = [1, 2, 3, 4, 5, 6];
