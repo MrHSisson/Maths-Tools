@@ -19,9 +19,10 @@ const must = (ok: boolean, msg: string) => { if (!ok) throw new Error(`plan chec
 const parts = (n: number) => String(n).split("").map((d, i, a) => Number(d) * 10 ** (a.length - 1 - i)).filter((x) => x > 0);
 
 must(64 * 7 === 448 && 60 * 7 + 4 * 7 === 448 && 420 + 28 === 448, "64 x 7");
-must(4 * 7 === 28 && 60 * 7 === 420 && 28 + 420 === 448, "64 x 7 pieces");
-must(26 * 34 === 884 && 20 * 30 + 20 * 4 + 6 * 30 + 6 * 4 === 884 && 6 * 4 + 20 * 4 === 26 * 4 && 6 * 30 + 20 * 30 === 26 * 30 && 104 + 780 === 884, "26 x 34 pieces and collapse");
-must(26 * 4 === 104 && 26 * 30 === 780 && 26 * 3 === 78 && 3 * 6 === 18 && 18 + 0 === 18 && 3 * 2 + 1 === 7, "26 x 34 compact lines");
+must(4 * 7 === 28 && 60 * 7 === 420 && 28 + 420 === 448 && 420 + 20 === 440 && 440 + 8 === 448, "64 x 7 pieces and carry");
+must(23 * 34 === 782 && 20 * 34 + 3 * 34 === 782 && 20 * 30 + 20 * 4 + 3 * 30 + 3 * 4 === 782, "23 x 34 partition");
+must(3 * 4 === 12 && 20 * 4 === 80 && 3 * 30 === 90 && 20 * 30 === 600 && 2 * 4 === 8 && 3 * 3 === 9 && 2 * 3 === 6, "23 x 34 pieces");
+must(12 + 80 === 23 * 4 && 90 + 600 === 23 * 30 && 92 + 690 === 782 && 23 * 3 === 69, "23 x 34 collapse");
 
 // ---------- the questions ----------
 /** Column working for a × b (a on top, b below): one line for a single digit, a line per part of b otherwise, then the lines added. */
@@ -48,7 +49,7 @@ const whiteboards = [wbQ(`${P}-w1`, 47, 6), wbQ(`${P}-w2`, 365, 8), wbQ(`${P}-w3
 must(whiteboards.map((q) => q.answer[0]).join() === "$282$,$2920$,$2542$,$2392$", "whiteboard answers");
 const book = [bookQ(`${P}-b1`, 83, 6), bookQ(`${P}-b2`, 275, 4), bookQ(`${P}-b3`, 68, 15), bookQ(`${P}-b4`, 74, 38), bookQ(`${P}-b5`, 96, 57), bookQ(`${P}-b6`, 436, 29)];
 must(book.map((q) => q.answer[0]).join() === "$498$,$1100$,$1020$,$2812$,$5472$,$12644$", "book answers");
-assertFreshNumbers({ worked: [64, 7, 26, 34], sections: { whiteboards, "book work": book } });
+assertFreshNumbers({ worked: [64, 7, 23, 34], sections: { whiteboards, "book work": book } });
 
 // ---------- the column sum: digits on a place-value grid ----------
 type Item = { r: number; col: number; s: string; step?: number; colour?: string; small?: boolean };
@@ -74,7 +75,7 @@ const sign = (r: number): Item => ({ r, col: -1, s: "\\times" });
 const side = (text: string, r: number, o: { step?: number; colour?: string; y0?: number; rh?: number; size?: number } = {}) =>
   t(40, (o.y0 ?? 170) + r * (o.rh ?? 96), 840, o.rh ?? 96, text, o.size ?? 50, { align: "left", middle: true, fixed: true, ...(o.colour ? { colour: o.colour } : {}), ...(o.step ? { step: o.step } : {}) });
 /** A small caption under a column, one per click (`i` places it). */
-const note = (text: string, step: number, colour: string, x: number, y: number, w = 700) => t(x, y, w, 70, text, 36, { align: "center", middle: true, colour, step, fixed: true });
+const note = (text: string, step: number, colour: string, x: number, y: number, w = 700) => t(x, y, w, 56, text, 36, { align: "center", middle: true, colour, step, fixed: true });
 
 /** A worked chain of maths lines (as in lesson 1): each row is one click, the first is there when the slide opens. */
 const chain = (id: string, title: string, rows: string[], brief: string, ys: number[]): Slide =>
@@ -84,141 +85,188 @@ const chain = (id: string, title: string, rows: string[], brief: string, ys: num
   ], brief);
 
 // ---------- the slides ----------
-const part64 = chain(`${P}-partition-64x7`, "Partitioning: 64 × 7", [
-  `$64 \\times 7 = ${B("(60 \\times 7)")} + ${V("(4 \\times 7)")}$`,
-  `$= ${B("420")} + ${V("28")}$`,
-  "$= 448$",
-], "Lesson 1's partitioning: split the 64 by place value, multiply each part by 7, add. Maths only; talk through each step.", [260, 410, 560]);
+/** Left-aligned lines of working, one per click (the first is there when the slide opens), level with `y0 + i * pitch`. */
+const lines = (rows: string[], o: { y0?: number; pitch?: number; size?: number; w?: number; colours?: (string | undefined)[] } = {}) =>
+  rows.map((r, i) => t(40, (o.y0 ?? 230) + i * (o.pitch ?? 110), o.w ?? 840, o.pitch ?? 110, r, o.size ?? 56, { align: "left", middle: true, fixed: true, ...(o.colours?.[i] ? { colour: o.colours[i] } : {}), ...(i > 0 ? { step: i } : {}) }));
+const TINT_P = "#ede9fe", TINT_B = "#dbeafe";   // pale purple and blue behind the pieces they belong to
+const tint = (x: number, y: number, w: number, h: number, fill: string, step: number) => ({ kind: "shape", shape: "rect", x, y, w, h, fill, stroke: fill, strokeWidth: 0, radius: 12, step } as never);
 
-/** 64 × 7, every step: the two pieces as rows of a column, level with the same pieces written at the left. */
-const every64 = (() => {
-  const n = 3;
-  return makeSlide(`${P}-every-64x7`, "teach", "Column method, every step: 64 × 7", [
-    ...titleEls("Column method, every step: 64 × 7"),
-    side(`$${V("4 \\times 7 = 28")}$`, 3, { step: 1 }), side(`$${B("60 \\times 7 = 420")}$`, 4, { step: 2 }), side("$28 + 420 = 448$", 5, { step: 3 }),
+const part23 = chain(`${P}-partition-23x34`, "Partitioning: 23 × 34", [
+  `$23 \\times 34 = (20 \\times 34) + (3 \\times 34)$`,
+  `$20 \\times 34 = ${B("(20 \\times 30)")} + ${V("(20 \\times 4)")}$`,
+  `$3 \\times 34 = ${B("(3 \\times 30)")} + ${V("(3 \\times 4)")}$`,
+  `$23 \\times 34 = ${B("(20 \\times 30)")} + ${V("(20 \\times 4)")}$\n$\\quad + ${B("(3 \\times 30)")} + ${V("(3 \\times 4)")}$`,
+  `$= ${B("600")} + ${V("80")} + ${B("90")} + ${V("12")} = 782$`,
+], "Lesson 1's partitioning: split the 23 (20 and 3), multiply each part by the whole 34, then split the 34 inside each product. Four pieces. Blue pieces come from the 30, purple pieces from the 4. Maths only; talk through each step.", [190, 300, 400, 500, 730]);
+
+/** Why 2 × 3 will do: a product of two tens-numbers is a product of two digits, then the zeros. A strip of place-value columns shows where the digit product lands. */
+function zerosSlide(id: string, title: string, a: number, b: number, rowsText: string[], digitsProduct: string, result: string, brief: string): Slide {
+  const n = 3, o = { cw: 130, rh: 110, size: 84, y0: 250 };
+  const colX = (i: number) => 1420 - (n - 1 - i) * 130;
+  const landing = result.length - 1;   // the result's first digit sits this many columns left of the ones
+  return makeSlide(id, "teach", title, [
+    ...titleEls(title),
+    ...lines(rowsText, { y0: 220, pitch: 120, size: 50 }),
     ...column(["H", "T", "O"], 1420, 1, [
-      ...digits(1, "64", n), sign(2), ...digits(2, "7", n),
-      ...digits(3, "28", n, { step: 1, colour: PURPLE }), ...digits(4, "420", n, { step: 2, colour: BLUE }), ...digits(5, "448", n, { step: 3 }),
-    ], [{ r: 3 }, { r: 5, step: 3 }]),
-  ], "The partition written as a sum: each piece of the partition is one row of the column. 4 × 7 = 28 (purple), 60 × 7 = 420 (blue, ends in 0 because it is tens times ones), then the rows are added.");
-})();
+      ...digits(1, digitsProduct, n, { step: 4, colour: "#64748b" }),
+      ...digits(2, result, n, { step: 5, colour: BLUE }),
+    ], [], o),
+    { kind: "line", x: colX(2) - 15, y: 250 + 1.9 * 110, w: -130 * landing + 40, h: 0.15 * 110 + 20, colour: BLUE, width: 6, arrow: true, step: 5 } as never,
+  ], brief);
+}
+const zeros20x4 = zerosSlide(`${P}-zeros-20x4`, "Digits first: 20 × 4", 20, 4, [
+  "$20 \\times 4$", `$= 2 \\times ${B("10")} \\times 4$`, `$= 2 \\times 4 \\times ${B("10")}$`, `$= 8 \\times ${B("10")}$`, "$= 80$",
+], "8", "80", "Why 2 × 4 will do: 20 is 2 × 10, so 20 × 4 is 2 × 4 then × 10. The 8 is worked out as an ordinary digit product, and the × 10 moves it one column to the left, leaving a 0 in the ones.");
+const zeros20x30 = zerosSlide(`${P}-zeros-20x30`, "Digits first: 20 × 30", 20, 30, [
+  "$20 \\times 30$", `$= 2 \\times ${B("10")} \\times 3 \\times ${V("10")}$`, `$= 2 \\times 3 \\times ${B("10")} \\times ${V("10")}$`, `$= 6 \\times 100$`, "$= 600$",
+], "6", "600", "Why 2 × 3 will do: both numbers have a ten in them, so there are two tens to multiply in: 10 × 10 = 100. The 6 is a digit product, and × 100 moves it two columns to the left, leaving 0 in the tens and ones.");
 
-/** 64 × 7, collapsed: the two rows folded into one line with a carry. */
-const collapse64 = (() => {
-  const n = 3;
-  return makeSlide(`${P}-collapse-64x7`, "teach", "Column method, collapsed: 64 × 7", [
-    ...titleEls("Column method, collapsed: 64 × 7"),
-    ...column(["H", "T", "O"], 640, 0.6, [
-      ...digits(2, "64", n), sign(3), ...digits(3, "7", n),
-      ...digits(4, "28", n, { colour: PURPLE }), ...digits(5, "420", n, { colour: BLUE }), ...digits(6, "448", n),
-    ], [{ r: 4 }, { r: 6 }]),
-    ...column(["H", "T", "O"], 1420, 0.6, [
-      { r: 1, col: 1, s: "2", small: true, colour: PURPLE, step: 1 },
-      ...digits(2, "64", n), sign(3), ...digits(3, "7", n),
-      ...digits(4, "8", n, { step: 1 }), ...digits(4, "44", n, { end: 1, step: 2 }),
-    ], [{ r: 4 }]),
-    note("$28$: write the $8$, carry the $2$ tens", 1, PURPLE, 860, 720, 640),
-    note("$420 + 20 = 440$, so $44$ tens", 2, BLUE, 860, 790, 640),
-  ], "The two rows folded into one. The 8 stays in the ones; the 20 from the 28 is carried and joins the 420 (440 is 44 tens). Nothing new is being done: the carry is the 28 and the 420 being added.");
-})();
+const rule = makeSlide(`${P}-digits-zeros`, "teach", "Digits first, zeros second", [
+  ...titleEls("Digits first, zeros second"),
+  ...["piece", "multiply the digits", "zeros", "answer lands in"].map((h, i) => t([40, 360, 900, 1170][i], 190, [320, 520, 260, 400][i], 70, h, 34, { colour: "#64748b", bold: true, middle: true, fixed: true })),
+  ...([
+    ["$3 \\times 4$", "$3 \\times 4 = 12$", "none", "the ones (the 1 spills into the tens)", PURPLE],
+    ["$20 \\times 4$", "$2 \\times 4 = 8$", "one", "the tens: $80$", PURPLE],
+    ["$3 \\times 30$", "$3 \\times 3 = 9$", "one", "the tens: $90$", BLUE],
+    ["$20 \\times 30$", "$2 \\times 3 = 6$", "two", "the hundreds: $600$", BLUE],
+  ] as const).flatMap(([piece, dg, zs, lands, colour], i) => [piece, dg, zs, lands].map((txt, c) =>
+    t([40, 360, 900, 1170][c], 280 + i * 120, [320, 520, 260, 400][c], 110, txt, [48, 48, 40, 38][c], { middle: true, fixed: true, ...(c === 0 ? { colour } : {}), step: i + 1 }))),
+  t(40, 770, 1520, 120, "Multiply the digits. Each zero moves the answer one column to the left.", 40, { bold: true, colour: BLUE, middle: true, align: "center", fixed: true, step: 5 }),
+], "The four pieces of 23 × 34. Each is two digits multiplied, then the zeros of the two numbers decide the column: this is why the column method can multiply the digits and write the answer in the right column.");
 
-const placeValue = makeSlide(`${P}-place-value`, "teach", "Place value of a product", [
-  ...titleEls("Place value of a product"),
-  ...[
-    ["digit × ones", "$2 \\times 5 = 10 \\qquad 7 \\times 4 = 28$", "ones or more", 190],
-    ["digit × tens", "$2 \\times 40 = 80 \\qquad 3 \\times 40 = 120$", "tens or more: the ones digit is always $0$", 390],
-    ["digit × hundreds", "$2 \\times 300 = 600 \\qquad 4 \\times 300 = 1200$", "hundreds or more: the tens and ones digits are always $0$", 590],
-  ].flatMap(([label, calc, rule, y], i) => [
-    t(40, y as number, 330, 130, label as string, 40, { colour: "#64748b", bold: true, middle: true, fixed: true, ...(i ? { step: i } : {}) }),
-    t(380, y as number, 760, 130, calc as string, 46, { middle: true, fixed: true, ...(i ? { step: i } : {}) }),
-    t(1150, y as number, 430, 130, rule as string, 34, { bold: true, middle: true, colour: BLUE, fixed: true, ...(i ? { step: i } : {}) }),
-  ]),
-], "The rule the next slides rest on: a digit times a tens number is always a tens number or more, and a digit times a hundreds number is always hundreds or more. Say it aloud for each row and ask for a few more examples.");
-
-const part26 = chain(`${P}-partition-26x34`, "Partitioning: 26 × 34", [
-  `$26 \\times 34 = (20 + 6) \\times (30 + 4)$`,
-  `$= ${B("(20 \\times 30)")} + ${V("(20 \\times 4)")}$\n$\\quad + ${B("(6 \\times 30)")} + ${V("(6 \\times 4)")}$`,
-  `$= ${B("600")} + ${V("80")} + ${B("180")} + ${V("24")}$`,
-  "$= 884$",
-], "Partition both numbers by place value: every part of the 26 meets every part of the 34, four multiplications. Blue is the 30 part of the 34, purple the 4 part. Maths only; talk through each step.", [210, 340, 580, 720]);
-
-/** 26 × 34, every step: the four pieces as four rows of a column (smaller rows so all fit), level with the same pieces at the left. */
-const every26 = (() => {
+/** 23 × 34, every step: each piece arrives in two clicks, the digit product in its column, then its zeros. */
+const every23 = (() => {
   const n = 4, o = { rh: 80, size: 64, y0: 165 };
-  const pieces: [string, string, string][] = [["6 \\times 4 = 24", "24", PURPLE], ["20 \\times 4 = 80", "80", PURPLE], ["6 \\times 30 = 180", "180", BLUE], ["20 \\times 30 = 600", "600", BLUE]];
-  return makeSlide(`${P}-every-26x34`, "teach", "Column method, every step: 26 × 34", [
-    ...titleEls("Column method, every step: 26 × 34"),
-    ...pieces.map(([text, , c], i) => side(`$${c === PURPLE ? V(text) : B(text)}$`, 3 + i, { step: i + 1, ...o, size: 46 })),
-    side("$24 + 80 + 180 + 600 = 884$", 7, { step: 5, ...o, size: 46 }),
-    ...column(["Th", "H", "T", "O"], 1420, 1, [
-      ...digits(1, "26", n), sign(2), ...digits(2, "34", n),
-      ...pieces.flatMap(([, d, c], i) => digits(3 + i, d, n, { step: i + 1, colour: c })),
-      ...digits(7, "884", n, { step: 5 }),
-    ], [{ r: 3 }, { r: 7, step: 5 }], o),
-  ], "Every piece of the partition is one row of the column, in the same colours: the two purple rows come from the 4, the two blue rows from the 30. Look at where each lands: 20 × 4 = 80 and 6 × 30 = 180 are tens or more, so their ones digit is 0.");
+  const pieces: { dg: string; full: string; ans: string; c: string; d: string }[] = [
+    { dg: "3 \\times 4 = 12", full: "", ans: "12", c: PURPLE, d: "12" },
+    { dg: "2 \\times 4 = 8", full: "20 \\times 4 = 80", ans: "80", c: PURPLE, d: "8" },
+    { dg: "3 \\times 3 = 9", full: "3 \\times 30 = 90", ans: "90", c: BLUE, d: "9" },
+    { dg: "2 \\times 3 = 6", full: "20 \\times 30 = 600", ans: "600", c: BLUE, d: "6" },
+  ];
+  let step = 0;
+  const els: Slide["elements"] = [], items: Item[] = [];
+  pieces.forEach((pc, i) => {
+    const r = 3 + i;
+    if (!pc.full) {   // 3 × 4: no zeros, one click
+      step += 1;
+      els.push(t(40, 165 + r * 80, 400, 80, `$${pc.dg}$`, 50, { align: "left", middle: true, fixed: true, colour: pc.c, step }));
+      items.push(...digits(r, pc.ans, n, { step, colour: pc.c }));
+    } else {
+      step += 1;
+      els.push(t(40, 165 + r * 80, 400, 80, `$${pc.dg}$`, 50, { align: "left", middle: true, fixed: true, colour: pc.c, step }));
+      items.push(...digits(r, pc.d, n, { end: pc.ans.length - 1 === 2 ? 1 : 2 - (pc.ans.length - 2), step, colour: pc.c }));
+      step += 1;
+      els.push(t(440, 165 + r * 80, 440, 80, `$${pc.full}$`, 42, { align: "left", middle: true, fixed: true, colour: pc.c, step }));
+      items.push(...digits(r, "0".repeat(pc.ans.length - 1), n, { step, colour: pc.c }));
+    }
+  });
+  step += 1;
+  els.push(side("$12 + 80 + 90 + 600 = 782$", 7, { step, ...o, size: 50 }));
+  items.push(...digits(7, "782", n, { step }));
+  return makeSlide(`${P}-every-23x34`, "teach", "Column method, every step: 23 × 34", [
+    ...titleEls("Column method, every step: 23 × 34"),
+    ...els,
+    ...column(["Th", "H", "T", "O"], 1420, 1, [...digits(1, "23", n), sign(2), ...digits(2, "34", n), ...items], [{ r: 3 }, { r: 7, step }], o),
+  ], "Each piece is two digits multiplied, then its zeros. 2 × 4 = 8 goes in the tens column, and then the 0 fills the ones; 2 × 3 = 6 goes in the hundreds, and then the two 0s fill the tens and ones. Purple pieces come from the 4, blue from the 30.");
 })();
 
-/** 26 × 34, collapsed: the two purple rows add to one line (26 × 4), the two blue rows to another (26 × 30). */
-const collapse26 = (() => {
+/** 23 × 34, collapsed: the two purple rows add to one line (23 × 4), the two blue rows to another (23 × 30). */
+const collapse23 = (() => {
   const n = 4, o = { rh: 80, size: 64, y0: 165 };
-  return makeSlide(`${P}-collapse-26x34`, "teach", "Column method, collapsed: 26 × 34", [
-    ...titleEls("Column method, collapsed: 26 × 34"),
+  return makeSlide(`${P}-collapse-23x34`, "teach", "Column method, collapsed: 23 × 34", [
+    ...titleEls("Column method, collapsed: 23 × 34"),
+    tint(110, 165 + 3 * 80 + 6, 610, 2 * 80 - 8, TINT_P, 1), tint(110, 165 + 5 * 80 + 6, 610, 2 * 80 - 8, TINT_B, 3),
     ...column(["Th", "H", "T", "O"], 640, 0.6, [
-      ...digits(1, "26", n), sign(2), ...digits(2, "34", n),
-      ...digits(3, "24", n, { colour: PURPLE }), ...digits(4, "80", n, { colour: PURPLE }), ...digits(5, "180", n, { colour: BLUE }), ...digits(6, "600", n, { colour: BLUE }), ...digits(7, "884", n),
+      ...digits(1, "23", n), sign(2), ...digits(2, "34", n),
+      ...digits(3, "12", n, { colour: PURPLE }), ...digits(4, "80", n, { colour: PURPLE }), ...digits(5, "90", n, { colour: BLUE }), ...digits(6, "600", n, { colour: BLUE }), ...digits(7, "782", n),
     ], [{ r: 3 }, { r: 7 }], o),
     ...column(["Th", "H", "T", "O"], 1480, 0.6, [
-      ...digits(1, "26", n), sign(2), ...digits(2, "34", n),
-      ...digits(3, "104", n, { step: 1, colour: PURPLE }), ...digits(4, "780", n, { step: 2, colour: BLUE }), ...digits(5, "884", n, { step: 3 }),
-    ], [{ r: 3 }, { r: 5, step: 3 }], o),
-    note("$24 + 80 = 104 = 26 \\times 4$", 1, PURPLE, 900, 660, 640),
-    note("$180 + 600 = 780 = 26 \\times 30$", 2, BLUE, 900, 730, 640),
-  ], "The four rows fold into two. 24 + 80 is every piece that came from the 4, which is just 26 × 4 = 104. 180 + 600 is every piece from the 30, which is 26 × 30 = 780. Then 104 + 780 = 884, the same total.");
+      ...digits(1, "23", n), sign(2), ...digits(2, "34", n),
+      ...digits(3, "92", n, { step: 2, colour: PURPLE }), ...digits(4, "690", n, { step: 4, colour: BLUE }), ...digits(5, "782", n, { step: 5 }),
+    ], [{ r: 3 }, { r: 5, step: 5 }], o),
+    note("the pieces from the $4$: $12 + 80$", 1, PURPLE, 880, 670, 680),
+    note("$12 + 80 = 92 = 23 \\times 4$", 2, PURPLE, 880, 725, 680),
+    note("the pieces from the $30$: $90 + 600$", 3, BLUE, 880, 780, 680),
+    note("$90 + 600 = 690 = 23 \\times 30$", 4, BLUE, 880, 835, 680),
+  ], "The four rows fold into two by regrouping: the two pieces that came from the 4 together, and the two that came from the 30 together. 12 + 80 is every piece from the 4, which is just 23 × 4 = 92; 90 + 600 is every piece from the 30, which is 23 × 30 = 690. Then 92 + 690 = 782.");
 })();
 
-/** 26 × 34, the compact column: carries and the place-holder 0, one step per click. */
-const compact26 = (() => {
+/** 23 × 34, the compact column: the carry and the place-holder 0, one step per click. */
+const compact23 = (() => {
   const n = 4;
   const steps = [
-    ["$4 \\times 6 = 24$: write $4$, carry $2$ tens", PURPLE], ["$4 \\times 20 = 80$, plus $20$ is $100$", PURPLE],
-    ["$\\times 30$ is $\\times 3$ then $\\times 10$: the $0$ holds the ones", BLUE], ["$30 \\times 6 = 180$: write $8$ tens, carry $1$ hundred", BLUE],
-    ["$30 \\times 20 = 600$, plus $100$ is $700$", BLUE], ["$104 + 780 = 884$", "#0f172a"],
+    ["$4 \\times 3 = 12$: write the $2$, carry the $1$ ten", PURPLE], ["$4 \\times 2$ tens $= 8$ tens, plus $1$ ten is $9$ tens", PURPLE],
+    ["$\\times 30$ is $\\times 3$ then $\\times 10$: the $0$ holds the ones", BLUE], ["$3 \\times 3 = 9$: in the tens, because of the $0$", BLUE],
+    ["$3 \\times 2 = 6$: in the hundreds", BLUE], ["$92 + 690 = 782$", "#0f172a"],
   ] as const;
-  return makeSlide(`${P}-compact-26x34`, "teach", "Column method: 26 × 34", [
-    ...titleEls("Column method: 26 × 34"),
+  return makeSlide(`${P}-compact-23x34`, "teach", "Column method: 23 × 34", [
+    ...titleEls("Column method: 23 × 34"),
     ...steps.map(([text, colour], i) => t(40, 230 + i * 100, 840, 90, text, 40, { align: "left", middle: true, fixed: true, colour, step: i + 1 })),
     ...column(["Th", "H", "T", "O"], 1420, 0.3, [
-      { r: 1, col: 2, s: "2", small: true, colour: PURPLE, step: 1 }, { r: 1, col: 1, s: "1", small: true, colour: BLUE, step: 4 },
-      ...digits(2, "26", n), sign(3), ...digits(3, "34", n),
-      ...digits(4, "4", n, { step: 1, colour: PURPLE }), ...digits(4, "10", n, { end: 2, step: 2, colour: PURPLE }),
-      ...digits(5, "0", n, { step: 3, colour: BLUE }), ...digits(5, "8", n, { end: 2, step: 4, colour: BLUE }), ...digits(5, "7", n, { end: 1, step: 5, colour: BLUE }),
-      ...digits(6, "884", n, { step: 6 }),
+      { r: 1, col: 2, s: "1", small: true, colour: PURPLE, step: 1 },
+      ...digits(2, "23", n), sign(3), ...digits(3, "34", n),
+      ...digits(4, "2", n, { step: 1, colour: PURPLE }), ...digits(4, "9", n, { end: 2, step: 2, colour: PURPLE }),
+      ...digits(5, "0", n, { step: 3, colour: BLUE }), ...digits(5, "9", n, { end: 2, step: 4, colour: BLUE }), ...digits(5, "6", n, { end: 1, step: 5, colour: BLUE }),
+      ...digits(6, "782", n, { step: 6 }),
     ], [{ r: 4 }, { r: 6, step: 6 }]),
-  ], "The two collapsed lines, written the quick way. The first line is 26 × 4: write the 4, carry the 2 tens. The second is 26 × 30: the 0 holds the ones column, then 26 × 3 = 78 shifted one place. The carries sit in the column where they are added.");
+  ], "The two collapsed lines, written the quick way. First line: 4 × 3 = 12, write the 2 and carry the 1 ten; 4 × 2 tens is 8 tens, plus the carried ten is 9 tens. Second line: the 0 holds the ones column, then 3 × 3 = 9 sits in the tens and 3 × 2 = 6 in the hundreds, the same digit products as before.");
+})();
+
+/** Carrying, the ones: 64 × 7, 4 × 7 = 28, write the 8, carry the 20. */
+const carryOnes = (() => {
+  const n = 3;
+  return makeSlide(`${P}-carry-ones-64x7`, "teach", "Carrying, the ones: 64 × 7", [
+    ...titleEls("Carrying, the ones: 64 × 7"),
+    tint(30, 340, 580, 110, TINT_P, 1),
+    ...lines(["$64 \\times 7 = (60 \\times 7) + (4 \\times 7)$", `$4 \\times 7 = ${V("28")}$`, `$28 = ${V("20")} + 8$`, "write the $8$ in the ones", `the $${V("20")}$ is $2$ tens: carry it to the tens`], { y0: 220, pitch: 120, size: 48 }),
+    ...column(["H", "T", "O"], 1420, 1, [
+      ...digits(2, "64", n), sign(3), ...digits(3, "7", n),
+      ...digits(4, "8", n, { step: 3 }), { r: 1, col: 1, s: "2", small: true, colour: PURPLE, step: 4 },
+    ], [{ r: 4 }]),
+  ], "Slowly: 4 × 7 = 28 is 2 tens and 8 ones. The 8 stays in the ones column. The 20 cannot fit in the ones column, so it moves to the tens column, written small above the 6 so it is added when the tens are done.");
+})();
+
+/** Carrying, the tens: 60 × 7 = 420, plus the carried 20 is 440, so 44 tens. */
+const carryTens = (() => {
+  const n = 3;
+  return makeSlide(`${P}-carry-tens-64x7`, "teach", "Carrying, the tens: 64 × 7", [
+    ...titleEls("Carrying, the tens: 64 × 7"),
+    tint(30, 290, 480, 90, TINT_B, 1),
+    ...lines(["$60 \\times 7$: $6 \\times 7 = 42$, then a zero", `$60 \\times 7 = ${B("420")}$`, "add the carried $20$ to the $420$"].map((x) => x), { y0: 200, pitch: 90, size: 44 }),
+    t(40, 780, 840, 100, "$440$ is $44$ tens: write $4$ in the tens and $4$ in the hundreds", 40, { align: "left", middle: true, fixed: true, step: 4 }),
+    // the small addition: 420 and the carried 20, one under the other
+    ...column(["H", "T", "O"], 720, 0, [
+      ...digits(0, "420", n, { step: 2, colour: BLUE }), { r: 1, col: -1, s: "+", step: 2 }, ...digits(1, "20", n, { step: 2, colour: PURPLE }),
+      ...digits(2, "440", n, { step: 3 }),
+    ], [{ r: 2, step: 3 }], { y0: 480, rh: 90, size: 68, cw: 110 }),
+    ...column(["H", "T", "O"], 1420, 1, [
+      { r: 1, col: 1, s: "2", small: true, colour: PURPLE },
+      ...digits(2, "64", n), sign(3), ...digits(3, "7", n),
+      ...digits(4, "8", n), ...digits(4, "44", n, { end: 1, step: 4 }),
+    ], [{ r: 4 }]),
+  ], "Slowly: 60 × 7 = 420 is 6 × 7 = 42 and a zero. The carried 20 is added to it: 420 + 20 = 440, which is 44 tens. The 4 tens go in the tens column and the 4 hundreds in the hundreds column, making 448 with the 8.");
 })();
 
 const slides: Slide[] = [
   S.title(`${P}-title`, "Multiplication", "Column method"),
   S.objective(`${P}-objective`, "Set out a multiplication in columns, as the same partitioning written compactly.", [
-    "Partition a multiplication, then lay every piece out in a column",
-    "Collapse the column, adding the pieces that share a digit",
+    "Say why two digits multiplied can go straight into the right column",
+    "Lay every piece of a partition out in a column, then collapse it",
     "Explain the place-holder $0$ and carrying",
   ]),
-  part64, every64, collapse64,
-  placeValue,
-  part26, every26, collapse26, compact26,
+  part23, zeros20x4, zeros20x30, rule, every23, collapse23, compact23, carryOnes, carryTens,
   S.whiteboard(`${P}-whiteboards`, "Column method", whiteboards, "Whiteboards before the book work: set each out in columns. No scaffolding. 365 × 8 has two carries; 41 × 62 and 52 × 46 need the place-holder 0.", {}),
   S.plainBook(`${P}-book`, book, 3, "Use the column method to work out each one.", "Column method"),
   S.summary(`${P}-summary`, "Summary", [
+    "Multiply the digits, then each zero moves the answer one column to the left.",
     "Partition, then write every piece as a row of the column.",
     "Rows that come from the same digit add together: that is the collapsed column.",
-    "A digit times tens is tens or more; a digit times hundreds is hundreds or more.",
     "Multiplying by tens: the place-holder $0$ holds the ones column.",
-    "Carrying is adding the pieces: $28$ is $20 + 8$, so write the $8$ and carry the $2$ tens.",
+    "Carrying is adding the pieces: $28$ is $20 + 8$, and the $20$ joins the $420$.",
   ]),
 ];
 
 export default () => ({
-  id: ID, title: "Column multiplication", summary: "Every partial product written as a row of the column, then collapsed into the column method: short then long multiplication, place value, the place-holder zero and carrying. Lesson 2 for a Year 7 top set, no calculators.",
+  id: ID, title: "Column multiplication", summary: "Why two digits multiplied go in the right column, every partial product written as a row, then collapsed into the column method with carrying and the place-holder zero. Lesson 2 for a Year 7 top set, no calculators.",
   pitch: "upper" as const, slides,
 });

@@ -1,7 +1,7 @@
 {
  "id": "column-multiplication",
  "title": "Column multiplication",
- "summary": "Every partial product written as a row of the column, then collapsed into the column method: short then long multiplication, place value, the place-holder zero and carrying. Lesson 2 for a Year 7 top set, no calculators.",
+ "summary": "Why two digits multiplied go in the right column, every partial product written as a row, then collapsed into the column method with carrying and the place-holder zero. Lesson 2 for a Year 7 top set, no calculators.",
  "pitch": "upper",
  "slides": [
   {
@@ -73,19 +73,19 @@
      "y": 440,
      "w": 1400,
      "h": 380,
-     "text": "•  Partition a multiplication, then lay every piece out in a column\n•  Collapse the column, adding the pieces that share a digit\n•  Explain the place-holder $0$ and carrying",
+     "text": "•  Say why two digits multiplied can go straight into the right column\n•  Lay every piece of a partition out in a column, then collapse it\n•  Explain the place-holder $0$ and carrying",
      "size": 44,
      "colour": "#334155",
      "id": "cm-objective-3"
     }
    ],
-   "built": "1pg7u7q"
+   "built": "itpvq1"
   },
   {
-   "id": "cm-partition-64x7",
+   "id": "cm-partition-23x34",
    "family": "teach",
-   "title": "Partitioning: 64 × 7",
-   "brief": "Lesson 1's partitioning: split the 64 by place value, multiply each part by 7, add. Maths only; talk through each step.",
+   "title": "Partitioning: 23 × 34",
+   "brief": "Lesson 1's partitioning: split the 23 (20 and 3), multiply each part by the whole 34, then split the 34 inside each product. Four pieces. Blue pieces come from the 30, purple pieces from the 4. Maths only; talk through each step.",
    "els": [
     {
      "kind": "text",
@@ -93,61 +93,103 @@
      "y": 60,
      "w": 1400,
      "h": 100,
-     "text": "Partitioning: 64 × 7",
+     "text": "Partitioning: 23 × 34",
      "size": 64,
      "colour": "#0f172a",
      "bold": true,
-     "id": "cm-partition-64x7-1"
+     "id": "cm-partition-23x34-1"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 260,
+     "y": 190,
      "w": 1400,
      "h": 110,
-     "text": "$64 \\times 7 = \\textcolor{#1d4ed8}{(60 \\times 7)} + \\textcolor{#7c3aed}{(4 \\times 7)}$",
+     "text": "$23 \\times 34 = (20 \\times 34) + (3 \\times 34)$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-partition-64x7-2"
+     "id": "cm-partition-23x34-2"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 410,
+     "y": 300,
      "w": 1400,
      "h": 110,
-     "text": "$= \\textcolor{#1d4ed8}{420} + \\textcolor{#7c3aed}{28}$",
+     "text": "$20 \\times 34 = \\textcolor{#1d4ed8}{(20 \\times 30)} + \\textcolor{#7c3aed}{(20 \\times 4)}$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
      "step": 1,
-     "id": "cm-partition-64x7-3"
+     "id": "cm-partition-23x34-3"
     },
     {
      "kind": "text",
      "x": 100,
-     "y": 560,
+     "y": 400,
      "w": 1400,
      "h": 110,
-     "text": "$= 448$",
+     "text": "$3 \\times 34 = \\textcolor{#1d4ed8}{(3 \\times 30)} + \\textcolor{#7c3aed}{(3 \\times 4)}$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
      "step": 2,
-     "id": "cm-partition-64x7-4"
+     "id": "cm-partition-23x34-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 500,
+     "w": 1400,
+     "h": 110,
+     "text": "$23 \\times 34 = \\textcolor{#1d4ed8}{(20 \\times 30)} + \\textcolor{#7c3aed}{(20 \\times 4)}$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 3,
+     "id": "cm-partition-23x34-5"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 605,
+     "w": 1400,
+     "h": 110,
+     "text": "$\\quad + \\textcolor{#1d4ed8}{(3 \\times 30)} + \\textcolor{#7c3aed}{(3 \\times 4)}$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 3,
+     "id": "cm-partition-23x34-6"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 730,
+     "w": 1400,
+     "h": 110,
+     "text": "$= \\textcolor{#1d4ed8}{600} + \\textcolor{#7c3aed}{80} + \\textcolor{#1d4ed8}{90} + \\textcolor{#7c3aed}{12} = 782$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "id": "cm-partition-23x34-7"
     }
    ],
-   "built": "c1tznk"
+   "built": "1w07qye"
   },
   {
-   "id": "cm-every-64x7",
+   "id": "cm-zeros-20x4",
    "family": "teach",
-   "title": "Column method, every step: 64 × 7",
-   "brief": "The partition written as a sum: each piece of the partition is one row of the column. 4 × 7 = 28 (purple), 60 × 7 = 420 (blue, ends in 0 because it is tens times ones), then the rows are added.",
+   "title": "Digits first: 20 × 4",
+   "brief": "Why 2 × 4 will do: 20 is 2 × 10, so 20 × 4 is 2 × 4 then × 10. The 8 is worked out as an ordinary digit product, and the × 10 moves it one column to the left, leaving a 0 in the ones.",
    "els": [
     {
      "kind": "text",
@@ -155,961 +197,190 @@
      "y": 60,
      "w": 1400,
      "h": 100,
-     "text": "Column method, every step: 64 × 7",
+     "text": "Digits first: 20 × 4",
      "size": 64,
      "colour": "#0f172a",
      "bold": true,
-     "id": "cm-every-64x7-1"
+     "id": "cm-zeros-20x4-1"
     },
     {
      "kind": "text",
      "x": 40,
-     "y": 458,
+     "y": 220,
      "w": 840,
-     "h": 96,
-     "text": "$\\textcolor{#7c3aed}{4 \\times 7 = 28}$",
+     "h": 120,
+     "text": "$20 \\times 4$",
      "size": 50,
      "colour": "#0f172a",
      "align": "left",
      "middle": true,
      "fixed": true,
-     "step": 1,
-     "id": "cm-every-64x7-2"
+     "id": "cm-zeros-20x4-2"
     },
     {
      "kind": "text",
      "x": 40,
-     "y": 554,
-     "w": 840,
-     "h": 96,
-     "text": "$\\textcolor{#1d4ed8}{60 \\times 7 = 420}$",
-     "size": 50,
-     "colour": "#0f172a",
-     "align": "left",
-     "middle": true,
-     "fixed": true,
-     "step": 2,
-     "id": "cm-every-64x7-3"
-    },
-    {
-     "kind": "text",
-     "x": 40,
-     "y": 650,
-     "w": 840,
-     "h": 96,
-     "text": "$28 + 420 = 448$",
-     "size": 50,
-     "colour": "#0f172a",
-     "align": "left",
-     "middle": true,
-     "fixed": true,
-     "step": 3,
-     "id": "cm-every-64x7-4"
-    },
-    {
-     "kind": "text",
-     "x": 1120,
-     "y": 170,
-     "w": 120,
-     "h": 96,
-     "text": "H",
-     "size": 48,
-     "colour": "#475569",
-     "align": "center",
-     "middle": true,
-     "bold": true,
-     "id": "cm-every-64x7-5"
-    },
-    {
-     "kind": "text",
-     "x": 1240,
-     "y": 170,
-     "w": 120,
-     "h": 96,
-     "text": "T",
-     "size": 48,
-     "colour": "#475569",
-     "align": "center",
-     "middle": true,
-     "bold": true,
-     "id": "cm-every-64x7-6"
-    },
-    {
-     "kind": "text",
-     "x": 1360,
-     "y": 170,
-     "w": 120,
-     "h": 96,
-     "text": "O",
-     "size": 48,
-     "colour": "#475569",
-     "align": "center",
-     "middle": true,
-     "bold": true,
-     "id": "cm-every-64x7-7"
-    },
-    {
-     "kind": "text",
-     "x": 1240,
-     "y": 266,
-     "w": 120,
-     "h": 96,
-     "text": "$6$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "id": "cm-every-64x7-8"
-    },
-    {
-     "kind": "text",
-     "x": 1360,
-     "y": 266,
-     "w": 120,
-     "h": 96,
-     "text": "$4$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "id": "cm-every-64x7-9"
-    },
-    {
-     "kind": "text",
-     "x": 1000,
-     "y": 362,
-     "w": 120,
-     "h": 96,
-     "text": "$\\times$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "id": "cm-every-64x7-10"
-    },
-    {
-     "kind": "text",
-     "x": 1360,
-     "y": 362,
-     "w": 120,
-     "h": 96,
-     "text": "$7$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "id": "cm-every-64x7-11"
-    },
-    {
-     "kind": "text",
-     "x": 1240,
-     "y": 458,
-     "w": 120,
-     "h": 96,
-     "text": "$2$",
-     "size": 76,
-     "colour": "#7c3aed",
-     "align": "center",
-     "middle": true,
-     "step": 1,
-     "id": "cm-every-64x7-12"
-    },
-    {
-     "kind": "text",
-     "x": 1360,
-     "y": 458,
-     "w": 120,
-     "h": 96,
-     "text": "$8$",
-     "size": 76,
-     "colour": "#7c3aed",
-     "align": "center",
-     "middle": true,
-     "step": 1,
-     "id": "cm-every-64x7-13"
-    },
-    {
-     "kind": "text",
-     "x": 1120,
-     "y": 554,
-     "w": 120,
-     "h": 96,
-     "text": "$4$",
-     "size": 76,
-     "colour": "#1d4ed8",
-     "align": "center",
-     "middle": true,
-     "step": 2,
-     "id": "cm-every-64x7-14"
-    },
-    {
-     "kind": "text",
-     "x": 1240,
-     "y": 554,
-     "w": 120,
-     "h": 96,
-     "text": "$2$",
-     "size": 76,
-     "colour": "#1d4ed8",
-     "align": "center",
-     "middle": true,
-     "step": 2,
-     "id": "cm-every-64x7-15"
-    },
-    {
-     "kind": "text",
-     "x": 1360,
-     "y": 554,
-     "w": 120,
-     "h": 96,
-     "text": "$0$",
-     "size": 76,
-     "colour": "#1d4ed8",
-     "align": "center",
-     "middle": true,
-     "step": 2,
-     "id": "cm-every-64x7-16"
-    },
-    {
-     "kind": "text",
-     "x": 1120,
-     "y": 650,
-     "w": 120,
-     "h": 96,
-     "text": "$4$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "step": 3,
-     "id": "cm-every-64x7-17"
-    },
-    {
-     "kind": "text",
-     "x": 1240,
-     "y": 650,
-     "w": 120,
-     "h": 96,
-     "text": "$4$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "step": 3,
-     "id": "cm-every-64x7-18"
-    },
-    {
-     "kind": "text",
-     "x": 1360,
-     "y": 650,
-     "w": 120,
-     "h": 96,
-     "text": "$8$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "step": 3,
-     "id": "cm-every-64x7-19"
-    },
-    {
-     "kind": "line",
-     "x": 1000,
-     "y": 460,
-     "w": 480,
-     "h": 0,
-     "colour": "#0f172a",
-     "width": 5,
-     "id": "cm-every-64x7-20"
-    },
-    {
-     "kind": "line",
-     "x": 1000,
-     "y": 652,
-     "w": 480,
-     "h": 0,
-     "colour": "#0f172a",
-     "width": 5,
-     "step": 3,
-     "id": "cm-every-64x7-21"
-    }
-   ],
-   "built": "11qf8gm"
-  },
-  {
-   "id": "cm-collapse-64x7",
-   "family": "teach",
-   "title": "Column method, collapsed: 64 × 7",
-   "brief": "The two rows folded into one. The 8 stays in the ones; the 20 from the 28 is carried and joins the 420 (440 is 44 tens). Nothing new is being done: the carry is the 28 and the 420 being added.",
-   "els": [
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 60,
-     "w": 1400,
-     "h": 100,
-     "text": "Column method, collapsed: 64 × 7",
-     "size": 64,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "cm-collapse-64x7-1"
-    },
-    {
-     "kind": "text",
-     "x": 340,
-     "y": 170,
-     "w": 120,
-     "h": 96,
-     "text": "H",
-     "size": 48,
-     "colour": "#94a3b8",
-     "align": "center",
-     "middle": true,
-     "bold": true,
-     "id": "cm-collapse-64x7-2"
-    },
-    {
-     "kind": "text",
-     "x": 460,
-     "y": 170,
-     "w": 120,
-     "h": 96,
-     "text": "T",
-     "size": 48,
-     "colour": "#94a3b8",
-     "align": "center",
-     "middle": true,
-     "bold": true,
-     "id": "cm-collapse-64x7-3"
-    },
-    {
-     "kind": "text",
-     "x": 580,
-     "y": 170,
-     "w": 120,
-     "h": 96,
-     "text": "O",
-     "size": 48,
-     "colour": "#94a3b8",
-     "align": "center",
-     "middle": true,
-     "bold": true,
-     "id": "cm-collapse-64x7-4"
-    },
-    {
-     "kind": "text",
-     "x": 460,
-     "y": 362,
-     "w": 120,
-     "h": 96,
-     "text": "$6$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "id": "cm-collapse-64x7-5"
-    },
-    {
-     "kind": "text",
-     "x": 580,
-     "y": 362,
-     "w": 120,
-     "h": 96,
-     "text": "$4$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "id": "cm-collapse-64x7-6"
-    },
-    {
-     "kind": "text",
-     "x": 220,
-     "y": 458,
-     "w": 120,
-     "h": 96,
-     "text": "$\\times$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "id": "cm-collapse-64x7-7"
-    },
-    {
-     "kind": "text",
-     "x": 580,
-     "y": 458,
-     "w": 120,
-     "h": 96,
-     "text": "$7$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "id": "cm-collapse-64x7-8"
-    },
-    {
-     "kind": "text",
-     "x": 460,
-     "y": 554,
-     "w": 120,
-     "h": 96,
-     "text": "$2$",
-     "size": 76,
-     "colour": "#7c3aed",
-     "align": "center",
-     "middle": true,
-     "id": "cm-collapse-64x7-9"
-    },
-    {
-     "kind": "text",
-     "x": 580,
-     "y": 554,
-     "w": 120,
-     "h": 96,
-     "text": "$8$",
-     "size": 76,
-     "colour": "#7c3aed",
-     "align": "center",
-     "middle": true,
-     "id": "cm-collapse-64x7-10"
-    },
-    {
-     "kind": "text",
-     "x": 340,
-     "y": 650,
-     "w": 120,
-     "h": 96,
-     "text": "$4$",
-     "size": 76,
-     "colour": "#1d4ed8",
-     "align": "center",
-     "middle": true,
-     "id": "cm-collapse-64x7-11"
-    },
-    {
-     "kind": "text",
-     "x": 460,
-     "y": 650,
-     "w": 120,
-     "h": 96,
-     "text": "$2$",
-     "size": 76,
-     "colour": "#1d4ed8",
-     "align": "center",
-     "middle": true,
-     "id": "cm-collapse-64x7-12"
-    },
-    {
-     "kind": "text",
-     "x": 580,
-     "y": 650,
-     "w": 120,
-     "h": 96,
-     "text": "$0$",
-     "size": 76,
-     "colour": "#1d4ed8",
-     "align": "center",
-     "middle": true,
-     "id": "cm-collapse-64x7-13"
-    },
-    {
-     "kind": "text",
-     "x": 340,
-     "y": 746,
-     "w": 120,
-     "h": 96,
-     "text": "$4$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "id": "cm-collapse-64x7-14"
-    },
-    {
-     "kind": "text",
-     "x": 460,
-     "y": 746,
-     "w": 120,
-     "h": 96,
-     "text": "$4$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "id": "cm-collapse-64x7-15"
-    },
-    {
-     "kind": "text",
-     "x": 580,
-     "y": 746,
-     "w": 120,
-     "h": 96,
-     "text": "$8$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "id": "cm-collapse-64x7-16"
-    },
-    {
-     "kind": "line",
-     "x": 220,
-     "y": 556,
-     "w": 480,
-     "h": 0,
-     "colour": "#0f172a",
-     "width": 5,
-     "id": "cm-collapse-64x7-17"
-    },
-    {
-     "kind": "line",
-     "x": 220,
-     "y": 748,
-     "w": 480,
-     "h": 0,
-     "colour": "#0f172a",
-     "width": 5,
-     "id": "cm-collapse-64x7-18"
-    },
-    {
-     "kind": "text",
-     "x": 1120,
-     "y": 170,
-     "w": 120,
-     "h": 96,
-     "text": "H",
-     "size": 48,
-     "colour": "#94a3b8",
-     "align": "center",
-     "middle": true,
-     "bold": true,
-     "id": "cm-collapse-64x7-19"
-    },
-    {
-     "kind": "text",
-     "x": 1240,
-     "y": 170,
-     "w": 120,
-     "h": 96,
-     "text": "T",
-     "size": 48,
-     "colour": "#94a3b8",
-     "align": "center",
-     "middle": true,
-     "bold": true,
-     "id": "cm-collapse-64x7-20"
-    },
-    {
-     "kind": "text",
-     "x": 1360,
-     "y": 170,
-     "w": 120,
-     "h": 96,
-     "text": "O",
-     "size": 48,
-     "colour": "#94a3b8",
-     "align": "center",
-     "middle": true,
-     "bold": true,
-     "id": "cm-collapse-64x7-21"
-    },
-    {
-     "kind": "text",
-     "x": 1240,
-     "y": 274,
-     "w": 120,
-     "h": 96,
-     "text": "$2$",
-     "size": 48,
-     "colour": "#7c3aed",
-     "align": "center",
-     "middle": true,
-     "step": 1,
-     "id": "cm-collapse-64x7-22"
-    },
-    {
-     "kind": "text",
-     "x": 1240,
-     "y": 362,
-     "w": 120,
-     "h": 96,
-     "text": "$6$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "id": "cm-collapse-64x7-23"
-    },
-    {
-     "kind": "text",
-     "x": 1360,
-     "y": 362,
-     "w": 120,
-     "h": 96,
-     "text": "$4$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "id": "cm-collapse-64x7-24"
-    },
-    {
-     "kind": "text",
-     "x": 1000,
-     "y": 458,
-     "w": 120,
-     "h": 96,
-     "text": "$\\times$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "id": "cm-collapse-64x7-25"
-    },
-    {
-     "kind": "text",
-     "x": 1360,
-     "y": 458,
-     "w": 120,
-     "h": 96,
-     "text": "$7$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "id": "cm-collapse-64x7-26"
-    },
-    {
-     "kind": "text",
-     "x": 1360,
-     "y": 554,
-     "w": 120,
-     "h": 96,
-     "text": "$8$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "step": 1,
-     "id": "cm-collapse-64x7-27"
-    },
-    {
-     "kind": "text",
-     "x": 1120,
-     "y": 554,
-     "w": 120,
-     "h": 96,
-     "text": "$4$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "step": 2,
-     "id": "cm-collapse-64x7-28"
-    },
-    {
-     "kind": "text",
-     "x": 1240,
-     "y": 554,
-     "w": 120,
-     "h": 96,
-     "text": "$4$",
-     "size": 76,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "step": 2,
-     "id": "cm-collapse-64x7-29"
-    },
-    {
-     "kind": "line",
-     "x": 1000,
-     "y": 556,
-     "w": 480,
-     "h": 0,
-     "colour": "#0f172a",
-     "width": 5,
-     "id": "cm-collapse-64x7-30"
-    },
-    {
-     "kind": "text",
-     "x": 860,
-     "y": 720,
-     "w": 640,
-     "h": 70,
-     "text": "$28$: write the $8$, carry the $2$ tens",
-     "size": 36,
-     "colour": "#7c3aed",
-     "align": "center",
-     "middle": true,
-     "step": 1,
-     "fixed": true,
-     "id": "cm-collapse-64x7-31"
-    },
-    {
-     "kind": "text",
-     "x": 860,
-     "y": 790,
-     "w": 640,
-     "h": 70,
-     "text": "$420 + 20 = 440$, so $44$ tens",
-     "size": 36,
-     "colour": "#1d4ed8",
-     "align": "center",
-     "middle": true,
-     "step": 2,
-     "fixed": true,
-     "id": "cm-collapse-64x7-32"
-    }
-   ],
-   "built": "zpm863"
-  },
-  {
-   "id": "cm-place-value",
-   "family": "teach",
-   "title": "Place value of a product",
-   "brief": "The rule the next slides rest on: a digit times a tens number is always a tens number or more, and a digit times a hundreds number is always hundreds or more. Say it aloud for each row and ask for a few more examples.",
-   "els": [
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 60,
-     "w": 1400,
-     "h": 100,
-     "text": "Place value of a product",
-     "size": 64,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "cm-place-value-1"
-    },
-    {
-     "kind": "text",
-     "x": 40,
-     "y": 190,
-     "w": 330,
-     "h": 130,
-     "text": "digit × ones",
-     "size": 40,
-     "colour": "#64748b",
-     "bold": true,
-     "middle": true,
-     "fixed": true,
-     "id": "cm-place-value-2"
-    },
-    {
-     "kind": "text",
-     "x": 380,
-     "y": 190,
-     "w": 760,
-     "h": 130,
-     "text": "$2 \\times 5 = 10 \\qquad 7 \\times 4 = 28$",
-     "size": 46,
-     "colour": "#0f172a",
-     "middle": true,
-     "fixed": true,
-     "id": "cm-place-value-3"
-    },
-    {
-     "kind": "text",
-     "x": 1150,
-     "y": 190,
-     "w": 430,
-     "h": 130,
-     "text": "ones or more",
-     "size": 34,
-     "colour": "#1d4ed8",
-     "bold": true,
-     "middle": true,
-     "fixed": true,
-     "id": "cm-place-value-4"
-    },
-    {
-     "kind": "text",
-     "x": 40,
-     "y": 390,
-     "w": 330,
-     "h": 130,
-     "text": "digit × tens",
-     "size": 40,
-     "colour": "#64748b",
-     "bold": true,
-     "middle": true,
-     "fixed": true,
-     "step": 1,
-     "id": "cm-place-value-5"
-    },
-    {
-     "kind": "text",
-     "x": 380,
-     "y": 390,
-     "w": 760,
-     "h": 130,
-     "text": "$2 \\times 40 = 80 \\qquad 3 \\times 40 = 120$",
-     "size": 46,
-     "colour": "#0f172a",
-     "middle": true,
-     "fixed": true,
-     "step": 1,
-     "id": "cm-place-value-6"
-    },
-    {
-     "kind": "text",
-     "x": 1150,
-     "y": 390,
-     "w": 430,
-     "h": 130,
-     "text": "tens or more: the ones digit is always $0$",
-     "size": 34,
-     "colour": "#1d4ed8",
-     "bold": true,
-     "middle": true,
-     "fixed": true,
-     "step": 1,
-     "id": "cm-place-value-7"
-    },
-    {
-     "kind": "text",
-     "x": 40,
-     "y": 590,
-     "w": 330,
-     "h": 130,
-     "text": "digit × hundreds",
-     "size": 40,
-     "colour": "#64748b",
-     "bold": true,
-     "middle": true,
-     "fixed": true,
-     "step": 2,
-     "id": "cm-place-value-8"
-    },
-    {
-     "kind": "text",
-     "x": 380,
-     "y": 590,
-     "w": 760,
-     "h": 130,
-     "text": "$2 \\times 300 = 600 \\qquad 4 \\times 300 = 1200$",
-     "size": 46,
-     "colour": "#0f172a",
-     "middle": true,
-     "fixed": true,
-     "step": 2,
-     "id": "cm-place-value-9"
-    },
-    {
-     "kind": "text",
-     "x": 1150,
-     "y": 590,
-     "w": 430,
-     "h": 130,
-     "text": "hundreds or more: the tens and ones digits are always $0$",
-     "size": 34,
-     "colour": "#1d4ed8",
-     "bold": true,
-     "middle": true,
-     "fixed": true,
-     "step": 2,
-     "id": "cm-place-value-10"
-    }
-   ],
-   "built": "q0xxgn"
-  },
-  {
-   "id": "cm-partition-26x34",
-   "family": "teach",
-   "title": "Partitioning: 26 × 34",
-   "brief": "Partition both numbers by place value: every part of the 26 meets every part of the 34, four multiplications. Blue is the 30 part of the 34, purple the 4 part. Maths only; talk through each step.",
-   "els": [
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 60,
-     "w": 1400,
-     "h": 100,
-     "text": "Partitioning: 26 × 34",
-     "size": 64,
-     "colour": "#0f172a",
-     "bold": true,
-     "id": "cm-partition-26x34-1"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 210,
-     "w": 1400,
-     "h": 110,
-     "text": "$26 \\times 34 = (20 + 6) \\times (30 + 4)$",
-     "size": 64,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "id": "cm-partition-26x34-2"
-    },
-    {
-     "kind": "text",
-     "x": 100,
      "y": 340,
-     "w": 1400,
-     "h": 110,
-     "text": "$= \\textcolor{#1d4ed8}{(20 \\times 30)} + \\textcolor{#7c3aed}{(20 \\times 4)}$",
-     "size": 64,
+     "w": 840,
+     "h": 120,
+     "text": "$= 2 \\times \\textcolor{#1d4ed8}{10} \\times 4$",
+     "size": 50,
      "colour": "#0f172a",
-     "align": "center",
+     "align": "left",
      "middle": true,
+     "fixed": true,
      "step": 1,
-     "id": "cm-partition-26x34-3"
+     "id": "cm-zeros-20x4-3"
     },
     {
      "kind": "text",
-     "x": 100,
-     "y": 445,
-     "w": 1400,
-     "h": 110,
-     "text": "$\\quad + \\textcolor{#1d4ed8}{(6 \\times 30)} + \\textcolor{#7c3aed}{(6 \\times 4)}$",
-     "size": 64,
+     "x": 40,
+     "y": 460,
+     "w": 840,
+     "h": 120,
+     "text": "$= 2 \\times 4 \\times \\textcolor{#1d4ed8}{10}$",
+     "size": 50,
      "colour": "#0f172a",
-     "align": "center",
+     "align": "left",
      "middle": true,
-     "step": 1,
-     "id": "cm-partition-26x34-4"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 580,
-     "w": 1400,
-     "h": 110,
-     "text": "$= \\textcolor{#1d4ed8}{600} + \\textcolor{#7c3aed}{80} + \\textcolor{#1d4ed8}{180} + \\textcolor{#7c3aed}{24}$",
-     "size": 64,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
+     "fixed": true,
      "step": 2,
-     "id": "cm-partition-26x34-5"
+     "id": "cm-zeros-20x4-4"
     },
     {
      "kind": "text",
-     "x": 100,
-     "y": 720,
-     "w": 1400,
-     "h": 110,
-     "text": "$= 884$",
-     "size": 64,
+     "x": 40,
+     "y": 580,
+     "w": 840,
+     "h": 120,
+     "text": "$= 8 \\times \\textcolor{#1d4ed8}{10}$",
+     "size": 50,
      "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "cm-zeros-20x4-5"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 700,
+     "w": 840,
+     "h": 120,
+     "text": "$= 80$",
+     "size": 50,
+     "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 4,
+     "id": "cm-zeros-20x4-6"
+    },
+    {
+     "kind": "text",
+     "x": 1095,
+     "y": 250,
+     "w": 130,
+     "h": 110,
+     "text": "H",
+     "size": 48,
+     "colour": "#475569",
      "align": "center",
      "middle": true,
-     "step": 3,
-     "id": "cm-partition-26x34-6"
+     "bold": true,
+     "id": "cm-zeros-20x4-7"
+    },
+    {
+     "kind": "text",
+     "x": 1225,
+     "y": 250,
+     "w": 130,
+     "h": 110,
+     "text": "T",
+     "size": 48,
+     "colour": "#475569",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "cm-zeros-20x4-8"
+    },
+    {
+     "kind": "text",
+     "x": 1355,
+     "y": 250,
+     "w": 130,
+     "h": 110,
+     "text": "O",
+     "size": 48,
+     "colour": "#475569",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "cm-zeros-20x4-9"
+    },
+    {
+     "kind": "text",
+     "x": 1355,
+     "y": 360,
+     "w": 130,
+     "h": 110,
+     "text": "$8$",
+     "size": 84,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "id": "cm-zeros-20x4-10"
+    },
+    {
+     "kind": "text",
+     "x": 1225,
+     "y": 470,
+     "w": 130,
+     "h": 110,
+     "text": "$8$",
+     "size": 84,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "step": 5,
+     "id": "cm-zeros-20x4-11"
+    },
+    {
+     "kind": "text",
+     "x": 1355,
+     "y": 470,
+     "w": 130,
+     "h": 110,
+     "text": "$0$",
+     "size": 84,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "step": 5,
+     "id": "cm-zeros-20x4-12"
+    },
+    {
+     "kind": "line",
+     "x": 1405,
+     "y": 459,
+     "w": -90,
+     "h": 36.5,
+     "colour": "#1d4ed8",
+     "width": 6,
+     "arrow": true,
+     "step": 5,
+     "id": "cm-zeros-20x4-13"
     }
    ],
-   "built": "12fazpc"
+   "built": "1gsp9mu"
   },
   {
-   "id": "cm-every-26x34",
+   "id": "cm-zeros-20x30",
    "family": "teach",
-   "title": "Column method, every step: 26 × 34",
-   "brief": "Every piece of the partition is one row of the column, in the same colours: the two purple rows come from the 4, the two blue rows from the 30. Look at where each lands: 20 × 4 = 80 and 6 × 30 = 180 are tens or more, so their ones digit is 0.",
+   "title": "Digits first: 20 × 30",
+   "brief": "Why 2 × 3 will do: both numbers have a ten in them, so there are two tens to multiply in: 10 × 10 = 100. The 6 is a digit product, and × 100 moves it two columns to the left, leaving 0 in the tens and ones.",
    "els": [
     {
      "kind": "text",
@@ -1117,71 +388,638 @@
      "y": 60,
      "w": 1400,
      "h": 100,
-     "text": "Column method, every step: 26 × 34",
+     "text": "Digits first: 20 × 30",
      "size": 64,
      "colour": "#0f172a",
      "bold": true,
-     "id": "cm-every-26x34-1"
+     "id": "cm-zeros-20x30-1"
     },
     {
      "kind": "text",
      "x": 40,
-     "y": 405,
+     "y": 220,
      "w": 840,
-     "h": 80,
-     "text": "$\\textcolor{#7c3aed}{6 \\times 4 = 24}$",
-     "size": 46,
+     "h": 120,
+     "text": "$20 \\times 30$",
+     "size": 50,
+     "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "id": "cm-zeros-20x30-2"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 340,
+     "w": 840,
+     "h": 120,
+     "text": "$= 2 \\times \\textcolor{#1d4ed8}{10} \\times 3 \\times \\textcolor{#7c3aed}{10}$",
+     "size": 50,
      "colour": "#0f172a",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 1,
-     "id": "cm-every-26x34-2"
+     "id": "cm-zeros-20x30-3"
     },
     {
      "kind": "text",
      "x": 40,
-     "y": 485,
+     "y": 460,
      "w": 840,
-     "h": 80,
-     "text": "$\\textcolor{#7c3aed}{20 \\times 4 = 80}$",
-     "size": 46,
+     "h": 120,
+     "text": "$= 2 \\times 3 \\times \\textcolor{#1d4ed8}{10} \\times \\textcolor{#7c3aed}{10}$",
+     "size": 50,
      "colour": "#0f172a",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 2,
-     "id": "cm-every-26x34-3"
+     "id": "cm-zeros-20x30-4"
     },
     {
      "kind": "text",
      "x": 40,
-     "y": 565,
+     "y": 580,
      "w": 840,
-     "h": 80,
-     "text": "$\\textcolor{#1d4ed8}{6 \\times 30 = 180}$",
-     "size": 46,
+     "h": 120,
+     "text": "$= 6 \\times 100$",
+     "size": 50,
      "colour": "#0f172a",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 3,
-     "id": "cm-every-26x34-4"
+     "id": "cm-zeros-20x30-5"
     },
     {
      "kind": "text",
      "x": 40,
-     "y": 645,
+     "y": 700,
      "w": 840,
-     "h": 80,
-     "text": "$\\textcolor{#1d4ed8}{20 \\times 30 = 600}$",
-     "size": 46,
+     "h": 120,
+     "text": "$= 600$",
+     "size": 50,
      "colour": "#0f172a",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 4,
-     "id": "cm-every-26x34-5"
+     "id": "cm-zeros-20x30-6"
+    },
+    {
+     "kind": "text",
+     "x": 1095,
+     "y": 250,
+     "w": 130,
+     "h": 110,
+     "text": "H",
+     "size": 48,
+     "colour": "#475569",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "cm-zeros-20x30-7"
+    },
+    {
+     "kind": "text",
+     "x": 1225,
+     "y": 250,
+     "w": 130,
+     "h": 110,
+     "text": "T",
+     "size": 48,
+     "colour": "#475569",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "cm-zeros-20x30-8"
+    },
+    {
+     "kind": "text",
+     "x": 1355,
+     "y": 250,
+     "w": 130,
+     "h": 110,
+     "text": "O",
+     "size": 48,
+     "colour": "#475569",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "cm-zeros-20x30-9"
+    },
+    {
+     "kind": "text",
+     "x": 1355,
+     "y": 360,
+     "w": 130,
+     "h": 110,
+     "text": "$6$",
+     "size": 84,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "id": "cm-zeros-20x30-10"
+    },
+    {
+     "kind": "text",
+     "x": 1095,
+     "y": 470,
+     "w": 130,
+     "h": 110,
+     "text": "$6$",
+     "size": 84,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "step": 5,
+     "id": "cm-zeros-20x30-11"
+    },
+    {
+     "kind": "text",
+     "x": 1225,
+     "y": 470,
+     "w": 130,
+     "h": 110,
+     "text": "$0$",
+     "size": 84,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "step": 5,
+     "id": "cm-zeros-20x30-12"
+    },
+    {
+     "kind": "text",
+     "x": 1355,
+     "y": 470,
+     "w": 130,
+     "h": 110,
+     "text": "$0$",
+     "size": 84,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "step": 5,
+     "id": "cm-zeros-20x30-13"
+    },
+    {
+     "kind": "line",
+     "x": 1405,
+     "y": 459,
+     "w": -220,
+     "h": 36.5,
+     "colour": "#1d4ed8",
+     "width": 6,
+     "arrow": true,
+     "step": 5,
+     "id": "cm-zeros-20x30-14"
+    }
+   ],
+   "built": "qst201"
+  },
+  {
+   "id": "cm-digits-zeros",
+   "family": "teach",
+   "title": "Digits first, zeros second",
+   "brief": "The four pieces of 23 × 34. Each is two digits multiplied, then the zeros of the two numbers decide the column: this is why the column method can multiply the digits and write the answer in the right column.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Digits first, zeros second",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "cm-digits-zeros-1"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 190,
+     "w": 320,
+     "h": 70,
+     "text": "piece",
+     "size": 34,
+     "colour": "#64748b",
+     "bold": true,
+     "middle": true,
+     "fixed": true,
+     "id": "cm-digits-zeros-2"
+    },
+    {
+     "kind": "text",
+     "x": 360,
+     "y": 190,
+     "w": 520,
+     "h": 70,
+     "text": "multiply the digits",
+     "size": 34,
+     "colour": "#64748b",
+     "bold": true,
+     "middle": true,
+     "fixed": true,
+     "id": "cm-digits-zeros-3"
+    },
+    {
+     "kind": "text",
+     "x": 900,
+     "y": 190,
+     "w": 260,
+     "h": 70,
+     "text": "zeros",
+     "size": 34,
+     "colour": "#64748b",
+     "bold": true,
+     "middle": true,
+     "fixed": true,
+     "id": "cm-digits-zeros-4"
+    },
+    {
+     "kind": "text",
+     "x": 1170,
+     "y": 190,
+     "w": 400,
+     "h": 70,
+     "text": "answer lands in",
+     "size": 34,
+     "colour": "#64748b",
+     "bold": true,
+     "middle": true,
+     "fixed": true,
+     "id": "cm-digits-zeros-5"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 280,
+     "w": 320,
+     "h": 110,
+     "text": "$3 \\times 4$",
+     "size": 48,
+     "colour": "#7c3aed",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "cm-digits-zeros-6"
+    },
+    {
+     "kind": "text",
+     "x": 360,
+     "y": 280,
+     "w": 520,
+     "h": 110,
+     "text": "$3 \\times 4 = 12$",
+     "size": 48,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "cm-digits-zeros-7"
+    },
+    {
+     "kind": "text",
+     "x": 900,
+     "y": 280,
+     "w": 260,
+     "h": 110,
+     "text": "none",
+     "size": 40,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "cm-digits-zeros-8"
+    },
+    {
+     "kind": "text",
+     "x": 1170,
+     "y": 280,
+     "w": 400,
+     "h": 110,
+     "text": "the ones (the 1 spills into the tens)",
+     "size": 38,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "cm-digits-zeros-9"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 400,
+     "w": 320,
+     "h": 110,
+     "text": "$20 \\times 4$",
+     "size": 48,
+     "colour": "#7c3aed",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "cm-digits-zeros-10"
+    },
+    {
+     "kind": "text",
+     "x": 360,
+     "y": 400,
+     "w": 520,
+     "h": 110,
+     "text": "$2 \\times 4 = 8$",
+     "size": 48,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "cm-digits-zeros-11"
+    },
+    {
+     "kind": "text",
+     "x": 900,
+     "y": 400,
+     "w": 260,
+     "h": 110,
+     "text": "one",
+     "size": 40,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "cm-digits-zeros-12"
+    },
+    {
+     "kind": "text",
+     "x": 1170,
+     "y": 400,
+     "w": 400,
+     "h": 110,
+     "text": "the tens: $80$",
+     "size": 38,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "cm-digits-zeros-13"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 520,
+     "w": 320,
+     "h": 110,
+     "text": "$3 \\times 30$",
+     "size": 48,
+     "colour": "#1d4ed8",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "cm-digits-zeros-14"
+    },
+    {
+     "kind": "text",
+     "x": 360,
+     "y": 520,
+     "w": 520,
+     "h": 110,
+     "text": "$3 \\times 3 = 9$",
+     "size": 48,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "cm-digits-zeros-15"
+    },
+    {
+     "kind": "text",
+     "x": 900,
+     "y": 520,
+     "w": 260,
+     "h": 110,
+     "text": "one",
+     "size": 40,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "cm-digits-zeros-16"
+    },
+    {
+     "kind": "text",
+     "x": 1170,
+     "y": 520,
+     "w": 400,
+     "h": 110,
+     "text": "the tens: $90$",
+     "size": 38,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "cm-digits-zeros-17"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 640,
+     "w": 320,
+     "h": 110,
+     "text": "$20 \\times 30$",
+     "size": 48,
+     "colour": "#1d4ed8",
+     "middle": true,
+     "fixed": true,
+     "step": 4,
+     "id": "cm-digits-zeros-18"
+    },
+    {
+     "kind": "text",
+     "x": 360,
+     "y": 640,
+     "w": 520,
+     "h": 110,
+     "text": "$2 \\times 3 = 6$",
+     "size": 48,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 4,
+     "id": "cm-digits-zeros-19"
+    },
+    {
+     "kind": "text",
+     "x": 900,
+     "y": 640,
+     "w": 260,
+     "h": 110,
+     "text": "two",
+     "size": 40,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 4,
+     "id": "cm-digits-zeros-20"
+    },
+    {
+     "kind": "text",
+     "x": 1170,
+     "y": 640,
+     "w": 400,
+     "h": 110,
+     "text": "the hundreds: $600$",
+     "size": 38,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 4,
+     "id": "cm-digits-zeros-21"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 770,
+     "w": 1520,
+     "h": 120,
+     "text": "Multiply the digits. Each zero moves the answer one column to the left.",
+     "size": 40,
+     "colour": "#1d4ed8",
+     "bold": true,
+     "middle": true,
+     "align": "center",
+     "fixed": true,
+     "step": 5,
+     "id": "cm-digits-zeros-22"
+    }
+   ],
+   "built": "4ndeu0"
+  },
+  {
+   "id": "cm-every-23x34",
+   "family": "teach",
+   "title": "Column method, every step: 23 × 34",
+   "brief": "Each piece is two digits multiplied, then its zeros. 2 × 4 = 8 goes in the tens column, and then the 0 fills the ones; 2 × 3 = 6 goes in the hundreds, and then the two 0s fill the tens and ones. Purple pieces come from the 4, blue from the 30.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Column method, every step: 23 × 34",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "cm-every-23x34-1"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 405,
+     "w": 400,
+     "h": 80,
+     "text": "$3 \\times 4 = 12$",
+     "size": 50,
+     "colour": "#7c3aed",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "cm-every-23x34-2"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 485,
+     "w": 400,
+     "h": 80,
+     "text": "$2 \\times 4 = 8$",
+     "size": 50,
+     "colour": "#7c3aed",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "cm-every-23x34-3"
+    },
+    {
+     "kind": "text",
+     "x": 440,
+     "y": 485,
+     "w": 440,
+     "h": 80,
+     "text": "$20 \\times 4 = 80$",
+     "size": 42,
+     "colour": "#7c3aed",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "cm-every-23x34-4"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 565,
+     "w": 400,
+     "h": 80,
+     "text": "$3 \\times 3 = 9$",
+     "size": 50,
+     "colour": "#1d4ed8",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 4,
+     "id": "cm-every-23x34-5"
+    },
+    {
+     "kind": "text",
+     "x": 440,
+     "y": 565,
+     "w": 440,
+     "h": 80,
+     "text": "$3 \\times 30 = 90$",
+     "size": 42,
+     "colour": "#1d4ed8",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 5,
+     "id": "cm-every-23x34-6"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 645,
+     "w": 400,
+     "h": 80,
+     "text": "$2 \\times 3 = 6$",
+     "size": 50,
+     "colour": "#1d4ed8",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 6,
+     "id": "cm-every-23x34-7"
+    },
+    {
+     "kind": "text",
+     "x": 440,
+     "y": 645,
+     "w": 440,
+     "h": 80,
+     "text": "$20 \\times 30 = 600$",
+     "size": 42,
+     "colour": "#1d4ed8",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 7,
+     "id": "cm-every-23x34-8"
     },
     {
      "kind": "text",
@@ -1189,14 +1027,14 @@
      "y": 725,
      "w": 840,
      "h": 80,
-     "text": "$24 + 80 + 180 + 600 = 884$",
-     "size": 46,
+     "text": "$12 + 80 + 90 + 600 = 782$",
+     "size": 50,
      "colour": "#0f172a",
      "align": "left",
      "middle": true,
      "fixed": true,
-     "step": 5,
-     "id": "cm-every-26x34-6"
+     "step": 8,
+     "id": "cm-every-23x34-9"
     },
     {
      "kind": "text",
@@ -1210,7 +1048,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-every-26x34-7"
+     "id": "cm-every-23x34-10"
     },
     {
      "kind": "text",
@@ -1224,7 +1062,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-every-26x34-8"
+     "id": "cm-every-23x34-11"
     },
     {
      "kind": "text",
@@ -1238,7 +1076,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-every-26x34-9"
+     "id": "cm-every-23x34-12"
     },
     {
      "kind": "text",
@@ -1252,7 +1090,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-every-26x34-10"
+     "id": "cm-every-23x34-13"
     },
     {
      "kind": "text",
@@ -1265,7 +1103,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-every-26x34-11"
+     "id": "cm-every-23x34-14"
     },
     {
      "kind": "text",
@@ -1273,12 +1111,12 @@
      "y": 245,
      "w": 120,
      "h": 80,
-     "text": "$6$",
+     "text": "$3$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-every-26x34-12"
+     "id": "cm-every-23x34-15"
     },
     {
      "kind": "text",
@@ -1291,7 +1129,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-every-26x34-13"
+     "id": "cm-every-23x34-16"
     },
     {
      "kind": "text",
@@ -1304,7 +1142,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-every-26x34-14"
+     "id": "cm-every-23x34-17"
     },
     {
      "kind": "text",
@@ -1317,11 +1155,25 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-every-26x34-15"
+     "id": "cm-every-23x34-18"
     },
     {
      "kind": "text",
      "x": 1240,
+     "y": 405,
+     "w": 120,
+     "h": 80,
+     "text": "$1$",
+     "size": 64,
+     "colour": "#7c3aed",
+     "align": "center",
+     "middle": true,
+     "step": 1,
+     "id": "cm-every-23x34-19"
+    },
+    {
+     "kind": "text",
+     "x": 1360,
      "y": 405,
      "w": 120,
      "h": 80,
@@ -1331,21 +1183,7 @@
      "align": "center",
      "middle": true,
      "step": 1,
-     "id": "cm-every-26x34-16"
-    },
-    {
-     "kind": "text",
-     "x": 1360,
-     "y": 405,
-     "w": 120,
-     "h": 80,
-     "text": "$4$",
-     "size": 64,
-     "colour": "#7c3aed",
-     "align": "center",
-     "middle": true,
-     "step": 1,
-     "id": "cm-every-26x34-17"
+     "id": "cm-every-23x34-20"
     },
     {
      "kind": "text",
@@ -1359,7 +1197,7 @@
      "align": "center",
      "middle": true,
      "step": 2,
-     "id": "cm-every-26x34-18"
+     "id": "cm-every-23x34-21"
     },
     {
      "kind": "text",
@@ -1372,22 +1210,8 @@
      "colour": "#7c3aed",
      "align": "center",
      "middle": true,
-     "step": 2,
-     "id": "cm-every-26x34-19"
-    },
-    {
-     "kind": "text",
-     "x": 1120,
-     "y": 565,
-     "w": 120,
-     "h": 80,
-     "text": "$1$",
-     "size": 64,
-     "colour": "#1d4ed8",
-     "align": "center",
-     "middle": true,
      "step": 3,
-     "id": "cm-every-26x34-20"
+     "id": "cm-every-23x34-22"
     },
     {
      "kind": "text",
@@ -1395,13 +1219,13 @@
      "y": 565,
      "w": 120,
      "h": 80,
-     "text": "$8$",
+     "text": "$9$",
      "size": 64,
      "colour": "#1d4ed8",
      "align": "center",
      "middle": true,
-     "step": 3,
-     "id": "cm-every-26x34-21"
+     "step": 4,
+     "id": "cm-every-23x34-23"
     },
     {
      "kind": "text",
@@ -1414,8 +1238,8 @@
      "colour": "#1d4ed8",
      "align": "center",
      "middle": true,
-     "step": 3,
-     "id": "cm-every-26x34-22"
+     "step": 5,
+     "id": "cm-every-23x34-24"
     },
     {
      "kind": "text",
@@ -1428,8 +1252,8 @@
      "colour": "#1d4ed8",
      "align": "center",
      "middle": true,
-     "step": 4,
-     "id": "cm-every-26x34-23"
+     "step": 6,
+     "id": "cm-every-23x34-25"
     },
     {
      "kind": "text",
@@ -1442,8 +1266,8 @@
      "colour": "#1d4ed8",
      "align": "center",
      "middle": true,
-     "step": 4,
-     "id": "cm-every-26x34-24"
+     "step": 7,
+     "id": "cm-every-23x34-26"
     },
     {
      "kind": "text",
@@ -1456,8 +1280,8 @@
      "colour": "#1d4ed8",
      "align": "center",
      "middle": true,
-     "step": 4,
-     "id": "cm-every-26x34-25"
+     "step": 7,
+     "id": "cm-every-23x34-27"
     },
     {
      "kind": "text",
@@ -1465,13 +1289,13 @@
      "y": 725,
      "w": 120,
      "h": 80,
-     "text": "$8$",
+     "text": "$7$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "step": 5,
-     "id": "cm-every-26x34-26"
+     "step": 8,
+     "id": "cm-every-23x34-28"
     },
     {
      "kind": "text",
@@ -1484,8 +1308,8 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "step": 5,
-     "id": "cm-every-26x34-27"
+     "step": 8,
+     "id": "cm-every-23x34-29"
     },
     {
      "kind": "text",
@@ -1493,13 +1317,13 @@
      "y": 725,
      "w": 120,
      "h": 80,
-     "text": "$4$",
+     "text": "$2$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "step": 5,
-     "id": "cm-every-26x34-28"
+     "step": 8,
+     "id": "cm-every-23x34-30"
     },
     {
      "kind": "line",
@@ -1509,7 +1333,7 @@
      "h": 0,
      "colour": "#0f172a",
      "width": 5,
-     "id": "cm-every-26x34-29"
+     "id": "cm-every-23x34-31"
     },
     {
      "kind": "line",
@@ -1519,17 +1343,17 @@
      "h": 0,
      "colour": "#0f172a",
      "width": 5,
-     "step": 5,
-     "id": "cm-every-26x34-30"
+     "step": 8,
+     "id": "cm-every-23x34-32"
     }
    ],
-   "built": "whafz9"
+   "built": "qx275r"
   },
   {
-   "id": "cm-collapse-26x34",
+   "id": "cm-collapse-23x34",
    "family": "teach",
-   "title": "Column method, collapsed: 26 × 34",
-   "brief": "The four rows fold into two. 24 + 80 is every piece that came from the 4, which is just 26 × 4 = 104. 180 + 600 is every piece from the 30, which is 26 × 30 = 780. Then 104 + 780 = 884, the same total.",
+   "title": "Column method, collapsed: 23 × 34",
+   "brief": "The four rows fold into two by regrouping: the two pieces that came from the 4 together, and the two that came from the 30 together. 12 + 80 is every piece from the 4, which is just 23 × 4 = 92; 90 + 600 is every piece from the 30, which is 23 × 30 = 690. Then 92 + 690 = 782.",
    "els": [
     {
      "kind": "text",
@@ -1537,11 +1361,39 @@
      "y": 60,
      "w": 1400,
      "h": 100,
-     "text": "Column method, collapsed: 26 × 34",
+     "text": "Column method, collapsed: 23 × 34",
      "size": 64,
      "colour": "#0f172a",
      "bold": true,
-     "id": "cm-collapse-26x34-1"
+     "id": "cm-collapse-23x34-1"
+    },
+    {
+     "kind": "shape",
+     "shape": "rect",
+     "x": 110,
+     "y": 411,
+     "w": 610,
+     "h": 152,
+     "fill": "#ede9fe",
+     "stroke": "#ede9fe",
+     "strokeWidth": 0,
+     "radius": 12,
+     "step": 1,
+     "id": "cm-collapse-23x34-2"
+    },
+    {
+     "kind": "shape",
+     "shape": "rect",
+     "x": 110,
+     "y": 571,
+     "w": 610,
+     "h": 152,
+     "fill": "#dbeafe",
+     "stroke": "#dbeafe",
+     "strokeWidth": 0,
+     "radius": 12,
+     "step": 3,
+     "id": "cm-collapse-23x34-3"
     },
     {
      "kind": "text",
@@ -1555,7 +1407,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-collapse-26x34-2"
+     "id": "cm-collapse-23x34-4"
     },
     {
      "kind": "text",
@@ -1569,7 +1421,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-collapse-26x34-3"
+     "id": "cm-collapse-23x34-5"
     },
     {
      "kind": "text",
@@ -1583,7 +1435,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-collapse-26x34-4"
+     "id": "cm-collapse-23x34-6"
     },
     {
      "kind": "text",
@@ -1597,7 +1449,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-collapse-26x34-5"
+     "id": "cm-collapse-23x34-7"
     },
     {
      "kind": "text",
@@ -1610,7 +1462,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-6"
+     "id": "cm-collapse-23x34-8"
     },
     {
      "kind": "text",
@@ -1618,12 +1470,12 @@
      "y": 245,
      "w": 120,
      "h": 80,
-     "text": "$6$",
+     "text": "$3$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-7"
+     "id": "cm-collapse-23x34-9"
     },
     {
      "kind": "text",
@@ -1636,7 +1488,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-8"
+     "id": "cm-collapse-23x34-10"
     },
     {
      "kind": "text",
@@ -1649,7 +1501,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-9"
+     "id": "cm-collapse-23x34-11"
     },
     {
      "kind": "text",
@@ -1662,11 +1514,24 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-10"
+     "id": "cm-collapse-23x34-12"
     },
     {
      "kind": "text",
      "x": 460,
+     "y": 405,
+     "w": 120,
+     "h": 80,
+     "text": "$1$",
+     "size": 64,
+     "colour": "#7c3aed",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-13"
+    },
+    {
+     "kind": "text",
+     "x": 580,
      "y": 405,
      "w": 120,
      "h": 80,
@@ -1675,20 +1540,7 @@
      "colour": "#7c3aed",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-11"
-    },
-    {
-     "kind": "text",
-     "x": 580,
-     "y": 405,
-     "w": 120,
-     "h": 80,
-     "text": "$4$",
-     "size": 64,
-     "colour": "#7c3aed",
-     "align": "center",
-     "middle": true,
-     "id": "cm-collapse-26x34-12"
+     "id": "cm-collapse-23x34-14"
     },
     {
      "kind": "text",
@@ -1701,7 +1553,7 @@
      "colour": "#7c3aed",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-13"
+     "id": "cm-collapse-23x34-15"
     },
     {
      "kind": "text",
@@ -1714,20 +1566,7 @@
      "colour": "#7c3aed",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-14"
-    },
-    {
-     "kind": "text",
-     "x": 340,
-     "y": 565,
-     "w": 120,
-     "h": 80,
-     "text": "$1$",
-     "size": 64,
-     "colour": "#1d4ed8",
-     "align": "center",
-     "middle": true,
-     "id": "cm-collapse-26x34-15"
+     "id": "cm-collapse-23x34-16"
     },
     {
      "kind": "text",
@@ -1735,12 +1574,12 @@
      "y": 565,
      "w": 120,
      "h": 80,
-     "text": "$8$",
+     "text": "$9$",
      "size": 64,
      "colour": "#1d4ed8",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-16"
+     "id": "cm-collapse-23x34-17"
     },
     {
      "kind": "text",
@@ -1753,7 +1592,7 @@
      "colour": "#1d4ed8",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-17"
+     "id": "cm-collapse-23x34-18"
     },
     {
      "kind": "text",
@@ -1766,7 +1605,7 @@
      "colour": "#1d4ed8",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-18"
+     "id": "cm-collapse-23x34-19"
     },
     {
      "kind": "text",
@@ -1779,7 +1618,7 @@
      "colour": "#1d4ed8",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-19"
+     "id": "cm-collapse-23x34-20"
     },
     {
      "kind": "text",
@@ -1792,7 +1631,7 @@
      "colour": "#1d4ed8",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-20"
+     "id": "cm-collapse-23x34-21"
     },
     {
      "kind": "text",
@@ -1800,12 +1639,12 @@
      "y": 725,
      "w": 120,
      "h": 80,
-     "text": "$8$",
+     "text": "$7$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-21"
+     "id": "cm-collapse-23x34-22"
     },
     {
      "kind": "text",
@@ -1818,7 +1657,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-22"
+     "id": "cm-collapse-23x34-23"
     },
     {
      "kind": "text",
@@ -1826,12 +1665,12 @@
      "y": 725,
      "w": 120,
      "h": 80,
-     "text": "$4$",
+     "text": "$2$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-23"
+     "id": "cm-collapse-23x34-24"
     },
     {
      "kind": "line",
@@ -1841,7 +1680,7 @@
      "h": 0,
      "colour": "#0f172a",
      "width": 5,
-     "id": "cm-collapse-26x34-24"
+     "id": "cm-collapse-23x34-25"
     },
     {
      "kind": "line",
@@ -1851,7 +1690,7 @@
      "h": 0,
      "colour": "#0f172a",
      "width": 5,
-     "id": "cm-collapse-26x34-25"
+     "id": "cm-collapse-23x34-26"
     },
     {
      "kind": "text",
@@ -1865,7 +1704,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-collapse-26x34-26"
+     "id": "cm-collapse-23x34-27"
     },
     {
      "kind": "text",
@@ -1879,7 +1718,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-collapse-26x34-27"
+     "id": "cm-collapse-23x34-28"
     },
     {
      "kind": "text",
@@ -1893,7 +1732,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-collapse-26x34-28"
+     "id": "cm-collapse-23x34-29"
     },
     {
      "kind": "text",
@@ -1907,7 +1746,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-collapse-26x34-29"
+     "id": "cm-collapse-23x34-30"
     },
     {
      "kind": "text",
@@ -1920,7 +1759,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-30"
+     "id": "cm-collapse-23x34-31"
     },
     {
      "kind": "text",
@@ -1928,12 +1767,12 @@
      "y": 245,
      "w": 120,
      "h": 80,
-     "text": "$6$",
+     "text": "$3$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-31"
+     "id": "cm-collapse-23x34-32"
     },
     {
      "kind": "text",
@@ -1946,7 +1785,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-32"
+     "id": "cm-collapse-23x34-33"
     },
     {
      "kind": "text",
@@ -1959,7 +1798,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-33"
+     "id": "cm-collapse-23x34-34"
     },
     {
      "kind": "text",
@@ -1972,21 +1811,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-collapse-26x34-34"
-    },
-    {
-     "kind": "text",
-     "x": 1180,
-     "y": 405,
-     "w": 120,
-     "h": 80,
-     "text": "$1$",
-     "size": 64,
-     "colour": "#7c3aed",
-     "align": "center",
-     "middle": true,
-     "step": 1,
-     "id": "cm-collapse-26x34-35"
+     "id": "cm-collapse-23x34-35"
     },
     {
      "kind": "text",
@@ -1994,13 +1819,13 @@
      "y": 405,
      "w": 120,
      "h": 80,
-     "text": "$0$",
+     "text": "$9$",
      "size": 64,
      "colour": "#7c3aed",
      "align": "center",
      "middle": true,
-     "step": 1,
-     "id": "cm-collapse-26x34-36"
+     "step": 2,
+     "id": "cm-collapse-23x34-36"
     },
     {
      "kind": "text",
@@ -2008,69 +1833,69 @@
      "y": 405,
      "w": 120,
      "h": 80,
-     "text": "$4$",
+     "text": "$2$",
      "size": 64,
      "colour": "#7c3aed",
      "align": "center",
      "middle": true,
-     "step": 1,
-     "id": "cm-collapse-26x34-37"
+     "step": 2,
+     "id": "cm-collapse-23x34-37"
     },
     {
      "kind": "text",
      "x": 1180,
      "y": 485,
+     "w": 120,
+     "h": 80,
+     "text": "$6$",
+     "size": 64,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "id": "cm-collapse-23x34-38"
+    },
+    {
+     "kind": "text",
+     "x": 1300,
+     "y": 485,
+     "w": 120,
+     "h": 80,
+     "text": "$9$",
+     "size": 64,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "id": "cm-collapse-23x34-39"
+    },
+    {
+     "kind": "text",
+     "x": 1420,
+     "y": 485,
+     "w": 120,
+     "h": 80,
+     "text": "$0$",
+     "size": 64,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "id": "cm-collapse-23x34-40"
+    },
+    {
+     "kind": "text",
+     "x": 1180,
+     "y": 565,
      "w": 120,
      "h": 80,
      "text": "$7$",
      "size": 64,
-     "colour": "#1d4ed8",
-     "align": "center",
-     "middle": true,
-     "step": 2,
-     "id": "cm-collapse-26x34-38"
-    },
-    {
-     "kind": "text",
-     "x": 1300,
-     "y": 485,
-     "w": 120,
-     "h": 80,
-     "text": "$8$",
-     "size": 64,
-     "colour": "#1d4ed8",
-     "align": "center",
-     "middle": true,
-     "step": 2,
-     "id": "cm-collapse-26x34-39"
-    },
-    {
-     "kind": "text",
-     "x": 1420,
-     "y": 485,
-     "w": 120,
-     "h": 80,
-     "text": "$0$",
-     "size": 64,
-     "colour": "#1d4ed8",
-     "align": "center",
-     "middle": true,
-     "step": 2,
-     "id": "cm-collapse-26x34-40"
-    },
-    {
-     "kind": "text",
-     "x": 1180,
-     "y": 565,
-     "w": 120,
-     "h": 80,
-     "text": "$8$",
-     "size": 64,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "step": 3,
-     "id": "cm-collapse-26x34-41"
+     "step": 5,
+     "id": "cm-collapse-23x34-41"
     },
     {
      "kind": "text",
@@ -2083,8 +1908,8 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "step": 3,
-     "id": "cm-collapse-26x34-42"
+     "step": 5,
+     "id": "cm-collapse-23x34-42"
     },
     {
      "kind": "text",
@@ -2092,13 +1917,13 @@
      "y": 565,
      "w": 120,
      "h": 80,
-     "text": "$4$",
+     "text": "$2$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "step": 3,
-     "id": "cm-collapse-26x34-43"
+     "step": 5,
+     "id": "cm-collapse-23x34-43"
     },
     {
      "kind": "line",
@@ -2108,7 +1933,7 @@
      "h": 0,
      "colour": "#0f172a",
      "width": 5,
-     "id": "cm-collapse-26x34-44"
+     "id": "cm-collapse-23x34-44"
     },
     {
      "kind": "line",
@@ -2118,47 +1943,77 @@
      "h": 0,
      "colour": "#0f172a",
      "width": 5,
-     "step": 3,
-     "id": "cm-collapse-26x34-45"
+     "step": 5,
+     "id": "cm-collapse-23x34-45"
     },
     {
      "kind": "text",
-     "x": 900,
-     "y": 660,
-     "w": 640,
-     "h": 70,
-     "text": "$24 + 80 = 104 = 26 \\times 4$",
+     "x": 880,
+     "y": 670,
+     "w": 680,
+     "h": 56,
+     "text": "the pieces from the $4$: $12 + 80$",
      "size": 36,
      "colour": "#7c3aed",
      "align": "center",
      "middle": true,
      "step": 1,
      "fixed": true,
-     "id": "cm-collapse-26x34-46"
+     "id": "cm-collapse-23x34-46"
     },
     {
      "kind": "text",
-     "x": 900,
-     "y": 730,
-     "w": 640,
-     "h": 70,
-     "text": "$180 + 600 = 780 = 26 \\times 30$",
+     "x": 880,
+     "y": 725,
+     "w": 680,
+     "h": 56,
+     "text": "$12 + 80 = 92 = 23 \\times 4$",
      "size": 36,
-     "colour": "#1d4ed8",
+     "colour": "#7c3aed",
      "align": "center",
      "middle": true,
      "step": 2,
      "fixed": true,
-     "id": "cm-collapse-26x34-47"
+     "id": "cm-collapse-23x34-47"
+    },
+    {
+     "kind": "text",
+     "x": 880,
+     "y": 780,
+     "w": 680,
+     "h": 56,
+     "text": "the pieces from the $30$: $90 + 600$",
+     "size": 36,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "step": 3,
+     "fixed": true,
+     "id": "cm-collapse-23x34-48"
+    },
+    {
+     "kind": "text",
+     "x": 880,
+     "y": 835,
+     "w": 680,
+     "h": 56,
+     "text": "$90 + 600 = 690 = 23 \\times 30$",
+     "size": 36,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "fixed": true,
+     "id": "cm-collapse-23x34-49"
     }
    ],
-   "built": "1e5s3i2"
+   "built": "cv2ctc"
   },
   {
-   "id": "cm-compact-26x34",
+   "id": "cm-compact-23x34",
    "family": "teach",
-   "title": "Column method: 26 × 34",
-   "brief": "The two collapsed lines, written the quick way. The first line is 26 × 4: write the 4, carry the 2 tens. The second is 26 × 30: the 0 holds the ones column, then 26 × 3 = 78 shifted one place. The carries sit in the column where they are added.",
+   "title": "Column method: 23 × 34",
+   "brief": "The two collapsed lines, written the quick way. First line: 4 × 3 = 12, write the 2 and carry the 1 ten; 4 × 2 tens is 8 tens, plus the carried ten is 9 tens. Second line: the 0 holds the ones column, then 3 × 3 = 9 sits in the tens and 3 × 2 = 6 in the hundreds, the same digit products as before.",
    "els": [
     {
      "kind": "text",
@@ -2166,11 +2021,11 @@
      "y": 60,
      "w": 1400,
      "h": 100,
-     "text": "Column method: 26 × 34",
+     "text": "Column method: 23 × 34",
      "size": 64,
      "colour": "#0f172a",
      "bold": true,
-     "id": "cm-compact-26x34-1"
+     "id": "cm-compact-23x34-1"
     },
     {
      "kind": "text",
@@ -2178,14 +2033,14 @@
      "y": 230,
      "w": 840,
      "h": 90,
-     "text": "$4 \\times 6 = 24$: write $4$, carry $2$ tens",
+     "text": "$4 \\times 3 = 12$: write the $2$, carry the $1$ ten",
      "size": 40,
      "colour": "#7c3aed",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 1,
-     "id": "cm-compact-26x34-2"
+     "id": "cm-compact-23x34-2"
     },
     {
      "kind": "text",
@@ -2193,14 +2048,14 @@
      "y": 330,
      "w": 840,
      "h": 90,
-     "text": "$4 \\times 20 = 80$, plus $20$ is $100$",
+     "text": "$4 \\times 2$ tens $= 8$ tens, plus $1$ ten is $9$ tens",
      "size": 40,
      "colour": "#7c3aed",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 2,
-     "id": "cm-compact-26x34-3"
+     "id": "cm-compact-23x34-3"
     },
     {
      "kind": "text",
@@ -2215,7 +2070,7 @@
      "middle": true,
      "fixed": true,
      "step": 3,
-     "id": "cm-compact-26x34-4"
+     "id": "cm-compact-23x34-4"
     },
     {
      "kind": "text",
@@ -2223,14 +2078,14 @@
      "y": 530,
      "w": 840,
      "h": 90,
-     "text": "$30 \\times 6 = 180$: write $8$ tens, carry $1$ hundred",
+     "text": "$3 \\times 3 = 9$: in the tens, because of the $0$",
      "size": 40,
      "colour": "#1d4ed8",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 4,
-     "id": "cm-compact-26x34-5"
+     "id": "cm-compact-23x34-5"
     },
     {
      "kind": "text",
@@ -2238,14 +2093,14 @@
      "y": 630,
      "w": 840,
      "h": 90,
-     "text": "$30 \\times 20 = 600$, plus $100$ is $700$",
+     "text": "$3 \\times 2 = 6$: in the hundreds",
      "size": 40,
      "colour": "#1d4ed8",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 5,
-     "id": "cm-compact-26x34-6"
+     "id": "cm-compact-23x34-6"
     },
     {
      "kind": "text",
@@ -2253,14 +2108,14 @@
      "y": 730,
      "w": 840,
      "h": 90,
-     "text": "$104 + 780 = 884$",
+     "text": "$92 + 690 = 782$",
      "size": 40,
      "colour": "#0f172a",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 6,
-     "id": "cm-compact-26x34-7"
+     "id": "cm-compact-23x34-7"
     },
     {
      "kind": "text",
@@ -2274,7 +2129,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-compact-26x34-8"
+     "id": "cm-compact-23x34-8"
     },
     {
      "kind": "text",
@@ -2288,7 +2143,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-compact-26x34-9"
+     "id": "cm-compact-23x34-9"
     },
     {
      "kind": "text",
@@ -2302,7 +2157,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-compact-26x34-10"
+     "id": "cm-compact-23x34-10"
     },
     {
      "kind": "text",
@@ -2316,7 +2171,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-compact-26x34-11"
+     "id": "cm-compact-23x34-11"
     },
     {
      "kind": "text",
@@ -2324,27 +2179,13 @@
      "y": 274,
      "w": 120,
      "h": 96,
-     "text": "$2$",
+     "text": "$1$",
      "size": 48,
      "colour": "#7c3aed",
      "align": "center",
      "middle": true,
      "step": 1,
-     "id": "cm-compact-26x34-12"
-    },
-    {
-     "kind": "text",
-     "x": 1120,
-     "y": 274,
-     "w": 120,
-     "h": 96,
-     "text": "$1$",
-     "size": 48,
-     "colour": "#1d4ed8",
-     "align": "center",
-     "middle": true,
-     "step": 4,
-     "id": "cm-compact-26x34-13"
+     "id": "cm-compact-23x34-12"
     },
     {
      "kind": "text",
@@ -2357,7 +2198,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-compact-26x34-14"
+     "id": "cm-compact-23x34-13"
     },
     {
      "kind": "text",
@@ -2365,12 +2206,12 @@
      "y": 362,
      "w": 120,
      "h": 96,
-     "text": "$6$",
+     "text": "$3$",
      "size": 76,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-compact-26x34-15"
+     "id": "cm-compact-23x34-14"
     },
     {
      "kind": "text",
@@ -2383,7 +2224,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-compact-26x34-16"
+     "id": "cm-compact-23x34-15"
     },
     {
      "kind": "text",
@@ -2396,7 +2237,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-compact-26x34-17"
+     "id": "cm-compact-23x34-16"
     },
     {
      "kind": "text",
@@ -2409,7 +2250,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-compact-26x34-18"
+     "id": "cm-compact-23x34-17"
     },
     {
      "kind": "text",
@@ -2417,27 +2258,13 @@
      "y": 554,
      "w": 120,
      "h": 96,
-     "text": "$4$",
+     "text": "$2$",
      "size": 76,
      "colour": "#7c3aed",
      "align": "center",
      "middle": true,
      "step": 1,
-     "id": "cm-compact-26x34-19"
-    },
-    {
-     "kind": "text",
-     "x": 1120,
-     "y": 554,
-     "w": 120,
-     "h": 96,
-     "text": "$1$",
-     "size": 76,
-     "colour": "#7c3aed",
-     "align": "center",
-     "middle": true,
-     "step": 2,
-     "id": "cm-compact-26x34-20"
+     "id": "cm-compact-23x34-18"
     },
     {
      "kind": "text",
@@ -2445,13 +2272,13 @@
      "y": 554,
      "w": 120,
      "h": 96,
-     "text": "$0$",
+     "text": "$9$",
      "size": 76,
      "colour": "#7c3aed",
      "align": "center",
      "middle": true,
      "step": 2,
-     "id": "cm-compact-26x34-21"
+     "id": "cm-compact-23x34-19"
     },
     {
      "kind": "text",
@@ -2465,7 +2292,7 @@
      "align": "center",
      "middle": true,
      "step": 3,
-     "id": "cm-compact-26x34-22"
+     "id": "cm-compact-23x34-20"
     },
     {
      "kind": "text",
@@ -2473,13 +2300,13 @@
      "y": 650,
      "w": 120,
      "h": 96,
-     "text": "$8$",
+     "text": "$9$",
      "size": 76,
      "colour": "#1d4ed8",
      "align": "center",
      "middle": true,
      "step": 4,
-     "id": "cm-compact-26x34-23"
+     "id": "cm-compact-23x34-21"
     },
     {
      "kind": "text",
@@ -2487,13 +2314,13 @@
      "y": 650,
      "w": 120,
      "h": 96,
-     "text": "$7$",
+     "text": "$6$",
      "size": 76,
      "colour": "#1d4ed8",
      "align": "center",
      "middle": true,
      "step": 5,
-     "id": "cm-compact-26x34-24"
+     "id": "cm-compact-23x34-22"
     },
     {
      "kind": "text",
@@ -2501,13 +2328,13 @@
      "y": 746,
      "w": 120,
      "h": 96,
-     "text": "$8$",
+     "text": "$7$",
      "size": 76,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
      "step": 6,
-     "id": "cm-compact-26x34-25"
+     "id": "cm-compact-23x34-23"
     },
     {
      "kind": "text",
@@ -2521,7 +2348,7 @@
      "align": "center",
      "middle": true,
      "step": 6,
-     "id": "cm-compact-26x34-26"
+     "id": "cm-compact-23x34-24"
     },
     {
      "kind": "text",
@@ -2529,13 +2356,13 @@
      "y": 746,
      "w": 120,
      "h": 96,
-     "text": "$4$",
+     "text": "$2$",
      "size": 76,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
      "step": 6,
-     "id": "cm-compact-26x34-27"
+     "id": "cm-compact-23x34-25"
     },
     {
      "kind": "line",
@@ -2545,7 +2372,7 @@
      "h": 0,
      "colour": "#0f172a",
      "width": 5,
-     "id": "cm-compact-26x34-28"
+     "id": "cm-compact-23x34-26"
     },
     {
      "kind": "line",
@@ -2556,10 +2383,640 @@
      "colour": "#0f172a",
      "width": 5,
      "step": 6,
-     "id": "cm-compact-26x34-29"
+     "id": "cm-compact-23x34-27"
     }
    ],
-   "built": "5b3d04"
+   "built": "1p7l0f0"
+  },
+  {
+   "id": "cm-carry-ones-64x7",
+   "family": "teach",
+   "title": "Carrying, the ones: 64 × 7",
+   "brief": "Slowly: 4 × 7 = 28 is 2 tens and 8 ones. The 8 stays in the ones column. The 20 cannot fit in the ones column, so it moves to the tens column, written small above the 6 so it is added when the tens are done.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Carrying, the ones: 64 × 7",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "cm-carry-ones-64x7-1"
+    },
+    {
+     "kind": "shape",
+     "shape": "rect",
+     "x": 30,
+     "y": 340,
+     "w": 580,
+     "h": 110,
+     "fill": "#ede9fe",
+     "stroke": "#ede9fe",
+     "strokeWidth": 0,
+     "radius": 12,
+     "step": 1,
+     "id": "cm-carry-ones-64x7-2"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 220,
+     "w": 840,
+     "h": 120,
+     "text": "$64 \\times 7 = (60 \\times 7) + (4 \\times 7)$",
+     "size": 48,
+     "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "id": "cm-carry-ones-64x7-3"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 340,
+     "w": 840,
+     "h": 120,
+     "text": "$4 \\times 7 = \\textcolor{#7c3aed}{28}$",
+     "size": 48,
+     "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "cm-carry-ones-64x7-4"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 460,
+     "w": 840,
+     "h": 120,
+     "text": "$28 = \\textcolor{#7c3aed}{20} + 8$",
+     "size": 48,
+     "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "cm-carry-ones-64x7-5"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 580,
+     "w": 840,
+     "h": 120,
+     "text": "write the $8$ in the ones",
+     "size": 48,
+     "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 3,
+     "id": "cm-carry-ones-64x7-6"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 700,
+     "w": 840,
+     "h": 120,
+     "text": "the $\\textcolor{#7c3aed}{20}$ is $2$ tens: carry it to the tens",
+     "size": 48,
+     "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 4,
+     "id": "cm-carry-ones-64x7-7"
+    },
+    {
+     "kind": "text",
+     "x": 1120,
+     "y": 170,
+     "w": 120,
+     "h": 96,
+     "text": "H",
+     "size": 48,
+     "colour": "#475569",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "cm-carry-ones-64x7-8"
+    },
+    {
+     "kind": "text",
+     "x": 1240,
+     "y": 170,
+     "w": 120,
+     "h": 96,
+     "text": "T",
+     "size": 48,
+     "colour": "#475569",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "cm-carry-ones-64x7-9"
+    },
+    {
+     "kind": "text",
+     "x": 1360,
+     "y": 170,
+     "w": 120,
+     "h": 96,
+     "text": "O",
+     "size": 48,
+     "colour": "#475569",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "cm-carry-ones-64x7-10"
+    },
+    {
+     "kind": "text",
+     "x": 1240,
+     "y": 362,
+     "w": 120,
+     "h": 96,
+     "text": "$6$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-carry-ones-64x7-11"
+    },
+    {
+     "kind": "text",
+     "x": 1360,
+     "y": 362,
+     "w": 120,
+     "h": 96,
+     "text": "$4$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-carry-ones-64x7-12"
+    },
+    {
+     "kind": "text",
+     "x": 1000,
+     "y": 458,
+     "w": 120,
+     "h": 96,
+     "text": "$\\times$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-carry-ones-64x7-13"
+    },
+    {
+     "kind": "text",
+     "x": 1360,
+     "y": 458,
+     "w": 120,
+     "h": 96,
+     "text": "$7$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-carry-ones-64x7-14"
+    },
+    {
+     "kind": "text",
+     "x": 1360,
+     "y": 554,
+     "w": 120,
+     "h": 96,
+     "text": "$8$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 3,
+     "id": "cm-carry-ones-64x7-15"
+    },
+    {
+     "kind": "text",
+     "x": 1240,
+     "y": 274,
+     "w": 120,
+     "h": 96,
+     "text": "$2$",
+     "size": 48,
+     "colour": "#7c3aed",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "id": "cm-carry-ones-64x7-16"
+    },
+    {
+     "kind": "line",
+     "x": 1000,
+     "y": 556,
+     "w": 480,
+     "h": 0,
+     "colour": "#0f172a",
+     "width": 5,
+     "id": "cm-carry-ones-64x7-17"
+    }
+   ],
+   "built": "1f6ehr5"
+  },
+  {
+   "id": "cm-carry-tens-64x7",
+   "family": "teach",
+   "title": "Carrying, the tens: 64 × 7",
+   "brief": "Slowly: 60 × 7 = 420 is 6 × 7 = 42 and a zero. The carried 20 is added to it: 420 + 20 = 440, which is 44 tens. The 4 tens go in the tens column and the 4 hundreds in the hundreds column, making 448 with the 8.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Carrying, the tens: 64 × 7",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "cm-carry-tens-64x7-1"
+    },
+    {
+     "kind": "shape",
+     "shape": "rect",
+     "x": 30,
+     "y": 290,
+     "w": 480,
+     "h": 90,
+     "fill": "#dbeafe",
+     "stroke": "#dbeafe",
+     "strokeWidth": 0,
+     "radius": 12,
+     "step": 1,
+     "id": "cm-carry-tens-64x7-2"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 200,
+     "w": 840,
+     "h": 90,
+     "text": "$60 \\times 7$: $6 \\times 7 = 42$, then a zero",
+     "size": 44,
+     "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "id": "cm-carry-tens-64x7-3"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 290,
+     "w": 840,
+     "h": 90,
+     "text": "$60 \\times 7 = \\textcolor{#1d4ed8}{420}$",
+     "size": 44,
+     "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "cm-carry-tens-64x7-4"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 380,
+     "w": 840,
+     "h": 90,
+     "text": "add the carried $20$ to the $420$",
+     "size": 44,
+     "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "cm-carry-tens-64x7-5"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 780,
+     "w": 840,
+     "h": 100,
+     "text": "$440$ is $44$ tens: write $4$ in the tens and $4$ in the hundreds",
+     "size": 40,
+     "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 4,
+     "id": "cm-carry-tens-64x7-6"
+    },
+    {
+     "kind": "text",
+     "x": 445,
+     "y": 480,
+     "w": 110,
+     "h": 90,
+     "text": "$4$",
+     "size": 68,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "step": 2,
+     "id": "cm-carry-tens-64x7-7"
+    },
+    {
+     "kind": "text",
+     "x": 555,
+     "y": 480,
+     "w": 110,
+     "h": 90,
+     "text": "$2$",
+     "size": 68,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "step": 2,
+     "id": "cm-carry-tens-64x7-8"
+    },
+    {
+     "kind": "text",
+     "x": 665,
+     "y": 480,
+     "w": 110,
+     "h": 90,
+     "text": "$0$",
+     "size": 68,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "step": 2,
+     "id": "cm-carry-tens-64x7-9"
+    },
+    {
+     "kind": "text",
+     "x": 335,
+     "y": 570,
+     "w": 110,
+     "h": 90,
+     "text": "$+$",
+     "size": 68,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 2,
+     "id": "cm-carry-tens-64x7-10"
+    },
+    {
+     "kind": "text",
+     "x": 555,
+     "y": 570,
+     "w": 110,
+     "h": 90,
+     "text": "$2$",
+     "size": 68,
+     "colour": "#7c3aed",
+     "align": "center",
+     "middle": true,
+     "step": 2,
+     "id": "cm-carry-tens-64x7-11"
+    },
+    {
+     "kind": "text",
+     "x": 665,
+     "y": 570,
+     "w": 110,
+     "h": 90,
+     "text": "$0$",
+     "size": 68,
+     "colour": "#7c3aed",
+     "align": "center",
+     "middle": true,
+     "step": 2,
+     "id": "cm-carry-tens-64x7-12"
+    },
+    {
+     "kind": "text",
+     "x": 445,
+     "y": 660,
+     "w": 110,
+     "h": 90,
+     "text": "$4$",
+     "size": 68,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 3,
+     "id": "cm-carry-tens-64x7-13"
+    },
+    {
+     "kind": "text",
+     "x": 555,
+     "y": 660,
+     "w": 110,
+     "h": 90,
+     "text": "$4$",
+     "size": 68,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 3,
+     "id": "cm-carry-tens-64x7-14"
+    },
+    {
+     "kind": "text",
+     "x": 665,
+     "y": 660,
+     "w": 110,
+     "h": 90,
+     "text": "$0$",
+     "size": 68,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 3,
+     "id": "cm-carry-tens-64x7-15"
+    },
+    {
+     "kind": "line",
+     "x": 335,
+     "y": 662,
+     "w": 440,
+     "h": 0,
+     "colour": "#0f172a",
+     "width": 5,
+     "step": 3,
+     "id": "cm-carry-tens-64x7-16"
+    },
+    {
+     "kind": "text",
+     "x": 1120,
+     "y": 170,
+     "w": 120,
+     "h": 96,
+     "text": "H",
+     "size": 48,
+     "colour": "#475569",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "cm-carry-tens-64x7-17"
+    },
+    {
+     "kind": "text",
+     "x": 1240,
+     "y": 170,
+     "w": 120,
+     "h": 96,
+     "text": "T",
+     "size": 48,
+     "colour": "#475569",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "cm-carry-tens-64x7-18"
+    },
+    {
+     "kind": "text",
+     "x": 1360,
+     "y": 170,
+     "w": 120,
+     "h": 96,
+     "text": "O",
+     "size": 48,
+     "colour": "#475569",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "cm-carry-tens-64x7-19"
+    },
+    {
+     "kind": "text",
+     "x": 1240,
+     "y": 274,
+     "w": 120,
+     "h": 96,
+     "text": "$2$",
+     "size": 48,
+     "colour": "#7c3aed",
+     "align": "center",
+     "middle": true,
+     "id": "cm-carry-tens-64x7-20"
+    },
+    {
+     "kind": "text",
+     "x": 1240,
+     "y": 362,
+     "w": 120,
+     "h": 96,
+     "text": "$6$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-carry-tens-64x7-21"
+    },
+    {
+     "kind": "text",
+     "x": 1360,
+     "y": 362,
+     "w": 120,
+     "h": 96,
+     "text": "$4$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-carry-tens-64x7-22"
+    },
+    {
+     "kind": "text",
+     "x": 1000,
+     "y": 458,
+     "w": 120,
+     "h": 96,
+     "text": "$\\times$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-carry-tens-64x7-23"
+    },
+    {
+     "kind": "text",
+     "x": 1360,
+     "y": 458,
+     "w": 120,
+     "h": 96,
+     "text": "$7$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-carry-tens-64x7-24"
+    },
+    {
+     "kind": "text",
+     "x": 1360,
+     "y": 554,
+     "w": 120,
+     "h": 96,
+     "text": "$8$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-carry-tens-64x7-25"
+    },
+    {
+     "kind": "text",
+     "x": 1120,
+     "y": 554,
+     "w": 120,
+     "h": 96,
+     "text": "$4$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "id": "cm-carry-tens-64x7-26"
+    },
+    {
+     "kind": "text",
+     "x": 1240,
+     "y": 554,
+     "w": 120,
+     "h": 96,
+     "text": "$4$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "id": "cm-carry-tens-64x7-27"
+    },
+    {
+     "kind": "line",
+     "x": 1000,
+     "y": 556,
+     "w": 480,
+     "h": 0,
+     "colour": "#0f172a",
+     "width": 5,
+     "id": "cm-carry-tens-64x7-28"
+    }
+   ],
+   "built": "c80grc"
   },
   {
    "id": "cm-whiteboards",
@@ -2875,13 +3332,13 @@
      "y": 260,
      "w": 1400,
      "h": 560,
-     "text": "•  Partition, then write every piece as a row of the column.\n•  Rows that come from the same digit add together: that is the collapsed column.\n•  A digit times tens is tens or more; a digit times hundreds is hundreds or more.\n•  Multiplying by tens: the place-holder $0$ holds the ones column.\n•  Carrying is adding the pieces: $28$ is $20 + 8$, so write the $8$ and carry the $2$ tens.",
+     "text": "•  Multiply the digits, then each zero moves the answer one column to the left.\n•  Partition, then write every piece as a row of the column.\n•  Rows that come from the same digit add together: that is the collapsed column.\n•  Multiplying by tens: the place-holder $0$ holds the ones column.\n•  Carrying is adding the pieces: $28$ is $20 + 8$, and the $20$ joins the $420$.",
      "size": 50,
      "colour": "#0f172a",
      "id": "cm-summary-2"
     }
    ],
-   "built": "groabr"
+   "built": "god0lm"
   }
  ],
  "questionVersion": 2
