@@ -61,7 +61,7 @@
      "y": 170,
      "w": 1400,
      "h": 230,
-     "text": "Set out a multiplication in columns, as the multiplicand times each part of the multiplier.",
+     "text": "Set out a multiplication in columns, as the same partitioning written compactly.",
      "size": 60,
      "colour": "#0f172a",
      "bold": true,
@@ -73,19 +73,19 @@
      "y": 440,
      "w": 1400,
      "h": 380,
-     "text": "•  Partition a multiplication: the multiplicand times each part of the multiplier\n•  Write that partition as a column and say where each line comes from\n•  Explain the place-holder $0$ and carrying",
+     "text": "•  Partition a multiplication into four multiplications\n•  Write all four in a column, then the shorter column we usually use\n•  Explain the place-holder $0$ and carrying",
      "size": 44,
      "colour": "#334155",
      "id": "cm-objective-3"
     }
    ],
-   "built": "1w34fqv"
+   "built": "15dotuv"
   },
   {
    "id": "cm-partition-23x34",
    "family": "teach",
    "title": "Partitioning: 23 × 34",
-   "brief": "The multiplicand (23, teal) is multiplied by each part of the multiplier (34 is 4 and 30, orange). That is two multiplications, the line from the 4 (purple) and the line from the 30 (blue). Each of those is the partitioning from lesson 1: split the 23 into 20 and 3. Maths only; talk through each step.",
+   "brief": "Lesson 1's partitioning, left as a partition (nothing is worked out yet): split the 23 into 20 and 3 and multiply each by the whole 34 (blue and green), then split the 34 inside each. Four multiplications to carry into the column method. Maths only; talk through each step.",
    "els": [
     {
      "kind": "text",
@@ -102,10 +102,10 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 220,
+     "y": 250,
      "w": 1400,
      "h": 110,
-     "text": "$\\textcolor{#0d9488}{23} \\times \\textcolor{#ea580c}{34}$",
+     "text": "$23 \\times 34 = \\textcolor{#1d4ed8}{\\underline{\\textcolor{#0f172a}{20 \\times 34}}} + \\textcolor{#15803d}{\\underline{\\textcolor{#0f172a}{3 \\times 34}}}$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
@@ -115,10 +115,10 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 340,
+     "y": 420,
      "w": 1400,
      "h": 110,
-     "text": "$\\textcolor{#0d9488}{23} \\times \\textcolor{#ea580c}{34} = \\textcolor{#0d9488}{23} \\times \\textcolor{#ea580c}{4} + \\textcolor{#0d9488}{23} \\times \\textcolor{#ea580c}{30}$",
+     "text": "$\\textcolor{#1d4ed8}{\\underline{\\textcolor{#0f172a}{20 \\times 34}}} = 20 \\times 30 + 20 \\times 4$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
@@ -129,10 +129,10 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 470,
+     "y": 590,
      "w": 1400,
      "h": 110,
-     "text": "$\\textcolor{#0d9488}{23} \\times \\textcolor{#ea580c}{4} = \\textcolor{#7c3aed}{(20 \\times 4)} + \\textcolor{#7c3aed}{(3 \\times 4)} = \\textcolor{#7c3aed}{80} + \\textcolor{#7c3aed}{12} = \\textcolor{#7c3aed}{92}$",
+     "text": "$\\textcolor{#15803d}{\\underline{\\textcolor{#0f172a}{3 \\times 34}}} = 3 \\times 30 + 3 \\times 4$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
@@ -143,39 +143,25 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 600,
+     "y": 790,
      "w": 1400,
      "h": 110,
-     "text": "$\\textcolor{#0d9488}{23} \\times \\textcolor{#ea580c}{30} = \\textcolor{#1d4ed8}{(20 \\times 30)} + \\textcolor{#1d4ed8}{(3 \\times 30)} = \\textcolor{#1d4ed8}{600} + \\textcolor{#1d4ed8}{90} = \\textcolor{#1d4ed8}{690}$",
+     "text": "$23 \\times 34 = \\textcolor{#1d4ed8}{\\underline{\\textcolor{#0f172a}{20 \\times 30 + 20 \\times 4}}} + \\textcolor{#15803d}{\\underline{\\textcolor{#0f172a}{3 \\times 30 + 3 \\times 4}}}$",
      "size": 64,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
      "step": 3,
      "id": "cm-partition-23x34-5"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 760,
-     "w": 1400,
-     "h": 110,
-     "text": "$\\textcolor{#0d9488}{23} \\times \\textcolor{#ea580c}{34} = \\textcolor{#7c3aed}{92} + \\textcolor{#1d4ed8}{690} = 782$",
-     "size": 64,
-     "colour": "#0f172a",
-     "align": "center",
-     "middle": true,
-     "step": 4,
-     "id": "cm-partition-23x34-6"
     }
    ],
-   "built": "eokere"
+   "built": "bocn2e"
   },
   {
-   "id": "cm-partition-column-23x34",
+   "id": "cm-every-23x34",
    "family": "teach",
-   "title": "The partition as a column: 23 × 34",
-   "brief": "Column multiplication is the partition from the last slide written underneath. The multiplicand 23 is multiplied by the 4 (line 1, purple) and then by the 30 (line 2, blue), and the two lines are added. Nothing new has been done to the numbers.",
+   "title": "Column method, every step: 23 × 34",
+   "brief": "Each piece is two digits multiplied, then its zeros. 2 × 4 = 8 goes in the tens column, and then the 0 fills the ones; 2 × 3 = 6 goes in the hundreds, and then the two 0s fill the tens and ones. Blue pieces come from the 20 of the 23, green from the 3.",
    "els": [
     {
      "kind": "text",
@@ -183,479 +169,1218 @@
      "y": 60,
      "w": 1400,
      "h": 100,
-     "text": "The partition as a column: 23 × 34",
+     "text": "Column method, every step: 23 × 34",
      "size": 64,
      "colour": "#0f172a",
      "bold": true,
-     "id": "cm-partition-column-23x34-1"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1258.72,
-     "y": 368.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#0d948833",
-     "stroke": "#0d948899",
-     "strokeWidth": 3,
-     "step": 1,
-     "hideAt": 3,
-     "id": "cm-partition-column-23x34-2"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1378.72,
-     "y": 368.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#0d948833",
-     "stroke": "#0d948899",
-     "strokeWidth": 3,
-     "step": 1,
-     "hideAt": 3,
-     "id": "cm-partition-column-23x34-3"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1378.72,
-     "y": 464.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#ea580c33",
-     "stroke": "#ea580c99",
-     "strokeWidth": 3,
-     "step": 1,
-     "hideAt": 2,
-     "id": "cm-partition-column-23x34-4"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1258.72,
-     "y": 560.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#7c3aed00",
-     "stroke": "#7c3aed",
-     "strokeWidth": 5,
-     "step": 1,
-     "id": "cm-partition-column-23x34-5"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1378.72,
-     "y": 560.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#7c3aed00",
-     "stroke": "#7c3aed",
-     "strokeWidth": 5,
-     "step": 1,
-     "id": "cm-partition-column-23x34-6"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1258.72,
-     "y": 464.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#ea580c33",
-     "stroke": "#ea580c99",
-     "strokeWidth": 3,
-     "step": 2,
-     "hideAt": 3,
-     "id": "cm-partition-column-23x34-7"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1138.72,
-     "y": 656.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#1d4ed800",
-     "stroke": "#1d4ed8",
-     "strokeWidth": 5,
-     "step": 2,
-     "id": "cm-partition-column-23x34-8"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1258.72,
-     "y": 656.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#1d4ed800",
-     "stroke": "#1d4ed8",
-     "strokeWidth": 5,
-     "step": 2,
-     "id": "cm-partition-column-23x34-9"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1378.72,
-     "y": 656.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#1d4ed800",
-     "stroke": "#1d4ed8",
-     "strokeWidth": 5,
-     "step": 2,
-     "id": "cm-partition-column-23x34-10"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1138.72,
-     "y": 752.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#47556900",
-     "stroke": "#475569",
-     "strokeWidth": 5,
-     "step": 3,
-     "id": "cm-partition-column-23x34-11"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1258.72,
-     "y": 752.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#47556900",
-     "stroke": "#475569",
-     "strokeWidth": 5,
-     "step": 3,
-     "id": "cm-partition-column-23x34-12"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1378.72,
-     "y": 752.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#47556900",
-     "stroke": "#475569",
-     "strokeWidth": 5,
-     "step": 3,
-     "id": "cm-partition-column-23x34-13"
+     "id": "cm-every-23x34-1"
     },
     {
      "kind": "text",
      "x": 40,
-     "y": 554,
-     "w": 840,
-     "h": 96,
-     "text": "$\\textcolor{#0d9488}{23} \\times \\textcolor{#ea580c}{4} = 92$",
-     "size": 54,
-     "colour": "#7c3aed",
+     "y": 405,
+     "w": 400,
+     "h": 80,
+     "text": "$3 \\times 4 = 12$",
+     "size": 50,
+     "colour": "#15803d",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 1,
-     "id": "cm-partition-column-23x34-14"
+     "id": "cm-every-23x34-2"
+    },
+    {
+     "kind": "shape",
+     "shape": "ellipse",
+     "x": 1385.6,
+     "y": 250.6,
+     "w": 68.8,
+     "h": 68.8,
+     "fill": "#15803d33",
+     "stroke": "#15803d99",
+     "strokeWidth": 3,
+     "step": 1,
+     "hideAt": 2,
+     "id": "cm-every-23x34-3"
+    },
+    {
+     "kind": "shape",
+     "shape": "ellipse",
+     "x": 1385.6,
+     "y": 330.6,
+     "w": 68.8,
+     "h": 68.8,
+     "fill": "#15803d33",
+     "stroke": "#15803d99",
+     "strokeWidth": 3,
+     "step": 1,
+     "hideAt": 2,
+     "id": "cm-every-23x34-4"
     },
     {
      "kind": "text",
      "x": 40,
-     "y": 650,
-     "w": 840,
-     "h": 96,
-     "text": "$\\textcolor{#0d9488}{23} \\times \\textcolor{#ea580c}{30} = 690$",
-     "size": 54,
+     "y": 485,
+     "w": 400,
+     "h": 80,
+     "text": "$2 \\times 4 = 8$",
+     "size": 50,
      "colour": "#1d4ed8",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 2,
-     "id": "cm-partition-column-23x34-15"
+     "id": "cm-every-23x34-5"
+    },
+    {
+     "kind": "shape",
+     "shape": "ellipse",
+     "x": 1265.6,
+     "y": 250.6,
+     "w": 68.8,
+     "h": 68.8,
+     "fill": "#1d4ed833",
+     "stroke": "#1d4ed899",
+     "strokeWidth": 3,
+     "step": 2,
+     "hideAt": 3,
+     "id": "cm-every-23x34-6"
+    },
+    {
+     "kind": "shape",
+     "shape": "ellipse",
+     "x": 1385.6,
+     "y": 330.6,
+     "w": 68.8,
+     "h": 68.8,
+     "fill": "#1d4ed833",
+     "stroke": "#1d4ed899",
+     "strokeWidth": 3,
+     "step": 2,
+     "hideAt": 3,
+     "id": "cm-every-23x34-7"
     },
     {
      "kind": "text",
-     "x": 40,
-     "y": 746,
-     "w": 840,
-     "h": 96,
-     "text": "$92 + 690 = 782$",
-     "size": 54,
-     "colour": "#0f172a",
+     "x": 440,
+     "y": 485,
+     "w": 440,
+     "h": 80,
+     "text": "$20 \\times 4 = 80$",
+     "size": 42,
+     "colour": "#1d4ed8",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 3,
-     "id": "cm-partition-column-23x34-16"
+     "id": "cm-every-23x34-8"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 565,
+     "w": 400,
+     "h": 80,
+     "text": "$3 \\times 3 = 9$",
+     "size": 50,
+     "colour": "#15803d",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 4,
+     "id": "cm-every-23x34-9"
+    },
+    {
+     "kind": "shape",
+     "shape": "ellipse",
+     "x": 1385.6,
+     "y": 250.6,
+     "w": 68.8,
+     "h": 68.8,
+     "fill": "#15803d33",
+     "stroke": "#15803d99",
+     "strokeWidth": 3,
+     "step": 4,
+     "hideAt": 5,
+     "id": "cm-every-23x34-10"
+    },
+    {
+     "kind": "shape",
+     "shape": "ellipse",
+     "x": 1265.6,
+     "y": 330.6,
+     "w": 68.8,
+     "h": 68.8,
+     "fill": "#15803d33",
+     "stroke": "#15803d99",
+     "strokeWidth": 3,
+     "step": 4,
+     "hideAt": 5,
+     "id": "cm-every-23x34-11"
+    },
+    {
+     "kind": "text",
+     "x": 440,
+     "y": 565,
+     "w": 440,
+     "h": 80,
+     "text": "$3 \\times 30 = 90$",
+     "size": 42,
+     "colour": "#15803d",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 5,
+     "id": "cm-every-23x34-12"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 645,
+     "w": 400,
+     "h": 80,
+     "text": "$2 \\times 3 = 6$",
+     "size": 50,
+     "colour": "#1d4ed8",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 6,
+     "id": "cm-every-23x34-13"
+    },
+    {
+     "kind": "shape",
+     "shape": "ellipse",
+     "x": 1265.6,
+     "y": 250.6,
+     "w": 68.8,
+     "h": 68.8,
+     "fill": "#1d4ed833",
+     "stroke": "#1d4ed899",
+     "strokeWidth": 3,
+     "step": 6,
+     "hideAt": 7,
+     "id": "cm-every-23x34-14"
+    },
+    {
+     "kind": "shape",
+     "shape": "ellipse",
+     "x": 1265.6,
+     "y": 330.6,
+     "w": 68.8,
+     "h": 68.8,
+     "fill": "#1d4ed833",
+     "stroke": "#1d4ed899",
+     "strokeWidth": 3,
+     "step": 6,
+     "hideAt": 7,
+     "id": "cm-every-23x34-15"
+    },
+    {
+     "kind": "text",
+     "x": 440,
+     "y": 645,
+     "w": 440,
+     "h": 80,
+     "text": "$20 \\times 30 = 600$",
+     "size": 42,
+     "colour": "#1d4ed8",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 7,
+     "id": "cm-every-23x34-16"
+    },
+    {
+     "kind": "text",
+     "x": 40,
+     "y": 725,
+     "w": 840,
+     "h": 80,
+     "text": "$12 + 80 + 90 + 600 = 782$",
+     "size": 50,
+     "colour": "#0f172a",
+     "align": "left",
+     "middle": true,
+     "fixed": true,
+     "step": 8,
+     "id": "cm-every-23x34-17"
     },
     {
      "kind": "text",
      "x": 1000,
-     "y": 170,
+     "y": 165,
      "w": 120,
-     "h": 96,
+     "h": 80,
      "text": "Th",
      "size": 48,
-     "colour": "#cbd5e1",
+     "colour": "#475569",
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-partition-column-23x34-17"
+     "id": "cm-every-23x34-18"
     },
     {
      "kind": "text",
      "x": 1120,
-     "y": 170,
+     "y": 165,
      "w": 120,
-     "h": 96,
+     "h": 80,
      "text": "H",
      "size": 48,
-     "colour": "#cbd5e1",
+     "colour": "#475569",
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-partition-column-23x34-18"
+     "id": "cm-every-23x34-19"
     },
     {
      "kind": "text",
      "x": 1240,
-     "y": 170,
+     "y": 165,
      "w": 120,
-     "h": 96,
+     "h": 80,
      "text": "T",
      "size": 48,
-     "colour": "#cbd5e1",
+     "colour": "#475569",
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-partition-column-23x34-19"
+     "id": "cm-every-23x34-20"
     },
     {
      "kind": "text",
      "x": 1360,
-     "y": 170,
+     "y": 165,
      "w": 120,
-     "h": 96,
+     "h": 80,
      "text": "O",
      "size": 48,
-     "colour": "#cbd5e1",
+     "colour": "#475569",
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-partition-column-23x34-20"
+     "id": "cm-every-23x34-21"
     },
     {
      "kind": "text",
      "x": 1240,
-     "y": 362,
+     "y": 245,
      "w": 120,
-     "h": 96,
+     "h": 80,
      "text": "$2$",
-     "size": 76,
-     "colour": "#0d9488",
+     "size": 64,
+     "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-partition-column-23x34-21"
+     "id": "cm-every-23x34-22"
     },
     {
      "kind": "text",
      "x": 1360,
-     "y": 362,
+     "y": 245,
      "w": 120,
-     "h": 96,
+     "h": 80,
      "text": "$3$",
-     "size": 76,
-     "colour": "#0d9488",
+     "size": 64,
+     "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-partition-column-23x34-22"
+     "id": "cm-every-23x34-23"
     },
     {
      "kind": "text",
      "x": 880,
-     "y": 458,
+     "y": 325,
      "w": 120,
-     "h": 96,
+     "h": 80,
      "text": "$\\times$",
-     "size": 76,
+     "size": 64,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-partition-column-23x34-23"
+     "id": "cm-every-23x34-24"
     },
     {
      "kind": "text",
      "x": 1240,
-     "y": 458,
+     "y": 325,
      "w": 120,
-     "h": 96,
+     "h": 80,
      "text": "$3$",
-     "size": 76,
-     "colour": "#ea580c",
+     "size": 64,
+     "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-partition-column-23x34-24"
+     "id": "cm-every-23x34-25"
     },
     {
      "kind": "text",
      "x": 1360,
-     "y": 458,
+     "y": 325,
      "w": 120,
-     "h": 96,
+     "h": 80,
      "text": "$4$",
-     "size": 76,
-     "colour": "#ea580c",
-     "align": "center",
-     "middle": true,
-     "id": "cm-partition-column-23x34-25"
-    },
-    {
-     "kind": "text",
-     "x": 1240,
-     "y": 554,
-     "w": 120,
-     "h": 96,
-     "text": "$9$",
-     "size": 76,
-     "colour": "#7c3aed",
-     "align": "center",
-     "middle": true,
-     "step": 1,
-     "id": "cm-partition-column-23x34-26"
-    },
-    {
-     "kind": "text",
-     "x": 1360,
-     "y": 554,
-     "w": 120,
-     "h": 96,
-     "text": "$2$",
-     "size": 76,
-     "colour": "#7c3aed",
-     "align": "center",
-     "middle": true,
-     "step": 1,
-     "id": "cm-partition-column-23x34-27"
-    },
-    {
-     "kind": "text",
-     "x": 1120,
-     "y": 650,
-     "w": 120,
-     "h": 96,
-     "text": "$6$",
-     "size": 76,
-     "colour": "#1d4ed8",
-     "align": "center",
-     "middle": true,
-     "step": 2,
-     "id": "cm-partition-column-23x34-28"
-    },
-    {
-     "kind": "text",
-     "x": 1240,
-     "y": 650,
-     "w": 120,
-     "h": 96,
-     "text": "$9$",
-     "size": 76,
-     "colour": "#1d4ed8",
-     "align": "center",
-     "middle": true,
-     "step": 2,
-     "id": "cm-partition-column-23x34-29"
-    },
-    {
-     "kind": "text",
-     "x": 1360,
-     "y": 650,
-     "w": 120,
-     "h": 96,
-     "text": "$0$",
-     "size": 76,
-     "colour": "#1d4ed8",
-     "align": "center",
-     "middle": true,
-     "step": 2,
-     "id": "cm-partition-column-23x34-30"
-    },
-    {
-     "kind": "text",
-     "x": 1120,
-     "y": 746,
-     "w": 120,
-     "h": 96,
-     "text": "$7$",
-     "size": 76,
+     "size": 64,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "step": 3,
-     "id": "cm-partition-column-23x34-31"
+     "id": "cm-every-23x34-26"
     },
     {
      "kind": "text",
      "x": 1240,
-     "y": 746,
+     "y": 405,
      "w": 120,
-     "h": 96,
+     "h": 80,
+     "text": "$1$",
+     "size": 64,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "step": 1,
+     "id": "cm-every-23x34-27"
+    },
+    {
+     "kind": "text",
+     "x": 1360,
+     "y": 405,
+     "w": 120,
+     "h": 80,
+     "text": "$2$",
+     "size": 64,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "step": 1,
+     "id": "cm-every-23x34-28"
+    },
+    {
+     "kind": "text",
+     "x": 1240,
+     "y": 485,
+     "w": 120,
+     "h": 80,
      "text": "$8$",
-     "size": 76,
-     "colour": "#0f172a",
+     "size": 64,
+     "colour": "#1d4ed8",
      "align": "center",
      "middle": true,
-     "step": 3,
-     "id": "cm-partition-column-23x34-32"
+     "step": 2,
+     "id": "cm-every-23x34-29"
     },
     {
      "kind": "text",
      "x": 1360,
-     "y": 746,
+     "y": 485,
      "w": 120,
-     "h": 96,
-     "text": "$2$",
-     "size": 76,
-     "colour": "#0f172a",
+     "h": 80,
+     "text": "$0$",
+     "size": 64,
+     "colour": "#1d4ed8",
      "align": "center",
      "middle": true,
      "step": 3,
-     "id": "cm-partition-column-23x34-33"
+     "id": "cm-every-23x34-30"
+    },
+    {
+     "kind": "text",
+     "x": 1240,
+     "y": 565,
+     "w": 120,
+     "h": 80,
+     "text": "$9$",
+     "size": 64,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "id": "cm-every-23x34-31"
+    },
+    {
+     "kind": "text",
+     "x": 1360,
+     "y": 565,
+     "w": 120,
+     "h": 80,
+     "text": "$0$",
+     "size": 64,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "step": 5,
+     "id": "cm-every-23x34-32"
+    },
+    {
+     "kind": "text",
+     "x": 1120,
+     "y": 645,
+     "w": 120,
+     "h": 80,
+     "text": "$6$",
+     "size": 64,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "step": 6,
+     "id": "cm-every-23x34-33"
+    },
+    {
+     "kind": "text",
+     "x": 1240,
+     "y": 645,
+     "w": 120,
+     "h": 80,
+     "text": "$0$",
+     "size": 64,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "step": 7,
+     "id": "cm-every-23x34-34"
+    },
+    {
+     "kind": "text",
+     "x": 1360,
+     "y": 645,
+     "w": 120,
+     "h": 80,
+     "text": "$0$",
+     "size": 64,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "step": 7,
+     "id": "cm-every-23x34-35"
+    },
+    {
+     "kind": "text",
+     "x": 1120,
+     "y": 725,
+     "w": 120,
+     "h": 80,
+     "text": "$7$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 8,
+     "id": "cm-every-23x34-36"
+    },
+    {
+     "kind": "text",
+     "x": 1240,
+     "y": 725,
+     "w": 120,
+     "h": 80,
+     "text": "$8$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 8,
+     "id": "cm-every-23x34-37"
+    },
+    {
+     "kind": "text",
+     "x": 1360,
+     "y": 725,
+     "w": 120,
+     "h": 80,
+     "text": "$2$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 8,
+     "id": "cm-every-23x34-38"
     },
     {
      "kind": "line",
      "x": 880,
-     "y": 556,
+     "y": 407,
      "w": 600,
      "h": 0,
      "colour": "#0f172a",
      "width": 5,
-     "id": "cm-partition-column-23x34-34"
+     "id": "cm-every-23x34-39"
     },
     {
      "kind": "line",
      "x": 880,
-     "y": 748,
+     "y": 727,
      "w": 600,
      "h": 0,
      "colour": "#0f172a",
      "width": 5,
-     "step": 3,
-     "id": "cm-partition-column-23x34-35"
+     "step": 8,
+     "id": "cm-every-23x34-40"
     }
    ],
-   "built": "1o1nh80"
+   "built": "q86sd6"
+  },
+  {
+   "id": "cm-collapse-23x34",
+   "family": "teach",
+   "title": "Column method, shorter: 23 × 34",
+   "brief": "In a column we usually do the shorter version: only the two lines 23 × 4 and 23 × 30. The four rows fold into two by regrouping: 12 + 80 is every piece from the 4, which is just 23 × 4 = 92; 90 + 600 is every piece from the 30, which is 23 × 30 = 690. Then 92 + 690 = 782.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Column method, shorter: 23 × 34",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "cm-collapse-23x34-1"
+    },
+    {
+     "kind": "line",
+     "x": 200,
+     "y": 413,
+     "w": 0,
+     "h": 144,
+     "colour": "#0f172a",
+     "width": 6,
+     "step": 1,
+     "id": "cm-collapse-23x34-2"
+    },
+    {
+     "kind": "line",
+     "x": 200,
+     "y": 573,
+     "w": 0,
+     "h": 144,
+     "colour": "#0f172a",
+     "width": 6,
+     "step": 3,
+     "id": "cm-collapse-23x34-3"
+    },
+    {
+     "kind": "text",
+     "x": 220,
+     "y": 165,
+     "w": 120,
+     "h": 80,
+     "text": "Th",
+     "size": 48,
+     "colour": "#94a3b8",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "cm-collapse-23x34-4"
+    },
+    {
+     "kind": "text",
+     "x": 340,
+     "y": 165,
+     "w": 120,
+     "h": 80,
+     "text": "H",
+     "size": 48,
+     "colour": "#94a3b8",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "cm-collapse-23x34-5"
+    },
+    {
+     "kind": "text",
+     "x": 460,
+     "y": 165,
+     "w": 120,
+     "h": 80,
+     "text": "T",
+     "size": 48,
+     "colour": "#94a3b8",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "cm-collapse-23x34-6"
+    },
+    {
+     "kind": "text",
+     "x": 580,
+     "y": 165,
+     "w": 120,
+     "h": 80,
+     "text": "O",
+     "size": 48,
+     "colour": "#94a3b8",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "cm-collapse-23x34-7"
+    },
+    {
+     "kind": "text",
+     "x": 460,
+     "y": 245,
+     "w": 120,
+     "h": 80,
+     "text": "$2$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-8"
+    },
+    {
+     "kind": "text",
+     "x": 580,
+     "y": 245,
+     "w": 120,
+     "h": 80,
+     "text": "$3$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-9"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 325,
+     "w": 120,
+     "h": 80,
+     "text": "$\\times$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-10"
+    },
+    {
+     "kind": "text",
+     "x": 460,
+     "y": 325,
+     "w": 120,
+     "h": 80,
+     "text": "$3$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-11"
+    },
+    {
+     "kind": "text",
+     "x": 580,
+     "y": 325,
+     "w": 120,
+     "h": 80,
+     "text": "$4$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-12"
+    },
+    {
+     "kind": "text",
+     "x": 460,
+     "y": 405,
+     "w": 120,
+     "h": 80,
+     "text": "$1$",
+     "size": 64,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-13"
+    },
+    {
+     "kind": "text",
+     "x": 580,
+     "y": 405,
+     "w": 120,
+     "h": 80,
+     "text": "$2$",
+     "size": 64,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-14"
+    },
+    {
+     "kind": "text",
+     "x": 460,
+     "y": 485,
+     "w": 120,
+     "h": 80,
+     "text": "$8$",
+     "size": 64,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-15"
+    },
+    {
+     "kind": "text",
+     "x": 580,
+     "y": 485,
+     "w": 120,
+     "h": 80,
+     "text": "$0$",
+     "size": 64,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-16"
+    },
+    {
+     "kind": "text",
+     "x": 460,
+     "y": 565,
+     "w": 120,
+     "h": 80,
+     "text": "$9$",
+     "size": 64,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-17"
+    },
+    {
+     "kind": "text",
+     "x": 580,
+     "y": 565,
+     "w": 120,
+     "h": 80,
+     "text": "$0$",
+     "size": 64,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-18"
+    },
+    {
+     "kind": "text",
+     "x": 340,
+     "y": 645,
+     "w": 120,
+     "h": 80,
+     "text": "$6$",
+     "size": 64,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-19"
+    },
+    {
+     "kind": "text",
+     "x": 460,
+     "y": 645,
+     "w": 120,
+     "h": 80,
+     "text": "$0$",
+     "size": 64,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-20"
+    },
+    {
+     "kind": "text",
+     "x": 580,
+     "y": 645,
+     "w": 120,
+     "h": 80,
+     "text": "$0$",
+     "size": 64,
+     "colour": "#1d4ed8",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-21"
+    },
+    {
+     "kind": "text",
+     "x": 340,
+     "y": 725,
+     "w": 120,
+     "h": 80,
+     "text": "$7$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-22"
+    },
+    {
+     "kind": "text",
+     "x": 460,
+     "y": 725,
+     "w": 120,
+     "h": 80,
+     "text": "$8$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-23"
+    },
+    {
+     "kind": "text",
+     "x": 580,
+     "y": 725,
+     "w": 120,
+     "h": 80,
+     "text": "$2$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-24"
+    },
+    {
+     "kind": "line",
+     "x": 100,
+     "y": 407,
+     "w": 600,
+     "h": 0,
+     "colour": "#0f172a",
+     "width": 5,
+     "id": "cm-collapse-23x34-25"
+    },
+    {
+     "kind": "line",
+     "x": 100,
+     "y": 727,
+     "w": 600,
+     "h": 0,
+     "colour": "#0f172a",
+     "width": 5,
+     "id": "cm-collapse-23x34-26"
+    },
+    {
+     "kind": "text",
+     "x": 1060,
+     "y": 165,
+     "w": 120,
+     "h": 80,
+     "text": "Th",
+     "size": 48,
+     "colour": "#94a3b8",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "cm-collapse-23x34-27"
+    },
+    {
+     "kind": "text",
+     "x": 1180,
+     "y": 165,
+     "w": 120,
+     "h": 80,
+     "text": "H",
+     "size": 48,
+     "colour": "#94a3b8",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "cm-collapse-23x34-28"
+    },
+    {
+     "kind": "text",
+     "x": 1300,
+     "y": 165,
+     "w": 120,
+     "h": 80,
+     "text": "T",
+     "size": 48,
+     "colour": "#94a3b8",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "cm-collapse-23x34-29"
+    },
+    {
+     "kind": "text",
+     "x": 1420,
+     "y": 165,
+     "w": 120,
+     "h": 80,
+     "text": "O",
+     "size": 48,
+     "colour": "#94a3b8",
+     "align": "center",
+     "middle": true,
+     "bold": true,
+     "id": "cm-collapse-23x34-30"
+    },
+    {
+     "kind": "text",
+     "x": 1300,
+     "y": 245,
+     "w": 120,
+     "h": 80,
+     "text": "$2$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-31"
+    },
+    {
+     "kind": "text",
+     "x": 1420,
+     "y": 245,
+     "w": 120,
+     "h": 80,
+     "text": "$3$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-32"
+    },
+    {
+     "kind": "text",
+     "x": 940,
+     "y": 325,
+     "w": 120,
+     "h": 80,
+     "text": "$\\times$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-33"
+    },
+    {
+     "kind": "text",
+     "x": 1300,
+     "y": 325,
+     "w": 120,
+     "h": 80,
+     "text": "$3$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-34"
+    },
+    {
+     "kind": "text",
+     "x": 1420,
+     "y": 325,
+     "w": 120,
+     "h": 80,
+     "text": "$4$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "id": "cm-collapse-23x34-35"
+    },
+    {
+     "kind": "text",
+     "x": 1300,
+     "y": 405,
+     "w": 120,
+     "h": 80,
+     "text": "$9$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 2,
+     "id": "cm-collapse-23x34-36"
+    },
+    {
+     "kind": "text",
+     "x": 1420,
+     "y": 405,
+     "w": 120,
+     "h": 80,
+     "text": "$2$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 2,
+     "id": "cm-collapse-23x34-37"
+    },
+    {
+     "kind": "text",
+     "x": 1180,
+     "y": 485,
+     "w": 120,
+     "h": 80,
+     "text": "$6$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "id": "cm-collapse-23x34-38"
+    },
+    {
+     "kind": "text",
+     "x": 1300,
+     "y": 485,
+     "w": 120,
+     "h": 80,
+     "text": "$9$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "id": "cm-collapse-23x34-39"
+    },
+    {
+     "kind": "text",
+     "x": 1420,
+     "y": 485,
+     "w": 120,
+     "h": 80,
+     "text": "$0$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "id": "cm-collapse-23x34-40"
+    },
+    {
+     "kind": "text",
+     "x": 1180,
+     "y": 565,
+     "w": 120,
+     "h": 80,
+     "text": "$7$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 5,
+     "id": "cm-collapse-23x34-41"
+    },
+    {
+     "kind": "text",
+     "x": 1300,
+     "y": 565,
+     "w": 120,
+     "h": 80,
+     "text": "$8$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 5,
+     "id": "cm-collapse-23x34-42"
+    },
+    {
+     "kind": "text",
+     "x": 1420,
+     "y": 565,
+     "w": 120,
+     "h": 80,
+     "text": "$2$",
+     "size": 64,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 5,
+     "id": "cm-collapse-23x34-43"
+    },
+    {
+     "kind": "line",
+     "x": 940,
+     "y": 407,
+     "w": 600,
+     "h": 0,
+     "colour": "#0f172a",
+     "width": 5,
+     "id": "cm-collapse-23x34-44"
+    },
+    {
+     "kind": "line",
+     "x": 940,
+     "y": 567,
+     "w": 600,
+     "h": 0,
+     "colour": "#0f172a",
+     "width": 5,
+     "step": 5,
+     "id": "cm-collapse-23x34-45"
+    },
+    {
+     "kind": "text",
+     "x": 880,
+     "y": 690,
+     "w": 680,
+     "h": 56,
+     "text": "the pieces from the $4$: $12 + 80$",
+     "size": 36,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 1,
+     "fixed": true,
+     "hideAt": 2,
+     "id": "cm-collapse-23x34-46"
+    },
+    {
+     "kind": "text",
+     "x": 880,
+     "y": 690,
+     "w": 680,
+     "h": 56,
+     "text": "$12 + 80 = 92 = 23 \\times 4$",
+     "size": 36,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 2,
+     "fixed": true,
+     "id": "cm-collapse-23x34-47"
+    },
+    {
+     "kind": "text",
+     "x": 880,
+     "y": 770,
+     "w": 680,
+     "h": 56,
+     "text": "the pieces from the $30$: $90 + 600$",
+     "size": 36,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 3,
+     "fixed": true,
+     "hideAt": 4,
+     "id": "cm-collapse-23x34-48"
+    },
+    {
+     "kind": "text",
+     "x": 880,
+     "y": 770,
+     "w": 680,
+     "h": 56,
+     "text": "$90 + 600 = 690 = 23 \\times 30$",
+     "size": 36,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "step": 4,
+     "fixed": true,
+     "id": "cm-collapse-23x34-49"
+    }
+   ],
+   "built": "1aphv6e"
   },
   {
    "id": "cm-compact-23x34",
    "family": "teach",
    "title": "Column method: 23 × 34",
-   "brief": "The two collapsed lines, written the quick way. First line: 4 × 3 = 12, write the 2 and carry the 1 ten; 4 × 2 tens is 8 tens, plus the carried ten is 9 tens. Second line: the 0 holds the ones column, then 3 × 3 = 9 sits in the tens and 3 × 2 = 6 in the hundreds, the same digit products as before.",
+   "brief": "The shorter column, built one click at a time. First line: 3 × 4 = 12, write the 2 and carry the 1 ten; 20 × 4 = 80, plus the carried ten is 90, so write 9. Second line: the 0 holds the ones column, then 3 × 3 = 9 sits in the tens and 2 × 3 = 6 in the hundreds, the same digit products as the full method. Green is from the 3 of the 23, blue from the 20.",
    "els": [
     {
      "kind": "text",
@@ -676,8 +1401,8 @@
      "y": 368.72,
      "w": 82.56,
      "h": 82.56,
-     "fill": "#0d948833",
-     "stroke": "#0d948899",
+     "fill": "#15803d33",
+     "stroke": "#15803d99",
      "strokeWidth": 3,
      "step": 1,
      "hideAt": 2,
@@ -690,8 +1415,8 @@
      "y": 464.72,
      "w": 82.56,
      "h": 82.56,
-     "fill": "#ea580c33",
-     "stroke": "#ea580c99",
+     "fill": "#15803d33",
+     "stroke": "#15803d99",
      "strokeWidth": 3,
      "step": 1,
      "hideAt": 2,
@@ -700,15 +1425,30 @@
     {
      "kind": "shape",
      "shape": "ellipse",
-     "x": 1378.72,
-     "y": 560.72,
+     "x": 1258.72,
+     "y": 368.72,
      "w": 82.56,
      "h": 82.56,
-     "fill": "#7c3aed00",
-     "stroke": "#7c3aed",
-     "strokeWidth": 5,
-     "step": 1,
+     "fill": "#1d4ed833",
+     "stroke": "#1d4ed899",
+     "strokeWidth": 3,
+     "step": 2,
+     "hideAt": 3,
      "id": "cm-compact-23x34-4"
+    },
+    {
+     "kind": "shape",
+     "shape": "ellipse",
+     "x": 1378.72,
+     "y": 464.72,
+     "w": 82.56,
+     "h": 82.56,
+     "fill": "#1d4ed833",
+     "stroke": "#1d4ed899",
+     "strokeWidth": 3,
+     "step": 2,
+     "hideAt": 3,
+     "id": "cm-compact-23x34-5"
     },
     {
      "kind": "shape",
@@ -717,22 +1457,8 @@
      "y": 294.16,
      "w": 55.67999999999999,
      "h": 55.67999999999999,
-     "fill": "#db277733",
-     "stroke": "#db277799",
-     "strokeWidth": 3,
-     "step": 1,
-     "hideAt": 3,
-     "id": "cm-compact-23x34-5"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1258.72,
-     "y": 368.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#0d948833",
-     "stroke": "#0d948899",
+     "fill": "#15803d33",
+     "stroke": "#15803d99",
      "strokeWidth": 3,
      "step": 2,
      "hideAt": 3,
@@ -742,162 +1468,57 @@
      "kind": "shape",
      "shape": "ellipse",
      "x": 1378.72,
-     "y": 464.72,
+     "y": 368.72,
      "w": 82.56,
      "h": 82.56,
-     "fill": "#ea580c33",
-     "stroke": "#ea580c99",
+     "fill": "#15803d33",
+     "stroke": "#15803d99",
      "strokeWidth": 3,
-     "step": 2,
-     "hideAt": 3,
+     "step": 4,
+     "hideAt": 5,
      "id": "cm-compact-23x34-7"
     },
     {
      "kind": "shape",
      "shape": "ellipse",
      "x": 1258.72,
-     "y": 560.72,
+     "y": 464.72,
      "w": 82.56,
      "h": 82.56,
-     "fill": "#7c3aed00",
-     "stroke": "#7c3aed",
-     "strokeWidth": 5,
-     "step": 2,
+     "fill": "#15803d33",
+     "stroke": "#15803d99",
+     "strokeWidth": 3,
+     "step": 4,
+     "hideAt": 5,
      "id": "cm-compact-23x34-8"
     },
     {
      "kind": "shape",
      "shape": "ellipse",
-     "x": 1378.72,
-     "y": 656.72,
+     "x": 1258.72,
+     "y": 368.72,
      "w": 82.56,
      "h": 82.56,
-     "fill": "#1d4ed800",
-     "stroke": "#1d4ed8",
-     "strokeWidth": 5,
-     "step": 3,
+     "fill": "#1d4ed833",
+     "stroke": "#1d4ed899",
+     "strokeWidth": 3,
+     "step": 5,
+     "hideAt": 6,
      "id": "cm-compact-23x34-9"
     },
     {
      "kind": "shape",
      "shape": "ellipse",
-     "x": 1378.72,
-     "y": 368.72,
+     "x": 1258.72,
+     "y": 464.72,
      "w": 82.56,
      "h": 82.56,
-     "fill": "#0d948833",
-     "stroke": "#0d948899",
+     "fill": "#1d4ed833",
+     "stroke": "#1d4ed899",
      "strokeWidth": 3,
-     "step": 4,
-     "hideAt": 5,
+     "step": 5,
+     "hideAt": 6,
      "id": "cm-compact-23x34-10"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1258.72,
-     "y": 464.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#ea580c33",
-     "stroke": "#ea580c99",
-     "strokeWidth": 3,
-     "step": 4,
-     "hideAt": 5,
-     "id": "cm-compact-23x34-11"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1258.72,
-     "y": 656.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#1d4ed800",
-     "stroke": "#1d4ed8",
-     "strokeWidth": 5,
-     "step": 4,
-     "id": "cm-compact-23x34-12"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1258.72,
-     "y": 368.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#0d948833",
-     "stroke": "#0d948899",
-     "strokeWidth": 3,
-     "step": 5,
-     "hideAt": 6,
-     "id": "cm-compact-23x34-13"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1258.72,
-     "y": 464.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#ea580c33",
-     "stroke": "#ea580c99",
-     "strokeWidth": 3,
-     "step": 5,
-     "hideAt": 6,
-     "id": "cm-compact-23x34-14"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1138.72,
-     "y": 656.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#1d4ed800",
-     "stroke": "#1d4ed8",
-     "strokeWidth": 5,
-     "step": 5,
-     "id": "cm-compact-23x34-15"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1138.72,
-     "y": 752.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#47556900",
-     "stroke": "#475569",
-     "strokeWidth": 5,
-     "step": 6,
-     "id": "cm-compact-23x34-16"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1258.72,
-     "y": 752.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#47556900",
-     "stroke": "#475569",
-     "strokeWidth": 5,
-     "step": 6,
-     "id": "cm-compact-23x34-17"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1378.72,
-     "y": 752.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#47556900",
-     "stroke": "#475569",
-     "strokeWidth": 5,
-     "step": 6,
-     "id": "cm-compact-23x34-18"
     },
     {
      "kind": "text",
@@ -907,13 +1528,13 @@
      "h": 220,
      "text": "$3 \\times 4 = 12$: write the $2$ and carry the $1$ ten",
      "size": 42,
-     "colour": "#7c3aed",
+     "colour": "#15803d",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 1,
      "hideAt": 2,
-     "id": "cm-compact-23x34-19"
+     "id": "cm-compact-23x34-11"
     },
     {
      "kind": "text",
@@ -923,13 +1544,13 @@
      "h": 220,
      "text": "the $2$ is in the tens: $20 \\times 4 = 80$, plus the carried $10$ is $90$, so write $9$",
      "size": 42,
-     "colour": "#7c3aed",
+     "colour": "#1d4ed8",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 2,
      "hideAt": 3,
-     "id": "cm-compact-23x34-20"
+     "id": "cm-compact-23x34-12"
     },
     {
      "kind": "text",
@@ -939,13 +1560,13 @@
      "h": 220,
      "text": "the $3$ of $34$ is in the tens: put a $0$ in the ones",
      "size": 42,
-     "colour": "#1d4ed8",
+     "colour": "#0f172a",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 3,
      "hideAt": 4,
-     "id": "cm-compact-23x34-21"
+     "id": "cm-compact-23x34-13"
     },
     {
      "kind": "text",
@@ -955,13 +1576,13 @@
      "h": 220,
      "text": "$3 \\times 3 = 9$: it is in the tens, so write $9$",
      "size": 42,
-     "colour": "#1d4ed8",
+     "colour": "#15803d",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 4,
      "hideAt": 5,
-     "id": "cm-compact-23x34-22"
+     "id": "cm-compact-23x34-14"
     },
     {
      "kind": "text",
@@ -977,7 +1598,7 @@
      "fixed": true,
      "step": 5,
      "hideAt": 6,
-     "id": "cm-compact-23x34-23"
+     "id": "cm-compact-23x34-15"
     },
     {
      "kind": "text",
@@ -992,7 +1613,7 @@
      "middle": true,
      "fixed": true,
      "step": 6,
-     "id": "cm-compact-23x34-24"
+     "id": "cm-compact-23x34-16"
     },
     {
      "kind": "text",
@@ -1006,7 +1627,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-compact-23x34-25"
+     "id": "cm-compact-23x34-17"
     },
     {
      "kind": "text",
@@ -1020,7 +1641,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-compact-23x34-26"
+     "id": "cm-compact-23x34-18"
     },
     {
      "kind": "text",
@@ -1034,7 +1655,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-compact-23x34-27"
+     "id": "cm-compact-23x34-19"
     },
     {
      "kind": "text",
@@ -1048,7 +1669,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-compact-23x34-28"
+     "id": "cm-compact-23x34-20"
     },
     {
      "kind": "text",
@@ -1058,11 +1679,11 @@
      "h": 96,
      "text": "$1$",
      "size": 48,
-     "colour": "#db2777",
+     "colour": "#15803d",
      "align": "center",
      "middle": true,
      "step": 1,
-     "id": "cm-compact-23x34-29"
+     "id": "cm-compact-23x34-21"
     },
     {
      "kind": "text",
@@ -1075,7 +1696,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-compact-23x34-30"
+     "id": "cm-compact-23x34-22"
     },
     {
      "kind": "text",
@@ -1088,7 +1709,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-compact-23x34-31"
+     "id": "cm-compact-23x34-23"
     },
     {
      "kind": "text",
@@ -1101,7 +1722,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-compact-23x34-32"
+     "id": "cm-compact-23x34-24"
     },
     {
      "kind": "text",
@@ -1114,7 +1735,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-compact-23x34-33"
+     "id": "cm-compact-23x34-25"
     },
     {
      "kind": "text",
@@ -1127,7 +1748,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-compact-23x34-34"
+     "id": "cm-compact-23x34-26"
     },
     {
      "kind": "text",
@@ -1137,11 +1758,11 @@
      "h": 96,
      "text": "$2$",
      "size": 76,
-     "colour": "#7c3aed",
+     "colour": "#15803d",
      "align": "center",
      "middle": true,
      "step": 1,
-     "id": "cm-compact-23x34-35"
+     "id": "cm-compact-23x34-27"
     },
     {
      "kind": "text",
@@ -1151,11 +1772,11 @@
      "h": 96,
      "text": "$9$",
      "size": 76,
-     "colour": "#7c3aed",
+     "colour": "#1d4ed8",
      "align": "center",
      "middle": true,
      "step": 2,
-     "id": "cm-compact-23x34-36"
+     "id": "cm-compact-23x34-28"
     },
     {
      "kind": "text",
@@ -1165,11 +1786,11 @@
      "h": 96,
      "text": "$0$",
      "size": 76,
-     "colour": "#1d4ed8",
+     "colour": "#0f172a",
      "align": "center",
      "middle": true,
      "step": 3,
-     "id": "cm-compact-23x34-37"
+     "id": "cm-compact-23x34-29"
     },
     {
      "kind": "text",
@@ -1179,11 +1800,11 @@
      "h": 96,
      "text": "$9$",
      "size": 76,
-     "colour": "#1d4ed8",
+     "colour": "#15803d",
      "align": "center",
      "middle": true,
      "step": 4,
-     "id": "cm-compact-23x34-38"
+     "id": "cm-compact-23x34-30"
     },
     {
      "kind": "text",
@@ -1197,7 +1818,7 @@
      "align": "center",
      "middle": true,
      "step": 5,
-     "id": "cm-compact-23x34-39"
+     "id": "cm-compact-23x34-31"
     },
     {
      "kind": "text",
@@ -1211,7 +1832,7 @@
      "align": "center",
      "middle": true,
      "step": 6,
-     "id": "cm-compact-23x34-40"
+     "id": "cm-compact-23x34-32"
     },
     {
      "kind": "text",
@@ -1225,7 +1846,7 @@
      "align": "center",
      "middle": true,
      "step": 6,
-     "id": "cm-compact-23x34-41"
+     "id": "cm-compact-23x34-33"
     },
     {
      "kind": "text",
@@ -1239,7 +1860,7 @@
      "align": "center",
      "middle": true,
      "step": 6,
-     "id": "cm-compact-23x34-42"
+     "id": "cm-compact-23x34-34"
     },
     {
      "kind": "line",
@@ -1249,7 +1870,7 @@
      "h": 0,
      "colour": "#0f172a",
      "width": 5,
-     "id": "cm-compact-23x34-43"
+     "id": "cm-compact-23x34-35"
     },
     {
      "kind": "line",
@@ -1260,10 +1881,10 @@
      "colour": "#0f172a",
      "width": 5,
      "step": 6,
-     "id": "cm-compact-23x34-44"
+     "id": "cm-compact-23x34-36"
     }
    ],
-   "built": "1m9pivd"
+   "built": "132gu5w"
   },
   {
    "id": "cm-carry-ones-64x7",
@@ -1290,8 +1911,8 @@
      "y": 368.72,
      "w": 82.56,
      "h": 82.56,
-     "fill": "#0d948833",
-     "stroke": "#0d948899",
+     "fill": "#15803d33",
+     "stroke": "#15803d99",
      "strokeWidth": 3,
      "step": 1,
      "hideAt": 2,
@@ -1304,8 +1925,8 @@
      "y": 464.72,
      "w": 82.56,
      "h": 82.56,
-     "fill": "#ea580c33",
-     "stroke": "#ea580c99",
+     "fill": "#15803d33",
+     "stroke": "#15803d99",
      "strokeWidth": 3,
      "step": 1,
      "hideAt": 2,
@@ -1314,28 +1935,15 @@
     {
      "kind": "shape",
      "shape": "ellipse",
-     "x": 1378.72,
-     "y": 560.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#7c3aed00",
-     "stroke": "#7c3aed",
-     "strokeWidth": 5,
-     "step": 2,
-     "id": "cm-carry-ones-64x7-4"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
      "x": 1272.16,
      "y": 294.16,
      "w": 55.67999999999999,
      "h": 55.67999999999999,
-     "fill": "#db277733",
-     "stroke": "#db277799",
+     "fill": "#15803d33",
+     "stroke": "#15803d99",
      "strokeWidth": 3,
      "step": 2,
-     "id": "cm-carry-ones-64x7-5"
+     "id": "cm-carry-ones-64x7-4"
     },
     {
      "kind": "text",
@@ -1349,7 +1957,7 @@
      "align": "left",
      "middle": true,
      "fixed": true,
-     "id": "cm-carry-ones-64x7-6"
+     "id": "cm-carry-ones-64x7-5"
     },
     {
      "kind": "text",
@@ -1359,13 +1967,13 @@
      "h": 220,
      "text": "the $4$ is in the ones: $4 \\times 7 = 28$",
      "size": 54,
-     "colour": "#7c3aed",
+     "colour": "#15803d",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 1,
      "hideAt": 2,
-     "id": "cm-carry-ones-64x7-7"
+     "id": "cm-carry-ones-64x7-6"
     },
     {
      "kind": "text",
@@ -1375,12 +1983,12 @@
      "h": 220,
      "text": "write the $8$ and carry the $2$ (it is $2$ tens)",
      "size": 54,
-     "colour": "#7c3aed",
+     "colour": "#15803d",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 2,
-     "id": "cm-carry-ones-64x7-8"
+     "id": "cm-carry-ones-64x7-7"
     },
     {
      "kind": "text",
@@ -1394,7 +2002,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-carry-ones-64x7-9"
+     "id": "cm-carry-ones-64x7-8"
     },
     {
      "kind": "text",
@@ -1408,7 +2016,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-carry-ones-64x7-10"
+     "id": "cm-carry-ones-64x7-9"
     },
     {
      "kind": "text",
@@ -1422,7 +2030,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-carry-ones-64x7-11"
+     "id": "cm-carry-ones-64x7-10"
     },
     {
      "kind": "text",
@@ -1435,7 +2043,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-ones-64x7-12"
+     "id": "cm-carry-ones-64x7-11"
     },
     {
      "kind": "text",
@@ -1448,7 +2056,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-ones-64x7-13"
+     "id": "cm-carry-ones-64x7-12"
     },
     {
      "kind": "text",
@@ -1461,7 +2069,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-ones-64x7-14"
+     "id": "cm-carry-ones-64x7-13"
     },
     {
      "kind": "text",
@@ -1474,7 +2082,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-ones-64x7-15"
+     "id": "cm-carry-ones-64x7-14"
     },
     {
      "kind": "text",
@@ -1484,11 +2092,11 @@
      "h": 96,
      "text": "$8$",
      "size": 76,
-     "colour": "#0f172a",
+     "colour": "#15803d",
      "align": "center",
      "middle": true,
      "step": 2,
-     "id": "cm-carry-ones-64x7-16"
+     "id": "cm-carry-ones-64x7-15"
     },
     {
      "kind": "text",
@@ -1498,11 +2106,11 @@
      "h": 96,
      "text": "$2$",
      "size": 48,
-     "colour": "#db2777",
+     "colour": "#15803d",
      "align": "center",
      "middle": true,
      "step": 2,
-     "id": "cm-carry-ones-64x7-17"
+     "id": "cm-carry-ones-64x7-16"
     },
     {
      "kind": "line",
@@ -1512,10 +2120,10 @@
      "h": 0,
      "colour": "#0f172a",
      "width": 5,
-     "id": "cm-carry-ones-64x7-18"
+     "id": "cm-carry-ones-64x7-17"
     }
    ],
-   "built": "xpq42w"
+   "built": "6kqvj1"
   },
   {
    "id": "cm-carry-tens-64x7",
@@ -1542,8 +2150,8 @@
      "y": 368.72,
      "w": 82.56,
      "h": 82.56,
-     "fill": "#0d948833",
-     "stroke": "#0d948899",
+     "fill": "#1d4ed833",
+     "stroke": "#1d4ed899",
      "strokeWidth": 3,
      "step": 1,
      "hideAt": 2,
@@ -1556,8 +2164,8 @@
      "y": 464.72,
      "w": 82.56,
      "h": 82.56,
-     "fill": "#ea580c33",
-     "stroke": "#ea580c99",
+     "fill": "#1d4ed833",
+     "stroke": "#1d4ed899",
      "strokeWidth": 3,
      "step": 1,
      "hideAt": 2,
@@ -1570,147 +2178,12 @@
      "y": 294.16,
      "w": 55.67999999999999,
      "h": 55.67999999999999,
-     "fill": "#db277733",
-     "stroke": "#db277799",
+     "fill": "#15803d33",
+     "stroke": "#15803d99",
      "strokeWidth": 3,
      "step": 2,
      "hideAt": 3,
      "id": "cm-carry-tens-64x7-4"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 461.3,
-     "y": 486.3,
-     "w": 77.4,
-     "h": 77.4,
-     "fill": "#1d4ed833",
-     "stroke": "#1d4ed899",
-     "strokeWidth": 3,
-     "step": 2,
-     "hideAt": 3,
-     "id": "cm-carry-tens-64x7-5"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 571.3,
-     "y": 486.3,
-     "w": 77.4,
-     "h": 77.4,
-     "fill": "#1d4ed833",
-     "stroke": "#1d4ed899",
-     "strokeWidth": 3,
-     "step": 2,
-     "hideAt": 3,
-     "id": "cm-carry-tens-64x7-6"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 681.3,
-     "y": 486.3,
-     "w": 77.4,
-     "h": 77.4,
-     "fill": "#1d4ed833",
-     "stroke": "#1d4ed899",
-     "strokeWidth": 3,
-     "step": 2,
-     "hideAt": 3,
-     "id": "cm-carry-tens-64x7-7"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 571.3,
-     "y": 576.3,
-     "w": 77.4,
-     "h": 77.4,
-     "fill": "#db277733",
-     "stroke": "#db277799",
-     "strokeWidth": 3,
-     "step": 2,
-     "hideAt": 3,
-     "id": "cm-carry-tens-64x7-8"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 681.3,
-     "y": 576.3,
-     "w": 77.4,
-     "h": 77.4,
-     "fill": "#db277733",
-     "stroke": "#db277799",
-     "strokeWidth": 3,
-     "step": 2,
-     "hideAt": 3,
-     "id": "cm-carry-tens-64x7-9"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 461.3,
-     "y": 666.3,
-     "w": 77.4,
-     "h": 77.4,
-     "fill": "#47556900",
-     "stroke": "#475569",
-     "strokeWidth": 5,
-     "step": 3,
-     "id": "cm-carry-tens-64x7-10"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 571.3,
-     "y": 666.3,
-     "w": 77.4,
-     "h": 77.4,
-     "fill": "#47556900",
-     "stroke": "#475569",
-     "strokeWidth": 5,
-     "step": 3,
-     "id": "cm-carry-tens-64x7-11"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 681.3,
-     "y": 666.3,
-     "w": 77.4,
-     "h": 77.4,
-     "fill": "#47556900",
-     "stroke": "#475569",
-     "strokeWidth": 5,
-     "step": 3,
-     "id": "cm-carry-tens-64x7-12"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1138.72,
-     "y": 560.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#47556900",
-     "stroke": "#475569",
-     "strokeWidth": 5,
-     "step": 3,
-     "id": "cm-carry-tens-64x7-13"
-    },
-    {
-     "kind": "shape",
-     "shape": "ellipse",
-     "x": 1258.72,
-     "y": 560.72,
-     "w": 82.56,
-     "h": 82.56,
-     "fill": "#47556900",
-     "stroke": "#475569",
-     "strokeWidth": 5,
-     "step": 3,
-     "id": "cm-carry-tens-64x7-14"
     },
     {
      "kind": "text",
@@ -1725,7 +2198,7 @@
      "middle": true,
      "fixed": true,
      "hideAt": 1,
-     "id": "cm-carry-tens-64x7-15"
+     "id": "cm-carry-tens-64x7-5"
     },
     {
      "kind": "text",
@@ -1735,13 +2208,13 @@
      "h": 220,
      "text": "add the carried $2$ tens: $420 + 20 = 440$",
      "size": 52,
-     "colour": "#7c3aed",
+     "colour": "#15803d",
      "align": "left",
      "middle": true,
      "fixed": true,
      "step": 1,
      "hideAt": 2,
-     "id": "cm-carry-tens-64x7-16"
+     "id": "cm-carry-tens-64x7-6"
     },
     {
      "kind": "text",
@@ -1756,7 +2229,7 @@
      "middle": true,
      "fixed": true,
      "step": 2,
-     "id": "cm-carry-tens-64x7-17"
+     "id": "cm-carry-tens-64x7-7"
     },
     {
      "kind": "text",
@@ -1770,7 +2243,7 @@
      "align": "center",
      "middle": true,
      "step": 2,
-     "id": "cm-carry-tens-64x7-18"
+     "id": "cm-carry-tens-64x7-8"
     },
     {
      "kind": "text",
@@ -1784,7 +2257,7 @@
      "align": "center",
      "middle": true,
      "step": 2,
-     "id": "cm-carry-tens-64x7-19"
+     "id": "cm-carry-tens-64x7-9"
     },
     {
      "kind": "text",
@@ -1798,7 +2271,7 @@
      "align": "center",
      "middle": true,
      "step": 2,
-     "id": "cm-carry-tens-64x7-20"
+     "id": "cm-carry-tens-64x7-10"
     },
     {
      "kind": "text",
@@ -1812,7 +2285,7 @@
      "align": "center",
      "middle": true,
      "step": 2,
-     "id": "cm-carry-tens-64x7-21"
+     "id": "cm-carry-tens-64x7-11"
     },
     {
      "kind": "text",
@@ -1822,11 +2295,11 @@
      "h": 90,
      "text": "$2$",
      "size": 68,
-     "colour": "#db2777",
+     "colour": "#15803d",
      "align": "center",
      "middle": true,
      "step": 2,
-     "id": "cm-carry-tens-64x7-22"
+     "id": "cm-carry-tens-64x7-12"
     },
     {
      "kind": "text",
@@ -1836,11 +2309,11 @@
      "h": 90,
      "text": "$0$",
      "size": 68,
-     "colour": "#db2777",
+     "colour": "#15803d",
      "align": "center",
      "middle": true,
      "step": 2,
-     "id": "cm-carry-tens-64x7-23"
+     "id": "cm-carry-tens-64x7-13"
     },
     {
      "kind": "text",
@@ -1854,7 +2327,7 @@
      "align": "center",
      "middle": true,
      "step": 3,
-     "id": "cm-carry-tens-64x7-24"
+     "id": "cm-carry-tens-64x7-14"
     },
     {
      "kind": "text",
@@ -1868,7 +2341,7 @@
      "align": "center",
      "middle": true,
      "step": 3,
-     "id": "cm-carry-tens-64x7-25"
+     "id": "cm-carry-tens-64x7-15"
     },
     {
      "kind": "text",
@@ -1882,7 +2355,7 @@
      "align": "center",
      "middle": true,
      "step": 3,
-     "id": "cm-carry-tens-64x7-26"
+     "id": "cm-carry-tens-64x7-16"
     },
     {
      "kind": "line",
@@ -1893,7 +2366,7 @@
      "colour": "#0f172a",
      "width": 5,
      "step": 3,
-     "id": "cm-carry-tens-64x7-27"
+     "id": "cm-carry-tens-64x7-17"
     },
     {
      "kind": "text",
@@ -1907,7 +2380,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-carry-tens-64x7-28"
+     "id": "cm-carry-tens-64x7-18"
     },
     {
      "kind": "text",
@@ -1921,7 +2394,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-carry-tens-64x7-29"
+     "id": "cm-carry-tens-64x7-19"
     },
     {
      "kind": "text",
@@ -1935,7 +2408,7 @@
      "align": "center",
      "middle": true,
      "bold": true,
-     "id": "cm-carry-tens-64x7-30"
+     "id": "cm-carry-tens-64x7-20"
     },
     {
      "kind": "text",
@@ -1945,10 +2418,10 @@
      "h": 96,
      "text": "$2$",
      "size": 48,
-     "colour": "#db2777",
+     "colour": "#15803d",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-tens-64x7-31"
+     "id": "cm-carry-tens-64x7-21"
     },
     {
      "kind": "text",
@@ -1961,7 +2434,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-tens-64x7-32"
+     "id": "cm-carry-tens-64x7-22"
     },
     {
      "kind": "text",
@@ -1974,7 +2447,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-tens-64x7-33"
+     "id": "cm-carry-tens-64x7-23"
     },
     {
      "kind": "text",
@@ -1987,7 +2460,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-tens-64x7-34"
+     "id": "cm-carry-tens-64x7-24"
     },
     {
      "kind": "text",
@@ -2000,7 +2473,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-tens-64x7-35"
+     "id": "cm-carry-tens-64x7-25"
     },
     {
      "kind": "text",
@@ -2013,7 +2486,7 @@
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "id": "cm-carry-tens-64x7-36"
+     "id": "cm-carry-tens-64x7-26"
     },
     {
      "kind": "text",
@@ -2027,7 +2500,7 @@
      "align": "center",
      "middle": true,
      "step": 3,
-     "id": "cm-carry-tens-64x7-37"
+     "id": "cm-carry-tens-64x7-27"
     },
     {
      "kind": "text",
@@ -2041,7 +2514,7 @@
      "align": "center",
      "middle": true,
      "step": 3,
-     "id": "cm-carry-tens-64x7-38"
+     "id": "cm-carry-tens-64x7-28"
     },
     {
      "kind": "line",
@@ -2051,10 +2524,10 @@
      "h": 0,
      "colour": "#0f172a",
      "width": 5,
-     "id": "cm-carry-tens-64x7-39"
+     "id": "cm-carry-tens-64x7-29"
     }
    ],
-   "built": "1unddls"
+   "built": "15py78n"
   },
   {
    "id": "cm-partitions",
@@ -2078,18 +2551,18 @@
        "purpose": "practice",
        "format": "open",
        "question": [
-        "Partition $37 \\times 25$ into the multiplicand times each part of the multiplier, then work it out."
+        "Partition $37 \\times 25$ into four multiplications, then work it out."
        ],
        "answer": [
         "$925$"
        ],
        "explanation": [
-        "$37 \\times 25 = 37 \\times 5 + 37 \\times 20$",
-        "$37 \\times 5 = 185$",
-        "$37 \\times 20 = 740$",
-        "$185 + 740 = 925$"
+        "$37 \\times 25 = 30 \\times 25 + 7 \\times 25$",
+        "$= 30 \\times 20 + 30 \\times 5 + 7 \\times 20 + 7 \\times 5$",
+        "$600 + 150 + 140 + 35$",
+        "$37 \\times 25 = 925$"
        ],
-       "rationale": "The multiplicand multiplied by each part of the multiplier, then added: the two lines of a column sum.",
+       "rationale": "Split the multiplicand and multiply each part by the whole multiplier, then split the multiplier inside each: four multiplications.",
        "expectedErrors": [],
        "followUp": "",
        "status": "ready"
@@ -2103,18 +2576,18 @@
        "purpose": "practice",
        "format": "open",
        "question": [
-        "Partition $35 \\times 43$ into the multiplicand times each part of the multiplier, then work it out."
+        "Partition $35 \\times 43$ into four multiplications, then work it out."
        ],
        "answer": [
         "$1505$"
        ],
        "explanation": [
-        "$35 \\times 43 = 35 \\times 3 + 35 \\times 40$",
-        "$35 \\times 3 = 105$",
-        "$35 \\times 40 = 1400$",
-        "$105 + 1400 = 1505$"
+        "$35 \\times 43 = 30 \\times 43 + 5 \\times 43$",
+        "$= 30 \\times 40 + 30 \\times 3 + 5 \\times 40 + 5 \\times 3$",
+        "$1200 + 90 + 200 + 15$",
+        "$35 \\times 43 = 1505$"
        ],
-       "rationale": "The multiplicand multiplied by each part of the multiplier, then added: the two lines of a column sum.",
+       "rationale": "Split the multiplicand and multiply each part by the whole multiplier, then split the multiplier inside each: four multiplications.",
        "expectedErrors": [],
        "followUp": "",
        "status": "ready"
@@ -2125,7 +2598,7 @@
     }
    ],
    "brief": "Two partitions to do on mini whiteboards before the column practice: the multiplicand times each part of the multiplier, then add. Nothing to set out in columns yet.",
-   "built": "rpb9dz"
+   "built": "1b1lbzy"
   },
   {
    "id": "cm-whiteboards",
@@ -2441,13 +2914,13 @@
      "y": 260,
      "w": 1400,
      "h": 560,
-     "text": "•  Column multiplication is the multiplicand times each part of the multiplier, written as lines.\n•  $34 \\times 26 = 34 \\times 6 + 34 \\times 20$: the line for the $6$, then the line for the $20$.\n•  The place-holder $0$ holds the ones column when we multiply by tens.\n•  Carrying is adding the pieces: $28$ is $20 + 8$, and the $20$ joins the $420$.",
+     "text": "•  Partition, then write every piece as a row of the column.\n•  The shorter column is two lines: the multiplicand times each part of the multiplier ($34 \\times 26 = 34 \\times 6 + 34 \\times 20$).\n•  The place-holder $0$ holds the ones column when we multiply by tens.\n•  Carrying is adding the pieces: $28$ is $20 + 8$, and the $20$ joins the $420$.",
      "size": 50,
      "colour": "#0f172a",
      "id": "cm-summary-2"
     }
    ],
-   "built": "dnd979"
+   "built": "uptxuy"
   }
  ],
  "questionVersion": 2
