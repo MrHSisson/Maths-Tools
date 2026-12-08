@@ -50,19 +50,23 @@ function ClassroomQuestion({ question: q, live = false, base = 46, stacked = fal
   const [depthAnswer, setDepthAnswer] = useState(false);
   const toggleDepthAnswer = useCallback(() => setDepthAnswer((v) => !v), []);
   const answer = depth ? depthAnswer : solution.answer;
-  const toggleAnswer = depth ? toggleDepthAnswer : solution.toggleAnswer;
+  // Full-width practice only: a quick "Show answer" on the right that shows just the answer, in green, under the question (the working panel is untouched).
+  const [quick, setQuick] = useState(false);
+  const toggleQuick = useCallback(() => setQuick((v) => !v), []);
+  const quickAnswerAvailable = !depth && !stacked && hasAnswer && !q.rectilinear && q.format === "open";
+  const toggleAnswer = depth ? toggleDepthAnswer : quickAnswerAvailable ? toggleQuick : solution.toggleAnswer;
   const next = solution.next;
   const [pick, setPick] = useState<number | null>(null);
   const [size, setSize] = useState(base);
   const body = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => { setSize(base); }, [base, answer, solution.at, solution.all, q, stacked]);
+  useLayoutEffect(() => { setSize(base); }, [base, answer, quick, solution.at, solution.all, q, stacked]);
   useLayoutEffect(() => {
     const el = body.current;
     const question = el?.querySelector<HTMLElement>(".solution-question"), content = el?.querySelector<HTMLElement>(".solution-question-content");
     const card = el?.querySelector<HTMLElement>(".depth-slide-body");
     const artOverflows = depth && ((card && card.scrollHeight > card.clientHeight + 2) || (question && content && content.scrollHeight > question.clientHeight + 2));
     if (el && (artOverflows || el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2) && !fixed && size > Math.min(base, 30)) setSize(Math.max(Math.min(base, 30), Math.floor(size * 0.94)));
-  }, [size, base, fixed, answer, solution.at, solution.all, q, stacked, depth]);
+  }, [size, base, fixed, answer, quick, solution.at, solution.all, q, stacked, depth]);
   useReportSize(reportId, depth ? null : size);
   useEffect(() => {
     if (!live) return;
@@ -85,6 +89,7 @@ function ClassroomQuestion({ question: q, live = false, base = 46, stacked = fal
         {q.format === "error" && <div>{q.lines.map((line, i) => <B key={i} onClick={() => !answer && setPick(i)} style={{ ...button, display: "flex", width: "100%", alignItems: "center", gap: 20, margin: "6px 0", textAlign: "left", borderColor: answer && i === q.wrongLine ? "#dc2626" : pick === i ? "#2563eb" : "#e2e8f0", background: answer && i === q.wrongLine ? "#fef2f2" : "white" }}><span style={{ fontSize: "0.6em", color: "#64748b" }}>{i + 1}</span><MathRenderer latex={line} />{answer && i === q.wrongLine && <span style={{ marginLeft: "auto", fontSize: "0.55em", color: "#b91c1c" }}>FIRST ERROR</span>}{!answer && pick === i && <span style={{ marginLeft: "auto", fontSize: "0.55em" }}>OUR PICK</span>}</B>)}</div>}
         {!!options.length && <div style={{ display: "grid", gridTemplateColumns: `repeat(${options.length <= 3 ? options.length : 2},minmax(0,1fr))`, gap: "0.35em" }}>{options.map((o, i) => <B key={i} onClick={() => !answer && setPick(i)} aria-pressed={pick === i} style={{ ...button, textAlign: "left", borderColor: answer && o.correct ? "#16a34a" : pick === i ? "#2563eb" : "#cbd5e1", background: answer && o.correct ? "#f0fdf4" : "white", fontSize: "1em" }}><b>{String.fromCharCode(65 + i)}. </b><InlineMath text={o.text} />{answer && <div style={{ fontSize: "0.75em", marginTop: 8 }}>{o.correct ? "Correct" : <InlineMath text={o.reasoning} />}</div>}</B>)}</div>}
       {answer && q.visual && <Visual reference={q.visual} />}
+      {quickAnswerAvailable && <div data-quick-answer="" aria-hidden={!quick} style={{ color: "#15803d", fontWeight: 600, opacity: quick ? 1 : 0, visibility: quick ? "visible" : "hidden" }}><QuestionText lines={q.answer} /></div>}
     </div>;
   return <div style={{ display: "flex", flexDirection: "column", height: "100%", gap: 20, color: "#0f172a" }} data-question-id={q.id}>
     {!shape && <div style={{ fontSize: base * 0.55, color: "#64748b", fontWeight: 600 }}>{PURPOSE[q.purpose]}{q.status === "draft" && " · Draft"}</div>}
@@ -100,6 +105,7 @@ function ClassroomQuestion({ question: q, live = false, base = 46, stacked = fal
       {depth && <B style={controlButton} onClick={toggleAnswer}>{answer ? "Back to question" : "Show answer"}</B>}
       {!depth && stacked && hasAnswer && <B style={controlButton} onClick={solution.toggleAnswer}>{solution.answer ? "Hide answer" : "Show answer"}</B>}
       {!depth && !stacked && !solution.open && q.explanation.length > 0 && <B style={controlButton} onClick={solution.next}>Show working</B>}
+      {quickAnswerAvailable && <B style={{ ...controlButton, marginLeft: "auto" }} onClick={toggleQuick}>{quick ? "Hide answer" : "Show answer"}</B>}
     </div>
   </div>;
 }
