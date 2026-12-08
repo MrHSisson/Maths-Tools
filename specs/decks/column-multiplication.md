@@ -19,43 +19,46 @@
 
 ## Flow → slides (13) — revised 2026-12-08 after Harry's steer
 
-**Spine (Harry):** think of the multiplier as a **two-part partition**. 36 × 21 = 36 × 20 + 36 × 1. 36 × 20 is 36 × 2, then × 10 (the place-holder zero). That builds the column method, and the two lines are added.
+**Spine (Harry, 2026-12-08):** the worked example is **45 × 32** (no 1s). Think of the multiplier as a two-part partition: 45 × 32 = 45 × 30 + 45 × 2. Then 45 × 2 is 2 × 5 and 2 × 40: 2 × 5 = 10, so write the 0 and carry the 1; 2 × 40 = 80, so there is a 0 in the ones column that we do not need to think about, and the 8 goes in the tens column (with the carried 1: 9). 45 × 30 is 45 × 3 with the place-holder 0, and the two lines are added to give 1440.
+
+**The idea to be super explicit about (Harry):** a digit times a **tens** number is always a tens number or more (2 × 40 = 80, 3 × 40 = 120), so its ones column is always 0 and we never work it out: the first digit goes in the tens column or higher. A digit times a **hundreds** number is always hundreds or more (2 × 300 = 600). This is what the place-holder 0 and the "where does the digit go" rule both rest on, so it gets its own slide before any carrying, and is repeated on the worked slides.
 
 | # | Slide | What happens | Click order |
 |---|---|---|---|
-| 1-2 | Title, objective | "Column method"; set out short and long multiplication, explain the zero, carry | |
+| 1-2 | Title, objective | "Column method"; set out short and long multiplication, say where each product's digits go, explain the zero and carrying | |
 | 3 | Starter: 23 × 14 | Whiteboards: partition and grid (retrieval, no scaffold); 322 | answer on a click |
-| 4 | Partitioning: 36 × 21 | Maths only: 36 × 21 = (36 × 20) + (36 × 1), blue for the 20 part, purple for the 1 part | one line per click |
-| 5 | Multiplying by the tens: 36 × 20 | 36 × 20 = 36 × 2 × 10 = 72 × 10 = 720: the 0 holds the units place. 36 × 1 = 36 | one line per click |
-| 6 | Column method: 36 × 21 | Built from slide 5: 36 × 1 = 36 (purple), then the 0 placed and 36 × 2 = 72 beside it, 720 (blue), added = 756. Grid beside it: the two columns (20 and 1) highlighted to match the lines | line, zero, line, total |
-| 7 | Link back: 23 × 14 | The starter's grid beside its column sum: each box is a digit step, each line a grid column | columns and lines together |
-| 8 | Short multiplication: 241 × 3 | One digit multiplier: a single line, each digit step a box (600, 120, 3) | digit by digit |
-| 9 | Carrying is partitioning: 64 × 7 | 7 × 4 = 28 = 20 + 8: write 8, carry the 2 tens; 42 tens + 2 tens = 44 tens; beside it 7 × 60 + 7 × 4 = 420 + 28 = 448 | carry on a click |
-| 10 | Column method with carrying: 34 × 26 | Line 34 × 6 = 204 (carry 2), line 34 × 20 = 680 (zero, carry), total 884; grid boxes 600, 180, 80, 24 | lines, total |
-| 11 | Whiteboards | Four questions in columns | |
-| 12 | Book work | Six questions, 3 × 2, no scaffold | answers on demand |
-| 13 | Summary | Two-part partition, the zero is "× 10", carrying is partitioning, boxes and columns | |
+| 4 | Partitioning: 45 × 32 | Maths only: 45 × 32 = (45 × 30) + (45 × 2), blue for the 30 part, purple for the 2 part | one line per click |
+| 5 | Place value of a product | Maths only, a small table. Ones × ones: 2 × 5 = 10 (ones, and a ten). Ones × tens: 2 × 40 = 80, 3 × 40 = 120 (always a tens number or more: the ones digit is 0). Ones × hundreds: 2 × 300 = 600, 4 × 300 = 1200 (always hundreds or more: ones and tens digits are 0). The rule on the last click | row per click, then the rule |
+| 6 | The two parts: 45 × 2 | 45 × 2 = (2 × 5) + (2 × 40) = 10 + 80 = 90. Then, in the column: 2 × 5 = 10, write 0, carry 1; 2 × 40 = 80: the ones is 0 and already used, so the 8 goes in the tens column, plus the carried 1 = 9 | one step per click |
+| 7 | The tens part: 45 × 30 | 45 × 30 = 45 × 3 × 10: the place-holder 0 holds the ones column; 3 × 5 = 15 (write 5, carry 1), 3 × 40 = 120 (the 2 in the tens column, the 1 in the hundreds), 135, then × 10 = 1350 | one step per click |
+| 8 | Column method: 45 × 32 | The finished column sum: 90 (purple), 1350 (blue, with its 0), added = 1440; grid beside it with its two columns (30 and 2) highlighted to match the lines | line, zero, line, total |
+| 9 | Link back: 23 × 14 | The starter's grid beside its column sum: each digit step is a box, each line a grid column | together |
+| 10 | Short multiplication: 241 × 3 | One digit multiplier: a single line, each digit step a box (600, 120, 3); the place-value rule again (3 × 40 ends in 0, so it lands in the tens column) | digit by digit |
+| 11 | Carrying is partitioning: 64 × 7 | 7 × 4 = 28 = 20 + 8: write 8, carry the 2 tens; 7 × 60 = 420 (a hundreds and tens number); beside it 420 + 28 = 448 | carry on a click |
+| 12 | Whiteboards | Four questions in columns | |
+| 13 | Book work | Six questions, 3 × 2, no scaffold | answers on demand |
+| 14 | Summary | The partition, the place-value rule (tens × digit is tens or more), the zero is "× 10", carrying is partitioning, boxes and columns | |
 
-Slides 4 to 10 are worked: maths only, Harry talks through. Units line first in the column (the usual order); the partition on slide 4 is written tens part first, as Harry wrote it.
+Slides 4 to 11 are worked: maths only, Harry talks through (with a "carry" hint in the column only where a carry happens). The old 34 × 26 slide is dropped: 45 × 32 and 64 × 7 already show a carry in each line. Units line first in the column; the partition on slide 4 is written tens part first, as Harry wrote it. If the hour runs long, slide 9 can go.
 
 ## Fresh-number table
 
-Worked numbers (never asked in this deck): 23, 14, 36, 21, 241, 3, 64, 7, 34, 26.
+Worked numbers (never asked in this deck): 23, 14, 45, 32, 241, 3, 64, 7, 2, 30, 40.
 
 | Where | Question | Column lines | Answer | Second route | Trap the working shows |
 |---|---|---|---|---|---|
 | Whiteboard 1 | 6 × 47 | 7 × 6 = 42 (write 2, carry 4), 4 × 6 = 24 + 4 = 28 | 282 | 6 × 40 + 6 × 7 = 240 + 42 | forgetting the carry (272) |
 | Whiteboard 2 | 8 × 365 | 40, 6 × 8 = 48 + 4 = 52, 3 × 8 = 24 + 5 = 29 | 2920 | 2400 + 480 + 40 | two carries in a row |
-| Whiteboard 3 | 41 × 32 | 41 × 2 = 82, 41 × 30 = 1230 | 1312 | 40 × 30 + 40 × 2 + 1 × 30 + 1 × 2 = 1200 + 80 + 30 + 2 | the zero left out (82 + 123 = 205) |
+| Whiteboard 3 | 41 × 62 | 41 × 2 = 82, 41 × 60 = 2460 | 2542 | 2400 + 40 + 60 + 2 = 2542 (grid: 40 × 60 + 40 × 2 + 1 × 60 + 1 × 2) | the zero left out (82 + 246 = 328) |
 | Whiteboard 4 | 52 × 46 | 52 × 6 = 312, 52 × 40 = 2080 | 2392 | 2000 + 300 + 80 + 12 (grid) | carry added to the wrong digit |
 | Book 1 | 83 × 6 | 18 carry 1, 48 + 1 = 49 | 498 | 480 + 18 | |
 | Book 2 | 275 × 4 | 20 c2, 28 + 2 = 30 c3, 8 + 3 = 11 | 1100 | 800 + 280 + 20 | carries across a zero |
-| Book 3 | 62 × 15 | 62 × 5 = 310, 62 × 10 = 620 | 930 | 60 × 10 + 60 × 5 + 2 × 10 + 2 × 5 = 600 + 300 + 20 + 10 | |
+| Book 3 | 68 × 15 | 68 × 5 = 340, 68 × 10 = 680 | 1020 | 60 × 10 + 60 × 5 + 8 × 10 + 8 × 5 = 600 + 300 + 80 + 40 | |
 | Book 4 | 74 × 38 | 74 × 8 = 592, 74 × 30 = 2220 | 2812 | 70 × 38 + 4 × 38 = 2660 + 152 | |
 | Book 5 | 96 × 57 | 96 × 7 = 672, 96 × 50 = 4800 | 5472 | 100 × 57 − 4 × 57 = 5700 − 228 | |
 | Book 6 (stretch) | 436 × 28 | 436 × 8 = 3488, 436 × 20 = 8720 | 12208 | 436 × 30 − 436 × 2 = 13080 − 872 | a 3 × 2 column sum |
 
-Worked-slide answers, each checked by two routes in the script (`must`): 23 × 14 = 322 (92 + 230; 200 + 80 + 30 + 12), 36 × 21 = 756 (720 + 36; 600 + 120 + 30 + 6), 241 × 3 = 723, 64 × 7 = 448 (28 + 420), 34 × 26 = 884 (204 + 680; 600 + 180 + 80 + 24).
+Worked-slide answers, each checked by two routes in the script (`must`): 23 × 14 = 322 (92 + 230; 200 + 80 + 30 + 12), 45 × 32 = 1440 (90 + 1350; 1200 + 150 + 80 + 10), 45 × 2 = 90, 45 × 3 = 135, 241 × 3 = 723, 64 × 7 = 448 (28 + 420).
 
 ## Process
 
