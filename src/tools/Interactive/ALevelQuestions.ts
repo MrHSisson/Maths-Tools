@@ -1,4 +1,4 @@
-// A-Level question bank shared by A-Level Vegas and A-Level Bingo: 75 hand-authored questions in three sets of 25.
+// A-Level question bank shared by A-Level Vegas and A-Level Bingo: three sets of hand-authored questions (52 each, the first 25 of each being the original set).
 // Fix a question here and both games get it.
 // Questions use $…$ for maths (rendered by InlineMath); answers are plain KaTeX. g = 9.8 throughout.
 // The numeric answers are re-derived independently in src/tests/aLevelVegas.test.ts.
@@ -51,6 +51,35 @@ export const QUESTIONS: AlevelQuestion[] = [
   Q(1, 24, "Differentiation", "Differentiate $5e^{2x}$ with respect to $x$.", "10e^{2x}"),
   Q(1, 25, "Inequalities", "Solve $x^2-x-6<0$.", "-2<x<3"),
 
+  // ── Set 1 extras: more variations on the same skills ───────────────────────
+  Q(1, 26, "Quadratics", "Find the discriminant of $3x^2-2x+4$.", "-44"),
+  Q(1, 27, "Quadratics", "Find the positive value of $k$ for which $x^2+kx+64=0$ has equal roots.", "16"),
+  Q(1, 28, "Quadratics", "Find the maximum value of $15+4x-x^2$.", "19"),
+  Q(1, 29, "Logarithms", "Solve $\\log_5 x=3$.", "125"),
+  Q(1, 30, "Logarithms", "Write $\\log_7 98-\\log_7 14$ as a single number.", "1"),
+  Q(1, 31, "Exponentials", "Solve $2^{x-3}=256$.", "11"),
+  Q(1, 32, "Binomial expansion", "Find the coefficient of $x^2$ in the expansion of $(1+3x)^4$.", "54"),
+  Q(1, 33, "Binomial expansion", "Find the coefficient of $x^3$ in the expansion of $(1-x)^6$.", "-20"),
+  Q(1, 34, "Coordinate geometry", "Find the gradient of the line through $(-2,4)$ and $(2,-6)$.", "-\\frac52"),
+  Q(1, 35, "Coordinate geometry", "Find the midpoint of the line joining $(2,-3)$ and $(8,7)$.", "(5,\\,2)"),
+  Q(1, 36, "Coordinate geometry", "Find the distance between $(0,1)$ and $(8,16)$.", "17"),
+  Q(1, 37, "Circles", "Write down the centre of the circle $x^2+y^2-6x+8y=0$.", "(3,\\,-4)"),
+  Q(1, 38, "Coordinate geometry", "Find the gradient of a line perpendicular to $y=4x-3$.", "-\\frac14"),
+  Q(1, 39, "Differentiation", "Given $y=2x^3+\\frac8x$, find $\\frac{dy}{dx}$ when $x=2$.", "22"),
+  Q(1, 40, "Differentiation", "Find the $y$-coordinate of the minimum point on $y=x^3-27x$.", "-54"),
+  Q(1, 41, "Integration", "Evaluate $\\int_0^4 \\sqrt{x}\\,dx$.", "\\frac{16}{3}"),
+  Q(1, 42, "Integration", "Evaluate $\\int_0^5 2x\\,dx$.", "25"),
+  Q(1, 43, "Trigonometry", "Write down the exact value of $\\sin120^\\circ$.", "\\frac{\\sqrt3}{2}"),
+  Q(1, 44, "Trigonometry", "Find the smallest positive solution of $\\sin3\\theta=\\frac{\\sqrt3}{2}$, in degrees.", "20^\\circ"),
+  Q(1, 45, "Trigonometry", "$\\theta$ is acute and $\\cos\\theta=\\frac5{13}$. Find $\\tan\\theta$.", "\\frac{12}{5}"),
+  Q(1, 46, "Trigonometry", "Find the area, in cm$^2$, of a triangle with sides 9 cm and 10 cm and an included angle of $30^\\circ$.", "22.5"),
+  Q(1, 47, "Vectors", "Find the magnitude of $5\\mathbf{i}+12\\mathbf{j}$.", "13"),
+  Q(1, 48, "Algebra", "Find the remainder when $x^3+2x^2-5$ is divided by $(x+1)$.", "-4"),
+  Q(1, 49, "Algebra", "$(x+2)$ is a factor of $x^3+kx^2-5x+6$. Find $k$.", "-2"),
+  Q(1, 50, "Transformations", "The point $(2,5)$ lies on $y=f(x)$. Find the image of this point on $y=3f(x)$.", "(2,\\,15)"),
+  Q(1, 51, "Differentiation", "Differentiate $4e^{3x}$ with respect to $x$.", "12e^{3x}"),
+  Q(1, 52, "Inequalities", "Solve $x^2-5x+4>0$.", "x<1,\\ x>4"),
+
   // ── Set 2: A2 Pure ─────────────────────────────────────────────────────────
   Q(2, 1, "Partial fractions", "Express $\\frac{5x+1}{(x-1)(x+2)}$ in partial fractions.", "\\frac{2}{x-1}+\\frac{3}{x+2}"),
   Q(2, 2, "Differentiation", "Use the product rule to differentiate $x^2e^{3x}$.", "xe^{3x}(3x+2)"),
@@ -78,6 +107,35 @@ export const QUESTIONS: AlevelQuestion[] = [
   Q(2, 24, "Exponentials and logs", "Solve $e^{2x}=5$, giving an exact answer.", "\\frac12\\ln5"),
   Q(2, 25, "Proof", "The statement \"$n^2>2n$ for every positive integer $n$\" is false. Find the largest positive integer $n$ that is a counter-example.", "2"),
 
+  // ── Set 2 extras ───────────────────────────────────────────────────────────
+  Q(2, 26, "Partial fractions", "Express $\\frac{7x+1}{(x-1)(x+3)}$ in partial fractions.", "\\frac{2}{x-1}+\\frac{5}{x+3}"),
+  Q(2, 27, "Differentiation", "Use the product rule to differentiate $x^3e^{2x}$.", "x^2e^{2x}(2x+3)"),
+  Q(2, 28, "Differentiation", "Differentiate $\\ln(3x-1)$ with respect to $x$.", "\\frac{3}{3x-1}"),
+  Q(2, 29, "Differentiation", "Use the quotient rule to differentiate $\\frac{x}{x+3}$.", "\\frac{3}{(x+3)^2}"),
+  Q(2, 30, "Integration", "Find $\\int\\frac{3x^2}{x^3+5}\\,dx$.", "\\ln(x^3+5)+c"),
+  Q(2, 31, "Integration", "Use integration by parts to find $\\int xe^{-x}\\,dx$.", "-xe^{-x}-e^{-x}+c"),
+  Q(2, 32, "Integration", "Use the substitution $u=x^2+3$ to find $\\int 2x(x^2+3)^4\\,dx$.", "\\frac{(x^2+3)^5}{5}+c"),
+  Q(2, 33, "Sequences and series", "A sequence is defined by $u_{n+1}=3u_n-2$ with $u_1=2$. Find $u_4$.", "28"),
+  Q(2, 34, "Implicit differentiation", "A curve has equation $x^2+y^2=100$. Find $\\frac{dy}{dx}$ at $(8,6)$.", "-\\frac43"),
+  Q(2, 35, "Binomial expansion", "Find the coefficient of $x^2$ in the expansion of $(1+3x)^{-2}$.", "27"),
+  Q(2, 36, "Sequences and series", "Find the sum of the first 15 terms of the arithmetic series with first term 5 and common difference 3.", "390"),
+  Q(2, 37, "Sequences and series", "Find the sum to infinity of the geometric series with first term 20 and common ratio $\\frac15$.", "25"),
+  Q(2, 38, "Sequences and series", "Evaluate $\\sum_{r=1}^{8}(2r+3)$.", "96"),
+  Q(2, 39, "Radians", "Find the exact length of an arc of a circle of radius 9 cm that subtends an angle of $\\frac{\\pi}{6}$ at the centre.", "\\frac{3\\pi}{2}"),
+  Q(2, 40, "Radians", "Find the area, in cm$^2$, of a sector of radius 8 cm and angle 0.75 radians.", "24"),
+  Q(2, 41, "Transformations", "The curve $y=f(x)$ has a maximum point at $(3,5)$. Find the maximum point of $y=3f(x+2)$.", "(1,\\,15)"),
+  Q(2, 42, "Functions", "$f(x)=2x+5$. Find $f^{-1}(13)$.", "4"),
+  Q(2, 43, "Algebraic division", "Write $\\frac{x^2+4}{x-2}$ in the form $x+a+\\frac{b}{x-2}$.", "x+2+\\frac{8}{x-2}"),
+  Q(2, 44, "Binomial expansion", "State the values of $x$ for which the expansion of $(1-2x)^{-3}$ is valid.", "|x|<\\frac12"),
+  Q(2, 45, "Functions", "$f(x)=x^2-1$ and $g(x)=3x+2$. Find $fg(2)$.", "63"),
+  Q(2, 46, "Modulus", "Solve $|3x-1|=8$.", "x=3,\\ -\\frac73"),
+  Q(2, 47, "Functions", "Find the range of $f(x)=x^2+6x+2$ for $x\\in\\mathbb{R}$.", "f(x)\\geq-7"),
+  Q(2, 48, "Integration", "Evaluate $\\int_0^1 e^{3x}\\,dx$.", "\\frac{e^3-1}{3}"),
+  Q(2, 49, "Exponentials and logs", "Solve $e^{3x}=7$, giving an exact answer.", "\\frac13\\ln7"),
+  Q(2, 50, "Proof", "The statement \"$n^2<3n$ for every positive integer $n$\" is false. Find the smallest positive integer $n$ that is a counter-example.", "3"),
+  Q(2, 51, "Differentiation", "Differentiate $e^{x^2}$ with respect to $x$.", "2xe^{x^2}"),
+  Q(2, 52, "Sequences and series", "Find the 12th term of the arithmetic sequence $4,\\ 9,\\ 14,\\ \\dots$", "59"),
+
   // ── Set 3: Statistics (AS) and Mechanics (A2) ──────────────────────────────
   Q(3, 1, "Statistics: data", "Find the standard deviation of the data 2, 4, 6, 8, 10 (treat it as the whole population).", "2\\sqrt2"),
   Q(3, 2, "Statistics: data", "A data set has lower quartile 12 and upper quartile 20. Find the upper boundary for outliers, using $Q_3+1.5\\times IQR$.", "32"),
@@ -104,6 +162,35 @@ export const QUESTIONS: AlevelQuestion[] = [
   Q(3, 23, "Mechanics: vectors", "A particle has position $\\mathbf{r}=t^3\\mathbf{i}+2t\\mathbf{j}$ metres. Find its velocity when $t=2$.", "12\\mathbf{i}+2\\mathbf{j}"),
   Q(3, 24, "Mechanics: projectiles", "A ball is projected at 25 m s$^{-1}$ at an angle $\\alpha$ with $\\tan\\alpha=\\frac34$. Find its horizontal speed, in m s$^{-1}$.", "20"),
   Q(3, 25, "Mechanics: friction", "A particle is on the point of slipping down a rough plane inclined at $30^\\circ$ to the horizontal. Find the coefficient of friction.", "\\frac{1}{\\sqrt3}"),
+
+  // ── Set 3 extras ───────────────────────────────────────────────────────────
+  Q(3, 26, "Statistics: data", "Find the standard deviation of the data 3, 6, 9, 12, 15 (treat it as the whole population).", "3\\sqrt2"),
+  Q(3, 27, "Statistics: data", "A data set has lower quartile 14 and upper quartile 26. Find the lower boundary for outliers, using $Q_1-1.5\\times IQR$.", "-4"),
+  Q(3, 28, "Statistics: probability", "$A$ and $B$ are independent, $P(A)=0.3$ and $P(B)=0.6$. Find $P(A\\cup B)$.", "0.72"),
+  Q(3, 29, "Statistics: probability", "$P(A\\cap B)=0.21$ and $P(B)=0.6$. Find $P(A\\mid B)$.", "0.35"),
+  Q(3, 30, "Statistics: binomial", "$X\\sim B(10,0.2)$. Find $P(X=3)$ to 4 decimal places.", "0.2013"),
+  Q(3, 31, "Statistics: binomial", "$X\\sim B(60,0.25)$. Find $E(X)$.", "15"),
+  Q(3, 32, "Statistics: binomial", "$X\\sim B(60,0.25)$. Find $\\mathrm{Var}(X)$.", "11.25"),
+  Q(3, 33, "Statistics: binomial", "A fair coin is tossed 4 times. Find the probability of exactly 3 heads.", "0.25"),
+  Q(3, 34, "Statistics: data", "The coded data $y=\\frac{x-10}{4}$ has mean 5. Find the mean of $x$.", "30"),
+  Q(3, 35, "Statistics: probability", "The probability of rain is 0.4. If it rains, the bus is late with probability 0.5; if not, with probability 0.2. Find $P(\\text{late})$.", "0.32"),
+  Q(3, 36, "Statistics: binomial", "$X\\sim B(5,0.4)$. Find $P(X\\leq1)$ to 4 decimal places.", "0.3370"),
+  Q(3, 37, "Mechanics: kinematics", "A particle has $u=3$ m s$^{-1}$ and $a=4$ m s$^{-2}$. Find the distance travelled, in metres, in 5 seconds.", "65"),
+  Q(3, 38, "Mechanics: projectiles", "A ball is thrown vertically upwards at 24.5 m s$^{-1}$. Find the time, in seconds, until it returns to its starting point.", "5"),
+  Q(3, 39, "Mechanics: projectiles", "A projectile has an initial vertical speed of 21 m s$^{-1}$. Find the maximum height, in metres, above its starting point.", "22.5"),
+  Q(3, 40, "Mechanics: projectiles", "A ball is projected at 28 m s$^{-1}$ at $45^\\circ$ above the horizontal over level ground. Find its range, in metres.", "80"),
+  Q(3, 41, "Mechanics: variable acceleration", "A particle has velocity $v=t^3-5t$ m s$^{-1}$. Find its acceleration, in m s$^{-2}$, when $t=2$.", "7"),
+  Q(3, 42, "Mechanics: variable acceleration", "A particle has displacement $s=t^3-3t^2$ metres. Find the non-zero time, in seconds, at which it is instantaneously at rest.", "2"),
+  Q(3, 43, "Mechanics: variable acceleration", "A particle has acceleration $a=4t$ m s$^{-2}$ and $v=3$ m s$^{-1}$ when $t=0$. Find $v$ when $t=3$.", "21"),
+  Q(3, 44, "Mechanics: friction", "A 10 kg block on a rough horizontal surface is on the point of sliding when pushed by a horizontal force of 49 N. Find the coefficient of friction.", "0.5"),
+  Q(3, 45, "Mechanics: forces", "Find the acceleration, in m s$^{-2}$, of a particle sliding down a smooth plane inclined at an angle $\\theta$ to the horizontal, where $\\sin\\theta=\\frac35$.", "5.88"),
+  Q(3, 46, "Mechanics: moments", "A uniform rod $AB$ of length 5 m and weight 50 N rests on supports at $A$ and $B$. A 30 N weight is placed 1 m from $A$. Find the reaction, in newtons, at $B$.", "31"),
+  Q(3, 47, "Mechanics: connected particles", "Particles of mass 4 kg and 6 kg hang on either side of a smooth pulley, joined by a light string. Find the acceleration, in m s$^{-2}$, of the system.", "1.96"),
+  Q(3, 48, "Mechanics: forces", "A particle is in equilibrium under forces $(4\\mathbf{i}-3\\mathbf{j})$ N, $(2\\mathbf{i}+7\\mathbf{j})$ N and $\\mathbf{F}$. Find $\\mathbf{F}$.", "-6\\mathbf{i}-4\\mathbf{j}"),
+  Q(3, 49, "Mechanics: vectors", "A particle has position $\\mathbf{r}=t^2\\mathbf{i}+4t^3\\mathbf{j}$ metres. Find its velocity when $t=1$.", "2\\mathbf{i}+12\\mathbf{j}"),
+  Q(3, 50, "Mechanics: projectiles", "A ball is projected at 26 m s$^{-1}$ at an angle $\\alpha$ with $\\tan\\alpha=\\frac5{12}$. Find its horizontal speed, in m s$^{-1}$.", "24"),
+  Q(3, 51, "Mechanics: friction", "A particle is on the point of slipping down a rough plane inclined at $60^\\circ$ to the horizontal. Find the coefficient of friction.", "\\sqrt3"),
+  Q(3, 52, "Mechanics: kinematics", "A particle's speed changes uniformly from 20 m s$^{-1}$ to 8 m s$^{-1}$ in 4 seconds. Find its acceleration, in m s$^{-2}$.", "-3"),
 ];
 
 export const questionsInSet = (set: 1 | 2 | 3): AlevelQuestion[] => QUESTIONS.filter(q => q.set === set);

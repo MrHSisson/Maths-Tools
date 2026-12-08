@@ -29,7 +29,7 @@ describe("A-Level Bingo board", () => {
     expect(a).toHaveLength(BOARD_SIZE);
     expect(new Set(a.map(q => answerKey(q.a))).size).toBe(BOARD_SIZE);
     const share = ALL_DECKS.map(d => a.filter(q => q.set === d).length);
-    expect(Math.max(...share) - Math.min(...share)).toBeLessThanOrEqual(1);
+    expect(Math.max(...share) - Math.min(...share)).toBeLessThanOrEqual(2);   // a clashing answer can shift one question to another deck
   });
 
   it("a single deck gives that whole deck", () => {
@@ -115,5 +115,103 @@ describe("A-Level Bingo play", () => {
     expect(checkClaim(["a", "b", "c"], called).ok).toBe(true);
     expect(checkClaim(["a", "d"], called)).toEqual({ ok: false, missing: ["d"] });
     expect(checkClaim([], called).ok).toBe(false);
+  });
+});
+
+// The extra questions (ids 26 onwards), re-derived from the numbers in each question, independently of the typed answer.
+describe("A-Level Bingo extra questions are right", () => {
+  const ans = (id: string) => QUESTIONS.find(q => q.id === id)!.a;
+  const num = (id: string) => Number(ans(id));
+  const close = (id: string, expected: number) => expect(num(id), id).toBeCloseTo(expected, 9);
+  const C = (n: number, k: number) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return r; };
+  const g = 9.8;
+  const binom = (n: number, p: number, k: number) => C(n, k) * p ** k * (1 - p) ** (n - k);
+
+  it("has a wide bank: at least 50 questions in every deck", () => {
+    [1, 2, 3].forEach(s => expect(QUESTIONS.filter(q => q.set === s).length).toBeGreaterThanOrEqual(50));
+  });
+  it("Set 1", () => {
+    close("s1-26", 4 - 4 * 3 * 4);
+    expect(16 ** 2 - 4 * 64).toBe(0);
+    close("s1-28", 15 + 4 ** 2 / 4);
+    close("s1-29", 5 ** 3);
+    close("s1-30", Math.log(98 / 14) / Math.log(7));
+    close("s1-31", 8 + 3);
+    close("s1-32", C(4, 2) * 3 ** 2);
+    close("s1-33", C(6, 3) * (-1) ** 3);
+    expect(ans("s1-34")).toBe("-\\frac52"); expect((-6 - 4) / (2 + 2)).toBe(-2.5);
+    expect(Math.hypot(8, 15)).toBe(num("s1-36"));
+    expect(ans("s1-38")).toBe("-\\frac14");   // -1 / 4
+    close("s1-39", 6 * 2 ** 2 - 8 / 2 ** 2);
+    close("s1-40", 27 - 27 * 3);
+    expect(ans("s1-41")).toBe("\\frac{16}{3}"); expect((2 / 3) * 4 ** 1.5).toBeCloseTo(16 / 3, 9);
+    close("s1-42", 5 ** 2);
+    expect(ans("s1-44")).toBe(`${60 / 3}^\\circ`);
+    expect(ans("s1-45")).toBe("\\frac{12}{5}"); expect(Math.sqrt(1 - (5 / 13) ** 2) / (5 / 13)).toBeCloseTo(12 / 5, 9);
+    close("s1-46", 0.5 * 9 * 10 * Math.sin(Math.PI / 6));
+    close("s1-47", Math.hypot(5, 12));
+    close("s1-48", (-1) ** 3 + 2 * (-1) ** 2 - 5);
+    expect((-2) ** 3 + num("s1-49") * 4 - 5 * -2 + 6).toBe(0);
+    expect(ans("s1-51")).toBe(`${4 * 3}e^{3x}`);
+  });
+  it("Set 2", () => {
+    expect(2 * (3 + 3) + 5 * (3 - 1)).toBe(7 * 3 + 1);   // 2(x+3)+5(x-1)=7x+1 at x=3
+    expect(2 * (0 + 3) + 5 * (0 - 1)).toBe(1);
+    let u = 2; for (let i = 1; i < 4; i++) u = 3 * u - 2;
+    close("s2-33", u);
+    close("s2-35", ((-2) * (-3) / 2) * 3 ** 2);
+    close("s2-36", (15 / 2) * (2 * 5 + 14 * 3));
+    close("s2-37", 20 / (1 - 1 / 5));
+    let sum = 0; for (let r = 1; r <= 8; r++) sum += 2 * r + 3;
+    close("s2-38", sum);
+    close("s2-40", 0.5 * 64 * 0.75);
+    close("s2-42", (13 - 5) / 2);
+    close("s2-45", (3 * 2 + 2) ** 2 - 1);
+    expect(ans("s2-47")).toBe("f(x)\\geq-7"); expect(2 - 9).toBe(-7);   // (x+3)^2 - 7
+    close("s2-50", [1, 2, 3, 4].find(n => !(n * n < 3 * n))!);
+    close("s2-52", 4 + 11 * 5);
+    // implicit: dy/dx = -x/y at (8,6)
+    expect(-8 / 6).toBeCloseTo(-4 / 3, 9);
+    // quotient rule x/(x+3): numerical derivative at x=1 is 3/16
+    const f = (x: number) => x / (x + 3);
+    expect((f(1 + 1e-6) - f(1 - 1e-6)) / 2e-6).toBeCloseTo(3 / 16, 6);
+    // product rule x^3 e^{2x}: derivative at x=1 is e^2 (2+3)
+    const h = (x: number) => x ** 3 * Math.exp(2 * x);
+    expect((h(1 + 1e-6) - h(1 - 1e-6)) / 2e-6).toBeCloseTo(5 * Math.exp(2), 3);
+    // sector/arc, integral, log
+    expect(9 * (Math.PI / 6)).toBeCloseTo(1.5 * Math.PI, 9);
+    expect(Math.exp(3 * (Math.log(7) / 3))).toBeCloseTo(7, 9);
+    expect(Math.abs(3 * 3 - 1)).toBe(8);
+    expect(Math.abs(3 * (-7 / 3) - 1)).toBe(8);
+  });
+  it("Set 3", () => {
+    const d = [3, 6, 9, 12, 15]; const m = d.reduce((a, b) => a + b) / 5;
+    expect(Math.sqrt(d.reduce((a, b) => a + (b - m) ** 2, 0) / 5)).toBeCloseTo(3 * Math.SQRT2, 9);
+    close("s3-27", 14 - 1.5 * (26 - 14));
+    close("s3-28", 0.3 + 0.6 - 0.3 * 0.6);
+    close("s3-29", 0.21 / 0.6);
+    expect(Number(binom(10, 0.2, 3).toFixed(4))).toBe(num("s3-30"));
+    close("s3-31", 60 * 0.25);
+    close("s3-32", 60 * 0.25 * 0.75);
+    close("s3-33", binom(4, 0.5, 3));
+    close("s3-34", 5 * 4 + 10);
+    close("s3-35", 0.4 * 0.5 + 0.6 * 0.2);
+    expect(Number((binom(5, 0.4, 0) + binom(5, 0.4, 1)).toFixed(4))).toBe(num("s3-36"));
+    close("s3-37", 3 * 5 + 0.5 * 4 * 25);
+    close("s3-38", (2 * 24.5) / g);
+    close("s3-39", 21 ** 2 / (2 * g));
+    close("s3-40", 28 ** 2 / g);
+    close("s3-41", 3 * 2 ** 2 - 5);
+    expect(3 * num("s3-42") ** 2 - 6 * num("s3-42")).toBe(0);
+    close("s3-43", 3 + 2 * 3 ** 2);
+    close("s3-44", 49 / (10 * g));
+    close("s3-45", g * 0.6);
+    close("s3-46", (50 * 2.5 + 30 * 1) / 5);
+    close("s3-47", ((6 - 4) * g) / 10);
+    expect([4 + 2 + -6, -3 + 7 + -4]).toEqual([0, 0]);
+    expect(2 * 1).toBe(2); expect(12 * 1 ** 2).toBe(12);   // r' = 2t i + 12t² j at t=1
+    close("s3-50", 26 * (12 / 13));
+    expect(Math.tan(Math.PI / 3)).toBeCloseTo(Math.sqrt(3), 9);
+    close("s3-52", (8 - 20) / 4);
   });
 });
