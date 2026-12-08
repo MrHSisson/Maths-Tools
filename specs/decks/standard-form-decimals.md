@@ -11,3 +11,5 @@ Follows Standard Form 2 (integer coefficients only, such as 2 × 10³ × 4 × 10
 | Mixed practice | One pinned A4 worksheet: six multiply, six divide, six mixed. Answer page separate. | Choosing the operation from the signs of the exponents. |
 
 Authored with exact integer arithmetic; every answer was recomputed independently with rational arithmetic (45 questions in all). All quotients terminate within three decimal places. Build script: `standard-form-decimals.build.ts`.
+
+Layout: models are one step per slide (Scale, Calculate, Convert back; Split, Divide the coefficients, Divide the powers of ten, Combine and convert back), after a "The method" slide.

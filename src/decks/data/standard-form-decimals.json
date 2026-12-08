@@ -633,10 +633,10 @@
    "built": "i5jwo6"
   },
   {
-   "id": "sfd-multiply-model",
+   "id": "sfd-method",
    "family": "teach",
-   "title": "Multiplying with decimal coefficients",
-   "brief": "Name the three moves: scale to integers, calculate the whole numbers and the powers of ten separately, convert back.",
+   "title": "The method",
+   "brief": "Name the three steps before modelling them. The same three steps work for dividing, with the coefficients divided directly.",
    "els": [
     {
      "kind": "text",
@@ -644,103 +644,394 @@
      "y": 60,
      "w": 1400,
      "h": 100,
-     "text": "Multiplying with decimal coefficients",
+     "text": "The method",
      "size": 64,
      "colour": "#0f172a",
      "bold": true,
-     "id": "sfd-multiply-model-1"
+     "id": "sfd-method-1"
     },
     {
      "kind": "text",
+     "x": 180,
+     "y": 230,
+     "w": 120,
+     "h": 120,
+     "text": "1",
+     "size": 80,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfd-method-2"
+    },
+    {
+     "kind": "text",
+     "x": 330,
+     "y": 230,
+     "w": 1100,
+     "h": 120,
+     "text": "Scale each decimal to a whole number",
+     "size": 62,
+     "colour": "#0f172a",
+     "middle": true,
+     "step": 0,
+     "id": "sfd-method-3"
+    },
+    {
+     "kind": "text",
+     "x": 180,
+     "y": 420,
+     "w": 120,
+     "h": 120,
+     "text": "2",
+     "size": 80,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-method-4"
+    },
+    {
+     "kind": "text",
+     "x": 330,
+     "y": 420,
+     "w": 1100,
+     "h": 120,
+     "text": "Calculate",
+     "size": 62,
+     "colour": "#0f172a",
+     "middle": true,
+     "step": 1,
+     "id": "sfd-method-5"
+    },
+    {
+     "kind": "text",
+     "x": 180,
+     "y": 610,
+     "w": 120,
+     "h": 120,
+     "text": "3",
+     "size": 80,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfd-method-6"
+    },
+    {
+     "kind": "text",
+     "x": 330,
+     "y": 610,
+     "w": 1100,
+     "h": 120,
+     "text": "Convert back to standard form",
+     "size": 62,
+     "colour": "#0f172a",
+     "middle": true,
+     "step": 2,
+     "id": "sfd-method-7"
+    }
+   ],
+   "built": "1rqwicb"
+  },
+  {
+   "id": "sfd-multiply-1",
+   "family": "teach",
+   "title": "Step 1: Scale",
+   "brief": "Name the three moves: scale to whole numbers, calculate, convert back.",
+   "els": [
+    {
+     "kind": "text",
      "x": 100,
-     "y": 164,
+     "y": 60,
      "w": 1400,
+     "h": 100,
+     "text": "Step 1: Scale",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-multiply-1-1"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 220,
+     "w": 960,
      "h": 110,
      "text": "$(2.4\\times10^{5})\\times(3.2\\times10^{3})$",
-     "size": 76,
+     "size": 78,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
      "fixed": true,
      "step": 0,
-     "id": "sfd-multiply-model-2"
+     "id": "sfd-multiply-1-2"
     },
     {
      "kind": "text",
-     "x": 100,
-     "y": 268,
-     "w": 1400,
+     "x": 70,
+     "y": 390,
+     "w": 960,
      "h": 110,
-     "text": "$=(24\\times10^{4})\\times(32\\times10^{2})$",
-     "size": 76,
+     "text": "$2.4\\times10^{5}=24\\times10^{4}$",
+     "size": 78,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
      "fixed": true,
      "step": 1,
-     "id": "sfd-multiply-model-3"
+     "id": "sfd-multiply-1-3"
     },
     {
      "kind": "text",
-     "x": 100,
-     "y": 372,
-     "w": 1400,
+     "x": 1080,
+     "y": 390,
+     "w": 440,
      "h": 110,
-     "text": "$=(24\\times32)\\times(10^{4}\\times10^{2})$",
-     "size": 76,
+     "text": "×10 and exponent −1",
+     "size": 42,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-multiply-1-4"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 560,
+     "w": 960,
+     "h": 110,
+     "text": "$3.2\\times10^{3}=32\\times10^{2}$",
+     "size": 78,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
      "fixed": true,
      "step": 2,
-     "id": "sfd-multiply-model-4"
+     "id": "sfd-multiply-1-5"
     },
     {
      "kind": "text",
-     "x": 100,
-     "y": 476,
-     "w": 1400,
+     "x": 1080,
+     "y": 560,
+     "w": 440,
      "h": 110,
-     "text": "$=768\\times10^{6}$",
-     "size": 76,
+     "text": "×10 and exponent −1",
+     "size": 42,
      "colour": "#0f172a",
-     "align": "center",
      "middle": true,
      "fixed": true,
-     "step": 3,
-     "id": "sfd-multiply-model-5"
+     "step": 2,
+     "id": "sfd-multiply-1-6"
     },
     {
      "kind": "text",
-     "x": 100,
-     "y": 580,
-     "w": 1400,
+     "x": 70,
+     "y": 730,
+     "w": 960,
      "h": 110,
-     "text": "$=7.68\\times10^{8}$",
-     "size": 76,
+     "text": "$=(24\\times10^{4})\\times(32\\times10^{2})$",
+     "size": 78,
      "colour": "#15803d",
      "align": "center",
      "middle": true,
      "fixed": true,
-     "step": 4,
-     "id": "sfd-multiply-model-6"
-    },
+     "step": 3,
+     "id": "sfd-multiply-1-7"
+    }
+   ],
+   "built": "mmnk22"
+  },
+  {
+   "id": "sfd-multiply-2",
+   "family": "teach",
+   "title": "Step 2: Calculate",
+   "els": [
     {
      "kind": "text",
      "x": 100,
-     "y": 786,
+     "y": 60,
      "w": 1400,
-     "h": 88,
-     "text": "Scale both numbers, regroup, then convert 768 back to standard form: add 2 to the exponent.",
-     "size": 44,
-     "colour": "#64748b",
+     "h": 100,
+     "text": "Step 2: Calculate",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-multiply-2-1"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 220,
+     "w": 960,
+     "h": 110,
+     "text": "$(24\\times10^{4})\\times(32\\times10^{2})$",
+     "size": 78,
+     "colour": "#0f172a",
      "align": "center",
      "middle": true,
-     "step": 4,
-     "id": "sfd-multiply-model-7"
+     "fixed": true,
+     "step": 0,
+     "id": "sfd-multiply-2-2"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 390,
+     "w": 960,
+     "h": 110,
+     "text": "$=(24\\times32)\\times(10^{4}\\times10^{2})$",
+     "size": 78,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-multiply-2-3"
+    },
+    {
+     "kind": "text",
+     "x": 1080,
+     "y": 390,
+     "w": 440,
+     "h": 110,
+     "text": "Regroup",
+     "size": 42,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-multiply-2-4"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 560,
+     "w": 960,
+     "h": 110,
+     "text": "$=768\\times10^{6}$",
+     "size": 78,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfd-multiply-2-5"
+    },
+    {
+     "kind": "text",
+     "x": 1080,
+     "y": 560,
+     "w": 440,
+     "h": 110,
+     "text": "Multiply, then add the exponents",
+     "size": 42,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfd-multiply-2-6"
     }
    ],
-   "built": "1c5539b"
+   "built": "1mv8e32"
+  },
+  {
+   "id": "sfd-multiply-3",
+   "family": "teach",
+   "title": "Step 3: Convert back",
+   "brief": "This is the numbers-in-parts move from Standard Form 1.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Step 3: Convert back",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-multiply-3-1"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 220,
+     "w": 960,
+     "h": 110,
+     "text": "$768\\times10^{6}$",
+     "size": 78,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfd-multiply-3-2"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 390,
+     "w": 960,
+     "h": 110,
+     "text": "$=(7.68\\times10^{2})\\times10^{6}$",
+     "size": 78,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-multiply-3-3"
+    },
+    {
+     "kind": "text",
+     "x": 1080,
+     "y": 390,
+     "w": 440,
+     "h": 110,
+     "text": "768 is 7.68 × 10²",
+     "size": 42,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-multiply-3-4"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 560,
+     "w": 960,
+     "h": 110,
+     "text": "$=7.68\\times10^{8}$",
+     "size": 78,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfd-multiply-3-5"
+    },
+    {
+     "kind": "text",
+     "x": 1080,
+     "y": 560,
+     "w": 440,
+     "h": 110,
+     "text": "Add 2 to the exponent.",
+     "size": 42,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfd-multiply-3-6"
+    }
+   ],
+   "built": "t7g00b"
   },
   {
    "id": "sfd-multiply-one",
@@ -772,8 +1063,6 @@
        "explanation": [
         "$(17\\times10^{3})\\times(3\\times10^{2})$",
         "$(17\\times3)\\times(10^{3}\\times10^{2})$",
-        "$17\\times3=51$",
-        "$10^{3}\\times10^{2}=10^{3+2}=10^{5}$",
         "$51\\times10^{5}$",
         "$51\\times10^{5}=5.1\\times10^{6}$"
        ],
@@ -799,8 +1088,6 @@
        "explanation": [
         "$(27\\times10^{5})\\times(2\\times10^{3})$",
         "$(27\\times2)\\times(10^{5}\\times10^{3})$",
-        "$27\\times2=54$",
-        "$10^{5}\\times10^{3}=10^{5+3}=10^{8}$",
         "$54\\times10^{8}$",
         "$54\\times10^{8}=5.4\\times10^{9}$"
        ],
@@ -826,8 +1113,6 @@
        "explanation": [
         "$(2\\times10^{-3})\\times(45\\times10^{4})$",
         "$(2\\times45)\\times(10^{-3}\\times10^{4})$",
-        "$2\\times45=90$",
-        "$10^{-3}\\times10^{4}=10^{-3+4}=10^{1}$",
         "$90\\times10^{1}$",
         "$90\\times10^{1}=9\\times10^{2}$"
        ],
@@ -842,7 +1127,7 @@
     }
    ],
    "brief": "Only one number needs scaling. Pupils write the scaled expression before calculating.",
-   "built": "1mhdzpm"
+   "built": "1pftunv"
   },
   {
    "id": "sfd-multiply-both",
@@ -874,8 +1159,6 @@
        "explanation": [
         "$(12\\times10^{2})\\times(31\\times10^{3})$",
         "$(12\\times31)\\times(10^{2}\\times10^{3})$",
-        "$12\\times31=372$",
-        "$10^{2}\\times10^{3}=10^{2+3}=10^{5}$",
         "$372\\times10^{5}$",
         "$372\\times10^{5}=3.72\\times10^{7}$"
        ],
@@ -901,8 +1184,6 @@
        "explanation": [
         "$(45\\times10^{1})\\times(16\\times10^{4})$",
         "$(45\\times16)\\times(10^{1}\\times10^{4})$",
-        "$45\\times16=720$",
-        "$10^{1}\\times10^{4}=10^{1+4}=10^{5}$",
         "$720\\times10^{5}$",
         "$720\\times10^{5}=7.2\\times10^{7}$"
        ],
@@ -928,8 +1209,6 @@
        "explanation": [
         "$(25\\times10^{-4})\\times(34\\times10^{5})$",
         "$(25\\times34)\\times(10^{-4}\\times10^{5})$",
-        "$25\\times34=850$",
-        "$10^{-4}\\times10^{5}=10^{-4+5}=10^{1}$",
         "$850\\times10^{1}$",
         "$850\\times10^{1}=8.5\\times10^{3}$"
        ],
@@ -955,8 +1234,6 @@
        "explanation": [
         "$(26\\times10^{-3})\\times(25\\times10^{-5})$",
         "$(26\\times25)\\times(10^{-3}\\times10^{-5})$",
-        "$26\\times25=650$",
-        "$10^{-3}\\times10^{-5}=10^{-3+(-5)}=10^{-8}$",
         "$650\\times10^{-8}$",
         "$650\\times10^{-8}=6.5\\times10^{-6}$"
        ],
@@ -982,8 +1259,6 @@
        "explanation": [
         "$(135\\times10^{2})\\times(44\\times10^{1})$",
         "$(135\\times44)\\times(10^{2}\\times10^{1})$",
-        "$135\\times44=5940$",
-        "$10^{2}\\times10^{1}=10^{2+1}=10^{3}$",
         "$5940\\times10^{3}$",
         "$5940\\times10^{3}=5.94\\times10^{6}$"
        ],
@@ -998,7 +1273,7 @@
     }
    ],
    "brief": "Both numbers are scaled. Include negative exponents and a two-decimal-place coefficient.",
-   "built": "14te8ir"
+   "built": "18za4xj"
   },
   {
    "id": "sfd-divide",
@@ -1212,10 +1487,10 @@
    "built": "g315lp"
   },
   {
-   "id": "sfd-divide-model",
+   "id": "sfd-divide-0",
    "family": "teach",
-   "title": "Dividing with decimal coefficients",
-   "brief": "Do not scale the standard form numbers. The quotient 0.75 is below 1, so convert back: multiply by 10 and take 1 off the exponent.",
+   "title": "Split the calculation",
+   "brief": "Do not scale the standard form numbers. Divide the coefficients, subtract the exponents.",
    "els": [
     {
      "kind": "text",
@@ -1223,103 +1498,324 @@
      "y": 60,
      "w": 1400,
      "h": 100,
-     "text": "Dividing with decimal coefficients",
+     "text": "Split the calculation",
      "size": 64,
      "colour": "#0f172a",
      "bold": true,
-     "id": "sfd-divide-model-1"
+     "id": "sfd-divide-0-1"
     },
     {
      "kind": "text",
-     "x": 100,
-     "y": 164,
-     "w": 1400,
+     "x": 70,
+     "y": 220,
+     "w": 960,
      "h": 110,
      "text": "$(3.6\\times10^{7})\\div(4.8\\times10^{2})$",
-     "size": 76,
+     "size": 78,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
      "fixed": true,
      "step": 0,
-     "id": "sfd-divide-model-2"
+     "id": "sfd-divide-0-2"
     },
     {
      "kind": "text",
-     "x": 100,
-     "y": 268,
-     "w": 1400,
+     "x": 70,
+     "y": 390,
+     "w": 960,
      "h": 110,
      "text": "$=(3.6\\div4.8)\\times(10^{7}\\div10^{2})$",
-     "size": 76,
+     "size": 78,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
      "fixed": true,
      "step": 1,
-     "id": "sfd-divide-model-3"
+     "id": "sfd-divide-0-3"
     },
     {
      "kind": "text",
-     "x": 100,
-     "y": 372,
-     "w": 1400,
+     "x": 1080,
+     "y": 390,
+     "w": 440,
      "h": 110,
-     "text": "$3.6\\div4.8=36\\div48=0.75$",
-     "size": 76,
+     "text": "Separate the two parts",
+     "size": 42,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-divide-0-4"
+    }
+   ],
+   "built": "6y5h2"
+  },
+  {
+   "id": "sfd-divide-1",
+   "family": "teach",
+   "title": "Step 1: Divide the coefficients",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Step 1: Divide the coefficients",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-divide-1-1"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 220,
+     "w": 960,
+     "h": 110,
+     "text": "$3.6\\div4.8$",
+     "size": 78,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
      "fixed": true,
-     "step": 2,
-     "id": "sfd-divide-model-4"
+     "step": 0,
+     "id": "sfd-divide-1-2"
     },
     {
      "kind": "text",
-     "x": 100,
-     "y": 476,
-     "w": 1400,
+     "x": 70,
+     "y": 390,
+     "w": 960,
      "h": 110,
-     "text": "$=0.75\\times10^{5}$",
-     "size": 76,
+     "text": "$=36\\div48$",
+     "size": 78,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
      "fixed": true,
-     "step": 3,
-     "id": "sfd-divide-model-5"
+     "step": 1,
+     "id": "sfd-divide-1-3"
     },
     {
      "kind": "text",
-     "x": 100,
-     "y": 580,
-     "w": 1400,
+     "x": 1080,
+     "y": 390,
+     "w": 440,
      "h": 110,
-     "text": "$=7.5\\times10^{4}$",
-     "size": 76,
+     "text": "Make the divisor whole",
+     "size": 42,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-divide-1-4"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 560,
+     "w": 960,
+     "h": 110,
+     "text": "$=0.75$",
+     "size": 78,
      "colour": "#15803d",
      "align": "center",
      "middle": true,
      "fixed": true,
-     "step": 4,
-     "id": "sfd-divide-model-6"
+     "step": 2,
+     "id": "sfd-divide-1-5"
     },
     {
      "kind": "text",
-     "x": 100,
-     "y": 786,
-     "w": 1400,
-     "h": 88,
-     "text": "Divide the coefficients (scale the divisor if you need to) and subtract the exponents. Then convert back.",
-     "size": 44,
-     "colour": "#64748b",
-     "align": "center",
+     "x": 1080,
+     "y": 560,
+     "w": 440,
+     "h": 110,
+     "text": "Bus stop",
+     "size": 42,
+     "colour": "#0f172a",
      "middle": true,
-     "step": 4,
-     "id": "sfd-divide-model-7"
+     "fixed": true,
+     "step": 2,
+     "id": "sfd-divide-1-6"
     }
    ],
-   "built": "kancka"
+   "built": "yxr22x"
+  },
+  {
+   "id": "sfd-divide-2",
+   "family": "teach",
+   "title": "Step 2: Divide the powers of ten",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Step 2: Divide the powers of ten",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-divide-2-1"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 220,
+     "w": 960,
+     "h": 110,
+     "text": "$10^{7}\\div10^{2}$",
+     "size": 78,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfd-divide-2-2"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 390,
+     "w": 960,
+     "h": 110,
+     "text": "$=10^{7-2}$",
+     "size": 78,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-divide-2-3"
+    },
+    {
+     "kind": "text",
+     "x": 1080,
+     "y": 390,
+     "w": 440,
+     "h": 110,
+     "text": "Subtract the exponents",
+     "size": 42,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-divide-2-4"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 560,
+     "w": 960,
+     "h": 110,
+     "text": "$=10^{5}$",
+     "size": 78,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfd-divide-2-5"
+    }
+   ],
+   "built": "6vk54o"
+  },
+  {
+   "id": "sfd-divide-3",
+   "family": "teach",
+   "title": "Step 3: Combine and convert back",
+   "brief": "0.75 is below 1, so convert back.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Step 3: Combine and convert back",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-divide-3-1"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 220,
+     "w": 960,
+     "h": 110,
+     "text": "$0.75\\times10^{5}$",
+     "size": 78,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfd-divide-3-2"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 390,
+     "w": 960,
+     "h": 110,
+     "text": "$=(7.5\\times10^{-1})\\times10^{5}$",
+     "size": 78,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-divide-3-3"
+    },
+    {
+     "kind": "text",
+     "x": 1080,
+     "y": 390,
+     "w": 440,
+     "h": 110,
+     "text": "0.75 is 7.5 × 10⁻¹",
+     "size": 42,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-divide-3-4"
+    },
+    {
+     "kind": "text",
+     "x": 70,
+     "y": 560,
+     "w": 960,
+     "h": 110,
+     "text": "$=7.5\\times10^{4}$",
+     "size": 78,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfd-divide-3-5"
+    },
+    {
+     "kind": "text",
+     "x": 1080,
+     "y": 560,
+     "w": 440,
+     "h": 110,
+     "text": "Take 1 off the exponent.",
+     "size": 42,
+     "colour": "#0f172a",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfd-divide-3-6"
+    }
+   ],
+   "built": "tv73az"
   },
   {
    "id": "sfd-divide-practice",
@@ -1351,7 +1847,6 @@
        "explanation": [
         "$(5.4\\div2)\\times(10^{6}\\div10^{2})$",
         "$5.4\\div2=2.7$",
-        "$10^{6}\\div10^{2}=10^{6-2}=10^{4}$",
         "$2.7\\times10^{4}$"
        ],
        "rationale": "",
@@ -1376,7 +1871,6 @@
        "explanation": [
         "$(7.2\\div1.8)\\times(10^{8}\\div10^{3})$",
         "$7.2\\div1.8=72\\div18=4$",
-        "$10^{8}\\div10^{3}=10^{8-3}=10^{5}$",
         "$4\\times10^{5}$"
        ],
        "rationale": "",
@@ -1401,7 +1895,6 @@
        "explanation": [
         "$(9.6\\div1.6)\\times(10^{5}\\div10^{2})$",
         "$9.6\\div1.6=96\\div16=6$",
-        "$10^{5}\\div10^{2}=10^{5-2}=10^{3}$",
         "$6\\times10^{3}$"
        ],
        "rationale": "",
@@ -1426,7 +1919,6 @@
        "explanation": [
         "$(1.4\\div2.5)\\times(10^{4}\\div10^{6})$",
         "$1.4\\div2.5=14\\div25=0.56$",
-        "$10^{4}\\div10^{6}=10^{4-6}=10^{-2}$",
         "$0.56\\times10^{-2}$",
         "$0.56\\times10^{-2}=5.6\\times10^{-3}$"
        ],
@@ -1452,7 +1944,6 @@
        "explanation": [
         "$(3.3\\div1.2)\\times(10^{-2}\\div10^{3})$",
         "$3.3\\div1.2=33\\div12=2.75$",
-        "$10^{-2}\\div10^{3}=10^{-2-3}=10^{-5}$",
         "$2.75\\times10^{-5}$"
        ],
        "rationale": "",
@@ -1477,7 +1968,6 @@
        "explanation": [
         "$(6.3\\div3.5)\\times(10^{3}\\div10^{-2})$",
         "$6.3\\div3.5=63\\div35=1.8$",
-        "$10^{3}\\div10^{-2}=10^{3-(-2)}=10^{5}$",
         "$1.8\\times10^{5}$"
        ],
        "rationale": "",
@@ -1491,7 +1981,7 @@
     }
    ],
    "brief": "Whole-number quotients first, then decimal divisors, then a quotient below 1 and a negative exponent.",
-   "built": "1apgkzf"
+   "built": "1e2fp1g"
   },
   {
    "id": "sfd-mixed",

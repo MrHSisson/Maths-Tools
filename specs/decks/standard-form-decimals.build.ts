@@ -71,7 +71,6 @@ function calculation([op, a, m, b, n]: Calculation) {
     const working = [
       line(split),
       line(c.text),
-      line(indexWork(op, m, n)),
       line(sf(c.raw, exponent)),
     ];
     if (k !== 0) working.push(line(sf(c.raw, exponent) + "=" + answer));
@@ -88,8 +87,6 @@ function calculation([op, a, m, b, n]: Calculation) {
   const working = [
     line(scaled),
     line(split),
-    line(A.n + symbol + B.n + "=" + raw),
-    line(indexWork(op, A.m, B.m)),
     line(sf(raw, exponent)),
   ];
   if (k !== 0) working.push(line(sf(raw, exponent) + "=" + answer));
@@ -117,15 +114,35 @@ function model(key: string, title: string, question: string, rows: string[], not
   ], brief);
 }
 
-function operationModel(key: string, input: Calculation, note: string, brief?: string) {
-  const [op] = input;
-  const { prompt, scaled, split, coef, raw, exponent, answer, adjustment } = calculation(input);
-  const rows = op === "divide"
-    ? ["=" + split, coef, "=" + sf(raw, exponent)]
-    : ["=" + scaled, "=" + split, "=" + sf(raw, exponent)];
-  return model(key, op === "divide" ? "Dividing with decimal coefficients" : "Multiplying with decimal coefficients",
-    prompt, [...rows, ...(adjustment === 0 ? [] : ["=" + answer])], note, brief);
+type Row = { latex: string; label?: string; final?: boolean };
+
+/** One step per slide: short equations on the left, a plain-words label for each move on the right. */
+function stepSlide(key: string, title: string, rows: Row[], note?: string, brief?: string) {
+  const y0 = 220;
+  const gap = 170;
+  return makeSlide("sfd-" + key, "teach", title, [
+    ...titleEls(title),
+    ...rows.flatMap((r, i) => [
+      math(70, y0 + i * gap, 960, r.latex, 78, i, !!r.final),
+      ...(r.label ? [textEl(1080, y0 + i * gap, 440, 110, r.label, 42, { middle: true, fixed: true, step: i })] : []),
+    ]),
+    ...(note ? [textEl(100, 786, 1400, 88, note, 44, { ...centre, colour: LOOK.grey, step: rows.length - 1 })] : []),
+  ], brief);
 }
+
+function methodSlide() {
+  const steps = ["Scale each decimal to a whole number", "Calculate", "Convert back to standard form"];
+  return makeSlide("sfd-method", "teach", "The method", [
+    ...titleEls("The method"),
+    ...steps.flatMap((t, i) => [
+      textEl(180, 230 + i * 190, 120, 120, String(i + 1), 80, { ...centre, colour: LOOK.green, fixed: true, step: i }),
+      textEl(330, 230 + i * 190, 1100, 120, t, 62, { middle: true, step: i }),
+    ]),
+  ], "Name the three steps before modelling them. The same three steps work for dividing, with the coefficients divided directly.");
+}
+
+const e = (a: string, m: number) => sf(a, m);
+const brk = (x: string) => "(" + x + ")";
 
 /** Rewriting one number: the question, then the whole-number form. */
 function scaleSet(key: string, title: string, inputs: [string, number][], brief: string) {
@@ -210,9 +227,23 @@ export default () => ({
       ["8.5", 6], ["1.8", -3], ["5.7", -2], ["4.06", -1], ["9.1", 2],
     ], "Count the decimal places, multiply the coefficient by that power of ten and lower the exponent by the same amount."),
     S.divider("sfd-multiply", "Multiplying"),
-    operationModel("multiply-model", ["multiply", "2.4", 5, "3.2", 3],
-      "Scale both numbers, regroup, then convert 768 back to standard form: add 2 to the exponent.",
-      "Name the three moves: scale to integers, calculate the whole numbers and the powers of ten separately, convert back."),
+    methodSlide(),
+    stepSlide("multiply-1", "Step 1: Scale", [
+      { latex: brk(e("2.4", 5)) + times + brk(e("3.2", 3)) },
+      { latex: e("2.4", 5) + "=" + e("24", 4), label: "×10 and exponent −1" },
+      { latex: e("3.2", 3) + "=" + e("32", 2), label: "×10 and exponent −1" },
+      { latex: "=" + brk(e("24", 4)) + times + brk(e("32", 2)), final: true },
+    ], undefined, "Name the three moves: scale to whole numbers, calculate, convert back."),
+    stepSlide("multiply-2", "Step 2: Calculate", [
+      { latex: brk(e("24", 4)) + times + brk(e("32", 2)) },
+      { latex: "=" + brk("24" + times + "32") + times + brk(power(4) + times + power(2)), label: "Regroup" },
+      { latex: "=" + e("768", 6), label: "Multiply, then add the exponents", final: true },
+    ]),
+    stepSlide("multiply-3", "Step 3: Convert back", [
+      { latex: e("768", 6) },
+      { latex: "=" + brk(e("7.68", 2)) + times + power(6), label: "768 is 7.68 × 10²" },
+      { latex: "=" + e("7.68", 8), label: "Add 2 to the exponent.", final: true },
+    ], undefined, "This is the numbers-in-parts move from Standard Form 1."),
     calculationSet("multiply-one", "Multiply: one decimal", [
       ["multiply", "1.7", 4, "3", 2], ["multiply", "2.7", 6, "2", 3], ["multiply", "2", -3, "4.5", 5],
     ], "Only one number needs scaling. Pupils write the scaled expression before calculating."),
@@ -231,9 +262,25 @@ export default () => ({
       const c = coefficientDivision(a, b);
       return q("dd-" + i, a + div + b, c.raw, ["$" + c.text + "$"]);
     }), "Scale the divisor to a whole number, then bus stop. Include a quotient with two decimal places."),
-    operationModel("divide-model", ["divide", "3.6", 7, "4.8", 2],
-      "Divide the coefficients (scale the divisor if you need to) and subtract the exponents. Then convert back.",
-      "Do not scale the standard form numbers. The quotient 0.75 is below 1, so convert back: multiply by 10 and take 1 off the exponent."),
+    stepSlide("divide-0", "Split the calculation", [
+      { latex: brk(e("3.6", 7)) + div + brk(e("4.8", 2)) },
+      { latex: "=" + brk("3.6" + div + "4.8") + times + brk(power(7) + div + power(2)), label: "Separate the two parts" },
+    ], undefined, "Do not scale the standard form numbers. Divide the coefficients, subtract the exponents."),
+    stepSlide("divide-1", "Step 1: Divide the coefficients", [
+      { latex: "3.6" + div + "4.8" },
+      { latex: "=36" + div + "48", label: "Make the divisor whole" },
+      { latex: "=0.75", label: "Bus stop", final: true },
+    ]),
+    stepSlide("divide-2", "Step 2: Divide the powers of ten", [
+      { latex: power(7) + div + power(2) },
+      { latex: "=10^{7-2}", label: "Subtract the exponents" },
+      { latex: "=" + power(5), final: true },
+    ]),
+    stepSlide("divide-3", "Step 3: Combine and convert back", [
+      { latex: "0.75" + times + power(5) },
+      { latex: "=" + brk(e("7.5", -1)) + times + power(5), label: "0.75 is 7.5 × 10⁻¹" },
+      { latex: "=" + e("7.5", 4), label: "Take 1 off the exponent.", final: true },
+    ], undefined, "0.75 is below 1, so convert back."),
     calculationSet("divide-practice", "Divide with decimal coefficients", [
       ["divide", "5.4", 6, "2", 2], ["divide", "7.2", 8, "1.8", 3], ["divide", "9.6", 5, "1.6", 2],
       ["divide", "1.4", 4, "2.5", 6], ["divide", "3.3", -2, "1.2", 3], ["divide", "6.3", 3, "3.5", -2],
