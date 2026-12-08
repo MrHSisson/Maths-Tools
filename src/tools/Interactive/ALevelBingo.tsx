@@ -42,6 +42,12 @@ const DECK_IDS: DeckId[] = BINGO_DECKS.map(d => d.id);
 const LEVEL_IDS: Level[] = BINGO_LEVELS.map(l => l.id);
 const TIMERS = [0, 30, 60, 90];
 
+const USED_KEY = "alevel-bingo-used";
+const loadUsed = (): string[] => {
+  try { const v = JSON.parse(window.localStorage.getItem(USED_KEY) ?? "[]"); return Array.isArray(v) ? v.filter(x => typeof x === "string") : []; } catch { return []; }
+};
+const saveUsed = (u: string[]) => { try { window.localStorage.setItem(USED_KEY, JSON.stringify(u)); } catch { /* storage unavailable: games just won't remember */ } };
+
 const toggle = <T,>(list: T[], v: T): T[] => (list.includes(v) ? list.filter(x => x !== v) : [...list, v]);
 
 const readParams = () => {
@@ -85,7 +91,10 @@ export default function ALevelBingo() {
 
   const [decks, setDecks] = useState<DeckId[]>(init.decks);
   const [levels, setLevels] = useState<Level[]>(init.levels);
-  const filter: QFilter = { decks, levels };
+  // Questions from earlier games on this device: later games leave them out, so a second or third game is all new.
+  const [used, setUsed] = useState<string[]>(loadUsed);
+  const [notice, setNotice] = useState("");
+  const filter: QFilter = { decks, levels, exclude: used };
   const [win, setWin] = useState<WinMode>(init.win);
   const [timer, setTimer] = useState(init.timer);
 
@@ -131,8 +140,10 @@ export default function ALevelBingo() {
 
   const buildNew = (withSeed = 0) => {
     const s = withSeed || Math.floor(Math.random() * 900000) + 100000;
-    const b = buildBoard(filter, mulberry32(s));
-    if (!b) return;
+    // A shared link replays its own board, so it ignores what earlier games used.
+    const b = buildBoard(withSeed ? { decks, levels } : filter, mulberry32(s));
+    if (!b) { setNotice("Not enough unused questions left for these choices. Add a topic or level, or reset the used questions in Setup."); return; }
+    setNotice("");
     setSeed(s); setBoard(b); setCycled([]); setSwapKey({}); setPhase("board"); setCollapsing(false);
     writeUrl(s);
   };
@@ -159,6 +170,8 @@ export default function ALevelBingo() {
   };
 
   const startCalling = () => {
+    const u = Array.from(new Set([...used, ...board.map(q => q.id)]));
+    setUsed(u); saveUsed(u);
     setCollapsing(true);
     window.setTimeout(() => { setCollapsing(false); beginRound(false); }, 600);
   };
@@ -269,9 +282,15 @@ export default function ALevelBingo() {
               </div>
 
               <div>
+                {used.length > 0 && (
+                  <p className="text-sm text-slate-500 mb-2">
+                    {used.length} question{used.length === 1 ? "" : "s"} used in earlier games are left out, so this game is all new.{" "}
+                    <button className="underline font-semibold text-slate-700" onClick={() => { setUsed([]); saveUsed([]); }}>Use every question again</button>
+                  </p>
+                )}
                 {!ok && (
                   <p className="text-sm text-amber-700 mb-2">
-                    Only {available} usable questions with these choices: add a topic or level (this game needs {BOARD_SIZE}).
+                    Only {available} unused questions with these choices: add a topic or level{used.length > 0 ? ", or use every question again" : ""} (this game needs {BOARD_SIZE}).
                   </p>
                 )}
                 <button disabled={!ok} onClick={() => buildNew(init.seed && !seed ? init.seed : 0)}
@@ -382,7 +401,7 @@ export default function ALevelBingo() {
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <h1 className="text-lg sm:text-3xl font-semibold text-slate-900 leading-tight">Choose 9 of these answers</h1>
-            <p className="text-sm sm:text-base text-slate-500">Haven't covered a topic yet? Tap its answer to swap it out.</p>
+            <p className={`text-sm sm:text-base ${notice ? "text-amber-700" : "text-slate-500"}`}>{notice || "Haven't covered a topic yet? Tap its answer to swap it out."}</p>
           </div>
           <div className="flex items-center gap-1">
             <button onClick={printSheet} data-trusted-click title="Print sheet" className={topBtn}><Printer size={18} />{!phone && "Print"}</button>

@@ -24,10 +24,11 @@ export const BINGO_LEVELS: { id: Level; name: string; blurb: string }[] = [
 ];
 
 /** What a game draws from: decks and levels. */
-export interface QFilter { decks: DeckId[]; levels: Level[] }
+/** `exclude` lists question ids already used in earlier games, so a second or third game starts fresh. */
+export interface QFilter { decks: DeckId[]; levels: Level[]; exclude?: readonly string[] }
 
 export const eligibleQuestions = (f: QFilter): BingoQuestion[] =>
-  QUESTIONS.filter(q => f.decks.includes(q.set) && f.levels.includes(levelOf(q)));
+  QUESTIONS.filter(q => f.decks.includes(q.set) && f.levels.includes(levelOf(q)) && !f.exclude?.includes(q.id));
 
 /**
  * What a student would write for an answer, so two answers that are the same number are the same answer

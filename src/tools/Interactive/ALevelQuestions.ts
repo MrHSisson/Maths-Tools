@@ -81,7 +81,7 @@ export const QUESTIONS: AlevelQuestion[] = [
   Q(1, 52, "Inequalities", "Solve $x^2-5x+4>0$.", "x<1,\\ x>4"),
 
   // ── Set 2: A2 Pure ─────────────────────────────────────────────────────────
-  Q(2, 1, "Partial fractions", "Express $\\frac{5x+1}{(x-1)(x+2)}$ in partial fractions.", "\\frac{2}{x-1}+\\frac{3}{x+2}"),
+  Q(2, 1, "Partial fractions", "Write $\\frac{5x+1}{(x-1)(x+2)}$ in the form $\\frac{A}{x-1}+\\frac{B}{x+2}$. Find $A$ and $B$.", "A=2,\\ B=3"),
   Q(2, 2, "Differentiation", "Use the product rule to differentiate $x^2e^{3x}$.", "xe^{3x}(3x+2)"),
   Q(2, 3, "Differentiation", "Differentiate $\\ln(5x+2)$ with respect to $x$.", "\\frac{5}{5x+2}"),
   Q(2, 4, "Differentiation", "Use the quotient rule to differentiate $\\frac{x}{x+1}$.", "\\frac{1}{(x+1)^2}"),
@@ -98,7 +98,7 @@ export const QUESTIONS: AlevelQuestion[] = [
   Q(2, 15, "Radians", "Find the area, in cm$^2$, of a sector of radius 6 cm and angle 0.5 radians.", "9"),
   Q(2, 16, "Transformations", "The curve $y=f(x)$ has a maximum point at $(4,7)$. Find the maximum point of $y=2f(x-1)$.", "(5,\\,14)"),
   Q(2, 17, "Functions", "$f(x)=3x-4$. Find $f^{-1}(11)$.", "5"),
-  Q(2, 18, "Algebraic division", "Write $\\frac{x^2+1}{x-1}$ in the form $x+a+\\frac{b}{x-1}$.", "x+1+\\frac{2}{x-1}"),
+  Q(2, 18, "Algebraic division", "Write $\\frac{x^2+1}{x-1}$ in the form $x+a+\\frac{b}{x-1}$. Find $a$ and $b$.", "a=1,\\ b=2"),
   Q(2, 19, "Binomial expansion", "State the values of $x$ for which the expansion of $(1+3x)^{-2}$ is valid.", "|x|<\\frac13"),
   Q(2, 20, "Functions", "$f(x)=x^2+1$ and $g(x)=2x-3$. Find $fg(3)$.", "10"),
   Q(2, 21, "Modulus", "Solve $|2x-3|=7$.", "x=5,\\ -2"),
@@ -108,7 +108,7 @@ export const QUESTIONS: AlevelQuestion[] = [
   Q(2, 25, "Proof", "The statement \"$n^2>2n$ for every positive integer $n$\" is false. Find the largest positive integer $n$ that is a counter-example.", "2"),
 
   // ── Set 2 extras ───────────────────────────────────────────────────────────
-  Q(2, 26, "Partial fractions", "Express $\\frac{7x+1}{(x-1)(x+3)}$ in partial fractions.", "\\frac{2}{x-1}+\\frac{5}{x+3}"),
+  Q(2, 26, "Partial fractions", "Write $\\frac{7x+1}{(x-1)(x+3)}$ in the form $\\frac{A}{x-1}+\\frac{B}{x+3}$. Find $A$ and $B$.", "A=2,\\ B=5"),
   Q(2, 27, "Differentiation", "Use the product rule to differentiate $x^3e^{2x}$.", "x^2e^{2x}(2x+3)"),
   Q(2, 28, "Differentiation", "Differentiate $\\ln(3x-1)$ with respect to $x$.", "\\frac{3}{3x-1}"),
   Q(2, 29, "Differentiation", "Use the quotient rule to differentiate $\\frac{x}{x+3}$.", "\\frac{3}{(x+3)^2}"),
@@ -125,7 +125,7 @@ export const QUESTIONS: AlevelQuestion[] = [
   Q(2, 40, "Radians", "Find the area, in cm$^2$, of a sector of radius 8 cm and angle 0.75 radians.", "24"),
   Q(2, 41, "Transformations", "The curve $y=f(x)$ has a maximum point at $(3,5)$. Find the maximum point of $y=3f(x+2)$.", "(1,\\,15)"),
   Q(2, 42, "Functions", "$f(x)=2x+5$. Find $f^{-1}(13)$.", "4"),
-  Q(2, 43, "Algebraic division", "Write $\\frac{x^2+4}{x-2}$ in the form $x+a+\\frac{b}{x-2}$.", "x+2+\\frac{8}{x-2}"),
+  Q(2, 43, "Algebraic division", "Write $\\frac{x^2+4}{x-2}$ in the form $x+a+\\frac{b}{x-2}$. Find $a$ and $b$.", "a=2,\\ b=8"),
   Q(2, 44, "Binomial expansion", "State the values of $x$ for which the expansion of $(1-2x)^{-3}$ is valid.", "|x|<\\frac12"),
   Q(2, 45, "Functions", "$f(x)=x^2-1$ and $g(x)=3x+2$. Find $fg(2)$.", "63"),
   Q(2, 46, "Modulus", "Solve $|3x-1|=8$.", "x=3,\\ -\\frac73"),

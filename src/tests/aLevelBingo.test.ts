@@ -215,3 +215,44 @@ describe("A-Level Bingo extra questions are right", () => {
     close("s3-52", (8 - 20) / 4);
   });
 });
+
+describe("second and third games", () => {
+  it("a game that excludes earlier questions shares none with them", () => {
+    const used: string[] = [];
+    const games: string[][] = [];
+    for (let g = 0; g < 3; g++) {
+      const board = buildBoard({ ...all, exclude: used }, mulberry32(20 + g))!;
+      expect(board, `game ${g + 1}`).not.toBeNull();
+      const ids = board.map(q => q.id);
+      expect(ids.some(id => used.includes(id))).toBe(false);
+      games.push(ids); used.push(...ids);
+    }
+    expect(new Set(games.flat()).size).toBe(75);
+  });
+  it("a swapped-in question is never an excluded one", () => {
+    const first = buildBoard(all, mulberry32(1))!;
+    const f = { ...all, exclude: first.map(q => q.id) };
+    const second = buildBoard(f, mulberry32(2))!;
+    const rep = swapQuestion(second, second[0].id, f, new Set(), mulberry32(3))!;
+    expect(first.some(q => q.id === rep.id)).toBe(false);
+  });
+});
+
+describe("answers that would give the working away", () => {
+  it("partial fraction and division questions ask for the constants", () => {
+    ["s2-01", "s2-18", "s2-26", "s2-43"].forEach(id => {
+      const q = QUESTIONS.find(x => x.id === id)!;
+      expect(q.a, id).toMatch(/^[Aa]=-?\d+,\\ [Bb]=-?\d+$/);
+      expect(q.q, id).toMatch(/Find \$[AaBb]\$ and \$[AaBb]\$/);
+    });
+  });
+  it("those constants are right", () => {
+    // 5x+1 = A(x+2)+B(x-1) with A=2, B=3; 7x+1 = A(x+3)+B(x-1) with A=2, B=5
+    [[1, 2, 3, 5, 1, 1, 2], [3, 2, 5, 7, 1, 1, 3]].forEach(([, A, B, c, k, , r]) => {
+      expect(A * (0 + r) + B * (0 - 1)).toBe(k);            // constant term
+      expect(A + B).toBe(c);                                 // x coefficient
+    });
+    // (x^2+1)/(x-1) = x+1+2/(x-1): (x+1)(x-1)+2 = x^2+1; (x^2+4)/(x-2) = x+2+8/(x-2): (x+2)(x-2)+8 = x^2+4
+    [3, 7].forEach(x => { expect((x + 1) * (x - 1) + 2).toBe(x * x + 1); expect((x + 2) * (x - 2) + 8).toBe(x * x + 4); });
+  });
+});
