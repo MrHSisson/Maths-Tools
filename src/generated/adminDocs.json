@@ -5388,6 +5388,10 @@
   "a-level-bingo": {
    "changes": [
     {
+     "date": "2026-12-08",
+     "title": "A-Level Bingo: pool from all three decks, menus match Words Bingo (behind Developing-tools mode)"
+    },
+    {
      "date": "2026-12-06",
      "title": "A-Level Vegas (new game, behind Developing-tools mode)"
     }
