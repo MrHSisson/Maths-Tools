@@ -82,12 +82,14 @@ const judge = (els, at) => {
     if (l.length > 1 && l[l.length - 1].length <= 4 && l[l.length - 2].length > 8) warnings.push(`${at}: "${e.name}" leaves "${l[l.length - 1]}" alone on its last line`);
   }
   for (let a = 0; a < els.length; a++) for (let b = a + 1; b < els.length; b++) {
-    if (!els[a].text || !els[b].text) continue;           // only text against text: a shape or line behind text is deliberate
+    if (!els[a].text || !els[b].text) continue;
+    if (neverTogether(els[a], els[b])) continue;      // one goes away on a click before the other arrives           // only text against text: a shape or line behind text is deliberate
     const A = els[a].text, B = els[b].text;
     const dx = Math.min(A.r, B.r) - Math.max(A.l, B.l), dy = Math.min(A.b, B.b) - Math.max(A.t, B.t);
     if (dx > 4 && dy > 4) problems.push(`${at}: "${els[a].name}" overlaps "${els[b].name}" (${Math.round(dx)}×${Math.round(dy)})`);
   }
 };
+const neverTogether = (x, y) => (x.hideAt !== undefined && x.hideAt <= (y.step ?? 0)) || (y.hideAt !== undefined && y.hideAt <= (x.step ?? 0));
 const press = async (page, name) => { const b = page.getByRole("button", { name }); if (await b.count()) { await b.first().click(); return true; } return false; };
 
 try {
@@ -101,6 +103,7 @@ try {
     const els = await page.evaluate(measure);
     const at = `slide ${s} (${slides[s - 1].id})`;
     if (!els) { problems.push(`${at}: did not render`); continue; }
+    const sl = slides[s - 1].els; els.forEach((e, i) => { e.step = sl[i]?.step; e.hideAt = sl[i]?.hideAt; });
     judge(els, at);
     // every question of a question set, each with the working open (the question moves beside it and can overflow there)
     const items = slides[s - 1].els.find((e) => e.kind === "questions")?.items?.length ?? 0;
