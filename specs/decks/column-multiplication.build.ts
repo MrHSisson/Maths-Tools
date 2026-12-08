@@ -26,6 +26,7 @@ must(4 * 7 === 28 && 60 * 7 === 420 && 28 + 420 === 448 && 420 + 20 === 440 && 4
 must(23 * 34 === 782 && 20 * 34 + 3 * 34 === 782 && 20 * 30 + 20 * 4 + 3 * 30 + 3 * 4 === 782, "23 x 34 partition");
 must(3 * 4 === 12 && 20 * 4 === 80 && 3 * 30 === 90 && 20 * 30 === 600 && 2 * 4 === 8 && 3 * 3 === 9 && 2 * 3 === 6, "23 x 34 pieces");
 must(12 + 80 === 23 * 4 && 90 + 600 === 23 * 30 && 92 + 690 === 782 && 23 * 3 === 69, "23 x 34 collapse");
+must(79 * 3 === 237 && 158 * 9 === 1422 && 236 * 24 === 5664 && 236 * 4 === 944 && 236 * 20 === 4720, "worked examples");
 
 // ---------- the questions ----------
 /** Column working for a × b (a on top, b below): one line for a single digit, a line per part of b otherwise, then the lines added. */
@@ -48,29 +49,25 @@ function bookQ(id: string, a: number, b: number): CuratedQuestion {
   const w = columnWorking(a, b);
   return { ...Q.open(id, T, "level1", `$${a} \\times ${b}$`, `$${w.answer}$`, w.lines), title: `$${a} \\times ${b}$`, question: [`$${a} \\times ${b}$`], rationale };
 }
-/** A partition to do on mini whiteboards: split the multiplicand, multiply each part by the whole multiplier, then split the multiplier too. */
+/** A partition to do on mini whiteboards: split the multiplicand and multiply each part by the whole multiplier, then split the multiplier inside each. Nothing is worked out. */
 function partQ(id: string, a: number, b: number): CuratedQuestion {
   const [u, tn] = [b % 10, b - (b % 10)], [au, at] = [a % 10, a - (a % 10)];
-  const answer = a * b;
-  must(at * tn + at * u + au * tn + au * u === answer, `partition ${a} x ${b}`);
-  const lines = [`Partition $${a} \\times ${b}$ into four multiplications, then work it out.`];
+  must(at * tn + at * u + au * tn + au * u === a * b, `partition ${a} x ${b}`);
+  const lines = [`Partition $${a} \\times ${b}$ into four multiplications.`];
   assertCentred(lines, `partition ${a} x ${b}`);
-  return { ...Q.open(id, T, "level1", lines[0], `$${answer}$`, [
-    `$${a} \\times ${b} = ${at} \\times ${b} + ${au} \\times ${b}$`,
-    `$= ${at} \\times ${tn} + ${at} \\times ${u} + ${au} \\times ${tn} + ${au} \\times ${u}$`,
-    `$${at * tn} + ${at * u} + ${au * tn} + ${au * u}$`, `$${a} \\times ${b} = ${answer}$`]),
-    title: `Partition $${a} \\times ${b}$`, question: lines, rationale: "Split the multiplicand and multiply each part by the whole multiplier, then split the multiplier inside each: four multiplications." };
+  const four = `${at} \\times ${tn} + ${at} \\times ${u} + ${au} \\times ${tn} + ${au} \\times ${u}`;
+  return { ...Q.open(id, T, "level1", lines[0], `$${four}$`, [`$${a} \\times ${b} = ${at} \\times ${b} + ${au} \\times ${b}$`, `$${four}$`]),
+    title: `Partition $${a} \\times ${b}$`, question: lines, rationale: "Split the multiplicand and multiply each part by the whole multiplier, then split the multiplier inside each: four multiplications. Nothing is worked out." };
 }
-const partitions = [partQ(`${P}-p1`, 37, 25), partQ(`${P}-p2`, 35, 43)];
-must(partitions.map((q) => q.answer[0]).join() === "$925$,$1505$", "partition answers");
+const partitions = [partQ(`${P}-p1`, 37, 25), partQ(`${P}-p2`, 35, 43), partQ(`${P}-p3`, 18, 32), partQ(`${P}-p4`, 45, 36)];
 const whiteboards = [wbQ(`${P}-w1`, 47, 6), wbQ(`${P}-w2`, 365, 8), wbQ(`${P}-w3`, 41, 62), wbQ(`${P}-w4`, 52, 46)];
 must(whiteboards.map((q) => q.answer[0]).join() === "$282$,$2920$,$2542$,$2392$", "whiteboard answers");
-const book = [bookQ(`${P}-b1`, 83, 6), bookQ(`${P}-b2`, 275, 4), bookQ(`${P}-b3`, 68, 15), bookQ(`${P}-b4`, 74, 38), bookQ(`${P}-b5`, 96, 57), bookQ(`${P}-b6`, 436, 29)];
-must(book.map((q) => q.answer[0]).join() === "$498$,$1100$,$1020$,$2812$,$5472$,$12644$", "book answers");
-assertFreshNumbers({ worked: [64, 7, 23, 34], sections: { partitions, whiteboards, "book work": book } });
+const book = [bookQ(`${P}-b1`, 83, 6), bookQ(`${P}-b2`, 134, 5), bookQ(`${P}-b3`, 275, 4), bookQ(`${P}-b4`, 68, 15), bookQ(`${P}-b5`, 87, 31), bookQ(`${P}-b6`, 74, 38), bookQ(`${P}-b7`, 96, 57), bookQ(`${P}-b8`, 519, 13), bookQ(`${P}-b9`, 436, 29)];
+must(book.map((q) => q.answer[0]).join() === "$498$,$670$,$1100$,$1020$,$2697$,$2812$,$5472$,$6747$,$12644$", "book answers");
+assertFreshNumbers({ worked: [64, 7, 23, 34, 79, 3, 158, 9, 236, 24], sections: { partitions, whiteboards, "book work": book } });
 
 // ---------- the column sum: digits on a place-value grid ----------
-type Item = { r: number; col: number; s: string; step?: number; colour?: string; small?: boolean };
+type Item = { r: number; col: number; s: string; step?: number; hideAt?: number; colour?: string; small?: boolean };
 interface Opts { rh?: number; size?: number; y0?: number; cw?: number }
 /** A column sum drawn as single digits on a grid, so each digit lands exactly in its column and can arrive on its own click.
  *  `cols` are the place-value names, left to right; `x` is the centre of the last (ones) column; `col` -1 is the sign column. `tone` fades the headings (1 full, 0 none). */
@@ -80,7 +77,7 @@ function column(cols: string[], x: number, tone: number, items: Item[], rules: {
   const shade = tone >= 1 ? "#475569" : tone >= 0.6 ? "#94a3b8" : "#cbd5e1";
   const els: Slide["elements"] = [];
   if (tone > 0) cols.forEach((c, i) => els.push(t(colX(i) - cw / 2, y(0), cw, rh, c, 48, { align: "center", middle: true, colour: shade, bold: true })));
-  for (const it of items) els.push(t((it.col < 0 ? colX(0) - cw : colX(it.col)) - cw / 2, y(it.r) + (it.small ? 8 : 0), cw, rh, `$${it.s}$`, it.small ? Math.round(size * 0.63) : size, { align: "center", middle: true, ...(it.colour ? { colour: it.colour } : {}), ...(it.step ? { step: it.step } : {}) }));
+  for (const it of items) els.push(t((it.col < 0 ? colX(0) - cw : colX(it.col)) - cw / 2, y(it.r) + (it.small ? 8 : 0), cw, rh, `$${it.s}$`, it.small ? Math.round(size * 0.63) : size, { align: "center", middle: true, ...(it.colour ? { colour: it.colour } : {}), ...(it.step ? { step: it.step } : {}), ...(it.hideAt ? { hideAt: it.hideAt } : {}) }));
   for (const ru of rules) els.push({ kind: "line", x: colX(0) - cw * 1.5, y: y(ru.r) + 2, w: (n + 1) * cw, h: 0, colour: "#0f172a", width: 5, ...(ru.step ? { step: ru.step } : {}) } as never);
   return els;
 }
@@ -118,12 +115,31 @@ const chain = (id: string, title: string, rows: string[], brief: string, ys: num
 /** Left-aligned lines of working, one per click (the first is there when the slide opens), level with `y0 + i * pitch`. */
 const lines = (rows: string[], o: { y0?: number; pitch?: number; size?: number; w?: number; colours?: (string | undefined)[] } = {}) =>
   rows.map((r, i) => t(40, (o.y0 ?? 230) + i * (o.pitch ?? 110), o.w ?? 840, o.pitch ?? 110, r, o.size ?? 56, { align: "left", middle: true, fixed: true, ...(o.colours?.[i] ? { colour: o.colours[i] } : {}), ...(i > 0 ? { step: i } : {}) }));
-const part23 = chain(`${P}-partition-23x34`, "Partitioning: 23 × 34", [
-  `$23 \\times 34 = ${U(BLUE, "20 \\times 34")} + ${U(GREEN, "3 \\times 34")}$`,
-  `$${U(BLUE, "20 \\times 34")} = 20 \\times 30 + 20 \\times 4$`,
-  `$${U(GREEN, "3 \\times 34")} = 3 \\times 30 + 3 \\times 4$`,
-  `$23 \\times 34 = ${U(BLUE, "20 \\times 30 + 20 \\times 4")} + ${U(GREEN, "3 \\times 30 + 3 \\times 4")}$`,
-], "Lesson 1's partitioning, left as a partition (nothing is worked out yet): split the 23 into 20 and 3 and multiply each by the whole 34 (blue and green), then split the 34 inside each. Four multiplications to carry into the column method. Maths only; talk through each step.", [250, 420, 590, 790]);
+/** Rows of a partition: each row is a left side then parts that arrive one per click. Every click is the whole row with the parts still to come as `\\phantom`, so nothing shifts. */
+const revealRows = (id: string, title: string, rows: string[][], ys: number[], brief: string): Slide => {
+  const els: Slide["elements"] = [...titleEls(title)];
+  let step = 0;
+  rows.forEach((segs, ri) => {
+    const start = ri === 0 ? 0 : step + 1;
+    const shown = ri === 0 ? [1, 2, 3] : [2, 3, 4, 5].filter((k) => k <= segs.length);   // how many segments each click shows
+    const counts = ri === 0 ? Array.from({ length: segs.length }, (_, i) => i + 1) : Array.from({ length: segs.length - 1 }, (_, i) => i + 2);
+    void shown;
+    counts.forEach((k, i) => {
+      const st = start + i;
+      const latex = `${segs.slice(0, k).join("")}\\phantom{${segs.slice(k).join("")}}`;
+      els.push(t(100, ys[ri], 1400, 110, `$${latex}$`, 64, { align: "center", middle: true, ...(st > 0 ? { step: st } : {}), ...(i < counts.length - 1 ? { hideAt: st + 1 } : {}) }));
+      step = Math.max(step, st);
+    });
+  });
+  return makeSlide(id, "teach", title, els, brief);
+};
+const bk = (x: string) => `(${x})`;
+const part23 = revealRows(`${P}-partition-23x34`, "Partitioning: 23 × 34", [
+  ["23 \\times 34 = ", U(BLUE, bk("20 \\times 34")), " + ", U(GREEN, bk("3 \\times 34"))],
+  [U(BLUE, bk("20 \\times 34")) + " = ", bk("20 \\times 30"), " + ", bk("20 \\times 4")],
+  [U(GREEN, bk("3 \\times 34")) + " = ", bk("3 \\times 30"), " + ", bk("3 \\times 4")],
+  ["23 \\times 34 = ", U(BLUE, bk("20 \\times 30") + " + " + bk("20 \\times 4")), " + ", U(GREEN, bk("3 \\times 30") + " + " + bk("3 \\times 4"))],
+], [250, 360, 470, 600], "Lesson 1's partitioning, left as a partition (nothing is worked out): split the 23 into 20 and 3 and multiply each by the whole 34 (blue and green), then split the 34 inside each. Four multiplications to carry into the column method. The right-hand side arrives a part at a time. Maths only; talk through each step.");
 
 /** 23 × 34, every step: each piece arrives in two clicks, the digit product in its column, then its zeros. */
 const every23 = (() => {
@@ -167,13 +183,15 @@ const every23 = (() => {
   ], "Each piece is two digits multiplied, then its zeros. 2 × 4 = 8 goes in the tens column, and then the 0 fills the ones; 2 × 3 = 6 goes in the hundreds, and then the two 0s fill the tens and ones. Blue pieces come from the 20 of the 23, green from the 3.");
 })();
 
-/** 23 × 34, collapsed: the two rows from the 4 add to one line (23 × 4), the two rows from the 30 to another (23 × 30). */
+/** 23 × 34, shorter: the two rows from the 4 add to one line (23 × 4), the two rows from the 30 to another (23 × 30), each in a soft section. */
 const collapse23 = (() => {
   const n = 4, o = { rh: 80, size: 64, y0: 165 };
-  const bar = (r0: number, step: number) => ({ kind: "line", x: 200, y: 165 + r0 * 80 + 8, w: 0, h: 2 * 80 - 16, colour: "#0f172a", width: 6, step } as never);
+  const PA = "#7c3aed", PB = "#ca8a04";
+  const band = (x: number, r0: number, rows: number, hex: string, step: number) => ({ kind: "shape", shape: "rect", x, y: 165 + r0 * 80 + 4, w: 4 * 120 + 20, h: rows * 80 - 8, fill: `${hex}22`, stroke: `${hex}00`, strokeWidth: 0, radius: 18, step } as never);
   return makeSlide(`${P}-collapse-23x34`, "teach", "Column method, shorter: 23 × 34", [
     ...titleEls("Column method, shorter: 23 × 34"),
-    bar(3, 1), bar(5, 3),
+    band(640 - 3 * 120 - 70, 3, 2, PA, 1), band(640 - 3 * 120 - 70, 5, 2, PB, 3),
+    band(1480 - 3 * 120 - 70, 3, 1, PA, 2), band(1480 - 3 * 120 - 70, 4, 1, PB, 4),
     ...column(["Th", "H", "T", "O"], 640, 0.6, [
       ...digits(1, "23", n), sign(2), ...digits(2, "34", n),
       ...digits(3, "12", n, { colour: GREEN }), ...digits(4, "80", n, { colour: BLUE }), ...digits(5, "90", n, { colour: GREEN }), ...digits(6, "600", n, { colour: BLUE }), ...digits(7, "782", n),
@@ -189,88 +207,86 @@ const collapse23 = (() => {
   ], "In a column we usually do the shorter version: only the two lines 23 × 4 and 23 × 30. The four rows fold into two by regrouping: 12 + 80 is every piece from the 4, which is just 23 × 4 = 92; 90 + 600 is every piece from the 30, which is 23 × 30 = 690. Then 92 + 690 = 782.");
 })();
 
-/** 23 × 34, the compact column: the carry and the place-holder 0, one step per click. */
-const compact23 = (() => {
-  const n = 4;
-  const steps = [
-    ["$3 \\times 4 = 12$: write the $2$ and carry the $1$ ten", GREEN], ["the $2$ is in the tens: $20 \\times 4 = 80$, plus the carried $10$ is $90$, so write $9$", BLUE],
-    ["the $3$ of $34$ is in the tens: put a $0$ in the ones", "#0f172a"], ["$3 \\times 3 = 9$: it is in the tens, so write $9$", GREEN],
-    ["$2 \\times 3 = 6$: it is in the hundreds, so write $6$", BLUE], ["$92 + 690 = 782$", "#0f172a"],
-  ] as const;
-  const o: Opts = {};
-  const at = (cells: [number, number, boolean?][], c: string, st: number, hide?: number) => bub(n, 1420, o, cells, c, st, hide);
-  return makeSlide(`${P}-compact-23x34`, "teach", "Column method: 23 × 34", [
-    ...titleEls("Column method: 23 × 34"),
-    // the two digits multiplied on each click (and the carry when it is added)
-    ...at([[2, 3], [3, 3]], GREEN, 1),
-    ...at([[2, 2], [3, 3]], BLUE, 2), ...at([[1, 2, true]], GREEN, 2),
-    ...at([[2, 3], [3, 2]], GREEN, 4),
-    ...at([[2, 2], [3, 2]], BLUE, 5),
-    ...slot(40, 330, 860, 220, 42, steps.map(([text, colour]) => ({ text, colour })), 1),
-    ...column(["Th", "H", "T", "O"], 1420, 0.3, [
-      { r: 1, col: 2, s: "1", small: true, colour: GREEN, step: 1 },
-      ...digits(2, "23", n), sign(3), ...digits(3, "34", n),
-      ...digits(4, "2", n, { step: 1, colour: GREEN }), ...digits(4, "9", n, { end: 2, step: 2, colour: BLUE }),
-      ...digits(5, "0", n, { step: 3 }), ...digits(5, "9", n, { end: 2, step: 4, colour: GREEN }), ...digits(5, "6", n, { end: 1, step: 5, colour: BLUE }),
-      ...digits(6, "782", n, { step: 6 }),
-    ], [{ r: 4 }, { r: 6, step: 6 }]),
-  ], "The shorter column, built one click at a time. First line: 3 × 4 = 12, write the 2 and carry the 1 ten; 20 × 4 = 80, plus the carried ten is 90, so write 9. Second line: the 0 holds the ones column, then 3 × 3 = 9 sits in the tens and 2 × 3 = 6 in the hundreds, the same digit products as the full method. Green is from the 3 of the 23, blue from the 20.");
-})();
-
-/** Carrying, the ones: 64 × 7, 4 × 7 = 28, write the 8, carry the 20. */
-const carryOnes = (() => {
-  const n = 3;
-  return makeSlide(`${P}-carry-ones-64x7`, "teach", "Carrying, the ones: 64 × 7", [
-    ...titleEls("Carrying, the ones: 64 × 7"),
-    ...bub(3, 1420, {}, [[2, 2], [3, 2]], GREEN, 1), ...bub(3, 1420, {}, [[1, 1, true]], GREEN, 2, 0),
-    t(40, 220, 840, 110, "$64 \\times 7 = (60 \\times 7) + (4 \\times 7)$", 48, { align: "left", middle: true, fixed: true }),
-    ...slot(40, 400, 840, 220, 54, [{ text: "the $4$ is in the ones: $4 \\times 7 = 28$", colour: GREEN }, { text: "write the $8$ and carry the $2$ (it is $2$ tens)", colour: GREEN }], 1),
-    ...column(["H", "T", "O"], 1420, 1, [
-      ...digits(2, "64", n), sign(3), ...digits(3, "7", n),
-      ...digits(4, "8", n, { step: 2, colour: GREEN }), { r: 1, col: 1, s: "2", small: true, colour: GREEN, step: 2 },
-    ], [{ r: 4 }]),
-  ], "The 4 is in the ones, so 4 × 7 = 28. The 8 stays in the ones column; the 20 is 2 tens, so the 2 is carried above the 6 and added when the tens are done.");
-})();
-
-/** Carrying, the tens: 60 × 7 = 420, plus the carried 20 is 440, so 44 tens. */
-const carryTens = (() => {
-  const n = 3;
-  return makeSlide(`${P}-carry-tens-64x7`, "teach", "Carrying, the tens: 64 × 7", [
-    ...titleEls("Carrying, the tens: 64 × 7"),
-    ...bub(3, 1420, {}, [[2, 1], [3, 2]], BLUE, 1), ...bub(3, 1420, {}, [[1, 1, true]], GREEN, 2, 3),
-    ...slot(40, 210, 840, 220, 52, [
-      { text: "the $6$ is in the tens: $60 \\times 7 = 420$", colour: BLUE },
-      { text: "add the carried $2$ tens: $420 + 20 = 440$", colour: GREEN },
-      { text: "$440$: write $4$ in the tens and $4$ in the hundreds" },
-    ]),
-    // the small addition: 420 and the carried 20, one under the other
-    ...column(["H", "T", "O"], 720, 0, [
-      ...digits(0, "420", n, { step: 2, colour: BLUE }), { r: 1, col: -1, s: "+", step: 2 }, ...digits(1, "20", n, { step: 2, colour: GREEN }),
-      ...digits(2, "440", n, { step: 3 }),
-    ], [{ r: 2, step: 3 }], { y0: 480, rh: 90, size: 68, cw: 110 }),
-    ...column(["H", "T", "O"], 1420, 1, [
-      { r: 1, col: 1, s: "2", small: true, colour: GREEN },
-      ...digits(2, "64", n), sign(3), ...digits(3, "7", n),
-      ...digits(4, "8", n), ...digits(4, "44", n, { end: 1, step: 3 }),
-    ], [{ r: 4 }]),
-  ], "The 6 is in the tens, so 60 × 7 = 420. The carried 2 tens (20) is added: 420 + 20 = 440. Write 4 in the tens and 4 in the hundreds, making 448 with the 8.");
-})();
+/** The worked column for any a × b (b up to two digits), built one pair of digits per click and with no place-holder zero: each time we ask what the two digits mean
+ *  (the 3 is in the tens, so 30 × 3 = 90) and write the answer in the column it lands in. Circles only over the digits being multiplied (and a carry when it is added). */
+const PIECE = [GREEN, BLUE, "#7c3aed"];   // the part of the multiplicand in use: ones, tens, hundreds
+const placeName = (v: number) => ({ 1: "ones", 10: "tens", 100: "hundreds", 1000: "thousands" } as Record<number, string>)[v];
+const unitName = (v: number, k: number) => ({ 1: "one", 10: "ten", 100: "hundred", 1000: "thousand" } as Record<number, string>)[v] + (k > 1 ? "s" : "");
+function workedColumn(id: string, a: number, b: number, o: { title: string; tone: number; brief: string; intro?: string }): Slide {
+  const aD = String(a).split("").map(Number).reverse(), bD = String(b).split("").map(Number).reverse();   // ones first
+  const n = String(a * b).length, X = 1420, g: Opts = {};
+  const items: Item[] = [...digits(2, String(a), n), sign(3), ...digits(3, String(b), n)];
+  const caps: { text: string; colour: string }[] = [], els: Slide["elements"] = [];
+  let step = 0, sum = 0;
+  const lineStart: number[] = [];
+  bD.forEach((db, m) => {
+    lineStart.push(step + 1);
+    let carry = 0;
+    aD.forEach((da, j) => {
+      step += 1;
+      const place = 10 ** (j + m), last = j === aD.length - 1, total = da * db + carry, c = PIECE[j];
+      const digs = String(total).split("").map(Number).reverse();   // lowest first
+      const written = last ? digs : [digs[0]], next = last ? 0 : Math.floor(total / 10);
+      const A = da * 10 ** j, Bv = db * 10 ** m;
+      const who = j > 0 && m > 0 ? `the $${da}$ and the $${db}$ are in the ${placeName(10 ** j)}: ` : j > 0 ? `the $${da}$ is in the ${placeName(10 ** j)}: ` : m > 0 ? `the $${db}$ of $${b}$ is in the ${placeName(10 ** m)}: ` : "";
+      let text = `${who}$${A} \\times ${Bv} = ${A * Bv}$`;
+      if (carry > 0) text += `, plus the carried $${carry * place}$ is $${total * place}$`;
+      text += `, so write ${written.map((d, i) => `$${d}$ in the ${placeName(place * 10 ** i)}`).join(" and ")}`;
+      if (next > 0) text += `, carry $${next}$ ${unitName(place * 10, next)}`;
+      caps.push({ text, colour: c });
+      written.forEach((d, i) => items.push({ r: 4 + m, col: n - 1 - (j + m + i), s: String(d), colour: c, step }));
+      els.push(...bub(n, X, g, [[2, n - 1 - j], [3, n - 1 - m]], c, step));
+      if (carry > 0) els.push(...bub(n, X, g, [[1, n - 1 - (j + m), true]], PIECE[j - 1], step));
+      if (next > 0) items.push({ r: 1, col: n - 1 - (j + m + 1), s: String(next), small: true, colour: c, step });
+      carry = next;
+    });
+    sum += a * db * 10 ** m;
+  });
+  // a carry goes away when the next line starts
+  if (bD.length > 1) items.forEach((it) => { if (it.r === 1 && it.step && it.step < lineStart[1]) it.hideAt = lineStart[1]; });
+  const rules: { r: number; step?: number }[] = [{ r: 4 }];
+  if (bD.length > 1) {
+    step += 1;
+    caps.push({ text: `$${a * bD[0]} + ${a * bD[1] * 10} = ${a * b}$`, colour: "#0f172a" });
+    items.push(...digits(4 + bD.length, String(a * b), n, { step }));
+    rules.push({ r: 4 + bD.length, step });
+  }
+  must(sum === a * b, `${a} x ${b} column`);
+  return makeSlide(id, "teach", o.title, [
+    ...titleEls(o.title),
+    ...(o.intro ? [t(40, 200, 840, 100, o.intro, 46, { align: "left", middle: true, fixed: true })] : []),
+    ...els,
+    ...slot(40, 330, 830, 300, 44, caps, 1),
+    ...column(["Th", "H", "T", "O"].slice(4 - n), X, o.tone, items, rules),
+  ], o.brief);
+}
+const compact23 = workedColumn(`${P}-compact-23x34`, 23, 34, { title: "Column method: 23 × 34", tone: 0.6,
+  brief: "The shorter column, built a pair of digits at a time, with no place-holder zero: each time ask what the digits are worth. 3 × 4 = 12; 20 × 4 = 80 and the carried 10 makes 90; the 3 of 34 is in the tens so 3 × 30 = 90; 2 and 3 are both in the tens so 20 × 30 = 600. Colour is the part of the 23 in use." });
+const carry64 = workedColumn(`${P}-carry-64x7`, 64, 7, { title: "Column method with carrying: 64 × 7", tone: 0.6, intro: "$64 \\times 7 = (60 \\times 7) + (4 \\times 7)$",
+  brief: "4 × 7 = 28: write the 8 and carry the 2 tens. The 6 is in the tens, so 60 × 7 = 420, plus the carried 20 makes 440: write 4 in the tens and 4 in the hundreds." });
+const ex79 = workedColumn(`${P}-column-79x3`, 79, 3, { title: "Column method: 79 × 3", tone: 0.3,
+  brief: "Same approach. 9 × 3 = 27, carry 2 tens. 70 × 3 = 210, plus the carried 20 makes 230: write 3 in the tens and 2 in the hundreds." });
+const ex158 = workedColumn(`${P}-column-158x9`, 158, 9, { title: "Column method, three digits: 158 × 9", tone: 0.3,
+  brief: "A carry on every step. 8 × 9 = 72; 50 × 9 = 450 plus the carried 70 makes 520; 100 × 9 = 900 plus the carried 500 makes 1400." });
+const ex236 = workedColumn(`${P}-column-236x24`, 236, 24, { title: "Column method, three digits by two: 236 × 24", tone: 0,
+  brief: "Two lines, each with carries and no place-holder zero. Line 1 is 236 × 4 = 944. Line 2 is 236 × 20: the 6 and the 2 are in the ones and the tens, so 6 × 20 = 120, 30 × 20 = 600 plus the carried 100 makes 700, and 200 × 20 = 4000. Then 944 + 4720 = 5664." });
 
 const slides: Slide[] = [
   S.title(`${P}-title`, "Multiplication", "Column method"),
   S.objective(`${P}-objective`, "Set out a multiplication in columns, as the same partitioning written compactly.", [
     "Partition a multiplication into four multiplications",
     "Write all four in a column, then the shorter column we usually use",
-    "Explain the place-holder $0$ and carrying",
+    "Say what each pair of digits is worth, and carry",
   ]),
-  part23, every23, collapse23, compact23, carryOnes, carryTens,
-  S.whiteboard(`${P}-partitions`, "Partitioning", partitions, "Two partitions to do on mini whiteboards before the column practice: the multiplicand times each part of the multiplier, then add. Nothing to set out in columns yet.", {}),
+  part23,
+  S.whiteboard(`${P}-partitions`, "Partitioning", partitions, "Partitions to do on mini whiteboards straight after the worked partition: four multiplications each, nothing worked out.", {}),
+  every23, collapse23, compact23, carry64, ex79, ex158, ex236,
   S.whiteboard(`${P}-whiteboards`, "Column method", whiteboards, "Whiteboards before the book work: set each out in columns. No scaffolding. 365 × 8 has two carries; 41 × 62 and 52 × 46 need the place-holder 0.", {}),
   S.plainBook(`${P}-book`, book, 3, "Use the column method to work out each one.", "Column method"),
   S.summary(`${P}-summary`, "Summary", [
     "Partition, then write every piece as a row of the column.",
     "The shorter column is two lines: the multiplicand times each part of the multiplier ($34 \\times 26 = 34 \\times 6 + 34 \\times 20$).",
-    "The place-holder $0$ holds the ones column when we multiply by tens.",
+    "Ask what each pair of digits is worth: $3 \\times 30 = 90$ goes in the tens, $20 \\times 30 = 600$ in the hundreds.",
     "Carrying is adding the pieces: $28$ is $20 + 8$, and the $20$ joins the $420$.",
   ]),
 ];
