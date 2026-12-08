@@ -153,7 +153,7 @@ function stepSlide(key: string, title: string, rows: Row[], note?: string, brief
       const w = natural(size);
       let x = 800 - span(size) / 2;
       parts = r.parts.map((p, k) => {
-        const el = textEl(x, y, w[k] + 300, tall ? 270 : h, "$" + p + "$", size,
+        const el = textEl(x, y, Math.min(w[k] + 300, 1598 - x), tall ? 270 : h, "$" + p + "$", size,
           { align: "left", middle: true, colour: r.final && k === r.parts.length - 1 ? LOOK.green : LOOK.ink, fixed: true, step: step + k });
         x += w[k] + gap;
         return el;
