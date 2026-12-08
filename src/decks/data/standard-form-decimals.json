@@ -298,124 +298,6 @@
    "built": "1qq6e18"
   },
   {
-   "id": "sfd-discuss-scale",
-   "family": "discussion",
-   "title": "Discuss",
-   "els": [
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 100,
-     "w": 660,
-     "h": 50,
-     "text": "DISCUSS",
-     "size": 30,
-     "colour": "#be185d",
-     "bold": true,
-     "id": "sfd-discuss-scale-1"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 170,
-     "w": 660,
-     "h": 300,
-     "text": "Sam writes $2.4 \\times 10^5 = 24 \\times 10^6$. What has gone wrong?",
-     "size": 48,
-     "colour": "#0f172a",
-     "id": "sfd-discuss-scale-2"
-    },
-    {
-     "kind": "line",
-     "x": 800,
-     "y": 100,
-     "w": 0,
-     "h": 720,
-     "colour": "#e2e8f0",
-     "width": 4,
-     "id": "sfd-discuss-scale-3"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 520,
-     "w": 660,
-     "h": 50,
-     "text": "KEY POINT",
-     "size": 30,
-     "colour": "#64748b",
-     "bold": true,
-     "step": 1,
-     "id": "sfd-discuss-scale-4"
-    },
-    {
-     "kind": "text",
-     "x": 100,
-     "y": 580,
-     "w": 660,
-     "h": 260,
-     "text": "Making the coefficient 10 times bigger must be balanced by making the power of ten 10 times smaller, so the exponent goes down by 1.",
-     "size": 44,
-     "colour": "#0f172a",
-     "bold": true,
-     "step": 1,
-     "id": "sfd-discuss-scale-5"
-    },
-    {
-     "kind": "text",
-     "x": 860,
-     "y": 100,
-     "w": 640,
-     "h": 50,
-     "text": "QUESTION",
-     "size": 30,
-     "colour": "#64748b",
-     "bold": true,
-     "step": 2,
-     "id": "sfd-discuss-scale-6"
-    },
-    {
-     "kind": "text",
-     "x": 860,
-     "y": 170,
-     "w": 640,
-     "h": 260,
-     "text": "Rewrite $2.4 \\times 10^5$ with a whole-number coefficient.",
-     "size": 52,
-     "colour": "#0f172a",
-     "step": 2,
-     "id": "sfd-discuss-scale-7"
-    },
-    {
-     "kind": "text",
-     "x": 860,
-     "y": 520,
-     "w": 640,
-     "h": 50,
-     "text": "ANSWER",
-     "size": 30,
-     "colour": "#64748b",
-     "bold": true,
-     "step": 3,
-     "id": "sfd-discuss-scale-8"
-    },
-    {
-     "kind": "maths",
-     "x": 860,
-     "y": 580,
-     "w": 640,
-     "h": 200,
-     "latex": "24 \\times 10^4",
-     "size": 96,
-     "colour": "#1e3a8a",
-     "align": "left",
-     "step": 3,
-     "id": "sfd-discuss-scale-9"
-    }
-   ],
-   "built": "1pqlghj"
-  },
-  {
    "id": "sfd-scale-two",
    "family": "teach",
    "title": "More than one decimal place",
@@ -1056,6 +938,124 @@
     }
    ],
    "built": "axg9ys"
+  },
+  {
+   "id": "sfd-discuss-one",
+   "family": "discussion",
+   "title": "Discuss",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 100,
+     "w": 660,
+     "h": 50,
+     "text": "DISCUSS",
+     "size": 30,
+     "colour": "#be185d",
+     "bold": true,
+     "id": "sfd-discuss-one-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 170,
+     "w": 660,
+     "h": 300,
+     "text": "Zara scales only $2.4 \\times 10^5$ to $24 \\times 10^4$ and then works out $24 \\times 3.2$. Does her method still work? Why might we scale both numbers?",
+     "size": 48,
+     "colour": "#0f172a",
+     "id": "sfd-discuss-one-2"
+    },
+    {
+     "kind": "line",
+     "x": 800,
+     "y": 100,
+     "w": 0,
+     "h": 720,
+     "colour": "#e2e8f0",
+     "width": 4,
+     "id": "sfd-discuss-one-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 520,
+     "w": 660,
+     "h": 50,
+     "text": "KEY POINT",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 1,
+     "id": "sfd-discuss-one-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 580,
+     "w": 660,
+     "h": 260,
+     "text": "Yes, the value never changes. But $24 \\times 3.2$ still has a decimal point to deal with. Scaling both leaves two whole numbers to multiply.",
+     "size": 44,
+     "colour": "#0f172a",
+     "bold": true,
+     "step": 1,
+     "id": "sfd-discuss-one-5"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 100,
+     "w": 640,
+     "h": 50,
+     "text": "QUESTION",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 2,
+     "id": "sfd-discuss-one-6"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 170,
+     "w": 640,
+     "h": 260,
+     "text": "Scale only the first number to work out $(1.1 \\times 10^4) \\times (5 \\times 10^2)$.",
+     "size": 52,
+     "colour": "#0f172a",
+     "step": 2,
+     "id": "sfd-discuss-one-7"
+    },
+    {
+     "kind": "text",
+     "x": 860,
+     "y": 520,
+     "w": 640,
+     "h": 50,
+     "text": "ANSWER",
+     "size": 30,
+     "colour": "#64748b",
+     "bold": true,
+     "step": 3,
+     "id": "sfd-discuss-one-8"
+    },
+    {
+     "kind": "maths",
+     "x": 860,
+     "y": 580,
+     "w": 640,
+     "h": 200,
+     "latex": "5.5 \\times 10^6",
+     "size": 96,
+     "colour": "#1e3a8a",
+     "align": "left",
+     "step": 3,
+     "id": "sfd-discuss-one-9"
+    }
+   ],
+   "built": "16kg8nb"
   },
   {
    "id": "sfd-multiply-one",
