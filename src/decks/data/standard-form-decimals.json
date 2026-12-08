@@ -75,13 +75,13 @@
      "y": 440,
      "w": 1400,
      "h": 380,
-     "text": "•  Scale a decimal coefficient to a whole number, changing the exponent to match\n•  Multiply or divide the whole numbers and the powers of ten separately\n•  Convert the result back to standard form",
+     "text": "•  Multiplying: scale each decimal to a whole number, changing the exponent to match\n•  Dividing: divide the coefficients (scaling a decimal divisor) and subtract the exponents\n•  Convert the result back to standard form",
      "size": 44,
      "colour": "#334155",
      "id": "sfd-objective-3"
     }
    ],
-   "built": "whp355"
+   "built": "e2jtk8"
   },
   {
    "id": "sfd-retrieval",
@@ -758,24 +758,24 @@
       {
        "version": 2,
        "id": "sfd-multiply-one-0",
-       "title": "$(1.5\\times10^{4})\\times(3\\times10^{2})$",
+       "title": "$(1.7\\times10^{4})\\times(3\\times10^{2})$",
        "tool": "standard-form",
        "level": "level1",
        "purpose": "practice",
        "format": "open",
        "question": [
-        "$(1.5\\times10^{4})\\times(3\\times10^{2})$"
+        "$(1.7\\times10^{4})\\times(3\\times10^{2})$"
        ],
        "answer": [
-        "$4.5\\times10^{6}$"
+        "$5.1\\times10^{6}$"
        ],
        "explanation": [
-        "$(15\\times10^{3})\\times(3\\times10^{2})$",
-        "$(15\\times3)\\times(10^{3}\\times10^{2})$",
-        "$15\\times3=45$",
+        "$(17\\times10^{3})\\times(3\\times10^{2})$",
+        "$(17\\times3)\\times(10^{3}\\times10^{2})$",
+        "$17\\times3=51$",
         "$10^{3}\\times10^{2}=10^{3+2}=10^{5}$",
-        "$45\\times10^{5}$",
-        "$45\\times10^{5}=4.5\\times10^{6}$"
+        "$51\\times10^{5}$",
+        "$51\\times10^{5}=5.1\\times10^{6}$"
        ],
        "rationale": "",
        "expectedErrors": [],
@@ -842,7 +842,7 @@
     }
    ],
    "brief": "Only one number needs scaling. Pupils write the scaled expression before calculating.",
-   "built": "5xdg4v"
+   "built": "1mhdzpm"
   },
   {
    "id": "sfd-multiply-both",
@@ -941,24 +941,24 @@
       {
        "version": 2,
        "id": "sfd-multiply-both-3",
-       "title": "$(2.8\\times10^{-2})\\times(2.5\\times10^{-4})$",
+       "title": "$(2.6\\times10^{-2})\\times(2.5\\times10^{-4})$",
        "tool": "standard-form",
        "level": "level1",
        "purpose": "practice",
        "format": "open",
        "question": [
-        "$(2.8\\times10^{-2})\\times(2.5\\times10^{-4})$"
+        "$(2.6\\times10^{-2})\\times(2.5\\times10^{-4})$"
        ],
        "answer": [
-        "$7\\times10^{-6}$"
+        "$6.5\\times10^{-6}$"
        ],
        "explanation": [
-        "$(28\\times10^{-3})\\times(25\\times10^{-5})$",
-        "$(28\\times25)\\times(10^{-3}\\times10^{-5})$",
-        "$28\\times25=700$",
+        "$(26\\times10^{-3})\\times(25\\times10^{-5})$",
+        "$(26\\times25)\\times(10^{-3}\\times10^{-5})$",
+        "$26\\times25=650$",
         "$10^{-3}\\times10^{-5}=10^{-3+(-5)}=10^{-8}$",
-        "$700\\times10^{-8}$",
-        "$700\\times10^{-8}=7\\times10^{-6}$"
+        "$650\\times10^{-8}$",
+        "$650\\times10^{-8}=6.5\\times10^{-6}$"
        ],
        "rationale": "",
        "expectedErrors": [],
@@ -998,7 +998,7 @@
     }
    ],
    "brief": "Both numbers are scaled. Include negative exponents and a two-decimal-place coefficient.",
-   "built": "1fqlce5"
+   "built": "14te8ir"
   },
   {
    "id": "sfd-divide",
@@ -1023,10 +1023,199 @@
    "built": "1ld0os0"
   },
   {
+   "id": "sfd-divide-decimal-divisor",
+   "family": "teach",
+   "title": "Dividing by a decimal",
+   "brief": "Only the coefficients are scaled, never the powers of ten. Ask how many times 1.5 goes into 4.2, then show the whole-number version.",
+   "els": [
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 60,
+     "w": 1400,
+     "h": 100,
+     "text": "Dividing by a decimal",
+     "size": 64,
+     "colour": "#0f172a",
+     "bold": true,
+     "id": "sfd-divide-decimal-divisor-1"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 164,
+     "w": 1400,
+     "h": 110,
+     "text": "$4.2\\div1.5$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 0,
+     "id": "sfd-divide-decimal-divisor-2"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 268,
+     "w": 1400,
+     "h": 110,
+     "text": "$=42\\div15$",
+     "size": 76,
+     "colour": "#0f172a",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 1,
+     "id": "sfd-divide-decimal-divisor-3"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 372,
+     "w": 1400,
+     "h": 110,
+     "text": "$=2.8$",
+     "size": 76,
+     "colour": "#15803d",
+     "align": "center",
+     "middle": true,
+     "fixed": true,
+     "step": 2,
+     "id": "sfd-divide-decimal-divisor-4"
+    },
+    {
+     "kind": "text",
+     "x": 100,
+     "y": 786,
+     "w": 1400,
+     "h": 88,
+     "text": "Multiply both numbers by 10 so that the divisor is whole. The answer does not change. Then use bus stop.",
+     "size": 44,
+     "colour": "#64748b",
+     "align": "center",
+     "middle": true,
+     "step": 2,
+     "id": "sfd-divide-decimal-divisor-5"
+    }
+   ],
+   "built": "rsgvgs"
+  },
+  {
+   "id": "sfd-divide-decimals",
+   "family": "teach",
+   "title": "Divide the coefficients",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 48,
+     "y": 24,
+     "w": 1504,
+     "h": 852,
+     "size": 56,
+     "items": [
+      {
+       "version": 2,
+       "id": "sfd-dd-0",
+       "title": "$6.3\\div1.4$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$6.3\\div1.4$"
+       ],
+       "answer": [
+        "$4.5$"
+       ],
+       "explanation": [
+        "$6.3\\div1.4=63\\div14=4.5$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-dd-1",
+       "title": "$8.4\\div1.6$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$8.4\\div1.6$"
+       ],
+       "answer": [
+        "$5.25$"
+       ],
+       "explanation": [
+        "$8.4\\div1.6=84\\div16=5.25$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-dd-2",
+       "title": "$9.1\\div1.4$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$9.1\\div1.4$"
+       ],
+       "answer": [
+        "$6.5$"
+       ],
+       "explanation": [
+        "$9.1\\div1.4=91\\div14=6.5$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-dd-3",
+       "title": "$5.6\\div2.5$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$5.6\\div2.5$"
+       ],
+       "answer": [
+        "$2.24$"
+       ],
+       "explanation": [
+        "$5.6\\div2.5=56\\div25=2.24$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "sfd-divide-decimals-1",
+     "visualiser": false
+    }
+   ],
+   "brief": "Scale the divisor to a whole number, then bus stop. Include a quotient with two decimal places.",
+   "built": "g315lp"
+  },
+  {
    "id": "sfd-divide-model",
    "family": "teach",
    "title": "Dividing with decimal coefficients",
-   "brief": "The quotient 0.75 is below 1, so it has to be converted back: multiply by 10 and take 1 off the exponent.",
+   "brief": "Do not scale the standard form numbers. The quotient 0.75 is below 1, so convert back: multiply by 10 and take 1 off the exponent.",
    "els": [
     {
      "kind": "text",
@@ -1061,7 +1250,7 @@
      "y": 268,
      "w": 1400,
      "h": 110,
-     "text": "$=(36\\times10^{6})\\div(48\\times10^{1})$",
+     "text": "$=(3.6\\div4.8)\\times(10^{7}\\div10^{2})$",
      "size": 76,
      "colour": "#0f172a",
      "align": "center",
@@ -1075,9 +1264,9 @@
      "x": 100,
      "y": 372,
      "w": 1400,
-     "h": 166,
-     "text": "$=\\frac{36}{48}\\times\\frac{10^{6}}{10^{1}}$",
-     "size": 70,
+     "h": 110,
+     "text": "$3.6\\div4.8=36\\div48=0.75$",
+     "size": 76,
      "colour": "#0f172a",
      "align": "center",
      "middle": true,
@@ -1088,7 +1277,7 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 530,
+     "y": 476,
      "w": 1400,
      "h": 110,
      "text": "$=0.75\\times10^{5}$",
@@ -1103,7 +1292,7 @@
     {
      "kind": "text",
      "x": 100,
-     "y": 634,
+     "y": 580,
      "w": 1400,
      "h": 110,
      "text": "$=7.5\\times10^{4}$",
@@ -1121,7 +1310,7 @@
      "y": 786,
      "w": 1400,
      "h": 88,
-     "text": "Scale both numbers, divide the whole numbers and the powers of ten separately, then convert back.",
+     "text": "Divide the coefficients (scale the divisor if you need to) and subtract the exponents. Then convert back.",
      "size": 44,
      "colour": "#64748b",
      "align": "center",
@@ -1130,7 +1319,7 @@
      "id": "sfd-divide-model-7"
     }
    ],
-   "built": "1yu36s9"
+   "built": "kancka"
   },
   {
    "id": "sfd-divide-practice",
@@ -1160,12 +1349,10 @@
         "$2.7\\times10^{4}$"
        ],
        "explanation": [
-        "$(54\\times10^{5})\\div(2\\times10^{2})$",
-        "$\\frac{54}{2}\\times\\frac{10^{5}}{10^{2}}$",
-        "$54\\div2=27$",
-        "$10^{5}\\div10^{2}=10^{5-2}=10^{3}$",
-        "$27\\times10^{3}$",
-        "$27\\times10^{3}=2.7\\times10^{4}$"
+        "$(5.4\\div2)\\times(10^{6}\\div10^{2})$",
+        "$5.4\\div2=2.7$",
+        "$10^{6}\\div10^{2}=10^{6-2}=10^{4}$",
+        "$2.7\\times10^{4}$"
        ],
        "rationale": "",
        "expectedErrors": [],
@@ -1175,23 +1362,22 @@
       {
        "version": 2,
        "id": "sfd-divide-practice-1",
-       "title": "$(7.2\\times10^{8})\\div(1.5\\times10^{3})$",
+       "title": "$(7.2\\times10^{8})\\div(1.8\\times10^{3})$",
        "tool": "standard-form",
        "level": "level1",
        "purpose": "practice",
        "format": "open",
        "question": [
-        "$(7.2\\times10^{8})\\div(1.5\\times10^{3})$"
+        "$(7.2\\times10^{8})\\div(1.8\\times10^{3})$"
        ],
        "answer": [
-        "$4.8\\times10^{5}$"
+        "$4\\times10^{5}$"
        ],
        "explanation": [
-        "$(72\\times10^{7})\\div(15\\times10^{2})$",
-        "$\\frac{72}{15}\\times\\frac{10^{7}}{10^{2}}$",
-        "$72\\div15=4.8$",
-        "$10^{7}\\div10^{2}=10^{7-2}=10^{5}$",
-        "$4.8\\times10^{5}$"
+        "$(7.2\\div1.8)\\times(10^{8}\\div10^{3})$",
+        "$7.2\\div1.8=72\\div18=4$",
+        "$10^{8}\\div10^{3}=10^{8-3}=10^{5}$",
+        "$4\\times10^{5}$"
        ],
        "rationale": "",
        "expectedErrors": [],
@@ -1213,10 +1399,9 @@
         "$6\\times10^{3}$"
        ],
        "explanation": [
-        "$(96\\times10^{4})\\div(16\\times10^{1})$",
-        "$\\frac{96}{16}\\times\\frac{10^{4}}{10^{1}}$",
-        "$96\\div16=6$",
-        "$10^{4}\\div10^{1}=10^{4-1}=10^{3}$",
+        "$(9.6\\div1.6)\\times(10^{5}\\div10^{2})$",
+        "$9.6\\div1.6=96\\div16=6$",
+        "$10^{5}\\div10^{2}=10^{5-2}=10^{3}$",
         "$6\\times10^{3}$"
        ],
        "rationale": "",
@@ -1227,24 +1412,23 @@
       {
        "version": 2,
        "id": "sfd-divide-practice-3",
-       "title": "$(1.5\\times10^{4})\\div(2.5\\times10^{6})$",
+       "title": "$(1.4\\times10^{4})\\div(2.5\\times10^{6})$",
        "tool": "standard-form",
        "level": "level1",
        "purpose": "practice",
        "format": "open",
        "question": [
-        "$(1.5\\times10^{4})\\div(2.5\\times10^{6})$"
+        "$(1.4\\times10^{4})\\div(2.5\\times10^{6})$"
        ],
        "answer": [
-        "$6\\times10^{-3}$"
+        "$5.6\\times10^{-3}$"
        ],
        "explanation": [
-        "$(15\\times10^{3})\\div(25\\times10^{5})$",
-        "$\\frac{15}{25}\\times\\frac{10^{3}}{10^{5}}$",
-        "$15\\div25=0.6$",
-        "$10^{3}\\div10^{5}=10^{3-5}=10^{-2}$",
-        "$0.6\\times10^{-2}$",
-        "$0.6\\times10^{-2}=6\\times10^{-3}$"
+        "$(1.4\\div2.5)\\times(10^{4}\\div10^{6})$",
+        "$1.4\\div2.5=14\\div25=0.56$",
+        "$10^{4}\\div10^{6}=10^{4-6}=10^{-2}$",
+        "$0.56\\times10^{-2}$",
+        "$0.56\\times10^{-2}=5.6\\times10^{-3}$"
        ],
        "rationale": "",
        "expectedErrors": [],
@@ -1266,10 +1450,9 @@
         "$2.75\\times10^{-5}$"
        ],
        "explanation": [
-        "$(33\\times10^{-3})\\div(12\\times10^{2})$",
-        "$\\frac{33}{12}\\times\\frac{10^{-3}}{10^{2}}$",
-        "$33\\div12=2.75$",
-        "$10^{-3}\\div10^{2}=10^{-3-2}=10^{-5}$",
+        "$(3.3\\div1.2)\\times(10^{-2}\\div10^{3})$",
+        "$3.3\\div1.2=33\\div12=2.75$",
+        "$10^{-2}\\div10^{3}=10^{-2-3}=10^{-5}$",
         "$2.75\\times10^{-5}$"
        ],
        "rationale": "",
@@ -1280,23 +1463,22 @@
       {
        "version": 2,
        "id": "sfd-divide-practice-5",
-       "title": "$(6.3\\times10^{3})\\div(1.8\\times10^{-2})$",
+       "title": "$(6.3\\times10^{3})\\div(3.5\\times10^{-2})$",
        "tool": "standard-form",
        "level": "level1",
        "purpose": "practice",
        "format": "open",
        "question": [
-        "$(6.3\\times10^{3})\\div(1.8\\times10^{-2})$"
+        "$(6.3\\times10^{3})\\div(3.5\\times10^{-2})$"
        ],
        "answer": [
-        "$3.5\\times10^{5}$"
+        "$1.8\\times10^{5}$"
        ],
        "explanation": [
-        "$(63\\times10^{2})\\div(18\\times10^{-3})$",
-        "$\\frac{63}{18}\\times\\frac{10^{2}}{10^{-3}}$",
-        "$63\\div18=3.5$",
-        "$10^{2}\\div10^{-3}=10^{2-(-3)}=10^{5}$",
-        "$3.5\\times10^{5}$"
+        "$(6.3\\div3.5)\\times(10^{3}\\div10^{-2})$",
+        "$6.3\\div3.5=63\\div35=1.8$",
+        "$10^{3}\\div10^{-2}=10^{3-(-2)}=10^{5}$",
+        "$1.8\\times10^{5}$"
        ],
        "rationale": "",
        "expectedErrors": [],
@@ -1308,8 +1490,8 @@
      "visualiser": false
     }
    ],
-   "brief": "Whole-number quotients first, then decimal quotients, then a quotient below 1 and a negative exponent.",
-   "built": "q43iym"
+   "brief": "Whole-number quotients first, then decimal divisors, then a quotient below 1 and a negative exponent.",
+   "built": "1apgkzf"
   },
   {
    "id": "sfd-mixed",
@@ -1360,7 +1542,7 @@
      },
      "textbook": {
       "title": "Standard Form: Decimal Coefficients",
-      "note": "Write your answers in your book. Scale each decimal to a whole number, show your working and give each answer in standard form.",
+      "note": "Write your answers in your book. Show your working and give each answer in standard form.",
       "cols": 2,
       "blocks": [
        {
@@ -1424,7 +1606,7 @@
      }
     }
    ],
-   "built": "1d7tvdl"
+   "built": "1bpqlnd"
   },
   {
    "id": "sfd-summary",
@@ -1449,13 +1631,13 @@
      "y": 260,
      "w": 1400,
      "h": 560,
-     "text": "•  Scale each decimal to a whole number: multiply the coefficient by 10 for each place and lower the exponent by 1 for each.\n•  Multiply or divide the whole numbers, then combine the powers of ten.\n•  Convert back so that $1\\le A<10$.",
+     "text": "•  Multiplying: scale each decimal to a whole number. Multiply the coefficient by 10 for each place and lower the exponent by 1 for each.\n•  Multiplying: multiply the whole numbers, then add the exponents.\n•  Dividing: divide the coefficients (make the divisor whole if needed), then subtract the exponents.\n•  Convert back so that $1\\le A<10$.",
      "size": 50,
      "colour": "#0f172a",
      "id": "sfd-summary-2"
     }
    ],
-   "built": "1uabhj4"
+   "built": "63dcuv"
   }
  ],
  "toolPath": "/standard-form"
