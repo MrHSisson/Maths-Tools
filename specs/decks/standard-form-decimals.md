@@ -15,3 +15,5 @@ Authored with exact integer arithmetic; every answer was recomputed independentl
 Layout: models are one step per slide (Scale, Calculate, Convert back; Split, Divide the coefficients, Divide the powers of ten, Combine and convert back), after a "The method" slide.
 
 Negative powers appear in every section: the scaling model (−3 becomes −4), a mixed-power multiply model and set, a divide model that subtracts a negative exponent and its own set, and the worksheet.
+
+Cycle (Harry, 2026-12-08): multiplying and dividing each run as worked example 1 (no negative powers), worked example 2 (with a negative power), then one whiteboard set with negatives woven in. Negative powers are not a separate topic.

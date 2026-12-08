@@ -275,44 +275,38 @@ const scalingTwo = stepSlide("scale-two", "More than one decimal place", [
     ], "Count the decimal places, multiply the coefficient by that power of ten and lower the exponent by the same amount."),
     S.divider("sfd-multiply", "Multiplying"),
     methodSlide(),
-    stepSlide("multiply-1", "Step 1: Scale", [
+    stepSlide("multiply-1", "Example 1 · Step 1: Scale", [
       { parts: [brk(e("2.4", 5)) + times + brk(e("3.2", 3)), "=" + brk(e("24", 4)) + times + brk(e("32", 2))],
         label: "Scale each number: coefficient ×10, exponent −1", final: true },
     ], undefined, "Name the three moves: scale to whole numbers, calculate, convert back."),
-    stepSlide("multiply-2", "Step 2: Calculate", [
+    stepSlide("multiply-2", "Example 1 · Step 2: Calculate", [
       { parts: [brk(e("24", 4)) + times + brk(e("32", 2)), "=" + brk("24" + times + "32") + times + brk(power(4) + times + power(2))],
         label: "Regroup: whole numbers together, powers of ten together" },
       { parts: ["=" + e("768", 6)], label: "Multiply, then add the exponents", final: true },
     ]),
-    stepSlide("multiply-3", "Step 3: Convert back", [
+    stepSlide("multiply-3", "Example 1 · Step 3: Convert back", [
       { parts: [e("768", 6), "=" + brk(e("7.68", 2)) + times + power(6)], label: "768 is 7.68 × 10²" },
       { parts: ["=" + e("7.68", 8)], label: "Add 2 to the exponent", final: true },
     ], undefined, "This is the numbers-in-parts move from Standard Form 1."),
+    stepSlide("multiply-neg-1", "Example 2 · Step 1: Scale", [
+      { parts: [brk(e("2.4", 4)) + times + brk(e("3.2", -3)), "=" + brk(e("24", 3)) + times + brk(e("32", -4))],
+        label: "Both exponents go down by 1", final: true },
+    ], undefined, "The exponent -3 becomes -4, not -2."),
+    stepSlide("multiply-neg-2", "Example 2 · Steps 2 and 3: Calculate and convert back", [
+      { parts: [brk(e("24", 3)) + times + brk(e("32", -4)), "=" + brk("24" + times + "32") + times + brk(power(3) + times + power(-4))],
+        label: "Regroup" },
+      { parts: ["=" + e("768", -1), "=" + e("7.68", 1)], label: "3 + (−4) = −1, then convert back: add 2", final: true },
+    ]),
     S.discuss("sfd-discuss-one",
       "Zara scales only $2.4 \\times 10^5$ to $24 \\times 10^4$ and then works out $24 \\times 3.2$. Does her method still work? Why might we scale both numbers?",
       "Yes, the value never changes. But $24 \\times 3.2$ still has a decimal point to deal with. Scaling both leaves two whole numbers to multiply.",
       "Scale only the first number to work out $(1.1 \\times 10^4) \\times (5 \\times 10^2)$.",
       "5.5 \\times 10^6"),
-    calculationSet("multiply-one", "Multiply: one decimal", [
-      ["multiply", "1.7", 4, "3", 2], ["multiply", "2.9", 6, "2", 3], ["multiply", "2", -3, "4.5", 5],
-    ], "Only one number needs scaling. Pupils write the scaled expression before calculating."),
-    calculationSet("multiply-both", "Multiply: two decimals", [
-      ["multiply", "1.2", 3, "3.1", 4], ["multiply", "4.5", 2, "1.6", 5], ["multiply", "2.5", -3, "3.4", 6],
-      ["multiply", "2.6", -2, "2.5", -4], ["multiply", "1.35", 4, "4.4", 2],
-    ], "Both numbers are scaled. Include negative exponents and a two-decimal-place coefficient."),
-    stepSlide("multiply-neg-1", "Negative powers: scale", [
-      { parts: [brk(e("2.4", 4)) + times + brk(e("3.2", -3)), "=" + brk(e("24", 3)) + times + brk(e("32", -4))],
-        label: "Both exponents go down by 1", final: true },
-    ], undefined, "The exponent -3 becomes -4, not -2."),
-    stepSlide("multiply-neg-2", "Negative powers: calculate", [
-      { parts: [brk(e("24", 3)) + times + brk(e("32", -4)), "=" + brk("24" + times + "32") + times + brk(power(3) + times + power(-4))],
-        label: "Regroup" },
-      { parts: ["=" + e("768", -1), "=" + e("7.68", 1)], label: "3 + (−4) = −1, then convert back: add 2", final: true },
-    ]),
-    calculationSet("multiply-neg", "Multiply: mixed powers", [
-      ["multiply", "1.4", 5, "2.5", -3], ["multiply", "3.5", 2, "1.2", -5], ["multiply", "6.5", -4, "1.6", 3],
-      ["multiply", "4.4", -6, "2.5", -2], ["multiply", "8.5", 3, "1.4", -1],
-    ], "One negative power, then two. Watch the exponent when it crosses zero."),
+    calculationSet("multiply-practice", "Multiply with decimal coefficients", [
+      ["multiply", "1.7", 4, "3", 2], ["multiply", "1.2", 3, "3.1", 4], ["multiply", "1.4", 5, "2.5", -3],
+      ["multiply", "4.5", 2, "1.6", 5], ["multiply", "2.5", -3, "3.4", 6], ["multiply", "3.5", 2, "1.2", -5],
+      ["multiply", "6.5", -4, "1.6", 3], ["multiply", "4.4", -6, "2.5", -2],
+    ], "One decimal, then two, then negative powers woven in. Pupils write the scaled expression before calculating, and watch the exponent when it crosses zero."),
     S.divider("sfd-divide", "Dividing"),
     stepSlide("divide-decimal-divisor", "Dividing by a decimal", [
       { parts: [fraction("4.2", "1.5"), "=" + fraction(42, 15), "=2.8"], label: "Multiply top and bottom by 10 so the divisor is whole", final: true },
@@ -324,34 +318,31 @@ const scalingTwo = stepSlide("scale-two", "More than one decimal place", [
       const c = coefficientDivision(a, b);
       return q("dd-" + i, a + div + b, c.raw, ["$" + c.text + "$"]);
     }), "Scale the divisor to a whole number, then bus stop. Include a quotient with two decimal places."),
-    stepSlide("divide-0", "Split the calculation", [
+    stepSlide("divide-0", "Example 1 · Split the calculation", [
       { parts: [fraction(sf("3.6", 7), sf("4.8", 2)), "=" + fraction("3.6", "4.8") + times + fraction(power(7), power(2))],
         label: "Separate the coefficients from the powers of ten", final: true },
     ], undefined, "Do not scale the standard form numbers. Divide the coefficients, subtract the exponents."),
-    stepSlide("divide-1", "Step 1: Divide the coefficients", [
+    stepSlide("divide-1", "Example 1 · Step 1: Divide the coefficients", [
       { parts: [fraction("3.6", "4.8"), "=" + fraction(36, 48), "=0.75"],
         label: "Multiply top and bottom by 10, then bus stop", final: true },
     ]),
-    stepSlide("divide-2", "Step 2: Divide the powers of ten", [
+    stepSlide("divide-2", "Example 1 · Step 2: Divide the powers of ten", [
       { parts: [fraction(power(7), power(2)), "=10^{7-2}", "=" + power(5)], label: "Subtract the exponents", final: true },
     ]),
-    stepSlide("divide-3", "Step 3: Combine and convert back", [
+    stepSlide("divide-3", "Example 1 · Step 3: Combine and convert back", [
       { parts: ["0.75" + times + power(5), "=" + brk(e("7.5", -1)) + times + power(5), "=" + e("7.5", 4)],
         label: "0.75 is 7.5 × 10⁻¹: take 1 off the exponent", final: true },
     ], undefined, "0.75 is below 1, so convert back."),
-    calculationSet("divide-practice", "Divide with decimal coefficients", [
-      ["divide", "5.4", 6, "2", 2], ["divide", "7.2", 8, "1.8", 3], ["divide", "9.6", 5, "1.6", 2],
-      ["divide", "1.4", 4, "2.5", 6], ["divide", "3.3", -2, "1.2", 3], ["divide", "6.3", 3, "3.5", -2],
-    ], "Whole-number quotients first, then decimal divisors, then a quotient below 1 and a negative exponent."),
-    stepSlide("divide-neg-model", "Negative powers: dividing", [
+    stepSlide("divide-neg-model", "Example 2 · With a negative power", [
       { parts: [fraction(sf("8.1", 3), sf("2.7", -2)), "=" + fraction("8.1", "2.7") + times + fraction(power(3), power(-2))],
         label: "Separate the coefficients from the powers of ten" },
       { parts: ["=3" + times + "10^{3-(-2)}", "=" + e("3", 5)], label: "Subtract a negative: add", final: true },
     ], undefined, "Subtracting a negative exponent is adding its opposite (Standard Form 2)."),
-    calculationSet("divide-neg", "Divide: negative powers", [
-      ["divide", "5.2", -3, "1.3", -5], ["divide", "6.5", 4, "2.5", -2],
+    calculationSet("divide-practice", "Divide with decimal coefficients", [
+      ["divide", "5.4", 6, "2", 2], ["divide", "7.2", 8, "1.8", 3], ["divide", "1.4", 4, "2.5", 6],
+      ["divide", "5.2", -3, "1.3", -5], ["divide", "6.5", 4, "2.5", -2], ["divide", "3.3", -2, "1.2", 3],
       ["divide", "2.1", -3, "3.5", -1], ["divide", "9.5", -2, "1.9", 4],
-    ], "Subtracting a negative exponent, and a quotient below 1 with a negative exponent."),
+    ], "Whole-number quotients first, then decimal divisors, then a quotient below 1, with negative powers woven in. Subtracting a negative exponent adds."),
     S.divider("sfd-mixed", "Mixed practice"),
     worksheet(),
     S.summary("sfd-summary", "Summary", [
