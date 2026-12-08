@@ -265,11 +265,6 @@ const scalingTwo = stepSlide("scale-two", "More than one decimal place", [
     retrieval(),
     S.divider("sfd-scale", "Scaling to whole numbers"),
     scaling,
-    S.discuss("sfd-discuss-scale",
-      "Sam writes $2.4 \\times 10^5 = 24 \\times 10^6$. What has gone wrong?",
-      "Making the coefficient 10 times bigger must be balanced by making the power of ten 10 times smaller, so the exponent goes down by 1.",
-      "Rewrite $2.4 \\times 10^5$ with a whole-number coefficient.",
-      "24 \\times 10^4"),
     scalingTwo,
     stepSlide("scale-negative", "Negative exponents", [
       { parts: [sf("3.2", -3), "=" + sf(32, -4)], final: true },
@@ -293,6 +288,11 @@ const scalingTwo = stepSlide("scale-two", "More than one decimal place", [
       { parts: [e("768", 6), "=" + brk(e("7.68", 2)) + times + power(6)], label: "768 is 7.68 × 10²" },
       { parts: ["=" + e("7.68", 8)], label: "Add 2 to the exponent", final: true },
     ], undefined, "This is the numbers-in-parts move from Standard Form 1."),
+    S.discuss("sfd-discuss-one",
+      "Zara scales only $2.4 \\times 10^5$ to $24 \\times 10^4$ and then works out $24 \\times 3.2$. Does her method still work? Why might we scale both numbers?",
+      "Yes, the value never changes. But $24 \\times 3.2$ still has a decimal point to deal with. Scaling both leaves two whole numbers to multiply.",
+      "Scale only the first number to work out $(1.1 \\times 10^4) \\times (5 \\times 10^2)$.",
+      "5.5 \\times 10^6"),
     calculationSet("multiply-one", "Multiply: one decimal", [
       ["multiply", "1.7", 4, "3", 2], ["multiply", "2.9", 6, "2", 3], ["multiply", "2", -3, "4.5", 5],
     ], "Only one number needs scaling. Pupils write the scaled expression before calculating."),
