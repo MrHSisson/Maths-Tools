@@ -1,5 +1,9 @@
 import { LOOK, Q, S, makeSlide, textEl, titleEls } from "/src/decks/builder";
 import { exactCoef, standardise } from "/src/tools/Number/StandardFormCore";
+import { writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { createRequire } from "node:module";
 
 const tool = "standard-form";
 const id = "standard-form-decimals";
@@ -54,7 +58,7 @@ function coefficientDivision(a: string, b: string) {
   const B = Math.round(Number(b) * 10 ** places);
   const scaled = whole(b).places > 0;
   const raw = exact(A, B);
-  return { A, B, scaled, raw, text: a + div + b + (scaled ? "=" + A + div + B : "") + "=" + raw };
+  return { A, B, scaled, raw, text: fraction(a, b) + (scaled ? "=" + fraction(A, B) : "") + "=" + raw };
 }
 
 function calculation([op, a, m, b, n]: Calculation) {
@@ -67,7 +71,7 @@ function calculation([op, a, m, b, n]: Calculation) {
     const exponent = m - n;
     const { cN, cD, k } = standardise(c.A, c.B);
     const answer = sf(Number(exact(cN, cD)), exponent + k);
-    const split = "(" + a + div + b + ")" + times + "(" + power(m) + div + power(n) + ")";
+    const split = fraction(a, b) + times + fraction(power(m), power(n));
     const working = [
       line(split),
       line(c.text),
@@ -100,33 +104,75 @@ function calculationSet(key: string, title: string, inputs: Calculation[], brief
   }), brief);
 }
 
-function model(key: string, title: string, question: string, rows: string[], note: string, brief?: string) {
-  let y = 164;
-  const equations = [question, ...rows].map((row, i) => {
-    const equation = math(100, y, 1400, row, isFraction(row) ? 70 : 76, i, i === rows.length);
-    y += isFraction(row) ? 158 : 104;
-    return equation;
+/** Natural width of each piece of maths at font size 100, measured in the browser (see `measure`), so the parts of one line can sit side by side. */
+const widths = new Map<string, number>();
+const wanted = new Set<string>();
+
+async function measure(latex: string[]) {
+  const require = createRequire(import.meta.url);
+  const dist = path.dirname(require.resolve("katex/dist/katex.min.js"));
+  const file = path.join(tmpdir(), "sfd-measure.html");
+  writeFileSync(file, `<!DOCTYPE html><link rel="stylesheet" href="file://${dist}/katex.min.css"><script src="file://${dist}/katex.min.js"></script><body style="font-size:100px"></body>`);
+  const { chromium } = require("playwright");
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.goto("file://" + file);
+    await page.evaluate(() => document.fonts.ready);
+    const out: number[] = await page.evaluate((list: string[]) => list.map(l => {
+      const span = document.createElement("span");
+      span.style.display = "inline-block";
+      document.body.append(span);
+      (window as unknown as { katex: { render: (t: string, e: HTMLElement) => void } }).katex.render(l.replace(/^\$|\$$/g, ""), span);
+      return span.getBoundingClientRect().width;
+    }), latex);
+    latex.forEach((l, i) => widths.set(l, out[i]));
+  } finally { await browser.close(); }
+}
+
+/** A row of the working. Each part appears on its own click and all sit on one line. */
+type Row = { parts: string[]; label?: string; final?: boolean };
+
+function stepSlide(key: string, title: string, rows: Row[], note?: string, brief?: string) {
+  let y = 230;
+  let step = 0;
+  const els = rows.flatMap(r => {
+    const tall = r.parts.some(isFraction);
+    const multi = r.parts.length > 1;
+    const h = tall ? 190 : 125;
+    let size = tall ? 74 : multi ? 84 : 84;
+    let parts;
+    if (!multi) {
+      parts = [math(70, y, r.label ? 960 : 1460, r.parts[0], size, step, !!r.final)];
+    } else {
+      r.parts.forEach(p => wanted.add(p));
+      const natural = (sz: number) => r.parts.map(p => ((widths.get(p) ?? 600) * sz) / 100);
+      const span = (sz: number) => natural(sz).reduce((a, b) => a + b, 0) + 0.3 * sz * (r.parts.length - 1);
+      size = Math.min(size, Math.floor((size * 1440) / span(size)));   // shrink a long line to fit the slide
+      const gap = 0.3 * size;
+      const w = natural(size);
+      let x = 800 - span(size) / 2;
+      parts = r.parts.map((p, k) => {
+        const el = textEl(x, y, w[k] + 300, tall ? 270 : h, "$" + p + "$", size,
+          { align: "left", middle: true, colour: r.final && k === r.parts.length - 1 ? LOOK.green : LOOK.ink, fixed: true, step: step + k });
+        x += w[k] + gap;
+        return el;
+      });
+    }
+    const labelStep = step + r.parts.length - 1;
+    const label = r.label
+      ? multi
+        ? [textEl(100, y + h - 10 + (tall ? 36 : 0), 1400, 56, r.label, 38, { ...centre, colour: LOOK.grey, fixed: true, step: labelStep })]
+        : [textEl(1080, y, 440, h, r.label, 42, { middle: true, fixed: true, step: labelStep })]
+      : [];
+    y += h + (multi && r.label ? 60 : 20) + 20 + (tall && r.label ? 30 : 0);
+    step += r.parts.length;
+    return [...parts, ...label];
   });
   return makeSlide("sfd-" + key, "teach", title, [
     ...titleEls(title),
-    ...equations,
-    textEl(100, 786, 1400, 88, note, 44, { ...centre, colour: LOOK.grey, step: rows.length }),
-  ], brief);
-}
-
-type Row = { latex: string; label?: string; final?: boolean };
-
-/** One step per slide: short equations on the left, a plain-words label for each move on the right. */
-function stepSlide(key: string, title: string, rows: Row[], note?: string, brief?: string) {
-  const y0 = 220;
-  const gap = 170;
-  return makeSlide("sfd-" + key, "teach", title, [
-    ...titleEls(title),
-    ...rows.flatMap((r, i) => [
-      math(70, y0 + i * gap, 960, r.latex, 78, i, !!r.final),
-      ...(r.label ? [textEl(1080, y0 + i * gap, 440, 110, r.label, 42, { middle: true, fixed: true, step: i })] : []),
-    ]),
-    ...(note ? [textEl(100, 786, 1400, 88, note, 44, { ...centre, colour: LOOK.grey, step: rows.length - 1 })] : []),
+    ...els,
+    ...(note ? [textEl(100, 790, 1400, 80, note, 42, { ...centre, colour: LOOK.grey, step: step - 1 })] : []),
   ], brief);
 }
 
@@ -195,16 +241,17 @@ function retrieval() {
     : el) };
 }
 
-const scaling = model("scale-one", "Scaling to a whole number", sf("2.4", 5), [
-  "=" + sf(24, 4),
+function deck() {
+const scaling = stepSlide("scale-one", "Scaling to a whole number", [
+  { parts: [sf("2.4", 5), "=" + sf(24, 4)], final: true },
 ], "Multiply the coefficient by 10 and take 1 off the exponent. The value does not change.",
 "Show that moving the decimal point right is balanced by lowering the exponent.");
 
-const scalingTwo = model("scale-two", "More than one decimal place", sf("1.25", 4), [
-  "=" + sf(125, 2),
+const scalingTwo = stepSlide("scale-two", "More than one decimal place", [
+  { parts: [sf("1.25", 4), "=" + sf(125, 2)], final: true },
 ], "Two decimal places: multiply the coefficient by 100 and take 2 off the exponent.");
 
-export default () => ({
+  return {
   id, tool, title: "Standard Form 3: Decimal Coefficients", strand: "Number", questionVersion: 2,
   summary: "Multiply and divide numbers in standard form when the coefficients are decimals, by scaling to whole numbers first.",
   slides: [
@@ -224,9 +271,9 @@ export default () => ({
       "Rewrite $2.4 \\times 10^5$ with a whole-number coefficient.",
       "24 \\times 10^4"),
     scalingTwo,
-    model("scale-negative", "Negative exponents", sf("3.2", -3), [
-      "=" + sf(32, -4),
-    ], "The exponent still goes down by 1, so $-3$ becomes $-4$.",
+    stepSlide("scale-negative", "Negative exponents", [
+      { parts: [sf("3.2", -3), "=" + sf(32, -4)], final: true },
+    ], "The exponent still goes down by 1, so −3 becomes −4.",
     "The trap: -3 becomes -2. Lowering the exponent by 1 moves it further from zero."),
     scaleSet("scale-practice", "Write with a whole-number coefficient", [
       ["8.5", 6], ["1.8", -3], ["5.7", -2], ["4.06", -1], ["9.1", 2],
@@ -234,20 +281,17 @@ export default () => ({
     S.divider("sfd-multiply", "Multiplying"),
     methodSlide(),
     stepSlide("multiply-1", "Step 1: Scale", [
-      { latex: brk(e("2.4", 5)) + times + brk(e("3.2", 3)) },
-      { latex: e("2.4", 5) + "=" + e("24", 4), label: "×10 and exponent −1" },
-      { latex: e("3.2", 3) + "=" + e("32", 2), label: "×10 and exponent −1" },
-      { latex: "=" + brk(e("24", 4)) + times + brk(e("32", 2)), final: true },
+      { parts: [brk(e("2.4", 5)) + times + brk(e("3.2", 3)), "=" + brk(e("24", 4)) + times + brk(e("32", 2))],
+        label: "Scale each number: coefficient ×10, exponent −1", final: true },
     ], undefined, "Name the three moves: scale to whole numbers, calculate, convert back."),
     stepSlide("multiply-2", "Step 2: Calculate", [
-      { latex: brk(e("24", 4)) + times + brk(e("32", 2)) },
-      { latex: "=" + brk("24" + times + "32") + times + brk(power(4) + times + power(2)), label: "Regroup" },
-      { latex: "=" + e("768", 6), label: "Multiply, then add the exponents", final: true },
+      { parts: [brk(e("24", 4)) + times + brk(e("32", 2)), "=" + brk("24" + times + "32") + times + brk(power(4) + times + power(2))],
+        label: "Regroup: whole numbers together, powers of ten together" },
+      { parts: ["=" + e("768", 6)], label: "Multiply, then add the exponents", final: true },
     ]),
     stepSlide("multiply-3", "Step 3: Convert back", [
-      { latex: e("768", 6) },
-      { latex: "=" + brk(e("7.68", 2)) + times + power(6), label: "768 is 7.68 × 10²" },
-      { latex: "=" + e("7.68", 8), label: "Add 2 to the exponent.", final: true },
+      { parts: [e("768", 6), "=" + brk(e("7.68", 2)) + times + power(6)], label: "768 is 7.68 × 10²" },
+      { parts: ["=" + e("7.68", 8)], label: "Add 2 to the exponent", final: true },
     ], undefined, "This is the numbers-in-parts move from Standard Form 1."),
     calculationSet("multiply-one", "Multiply: one decimal", [
       ["multiply", "1.7", 4, "3", 2], ["multiply", "2.9", 6, "2", 3], ["multiply", "2", -3, "4.5", 5],
@@ -257,24 +301,23 @@ export default () => ({
       ["multiply", "2.6", -2, "2.5", -4], ["multiply", "1.35", 4, "4.4", 2],
     ], "Both numbers are scaled. Include negative exponents and a two-decimal-place coefficient."),
     stepSlide("multiply-neg-1", "Negative powers: scale", [
-      { latex: brk(e("2.4", 4)) + times + brk(e("3.2", -3)) },
-      { latex: "=" + brk(e("24", 3)) + times + brk(e("32", -4)), label: "Both exponents go down by 1", final: true },
+      { parts: [brk(e("2.4", 4)) + times + brk(e("3.2", -3)), "=" + brk(e("24", 3)) + times + brk(e("32", -4))],
+        label: "Both exponents go down by 1", final: true },
     ], undefined, "The exponent -3 becomes -4, not -2."),
     stepSlide("multiply-neg-2", "Negative powers: calculate", [
-      { latex: brk(e("24", 3)) + times + brk(e("32", -4)) },
-      { latex: "=" + brk("24" + times + "32") + times + brk(power(3) + times + power(-4)), label: "Regroup" },
-      { latex: "=" + e("768", -1), label: "3 + (−4) = −1" },
-      { latex: "=" + e("7.68", 1), label: "Convert back: add 2", final: true },
+      { parts: [brk(e("24", 3)) + times + brk(e("32", -4)), "=" + brk("24" + times + "32") + times + brk(power(3) + times + power(-4))],
+        label: "Regroup" },
+      { parts: ["=" + e("768", -1), "=" + e("7.68", 1)], label: "3 + (−4) = −1, then convert back: add 2", final: true },
     ]),
     calculationSet("multiply-neg", "Multiply: mixed powers", [
       ["multiply", "1.4", 5, "2.5", -3], ["multiply", "3.5", 2, "1.2", -5], ["multiply", "6.5", -4, "1.6", 3],
       ["multiply", "4.4", -6, "2.5", -2], ["multiply", "8.5", 3, "1.4", -1],
     ], "One negative power, then two. Watch the exponent when it crosses zero."),
     S.divider("sfd-divide", "Dividing"),
-    model("divide-decimal-divisor", "Dividing by a decimal", "4.2" + div + "1.5", [
-      "=" + "42" + div + "15", "=" + "2.8",
-    ], "Multiply both numbers by 10 so that the divisor is whole. The answer does not change. Then use bus stop.",
-    "Only the coefficients are scaled, never the powers of ten. Ask how many times 1.5 goes into 4.2, then show the whole-number version."),
+    stepSlide("divide-decimal-divisor", "Dividing by a decimal", [
+      { parts: [fraction("4.2", "1.5"), "=" + fraction(42, 15), "=2.8"], label: "Multiply top and bottom by 10 so the divisor is whole", final: true },
+    ], "Then use bus stop. Only the coefficients are scaled, never the powers of ten.",
+    "Ask how many times 1.5 goes into 4.2, then show the whole-number version."),
     S.whiteboard("sfd-divide-decimals", "Divide the coefficients", [
       ["6.3", "1.4"], ["8.4", "1.6"], ["9.1", "1.4"], ["5.6", "2.5"],
     ].map(([a, b], i) => {
@@ -282,33 +325,28 @@ export default () => ({
       return q("dd-" + i, a + div + b, c.raw, ["$" + c.text + "$"]);
     }), "Scale the divisor to a whole number, then bus stop. Include a quotient with two decimal places."),
     stepSlide("divide-0", "Split the calculation", [
-      { latex: brk(e("3.6", 7)) + div + brk(e("4.8", 2)) },
-      { latex: "=" + brk("3.6" + div + "4.8") + times + brk(power(7) + div + power(2)), label: "Separate the two parts" },
+      { parts: [fraction(sf("3.6", 7), sf("4.8", 2)), "=" + fraction("3.6", "4.8") + times + fraction(power(7), power(2))],
+        label: "Separate the coefficients from the powers of ten", final: true },
     ], undefined, "Do not scale the standard form numbers. Divide the coefficients, subtract the exponents."),
     stepSlide("divide-1", "Step 1: Divide the coefficients", [
-      { latex: "3.6" + div + "4.8" },
-      { latex: "=36" + div + "48", label: "Make the divisor whole" },
-      { latex: "=0.75", label: "Bus stop", final: true },
+      { parts: [fraction("3.6", "4.8"), "=" + fraction(36, 48), "=0.75"],
+        label: "Multiply top and bottom by 10, then bus stop", final: true },
     ]),
     stepSlide("divide-2", "Step 2: Divide the powers of ten", [
-      { latex: power(7) + div + power(2) },
-      { latex: "=10^{7-2}", label: "Subtract the exponents" },
-      { latex: "=" + power(5), final: true },
+      { parts: [fraction(power(7), power(2)), "=10^{7-2}", "=" + power(5)], label: "Subtract the exponents", final: true },
     ]),
     stepSlide("divide-3", "Step 3: Combine and convert back", [
-      { latex: "0.75" + times + power(5) },
-      { latex: "=" + brk(e("7.5", -1)) + times + power(5), label: "0.75 is 7.5 × 10⁻¹" },
-      { latex: "=" + e("7.5", 4), label: "Take 1 off the exponent.", final: true },
+      { parts: ["0.75" + times + power(5), "=" + brk(e("7.5", -1)) + times + power(5), "=" + e("7.5", 4)],
+        label: "0.75 is 7.5 × 10⁻¹: take 1 off the exponent", final: true },
     ], undefined, "0.75 is below 1, so convert back."),
     calculationSet("divide-practice", "Divide with decimal coefficients", [
       ["divide", "5.4", 6, "2", 2], ["divide", "7.2", 8, "1.8", 3], ["divide", "9.6", 5, "1.6", 2],
       ["divide", "1.4", 4, "2.5", 6], ["divide", "3.3", -2, "1.2", 3], ["divide", "6.3", 3, "3.5", -2],
     ], "Whole-number quotients first, then decimal divisors, then a quotient below 1 and a negative exponent."),
     stepSlide("divide-neg-model", "Negative powers: dividing", [
-      { latex: brk(e("8.1", 3)) + div + brk(e("2.7", -2)) },
-      { latex: "=" + brk("8.1" + div + "2.7") + times + brk(power(3) + div + power(-2)), label: "Separate the two parts" },
-      { latex: "=3" + times + "10^{3-(-2)}", label: "Subtract a negative: add" },
-      { latex: "=" + e("3", 5), final: true },
+      { parts: [fraction(sf("8.1", 3), sf("2.7", -2)), "=" + fraction("8.1", "2.7") + times + fraction(power(3), power(-2))],
+        label: "Separate the coefficients from the powers of ten" },
+      { parts: ["=3" + times + "10^{3-(-2)}", "=" + e("3", 5)], label: "Subtract a negative: add", final: true },
     ], undefined, "Subtracting a negative exponent is adding its opposite (Standard Form 2)."),
     calculationSet("divide-neg", "Divide: negative powers", [
       ["divide", "5.2", -3, "1.3", -5], ["divide", "6.5", 4, "2.5", -2],
@@ -324,4 +362,11 @@ export default () => ({
       "Convert back so that $1\\le A<10$.",
     ]),
   ],
-});
+};
+}
+
+export default async () => {
+  deck();                       // first pass: collects every line of maths that needs measuring
+  await measure([...wanted]);
+  return deck();
+};
