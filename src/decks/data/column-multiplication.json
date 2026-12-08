@@ -3,6 +3,7 @@
  "title": "Column multiplication",
  "summary": "Column multiplication as the multiplicand times each part of the multiplier: the partition, the same partition as a column, carrying and the place-holder zero. Lesson 2 for a Year 7 top set, no calculators.",
  "pitch": "upper",
+ "questionVersion": 2,
  "slides": [
   {
    "id": "cm-title",
@@ -3586,6 +3587,8 @@
    "id": "cm-partitions",
    "family": "teach",
    "title": "Partitioning",
+   "brief": "Partitions to do on mini whiteboards straight after the worked partition: four multiplications each, nothing worked out.",
+   "built": "17sokj",
    "els": [
     {
      "kind": "questions",
@@ -3691,9 +3694,7 @@
      "id": "cm-partitions-1",
      "visualiser": false
     }
-   ],
-   "brief": "Partitions to do on mini whiteboards before the column practice: four multiplications each, nothing worked out.",
-   "built": "1q4041"
+   ]
   },
   {
    "id": "cm-whiteboards",
@@ -4088,6 +4089,5 @@
    ],
    "built": "13616ss"
   }
- ],
- "questionVersion": 2
+ ]
 }

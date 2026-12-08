@@ -265,8 +265,8 @@ const slides: Slide[] = [
     "Say what each pair of digits is worth, and carry",
   ]),
   part23,
+  S.whiteboard(`${P}-partitions`, "Partitioning", partitions, "Partitions to do on mini whiteboards straight after the worked partition: four multiplications each, nothing worked out.", {}),
   every23, collapse23, compact23, ex79, ex158, ex236,
-  S.whiteboard(`${P}-partitions`, "Partitioning", partitions, "Partitions to do on mini whiteboards before the column practice: four multiplications each, nothing worked out.", {}),
   S.whiteboard(`${P}-whiteboards`, "Column method", whiteboards, "Whiteboards before the book work: set each out in columns. No scaffolding. 365 × 8 has two carries; 41 × 62 and 52 × 46 need the place-holder 0.", {}),
   S.plainBook(`${P}-book`, book, 3, "Use the column method to work out each one.", "Column method"),
   S.summary(`${P}-summary`, "Summary", [
