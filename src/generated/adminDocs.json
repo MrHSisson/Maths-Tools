@@ -3288,6 +3288,10 @@
    ],
    "changes": [
     {
+     "date": "2026-12-09",
+     "title": "Standard Form 3: mixed practice is three slides, no worksheet"
+    },
+    {
      "date": "2026-12-08",
      "title": "Standard Form 3 deck (decimal coefficients)"
     },
@@ -3302,10 +3306,6 @@
     {
      "date": "2026-11-17",
      "title": "Standard Form lesson 1: plan and first deck build"
-    },
-    {
-     "date": "2026-11-15",
-     "title": "Standard Form: four sub-tools, all levels built (Dev only)"
     }
    ]
   },

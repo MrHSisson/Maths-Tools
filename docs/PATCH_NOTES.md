@@ -31,6 +31,15 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-09 — Standard Form 3: mixed practice is three slides, no worksheet
+
+- Harry asked for the pinned A4 worksheet at the end of Standard Form 3 (decimal coefficients) to go. The Mixed practice section is now three whiteboard slides of eight questions each, 24 in all: multiplying, dividing, then four of each mixed (alternating, so pupils choose the operation from the sign, not the exponents).
+- All 24 are new or reworked so none repeats a question from the earlier practice sets, and none uses a coefficient a worked example already shows (the deck check enforces this). Negative powers are woven into each set, and every quotient terminates within three decimal places. Every answer was recomputed independently. The deck is 31 slides (the worksheet slide `sfd-mixed-book` is gone).
+- Pulled the live copy first (identical to the repo snapshot), rebuilt with `--replace`, and pushed to the shared deck.
+
+Agent: Claude Code
+Notes: none yet (planner Build Log not updated this session)
+
 ## 2026-12-08 — Standard Form 3 deck (decimal coefficients)
 
 - Built a deck that extends multiplying and dividing in standard form to decimal coefficients such as (2.4 × 10⁵) × (3.2 × 10³). The method: scale each decimal to a whole number (coefficient × 10 per place, exponent − 1 per place), calculate the whole numbers and the powers of ten separately, then convert back to standard form.

@@ -200,33 +200,26 @@ function scaleSet(key: string, title: string, inputs: [string, number][], brief:
   }), brief);
 }
 
-function worksheet() {
-  const block = (instruction: string, inputs: Calculation[]) => {
-    const questions = inputs.map(calculation);
-    return { instruction, parts: questions.map(x => x.prompt), answers: questions.map(x => x.answer) };
-  };
-  return S.textbookSheet("sfd-mixed-book", {
-    title: "Standard Form: Decimal Coefficients",
-    note: "Write your answers in your book. Show your working and give each answer in standard form.",
-    cols: 2,
-    blocks: [
-      block("Multiply. Give each answer in standard form.", [
-        ["multiply", "2.5", 3, "4", 2], ["multiply", "1.8", 5, "2.5", 2],
-        ["multiply", "3.5", -2, "2.4", 5], ["multiply", "6.4", 4, "1.5", -6],
-        ["multiply", "8.3", -3, "2", -2], ["multiply", "5.2", 6, "1.75", 3],
-      ]),
-      block("Divide. Give each answer in standard form.", [
-        ["divide", "9.6", 7, "1.2", 3], ["divide", "5.4", 5, "3.6", 2],
-        ["divide", "2.1", 6, "8.4", 2], ["divide", "4.5", -3, "1.8", 4],
-        ["divide", "7.8", 2, "1.5", -3], ["divide", "3.9", -5, "7.5", -2],
-      ]),
-      block("Mixed practice. Calculate and give each answer in standard form.", [
-        ["multiply", "1.6", 3, "2.5", 4], ["divide", "8.4", 5, "2.1", 2],
-        ["multiply", "7.5", -4, "2.4", 2], ["divide", "1.8", 3, "7.2", 5],
-        ["multiply", "4.2", 6, "3.5", -2], ["divide", "6.4", -3, "1.6", -1],
-      ]),
-    ],
-  }, tool);
+/** Mixed practice: three whiteboard sets of eight (multiply, divide, then a mix of both). Fresh questions, none repeated from the sets above. */
+function mixedPractice() {
+  return [
+    calculationSet("mixed-multiply", "Mixed practice 1 · Multiplying", [
+      ["multiply", "2.5", 3, "4", 2], ["multiply", "1.8", 5, "2.5", 2], ["multiply", "5.2", 6, "1.75", 3],
+      ["multiply", "3.5", -2, "2.6", 5], ["multiply", "6.4", 4, "2.5", -6], ["multiply", "9.5", 4, "2", -2],
+      ["multiply", "8.3", -3, "2", -2], ["multiply", "3.4", -3, "2.5", -4],
+    ], "Multiplying only. Scale both numbers, multiply, convert back. Watch the exponent when a product is 10 or more."),
+    calculationSet("mixed-divide", "Mixed practice 2 · Dividing", [
+      ["divide", "9.6", 7, "1.2", 3], ["divide", "5.4", 5, "1.8", 2], ["divide", "9.9", 4, "4.5", -1],
+      ["divide", "4.5", -3, "1.8", 4], ["divide", "7.8", 2, "1.2", -3], ["divide", "2.1", 6, "8.4", 2],
+      ["divide", "3.9", -5, "6.5", -2], ["divide", "2.6", -2, "1.6", 3],
+    ], "Dividing only. Divide the coefficients, subtract the exponents, convert back. Quotients below 1 need adjusting."),
+    calculationSet("mixed-both", "Mixed practice 3 · Multiply or divide?", [
+      ["multiply", "1.6", 3, "2.5", 4], ["divide", "8.4", 5, "2.1", 2],
+      ["multiply", "6.5", -4, "2.2", 2], ["divide", "1.8", 3, "7.2", 5],
+      ["multiply", "5.4", 6, "3.5", -2], ["divide", "6.4", -3, "1.6", -1],
+      ["multiply", "4.6", 5, "2.5", -3], ["divide", "7.2", 4, "4.5", -2],
+    ], "Four of each, alternating. Pupils decide the operation from the sign between the numbers, not from the exponents."),
+  ];
 }
 
 function retrieval() {
@@ -344,7 +337,7 @@ const scalingTwo = stepSlide("scale-two", "More than one decimal place", [
       ["divide", "2.1", -3, "3.5", -1], ["divide", "9.5", -2, "1.9", 4],
     ], "Whole-number quotients first, then decimal divisors, then a quotient below 1, with negative powers woven in. Subtracting a negative exponent adds."),
     S.divider("sfd-mixed", "Mixed practice"),
-    worksheet(),
+    ...mixedPractice(),
     S.summary("sfd-summary", "Summary", [
       "Multiplying: scale each decimal to a whole number. Multiply the coefficient by 10 for each place and lower the exponent by 1 for each.",
       "Multiplying: multiply the whole numbers, then add the exponents.",

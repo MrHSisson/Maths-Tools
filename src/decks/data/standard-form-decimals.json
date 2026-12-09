@@ -690,7 +690,6 @@
    "family": "teach",
    "title": "Example 1 · Step 1: Scale",
    "brief": "Name the three moves: scale to whole numbers, calculate, convert back.",
-   "built": "nuvw6o",
    "els": [
     {
      "kind": "text",
@@ -749,13 +748,13 @@
      "step": 1,
      "id": "sfd-multiply-1-4"
     }
-   ]
+   ],
+   "built": "nuvw6o"
   },
   {
    "id": "sfd-multiply-2",
    "family": "teach",
    "title": "Example 1 · Step 2: Calculate",
-   "built": "vp25kf",
    "els": [
     {
      "kind": "text",
@@ -843,14 +842,14 @@
      "step": 2,
      "id": "sfd-multiply-2-6"
     }
-   ]
+   ],
+   "built": "vp25kf"
   },
   {
    "id": "sfd-multiply-3",
    "family": "teach",
    "title": "Example 1 · Step 3: Convert back",
    "brief": "This is the numbers-in-parts move from Standard Form 1.",
-   "built": "1khqkd1",
    "els": [
     {
      "kind": "text",
@@ -938,7 +937,8 @@
      "step": 2,
      "id": "sfd-multiply-3-6"
     }
-   ]
+   ],
+   "built": "1khqkd1"
   },
   {
    "id": "sfd-discuss-one",
@@ -1284,7 +1284,6 @@
    "family": "teach",
    "title": "Example 2 · Step 1: Scale",
    "brief": "The exponent -3 becomes -4, not -2.",
-   "built": "r2cjt8",
    "els": [
     {
      "kind": "text",
@@ -1343,13 +1342,13 @@
      "step": 1,
      "id": "sfd-multiply-neg-1-4"
     }
-   ]
+   ],
+   "built": "r2cjt8"
   },
   {
    "id": "sfd-multiply-neg-2",
    "family": "teach",
    "title": "Example 2 · Steps 2 and 3: Calculate and convert back",
-   "built": "1snrg0z",
    "els": [
     {
      "kind": "text",
@@ -1453,7 +1452,8 @@
      "step": 3,
      "id": "sfd-multiply-neg-2-7"
     }
-   ]
+   ],
+   "built": "1snrg0z"
   },
   {
    "id": "sfd-divide",
@@ -1912,7 +1912,6 @@
    "family": "teach",
    "title": "Example 1 · Step 3: Combine and convert back",
    "brief": "0.75 is below 1, so convert back.",
-   "built": "1gikols",
    "els": [
     {
      "kind": "text",
@@ -1986,7 +1985,8 @@
      "step": 2,
      "id": "sfd-divide-3-5"
     }
-   ]
+   ],
+   "built": "1gikols"
   },
   {
    "id": "sfd-divide-practice",
@@ -2337,97 +2337,658 @@
    "built": "1vdgov0"
   },
   {
-   "id": "sfd-mixed-book",
-   "family": "retrieval",
-   "title": "Standard Form: Decimal Coefficients",
+   "id": "sfd-mixed-multiply",
+   "family": "teach",
+   "title": "Mixed practice 1 · Multiplying",
    "els": [
     {
-     "id": "sfd-mixed-book-1",
-     "kind": "worksheet",
-     "x": 40,
-     "y": 30,
-     "w": 1520,
-     "h": 840,
-     "tool": "standard-form",
-     "preset": {
-      "sub": "converting",
-      "level": "level1"
-     },
-     "count": 18,
-     "cols": 2,
-     "pin": {
-      "title": "Standard Form: Decimal Coefficients",
-      "paper": "A4",
-      "layout": "grid",
-      "borders": false
-     },
-     "textbook": {
-      "title": "Standard Form: Decimal Coefficients",
-      "note": "Write your answers in your book. Show your working and give each answer in standard form.",
-      "cols": 2,
-      "blocks": [
-       {
-        "instruction": "Multiply. Give each answer in standard form.",
-        "parts": [
-         "(2.5\\times10^{3})\\times(4\\times10^{2})",
-         "(1.8\\times10^{5})\\times(2.5\\times10^{2})",
-         "(3.5\\times10^{-2})\\times(2.4\\times10^{5})",
-         "(6.4\\times10^{4})\\times(1.5\\times10^{-6})",
-         "(8.3\\times10^{-3})\\times(2\\times10^{-2})",
-         "(5.2\\times10^{6})\\times(1.75\\times10^{3})"
-        ],
-        "answers": [
-         "1\\times10^{6}",
-         "4.5\\times10^{7}",
-         "8.4\\times10^{3}",
-         "9.6\\times10^{-2}",
-         "1.66\\times10^{-4}",
-         "9.1\\times10^{9}"
-        ]
-       },
-       {
-        "instruction": "Divide. Give each answer in standard form.",
-        "parts": [
-         "(9.6\\times10^{7})\\div(1.2\\times10^{3})",
-         "(5.4\\times10^{5})\\div(3.6\\times10^{2})",
-         "(2.1\\times10^{6})\\div(8.4\\times10^{2})",
-         "(4.5\\times10^{-3})\\div(1.8\\times10^{4})",
-         "(7.8\\times10^{2})\\div(1.5\\times10^{-3})",
-         "(3.9\\times10^{-5})\\div(7.5\\times10^{-2})"
-        ],
-        "answers": [
-         "8\\times10^{4}",
-         "1.5\\times10^{3}",
-         "2.5\\times10^{3}",
-         "2.5\\times10^{-7}",
-         "5.2\\times10^{5}",
-         "5.2\\times10^{-4}"
-        ]
-       },
-       {
-        "instruction": "Mixed practice. Calculate and give each answer in standard form.",
-        "parts": [
-         "(1.6\\times10^{3})\\times(2.5\\times10^{4})",
-         "(8.4\\times10^{5})\\div(2.1\\times10^{2})",
-         "(7.5\\times10^{-4})\\times(2.4\\times10^{2})",
-         "(1.8\\times10^{3})\\div(7.2\\times10^{5})",
-         "(4.2\\times10^{6})\\times(3.5\\times10^{-2})",
-         "(6.4\\times10^{-3})\\div(1.6\\times10^{-1})"
-        ],
-        "answers": [
-         "4\\times10^{7}",
-         "4\\times10^{3}",
-         "1.8\\times10^{-1}",
-         "2.5\\times10^{-3}",
-         "1.47\\times10^{5}",
-         "4\\times10^{-2}"
-        ]
-       }
-      ]
-     }
+     "kind": "questions",
+     "x": 48,
+     "y": 24,
+     "w": 1504,
+     "h": 852,
+     "size": 56,
+     "items": [
+      {
+       "version": 2,
+       "id": "sfd-mixed-multiply-0",
+       "title": "$(2.5\\times10^{3})\\times(4\\times10^{2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(2.5\\times10^{3})\\times(4\\times10^{2})$"
+       ],
+       "answer": [
+        "$1\\times10^{6}$"
+       ],
+       "explanation": [
+        "$(25\\times10^{2})\\times(4\\times10^{2})$",
+        "$(25\\times4)\\times(10^{2}\\times10^{2})$",
+        "$100\\times10^{4}$",
+        "$100\\times10^{4}=1\\times10^{6}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-multiply-1",
+       "title": "$(1.8\\times10^{5})\\times(2.5\\times10^{2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(1.8\\times10^{5})\\times(2.5\\times10^{2})$"
+       ],
+       "answer": [
+        "$4.5\\times10^{7}$"
+       ],
+       "explanation": [
+        "$(18\\times10^{4})\\times(25\\times10^{1})$",
+        "$(18\\times25)\\times(10^{4}\\times10^{1})$",
+        "$450\\times10^{5}$",
+        "$450\\times10^{5}=4.5\\times10^{7}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-multiply-2",
+       "title": "$(5.2\\times10^{6})\\times(1.75\\times10^{3})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(5.2\\times10^{6})\\times(1.75\\times10^{3})$"
+       ],
+       "answer": [
+        "$9.1\\times10^{9}$"
+       ],
+       "explanation": [
+        "$(52\\times10^{5})\\times(175\\times10^{1})$",
+        "$(52\\times175)\\times(10^{5}\\times10^{1})$",
+        "$9100\\times10^{6}$",
+        "$9100\\times10^{6}=9.1\\times10^{9}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-multiply-3",
+       "title": "$(3.5\\times10^{-2})\\times(2.6\\times10^{5})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(3.5\\times10^{-2})\\times(2.6\\times10^{5})$"
+       ],
+       "answer": [
+        "$9.1\\times10^{3}$"
+       ],
+       "explanation": [
+        "$(35\\times10^{-3})\\times(26\\times10^{4})$",
+        "$(35\\times26)\\times(10^{-3}\\times10^{4})$",
+        "$910\\times10^{1}$",
+        "$910\\times10^{1}=9.1\\times10^{3}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-multiply-4",
+       "title": "$(6.4\\times10^{4})\\times(2.5\\times10^{-6})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(6.4\\times10^{4})\\times(2.5\\times10^{-6})$"
+       ],
+       "answer": [
+        "$1.6\\times10^{-1}$"
+       ],
+       "explanation": [
+        "$(64\\times10^{3})\\times(25\\times10^{-7})$",
+        "$(64\\times25)\\times(10^{3}\\times10^{-7})$",
+        "$1600\\times10^{-4}$",
+        "$1600\\times10^{-4}=1.6\\times10^{-1}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-multiply-5",
+       "title": "$(9.5\\times10^{4})\\times(2\\times10^{-2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(9.5\\times10^{4})\\times(2\\times10^{-2})$"
+       ],
+       "answer": [
+        "$1.9\\times10^{3}$"
+       ],
+       "explanation": [
+        "$(95\\times10^{3})\\times(2\\times10^{-2})$",
+        "$(95\\times2)\\times(10^{3}\\times10^{-2})$",
+        "$190\\times10^{1}$",
+        "$190\\times10^{1}=1.9\\times10^{3}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-multiply-6",
+       "title": "$(8.3\\times10^{-3})\\times(2\\times10^{-2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(8.3\\times10^{-3})\\times(2\\times10^{-2})$"
+       ],
+       "answer": [
+        "$1.66\\times10^{-4}$"
+       ],
+       "explanation": [
+        "$(83\\times10^{-4})\\times(2\\times10^{-2})$",
+        "$(83\\times2)\\times(10^{-4}\\times10^{-2})$",
+        "$166\\times10^{-6}$",
+        "$166\\times10^{-6}=1.66\\times10^{-4}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-multiply-7",
+       "title": "$(3.4\\times10^{-3})\\times(2.5\\times10^{-4})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(3.4\\times10^{-3})\\times(2.5\\times10^{-4})$"
+       ],
+       "answer": [
+        "$8.5\\times10^{-7}$"
+       ],
+       "explanation": [
+        "$(34\\times10^{-4})\\times(25\\times10^{-5})$",
+        "$(34\\times25)\\times(10^{-4}\\times10^{-5})$",
+        "$850\\times10^{-9}$",
+        "$850\\times10^{-9}=8.5\\times10^{-7}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "sfd-mixed-multiply-1",
+     "visualiser": false
     }
    ],
-   "built": "874li7"
+   "brief": "Multiplying only. Scale both numbers, multiply, convert back. Watch the exponent when a product is 10 or more.",
+   "built": "dlelpf"
+  },
+  {
+   "id": "sfd-mixed-divide",
+   "family": "teach",
+   "title": "Mixed practice 2 · Dividing",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 48,
+     "y": 24,
+     "w": 1504,
+     "h": 852,
+     "size": 56,
+     "items": [
+      {
+       "version": 2,
+       "id": "sfd-mixed-divide-0",
+       "title": "$(9.6\\times10^{7})\\div(1.2\\times10^{3})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(9.6\\times10^{7})\\div(1.2\\times10^{3})$"
+       ],
+       "answer": [
+        "$8\\times10^{4}$"
+       ],
+       "explanation": [
+        "$\\frac{9.6}{1.2}\\times\\frac{10^{7}}{10^{3}}$",
+        "$\\frac{9.6}{1.2}=\\frac{96}{12}=8$",
+        "$8\\times10^{4}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-divide-1",
+       "title": "$(5.4\\times10^{5})\\div(1.8\\times10^{2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(5.4\\times10^{5})\\div(1.8\\times10^{2})$"
+       ],
+       "answer": [
+        "$3\\times10^{3}$"
+       ],
+       "explanation": [
+        "$\\frac{5.4}{1.8}\\times\\frac{10^{5}}{10^{2}}$",
+        "$\\frac{5.4}{1.8}=\\frac{54}{18}=3$",
+        "$3\\times10^{3}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-divide-2",
+       "title": "$(9.9\\times10^{4})\\div(4.5\\times10^{-1})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(9.9\\times10^{4})\\div(4.5\\times10^{-1})$"
+       ],
+       "answer": [
+        "$2.2\\times10^{5}$"
+       ],
+       "explanation": [
+        "$\\frac{9.9}{4.5}\\times\\frac{10^{4}}{10^{-1}}$",
+        "$\\frac{9.9}{4.5}=\\frac{99}{45}=2.2$",
+        "$2.2\\times10^{5}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-divide-3",
+       "title": "$(4.5\\times10^{-3})\\div(1.8\\times10^{4})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(4.5\\times10^{-3})\\div(1.8\\times10^{4})$"
+       ],
+       "answer": [
+        "$2.5\\times10^{-7}$"
+       ],
+       "explanation": [
+        "$\\frac{4.5}{1.8}\\times\\frac{10^{-3}}{10^{4}}$",
+        "$\\frac{4.5}{1.8}=\\frac{45}{18}=2.5$",
+        "$2.5\\times10^{-7}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-divide-4",
+       "title": "$(7.8\\times10^{2})\\div(1.2\\times10^{-3})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(7.8\\times10^{2})\\div(1.2\\times10^{-3})$"
+       ],
+       "answer": [
+        "$6.5\\times10^{5}$"
+       ],
+       "explanation": [
+        "$\\frac{7.8}{1.2}\\times\\frac{10^{2}}{10^{-3}}$",
+        "$\\frac{7.8}{1.2}=\\frac{78}{12}=6.5$",
+        "$6.5\\times10^{5}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-divide-5",
+       "title": "$(2.1\\times10^{6})\\div(8.4\\times10^{2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(2.1\\times10^{6})\\div(8.4\\times10^{2})$"
+       ],
+       "answer": [
+        "$2.5\\times10^{3}$"
+       ],
+       "explanation": [
+        "$\\frac{2.1}{8.4}\\times\\frac{10^{6}}{10^{2}}$",
+        "$\\frac{2.1}{8.4}=\\frac{21}{84}=0.25$",
+        "$0.25\\times10^{4}$",
+        "$0.25\\times10^{4}=2.5\\times10^{3}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-divide-6",
+       "title": "$(3.9\\times10^{-5})\\div(6.5\\times10^{-2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(3.9\\times10^{-5})\\div(6.5\\times10^{-2})$"
+       ],
+       "answer": [
+        "$6\\times10^{-4}$"
+       ],
+       "explanation": [
+        "$\\frac{3.9}{6.5}\\times\\frac{10^{-5}}{10^{-2}}$",
+        "$\\frac{3.9}{6.5}=\\frac{39}{65}=0.6$",
+        "$0.6\\times10^{-3}$",
+        "$0.6\\times10^{-3}=6\\times10^{-4}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-divide-7",
+       "title": "$(2.6\\times10^{-2})\\div(1.6\\times10^{3})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(2.6\\times10^{-2})\\div(1.6\\times10^{3})$"
+       ],
+       "answer": [
+        "$1.625\\times10^{-5}$"
+       ],
+       "explanation": [
+        "$\\frac{2.6}{1.6}\\times\\frac{10^{-2}}{10^{3}}$",
+        "$\\frac{2.6}{1.6}=\\frac{26}{16}=1.625$",
+        "$1.625\\times10^{-5}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "sfd-mixed-divide-1",
+     "visualiser": false
+    }
+   ],
+   "brief": "Dividing only. Divide the coefficients, subtract the exponents, convert back. Quotients below 1 need adjusting.",
+   "built": "19j6f99"
+  },
+  {
+   "id": "sfd-mixed-both",
+   "family": "teach",
+   "title": "Mixed practice 3 · Multiply or divide?",
+   "els": [
+    {
+     "kind": "questions",
+     "x": 48,
+     "y": 24,
+     "w": 1504,
+     "h": 852,
+     "size": 56,
+     "items": [
+      {
+       "version": 2,
+       "id": "sfd-mixed-both-0",
+       "title": "$(1.6\\times10^{3})\\times(2.5\\times10^{4})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(1.6\\times10^{3})\\times(2.5\\times10^{4})$"
+       ],
+       "answer": [
+        "$4\\times10^{7}$"
+       ],
+       "explanation": [
+        "$(16\\times10^{2})\\times(25\\times10^{3})$",
+        "$(16\\times25)\\times(10^{2}\\times10^{3})$",
+        "$400\\times10^{5}$",
+        "$400\\times10^{5}=4\\times10^{7}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-both-1",
+       "title": "$(8.4\\times10^{5})\\div(2.1\\times10^{2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(8.4\\times10^{5})\\div(2.1\\times10^{2})$"
+       ],
+       "answer": [
+        "$4\\times10^{3}$"
+       ],
+       "explanation": [
+        "$\\frac{8.4}{2.1}\\times\\frac{10^{5}}{10^{2}}$",
+        "$\\frac{8.4}{2.1}=\\frac{84}{21}=4$",
+        "$4\\times10^{3}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-both-2",
+       "title": "$(6.5\\times10^{-4})\\times(2.2\\times10^{2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(6.5\\times10^{-4})\\times(2.2\\times10^{2})$"
+       ],
+       "answer": [
+        "$1.43\\times10^{-1}$"
+       ],
+       "explanation": [
+        "$(65\\times10^{-5})\\times(22\\times10^{1})$",
+        "$(65\\times22)\\times(10^{-5}\\times10^{1})$",
+        "$1430\\times10^{-4}$",
+        "$1430\\times10^{-4}=1.43\\times10^{-1}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-both-3",
+       "title": "$(1.8\\times10^{3})\\div(7.2\\times10^{5})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(1.8\\times10^{3})\\div(7.2\\times10^{5})$"
+       ],
+       "answer": [
+        "$2.5\\times10^{-3}$"
+       ],
+       "explanation": [
+        "$\\frac{1.8}{7.2}\\times\\frac{10^{3}}{10^{5}}$",
+        "$\\frac{1.8}{7.2}=\\frac{18}{72}=0.25$",
+        "$0.25\\times10^{-2}$",
+        "$0.25\\times10^{-2}=2.5\\times10^{-3}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-both-4",
+       "title": "$(5.4\\times10^{6})\\times(3.5\\times10^{-2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(5.4\\times10^{6})\\times(3.5\\times10^{-2})$"
+       ],
+       "answer": [
+        "$1.89\\times10^{5}$"
+       ],
+       "explanation": [
+        "$(54\\times10^{5})\\times(35\\times10^{-3})$",
+        "$(54\\times35)\\times(10^{5}\\times10^{-3})$",
+        "$1890\\times10^{2}$",
+        "$1890\\times10^{2}=1.89\\times10^{5}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-both-5",
+       "title": "$(6.4\\times10^{-3})\\div(1.6\\times10^{-1})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(6.4\\times10^{-3})\\div(1.6\\times10^{-1})$"
+       ],
+       "answer": [
+        "$4\\times10^{-2}$"
+       ],
+       "explanation": [
+        "$\\frac{6.4}{1.6}\\times\\frac{10^{-3}}{10^{-1}}$",
+        "$\\frac{6.4}{1.6}=\\frac{64}{16}=4$",
+        "$4\\times10^{-2}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-both-6",
+       "title": "$(4.6\\times10^{5})\\times(2.5\\times10^{-3})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(4.6\\times10^{5})\\times(2.5\\times10^{-3})$"
+       ],
+       "answer": [
+        "$1.15\\times10^{3}$"
+       ],
+       "explanation": [
+        "$(46\\times10^{4})\\times(25\\times10^{-4})$",
+        "$(46\\times25)\\times(10^{4}\\times10^{-4})$",
+        "$1150\\times10^{0}$",
+        "$1150\\times10^{0}=1.15\\times10^{3}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      },
+      {
+       "version": 2,
+       "id": "sfd-mixed-both-7",
+       "title": "$(7.2\\times10^{4})\\div(4.5\\times10^{-2})$",
+       "tool": "standard-form",
+       "level": "level1",
+       "purpose": "practice",
+       "format": "open",
+       "question": [
+        "$(7.2\\times10^{4})\\div(4.5\\times10^{-2})$"
+       ],
+       "answer": [
+        "$1.6\\times10^{6}$"
+       ],
+       "explanation": [
+        "$\\frac{7.2}{4.5}\\times\\frac{10^{4}}{10^{-2}}$",
+        "$\\frac{7.2}{4.5}=\\frac{72}{45}=1.6$",
+        "$1.6\\times10^{6}$"
+       ],
+       "rationale": "",
+       "expectedErrors": [],
+       "followUp": "",
+       "status": "ready"
+      }
+     ],
+     "id": "sfd-mixed-both-1",
+     "visualiser": false
+    }
+   ],
+   "brief": "Four of each, alternating. Pupils decide the operation from the sign between the numbers, not from the exponents.",
+   "built": "1jstvhp"
   },
   {
    "id": "sfd-summary",
