@@ -1489,8 +1489,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(2.5\\times10^{3})$",
-        "$\\times(4\\times10^{2})$"
+        "$\\begin{array}{r}(2.5\\times10^{3})\\\\\\times(4\\times10^{2})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -1515,8 +1514,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(1.8\\times10^{5})$",
-        "$\\times(2.5\\times10^{2})$"
+        "$\\begin{array}{r}(1.8\\times10^{5})\\\\\\times(2.5\\times10^{2})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -1541,8 +1539,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(5.2\\times10^{6})$",
-        "$\\times(1.75\\times10^{3})$"
+        "$\\begin{array}{r}(5.2\\times10^{6})\\\\\\times(1.75\\times10^{3})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -1567,8 +1564,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(3.5\\times10^{-2})$",
-        "$\\times(2.6\\times10^{5})$"
+        "$\\begin{array}{r}(3.5\\times10^{-2})\\\\\\times(2.6\\times10^{5})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -1593,8 +1589,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(6.4\\times10^{4})$",
-        "$\\times(2.5\\times10^{-6})$"
+        "$\\begin{array}{r}(6.4\\times10^{4})\\\\\\times(2.5\\times10^{-6})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -1619,8 +1614,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(9.5\\times10^{4})$",
-        "$\\times(2\\times10^{-2})$"
+        "$\\begin{array}{r}(9.5\\times10^{4})\\\\\\times(2\\times10^{-2})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -1645,8 +1639,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(8.3\\times10^{-3})$",
-        "$\\times(2\\times10^{-2})$"
+        "$\\begin{array}{r}(8.3\\times10^{-3})\\\\\\times(2\\times10^{-2})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -1671,8 +1664,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(3.4\\times10^{-3})$",
-        "$\\times(2.5\\times10^{-4})$"
+        "$\\begin{array}{r}(3.4\\times10^{-3})\\\\\\times(2.5\\times10^{-4})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -1697,8 +1689,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(6.5\\times10^{3})$",
-        "$\\times(1.2\\times10^{-5})$"
+        "$\\begin{array}{r}(6.5\\times10^{3})\\\\\\times(1.2\\times10^{-5})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -1712,7 +1703,7 @@
      ]
     }
    ],
-   "built": "15i1n5d",
+   "built": "1hm5mz1",
    "title": "Multiplying book work",
    "family": "retrieval"
   },
@@ -2613,8 +2604,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(9.6\\times10^{7})$",
-        "$\\div(1.2\\times10^{3})$"
+        "$\\begin{array}{r}(9.6\\times10^{7})\\\\\\div(1.2\\times10^{3})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -2638,8 +2628,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(5.4\\times10^{5})$",
-        "$\\div(1.8\\times10^{2})$"
+        "$\\begin{array}{r}(5.4\\times10^{5})\\\\\\div(1.8\\times10^{2})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -2663,8 +2652,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(9.9\\times10^{4})$",
-        "$\\div(4.5\\times10^{-1})$"
+        "$\\begin{array}{r}(9.9\\times10^{4})\\\\\\div(4.5\\times10^{-1})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -2688,8 +2676,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(4.5\\times10^{-3})$",
-        "$\\div(1.8\\times10^{4})$"
+        "$\\begin{array}{r}(4.5\\times10^{-3})\\\\\\div(1.8\\times10^{4})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -2713,8 +2700,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(7.8\\times10^{2})$",
-        "$\\div(1.2\\times10^{-3})$"
+        "$\\begin{array}{r}(7.8\\times10^{2})\\\\\\div(1.2\\times10^{-3})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -2738,8 +2724,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(2.1\\times10^{6})$",
-        "$\\div(8.4\\times10^{2})$"
+        "$\\begin{array}{r}(2.1\\times10^{6})\\\\\\div(8.4\\times10^{2})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -2764,8 +2749,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(3.9\\times10^{-5})$",
-        "$\\div(6.5\\times10^{-2})$"
+        "$\\begin{array}{r}(3.9\\times10^{-5})\\\\\\div(6.5\\times10^{-2})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -2790,8 +2774,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(2.6\\times10^{-2})$",
-        "$\\div(1.6\\times10^{3})$"
+        "$\\begin{array}{r}(2.6\\times10^{-2})\\\\\\div(1.6\\times10^{3})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -2815,8 +2798,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(1.9\\times10^{3})$",
-        "$\\div(3.8\\times10^{5})$"
+        "$\\begin{array}{r}(1.9\\times10^{3})\\\\\\div(3.8\\times10^{5})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -2830,7 +2812,7 @@
      ]
     }
    ],
-   "built": "1yt6b41",
+   "built": "18j48jh",
    "title": "Dividing book work",
    "family": "retrieval"
   },
@@ -2894,8 +2876,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(1.6\\times10^{3})$",
-        "$\\times(2.5\\times10^{4})$"
+        "$\\begin{array}{r}(1.6\\times10^{3})\\\\\\times(2.5\\times10^{4})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -2920,8 +2901,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(8.4\\times10^{5})$",
-        "$\\div(2.1\\times10^{2})$"
+        "$\\begin{array}{r}(8.4\\times10^{5})\\\\\\div(2.1\\times10^{2})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -2945,8 +2925,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(6.5\\times10^{-4})$",
-        "$\\times(2.2\\times10^{2})$"
+        "$\\begin{array}{r}(6.5\\times10^{-4})\\\\\\times(2.2\\times10^{2})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -2971,8 +2950,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(1.8\\times10^{3})$",
-        "$\\div(7.2\\times10^{5})$"
+        "$\\begin{array}{r}(1.8\\times10^{3})\\\\\\div(7.2\\times10^{5})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -2997,8 +2975,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(5.4\\times10^{6})$",
-        "$\\times(3.5\\times10^{-2})$"
+        "$\\begin{array}{r}(5.4\\times10^{6})\\\\\\times(3.5\\times10^{-2})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -3023,8 +3000,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(6.4\\times10^{-3})$",
-        "$\\div(1.6\\times10^{-1})$"
+        "$\\begin{array}{r}(6.4\\times10^{-3})\\\\\\div(1.6\\times10^{-1})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -3048,8 +3024,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(4.6\\times10^{5})$",
-        "$\\times(2.5\\times10^{-3})$"
+        "$\\begin{array}{r}(4.6\\times10^{5})\\\\\\times(2.5\\times10^{-3})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -3074,8 +3049,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(7.2\\times10^{4})$",
-        "$\\div(4.5\\times10^{-2})$"
+        "$\\begin{array}{r}(7.2\\times10^{4})\\\\\\div(4.5\\times10^{-2})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -3099,8 +3073,7 @@
        "version": 2,
        "followUp": "",
        "question": [
-        "$(3.8\\times10^{-3})$",
-        "$\\times(2.5\\times10^{5})$"
+        "$\\begin{array}{r}(3.8\\times10^{-3})\\\\\\times(2.5\\times10^{5})\\end{array}$"
        ],
        "rationale": "",
        "explanation": [
@@ -3114,7 +3087,7 @@
      ]
     }
    ],
-   "built": "1gnodwb",
+   "built": "2xhno7",
    "title": "Multiply or divide? book work",
    "family": "retrieval"
   },
