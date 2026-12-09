@@ -35,7 +35,7 @@ const INFO_SECTIONS: InfoSection[] = [
   {
     title: "Options", icon: "⚙️",
     content: [
-      { label: "Key terms and Questions", detail: "Every area has two sides. Key terms are the language: a word, and what it means. Questions are the skill: an answer on the board, and a hint that takes working out (multiples, factor pairs, rounding, the four operations, collecting like terms). Pick one pack or mix several: a mixed board takes an even share from each." },
+      { label: "What to include", detail: "Open an area (Number, Algebra) with its chevron to choose subtopics. Every row has Key terms (the language: a word, and what it means) and Questions (the skill: an answer on the board, and a hint that takes working out). Tap either or both, on a whole area or on one subtopic. A mixed board takes an even share from each pack." },
       { label: "Lesson topic", detail: "Optional. Pick a topic, or a whole unit, to use only what was taught in it. It narrows both the key terms and the questions you have ticked, so a topic can mix language and skill. Leave it as Any topic to use everything." },
       { label: "Four operations", detail: "Addition, subtraction, multiplication (times tables to 12 × 12) and division each have their own pack. Two questions with the same answer, such as 5 × 6 and 3 × 10, never share a board." },
       { label: "Levels", detail: "Support is the basics, Core is what a typical class meets, Stretch is harder. Levels apply to every pack, and a word can be asked an easy way and a hard way: only the hints at the chosen levels are used." },

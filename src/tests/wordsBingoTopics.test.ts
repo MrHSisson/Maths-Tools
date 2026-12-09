@@ -8,6 +8,7 @@ import {
   type ClueKind, type Level, type MathsWord, type PackId, type WordFilter,
 } from "../shared/mathsWords/words";
 import { TOPIC_IDS as LESSON_TOPICS, TOPIC_UNITS } from "../shared/mathsWords/topics";
+import { AREAS } from "../shared/mathsWords/areas";
 import { PicView } from "../shared/mathsWords/Pics";
 import { BOARD_SIZE, buildBoard, swapWord } from "../tools/Interactive/WordsBingoData";
 
@@ -427,5 +428,18 @@ describe("Place value, inequalities, BIDMAS, estimating and contexts", () => {
       expect(+r.w.word, frag).toBe(kind === "lcm" ? (p * q) / gcd(p, q) : gcd(p, q));
       expect(r.w.clues.find(c => "s" in c && c.s === r.s)!.tp, frag).toBe("hcf-or-lcm");
     });
+  });
+});
+
+describe("The setup tree", () => {
+  const entries = AREAS.flatMap(a => a.subs.flatMap(x => [...x.terms.map(id => ({ id, side: "terms" })), ...x.questions.map(id => ({ id, side: "questions" }))]));
+  it("every pack is in the tree exactly once, on the side the pack says", () => {
+    expect(entries.map(e => e.id).sort()).toEqual(PACKS.map(p => p.id).sort());
+    entries.forEach(e => expect(PACKS.find(p => p.id === e.id)!.side, e.id).toBe(e.side));
+  });
+  it("every subtopic offers something, and a name is never used twice", () => {
+    AREAS.forEach(a => a.subs.forEach(x => expect(x.terms.length + x.questions.length, x.id).toBeGreaterThan(0)));
+    const ids = AREAS.flatMap(a => [a.id, ...a.subs.map(x => x.id)]).filter(id => !["shape", "data", "measures"].includes(id));
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });
