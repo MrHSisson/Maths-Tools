@@ -546,7 +546,7 @@ const ALL_LEVELS: Level[] = ["support", "core", "stretch"];
 export interface WordFilter { packs: PackId[]; kinds: ClueKind[]; levels: Level[] }
 
 /** The clues of a word that the filter allows: right kind, and at a chosen level (a clue without its own level takes its word's). */
-export const cluesFor = (w: MathsWord, f: Pick<WordFilter, "kinds" | "levels">): Clue[] =>
+const cluesFor = (w: MathsWord, f: Pick<WordFilter, "kinds" | "levels">): Clue[] =>
   w.clues.filter(c => f.kinds.includes(c.k) && f.levels.includes(c.lv ?? w.lv));
 
 export const eligibleWords = (f: WordFilter): MathsWord[] =>
