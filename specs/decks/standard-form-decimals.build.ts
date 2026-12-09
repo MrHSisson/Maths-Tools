@@ -200,27 +200,32 @@ function scaleSet(key: string, title: string, inputs: [string, number][], brief:
   }), brief);
 }
 
-/** Mixed practice: three whiteboard sets of eight (multiply, divide, then a mix of both). Fresh questions, none repeated from the sets above. */
-function mixedPractice() {
-  return [
-    calculationSet("mixed-multiply", "Mixed practice 1 · Multiplying", [
+function bookSet(key: string, title: string, inputs: Calculation[], instruction: string) {
+  return S.bookWork("sfd-" + key, inputs.map((input, i) => {
+    const { prompt, answer, working } = calculation(input);
+    return q(key + "-" + i, prompt, answer, working);
+  }), 2, instruction, title + " book work");
+}
+
+/** Book work: three sets of eight (multiply, divide, then a mix of both), each closing its section. Fresh questions, none repeated from the whiteboard sets. */
+const bookSets = {
+  multiply: bookSet("bk-multiply", "Multiplying", [
       ["multiply", "2.5", 3, "4", 2], ["multiply", "1.8", 5, "2.5", 2], ["multiply", "5.2", 6, "1.75", 3],
       ["multiply", "3.5", -2, "2.6", 5], ["multiply", "6.4", 4, "2.5", -6], ["multiply", "9.5", 4, "2", -2],
       ["multiply", "8.3", -3, "2", -2], ["multiply", "3.4", -3, "2.5", -4],
-    ], "Multiplying only. Scale both numbers, multiply, convert back. Watch the exponent when a product is 10 or more."),
-    calculationSet("mixed-divide", "Mixed practice 2 · Dividing", [
+    ], "Copy into your book. Calculate and give each answer in standard form."),
+  divide: bookSet("bk-divide", "Dividing", [
       ["divide", "9.6", 7, "1.2", 3], ["divide", "5.4", 5, "1.8", 2], ["divide", "9.9", 4, "4.5", -1],
       ["divide", "4.5", -3, "1.8", 4], ["divide", "7.8", 2, "1.2", -3], ["divide", "2.1", 6, "8.4", 2],
       ["divide", "3.9", -5, "6.5", -2], ["divide", "2.6", -2, "1.6", 3],
-    ], "Dividing only. Divide the coefficients, subtract the exponents, convert back. Quotients below 1 need adjusting."),
-    calculationSet("mixed-both", "Mixed practice 3 · Multiply or divide?", [
+    ], "Copy into your book. Calculate and give each answer in standard form."),
+  mixed: bookSet("bk-mixed", "Multiply or divide?", [
       ["multiply", "1.6", 3, "2.5", 4], ["divide", "8.4", 5, "2.1", 2],
       ["multiply", "6.5", -4, "2.2", 2], ["divide", "1.8", 3, "7.2", 5],
       ["multiply", "5.4", 6, "3.5", -2], ["divide", "6.4", -3, "1.6", -1],
       ["multiply", "4.6", 5, "2.5", -3], ["divide", "7.2", 4, "4.5", -2],
-    ], "Four of each, alternating. Pupils decide the operation from the sign between the numbers, not from the exponents."),
-  ];
-}
+    ], "Copy into your book. Calculate and give each answer in standard form."),
+};
 
 function retrieval() {
   const slide = S.quick("sfd-retrieval", "Last lesson", [
@@ -300,6 +305,7 @@ const scalingTwo = stepSlide("scale-two", "More than one decimal place", [
       ["multiply", "4.5", 2, "1.6", 5], ["multiply", "2.5", -3, "3.4", 6], ["multiply", "3.5", 2, "1.2", -5],
       ["multiply", "6.5", -4, "1.6", 3], ["multiply", "4.4", -6, "2.5", -2],
     ], "One decimal, then two, then negative powers woven in. Pupils write the scaled expression before calculating, and watch the exponent when it crosses zero."),
+    bookSets.multiply,
     S.divider("sfd-divide", "Dividing"),
     stepSlide("divide-decimal-divisor", "Dividing by a decimal", [
       { parts: [fraction("4.2", "1.5"), "=" + fraction(42, 15), "=2.8"], label: "Multiply top and bottom by 10 so the divisor is whole", final: true },
@@ -336,8 +342,9 @@ const scalingTwo = stepSlide("scale-two", "More than one decimal place", [
       ["divide", "5.2", -3, "1.3", -5], ["divide", "6.5", 4, "2.5", -2], ["divide", "3.3", -2, "1.2", 3],
       ["divide", "2.1", -3, "3.5", -1], ["divide", "9.5", -2, "1.9", 4],
     ], "Whole-number quotients first, then decimal divisors, then a quotient below 1, with negative powers woven in. Subtracting a negative exponent adds."),
+    bookSets.divide,
     S.divider("sfd-mixed", "Mixed practice"),
-    ...mixedPractice(),
+    bookSets.mixed,
     S.summary("sfd-summary", "Summary", [
       "Multiplying: scale each decimal to a whole number. Multiply the coefficient by 10 for each place and lower the exponent by 1 for each.",
       "Multiplying: multiply the whole numbers, then add the exponents.",

@@ -1,8 +1,8 @@
 Strand: Maths
 
-## 2026-12-09 — Standard Form 3: mixed practice is three slides, no worksheet
+## 2026-12-09 — Standard Form 3: worksheet replaced by three book work slides
 
-- Harry asked for the pinned A4 worksheet at the end of Standard Form 3 (decimal coefficients) to go. The Mixed practice section is now three whiteboard slides of eight questions each, 24 in all: multiplying, dividing, then four of each mixed (alternating, so pupils choose the operation from the sign, not the exponents).
+- Harry asked for the pinned A4 worksheet at the end of Standard Form 3 (decimal coefficients) to go. Replaced by three book work slides of eight questions each (24 in all, two columns), each closing its section: multiplying (before the Dividing divider), dividing (before the Mixed practice divider), and a mixed set of four of each (alternating, so pupils choose the operation from the sign, not the exponents) under Mixed practice. They are book work, not whiteboard sets.
 - All 24 are new or reworked so none repeats a question from the earlier practice sets, and none uses a coefficient a worked example already shows (the deck check enforces this). Negative powers are woven into each set, and every quotient terminates within three decimal places. Every answer was recomputed independently. The deck is 31 slides (the worksheet slide `sfd-mixed-book` is gone).
 - Pulled the live copy first (identical to the repo snapshot), rebuilt with `--replace`, and pushed to the shared deck.
 
