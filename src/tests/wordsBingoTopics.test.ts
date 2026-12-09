@@ -7,6 +7,7 @@ import {
   ALL_WORDS, CONFLICTS, PACKS, TERM_PACK_IDS, mulberry32, maxDistinct, packsOf, eligibleWords, groupMates, pickClueIndex,
   type ClueKind, type Level, type MathsWord, type PackId, type WordFilter,
 } from "../shared/mathsWords/words";
+import { TOPIC_IDS as LESSON_TOPICS, TOPIC_UNITS } from "../shared/mathsWords/topics";
 import { PicView } from "../shared/mathsWords/Pics";
 import { BOARD_SIZE, buildBoard, swapWord } from "../tools/Interactive/WordsBingoData";
 
@@ -127,7 +128,7 @@ describe("Topic sets: boards", () => {
   });
   it("a main-bank word and its topic twin never share a board", () => {
     expect(groupMates("numwords-hcf")).toContain("number-highest-common-factor");
-    expect(groupMates("collect-coefficient")).toContain("algebra-coefficient");
+    expect(groupMates("algwords-coefficient")).toContain("algebra-coefficient");
   });
 });
 
@@ -230,14 +231,14 @@ describe("Topic sets: every answer matches its hint", () => {
   it("ordering, negative and decimal arithmetic", () => {
     skills.forEach(w => w.clues.forEach(c => {
       let m: RegExpExecArray | null;
-      if (c.k === "def" && (m = /^The (smallest|largest|middle number when) (?:of )?(.*?)(?: are in ascending order)?$/.exec(c.s)) && /\d/.test(c.s) && !/prime|multiple|factor/.test(c.s)) {
+      if (c.k === "def" && (m = /^The (smallest|largest|middle number when) (?:of )?(.*?)(?: are in ascending order)?$/.exec(c.s)) && /\d/.test(c.s) && !/prime|multiple|factor|whole number/.test(c.s)) {
         const nums = m[2].split(", ").map(x => x.replace("−", "-"));
         const sorted = [...nums].sort((a, b) => +a - +b);
         const want = m[1] === "smallest" ? sorted[0] : m[1] === "largest" ? sorted[sorted.length - 1] : sorted[(sorted.length - 1) / 2];
         expect(w.word.replace("−", "-"), c.s).toBe(want);
       }
       if (c.k === "sym" && /^-?\d+[+-]\d+$/.test(c.s)) expect(evalExpr(c.s), c.s).toBe(+w.word.replace("−", "-"));
-      if (c.k === "sym" && /^\d+(\.\d+)? \+ /.test(c.s)) {
+      if (c.k === "sym" && /^[\d.]+( \+ [\d.]+)+$/.test(c.s)) {
         const parts = c.s.split(" + ");
         const total = parts.reduce((acc, p) => acc + BigInt(Math.round(parseFloat(p) * 1000)), 0n);
         expect(BigInt(Math.round(parseFloat(w.word) * 1000)), c.s).toBe(total);
@@ -255,5 +256,176 @@ describe("Topic sets: every answer matches its hint", () => {
       }
     }));
     expect(n).toBeGreaterThan(20);
+  });
+});
+
+// ── The four operations, place value, BIDMAS, estimating, contexts: re-derived here ──────────────────────
+
+const ARITH = (s: string) => evalExpr(s.replace(/\\times/g, "*").replace(/\\div/g, "/"));
+const WHOLE_FILTER = only(...PACKS.map(p => p.id));
+const digits = (n: number) => String(Math.abs(n)).length;
+
+describe("Four operations", () => {
+  const sym = (pack: PackId) => inTopic(pack).flatMap(w => w.clues.filter(c => c.k === "sym").map(c => ({ w, c: c as { s: string; lv?: Level; tp?: string } })));
+  it("addition: every answer is the sum, support never carries and stretch always has a 3-digit number", () => {
+    sym("add").forEach(({ w, c }) => {
+      const parts = c.s.split(" + ").map(Number);
+      const [x, y] = parts;
+      expect(+w.word, c.s).toBeCloseTo(parts.reduce((a, b) => a + b, 0), 9);
+      if (parts.length > 2) return;
+      const lv = c.lv ?? w.lv;
+      if (Number.isInteger(x) && Number.isInteger(y) && !c.tp) {
+        if (lv === "support") { expect(Math.max(digits(x), digits(y)), c.s).toBe(2); expect((x % 10) + (y % 10), c.s).toBeLessThanOrEqual(9); }
+        if (lv === "stretch") expect(Math.min(digits(x), digits(y)), c.s).toBe(3);
+      }
+    });
+    expect(inTopic("add").length).toBeGreaterThan(30);
+  });
+  it("subtraction: every answer is the difference, never negative, and support never exchanges", () => {
+    sym("sub").forEach(({ w, c }) => {
+      const [x, y] = c.s.split(" - ").map(Number);
+      expect(+w.word, c.s).toBeCloseTo(x - y, 9);
+      expect(x - y, c.s).toBeGreaterThan(0);
+      if ((c.lv ?? w.lv) === "support" && Number.isInteger(x) && !c.tp) expect(x % 10, c.s).toBeGreaterThanOrEqual(y % 10);
+    });
+    expect(inTopic("sub").length).toBeGreaterThan(30);
+  });
+  it("addition and subtraction ask the same sum in words and in symbols, and never worded numbers", () => {
+    ["add", "sub"].forEach(pk => inTopic(pk as PackId).forEach(w => w.clues.forEach(c => {
+      if (c.k === "def") expect(/^The (sum of \d[\d.]* and \d[\d.]*|difference between \d[\d.]* and \d[\d.]*)$/.test(c.s), c.s).toBe(true);
+    })));
+  });
+  it("decimal addition and subtraction belong to their own lesson topic", () => {
+    ["add", "sub"].forEach(pk => inTopic(pk as PackId).forEach(w => w.clues.forEach(c => {
+      if ((c.k === "sym" || c.k === "def") && /\./.test(c.s)) expect(c.tp, c.s).toBe("decimals-add-sub");
+    })));
+  });
+  it("division: facts, 2 and 3 digit by 1 digit, and remainders all give the right answer", () => {
+    let exact3 = 0, exact2 = 0, rem = 0;
+    inTopic("div").forEach(w => w.clues.forEach(c => {
+      let m: RegExpExecArray | null;
+      if (c.k === "sym" && (m = /^(\d+) \\div (\d+)$/.exec(c.s))) {
+        expect(+m[1] / +m[2], c.s).toBe(+w.word);
+        if (+m[2] <= 9 && +w.word >= 20 && +m[1] >= 100) exact3++;
+        else if (+m[2] <= 9 && +w.word >= 11 && +m[1] < 100) exact2++;
+      } else if (c.k === "def" && (m = /^(\d+) divided by (\d+)$/.exec(c.s))) expect(+m[1] / +m[2], c.s).toBe(+w.word);
+      else if (c.k === "def" && (m = /^The remainder when (\d+) is divided by (\d+)$/.exec(c.s))) { rem++; expect(+m[1] % +m[2], c.s).toBe(+w.word); expect(+m[1] % +m[2]).toBeGreaterThan(0); }
+      else throw new Error(`unexpected division hint: ${c.k} ${"s" in c ? c.s : ""}`);
+    }));
+    expect(exact3).toBeGreaterThan(10); expect(exact2).toBeGreaterThan(10); expect(rem).toBeGreaterThan(10);
+  });
+  it("multiplication holds products only; the turned-round facts live in Division", () => {
+    inTopic("tables").forEach(w => w.clues.forEach(c => expect(/\\div/.test("s" in c ? c.s : ""), w.word).toBe(false)));
+  });
+});
+
+describe("Key terms and Questions", () => {
+  it("every pack is on exactly one side, and the four operations are Questions", () => {
+    PACKS.forEach(p => expect(["terms", "questions"], p.id).toContain(p.side));
+    ["add", "sub", "tables", "div", "numskills", "collect"].forEach(id => expect(PACKS.find(p => p.id === id)!.side, id).toBe("questions"));
+    ["numwords", "algwords", "shapes"].forEach(id => expect(PACKS.find(p => p.id === id)!.side, id).toBe("terms"));
+  });
+  it("collecting like terms holds only questions; its language is the Algebra key terms pack", () => {
+    inTopic("collect").forEach(w => expect(w.tex, w.word).toBeTruthy());
+    expect(ALL_WORDS.filter(w => w.pack === "algwords").length).toBeGreaterThanOrEqual(11);
+  });
+});
+
+describe("Lesson topics", () => {
+  const topicsOf = (w: MathsWord, c: { tp?: string }) => (c.tp ? [c.tp] : w.tp ?? []);
+  it("every topic named on a word or a hint exists, and every topic of the unit has content", () => {
+    ALL_WORDS.forEach(w => w.clues.forEach(c => topicsOf(w, c).forEach(t => expect(LESSON_TOPICS, `${w.id}: ${t}`).toContain(t as never))));
+    LESSON_TOPICS.forEach(t => expect(ALL_WORDS.some(w => w.clues.some(c => topicsOf(w, c).includes(t))), t).toBe(true));
+  });
+  it("the whole of Year 9 Foundation Unit 1 can fill a board, and each topic keeps only its own hints", () => {
+    const unit = TOPIC_UNITS.find(u => u.id === "y9f1")!.topics.map(t => t.id);
+    expect(maxDistinct({ ...WHOLE_FILTER, topics: unit })).toBeGreaterThanOrEqual(BOARD_SIZE);
+    unit.forEach(t => {
+      const f: WordFilter = { ...WHOLE_FILTER, topics: [t] };
+      const words = eligibleWords(f);
+      expect(words.length, t).toBeGreaterThan(0);
+      words.forEach(w => {
+        const idx = pickClueIndex(w, KINDS, {}, () => 0.5, ALL_LV, [t]);
+        expect(topicsOf(w, w.clues[idx]), `${w.id} -> ${t}`).toContain(t);
+      });
+    });
+  });
+  it("choosing no topic changes nothing", () => {
+    expect(eligibleWords({ ...WHOLE_FILTER, topics: [] }).length).toBe(eligibleWords(WHOLE_FILTER).length);
+  });
+  it("a unit board holds no two questions with the same answer", () => {
+    const unit = TOPIC_UNITS[0].topics.map(t => t.id);
+    for (let s = 1; s <= 40; s++) {
+      const b = buildBoard({ ...WHOLE_FILTER, topics: unit }, mulberry32(s))!;
+      expect(new Set(b.map(key)).size).toBe(b.length);
+    }
+  });
+});
+
+describe("Place value, inequalities, BIDMAS, estimating and contexts", () => {
+  const defs = (pack: PackId) => inTopic(pack).flatMap(w => w.clues.filter(c => c.k === "def").map(c => ({ w, s: (c as { s: string }).s })));
+  const clean = (s: string) => s.replace(/[\s\u202f]/g, "");
+  it("place value hints give the value or the digit in the named column", () => {
+    const cols: Record<string, number> = { "ten thousands": 4, thousands: 3, hundreds: 2, tens: 1, units: 0, tenths: -1, hundredths: -2 };
+    let n = 0;
+    defs("numskills").forEach(({ w, s }) => {
+      let m: RegExpExecArray | null;
+      if ((m = /^The value of the (\d) in ([\d.\u202f]+)$/.exec(s))) {
+        n++;
+        const num = clean(m[2]); const [ip, fp = ""] = num.split("."); const i = ip.indexOf(m[1]) >= 0 ? ip.indexOf(m[1]) : ip.length + fp.indexOf(m[1]) + 1;
+        const exp = i < ip.length ? ip.length - 1 - i : -(i - ip.length);
+        expect(+clean(w.word), s).toBeCloseTo(+m[1] * 10 ** exp, 9);
+      } else if ((m = /^The digit in the ([a-z ]+) column of ([\d.]+)$/.exec(s))) {
+        n++;
+        const [ip, fp = ""] = m[2].split("."); const e = cols[m[1]];
+        const d = e >= 0 ? ip[ip.length - 1 - e] : fp[-e - 1];
+        expect(w.word, s).toBe(d);
+      }
+    });
+    expect(n).toBeGreaterThanOrEqual(10);
+  });
+  it("inequality symbols and the largest or smallest whole number are right", () => {
+    let n = 0;
+    inTopic("numskills").forEach(w => w.clues.forEach(c => {
+      let m: RegExpExecArray | null;
+      if (c.k === "sym" && (m = /^(-?[\d.]+) \\ \\square \\ (-?[\d.]+)$/.exec(c.s.replace(/−/g, "-")))) { n++; const x = +m[1], y = +m[2]; expect(w.word, c.s).toBe(x < y ? "<" : x > y ? ">" : "="); }
+      if (c.k === "def" && (m = /^The (largest|smallest) whole number x with x (<|>|≤|≥) (−?\d+)$/.exec(c.s))) {
+        n++; const b = +m[3].replace("−", "-");
+        const want = m[1] === "largest" ? (m[2] === "<" ? b - 1 : b) : (m[2] === ">" ? b + 1 : b);
+        expect(+w.word.replace("−", "-"), c.s).toBe(want);
+      }
+      if (c.k === "def" && (m = /^The smallest whole number greater than (−?[\d.]+)$/.exec(c.s))) { n++; expect(+w.word.replace("−", "-"), c.s).toBe(Math.floor(+m[1].replace("−", "-")) + 1); }
+    }));
+    expect(n).toBeGreaterThanOrEqual(12);
+  });
+  it("BIDMAS answers follow the order of operations", () => {
+    let n = 0;
+    inTopic("numskills").forEach(w => w.clues.forEach(c => {
+      if (c.k === "sym" && /\\times|\\div/.test(c.s) && /\(|\^|[+-]/.test(c.s) && c.tp === "ineq-bidmas") { n++; expect(ARITH(c.s), c.s).toBe(+w.word); }
+    }));
+    expect(n).toBeGreaterThanOrEqual(12);
+  });
+  it("estimates round each number to 1 s.f. first", () => {
+    let n = 0;
+    defs("numskills").forEach(({ w, s }) => {
+      const m = /^Estimate (.+) by rounding each number to 1 s\.f\.$/.exec(s);
+      if (!m) return;
+      n++;
+      const e = m[1].replace(/−/g, "-").replace(/×/g, "*").replace(/÷/g, "/").replace(/[\d.]+/g, x => roundTo(x, { sf: 1 }));
+      expect(evalExpr(e), s).toBe(+w.word);
+    });
+    expect(n).toBeGreaterThanOrEqual(8);
+  });
+  it("HCF or LCM problems: the first three are LCM, the rest HCF", () => {
+    const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+    const rows: [string, "lcm" | "hcf"][] = [["12 minutes and the other every 18", "lcm"], ["packs of 6 and rulers in packs of 8", "lcm"], ["every 10 seconds and every 15", "lcm"],
+      ["24 red and 36 blue", "hcf"], ["40 cm and 56 cm", "hcf"], ["30 boys and 45 girls", "hcf"]];
+    rows.forEach(([frag, kind]) => {
+      const r = defs("numskills").find(x => x.s.includes(frag))!;
+      expect(r, frag).toBeTruthy();
+      const [p, q] = frag.match(/\d+/g)!.map(Number);
+      expect(+r.w.word, frag).toBe(kind === "lcm" ? (p * q) / gcd(p, q) : gcd(p, q));
+      expect(r.w.clues.find(c => "s" in c && c.s === r.s)!.tp, frag).toBe("hcf-or-lcm");
+    });
   });
 });

@@ -3,12 +3,12 @@ import { emptyBingoStore, type BingoStore, type StoredWord } from "../../../api/
 import { BUILT_IN_IDS, builtInWord, type BankEdits, type Clue, type MathsWord } from "./words";
 
 const toMathsWord = (w: StoredWord): MathsWord => ({
-  id: w.id, word: w.word, ...(w.tex ? { tex: w.tex } : {}), pack: w.pack, ...(w.also?.length ? { also: w.also } : {}), lv: w.lv,
+  id: w.id, word: w.word, ...(w.tex ? { tex: w.tex } : {}), pack: w.pack, ...(w.also?.length ? { also: w.also } : {}), lv: w.lv, ...(w.tp?.length ? { tp: w.tp } : {}),
   clues: w.clues as unknown as Clue[],
 });
 
 export const toStoredWord = (w: MathsWord): StoredWord => ({
-  id: w.id, word: w.word, ...(w.tex ? { tex: w.tex } : {}), pack: w.pack, ...(w.also?.length ? { also: w.also } : {}), lv: w.lv,
+  id: w.id, word: w.word, ...(w.tex ? { tex: w.tex } : {}), pack: w.pack, ...(w.also?.length ? { also: w.also } : {}), lv: w.lv, ...(w.tp?.length ? { tp: w.tp } : {}),
   clues: JSON.parse(JSON.stringify(w.clues)),
 });
 

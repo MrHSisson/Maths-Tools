@@ -7,6 +7,7 @@ import { PicView } from "../../shared/mathsWords/Pics";
 import { ClueView, WordLabel } from "../../shared/mathsWords/ClueView";
 import { optionChip } from "../../shared/mathsWords/WordFilters";
 import { readFilter } from "../../shared/mathsWords/params";
+import type { TopicId } from "../../shared/mathsWords/topics";
 import { useBank } from "../../shared/mathsWords/customBank";
 import { BankEditor } from "../../shared/mathsWords/BankEditor";
 import { hiddenWords, originOf, resetWord } from "../../shared/mathsWords/bankEdits";
@@ -34,8 +35,9 @@ const INFO_SECTIONS: InfoSection[] = [
   {
     title: "Options", icon: "⚙️",
     content: [
-      { label: "Packs", detail: "Key term packs are mixed categories of vocabulary; unit packs are a unit's answers with hints. Pick one pack or mix several: a mixed board takes an even share from each." },
-      { label: "Unit packs", detail: "For a class that has just finished a unit: key words, answers with a hint (multiples, factor pairs, rounding, decimals, primes, HCF, LCM), times tables to 12 × 12, and collecting like terms. The board holds the answers and the class hears the hint. Untick the key term packs to play a unit on its own." },
+      { label: "Key terms and Questions", detail: "Every area has two sides. Key terms are the language: a word, and what it means. Questions are the skill: an answer on the board, and a hint that takes working out (multiples, factor pairs, rounding, the four operations, collecting like terms). Pick one pack or mix several: a mixed board takes an even share from each." },
+      { label: "Lesson topic", detail: "Optional. Pick a topic, or a whole unit, to use only what was taught in it. It narrows both the key terms and the questions you have ticked, so a topic can mix language and skill. Leave it as Any topic to use everything." },
+      { label: "Four operations", detail: "Addition, subtraction, multiplication (times tables to 12 × 12) and division each have their own pack. Two questions with the same answer, such as 5 × 6 and 3 × 10, never share a board." },
       { label: "Levels", detail: "Support is the basics, Core is what a typical class meets, Stretch is harder. Levels apply to every pack, and a word can be asked an easy way and a hard way: only the hints at the chosen levels are used." },
       { label: "Clue types", detail: "Definitions, symbols and numbers, pictures. Pictures only suits weaker readers." },
       { label: "Thinking time", detail: "An optional ring counts down on each clue and flips the word when time is up." },
@@ -93,7 +95,8 @@ export default function WordsBingo() {
   const [packs, setPacks] = useState<PackId[]>(init.packs);
   const [kinds, setKinds] = useState<ClueKind[]>(init.kinds);
   const [levels, setLevels] = useState<Level[]>(init.levels);
-  const filter: WordFilter = { packs, kinds, levels };
+  const [topics, setTopics] = useState<TopicId[]>(init.topics ?? []);
+  const filter: WordFilter = { packs, kinds, levels, topics };
   const [win, setWin] = useState<WinMode>(init.win);
   const [timer, setTimer] = useState(init.timer);
 
@@ -136,7 +139,7 @@ export default function WordsBingo() {
   }, [phase, timer, current, drawing, isRevealed, finished]);
 
   const writeUrl = (s: number) => {
-    const q = new URLSearchParams({ packs: packs.join(","), clues: kinds.join(","), levels: levels.join(","), win, timer: String(timer), seed: String(s) });
+    const q = new URLSearchParams({ packs: packs.join(","), clues: kinds.join(","), levels: levels.join(","), ...(topics.length ? { focus: topics.join(",") } : {}), win, timer: String(timer), seed: String(s) });
     window.history.replaceState(null, "", `${window.location.pathname}?${q}`);
   };
 
@@ -159,7 +162,7 @@ export default function WordsBingo() {
   const callAt = (ord: string[], index: number, prevUsed: Record<string, number[]>, prevCalls: Call[]) => {
     const id = ord[index];
     const w = board.find(b => b.id === id)!;
-    const clueIdx = pickClueIndex(w, kinds, prevUsed, Math.random, levels);
+    const clueIdx = pickClueIndex(w, kinds, prevUsed, Math.random, levels, topics);
     setDrawing(true);
     window.setTimeout(() => setDrawing(false), 650);
     setCalls([...prevCalls, { id, clueIdx }]);
@@ -227,7 +230,7 @@ export default function WordsBingo() {
       <>
         <SetupScreen
           title="Maths Words Bingo" subtitle="Choose 9 words from the board. Watch the clues."
-          filter={filter} onFilter={f => { setPacks(f.packs); setKinds(f.kinds); setLevels(f.levels); }}
+          filter={filter} onFilter={f => { setPacks(f.packs); setKinds(f.kinds); setLevels(f.levels); setTopics(f.topics ?? []); }}
           unitPacks
           available={available} needed={BOARD_SIZE}
           startLabel="Show the 25 words" onStart={() => buildNew(init.seed && !seed ? init.seed : 0)} onInfo={() => setInfo(true)}

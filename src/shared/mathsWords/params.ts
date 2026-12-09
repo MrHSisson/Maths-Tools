@@ -1,3 +1,4 @@
+import { TOPIC_IDS, type TopicId } from "./topics";
 import { PACKS, CLUE_KINDS, LEVELS, TERM_PACK_IDS, type ClueKind, type Level, type PackId, type WordFilter } from "./words";
 
 const KIND_IDS = CLUE_KINDS.map(k => k.id);
@@ -15,7 +16,9 @@ export function readFilter(allowed: PackId[] = TERM_PACK_IDS): WordFilter {
   const packs = [...list("packs"), ...list("topics")].filter(ok);
   const kinds = list("clues").filter((k): k is ClueKind => KIND_IDS.includes(k as ClueKind));
   const levels = [...list("levels"), ...list("ks").map(k => KS_TO_LEVEL[k])].filter((l): l is Level => LEVEL_IDS.includes(l as Level));
+  const topics = list("focus").filter((t): t is TopicId => TOPIC_IDS.includes(t as TopicId));
   return {
+    topics,
     packs: packs.length || q.has("packs") && list("topics").length ? packs : allowed.slice(),
     kinds: kinds.length ? kinds : KIND_IDS.slice(),
     levels: levels.length ? levels : LEVEL_IDS.slice(),
@@ -23,6 +26,6 @@ export function readFilter(allowed: PackId[] = TERM_PACK_IDS): WordFilter {
 }
 
 export function writeParams(f: WordFilter, extra: Record<string, string> = {}) {
-  const q = new URLSearchParams({ packs: f.packs.join(","), clues: f.kinds.join(","), levels: f.levels.join(","), ...extra });
+  const q = new URLSearchParams({ packs: f.packs.join(","), clues: f.kinds.join(","), levels: f.levels.join(","), ...(f.topics?.length ? { focus: f.topics.join(",") } : {}), ...extra });
   window.history.replaceState(null, "", `${window.location.pathname}?${q}`);
 }

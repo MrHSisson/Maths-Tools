@@ -1,7 +1,11 @@
 // The shared edits to the Maths Words Bingo question bank: questions added, built-in questions changed, built-in questions hidden.
 // Pure (no node or browser APIs) so the page and the server check the very same rules.
-export const bingoPackIds = ["shapes", "number", "fractions", "measures", "data", "algebra", "numwords", "numskills", "tables", "collect"] as const;
+export const bingoPackIds = ["shapes", "number", "fractions", "measures", "data", "algebra", "numwords", "algwords", "numskills", "tables", "add", "sub", "div", "collect"] as const;
 export const bingoLevels = ["support", "core", "stretch"] as const;
+export const bingoTopicIds = [
+  "place-value", "ineq-bidmas", "round-whole", "round-dp", "estimate-sf", "primes",
+  "factors-multiples", "hcf", "lcm", "hcf-or-lcm", "decimals-add-sub", "collect-terms",
+] as const;
 export type BingoPackId = typeof bingoPackIds[number];
 export type BingoLevel = typeof bingoLevels[number];
 
@@ -12,8 +16,8 @@ export const bingoPicKinds = [
 ] as const;
 
 export type StoredClue =
-  | { k: "def" | "sym"; s: string; lv?: BingoLevel }
-  | { k: "pic"; p: Record<string, string | number>; lv?: BingoLevel };
+  | { k: "def" | "sym"; s: string; lv?: BingoLevel; tp?: typeof bingoTopicIds[number] }
+  | { k: "pic"; p: Record<string, string | number>; lv?: BingoLevel; tp?: typeof bingoTopicIds[number] };
 
 export interface StoredWord {
   id: string;
@@ -22,6 +26,7 @@ export interface StoredWord {
   pack: BingoPackId;
   also?: BingoPackId[];
   lv: BingoLevel;
+  tp?: typeof bingoTopicIds[number][];
   clues: StoredClue[];
 }
 
@@ -43,6 +48,7 @@ export function isStoredClue(c: unknown): c is StoredClue {
   if (!c || typeof c !== "object") return false;
   const x = c as Record<string, unknown>;
   if (x.lv !== undefined && !oneOf(bingoLevels, x.lv)) return false;
+  if (x.tp !== undefined && !oneOf(bingoTopicIds, x.tp)) return false;
   if (x.k === "def" || x.k === "sym") return isText(x.s, 300, true);
   if (x.k !== "pic" || !x.p || typeof x.p !== "object" || Array.isArray(x.p)) return false;
   const p = x.p as Record<string, unknown>;
@@ -54,6 +60,7 @@ export function isStoredWord(w: unknown): w is StoredWord {
   const x = w as StoredWord;
   return typeof x.id === "string" && ID.test(x.id) && isText(x.word, 60, true) && (x.tex === undefined || isText(x.tex, 120, true))
     && oneOf(bingoPackIds, x.pack) && oneOf(bingoLevels, x.lv)
+    && (x.tp === undefined || (Array.isArray(x.tp) && x.tp.length <= 12 && x.tp.every(t => oneOf(bingoTopicIds, t))))
     && (x.also === undefined || (Array.isArray(x.also) && x.also.length <= 10 && x.also.every(p => oneOf(bingoPackIds, p))))
     && Array.isArray(x.clues) && x.clues.length >= 1 && x.clues.length <= 40 && x.clues.every(isStoredClue);
 }

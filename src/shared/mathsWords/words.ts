@@ -1,5 +1,6 @@
 // Maths word bank — shared by Words Bingo, Hangman and Pairs. Words, clues, packs and key stages (no React).
-import { TOPIC_WORDS, PACK_INCLUDES, TOPIC_CONFLICTS } from "./topicWords";
+import { TOPIC_WORDS, PACK_INCLUDES, TOPIC_CONFLICTS, WORD_TOPICS } from "./topicWords";
+import type { TopicId } from "./topics";
 
 // Scope: KS2 and below, plus a few easily recognisable KS3 words.
 
@@ -40,15 +41,17 @@ export type Pic =
 /** Support: the basics. Core: typical for the year. Stretch: harder, GCSE-style. One scale for every pack. */
 export type Level = "support" | "core" | "stretch";
 
+export type { TopicId };
+
 export type Clue = (
   | { k: "def"; s: string }   // plain-text definition
   | { k: "sym"; s: string }   // KaTeX: a symbol, number or notation
   | { k: "pic"; p: Pic }      // a drawn representation
-) & { lv?: Level };           // this hint's own level, if it differs from its word's
+) & { lv?: Level; tp?: TopicId };  // this hint's own level and lesson topic, if they differ from its word's
 
 export type PackId =
   | "shapes" | "number" | "fractions" | "measures" | "data" | "algebra"   // key term packs: mixed categories of vocabulary
-  | "numwords" | "numskills" | "tables" | "collect";                      // unit packs: one unit's worth of answers and hints
+  | "numwords" | "algwords" | "numskills" | "tables" | "add" | "sub" | "div" | "collect";  // unit packs: key words or questions for one area
 
 export type RawWord = Omit<MathsWord, "lv" | "also"> & { lv?: Level };
 
@@ -59,23 +62,30 @@ export interface MathsWord {
   tex?: string;       // optional KaTeX to show instead of `word` (e.g. 8x with an italic x)
   pack: PackId;       // the pack it was written for
   also?: PackId[];    // other packs that borrow it (a unit pack can use a key term)
+  tp?: TopicId[];     // the lesson topics it belongs to (a clue can set its own)
   clues: Clue[];
 }
 
+/** Key terms are the language (a word and what it means); Questions are the skill (an answer and a hint that needs working out). */
+type PackSide = "terms" | "questions";
 export type PackGroup = "terms" | "units";
 
 /** Every pack, one uniform kind of thing. Key term packs are mixed categories of vocabulary; unit packs are a unit's answers and hints (Bingo only). */
-export const PACKS: { id: PackId; name: string; blurb: string; group: PackGroup }[] = [
-  { id: "shapes", name: "Shapes & angles", blurb: "Angles, polygons, circles, 3D shapes", group: "terms" },
-  { id: "number", name: "Number & operations", blurb: "Operations, symbols, number families", group: "terms" },
-  { id: "fractions", name: "Fractions & percentages", blurb: "A half, two thirds… as bars, circles and symbols, plus percentages and decimals", group: "terms" },
-  { id: "measures", name: "Measures, time & money", blurb: "Units, clocks, time, money, temperature", group: "terms" },
-  { id: "data", name: "Data & probability", blurb: "Averages, charts, graphs, chance", group: "terms" },
-  { id: "algebra", name: "Algebra & patterns", blurb: "Letters, equations, sequences, graphs", group: "terms" },
-  { id: "numwords", name: "Number: key words", blurb: "HCF, LCM, sum and difference, primes, factors, rounding words, factor trees", group: "units" },
-  { id: "numskills", name: "Number: answers", blurb: "Answers with a hint: multiples, factor pairs, rounding, decimals, negatives, primes, HCF, LCM", group: "units" },
-  { id: "tables", name: "Times tables to 12 × 12", blurb: "Each answer appears once, so 5 × 6 and 3 × 10 never share a board", group: "units" },
-  { id: "collect", name: "Algebra: collecting like terms", blurb: "3x + 5x is 8x, plus variable, power, coefficient, term", group: "units" },
+export const PACKS: { id: PackId; name: string; blurb: string; group: PackGroup; side: PackSide }[] = [
+  { id: "shapes", name: "Shapes & angles", blurb: "Angles, polygons, circles, 3D shapes", group: "terms", side: "terms" },
+  { id: "number", name: "Number & operations", blurb: "Operations, symbols, number families", group: "terms", side: "terms" },
+  { id: "fractions", name: "Fractions & percentages", blurb: "A half, two thirds… as bars, circles and symbols, plus percentages and decimals", group: "terms", side: "terms" },
+  { id: "measures", name: "Measures, time & money", blurb: "Units, clocks, time, money, temperature", group: "terms", side: "terms" },
+  { id: "data", name: "Data & probability", blurb: "Averages, charts, graphs, chance", group: "terms", side: "terms" },
+  { id: "algebra", name: "Algebra & patterns", blurb: "Letters, equations, sequences, graphs", group: "terms", side: "terms" },
+  { id: "numwords", name: "Number: key terms", blurb: "HCF, LCM, sum and difference, primes, factors, rounding words, factor trees", group: "units", side: "terms" },
+  { id: "algwords", name: "Algebra: key terms", blurb: "Variable, power, coefficient, term, expression, equation, formula", group: "units", side: "terms" },
+  { id: "numskills", name: "Number skills", blurb: "Multiples, factor pairs, primes, HCF and LCM, rounding, ordering, place value, BIDMAS, estimating", group: "units", side: "questions" },
+  { id: "add", name: "Addition", blurb: "2 and 3 digit sums, with carrying, and decimals", group: "units", side: "questions" },
+  { id: "sub", name: "Subtraction", blurb: "2 and 3 digit differences, with exchanging, and decimals", group: "units", side: "questions" },
+  { id: "tables", name: "Multiplication", blurb: "Times tables to 12 × 12: each answer appears once, so 5 × 6 and 3 × 10 never share a board", group: "units", side: "questions" },
+  { id: "div", name: "Division", blurb: "Division facts, then 2 and 3 digit by 1 digit, and remainders", group: "units", side: "questions" },
+  { id: "collect", name: "Collecting like terms", blurb: "3x + 5x is 8x, then two letters, powers and numbers", group: "units", side: "questions" },
 ];
 export const TERM_PACK_IDS: PackId[] = PACKS.filter(p => p.group === "terms").map(p => p.id);
 
@@ -456,6 +466,7 @@ const KS4_IDS = new Set<string>([
 
 const BUILT_IN: MathsWord[] = [...RAW_WORDS, ...TOPIC_WORDS].map(w => ({
   ...w, lv: w.lv ?? (KS4_IDS.has(w.id) ? "stretch" : KS3_IDS.has(w.id) ? "core" : "support"),
+  ...(w.tp ?? WORD_TOPICS[w.id] ? { tp: w.tp ?? WORD_TOPICS[w.id] } : {}),
 }));
 export const BUILT_IN_IDS: ReadonlySet<string> = new Set(BUILT_IN.map(w => w.id));
 export const builtInWord = (id: string): MathsWord | undefined => BUILT_IN.find(w => w.id === id);
@@ -528,15 +539,15 @@ export const CONFLICTS: string[][] = [
   ["number-significant-figures", "numwords-1-sf", "numwords-2-sf", "numwords-3-sf"],
   ["number-factor", "numwords-factor-pair"],
   ["number-prime-factor", "numwords-product-of-primes"],
-  ["number-power", "collect-power"],
-  ["algebra-coefficient", "collect-coefficient"],
-  ["algebra-constant", "collect-constant"],
-  ["algebra-term", "collect-term"],
-  ["algebra-like-terms", "collect-like-terms"],
-  ["algebra-expression", "collect-expression"],
-  ["algebra-equation", "collect-equation"],
-  ["algebra-formula", "collect-formula"],
-  ["algebra-substitute", "collect-substitute"],
+  ["number-power", "algwords-power"],
+  ["algebra-coefficient", "algwords-coefficient"],
+  ["algebra-constant", "algwords-constant"],
+  ["algebra-term", "algwords-term"],
+  ["algebra-like-terms", "algwords-like-terms"],
+  ["algebra-expression", "algwords-expression"],
+  ["algebra-equation", "algwords-equation"],
+  ["algebra-formula", "algwords-formula"],
+  ["algebra-substitute", "algwords-substitute"],
   ...TOPIC_CONFLICTS,
 ];
 
@@ -570,11 +581,15 @@ export function shuffle<T>(arr: readonly T[], rng: Rng): T[] {
 const ALL_LEVELS: Level[] = ["support", "core", "stretch"];
 
 /** What a game draws from: packs (every kind alike), clue types and levels. */
-export interface WordFilter { packs: PackId[]; kinds: ClueKind[]; levels: Level[] }
+export interface WordFilter { packs: PackId[]; kinds: ClueKind[]; levels: Level[]; topics?: TopicId[] }
 
 /** The clues of a word that the filter allows: right kind, and at a chosen level (a clue without its own level takes its word's). */
-const cluesFor = (w: MathsWord, f: Pick<WordFilter, "kinds" | "levels">): Clue[] =>
-  w.clues.filter(c => f.kinds.includes(c.k) && f.levels.includes(c.lv ?? w.lv));
+const cluesFor = (w: MathsWord, f: Pick<WordFilter, "kinds" | "levels" | "topics">): Clue[] =>
+  w.clues.filter(c => f.kinds.includes(c.k) && f.levels.includes(c.lv ?? w.lv) && inTopics(w, c, f.topics));
+
+/** With no topic chosen, everything counts. With topics chosen, only clues that belong to one of them do (a clue takes its word's topics unless it names its own). */
+const inTopics = (w: MathsWord, c: Clue, topics?: TopicId[]): boolean =>
+  !topics || topics.length === 0 || (c.tp ? topics.includes(c.tp) : (w.tp ?? []).some(t => topics.includes(t)));
 
 export const eligibleWords = (f: WordFilter): MathsWord[] =>
   ALL_WORDS.filter(w => packsOf(w).some(p => f.packs.includes(p)) && cluesFor(w, f).length > 0);
@@ -613,8 +628,8 @@ export function pickWords(f: WordFilter, rng: Rng, n: number): MathsWord[] | nul
 }
 
 /** Pick a clue index for a word, preferring clues not yet used for it. */
-export function pickClueIndex(w: MathsWord, kinds: ClueKind[], used: Record<string, number[]>, rng: Rng, levels: Level[] = ALL_LEVELS): number {
-  const all = w.clues.map((c, i) => (kinds.includes(c.k) && levels.includes(c.lv ?? w.lv) ? i : -1)).filter(i => i >= 0);
+export function pickClueIndex(w: MathsWord, kinds: ClueKind[], used: Record<string, number[]>, rng: Rng, levels: Level[] = ALL_LEVELS, topics?: TopicId[]): number {
+  const all = w.clues.map((c, i) => (kinds.includes(c.k) && levels.includes(c.lv ?? w.lv) && inTopics(w, c, topics) ? i : -1)).filter(i => i >= 0);
   const seen = used[w.id] ?? [];
   const fresh = all.filter(i => !seen.includes(i));
   const from = fresh.length > 0 ? fresh : all;

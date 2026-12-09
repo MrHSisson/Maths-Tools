@@ -5,6 +5,7 @@ import { MathRenderer } from "../components/MathRenderer";
 import { PicView } from "./Pics";
 import { newWordId, originOf, removeWord, resetWord, saveWord, toStoredWord } from "./bankEdits";
 import { saveBank } from "./customBank";
+import { TOPIC_UNITS, type TopicId } from "./topics";
 import { ALL_WORDS, LEVELS, PACKS, type Level, type MathsWord, type PackId, type Pic } from "./words";
 
 const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:border-sky-500";
@@ -28,6 +29,7 @@ export function BankEditor({ initial, store, defaultPack, onClose }: { initial: 
   const [tex, setTex] = useState(start.tex ?? "");
   const [pack, setPack] = useState<PackId>(start.pack);
   const [lv, setLv] = useState<Level>(start.lv);
+  const [topic, setTopic] = useState<TopicId | "">(start.tp?.[0] ?? "");
   const [clues, setClues] = useState<StoredClue[]>(start.clues);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -52,7 +54,7 @@ export function BankEditor({ initial, store, defaultPack, onClose }: { initial: 
   const save = () => {
     const w: StoredWord = {
       id: start.id || newWordId(pack, word, [...store.words.map(x => x.id), ...ALL_WORDS.map(x => x.id)]),
-      word: word.trim(), ...(tex.trim() ? { tex: tex.trim() } : {}), pack, lv, ...(start.also?.length ? { also: start.also } : {}),
+      word: word.trim(), ...(tex.trim() ? { tex: tex.trim() } : {}), pack, lv, ...(topic ? { tp: [topic] } : {}), ...(start.also?.length ? { also: start.also } : {}),
       clues: clues.map(c => (c.k === "pic" ? c : { ...c, s: c.s.trim() })),
     };
     if (!isStoredWord(w)) { setError("That question is not valid. Check the answer and hints."); return; }
@@ -86,7 +88,16 @@ export function BankEditor({ initial, store, defaultPack, onClose }: { initial: 
             <div>
               <label className={label} htmlFor="be-pack">Pack</label>
               <select id="be-pack" className={field} value={pack} onChange={e => setPack(e.target.value as PackId)}>
-                {PACKS.map(p => <option key={p.id} value={p.id}>{p.group === "units" ? "Unit: " : "Key terms: "}{p.name}</option>)}
+                {PACKS.map(p => <option key={p.id} value={p.id}>{p.side === "terms" ? "Key terms: " : "Questions: "}{p.name}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className={label} htmlFor="be-topic">Lesson topic (optional)</label>
+              <select id="be-topic" className={field} value={topic} onChange={e => setTopic(e.target.value as TopicId | "")}>
+                <option value="">None</option>
+                {TOPIC_UNITS.map(u => (
+                  <optgroup key={u.id} label={u.name}>{u.topics.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}</optgroup>
+                ))}
               </select>
             </div>
             <div>
