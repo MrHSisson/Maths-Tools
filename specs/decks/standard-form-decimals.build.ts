@@ -200,11 +200,11 @@ function scaleSet(key: string, title: string, inputs: [string, number][], brief:
   }), brief);
 }
 
-function bookSet(key: string, title: string, inputs: Calculation[], instruction: string) {
+function bookSet(key: string, title: string, inputs: Calculation[], instruction: string, cols = 2) {
   return S.bookWork("sfd-" + key, inputs.map((input, i) => {
     const { prompt, answer, working } = calculation(input);
     return q(key + "-" + i, prompt, answer, working);
-  }), 2, instruction, title + " book work");
+  }), cols, instruction, title + " book work");
 }
 
 /** Book work: three sets of eight (multiply, divide, then a mix of both), each closing its section. Fresh questions, none repeated from the whiteboard sets. */
@@ -212,13 +212,13 @@ const bookSets = {
   multiply: bookSet("bk-multiply", "Multiplying", [
       ["multiply", "2.5", 3, "4", 2], ["multiply", "1.8", 5, "2.5", 2], ["multiply", "5.2", 6, "1.75", 3],
       ["multiply", "3.5", -2, "2.6", 5], ["multiply", "6.4", 4, "2.5", -6], ["multiply", "9.5", 4, "2", -2],
-      ["multiply", "8.3", -3, "2", -2], ["multiply", "3.4", -3, "2.5", -4],
-    ], "Copy into your book. Calculate and give each answer in standard form."),
+      ["multiply", "8.3", -3, "2", -2], ["multiply", "3.4", -3, "2.5", -4], ["multiply", "6.5", 3, "1.2", -5],
+    ], "Copy into your book. Calculate and give each answer in standard form.", 3),
   divide: bookSet("bk-divide", "Dividing", [
       ["divide", "9.6", 7, "1.2", 3], ["divide", "5.4", 5, "1.8", 2], ["divide", "9.9", 4, "4.5", -1],
       ["divide", "4.5", -3, "1.8", 4], ["divide", "7.8", 2, "1.2", -3], ["divide", "2.1", 6, "8.4", 2],
-      ["divide", "3.9", -5, "6.5", -2], ["divide", "2.6", -2, "1.6", 3],
-    ], "Copy into your book. Calculate and give each answer in standard form."),
+      ["divide", "3.9", -5, "6.5", -2], ["divide", "2.6", -2, "1.6", 3], ["divide", "1.9", 3, "3.8", 5],
+    ], "Copy into your book. Calculate and give each answer in standard form.", 3),
   mixed: bookSet("bk-mixed", "Multiply or divide?", [
       ["multiply", "1.6", 3, "2.5", 4], ["divide", "8.4", 5, "2.1", 2],
       ["multiply", "6.5", -4, "2.2", 2], ["divide", "1.8", 3, "7.2", 5],
