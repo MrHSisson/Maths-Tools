@@ -1,6 +1,6 @@
 // Maths word bank — shared by Words Bingo, Hangman and Pairs. Words, clues, packs and key stages (no React).
 import { TOPIC_WORDS, PACK_INCLUDES, TOPIC_CONFLICTS, WORD_TOPICS } from "./topicWords";
-import type { TopicId } from "./topics";
+import type { TopicId, TopicPick } from "./topics";
 
 // Scope: KS2 and below, plus a few easily recognisable KS3 words.
 
@@ -581,15 +581,18 @@ export function shuffle<T>(arr: readonly T[], rng: Rng): T[] {
 const ALL_LEVELS: Level[] = ["support", "core", "stretch"];
 
 /** What a game draws from: packs (every kind alike), clue types and levels. */
-export interface WordFilter { packs: PackId[]; kinds: ClueKind[]; levels: Level[]; topics?: TopicId[] }
+export interface WordFilter { packs: PackId[]; kinds: ClueKind[]; levels: Level[]; topics?: TopicPick[] }
 
 /** The clues of a word that the filter allows: right kind, and at a chosen level (a clue without its own level takes its word's). */
 const cluesFor = (w: MathsWord, f: Pick<WordFilter, "kinds" | "levels" | "topics">): Clue[] =>
   w.clues.filter(c => f.kinds.includes(c.k) && f.levels.includes(c.lv ?? w.lv) && inTopics(w, c, f.topics));
 
 /** With no topic chosen, everything counts. With topics chosen, only clues that belong to one of them do (a clue takes its word's topics unless it names its own). */
-const inTopics = (w: MathsWord, c: Clue, topics?: TopicId[]): boolean =>
-  !topics || topics.length === 0 || (c.tp ? topics.includes(c.tp) : (w.tp ?? []).some(t => topics.includes(t)));
+const inTopics = (w: MathsWord, c: Clue, topics?: TopicPick[]): boolean => {
+  if (!topics || topics.length === 0) return true;
+  const side = PACKS.find(p => p.id === w.pack)?.side ?? "terms";
+  return topics.some(p => p.sides.includes(side) && (c.tp ? c.tp === p.id : (w.tp ?? []).includes(p.id)));
+};
 
 export const eligibleWords = (f: WordFilter): MathsWord[] =>
   ALL_WORDS.filter(w => packsOf(w).some(p => f.packs.includes(p)) && cluesFor(w, f).length > 0);
@@ -628,7 +631,7 @@ export function pickWords(f: WordFilter, rng: Rng, n: number): MathsWord[] | nul
 }
 
 /** Pick a clue index for a word, preferring clues not yet used for it. */
-export function pickClueIndex(w: MathsWord, kinds: ClueKind[], used: Record<string, number[]>, rng: Rng, levels: Level[] = ALL_LEVELS, topics?: TopicId[]): number {
+export function pickClueIndex(w: MathsWord, kinds: ClueKind[], used: Record<string, number[]>, rng: Rng, levels: Level[] = ALL_LEVELS, topics?: TopicPick[]): number {
   const all = w.clues.map((c, i) => (kinds.includes(c.k) && levels.includes(c.lv ?? w.lv) && inTopics(w, c, topics) ? i : -1)).filter(i => i >= 0);
   const seen = used[w.id] ?? [];
   const fresh = all.filter(i => !seen.includes(i));

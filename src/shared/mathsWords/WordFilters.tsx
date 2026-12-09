@@ -1,7 +1,7 @@
 import { PACKS, CLUE_KINDS, LEVELS, ALL_WORDS, type WordFilter, type PackId, type Level, type ClueKind } from "./words";
 import { useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
-import { TOPIC_UNITS, type TopicId } from "./topics";
+import { TOPIC_UNITS, type TopicId, type TopicPick, type TopicSide } from "./topics";
 import { AREAS, type Subtopic } from "./areas";
 
 const chip = (on: boolean) =>
@@ -113,36 +113,87 @@ function AreaRow({ area, filter, onChange }: FilterProps & { area: typeof AREAS[
   );
 }
 
-/** The units of lesson topics that have at least one hint, each opening into topics you tick. A topic narrows whatever is ticked above. */
+/** Which sides each lesson topic has: a topic with no questions yet only offers Key terms. */
+function topicSides(): Map<TopicId, Set<TopicSide>> {
+  const m = new Map<TopicId, Set<TopicSide>>();
+  ALL_WORDS.forEach(w => {
+    const side = PACKS.find(p => p.id === w.pack)?.side ?? "terms";
+    w.clues.forEach(c => (c.tp ? [c.tp] : w.tp ?? []).forEach(t => m.set(t, (m.get(t) ?? new Set()).add(side))));
+  });
+  return m;
+}
+
+const SIDE_LABEL: Record<TopicSide, string> = { terms: "Key terms", questions: "Questions" };
+
+/** One side of a set of topics: on when every topic that has this side includes it, dashed when only some do. */
+function TopicSidePill({ side, ids, have, filter, onChange }: FilterProps & { side: TopicSide; ids: TopicId[]; have: Map<TopicId, Set<TopicSide>> }) {
+  const mine = ids.filter(id => have.get(id)?.has(side));
+  if (mine.length === 0) return <span className="px-2 text-sm text-slate-400">no {SIDE_LABEL[side].toLowerCase()} yet</span>;
+  const picks = filter.topics ?? [];
+  const n = mine.filter(id => picks.find(p => p.id === id)?.sides.includes(side)).length;
+  const all = n === mine.length;
+  const set = (on: boolean): TopicPick[] => {
+    const rest = picks.filter(p => !mine.includes(p.id));
+    const changed = mine.flatMap(id => {
+      const had = picks.find(p => p.id === id)?.sides ?? [];
+      const sides = on ? [...new Set([...had, side])] : had.filter(x => x !== side);
+      return sides.length ? [{ id, sides } as TopicPick] : [];
+    });
+    return [...rest, ...changed];
+  };
+  return (
+    <button aria-pressed={all} onClick={() => onChange({ ...filter, topics: set(!all) })} className={`${pillBtn} ${all ? pillOn : n > 0 ? pillSome : pillOff}`}>
+      {SIDE_LABEL[side]}
+    </button>
+  );
+}
+
+function TopicSidePills({ ids, have, filter, onChange }: FilterProps & { ids: TopicId[]; have: Map<TopicId, Set<TopicSide>> }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <TopicSidePill side="terms" ids={ids} have={have} filter={filter} onChange={onChange} />
+      <TopicSidePill side="questions" ids={ids} have={have} filter={filter} onChange={onChange} />
+    </div>
+  );
+}
+
+/** Lesson units open into topics, the same way areas open into subtopics, and every row has Key terms and Questions. A topic narrows whatever is ticked above. */
 function LessonTopics({ filter, onChange }: FilterProps) {
-  const have = new Set<TopicId>();
-  ALL_WORDS.forEach(w => { (w.tp ?? []).forEach(t => have.add(t)); w.clues.forEach(c => c.tp && have.add(c.tp)); });
-  const chosen = filter.topics ?? [];
-  const [open, setOpen] = useState<string[]>(() => TOPIC_UNITS.filter(u => u.topics.some(t => chosen.includes(t.id))).map(u => u.id));
+  const have = topicSides();
+  const picks = filter.topics ?? [];
+  const [open, setOpen] = useState<string[]>(() => TOPIC_UNITS.filter(u => u.topics.some(t => picks.some(p => p.id === t.id))).map(u => u.id));
   return (
     <div className="divide-y divide-slate-100">
       {TOPIC_UNITS.map(u => {
-        const ids = u.topics.map(t => t.id).filter(t => have.has(t));
-        if (ids.length === 0) return null;
+        const topics = u.topics.filter(t => have.has(t.id));
+        if (topics.length === 0) return null;
+        const ids = topics.map(t => t.id);
         const isOpen = open.includes(u.id);
-        const picked = ids.filter(t => chosen.includes(t)).length;
-        const all = picked === ids.length;
+        const chosen = ids.filter(id => picks.some(p => p.id === id)).length;
+        // A unit with one topic has nothing to open: it is just a row with its two buttons.
+        if (topics.length === 1) {
+          return (
+            <div key={u.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+              <div className="min-h-[40px] flex flex-col justify-center pl-7"><span className="font-semibold text-slate-900">{u.name}</span></div>
+              <TopicSidePills ids={ids} have={have} filter={filter} onChange={onChange} />
+            </div>
+          );
+        }
         return (
           <div key={u.id} className="py-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <Chevron open={isOpen} label={u.name} onClick={() => setOpen(isOpen ? open.filter(x => x !== u.id) : [...open, u.id])}>
-                <span>{u.name}</span><span className="text-sm font-normal text-slate-500">{picked} of {ids.length} chosen</span>
+                <span>{u.name}</span><span className="text-sm font-normal text-slate-500">{chosen} of {ids.length} chosen</span>
               </Chevron>
-              <button aria-pressed={all} className={`${pillBtn} ${all ? pillOn : picked > 0 ? pillSome : pillOff}`}
-                onClick={() => onChange({ ...filter, topics: all ? chosen.filter(t => !ids.includes(t)) : [...new Set([...chosen, ...ids])] })}>
-                Whole unit
-              </button>
+              <TopicSidePills ids={ids} have={have} filter={filter} onChange={onChange} />
             </div>
             {isOpen && (
-              <div className="mt-1 ml-3 border-l border-slate-200 pl-4 flex flex-wrap gap-2 py-2">
-                {u.topics.filter(t => have.has(t.id)).map(t => (
-                  <button key={t.id} aria-pressed={chosen.includes(t.id)} className={`${pillBtn} ${chosen.includes(t.id) ? pillOn : pillOff}`}
-                    onClick={() => onChange({ ...filter, topics: toggle<TopicId>(chosen, t.id) })}>{t.name}</button>
+              <div className="mt-1 ml-3 border-l border-slate-200 pl-4 divide-y divide-slate-100">
+                {topics.map(t => (
+                  <div key={t.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                    <span className="min-h-[40px] flex items-center font-semibold text-slate-900">{t.name}</span>
+                    <TopicSidePills ids={[t.id]} have={have} filter={filter} onChange={onChange} />
+                  </div>
                 ))}
               </div>
             )}
@@ -185,7 +236,7 @@ export function TopicsSection({ filter, onChange, unitPacks }: FilterProps & { u
           <h2 className="font-semibold text-slate-900">Lesson topic</h2>
           <button className={miniBtn} onClick={() => onChange({ ...filter, topics: [] })}>Any topic</button>
         </div>
-        <p className="text-sm text-slate-500 mb-2">Optional. Pick what was taught and only its words and hints are used, from what is ticked above.</p>
+        <p className="text-sm text-slate-500 mb-2">Optional. Open a unit and pick what was taught, with Key terms, Questions or both. Only those words and hints are used, from what is ticked above.</p>
         <LessonTopics filter={filter} onChange={onChange} />
       </div>
     </div>

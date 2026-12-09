@@ -7,6 +7,10 @@ export type TopicId =
   | "factors-multiples" | "hcf" | "lcm" | "hcf-or-lcm" | "decimals-add-sub"
   | "collect-terms";
 
+/** A chosen topic, and which sides of it: Key terms (the language), Questions (the skill), or both. Never empty. */
+export type TopicSide = "terms" | "questions";
+export interface TopicPick { id: TopicId; sides: TopicSide[] }
+
 interface TopicUnit { id: string; name: string; topics: { id: TopicId; name: string }[] }
 
 export const TOPIC_UNITS: TopicUnit[] = [

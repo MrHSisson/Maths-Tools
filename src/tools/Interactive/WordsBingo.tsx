@@ -6,8 +6,8 @@ import { PAGE_BG } from "../../shared/colors";
 import { PicView } from "../../shared/mathsWords/Pics";
 import { ClueView, WordLabel } from "../../shared/mathsWords/ClueView";
 import { optionChip } from "../../shared/mathsWords/WordFilters";
-import { readFilter } from "../../shared/mathsWords/params";
-import type { TopicId } from "../../shared/mathsWords/topics";
+import { readFilter, writeFocus } from "../../shared/mathsWords/params";
+import type { TopicPick } from "../../shared/mathsWords/topics";
 import { useBank } from "../../shared/mathsWords/customBank";
 import { BankEditor } from "../../shared/mathsWords/BankEditor";
 import { hiddenWords, originOf, resetWord } from "../../shared/mathsWords/bankEdits";
@@ -95,7 +95,7 @@ export default function WordsBingo() {
   const [packs, setPacks] = useState<PackId[]>(init.packs);
   const [kinds, setKinds] = useState<ClueKind[]>(init.kinds);
   const [levels, setLevels] = useState<Level[]>(init.levels);
-  const [topics, setTopics] = useState<TopicId[]>(init.topics ?? []);
+  const [topics, setTopics] = useState<TopicPick[]>(init.topics ?? []);
   const filter: WordFilter = { packs, kinds, levels, topics };
   const [win, setWin] = useState<WinMode>(init.win);
   const [timer, setTimer] = useState(init.timer);
@@ -139,7 +139,7 @@ export default function WordsBingo() {
   }, [phase, timer, current, drawing, isRevealed, finished]);
 
   const writeUrl = (s: number) => {
-    const q = new URLSearchParams({ packs: packs.join(","), clues: kinds.join(","), levels: levels.join(","), ...(topics.length ? { focus: topics.join(",") } : {}), win, timer: String(timer), seed: String(s) });
+    const q = new URLSearchParams({ packs: packs.join(","), clues: kinds.join(","), levels: levels.join(","), ...(topics.length ? { focus: writeFocus(topics) } : {}), win, timer: String(timer), seed: String(s) });
     window.history.replaceState(null, "", `${window.location.pathname}?${q}`);
   };
 

@@ -8,6 +8,7 @@ import {
   type ClueKind, type Level, type MathsWord, type PackId, type WordFilter,
 } from "../shared/mathsWords/words";
 import { TOPIC_IDS as LESSON_TOPICS, TOPIC_UNITS } from "../shared/mathsWords/topics";
+import type { TopicPick } from "../shared/mathsWords/topics";
 import { AREAS } from "../shared/mathsWords/areas";
 import { PicView } from "../shared/mathsWords/Pics";
 import { BOARD_SIZE, buildBoard, swapWord } from "../tools/Interactive/WordsBingoData";
@@ -264,6 +265,7 @@ describe("Topic sets: every answer matches its hint", () => {
 
 const ARITH = (s: string) => evalExpr(s.replace(/\\times/g, "*").replace(/\\div/g, "/"));
 const WHOLE_FILTER = only(...PACKS.map(p => p.id));
+const both = (id: string): TopicPick => ({ id: id as TopicPick["id"], sides: ["terms", "questions"] });
 const digits = (n: number) => String(Math.abs(n)).length;
 
 describe("Four operations", () => {
@@ -340,13 +342,13 @@ describe("Lesson topics", () => {
   });
   it("the whole of Year 9 Foundation Unit 1 can fill a board, and each topic keeps only its own hints", () => {
     const unit = TOPIC_UNITS.find(u => u.id === "y9f1")!.topics.map(t => t.id);
-    expect(maxDistinct({ ...WHOLE_FILTER, topics: unit })).toBeGreaterThanOrEqual(BOARD_SIZE);
+    expect(maxDistinct({ ...WHOLE_FILTER, topics: unit.map(both) })).toBeGreaterThanOrEqual(BOARD_SIZE);
     unit.forEach(t => {
-      const f: WordFilter = { ...WHOLE_FILTER, topics: [t] };
+      const f: WordFilter = { ...WHOLE_FILTER, topics: [both(t)] };
       const words = eligibleWords(f);
       expect(words.length, t).toBeGreaterThan(0);
       words.forEach(w => {
-        const idx = pickClueIndex(w, KINDS, {}, () => 0.5, ALL_LV, [t]);
+        const idx = pickClueIndex(w, KINDS, {}, () => 0.5, ALL_LV, [both(t)]);
         expect(topicsOf(w, w.clues[idx]), `${w.id} -> ${t}`).toContain(t);
       });
     });
@@ -354,10 +356,23 @@ describe("Lesson topics", () => {
   it("choosing no topic changes nothing", () => {
     expect(eligibleWords({ ...WHOLE_FILTER, topics: [] }).length).toBe(eligibleWords(WHOLE_FILTER).length);
   });
+  it("a topic can be taken as Key terms only or Questions only", () => {
+    const side = (w: MathsWord) => PACKS.find(p => p.id === w.pack)!.side;
+    (["terms", "questions"] as const).forEach(sd => {
+      LESSON_TOPICS.forEach(t => {
+        const words = eligibleWords({ ...WHOLE_FILTER, topics: [{ id: t, sides: [sd] }] });
+        words.forEach(w => expect(side(w), `${t}: ${w.id}`).toBe(sd));
+      });
+    });
+    // primes has both language and skill; the two sides together are everything, with nothing in both
+    const n = (sides: ("terms" | "questions")[]) => eligibleWords({ ...WHOLE_FILTER, topics: [{ id: "primes", sides }] }).length;
+    expect(n(["terms"])).toBeGreaterThan(0); expect(n(["questions"])).toBeGreaterThan(0);
+    expect(n(["terms", "questions"])).toBe(n(["terms"]) + n(["questions"]));
+  });
   it("a unit board holds no two questions with the same answer", () => {
     const unit = TOPIC_UNITS[0].topics.map(t => t.id);
     for (let s = 1; s <= 40; s++) {
-      const b = buildBoard({ ...WHOLE_FILTER, topics: unit }, mulberry32(s))!;
+      const b = buildBoard({ ...WHOLE_FILTER, topics: unit.map(both) }, mulberry32(s))!;
       expect(new Set(b.map(key)).size).toBe(b.length);
     }
   });
