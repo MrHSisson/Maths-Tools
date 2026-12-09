@@ -220,6 +220,7 @@
    "tests": true,
    "about": true,
    "decks": [
+    "standard-form-decimals",
     "standard-form-mul-div",
     "standard-form"
    ],

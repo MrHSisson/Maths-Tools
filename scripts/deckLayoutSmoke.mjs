@@ -109,6 +109,7 @@ try {
     const items = slides[s - 1].els.find((e) => e.kind === "questions")?.items?.length ?? 0;
     for (let q = 0; q < items; q++) {
       if (q > 0) { if (!(await press(page, /next question/i))) break; await page.waitForTimeout(500); judge(await page.evaluate(measure), `${at}, question ${q + 1}`); }
+      if (await press(page, /^show answer$/i)) { await page.waitForTimeout(400); judge(await page.evaluate(measure), `${at}, question ${q + 1} with the answer shown`); }   // the quick answer under the question
       if (await press(page, /show working/i)) { await page.waitForTimeout(1000); judge(await page.evaluate(measure), `${at}, question ${q + 1} with the working open`); }
     }
     // a grid or book activity with its answers shown (a long answer can overflow its cell)
