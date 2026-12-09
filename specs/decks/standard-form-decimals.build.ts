@@ -203,10 +203,12 @@ function scaleSet(key: string, title: string, inputs: [string, number][], brief:
 function bookSet(key: string, title: string, inputs: Calculation[], instruction: string, cols = 2) {
   return S.bookWork("sfd-" + key, inputs.map((input, i) => {
     const { prompt, answer, working } = calculation(input);
-    // Two lines ((a × 10^m) then × (b × 10^n)), right-aligned like a column sum, so each line can be set about twice as large in a three-column grid.
+    // Two lines ((a × 10^m) then × (b × 10^n)), right-aligned like a column sum with the operator hanging to the left, so each line can be set about twice as large in a three-column grid.
     const [first, second] = prompt.split(/(?<=\))(?=\\(?:times|div)\()/);
+    const sign = second.startsWith("\\times") ? "\\times" : "\\div";
     const made = q(key + "-" + i, prompt, answer, working);
-    return { ...made, question: ["$\\begin{array}{r}" + first + "\\\\" + second + "\\end{array}$"] };
+    // the operator hangs to the left of the second number, so the two numbers sit directly above one another
+    return { ...made, question: ["$\\begin{array}{rr} & " + first + "\\\\" + sign + " & " + second.slice(sign.length) + "\\end{array}$"] };
   }), cols, instruction, title + " book work");
 }
 
