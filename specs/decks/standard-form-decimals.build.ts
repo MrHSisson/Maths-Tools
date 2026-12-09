@@ -224,7 +224,8 @@ const bookSets = {
       ["multiply", "6.5", -4, "2.2", 2], ["divide", "1.8", 3, "7.2", 5],
       ["multiply", "5.4", 6, "3.5", -2], ["divide", "6.4", -3, "1.6", -1],
       ["multiply", "4.6", 5, "2.5", -3], ["divide", "7.2", 4, "4.5", -2],
-    ], "Copy into your book. Calculate and give each answer in standard form."),
+      ["multiply", "3.8", -3, "2.5", 5],
+    ], "Copy into your book. Calculate and give each answer in standard form.", 3),
 };
 
 function retrieval() {
