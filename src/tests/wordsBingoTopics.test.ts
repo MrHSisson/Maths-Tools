@@ -4,19 +4,19 @@ import katex from "katex";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
 import {
-  ALL_WORDS, CONFLICTS, TOPICS, mulberry32, maxDistinct, topicsOf, eligibleWords, groupMates,
-  type ClueKind, type MathsWord, type PackId, type TopicId, type Ks, type WordFilter,
+  ALL_WORDS, CONFLICTS, PACKS, TERM_PACK_IDS, mulberry32, maxDistinct, packsOf, eligibleWords, groupMates, pickClueIndex,
+  type ClueKind, type Level, type MathsWord, type PackId, type WordFilter,
 } from "../shared/mathsWords/words";
 import { PicView } from "../shared/mathsWords/Pics";
 import { BOARD_SIZE, buildBoard, swapWord } from "../tools/Interactive/WordsBingoData";
 
 const KINDS: ClueKind[] = ["def", "sym", "pic"];
-const ALL_KS: Ks[] = [2, 3, 4];
-const only = (...topics: TopicId[]): WordFilter => ({ packs: [], kinds: KINDS, ks: ALL_KS, topics });
-const TOPIC_IDS = TOPICS.map(t => t.id);
+const ALL_LV: Level[] = ["support", "core", "stretch"];
+const only = (...packs: PackId[]): WordFilter => ({ packs, kinds: KINDS, levels: ALL_LV });
+const TOPIC_IDS = PACKS.filter(p => p.group === "units").map(p => p.id);
 const key = (w: MathsWord) => w.word.toLowerCase().replace(/\s+/g, "");
 const strip = (s: string) => s.replace(/\s+/g, "");
-const inTopic = (t: TopicId) => ALL_WORDS.filter(w => topicsOf(w).includes(t));
+const inTopic = (t: PackId) => ALL_WORDS.filter(w => packsOf(w).includes(t));
 const evalExpr = (s: string, vars: Record<string, number> = {}): number =>
   new Function(...Object.keys(vars), `return (${s.replace(/−/g, "-").replace(/²/g, "**2").replace(/\^(\d)/g, "**$1").replace(/(\d|[a-z])(?=[a-z])/g, "$1*")});`)(...Object.values(vars));
 
@@ -44,13 +44,29 @@ describe("Topic sets: the bank", () => {
       expect(maxDistinct(only(t)), t).toBeGreaterThanOrEqual(BOARD_SIZE);
     });
   });
-  it("topic words are only reachable through their topic set (never in a pack, Hangman or Pairs)", () => {
-    const packsOnly: WordFilter = { packs: ["shapes", "number", "fractions", "measures", "data", "algebra"] as PackId[], kinds: KINDS, ks: ALL_KS };
-    eligibleWords(packsOnly).forEach(w => expect(w.pack, w.id).not.toBe("topic"));
+  it("unit words are never offered by the key term packs (so never in Hangman or Pairs)", () => {
+    eligibleWords(only(...TERM_PACK_IDS)).forEach(w => expect(TOPIC_IDS, w.id).not.toContain(w.pack));
   });
-  it("topic sets ignore the level", () => {
-    const f = (ks: Ks[]): WordFilter => ({ ...only("tables"), ks });
-    expect(eligibleWords(f([2])).length).toBe(eligibleWords(f([4])).length);
+  it("levels work the same in a unit pack: the 11 and 12 tables are Stretch only, and a level hides the other hints", () => {
+    const f = (levels: Level[]): WordFilter => ({ ...only("tables"), levels });
+    const has = (levels: Level[], word: string) => eligibleWords(f(levels)).some(w => w.word === word);
+    expect(has(["support"], "144")).toBe(false);
+    expect(has(["stretch"], "144")).toBe(true);
+    expect(has(["support"], "12")).toBe(true);
+    const w12 = ALL_WORDS.find(w => w.id === "tables-12")!;
+    for (let i = 0; i < 30; i++) expect(w12.clues[pickClueIndex(w12, KINDS, {}, mulberry32(i), ["support"])].lv).toBe("support");
+  });
+  it("every unit pack has hints at more than one level, and none are untagged", () => {
+    TOPIC_IDS.forEach(t => {
+      const lv = new Set(inTopic(t).flatMap(w => w.clues.map(c => c.lv ?? w.lv)));
+      expect(lv.size, t).toBeGreaterThanOrEqual(2);
+    });
+  });
+  it("times tables have no worded hints (3 multiplied by 4, never three times four)", () => {
+    inTopic("tables").forEach(w => w.clues.forEach(c => { if (c.k === "def") expect(/^\d+ multiplied by \d+$/.test(c.s), c.s).toBe(true); }));
+  });
+  it("sum and difference come with their parts", () => {
+    ["addend", "sum", "minuend", "subtrahend", "difference"].forEach(id => expect(ALL_WORDS.some(w => w.id === `numwords-${id}`), id).toBe(true));
   });
   it("every borrowed main-bank word exists", () => {
     const ids = new Set(ALL_WORDS.map(w => w.id));
@@ -68,7 +84,7 @@ describe("Topic sets: the bank", () => {
   it("every answer is ONE word within a topic set (an answer is never asked by two words)", () => {
     TOPIC_IDS.forEach(t => {
       const seen = new Set<string>();
-      ALL_WORDS.filter(w => w.topic === t).forEach(w => { expect(seen.has(key(w)), `${t}: ${w.word}`).toBe(false); seen.add(key(w)); });
+      ALL_WORDS.filter(w => w.pack === t).forEach(w => { expect(seen.has(key(w)), `${t}: ${w.word}`).toBe(false); seen.add(key(w)); });
     });
   });
 });
@@ -91,7 +107,7 @@ describe("Topic sets: boards", () => {
   it("mixed topic sets share the board fairly, and a swap stays in its set where it can", () => {
     const f = only("tables", "collect");
     const b = buildBoard(f, mulberry32(9))!;
-    const n = b.filter(w => topicsOf(w).includes("tables")).length;
+    const n = b.filter(w => packsOf(w).includes("tables")).length;
     expect(Math.abs(n - (BOARD_SIZE - n))).toBeLessThanOrEqual(2);
     const cycled = new Set<string>();
     let cur = b;

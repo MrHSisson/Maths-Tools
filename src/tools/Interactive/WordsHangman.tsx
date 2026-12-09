@@ -25,7 +25,7 @@ const INFO_SECTIONS: InfoSection[] = [
   {
     title: "Options", icon: "⚙️",
     content: [
-      { label: "Topics, level and clues", detail: "Choose the packs, key stages (KS2 / KS3 / KS4) and clue types the words come from." },
+      { label: "Topics, level and clues", detail: "Choose the packs, levels (Support / Core / Stretch) and clue types the words come from." },
       { label: "Balloons", detail: "More balloons means more mistakes allowed." },
       { label: "Long words", detail: "Words with more than 15 letters are left out so a round never drags." },
     ],
@@ -116,9 +116,9 @@ export default function WordsHangman() {
 
   const startWord = useCallback((w: MathsWord) => {
     setWord(w); setGuessed([]); setExtraWrong(0);
-    const eligible = w.clues.map((c, i) => (filter.kinds.includes(c.k) ? i : -1)).filter(i => i >= 0);
+    const eligible = w.clues.map((c, i) => (filter.kinds.includes(c.k) && filter.levels.includes(c.lv ?? w.lv) ? i : -1)).filter(i => i >= 0);
     setClueIdx(eligible[Math.floor(Math.random() * eligible.length)]);
-  }, [filter.kinds]);
+  }, [filter.kinds, filter.levels]);
 
   const nextWord = () => {
     let q = queue;
@@ -157,7 +157,7 @@ export default function WordsHangman() {
     return () => window.removeEventListener("keydown", h);
   }, [playing, guess]);
 
-  const otherClues = word ? word.clues.map((c, i) => (filter.kinds.includes(c.k) ? i : -1)).filter(i => i >= 0) : [];
+  const otherClues = word ? word.clues.map((c, i) => (filter.kinds.includes(c.k) && filter.levels.includes(c.lv ?? word.lv) ? i : -1)).filter(i => i >= 0) : [];
   const anotherClue = () => {
     const at = otherClues.indexOf(clueIdx);
     setClueIdx(otherClues[(at + 1) % otherClues.length]);

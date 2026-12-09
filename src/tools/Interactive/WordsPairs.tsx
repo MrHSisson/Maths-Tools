@@ -27,7 +27,7 @@ const INFO_SECTIONS: InfoSection[] = [
     title: "Fair play", icon: "⚖️",
     content: [
       { label: "No ambiguous pairs", detail: "Words that could share a clue (square and rectangle, addition and sum…) never appear in the same game." },
-      { label: "Topics, level and clues", detail: "Choose the packs, key stages (KS2 / KS3 / KS4) and clue types the cards come from." },
+      { label: "Topics, level and clues", detail: "Choose the packs, levels (Support / Core / Stretch) and clue types the cards come from." },
     ],
   },
 ];
@@ -77,7 +77,7 @@ export default function WordsPairs() {
     const used: Record<string, number[]> = {};
     const list: Card[] = [];
     for (const w of words) {
-      const idx = pickClueIndex(w, filter.kinds, used, Math.random);
+      const idx = pickClueIndex(w, filter.kinds, used, Math.random, filter.levels);
       list.push({ id: w.id, kind: "word", label: w.word });
       list.push({ id: w.id, kind: "clue", label: w.word, clue: w.clues[idx] });
     }

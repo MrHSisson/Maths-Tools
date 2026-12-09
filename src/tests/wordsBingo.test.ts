@@ -1,15 +1,15 @@
 import { describe, it, expect } from "vitest";
 import katex from "katex";
 import {
-  ALL_WORDS, CONFLICTS, PACKS, mulberry32, pickClueIndex, pickWords, maxDistinct,
-  type ClueKind, type PackId, type Ks, type WordFilter,
+  ALL_WORDS, CONFLICTS, TERM_PACK_IDS, mulberry32, pickClueIndex, pickWords, maxDistinct,
+  type ClueKind, type PackId, type Level, type WordFilter,
 } from "../shared/mathsWords/words";
 import { BOARD_SIZE, buildBoard, maxBoardSize, swapWord, checkClaim } from "../tools/Interactive/WordsBingoData";
 
 const KINDS: ClueKind[] = ["def", "sym", "pic"];
-const PACK_IDS = PACKS.map(p => p.id) as PackId[];
-const ALL_KS: Ks[] = [2, 3, 4];
-const F = (packs: PackId[], kinds: ClueKind[] = KINDS, ks: Ks[] = ALL_KS): WordFilter => ({ packs, kinds, ks });
+const PACK_IDS = TERM_PACK_IDS;
+const ALL_LV: Level[] = ["support", "core", "stretch"];
+const F = (packs: PackId[], kinds: ClueKind[] = KINDS, levels: Level[] = ALL_LV): WordFilter => ({ packs, kinds, levels });
 
 describe("Maths Words Bingo data", () => {
   it("has unique ids and at least one clue per word", () => {
@@ -44,15 +44,15 @@ describe("Maths Words Bingo data", () => {
   it("every pack alone can fill a board with all clue types and levels", () => {
     PACK_IDS.forEach(p => expect(maxBoardSize(F([p])), p).toBeGreaterThanOrEqual(BOARD_SIZE));
   });
-  it("every key stage can fill a board from all packs", () => {
-    ALL_KS.forEach(k => expect(maxBoardSize(F(PACK_IDS, KINDS, [k])), `KS${k}`).toBeGreaterThanOrEqual(BOARD_SIZE));
+  it("every level can fill a board from all key term packs", () => {
+    ALL_LV.forEach(l => expect(maxBoardSize(F(PACK_IDS, KINDS, [l])), l).toBeGreaterThanOrEqual(BOARD_SIZE));
   });
-  it("tags words with a key stage and keeps the hardest topics out of KS2", () => {
-    ALL_WORDS.forEach(w => expect([2, 3, 4], w.id).toContain(w.ks));
-    const ks = (id: string) => ALL_WORDS.find(w => w.id === id)!.ks;
-    expect(ks("algebra-simultaneous-equations")).toBe(4);
-    expect(ks("shapes-right-angle")).toBe(2);
-    expect(ks("data-median")).toBe(3);
+  it("tags words with a level (the old key stages map onto Support / Core / Stretch)", () => {
+    ALL_WORDS.forEach(w => expect(ALL_LV, w.id).toContain(w.lv));
+    const lv = (id: string) => ALL_WORDS.find(w => w.id === id)!.lv;
+    expect(lv("algebra-simultaneous-equations")).toBe("stretch");
+    expect(lv("shapes-right-angle")).toBe("support");
+    expect(lv("data-median")).toBe("core");
   });
 });
 
@@ -104,11 +104,12 @@ describe("Maths Words Bingo boards", () => {
       CONFLICTS.forEach(g => expect(g.filter(id => b.some(x => x.id === id)).length).toBeLessThanOrEqual(1));
     }
   });
-  it("only draws words from the chosen key stages", () => {
-    const b = buildBoard(F(PACK_IDS, KINDS, [2]), mulberry32(4))!;
-    b.forEach(w => expect(w.ks).toBe(2));
-    const hard = pickWords(F(PACK_IDS, KINDS, [4]), mulberry32(4), 10)!;
-    hard.forEach(w => expect(w.ks).toBe(4));
+  it("only draws words, and hints, from the chosen levels", () => {
+    const b = buildBoard(F(PACK_IDS, KINDS, ["support"]), mulberry32(4))!;
+    b.forEach(w => expect(w.clues.some(c => (c.lv ?? w.lv) === "support"), w.id).toBe(true));
+    const hard = pickWords(F(PACK_IDS, KINDS, ["stretch"]), mulberry32(4), 10)!;
+    hard.forEach(w => expect(w.clues.some(c => (c.lv ?? w.lv) === "stretch"), w.id).toBe(true));
+    hard.forEach(w => expect(["stretch"]).toContain(w.clues[pickClueIndex(w, KINDS, {}, mulberry32(1), ["stretch"])].lv ?? w.lv));
     expect(maxDistinct(F(PACK_IDS, KINDS, []))).toBe(0);
   });
   it("checks a claim against the words called", () => {

@@ -9,10 +9,10 @@ const card = "rounded-2xl border border-slate-300 shadow-card bg-white p-5";
  * The setup page every maths-words game shares: topics across the top, then three even cards
  * (level, clues, the game's own options), then a full-width Start button.
  */
-export function SetupScreen({ title, subtitle, filter, onFilter, available, needed, startLabel, onStart, onInfo, actions, optionsTitle, topicSets, children }: {
+export function SetupScreen({ title, subtitle, filter, onFilter, available, needed, startLabel, onStart, onInfo, actions, optionsTitle, unitPacks, children }: {
   title: string; subtitle: string; filter: WordFilter; onFilter: (f: WordFilter) => void;
   available: number; needed: number; startLabel: string; onStart: () => void; onInfo: () => void;
-  actions?: React.ReactNode; optionsTitle?: string; topicSets?: boolean; children?: React.ReactNode;
+  actions?: React.ReactNode; optionsTitle?: string; unitPacks?: boolean; children?: React.ReactNode;
 }) {
   const ok = available >= needed;
   return (
@@ -31,7 +31,7 @@ export function SetupScreen({ title, subtitle, filter, onFilter, available, need
         <p className="text-slate-500 mb-5">{subtitle}</p>
 
         <div className="flex flex-col gap-5">
-          <section className={card}><TopicsSection filter={filter} onChange={onFilter} topicSets={topicSets} /></section>
+          <section className={card}><TopicsSection filter={filter} onChange={onFilter} unitPacks={unitPacks} /></section>
           <div className={`grid gap-5 ${children ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
             <section className={card}><LevelSection filter={filter} onChange={onFilter} /></section>
             <section className={card}><CluesSection filter={filter} onChange={onFilter} /></section>
