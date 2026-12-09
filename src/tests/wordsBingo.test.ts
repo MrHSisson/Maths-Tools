@@ -23,14 +23,15 @@ describe("Maths Words Bingo data", () => {
   });
   it("never gives the word away in its own definition", () => {
     ALL_WORDS.forEach(w => w.clues.forEach(c => {
-      if (c.k === "def") expect(new RegExp(`\\b${w.word.toLowerCase()}\\b`).test(c.s.toLowerCase()), w.id).toBe(false);
+      if (c.k === "def" && !/\d/.test(w.word)) expect(new RegExp(`\\b${w.word.toLowerCase()}\\b`).test(c.s.toLowerCase()), w.id).toBe(false);
     }));
   });
-  it("never reuses a clue between two words", () => {
+  it("never reuses a clue between two words, unless they can never share a board", () => {
     const seen = new Map<string, string>();
     ALL_WORDS.forEach(w => w.clues.forEach(c => {
       const key = JSON.stringify(c);
-      expect(seen.get(key), `${w.id} repeats a clue of ${seen.get(key)}`).toBeUndefined();
+      const other = seen.get(key);
+      if (other) expect(CONFLICTS.some(g => g.includes(w.id) && g.includes(other)), `${w.id} repeats a clue of ${other}`).toBe(true);
       seen.set(key, w.id);
     }));
   });

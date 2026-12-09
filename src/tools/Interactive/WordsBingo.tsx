@@ -4,12 +4,12 @@ import { InfoModal, MathRenderer, type InfoSection } from "../../shared";
 import { useLayoutMode } from "../../shared/layoutMode";
 import { PAGE_BG } from "../../shared/colors";
 import { PicView } from "../../shared/mathsWords/Pics";
-import { ClueView } from "../../shared/mathsWords/ClueView";
+import { ClueView, WordLabel } from "../../shared/mathsWords/ClueView";
 import { optionChip } from "../../shared/mathsWords/WordFilters";
 import { SetupScreen } from "../../shared/mathsWords/SetupScreen";
 import {
-  PACKS, KEY_STAGES, ALL_WORDS, CONFLICTS, mulberry32, pickClueIndex,
-  type MathsWord as BingoWord, type ClueKind, type PackId, type Ks, type WordFilter,
+  PACKS, TOPICS, KEY_STAGES, ALL_WORDS, CONFLICTS, mulberry32, pickClueIndex, topicsOf,
+  type MathsWord as BingoWord, type ClueKind, type PackId, type TopicId, type Ks, type WordFilter,
 } from "../../shared/mathsWords/words";
 import {
   WIN_MODES, BOARD_SIZE, buildBoard, maxBoardSize, newRoundOrder, checkClaim, swapWord, type WinMode,
@@ -29,6 +29,7 @@ const INFO_SECTIONS: InfoSection[] = [
     title: "Options", icon: "⚙️",
     content: [
       { label: "Topic packs", detail: "Pick one pack or mix several. A mixed board takes an even share from each." },
+      { label: "Topic sets", detail: "Unit sets for a class that has just finished a topic: key words, answers with a hint (multiples, factor pairs, rounding, decimals, primes, HCF, LCM), times tables to 12 × 12, and collecting like terms. The board holds the answers and the class hears the hint. Set the topics above to None to play a set on its own." },
       { label: "Clue types", detail: "Definitions, symbols and numbers, pictures. Pictures only suits weaker readers." },
       { label: "Thinking time", detail: "An optional ring counts down on each clue and flips the word when time is up." },
     ],
@@ -36,7 +37,7 @@ const INFO_SECTIONS: InfoSection[] = [
   {
     title: "Fair play", icon: "⚖️",
     content: [
-      { label: "No ambiguous boards", detail: "Words that could share a clue (square and rectangle, addition and sum…) never appear on the same board." },
+      { label: "No ambiguous boards", detail: "Words that could share a clue (square and rectangle, addition and sum…) never appear on the same board. Two questions with the same answer (5 × 6 and 3 × 10) are one answer, so only one of them is ever on a board." },
       { label: "Show board", detail: "Brings the 25 words back up during the game, with the ones already revealed ticked." },
     ],
   },
@@ -44,6 +45,7 @@ const INFO_SECTIONS: InfoSection[] = [
 
 const KINDS_ALL: ClueKind[] = ["def", "sym", "pic"];
 const PACKS_ALL: PackId[] = PACKS.map(p => p.id);
+const TOPICS_ALL: TopicId[] = TOPICS.map(t => t.id);
 const TIMERS = [0, 10, 20, 30];
 
 const readParams = () => {
@@ -52,10 +54,12 @@ const readParams = () => {
   const kinds = (q.get("clues") ?? "").split(",").filter((k): k is ClueKind => KINDS_ALL.includes(k as ClueKind));
   const win = WIN_MODES.find(w => w.id === q.get("win"))?.id ?? "line";
   const ks = (q.get("ks") ?? "").split(",").map(Number).filter((k): k is Ks => k === 2 || k === 3 || k === 4);
+  const topics = (q.get("topics") ?? "").split(",").filter((t): t is TopicId => TOPICS_ALL.includes(t as TopicId));
   const seed = Number(q.get("seed"));
   const timer = Number(q.get("timer"));
   return {
-    packs: packs.length ? packs : PACKS_ALL.slice(),
+    packs: packs.length || topics.length ? packs : PACKS_ALL.slice(),   // a link to a topic set alone has no packs
+    topics,
     kinds: kinds.length ? kinds : KINDS_ALL.slice(),
     ks: ks.length ? ks : ([2] as Ks[]),
     win: win as WinMode,
@@ -87,7 +91,8 @@ export default function WordsBingo() {
   const [packs, setPacks] = useState<PackId[]>(init.packs);
   const [kinds, setKinds] = useState<ClueKind[]>(init.kinds);
   const [ks, setKs] = useState<Ks[]>(init.ks);
-  const filter: WordFilter = { packs, kinds, ks };
+  const [topics, setTopics] = useState<TopicId[]>(init.topics);
+  const filter: WordFilter = { packs, kinds, ks, topics };
   const [win, setWin] = useState<WinMode>(init.win);
   const [timer, setTimer] = useState(init.timer);
 
@@ -108,7 +113,7 @@ export default function WordsBingo() {
   const [claiming, setClaiming] = useState(false);
   const [info, setInfo] = useState(false);
   const [bankFrom, setBankFrom] = useState<Phase>("setup");
-  const [bankPack, setBankPack] = useState<PackId | "all">("all");
+  const [bankPack, setBankPack] = useState<PackId | TopicId | "all">("all");
   const [query, setQuery] = useState("");
   const [bankKs, setBankKs] = useState<Ks[]>([2, 3, 4]);
 
@@ -130,7 +135,7 @@ export default function WordsBingo() {
   }, [phase, timer, current, drawing, isRevealed, finished]);
 
   const writeUrl = (s: number) => {
-    const q = new URLSearchParams({ packs: packs.join(","), clues: kinds.join(","), ks: ks.join(","), win, timer: String(timer), seed: String(s) });
+    const q = new URLSearchParams({ packs: packs.join(","), topics: topics.join(","), clues: kinds.join(","), ks: ks.join(","), win, timer: String(timer), seed: String(s) });
     window.history.replaceState(null, "", `${window.location.pathname}?${q}`);
   };
 
@@ -221,7 +226,8 @@ export default function WordsBingo() {
       <>
         <SetupScreen
           title="Maths Words Bingo" subtitle="Choose 9 words from the board. Watch the clues."
-          filter={filter} onFilter={f => { setPacks(f.packs); setKinds(f.kinds); setKs(f.ks); }}
+          filter={filter} onFilter={f => { setPacks(f.packs); setKinds(f.kinds); setKs(f.ks); setTopics(f.topics ?? []); }}
+          topicSets
           available={available} needed={BOARD_SIZE}
           startLabel="Show the 25 words" onStart={() => buildNew(init.seed && !seed ? init.seed : 0)} onInfo={() => setInfo(true)}
           actions={<button onClick={() => openBank("setup")} className={topBtn}><BookOpen size={18} />Word bank</button>}
@@ -253,7 +259,7 @@ export default function WordsBingo() {
   if (phase === "bank") {
     const q = query.trim().toLowerCase();
     const shown = ALL_WORDS.filter(w =>
-      (bankPack === "all" || w.pack === bankPack) && bankKs.includes(w.ks) &&
+      (bankPack === "all" || w.pack === bankPack || topicsOf(w).includes(bankPack as TopicId)) && bankKs.includes(w.ks) &&
       (!q || w.word.toLowerCase().includes(q) || w.clues.some(c => c.k === "def" && c.s.toLowerCase().includes(q))));
     const clash = (id: string) => CONFLICTS.filter(g => g.includes(id)).flat().filter(x => x !== id).map(x => byId.get(x)!.word);
     const tab = (on: boolean) => `px-3 py-2 font-semibold border-b-2 whitespace-nowrap ${on ? "border-blue-900 text-blue-900" : "border-transparent text-slate-500 hover:text-slate-800"}`;
@@ -271,6 +277,11 @@ export default function WordsBingo() {
               {PACKS.map(p => (
                 <button key={p.id} className={tab(bankPack === p.id)} onClick={() => setBankPack(p.id)}>
                   {p.name} <span className="text-slate-400 font-normal">{ALL_WORDS.filter(w => w.pack === p.id).length}</span>
+                </button>
+              ))}
+              {TOPICS.map(t => (
+                <button key={t.id} className={tab(bankPack === t.id)} onClick={() => setBankPack(t.id)}>
+                  {t.name} <span className="text-slate-400 font-normal">{ALL_WORDS.filter(w => topicsOf(w).includes(t.id)).length}</span>
                 </button>
               ))}
             </div>
@@ -293,8 +304,8 @@ export default function WordsBingo() {
               return (
                 <div key={w.id} className="rounded-2xl border border-slate-300 shadow-card bg-white p-4">
                   <div className="flex items-baseline justify-between gap-2 mb-2">
-                    <h2 className="font-semibold text-slate-900 text-lg">{w.word}</h2>
-                    <span className="text-xs text-slate-400">{PACKS.find(p => p.id === w.pack)!.name} · KS{w.ks}</span>
+                    <h2 className="font-semibold text-slate-900 text-lg"><WordLabel word={w} /></h2>
+                    <span className="text-xs text-slate-400">{w.pack === "topic" ? TOPICS.find(t => t.id === w.topic)!.name : `${PACKS.find(p => p.id === w.pack)!.name} · KS${w.ks}`}</span>
                   </div>
                   <div className="flex flex-col gap-2">
                     {w.clues.map((c, i) => (
@@ -336,7 +347,7 @@ export default function WordsBingo() {
               minHeight: phone ? 64 : undefined,
             }}
           >
-            {w.word}
+            <WordLabel word={w} />
             {done && <Check size={18} className="absolute top-2 right-2" />}
             {interactive && !phone && <Repeat2 size={16} className="absolute top-2 right-2 text-slate-300" />}
           </button>
@@ -412,7 +423,7 @@ export default function WordsBingo() {
         {/* The word has its own reserved row, so revealing it never covers the clue or the dots. */}
         <div className="shrink-0 flex items-center justify-center" style={{ height: phone ? "3.5rem" : "5.5rem" }}>
           {isRevealed && currentWord && !finished && (
-            <div key={currentWord.id} className="wb-flip text-4xl sm:text-6xl font-semibold text-emerald-700">{currentWord.word}</div>
+            <div key={currentWord.id} className="wb-flip text-4xl sm:text-6xl font-semibold text-emerald-700"><WordLabel word={currentWord} /></div>
           )}
         </div>
 
@@ -495,7 +506,7 @@ function Claim({ board, called, need, label, onClose }: {
                 onClick={() => setPicked(on ? picked.filter(x => x !== w.id) : picked.length < need ? [...picked, w.id] : picked)}
                 className={`rounded-xl border px-2 text-sm font-semibold leading-tight ${on ? "border-sky-500 bg-sky-50 text-sky-900" : "border-slate-300 bg-white text-slate-800"}`}
                 style={{ minHeight: 52 }}>
-                {w.word}
+                <WordLabel word={w} />
               </button>
             );
           })}

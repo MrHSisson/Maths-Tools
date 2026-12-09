@@ -1,0 +1,13 @@
+Strand: Maths
+
+## 2026-12-09 — Maths Words Bingo: topic sets for a finished unit (Year 9 Number and collecting like terms)
+
+- Maths Words Bingo has a new **Topic sets** card on Setup. A set is a unit's worth of bingo words where the board holds the **answers** (words, numbers, expressions) and the clue is a hint. Four sets to start: **Number: key words** (HCF, LCM, factor pair, composite, integer, factor tree, 1/2/3 d.p., 1/2/3 s.f., nearest 10/100/whole, plus prime, factor, multiple, ascending/descending, negative, place value… borrowed from the main bank), **Number: answers** (148 answers: nth multiples, "the multiple of 9 between 50 and 60", factor pairs with an optional "sum of" hint, number of factors, missing prime factor, prime factor products from a factor tree, HCF and LCM in words or as a prime-factor Venn, the one prime between two numbers, rounding to 10/100/1000/whole/d.p./s.f., ordering negatives and decimals, negative and decimal addition), **Times tables to 12 × 12** (every product, plus the division facts) and **Algebra: collecting like terms** (3x + 5x → 8x and 25 more, plus variable / power / coefficient / constant / term / like terms with the part underlined in the expression).
+- **One word per answer.** Every way of asking for an answer is a clue on the same word, so a board can never hold two questions with the same answer (6 × 5 and 3 × 10 are both the word 30). The rule is applied across all topics and packs by comparing the answer text, and factor pairs of the same number (2 and 12, 3 and 8…) never share a board either, because "a factor pair of 24" fits all of them. Each round shows a different clue for a word.
+- Topic sets ignore the Level (a Year 9 unit shouldn't need KS3 ticked), mix fairly when several are chosen, have their own tabs in the Word bank, and are kept out of Hangman and Pairs. Setup has All / None for Topics and Topic sets so a set can be played alone; the share link carries `topics`.
+- New pictures: a factor tree (prime on the left of each split) and a prime-factor Venn diagram that asks for the HCF or LCM. Board cells, the revealed word, the Word bank and Check bingo show KaTeX answers (8x, 2² × 3) in italic.
+- Every answer is re-derived from its hint in `src/tests/wordsBingoTopics.test.ts` (independent BigInt rounder, GCD/LCM, expression evaluation at several values, "exactly one prime between"). Data: `src/shared/mathsWords/topicWords.ts`.
+- Not done: more sets (fractions, percentages, angles…), a Question Option for tables up to 6×6, and a per-set "answer sheet" print. The planner Handoff and Build Log were not updated this session.
+
+Agent: Claude Code
+Notes: Claude Code — Words Bingo topic sets (not yet in the planner Build Log)
