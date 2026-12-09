@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Info, Printer, RefreshCw, Settings, Check, X, LayoutGrid, SkipForward, Repeat2, BookOpen, Search } from "lucide-react";
+import { Info, Printer, RefreshCw, Settings, Check, X, LayoutGrid, SkipForward, Repeat2, BookOpen, Search, Plus, Pencil } from "lucide-react";
 import { InfoModal, MathRenderer, type InfoSection } from "../../shared";
 import { useLayoutMode } from "../../shared/layoutMode";
 import { PAGE_BG } from "../../shared/colors";
@@ -7,6 +7,11 @@ import { PicView } from "../../shared/mathsWords/Pics";
 import { ClueView, WordLabel } from "../../shared/mathsWords/ClueView";
 import { optionChip } from "../../shared/mathsWords/WordFilters";
 import { readFilter } from "../../shared/mathsWords/params";
+import { useBank } from "../../shared/mathsWords/customBank";
+import { BankEditor } from "../../shared/mathsWords/BankEditor";
+import { hiddenWords, originOf, resetWord } from "../../shared/mathsWords/bankEdits";
+import { saveBank } from "../../shared/mathsWords/customBank";
+import { useDevMode } from "../../devMode";
 import { SetupScreen } from "../../shared/mathsWords/SetupScreen";
 import {
   PACKS, LEVELS, ALL_WORDS, CONFLICTS, mulberry32, pickClueIndex, packsOf,
@@ -80,6 +85,10 @@ type Phase = "setup" | "board" | "play" | "bank";
 export default function WordsBingo() {
   const init = useMemo(readParams, []);
   const { phone } = useLayoutMode();
+  const dev = useDevMode();                          // signed in to Developing tools: the bank can be edited
+  const { store, version } = useBank();              // the shared edits to the bank, merged into ALL_WORDS
+  const [editing, setEditing] = useState<BingoWord | "new" | null>(null);
+  const [showHidden, setShowHidden] = useState(false);
 
   const [packs, setPacks] = useState<PackId[]>(init.packs);
   const [kinds, setKinds] = useState<ClueKind[]>(init.kinds);
@@ -112,7 +121,7 @@ export default function WordsBingo() {
   const openBank = (from: Phase) => { setBankFrom(from); setPhase("bank"); };
 
   const available = maxBoardSize(filter);
-  const byId = useMemo(() => new Map(ALL_WORDS.map(w => [w.id, w])), []);
+  const byId = useMemo(() => new Map(ALL_WORDS.map(w => [w.id, w])), [version]); // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: ALL_WORDS is refilled in place when the shared edits load
   const current = calls.length > 0 ? calls[calls.length - 1] : null;
   const currentWord = current ? byId.get(current.id)! : null;
   const called = useMemo(() => new Set(calls.map(c => c.id)), [calls]);
@@ -250,17 +259,27 @@ export default function WordsBingo() {
   // ── Word bank: every word and every clue ───────────────────────────────────
   if (phase === "bank") {
     const q = query.trim().toLowerCase();
-    const shown = ALL_WORDS.filter(w =>
+    const shown = (showHidden ? hiddenWords(store) : ALL_WORDS).filter(w =>
       (bankPack === "all" || packsOf(w).includes(bankPack)) && w.clues.some(c => bankLv.includes(c.lv ?? w.lv)) &&
       (!q || w.word.toLowerCase().includes(q) || w.clues.some(c => c.k === "def" && c.s.toLowerCase().includes(q))));
-    const clash = (id: string) => CONFLICTS.filter(g => g.includes(id)).flat().filter(x => x !== id).map(x => byId.get(x)!.word);
+    const clash = (id: string) => CONFLICTS.filter(g => g.includes(id)).flat().filter(x => x !== id && byId.has(x)).map(x => byId.get(x)!.word);
     const tab = (on: boolean) => `px-3 py-2 font-semibold border-b-2 whitespace-nowrap ${on ? "border-blue-900 text-blue-900" : "border-transparent text-slate-500 hover:text-slate-800"}`;
     return (
       <div className="min-h-screen" style={{ background: PAGE_BG }}>
         <div className="max-w-6xl mx-auto px-4 sm:px-8 pt-4 pb-12">
           <div className="flex items-center justify-between mb-4">
             <button onClick={() => setPhase(bankFrom)} className={topBtn}><X size={18} />Close</button>
-            <span className="text-slate-500 text-sm">{shown.length} of {ALL_WORDS.length} words</span>
+            <div className="flex items-center gap-3">
+              {dev && (
+                <>
+                  {store.hidden.length > 0 && (
+                    <button onClick={() => setShowHidden(!showHidden)} className={`${topBtn} ${showHidden ? "!bg-white" : ""}`}>Taken off ({store.hidden.length})</button>
+                  )}
+                  <button onClick={() => setEditing("new")} className="flex items-center gap-2 rounded-xl bg-blue-900 text-white font-semibold px-4 py-2"><Plus size={18} />Add question</button>
+                </>
+              )}
+              <span className="text-slate-500 text-sm">{shown.length} of {showHidden ? store.hidden.length : ALL_WORDS.length} words</span>
+            </div>
           </div>
           <h1 className="text-3xl font-semibold text-slate-900 mb-4">Word bank</h1>
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 mb-4">
@@ -292,7 +311,13 @@ export default function WordsBingo() {
                 <div key={w.id} className="rounded-2xl border border-slate-300 shadow-card bg-white p-4">
                   <div className="flex items-baseline justify-between gap-2 mb-2">
                     <h2 className="font-semibold text-slate-900 text-lg"><WordLabel word={w} /></h2>
-                    <span className="text-xs text-slate-400">{PACKS.find(p => p.id === w.pack)!.name}</span>
+                    <span className="flex items-center gap-2 text-xs text-slate-400">
+                      {PACKS.find(p => p.id === w.pack)!.name}
+                      {originOf(store, w.id) === "changed" && <b className="text-amber-700">Changed</b>}
+                      {originOf(store, w.id) === "added" && <b className="text-emerald-700">Added</b>}
+                      {dev && !showHidden && <button onClick={() => setEditing(w)} aria-label={`Edit ${w.word}`} className="p-1 rounded-md text-slate-500 hover:bg-slate-100"><Pencil size={14} /></button>}
+                      {dev && showHidden && <button onClick={() => void saveBank(resetWord(store, w.id))} className="rounded-md border border-slate-300 px-2 py-0.5 font-semibold text-slate-700 hover:bg-slate-50">Put back</button>}
+                    </span>
                   </div>
                   <div className="flex flex-col gap-2">
                     {w.clues.map((c, i) => (
@@ -311,6 +336,7 @@ export default function WordsBingo() {
             {shown.length === 0 && <p className="text-slate-500">No words match.</p>}
           </div>
         </div>
+        {editing && <BankEditor initial={editing === "new" ? null : editing} store={store} defaultPack={bankPack === "all" ? "numskills" : bankPack} onClose={() => setEditing(null)} />}
       </div>
     );
   }

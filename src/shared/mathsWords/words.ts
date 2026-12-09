@@ -452,24 +452,51 @@ const KS4_IDS = new Set<string>([
   ...idsOf("algebra", ["Simultaneous equations", "Quadratic", "Quadratic formula", "Completing the square", "Difference of two squares", "Parabola", "Turning point", "Geometric sequence", "Exponential growth", "Proof"]),
 ]);
 
-export const ALL_WORDS: MathsWord[] = [...RAW_WORDS, ...TOPIC_WORDS].map(w => ({
+// ── The bank: built in, plus the shared edits (api/bingo-questions) merged in at runtime ────────────────────────
+
+const BUILT_IN: MathsWord[] = [...RAW_WORDS, ...TOPIC_WORDS].map(w => ({
   ...w, lv: w.lv ?? (KS4_IDS.has(w.id) ? "stretch" : KS3_IDS.has(w.id) ? "core" : "support"),
 }));
+export const BUILT_IN_IDS: ReadonlySet<string> = new Set(BUILT_IN.map(w => w.id));
+export const builtInWord = (id: string): MathsWord | undefined => BUILT_IN.find(w => w.id === id);
 
 /** Packs that borrow a word from another pack (the borrowed word keeps its own home pack). */
 const ALSO = new Map<string, PackId[]>();
 (Object.keys(PACK_INCLUDES) as PackId[]).forEach(pk => PACK_INCLUDES[pk]!.forEach(id => ALSO.set(id, [...(ALSO.get(id) ?? []), pk])));
-ALL_WORDS.forEach(w => { if (ALSO.has(w.id)) w.also = ALSO.get(w.id); });
 export const packsOf = (w: MathsWord): PackId[] => [w.pack, ...(w.also ?? [])];
 
 /** Words with the same answer (two ways of asking for 30, say) are one answer: they never share a board. */
 const answerKey = (w: MathsWord) => w.word.toLowerCase().replace(/\s+/g, "");
-const SAME_ANSWER = new Map<string, string[]>();
-{
+let SAME_ANSWER = new Map<string, string[]>();
+
+/** The live bank. It is one array that is refilled in place, so everything that imports it sees the shared edits once they load. */
+export const ALL_WORDS: MathsWord[] = [];
+
+/** What the shared edits change: words added or replaced (by id), and built-in words taken off. */
+export interface BankEdits { words: MathsWord[]; hidden: string[] }
+
+let bankVersion = 0;
+const bankListeners = new Set<() => void>();
+export const getBankVersion = () => bankVersion;
+export const subscribeBank = (fn: () => void) => { bankListeners.add(fn); return () => { bankListeners.delete(fn); }; };
+
+export function rebuildBank(edits: BankEdits = { words: [], hidden: [] }): void {
+  const replaced = new Set(edits.words.map(w => w.id));
+  const hidden = new Set(edits.hidden);
+  const list = [...BUILT_IN.filter(w => !replaced.has(w.id) && !hidden.has(w.id)), ...edits.words].map(w => {
+    const also = [...new Set([...(w.also ?? []), ...(ALSO.get(w.id) ?? [])])].filter(p => p !== w.pack);
+    return { ...w, ...(also.length ? { also } : { also: undefined }) };
+  });
+  ALL_WORDS.length = 0;
+  ALL_WORDS.push(...list);
   const byKey = new Map<string, string[]>();
   ALL_WORDS.forEach(w => byKey.set(answerKey(w), [...(byKey.get(answerKey(w)) ?? []), w.id]));
+  SAME_ANSWER = new Map();
   byKey.forEach(ids => { if (ids.length > 1) ids.forEach(id => SAME_ANSWER.set(id, ids)); });
+  bankVersion++;
+  bankListeners.forEach(fn => fn());
 }
+rebuildBank();
 
 /** Words that must never share a board, because a clue for one could fit another. */
 export const CONFLICTS: string[][] = [
