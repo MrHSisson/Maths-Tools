@@ -7,15 +7,17 @@ export type GameMatrix = number[][];
 const SUB = ["₀", "₁", "₂", "₃", "₄", "₅", "₆", "₇", "₈", "₉"];
 const sub = (n: number): string => String(n).split("").map((d) => SUB[+d]).join("");
 
-/** `A₁ … A₍ₙ₎` (the row player's strategy labels). */
-export const aLabels = (n: number): string[] => Array.from({ length: n }, (_, i) => "A" + sub(i + 1));
-/** `B₁ … B₍ₙ₎` (the column player's strategy labels). */
-export const bLabels = (n: number): string[] => Array.from({ length: n }, (_, i) => "B" + sub(i + 1));
+/** `X₁ … Xₙ`: strategy labels for a player whose letter is X (A, B, or the initial of a named player). */
+export const labelsOf = (letter: string, n: number): string[] => Array.from({ length: n }, (_, i) => letter + sub(i + 1));
+/** `A₁ … Aₙ` (the row player's strategy labels). */
+export const aLabels = (n: number): string[] => labelsOf("A", n);
+/** `B₁ … Bₙ` (the column player's strategy labels). */
+export const bLabels = (n: number): string[] => labelsOf("B", n);
 
 export const rows = (M: GameMatrix): number => M.length;
 export const cols = (M: GameMatrix): number => M[0].length;
 
-export interface PureAnalysis {
+interface PureAnalysis {
   rowMins: number[];
   colMaxs: number[];
   /** The greatest row minimum (A's guaranteed gain). */

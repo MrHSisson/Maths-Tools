@@ -63,6 +63,23 @@ export const DECISION_GLOSSARY: GlossaryTerm[] = [
     id: "lower", name: "Lower bound", pattern: /\blower bound\b/i,
     definition: "Delete a vertex and find a minimum spanning tree of the rest (a tour minus that vertex is at least that long), then add the two shortest edges at the deleted vertex (a tour enters and leaves it by two edges). Every tour is at least this long.",
   },
+  // ── Game theory ───────────────────────────────────────────────────────────
+  {
+    id: "maximin", name: "Maximin", pattern: /\bmaximin\b/i,
+    definition: "A's play-safe choice. Find the smallest pay-off in each row (the worst that row can give A), then take the largest of those. A can guarantee at least this much whatever B does.",
+  },
+  {
+    id: "minimax", name: "Minimax", pattern: /\bminimax\b/i,
+    definition: "B's play-safe choice. Find the largest pay-off in each column (the worst that column can give B, since the table shows A's pay-offs), then take the smallest of those. B can guarantee A gets no more than this.",
+  },
+  {
+    id: "stable", name: "Stable solution", pattern: /\bstable\b/i,
+    definition: "A game is stable when maximin equals minimax. Neither player can do better by changing strategy once the other plays safe, and the common value is the value of the game.",
+  },
+  {
+    id: "saddle", name: "Saddle point", pattern: /\bsaddle points?\b/i,
+    definition: "A cell that is the smallest in its row and the largest in its column. It exists exactly when the game is stable, and its pay-off is the value of the game.",
+  },
   // ── Network flows ─────────────────────────────────────────────────────────
   {
     id: "potential", name: "Potential", pattern: /\bpotentials?\b/i,

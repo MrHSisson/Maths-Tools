@@ -13,6 +13,7 @@ import type { FlowProblemData, FlowViewState } from "./flow";
 import type { CpaProblemData, CpaViewState, GanttViewState, HistViewState } from "./cpa";
 import type { CpaSheetInput } from "./printCpa";
 import type { DimProblemData } from "./dimGen";
+import type { GameProblemData, GameViewState } from "./gameTypes";
 import type { LpProblemData } from "./lpGen";
 import type { SxData } from "./lpSimplexGen";
 import type { GxData } from "./lpGraphGen";
@@ -120,6 +121,8 @@ export interface DecisionProblem {
   exam?: ExamData;
   /** Dimensional Analysis (Further Mechanics MA): the dimension question's rows and answer, drawn as the written working through `renderCanvas` */
   dim?: DimProblemData;
+  /** Game Theory: the pay-off table and what the question asks, drawn as a table with the written working through `renderCanvas` */
+  game?: GameProblemData;
   /** Further Mechanics (Work Done…): the scene, givens, working and answer, drawn through `renderCanvas` */
   mech?: MechProblemData;
   /** Linear Programming (Formulating): the situation, the constraint and what its working needs, drawn as the written working through `renderCanvas` */
@@ -229,6 +232,7 @@ export interface SolveStep {
   histView?: HistViewState; // Critical Path Analysis: which blocks of the resource histogram are drawn this beat
   ganttView?: GanttViewState; // Critical Path Analysis: which bars and floats of the cascade chart are drawn this beat
   dimView?: DimViewState; // Dimensional Analysis: the written working so far
+  gameView?: GameViewState; // Game Theory: the pay-off table so far and the working
   mechView?: MechViewState; // Further Mechanics: the diagram and written working so far
   lpView?: LpViewState; // Linear Programming: the written working so far
   sxView?: SxViewState; // The Simplex Algorithm: the working so far, with its tableau

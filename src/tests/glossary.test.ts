@@ -8,6 +8,9 @@ import { __problem as ri } from "../tools/Decision/RouteInspection";
 import { __flow } from "../tools/Decision/NetworkFlows";
 import { generateMstNetwork, primTrace } from "../shared/decision/mst";
 import { solvePrimMatrix } from "../shared/decision/mstSolve";
+import { solveGame } from "../shared/decision/gameSolve";
+import { __seed as gamePay } from "../tools/Decision/GamePayoffs";
+import { __seed as gameSafe } from "../tools/Decision/GamePlaySafe";
 
 function captions(): string[] {
   const out: string[] = [];
@@ -17,6 +20,10 @@ function captions(): string[] {
   }
   for (const st of ["initialFlow", "missingFlow", "potentials", "augment", "cutValue", "maxFlow", "nodeCap", "superST"])
     for (const lv of [1, 2, 3]) for (const s of __flow.solve(__flow.generate(lv, { subTool: st, options: {} }))) out.push(s.caption);
+  for (const ex of [gamePay, gameSafe]) for (const st of ex.subTools) {
+    const ctx = { subTool: st.key, options: {} };
+    for (const lv of [1, 2, 3]) for (let i = 0; i < 6; i++) for (const s of solveGame(ex.generate(lv, ctx))) out.push(s.caption);
+  }
   return out;
 }
 
