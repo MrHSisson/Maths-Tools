@@ -514,21 +514,20 @@ export default function NameWheel() {
                   {listed.length === 0
                     ? <p className="text-slate-500">No names yet. Switch to List or paste a list to add some.</p>
                     : <div className="grid h-full w-full" style={{ gridTemplateColumns: `repeat(${gCols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${gRows}, minmax(0, 1fr))`, gap: GAP }}>
-                      {listed.map(({ r, i }, k) => {
-                        const on = r.count > 0, col = palette.colours[colourIndex(k, listed.length, palette.colours.length)];
+                      {listed.map(({ r, i }) => {
+                        const on = r.count > 0;
                         return (
-                          <div key={i} className={`flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border p-1 shadow-card ${on ? "border-transparent" : "border-slate-300 bg-slate-200 text-slate-400"}`}
-                            style={on ? { background: col.bg, color: col.fg } : undefined}>
+                          <div key={i} className={`flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border p-1 shadow-card ${on ? "border-slate-300 bg-white text-slate-900" : "border-slate-200 bg-slate-100 text-slate-400"}`}>
                             <button type="button" onClick={() => toggleRow(i)} aria-pressed={on} title={on ? "On the wheel: tap to take off" : "Off the wheel: tap to put back"}
                               className={`flex min-h-0 flex-1 items-center justify-center px-1 text-center font-semibold leading-tight [overflow-wrap:anywhere] ${on ? "" : "line-through"}`} style={{ fontSize: tileFont }}>
                               {r.name.trim()}
                             </button>
                             <div className="flex shrink-0 items-center justify-center gap-1" style={{ height: ctrlH }}>
                               <button type="button" onClick={() => step(i, -1)} disabled={r.count <= 0} aria-label={`Fewer entries for ${r.name.trim()}`}
-                                className="flex h-full aspect-square items-center justify-center rounded-md bg-black/20 text-base font-bold disabled:opacity-30">−</button>
+                                className="flex h-full aspect-square items-center justify-center rounded-md border border-slate-300 bg-slate-50 text-base font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-30">−</button>
                               <span className="min-w-[1.6em] text-center text-sm font-semibold tabular-nums" aria-label={`${r.count} entries`}>{r.count}</span>
                               <button type="button" onClick={() => step(i, 1)} disabled={r.count >= MAX_ENTRIES} aria-label={`More entries for ${r.name.trim()}`}
-                                className="flex h-full aspect-square items-center justify-center rounded-md bg-black/20 text-base font-bold disabled:opacity-30">+</button>
+                                className="flex h-full aspect-square items-center justify-center rounded-md border border-slate-300 bg-slate-50 text-base font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-30">+</button>
                             </div>
                           </div>
                         );
