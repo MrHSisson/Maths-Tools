@@ -1,6 +1,6 @@
 # Game Theory (zero-sum games) — Decision Maths rewrite
 
-**Status:** draft (design for Harry's review; do not implement until marked `ready`). This brief designs the whole Game Theory family and specifies **increment 1** in full: the shared game library and the two pure-strategy tools (Pay-off Matrices, Play-Safe and Stability). Later increments (Dominance, Mixed Strategies, Games as Linear Programmes) get their own briefs, written after increment 1 is reviewed.
+**Status:** ready for increment 1 (Harry approved 2026-12-10: A/B naming with a few named pairs, two tools, whole-lesson decks and the exam corpus pass left to later). Increments 2–5 are designed here but each gets its own brief first. This brief designs the whole Game Theory family and specifies **increment 1** in full: the shared game library and the two pure-strategy tools (Pay-off Matrices, Play-Safe and Stability). Later increments (Dominance, Mixed Strategies, Games as Linear Programmes) get their own briefs, written after increment 1 is reviewed.
 
 **Why a rewrite.** The existing hidden tool `src/tools/Decision/MixedStrategies.tsx` (`enabled: false`) builds every question from a pre-solved 2×2 and pads it, so it can never produce a stable game, never teaches play-safe / saddle points, always has the same one-dominated-row-one-dominated-column shape, treats Colin's strategy as a toggle, uses Rose/Colin where the textbook uses A/B, and has the maths tangled into the tool file. It stays untouched (and hidden) until the family below replaces it; it is then retired in the Mixed Strategies increment.
 
@@ -38,7 +38,7 @@ All are Decision tools on `DecisionShell` (not ToolShell), built like the Critic
 - `negateTranspose(M)` (B's pay-off matrix from A's; B is then the row player).
 - `fromSharedTotal(M, total)` (A's share of a constant total, e.g. a % market share: entry − total/2 gives a zero-sum A-gain).
 - Reserved for later increments but designed for now so the data model does not change: `dominates(M, i, k, "row"|"col", strict)`, `reduceByDominance(M)` (returns the steps), `solve2x2`, `lowerEnvelope`, `toLP(M, constant)`.
-- **Independent reference** (`referenceGame` in `validate.ts`, in the style of `referenceCpa`): checks every cell for "least in its row and greatest in its column" by brute force. It shares no code with `analysePure`. CI compares the two on every generated question and on a large random sweep.
+- **Independent reference** (`referenceGame` in `gameReference.ts`, in the style of `referenceCpa`): checks every cell for "least in its row and greatest in its column" by brute force. It shares no code with `analysePure`. CI compares the two on every generated question and on a large random sweep.
 - **R45 / seeded replay:** every draw goes through `Math.random`, no module-level state, so a seed rebuilds a question (`seedReplay.test.ts` discovers a tool via its `__seed` export, as `CpaTimes` does).
 
 ### 3.2 The picture — a new representation `PayoffView` (`representations/PayoffView.tsx`)
@@ -238,12 +238,12 @@ Per tab, a purpose and one plain line per level; per option, what the group is f
 - `decisionSpec.ts`: DF chapter `toolIds` gains `game-payoffs`, `game-playsafe` (and later `game-dominance`, `game-mixed`, `game-lp`); sub-tool mappings added for DF1 (`gtRead`, `gtBuild`, `gtOther`), DF2 (`gtPlaySafe`, `gtPure`), DF3 (`gtStable`, `gtPure`). The old `mixed-strategies` mapping stays until increment 3.
 - Project plan: a card per tool; tick the Fixes and Progressions as they land. `docs/patch-notes/` session file (`Strand: Maths`), `docs/FEATURES.md` entry for the pay-off view if it counts as a feature, and the planner Handoff / Build Log, per `AGENTS.md`.
 
-## 9. Open points for Harry (answer before `ready`)
+## 9. Decisions (Harry, 2026-12-10)
 
-1. **Names.** A/B everywhere (recommended, matches the textbook and papers), or keep Rose/Colin as an optional context pair only? Spec above uses A/B with optional named pairs.
-2. **Split.** Two tools in increment 1 (above), or one "Pure Strategy Games" tool with six tabs? Two keeps each card small and each tab a single skill.
-3. **Whole-lesson decks** with each tool, or after the exam tool? Spec assumes after. (No Depth cards or Teach decks: those belong to the maths ToolShell, not the Decision shell, and these A-level tools have none.)
-4. **Real exam shape.** The AQA D2 game-theory questions (not read yet; `decisionSpec.ts` notes the sources) should be tagged into the corpus before the exam tool. Do you want that pass first, or leave it to increment 5?
+1. **Names:** A/B everywhere. A small pool of named pairs (row player first, e.g. Sarina/Jeremy, Hayley/Sanjit, Greg/Aidan, Alex/Becky from the textbook, plus a few more) is used for context questions at Level 3 and by the *Context* option.
+2. **Split:** two tools in increment 1 (`game-payoffs`, `game-playsafe`).
+3. **Decks:** whole-lesson decks come after the exam tool. No Depth cards or Teach decks: those belong to the maths ToolShell, not the Decision shell.
+4. **Exam corpus:** the AQA D2 game-theory tagging pass is left to increment 5.
 
 ## 10. Out of scope for increment 1
 
