@@ -5,7 +5,7 @@ import { MathRenderer } from "../components/MathRenderer";
 import { PicView } from "./Pics";
 import { newWordId, originOf, removeWord, resetWord, saveWord, toStoredWord } from "./bankEdits";
 import { saveBank } from "./customBank";
-import { TOPIC_UNITS, type TopicId } from "./topics";
+import { TOPIC_TREE, type TopicId, type TopicNode } from "./topics";
 import { ALL_WORDS, LEVELS, PACKS, type Level, type MathsWord, type PackId, type Pic } from "./words";
 
 const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:border-sky-500";
@@ -16,6 +16,8 @@ const answerKey = (s: string) => s.toLowerCase().replace(/\s+/g, "");
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const katexOk = (tex: string) => { const k = (window as any).katex; if (!k) return true; try { k.renderToString(tex, { throwOnError: true }); return true; } catch { return false; } };
+
+const leaves = (n: TopicNode): TopicNode[] => (n.topic ? [n] : (n.children ?? []).flatMap(leaves));
 
 /**
  * Add a question or change one. A built-in question that is changed is stored whole under its own id and replaces the built-in one;
@@ -95,8 +97,8 @@ export function BankEditor({ initial, store, defaultPack, onClose }: { initial: 
               <label className={label} htmlFor="be-topic">Lesson topic (optional)</label>
               <select id="be-topic" className={field} value={topic} onChange={e => setTopic(e.target.value as TopicId | "")}>
                 <option value="">None</option>
-                {TOPIC_UNITS.map(u => (
-                  <optgroup key={u.id} label={u.name}>{u.topics.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}</optgroup>
+                {TOPIC_TREE.map(strand => (
+                  <optgroup key={strand.id} label={strand.name}>{leaves(strand).map(t => <option key={t.topic} value={t.topic}>{t.name}</option>)}</optgroup>
                 ))}
               </select>
             </div>

@@ -16,7 +16,7 @@ export function readFilter(allowed: PackId[] = TERM_PACK_IDS): WordFilter {
   const packs = [...list("packs"), ...list("topics")].filter(ok);
   const kinds = list("clues").filter((k): k is ClueKind => KIND_IDS.includes(k as ClueKind));
   const levels = [...list("levels"), ...list("ks").map(k => KS_TO_LEVEL[k])].filter((l): l is Level => LEVEL_IDS.includes(l as Level));
-  const topics = readFocus(list("focus"));
+  const topics = q.has("focus") ? readFocus(list("focus")) : undefined; // no `focus` means everything; an empty one means nothing
   return {
     topics,
     packs: packs.length || q.has("packs") && list("topics").length ? packs : allowed.slice(),
@@ -36,6 +36,6 @@ export const writeFocus = (picks: TopicPick[]): string =>
   picks.map(p => (p.sides.length === 2 ? p.id : `${p.id}:${p.sides[0]}`)).join(",");
 
 export function writeParams(f: WordFilter, extra: Record<string, string> = {}) {
-  const q = new URLSearchParams({ packs: f.packs.join(","), clues: f.kinds.join(","), levels: f.levels.join(","), ...(f.topics?.length ? { focus: writeFocus(f.topics) } : {}), ...extra });
+  const q = new URLSearchParams({ packs: f.packs.join(","), clues: f.kinds.join(","), levels: f.levels.join(","), ...(f.topics ? { focus: writeFocus(f.topics) } : {}), ...extra });
   window.history.replaceState(null, "", `${window.location.pathname}?${q}`);
 }

@@ -7,9 +7,8 @@ import {
   ALL_WORDS, CONFLICTS, PACKS, TERM_PACK_IDS, mulberry32, maxDistinct, packsOf, eligibleWords, groupMates, pickClueIndex,
   type ClueKind, type Level, type MathsWord, type PackId, type WordFilter,
 } from "../shared/mathsWords/words";
-import { TOPIC_IDS as LESSON_TOPICS, TOPIC_UNITS } from "../shared/mathsWords/topics";
+import { TOPIC_IDS as LESSON_TOPICS, TOPIC_TREE, UNIT_TREE, BLENDS, leavesOf, unitTopics } from "../shared/mathsWords/topics";
 import type { TopicPick } from "../shared/mathsWords/topics";
-import { AREAS } from "../shared/mathsWords/areas";
 import { PicView } from "../shared/mathsWords/Pics";
 import { BOARD_SIZE, buildBoard, swapWord } from "../tools/Interactive/WordsBingoData";
 
@@ -336,12 +335,17 @@ describe("Key terms and Questions", () => {
 
 describe("Lesson topics", () => {
   const topicsOf = (w: MathsWord, c: { tp?: string }) => (c.tp ? [c.tp] : w.tp ?? []);
-  it("every topic named on a word or a hint exists, and every topic of the unit has content", () => {
+  it("every topic named on a word or a hint exists, every topic has content, and every word has a topic", () => {
     ALL_WORDS.forEach(w => w.clues.forEach(c => topicsOf(w, c).forEach(t => expect(LESSON_TOPICS, `${w.id}: ${t}`).toContain(t as never))));
     LESSON_TOPICS.forEach(t => expect(ALL_WORDS.some(w => w.clues.some(c => topicsOf(w, c).includes(t))), t).toBe(true));
+    ALL_WORDS.forEach(w => w.clues.forEach(c => expect(topicsOf(w, c).length, `${w.id}: ${"s" in c ? c.s : c.k}`).toBeGreaterThan(0)));
+  });
+  it("choosing no topics at all gives nothing, and leaving topics unset gives everything", () => {
+    expect(eligibleWords({ ...WHOLE_FILTER, topics: [] }).length).toBe(0);
+    expect(eligibleWords({ ...WHOLE_FILTER, topics: undefined }).length).toBe(eligibleWords(WHOLE_FILTER).length);
   });
   it("the whole of Year 9 Foundation Unit 1 can fill a board, and each topic keeps only its own hints", () => {
-    const unit = TOPIC_UNITS.find(u => u.id === "y9f1")!.topics.map(t => t.id);
+    const unit = unitTopics(UNIT_TREE[0].children![0].children!.find(u => u.id === "y9f1")!);
     expect(maxDistinct({ ...WHOLE_FILTER, topics: unit.map(both) })).toBeGreaterThanOrEqual(BOARD_SIZE);
     unit.forEach(t => {
       const f: WordFilter = { ...WHOLE_FILTER, topics: [both(t)] };
@@ -353,8 +357,8 @@ describe("Lesson topics", () => {
       });
     });
   });
-  it("choosing no topic changes nothing", () => {
-    expect(eligibleWords({ ...WHOLE_FILTER, topics: [] }).length).toBe(eligibleWords(WHOLE_FILTER).length);
+  it("picking every topic on both sides is the same as picking nothing in particular", () => {
+    expect(eligibleWords({ ...WHOLE_FILTER, topics: LESSON_TOPICS.map(both) }).length).toBe(eligibleWords(WHOLE_FILTER).length);
   });
   it("a topic can be taken as Key terms only or Questions only", () => {
     const side = (w: MathsWord) => PACKS.find(p => p.id === w.pack)!.side;
@@ -370,7 +374,7 @@ describe("Lesson topics", () => {
     expect(n(["terms", "questions"])).toBe(n(["terms"]) + n(["questions"]));
   });
   it("a unit board holds no two questions with the same answer", () => {
-    const unit = TOPIC_UNITS[0].topics.map(t => t.id);
+    const unit = unitTopics(UNIT_TREE[0].children![0].children!.find(u => u.id === "y9f1")!);
     for (let s = 1; s <= 40; s++) {
       const b = buildBoard({ ...WHOLE_FILTER, topics: unit.map(both) }, mulberry32(s))!;
       expect(new Set(b.map(key)).size).toBe(b.length);
@@ -446,15 +450,34 @@ describe("Place value, inequalities, BIDMAS, estimating and contexts", () => {
   });
 });
 
-describe("The setup tree", () => {
-  const entries = AREAS.flatMap(a => a.subs.flatMap(x => [...x.terms.map(id => ({ id, side: "terms" })), ...x.questions.map(id => ({ id, side: "questions" }))]));
-  it("every pack is in the tree exactly once, on the side the pack says", () => {
-    expect(entries.map(e => e.id).sort()).toEqual(PACKS.map(p => p.id).sort());
-    entries.forEach(e => expect(PACKS.find(p => p.id === e.id)!.side, e.id).toBe(e.side));
+describe("The topic menu", () => {
+  const leaves = TOPIC_TREE.flatMap(leavesOf);
+  it("every topic sits in the tree exactly once, under a strand and a subtopic", () => {
+    expect([...leaves].sort()).toEqual([...LESSON_TOPICS].sort());
+    expect(new Set(leaves).size).toBe(leaves.length);
+    TOPIC_TREE.forEach(strand => (strand.children ?? []).forEach(sub => expect((sub.children ?? []).length, `${strand.id}/${sub.id}`).toBeGreaterThan(0)));
   });
-  it("every subtopic offers something, and a name is never used twice", () => {
-    AREAS.forEach(a => a.subs.forEach(x => expect(x.terms.length + x.questions.length, x.id).toBeGreaterThan(0)));
-    const ids = AREAS.flatMap(a => [a.id, ...a.subs.map(x => x.id)]).filter(id => !["shape", "data", "measures"].includes(id));
-    expect(new Set(ids).size).toBe(ids.length);
+  it("the national curriculum strands are all there", () => {
+    expect(TOPIC_TREE.map(n => n.name)).toEqual(["Number", "Algebra", "Ratio and proportion", "Geometry and measures", "Probability", "Statistics"]);
+  });
+  it("units only list real topics, and a unit is nothing but a selection of them", () => {
+    const units: string[] = [];
+    const walk = (n: typeof UNIT_TREE[number]) => { units.push(n.id); (n.topics ?? []).forEach(t => expect(LESSON_TOPICS, n.id).toContain(t)); (n.children ?? []).forEach(walk); };
+    UNIT_TREE.forEach(walk);
+    expect(new Set(units).size).toBe(units.length);
+  });
+  it("every blend names real topics and sides that exist, and can fill a board", () => {
+    BLENDS.forEach(b => {
+      b.picks.forEach(p => expect(LESSON_TOPICS, b.id).toContain(p.id));
+      expect(maxDistinct({ ...WHOLE_FILTER, topics: b.picks }), b.id).toBeGreaterThanOrEqual(BOARD_SIZE);
+    });
+  });
+  it("every strand with topics can be taken whole, and its sides add up", () => {
+    TOPIC_TREE.forEach(strand => {
+      const ids = leavesOf(strand);
+      const n = (sides: ("terms" | "questions")[]) => eligibleWords({ ...WHOLE_FILTER, topics: ids.map(id => ({ id, sides })) }).length;
+      expect(n(["terms", "questions"]), strand.id).toBe(n(["terms"]) + n(["questions"]));
+      expect(n(["terms", "questions"]), strand.id).toBeGreaterThan(0);
+    });
   });
 });

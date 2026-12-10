@@ -3,8 +3,10 @@
 export const bingoPackIds = ["shapes", "number", "fractions", "measures", "data", "algebra", "numwords", "algwords", "numskills", "tables", "add", "sub", "div", "collect"] as const;
 export const bingoLevels = ["support", "core", "stretch"] as const;
 export const bingoTopicIds = [
-  "place-value", "ineq-bidmas", "round-whole", "round-dp", "estimate-sf", "primes",
-  "factors-multiples", "hcf", "lcm", "hcf-or-lcm", "decimals-add-sub", "collect-terms",
+  "place-value", "addition", "subtraction", "multiplication", "division", "decimals-add-sub", "ineq-bidmas",
+  "round-whole", "round-dp", "estimate-sf", "primes", "factors-multiples", "hcf", "lcm", "hcf-or-lcm",
+  "fractions-percentages", "number-words", "collect-terms", "algebra-words",
+  "ratio-proportion", "shapes", "measures", "probability", "statistics",
 ] as const;
 export type BingoPackId = typeof bingoPackIds[number];
 export type BingoLevel = typeof bingoLevels[number];

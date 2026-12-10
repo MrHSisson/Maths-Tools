@@ -1,5 +1,5 @@
 // Maths word bank — shared by Words Bingo, Hangman and Pairs. Words, clues, packs and key stages (no React).
-import { TOPIC_WORDS, PACK_INCLUDES, TOPIC_CONFLICTS, WORD_TOPICS } from "./topicWords";
+import { TOPIC_WORDS, PACK_INCLUDES, TOPIC_CONFLICTS, WORD_TOPICS, PACK_TOPIC } from "./topicWords";
 import type { TopicId, TopicPick } from "./topics";
 
 // Scope: KS2 and below, plus a few easily recognisable KS3 words.
@@ -464,9 +464,11 @@ const KS4_IDS = new Set<string>([
 
 // ── The bank: built in, plus the shared edits (api/bingo-questions) merged in at runtime ────────────────────────
 
+const topicsFor = (w: RawWord): TopicId[] | undefined => w.tp ?? WORD_TOPICS[w.id] ?? (PACK_TOPIC[w.pack] ? [PACK_TOPIC[w.pack]!] : undefined);
+
 const BUILT_IN: MathsWord[] = [...RAW_WORDS, ...TOPIC_WORDS].map(w => ({
   ...w, lv: w.lv ?? (KS4_IDS.has(w.id) ? "stretch" : KS3_IDS.has(w.id) ? "core" : "support"),
-  ...(w.tp ?? WORD_TOPICS[w.id] ? { tp: w.tp ?? WORD_TOPICS[w.id] } : {}),
+  ...(topicsFor(w) ? { tp: topicsFor(w) } : {}),
 }));
 export const BUILT_IN_IDS: ReadonlySet<string> = new Set(BUILT_IN.map(w => w.id));
 export const builtInWord = (id: string): MathsWord | undefined => BUILT_IN.find(w => w.id === id);
@@ -587,9 +589,9 @@ export interface WordFilter { packs: PackId[]; kinds: ClueKind[]; levels: Level[
 const cluesFor = (w: MathsWord, f: Pick<WordFilter, "kinds" | "levels" | "topics">): Clue[] =>
   w.clues.filter(c => f.kinds.includes(c.k) && f.levels.includes(c.lv ?? w.lv) && inTopics(w, c, f.topics));
 
-/** With no topic chosen, everything counts. With topics chosen, only clues that belong to one of them do (a clue takes its word's topics unless it names its own). */
+/** No `topics` means everything counts. With topics (an empty list is "nothing"), only clues that belong to a chosen topic and side do (a clue takes its word's topics unless it names its own). */
 const inTopics = (w: MathsWord, c: Clue, topics?: TopicPick[]): boolean => {
-  if (!topics || topics.length === 0) return true;
+  if (!topics) return true;
   const side = PACKS.find(p => p.id === w.pack)?.side ?? "terms";
   return topics.some(p => p.sides.includes(side) && (c.tp ? c.tp === p.id : (w.tp ?? []).includes(p.id)));
 };

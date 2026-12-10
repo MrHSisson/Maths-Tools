@@ -376,6 +376,20 @@ export const WORD_TOPICS: Record<string, TopicId[]> = {
   "numwords-1-dp": ["round-dp"], "numwords-2-dp": ["round-dp"], "numwords-3-dp": ["round-dp"],
   "numwords-1-sf": ["estimate-sf"], "numwords-2-sf": ["estimate-sf"], "numwords-3-sf": ["estimate-sf"],
   "numwords-divisibility-test": ["primes"],
+  "numwords-addend": ["addition"], "numwords-sum": ["addition"], "numwords-minuend": ["subtraction"], "numwords-subtrahend": ["subtraction"], "numwords-difference": ["subtraction"],
+  // the operations and the order of operations, in the main bank's Number pack
+  "number-addition": ["addition"], "number-sum": ["addition"], "number-subtraction": ["subtraction"], "number-difference": ["subtraction"],
+  "number-multiplication": ["multiplication"], "number-product": ["multiplication"], "number-double": ["multiplication"], "number-triple": ["multiplication"],
+  "number-division": ["division"], "number-remainder": ["division"], "number-halve": ["division"],
+  "number-bidmas": ["ineq-bidmas"], "number-equals": ["ineq-bidmas"], "number-not-equal-to": ["ineq-bidmas"], "number-less-than": ["ineq-bidmas"],
+  "number-greater-than": ["ineq-bidmas"], "number-less-than-or-equal-to": ["ineq-bidmas"], "number-greater-than-or-equal-to": ["ineq-bidmas"],
+  "number-ratio": ["ratio-proportion"], "number-percent": ["ratio-proportion"], "number-percentage-change": ["ratio-proportion"],
+  "number-direct-proportion": ["ratio-proportion"], "number-inverse-proportion": ["ratio-proportion"], "number-compound-interest": ["ratio-proportion"],
+  // chance, in the main bank's Data pack (the rest of Data is Statistics)
+  "data-probability": ["probability"], "data-certain": ["probability"], "data-impossible": ["probability"], "data-likely": ["probability"],
+  "data-unlikely": ["probability"], "data-even-chance": ["probability"], "data-outcome": ["probability"], "data-random": ["probability"],
+  "data-dice": ["probability"], "data-spinner": ["probability"], "data-tree-diagram": ["probability"], "data-relative-frequency": ["probability"],
+  "data-mutually-exclusive": ["probability"], "data-independent-events": ["probability"], "data-conditional-probability": ["probability"],
   "number-prime-number": ["primes"], "number-prime-factor": ["primes"], "number-divisible": ["primes"],
   "number-factor": ["factors-multiples"], "number-multiple": ["factors-multiples"],
   "number-ascending-order": ["place-value"], "number-descending-order": ["place-value"], "number-negative-number": ["place-value"],
@@ -383,6 +397,12 @@ export const WORD_TOPICS: Record<string, TopicId[]> = {
   "number-whole-number": ["place-value"], "number-number-line": ["place-value"],
   "number-decimal-places": ["round-dp"], "number-significant-figures": ["estimate-sf"], "number-round": ["round-whole", "round-dp"],
   "number-estimate": ["estimate-sf"], "data-venn-diagram": ["factors-multiples", "hcf", "lcm"],
+};
+
+/** The topic a word belongs to when nothing finer is said: every word and hint has at least one. */
+export const PACK_TOPIC: Partial<Record<PackId, TopicId>> = {
+  shapes: "shapes", number: "number-words", fractions: "fractions-percentages", measures: "measures", data: "statistics", algebra: "algebra-words",
+  numwords: "number-words", add: "addition", sub: "subtraction", tables: "multiplication", div: "division", collect: "collect-terms", algwords: "collect-terms",
 };
 
 export const TOPIC_WORDS: RawWord[] = [

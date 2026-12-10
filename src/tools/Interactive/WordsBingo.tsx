@@ -95,7 +95,7 @@ export default function WordsBingo() {
   const [packs, setPacks] = useState<PackId[]>(init.packs);
   const [kinds, setKinds] = useState<ClueKind[]>(init.kinds);
   const [levels, setLevels] = useState<Level[]>(init.levels);
-  const [topics, setTopics] = useState<TopicPick[]>(init.topics ?? []);
+  const [topics, setTopics] = useState<TopicPick[] | undefined>(init.topics);
   const filter: WordFilter = { packs, kinds, levels, topics };
   const [win, setWin] = useState<WinMode>(init.win);
   const [timer, setTimer] = useState(init.timer);
@@ -139,7 +139,7 @@ export default function WordsBingo() {
   }, [phase, timer, current, drawing, isRevealed, finished]);
 
   const writeUrl = (s: number) => {
-    const q = new URLSearchParams({ packs: packs.join(","), clues: kinds.join(","), levels: levels.join(","), ...(topics.length ? { focus: writeFocus(topics) } : {}), win, timer: String(timer), seed: String(s) });
+    const q = new URLSearchParams({ packs: packs.join(","), clues: kinds.join(","), levels: levels.join(","), ...(topics ? { focus: writeFocus(topics) } : {}), win, timer: String(timer), seed: String(s) });
     window.history.replaceState(null, "", `${window.location.pathname}?${q}`);
   };
 
@@ -230,7 +230,7 @@ export default function WordsBingo() {
       <>
         <SetupScreen
           title="Maths Words Bingo" subtitle="Choose 9 words from the board. Watch the clues."
-          filter={filter} onFilter={f => { setPacks(f.packs); setKinds(f.kinds); setLevels(f.levels); setTopics(f.topics ?? []); }}
+          filter={filter} onFilter={f => { setPacks(f.packs); setKinds(f.kinds); setLevels(f.levels); setTopics(f.topics); }}
           unitPacks
           available={available} needed={BOARD_SIZE}
           startLabel="Show the 25 words" onStart={() => buildNew(init.seed && !seed ? init.seed : 0)} onInfo={() => setInfo(true)}
