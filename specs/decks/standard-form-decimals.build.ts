@@ -200,34 +200,38 @@ function scaleSet(key: string, title: string, inputs: [string, number][], brief:
   }), brief);
 }
 
-function worksheet() {
-  const block = (instruction: string, inputs: Calculation[]) => {
-    const questions = inputs.map(calculation);
-    return { instruction, parts: questions.map(x => x.prompt), answers: questions.map(x => x.answer) };
-  };
-  return S.textbookSheet("sfd-mixed-book", {
-    title: "Standard Form: Decimal Coefficients",
-    note: "Write your answers in your book. Show your working and give each answer in standard form.",
-    cols: 2,
-    blocks: [
-      block("Multiply. Give each answer in standard form.", [
-        ["multiply", "2.5", 3, "4", 2], ["multiply", "1.8", 5, "2.5", 2],
-        ["multiply", "3.5", -2, "2.4", 5], ["multiply", "6.4", 4, "1.5", -6],
-        ["multiply", "8.3", -3, "2", -2], ["multiply", "5.2", 6, "1.75", 3],
-      ]),
-      block("Divide. Give each answer in standard form.", [
-        ["divide", "9.6", 7, "1.2", 3], ["divide", "5.4", 5, "3.6", 2],
-        ["divide", "2.1", 6, "8.4", 2], ["divide", "4.5", -3, "1.8", 4],
-        ["divide", "7.8", 2, "1.5", -3], ["divide", "3.9", -5, "7.5", -2],
-      ]),
-      block("Mixed practice. Calculate and give each answer in standard form.", [
-        ["multiply", "1.6", 3, "2.5", 4], ["divide", "8.4", 5, "2.1", 2],
-        ["multiply", "7.5", -4, "2.4", 2], ["divide", "1.8", 3, "7.2", 5],
-        ["multiply", "4.2", 6, "3.5", -2], ["divide", "6.4", -3, "1.6", -1],
-      ]),
-    ],
-  }, tool);
+function bookSet(key: string, title: string, inputs: Calculation[], instruction: string, cols = 2) {
+  return S.bookWork("sfd-" + key, inputs.map((input, i) => {
+    const { prompt, answer, working } = calculation(input);
+    // Two lines ((a × 10^m) then × (b × 10^n)), right-aligned like a column sum with the operator hanging to the left, so each line can be set about twice as large in a three-column grid.
+    const [first, second] = prompt.split(/(?<=\))(?=\\(?:times|div)\()/);
+    const sign = second.startsWith("\\times") ? "\\times" : "\\div";
+    const made = q(key + "-" + i, prompt, answer, working);
+    // the operator hangs to the left of the second number, so the two numbers sit directly above one another
+    return { ...made, question: ["$\\begin{array}{rr} & " + first + "\\\\" + sign + " & " + second.slice(sign.length) + "\\end{array}$"] };
+  }), cols, instruction, title + " book work");
 }
+
+/** Book work: three sets of eight (multiply, divide, then a mix of both), each closing its section. Fresh questions, none repeated from the whiteboard sets. */
+const bookSets = {
+  multiply: bookSet("bk-multiply", "Multiplying", [
+      ["multiply", "2.5", 3, "4", 2], ["multiply", "1.8", 5, "2.5", 2], ["multiply", "5.2", 6, "1.75", 3],
+      ["multiply", "3.5", -2, "2.6", 5], ["multiply", "6.4", 4, "2.5", -6], ["multiply", "9.5", 4, "2", -2],
+      ["multiply", "8.3", -3, "2", -2], ["multiply", "3.4", -3, "2.5", -4], ["multiply", "6.5", 3, "1.2", -5],
+    ], "Copy into your book. Calculate and give each answer in standard form.", 3),
+  divide: bookSet("bk-divide", "Dividing", [
+      ["divide", "9.6", 7, "1.2", 3], ["divide", "5.4", 5, "1.8", 2], ["divide", "9.9", 4, "4.5", -1],
+      ["divide", "4.5", -3, "1.8", 4], ["divide", "7.8", 2, "1.2", -3], ["divide", "2.1", 6, "8.4", 2],
+      ["divide", "3.9", -5, "6.5", -2], ["divide", "2.6", -2, "1.6", 3], ["divide", "1.9", 3, "3.8", 5],
+    ], "Copy into your book. Calculate and give each answer in standard form.", 3),
+  mixed: bookSet("bk-mixed", "Multiply or divide?", [
+      ["multiply", "1.6", 3, "2.5", 4], ["divide", "8.4", 5, "2.1", 2],
+      ["multiply", "6.5", -4, "2.2", 2], ["divide", "1.8", 3, "7.2", 5],
+      ["multiply", "5.4", 6, "3.5", -2], ["divide", "6.4", -3, "1.6", -1],
+      ["multiply", "4.6", 5, "2.5", -3], ["divide", "7.2", 4, "4.5", -2],
+      ["multiply", "3.8", -3, "2.5", 5],
+    ], "Copy into your book. Calculate and give each answer in standard form.", 3),
+};
 
 function retrieval() {
   const slide = S.quick("sfd-retrieval", "Last lesson", [
@@ -307,6 +311,7 @@ const scalingTwo = stepSlide("scale-two", "More than one decimal place", [
       ["multiply", "4.5", 2, "1.6", 5], ["multiply", "2.5", -3, "3.4", 6], ["multiply", "3.5", 2, "1.2", -5],
       ["multiply", "6.5", -4, "1.6", 3], ["multiply", "4.4", -6, "2.5", -2],
     ], "One decimal, then two, then negative powers woven in. Pupils write the scaled expression before calculating, and watch the exponent when it crosses zero."),
+    bookSets.multiply,
     S.divider("sfd-divide", "Dividing"),
     stepSlide("divide-decimal-divisor", "Dividing by a decimal", [
       { parts: [fraction("4.2", "1.5"), "=" + fraction(42, 15), "=2.8"], label: "Multiply top and bottom by 10 so the divisor is whole", final: true },
@@ -343,8 +348,9 @@ const scalingTwo = stepSlide("scale-two", "More than one decimal place", [
       ["divide", "5.2", -3, "1.3", -5], ["divide", "6.5", 4, "2.5", -2], ["divide", "3.3", -2, "1.2", 3],
       ["divide", "2.1", -3, "3.5", -1], ["divide", "9.5", -2, "1.9", 4],
     ], "Whole-number quotients first, then decimal divisors, then a quotient below 1, with negative powers woven in. Subtracting a negative exponent adds."),
+    bookSets.divide,
     S.divider("sfd-mixed", "Mixed practice"),
-    worksheet(),
+    bookSets.mixed,
     S.summary("sfd-summary", "Summary", [
       "Multiplying: scale each decimal to a whole number. Multiply the coefficient by 10 for each place and lower the exponent by 1 for each.",
       "Multiplying: multiply the whole numbers, then add the exponents.",
