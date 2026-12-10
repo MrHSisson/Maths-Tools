@@ -242,7 +242,7 @@ Per tab, a purpose and one plain line per level; per option, what the group is f
 
 1. **Names.** A/B everywhere (recommended, matches the textbook and papers), or keep Rose/Colin as an optional context pair only? Spec above uses A/B with optional named pairs.
 2. **Split.** Two tools in increment 1 (above), or one "Pure Strategy Games" tool with six tabs? Two keeps each card small and each tab a single skill.
-3. **Decks and Depth cards** (Teach slides, a lesson) with each tool, or after the exam tool? Spec assumes after.
+3. **Whole-lesson decks** with each tool, or after the exam tool? Spec assumes after. (No Depth cards or Teach decks: those belong to the maths ToolShell, not the Decision shell, and these A-level tools have none.)
 4. **Real exam shape.** The AQA D2 game-theory questions (not read yet; `decisionSpec.ts` notes the sources) should be tagged into the corpus before the exam tool. Do you want that pass first, or leave it to increment 5?
 
 ## 10. Out of scope for increment 1
