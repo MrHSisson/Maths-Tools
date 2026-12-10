@@ -138,7 +138,26 @@ function drawStrip(ctx: CanvasRenderingContext2D, w: number, h: number, entries:
 const card = "rounded-2xl border border-slate-300 bg-white shadow-card";
 const primary = "inline-flex h-11 items-center justify-center rounded-xl bg-blue-900 px-6 text-base font-semibold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-40";
 const secondary = "inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40";
-const field = "w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-base text-slate-900";
+const field = "h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-base text-slate-900";
+// settings window: one section style, one pill, one button height
+const SECTION = "mt-5 border-t border-slate-200 pt-4";
+const SECTION_TITLE = "mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400";
+const sBtn = "inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40";
+const pill = (on: boolean) => `h-9 rounded-full px-4 text-sm font-semibold transition-colors ${on ? "bg-slate-900 text-white" : "border border-slate-300 bg-white text-slate-600 hover:bg-slate-100"}`;
+
+/** − count + : the one way an entry count is changed, in the grid tiles and the list rows. `editable` lets the number be typed. */
+function Stepper({ value, onChange, label, h, editable }: { value: number; onChange: (v: number) => void; label: string; h: number; editable?: boolean }) {
+  const btn = "flex aspect-square items-center justify-center rounded-md border border-slate-300 bg-slate-50 text-base font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-30";
+  return (
+    <div className="flex shrink-0 items-center justify-center gap-1" style={{ height: h }}>
+      <button type="button" onClick={() => onChange(value - 1)} disabled={value <= 0} aria-label={`Fewer entries for ${label}`} className={`${btn} h-full`}>−</button>
+      {editable
+        ? <input type="number" min={0} max={MAX_ENTRIES} value={value} aria-label={`Entries for ${label}`} onChange={e => { if (e.target.value !== "") onChange(Number(e.target.value)); }} className="h-full w-14 rounded-md border border-slate-300 bg-white text-center text-sm font-semibold tabular-nums text-slate-900" />
+        : <span className="min-w-[1.8em] text-center text-sm font-semibold tabular-nums" aria-label={`${value} entries`}>{value}</span>}
+      <button type="button" onClick={() => onChange(value + 1)} disabled={value >= MAX_ENTRIES} aria-label={`More entries for ${label}`} className={`${btn} h-full`}>+</button>
+    </div>
+  );
+}
 
 export default function NameWheel() {
   const { phone } = useLayoutMode();
@@ -378,7 +397,6 @@ export default function NameWheel() {
   const longestWord = Math.max(4, ...listed.flatMap(x => x.r.name.trim().split(/\s+/).map(wd => wd.length)));
   const ctrlH = Math.round(Math.max(24, Math.min(36, tileH * 0.3))), nameH = tileH - ctrlH - 10;   // each tile: the name above, − count + below
   const tileFont = Math.round(Math.max(10, Math.min(32, nameH * 0.5, (tileW * 0.88) / (longestWord * 0.62))));
-  const step = (i: number, d: number) => { const r = wheel.rows[i]; if (r) edit(i, { count: clampCount(r.count + d) }); };
   const toggleRow = (i: number) => {
     const r = wheel.rows[i];
     if (!r) return;
@@ -462,146 +480,129 @@ export default function NameWheel() {
         <Settings size={20} />
       </button>
 
-      {/* Wheel settings: hidden from the board until opened from the small gear in the corner */}
+      {/* Wheel settings: hidden from the board until opened from the small gear in the corner. Every group is a titled section; every toggle is the same pill; every button is the same height. */}
       {settingsOpen && (
         <div className="fixed inset-0 z-40 flex items-end justify-center bg-slate-900/50 sm:items-center sm:p-5" onClick={e => { if (e.target === e.currentTarget) setSettingsOpen(false); }}>
-          <div role="dialog" aria-modal="true" aria-label="Wheel settings" className={`w-full ${namesView === "grid" ? "max-w-6xl" : "max-w-2xl"} overflow-y-auto bg-white p-4 shadow-lift ${phone ? "h-full" : "max-h-[92vh] rounded-2xl border border-slate-300"}`}>
-            <div className="mb-3 flex items-center justify-between">
+          <div role="dialog" aria-modal="true" aria-label="Wheel settings" className={`w-full ${namesView === "grid" ? "max-w-6xl" : "max-w-2xl"} overflow-y-auto bg-white p-4 shadow-lift sm:p-5 ${phone ? "h-full" : "max-h-[92vh] rounded-2xl border border-slate-300"}`}>
+            <div className="flex items-center justify-between">
               <h2 className="text-xl font-semibold text-slate-900">Wheel settings</h2>
               <button type="button" onClick={() => setSettingsOpen(false)} className={primary}>Done</button>
             </div>
-        {/* saved wheels */}
-        <div className="mt-4 flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="Saved wheels">
-          {store.wheels.map(w => (
-            <button key={w.id} type="button" disabled={spinning} aria-pressed={w.id === store.active}
-              onClick={() => setStore(s => ({ ...s, active: w.id }))}
-              className={`h-10 shrink-0 rounded-full px-4 text-sm font-semibold transition-colors disabled:opacity-50 ${w.id === store.active ? "bg-slate-900 text-white" : "border border-slate-300 bg-white text-slate-600 hover:bg-slate-100"}`}>
-              {w.name || "Untitled"}
-            </button>
-          ))}
-          <button type="button" onClick={addWheel} disabled={spinning} aria-label="New wheel"
-            className="flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-dashed border-slate-400 px-3 text-sm font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-50">
-            <Plus size={16} /> New wheel
-          </button>
-        </div>
 
-            <div className="flex items-center gap-2">
-              <input value={wheel.name} onChange={e => patch({ name: e.target.value })} aria-label="Wheel name" placeholder="Wheel name"
-                className="min-w-0 flex-1 rounded-lg border border-transparent px-1.5 py-1 text-lg font-semibold text-slate-900 hover:border-slate-300 focus:border-slate-300" />
-              <button type="button" onClick={duplicateWheel} disabled={spinning} aria-label="Duplicate this wheel" title="Duplicate" className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-40"><Copy size={18} /></button>
-              {confirmDelete ? (
-                <button type="button" onClick={deleteWheel} className="h-10 rounded-lg bg-red-600 px-3 text-sm font-semibold text-white">Delete?</button>
-              ) : (
-                <button type="button" onClick={() => setConfirmDelete(true)} disabled={spinning} aria-label="Delete this wheel" title="Delete" className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-40"><Trash2 size={18} /></button>
-              )}
-            </div>
-
-            <fieldset disabled={spinning} className="m-0 mt-3 min-w-0 border-0 p-0">
-              <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Names view">
-                <span className="text-sm text-slate-600">Names</span>
-                {(["grid", "list"] as const).map(v => (
-                  <button key={v} type="button" aria-pressed={namesView === v} onClick={() => setNamesView(v)}
-                    className={`h-9 rounded-full px-4 text-sm font-semibold transition-colors ${namesView === v ? "bg-slate-900 text-white" : "border border-slate-300 bg-white text-slate-600 hover:bg-slate-100"}`}>{v === "grid" ? "Grid" : "List"}</button>
+            <section className={SECTION}>
+              <h3 className={SECTION_TITLE}>Wheel</h3>
+              <div className="flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="Saved wheels">
+                {store.wheels.map(w => (
+                  <button key={w.id} type="button" disabled={spinning} aria-pressed={w.id === store.active} onClick={() => setStore(s => ({ ...s, active: w.id }))}
+                    className={`${pill(w.id === store.active)} shrink-0 disabled:opacity-50`}>{w.name || "Untitled"}</button>
                 ))}
-                {namesView === "grid" && <>
-                  <span className="ml-auto hidden text-sm text-slate-500 sm:inline">Tap a name to take it off or put it back. − and + change its entries.</span>
-                  <button type="button" onClick={() => setAllOn(true)} className={`${secondary} !h-9`}>All on</button>
-                  <button type="button" onClick={() => setAllOn(false)} className={`${secondary} !h-9`}>All off</button>
-                </>}
+                <button type="button" onClick={addWheel} disabled={spinning} aria-label="New wheel"
+                  className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-dashed border-slate-400 px-4 text-sm font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-50"><Plus size={16} /> New wheel</button>
               </div>
-              {namesView === "grid" ? (
-                <div ref={gridRef} className="mt-3" style={{ height: "clamp(260px, 56vh, 620px)" }}>
-                  {listed.length === 0
-                    ? <p className="text-slate-500">No names yet. Switch to List or paste a list to add some.</p>
-                    : <div className="grid h-full w-full" style={{ gridTemplateColumns: `repeat(${gCols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${gRows}, minmax(0, 1fr))`, gap: GAP }}>
-                      {listed.map(({ r, i }) => {
-                        const on = r.count > 0;
-                        return (
-                          <div key={i} className={`flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border p-1 shadow-card ${on ? "border-slate-300 bg-white text-slate-900" : "border-slate-200 bg-slate-100 text-slate-400"}`}>
-                            <button type="button" onClick={() => toggleRow(i)} aria-pressed={on} title={on ? "On the wheel: tap to take off" : "Off the wheel: tap to put back"}
-                              className={`flex min-h-0 flex-1 items-center justify-center px-1 text-center font-semibold leading-tight [overflow-wrap:anywhere] ${on ? "" : "line-through"}`} style={{ fontSize: tileFont }}>
-                              {r.name.trim()}
-                            </button>
-                            <div className="flex shrink-0 items-center justify-center gap-1" style={{ height: ctrlH }}>
-                              <button type="button" onClick={() => step(i, -1)} disabled={r.count <= 0} aria-label={`Fewer entries for ${r.name.trim()}`}
-                                className="flex h-full aspect-square items-center justify-center rounded-md border border-slate-300 bg-slate-50 text-base font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-30">−</button>
-                              <span className="min-w-[1.6em] text-center text-sm font-semibold tabular-nums" aria-label={`${r.count} entries`}>{r.count}</span>
-                              <button type="button" onClick={() => step(i, 1)} disabled={r.count >= MAX_ENTRIES} aria-label={`More entries for ${r.name.trim()}`}
-                                className="flex h-full aspect-square items-center justify-center rounded-md border border-slate-300 bg-slate-50 text-base font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-30">+</button>
+              <div className="mt-2 flex items-center gap-2">
+                <input value={wheel.name} onChange={e => patch({ name: e.target.value })} aria-label="Wheel name" placeholder="Wheel name" className={`${field} min-w-0 flex-1 font-semibold`} />
+                <button type="button" onClick={duplicateWheel} disabled={spinning} aria-label="Duplicate this wheel" title="Duplicate" className={`${sBtn} w-9 !px-0`}><Copy size={16} /></button>
+                {confirmDelete
+                  ? <button type="button" onClick={deleteWheel} className="h-9 rounded-lg bg-red-600 px-3 text-sm font-semibold text-white">Delete?</button>
+                  : <button type="button" onClick={() => setConfirmDelete(true)} disabled={spinning} aria-label="Delete this wheel" title="Delete" className={`${sBtn} w-9 !px-0`}><Trash2 size={16} /></button>}
+              </div>
+            </section>
+
+            <section className={SECTION}>
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className={`${SECTION_TITLE} mr-1`}>Names</h3>
+                <div className="flex gap-2" role="group" aria-label="Names view">
+                  {(["grid", "list"] as const).map(v => (
+                    <button key={v} type="button" aria-pressed={namesView === v} onClick={() => setNamesView(v)} className={pill(namesView === v)}>{v === "grid" ? "Grid" : "List"}</button>
+                  ))}
+                </div>
+                <div className="ml-auto flex gap-2">
+                  <button type="button" onClick={() => setAllOn(true)} disabled={spinning} className={sBtn}>All on</button>
+                  <button type="button" onClick={() => setAllOn(false)} disabled={spinning} className={sBtn}>All off</button>
+                </div>
+              </div>
+              <p className="mt-2 text-sm text-slate-500">
+                {namesView === "grid" ? "Tap a name to take it off the wheel or put it back. − and + change its entries." : "Entries set how often a name comes up. 0 keeps it on the list but off the wheel."}
+                {" "}{names < 2 ? "Add at least two names to spin." : `${names} names, ${total} entries${tiny ? ". Labels are tiny at this size, so the name at the pointer shows while it spins." : "."}`}
+              </p>
+
+              <fieldset disabled={spinning} className="m-0 mt-3 min-w-0 border-0 p-0">
+                {namesView === "grid" ? (
+                  <div ref={gridRef} style={{ height: "clamp(260px, 56vh, 620px)" }}>
+                    {listed.length === 0
+                      ? <p className="text-slate-500">No names yet. Add some below.</p>
+                      : <div className="grid h-full w-full" style={{ gridTemplateColumns: `repeat(${gCols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${gRows}, minmax(0, 1fr))`, gap: GAP }}>
+                        {listed.map(({ r, i }) => {
+                          const on = r.count > 0;
+                          return (
+                            <div key={i} className={`flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border p-1.5 ${on ? "border-slate-300 bg-white text-slate-900" : "border-slate-200 bg-slate-100 text-slate-400"}`}>
+                              <button type="button" onClick={() => toggleRow(i)} aria-pressed={on} title={on ? "On the wheel: tap to take off" : "Off the wheel: tap to put back"}
+                                className={`flex min-h-0 flex-1 items-center justify-center px-1 text-center font-semibold leading-tight [overflow-wrap:anywhere] ${on ? "" : "line-through"}`} style={{ fontSize: tileFont }}>{r.name.trim()}</button>
+                              <Stepper value={r.count} onChange={v => edit(i, { count: clampCount(v) })} label={r.name.trim()} h={ctrlH} />
                             </div>
-                          </div>
-                        );
-                      })}
-                    </div>}
-                </div>
-              ) : (<>
-              <div className="grid grid-cols-[minmax(0,1fr)_64px_44px_40px] items-center gap-x-2 gap-y-1.5 px-0.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                <span>Name</span><span className="text-center">Entries</span><span className="text-right">Chance</span><span />
-              </div>
-              <div className="mt-1.5 max-h-[320px] space-y-1.5 overflow-y-auto pr-0.5">
-                {wheel.rows.map((r, i) => (
-                  <div key={i} className="grid grid-cols-[minmax(0,1fr)_64px_44px_40px] items-center gap-x-2">
-                    <input ref={el => { nameInputs.current[i] = el; }} type="text" value={r.name} placeholder="Name" aria-label={`Name, row ${i + 1}`}
-                      onChange={e => edit(i, { name: e.target.value })}
-                      onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addRow(i + 1); } }}
-                      className={field} />
-                    <input type="number" min={0} max={MAX_ENTRIES} value={r.count} aria-label={`Entries, row ${i + 1}`}
-                      onChange={e => { if (e.target.value !== "") edit(i, { count: clampCount(e.target.value) }); }}
-                      className={`${field} text-center`} />
-                    <span className="text-right text-xs text-slate-500">{r.name.trim() && r.count > 0 && total ? `${Math.round((r.count / total) * 1000) / 10}%` : "–"}</span>
-                    <button type="button" onClick={() => removeRow(i)} aria-label={`Remove row ${i + 1}`} className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"><X size={16} /></button>
+                          );
+                        })}
+                      </div>}
                   </div>
-                ))}
-              </div>
-              </>)}
-              <button type="button" onClick={() => addRow()} className={`${secondary} mt-3`}><Plus size={16} /> Add a name</button>
+                ) : (
+                  <div className="max-h-[360px] space-y-2 overflow-y-auto pr-0.5">
+                    {wheel.rows.map((r, i) => (
+                      <div key={i} className={`flex items-center gap-2 rounded-xl border p-1.5 ${r.count > 0 || !r.name.trim() ? "border-slate-300 bg-white" : "border-slate-200 bg-slate-100"}`}>
+                        <input ref={el => { nameInputs.current[i] = el; }} type="text" value={r.name} placeholder="Name" aria-label={`Name, row ${i + 1}`}
+                          onChange={e => edit(i, { name: e.target.value })}
+                          onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addRow(i + 1); } }}
+                          className={`${field} min-w-0 flex-1`} />
+                        <Stepper value={r.count} onChange={v => edit(i, { count: clampCount(v) })} label={r.name.trim() || `row ${i + 1}`} h={36} editable />
+                        <span className="w-12 shrink-0 text-right text-xs text-slate-500">{r.name.trim() && r.count > 0 && total ? `${Math.round((r.count / total) * 1000) / 10}%` : "–"}</span>
+                        <button type="button" onClick={() => removeRow(i)} aria-label={`Remove row ${i + 1}`} className={`${sBtn} w-9 shrink-0 !px-0 text-slate-400`}><X size={16} /></button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <div className="mt-3"><button type="button" onClick={() => addRow()} className={sBtn}><Plus size={16} /> Add a name</button></div>
+                <details className="mt-3 rounded-xl border border-slate-300">
+                  <summary className="cursor-pointer px-3 py-2 text-sm font-semibold text-slate-700">Paste a list</summary>
+                  <div className="px-3 pb-3">
+                    <p className="mb-2 text-sm text-slate-500">One name per line. For extra entries add a comma and a number, like “Harry, 10”. Use 0 to keep a name on the list but off the wheel.</p>
+                    <textarea value={bulk} onChange={e => setBulk(e.target.value)} spellCheck={false} placeholder={"Amira\nBen\nHarry, 10"} className={`${field} h-28 resize-y`} />
+                    <button type="button" onClick={addBulk} className={`${sBtn} mt-2`}>Add to table</button>
+                  </div>
+                </details>
+              </fieldset>
+            </section>
 
-              <details className="mt-3 rounded-xl border border-slate-200">
-                <summary className="cursor-pointer px-3 py-2.5 text-sm font-semibold text-slate-700">Paste a list</summary>
-                <div className="px-3 pb-3">
-                  <p className="mb-2 text-sm text-slate-500">One name per line. For extra entries add a comma and a number, like “Harry, 10”. Use 0 to keep a name on the list but off the wheel.</p>
-                  <textarea value={bulk} onChange={e => setBulk(e.target.value)} spellCheck={false} placeholder={"Amira\nBen\nHarry, 10"} className={`${field} h-28 resize-y`} />
-                  <button type="button" onClick={addBulk} className={`${secondary} mt-2`}>Add to table</button>
-                </div>
-              </details>
-            </fieldset>
-
-            <p className="mt-3 text-sm text-slate-500">
-              {names < 2 ? "Add at least two names to spin." : `${names} names, ${total} entries${tiny ? ". Labels are tiny at this size, so the name at the pointer shows while it spins." : "."}`}
-            </p>
-
-            <div className="mt-4 border-t border-slate-200 pt-4">
+            <section className={SECTION}>
+              <h3 className={SECTION_TITLE}>Look and sound</h3>
               <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Spin style">
-                <span className="text-sm text-slate-600">Spin style</span>
-                {STYLES.map(x => (
-                  <button key={x.id} type="button" aria-pressed={x.id === style} onClick={() => patch({ style: x.id })}
-                    className={`h-9 rounded-full px-4 text-sm font-semibold transition-colors ${x.id === style ? "bg-slate-900 text-white" : "border border-slate-300 bg-white text-slate-600 hover:bg-slate-100"}`}>
-                    {x.name}
-                  </button>
-                ))}
+                <span className="w-24 text-sm text-slate-600">Spin style</span>
+                {STYLES.map(x => <button key={x.id} type="button" aria-pressed={x.id === style} onClick={() => patch({ style: x.id })} className={pill(x.id === style)}>{x.name}</button>)}
+                <span className="text-sm text-slate-500 sm:ml-1">{STYLES.find(x => x.id === style)?.about}</span>
               </div>
-              <p className="mt-2 text-sm text-slate-500">{STYLES.find(x => x.id === style)?.about}</p>
-            </div>
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-slate-200 pt-4">
-              <div className="flex items-center gap-2" role="group" aria-label="Colours">
-                <span className="text-sm text-slate-600">Colours</span>
+              <div className="mt-3 flex items-center gap-2" role="group" aria-label="Colours">
+                <span className="w-24 text-sm text-slate-600">Colours</span>
                 {PALETTE_ORDER.map(k => {
                   const c = PALETTES[k].colours;
                   return (
                     <button key={k} type="button" title={PALETTES[k].name} aria-label={`${PALETTES[k].name} colours`} aria-pressed={k === wheel.palette} onClick={() => patch({ palette: k })}
-                      className={`h-8 w-8 rounded-full border border-slate-300 ${k === wheel.palette ? "outline outline-2 outline-offset-2 outline-blue-900" : ""}`}
+                      className={`h-8 w-8 rounded-full border border-slate-300 ${k === wheel.palette ? "outline outline-2 outline-offset-2 outline-slate-900" : ""}`}
                       style={{ background: `conic-gradient(${c[0].bg} 0 25%, ${c[1].bg} 0 50%, ${c[2].bg} 0 75%, ${c[3 % c.length].bg} 0)` }} />
                   );
                 })}
               </div>
-              <label className="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" checked={store.sound} onChange={e => setStore(s => ({ ...s, sound: e.target.checked }))} /> Sounds (tick and fanfare)</label>
-              <label className="flex items-center gap-2 text-sm text-slate-600" title="Off by default: spins are full length and a win is celebrated whatever the device asks. Tick this to give devices set to reduce motion a one-second spin and no confetti, balloons or fireworks."><input type="checkbox" checked={store.followDevice} onChange={e => setStore(st => ({ ...st, followDevice: e.target.checked }))} /> Follow the device's reduce-motion setting</label>
-            </div>
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-4">
-              <button type="button" onClick={shuffleWheel} disabled={!canSpin} className={secondary}>Shuffle the wheel</button>
-              <button type="button" onClick={() => setOrder(null)} disabled={!order || spinning} className={secondary}>Back to list order</button>
-              <button type="button" onClick={() => patch({ winners: [] })} disabled={wheel.winners.length === 0} className={secondary}>Clear the picked list</button>
-            </div>
+              <div className="mt-3 flex flex-col gap-2">
+                <label className="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" checked={store.sound} onChange={e => setStore(s => ({ ...s, sound: e.target.checked }))} /> Sounds (tick and fanfare)</label>
+                <label className="flex items-center gap-2 text-sm text-slate-600" title="Off by default: spins are full length and a win is celebrated whatever the device asks. Tick this to give devices set to reduce motion a one-second spin and no confetti, balloons or fireworks."><input type="checkbox" checked={store.followDevice} onChange={e => setStore(st => ({ ...st, followDevice: e.target.checked }))} /> Follow the device's reduce-motion setting</label>
+              </div>
+            </section>
+
+            <section className={SECTION}>
+              <h3 className={SECTION_TITLE}>Wheel actions</h3>
+              <div className="flex flex-wrap items-center gap-2">
+                <button type="button" onClick={shuffleWheel} disabled={!canSpin} className={sBtn}>Shuffle the wheel</button>
+                <button type="button" onClick={() => setOrder(null)} disabled={!order || spinning} className={sBtn}>Back to list order</button>
+                <button type="button" onClick={() => patch({ winners: [] })} disabled={wheel.winners.length === 0} className={sBtn}>Clear the picked list</button>
+              </div>
+            </section>
           </div>
         </div>
       )}
