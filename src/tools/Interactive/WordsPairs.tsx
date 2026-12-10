@@ -8,6 +8,7 @@ import { Confetti } from "../../shared/mathsWords/Confetti";
 import { SetupScreen } from "../../shared/mathsWords/SetupScreen";
 import { optionChip } from "../../shared/mathsWords/WordFilters";
 import { readFilter, writeParams } from "../../shared/mathsWords/params";
+import { useBank } from "../../shared/mathsWords/customBank";
 import {
   maxDistinct, pickWords, pickClueIndex, shuffle,
   type Clue, type MathsWord, type WordFilter,
@@ -27,7 +28,7 @@ const INFO_SECTIONS: InfoSection[] = [
     title: "Fair play", icon: "⚖️",
     content: [
       { label: "No ambiguous pairs", detail: "Words that could share a clue (square and rectangle, addition and sum…) never appear in the same game." },
-      { label: "Topics, level and clues", detail: "Choose the packs, key stages (KS2 / KS3 / KS4) and clue types the cards come from." },
+      { label: "Topics, level and clues", detail: "Choose the packs, levels (Support / Core / Stretch) and clue types the cards come from." },
     ],
   },
 ];
@@ -52,6 +53,7 @@ interface Card { id: string; kind: "word" | "clue"; label: string; clue?: Clue }
 
 export default function WordsPairs() {
   const { phone } = useLayoutMode();
+  useBank();   // loads the shared edits to the bank
   const [filter, setFilter] = useState<WordFilter>(readFilter);
   const params = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
   const [pairs, setPairs] = useState(SIZES.includes(Number(params.get("pairs"))) ? Number(params.get("pairs")) : 8);
@@ -77,7 +79,7 @@ export default function WordsPairs() {
     const used: Record<string, number[]> = {};
     const list: Card[] = [];
     for (const w of words) {
-      const idx = pickClueIndex(w, filter.kinds, used, Math.random);
+      const idx = pickClueIndex(w, filter.kinds, used, Math.random, filter.levels);
       list.push({ id: w.id, kind: "word", label: w.word });
       list.push({ id: w.id, kind: "clue", label: w.word, clue: w.clues[idx] });
     }
