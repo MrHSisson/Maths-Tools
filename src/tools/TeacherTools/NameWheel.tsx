@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Home, Plus, Copy, Trash2, X, Settings, Maximize, Minimize } from "lucide-react";
+import { Home, Plus, Copy, Trash2, X, Settings, Maximize, Minimize, LayoutGrid } from "lucide-react";
 import { PAGE_BG } from "../../shared/colors";
 import { useLayoutMode } from "../../shared/layoutMode";
 import { Confetti } from "../../shared/components/Confetti";
@@ -151,6 +151,11 @@ export default function NameWheel() {
   const [focusRow, setFocusRow] = useState<number | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  // Names grid: every name as a tile, scaled to fill the screen; tap a tile to take that name off or put it back on the wheel
+  const [gridOpen, setGridOpen] = useState(false);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState({ w: 0, h: 0 });
+  const prevCounts = useRef<Record<number, number>>({});   // the entries a name had before it was switched off, so switching back on restores them
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rotRef = useRef(0);
@@ -346,6 +351,46 @@ export default function NameWheel() {
     return { ...s, wheels: left, active: left[0].id };
   });
 
+  useEffect(() => {
+    if (!gridOpen) return;
+    const el = gridRef.current;
+    if (!el) return;
+    const measure = () => setBox({ w: el.clientWidth, h: el.clientHeight });
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    const h = (e: KeyboardEvent) => { if (e.key === "Escape") setGridOpen(false); };
+    document.addEventListener("keydown", h);
+    return () => { ro.disconnect(); document.removeEventListener("keydown", h); };
+  }, [gridOpen]);
+
+  const listed = wheel.rows.map((r, i) => ({ r, i })).filter(x => x.r.name.trim());
+  const GAP = 8;
+  /** The columns that give the biggest (roughly square) tiles for n names in a w x h area: 32 names on a wide screen make 8 across and 4 down. */
+  const gridCols = (n: number, w: number, h: number) => {
+    let best = 1, bestSize = -1;
+    for (let c = 1; c <= Math.max(1, n); c++) {
+      const rows = Math.ceil(n / c), size = Math.min((w - GAP * (c - 1)) / c, (h - GAP * (rows - 1)) / rows);
+      if (size > bestSize + 0.5) { bestSize = size; best = c; }
+    }
+    return best;
+  };
+  const gCols = gridCols(listed.length, box.w, box.h), gRows = Math.max(1, Math.ceil(listed.length / gCols));
+  const tileW = (box.w - GAP * (gCols - 1)) / gCols, tileH = (box.h - GAP * (gRows - 1)) / gRows;
+  const longestWord = Math.max(4, ...listed.flatMap(x => x.r.name.trim().split(/\s+/).map(wd => wd.length)));
+  const tileFont = Math.round(Math.max(11, Math.min(40, tileH * 0.3, (tileW * 0.88) / (longestWord * 0.62))));
+  const toggleRow = (i: number) => {
+    const r = wheel.rows[i];
+    if (!r) return;
+    if (r.count > 0) { prevCounts.current[i] = r.count; edit(i, { count: 0 }); } else edit(i, { count: prevCounts.current[i] || 1 });
+  };
+  const setAllOn = (on: boolean) => setRows(rs => rs.map((r, i) => {
+    if (!r.name.trim()) return r;
+    if (on) return r.count > 0 ? r : { ...r, count: prevCounts.current[i] || 1 };
+    if (r.count > 0) prevCounts.current[i] = r.count;
+    return { ...r, count: 0 };
+  }));
+
   const closeDialog = useCallback(() => setResult(null), []);
   useEffect(() => {
     if (!settingsOpen) return;
@@ -362,6 +407,7 @@ export default function NameWheel() {
 
   const actions = (
     <>
+      <button type="button" onClick={() => setGridOpen(true)} disabled={spinning} className={`${secondary} ${phone ? "flex-1" : "px-6"}`}><LayoutGrid size={18} /> Names</button>
       <button type="button" onClick={shuffleWheel} disabled={!canSpin} className={`${secondary} ${phone ? "flex-1" : "px-6"}`}>Shuffle</button>
       <button type="button" onClick={spin} disabled={!canSpin} className={`${primary} ${phone ? "flex-1" : "px-10"}`}>Spin</button>
     </>
@@ -413,7 +459,7 @@ export default function NameWheel() {
         {fs ? <Minimize size={20} /> : <Maximize size={20} />}
       </button>
       <button type="button" onClick={() => setSettingsOpen(true)} disabled={spinning} aria-label="Wheel settings" title="Wheel settings"
-        className="fixed right-4 top-4 z-40flex h-10 w-10 items-center justify-center rounded-full text-slate-500 opacity-30 transition-opacity hover:opacity-100 focus-visible:opacity-100 disabled:hidden">
+        className="fixed right-4 top-4 z-40 flex h-10 w-10 items-center justify-center rounded-full text-slate-500 opacity-30 transition-opacity hover:opacity-100 focus-visible:opacity-100 disabled:hidden">
         <Settings size={20} />
       </button>
 
@@ -518,6 +564,35 @@ export default function NameWheel() {
               <button type="button" onClick={() => setOrder(null)} disabled={!order || spinning} className={secondary}>Back to list order</button>
               <button type="button" onClick={() => patch({ winners: [] })} disabled={wheel.winners.length === 0} className={secondary}>Clear the picked list</button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Names grid: all the names at once, scaled to fill the screen */}
+      {gridOpen && (
+        <div role="dialog" aria-modal="true" aria-label="Names" className="fixed inset-0 z-40 flex flex-col p-3 sm:p-4" style={{ background: PAGE_BG }}>
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <h2 className="mr-auto text-xl font-semibold text-slate-900">Names <span className="ml-1 text-sm font-medium text-slate-500">{names} of {listed.length} on the wheel. Tap a name to take it off or put it back.</span></h2>
+            <button type="button" onClick={() => setAllOn(true)} className={secondary}>All on</button>
+            <button type="button" onClick={() => setAllOn(false)} className={secondary}>All off</button>
+            <button type="button" onClick={() => setGridOpen(false)} className={primary}>Done</button>
+          </div>
+          <div ref={gridRef} className="min-h-0 flex-1">
+            {listed.length === 0
+              ? <p className="text-slate-500">No names yet. Add some in the wheel settings (the gear).</p>
+              : <div className="grid h-full w-full" style={{ gridTemplateColumns: `repeat(${gCols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${gRows}, minmax(0, 1fr))`, gap: GAP }}>
+                {listed.map(({ r, i }, k) => {
+                  const on = r.count > 0, col = palette.colours[colourIndex(k, listed.length, palette.colours.length)];
+                  return (
+                    <button key={i} type="button" onClick={() => toggleRow(i)} aria-pressed={on} title={on ? "On the wheel: tap to take off" : "Off the wheel: tap to put back"}
+                      className={`relative flex min-h-0 min-w-0 items-center justify-center overflow-hidden rounded-xl border px-1.5 text-center font-semibold leading-tight shadow-card [overflow-wrap:anywhere] ${on ? "border-transparent" : "border-slate-300 bg-slate-200 text-slate-400 line-through"}`}
+                      style={{ fontSize: tileFont, ...(on ? { background: col.bg, color: col.fg } : {}) }}>
+                      {r.name.trim()}
+                      {on && r.count > 1 && <span className="absolute right-1.5 top-1 text-[11px] font-semibold opacity-70">×{r.count}</span>}
+                    </button>
+                  );
+                })}
+              </div>}
           </div>
         </div>
       )}
