@@ -31,6 +31,7 @@ export { solveRoute } from "./routeInspectionSolve";
 export * from "./cpa";
 export * from "./game";
 export { referenceGame } from "./gameReference";
+export * from "./gameDominance";
 export type { GameReference } from "./gameReference";
 export { solveCpa } from "./cpaSolve";
 export { generateCpaExam, AS_CHAINS, AL_CHAINS, type CpaChain } from "./cpaExam";
