@@ -5292,7 +5292,12 @@
      "levels": []
     }
    ],
-   "changes": []
+   "changes": [
+    {
+     "date": "2026-12-12",
+     "title": "Game theory: Dominance tool (hidden) and loose ends"
+    }
+   ]
   },
   "mixed-strategies": {
    "purpose": "Find the best mixed strategy and the value of a zero-sum game from its payoff table.",

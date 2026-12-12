@@ -31,6 +31,30 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-12 — Game theory: Dominance tool (hidden) and loose ends
+
+- Pay-off Matrices (hidden): a *Win, draw, lose points* situation was tried and removed again (it repeated the shared-total skill). Kept as a deck discussion slide, recorded as a progression on the Game theory card.
+- DF1–DF3 in the Decision spec now point to the two new tools; DF5 stays on the old Mixed Strategies tool until increment 3.
+- `specs/game-theory.md` records what was built differently from the brief (section 9a).
+- New draft brief `specs/game-dominance.md` for increment 2 (Dominance, DF4), with four open decisions for Harry. Nothing built for it yet.
+- Tabs merged and levels cut: the two shipped tools now have four tabs (Read a table, 3 levels; Build a table, 2, with the other player's table as a question type; Play-safe strategies, 2; Stable or not, 3). The Dominance brief has three tabs (Find dominated lines, 2; Reduce a game, 2; Range of values, 3), with stability allowed and mixed strategies left to increment 3.
+- **Dominance built (hidden):** new tool `game-dominance` with three tabs, Find dominated lines (2 levels), Reduce a game (2 levels, with the stability check) and Range of values (3 levels, a letter in the table, strict and weak, intervals and unions). New shared library `gameDominance.ts` with exact rational arithmetic, checked against an independent point-by-point reference on 20,000 random matrices and 6,000 random tables with a letter. The pay-off picture gained struck-out lines, the dominated/dominating marks and cells with a letter in them. DF4 is mapped to the three tabs.
+
+Agent: Claude Code
+Notes: Build Log block not yet written.
+
+## 2026-12-10 — Game theory, increment 1 (hidden)
+
+- Design brief `specs/game-theory.md`: a family of tools to replace the old Mixed Strategies tool (full rewrite agreed).
+- New shared library `src/shared/decision/game.ts` (pure-strategy analysis: row minima, column maxima, maximin, minimax, saddle cells, stability) checked against an independent brute-force reference over 20,000 random matrices.
+- New pictures: a pay-off table view with A/B banners, row-minimum and column-maximum helpers, ringed maximin and minimax, and saddle highlighting.
+- Two new Decision tools, both `enabled: false`: **Pay-off Matrices** (read a table, build a table, the other player's table) and **Play-Safe and Stability** (play-safe strategies, stable or not, full pure-strategy analysis).
+- Glossary terms added: maximin, minimax, stable solution, saddle point.
+- Not yet done: Decision spec mapping, Project plan cards, and increments 2–5 (Dominance, Mixed Strategies, Games as LP, Exam Questions).
+
+Agent: Claude Code
+Notes: Build Log block not yet written.
+
 ## 2026-12-06 — Trig modelling deck: all-parts slides and support questions
 
 - Every multi-part question in the modelling half of `trig-modelling-1` now has a slide before its solutions showing the whole question with every part on display (the diagram questions already had this as their first slide). New kit helper `overview` in `specs/decks/textbookLesson.ts`.
