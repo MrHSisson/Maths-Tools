@@ -10,4 +10,4 @@ Strand: Maths
 - Not yet done: Decision spec mapping, Project plan cards, and increments 2–5 (Dominance, Mixed Strategies, Games as LP, Exam Questions).
 
 Agent: Claude Code
-Notes: Build Log block not yet written.
+Notes: Build Log block "Game theory: Pay-off Matrices, Play-Safe and Stability, Dominance" written 2026-12-12.

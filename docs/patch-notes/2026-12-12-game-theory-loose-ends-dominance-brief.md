@@ -10,4 +10,4 @@ Strand: Maths
 - **Dominance built (hidden):** new tool `game-dominance` with three tabs, Find dominated lines (2 levels), Reduce a game (2 levels, with the stability check) and Range of values (3 levels, a letter in the table, strict and weak, intervals and unions). New shared library `gameDominance.ts` with exact rational arithmetic, checked against an independent point-by-point reference on 20,000 random matrices and 6,000 random tables with a letter. The pay-off picture gained struck-out lines, the dominated/dominating marks and cells with a letter in them. DF4 is mapped to the three tabs.
 
 Agent: Claude Code
-Notes: Build Log block not yet written.
+Notes: Build Log block "Game theory: Pay-off Matrices, Play-Safe and Stability, Dominance" written 2026-12-12.
