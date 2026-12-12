@@ -1,6 +1,6 @@
 # Tool Spec: Linear Programming — Exam style questions
 
-**Status:** draft, 2026-12-12 (not ready to build: the decisions in "To decide with Harry" come first). Nothing here is built. Written from the corpus (`specs/corpus/linear-programming-styles.md`, rows L90 onward and the chains section) and the three skill tools (Formulating, Graphical and Simplex). Game theory is out of scope for now (`specs/corpus/game-theory-styles.md`).
+**Status:** ready for the first slice (chains F, G1 and S2), 2026-12-12, after Harry's decisions below. Later slices stay draft until the first is built and reviewed. Nothing here is built yet. Written from the corpus (`specs/corpus/linear-programming-styles.md`, rows L90 onward and the chains section) and the three skill tools (Formulating, Graphical and Simplex). Game theory is out of scope for now (`specs/corpus/game-theory-styles.md`).
 
 ## Why
 The three skill tools drill one skill, or one hard step, each: write a constraint, formulate a problem, draw the region, optimise, set up a tableau, pivot, solve, read a tableau. They are the textbook exercises. The papers set **one situation followed by a chain of lettered parts with marks**, which link those skills together and add a few small things the skill tools do not teach on their own (a limitation, an assumption, what changed, a parameter). This spec adds the **exam layer**: generated chains, each with a model answer and a mark scheme, in the same shape as Network Flows and Critical Path (`ExamView`, `ExamData`, `ExamPart`).
@@ -78,7 +78,48 @@ Each is shown in the (?) working as the wrong method for the part it belongs to:
 - sign errors and left-out slack columns in the tableau.
 
 ## Levels
-Proposed: **Level 1** is the AS-sized chain (two variables, three or four constraints, graphs on the standard grid), **Level 2** is the A-level chain (three variables for F and S1, a tableau of two or three iterations). This is a proposal: see "To decide".
+**AS and A-level**, as the papers are: **Level 1** is the AS-sized chain (two variables, three or four constraints, graphs on the standard grid); **Level 2** is the A-level chain (three variables for F and S1, a tableau of two or three iterations). AS chains (F, G1, G2, G3) show for both courses; the simplex chains (S1, S2, Q, P1) are A-level only, as the specification is.
+
+## The quality bar
+A chain ships only when it clears all three, and a Harry review of printed samples (see "Review pack") has passed it.
+
+### Generation
+- **Authentic shape.** Part order, command words and mark allocation match the current papers for that chain (the table above), and every part and chain id appears in a corpus row (a corpus test, as `flowCorpus.test.ts`): a part with no corpus row is a bug.
+- **Variety, not repetition.** A bank of at least eight situations per chain (not eight different numbers on one story), and constraint kinds that vary: resource use, ratios and "at least twice as many", percentages, lower bounds, a "total at most", a ≥ constraint. Two questions never repeat by content (fingerprints, rule R2); a 30-question sample must not have the same situation twice in a row.
+- **Papers' feel.** Numbers of the size and kind the papers use (three-digit limits, prices in pence or pounds, a table of data for a two-product situation); an integer optimum where the paper has one, a fractional optimum and a fractional vertex where the A-level papers do; no degenerate or tied problem unless the chain says so.
+- **Independent checks.** The graphical optimum and the simplex optimum of the same case agree; the formulated constraints are re-derived from the story's own numbers and match the model; the (?) working is the skill generator's, so it cannot disagree with the answer.
+- **Mark scheme fidelity.** Each line follows the pattern of the current schemes (B1 define, M1 method, A1, E1, R1, with the "condone" notes: a strict inequality, a missing non-negativity), and each part lists its commonest wrong answer from the examiner reports (the misconceptions above).
+
+### View
+- **One part at a time** (Show individually | Show all parts), with Back / Show answer / Next fixed at the foot, the picture pinned: the given figure first (a table of data, a graph with one line drawn, a tableau), then the part's answer filling it in (the line, the shaded region, the vertices and objective line, the tableau after the iteration).
+- **Marks and mark lines** under each revealed answer, the (?) working under the answer, and a **Practise this** link on every part to the skill tool and options that drill it.
+- **Drawn answers are drawn** (rule: an answer that can be drawn goes on the picture): graphs and tableaux are never described in words when they can be shown.
+- **The picture is readable at the papers' own scale** (the graph grid the paper gives, axes sized so the whole region shows, the vertices labelled) on phone, tablet and laptop (`docs/playbooks/viewports.md`); the question zone does not move when an answer is revealed.
+
+### Print
+- **A paper a teacher can hand out.** Name and date, the chain's total marks and time, question context above the figure, each part with its marks (right-aligned, "(3)") and answer space in proportion to the marks, "(Total n marks)" at the end, as the papers set it.
+- **Blank figures the student draws on**: a blank grid with the papers' scale for a graph, a blank tableau with the column headings given (the papers give the headings and leave the rows blank), enough blank rows and a second blank tableau for a second iteration.
+- **Mark scheme pages** with the model answers, the completed graph or tableau, the B1 / M1 / A1 / E1 / R1 lines under each part and the common errors; a question and its mark scheme are always the same question (rebuilt from the seed).
+- **Layout that never breaks a part** from its figure; a short chain shares a page, a long chain starts on a fresh one.
+- **Hand-picked printing only** (the saved-questions basket), as the other Decision tools; no random worksheet.
+- **Checked, not assumed**: a print test per chain (structure: marks, blank figures, answer pages) and a look at a rendered PDF page of each chain before it goes live.
+
+### Review pack
+A dev-mode page (and a printed sheet) lists three generated questions per chain, question and mark scheme side by side, for Harry to scan before a chain is switched on. Anything he marks as wrong or thin is fixed in the generator, not worked around.
+
+## What the exam set tells the tools
+The exam chains are the test of the skill tools: wherever a chain has to bend the tool to match a paper, that is information about the tool. Two mechanisms:
+- **Every part names its skill** (tool, sub-tool, options), so a coverage table (part, tool, options, how often) is generated by a test and shows which skills and options the exam set relies on most, and which part has no skill behind it (those are the written-reasoning parts above, and later any skill the chain wants but the tools do not teach).
+- **A differences log.** Whenever building a chain shows that the tools do something differently from the papers, it goes in the table below, and (with Harry's approval) becomes a progression on that tool's card in the Project plan. The tools are not changed in the exam build itself.
+
+First entries (checked 2026-12-12 against the current papers and the code):
+| Difference | In the papers (current spec) | In the tools | For Harry to decide |
+|---|---|---|---|
+| Slack variable names | letters: `r, s` for two constraints, `r, s, t` or `s, t, u` for three | always `s₁, s₂, s₃ …` (decided 2026-11-21) | keep `s₁ …` in the tools and use the papers' letters in the exam chains, or add the paper letters as a tool option (a display option, not a Question Option, if it only changes the names) |
+| Value column heading | "value" (lowercase) | "Value" | match the paper in the exam chains |
+| Tableau columns | `P x y r s value`: no basic-variable column, no row labels, no θ column | the tool has layouts (Cambridge A, Oxford B) and a θ column beside the tableau | check layout A against a paper page when the S2 part is built; the exam tableau should look exactly like the paper |
+
+Later entries are added as the chains are built (graph grid and scale, the wording of "state the optimum", how a tableau iteration is asked).
 
 ## Correctness (the tests will check)
 - Every part's marks equal its scheme lines; the total marks and the suggested time (about 1.1 minutes a mark) are consistent (as `flowExam.test.ts`).
@@ -87,17 +128,27 @@ Proposed: **Level 1** is the AS-sized chain (two variables, three or four constr
 - A measured acceptance rate for each recipe, asserted in tests.
 - Generation is seed-replayable (rule R45): all randomness through `Math.random`, no state between calls (`seedReplay.test.ts`).
 - Every KaTeX string renders (`generators.test.ts` rules apply to the exam generators too, if the shell exposes them).
-- Printing: a paper then a mark scheme through `printExam.ts`; blank axes for a drawn answer.
+- Printing: a paper then a mark scheme through `printExam.ts`; blank axes for a drawn answer, a blank tableau with its headings, answer pages from the same seed.
+- Corpus coverage: every chain and part id appears in a corpus row (as `flowCorpus.test.ts`).
+- The coverage table (part, tool, options, count) is generated by a test, so a part with no skill behind it is visible.
+
+## Build order (the first slice, then each next)
+1. **Slice 1: F, G1, S2** (the `LpCase` composer and the two adapters, the parts for those three chains, the view and print for them, the review pack, the tests above). Review with Harry before anything else is built.
+2. **Slice 2:** G2 and S1, with the new written-reasoning parts they need.
+3. **Slice 3:** G3 and Q.
+4. **Slice 4:** P1 and P2, once the range-of-k skill and the letter-coefficient option exist.
+Each slice is committed and pushed on its own, with a patch note.
 
 ## Where it lives
 A new tool page, **Linear Programming Exam Questions** (`/lp-exam`), listed under the Decision hub's linear programming chapter card, like `/cpa-exam` for Critical Path: a thin page over the shared chains, built on `DecisionShell` with `ExamView`. Reason: a chain crosses formulate, graphical and simplex, so it belongs to none of the three skill tools. Printing is by hand-picked saved questions only (no random worksheet), as for the other Decision tools.
 
-## To decide with Harry
-1. **A separate page `/lp-exam`, or an "Exam style" switch inside each skill tool?** Recommended: the separate page (chains cross tools).
-2. **Levels:** AS-sized and A-level-sized as above, or by number of parts?
-3. **Written-reasoning parts:** a small stock set of model answers per kind of situation, self-marked, as in Critical Path's "limitation" part. Acceptable? (No typed-answer marking, as elsewhere.)
-4. **The first slice:** F, G1 and S2 (the shortest, three reuse a skill generator each), then G2 and S1, then G3, Q, and the parametric chains P1 and P2 once the two Project plan progressions exist.
-5. **Spot-check the corpus mapping** (the question-to-row references were made from the text of the PDFs; a short check by Harry before building would catch a mislabel).
+## Decisions (Harry, 2026-12-12)
+1. **A separate page**, `/lp-exam` (not a switch inside each skill tool).
+2. **AS and A-level**, as in "Levels".
+3. **Written-reasoning parts** are stock, self-marked model answers by kind of situation.
+4. **First slice:** F, G1 and S2; then G2 and S1; then G3 and Q; then P1 and P2 once the two Project plan progressions are built.
+5. **The corpus mapping** is accepted as it stands (a mislabel found later is corrected in the corpus, not here).
+6. **Quality is the point.** This set drives what we go back and change in the skill tools, so it has to be genuinely useful in **generation, view and print**. The next three sections are the bar; a chain is not "done" until it meets them.
 
 ## Not built / out of scope
 - Game theory chains (`specs/corpus/game-theory-styles.md`).
