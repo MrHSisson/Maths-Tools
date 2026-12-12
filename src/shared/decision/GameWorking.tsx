@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";
+import NumberLines from "./representations/NumberLines";
 import PayoffView from "./representations/PayoffView";
 import type { GameViewState } from "./gameTypes";
 import type { DecisionProblem, SolveStep } from "./types";
@@ -59,6 +60,7 @@ function Page({ p, v }: { p: DecisionProblem; v: GameViewState | undefined }) {
           {v.lines.map((l, i) => <div key={i}><Prose text={l} /></div>)}
         </div>
       )}
+      {v?.bars && v.bars.length > 0 && <div style={{ marginTop: "0.8em", fontSize: "1em" }}><NumberLines bars={v.bars} /></div>}
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { createElement } from "react";
 import { __seed as dominance } from "../tools/Decision/GameDominance";
 import { renderToStaticMarkup } from "react-dom/server";
 import PayoffView from "../shared/decision/representations/PayoffView";
+import NumberLines from "../shared/decision/representations/NumberLines";
 import { solveGame } from "../shared/decision/gameSolve";
 import { atX, dominanceRange, inRange, rat } from "../shared/decision/gameDominance";
 import { referenceDominatedAt, referenceDominations, referenceGame } from "../shared/decision/gameReference";
@@ -180,6 +181,23 @@ describe("range", () => {
       const d = data("gtRange", 2);
       const html = renderToStaticMarkup(createElement(PayoffView, { table: d.table }));
       expect(html).toMatch(/<td[^>]*>[^<]*x[^<]*<\/td>/);
+    }
+  });
+  it("the working draws number lines: open circles for strict, filled for weak, and the last one is the answer", () => {
+    for (const weak of ["strict", "weak"]) for (let n = 0; n < 60; n++) {
+      const p = gen("gtRange", 3, { dmKind: weak });
+      const steps = solveGame(p).filter((s) => s.gameView!.bars);
+      expect(steps.length).toBeGreaterThan(0);
+      for (const s of steps) {
+        const html = renderToStaticMarkup(createElement(NumberLines, { bars: s.gameView!.bars! }));
+        expect(html).toContain("<svg");
+        const filled = (html.match(/<circle[^>]*fill="#1d4ed8"/g) ?? []).length, open = (html.match(/<circle[^>]*fill="#fff"/g) ?? []).length;
+        if (weak === "weak") expect(open, html).toBe(0); else expect(filled, html).toBe(0);
+      }
+      // the combined bar is exactly the range the library gives
+      const last = steps[steps.length - 1].gameView!.bars!;
+      const d = p.game as GameProblemData, dom = d.dom!;
+      expect(last[last.length - 1].range).toEqual(dominanceRange(dom.lin!, dom.index!, { weak: dom.weak, axis: dom.rangeAxis! }));
     }
   });
   it("both rows and columns are asked about, and the answer text reads as a range", () => {

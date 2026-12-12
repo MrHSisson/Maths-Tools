@@ -1,6 +1,6 @@
 // Game Theory (specs/game-theory.md): the shapes a game question and its working are made of. Types only.
 
-import type { Axis, LinMatrix } from "./gameDominance";
+import type { Axis, Interval, LinMatrix } from "./gameDominance";
 
 type GameKind = "read" | "build" | "other" | "playsafe" | "stable" | "find" | "reduce" | "range";
 /** What a "read a table" question asks. */
@@ -70,6 +70,9 @@ export interface GameProblemData {
   reduced?: GameTable;
 }
 
+/** One number line: where x is allowed to be (shaded), with an open or closed circle at each end. */
+export interface NumberBar { label: string; range: Interval[] }
+
 /** How much of a game picture is drawn at one step. */
 export interface GameViewState {
   /** which table the main picture is: the one the question shows, or A's table built from B's */
@@ -91,6 +94,8 @@ export interface GameViewState {
   domBy?: { axis: Axis; index: number };
   /** the table being written (build, other): how many of its rows are on show */
   answer?: { table: GameTable; rows: number };
+  /** number lines drawn under the working, one per bar, all on one shared scale */
+  bars?: NumberBar[];
   /** working under the pictures: plain text with maths between $…$ */
   lines: string[];
 }

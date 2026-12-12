@@ -86,7 +86,7 @@ Three tabs, not four: "explain why a line is (or is not) dominated" is a way of 
 ## 8. As built (deviations from this brief)
 
 - **Tab keys** are `gtFind`, `gtReduce` and `gtRange`; the tool is `game-dominance`, registered `enabled: false`, DF4 mapped in `decisionSpec.ts`.
-- **The number line under a range answer** was not built. The working writes one inequality per column, then combines them, and the answer is given as text such as `x < −2 or x > 2`. It can be added later as a picture on the range tab.
+- **The number line under a range answer** is built, in the working steps only (2026-12-12): one line per position under the inequalities, then the same lines with an "All together" line, and for two dominating lines a "Either" line. Open circles for strict, filled for weak, one shared scale per step. It is not shown on the question or the board.
 - **Options:** *Question* (Mixed, Find the dominated lines, Is this line dominated?) and *Look-alikes* are the names for what the brief called the explain question and the decoys; *Equal Lines* is a Level 2 option; *Players* (named) is offered at Level 2 and 3.
 - **A reduce question never ends below a 2×2**, and where a size rarely allows the wanted stable or unstable ending the other ending is used rather than none. A weak question tries the larger tables first, because weak dominance on a 3×4 table tends to collapse to a single line.
 - **A weak range answer always has closed ends and a strict one open ends**; a table where two lines happen to be identical at a boundary is left out, so the end never opens by coincidence.

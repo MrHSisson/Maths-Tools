@@ -2126,7 +2126,7 @@
     "Graph",
     "SVG diagram"
    ],
-   "spec": false
+   "spec": true
   },
   {
    "id": "lp-formulate",

@@ -4,7 +4,7 @@
 import { dominanceRange, dominatedLines, inequalityRange, linText, rangeText, reduceByDominance, type Axis, type Lin } from "./gameDominance";
 import { whyNot } from "./gameDominanceGenerate";
 import { pureSteps, step } from "./gameSteps";
-import type { GameProblemData, GameTable } from "./gameTypes";
+import type { GameProblemData, GameTable, NumberBar } from "./gameTypes";
 import type { SolveStep } from "./types";
 
 const isRow = (a: Axis): boolean => a === "row";
@@ -98,27 +98,33 @@ function solveRange(d: GameProblemData): SolveStep[] {
   const out: SolveStep[] = [];
   const whole = dominanceRange(L, s, { weak, axis });
   const pieces: { k: number; text: string }[] = [];
+  const pieceBars: NumberBar[] = [];
   lines.forEach((other, k) => {
     if (k === s) return;
     const pair = isRow(axis) ? [other, lines[s]] : lines[s].map((_, p) => [other[p], lines[s][p]]);
     const range = dominanceRange(pair, 1, { weak, axis });
     if (range.length === 0) return;
     const rel = weak ? (isRow(axis) ? "\\ge" : "\\le") : isRow(axis) ? ">" : "<";
+    const posBars: NumberBar[] = other.map((l, p) => {
+      const mine = lines[s][p];
+      return { label: positionName(t, axis, p), range: inequalityRange(sign * (l.a - mine.a), sign * (l.b - mine.b), !weak) };
+    });
     const ineqLines = other.map((l, p) => {
       const mine = lines[s][p];
       const c = sign * (l.a - mine.a), e = sign * (l.b - mine.b);
       return `${positionName(t, axis, p)}: $${linText(l)} ${rel} ${linText(mine)}$, so ${rangeText(inequalityRange(c, e, !weak))}`;
     });
     out.push(step(`${nameOf(t, axis, k)} must be at least as good as ${nameOf(t, axis, s)} in every position (${better(axis)}).`,
-      { domOn: { axis, index: s }, domBy: { axis, index: k }, lines: ineqLines }, "Inequalities"));
+      { domOn: { axis, index: s }, domBy: { axis, index: k }, lines: ineqLines, bars: posBars }, "Inequalities"));
     pieces.push({ k, text: rangeText(range) });
-    out.push(step(`All of these must hold together: ${nameOf(t, axis, s)} is dominated by ${nameOf(t, axis, k)} for ${rangeText(range)}.`,
-      { domOn: { axis, index: s }, domBy: { axis, index: k }, lines: [`${rangeText(range)}`] }, "Combine"));
+    pieceBars.push({ label: `By ${nameOf(t, axis, k)}`, range });
+    out.push(step(`All of these must hold together, so ${nameOf(t, axis, s)} is dominated by ${nameOf(t, axis, k)} only where the shaded parts overlap.`,
+      { domOn: { axis, index: s }, domBy: { axis, index: k }, lines: [`${rangeText(range)}`], bars: [...posBars, { label: "All together", range }] }, "Combine"));
   });
   if (pieces.length > 1) {
-    out.push(step(`Dominated by either line, so join the two ranges with "or".`, { domOn: { axis, index: s }, lines: [rangeText(whole)] }, "Join"));
+    out.push(step(`Dominated by either line, so join the two ranges with "or": shade everything that either line shades.`, { domOn: { axis, index: s }, lines: [rangeText(whole)], bars: [...pieceBars, { label: "Either", range: whole }] }, "Join"));
   }
-  if (pieces.length === 0) out.push(step(`No other line ever beats ${nameOf(t, axis, s)} in every position.`, { domOn: { axis, index: s }, lines: [rangeText(whole)] }, "None"));
+  if (pieces.length === 0) out.push(step(`No other line ever beats ${nameOf(t, axis, s)} in every position.`, { domOn: { axis, index: s }, lines: [rangeText(whole)], bars: [{ label: "Never", range: whole }] }, "None"));
   return out;
 }
 
