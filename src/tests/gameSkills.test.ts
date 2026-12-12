@@ -107,6 +107,17 @@ describe("pay-off matrices answers", () => {
     }
     expect(shares).toBeGreaterThan(50); expect(cycles).toBeGreaterThan(50); expect(numbers).toBeGreaterThan(50);
   });
+  it("build: a win/draw/lose points table has entries 0, 1 or 2 and becomes -1, 0 or 1", () => {
+    let pts = 0;
+    for (const level of [1, 2, 3]) for (let n = 0; n < 200; n++) {
+      const d = gen(payoffs, "gtBuild", level, { bdSituation: "points" }).game!;
+      pts++;
+      expect(d.total).toBe(2);
+      d.table.M.flat().forEach((v) => expect([0, 1, 2]).toContain(v));
+      d.answerTable!.M.flat().forEach((v) => expect([-1, 0, 1]).toContain(v));
+    }
+    expect(pts).toBe(600);
+  });
   it("read: the answer is the table's own entry, reply or row minimum", () => {
     for (const level of [1, 2, 3]) for (let n = 0; n < 200; n++) {
       const p = gen(payoffs, "gtRead", level);

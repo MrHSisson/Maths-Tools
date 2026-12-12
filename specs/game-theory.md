@@ -168,7 +168,7 @@ Apply R19–R26 and R40:
 - **Ties** (switch, L2+): *Allow tied play-safe strategies* (two rows or two columns share the extreme). Off by default at L1; on by default at L2.
 - **Table shows** (exclusive, L3): *A's pay-offs* (default) · *B's pay-offs* (A must convert, or A's strategy is read from B's table's columns).
 - **Context** (switch, L3): *Named players with a short setting* instead of A/B.
-- **Answer Format** (`gtStable`, `gtPure`): *Give the numbers* · *Give the saddle cell* (default off).
+- ~~**Answer Format** (`gtStable`, `gtPure`)~~ **Not built in increment 1** (the picture already rings the saddle cell); revisit with the exam tool.
 - Per-level defaults: L1 sizes 2×2/2×3, ties off; L2 3×3/3×4, ties on; L3 4×4 with context available.
 
 ### 5.3 Levels
@@ -244,6 +244,14 @@ Per tab, a purpose and one plain line per level; per option, what the group is f
 2. **Split:** two tools in increment 1 (`game-payoffs`, `game-playsafe`).
 3. **Decks:** whole-lesson decks come after the exam tool. No Depth cards or Teach decks: those belong to the maths ToolShell, not the Decision shell.
 4. **Exam corpus:** the AQA D2 game-theory tagging pass is left to increment 5.
+
+## 9a. As built in increment 1 (deviations from this brief)
+
+- **Points table** is built as *Win, draw, lose points*: a win scores 2, a draw 1, a loss 0 (total 2, equal share 1), converted by the same share − total/2 rule.
+- **Answer Format (saddle cell)** was not built (see section 5).
+- **Info text** lives in each tool's `config` (as for the other Decision tools), not in `<Tool>.about.ts` files.
+- **Glossary:** maximin, minimax, stable solution and saddle point. "Zero-sum" is left out until a caption uses the word.
+- DF1–DF3 are mapped to the new tools in `decisionSpec.ts`; DF5 stays on the old `mixed-strategies` until increment 3.
 
 ## 10. Out of scope for increment 1
 
