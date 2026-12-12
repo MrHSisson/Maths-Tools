@@ -11,7 +11,7 @@ All comparisons are on A's table.
 - **Column dominance (B's view).** B wants A's pay-off to be small. Column *c* **strictly dominates** column *d* when every entry of *c* is **less than** the matching entry of *d*; it **weakly dominates** when every entry is **less than or equal** and the columns are not identical.
 - **Identical lines** do not dominate each other (neither is better). Where a question includes identical lines the answer is "neither dominates".
 - **One single line has to do it all.** Being beaten by one row in one column and by a different row in another is not dominance. This is the textbook's "common error" and drives the Explain tab.
-- **Reduction.** Delete a dominated row or column, then look again, because a deletion can create new dominance. Stop when none is left. The reduced game is then either stable (finish with the Play-Safe and Stability method) or still unstable (increment 3 takes it on).
+- **Reduction.** Delete a dominated row or column, then look again, because a deletion can create new dominance. Stop when none is left. This tool ends there: it does not decide stability, find the value or solve the game. Those belong to the Play-Safe and Stability tool and to Mixed Strategies, which use dominance as a step.
 - **Order of deletion.** With strict dominance the final game does not depend on the order. With weak dominance it can, so a question that deletes weakly dominated lines states one line at a time and the checker accepts any valid line, but the final reduced game is only asked for when it is the same whichever route is taken (the generator checks this by trying every order).
 - Dominance by a *mixture* of rows is out of scope.
 - **Parametric dominance.** Some entries are linear in a letter, such as `x`, `x + 2` or `2x − 1`. A row is dominated by another exactly when a set of linear inequalities in x all hold, so the answer is a range of x (an interval, a half-line, "all values" or "no values"), with the boundary included or excluded as strict or weak dominance requires. If several rows can dominate the chosen row, the answer is the union of their ranges.
@@ -44,7 +44,7 @@ All comparisons are on A's table.
 | Tab key | Skill | Levels |
 |---|---|---|
 | `gtDelete` | Find a dominated row or column and say which line dominates it | L1 strict, 2×3 or 3×3, one dominated line; L2 weak included, 3×4, more than one choice; L3 4×4 where the first deletion creates the next and a decoy row looks dominated but is not |
-| `gtReduce` | Reduce a game fully, then say whether it is stable and give its value | L1 one deletion then a 2×2; L2 two or three deletions; L3 chained deletions ending stable, or in a 2×2 that is not (stop there) |
+| `gtReduce` | Reduce a game fully and write the reduced matrix | one deletion at the simplest, up to chained deletions where each one creates the next |
 | `gtNever` | Explain why a player would never choose a line, or why a line is *not* dominated | L1 plain comparison; L2 includes B's reversed direction and the common error; L3 context wording |
 | `gtRange` | Find the range of x for which a row (or column) is dominated | L1 one entry is `x`; L2 entries like `x + 2` or `2x`, strict or weak; L3 x appears in two entries or in more than one row, so the answer can be an interval or a union |
 
@@ -56,8 +56,6 @@ All comparisons are on A's table.
 - **Equal lines** (switch, L2+): include identical lines, so a correct answer can be "neither dominates".
 - **Decoys** (switch, L2+): include a line that looks dominated but is beaten by a different line in different columns.
 - **Context** (switch, L3): named players, as in increment 1.
-- **Method** (`gtReduce`, exclusive): *Stop at the reduced game* · *Continue to the value* (default).
-- **Ask for** (`gtRange`) also offers *Range only* · *Range, then the reduced game* (default off; the second stops where the mixed-strategy tool takes over).
 
 ## 5. Pictures and working
 
@@ -79,5 +77,5 @@ All comparisons are on A's table.
 1. **Own tool** (`game-dominance`) — recommended and not contradicted; applied.
 2. **Strict and weak both**, and **column dominance from A's table** (a column dominates when all its entries are less than the other's). Parametric dominance is in this increment as the fourth tab.
 3. **Exam style:** no dominance questions were found in the AQA D2 papers, so the tool is built from the textbook's definitions and the exam style is marked new; the corpus pass stays with increment 5.
-4. **Unstable reduced game:** the tool stops at "not stable" and says so. The link to Mixed Strategies is wired in increment 3. (Recommended default; Harry did not object.)
-5. **Reduce, then solve** (the second half of the textbook's parametric exercise) waits for the Mixed Strategies tool in increment 3.
+4. **Unstable reduced game:** not applicable now, since the tool stops at the reduced matrix. (Replaces the earlier hand-off question.)
+5. **Dominance only (Harry):** solving, stability and the value are not part of this tool. A game is solved in the tools that use dominance as a step (Play-Safe and Stability, Mixed Strategies), so the second half of the textbook's parametric exercise belongs to Mixed Strategies in increment 3.
