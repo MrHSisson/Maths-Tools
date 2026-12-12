@@ -12,6 +12,16 @@ Part of the family in `specs/game-theory.md`. Conventions (A is the row player a
 - **Order of deletion** can change the path but not the final game for strict dominance. Questions that delete several at once state "in any order" only where the end result is the same.
 - Dominance by a *mixture* of rows is out of scope.
 
+## 1a. What the textbook says (Chapter 6, Key point 6.7 and Worked example 6.8; checked 2026-12-12)
+
+- **Strict dominance:** every entry in a row is greater than the matching entry in another row. The row player would never choose the dominated row.
+- **Weak dominance:** every entry is greater than or equal, and the two rows are not the same. "No advantage" in choosing the weakly dominated row. Columns are the same, remembering B wins the negative of the table.
+- **Common error (boxed in the book):** a row is only dominated if the comparison goes the same way in every column against one single row. Being beaten by one row in one column and a different row in another is not dominance. This is a ready-made misconception for the Explain tab.
+- A dominated row or column can be removed to reduce the matrix (Worked example 6.8).
+- Dominance reappears in the graphical method: a dominated column's line lies entirely above the other's and is never on the lower boundary, but a line can be above the lower boundary without being dominated. That belongs to increment 3.
+- Exercise 6B has a parametric case: find the range of values of a letter for which a row is dominated, then solve the reduced game. This suggests a fourth tab (*Range of values*, Level 3), which is not in the brief below yet; see decision 5.
+- Dominance appears only in Chapter 6; Chapters 14 and 30 do not mention it.
+
 ## 2. Shared library (built and tested first)
 
 `src/shared/decision/gameDominance.ts`:
@@ -50,6 +60,7 @@ Library sweep (section 2); every tab × level generates a valid, solvable questi
 ## 7. Open decisions for Harry
 
 1. **Own tool or tabs in Play-Safe?** Recommended: own tool (`game-dominance`), as in the family table, so DF4 has its own place in the spec map.
-2. **Strict only, or weak dominance too?** Recommended: weak dominance (≥ with one strict) as in the textbook, with an option to show ties.
+2. **Strict only, or weak dominance too?** The textbook defines both, so both are in scope. Recommended: *strict* by default at L1, with *weak* included from L2 and the textbook's wording for each, plus the option to include equal lines.
 3. **Does the AQA D2 corpus contain any dominance questions?** Not found in the earlier check (DF4 is marked "unverified"). Recommended: build from the textbook examples and mark the exam style as new.
 4. **Hand-off from an unstable reduced game:** link to the old Mixed Strategies tool for now, or stop at "not stable" until increment 3? Recommended: stop, and wire the link in increment 3.
+5. **Parametric dominance (new, from Exercise 6B):** add a Level 3 tab *Range of values* ("find the range of x for which row 2 is dominated") now, or leave it until the Mixed Strategies tool so it can lead into "then solve the reduced game"? Recommended: leave until increment 3.
