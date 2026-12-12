@@ -1,6 +1,6 @@
 # Exam-style questions
 - **Stage:** developing
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-12
 
 ## Intention
 Every tool that is ready for exams should offer real exam-style questions: a chain of parts with marks, a model answer, a mark scheme and a picture for each part. This playbook is where we say what that means across the site.
@@ -11,6 +11,7 @@ Every tool that is ready for exams should offer real exam-style questions: a cha
 - Every exam question is based on real past-paper questions, tagged in `specs/corpus/`.
 - A checker re-works every answer before a tool goes live.
 - Printing is by hand-picked questions only. There is no random worksheet of exam questions.
+- Tools build the skills and the hard steps; exam questions link those skills together, with small adaptations, so we do not try to cover every way an exam could word a question.
 
 ## Routines
 **Building exam questions for a tool** (a first draft: Harry to correct)
@@ -21,11 +22,12 @@ Every tool that is ready for exams should offer real exam-style questions: a cha
 
 ## Where to read more
 - `docs/architecture/DECISION_SHELL_PLAN.md`
-- `specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`
+- `specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`, `specs/linear-programming-exam-questions.md` (draft)
 
 ## For agents
 - Network Flows has the full pattern (parts library, recipes, Explain and justify, two-figure questions).
 - Critical Path has 11 exam chains but is not yet on the parts and recipes pattern; its exam page is `/cpa-exam`, a thin page over those chains, meant to grow into a whole-paper tool.
+- Linear Programming has skill tools only and no exam chains yet. `specs/linear-programming-exam-questions.md` is the draft (2026-12-12); it follows the current specification first.
 - Minimum Spanning Tree is live as skill practice only. Travelling Salesperson, Route Inspection and Mixed Strategies are dev-gated with no exam chains.
 - DecisionShell uses single-question practice and hand-selected basket printing only (2026-11-16).
 - After those: Dijkstra, Route Inspection extras, best lower bound over every vertex for TSP.

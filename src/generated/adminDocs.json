@@ -873,7 +873,7 @@
    "stage": "established",
    "status": "",
    "measure": "",
-   "updated": "2026-12-05",
+   "updated": "2026-12-12",
    "sections": [
     {
      "title": "Intention",
@@ -896,7 +896,8 @@
         "A tool is started from the scaffold command, never by hand.",
         "Tools register in one place and never edit the landing page.",
         "Every tool keeps its test hook, so the checks find it.",
-        "Zero build errors before a push."
+        "Zero build errors before a push.",
+        "A tool can teach a skill an exam asks for on its own, a hard step practised in isolation, or a building block that only appears inside a bigger skill."
        ]
       }
      ]
@@ -1257,7 +1258,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-05",
+   "updated": "2026-12-12",
    "sections": [
     {
      "title": "Intention",
@@ -1280,7 +1281,8 @@
         "Parts come from a shared library and are put together by recipes. Nobody writes a part inside a chain.",
         "Every exam question is based on real past-paper questions, tagged in `specs/corpus/`.",
         "A checker re-works every answer before a tool goes live.",
-        "Printing is by hand-picked questions only. There is no random worksheet of exam questions."
+        "Printing is by hand-picked questions only. There is no random worksheet of exam questions.",
+        "Tools build the skills and the hard steps; exam questions link those skills together, with small adaptations, so we do not try to cover every way an exam could word a question."
        ]
       }
      ]
@@ -1303,7 +1305,7 @@
        "t": "ul",
        "items": [
         "`docs/architecture/DECISION_SHELL_PLAN.md`",
-        "`specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`"
+        "`specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`, `specs/linear-programming-exam-questions.md` (draft)"
        ]
       }
      ]
@@ -1317,6 +1319,7 @@
        "items": [
         "Network Flows has the full pattern (parts library, recipes, Explain and justify, two-figure questions).",
         "Critical Path has 11 exam chains but is not yet on the parts and recipes pattern; its exam page is `/cpa-exam`, a thin page over those chains, meant to grow into a whole-paper tool.",
+        "Linear Programming has skill tools only and no exam chains yet. `specs/linear-programming-exam-questions.md` is the draft (2026-12-12); it follows the current specification first.",
         "Minimum Spanning Tree is live as skill practice only. Travelling Salesperson, Route Inspection and Mixed Strategies are dev-gated with no exam chains.",
         "DecisionShell uses single-question practice and hand-selected basket printing only (2026-11-16).",
         "After those: Dijkstra, Route Inspection extras, best lower bound over every vertex for TSP."
