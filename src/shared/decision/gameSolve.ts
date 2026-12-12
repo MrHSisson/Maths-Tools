@@ -2,15 +2,11 @@
 // Captions are short and never repeat what the table already shows; the table and the working lines are drawn from `gameView`.
 
 import { analysePure } from "./game";
+import { solveDominance } from "./gameDominanceSolve";
 import { num, resultWords } from "./gameGenerate";
+import { andList, pureSteps, step, tex } from "./gameSteps";
 import type { GameProblemData, GameTable, GameViewState } from "./gameTypes";
 import type { DecisionProblem, SolveStep } from "./types";
-
-const step = (caption: string, view: Omit<GameViewState, "lines"> & { lines?: string[] }, phase?: string): SolveStep =>
-  ({ caption, ...(phase ? { phase } : {}), edgeStates: {}, gameView: { lines: [], ...view } });
-const tex = (xs: number[]): string => xs.join(",\\ ");
-const list = (names: string[], idx: number[]): string => idx.map((i) => names[i]).join(" or ");
-const andList = (names: string[], idx: number[]): string => idx.map((i) => names[i]).join(" and ");
 
 function solveRead(d: GameProblemData): SolveStep[] {
   const t = d.table, M = t.M, p = d.players;
@@ -77,25 +73,11 @@ function solveOther(d: GameProblemData): SolveStep[] {
 
 function solvePure(d: GameProblemData): SolveStep[] {
   const W = d.work ?? d.table;
-  const a = analysePure(W.M), p = d.players;
-  const A = p.a, B = p.b;
+  const p = d.players;
   const main: GameViewState["main"] = d.work ? "work" : "given";
   const out: SolveStep[] = [];
-  if (d.work) out.push(step(`${A}'s pay-offs: negate ${B}'s, then turn the table over.`, { main }, "Convert"));
-  out.push(step(`Least in each row: what ${A} is sure to get.`, { main, rowMins: true, lines: [`Row minima: $${tex(a.rowMins)}$`] }, "Row minima"));
-  out.push(step(`Largest of these: maximin ${num(a.maximin)}, so ${A} plays ${list(W.rowNames, a.aPlaySafe)}.`, { main, rowMins: true, markMax: true, lines: [`Row minima: $${tex(a.rowMins)}$`, `Maximin $=${a.maximin}$`] }, "Maximin"));
-  out.push(step(`Greatest in each column: the most ${B} must allow.`, { main, rowMins: true, markMax: true, colMaxs: true, lines: [`Row minima: $${tex(a.rowMins)}$`, `Column maxima: $${tex(a.colMaxs)}$`] }, "Column maxima"));
-  out.push(step(`Smallest of these: minimax ${num(a.minimax)}, so ${B} plays ${list(W.colNames, a.bPlaySafe)}.`, { main, rowMins: true, markMax: true, colMaxs: true, markMin: true, lines: [`Maximin $=${a.maximin}$`, `Minimax $=${a.minimax}$`] }, "Minimax"));
-  if (d.kind !== "playsafe") {
-    const all = { main, rowMins: true, markMax: true, colMaxs: true, markMin: true };
-    if (a.stable) {
-      const cells = a.saddleCells.map(([i, j]) => W.rowNames[i] + W.colNames[j]).join(" and ");
-      out.push(step(`${num(a.maximin)} = ${num(a.minimax)}: stable. Saddle point ${cells}.`, { ...all, saddle: true, lines: [`Maximin $=$ minimax $=${a.maximin}$`, `Value of the game $=${a.maximin}$`] }, "Stable"));
-    } else {
-      out.push(step(`${num(a.maximin)} ≠ ${num(a.minimax)}: no stable solution.`, { ...all, lines: [`Maximin $=${a.maximin}$`, `Minimax $=${a.minimax}$`, `$${a.maximin}<${a.minimax}$, so there is no stable solution.`] }, "Not stable"));
-    }
-  }
-  return out;
+  if (d.work) out.push(step(`${p.a}'s pay-offs: negate ${p.b}'s, then turn the table over.`, { main }, "Convert"));
+  return [...out, ...pureSteps(W, p, d.kind !== "playsafe", main)];
 }
 
 /** The working of a game question, one beat per board move. */
@@ -106,6 +88,7 @@ export function solveGame(p: DecisionProblem): SolveStep[] {
     case "read": return solveRead(d);
     case "build": return solveBuild(d);
     case "other": return solveOther(d);
+    case "find": case "reduce": case "range": return solveDominance(d);
     default: return solvePure(d);
   }
 }

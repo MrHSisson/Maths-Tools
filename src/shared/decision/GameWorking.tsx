@@ -26,7 +26,7 @@ function Prose({ text }: { text: string }) {
 /** the tables and the working of one beat (or of the question, when `v` is undefined) */
 function Page({ p, v }: { p: DecisionProblem; v: GameViewState | undefined }) {
   const d = p.game!;
-  const main = v?.main === "work" && d.work ? d.work : d.table;
+  const main = v?.main === "work" && d.work ? d.work : v?.main === "reduced" && d.reduced ? d.reduced : d.table;
   const showMain = d.kind !== "build" || d.showGiven;
   const writing = d.answerTable && (d.kind === "build" || d.kind === "other");
   const answerRows = v?.answer?.rows ?? 0;

@@ -11,6 +11,7 @@ import { solvePrimMatrix } from "../shared/decision/mstSolve";
 import { solveGame } from "../shared/decision/gameSolve";
 import { __seed as gamePay } from "../tools/Decision/GamePayoffs";
 import { __seed as gameSafe } from "../tools/Decision/GamePlaySafe";
+import { __seed as gameDom } from "../tools/Decision/GameDominance";
 
 function captions(): string[] {
   const out: string[] = [];
@@ -20,7 +21,7 @@ function captions(): string[] {
   }
   for (const st of ["initialFlow", "missingFlow", "potentials", "augment", "cutValue", "maxFlow", "nodeCap", "superST"])
     for (const lv of [1, 2, 3]) for (const s of __flow.solve(__flow.generate(lv, { subTool: st, options: {} }))) out.push(s.caption);
-  for (const ex of [gamePay, gameSafe]) for (const st of ex.subTools) {
+  for (const ex of [gamePay, gameSafe, gameDom]) for (const st of ex.subTools) {
     const ctx = { subTool: st.key, options: {} };
     for (let lv = 1; lv <= (st.levels ?? 3); lv++) for (let i = 0; i < 6; i++) for (const s of solveGame(ex.generate(lv, ctx))) out.push(s.caption);
   }

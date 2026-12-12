@@ -5,9 +5,9 @@
 import { analysePure, fromSharedTotal, hasBothSigns, labelsOf, negateTranspose, otherShare, type GameMatrix } from "./game";
 import type { GamePlayers, GameProblemData, GameTable, ReadAsk } from "./gameTypes";
 
-const rnd = (n: number): number => Math.floor(Math.random() * n);
-const randInt = (a: number, b: number): number => a + rnd(b - a + 1);
-const pick = <T,>(xs: readonly T[]): T => xs[rnd(xs.length)];
+export const rnd = (n: number): number => Math.floor(Math.random() * n);
+export const randInt = (a: number, b: number): number => a + rnd(b - a + 1);
+export const pick = <T,>(xs: readonly T[]): T => xs[rnd(xs.length)];
 /** one of the ticked choices of a multi option, at random */
 export const pickOf = (v: string | undefined, fallback: string): string => { const xs = (v || fallback).split(",").filter(Boolean); return xs[rnd(xs.length)] ?? fallback; };
 
@@ -19,12 +19,12 @@ export interface GameQuestion { data: GameProblemData; prompt: string; answerTex
 // ── Players ────────────────────────────────────────────────────────────────────────────
 // Row player first. Each pair has different initials, which label the strategies (S₁, J₁…).
 const NAMED: [string, string][] = [["Sarina", "Jeremy"], ["Hayley", "Sanjit"], ["Greg", "Aidan"], ["Alex", "Becky"], ["Maya", "Tom"], ["Priya", "Callum"]];
-function makePlayers(named: boolean): GamePlayers {
+export function makePlayers(named: boolean): GamePlayers {
   if (!named) return { a: "A", b: "B", aInit: "A", bInit: "B", named: false };
   const [a, b] = pick(NAMED);
   return { a, b, aInit: a[0], bInit: b[0], named: true };
 }
-const tableOf = (M: GameMatrix, p: GamePlayers, heading?: string): GameTable => ({
+export const tableOf = (M: GameMatrix, p: GamePlayers, heading?: string): GameTable => ({
   M, rowNames: labelsOf(p.aInit, M.length), colNames: labelsOf(p.bInit, M[0].length), rowOwner: p.a, colOwner: p.b, ...(heading ? { heading } : {}),
 });
 
@@ -60,8 +60,8 @@ function wishMatrix(w: MatrixWish): GameMatrix {
   throw new Error(`game generator: no ${w.m}×${w.n} ${w.type} matrix found`);
 }
 
-const aName = (p: GamePlayers) => p.a;
-const bName = (p: GamePlayers) => p.b;
+export const aName = (p: GamePlayers) => p.a;
+export const bName = (p: GamePlayers) => p.b;
 
 // ═══════════════════════════════════════════════════════════════════════════════════════
 // Play-safe and stable (game-playsafe)

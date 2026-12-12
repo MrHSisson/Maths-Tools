@@ -65,6 +65,22 @@ export const DECISION_GLOSSARY: GlossaryTerm[] = [
   },
   // ── Game theory ───────────────────────────────────────────────────────────
   {
+    id: "dominated", name: "Dominated line", pattern: /\bdominated\b/i,
+    definition: "A row (or column) that another row (or column) of the same player beats. The row player wants bigger pay-offs and the column player smaller ones, so a player would never choose a dominated line and it can be deleted without changing the game.",
+  },
+  {
+    id: "weakdom", name: "Weak dominance", pattern: /\bnever worse\b/i,
+    definition: "One line weakly dominates another when it is at least as good in every position and better in at least one. There is no advantage in choosing the weakly dominated line, so it can also be deleted. Two identical lines do not dominate each other.",
+  },
+  {
+    id: "strictdom", name: "Strict dominance", pattern: /\bbetter everywhere\b/i,
+    definition: "One line strictly dominates another when it is better in every position, not just at least as good. A player never chooses a strictly dominated line.",
+  },
+  {
+    id: "reduced", name: "Reduced matrix", pattern: /\breduced matrix\b/i,
+    definition: "What is left of a pay-off matrix after every dominated row and column has been deleted, repeating until none is left. Deleting one line can make another dominated, so the process is repeated. Keep the original labels so the strategies can be named.",
+  },
+  {
     id: "maximin", name: "Maximin", pattern: /\bmaximin\b/i,
     definition: "A's play-safe choice. Find the smallest pay-off in each row (the worst that row can give A), then take the largest of those. A can guarantee at least this much whatever B does.",
   },

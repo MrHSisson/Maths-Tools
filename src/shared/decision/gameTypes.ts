@@ -1,6 +1,8 @@
 // Game Theory (specs/game-theory.md): the shapes a game question and its working are made of. Types only.
 
-type GameKind = "read" | "build" | "other" | "playsafe" | "stable";
+import type { Axis, LinMatrix } from "./gameDominance";
+
+type GameKind = "read" | "build" | "other" | "playsafe" | "stable" | "find" | "reduce" | "range";
 /** What a "read a table" question asks. */
 export type ReadAsk = "pair" | "aBest" | "bBest" | "guarantee";
 
@@ -13,6 +15,24 @@ export interface GameTable {
   colOwner: string;
   /** a small heading above the table ("A's customers"), if it needs one */
   heading?: string;
+  /** what each cell shows when it is not just the number (a table with a letter in it: "x + 2") */
+  cells?: string[][];
+}
+
+/** The dominance questions (specs/game-dominance.md). */
+interface DominanceData {
+  /** whether weakly dominated lines count in this question */
+  weak: boolean;
+  /** find: the whole table, or one named line to explain */
+  explain?: { axis: Axis; index: number };
+  /** find: which kind of line is asked about */
+  axis?: Axis | "either";
+  /** reduce: go on to say whether the reduced game is stable */
+  stability?: boolean;
+  /** range: the table with a letter in it, and the line asked about */
+  lin?: LinMatrix;
+  index?: number;
+  rangeAxis?: Axis;
 }
 
 export interface GamePlayers { a: string; b: string; aInit: string; bInit: string; named: boolean }
@@ -44,12 +64,16 @@ export interface GameProblemData {
   showGiven?: boolean;
   /** other: the layout the question gives */
   layout?: "a" | "b";
+  /** find, reduce, range */
+  dom?: DominanceData;
+  /** reduce: the matrix left when nothing more is dominated (original labels kept) */
+  reduced?: GameTable;
 }
 
 /** How much of a game picture is drawn at one step. */
 export interface GameViewState {
   /** which table the main picture is: the one the question shows, or A's table built from B's */
-  main?: "given" | "work";
+  main?: "given" | "work" | "reduced";
   hiRow?: number;
   hiCol?: number;
   hiCell?: [number, number];
@@ -60,6 +84,11 @@ export interface GameViewState {
   markMin?: boolean;
   /** ring the saddle cell(s) */
   saddle?: boolean;
+  /** lines deleted so far (drawn struck through), in the original numbering */
+  struck?: { rows: number[]; cols: number[] };
+  /** the line being shown to be dominated, and the line that dominates it */
+  domOn?: { axis: Axis; index: number };
+  domBy?: { axis: Axis; index: number };
   /** the table being written (build, other): how many of its rows are on show */
   answer?: { table: GameTable; rows: number };
   /** working under the pictures: plain text with maths between $…$ */

@@ -1,6 +1,6 @@
 # Game theory increment 2 — Dominance (`game-dominance`, DF4)
 
-**Status: ready (Harry's decisions, 2026-12-12, section 7).**
+**Status: implemented behind `enabled: false` (2026-12-12). As built differs from the brief in section 8.**
 Part of the family in `specs/game-theory.md`. Conventions are unchanged: A is the row player and maximises, B is the column player, and the matrix shows A's pay-offs unless a question says otherwise.
 
 ## 1. Maths
@@ -82,3 +82,12 @@ Three tabs, not four: "explain why a line is (or is not) dominated" is a way of 
 3. **Exam style:** no dominance questions were found in the AQA D2 papers, so the tool is built from the textbook's definitions and the exam style is marked new; the corpus pass stays with increment 5.
 4. **Unstable reduced game:** the tool says "not stable" and stops. The link to Mixed Strategies is wired in increment 3.
 5. **No mixed strategies here (Harry):** stability and the value of a stable game are fine in this tool, but finding mixed strategies is not. The second half of the textbook's parametric exercise (solve the reduced game) belongs to Mixed Strategies in increment 3.
+
+## 8. As built (deviations from this brief)
+
+- **Tab keys** are `gtFind`, `gtReduce` and `gtRange`; the tool is `game-dominance`, registered `enabled: false`, DF4 mapped in `decisionSpec.ts`.
+- **The number line under a range answer** was not built. The working writes one inequality per column, then combines them, and the answer is given as text such as `x < −2 or x > 2`. It can be added later as a picture on the range tab.
+- **Options:** *Question* (Mixed, Find the dominated lines, Is this line dominated?) and *Look-alikes* are the names for what the brief called the explain question and the decoys; *Equal Lines* is a Level 2 option; *Players* (named) is offered at Level 2 and 3.
+- **A reduce question never ends below a 2×2**, and where a size rarely allows the wanted stable or unstable ending the other ending is used rather than none. A weak question tries the larger tables first, because weak dominance on a 3×4 table tends to collapse to a single line.
+- **A weak range answer always has closed ends and a strict one open ends**; a table where two lines happen to be identical at a boundary is left out, so the end never opens by coincidence.
+- **Glossary:** dominated line, weak dominance, strict dominance and reduced matrix.

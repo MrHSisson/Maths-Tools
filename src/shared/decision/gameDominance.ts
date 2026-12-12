@@ -40,9 +40,9 @@ export const dominatedRows = (M: GameMatrix): Domination[] => dominatedLines(M, 
 export const dominatedCols = (M: GameMatrix): Domination[] => dominatedLines(M, "col");
 
 /** One deletion, in the original numbering of rows and columns. */
-export interface Deletion extends Domination { axis: Axis }
+interface Deletion extends Domination { axis: Axis }
 
-export interface Reduction {
+interface Reduction {
   steps: Deletion[];
   /** the rows and columns left, as original indices */
   rows: number[];
@@ -109,16 +109,16 @@ const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a 
 export const rat = (n: number, d: number): Rat => { const g = gcd(n, d) || 1; const s = d < 0 ? -1 : 1; return { n: (s * n) / g, d: (s * d) / g }; };
 const cmp = (p: Rat, q: Rat): number => p.n * q.d - q.n * p.d;
 
-export interface Bound { v: Rat; closed: boolean }
+interface Bound { v: Rat; closed: boolean }
 /** an interval of x; a null end is unbounded */
 export interface Interval { lo: Bound | null; hi: Bound | null }
 /** sorted, disjoint intervals */
-export type RangeSet = Interval[];
+type RangeSet = Interval[];
 
 const ALL: RangeSet = [{ lo: null, hi: null }];
 
 /** the x with c·x + e > 0 (or ≥ 0) */
-function constraint(c: number, e: number, strict: boolean): RangeSet {
+export function inequalityRange(c: number, e: number, strict: boolean): RangeSet {
   if (c === 0) return e > 0 || (e === 0 && !strict) ? ALL : [];
   const v = rat(-e, c);
   return c > 0 ? [{ lo: { v, closed: !strict }, hi: null }] : [{ lo: null, hi: { v, closed: !strict } }];
@@ -184,7 +184,7 @@ export function dominanceRange(M: LinMatrix, index: number, o: { weak: boolean; 
     if (k === index) return;
     const diffs = other.map((l, t) => ({ a: sign * (l.a - lines[index][t].a), b: sign * (l.b - lines[index][t].b) }));
     let S = ALL;
-    for (const { a, b } of diffs) S = intersect(S, constraint(a, b, !o.weak));
+    for (const { a, b } of diffs) S = intersect(S, inequalityRange(a, b, !o.weak));
     if (o.weak) {
       const z = allZero(diffs);
       if (z === "always") S = [];

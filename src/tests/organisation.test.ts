@@ -66,7 +66,7 @@ const STANDALONE_BY_DESIGN = [
   "Decision/RouteInspection",
   "Decision/TravellingSalesperson",
   "Decision/GamePayoffs",
-  "Decision/GamePlaySafe",
+  "Decision/GamePlaySafe", "Decision/GameDominance",
   "FurtherMechanics/DimensionalAnalysis",
   "FurtherMechanics/WorkDone",
   "FurtherMechanics/Energy",

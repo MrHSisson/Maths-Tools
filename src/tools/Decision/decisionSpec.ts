@@ -103,7 +103,7 @@ export const DECISION_CHAPTERS: DecisionChapter[] = [
     ],
   },
   {
-    id: "DF", name: "Game theory", toolIds: ["game-payoffs", "game-playsafe", "mixed-strategies"],
+    id: "DF", name: "Game theory", toolIds: ["game-payoffs", "game-playsafe", "game-dominance", "mixed-strategies"],
     resources: [aqa("D2", "D2 Game Theory"), aqa("D2", "D2 Game Theory MS"), edx("D2", "D2 Game Theory")],
     statements: [
       st("DF1", "Understand, interpret and construct pay-off matrices.", true, ["D2"], "supported"),
@@ -189,6 +189,7 @@ export const DECISION_PAIRINGS: Record<string, SubToolRef[]> = {
   DF1: [plain("game-payoffs", "gtRead", "Read a table", true), plain("game-payoffs", "gtBuild", "Build a table", true)],
   DF2: [plain("game-playsafe", "gtPlaySafe", "Play-safe strategies", true), plain("game-playsafe", "gtStable", "Stable or not", true)],
   DF3: [plain("game-playsafe", "gtStable", "Stable or not", true)],
+  DF4: [plain("game-dominance", "gtFind", "Find dominated lines", true), plain("game-dominance", "gtReduce", "Reduce a game", true), plain("game-dominance", "gtRange", "Range of values", true)],
   DF5: [plain("mixed-strategies", "mixed", "Mixed Strategies", true)],
   DE1: [cpa("network", "Network from a table", "as"), cpa("table", "Table from a network", "as")],
   // DE2 asks for earliest and latest times: Forward pass is the earliest, Backward pass the latest (Missing time uses both)

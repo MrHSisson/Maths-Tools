@@ -5271,6 +5271,29 @@
    ],
    "changes": []
   },
+  "game-dominance": {
+   "subTools": [
+    {
+     "key": "gtFind",
+     "name": "Find dominated lines",
+     "purpose": "Which line dominates which, or why none does",
+     "levels": []
+    },
+    {
+     "key": "gtReduce",
+     "name": "Reduce a game",
+     "purpose": "Delete dominated lines, then stability",
+     "levels": []
+    },
+    {
+     "key": "gtRange",
+     "name": "Range of values",
+     "purpose": "For which x is a line dominated?",
+     "levels": []
+    }
+   ],
+   "changes": []
+  },
   "mixed-strategies": {
    "purpose": "Find the best mixed strategy and the value of a zero-sum game from its payoff table.",
    "subTools": [
