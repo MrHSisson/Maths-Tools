@@ -56,7 +56,7 @@ export default function PayoffView({ table, view = {}, rowsShown, blank }: { tab
       <tbody>
         {M.map((row, i) => (
           <tr key={i}>
-            {i === 0 && <th rowSpan={m + (view.colMaxs ? 1 : 0)} style={{ ...ban, writingMode: m > 2 ? "vertical-rl" : undefined, transform: undefined }}>{owner(table.rowOwner)}</th>}
+            {i === 0 && <th rowSpan={m + (view.colMaxs ? 1 : 0)} style={ban}>{owner(table.rowOwner)}</th>}
             <th style={{ ...lab, ...(roleRow(i) ? { background: tint(roleRow(i)) } : {}), ...(struckRow(i) ? { color: "#94a3b8", textDecoration: "line-through" } : {}) }}>{rowNames[i]}{mark(roleRow(i))}</th>
             {row.map((v, j) => <td key={j} style={cellStyle(i, j)}>{shown(i) ? (table.cells ? table.cells[i][j] : minus(v)) : " "}</td>)}
             {view.rowMins && (
