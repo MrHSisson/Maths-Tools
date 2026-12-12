@@ -239,28 +239,6 @@ function genNumber(level: number, players: GamePlayers): GameQuestion {
   throw new Error("game generator: no number game found");
 }
 
-/** A league-style game: a win scores 2, a draw 1 and a loss 0, so the two scores always total 2 and an equal share (1) is the zero point. */
-function genPoints(level: number, players: GamePlayers): GameQuestion {
-  const m = level === 1 ? 2 : 3, n = level === 1 ? 2 : level === 2 ? 3 : pick([3, 4]);
-  const ctx = pick([{ who: "teams", thing: "tactics" }, { who: "chess clubs", thing: "opening styles" }, { who: "debating teams", thing: "approaches" }]);
-  const A = aName(players), B = bName(players);
-  for (let tries = 0; tries < 5000; tries++) {
-    const shares: GameMatrix = Array.from({ length: m }, () => Array.from({ length: n }, () => randInt(0, 2)));
-    const gain = fromSharedTotal(shares, 2);
-    if (!hasBothSigns(gain)) continue;
-    const given = tableOf(shares, players, `${A}'s points`);
-    const ans = tableOf(gain, players);
-    const explain = shares.map((r) => r.map((s) => `$${s}-1=${s - 1}$`));
-    const context = `${A} and ${B} are ${ctx.who} in a match. Each picks one of their ${ctx.thing} in secret. A win scores 2 points, a draw 1 and a loss 0. The table shows the points ${A} scores for each pair of ${ctx.thing}.`;
-    return {
-      data: { kind: "build", players, table: given, answerTable: ans, context, explain, total: 2, showGiven: true },
-      prompt: `Write down the pay-off matrix for ${A} as a zero-sum game, where a draw scores 0.`,
-      answerText: matrixText(ans),
-    };
-  }
-  throw new Error("game generator: no points table found");
-}
-
 function genShare(level: number, players: GamePlayers, both: boolean): GameQuestion {
   const m = level === 1 ? 2 : 3, n = level === 1 ? 2 : pick([2, 3]);
   const ctx = pick(SHOP_CONTEXTS);
@@ -309,10 +287,9 @@ function genCyclic(level: number, players: GamePlayers): GameQuestion {
 
 export function genBuild(level: number, o: BuildOptions): GameQuestion {
   const players = makePlayers(o.named || level === 3);
-  const kind = pickOf(o.situations, level === 1 ? "number,share,points" : "number,share,cyclic,points");
+  const kind = pickOf(o.situations, level === 1 ? "number,share" : "number,share,cyclic");
   const k = level === 1 && kind === "cyclic" ? "number" : kind;
   if (k === "share") return genShare(level, players, o.both && level >= 2);
-  if (k === "points") return genPoints(level, players);
   if (k === "cyclic") return genCyclic(level, players);
   return genNumber(level, players);
 }

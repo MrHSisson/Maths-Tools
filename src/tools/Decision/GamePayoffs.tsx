@@ -93,11 +93,10 @@ export default function App() {
             info: "The kind of situation the pay-offs come from. A shared total has to be turned into a zero-sum game before the matrix can be written, and a cycle of moves needs the rules of who beats whom.",
             forSubTools: ["gtBuild"],
             multi: true,
-            defaultFor: (lv: number) => (lv === 1 ? "number,share,points" : "number,share,cyclic,points"),
+            defaultFor: (lv: number) => (lv === 1 ? "number,share" : "number,share,cyclic"),
             choices: [
               { value: "number", label: "A number game" },
               { value: "share", label: "A shared total" },
-              { value: "points", label: "Win, draw, lose points" },
               { value: "cyclic", label: "A cycle of moves", forLevels: [2, 3] },
             ],
           },

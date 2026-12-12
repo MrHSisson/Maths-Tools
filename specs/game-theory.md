@@ -247,7 +247,7 @@ Per tab, a purpose and one plain line per level; per option, what the group is f
 
 ## 9a. As built in increment 1 (deviations from this brief)
 
-- **Points table** is built as *Win, draw, lose points*: a win scores 2, a draw 1, a loss 0 (total 2, equal share 1), converted by the same share − total/2 rule.
+- **Points table** was built, then removed (2026-12-12, Harry): it repeated the shared-total skill. Its one interesting idea, why 3/1/0 football scoring is not zero-sum, is kept as a deck discussion slide (a progression on the Game theory card in the Project plan).
 - **Answer Format (saddle cell)** was not built (see section 5).
 - **Info text** lives in each tool's `config` (as for the other Decision tools), not in `<Tool>.about.ts` files.
 - **Glossary:** maximin, minimax, stable solution and saddle point. "Zero-sum" is left out until a caption uses the word.
