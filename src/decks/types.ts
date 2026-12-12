@@ -99,7 +99,7 @@ interface Box { id: string; x: number; y: number; w: number; h: number; step?: n
 
 type TextAlign = "left" | "center" | "right";
 export type DeckElement = Box & (
-  | { kind: "text"; text: string; size: number; fixed?: boolean; bold?: boolean; colour?: string; align?: TextAlign; middle?: boolean }
+  | { kind: "text"; text: string; size: number; fixed?: boolean; bold?: boolean; italic?: boolean; underline?: boolean; runs?: import("./textStyles").TextRun[]; colour?: string; align?: TextAlign; middle?: boolean }
   | { kind: "maths"; latex: string; size: number; fixed?: boolean; colour?: string; align?: TextAlign }
   | { kind: "shape"; shape: "rect" | "ellipse"; fill?: string; stroke?: string; strokeWidth?: number; radius?: number; movable?: boolean }
   | { kind: "line"; colour?: string; width?: number; arrow?: boolean }

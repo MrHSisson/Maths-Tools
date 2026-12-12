@@ -1,3 +1,5 @@
+import { InlineText, selectText, selectionIn } from "./InlineText";
+import { changeText, formatText, styleAt, type Span, type TextStyle, type Mark } from "./textStyles";
 import { LayoutChooser } from "./LayoutChooser";
 import { authoredSheetSlide } from "./worksheets";
 import { DECK_PAGE } from "./theme";
@@ -5,7 +7,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import {
   AlignCenterHorizontal, AlignCenterVertical, AlignEndHorizontal, AlignEndVertical, AlignHorizontalDistributeCenter, AlignStartHorizontal, AlignStartVertical,
   AlignVerticalDistributeCenter, ArrowDown, ArrowUp, Replace, ChevronsDown, ChevronsUp, Circle, Copy, Download, Image as ImageIcon, Minus, Move, MoveUpRight, Shapes,
-  AlertTriangle, AlignCenter, AlignLeft, AlignRight, ArrowLeft, Bold, BookOpen, Eraser, PenLine, ChevronLeft, ChevronRight, Clipboard, ClipboardPaste, Dices, Globe, History, Keyboard, Layers, LayoutGrid, ListTree, MessagesSquare,
+  AlertTriangle, AlignCenter, AlignLeft, AlignRight, ArrowLeft, Bold, Italic, Underline, BookOpen, Eraser, PenLine, ChevronLeft, ChevronRight, Clipboard, ClipboardPaste, Dices, Globe, History, Keyboard, Layers, LayoutGrid, ListTree, MessagesSquare,
   BarChartHorizontal, FileText, PaintBucket, PanelLeft, PanelRight, Pencil, Play, Plus, Redo2, Sigma, Square, Table2, Trash2, Type, Undo2, Upload,
   Printer, RefreshCw, X,
 } from "lucide-react";
@@ -51,7 +53,7 @@ import { FileUnder } from "./FileUnder";
 // The deck editor: a small slide editor around the site's own pieces. Slide strip on the left, the canvas in the
 // middle, the selection's properties on the right. On the canvas: click to select (Shift-click adds; drag on empty
 // space draws a selection box), drag to move with smart guides (edges and centres of the slide and of other
-// elements; grid otherwise; Alt places freely), handles to resize, double-click text to type into it on the slide,
+// elements; grid otherwise; Alt places freely), handles to resize, click text to type into it on the slide,
 // double-click an equation to edit it. Every change is saved on this device as it happens; Undo / Redo cover the
 // session. Keys: Delete · Ctrl+Z / Ctrl+Shift+Z · Ctrl+A · Ctrl+D · Ctrl+C / Ctrl+V (also between decks) · arrows
 // nudge · Enter types into a selected text box · Esc stops typing, then clears the selection.
@@ -73,7 +75,7 @@ const GUIDE_PX = 7;                                    // how close (on screen) 
 
 type Handle = "nw" | "n" | "ne" | "e" | "se" | "s" | "sw" | "w" | "p1" | "p2";
 type Drag =
-  | { mode: "move"; x0: number; y0: number; origs: DeckElement[]; before: DeckDef; moved: boolean }
+  | { mode: "move"; editId?: string; x0: number; y0: number; origs: DeckElement[]; before: DeckDef; moved: boolean }
   | { mode: Handle; x0: number; y0: number; orig: DeckElement; before: DeckDef; moved: boolean }
   | { mode: "marquee"; cx: number; cy: number; base: string[] };
 
@@ -136,10 +138,10 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const future = useRef<DeckDef[]>([]);
   const drag = useRef<Drag | null>(null);
   const editStart = useRef<DeckDef | null>(null);
-  const caret = useRef<number | null>(null);
+  const [selection, setSelection] = useState<Span>({ start: 0, end: 0 });
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
-  const inlineRef = useRef<HTMLTextAreaElement>(null);
+  const inlineRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const importRef = useRef<HTMLInputElement>(null);
 
@@ -173,6 +175,8 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const apply = useCallback((fn: (d: DeckDef) => DeckDef) => {
     const d = deckRef.current, n = fn(d);
     if (n === d) return;
+    if (editStart.current && editStart.current !== d) record(editStart.current);
+    if (editStart.current) editStart.current = n;
     record(d); deckRef.current = n; setDeck(n);
   }, []);
   /** A change made many times a second (dragging, typing): no history entry here; the caller records once at the end. */
@@ -268,7 +272,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   // ── typing on the slide ──
   const stopEditing = useCallback(() => {
     if (editStart.current && editStart.current !== deckRef.current) record(editStart.current);
-    editStart.current = null; caret.current = null;
+    editStart.current = null; setSelection({ start: 0, end: 0 });
     setEditing(null);
   }, []);
   const startEditing = (id: string, selectAll = false, point?: { clientX: number; clientY: number }) => {
@@ -280,10 +284,13 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
       const ta = inlineRef.current;
       if (!ta) return;
       ta.focus();
-      if (selectAll) return ta.select();
       const hit = point && document.caretPositionFromPoint?.(point.clientX, point.clientY);
-      const offset = hit?.offsetNode === ta ? hit.offset : ta.value.length;
-      ta.setSelectionRange(offset, offset);
+      if (!selectAll && hit && ta.contains(hit.offsetNode)) {
+        window.getSelection()?.collapse(hit.offsetNode, hit.offset);
+      } else {
+        const end = ta.textContent?.length ?? 0;
+        selectText(ta, { start: selectAll ? 0 : end, end });
+      }
     });
   };
   const editingEl = editing ? slide.els.find((e) => e.id === editing && e.kind === "text") as Extract<DeckElement, { kind: "text" }> | undefined : undefined;
@@ -291,21 +298,40 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   useLayoutEffect(() => {
     const ta = inlineRef.current;
     if (!ta || !editingEl) return;
+    ta.style.paddingTop = "0px";
     ta.style.height = "auto";
     const need = Math.ceil(ta.scrollHeight);
-    ta.style.height = "";
-    if (need > editingEl.h + 1) live((d) => patchEl(d, editingEl.id, { h: Math.min(need, CANVAS_H - editingEl.y) }));
+    ta.style.height = editingEl.h + "px";
+    if (editingEl.middle) ta.style.paddingTop = Math.max(0, (editingEl.h - need) / 2) + "px";
+    if (Math.min(need, CANVAS_H - editingEl.y) > editingEl.h + 1) live((d) => patchEl(d, editingEl.id, { h: Math.min(need, CANVAS_H - editingEl.y) }));
   });   // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: measures after every render while a box is being typed into
   /** Puts `$latex$` where the caret was in the text box being typed into (or the selected one, at its end). */
   const insertMaths = (latex: string) => {
     const el = editingEl ?? (one?.kind === "text" ? one : null);
     if (!el) return;
-    const at = editingEl && caret.current !== null ? caret.current : el.text.length;
+    const { start, end } = editingEl ? selection : { start: el.text.length, end: el.text.length };
     const piece = `$${latex}$`;
-    const text = el.text.slice(0, at) + piece + el.text.slice(at);
-    if (editingEl) { live((d) => patchEl(d, el.id, { text })); caret.current = at + piece.length; requestAnimationFrame(() => { const ta = inlineRef.current; if (ta) { ta.focus(); ta.setSelectionRange(at + piece.length, at + piece.length); } }); }
-    else setEl(el.id, { text });
+    const at = start + piece.length;
+    setEl(el.id, changeText(el, el.text.slice(0, start) + piece + el.text.slice(end), at));
+    if (editingEl) restoreSelection({ start: at, end: at });
   };
+  function restoreSelection(range: Span) {
+    requestAnimationFrame(() => {
+      const root = inlineRef.current;
+      if (root) { root.focus(); selectText(root, range); }
+    });
+  }
+  const textRange = editingEl ? selection : { start: 0, end: 0 };
+  const activeStyle = one?.kind === "text" ? (textRange.start === textRange.end ? one : styleAt(one, textRange.start)) : {};
+  const format = (change: TextStyle) => {
+    if (one?.kind !== "text") return;
+    const range = inlineRef.current && selectionIn(inlineRef.current) || textRange;
+    setEl(one.id, formatText(one, range, change));
+    if (editingEl) restoreSelection(range);
+  };
+  const toggleMark = (key: Mark) => format({ [key]: !activeStyle[key] });
+  const finishUndo = () => { stopEditing(); undo(); };
+  const finishRedo = () => { stopEditing(); redo(); };
 
   // ── slides ──
   const goSlide = (i: number) => { stopEditing(); setSi(Math.max(0, Math.min(deck.slides.length - 1, i))); setSel([]); };
@@ -547,7 +573,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     setSel(next);
     if (additive && !next.includes(el.id)) return;
     const ids = new Set(next);
-    drag.current = { mode: "move", x0: e.clientX, y0: e.clientY, origs: slide.els.filter((x) => ids.has(x.id)), before: deck, moved: false };
+    drag.current = { mode: "move", editId: el.kind === "text" && !additive && next.length === 1 && e.button === 0 ? el.id : undefined, x0: e.clientX, y0: e.clientY, origs: slide.els.filter((x) => ids.has(x.id)), before: deck, moved: false };
   };
   const pressHandle = (e: React.PointerEvent, el: DeckElement, mode: Handle) => {
     e.stopPropagation(); e.preventDefault();
@@ -618,6 +644,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
       const d = drag.current; drag.current = null;
       setGuides([]); setMarquee(null);
       if (d && d.mode !== "marquee" && d.moved) record(d.before);
+      else if (d?.mode === "move" && d.editId) startEditing(d.editId, false, { clientX: d.x0, clientY: d.y0 });
     };
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
@@ -630,6 +657,9 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
       if ((e.target as HTMLElement).closest("input,textarea,select,[contenteditable],math-field")) return;
       if (question || equation || generator || keys || lessonMap) return;
       const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
+      if (mod && one?.kind === "text" && (k === "b" || k === "i" || k === "u")) {
+        e.preventDefault(); toggleMark(k === "b" ? "bold" : k === "i" ? "italic" : "underline"); return;
+      }
       if (mod && k === "z") { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
       if (mod && k === "y") { e.preventDefault(); redo(); return; }
       if (e.key === "?" && !mod) { e.preventDefault(); setKeys(true); return; }
@@ -679,7 +709,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     ));
   };
 
-  const hist = { canUndo: past.current.length > 0, canRedo: future.current.length > 0 };
+  const hist = { canUndo: past.current.length > 0 || !!editStart.current && editStart.current !== deck, canRedo: future.current.length > 0 };
   const group = chosen.length > 1 ? unionBox(chosen.map(bbox)) : null;
 
   const present = () => { stopEditing(); onPresent(deckRef.current, si); };
@@ -837,8 +867,12 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
       <>
         {sized && <RibbonGroup label="Font">{kindBadge}{answerToggle}{sizeControl}
           {one.kind === "text" && <>
-            <button className={`${toolBtn} ${iconOn(!!one.bold)}`} title="Bold" aria-label="Bold" aria-pressed={!!one.bold} onClick={() => setEl(one.id, { bold: !one.bold })}><Bold size={16} /></button>
-            {colourMenu("Text colour", one.colour ?? INK, (colour) => setEl(one.id, { colour: colour ?? INK }))}
+            {([["bold", "Bold", Bold, "B"], ["italic", "Italic", Italic, "I"], ["underline", "Underline", Underline, "U"]] as const).map(([key, label, Icon, shortcut]) =>
+              <button key={key} className={`${toolBtn} ${iconOn(!!activeStyle[key])}`} title={`${label} (Ctrl+${shortcut})`}
+                aria-label={label} aria-pressed={!!activeStyle[key]} onMouseDown={e => e.preventDefault()} onClick={() => toggleMark(key)}>
+                <Icon size={16} />
+              </button>)}
+            {colourMenu("Text colour", activeStyle.colour ?? INK, (colour) => format({ colour: colour ?? INK }))}
           </>}
           {one.kind === "maths" && colourMenu("Colour", one.colour ?? INK, (colour) => setEl(one.id, { colour: colour ?? INK }))}
         </RibbonGroup>}
@@ -852,7 +886,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
           <Menu wide label="Edit text" title="The text in a box, with any maths errors" button={<><FileText size={16} /><span className="hidden lg:inline">Edit text</span></>}>
             {() => (
               <div className="p-2">
-                <textarea value={one.text} rows={5} onChange={(e) => setEl(one.id, { text: e.target.value })} className={`${input} ${inlineErrors(one.text).length ? "border-red-400" : ""}`} aria-label="Text" />
+                <textarea value={one.text} rows={5} onChange={(e) => setEl(one.id, changeText(one, e.target.value, e.target.selectionStart))} className={`${input} ${inlineErrors(one.text).length ? "border-red-400" : ""}`} aria-label="Text" />
                 {inlineErrors(one.text).map((er, i) => <div key={i} className="text-xs text-red-600">{er}</div>)}
                 {one.size < MIN_TEXT && <div className="mt-1 text-xs text-amber-700">Smaller than {MIN_TEXT}: hard to read from the back of the room.</div>}
               </div>
@@ -907,8 +941,8 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
 
   const ribbonBody = ribbonTab === "home" ? (
     <>
-      <RibbonGroup label="Undo"><button className={toolBtn} onClick={undo} disabled={!hist.canUndo} title="Undo (Ctrl+Z)" aria-label="Undo"><Undo2 size={16} /></button>
-        <button className={toolBtn} onClick={redo} disabled={!hist.canRedo} title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><Redo2 size={16} /></button></RibbonGroup>
+      <RibbonGroup label="Undo"><button className={toolBtn} onClick={finishUndo} disabled={!hist.canUndo} title="Undo (Ctrl+Z)" aria-label="Undo"><Undo2 size={16} /></button>
+        <button className={toolBtn} onClick={finishRedo} disabled={!hist.canRedo} title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><Redo2 size={16} /></button></RibbonGroup>
       <RibbonGroup label="Slides">
         <Menu panel label="New slide" title="New slide" button={<Plus size={18} />}>{(close) => slideLayouts(close)}</Menu>
         {menuSlide}
@@ -1079,11 +1113,20 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
                 );
               })}
               {editingEl && (
-                <textarea ref={inlineRef} value={editingEl.text} spellCheck={false}
-                  onPointerDown={(e) => e.stopPropagation()}
-                  onChange={(e) => { caret.current = e.target.selectionStart; const text = e.target.value; live((d) => patchEl(d, editingEl.id, { text })); }}
-                  onSelect={(e) => { caret.current = (e.target as HTMLTextAreaElement).selectionStart; }}
-                  onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); stopEditing(); } }}
+                <InlineText key={editingEl.id} root={inlineRef} box={editingEl} onSelection={setSelection}
+                  onText={(text, at) => live(d => patchEl(d, editingEl.id, changeText(editingEl, text, at)))}
+                  onKeys={e => {
+                    if (e.key === "Escape") { e.preventDefault(); stopEditing(); return; }
+                    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+                    const key = e.key.toLowerCase();
+                    if (key === "z" || key === "y") {
+                      e.preventDefault();
+                      if (key === "y" || e.shiftKey) finishRedo(); else finishUndo();
+                    } else if (key === "b" || key === "i" || key === "u") {
+                      e.preventDefault();
+                      toggleMark(key === "b" ? "bold" : key === "i" ? "italic" : "underline");
+                    }
+                  }}
                   style={{ position: "absolute", left: editingEl.x, top: editingEl.y, width: editingEl.w, height: editingEl.h, fontSize: editingEl.size, lineHeight: 1.25,
                     fontWeight: editingEl.bold ? 600 : 400, color: editingEl.colour ?? INK, textAlign: editingEl.align ?? "left", fontFamily: "inherit",
                     background: "rgba(255,255,255,0.96)", outline: `${2 / scale}px solid #2563eb`, border: "none", resize: "none", padding: 0, margin: 0, overflow: "hidden", zIndex: 20 }} />
