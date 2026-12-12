@@ -54,8 +54,8 @@ describe("every question of both tools", () => {
 });
 
 describe("play-safe and stability answers agree with the brute-force reference", () => {
-  for (const sub of ["gtPlaySafe", "gtStable", "gtPure"]) {
-    for (const level of [1, 2, 3]) {
+  for (const [sub, levels] of [["gtPlaySafe", [1, 2]], ["gtStable", [1, 2, 3]]] as const) {
+    for (const level of levels) {
       it(`${sub} level ${level}`, () => {
         for (let n = 0; n < 150; n++) {
           const p = gen(playsafe, sub, level, level === 3 ? { psShows: n % 2 ? "b" : "a" } : {});
@@ -83,19 +83,21 @@ describe("play-safe and stability answers agree with the brute-force reference",
 
 describe("pay-off matrices answers", () => {
   it("other: the answer is the negated, turned-over table, and negating alone would be wrong", () => {
-    for (const level of [1, 2, 3]) for (let n = 0; n < 150; n++) {
-      const d = gen(payoffs, "gtOther", level, level === 3 ? { otLayout: n % 2 ? "b" : "a" } : {}).game!;
+    for (const level of [1, 2]) for (let n = 0; n < 150; n++) {
+      const d = gen(payoffs, "gtBuild", level, { bdSituation: "other", otLayout: n % 2 ? "b" : "a" }).game!;
+      expect(d.kind).toBe("other");
       expect(d.answerTable!.M).toEqual(negateTranspose(d.table.M));
       const negOnly = d.table.M.map((r) => r.map((v) => (v === 0 ? 0 : -v)));
       expect(JSON.stringify(negOnly)).not.toBe(JSON.stringify(d.answerTable!.M));
     }
   });
   it("build: shared totals convert as share minus half the total; cycles are antisymmetric; every table has both signs", () => {
-    let shares = 0, cycles = 0, numbers = 0;
-    for (const level of [1, 2, 3]) for (let n = 0; n < 300; n++) {
+    let shares = 0, cycles = 0, numbers = 0, others = 0;
+    for (const level of [1, 2]) for (let n = 0; n < 300; n++) {
       const d = gen(payoffs, "gtBuild", level, { bdBoth: n % 2 ? "both" : "mine" }).game!;
       const A = d.answerTable!.M;
       expect(A.flat().some((v) => v > 0) && A.flat().some((v) => v < 0)).toBe(true);
+      if (d.kind === "other") { others++; continue; }
       if (d.total) {
         shares++;
         d.table.M.forEach((r, i) => r.forEach((s, j) => expect(A[i][j]).toBe(s - d.total! / 2)));
@@ -105,7 +107,7 @@ describe("pay-off matrices answers", () => {
         A.forEach((r, i) => r.forEach((v, j) => expect(v).toBe(i === j ? 0 : -A[j][i])));
       } else numbers++;
     }
-    expect(shares).toBeGreaterThan(50); expect(cycles).toBeGreaterThan(50); expect(numbers).toBeGreaterThan(50);
+    expect(shares).toBeGreaterThan(50); expect(cycles).toBeGreaterThan(50); expect(numbers).toBeGreaterThan(50); expect(others).toBeGreaterThan(50);
   });
   it("read: the answer is the table's own entry, reply or row minimum", () => {
     for (const level of [1, 2, 3]) for (let n = 0; n < 200; n++) {
@@ -120,7 +122,7 @@ describe("pay-off matrices answers", () => {
 });
 
 describe("variety", () => {
-  const draw = (level: number, options: Record<string, string> = {}, n = 400) => Array.from({ length: n }, () => gen(playsafe, "gtPure", level, options).game as GameProblemData);
+  const draw = (level: number, options: Record<string, string> = {}, n = 400) => Array.from({ length: n }, () => gen(playsafe, "gtStable", level, options).game as GameProblemData);
   it("stable and unstable games both appear by default, at every level", () => {
     for (const level of [1, 2, 3]) {
       const ds = draw(level);

@@ -1,30 +1,28 @@
 import { DecisionShell, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
 import GameCanvas, { GameSolution } from "../../shared/decision/GameWorking";
-import { genBuild, genOther, genRead, type GameQuestion } from "../../shared/decision/gameGenerate";
+import { genBuild, genRead, type GameQuestion } from "../../shared/decision/gameGenerate";
 import { solveGame } from "../../shared/decision/gameSolve";
 
 // ═════════════════════════════════════════════════════════════════════════════════════════════
 // Pay-off Matrices — Decision Maths (AQA 7366 / 7367 DF1), built on DecisionShell with the pay-off table as its picture (specs/game-theory.md §4).
 //   Read a table             — what an entry means, who gains, a player's best reply, the least a strategy guarantees;
-//   Build a table            — a rule, a shared total or a cycle of moves, written as A's zero-sum pay-off matrix;
-//   The other player's table — negate and turn the table over to get B's pay-offs (or A's from B's).
+//   Build a table            — a rule, a shared total or a cycle of moves, written as A's zero-sum pay-off matrix; or the other player's table (negate and turn the table over).
 // The maths is in shared/decision/game.ts, the generators in gameGenerate.ts, the working in gameSolve.ts and the picture in representations/PayoffView.tsx.
 // ═════════════════════════════════════════════════════════════════════════════════════════════
 
 const SUB_TOOLS = [
   { key: "gtRead", label: "Read a table", levels: 3, blurb: "What an entry means, best replies" },
-  { key: "gtBuild", label: "Build a table", levels: 3, blurb: "Write the pay-off matrix from a situation" },
-  { key: "gtOther", label: "The other player's table", levels: 3, blurb: "Negate and turn the table over" },
+  { key: "gtBuild", label: "Build a table", levels: 2, blurb: "Write a pay-off matrix from a situation, or the other player's" },
 ];
 
 function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const sub = ctx?.subTool ?? "gtRead";
   const o = ctx?.options ?? {};
+  const pick = <T,>(xs: T[]): T => xs[Math.floor(Math.random() * xs.length)];
   let q: GameQuestion;
   if (sub === "gtBuild") {
-    q = genBuild(level, { situations: o.bdSituation ?? "", both: (o.bdBoth ?? "mine") === "both", named: false });
-  } else if (sub === "gtOther") {
-    q = genOther(level, { sizes: o.gmSize ?? "", layout: o.otLayout === "b" ? "b" : "a", named: false });
+    // two levels: the second draws on the harder half of the old range (a cycle, named players, up to a 4×4 table)
+    q = genBuild(level === 1 ? 1 : pick([2, 3]), { situations: o.bdSituation ?? "", both: (o.bdBoth ?? "mine") === "both", named: false, layout: o.otLayout === "b" ? "b" : "a" });
   } else {
     q = genRead(level, { sizes: o.gmSize ?? "", asks: o.rdAsk ?? "", named: level === 3 });
   }
@@ -52,8 +50,7 @@ export default function App() {
         noSandbox: true,
         levelLabels: {
           gtRead: ["A pay-off in a 2×2 or 2×3 table", "Best replies and the least a strategy guarantees, in 3×3 and 3×4 tables", "Named players, and which strategies guarantee at least a number"],
-          gtBuild: ["A 2×2 table from a number game or a shared total", "Three or four strategies, and a cycle of moves such as rock, paper, scissors", "Named players, strategies of different value, up to a 4×4 table"],
-          gtOther: ["A 2×2 table", "A 3×3 or 3×4 table", "Named players, and B's table given to write A's"],
+          gtBuild: ["A 2×2 table from a number game, a shared total or the other player's pay-offs", "Three or four strategies, a cycle of moves such as rock, paper, scissors, named players and up to a 4×4 table"],
         },
         subTools: SUB_TOOLS,
         options: [
@@ -61,9 +58,9 @@ export default function App() {
             key: "gmSize",
             label: "Table Size",
             info: "How many strategies each player has. The sizes on offer grow with the level.",
-            forSubTools: ["gtRead", "gtOther"],
+            forSubTools: ["gtRead"],
             multi: true,
-            defaultFor: (lv: number, sub?: string) => (sub === "gtOther" ? (lv === 1 ? "2x2" : lv === 2 ? "3x3,3x4" : "3x4,4x4") : lv === 1 ? "2x2,2x3" : lv === 2 ? "3x3" : "3x4"),
+            defaultFor: (lv: number) => (lv === 1 ? "2x2,2x3" : lv === 2 ? "3x3" : "3x4"),
             choices: [
               { value: "2x2", label: "2×2", forLevels: [1] },
               { value: "2x3", label: "2×3", forLevels: [1] },
@@ -90,14 +87,15 @@ export default function App() {
           {
             key: "bdSituation",
             label: "Situation",
-            info: "The kind of situation the pay-offs come from. A shared total has to be turned into a zero-sum game before the matrix can be written, and a cycle of moves needs the rules of who beats whom.",
+            info: "The kind of question. A shared total has to be turned into a zero-sum game before the matrix can be written, a cycle of moves needs the rules of who beats whom, and the other player's table is found by negating and turning a table over.",
             forSubTools: ["gtBuild"],
             multi: true,
-            defaultFor: (lv: number) => (lv === 1 ? "number,share" : "number,share,cyclic"),
+            defaultFor: (lv: number) => (lv === 1 ? "number,share,other" : "number,share,cyclic,other"),
             choices: [
               { value: "number", label: "A number game" },
               { value: "share", label: "A shared total" },
-              { value: "cyclic", label: "A cycle of moves", forLevels: [2, 3] },
+              { value: "cyclic", label: "A cycle of moves", forLevels: [2] },
+              { value: "other", label: "The other player's table" },
             ],
           },
           {
@@ -105,7 +103,7 @@ export default function App() {
             label: "Table Given",
             info: "Whether a shared total shows the second player's shares as well. They always add up to the total, so they add nothing new but show how the game is constructed.",
             forSubTools: ["gtBuild"],
-            forLevels: [2, 3],
+            forLevels: [2],
             defaultFor: () => "mine",
             choices: [
               { value: "mine", label: "A's share only" },
@@ -114,10 +112,9 @@ export default function App() {
           },
           {
             key: "otLayout",
-            label: "Table Given",
-            info: "Whether the table given is A's pay-offs (write B's) or B's pay-offs (write A's).",
-            forSubTools: ["gtOther"],
-            forLevels: [3],
+            label: "Other Player's Table",
+            info: "For the other player's table, whether the table given is A's pay-offs (write B's) or B's pay-offs (write A's).",
+            forSubTools: ["gtBuild"],
             defaultFor: () => "a",
             choices: [
               { value: "a", label: "A's pay-offs" },

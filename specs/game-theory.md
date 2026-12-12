@@ -12,9 +12,9 @@
 
 | Tool (id) | Covers | Tabs (one skill each) | Increment |
 |---|---|---|---|
-| **Pay-off Matrices** (`game-payoffs`) | DF1 | Read a table · Build a table · The other player's table | **1** |
-| **Play-Safe and Stability** (`game-playsafe`) | DF2, DF3 | Play-safe strategies · Stable or not · Full pure-strategy analysis | **1** |
-| **Dominance** (`game-dominance`) | DF4 | Delete a dominated row/column · Reduce a game · Explain "never play X" | 2 |
+| **Pay-off Matrices** (`game-payoffs`) | DF1 | Read a table (3 levels) · Build a table (2 levels; includes the other player's table) | **1** |
+| **Play-Safe and Stability** (`game-playsafe`) | DF2, DF3 | Play-safe strategies (2 levels) · Stable or not (3 levels; includes the value) | **1** |
+| **Dominance** (`game-dominance`) | DF4 | Find dominated lines (2) · Reduce a game (2) · Range of values (3) | 2 |
 | **Mixed Strategies** (`game-mixed`) | DF5 | 2×2 (algebra) · 2×n and n×2 (graph) · The other player's strategy · Reduce then solve | 3 (replaces `mixed-strategies`) |
 | **Games as Linear Programmes** (`game-lp`) | DF6 (A-level) | Add a constant · Formulate · Slack equations and tableau · Read a final tableau | 4; solving to the optimum hands over to the existing Simplex tool |
 | **Game Theory Exam Questions** (`game-exam`) | all | Multi-part, mark-scheme style chains (as `cpa-exam`) | 5 |
@@ -252,6 +252,8 @@ Per tab, a purpose and one plain line per level; per option, what the group is f
 - **Info text** lives in each tool's `config` (as for the other Decision tools), not in `<Tool>.about.ts` files.
 - **Glossary:** maximin, minimax, stable solution and saddle point. "Zero-sum" is left out until a caption uses the word.
 - DF1–DF3 are mapped to the new tools in `decisionSpec.ts`; DF5 stays on the old `mixed-strategies` until increment 3.
+
+- **Tabs merged, levels cut (2026-12-12, Harry):** seven tabs in total, not ten. *The other player's table* is now a question type inside Build a table; *Full pure-strategy analysis* is gone (Stable or not already ends with the value). Build a table and Play-safe strategies have 2 levels; Read a table and Stable or not keep 3.
 
 ## 10. Out of scope for increment 1
 

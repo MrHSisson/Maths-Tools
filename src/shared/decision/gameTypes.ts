@@ -1,6 +1,6 @@
 // Game Theory (specs/game-theory.md): the shapes a game question and its working are made of. Types only.
 
-type GameKind = "read" | "build" | "other" | "playsafe" | "stable" | "pure";
+type GameKind = "read" | "build" | "other" | "playsafe" | "stable";
 /** What a "read a table" question asks. */
 export type ReadAsk = "pair" | "aBest" | "bBest" | "guarantee";
 

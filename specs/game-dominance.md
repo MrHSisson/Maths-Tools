@@ -43,16 +43,18 @@ All comparisons are on A's table.
 
 | Tab key | Skill | Levels |
 |---|---|---|
-| `gtDelete` | Find a dominated row or column and say which line dominates it | L1 strict, 2×3 or 3×3, one dominated line; L2 weak included, 3×4, more than one choice; L3 4×4 where the first deletion creates the next and a decoy row looks dominated but is not |
-| `gtReduce` | Reduce a game fully, write the reduced matrix, then say whether it is stable and, if so, give the value | one deletion at the simplest, up to chained deletions where each one creates the next; unstable endings stop at "not stable" |
-| `gtNever` | Explain why a player would never choose a line, or why a line is *not* dominated | L1 plain comparison; L2 includes B's reversed direction and the common error; L3 context wording |
-| `gtRange` | Find the range of x for which a row (or column) is dominated | L1 one entry is `x`; L2 entries like `x + 2` or `2x`, strict or weak; L3 x appears in two entries or in more than one row, so the answer can be an interval or a union |
+| `gtFind` | Find a dominated row or column and say which line dominates it, or explain why no line is dominated (the common error) | **2.** L1 strict, 2×3 or 3×3, one dominated line. L2 weak included, 3×4 or 4×4, more than one choice, equal lines and decoys that look dominated but are beaten by different lines in different columns |
+| `gtReduce` | Reduce a game fully, write the reduced matrix, then say whether it is stable and, if so, give the value | **2.** L1 one or two deletions. L2 chained deletions, each creating the next; an unstable ending stops at "not stable" |
+| `gtRange` | Find the range of x for which a row (or column) is dominated | **3.** L1 one entry is `x`. L2 entries like `x + 2` or `2x`, strict or weak. L3 x appears in two entries or in more than one row, so the answer can be an interval or a union |
+
+Three tabs, not four: "explain why a line is (or is not) dominated" is a way of asking inside `gtFind`, not a separate skill (Harry, 2026-12-12).
 
 ## 4. Question Options (each with an `info`; labels per the shared vocabulary)
 
 - **Size** (exclusive pool, levels bound it).
 - **Dominance** (exclusive pool, default depends on level): *Strict* · *Weak* · *Either*. L1 defaults to strict, L2 and L3 to either.
-- **Ask for** (`gtDelete`, `gtRange`): *A row* · *A column* · *Either* (default).
+- **Ask for** (`gtFind`, `gtRange`): *A row* · *A column* · *Either* (default).
+- **Question** (`gtFind`, exclusive): *Find the dominated line* · *Is anything dominated? Explain* · *Mixed* (default).
 - **Equal lines** (switch, L2+): include identical lines, so a correct answer can be "neither dominates".
 - **Decoys** (switch, L2+): include a line that looks dominated but is beaten by a different line in different columns.
 - **Context** (switch, L3): named players, as in increment 1.

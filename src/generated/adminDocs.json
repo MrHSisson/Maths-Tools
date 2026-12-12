@@ -5248,13 +5248,7 @@
     {
      "key": "gtBuild",
      "name": "Build a table",
-     "purpose": "Write the pay-off matrix from a situation",
-     "levels": []
-    },
-    {
-     "key": "gtOther",
-     "name": "The other player's table",
-     "purpose": "Negate and turn the table over",
+     "purpose": "Write a pay-off matrix from a situation, or the other player's",
      "levels": []
     }
    ],
@@ -5271,13 +5265,7 @@
     {
      "key": "gtStable",
      "name": "Stable or not",
-     "purpose": "Compare maximin and minimax",
-     "levels": []
-    },
-    {
-     "key": "gtPure",
-     "name": "Full pure-strategy analysis",
-     "purpose": "Play-safe, stability and value together",
+     "purpose": "Compare maximin and minimax, then the value",
      "levels": []
     }
    ],

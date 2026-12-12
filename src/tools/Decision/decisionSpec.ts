@@ -186,9 +186,9 @@ export const DECISION_PAIRINGS: Record<string, SubToolRef[]> = {
   DD3: [plain("lp-simplex", "setup", "Set up the tableau", false), plain("lp-simplex", "solve", "Solve a problem", false), plain("lp-simplex", "forms", "Non-standard problems", false), plain("lp-simplex", "practical", "Is it practical?", false)],
   DD4: [plain("lp-simplex", "interpret", "Read a tableau", false)],
   // DF: game theory
-  DF1: [plain("game-payoffs", "gtRead", "Read a table", true), plain("game-payoffs", "gtBuild", "Build a table", true), plain("game-payoffs", "gtOther", "The other player's table", true)],
-  DF2: [plain("game-playsafe", "gtPlaySafe", "Play-safe strategies", true), plain("game-playsafe", "gtPure", "Full pure-strategy analysis", true)],
-  DF3: [plain("game-playsafe", "gtStable", "Stable or not", true), plain("game-playsafe", "gtPure", "Full pure-strategy analysis", true)],
+  DF1: [plain("game-payoffs", "gtRead", "Read a table", true), plain("game-payoffs", "gtBuild", "Build a table", true)],
+  DF2: [plain("game-playsafe", "gtPlaySafe", "Play-safe strategies", true), plain("game-playsafe", "gtStable", "Stable or not", true)],
+  DF3: [plain("game-playsafe", "gtStable", "Stable or not", true)],
   DF5: [plain("mixed-strategies", "mixed", "Mixed Strategies", true)],
   DE1: [cpa("network", "Network from a table", "as"), cpa("table", "Table from a network", "as")],
   // DE2 asks for earliest and latest times: Forward pass is the earliest, Backward pass the latest (Missing time uses both)

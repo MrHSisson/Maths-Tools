@@ -64,11 +64,11 @@ const aName = (p: GamePlayers) => p.a;
 const bName = (p: GamePlayers) => p.b;
 
 // ═══════════════════════════════════════════════════════════════════════════════════════
-// Play-safe, stable, pure (game-playsafe)
+// Play-safe and stable (game-playsafe)
 // ═══════════════════════════════════════════════════════════════════════════════════════
 interface PureOptions { sizes: string; type: "stable" | "unstable" | "either"; ties: boolean; shows: "a" | "b"; named: boolean }
 
-export function genPure(kind: "playsafe" | "stable" | "pure", level: number, o: PureOptions): GameQuestion {
+export function genPure(kind: "playsafe" | "stable", level: number, o: PureOptions): GameQuestion {
   const [m, n] = parseSize(pickOf(o.sizes, defaultSizes(level)));
   const players = makePlayers(o.named);
   const M = wishMatrix({ m, n, level, type: o.type, ties: level === 1 ? false : o.ties });
@@ -88,8 +88,7 @@ export function genPure(kind: "playsafe" | "stable" | "pure", level: number, o: 
   const note = fromB ? ` The table shows ${bName(players)}'s pay-offs.` : "";
   const data: GameProblemData = { kind, players, table: given, ...(fromB ? { work: aT } : {}), layout: fromB ? "b" : "a" };
   if (kind === "playsafe") return { data, prompt: `Find the play-safe strategy for ${aName(players)} and for ${bName(players)}.${note}`, answerText: safe };
-  if (kind === "stable") return { data, prompt: `Is there a stable solution? Show how you know.${note}`, answerText: verdict };
-  return { data, prompt: `Find the play-safe strategies, decide whether the game is stable and, if it is, find the value of the game.${note}`, answerText: `${safe} ${verdict}` };
+  return { data, prompt: `Is there a stable solution, and if so what is the value of the game? Show how you know.${note}`, answerText: verdict };
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════════════
@@ -168,11 +167,11 @@ export function genRead(level: number, o: ReadOptions): GameQuestion {
 interface OtherOptions { sizes: string; layout: "a" | "b"; named: boolean }
 const matrixText = (t: GameTable): string => t.M.map((r, i) => `${t.rowNames[i]}: ${r.map(num).join(", ")}`).join("; ");
 
-export function genOther(level: number, o: OtherOptions): GameQuestion {
+function genOther(level: number, o: OtherOptions): GameQuestion {
   const [m, n] = parseSize(pickOf(o.sizes, level === 1 ? "2x2" : level === 2 ? "3x3,3x4" : "3x4,4x4"));
   const players = makePlayers(o.named || level === 3);
   const [lo, hi] = range(level);
-  const layout = level === 3 ? o.layout : "a";
+  const layout = o.layout;
   for (let tries = 0; tries < 20000; tries++) {
     const M = randMatrix(m, n, lo, hi);
     if (!hasBothSigns(M)) continue;
@@ -200,7 +199,7 @@ export function genOther(level: number, o: OtherOptions): GameQuestion {
 // ═══════════════════════════════════════════════════════════════════════════════════════
 // Build a table (game-payoffs)
 // ═══════════════════════════════════════════════════════════════════════════════════════
-interface BuildOptions { situations: string; both: boolean; named: boolean }
+interface BuildOptions { situations: string; both: boolean; named: boolean; layout: "a" | "b" }
 
 const SHOP_CONTEXTS: { total: number; who: string; unit: string; thing: string }[] = [
   { total: 20, who: "shops", unit: "customers", thing: "prices" },
@@ -287,8 +286,9 @@ function genCyclic(level: number, players: GamePlayers): GameQuestion {
 
 export function genBuild(level: number, o: BuildOptions): GameQuestion {
   const players = makePlayers(o.named || level === 3);
-  const kind = pickOf(o.situations, level === 1 ? "number,share" : "number,share,cyclic");
+  const kind = pickOf(o.situations, level === 1 ? "number,share,other" : "number,share,cyclic,other");
   const k = level === 1 && kind === "cyclic" ? "number" : kind;
+  if (k === "other") return genOther(level, { sizes: "", layout: o.layout, named: o.named });
   if (k === "share") return genShare(level, players, o.both && level >= 2);
   if (k === "cyclic") return genCyclic(level, players);
   return genNumber(level, players);
