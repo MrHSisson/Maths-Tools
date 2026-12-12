@@ -272,6 +272,6 @@ export const RibbonPanel = ({ children }: { children: ReactNode }) => (
 export const RibbonGroup = ({ label, children }: { label: string; children: ReactNode }) => (
   <div className="flex shrink-0 flex-col justify-between border-r border-slate-200 px-2 last:border-r-0">
     <div className="flex min-h-9 flex-1 items-center gap-0.5">{children}</div>
-    <div className="pt-0.5 text-center text-[10px] font-semibold uppercase tracking-wide text-slate-400">{label}</div>
+    <div className="sr-only">{label}</div>
   </div>
 );

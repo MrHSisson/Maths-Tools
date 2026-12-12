@@ -1,3 +1,4 @@
+import { LayoutChooser } from "./LayoutChooser";
 import { authoredSheetSlide } from "./worksheets";
 import { DECK_PAGE } from "./theme";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
@@ -6,7 +7,7 @@ import {
   AlignVerticalDistributeCenter, ArrowDown, ArrowUp, Replace, ChevronsDown, ChevronsUp, Circle, Copy, Download, Image as ImageIcon, Minus, Move, MoveUpRight, Shapes,
   AlertTriangle, AlignCenter, AlignLeft, AlignRight, ArrowLeft, Bold, BookOpen, Eraser, PenLine, ChevronLeft, ChevronRight, Clipboard, ClipboardPaste, Dices, Globe, History, Keyboard, Layers, LayoutGrid, ListTree, MessagesSquare,
   BarChartHorizontal, FileText, PaintBucket, PanelLeft, PanelRight, Pencil, Play, Plus, Redo2, Sigma, Square, Table2, Trash2, Type, Undo2, Upload,
-  Printer, RefreshCw,
+  Printer, RefreshCw, X,
 } from "lucide-react";
 import { loadKaTeX } from "../shared/katex";
 import { autoTree } from "../shared/factorTree";
@@ -25,7 +26,7 @@ import { applyLayout, loadTemplates, removeTemplate, saveTemplate } from "./rela
 import { MAX_PINNED, nextSheetTitle, pinnedSheets } from "./worksheets";
 import { useShownSize } from "./shownSize";
 import { AreaModelProps, NumberLineProps, BarProps, BoardProps, FactorTreeProps, GeneratorProps, NumberGridProps, RatioTableProps, VennProps, Num, SNAP, Swatches, inlineErrors, input, readImage, reId, reIdSlide, small, snap, toolBtn, uid } from "./EditorPanels";
-import { BarDivider, Menu, MenuDivider, MenuHeading, MenuItem, ObjectList, RibbonGroup, RibbonPanel, RibbonTabs, ShortcutsDialog, KIND_NAME, SlideStrip, Splitter, usePref } from "./EditorChrome";
+import { BarDivider, Menu, MenuDivider, MenuItem, ObjectList, RibbonGroup, RibbonPanel, RibbonTabs, ShortcutsDialog, KIND_NAME, SlideStrip, Splitter, usePref } from "./EditorChrome";
 import { GENERATOR_TOOLS } from "./generators";
 import { align, bbox, distribute, intersects, moveIndex, snapBox, snapEdge, snapTargets, unionBox, type AlignHow, type Guide, type Rect } from "./geometry";
 import { INK, LAYOUTS } from "./layouts";
@@ -113,7 +114,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const [ribbonTab, setRibbonTab] = usePref<"home" | "insert" | "design" | "arrange">("ribbon-tab", "home");           // which ribbon tab is showing, and whether it is folded away
   const [ribbonOpen, setRibbonOpen] = usePref("ribbon-open", true);
   const [leftPref, setLeftPref] = usePref("left-open", true);          // panel sizes and views are remembered on this device
-  const [rightPref, setRightPref] = usePref("right-open", true);
+  const [rightPref, setRightPref] = useState(false);
   // On a phone the slide gets the screen: both panels start shut and only one opens at a time (not remembered).
   const { phone } = useLayoutMode();
   const [phonePanel, setPhonePanel] = useState<"left" | "right" | null>(null);
@@ -270,11 +271,20 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     editStart.current = null; caret.current = null;
     setEditing(null);
   }, []);
-  const startEditing = (id: string, selectAll = false) => {
+  const startEditing = (id: string, selectAll = false, point?: { clientX: number; clientY: number }) => {
     stopEditing();
     editStart.current = deckRef.current;
     setSel([id]); setEditing(id);
-    requestAnimationFrame(() => { const ta = inlineRef.current; if (!ta) return; ta.focus(); if (selectAll) ta.select(); else ta.setSelectionRange(ta.value.length, ta.value.length); });
+    setRibbonTab("home");
+    requestAnimationFrame(() => {
+      const ta = inlineRef.current;
+      if (!ta) return;
+      ta.focus();
+      if (selectAll) return ta.select();
+      const hit = point && document.caretPositionFromPoint?.(point.clientX, point.clientY);
+      const offset = hit?.offsetNode === ta ? hit.offset : ta.value.length;
+      ta.setSelectionRange(offset, offset);
+    });
   };
   const editingEl = editing ? slide.els.find((e) => e.id === editing && e.kind === "text") as Extract<DeckElement, { kind: "text" }> | undefined : undefined;
   // a text box grows to fit what is typed into it
@@ -677,14 +687,10 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   /** The layouts a new slide can start from, grouped by kind (New slide in the toolbar, Add slide under the strip). */
   const slideLayouts = (close: () => void, pick: (l: (typeof LAYOUTS)[number]) => void = (l) => addSlide(l.make(uid("slide"))), withExtras = true) => (
     <>
-      <div><MenuHeading colour="#1e3a8a">Questions</MenuHeading>{LAYOUTS.filter((l) => l.group === "Questions").map((l) => <MenuItem key={l.key} label={l.label} note={l.use} onClick={() => { close(); pick(l); }} />)}</div>
-      {(Object.keys(FAMILY_STYLE) as DeckFamily[]).filter((f) => LAYOUTS.some((l) => !l.group && l.family === f)).map((f) => (
-        <div key={f}><MenuHeading colour={FAMILY_STYLE[f].colour}>{FAMILY_STYLE[f].label}</MenuHeading>
-          {LAYOUTS.filter((l) => !l.group && l.family === f).map((l) => <MenuItem key={l.key} label={l.label} note={l.use} onClick={() => { close(); pick(l); }} />)}</div>
-      ))}
+      <LayoutChooser pick={(layout) => { close(); pick(layout); }}
+        templates={withExtras && loadTemplates().length > 0 && <>{loadTemplates().map((t) => <MenuItem key={t.name} label={t.name} note="A slide you saved." onClick={() => { close(); addSlide(reIdSlide(t.slide)); }} />)}
+          <MenuItem danger label="Remove a template…" onClick={() => { close(); const name = window.prompt(`Remove which template?\n${loadTemplates().map((t) => t.name).join(", ")}`); if (name) removeTemplate(name.trim()); }} /></>} />
       {withExtras && <>
-        {loadTemplates().length > 0 && <div><MenuHeading colour="#475569">My templates</MenuHeading>{loadTemplates().map((t) => <MenuItem key={t.name} label={t.name} note="A slide you saved." onClick={() => { close(); addSlide(reIdSlide(t.slide)); }} />)}
-          <MenuItem danger label="Remove a template…" onClick={() => { close(); const name = window.prompt(`Remove which template?\n${loadTemplates().map((t) => t.name).join(", ")}`); if (name) removeTemplate(name.trim()); }} /></div>}
         <MenuDivider /><MenuItem icon={<ClipboardPaste size={14} />} label="Paste a copied slide" onClick={() => { close(); paste(); }} />
       </>}
     </>
@@ -780,7 +786,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     </Menu>
   );
   const menuSlide = (
-    <Menu label="Slide" title="Duplicate, copy, move or delete this slide" button={<><LayoutGrid size={16} /><span className="hidden lg:inline">Slide</span></>}>
+    <Menu label="Slide" title="Duplicate, copy, move or delete this slide" button={<><LayoutGrid size={16} /></>}>
       {(close) => (
         <>
           <MenuItem icon={<Copy size={14} />} label="Duplicate slide" onClick={() => { close(); duplicateAt(si); }} />
@@ -801,7 +807,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     </Menu>
   );
   const menuLayout = (
-    <Menu label="Layout" title="Change this slide to another layout, keeping what is on it" button={<><LayoutGrid size={16} />Layout</>}>
+    <Menu panel label="Layout" title="Change this slide to another layout, keeping what is on it" button={<><LayoutGrid size={16} />Layout</>}>
       {(close) => slideLayouts(close, (l) => { stopEditing(); setSlide((cur) => applyLayout(cur, l.make(cur.id))); setSel([]); }, false)}
     </Menu>
   );
@@ -817,12 +823,15 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   );
 
   const hint = (text: string) => <span className="max-w-[16rem] px-1 text-xs leading-tight text-slate-500">{text}</span>;
-  const textBtn = (label: string, icon: ReactNode, onClick: () => void, extra = "", title?: string) => <button className={`${toolBtn} ${extra}`} onClick={onClick} title={title ?? label}>{icon}<span className="hidden lg:inline">{label}</span></button>;
+  const textBtn = (label: string, icon: ReactNode, onClick: () => void, extra = "", title?: string) => <button className={`${toolBtn} ${extra}`} onClick={onClick} title={title ?? label}>{icon}<span className="sr-only">{label}</span></button>;
 
   // ── Home: the selection's own formatting, in labelled groups ──
   const formatGroups = (() => {
     if (chosen.length > 1) return <RibbonGroup label="Selection"><span className="whitespace-nowrap px-1 text-sm font-semibold text-slate-700">{chosen.length} selected</span>{hint("Line them up on the Arrange tab.")}</RibbonGroup>;
-    if (!one) return <RibbonGroup label="Format">{hint("Click something on the slide to change its text size, colour and more.")}</RibbonGroup>;
+    if (!one) return <RibbonGroup label="Insert">
+      {textBtn("Text box", <Type size={17} />, addText)}
+      {textBtn("Image", <ImageIcon size={17} />, () => fileRef.current?.click())}
+    </RibbonGroup>;
     const kindBadge = <span className="mr-1 hidden whitespace-nowrap rounded-md bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-600 xl:inline">{KIND_NAME[one.kind] ?? one.kind}</span>;
     return (
       <>
@@ -901,7 +910,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
       <RibbonGroup label="Undo"><button className={toolBtn} onClick={undo} disabled={!hist.canUndo} title="Undo (Ctrl+Z)" aria-label="Undo"><Undo2 size={16} /></button>
         <button className={toolBtn} onClick={redo} disabled={!hist.canRedo} title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><Redo2 size={16} /></button></RibbonGroup>
       <RibbonGroup label="Slides">
-        <Menu wide title="Add a slide after this one" button={<><Plus size={16} />New slide</>}>{(close) => slideLayouts(close)}</Menu>
+        <Menu panel label="New slide" title="New slide" button={<Plus size={18} />}>{(close) => slideLayouts(close)}</Menu>
         {menuSlide}
         <button className={toolBtn} onClick={() => goSlide(si - 1)} disabled={si === 0} title="Previous slide (Page Up)" aria-label="Previous slide"><ChevronLeft size={16} /></button>
         <span className="whitespace-nowrap px-0.5 text-sm tabular-nums text-slate-600">{si + 1} / {deck.slides.length}</span>
@@ -1027,8 +1036,8 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
         <button className={`${toolBtn} hidden md:inline-flex ${leftOpen ? "bg-slate-100 text-slate-900" : "text-slate-500"}`} onClick={() => setLeftOpen(!leftOpen)} title="Show or hide the slide list" aria-label="Slide list" aria-pressed={leftOpen}><PanelLeft size={16} /></button>
         <button className={`${toolBtn} hidden md:inline-flex ${rightOpen ? "bg-slate-100 text-slate-900" : "text-slate-500"}`} onClick={() => setRightOpen(!rightOpen)} title="Show or hide the properties" aria-label="Properties" aria-pressed={rightOpen}><PanelRight size={16} /></button>
         <BarDivider />
-        <button className={`${toolBtn} ml-auto md:ml-0`} onClick={openThread} aria-label="Lesson thread" title="Each slide's purpose and question brief, in order"><ListTree size={16} /><span className="hidden sm:inline">Lesson thread</span></button>
-        {pinnedSheets(deck).length > 0 && <button onClick={() => setSheetsOpen(true)} aria-label="Worksheets" title="Print the worksheets pinned to this lesson" className="ml-1 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"><FileText size={16} /><span className="hidden sm:inline">Worksheets</span></button>}
+        <button className={`${toolBtn} ml-auto md:ml-0`} onClick={openThread} aria-label="Lesson thread" title="Each slide's purpose and question brief, in order"><ListTree size={16} /></button>
+        {pinnedSheets(deck).length > 0 && <button onClick={() => setSheetsOpen(true)} aria-label="Worksheets" title="Print the worksheets pinned to this lesson" className="ml-1 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"><FileText size={16} /></button>}
         <button onClick={present} aria-label="Present" className="ml-1 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-blue-900 px-3 text-sm font-semibold text-white hover:bg-blue-800"><Play size={16} /><span className="hidden sm:inline">Present</span></button>
         <input ref={importRef} type="file" accept=".json,application/json" className="hidden" onChange={(e) => { void importSlides(e.target.files?.[0]); e.target.value = ""; }} />
         <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => { void onImage(e.target.files?.[0]); e.target.value = ""; }} />
@@ -1043,7 +1052,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
         {leftOpen && <div style={{ width: leftW }} className="shrink-0 overflow-hidden border-r border-slate-200 bg-white">
           <SlideStrip slides={deck.slides} si={si} width={leftW} view={stripView} setView={setStripView} onGo={goSlide} onReorder={reorderSlide} onDuplicate={duplicateAt} onDelete={deleteAt} bankVersion={bankVersion}
             add={(
-              <Menu up full wide button={<><Plus size={14} />Add slide</>}>{(close) => slideLayouts(close)}</Menu>
+              <Menu up full panel label="Add slide" title="Add slide" button={<Plus size={18} />}>{(close) => slideLayouts(close)}</Menu>
             )} />
         </div>}
         {leftOpen && <Splitter side="left" width={leftW} min={170} max={420} onChange={setLeftW} />}
@@ -1063,7 +1072,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
                 const picked = selSet.has(el.id);
                 return (
                   <div key={el.id} onPointerDown={(e) => pressElement(e, el)}
-                    onDoubleClick={() => { if (el.kind === "text") startEditing(el.id); else if (el.kind === "maths") setEquation({ mode: "edit", id: el.id, latex: el.latex }); else if (el.kind === "worksheet" && el.authored) void openQuestions(el); else if (el.kind === "generator" || el.kind === "worksheet") setGenerator(el); else if (["questions", "practice", "depth", "grid"].includes(el.kind)) void openQuestions(el); }}
+                    onDoubleClick={(e) => { if (el.kind === "text") startEditing(el.id, false, e); else if (el.kind === "maths") setEquation({ mode: "edit", id: el.id, latex: el.latex }); else if (el.kind === "worksheet" && el.authored) void openQuestions(el); else if (el.kind === "generator" || el.kind === "worksheet") setGenerator(el); else if (["questions", "practice", "depth", "grid"].includes(el.kind)) void openQuestions(el); }}
                     style={{ position: "absolute", left: b.x - pad, top: b.y - pad, width: b.w + pad * 2, height: b.h + pad * 2, cursor: el.kind === "text" ? "text" : "move",
                       outline: picked ? `${2 / scale}px solid #2563eb` : issueIds.has(el.id) ? `${2 / scale}px dashed #d97706` : undefined, outlineOffset: 2 / scale }}
                     className={picked ? "" : "hover:outline hover:outline-1 hover:outline-blue-300"} />
@@ -1139,8 +1148,10 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
         {/* properties */}
         {rightOpen && <Splitter side="right" width={rightW} min={260} max={560} onChange={setRightW} />}
         {rightOpen && <div style={{ width: rightW }} className="shrink-0 overflow-y-auto border-l border-slate-200 bg-white p-3 text-sm">
-          <div className="mb-1 flex items-center justify-between"><span className="font-semibold text-slate-900">On this slide</span><span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">{slide.els.length}</span></div>
-          <p className="mb-2 text-xs text-slate-500">Click one to select it, or use the arrows to change what is in front.</p>
+          <div className="mb-2 flex items-center justify-between">
+            <strong>Layers</strong>
+            <button className={toolBtn} onClick={() => setRightOpen(false)} aria-label="Close properties" title="Close properties"><X size={16} /></button>
+          </div>
           <ObjectList els={slide.els} selected={selSet} onSelect={pickFromList} onLayer={layerOne} />
         </div>}
       </div>
