@@ -63,6 +63,47 @@ export const DECISION_GLOSSARY: GlossaryTerm[] = [
     id: "lower", name: "Lower bound", pattern: /\blower bound\b/i,
     definition: "Delete a vertex and find a minimum spanning tree of the rest (a tour minus that vertex is at least that long), then add the two shortest edges at the deleted vertex (a tour enters and leaves it by two edges). Every tour is at least this long.",
   },
+  // ── Game theory ───────────────────────────────────────────────────────────
+  {
+    id: "dominated", name: "Dominated line", pattern: /\bdominated\b/i,
+    definition: "A row (or column) that another row (or column) of the same player beats. The row player wants bigger pay-offs and the column player smaller ones, so a player would never choose a dominated line and it can be deleted without changing the game.",
+  },
+  {
+    id: "weakdom", name: "Weak dominance", pattern: /\bnever worse\b/i,
+    definition: "One line weakly dominates another when it is at least as good in every position and better in at least one. There is no advantage in choosing the weakly dominated line, so it can also be deleted. Two identical lines do not dominate each other.",
+  },
+  {
+    id: "strictdom", name: "Strict dominance", pattern: /\bbetter everywhere\b/i,
+    definition: "One line strictly dominates another when it is better in every position, not just at least as good. A player never chooses a strictly dominated line.",
+  },
+  {
+    id: "reduced", name: "Reduced matrix", pattern: /\breduced matrix\b/i,
+    definition: "What is left of a pay-off matrix after every dominated row and column has been deleted, repeating until none is left. Deleting one line can make another dominated, so the process is repeated. Keep the original labels so the strategies can be named.",
+  },
+  {
+    id: "mixedstrat", name: "Mixed strategy", pattern: /\bmixed strateg(?:y|ies)\b/i,
+    definition: "A player chooses between strategies at random, with fixed probabilities that add up to 1, instead of always playing the same one. It is needed when the game has no stable solution, because then the opponent could exploit any single choice.",
+  },
+  {
+    id: "expectedpay", name: "Expected pay-off", pattern: /\bexpected pay-?offs?\b/i,
+    definition: "The average pay-off over many plays when one player mixes their strategies with fixed probabilities and the other plays one strategy: each pay-off multiplied by its probability, then added.",
+  },
+  {
+    id: "maximin", name: "Maximin", pattern: /\bmaximin\b/i,
+    definition: "A's play-safe choice. Find the smallest pay-off in each row (the worst that row can give A), then take the largest of those. A can guarantee at least this much whatever B does.",
+  },
+  {
+    id: "minimax", name: "Minimax", pattern: /\bminimax\b/i,
+    definition: "B's play-safe choice. Find the largest pay-off in each column (the worst that column can give B, since the table shows A's pay-offs), then take the smallest of those. B can guarantee A gets no more than this.",
+  },
+  {
+    id: "stable", name: "Stable solution", pattern: /\bstable\b/i,
+    definition: "A game is stable when maximin equals minimax. Neither player can do better by changing strategy once the other plays safe, and the common value is the value of the game.",
+  },
+  {
+    id: "saddle", name: "Saddle point", pattern: /\bsaddle points?\b/i,
+    definition: "A cell that is the smallest in its row and the largest in its column. It exists exactly when the game is stable, and its pay-off is the value of the game.",
+  },
   // ── Network flows ─────────────────────────────────────────────────────────
   {
     id: "potential", name: "Potential", pattern: /\bpotentials?\b/i,

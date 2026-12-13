@@ -31,6 +31,69 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-13 — Game theory: Mixed Strategies tool (hidden)
+
+- **New tool `game-mixed` (hidden):** Mixed Strategies with three tabs. Solve a 2×2 game (3 levels: a given mix and its expected pay-offs, then the mix, the value or both, then larger numbers and the other player's mix), Solve from the graph (2 levels: 2×3 with lines drawn one at a time, then 3 or 4 strategies with A or B mixing and stable games that need no mixing) and Reduce, then solve (2 levels, with chains of deletions and an optional letter x in the table).
+- **Graph of expected pay-offs:** new `MixedGraph` picture, one line per opposing strategy, the boundary in gold, the best point ringed with dashed guides.
+- **Shared library:** `gameMixed.ts` with exact fractions, checked on 20,000 random tables against an independent grid search. DF5 in the Decision spec now maps to the three tabs.
+- **Old Mixed Strategies tool retired**, with its unused `_matrix` field.
+- Glossary: Mixed strategy, Expected pay-off.
+- **Question popup shows the pay-off table:** the large question popup of all four game tools now draws the question's table under the words (`GameStageFigure`).
+
+Agent: Claude Code
+Notes: Brief `specs/game-mixed.md` marked implemented, with an As built section. Not checked on a tablet yet.
+
+## 2026-12-13 — Game theory: Games as Linear Programmes tool (hidden)
+
+- **New tool `game-lp` (hidden):** Games as Linear Programmes (DF6, A-level) with four tabs: Add a constant (the smallest constant that makes every pay-off non-negative, and the value of the original game from the shifted one), Formulate (the objective and constraints, for A or for B, in 3×3, 3×4 and 4×3 games), Slack equations and tableau (slack variables, the initial tableau built row by row, or counting its rows and columns) and Read a final tableau (the value and the optimal mix, including the other player's mix from the objective row).
+- **Shared library:** `gameLp.ts` solves the game's linear programme with the Simplex tool's exact engine; its value and both mixes are checked by an independent certificate on thousands of random tables for A and for B, and against the Mixed Strategies library where a player has two strategies. DF6 in the Decision spec maps to the four tabs.
+- **Where each tableau row comes from:** the slack step now shows one constraint turning into an equation with its slack variable, and the tableau is built column heads first, then one row per equation, each step showing the equation, its coefficients in the order of the columns and its right-hand side (a missing unknown has coefficient 0).
+- **Pictures:** the game working can now draw a simplex tableau under the pay-off table (the Simplex tool's tableau view), and a question can give one (the final tableau on the Read tab).
+
+- **Live:** the five game tools (Pay-off Matrices, Play-Safe and Stability, Dominance, Mixed Strategies, Games as Linear Programmes) are no longer hidden: they show on the Decision hub and the landing page.
+
+Agent: Claude Code
+Notes: Brief `specs/game-lp.md` marked implemented, with an As built section. Not checked on a tablet yet.
+
+## 2026-12-12 — Game theory: Dominance tool (hidden) and loose ends
+
+- Pay-off Matrices (hidden): a *Win, draw, lose points* situation was tried and removed again (it repeated the shared-total skill). Kept as a deck discussion slide, recorded as a progression on the Game theory card.
+- DF1–DF3 in the Decision spec now point to the two new tools; DF5 stays on the old Mixed Strategies tool until increment 3.
+- `specs/game-theory.md` records what was built differently from the brief (section 9a).
+- New draft brief `specs/game-dominance.md` for increment 2 (Dominance, DF4), with four open decisions for Harry. Nothing built for it yet.
+- Tabs merged and levels cut: the two shipped tools now have four tabs (Read a table, 3 levels; Build a table, 2, with the other player's table as a question type; Play-safe strategies, 2; Stable or not, 3). The Dominance brief has three tabs (Find dominated lines, 2; Reduce a game, 2; Range of values, 3), with stability allowed and mixed strategies left to increment 3.
+- **Dominance built (hidden):** new tool `game-dominance` with three tabs, Find dominated lines (2 levels), Reduce a game (2 levels, with the stability check) and Range of values (3 levels, a letter in the table, strict and weak, intervals and unions). New shared library `gameDominance.ts` with exact rational arithmetic, checked against an independent point-by-point reference on 20,000 random matrices and 6,000 random tables with a letter. The pay-off picture gained struck-out lines, the dominated/dominating marks and cells with a letter in them. DF4 is mapped to the three tabs.
+- **Number lines in the Range working:** each position's inequality, the combined range and (for two dominating lines) the joined range are drawn on number lines on one shared scale, with open circles for strict and filled for weak. The answer line sits on a green card. New `NumberLines` picture in `src/shared/decision/representations/`.
+- **LaTeX in the working of all three game tools:** strategy names (`$A_2$`), the letters A, B and x, minus signs and numbers in every caption and working line are written as LaTeX (`mathify` in `gameSteps.ts`), and the question, context and answer use the lighter form (`mathProblem`). The phone solution view renders captions as maths too. Guard tests in `gameSkills` and `gameDominanceSkills`.
+
+- **Pay-off table: row minimum and column maximum:** fixed the column maxima sitting one column to the right of their columns (the label spanned two columns), shortened the labels to "Row min" and "Col max", and moved the helper row and column outside the grid (no borders, plain numbers, set a little apart) and marked the maximin and minimax as a bold coloured number on a soft tint (no "← max" or "↑ min" text), so the table no longer changes size between steps.
+
+Agent: Claude Code
+Notes: Build Log block "Game theory: Pay-off Matrices, Play-Safe and Stability, Dominance" written 2026-12-12.
+
+## 2026-12-10 — Name Wheel: names grid in the settings window
+
+**Name Wheel: Names grid in the settings window.** The wheel settings now open on a **Grid** of every name (with a Grid / List switch): tiles scale so all the names fit at once (32 names on a laptop make 8 across by 4 down), each with − and + to set that name's entries, and tapping the name takes it off the wheel or puts it back (its entries are remembered). All on / All off set everyone at once. The List view is unchanged for typing and renaming. The board itself is unchanged (no Names button). Also fixed a typo in the settings gear's class list (`z-40flex`).
+
+The settings window is now standardised: titled sections (Wheel, Names, Look and sound, Wheel actions), one pill style for every toggle, one button height, and one − count + stepper shared by the grid tiles and the list rows (the list rows are cards like the tiles).
+
+The settings window is now a full-width page in a pop-up with nothing to scroll to: controls (wheel, look and sound, actions) in a left column and the names grid or list filling the rest. On a phone the same parts sit behind Names / Wheel / Look tabs. Paste a list opens over the names.
+
+Agent: Claude Code
+Notes: Heading, Agent and Notes lines added later so the patch-notes check passes; the text above is unchanged.
+
+## 2026-12-10 — Game theory, increment 1 (hidden)
+
+- Design brief `specs/game-theory.md`: a family of tools to replace the old Mixed Strategies tool (full rewrite agreed).
+- New shared library `src/shared/decision/game.ts` (pure-strategy analysis: row minima, column maxima, maximin, minimax, saddle cells, stability) checked against an independent brute-force reference over 20,000 random matrices.
+- New pictures: a pay-off table view with A/B banners, row-minimum and column-maximum helpers, ringed maximin and minimax, and saddle highlighting.
+- Two new Decision tools, both `enabled: false`: **Pay-off Matrices** (read a table, build a table, the other player's table) and **Play-Safe and Stability** (play-safe strategies, stable or not, full pure-strategy analysis).
+- Glossary terms added: maximin, minimax, stable solution, saddle point.
+- Not yet done: Decision spec mapping, Project plan cards, and increments 2–5 (Dominance, Mixed Strategies, Games as LP, Exam Questions).
+
+Agent: Claude Code
+Notes: Build Log block "Game theory: Pay-off Matrices, Play-Safe and Stability, Dominance" written 2026-12-12.
+
 ## 2026-12-09 — Maths Words Bingo: topic sets for a finished unit (Year 9 Number and collecting like terms)
 
 - Maths Words Bingo has a new **Topic sets** card on Setup. A set is a unit's worth of bingo words where the board holds the **answers** (words, numbers, expressions) and the clue is a hint. Four sets to start: **Number: key words** (HCF, LCM, factor pair, composite, integer, factor tree, 1/2/3 d.p., 1/2/3 s.f., nearest 10/100/whole, plus prime, factor, multiple, ascending/descending, negative, place value… borrowed from the main bank), **Number: answers** (148 answers: nth multiples, "the multiple of 9 between 50 and 60", factor pairs with an optional "sum of" hint, number of factors, missing prime factor, prime factor products from a factor tree, HCF and LCM in words or as a prime-factor Venn, the one prime between two numbers, rounding to 10/100/1000/whole/d.p./s.f., ordering negatives and decimals, negative and decimal addition), **Times tables to 12 × 12** (every product, plus the division facts) and **Algebra: collecting like terms** (3x + 5x → 8x and 25 more, plus variable / power / coefficient / constant / term / like terms with the part underlined in the expression).
