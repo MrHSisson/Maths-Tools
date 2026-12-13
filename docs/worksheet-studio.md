@@ -1,5 +1,7 @@
 # Authoring a worksheet
 
+Before choosing a layout, run `npm run deck -- style "topic and method" --live` and use the [lesson style guide](design/LESSON_STYLE.md) to choose a precedent. Add `--sheet lesson.json` to inspect the handout sequence after drafting.
+
 Use Node 22.18 or newer. Create a starter file with `node scripts/worksheet.mjs sample > lesson.json`. Edit the file and run `node scripts/worksheet.mjs check lesson.json`.
 
 Version 1 stores a plain title, instruction, columns (1–3), rows per page (1–10), paper (Blank, Lined or Squared) and 1–200 ordered items. Each item has question and answer strings. Wrap inline maths in dollar signs and escape backslashes in JSON. Include solutions in the answer field if needed. The checker verifies required fields and maths syntax. Verify correctness separately.

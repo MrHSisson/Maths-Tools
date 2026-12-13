@@ -8,6 +8,9 @@ Harry runs more than one agent at once (Claude Code and Codex), each in its own 
 
 ## Setup and checks (every session)
 
+For decks and worksheets, start with Harry’s teaching route. Run `npm run deck -- style "topic method" --live` (omit `--live` offline). Follow `docs/design/LESSON_STYLE.md` to choose precedents and check the draft against the route and handout.
+
+
 ```bash
 npm install                      # a fresh container has no node_modules; without it tsc reports thousands of false errors
 npm run build                    # zero TypeScript errors expected

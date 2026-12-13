@@ -4,9 +4,11 @@ Read before building or changing a deck (after `docs/reference/decks.md`). Every
 
 ## The process (every deck)
 
+Before the look card, follow [the teaching direction routine](LESSON_STYLE.md). Use the agent-selected example to check the first model, practice handover and printed work.
+
 0. **The look card, before anything is built:** write the build script's first slide of each kind (or the whole script), then `npm run deck -- looks <script>`. It builds to a temp file (the repo is untouched) and writes contact sheets of one slide of each kind in every state. Harry says yes, or what to change, on those pictures. Most rework in this project came from describing a layout in words and building the whole deck on a reading of them.
 1. **Preflight each tool the lesson uses:** `npm run deck -- preflight <tool-id>`. It says whether the tool draws on every tab and level, whether a mixed set is really mixed, whether it has a Depth bank and whether it has a fixed-question builder. Whatever is missing is built **as part of this deck** (the next sections say how), never skipped and never left for review to find. A tool with no Depth bank gets none in the deck unless Harry asks for a bank.
-2. **Plan** the lesson on the skeleton below, with a "what already exists" table against the tool.
+2. **Plan** the lesson around Harry’s route and the selected precedent, with a "what already exists" table against the tool.
 3. **Build** the script, using only `Q.*` builders for authored questions and `S.*` for slides. If a picture the lesson needs is not a slide piece yet, note it for the deck's side-task list (below) and use a plain-words version for now.
 4. **Verify, then look:** `npm run deck -- verify <id>` (content, layout at rest, with the working open and with the answers shown, printed worksheets, the deck's Depth cards), then `npm run deck -- review <id>` and read every sheet. The checks cannot tell you whether it looks right. Fix everything before Harry sees the deck.
 4a. **The live copy is the master; the repo holds a backup of it (the app does not bundle it).** `npm run deck -- check <id> --live` checks what Harry sees without touching the repo, `backup` writes live copies into `src/decks/data` for git to keep (commit them), and `publish` publishes the live copy then backs it up. The shared version history (File → Version history) is the rollback for a bad edit.
@@ -15,7 +17,7 @@ Read before building or changing a deck (after `docs/reference/decks.md`). Every
 5. **Rebuilding later is safe:** `build --replace` keeps whatever Harry changed in the editor (see `docs/reference/decks-text-and-print.md`); `diff <id>` shows what that was.
 6. **Show it, then push** (`npm run deck -- push <id>`; pull first if Harry may have edited).
 
-### The lesson skeleton
+### One possible skill lesson skeleton
 
 Title · Learning objective · Starter (retrieval grid, optional) · for each idea: Divider → teach with a picture (ratio table, bar model, board) → discussion (a claim to test) → fixed set (5 or more, the tool's own working) → live generator · **then ONE take-home piece per idea or stage: a pinned worksheet (A4, 12, with answers) OR book work (3 × 4), not both** · Depth card at the end of each section (numbers the deck does not use elsewhere) · Summary. Sections are pick-up points, not timed.
 
