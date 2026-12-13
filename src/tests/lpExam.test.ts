@@ -100,7 +100,6 @@ describe("Linear Programming exam questions — the maths, re-derived", () => {
       expect(part.model.filter((l) => /^Let /.test(l)).length).toBe(n);
       expect(part.model.some((l) => /^Maximise/.test(l))).toBe(true);
       expect(part.model[part.model.length - 1]).toMatch(/integers/);
-      expect(part.model.join(" ")).not.toMatch(/[<>]/);
       expect(part.scheme.map((m) => m.code)).toEqual(["B1", "M1", "A1", "A1"]);
     }
   }, 60_000);
@@ -125,4 +124,21 @@ describe("Linear Programming exam questions — generation", () => {
       expect(dupes).toBeLessThanOrEqual(3);
     }
   }, 60_000);
+});
+
+describe("Formulate keeps the papers' strict wording and pack variables, written cleanly", () => {
+  it("strict limits and packs appear (corpus L13, L74), with no 'boxs' and no repeated resource", () => {
+    let strict = 0, packs = 0;
+    for (let i = 0; i < 400; i++) {
+      const p = generateLpExam(i % 2 ? 2 : 1, "lpF");
+      const e = p.exam!, m = e.parts[0].model.join(" ");
+      if (/[<>]/.test(m.replace(/\\[lg]e/g, ""))) strict++;
+      if (/(trays?|packs?|boxes) of\b/.test(m + e.intro)) packs++;
+      expect(m + e.intro).not.toMatch(/\bboxs\b/);
+      const tbl = e.intro.match(/and the (.+?) that each item/);
+      if (tbl) { const t = tbl[1].split(" and "); expect(new Set(t).size, tbl[1]).toBe(t.length); }
+    }
+    expect(strict).toBeGreaterThan(0);
+    expect(packs).toBeGreaterThan(0);
+  });
 });

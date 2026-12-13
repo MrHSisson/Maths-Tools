@@ -147,7 +147,7 @@ function standard(n: number, sense: "max" | "min", level: number, strict: boolea
     packs = range(n).map((j) => (j === i ? k : 1));
     packText = range(n).map((j) => (j === i ? `${name} of ${k}` : ""));
     packInfo = { i, k, name, text: `${name} of ${k}`, item: sing[i] };
-    vars = vars.map((v, j) => (j === i ? { ...v, noun: `${name}s of ${v.noun}` } : v));
+    vars = vars.map((v, j) => (j === i ? { ...v, noun: `${name === "box" ? "boxes" : `${name}s`} of ${v.noun}` } : v));
   }
   const base: Fix = { ctx, vars, sing, packs, packText };
   const limit = limitOps(sense, strict);
@@ -158,7 +158,10 @@ function standard(n: number, sense: "max" | "min", level: number, strict: boolea
     const r = Math.random();
     if (r < 0.25 && decRes.length) parts[parts.length - 1] = genDecimal(n, { ...base, res: pick(decRes), ops: limit });
     else if (r < 0.5) {
-      const conv = Math.random() < 0.5 && decRes.length ? genConv(n, { ...base, res: pick(decRes), ops: limit }) : genConv(n, { ...base, res: pick(resources), ops: limit });
+      // a resource the other limits do not already use (never "the labour and labour")
+      const taken = parts.slice(0, -1).map((q) => (q.data.info as { topic?: string }).topic);
+      const fresh = resources.filter((x) => !taken.includes(x.topic));
+      const conv = Math.random() < 0.5 && decRes.length ? genConv(n, { ...base, res: pick(decRes), ops: limit }) : genConv(n, { ...base, res: pick(fresh.length ? fresh : resources), ops: limit });
       if (conv) parts[parts.length - 1] = conv;
     }
   }

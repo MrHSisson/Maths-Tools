@@ -48,14 +48,14 @@ function assemble(intro: string, parts: ExamPart[], base: Partial<DecisionProble
 // F — Formulate a situation (XS 2, 3, 7; XA 6(a)). Level 1: two variables. Level 2: three variables (the A-level form).
 // ─────────────────────────────────────────────────────────────────────────────
 const FORMULATE_TAIL = /\s*Formulate this as a linear programming problem[^.]*\.\s*$/;
-/** a model the papers would set: the variables are the items, no pack counts, and no strict inequality (the papers use ≤ and ≥) */
-const paperLike = (prompt: string, answer: string): boolean => FORMULATE_TAIL.test(prompt) && !/[<>]/.test(answer) && !/\b(trays?|packs?|boxes) of\b|sold in|in (trays|packs)\b/i.test(prompt);
+/** the generator's own question, ending in the "Formulate this…" sentence. Strict wording ("more than", "fewer than") and pack or tray variables are kept: the papers set them (corpus L13, L73, L74, L91). */
+const paperLike = (prompt: string): boolean => FORMULATE_TAIL.test(prompt);
 
 function genFormulate(level: number): DecisionProblem {
   const n = level === 1 ? 2 : 3;
   for (let tries = 0; tries < 600; tries++) {
     const q = generateProblem(2, { vars: [n], objective: ["max"], integers: true, table: true, limits: [2, 3] });
-    if (!paperLike(q.prompt, q.answerText)) continue;
+    if (!paperLike(q.prompt)) continue;
     const p: DecisionProblem = { kind: "problem", level, lp: { ...q.data, view: { slips: false, checks: false } }, prompt: q.prompt, answer: { text: q.answerText }, matrixMode: "off" };
     const steps = solveLp(p);
     const last = steps[steps.length - 1]?.lpView?.rows ?? [];
@@ -72,7 +72,7 @@ function genFormulate(level: number): DecisionProblem {
       label: "", marks: 0,
       prompt: `Formulate this situation as a linear programming problem to maximise the profit, $P$. Define your variables clearly.`,
       scheme: [
-        mk("B1", `Defines the variables as the number of items made: ${lets.map((r) => r.t.replace(/\.$/, "")).join("; ")} (not the amounts of the resources)`),
+        mk("B1", `Defines the variables as the number of items made (or of packs, trays or boxes, where the question sells them that way): ${lets.map((r) => r.t.replace(/\.$/, "")).join("; ")} (not the amounts of the resources)`),
         mk("M1", `Forms the objective ${tex(String(objective.t).replace(/^Maximise\s*\$?|\$$/g, "").replace(/\$/g, ""))} or one correct constraint`),
         mk("A1", `All the constraints correct, with ${tex(`${syms.join(", ")} \\ge 0`)}`),
         mk("A1", `The whole problem correct: maximise the objective, every constraint, and a statement that ${syms.map((s) => tex(s)).join(", ")} are integers`),
