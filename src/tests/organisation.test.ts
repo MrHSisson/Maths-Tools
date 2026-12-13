@@ -15,6 +15,8 @@
 //   5. Every tool file on disk is registered in src/registry.ts (no orphans).
 
 import { describe, it, expect } from "vitest";
+import { ALL_TOOLS } from "../registry";
+import { ARCHIVED_CATEGORIES } from "../archive/computerScience";
 
 // ── Read every tool's SOURCE text, keyed by "Category/Name" (no extension) ──────
 const rawTools = import.meta.glob("../tools/**/*.tsx", {
@@ -192,5 +194,17 @@ describe("organisation — registry integrity", () => {
         `"${k}" exists under src/tools but is not registered in src/registry.ts ` +
           `(no \`import('./tools/${k}')\`). Register it, or it is unreachable and untested.`,
       ).toBe(true);
+  });
+});
+
+describe("organisation — archive", () => {
+  it("archived tools are not live: no route, no landing-page listing", () => {
+    const live = new Set(ALL_TOOLS.flatMap(t => [t.id, t.path]));
+    for (const c of ARCHIVED_CATEGORIES)
+      for (const t of c.tools) {
+        expect(live.has(t.id), `${t.id} is archived but also in the live registry`).toBe(false);
+        expect(live.has(t.path), `${t.path} is archived but also in the live registry`).toBe(false);
+      }
+    expect(ALL_TOOLS.some(t => t.path === "/cpu-architecture")).toBe(false);
   });
 });
