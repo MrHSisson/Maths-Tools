@@ -953,7 +953,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-05",
+   "updated": "2026-12-08",
    "sections": [
     {
      "title": "Intention",
@@ -1084,7 +1084,7 @@
         "Match the slides' look to Harry's PowerPoints (needs one or two examples) and fill the \"Look\" section of `docs/design/LESSON_STYLE.md`.",
         "Question builders for more tools as decks need them; refresh the smoke scripts' slide numbers for the new deck.",
         "Remove the legacy bank code (`practice`, `grid.bank`, `estimationBank`, `materializeDeck`); add teacher notes per slide and an outline view for wording edits.",
-        "The remaining core representations as slide elements (place value table, algebra tiles, counters, prime factor tiles; the area model and number line with jumps were built on 2026-12-03 for the Multiplying by partitioning lesson), each with a blank state; draw ratio-table working in generator slides and allow it in fixed questions; a visible timer; match-up and sort.",
+        "The remaining core representations as slide elements (place value table, algebra tiles, counters, prime factor tiles; the area model and number line with jumps were built on 2026-12-03 for the Multiplying by partitioning lesson). Lesson 2, `column-multiplication` (13 slides, built 2026-12-08), draws column sums from single-digit text elements on a place-value grid (the `column` helper in `specs/decks/column-multiplication.build.ts`; copy it for the next one), so no slide piece was needed; its worked slides use translucent bubbles (`bub` helper) that go away on the next click via the new element field `hideAt`, each with a blank state; draw ratio-table working in generator slides and allow it in fixed questions; a visible timer; match-up and sort.",
         "Editor: group / ungroup, rotate, a tablet check (laid out for a laptop).",
         "Decide which slide surfaces survive (leaning: keep decks and Depth, fold the Teach tab and skill slides in), try the lesson pilots with a class, retire the Teach tab and lesson decks, and decide when decks go live.",
         "Side tasks for decks, done when a deck needs them (not before): more slide pieces (place value table, number line, area model, counters, algebra tiles, prime factor tiles), Depth banks and fixed-question builders for tools that lack them. `npm run deck -- preflight <tool>` shows what a tool is missing."
@@ -3299,6 +3299,14 @@
    ],
    "changes": [
     {
+     "date": "2026-12-09",
+     "title": "Standard Form 3: worksheet replaced by three book work slides"
+    },
+    {
+     "date": "2026-12-08",
+     "title": "Standard Form 3 deck (decimal coefficients)"
+    },
+    {
      "date": "2026-11-30",
      "title": "Standard Form 2 deck"
     },
@@ -3309,10 +3317,6 @@
     {
      "date": "2026-11-17",
      "title": "Standard Form lesson 1: plan and first deck build"
-    },
-    {
-     "date": "2026-11-15",
-     "title": "Standard Form: four sub-tools, all levels built (Dev only)"
     }
    ]
   },
@@ -4527,6 +4531,10 @@
   "maths-words-bingo": {
    "changes": [
     {
+     "date": "2026-12-09",
+     "title": "Maths Words Bingo: topic sets for a finished unit (Year 9 Number and collecting like terms)"
+    },
+    {
      "date": "2026-10-22",
      "title": "Maths Words Bingo (new standalone game, dev-gated)"
     }
@@ -5502,6 +5510,10 @@
   },
   "a-level-bingo": {
    "changes": [
+    {
+     "date": "2026-12-08",
+     "title": "A-Level Bingo: pool from all three decks, menus match Words Bingo (behind Developing-tools mode)"
+    },
     {
      "date": "2026-12-06",
      "title": "A-Level Vegas (new game, behind Developing-tools mode)"
