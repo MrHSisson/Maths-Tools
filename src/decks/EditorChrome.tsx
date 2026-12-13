@@ -25,16 +25,22 @@ export function Menu({ button, title, label, align = "left", wide, panel, up, fu
   useEffect(() => {
     if (!open) return;
     const down = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) setPos(null); };
-    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setPos(null); };
-    window.addEventListener("pointerdown", down); window.addEventListener("keydown", key);
-    return () => { window.removeEventListener("pointerdown", down); window.removeEventListener("keydown", key); };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") {
+      e.preventDefault();
+      setPos(null);
+      ref.current?.querySelector("button")?.focus();
+    } };
+    window.addEventListener("pointerdown", down); window.addEventListener("keydown", key, true);
+    return () => { window.removeEventListener("pointerdown", down); window.removeEventListener("keydown", key, true); };
   }, [open]);
   const toggle = () => {
     if (open) { setPos(null); return; }
     const r = ref.current?.getBoundingClientRect(); if (!r) return;
     const w = Math.min(window.innerWidth - 16, panel ? 460 : full ? Math.max(r.width, wide ? 320 : 240) : wide ? 320 : 240);
     const left = Math.max(8, Math.min(window.innerWidth - w - 8, align === "right" ? r.right - w : r.left));
-    setPos(up ? { left, width: w, bottom: window.innerHeight - r.top + 4, maxHeight: r.top - 12 } : { left, width: w, top: r.bottom + 4, maxHeight: window.innerHeight - r.bottom - 12 });
+    const above = r.top, below = window.innerHeight - r.bottom;
+    const opensUp = up ? above >= 240 || above > below : below < 240 && above > below;
+    setPos(opensUp ? { left, width: w, bottom: window.innerHeight - r.top + 4, maxHeight: r.top - 12 } : { left, width: w, top: r.bottom + 4, maxHeight: window.innerHeight - r.bottom - 12 });
   };
   return (
     <div ref={ref} className={`relative ${full ? "w-full" : ""}`}>
@@ -44,7 +50,7 @@ export function Menu({ button, title, label, align = "left", wide, panel, up, fu
           : `inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 ${open ? "bg-slate-100" : ""} ${full ? "w-full justify-center border border-slate-300 bg-white" : ""}`}>
         {button}{!bare && <ChevronDown size={13} className="shrink-0 text-slate-400" />}
       </button>
-      {pos && <div style={pos} className="fixed z-[2500] overflow-y-auto rounded-xl border border-slate-300 bg-white p-1 shadow-lift">{children(() => setPos(null))}</div>}
+      {pos && <div style={pos} className="fixed z-[2500] overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-lift">{children(() => setPos(null))}</div>}
     </div>
   );
 }
@@ -52,8 +58,8 @@ export function Menu({ button, title, label, align = "left", wide, panel, up, fu
 /** One row of a menu. `shortcut` shows the key on the right; `checked` makes it a tick-box row (a View setting). */
 export const MenuItem = ({ icon, label, note, onClick, danger, disabled, shortcut, checked }: { icon?: ReactNode; label: string; note?: string; onClick: () => void; danger?: boolean; disabled?: boolean; shortcut?: string; checked?: boolean }) => (
   <button type="button" aria-pressed={checked} aria-label={label} disabled={disabled} onClick={onClick}
-    className={`flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left text-sm hover:bg-slate-100 disabled:pointer-events-none disabled:opacity-40 ${danger ? "text-red-700" : "text-slate-800"}`}>
-    {checked !== undefined ? <span className="mt-0.5 w-3.5 shrink-0 text-blue-700">{checked && <Check size={14} />}</span> : icon && <span className="mt-0.5 shrink-0 text-slate-500">{icon}</span>}
+    className={`flex min-h-9 w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-sm hover:bg-slate-100 focus-visible:bg-blue-50 disabled:pointer-events-none disabled:opacity-40 ${danger ? "text-red-700" : "text-slate-800"}`}>
+    {checked !== undefined ? <span className="mt-0.5 w-3.5 shrink-0 text-blue-700">{checked && <Check size={14} />}</span> : icon && <span className="shrink-0 text-slate-500">{icon}</span>}
     <span className="min-w-0 flex-1"><span className="font-medium">{label}</span>{note && <span className="block text-xs leading-snug text-slate-500">{note}</span>}</span>
     {shortcut && <kbd className="mt-0.5 shrink-0 font-sans text-xs text-slate-400">{shortcut}</kbd>}
   </button>

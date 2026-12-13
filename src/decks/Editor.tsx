@@ -825,8 +825,9 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const slideLayouts = (close: () => void, pick: (l: (typeof LAYOUTS)[number]) => void = (l) => addSlide(l.make(uid("slide"))), withExtras = true) => (
     <>
       <LayoutChooser pick={(layout) => { close(); pick(layout); }}
-        templates={withExtras && loadTemplates().length > 0 && <>{loadTemplates().map((t) => <MenuItem key={t.name} label={t.name} note="A slide you saved." onClick={() => { close(); addSlide(reIdSlide(t.slide)); }} />)}
-          <MenuItem danger label="Remove a template…" onClick={() => { close(); const name = window.prompt(`Remove which template?\n${loadTemplates().map((t) => t.name).join(", ")}`); if (name) removeTemplate(name.trim()); }} /></>} />
+        templates={withExtras ? loadTemplates() : []}
+        insert={slide => { close(); addSlide(reIdSlide(slide)); }}
+        remove={name => { removeTemplate(name); close(); }} />
       {withExtras && <>
         <MenuDivider /><MenuItem icon={<ClipboardPaste size={14} />} label="Paste a copied slide" onClick={() => { close(); paste(); }} />
       </>}

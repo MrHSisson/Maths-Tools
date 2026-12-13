@@ -1,3 +1,4 @@
+import { Trash2 } from "lucide-react";
 import { insertFormula } from "./questionEditing";
 import { RectilinearAuthor } from "./RectilinearAuthor";
 import { defaultRectilinear } from "../../api/_rectilinear";
@@ -35,6 +36,9 @@ export function QuestionAuthor({ question: q, onChange, library, openOnly = fals
   };
   const choices = misconceptionChoices([...library, q]).filter(([id]) => id.startsWith(`${q.tool}-`) || id === q.misconception?.id);
   const problems = readyProblems(q);
+  const removeRow = (name: string, remove: () => void, disabled = false) =>
+    <button type="button" aria-label={name} title={name} disabled={disabled || !!q.visual || !!q.rectilinear}
+      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-slate-400 hover:bg-red-50 hover:text-red-700 disabled:opacity-30" onClick={remove}><Trash2 size={15} /></button>;
   const locked = !!q.visual || !!q.rectilinear;
   return <div className="space-y-4">
     {!locked && !openOnly && (
@@ -60,9 +64,47 @@ export function QuestionAuthor({ question: q, onChange, library, openOnly = fals
     {q.rectilinear && <RectilinearAuthor question={q} onChange={onChange} onValidityChange={onValidityChange} />}
     {q.visual && <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">This activity uses a built-in diagram. Its question, choices, answer and format stay together so the diagram remains accurate. Remove the diagram to change those fields; you can still edit the teaching guidance.<button className={`${action} mt-2 block`} onClick={() => patch({ visual: undefined })}>Remove diagram and unlock content</button></div>}
     {rich("Question", q.question.join("\n"), (text) => patch({ question: text.split("\n") }), 2, locked)}
-    {q.format === "claims" && <fieldset className="space-y-3"><legend className={`${label} mb-1`}>Students’ claims</legend>{q.claims.map((c, i) => <div key={i} className="rounded-xl border border-slate-200 p-3"><label><span className={`${label} mb-1`}>Name</span><input disabled={locked} className={input} value={c.name} onChange={(e) => patch({ claims: q.claims.map((x, j) => j === i ? { ...x, name: e.target.value } : x) })} /></label>{rich("Claim", c.text, (text) => patch({ claims: q.claims.map((x, j) => j === i ? { ...x, text } : x) }), 2, locked)}<button disabled={locked} className={`${action} mt-2`} onClick={() => patch({ claims: q.claims.filter((_, j) => j !== i) })}>Remove claim</button></div>)}<button disabled={locked} className={action} onClick={() => patch({ claims: [...q.claims, { name: "Student", text: "" }] })}>Add claim</button></fieldset>}
-    {(q.format === "choice" || q.format === "claims") && <fieldset className="space-y-3"><legend className={`${label} mb-1`}>{q.format === "claims" ? "Answer choices (optional)" : "Answer choices"}</legend>{q.options.map((o, i) => <div key={i} className="space-y-2 rounded-xl border border-slate-200 p-3">{rich(`Choice ${String.fromCharCode(65 + i)}`, o.text, (text) => patch({ options: q.options.map((x, j) => j === i ? { ...x, text } : x) }), 2, locked)}<label className="flex min-h-10 items-center gap-2"><input type="checkbox" disabled={locked} checked={o.correct} onChange={(e) => patch({ options: q.options.map((x, j) => j === i ? { ...x, correct: e.target.checked } : x) })} />Answer</label>{rich("What this wrong response reveals", o.reasoning, (reasoning) => patch({ options: q.options.map((x, j) => j === i ? { ...x, reasoning } : x) }), 2, locked)}<button disabled={locked} className={action} onClick={() => patch({ options: q.options.filter((_, j) => j !== i) })}>Remove choice</button></div>)}<button disabled={locked} className={action} onClick={() => patch({ options: [...q.options, { text: "", correct: false, reasoning: "" }] })}>Add choice</button></fieldset>}
-    {q.format === "error" && <fieldset className="space-y-3"><legend className={`${label} mb-1`}>Worked lines containing a mistake (LaTeX)</legend>{q.lines.map((line, i) => <label key={i} className="flex items-center gap-2"><input type="radio" name="first-error" disabled={locked} checked={q.wrongLine === i} onChange={() => patch({ wrongLine: i })} aria-label={`First error is line ${i + 1}`} /><input disabled={locked} className={input} value={line} aria-label={`Worked line ${i + 1}`} onChange={(e) => patch({ lines: q.lines.map((s, j) => j === i ? e.target.value : s) })} /><button disabled={locked || q.lines.length < 2} className={action} onClick={() => patch({ lines: q.lines.filter((_, j) => j !== i), wrongLine: Math.max(0, q.wrongLine >= i ? q.wrongLine - 1 : q.wrongLine) })}>Remove</button></label>)}<button disabled={locked} className={action} onClick={() => patch({ lines: [...q.lines, ""] })}>Add worked line</button><p className="text-xs text-slate-500">Select the first incorrect line. The class can select a line before the answer is revealed.</p></fieldset>}
+    {q.format === "claims" && <fieldset className="space-y-2">
+      <legend className={label}>Students’ claims</legend>
+      {q.claims.map((c, i) => <div key={i} className="flex items-end gap-1 border-b border-slate-100 pb-2">
+        <div className="min-w-0 flex-1">
+          <input aria-label={`Student ${i + 1} name`} placeholder="Student name" disabled={locked} className="mb-1 w-full rounded-md bg-slate-50 px-2 py-1.5 text-sm font-medium" value={c.name}
+            onChange={e => patch({ claims: q.claims.map((x, j) => j === i ? { ...x, name: e.target.value } : x) })} />
+          {rich(`Claim ${i + 1}`, c.text, text => patch({ claims: q.claims.map((x, j) => j === i ? { ...x, text } : x) }), 2, locked)}
+        </div>
+        {removeRow(`Remove claim ${i + 1}`, () => patch({ claims: q.claims.filter((_, j) => j !== i) }))}
+      </div>)}
+      <button disabled={locked} className={action} onClick={() => patch({ claims: [...q.claims, { name: "Student", text: "" }] })}>Add claim</button>
+    </fieldset>}
+    {(q.format === "choice" || q.format === "claims") && <fieldset className="space-y-2">
+      <legend className={label}>{q.format === "claims" ? "Choices (optional)" : "Choices"}</legend>
+      {q.options.map((o, i) => {
+        const letter = String.fromCharCode(65 + i);
+        return <div key={i} className="border-b border-slate-100 pb-2">
+          <div className="flex items-center gap-2">
+            <div className="min-w-0 flex-1">{rich(`Choice ${letter}`, o.text, text => patch({ options: q.options.map((x, j) => j === i ? { ...x, text } : x) }), 1, locked)}</div>
+            <label className="mt-5 flex cursor-pointer items-center gap-1.5 text-xs font-medium text-slate-600">
+              <input type="checkbox" aria-label={`Choice ${letter} is correct`} className="h-4 w-4 accent-blue-800" disabled={locked} checked={o.correct}
+                onChange={e => patch({ options: q.options.map((x, j) => j === i ? { ...x, correct: e.target.checked } : x) })} />Correct
+            </label>
+            <div className="mt-5">{removeRow(`Remove choice ${letter}`, () => patch({ options: q.options.filter((_, j) => j !== i) }))}</div>
+          </div>
+          <details><summary className="cursor-pointer text-xs text-slate-500">Reasoning{o.reasoning.trim() && " •"}</summary>
+            {rich(`Reasoning for ${letter}`, o.reasoning, reasoning => patch({ options: q.options.map((x, j) => j === i ? { ...x, reasoning } : x) }), 2, locked)}
+          </details>
+        </div>;
+      })}
+      <button disabled={locked} className={action} onClick={() => patch({ options: [...q.options, { text: "", correct: false, reasoning: "" }] })}>Add choice</button>
+    </fieldset>}
+    {q.format === "error" && <fieldset className="space-y-2">
+      <legend className={label}>Mark the first incorrect line</legend>
+      {q.lines.map((line, i) => <div key={i} className="flex items-center gap-2">
+        <input type="radio" className="h-4 w-4 shrink-0 accent-blue-800" name="first-error" disabled={locked} checked={q.wrongLine === i} onChange={() => patch({ wrongLine: i })} aria-label={`First error is line ${i + 1}`} />
+        <input disabled={locked} className={input} placeholder="LaTeX" value={line} aria-label={`Worked line ${i + 1}`} onChange={e => patch({ lines: q.lines.map((s, j) => j === i ? e.target.value : s) })} />
+        {removeRow(`Remove line ${i + 1}`, () => patch({ lines: q.lines.filter((_, j) => j !== i), wrongLine: Math.max(0, q.wrongLine >= i ? q.wrongLine - 1 : q.wrongLine) }), q.lines.length < 2)}
+      </div>)}
+      <button disabled={locked} className={action} onClick={() => patch({ lines: [...q.lines, ""] })}>Add worked line</button>
+    </fieldset>}
     {rich("Answer", q.answer.join("\n"), (text) => patch({ answer: text.split("\n") }), 2, locked)}
     {rich("Worked steps (one reveal per line)", q.explanation.join("\n"), (text) => patch({ explanation: text.split("\n") }), 3, locked)}
     <details className="border-t border-slate-100"><summary className="cursor-pointer py-3 text-sm font-medium text-slate-500">Teaching notes</summary><div className="space-y-4 pb-3">
