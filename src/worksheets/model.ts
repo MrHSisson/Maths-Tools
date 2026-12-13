@@ -162,6 +162,7 @@ export function sharingSheet(deck:Pick<DeckDef,"title"|"slides">, slideId?:strin
 
 export const diagramDefaults:Record<Diagram["kind"], Diagram> = {
   areaModel:{kind:"areaModel",across:[20,3],down:[10,4]},
+  integerLine:{kind:"integerLine",start:3,change:-7},
   numberLine:{kind:"numberLine",step:6,count:5},
   ratioTable:{kind:"ratioTable",headers:["Books","Cost (£)"],pair:[3,5],factor:4},
 };
@@ -171,6 +172,10 @@ function diagramText(d:Diagram) {
     case "areaModel": {
       const product=downTotal(d.down)+" × "+acrossTotal(d.across);
       return {question:"Use the grid to calculate $"+product+"$.",answer:"$"+product+" = "+areaProduct(d.across,d.down)+"$"};
+    }
+    case "integerLine": {
+      const expression=d.start+(d.change<0?" - ":" + ")+Math.abs(d.change);
+      return {question:"Show $"+expression+"$ on the number line.",answer:"$"+expression+" = "+(d.start+d.change)+"$"};
     }
     case "numberLine": return {question:"Draw "+d.count+(d.count===1?" jump":" jumps")+" of "+d.step+" from zero.",
       answer:"$"+d.count+" × "+d.step+" = "+d.count*d.step+"$"};
@@ -189,5 +194,5 @@ export function withDiagram(item:Item, diagram:Diagram):Item {
 export function diagramSample():Sheet {
   return {version:1,title:"Multiplication and proportion",instruction:"Show your working.",columns:1,rows:3,paper:"Blank",
     sections:[{start:0,columns:1,instruction:"Complete each model."}],
-    items:Object.values(diagramDefaults).map(d=>withDiagram({question:"",answer:""},d))};
+    items:[diagramDefaults.areaModel,diagramDefaults.numberLine,diagramDefaults.ratioTable].map(d=>withDiagram({question:"",answer:""},d))};
 }

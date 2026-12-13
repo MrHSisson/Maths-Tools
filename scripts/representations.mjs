@@ -5,6 +5,7 @@ export const routes=[
   ["sharing","sharing in a ratio bar model known share difference","Q.share, Q.known, Q.diff","tools/Proportion/ratioSharing.ts","node scripts/worksheet.mjs bars DECK.json [SLIDE_ID] > new-sheet.json"],
   ["ratioTable","ratio table scaling currency conversion recipes speed distance time","S.ratioTable","shared/ratioTable.ts","node scripts/worksheet.mjs diagrams (ratioTable)"],
   ["numberLine","number line forward jumps repeated addition multiples","S.numberLine","shared/representations/NumberLine.tsx","node scripts/worksheet.mjs diagrams (numberLine)"],
+  ["integerLine","integer signed jump negative numbers addition subtraction backward jumps crossing zero number line","S.integerLine","shared/representations/IntegerLine.tsx","node scripts/worksheet.mjs integers"],
   ["areaModel","area model multiplication partitioning expanding brackets completing square","S.areaModel","shared/representations/AreaModel.tsx","node scripts/worksheet.mjs diagrams (areaModel)"],
   ["factorTree","prime factor tiles tree decomposition factorisation","S.factorTree","decks/FactorTree.tsx"],
   ["venn","venn diagram hcf lcm highest common factor lowest common multiple","S.venn, S.vennBuild","decks/Venn.tsx","S.vennSheet (deck print)"],
@@ -31,7 +32,7 @@ export function lookup(query) {
   if(!matches.length) return "No indexed match. Check docs/reference/pictures.md before creating a renderer.";
   const library=snapshots();
   return matches.slice(0,2).map(([id,,builder,path,print])=>{
-    const examples=library.flatMap(d=>d.slides.filter(s=>s.els.some(e=>e.kind===id ||
+    const examples=library.flatMap(d=>d.slides.filter(s=>s.els.some(e=>(e.kind==="numberLine" ? id===(e.signed?"integerLine":"numberLine") : e.kind===id) ||
       (id==="sharing" && e.kind==="questions" && e.items.some(q=>q.tool==="ratio-sharing")) ||
       (id==="rectilinear" && e.items?.some(q=>q.rectilinear)))).map(s=>d.id+" / "+s.id));
     return [id+" · "+(builder??"No indexed slide builder")+" · src/"+path,

@@ -6,6 +6,12 @@ export default function DiagramControls({diagram:d,change}:{diagram:Diagram;chan
       {Array.from({length:max},(_,i)=><option key={i}>{i+1}</option>)}
     </select></label>;
   return <div className="flex flex-wrap gap-2">
+    {d.kind==="integerLine" && (["start","change"] as const).map(k=>{
+      const limit=k==="start"?20:12;
+      return <label key={k}>{k==="start"?"Start":"Change"}<select value={d[k]} onChange={e=>change({...d,[k]:Number(e.target.value)})}>
+        {Array.from({length:limit*2+1},(_,i)=><option key={i}>{i-limit}</option>)}
+      </select></label>;
+    })}
     {d.kind==="numberLine" && <>
       {number("Jump size",d.step,20,step=>change({...d,step}))}
       {number("Jumps",d.count,10,count=>change({...d,count}))}

@@ -7,6 +7,7 @@ const patterns={
   bar:/\b(?:BarModel|RowBars|FractionBar|barModel|barSlide|fracBar)\b/,
   sharing:/\b(?:sharingRowsOf|SharingBars|shareQuestion|sharingSheet|buildSharing|ratioSharing)\b/,
   areaModel:/\b(?:areaModel|AreaModel\w*|areaProduct|areaCells)\b/,
+  integerLine:/[iI]ntegerLine|IntegerAddSub/,
   numberLine:/\b(?:\w*NumberLine\w*|numberLine\w*|repeatedJumps)\b/,
   ratioTable:/\b(?:RatioTable\w*|ratioTable\w*|rStepBuild|rStepSolve)\b/,
   factorTree:/factorTree|FactorTree/, venn:/[vV]enn/, numberGrid:/[nN]umberGrid/,

@@ -34,7 +34,7 @@ Use the same model and renderer across tools, decks and worksheets. `src/shared/
 | Sharing bars | Tool and deck use the same working steps. Studio uses the final rows to draw structure and answers. | Independent editing of imported names and values |
 | Ratio tables | Shared tool, deck and Studio renderer | Studio supports a two-column integer scale, without animated arrows |
 | Area models | Deck and Studio use one partition grid and value calculation | No dedicated tool connected yet |
-| Number lines | Deck and Studio use one forward jump diagram | Signed and backward jumps still use the integer tool's own renderer |
+| Number lines | The integer tool, deck and Studio share signed jumps. Repeated addition retains its own forward sequence | Multiple signed jumps |
 | Axes, Venn, factor trees, number grids | Individual surfaces or deck printing | Review worksheet adapters |
 | Algebra tiles, place value, counters | Tool or shared component | Review interactive state before moving controls |
 
@@ -42,4 +42,10 @@ Choose **Multiplication and proportion** in Studio or run `node scripts/workshee
 
 For migration work run `npm run -s lesson -- audit` once. Add `--full` to get candidate paths. This scans source names and references, including inline SVGs outside indexed families. Counts include types and imports. They do not establish that a renderer is duplicated. Check the actual drawing path before migration. For routine authoring use only `find`.
 
-When adding a model, register its search terms and source path, test its visibility states in `src/tests/representationProfiles.test.ts`, and proof all supported surfaces. Preserve old deck element and sheet data formats. Keep specialist renderers where the underlying geometry differs, such as signed jumps.
+When adding a model, register its search terms and source path, test its visibility states in `src/tests/representationProfiles.test.ts`, and proof all supported surfaces. Preserve old deck element and sheet data formats. Keep specialist renderers where the underlying geometry differs.
+
+## Signed jumps
+
+Choose **Add slide → Diagrams → Signed jump** or **Diagram → Signed jump** in a textbook worksheet section. Set Start (−20 to 20) and Change (−12 to 12). A negative change moves left. The start appears first, then the landing on click or in the answer copy. Use a neutral slide title when changing the numbers manually.
+
+Agents can use `S.integerLine("jump","Crossing zero",3,-7)` and `withDiagram({question:"",answer:""},{kind:"integerLine",start:3,change:-7})`. Run `node scripts/worksheet.mjs integers > new-jumps.json` for a complete sample. For repeated forward jumps use `S.numberLine` as before.

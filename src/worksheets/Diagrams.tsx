@@ -4,6 +4,7 @@ import type { Line, Working } from "./model";
 import type {Diagram} from "./model";
 import {AreaModelEl} from "../shared/representations/AreaModel";
 import {NumberLineEl} from "../shared/representations/NumberLine";
+import {IntegerLine} from "../shared/representations/IntegerLine";
 import {repeatedJumps} from "../shared/numberLine";
 import {RatioTable} from "../shared/components/RatioTable";
 import {profiles} from "../shared/representations/profiles";
@@ -49,6 +50,8 @@ export function WorksheetDiagram({diagram:d,answers}:{diagram:Diagram;answers:bo
   switch(d.kind) {
     case "areaModel":
       return <div style={{height:"54mm"}}><AreaModelEl el={{across:d.across,down:d.down,stages:["across","down","values"]}} fill={fill} stage={0}/></div>;
+    case "integerLine":
+      return <IntegerLine start={d.start} change={d.change} stage={answers?1:0}/>;
     case "numberLine":
       return <div style={{height:"36mm"}}><NumberLineEl el={{w:1100,h:300,jumps:repeatedJumps(d.step,d.count)}} fill={fill} stage={0}/></div>;
     case "ratioTable": {

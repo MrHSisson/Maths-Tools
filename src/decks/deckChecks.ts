@@ -132,7 +132,7 @@ export async function checkDeckContent(deck: DeckDef): Promise<DeckReport> {
         if (el.staged && (el.fill ?? "filled") !== "filled") warnings.push(`${where}: a staged area model starts as Filled in, or its clicks show nothing`);
       }
       if (el.kind === "numberLine") {
-        for (const p of numberLineProblems(el.jumps, el.max)) problems.push(`${where}: ${p}`);
+        for (const p of numberLineProblems(el.jumps, el.max, el.signed)) problems.push(`${where}: ${p}`);
         if (el.caption) checkMaths(where, el.caption);
         if (el.staged && (el.fill ?? "filled") !== "filled") warnings.push(`${where}: a staged number line starts as Filled in, or its clicks show nothing`);
       }

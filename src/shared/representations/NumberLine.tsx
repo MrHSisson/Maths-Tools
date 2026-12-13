@@ -2,7 +2,8 @@ import { jumpClick, lineClicks, lineEnd, tickLabels } from "../numberLine";
 import type {NumberLineJump} from "../numberLine";
 import type { FillMode } from "./profiles";
 
-type El = { w:number; h:number; jumps:NumberLineJump[]; max?:number; labelEvery?:number; caption?:string; staged?:boolean; size?:number };
+import {BlankNumberLineSVG,IntegerLine} from "./IntegerLine";
+type El = { signed?:boolean; w:number; h:number; jumps:NumberLineJump[]; max?:number; labelEvery?:number; caption?:string; staged?:boolean; size?:number };
 const INK = "#1e293b";
 const TONES = { a: "#1d4ed8", b: "#7c3aed" };
 const FONT = "'Segoe UI',Arial,sans-serif";
@@ -11,6 +12,12 @@ const FONT = "'Segoe UI',Arial,sans-serif";
  *  each jump fades in on its own click, with the number it lands on and (on the last click) the caption. Filled in shows the jumps;
  *  Structure only is the line with its numbers to draw the jumps on; Blank is the line alone. */
 export function NumberLineEl({ el, fill, stage }: { el: El; fill: FillMode; stage: number }) {
+  if(el.signed) {
+    const jump=el.jumps[0];
+    if(!jump || fill==="blank") return <BlankNumberLineSVG/>;
+    return <IntegerLine start={jump.from} change={jump.to-jump.from}
+      stage={fill==="structure"?0:el.staged?stage:1}/>;
+  }
   const max = lineEnd(el.jumps, el.max);
   const staged = !!el.staged && fill === "filled";
   const shown = (i: number) => fill === "filled" && (!staged || stage >= jumpClick(el.jumps[i], i));

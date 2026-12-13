@@ -209,7 +209,7 @@ export default function Studio() {
             replace(index,1,next);
           }}>
             <option value="">None</option><option value="line">Line graph</option>
-            <option value="areaModel">Area model</option><option value="numberLine">Number line</option>
+            <option value="areaModel">Area model</option><option value="numberLine">Number line</option><option value="integerLine">Signed jump</option>
             <option value="ratioTable">Ratio table</option>{item.bars && <option value="bars">Sharing bars</option>}
           </select></label>
           {item.line && (["slope","intercept"] as const).map(k=><label key={k}>{k==="slope"?"Gradient":"Intercept"}<select value={item.line![k]} onChange={e=>replace(index,1,withLine(item,{...item.line!,[k]:Number(e.target.value)}))}>

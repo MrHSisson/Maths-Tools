@@ -271,6 +271,19 @@ export function AreaModelProps({ el, set }: { el: ElOf<"areaModel">; set: (p: Pa
 /** The number line with jumps: a quick "n jumps of m", how it starts, one jump per click, and a caption on the last click. */
 export function NumberLineProps({ el, set }: { el: ElOf<"numberLine">; set: (p: Partial<ElOf<"numberLine">>) => void }) {
   const first = el.jumps[0], size = first ? first.to - first.from : 3;
+  if(el.signed && first) return <>
+    <div className="flex gap-3">
+      {(["Start","Change"] as const).map((label,i)=>{
+        const limit=i?12:20;
+        return <label key={label}>{label}<select className={input} value={i?size:first.from} onChange={e=>{
+          const n=Number(e.target.value),from=i?first.from:n;
+          set({jumps:[{from,to:from+(i?n:size)}]});
+        }}>{Array.from({length:limit*2+1},(_,j)=><option key={j}>{j-limit}</option>)}</select></label>;
+      })}
+    </div>
+    <FillButtons value={el.fill??"filled"} onChange={fill=>set({fill})}/>
+    <Check checked={!!el.staged} onChange={staged=>set({staged})}>Reveal jump on click</Check>
+  </>;
   const problems = numberLineProblems(el.jumps, el.max);
   return (
     <>
