@@ -98,8 +98,8 @@ function genGraph(level: number): DecisionProblem {
     const d = q.data;
     if (d.kind !== "solve" || d.lines.length !== 3 || !d.obj || !d.best || !d.value) continue;
     const maxim = d.obj.sense === "max";
-    const subject = [...d.lines.map((l) => tex(texLine(l))), tex("x \\ge 0"), tex("y \\ge 0")];
-    const intro = `${maxim ? "Maximise" : "Minimise"} ${tex(objTex(d.obj))} subject to ${subject.slice(0, -1).join(", ")} and ${subject[subject.length - 1]}.`;
+    // one constraint per line (the views split the intro on newlines; a line that is only maths is indented)
+    const intro = [`${maxim ? "Maximise" : "Minimise"} ${tex(objTex(d.obj))}`, "subject to", ...d.lines.map((l) => tex(texLine(l))), tex("x \\ge 0,\\ y \\ge 0")].join("\n");
     const letter = maxim ? "P" : "C";
     const regionData: GxData = { ...d, kind: "region", obj: undefined, objSentence: undefined, best: undefined, value: undefined, ks: undefined, methods: undefined, show: "full" };
     const base = { prompt: "", answer: { text: "" } } as DecisionProblem;

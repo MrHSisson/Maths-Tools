@@ -133,7 +133,7 @@ function questionHtml({ title, subtitle, exam, questionFigure, answerFigures, bl
   const paper = `<div class="paper">
     ${frameHeader(title, subtitle)}
     <div class="meta">${tag}${exam.totalMarks} marks · about ${exam.minutes} minutes</div>
-    <div class="intro">${mathHtml(exam.intro)}</div>
+    <div class="intro">${exam.intro.split("\n").map((ln) => `<div${ln.startsWith("$") ? ' style="padding-left:8mm"' : ""}>${mathHtml(ln)}</div>`).join("")}</div>
     ${questionFigure ? `${exam.parts.some((x) => x.figure) ? `<div class="cap">Figure 1</div>` : ""}<div class="fig">${questionFigure}</div>` : workingBox ? `<div class="workbox"><span>Working</span></div>` : ""}
     ${parts}
   </div>`;

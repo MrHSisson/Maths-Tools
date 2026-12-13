@@ -61,7 +61,9 @@ export default function ExamView({ problem, shown, footer, narrow, tablet, onPra
   const context = (
     <div className="shrink-0 flex flex-col gap-1">
       <div className="text-xs font-bold uppercase tracking-wider text-gray-400">Exam question · {exam.totalMarks} mark{exam.totalMarks === 1 ? "" : "s"} · about {exam.minutes} min</div>
-      <p className="text-sm font-semibold text-gray-900 leading-snug"><InlineMath text={exam.intro} /></p>
+      <div className="text-sm font-semibold text-gray-900 leading-snug">
+        {exam.intro.split("\n").map((ln, i) => <p key={i} className={ln.startsWith("$") ? "pl-4" : ""}><InlineMath text={ln} /></p>)}
+      </div>
     </div>
   );
   // the picture stays in view whatever the parts below do (sticky), so a long answer or a long list never leaves it behind

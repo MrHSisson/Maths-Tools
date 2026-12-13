@@ -84,10 +84,12 @@ export default function ExamPhone({ problem, shown, onHome, onNew, onOptions, on
         <>
           <div className="flex-1 min-h-0 overflow-y-auto px-4 pb-20">
             {atQuestion ? (
-              <p className="text-base text-slate-900 leading-relaxed pt-1"><InlineMath text={exam.intro} /></p>
+              <div className="text-base text-slate-900 leading-relaxed pt-1">
+                {exam.intro.split("\n").map((ln, i) => <p key={i} className={ln.startsWith("$") ? "pl-4" : ""}><InlineMath text={ln} /></p>)}
+              </div>
             ) : (
               <button onClick={() => setIntroOpen(!introOpen)} className="w-full text-left py-2 border-b border-slate-100">
-                <span className={`block text-sm text-slate-500 leading-snug ${introOpen ? "" : "truncate"}`}><InlineMath text={exam.intro} /></span>
+                <span className={`block text-sm text-slate-500 leading-snug ${introOpen ? "" : "truncate"}`}><InlineMath text={exam.intro.replace(/\n/g, " ").replace(/subject to \$/, "subject to $")} /></span>
               </button>
             )}
             {showFigure && (
