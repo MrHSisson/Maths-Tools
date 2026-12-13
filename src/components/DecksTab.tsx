@@ -74,6 +74,7 @@ function Toolbar() {
       <Heading inline>Decks</Heading>
       {checking && <span className="ml-auto text-sm text-slate-500" role="status">{checking}</span>}
       <button onClick={() => void check()} disabled={checking === 'Checking…'} title="Look for decks changed on another device or by Claude" className={`${checking ? '' : 'ml-auto '}${button} disabled:opacity-60`}>Check for changes</button>
+      <Link to="/worksheets" className={button}>Worksheets</Link>
       <Link to="/decks/library" className={button}>Slide library</Link>
       <button onClick={create} className="inline-flex items-center gap-1 rounded-xl bg-blue-900 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-800"><Plus size={16} />New deck</button>
     </div>

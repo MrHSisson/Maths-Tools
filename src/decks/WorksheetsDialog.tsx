@@ -1,3 +1,4 @@
+import { fromDeck } from "../worksheets/model";
 import { useEffect, useState } from "react";
 import { FileText, Plus, Printer, RefreshCw, X } from "lucide-react";
 import type { PrintMode } from "../shared";
@@ -66,7 +67,7 @@ export function SheetProps({ el, set, canPin }: { el: Sheet; set: (patch: Partia
 
 /** File → Worksheets: the worksheets pinned to this lesson, with their print buttons. */
 export function WorksheetsDialog({ deck, onClose, onPatch, onGo, onAdd }: {
-  deck: Pick<DeckDef, "slides">; onClose: () => void; onPatch: (id: string, patch: Partial<Sheet>) => void; onGo: (slideNo: number) => void; onAdd?: () => void;
+  deck: Pick<DeckDef, "slides" | "title">; onClose: () => void; onPatch: (id: string, patch: Partial<Sheet>) => void; onGo: (slideNo: number) => void; onAdd?: () => void;
 }) {
   const [, tick] = useState(0);
   useEffect(() => {
@@ -75,6 +76,7 @@ export function WorksheetsDialog({ deck, onClose, onPatch, onGo, onAdd }: {
     return () => window.removeEventListener("keydown", key, true);
   }, [onClose]);
   const sheets = pinnedSheets(deck);
+  const draft = fromDeck(deck);
   const print = usePrint((id, patch) => { onPatch(id, patch); tick((n) => n + 1); });
   return (
     <div className="fixed inset-0 z-[2600] flex items-center justify-center bg-slate-900/30 p-4" onPointerDown={onClose}>
@@ -95,6 +97,11 @@ export function WorksheetsDialog({ deck, onClose, onPatch, onGo, onAdd }: {
             </div>
           </div>
         ))}
+        {draft.items.length > 0 && draft.items.length <= 200 && <button className={small} onClick={() => {
+          const id = crypto.randomUUID();
+          localStorage.setItem("worksheet:" + id, JSON.stringify(draft));
+          window.open("/worksheets?id=" + id, "_blank", "noopener");
+        }}>Copy {draft.items.length} text-only open questions to A4</button>}
         {onAdd && <button className={`${small} mt-1 min-h-10`} disabled={sheets.length >= MAX_PINNED} onClick={() => { onAdd(); onClose(); }}><Plus size={12} />Pin a new worksheet</button>}
       </div>
     </div>
