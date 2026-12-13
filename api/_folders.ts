@@ -9,7 +9,7 @@ export const TREES: Tree[] = ["class", "topic"];
 export const validTree = (v: unknown): v is Tree => typeof v === "string" && (TREES as string[]).includes(v);
 export interface Folder { id: string; tree: Tree; name: string; /** null for a top-level folder; another folder's id otherwise. */ parent: string | null; position: number }
 /** A deck as a folder lists it: its summary and its first slide for the card, with when it was made. Only the opened folder's decks are read. */
-export interface FolderDeck { id: string; title: string; summary: string; slides: number; madeAt: string; /** When it was last saved (for the public read, when it was last published). */ editedAt: string; published: boolean; /** The lesson pitch (upper, middle or lower), if set. */ pitch?: string; preview?: unknown; /** Where Harry put it among its folder's decks (drag to arrange), when he has. */ order?: number }
+export interface FolderDeck { ready?: boolean; archive?: string; id: string; title: string; summary: string; slides: number; madeAt: string; /** When it was last saved (for the public read, when it was last published). */ editedAt: string; published: boolean; /** The lesson pitch (upper, middle or lower), if set. */ pitch?: string; preview?: unknown; /** Where Harry put it among its folder's decks (drag to arrange), when he has. */ order?: number }
 type Row = Record<string, unknown>;
 
 export const MAX_NAME = 60;
@@ -153,12 +153,14 @@ export async function decksInFolder(db: Db, folderId: string, o: { publicOnly?: 
 
 // What a deck card or row needs, read the same way wherever decks are listed. The admin read uses the working copy; the public read the published copy.
 // `previews: false` (the list view) leaves the first slide out, so a big folder opens lighter.
-const adminColumns = (previews: boolean) => `d.id, d.title, d.summary, d.slides,
+const adminColumns = (previews: boolean) => `d.id, d.title, d.summary, d.slides, d.ready, d.archive_year,
   ${previews ? `CASE WHEN length((d.data->'slides'->0)::text) <= ${MAX_PREVIEW_CHARS} THEN d.data->'slides'->0 END` : "NULL"} AS preview,
   d.data->>'pitch' AS pitch, COALESCE(d.created_at, d.updated_at) AS made, d.updated_at AS edited, (p.id IS NOT NULL) AS published`;
 const publicColumns = (previews: boolean) => `p.id, p.title, p.summary, p.slides, ${previews ? "p.preview" : "NULL"} AS preview, p.pitch, COALESCE(d.created_at, p.published_at) AS made, p.published_at AS edited`;
 const toDeck = (r: Row, publicOnly: boolean): FolderDeck => ({
   id: r.id as string, title: r.title as string, summary: r.summary as string, slides: r.slides as number, madeAt: r.made as string, editedAt: r.edited as string,
+  ...(!publicOnly && r.ready ? { ready: true } : {}),
+  ...(!publicOnly && r.archive_year ? { archive: String(r.archive_year) } : {}),
   published: publicOnly ? true : r.published === true, ...(r.pitch ? { pitch: r.pitch as string } : {}), ...(r.preview ? { preview: r.preview } : {}),
   ...(r.pos !== null && r.pos !== undefined ? { order: Number(r.pos) } : {}),
 });

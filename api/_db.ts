@@ -33,6 +33,9 @@ const SCHEMA = [
      version integer NOT NULL DEFAULT 1,
      data jsonb NOT NULL
    )`,
+  `ALTER TABLE maths.decks ADD COLUMN IF NOT EXISTS favourite boolean NOT NULL DEFAULT false,
+     ADD COLUMN IF NOT EXISTS ready boolean NOT NULL DEFAULT false,
+     ADD COLUMN IF NOT EXISTS archive_year text`,
   `CREATE TABLE IF NOT EXISTS maths.deck_versions (
      deck_id text NOT NULL,
      key text NOT NULL,

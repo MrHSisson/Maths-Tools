@@ -23,6 +23,40 @@ const inFolder = async (id: string, extra = "") => (await (await get(`?folder=${
 
 describe("deck folders", () => {
   beforeEach(async () => { await db.reset(); });
+  it("keeps organisation private and independent of lesson edits", async () => {
+    const at = "2026-11-01T10:00:00.000Z";
+    await post({ deck: deck("a", at) });
+    expect((await get("?library=1", null)).status).toBe(401);
+    const change = (field: string, value: unknown, ids = ["a"]) => post({ library: { ids, field, value } });
+    expect((await post({ library: { ids: ["a"], field: "ready", value: true } }, null)).status).toBe(401);
+    expect((await change("archive", "autumn")).status).toBe(400);
+    expect((await change("ready", "false")).status).toBe(400);
+    expect((await change("archive", "2025")).status).toBe(200);
+    expect((await change("favourite", true)).status).toBe(200);
+    expect((await change("ready", true)).status).toBe(200);
+    expect((await change("ready", false, ["a", "gone"])).status).toBe(409);
+    const list = async () => (await (await get("?library=1")).json()).decks;
+    expect(await list()).toMatchObject([{ id: "a", favourite: true, archive: "2025", ready: true, published: false, edited: at }]);
+    const f = fid(await tree(), "9M6");
+    await file("a", [f]);
+    expect((await inFolder(f)).decks[0]).toMatchObject({ archive: "2025", ready: true });
+    await change("archive", null);
+    expect(await list()).toMatchObject([{ favourite: true, archive: null, ready: true }]);
+  });
+
+  it("bulk filing preserves other placements and positions, rejects stale destinations and is repeatable", async () => {
+    for (const id of ["a", "b"]) await post({ deck: deck(id, "2026-11-01T10:00:00.000Z") });
+    const classes = await tree(), topics = await tree("topic");
+    const original = fid(classes, "9M6"), other = fid(classes, "9M2"), topic = topics.folders[0].id;
+    await file("a", [original]);
+    await post({ folderOp: { op: "orderDecks", folder: original, ids: ["a"] } });
+    const add = (value: string[]) => post({ library: { ids: ["a", "b"], field: "folders", value } });
+    expect((await add([other, "gone"])).status).toBe(409);
+    expect((await inFolder(other)).decks).toHaveLength(0);
+    for (let i=0; i<2; i++) expect((await add([original, other, topic])).status).toBe(200);
+    expect((await inFolder(original)).decks.find(d => d.id === "a")).toMatchObject({ order: 0 });
+    for (const id of [original, other, topic]) expect((await inFolder(id)).decks).toHaveLength(2);
+  });
 
   it("seeds the class tree: a folder per year, with the classes Harry asked for inside", async () => {
     const t = await tree();

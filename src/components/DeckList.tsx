@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { ArrowDown, ArrowUp, Folders, FileText, FolderInput, GripVertical, Pencil, X } from 'lucide-react';
-import type { FolderDeck, SortDir, SortKey } from '../decks/folders';
+import { deckStatus, type FolderDeck, type SortDir, type SortKey } from '../decks/folders';
 import { PITCH_LABEL, type Pitch } from '../decks/types';
 
 const dateOf = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -62,14 +62,14 @@ export default function DeckList({ decks, canEdit, sortKey, sortDir, onSort, onR
               <span className="block truncate font-semibold text-slate-900">{d.title}</span>
               {pathOf && <span className="block truncate text-xs font-medium text-blue-900">{pathOf(d.id)}</span>}
               {d.summary && <span className="block truncate text-xs text-slate-500">{d.summary}</span>}
-              <span className="block text-xs text-slate-400 md:hidden">{`${d.slides} slides · made ${dateOf(d.madeAt)}${d.published ? '' : ' · not published'}`}</span>
+              <span className="block text-xs text-slate-400 md:hidden">{`${d.slides} slides · made ${dateOf(d.madeAt)} · ${deckStatus(d)}`}</span>
             </span>
           </Link>
           <span role="cell"><BandTag pitch={d.pitch} /></span>
           <span role="cell" className="hidden text-sm text-slate-600 md:block">{d.slides}</span>
           <span role="cell" className="hidden text-sm text-slate-600 md:block">{dateOf(d.madeAt)}</span>
           <span role="cell" className="hidden text-sm text-slate-600 md:block">{dateOf(d.editedAt)}</span>
-          <span role="cell" className={`hidden text-sm md:block ${d.published ? 'text-emerald-700' : 'text-slate-400'}`}>{d.published ? 'Published' : 'Not published'}</span>
+          <span role="cell" className={`hidden text-sm md:block ${d.published ? 'text-emerald-700' : 'text-slate-400'}`}>{deckStatus(d)}</span>
           <span className="flex w-[8.5rem] justify-end">
             {canEdit && (
               <>

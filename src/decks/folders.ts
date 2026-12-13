@@ -129,3 +129,23 @@ export function useSearch(text: string, pub: boolean, previews = true): FolderDe
   }, [text, pub, previews, key]);
   return text && state?.key === key ? state.decks : undefined;
 }
+
+export interface LibraryDeck {
+  id: string; title: string; slides: number; edited: string; published: boolean;
+  favourite: boolean; ready: boolean; archive: string | null;
+}
+export const loadLibrary = () => read<{ decks: LibraryDeck[] }>("library=1", false);
+
+export async function updateLibrary(ids: string[], field: "favourite" | "ready" | "archive" | "folders", value: boolean | string | null | string[]) {
+  try {
+    const res = await fetch(URL_, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ library: { ids, field, value } }) });
+    const body = fromService(res) ? await res.json() : null;
+    return res.ok && body?.ok ? null : (body?.error ?? "Could not save. Please retry.") as string;
+  } catch { return "No connection. Please retry."; }
+}
+
+export const academicYear = (year: string) => year + "–" + String(Number(year) + 1).slice(-2);
+export function deckStatus(d: { published: boolean; ready?: boolean; archive?: string | null }) {
+  return [d.archive && academicYear(d.archive), d.ready && "Ready", d.published && "Published",
+    !d.ready && !d.published && "Draft"].filter(Boolean).join(" · ");
+}

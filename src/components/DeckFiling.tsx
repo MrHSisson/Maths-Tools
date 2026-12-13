@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { flatten, pathTo, setDeckFolders, useTree, type Tree } from '../decks/folders';
+import { flatten, pathTo, setDeckFolders, updateLibrary, useTree, type Tree } from '../decks/folders';
 
 const trees = ['class', 'topic'] as const;
 const names = { class: 'Classes', topic: 'Topics' };
 const same = (a: string[], b: string[]) => a.length === b.length && a.every(id => b.includes(id));
 
-export function DeckFiling({ deck, initial, close }: {
-  deck: { id: string; title: string }; initial: Tree; close: (changed: boolean) => void;
+export function DeckFiling({ deck, initial, close, bulk }: {
+  bulk?: string[]; deck: { id: string; title: string }; initial: Tree; close: (changed: boolean) => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [reload, setReload] = useState(0);
@@ -23,7 +23,7 @@ export function DeckFiling({ deck, initial, close }: {
     dialog.showModal();
     return () => dialog.close();
   }, []);
-  const base = (tree: Tree) => accepted[tree] ?? data[tree]?.byDeck[deck.id] ?? [];
+  const base = (tree: Tree) => bulk ? [] : accepted[tree] ?? data[tree]?.byDeck[deck.id] ?? [];
   const selection = (tree: Tree) => draft[tree] ?? base(tree);
   const pending = trees.filter(tree => !same(selection(tree), base(tree)));
   const cancel = () => {
@@ -32,6 +32,11 @@ export function DeckFiling({ deck, initial, close }: {
   const save = async () => {
     setBusy(true);
     setError('');
+    if (bulk) {
+      const failure = await updateLibrary(bulk, "folders", trees.flatMap(selection));
+      if (failure) { setError(failure); setBusy(false); } else close(true);
+      return;
+    }
     for (const tree of pending) {
       const ids = selection(tree);
       const failure = await setDeckFolders(deck.id, tree, ids);
@@ -53,7 +58,7 @@ export function DeckFiling({ deck, initial, close }: {
     className="m-auto w-[min(100%,38rem)] max-w-full rounded-2xl bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-900/40 max-sm:mb-0 max-sm:rounded-b-none">
     <div className="flex h-[min(84dvh,640px)] flex-col">
       <header className="flex items-center justify-between gap-2 px-5 pt-4">
-        <div className="min-w-0"><h2 className="font-semibold">File deck</h2><p className="truncate text-sm text-slate-500">{deck.title}</p></div>
+        <div className="min-w-0"><h2 className="font-semibold">{bulk ? "Add to folders" : "File deck"}</h2><p className="truncate text-sm text-slate-500">{bulk ? `${bulk.length} selected · Existing folders kept` : deck.title}</p></div>
         <button aria-label="Close filing" className="grid h-11 w-11 shrink-0 place-items-center" disabled={busy} onClick={cancel}><X size={18}/></button>
       </header>
       {trees.some(key => data[key] === null) ? <div className="p-5" role="alert">Couldn’t load folders. <button className="font-semibold text-blue-900" onClick={() => setReload(n => n+1)}>Retry</button></div>
@@ -78,7 +83,7 @@ export function DeckFiling({ deck, initial, close }: {
         {error && <p role="alert" className="px-5 py-2 text-sm text-red-700">{error}</p>}
         <footer className="flex shrink-0 items-center justify-end gap-4 border-t px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] text-sm font-semibold">
           <button disabled={busy} onClick={cancel} className="min-h-11 text-slate-600">Cancel</button>
-          <button disabled={!pending.length || busy} onClick={save} className="min-h-11 rounded-xl bg-blue-900 px-4 text-white disabled:opacity-40">{busy ? 'Saving…' : 'Save folders'}</button>
+          <button disabled={!pending.length || busy} onClick={save} className="min-h-11 rounded-xl bg-blue-900 px-4 text-white disabled:opacity-40">{busy ? 'Saving…' : bulk ? 'Add to folders' : 'Save folders'}</button>
         </footer>
       </>}
     </div>

@@ -3,7 +3,7 @@ import { MobileOrder, tap } from '../decks/MobileOrder';
 import { useMemo, useState, type DragEvent, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Folders, Folder as FolderIcon, FolderInput, FolderPlus, GripVertical, LayoutGrid, List, MoreHorizontal, Pencil, Search, Trash2, X } from 'lucide-react';
-import { FIRST_DIR, UNFILED, flatten, pathTo, sendFolderOp, setDeckFolders, sortDecks, useFolderDecks, useReload, useSearch, useTree, type Folder, type FolderDeck, type FolderOp, type SortDir, type SortKey, type Tree } from '../decks/folders';
+import { deckStatus, FIRST_DIR, UNFILED, flatten, pathTo, sendFolderOp, setDeckFolders, sortDecks, useFolderDecks, useReload, useSearch, useTree, type Folder, type FolderDeck, type FolderOp, type SortDir, type SortKey, type Tree } from '../decks/folders';
 import type { Pitch, Slide } from '../decks/types';
 import { DeckCard, type GalleryDeck } from './DeckGallery';
 import DeckList from './DeckList';
@@ -37,6 +37,7 @@ export default function FolderView({ tree, canEdit: editable, mobile = false, pu
   const [over, setOver] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
+  const [bulk, setBulk] = useState(false);
   const [filing, setFiling] = useState<{ id: string; title: string } | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [picked, setPicked] = useState<Set<string>>(new Set());       // decks ticked in the list, to move together
@@ -170,7 +171,7 @@ export default function FolderView({ tree, canEdit: editable, mobile = false, pu
   /** In a folder, a deck can also be taken out of that folder. */
   const toCard = (d: FolderDeck, inFolder: boolean): GalleryDeck => ({
     id: d.id, title: d.title, summary: d.summary, pitch: d.pitch as Pitch | undefined, slides: d.slides, preview: d.preview as Slide | undefined, ...(inFolder ? {} : { sub: pathText(d.id) }),
-    badge: d.published ? undefined : 'Not published', notes: [`made ${dateOf(d.madeAt)}`, `edited ${dateOf(d.editedAt)}`, d.published ? 'published' : 'not published'],
+    badge: canEdit && (d.archive || d.ready || !d.published) ? deckStatus(d) : undefined, notes: [`made ${dateOf(d.madeAt)}`, `edited ${dateOf(d.editedAt)}`, d.published ? 'published' : 'not published'],
     action: canEdit ? (
       <>
         <Link to={`/decks/${d.id}?edit=1`} draggable={false} aria-label={`Edit ${d.title}`} title="Edit this deck" className={iconBtn}><Pencil size={16} /></Link>
@@ -205,7 +206,7 @@ export default function FolderView({ tree, canEdit: editable, mobile = false, pu
         {!search && <label className={tap}><input type="checkbox" aria-label={`Select ${d.title}`} disabled={busy} checked={picked.has(d.id)} onChange={() => togglePick(d.id)} className="h-5 w-5 accent-blue-900" /></label>}
         <Link to={`/decks/${d.id}`} className="min-w-0 flex-1 px-1 py-2">
           <span className="block break-words text-sm font-semibold text-slate-900">{d.title}</span>
-          <span className="block truncate text-xs text-slate-500">{d.slides} slides{!d.published && " · Draft"}{search && pathText(d.id) ? ` · ${pathText(d.id)}` : ""}</span>
+          <span className="block truncate text-xs text-slate-500">{d.slides} slides · {deckStatus(d)}{search && pathText(d.id) ? ` · ${pathText(d.id)}` : ""}</span>
         </Link>
         <button className={tap} aria-label={`File ${d.title}`} title="Classes and topics" onClick={() => startFiling(d)}><Folders size={18}/></button>
         <Link aria-label={`Organise ${d.title}`} className={tap + " px-2"} to={`/decks/${d.id}?organise=1`} state={{ folder: here, tree }}>Organise</Link>
@@ -214,6 +215,10 @@ export default function FolderView({ tree, canEdit: editable, mobile = false, pu
   );
   const controls = (
     <>
+    {canEdit && bulk && <DeckFiling deck={{ id: "", title: "" }} initial={tree} bulk={[...picked]} close={changed => {
+      setBulk(false);
+      if (changed) { setNotice("Folders updated"); setError(null); setPicked(new Set()); bump(); }
+    }}/>}
     {canEdit && filing && <DeckFiling deck={filing} initial={tree} close={changed => {
       setFiling(null);
       if (changed) { setNotice("Folders updated"); setPicked(new Set()); bump(); }
@@ -230,7 +235,7 @@ export default function FolderView({ tree, canEdit: editable, mobile = false, pu
             className={`grid h-9 w-10 place-items-center ${layout === l ? 'bg-blue-900 text-white' : 'text-slate-600 hover:bg-slate-50'}`}><Icon size={16} /></button>
         ))}
       </span>}
-      {canEdit && <select aria-label="Jump to folder" className="h-11 min-w-0 max-w-full rounded-xl border border-slate-300 bg-white px-2 text-sm font-medium text-slate-700 max-sm:flex-1 sm:max-w-xs"
+      {canEdit && <select aria-label="Jump to folder" className="lg:hidden h-11 min-w-0 max-w-full rounded-xl border border-slate-300 bg-white px-2 text-sm font-medium text-slate-700 max-sm:flex-1 sm:max-w-xs"
         value={here ?? ''} onChange={e => { setQuery(''); go(e.target.value || null); }}>
         <option value="">{ROOT_NAME[tree]}</option>
         <option value={UNFILED}>Not filed ({data.unfiled})</option>
@@ -239,10 +244,25 @@ export default function FolderView({ tree, canEdit: editable, mobile = false, pu
     </div>
     </>
   );
+  const sidebar = canEdit && <nav aria-label="Folder tree" className="sticky top-24 hidden max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-2 lg:block">
+    {[{ id: null, name: ROOT_NAME[tree], depth: 0, count: undefined },
+      { id: UNFILED, name: 'Not filed', depth: 0, count: data.unfiled },
+      ...flatten(folders).map(({ folder, depth }) => ({ ...folder, depth, count: data.counts[folder.id] }))
+    ].map(f => <button key={f.id ?? 'root'} aria-current={here === f.id && !q ? 'page' : undefined}
+      title={f.id && f.id !== UNFILED ? label(byId.get(f.id)!) : f.name}
+      style={{ paddingLeft: 10 + Math.min(7, f.depth) * 14 }}
+      onClick={() => { setQuery(''); go(f.id); }}
+      className="flex min-h-9 w-full items-center gap-2 rounded-lg pr-2 text-left text-sm text-slate-700 hover:bg-white aria-[current=page]:bg-blue-100 aria-[current=page]:font-semibold aria-[current=page]:text-blue-900">
+      <FolderIcon size={15} className="shrink-0"/><span className="flex-1 truncate">{f.name}</span>
+      {!!f.count && <span className="text-xs text-slate-500">{f.count}</span>}
+    </button>)}
+  </nav>;
+  const frame = (content: ReactNode) => <div className={canEdit ? 'mt-6 grid items-start gap-4 lg:grid-cols-[14rem_minmax(0,1fr)]' : 'mt-6'}>
+    {sidebar}<div className="min-w-0">{controls}{content}</div>
+  </div>;
   if (q) {
-    return (
-      <div className="mt-6">
-        {controls}
+    return frame(
+      <div>
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <h4 className="text-lg font-semibold text-slate-900">Results for “{q}”</h4>
           <button onClick={() => setQuery('')} className="text-sm font-semibold text-blue-900 hover:underline">Back to the folders</button>
@@ -262,9 +282,8 @@ export default function FolderView({ tree, canEdit: editable, mobile = false, pu
     );
   }
 
-  return (
-    <div className="mt-6">
-      {controls}
+  return frame(
+    <div>
       <nav aria-label="Folder path" className="mt-4 flex flex-wrap items-center gap-1 text-sm">
         <Crumb onClick={() => go(null)} current={!here} extra={{ ...target(null), className: lit(null) }}>{ROOT_NAME[tree]}</Crumb>
         {crumbs.map((c, i) => (
@@ -309,8 +328,9 @@ export default function FolderView({ tree, canEdit: editable, mobile = false, pu
       {!here && tiles.length === 0 && data.unfiled === 0 && <p className="mt-5 text-slate-500">{canEdit ? 'No folders yet: make one with New folder.' : 'Nothing is published yet.'}</p>}
 
       {canEdit && picked.size > 0 && !moving && !busy && (
-        <div role="status" className="fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-xl flex-wrap items-center gap-3 rounded-2xl border border-blue-300 bg-white px-4 py-3 shadow-lift">
-          <span className="flex-1 text-sm font-semibold text-slate-900">{picked.size} deck{picked.size === 1 ? '' : 's'} selected</span>
+        <div role="status" className="fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-xl flex-wrap items-center gap-2 rounded-2xl border border-blue-300 bg-white px-2 py-2 shadow-lift">
+          <span className="flex-1 text-sm font-semibold text-slate-900">{picked.size}<span className="hidden sm:inline"> selected</span></span>
+          <button className={tap} onClick={() => setBulk(true)}><Folders size={16}/>Add to…</button>
           <button onClick={() => { setMoving({ kind: 'decks', ids: [...picked], title: `${picked.size} deck${picked.size === 1 ? '' : 's'}` }); setPickQuery(''); }} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-blue-900 px-3 py-1.5 text-sm font-semibold text-white"><FolderInput size={15} />Move to…</button>
           <button onClick={() => setPicked(new Set())} className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Clear</button>
         </div>
@@ -396,8 +416,8 @@ export default function FolderView({ tree, canEdit: editable, mobile = false, pu
               onChange={(e) => { const [key, dir] = e.target.value.split(':') as [SortKey, SortDir]; setSortChosen(true); setSort({ key, dir }); }}
               className={phone ? "h-11 w-36 rounded-xl border border-slate-200 px-2 text-sm" : "rounded-xl border border-slate-300 bg-white px-3 py-1.5 font-semibold text-slate-800 shadow-card"}>
               {canEdit && realHere && <option value="mine:asc">My order</option>}
-              <option value="made:desc">Date made, newest first</option>
-              <option value="made:asc">Date made, oldest first</option>
+              <option value="made:desc">Newest first</option>
+              <option value="made:asc">Oldest first</option>
               <option value="edited:desc">Last edited, newest first</option>
               <option value="name:asc">Title, A to Z</option>
               <option value="name:desc">Title, Z to A</option>
