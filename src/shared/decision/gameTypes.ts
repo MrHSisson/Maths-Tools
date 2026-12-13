@@ -1,8 +1,9 @@
 // Game Theory (specs/game-theory.md): the shapes a game question and its working are made of. Types only.
 
 import type { Axis, Interval, LinMatrix } from "./gameDominance";
+import type { SxTabView } from "./types";
 
-type GameKind = "read" | "build" | "other" | "playsafe" | "stable" | "find" | "reduce" | "range" | "mix2" | "mixgraph" | "mixreduce";
+type GameKind = "read" | "build" | "other" | "playsafe" | "stable" | "find" | "reduce" | "range" | "mix2" | "mixgraph" | "mixreduce" | "lpshift" | "lpformulate" | "lptableau" | "lpread";
 /** What a "read a table" question asks. */
 export type ReadAsk = "pair" | "aBest" | "bBest" | "guarantee";
 
@@ -49,6 +50,17 @@ export interface MixData {
   param?: { row: number; col: number; x: number };
 }
 
+/** The game-as-a-linear-programme questions (specs/game-lp.md). */
+export interface LpData {
+  /** the player whose mixed strategy the linear programme finds (A is the row player of the table as given) */
+  mixer: "A" | "B";
+  /** shift: also give the value of the shifted game and ask for the original; formulate and tableau: what is asked; read: what is asked of the final tableau */
+  ask: "table" | "value" | "lp" | "slack" | "tableau" | "count" | "mix" | "both" | "other";
+  /** the constant added, and V of the shifted game when the question gives it */
+  k: number;
+  vShift?: [number, number];
+}
+
 export interface GamePlayers { a: string; b: string; aInit: string; bInit: string; named: boolean }
 
 export interface GameProblemData {
@@ -84,6 +96,10 @@ export interface GameProblemData {
   reduced?: GameTable;
   /** mix2, mixgraph, mixreduce */
   mix?: MixData;
+  /** lpshift, lpformulate, lptableau, lpread */
+  lp?: LpData;
+  /** lpread: the final tableau the question gives, drawn beside the table at every step */
+  tab?: SxTabView;
 }
 
 /** The graph of a mixed-strategy question at one step: each line is the expected pay-off to A, a·t + b, against one strategy of the other player. */
@@ -134,6 +150,8 @@ export interface GameViewState {
   graph?: MixedGraphView;
   /** number lines drawn under the working, one per bar, all on one shared scale */
   bars?: NumberBar[];
+  /** a simplex tableau drawn under the tables at this step (replaces the one the question gives) */
+  tab?: SxTabView;
   /** working under the pictures: plain text with maths between $…$ */
   lines: string[];
 }

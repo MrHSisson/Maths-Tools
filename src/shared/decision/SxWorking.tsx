@@ -135,6 +135,11 @@ function PageBlock({ b, fresh, span }: { b: SxBlock; fresh: boolean; span: numbe
   return b.k === "tab" ? <FitTab b={b} fresh={fresh} span={span} /> : <Block b={b} fresh={fresh} />;
 }
 
+/** one tableau on its own, sized to the width it is given (a game question's tableau, drawn under its pay-off table) */
+export function SxTabFit({ b, fresh }: { b: SxTabView; fresh: boolean }) {
+  return <FitTab b={b} fresh={fresh} span={tabSpan([b])} />;
+}
+
 /** the tableau (or table of data) a question gives, for the question stage: flowing content sized to fit, never a scrolling box */
 export function SxStageFigure({ p }: { p: DecisionProblem }) {
   const blocks = questionBlocks(p);

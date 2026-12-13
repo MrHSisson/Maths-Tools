@@ -4,6 +4,7 @@ import "katex/dist/katex.min.css";
 import MixedGraph from "./representations/MixedGraph";
 import NumberLines from "./representations/NumberLines";
 import PayoffView from "./representations/PayoffView";
+import { SxTabFit } from "./SxWorking";
 import type { GameViewState } from "./gameTypes";
 import type { DecisionProblem, SolveStep } from "./types";
 
@@ -33,6 +34,7 @@ function Page({ p, v }: { p: DecisionProblem; v: GameViewState | undefined }) {
   const writing = d.answerTable && (d.kind === "build" || d.kind === "other");
   const answerRows = v?.answer?.rows ?? 0;
   const answerTable = v?.answer?.table ?? d.answerTable;
+  const tab = v?.tab ?? d.tab;
   return (
     <div>
       {d.context && <div style={{ maxWidth: "34em", fontSize: "0.62em", lineHeight: 1.4, color: "#334155", marginBottom: "0.9em" }}><Prose text={d.context} /></div>}
@@ -62,6 +64,7 @@ function Page({ p, v }: { p: DecisionProblem; v: GameViewState | undefined }) {
           </div>
         )}
       </div>
+      {tab && <div style={{ marginTop: "1em", fontSize: "0.7em", width: "min(100%, 34em)" }}><SxTabFit b={tab} fresh={!!v?.tab} /></div>}
       {v && v.lines.length > 0 && (
         <div style={{ marginTop: "1em", fontSize: "0.62em", color: NEW, display: "flex", flexDirection: "column", gap: "0.3em" }}>
           {v.lines.map((l, i) => <div key={i}><Prose text={l} /></div>)}

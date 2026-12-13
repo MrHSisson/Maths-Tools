@@ -84,3 +84,24 @@ export function referenceMixed(P: number[][]): { t: { n: number; d: number }; v:
   const norm = (x: { n: number; d: number }) => { const k = g(x.n, x.d) || 1; return { n: x.n / k, d: x.d / k }; };
   return { t: norm(bestT), v: norm(best!), ties };
 }
+
+/**
+ * A certificate that v is the value of the game whose table is P (the player on rows maximises), given a mix p for the rows and a mix q for the columns:
+ * p and q are probabilities that add to 1, p earns at least v against every column and q lets the rows earn at most v. When all three hold, neither player
+ * can do better and v is the value (the minimax theorem), whatever method found p, q and v. Exact fractions of whole numbers, sharing no code with the solvers.
+ */
+export function certifyGame(P: number[][], p: { n: number; d: number }[], q: { n: number; d: number }[], v: { n: number; d: number }): boolean {
+  const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a % b));
+  type F = [number, number];
+  const norm = (x: F): F => { const g = gcd(x[0], x[1]) || 1; return x[1] < 0 ? [-x[0] / g, -x[1] / g] : [x[0] / g, x[1] / g]; };
+  const add = (a: F, b: F): F => norm([a[0] * b[1] + b[0] * a[1], a[1] * b[1]]);
+  const mul = (a: F, b: F): F => norm([a[0] * b[0], a[1] * b[1]]);
+  const cmp = (a: F, b: F): number => a[0] * b[1] - b[0] * a[1];
+  const F0: F = [0, 1];
+  const fp = p.map((x): F => norm([x.n, x.d])), fq = q.map((x): F => norm([x.n, x.d])), fv: F = norm([v.n, v.d]);
+  if (fp.some((x) => cmp(x, F0) < 0) || fq.some((x) => cmp(x, F0) < 0)) return false;
+  if (cmp(fp.reduce(add, F0), [1, 1]) !== 0 || cmp(fq.reduce(add, F0), [1, 1]) !== 0) return false;
+  for (let j = 0; j < P[0].length; j++) if (cmp(fp.reduce((s, x, i) => add(s, mul(x, [P[i][j], 1])), F0), fv) < 0) return false;
+  for (let i = 0; i < P.length; i++) if (cmp(fq.reduce((s, x, j) => add(s, mul(x, [P[i][j], 1])), F0), fv) > 0) return false;
+  return true;
+}

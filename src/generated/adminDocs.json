@@ -5327,6 +5327,40 @@
     }
    ]
   },
+  "game-lp": {
+   "subTools": [
+    {
+     "key": "gtLpShift",
+     "name": "Add a constant",
+     "purpose": "Make every pay-off non-negative",
+     "levels": []
+    },
+    {
+     "key": "gtLpFormulate",
+     "name": "Formulate",
+     "purpose": "The objective and the constraints",
+     "levels": []
+    },
+    {
+     "key": "gtLpTableau",
+     "name": "Slack equations and tableau",
+     "purpose": "Slack variables, then the initial tableau",
+     "levels": []
+    },
+    {
+     "key": "gtLpRead",
+     "name": "Read a final tableau",
+     "purpose": "The value and the mixes",
+     "levels": []
+    }
+   ],
+   "changes": [
+    {
+     "date": "2026-12-13",
+     "title": "Game theory: Games as Linear Programmes tool (hidden)"
+    }
+   ]
+  },
   "lp-formulate": {
    "subTools": [
     {

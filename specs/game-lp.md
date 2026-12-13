@@ -1,6 +1,6 @@
 # Game theory increment 4 — Games as Linear Programmes (`game-lp`, DF6)
 
-**Status: draft (2026-12-13). Five decisions for Harry in section 8, each with a recommendation. Nothing built yet.**
+**Status: implemented (2026-12-13; Harry said "go yours" on all five decisions in section 8).**
 Part of the family in `specs/game-theory.md`. Conventions are unchanged: A is the row player and maximises, B is the column player, and the matrix shows A's pay-offs. DF6 is A-level only ("Convert and solve higher order games to linear programming problems"). The textbook source is Chapter 6 (key point 6.11 and its exercises) and Chapters 14 and 30; only the method and the question shapes are taken from it, every table below is a fresh number set.
 
 ## 1. Maths
@@ -61,3 +61,13 @@ The pay-off table, the shifted table beside it for Add a constant, and the simpl
 ## 9. Deliberately not done
 
 Solving by the simplex steps in this tool (the Simplex tool does that), non-zero-sum games, and any change to the Mixed Strategies tool.
+
+## 10. As built
+
+- Tool `game-lp` (`src/tools/Decision/GameLp.tsx`, hidden, `enabled: false`) with four tabs: Add a constant, Formulate, Slack equations and tableau, Read a final tableau (2 levels each). DF6 in the Decision spec maps to them.
+- Library `gameLp.ts` runs the Simplex tool's exact engine (`runSpec`) on the game's linear programme; `certifyGame` in `gameReference.ts` checks the value and both mixes with no shared code (both mixes are probabilities, the mixer earns at least V against every column, the other player holds every row to at most V). `gameLp.test.ts` sweeps 3×3, 3×4 and 4×3 tables for A and for B, and agrees with the Mixed Strategies library where a player has two strategies.
+- The objective row is the **first** row of the tableau (the Simplex tool's layout), so the table has `n + 2` rows and `m + n + 4` columns with the objective row on top. The tableau is drawn by the Simplex tool's own tableau view (`SxTabFit`), with no basic-variable column (the Cambridge layout), so the student reads the basic variables from the unit columns.
+- **The other player's mix is read directly** from the objective row under `r₁…rₙ`: the entries are already the probabilities (they add up to 1), so no division by V is needed (section 1, item 7, said otherwise). The entry under `s` is V.
+- A game whose value is its smallest pay-off has V = 0 once the constant is added and no mix to read, so the generators leave those out; every question has one optimum for each player (every basic variable positive, every non-basic objective entry positive) and small fractions.
+- Level 1 of Formulate, Tableau and Read is A on a 3×3 table; Level 2 adds Who Mixes, Table Size (Formulate), Ask for (Tableau: the tableau or its rows and columns; Read: the mix, the value, both or the other player's mix) and named players.
+- Not yet eyeballed on a tablet. On a phone the ten-column tableau fits the width at a small size.
