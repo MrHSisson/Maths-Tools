@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { changeText, formatText, styledLines, styleAt, type TextBox } from "../decks/textStyles";
+import { changeText, formatText, toggleBullets, styledLines, styleAt, type TextBox } from "../decks/textStyles";
 
 const box: TextBox = { kind: "text", id: "t", x: 0, y: 0, w: 500, h: 80, size: 40, text: "First middle last" };
 const middle = { start: 6, end: 12 };
@@ -34,5 +34,22 @@ describe("Slide text formatting", () => {
     const formula = { ...box, text: "Use $x^2$\n\nNext" };
     const lines = styledLines({ ...formula, ...formatText(formula, { start: 0, end: 6 }, { underline: true }) });
     expect(lines.map(line => line.map(r => r.text))).toEqual([["Use ", "$x^2$"], [], ["Next"]]);
+  });
+});
+
+describe("size and lists", () => {
+  it("sizes one word and scales the override with the fitted slide", () => {
+    const sized = { ...bold, ...formatText(bold, middle, { size: 60 }) };
+    expect(sized.size).toBe(40);
+    expect(styledLines(sized)[0][1].style.fontSize).toBe("1.5em");
+    expect(styleAt(sized, 0).size).toBe(40);
+    expect(formatText(sized, middle, { size: 40 }).runs).toEqual(bold.runs);
+  });
+  it("adds and removes bullets without losing formatting or blank lines", () => {
+    const lines = { ...bold, text: bold.text + "\n\nNext" };
+    const all = { start: 0, end: 0 };
+    const list = { ...lines, ...toggleBullets(lines, all) };
+    expect(list.text).toBe("• First middle last\n\n• Next");
+    expect(toggleBullets(list, all)).toEqual({ text: lines.text, runs: lines.runs });
   });
 });

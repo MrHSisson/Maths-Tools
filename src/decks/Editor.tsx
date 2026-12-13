@@ -1,5 +1,7 @@
+import { ObjectMenu } from "./ObjectMenu";
+import { copyObjects, paintFormat, selectionIds, toggleObject } from "./objectSelection";
 import { InlineText, selectText, selectionIn } from "./InlineText";
-import { changeText, formatText, styleAt, type Span, type TextStyle, type Mark } from "./textStyles";
+import { changeText, formatText, styleAt, toggleBullets, type Span, type TextStyle, type Mark } from "./textStyles";
 import { LayoutChooser } from "./LayoutChooser";
 import { authoredSheetSlide } from "./worksheets";
 import { DECK_PAGE } from "./theme";
@@ -9,7 +11,7 @@ import {
   AlignVerticalDistributeCenter, ArrowDown, ArrowUp, Replace, ChevronsDown, ChevronsUp, Circle, Copy, Download, Image as ImageIcon, Minus, Move, MoveUpRight, Shapes,
   AlertTriangle, AlignCenter, AlignLeft, AlignRight, ArrowLeft, Bold, Italic, Underline, BookOpen, Eraser, PenLine, ChevronLeft, ChevronRight, Clipboard, ClipboardPaste, Dices, Globe, History, Keyboard, Layers, LayoutGrid, ListTree, MessagesSquare,
   BarChartHorizontal, FileText, PaintBucket, PanelLeft, PanelRight, Pencil, Play, Plus, Redo2, Sigma, Square, Table2, Trash2, Type, Undo2, Upload,
-  Printer, RefreshCw, X,
+  Printer, RefreshCw, X, Lock, Unlock, Link2, Unlink, MoreHorizontal, Paintbrush, List,
 } from "lucide-react";
 import { loadKaTeX } from "../shared/katex";
 import { autoTree } from "../shared/factorTree";
@@ -27,7 +29,7 @@ import { VersionsDialog } from "./VersionsDialog";
 import { applyLayout, loadTemplates, removeTemplate, saveTemplate } from "./relayout";
 import { MAX_PINNED, nextSheetTitle, pinnedSheets } from "./worksheets";
 import { useShownSize } from "./shownSize";
-import { PositionField, AreaModelProps, NumberLineProps, BarProps, BoardProps, FactorTreeProps, GeneratorProps, NumberGridProps, RatioTableProps, VennProps, Num, SNAP, Swatches, inlineErrors, input, readImage, reId, reIdSlide, small, snap, toolBtn, uid } from "./EditorPanels";
+import { PositionField, AreaModelProps, NumberLineProps, BarProps, BoardProps, FactorTreeProps, GeneratorProps, NumberGridProps, RatioTableProps, VennProps, Num, SNAP, Swatches, inlineErrors, input, readImage, reIdSlide, small, snap, toolBtn, uid } from "./EditorPanels";
 import { BarDivider, Menu, MenuDivider, MenuItem, ObjectList, RibbonGroup, RibbonPanel, RibbonTabs, ShortcutsDialog, KIND_NAME, SlideStrip, Splitter, usePref } from "./EditorChrome";
 import { GENERATOR_TOOLS } from "./generators";
 import { align, alignFrame, proportionalSize, resizeSelection, bbox, distribute, intersects, moveIndex, snapBox, snapEdge, snapTargets, unionBox, type AlignHow, type Guide, type Rect } from "./geometry";
@@ -75,7 +77,7 @@ const GUIDE_PX = 7;                                    // how close (on screen) 
 
 type Handle = "nw" | "n" | "ne" | "e" | "se" | "s" | "sw" | "w" | "p1" | "p2";
 type Drag =
-  | { mode: "move"; selectId?: string; editId?: string; x0: number; y0: number; origs: DeckElement[]; before: DeckDef; moved: boolean }
+  | { mode: "move"; copyOnDrag?: boolean; previous?: string[]; selectId?: string; editId?: string; x0: number; y0: number; origs: DeckElement[]; before: DeckDef; moved: boolean }
   | { mode: Handle; x0: number; y0: number; orig: Rect; origs: DeckElement[]; before: DeckDef; moved: boolean }
   | { mode: "marquee"; cx: number; cy: number; base: string[] };
 
@@ -113,7 +115,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const [equation, setEquation] = useState<{ mode: "new" | "edit" | "insert"; id?: string; latex: string } | null>(null);
   const [generator, setGenerator] = useState<GeneratorElement | null>(null);
   const [bankVersion, setBankVersion] = useState(0);
-  const [ribbonTab, setRibbonTab] = usePref<"home" | "insert" | "design" | "arrange">("ribbon-tab", "home");           // which ribbon tab is showing, and whether it is folded away
+  const [ribbonTab, setRibbonTab] = usePref<"home" | "insert" | "design" | "arrange" | "questions" | "draw" | "view">("ribbon-tab", "home");           // which ribbon tab is showing, and whether it is folded away
   const [ribbonOpen, setRibbonOpen] = usePref("ribbon-open", true);
   const [leftPref, setLeftPref] = usePref("left-open", true);          // panel sizes and views are remembered on this device
   const [rightPref, setRightPref] = useState(false);
@@ -141,6 +143,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const [selection, setSelection] = useState<Span>({ start: 0, end: 0 });
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
+  const pendingFocus = useRef<{ id: string; selectAll: boolean; point?: { clientX: number; clientY: number } } | null>(null);
   const inlineRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const importRef = useRef<HTMLInputElement>(null);
@@ -211,9 +214,16 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   }, [start.id, takeShared]);
 
   const slide = deck.slides[Math.min(si, deck.slides.length - 1)];
-  const selSet = new Set(sel);
+  const [painter, setPainter] = useState<DeckElement | null>(null);
+  const [context, setContext] = useState<{x: number; y: number} | null>(null);
+  const closeContext = useCallback(() => setContext(null), []);
+  const selSet = new Set(selectionIds(slide.els, sel));
   const chosen = slide.els.filter((e) => selSet.has(e.id));
   const one = chosen.length === 1 ? chosen[0] : null;
+  const locked = chosen.some(el => el.positionLocked);
+  const allGrouped = !!chosen[0]?.groupId && chosen.every(el => el.groupId === chosen[0].groupId);
+  const canGroup = chosen.length > 1 && !allGrouped && !chosen.some(el => el.kind === "ink");
+  const canUngroup = chosen.some(el => el.groupId);
   const shownSize = useShownSize(one?.id);
   const shownAnswerSize = useShownSize(one ? `${one.id}#a` : undefined);
   /** The Questions / Answers switch: Answers shows every book activity and grid on the slide with its answers up, and the size control then sets the answers' own size. */
@@ -249,8 +259,16 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
       if (next.kind === "questions") { setEl(el.id, next); setQuestion({ id: el.id, items: next.items, grid: false }); }
     }
   };
-  const deleteSel = () => { setSlide((s) => ({ ...s, els: s.els.filter((e) => !selSet.has(e.id)) })); setSel([]); };
-  const duplicateSel = () => addEls(chosen.map((e) => ({ ...reId(e, slide.id), x: e.x + 30, y: e.y + 30 })));
+  const updateSelection = (patch: { groupId?: string; positionLocked?: boolean }) => {
+    stopEditing();
+    setSel(chosen.map(el => el.id));
+    setSlide(s => ({ ...s, els: s.els.map(el => selSet.has(el.id) ? { ...el, ...patch } : el) }));
+  };
+  const groupSelection = () => { if (canGroup) updateSelection({ groupId: uid("group") }); };
+  const ungroupSelection = () => { if (canUngroup) updateSelection({ groupId: undefined }); };
+  const toggleLock = () => updateSelection({ positionLocked: locked ? undefined : true });
+  const deleteSel = () => { stopEditing(); setSlide((s) => ({ ...s, els: s.els.filter((e) => !selSet.has(e.id)) })); setSel([]); };
+  const duplicateSel = () => addEls(copyObjects(chosen, () => uid(slide.id)).map((e) => ({ ...e, x: e.x + 30, y: e.y + 30 })));
   const layer = (to: "front" | "back" | "up" | "down") => setSlide((s) => {
     const moving = s.els.filter((e) => selSet.has(e.id)), rest = s.els.filter((e) => !selSet.has(e.id));
     if (!moving.length) return s;
@@ -281,18 +299,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     editStart.current = deckRef.current;
     setSel([id]); setEditing(id);
     setRibbonTab("home");
-    requestAnimationFrame(() => {
-      const ta = inlineRef.current;
-      if (!ta) return;
-      ta.focus();
-      const hit = point && document.caretPositionFromPoint?.(point.clientX, point.clientY);
-      if (!selectAll && hit && ta.contains(hit.offsetNode)) {
-        window.getSelection()?.collapse(hit.offsetNode, hit.offset);
-      } else {
-        const end = ta.textContent?.length ?? 0;
-        selectText(ta, { start: selectAll ? 0 : end, end });
-      }
-    });
+    pendingFocus.current = { id, selectAll, point };
   };
   const editingEl = editing ? slide.els.find((e) => e.id === editing && e.kind === "text") as Extract<DeckElement, { kind: "text" }> | undefined : undefined;
   // a text box grows to fit what is typed into it
@@ -306,6 +313,23 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     if (editingEl.middle) ta.style.paddingTop = Math.max(0, (editingEl.h - need) / 2) + "px";
     if (Math.min(need, CANVAS_H - editingEl.y) > editingEl.h + 1) live((d) => patchEl(d, editingEl.id, { h: Math.min(need, CANVAS_H - editingEl.y) }));
   });   // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: measures after every render while a box is being typed into
+  // The editable node and its text spans must exist before we position the
+  // selection. A frame callback can fire before React commits a new text box.
+  useLayoutEffect(() => {
+    const ta = inlineRef.current;
+    const target = pendingFocus.current;
+    if (!ta || !target || target.id !== editing) return;
+    pendingFocus.current = null;
+    ta.focus({ preventScroll: true });
+    const { point, selectAll } = target;
+    const hit = point && document.caretPositionFromPoint?.(point.clientX, point.clientY);
+    if (!selectAll && hit && ta.contains(hit.offsetNode)) {
+      window.getSelection()?.collapse(hit.offsetNode, hit.offset);
+    } else {
+      const end = ta.textContent?.length ?? 0;
+      selectText(ta, { start: selectAll ? 0 : end, end });
+    }
+  });
   /** Puts `$latex$` where the caret was in the text box being typed into (or the selected one, at its end). */
   const insertMaths = (latex: string) => {
     const el = editingEl ?? (one?.kind === "text" ? one : null);
@@ -343,7 +367,10 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   /** Drag in the slide strip: the open slide stays open wherever it ends up. */
   const reorderSlide = (from: number, to: number) => { const next = moveIndex(deck.slides, from, to); apply((d) => ({ ...d, slides: moveIndex(d.slides, from, to) })); setSi(next.findIndex((s) => s.id === slide.id)); };
   /** From the list of what is on the slide: select it (Shift adds or removes). */
-  const pickFromList = (id: string, add: boolean) => { stopEditing(); setSel((cur) => (add ? (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]) : [id])); };
+  const pickFromList = (id: string, add: boolean) => {
+    stopEditing();
+    setSel(cur => add ? toggleObject(slide.els, cur, id) : [id]);
+  };
   /** One layer step for one element, from the list (+1 is nearer the front). */
   const layerOne = (id: string, dir: 1 | -1) => setSlide((s) => {
     const i = s.els.findIndex((e) => e.id === id), j = i + dir;
@@ -355,7 +382,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     let clip: Clip = {};
     try { clip = JSON.parse(localStorage.getItem(CLIP_KEY) ?? "{}") as Clip; } catch { /* ignore */ }
     const els = clip.els ?? (clip.el ? [clip.el] : []);
-    if (els.length) addEls(els.map((e) => reId(e, slide.id)));
+    if (els.length) addEls(copyObjects(els, () => uid(slide.id)));
     else if (clip.slide) addSlide(reIdSlide(clip.slide));
   };
 
@@ -483,6 +510,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
       pinch.current = { d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, z0: zoom, u: unitAt((a.x + b.x) / 2, (a.y + b.y) / 2) };
       inking.current = null; showLive(null);
       const d = drag.current; drag.current = null; setMarquee(null); setGuides([]);
+      if (d?.mode === "move" && d.copyOnDrag) setSel(d.previous ?? []);
       if (d && d.mode !== "marquee" && d.moved) { deckRef.current = d.before; setDeck(d.before); }
       e.stopPropagation();
     }
@@ -564,17 +592,30 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
 
   const pressElement = (e: React.PointerEvent, el: DeckElement) => {
     e.stopPropagation();
-    if (editing === el.id) return;                               // clicks inside the box being typed into stay there
+    if (editing === el.id || e.button !== 0) return;
     e.preventDefault();
     stopEditing();
-    const additive = e.shiftKey || e.ctrlKey || e.metaKey;
-    let next = sel;
-    if (additive) next = selSet.has(el.id) ? sel.filter((x) => x !== el.id) : [...sel, el.id];
-    else if (!selSet.has(el.id)) next = [el.id];
+    if (painter) {
+      const styled = paintFormat(painter, el);
+      if (styled !== el) {
+        setEl(el.id, styled);
+        setSel([el.id]);
+        setPainter(null);
+      }
+      return;
+    }
+    const copyOnDrag = e.ctrlKey || e.metaKey;
+    const additive = e.shiftKey || copyOnDrag;
+    const next = additive ? toggleObject(slide.els, sel, el.id)
+      : selSet.has(el.id) ? [...selSet] : selectionIds(slide.els, [el.id]);
     setSel(next);
-    if (additive && !next.includes(el.id)) return;
-    const ids = new Set(next);
-    drag.current = { mode: "move", selectId: !additive && next.length > 1 ? el.id : undefined, editId: el.kind === "text" && !additive && next.length === 1 && e.button === 0 ? el.id : undefined, x0: e.clientX, y0: e.clientY, origs: slide.els.filter((x) => ids.has(x.id)), before: deck, moved: false };
+    if (!copyOnDrag && !next.includes(el.id)) return;
+    const ids = copyOnDrag ? (selSet.has(el.id) ? selSet : new Set(selectionIds(slide.els, [el.id]))) : new Set(next);
+    if (slide.els.some(item => ids.has(item.id) && item.positionLocked)) {
+      if (!additive && next.length === 1 && el.kind === "text") startEditing(el.id, false, e);
+      return;
+    }
+    drag.current = { mode: "move", copyOnDrag, previous: sel, selectId: !additive && next.length > 1 ? el.id : undefined, editId: el.kind === "text" && !additive && next.length === 1 && e.button === 0 ? el.id : undefined, x0: e.clientX, y0: e.clientY, origs: slide.els.filter((x) => ids.has(x.id)), before: deck, moved: false };
   };
   const pressHandle = (e: React.PointerEvent, el: Rect, mode: Handle) => {
     e.stopPropagation(); e.preventDefault();
@@ -584,7 +625,9 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     e.stopPropagation();
     stopEditing();
     const p = toCanvas(e);
-    const base = e.shiftKey ? sel : [];
+    if (e.button !== 0) return;
+    setPainter(null);
+    const base = e.shiftKey ? [...selSet] : [];
     setSel(base);
     drag.current = { mode: "marquee", cx: p.x, cy: p.y, base };
   };
@@ -602,6 +645,12 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
       }
       let dx = (e.clientX - d.x0) / scale, dy = (e.clientY - d.y0) / scale;
       if (!d.moved && Math.hypot(dx, dy) * scale < 3) return;
+      if (d.mode === "move" && d.copyOnDrag && !d.moved) {
+        const copies = copyObjects(d.origs, () => uid(slide.id));
+        d.origs = copies;
+        setSel(copies.map(el => el.id));
+        live(deck => mapSlide(deck, sl => ({ ...sl, els: [...sl.els, ...copies] })));
+      }
       d.moved = true;
       const free = e.altKey, thr = GUIDE_PX / scale;
       if (d.mode === "move") {
@@ -664,6 +713,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
       if (!d) return;
       drag.current = null;
       setMarquee(null); setGuides([]);
+      if (d.mode === "move" && d.copyOnDrag) setSel(d.previous ?? []);
       if (d.mode === "marquee") setSel(d.base);
       else if (d.moved) { deckRef.current = d.before; setDeck(d.before); }
     };
@@ -688,8 +738,9 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest("input,textarea,select,[contenteditable],math-field")) return;
-      if (question || equation || generator || keys || lessonMap) return;
+      if (question || equation || generator || keys || lessonMap || context) return;
       const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
+      if (e.key === "Escape" && painter) { setPainter(null); return; }
       if (mod && one?.kind === "text" && (k === "b" || k === "i" || k === "u")) {
         e.preventDefault(); toggleMark(k === "b" ? "bold" : k === "i" ? "italic" : "underline"); return;
       }
@@ -699,6 +750,14 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
       if (e.key === "\\" && !mod) { e.preventDefault(); const show = !(leftOpen || rightOpen); setLeftOpen(show); setRightOpen(show); return; }
       if (mod && k === "a") { e.preventDefault(); setSel(slide.els.map((x) => x.id)); return; }
       if (chosen.length) {
+        if (e.key === "ContextMenu" || (e.shiftKey && e.key === "F10")) {
+          e.preventDefault();
+          const r = canvasRef.current?.getBoundingClientRect();
+          const box = unionBox(chosen.map(bbox));
+          setContext({ x: (r?.left ?? 0) + box.x * scale, y: (r?.top ?? 0) + box.y * scale });
+          return;
+        }
+        if (mod && k === "g") { e.preventDefault(); if (e.shiftKey) ungroupSelection(); else groupSelection(); return; }
         if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); deleteSel(); }
         else if (mod && k === "d") { e.preventDefault(); duplicateSel(); }
         else if (mod && k === "c") { e.preventDefault(); copy({ els: chosen }); }
@@ -706,6 +765,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
         else if (e.key === "Enter" && one?.kind === "text") { e.preventDefault(); startEditing(one.id); }
         else if (e.key.startsWith("Arrow")) {
           e.preventDefault();
+          if (locked) return;
           const step = e.shiftKey ? 1 : SNAP;
           const dx = e.key === "ArrowLeft" ? -step : e.key === "ArrowRight" ? step : 0, dy = e.key === "ArrowUp" ? -step : e.key === "ArrowDown" ? step : 0;
           setSlide((s) => ({ ...s, els: s.els.map((el) => (selSet.has(el.id) ? { ...el, x: el.x + dx, y: el.y + dy } : el)) }));
@@ -771,7 +831,17 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const sizeField = (value: number, onChange: (n: number) => void) => (
     <div className="flex h-9 shrink-0 items-center rounded-lg border border-slate-300" title="Text size">
       <button className="h-full rounded-l-lg px-1.5 text-slate-600 hover:bg-slate-100" aria-label="Smaller" onClick={() => onChange(Math.max(12, value - sizeStep(value)))}><Minus size={14} /></button>
-      <input type="number" aria-label="Size" value={Math.round(value)} min={12} onChange={(e) => { const n = Number(e.target.value); if (Number.isFinite(n) && n > 0) onChange(n); }}
+      <input key={Math.round(value)} type="number" aria-label="Size" defaultValue={Math.round(value)} min={12}
+        onFocus={e => e.target.select()}
+        onKeyDown={e => {
+          if (e.key === "Escape") e.currentTarget.value = String(Math.round(value));
+          if (e.key === "Enter" || e.key === "Escape") e.currentTarget.blur();
+        }}
+        onBlur={e => {
+          const n = e.target.valueAsNumber;
+          if (Number.isFinite(n) && n >= 12 && n !== Math.round(value)) onChange(n);
+          else e.target.value = String(Math.round(value));
+        }}
         className={`h-full w-11 border-x border-slate-200 text-center text-sm tabular-nums focus:outline-none ${value < MIN_TEXT ? "text-amber-700" : "text-slate-800"}`} />
       <button className="h-full rounded-r-lg px-1.5 text-slate-600 hover:bg-slate-100" aria-label="Bigger" onClick={() => onChange(value + sizeStep(value))}><Plus size={14} /></button>
     </div>
@@ -785,7 +855,14 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const sizeNow = sized2 ? (answerMode
     ? (sized2.answerFixed || shownAnswerSize === undefined ? sized2.answerSize ?? DEFAULT_SIZE[sized2.kind] ?? 46 : shownAnswerSize)
     : (sized2.fixed || shownSize === undefined ? sized2.size ?? DEFAULT_SIZE[sized2.kind] ?? 46 : shownSize)) : 0;
-  const setSize = (n: number) => { if (sized2) setEl(sized2.id, (answerMode ? { answerSize: n, answerFixed: true } : sized2.kind === "bar" ? { size: n } : { size: n, fixed: true }) as Partial<DeckElement>); };
+  const setSize = (n: number) => {
+    if (one?.kind === "text") {
+      const patch = formatText(one, textRange, { size: n });
+      setEl(one.id, { ...patch, fixed: true });
+      if (editingEl) restoreSelection(textRange);
+      return;
+    }
+    if (sized2) setEl(sized2.id, (answerMode ? { answerSize: n, answerFixed: true } : sized2.kind === "bar" ? { size: n } : { size: n, fixed: true }) as Partial<DeckElement>); };
   // Turning Auto off keeps the size on screen: the number that was shown becomes the hand-set size, so nothing jumps and the box and the number agree.
   const toggleAuto = () => {
     if (!sized2) return;
@@ -802,7 +879,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   );
   const sizeControl = sized && (
     <>
-      {sizeField(sizeNow, setSize)}
+      {sizeField(textRange.start !== textRange.end ? activeStyle.size ?? sizeNow : sizeNow, setSize)}
       {sized.kind !== "bar" && <button className={`${toolBtn} ${iconOn(!isFixed)}`} title="Auto: fit the text to its box. Pressing bigger or smaller (or typing a size) sets it by hand instead." aria-pressed={!isFixed}
         onClick={toggleAuto}>Auto</button>}
     </>
@@ -832,22 +909,6 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
           <MenuDivider />
           <MenuItem danger icon={<Trash2 size={14} />} label="Delete this deck" note="Removes it from the shared copy and this device."
             onClick={() => { close(); if (window.confirm("Delete this deck? It is removed from the shared copy and from this device. Version history can bring it back.")) { deleteDeck(deck.id); window.location.href = "/deck-gallery"; } }} />
-        </>
-      )}
-    </Menu>
-  );
-  const menuView = (
-    <Menu bare button="View">
-      {(close) => (
-        <>
-          <MenuItem label="Slide list" checked={leftOpen} onClick={() => { close(); setLeftOpen(!leftOpen); }} />
-          <MenuItem label="Properties" checked={rightOpen} onClick={() => { close(); setRightOpen(!rightOpen); }} />
-          <MenuItem label="Hide both panels" shortcut={"\\"} checked={!leftOpen && !rightOpen} onClick={() => { close(); const show = !leftOpen && !rightOpen; setLeftOpen(show); setRightOpen(show); }} />
-          <MenuDivider />
-          <MenuItem label="Slide list as pictures" checked={stripView === "thumbs"} onClick={() => { close(); setStripView("thumbs"); setLeftOpen(true); }} />
-          <MenuItem label="Slide list as a compact list" checked={stripView === "list"} onClick={() => { close(); setStripView("list"); setLeftOpen(true); }} />
-          <MenuDivider />
-          <MenuItem icon={<Keyboard size={14} />} label="Keyboard shortcuts" shortcut="?" onClick={() => { close(); setKeys(true); }} />
         </>
       )}
     </Menu>
@@ -897,7 +958,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const positionFields = frame && (
     <div className="grid grid-cols-2 gap-2" key={chosen.map(el => el.id).join(",")}>
       {([["x", "X"], ["y", "Y"], ["w", "Width"], ["h", "Height"]] as const).map(([key, label]) => (
-        <PositionField disabled={!!group && (key === "w" || key === "h") && !frame[key]} key={key} label={label} value={frame[key]}
+        <PositionField disabled={locked || !!group && (key === "w" || key === "h") && !frame[key]} key={key} label={label} value={frame[key]}
           min={(key === "w" || key === "h") && one?.kind !== "line" ? 1 : undefined}
           commit={value => {
             if (one) setEl(one.id, { [key]: value });
@@ -910,6 +971,13 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
       ))}
     </div>
   );
+  const objectActions = <>
+    <button className={toolBtn} aria-label="Group" title="Group (Ctrl+G)" disabled={!canGroup} onClick={groupSelection}><Link2 size={17} /></button>
+    <button className={toolBtn} aria-label="Ungroup" title="Ungroup (Ctrl+Shift+G)" disabled={!canUngroup} onClick={ungroupSelection}><Unlink size={17} /></button>
+    <button className={`${toolBtn} ${iconOn(locked)}`} disabled={none} aria-pressed={locked} aria-label={locked ? "Unlock position" : "Lock position"} title={locked ? "Unlock position" : "Lock position"} onClick={toggleLock}>
+      {locked ? <Lock size={16} /> : <Unlock size={16} />}
+    </button>
+  </>;
   const alignment = <>
     {group && <select className="h-8 rounded-md border border-slate-200 bg-white px-1 text-xs text-slate-700"
       aria-label="Align relative to" value={toSlide ? "slide" : "selection"} onChange={e => setToSlide(e.target.value === "slide")}>
@@ -917,9 +985,9 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     </select>}
     {([["left", AlignStartVertical], ["centre", AlignCenterVertical], ["right", AlignEndVertical],
       ["top", AlignStartHorizontal], ["middle", AlignCenterHorizontal], ["bottom", AlignEndHorizontal]] as const)
-      .map(([how, Icon]) => <button key={how} className={toolBtn} disabled={none} aria-label={`Align ${how}`}
+      .map(([how, Icon]) => <button key={how} className={toolBtn} disabled={none || locked} aria-label={`Align ${how}`}
         title={`Align ${how}`} onClick={() => doAlign(how)}><Icon size={17} /></button>)}
-    {chosen.length >= 3 && <>
+    {chosen.length >= 3 && !locked && <>
       <BarDivider />
       {textBtn("Space evenly across", <AlignHorizontalDistributeCenter size={17} />, () => doDistribute("x"))}
       {textBtn("Space evenly down", <AlignVerticalDistributeCenter size={17} />, () => doDistribute("y"))}
@@ -936,7 +1004,14 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     const kindBadge = <span className="mr-1 hidden whitespace-nowrap rounded-md bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-600 xl:inline">{KIND_NAME[one.kind] ?? one.kind}</span>;
     return (
       <>
-        {sized && <RibbonGroup label="Font">{kindBadge}{answerToggle}{sizeControl}
+        {sized && <RibbonGroup label="Font">{one.kind !== "text" && kindBadge}{answerToggle}
+          {one.kind === "text" && <select className="h-8 w-24 rounded-md border border-slate-200 px-1 text-sm" aria-label="Font"
+            value={one.font ?? ""} onChange={e => { setEl(one.id, { font: e.target.value || undefined }); if (editingEl) restoreSelection(textRange); }}>
+            <option value="">Default</option>
+            {["Arial", "Georgia", "Verdana", "Trebuchet MS", "Times New Roman", "Courier New"].map(font =>
+              <option key={font} style={{ fontFamily: font }}>{font}</option>)}
+          </select>}
+          {sizeControl}
           {one.kind === "text" && <>
             {([["bold", "Bold", Bold, "B"], ["italic", "Italic", Italic, "I"], ["underline", "Underline", Underline, "U"]] as const).map(([key, label, Icon, shortcut]) =>
               <button key={key} className={`${toolBtn} ${iconOn(!!activeStyle[key])}`} title={`${label} (Ctrl+${shortcut})`}
@@ -949,12 +1024,26 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
         </RibbonGroup>}
         {(one.kind === "text" || one.kind === "maths") && <RibbonGroup label="Paragraph">
           {alignButtons(one.align ?? (one.kind === "maths" ? "center" : "left"), (a) => setEl(one.id, { align: a }))}
+          {one.kind === "text" && <>
+            <button className={toolBtn} title="Bullets" aria-label="Bullets" onMouseDown={e => e.preventDefault()} onClick={() => {
+              const patch = toggleBullets(one, textRange);
+              setEl(one.id, patch);
+              if (editingEl) {
+                const end = Math.max(0, textRange.end + patch.text.length - one.text.length);
+                restoreSelection({ start: Math.min(textRange.start, end), end });
+              }
+            }}><List size={17} /></button>
+            <select className="h-8 rounded-md border border-slate-200 px-1 text-xs" title="Line spacing" aria-label="Line spacing"
+              value={one.spacing ?? 1.25} onChange={e => { setEl(one.id, { spacing: Number(e.target.value) }); if (editingEl) restoreSelection(textRange); }}>
+              {[1, 1.15, 1.25, 1.5, 2].map(n => <option key={n} value={n}>{n}×</option>)}
+            </select>
+          </>}
           {one.kind === "text" && <button className={`${toolBtn} ${iconOn(!!one.middle)}`} title="Centre the text vertically in its box" aria-pressed={!!one.middle} onClick={() => setEl(one.id, { middle: !one.middle })}>Middle</button>}
         </RibbonGroup>}
         {one.kind === "text" && <RibbonGroup label="Text">
-          {textBtn("Type", <Type size={16} />, () => startEditing(one.id), "", "Type on the slide")}
+          {!editing && textBtn("Type", <Type size={16} />, () => startEditing(one.id), "", "Type on the slide")}
           {textBtn("Equation", <Sigma size={16} />, () => setEquation({ mode: "insert", latex: "" }), "", "Insert an equation into the text")}
-          <Menu wide label="Edit text" title="The text in a box, with any maths errors" button={<><FileText size={16} /><span className="hidden lg:inline">Edit text</span></>}>
+          {!editing && <Menu wide label="Edit text" title="The text in a box, with any maths errors" button={<><FileText size={16} /></>}>
             {() => (
               <div className="p-2">
                 <textarea value={one.text} rows={5} onChange={(e) => setEl(one.id, changeText(one, e.target.value, e.target.selectionStart))} className={`${input} ${inlineErrors(one.text).length ? "border-red-400" : ""}`} aria-label="Text" />
@@ -962,7 +1051,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
                 {one.size < MIN_TEXT && <div className="mt-1 text-xs text-amber-700">Smaller than {MIN_TEXT}: hard to read from the back of the room.</div>}
               </div>
             )}
-          </Menu>
+          </Menu>}
         </RibbonGroup>}
         {one.kind === "maths" && <RibbonGroup label="Equation">{textBtn("Edit", <Sigma size={16} />, () => setEquation({ mode: "edit", id: one.id, latex: one.latex }), "", "Edit the equation")}</RibbonGroup>}
         {one.kind === "shape" && <>
@@ -1014,36 +1103,83 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
       <RibbonGroup label="Undo"><button className={toolBtn} onClick={finishUndo} disabled={!hist.canUndo} title="Undo (Ctrl+Z)" aria-label="Undo"><Undo2 size={16} /></button>
         <button className={toolBtn} onClick={finishRedo} disabled={!hist.canRedo} title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><Redo2 size={16} /></button></RibbonGroup>
       {(group || editing) && formatGroups}
-      <RibbonGroup label="Slides">
+      {editing && <RibbonGroup label="Finish editing">
+        <button className="rounded-lg bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-800 hover:bg-blue-100" title="Finish editing (Esc)" onClick={stopEditing}>Done</button>
+      </RibbonGroup>}
+      {!editing && <RibbonGroup label="Slides">
         <Menu panel label="New slide" title="New slide" button={<Plus size={18} />}>{(close) => slideLayouts(close)}</Menu>
         {menuSlide}
         <button className={toolBtn} onClick={() => goSlide(si - 1)} disabled={si === 0} title="Previous slide (Page Up)" aria-label="Previous slide"><ChevronLeft size={16} /></button>
         <span className="whitespace-nowrap px-0.5 text-sm tabular-nums text-slate-600">{si + 1} / {deck.slides.length}</span>
         <button className={toolBtn} onClick={() => goSlide(si + 1)} disabled={si === deck.slides.length - 1} title="Next slide (Page Down)" aria-label="Next slide"><ChevronRight size={16} /></button>
-      </RibbonGroup>
-      <RibbonGroup label="Edit">
+      </RibbonGroup>}
+      {!editing && <RibbonGroup label="Edit">
         <button className={toolBtn} onClick={() => copy({ els: chosen })} disabled={none} title="Copy (Ctrl+C)" aria-label="Copy"><Clipboard size={16} /></button>
         <button className={toolBtn} onClick={paste} title="Paste (Ctrl+V)" aria-label="Paste"><ClipboardPaste size={16} /></button>
         <button className={toolBtn} onClick={duplicateSel} disabled={none} title="Duplicate (Ctrl+D)" aria-label="Duplicate"><Copy size={16} /></button>
         <button className={`${toolBtn} hover:text-red-700`} onClick={deleteSel} disabled={none} title="Delete (Del)" aria-label="Delete"><Trash2 size={16} /></button>
+        {(painter || one?.kind === "text" || one?.kind === "shape" || one?.kind === "line") &&
+          <button className={`${toolBtn} ${iconOn(!!painter)}`} title="Copy formatting to another object of the same type (Esc to cancel)"
+            aria-label="Format painter" aria-pressed={!!painter} onClick={() => { stopEditing(); setPainter(painter ? null : one); }}>
+            <Paintbrush size={16} />
+          </button>}
         {menuSelect}
-      </RibbonGroup>
+        <button className={toolBtn} disabled={none} title="Object actions" aria-label="Object actions"
+          onClick={e => { const r = e.currentTarget.getBoundingClientRect(); stopEditing(); setContext({ x: r.left, y: r.bottom }); }}>
+          <MoreHorizontal size={17} />
+        </button>
+      </RibbonGroup>}
       {none && hasAnswers && <RibbonGroup label="Show">{answerToggle}</RibbonGroup>}
       {!group && !editing && formatGroups}
+    </>
+  ) : ribbonTab === "questions" ? (
+    <>
+      <RibbonGroup label="Questions">
+        {PIECES.filter(a => QUESTION_PIECES.includes(a.label)).map(a =>
+          <button key={a.label} className={toolBtn} title={PIECE_NOTE[a.label]} onClick={a.run}>{a.icon}{a.label}</button>)}
+      </RibbonGroup>
+      {hasAnswers && <RibbonGroup label="Answers">{answerToggle}</RibbonGroup>}
+    </>
+  ) : ribbonTab === "draw" ? (
+    <RibbonGroup label="Draw">
+        <button className={`${toolBtn} ${iconOn(!!pen)}`} aria-pressed={!!pen} title="Write or draw on the slide with a pen. It is saved with the slide (Esc to stop)" aria-label="Pen"
+          onClick={() => { stopEditing(); setSel([]); setPen((p) => (p ? null : { colour: PEN_COLORS[0], width: 9, erase: false })); }}><PenLine size={16} />Pen</button>
+      {pen && <>
+              {PEN_COLORS.map((c) => <button key={c} aria-label={`Pen colour ${c}`} aria-pressed={!pen.erase && pen.colour === c} onClick={() => setPen({ ...pen, colour: c, erase: false })}
+                className={`h-7 w-7 rounded-full border-2 ${!pen.erase && pen.colour === c ? "border-slate-900" : "border-white ring-1 ring-slate-300"}`} style={{ background: c }} />)}
+              <span className="mx-1 h-5 w-px bg-slate-200" />
+              {[5, 9, 15, 26].map((w) => <button key={w} aria-label={`Pen thickness ${w}`} aria-pressed={pen.width === w} onClick={() => setPen({ ...pen, width: w, erase: false })}
+                className={`flex h-8 w-8 items-center justify-center rounded-lg ${pen.width === w && !pen.erase ? "bg-slate-200" : "hover:bg-slate-100"}`}><span className="rounded-full bg-slate-800" style={{ width: Math.max(4, w / 1.6), height: Math.max(4, w / 1.6) }} /></button>)}
+              <span className="mx-1 h-5 w-px bg-slate-200" />
+              <button className={`${toolBtn} whitespace-nowrap ${iconOn(pen.erase)}`} aria-pressed={pen.erase} title="Rub out whole lines you touch" onClick={() => setPen({ ...pen, erase: !pen.erase })}><Eraser size={16} />Rub out</button>
+              <button className={`${toolBtn} whitespace-nowrap hover:text-red-700`} title="Remove all the writing on this slide" disabled={!inkOf(slide)} onClick={() => apply((d) => mapSlide(d, (sl) => ({ ...sl, els: sl.els.filter((e) => e.kind !== "ink") })))}><Trash2 size={16} />Clear</button>
+              <button className="ml-1 inline-flex h-8 items-center rounded-lg bg-blue-900 px-3 text-sm font-semibold text-white hover:bg-blue-800" onClick={() => setPen(null)} title="Stop writing (Esc)">Done</button>
+      </>}
+    </RibbonGroup>
+  ) : ribbonTab === "view" ? (
+    <>
+      <RibbonGroup label="Panels">
+        <button className={`${toolBtn} ${iconOn(leftOpen)}`} aria-pressed={leftOpen} onClick={() => setLeftOpen(!leftOpen)}><PanelLeft size={16} />Slides</button>
+        <button className={`${toolBtn} ${iconOn(rightOpen)}`} aria-pressed={rightOpen} onClick={() => setRightOpen(!rightOpen)}><PanelRight size={16} />Properties</button>
+        <button className={toolBtn} onClick={() => { const show = !leftOpen && !rightOpen; setLeftOpen(show); setRightOpen(show); }}>{leftOpen || rightOpen ? "Hide panels" : "Show panels"}</button>
+      </RibbonGroup>
+      <RibbonGroup label="Slide list">
+        {(["thumbs", "list"] as const).map(mode => <button key={mode} className={`${toolBtn} ${iconOn(leftOpen && stripView === mode)}`}
+          onClick={() => { setStripView(mode); setLeftOpen(true); }}>{mode === "thumbs" ? "Thumbnails" : "List"}</button>)}
+      </RibbonGroup>
+      <RibbonGroup label="View">
+        <button className={toolBtn} onClick={zoomFit}>Fit slide</button>
+        {textBtn("Keyboard shortcuts", <Keyboard size={17} />, () => setKeys(true))}
+      </RibbonGroup>
     </>
   ) : ribbonTab === "insert" ? (
     <>
       <RibbonGroup label="Basics">
         {BASIC.map((a) => <button key={a.label} className={toolBtn} onClick={a.run} title={a.note} aria-label={`Add ${a.label.toLowerCase()}`}>{a.icon}<span className="hidden lg:inline">{a.label}</span></button>)}
-        <button className={`${toolBtn} ${iconOn(!!pen)}`} aria-pressed={!!pen} title="Write or draw on the slide with a pen. It is saved with the slide (Esc to stop)" aria-label="Pen"
-          onClick={() => { stopEditing(); setSel([]); setPen((p) => (p ? null : { colour: PEN_COLORS[0], width: 9, erase: false })); }}><PenLine size={16} /><span className="hidden lg:inline">Pen</span></button>
       </RibbonGroup>
       <RibbonGroup label="Add">
         <Menu label="Shapes" title="Rectangles, ellipses, lines and arrows" button={<><Shapes size={16} /><span className="hidden lg:inline">Shapes</span></>}>
           {(close) => SHAPES.map((a) => <MenuItem key={a.label} icon={a.icon} label={a.label} onClick={() => { close(); a.run(); }} />)}
-        </Menu>
-        <Menu wide label="Questions" title="Practice, question grids, generators and book activities" button={<><MessagesSquare size={16} /><span className="hidden lg:inline">Questions</span></>}>
-          {(close) => PIECES.filter((a) => QUESTION_PIECES.includes(a.label)).map((a) => <MenuItem key={a.label} icon={a.icon} label={a.label} note={PIECE_NOTE[a.label]} onClick={() => { close(); a.run(); }} />)}
         </Menu>
         <Menu wide label="Tables and pictures" title="Boards, ratio tables, number grids and bar models" button={<><Table2 size={16} /><span className="hidden lg:inline">Tables</span></>}>
           {(close) => PIECES.filter((a) => !QUESTION_PIECES.includes(a.label)).map((a) => <MenuItem key={a.label} icon={a.icon} label={a.label} note={PIECE_NOTE[a.label]} onClick={() => { close(); a.run(); }} />)}
@@ -1092,6 +1228,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   ) : (
     <>
       <RibbonGroup label="Arrange">
+        {objectActions}<BarDivider />
         {alignment}
         <BarDivider />
         <Menu label="Layer" title="Bring forward or send back" button={<><Layers size={16} /><span className="hidden lg:inline">Layer</span></>}>
@@ -1111,6 +1248,19 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
 
   return (
     <div className="flex h-app flex-col" style={{ background: DECK_PAGE }}>
+      {context && !none && <ObjectMenu {...context} close={closeContext}>
+        <MenuItem label="Copy" icon={<Clipboard size={15} />} shortcut="Ctrl+C" onClick={() => copy({ els: chosen })} />
+        <MenuItem label="Duplicate" icon={<Copy size={15} />} shortcut="Ctrl+D" onClick={duplicateSel} />
+        <MenuDivider />
+        {canGroup && <MenuItem label="Group" icon={<Link2 size={15} />} shortcut="Ctrl+G" onClick={groupSelection} />}
+        {canUngroup && <MenuItem label="Ungroup" icon={<Unlink size={15} />} shortcut="Ctrl+Shift+G" onClick={ungroupSelection} />}
+        <MenuItem label={locked ? "Unlock position" : "Lock position"} icon={locked ? <Unlock size={15} /> : <Lock size={15} />} onClick={toggleLock} />
+        <MenuItem label="Bring to front" icon={<ChevronsUp size={15} />} onClick={() => layer("front")} />
+        <MenuItem label="Send to back" icon={<ChevronsDown size={15} />} onClick={() => layer("back")} />
+        <MenuItem label="Properties" icon={<PanelRight size={15} />} onClick={() => setRightOpen(true)} />
+        <MenuDivider />
+        <MenuItem danger label="Delete" icon={<Trash2 size={15} />} shortcut="Del" onClick={deleteSel} />
+      </ObjectMenu>}
       {/* header: back, the deck's name, the menus, Lesson thread and Present */}
       <div className="flex items-center gap-1 border-b border-slate-200 bg-white px-2 py-1.5 sm:px-3">
         <a href="/deck-gallery" title="All decks" aria-label="All decks" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"><ArrowLeft size={18} /></a>
@@ -1133,8 +1283,16 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
         <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => { void onImage(e.target.files?.[0]); e.target.value = ""; }} />
       </div>
 
-      {/* the ribbon: Home (formatting what is selected), Insert, Design (the slide) and Arrange */}
-      <RibbonTabs tabs={[{ key: "home", label: "Home" }, { key: "insert", label: "Insert" }, { key: "design", label: "Design" }, { key: "arrange", label: "Arrange" }]} value={ribbonTab} onChange={setRibbonTab} lead={menuFile} trail={menuView} open={ribbonOpen} onToggle={() => setRibbonOpen(!ribbonOpen)} />
+      <RibbonTabs tabs={[
+        { key: "home", label: "Home" }, { key: "insert", label: "Insert" },
+        { key: "questions", label: "Questions" }, { key: "draw", label: "Draw" },
+        { key: "design", label: "Design" }, { key: "arrange", label: "Arrange" }, { key: "view", label: "View" },
+      ]} value={ribbonTab} onChange={tab => {
+        if (tab !== "draw") setPen(null);
+        setPainter(null);
+        if (tab !== "home") stopEditing();
+        setRibbonTab(tab);
+      }} lead={menuFile} open={ribbonOpen} onToggle={() => { if (ribbonOpen) setPen(null); setRibbonOpen(!ribbonOpen); }} />
       {ribbonOpen && <RibbonPanel>{ribbonBody}</RibbonPanel>}
 
       <div className="flex min-h-0 flex-1">
@@ -1161,11 +1319,20 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
                 const pad = el.kind === "line" ? 14 / scale : 0;
                 const picked = selSet.has(el.id);
                 return (
-                  <div key={el.id} data-object={el.id} onPointerDown={(e) => pressElement(e, el)}
-                    onDoubleClick={(e) => { if (el.kind === "text") startEditing(el.id, false, e); else if (el.kind === "maths") setEquation({ mode: "edit", id: el.id, latex: el.latex }); else if (el.kind === "worksheet" && el.authored) void openQuestions(el); else if (el.kind === "generator" || el.kind === "worksheet") setGenerator(el); else if (["questions", "practice", "depth", "grid"].includes(el.kind)) void openQuestions(el); }}
-                    style={{ position: "absolute", left: b.x - pad, top: b.y - pad, width: b.w + pad * 2, height: b.h + pad * 2, cursor: el.kind === "text" ? "text" : "move",
+                  <div key={el.id} data-object={el.id}
+                    onContextMenu={e => {
+                      e.preventDefault(); e.stopPropagation(); stopEditing(); drag.current = null;
+                      if (!selSet.has(el.id)) setSel([el.id]);
+                      setContext({ x: e.clientX, y: e.clientY });
+                    }}
+                    onPointerDown={(e) => pressElement(e, el)}
+                    onDoubleClick={(e) => { if (el.groupId) return; if (el.kind === "text") startEditing(el.id, false, e); else if (el.kind === "maths") setEquation({ mode: "edit", id: el.id, latex: el.latex }); else if (el.kind === "worksheet" && el.authored) void openQuestions(el); else if (el.kind === "generator" || el.kind === "worksheet") setGenerator(el); else if (["questions", "practice", "depth", "grid"].includes(el.kind)) void openQuestions(el); }}
+                    style={{ position: "absolute", left: b.x - pad, top: b.y - pad, width: b.w + pad * 2, height: b.h + pad * 2, cursor: painter ? painter.kind === el.kind ? "copy" : "not-allowed" : el.kind === "text" ? "text" : el.positionLocked ? "default" : "move",
                       outline: picked ? `${2 / scale}px solid #2563eb` : issueIds.has(el.id) ? `${2 / scale}px dashed #d97706` : undefined, outlineOffset: 2 / scale }}
-                    className={picked ? "" : "hover:outline hover:outline-1 hover:outline-blue-300"} />
+                    className={picked ? "" : "hover:outline hover:outline-1 hover:outline-blue-300"}>
+                    {picked && el.positionLocked && !editing && <Lock aria-label="Position locked" size={18 / scale}
+                      className="pointer-events-none absolute right-0 top-0 rounded bg-blue-600 text-white" style={{ padding: 2 / scale }} />}
+                  </div>
                 );
               })}
               {editingEl && (
@@ -1183,14 +1350,14 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
                       toggleMark(key === "b" ? "bold" : key === "i" ? "italic" : "underline");
                     }
                   }}
-                  style={{ position: "absolute", left: editingEl.x, top: editingEl.y, width: editingEl.w, height: editingEl.h, fontSize: editingEl.size, lineHeight: 1.25,
-                    fontWeight: editingEl.bold ? 600 : 400, color: editingEl.colour ?? INK, textAlign: editingEl.align ?? "left", fontFamily: "inherit",
+                  style={{ position: "absolute", left: editingEl.x, top: editingEl.y, width: editingEl.w, height: editingEl.h, fontSize: editingEl.size, lineHeight: editingEl.spacing ?? 1.25,
+                    fontWeight: editingEl.bold ? 600 : 400, color: editingEl.colour ?? INK, textAlign: editingEl.align ?? "left", fontFamily: editingEl.font ?? "inherit",
                     background: "rgba(255,255,255,0.96)", outline: `${2 / scale}px solid #2563eb`, border: "none", resize: "none", padding: 0, margin: 0, overflow: "hidden", zIndex: 20 }} />
               )}
               {slide.els.filter((el) => (el.step ?? 0) > 0).map((el) => { const b = bbox(el); const r = 18 / scale; return (
                 <div key={`step-${el.id}`} title={`Appears on click ${el.step}`} style={{ position: "absolute", left: b.x - r, top: b.y - r, width: r * 2, height: r * 2, borderRadius: 999, background: "#be185d", color: "white",
                   fontSize: 20 / scale, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none", zIndex: 15 }}>{el.step}</div>); })}
-              {!editing && frame && handles(frame)}
+              {!editing && !locked && frame && handles(frame)}
               {group && <div style={{ position: "absolute", left: group.x, top: group.y, width: group.w, height: group.h, outline: `${1.5 / scale}px dashed #2563eb`, pointerEvents: "none" }} />}
               {pen && (
                 <div onPointerDown={penDown} onPointerMove={penMove} onPointerUp={penUp} onPointerCancel={penUp}
@@ -1205,19 +1372,6 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
             </SlideCanvas>
           </div>
         </div>
-        {pen && (
-            <div role="toolbar" aria-label="Pen" onPointerDown={(e) => e.stopPropagation()} className="absolute left-1/2 top-3 z-40 flex -translate-x-1/2 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-2 py-1.5 shadow-lift">
-              {PEN_COLORS.map((c) => <button key={c} aria-label={`Pen colour ${c}`} aria-pressed={!pen.erase && pen.colour === c} onClick={() => setPen({ ...pen, colour: c, erase: false })}
-                className={`h-7 w-7 rounded-full border-2 ${!pen.erase && pen.colour === c ? "border-slate-900" : "border-white ring-1 ring-slate-300"}`} style={{ background: c }} />)}
-              <span className="mx-1 h-5 w-px bg-slate-200" />
-              {[5, 9, 15, 26].map((w) => <button key={w} aria-label={`Pen thickness ${w}`} aria-pressed={pen.width === w} onClick={() => setPen({ ...pen, width: w, erase: false })}
-                className={`flex h-8 w-8 items-center justify-center rounded-lg ${pen.width === w && !pen.erase ? "bg-slate-200" : "hover:bg-slate-100"}`}><span className="rounded-full bg-slate-800" style={{ width: Math.max(4, w / 1.6), height: Math.max(4, w / 1.6) }} /></button>)}
-              <span className="mx-1 h-5 w-px bg-slate-200" />
-              <button className={`${toolBtn} whitespace-nowrap ${iconOn(pen.erase)}`} aria-pressed={pen.erase} title="Rub out whole lines you touch" onClick={() => setPen({ ...pen, erase: !pen.erase })}><Eraser size={16} />Rub out</button>
-              <button className={`${toolBtn} whitespace-nowrap hover:text-red-700`} title="Remove all the writing on this slide" disabled={!inkOf(slide)} onClick={() => apply((d) => mapSlide(d, (sl) => ({ ...sl, els: sl.els.filter((e) => e.kind !== "ink") })))}><Trash2 size={16} />Clear</button>
-              <button className="ml-1 inline-flex h-8 items-center rounded-lg bg-blue-900 px-3 text-sm font-semibold text-white hover:bg-blue-800" onClick={() => setPen(null)} title="Stop writing (Esc)">Done</button>
-            </div>
-          )}
         {layoutIssues.length > 0 && (
           <div className="absolute bottom-16 right-3 z-40 flex max-w-[min(22rem,calc(100%-1.5rem))] flex-col items-end gap-2" onPointerDown={(e) => e.stopPropagation()}>
             {issuesOpen && (
@@ -1252,6 +1406,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
             <button className={toolBtn} onClick={() => setRightOpen(false)} aria-label="Close properties" title="Close properties"><X size={16} /></button>
           </div>
           {frame && <>
+            <div className="mb-2 flex items-center">{objectActions}</div>
             <div className="mb-3 border-b border-slate-200 pb-4">
               <h3 className="mb-2 text-xs font-semibold text-slate-600">Size and position</h3>
               {positionFields}

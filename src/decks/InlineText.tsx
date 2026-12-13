@@ -54,7 +54,7 @@ export function InlineText({ box, root, style, onText, onKeys, onSelection }: {
     const spans = points.slice(1).map((end, i) => {
       const span = document.createElement("span");
       span.textContent = box.text.slice(points[i], end);
-      Object.assign(span.style, cssFor(styleAt(box, points[i])));
+      Object.assign(span.style, cssFor(styleAt(box, points[i]), box.size));
       return span;
     });
     el.replaceChildren(...spans);
@@ -98,7 +98,15 @@ export function InlineText({ box, root, style, onText, onKeys, onSelection }: {
     onPaste={e => { e.preventDefault(); insert(e.clipboardData.getData("text/plain").replace(/\r\n?/g, "\n")); }}
     onKeyDown={e => {
       if (composing.current) return;
-      if (e.key === "Enter") { e.preventDefault(); insert("\n"); }
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const caret = selectionIn(e.currentTarget);
+        const line = box.text.slice(0, caret?.start).split("\n").pop() ?? "";
+        if (!e.shiftKey && line === "• " && caret) {
+          selectText(e.currentTarget, { start: caret.start - 2, end: caret.end });
+          insert("");
+        } else insert(!e.shiftKey && line.startsWith("• ") ? "\n• " : "\n");
+      }
       else onKeys(e);
     }} />;
 }

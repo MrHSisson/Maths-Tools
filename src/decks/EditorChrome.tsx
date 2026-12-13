@@ -236,7 +236,7 @@ export function SlideStrip({ slides, si, width, view, setView, onGo, onReorder, 
 /** The keys, as a menu panel (the old paragraph under the properties). */
 const SHORTCUTS: [string, string][] = [
   ["Click / Shift-click / drag a box", "Select / add / select several"], ["Click text / double-click a word", "Type / select the word"], ["Ctrl+B / I / U", "Bold / italic / underline"], ["Double-click an equation", "Edit the equation"], ["Ctrl+A", "Select everything on the slide"],
-  ["Arrows (Shift = 1)", "Nudge the selection"], ["Shift while moving", "Move horizontally or vertically"], ["Shift at a corner", "Switch proportional resizing"], ["Esc during a drag", "Cancel the drag"], ["Alt while dragging", "Place freely (no snapping)"], ["Ctrl+D", "Duplicate"], ["Ctrl+C / Ctrl+V", "Copy and paste, also between decks"], ["Ctrl+V with a picture copied", "Paste it onto the slide (or drop an image file)"],
+  ["Arrows (Shift = 1)", "Nudge the selection"], ["Shift while moving", "Move horizontally or vertically"], ["Shift at a corner", "Switch proportional resizing"], ["Esc during a drag", "Cancel the drag"], ["Alt while dragging", "Place freely (no snapping)"], ["Ctrl-drag", "Drag a copy"], ["Shift+F10", "Object actions"], ["Ctrl+G / Ctrl+Shift+G", "Group / ungroup"], ["Ctrl+D", "Duplicate"], ["Ctrl+C / Ctrl+V", "Copy and paste, also between decks"], ["Ctrl+V with a picture copied", "Paste it onto the slide (or drop an image file)"],
   ["Ctrl+Z / Ctrl+Shift+Z", "Undo / redo"], ["Page Up / Page Down", "Previous / next slide"], ["Delete", "Delete the selection"], ["\\", "Hide or show both side panels"], ["?", "Show these shortcuts"],
 ];
 

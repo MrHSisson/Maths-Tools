@@ -679,7 +679,7 @@ const FIT_FILL = 0.75;
 function TextEl({ el }: { el: Extract<DeckElement, { kind: "text" }> }) {
   const share = useContext(FitShareCtx);
   const measure = useRef<HTMLDivElement>(null), inner = useRef<HTMLDivElement>(null);
-  const fitted = useFitSize(el.size, 20, `${el.text}|${el.size}|${el.bold}|${el.italic}|${JSON.stringify(el.runs)}|${el.w}|${el.h}`,
+  const fitted = useFitSize(el.size, 20, `${el.text}|${el.size}|${el.bold}|${el.italic}|${el.font}|${el.spacing}|${JSON.stringify(el.runs)}|${el.w}|${el.h}`,
     () => { const o = measure.current, i = inner.current; return !!o && !!i && (i.scrollHeight > o.clientHeight * FIT_FILL + 1 || i.scrollWidth > o.clientWidth + 1); },
     () => (inner.current ? [inner.current] : []), !!el.fixed);
   const role = roleOf(el.size);
@@ -691,12 +691,12 @@ function TextEl({ el }: { el: Extract<DeckElement, { kind: "text" }> }) {
   const peers = share && !el.fixed ? Object.values(share.sizes[role] ?? {}) : [];
   const shown = el.fixed ? el.size : Math.min(fitted, ...peers);
   useReportSize(el.id, shown);
-  const content = el.runs?.length || el.italic || el.underline
-    ? styledLines(el).map((line, i) => <div key={i} style={{ minHeight: "1.25em", whiteSpace: "pre-wrap" }}>
+  const content = el.runs?.length || el.italic || el.underline || el.spacing
+    ? styledLines(el).map((line, i) => <div key={i} style={{ minHeight: `${el.spacing ?? 1.25}em`, whiteSpace: "pre-wrap" }}>
         {line.map((run, j) => <span key={j} style={run.style}><InlineMath text={run.text} /></span>)}
       </div>)
     : <Lines text={el.text} />;
-  const box = { width: "100%", height: "100%", lineHeight: 1.25, color: el.colour ?? "#0f172a", fontWeight: el.bold ? 600 : 400, textAlign: el.align ?? "left",
+  const box = { width: "100%", height: "100%", lineHeight: el.spacing ?? 1.25, fontFamily: el.font, color: el.colour ?? "#0f172a", fontWeight: el.bold ? 600 : 400, textAlign: el.align ?? "left",
     display: "flex", flexDirection: "column", justifyContent: el.middle ? "center" : "flex-start" } as const;
   return (
     <div style={{ position: "relative", width: "100%", height: "100%" }}>

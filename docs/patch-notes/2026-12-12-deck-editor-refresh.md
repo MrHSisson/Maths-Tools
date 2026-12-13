@@ -6,4 +6,6 @@ Click text to type on the slide. Select words to apply bold, italic, underline o
 
 Select several objects to resize them together or align them from Home. Choose Slide to position the selection as one unit. Hold Shift to move in a straight line and press Escape to cancel a drag. Properties now includes precise measurements above the layers.
 
+Questions, Draw and View now have dedicated tabs. Right-click an object or use the Home ellipsis to group, lock or reorder. Ctrl-drag makes a copy. Text controls include font, line spacing, bullets and word sizing. Format painter copies the overall style of a text box, line or shape.
+
 Notes: Maths Tools — Build Log, Deck editor refresh.

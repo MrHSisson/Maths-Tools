@@ -94,12 +94,12 @@ export interface GeneratorPreset {
 /** Every element is a box: `x, y` its top-left and `w, h` its size, in canvas units. A line runs from (x, y) to
  *  (x + w, y + h), so its `w` / `h` may be negative. `step` is the click it appears on when presenting (0 or absent:
  *  with the slide; 1: the first press of Next; …), for a slide with a fixed click order such as the split discussion. */
-interface Box { id: string; x: number; y: number; w: number; h: number; step?: number;
+interface Box { id: string; groupId?: string; positionLocked?: boolean; x: number; y: number; w: number; h: number; step?: number;
   /** The click it goes away on (a highlight that follows the working): shown for `step` up to, not including, `hideAt`. Not drawn in print. */ hideAt?: number }
 
 type TextAlign = "left" | "center" | "right";
 export type DeckElement = Box & (
-  | { kind: "text"; text: string; size: number; fixed?: boolean; bold?: boolean; italic?: boolean; underline?: boolean; runs?: import("./textStyles").TextRun[]; colour?: string; align?: TextAlign; middle?: boolean }
+  | { kind: "text"; text: string; size: number; font?: string; spacing?: number; fixed?: boolean; bold?: boolean; italic?: boolean; underline?: boolean; runs?: import("./textStyles").TextRun[]; colour?: string; align?: TextAlign; middle?: boolean }
   | { kind: "maths"; latex: string; size: number; fixed?: boolean; colour?: string; align?: TextAlign }
   | { kind: "shape"; shape: "rect" | "ellipse"; fill?: string; stroke?: string; strokeWidth?: number; radius?: number; movable?: boolean }
   | { kind: "line"; colour?: string; width?: number; arrow?: boolean }
