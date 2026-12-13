@@ -31,3 +31,14 @@ Signed-in teachers can open **Library** from Studio or **Worksheet library** on 
 Opening a shared worksheet makes a local draft on that device. It remains in browser storage after sign-out. Use a trusted browser. Edits are local until **Save current draft** and **Update shared copy**. Choose **Save new copy** to branch off a separate worksheet. If another device updated or moved the worksheet, refresh and reopen the latest copy or keep your changes separately. Existing local worksheets are never uploaded automatically.
 
 The private endpoint is /api/worksheets. GET lists summaries and folders. GET with id returns one sheet. POST with id, folder (or null), version and data saves it. Use version 0 to create, the current version to update, or move=true in place of data to change filing alone. A 409 means reread before proceeding.
+
+## Spacing and print proof
+
+Treat column and grid row counts as upper limits. Studio measures each section at up to four widths using the typeset content, with extra clearance for tall expressions. It compares 11 and 12 pt layouts when space permits, keeps short groups together and balances longer groups across pages. Book answers can use a different arrangement. Boxed grids size both copies together. Enter a complete expression inside a single pair of dollar signs. If an expression is wider than a whole page, split it at a meaningful mathematical step.
+
+For agent builds, start Vite on loopback, then run the proof from the repository root. This uses Python 3, Playwright, Chromium and PyMuPDF in addition to the Node dependencies.
+
+    npm run dev -- --host 127.0.0.1 --port 5173
+    python3 scripts/worksheet-proof.py specs/worksheets/spacing.json /tmp/spacing-proof --port 5173
+
+Replace the fixture with the authored JSON and choose a fresh output directory. The script validates syntax, opens an isolated browser context, invokes Studio's print checks for both copies and exports A4 PDFs, PNGs for each page and layout.json. It checks item counts, overflow and page dimensions. Inspect every PNG for cramped labels, ambiguous breaks, legibility and whitespace before release. Verify the mathematics separately. Test the spacing fixture, both Collecting Like Terms sheets, Sharing in a Ratio and a write-on sheet after layout changes.

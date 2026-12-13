@@ -58,17 +58,43 @@ export function textbookSample(): Sheet {
 
 // A measured row includes its heading when it starts a question.
 export function packRows(heights: number[], capacity: number, starts: number[] = []) {
-  const result: number[][] = [];
-  let used = 0;
-  heights.forEach((height,i) => {
-    const group = starts.indexOf(i);
-    const total = group < 0 ? height : heights.slice(i, starts[group+1]).reduce((a,b)=>a+b,0);
-    const needed = total <= capacity ? total : height;
-    if (!i || used + needed > capacity) { result.push([]); used = 0; }
-    result[result.length-1].push(i);
-    used += height;
+  // Compare page breaks from the end backwards. Keep groups intact if they
+  // fit, then minimise pages and squared slack to avoid a tiny last page.
+  const count = heights.length;
+  const fixed = new Set<number>();
+  starts.forEach((start,i)=>{
+    const end = starts[i+1] ?? count;
+    if (heights.slice(start,end).reduce((sum,h)=>sum+h,0)<=capacity)
+      for (let j=start+1;j<end;j++) fixed.add(j);
   });
+  const cost = Array<number>(count+1).fill(Infinity);
+  const next = Array<number>(count);
+  cost[count]=0;
+  for (let i=count-1;i>=0;i--) {
+    let used=0;
+    for (let end=i+1;end<=count;end++) {
+      used+=heights[end-1];
+      if (end>i+1 && used>capacity) break;
+      if (fixed.has(end)) continue;
+      const slack=Math.max(0,1-used/Math.max(1,capacity));
+      const split=starts.length && end<count && !starts.includes(end);
+      const penalty=split ? (end===i+1 || starts.includes(end+1) || end===count-1 ? 0.65 : 0.03) : 0;
+      // Discourage an early break leaving less than half a page in use.
+      const early=end<count && heights[end]<=capacity && slack>0.5 ? (slack-0.5)*0.8 : 0;
+      const score=count+1+slack*slack+early+penalty+cost[end];
+      if (score<=cost[i]) {cost[i]=score;next[i]=end;}
+    }
+  }
+  const result:number[][]=[];
+  for (let i=0;i<count;i=next[i]) result.push(Array.from({length:next[i]-i},(_,j)=>i+j));
   return result;
+}
+
+// Bind units and operators in prose without changing the saved LaTeX.
+export function typeset(text:string) {
+  return text.split("$").map((part,i)=>i%2 ? part : part
+    .replace(/(\d|^) +(mm|cm|km|m|kg|mg|g|ml|litres?|hours?|minutes?|seconds?|s|°C)(?=[²³]|\b)/g,"$1\u00a0$2")
+    .replace(/ +([=<>≤≥×÷±:]) +/g,"\u00a0$1\u00a0")).join("$");
 }
 
 // Preserve bespoke wording when a teacher edits the graph controls.

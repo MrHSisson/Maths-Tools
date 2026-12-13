@@ -46,7 +46,7 @@
 .book-row h2 {font-weight:600;margin:2mm 0 2.5mm;color:#173765;white-space:pre-wrap}
 .book-row h2 b {margin-right:2mm}
 .book-part {display:flex;align-items:baseline;gap:2mm;text-align:left;white-space:pre-wrap;min-width:0}
-.book-part>span {color:#444;font-size:10pt}
+.book-part>span {color:#444;font-size:0.91em}
 .book-part>div {min-width:0;flex:1}
 .key-copy .book-row {padding-top:1.7mm}
 .key-copy .book-part {color:#111}
@@ -77,3 +77,15 @@
 .ws-files p {padding:30px 0;text-align:center;color:#627086}
 @media(max-width:540px){.ws-filters {grid-template-columns:1fr}.ws-library {padding:14px;gap:12px}.ws-library[open] {gap:12px}}
 @media print {.ws-library {display:none!important}}
+.ws-copy {text-wrap:pretty;overflow-wrap:normal}
+.ws-copy .katex,.ws-cell .katex,.book-heading .katex,.book-row h2 .katex {display:inline-block;white-space:nowrap}
+.book-part:has(.mfrac,.mtable,.sqrt) {padding-block:1mm}
+.ws-copy:has(.mfrac,.mtable) {line-height:1.55}
+.book-row h2 b {white-space:nowrap}
+.ws-copy span:has(>.katex .mfrac),.ws-cell span:has(>.katex .mfrac) {font-size:1em!important}
+.grid-probe {position:fixed;top:0;left:-500mm;width:184mm;visibility:hidden;pointer-events:none;font-size:12pt}
+.grid-probe .ws-answer {min-height:8mm}
+.ws-cell>div:first-of-type,.ws-answer {flex-shrink:0;text-wrap:pretty}
+@media print {.grid-probe {display:none}}
+.book-row>div {align-items:baseline}
+.book-row h2 {text-wrap:balance}

@@ -65,3 +65,26 @@ it("keeps generated coordinates on the grid and preserves authored prompts",()=>
   expect(steep.answer).toBe("Through $(0,-4)$ and $(-1,1)$.");
   expect(withLine({...steep,question:"Plot the line"},{slope:0,intercept:2}).question).toBe("Plot the line");
 });
+
+import { choose } from "../worksheets/layout";
+import { typeset } from "../worksheets/model";
+it("uses fewer columns to protect wide expressions, even when that costs a row",()=>{
+  const spacious = {columns:2,heights:[40,40],overflow:0,crowd:0};
+  const dense = {columns:4,heights:[40],overflow:0,crowd:0};
+  expect(choose([spacious,dense])).toEqual(dense);
+  expect(choose([spacious,{...dense,overflow:1}])).toEqual(spacious);
+  expect(choose([spacious,{...dense,crowd:60}])).toEqual(spacious);
+});
+it("avoids a one-row final page without splitting short groups",()=>{
+  expect(packRows([20,20,20,20,20,20],100,[0])).toEqual([[0,1,2],[3,4,5]]);
+});
+it("keeps units with their value and preserves the source of inline maths",()=>{
+  expect(typeset("12 cm and $x = 3$ kg")).toBe("12\u00a0cm and $x = 3$\u00a0kg");
+});
+import {fitGrid} from "../worksheets/layout";
+it("keeps wide equations out of narrow grid cells and avoids an almost empty last page",()=>{
+  expect(fitGrid([{columns:1,overflow:false,height:80},{columns:2,overflow:false,height:80},{columns:3,overflow:true,height:80}],5,11)).toEqual({columns:2,rows:3});
+});
+it("keeps ratio labels on one line",()=>{
+  expect(typeset("red : blue : green")).toBe("red\u00a0:\u00a0blue\u00a0:\u00a0green");
+});

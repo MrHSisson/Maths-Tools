@@ -27,7 +27,7 @@ if (action === "mixed") {
     check(question, "Question " + (i+1));
     check(answer, "Answer " + (i+1));
   });
-  console.log(sheet.items.length + " pairs, " + (sheet.sections ? sheet.sections.length+" sections. Check pagination in Studio." : pages(sheet).length+" A4 page(s) per copy."));
+  console.log(sheet.items.length + " pairs, " + (sheet.sections ? sheet.sections.length+" sections. Check pagination in Studio." : "at least "+pages(sheet).length+" A4 page(s) per copy. Run the proof for measured pagination."));
 } else {
   console.error("Use worksheet.mjs sample, textbook, mixed or check FILE.json");
   process.exitCode = 1;

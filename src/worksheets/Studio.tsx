@@ -3,9 +3,10 @@ import { Link } from "react-router-dom";
 import Library, {type Reference} from "./Library";
 import {useDevMode} from "../devMode";
 import { Cloud, ArrowLeft, ArrowDown, ArrowUp, Copy, Download, Plus, Printer, Trash2, Upload } from "lucide-react";
-import { InlineMath } from "../shared/components/MathRenderer";
+import Grid from "./Grid";
+import {loadKaTeX} from "../shared/katex";
 import Book from "./Book";
-import { withLine, type Working, mixedSample, textbookSample, pages, papers, parseSheet, sample, type Sheet } from "./model";
+import { withLine, type Working, mixedSample, textbookSample, papers, parseSheet, sample, type Sheet } from "./model";
 import "./studio.css";
 
 const templates = [
@@ -53,7 +54,7 @@ export default function Studio() {
   const canvas = useRef<HTMLDivElement>(null);
   const upload = useRef<HTMLInputElement>(null);
   const item = s.items[index];
-  const sheets = pages(s);
+
   const group = (s.sections?.filter(g=>g.start<=index).length ?? 1)-1;
   const current = s.sections?.[group];
   const end = s.sections?.[group+1]?.start ?? s.items.length;
@@ -102,12 +103,26 @@ export default function Studio() {
     patch({items}); select(index + delta);
   }
   async function print() {
+    await loadKaTeX();
+    const settle=()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+    await settle();
     await document.fonts.ready;
+    await settle();
+    if (!canvas.current) return;
+    const incomplete=[s.instruction,...(s.sections??[]).map(g=>g.instruction),...s.items.map(q=>answers?q.answer:q.question)];
+    if (incomplete.some(text=>text.split("$").length%2===0 || text.includes("$$"))) {
+      warn("Check for an empty or unclosed maths expression before printing.");
+      return;
+    }
     const bad = s.items.findIndex(q => !q.question.trim() || (answers && !q.answer.trim()));
     if (bad >= 0) { select(bad); warn("Complete question " + (bad+1) + " before printing."); return; }
-    for (const el of canvas.current!.querySelectorAll<HTMLElement>(".ws-cell, .ws-head, article .book-body, article .book-part")) {
+    const visible=canvas.current.querySelectorAll("article .book-part, article .ws-cell");
+    if (visible.length!==s.items.length) {warn("Layout is still updating. Try printing again.");return;}
+    for (const el of canvas.current!.querySelectorAll<HTMLElement>("article .ws-cell, article .ws-head, article .book-body, article .book-part")) {
       if (el.scrollWidth > el.clientWidth + 1 || (!el.classList.contains("book-part") && el.scrollHeight > el.clientHeight + 1) || el.querySelector(".katex-error")) {
-        warn("Check " + (el.title || "the heading") + ". Shorten it, check the maths or reduce rows and columns.");
+        const badPart=el.querySelector<HTMLElement>(".book-part:has(.katex-error)") ??
+          Array.from(el.querySelectorAll<HTMLElement>(".book-part")).find(part=>part.scrollWidth>part.clientWidth+1);
+        warn("Check " + (badPart?.title || el.title || "the heading") + ". Check the maths or split the prompt into shorter steps.");
         el.scrollIntoView({block:"center"}); return;
       }
     }
@@ -149,7 +164,7 @@ export default function Studio() {
             <label>Section<select value={group} onChange={e=>select(s.sections![Number(e.target.value)].start)}>
               {s.sections.map((g,i)=><option key={g.start} value={i}>Q{(s.firstQuestion??1)+i}</option>)}
             </select></label>
-            <label>Columns<select value={current.columns} onChange={e=>patch({sections:s.sections!.map((g,i)=>i===group?{...g,columns:Number(e.target.value)}:g)})}>
+            <label>Max cols<select value={current.columns} onChange={e=>patch({sections:s.sections!.map((g,i)=>i===group?{...g,columns:Number(e.target.value)}:g)})}>
               {[1,2,3,4].map(c=><option key={c}>{c}</option>)}
             </select></label>
             <label>First no.<input type="number" min="1" value={s.firstQuestion??1} onChange={e=>patch({firstQuestion:Math.max(1,Math.floor(Number(e.target.value)))})}/></label>
@@ -171,7 +186,7 @@ export default function Studio() {
           </div>
         </> : <><button onClick={()=>patch({sections:[{start:0,columns:s.columns,instruction:""}]})}>Use textbook layout</button>
         <div className="flex gap-2">
-          {(["columns","rows"] as const).map(k => <label key={k} className="capitalize">{k}<select value={s[k]} onChange={e => patch({[k]:Number(e.target.value)})}>
+          {(["columns","rows"] as const).map(k => <label key={k} className="capitalize">Max {k==="columns"?"cols":"rows"}<select value={s[k]} onChange={e => patch({[k]:Number(e.target.value)})}>
             {Array.from({length:k==="rows"?10:3},(_,i) => <option key={i}>{i+1}</option>)}</select></label>)}
           <label>Space<select value={s.paper} onChange={e => patch({paper:e.target.value as Sheet["paper"]})}>{papers.map(p => <option key={p}>{p}</option>)}</select></label>
         </div></>}
@@ -196,22 +211,7 @@ export default function Studio() {
         {error && <p role="alert" className="text-red-700">{error}</p>}
       </aside>
       <div ref={canvas} className="ws-canvas">
-        {s.sections ? <Book sheet={s} answers={answers} index={index} select={select} zoom={zoom}/> : sheets.map((group,p) => <article key={p} style={{zoom}}>
-          <div className="ws-head">
-            <div className="flex justify-between text-xs font-bold uppercase tracking-widest"><span>{answers?"Answer sheet":"Practice"}</span>{!answers && <span>Name ___________________</span>}</div>
-            <h1>{s.title}</h1><InlineMath text={s.instruction}/>
-          </div>
-          <div className="ws-grid" style={{gridTemplateColumns:"repeat("+s.columns+",minmax(0,1fr))",gridTemplateRows:"repeat("+s.rows+",minmax(0,1fr))"}}>
-            {group.map((q,i) => {
-              const n = p*s.rows*s.columns+i;
-              return <button key={n} title={"Question "+(n+1)} className="ws-cell" aria-pressed={n===index} onClick={() => select(n)}>
-                <b>{n+1}</b><div><InlineMath text={q.question}/></div>
-                {answers ? <div className="ws-answer"><InlineMath text={q.answer}/></div> : <div className={s.paper}/>}
-              </button>;
-            })}
-          </div>
-          <footer>Maths Tools <span>{p+1} / {sheets.length}</span></footer>
-        </article>)}
+        {s.sections ? <Book sheet={s} answers={answers} index={index} select={select} zoom={zoom}/> : <Grid sheet={s} answers={answers} index={index} select={select} zoom={zoom}/>}
       </div>
     </main>
   </div>;
