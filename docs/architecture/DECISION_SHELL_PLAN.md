@@ -104,7 +104,7 @@ A new tool is **one generator + one algorithm**, not a new UI — the same payof
 src/shared/decision/
   index.ts, types.ts, layout.ts, templating.ts, randomNetwork.ts, validate.ts   contracts, geometry, procedural networks, CI contract checker
   DecisionShell.tsx   header · tool tabs / topic chooser · options · Question · Solution cascade · Sandbox launch · Print
-  StepCascade.tsx · TopicChooser.tsx · ExamView.tsx · PrintTemplates.tsx · glossary.tsx   shell pieces
+  StepCascade.tsx · TopicChooser.tsx · ExamPaper.tsx · PrintTemplates.tsx · glossary.tsx   shell pieces
   representations/
     NetworkView · MatrixView · FlowView · ActivityNodeView · GanttView · HistogramView · PanZoom · SandboxBoard
   graphBank.ts (+ Layout, generated Labels)   the shared bank of display-optimised graphs
@@ -268,7 +268,7 @@ Options are a popover (`config.options`, optionally per sub-tool via `forSubTool
 - **Hand-selected printing (2026-11-16):** no Worksheet option or batch generation. Generate and inspect one question at a time; the pin saves it to a named list. Print saved questions prints only those selections, with question sheets, working space and answers or exam mark schemes. Printing uses `cpaSheet.tsx` and `printExam.ts`.
 - **Layout:** `STAGE_H` (`layout.ts`): from `lg` up the picture column and the question + answer column are exactly one laptop screen tall (the steps scroll inside their card, the step controls stay put); below `lg` they stack. Max width 1180px. The toolbar matches ToolShell (levels · Question Options · pin + New Question).
 - **Recent and saved questions** (both shells, `questionKeeper.ts`: pins are saved recipes in named lists that can mix tools, `savedLists.ts`) and the **Levels** Info section (built from `levelLabels`).
-- **Exam question view** (`ExamView.tsx`): context above the picture, one part at a time (or all), Back / Show answer / Next fixed at the foot, (?) = the skill solver's stepped working (`ExamPart.working`).
+- **Exam question view — the exam paper** (`ExamPaper.tsx`, 2026-12-13, replaces `ExamView.tsx`): an exam-style question is set out like a page of the paper, not in the lesson layout. On a laptop `DecisionShell` swaps its title, tab row and control card for a slim sticky bar (title · question type as a dropdown · level · options · pin · New Question) over one scrolling column: context, figure at a readable size, then every part (a), (b)… with its marks in the margin and the total at the foot. Each part has its own **Show mark scheme** (answer, B1/M1/A1 marks, and the figure with the answer drawn on it beside them) and **Show working** (the skill solver's stepped working, beside the figure, inside the same part). A tablet uses the same page inside the shell's touch frame (bottom bar kept); a phone keeps `ExamPhone.tsx`. It reads the same `ExamData`, so generators, print and mark schemes are unchanged.
 
 ## Solution UX (decision 3)
 

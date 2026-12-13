@@ -10,7 +10,7 @@ import type { InfoSection } from "../types";
 import NetworkView, { EDGE_STYLE, NODE_ROLE_STYLE } from "./representations/NetworkView";
 import MatrixView from "./representations/MatrixView";
 import { SandboxOverlay } from "./representations/SandboxBoard";
-import ExamView from "./ExamView";
+import ExamPaper from "./ExamPaper";
 import ExamPhone from "./ExamPhone";
 import { useQuestionKeeper } from "../questionKeeper";
 import { useRecentQuestions, questionFingerprint } from "../recentQuestions";
@@ -594,10 +594,10 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
     setOptions(opts);
     newQuestion(lv, subTool, opts);
   };
-  const controlRow = (
+  const controlRowFor = (compact: boolean) => (
       // three cells like ToolShell's toolbar: the level buttons at the start, Question Options always in the exact centre (whatever the number of
       // levels), pin and New Question at the end. Narrower windows wrap instead.
-      <div className="flex flex-wrap items-center justify-between gap-x-2 xl:gap-x-4 gap-y-3 lg:grid lg:grid-cols-[1fr_auto_1fr] [&_button]:whitespace-nowrap">
+      <div className={compact ? "flex flex-wrap items-center justify-end gap-2 [&_button]:whitespace-nowrap" : "flex flex-wrap items-center justify-between gap-x-2 xl:gap-x-4 gap-y-3 lg:grid lg:grid-cols-[1fr_auto_1fr] [&_button]:whitespace-nowrap"}>
         <div className="flex justify-start">{hasLevels && (
           <div className="relative flex items-center">
           <DifficultyToggle
@@ -610,8 +610,8 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
           )}
           </div>
         )}</div>
-        {/* always present, always in the same place; greyed when this question type has nothing to choose */}
-        {(
+        {/* always present, always in the same place; greyed when this question type has nothing to choose (the slim exam bar leaves it out instead) */}
+        {(!compact || visibleOptions.length > 0) && (
           <div className="relative" ref={optionsPop.ref}>
             <button
               onClick={() => { if (visibleOptions.length > 0) optionsPop.setOpen(!optionsPop.open); }}
@@ -629,7 +629,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
             )}
           </div>
         )}
-        <div className="flex gap-2 xl:gap-3 items-center justify-end ml-auto lg:ml-0">
+        <div className={`flex gap-2 xl:gap-3 items-center justify-end ${compact ? "" : "ml-auto lg:ml-0"}`}>
           {hereItems.length > 0 && !isPhone && (
             <div className="flex items-center rounded-xl border border-slate-200 bg-white h-10" role="group" aria-label="Move through the saved questions">
               <button onClick={() => stepSaved(-1)} disabled={!canStepBack} aria-label="Previous saved question" title="Previous saved question" className="w-10 h-10 flex items-center justify-center text-blue-900 hover:bg-slate-50 rounded-l-xl disabled:opacity-30"><ChevronLeft size={18} /></button>
@@ -644,12 +644,13 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
         </div>
       </div>
   );
+  const controlRow = controlRowFor(false);
 
   // the tiles for every combination of the chooser's filters (course × practice…), so the open chooser keeps one height whatever is chosen
   const chooserVariants = chooser ? chooserFilters.reduce<Array<Record<string, string>>>((acc, o) => acc.flatMap((a) => o.choices.map((c) => ({ ...a, [o.key]: c.value }))), [{}]).map((values) => ({ values, tabs: tabsFor(config, settle(config, { ...options, ...values }, level)) })) : undefined;
   const topicChooser = chooser ? (
     <TopicChooser chooser={chooser} filters={chooserFilters} options={options} tabs={tabs} variants={chooserVariants} subTool={subTool} narrow={narrow}
-      startOpen={typeof window !== "undefined" && !/[?&](tool|level)=/.test(window.location.search)}
+      startOpen={typeof window !== "undefined" && !/[?&](tool|level)=/.test(window.location.search) && !problem.exam}
       onFilter={chooseTop} onTopic={(k) => { chooseSubTool(k); }} />
   ) : null;
 
@@ -959,7 +960,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
           </div>
         </div>
   ) : null;
-  const body = problem.exam ? isPhone ? null : <ExamView key={problem.exam.id} problem={problem} shown={shown} onPractise={practiseThis} footer={footer} narrow={isPhone} tablet={isTablet} /> : example;
+  const body = problem.exam ? isPhone ? null : <ExamPaper key={problem.exam.id} problem={problem} shown={shown} onPractise={practiseThis} footer={footer} narrow={narrow} /> : example;
 
   if (failed)
     return (
@@ -1208,6 +1209,42 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
       </div>
     );
   }
+
+  // ── an exam-style question on a laptop: a slim bar, then the question set out like a page of the paper (ExamPaper). Not the lesson layout's title, tab row and control card. ──
+  if (problem.exam)
+    return (
+      <div>
+        {navBar}
+        {overlay}
+        {infoOpen && <InfoModal infoSections={infoSections} title={config.pageTitle} model={aboutModel} current={subTool} onClose={() => setInfoOpen(false)} />}{levelInfoDialog}{printOpen && <PrintTemplates onClose={() => setPrintOpen(false)} />}{basket.ui}
+        <div className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+          <div className="max-w-[1180px] mx-auto px-4 sm:px-8 py-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h1 className="mr-auto min-w-0 truncate text-lg font-semibold tracking-tight" style={{ color: "#0f172a" }}>{config.pageTitle}</h1>
+            {!chooser && topOptions.map((o) => (
+              <div key={o.key} className="inline-flex gap-0.5 rounded-lg bg-slate-200/60 p-0.5">
+                {o.choices.map((c) => (
+                  <button key={c.value} onClick={() => chooseTop(o.key, c.value)}
+                    className={`px-3 py-1.5 rounded-md font-semibold text-sm transition-colors ${options[o.key] === c.value ? "bg-white text-blue-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>{c.label}</button>
+                ))}
+              </div>
+            ))}
+            {!chooser && tabs.length > 1 && (
+              <select aria-label="Question type" value={subTool} onChange={(e) => chooseSubTool(e.target.value)}
+                className="h-10 max-w-[16rem] rounded-xl border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-800">
+                {tabs.map((t) => <option key={t.key} value={t.key} disabled={tabOff(t, options, level, t.key)}>{t.label}</option>)}
+              </select>
+            )}
+            {controlRowFor(true)}
+          </div>
+        </div>
+        <div className="min-h-screen px-3 pt-4 pb-10" style={{ backgroundColor: PAGE_BG }}>
+          <div className="max-w-[900px] mx-auto flex flex-col gap-4">
+            {topicChooser}
+            <div className={`${CARD} overflow-clip`}>{body}</div>
+          </div>
+        </div>
+      </div>
+    );
 
   return (
     <div>

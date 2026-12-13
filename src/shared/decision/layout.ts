@@ -5,5 +5,3 @@
  */
 export const STAGE_H = "max(430px, calc(100dvh - 3.5rem))";
 
-/** A tablet keeps the old, shorter working area: its fixed bottom action bar and the topic chooser leave less of the window, so the whole tool stays on one screen. */
-export const STAGE_H_TABLET = "clamp(430px, calc(100dvh - 380px), 580px)";
