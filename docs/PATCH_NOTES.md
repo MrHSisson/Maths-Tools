@@ -31,6 +31,22 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-13 — Linear Programming exam questions: first slice (formulate, draw and solve, minimise by simplex)
+
+- New **Linear Programming Exam Questions** page (`/lp-exam`, off until reviewed): multi-part exam-style questions with marks, a model answer and a mark scheme for each part, in the same layout as the Critical Path and Network Flows exam pages (one part at a time or all parts, the picture pinned, a (?) for the working, Practise this on every part).
+- Three chains so far: **Formulate** (variables, objective, every constraint and the integer statement, 4 marks, two or three variables), **Draw and solve** (draw the region from three inequalities, then find the optimum, 7 marks, a maximise or a minimise), and **Minimise by simplex** (state the modification, the initial tableau, one iteration, why it is optimal, the minimum of the original, 8 marks). The tableaux use the papers' slack letters (r, s, t) and a "value" heading.
+- Every part is built from the skill tools' own generators and exact engine, so a model answer cannot disagree with the working; tests re-derive the graphical optimum with the exact simplex engine and with a search of the corner points, and the minimise answer with a corner search.
+- Printing: a question paper then a mark scheme from the same question, with a blank grid (for the graph) and blank tableaux (headings given) for the student, through the existing basket printing. Small shared additions: `ExamData.screenFigureOnly`, `ExamPart.role` "graph" and "tableau".
+- Written up in `specs/linear-programming-exam-questions.md` ("Slice 1 as built") with where it differs from the plan; the corpus lists the chains built.
+- **Formulate keeps the papers' strict wording and pack variables** (corpus L13, L73, L74, L91: an earlier filter removing them was wrong), with strict limits cut to about one question in five. **Draw and solve** now sets a strict limit in about one question in four: that line is drawn dotted and its mark says so. The shared generator no longer writes "boxs" or repeats a resource ("the labour and labour"), and a table head no longer repeats its unit ("Roses (roses)"); the Formulating LP tool gets those fixes too.
+- **The question is a pop-out** (`ExamQuestionSheet`): the context one condition to a line, the figure (named Figure 1 for a graph, small, pressable to open larger), every part with its marks and the total. On a phone it opens first, with **Show working** at the foot going through the parts one at a time on a plain full page (`ExamPhone`: no site header, footer or banner); on a tablet or laptop it is a "Whole question" link. Critical Path and Network Flows exams use the same screens.
+- **Graph and working layout:** the region graph is pinned on top with the working below at full width, at every size (this also changes the Graphical LP skill tool).
+- **Simplex tool:** a Non-standard problem's added equation or minimum never repeats the left-hand side of another constraint (3x + 2y = 10 beside 3x + 2y ≤ 12).
+- Not done: the shared case for chains that link several skills (slice 2), the in-app review pack page, the printed graph at the paper's own scale and a real-printer check (only Harry can do that), tablet showing the pop-out on its own. Awaiting Harry's review before slice 2.
+
+Agent: Claude Code
+Notes: branch claude/zen-curie-q5vvjr; the planner Build Log block and the Project plan ticks and progressions are still to be written (Project plan changes need Harry's approval).
+
 ## 2026-12-13 — Game theory: Mixed Strategies tool (hidden)
 
 - **New tool `game-mixed` (hidden):** Mixed Strategies with three tabs. Solve a 2×2 game (3 levels: a given mix and its expected pay-offs, then the mix, the value or both, then larger numbers and the other player's mix), Solve from the graph (2 levels: 2×3 with lines drawn one at a time, then 3 or 4 strategies with A or B mixing and stable games that need no mixing) and Reduce, then solve (2 levels, with chains of deletions and an optional letter x in the table).

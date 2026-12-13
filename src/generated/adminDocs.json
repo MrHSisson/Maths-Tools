@@ -530,6 +530,16 @@
    ]
   },
   {
+   "title": "Exam questions: the question pop-out and enlargeable figures",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "**For:** reading a multi-part exam question the way the paper sets it, on any screen. **How it works:** on the exam pages (Critical Path, Network Flows, Linear Programming) the question is a pop-out card: the context with one condition to a line, the figure, and every part with its marks and the total. On a phone it opens as soon as a question loads, with **Show working** at the foot taking you through the parts and answers one at a time; the page icon at the top reopens it. On a tablet or laptop it is the **Whole question** link. A figure is small in the question and named (Figure 1 for a drawn graph); pressing it opens it larger on its own. **Where:** `/lp-exam` (behind Developing-tools mode), `/cpa-exam`, Network Flows exam questions."
+    }
+   ]
+  },
+  {
    "title": "Further Mechanics hub: planned sub-tools",
    "level": 3,
    "blocks": [
@@ -883,7 +893,7 @@
    "stage": "established",
    "status": "",
    "measure": "",
-   "updated": "2026-12-05",
+   "updated": "2026-12-12",
    "sections": [
     {
      "title": "Intention",
@@ -906,7 +916,8 @@
         "A tool is started from the scaffold command, never by hand.",
         "Tools register in one place and never edit the landing page.",
         "Every tool keeps its test hook, so the checks find it.",
-        "Zero build errors before a push."
+        "Zero build errors before a push.",
+        "A tool can teach a skill an exam asks for on its own, a hard step practised in isolation, or a building block that only appears inside a bigger skill."
        ]
       }
      ]
@@ -1267,7 +1278,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-05",
+   "updated": "2026-12-13",
    "sections": [
     {
      "title": "Intention",
@@ -1290,7 +1301,9 @@
         "Parts come from a shared library and are put together by recipes. Nobody writes a part inside a chain.",
         "Every exam question is based on real past-paper questions, tagged in `specs/corpus/`.",
         "A checker re-works every answer before a tool goes live.",
-        "Printing is by hand-picked questions only. There is no random worksheet of exam questions."
+        "Printing is by hand-picked questions only. There is no random worksheet of exam questions.",
+        "Every exam question page has one look on every screen size. A page does not tweak its own layout, type sizes or figure style.",
+        "Tools build the skills and the hard steps; exam questions link those skills together, with small adaptations, so we do not try to cover every way an exam could word a question."
        ]
       }
      ]
@@ -1313,7 +1326,7 @@
        "t": "ul",
        "items": [
         "`docs/architecture/DECISION_SHELL_PLAN.md`",
-        "`specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`"
+        "`specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`, `specs/linear-programming-exam-questions.md`"
        ]
       }
      ]
@@ -1327,6 +1340,8 @@
        "items": [
         "Network Flows has the full pattern (parts library, recipes, Explain and justify, two-figure questions).",
         "Critical Path has 11 exam chains but is not yet on the parts and recipes pattern; its exam page is `/cpa-exam`, a thin page over those chains, meant to grow into a whole-paper tool.",
+        "Linear Programming: slice 1 is built (Formulate, Draw and solve, Minimise by simplex) on `/lp-exam`, hidden until Harry reviews it; slices 2 to 4 are planned. `specs/linear-programming-exam-questions.md` holds the plan, what was built and what comes next; it follows the current specification first.",
+        "**Open: one look for every exam page (decided as a goal 2026-12-13, to do after the branches are merged).** The exam pages were tweaked page by page, so phone, tablet and laptop differ and the pages differ from each other. The list of eleven differences to settle, and the shared files involved, is `specs/linear-programming-exam-questions.md`, \"What comes next\", sections 2 and 3. Its card in the Project plan is under this playbook's Actions.",
         "Minimum Spanning Tree is live as skill practice only. Travelling Salesperson, Route Inspection and Mixed Strategies are dev-gated with no exam chains.",
         "DecisionShell uses single-question practice and hand-selected basket printing only (2026-11-16).",
         "After those: Dijkstra, Route Inspection extras, best lower bound over every vertex for TSP."
@@ -5505,6 +5520,40 @@
     {
      "date": "2026-11-28",
      "title": "Graphical linear programming (DD2) built, dev-gated; Formulating and the Simplex Algorithm go live"
+    }
+   ]
+  },
+  "lp-exam": {
+   "subTools": [
+    {
+     "key": "lpAny",
+     "name": "Any exam question",
+     "purpose": "A mixed multi-part question",
+     "levels": []
+    },
+    {
+     "key": "lpF",
+     "name": "Formulate",
+     "purpose": "Variables, objective and every constraint (AS and A-level)",
+     "levels": []
+    },
+    {
+     "key": "lpG1",
+     "name": "Draw and solve",
+     "purpose": "Draw the region, then find the optimum (AS and A-level)",
+     "levels": []
+    },
+    {
+     "key": "lpS2",
+     "name": "Minimise by simplex",
+     "purpose": "Modify, tableau, iterate, explain, read (A-level)",
+     "levels": []
+    }
+   ],
+   "changes": [
+    {
+     "date": "2026-12-13",
+     "title": "Linear Programming exam questions: first slice (formulate, draw and solve, minimise by simplex)"
     }
    ]
   },

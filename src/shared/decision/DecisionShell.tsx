@@ -11,6 +11,7 @@ import NetworkView, { EDGE_STYLE, NODE_ROLE_STYLE } from "./representations/Netw
 import MatrixView from "./representations/MatrixView";
 import { SandboxOverlay } from "./representations/SandboxBoard";
 import ExamView from "./ExamView";
+import ExamPhone from "./ExamPhone";
 import { useQuestionKeeper } from "../questionKeeper";
 import { useRecentQuestions, questionFingerprint } from "../recentQuestions";
 import { generateSeeded, generateFromSeed, replaySeeded } from "../seededGenerate";
@@ -510,7 +511,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
         const drawStep = (st: SolveStep) => pr.dim ? "" : renderToStaticMarkup(<>{renderCanvas ? renderCanvas(pr, st) : null}</>);
         const hasAug = pr.exam!.parts.some((x) => x.role === "augment");
         return {
-          title: config.pageTitle, subtitle, exam: pr.exam!, questionFigure: draw(), workingBox: !!pr.dim, partFigures: pr.exam!.parts.map((p, k, all) => (p.figure && all[k - 1]?.figure?.label !== p.figure.label ? draw(p.figure.view) : null)), answerFigures: pr.exam!.parts.map((p) => (p.stepView ? drawStep(p.stepView) : p.view ? draw(p.view) : null)),
+          title: config.pageTitle, subtitle, exam: pr.exam!, questionFigure: pr.exam!.screenFigureOnly ? "" : draw(), workingBox: !!pr.dim, partFigures: pr.exam!.parts.map((p, k, all) => (p.figure && all[k - 1]?.figure?.label !== p.figure.label ? draw(p.figure.view) : null)), answerFigures: pr.exam!.parts.map((p) => (p.stepView ? drawStep(p.stepView) : p.view ? draw(p.view) : null)),
           // where the student draws (potentials, flow augmentation) they get the network with nothing on it: no capacities, no flows
           blankFigures: pr.exam!.parts.map((p) => {
             if (p.blankStep) return drawStep(p.blankStep);
@@ -958,7 +959,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
           </div>
         </div>
   ) : null;
-  const body = problem.exam ? <ExamView key={problem.exam.id} problem={problem} shown={shown} onPractise={practiseThis} footer={footer} narrow={isPhone} tablet={isTablet} /> : example;
+  const body = problem.exam ? isPhone ? null : <ExamView key={problem.exam.id} problem={problem} shown={shown} onPractise={practiseThis} footer={footer} narrow={isPhone} tablet={isTablet} /> : example;
 
   if (failed)
     return (
@@ -1087,6 +1088,8 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
             </div>
           </div>
         )}
+        {/* a phone: an exam-style question is a screen of its own, with none of the site's header, footer or cards */}
+        {isPhone && problem.exam && !drawer && <ExamPhone key={problem.exam.id} problem={problem} shown={shown} onHome={() => { window.location.href = home.href; }} onNew={() => newQuestion()} onOptions={() => setDrawer(true)} onPractise={practiseThis} />}
         {overlay}
         {infoOpen && <InfoModal infoSections={infoSections} title={config.pageTitle} model={aboutModel} current={subTool} onClose={() => setInfoOpen(false)} />}{levelInfoDialog}{printOpen && <PrintTemplates onClose={() => setPrintOpen(false)} />}{basket.ui}
         <div className="min-h-screen px-3 pt-3 pb-24" style={{ backgroundColor: PAGE_BG }}>

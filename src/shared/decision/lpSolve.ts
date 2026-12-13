@@ -617,7 +617,7 @@ function solveProblem(d: LpProblemData): SolveStep[] {
     push(`Multiply out the bracket and collect the like terms: ${info.name} is a constant plus a multiple of each letter.`, base, 3, "Collect");
     slips.push(`Objective. Common slip: leaving out the ${rem.rest}, ${info.name} = ${rem.profits.slice(0, m).map((p, i) => `${p}${syms[i]}`).join(" + ")}.`);
   } else if (info.price) slips.push(`Objective. Common slip: using the selling prices, not the profits (price minus cost): ${info.name} = ${objText(info.price, syms)}.`);
-  else if (info.pack) slips.push(`Objective. Common slip: forgetting that ${info.pack.i >= 0 ? syms[info.pack.i] : ""} counts ${info.pack.name}s of ${info.pack.k}: using the profit of one item, ${info.name} = ${objText(info.itemObj ?? info.obj, syms)}.`);
+  else if (info.pack) slips.push(`Objective. Common slip: forgetting that ${info.pack.i >= 0 ? syms[info.pack.i] : ""} counts ${info.pack.name === "box" ? "boxes" : `${info.pack.name}s`} of ${info.pack.k}: using the profit of one item, ${info.name} = ${objText(info.itemObj ?? info.obj, syms)}.`);
 
   // ── the constraints ──
   const lines: string[] = [];

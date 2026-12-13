@@ -9,16 +9,12 @@ import { latticePoints, surroundingPoints } from "./lpGraph";
 // rows in blue. The key under the graph holds the equations, so the graph itself stays clean. The graph's size never changes as it fills.
 
 const INK = "#0f172a";
-// the graph stays in view while the working scrolls: pinned above the working on a narrow panel (a phone), and beside it on a wide one (laptop, tablet landscape)
+// the graph stays in view while the working scrolls: pinned above the working at every size (the working keeps the full width, so equations never wrap)
 const SPLIT = `.gx-wrap{display:flex;flex-direction:column;gap:.6em}
 .gx-pic{position:sticky;top:0;z-index:2;background:#fff;padding:2px 0 6px}
-.gx-pic svg{max-height:36vh !important}
-.gx-rows{min-width:0}
-@container (min-width: 600px){
-.gx-wrap{flex-direction:row;align-items:flex-start;gap:1.2em}
-.gx-pic{flex:none;width:60%;top:8px}
-.gx-pic svg{max-height:none !important}
-.gx-rows{flex:1;font-size:.84em}}`;
+.gx-pic svg{max-height:38vh !important}
+.gx-pic{display:flex;justify-content:center}
+.gx-rows{min-width:0}`;
 
 function viewOf(p: DecisionProblem, step: SolveStep | undefined, all?: boolean): GraphView | undefined {
   const d = p.gx;
@@ -59,6 +55,12 @@ function viewOf(p: DecisionProblem, step: SolveStep | undefined, all?: boolean):
 export function GxStageFigure({ p }: { p: DecisionProblem }) {
   const view = viewOf(p, undefined);
   return view && p.gx?.start === "diagram" ? <div style={{ width: "100%", maxWidth: 560, margin: "0 auto" }}><LpGraphPicture view={view} /></div> : null;
+}
+
+/** the graph alone at a step, full width, with no written working beside it (an exam answer drawn on the figure) */
+export function GxGraphOnly({ p, step }: { p: DecisionProblem; step: SolveStep | undefined }) {
+  const view = viewOf(p, step);
+  return view ? <div className="lpx-fig" style={{ width: "100%", height: "100%", display: "flex", justifyContent: "center", alignItems: "center", padding: 8, boxSizing: "border-box" }}><style>{".lpx-fig svg{width:auto !important;height:100% !important;max-width:100% !important;max-height:100% !important}"}</style><LpGraphPicture view={view} /></div> : null;
 }
 
 export default function GxCanvas({ p, step }: { p: DecisionProblem; step: SolveStep | undefined }) {

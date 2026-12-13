@@ -54,6 +54,7 @@ const STANDALONE_BY_DESIGN = [
   "Decision/CpaChanges",
   "Decision/CpaCharts",
   "Decision/CpaExam",
+  "Decision/LpExam",
   "Decision/CpaNetworks",
   "Decision/CpaTimes",
   "Decision/FormulatingLP",

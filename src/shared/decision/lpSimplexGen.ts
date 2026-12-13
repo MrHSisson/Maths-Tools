@@ -144,6 +144,12 @@ function designWhole(n: number, m: number, pool: number[]): Base | null {
   return { A, b, c, xs: x.map((v) => Math.floor(v[0] / v[1])) };
 }
 
+/** two coefficient lists on the same line (one a multiple of the other) */
+function parallel(p: number[], q: number[]): boolean {
+  for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) if (p[i] * q[j] - p[j] * q[i] !== 0) return false;
+  return p.every((v, i) => (v === 0) === (q[i] === 0));
+}
+
 function spec(form: StartForm, base: Base, n: number, m: number): SxSpec | null {
   const cons: SxCon[] = base.A.map((a, i) => ({ a: [...a], op: "≤", b: base.b[i] }));
   if (form === "standard") return { sense: "max", c: base.c, cons };
@@ -157,6 +163,8 @@ function spec(form: StartForm, base: Base, n: number, m: number): SxSpec | null 
   // a new constraint through (or below) the optimum that the origin does not satisfy
   const a = Array.from({ length: n }, () => ri(0, 3));
   if (a.filter((v) => v !== 0).length < 2) return null; // an equality involves at least two of the variables
+  // never the left-hand side of a constraint already there (or a multiple of it): "3x + 2y = 10" beside "3x + 2y ≤ 12" is one line used twice
+  if (base.A.some((r) => parallel(r, a))) return null;
   const at = a.reduce((t, v, j) => t + v * base.xs[j], 0);
   if (at < 1) return null;
   // (a limit smaller than one of its own coefficients reads as a mistake, here as everywhere)

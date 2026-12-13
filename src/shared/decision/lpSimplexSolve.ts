@@ -190,7 +190,7 @@ function iterationSteps(d: SxData, run: Run, k: number, ids: number[][], push: (
     const row = it.row;
     const tests = cols.map((_, c) => c + 1).filter((j) => t.rows[row][j][0] < 0).map((j) => { const rhs = iterate(t, row, j).to.rows.slice(1).map((r) => r[vc]); return { j, rhs, ok: rhs.every((v) => v[0] >= 0) }; });
     const picked = tests.filter((x) => x.ok);
-    push(`Test each negative entry in row ${row + 1}: pivot there and see what the right-hand sides become. Choose a column where every right-hand side is at least 0.${picked.length > 1 ? " More than one works, and any of them gives a feasible start. We take the first." : ""}`, [rowsOf(...tests.map((x) => T(`${cols[x.j - 1]}\text{ column } (${frTex(t.rows[row][x.j])}):\quad ${x.rhs.map((v) => frTex(v)).join(",\ ")}\quad ${x.ok ? "\checkmark" : "\times"}`)))], 1);
+    push(`Test each negative entry in row ${row + 1}: pivot there and see what the right-hand sides become. Choose a column where every right-hand side is at least 0.${picked.length > 1 ? " More than one works, and any of them gives a feasible start. We take the first." : ""}`, [rowsOf(...tests.map((x) => T(`${cols[x.j - 1]}\\text{ column } (${frTex(t.rows[row][x.j])}):\\quad ${x.rhs.map((v) => frTex(v)).join(",\\ ")}\\quad ${x.ok ? "\\checkmark" : "\\times"}`)))], 1);
   } else {
     const col = it.col;
     const tiedCols = cols.filter((_, c) => c + 1 !== col && t.rows[0][c + 1][0] * t.rows[0][col][1] === t.rows[0][col][0] * t.rows[0][c + 1][1]);
