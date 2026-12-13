@@ -58,7 +58,9 @@ export function StudioMenu({ eyebrow, title, topics, levels, level, onLevel, onS
 }
 
 // ── The figure, at a readable size ──────────────────────────────────────────────────────────────
-function Figure({ problem, shown, step, height = 380 }: { problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; step: SolveStep | undefined; height?: number }) {
+function Figure({ problem, shown, step, height = 380, fill }: { problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; step: SolveStep | undefined; height?: number; fill?: boolean }) {
+  // `fill`: the working pop-up. Written working (formulation, simplex) is laid out to fill a box, so it needs one with a height of its own; a graph sizes itself.
+  if (fill && !problem.gx) return <div className="relative h-[320px] w-full lg:h-full lg:min-h-[320px]">{shown(step)}</div>;
   if (problem.lp || problem.sx) return <div className="relative">{shown(step)}</div>;
   return <div className="relative w-full" style={{ height }}>{shown(step)}</div>;
 }
@@ -134,7 +136,7 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu }: {
                       <div className="border-b border-slate-100 px-4 py-2 text-sm text-slate-600"><InlineMath text={p.prompt} /></div>
                       {/* the working space (what has been drawn or written so far) beside the steps; stacked on a phone */}
                       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-                        {figStep && <div className="max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:w-[58%] lg:border-b-0 lg:border-r"><Figure problem={problem} shown={shown} step={figStep} height={420} /></div>}
+                        {figStep && <div className="max-h-[48%] shrink-0 overflow-auto lg:max-h-none border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:w-[58%] lg:border-b-0 lg:border-r"><Figure problem={problem} shown={shown} step={figStep} height={420} fill /></div>}
                         <div className="relative min-h-0 min-w-0 flex-1"><div className="absolute inset-0">
                           <StepCascade steps={wSteps} idx={step} answer={hasModel && reach >= wSteps.length ? p.model.join("\n") : null} all={false} big />
                         </div></div>
