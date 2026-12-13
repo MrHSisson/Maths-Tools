@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { X } from "lucide-react";
+import { ChevronRight, X } from "lucide-react";
 import type { DecisionProblem, SolveStep } from "./types";
 import { InlineMath } from "../components/MathRenderer";
 
@@ -36,11 +36,13 @@ export function ExamQuestionBody({ problem, shown, phone }: { problem: DecisionP
   );
 }
 
-export default function ExamQuestionSheet({ problem, shown, phone, onClose }: {
+export default function ExamQuestionSheet({ problem, shown, phone, onClose, action }: {
   problem: DecisionProblem;
   shown: (st: SolveStep | undefined) => ReactNode;
   phone: boolean;
   onClose: () => void;
+  /** a button pinned at the foot of the card (the phone: "Show working", which goes through the answers) */
+  action?: { label: string; onClick: () => void };
 }) {
   const exam = problem.exam!;
   return (
@@ -54,6 +56,11 @@ export default function ExamQuestionSheet({ problem, shown, phone, onClose }: {
         <div className="flex-1 min-h-0 overflow-y-auto px-5 pb-8 pt-4">
           <ExamQuestionBody problem={problem} shown={shown} phone={phone} />
         </div>
+        {action && (
+          <div className="shrink-0 border-t border-slate-100 px-3 py-2.5">
+            <button onClick={action.onClick} className="w-full h-10 rounded-full bg-blue-900 text-white font-medium text-sm flex items-center justify-center gap-2 active:bg-blue-800">{action.label} <ChevronRight size={20} /></button>
+          </div>
+        )}
       </div>
     </div>
   );
