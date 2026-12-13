@@ -544,19 +544,19 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
     : "";
   const navBar = (
     <>
-    <div style={{ backgroundColor: PAGE_BG }}>
-      <div className="max-w-[1180px] mx-auto px-3 sm:px-8 pt-2.5 pb-0.5 flex justify-between items-center gap-2">
-        <button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} className="flex items-center gap-1.5 text-slate-600 hover:text-slate-900 px-1.5 py-2 min-h-[40px] rounded-lg transition-colors shrink-0">
+    <div className="bg-blue-900 shadow-lg">
+      <div className="max-w-[1500px] mx-auto px-2 sm:px-8 py-1.5 sm:py-3 flex justify-between items-center gap-2">
+        <button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} className="flex items-center gap-1.5 text-white hover:bg-blue-800 px-2.5 py-2 min-h-[40px] rounded-lg transition-colors shrink-0">
           {home.hub ? <ChevronLeft size={18} /> : <Home size={18} />}
-          <span className="font-semibold text-sm">{home.label}</span>
+          <span className="font-semibold text-base">{home.label}</span>
         </button>
         {setupLine && (
-          <button onClick={() => setDrawer(true)} aria-label="Change the question type, level and options" className="min-w-0 flex items-center gap-1 px-2 py-2 -my-2 text-[13px] font-medium text-slate-500 active:text-slate-900">
+          <button onClick={() => setDrawer(true)} aria-label="Change the question type, level and options" className="min-w-0 flex items-center gap-1 px-2 py-2 -my-2 text-[13px] font-medium text-blue-100 active:text-white">
             <span className="truncate">{setupLine}</span><ChevronDown size={14} className="shrink-0" />
           </button>
         )}
         <div className="relative shrink-0">
-          <button onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close the menu" : "Open the menu"} aria-expanded={menuOpen} className="text-slate-500 hover:text-slate-900 p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg transition-colors">
+          <button onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close the menu" : "Open the menu"} aria-expanded={menuOpen} className="text-white hover:bg-blue-800 p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg transition-colors">
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
           {menuOpen && <MenuDropdown onClose={() => setMenuOpen(false)} onOpenInfo={() => setInfoOpen(true)} keeper={isPhone ? undefined : keeper} printables={isPhone ? [] : [

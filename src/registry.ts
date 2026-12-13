@@ -196,6 +196,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: 'Workshop',
     subject: 'Classroom',
     tools: [
+      { id: 'studio-lab', path: '/studio-lab', name: 'Studio Lab', description: 'The exam question template, designed on its own outside the Decision shell, running on real Linear Programming exam questions', enabled: false, load: () => import('./tools/TeacherTools/StudioLab') },
       { id: 'tool-shell', path: '/tool-shell', name: 'Tool Shell', description: 'A tool shell for developing new tools', enabled: false, load: () => import('./tools/TeacherTools/ToolShell') },
       { id: 'skills', path: '/skills', name: 'Skill Library', description: 'Browse every core skill taught through short slide sequences — the drill-downs linked from worked-example steps', enabled: false, load: () => import('./tools/TeacherTools/SkillLibrary') },
       { id: 'techniques', path: '/techniques', name: 'Technique Library', description: 'Browse the reusable pedagogical working-step blocks (the engine behind natural worked examples), rendered on sample inputs', enabled: false, load: () => import('./tools/TeacherTools/TechniqueLibrary') },

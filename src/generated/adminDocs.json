@@ -5905,6 +5905,14 @@
     }
    ]
   },
+  "studio-lab": {
+   "changes": [
+    {
+     "date": "2026-12-13",
+     "title": "Studio Lab: a fresh template for exam questions, outside the Decision shell"
+    }
+   ]
+  },
   "tool-shell": {
    "purpose": "TODO: what this tool is for, in one or two plain sentences.",
    "subTools": [
