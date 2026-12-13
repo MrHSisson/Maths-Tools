@@ -549,19 +549,11 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
           <div className="flex-1 min-w-0 text-center leading-tight">
             <div className="text-white font-semibold text-[15px] truncate">{config.pageTitle}</div>
             {started && !chooser && (
-              // breadcrumb: each part reopens the start screen where it was chosen
-              <div className="flex items-center justify-center gap-1 text-[12px] text-blue-200 whitespace-nowrap overflow-hidden">
-                {[
-                  ...topOptions.map((o, i) => ({ label: o.choices.find((c) => c.value === options[o.key])?.label ?? o.label, onClick: () => { setLaunchIdx(i); setStarted(false); } })),
-                  ...(tabs.length > 1 ? [{ label: tabs.find((t) => t.key === subTool)?.label ?? "", onClick: () => { setLaunchIdx(topOptions.length); setStarted(false); } }] : []),
-                  ...(hasLevels ? [{ label: `L${level}`, onClick: () => setDrawer(true) }] : []),
-                ].filter((c) => c.label).map((c, i) => (
-                  <span key={c.label + i} className="flex items-center gap-1 min-w-0">
-                    {i > 0 && <span className="text-blue-400">›</span>}
-                    <button onClick={c.onClick} className="py-3.5 -my-3.5 underline decoration-blue-400/60 underline-offset-2 truncate active:text-white">{c.label}</button>
-                  </span>
-                ))}
-              </div>
+              // the setup in one quiet line: tapping it reopens the options sheet (question type, level, options)
+              <button onClick={() => setDrawer(true)} aria-label="Change the question type, level and options" className="mx-auto flex max-w-full items-center gap-1 py-2 -my-2 text-[12px] text-blue-200 active:text-white">
+                <span className="truncate">{[...topOptions.map((o) => o.choices.find((c) => c.value === options[o.key])?.label ?? ""), tabs.length > 1 ? tabs.find((t) => t.key === subTool)?.label ?? "" : "", hasLevels ? `L${level}` : ""].filter(Boolean).join(" · ")}</span>
+                <ChevronDown size={13} className="shrink-0" />
+              </button>
             )}
           </div>
         )}
@@ -906,7 +898,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
   );
 
   // an honest nudge: these tools are made for a bigger screen
-  const phoneNote = <p className="text-center text-xs text-slate-500 leading-snug px-3 pt-1">Works best on a tablet or laptop. Some features aren't available on a phone.</p>;
+  const phoneNote = <p className="text-center text-[11px] text-slate-400 leading-snug px-3 pt-1">Best on a tablet or laptop.</p>;
   // the phone's open page: the question as plain text, then (on request) the whole solution, scrolling: no cards, no stepper
   const examplePhoneSolution = (
     <div className="flex flex-col gap-5 px-1 pb-6">
@@ -921,9 +913,9 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
     // The table and the graph share the stage (a switch, automatic when a step builds the table).
     <div className={`flex flex-col gap-2.5 p-3 ${atQuestion ? "" : "h-full"}`}>
       {atQuestion
-        ? <div className="text-center font-semibold text-gray-900 leading-snug shrink-0 text-xl py-1"><InlineMath text={problem.prompt} /></div>
+        ? <div className="text-left font-medium text-gray-900 leading-relaxed shrink-0 text-lg py-1"><InlineMath text={problem.prompt} /></div>
         : <button type="button" onClick={() => setPromptOpen((o) => !o)} aria-expanded={promptOpen}
-            className={`text-center font-semibold text-gray-900 leading-snug shrink-0 text-sm ${promptOpen ? "" : "line-clamp-2"}`}><InlineMath text={problem.prompt} /></button>}
+            className={`text-left font-medium text-gray-900 leading-snug shrink-0 text-sm ${promptOpen ? "" : "line-clamp-2"}`}><InlineMath text={problem.prompt} /></button>}
       {showMatrix && (
         <div className="flex rounded-lg border border-gray-300 overflow-hidden self-center text-sm font-bold shrink-0">
           {(["graph", "table"] as const).map((t) => (
@@ -1075,15 +1067,17 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
           {navBar}
           <RotateHint show={isTablet && layout.portrait} />
           <div className="min-h-screen px-4 pt-6 pb-10" style={{ backgroundColor: PAGE_BG }}>
-            <div className={`${isTablet ? "max-w-xl" : "max-w-md"} mx-auto flex flex-col gap-3`}>
+            <div className={`${isTablet ? "max-w-xl" : "max-w-md"} mx-auto flex flex-col gap-2`}>
               {launchIdx > 0 && <button onClick={() => setLaunchIdx(launchIdx - 1)} className="self-start text-sm font-semibold text-blue-900 mb-1">‹ Back</button>}
-              <h2 className="text-xl font-semibold text-slate-900 mb-1">{st.title}</h2>
+              <h2 className="text-lg font-semibold text-slate-900 mb-1">{st.title}</h2>
+              <div className="overflow-hidden rounded-xl border border-slate-200 bg-white divide-y divide-slate-100">
               {st.choices.map((c) => (
                 <button key={c.value} onClick={() => { st.pick(c.value); if (launchIdx + 1 >= launchSteps.length) setStarted(true); else setLaunchIdx(launchIdx + 1); }}
-                  className="flex items-center justify-between text-left bg-white rounded-2xl border border-slate-300 shadow-card px-5 py-4 font-semibold text-slate-900 text-base active:bg-slate-50">
-                  {c.label}<span className="text-slate-300 text-xl">›</span>
+                  className="flex w-full items-center justify-between text-left px-4 py-3.5 font-medium text-slate-900 text-[15px] active:bg-slate-50">
+                  {c.label}<span className="text-slate-300 text-lg">›</span>
                 </button>
               ))}
+              </div>
             </div>
           </div>
         </div>
@@ -1176,7 +1170,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
               </div>
             )}
             <div className={`fixed bottom-0 inset-x-0 z-40 bg-white px-3 flex gap-2 ${atQuestion ? "pt-2 border-t border-slate-200" : "pt-1"}`} style={{ ...(isTablet ? BAR_INSET : {}), paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))", height: "calc(3.75rem + env(safe-area-inset-bottom))", boxShadow: atQuestion ? "0 -4px 16px rgba(0,0,0,0.06)" : "none" }}>
-              <button onClick={() => setDrawer(true)} aria-label="Options" className={`${isTablet ? "px-5 gap-2 font-semibold" : "w-14"} h-12 shrink-0 bg-white border border-slate-200 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-50`}><SlidersHorizontal size={20} />{isTablet && "Options"}</button>
+              <button onClick={() => setDrawer(true)} aria-label="Options" className={`${isTablet ? "px-5 gap-2 font-semibold" : "w-14"} h-12 shrink-0 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-100`}><SlidersHorizontal size={20} />{isTablet && "Options"}</button>
               {problem.exam ? (
                 // an exam-style question reveals its answers part by part inside the question, so the bar just offers the next question
                 <>
@@ -1187,7 +1181,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
                 <>
                   <button onClick={() => jump(atQuestion ? 0 : -1)} className="flex-1 h-12 bg-blue-900 text-white rounded-xl font-semibold text-base flex items-center justify-center gap-2 active:bg-blue-800"><Eye size={18} /> {atQuestion ? "Show working" : "Hide working"}</button>
                   {!isPhone && <PinButton keeper={savedUi} size="phone" />}
-                  <button onClick={() => newQuestion()} aria-label="New question" title="New question" className={`${isTablet ? "px-5 gap-2 font-semibold" : "w-14"} h-12 shrink-0 bg-white border border-slate-200 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-50`}><RefreshCw size={20} />{isTablet && "New"}</button>
+                  <button onClick={() => newQuestion()} aria-label="New question" title="New question" className={`${isTablet ? "px-5 gap-2 font-semibold" : "w-14"} h-12 shrink-0 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-100`}><RefreshCw size={20} />{isTablet && "New"}</button>
                 </>
               )}
             </div>
