@@ -7,6 +7,7 @@ Strand: Maths
 - **Shared library:** `gameMixed.ts` with exact fractions, checked on 20,000 random tables against an independent grid search. DF5 in the Decision spec now maps to the three tabs.
 - **Old Mixed Strategies tool retired**, with its unused `_matrix` field.
 - Glossary: Mixed strategy, Expected pay-off.
+- **Question popup shows the pay-off table:** the large question popup of all four game tools now draws the question's table under the words (`GameStageFigure`).
 
 Agent: Claude Code
 Notes: Brief `specs/game-mixed.md` marked implemented, with an As built section. Not checked on a tablet yet.

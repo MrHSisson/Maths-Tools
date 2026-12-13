@@ -1,5 +1,5 @@
 import { DecisionShell, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
-import GameCanvas, { GameSolution } from "../../shared/decision/GameWorking";
+import GameCanvas, { GameSolution, GameStageFigure } from "../../shared/decision/GameWorking";
 import { genMix2, genMixGraph, genMixReduce } from "../../shared/decision/gameMixedGenerate";
 import type { GameQuestion } from "../../shared/decision/gameGenerate";
 import { solveGame } from "../../shared/decision/gameSolve";
@@ -52,6 +52,7 @@ export default function App() {
         levelInfo: true,
         hideMatrix: true,
         noSandbox: true,
+        questionStage: { hasFigure: (p) => !!p.game, figure: (p) => <GameStageFigure p={p} /> },
         levelLabels: {
           gtMix2: [
             "Given a mix, find the expected pay-off against each of the opponent's choices",

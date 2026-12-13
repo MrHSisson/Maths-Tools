@@ -1,5 +1,5 @@
 import { DecisionShell, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
-import GameCanvas, { GameSolution } from "../../shared/decision/GameWorking";
+import GameCanvas, { GameSolution, GameStageFigure } from "../../shared/decision/GameWorking";
 import { genPure, type GameQuestion } from "../../shared/decision/gameGenerate";
 import { solveGame } from "../../shared/decision/gameSolve";
 import { mathProblem } from "../../shared/decision/gameSteps";
@@ -51,6 +51,7 @@ export default function App() {
         levelInfo: true,
         hideMatrix: true,
         noSandbox: true,
+        questionStage: { hasFigure: (p) => !!p.game, figure: (p) => <GameStageFigure p={p} /> },
         levelLabels: {
           gtPlaySafe: [
             "A 2×2 or 2×3 table with one clear play-safe strategy for each player",

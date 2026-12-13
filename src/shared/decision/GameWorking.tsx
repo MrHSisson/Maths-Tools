@@ -125,3 +125,9 @@ export function GameSolution({ p, steps }: { p: DecisionProblem; steps: SolveSte
     </div>
   );
 }
+
+/** the question's own tables, flowing under the question in the large question popup (the pay-off table the question is about) */
+export function GameStageFigure({ p }: { p: DecisionProblem }) {
+  if (!p.game) return null;
+  return <div style={{ fontSize: 22, color: INK, display: "flex", justifyContent: "center" }}><Page p={p} v={undefined} /></div>;
+}

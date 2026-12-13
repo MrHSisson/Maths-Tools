@@ -1,5 +1,5 @@
 import { DecisionShell, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
-import GameCanvas, { GameSolution } from "../../shared/decision/GameWorking";
+import GameCanvas, { GameSolution, GameStageFigure } from "../../shared/decision/GameWorking";
 import { genBuild, genRead, type GameQuestion } from "../../shared/decision/gameGenerate";
 import { solveGame } from "../../shared/decision/gameSolve";
 import { mathProblem } from "../../shared/decision/gameSteps";
@@ -50,6 +50,7 @@ export default function App() {
         levelInfo: true,
         hideMatrix: true,
         noSandbox: true,
+        questionStage: { hasFigure: (p) => !!p.game, figure: (p) => <GameStageFigure p={p} /> },
         levelLabels: {
           gtRead: ["A pay-off in a 2×2 or 2×3 table", "Best replies and the least a strategy guarantees, in 3×3 and 3×4 tables", "Named players, and which strategies guarantee at least a number"],
           gtBuild: ["A 2×2 table from a number game, a shared total or the other player's pay-offs", "Three or four strategies, a cycle of moves such as rock, paper, scissors, named players and up to a 4×4 table"],
