@@ -24,7 +24,14 @@ export function GeneratorDialog({ start, brief, onApply, onClose }: { start: Gen
   const [loading, setLoading] = useState(true);
   const [previewWidth, setPreviewWidth] = useState(480);
   const preset = draft.kind === "practice" ? draft.generator! : draft.preset;
-  const patch = (p: Partial<GeneratorElement>) => setDraft((d) => ({ ...d, ...p } as GeneratorElement));
+  const edited = useRef(false);
+  const patch = (p: Partial<GeneratorElement>) => {
+    edited.current = true;
+    setDraft(d => ({ ...d, ...p } as GeneratorElement));
+  };
+  const cancel = () => {
+    if (!edited.current || window.confirm("Discard your changes to the generator settings?")) onClose();
+  };
   const setPreset = (p: GeneratorPreset) => patch(draft.kind === "practice" ? { generator: p } : { preset: p });
 
   useEffect(() => {
@@ -65,13 +72,13 @@ export function GeneratorDialog({ start, brief, onApply, onClose }: { start: Gen
     : { ...draft, kind: "generator", preset, seed: "seed" in draft ? draft.seed : 1, x: 80, y: 60, w: 1440, h: 780 };
 
   return (
-    <dialog ref={dialog} aria-labelledby="generator-title" onCancel={(e) => { e.preventDefault(); onClose(); }}
-      onClick={(e) => { if (e.target === e.currentTarget) { const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) onClose(); } }}
+    <dialog ref={dialog} aria-labelledby="generator-title" onCancel={(e) => { e.preventDefault(); cancel(); }}
+      onClick={(e) => { if (e.target === e.currentTarget) { const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) cancel(); } }}
       className="m-auto max-h-[94dvh] w-[calc(100%_-_2rem)] max-w-6xl overflow-hidden rounded-2xl border border-slate-300 bg-[#f8f9fb] p-0 text-slate-900 shadow-lift backdrop:bg-slate-900/40">
       <div className="flex max-h-[94dvh] flex-col">
         <header className="flex shrink-0 items-start gap-4 border-b border-slate-200 bg-white px-5 py-4 sm:px-6">
           <div><h2 id="generator-title" className="text-2xl font-semibold">Configure generator</h2><p className="mt-1 text-sm text-slate-500">{draft.kind === "worksheet" ? "Build a book activity for this slide." : draft.kind === "practice" ? "Choose what comes after the hand-picked questions." : "Choose the questions this slide will generate."}</p></div>
-          <button onClick={onClose} aria-label="Close generator configuration" className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-xl hover:bg-slate-100"><X size={20} /></button>
+          <button onClick={cancel} aria-label="Close generator configuration" className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-xl hover:bg-slate-100"><X size={20} /></button>
         </header>
         <div className="grid min-h-0 overflow-y-auto lg:grid-cols-2">
           <div className="space-y-6 bg-white p-5 sm:p-6">
@@ -114,7 +121,7 @@ export function GeneratorDialog({ start, brief, onApply, onClose }: { start: Gen
           </aside>
         </div>
         <footer className="flex shrink-0 justify-end gap-3 border-t border-slate-200 bg-white px-5 py-4 sm:px-6">
-          <button className="min-h-11 rounded-xl px-4 text-sm font-semibold text-slate-600 hover:bg-slate-100" onClick={onClose}>Cancel</button>
+          <button className="min-h-11 rounded-xl px-4 text-sm font-semibold text-slate-600 hover:bg-slate-100" onClick={cancel}>Cancel</button>
           <button disabled={loading || !cfg} onClick={() => onApply(draft)} className="min-h-11 rounded-xl bg-blue-900 px-5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-40">Apply to slide</button>
         </footer>
       </div>

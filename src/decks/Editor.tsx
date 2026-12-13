@@ -112,7 +112,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const [printSlidesOpen, setPrintSlidesOpen] = useState(false);
   const [versionsOpen, setVersionsOpen] = useState(false);
   const [depthSwap, setDepthSwap] = useState<string | null>(null);            // the Depth card being changed                  // File → Worksheets
-  const [question, setQuestion] = useState<{ id: string; items: CuratedQuestion[]; grid: boolean; sheet?: boolean } | null>(null);
+  const [question, setQuestion] = useState<{ id: string; items: CuratedQuestion[]; grid: boolean; initialId?: string; sheet?: boolean } | null>(null);
   const [equation, setEquation] = useState<{ mode: "new" | "edit" | "insert"; id?: string; latex: string } | null>(null);
   const [generator, setGenerator] = useState<GeneratorElement | null>(null);
   const [bankVersion, setBankVersion] = useState(0);
@@ -243,11 +243,20 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const patchEl = (d: DeckDef, id: string, patch: Partial<DeckElement>): DeckDef => ({ ...d, slides: d.slides.map((s) => s.els.some((e) => e.id === id) ? { ...s, els: s.els.map((e) => e.id === id ? ({ ...e, ...patch } as DeckElement) : e) } : s) });
   const setEl = (id: string, patch: Partial<DeckElement>) => apply((d) => patchEl(d, id, patch));
   const addEls = (els: DeckElement[]) => { setSlide((s) => ({ ...s, els: [...s.els, ...els] })); setSel(els.map((e) => e.id)); const g = els.find((e) => e.kind === "generator" || e.kind === "worksheet"); if (g) setGenerator(g as GeneratorElement); };
-  const openQuestions = async (el: DeckElement) => {
+  const openQuestions = async (el: DeckElement, point?: { clientX: number; clientY: number }) => {
     stopEditing();
     if (el.kind === "worksheet" && el.authored) setQuestion({ id: el.id, items: el.authored, grid: false, sheet: true });
     else if (el.kind === "questions") setQuestion({ id: el.id, items: el.items, grid: false });
-    else if (el.kind === "grid") setQuestion({ id: el.id, items: legacyItems(el, bankQuestion), grid: true });
+    else if (el.kind === "grid") {
+      const items = legacyItems(el, bankQuestion);
+      const grid = point && Array.from(canvasRef.current?.querySelectorAll<HTMLElement>("[data-question-grid]") ?? [])
+        .find(node => node.dataset.questionGrid === el.id);
+      const index = grid && point ? Array.from(grid.children).findIndex(cell => {
+        const { left, right, top, bottom } = cell.getBoundingClientRect();
+        return point.clientX >= left && point.clientX < right && point.clientY >= top && point.clientY < bottom;
+      }) : -1;
+      setQuestion({ id: el.id, items, grid: true, initialId: items[index]?.id });
+    }
     else if (el.kind === "depth") {
       // a Depth card from the bank becomes this deck's own copy (same slide, same design), so its wording can be tweaked; the bank is not touched
       const item = (await loadDepthItems(el.tool)).find((i) => i.id === el.item);
@@ -1313,7 +1322,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
                       setContext({ x: e.clientX, y: e.clientY });
                     }}
                     onPointerDown={(e) => pressElement(e, el)}
-                    onDoubleClick={(e) => { if (el.groupId) return; if (el.kind === "text") startEditing(el.id, false, e); else if (el.kind === "maths") setEquation({ mode: "edit", id: el.id, latex: el.latex }); else if (el.kind === "worksheet" && el.authored) void openQuestions(el); else if (el.kind === "generator" || el.kind === "worksheet") setGenerator(el); else if (["questions", "practice", "depth", "grid"].includes(el.kind)) void openQuestions(el); }}
+                    onDoubleClick={(e) => { if (el.groupId) return; if (el.kind === "text") startEditing(el.id, false, e); else if (el.kind === "maths") setEquation({ mode: "edit", id: el.id, latex: el.latex }); else if (el.kind === "worksheet" && el.authored) void openQuestions(el); else if (el.kind === "generator" || el.kind === "worksheet") setGenerator(el); else if (["questions", "practice", "depth", "grid"].includes(el.kind)) void openQuestions(el, e); }}
                     style={{ position: "absolute", left: b.x - pad, top: b.y - pad, width: b.w + pad * 2, height: b.h + pad * 2, cursor: painter ? painter.kind === el.kind ? "copy" : "not-allowed" : el.kind === "text" ? "text" : el.positionLocked ? "default" : "move",
                       outline: picked ? `${2 / scale}px solid #2563eb` : issueIds.has(el.id) ? `${2 / scale}px dashed #d97706` : undefined, outlineOffset: 2 / scale }}
                     className={picked ? "" : "hover:outline hover:outline-1 hover:outline-blue-300"}>
@@ -1444,7 +1453,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
       {question && <QuestionWorkspace context={{ title: slide.title, brief: slide.brief }} identity={`${deck.title} / ${slide.id}`} mode={slide.family === "depth" ? "depth" : "skill"} display={(() => { const el = slide.els.find((e) => e.id === question.id); return el?.kind === "questions" ? { presentation: el.presentation, visualiser: el.visualiser } : {}; })()} start={question.items} tool={deck.tool ?? "estimation"} draftKey={`${deck.id}:${question.id}`} onWorksheet={!question.sheet && pinnedSheets(deck).length < MAX_PINNED ? (items, title) => {
         const next = authoredSheetSlide(uid(deck.id), title, items);
         stopEditing(); apply(d => ({ ...d, slides: [...d.slides.slice(0, si + 1), next, ...d.slides.slice(si + 1)] })); setSi(si + 1); setSel([]);
-      } : undefined} grid={question.grid} onClose={() => setQuestion(null)} onApply={(items, context, display) => {
+      } : undefined} initialId={question.initialId} grid={question.grid} onClose={() => setQuestion(null)} onApply={(items, context, display) => {
         setSlide((s) => ({ ...s, title: context.title, brief: context.brief?.trim() ? context.brief : undefined, els: s.els.map((e) => e.id === question.id ? (e.kind === "worksheet" && e.authored ? { ...e, authored: items, count: items.length, pin: e.pin ? { ...e.pin, title: context.title } : undefined } : e.kind === "depth" ? { id: e.id, kind: "questions", x: e.x, y: e.y, w: e.w, h: e.h, ...(e.step ? { step: e.step } : {}), presentation: "full", visualiser: false, items } as DeckElement : ({ ...e, ...(question.grid ? { items, bank: [] } : { kind: "questions", items, ...display }) } as DeckElement)) : e.kind === "text" && e.text === s.title ? { ...e, text: context.title } : e) }));
       }} />}
       {equation && (

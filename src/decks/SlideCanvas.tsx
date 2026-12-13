@@ -746,7 +746,7 @@ function GridEl({ el, live }: { el: Extract<DeckElement, { kind: "grid" }>; live
       {/* a question that is one short instruction and one line of maths is set like a generated one (the maths large, the instruction small),
           and when every question opens with the same instruction it is said once above the set */}
       {sharedInstruction && <div style={{ fontSize: 40, color: "#64748b", marginBottom: 8 }}><InlineMath text={sharedInstruction} /></div>}
-      <div ref={gridRef} style={bookGridStyle(el.cols)}>
+      <div ref={gridRef} data-question-grid={el.id} style={bookGridStyle(el.cols)}>
         {qs.map((q, i) => (
           <BookCell key={q.id} centre={el.align === "center"} num={i + 1} qSize={size * Q_SCALE} answerSize={answerSize} up={(answers || forceAnswers) !== flips.has(q.id)}
             onHold={live ? (e) => tap(e, q.id) : undefined} onNumber={live ? () => setFlips((f) => { const n = new Set(f); if (n.has(q.id)) n.delete(q.id); else n.add(q.id); return n; }) : undefined} title={live ? "Press the number to flip between the question and its answer" : undefined}
