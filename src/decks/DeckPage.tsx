@@ -1,3 +1,4 @@
+import { MobileDeck } from "./MobileDeck";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Navigate, useNavigate, useParams, useSearchParams, Link } from "react-router-dom";
 import { ArrowLeft, ChevronLeft, ChevronRight, FileText, ListOrdered, Maximize, Pencil, Printer, Smartphone } from "lucide-react";
@@ -101,7 +102,7 @@ function Library() {
 
 interface PlayerProps { deck: DeckDef; onEdit?: (index: number) => void; badge?: string; backTo?: string }
 
-/** The turned-on-its-side player and the start card before it. A phone only previews a deck: it has no editing, opens straight into the full-screen show
+/** The turned-on-its-side player and the start card before it. The phone player opens straight into the full-screen show
  *  after one tap (which is also what lets the browser go full screen and turn to landscape), and swipes from slide to slide. */
 function Player(props: PlayerProps) {
   const phone = usePhoneDevice();
@@ -137,7 +138,7 @@ function PhoneStart({ deck, backTo, onStart }: { deck: DeckDef; backTo: string; 
 function PlayerShow({ deck, onEdit, badge, backTo, phone }: PlayerProps & { phone: boolean }) {
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
-  const canEdit = !!onEdit && !phone;       // a phone only previews a deck
+  const canEdit = !!onEdit && !phone;       // the phone player is read-only
   const total = deck.slides.length;
   const raw = Number(params.get("s") ?? 1);
   const index = Math.min(total - 1, Math.max(0, (Number.isFinite(raw) ? raw : 1) - 1));
@@ -409,7 +410,7 @@ function PlayerShow({ deck, onEdit, badge, backTo, phone }: PlayerProps & { phon
 /** The longest the first open waits for the shared copy before using the device's. */
 const LIVE_WAIT_MS = 4000;
 
-function DeckView({ id }: { id: string }) {
+function DeckView({ id, organise }: { id: string; organise: boolean }) {
   const [params, setParams] = useSearchParams();
   const editing = params.get("edit") === "1";
   const [deck, setDeck] = useState(() => loadDeck(id));
@@ -423,11 +424,12 @@ function DeckView({ id }: { id: string }) {
     void syncFromCloud(id).catch(() => false).then(() => { window.clearTimeout(stop); if (on) { setDeck(loadDeck(id)); setLoaded(id); } });
     return () => { on = false; window.clearTimeout(stop); };
   }, [id]);
-  useEffect(() => { setDeck(loadDeck(id)); }, [id, editing]);
+  useEffect(() => { setDeck(loadDeck(id)); }, [id, editing, organise]);
   // a newer copy saved on another device replaces this one when leaving the editor (not while editing, so nothing is pulled from under the teacher)
-  useEffect(() => { if (!editing && loaded === id) void syncFromCloud(id).then((changed) => { if (changed) setDeck(loadDeck(id)); }); }, [id, editing]); // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: re-sync on leaving the editor, not when the first load finishes
+  useEffect(() => { if (!editing && !organise && loaded === id) void syncFromCloud(id).then((changed) => { if (changed) setDeck(loadDeck(id)); }); }, [id, editing, organise]); // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: re-sync on leaving the editor, not when the first load finishes
   if (loaded !== id) return <div className="flex min-h-screen items-center justify-center" style={{ background: DECK_PAGE }}><p className="font-medium text-slate-500" role="status">Loading the latest copy…</p></div>;
   if (!deck) return <div className="p-8"><Link to="/deck-gallery" className="font-semibold text-blue-900">← No such deck. See all decks</Link></div>;
+  if (organise) return <MobileDeck start={deck} />;
   if (editing) return <Editor start={deck} startIndex={Math.max(0, (Number.isFinite(s) ? s : 1) - 1)} onPresent={(d, i) => { setDeck(d); clearInk(); setParams({ s: String(i + 1) }); }} />;
   return <Player deck={deck} badge="Working copy" onEdit={(i) => { clearInk(); setParams({ s: String(i + 1), edit: "1" }); }} />;
 }
@@ -457,12 +459,12 @@ export default function DeckPage() {
   const phone = usePhoneDevice();
   useEffect(() => { document.title = id === "library" ? "Slide library · Maths Tools" : id ? `${loadDeck(id)?.title ?? "Deck"} · Maths Tools` : "Deck editor · Maths Tools"; }, [id]);
   // The deck list, the slide library and the editor need the admin password; the player shows the published copy to everyone else.
-  // a phone only previews a deck: no deck list, slide library or editor, and no Edit
+  // Phones use a dedicated organiser. Never mount the desktop editor or library.
   if (phone && id === "library") return <Navigate to="/deck-gallery" replace />;
   if (phone && params.get("edit") === "1") { const q = new URLSearchParams(params); q.delete("edit"); return <Navigate to={`/decks/${id}${q.toString() ? `?${q}` : ""}`} replace />; }
   if (!id) return <Navigate to="/deck-gallery" replace />;   // the deck list is the Decks page: one page, with the editing controls when signed in
   if (id === "library") return <AdminGate what="slide library"><Library /></AdminGate>;
   if (params.get("edit") === "1" && !admin) return <AdminGate what="deck editor"><></></AdminGate>;
   if (!admin || params.has("published")) return <PublishedView key={id} id={id} />;
-  return <DeckView key={id} id={id} />;
+  return <DeckView key={id} id={id} organise={phone && params.get("organise") === "1"} />;
 }

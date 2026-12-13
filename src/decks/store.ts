@@ -3,7 +3,7 @@
 // (syncFromCloud). Every read is guarded, so a private window or full storage just means nothing is kept here.
 import { mergeDecks, sameDeck } from "../../api/_deckMerge";
 import type { DeckIndexEntry } from "../../api/_decks";
-import { fetchDeck, fetchIndex, pushDeck, pushRemoveDeck, setSyncHandler } from "./cloud";
+import { fetchDeck, fetchIndex, pushDeck, pushDeckNow, pushRemoveDeck, setSyncHandler } from "./cloud";
 import { BANK } from "./index";
 import { normaliseDeck } from "./normalise";
 import type { LibraryQuestion, DeckDef, Pitch, Slide } from "./types";
@@ -94,13 +94,25 @@ setSyncHandler(({ sent, merged }) => {
   write(DECK_KEY(sent.id), local && !sameDeck(local as never, sent as never) ? { ...mergeIn(sent, local, merged), updatedAt: merged.updatedAt } : merged);
 });
 
+function keepWorkingCopy(stamped: DeckDef, share: boolean) {
+  const ok = write(DECK_KEY(stamped.id), stamped);
+  if (ok) touch(stamped.id);
+  if (ok && share) autoVersion(stamped);
+  if (ok && !read<string[]>(MINE_KEY, []).includes(stamped.id)) write(MINE_KEY, [...read<string[]>(MINE_KEY, []), stamped.id]);
+  return ok;
+}
+
+export async function saveMobileDeck(deck: DeckDef) {
+  const stamped = { ...deck, updatedAt: new Date().toISOString() };
+  const base = deckBase(deck.id);
+  if (!keepWorkingCopy(stamped, true)) return "full";
+  return await pushDeckNow(stamped, base) ? "shared" : "local";
+}
+
 /** Keeps the deck on this device; `share` (the default) also sends it to the teacher's other devices. */
 export const saveDeck = (deck: DeckDef, share = true): boolean => {
   const stamped = share ? { ...deck, updatedAt: new Date().toISOString() } : deck;
-  const ok = write(DECK_KEY(deck.id), stamped);
-  if (ok) touch(deck.id);
-  if (ok && share) autoVersion(stamped);
-  if (ok && !read<string[]>(MINE_KEY, []).includes(deck.id)) write(MINE_KEY, [...read<string[]>(MINE_KEY, []), deck.id]);
+  const ok = keepWorkingCopy(stamped, share);
   if (share) {
     const base = deckBase(deck.id);
     if (!base || !sameDeck(base as never, stamped as never)) pushDeck(stamped, base);     // nothing new relative to the shared copy: nothing to send

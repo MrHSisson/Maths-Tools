@@ -9,7 +9,7 @@ import FolderView from './FolderView';
 
 /** The one Decks page's list (/deck-gallery), for everyone. Signed out: the published decks in the topic folders, read-only, and nothing else. Signed in (the same
  *  password and switch as Developing tools): **By class** (the default) and **By topic**, both file explorers over every deck, plus New deck, the Slide library
- *  and a check for decks changed elsewhere. A phone signed in browses the same folders but only previews a deck, so it never shows the editing controls. */
+ *  and a check for decks changed elsewhere. A phone signed in browses the same folders but can organise working copies without opening the desktop editor. */
 export default function DecksTab() {
   const unlocked = useDevMode();
   const phone = usePhoneDevice();
@@ -24,9 +24,9 @@ export default function DecksTab() {
   }
   return (
     <>
-      <Toolbar viewOnly={phone} />
+      {!phone && <Toolbar />}
       <ViewSwitch view={view} onChange={setView} />
-      <FolderView key={view} tree={view} canEdit={!phone} />
+      <FolderView key={view} tree={view} canEdit mobile={phone} />
     </>
   );
 }
@@ -48,7 +48,7 @@ function ViewSwitch({ view, onChange }: { view: View; onChange: (v: View) => voi
 }
 
 /** New deck, the Slide library and a look for decks changed on another device or by Claude (nothing checks in the background: it would keep the database awake). */
-function Toolbar({ viewOnly }: { viewOnly: boolean }) {
+function Toolbar() {
   const navigate = useNavigate();
   const [checking, setChecking] = useState<string | null>(null);
   const check = async () => {
@@ -69,8 +69,8 @@ function Toolbar({ viewOnly }: { viewOnly: boolean }) {
       <Heading inline>Decks</Heading>
       {checking && <span className="ml-auto text-sm text-slate-500" role="status">{checking}</span>}
       <button onClick={() => void check()} disabled={checking === 'Checking…'} title="Look for decks changed on another device or by Claude" className={`${checking ? '' : 'ml-auto '}${button} disabled:opacity-60`}>Check for changes</button>
-      {!viewOnly && <Link to="/decks/library" className={button}>Slide library</Link>}
-      {!viewOnly && (<button onClick={create} className="inline-flex items-center gap-1 rounded-xl bg-blue-900 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-800"><Plus size={16} />New deck</button>)}
+      <Link to="/decks/library" className={button}>Slide library</Link>
+      <button onClick={create} className="inline-flex items-center gap-1 rounded-xl bg-blue-900 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-800"><Plus size={16} />New deck</button>
     </div>
   );
 }

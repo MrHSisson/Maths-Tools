@@ -45,7 +45,7 @@ const subscribeView = (cb: () => void): (() => void) => {
 export const useViewOverride = (): ViewOverride => useSyncExternalStore(subscribeView, getViewOverride, () => null);
 
 // ── Is this a phone? `useLayoutMode()` calls a phone held sideways a tablet (it is more than 640px wide), but some things belong to the device,
-// not the window: a phone only previews a deck, whichever way it is held. So a phone is a touch-first screen whose shorter side is at most 600px
+// not the window: a phone keeps the lightweight deck organiser, whichever way it is held. So a phone is a touch-first screen whose shorter side is at most 600px
 // (an iPad mini is 744). A narrow browser window on a laptop is not a phone: it keeps everything. "View as" overrides it, so Mobile counts as a
 // phone and Tablet or Desktop do not.
 const PHONE_SCREEN_MAX = 600;
