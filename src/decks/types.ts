@@ -94,7 +94,8 @@ export interface GeneratorPreset {
 /** Every element is a box: `x, y` its top-left and `w, h` its size, in canvas units. A line runs from (x, y) to
  *  (x + w, y + h), so its `w` / `h` may be negative. `step` is the click it appears on when presenting (0 or absent:
  *  with the slide; 1: the first press of Next; …), for a slide with a fixed click order such as the split discussion. */
-interface Box { id: string; x: number; y: number; w: number; h: number; step?: number }
+interface Box { id: string; x: number; y: number; w: number; h: number; step?: number;
+  /** The click it goes away on (a highlight that follows the working): shown for `step` up to, not including, `hideAt`. Not drawn in print. */ hideAt?: number }
 
 type TextAlign = "left" | "center" | "right";
 export type DeckElement = Box & (

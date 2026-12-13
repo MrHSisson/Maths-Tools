@@ -27,7 +27,7 @@ The menu a lesson plan is built from. The visual version is the Slide library (`
 | Quickfire block · Retrieval starter · Exit ticket | Several short questions at once, answers on demand |
 | Depth card | A diagnostic question with the Depth characters (full slide) |
 | Split discussion | Prompt, then key point, then question, then answer, one click each |
-| Blank | Anything else: text, maths, shapes, arrows, pictures (paste or drop in) |
+| Blank | Anything else: text, maths, shapes, arrows, pictures (paste or drop in); any element can appear on a click and, with `hideAt`, go away on a later one (a highlight that follows the working) |
 
 **Not yet:** the other pictures (place value table, algebra tiles, counters) as slide elements, a timer, match-up and sort. Until then, paste an image.
 
