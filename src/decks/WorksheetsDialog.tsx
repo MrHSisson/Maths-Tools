@@ -1,4 +1,4 @@
-import { fromBook, fromDeck } from "../worksheets/model";
+import { fromBook, fromDeck, sharingSheet } from "../worksheets/model";
 import { useEffect, useState } from "react";
 import { FileText, Plus, Printer, RefreshCw, X } from "lucide-react";
 import type { PrintMode } from "../shared";
@@ -77,6 +77,7 @@ export function WorksheetsDialog({ deck, onClose, onPatch, onGo, onAdd }: {
   }, [onClose]);
   const sheets = pinnedSheets(deck);
   const draft = fromDeck(deck);
+  const bars = sharingSheet(deck);
   const print = usePrint((id, patch) => { onPatch(id, patch); tick((n) => n + 1); });
   return (
     <div className="fixed inset-0 z-[2600] flex items-center justify-center bg-slate-900/30 p-4" onPointerDown={onClose}>
@@ -102,11 +103,11 @@ export function WorksheetsDialog({ deck, onClose, onPatch, onGo, onAdd }: {
             </div>
           </div>
         ))}
-        {draft.items.length > 0 && draft.items.length <= 200 && <button className={small} onClick={() => {
+        {[draft,bars].map(copy => copy.items.length > 0 && copy.items.length <= 200 && <button key={copy===bars?"bars":"plain"} className={small} onClick={() => {
           const id = crypto.randomUUID();
-          localStorage.setItem("worksheet:" + id, JSON.stringify(draft));
+          localStorage.setItem("worksheet:" + id, JSON.stringify(copy));
           window.open("/worksheets?id=" + id, "_blank", "noopener");
-        }}>Copy {draft.items.length} text-only open questions to A4</button>}
+        }}>Copy {copy.items.length} {copy===bars?"sharing bar":"text-only open"} questions to A4</button>)}
         {onAdd && <button className={`${small} mt-1 min-h-10`} disabled={sheets.length >= MAX_PINNED} onClick={() => { onAdd(); onClose(); }}><Plus size={12} />Pin a new worksheet</button>}
       </div>
     </div>

@@ -1,9 +1,13 @@
 // Node 22.18+ runs the same TypeScript model used in the browser.
 import { readFileSync } from "node:fs";
-import { parseSheet, sample, pages, mixedSample, textbookSample } from "../src/worksheets/model.ts";
+import { sharingSheet, parseSheet, sample, pages, mixedSample, textbookSample } from "../src/worksheets/model.ts";
 import katex from "katex";
 const [action, file] = process.argv.slice(2);
-if (action === "mixed") {
+if (action==="bars" && file) {
+  const sheet=sharingSheet(JSON.parse(readFileSync(file,"utf8")),process.argv[4]);
+  if(!sheet.items.length) {console.error("No complete sharing models found."); process.exitCode=1;}
+  else console.log(JSON.stringify(parseSheet(JSON.stringify(sheet)),null,2));
+} else if (action === "mixed") {
   console.log(JSON.stringify(mixedSample(),null,2));
 } else if (action === "textbook") {
   console.log(JSON.stringify(textbookSample(),null,2));
@@ -29,6 +33,6 @@ if (action === "mixed") {
   });
   console.log(sheet.items.length + " pairs, " + (sheet.sections ? sheet.sections.length+" sections. Check pagination in Studio." : "at least "+pages(sheet).length+" A4 page(s) per copy. Run the proof for measured pagination."));
 } else {
-  console.error("Use worksheet.mjs sample, textbook, mixed or check FILE.json");
+  console.error("Use worksheet.mjs bars DECK.json [SLIDE_ID], sample, textbook, mixed or check FILE.json");
   process.exitCode = 1;
 }

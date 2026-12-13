@@ -1,6 +1,12 @@
 export const papers = ["Blank", "Lined", "Squared"] as const;
 export type Line = { slope: number; intercept: number };
-export type Item = { question: string; answer: string; line?: Line };
+export type SharingRow = {name:string; units:number; unitLabel:string; total:string};
+export function sharingRows(value:unknown): value is SharingRow[] {
+  return Array.isArray(value) && [2,3].includes(value.length) && value.every(r =>
+    Number.isInteger(r?.units) && r.units>=1 && r.units<=16 &&
+    [r.name,r.unitLabel,r.total].every(t=>typeof t==="string" && t.trim() && t.length<=24));
+}
+export type Item = { question: string; answer: string; line?: Line; bars?: SharingRow[] };
 export type Working = { paper: typeof papers[number]; height: number };
 export type Section = { start: number; instruction: string; columns: number; working?: Working };
 export type Sheet = {
@@ -28,6 +34,8 @@ export function parseSheet(data: string): Sheet {
       throw new Error("Choose a paper type and 5–150 mm of working space.");
   }
   for (const q of s.items) {
+    if (q.bars !== undefined && (!s.sections || q.line !== undefined || !sharingRows(q.bars)))
+      throw new Error("Sharing bars require a textbook section and two or three complete rows.");
     if (q.line !== undefined && (!s.sections || !Number.isInteger(q.line?.slope) ||
         Math.abs(q.line.slope)>5 || !Number.isInteger(q.line.intercept) || Math.abs(q.line.intercept)>4))
       throw new Error("Line graphs require textbook sections and integer coefficients within range.");

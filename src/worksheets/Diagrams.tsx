@@ -1,3 +1,8 @@
+import {FitWidth} from "../shared/components/FitWidth";
+import {BarModel} from "../shared/components/BarModel";
+import {rowsBarNatural} from "../shared/barModel";
+import type {SharingRow} from "./model";
+
 import type { Line, Working } from "./model";
 
 const ticks = Array.from({length:11},(_,i)=>i-5);
@@ -29,4 +34,12 @@ export function Workspace({paper,height}:Working) {
         <line key={i} y1="0" y2="100%" x1={5*i+"mm"} x2={5*i+"mm"}/>)}
     </svg>}
   </div>;
+}
+
+export function SharingBars({rows,answers}:{rows:SharingRow[];answers:boolean}) {
+  const data={parts:[],rows:answers?rows:rows.map(({name,units})=>({name,units}))};
+  const size=16;
+  const natural=rowsBarNatural(data,size);
+  const w=Math.ceil(natural.w)+8, h=Math.ceil(natural.h)+8;
+  return <FitWidth w={w} h={h}><BarModel data={data} width={w} height={h} size={size}/></FitWidth>;
 }

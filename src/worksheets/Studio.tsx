@@ -198,8 +198,8 @@ export default function Studio() {
           <button title="Delete" disabled={s.items.length===1} onClick={() => replace(index,1)}><Trash2 size={15}/></button>
         </div>
         {current && <div className="flex items-end gap-2">
-          <label>Diagram<select value={item.line?"line":""} onChange={e=>replace(index,1,e.target.value?withLine(item,{slope:1,intercept:0}):{...item,line:undefined})}>
-            <option value="">None</option><option value="line">Line graph</option>
+          <label>Diagram<select value={item.bars?"bars":item.line?"line":""} onChange={e=>replace(index,1,e.target.value?withLine(item,{slope:1,intercept:0}):{...item,line:undefined,bars:undefined})}>
+            <option value="">None</option><option value="line">Line graph</option>{item.bars && <option value="bars">Sharing bars</option>}
           </select></label>
           {item.line && (["slope","intercept"] as const).map(k=><label key={k}>{k==="slope"?"Gradient":"Intercept"}<select value={item.line![k]} onChange={e=>replace(index,1,withLine(item,{...item.line!,[k]:Number(e.target.value)}))}>
             {Array.from({length:k==="slope"?11:9},(_,i)=><option key={i}>{i-(k==="slope"?5:4)}</option>)}

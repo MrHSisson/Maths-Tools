@@ -1,6 +1,8 @@
+import { parsePictureLine } from "../decks/pictureLine.ts";
 import type { DeckDef } from "../decks/types";
 
 import type { Sheet, Item, Section, Line } from "../../api/_worksheet.ts";
+import {sharingRows} from "../../api/_worksheet.ts";
 export * from "../../api/_worksheet.ts";
 
 export function pages(s: Sheet) {
@@ -132,4 +134,27 @@ export function mixedSample(): Sheet {
       {question:"Alex says that a line with a negative gradient always crosses the y-axis below zero. Is Alex correct? Use a graph from Question 3 to justify your answer.",answer:"No. In 3(b) the gradient is $-2$ but the line crosses the y-axis at $2$."},
     ]
   };
+}
+
+// Preserve the final worked model. Earlier steps can contain partial or given values.
+export function sharingSheet(deck:Pick<DeckDef,"title"|"slides">, slideId?:string): Sheet {
+  const items:Item[]=[];
+  const sections:Section[]=[];
+  for(const slide of deck.slides) {
+    if(slideId && slide.id!==slideId) continue;
+    const start=items.length;
+    for(const el of slide.els) {
+      if(el.kind!=="questions") continue;
+      for(const q of el.items) {
+        if(q.tool!=="ratio-sharing" || q.format!=="open" || q.visual || q.rectilinear || q.depth || q.missing) continue;
+        const last=q.explanation.slice().reverse().map(parsePictureLine).find(p=>p?.type==="bar");
+        const rows=(last?.data as {rows?:unknown}|undefined)?.rows;
+        if(!sharingRows(rows)) continue;
+        items.push({question:q.question.join("\n"),answer:q.answer.join("\n"),
+          bars:rows.map(({name,units,unitLabel,total})=>({name,units,unitLabel,total}))});
+      }
+    }
+    if(items.length>start) sections.push({start,columns:1,instruction:"Use the bar models to solve each problem."});
+  }
+  return {version:1,title:deck.title,instruction:"Show your working.",columns:1,rows:4,paper:"Blank",items,sections};
 }

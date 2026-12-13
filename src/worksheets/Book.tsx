@@ -1,4 +1,4 @@
-import { Axes, Workspace } from "./Diagrams";
+import { Axes, Workspace, SharingBars } from "./Diagrams";
 import {useLayoutEffect, useRef, useState} from "react";
 import {InlineMath} from "../shared/components/MathRenderer";
 import {partLetter} from "../decks/textbookSheet";
@@ -26,6 +26,7 @@ export default function Book({sheet,answers,index,select,zoom}: {
               className="book-part" onClick={() => select(n)}>
               <span>({label})</span><div>
                 <div className="ws-copy"><InlineMath text={typeset(answers?q.answer:q.question)}/></div>
+                {q.bars && <SharingBars rows={q.bars} answers={answers}/>}
                 {q.line && <Axes line={q.line} answers={answers}/>}
                 {!answers && g.working && <Workspace {...g.working}/>}
               </div>
