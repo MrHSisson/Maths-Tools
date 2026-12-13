@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
-import { ArrowDown, ArrowUp, CopyPlus, FileText, FolderInput, GripVertical, Pencil, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Folders, FileText, FolderInput, GripVertical, Pencil, X } from 'lucide-react';
 import type { FolderDeck, SortDir, SortKey } from '../decks/folders';
 import { PITCH_LABEL, type Pitch } from '../decks/types';
 
@@ -17,12 +17,12 @@ function BandTag({ pitch }: { pitch?: string }) {
 }
 
 /** A folder's decks as a plain list: title (with its summary beneath), band, slides, made, last edited and whether it is published. Click a column to sort. */
-export default function DeckList({ decks, canEdit, sortKey, sortDir, onSort, onRemove, onRepeat, onMove, selected, onToggle, onToggleAll, ordering, dragId, onReorder, onDragStart, onDragEnd, folderName, pathOf }: {
+export default function DeckList({ decks, canEdit, sortKey, sortDir, onSort, onRemove, onFile, onMove, selected, onToggle, onToggleAll, ordering, dragId, onReorder, onDragStart, onDragEnd, folderName, pathOf }: {
   decks: FolderDeck[]; canEdit: boolean; sortKey: SortKey; sortDir: SortDir; onSort: (k: SortKey) => void;
   /** Takes a deck out of the open folder; left out where there is no folder to take it from (search results, Not filed). */
   onRemove?: (id: string) => void;
-  /** Starts putting a deck in a second folder as well (Repeat); left out where that is not offered. */
-  onRepeat?: (deck: FolderDeck) => void; onDragStart?: (id: string) => void; onDragEnd?: () => void; folderName?: string;
+  /** Edit class and topic memberships together. */
+  onFile?: (deck: FolderDeck) => void; onDragStart?: (id: string) => void; onDragEnd?: () => void; folderName?: string;
   /** Opens the folder picker for one deck (Move to…), and ticks for moving several at once; left out where moving is not offered. */
   onMove?: (deck: FolderDeck) => void; selected?: Set<string>; onToggle?: (id: string) => void; onToggleAll?: () => void;
   /** In Harry's own order: a deck being dragged (`dragId`) can be dropped above or below another, and `onReorder` puts it before that deck (null: at the end). */
@@ -75,7 +75,7 @@ export default function DeckList({ decks, canEdit, sortKey, sortDir, onSort, onR
               <>
                 <Link to={`/decks/${d.id}?edit=1`} draggable={false} aria-label={`Edit ${d.title}`} title="Edit this deck" className={iconBtn}><Pencil size={15} /></Link>
                 {onMove && <button onClick={() => onMove(d)} aria-label={`Move ${d.title} to a folder`} title="Move to a folder" className={iconBtn}><FolderInput size={15} /></button>}
-                {onRepeat && <button onClick={() => onRepeat(d)} aria-label={`Repeat ${d.title} in another folder`} title="Repeat in another folder" className={iconBtn}><CopyPlus size={15} /></button>}
+                {onFile && <button onClick={() => onFile(d)} aria-label={`File ${d.title}`} title="Classes and topics" className={iconBtn}><Folders size={15} /></button>}
                 {onRemove && <button onClick={() => onRemove(d.id)} aria-label={`Take ${d.title} out of ${folderName ?? 'this folder'}`} title="Take out of this folder" className={`${iconBtn} hover:bg-red-50 hover:text-red-600`}><X size={15} /></button>}
               </>
             )}

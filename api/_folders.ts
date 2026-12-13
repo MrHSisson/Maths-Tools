@@ -178,8 +178,11 @@ export async function setDeckFolders(db: Db, deckId: string, tree: Tree, folderI
   await ensureSeed(db, tree);
   const inTree = (await db.query<Row>(`SELECT id FROM maths.deck_folders WHERE tree = $1 ORDER BY position, id`, [tree])).map((r) => r.id as string);
   const keep = inTree.filter((f) => folderIds.includes(f));
-  await db.query(`DELETE FROM maths.deck_folder_items WHERE deck_id = $1 AND folder_id IN (SELECT id FROM maths.deck_folders WHERE tree = $2)`, [deckId, tree]);
-  for (const f of keep) await db.query(`INSERT INTO maths.deck_folder_items (folder_id, deck_id) VALUES ($1,$2) ON CONFLICT DO NOTHING`, [f, deckId]);
+  // Retained links carry the teacher's manual order. Add first so a failed insert
+  // cannot leave the lesson without its original filing.
+  const current = (await db.query<Row>(`SELECT folder_id FROM maths.deck_folder_items WHERE deck_id = $1`, [deckId])).map(r => r.folder_id as string);
+  for (const f of keep) if (!current.includes(f)) await db.query(`INSERT INTO maths.deck_folder_items (folder_id, deck_id) VALUES ($1,$2) ON CONFLICT DO NOTHING`, [f, deckId]);
+  for (const f of current) if (inTree.includes(f) && !keep.includes(f)) await db.query(`DELETE FROM maths.deck_folder_items WHERE deck_id = $1 AND folder_id = $2`, [deckId, f]);
   return keep;
 }
 

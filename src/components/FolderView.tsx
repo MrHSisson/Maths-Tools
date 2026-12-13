@@ -1,7 +1,8 @@
+import { DeckFiling } from "./DeckFiling";
 import { MobileOrder, tap } from '../decks/MobileOrder';
 import { useMemo, useState, type DragEvent, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, CopyPlus, Folder as FolderIcon, FolderInput, FolderPlus, GripVertical, LayoutGrid, List, MoreHorizontal, Pencil, Search, Trash2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Folders, Folder as FolderIcon, FolderInput, FolderPlus, GripVertical, LayoutGrid, List, MoreHorizontal, Pencil, Search, Trash2, X } from 'lucide-react';
 import { FIRST_DIR, UNFILED, flatten, pathTo, sendFolderOp, setDeckFolders, sortDecks, useFolderDecks, useReload, useSearch, useTree, type Folder, type FolderDeck, type FolderOp, type SortDir, type SortKey, type Tree } from '../decks/folders';
 import type { Pitch, Slide } from '../decks/types';
 import { DeckCard, type GalleryDeck } from './DeckGallery';
@@ -36,7 +37,7 @@ export default function FolderView({ tree, canEdit: editable, mobile = false, pu
   const [over, setOver] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
-  const [placing, setPlacing] = useState<{ id: string; title: string } | null>(null);       // a deck being put in a second folder: browse, then Place here
+  const [filing, setFiling] = useState<{ id: string; title: string } | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [picked, setPicked] = useState<Set<string>>(new Set());       // decks ticked in the list, to move together
   const [moving, setMoving] = useState<{ kind: 'decks'; ids: string[]; title: string } | { kind: 'folder'; id: string; title: string } | null>(null);       // the folder picker is open for these decks (or this folder)
@@ -114,15 +115,8 @@ export default function FolderView({ tree, canEdit: editable, mobile = false, pu
   };
   const togglePick = (id: string) => setPicked((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const unfileDeck = (deckId: string) => saveFiling(deckId, (data.byDeck[deckId] ?? []).filter((f) => f !== realHere));
-  /** Start putting a deck in a second folder: the search is cleared so the folders can be browsed, and a bar says what to do. */
-  const startPlacing = (d: { id: string; title: string }) => { setPlacing({ id: d.id, title: d.title }); setNotice(null); setQuery(''); setError(null); };
-  const placeHere = async () => {
-    if (!placing || !realHere) return;
-    const name = byId.get(realHere)?.name ?? 'this folder';
-    const e = await setDeckFolders(placing.id, tree, [...new Set([...(data.byDeck[placing.id] ?? []), realHere])]);
-    setError(e);
-    if (!e) { setNotice(`“${placing.title}” is now in ${name} as well.`); setPlacing(null); }
-    bump();
+  const startFiling = (d: { id: string; title: string }) => {
+    setFiling(d); setNotice(null); setError(null);
   };
   const target = (id: string | null) => canDrop(id) ? {
     onDragOver: (e: DragEvent) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; },
@@ -180,8 +174,8 @@ export default function FolderView({ tree, canEdit: editable, mobile = false, pu
     action: canEdit ? (
       <>
         <Link to={`/decks/${d.id}?edit=1`} draggable={false} aria-label={`Edit ${d.title}`} title="Edit this deck" className={iconBtn}><Pencil size={16} /></Link>
-        <button onClick={() => { setMoving({ kind: 'decks', ids: [d.id], title: d.title }); setPickQuery(''); }} aria-label={`Move ${d.title} to a folder`} title="Move to a folder" className={iconBtn}><FolderInput size={16} /></button>
-        <button onClick={() => startPlacing(d)} aria-label={`Repeat ${d.title} in another folder`} title="Repeat in another folder" className={iconBtn}><CopyPlus size={16} /></button>
+        {inFolder && <button onClick={() => { setMoving({ kind: 'decks', ids: [d.id], title: d.title }); setPickQuery(''); }} aria-label={`Move ${d.title} to a folder`} title="Move to a folder" className={iconBtn}><FolderInput size={16} /></button>}
+        <button onClick={() => startFiling(d)} aria-label={`File ${d.title}`} title="Classes and topics" className={iconBtn}><Folders size={16} /></button>
         {inFolder && realHere && <button onClick={() => void unfileDeck(d.id)} aria-label={`Take ${d.title} out of ${byId.get(realHere)?.name}`} title="Take out of this folder" className={`${iconBtn} hover:bg-red-50 hover:text-red-600`}><X size={16} /></button>}
       </>
     ) : undefined,
@@ -213,12 +207,17 @@ export default function FolderView({ tree, canEdit: editable, mobile = false, pu
           <span className="block break-words text-sm font-semibold text-slate-900">{d.title}</span>
           <span className="block truncate text-xs text-slate-500">{d.slides} slides{!d.published && " · Draft"}{search && pathText(d.id) ? ` · ${pathText(d.id)}` : ""}</span>
         </Link>
-        {search && <button className={tap} aria-label={`Add ${d.title} to another folder`} onClick={() => startPlacing(d)}><CopyPlus size={18}/></button>}
+        <button className={tap} aria-label={`File ${d.title}`} title="Classes and topics" onClick={() => startFiling(d)}><Folders size={18}/></button>
         <Link aria-label={`Organise ${d.title}`} className={tap + " px-2"} to={`/decks/${d.id}?organise=1`} state={{ folder: here, tree }}>Organise</Link>
       </div>)}
     </div>
   );
   const controls = (
+    <>
+    {canEdit && filing && <DeckFiling deck={filing} initial={tree} close={changed => {
+      setFiling(null);
+      if (changed) { setNotice("Folders updated"); setPicked(new Set()); bump(); }
+    }}/>}
     <div className="flex flex-wrap items-center gap-2">
       <label className="flex min-w-[12rem] flex-1 items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 sm:max-w-md">
         <Search size={16} className="shrink-0 text-slate-400" />
@@ -231,7 +230,14 @@ export default function FolderView({ tree, canEdit: editable, mobile = false, pu
             className={`grid h-9 w-10 place-items-center ${layout === l ? 'bg-blue-900 text-white' : 'text-slate-600 hover:bg-slate-50'}`}><Icon size={16} /></button>
         ))}
       </span>}
+      {canEdit && <select aria-label="Jump to folder" className="h-11 min-w-0 max-w-full rounded-xl border border-slate-300 bg-white px-2 text-sm font-medium text-slate-700 max-sm:flex-1 sm:max-w-xs"
+        value={here ?? ''} onChange={e => { setQuery(''); go(e.target.value || null); }}>
+        <option value="">{ROOT_NAME[tree]}</option>
+        <option value={UNFILED}>Not filed ({data.unfiled})</option>
+        {flatten(folders).map(({ folder }) => <option key={folder.id} value={folder.id}>{label(folder)}</option>)}
+      </select>}
     </div>
+    </>
   );
   if (q) {
     return (
@@ -251,7 +257,7 @@ export default function FolderView({ tree, canEdit: editable, mobile = false, pu
         {results && results.length === 0 && folderMatches.length === 0 && <p className="mt-4 text-slate-500">No decks match.</p>}
         {results && results.length > 0 && (phone ? mobileList(sortedResults ?? [], true) : asCards
           ? <div className="mt-4">{cardGrid(results.map((d) => toCard(d, false)))}</div>
-          : <DeckList decks={sortedResults ?? []} canEdit={canEdit && !phone} sortKey={sort.key} sortDir={sort.dir} onSort={onSort} pathOf={pathText} onRepeat={canEdit ? (d) => startPlacing(d) : undefined} onMove={canEdit ? (d) => { setMoving({ kind: 'decks', ids: [d.id], title: d.title }); setPickQuery(''); } : undefined} />)}
+          : <DeckList decks={sortedResults ?? []} canEdit={canEdit && !phone} sortKey={sort.key} sortDir={sort.dir} onSort={onSort} pathOf={pathText} onFile={canEdit ? (d) => startFiling(d) : undefined} />)}
       </div>
     );
   }
@@ -277,21 +283,8 @@ export default function FolderView({ tree, canEdit: editable, mobile = false, pu
           <button className="rounded-lg bg-blue-900 px-3 py-1.5 text-sm font-semibold text-white">Add</button>
         </form>
       )}
-      {canEdit && placing && (
-        <div role="status" className="mt-3 flex flex-wrap items-center gap-3 rounded-2xl border border-blue-300 bg-blue-50 px-4 py-3 text-sm text-blue-950">
-          <CopyPlus size={18} className="shrink-0 text-blue-900" />
-          <span className="min-w-0 flex-1">
-            Repeating <strong>“{placing.title}”</strong>. Open the folder where it should also appear, then press Place here.
-            {!realHere && <span className="text-blue-800"> {here === UNFILED ? 'Not filed is not a folder: open a folder.' : 'Open a folder first.'}</span>}
-          </span>
-          <button onClick={() => void placeHere()} disabled={!realHere || (data.byDeck[placing.id] ?? []).includes(realHere ?? '')} className="rounded-xl bg-blue-900 px-3 py-1.5 font-semibold text-white disabled:opacity-40">
-            {realHere && (data.byDeck[placing.id] ?? []).includes(realHere) ? 'Already here' : realHere ? `Place here (${byId.get(realHere)?.name})` : 'Place here'}
-          </button>
-          <button onClick={() => setPlacing(null)} className="rounded-xl border border-blue-300 bg-white px-3 py-1.5 font-semibold text-blue-950 hover:bg-blue-100">Cancel</button>
-        </div>
-      )}
       {busy && <p role="status">Moving decks…</p>}
-      {notice && !placing && <p className="mt-3 text-sm font-semibold text-emerald-700" role="status">{notice}</p>}
+      {notice && <p className="mt-3 text-sm font-semibold text-emerald-700" role="status">{notice}</p>}
       {error && <p className="mt-2 text-sm text-red-600" role="alert">{error}</p>}
 
       {(tiles.length > 0 || (!here && (data.unfiled > 0 || canEdit))) && (
@@ -426,7 +419,7 @@ export default function FolderView({ tree, canEdit: editable, mobile = false, pu
         <div className="h-28" />
       </>}
       {here && !phone && !asCards && sorted && sorted.length > 0 && (
-        <DeckList decks={sorted} canEdit={canEdit} sortKey={effSort.key} sortDir={effSort.dir} onSort={onSort} onRemove={realHere ? (id) => void unfileDeck(id) : undefined} onRepeat={canEdit ? (d) => startPlacing(d) : undefined} onMove={canEdit ? (d) => { setMoving({ kind: 'decks', ids: [d.id], title: d.title }); setPickQuery(''); } : undefined} selected={picked} onToggle={togglePick} ordering={effSort.key === 'mine' && !!realHere} dragId={drag?.kind === 'deck' ? drag.id : null} onReorder={(id, before) => void reorderDecks(id, before)} onToggleAll={() => setPicked((s) => sorted.every((d) => s.has(d.id)) ? new Set() : new Set(sorted.map((d) => d.id)))} folderName={here === UNFILED ? 'Not filed' : byId.get(here)?.name} {...dragProps} />
+        <DeckList decks={sorted} canEdit={canEdit} sortKey={effSort.key} sortDir={effSort.dir} onSort={onSort} onRemove={realHere ? (id) => void unfileDeck(id) : undefined} onFile={canEdit ? (d) => startFiling(d) : undefined} onMove={canEdit ? (d) => { setMoving({ kind: 'decks', ids: [d.id], title: d.title }); setPickQuery(''); } : undefined} selected={picked} onToggle={togglePick} ordering={effSort.key === 'mine' && !!realHere} dragId={drag?.kind === 'deck' ? drag.id : null} onReorder={(id, before) => void reorderDecks(id, before)} onToggleAll={() => setPicked((s) => sorted.every((d) => s.has(d.id)) ? new Set() : new Set(sorted.map((d) => d.id)))} folderName={here === UNFILED ? 'Not filed' : byId.get(here)?.name} {...dragProps} />
       )}
       {here && cards.length > 0 && (
         <>

@@ -249,6 +249,20 @@ describe("deck folders", () => {
       expect(Object.fromEntries(decks.map((d) => [d.id, d.order]))).toEqual({ a: 1, b: 0, c: undefined });
     });
 
+    it("keeps a lesson's position when filing it in another class and removing that extra link", async () => {
+      await post({ deck: deck("x", "2026-11-01T10:00:00.000Z") });
+      const t = await tree();
+      const first = fid(t, "9M6"), second = fid(t, "9M2");
+      await file("x", [first]);
+      await op({ op: "orderDecks", folder: first, ids: ["x"] });
+      await file("x", [first, second]);
+      expect((await inFolder(first)).decks[0]).toMatchObject({ id: "x", order: 0 });
+      expect((await inFolder(second)).decks).toHaveLength(1);
+      await file("x", [first]);
+      expect((await inFolder(first)).decks[0]).toMatchObject({ order: 0 });
+      expect((await inFolder(second)).decks).toHaveLength(0);
+    });
+
     it("deleting a folder moves its decks up to its parent and its subfolders up one level, and touches no deck", async () => {
       await post({ deck: deck("x", "2026-11-01T10:00:00.000Z") });
       await post({ deck: deck("y", "2026-11-02T10:00:00.000Z") });
