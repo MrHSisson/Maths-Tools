@@ -23,12 +23,13 @@ const rawTools = import.meta.glob("../tools/**/*.tsx", {
   eager: true,
 }) as Record<string, string>;
 
+// The live registry plus the archive (benched strands are registered there, not in the registry — src/archive/computerScience.ts).
 const registrySrc = Object.values(
-  import.meta.glob("../registry.ts", { query: "?raw", import: "default", eager: true }) as Record<
+  import.meta.glob(["../registry.ts", "../archive/*.ts"], { query: "?raw", import: "default", eager: true }) as Record<
     string,
     string
   >,
-)[0];
+).join("\n").replace(/import\('\.\.\/tools\//g, "import('./tools/");
 
 const key = (globPath: string) => globPath.replace(/^\.\.\/tools\//, "").replace(/\.tsx$/, "");
 const src: Record<string, string> = Object.fromEntries(
@@ -184,7 +185,7 @@ describe("organisation — test coverage", () => {
 });
 
 describe("organisation — registry integrity", () => {
-  it("every tool file on disk is registered in src/registry.ts", () => {
+  it("every tool file on disk is registered in src/registry.ts (or the archive)", () => {
     for (const k of ALL_KEYS)
       expect(
         registrySrc.includes(`import('./tools/${k}')`),

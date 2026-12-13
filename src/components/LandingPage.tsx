@@ -9,7 +9,7 @@ import { openProjectPlan } from '../projectPlan/openPlan';
 
 // Top-level tabs, in display order. Categories declare their subject in the
 // registry (default "GCSE Maths"); the landing page groups them into bands. Classroom is a tab of its own.
-const SUBJECTS = ['GCSE Maths', 'A-Level', 'Computer Science', 'Classroom'] as const;
+const SUBJECTS = ['GCSE Maths', 'A-Level', 'Classroom'] as const;
 
 // Strand dot colours are derived from theme.border by name, so list them literally for Tailwind to find:
 // bg-amber-500 bg-blue-500 bg-cyan-500 bg-emerald-500 bg-lime-500 bg-pink-500 bg-purple-500 bg-rose-500 bg-slate-500 bg-violet-500
@@ -256,7 +256,7 @@ export default function LandingPage(): JSX.Element {
   const [password, setPassword] = useState('');
   const [passwordError, setPasswordError] = useState("");
   // the tab you were on is still the tab when you come back from a tool (Home or the browser's Back)
-  const [subjectFilter, setSubjectFilterState] = useState<string>(() => { try { return sessionStorage.getItem('mt-landing-tab') || 'GCSE Maths'; } catch { return 'GCSE Maths'; } });
+  const [subjectFilter, setSubjectFilterState] = useState<string>(() => { try { const t = sessionStorage.getItem('mt-landing-tab'); return t && (SUBJECTS as readonly string[]).includes(t) ? t : 'GCSE Maths'; } catch { return 'GCSE Maths'; } });
   const setSubjectFilter = (tab: string) => { setSubjectFilterState(tab); try { sessionStorage.setItem('mt-landing-tab', tab); } catch { /* storage unavailable */ } };
   // the old /?tab=decks address now lands on the Decks page
   useEffect(() => { if (new URLSearchParams(window.location.search).get('tab') === 'decks') navigate('/deck-gallery', { replace: true }); }, [navigate]);
@@ -481,7 +481,7 @@ export default function LandingPage(): JSX.Element {
         </div>
       </div>
 
-      {/* Main Content — grouped into subject bands (GCSE Maths / A-Level / Computer Science) */}
+      {/* Main Content — grouped into subject bands (GCSE Maths / A-Level / Classroom; Computer Science is archived — src/archive/) */}
       <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24">
 
         {q && totalShown === 0 && (

@@ -69,7 +69,9 @@ Spacing and sizes are chosen for these three; do not add a fourth special case w
 
 ## Two subjects — repository map
 
-This is one website that hosts **two subjects**. The landing page groups tools into
+> **Computer Science is archived (2026-12-13):** its strand is in `src/archive/computerScience.ts`, not in `CATEGORIES`, so it has no tab, route or Developing-tools listing. The code stays; do not build CS tools or touch it unless Harry asks to un-bench it (`docs/BACKBENCH.md`).
+
+This is one website that hosted **two subjects**. The landing page groups tools into
 subject bands (a category's subject comes from its `subject` field in `src/registry.ts`,
 default `"GCSE Maths"`; A-Level strands — Pure, Decision — set `subject: 'A-Level'`). Keep the division clear across all three axes:
 

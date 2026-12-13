@@ -38,7 +38,7 @@ interface ToolMeta {
 interface CategoryMeta {
   name: string;
   /** Top-level subject the landing page groups this category under.
-   *  Defaults to "GCSE Maths" when omitted. Set "A-Level" for A-Level strands (Pure, Decision) and "Computer Science" for CS strands; "Classroom" for the Classroom tab (the Visualiser, classroom sandboxes and the Workshop pages). */
+   *  Defaults to "GCSE Maths" when omitted. Set "A-Level" for A-Level strands (Pure, Decision); "Classroom" for the Classroom tab (the Visualiser, classroom sandboxes and the Workshop pages). */
   subject?: string;
   tools: ToolMeta[];
 }
@@ -180,20 +180,6 @@ export const CATEGORIES: CategoryMeta[] = [
       { hub: 'further-mechanics', id: 'power', path: '/power', name: 'Power', description: 'Power: average power from work and time, power = force × speed on level ground and on a slope, and power from motion data (AQA 7367 MC7)', load: () => import('./tools/FurtherMechanics/Power') },
       { hub: 'further-mechanics', id: 'elastic-strings', path: '/elastic-strings', name: 'Elastic Strings and Springs', description: "Hooke's law, elastic potential energy and conservation of energy with a spring or an elastic string (AQA 7367 MC4 and MC6)", load: () => import('./tools/FurtherMechanics/Elastic') },
       { hub: 'further-mechanics', id: 'further-maths-flashcards', path: '/further-maths-flashcards', name: 'Flashcards', description: 'Key formulas, units, conditions, methods and common mistakes as flip cards with self-rating that brings the hard ones back sooner; Work, Energy and Power (AQA 7367 MC1–MC7) to start with.', load: () => import('./tools/FurtherMechanics/Flashcards') },
-    ],
-  },
-  {
-    name: 'Computer Science',
-    subject: 'Computer Science',
-    tools: [
-      { group: 'Computer systems', id: 'cpu-architecture', path: '/cpu-architecture', name: '1.1.1 - CPU Architecture', description: 'Spec-tagged, exam-realistic, mobile-first revision for OCR J277 1.1.1 CPU architecture', load: () => import('./tools/ComputerScience/CpuArchitecture') },
-      { group: 'Computer systems', id: 'cpu-performance', path: '/cpu-performance', name: '1.1.2 - CPU Performance', description: 'Clock speed, cache size and cores — and why the CPU with the biggest single number isn\'t always the fastest', load: () => import('./tools/ComputerScience/CpuPerformance') },
-      { group: 'Computer systems', id: 'embedded-systems', path: '/embedded-systems', name: '1.1.3 - Embedded Systems', description: 'The purpose and characteristics of embedded systems, with examples — and how they differ from a general-purpose computer', load: () => import('./tools/ComputerScience/EmbeddedSystems') },
-      { group: 'Binary & number bases', id: 'binary-addition', path: '/binary-addition', name: 'Binary Arithmetic', description: 'Add 8-bit binary integers and perform binary shifts, identifying overflow and underflow, following the OCR J277 approach', load: () => import('./tools/Binary/BinaryAddition') },
-      { group: 'Binary & number bases', id: 'number-bases', path: '/number-bases', name: 'Number Bases', description: 'Convert between denary, binary and hexadecimal up to 8 bits, with place-value working, following OCR J277 1.2.4', load: () => import('./tools/Binary/NumberBases') },
-      { group: 'Binary & number bases', id: 'data-units', path: '/data-units', name: 'Data Units', description: 'Convert between bits, nibbles, bytes, KB, MB, GB, TB and PB along the OCR J277 ×1000 scale (×1024 shown in brackets), from one step to several', load: () => import('./tools/Binary/DataUnits') },
-      { group: 'Binary & number bases', id: 'file-sizes', path: '/file-sizes', name: 'File Sizes', description: 'Calculate the storage needed for text, images and sound: one calculation, many files.', load: () => import('./tools/Binary/FileSizes') },
-      { group: 'Binary & number bases', id: 'binary-counting', path: '/binary-counting', name: 'Binary Counting', description: 'Count in binary beside denary (and hex) with full place value tables — see that every n-bit pattern is the (n−1)-bit pattern with a 0 or a 1 in front', load: () => import('./tools/Binary/BinaryCounting') },
     ],
   },
   {

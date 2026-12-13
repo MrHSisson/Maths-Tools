@@ -3197,6 +3197,16 @@ Notes: planner Build Log, "2026-10-28 — Decks: questions workspace, generator 
 
 # Computer Science
 
+## 2026-12-13 — Computer Science benched (archived, hidden everywhere)
+
+- The Computer Science strand is out of the live registry: its eight tools now sit in `src/archive/computerScience.ts` (`ARCHIVED_CATEGORIES`) instead of `CATEGORIES`. No route, no landing-page tab, nothing in Developing-tools mode, no Project plan card.
+- The Computer Science tab is gone from the landing page; a tab remembered from an earlier visit falls back to GCSE Maths.
+- Nothing deleted: `src/tools/ComputerScience/`, `src/tools/Binary/`, `src/shared/cs/` and the CS tests are untouched. The organisation test reads the archive file so the registered-tool check still holds. `npm run facts` regenerated.
+- How to bring it back is in `docs/BACKBENCH.md`.
+- Not done: moving the folders themselves (kept in place so tests and imports are unchanged); CS patch-note history and `CS_SHELL_PLAN.md` left as they were.
+
+Agent: Claude Code
+Notes: branch claude/youthful-knuth-ox9aqg.
 
 ### 2026-10-27 — 1.1.3 Embedded Systems; System Architectures retired
 - **New tool `embedded-systems`** (`/embedded-systems`, id `1.1.3`), on the CS shell like 1.1.1 and 1.1.2 (pure data, `__topic` checked by `validateTopic`): four Learn lessons (one with a box schematic of a washing machine's embedded controller: inputs, CPU, ROM program, outputs), 13 core cards, 4 fill-ins, 6 misconception checks, 8 exam questions with a 6-mark discussion, 3 synoptic questions (with 1.1.1, 1.1.2 and 1.2.1). Brief `specs/cs/embedded-systems.md` (implemented). The J277 wording for 1.1.3 is purpose, characteristics and examples; real-time operating systems, firmware and microcontrollers are not in it, so they are flagged beyond spec (the old tool taught RTOS as core).
