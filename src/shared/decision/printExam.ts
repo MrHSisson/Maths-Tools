@@ -107,7 +107,7 @@ function questionHtml({ title, subtitle, exam, questionFigure, answerFigures, bl
     const augTable = p.role === "augment";
     const drawn = !!p.onDiagram;
     const space = drawn
-      ? `<div class="fig ${p.role === "graph" ? "tall" : "small"}">${blankFigures[i] ?? questionFigure}</div><div class="note">${shared && isPot(p) ? "Use this network for the potentials here and then for your flow augmentations in the next part, crossing out and updating the potentials as you go." : shared && isSuperAdd(p) ? "Add the supersource / supersink to this network, then use it for the potentials and your flow augmentations in the next part, crossing out and updating the potentials as you go." : p.role === "graph" ? "Draw your graph on this grid." : p.role === "tableau" ? "Write your tableau here." : "Use this copy of the network for your answer."}</div>`
+      ? `<div class="fig ${p.role === "graph" ? "tall" : "small"}">${blankFigures[i] ?? questionFigure}</div><div class="note">${shared && isPot(p) ? "Use this network for the potentials here and then for your flow augmentations in the next part, crossing out and updating the potentials as you go." : shared && isSuperAdd(p) ? "Add the supersource / supersink to this network, then use it for the potentials and your flow augmentations in the next part, crossing out and updating the potentials as you go." : p.role === "graph" ? "Figure 1: draw your graph on this grid." : p.role === "tableau" ? "Write your tableau here." : "Use this copy of the network for your answer."}</div>`
       : augTable
         ? `<table class="aug"><tr><th>Augmenting path</th><th>Extra flow</th></tr>${Array.from({ length: 5 }, () => "<tr><td></td><td></td></tr>").join("")}</table>${
             blankFigures[i]

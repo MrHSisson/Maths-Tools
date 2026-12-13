@@ -110,7 +110,7 @@ function genGraph(level: number): DecisionProblem {
     const [bx, by] = d.best;
     const answerLine = `${tex(`x = ${fmtFr(bx)},\\ y = ${fmtFr(by)}`)}; the ${maxim ? "greatest" : "least"} value of ${tex(letter)} is ${tex(`${letter} = ${fmtFr(d.value)}`)}`;
     const partA: ExamPart = {
-      label: "", marks: 0, prompt: `On the grid, draw the feasible region. Label the region ${tex("R")}.`,
+      label: "", marks: 0, prompt: `On Figure 1, draw the feasible region. Label the region ${tex("R")}.`,
       scheme: [
         mk("B1", `The first line drawn correctly: ${tex(texLine(d.lines[0]))}`),
         mk("B1", `The second line drawn correctly: ${tex(texLine(d.lines[1]))}`),

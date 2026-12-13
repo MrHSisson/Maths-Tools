@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Eye, EyeOff, FileText, HelpCircle, RefreshCw, SlidersHorizontal } from "lucide-react";
 import type { DecisionProblem, SolveStep } from "./types";
 import StepCascade from "./StepCascade";
-import ExamQuestionSheet from "./ExamQuestionSheet";
+import ExamQuestionSheet, { Zoomable } from "./ExamQuestionSheet";
 import { InlineMath } from "../components/MathRenderer";
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -95,7 +95,7 @@ export default function ExamPhone({ problem, shown, onHome, onNew, onOptions, on
                 <span className={`block text-sm text-slate-500 leading-snug ${introOpen ? "" : "truncate"}`}><InlineMath text={oneLine(exam.intro)} /></span>
               </button>
             {showFigure && (
-              <div className="relative -mx-2 mt-2" style={problem.lp ? undefined : { height: "44dvh" }}>{shown(figStep)}</div>
+              problem.lp ? <div className="relative -mx-2 mt-2">{shown(figStep)}</div> : <Zoomable className="-mx-2 mt-2" label={problem.gx ? "Figure 1" : "Figure"} boxStyle={{ height: "40dvh" }} render={() => shown(figStep)} />
             )}
             {p && (
               <div className="pt-3">

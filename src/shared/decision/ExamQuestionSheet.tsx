@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { ChevronRight, X } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { ChevronRight, Maximize2, X } from "lucide-react";
 import type { DecisionProblem, SolveStep } from "./types";
 import { InlineMath } from "../components/MathRenderer";
 
@@ -9,13 +9,43 @@ import { InlineMath } from "../components/MathRenderer";
 // The same card on every size: a sheet over the page (inset on a phone, centred on a tablet or laptop).
 // ═══════════════════════════════════════════════════════════════════════════
 
+/** a picture that opens larger, on its own, when pressed: a figure or graph in a focused view with its name and a close button. `render` draws the picture to fill its box. */
+export function Zoomable({ render, label, boxStyle, className = "" }: { render: () => ReactNode; label: string; boxStyle?: React.CSSProperties; className?: string }) {
+  const [big, setBig] = useState(false);
+  return (
+    <>
+      <div role="button" tabIndex={0} onClick={() => setBig(true)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setBig(true); }} aria-label={`Enlarge ${label}`} className={`relative block w-full cursor-zoom-in ${className}`} style={boxStyle}>
+        {render()}
+        <span className="absolute top-1 right-1 rounded-full bg-white/90 border border-slate-200 text-slate-500 w-7 h-7 flex items-center justify-center pointer-events-none"><Maximize2 size={14} /></span>
+      </div>
+      {big && (
+        <div className="fixed inset-0 z-[80] bg-white flex flex-col" style={{ paddingTop: "env(safe-area-inset-top)" }} role="dialog" aria-label={label}>
+          <div className="shrink-0 h-11 px-4 flex items-center justify-between border-b border-slate-100">
+            <div className="text-sm font-semibold text-slate-800">{label}</div>
+            <button onClick={() => setBig(false)} aria-label="Close" className="-mr-3 w-11 h-11 rounded-full flex items-center justify-center text-slate-600 active:bg-slate-100"><X size={20} /></button>
+          </div>
+          <div className="flex-1 min-h-0 relative p-2">{render()}</div>
+        </div>
+      )}
+    </>
+  );
+}
+
 /** the question itself, formatted as the paper sets it: context, figure, every part with its marks, the total */
 export function ExamQuestionBody({ problem, shown, phone }: { problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; phone: boolean }) {
   const exam = problem.exam!;
   const marks = (n: number) => `[${n} mark${n === 1 ? "" : "s"}]`;
-  // a table of data sizes itself; every other picture gets a box of its own
+  // a table of data sizes itself; a graph or network gets a small box of its own, named Figure 1, and opens larger when pressed
   const auto = !!problem.lp || !!problem.sx;
-  const figure = <div className="relative mt-3" style={auto ? undefined : { height: phone ? "min(48dvh, 26rem)" : "min(40dvh, 22rem)" }}>{shown(undefined)}</div>;
+  const named = !!problem.gx;
+  const figure = auto
+    ? <div className="relative mt-3">{shown(undefined)}</div>
+    : (
+      <div className="mt-3">
+        <Zoomable label={named ? "Figure 1" : "Figure"} render={() => shown(undefined)} boxStyle={{ height: phone ? "min(30dvh, 15rem)" : "min(32dvh, 16rem)" }} />
+        {named && <div className="text-center text-xs font-medium text-slate-500 mt-1">Figure 1 · tap to enlarge</div>}
+      </div>
+    );
   return (
     <>
       <div className="text-base text-slate-900 leading-relaxed">
