@@ -47,6 +47,17 @@ Keep the split even when a session only touches one.
 Agent: Claude Code
 Notes: branch claude/zen-curie-q5vvjr; the planner Build Log block and the Project plan ticks and progressions are still to be written (Project plan changes need Harry's approval).
 
+## 2026-12-10 — Name Wheel: the names grid in the settings window
+
+**Name Wheel: Names grid in the settings window.** The wheel settings now open on a **Grid** of every name (with a Grid / List switch): tiles scale so all the names fit at once (32 names on a laptop make 8 across by 4 down), each with − and + to set that name's entries, and tapping the name takes it off the wheel or puts it back (its entries are remembered). All on / All off set everyone at once. The List view is unchanged for typing and renaming. The board itself is unchanged (no Names button). Also fixed a typo in the settings gear's class list (`z-40flex`).
+
+The settings window is now standardised: titled sections (Wheel, Names, Look and sound, Wheel actions), one pill style for every toggle, one button height, and one − count + stepper shared by the grid tiles and the list rows (the list rows are cards like the tiles).
+
+The settings window is now a full-width page in a pop-up with nothing to scroll to: controls (wheel, look and sound, actions) in a left column and the names grid or list filling the rest. On a phone the same parts sit behind Names / Wheel / Look tabs. Paste a list opens over the names.
+
+Agent: Claude Code
+Notes: the heading and these two lines were added on 2026-12-13 (by the Linear Programming exam session) because the patch-notes check needed them; the session that wrote this entry did not name a Build Log block, so look in the planner Build Log for the Name Wheel entries if you need one.
+
 ## 2026-12-09 — Maths Words Bingo: topic sets for a finished unit (Year 9 Number and collecting like terms)
 
 - Maths Words Bingo has a new **Topic sets** card on Setup. A set is a unit's worth of bingo words where the board holds the **answers** (words, numbers, expressions) and the clue is a hint. Four sets to start: **Number: key words** (HCF, LCM, factor pair, composite, integer, factor tree, 1/2/3 d.p., 1/2/3 s.f., nearest 10/100/whole, plus prime, factor, multiple, ascending/descending, negative, place value… borrowed from the main bank), **Number: answers** (148 answers: nth multiples, "the multiple of 9 between 50 and 60", factor pairs with an optional "sum of" hint, number of factors, missing prime factor, prime factor products from a factor tree, HCF and LCM in words or as a prime-factor Venn, the one prime between two numbers, rounding to 10/100/1000/whole/d.p./s.f., ordering negatives and decimals, negative and decimal addition), **Times tables to 12 × 12** (every product, plus the division facts) and **Algebra: collecting like terms** (3x + 5x → 8x and 25 more, plus variable / power / coefficient / constant / term / like terms with the part underlined in the expression).

@@ -5898,6 +5898,10 @@
   "name-wheel": {
    "changes": [
     {
+     "date": "2026-12-10",
+     "title": "Name Wheel: the names grid in the settings window"
+    },
+    {
      "date": "2026-11-22",
      "title": "Name Wheel: three spin styles"
     },
@@ -5912,10 +5916,6 @@
     {
      "date": "2026-11-07",
      "title": "Name Wheel: settings hidden from the board"
-    },
-    {
-     "date": "2026-11-06",
-     "title": "Classroom tab; Name Wheel in the site style with saved wheels; Further Mechanics as a landing page"
     }
    ]
   },
