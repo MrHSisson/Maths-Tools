@@ -78,6 +78,13 @@ const SCHEMA = [
      parent text,
      position integer NOT NULL DEFAULT 0
    )`,
+  `CREATE TABLE IF NOT EXISTS maths.worksheets (
+     id text PRIMARY KEY,
+     version integer NOT NULL DEFAULT 1,
+     folder text REFERENCES maths.deck_folders(id) ON DELETE SET NULL,
+     updated_at text NOT NULL,
+     data jsonb NOT NULL
+   )`,
   `CREATE TABLE IF NOT EXISTS maths.deck_folder_items (
      folder_id text NOT NULL,
      deck_id text NOT NULL,

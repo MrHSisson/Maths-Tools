@@ -27,6 +27,7 @@ export default function DecksTab() {
   return (
     <>
       {!phone && <Toolbar />}
+      {phone && <Link className="mt-4 inline-block text-sm font-semibold text-blue-900" to="/worksheets?library">Worksheet library</Link>}
       <ViewSwitch view={library ? 'library' : view} onChange={next => {
         setLibrary(next === 'library');
         if (next !== 'library') setView(next);

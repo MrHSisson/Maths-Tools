@@ -1,41 +1,7 @@
 import type { DeckDef } from "../decks/types";
 
-export const papers = ["Blank", "Lined", "Squared"] as const;
-export type Line = { slope: number; intercept: number };
-export type Item = { question: string; answer: string; line?: Line };
-export type Working = { paper: typeof papers[number]; height: number };
-export type Section = { start: number; instruction: string; columns: number; working?: Working };
-export type Sheet = {
-  version: 1; title: string; instruction: string; columns: number; rows: number;
-  paper: typeof papers[number]; items: Item[]; sections?: Section[]; firstQuestion?: number;
-};
-
-export function parseSheet(data: string): Sheet {
-  const s = JSON.parse(data);
-  if (s?.version !== 1 || typeof s.title !== "string" || typeof s.instruction !== "string" ||
-      !papers.includes(s.paper) || ![1,2,3].includes(s.columns) || !Number.isInteger(s.rows) ||
-      s.rows < 1 || s.rows > 10 || !Array.isArray(s.items) || !s.items.length || s.items.length > 200 ||
-      !s.items.every((q: Item) => typeof q?.question === "string" && typeof q.answer === "string"))
-    throw new Error("Invalid worksheet. Check the format, page settings and question pairs.");
-  if (s.firstQuestion !== undefined && (!Number.isSafeInteger(s.firstQuestion) || s.firstQuestion < 1))
-    throw new Error("Invalid starting question number.");
-  if (s.sections !== undefined && (!Array.isArray(s.sections) || !s.sections.length ||
-    !s.sections.every((g: Section,i: number) => Number.isInteger(g?.start) &&
-      (i === 0 ? g.start === 0 : g.start > s.sections[i-1].start) && g.start < s.items.length &&
-      [1,2,3,4].includes(g.columns) && typeof g.instruction === "string")))
-    throw new Error("Check section starts, instructions and columns.");
-  for (const g of s.sections ?? []) {
-    if (g.working !== undefined && (!papers.includes(g.working?.paper) ||
-        !Number.isInteger(g.working.height) || g.working.height < 5 || g.working.height > 150))
-      throw new Error("Choose a paper type and 5–150 mm of working space.");
-  }
-  for (const q of s.items) {
-    if (q.line !== undefined && (!s.sections || !Number.isInteger(q.line?.slope) ||
-        Math.abs(q.line.slope)>5 || !Number.isInteger(q.line.intercept) || Math.abs(q.line.intercept)>4))
-      throw new Error("Line graphs require textbook sections and integer coefficients within range.");
-  }
-  return s;
-}
+import type { Sheet, Item, Section, Line } from "../../api/_worksheet.ts";
+export * from "../../api/_worksheet.ts";
 
 export function pages(s: Sheet) {
   const n = s.columns * s.rows;

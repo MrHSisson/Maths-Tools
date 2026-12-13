@@ -23,3 +23,11 @@ A textbook item can include `"line":{"slope":-2,"intercept":2}`. This prints bla
 ## Future work — adding representations across resources
 
 Harry flagged the workflow for introducing new representations into decks and worksheets as cumbersome on 13 December 2026. Audit the steps for adding one representation, including agent authoring, validation, menus, editing, slide reveals, pupil print and worked answers. Aim for one shared definition and a documented way to verify it on both surfaces. Use the straight-line graph as a test case. This is a follow-up, not part of the mixed worksheet release.
+
+## Shared library
+
+Signed-in teachers can open **Library** from Studio or **Worksheet library** on the phone deck page. Search titles and folder paths. Filtering by a year also shows worksheets in its classes. Use the folder icon on a row to move the shared worksheet without opening it. Each worksheet has one home in the existing class or topic trees, or is unfiled. Removing the folder leaves its worksheets unfiled.
+
+Opening a shared worksheet makes a local draft on that device. It remains in browser storage after sign-out. Use a trusted browser. Edits are local until **Save current draft** and **Update shared copy**. Choose **Save new copy** to branch off a separate worksheet. If another device updated or moved the worksheet, refresh and reopen the latest copy or keep your changes separately. Existing local worksheets are never uploaded automatically.
+
+The private endpoint is /api/worksheets. GET lists summaries and folders. GET with id returns one sheet. POST with id, folder (or null), version and data saves it. Use version 0 to create, the current version to update, or move=true in place of data to change filing alone. A 409 means reread before proceeding.

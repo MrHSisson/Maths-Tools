@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowDown, ArrowUp, Copy, Download, Plus, Printer, Trash2, Upload } from "lucide-react";
+import Library, {type Reference} from "./Library";
+import {useDevMode} from "../devMode";
+import { Cloud, ArrowLeft, ArrowDown, ArrowUp, Copy, Download, Plus, Printer, Trash2, Upload } from "lucide-react";
 import { InlineMath } from "../shared/components/MathRenderer";
 import Book from "./Book";
 import { withLine, type Working, mixedSample, textbookSample, pages, papers, parseSheet, sample, type Sheet } from "./model";
@@ -23,13 +25,26 @@ function drafts() {
   return list;
 }
 
+function reference(key:string):Reference|undefined {
+  try { return JSON.parse(localStorage.getItem("worksheet-source:"+key) ?? "null") ?? undefined; }
+  catch { return undefined; }
+}
+
 export default function Studio() {
+  const signedIn=useDevMode();
+  const [shared,showShared]=useState(new URLSearchParams(location.search).has("library"));
   const [library, setLibrary] = useState(drafts);
   const [id, setId] = useState(() => {
     const requested = new URLSearchParams(location.search).get("id");
     return requested && library.has(requested) ? requested : library.keys().next().value ?? crypto.randomUUID();
   });
   const [s, set] = useState(library.get(id) ?? templates[0]);
+  const [source,link]=useState(()=>reference(id));
+  function remember(key:string,ref:Reference) {
+    link(ref);
+    try { localStorage.setItem("worksheet-source:"+key,JSON.stringify(ref)); }
+    catch { warn("Shared successfully. This browser could not remember the link."); }
+  }
   const [index, select] = useState(0);
   const [answers, show] = useState(false);
   const [error, warn] = useState("");
@@ -68,7 +83,7 @@ export default function Studio() {
   }, [s, id]);
 
   function open(sheet: Sheet, key: string = crypto.randomUUID()) {
-    setId(key); set(sheet); select(0); show(false); warn("");
+    link(reference(key));setId(key); set(sheet); select(0); show(false); warn("");
     window.scrollTo(0,0);
   }
   function patch(change: Partial<Sheet>) { set({...s,...change}); warn(""); }
@@ -100,9 +115,15 @@ export default function Studio() {
   }
   return <div className="ws">
     <style>{'@media print { @page { size:A4 portrait; margin:0 } body { margin:0 } }'}</style>
+    {signedIn && shared && <Library sheet={s} source={source} close={()=>showShared(false)}
+      saved={ref=>remember(id,ref)} open={(data,ref)=>{
+        const key=crypto.randomUUID();
+        open(data,key);remember(key,ref);showShared(false);
+      }}/>}
     <header className="ws-bar">
       <Link to="/deck-gallery" aria-label="Back to decks"><ArrowLeft size={18}/></Link>
       <strong>Worksheets</strong>
+      {signedIn && <button title="Shared worksheets" onClick={()=>showShared(true)}><Cloud size={17}/>Library</button>}
       <select aria-label="Local worksheets" value={id} onChange={e => open(library.get(e.target.value)!, e.target.value)}>
         {[...library].map(([key,d]) => <option key={key} value={key}>{d.title || "Untitled"}</option>)}
       </select>
