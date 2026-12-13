@@ -119,12 +119,12 @@ function solveRange(d: GameProblemData): SolveStep[] {
     pieces.push({ k, text: rangeText(range) });
     pieceBars.push({ label: `By ${nameOf(t, axis, k)}`, range });
     out.push(step(`All of these must hold together, so ${nameOf(t, axis, s)} is dominated by ${nameOf(t, axis, k)} only where the shaded parts overlap.`,
-      { domOn: { axis, index: s }, domBy: { axis, index: k }, lines: [`${rangeText(range)}`], bars: [...posBars, { label: "All together", range }] }, "Combine"));
+      { domOn: { axis, index: s }, domBy: { axis, index: k }, lines: [`${rangeText(range)}`], bars: [...posBars, { label: "All together", range, final: true }] }, "Combine"));
   });
   if (pieces.length > 1) {
-    out.push(step(`Dominated by either line, so join the two ranges with "or": shade everything that either line shades.`, { domOn: { axis, index: s }, lines: [rangeText(whole)], bars: [...pieceBars, { label: "Either", range: whole }] }, "Join"));
+    out.push(step(`Dominated by either line, so join the two ranges with "or": shade everything that either line shades.`, { domOn: { axis, index: s }, lines: [rangeText(whole)], bars: [...pieceBars, { label: "Either", range: whole, final: true }] }, "Join"));
   }
-  if (pieces.length === 0) out.push(step(`No other line ever beats ${nameOf(t, axis, s)} in every position.`, { domOn: { axis, index: s }, lines: [rangeText(whole)], bars: [{ label: "Never", range: whole }] }, "None"));
+  if (pieces.length === 0) out.push(step(`No other line ever beats ${nameOf(t, axis, s)} in every position.`, { domOn: { axis, index: s }, lines: [rangeText(whole)], bars: [{ label: "Never", range: whole, final: true }] }, "None"));
   return out;
 }
 

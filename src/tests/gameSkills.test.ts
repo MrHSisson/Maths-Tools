@@ -157,3 +157,19 @@ describe("variety", () => {
     }
   });
 });
+
+describe("the working of both tools is written in LaTeX", () => {
+  const outside = (s: string): string => s.split(/(\$[^$]+\$)/g).filter((_, i) => i % 2 === 0).join(" ");
+  it("strategy names, minus signs and numbers are never left as plain text in a caption or a working line", () => {
+    for (const { seed } of ALL) for (const st of seed.subTools) for (let level = 1; level <= (st.levels ?? 3); level++) for (let n = 0; n < 20; n++) {
+      for (const s of solveGame(gen(seed, st.key, level))) {
+        for (const t of [s.caption, ...s.gameView!.lines]) {
+          const plain = outside(t);
+          expect(plain, t).not.toMatch(/[A-Z][₀-₉]/);
+          expect(plain, t).not.toMatch(/−\d/);
+          expect(plain, t).not.toMatch(/\d/);
+        }
+      }
+    }
+  });
+});

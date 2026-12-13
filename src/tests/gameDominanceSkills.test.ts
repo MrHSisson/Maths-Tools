@@ -8,6 +8,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import PayoffView from "../shared/decision/representations/PayoffView";
 import NumberLines from "../shared/decision/representations/NumberLines";
 import { solveGame } from "../shared/decision/gameSolve";
+import { mathProblem } from "../shared/decision/gameSteps";
 import { atX, dominanceRange, inRange, rat } from "../shared/decision/gameDominance";
 import { referenceDominatedAt, referenceDominations, referenceGame } from "../shared/decision/gameReference";
 import type { DecisionProblem, GenerateContext } from "../shared/decision";
@@ -43,6 +44,34 @@ describe("every question of the Dominance tool", () => {
       });
     }
   }
+});
+
+describe("the working is written in LaTeX", () => {
+  const outside = (s: string): string => s.split(/(\$[^$]+\$)/g).filter((_, i) => i % 2 === 0).join(" ");
+  it("strategy names, minus signs and the letter x are never left as plain text in a caption or a working line", () => {
+    for (const st of dominance.subTools) for (let level = 1; level <= st.levels; level++) for (let n = 0; n < 25; n++) {
+      for (const s of solveGame(gen(st.key, level))) {
+        for (const t of [s.caption, ...s.gameView!.lines]) {
+          const plain = outside(t);
+          expect(plain, t).not.toMatch(/[A-Z][₀-₉]/);
+          expect(plain, t).not.toMatch(/−\d/);
+          expect(plain, t).not.toMatch(/\$/);
+        }
+      }
+    }
+  });
+});
+
+describe("the question the shell shows is written in LaTeX too", () => {
+  it("the prompt, context and answer have valid maths, and a range answer is an inequality", () => {
+    for (const st of dominance.subTools) for (let level = 1; level <= st.levels; level++) for (let n = 0; n < 25; n++) {
+      const p = mathProblem(gen(st.key, level));
+      const d = p.game as GameProblemData;
+      for (const t of [p.prompt, p.answer.text, d.context ?? ""].flatMap(maths)) expect(() => katex.renderToString(t, { throwOnError: true }), t).not.toThrow();
+      expect(p.answer.text).not.toMatch(/[A-Z][₀-₉]/);
+      if (d.kind === "range") expect(p.answer.text).toMatch(/\$[^$]*x[^$]*\$|all values|no values/);
+    }
+  });
 });
 
 describe("find: the answer is what the reference finds", () => {

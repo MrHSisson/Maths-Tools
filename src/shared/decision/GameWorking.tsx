@@ -34,7 +34,7 @@ function Page({ p, v }: { p: DecisionProblem; v: GameViewState | undefined }) {
   const answerTable = v?.answer?.table ?? d.answerTable;
   return (
     <div>
-      {d.context && <div style={{ maxWidth: "34em", fontSize: "0.62em", lineHeight: 1.4, color: "#334155", marginBottom: "0.9em" }}>{d.context}</div>}
+      {d.context && <div style={{ maxWidth: "34em", fontSize: "0.62em", lineHeight: 1.4, color: "#334155", marginBottom: "0.9em" }}><Prose text={d.context} /></div>}
       <div style={{ display: "flex", flexWrap: "wrap", gap: "1.2em 2.2em", alignItems: "flex-start" }}>
         {showMain && (
           <div>
@@ -60,7 +60,14 @@ function Page({ p, v }: { p: DecisionProblem; v: GameViewState | undefined }) {
           {v.lines.map((l, i) => <div key={i}><Prose text={l} /></div>)}
         </div>
       )}
-      {v?.bars && v.bars.length > 0 && <div style={{ marginTop: "0.8em", fontSize: "1em" }}><NumberLines bars={v.bars} /></div>}
+      {v?.bars && v.bars.length > 0 && (
+        <div style={{ marginTop: "0.9em" }}>
+          <div style={label}>Where x can be</div>
+          <div style={{ display: "inline-block", maxWidth: "100%", background: "#fff", border: "1px solid #e2e8f0", borderRadius: "0.7em", padding: "0.5em 0.7em", boxShadow: "0 1px 2px rgba(15,23,42,0.05)" }}>
+            <NumberLines bars={v.bars} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -104,7 +111,7 @@ export function GameSolution({ p, steps }: { p: DecisionProblem; steps: SolveSte
       <div style={{ fontSize: 17 }}><Page p={p} v={last} /></div>
       {steps.map((s, i) => (
         <div key={i}>
-          <div style={{ fontSize: 14, color: "#475569", lineHeight: 1.45 }}>{s.caption}</div>
+          <div style={{ fontSize: 14, color: "#475569", lineHeight: 1.45 }}><Prose text={s.caption} /></div>
           {s.gameView && s.gameView.lines.length > 0 && <div style={{ fontSize: 16, marginTop: 2, color: INK }}>{s.gameView.lines.map((l, k) => <div key={k}><Prose text={l} /></div>)}</div>}
         </div>
       ))}

@@ -71,7 +71,7 @@ export interface GameProblemData {
 }
 
 /** One number line: where x is allowed to be (shaded), with an open or closed circle at each end. */
-export interface NumberBar { label: string; range: Interval[] }
+export interface NumberBar { label: string; range: Interval[]; /** the bar that is the answer, drawn on a green card */ final?: boolean }
 
 /** How much of a game picture is drawn at one step. */
 export interface GameViewState {

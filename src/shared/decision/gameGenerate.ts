@@ -4,6 +4,7 @@
 
 import { analysePure, fromSharedTotal, hasBothSigns, labelsOf, negateTranspose, otherShare, type GameMatrix } from "./game";
 import type { GamePlayers, GameProblemData, GameTable, ReadAsk } from "./gameTypes";
+import { who } from "./gameSteps";
 
 export const rnd = (n: number): number => Math.floor(Math.random() * n);
 export const randInt = (a: number, b: number): number => a + rnd(b - a + 1);
@@ -60,8 +61,8 @@ function wishMatrix(w: MatrixWish): GameMatrix {
   throw new Error(`game generator: no ${w.m}×${w.n} ${w.type} matrix found`);
 }
 
-export const aName = (p: GamePlayers) => p.a;
-export const bName = (p: GamePlayers) => p.b;
+export const aName = (p: GamePlayers) => who(p.a);
+export const bName = (p: GamePlayers) => who(p.b);
 
 // ═══════════════════════════════════════════════════════════════════════════════════════
 // Play-safe and stable (game-playsafe)

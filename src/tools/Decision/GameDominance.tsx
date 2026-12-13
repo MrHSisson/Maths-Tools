@@ -3,6 +3,7 @@ import GameCanvas, { GameSolution } from "../../shared/decision/GameWorking";
 import { genFind, genRange, genReduce } from "../../shared/decision/gameDominanceGenerate";
 import type { GameQuestion } from "../../shared/decision/gameGenerate";
 import { solveGame } from "../../shared/decision/gameSolve";
+import { mathProblem } from "../../shared/decision/gameSteps";
 
 // ═════════════════════════════════════════════════════════════════════════════════════════════
 // Dominance — Decision Maths (AQA 7366 / 7367 DF4), built on DecisionShell with the pay-off table as its picture (specs/game-dominance.md).
@@ -19,7 +20,7 @@ const SUB_TOOLS = [
   { key: "gtRange", label: "Range of values", levels: 3, blurb: "For which x is a line dominated?" },
 ];
 
-function generate(level: number, ctx?: GenerateContext): DecisionProblem {
+function generateRaw(level: number, ctx?: GenerateContext): DecisionProblem {
   const sub = ctx?.subTool ?? "gtFind";
   const o = ctx?.options ?? {};
   const dominance = o.dmKind ?? (level === 1 ? "strict" : "either");
@@ -35,6 +36,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   return { kind: q.data.kind, level, game: q.data, prompt: q.prompt, answer: { text: q.answerText }, matrixMode: "off" } as unknown as DecisionProblem;
 }
 
+const generate = (level: number, ctx?: GenerateContext): DecisionProblem => mathProblem(generateRaw(level, ctx));
 const solve = (p: DecisionProblem): SolveStep[] => solveGame(p);
 const renderCanvas = (p: DecisionProblem, step: SolveStep | undefined) => <GameCanvas p={p} step={step} />;
 const renderSolution = (p: DecisionProblem, steps: SolveStep[]) => <GameSolution p={p} steps={steps} />;
@@ -188,4 +190,4 @@ export default function App() {
   );
 }
 
-export const __seed = { generate, subTools: SUB_TOOLS };
+export const __seed = { generate: generateRaw, subTools: SUB_TOOLS };

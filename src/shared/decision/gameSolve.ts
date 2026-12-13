@@ -3,34 +3,34 @@
 
 import { analysePure } from "./game";
 import { solveDominance } from "./gameDominanceSolve";
-import { num, resultWords } from "./gameGenerate";
-import { andList, pureSteps, step, tex } from "./gameSteps";
+import { resultWords } from "./gameGenerate";
+import { andList, m, pureSteps, step, tex, who } from "./gameSteps";
 import type { GameProblemData, GameTable, GameViewState } from "./gameTypes";
 import type { DecisionProblem, SolveStep } from "./types";
 
 function solveRead(d: GameProblemData): SolveStep[] {
   const t = d.table, M = t.M, p = d.players;
-  const A = p.a, B = p.b;
+  const A = who(p.a), B = who(p.b);
   if (d.ask === "pair") {
     const [i, j] = d.cell!;
     return [
       step(`${A} plays ${t.rowNames[i]}: that is this row.`, { hiRow: i }),
       step(`${B} plays ${t.colNames[j]}: that is this column.`, { hiRow: i, hiCol: j }),
-      step(`Where they meet: ${num(M[i][j])}.`, { hiCell: [i, j], lines: [`${resultWords(M[i][j], p)}.`] }),
+      step(`Where they meet: ${m(M[i][j])}.`, { hiCell: [i, j], lines: [`${resultWords(M[i][j], p)}.`] }),
     ];
   }
   if (d.ask === "aBest") {
     const [i, j] = d.cell!;
     return [
       step(`${B} plays ${t.colNames[j]}: look down this column.`, { hiCol: j }),
-      step(`${A} wants the largest pay-off: ${num(M[i][j])}, in ${t.rowNames[i]}.`, { hiCol: j, hiCell: [i, j], lines: [`${t.rowNames[i]}, a pay-off of $${M[i][j]}$.`] }),
+      step(`${A} wants the largest pay-off: ${m(M[i][j])}, in ${t.rowNames[i]}.`, { hiCol: j, hiCell: [i, j], lines: [`${t.rowNames[i]}, a pay-off of $${M[i][j]}$.`] }),
     ];
   }
   if (d.ask === "bBest") {
     const [i, j] = d.cell!;
     return [
       step(`${A} plays ${t.rowNames[i]}: look along this row.`, { hiRow: i }),
-      step(`${B} wants the least pay-off to ${A}: ${num(M[i][j])}, in ${t.colNames[j]}.`, { hiRow: i, hiCell: [i, j], lines: [`${t.colNames[j]}, a pay-off to ${A} of $${M[i][j]}$.`] }),
+      step(`${B} wants the least pay-off to ${A}: ${m(M[i][j])}, in ${t.colNames[j]}.`, { hiRow: i, hiCell: [i, j], lines: [`${t.colNames[j]}, a pay-off to ${A} of $${M[i][j]}$.`] }),
     ];
   }
   const a = analysePure(M);
@@ -38,13 +38,13 @@ function solveRead(d: GameProblemData): SolveStep[] {
     const who = andList(t.rowNames, a.aPlaySafe);
     return [
       step(`Least in each row: what each strategy guarantees.`, { rowMins: true, lines: [`Row minima: $${tex(a.rowMins)}$`] }),
-      step(`At least ${num(d.atLeast)}: ${who}.`, { rowMins: true, markMax: true, lines: [`Row minima: $${tex(a.rowMins)}$`, `${who} guarantee at least $${d.atLeast}$.`] }),
+      step(`At least ${m(d.atLeast)}: ${who}.`, { rowMins: true, markMax: true, lines: [`Row minima: $${tex(a.rowMins)}$`, `${who} guarantee at least $${d.atLeast}$.`] }),
     ];
   }
   const i = d.index!;
   return [
     step(`${A} plays ${t.rowNames[i]}: look along this row.`, { hiRow: i }),
-    step(`${B} will choose the least in the row: ${num(a.rowMins[i])}.`, { hiRow: i, rowMins: true, lines: [`${A} is sure to get at least $${a.rowMins[i]}$.`] }),
+    step(`${B} will choose the least in the row: ${m(a.rowMins[i])}.`, { hiRow: i, rowMins: true, lines: [`${A} is sure to get at least $${a.rowMins[i]}$.`] }),
   ];
 }
 
@@ -64,10 +64,10 @@ function solveBuild(d: GameProblemData): SolveStep[] {
 function solveOther(d: GameProblemData): SolveStep[] {
   const t = d.table, ans = d.answerTable!;
   const neg: GameTable = { M: t.M.map((r) => r.map((v) => (v === 0 ? 0 : -v))), rowNames: t.rowNames, colNames: t.colNames, rowOwner: t.rowOwner, colOwner: t.colOwner };
-  const them = d.layout === "b" ? d.players.a : d.players.b;
+  const them = who(d.layout === "b" ? d.players.a : d.players.b);
   return [
     step(`${them}'s pay-offs are the negatives of these.`, { answer: { table: neg, rows: neg.M.length } }, "Negate"),
-    step(`${ans.rowOwner} chooses the rows now: turn the table over.`, { answer: { table: ans, rows: ans.M.length } }, "Transpose"),
+    step(`${who(ans.rowOwner)} chooses the rows now: turn the table over.`, { answer: { table: ans, rows: ans.M.length } }, "Transpose"),
   ];
 }
 
@@ -76,7 +76,7 @@ function solvePure(d: GameProblemData): SolveStep[] {
   const p = d.players;
   const main: GameViewState["main"] = d.work ? "work" : "given";
   const out: SolveStep[] = [];
-  if (d.work) out.push(step(`${p.a}'s pay-offs: negate ${p.b}'s, then turn the table over.`, { main }, "Convert"));
+  if (d.work) out.push(step(`${who(p.a)}'s pay-offs: negate ${who(p.b)}'s, then turn the table over.`, { main }, "Convert"));
   return [...out, ...pureSteps(W, p, d.kind !== "playsafe", main)];
 }
 
