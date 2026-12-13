@@ -7,7 +7,7 @@ import { InlineMath } from "../components/MathRenderer";
 // ═════════════════════════════════════════════════════════════════════
 // ExamStudio — a template for an exam-style question, designed on its own (not inside DecisionShell).
 //
-//   Way in   `StudioMenu`: a plain list of question types, each with an AS and an A-level button.
+//   Way in   `StudioMenu`: a plain list of question types, with one AS / A-level switch above it.
 //   Stage    `StudioQuestion`: no header bar, no footer bar. The problem and its figure are the hero on the left (raised, with room around it); the parts are a rail
 //            of cards on the right, each with its own colour, its marks, and one clear "Reveal" that opens the answer, the mark scheme and the working in place.
 //            The only things that float are two small pills at the top corners and one round "New question" button; they sit over the page, they are not bars.
@@ -24,11 +24,11 @@ const answerStepOf = (p: ExamPart): SolveStep | undefined => p.stepView ?? (p.vi
 // ── Way in ─────────────────────────────────────────────────────────────────────────────────────
 export interface StudioTopic { key: string; label: string; blurb: string }
 
-/** a plain list: each topic is a row with its blurb and one button per level, so there is no separate level control */
-export function StudioMenu({ eyebrow, title, topics, levels, onStart, onBack }: {
+/** a plain list of question types and one AS / A-level switch above it; tapping a row starts that question at the chosen level */
+export function StudioMenu({ eyebrow, title, topics, levels, level, onLevel, onStart, onBack }: {
   eyebrow: string; title: string; topics: StudioTopic[];
-  levels: { label: string; hint: string }[];
-  onStart: (topic: string, level: number) => void; onBack?: () => void;
+  levels: { label: string; hint: string }[]; level: number; onLevel: (n: number) => void;
+  onStart: (topic: string) => void; onBack?: () => void;
 }) {
   return (
     <div className={PAGE}>
@@ -36,19 +36,22 @@ export function StudioMenu({ eyebrow, title, topics, levels, onStart, onBack }: 
         {onBack && <button onClick={onBack} className="text-xs font-medium text-slate-500 hover:text-slate-800">‹ Home</button>}
         <div className="mt-3 text-xs font-semibold uppercase tracking-widest text-slate-400">{eyebrow}</div>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight">{title}</h1>
-        <p className="mt-1 text-sm text-slate-500">Pick a question type, then AS or A-level.</p>
-        <ul className="mt-5 divide-y divide-slate-200 overflow-hidden rounded-xl bg-white ring-1 ring-slate-200">
+        <div className="mt-4 inline-flex rounded-full bg-slate-200/70 p-1">
+          {levels.map((l, i) => (
+            <button key={l.label} onClick={() => onLevel(i + 1)} className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${level === i + 1 ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>{l.label}</button>
+          ))}
+        </div>
+        <div className="mt-1.5 text-xs text-slate-500">{levels[level - 1]?.hint}</div>
+        <ul className="mt-4 divide-y divide-slate-200 overflow-hidden rounded-xl bg-white ring-1 ring-slate-200">
           {topics.map((t) => (
-            <li key={t.key} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
-              <div className="min-w-0 flex-1 basis-56">
-                <div className="text-sm font-semibold">{t.label}</div>
-                <div className="text-xs text-slate-500 leading-snug">{t.blurb}</div>
-              </div>
-              <div className="flex gap-2">
-                {levels.map((l, i) => (
-                  <button key={l.label} onClick={() => onStart(t.key, i + 1)} title={l.hint} className="h-8 rounded-full px-3.5 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-200 hover:bg-indigo-50">{l.label}</button>
-                ))}
-              </div>
+            <li key={t.key}>
+              <button onClick={() => onStart(t.key)} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-slate-50">
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm font-semibold">{t.label}</div>
+                  <div className="text-xs text-slate-500 leading-snug">{t.blurb}</div>
+                </div>
+                <span className="text-slate-300 text-lg" aria-hidden>›</span>
+              </button>
             </li>
           ))}
         </ul>

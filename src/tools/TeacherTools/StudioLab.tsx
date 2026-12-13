@@ -24,10 +24,10 @@ export default function StudioLab() {
   const make = (t: string, lv: number) => generateLpExam(lv >= 2 ? 2 : 1, t as LpChain | "any");
   const [problem, setProblem] = useState<DecisionProblem | null>(null);
   const shown = (st: SolveStep | undefined) => (problem ? <LpExamCanvas p={problem} step={st} /> : null);
-  const start = (t: string, lv: number) => { setTopic(t); setLevel(lv); setProblem(make(t, lv)); };
+  const start = (t: string) => { setTopic(t); setProblem(make(t, level)); };
 
   if (!topic || !problem)
-    return <StudioMenu eyebrow="Linear programming" title="Exam questions" topics={TOPICS} levels={LEVELS} onStart={start} onBack={() => { window.location.href = "/"; }} />;
+    return <StudioMenu eyebrow="Linear programming" title="Exam questions" topics={TOPICS} levels={LEVELS} level={level} onLevel={setLevel} onStart={start} onBack={() => { window.location.href = "/"; }} />;
   return (
     <StudioQuestion key={problem.exam!.id} problem={problem} shown={shown} eyebrow={`${TOPICS.find((t) => t.key === topic)?.label ?? ""} · ${LEVELS[level - 1].label}`}
       onNew={() => setProblem(make(topic, level))} onMenu={() => { setTopic(null); setProblem(null); }} />
