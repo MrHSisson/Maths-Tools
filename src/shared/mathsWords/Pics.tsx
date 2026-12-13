@@ -447,6 +447,68 @@ function Tally({ n }: { n: number }) {
   );
 }
 
+// ── Factor tree and prime-factor Venn (topic sets) ───────────────────────────
+
+const smallestPrime = (n: number) => { for (let p = 2; p * p <= n; p++) if (n % p === 0) return p; return n; };
+const primesOf = (n: number): number[] => { const o: number[] = []; for (let p = 2; n > 1; p++) while (n % p === 0) { o.push(p); n /= p; } return o; };
+
+interface TNode { v: number; kids?: [TNode, TNode] }
+const treeOf = (n: number): TNode => {
+  const p = smallestPrime(n);
+  return p === n ? { v: n } : { v: n, kids: [{ v: p }, treeOf(n / p)] };
+};
+
+/** A factor tree: prime on the left of each split (orange), the rest carried down on the right. */
+function FTree({ n }: { n: number }) {
+  const root = treeOf(n);
+  const depth = (t: TNode): number => (t.kids ? 1 + Math.max(depth(t.kids[0]), depth(t.kids[1])) : 0);
+  const leaves = (t: TNode): number => (t.kids ? leaves(t.kids[0]) + leaves(t.kids[1]) : 1);
+  const D = depth(root), L = leaves(root), dx = 44, dy = 50, W = Math.max(L * dx, 120), H = D * dy + 50;
+  let leaf = 0;
+  const els: JSX.Element[] = [];
+  const place = (t: TNode, d: number): number => {
+    let x: number;
+    if (t.kids) {
+      const xs = t.kids.map(k => place(k, d + 1));
+      x = (xs[0] + xs[1]) / 2;
+      t.kids.forEach((_, i) => els.push(<line key={`l${d}-${i}-${t.v}-${xs[i]}`} x1={x} y1={d * dy + 25} x2={xs[i]} y2={(d + 1) * dy + 25} stroke={INK} strokeWidth={3} />));
+    } else x = (leaf++ + 0.5) * (W / L);
+    const prime = !t.kids;
+    els.push(
+      <g key={`n${d}-${t.v}-${x}`}>
+        <circle cx={x} cy={d * dy + 25} r={19} fill={prime ? "#fed7aa" : FILL} stroke={prime ? ACCENT : INK} strokeWidth={3} />
+        <text x={x} y={d * dy + 25} textAnchor="middle" dominantBaseline="central" fontSize={19} fontWeight={700} fill={INK}>{t.v}</text>
+      </g>,
+    );
+    return x;
+  };
+  place(root, 0);
+  return <svg viewBox={`0 0 ${W} ${H}`} style={{ display: "block", width: "100%", height: "100%" }}>{els}</svg>;
+}
+
+/** Prime factors of a (left), b (right) and both (middle), asking for the HCF or the LCM. */
+function PfVenn({ a, b, ask }: { a: number; b: number; ask: "hcf" | "lcm" }) {
+  const pa = primesOf(a), pb = primesOf(b);
+  const rest = pb.slice();
+  const both: number[] = [], onlyA: number[] = [];
+  pa.forEach(p => { const i = rest.indexOf(p); if (i >= 0) { both.push(p); rest.splice(i, 1); } else onlyA.push(p); });
+  const txt = (xs: number[], x: number) => (
+    <text x={x} y={86} textAnchor="middle" fontSize={17} fontWeight={700} fill={INK}>
+      {xs.map((p, i) => <tspan key={i} x={x} dy={i === 0 ? -((xs.length - 1) * 10) : 20}>{p}</tspan>)}
+    </text>
+  );
+  return (
+    <svg viewBox="0 0 260 190" style={{ display: "block", width: "100%", height: "100%" }}>
+      <circle cx={95} cy={88} r={64} fill="#38bdf8" fillOpacity={0.4} stroke={INK} strokeWidth={4} />
+      <circle cx={165} cy={88} r={64} fill="#fbbf24" fillOpacity={0.4} stroke={INK} strokeWidth={4} />
+      <text x={62} y={14} textAnchor="middle" fontSize={18} fontWeight={700} fill={INK}>{a}</text>
+      <text x={198} y={14} textAnchor="middle" fontSize={18} fontWeight={700} fill={INK}>{b}</text>
+      {txt(onlyA, 66)}{txt(both, 130)}{txt(rest, 194)}
+      <text x={130} y={182} textAnchor="middle" fontSize={20} fontWeight={700} fill={ACCENT}>{ask === "hcf" ? "HCF = ?" : "LCM = ?"}</text>
+    </svg>
+  );
+}
+
 export function PicView({ p }: { p: Pic }) {
   switch (p.t) {
     case "angle": return <Angle deg={p.deg} />;
@@ -475,5 +537,7 @@ export function PicView({ p }: { p: Pic }) {
     case "piechart": return <PieChart />;
     case "barchart": return <BarChart />;
     case "tally": return <Tally n={p.n} />;
+    case "ftree": return <FTree n={p.n} />;
+    case "pfvenn": return <PfVenn a={p.a} b={p.b} ask={p.ask} />;
   }
 }

@@ -21,3 +21,8 @@ export function ClueView({ clue, phone, scale = 1 }: { clue: Clue; phone?: boole
   }
   return <div className="mx-auto h-full w-full" style={{ maxWidth: 640 }}><PicView p={clue.p} /></div>;
 }
+
+/** A word as the class sees it: plain text, or KaTeX when the word is an expression (8x, 2² × 3). */
+export function WordLabel({ word }: { word: { word: string; tex?: string } }) {
+  return word.tex ? <MathRenderer latex={word.tex} /> : <>{word.word}</>;
+}

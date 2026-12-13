@@ -1,6 +1,6 @@
 // Maths Words Bingo — board building and win checking (the word bank is in src/shared/mathsWords).
 import {
-  eligibleWords, groupMates, pickWords, maxDistinct, shuffle,
+  eligibleWords, groupMates, groupOf, pickWords, maxDistinct, shuffle,
   type MathsWord, type Rng, type WordFilter,
 } from "../../shared/mathsWords/words";
 
@@ -17,7 +17,7 @@ export function swapWord(board: MathsWord[], outId: string, f: WordFilter, exclu
   const rest = board.filter(w => w.id !== outId);
   const blocked = new Set<string>([...exclude, outId, ...rest.map(w => w.id), ...rest.flatMap(w => groupMates(w.id))]);
   const cands = shuffle(eligibleWords(f).filter(w => !blocked.has(w.id)), rng);
-  return cands.find(w => w.pack === out.pack) ?? cands[0] ?? null;
+  return cands.find(w => groupOf(w, f) === groupOf(out, f)) ?? cands[0] ?? null;
 }
 
 export const newRoundOrder = (board: MathsWord[], rng: Rng): string[] => shuffle(board.map(w => w.id), rng);

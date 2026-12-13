@@ -1,4 +1,7 @@
 // Maths word bank — shared by Words Bingo, Hangman and Pairs. Words, clues, packs and key stages (no React).
+import { TOPIC_WORDS, PACK_INCLUDES, TOPIC_CONFLICTS, WORD_TOPICS, PACK_TOPIC } from "./topicWords";
+import type { TopicId, TopicPick } from "./topics";
+
 // Scope: KS2 and below, plus a few easily recognisable KS3 words.
 
 // ── Clue model ───────────────────────────────────────────────────────────────
@@ -31,34 +34,65 @@ export type Pic =
   | { t: "numberline" }
   | { t: "piechart" }
   | { t: "barchart" }
-  | { t: "tally"; n: number };
+  | { t: "tally"; n: number }
+  | { t: "ftree"; n: number }                                          // a factor tree of n, ending in primes
+  | { t: "pfvenn"; a: number; b: number; ask: "hcf" | "lcm" };         // prime factors of a and b in a Venn diagram
 
-export type Clue =
+/** Support: the basics. Core: typical for the year. Stretch: harder, GCSE-style. One scale for every pack. */
+export type Level = "support" | "core" | "stretch";
+
+export type { TopicId };
+
+export type Clue = (
   | { k: "def"; s: string }   // plain-text definition
   | { k: "sym"; s: string }   // KaTeX: a symbol, number or notation
-  | { k: "pic"; p: Pic };     // a drawn representation
+  | { k: "pic"; p: Pic }      // a drawn representation
+) & { lv?: Level; tp?: TopicId };  // this hint's own level and lesson topic, if they differ from its word's
 
-export type PackId = "shapes" | "number" | "fractions" | "measures" | "data" | "algebra";
+export type PackId =
+  | "shapes" | "number" | "fractions" | "measures" | "data" | "algebra"   // key term packs: mixed categories of vocabulary
+  | "numwords" | "algwords" | "numskills" | "tables" | "add" | "sub" | "div" | "collect";  // unit packs: key words or questions for one area
 
-export type Ks = 2 | 3 | 4;
-
-type RawWord = Omit<MathsWord, "ks">;
+export type RawWord = Omit<MathsWord, "lv" | "also"> & { lv?: Level };
 
 export interface MathsWord {
   id: string;
-  ks: Ks;
-  word: string;
-  pack: PackId;
+  lv: Level;          // the word's level; a single clue can set its own
+  word: string;       // plain text: printed, searched, and used to tell two answers apart
+  tex?: string;       // optional KaTeX to show instead of `word` (e.g. 8x with an italic x)
+  pack: PackId;       // the pack it was written for
+  also?: PackId[];    // other packs that borrow it (a unit pack can use a key term)
+  tp?: TopicId[];     // the lesson topics it belongs to (a clue can set its own)
   clues: Clue[];
 }
 
-export const PACKS: { id: PackId; name: string; blurb: string }[] = [
-  { id: "shapes", name: "Shapes & angles", blurb: "Angles, polygons, circles, 3D shapes" },
-  { id: "number", name: "Number & operations", blurb: "Operations, symbols, number families" },
-  { id: "fractions", name: "Fractions & percentages", blurb: "A half, two thirds… as bars, circles and symbols, plus percentages and decimals" },
-  { id: "measures", name: "Measures, time & money", blurb: "Units, clocks, time, money, temperature" },
-  { id: "data", name: "Data & probability", blurb: "Averages, charts, graphs, chance" },
-  { id: "algebra", name: "Algebra & patterns", blurb: "Letters, equations, sequences, graphs" },
+/** Key terms are the language (a word and what it means); Questions are the skill (an answer and a hint that needs working out). */
+type PackSide = "terms" | "questions";
+export type PackGroup = "terms" | "units";
+
+/** Every pack, one uniform kind of thing. Key term packs are mixed categories of vocabulary; unit packs are a unit's answers and hints (Bingo only). */
+export const PACKS: { id: PackId; name: string; blurb: string; group: PackGroup; side: PackSide }[] = [
+  { id: "shapes", name: "Shapes & angles", blurb: "Angles, polygons, circles, 3D shapes", group: "terms", side: "terms" },
+  { id: "number", name: "Number & operations", blurb: "Operations, symbols, number families", group: "terms", side: "terms" },
+  { id: "fractions", name: "Fractions & percentages", blurb: "A half, two thirds… as bars, circles and symbols, plus percentages and decimals", group: "terms", side: "terms" },
+  { id: "measures", name: "Measures, time & money", blurb: "Units, clocks, time, money, temperature", group: "terms", side: "terms" },
+  { id: "data", name: "Data & probability", blurb: "Averages, charts, graphs, chance", group: "terms", side: "terms" },
+  { id: "algebra", name: "Algebra & patterns", blurb: "Letters, equations, sequences, graphs", group: "terms", side: "terms" },
+  { id: "numwords", name: "Number: key terms", blurb: "HCF, LCM, sum and difference, primes, factors, rounding words, factor trees", group: "units", side: "terms" },
+  { id: "algwords", name: "Algebra: key terms", blurb: "Variable, power, coefficient, term, expression, equation, formula", group: "units", side: "terms" },
+  { id: "numskills", name: "Number skills", blurb: "Multiples, factor pairs, primes, HCF and LCM, rounding, ordering, place value, BIDMAS, estimating", group: "units", side: "questions" },
+  { id: "add", name: "Addition", blurb: "2 and 3 digit sums, with carrying, and decimals", group: "units", side: "questions" },
+  { id: "sub", name: "Subtraction", blurb: "2 and 3 digit differences, with exchanging, and decimals", group: "units", side: "questions" },
+  { id: "tables", name: "Multiplication", blurb: "Times tables to 12 × 12: each answer appears once, so 5 × 6 and 3 × 10 never share a board", group: "units", side: "questions" },
+  { id: "div", name: "Division", blurb: "Division facts, then 2 and 3 digit by 1 digit, and remainders", group: "units", side: "questions" },
+  { id: "collect", name: "Collecting like terms", blurb: "3x + 5x is 8x, then two letters, powers and numbers", group: "units", side: "questions" },
+];
+export const TERM_PACK_IDS: PackId[] = PACKS.filter(p => p.group === "terms").map(p => p.id);
+
+export const LEVELS: { id: Level; name: string; blurb: string }[] = [
+  { id: "support", name: "Support", blurb: "The basics and key ideas" },
+  { id: "core", name: "Core", blurb: "What a typical class meets" },
+  { id: "stretch", name: "Stretch", blurb: "Harder, GCSE-style" },
 ];
 
 export const CLUE_KINDS: { id: ClueKind; name: string; blurb: string }[] = [
@@ -409,7 +443,7 @@ const EXTRA: RawWord[] = [
 
 const RAW_WORDS: RawWord[] = [...SHAPES, ...NUMBER, ...FRACTIONS, ...FRACTION_VOCAB, ...MEASURES, ...DATA, ...ALGEBRA, ...EXTRA];
 
-// Key stage of each word. Everything not listed here is KS2 (KS2 and below).
+// The main bank was written by key stage; it maps onto one scale: KS2 and below = Support, KS3 = Core, KS4 = Stretch. Anything not listed is KS2.
 const idsOf = (pack: PackId, names: string[]) => names.map(n => idOf(pack, n));
 
 const KS3_IDS = new Set<string>([
@@ -428,7 +462,54 @@ const KS4_IDS = new Set<string>([
   ...idsOf("algebra", ["Simultaneous equations", "Quadratic", "Quadratic formula", "Completing the square", "Difference of two squares", "Parabola", "Turning point", "Geometric sequence", "Exponential growth", "Proof"]),
 ]);
 
-export const ALL_WORDS: MathsWord[] = RAW_WORDS.map(w => ({ ...w, ks: KS4_IDS.has(w.id) ? 4 : KS3_IDS.has(w.id) ? 3 : 2 }));
+// ── The bank: built in, plus the shared edits (api/bingo-questions) merged in at runtime ────────────────────────
+
+const topicsFor = (w: RawWord): TopicId[] | undefined => w.tp ?? WORD_TOPICS[w.id] ?? (PACK_TOPIC[w.pack] ? [PACK_TOPIC[w.pack]!] : undefined);
+
+const BUILT_IN: MathsWord[] = [...RAW_WORDS, ...TOPIC_WORDS].map(w => ({
+  ...w, lv: w.lv ?? (KS4_IDS.has(w.id) ? "stretch" : KS3_IDS.has(w.id) ? "core" : "support"),
+  ...(topicsFor(w) ? { tp: topicsFor(w) } : {}),
+}));
+export const BUILT_IN_IDS: ReadonlySet<string> = new Set(BUILT_IN.map(w => w.id));
+export const builtInWord = (id: string): MathsWord | undefined => BUILT_IN.find(w => w.id === id);
+
+/** Packs that borrow a word from another pack (the borrowed word keeps its own home pack). */
+const ALSO = new Map<string, PackId[]>();
+(Object.keys(PACK_INCLUDES) as PackId[]).forEach(pk => PACK_INCLUDES[pk]!.forEach(id => ALSO.set(id, [...(ALSO.get(id) ?? []), pk])));
+export const packsOf = (w: MathsWord): PackId[] => [w.pack, ...(w.also ?? [])];
+
+/** Words with the same answer (two ways of asking for 30, say) are one answer: they never share a board. */
+const answerKey = (w: MathsWord) => w.word.toLowerCase().replace(/\s+/g, "");
+let SAME_ANSWER = new Map<string, string[]>();
+
+/** The live bank. It is one array that is refilled in place, so everything that imports it sees the shared edits once they load. */
+export const ALL_WORDS: MathsWord[] = [];
+
+/** What the shared edits change: words added or replaced (by id), and built-in words taken off. */
+export interface BankEdits { words: MathsWord[]; hidden: string[] }
+
+let bankVersion = 0;
+const bankListeners = new Set<() => void>();
+export const getBankVersion = () => bankVersion;
+export const subscribeBank = (fn: () => void) => { bankListeners.add(fn); return () => { bankListeners.delete(fn); }; };
+
+export function rebuildBank(edits: BankEdits = { words: [], hidden: [] }): void {
+  const replaced = new Set(edits.words.map(w => w.id));
+  const hidden = new Set(edits.hidden);
+  const list = [...BUILT_IN.filter(w => !replaced.has(w.id) && !hidden.has(w.id)), ...edits.words].map(w => {
+    const also = [...new Set([...(w.also ?? []), ...(ALSO.get(w.id) ?? [])])].filter(p => p !== w.pack);
+    return { ...w, ...(also.length ? { also } : { also: undefined }) };
+  });
+  ALL_WORDS.length = 0;
+  ALL_WORDS.push(...list);
+  const byKey = new Map<string, string[]>();
+  ALL_WORDS.forEach(w => byKey.set(answerKey(w), [...(byKey.get(answerKey(w)) ?? []), w.id]));
+  SAME_ANSWER = new Map();
+  byKey.forEach(ids => { if (ids.length > 1) ids.forEach(id => SAME_ANSWER.set(id, ids)); });
+  bankVersion++;
+  bankListeners.forEach(fn => fn());
+}
+rebuildBank();
 
 /** Words that must never share a board, because a clue for one could fit another. */
 export const CONFLICTS: string[][] = [
@@ -439,7 +520,6 @@ export const CONFLICTS: string[][] = [
   ["shapes-circumference", "measures-perimeter", "shapes-arc"],
   ["shapes-diameter", "shapes-chord"],
   ["shapes-congruent", "shapes-similar-shapes"],
-  ["number-common-factor", "number-highest-common-factor"],
   ["number-square-root", "number-surd"],
   ["algebra-quadratic", "algebra-quadratic-formula", "algebra-completing-the-square", "algebra-parabola", "algebra-turning-point"],
   ["number-addition", "number-sum"],
@@ -453,6 +533,24 @@ export const CONFLICTS: string[][] = [
   ["fractions-1-10", "fractions-ten-percent", "fractions-zero-point-one"],
   ["data-average", "data-mean", "data-median", "data-mode"],
   ["algebra-sequence", "algebra-pattern"],
+  // topic sets: their words against the main bank's near-twins
+  ["number-common-factor", "number-highest-common-factor", "numwords-hcf"],
+  ["number-lowest-common-multiple", "numwords-lcm", "numwords-common-multiple"],
+  ["number-round", "numwords-nearest-10", "numwords-nearest-100", "numwords-nearest-whole"],
+  ["number-decimal-places", "numwords-1-dp", "numwords-2-dp", "numwords-3-dp"],
+  ["number-significant-figures", "numwords-1-sf", "numwords-2-sf", "numwords-3-sf"],
+  ["number-factor", "numwords-factor-pair"],
+  ["number-prime-factor", "numwords-product-of-primes"],
+  ["number-power", "algwords-power"],
+  ["algebra-coefficient", "algwords-coefficient"],
+  ["algebra-constant", "algwords-constant"],
+  ["algebra-term", "algwords-term"],
+  ["algebra-like-terms", "algwords-like-terms"],
+  ["algebra-expression", "algwords-expression"],
+  ["algebra-equation", "algwords-equation"],
+  ["algebra-formula", "algwords-formula"],
+  ["algebra-substitute", "algwords-substitute"],
+  ...TOPIC_CONFLICTS,
 ];
 
 // ── Randomness ───────────────────────────────────────────────────────────────
@@ -480,28 +578,37 @@ export function shuffle<T>(arr: readonly T[], rng: Rng): T[] {
 }
 
 
-// ── Key stages and filters ───────────────────────────────────────────────────
+// ── Filters ──────────────────────────────────────────────────────────────────
 
-export const KEY_STAGES: { id: Ks; name: string; blurb: string }[] = [
-  { id: 2, name: "KS2", blurb: "KS2 and below" },
-  { id: 3, name: "KS3", blurb: "Years 7–9" },
-  { id: 4, name: "KS4", blurb: "GCSE" },
-];
+const ALL_LEVELS: Level[] = ["support", "core", "stretch"];
 
-/** What a game draws from: topic packs, clue types and key stages. */
-export interface WordFilter { packs: PackId[]; kinds: ClueKind[]; ks: Ks[] }
+/** What a game draws from: packs (every kind alike), clue types and levels. */
+export interface WordFilter { packs: PackId[]; kinds: ClueKind[]; levels: Level[]; topics?: TopicPick[] }
 
-const cluesFor = (w: MathsWord, kinds: ClueKind[]): Clue[] => w.clues.filter(c => kinds.includes(c.k));
+/** The clues of a word that the filter allows: right kind, and at a chosen level (a clue without its own level takes its word's). */
+const cluesFor = (w: MathsWord, f: Pick<WordFilter, "kinds" | "levels" | "topics">): Clue[] =>
+  w.clues.filter(c => f.kinds.includes(c.k) && f.levels.includes(c.lv ?? w.lv) && inTopics(w, c, f.topics));
+
+/** No `topics` means everything counts. With topics (an empty list is "nothing"), only clues that belong to a chosen topic and side do (a clue takes its word's topics unless it names its own). */
+const inTopics = (w: MathsWord, c: Clue, topics?: TopicPick[]): boolean => {
+  if (!topics) return true;
+  const side = PACKS.find(p => p.id === w.pack)?.side ?? "terms";
+  return topics.some(p => p.sides.includes(side) && (c.tp ? c.tp === p.id : (w.tp ?? []).includes(p.id)));
+};
 
 export const eligibleWords = (f: WordFilter): MathsWord[] =>
-  ALL_WORDS.filter(w => f.packs.includes(w.pack) && f.ks.includes(w.ks) && cluesFor(w, f.kinds).length > 0);
+  ALL_WORDS.filter(w => packsOf(w).some(p => f.packs.includes(p)) && cluesFor(w, f).length > 0);
 
-export const groupMates = (id: string): string[] => CONFLICTS.filter(g => g.includes(id)).flat();
+export const groupMates = (id: string): string[] => [...CONFLICTS.filter(g => g.includes(id)).flat(), ...(SAME_ANSWER.get(id) ?? [])];
 
-/** Words in a fair order across the chosen packs, with conflicting words skipped. */
+/** The share a word counts toward when a board is balanced: its own pack if that is chosen, otherwise a pack that borrows it. */
+export const groupOf = (w: MathsWord, f: WordFilter): PackId => packsOf(w).find(p => f.packs.includes(p)) ?? w.pack;
+
+/** Words in a fair order across the chosen packs and topic sets, with conflicting words skipped. */
 function candidateOrder(f: WordFilter, rng: Rng): MathsWord[] {
   const pool = eligibleWords(f);
-  const lists = f.packs.map(p => shuffle(pool.filter(w => w.pack === p), rng));
+  const groups: string[] = f.packs;
+  const lists = groups.map(g => shuffle(pool.filter(w => groupOf(w, f) === g), rng));
   const interleaved: MathsWord[] = [];
   for (let i = 0; interleaved.length < pool.length; i++) {
     for (const l of lists) if (i < l.length) interleaved.push(l[i]);
@@ -526,8 +633,8 @@ export function pickWords(f: WordFilter, rng: Rng, n: number): MathsWord[] | nul
 }
 
 /** Pick a clue index for a word, preferring clues not yet used for it. */
-export function pickClueIndex(w: MathsWord, kinds: ClueKind[], used: Record<string, number[]>, rng: Rng): number {
-  const all = w.clues.map((c, i) => (kinds.includes(c.k) ? i : -1)).filter(i => i >= 0);
+export function pickClueIndex(w: MathsWord, kinds: ClueKind[], used: Record<string, number[]>, rng: Rng, levels: Level[] = ALL_LEVELS, topics?: TopicPick[]): number {
+  const all = w.clues.map((c, i) => (kinds.includes(c.k) && levels.includes(c.lv ?? w.lv) && inTopics(w, c, topics) ? i : -1)).filter(i => i >= 0);
   const seen = used[w.id] ?? [];
   const fresh = all.filter(i => !seen.includes(i));
   const from = fresh.length > 0 ? fresh : all;
