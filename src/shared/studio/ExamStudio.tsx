@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Check, Clock, Eye, EyeOff, ListOrdered, RefreshCw } from "lucide-react";
+import { Check, Clock, Eye, EyeOff, X, ListOrdered, RefreshCw } from "lucide-react";
 import type { DecisionProblem, ExamPart, SolveStep } from "../decision/types";
 import StepCascade from "../decision/StepCascade";
 import { InlineMath } from "../components/MathRenderer";
@@ -123,15 +123,24 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu }: {
                   </button>
                 )}
                 {working[i] && wSteps.length > 0 && (
-                  <div className="border-t border-slate-200 pt-2">
-                    {/* the working is part of the page: it grows down the card, one step at a time */}
-                    <div className="-mx-3">
-                      <StepCascade steps={wSteps} idx={step} answer={hasModel && reach >= wSteps.length ? p.model.join("\n") : null} all={false} big />
-                    </div>
-                    <div className="mt-1 flex items-center gap-4 text-xs font-semibold">
-                      <button onClick={() => setAt((x) => ({ ...x, [i]: Math.max(0, reach - 1) }))} disabled={reach === 0} className="text-slate-600 disabled:opacity-30 hover:underline">‹ Back</button>
-                      <span className="text-slate-400">Step {reach + 1} of {beats}</span>
-                      <button onClick={() => setAt((x) => ({ ...x, [i]: Math.min(beats - 1, reach + 1) }))} disabled={reach >= beats - 1} className="text-indigo-700 disabled:opacity-30 hover:underline">Next step ›</button>
+                  /* the working is a pop-up: the whole screen on a phone, a large dialog on a laptop */
+                  <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-6" onClick={() => setWorking((w) => ({ ...w, [i]: false }))}>
+                    <div role="dialog" aria-modal="true" aria-label={`Working for part ${p.label}`} onClick={(e) => e.stopPropagation()}
+                      className="flex w-full flex-col bg-white sm:max-h-[90vh] sm:max-w-3xl sm:rounded-2xl sm:shadow-2xl">
+                      <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
+                        <div className="min-w-0 text-sm font-semibold">Working · part {p.label.replace(/[()]/g, "")}</div>
+                        <button onClick={() => setWorking((w) => ({ ...w, [i]: false }))} aria-label="Close the working" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={20} /></button>
+                      </div>
+                      <div className="border-b border-slate-100 px-4 py-2 text-sm text-slate-600"><InlineMath text={p.prompt} /></div>
+                      {figStep && (problem.lp || problem.sx) && <div className="max-h-[40%] overflow-auto border-b border-slate-100 p-2"><Figure problem={problem} shown={shown} step={figStep} height={200} /></div>}
+                      <div className="relative min-h-0 flex-1 sm:min-h-[260px]"><div className="absolute inset-0">
+                        <StepCascade steps={wSteps} idx={step} answer={hasModel && reach >= wSteps.length ? p.model.join("\n") : null} all={false} big />
+                      </div></div>
+                      <div className="flex items-center justify-between gap-3 border-t border-slate-200 px-4 py-3">
+                        <button onClick={() => setAt((x) => ({ ...x, [i]: Math.max(0, reach - 1) }))} disabled={reach === 0} className="h-10 rounded-full px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 disabled:opacity-30">‹ Back</button>
+                        <span className="text-xs font-semibold text-slate-400">Step {reach + 1} of {beats}</span>
+                        <button onClick={() => (reach >= beats - 1 ? setWorking((w) => ({ ...w, [i]: false })) : setAt((x) => ({ ...x, [i]: reach + 1 })))} className="h-10 rounded-full bg-indigo-600 px-5 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700">{reach >= beats - 1 ? "Done" : "Next step ›"}</button>
+                      </div>
                     </div>
                   </div>
                 )}
