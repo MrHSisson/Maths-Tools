@@ -4,6 +4,7 @@ import type { DecisionProblem, SolveStep } from "./types";
 import StepCascade from "./StepCascade";
 import ExamQuestionSheet from "./ExamQuestionSheet";
 import { InlineMath } from "../components/MathRenderer";
+import { PAGE_BG } from "../colors";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // ExamPhone — an exam-style question on a phone, as a screen of its own: no site header, no footer, no cards.
@@ -52,13 +53,14 @@ export default function ExamPhone({ problem, shown, onHome, onNew, onOptions, on
   const go = (i: number) => { setActive(i); setWhy(false); setAt(0); };
   const lastPart = active === parts.length - 1;
 
-  const bar = "fixed inset-x-0 bottom-0 z-[61] bg-white border-t border-slate-200 px-3 pt-1.5 flex items-center gap-2";
-  const barStyle = { paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" };
+  const bar = "absolute inset-x-0 bottom-0 z-[61] bg-white border-t border-slate-200 px-3 pt-1.5 flex items-center gap-2";
+  const barStyle = { paddingBottom: "0.5rem" };
   const circle = "w-10 h-10 shrink-0 rounded-full border border-slate-300 flex items-center justify-center text-blue-900 disabled:opacity-30 active:bg-slate-100";
   const big = "flex-1 h-10 rounded-full bg-blue-900 text-white font-medium text-sm flex items-center justify-center gap-2 active:bg-blue-800";
 
   return (
-    <div className="fixed inset-0 z-[60] flex flex-col bg-white" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+    <div className="fixed inset-0 z-[60] flex flex-col p-2" style={{ background: PAGE_BG, paddingTop: "max(0.5rem, env(safe-area-inset-top))" }}>
+    <div className="relative flex-1 min-h-0 flex flex-col bg-white rounded-2xl border border-slate-300 shadow-card overflow-hidden">
       <div className="shrink-0 h-11 px-1 flex items-center">
         <button onClick={onHome} aria-label="Back" className="w-11 h-11 rounded-full flex items-center justify-center text-slate-600 active:bg-slate-100"><ChevronLeft size={24} /></button>
         <div className="flex-1 text-center text-xs font-medium text-slate-500">
@@ -148,6 +150,7 @@ export default function ExamPhone({ problem, shown, onHome, onNew, onOptions, on
         </>
       )}
       {sheet && <ExamQuestionSheet problem={problem} shown={shown} phone onClose={() => setSheet(false)} />}
+    </div>
     </div>
   );
 }

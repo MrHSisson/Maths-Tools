@@ -6,7 +6,7 @@ import { InlineMath } from "../components/MathRenderer";
 // ═══════════════════════════════════════════════════════════════════════════
 // ExamQuestionSheet — the whole question as the paper sets it, in a pop-out: the context (one condition to a line), the figure it gives, and every part
 // (a), (b)… with its marks, ending in the total. No answers, no working: just the question, formatted to read from top to bottom.
-// Phone: a full screen. Tablet and laptop: a centred sheet over the page.
+// The same card on every size: a sheet over the page (inset on a phone, centred on a tablet or laptop).
 // ═══════════════════════════════════════════════════════════════════════════
 
 export default function ExamQuestionSheet({ problem, shown, phone, onClose }: {
@@ -21,9 +21,9 @@ export default function ExamQuestionSheet({ problem, shown, phone, onClose }: {
   const auto = !!problem.lp || !!problem.sx;
   const figure = <div className="relative mt-3" style={auto ? undefined : { height: phone ? "min(48dvh, 26rem)" : "min(40dvh, 22rem)" }}>{shown(undefined)}</div>;
   return (
-    <div className={`fixed inset-0 z-[70] ${phone ? "bg-white flex flex-col" : "bg-slate-900/40 flex items-center justify-center p-6"}`} style={phone ? { paddingTop: "env(safe-area-inset-top)" } : undefined}
-      onClick={phone ? undefined : onClose} role="dialog" aria-label="The whole question">
-      <div className={phone ? "flex-1 min-h-0 flex flex-col" : "w-full max-w-3xl max-h-full flex flex-col bg-white rounded-2xl border border-slate-300 shadow-lift overflow-hidden"} onClick={(e) => e.stopPropagation()}>
+    <div className={`fixed inset-0 z-[70] bg-slate-900/40 flex items-center justify-center ${phone ? "p-2" : "p-6"}`} style={phone ? { paddingTop: "max(0.5rem, env(safe-area-inset-top))" } : undefined}
+      onClick={onClose} role="dialog" aria-label="The whole question">
+      <div className={`w-full max-w-3xl flex flex-col bg-white rounded-2xl border border-slate-300 shadow-lift overflow-hidden ${phone ? "h-full" : "max-h-full"}`} onClick={(e) => e.stopPropagation()}>
         <div className="shrink-0 h-11 px-4 flex items-center justify-between border-b border-slate-100">
           <div className="text-sm font-semibold text-slate-800">The question <span className="font-normal text-slate-500">· {exam.totalMarks} mark{exam.totalMarks === 1 ? "" : "s"} · about {exam.minutes} min</span></div>
           <button onClick={onClose} aria-label="Close" className="-mr-3 w-11 h-11 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-100 active:bg-slate-100"><X size={20} /></button>
