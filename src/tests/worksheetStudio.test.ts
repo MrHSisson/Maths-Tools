@@ -17,7 +17,7 @@ it("copies plain open questions in order without dropping required visuals into 
   expect(fromDeck({title:"Lesson",slides}).items).toEqual([{question:"Solve\n2x=8",answer:"x=4"}]);
 });
 
-import { fromBook, packRows, textbookSample } from "../worksheets/model";
+import { mixedSample, withLine, fromBook, packRows, textbookSample } from "../worksheets/model";
 import ratio from "../decks/data/ratio-sharing.json";
 import terms from "../decks/data/collecting-like-terms-practice.json";
 
@@ -47,4 +47,21 @@ it("rejects malformed groups and preserves valid sections",()=>{
 it("keeps short groups intact and splits only those taller than a page",()=>{
   expect(packRows([65,25,25],100,[0,1])).toEqual([[0],[1,2]]);
   expect(packRows([60,40,40,30],100,[0,1])).toEqual([[0,1],[2,3]]);
+});
+
+it("round trips mixed sections and rejects unprintable space and invalid graph scales",()=>{
+  const s=mixedSample();
+  expect(parseSheet(JSON.stringify(s))).toEqual(s);
+  s.sections![1].working!.height=151;
+  expect(()=>parseSheet(JSON.stringify(s))).toThrow();
+  s.sections![1].working!.height=24;
+  s.items[10].line!.slope=6;
+  expect(()=>parseSheet(JSON.stringify(s))).toThrow();
+});
+it("keeps generated coordinates on the grid and preserves authored prompts",()=>{
+  const item=withLine({question:"",answer:""},{slope:1,intercept:1});
+  expect(item.question).toBe("$y=x+1$");
+  const steep=withLine(item,{slope:-5,intercept:-4});
+  expect(steep.answer).toBe("Through $(0,-4)$ and $(-1,1)$.");
+  expect(withLine({...steep,question:"Plot the line"},{slope:0,intercept:2}).question).toBe("Plot the line");
 });

@@ -1,9 +1,11 @@
 // Node 22.18+ runs the same TypeScript model used in the browser.
 import { readFileSync } from "node:fs";
-import { parseSheet, sample, pages, textbookSample } from "../src/worksheets/model.ts";
+import { parseSheet, sample, pages, mixedSample, textbookSample } from "../src/worksheets/model.ts";
 import katex from "katex";
 const [action, file] = process.argv.slice(2);
-if (action === "textbook") {
+if (action === "mixed") {
+  console.log(JSON.stringify(mixedSample(),null,2));
+} else if (action === "textbook") {
   console.log(JSON.stringify(textbookSample(),null,2));
 } else if (action === "sample") {
   console.log(JSON.stringify(sample("Two-step equations", 2, 5, "Lined", 10), null, 2));
@@ -27,6 +29,6 @@ if (action === "textbook") {
   });
   console.log(sheet.items.length + " pairs, " + (sheet.sections ? sheet.sections.length+" sections. Check pagination in Studio." : pages(sheet).length+" A4 page(s) per copy."));
 } else {
-  console.error("Use worksheet.mjs sample, textbook or check FILE.json");
+  console.error("Use worksheet.mjs sample, textbook, mixed or check FILE.json");
   process.exitCode = 1;
 }

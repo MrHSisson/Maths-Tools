@@ -1,8 +1,10 @@
 import type { DeckDef } from "../decks/types";
 
 export const papers = ["Blank", "Lined", "Squared"] as const;
-export type Item = { question: string; answer: string };
-export type Section = { start: number; instruction: string; columns: number };
+export type Line = { slope: number; intercept: number };
+export type Item = { question: string; answer: string; line?: Line };
+export type Working = { paper: typeof papers[number]; height: number };
+export type Section = { start: number; instruction: string; columns: number; working?: Working };
 export type Sheet = {
   version: 1; title: string; instruction: string; columns: number; rows: number;
   paper: typeof papers[number]; items: Item[]; sections?: Section[]; firstQuestion?: number;
@@ -22,6 +24,16 @@ export function parseSheet(data: string): Sheet {
       (i === 0 ? g.start === 0 : g.start > s.sections[i-1].start) && g.start < s.items.length &&
       [1,2,3,4].includes(g.columns) && typeof g.instruction === "string")))
     throw new Error("Check section starts, instructions and columns.");
+  for (const g of s.sections ?? []) {
+    if (g.working !== undefined && (!papers.includes(g.working?.paper) ||
+        !Number.isInteger(g.working.height) || g.working.height < 5 || g.working.height > 150))
+      throw new Error("Choose a paper type and 5–150 mm of working space.");
+  }
+  for (const q of s.items) {
+    if (q.line !== undefined && (!s.sections || !Number.isInteger(q.line?.slope) ||
+        Math.abs(q.line.slope)>5 || !Number.isInteger(q.line.intercept) || Math.abs(q.line.intercept)>4))
+      throw new Error("Line graphs require textbook sections and integer coefficients within range.");
+  }
   return s;
 }
 
@@ -91,4 +103,41 @@ export function packRows(heights: number[], capacity: number, starts: number[] =
     used += height;
   });
   return result;
+}
+
+// Preserve bespoke wording when a teacher edits the graph controls.
+export function withLine(item:Item, line:Line):Item {
+  function labels({slope:m,intercept:c}:Line) {
+    const term = m===0 ? "" : m===1 ? "x" : m===-1 ? "-x" : m+"x";
+    const constant = !m ? String(c) : c>0 ? "+"+c : c<0 ? String(c) : "";
+    const x = Math.abs(m+c)<=5 ? 1 : -1;
+    return {question:"$y="+term+constant+"$",answer:"Through $(0,"+c+")$ and $("+x+","+(m*x+c)+")$."};
+  }
+  const prev = item.line && labels(item.line);
+  const next = labels(line);
+  return {line, question:!item.question || item.question===prev?.question ? next.question : item.question,
+    answer:!item.answer || item.answer===prev?.answer ? next.answer : item.answer};
+}
+
+export function mixedSample(): Sheet {
+  const expressions = ["2x+1", "3x-2", "5-x", "4x", "-2x+3", "x-4", "1-3x", "2-x"];
+  const solutions = ["2, 1", "3, -2", "-1, 5", "4, 0", "-2, 3", "1, -4", "-3, 1", "-1, 2"];
+  return {
+    version:1, title:"Straight-line graphs", instruction:"Complete Question 1 in your book. Use the spaces below for Questions 2–4.",
+    paper:"Blank", rows:4, columns:2,
+    sections:[
+      {start:0,columns:4,instruction:"Give the gradient and the y-intercept of each line."},
+      {start:8,columns:2,instruction:"Find the missing coordinate. Show your working.",working:{paper:"Lined",height:24}},
+      {start:10,columns:2,instruction:"Plot each line on the axes. Mark at least two points."},
+      {start:12,columns:1,instruction:"Explain your reasoning.",working:{paper:"Lined",height:24}},
+    ],
+    items:[
+      ...expressions.map((expr,i)=>({question:"$y="+expr+"$",answer:"$"+solutions[i]+"$"})),
+      {question:"$(3, y)$ lies on $y=2x-5$.",answer:"$y=2(3)-5=1$"},
+      {question:"$(x, 7)$ lies on $y=3x+1$.",answer:"$3x=6$, so $x=2$"},
+      withLine({question:"",answer:""},{slope:1,intercept:1}),
+      withLine({question:"",answer:""},{slope:-2,intercept:2}),
+      {question:"Alex says that a line with a negative gradient always crosses the y-axis below zero. Is Alex correct? Use a graph from Question 3 to justify your answer.",answer:"No. In 3(b) the gradient is $-2$ but the line crosses the y-axis at $2$."},
+    ]
+  };
 }

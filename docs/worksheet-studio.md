@@ -13,3 +13,13 @@ Start with `node scripts/worksheet.mjs textbook > book.json` or use **Edit a cop
 Add a `sections` array to a version 1 file. Each section has a zero-based `start` into items, a shared `instruction` and `columns` from 1 to 4. Begin at zero and increase strictly. Optional `firstQuestion` continues numbering across sheets. The grid settings remain required but do not control textbook pages. Select a part to split before it, or select a section's first part to merge it with the previous section. Merging discards the selected heading.
 
 Use four columns for short expressions, two for word problems and one for long tasks. Studio measures the typeset rows separately for each copy. It keeps each group together when it fits a page. Inspect both proofs before printing. Check 80 parts across the two Collecting Like Terms sheets and 37 parts across two pupil pages plus one answer page for Sharing in a Ratio.
+
+## Mixed practice and graphing
+
+Run `node scripts/worksheet.mjs mixed > graphs.json` for a complete starter. A section can include `"working":{"paper":"Lined","height":24}` for space under each pupil prompt. Height is 5–150 whole millimetres. Blank and Squared are also available. Omit working for exercise-book sections. Answer copies reclaim this space.
+
+A textbook item can include `"line":{"slope":-2,"intercept":2}`. This prints blank axes from −5 to 5 and plots the answer on the teacher copy. Use integer slopes from −5 to 5 and integer intercepts from −4 to 4. For a blank part, selecting Line graph generates the equation and two points. Editing coefficients updates generated wording. Check custom text and any follow-up questions independently. Use one or two columns for graphs.
+
+## Future work — adding representations across resources
+
+Harry flagged the workflow for introducing new representations into decks and worksheets as cumbersome on 13 December 2026. Audit the steps for adding one representation, including agent authoring, validation, menus, editing, slide reveals, pupil print and worked answers. Aim for one shared definition and a documented way to verify it on both surfaces. Use the straight-line graph as a test case. This is a follow-up, not part of the mixed worksheet release.

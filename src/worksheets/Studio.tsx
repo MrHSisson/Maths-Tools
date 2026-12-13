@@ -3,11 +3,12 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowDown, ArrowUp, Copy, Download, Plus, Printer, Trash2, Upload } from "lucide-react";
 import { InlineMath } from "../shared/components/MathRenderer";
 import Book from "./Book";
-import { textbookSample, pages, papers, parseSheet, sample, type Sheet } from "./model";
+import { withLine, type Working, mixedSample, textbookSample, pages, papers, parseSheet, sample, type Sheet } from "./model";
 import "./studio.css";
 
 const templates = [
   textbookSample(),
+  mixedSample(),
   sample("Two-step equations", 2, 5, "Lined", 10),
   sample("Fluency", 3, 6, "Blank", 18),
   sample("Exit ticket", 1, 3, "Squared", 3),
@@ -41,10 +42,13 @@ export default function Studio() {
   const group = (s.sections?.filter(g=>g.start<=index).length ?? 1)-1;
   const current = s.sections?.[group];
   const end = s.sections?.[group+1]?.start ?? s.items.length;
+  function working(value: Working | undefined) {
+    patch({sections:s.sections!.map((g,i)=>i===group?{...g,working:value}:g)});
+  }
   function split(at:number,add=false) {
     if (!s.sections || !current) return;
     const sections = s.sections.map((g,i)=>i>group && add ? {...g,start:g.start+1}:g);
-    sections.splice(group+1,0,{start:at,columns:current.columns,instruction:""});
+    sections.splice(group+1,0,{...current,start:at,instruction:""});
     const items = s.items.slice();
     if (add) items.splice(at,0,{question:"",answer:""});
     patch({sections,items}); select(at);
@@ -102,7 +106,7 @@ export default function Studio() {
       <select aria-label="Local worksheets" value={id} onChange={e => open(library.get(e.target.value)!, e.target.value)}>
         {[...library].map(([key,d]) => <option key={key} value={key}>{d.title || "Untitled"}</option>)}
       </select>
-      <select aria-label="New worksheet" value="" onChange={e => open(templates[Number(e.target.value)] ?? {...templates[1],title:"Untitled", instruction:"",items:[{question:"",answer:""}]})}>
+      <select aria-label="New worksheet" value="" onChange={e => open(templates[Number(e.target.value)] ?? {...templates[2],title:"Untitled", instruction:"",items:[{question:"",answer:""}]})}>
         <option disabled value="">+ New</option>
         <option value="-1">Blank worksheet</option>{templates.map((t,i) => <option key={i} value={i}>{t.title}</option>)}
       </select>
@@ -131,6 +135,15 @@ export default function Studio() {
           </div>
           <label>Section instruction<textarea value={current.instruction} onChange={e=>patch({sections:s.sections!.map((g,i)=>i===group?{...g,instruction:e.target.value}:g)})}/></label>
           <div className="flex gap-2">
+            <label>Working space<select value={current.working?.paper ?? ""} onChange={e=>working(e.target.value ? {paper:e.target.value as Sheet["paper"],height:current.working?.height ?? 24}:undefined)}>
+              <option value="">Exercise book</option>
+              {papers.map(p=><option key={p}>{p}</option>)}
+            </select></label>
+            {current.working && <label>Height<select value={current.working.height} onChange={e=>working({...current.working!,height:Number(e.target.value)})}>
+              {[...new Set([8,16,24,32,40,48,64,80,100,120,150,current.working.height])].sort((a,b)=>a-b).map(h=><option value={h} key={h}>{h} mm</option>)}
+            </select></label>}
+          </div>
+          <div className="flex gap-2">
             <button disabled={s.items.length>=200} onClick={()=>split(end,true)}>+ Section</button>
             {index>current.start ? <button onClick={()=>split(index)}>Split here</button> :
               group>0 && <button onClick={()=>patch({sections:s.sections!.filter((_,i)=>i!==group)})}>Merge above</button>}
@@ -148,6 +161,14 @@ export default function Studio() {
           <button title="Duplicate" disabled={s.items.length>=200} onClick={() => replace(index+1,0,item)}><Copy size={15}/></button>
           <button title="Delete" disabled={s.items.length===1} onClick={() => replace(index,1)}><Trash2 size={15}/></button>
         </div>
+        {current && <div className="flex items-end gap-2">
+          <label>Diagram<select value={item.line?"line":""} onChange={e=>replace(index,1,e.target.value?withLine(item,{slope:1,intercept:0}):{...item,line:undefined})}>
+            <option value="">None</option><option value="line">Line graph</option>
+          </select></label>
+          {item.line && (["slope","intercept"] as const).map(k=><label key={k}>{k==="slope"?"Gradient":"Intercept"}<select value={item.line![k]} onChange={e=>replace(index,1,withLine(item,{...item.line!,[k]:Number(e.target.value)}))}>
+            {Array.from({length:k==="slope"?11:9},(_,i)=><option key={i}>{i-(k==="slope"?5:4)}</option>)}
+          </select></label>)}
+        </div>}
         {(["question","answer"] as const).map(k => <label key={k}>{k==="question"?"Prompt":"Answer"}<textarea rows={3} value={item[k]} onChange={e => replace(index,1,{...item,[k]:e.target.value})}/></label>)}
         <button disabled={s.items.length>=200} onClick={() => replace(index+1,0,{question:"",answer:""})}><Plus size={15}/>{current?"Add part":"Add question"}</button>
         <small>{saved?"Saved in this browser":"Unsaved — export JSON"} · A4 · {s.items.length} {current?"parts":"questions"}</small>

@@ -1,3 +1,4 @@
+import { Axes, Workspace } from "./Diagrams";
 import {useLayoutEffect, useRef, useState} from "react";
 import {InlineMath} from "../shared/components/MathRenderer";
 import {partLetter} from "../decks/textbookSheet";
@@ -24,7 +25,7 @@ export default function Book({sheet,answers,index,select,zoom}: {
             const n = start+k, label = partLetter(n-g.start);
             return <button key={n} title={"Question "+number+label} data-group={number} aria-pressed={index===n}
               className="book-part" onClick={() => select(n)}>
-              <span>({label})</span><div><InlineMath text={answers?q.answer:q.question}/></div>
+              <span>({label})</span><div><InlineMath text={answers?q.answer:q.question}/>{q.line && <Axes line={q.line} answers={answers}/>}{!answers && g.working && <Workspace {...g.working}/>}</div>
             </button>;
           })}
         </div>
