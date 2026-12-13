@@ -573,3 +573,20 @@ describe("Is it practical? has two levels", () => {
     });
   });
 });
+
+describe("Non-standard problems: a new constraint never repeats the left-hand side of another", () => {
+  it("an equation or a minimum never sits on the same line as a limit", () => {
+    const same = (p: number[], q: number[]): boolean => {
+      for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) if (p[i] * q[j] - p[j] * q[i] !== 0) return false;
+      return p.every((v, i) => (v === 0) === (q[i] === 0));
+    };
+    let checked = 0;
+    for (const [form, level] of [["ge", 2], ["eq", 3], ["ge", 3]] as Array<[string, number]>) for (let k = 0; k < 60; k++) {
+      const q = generateSimplex(level, OPT("solve", { forms: [form], nonStandard: true, context: ["story"], sizes: [[3, 2]] }));
+      const sp = q.data.spec;
+      if (!sp) continue;
+      sp.cons.forEach((a, i) => sp.cons.forEach((b, j) => { if (i < j) { checked++; expect(same(a.a, b.a), `${JSON.stringify(sp.cons)}`).toBe(false); } }));
+    }
+    expect(checked).toBeGreaterThan(50);
+  }, 60000);
+});
