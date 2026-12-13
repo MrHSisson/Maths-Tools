@@ -894,6 +894,12 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     <Menu bare button="File" title="Export, import, reset">
       {(close) => (
         <>
+          <div className="p-1">
+            <input value={deck.title} onChange={(e) => apply((d) => ({ ...d, title: e.target.value }))} size={Math.max(8, Math.min(32, deck.title.length + 1))}
+            className="w-full min-w-0 rounded-md px-1.5 text-base font-semibold text-slate-900 hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" aria-label="Deck title" />
+            <div className="mt-1 px-1.5 text-xs text-slate-500">{status || "Changes save on this device"}</div>
+          </div>
+          <MenuDivider />
           <MenuItem icon={<Download size={14} />} label="Export this deck" note="Download it as a file." onClick={() => { close(); exportDeck(); }} />
           <MenuItem icon={<Upload size={14} />} label="Import slides" note="Add the slides from a deck file." onClick={() => { close(); importRef.current?.click(); }} />
           <MenuDivider />
@@ -1261,28 +1267,8 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
         <MenuDivider />
         <MenuItem danger label="Delete" icon={<Trash2 size={15} />} shortcut="Del" onClick={deleteSel} />
       </ObjectMenu>}
-      {/* header: back, the deck's name, the menus, Lesson thread and Present */}
-      <div className="flex items-center gap-1 border-b border-slate-200 bg-white px-2 py-1.5 sm:px-3">
-        <a href="/deck-gallery" title="All decks" aria-label="All decks" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"><ArrowLeft size={18} /></a>
-        <div className="flex min-w-0 flex-col">
-          <input value={deck.title} onChange={(e) => apply((d) => ({ ...d, title: e.target.value }))} size={Math.max(8, Math.min(32, deck.title.length + 1))}
-            className="min-w-0 rounded-md px-1.5 text-base font-semibold text-slate-900 hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" aria-label="Deck title" />
-        </div>
-        <span role="status" className="ml-auto hidden min-w-0 truncate px-2 text-right text-xs leading-tight text-slate-500 md:block" title={cloud.message || undefined}>
-          {status || "Changes save on this device"}
-          {publishNote && <span className="block truncate text-slate-600">{publishNote}</span>}
-          {cloud.message && <span className={`block truncate ${cloud.mode === "error" ? "text-red-600" : cloud.mode === "shared" ? "text-emerald-700" : "text-slate-400"}`}>{cloud.message}</span>}
-        </span>
-        <button className={`${toolBtn} hidden md:inline-flex ${leftOpen ? "bg-slate-100 text-slate-900" : "text-slate-500"}`} onClick={() => setLeftOpen(!leftOpen)} title="Show or hide the slide list" aria-label="Slide list" aria-pressed={leftOpen}><PanelLeft size={16} /></button>
-        <button className={`${toolBtn} hidden md:inline-flex ${rightOpen ? "bg-slate-100 text-slate-900" : "text-slate-500"}`} onClick={() => setRightOpen(!rightOpen)} title="Show or hide the properties" aria-label="Properties" aria-pressed={rightOpen}><PanelRight size={16} /></button>
-        <BarDivider />
-        <button className={`${toolBtn} ml-auto md:ml-0`} onClick={openThread} aria-label="Lesson thread" title="Each slide's purpose and question brief, in order"><ListTree size={16} /></button>
-        {pinnedSheets(deck).length > 0 && <button onClick={() => setSheetsOpen(true)} aria-label="Worksheets" title="Print the worksheets pinned to this lesson" className="ml-1 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"><FileText size={16} /></button>}
-        <button onClick={present} aria-label="Present" className="ml-1 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-blue-900 px-3 text-sm font-semibold text-white hover:bg-blue-800"><Play size={16} /><span className="hidden sm:inline">Present</span></button>
         <input ref={importRef} type="file" accept=".json,application/json" className="hidden" onChange={(e) => { void importSlides(e.target.files?.[0]); e.target.value = ""; }} />
         <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => { void onImage(e.target.files?.[0]); e.target.value = ""; }} />
-      </div>
-
       <RibbonTabs tabs={[
         { key: "home", label: "Home" }, { key: "insert", label: "Insert" },
         { key: "questions", label: "Questions" }, { key: "draw", label: "Draw" },
@@ -1373,7 +1359,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
           </div>
         </div>
         {layoutIssues.length > 0 && (
-          <div className="absolute bottom-16 right-3 z-40 flex max-w-[min(22rem,calc(100%-1.5rem))] flex-col items-end gap-2" onPointerDown={(e) => e.stopPropagation()}>
+          <div className="absolute bottom-3 right-3 z-40 flex max-w-[min(22rem,calc(100%-1.5rem))] flex-col items-end gap-2" onPointerDown={(e) => e.stopPropagation()}>
             {issuesOpen && (
               <div role="dialog" aria-label="Layout warnings" className="w-full rounded-xl border border-amber-300 bg-white p-2 shadow-lift">
                 <div className="px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-amber-800">Layout warnings on this slide</div>
@@ -1391,11 +1377,6 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
             </button>
           </div>
         )}
-        <div className="absolute bottom-3 right-3 z-40 flex items-center gap-0.5 rounded-xl border border-slate-300 bg-white p-1 shadow-card" onPointerDown={(e) => e.stopPropagation()}>
-          <button className={toolBtn} onClick={() => zoomBy(1 / 1.5)} disabled={zoom <= ZOOM_MIN + 0.001} aria-label="Zoom out" title="Zoom out"><Minus size={16} /></button>
-          <button className="h-9 min-w-[3.6rem] rounded-lg px-1 text-xs font-semibold tabular-nums text-slate-700 hover:bg-slate-100" onClick={zoomFit} aria-label="Fit the whole slide" title="Fit the whole slide (pinch with two fingers, or Ctrl + scroll, to zoom)">{Math.round(zoom * 100)}%</button>
-          <button className={toolBtn} onClick={() => zoomBy(1.5)} disabled={zoom >= ZOOM_MAX} aria-label="Zoom in" title="Zoom in"><Plus size={16} /></button>
-        </div>
         </div>
 
         {/* properties */}
@@ -1415,6 +1396,28 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
           </>}
           <ObjectList els={slide.els} selected={selSet} onSelect={pickFromList} onLayer={layerOne} />
         </div>}
+      </div>
+
+      <div className="flex shrink-0 items-center justify-end gap-2 px-1 pb-1">
+        <div role="status" className="min-w-0 truncate text-right text-xs text-slate-500" title={[status, publishNote, cloud.message].filter(Boolean).join(" · ")}>
+          {status}
+          {publishNote && <span className="block truncate text-slate-600">{publishNote}</span>}
+          {cloud.message && <span className={`block truncate ${cloud.mode === "error" ? "text-red-600" : cloud.mode === "shared" ? "text-emerald-700" : "text-slate-500"}`}>{cloud.message}</span>}
+        </div>
+        <div role="group" aria-label="Deck controls" className="flex max-w-full shrink-0 items-center overflow-x-auto rounded-xl border border-slate-200 bg-white p-0.5 shadow-sm">
+          <a href="/deck-gallery" title="All decks" aria-label="All decks" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"><ArrowLeft size={18} /></a>
+          <BarDivider />
+          <button className={toolBtn} onClick={() => zoomBy(1 / 1.5)} disabled={zoom <= ZOOM_MIN + 0.001} aria-label="Zoom out" title="Zoom out"><Minus size={16} /></button>
+          <button className="h-9 min-w-[3.6rem] rounded-lg px-1 text-xs font-semibold tabular-nums text-slate-700 hover:bg-slate-100" onClick={zoomFit} aria-label="Fit the whole slide" title="Fit the whole slide (pinch with two fingers, or Ctrl + scroll, to zoom)">{Math.round(zoom * 100)}%</button>
+          <button className={toolBtn} onClick={() => zoomBy(1.5)} disabled={zoom >= ZOOM_MAX} aria-label="Zoom in" title="Zoom in"><Plus size={16} /></button>
+          <BarDivider />
+          <button className={`${toolBtn} ${leftOpen ? "bg-slate-100 text-slate-900" : "text-slate-500"}`} onClick={() => setLeftOpen(!leftOpen)} title="Show or hide the slide list" aria-label="Slide list" aria-pressed={leftOpen}><PanelLeft size={16} /></button>
+          <button className={`${toolBtn} ${rightOpen ? "bg-slate-100 text-slate-900" : "text-slate-500"}`} onClick={() => setRightOpen(!rightOpen)} title="Show or hide the properties" aria-label="Properties" aria-pressed={rightOpen}><PanelRight size={16} /></button>
+          <BarDivider />
+          <button className={toolBtn} onClick={openThread} aria-label="Lesson thread" title="Each slide's purpose and question brief, in order"><ListTree size={16} /></button>
+          {pinnedSheets(deck).length > 0 && <button onClick={() => setSheetsOpen(true)} aria-label="Worksheets" title="Print the worksheets pinned to this lesson" className={toolBtn}><FileText size={16} /></button>}
+          <button onClick={present} aria-label="Present" className="ml-1 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-blue-900 px-3 text-sm font-semibold text-white hover:bg-blue-800"><Play size={16} /><span className="hidden sm:inline">Present</span></button>
+        </div>
       </div>
 
       {keys && <ShortcutsDialog onClose={() => setKeys(false)} />}

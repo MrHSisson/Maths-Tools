@@ -8,4 +8,6 @@ Select several objects to resize them together or align them from Home. Choose S
 
 Questions, Draw and View now have dedicated tabs. Right-click an object or use the Home ellipsis to group, lock or reorder. Ctrl-drag makes a copy. Text controls include font, line spacing, bullets and word sizing. Format painter copies the overall style of a text box, line or shape.
 
+The title bar has been removed. Rename the deck in File. The deck controls sit beside zoom at the bottom right.
+
 Notes: Maths Tools — Build Log, Deck editor refresh.
