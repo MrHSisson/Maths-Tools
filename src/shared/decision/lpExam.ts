@@ -56,6 +56,8 @@ function genFormulate(level: number): DecisionProblem {
   for (let tries = 0; tries < 600; tries++) {
     const q = generateProblem(2, { vars: [n], objective: ["max"], integers: true, table: true, limits: [2, 3] });
     if (!paperLike(q.prompt)) continue;
+    // the papers set strict wording now and then (corpus L74), not in most questions: the generator's own rate is higher, so keep one in five of those
+    if (/[<>]/.test(q.answerText.replace(/\\[lg]e/g, "")) && Math.random() > 0.2) continue;
     const p: DecisionProblem = { kind: "problem", level, lp: { ...q.data, view: { slips: false, checks: false } }, prompt: q.prompt, answer: { text: q.answerText }, matrixMode: "off" };
     const steps = solveLp(p);
     const last = steps[steps.length - 1]?.lpView?.rows ?? [];
@@ -93,10 +95,20 @@ const bare = (s: SolveStep): SolveStep => (s.gxView ? { ...s, gxView: { ...s.gxV
 const BLANK_GX = { drawn: 0, shaded: 0, region: false, vertices: 0, rows: [] as LpRow[], fresh: 0 };
 
 function genGraph(level: number): DecisionProblem {
+  // now and then one limit that does not touch the optimum is made strict (x < 4): its line is then drawn dotted (corpus L74)
+  const strictFirst = Math.random() < 0.25;
   for (let tries = 0; tries < 800; tries++) {
     const q = generateSolve(level === 1 ? 1 : 3, { start: ["bare"], shading: ["out"], methods: ["line"], show: "full" });
-    const d = q.data;
-    if (d.kind !== "solve" || d.lines.length !== 3 || !d.obj || !d.best || !d.value) continue;
+    const d0 = q.data;
+    if (d0.kind !== "solve" || d0.lines.length !== 3 || !d0.obj || !d0.best || !d0.value) continue;
+    let lines = d0.lines;
+    if (strictFirst) {
+      const [bx0, by0] = d0.best;
+      // a limit the optimum is not on (its line is then never reached, so the answer does not change)
+      const free = lines.map((l, i) => ({ l, i })).filter(({ l }) => (l.op === "≤" || l.op === "≥") && Math.abs(l.a * (bx0[0] / bx0[1]) + l.b * (by0[0] / by0[1]) - l.c) > 1e-9);
+      if (free.length) { const { l, i } = free[Math.floor(Math.random() * free.length)]; lines = lines.map((m, k) => (k === i ? { ...l, op: l.op === "≤" ? "<" : ">" } : m)); }
+    }
+    const d = { ...d0, lines, obj: d0.obj, best: d0.best, value: d0.value };
     const maxim = d.obj.sense === "max";
     // one constraint per line (the views split the intro on newlines; a line that is only maths is indented)
     const intro = [`${maxim ? "Maximise" : "Minimise"} ${tex(objTex(d.obj))}`, "subject to", ...d.lines.map((l) => tex(texLine(l))), tex("x \\ge 0,\\ y \\ge 0")].join("\n");
@@ -112,9 +124,7 @@ function genGraph(level: number): DecisionProblem {
     const partA: ExamPart = {
       label: "", marks: 0, prompt: `On Figure 1, draw the feasible region. Label the region ${tex("R")}.`,
       scheme: [
-        mk("B1", `The first line drawn correctly: ${tex(texLine(d.lines[0]))}`),
-        mk("B1", `The second line drawn correctly: ${tex(texLine(d.lines[1]))}`),
-        mk("B1", `The third line drawn correctly: ${tex(texLine(d.lines[2]))}`),
+        ...(["first", "second", "third"] as const).map((w, i) => mk("B1", `The ${w} line drawn correctly${d.lines[i].op === "<" || d.lines[i].op === ">" ? ", dotted because the inequality is strict" : ""}: ${tex(texLine(d.lines[i]))}`)),
         mk("R1", `The feasible region identified and labelled ${tex("R")} (the unwanted side of every line, and of both axes, shaded out)`),
       ],
       model: [], working: regionSteps, partId: "drawRegion", role: "graph", stepView: bare(drawn), blankStep: step("", { gxView: BLANK_GX }),

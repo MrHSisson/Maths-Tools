@@ -219,7 +219,7 @@ function standard(n: number, sense: "max" | "min", level: number, strict: boolea
   if (!pack && single === undefined && tabled.length >= 1) {
     const cols = tabled.map(({ q }) => q.data.info as Extract<LpProblemData["info"], { kind: "resource" | "decimal" }>);
     const perOf = (info: (typeof cols)[number], i: number): string => (info.kind === "decimal" ? String(Math.round((info.a[i] / info.den) * 10000) / 10000) : String(info.per[i]));
-    const head = ["", ...(price && cost ? ["Sells for (£)", "Costs (£)"] : [sense === "max" ? "Profit (£)" : "Cost (£)"]), ...cols.map((c) => `${cap(c.topic)} (${c.kind === "resource" && c.conv ? (c.conv.unit === "kg" ? "g" : c.unit) : c.unit})`)];
+    const head = ["", ...(price && cost ? ["Sells for (£)", "Costs (£)"] : [sense === "max" ? "Profit (£)" : "Cost (£)"]), ...cols.map((c) => { const u = c.kind === "resource" && c.conv ? (c.conv.unit === "kg" ? "g" : c.unit) : c.unit; return u.toLowerCase() === c.topic.toLowerCase() ? cap(c.topic) : `${cap(c.topic)} (${u})`; })];
     const rows = picked.vars.map((v, i) => [cap(v.noun), ...(price && cost ? [String(price[i]), String(cost[i])] : [String(itemObj[i])]), ...cols.map((c) => perOf(c, i))]);
     const avail = ["Available", ...(price && cost ? ["", ""] : [""]), ...tabled.map(({ q }) => {
       const info = q.data.info as { conv?: { n: number; unit: string }; amount: number; unit: string };

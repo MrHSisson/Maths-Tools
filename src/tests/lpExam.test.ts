@@ -139,6 +139,24 @@ describe("Formulate keeps the papers' strict wording and pack variables, written
       if (tbl) { const t = tbl[1].split(" and "); expect(new Set(t).size, tbl[1]).toBe(t.length); }
     }
     expect(strict).toBeGreaterThan(0);
+    expect(strict).toBeLessThan(200); // the papers set strict wording now and then, not in most questions
     expect(packs).toBeGreaterThan(0);
   });
+});
+
+describe("Draw and solve: a strict limit is drawn dotted and says so in the mark scheme", () => {
+  it("some questions have one strict limit, never one the optimum lies on, and its mark names the dotted line", () => {
+    let strict = 0;
+    for (let i = 0; i < 160; i++) {
+      const p = generateLpExam(i % 2 ? 2 : 1, "lpG1");
+      const ls = p.gx!.lines;
+      const bad = ls.filter((l) => l.op === "<" || l.op === ">");
+      if (!bad.length) continue;
+      strict++;
+      const [bx, by] = p.gx!.best!;
+      for (const l of bad) expect(Math.abs(l.a * (bx[0] / bx[1]) + l.b * (by[0] / by[1]) - l.c)).toBeGreaterThan(1e-9);
+      expect(p.exam!.parts[0].scheme.filter((m) => /dotted/.test(m.text)).length).toBe(bad.length);
+    }
+    expect(strict).toBeGreaterThan(5);
+  }, 120_000);
 });
