@@ -4,6 +4,7 @@ import type { DecisionProblem, ExamPart, SolveStep } from "../decision/types";
 import StepCascade from "../decision/StepCascade";
 import { InlineMath } from "../components/MathRenderer";
 import { useLayoutMode } from "../layoutMode";
+import PhoneWorking from "./PhoneWorking";
 
 // ═════════════════════════════════════════════════════════════════════
 // ExamStudio — a template for an exam-style question, designed on its own (not inside DecisionShell).
@@ -138,16 +139,8 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu }: {
                       <div className="border-b border-slate-100 px-4 py-2 text-sm text-slate-600"><InlineMath text={p.prompt} /></div>
                       {/* the working space (what has been drawn or written so far) beside the steps; stacked on a phone */}
                       {phone ? (
-                        /* phone: no split. The working space is the whole screen and everything appears on it; one line says what this step does */
-                        <>
-                          <div className="min-h-0 flex-1 overflow-auto bg-slate-50/60 p-2">{figStep && <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
-                          <div className="border-t border-slate-200 bg-white px-4 py-3 text-[15px] leading-snug text-slate-800">
-                            {playing?.phase && <div className="mb-0.5 text-[11px] font-semibold uppercase tracking-wider text-indigo-600">{playing.phase}</div>}
-                            {hasModel && reach >= wSteps.length
-                              ? <div className="flex flex-col gap-1">{p.model.map((l, k) => <div key={k} style={{ whiteSpace: "pre-line" }}><InlineMath text={l} /></div>)}</div>
-                              : <InlineMath text={wSteps[step]?.caption ?? ""} />}
-                          </div>
-                        </>
+                        /* phone: no split, small type; the graph is pinned and each finished step folds to one line */
+                        <PhoneWorking problem={problem} steps={wSteps} idx={step} answer={hasModel && reach >= wSteps.length ? p.model : null} />
                       ) : (
                       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
                         {figStep && <div className="max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:w-[58%] lg:border-b-0 lg:border-r"><Figure problem={problem} shown={shown} step={figStep} height={420} fill /></div>}
