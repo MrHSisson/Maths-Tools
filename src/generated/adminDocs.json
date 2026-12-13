@@ -446,6 +446,16 @@
    ]
   },
   {
+   "title": "Game theory pictures",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "**For:** showing a zero-sum game the way the A-level course draws it. **How it works:** the pay-off table (with row minima and column maxima for play-safe), a graph of expected pay-offs for mixed strategies (`MixedGraph`), number lines for the range of a value (`NumberLines`), and the simplex tableau drawn under the table when a game is written as a linear programme (`SxTabFit`). The table also appears under the question in the large question pop-up. **Where:** Game Theory tools (Pay-off Tables, Play Safe, Dominance, Mixed Strategies, Games as Linear Programmes)."
+    }
+   ]
+  },
+  {
    "title": "About this tool",
    "level": 3,
    "blocks": [
@@ -1446,7 +1456,8 @@
        "items": [
         "Critical Path Analysis was split into four skill tools plus an exam page (`/cpa-networks`, `/cpa-times`, `/cpa-changes`, `/cpa-charts`, `/cpa-exam`). Shared code is `src/shared/decision/CpaTool.tsx`, `cpaHomes.ts`, `cpaGenerate.ts`. The map of old tab to new tool is `cpaHomes.ts`.",
         "Linear Programming, Resource levelling and Critical Path notes below are the old pathway files, kept whole.",
-        "The `resource-levelling` lesson deck still names the old tool; to attach it change `tool` and `toolPath` to `cpa-charts` and its path."
+        "The `resource-levelling` lesson deck still names the old tool; to attach it change `tool` and `toolPath` to `cpa-charts` and its path.",
+        "**Game theory (live, 2026-12-13).** Five tools on `DecisionShell`, all built from the three copyright textbook chapters (never committed; see `specs/sources.md`): `game-payoffs`, `game-playsafe`, `game-dominance`, `game-mixed` (DF5) and `game-lp` (DF6). Library: `src/shared/decision/game*.ts`; every answer is re-derived by an independent reference in `gameReference.ts` (grid search for mixed strategies, `certifyGame` minimax certificate for LP). Conventions: A is the row player and maximises, the matrix shows A's pay-offs. Briefs: `specs/game-mixed.md`, `specs/game-lp.md` (both with As built). The question pop-up shows the pay-off table through `questionStage` and `GameStageFigure`. Games whose value equals the smallest pay-off give V = 0 in the LP and are excluded by the generators. Open items are cards on the Project plan under each tool (ids `game-theory:*`): Increment 5 (exam tool and AQA D2 tagging) and whole-lesson decks come next."
        ]
       },
       {
@@ -5260,21 +5271,129 @@
     }
    ]
   },
-  "mixed-strategies": {
-   "purpose": "Find the best mixed strategy and the value of a zero-sum game from its payoff table.",
+  "game-payoffs": {
    "subTools": [
     {
-     "key": "mixed",
-     "name": "Mixed Strategies",
-     "purpose": "Find Rose's best mix and the value of the game.",
-     "levels": [
-      "A 2×2 game: look for a saddle point, then find the mix p and the value",
-      "A 3×3 game: remove the dominated row and column, then solve the 2×2 that is left",
-      "A 2×3 game solved with a graph: read off the peak of the lower line"
-     ]
+     "key": "gtRead",
+     "name": "Read a table",
+     "purpose": "What an entry means, best replies",
+     "levels": []
+    },
+    {
+     "key": "gtBuild",
+     "name": "Build a table",
+     "purpose": "Write a pay-off matrix from a situation, or the other player's",
+     "levels": []
     }
    ],
    "changes": []
+  },
+  "game-playsafe": {
+   "subTools": [
+    {
+     "key": "gtPlaySafe",
+     "name": "Play-safe strategies",
+     "purpose": "Maximin for A, minimax for B",
+     "levels": []
+    },
+    {
+     "key": "gtStable",
+     "name": "Stable or not",
+     "purpose": "Compare maximin and minimax, then the value",
+     "levels": []
+    }
+   ],
+   "changes": []
+  },
+  "game-dominance": {
+   "subTools": [
+    {
+     "key": "gtFind",
+     "name": "Find dominated lines",
+     "purpose": "Which line dominates which, or why none does",
+     "levels": []
+    },
+    {
+     "key": "gtReduce",
+     "name": "Reduce a game",
+     "purpose": "Delete dominated lines, then stability",
+     "levels": []
+    },
+    {
+     "key": "gtRange",
+     "name": "Range of values",
+     "purpose": "For which x is a line dominated?",
+     "levels": []
+    }
+   ],
+   "changes": [
+    {
+     "date": "2026-12-12",
+     "title": "Game theory: Dominance tool (hidden) and loose ends"
+    }
+   ]
+  },
+  "game-mixed": {
+   "subTools": [
+    {
+     "key": "gtMix2",
+     "name": "Solve a 2×2 game",
+     "purpose": "Mix two strategies so the opponent cannot gain",
+     "levels": []
+    },
+    {
+     "key": "gtMixGraph",
+     "name": "Solve from the graph",
+     "purpose": "Read the best mix off the lines",
+     "levels": []
+    },
+    {
+     "key": "gtMixReduce",
+     "name": "Reduce, then solve",
+     "purpose": "Delete dominated lines, then mix",
+     "levels": []
+    }
+   ],
+   "changes": [
+    {
+     "date": "2026-12-13",
+     "title": "Game theory: Mixed Strategies tool (hidden)"
+    }
+   ]
+  },
+  "game-lp": {
+   "subTools": [
+    {
+     "key": "gtLpShift",
+     "name": "Add a constant",
+     "purpose": "Make every pay-off non-negative",
+     "levels": []
+    },
+    {
+     "key": "gtLpFormulate",
+     "name": "Formulate",
+     "purpose": "The objective and the constraints",
+     "levels": []
+    },
+    {
+     "key": "gtLpTableau",
+     "name": "Slack equations and tableau",
+     "purpose": "Slack variables, then the initial tableau",
+     "levels": []
+    },
+    {
+     "key": "gtLpRead",
+     "name": "Read a final tableau",
+     "purpose": "The value and the mixes",
+     "levels": []
+    }
+   ],
+   "changes": [
+    {
+     "date": "2026-12-13",
+     "title": "Game theory: Games as Linear Programmes tool (hidden)"
+    }
+   ]
   },
   "lp-formulate": {
    "subTools": [
@@ -5901,7 +6020,7 @@
    "changes": [
     {
      "date": "2026-12-10",
-     "title": "Name Wheel: the names grid in the settings window"
+     "title": "Name Wheel: names grid in the settings window"
     },
     {
      "date": "2026-11-22",
