@@ -1129,15 +1129,23 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
         {isPhone && problem.exam && !drawer && <ExamPhone key={problem.exam.id} problem={problem} shown={shown} onHome={() => { window.location.href = home.href; }} onNew={() => newQuestion()} onOptions={() => setDrawer(true)} onPractise={practiseThis} />}
         {overlay}
         {infoOpen && <InfoModal infoSections={infoSections} title={config.pageTitle} model={aboutModel} current={subTool} onClose={() => setInfoOpen(false)} />}{levelInfoDialog}{printOpen && <PrintTemplates onClose={() => setPrintOpen(false)} />}{basket.ui}
-        <div className="min-h-screen px-3 pt-3 pb-24" style={{ backgroundColor: PAGE_BG }}>
+        <div className={`min-h-screen px-3 pt-3 ${isPhone ? "pb-10" : "pb-24"}`} style={{ backgroundColor: PAGE_BG }}>
           <div className={isTablet ? "max-w-[68rem] mx-auto" : undefined}>
             {topicChooser && <div className="sticky top-0 z-30 -mx-3 px-3 pb-2 pt-1" style={{ backgroundColor: PAGE_BG }}>{topicChooser}</div>}
             <div className={phoneSolution && !problem.exam ? "" : `${CARD} overflow-clip`} style={
               phoneSolution && !problem.exam ? undefined : tabletLand && !problem.exam ? { height: `calc(100dvh - ${atQuestion ? "9.5rem" : "12.5rem"} - env(safe-area-inset-bottom))`, minHeight: "24rem" }
               : atQuestion ? undefined : { height: "calc(100dvh - 12rem - env(safe-area-inset-bottom))", minHeight: "26rem" }}>{body}</div>
+            {isPhone && !problem.exam && !drawer && (
+              // a phone has no bar across the foot: the actions sit under the question, in the page
+              <div className="flex items-center gap-2 pt-3">
+                <button onClick={() => setDrawer(true)} aria-label="Options" className="w-12 h-12 shrink-0 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-100"><SlidersHorizontal size={20} /></button>
+                <button onClick={() => jump(atQuestion ? 0 : -1)} className="flex-1 h-12 bg-blue-900 text-white rounded-xl font-semibold text-base flex items-center justify-center gap-2 active:bg-blue-800"><Eye size={18} /> {atQuestion ? "Show working" : "Back to the question"}</button>
+                <button onClick={() => newQuestion()} aria-label="New question" title="New question" className="w-12 h-12 shrink-0 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-100"><RefreshCw size={20} /></button>
+              </div>
+            )}
           </div>
         </div>
-        {!drawer && (
+        {!drawer && !isPhone && (
           <>
             {!atQuestion && !(phoneSolution && !problem.exam) && (
               // the stepper: fixed just above the buttons, in the same columns as them (as in the other tools' phone Worked Example)
@@ -1254,9 +1262,9 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
       {overlay}
       {infoOpen && <InfoModal infoSections={infoSections} title={config.pageTitle} model={aboutModel} current={subTool} onClose={() => setInfoOpen(false)} />}{levelInfoDialog}{printOpen && <PrintTemplates onClose={() => setPrintOpen(false)} />}{basket.ui}
       {setupSheet}
-      <div className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="max-w-[1180px] mx-auto px-4 sm:px-8 py-2 flex flex-wrap items-center gap-x-3 gap-y-2">
-          <h1 className="min-w-0 truncate text-lg font-semibold tracking-tight" style={{ color: "#0f172a" }}>{config.pageTitle}</h1>
+      <div style={{ backgroundColor: PAGE_BG }}>
+        <div className="max-w-[1180px] mx-auto px-4 sm:px-8 pt-1 pb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h1 className="min-w-0 truncate text-2xl font-semibold tracking-tight" style={{ color: "#0f172a" }}>{config.pageTitle}</h1>
           <div className="mr-auto min-w-0">{setupChip}</div>
           {controlRowFor(true)}
         </div>
