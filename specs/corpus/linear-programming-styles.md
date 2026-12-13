@@ -249,3 +249,12 @@ From the current-specification mark schemes and examiner reports (XA, XS); use t
 - **The Simplex tool already has**: set up, solve, interpret, pivot, Non-standard problems (lower bounds, minimise, ≥, equalities) and Is it practical? (L77 to L81). The new rows ask for **a stated first pivot column (L120)**, **parametric k (L126 to L128)** and **the vertex link (L132, L133)**, none of which the tool offers yet.
 - **Legacy only**: L123 (equation form) is the one style the current specification no longer asks; the current-specification A-level style that is new is the parametric optimality test (L128); the game chains are in `game-theory-styles.md`.
 - **Counts**: 6 XA, 40 XAL, 9 XS and 59 XSL questions; every simplex question in XAL and XA is on tableaux except XAL 35 to 38 (equation form).
+
+### Exam chains built so far (`lpExam`, `/lp-exam`)
+Every chain and part the exam generator builds names the corpus row it follows (a test, `src/tests/lpExamCorpus.test.ts`, fails if a built id is missing here).
+
+| Chain | Parts (ids) | Corpus rows | Paper |
+|---|---|---|---|
+| `lpF` Formulate a situation | `formulateAll` | L104, L90, L91 | XS 2, 3, 7; XA 6(a) |
+| `lpG1` Draw and solve | `drawRegion`, `solveGraph` | L20, L21, L22, L23, L24, L95 | XS 1 |
+| `lpS2` Minimise by simplex | `stateModification`, `initialTableau`, `oneIteration`, `explainOptimal`, `readOptimum` | L138, L43 | XA 3 |

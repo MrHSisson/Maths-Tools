@@ -38,6 +38,7 @@ const CSS = `
   .intro { font-weight: 600; margin-bottom: 4mm; }
   .fig { width: 100%; height: 88mm; border: 0.3mm solid #cbd5e1; border-radius: 2mm; margin-bottom: 5mm; }
   .fig.small { height: 78mm; margin: 2mm 0 1mm; }
+  .fig.tall { height: 150mm; margin: 2mm 0 1mm; }
   .fig.tiny { height: 52mm; margin: 2mm 0 1mm; }
   .fig > div, .fig svg { width: 100%; height: 100%; }
   .workbox { position: relative; width: 100%; height: 70mm; border: 0.3mm solid #cbd5e1; border-radius: 2mm; margin-bottom: 5mm; }
@@ -106,7 +107,7 @@ function questionHtml({ title, subtitle, exam, questionFigure, answerFigures, bl
     const augTable = p.role === "augment";
     const drawn = !!p.onDiagram;
     const space = drawn
-      ? `<div class="fig small">${blankFigures[i] ?? questionFigure}</div><div class="note">${shared && isPot(p) ? "Use this network for the potentials here and then for your flow augmentations in the next part, crossing out and updating the potentials as you go." : shared && isSuperAdd(p) ? "Add the supersource / supersink to this network, then use it for the potentials and your flow augmentations in the next part, crossing out and updating the potentials as you go." : "Use this copy of the network for your answer."}</div>`
+      ? `<div class="fig ${p.role === "graph" ? "tall" : "small"}">${blankFigures[i] ?? questionFigure}</div><div class="note">${shared && isPot(p) ? "Use this network for the potentials here and then for your flow augmentations in the next part, crossing out and updating the potentials as you go." : shared && isSuperAdd(p) ? "Add the supersource / supersink to this network, then use it for the potentials and your flow augmentations in the next part, crossing out and updating the potentials as you go." : p.role === "graph" ? "Draw your graph on this grid." : p.role === "tableau" ? "Write your tableau here." : "Use this copy of the network for your answer."}</div>`
       : augTable
         ? `<table class="aug"><tr><th>Augmenting path</th><th>Extra flow</th></tr>${Array.from({ length: 5 }, () => "<tr><td></td><td></td></tr>").join("")}</table>${
             blankFigures[i]
@@ -122,7 +123,7 @@ function questionHtml({ title, subtitle, exam, questionFigure, answerFigures, bl
   const scheme = exam.parts.map((p, i) => {
     const fig = answerFigures[i];
     const answer = p.onDiagram
-      ? (fig ? `<div class="fig small">${fig}</div>` : "")
+      ? (fig ? `<div class="fig ${p.role === "graph" ? "tall" : "small"}">${fig}</div>` : "")
       : `<div class="model">${p.model.map((l) => `<div>${mathHtml(l)}</div>`).join("")}</div>${fig ? `<div class="fig tiny">${fig}</div>` : ""}`;
     const marks = p.scheme.map((m) => `<div class="mk"><span class="code" style="background:${CODE_BG[m.code[0]] ?? "#475569"}">${esc(m.code)}</span><span>${mathHtml(m.text)}</span></div>`).join("");
     return `<section class="part"><div class="prompt"><b>${esc(p.label)}</b><span>${mathHtml(p.prompt)}</span><em>[${p.marks}]</em></div>${answer}<div class="marks">${marks}</div></section>`;

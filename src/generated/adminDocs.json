@@ -5384,6 +5384,40 @@
     }
    ]
   },
+  "lp-exam": {
+   "subTools": [
+    {
+     "key": "lpAny",
+     "name": "Any exam question",
+     "purpose": "A mixed multi-part question",
+     "levels": []
+    },
+    {
+     "key": "lpF",
+     "name": "Formulate",
+     "purpose": "Variables, objective and every constraint (AS and A-level)",
+     "levels": []
+    },
+    {
+     "key": "lpG1",
+     "name": "Draw and solve",
+     "purpose": "Draw the region, then find the optimum (AS and A-level)",
+     "levels": []
+    },
+    {
+     "key": "lpS2",
+     "name": "Minimise by simplex",
+     "purpose": "Modify, tableau, iterate, explain, read (A-level)",
+     "levels": []
+    }
+   ],
+   "changes": [
+    {
+     "date": "2026-12-13",
+     "title": "Linear Programming exam questions: first slice (formulate, draw and solve, minimise by simplex)"
+    }
+   ]
+  },
   "a-level-bingo": {
    "changes": [
     {

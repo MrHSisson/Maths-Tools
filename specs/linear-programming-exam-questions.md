@@ -1,6 +1,6 @@
 # Tool Spec: Linear Programming — Exam style questions
 
-**Status:** ready for the first slice (chains F, G1 and S2), 2026-12-12, after Harry's decisions below. Later slices stay draft until the first is built and reviewed. Nothing here is built yet. Written from the corpus (`specs/corpus/linear-programming-styles.md`, rows L90 onward and the chains section) and the three skill tools (Formulating, Graphical and Simplex). Game theory is out of scope for now (`specs/corpus/game-theory-styles.md`).
+**Status:** slice 1 (chains F, G1 and S2) built on 2026-12-13 and waiting for Harry's review (see "Slice 1 as built"); the page `/lp-exam` is `enabled: false`. Later slices stay draft until the first is reviewed. Written from the corpus (`specs/corpus/linear-programming-styles.md`, rows L90 onward and the chains section) and the three skill tools (Formulating, Graphical and Simplex). Game theory is out of scope for now (`specs/corpus/game-theory-styles.md`).
 
 ## Why
 The three skill tools drill one skill, or one hard step, each: write a constraint, formulate a problem, draw the region, optimise, set up a tableau, pivot, solve, read a tableau. They are the textbook exercises. The papers set **one situation followed by a chain of lettered parts with marks**, which link those skills together and add a few small things the skill tools do not teach on their own (a limitation, an assumption, what changed, a parameter). This spec adds the **exam layer**: generated chains, each with a model answer and a mark scheme, in the same shape as Network Flows and Critical Path (`ExamView`, `ExamData`, `ExamPart`).
@@ -155,3 +155,22 @@ A new tool page, **Linear Programming Exam Questions** (`/lp-exam`), listed unde
 - XS 8, the linear programming and graph theory question; a future whole-paper tool.
 - Styles that only the legacy papers ask: a stated first pivot column, equation-form simplex, unbounded problems, the critical-price and unknown-price questions, reduction of three variables to two by a stated equality, tableau-to-vertex questions (corpus rows L96–L100, L120–L123, L132–L133).
 - Typed-answer marking, scoring, timers.
+
+## Slice 1 as built (2026-12-13)
+Chains `lpF`, `lpG1` and `lpS2` are in `src/shared/decision/lpExam.ts`; the page is `/lp-exam` (`src/tools/Decision/LpExam.tsx`, off until reviewed); the picture is `LpExamCanvas.tsx`. Level 1 is the AS-sized chain (two variables), Level 2 the A-level one (three variables for F and S2). Tests: `lpExam.test.ts` (marks, formulas, the graphical optimum against the exact engine and against a corner search, the minimise answer against a corner search), `lpExamPrint.test.ts`, `lpExamCorpus.test.ts` (coverage table).
+
+**Where it differs from the plan above (for Harry to see in the review):**
+- **No shared `LpCase` yet.** Each of the three chains is one self-contained skill (formulate, draw-and-solve, minimise), so each is built straight on its own skill generator. The shared case and its two adapters are needed when a situation flows through several skills (G2, S1, G3), so they arrive in slice 2.
+- **F** wraps the "Formulate a problem" generator (`lpProblem`), keeping only questions the papers would set: no strict inequality, no pack or tray counts. It is one four-mark part at both levels (the A-level three-mark "find the inequalities" form is not built).
+- **G1** needs exactly three lines (so the paper's four marks for the region fit: a line each and the region). Level 2 is a minimise (a cost) over a region with ≥ lines. The blank grid is printed 150 mm tall; the paper's own scale is not matched yet.
+- **S2** is built straight on the exact engine with the papers' letters (`r, s`, or `r, s, t`) and a "value" heading, with no basic-variable column and no θ column. One iteration reaches the optimum (as the paper has it), checked by the test.
+- Small shared changes the print needed: `ExamData.screenFigureOnly`, `ExamPart.role` values `graph` and `tableau`, a taller `fig` for a graph, and the paper's note under a drawn part now says "Draw your graph on this grid." / "Write your tableau here."
+
+**Differences log, new entries from building:**
+| Difference | In the papers | In the tools | For Harry to decide |
+|---|---|---|---|
+| Strict inequalities and packs in formulations | ≤ and ≥ only; the items are the variables | "Formulate a problem" sometimes sets `<` or counts trays | decide whether Level 2 of that tool should have an option to keep to the papers' style |
+| Tableau answers | headings given, rows blank, no row labels | the skill tool shows θ and row labels (layout B) | the exam tableaux match the paper; nothing to change in the tool unless layout A should drop its θ column |
+| Graph size on paper | a whole page with the paper's grid | the skill graph is sized for the screen | the print grid should follow the paper's scale (a fixed number of squares per unit) |
+
+**Not yet done in slice 1:** the in-app review pack page (a printed review pack of three questions per chain is produced for Harry instead), a PDF look at the grids on a real printer, and the dev-mode listing of the coverage table.

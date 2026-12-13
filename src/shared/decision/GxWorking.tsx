@@ -61,6 +61,12 @@ export function GxStageFigure({ p }: { p: DecisionProblem }) {
   return view && p.gx?.start === "diagram" ? <div style={{ width: "100%", maxWidth: 560, margin: "0 auto" }}><LpGraphPicture view={view} /></div> : null;
 }
 
+/** the graph alone at a step, full width, with no written working beside it (an exam answer drawn on the figure) */
+export function GxGraphOnly({ p, step }: { p: DecisionProblem; step: SolveStep | undefined }) {
+  const view = viewOf(p, step);
+  return view ? <div className="lpx-fig" style={{ width: "100%", height: "100%", display: "flex", justifyContent: "center", alignItems: "center", padding: 8, boxSizing: "border-box" }}><style>{".lpx-fig svg{width:auto !important;height:100% !important;max-width:100% !important;max-height:100% !important}"}</style><LpGraphPicture view={view} /></div> : null;
+}
+
 export default function GxCanvas({ p, step }: { p: DecisionProblem; step: SolveStep | undefined }) {
   const view = viewOf(p, step);
   if (!view) return null;

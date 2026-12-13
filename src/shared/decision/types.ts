@@ -162,7 +162,7 @@ export interface ExamPart {
   /** the answer is drawn on the picture (the blank figure the question gives, filled in): `model` is then empty and `view` is the filled-in figure. A print sheet draws the blank figure (`ExamData.blank`) under the question. */
   onDiagram?: boolean;
   /** what kind of part this is, for printing: the potentials / flow augmentation parts share a blank network the student works on; adding a supersource / supersink comes first */
-  role?: "potentials" | "augment" | "superAdd";
+  role?: "potentials" | "augment" | "superAdd" | "graph" | "tableau";
   /** the step-by-step working, from the same solver as the skill question of this kind (so it cannot drift from the skills tabs); the (?) plays it like Worked Example. Parts with no matching skill keep `explain`. */
   working?: SolveStep[];
   explain?: string[]; // how to get there, a line each (shown only when the student presses the (?) beside the answer)
@@ -185,6 +185,8 @@ export interface ExamData {
   parts: ExamPart[];
   totalMarks: number;
   minutes: number; // suggested time
+  /** the figure shown at the question on screen is not printed on the paper: the paper gives the blank figure with the part that is drawn on it (a graph's axes) */
+  screenFigureOnly?: boolean;
 }
 
 // ── One beat of an algorithm walkthrough — the crux primitive ───────────────
