@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from "react";
 import { Minus, Plus, X } from "lucide-react";
-import { GENERATOR_TOOLS } from "./generators";
 import { CANVAS_H, CANVAS_W, type DeckElement, type FillMode, type Slide } from "./types";
 import { AREA_STAGES, DEFAULT_AREA_STAGES, MAX_AREA_PARTS, areaProblems, type AreaStage } from "../shared/areaModel";
 import { MAX_JUMPS, numberLineProblems, repeatedJumps } from "../shared/numberLine";
@@ -408,18 +407,6 @@ export function BarProps({ el, set }: { el: ElOf<"bar">; set: (p: Partial<ElOf<"
       </>}
       {problems.length > 0 && <p className="mt-2 text-xs text-red-700" role="alert">{problems.join(". ")}.</p>}
     </>
-  );
-}
-
-/** Generator setup belongs in the central dialog; this panel keeps only its summary. */
-export function GeneratorProps({ el, onConfigure }: { el: ElOf<"generator"> | ElOf<"worksheet">; onConfigure: () => void }) {
-  return (
-    <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
-      <div className="font-semibold text-slate-900">{GENERATOR_TOOLS.find(([id]) => id === el.tool)?.[1] ?? el.tool}</div>
-      <p className="mt-1 text-sm text-slate-500">Level {el.preset.level.slice(-1)}{el.kind === "worksheet" ? ` · ${el.count} questions · ${el.cols} columns` : el.presentation === "full-inverted" ? " · full-width, flipped" : el.presentation === "whiteboard" ? " · workspace right" : el.presentation === "whiteboard-inverted" ? " · workspace left" : " · live generator"}</p>
-      <button className={`${small} mt-3 min-h-10 w-full justify-center`} onClick={onConfigure}>{el.kind === "worksheet" && el.authored ? "Edit authored questions…" : "Configure generator…"}</button>
-      <p className="mt-2 text-xs text-slate-500">{el.kind === "worksheet" && el.authored ? "Edit the fixed shapes and each question’s worksheet support." : "Choose the tool, level and Question Options, with a preview."}</p>
-    </div>
   );
 }
 

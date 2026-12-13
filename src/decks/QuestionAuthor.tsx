@@ -8,7 +8,7 @@ import { EquationEditor } from "./EquationEditor";
 import { misconceptionChoices, questionId, readyProblems } from "./questions";
 import type { CuratedQuestion } from "./types";
 
-const input = "min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500";
+const input = "min-h-10 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500";
 const label = "block text-sm font-semibold text-slate-700";
 const action = "min-h-10 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold hover:bg-slate-50";
 export function QuestionAuthor({ question: q, onChange, library, openOnly = false, onValidityChange }: { question: CuratedQuestion; onChange: (q: CuratedQuestion) => void; library: CuratedQuestion[]; openOnly?: boolean; onValidityChange?: (valid: boolean) => void }) {
@@ -19,7 +19,7 @@ export function QuestionAuthor({ question: q, onChange, library, openOnly = fals
   /** A text field that takes $…$ maths, with a small Insert maths link beside its label. */
   const rich = (name: string, value: string, change: (value: string) => void, rows = 3, disabled = false) => {
     const id = `qa-${q.id}-${field++}`;
-    return <div><div className="mb-1 flex items-end justify-between gap-2"><label htmlFor={id} className={label}>{name}</label>
+    return <div><div className="mb-1 flex items-end justify-between gap-2"><label htmlFor={id} className={label}>{name.startsWith("Worked steps") ? "Working" : name}</label>
       {!disabled && <button type="button" className="shrink-0 rounded-md px-1.5 py-0.5 text-xs font-semibold text-blue-800 hover:bg-blue-50"
         title="Insert maths" aria-label={`Insert maths into ${name}`} onClick={() => {
           const field = document.getElementById(id) as HTMLTextAreaElement;
@@ -31,15 +31,15 @@ export function QuestionAuthor({ question: q, onChange, library, openOnly = fals
             requestAnimationFrame(() => { field.focus(); field.setSelectionRange(result.caret, result.caret); });
           } });
         }}>Σ</button>}</div>
-      <textarea id={id} onFocus={() => setActiveField(id)} aria-label={name} disabled={disabled} rows={rows} value={value} onChange={(e) => change(e.target.value)} className={input} placeholder={name.startsWith("Worked steps") ? "One step per line. Use $…$ for maths." : "Write normally; use $…$ for maths."} /></div>;
+      <textarea id={id} onFocus={() => setActiveField(id)} aria-label={name} disabled={disabled} rows={rows} value={value} onChange={(e) => change(e.target.value)} className={input} placeholder={name.startsWith("Worked steps") ? "One step per line" : "Type here…"} /></div>;
   };
   const choices = misconceptionChoices([...library, q]).filter(([id]) => id.startsWith(`${q.tool}-`) || id === q.misconception?.id);
   const problems = readyProblems(q);
   const locked = !!q.visual || !!q.rectilinear;
   return <div className="space-y-4">
     {!locked && !openOnly && (
-      <label className="flex items-center gap-2 text-sm font-medium text-slate-600">Format
-        <select aria-label="Question format" className="min-w-0 rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm text-slate-800" value={q.format} onChange={(e) => {
+      <label className="flex items-center gap-2 text-sm font-medium text-slate-600"><span className="sr-only">Format</span>
+        <select aria-label="Question format" className="min-w-0 max-w-full rounded-md border-0 bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700" value={q.format} onChange={(e) => {
         const format = e.target.value;
         if (format === "shape") {
           const written = [...q.question, ...q.answer, ...q.explanation].some(line => line.trim());
@@ -64,8 +64,8 @@ export function QuestionAuthor({ question: q, onChange, library, openOnly = fals
     {(q.format === "choice" || q.format === "claims") && <fieldset className="space-y-3"><legend className={`${label} mb-1`}>{q.format === "claims" ? "Answer choices (optional)" : "Answer choices"}</legend>{q.options.map((o, i) => <div key={i} className="space-y-2 rounded-xl border border-slate-200 p-3">{rich(`Choice ${String.fromCharCode(65 + i)}`, o.text, (text) => patch({ options: q.options.map((x, j) => j === i ? { ...x, text } : x) }), 2, locked)}<label className="flex min-h-10 items-center gap-2"><input type="checkbox" disabled={locked} checked={o.correct} onChange={(e) => patch({ options: q.options.map((x, j) => j === i ? { ...x, correct: e.target.checked } : x) })} />Answer</label>{rich("What this wrong response reveals", o.reasoning, (reasoning) => patch({ options: q.options.map((x, j) => j === i ? { ...x, reasoning } : x) }), 2, locked)}<button disabled={locked} className={action} onClick={() => patch({ options: q.options.filter((_, j) => j !== i) })}>Remove choice</button></div>)}<button disabled={locked} className={action} onClick={() => patch({ options: [...q.options, { text: "", correct: false, reasoning: "" }] })}>Add choice</button></fieldset>}
     {q.format === "error" && <fieldset className="space-y-3"><legend className={`${label} mb-1`}>Worked lines containing a mistake (LaTeX)</legend>{q.lines.map((line, i) => <label key={i} className="flex items-center gap-2"><input type="radio" name="first-error" disabled={locked} checked={q.wrongLine === i} onChange={() => patch({ wrongLine: i })} aria-label={`First error is line ${i + 1}`} /><input disabled={locked} className={input} value={line} aria-label={`Worked line ${i + 1}`} onChange={(e) => patch({ lines: q.lines.map((s, j) => j === i ? e.target.value : s) })} /><button disabled={locked || q.lines.length < 2} className={action} onClick={() => patch({ lines: q.lines.filter((_, j) => j !== i), wrongLine: Math.max(0, q.wrongLine >= i ? q.wrongLine - 1 : q.wrongLine) })}>Remove</button></label>)}<button disabled={locked} className={action} onClick={() => patch({ lines: [...q.lines, ""] })}>Add worked line</button><p className="text-xs text-slate-500">Select the first incorrect line. The class can select a line before the answer is revealed.</p></fieldset>}
     {rich("Answer", q.answer.join("\n"), (text) => patch({ answer: text.split("\n") }), 2, locked)}
-    {rich("Worked steps (one reveal per line)", q.explanation.join("\n"), (text) => patch({ explanation: text.split("\n") }), 4, locked)}
-    <details className="rounded-xl border border-slate-300 px-3"><summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-slate-700">Teaching details · optional</summary><div className="space-y-4 pb-3">
+    {rich("Worked steps (one reveal per line)", q.explanation.join("\n"), (text) => patch({ explanation: text.split("\n") }), 3, locked)}
+    <details className="border-t border-slate-100"><summary className="cursor-pointer py-3 text-sm font-medium text-slate-500">Teaching notes</summary><div className="space-y-4 pb-3">
     <label className="block"><span className={`${label} mb-1`}>Title</span><input className={input} value={q.title} onChange={(e) => patch({ title: e.target.value })} /></label>
     <div className="grid gap-3"><label><span className={`${label} mb-1`}>Tool</span><select className={input} value={q.tool} onChange={(e) => patch({ tool: e.target.value, misconception: undefined, relatedMisconceptions: undefined })}>{ALL_TOOLS.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label></div>
     <div><label><span className={`${label} mb-1`}>Teaching purpose</span><select className={input} value={q.purpose} onChange={(e) => patch({ purpose: e.target.value as CuratedQuestion["purpose"] })}><option value="practice">Targeted practice</option><option value="diagnose">Diagnose a misconception</option><option value="explain">Explain reasoning</option><option value="extend">Extend thinking</option></select></label>

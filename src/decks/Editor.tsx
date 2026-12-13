@@ -29,7 +29,7 @@ import { VersionsDialog } from "./VersionsDialog";
 import { applyLayout, loadTemplates, removeTemplate, saveTemplate } from "./relayout";
 import { MAX_PINNED, nextSheetTitle, pinnedSheets } from "./worksheets";
 import { useShownSize } from "./shownSize";
-import { PositionField, AreaModelProps, NumberLineProps, BarProps, BoardProps, FactorTreeProps, GeneratorProps, NumberGridProps, RatioTableProps, VennProps, Num, SNAP, Swatches, inlineErrors, input, readImage, reIdSlide, small, snap, toolBtn, uid } from "./EditorPanels";
+import { PositionField, AreaModelProps, NumberLineProps, BarProps, BoardProps, FactorTreeProps, NumberGridProps, RatioTableProps, VennProps, Num, SNAP, Swatches, inlineErrors, input, readImage, reIdSlide, small, snap, toolBtn, uid } from "./EditorPanels";
 import { BarDivider, Menu, MenuDivider, MenuItem, ObjectList, RibbonGroup, RibbonPanel, RibbonTabs, ShortcutsDialog, KIND_NAME, SlideStrip, Splitter, usePref } from "./EditorChrome";
 import { GENERATOR_TOOLS } from "./generators";
 import { align, alignFrame, proportionalSize, resizeSelection, bbox, distribute, intersects, moveIndex, snapBox, snapEdge, snapTargets, unionBox, type AlignHow, type Guide, type Rect } from "./geometry";
@@ -1086,9 +1086,9 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
         {(one.kind === "questions" || one.kind === "practice" || one.kind === "grid" || one.kind === "depth" || one.kind === "generator" || one.kind === "worksheet") && <RibbonGroup label="Questions">
           {(one.kind === "questions" || one.kind === "practice" || one.kind === "grid") && textBtn("Edit questions", <Pencil size={16} />, () => { void openQuestions(one); })}
           {one.kind === "depth" && <>{textBtn("Edit card", <Pencil size={16} />, () => { void openQuestions(one); })}{textBtn("Change card", <Replace size={16} />, () => setDepthSwap(one.id))}</>}
-          {(one.kind === "generator" || one.kind === "worksheet") && textBtn("Configure", <Dices size={16} />, () => { stopEditing(); one.kind === "worksheet" && one.authored ? void openQuestions(one) : setGenerator(one); })}
-          {(one.kind === "generator" || one.kind === "worksheet") && <Menu panel label="Generator settings" title="Level, count, columns and more" button={<><Dices size={16} /><span className="hidden lg:inline">Settings</span></>}>
-            {() => <div className="p-2"><GeneratorProps el={one} onConfigure={() => { stopEditing(); one.kind === "worksheet" && one.authored ? void openQuestions(one) : setGenerator(one); }} />{one.kind === "worksheet" && <SheetProps el={one} set={(pt) => setEl(one.id, pt)} canPin={pinnedSheets(deck).length < MAX_PINNED} />}</div>}
+          {(one.kind === "generator" || one.kind === "worksheet") && textBtn(one.kind === "worksheet" && one.authored ? "Edit questions" : "Edit generator", <Pencil size={16} />, () => { stopEditing(); one.kind === "worksheet" && one.authored ? void openQuestions(one) : setGenerator(one); })}
+          {one.kind === "worksheet" && <Menu panel label="Worksheet settings" title="Worksheet and print settings" button={<><BookOpen size={16} /><span className="hidden lg:inline">Worksheet</span></>}>
+            {() => <div className="p-2"><SheetProps el={one} set={(pt) => setEl(one.id, pt)} canPin={pinnedSheets(deck).length < MAX_PINNED} /></div>}
           </Menu>}
           {one.kind === "grid" && <Num label="Columns" value={one.cols} min={1} onChange={(cols) => setEl(one.id, { cols: Math.max(1, Math.min(4, cols)) })} />}
           {(one.kind === "grid" || one.kind === "worksheet") && (["left", "center"] as const).map((al) => <button key={al} className={`${toolBtn} ${iconOn((one.align ?? "left") === al)}`} aria-pressed={(one.align ?? "left") === al} title={`Questions ${al === "left" ? "at the left of" : "centred in"} their cells`} onClick={() => setEl(one.id, { align: al === "left" ? undefined : al })}>{al === "left" ? <AlignLeft size={16} /> : <AlignCenter size={16} />}</button>)}
@@ -1151,8 +1151,14 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   ) : ribbonTab === "questions" ? (
     <>
       <RibbonGroup label="Questions">
-        {PIECES.filter(a => QUESTION_PIECES.includes(a.label)).map(a =>
-          <button key={a.label} className={toolBtn} title={PIECE_NOTE[a.label]} onClick={a.run}>{a.icon}{a.label}</button>)}
+        <Menu label="Write" title="Write your own questions" button={<><Pencil size={16} />Write</>}>
+          {close => PIECES.filter(a => ["Skill practice", "Question grid"].includes(a.label)).map(a =>
+            <MenuItem key={a.label} icon={a.icon} label={a.label === "Skill practice" ? "One at a time" : "Question grid"} onClick={() => { close(); a.run(); }} />)}
+        </Menu>
+        <Menu label="Generate" title="Generate questions from a tool" button={<><Dices size={16} />Generate</>}>
+          {close => PIECES.filter(a => ["Generator question", "Book activity"].includes(a.label)).map(a =>
+            <MenuItem key={a.label} icon={a.icon} label={a.label === "Generator question" ? "Live question" : "Worksheet"} onClick={() => { close(); a.run(); }} />)}
+        </Menu>
       </RibbonGroup>
       {hasAnswers && <RibbonGroup label="Answers">{answerToggle}</RibbonGroup>}
     </>
