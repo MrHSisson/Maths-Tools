@@ -7,5 +7,7 @@ Strand: Maths
 - **Where each tableau row comes from:** the slack step now shows one constraint turning into an equation with its slack variable, and the tableau is built column heads first, then one row per equation, each step showing the equation, its coefficients in the order of the columns and its right-hand side (a missing unknown has coefficient 0).
 - **Pictures:** the game working can now draw a simplex tableau under the pay-off table (the Simplex tool's tableau view), and a question can give one (the final tableau on the Read tab).
 
+- **Live:** the five game tools (Pay-off Matrices, Play-Safe and Stability, Dominance, Mixed Strategies, Games as Linear Programmes) are no longer hidden: they show on the Decision hub and the landing page.
+
 Agent: Claude Code
 Notes: Brief `specs/game-lp.md` marked implemented, with an As built section. Not checked on a tablet yet.
