@@ -42,6 +42,11 @@ export default function PayoffView({ table, view = {}, rowsShown, blank }: { tab
     return s;
   };
   const emptyCorner: CSSProperties = { border: "none", background: "transparent" };
+  // the helper row and column: a short label in the strategy-label style, the numbers plain, the maximin and the minimax ringed and tinted
+  // (a ring and a tint, never text beside the number, so the table does not change width or height as the working moves on)
+  const helper: CSSProperties = { ...lab, fontSize: "0.72em", fontWeight: 600, color: "#475569", whiteSpace: "nowrap", padding: "0.18em 0.5em" };
+  const maximin: CSSProperties = { ...base, ...ring("#1d4ed8"), background: "#dbeafe" };
+  const minimax: CSSProperties = { ...base, ...ring("#be123c"), background: "#ffe4e6" };
   const owner = (who: string) => <span>{who}</span>;
   return (
     <table style={{ borderCollapse: "collapse", fontFamily: "'Segoe UI', Arial, sans-serif", fontSize: "1em" }}>
@@ -49,37 +54,28 @@ export default function PayoffView({ table, view = {}, rowsShown, blank }: { tab
         <tr>
           <th colSpan={2} rowSpan={2} style={emptyCorner} />
           <th colSpan={n} style={ban}>{owner(table.colOwner)}</th>
-          {view.rowMins && <th rowSpan={2} style={{ ...ban, fontWeight: 600, fontSize: "0.8em" }}>Row minimum</th>}
+          {view.rowMins && <th style={emptyCorner} />}
         </tr>
-        <tr>{colNames.map((c, j) => <th key={j} style={{ ...lab, ...(roleCol(j) ? { background: tint(roleCol(j)) } : {}), ...(struckCol(j) ? { color: "#94a3b8", textDecoration: "line-through" } : {}) }}>{c}{mark(roleCol(j))}</th>)}</tr>
+        <tr>
+          {colNames.map((c, j) => <th key={j} style={{ ...lab, ...(roleCol(j) ? { background: tint(roleCol(j)) } : {}), ...(struckCol(j) ? { color: "#94a3b8", textDecoration: "line-through" } : {}) }}>{c}{mark(roleCol(j))}</th>)}
+          {view.rowMins && <th style={helper}>Row min</th>}
+        </tr>
       </thead>
       <tbody>
         {M.map((row, i) => (
           <tr key={i}>
             {i === 0 && <th rowSpan={m + (view.colMaxs ? 1 : 0)} style={ban}>{owner(table.rowOwner)}</th>}
             <th style={{ ...lab, ...(roleRow(i) ? { background: tint(roleRow(i)) } : {}), ...(struckRow(i) ? { color: "#94a3b8", textDecoration: "line-through" } : {}) }}>{rowNames[i]}{mark(roleRow(i))}</th>
-            {row.map((v, j) => <td key={j} style={cellStyle(i, j)}>{shown(i) ? (table.cells ? table.cells[i][j] : minus(v)) : " "}</td>)}
-            {view.rowMins && (
-              <td style={{ ...base, ...(view.markMax && a.aPlaySafe.includes(i) ? ring("#1d4ed8") : {}) }}>
-                {minus(a.rowMins[i])}{view.markMax && a.aPlaySafe.includes(i) ? <span style={{ fontSize: "0.75em", marginLeft: "0.4em", color: "#1d4ed8" }}>{"←"} max</span> : null}
-              </td>
-            )}
+            {row.map((v, j) => <td key={j} style={cellStyle(i, j)}>{shown(i) ? (table.cells ? table.cells[i][j] : minus(v)) : "\u00a0"}</td>)}
+            {view.rowMins && <td style={view.markMax && a.aPlaySafe.includes(i) ? maximin : base}>{minus(a.rowMins[i])}</td>}
           </tr>
         ))}
         {view.colMaxs && (
-          <>
-            <tr>
-              <th colSpan={2} style={{ ...ban, fontWeight: 600, fontSize: "0.8em" }}>Column maximum</th>
-              {a.colMaxs.map((v, j) => <td key={j} style={{ ...base, ...(view.markMin && a.bPlaySafe.includes(j) ? ring("#be123c") : {}) }}>{minus(v)}</td>)}
-              {view.rowMins && <td style={emptyCorner} />}
-            </tr>
-            {view.markMin && (
-              <tr>
-                <td colSpan={2} style={emptyCorner} />
-                {a.colMaxs.map((_, j) => <td key={j} style={{ ...emptyCorner, textAlign: "center", fontSize: "0.75em", color: "#be123c" }}>{a.bPlaySafe.includes(j) ? "↑ min" : " "}</td>)}
-              </tr>
-            )}
-          </>
+          <tr>
+            <th style={helper}>Col max</th>
+            {a.colMaxs.map((v, j) => <td key={j} style={view.markMin && a.bPlaySafe.includes(j) ? minimax : base}>{minus(v)}</td>)}
+            {view.rowMins && <td style={emptyCorner} />}
+          </tr>
         )}
       </tbody>
     </table>

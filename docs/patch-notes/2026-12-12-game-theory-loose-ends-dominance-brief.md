@@ -11,5 +11,7 @@ Strand: Maths
 - **Number lines in the Range working:** each position's inequality, the combined range and (for two dominating lines) the joined range are drawn on number lines on one shared scale, with open circles for strict and filled for weak. The answer line sits on a green card. New `NumberLines` picture in `src/shared/decision/representations/`.
 - **LaTeX in the working of all three game tools:** strategy names (`$A_2$`), the letters A, B and x, minus signs and numbers in every caption and working line are written as LaTeX (`mathify` in `gameSteps.ts`), and the question, context and answer use the lighter form (`mathProblem`). The phone solution view renders captions as maths too. Guard tests in `gameSkills` and `gameDominanceSkills`.
 
+- **Pay-off table: row minimum and column maximum:** fixed the column maxima sitting one column to the right of their columns (the label spanned two columns), shortened the labels to "Row min" and "Col max", and marked the maximin and minimax with a ring and tint only (no "← max" or "↑ min" text), so the table no longer changes size between steps.
+
 Agent: Claude Code
 Notes: Build Log block "Game theory: Pay-off Matrices, Play-Safe and Stability, Dominance" written 2026-12-12.
