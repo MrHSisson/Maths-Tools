@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight, Eye, EyeOff, HelpCircle } from "lucide-react";
+import { ChevronLeft, ChevronRight, Eye, EyeOff, FileText, HelpCircle } from "lucide-react";
 import type { DecisionProblem, ExamPart, SolveStep } from "./types";
 import { STAGE_H, STAGE_H_TABLET } from "./layout";
 import StepCascade from "./StepCascade";
+import ExamQuestionSheet from "./ExamQuestionSheet";
 import { InlineMath } from "../components/MathRenderer";
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -32,6 +33,7 @@ export default function ExamView({ problem, shown, footer, narrow, tablet, onPra
   const [stepAt, setStepAt] = useState<Record<number, number>>({});   // the working step each part has reached (0-based)
   const [active, setActive] = useState(0);
   const [all, setAll] = useState(false);
+  const [sheet, setSheet] = useState(false);                         // the whole question in a pop-out
   const [showAllSteps, setShowAllSteps] = useState(false); // the working panel: every step at once instead of one at a time
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
 
@@ -87,6 +89,7 @@ export default function ExamView({ problem, shown, footer, narrow, tablet, onPra
         <button onClick={() => setAll(true)} className={`px-3 py-2 min-h-[40px] rounded-md ${all ? "bg-white text-blue-900 shadow-sm" : "text-slate-600"}`}>Show all parts</button>
       </div>
       <div className="flex items-center gap-3 text-xs font-semibold">
+        <button onClick={() => setSheet(true)} className="inline-flex items-center gap-1.5 text-sm text-blue-900 hover:underline min-h-[40px]"><FileText size={16} /> Whole question</button>
         {!all && <span className="text-gray-500">Part {active + 1} of {parts.length}</span>}
         {all && <button onClick={revealAll} className="text-sm text-blue-900 hover:underline">{allRevealed ? "Hide all answers" : "Show all answers"}</button>}
       </div>
@@ -194,12 +197,14 @@ export default function ExamView({ problem, shown, footer, narrow, tablet, onPra
   const scroller = (children: ReactNode) => <div className="flex-1 min-h-0 overflow-y-auto p-0.5 pr-1.5 flex flex-col gap-3">{children}</div>;
   const body = all ? scroller(parts.map(partCard)) : scroller(partCard(parts[active], active));
 
-  return narrow ? (
+  const sheetEl = sheet ? <ExamQuestionSheet problem={problem} shown={shown} phone={false} onClose={() => setSheet(false)} /> : null;
+
+  return <>{narrow ? (
     <div className="flex flex-col gap-3 p-3 pt-1">{context}{picture}{workingPanel ?? <>{header}{all ? <div className="flex flex-col gap-3">{parts.map(partCard)}</div> : <>{partCard(parts[active], active)}{nav}</>}</>}</div>
   ) : (
     <div className="p-3 sm:p-4 grid gap-4 sm:gap-5 items-stretch grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:h-[calc(var(--stage)+2rem)]" style={{ ["--stage" as string]: tablet ? STAGE_H_TABLET : STAGE_H }}>
       <div className="min-w-0 h-[46dvh] min-h-[300px] lg:min-h-0 lg:h-auto self-stretch">{picture}</div>
       <div className="flex flex-col gap-3 min-w-0 min-h-0">{workingPanel ?? <>{header}{body}{!all && nav}</>}</div>
     </div>
-  );
+  )}{sheetEl}</>;
 }

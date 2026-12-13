@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight, Eye, EyeOff, HelpCircle, RefreshCw, SlidersHorizontal } from "lucide-react";
+import { ChevronLeft, ChevronRight, Eye, EyeOff, FileText, HelpCircle, RefreshCw, SlidersHorizontal } from "lucide-react";
 import type { DecisionProblem, SolveStep } from "./types";
 import StepCascade from "./StepCascade";
+import ExamQuestionSheet from "./ExamQuestionSheet";
 import { InlineMath } from "../components/MathRenderer";
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -29,6 +30,7 @@ export default function ExamPhone({ problem, shown, onHome, onNew, onOptions, on
   const [why, setWhy] = useState(false);                          // the step by step of the active part
   const [at, setAt] = useState(0);
   const [introOpen, setIntroOpen] = useState(false);
+  const [sheet, setSheet] = useState(false);                     // the whole question in a pop-out
 
   const atQuestion = active < 0;
   const p = atQuestion ? undefined : parts[active];
@@ -62,6 +64,7 @@ export default function ExamPhone({ problem, shown, onHome, onNew, onOptions, on
         <div className="flex-1 text-center text-xs font-medium text-slate-500">
           {atQuestion ? `Question · ${exam.totalMarks} mark${exam.totalMarks === 1 ? "" : "s"} · about ${exam.minutes} min` : `Part ${active + 1} of ${parts.length}`}
         </div>
+        <button onClick={() => setSheet(true)} aria-label="Show the whole question" className="w-11 h-11 rounded-full flex items-center justify-center text-slate-600 active:bg-slate-100"><FileText size={20} /></button>
         <button onClick={onNew} aria-label="New question" className="w-11 h-11 rounded-full flex items-center justify-center text-slate-600 active:bg-slate-100"><RefreshCw size={20} /></button>
         <button onClick={onOptions} aria-label="Options" className="w-11 h-11 rounded-full flex items-center justify-center text-slate-600 active:bg-slate-100"><SlidersHorizontal size={20} /></button>
       </div>
@@ -144,6 +147,7 @@ export default function ExamPhone({ problem, shown, onHome, onNew, onOptions, on
           </div>
         </>
       )}
+      {sheet && <ExamQuestionSheet problem={problem} shown={shown} phone onClose={() => setSheet(false)} />}
     </div>
   );
 }

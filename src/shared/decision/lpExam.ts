@@ -262,7 +262,9 @@ export function lpStatement(p: DecisionProblem): string[] {
   const sx = p.sx;
   if (!sx) return [];
   const vars = VARS.slice(0, sx.spec.c.length);
-  return [`\\text{Minimise } Q = ${sxTerms(sx.spec.c.map((v) => -v), vars)}`, `\\text{subject to}\\quad ${sx.spec.cons.map((k) => `${sxTerms(k.a, vars)} \\le ${k.b}`).join(",\\quad ")}`, `${vars.join(",\\ ")} \\ge 0`];
+  // one left-aligned block, a condition to a line, as the paper sets it
+  const rows = [`\\text{Minimise } & Q = ${sxTerms(sx.spec.c.map((v) => -v), vars)}`, `\\text{subject to } & ${sx.spec.cons.map((k) => `${sxTerms(k.a, vars)} \\le ${k.b}`).join(" \\\\ & ")}`, `& ${vars.join(",\\ ")} \\ge 0`];
+  return [`\\begin{array}{ll} ${rows.join(" \\\\ ")} \\end{array}`];
 }
 
 // ── The generators the page uses ─────────────────────────────────────────────
