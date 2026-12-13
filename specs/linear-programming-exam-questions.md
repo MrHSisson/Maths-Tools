@@ -176,3 +176,61 @@ Chains `lpF`, `lpG1` and `lpS2` are in `src/shared/decision/lpExam.ts`; the page
 **The phone and the question pop-out (2026-12-13, from Harry's review).** The question is its own pop-out card (`ExamQuestionSheet`): the context with one condition to a line, the figure (named Figure 1 for a drawn graph, small, pressable to open larger in a focused view), every part with its marks, and the total. On a phone it opens straight away, with **Show working** at the foot taking the reader through the parts one at a time (`ExamPhone`: no site header, footer or banner); on a tablet or laptop it is the "Whole question" link. The exam pages for Critical Path and Network Flows use the same two components.
 
 **Not yet done:** the in-app review pack page (a printed review pack of three questions per chain is produced for Harry instead; the print basket can also hold several questions), the printed graph at the paper's own scale and a look at the grids on a real printer (only Harry can do that), and the dev-mode listing of the coverage table. A tablet keeps the two-column exam view with a "Whole question" link; the pop-out does not open on its own there.
+
+## What comes next (wrap-up of the first branch, 2026-12-13)
+Written when Harry asked to wrap this branch up, merge what is in flight into `main`, and only then deal with a wrap-up of styles. Nothing below is started unless it says so. Items marked **(Harry)** need a decision or a physical check from Harry; items marked **(plan)** are for the Project plan and wait for Harry's approval before they are written there.
+
+### 1. To close this branch (`claude/zen-curie-q5vvjr`)
+- [x] `main` merged into the branch (2026-12-13, clean merge); `npm install`, `npm run facts`, type check, lint and build run after the merge.
+- [ ] The full test suite on the merged branch (started; the result is in the final message of the session that wrote this).
+- [ ] **(Harry)** Review slice 1 on the branch preview (phone, tablet and laptop) and say whether it may be merged with `/lp-exam` still `enabled: false`. The page is hidden, so merging does not change what teachers see; the shared changes below do (items 2 to 4).
+- [ ] **(Harry)** Merge order: the planner Handoff note lists other live branches (Codex deck-editor-refresh, held local with release paused; game theory `claude/youthful-newton-o06kjk`). Whichever is finished first merges first; the others merge `main` into themselves and re-run install, build, tests, lint and `npm run facts` (AGENTS.md).
+- [ ] After the merge: delete the branch, remove its Handoff block, keep the Build Log block.
+
+### 2. Shared code this branch changed (look at these first in the style wrap-up)
+These touch pages other than `/lp-exam`, so they are part of what "uniform exam questions" has to settle:
+- `ExamPhone.tsx` (new): every Decision exam question on a phone now opens as the question card, then plain part screens. This covers Critical Path and Network Flows exam questions too.
+- `ExamQuestionSheet.tsx` (new): the question pop-out, the `Zoomable` enlarge-on-press figure, `ExamQuestionBody`.
+- `ExamView.tsx`: a "Whole question" link added; the intro now splits on new lines.
+- `DecisionShell.tsx`: the exam body is skipped on a phone; the phone screen mounts over everything; print: `screenFigureOnly`.
+- `printExam.ts`: taller figure for a graph part, role-specific notes, the intro split by line.
+- `GxWorking.tsx`: the graph is pinned on top with the working below at full width at every size. **This also changes the Graphical LP skill tool**, not just the exam page.
+- `SxWorking.tsx` (`SxBlocksOnly`), `GxWorking.tsx` (`GxGraphOnly`): picture-only canvases for the exam.
+- `lpProblem.ts`, `lpSolve.ts`: "boxes" plural, no repeated resource, table heads without a repeated unit (also fixes the Formulating LP tool).
+- `lpSimplexGen.ts`: a Non-standard problem's added constraint never repeats another's left-hand side.
+- `types.ts`: `ExamData.screenFigureOnly`, `ExamPart.role` `"graph" | "tableau"`.
+
+### 3. The style wrap-up (the next piece of work, after the merges)
+The aim is one look for every exam question page, decided once instead of tweaked per tool. Differences found today, each to be settled:
+1. **Two question presentations.** Phone: pop-out card first, then plain part screens. Tablet and laptop: the older two-column card layout with a "Whole question" link. Decide one model (the pop-out first on every size, or the two-column layout with the pop-out as a link) and make the three sizes follow it.
+2. **Phone type sizes** were tuned only for the exam screens (16 px question, 14 px notes, 13 px mark lines, 40 px controls). Decide whether these become the phone standard for the Decision shell.
+3. **Card style.** The pop-out uses the quiet card (`rounded-2xl`, `slate-300`, `shadow-lift`); `ExamView` still uses the older `rounded-xl`, `gray-200` cards and bold small caps heads. Move `ExamView` to the quiet style (CLAUDE.md, Visual direction).
+4. **Figure naming.** Only the LP drawn graph is "Figure 1" (and its part says "On Figure 1"). Critical Path and Network Flows say "the diagram" or "the network". Decide one rule: name every figure, or only where a part refers to it; `ExamView` already labels "Figure 1 / Figure 2" when a question has two figures, and the pop-out does not.
+5. **Figure size and zoom.** The pop-out figure is small and pressable; the part screens show it at 40% of the screen and also pressable; `ExamView` on a laptop shows it large and not pressable. Settle one size per layout and where zoom exists.
+6. **Question wording layout.** The LP intro is one condition to a line; Critical Path and Network Flows intros are one paragraph. Settle which kinds of intro get the stacked layout (any with a list of conditions).
+7. **Bottom bar.** The phone exam bar is round icon buttons with a "Show answer" pill; the rest of the Decision shell uses its own fixed bar. Make them one bar, or make the difference deliberate.
+8. **Duplicated pieces.** The mark-scheme chip colours (`CODE_TONE`) and the part list markup exist in both `ExamView` and `ExamPhone`/`ExamQuestionSheet`. Pull them into one component.
+9. **Print.** LP prints "Figure 1: draw your graph on this grid"; Critical Path and Network Flows have their own notes. Settle the note wording and figure heights once. The printed graph is a 150 mm box, not the paper's own scale **(Harry: say the scale)**.
+10. **The graph and working layout** (graph pinned on top, working below) now applies to the Graphical LP skill tool as well. Check it against Harry's wishes for the skill tool.
+11. **Developing-tools notice.** `/lp-exam` has no banner; the other exam pages may. Settle one rule.
+
+### 4. Linear Programming exam questions still to build
+- **Slice 2:** chain **G2** (a situation with a table, graphed: explain a line, find the maximum from the graph, state an assumption), chain **S1** (formulate, solve by simplex, explain why optimal, change the problem), and the shared **`LpCase`** (one situation passing through several skills) with its two adapters (to the graphical and the simplex tools), plus the written-reasoning parts with stock answers (limitation, assumption, what changed).
+- **Slice 3:** chain **G3** (formulate, evaluate a derived quantity, state a limitation, identify the changed constraint from a given graph, read the new optimum) and chain **Q** (quick tableau check, one part).
+- **Slice 4:** chains **P1** (optimal tableau with a parameter k) and **P2** (parameter in the objective, range of values) after the letter-coefficient option and the range-of-k skill exist.
+- **A-level forms not built:** the three-mark "find the inequalities" form of Formulate, and the A-level graph chain with more than three lines (the chain needs exactly three lines for the paper's four marks).
+- **Graph chain:** strict limits are now set on a limit the optimum does not touch; add strict limits on binding lines for an integer-answer question if wanted.
+- **Written-reasoning parts:** the library of stock answers and mark lines for the "explain / state a limitation / state an assumption" parts (spec "New parts").
+- **Review pack:** an in-app page for it, if the print basket is not enough **(Harry)**; the printed PDF pack exists.
+- **Enable the page:** switch `lp-exam` to `enabled: true` and add it to the Decision hub **(Harry)**, with the corpus coverage table in dev mode.
+
+### 5. Smaller fixes and checks noticed
+- Real-printer check of the exam papers and the blank grid and tableaux **(Harry)**.
+- A real phone and a real tablet check of the pop-out, the "Show working" flow and the figure zoom **(Harry)**; only headless screenshots were seen.
+- Tablet does not open the question pop-out on its own.
+- The Formulate model answer for a pack variable (objective `11x + 102y` with `y` the number of boxes of six) was read but not checked against its full working text and the mark line for the paper's follow-up ("the real profit might be lower than the model's", corpus L13).
+- Strict limits in about one in five Formulate questions: check against more papers **(Harry)**.
+- Cross-tool: the Formulating LP tool's own labels and the Graphical LP tool's wording use "grid"; the exam says "Figure 1".
+
+### 6. Project plan (plan: waits for Harry's approval)
+Cards to add or tick, from this branch's differences log: the letter-coefficient option and the range-of-k skill (for P1 and P2); "the tools gain a display option for the papers' slack letters" (default taken: exam chains use the papers' letters, tools unchanged); the style wrap-up of section 3 as one card with its eleven items; the review pack page; the enable-the-page step; the tablet pop-out. Tick on the LP exam card: slice 1 built.
