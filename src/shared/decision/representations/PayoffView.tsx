@@ -24,7 +24,6 @@ export default function PayoffView({ table, view = {}, rowsShown, blank }: { tab
   const base: CSSProperties = { border, padding: "0.18em 0.6em", textAlign: "center", minWidth: "2.1em", background: "#fff", color: INK, fontVariantNumeric: "tabular-nums" };
   const lab: CSSProperties = { ...base, background: LABEL, fontWeight: 700 };
   const ban: CSSProperties = { ...base, background: BANNER, fontWeight: 700, color: "#334155" };
-  const ring = (c: string): CSSProperties => ({ outline: `0.12em solid ${c}`, outlineOffset: "-0.12em", fontWeight: 700 });
   const struckRow = (i: number) => !!view.struck?.rows.includes(i);
   const struckCol = (j: number) => !!view.struck?.cols.includes(j);
   const roleRow = (i: number) => (view.domOn?.axis === "row" && view.domOn.index === i ? "on" : view.domBy?.axis === "row" && view.domBy.index === i ? "by" : "");
@@ -42,11 +41,13 @@ export default function PayoffView({ table, view = {}, rowsShown, blank }: { tab
     return s;
   };
   const emptyCorner: CSSProperties = { border: "none", background: "transparent" };
-  // the helper row and column: a short label in the strategy-label style, the numbers plain, the maximin and the minimax ringed and tinted
-  // (a ring and a tint, never text beside the number, so the table does not change width or height as the working moves on)
-  const helper: CSSProperties = { ...lab, fontSize: "0.72em", fontWeight: 600, color: "#475569", whiteSpace: "nowrap", padding: "0.18em 0.5em" };
-  const maximin: CSSProperties = { ...base, ...ring("#1d4ed8"), background: "#dbeafe" };
-  const minimax: CSSProperties = { ...base, ...ring("#be123c"), background: "#ffe4e6" };
+  // the helper row and column sit outside the grid: no borders, a small muted label, plain numbers set a little apart; the maximin and the minimax
+  // are a bold coloured number on a soft rounded tint (a tint never changes the size of the table)
+  const free: CSSProperties = { border: "none", background: "transparent", color: INK, textAlign: "center", fontVariantNumeric: "tabular-nums", padding: "0.18em 0.6em", minWidth: "2.1em" };
+  const helper: CSSProperties = { ...free, fontSize: "0.72em", fontWeight: 600, color: "#64748b", whiteSpace: "nowrap" };
+  const pill = (c: string, bg: string): CSSProperties => ({ display: "inline-block", minWidth: "1.7em", padding: "0.02em 0.3em", borderRadius: "0.5em", fontWeight: 700, color: c, background: bg });
+  const maximin = pill("#1d4ed8", "#dbeafe");
+  const minimax = pill("#be123c", "#ffe4e6");
   const owner = (who: string) => <span>{who}</span>;
   return (
     <table style={{ borderCollapse: "collapse", fontFamily: "'Segoe UI', Arial, sans-serif", fontSize: "1em" }}>
@@ -58,22 +59,23 @@ export default function PayoffView({ table, view = {}, rowsShown, blank }: { tab
         </tr>
         <tr>
           {colNames.map((c, j) => <th key={j} style={{ ...lab, ...(roleCol(j) ? { background: tint(roleCol(j)) } : {}), ...(struckCol(j) ? { color: "#94a3b8", textDecoration: "line-through" } : {}) }}>{c}{mark(roleCol(j))}</th>)}
-          {view.rowMins && <th style={helper}>Row min</th>}
+          {view.rowMins && <th style={{ ...helper, paddingLeft: "1em" }}>Row min</th>}
         </tr>
       </thead>
       <tbody>
         {M.map((row, i) => (
           <tr key={i}>
-            {i === 0 && <th rowSpan={m + (view.colMaxs ? 1 : 0)} style={ban}>{owner(table.rowOwner)}</th>}
+            {i === 0 && <th rowSpan={m} style={ban}>{owner(table.rowOwner)}</th>}
             <th style={{ ...lab, ...(roleRow(i) ? { background: tint(roleRow(i)) } : {}), ...(struckRow(i) ? { color: "#94a3b8", textDecoration: "line-through" } : {}) }}>{rowNames[i]}{mark(roleRow(i))}</th>
             {row.map((v, j) => <td key={j} style={cellStyle(i, j)}>{shown(i) ? (table.cells ? table.cells[i][j] : minus(v)) : "\u00a0"}</td>)}
-            {view.rowMins && <td style={view.markMax && a.aPlaySafe.includes(i) ? maximin : base}>{minus(a.rowMins[i])}</td>}
+            {view.rowMins && <td style={{ ...free, paddingLeft: "1em" }}><span style={view.markMax && a.aPlaySafe.includes(i) ? maximin : undefined}>{minus(a.rowMins[i])}</span></td>}
           </tr>
         ))}
         {view.colMaxs && (
           <tr>
-            <th style={helper}>Col max</th>
-            {a.colMaxs.map((v, j) => <td key={j} style={view.markMin && a.bPlaySafe.includes(j) ? minimax : base}>{minus(v)}</td>)}
+            <td style={emptyCorner} />
+            <th style={{ ...helper, paddingTop: "0.6em" }}>Col max</th>
+            {a.colMaxs.map((v, j) => <td key={j} style={{ ...free, paddingTop: "0.6em" }}><span style={view.markMin && a.bPlaySafe.includes(j) ? minimax : undefined}>{minus(v)}</span></td>)}
             {view.rowMins && <td style={emptyCorner} />}
           </tr>
         )}
