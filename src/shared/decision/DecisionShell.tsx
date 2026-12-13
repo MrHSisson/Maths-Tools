@@ -537,29 +537,27 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
 
   // ── pieces ────────────────────────────────────────────────────────────────────
   const home = homeTarget();
+  // The top of every page, as on the Decision and Mechanics hubs: no coloured bar, just a small "‹ back" breadcrumb at the left, the menu at the right, on the page itself.
+  // On a phone, once a question is showing, the setup in one quiet line sits between them (tap to change it).
+  const setupLine = narrow && started && !chooser
+    ? [...topOptions.map((o) => o.choices.find((c) => c.value === options[o.key])?.label ?? ""), tabs.length > 1 ? tabs.find((t) => t.key === subTool)?.label ?? "" : "", hasLevels ? `L${level}` : ""].filter(Boolean).join(" · ")
+    : "";
   const navBar = (
     <>
-    <div className="bg-blue-900 shadow-lg">
-      <div className="max-w-[1500px] mx-auto px-2 sm:px-8 py-1.5 sm:py-3 flex justify-between items-center gap-2">
-        <button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} className="flex items-center gap-1.5 sm:gap-2 text-white hover:bg-blue-800 px-2.5 py-2 min-h-[40px] sm:px-4 rounded-lg transition-colors">
-          {home.hub ? <ChevronLeft size={narrow ? 20 : 24} /> : <Home size={narrow ? 20 : 24} />}
-          {!narrow && <span className="font-semibold text-lg">{home.label}</span>}
+    <div style={{ backgroundColor: PAGE_BG }}>
+      <div className="max-w-[1180px] mx-auto px-3 sm:px-8 pt-2.5 pb-0.5 flex justify-between items-center gap-2">
+        <button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} className="flex items-center gap-1.5 text-slate-600 hover:text-slate-900 px-1.5 py-2 min-h-[40px] rounded-lg transition-colors shrink-0">
+          {home.hub ? <ChevronLeft size={18} /> : <Home size={18} />}
+          <span className="font-semibold text-sm">{home.label}</span>
         </button>
-        {narrow && (
-          <div className="flex-1 min-w-0 text-center leading-tight">
-            <div className="text-white font-semibold text-[15px] truncate">{config.pageTitle}</div>
-            {started && !chooser && (
-              // the setup in one quiet line: tapping it reopens the options sheet (question type, level, options)
-              <button onClick={() => setDrawer(true)} aria-label="Change the question type, level and options" className="mx-auto flex max-w-full items-center gap-1 py-2 -my-2 text-[12px] text-blue-200 active:text-white">
-                <span className="truncate">{[...topOptions.map((o) => o.choices.find((c) => c.value === options[o.key])?.label ?? ""), tabs.length > 1 ? tabs.find((t) => t.key === subTool)?.label ?? "" : "", hasLevels ? `L${level}` : ""].filter(Boolean).join(" · ")}</span>
-                <ChevronDown size={13} className="shrink-0" />
-              </button>
-            )}
-          </div>
+        {setupLine && (
+          <button onClick={() => setDrawer(true)} aria-label="Change the question type, level and options" className="min-w-0 flex items-center gap-1 px-2 py-2 -my-2 text-[13px] font-medium text-slate-500 active:text-slate-900">
+            <span className="truncate">{setupLine}</span><ChevronDown size={14} className="shrink-0" />
+          </button>
         )}
-        <div className="relative">
-          <button onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close the menu" : "Open the menu"} aria-expanded={menuOpen} className="text-white hover:bg-blue-800 p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg transition-colors">
-            {menuOpen ? <X size={narrow ? 22 : 28} /> : <Menu size={narrow ? 22 : 28} />}
+        <div className="relative shrink-0">
+          <button onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close the menu" : "Open the menu"} aria-expanded={menuOpen} className="text-slate-500 hover:text-slate-900 p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg transition-colors">
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
           {menuOpen && <MenuDropdown onClose={() => setMenuOpen(false)} onOpenInfo={() => setInfoOpen(true)} keeper={isPhone ? undefined : keeper} printables={isPhone ? [] : [
             ...(config.printTemplates ? [{ label: "Print templates…", hint: "Blank grids and boxes to plot histograms and Gantt charts", onClick: () => setPrintOpen(true) }] : []),
@@ -1069,7 +1067,8 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
           <div className="min-h-screen px-4 pt-6 pb-10" style={{ backgroundColor: PAGE_BG }}>
             <div className={`${isTablet ? "max-w-xl" : "max-w-md"} mx-auto flex flex-col gap-2`}>
               {launchIdx > 0 && <button onClick={() => setLaunchIdx(launchIdx - 1)} className="self-start text-sm font-semibold text-blue-900 mb-1">‹ Back</button>}
-              <h2 className="text-lg font-semibold text-slate-900 mb-1">{st.title}</h2>
+              <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{config.pageTitle}</h1>
+              <h2 className="text-sm font-medium text-slate-500 mb-1">{st.title}</h2>
               <div className="overflow-hidden rounded-xl border border-slate-200 bg-white divide-y divide-slate-100">
               {st.choices.map((c) => (
                 <button key={c.value} onClick={() => { st.pick(c.value); if (launchIdx + 1 >= launchSteps.length) setStarted(true); else setLaunchIdx(launchIdx + 1); }}
@@ -1142,7 +1141,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
           <>
             {!atQuestion && !(phoneSolution && !problem.exam) && (
               // the stepper: fixed just above the buttons, in the same columns as them (as in the other tools' phone Worked Example)
-              <div className="fixed inset-x-0 z-30 px-3 pt-2 pb-1 bg-white border-t border-slate-200" style={{ bottom: "calc(3.75rem + env(safe-area-inset-bottom))", ...(isTablet ? BAR_INSET : {}) }}>
+              <div className="fixed inset-x-0 z-30 px-3 pt-2 pb-1 bg-[#f8f9fb]/95 backdrop-blur" style={{ bottom: "calc(3.75rem + env(safe-area-inset-bottom))", ...(isTablet ? BAR_INSET : {}) }}>
                 <div className="flex items-center justify-between">
                   <button onClick={() => jump(stepIdx - 1)} aria-label="Previous step" disabled={stepIdx <= 0}
                     className="w-14 h-12 rounded-xl flex items-center justify-center bg-blue-900 text-white disabled:bg-black/10 disabled:text-gray-400 disabled:opacity-40"><ChevronLeft size={24} /></button>
@@ -1169,7 +1168,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
                 </div>
               </div>
             )}
-            <div className={`fixed bottom-0 inset-x-0 z-40 bg-white px-3 flex gap-2 ${atQuestion ? "pt-2 border-t border-slate-200" : "pt-1"}`} style={{ ...(isTablet ? BAR_INSET : {}), paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))", height: "calc(3.75rem + env(safe-area-inset-bottom))", boxShadow: atQuestion ? "0 -4px 16px rgba(0,0,0,0.06)" : "none" }}>
+            <div className={`fixed bottom-0 inset-x-0 z-40 bg-[#f8f9fb]/95 backdrop-blur px-3 flex gap-2 ${atQuestion ? "pt-2" : "pt-1"}`} style={{ ...(isTablet ? BAR_INSET : {}), paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))", height: "calc(3.75rem + env(safe-area-inset-bottom))", boxShadow: atQuestion ? "0 -4px 16px rgba(0,0,0,0.06)" : "none" }}>
               <button onClick={() => setDrawer(true)} aria-label="Options" className={`${isTablet ? "px-5 gap-2 font-semibold" : "w-14"} h-12 shrink-0 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-100`}><SlidersHorizontal size={20} />{isTablet && "Options"}</button>
               {problem.exam ? (
                 // an exam-style question reveals its answers part by part inside the question, so the bar just offers the next question
