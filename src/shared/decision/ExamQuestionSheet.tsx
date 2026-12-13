@@ -32,7 +32,7 @@ export function Zoomable({ render, label, boxStyle, className = "" }: { render: 
 }
 
 /** the question itself, formatted as the paper sets it: context, figure, every part with its marks, the total */
-export function ExamQuestionBody({ problem, shown, phone }: { problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; phone: boolean }) {
+function ExamQuestionBody({ problem, shown, phone }: { problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; phone: boolean }) {
   const exam = problem.exam!;
   const marks = (n: number) => `[${n} mark${n === 1 ? "" : "s"}]`;
   // a table of data sizes itself; a graph or network gets a small box of its own, named Figure 1, and opens larger when pressed

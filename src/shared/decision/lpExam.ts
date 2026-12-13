@@ -25,7 +25,7 @@ import { ri, pick } from "./lpGen";
 export type LpChain = "lpF" | "lpG1" | "lpS2";
 export const LP_CHAINS: LpChain[] = ["lpF", "lpG1", "lpS2"];
 /** the chains of the A-level course only (the simplex is not in the AS specification) */
-export const LP_A_LEVEL_ONLY: LpChain[] = ["lpS2"];
+const LP_A_LEVEL_ONLY: LpChain[] = ["lpS2"];
 
 const mk = (code: string, text: string): ExamMark => ({ code, text });
 const NO_EDGES = {} as Record<string, never>;

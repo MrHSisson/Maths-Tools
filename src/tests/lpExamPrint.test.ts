@@ -8,7 +8,7 @@ import { generateLpExam, LP_CHAINS, type LpChain } from "../shared/decision/lpEx
 import type { DecisionProblem, SolveStep } from "../shared/decision/types";
 
 const draw = (p: DecisionProblem, st?: SolveStep): string => renderToStaticMarkup(createElement(LpExamCanvas, { p, step: st }));
-export function printInput(p: DecisionProblem) {
+function printInput(p: DecisionProblem) {
   return {
     title: "Linear Programming Exam Questions", subtitle: "test", exam: p.exam!, questionFigure: p.exam!.screenFigureOnly ? "" : draw(p),
     answerFigures: p.exam!.parts.map((x) => (x.stepView ? draw(p, x.stepView) : null)),
