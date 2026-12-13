@@ -15,9 +15,9 @@ the library should be better supported by then and may be redesigned rather than
 
 **What is archived.** The eight CS tools (`src/tools/ComputerScience/` — CPU architecture, CPU performance, embedded systems — and `src/tools/Binary/` — binary arithmetic, number bases, data units, file sizes, binary counting), the `CSShell` (`src/shared/cs/`), `docs/architecture/CS_SHELL_PLAN.md` and the CS tests. All of it is still in the repo and still typechecks and tests.
 
-**What was switched off.** The category now lives in `src/archive/computerScience.ts` (`ARCHIVED_CATEGORIES`), not in `CATEGORIES` in `src/registry.ts`: so no route (old `/cpu-architecture`-style links no longer open), no landing-page tab (a saved tab falls back to GCSE Maths), no Developing-tools listing and no Project plan card. `src/tests/organisation.test.ts` reads the archive file so the "every tool file is registered" check still holds.
+**What was switched off.** The category now lives in `src/archive/computerScience.ts` (`ARCHIVED_CATEGORIES`), not in `CATEGORIES` in `src/registry.ts`: so no route (old `/cpu-architecture`-style links no longer open), no landing-page tab (a saved tab falls back to GCSE Maths), no Developing-tools listing and no Project plan card (the plan's saved cards for the strand are hidden by `src/projectPlan/archive.ts`, not deleted; saving the plan keeps them). `src/tests/organisation.test.ts` reads the archive file so the "every tool file is registered" check still holds.
 
-**To bring it back.** Move the category from the archive into `CATEGORIES` (change `../tools/` to `./tools/`), add `'Computer Science'` back to `SUBJECTS` in `LandingPage.tsx`, run `npm run facts`.
+**To bring it back.** Move the category from the archive into `CATEGORIES` (change `../tools/` to `./tools/`), add `'Computer Science'` back to `SUBJECTS` in `LandingPage.tsx`, run `npm run facts`. The saved Project plan cards reappear on their own.
 
 ---
 
