@@ -61,6 +61,7 @@ import { FileUnder } from "./FileUnder";
 // nudge · Enter types into a selected text box · Esc stops typing, then clears the selection.
 // ─────────────────────────────────────────────────────────────────────────────
 
+const dockButton = "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded text-slate-600 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-40";
 const HISTORY_MAX = 100;
 const CLIP_KEY = "mt-deck-clip";
 const PIECE_NOTE: Record<string, string> = {
@@ -1404,19 +1405,19 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
           {publishNote && <span className="block truncate text-slate-600">{publishNote}</span>}
           {cloud.message && <span className={`block truncate ${cloud.mode === "error" ? "text-red-600" : cloud.mode === "shared" ? "text-emerald-700" : "text-slate-500"}`}>{cloud.message}</span>}
         </div>
-        <div role="group" aria-label="Deck controls" className="flex max-w-full shrink-0 items-center overflow-x-auto rounded-xl border border-slate-200 bg-white p-0.5 shadow-sm">
-          <a href="/deck-gallery" title="All decks" aria-label="All decks" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"><ArrowLeft size={18} /></a>
-          <BarDivider />
-          <button className={toolBtn} onClick={() => zoomBy(1 / 1.5)} disabled={zoom <= ZOOM_MIN + 0.001} aria-label="Zoom out" title="Zoom out"><Minus size={16} /></button>
-          <button className="h-9 min-w-[3.6rem] rounded-lg px-1 text-xs font-semibold tabular-nums text-slate-700 hover:bg-slate-100" onClick={zoomFit} aria-label="Fit the whole slide" title="Fit the whole slide (pinch with two fingers, or Ctrl + scroll, to zoom)">{Math.round(zoom * 100)}%</button>
-          <button className={toolBtn} onClick={() => zoomBy(1.5)} disabled={zoom >= ZOOM_MAX} aria-label="Zoom in" title="Zoom in"><Plus size={16} /></button>
-          <BarDivider />
-          <button className={`${toolBtn} ${leftOpen ? "bg-slate-100 text-slate-900" : "text-slate-500"}`} onClick={() => setLeftOpen(!leftOpen)} title="Show or hide the slide list" aria-label="Slide list" aria-pressed={leftOpen}><PanelLeft size={16} /></button>
-          <button className={`${toolBtn} ${rightOpen ? "bg-slate-100 text-slate-900" : "text-slate-500"}`} onClick={() => setRightOpen(!rightOpen)} title="Show or hide the properties" aria-label="Properties" aria-pressed={rightOpen}><PanelRight size={16} /></button>
-          <BarDivider />
-          <button className={toolBtn} onClick={openThread} aria-label="Lesson thread" title="Each slide's purpose and question brief, in order"><ListTree size={16} /></button>
-          {pinnedSheets(deck).length > 0 && <button onClick={() => setSheetsOpen(true)} aria-label="Worksheets" title="Print the worksheets pinned to this lesson" className={toolBtn}><FileText size={16} /></button>}
-          <button onClick={present} aria-label="Present" className="ml-1 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-blue-900 px-3 text-sm font-semibold text-white hover:bg-blue-800"><Play size={16} /><span className="hidden sm:inline">Present</span></button>
+        <div role="group" aria-label="Deck controls" className="flex max-w-full shrink-0 items-center overflow-x-auto rounded-lg border border-slate-200 bg-white p-px shadow-sm">
+          <a href="/deck-gallery" title="All decks" aria-label="All decks" className={dockButton}><ArrowLeft size={13} /></a>
+          <span className="mx-0.5 h-3.5 w-px shrink-0 bg-slate-200" />
+          <button className={dockButton} onClick={() => zoomBy(1 / 1.5)} disabled={zoom <= ZOOM_MIN + 0.001} aria-label="Zoom out" title="Zoom out"><Minus size={13} /></button>
+          <button className="h-6 min-w-10 rounded px-1 text-[11px] font-semibold tabular-nums text-slate-700 hover:bg-slate-100" onClick={zoomFit} aria-label="Fit the whole slide" title="Fit the whole slide (pinch with two fingers, or Ctrl + scroll, to zoom)">{Math.round(zoom * 100)}%</button>
+          <button className={dockButton} onClick={() => zoomBy(1.5)} disabled={zoom >= ZOOM_MAX} aria-label="Zoom in" title="Zoom in"><Plus size={13} /></button>
+          <span className="mx-0.5 h-3.5 w-px shrink-0 bg-slate-200" />
+          <button className={`${dockButton} ${leftOpen ? "bg-slate-100" : ""}`} onClick={() => setLeftOpen(!leftOpen)} title="Show or hide the slide list" aria-label="Slide list" aria-pressed={leftOpen}><PanelLeft size={13} /></button>
+          <button className={`${dockButton} ${rightOpen ? "bg-slate-100" : ""}`} onClick={() => setRightOpen(!rightOpen)} title="Show or hide the properties" aria-label="Properties" aria-pressed={rightOpen}><PanelRight size={13} /></button>
+          <span className="mx-0.5 h-3.5 w-px shrink-0 bg-slate-200" />
+          <button className={dockButton} onClick={openThread} aria-label="Lesson thread" title="Each slide's purpose and question brief, in order"><ListTree size={13} /></button>
+          {pinnedSheets(deck).length > 0 && <button onClick={() => setSheetsOpen(true)} aria-label="Worksheets" title="Print the worksheets pinned to this lesson" className={dockButton}><FileText size={13} /></button>}
+          <button onClick={present} aria-label="Present" className="ml-0.5 inline-flex h-6 shrink-0 items-center gap-1 rounded-md bg-blue-900 px-2 text-[11px] font-semibold text-white hover:bg-blue-800"><Play size={13} /><span className="hidden sm:inline">Present</span></button>
         </div>
       </div>
 
