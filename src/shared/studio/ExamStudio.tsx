@@ -16,8 +16,8 @@ import { InlineMath } from "../components/MathRenderer";
 // ═════════════════════════════════════════════════════════════════════
 
 // one accent for everything: colour is not used to tell the parts apart
-const A = { soft: "bg-slate-50", ring: "ring-indigo-200", text: "text-indigo-700" };
-const PAGE = "min-h-screen bg-[#f8f9fb] text-slate-900";
+const A = { soft: "bg-indigo-50/70", ring: "ring-indigo-200", text: "text-indigo-700" };
+const PAGE = "min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50/70 text-slate-900";
 const viewStep = (view: unknown): SolveStep => ({ caption: "", edgeStates: {}, flowView: view as SolveStep["flowView"] });
 const answerStepOf = (p: ExamPart): SolveStep | undefined => p.stepView ?? (p.view ? viewStep(p.view) : undefined);
 
@@ -32,29 +32,26 @@ export function StudioMenu({ eyebrow, title, topics, levels, level, onLevel, onS
 }) {
   return (
     <div className={PAGE}>
-      <main className="mx-auto max-w-3xl px-4 pt-5 pb-12">
+      <main className="mx-auto max-w-4xl px-4 pt-6 pb-12">
         {onBack && <button onClick={onBack} className="text-xs font-medium text-slate-500 hover:text-slate-800">‹ Home</button>}
         <div className="mt-3 text-xs font-semibold uppercase tracking-widest text-slate-400">{eyebrow}</div>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight">{title}</h1>
-        <div className="mt-4 inline-flex rounded-full bg-slate-200/70 p-1">
+        <h1 className="mt-1 text-3xl font-semibold tracking-tight">{title}</h1>
+        <div className="mt-5 inline-flex rounded-full bg-slate-200/70 p-1">
           {levels.map((l, i) => (
             <button key={l.label} onClick={() => onLevel(i + 1)} className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${level === i + 1 ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>{l.label}</button>
           ))}
         </div>
         <div className="mt-1.5 text-xs text-slate-500">{levels[level - 1]?.hint}</div>
-        <ul className="mt-4 divide-y divide-slate-200 overflow-hidden rounded-xl bg-white ring-1 ring-slate-200">
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {topics.map((t) => (
-            <li key={t.key}>
-              <button onClick={() => onStart(t.key)} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-slate-50">
-                <div className="min-w-0 flex-1">
-                  <div className="text-sm font-semibold">{t.label}</div>
-                  <div className="text-xs text-slate-500 leading-snug">{t.blurb}</div>
-                </div>
-                <span className="text-slate-300 text-lg" aria-hidden>›</span>
-              </button>
-            </li>
+            <button key={t.key} onClick={() => onStart(t.key)}
+              className="group text-left rounded-2xl bg-white p-5 shadow-lg shadow-slate-200/70 ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-100">
+              <div className="text-lg font-semibold tracking-tight">{t.label}</div>
+              <div className="mt-1 text-sm text-slate-500 leading-snug">{t.blurb}</div>
+              <div className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-indigo-700">Start <span className="transition group-hover:translate-x-1" aria-hidden>›</span></div>
+            </button>
           ))}
-        </ul>
+        </div>
       </main>
     </div>
   );
@@ -91,22 +88,22 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu }: {
     const figStep = playing ?? answerStepOf(p);
     return (
       <li key={i}>
-        <div className={`rounded-xl bg-white shadow-sm ring-1 transition ${open[i] ? a.ring : "ring-slate-200"}`}>
-          <div className="flex items-start gap-3 px-4 pt-3 pb-2">
+        <div className={`rounded-2xl bg-white shadow-md shadow-slate-200/70 ring-1 transition ${open[i] ? `${a.ring} shadow-lg shadow-indigo-100/70` : "ring-slate-100"}`}>
+          <div className="flex items-start gap-3 px-5 pt-4 pb-2.5">
             <span className={`shrink-0 text-sm font-semibold ${open[i] ? a.text : "text-slate-400"} pt-0.5`}>{open[i] ? <Check size={16} /> : p.label}</span>
-            <div className="flex-1 min-w-0 text-base leading-relaxed text-slate-900"><InlineMath text={p.prompt} /></div>
-            <span className="shrink-0 text-xs font-medium text-slate-400 pt-1">[{p.marks}]</span>
+            <div className="flex-1 min-w-0 text-[17px] leading-relaxed text-slate-900"><InlineMath text={p.prompt} /></div>
+            <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-500">{p.marks} {p.marks === 1 ? "mark" : "marks"}</span>
           </div>
-          <div className="px-4 pb-3 pl-10">
+          <div className="px-5 pb-4 pl-12">
             <button onClick={() => toggle(i)} aria-expanded={open[i]}
-              className={`inline-flex items-center gap-2 rounded-full px-3.5 h-8 text-xs font-semibold transition ${open[i] ? "bg-slate-100 text-slate-700 hover:bg-slate-200" : "bg-indigo-600 text-white hover:bg-indigo-700"}`}>
-              {open[i] ? <EyeOff size={14} /> : <Eye size={14} />} {open[i] ? "Hide answer" : "Reveal answer"}
+              className={`inline-flex items-center gap-2 rounded-full px-4 h-9 text-sm font-semibold transition ${open[i] ? "bg-slate-100 text-slate-700 hover:bg-slate-200" : "bg-indigo-600 text-white shadow shadow-indigo-200 hover:bg-indigo-700"}`}>
+              {open[i] ? <EyeOff size={16} /> : <Eye size={16} />} {open[i] ? "Hide answer" : "Reveal answer"}
             </button>
           </div>
           {/* the answer opens in place */}
           <div style={{ display: "grid", gridTemplateRows: open[i] ? "1fr" : "0fr", transition: "grid-template-rows .35s ease" }}>
             <div className="overflow-hidden">
-              <div className={`mx-2 mb-2 rounded-lg ${a.soft} p-3 flex flex-col gap-3`}>
+              <div className={`mx-3 mb-3 rounded-xl ${a.soft} p-4 flex flex-col gap-3.5`}>
                 {figStep && <div className="rounded-xl bg-white p-2 shadow-sm"><Figure problem={problem} shown={shown} step={figStep} height={240} /></div>}
                 {p.onDiagram
                   ? <div className={`text-sm font-semibold ${a.text}`}>The answer is drawn on the figure.</div>
@@ -114,7 +111,7 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu }: {
                 <div className="flex flex-col gap-2">
                   <div className="text-xs font-semibold uppercase tracking-widest text-slate-400">Mark scheme</div>
                   {p.scheme.map((m, j) => (
-                    <div key={j} className="flex items-start gap-3 rounded-lg bg-white px-2.5 py-1.5">
+                    <div key={j} className="flex items-start gap-3 rounded-lg bg-white px-3 py-2 shadow-sm">
                       <span className="mt-0.5 shrink-0 rounded bg-slate-200 px-1.5 py-0.5 text-[11px] font-bold text-slate-700">{m.code}</span>
                       <span className="text-sm text-slate-700 leading-snug"><InlineMath text={m.text} /></span>
                     </div>
@@ -153,14 +150,14 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu }: {
         <div className="mt-2 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
           <div>
             <div className="text-xs font-semibold uppercase tracking-widest text-slate-400">{eyebrow}</div>
-            <h1 className="text-2xl font-semibold tracking-tight">Exam question</h1>
+            <h1 className="text-3xl font-semibold tracking-tight">Exam question</h1>
           </div>
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500"><Clock size={14} /> about {exam.minutes} min · {exam.totalMarks} marks</span>
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2 [&>*]:min-w-0 items-start">
           {/* the hero: the problem and its figure */}
-          <section className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200 lg:sticky lg:top-4">
+          <section className="rounded-2xl bg-white p-5 shadow-lg shadow-indigo-100/60 ring-1 ring-slate-100 lg:sticky lg:top-4">
             <div className="text-base leading-relaxed text-slate-900">
               {exam.intro.split("\n").map((ln, i) => <p key={i} className={ln.startsWith("$") ? "pl-4" : ""}><InlineMath text={ln} /></p>)}
             </div>
@@ -175,7 +172,7 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu }: {
               <div className="text-xs font-medium text-slate-500">{revealed === 0 ? "Work through the parts, then reveal each answer." : `${revealed} of ${parts.length} revealed`}</div>
               <button onClick={() => { setOpen(parts.map(() => !allOpen)); setWorking({}); }} className="text-xs font-semibold text-indigo-700 hover:underline">{allOpen ? "Hide all" : "Reveal all"}</button>
             </div>
-            <ol className="flex flex-col gap-2.5">{parts.map(card)}</ol>
+            <ol className="flex flex-col gap-4">{parts.map(card)}</ol>
           </section>
         </div>
       </main>
