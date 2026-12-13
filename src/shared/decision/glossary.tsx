@@ -81,6 +81,14 @@ export const DECISION_GLOSSARY: GlossaryTerm[] = [
     definition: "What is left of a pay-off matrix after every dominated row and column has been deleted, repeating until none is left. Deleting one line can make another dominated, so the process is repeated. Keep the original labels so the strategies can be named.",
   },
   {
+    id: "mixedstrat", name: "Mixed strategy", pattern: /\bmixed strateg(?:y|ies)\b/i,
+    definition: "A player chooses between strategies at random, with fixed probabilities that add up to 1, instead of always playing the same one. It is needed when the game has no stable solution, because then the opponent could exploit any single choice.",
+  },
+  {
+    id: "expectedpay", name: "Expected pay-off", pattern: /\bexpected pay-?offs?\b/i,
+    definition: "The average pay-off over many plays when one player mixes their strategies with fixed probabilities and the other plays one strategy: each pay-off multiplied by its probability, then added.",
+  },
+  {
     id: "maximin", name: "Maximin", pattern: /\bmaximin\b/i,
     definition: "A's play-safe choice. Find the smallest pay-off in each row (the worst that row can give A), then take the largest of those. A can guarantee at least this much whatever B does.",
   },

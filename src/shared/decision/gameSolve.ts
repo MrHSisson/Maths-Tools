@@ -3,6 +3,7 @@
 
 import { analysePure } from "./game";
 import { solveDominance } from "./gameDominanceSolve";
+import { solveMixed } from "./gameMixedSolve";
 import { resultWords } from "./gameGenerate";
 import { andList, m, pureSteps, step, tex, who } from "./gameSteps";
 import type { GameProblemData, GameTable, GameViewState } from "./gameTypes";
@@ -89,6 +90,7 @@ export function solveGame(p: DecisionProblem): SolveStep[] {
     case "build": return solveBuild(d);
     case "other": return solveOther(d);
     case "find": case "reduce": case "range": return solveDominance(d);
+    case "mix2": case "mixgraph": case "mixreduce": return solveMixed(d);
     default: return solvePure(d);
   }
 }

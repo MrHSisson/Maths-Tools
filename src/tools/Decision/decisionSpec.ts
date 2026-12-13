@@ -103,7 +103,7 @@ export const DECISION_CHAPTERS: DecisionChapter[] = [
     ],
   },
   {
-    id: "DF", name: "Game theory", toolIds: ["game-payoffs", "game-playsafe", "game-dominance", "mixed-strategies"],
+    id: "DF", name: "Game theory", toolIds: ["game-payoffs", "game-playsafe", "game-dominance", "game-mixed"],
     resources: [aqa("D2", "D2 Game Theory"), aqa("D2", "D2 Game Theory MS"), edx("D2", "D2 Game Theory")],
     statements: [
       st("DF1", "Understand, interpret and construct pay-off matrices.", true, ["D2"], "supported"),
@@ -190,7 +190,7 @@ export const DECISION_PAIRINGS: Record<string, SubToolRef[]> = {
   DF2: [plain("game-playsafe", "gtPlaySafe", "Play-safe strategies", true), plain("game-playsafe", "gtStable", "Stable or not", true)],
   DF3: [plain("game-playsafe", "gtStable", "Stable or not", true)],
   DF4: [plain("game-dominance", "gtFind", "Find dominated lines", true), plain("game-dominance", "gtReduce", "Reduce a game", true), plain("game-dominance", "gtRange", "Range of values", true)],
-  DF5: [plain("mixed-strategies", "mixed", "Mixed Strategies", true)],
+  DF5: [plain("game-mixed", "gtMix2", "Solve a 2×2 game", true), plain("game-mixed", "gtMixGraph", "Solve from the graph", true), plain("game-mixed", "gtMixReduce", "Reduce, then solve", true)],
   DE1: [cpa("network", "Network from a table", "as"), cpa("table", "Table from a network", "as")],
   // DE2 asks for earliest and latest times: Forward pass is the earliest, Backward pass the latest (Missing time uses both)
   DE2: [cpa("forward", "Forward pass", "as"), cpa("backward", "Backward pass", "as"), cpa("unknown", "Missing time", "as")],

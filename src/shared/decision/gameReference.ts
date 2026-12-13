@@ -56,3 +56,31 @@ export function referenceDominatedAt(M: { a: number; b: number }[][], axis: "row
   }
   return false;
 }
+
+/**
+ * A 2×n table in the mixer's frame solved the long way, sharing no code with gameMixed.ts: try every probability i/d with a denominator up to 40
+ * (the best point of a table with entries up to 9 in size has one at most 36), work out the least pay-off the mixer is sure of with whole numbers,
+ * and keep the best. Returns the best probability and pay-off as { n, d } pairs, and every probability on the grid that gives it.
+ */
+export function referenceMixed(P: number[][]): { t: { n: number; d: number }; v: { n: number; d: number }; ties: number } {
+  let best: { n: number; d: number } | null = null;
+  let bestT = { n: 0, d: 1 };
+  let ties = 0;
+  const seen = new Set<string>();
+  for (let d = 1; d <= 40; d++) {
+    for (let i = 0; i <= d; i++) {
+      const key = (i / d).toFixed(9);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      // the least over the columns of (i·P0 + (d − i)·P1) / d, as one fraction
+      let lo = Infinity;
+      for (let j = 0; j < P[0].length; j++) lo = Math.min(lo, i * P[0][j] + (d - i) * P[1][j]);
+      const cand = { n: lo, d };
+      if (best === null || cand.n * best.d > best.n * cand.d) { best = cand; bestT = { n: i, d }; ties = 1; }
+      else if (cand.n * best.d === best.n * cand.d) ties++;
+    }
+  }
+  const g = (a: number, b: number): number => (b === 0 ? Math.abs(a) : g(b, a % b));
+  const norm = (x: { n: number; d: number }) => { const k = g(x.n, x.d) || 1; return { n: x.n / k, d: x.d / k }; };
+  return { t: norm(bestT), v: norm(best!), ties };
+}

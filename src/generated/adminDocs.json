@@ -5299,21 +5299,33 @@
     }
    ]
   },
-  "mixed-strategies": {
-   "purpose": "Find the best mixed strategy and the value of a zero-sum game from its payoff table.",
+  "game-mixed": {
    "subTools": [
     {
-     "key": "mixed",
-     "name": "Mixed Strategies",
-     "purpose": "Find Rose's best mix and the value of the game.",
-     "levels": [
-      "A 2×2 game: look for a saddle point, then find the mix p and the value",
-      "A 3×3 game: remove the dominated row and column, then solve the 2×2 that is left",
-      "A 2×3 game solved with a graph: read off the peak of the lower line"
-     ]
+     "key": "gtMix2",
+     "name": "Solve a 2×2 game",
+     "purpose": "Mix two strategies so the opponent cannot gain",
+     "levels": []
+    },
+    {
+     "key": "gtMixGraph",
+     "name": "Solve from the graph",
+     "purpose": "Read the best mix off the lines",
+     "levels": []
+    },
+    {
+     "key": "gtMixReduce",
+     "name": "Reduce, then solve",
+     "purpose": "Delete dominated lines, then mix",
+     "levels": []
     }
    ],
-   "changes": []
+   "changes": [
+    {
+     "date": "2026-12-13",
+     "title": "Game theory: Mixed Strategies tool (hidden)"
+    }
+   ]
   },
   "lp-formulate": {
    "subTools": [

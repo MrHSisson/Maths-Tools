@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";
+import MixedGraph from "./representations/MixedGraph";
 import NumberLines from "./representations/NumberLines";
 import PayoffView from "./representations/PayoffView";
 import type { GameViewState } from "./gameTypes";
@@ -46,6 +47,12 @@ function Page({ p, v }: { p: DecisionProblem; v: GameViewState | undefined }) {
           <div>
             <div style={label}>{d.second.heading}</div>
             <PayoffView table={d.second} />
+          </div>
+        )}
+        {v?.graph && (
+          <div>
+            <div style={label}>Expected pay-offs for {d.players.a === "A" ? "A" : d.players.a}</div>
+            <MixedGraph g={v.graph} />
           </div>
         )}
         {writing && answerTable && (

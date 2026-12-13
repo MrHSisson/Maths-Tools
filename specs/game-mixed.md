@@ -1,6 +1,6 @@
 # Game theory increment 3 — Mixed Strategies (`game-mixed`, DF5)
 
-**Status: draft. Four decisions for Harry are in section 8; nothing is built until they are answered.**
+**Status: implemented (2026-12-13; Harry said "go with yours" on all four decisions in section 8).**
 Part of the family in `specs/game-theory.md`. Conventions are unchanged: A is the row player and maximises, B is the column player, and the matrix shows A's pay-offs unless a question says otherwise. This tool replaces the old hidden `mixed-strategies` tool, which is retired in this increment.
 
 ## 1. Maths
@@ -71,13 +71,22 @@ Remove `src/tools/Decision/MixedStrategies.tsx`, its registry entry and the DF5 
 
 New glossary terms with captions that use them: *mixed strategy*, *expected pay-off*, *optimal mix*. Patch note, `specs/game-theory.md` updated (DF5 now built), Project plan card for the tool only with Harry's approval.
 
-## 8. Decisions for Harry
+## 8. Decisions (Harry, 2026-12-13: all four as recommended)
 
-1. **Three tabs or four?** I propose three (`gtMix2`, `gtMixGraph`, `gtMixReduce`) with the other player's strategy inside the first two. A separate fourth tab "The other player's mix" is the alternative.
-2. **Which player is on the graph?** The textbook graphs only the row player's mix and finds B's from the value. I would also let B's graph be drawn (n×2) at Level 2 of the graph tab. Say if you want only the textbook's way.
-3. **Do we draw the graph in the 2×2 tab?** I propose a Working Shown option, off by default, so the 2×2 tab is algebra and the graph tab is graphical.
-4. **The parametric exercise.** Textbook Exercise 6B asks for the range of `x` for which a row is dominated, then to solve the reduced game. The range half is already in Dominance. For the solving half I propose an option on `gtMixReduce` Level 2 that gives a value of `x` inside the range and asks for the optimal mixes. Say if you would rather have the answer in terms of `x`.
+1. **Three tabs** (`gtMix2`, `gtMixGraph`, `gtMixReduce`); the other player's strategy is a way of asking inside the first two.
+2. **B's graph is drawn** for n×2 games at Level 2 of the graph tab, as well as A's.
+3. **The 2×2 tab is algebra**; showing the graph there is an option, off by default.
+4. **Parametric exercise:** an option on `gtMixReduce` Level 2 gives a value of x inside the range and asks for the optimal mixes.
 
 ## 9. Deliberately not done
 
 Games larger than 2×n or n×2 with no dominance (increment 4, linear programming), dominance by a mixture, non-zero-sum games, whole-lesson decks (after the exam tool), and the corpus tagging pass (increment 5).
+
+## 9. As built
+
+- Tool `game-mixed` (`src/tools/Decision/GameMixed.tsx`, hidden, `enabled: false`) with three tabs: Solve a 2×2 game (3 levels), Solve from the graph (2) and Reduce, then solve (2). The old `mixed-strategies` tool and its `_matrix` extra are deleted; DF5 maps to the three tabs.
+- Library `gameMixed.ts` (exact fractions; candidates are the ends and every crossing; B is solved in the mixer's frame on the negated, transposed table), checked on 20,000 random tables against the grid search `referenceMixed` in `gameReference.ts`.
+- Generators `gameMixedGenerate.ts` (only "neat" games: a unique interior best point from two lines, small denominators, unstable), working `gameMixedSolve.ts`, picture `MixedGraph.tsx`.
+- Options: Ask for, Who Mixes, Stable Games, Graph (2×2 working), Letter in the Table, Players (named). Level 1 of the 2×2 tab gives a mix and asks for the expected pay-offs.
+- Glossary gained "Mixed strategy" and "Expected pay-off". Tests: `gameMixed.test.ts` (11) and `gameMixedSkills.test.ts`.
+- Not yet eyeballed on a tablet; phone and laptop looked right for the graph tab.
