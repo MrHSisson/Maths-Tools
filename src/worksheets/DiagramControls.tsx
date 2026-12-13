@@ -1,0 +1,27 @@
+import type {Diagram} from "./model";
+
+export default function DiagramControls({diagram:d,change}:{diagram:Diagram;change:(next:Diagram)=>void}) {
+  const number=(label:string,value:number,max:number,set:(n:number)=>void)=>
+    <label key={label}>{label}<select value={value} onChange={e=>set(Number(e.target.value))}>
+      {Array.from({length:max},(_,i)=><option key={i}>{i+1}</option>)}
+    </select></label>;
+  return <div className="flex flex-wrap gap-2">
+    {d.kind==="numberLine" && <>
+      {number("Jump size",d.step,20,step=>change({...d,step}))}
+      {number("Jumps",d.count,10,count=>change({...d,count}))}
+    </>}
+    {d.kind==="areaModel" && (["across","down"] as const).map(axis=>
+      <div key={axis} className="flex gap-1 flex-wrap items-end">
+        {d[axis].map((v,i)=>number((axis==="across"?"Top ":"Side ")+(i+1),v,99,
+          n=>change({...d,[axis]:d[axis].map((p,j)=>j===i?n:p)})))}
+        {d[axis].length<4 && <button aria-label={"Add part "+axis} onClick={()=>change({...d,[axis]:[...d[axis],1]})}>+</button>}
+        {d[axis].length>1 && d.across.length+d.down.length>3 &&
+          <button aria-label={"Remove part "+axis} onClick={()=>change({...d,[axis]:d[axis].slice(0,-1)})}>−</button>}
+      </div>)}
+    {d.kind==="ratioTable" && <>
+      {number("Left",d.pair[0],99,n=>change({...d,pair:[n,d.pair[1]]}))}
+      {number("Right",d.pair[1],99,n=>change({...d,pair:[d.pair[0],n]}))}
+      {number("Scale",d.factor,20,factor=>change({...d,factor}))}
+    </>}
+  </div>;
+}

@@ -6,7 +6,24 @@ export function sharingRows(value:unknown): value is SharingRow[] {
     Number.isInteger(r?.units) && r.units>=1 && r.units<=16 &&
     [r.name,r.unitLabel,r.total].every(t=>typeof t==="string" && t.trim() && t.length<=24));
 }
-export type Item = { question: string; answer: string; line?: Line; bars?: SharingRow[] };
+export type Diagram =
+  | {kind:"areaModel"; across:number[]; down:number[]}
+  | {kind:"numberLine"; step:number; count:number}
+  | {kind:"ratioTable"; headers:[string,string]; pair:[number,number]; factor:number};
+
+function validDiagram(d:Diagram) {
+  const positive=(v:number,max=99)=>Number.isInteger(v) && v>0 && v<=max;
+  const parts=(a:number[])=>Array.isArray(a) && a.length>=1 && a.length<=4 && a.every(n=>positive(n));
+  switch(d?.kind) {
+    case "areaModel": return parts(d.across) && parts(d.down) && d.across.length+d.down.length>2;
+    case "numberLine": return positive(d.step,20) && positive(d.count,10);
+    case "ratioTable": return Array.isArray(d.headers) && d.headers.length===2 &&
+      d.headers.every(t=>typeof t==="string" && t.trim() && t.length<=15) &&
+      Array.isArray(d.pair) && d.pair.length===2 && d.pair.every(n=>positive(n)) && positive(d.factor,20);
+    default: return false;
+  }
+}
+export type Item = { question: string; answer: string; line?: Line; bars?: SharingRow[]; diagram?:Diagram };
 export type Working = { paper: typeof papers[number]; height: number };
 export type Section = { start: number; instruction: string; columns: number; working?: Working };
 export type Sheet = {
@@ -34,6 +51,8 @@ export function parseSheet(data: string): Sheet {
       throw new Error("Choose a paper type and 5–150 mm of working space.");
   }
   for (const q of s.items) {
+    if (q.diagram !== undefined && (!s.sections || q.line!==undefined || q.bars!==undefined || !validDiagram(q.diagram)))
+      throw new Error("Use one valid diagram per textbook item. Check partitions, jumps or table values.");
     if (q.bars !== undefined && (!s.sections || q.line !== undefined || !sharingRows(q.bars)))
       throw new Error("Sharing bars require a textbook section and two or three complete rows.");
     if (q.line !== undefined && (!s.sections || !Number.isInteger(q.line?.slope) ||

@@ -29,7 +29,7 @@ export const MIN_TEXT = 26;
 export type DeckFamily = "structure" | "language" | "teach" | "practice" | "depth" | "discussion" | "retrieval";
 
 /** How much of a board is filled in: everything · the given columns only · nothing (blank boxes to write in). */
-export type FillMode = "filled" | "structure" | "blank";
+export type FillMode = import("../shared/representations/profiles").FillMode;
 
 /** Where a Venn card sits: in the left circle only, the middle, the right circle only, or inside the box but in neither circle. */
 export type VennRegion = "left" | "middle" | "right" | "neither";

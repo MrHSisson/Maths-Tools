@@ -1,3 +1,4 @@
+import type { BarRow } from "../../shared/barModel";
 import { mStep, mStr, type WorkingStep, type WordedQuestion, type DifficultyLevel } from "../../shared";
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -273,4 +274,28 @@ export const buildDifference = (s: DiffSpec): WordedQuestion => {
     key: `ratio-diff-${s.level ?? "fixed"}-${ctx}-${(s.display ?? s.parts).join("_")}-${difference}-${s.a}${s.b}-${s.style}-${s.ask}-${s.names.join("")}`,
     difficulty: s.level ?? "level1",
   };
+};
+
+type Bar = { person: string; boxes: number; value?: number; total?: number; isKnown?: boolean; knownAmount?: number | null };
+
+export const sharingRowsOf = (step: WorkingStep): BarRow[] | null => {
+  const d = (step.extra ?? {}) as Record<string, unknown>;
+  const bars = d.bars as Bar[] | undefined;
+  if (!bars) return null;
+  const ctx = d.ctx as string | undefined;
+  const label = (n: number) => (ctx && ctx !== "money" ? String(n) : fa(ctx, n));   // a box is small: a quantity shows its number only
+  if (step.type === "bar_empty") return bars.map((b) => ({ name: b.person, units: b.boxes }));
+  if (step.type === "bar_part") return bars.map((b) => ({ name: b.person, units: b.boxes, unitLabel: label(b.value!) }));   // the value of one part in every box
+  if (step.type === "ka_part_val") return bars.map((b) => ({ name: b.person, units: b.boxes, unitLabel: label(b.value!), ...(b.isKnown ? { known: true, given: true, total: fa(ctx, b.knownAmount!) } : {}) }));
+  if (step.type === "diff_part_val") {
+    const hi = d.largerPerson as number, lo = d.smallerPerson as number;
+    return bars.map((b, i) => ({ name: b.person, units: b.boxes, unitLabel: label(b.value!), ...(i === hi ? { extraFrom: bars[lo].boxes } : {}) }));
+  }
+  if (step.type === "bar_filled") return bars.map((b) => ({ name: b.person, units: b.boxes, unitLabel: label(b.value!), total: fa(ctx, b.total!) }));
+  if (step.type === "ka_bar_known") return bars.map((b) => ({ name: b.person, units: b.boxes, ...(b.isKnown ? { known: true, given: true, total: fa(ctx, b.knownAmount!) } : {}) }));
+  if (step.type === "diff_bar") {
+    const hi = d.largerPerson as number, lo = d.smallerPerson as number;
+    return bars.map((b, i) => ({ name: b.person, units: b.boxes, ...(i === hi ? { extraFrom: bars[lo].boxes } : {}) }));
+  }
+  return null;
 };

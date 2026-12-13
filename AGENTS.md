@@ -8,7 +8,7 @@ Harry runs more than one agent at once (Claude Code and Codex), each in its own 
 
 ## Setup and checks (every session)
 
-For decks and worksheets, follow `docs/LESSON.md`. Start from Harry’s teaching route. Read specialist references only as needed.
+For decks and worksheets, follow `docs/LESSON.md`. Start from Harry’s teaching route. Read specialist references only as needed. For diagrams in tools, decks or worksheets, run `npm run -s lesson -- find "purpose"` first. Share the model and renderer, keep controls local, and test every supported surface. See `docs/representations.md` for extensions.
 
 
 ```bash

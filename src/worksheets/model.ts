@@ -1,7 +1,8 @@
 import { parsePictureLine } from "../decks/pictureLine.ts";
 import type { DeckDef } from "../decks/types";
 
-import type { Sheet, Item, Section, Line } from "../../api/_worksheet.ts";
+import { acrossTotal, downTotal, areaProduct } from "../shared/areaModel.ts";
+import type { Sheet, Item, Section, Line, Diagram } from "../../api/_worksheet.ts";
 import {sharingRows} from "../../api/_worksheet.ts";
 export * from "../../api/_worksheet.ts";
 
@@ -157,4 +158,36 @@ export function sharingSheet(deck:Pick<DeckDef,"title"|"slides">, slideId?:strin
     if(items.length>start) sections.push({start,columns:1,instruction:"Use the bar models to solve each problem."});
   }
   return {version:1,title:deck.title,instruction:"Show your working.",columns:1,rows:4,paper:"Blank",items,sections};
+}
+
+export const diagramDefaults:Record<Diagram["kind"], Diagram> = {
+  areaModel:{kind:"areaModel",across:[20,3],down:[10,4]},
+  numberLine:{kind:"numberLine",step:6,count:5},
+  ratioTable:{kind:"ratioTable",headers:["Books","Cost (£)"],pair:[3,5],factor:4},
+};
+
+function diagramText(d:Diagram) {
+  switch(d.kind) {
+    case "areaModel": {
+      const product=downTotal(d.down)+" × "+acrossTotal(d.across);
+      return {question:"Use the grid to calculate $"+product+"$.",answer:"$"+product+" = "+areaProduct(d.across,d.down)+"$"};
+    }
+    case "numberLine": return {question:"Draw "+d.count+(d.count===1?" jump":" jumps")+" of "+d.step+" from zero.",
+      answer:"$"+d.count+" × "+d.step+" = "+d.count*d.step+"$"};
+    case "ratioTable": return {question:"Find the missing value in the ratio table.",answer:String(d.pair[1]*d.factor)};
+  }
+}
+
+// Custom wording survives parameter edits. Keep generated text in sync.
+export function withDiagram(item:Item, diagram:Diagram):Item {
+  const prev=item.diagram && diagramText(item.diagram);
+  const next=diagramText(diagram);
+  return {diagram, question:!item.question || item.question===prev?.question ? next.question : item.question,
+    answer:!item.answer || item.answer===prev?.answer ? next.answer : item.answer};
+}
+
+export function diagramSample():Sheet {
+  return {version:1,title:"Multiplication and proportion",instruction:"Show your working.",columns:1,rows:3,paper:"Blank",
+    sections:[{start:0,columns:1,instruction:"Complete each model."}],
+    items:Object.values(diagramDefaults).map(d=>withDiagram({question:"",answer:""},d))};
 }

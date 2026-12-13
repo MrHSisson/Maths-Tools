@@ -6,7 +6,8 @@ import { Cloud, ArrowLeft, ArrowDown, ArrowUp, Copy, Download, Plus, Printer, Tr
 import Grid from "./Grid";
 import {loadKaTeX} from "../shared/katex";
 import Book from "./Book";
-import { withLine, type Working, mixedSample, textbookSample, papers, parseSheet, sample, type Sheet } from "./model";
+import DiagramControls from "./DiagramControls";
+import { diagramSample, withDiagram, withLine, diagramDefaults, type Working, mixedSample, textbookSample, papers, parseSheet, sample, type Sheet } from "./model";
 import "./studio.css";
 
 const templates = [
@@ -15,6 +16,7 @@ const templates = [
   sample("Two-step equations", 2, 5, "Lined", 10),
   sample("Fluency", 3, 6, "Blank", 18),
   sample("Exit ticket", 1, 3, "Squared", 3),
+  diagramSample(),
 ];
 const prefix = "worksheet:";
 function drafts() {
@@ -198,13 +200,23 @@ export default function Studio() {
           <button title="Delete" disabled={s.items.length===1} onClick={() => replace(index,1)}><Trash2 size={15}/></button>
         </div>
         {current && <div className="flex items-end gap-2">
-          <label>Diagram<select value={item.bars?"bars":item.line?"line":""} onChange={e=>replace(index,1,e.target.value?withLine(item,{slope:1,intercept:0}):{...item,line:undefined,bars:undefined})}>
-            <option value="">None</option><option value="line">Line graph</option>{item.bars && <option value="bars">Sharing bars</option>}
+          <label>Diagram<select value={item.diagram?.kind ?? (item.bars?"bars":item.line?"line":"")} onChange={e=>{
+            const kind=e.target.value;
+            if(kind==="bars") return;
+            const next=kind==="line"?withLine(item,{slope:1,intercept:0}):
+              kind?withDiagram(item,diagramDefaults[kind as keyof typeof diagramDefaults]):
+              {question:item.question,answer:item.answer};
+            replace(index,1,next);
+          }}>
+            <option value="">None</option><option value="line">Line graph</option>
+            <option value="areaModel">Area model</option><option value="numberLine">Number line</option>
+            <option value="ratioTable">Ratio table</option>{item.bars && <option value="bars">Sharing bars</option>}
           </select></label>
           {item.line && (["slope","intercept"] as const).map(k=><label key={k}>{k==="slope"?"Gradient":"Intercept"}<select value={item.line![k]} onChange={e=>replace(index,1,withLine(item,{...item.line!,[k]:Number(e.target.value)}))}>
             {Array.from({length:k==="slope"?11:9},(_,i)=><option key={i}>{i-(k==="slope"?5:4)}</option>)}
           </select></label>)}
         </div>}
+        {current && item.diagram && <DiagramControls diagram={item.diagram} change={d=>replace(index,1,withDiagram(item,d))}/>}
         {(["question","answer"] as const).map(k => <label key={k}>{k==="question"?"Prompt":"Answer"}<textarea rows={3} value={item[k]} onChange={e => replace(index,1,{...item,[k]:e.target.value})}/></label>)}
         <button disabled={s.items.length>=200} onClick={() => replace(index+1,0,{question:"",answer:""})}><Plus size={15}/>{current?"Add part":"Add question"}</button>
         <small>{saved?"Saved in this browser":"Unsaved — export JSON"} · A4 · {s.items.length} {current?"parts":"questions"}</small>

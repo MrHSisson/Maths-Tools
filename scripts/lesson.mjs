@@ -9,6 +9,7 @@ import {lookup} from "./representations.mjs";
 
 const help = `npm run -s lesson -- plan "topic and method" [--live] [--like ID] [--full]
 npm run -s lesson -- find "representation or teaching purpose"
+npm run -s lesson -- audit [--full]
 npm run -s lesson -- check INPUT [--sheet FILE] [--route "A > B"]
 npm run -s lesson -- proof INPUT [--sheet FILE] [--route "A > B"]
 INPUT is a deck ID, .build.ts, .brief.md, deck JSON or worksheet JSON. Local output only.`;
@@ -46,6 +47,7 @@ async function main() {
   }});
 
   if (opts.help || !mode) return console.log(help);
+  if (mode==="audit" && !input) return console.log((await import("./representationAudit.mjs")).audit(opts.full));
   if (mode==="find" && input) return console.log(lookup([input,...extra].join(" ")));
   if (!input || extra.length || !["plan","check","proof"].includes(mode)) throw new Error(help);
   if (mode==="plan") {

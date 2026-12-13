@@ -1,9 +1,12 @@
-import {FitWidth} from "../shared/components/FitWidth";
-import {BarModel} from "../shared/components/BarModel";
-import {rowsBarNatural} from "../shared/barModel";
+import {RowBars} from "../shared/representations/RowBars";
 import type {SharingRow} from "./model";
-
 import type { Line, Working } from "./model";
+import type {Diagram} from "./model";
+import {AreaModelEl} from "../shared/representations/AreaModel";
+import {NumberLineEl} from "../shared/representations/NumberLine";
+import {repeatedJumps} from "../shared/numberLine";
+import {RatioTable} from "../shared/components/RatioTable";
+import {profiles} from "../shared/representations/profiles";
 
 const ticks = Array.from({length:11},(_,i)=>i-5);
 
@@ -37,9 +40,20 @@ export function Workspace({paper,height}:Working) {
 }
 
 export function SharingBars({rows,answers}:{rows:SharingRow[];answers:boolean}) {
-  const data={parts:[],rows:answers?rows:rows.map(({name,units})=>({name,units}))};
-  const size=16;
-  const natural=rowsBarNatural(data,size);
-  const w=Math.ceil(natural.w)+8, h=Math.ceil(natural.h)+8;
-  return <FitWidth w={w} h={h}><BarModel data={data} width={w} height={h} size={size}/></FitWidth>;
+  return <RowBars profile="worksheet" model={{parts:[],rows}} state={answers?"complete":"structure"}/>;
+}
+
+
+export function WorksheetDiagram({diagram:d,answers}:{diagram:Diagram;answers:boolean}) {
+  const fill=answers?"filled":"structure";
+  switch(d.kind) {
+    case "areaModel":
+      return <div style={{height:"54mm"}}><AreaModelEl el={{across:d.across,down:d.down,stages:["across","down","values"]}} fill={fill} stage={0}/></div>;
+    case "numberLine":
+      return <div style={{height:"36mm"}}><NumberLineEl el={{w:1100,h:300,jumps:repeatedJumps(d.step,d.count)}} fill={fill} stage={0}/></div>;
+    case "ratioTable": {
+      const rows=[d.pair.map(String),[String(d.pair[0]*d.factor),answers?String(d.pair[1]*d.factor):""]];
+      return <RatioTable scale={profiles.worksheet.tableScale} data={{headers:d.headers,rows,operations:[]}}/>;
+    }
+  }
 }

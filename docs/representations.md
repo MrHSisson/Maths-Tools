@@ -7,7 +7,7 @@ Run `npm run -s lesson -- find "sharing in a ratio"`. Use `find list` for indexe
 Use the existing deck builder. One part is £8, so the total is £64.
 
 ```ts
-Q.share("share-a", {names:["Amy","Bo"],parts:[3,5],partValue:8,ctx:"money",ask:"both"})
+Q.share("share-a", {names:["Amy","Bo"],parts:[3,5],partValue:8,bar:true,ctx:"money",ask:"both"})
 ```
 
 For guided practice, choose **File → Worksheets → Copy sharing bar questions to A4** or extract one slide from a deck JSON file.
@@ -24,3 +24,22 @@ Omit the slide ID to include all eligible slides in deck order. Each becomes one
 1. Search the [core representations](reference/pictures.md) and existing tool first. Configure or combine existing pieces. Record the mathematical need before adding a new renderer.
 2. Keep one data model and derive question and solution states from it. Follow `sharingSheet` for the adapter, `api/_worksheet.ts` for input checks and `SharingBars` for measured print sizing. Exclude solution fields from pupil data.
 3. Add one entry to `scripts/representations.mjs` with search terms, builder, path and verified print route. Run `node scripts/representations.test.mjs`. Add a transfer test, proof the deck and both copies, then inspect labels, answer visibility and greyscale legibility.
+
+## Shared profiles and authoring
+
+Use the same model and renderer across tools, decks and worksheets. `src/shared/representations/profiles.ts` sets environment sizes. The caller selects the visible stage, adds controls and supplies the available space. Keep arithmetic out of sizing code. A new controller should import shared components directly so a printable question can load without the deck editor or tool shell.
+
+| Family | Supported today | Next gap |
+|---|---|---|
+| Sharing bars | Tool and deck use the same working steps. Studio uses the final rows to draw structure and answers. | Independent editing of imported names and values |
+| Ratio tables | Shared tool, deck and Studio renderer | Studio supports a two-column integer scale, without animated arrows |
+| Area models | Deck and Studio use one partition grid and value calculation | No dedicated tool connected yet |
+| Number lines | Deck and Studio use one forward jump diagram | Signed and backward jumps still use the integer tool's own renderer |
+| Axes, Venn, factor trees, number grids | Individual surfaces or deck printing | Review worksheet adapters |
+| Algebra tiles, place value, counters | Tool or shared component | Review interactive state before moving controls |
+
+Choose **Multiplication and proportion** in Studio or run `node scripts/worksheet.mjs diagrams > new-models.json`. Use the Diagram menu inside a textbook section. Generated prompts and answers track numeric edits. Hand-edited wording is preserved, so check it after changing a value. In scripts use `withDiagram({question:"",answer:""}, diagram)` from the worksheet model to calculate both strings. Imported JSON must include both strings.
+
+For migration work run `npm run -s lesson -- audit` once. Add `--full` to get candidate paths. This scans source names and references, including inline SVGs outside indexed families. Counts include types and imports. They do not establish that a renderer is duplicated. Check the actual drawing path before migration. For routine authoring use only `find`.
+
+When adding a model, register its search terms and source path, test its visibility states in `src/tests/representationProfiles.test.ts`, and proof all supported surfaces. Preserve old deck element and sheet data formats. Keep specialist renderers where the underlying geometry differs, such as signed jumps.
