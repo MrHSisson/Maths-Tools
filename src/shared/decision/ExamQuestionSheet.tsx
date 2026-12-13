@@ -9,6 +9,33 @@ import { InlineMath } from "../components/MathRenderer";
 // The same card on every size: a sheet over the page (inset on a phone, centred on a tablet or laptop).
 // ═══════════════════════════════════════════════════════════════════════════
 
+/** the question itself, formatted as the paper sets it: context, figure, every part with its marks, the total */
+export function ExamQuestionBody({ problem, shown, phone }: { problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; phone: boolean }) {
+  const exam = problem.exam!;
+  const marks = (n: number) => `[${n} mark${n === 1 ? "" : "s"}]`;
+  // a table of data sizes itself; every other picture gets a box of its own
+  const auto = !!problem.lp || !!problem.sx;
+  const figure = <div className="relative mt-3" style={auto ? undefined : { height: phone ? "min(48dvh, 26rem)" : "min(40dvh, 22rem)" }}>{shown(undefined)}</div>;
+  return (
+    <>
+      <div className="text-base text-slate-900 leading-relaxed">
+        {exam.intro.split("\n").map((ln, i) => <p key={i} className={ln.startsWith("$") ? "pl-5" : ""}><InlineMath text={ln} /></p>)}
+      </div>
+      {figure}
+      <div className="mt-4 flex flex-col">
+        {exam.parts.map((p, i) => (
+          <div key={i} className="flex items-start gap-3 py-3 border-t border-slate-100">
+            <div className="font-semibold text-slate-900 w-7 shrink-0">{p.label}</div>
+            <div className="flex-1 text-base text-slate-900 leading-snug"><InlineMath text={p.prompt} /></div>
+            <div className="text-sm text-slate-500 shrink-0 whitespace-nowrap">{marks(p.marks)}</div>
+          </div>
+        ))}
+        <div className="border-t border-slate-200 pt-2 text-right text-sm font-medium text-slate-600">Total for question: {exam.totalMarks} mark{exam.totalMarks === 1 ? "" : "s"}</div>
+      </div>
+    </>
+  );
+}
+
 export default function ExamQuestionSheet({ problem, shown, phone, onClose }: {
   problem: DecisionProblem;
   shown: (st: SolveStep | undefined) => ReactNode;
@@ -16,10 +43,6 @@ export default function ExamQuestionSheet({ problem, shown, phone, onClose }: {
   onClose: () => void;
 }) {
   const exam = problem.exam!;
-  const marks = (n: number) => `[${n} mark${n === 1 ? "" : "s"}]`;
-  // a table of data sizes itself; every other picture gets a box of its own
-  const auto = !!problem.lp || !!problem.sx;
-  const figure = <div className="relative mt-3" style={auto ? undefined : { height: phone ? "min(48dvh, 26rem)" : "min(40dvh, 22rem)" }}>{shown(undefined)}</div>;
   return (
     <div className={`fixed inset-0 z-[70] bg-slate-900/40 flex items-center justify-center ${phone ? "p-2" : "p-6"}`} style={phone ? { paddingTop: "max(0.5rem, env(safe-area-inset-top))" } : undefined}
       onClick={onClose} role="dialog" aria-label="The whole question">
@@ -29,20 +52,7 @@ export default function ExamQuestionSheet({ problem, shown, phone, onClose }: {
           <button onClick={onClose} aria-label="Close" className="-mr-3 w-11 h-11 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-100 active:bg-slate-100"><X size={20} /></button>
         </div>
         <div className="flex-1 min-h-0 overflow-y-auto px-5 pb-8 pt-4">
-          <div className="text-base text-slate-900 leading-relaxed">
-            {exam.intro.split("\n").map((ln, i) => <p key={i} className={ln.startsWith("$") ? "pl-5" : ""}><InlineMath text={ln} /></p>)}
-          </div>
-          {figure}
-          <div className="mt-4 flex flex-col">
-            {exam.parts.map((p, i) => (
-              <div key={i} className="flex items-start gap-3 py-3 border-t border-slate-100">
-                <div className="font-semibold text-slate-900 w-7 shrink-0">{p.label}</div>
-                <div className="flex-1 text-base text-slate-900 leading-snug"><InlineMath text={p.prompt} /></div>
-                <div className="text-sm text-slate-500 shrink-0 whitespace-nowrap">{marks(p.marks)}</div>
-              </div>
-            ))}
-            <div className="border-t border-slate-200 pt-2 text-right text-sm font-medium text-slate-600">Total for question: {exam.totalMarks} mark{exam.totalMarks === 1 ? "" : "s"}</div>
-          </div>
+          <ExamQuestionBody problem={problem} shown={shown} phone={phone} />
         </div>
       </div>
     </div>

@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Eye, EyeOff, FileText, HelpCircle, RefreshCw, SlidersHorizontal } from "lucide-react";
 import type { DecisionProblem, SolveStep } from "./types";
 import StepCascade from "./StepCascade";
-import ExamQuestionSheet from "./ExamQuestionSheet";
+import ExamQuestionSheet, { ExamQuestionBody } from "./ExamQuestionSheet";
 import { InlineMath } from "../components/MathRenderer";
 import { PAGE_BG } from "../colors";
 
@@ -13,6 +13,12 @@ import { PAGE_BG } from "../colors";
 //      shown with it), the marks under the answer, and a (?) for the step by step working.
 // One fixed bar at the thumb: back, show / hide the answer, next. Everything else is plain text on white, separated by rules, not boxes.
 // ═══════════════════════════════════════════════════════════════════════════
+
+/** the context on one line for the folded strip: the sentence lines as they are, the lines that are only maths (the conditions) joined with commas */
+const oneLine = (intro: string): string => {
+  const ls = intro.split("\n");
+  return [ls.filter((l) => !l.startsWith("$")).join(" "), ls.filter((l) => l.startsWith("$")).join(", ")].filter(Boolean).join(" ");
+};
 
 const CODE_TONE: Record<string, string> = { B: "#1e3a8a", M: "#7c3aed", A: "#166534", E: "#b45309", R: "#b45309" };
 
@@ -59,8 +65,8 @@ export default function ExamPhone({ problem, shown, onHome, onNew, onOptions, on
   const big = "flex-1 h-10 rounded-full bg-blue-900 text-white font-medium text-sm flex items-center justify-center gap-2 active:bg-blue-800";
 
   return (
-    <div className="fixed inset-0 z-[60] flex flex-col p-2" style={{ background: PAGE_BG, paddingTop: "max(0.5rem, env(safe-area-inset-top))" }}>
-    <div className="relative flex-1 min-h-0 flex flex-col bg-white rounded-2xl border border-slate-300 shadow-card overflow-hidden">
+    <div className={`fixed inset-0 z-[60] flex flex-col ${atQuestion ? "p-2" : "bg-white"}`} style={{ ...(atQuestion ? { background: PAGE_BG } : {}), paddingTop: atQuestion ? "max(0.5rem, env(safe-area-inset-top))" : "env(safe-area-inset-top)" }}>
+    <div className={`relative flex-1 min-h-0 flex flex-col bg-white ${atQuestion ? "rounded-2xl border border-slate-300 shadow-card overflow-hidden" : ""}`}>
       <div className="shrink-0 h-11 px-1 flex items-center">
         <button onClick={onHome} aria-label="Back" className="w-11 h-11 rounded-full flex items-center justify-center text-slate-600 active:bg-slate-100"><ChevronLeft size={24} /></button>
         <div className="flex-1 text-center text-xs font-medium text-slate-500">
@@ -89,15 +95,13 @@ export default function ExamPhone({ problem, shown, onHome, onNew, onOptions, on
         <>
           <div className="flex-1 min-h-0 overflow-y-auto px-4 pb-20">
             {atQuestion ? (
-              <div className="text-base text-slate-900 leading-relaxed pt-1">
-                {exam.intro.split("\n").map((ln, i) => <p key={i} className={ln.startsWith("$") ? "pl-4" : ""}><InlineMath text={ln} /></p>)}
-              </div>
+              <div className="pt-3 px-1"><ExamQuestionBody problem={problem} shown={shown} phone /></div>
             ) : (
               <button onClick={() => setIntroOpen(!introOpen)} className="w-full text-left py-2 border-b border-slate-100">
-                <span className={`block text-sm text-slate-500 leading-snug ${introOpen ? "" : "truncate"}`}><InlineMath text={exam.intro.replace(/\n/g, " ").replace(/subject to \$/, "subject to $")} /></span>
+                <span className={`block text-sm text-slate-500 leading-snug ${introOpen ? "" : "truncate"}`}><InlineMath text={oneLine(exam.intro)} /></span>
               </button>
             )}
-            {showFigure && (
+            {showFigure && !atQuestion && (
               <div className="relative -mx-2 mt-2" style={problem.lp ? undefined : { height: atQuestion ? "min(62dvh, 30rem)" : "44dvh" }}>{shown(figStep)}</div>
             )}
             {p && (
