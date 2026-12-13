@@ -520,6 +520,16 @@
    ]
   },
   {
+   "title": "Exam questions: the question pop-out and enlargeable figures",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "**For:** reading a multi-part exam question the way the paper sets it, on any screen. **How it works:** on the exam pages (Critical Path, Network Flows, Linear Programming) the question is a pop-out card: the context with one condition to a line, the figure, and every part with its marks and the total. On a phone it opens as soon as a question loads, with **Show working** at the foot taking you through the parts and answers one at a time; the page icon at the top reopens it. On a tablet or laptop it is the **Whole question** link. A figure is small in the question and named (Figure 1 for a drawn graph); pressing it opens it larger on its own. **Where:** `/lp-exam` (behind Developing-tools mode), `/cpa-exam`, Network Flows exam questions."
+    }
+   ]
+  },
+  {
    "title": "Further Mechanics hub: planned sub-tools",
    "level": 3,
    "blocks": [

@@ -42,7 +42,7 @@ export function ExamQuestionBody({ problem, shown, phone }: { problem: DecisionP
     ? <div className="relative mt-3">{shown(undefined)}</div>
     : (
       <div className="mt-3">
-        <Zoomable label={named ? "Figure 1" : "Figure"} render={() => shown(undefined)} boxStyle={{ height: phone ? "min(30dvh, 15rem)" : "min(32dvh, 16rem)" }} />
+        <Zoomable label={named ? "Figure 1" : "Figure"} render={() => shown(undefined)} boxStyle={{ height: named ? (phone ? "min(30dvh, 15rem)" : "min(32dvh, 16rem)") : (phone ? "min(38dvh, 19rem)" : "min(40dvh, 20rem)") }} />
         {named && <div className="text-center text-xs font-medium text-slate-500 mt-1">Figure 1 · tap to enlarge</div>}
       </div>
     );
