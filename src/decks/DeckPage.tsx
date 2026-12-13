@@ -60,7 +60,11 @@ function useFit(ref: React.RefObject<HTMLDivElement | null>) {
 function Library() {
   useEffect(() => { void loadKaTeX(); }, []);
   const families = [...new Set(LAYOUTS.filter((l) => !l.group).map((l) => l.family))];
-  const groups = [{ label: "Questions", colour: "#1e3a8a", layouts: LAYOUTS.filter((l) => l.group === "Questions") }, ...families.map((family) => ({ label: FAMILY_STYLE[family].label, colour: FAMILY_STYLE[family].colour, layouts: LAYOUTS.filter((l) => !l.group && l.family === family) }))];
+  const namedGroups = [...new Set(LAYOUTS.flatMap(l => l.group ? [l.group] : []))];
+  const groups = [
+    ...namedGroups.map(label => ({ label, colour: "#1e3a8a", layouts: LAYOUTS.filter(l => l.group === label) })),
+    ...families.map((family) => ({ label: FAMILY_STYLE[family].label, colour: FAMILY_STYLE[family].colour, layouts: LAYOUTS.filter((l) => !l.group && l.family === family) })),
+  ];
   return (
     <div className="min-h-screen px-4 py-8" style={{ background: DECK_PAGE }}>
       <div className="mx-auto max-w-6xl">

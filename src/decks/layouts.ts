@@ -265,14 +265,63 @@ export const worksheetSlide = (id: string, tool = "estimation", preset: Generato
 
 const blankSlide = (id: string) => make(id, "teach", "Blank", []);
 
+// These examples deliberately use ordinary editable text and shapes, including the reveals.
+const panel = (x: number, y: number, w: number, h: number, fill: string): NoId<DeckElement> =>
+  ({ kind: "shape", shape: "rect", x, y, w, h, fill, radius: 24 });
+const navy = "#1e3a8a";
+const heading = (title: string) => text(88, 62, 1424, 100, title, 66, { bold: true });
+const tag = (x: number, t: string, colour = navy) => text(x, 240, 570, 56, t, 32, { bold: true, colour });
+
+const modelExample = (id: string) => make(id, "teach", "Worked example", [
+  heading("Solve 3x + 5 = 20"),
+  panel(88, 192, 1424, 600, "#f1f5f9"),
+  ...["3x + 5 = 20", "3x = 15", "x = 5", "3 × 5 + 5 = 20"].flatMap((line, i) => [
+    text(150, 245+i*132, 620, 88, line, 54, { bold: true, step: i, colour: i === 3 ? "#047857" : navy }),
+    text(820, 252+i*132, 625, 92, ["Start with the equation", "Subtract 5 from both sides", "Divide both sides by 3", "Check by substitution"][i], 38, { step: i }),
+  ]),
+]);
+
+const pairedExamples = (id: string) => make(id, "teach", "My turn, your turn", [
+  heading("Find the missing value"),
+  panel(88, 194, 690, 596, "#eff6ff"), panel(822, 194, 690, 596, "#f5f3ff"),
+  tag(136, "MY TURN"), tag(870, "YOUR TURN", VIOLET),
+  ...["4x + 3 = 23", "4x = 20", "x = 5"].map((t,i) => text(136, 354+i*128, 580, 90, t, 54, { step: i, bold: i === 2 })),
+  ...["4x + 3 = 31", "4x = 28", "x = 7"].map((t,i) => text(870, 354+i*128, 580, 90, t, 54, { step: i+3, bold: i === 2 })),
+]);
+
+const compareMethods = (id: string) => make(id, "discussion", "Compare methods", [
+  heading("Which method would you choose?"),
+  panel(88, 188, 690, 480, "#eff6ff"), panel(822, 188, 690, 480, "#f0fdfa"),
+  tag(136, "METHOD A"), tag(870, "METHOD B", "#0f766e"),
+  text(136, 330, 590, 275, "15 × 18\n= 15 × (20 − 2)\n= 300 − 30 = 270", 52),
+  text(870, 330, 590, 275, "15 × 18\n= 30 × 9\n= 270", 52),
+  text(88, 720, 1424, 120, "Why does doubling one factor and halving the other work?", 43, { step: 1, bold: true }),
+]);
+
+const hingeCheck = (id: string) => make(id, "retrieval", "Hinge question", [
+  heading("Which expression is equal to 3(x + 4)?"),
+  ...["3x + 4", "3x + 12", "7x", "12x"].flatMap((option, i) => {
+    const x = 88 + (i%2)*734, y = 198 + Math.floor(i/2)*214;
+    return [panel(x, y, 690, 178, "#f1f5f9"),
+      text(x+42, y+53, 88, 72, "ABCD"[i], 48, { bold: true, colour: navy }),
+      text(x+150, y+47, 490, 90, option, 55)];
+  }),
+  text(88, 665, 1424, 78, "B     3x + 12", 52, { colour: "#047857", bold: true, step: 1 }),
+  text(88, 750, 1424, 90, "Multiply both terms inside the brackets by 3.", 42, { step: 2 }),
+]);
+
 /** Every layout, with its sample content and when to reach for it. */
-export const LAYOUTS: { key: string; label: string; family: DeckFamily; group?: "Questions"; use: string; make: (id: string) => Slide }[] = [
+export const LAYOUTS: { key: string; label: string; family: DeckFamily; group?: "Questions" | "Modelling"; use: string; make: (id: string) => Slide }[] = [
   { key: "title", label: "Title", family: "structure", use: "The first slide: the lesson's name and a short subtitle.", make: (id) => titleSlide(id) },
   { key: "objective", label: "Learning objective", family: "structure", use: "What the class will be able to do, with success criteria.", make: (id) => objectiveSlide(id) },
   { key: "divider", label: "Section divider", family: "structure", use: "Marks a new part of the lesson.", make: (id) => dividerSlide(id) },
   { key: "plenary", label: "Summary", family: "structure", use: "The key points to take away, at the end or between sections.", make: (id) => plenarySlide(id) },
   { key: "vocab", label: "Key vocabulary", family: "language", use: "Up to four words and their meanings.", make: (id) => vocabSlide(id) },
   { key: "definition", label: "Key definition", family: "language", use: "One definition to copy, in formal wording.", make: (id) => definitionSlide(id) },
+  { key: "worked-example", group: "Modelling", label: "Worked example", family: "teach", use: "Reveal a solution step by step with a reason beside each line.", make: modelExample },
+  { key: "my-turn", group: "Modelling", label: "My turn, your turn", family: "teach", use: "Model one question, then reveal a matching problem for independent practice.", make: pairedExamples },
+  { key: "compare-methods", group: "Modelling", label: "Compare methods", family: "discussion", use: "Compare two approaches side by side and reveal a discussion prompt.", make: compareMethods },
+  { key: "hinge-check", group: "Modelling", label: "Hinge question", family: "retrieval", use: "Check understanding with four choices. Reveal the answer and then the reason.", make: hingeCheck },
   { key: "two-column", label: "Two columns", family: "teach", use: "Compare two things side by side, or text beside a picture.", make: (id) => twoColumnSlide(id) },
   { key: "board", label: "Board", family: "teach", use: "A table to fill in live, with Filled in / Structure only / Blank.", make: (id) => boardSlide(id) },
   { key: "starter", label: "Starter (2 × 2)", family: "retrieval", use: "Four numbered boxes in a 2 × 2 grid for a starter: write in them with the Pen or type. Add a timer line along the bottom if the slide has one.", make: (id) => starterSlide(id) },

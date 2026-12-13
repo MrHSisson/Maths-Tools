@@ -1,3 +1,4 @@
+import { FolderSidebar, initiallyCollapsed } from "./FolderSidebar";
 import { DeckFiling } from "./DeckFiling";
 import { MobileOrder, tap } from '../decks/MobileOrder';
 import { useMemo, useState, type DragEvent, type ReactNode } from 'react';
@@ -27,6 +28,7 @@ function useLayout(): [Layout, (l: Layout) => void] {
  *  a folder or a breadcrumb. `publicMode` is what anyone sees: the topic tree's published decks only, read-only. */
 export default function FolderView({ tree, canEdit: editable, mobile = false, publicMode = false }: { tree: Tree; canEdit: boolean; mobile?: boolean; publicMode?: boolean }) {
   const canEdit = editable && !publicMode;
+  const [collapsed, setCollapsed] = useState(initiallyCollapsed);
   const phone = mobile && canEdit;
   const [ordering, setOrdering] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -244,20 +246,9 @@ export default function FolderView({ tree, canEdit: editable, mobile = false, pu
     </div>
     </>
   );
-  const sidebar = canEdit && <nav aria-label="Folder tree" className="sticky top-24 hidden max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-2 lg:block">
-    {[{ id: null, name: ROOT_NAME[tree], depth: 0, count: undefined },
-      { id: UNFILED, name: 'Not filed', depth: 0, count: data.unfiled },
-      ...flatten(folders).map(({ folder, depth }) => ({ ...folder, depth, count: data.counts[folder.id] }))
-    ].map(f => <button key={f.id ?? 'root'} aria-current={here === f.id && !q ? 'page' : undefined}
-      title={f.id && f.id !== UNFILED ? label(byId.get(f.id)!) : f.name}
-      style={{ paddingLeft: 10 + Math.min(7, f.depth) * 14 }}
-      onClick={() => { setQuery(''); go(f.id); }}
-      className="flex min-h-9 w-full items-center gap-2 rounded-lg pr-2 text-left text-sm text-slate-700 hover:bg-white aria-[current=page]:bg-blue-100 aria-[current=page]:font-semibold aria-[current=page]:text-blue-900">
-      <FolderIcon size={15} className="shrink-0"/><span className="flex-1 truncate">{f.name}</span>
-      {!!f.count && <span className="text-xs text-slate-500">{f.count}</span>}
-    </button>)}
-  </nav>;
-  const frame = (content: ReactNode) => <div className={canEdit ? 'mt-6 grid items-start gap-4 lg:grid-cols-[14rem_minmax(0,1fr)]' : 'mt-6'}>
+  const sidebar = canEdit && <FolderSidebar folders={folders} counts={data.counts} root={ROOT_NAME[tree]} here={here}
+    unfiled={data.unfiled} collapsed={collapsed} toggle={setCollapsed} open={id => { setQuery(''); go(id); }} />;
+  const frame = (content: ReactNode) => <div className={canEdit ? `mt-6 grid items-start gap-4 ${collapsed ? 'lg:grid-cols-[3rem_minmax(0,1fr)]' : 'lg:grid-cols-[14rem_minmax(0,1fr)]'}` : 'mt-6'}>
     {sidebar}<div className="min-w-0">{controls}{content}</div>
   </div>;
   if (q) {
