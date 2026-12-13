@@ -152,19 +152,35 @@ function lpStep(g: GameLp): SolveStep {
 
 function slackSteps(g: GameLp, main: GameViewState["main"]): SolveStep[] {
   const eqs = slackTex(g);
+  const cons = constraintTex(g);
   return [
-    step(`Add a slack variable to each constraint to make it an equation.`, { main, lines: eqs.map((e) => `$${e}$`) }, "Slack variables"),
-    step(`Write the objective as an equation with all unknowns on the left.`, { main, lines: [`$P=V$`, `$P-V=0$`] }, "Objective equation"),
+    step(`A slack variable turns an inequality into an equation.`, { main, lines: [`$${cons[0]}$`, `$${eqs[0]}$`, `with $r_{1}\\ge 0$ taking up the gap`] }, "A slack variable"),
+    step(`Do the same for every constraint, one new slack each.`, { main, lines: eqs.map((e) => `$${e}$`) }, "Slack variables"),
+    step(`Write the objective as an equation, unknowns on the left.`, { main, lines: [`$P=V$`, `$P-V=0$`] }, "Objective equation"),
   ];
 }
 
+/** the coefficients of a tableau row, in the order of the column heads, and its right-hand side */
+const coefTex = (row: readonly Fr[]): { co: string; rhs: string } => ({ co: row.slice(0, -1).map(frTex).join(",\\ "), rhs: frTex(row[row.length - 1]) });
+
 function tableauSteps(g: GameLp, main: GameViewState["main"]): SolveStep[] {
   const t0 = solveLp(g).run.tabs[0];
-  const out: SolveStep[] = [];
-  const rowCaps = ["Objective row.", ...g.S[0].map((_, j) => `Row for the constraint with $r_{${j + 1}}$.`), `Row for the probabilities, with $s$.`];
-  rowCaps.forEach((cap, i) => {
-    out.push(step(cap, { main, tab: tabView(g, t0, { rows: i + 1 }), lines: [] }, i === 0 ? "Objective row" : "Constraint row"));
+  const nm = lpNames(g);
+  const eqs = ["P-V=0", ...slackTex(g)];
+  const heads = ["P", ...nm.vars, ...nm.r, nm.s];
+  const out: SolveStep[] = [
+    step(`One column for each unknown, then the value.`, { main, tab: tabView(g, t0, { rows: 0 }), lines: [`Columns: $${heads.join(",\\ ")}$`, `The value column holds the right-hand sides`] }, "The columns"),
+  ];
+  const caps = [`Objective row: the coefficients of $P-V=0$.`, ...g.S[0].map((_, j) => `Row ${j + 1}: the coefficients of the equation with $r_{${j + 1}}$.`), `Last row: the coefficients of the equation with $s$.`];
+  caps.forEach((cap, i) => {
+    const c = coefTex(t0.rows[i]);
+    out.push(step(cap, {
+      main,
+      tab: tabView(g, t0, { rows: i + 1 }),
+      lines: [`$${eqs[i]}$`, `Coefficients, in the order of the columns: $${c.co}$`, `Right-hand side, under value: $${c.rhs}$`, ...(i === 0 ? [`An unknown that is missing has coefficient $0$`] : [])],
+    }, i === 0 ? "Objective row" : "Constraint row"));
   });
+  out.push(step(`Each row of the tableau is one equation.`, { main, tab: tabView(g, t0), lines: [`$${g.n + 2}$ rows: the objective and $${g.n + 1}$ constraints`] }, "The initial tableau"));
   return out;
 }
 
