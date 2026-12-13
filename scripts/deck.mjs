@@ -4,7 +4,7 @@
 //   npm run deck -- backup [<id>|all]     write the live copy(ies) into src/decks/data as the repo snapshot (commit it); a file with unpushed edits is left alone
 //   npm run deck -- pull <id>             write the shared copy to src/decks/data/<id>.json (always do this before changing a deck)
 //   npm run deck -- push <id>             send src/decks/data/<id>.json to the shared copy (devices pick it up the next time they open decks)
-//   npm run deck -- style "topic and method" [--live] [--like ID] [--route "first > next"] [--draft FILE] [--sheet FILE]   find lesson precedents and review a draft
+//   npm run deck -- style "topic and method" [--live] [--full] [--like ID] [--route "first > next"] [--draft FILE] [--sheet FILE]   find lesson precedents and review a draft
 //   npm run deck -- list                  every shared deck
 //   npm run deck -- publish <id>          publish the LIVE copy: a read-only copy for the Decks tab, then back it up into the repo (only when Harry asks; unpublish <id> takes it down; --file publishes the file instead)
 //   npm run deck -- build <script|brief.md> [--replace] [--no-push]   run a build script, or turn a Lesson Brief (specs/decks/<id>.brief.md) into a deck (see src/decks/builder.ts), check the deck, write src/decks/data/<id>.json and push it to the shared copy (--no-push skips that; no key set also skips it)
@@ -131,7 +131,7 @@ async function teachingGuide(query,draft,live=false) {
   const sheetPath=option("--sheet");
   const sheet=sheetPath ? (await import("../api/_worksheet.ts")).parseSheet(readFileSync(sheetPath,"utf8")) : undefined;
   const route=(option("--route")??defaults.route??"").split(">").map(x=>x.trim()).filter(Boolean);
-  return guide({query,like:option("--like")??defaults.like,draft,sheet,route,live:live?{
+  return guide({query,full:flags.has("--full"),like:option("--like")??defaults.like,draft,sheet,route,live:live?{
     index:async()=>{
       const {base,headers}=remote();
       const response=await fetch(base,{headers});
@@ -217,7 +217,7 @@ if (cmd === "style") {
     const deck = await buildDeck(input);
     const report = await checkDeckContent(deck);
     const defaults=(await import("./deckStyle.mjs")).specDefaults(deck.id);
-    if (defaults.route || defaults.like || flags.has("--like") || flags.has("--route") || flags.has("--sheet"))
+    if (!flags.has("--lesson-run") && (defaults.route || defaults.like || flags.has("--like") || flags.has("--route") || flags.has("--sheet")))
       console.log(await teachingGuide(deck.title,deck,flags.has("--live")));
     // a question that asks about a number a slide already works through is a failure when BUILDING a deck (it is only a warning for an older one); --allow-repeats overrides
     const AGAIN = "already shows or works through";

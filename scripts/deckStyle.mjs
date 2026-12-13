@@ -147,11 +147,28 @@ export function describe(ref,match) {
   ].filter(Boolean).join("\n");
 }
 
-export async function guide({query,like,draft,sheet,route=[],live}) {
+export async function guide({query,like,draft,sheet,route=[],live,full=false}) {
   const library=live?await live.index():snapshots();
   const matches=rank(library,query,like,draft?.id);
   const missing=like && !matches.some(m=>m.id===like);
-  const selected=await Promise.all(matches.map(m=>live?live.read(m.id):library.find(d=>d.id===m.id)));
+  const selected=await Promise.all(matches.slice(0,full?3:1).map(m=>live?live.read(m.id):library.find(d=>d.id===m.id)));
+  if (!full) {
+    const best=selected[0];
+    const lines=[live?"Shared library":"Local snapshots"];
+    if(route.length) lines.push("Keep this order — "+route.join(" → "));
+    if (missing) lines.push("Missing reference "+like);
+    if (best?.slides?.length) {
+      const ref=reference(best,query);
+      const first=ref.window[0].number;
+      lines[0]+=" · "+ref.title+" ["+ref.id+"]"+" · slides "+first+"–"+(first+ref.window.length-1);
+      lines.push(ref.principle ?? ref.window.map(s=>s.role).join(" → "));
+      if (ref.script) lines.push(ref.script);
+      if (ref.sheets.length) lines.push("Print · "+ref.sheets.map(s=>s.type+" "+s.parts.join("+")).join(" / "));
+    } else lines.push("No close match. Use house defaults.");
+    if (draft) lines.push(...review(draft,selected.filter(Boolean),route,sheet).map(note=>"Review · "+note));
+    else if (sheet) lines.push(...reviewSheet(sheet).map(note=>"Review · "+note));
+    return lines.join("\n");
+  }
   const lines=["Teaching direction — "+query,route.length?"Keep this order — "+route.join(" → "):"",
     (live?"Shared library":"Repository snapshots")+" · "+library.length+" decks · compare methods, keep the requested sequence."];
   if(missing) lines.push("Check the reference. Missing or the same as the draft — "+like);

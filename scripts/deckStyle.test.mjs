@@ -43,3 +43,15 @@ test("reuses an existing plan and allows a new reference without changing the de
   assert.equal(parseDefaults("<!-- reference-deck: new-deck -->").like,"new-deck");
   assert.deepEqual(specDefaults("../anything"),{});
 });
+test("compact planning reads one example and keeps the route",async()=>{
+  const reads=[];
+  const live={index:async()=>decks,read:async id=>{reads.push(id);return lookup(id);}};
+  const options={query:"sharing in a ratio bar model",live,route:["Two parts","Three parts"]};
+  const short=await guide(options);
+  assert.deepEqual(reads,["ratio-sharing"]);
+  assert.match(short,/Two parts → Three parts/);
+  reads.length=0;
+  const full=await guide({...options,full:true});
+  assert.ok(reads.length>1 && reads.length<=3);
+  assert.ok(short.length<full.length);
+});

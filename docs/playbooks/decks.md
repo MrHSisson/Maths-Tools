@@ -15,9 +15,9 @@ A deck is a whole lesson on one page, like a stripped-down PowerPoint built from
 
 ## Routines
 **Building a deck from a lesson plan**
-1. Keep Harry's teaching order. Run `npm run deck -- style "topic method" --live` and read `docs/design/LESSON_STYLE.md`. Pick the closest teaching example and a handout format.
+1. Follow `docs/LESSON.md`. Keep Harry’s teaching order and use one matching example.
 2. Record the slide range and teaching move in the lesson spec. Use the shared pieces, check the look card and build a draft.
-3. Compare the draft with the route and printed ranges. Run verify, review all slide states, proof both worksheet copies and report any exceptions.
+3. Run lesson proof once, inspect all slide states and both worksheet copies, then report exceptions.
 
 ## Where to read more
 - `docs/reference/decks.md` and its three topic files

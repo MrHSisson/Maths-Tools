@@ -1,6 +1,6 @@
 # Authoring a worksheet
 
-Before choosing a layout, run `npm run deck -- style "topic and method" --live` and use the [lesson style guide](design/LESSON_STYLE.md) to choose a precedent. Add `--sheet lesson.json` to inspect the handout sequence after drafting.
+Follow [the short routine](LESSON.md) for planning and proofing. Use this page for worksheet options.
 
 Use Node 22.18 or newer. Create a starter file with `node scripts/worksheet.mjs sample > lesson.json`. Edit the file and run `node scripts/worksheet.mjs check lesson.json`.
 
