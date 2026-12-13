@@ -50,16 +50,16 @@ export default function ExamPhone({ problem, shown, onHome, onNew, onOptions, on
   const go = (i: number) => { setActive(i); setWhy(false); setAt(0); };
   const lastPart = active === parts.length - 1;
 
-  const bar = "fixed inset-x-0 bottom-0 z-[61] bg-white border-t border-slate-200 px-3 pt-2 flex items-center gap-2";
-  const barStyle = { paddingBottom: "max(0.6rem, env(safe-area-inset-bottom))" };
-  const circle = "w-12 h-12 shrink-0 rounded-full border border-slate-300 flex items-center justify-center text-blue-900 disabled:opacity-30 active:bg-slate-100";
-  const big = "flex-1 h-12 rounded-full bg-blue-900 text-white font-semibold text-base flex items-center justify-center gap-2 active:bg-blue-800";
+  const bar = "fixed inset-x-0 bottom-0 z-[61] bg-white border-t border-slate-200 px-3 pt-1.5 flex items-center gap-2";
+  const barStyle = { paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" };
+  const circle = "w-10 h-10 shrink-0 rounded-full border border-slate-300 flex items-center justify-center text-blue-900 disabled:opacity-30 active:bg-slate-100";
+  const big = "flex-1 h-10 rounded-full bg-blue-900 text-white font-medium text-sm flex items-center justify-center gap-2 active:bg-blue-800";
 
   return (
     <div className="fixed inset-0 z-[60] flex flex-col bg-white" style={{ paddingTop: "env(safe-area-inset-top)" }}>
-      <div className="shrink-0 h-12 px-1 flex items-center">
+      <div className="shrink-0 h-11 px-1 flex items-center">
         <button onClick={onHome} aria-label="Back" className="w-11 h-11 rounded-full flex items-center justify-center text-slate-600 active:bg-slate-100"><ChevronLeft size={24} /></button>
-        <div className="flex-1 text-center text-sm font-semibold text-slate-500">
+        <div className="flex-1 text-center text-xs font-medium text-slate-500">
           {atQuestion ? `Question · ${exam.totalMarks} mark${exam.totalMarks === 1 ? "" : "s"} · about ${exam.minutes} min` : `Part ${active + 1} of ${parts.length}`}
         </div>
         <button onClick={onNew} aria-label="New question" className="w-11 h-11 rounded-full flex items-center justify-center text-slate-600 active:bg-slate-100"><RefreshCw size={20} /></button>
@@ -68,7 +68,7 @@ export default function ExamPhone({ problem, shown, onHome, onNew, onOptions, on
 
       {working ? (
         <>
-          <div className="shrink-0 px-4 pb-2 text-base text-slate-900 leading-snug"><b className="mr-2">{p!.label}</b><span className="line-clamp-2"><InlineMath text={p!.prompt} /></span></div>
+          <div className="shrink-0 px-4 pb-2 text-sm text-slate-900 leading-snug"><b className="mr-2">{p!.label}</b><span className="line-clamp-2"><InlineMath text={p!.prompt} /></span></div>
           {showFigure && figStep && <div className="shrink-0 relative mx-2 overflow-hidden" style={{ height: "34dvh" }}>{shown(figStep)}</div>}
           <div className="flex-1 min-h-0 relative border-t border-slate-100">
             <div className="absolute inset-0"><StepCascade steps={wSteps} idx={Math.min(at, wSteps.length - 1)} answer={hasAnswer && at >= wSteps.length ? p!.model.join("\n") : null} all={false} big /></div>
@@ -82,9 +82,9 @@ export default function ExamPhone({ problem, shown, onHome, onNew, onOptions, on
         </>
       ) : (
         <>
-          <div className="flex-1 min-h-0 overflow-y-auto px-4 pb-28">
+          <div className="flex-1 min-h-0 overflow-y-auto px-4 pb-20">
             {atQuestion ? (
-              <p className="text-lg font-medium text-slate-900 leading-relaxed pt-1"><InlineMath text={exam.intro} /></p>
+              <p className="text-base text-slate-900 leading-relaxed pt-1"><InlineMath text={exam.intro} /></p>
             ) : (
               <button onClick={() => setIntroOpen(!introOpen)} className="w-full text-left py-2 border-b border-slate-100">
                 <span className={`block text-sm text-slate-500 leading-snug ${introOpen ? "" : "truncate"}`}><InlineMath text={exam.intro} /></span>
@@ -96,32 +96,32 @@ export default function ExamPhone({ problem, shown, onHome, onNew, onOptions, on
             {p && (
               <div className="pt-3">
                 <div className="flex items-start gap-3">
-                  <div className="text-lg font-bold text-slate-900 shrink-0">{p.label}</div>
-                  <div className="flex-1 text-lg text-slate-900 leading-snug"><InlineMath text={p.prompt} /></div>
+                  <div className="text-base font-bold text-slate-900 shrink-0">{p.label}</div>
+                  <div className="flex-1 text-base text-slate-900 leading-snug"><InlineMath text={p.prompt} /></div>
                   <div className="text-sm font-bold text-slate-400 shrink-0 whitespace-nowrap pt-1">[{p.marks}]</div>
                 </div>
                 {revealed && (
                   <div className="mt-4 pt-4 border-t border-slate-200 flex flex-col gap-3">
                     <div className="flex items-start gap-2">
-                      <div className="flex-1 flex flex-col gap-1.5 text-lg text-slate-900 leading-snug">
-                        {p.onDiagram ? <div className="text-base font-semibold text-blue-900">Shown on the diagram</div> : p.model.map((l, k) => <div key={k} style={{ whiteSpace: "pre-line" }}><InlineMath text={l} /></div>)}
+                      <div className="flex-1 flex flex-col gap-1.5 text-base text-slate-900 leading-snug">
+                        {p.onDiagram ? <div className="text-sm font-semibold text-blue-900">Shown on the diagram</div> : p.model.map((l, k) => <div key={k} style={{ whiteSpace: "pre-line" }}><InlineMath text={l} /></div>)}
                       </div>
                       {(wSteps.length > 0 || (p.explain?.length ?? 0) > 0) && (
                         <button onClick={() => { if (wSteps.length) { setWhy(true); setAt(0); } else setIntroOpen(false); }} aria-label="Explain this answer" className="w-11 h-11 shrink-0 rounded-full flex items-center justify-center text-slate-500 active:bg-slate-100"><HelpCircle size={24} /></button>
                       )}
                     </div>
                     {wSteps.length === 0 && p.explain && (
-                      <div className="text-base text-slate-700 leading-snug flex flex-col gap-1">{p.explain.map((l, k) => <div key={k}><InlineMath text={l} /></div>)}</div>
+                      <div className="text-sm text-slate-700 leading-snug flex flex-col gap-1">{p.explain.map((l, k) => <div key={k}><InlineMath text={l} /></div>)}</div>
                     )}
                     <div className="flex flex-col gap-1.5 pt-1">
                       {p.scheme.map((m, j) => (
                         <div key={j} className="flex items-start gap-2">
                           <span className="shrink-0 rounded px-1.5 py-0.5 text-xs font-bold text-white" style={{ background: CODE_TONE[m.code[0]] ?? "#475569" }}>{m.code}</span>
-                          <span className="text-sm text-slate-600 leading-snug"><InlineMath text={m.text} /></span>
+                          <span className="text-[13px] text-slate-600 leading-snug"><InlineMath text={m.text} /></span>
                         </div>
                       ))}
                     </div>
-                    {p.practise && onPractise && <button onClick={() => onPractise(p.practise!)} className="self-start text-base font-semibold text-blue-900 py-2">Practise this</button>}
+                    {p.practise && onPractise && <button onClick={() => onPractise(p.practise!)} className="self-start text-sm font-semibold text-blue-900 py-2">Practise this</button>}
                   </div>
                 )}
               </div>
@@ -132,11 +132,11 @@ export default function ExamPhone({ problem, shown, onHome, onNew, onOptions, on
               <button onClick={() => go(0)} className={big}>Start {parts[0].label} <ChevronRight size={20} /></button>
             ) : (
               <>
-                <button onClick={() => go(active - 1)} aria-label="Previous part" className={circle}><ChevronLeft size={24} /></button>
+                <button onClick={() => go(active - 1)} aria-label="Previous part" className={circle}><ChevronLeft size={20} /></button>
                 <button onClick={() => setOpen((o) => o.map((v, k) => (k === active ? !v : v)))} className={big}>{revealed ? <><EyeOff size={18} /> Hide answer</> : <><Eye size={18} /> Show answer</>}</button>
                 {lastPart
                   ? <button onClick={onNew} aria-label="New question" className={circle}><RefreshCw size={20} /></button>
-                  : <button onClick={() => go(active + 1)} aria-label="Next part" className={circle}><ChevronRight size={24} /></button>}
+                  : <button onClick={() => go(active + 1)} aria-label="Next part" className={circle}><ChevronRight size={20} /></button>}
               </>
             )}
           </div>
