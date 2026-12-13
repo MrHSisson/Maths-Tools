@@ -37,3 +37,25 @@
 .ws article {zoom:1!important;margin:0;box-shadow:none;break-after:page}
 .ws article:last-child {break-after:auto}
 }
+.ws-book article {grid-template-rows:minmax(0,1fr) 10mm}
+.book-probe {position:fixed;top:0;left:-500mm;width:184mm;visibility:hidden;pointer-events:none}
+.book-probe,.book-body {font-size:11pt;line-height:1.35;overflow-wrap:anywhere}
+.book-heading {padding-bottom:3mm;border-bottom:1px solid #95a6be;color:#364761}
+.ws .book-heading h1 {font-size:19pt;margin:0 0 1mm;color:#132f58}
+.book-row {padding-top:2.8mm}
+.book-row h2 {font-weight:600;margin:2mm 0 2.5mm;color:#173765;white-space:pre-wrap}
+.book-row h2 b {margin-right:2mm}
+.book-part {display:flex;align-items:baseline;gap:2mm;text-align:left;white-space:pre-wrap;min-width:0}
+.book-part>span {color:#486894;font-size:10pt}
+.book-part>div {min-width:0}
+.key-copy .book-row {padding-top:1.7mm}
+.key-copy .book-part {color:#136256}
+@media screen {
+.book-part:hover,.book-part[aria-pressed=true] {background:#eff6ff;outline:2px solid #97b8ec;border-radius:3px}
+}
+@media print {.book-probe {display:none}}
+.book-part>span {flex:none;white-space:nowrap}
+.ws aside label:has(select) {flex:1 0 65px}
+.ws aside label:has(input[type=number]) {width:70px}
+.book-body {position:relative}
+.ws small.book-cont {position:absolute;right:0;top:-7mm;color:#486894}

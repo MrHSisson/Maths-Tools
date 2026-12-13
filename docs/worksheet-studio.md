@@ -5,3 +5,11 @@ Use Node 22.18 or newer. Create a starter file with `node scripts/worksheet.mjs 
 Version 1 stores a plain title, instruction, columns (1–3), rows per page (1–10), paper (Blank, Lined or Squared) and 1–200 ordered items. Each item has question and answer strings. Wrap inline maths in dollar signs and escape backslashes in JSON. Include solutions in the answer field if needed. The checker verifies required fields and maths syntax. Verify correctness separately.
 
 Open /worksheets and use the upload arrow to import a new local draft. Select each question to edit it. Check both Pupil and Answers with Print / PDF, using A4 portrait, 100% scale, no browser headers. Reduce rows or columns if a prompt overflows. Export JSON for backup or transfer. Each copy uses the same question order. To reuse lesson content, open File → Worksheets in a deck and copy text-only open questions. Visual, depth, choice, error and generated activities stay in the deck.
+
+## Textbook workflow
+
+Start with `node scripts/worksheet.mjs textbook > book.json` or use **Edit a copy** on a pinned textbook or worded worksheet. This copies the full printable set, including groups hidden on the slide. The original deck stays unchanged. Use the same check command as for a grid.
+
+Add a `sections` array to a version 1 file. Each section has a zero-based `start` into items, a shared `instruction` and `columns` from 1 to 4. Begin at zero and increase strictly. Optional `firstQuestion` continues numbering across sheets. The grid settings remain required but do not control textbook pages. Select a part to split before it, or select a section's first part to merge it with the previous section. Merging discards the selected heading.
+
+Use four columns for short expressions, two for word problems and one for long tasks. Studio measures the typeset rows separately for each copy. It keeps each group together when it fits a page. Inspect both proofs before printing. Check 80 parts across the two Collecting Like Terms sheets and 37 parts across two pupil pages plus one answer page for Sharing in a Ratio.

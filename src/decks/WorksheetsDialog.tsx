@@ -1,4 +1,4 @@
-import { fromDeck } from "../worksheets/model";
+import { fromBook, fromDeck } from "../worksheets/model";
 import { useEffect, useState } from "react";
 import { FileText, Plus, Printer, RefreshCw, X } from "lucide-react";
 import type { PrintMode } from "../shared";
@@ -89,8 +89,13 @@ export function WorksheetsDialog({ deck, onClose, onPatch, onGo, onAdd }: {
           <div key={el.id} className="mb-2 rounded-xl border border-slate-200 p-3">
             <div className="flex items-baseline justify-between gap-2"><div className="font-semibold text-slate-900">{el.pin?.title}</div>
               <button className="text-xs font-semibold text-blue-800 underline" onClick={() => { onGo(slideNo); onClose(); }}>Slide {slideNo}</button></div>
-            <div className="mt-0.5 text-xs text-slate-500">{el.count} questions · {el.cols} column{el.cols === 1 ? "" : "s"} · {el.pin?.paper ?? "A5"} · {el.authored ? "Authored shapes" : `Level ${el.preset.level.slice(-1)}`}</div>
+            <div className="mt-0.5 text-xs text-slate-500">{el.bookSheet || el.textbook ? fromBook(el).items.length+" parts · A4" : <>{el.count} questions · {el.cols} column{el.cols === 1 ? "" : "s"} · {el.pin?.paper ?? "A5"} · {el.authored ? "Authored shapes" : `Level ${el.preset.level.slice(-1)}`}</>}</div>
             <div className="mt-2 flex flex-wrap gap-1">
+              {(el.textbook || el.bookSheet) && <button className={small} onClick={()=>{
+                const id = crypto.randomUUID();
+                localStorage.setItem("worksheet:"+id,JSON.stringify(fromBook(el)));
+                window.open("/worksheets?id="+id,"_blank","noopener");
+              }}>Edit a copy</button>}
               <button className={small} onClick={() => print(el, "questions")}><Printer size={12} />Print</button>
               <button className={small} onClick={() => print(el, "answers")}><Printer size={12} />Answer sheet</button>
               <button className={small} onClick={() => print(el, "both")}><Printer size={12} />Both</button>

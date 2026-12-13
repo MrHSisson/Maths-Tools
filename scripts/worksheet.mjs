@@ -1,9 +1,11 @@
 // Node 22.18+ runs the same TypeScript model used in the browser.
 import { readFileSync } from "node:fs";
-import { parseSheet, sample, pages } from "../src/worksheets/model.ts";
+import { parseSheet, sample, pages, textbookSample } from "../src/worksheets/model.ts";
 import katex from "katex";
 const [action, file] = process.argv.slice(2);
-if (action === "sample") {
+if (action === "textbook") {
+  console.log(JSON.stringify(textbookSample(),null,2));
+} else if (action === "sample") {
   console.log(JSON.stringify(sample("Two-step equations", 2, 5, "Lined", 10), null, 2));
 } else if (action === "check" && file) {
   const sheet = parseSheet(readFileSync(file, "utf8"));
@@ -18,12 +20,13 @@ if (action === "sample") {
   }
   check(sheet.title, "Title");
   if (sheet.instruction) check(sheet.instruction, "Instructions");
+  sheet.sections?.forEach((g,i)=>check(g.instruction,"Section "+(i+1)));
   sheet.items.forEach(({question,answer}, i) => {
     check(question, "Question " + (i+1));
     check(answer, "Answer " + (i+1));
   });
-  console.log(sheet.items.length + " pairs, " + pages(sheet).length + " A4 page(s) per copy. Check fit in the editor.");
+  console.log(sheet.items.length + " pairs, " + (sheet.sections ? sheet.sections.length+" sections. Check pagination in Studio." : pages(sheet).length+" A4 page(s) per copy."));
 } else {
-  console.error("Use worksheet.mjs sample or worksheet.mjs check FILE.json");
+  console.error("Use worksheet.mjs sample, textbook or check FILE.json");
   process.exitCode = 1;
 }

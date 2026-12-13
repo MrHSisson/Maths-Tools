@@ -16,3 +16,35 @@ it("copies plain open questions in order without dropping required visuals into 
   const slides = [{els:[{kind:"questions", items:[q,{...q,visual:{}},{...q,format:"choice"}]}]}] as unknown as DeckDef["slides"];
   expect(fromDeck({title:"Lesson",slides}).items).toEqual([{question:"Solve\n2x=8",answer:"x=4"}]);
 });
+
+import { fromBook, packRows, textbookSample } from "../worksheets/model";
+import ratio from "../decks/data/ratio-sharing.json";
+import terms from "../decks/data/collecting-like-terms-practice.json";
+
+it("imports complete print groups independently of what the cue slide shows", () => {
+  function books(data: unknown) {
+    return (data as DeckDef).slides.flatMap(slide => slide.els.flatMap(el =>
+      el.kind==="worksheet" && el.pin && (el.bookSheet || el.textbook) ? [parseSheet(JSON.stringify(fromBook(el)))] : []));
+  }
+  expect(books(ratio)[0].items).toHaveLength(37);
+  expect(books(ratio)[0].sections?.map(g=>g.start)).toEqual([0,9,18,27]);
+  expect(books(terms).map(s=>s.items.length)).toEqual([48,32]);
+  expect(books(terms)[0].sections?.map(g=>g.columns)).toEqual([3,4,4,2,4,3]);
+  expect(books(terms)[1].firstQuestion).toBe(7);
+});
+it("packs whole rows, preserving oversize rows for print warnings",()=>{
+  expect(packRows([30,70,20,101,1],100)).toEqual([[0,1],[2],[3],[4]]);
+});
+it("rejects malformed groups and preserves valid sections",()=>{
+  const s=textbookSample();
+  expect(parseSheet(JSON.stringify(s))).toEqual(s);
+  for (const start of [-1,0,20,30]) {
+    const copy = textbookSample();
+    copy.sections![1].start = start;
+    expect(()=>parseSheet(JSON.stringify(copy))).toThrow();
+  }
+});
+it("keeps short groups intact and splits only those taller than a page",()=>{
+  expect(packRows([65,25,25],100,[0,1])).toEqual([[0],[1,2]]);
+  expect(packRows([60,40,40,30],100,[0,1])).toEqual([[0,1],[2,3]]);
+});

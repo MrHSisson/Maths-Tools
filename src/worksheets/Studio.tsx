@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowDown, ArrowUp, Copy, Download, Plus, Printer, Trash2, Upload } from "lucide-react";
 import { InlineMath } from "../shared/components/MathRenderer";
-import { pages, papers, parseSheet, sample, type Sheet } from "./model";
+import Book from "./Book";
+import { textbookSample, pages, papers, parseSheet, sample, type Sheet } from "./model";
 import "./studio.css";
 
 const templates = [
+  textbookSample(),
   sample("Two-step equations", 2, 5, "Lined", 10),
   sample("Fluency", 3, 6, "Blank", 18),
   sample("Exit ticket", 1, 3, "Squared", 3),
@@ -36,6 +38,17 @@ export default function Studio() {
   const upload = useRef<HTMLInputElement>(null);
   const item = s.items[index];
   const sheets = pages(s);
+  const group = (s.sections?.filter(g=>g.start<=index).length ?? 1)-1;
+  const current = s.sections?.[group];
+  const end = s.sections?.[group+1]?.start ?? s.items.length;
+  function split(at:number,add=false) {
+    if (!s.sections || !current) return;
+    const sections = s.sections.map((g,i)=>i>group && add ? {...g,start:g.start+1}:g);
+    sections.splice(group+1,0,{start:at,columns:current.columns,instruction:""});
+    const items = s.items.slice();
+    if (add) items.splice(at,0,{question:"",answer:""});
+    patch({sections,items}); select(at);
+  }
   useEffect(() => {
     const watch = new ResizeObserver(([entry]) => scale(Math.min(1, entry.contentRect.width / 795)));
     watch.observe(canvas.current!);
@@ -58,7 +71,10 @@ export default function Studio() {
   function replace(at: number, remove: number, ...insert: typeof s.items) {
     const items = s.items.slice();
     items.splice(at, remove, ...insert);
-    patch({items}); select(Math.min(at, items.length - 1));
+    const delta = insert.length-remove;
+    const sections = s.sections?.filter((g,i)=>!(delta<0 && i===group && end-g.start===1))
+      .map(g=>g.start>index ? {...g,start:g.start+delta}:g);
+    patch({items,sections}); select(Math.min(at, items.length - 1));
   }
   function move(delta: number) {
     const items = s.items.slice();
@@ -70,8 +86,8 @@ export default function Studio() {
     await document.fonts.ready;
     const bad = s.items.findIndex(q => !q.question.trim() || (answers && !q.answer.trim()));
     if (bad >= 0) { select(bad); warn("Complete question " + (bad+1) + " before printing."); return; }
-    for (const el of canvas.current!.querySelectorAll<HTMLElement>(".ws-cell, .ws-head")) {
-      if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1 || el.querySelector(".katex-error")) {
+    for (const el of canvas.current!.querySelectorAll<HTMLElement>(".ws-cell, .ws-head, article .book-body, article .book-part")) {
+      if (el.scrollWidth > el.clientWidth + 1 || (!el.classList.contains("book-part") && el.scrollHeight > el.clientHeight + 1) || el.querySelector(".katex-error")) {
         warn("Check " + (el.title || "the heading") + ". Shorten it, check the maths or reduce rows and columns.");
         el.scrollIntoView({block:"center"}); return;
       }
@@ -86,7 +102,7 @@ export default function Studio() {
       <select aria-label="Local worksheets" value={id} onChange={e => open(library.get(e.target.value)!, e.target.value)}>
         {[...library].map(([key,d]) => <option key={key} value={key}>{d.title || "Untitled"}</option>)}
       </select>
-      <select aria-label="New worksheet" value="" onChange={e => open(templates[Number(e.target.value)] ?? {...templates[0],title:"Untitled", instruction:"",items:[{question:"",answer:""}]})}>
+      <select aria-label="New worksheet" value="" onChange={e => open(templates[Number(e.target.value)] ?? {...templates[1],title:"Untitled", instruction:"",items:[{question:"",answer:""}]})}>
         <option disabled value="">+ New</option>
         <option value="-1">Blank worksheet</option>{templates.map((t,i) => <option key={i} value={i}>{t.title}</option>)}
       </select>
@@ -103,25 +119,42 @@ export default function Studio() {
       <aside>
         <label>Title<input value={s.title} onChange={e => patch({title:e.target.value})}/></label>
         <label>Instructions<textarea value={s.instruction} onChange={e => patch({instruction:e.target.value})}/></label>
+        {current && s.sections ? <>
+          <div className="flex gap-2">
+            <label>Section<select value={group} onChange={e=>select(s.sections![Number(e.target.value)].start)}>
+              {s.sections.map((g,i)=><option key={g.start} value={i}>Q{(s.firstQuestion??1)+i}</option>)}
+            </select></label>
+            <label>Columns<select value={current.columns} onChange={e=>patch({sections:s.sections!.map((g,i)=>i===group?{...g,columns:Number(e.target.value)}:g)})}>
+              {[1,2,3,4].map(c=><option key={c}>{c}</option>)}
+            </select></label>
+            <label>First no.<input type="number" min="1" value={s.firstQuestion??1} onChange={e=>patch({firstQuestion:Math.max(1,Math.floor(Number(e.target.value)))})}/></label>
+          </div>
+          <label>Section instruction<textarea value={current.instruction} onChange={e=>patch({sections:s.sections!.map((g,i)=>i===group?{...g,instruction:e.target.value}:g)})}/></label>
+          <div className="flex gap-2">
+            <button disabled={s.items.length>=200} onClick={()=>split(end,true)}>+ Section</button>
+            {index>current.start ? <button onClick={()=>split(index)}>Split here</button> :
+              group>0 && <button onClick={()=>patch({sections:s.sections!.filter((_,i)=>i!==group)})}>Merge above</button>}
+          </div>
+        </> : <><button onClick={()=>patch({sections:[{start:0,columns:s.columns,instruction:""}]})}>Use textbook layout</button>
         <div className="flex gap-2">
           {(["columns","rows"] as const).map(k => <label key={k} className="capitalize">{k}<select value={s[k]} onChange={e => patch({[k]:Number(e.target.value)})}>
             {Array.from({length:k==="rows"?10:3},(_,i) => <option key={i}>{i+1}</option>)}</select></label>)}
           <label>Space<select value={s.paper} onChange={e => patch({paper:e.target.value as Sheet["paper"]})}>{papers.map(p => <option key={p}>{p}</option>)}</select></label>
-        </div>
+        </div></>}
         <hr/>
-        <div className="flex items-center gap-1"><strong className="mr-auto">Question {index+1}</strong>
-          <button title="Move earlier" disabled={!index} onClick={() => move(-1)}><ArrowUp size={15}/></button>
-          <button title="Move later" disabled={index===s.items.length-1} onClick={() => move(1)}><ArrowDown size={15}/></button>
+        <div className="flex items-center gap-1"><strong className="mr-auto">{current?"Part ":"Question "}{index+1-(current?.start??0)}</strong>
+          <button title="Move earlier" disabled={index===(current?.start??0)} onClick={() => move(-1)}><ArrowUp size={15}/></button>
+          <button title="Move later" disabled={index===end-1} onClick={() => move(1)}><ArrowDown size={15}/></button>
           <button title="Duplicate" disabled={s.items.length>=200} onClick={() => replace(index+1,0,item)}><Copy size={15}/></button>
           <button title="Delete" disabled={s.items.length===1} onClick={() => replace(index,1)}><Trash2 size={15}/></button>
         </div>
         {(["question","answer"] as const).map(k => <label key={k}>{k==="question"?"Prompt":"Answer"}<textarea rows={3} value={item[k]} onChange={e => replace(index,1,{...item,[k]:e.target.value})}/></label>)}
-        <button disabled={s.items.length>=200} onClick={() => replace(index+1,0,{question:"",answer:""})}><Plus size={15}/>Add question</button>
-        <small>{saved?"Saved in this browser":"Unsaved — export JSON"} · A4 · {s.items.length} questions</small>
+        <button disabled={s.items.length>=200} onClick={() => replace(index+1,0,{question:"",answer:""})}><Plus size={15}/>{current?"Add part":"Add question"}</button>
+        <small>{saved?"Saved in this browser":"Unsaved — export JSON"} · A4 · {s.items.length} {current?"parts":"questions"}</small>
         {error && <p role="alert" className="text-red-700">{error}</p>}
       </aside>
       <div ref={canvas} className="ws-canvas">
-        {sheets.map((group,p) => <article key={p} style={{zoom}}>
+        {s.sections ? <Book sheet={s} answers={answers} index={index} select={select} zoom={zoom}/> : sheets.map((group,p) => <article key={p} style={{zoom}}>
           <div className="ws-head">
             <div className="flex justify-between text-xs font-bold uppercase tracking-widest"><span>{answers?"Answer sheet":"Practice"}</span>{!answers && <span>Name ___________________</span>}</div>
             <h1>{s.title}</h1><InlineMath text={s.instruction}/>
