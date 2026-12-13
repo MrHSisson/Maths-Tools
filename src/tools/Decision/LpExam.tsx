@@ -39,7 +39,6 @@ export default function LpExam() {
         hideMatrix: true,
         noSandbox: true,
         examSheet: true,
-        devNotice: "These exam questions are being built in stages and are still being reviewed.",
         subTools: SUB_TOOLS,
         options: [],
       }}
