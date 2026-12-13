@@ -4,4 +4,6 @@ Strand: Maths
 
 Click text to type on the slide. Select words to apply bold, italic, underline or colour. With no selection, formatting applies to the whole box. Use Ctrl or Cmd with B, I or U for the three emphasis commands.
 
+Select several objects to resize them together or align them from Home. Choose Slide to position the selection as one unit. Hold Shift to move in a straight line and press Escape to cancel a drag. Properties now includes precise measurements above the layers.
+
 Notes: Maths Tools — Build Log, Deck editor refresh.

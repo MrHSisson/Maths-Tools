@@ -422,3 +422,26 @@ export function GeneratorProps({ el, onConfigure }: { el: ElOf<"generator"> | El
     </div>
   );
 }
+
+/** Commit each numeric edit once, so Backspace and negative positions work and Undo is one step. */
+export function PositionField({ label, value, min, commit, disabled }: {
+  label: string; value: number; min?: number; disabled?: boolean; commit: (n: number) => void;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  return <label className="flex items-center gap-2 text-xs text-slate-600">
+    <span className="w-9 shrink-0">{label}</span>
+    <input className={input} type="number" disabled={disabled} min={min} value={draft ?? Math.round(value)}
+      onFocus={e => e.currentTarget.select()} onChange={e => setDraft(e.target.value)}
+      onKeyDown={e => {
+        if (e.key === "Enter") e.currentTarget.blur();
+        if (e.key === "Escape") { e.preventDefault(); setDraft(null); }
+      }}
+      onBlur={() => {
+        if (draft && Number.isFinite(Number(draft))) {
+          const n = Math.max(min ?? -Infinity, Math.round(Number(draft)));
+          if (n !== value) commit(n);
+        }
+        setDraft(null);
+      }} />
+  </label>;
+}

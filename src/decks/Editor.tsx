@@ -27,10 +27,10 @@ import { VersionsDialog } from "./VersionsDialog";
 import { applyLayout, loadTemplates, removeTemplate, saveTemplate } from "./relayout";
 import { MAX_PINNED, nextSheetTitle, pinnedSheets } from "./worksheets";
 import { useShownSize } from "./shownSize";
-import { AreaModelProps, NumberLineProps, BarProps, BoardProps, FactorTreeProps, GeneratorProps, NumberGridProps, RatioTableProps, VennProps, Num, SNAP, Swatches, inlineErrors, input, readImage, reId, reIdSlide, small, snap, toolBtn, uid } from "./EditorPanels";
+import { PositionField, AreaModelProps, NumberLineProps, BarProps, BoardProps, FactorTreeProps, GeneratorProps, NumberGridProps, RatioTableProps, VennProps, Num, SNAP, Swatches, inlineErrors, input, readImage, reId, reIdSlide, small, snap, toolBtn, uid } from "./EditorPanels";
 import { BarDivider, Menu, MenuDivider, MenuItem, ObjectList, RibbonGroup, RibbonPanel, RibbonTabs, ShortcutsDialog, KIND_NAME, SlideStrip, Splitter, usePref } from "./EditorChrome";
 import { GENERATOR_TOOLS } from "./generators";
-import { align, bbox, distribute, intersects, moveIndex, snapBox, snapEdge, snapTargets, unionBox, type AlignHow, type Guide, type Rect } from "./geometry";
+import { align, alignFrame, proportionalSize, resizeSelection, bbox, distribute, intersects, moveIndex, snapBox, snapEdge, snapTargets, unionBox, type AlignHow, type Guide, type Rect } from "./geometry";
 import { INK, LAYOUTS } from "./layouts";
 import { SlideCanvas } from "./SlideCanvas";
 import { QuestionWorkspace } from "./QuestionWorkspace";
@@ -75,8 +75,8 @@ const GUIDE_PX = 7;                                    // how close (on screen) 
 
 type Handle = "nw" | "n" | "ne" | "e" | "se" | "s" | "sw" | "w" | "p1" | "p2";
 type Drag =
-  | { mode: "move"; editId?: string; x0: number; y0: number; origs: DeckElement[]; before: DeckDef; moved: boolean }
-  | { mode: Handle; x0: number; y0: number; orig: DeckElement; before: DeckDef; moved: boolean }
+  | { mode: "move"; selectId?: string; editId?: string; x0: number; y0: number; origs: DeckElement[]; before: DeckDef; moved: boolean }
+  | { mode: Handle; x0: number; y0: number; orig: Rect; origs: DeckElement[]; before: DeckDef; moved: boolean }
   | { mode: "marquee"; cx: number; cy: number; base: string[] };
 
 type Clip = { els?: DeckElement[]; el?: DeckElement; slide?: Slide };
@@ -266,7 +266,8 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     }
     return { ...s, els };
   });
-  const doAlign = (how: AlignHow) => setSlide((s) => ({ ...s, els: align(s.els, selSet, how) }));
+  const [toSlide, setToSlide] = useState(false);
+  const doAlign = (how: AlignHow) => setSlide((s) => ({ ...s, els: (toSlide ? alignFrame : align)(s.els, selSet, how) }));
   const doDistribute = (axis: "x" | "y") => setSlide((s) => ({ ...s, els: distribute(s.els, selSet, axis) }));
 
   // ── typing on the slide ──
@@ -573,11 +574,11 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     setSel(next);
     if (additive && !next.includes(el.id)) return;
     const ids = new Set(next);
-    drag.current = { mode: "move", editId: el.kind === "text" && !additive && next.length === 1 && e.button === 0 ? el.id : undefined, x0: e.clientX, y0: e.clientY, origs: slide.els.filter((x) => ids.has(x.id)), before: deck, moved: false };
+    drag.current = { mode: "move", selectId: !additive && next.length > 1 ? el.id : undefined, editId: el.kind === "text" && !additive && next.length === 1 && e.button === 0 ? el.id : undefined, x0: e.clientX, y0: e.clientY, origs: slide.els.filter((x) => ids.has(x.id)), before: deck, moved: false };
   };
-  const pressHandle = (e: React.PointerEvent, el: DeckElement, mode: Handle) => {
+  const pressHandle = (e: React.PointerEvent, el: Rect, mode: Handle) => {
     e.stopPropagation(); e.preventDefault();
-    drag.current = { mode, x0: e.clientX, y0: e.clientY, orig: el, before: deck, moved: false };
+    drag.current = { mode, x0: e.clientX, y0: e.clientY, orig: el, origs: chosen, before: deck, moved: false };
   };
   const pressCanvas = (e: React.PointerEvent) => {
     e.stopPropagation();
@@ -599,23 +600,26 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
         setSel([...new Set([...d.base, ...hit])]);
         return;
       }
-      const dx = (e.clientX - d.x0) / scale, dy = (e.clientY - d.y0) / scale;
+      let dx = (e.clientX - d.x0) / scale, dy = (e.clientY - d.y0) / scale;
       if (!d.moved && Math.hypot(dx, dy) * scale < 3) return;
       d.moved = true;
       const free = e.altKey, thr = GUIDE_PX / scale;
       if (d.mode === "move") {
+        const lock = e.shiftKey ? (Math.abs(dx) >= Math.abs(dy) ? "y" : "x") : null;
+        if (lock === "y") dy = 0;
+        if (lock === "x") dx = 0;
         const box = unionBox(d.origs.map(bbox));
         const moved = { ...box, x: box.x + dx, y: box.y + dy };
         const s = free ? { dx: 0, dy: 0, guides: [] as Guide[] } : snapBox(moved, snapTargets(slide.els, new Set(d.origs.map((o) => o.id))), thr);
-        const gx = s.guides.some((g) => g.axis === "x") ? s.dx : free ? 0 : snap(moved.x, false) - moved.x;
-        const gy = s.guides.some((g) => g.axis === "y") ? s.dy : free ? 0 : snap(moved.y, false) - moved.y;
-        setGuides(s.guides);
+        const gx = lock === "x" ? 0 : s.guides.some((g) => g.axis === "x") ? s.dx : free ? 0 : snap(moved.x, false) - moved.x;
+        const gy = lock === "y" ? 0 : s.guides.some((g) => g.axis === "y") ? s.dy : free ? 0 : snap(moved.y, false) - moved.y;
+        setGuides(s.guides.filter(g => g.axis !== lock));
         const byId = new Map(d.origs.map((o) => [o.id, o]));
         live((x) => mapSlide(x, (sl) => ({ ...sl, els: sl.els.map((el) => { const o = byId.get(el.id); return o ? { ...el, x: Math.round(o.x + dx + gx), y: Math.round(o.y + dy + gy) } : el; }) })));
         return;
       }
       // resizing: snap whichever edges (or line end) are moving
-      const o = d.orig, t = snapTargets(slide.els, new Set([o.id]));
+      const o = d.orig, t = snapTargets(slide.els, new Set(d.origs.map(el => el.id)));
       const g: Guide[] = [];
       const sx = (v: number) => { if (free) return Math.round(v); const r = snapEdge(v, t.xs, thr); if (r.at !== null) { g.push({ axis: "x", at: r.at }); return r.v; } return snap(v, false); };
       const sy = (v: number) => { if (free) return Math.round(v); const r = snapEdge(v, t.ys, thr); if (r.at !== null) { g.push({ axis: "y", at: r.at }); return r.v; } return snap(v, false); };
@@ -629,26 +633,55 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
         if (m.includes("e")) R = Math.max(sx(R + dx), L + min);
         if (m === "n" || m === "ne" || m === "nw") T = Math.min(sy(T + dy), B - min);
         if (m === "s" || m === "se" || m === "sw") B = Math.max(sy(B + dy), T + min);
-        if (o.kind === "image" && m.length === 2 && !e.shiftKey) {          // a picture keeps its shape from a corner (Shift to stretch)
-          const k = Math.max((R - L) / o.w, (B - T) / o.h);
-          const W = Math.round(o.w * k), H = Math.round(o.h * k);
+        const keepRatio = d.origs.length > 1 || d.origs[0].kind === "image";
+        if (m.length === 2 && o.w && o.h && keepRatio !== e.shiftKey) {
+          const { w: W, h: H } = proportionalSize(o, R - L, B - T);
           if (m.includes("w")) L = R - W; else R = L + W;
           if (m.includes("n")) T = B - H; else B = T + H;
         }
+        const visibleGuides = g.filter(line => (line.axis === "x" ? [L, R] : [T, B]).includes(line.at));
+        setGuides(visibleGuides);
+        if (d.origs.length > 1) {
+          const scaled = resizeSelection(d.origs, o, { x: L, y: T, w: R - L, h: B - T });
+          const updates = new Map(scaled.map(el => [el.id, el]));
+          live(deck => mapSlide(deck, sl => ({ ...sl, els: sl.els.map(el => updates.get(el.id) ?? el) })));
+          return;
+        }
         patch = { x: L, y: T, w: R - L, h: B - T };
       }
-      setGuides(g);
-      live((x) => patchEl(x, o.id, patch));
+      if (d.mode === "p1" || d.mode === "p2") setGuides(g);
+      live((x) => patchEl(x, d.origs[0].id, patch));
     };
     const up = () => {
       const d = drag.current; drag.current = null;
       setGuides([]); setMarquee(null);
       if (d && d.mode !== "marquee" && d.moved) record(d.before);
+      else if (d?.mode === "move" && d.selectId) setSel([d.selectId]);
       else if (d?.mode === "move" && d.editId) startEditing(d.editId, false, { clientX: d.x0, clientY: d.y0 });
     };
+    const cancel = () => {
+      const d = drag.current;
+      if (!d) return;
+      drag.current = null;
+      setMarquee(null); setGuides([]);
+      if (d.mode === "marquee") setSel(d.base);
+      else if (d.moved) { deckRef.current = d.before; setDeck(d.before); }
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && drag.current) { e.preventDefault(); e.stopImmediatePropagation(); cancel(); }
+    };
+    window.addEventListener("keydown", escape, true);
+    window.addEventListener("pointercancel", cancel);
+    window.addEventListener("blur", cancel);
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
-    return () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+    return () => {
+      window.removeEventListener("keydown", escape, true);
+      window.removeEventListener("pointercancel", cancel);
+      window.removeEventListener("blur", cancel);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+    };
   });   // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: re-bound every render so it always sees the current slide and scale
 
   // ── keys ──
@@ -698,14 +731,18 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     return () => window.removeEventListener("paste", h);
   });   // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: re-bound every render so it always sees the current slide
 
-  const handles = (el: DeckElement) => {
-    const pts = el.kind === "line"
+  const handles = (el: Rect) => {
+    const pts = one?.kind === "line"
       ? [["p1", el.x, el.y], ["p2", el.x + el.w, el.y + el.h]] as const
       : ([["nw", 0, 0], ["n", 0.5, 0], ["ne", 1, 0], ["e", 1, 0.5], ["se", 1, 1], ["s", 0.5, 1], ["sw", 0, 1], ["w", 0, 0.5]] as const).map(([m, fx, fy]) => [m, el.x + el.w * fx, el.y + el.h * fy] as const);
-    const r = 8 / scale;
-    return pts.map(([m, x, y]) => (
-      <div key={m} onPointerDown={(e) => pressHandle(e, el, m)}
-        style={{ position: "absolute", left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: 999, background: "white", border: `${2 / scale}px solid #2563eb`, cursor: m === "p1" || m === "p2" ? "crosshair" : `${m}-resize`, zIndex: 10 }} />
+    const r = 11 / scale;
+    return pts.filter(([m]) => m.startsWith("p") || (el.w || !/[ew]/.test(m)) && (el.h || !/[ns]/.test(m)))
+      .map(([m, x, y]) => (
+      <div key={m} data-resize={m} onPointerDown={e => pressHandle(e, el, m)}
+        style={{ position: "absolute", left: x - r, top: y - r, width: r * 2, height: r * 2, display: "grid", placeItems: "center",
+          cursor: m.startsWith("p") ? "crosshair" : `${m}-resize`, touchAction: "none", zIndex: 10 }}>
+        <div style={{ width: 10 / scale, height: 10 / scale, borderRadius: 3 / scale, background: "white", border: `${1.5 / scale}px solid #2563eb` }} />
+      </div>
     ));
   };
 
@@ -855,9 +892,43 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const hint = (text: string) => <span className="max-w-[16rem] px-1 text-xs leading-tight text-slate-500">{text}</span>;
   const textBtn = (label: string, icon: ReactNode, onClick: () => void, extra = "", title?: string) => <button className={`${toolBtn} ${extra}`} onClick={onClick} title={title ?? label}>{icon}<span className="sr-only">{label}</span></button>;
 
+  const none = chosen.length === 0;
+  const frame = one ?? group;
+  const positionFields = frame && (
+    <div className="grid grid-cols-2 gap-2" key={chosen.map(el => el.id).join(",")}>
+      {([["x", "X"], ["y", "Y"], ["w", "Width"], ["h", "Height"]] as const).map(([key, label]) => (
+        <PositionField disabled={!!group && (key === "w" || key === "h") && !frame[key]} key={key} label={label} value={frame[key]}
+          min={(key === "w" || key === "h") && one?.kind !== "line" ? 1 : undefined}
+          commit={value => {
+            if (one) setEl(one.id, { [key]: value });
+            else {
+              const resized = resizeSelection(chosen, frame, { ...frame, [key]: value });
+              const updates = new Map(resized.map(el => [el.id, el]));
+              setSlide(sl => ({ ...sl, els: sl.els.map(el => updates.get(el.id) ?? el) }));
+            }
+          }} />
+      ))}
+    </div>
+  );
+  const alignment = <>
+    {group && <select className="h-8 rounded-md border border-slate-200 bg-white px-1 text-xs text-slate-700"
+      aria-label="Align relative to" value={toSlide ? "slide" : "selection"} onChange={e => setToSlide(e.target.value === "slide")}>
+      <option value="selection">Selection</option><option value="slide">Slide</option>
+    </select>}
+    {([["left", AlignStartVertical], ["centre", AlignCenterVertical], ["right", AlignEndVertical],
+      ["top", AlignStartHorizontal], ["middle", AlignCenterHorizontal], ["bottom", AlignEndHorizontal]] as const)
+      .map(([how, Icon]) => <button key={how} className={toolBtn} disabled={none} aria-label={`Align ${how}`}
+        title={`Align ${how}`} onClick={() => doAlign(how)}><Icon size={17} /></button>)}
+    {chosen.length >= 3 && <>
+      <BarDivider />
+      {textBtn("Space evenly across", <AlignHorizontalDistributeCenter size={17} />, () => doDistribute("x"))}
+      {textBtn("Space evenly down", <AlignVerticalDistributeCenter size={17} />, () => doDistribute("y"))}
+    </>}
+  </>;
+
   // ── Home: the selection's own formatting, in labelled groups ──
   const formatGroups = (() => {
-    if (chosen.length > 1) return <RibbonGroup label="Selection"><span className="whitespace-nowrap px-1 text-sm font-semibold text-slate-700">{chosen.length} selected</span>{hint("Line them up on the Arrange tab.")}</RibbonGroup>;
+    if (group) return <RibbonGroup label="Align">{alignment}</RibbonGroup>;
     if (!one) return <RibbonGroup label="Insert">
       {textBtn("Text box", <Type size={17} />, addText)}
       {textBtn("Image", <ImageIcon size={17} />, () => fileRef.current?.click())}
@@ -937,12 +1008,12 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   })();
 
   const setTimerMinutes = (m: number) => setSlide((sl) => { const { timer: _t, ...rest } = sl; void _t; return m ? { ...rest, timer: { minutes: m, ...(sl.timer?.auto === false ? { auto: false } : {}) } } : rest; });
-  const none = chosen.length === 0;
 
   const ribbonBody = ribbonTab === "home" ? (
     <>
       <RibbonGroup label="Undo"><button className={toolBtn} onClick={finishUndo} disabled={!hist.canUndo} title="Undo (Ctrl+Z)" aria-label="Undo"><Undo2 size={16} /></button>
         <button className={toolBtn} onClick={finishRedo} disabled={!hist.canRedo} title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><Redo2 size={16} /></button></RibbonGroup>
+      {(group || editing) && formatGroups}
       <RibbonGroup label="Slides">
         <Menu panel label="New slide" title="New slide" button={<Plus size={18} />}>{(close) => slideLayouts(close)}</Menu>
         {menuSlide}
@@ -958,7 +1029,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
         {menuSelect}
       </RibbonGroup>
       {none && hasAnswers && <RibbonGroup label="Show">{answerToggle}</RibbonGroup>}
-      {formatGroups}
+      {!group && !editing && formatGroups}
     </>
   ) : ribbonTab === "insert" ? (
     <>
@@ -1021,28 +1092,13 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   ) : (
     <>
       <RibbonGroup label="Arrange">
-        <Menu label="Align" title="Line up the selection, or one thing on the slide" button={<><AlignStartVertical size={16} /><span className="hidden lg:inline">Align</span></>}>
-          {(close) => (
-            <>
-              {([["left", <AlignStartVertical size={14} />, "Left edges"], ["centre", <AlignCenterVertical size={14} />, "Centres (across)"], ["right", <AlignEndVertical size={14} />, "Right edges"],
-                ["top", <AlignStartHorizontal size={14} />, "Tops"], ["middle", <AlignCenterHorizontal size={14} />, "Middles (down)"], ["bottom", <AlignEndHorizontal size={14} />, "Bottoms"]] as const).map(([how, icon, title]) => <MenuItem key={how} icon={icon} label={title} disabled={none} onClick={() => { close(); doAlign(how); }} />)}
-              <MenuDivider />
-              <MenuItem icon={<AlignHorizontalDistributeCenter size={14} />} label="Space evenly across" disabled={chosen.length < 3} onClick={() => { close(); doDistribute("x"); }} />
-              <MenuItem icon={<AlignVerticalDistributeCenter size={14} />} label="Space evenly down" disabled={chosen.length < 3} onClick={() => { close(); doDistribute("y"); }} />
-            </>
-          )}
-        </Menu>
+        {alignment}
+        <BarDivider />
         <Menu label="Layer" title="Bring forward or send back" button={<><Layers size={16} /><span className="hidden lg:inline">Layer</span></>}>
           {(close) => ([["front", <ChevronsUp size={14} />, "Bring to front"], ["up", <ArrowUp size={14} />, "Forward one"], ["down", <ArrowDown size={14} />, "Back one"], ["back", <ChevronsDown size={14} />, "Send behind all"]] as const).map(([how, icon, title]) => <MenuItem key={how} icon={icon} label={title} disabled={none} onClick={() => { close(); layer(how); }} />)}
         </Menu>
-        <Menu wide label="Size and position" title="Size and position of the selected thing" button={<><Move size={16} /><span className="hidden lg:inline">Size</span></>}>
-          {() => one ? (
-            <div className="grid grid-cols-2 gap-2 p-2">
-              <Num label="X" value={one.x} onChange={(x) => setEl(one.id, { x })} /><Num label="Y" value={one.y} onChange={(y) => setEl(one.id, { y })} />
-              <Num label="W" value={one.w} onChange={(w) => setEl(one.id, { w })} /><Num label="H" value={one.h} onChange={(h) => setEl(one.id, { h })} />
-            </div>
-          ) : <p className="p-3 text-sm text-slate-500">Select one thing on the slide.</p>}
-        </Menu>
+        <button className={toolBtn} title="Size and position" aria-label="Size and position"
+          aria-pressed={rightOpen} onClick={() => setRightOpen(!rightOpen)}><Move size={17} /></button>
       </RibbonGroup>
       <RibbonGroup label="Reveal">
         {one ? <select value={one.step ?? 0} onChange={(e) => setEl(one.id, { step: Number(e.target.value) || undefined })} className={`${input} !w-auto`} aria-label="Appears when presenting" title="When this appears in the player">
@@ -1105,7 +1161,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
                 const pad = el.kind === "line" ? 14 / scale : 0;
                 const picked = selSet.has(el.id);
                 return (
-                  <div key={el.id} onPointerDown={(e) => pressElement(e, el)}
+                  <div key={el.id} data-object={el.id} onPointerDown={(e) => pressElement(e, el)}
                     onDoubleClick={(e) => { if (el.kind === "text") startEditing(el.id, false, e); else if (el.kind === "maths") setEquation({ mode: "edit", id: el.id, latex: el.latex }); else if (el.kind === "worksheet" && el.authored) void openQuestions(el); else if (el.kind === "generator" || el.kind === "worksheet") setGenerator(el); else if (["questions", "practice", "depth", "grid"].includes(el.kind)) void openQuestions(el); }}
                     style={{ position: "absolute", left: b.x - pad, top: b.y - pad, width: b.w + pad * 2, height: b.h + pad * 2, cursor: el.kind === "text" ? "text" : "move",
                       outline: picked ? `${2 / scale}px solid #2563eb` : issueIds.has(el.id) ? `${2 / scale}px dashed #d97706` : undefined, outlineOffset: 2 / scale }}
@@ -1134,7 +1190,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
               {slide.els.filter((el) => (el.step ?? 0) > 0).map((el) => { const b = bbox(el); const r = 18 / scale; return (
                 <div key={`step-${el.id}`} title={`Appears on click ${el.step}`} style={{ position: "absolute", left: b.x - r, top: b.y - r, width: r * 2, height: r * 2, borderRadius: 999, background: "#be185d", color: "white",
                   fontSize: 20 / scale, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none", zIndex: 15 }}>{el.step}</div>); })}
-              {one && !editing && handles(one)}
+              {!editing && frame && handles(frame)}
               {group && <div style={{ position: "absolute", left: group.x, top: group.y, width: group.w, height: group.h, outline: `${1.5 / scale}px dashed #2563eb`, pointerEvents: "none" }} />}
               {pen && (
                 <div onPointerDown={penDown} onPointerMove={penMove} onPointerUp={penUp} onPointerCancel={penUp}
@@ -1192,9 +1248,16 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
         {rightOpen && <Splitter side="right" width={rightW} min={260} max={560} onChange={setRightW} />}
         {rightOpen && <div style={{ width: rightW }} className="shrink-0 overflow-y-auto border-l border-slate-200 bg-white p-3 text-sm">
           <div className="mb-2 flex items-center justify-between">
-            <strong>Layers</strong>
+            <strong>{one ? KIND_NAME[one.kind] ?? "Properties" : group ? `${chosen.length} selected` : "Layers"}</strong>
             <button className={toolBtn} onClick={() => setRightOpen(false)} aria-label="Close properties" title="Close properties"><X size={16} /></button>
           </div>
+          {frame && <>
+            <div className="mb-3 border-b border-slate-200 pb-4">
+              <h3 className="mb-2 text-xs font-semibold text-slate-600">Size and position</h3>
+              {positionFields}
+            </div>
+            <h3 className="mb-2 text-sm font-semibold">Layers</h3>
+          </>}
           <ObjectList els={slide.els} selected={selSet} onSelect={pickFromList} onLayer={layerOne} />
         </div>}
       </div>

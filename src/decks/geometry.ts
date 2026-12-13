@@ -105,3 +105,35 @@ export function moveIndex<T>(list: readonly T[], from: number, to: number): T[] 
   next.splice(to, 0, item);
   return next;
 }
+
+/** Resize from the original coordinates on every pointer move, including signed line endpoints. */
+export function resizeSelection(originals: DeckElement[], from: Rect, to: Rect) {
+  const axis = (start: number, size: number, target: number, length: number) =>
+    (value: number) => Math.round(target + (value - start) * (size ? length / size : 1));
+  const x = axis(from.x, from.w, to.x, to.w);
+  const y = axis(from.y, from.h, to.y, to.h);
+  return originals.map(el => {
+    const min = el.kind === "line" ? -Infinity : 1;
+    return { ...el, x: x(el.x), y: y(el.y),
+      w: Math.max(min, x(el.x + el.w) - x(el.x)), h: Math.max(min, y(el.y + el.h) - y(el.y)) };
+  });
+}
+
+/** Move the entire selection to a slide edge or centre without changing its spacing. */
+export function alignFrame(els: DeckElement[], ids: ReadonlySet<string>, how: AlignHow) {
+  const items = els.filter(el => ids.has(el.id));
+  if (!items.length) return els;
+  const b = unionBox(items.map(bbox));
+  const dx = how === "left" ? -b.x : how === "right" ? CANVAS_W - b.w - b.x : how === "centre" ? (CANVAS_W - b.w) / 2 - b.x : 0;
+  const dy = how === "top" ? -b.y : how === "bottom" ? CANVAS_H - b.h - b.y : how === "middle" ? (CANVAS_H - b.h) / 2 - b.y : 0;
+  return els.map(el => ids.has(el.id) ? moveBy(el, dx, dy) : el);
+}
+
+/** Project the pointer onto the original diagonal so a small vertical movement
+ * cannot cause a wide object to jump horizontally (and vice versa). */
+export function proportionalSize(box: Rect, width: number, height: number) {
+  const { w, h } = box;
+  if (!w || !h) return { w, h };
+  const factor = Math.max((w * width + h * height) / (w * w + h * h), Math.min(1, 20 / w), Math.min(1, 20 / h));
+  return { w: Math.round(w * factor), h: Math.round(h * factor) };
+}
