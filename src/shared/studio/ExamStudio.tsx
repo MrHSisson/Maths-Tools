@@ -3,6 +3,7 @@ import { Check, Clock, Eye, EyeOff, X, ListOrdered, RefreshCw } from "lucide-rea
 import type { DecisionProblem, ExamPart, SolveStep } from "../decision/types";
 import StepCascade from "../decision/StepCascade";
 import { InlineMath } from "../components/MathRenderer";
+import { useLayoutMode } from "../layoutMode";
 
 // ═════════════════════════════════════════════════════════════════════
 // ExamStudio — a template for an exam-style question, designed on its own (not inside DecisionShell).
@@ -60,7 +61,7 @@ export function StudioMenu({ eyebrow, title, topics, levels, level, onLevel, onS
 // ── The figure, at a readable size ──────────────────────────────────────────────────────────────
 function Figure({ problem, shown, step, height = 380, fill }: { problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; step: SolveStep | undefined; height?: number; fill?: boolean }) {
   // `fill`: the working pop-up. Written working (formulation, simplex) is laid out to fill a box, so it needs one with a height of its own; a graph sizes itself.
-  if (fill && !problem.gx) return <div className="relative h-[320px] w-full lg:h-full lg:min-h-[320px]">{shown(step)}</div>;
+  if (fill && !problem.gx) return <div className="relative h-[320px] w-full lg:h-full lg:min-h-[320px] max-lg:h-full max-lg:min-h-[320px]">{shown(step)}</div>;
   if (problem.lp || problem.sx) return <div className="relative">{shown(step)}</div>;
   return <div className="relative w-full" style={{ height }}>{shown(step)}</div>;
 }
@@ -70,6 +71,7 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu }: {
   problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; eyebrow: string;
   onNew: () => void; onMenu: () => void;
 }) {
+  const phone = useLayoutMode().phone;
   const exam = problem.exam!;
   const parts = exam.parts;
   const [open, setOpen] = useState<boolean[]>(() => parts.map(() => false));
@@ -135,12 +137,25 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu }: {
                       </div>
                       <div className="border-b border-slate-100 px-4 py-2 text-sm text-slate-600"><InlineMath text={p.prompt} /></div>
                       {/* the working space (what has been drawn or written so far) beside the steps; stacked on a phone */}
+                      {phone ? (
+                        /* phone: no split. The working space is the whole screen and everything appears on it; one line says what this step does */
+                        <>
+                          <div className="min-h-0 flex-1 overflow-auto bg-slate-50/60 p-2">{figStep && <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
+                          <div className="border-t border-slate-200 bg-white px-4 py-3 text-[15px] leading-snug text-slate-800">
+                            {playing?.phase && <div className="mb-0.5 text-[11px] font-semibold uppercase tracking-wider text-indigo-600">{playing.phase}</div>}
+                            {hasModel && reach >= wSteps.length
+                              ? <div className="flex flex-col gap-1">{p.model.map((l, k) => <div key={k} style={{ whiteSpace: "pre-line" }}><InlineMath text={l} /></div>)}</div>
+                              : <InlineMath text={wSteps[step]?.caption ?? ""} />}
+                          </div>
+                        </>
+                      ) : (
                       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-                        {figStep && <div className="max-h-[48%] shrink-0 overflow-auto lg:max-h-none border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:w-[58%] lg:border-b-0 lg:border-r"><Figure problem={problem} shown={shown} step={figStep} height={420} fill /></div>}
+                        {figStep && <div className="max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:w-[58%] lg:border-b-0 lg:border-r"><Figure problem={problem} shown={shown} step={figStep} height={420} fill /></div>}
                         <div className="relative min-h-0 min-w-0 flex-1"><div className="absolute inset-0">
                           <StepCascade steps={wSteps} idx={step} answer={hasModel && reach >= wSteps.length ? p.model.join("\n") : null} all={false} big />
                         </div></div>
                       </div>
+                      )}
                       <div className="flex items-center justify-between gap-3 border-t border-slate-200 px-4 py-3">
                         <button onClick={() => setAt((x) => ({ ...x, [i]: Math.max(0, reach - 1) }))} disabled={reach === 0} className="h-10 rounded-full px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 disabled:opacity-30">‹ Back</button>
                         <span className="text-xs font-semibold text-slate-400">Step {reach + 1} of {beats}</span>
