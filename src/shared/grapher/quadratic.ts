@@ -1,10 +1,14 @@
-import {buildCurveSpec,getQuadraticFOIs} from "./mathEngine.ts";
+import {buildCurveSpec,getQuadraticFOIs,quadraticRoots} from "./mathEngine.ts";
 
-export type Quadratic={a:number;b:number;c:number};
+export type Quadratic={a:number;b:number;c:number;xStep?:number;yStep?:number;line?:{m:number;k:number}};
 export const quadraticDefault:Quadratic={a:1,b:-2,c:-3};
 export function validQuadratic(q:Quadratic){
   return !!q && [1,2,-1,-2].includes(q.a) && Number.isInteger(q.b) && Math.abs(q.b)<=4 &&
-    Number.isInteger(q.c) && Math.abs(q.c)<=5;
+    Number.isInteger(q.c) && Math.abs(q.c)<=5 &&
+    (q.xStep===undefined || [0.5,1,2].includes(q.xStep)) &&
+    (q.yStep===undefined || [0.5,1,2,5].includes(q.yStep)) &&
+    (q.line===undefined || (!!q.line && Number.isInteger(q.line.m) && Math.abs(q.line.m)<=3 &&
+      Number.isInteger(q.line.k) && Math.abs(q.line.k)<=5));
 }
 export function quadraticData(model:Quadratic){
   if(!validQuadratic(model)) throw Error("Invalid quadratic coefficients");
@@ -15,5 +19,16 @@ export function quadraticData(model:Quadratic){
   const vertex=points.find(p=>p.kind==="vertex")!;
   const term=(n:number,x:string)=>n===0?"":(n<0?"−":"+")+(x && Math.abs(n)===1?"":Math.abs(n))+x;
   const equation="y = "+(term(a,"x²")+term(b,"x")+term(c,"")).replace(/^\+/,"");
-  return {equation,points,vertex,f:curve.f};
+  const line=model.line;
+  const linear=line?"y = "+((term(line.m,"x")+term(line.k,"")).replace(/^\+/,"")||"0"):"";
+  const crossings=line?quadraticRoots(a,b-line.m,c-line.k).map(x=>({x,y:line.m*x+line.k})):[];
+  const rounded=(n:number)=>Number(n.toFixed(2));
+  const approximate=crossings.some(({x,y})=>Math.abs(x-rounded(x))+Math.abs(y-rounded(y))>1e-8);
+  const solution=crossings.length?(approximate?"Approx. ":"")+crossings.map(({x,y})=>
+    "("+rounded(x)+", "+rounded(y)+")").join(" and "):"No real intersection";
+  // Keep all key points strictly inside the frame, even after an edit.
+  const all=[...points,...crossings];
+  const xStep=[0.5,1,2].find(n=>n>=(model.xStep??1) && all.every(p=>Math.abs(p.x)<6*n))!;
+  const yStep=[0.5,1,2,5].find(n=>n>=(model.yStep??1) && all.every(p=>Math.abs(p.y)<10*n))!;
+  return {equation,points,vertex,f:curve.f,linear,crossings,solution,xStep,yStep};
 }

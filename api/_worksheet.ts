@@ -22,7 +22,11 @@ function validDiagram(d:Diagram) {
   const parts=(a:number[])=>Array.isArray(a) && a.length>=1 && a.length<=4 && a.every(n=>positive(n));
   const factor=(n:number)=>positive(n,120) && n>=2;
   switch(d?.kind) {
-    case "quadratic": return !!d.model && [-2,-1,1,2].includes(d.model.a) && Number.isInteger(d.model.b) && Math.abs(d.model.b)<=4 && Number.isInteger(d.model.c) && Math.abs(d.model.c)<=5;
+    case "quadratic": return !!d.model && [-2,-1,1,2].includes(d.model.a) && Number.isInteger(d.model.b) && Math.abs(d.model.b)<=4 && Number.isInteger(d.model.c) && Math.abs(d.model.c)<=5 &&
+      (d.model.xStep===undefined || [0.5,1,2].includes(d.model.xStep)) &&
+      (d.model.yStep===undefined || [0.5,1,2,5].includes(d.model.yStep)) &&
+      (d.model.line===undefined || (!!d.model.line && Number.isInteger(d.model.line.m) && Math.abs(d.model.line.m)<=3 &&
+        Number.isInteger(d.model.line.k) && Math.abs(d.model.line.k)<=5));
     case "triangle": {
       const t=d.model;
       return !!t && ["interior","isosceles","exterior"].includes(t.mode) &&

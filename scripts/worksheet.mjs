@@ -3,7 +3,11 @@ import { readFileSync } from "node:fs";
 import { triangleSample, placeSample, primeSample, withDiagram, diagramSample, sharingSheet, parseSheet, sample, pages, mixedSample, textbookSample } from "../src/worksheets/model.ts";
 import katex from "katex";
 const [action, file] = process.argv.slice(2);
-if(action==="quadratics") {
+if(action==="intersections") {
+  const items=[2,0,-1,1].map(k=>withDiagram({question:"",answer:""},{kind:"quadratic",model:{a:1,b:0,c:0,line:{m:k===0?0:1,k}}}));
+  console.log(JSON.stringify({...diagramSample(),title:"Graphical simultaneous equations",instruction:"",items,
+    sections:[{start:0,columns:2,instruction:"Sketch both graphs. How many solutions are there in each case?"}]},null,2));
+} else if(action==="quadratics") {
   const items=[[1,-2,-3],[1,4,4],[-1,2,3],[-2,0,4]].map(([a,b,c])=>
     withDiagram({question:"",answer:""},{kind:"quadratic",model:{a,b,c}}));
   console.log(JSON.stringify({...diagramSample(),title:"Quadratic graphs",instruction:"",items,
@@ -54,6 +58,6 @@ if(action==="quadratics") {
   });
   console.log(sheet.items.length + " pairs, " + (sheet.sections ? sheet.sections.length+" sections. Check pagination in Studio." : "at least "+pages(sheet).length+" A4 page(s) per copy. Run the proof for measured pagination."));
 } else {
-  console.error("Use worksheet.mjs quadratics, triangles, place, primes, integers, diagrams, bars DECK.json [SLIDE_ID], sample, textbook, mixed or check FILE.json");
+  console.error("Use worksheet.mjs intersections, quadratics, triangles, place, primes, integers, diagrams, bars DECK.json [SLIDE_ID], sample, textbook, mixed or check FILE.json");
   process.exitCode = 1;
 }
