@@ -18,6 +18,7 @@ const TOOL_ROUTES = [...ALL_TOOLS, ...PAGES].map((tool) => ({
   Component: lazy(tool.load),
 }));
 
+const Representations = lazy(() => import("./representations/Gallery"));
 const WorksheetStudio = lazy(() => import("./worksheets/Studio"));
 const DeckPage = lazy(() => import('./decks/DeckPage'));
 const DecksPage = lazy(() => import('./components/DecksPage'));
@@ -87,6 +88,7 @@ function App() {
             {TOOL_ROUTES.map(({ path, Component }) => (
               <Route key={path} path={path} element={<Component />} />
             ))}
+            <Route path="/representations" element={<Representations />} />
             <Route path="/worksheets" element={<WorksheetStudio />} />
             <Route path="/deck-gallery" element={<DecksPage />} />
             <Route path="/decks" element={<DeckPage />} />

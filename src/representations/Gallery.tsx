@@ -1,0 +1,96 @@
+import {representationSheet} from "./sheet";
+import { lazy, Suspense, useState, useSyncExternalStore } from "react";
+import { ArrowLeft, ArrowUpRight, Search, RotateCcw, LineChart, Download } from "lucide-react";
+import { diagramDefaults, withLine, withDiagram, type Diagram, type Line, type Item } from "../worksheets/model";
+import DiagramControls from "../worksheets/DiagramControls";
+import { Axes, WorksheetDiagram } from "../worksheets/Diagrams";
+import "./gallery.css";
+
+const Lab=lazy(()=>import("../tools/Interactive/GrapherLab"));
+type Model=Diagram | {kind:"axes";line:Line};
+const entries: [Model["kind"],string,string,string][]=[
+  ["triangle","Triangle angles","Geometry","exterior interior isosceles missing angle"],
+  ["axes","Straight-line graphs","Algebra","axes coordinates gradient intercept plotting"],
+  ["factorTree","Factor trees","Number","prime factors factorisation decomposition"],
+  ["primeVenn","Prime Venn diagrams","Number","HCF LCM highest common factor lowest common multiple"],
+  ["ratioTable","Ratio tables","Ratio","scaling proportion recipes conversion"],
+  ["areaModel","Area models","Number","grid multiplication partition"],
+  ["placeValue","Place value","Number","powers of ten decimals 10"],
+  ["integerLine","Signed jumps","Number","negative number line subtraction crossing zero"],
+  ["numberLine","Repeated addition","Number","number line multiples jumps"]
+];
+function initial(id:Model["kind"]):Model {
+  return id==="axes"?{kind:id,line:{slope:2,intercept:1}}:diagramDefaults[id];
+}
+function Drawing({model,answers}:{model:Model;answers:boolean}){
+  return model.kind==="axes"?<Axes line={model.line} answers={answers}/>:
+    <WorksheetDiagram diagram={model} answers={answers}/>;
+}
+function download(item:Item,title:string){
+  const sheet=representationSheet(item,title);
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(sheet)],{type:"application/json"}));
+  a.download=title+".json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function Playground({entry:[id,title]}:{entry:typeof entries[number]}){
+  const [model,set]=useState(()=>initial(id));
+  const [answers,show]=useState(true);
+  const blank={question:"",answer:""};
+  const item=model.kind==="axes"?withLine(blank,model.line):withDiagram(blank,model);
+  return <>
+    <a className="rep-link" href="#library"><ArrowLeft size={17}/> All representations</a>
+    <h1>{title}</h1>
+    <div className="rep-work">
+      <section>
+        <div className="rep-row">{["Pupil","Answer"].map((label,i)=>
+          <button key={label} aria-pressed={answers===!!i} onClick={()=>show(!!i)}>{label}</button>)}</div>
+        <p>{item.question.split("$").join("")}</p>
+        <div className="rep-paper"><Drawing model={model} answers={answers}/></div>
+        <p aria-live="polite">{answers && item.answer.split("$").join("")}</p>
+      </section>
+      <aside>
+        <div className="rep-row"><strong>Settings</strong><button aria-label="Reset settings" onClick={()=>set(initial(id))}><RotateCcw size={16}/></button></div>
+        {model.kind==="axes"? (["slope","intercept"] as const).map((k,i)=>
+          <label key={k}>{i?"Intercept":"Gradient"}<select value={model.line[k]} onChange={e=>set({...model,line:{...model.line,[k]:Number(e.target.value)}})}>
+            {Array.from({length:11-2*i},(_,j)=><option key={j}>{j-5+i}</option>)}</select></label>)
+          :<DiagramControls diagram={model} change={set}/>}
+        <button className="rep-link" onClick={()=>download(item,title)}><Download size={16}/> Worksheet JSON</button>
+        {id==="axes" && <a className="rep-link" href="#grapher">Explore Grapher Lab <ArrowUpRight size={17}/></a>}
+      </aside>
+    </div>
+  </>;
+}
+function subscribe(change:()=>void){
+  const navigate=()=>{change();window.scrollTo(0,0);};
+  window.addEventListener("hashchange",navigate);
+  return ()=>window.removeEventListener("hashchange",navigate);
+}
+export default function Gallery(){
+  const hash=useSyncExternalStore(subscribe,()=>window.location.hash.slice(1));
+  const [topic,select]=useState("All");
+  const [query,search]=useState("");
+  const active=entries.find(([id])=>id===hash);
+  if(hash==="grapher") return <Suspense fallback="Loading graphs…"><Lab onExit={()=>location.hash="library"}/></Suspense>;
+  const matches=(title:string,group:string,tags:string)=>(topic==="All"||topic===group) &&
+    query.trim().toLowerCase().split(/\s+/).every(word=>(title+" "+group+" "+tags).toLowerCase().includes(word));
+  const filtered=entries.filter(([,title,group,tags])=>matches(title,group,tags));
+  const lab=matches("Grapher Lab","Algebra","graphs quadratic curves intersections transformations inequalities");
+  return <main className="rep">
+    {active?<Playground entry={active} key={hash}/>:<>
+      {location.protocol!=="file:" && <a href="/" className="rep-link"><ArrowLeft size={16}/> Maths Tools</a>}
+      <header><h1>Representations</h1><label><Search size={18}/><input type="search" aria-label="Search representations" placeholder="Search models or topics" value={query} onChange={e=>search(e.target.value)}/></label></header>
+      <div className="rep-row">{["All",...new Set(entries.map(e=>e[2]))].map(t=>
+        <button key={t} aria-pressed={topic===t} onClick={()=>select(t)}>{t}</button>)}</div>
+      <div className="rep-grid">
+        {filtered.map(([id,title,group])=><a key={id} href={"#"+id} aria-label={title}>
+          <div className="rep-thumb" aria-hidden><div><Drawing model={initial(id)} answers/></div></div>
+          <small>{group}</small><strong>{title}<ArrowUpRight size={17}/></strong>
+        </a>)}
+        {lab && <a href="#grapher" className="rep-lab"><div className="rep-thumb"><LineChart size={92} strokeWidth={1.2}/></div><small>Algebra · Interactive tool</small><strong>Grapher Lab <ArrowUpRight size={17}/></strong></a>}
+        {!filtered.length&&!lab&&<button onClick={()=>{search("");select("All")}}>No matches · Clear filters</button>}
+      </div>
+    </>}
+  </main>;
+}

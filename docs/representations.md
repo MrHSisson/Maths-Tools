@@ -1,5 +1,6 @@
 # Reusing lesson diagrams
 
+Browse `/representations` and choose a model. Use **Worksheet JSON** and then **Import JSON** in Worksheet Studio. Grapher Lab is a separate explorer. Gallery examples use Studio defaults and its print renderers.
 Run `npm run -s lesson -- find "sharing in a ratio"`. Use `find list` for indexed names. A result names a builder where available, the implementation and a local slide example where found. Counts cover matching slides in repository snapshots. A missing print route means worksheet support is unconfirmed.
 
 ## Worked example
