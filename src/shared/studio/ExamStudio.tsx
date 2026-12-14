@@ -90,10 +90,10 @@ export function MoreMenu({ onShare, onPrint, children }: { onShare?: () => void;
 }
 
 /** the question's opening: each line of it laid out as short paragraphs (one limit or fact each, the task on its own), and a line of working-out (starting with $) set in from the edge */
-function IntroLines({ text, spaced }: { text: string; spaced?: boolean }) {
+function IntroLines({ text, spaced, roomy }: { text: string; spaced?: boolean; roomy?: boolean }) {
   return <>{text.split("\n").map((ln, i) => ln.startsWith("$")
     ? <p key={i} className={`pl-4 ${spaced ? "mb-2" : ""}`}><InlineMath text={ln} /></p>
-    : <div key={i} className={spaced ? "mb-2" : ""}><QuestionText prompt={ln} size="" compact /></div>)}</>;
+    : <div key={i} className={spaced ? "mb-2" : ""}><QuestionText prompt={ln} size={roomy ? "leading-relaxed" : ""} compact={!roomy} /></div>)}</>;
 }
 
 /** a window wide enough for the one-window stage (a laptop, a tablet held landscape): the real width, whatever "View as" says */
@@ -214,8 +214,8 @@ const practise = (p: ExamPart) => { const h = p.practise && practiseHref ? pract
         <main className="mx-auto grid min-h-0 w-full max-w-[1800px] flex-1 grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-4 px-4 pb-4">
           <section className="relative flex min-h-0 flex-col rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200">
             <ProjectButton onClick={() => setProjected(true)} />
-            <div className={`shrink-0 overflow-y-auto pr-10 leading-relaxed text-slate-900 ${hasFig ? "max-h-[38%] text-base" : "min-h-0 text-xl"}`}>
-              <IntroLines text={exam.intro} />
+            <div className={`shrink-0 overflow-y-auto pr-10 leading-relaxed text-slate-900 ${hasFig ? "max-h-[38%] text-base" : "min-h-0 text-lg xl:text-xl"}`}>
+              <IntroLines text={exam.intro} roomy={!hasFig} />
             </div>
             {/* the figure fits its box (nothing scrolls): the graph is scaled to the space left under the question */}
             <div className={hasFig ? "relative mt-3 min-h-0 flex-1 rounded-xl bg-slate-50 ring-1 ring-slate-200" : "hidden"}>

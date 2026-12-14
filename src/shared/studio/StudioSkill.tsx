@@ -310,7 +310,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
             <section className="relative rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200">
               <ProjectButton onClick={() => setProjected(true)} />
               <div className="lg:flex lg:items-start lg:gap-6">
-              <div className="min-w-0 lg:flex-1"><QuestionText prompt={problem.prompt} size="text-base sm:text-lg" compact /></div>
+              <div className="min-w-0 lg:flex-1"><QuestionText prompt={problem.prompt} size={showFigure ? "text-base sm:text-lg" : "text-base sm:text-lg xl:text-xl"} compact={showFigure} /></div>
               {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}
               {showFigure && <FigurePanel className="lg:mt-9 lg:w-[42%] lg:shrink-0">{qs?.figure ? <div style={{ zoom: 0.8 }}>{qs.figure(problem)}</div> : <Figure problem={problem} shown={shown} step={undefined} />}</FigurePanel>}
               </div>
