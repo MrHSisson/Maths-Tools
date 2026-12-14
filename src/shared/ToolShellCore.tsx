@@ -53,11 +53,17 @@ import { planQoChange, adaptQuestion } from "./questionLifecycle";
 import { onlyDisplayOptionsChanged, initToolVariables, initToolDropdowns, initToolMultiSelect } from "./shellOptions";
 import { readShellUrl, buildShellQuery, ALL_LEVELS } from "./shellUrl";
 import { printPrintable, type Printable } from "./printables";
+import { WorkedExampleSteps } from "./components/WorkedExampleSteps";
+import { QuestionDisplay, AnswerDisplay } from "./components/QuestionDisplay";
+import { useStudioLook } from "./studio/studioLook";
+import { StudioToolFrame, StudioQuestionCard, StudioWorkingSheet, NewQuestionBtn, AnswerToggleBtn, WorkingBtn } from "./studio/StudioToolFrame";
 const SendToDeck = lazy(() => import("../decks/SendToDeck"));
 const SendDepthToDeck = lazy(() => import("../decks/SendDepthToDeck"));   // deck code loads only when the teacher opens it
 
 
 export interface ToolShellProps {
+  /** the Studio look (src/shared/studio): same behaviour, new page chrome. Dev-only routes set it; every live tool leaves it off. */
+  studio?: boolean;
   config: ToolConfig;
   /** Only for older notes; "About this tool" now reads the tool's purpose and levels from `<Tool>.about.ts` and its options from the config. */
   infoSections?: InfoSection[];
@@ -166,7 +172,7 @@ function StatusBarTint({ barId }: { barId: string }) {
   return null;
 }
 
-export const ToolShellCore = ({ config, infoSections, generateQuestion, generateUniqueQ: generateUniqueQProp, defaults = {}, stepRenderer, stepVisualRenderer, stepVisualKeepsWorking, stepVisualPlacement, questionRenderer, answerRenderer, reformatQuestion, customPrintHandler, printables, teachingSlides, teachingLessons, depthItems, workingScaffold, lessonControls, onHandoff }: ToolShellProps & { lessonControls?: LessonControls; onHandoff?: (to: TeachHandoff) => void }) => {
+export const ToolShellCore = ({ config, infoSections, generateQuestion, generateUniqueQ: generateUniqueQProp, defaults = {}, stepRenderer, stepVisualRenderer, stepVisualKeepsWorking, stepVisualPlacement, questionRenderer, answerRenderer, reformatQuestion, customPrintHandler, printables, teachingSlides, teachingLessons, depthItems, workingScaffold, lessonControls, onHandoff, studio: studioProp }: ToolShellProps & { lessonControls?: LessonControls; onHandoff?: (to: TeachHandoff) => void }) => {
   const generateUniqueQ = generateUniqueQProp ?? makeUniqueQ(generateQuestion);
   const toolKeys = Object.keys(config.tools);
   // Seeds a smaller default question font size on a narrow viewport (the
@@ -378,6 +384,8 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const infoModal = isInfoOpen ? <InfoModal infoSections={infoSections ?? []} title={config.pageTitle} config={config} current={currentTool} onClose={() => setIsInfoOpen(false)} /> : null;
   const [lessonsOpen, setLessonsOpen] = useState(false);
   const phoneDevice = usePhoneDevice();   // a phone only previews decks: no sending questions into one
+  const studio = studioProp || useStudioLook();   // eslint-disable-line react-hooks/rules-of-hooks -- always called
+  const [studioWorking, setStudioWorking] = useState(false);   // Studio look: the working pop-up
   const [sendOpen, setSendOpen] = useState(false);   // "Send to a deck" (Developing-tools mode)
   const [depthSend, setDepthSend] = useState<DepthItem | null>(null);   // "Edit in a deck" from the Depth section (Developing-tools mode)
 
@@ -956,6 +964,74 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
       <button onClick={() => setGenerationFault(null)} className="shrink-0 font-semibold text-blue-900">Dismiss</button>
     </div>
   );
+
+  // ── The Studio look (src/shared/studio/StudioToolFrame.tsx): the same state and handlers, drawn as one header card + a question card + floating actions.
+  if (studio) {
+    const wb = mode === "whiteboard", we = mode === "single", ws = mode === "worksheet";
+    const modes = [
+      ...(isPhone ? [] : [{ key: "whiteboard", label: "Whiteboard" }]),
+      { key: "single", label: "Worked Example" }, { key: "worksheet", label: "Worksheet" },
+      ...(showTeach && teachingSlides && teachingSlides.length ? [{ key: "teach", label: "Teach" }] : []),
+      ...(showDepth ? [{ key: "depth", label: "Depth" }] : []),
+    ];
+    const ans = wb ? showWhiteboardAnswer : showAnswer;
+    const qo = getQOSnapshot();
+    const qEl = (revealed: boolean) => questionRenderer
+      ? <>{questionRenderer(currentQuestion, revealed, false, undefined, qo, "text-3xl")}{stagedBtn(revealed)}</>
+      : <QuestionDisplay q={currentQuestion} cls="text-3xl" />;
+    const ownAnswer = !questionRenderer && wb && showWhiteboardAnswer ? (answerRenderer ? answerRenderer(currentQuestion, qo) : <AnswerDisplay q={currentQuestion} />) : undefined;
+    const body = (wb || we) ? (
+      <>
+        <StudioQuestionCard instruction={getInstruction() || undefined} question={qEl(wb ? showWhiteboardAnswer : false)} answer={ownAnswer} fill />
+      </>
+    ) : ws ? (
+      worksheetMode === "advanced"
+        ? screen("Advanced worksheet builder", <WorksheetBuilder config={config} generateQuestion={generateQuestion} questionRenderer={questionRenderer} customPrintHandler={customPrintHandler} hideFontControls={hideFontControls} initialTool={currentTool} headerSlot={advancedToggle} />)
+        : <div className="flex flex-col gap-4 [&_button.bg-blue-900]:!rounded-full [&_button.bg-blue-900]:!bg-indigo-600 [&_button.bg-blue-900:hover]:!bg-indigo-700">
+            <div className="rounded-2xl bg-white shadow-md ring-1 ring-slate-200">{renderControlBar()}</div>
+            <div className="rounded-2xl bg-white shadow-md ring-1 ring-slate-200 overflow-hidden" ref={worksheetWrapRef}>{renderWorksheet()}</div>
+          </div>
+    ) : mode === "teach" && showTeach ? (
+      screen("Teach deck", <TeachingDeck slides={teachingSlides} lessons={teachingLessons} tool={currentTool} onHandoff={onHandoff} initialLesson={new URLSearchParams(window.location.search).get("deck") ?? undefined} />)
+    ) : mode === "depth" && showDepth ? (
+      <div className="rounded-2xl bg-white p-4 shadow-md ring-1 ring-slate-200">{screen("Depth", <DepthMode onEditInDeck={undefined} items={toolDepthItems} level={difficulty} onLevelChange={l => setDifficultyGuarded(l)} itemId={depthItemId} onItemChange={setDepthItemId} activeOptions={depthActiveOptions} optionInfo={depthOptionInfo} />)}</div>
+    ) : null;
+    const actions = (wb || we) ? (
+      <>
+        {we && <WorkingBtn onClick={() => setStudioWorking(true)} />}
+        {wb && <AnswerToggleBtn shown={showWhiteboardAnswer} onClick={() => setShowWhiteboardAnswer(a => !a)} />}
+        <NewQuestionBtn onClick={handleNewQuestion} />
+      </>
+    ) : undefined;
+    void ans;
+    return (
+      <StudioToolFrame
+        eyebrow={home.hub ? home.label : "Maths Tools"} title={config.pageTitle} backLabel={home.label} onBack={() => { window.location.href = home.href; }}
+        tools={toolKeys.map(k => ({ key: k, label: config.tools[k].name }))} currentTool={currentTool} onTool={selectTool}
+        modes={modes} mode={mode} onMode={(m) => { setMode(m as typeof mode); setNarrowStarted(true); setPresenterMode(false); setWbFullscreen(false); setWeFullscreen(false); setWsFullscreen(false); setStudioWorking(false); }}
+        levels={showLevelToggle && !ws ? toolLevels.length : 1} level={Math.max(1, toolLevels.indexOf(difficulty) + 1)} onLevel={(n) => setDifficultyGuarded(toolLevels[n - 1])} levelInfo={levelInfoBtn}
+        options={mode === "teach" || ws ? undefined : qoEl()} pin={<PinButton keeper={keeperOn} studio />}
+        onShare={() => { void navigator.clipboard?.writeText(window.location.href); }}
+        menu={<button onClick={() => setIsInfoOpen(true)} className="px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-50">About this tool</button>}
+        wide={ws || mode === "teach" || mode === "depth"} fit={wb || we} actions={actions}
+        overlays={<>
+          {faultNote}{infoModal}{levelInfoDialog}
+          {openSkillId && <SkillOverlay skillId={openSkillId} onClose={() => setOpenSkillId(null)} />}
+          {studioWorking && we && (
+            <StudioWorkingSheet title="Working" onClose={() => setStudioWorking(false)}>
+              <div className="mb-4 text-center text-xl font-semibold">{questionRenderer ? questionRenderer(currentQuestion, false, true, undefined, qo, "text-xl") : <QuestionDisplay q={currentQuestion} cls="text-xl" tight />}</div>
+              <WorkedExampleSteps
+                working={currentQuestion.working}
+                renderAnswer={() => answerRenderer ? answerRenderer(currentQuestion, qo) : <AnswerDisplay q={currentQuestion} matchSteps />}
+                stepRenderer={stepRenderer} stepVisualRenderer={stepVisualRenderer} keepWorking={stepVisualKeepsWorking} visualPlacement={stepVisualPlacement}
+                qoSnapshot={qo} stepThroughEnabled onOpenSkill={devMode ? setOpenSkillId : undefined} resetKey={workedResetNonce} layout={workedExampleLayout} hideAnswerStep={hideAnswerStep} compact={isPhone} fullscreen={false}
+              />
+            </StudioWorkingSheet>
+          )}
+        </>}
+      >{body}</StudioToolFrame>
+    );
+  }
 
   if (isNarrow && !(isTablet && narrowStarted && (mode === "whiteboard" || mode === "teach"))) return <>{faultNote}{renderNarrowShell()}</>;
 

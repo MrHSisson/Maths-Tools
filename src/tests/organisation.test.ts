@@ -105,6 +105,7 @@ const STANDALONE_BY_DESIGN = [
   "TeacherTools/SimplifySurdPreview",
   "TeacherTools/SkillLibrary",
   "TeacherTools/StudioLab",
+  "TeacherTools/StudioToolPreview",
   "TeacherTools/StudioFormulating",
   "TeacherTools/StudioGraphical", "TeacherTools/StudioSimplex", "TeacherTools/StudioWorkDone", "TeacherTools/StudioEnergy", "TeacherTools/StudioPower", "TeacherTools/StudioElastic",
   "TeacherTools/SolveFactorsPreview",
