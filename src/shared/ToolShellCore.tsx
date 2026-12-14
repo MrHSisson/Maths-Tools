@@ -827,13 +827,13 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
     }
 
     return (
-      <div className="px-5 py-3.5 rounded-2xl bg-white">
+      <div className="px-5 py-3">
         <div className="flex flex-wrap items-center justify-between gap-x-2 xl:gap-x-4 gap-y-3 [&_button]:whitespace-nowrap">
           {showLevelToggle && <div className="flex items-center gap-1.5"><DifficultyToggle value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />{levelInfoBtn}</div>}
           {qoEl()}
           <div className="flex gap-2 xl:gap-3 items-center">
             <PinButton keeper={keeperOn} />
-            <button onClick={handleNewQuestion} className="px-4 xl:px-6 py-2 bg-indigo-600 text-white rounded-full shadow shadow-indigo-200 font-semibold text-base hover:bg-indigo-700 flex items-center gap-2">
+            <button onClick={handleNewQuestion} className="px-4 xl:px-6 py-2 bg-white text-slate-700 rounded-full ring-1 ring-slate-300 shadow-sm font-semibold text-base hover:bg-slate-50 flex items-center gap-2">
               <RefreshCw size={18} /> New Question
             </button>
             <button onClick={() => mode === "whiteboard" ? setShowWhiteboardAnswer(!showWhiteboardAnswer) : setShowAnswer(!showAnswer)}
@@ -890,8 +890,8 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const renderNavBar = (compact: boolean, title?: string, crumbs?: Array<{ label: string; onClick: () => void }>) => (
     <div id="tool-nav-bar" className="bg-white/90 backdrop-blur border-b border-slate-200">
       <StatusBarTint barId="tool-nav-bar" />
-      <div className={compact ? "px-2 py-1.5 flex justify-between items-center gap-2" : "max-w-6xl mx-auto px-8 py-2.5 flex justify-between items-center"}>
-        <button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} className={compact ? "flex items-center gap-1.5 text-slate-700 hover:bg-slate-100 px-2.5 py-1.5 rounded-lg transition-colors" : "flex items-center gap-2 text-slate-700 hover:bg-slate-100 px-3 py-1.5 rounded-full transition-colors"}>
+      <div className={compact ? "px-2 py-1.5 flex justify-between items-center gap-2" : "max-w-6xl mx-auto px-8 py-2.5 grid grid-cols-[1fr_auto_1fr] items-center"}>
+        <button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} className={compact ? "flex items-center gap-1.5 text-slate-700 hover:bg-slate-100 px-2.5 py-1.5 rounded-lg transition-colors" : "justify-self-start flex items-center gap-2 text-slate-700 hover:bg-slate-100 px-3 py-1.5 rounded-full transition-colors"}>
           {home.hub ? <ChevronLeft size={compact ? 20 : 24} /> : <Home size={compact ? 20 : 24} />}{!compact && <span className="font-semibold text-lg">{home.label}</span>}
         </button>
         {compact && title && (
@@ -910,7 +910,8 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
             )}
           </div>
         )}
-        <div className="relative">
+        {!compact && <h1 className="text-base font-semibold tracking-tight text-slate-900">{config.pageTitle}</h1>}
+        <div className="relative justify-self-end">
           <button onClick={() => setIsMenuOpen(!isMenuOpen)} className={compact ? "text-slate-700 hover:bg-slate-100 p-1.5 rounded-lg transition-colors" : "text-slate-700 hover:bg-slate-100 p-2 rounded-lg transition-colors"}>
             {isMenuOpen ? <X size={compact ? 22 : 28} /> : <Menu size={compact ? 22 : 28} />}
           </button>
@@ -968,41 +969,29 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
       <div className={`${inLessonDeck ? "min-h-screen px-8 pt-3 pb-4" : "min-h-screen p-8"} bg-gradient-to-b from-slate-50 to-slate-100`}>
         <div className={inLessonDeck ? "mx-auto" : "max-w-6xl mx-auto"}>
           {!inLessonDeck && <div>
-            <h1 className="text-3xl font-semibold tracking-tight text-center mb-6" style={{ color: "#0f172a" }}>{config.pageTitle}</h1>
-            {toolKeys.length > 1 && mode !== "teach" && (
-              <>
-                <div className="flex flex-col items-center gap-2.5 mb-6">
-                  {(() => {
-                    const rowSizes = defaults.toolTabRows ?? [toolKeys.length];
-                    const rows: string[][] = [];
-                    let idx = 0;
-                    for (const size of rowSizes) { rows.push(toolKeys.slice(idx, idx + size)); idx += size; }
-                    if (idx < toolKeys.length) rows.push(toolKeys.slice(idx));
-                    return rows.map((row, ri) => (
-                      <div key={ri} className="flex flex-wrap justify-center gap-2.5">
-                        {row.map(k => (
-                          <button key={k} onClick={() => { selectTool(k); }}
-                            className={`px-5 py-2 rounded-full font-semibold text-[15px] transition-colors ${currentTool === k ? "bg-indigo-600 border border-indigo-600 text-white shadow-sm" : "bg-white border border-slate-300 text-slate-800 shadow-sm hover:bg-slate-50 hover:border-slate-400"}`}>
-                            {config.tools[k].name}
-                          </button>
-                        ))}
-                      </div>
-                    ));
-                  })()}
-                </div>
-              </>
-            )}
-            <div className="flex justify-center gap-7 mb-6 border-b border-slate-300">
-              {([...(["whiteboard", "single", "worksheet"] as const), ...(showTeach && teachingSlides && teachingSlides.length ? (["teach"] as const) : []), ...(showDepth ? (["depth"] as const) : [])] as const)
-                .map(m => {
-                  const label = m === "whiteboard" ? "Whiteboard" : m === "single" ? "Worked Example" : m === "teach" ? "Teach" : m === "depth" ? "Depth" : "Worksheet";
-                  return (
-                    <button key={m} onClick={() => { setMode(m); setNarrowStarted(true); setPresenterMode(false); setWbFullscreen(false); setWeFullscreen(false); setWsFullscreen(false); }}
-                      className={`pb-3 -mb-px text-base font-semibold border-b-2 transition-colors ${mode === m ? "border-indigo-600 text-indigo-700" : "border-transparent text-slate-600 hover:text-slate-900"}`}>
-                      {label}
+            <div className={`mb-4 flex flex-wrap items-center gap-x-6 gap-y-3 ${toolKeys.length > 1 && mode !== "teach" ? "justify-between" : "justify-center"}`}>
+              {toolKeys.length > 1 && mode !== "teach" && (
+                <div className="flex min-w-0 flex-wrap gap-2">
+                  {toolKeys.map(k => (
+                    <button key={k} onClick={() => { selectTool(k); }} aria-pressed={currentTool === k}
+                      className={`px-4 py-1.5 rounded-full font-semibold text-sm transition-colors ${currentTool === k ? "bg-indigo-50 text-indigo-700 ring-1 ring-indigo-300" : "text-slate-600 hover:bg-white hover:text-slate-900 hover:shadow-sm"}`}>
+                      {config.tools[k].name}
                     </button>
-                  );
-                })}
+                  ))}
+                </div>
+              )}
+              <div role="tablist" aria-label="Mode" className="inline-flex rounded-full bg-slate-200/70 p-1">
+                {([...(["whiteboard", "single", "worksheet"] as const), ...(showTeach && teachingSlides && teachingSlides.length ? (["teach"] as const) : []), ...(showDepth ? (["depth"] as const) : [])] as const)
+                  .map(m => {
+                    const label = m === "whiteboard" ? "Whiteboard" : m === "single" ? "Worked Example" : m === "teach" ? "Teach" : m === "depth" ? "Depth" : "Worksheet";
+                    return (
+                      <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setNarrowStarted(true); setPresenterMode(false); setWbFullscreen(false); setWeFullscreen(false); setWsFullscreen(false); }}
+                        className={`rounded-full px-5 py-1.5 text-sm font-semibold transition-colors ${mode === m ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>
+                        {label}
+                      </button>
+                    );
+                  })}
+              </div>
             </div>
           </div>}
 
@@ -1042,11 +1031,11 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
             </div>
           )}
           {mode !== "worksheet" && mode !== "teach" && mode !== "depth" && (
-            <div className="flex flex-col gap-6">
-              <div className="rounded-2xl border border-slate-200 shadow-card flex-shrink-0">
+            <div className="rounded-3xl bg-white shadow-lift ring-1 ring-slate-200/80 overflow-hidden">
+              <div className="border-b border-slate-100 flex-shrink-0">
                 {renderControlBar()}
               </div>
-              <div className="rounded-2xl border border-slate-200 shadow-card overflow-hidden">
+              <div>
                 {mode === "whiteboard" && renderWhiteboard()}
                 {mode === "single" && renderWorkedExample()}
               </div>

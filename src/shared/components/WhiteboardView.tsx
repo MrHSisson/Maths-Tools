@@ -82,7 +82,7 @@ export function WhiteboardView(props: WhiteboardViewProps) {
   const { displayFontSize, setDisplayFontSize, displayFontSizes, canDisplayIncrease, canDisplayDecrease, hideFontControls } = props.font;
   const { wbFullscreen, setWbFullscreen, workingCollapsed, setWorkingCollapsed, scaffoldHidden, setScaffoldHidden, splitPct, setSplitPct, isDraggingRef, splitContainerRef } = props.panel;
   const { presenterMode, setPresenterMode, camDevices, currentCamId, camError, camDropdownOpen, setCamDropdownOpen, videoRef, camDropdownRef, longPressTimer, didLongPress, startCam } = props.vis;
-  const { qBg, stepBg, fsToolbarBg, fsQuestionBg, fsWorkingBg } = props.bg;
+  const { qBg, fsToolbarBg, fsQuestionBg, fsWorkingBg } = props.bg;
   const swap = useSwapSides();   // question on the right, working on the left
   const fsToolbar = (
     <div style={{ background: fsToolbarBg, borderBottom: "2px solid #000", padding: "16px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexShrink: 0, zIndex: 210 }}>
@@ -170,7 +170,7 @@ export function WhiteboardView(props: WhiteboardViewProps) {
   );
 
   const questionBox = () => (
-    <div className="rounded-2xl border border-slate-200 shadow-pane flex items-center justify-center p-8" style={{ position: "relative", width: workingCollapsed ? "auto" : "480px", flex: workingCollapsed ? "1 1 auto" : "0 0 auto", height: "100%", backgroundColor: stepBg }}>
+    <div className="rounded-2xl bg-white shadow-lift ring-1 ring-slate-200 flex items-center justify-center p-8" style={{ position: "relative", width: workingCollapsed ? "auto" : "480px", flex: workingCollapsed ? "1 1 auto" : "0 0 auto", height: "100%" }}>
       {qBoxControls}
       {fit(
         <div className="w-full text-center flex flex-col gap-4 items-center">
@@ -206,7 +206,7 @@ export function WhiteboardView(props: WhiteboardViewProps) {
   );
 
   const makeRightPanel = (isFS: boolean) => (
-    <div style={{ flex: 1, height: "100%", position: "relative", overflow: "hidden", backgroundColor: presenterMode ? "#000" : (isFS ? fsWorkingBg : stepBg), borderRadius: isFS ? 0 : undefined }} className={isFS ? "" : "flex-1 rounded-xl border border-slate-300 shadow-pane"}>
+    <div style={{ flex: 1, height: "100%", position: "relative", overflow: "hidden", backgroundColor: presenterMode ? "#000" : (isFS ? fsWorkingBg : "#f1f5f9"), backgroundImage: presenterMode || isFS ? undefined : "radial-gradient(#cbd5e1 1px, transparent 1px)", backgroundSize: "22px 22px", borderRadius: isFS ? 0 : undefined }} className={isFS ? "" : "flex-1 rounded-2xl ring-1 ring-slate-200 shadow-inner"}>
       {presenterMode && (
         <>
           <video ref={videoRef} autoPlay playsInline muted style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
