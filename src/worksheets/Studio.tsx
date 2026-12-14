@@ -213,6 +213,7 @@ export default function Studio() {
           }}>
             <option value="">None</option><option value="line">Line graph</option>
             <option value="quadratic">Quadratic graph</option>
+            <option value="region">Overlapping inequalities</option>
             <option value="triangle">Triangle angles</option>
             <option value="placeValue">Place value</option>
             <option value="factorTree">Factor tree</option><option value="primeVenn">Prime Venn</option>

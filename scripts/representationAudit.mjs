@@ -5,6 +5,7 @@ import {routes} from "./representations.mjs";
 
 const patterns={
   quadratic:/QuadraticGraph|quadraticData/,
+  region:/RegionGraph|regionData/,
   triangle:/[tT]riangle|AngleDrawing/,
   bar:/\b(?:BarModel|RowBars|FractionBar|barModel|barSlide|fracBar)\b/,
   sharing:/\b(?:sharingRowsOf|SharingBars|shareQuestion|sharingSheet|buildSharing|ratioSharing)\b/,

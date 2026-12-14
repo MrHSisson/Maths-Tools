@@ -35,14 +35,14 @@ try {
     await page.waitForFunction(() => [...document.querySelectorAll("div")].some((d) => d.style.width === "1600px" && d.style.height === "900px"), null, { timeout: 20000 }).catch(() => {});
     await page.waitForTimeout(900);
     // Use the player's actual timeline for staged diagrams, including mixed slides.
-    if (s.els.some(e=>(e.kind==="placeValue" || e.kind==="quadratic" || e.kind==="triangle")) && !s.els.some(e=>e.kind==="questions")) {
+    if (s.els.some(e=>(e.kind==="placeValue" || e.kind==="quadratic" || e.kind==="region" || e.kind==="triangle")) && !s.els.some(e=>e.kind==="questions")) {
       const player=page.locator("[data-reveal-count]");
       const count=Number(await player.getAttribute("data-reveal-count"));
       const title=(s.title||s.id).slice(0,38);
       for(let i=0;i<=count;i++){
         if(i) await page.keyboard.press("ArrowRight");
         await page.locator('[data-reveal-step="'+i+'"]').waitFor({timeout:5000});
-        if(i===0 || i===count || s.els.some(e=>(e.kind==="placeValue" || e.kind==="quadratic" || e.kind==="triangle") && i===(e.step??0)+1))
+        if(i===0 || i===count || s.els.some(e=>e.kind==="region") || s.els.some(e=>(e.kind==="placeValue" || e.kind==="quadratic" || e.kind==="region" || e.kind==="triangle") && i===(e.step??0)+1))
           await shot(n+". "+title+" · "+i+"/"+count);
       }
       continue;

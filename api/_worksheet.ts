@@ -8,6 +8,7 @@ export function sharingRows(value:unknown): value is SharingRow[] {
 }
 export type Diagram =
   | {kind:"quadratic";model:import("../src/shared/grapher/quadratic").Quadratic}
+  | {kind:"region";model:import("../src/shared/grapher/region").Region}
   | {kind:"triangle";model:import("../src/shared/geometry/angles").TriangleSpec}
   | {kind:"placeValue";value:string;power:number}
   | {kind:"factorTree"; n:number}
@@ -32,6 +33,7 @@ function validDiagram(d:Diagram) {
       Number.isInteger(d.model.transform.k) && Math.abs(d.model.transform.k)<=5)) &&
       (d.model.line===undefined || (!!d.model.line && Number.isInteger(d.model.line.m) && Math.abs(d.model.line.m)<=3 &&
         Number.isInteger(d.model.line.k) && Math.abs(d.model.line.k)<=5));
+    case "region": return Array.isArray(d.model?.bounds) && d.model.bounds.length>=2 && d.model.bounds.length<=4 && d.model.bounds.every(b=>b && (b.m==="vertical" || (Number.isInteger(b.m) && Math.abs(b.m)<=3)) && Number.isInteger(b.k) && Math.abs(b.k)<=5 && ["<",">","<=",">="].includes(b.op));
     case "triangle": {
       const t=d.model;
       return !!t && ["interior","isosceles","exterior"].includes(t.mode) &&

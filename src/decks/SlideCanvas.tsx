@@ -1,3 +1,4 @@
+import {RegionGraph} from "../shared/grapher/RegionGraph";
 import {QuadraticGraph} from "../shared/grapher/QuadraticGraph";
 import {TriangleModel} from "../shared/geometry/TriangleModel";
 import {PlaceGrid} from "../shared/representations/PlaceGrid";
@@ -831,6 +832,7 @@ function ElementViewInner({ el, live, fill, depthSlide, stage }: { el: DeckEleme
     case "factorTree": return <FactorTreeEl el={el} fill={fill ?? el.fill ?? "filled"} stage={stage} />;
     case "areaModel": return <AreaModelEl el={el} fill={fill ?? el.fill ?? "filled"} stage={stage} />;
     case "quadratic": return <QuadraticGraph caption model={el.model} stage={el.staged?stage:2}/>;
+    case "region": return <RegionGraph caption model={el.model} stage={el.staged?stage:Infinity}/>;
     case "triangle": return <TriangleModel model={el.model} stage={el.staged?stage:0}/>;
     case "placeValue": {
       const mode=fill??el.fill??"filled";
@@ -926,4 +928,4 @@ export function SlideCanvas({ slide, scale, turned = false, live = false, fills,
 export const slideSteps = (slide: Slide) => Math.max(0, ...slide.els.map((e) => (e.step ?? 0) + stagedClicks(e)));
 
 /** Extra clicks a staged piece takes after the click it appears on: a ratio table one per further row, a bar one per further part and brace. */
-export const stagedClicks = (el: DeckElement) => (el.kind === "depth" ? 1 : el.kind === "inverseTrig" ? INVERSE_STAGES : el.kind === "ratioTable" && el.staged ? Math.max(0, el.table.rows.length - 1) : el.kind === "bar" && el.staged ? barStages(el.bar) : el.kind === "numberGrid" && el.staged ? sieveSteps(el.stages) : el.kind === "factorTree" && el.staged ? treeSteps(el.tree, el.reveal) : el.kind === "areaModel" && el.staged ? (el.stages ?? DEFAULT_AREA_STAGES).length : (el.kind==="quadratic" || el.kind==="triangle" || el.kind==="placeValue") && el.staged ? 2 : el.kind === "numberLine" && el.staged ? lineClicks(el.jumps) : el.kind === "venn" ? (el.staged ? el.cards.length : 0) + (el.lines?.length ?? 0) : 0);
+export const stagedClicks = (el: DeckElement) => (el.kind==="region" && el.staged ? el.model.bounds.length+1 : el.kind === "depth" ? 1 : el.kind === "inverseTrig" ? INVERSE_STAGES : el.kind === "ratioTable" && el.staged ? Math.max(0, el.table.rows.length - 1) : el.kind === "bar" && el.staged ? barStages(el.bar) : el.kind === "numberGrid" && el.staged ? sieveSteps(el.stages) : el.kind === "factorTree" && el.staged ? treeSteps(el.tree, el.reveal) : el.kind === "areaModel" && el.staged ? (el.stages ?? DEFAULT_AREA_STAGES).length : (el.kind==="quadratic" || el.kind==="triangle" || el.kind==="placeValue") && el.staged ? 2 : el.kind === "numberLine" && el.staged ? lineClicks(el.jumps) : el.kind === "venn" ? (el.staged ? el.cards.length : 0) + (el.lines?.length ?? 0) : 0);

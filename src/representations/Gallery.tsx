@@ -12,6 +12,7 @@ type Example=Model["kind"]|"intersections"|"transformations"|"linearInequality"|
 const entries: [Example,string,string,string][]=[
   ["triangle","Triangle angles","Geometry","exterior interior isosceles missing angle"],
   ["quadratic","Quadratic graphs","Algebra","parabola sketch roots intercepts vertex turning point"],
+  ["region","Overlapping inequalities","Algebra","feasible region shading simultaneous inequalities boundaries linear programming"],
   ["linearInequality","Linear inequalities","Algebra","inequality shading regions dashed solid boundary line"],
   ["quadraticInequality","Quadratic inequalities","Algebra","inequality shading roots intervals parabola"],
   ["transformations","Graph transformations","Algebra","translate reflection stretch quadratic shift turning point"],

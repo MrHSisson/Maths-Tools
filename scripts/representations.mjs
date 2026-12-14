@@ -15,6 +15,7 @@ export const routes=[
   ["tiles","algebra tiles collecting like terms equations factorising",null,"tools/Interactive/AlgebraTiles.tsx"],
   ["counters","negative counters directed numbers integer addition subtraction zero pairs",null,"shared/components/Counters.tsx"],
   ["quadratic","quadratic graph parabola inequality inequalities shading regions transformations translations reflections stretches intersections simultaneous equations roots turning point sketch","S.quadratic","shared/grapher/QuadraticGraph.tsx","node scripts/worksheet.mjs quadratics"],
+  ["region","overlapping inequalities common feasible region linear programming shading","S.region","shared/grapher/RegionGraph.tsx","node scripts/worksheet.mjs regions"],
   ["triangle","triangle triangles angles interior exterior isosceles equal sides right angle missing","S.triangle","shared/geometry/TriangleModel.tsx","node scripts/worksheet.mjs triangles"],
   ["placeValue","place value table powers ten decimals 10 100 1000","S.placeValue","shared/representations/PlaceGrid.tsx","node scripts/worksheet.mjs place"],
   ["axes","straight line graph gradient intercept coordinate grid plotting",null,"worksheets/Diagrams.tsx","node scripts/worksheet.mjs mixed > new-sheet.json"],

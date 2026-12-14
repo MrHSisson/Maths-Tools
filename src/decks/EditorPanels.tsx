@@ -1,3 +1,4 @@
+import {RegionControls} from "../shared/grapher/RegionGraph";
 import {QuadraticControls} from "../shared/grapher/QuadraticGraph";
 import {TriangleControls} from "../shared/geometry/TriangleModel";
 import {PlaceControls} from "../shared/representations/PlaceGrid";
@@ -275,6 +276,12 @@ export function AreaModelProps({ el, set }: { el: ElOf<"areaModel">; set: (p: Pa
 export function QuadraticProps({el,set}:{el:ElOf<"quadratic">;set:(p:Partial<ElOf<"quadratic">>)=>void}) {
   return <><QuadraticControls model={el.model} change={model=>set({model})}/>
     <Check checked={!!el.staged} onChange={staged=>set({staged})}>{el.model.inequality?"Reveal boundary then solution":el.model.transform?"Reveal turning point then curve":el.model.line?"Reveal graphs then intersections":"Reveal points then curve"}</Check>
+  </>;
+}
+
+export function RegionProps({el,set}:{el:ElOf<"region">;set:(p:Partial<ElOf<"region">>)=>void}) {
+  return <><RegionControls model={el.model} change={model=>set({model})}/>
+    <Check checked={!!el.staged} onChange={staged=>set({staged})}>Reveal each boundary then the solution</Check>
   </>;
 }
 

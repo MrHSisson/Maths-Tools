@@ -1,3 +1,4 @@
+import {regionDefault} from "../shared/grapher/region";
 import {quadraticDefault} from "../shared/grapher/quadratic";
 import {triangleDefault} from "../shared/geometry/TriangleModel";
 import { ObjectMenu } from "./ObjectMenu";
@@ -31,7 +32,7 @@ import { VersionsDialog } from "./VersionsDialog";
 import { applyLayout, loadTemplates, removeTemplate, saveTemplate } from "./relayout";
 import { MAX_PINNED, nextSheetTitle, pinnedSheets } from "./worksheets";
 import { useShownSize } from "./shownSize";
-import { PositionField, AreaModelProps, QuadraticProps, TriangleProps, PlaceProps, NumberLineProps, BarProps, BoardProps, FactorTreeProps, NumberGridProps, RatioTableProps, VennProps, Num, SNAP, Swatches, inlineErrors, input, readImage, reIdSlide, small, snap, toolBtn, uid } from "./EditorPanels";
+import { PositionField, AreaModelProps, QuadraticProps, RegionProps, TriangleProps, PlaceProps, NumberLineProps, BarProps, BoardProps, FactorTreeProps, NumberGridProps, RatioTableProps, VennProps, Num, SNAP, Swatches, inlineErrors, input, readImage, reIdSlide, small, snap, toolBtn, uid } from "./EditorPanels";
 import { BarDivider, Menu, MenuDivider, MenuItem, ObjectList, RibbonGroup, RibbonPanel, RibbonTabs, ShortcutsDialog, KIND_NAME, SlideStrip, Splitter, usePref } from "./EditorChrome";
 import { GENERATOR_TOOLS } from "./generators";
 import { align, alignFrame, proportionalSize, resizeSelection, bbox, distribute, intersects, moveIndex, snapBox, snapEdge, snapTargets, unionBox, type AlignHow, type Guide, type Rect } from "./geometry";
@@ -424,6 +425,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     { label: "Factor tree", icon: <Table2 size={16} />, note: "A number splits in two until every branch ends in a circled prime; one split per click.", run: () => addEls([{ id: uid(slide.id), kind: "factorTree", ...centre(1300, 640), tree: autoTree(20), fill: "filled", staged: true }]) },
     { label: "Area model", icon: <LayoutGrid size={16} />, note: "A grid for multiplying by partitioning: one number across the top, one down the side, every box its row part times its column part.", run: () => addEls([{ id: uid(slide.id), kind: "areaModel", ...centre(1300, 720), across: [10, 2], down: [20, 1], fill: "filled", staged: true, stages: ["across", "down", "products", "values", "total"] }]) },
     { label:"Quadratic graph",icon:<Table2 size={16}/>,note:"Sketch a parabola.",run:()=>addEls([{id:uid(slide.id),kind:"quadratic",...centre(900,700),model:{...quadraticDefault},staged:true}]) },
+    { label:"Overlapping inequalities",icon:<Table2 size={16}/>,note:"Shade a common region.",run:()=>addEls([{id:uid(slide.id),kind:"region",...centre(900,700),model:{...regionDefault},staged:true}]) },
     { label:"Triangle angles",icon:<Table2 size={16}/>,note:"Find a missing angle.",run:()=>addEls([{id:uid(slide.id),kind:"triangle",...centre(750,700),model:{...triangleDefault},staged:true}]) },
     { label:"Place value",icon:<Table2 size={16}/>,note:"Multiply or divide by powers of 10.",run:()=>addEls([{id:uid(slide.id),kind:"placeValue",...centre(1200,620),value:"4.07",power:2,fill:"filled",staged:true}]) },
     { label: "Number line", icon: <Table2 size={16} />, note: "A number line from 0 with jumps, one per click: repeated addition.", run: () => addEls([{ id: uid(slide.id), kind: "numberLine", ...centre(1500, 600), jumps: repeatedJumps(3, 12), fill: "filled", staged: true }]) },
@@ -1099,8 +1101,8 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
           {one.kind === "grid" && <Num label="Columns" value={one.cols} min={1} onChange={(cols) => setEl(one.id, { cols: Math.max(1, Math.min(4, cols)) })} />}
           {(one.kind === "grid" || one.kind === "worksheet") && (["left", "center"] as const).map((al) => <button key={al} className={`${toolBtn} ${iconOn((one.align ?? "left") === al)}`} aria-pressed={(one.align ?? "left") === al} title={`Questions ${al === "left" ? "at the left of" : "centred in"} their cells`} onClick={() => setEl(one.id, { align: al === "left" ? undefined : al })}>{al === "left" ? <AlignLeft size={16} /> : <AlignCenter size={16} />}</button>)}
         </RibbonGroup>}
-        {(one.kind === "board" || one.kind === "ratioTable" || one.kind === "numberGrid" || one.kind === "venn" || one.kind === "factorTree" || one.kind === "areaModel" || one.kind==="quadratic" || one.kind==="triangle" || one.kind==="placeValue" || one.kind === "numberLine" || one.kind === "bar") && <RibbonGroup label={KIND_NAME[one.kind] ?? one.kind}>
-          <Menu panel label="Edit table" title="The cells, headings and options" button={<><Table2 size={16} /><span className="hidden lg:inline">{one.kind==="quadratic"?"Graph options":one.kind==="triangle"?"Triangle options":one.kind === "bar" ? "Edit bar model" : one.kind === "numberGrid" ? "Grid options" : one.kind === "venn" ? "Venn options" : one.kind === "factorTree" ? "Tree options" : one.kind === "areaModel" ? "Area model options" : one.kind === "numberLine" ? "Number line options" : "Edit table"}</span></>}>
+        {(one.kind === "board" || one.kind === "ratioTable" || one.kind === "numberGrid" || one.kind === "venn" || one.kind === "factorTree" || one.kind === "areaModel" || one.kind==="quadratic" || one.kind==="region" || one.kind==="triangle" || one.kind==="placeValue" || one.kind === "numberLine" || one.kind === "bar") && <RibbonGroup label={KIND_NAME[one.kind] ?? one.kind}>
+          <Menu panel label="Edit table" title="The cells, headings and options" button={<><Table2 size={16} /><span className="hidden lg:inline">{one.kind==="quadratic"?"Graph options":one.kind==="region"?"Graph options":one.kind==="triangle"?"Triangle options":one.kind === "bar" ? "Edit bar model" : one.kind === "numberGrid" ? "Grid options" : one.kind === "venn" ? "Venn options" : one.kind === "factorTree" ? "Tree options" : one.kind === "areaModel" ? "Area model options" : one.kind === "numberLine" ? "Number line options" : "Edit table"}</span></>}>
             {() => <div className="p-2">
               {one.kind === "board" && <BoardProps el={one} set={(pt) => setEl(one.id, pt)} />}
               {one.kind === "ratioTable" && <RatioTableProps el={one} set={(pt) => setEl(one.id, pt)} />}
@@ -1109,6 +1111,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
               {one.kind === "factorTree" && <FactorTreeProps el={one} set={(pt) => setEl(one.id, pt)} />}
               {one.kind === "areaModel" && <AreaModelProps el={one} set={(pt) => setEl(one.id, pt)} />}
               {one.kind==="quadratic" && <QuadraticProps el={one} set={pt=>setEl(one.id,pt)}/>}
+              {one.kind==="region" && <RegionProps el={one} set={pt=>setEl(one.id,pt)}/>}
               {one.kind==="triangle" && <TriangleProps el={one} set={pt=>setEl(one.id,pt)}/>}
               {one.kind==="placeValue" && <PlaceProps el={one} set={pt=>setEl(one.id,pt)}/>}
               {one.kind === "numberLine" && <NumberLineProps el={one} set={(pt) => setEl(one.id, pt)} />}

@@ -3,7 +3,12 @@ import { readFileSync } from "node:fs";
 import { triangleSample, placeSample, primeSample, withDiagram, diagramSample, sharingSheet, parseSheet, sample, pages, mixedSample, textbookSample } from "../src/worksheets/model.ts";
 import katex from "katex";
 const [action, file] = process.argv.slice(2);
-if(action==="inequalities") {
+if(action==="regions") {
+  const items=[[[1,">=",-2],[-1,"<=",2]],[[0,">",0],[1,"<=",3],[-1,"<=",3]],[["vertical",">",-2],["vertical","<=",2],[0,">=",0],[0,"<",4]],[[0,">=",1],[0,"<",1]]].map(rows=>
+    withDiagram({question:"",answer:""},{kind:"region",model:{bounds:rows.map(([m,op,k])=>({m,op,k}))}}));
+  console.log(JSON.stringify({...diagramSample(),title:"Overlapping inequalities",instruction:"",items,
+    sections:[{start:0,columns:2,instruction:"Draw the boundaries. Shade the common region if one exists."}]},null,2));
+} else if(action==="inequalities") {
   const items=[{line:{m:1,k:2},inequality:">"},{line:{m:-1,k:2},inequality:"<="},
     {inequality:"<"},{inequality:">="}].map(options=>
       withDiagram({question:"",answer:""},{kind:"quadratic",model:{a:1,b:0,c:-4,...options}}));
@@ -70,6 +75,6 @@ if(action==="inequalities") {
   });
   console.log(sheet.items.length + " pairs, " + (sheet.sections ? sheet.sections.length+" sections. Check pagination in Studio." : "at least "+pages(sheet).length+" A4 page(s) per copy. Run the proof for measured pagination."));
 } else {
-  console.error("Use worksheet.mjs inequalities, transformations, intersections, quadratics, triangles, place, primes, integers, diagrams, bars DECK.json [SLIDE_ID], sample, textbook, mixed or check FILE.json");
+  console.error("Use worksheet.mjs regions, inequalities, transformations, intersections, quadratics, triangles, place, primes, integers, diagrams, bars DECK.json [SLIDE_ID], sample, textbook, mixed or check FILE.json");
   process.exitCode = 1;
 }

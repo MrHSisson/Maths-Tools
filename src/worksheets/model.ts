@@ -1,3 +1,4 @@
+import {regionData,regionDefault} from "../shared/grapher/region.ts";
 import {quadraticData,quadraticDefault} from "../shared/grapher/quadratic.ts";
 import {triangleDrawing,type TriangleSpec} from "../shared/geometry/angles.ts";
 import {shiftResult} from "../shared/placeShift.ts";
@@ -167,6 +168,7 @@ export function sharingSheet(deck:Pick<DeckDef,"title"|"slides">, slideId?:strin
 
 export const diagramDefaults:Record<Diagram["kind"], Diagram> = {
   quadratic:{kind:"quadratic",model:quadraticDefault},
+  region:{kind:"region",model:regionDefault},
   triangle:{kind:"triangle",model:{mode:"interior",a:55,b:70,rotation:0}},
   placeValue:{kind:"placeValue",value:"4.07",power:2},
   factorTree:{kind:"factorTree",n:36},
@@ -186,6 +188,10 @@ function diagramText(d:Diagram) {
         answer:"New turning point ("+comparison.x+", "+comparison.y+")."};
       if(linear) return {question:"Find the intersections of "+equation+" and "+linear+".",answer:solution+"."};
       return {question:"Sketch "+equation+".",answer:"Turning point ("+vertex.x+", "+vertex.y+")."};
+    }
+    case "region": {
+      const {title,answer}=regionData(d.model);
+      return {question:"Solve together. "+title+".",answer:answer+"."};
     }
     case "triangle": return {question:"Find $x$.",answer:triangleDrawing(d.model).answer};
     case "placeValue": {

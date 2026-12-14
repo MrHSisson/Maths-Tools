@@ -1,3 +1,4 @@
+import {RegionGraph} from "../shared/grapher/RegionGraph";
 import {QuadraticGraph} from "../shared/grapher/QuadraticGraph";
 import {TriangleModel} from "../shared/geometry/TriangleModel";
 import {PlaceGrid} from "../shared/representations/PlaceGrid";
@@ -55,6 +56,7 @@ export function WorksheetDiagram({diagram:d,answers}:{diagram:Diagram;answers:bo
   const fill=answers?"filled":"structure";
   switch(d.kind) {
     case "quadratic": return <div style={{height:"74mm"}}><QuadraticGraph model={d.model} stage={answers?2:0}/></div>;
+    case "region": return <div style={{height:"74mm"}}><RegionGraph model={d.model} stage={answers?Infinity:0}/></div>;
     case "triangle": return <div style={{height:"51mm"}}><TriangleModel worksheet model={d.model} stage={answers?2:0}/></div>;
     case "placeValue": return <div style={{height:"40mm"}}><PlaceGrid model={d} stage={answers?"all":"vin"}/></div>;
     case "factorTree":

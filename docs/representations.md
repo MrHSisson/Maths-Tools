@@ -96,3 +96,7 @@ For **Graph transformations**, use `S.quadratic("q3","Where does the turning poi
 Use **Linear inequalities** to shade a half-plane. For example, `S.quadratic("i1","Shade the region",{a:1,b:0,c:0,line:{m:1,k:2},inequality:">"})` uses the line only. The slide reveals its dashed boundary, then the solution above it.
 
 Use **Quadratic inequalities** to solve for x. For example, `S.quadratic("i2","Solve",{a:1,b:0,c:-4,inequality:"<="})` gives pupils the curve. The slide reveals roots then solution intervals. Both models accept `<`, `<=`, `>` and `>=`. Run `node scripts/worksheet.mjs inequalities` for a mixed sheet.
+
+### Overlapping inequalities
+
+Use **Overlapping inequalities** in the gallery, slide chooser or worksheet diagram menu. Build a slide with `S.region("r1","Where do all three hold?",{bounds:[{m:0,op:">=",k:0},{m:1,op:"<",k:3},{m:-1,op:"<=",k:3}]})`. Each boundary is y compared with mx + k. Use `m:"vertical"` for x compared with k. Choose two to four boundaries, integer gradients from −3 to 3 and constants from −5 to 5. Each click draws one boundary. The final click shows the common solution. Use `node scripts/worksheet.mjs regions` for four examples.

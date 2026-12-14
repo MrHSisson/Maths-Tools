@@ -1,3 +1,4 @@
+import {GraphGrid} from "./GraphGrid";
 import {symbols} from "./inequality";
 import {quadraticData,type Quadratic} from "./quadratic";
 
@@ -73,15 +74,7 @@ export function QuadraticGraph({model,stage,caption=false}:{model:Quadratic;stag
     role="img" aria-label={title+phases[Math.min(2,stage)]}
     fontSize="11" fill="#173452" textAnchor="middle">
     {caption && <text y="-9" x="180" fontSize={comparison?13:line?16:21} fontWeight="600">{title}</text>}
-    {Array.from({length:21},(_,i)=>i-10).map(n=><g key={n}>
-      <path d={`M36 ${y(n*yStep)}h288`} stroke={n?"#cad3dd":"#25374d"} strokeWidth={n ? .6 : 1.2}/>
-      {n%2===0 && <text x="29" textAnchor="end" y={y(n*yStep)+4}>{n*yStep}</text>}
-      {Math.abs(n)<=6 && <>
-        <path d={`M${x(n*xStep)} 20v220`} stroke={n?"#cad3dd":"#25374d"} strokeWidth={n ? .6 : 1.2}/>
-        <text x={x(n*xStep)} y="255">{n*xStep}</text>
-      </>}
-    </g>)}
-    <text x="337" y="133">x</text><text x="180" y="13">y</text>
+    <GraphGrid xStep={xStep} yStep={yStep}/>
     <svg x="36" y="20" width="288" height="220" viewBox="36 20 288 220" overflow="hidden">
       {region?.kind==="linear" && line && stage>=1 && <>
         {stage>=2 && <path d={`M36 ${y(line.k-line.m*bound)} L324 ${y(line.k+line.m*bound)} V${region.above?20:240} H36Z`}

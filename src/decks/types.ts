@@ -106,6 +106,7 @@ export type DeckElement = Box & (
   /** The site's ratio table as a slide piece. `fill` as a board (Filled in / Structure only / Blank); `staged` brings it in one row
    *  per click after the element's own click. `size` is the cell text size. */
   | { kind:"quadratic"; model:import("../shared/grapher/quadratic").Quadratic; staged?:boolean }
+  | { kind:"region"; model:import("../shared/grapher/region").Region; staged?:boolean }
   | { kind:"triangle"; model:import("../shared/geometry/angles").TriangleSpec; staged?:boolean }
   | { kind: "placeValue"; value:string; power:number; fill?:FillMode; staged?:boolean }
   | { kind: "ratioTable"; table: RatioTableSpec; fill?: FillMode; size?: number; fixed?: boolean; staged?: boolean }
