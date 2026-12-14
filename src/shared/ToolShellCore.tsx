@@ -964,10 +964,10 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   if (isNarrow && !(isTablet && narrowStarted && (mode === "whiteboard" || mode === "teach"))) return <>{faultNote}{renderNarrowShell()}</>;
 
   const subTabs = toolKeys.length > 1 && mode !== "teach" ? (
-    <div role="tablist" aria-label="Question type" className="flex flex-wrap gap-x-1 border-b border-slate-200 px-4 pt-1.5">
+    <div role="tablist" aria-label="Question type" className="mb-4 flex flex-wrap justify-center gap-2">
       {toolKeys.map(k => (
         <button key={k} role="tab" aria-selected={currentTool === k} onClick={() => { selectTool(k); }}
-          className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors ${currentTool === k ? "border-indigo-600 text-indigo-700" : "border-transparent text-slate-600 hover:text-slate-900"}`}>
+          className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${currentTool === k ? "bg-indigo-600 text-white shadow shadow-indigo-200" : "bg-white text-slate-800 shadow-sm ring-1 ring-slate-300 hover:bg-slate-50"}`}>
           {config.tools[k].name}
         </button>
       ))}
@@ -1004,6 +1004,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
               </div>
               <div className="justify-self-end">{renderMenu(false)}</div>
             </div>
+            {subTabs}
           </div>}
 
           {mode === "worksheet" && (
@@ -1018,7 +1019,6 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
                   headerSlot={advancedToggle}
                 />)
               : <>
-                  {subTabs && <div className="mb-4 overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-slate-300">{subTabs}</div>}
                   {renderControlBar()}
                   <div ref={worksheetWrapRef}>{renderWorksheet()}</div>
                 </>
@@ -1044,7 +1044,6 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
           )}
           {mode !== "worksheet" && mode !== "teach" && mode !== "depth" && (
             <div className="rounded-3xl bg-white shadow-lift ring-1 ring-slate-300 overflow-hidden">
-              {subTabs}
               <div className="border-b border-slate-200 flex-shrink-0">
                 {renderControlBar()}
               </div>
