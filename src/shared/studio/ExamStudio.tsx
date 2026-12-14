@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Check, Clock, Eye, EyeOff, ListOrdered, MoreHorizontal, RefreshCw } from "lucide-react";
 import type { DecisionProblem, ExamPart, SolveStep } from "../decision/types";
 import { InlineMath } from "../components/MathRenderer";
@@ -88,6 +88,13 @@ export function MoreMenu({ onShare, onPrint, children }: { onShare?: () => void;
   );
 }
 
+/** a window wide enough for the one-window stage (a laptop, a tablet held landscape): the real width, whatever "View as" says */
+const useWide = (): boolean => {
+  const [w, setW] = useState(() => typeof window !== "undefined" && window.innerWidth >= 1024);
+  useEffect(() => { const on = () => setW(window.innerWidth >= 1024); window.addEventListener("resize", on); return () => window.removeEventListener("resize", on); }, []);
+  return w;
+};
+
 // ── The question ───────────────────────────────────────────────────────────────────────────────
 export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condense, onPrint, onShare }: {
   problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; eyebrow: string;
@@ -105,6 +112,8 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
   const [working, setWorking] = useState<Record<number, boolean>>({});
   const [every, setEvery] = useState(false);
   const [projected, setProjected] = useState(false);
+  const wide = useWide();
+  const [sel, setSel] = useState(0);
   const revealed = open.filter(Boolean).length;
   const toggle = (i: number) => { setOpen((o) => o.map((v, k) => (k === i ? !v : v))); setWorking((w) => ({ ...w, [i]: false })); };
   const allOpen = revealed === parts.length;
@@ -163,6 +172,96 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
       </li>
     );
   };
+
+  // ── the one-window stage (laptop, tablet landscape): nothing scrolls the page. The question and its figure fill the left; the parts are tabs on the right, one at a time, and a revealed
+  //    answer that is drawn on the figure shows on the LEFT figure itself, so it never needs a second picture below.
+  if (wide) {
+    const p = parts[sel];
+    const rawSteps = p.working ?? [];
+    const wSteps = condense && !every ? condense(rawSteps) : rawSteps;
+    const hasModel = !p.onDiagram && p.model.length > 0;
+    const figStep = answerStepOf(p);
+    const canFold = !!condense && rawSteps.length !== condense(rawSteps).length;
+    return (
+      <div className={`${PAGE} flex h-screen flex-col overflow-hidden`}>
+        <header className="mx-auto flex w-full max-w-[1800px] shrink-0 items-center gap-4 px-4 pb-2 pt-3">
+          <button onClick={onMenu} className="text-xs font-medium text-slate-500 hover:text-slate-800">‹ Topics</button>
+          <div className="flex items-baseline gap-3">
+            <span className="text-xs font-semibold uppercase tracking-widest text-slate-500">{eyebrow}</span>
+            <h1 className="text-lg font-semibold tracking-tight">Exam question</h1>
+          </div>
+          <span className="ml-auto inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"><Clock size={14} /> about {exam.minutes} min · {exam.totalMarks} marks</span>
+          {(onShare || onPrint) && <MoreMenu onShare={onShare} onPrint={onPrint} />}
+          <button onClick={onNew} className="inline-flex h-9 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow shadow-indigo-300/60 hover:bg-indigo-700"><RefreshCw size={16} /> New question</button>
+        </header>
+
+        <main className="mx-auto grid min-h-0 w-full max-w-[1800px] flex-1 grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-4 px-4 pb-4">
+          <section className="relative flex min-h-0 flex-col rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-300">
+            <ProjectButton onClick={() => setProjected(true)} />
+            <div className="max-h-[38%] shrink-0 overflow-y-auto pr-10 text-base leading-relaxed text-slate-900">
+              {exam.intro.split("\n").map((ln, i) => <p key={i} className={ln.startsWith("$") ? "pl-4" : ""}><InlineMath text={ln} /></p>)}
+            </div>
+            <div className="mt-3 min-h-0 flex-1 overflow-auto rounded-xl bg-slate-50 p-2 ring-1 ring-slate-200">
+              <Figure problem={problem} shown={shown} step={open[sel] ? figStep : undefined} height={420} />
+            </div>
+            {open[sel] && figStep && <div className="mt-2 text-xs font-semibold text-indigo-700">Part {p.label.replace(/[()]/g, "")}: the answer is shown on the figure.</div>}
+          </section>
+
+          <section className="flex min-h-0 flex-col gap-3">
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              {parts.map((q, i) => (
+                <button key={i} onClick={() => setSel(i)} aria-pressed={sel === i}
+                  className={`inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-semibold ring-1 transition ${sel === i ? "bg-indigo-600 text-white ring-indigo-600 shadow" : "bg-white text-slate-700 ring-slate-300 hover:bg-slate-50"}`}>
+                  {open[i] && <Check size={14} />}{q.label}<span className={`text-xs font-medium ${sel === i ? "text-indigo-100" : "text-slate-400"}`}>{q.marks}</span>
+                </button>
+              ))}
+              <button onClick={() => { setOpen(parts.map(() => !allOpen)); setWorking({}); }} className="ml-auto text-xs font-semibold text-indigo-700 hover:underline">{allOpen ? "Hide all" : "Reveal all"}</button>
+            </div>
+
+            <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-300">
+              <div className="flex items-start gap-3">
+                <div className="min-w-0 flex-1 text-xl leading-snug text-slate-900"><InlineMath text={p.prompt} /></div>
+                <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">{p.marks} {p.marks === 1 ? "mark" : "marks"}</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button onClick={() => toggle(sel)} aria-expanded={open[sel]}
+                  className={`inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm font-semibold transition ${open[sel] ? "bg-slate-100 text-slate-700 hover:bg-slate-200" : "bg-indigo-600 text-white shadow shadow-indigo-200 hover:bg-indigo-700"}`}>
+                  {open[sel] ? <EyeOff size={16} /> : <Eye size={16} />} {open[sel] ? "Hide answer" : "Reveal answer"}
+                </button>
+                {wSteps.length > 0 && <button onClick={() => setWorking((w) => ({ ...w, [sel]: true }))} className="inline-flex h-9 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"><ListOrdered size={16} /> Show the working</button>}
+                {sel < parts.length - 1 && <button onClick={() => setSel(sel + 1)} className="ml-auto text-sm font-semibold text-indigo-700 hover:underline">Next part ›</button>}
+              </div>
+              {open[sel] && (
+                <div className={`rounded-xl ${A.soft} p-4 ring-1 ${A.ring} flex flex-col gap-3`}>
+                  {p.onDiagram
+                    ? <div className={`text-sm font-semibold ${A.text}`}>The answer is drawn on the figure.</div>
+                    : <div className="flex flex-col gap-1 text-lg leading-relaxed">{p.model.map((l, k) => <div key={k} style={{ whiteSpace: "pre-line" }}><InlineMath text={l} /></div>)}</div>}
+                  <div className="flex flex-col gap-1.5">
+                    <div className="text-xs font-semibold uppercase tracking-widest text-slate-500">Mark scheme</div>
+                    {p.scheme.map((m, j) => (
+                      <div key={j} className="flex items-start gap-2.5 rounded-lg bg-white px-3 py-1.5 shadow-sm">
+                        <span className="mt-0.5 shrink-0 rounded bg-slate-200 px-1.5 py-0.5 text-[11px] font-bold text-slate-700">{m.code}</span>
+                        <span className="text-sm leading-snug text-slate-700"><InlineMath text={m.text} /></span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
+        </main>
+
+        {projected && <ProjectCard label="Exam question" onClose={() => setProjected(false)}>
+          {exam.intro.split("\n").map((ln, i) => <p key={i} className={`mb-3 ${ln.startsWith("$") ? "pl-4" : ""}`}><InlineMath text={ln} /></p>)}
+          <div className="mt-6"><FigurePanel><Figure problem={problem} shown={shown} step={undefined} /></FigurePanel></div>
+        </ProjectCard>}
+        {working[sel] && wSteps.length > 0 && (
+          <WorkingPopup key={String(every)} problem={problem} shown={shown} title={`Working · part ${p.label.replace(/[()]/g, "")}`} prompt={p.prompt} steps={wSteps} model={hasModel ? p.model : null}
+            onClose={() => setWorking((w) => ({ ...w, [sel]: false }))} toggle={canFold ? { every, onToggle: () => setEvery((e) => !e) } : undefined} />
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className={PAGE}>

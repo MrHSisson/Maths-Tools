@@ -149,12 +149,12 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
       <main className="mx-auto max-w-5xl px-4 pt-4 pb-28">
         <button onClick={() => show(null, level, {}, null)} className="text-xs font-medium text-slate-500 hover:text-slate-800">‹ Topics</button>
         <header className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-2xl bg-white px-5 py-4 shadow-md ring-1 ring-slate-300">
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1 basis-72">
             <div className="text-xs font-semibold uppercase tracking-widest text-slate-400">{config.pageTitle}</div>
             <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{tool.label}</h1>
             {levelCount > 1 && labelList(sub)[level - 1] && <div className="mt-0.5 text-sm text-slate-500">{labelList(sub)[level - 1]}</div>}
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap">
             {levelCount > 1 && (
               <div className="inline-flex items-center gap-1">
                 <div className="inline-flex rounded-full bg-slate-200 p-1">
