@@ -77,7 +77,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
   const diagram = !!(problem.gx || (problem.mech?.scene && !mechStatic) || problem.network || problem.flow || problem.cpa || steps.some((x) => x.gxView || x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="relative flex w-full flex-col bg-white sm:h-[96vh] sm:max-w-none sm:rounded-2xl sm:shadow-2xl">
+      <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="relative flex w-full flex-col bg-white sm:h-[96vh] sm:max-w-none sm:rounded-2xl sm:shadow-2xl [&_.step-badge]:!hidden" style={{ "--new-ink": "#0f172a" } as CSSProperties}>
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
           <div className="min-w-0 flex-1 text-sm font-semibold">{title}</div>
           {!phone && <button onClick={() => setQPop(true)} className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"><FileText size={14} /> Question</button>}

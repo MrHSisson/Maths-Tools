@@ -64,6 +64,7 @@ Notes: Maths Tools — Build Log (agent:claude-code)
 - Mechanics working pop-up (laptop) is Canvas and Reasons: the diagram, when it does not change, sits above the reasons on the right and the working fills the canvas; a Build Diagram question keeps the picture panel.
 - The working pop-up's right column is 42% wide and a static mechanics picture there opens large in a pop-up when pressed.
 - Mechanics working canvas uses the shared working page (heading, centred column, newest in blue) like every canvas tool; the enlarge button sits on the corner border of the picture panel; Decision and Mechanics hub cards are the same height.
+- Studio working pop-up canvases show no blue 'current line' and no step number badges, as on the phone (the old shell keeps them).
 
 ## 2026-12-13 — Studio Lab: a fresh template for exam questions, outside the Decision shell
 

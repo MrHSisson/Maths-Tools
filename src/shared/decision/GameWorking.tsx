@@ -12,7 +12,7 @@ import type { DecisionProblem, SolveStep } from "./types";
 // above it and the working lines below, the newest step's lines in blue. The page never scrolls: it shrinks to the panel it sits in.
 
 const INK = "#0f172a";
-const NEW = "#1d4ed8";
+const NEW = "var(--new-ink, #1d4ed8)";   // the Studio working pop-up sets --new-ink to the ordinary ink: no blue "current line"
 const useIso = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 const label: CSSProperties = { fontSize: 11, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "#64748b", marginBottom: 4 };
 

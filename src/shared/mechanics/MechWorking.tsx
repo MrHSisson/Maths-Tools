@@ -7,7 +7,7 @@ import MechDiagram, { MechPicture } from "./MechDiagram";
 import type { MechProblemData, MechViewState } from "./problem";
 
 const INK = "#0f172a";
-const NEW = "#1d4ed8";
+const NEW = "var(--new-ink, #1d4ed8)";   // the Studio working pop-up sets --new-ink to the ordinary ink: no blue "current line"
 const GIVEN = "#475569";
 
 const tex = (s: string): string => {

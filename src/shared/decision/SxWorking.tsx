@@ -11,7 +11,7 @@ import WorkingPage, { Newest } from "./WorkingPage";
 // so the layout holds on every screen.
 
 const INK = "#0f172a";
-const NEW = "#1d4ed8";
+const NEW = "var(--new-ink, #1d4ed8)";   // the Studio working pop-up sets --new-ink to the ordinary ink: no blue "current line"
 const GIVEN = "#475569";
 
 function Tex({ t }: { t: string }) {
@@ -99,7 +99,7 @@ export default function SxCanvas({ p, step }: { p: DecisionProblem; step: SolveS
         if (!blocksOf(st).length) return null;   // a step that only says something (the list beside it says it) adds nothing to draw
         const body = (
           <div style={{ display: "flex", gap: "0.7em", alignItems: "flex-start" }}>
-            <span style={{ flex: "0 0 auto", width: "1.5em", height: "1.5em", marginTop: "0.15em", borderRadius: "50%", background: newest ? NEW : "#e2e8f0", color: newest ? "#fff" : GIVEN, fontSize: "0.62em", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</span>
+            <span className="step-badge" style={{ flex: "0 0 auto", width: "1.5em", height: "1.5em", marginTop: "0.15em", borderRadius: "50%", background: newest ? NEW : "#e2e8f0", color: newest ? "#fff" : GIVEN, fontSize: "0.62em", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</span>
             <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: "0.5em" }}>{blocksOf(st).map((b, j) => <PageBlock key={j} b={b} fresh={newest} span={span} />)}</div>
           </div>
         );
