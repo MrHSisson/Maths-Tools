@@ -67,7 +67,6 @@ export interface QuestionExtras {
   _wh?: unknown;
   _grid?: unknown;
   _table?: unknown;
-  _matrix?: unknown;
   _graph?: unknown;
   _solLines?: unknown;
   _gN?: unknown;

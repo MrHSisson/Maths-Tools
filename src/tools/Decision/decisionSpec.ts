@@ -103,7 +103,7 @@ export const DECISION_CHAPTERS: DecisionChapter[] = [
     ],
   },
   {
-    id: "DF", name: "Game theory", toolIds: ["mixed-strategies"],
+    id: "DF", name: "Game theory", toolIds: ["game-payoffs", "game-playsafe", "game-dominance", "game-mixed", "game-lp"],
     resources: [aqa("D2", "D2 Game Theory"), aqa("D2", "D2 Game Theory MS"), edx("D2", "D2 Game Theory")],
     statements: [
       st("DF1", "Understand, interpret and construct pay-off matrices.", true, ["D2"], "supported"),
@@ -186,7 +186,12 @@ export const DECISION_PAIRINGS: Record<string, SubToolRef[]> = {
   DD3: [plain("lp-simplex", "setup", "Set up the tableau", false), plain("lp-simplex", "solve", "Solve a problem", false), plain("lp-simplex", "forms", "Non-standard problems", false), plain("lp-simplex", "practical", "Is it practical?", false)],
   DD4: [plain("lp-simplex", "interpret", "Read a tableau", false)],
   // DF: game theory
-  DF5: [plain("mixed-strategies", "mixed", "Mixed Strategies", true)],
+  DF1: [plain("game-payoffs", "gtRead", "Read a table", true), plain("game-payoffs", "gtBuild", "Build a table", true)],
+  DF2: [plain("game-playsafe", "gtPlaySafe", "Play-safe strategies", true), plain("game-playsafe", "gtStable", "Stable or not", true)],
+  DF3: [plain("game-playsafe", "gtStable", "Stable or not", true)],
+  DF4: [plain("game-dominance", "gtFind", "Find dominated lines", true), plain("game-dominance", "gtReduce", "Reduce a game", true), plain("game-dominance", "gtRange", "Range of values", true)],
+  DF5: [plain("game-mixed", "gtMix2", "Solve a 2×2 game", true), plain("game-mixed", "gtMixGraph", "Solve from the graph", true), plain("game-mixed", "gtMixReduce", "Reduce, then solve", true)],
+  DF6: [plain("game-lp", "gtLpShift", "Add a constant", true), plain("game-lp", "gtLpFormulate", "Formulate", true), plain("game-lp", "gtLpTableau", "Slack equations and tableau", true), plain("game-lp", "gtLpRead", "Read a final tableau", true)],
   DE1: [cpa("network", "Network from a table", "as"), cpa("table", "Table from a network", "as")],
   // DE2 asks for earliest and latest times: Forward pass is the earliest, Backward pass the latest (Missing time uses both)
   DE2: [cpa("forward", "Forward pass", "as"), cpa("backward", "Backward pass", "as"), cpa("unknown", "Missing time", "as")],

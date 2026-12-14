@@ -13,6 +13,7 @@ import type { FlowProblemData, FlowViewState } from "./flow";
 import type { CpaProblemData, CpaViewState, GanttViewState, HistViewState } from "./cpa";
 import type { CpaSheetInput } from "./printCpa";
 import type { DimProblemData } from "./dimGen";
+import type { GameProblemData, GameViewState } from "./gameTypes";
 import type { LpProblemData } from "./lpGen";
 import type { SxData } from "./lpSimplexGen";
 import type { GxData } from "./lpGraphGen";
@@ -120,6 +121,8 @@ export interface DecisionProblem {
   exam?: ExamData;
   /** Dimensional Analysis (Further Mechanics MA): the dimension question's rows and answer, drawn as the written working through `renderCanvas` */
   dim?: DimProblemData;
+  /** Game Theory: the pay-off table and what the question asks, drawn as a table with the written working through `renderCanvas` */
+  game?: GameProblemData;
   /** Further Mechanics (Work Done…): the scene, givens, working and answer, drawn through `renderCanvas` */
   mech?: MechProblemData;
   /** Linear Programming (Formulating): the situation, the constraint and what its working needs, drawn as the written working through `renderCanvas` */
@@ -162,7 +165,7 @@ export interface ExamPart {
   /** the answer is drawn on the picture (the blank figure the question gives, filled in): `model` is then empty and `view` is the filled-in figure. A print sheet draws the blank figure (`ExamData.blank`) under the question. */
   onDiagram?: boolean;
   /** what kind of part this is, for printing: the potentials / flow augmentation parts share a blank network the student works on; adding a supersource / supersink comes first */
-  role?: "potentials" | "augment" | "superAdd";
+  role?: "potentials" | "augment" | "superAdd" | "graph" | "tableau";
   /** the step-by-step working, from the same solver as the skill question of this kind (so it cannot drift from the skills tabs); the (?) plays it like Worked Example. Parts with no matching skill keep `explain`. */
   working?: SolveStep[];
   explain?: string[]; // how to get there, a line each (shown only when the student presses the (?) beside the answer)
@@ -185,6 +188,8 @@ export interface ExamData {
   parts: ExamPart[];
   totalMarks: number;
   minutes: number; // suggested time
+  /** the figure shown at the question on screen is not printed on the paper: the paper gives the blank figure with the part that is drawn on it (a graph's axes) */
+  screenFigureOnly?: boolean;
 }
 
 // ── One beat of an algorithm walkthrough — the crux primitive ───────────────
@@ -229,6 +234,7 @@ export interface SolveStep {
   histView?: HistViewState; // Critical Path Analysis: which blocks of the resource histogram are drawn this beat
   ganttView?: GanttViewState; // Critical Path Analysis: which bars and floats of the cascade chart are drawn this beat
   dimView?: DimViewState; // Dimensional Analysis: the written working so far
+  gameView?: GameViewState; // Game Theory: the pay-off table so far and the working
   mechView?: MechViewState; // Further Mechanics: the diagram and written working so far
   lpView?: LpViewState; // Linear Programming: the written working so far
   sxView?: SxViewState; // The Simplex Algorithm: the working so far, with its tableau

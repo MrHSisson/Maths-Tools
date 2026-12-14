@@ -26,7 +26,7 @@ Everything is in the shared `WorkedExampleSteps` — a tool only supplies per-st
 | Flavour | Left list | Tool supplies | References |
 |---|---|---|---|
 | **Caption-only** (default) | each step's caption (`step.plain`) on a numbered timeline; the answer is a green **A** line (no box, no outline) | steps whose snapshot IS the working: `pvStep` + `placeValueStepVisual`; `rStepBuild` + `ratioTableStepVisual` (one ratio table growing a row per step); bar steps | `DecimalAddSub`, `PowersOfTen`, `SpeedDistanceTime`, `RatioSharingTool` |
-| **Keep working** (`stepVisualKeepsWorking`) | flat numbered rows (same spine as the captions, no backing cards) carrying each step's own label and maths; picture sits beside them | steps stamped with the picture state | `EquationsOfLines`, `NonLinearSimEq`, `MixedStrategies` (graph) |
+| **Keep working** (`stepVisualKeepsWorking`) | flat numbered rows (same spine as the captions, no backing cards) carrying each step's own label and maths; picture sits beside them | steps stamped with the picture state | `EquationsOfLines`, `NonLinearSimEq`, `GameMixed` (graph) |
 | **Picture on top** (`stepVisualPlacement="top"`) | as above, picture full width above | a wide short picture | `IntegerAddSub`, `Rounding` (number line) |
 
 **Step-by-step graph builds.** `SmartGrapher` takes a `step` prop: any series / FOI (`config.fois`) / guide / region

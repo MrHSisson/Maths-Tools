@@ -19,6 +19,10 @@ function Tex({ t }: { t: string }) {
   try { html = katex.renderToString(t, { throwOnError: false, output: "html", displayMode: false }); } catch { html = t; }
   return <span dangerouslySetInnerHTML={{ __html: html }} />;
 }
+/** a column heading that may be plain words ("Row operations") or maths: plain words are set as text, not as italic maths */
+function Head({ t }: { t: string }) {
+  return /[\\^_{}$]/.test(t) ? <Tex t={t} /> : <span>{t}</span>;
+}
 function Prose({ text }: { text: string }) {
   return <>{text.split(/(\$[^$]+\$)/g).map((part, i) => (i % 2 === 1 ? <Tex key={i} t={part.slice(1, -1)} /> : <span key={i}>{part}</span>))}</>;
 }
@@ -48,7 +52,7 @@ function Tableau({ b, colour, size = "0.85em", hang = false }: { b: SxTabView; c
         <tr style={{ borderBottom: `2px solid ${colour}` }}>
           {b.label && <th style={{ ...cell, fontSize: "0.7em", color: GIVEN, textAlign: "left" }}>{b.labelHead}</th>}
           {b.head.map((h, j) => <th key={j} style={{ ...cell, fontWeight: 600, borderLeft: ruled(j) ? `2px solid ${colour}` : undefined, background: b.hi === j || b.pivot?.[1] === j ? "#fef9c3" : undefined }}>{h ? <Tex t={h} /> : null}</th>)}
-          {b.ops && (hang ? hung("th", b.opsHead ? <Tex t={b.opsHead} /> : null, { fontSize: "0.7em", color: GIVEN }) : <th style={{ ...cell, fontSize: "0.7em", color: GIVEN, textAlign: "left", paddingLeft: "1em" }}>{b.opsHead ? <Tex t={b.opsHead} /> : null}</th>)}
+          {b.ops && (hang ? hung("th", b.opsHead ? <Head t={b.opsHead} /> : null, { fontSize: "0.7em", color: GIVEN }) : <th style={{ ...cell, fontSize: "0.7em", color: GIVEN, textAlign: "left", paddingLeft: "1em" }}>{b.opsHead ? <Head t={b.opsHead} /> : null}</th>)}
         </tr>
       </thead>
       <tbody>
@@ -133,6 +137,21 @@ function FitTab({ b, fresh, span, base = 0.85 }: { b: SxTabView; fresh: boolean;
 /** a block on the open page: a tableau fits the column (centred, the same size and left edge as every other tableau), a run of lines is left-aligned */
 function PageBlock({ b, fresh, span }: { b: SxBlock; fresh: boolean; span: number }) {
   return b.k === "tab" ? <FitTab b={b} fresh={fresh} span={span} /> : <Block b={b} fresh={fresh} />;
+}
+
+/** blocks drawn on their own, centred, at the size of the widest tableau, with none of the working page's heading or numbered steps (an exam answer drawn on the figure, or the blank tableau a paper gives) */
+export function SxBlocksOnly({ blocks }: { blocks: SxBlock[] }) {
+  const span = tabSpan(blocks);
+  return (
+    <div style={{ containerType: "inline-size", height: "100%", display: "flex", alignItems: "center" }}>
+      <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: "0.9em", padding: 12, fontSize: "clamp(16px, 2.6cqw, 26px)", color: INK }}>{blocks.map((b, i) => <PageBlock key={i} b={b} fresh={false} span={span} />)}</div>
+    </div>
+  );
+}
+
+/** one tableau on its own, sized to the width it is given (a game question's tableau, drawn under its pay-off table) */
+export function SxTabFit({ b, fresh }: { b: SxTabView; fresh: boolean }) {
+  return <FitTab b={b} fresh={fresh} span={tabSpan([b])} />;
 }
 
 /** the tableau (or table of data) a question gives, for the question stage: flowing content sized to fit, never a scrolling box */

@@ -157,7 +157,7 @@ const legacyPathways: Record<string, string> = {
 /** Old pathway tasks that are about one tool: they move onto that tool's card, not the playbook card. */
 const legacyTaskHomes: Record<string, string> = {
   "admin-import:decision-exams:critical-path": "cpa-exam",
-  "admin-import:decision-exams:mixed": "mixed-strategies",
+  "admin-import:decision-exams:mixed": "game-mixed",
   "admin-import:practice-depth:banks": "subtool:rounding:sf",
 };
 

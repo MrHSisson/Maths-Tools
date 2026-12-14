@@ -1,6 +1,6 @@
 # Exam-style questions
 - **Stage:** developing
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-13
 
 ## Intention
 Every tool that is ready for exams should offer real exam-style questions: a chain of parts with marks, a model answer, a mark scheme and a picture for each part. This playbook is where we say what that means across the site.
@@ -11,6 +11,8 @@ Every tool that is ready for exams should offer real exam-style questions: a cha
 - Every exam question is based on real past-paper questions, tagged in `specs/corpus/`.
 - A checker re-works every answer before a tool goes live.
 - Printing is by hand-picked questions only. There is no random worksheet of exam questions.
+- Every exam question page has one look on every screen size. A page does not tweak its own layout, type sizes or figure style.
+- Tools build the skills and the hard steps; exam questions link those skills together, with small adaptations, so we do not try to cover every way an exam could word a question.
 
 ## Routines
 **Building exam questions for a tool** (a first draft: Harry to correct)
@@ -21,11 +23,13 @@ Every tool that is ready for exams should offer real exam-style questions: a cha
 
 ## Where to read more
 - `docs/architecture/DECISION_SHELL_PLAN.md`
-- `specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`
+- `specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`, `specs/linear-programming-exam-questions.md`
 
 ## For agents
 - Network Flows has the full pattern (parts library, recipes, Explain and justify, two-figure questions).
 - Critical Path has 11 exam chains but is not yet on the parts and recipes pattern; its exam page is `/cpa-exam`, a thin page over those chains, meant to grow into a whole-paper tool.
+- Linear Programming: slice 1 is built (Formulate, Draw and solve, Minimise by simplex) on `/lp-exam`, hidden until Harry reviews it; slices 2 to 4 are planned. `specs/linear-programming-exam-questions.md` holds the plan, what was built and what comes next; it follows the current specification first.
+- **Open: one look for every exam page (decided as a goal 2026-12-13, to do after the branches are merged).** The exam pages were tweaked page by page, so phone, tablet and laptop differ and the pages differ from each other. The list of eleven differences to settle, and the shared files involved, is `specs/linear-programming-exam-questions.md`, "What comes next", sections 2 and 3. Its card in the Project plan is under this playbook's Actions.
 - Minimum Spanning Tree is live as skill practice only. Travelling Salesperson, Route Inspection and Mixed Strategies are dev-gated with no exam chains.
 - DecisionShell uses single-question practice and hand-selected basket printing only (2026-11-16).
 - After those: Dijkstra, Route Inspection extras, best lower bound over every vertex for TSP.
