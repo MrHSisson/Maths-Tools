@@ -29,32 +29,44 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
   const step = Math.min(reach, Math.max(0, steps.length - 1));
   const figStep = steps[step];
   return (
-    <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-6" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="flex w-full flex-col bg-white sm:h-[90vh] sm:max-w-6xl sm:rounded-2xl sm:shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3" onClick={onClose}>
+      <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="flex w-full flex-col bg-white sm:h-[96vh] sm:max-w-none sm:rounded-2xl sm:shadow-2xl">
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
           <div className="min-w-0 flex-1 text-sm font-semibold">{title}</div>
           {toggle && <button onClick={toggle.onToggle} className="text-xs font-semibold text-indigo-700 hover:underline">{toggle.every ? "Key steps" : "Every step"}</button>}
           <button onClick={onClose} aria-label="Close the working" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={20} /></button>
         </div>
-        <div className="border-b border-slate-100">
+        {phone && (
+          <div className="border-b border-slate-100">
           <button onClick={() => setQOpen((o) => !o)} aria-expanded={qOpen} className="flex w-full items-start gap-2 px-4 py-2 text-left">
             <span className={`min-w-0 flex-1 text-[13px] leading-snug text-slate-600 ${qOpen ? "" : "truncate"}`}>{qOpen ? null : <span className="font-semibold text-slate-800">Question · </span>}{qOpen ? null : <InlineMath text={prompt.replace(/\n+/g, " ")} />}{qOpen && <span className="font-semibold text-slate-800">Question</span>}</span>
             <ChevronDown size={16} className={`mt-0.5 shrink-0 text-slate-400 transition ${qOpen ? "rotate-180" : ""}`} />
           </button>
           {qOpen && <div className="max-h-[38vh] overflow-y-auto px-4 pb-2.5"><QuestionText prompt={prompt} size="text-[13px] sm:text-sm" compact /></div>}
         </div>
+        )}
         {phone ? (
           /* phone: no split, small type; the graph is pinned and each finished step folds to one line */
           <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} />
         ) : (
           <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-            {figStep && <div className="max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:w-[58%] lg:border-b-0 lg:border-r"><Figure problem={problem} shown={shown} step={figStep} height={420} fill /></div>}
-            <div className="relative min-h-0 min-w-0 flex-1"><div className="absolute inset-0">
-              <StepCascade steps={steps} idx={step} answer={model && reach >= steps.length ? model.join("\n") : null} all={false} big />
-            </div></div>
+            {figStep && <div className="max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:w-[62%] lg:border-b-0 lg:border-r"><Figure problem={problem} shown={shown} step={figStep} height={420} fill /></div>}
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+              {/* the question stays in view above the steps: whole, foldable, never a strip across the top */}
+              <div className="shrink-0 border-b border-slate-200 bg-slate-50">
+                <button onClick={() => setQOpen((o) => !o)} aria-expanded={qOpen} className="flex w-full items-center justify-between gap-2 px-4 py-2 text-left">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Question</span>
+                  <ChevronDown size={16} className={`text-slate-400 transition ${qOpen ? "rotate-180" : ""}`} />
+                </button>
+                {qOpen && <div className="max-h-[32vh] overflow-y-auto px-4 pb-3"><QuestionText prompt={prompt} size="text-sm" compact /></div>}
+              </div>
+              <div className="relative min-h-0 flex-1"><div className="absolute inset-0">
+                <StepCascade steps={steps} idx={step} answer={model && reach >= steps.length ? model.join("\n") : null} all={false} big />
+              </div></div>
+            </div>
           </div>
         )}
-        <div className="flex items-center justify-between gap-3 border-t border-slate-200 px-4 py-3">
+        <div className="flex items-center justify-between gap-3 border-t border-slate-200 px-4 py-3 sm:pr-20">
           <button onClick={() => setAt(Math.max(0, reach - 1))} disabled={reach === 0} className="h-10 rounded-full px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 disabled:opacity-30">‹ Back</button>
           <span className="text-xs font-semibold text-slate-400">Step {reach + 1} of {beats}</span>
           <button onClick={() => (reach >= beats - 1 ? onClose() : setAt(reach + 1))} className="h-10 rounded-full bg-indigo-600 px-5 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700">{reach >= beats - 1 ? "Done" : "Next step ›"}</button>

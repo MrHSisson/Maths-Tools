@@ -5,6 +5,7 @@ import { holds, levelOption, offeredAt, optionValue, resolvedOptions } from "../
 import { generateFromSeed, generateSeeded, replaySeeded } from "../seededGenerate";
 import { extras } from "../questionExtras";
 import { InlineMath } from "../components/MathRenderer";
+import { LevelInfoButton, LevelInfoDialog } from "../components/LevelInfoDialog";
 import { OptionGrid, QOTabs, QO_TABS_ABOVE } from "../components/QOPopovers";
 import type { QOTab } from "../types";
 import { MoreMenu, StudioMenu, type StudioTopic } from "./ExamStudio";
@@ -30,7 +31,6 @@ const seedOf = (p: DecisionProblem): number | undefined => { const s = extras(p)
 export default function StudioSkill({ generate, solve, renderCanvas, config, condense }: DecisionShellProps & { condense?: (steps: SolveStep[], problem: DecisionProblem, subTool: string) => SolveStep[] }) {
   const groups: ShellOption[] = config.options ?? [];
   const tools = config.subTools?.length ? config.subTools : [{ key: "", label: config.pageTitle, blurb: config.purpose, levels: config.levels }];
-  const maxLevels = Math.max(config.levels ?? 1, ...tools.map((t) => t.levels ?? 0));
   const levelsOf = (sub: string) => tools.find((t) => t.key === sub)?.levels ?? config.levels ?? 1;
   const labelList = (sub: string): string[] => (Array.isArray(config.levelLabels) ? config.levelLabels : config.levelLabels?.[sub] ?? config.levelLabels?.default ?? []);
 
@@ -53,6 +53,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const [chosen, setChosen] = useState<Chosen>(start0?.chosen ?? {});
   const [problem, setProblem] = useState<DecisionProblem | null>(start0?.problem ?? null);
   const [optsOpen, setOptsOpen] = useState(false);   // the Customise sheet
+  const [levelInfoOpen, setLevelInfoOpen] = useState(false);
   const [pending, setPending] = useState(false);     // a choice was made that waits for the next question
   const [infoFor, setInfoFor] = useState<string | null>(null);
   const [tabPicked, setTabPicked] = useState<QOTab | null>(null);
@@ -71,10 +72,9 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const show = (s: string | null, lv: number, ch: Chosen, p: DecisionProblem | null) => { setPending(false); setSub(s); setLevel(lv); setChosen(ch); setProblem(p); setAnswer(false); setWorking(false); setProjected(false); setUrl(s, lv, ch, p); };
 
   const topics: StudioTopic[] = tools.map((t) => ({ key: t.key, label: t.label, blurb: t.blurb ?? "" }));
-  const levelLabels = Array.from({ length: maxLevels }, (_, i) => ({ label: `Level ${i + 1}`, hint: labelList(sub ?? tools[0].key)[i] ?? "" }));
 
   if (sub === null || !problem) {
-    return <StudioMenu eyebrow={config.pageTitle} title={config.instruction ? `${config.instruction}s` : "Questions"} topics={topics} levels={levelLabels} level={level} onLevel={setLevel}
+    return <StudioMenu eyebrow={config.pageTitle} title={config.instruction ? `${config.instruction}s` : "Questions"} topics={topics} levels={[]} level={level} onLevel={setLevel}
       onStart={(key) => { const lv = Math.min(level, levelsOf(key)); show(key, lv, {}, make(key, lv, {})); }} onBack={() => { window.location.href = "/"; }} />;
   }
 
@@ -145,32 +145,35 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50/70 text-slate-900">
+    <div className="min-h-screen bg-gradient-to-b from-slate-200 to-slate-300/60 text-slate-900">
       <main className="mx-auto max-w-5xl px-4 pt-4 pb-28">
         <button onClick={() => show(null, level, {}, null)} className="text-xs font-medium text-slate-500 hover:text-slate-800">‹ Topics</button>
-        <div className="mt-2 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-          <div>
+        <header className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-2xl bg-white px-5 py-4 shadow-md ring-1 ring-slate-300">
+          <div className="min-w-0">
             <div className="text-xs font-semibold uppercase tracking-widest text-slate-400">{config.pageTitle}</div>
             <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{tool.label}</h1>
+            {levelCount > 1 && labelList(sub)[level - 1] && <div className="mt-0.5 text-sm text-slate-500">{labelList(sub)[level - 1]}</div>}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {levelCount > 1 && (
-              <div className="inline-flex rounded-full bg-slate-200/70 p-1">
-                {Array.from({ length: levelCount }, (_, i) => (
-                  <button key={i} onClick={() => show(sub, i + 1, {}, make(sub, i + 1, {}))} title={labelList(sub)[i]} aria-pressed={level === i + 1}
-                    className={`rounded-full px-3 py-1 text-xs font-semibold transition ${level === i + 1 ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>Level {i + 1}</button>
-                ))}
+              <div className="inline-flex items-center gap-1">
+                <div className="inline-flex rounded-full bg-slate-200 p-1">
+                  {Array.from({ length: levelCount }, (_, i) => (
+                    <button key={i} onClick={() => show(sub, i + 1, {}, make(sub, i + 1, {}))} title={labelList(sub)[i]} aria-pressed={level === i + 1}
+                      className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold transition ${level === i + 1 ? "bg-indigo-600 text-white shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>Level {i + 1}</button>
+                  ))}
+                </div>
+                {config.levelInfo && labelList(sub).length > 0 && <LevelInfoButton onClick={() => setLevelInfoOpen(true)} />}
               </div>
             )}
-            {offered.length > 0 && <button onClick={() => setOptsOpen(true)} className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white px-3 text-xs font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"><SlidersHorizontal size={14} /> Question options</button>}
+            {offered.length > 0 && <button onClick={() => setOptsOpen(true)} className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3 text-xs font-semibold text-slate-700 ring-1 ring-slate-400 hover:bg-slate-50"><SlidersHorizontal size={14} /> Question options</button>}
             <MoreMenu onShare={() => { void navigator.clipboard?.writeText(window.location.href); }} />
           </div>
-        </div>
-        {levelCount > 1 && labelList(sub)[level - 1] && <div className="mt-1.5 text-xs text-slate-500">{labelList(sub)[level - 1]}</div>}
+        </header>
 
         <div className="mt-4">
           <div className="min-w-0">
-            <section className="relative rounded-2xl bg-white p-5 shadow-lg shadow-indigo-100/60 ring-1 ring-slate-100">
+            <section className="relative rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-300">
               <ProjectButton onClick={() => setProjected(true)} />
               <QuestionText prompt={problem.prompt} size="text-base sm:text-lg" compact />
               {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}
@@ -191,6 +194,10 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
       </ProjectCard>}
 
       {sheet}
+
+      {levelInfoOpen && <LevelInfoDialog title={tool.label} labels={labelList(sub).slice(0, levelCount)} level={level} onClose={() => setLevelInfoOpen(false)} onPickLevel={(i) => { setLevelInfoOpen(false); show(sub, i + 1, {}, make(sub, i + 1, {})); }}
+        optionsAt={(i) => groups.filter((o, k) => groups.findIndex((g) => g.key === o.key) === k && offeredAt(o, i + 1, sub)).map((o) => levelOption(o, i + 1)).filter((o) => o.choices.length > 1)
+          .map((o) => { const on = optionValue(o, undefined, i + 1, sub).split(","); return { title: o.label, info: o.info, items: o.choices.map((c) => ({ label: c.label, on: on.includes(c.value) })) }; })} />}
 
       {working && <WorkingPopup key={String(every)} problem={problem} shown={shown} title="Working" prompt={problem.prompt} steps={wSteps} model={null} onClose={() => setWorking(false)}
         toggle={folded.length !== steps.length ? { every, onToggle: () => setEvery((e) => !e) } : undefined} />}

@@ -19,7 +19,7 @@ import WorkingPopup from "./WorkingPopup";
 
 // one accent for everything: colour is not used to tell the parts apart
 const A = { soft: "bg-indigo-50/70", ring: "ring-indigo-200", text: "text-indigo-700" };
-const PAGE = "min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50/70 text-slate-900";
+const PAGE = "min-h-screen bg-gradient-to-b from-slate-200 to-slate-300/60 text-slate-900";
 const viewStep = (view: unknown): SolveStep => ({ caption: "", edgeStates: {}, flowView: view as SolveStep["flowView"] });
 const answerStepOf = (p: ExamPart): SolveStep | undefined => p.stepView ?? (p.view ? viewStep(p.view) : undefined);
 
@@ -47,7 +47,7 @@ export function StudioMenu({ eyebrow, title, topics, levels, level, onLevel, onS
         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {topics.map((t) => (
             <button key={t.key} onClick={() => onStart(t.key)}
-              className="group text-left rounded-2xl bg-white p-5 shadow-lg shadow-slate-200/70 ring-1 ring-slate-100 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-100">
+              className="group text-left rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-300 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-100">
               <div className="text-lg font-semibold tracking-tight">{t.label}</div>
               <div className="mt-1 text-sm text-slate-500 leading-snug">{t.blurb}</div>
               <div className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-indigo-700">Start <span className="transition group-hover:translate-x-1" aria-hidden>›</span></div>
@@ -117,7 +117,7 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
     const figStep = answerStepOf(p);
     return (
       <li key={i}>
-        <div className={`rounded-2xl bg-white shadow-md shadow-slate-200/70 ring-1 transition ${open[i] ? `${a.ring} shadow-lg shadow-indigo-100/70` : "ring-slate-100"}`}>
+        <div className={`rounded-2xl bg-white shadow-md shadow-slate-200/70 ring-1 transition ${open[i] ? `${a.ring} shadow-lg shadow-indigo-100/70` : "ring-slate-300"}`}>
           <div className="flex items-start gap-3 px-5 pt-4 pb-2.5">
             <span className={`shrink-0 text-sm font-semibold ${open[i] ? a.text : "text-slate-400"} pt-0.5`}>{open[i] ? <Check size={16} /> : p.label}</span>
             <div className="flex-1 min-w-0 text-[17px] leading-relaxed text-slate-900"><InlineMath text={p.prompt} /></div>
@@ -181,7 +181,7 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
 
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2 [&>*]:min-w-0 items-start">
           {/* the hero: the problem and its figure */}
-          <section className="relative rounded-2xl bg-white p-5 shadow-lg shadow-indigo-100/60 ring-1 ring-slate-100 lg:sticky lg:top-4">
+          <section className="relative rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-300 lg:sticky lg:top-4">
             <ProjectButton onClick={() => setProjected(true)} />
             <div className="text-base leading-relaxed text-slate-900">
               {exam.intro.split("\n").map((ln, i) => <p key={i} className={ln.startsWith("$") ? "pl-4" : ""}><InlineMath text={ln} /></p>)}
