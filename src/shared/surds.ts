@@ -1,4 +1,4 @@
-import { gcd } from "./math";
+import { gcd } from "./math.ts";
 // ═══════════════════════════════════════════════════════════════════════════════
 // SURDS — pure computation.
 //

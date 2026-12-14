@@ -32,7 +32,7 @@ Use the same model and renderer across tools, decks and worksheets. `src/shared/
 
 | Family | Supported today | Next gap |
 |---|---|---|
-| Quadratic graphs | Grapher Lab calculations, staged slides, printable sketches and gallery controls | Independent axis bounds and inequality shading |
+| Quadratic graphs | Grapher Lab calculations, staged slides, printable sketches and gallery controls | Independent axis bounds and multiple boundaries |
 | Triangle angles | Shared drawing for tool, slides and print. Interior, isosceles and exterior problems. | Side lengths and dimensions |
 | Sharing bars | Tool and deck use the same working steps. Studio uses the final rows to draw structure and answers. | Independent editing of imported names and values |
 | Ratio tables | Shared tool, deck and Studio renderer | Studio supports a two-column integer scale, without animated arrows |
@@ -90,3 +90,9 @@ For **Graph intersections**, use `S.quadratic("q2","Where do the graphs meet?",{
 Optional `xStep` (0.5, 1, 2) and `yStep` (0.5, 1, 2, 5) set units per grid square. Both default to 1. The frame expands to retain all key points.
 
 For **Graph transformations**, use `S.quadratic("q3","Where does the turning point move?",{a:1,b:0,c:0,transform:{h:2,k:-3,scale:1}})`. This plots the original quadratic f as a dashed curve and reveals the new turning point before the solid curve y = scale × f(x − h) + k. Integer h ranges from −4 to 4 and k from −5 to 5. The vertical factor can be −2, −1, 0.5, 1 or 2. Choose either a transformation or an intersecting line. Use `node scripts/worksheet.mjs transformations` for four examples.
+
+### Inequalities
+
+Use **Linear inequalities** to shade a half-plane. For example, `S.quadratic("i1","Shade the region",{a:1,b:0,c:0,line:{m:1,k:2},inequality:">"})` uses the line only. The slide reveals its dashed boundary, then the solution above it.
+
+Use **Quadratic inequalities** to solve for x. For example, `S.quadratic("i2","Solve",{a:1,b:0,c:-4,inequality:"<="})` gives pupils the curve. The slide reveals roots then solution intervals. Both models accept `<`, `<=`, `>` and `>=`. Run `node scripts/worksheet.mjs inequalities` for a mixed sheet.

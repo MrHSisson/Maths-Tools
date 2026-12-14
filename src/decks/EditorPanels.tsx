@@ -274,7 +274,7 @@ export function AreaModelProps({ el, set }: { el: ElOf<"areaModel">; set: (p: Pa
 /** The number line with jumps: a quick "n jumps of m", how it starts, one jump per click, and a caption on the last click. */
 export function QuadraticProps({el,set}:{el:ElOf<"quadratic">;set:(p:Partial<ElOf<"quadratic">>)=>void}) {
   return <><QuadraticControls model={el.model} change={model=>set({model})}/>
-    <Check checked={!!el.staged} onChange={staged=>set({staged})}>{el.model.transform?"Reveal turning point then curve":el.model.line?"Reveal graphs then intersections":"Reveal points then curve"}</Check>
+    <Check checked={!!el.staged} onChange={staged=>set({staged})}>{el.model.inequality?"Reveal boundary then solution":el.model.transform?"Reveal turning point then curve":el.model.line?"Reveal graphs then intersections":"Reveal points then curve"}</Check>
   </>;
 }
 

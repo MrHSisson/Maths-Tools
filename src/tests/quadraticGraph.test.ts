@@ -108,3 +108,46 @@ it("keeps transformed vertices and roots visible for every supported setting",()
     }
   expect(count).toBe(196020);
 });
+
+it("matches the sign of each quadratic across all four inequality types",()=>{
+  for(const a of [-2,-1,1,2]) for(let b=-4;b<=4;b++) for(let c=-5;c<=5;c++)
+    for(const inequality of ["<","<=",">",">="] as const){
+      const {region,f}=quadraticData({a,b,c,inequality});
+      if(region?.kind!=="quadratic") throw Error("Expected sign intervals");
+      for(let x=-6;x<=6;x+=0.25){
+        const y=f(x);
+        const expected=inequality===">"?y>0:inequality===">="?y>=0:inequality==="<"?y<0:y<=0;
+        const actual=region.roots.includes(x)?!region.strict:region.bands.some(r=>x>r.from&&x<r.to);
+        if(actual!==expected) throw Error(region.title+" at "+x);
+      }
+    }
+});
+
+it("distinguishes a single root, an excluded point and no solution",()=>{
+  const base={a:1,b:0,c:0};
+  expect(quadraticData({...base,inequality:">"}).region?.answer).toBe("x ≠ 0");
+  expect(quadraticData({...base,inequality:"<="}).region?.answer).toBe("x = 0");
+  expect(quadraticData({...base,inequality:"<"}).region?.answer).toBe("No real solution");
+  expect(quadraticData({...base,inequality:">="}).region?.answer).toBe("All real x");
+  expect(quadraticData({...base,a:-1,c:4,inequality:">="}).region?.answer).toBe("-2 ≤ x ≤ 2");
+  expect(quadraticData({...base,c:-2,inequality:"<"}).region?.answer).toBe("−√2 < x < √2");
+});
+
+it("shows the linear boundary before the shaded half-plane and rejects invalid imports",()=>{
+  for(const inequality of ["<","<=",">",">="] as const){
+    const model={...quadraticDefault,line:{m:-1,k:3},inequality};
+    const svg=(stage:number)=>render(h(QuadraticGraph,{model,stage}));
+    expect(svg(0)).not.toContain("<line ");
+    expect(svg(1)).toContain("<line ");
+    expect(svg(1).includes("stroke-dasharray")).toBe(inequality.length===1);
+    expect(svg(1)).not.toContain("fill-opacity");
+    expect(svg(2)).toContain("fill-opacity");
+    const item=withDiagram({question:"",answer:""},{kind:"quadratic",model});
+    expect(item.answer).toContain(inequality.startsWith(">")?"above":"below");
+    const sheet=representationSheet(item,"Graphs");
+    for(const bad of [{inequality:"="},{transform:{h:0,k:1,scale:1}}]){
+      const data={...sheet,items:[{...item,diagram:{kind:"quadratic",model:{...model,...bad}}}]};
+      expect(()=>parseSheet(JSON.stringify(data))).toThrow();
+    }
+  }
+});
