@@ -125,7 +125,7 @@ function Gate({ title }: { title: string }) {
         {wrong && <p className="text-sm text-red-600">{wrong}</p>}
         <div className="flex justify-between">
           <button type="button" onClick={() => { window.location.href = "/"; }} className="rounded-lg px-3 py-2 font-semibold text-slate-600 hover:bg-slate-100">Home</button>
-          <button type="submit" className="rounded-lg bg-blue-900 px-4 py-2 font-semibold text-white">Unlock</button>
+          <button type="submit" className="rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white">Unlock</button>
         </div>
       </form>
     </div>
@@ -183,7 +183,7 @@ function StatementRows({ items }: { items: SpecStatement[] }) {
 function SkillRow({ l, planning }: { l: SpecLink; planning: boolean }) {
   return (
     <li>
-      <a href={l.href} className="flex min-h-[44px] items-center gap-2 px-4 py-2.5 text-[15px] text-slate-900 hover:bg-blue-50/70 sm:px-5">
+      <a href={l.href} className="flex min-h-[44px] items-center gap-2 px-4 py-2.5 text-[15px] text-slate-900 hover:bg-indigo-50/60 sm:px-5">
         <span className="min-w-0 flex-1">{l.label}</span>
         {!l.as && <span className={a2Tag}>A2</span>}
         {planning && l.studio && <StudioTag />}
@@ -234,7 +234,7 @@ function SectionTabs({ current, has, onPick }: { current: SectionKey; has: Recor
         return (
           <button key={s.key} role="tab" aria-selected={sel} aria-disabled={!on} disabled={!on} onClick={() => onPick(s.key)}
             title={on ? s.hint : `${s.hint}: coming soon`}
-            className={`-mb-px flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-2.5 text-sm font-semibold transition-colors sm:px-4 ${sel ? "border-blue-900 text-blue-900" : on ? "border-transparent text-slate-600 hover:text-slate-900" : "cursor-not-allowed border-transparent text-slate-300"}`}>
+            className={`-mb-px flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-2.5 text-sm font-semibold transition-colors sm:px-4 ${sel ? "border-indigo-700 text-indigo-700" : on ? "border-transparent text-slate-600 hover:text-slate-900" : "cursor-not-allowed border-transparent text-slate-300"}`}>
             {s.label}{!on && <span className="hidden rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400 sm:inline">Soon</span>}
           </button>
         );
@@ -283,12 +283,12 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
     <div className="min-h-screen" style={{ background: PAGE_BG }}>
       <div className={`mx-auto max-w-5xl ${view.kind === "chapter" ? "lg:max-w-[46rem]" : ""} ${phone ? "px-4 py-4" : "px-6 py-8"}`}>
         {view.kind === "home" ? (
-          <button onClick={() => { window.location.href = "/"; }} className="mb-3 inline-flex items-center gap-2 rounded-xl py-1 pr-2 text-sm font-semibold text-slate-600 hover:text-slate-900">
-            <Home size={18} /> Home
+          <button onClick={() => { window.location.href = "/"; }} className="mb-3 inline-flex items-center gap-1.5 rounded-xl py-1 pr-2 text-sm font-medium text-slate-500 hover:text-slate-800">
+            <Home size={16} /> Home
           </button>
         ) : (
-          <button onClick={back} className="mb-3 inline-flex items-center gap-1 rounded-xl py-1 pr-2 text-sm font-semibold text-slate-600 hover:text-slate-900">
-            <ChevronLeft size={18} /> {p.title}
+          <button onClick={back} className="mb-3 inline-flex items-center gap-1 rounded-xl py-1 pr-2 text-sm font-medium text-slate-500 hover:text-slate-800">
+            <ChevronLeft size={16} /> {p.title}
           </button>
         )}
 
@@ -296,11 +296,11 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
           <>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h1 className="text-3xl font-semibold text-slate-900">{p.title}</h1>
+                <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{p.title}</h1>
                 <p className="mt-1 text-slate-500">{p.subtitle}</p>
               </div>
               <button type="button" onClick={() => setAboutOpen(o => !o)} aria-expanded={aboutOpen} aria-label="About this page"
-                className={`mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${aboutOpen ? "bg-blue-900 text-white" : "text-slate-400 hover:bg-slate-100 hover:text-blue-900"}`}>
+                className={`mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${aboutOpen ? "bg-indigo-700 text-white" : "text-slate-400 hover:bg-slate-100 hover:text-indigo-700"}`}>
                 <Info size={20} />
               </button>
             </div>
@@ -317,7 +317,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                         <span className="font-mono text-xs font-semibold text-slate-400">{c.id}</span>
                         <h2 className="text-lg font-semibold leading-tight text-slate-900">{c.name}</h2>
                       </div>
-                      <ChevronRight size={20} className="mt-1 shrink-0 text-slate-300 group-hover:text-blue-900" />
+                      <ChevronRight size={20} className="mt-1 shrink-0 text-slate-300 group-hover:text-indigo-700" />
                     </div>
                     <p className={`line-clamp-2 text-sm ${open.length ? "text-slate-600" : "text-slate-400"}`}>
                       {open.length ? `${open.length} generator${open.length === 1 ? "" : "s"} available` : planning ? toolState(c, planning) : "Coming soon"}
@@ -357,10 +357,8 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
           const current: SectionKey = section && has[section] ? section : (["practise", "flashcards", "exam"] as const).find(k => has[k]) ?? "practise";
           return (
             <div>
-              <div className="flex flex-wrap items-baseline gap-x-3">
-                <h1 className="text-3xl font-semibold text-slate-900">{chapter.name}</h1>
-                <span className="font-mono text-sm font-semibold text-slate-400">{chapter.id}</span>
-              </div>
+              <div className="text-xs font-semibold uppercase tracking-widest text-slate-400">{p.title} · {chapter.id}</div>
+              <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">{chapter.name}</h1>
               {chapter.notice && <div className="mt-3 overflow-hidden rounded-xl border border-amber-200"><DevNotice id={`/hub/${chapter.id}`} text={chapter.notice} /></div>}
 
               <SectionTabs current={current} has={has} onPick={setSection} />
@@ -374,7 +372,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                       {planning && t.studio && <StudioTag />}
                       {planning && !t.live && <span className={`${tag} bg-amber-50 text-amber-800`}>Dev</span>}
                       {t.path && (
-                        <a href={t.path} className={`ml-auto inline-flex items-center gap-1 font-semibold text-blue-900 hover:underline ${phone ? "min-h-[44px]" : ""}`}>
+                        <a href={t.path} className={`ml-auto inline-flex items-center gap-1 font-semibold text-indigo-700 hover:underline ${phone ? "min-h-[44px]" : ""}`}>
                           Open the tool <ChevronRight size={16} />
                         </a>
                       )}
@@ -421,7 +419,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                       <span className="block font-semibold text-slate-900">Exam-style questions</span>
                       <span className="mt-0.5 block text-sm text-slate-500">{chapter.exam.text}</span>
                     </span>
-                    <ChevronRight size={20} className="shrink-0 text-slate-300 group-hover:text-blue-900" />
+                    <ChevronRight size={20} className="shrink-0 text-slate-300 group-hover:text-indigo-700" />
                   </a>
                 )}
               </div>
