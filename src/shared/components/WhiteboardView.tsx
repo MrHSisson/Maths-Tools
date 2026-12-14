@@ -170,7 +170,7 @@ export function WhiteboardView(props: WhiteboardViewProps) {
   );
 
   const questionBox = () => (
-    <div className="rounded-2xl bg-white shadow-lift ring-1 ring-slate-300 flex items-center justify-center p-8" style={{ position: "relative", width: workingCollapsed ? "auto" : "480px", flex: workingCollapsed ? "1 1 auto" : "0 0 auto", height: "100%" }}>
+    <div className="rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 flex items-center justify-center p-8" style={{ position: "relative", width: workingCollapsed ? "auto" : "480px", flex: workingCollapsed ? "1 1 auto" : "0 0 auto", height: "100%" }}>
       {qBoxControls}
       {fit(
         <div className="w-full text-center flex flex-col gap-4 items-center">
@@ -206,7 +206,7 @@ export function WhiteboardView(props: WhiteboardViewProps) {
   );
 
   const makeRightPanel = (isFS: boolean) => (
-    <div style={{ flex: 1, height: "100%", position: "relative", overflow: "hidden", backgroundColor: presenterMode ? "#000" : (isFS ? fsWorkingBg : "#e2e8f0"), backgroundImage: presenterMode || isFS ? undefined : "radial-gradient(#94a3b8 1px, transparent 1px)", backgroundSize: "22px 22px", borderRadius: isFS ? 0 : undefined }} className={isFS ? "" : "flex-1 rounded-2xl ring-1 ring-slate-300 shadow-inner"}>
+    <div style={{ flex: 1, height: "100%", position: "relative", overflow: "hidden", backgroundColor: presenterMode ? "#000" : (isFS ? fsWorkingBg : "#f8fafc"), backgroundImage: presenterMode || isFS ? undefined : "radial-gradient(#e2e8f0 1.5px, transparent 1px)", backgroundSize: "22px 22px", borderRadius: isFS ? 0 : undefined }} className={isFS ? "" : "flex-1 rounded-2xl ring-1 ring-slate-200"}>
       {presenterMode && (
         <>
           <video ref={videoRef} autoPlay playsInline muted style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
