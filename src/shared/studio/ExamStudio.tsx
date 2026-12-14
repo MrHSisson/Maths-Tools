@@ -80,11 +80,15 @@ function FigurePanel({ children }: { children: ReactNode }) {
 }
 
 // ── The question ───────────────────────────────────────────────────────────────────────────────
-export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condense }: {
+export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condense, onPrint, onShare }: {
   problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; eyebrow: string;
   onNew: () => void; onMenu: () => void;
   /** folds a part's working into its key steps; the pop-up then offers "Every step" to play the full working */
   condense?: (steps: SolveStep[]) => SolveStep[];
+  /** print this question: the paper, the mark scheme, or both */
+  onPrint?: (what: "both" | "questions" | "answers") => void;
+  /** copy a link that rebuilds exactly this question */
+  onShare?: () => void;
 }) {
   const phone = useLayoutMode().phone;
   const exam = problem.exam!;
@@ -93,6 +97,8 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
   const [working, setWorking] = useState<Record<number, boolean>>({});
   const [at, setAt] = useState<Record<number, number>>({});
   const [every, setEvery] = useState(false);
+  const [printMenu, setPrintMenu] = useState(false);
+  const [copied, setCopied] = useState(false);
   const revealed = open.filter(Boolean).length;
   const toggle = (i: number) => { setOpen((o) => o.map((v, k) => (k === i ? !v : v))); setWorking((w) => ({ ...w, [i]: false })); };
   const allOpen = revealed === parts.length;
@@ -191,7 +197,25 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
             <div className="text-xs font-semibold uppercase tracking-widest text-slate-400">{eyebrow}</div>
             <h1 className="text-3xl font-semibold tracking-tight">Exam question</h1>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500"><Clock size={14} /> about {exam.minutes} min · {exam.totalMarks} marks</span>
+          <div className="flex items-center gap-4 text-xs font-medium text-slate-500">
+            <span className="inline-flex items-center gap-1.5"><Clock size={14} /> about {exam.minutes} min · {exam.totalMarks} marks</span>
+            {onShare && <button onClick={() => { onShare(); setCopied(true); window.setTimeout(() => setCopied(false), 1800); }} className="font-semibold text-indigo-700 hover:underline">{copied ? "Link copied" : "Copy link"}</button>}
+            {onPrint && (
+              <span className="relative">
+                <button onClick={() => setPrintMenu((o) => !o)} aria-expanded={printMenu} className="font-semibold text-indigo-700 hover:underline">Print</button>
+                {printMenu && (
+                  <>
+                    <span className="fixed inset-0 z-30" onClick={() => setPrintMenu(false)} aria-hidden />
+                    <span className="absolute right-0 top-6 z-40 flex w-44 flex-col overflow-hidden rounded-xl bg-white py-1 text-sm shadow-lg ring-1 ring-slate-200">
+                      {([["both", "Paper and mark scheme"], ["questions", "Question paper"], ["answers", "Mark scheme"]] as const).map(([k, label]) => (
+                        <button key={k} onClick={() => { setPrintMenu(false); onPrint(k); }} className="px-3 py-2 text-left font-medium text-slate-700 hover:bg-slate-50">{label}</button>
+                      ))}
+                    </span>
+                  </>
+                )}
+              </span>
+            )}
+          </div>
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2 [&>*]:min-w-0 items-start">

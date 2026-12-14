@@ -2732,7 +2732,7 @@
    "shell": "DecisionShell",
    "subTools": null,
    "levels": null,
-   "lines": 38,
+   "lines": 70,
    "depth": false,
    "teach": false,
    "lessons": false,

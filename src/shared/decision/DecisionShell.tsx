@@ -18,6 +18,7 @@ import { generateSeeded, generateFromSeed, replaySeeded } from "../seededGenerat
 import { PinButton } from "../components/PinButton";
 import { STAGE_H } from "./layout";
 import { printSheets } from "./printExam";
+import { examPrintInputs } from "./examPrintInputs";
 import { usePrintBasket, decisionRecipe, hasBasketPrint } from "./usePrintBasket";
 import { savedId } from "../savedLists";
 import { useLayoutMode } from "../layoutMode";
@@ -504,28 +505,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
     })));
     const skill = skillProblems.length ? { title: config.pageTitle, subtitle, layout: { perPage: !!sp?.perPage, fill: !!sp?.fill, space: sp?.noBox ? ("none" as const) : sp?.dots ? ("dots" as const) : ("auto" as const) }, questions: skillQuestions } : null;
     let inputs: Parameters<typeof printSheets>[0] = [];
-    if (examProblems.length) {
-      const { renderToStaticMarkup } = await import("react-dom/server");
-      inputs = examProblems.map((pr) => {
-        // a written-working picture (Dimensional Analysis) is drawn to fit a screen panel: on paper the student writes their own, so nothing is drawn
-        const draw = (view?: unknown) => pr.dim ? "" : renderToStaticMarkup(<>{renderCanvas ? renderCanvas(pr, view ? { caption: "", edgeStates: {}, flowView: view as SolveStep["flowView"] } : undefined) : null}</>);
-        const drawStep = (st: SolveStep) => pr.dim ? "" : renderToStaticMarkup(<>{renderCanvas ? renderCanvas(pr, st) : null}</>);
-        const hasAug = pr.exam!.parts.some((x) => x.role === "augment");
-        return {
-          title: config.pageTitle, subtitle, exam: pr.exam!, questionFigure: pr.exam!.screenFigureOnly ? "" : draw(), workingBox: !!pr.dim, partFigures: pr.exam!.parts.map((p, k, all) => (p.figure && all[k - 1]?.figure?.label !== p.figure.label ? draw(p.figure.view) : null)), answerFigures: pr.exam!.parts.map((p) => (p.stepView ? drawStep(p.stepView) : p.view ? draw(p.view) : null)),
-          // where the student draws (potentials, flow augmentation) they get the network with nothing on it: no capacities, no flows
-          blankFigures: pr.exam!.parts.map((p) => {
-            if (p.blankStep) return drawStep(p.blankStep);
-            if (!p.view || !(p.role === "potentials" || p.role === "augment" || (p.role === "superAdd" && hasAug))) return null;
-            // the student ADDS the supersource / supersink, so none of these networks has them: they draw them on the first one and work on it
-            const addsSuper = pr.exam!.parts.some((x) => x.role === "superAdd");
-            const base = (p.figure?.view ?? pr.flow?.examView ?? {}) as { net?: unknown; labelPos?: unknown };
-            const v = (p.role === "superAdd" || (p.role === "augment" && addsSuper) ? base : p.view) as { net?: unknown; labelPos?: unknown };
-            return draw({ net: v.net, labelPos: v.labelPos ?? pr.flow?.labelPos, hideBounds: true });
-          }),
-        };
-      });
-    }
+    if (examProblems.length) inputs = await examPrintInputs(examProblems, renderCanvas, config.pageTitle, subtitle);
     printSheets(inputs, skill, { papers: mode !== "answers", schemes: mode !== "questions", win });
   };
   printProblemsRef.current = printProblemList;
