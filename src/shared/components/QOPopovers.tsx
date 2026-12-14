@@ -26,7 +26,7 @@ export const usePopover = () => {
 const PopoverButton = ({ open, onClick }: { open: boolean; onClick: () => void }) => (
   <button
     onClick={onClick}
-    className={`px-4 py-2 whitespace-nowrap rounded-full border font-semibold text-base transition-colors flex items-center gap-2 ${open ? "bg-indigo-600 border-indigo-600 text-white" : "bg-white border-slate-200 text-slate-600 hover:border-indigo-600 hover:text-indigo-700"}`}
+    className={`px-4 py-2 whitespace-nowrap rounded-full border font-semibold text-base transition-colors flex items-center gap-2 ${open ? "bg-indigo-600 border-indigo-600 text-white" : "bg-white border-slate-300 text-slate-600 hover:border-indigo-600 hover:text-indigo-700"}`}
   >
     Question Options{" "}
     <ChevronDown size={18} style={{ transition: "transform 0.2s", transform: open ? "rotate(180deg)" : "rotate(0)" }} />

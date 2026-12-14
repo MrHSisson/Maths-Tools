@@ -887,8 +887,28 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   // tighter chrome. One definition so a future change to the header (a new
   // menu item, an info-modal tweak) can't land in one layout and not the other.
   const home = homeTarget();
+  const renderMenu = (compact: boolean) => (
+        <div className="relative justify-self-end">
+          <button onClick={() => setIsMenuOpen(!isMenuOpen)} className={compact ? "text-slate-700 hover:bg-slate-100 p-1.5 rounded-lg transition-colors" : "text-slate-700 hover:bg-slate-100 p-2 rounded-lg transition-colors"}>
+            {isMenuOpen ? <X size={compact ? 22 : 28} /> : <Menu size={compact ? 22 : 28} />}
+          </button>
+          {depthSend && (
+            <Suspense fallback={null}>
+              <SendDepthToDeck path={window.location.pathname} item={depthSend} onClose={() => setDepthSend(null)} />
+            </Suspense>
+          )}
+          {sendOpen && (
+            <Suspense fallback={null}>
+              <SendToDeck path={window.location.pathname} sub={currentTool} level={difficulty} variables={toolVariables[currentTool]?.[difficulty] ?? {}}
+                dropdown={toolDropdowns[`${currentTool}__${difficulty}`] ?? ""} multiSelect={toolMultiSelect[currentTool] ?? {}} question={currentQuestion} onClose={() => setSendOpen(false)} />
+            </Suspense>
+          )}
+          {lessonsOpen && lessonControls && <LessonsPage title={config.pageTitle} lessons={lessonControls.lessons} onPick={(id) => { setLessonsOpen(false); lessonControls.start(id); }} onClose={() => setLessonsOpen(false)} />}
+          {isMenuOpen && <MenuDropdown onClose={() => setIsMenuOpen(false)} onOpenInfo={() => setIsInfoOpen(true)} lessons={lessonControls?.lessons} decks={devMode ? decksForPath(window.location.pathname) : undefined} onSendToDeck={devMode && !phoneDevice ? () => setSendOpen(true) : undefined} onOpenLessons={() => setLessonsOpen(true)} printables={printables?.map((p) => ({ label: p.label, hint: p.hint, onClick: () => printPrintable(p) }))} keeper={keeperOn} />}
+        </div>
+  );
   const renderNavBar = (compact: boolean, title?: string, crumbs?: Array<{ label: string; onClick: () => void }>) => (
-    <div id="tool-nav-bar" className="bg-white/90 backdrop-blur border-b border-slate-200">
+    <div id="tool-nav-bar" className={compact ? "bg-transparent" : "bg-white/90 backdrop-blur border-b border-slate-200"}>
       <StatusBarTint barId="tool-nav-bar" />
       <div className={compact ? "px-2 py-1.5 flex justify-between items-center gap-2" : "max-w-6xl mx-auto px-8 py-2.5 grid grid-cols-[1fr_auto_1fr] items-center"}>
         <button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} className={compact ? "flex items-center gap-1.5 text-slate-700 hover:bg-slate-100 px-2.5 py-1.5 rounded-lg transition-colors" : "justify-self-start flex items-center gap-2 text-slate-700 hover:bg-slate-100 px-3 py-1.5 rounded-full transition-colors"}>
@@ -911,24 +931,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
           </div>
         )}
         {!compact && <h1 className="text-base font-semibold tracking-tight text-slate-900">{config.pageTitle}</h1>}
-        <div className="relative justify-self-end">
-          <button onClick={() => setIsMenuOpen(!isMenuOpen)} className={compact ? "text-slate-700 hover:bg-slate-100 p-1.5 rounded-lg transition-colors" : "text-slate-700 hover:bg-slate-100 p-2 rounded-lg transition-colors"}>
-            {isMenuOpen ? <X size={compact ? 22 : 28} /> : <Menu size={compact ? 22 : 28} />}
-          </button>
-          {depthSend && (
-            <Suspense fallback={null}>
-              <SendDepthToDeck path={window.location.pathname} item={depthSend} onClose={() => setDepthSend(null)} />
-            </Suspense>
-          )}
-          {sendOpen && (
-            <Suspense fallback={null}>
-              <SendToDeck path={window.location.pathname} sub={currentTool} level={difficulty} variables={toolVariables[currentTool]?.[difficulty] ?? {}}
-                dropdown={toolDropdowns[`${currentTool}__${difficulty}`] ?? ""} multiSelect={toolMultiSelect[currentTool] ?? {}} question={currentQuestion} onClose={() => setSendOpen(false)} />
-            </Suspense>
-          )}
-          {lessonsOpen && lessonControls && <LessonsPage title={config.pageTitle} lessons={lessonControls.lessons} onPick={(id) => { setLessonsOpen(false); lessonControls.start(id); }} onClose={() => setLessonsOpen(false)} />}
-          {isMenuOpen && <MenuDropdown onClose={() => setIsMenuOpen(false)} onOpenInfo={() => setIsInfoOpen(true)} lessons={lessonControls?.lessons} decks={devMode ? decksForPath(window.location.pathname) : undefined} onSendToDeck={devMode && !phoneDevice ? () => setSendOpen(true) : undefined} onOpenLessons={() => setLessonsOpen(true)} printables={printables?.map((p) => ({ label: p.label, hint: p.hint, onClick: () => printPrintable(p) }))} keeper={keeperOn} />}
-        </div>
+        {renderMenu(compact)}
       </div>
     </div>
   );
@@ -960,38 +963,46 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
 
   if (isNarrow && !(isTablet && narrowStarted && (mode === "whiteboard" || mode === "teach"))) return <>{faultNote}{renderNarrowShell()}</>;
 
+  const subTabs = toolKeys.length > 1 && mode !== "teach" ? (
+    <div role="tablist" aria-label="Question type" className="flex flex-wrap gap-x-1 border-b border-slate-200 px-4 pt-1.5">
+      {toolKeys.map(k => (
+        <button key={k} role="tab" aria-selected={currentTool === k} onClick={() => { selectTool(k); }}
+          className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors ${currentTool === k ? "border-indigo-600 text-indigo-700" : "border-transparent text-slate-600 hover:text-slate-900"}`}>
+          {config.tools[k].name}
+        </button>
+      ))}
+    </div>
+  ) : null;
   return (
     <div>
       {faultNote}
-      {renderNavBar(false)}
+      {inLessonDeck && renderNavBar(false)}
       {infoModal}{levelInfoDialog}
       {openSkillId && <SkillOverlay skillId={openSkillId} onClose={() => setOpenSkillId(null)} />}
-      <div className={`${inLessonDeck ? "min-h-screen px-8 pt-3 pb-4" : "min-h-screen p-8"} bg-gradient-to-b from-slate-50 to-slate-100`}>
+      <div className={`${inLessonDeck ? "min-h-screen px-8 pt-3 pb-4" : "min-h-screen p-8"} bg-gradient-to-b from-slate-100 to-slate-200`}>
         <div className={inLessonDeck ? "mx-auto" : "max-w-6xl mx-auto"}>
           {!inLessonDeck && <div>
-            <div className={`mb-4 flex flex-wrap items-center gap-x-6 gap-y-3 ${toolKeys.length > 1 && mode !== "teach" ? "justify-between" : "justify-center"}`}>
-              {toolKeys.length > 1 && mode !== "teach" && (
-                <div className="flex min-w-0 flex-wrap gap-2">
-                  {toolKeys.map(k => (
-                    <button key={k} onClick={() => { selectTool(k); }} aria-pressed={currentTool === k}
-                      className={`px-4 py-1.5 rounded-full font-semibold text-sm transition-colors ${currentTool === k ? "bg-indigo-50 text-indigo-700 ring-1 ring-indigo-300" : "text-slate-600 hover:bg-white hover:text-slate-900 hover:shadow-sm"}`}>
-                      {config.tools[k].name}
-                    </button>
-                  ))}
-                </div>
-              )}
-              <div role="tablist" aria-label="Mode" className="inline-flex rounded-full bg-slate-200/70 p-1">
+            <div className="mb-4 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+              <div className="flex min-w-0 items-center gap-2 justify-self-start">
+                <button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} title={home.hub ? `Back to ${home.label}` : "Home"}
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-slate-700 shadow-sm ring-1 ring-slate-300 hover:bg-slate-50">
+                  {home.hub ? <ChevronLeft size={20} /> : <Home size={18} />}
+                </button>
+                <h1 className="truncate text-lg font-semibold tracking-tight text-slate-900">{config.pageTitle}</h1>
+              </div>
+              <div role="tablist" aria-label="Mode" className="inline-flex rounded-full bg-slate-300/50 p-1 ring-1 ring-slate-300">
                 {([...(["whiteboard", "single", "worksheet"] as const), ...(showTeach && teachingSlides && teachingSlides.length ? (["teach"] as const) : []), ...(showDepth ? (["depth"] as const) : [])] as const)
                   .map(m => {
                     const label = m === "whiteboard" ? "Whiteboard" : m === "single" ? "Worked Example" : m === "teach" ? "Teach" : m === "depth" ? "Depth" : "Worksheet";
                     return (
                       <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setNarrowStarted(true); setPresenterMode(false); setWbFullscreen(false); setWeFullscreen(false); setWsFullscreen(false); }}
-                        className={`rounded-full px-5 py-1.5 text-sm font-semibold transition-colors ${mode === m ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>
+                        className={`rounded-full px-5 py-1.5 text-sm font-semibold transition-colors ${mode === m ? "bg-white text-indigo-700 shadow-sm ring-1 ring-slate-200" : "text-slate-700 hover:text-slate-900"}`}>
                         {label}
                       </button>
                     );
                   })}
               </div>
+              <div className="justify-self-end">{renderMenu(false)}</div>
             </div>
           </div>}
 
@@ -1007,6 +1018,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
                   headerSlot={advancedToggle}
                 />)
               : <>
+                  {subTabs && <div className="mb-4 overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-slate-300">{subTabs}</div>}
                   {renderControlBar()}
                   <div ref={worksheetWrapRef}>{renderWorksheet()}</div>
                 </>
@@ -1031,8 +1043,9 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
             </div>
           )}
           {mode !== "worksheet" && mode !== "teach" && mode !== "depth" && (
-            <div className="rounded-3xl bg-white shadow-lift ring-1 ring-slate-200/80 overflow-hidden">
-              <div className="border-b border-slate-100 flex-shrink-0">
+            <div className="rounded-3xl bg-white shadow-lift ring-1 ring-slate-300 overflow-hidden">
+              {subTabs}
+              <div className="border-b border-slate-200 flex-shrink-0">
                 {renderControlBar()}
               </div>
               <div>

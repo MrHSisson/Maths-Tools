@@ -13,7 +13,7 @@ export const DifficultyToggle = ({
   /** stretch to the container, each level an equal share (phone option sheets) */
   fullWidth?: boolean;
 }) => (
-  <div className={`flex rounded-full bg-slate-100 p-1 ring-1 ring-slate-200 ${fullWidth ? "w-full" : ""}`}>
+  <div className={`flex rounded-full bg-slate-300/50 p-1 ring-1 ring-slate-300 ${fullWidth ? "w-full" : ""}`}>
     {levels.map((val) => {
       const label = LV_LABELS[val];
       return (
@@ -21,7 +21,7 @@ export const DifficultyToggle = ({
           <button
             onClick={() => onChange(val)}
             className={`${fullWidth ? "w-full" : ""} px-5 py-1.5 whitespace-nowrap rounded-full font-semibold text-base transition-colors ${
-              value === val ? "bg-indigo-600 text-white shadow-sm" : "text-slate-600 hover:text-slate-900"
+              value === val ? "bg-indigo-600 text-white shadow-sm" : "text-slate-700 hover:text-slate-900"
             }`}
           >
             {label}
