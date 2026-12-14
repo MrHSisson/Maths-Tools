@@ -1,10 +1,12 @@
 import { useState, type ReactNode } from "react";
-import { Check, Eye, EyeOff, ListOrdered, RefreshCw, SlidersHorizontal, X } from "lucide-react";
+import { Eye, EyeOff, ListOrdered, RefreshCw, SlidersHorizontal, X } from "lucide-react";
 import type { DecisionProblem, DecisionShellProps, ShellOption, SolveStep } from "../decision/types";
 import { holds, levelOption, offeredAt, optionValue, resolvedOptions } from "../decision/options";
 import { generateFromSeed, generateSeeded, replaySeeded } from "../seededGenerate";
 import { extras } from "../questionExtras";
 import { InlineMath } from "../components/MathRenderer";
+import { OptionGrid, QOTabs, QO_TABS_ABOVE } from "../components/QOPopovers";
+import type { QOTab } from "../types";
 import { MoreMenu, StudioMenu, type StudioTopic } from "./ExamStudio";
 import { Figure, FigurePanel } from "./figure";
 import WorkingPopup from "./WorkingPopup";
@@ -51,6 +53,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const [optsOpen, setOptsOpen] = useState(false);   // the Customise sheet
   const [pending, setPending] = useState(false);     // a choice was made that waits for the next question
   const [infoFor, setInfoFor] = useState<string | null>(null);
+  const [tabPicked, setTabPicked] = useState<QOTab | null>(null);
   const [working, setWorking] = useState(false);
   const [every, setEvery] = useState(false);
   const [answer, setAnswer] = useState(false);
@@ -100,43 +103,37 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const answerText = problem.answer?.text ?? "";
   const qs = config.questionStage;
 
-  // Customise sheet: one row per option group (label, what it is for behind an (i), then its choices), full screen on a phone and a panel from the right on a laptop.
+  // Customise sheet: the usual Question Options look (a card per group, an uppercase label, equal buttons two or more to a row, tabs when there are many), full screen on a phone and a panel from the right on a laptop.
+  const TABS: QOTab[] = ["questions", "numbers", "method", "display"];
+  const tabsPresent = TABS.filter((t) => offered.some((o) => (o.tab ?? "questions") === t));
+  const tabbed = tabsPresent.length > 1 && offered.reduce((n, o) => n + levelOption(o, level).choices.length, 0) > QO_TABS_ABOVE;
+  const activeTab = tabbed ? (tabPicked && tabsPresent.includes(tabPicked) ? tabPicked : tabsPresent[0]) : null;
   const sheet = optsOpen && (
     <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/40" onClick={() => setOptsOpen(false)}>
-      <div role="dialog" aria-modal="true" aria-label="Customise the question" onClick={(e) => e.stopPropagation()} className="flex h-full w-full flex-col bg-white sm:max-w-md sm:shadow-2xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
-          <div><div className="text-base font-semibold">Customise</div><div className="text-xs text-slate-500">{tool.label}{levelCount > 1 ? ` · Level ${level}` : ""}</div></div>
+      <div role="dialog" aria-modal="true" aria-label="Customise the question" onClick={(e) => e.stopPropagation()} className="flex h-full w-full flex-col bg-slate-50 sm:max-w-md sm:shadow-2xl">
+        <div className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
+          <div><div className="text-base font-semibold">Question options</div><div className="text-xs text-slate-500">{tool.label}{levelCount > 1 ? ` · Level ${level}` : ""}</div></div>
           <button onClick={() => setOptsOpen(false)} aria-label="Close" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={20} /></button>
         </div>
-        <div className="min-h-0 flex-1 divide-y divide-slate-100 overflow-y-auto px-4">
-          {offered.map((o) => {
-            const on = values[o.key].split(","), cs = levelOption(o, level).choices, rows = cs.some((c) => c.sub);
+        <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-4 [&_button[aria-pressed=true]]:!border-indigo-600 [&_button[aria-pressed=true]]:!bg-indigo-600 [&_button[aria-selected=true]]:!bg-indigo-600 [&_button]:min-h-10">
+          {tabbed && <QOTabs tabs={tabsPresent} active={activeTab} onPick={setTabPicked} />}
+          {offered.filter((o) => !activeTab || (o.tab ?? "questions") === activeTab).map((o) => {
+            const on = values[o.key].split(",");
             return (
-              <div key={o.key} className="py-3.5">
-                <div className="mb-2 flex items-center gap-2">
-                  <span className="text-sm font-semibold text-slate-800">{o.label}</span>
-                  {o.multi && <span className="text-xs text-slate-400">choose any</span>}
-                  {o.info && <button onClick={() => setInfoFor(infoFor === o.key ? null : o.key)} aria-label={`About ${o.label}`} aria-expanded={infoFor === o.key} className="flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold text-slate-400 ring-1 ring-slate-300 hover:text-slate-600">i</button>}
-                  {o.displayOnly && <span className="ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-500">changes this question</span>}
+              <div key={o.key} className="rounded-2xl border border-slate-300 bg-white p-4">
+                <div className="mb-3 flex items-center gap-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">{o.label}</span>
+                  {o.multi && <span className="text-[11px] text-slate-400">choose any</span>}
+                  {o.info && <button onClick={() => setInfoFor(infoFor === o.key ? null : o.key)} aria-label={`About ${o.label}`} aria-expanded={infoFor === o.key} className="flex h-5 w-5 !min-h-0 items-center justify-center rounded-full text-[11px] font-bold text-slate-400 ring-1 ring-slate-300 hover:text-slate-600">i</button>}
+                  {o.displayOnly && <span className="ml-auto text-[11px] text-slate-400">changes this question</span>}
                 </div>
-                {infoFor === o.key && o.info && <p className="mb-2 text-xs leading-snug text-slate-500">{o.info}</p>}
-                <div className={rows ? "flex flex-col gap-1.5" : "flex flex-wrap gap-2"}>
-                  {cs.map((c) => {
-                    const off = !!c.disabledWhen && holds(c.disabledWhen, values), sel = on.includes(c.value);
-                    return (
-                      <button key={c.value} disabled={off} onClick={() => pick(o, c.value)} aria-pressed={sel}
-                        className={`flex min-h-[40px] items-center gap-2 rounded-xl px-3.5 py-2 text-left text-sm font-medium transition ${rows ? "w-full" : ""} ${sel ? "bg-indigo-50 text-indigo-800 ring-2 ring-indigo-500" : "bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"} ${off ? "opacity-40" : ""}`}>
-                        <span className="min-w-0 flex-1">{c.label}{c.sub && <span className="block text-xs font-normal text-slate-500">{c.sub}</span>}</span>
-                        {sel && <Check size={16} className="shrink-0 text-indigo-600" />}
-                      </button>
-                    );
-                  })}
-                </div>
+                {infoFor === o.key && o.info && <p className="mb-3 text-xs leading-snug text-slate-500">{o.info}</p>}
+                <OptionGrid items={levelOption(o, level).choices.map((c) => { const off = !!c.disabledWhen && holds(c.disabledWhen, values); return { ...c, active: on.includes(c.value) && !off, disabled: off }; })} onPress={(v) => pick(o, v)} />
               </div>
             );
           })}
         </div>
-        <div className="border-t border-slate-200 p-3">
+        <div className="border-t border-slate-200 bg-white p-3">
           {pending && <p className="mb-2 text-center text-xs text-slate-500">These choices change the numbers, so they start with the next question.</p>}
           <button onClick={() => { if (pending) { show(sub, level, chosen, make(sub, level, chosen)); } setOptsOpen(false); }} className="h-11 w-full rounded-full bg-indigo-600 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700">{pending ? "New question with these" : "Done"}</button>
         </div>
@@ -162,7 +159,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
                 ))}
               </div>
             )}
-            {offered.length > 0 && <button onClick={() => setOptsOpen(true)} className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white px-3 text-xs font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"><SlidersHorizontal size={14} /> Customise</button>}
+            {offered.length > 0 && <button onClick={() => setOptsOpen(true)} className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white px-3 text-xs font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"><SlidersHorizontal size={14} /> Question options</button>}
             <MoreMenu onShare={() => { void navigator.clipboard?.writeText(window.location.href); }} />
           </div>
         </div>

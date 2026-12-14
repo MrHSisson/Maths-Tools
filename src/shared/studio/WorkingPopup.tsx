@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ChevronDown, X } from "lucide-react";
 import type { DecisionProblem, SolveStep } from "../decision/types";
 import StepCascade from "../decision/StepCascade";
@@ -7,6 +7,12 @@ import { useLayoutMode, usePhoneDevice } from "../layoutMode";
 import { Figure } from "./figure";
 import PhoneWorking from "./PhoneWorking";
 
+const useNarrowWindow = (): boolean => {
+  const [n, setN] = useState(() => typeof window !== "undefined" && window.innerWidth <= 640);
+  useEffect(() => { const on = () => setN(window.innerWidth <= 640); window.addEventListener("resize", on); return () => window.removeEventListener("resize", on); }, []);
+  return n;
+};
+
 /** The working as a pop-up, the same for an exam part and a skill question: the whole screen on a phone (one list of small steps, finished ones folded), and on a laptop or tablet the working
  *  space on the left with the steps beside it. `toggle` offers the key steps / every step switch when the tool can fold its working. */
 export default function WorkingPopup({ problem, shown, title, prompt, steps, model, onClose, toggle }: {
@@ -14,7 +20,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
   title: string; prompt: string; steps: SolveStep[]; model: string[] | null; onClose: () => void;
   toggle?: { every: boolean; onToggle: () => void };
 }) {
-  const layoutPhone = useLayoutMode().phone, phoneDevice = usePhoneDevice(), phone = layoutPhone || phoneDevice;   // a phone held sideways is still a phone
+  const layoutPhone = useLayoutMode().phone, phoneDevice = usePhoneDevice(), narrow = useNarrowWindow(), phone = layoutPhone || phoneDevice || narrow;   // the real window width wins over "View as": the split cannot fit in under 641px   // a phone held sideways is still a phone
   const [at, setAt] = useState(0);
   const [qOpen, setQOpen] = useState(!phone);   // the question is always whole: open at full width on a laptop, folded to one line on a phone until asked for
   const beats = steps.length + (model ? 1 : 0);
