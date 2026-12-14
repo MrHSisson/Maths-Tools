@@ -217,6 +217,32 @@ function practiceByTool(c: SpecChapter, planning: boolean): { cards: ToolCardDat
   return { cards, uncovered };
 }
 
+/** the four parts of a chapter page, in the order a student uses them. A part with nothing built yet is shown faded and cannot be opened, so the structure is visible before the content exists. */
+type SectionKey = "glance" | "practise" | "flashcards" | "exam";
+const SECTIONS: { key: SectionKey; label: string; hint: string }[] = [
+  { key: "glance", label: "At a glance", hint: "The topic on one page" },
+  { key: "practise", label: "Practise", hint: "Skill generators" },
+  { key: "flashcards", label: "Flashcards", hint: "Revision cards" },
+  { key: "exam", label: "Exam questions", hint: "Exam-style questions" },
+];
+
+function SectionTabs({ current, has, onPick }: { current: SectionKey; has: Record<SectionKey, boolean>; onPick: (k: SectionKey) => void }) {
+  return (
+    <div role="tablist" aria-label="Sections of this chapter" className="mt-5 flex gap-1 overflow-x-auto border-b border-slate-300">
+      {SECTIONS.map(s => {
+        const on = has[s.key], sel = s.key === current && on;
+        return (
+          <button key={s.key} role="tab" aria-selected={sel} aria-disabled={!on} disabled={!on} onClick={() => onPick(s.key)}
+            title={on ? s.hint : `${s.hint}: coming soon`}
+            className={`-mb-px flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-2.5 text-sm font-semibold transition-colors sm:px-4 ${sel ? "border-blue-900 text-blue-900" : on ? "border-transparent text-slate-600 hover:text-slate-900" : "cursor-not-allowed border-transparent text-slate-300"}`}>
+            {s.label}{!on && <span className="hidden rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400 sm:inline">Soon</span>}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export function SpecLanding(p: SpecLandingProps): JSX.Element {
   const devMode = useDevMode();
   const { phone } = useLayoutMode();
@@ -234,7 +260,8 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
     else window.history.replaceState(window.history.state, "", url);
   };
   const [aboutOpen, setAboutOpen] = useState(false);
-  useEffect(() => { window.scrollTo(0, 0); }, [view]);
+  const [section, setSection] = useState<SectionKey | null>(null);   // the chapter's open section: null until picked, then the first one that has something
+  useEffect(() => { window.scrollTo(0, 0); setSection(null); }, [view]);
   // a tool opened from this hub comes back to the chapter it was opened from
   useEffect(() => { rememberHubView(window.location.pathname, viewHash(view)); }, [view]);
   // a link to another chapter pasted into the address bar of this page opens it without a reload
@@ -324,6 +351,10 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
           const { cards, uncovered } = practiceByTool(chapter, planning);
           const planned = (x: SpecStatement) => (x.links ?? []).filter(l => l.provisional);
           const showsA2 = chapter.statements.some(x => !x.as || x.a2Adds) || cards.some(t => t.skills.some(l => !l.as));
+          const practiseCards = cards.filter(t => !t.revision), revisionCards = cards.filter(t => t.revision);
+          const examShown = !!chapter.exam && (planning || chapter.exam.link.live);
+          const has: Record<SectionKey, boolean> = { glance: false, practise: practiseCards.length > 0 || uncovered.length > 0, flashcards: revisionCards.length > 0, exam: examShown };
+          const current: SectionKey = section && has[section] ? section : (["practise", "flashcards", "exam"] as const).find(k => has[k]) ?? "practise";
           return (
             <div>
               <div className="flex flex-wrap items-baseline gap-x-3">
@@ -332,8 +363,10 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
               </div>
               {chapter.notice && <div className="mt-3 overflow-hidden rounded-xl border border-amber-200"><DevNotice id={`/hub/${chapter.id}`} text={chapter.notice} /></div>}
 
+              <SectionTabs current={current} has={has} onPick={setSection} />
+
               <div className="mt-5 flex flex-col gap-3">
-                {cards.map(t => (
+                {(current === "practise" ? practiseCards : current === "flashcards" ? revisionCards : []).map(t => (
                   <section key={t.name} className={`${card} overflow-hidden`}>
                     <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 pb-3 pt-4 sm:px-5">
                       <h2 className="text-lg font-semibold text-slate-900">{t.name}</h2>
@@ -360,7 +393,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                   </section>
                 ))}
 
-                {uncovered.length > 0 && (
+                {current === "practise" && uncovered.length > 0 && (
                   <section className={`${card} overflow-hidden`}>
                     <header className="px-4 pb-1 pt-4 sm:px-5">
                       <h2 className="text-lg font-semibold text-slate-900">{cards.length ? "Not built yet" : "What the specification asks"}</h2>
@@ -382,7 +415,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                   </section>
                 )}
 
-                {chapter.exam && (planning || chapter.exam.link.live) && (
+                {current === "exam" && examShown && chapter.exam && (
                   <a href={chapter.exam.link.href} className={`${card} group flex items-center justify-between gap-4 p-4 hover:shadow-lift sm:px-5`}>
                     <span className="min-w-0">
                       <span className="block font-semibold text-slate-900">Exam-style questions</span>
@@ -392,7 +425,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                   </a>
                 )}
               </div>
-              {showsA2 && <p className="mt-3 px-1 text-sm text-slate-500"><span className={a2Tag}>A2</span> marks anything beyond the AS course.</p>}
+              {current === "practise" && showsA2 && <p className="mt-3 px-1 text-sm text-slate-500"><span className={a2Tag}>A2</span> marks anything beyond the AS course.</p>}
 
             {planning && chapter.statements.some(x => x.legacy.length > 0 || x.note) && (
               <details className={`${card} mt-4 px-4 py-3`}>

@@ -238,4 +238,5 @@ export const DECISION_GROUPS: Record<string, { heading: string; links: SubToolRe
 export const DECISION_EXAM: Record<string, { text: string; ref: SubToolRef }> = {
   DC: { text: "Multi-part questions in the style of the paper, mixing everything in the chapter: flows, cuts, supersources and augmenting.", ref: nf("examAny", "Any exam question", "as", "exam") },
   DE: { text: "Multi-part questions in the style of the paper, mixing everything in the chapter: build the network, find the times, then a change or a claim.", ref: cpa("exAlAny", "Any A-level exam question", "a", "exam") },
+  DD: { text: "Multi-part questions in the style of the paper: formulate a situation, draw the feasible region and solve, or minimise by the simplex algorithm.", ref: plain("lp-exam", "lpAny", "Any exam question", true) },
 };
