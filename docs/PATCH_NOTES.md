@@ -52,6 +52,9 @@ Keep the split even when a session only touches one.
 
 Agent: Claude Code
 Notes: Maths Tools — Build Log (agent:claude-code)
+- The development banner is removed from every page (DecisionShell, SpecLanding, Flashcards, Studio); `devNotice` and `mcNotice` are gone.
+- Studio question card: a tool can give its own Studio layout (`questionStage.studio`). Mechanics now draws the diagram alone in its cell (blur, Reveal Full, Build Diagram) and writes the givens under the question text; a hidden diagram leaves no empty cell. The enlarged question uses the same layout.
+- Laptop and tablet: the card fills the space between header and bottom without scrolling the page; the enlarge button, Show the working, Reveal answer and New question float together at the bottom right (phone keeps the row under the card and a floating New question).
 
 ## 2026-12-13 — Studio Lab: a fresh template for exam questions, outside the Decision shell
 

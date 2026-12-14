@@ -2,7 +2,6 @@ import OpenSolution from "../../shared/decision/OpenSolution";
 import { DecisionShell, mechProblem, solveMech, type DecisionProblem, type GenerateContext, type SolveStep, type DecisionShellProps } from "../../shared/decision";
 import type { ShellOption } from "../../shared/decision/types";
 import { MechCanvas, MECH_STAGE, type DiagramDisplay, type MechProblemData } from "../../shared/mechanics";
-import { MC_NOTICE } from "./mcNotice";
 import { MC_PRINT } from "./mcPrint";
 import { generateHooke } from "./elastic/hooke";
 import { withEnergyBars } from "./energy/bars";
@@ -128,7 +127,6 @@ export const elasticProps: DecisionShellProps = {
     skillSheet: true,
     questionStage: MECH_STAGE,
     skillPrint: MC_PRINT,
-    devNotice: MC_NOTICE,
     noSandbox: true,
     levelLabels: {
       hooke: ["Tension or thrust from a length or extension", "The extension, k or the modulus; a hanging mass", "Two strings; a hanging mass"],

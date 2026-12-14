@@ -2,7 +2,6 @@ import OpenSolution from "../../shared/decision/OpenSolution";
 import { DecisionShell, mechProblem, solveMech, type DecisionProblem, type GenerateContext, type SolveStep, type DecisionShellProps } from "../../shared/decision";
 import type { ShellOption } from "../../shared/decision/types";
 import { MechCanvas, MECH_STAGE, pickOne, type MechProblemData, type DiagramDisplay } from "../../shared/mechanics";
-import { MC_NOTICE } from "./mcNotice";
 import { MC_PRINT } from "./mcPrint";
 import { generateFd } from "./workDone/fd";
 import { generateGrav } from "./workDone/grav";
@@ -158,7 +157,6 @@ export const workDoneProps: DecisionShellProps = {
     skillSheet: true,
     questionStage: MECH_STAGE,
     skillPrint: MC_PRINT,
-    devNotice: MC_NOTICE,
     noSandbox: true,
     levelLabels: {
       fd: ["Whole numbers in standard units", "Decimals and conversions, answered in kJ", "Find the force or the distance from the work done"],

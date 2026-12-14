@@ -2,7 +2,6 @@ import OpenSolution from "../../shared/decision/OpenSolution";
 import { DecisionShell, mechProblem, solveMech, type DecisionProblem, type GenerateContext, type SolveStep, type DecisionShellProps } from "../../shared/decision";
 import type { ShellOption } from "../../shared/decision/types";
 import { MechCanvas, MECH_STAGE, pickOne, type DiagramDisplay, type MechProblemData } from "../../shared/mechanics";
-import { MC_NOTICE } from "./mcNotice";
 import { MC_PRINT } from "./mcPrint";
 import { generateAvgPower } from "./power/avgpower";
 import { generateForceSpeed } from "./power/forcespeed";
@@ -160,7 +159,6 @@ export const powerProps: DecisionShellProps = {
     skillSheet: true,
     questionStage: MECH_STAGE,
     skillPrint: MC_PRINT,
-    devNotice: MC_NOTICE,
     noSandbox: true,
     levelLabels: {
       avgpower: ["Lifting a load: the power", "Work from a power and a time; braking", "A pump, or accelerating at constant power"],

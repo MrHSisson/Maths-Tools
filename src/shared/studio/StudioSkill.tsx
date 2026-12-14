@@ -212,8 +212,12 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const qs = config.questionStage;
   const stageFig = !!qs?.figure && (!qs.hasFigure || qs.hasFigure(problem)) && (!qs.figureInStudio || qs.figureInStudio(problem));   // the tool's own question picture (a table, a given graph)
   // the canvas before any working: a graph's blank axes on their own (not the old page's "your graph and working build up here"), any other tool's canvas as it is
-  const canvasFigure = problem.gx ? <div style={{ height: "min(46vh, 420px, 80vw)" }}><GxGraphOnly p={problem} step={undefined} /></div> : <Figure problem={problem} shown={shown} step={undefined} height={problem.mech ? "min(32vh, 300px)" : "min(46vh, 420px)"} />;
-  const showFigure = stageFig || !qs?.figure || !!qs.blankCanvas?.(problem);   // else its canvas as it stands before any working (a graph's blank axes)
+  const canvasFigure = problem.gx ? <div className="h-[min(46vh,420px,80vw)] lg:h-full"><GxGraphOnly p={problem} step={undefined} /></div> : <div className="h-[min(46vh,420px)] lg:h-full"><Figure problem={problem} shown={shown} step={undefined} height="100%" /></div>;
+  // a tool with its own Studio question layout (mechanics: the diagram alone in its cell, the givens under the words) uses that; otherwise its question figure or its canvas as it stands
+  const studioFig = qs?.studio ? (qs.studio.figure?.(problem, false) ?? null) : null;
+  const studioExtra = qs?.studio?.extra?.(problem) ?? null;
+  const showFigure = qs?.studio ? !!studioFig : stageFig || !qs?.figure || !!qs.blankCanvas?.(problem);   // else its canvas as it stands before any working (a graph's blank axes)
+  const figureNode: ReactNode = qs?.studio ? studioFig : stageFig && qs?.figure ? <div className="max-h-[50vh] overflow-auto lg:flex lg:h-full lg:max-h-none lg:items-center lg:justify-center" style={{ zoom: 0.8 }}>{qs.figure(problem)}</div> : canvasFigure;
 
   // ── header pieces (shared by the laptop and phone arrangements)
   // "Topics" goes back to the hub page the student came from (the chapter, on its Practise tab), never to a menu of this tool's topics
@@ -287,9 +291,12 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
     </div>
   );
 
+  const workingBtn = <button onClick={() => setWorking(true)} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-lg shadow-indigo-200 hover:bg-indigo-700"><ListOrdered size={16} /> Show the working</button>;
+  const answerBtn = answerText ? <button onClick={() => setAnswer(true)} className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-slate-700 shadow-lg ring-1 ring-slate-200 hover:bg-slate-50"><Eye size={16} /> Reveal answer</button> : null;
+  const newBtn = <button onClick={() => show(sub, level, chosen, freshQuestion(sub, level, chosen))} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-xl shadow-indigo-300/60 transition hover:bg-indigo-700"><RefreshCw size={16} /> New question</button>;
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-200/70 text-slate-900 lg:h-dvh lg:overflow-hidden">
-      <main className="mx-auto max-w-5xl px-4 pt-3 pb-28">
+      <main className="mx-auto max-w-5xl px-4 pt-3 pb-28 lg:flex lg:h-full lg:flex-col lg:pb-20">
         {/* one header card, balanced: laptop = title on the left, the level in the middle, the options on the right; phone = a centred title between back and more, then the level full width. The level's meaning is behind the (i), never written under the title. */}
         <header className="rounded-2xl bg-white px-3 py-2.5 shadow-md ring-1 ring-slate-200 sm:px-4">
           <div className="hidden items-center gap-4 lg:grid lg:grid-cols-[1.35fr_auto_1fr]">
@@ -316,26 +323,26 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
           </div>
         </header>
 
-        <div className="mt-4">
-          <div className="min-w-0">
-            <section className="relative rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200">
-              <ProjectButton onClick={() => setProjected(true)} />
-              <div className="lg:flex lg:items-start lg:gap-6">
-              <div className="min-w-0 lg:max-h-[56vh] lg:flex-1 lg:overflow-y-auto"><QuestionText prompt={problem.prompt} size={showFigure ? "text-base sm:text-lg" : "text-base sm:text-lg xl:text-xl"} compact={showFigure} flat /></div>
-              {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}
-              {showFigure && <FigurePanel className="lg:mt-9 lg:w-[42%] lg:shrink-0">{stageFig && qs?.figure ? <div className="max-h-[50vh] overflow-auto" style={{ zoom: 0.8 }}>{qs.figure(problem)}</div> : canvasFigure}</FigurePanel>}
+        <div className="mt-4 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
+          <section className="relative rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
+            <div className="lg:flex lg:min-h-0 lg:flex-1 lg:items-stretch lg:gap-6">
+              <div className="min-w-0 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
+                <QuestionText prompt={problem.prompt} size={showFigure ? "text-base sm:text-lg lg:text-xl xl:text-2xl" : "text-base sm:text-lg lg:text-2xl xl:text-3xl"} compact={showFigure} flat />
+                {studioExtra && <div className="mt-4">{studioExtra}</div>}
               </div>
-            </section>
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-              <button onClick={() => setWorking(true)} className="inline-flex h-9 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700"><ListOrdered size={16} /> Show the working</button>
-              {answerText && <button onClick={() => setAnswer(true)} className="inline-flex h-9 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50"><Eye size={16} /> Reveal answer</button>}
+              {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}
+              {showFigure && <FigurePanel className="lg:mt-0 lg:h-full lg:w-[46%] lg:shrink-0">{figureNode}</FigurePanel>}
             </div>
+          </section>
+          {/* phone: the actions in a row under the card; laptop and tablet: they float (below) */}
+          <div className="mt-3 flex flex-wrap items-center gap-3 lg:hidden">
+            {workingBtn}{answerBtn}
           </div>
         </div>
       </main>
 
       {projected && <ProjectCard label={tool.label} prompt={problem.prompt} onClose={() => setProjected(false)}
-        figure={showFigure ? (stageFig && qs?.figure ? qs.figure(problem) : canvasFigure) : undefined} />}
+        figure={showFigure ? (qs?.studio ? qs.studio.figure?.(problem, true) : stageFig && qs?.figure ? qs.figure(problem) : canvasFigure) : undefined} extra={studioExtra} />}
 
       {sheet}
       {answer && answerText && (
@@ -357,9 +364,9 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
       {working && <WorkingPopup key={String(every)} problem={problem} shown={shown} title="Working" prompt={problem.prompt} steps={wSteps} model={null} onClose={() => setWorking(false)}
         toggle={folded.length !== steps.length ? { every, onToggle: () => setEvery((e) => !e) } : undefined} />}
 
-      <button onClick={() => show(sub, level, chosen, freshQuestion(sub, level, chosen))} className="fixed bottom-4 right-4 z-20 inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-xl shadow-indigo-300/60 transition hover:bg-indigo-700">
-        <RefreshCw size={16} /> New question
-      </button>
+      {/* laptop and tablet: the actions float at the bottom right, so the card can use the whole screen above them; the phone keeps the row under the card and one floating New question */}
+      <div className="fixed bottom-4 right-4 z-20 hidden items-center gap-2 lg:flex"><ProjectButton inline onClick={() => setProjected(true)} />{workingBtn}{answerBtn}{newBtn}</div>
+      <div className="fixed bottom-4 right-4 z-20 lg:hidden">{newBtn}</div>
     </div>
   );
 }
