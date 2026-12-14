@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronDown, FileText, X } from "lucide-react";
+import { ChevronDown, FileText, Maximize2, X } from "lucide-react";
 import type { DecisionProblem, SolveStep } from "../decision/types";
 import { InlineMath } from "../components/MathRenderer";
 import { useLayoutMode, usePhoneDevice } from "../layoutMode";
@@ -27,7 +27,8 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
 }) {
   const layoutPhone = useLayoutMode().phone, phoneDevice = usePhoneDevice(), narrow = useNarrowWindow(), phone = layoutPhone || phoneDevice || narrow;   // the real window width wins over "View as": the split cannot fit in under 641px   // a phone held sideways is still a phone
   const [at, setAt] = useState(0);
-  const [qPop, setQPop] = useState(false);   // laptop: the question on request, as a pop-up over the working
+  const [qPop, setQPop] = useState(false);
+  const [picPop, setPicPop] = useState(false);   // a static picture, large, on request   // laptop: the question on request, as a pop-up over the working
   const [qOpen, setQOpen] = useState(!phone);   // the question is always whole: open at full width on a laptop, folded to one line on a phone until asked for
   const beats = steps.length + (model ? 1 : 0);
   const reach = Math.min(at, Math.max(0, beats - 1));
@@ -90,15 +91,27 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
               : <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:min-w-0 lg:flex-1 lg:border-b-0 lg:border-r" style={{ "--working-scale": 0.74 } as CSSProperties}>
                   <Figure problem={problem} shown={shown} step={figStep} height={420} fill />
                 </div>)}
-            <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${diagram ? "" : "lg:w-[380px] lg:flex-none xl:w-[440px]"}`}>
+            <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${diagram ? "" : "lg:w-[42%] lg:flex-none"}`}>
               {/* two patterns: a picture beside the page (the page is both the maths and the reasons), or a canvas that holds the working with only the reasons beside it */}
               {diagram
                 ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} open scale={1.1} />
                 : <div className="flex min-h-0 flex-1 flex-col">
-                  {mechStatic && problem.mech && problem.mech.display !== "hidden" && <div className="mx-auto w-full shrink-0 border-b border-slate-100 px-4 py-3 [&_svg]:mx-auto [&_svg]:max-h-[26vh] [&_svg]:w-auto [&_svg]:max-w-full"><MechPinned data={problem.mech} view={figStep?.mechView} /></div>}
+                  {mechStatic && problem.mech && problem.mech.display !== "hidden" && (
+                    <button onClick={() => setPicPop(true)} title="Show the picture large" aria-label="Show the picture large" className="group relative mx-auto block w-full shrink-0 cursor-zoom-in border-b border-slate-100 px-4 py-3 text-left [&_svg]:mx-auto [&_svg]:max-h-[34vh] [&_svg]:w-auto [&_svg]:max-w-full">
+                      <MechPinned data={problem.mech} view={figStep?.mechView} />
+                      <span className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-slate-500 opacity-70 group-hover:opacity-100"><Maximize2 size={14} /></span>
+                    </button>)}
                   <div className="relative min-h-0 flex-1"><div className="absolute inset-0">
                     <StepCascade steps={steps} idx={step} answer={model && reach >= steps.length ? model.join("\n") : null} all={false} />
                   </div></div></div>}
+            </div>
+          </div>
+        )}
+        {picPop && problem.mech && (
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-slate-900/30 p-6" onClick={() => setPicPop(false)}>
+            <div role="dialog" aria-label="The picture" onClick={(e) => e.stopPropagation()} className="w-full max-w-5xl rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-slate-200">
+              <div className="mb-3 flex items-center justify-between"><span className="text-xs font-semibold uppercase tracking-widest text-slate-400">Picture</span><button onClick={() => setPicPop(false)} aria-label="Close the picture" className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={18} /></button></div>
+              <div className="[&_svg]:mx-auto [&_svg]:max-h-[70vh] [&_svg]:w-full"><MechPinned data={problem.mech} view={figStep?.mechView} /></div>
             </div>
           </div>
         )}
