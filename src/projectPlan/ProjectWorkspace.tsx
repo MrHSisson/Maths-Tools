@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { PAGE_BG } from "../shared/colors";
 import { clearPlanParam, onOpenProjectPlan, planRequestedByUrl } from "./openPlan";
+import PlanLogin from "./PlanLogin";
 
 const ProjectPlanPanel = lazy(() => import("./ProjectPlanPanel"));
 const OPEN_KEY = "mt-project-plan-open";
@@ -63,6 +64,19 @@ export default function ProjectWorkspace({ enabled, children }: { enabled: boole
   const wantsPlan = useRef(planRequestedByUrl());
   const openRef = useRef(open);
   openRef.current = open;
+  // Ctrl+I: the plan (when logged in) or a log-in panel (when not)
+  const [login, setLogin] = useState(false);
+  const enabledRef = useRef(enabled);
+  enabledRef.current = enabled;
+  useEffect(() => {
+    const ctrlI = (event: KeyboardEvent) => {
+      if (!event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || event.code !== "KeyI") return;
+      event.preventDefault();
+      if (enabledRef.current) changeOpen(!openRef.current); else setLogin((v) => !v);
+    };
+    document.addEventListener("keydown", ctrlI);
+    return () => document.removeEventListener("keydown", ctrlI);
+  }, [changeOpen]);
   useEffect(() => {
     if (!enabled) return;
     if (wantsPlan.current) { wantsPlan.current = false; clearPlanParam(); changeOpen(true); }
@@ -75,6 +89,7 @@ export default function ProjectWorkspace({ enabled, children }: { enabled: boole
   }, [enabled, changeOpen]);
 
   return <>
+    {login && !enabled && <PlanLogin onClose={() => setLogin(false)} onUnlocked={() => { setLogin(false); changeOpen(true); }} />}
     {enabled && <Suspense fallback={null}>
       <ProjectPlanPanel open={open} setOpen={changeOpen} panelWidth={panelWidth} fullscreen={expanded} canDock={canDock}
         minWidth={minWidth} maxWidth={maxWidth}
