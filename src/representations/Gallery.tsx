@@ -1,8 +1,10 @@
+import {useDevMode} from "../devMode";
+import {share,unshare,useShared,type Shared} from "./shared";
 import {LineControls} from "../worksheets/LineControls";
 import {representationItem,loadPresets,readPreset,storePreset,removePreset,type Model,type Preset} from "./presets";
 import {collectionSheet,saveNewDraft} from "./sheet";
 import { lazy, Suspense, useState, useSyncExternalStore } from "react";
-import { ArrowLeft, ArrowUpRight, Search, RotateCcw, LineChart, Download } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Search, RefreshCw, RotateCcw, LineChart, Download } from "lucide-react";
 import { diagramDefaults, type Item } from "../worksheets/model";
 import DiagramControls from "../worksheets/DiagramControls";
 import { Axes, WorksheetDiagram } from "../worksheets/Diagrams";
@@ -73,9 +75,12 @@ function readSaved(){
   try{return loadPresets(localStorage);}catch{return [];}
 }
 type Save=(name:string,item:Item,id?:string)=>void;
-function Playground({entry:[id,label],picker,back,preset,save,remove,add}:{
+function Playground({entry:[id,label],picker,back,preset,save,remove,add,cloud,updated}:{
+  cloud?:Shared;updated:(row:Shared)=>void;
   entry:typeof entries[number];picker?:Picker;back:()=>void;preset?:Preset;save:Save;remove:(id:string)=>void;add?:(choice:Choice)=>void
 }){
+  const signedIn=useDevMode();
+  const [busy,wait]=useState(false);
   const title=preset?.name??label;
   const [model,set]=useState(()=>preset?.model??initial(id));
   const [name,rename]=useState(preset?.name??"");
@@ -101,13 +106,29 @@ function Playground({entry:[id,label],picker,back,preset,save,remove,add}:{
         <div className="rep-actions">
           {picker?<button onClick={()=>picker.insert({item,title,model})}>{picker.action}</button>:<button disabled={!add} onClick={()=>add?.({item,title,model})}>{add?"Add to selection":"Selection full"}</button>}
           <button onClick={()=>{edit(!editing);notify("");}} aria-expanded={editing}>{preset?"Manage preset":"Save preset"}</button>
-          {editing && <div className="rep-save">
+          {editing && <fieldset className="rep-save" disabled={busy}>
             <label>Preset name<input value={name} maxLength={80} onChange={e=>rename(e.target.value)} placeholder={label}/></label>
             <button disabled={!name.trim()} onClick={()=>{
-              try{save(name.trim(),item,preset?.id);notify("Saved in this browser.");edit(false);}
+              try{save(name.trim(),item,cloud?undefined:preset?.id);notify("Saved in this browser.");edit(false);}
               catch(e){notify((e as Error).message);}
-            }}>{preset?"Update preset":"Save"}</button>
-            {preset && <>
+            }}>{cloud?"Save locally":preset?"Update preset":"Save"}</button>
+            {signedIn && <button disabled={!name.trim()} onClick={async()=>{
+              wait(true);
+              try{
+                const row=await share(name.trim(),item,cloud);
+                if(cloud)updated(row);
+                notify("Saved to Shared on signed-in devices.");edit(false);
+              }catch(e){notify((e as Error).message);}
+              finally{wait(false);}
+            }}>{cloud?"Update shared preset":"Save to Shared"}</button>}
+            {cloud && <button onClick={async()=>{
+              if(!window.confirm("Remove "+cloud.name+" from Shared on all devices?"))return;
+              wait(true);
+              try{await unshare(cloud);back();}
+              catch(e){notify((e as Error).message);}
+              finally{wait(false);}
+            }}>Remove from Shared</button>}
+            {preset && !cloud && <>
               <button disabled={!name.trim()||name.trim()===preset.name} onClick={()=>{
                 try{save(name.trim(),item);notify("Copy saved in this browser.");edit(false);}
                 catch(e){notify((e as Error).message);}
@@ -117,7 +138,7 @@ function Playground({entry:[id,label],picker,back,preset,save,remove,add}:{
                 try{remove(preset.id);}catch{notify("Unable to delete this preset.");}
               }}>Delete</button>
             </>}
-          </div>}
+          </fieldset>}
           {notice && <small role="status">{notice}</small>}
           {!picker && <SheetActions items={[item]} title={title}/>}
         </div>
@@ -144,7 +165,11 @@ export default function Gallery({picker}:{picker?:Picker}={}){
   const [query,search]=useState("");
   const [saved,refresh]=useState(readSaved);
   const [message,report]=useState("");
-  const preset=saved.find(p=>"saved-"+p.id===hash);
+  const signedIn=useDevMode();
+  const sharedRoute=hash.startsWith("shared-");
+  const shared=useShared(signedIn && (sharedRoute||topic==="Shared"));
+  const cloud=signedIn && sharedRoute?shared.rows.find(p=>"shared-"+p.id===hash):undefined;
+  const preset=cloud||saved.find(p=>"saved-"+p.id===hash);
   const active=entries.find(([id])=>id===(preset?example(preset.model):hash));
   function save(name:string,item:Item,id?:string){
     if(readSaved().some(p=>p.id!==id && p.name.toLowerCase()===name.toLowerCase()))
@@ -164,17 +189,23 @@ export default function Gallery({picker}:{picker?:Picker}={}){
   const matches=(title:string,group:string,tags:string)=>(topic==="All"||topic===group) &&
     query.trim().toLowerCase().split(/\s+/).every(word=>(title+" "+group+" "+tags).toLowerCase().includes(word));
   const filtered=entries.filter(([,title,group,tags])=>matches(title,group,tags));
-  const visible=saved.filter(p=>{
+  const inShared=topic==="Shared" && signedIn;
+  const visible=(inShared?shared.rows:saved).filter(p=>{
     const entry=entries.find(([id])=>id===example(p.model));
-    return entry && matches(p.name+" "+entry[1],"Saved",entry[3]);
+    return entry && matches(p.name+" "+entry[1],inShared?"Shared":"Saved",entry[3]);
   });
   const lab=!picker && matches("Grapher Lab","Algebra","graphs quadratic curves intersections transformations inequalities");
   return <main className="rep" data-selection={choices.length>0}>
-    {active?<Playground picker={picker} back={()=>navigate("library")} preset={preset} save={save} remove={remove} entry={active} key={hash} add={choices.length<200?choice=>choose([...choices,choice]):undefined}/>:<>
+    {active?<Playground picker={picker} cloud={cloud} updated={shared.update} back={()=>{if(cloud){select("Shared");shared.reload();}navigate("library");}} preset={preset} save={save} remove={remove} entry={active} key={hash} add={choices.length<200?choice=>choose([...choices,choice]):undefined}/>:<>
       {!picker && location.protocol!=="file:" && <a href="/" className="rep-link"><ArrowLeft size={16}/> Maths Tools</a>}
       <header><h1>Representations</h1><label><Search size={18}/><input type="search" aria-label="Search representations" placeholder="Search models or topics" value={query} onChange={e=>search(e.target.value)}/></label></header>
-      <div className="rep-row">{["All",...new Set(entries.map(e=>e[2])),"Saved"].map(t=>
-        <button key={t} aria-pressed={topic===t} onClick={()=>select(t)}>{t==="Saved"?"Saved ("+saved.length+")":t}</button>)}</div>
+      <div className="rep-row">{["All",...new Set(entries.map(e=>e[2])),"Saved",...(signedIn?["Shared"]:[])].map(t=>
+        <button key={t} aria-pressed={topic===t} onClick={()=>{select(t);if(sharedRoute)navigate("library");}}>{t==="Saved"?"Saved ("+saved.length+")":t}</button>)}</div>
+      {inShared && <div className="rep-import">
+        <button className="rep-refresh" aria-label="Refresh shared presets" onClick={shared.reload}><RefreshCw size={16}/></button>
+        <span role="status">{shared.status}</span>
+      </div>}
+      {sharedRoute && !active && !inShared && <div role="status">{signedIn?shared.status||"Shared preset unavailable.":"Sign in to view this preset."}</div>}
       {topic==="Saved" && <div className="rep-import">
         <span>Saved in this browser</span>
         <label>Import preset<input type="file" accept=".json" className="sr-only" onChange={async e=>{
@@ -193,9 +224,9 @@ export default function Gallery({picker}:{picker?:Picker}={}){
         <span role="status">{message}</span>
       </div>}
       <div className="rep-grid">
-        {visible.map(p=><a key={p.id} href={"#saved-"+p.id} onClick={picker?e=>{e.preventDefault();navigate("saved-"+p.id);}:undefined} aria-label={p.name}>
+        {visible.map(p=><a key={p.id} href={(inShared?"#shared-":"#saved-")+p.id} onClick={picker?e=>{e.preventDefault();navigate((inShared?"shared-":"saved-")+p.id);}:undefined} aria-label={p.name}>
           <div className="rep-thumb" aria-hidden><div><Drawing model={p.model} answers/></div></div>
-          <small>Saved · {entries.find(([id])=>id===example(p.model))?.[1]}</small>
+          <small>{inShared?"Shared":"Saved"} · {entries.find(([id])=>id===example(p.model))?.[1]}</small>
           <strong>{p.name}<ArrowUpRight size={17}/></strong>
         </a>)}
         {filtered.map(([id,title,group])=><a key={id} href={"#"+id} onClick={picker?e=>{e.preventDefault();navigate(id);}:undefined} aria-label={title}>
@@ -203,7 +234,7 @@ export default function Gallery({picker}:{picker?:Picker}={}){
           <small>{group}</small><strong>{title}<ArrowUpRight size={17}/></strong>
         </a>)}
         {lab && <a href="#grapher" className="rep-lab"><div className="rep-thumb"><LineChart size={92} strokeWidth={1.2}/></div><small>Algebra · Interactive tool</small><strong>Grapher Lab <ArrowUpRight size={17}/></strong></a>}
-        {topic==="Saved"&&!saved.length?<p>Choose a model and select Save preset to keep it here.</p>:!visible.length&&!filtered.length&&!lab&&<button onClick={()=>{search("");select("All")}}>No matches · Clear filters</button>}
+        {topic==="Saved"&&!saved.length?<p>Choose a model and select Save preset to keep it here.</p>:!visible.length&&!filtered.length&&!lab&&!(inShared&&shared.status)&&<button onClick={()=>{search("");select("All")}}>No matches · Clear filters</button>}
       </div>
     </>}
     {!!choices.length && <section className="rep-selection">

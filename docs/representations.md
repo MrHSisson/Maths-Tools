@@ -7,7 +7,7 @@ Run `npm run -s lesson -- find "sharing in a ratio"`. Use `find list` for indexe
 
 - In the desktop deck editor select the preceding slide, then **New slide → Representations**. Choose a model or saved preset, preview the answer and insert. Undo works as for any new slide.
 - In a sectioned worksheet select the preceding part, then **Representations → Insert after this part**. The new part uses that section’s instructions and column settings. For a different task, start a section first. Text-only grids do not offer diagram insertion.
-- Presets stay in the current browser. Each insertion is a copy. Editing a slide or worksheet does not update a preset or other copies.
+- Saved presets stay in this browser unless you choose **Save to Shared**. Each insertion is a copy. Editing a slide or worksheet does not update a preset or other copies.
 
 ## One model for both builders
 
@@ -120,6 +120,12 @@ Use **Quadratic inequalities** to solve for x. For example, `S.quadratic("i2","S
 ### Overlapping inequalities
 
 Use **Overlapping inequalities** in the gallery, slide chooser or worksheet diagram menu. Build a slide with `S.region("r1","Where do all three hold?",{bounds:[{m:0,op:">=",k:0},{m:1,op:"<",k:3},{m:-1,op:"<=",k:3}]})`. Each boundary is y compared with mx + k. Use `m:"vertical"` for x compared with k. Choose two to four boundaries, integer gradients from −3 to 3 and constants from −5 to 5. Each click draws one boundary. The final click shows the common solution. Use `node scripts/worksheet.mjs regions` for four examples.
+
+## Shared presets
+
+Signed in to Developing tools, choose **Save preset → Save to Shared**. For an existing local preset use **Manage preset → Save to Shared**. This creates a separate copy accessible to everyone with Developing tools access. Open **Shared** in the gallery or either picker on another device. Refresh to retrieve changes. Use **Update shared preset** to change the shared copy. If someone edited it first, save a local copy of your changes before reopening the latest version.
+
+For agents, `npm run -s lesson -- preset --live` lists names. Add the exact quoted name to return just the model JSON for both builders. Use `npm run -s lesson -- preset example.json` for an offline one-item export. The commands only read data.
 
 ## Saved presets and graph styles
 

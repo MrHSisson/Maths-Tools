@@ -9,6 +9,7 @@ import {lookup} from "./representations.mjs";
 
 const help = `npm run -s lesson -- plan "topic and method" [--live] [--like ID] [--full]
 npm run -s lesson -- find "representation or teaching purpose"
+npm run -s lesson -- preset FILE.json | preset --live ["exact name"]
 npm run -s lesson -- audit [--full]
 npm run -s lesson -- check INPUT [--sheet FILE] [--route "A > B"]
 npm run -s lesson -- proof INPUT [--sheet FILE] [--route "A > B"]
@@ -47,6 +48,25 @@ async function main() {
   }});
 
   if (opts.help || !mode) return console.log(help);
+  if(mode==="preset"){
+    if(extra.length||opts.sheet||opts.full||opts.like||opts.route)throw Error(help);
+    const {readPreset}=await import("../src/representations/presets.ts");
+    if(!opts.live){
+      if(!input)throw Error(help);
+      return console.log(JSON.stringify(readPreset("",readFileSync(input,"utf8")).model));
+    }
+    const key=process.env.DEVELOPING_TOOLS_API_KEY;
+    if(!key)throw Error("Set DEVELOPING_TOOLS_API_KEY or pass an exported preset file without --live.");
+    const response=await fetch("https://maths-tools-phi.vercel.app/api/presets",{
+      headers:{"x-admin-key":key},redirect:"error",signal:AbortSignal.timeout(10000)
+    });
+    if(!response.ok||!response.headers.get("content-type")?.includes("json"))throw Error("Shared presets unavailable.");
+    const rows=await response.json();
+    if(!input)return console.log(rows.map(r=>JSON.stringify(r.data.title)).join("\n")||"No shared presets.");
+    const row=rows.find(r=>r.data.title===input);
+    if(!row)throw Error("Preset not found. List names with preset --live.");
+    return console.log(JSON.stringify(readPreset(row.id,JSON.stringify(row.data)).model));
+  }
   if (mode==="audit" && !input) return console.log((await import("./representationAudit.mjs")).audit(opts.full));
   if (mode==="find" && input) return console.log(lookup([input,...extra].join(" ")));
   if (!input || extra.length || !["plan","check","proof"].includes(mode)) throw new Error(help);

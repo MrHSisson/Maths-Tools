@@ -78,6 +78,10 @@ const SCHEMA = [
      parent text,
      position integer NOT NULL DEFAULT 0
    )`,
+  `CREATE TABLE IF NOT EXISTS maths.representation_presets (
+     id uuid PRIMARY KEY, version integer NOT NULL DEFAULT 1, data jsonb NOT NULL
+   )`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS representation_names ON maths.representation_presets (lower(data->>'title'))`,
   `CREATE TABLE IF NOT EXISTS maths.worksheets (
      id text PRIMARY KEY,
      version integer NOT NULL DEFAULT 1,

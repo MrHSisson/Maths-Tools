@@ -50,3 +50,5 @@
 .rep-import label{cursor:pointer;padding:8px 12px;border-radius:8px;color:white;background:#163864}
 .rep-import label:focus-within{outline:2px solid #5287c9}
 .rep-grid strong,.rep h1{overflow-wrap:anywhere}
+.rep-refresh{display:grid;place-items:center;width:40px;height:40px;border:1px solid #dce1e7;border-radius:50%;background:white}
+@media(max-width:700px){.rep .rep-row button,.rep .rep-actions button,.rep aside select{min-height:40px}.rep-save{min-width:0}}
