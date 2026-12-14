@@ -3,6 +3,7 @@ import { Check, Clock, Eye, EyeOff, ListOrdered, MoreHorizontal, RefreshCw } fro
 import type { DecisionProblem, ExamPart, SolveStep } from "../decision/types";
 import { InlineMath } from "../components/MathRenderer";
 import { Figure, FigurePanel } from "./figure";
+import { ProjectButton, ProjectCard } from "./ProjectCard";
 import WorkingPopup from "./WorkingPopup";
 
 // ═════════════════════════════════════════════════════════════════════
@@ -103,6 +104,7 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
   const [open, setOpen] = useState<boolean[]>(() => parts.map(() => false));
   const [working, setWorking] = useState<Record<number, boolean>>({});
   const [every, setEvery] = useState(false);
+  const [projected, setProjected] = useState(false);
   const revealed = open.filter(Boolean).length;
   const toggle = (i: number) => { setOpen((o) => o.map((v, k) => (k === i ? !v : v))); setWorking((w) => ({ ...w, [i]: false })); };
   const allOpen = revealed === parts.length;
@@ -179,12 +181,18 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
 
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2 [&>*]:min-w-0 items-start">
           {/* the hero: the problem and its figure */}
-          <section className="rounded-2xl bg-white p-5 shadow-lg shadow-indigo-100/60 ring-1 ring-slate-100 lg:sticky lg:top-4">
+          <section className="relative rounded-2xl bg-white p-5 shadow-lg shadow-indigo-100/60 ring-1 ring-slate-100 lg:sticky lg:top-4">
+            <ProjectButton onClick={() => setProjected(true)} />
             <div className="text-base leading-relaxed text-slate-900">
               {exam.intro.split("\n").map((ln, i) => <p key={i} className={ln.startsWith("$") ? "pl-4" : ""}><InlineMath text={ln} /></p>)}
             </div>
             <FigurePanel><Figure problem={problem} shown={shown} step={undefined} /></FigurePanel>
           </section>
+
+          {projected && <ProjectCard label="Exam question" onClose={() => setProjected(false)}>
+            {exam.intro.split("\n").map((ln, i) => <p key={i} className={`mb-3 ${ln.startsWith("$") ? "pl-4" : ""}`}><InlineMath text={ln} /></p>)}
+            <div className="mt-6"><FigurePanel><Figure problem={problem} shown={shown} step={undefined} /></FigurePanel></div>
+          </ProjectCard>}
 
           {/* the parts */}
           <section>

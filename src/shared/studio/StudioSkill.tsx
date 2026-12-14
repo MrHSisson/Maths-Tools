@@ -10,6 +10,7 @@ import type { QOTab } from "../types";
 import { MoreMenu, StudioMenu, type StudioTopic } from "./ExamStudio";
 import { Figure, FigurePanel } from "./figure";
 import QuestionText from "../decision/QuestionText";
+import { ProjectButton, ProjectCard } from "./ProjectCard";
 import WorkingPopup from "./WorkingPopup";
 
 // ═════════════════════════════════════════════════════════════════════
@@ -56,6 +57,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const [infoFor, setInfoFor] = useState<string | null>(null);
   const [tabPicked, setTabPicked] = useState<QOTab | null>(null);
   const [working, setWorking] = useState(false);
+  const [projected, setProjected] = useState(false);
   const [every, setEvery] = useState(false);
   const [answer, setAnswer] = useState(false);
 
@@ -66,7 +68,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
     for (const [k, v] of Object.entries(ch)) q.set(`o_${k}`, v);
     window.history.replaceState(null, "", `${window.location.pathname}?${q.toString()}`);
   };
-  const show = (s: string | null, lv: number, ch: Chosen, p: DecisionProblem | null) => { setPending(false); setSub(s); setLevel(lv); setChosen(ch); setProblem(p); setAnswer(false); setWorking(false); setUrl(s, lv, ch, p); };
+  const show = (s: string | null, lv: number, ch: Chosen, p: DecisionProblem | null) => { setPending(false); setSub(s); setLevel(lv); setChosen(ch); setProblem(p); setAnswer(false); setWorking(false); setProjected(false); setUrl(s, lv, ch, p); };
 
   const topics: StudioTopic[] = tools.map((t) => ({ key: t.key, label: t.label, blurb: t.blurb ?? "" }));
   const levelLabels = Array.from({ length: maxLevels }, (_, i) => ({ label: `Level ${i + 1}`, hint: labelList(sub ?? tools[0].key)[i] ?? "" }));
@@ -168,7 +170,8 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
 
         <div className="mt-4">
           <div className="min-w-0">
-            <section className="rounded-2xl bg-white p-5 shadow-lg shadow-indigo-100/60 ring-1 ring-slate-100">
+            <section className="relative rounded-2xl bg-white p-5 shadow-lg shadow-indigo-100/60 ring-1 ring-slate-100">
+              <ProjectButton onClick={() => setProjected(true)} />
               <QuestionText prompt={problem.prompt} size="text-base sm:text-lg" compact />
               {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}
               {(!qs?.figure || !qs.hasFigure || qs.hasFigure(problem)) && <FigurePanel>{qs?.figure ? qs.figure(problem) : <Figure problem={problem} shown={shown} step={undefined} />}</FigurePanel>}
@@ -181,6 +184,11 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
           </div>
         </div>
       </main>
+
+      {projected && <ProjectCard label={tool.label} onClose={() => setProjected(false)}>
+        <QuestionText prompt={problem.prompt} size="text-2xl xl:text-3xl" />
+        {(!qs?.figure || !qs.hasFigure || qs.hasFigure(problem)) && <div className="mt-6"><FigurePanel>{qs?.figure ? qs.figure(problem) : <Figure problem={problem} shown={shown} step={undefined} />}</FigurePanel></div>}
+      </ProjectCard>}
 
       {sheet}
 
