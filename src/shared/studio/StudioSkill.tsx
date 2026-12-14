@@ -49,7 +49,7 @@ const sentenceOf = (p: DecisionProblem): string => {
 };
 const seedOf = (p: DecisionProblem): number | undefined => { const s = extras(p)._seed; return typeof s === "number" ? s : undefined; };
 
-export default function StudioSkill({ generate, solve, renderCanvas, config, condense }: DecisionShellProps & { condense?: (steps: SolveStep[], problem: DecisionProblem, subTool: string) => SolveStep[] }) {
+export default function StudioSkill({ generate, solve, renderCanvas, config, condense, backHref = "/", backLabel }: DecisionShellProps & { backHref?: string; backLabel?: string; condense?: (steps: SolveStep[], problem: DecisionProblem, subTool: string) => SolveStep[] }) {
   const groups: ShellOption[] = config.options ?? [];
   const tools = config.subTools?.length ? config.subTools : [{ key: "", label: config.pageTitle, blurb: config.purpose, levels: config.levels }];
   const levelsOf = (sub: string) => tools.find((t) => t.key === sub)?.levels ?? config.levels ?? 1;
@@ -159,7 +159,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
 
   if (sub === null || !problem) {
     return <StudioMenu eyebrow={config.pageTitle} title={config.instruction ? `${config.instruction}s` : "Questions"} topics={topics} levels={[]} level={level} onLevel={setLevel}
-      onStart={(key) => { const lv = Math.min(level, levelsOf(key)); show(key, lv, {}, freshQuestion(key, lv, {})); }} onBack={() => { window.location.href = "/"; }} />;
+      onStart={(key) => { const lv = Math.min(level, levelsOf(key)); show(key, lv, {}, freshQuestion(key, lv, {})); }} onBack={() => { window.location.href = backHref; }} backLabel={backLabel} />;
   }
 
   const tool = tools.find((t) => t.key === sub)!;

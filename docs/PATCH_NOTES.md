@@ -49,6 +49,8 @@ Keep the split even when a session only touches one.
 Agent: Claude Code
 Notes: branch claude/youthful-knuth-ox9aqg.
 
+- **Wired through the hub.** In Developing-tools mode the Decision Maths hub (`/decision-overview`) now opens the Studio pages for Formulating LP and Graphical LP (a `STUDIO_PAGE` map in `DecisionOverview.tsx`); everyone else, and every other tool, still gets the classic pages. The Studio topic menu's back button returns to the hub (`backHref` / `backLabel`). The region question's limits now use the same shaded card as the LP question.
+
 ## 2026-12-13 — Linear Programming exam questions: first slice (formulate, draw and solve, minimise by simplex)
 
 - New **Linear Programming Exam Questions** page (`/lp-exam`, off until reviewed): multi-part exam-style questions with marks, a model answer and a mark scheme for each part, in the same layout as the Critical Path and Network Flows exam pages (one part at a time or all parts, the picture pinned, a (?) for the working, Practise this on every part).

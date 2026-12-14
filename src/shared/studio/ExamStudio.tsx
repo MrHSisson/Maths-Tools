@@ -28,15 +28,15 @@ const answerStepOf = (p: ExamPart): SolveStep | undefined => p.stepView ?? (p.vi
 export interface StudioTopic { key: string; label: string; blurb: string }
 
 /** a plain list of question types and one AS / A-level switch above it; tapping a row starts that question at the chosen level */
-export function StudioMenu({ eyebrow, title, topics, levels, level, onLevel, onStart, onBack }: {
+export function StudioMenu({ eyebrow, title, topics, levels, level, onLevel, onStart, onBack, backLabel = "Home" }: {
   eyebrow: string; title: string; topics: StudioTopic[];
   levels: { label: string; hint: string }[]; level: number; onLevel: (n: number) => void;
-  onStart: (topic: string) => void; onBack?: () => void;
+  onStart: (topic: string) => void; onBack?: () => void; backLabel?: string;
 }) {
   return (
     <div className={PAGE}>
       <main className="mx-auto max-w-4xl px-4 pt-6 pb-12">
-        {onBack && <button onClick={onBack} className="text-xs font-medium text-slate-500 hover:text-slate-800">‹ Home</button>}
+        {onBack && <button onClick={onBack} className="text-xs font-medium text-slate-500 hover:text-slate-800">‹ {backLabel}</button>}
         <div className="mt-3 text-xs font-semibold uppercase tracking-widest text-slate-400">{eyebrow}</div>
         <h1 className="mt-1 text-3xl font-semibold tracking-tight">{title}</h1>
         {levels.length > 1 && <div className="mt-5 inline-flex rounded-full bg-slate-200/70 p-1">

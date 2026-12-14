@@ -17,3 +17,5 @@ Strand: Maths
 
 Agent: Claude Code
 Notes: branch claude/youthful-knuth-ox9aqg.
+
+- **Wired through the hub.** In Developing-tools mode the Decision Maths hub (`/decision-overview`) now opens the Studio pages for Formulating LP and Graphical LP (a `STUDIO_PAGE` map in `DecisionOverview.tsx`); everyone else, and every other tool, still gets the classic pages. The Studio topic menu's back button returns to the hub (`backHref` / `backLabel`). The region question's limits now use the same shaded card as the LP question.
