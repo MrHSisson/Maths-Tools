@@ -353,12 +353,13 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
           const showsA2 = chapter.statements.some(x => !x.as || x.a2Adds) || cards.some(t => t.skills.some(l => !l.as));
           const practiseCards = cards.filter(t => !t.revision), revisionCards = cards.filter(t => t.revision);
           const examShown = !!chapter.exam && (planning || chapter.exam.link.live);
-          const has: Record<SectionKey, boolean> = { glance: false, practise: practiseCards.length > 0 || uncovered.length > 0, flashcards: revisionCards.length > 0, exam: examShown };
+          const hasLegacy = planning && chapter.statements.some(x => x.legacy.length > 0 || x.note);
+          const hasBanks = planning && SHOW_OLDER_PAPERS && chapter.resources.length > 0;
+          const has: Record<SectionKey, boolean> = { glance: false, practise: practiseCards.length > 0 || uncovered.length > 0, flashcards: revisionCards.length > 0, exam: examShown || hasLegacy || hasBanks };
           const current: SectionKey = section && has[section] ? section : (["practise", "flashcards", "exam"] as const).find(k => has[k]) ?? "practise";
           return (
             <div>
-              <div className="text-xs font-semibold uppercase tracking-widest text-slate-400">{p.title} · {chapter.id}</div>
-              <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">{chapter.name}</h1>
+              <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{chapter.name}</h1>
               {chapter.notice && <div className="mt-3 overflow-hidden rounded-xl border border-amber-200"><DevNotice id={`/hub/${chapter.id}`} text={chapter.notice} /></div>}
 
               <SectionTabs current={current} has={has} onPick={setSection} />
@@ -371,7 +372,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                       {t.revision ? <span className="text-sm text-slate-500">Revision</span> : <span className="text-sm text-slate-500">{t.skills.length} skill{t.skills.length === 1 ? "" : "s"}</span>}
                       {planning && t.studio && <StudioTag />}
                       {planning && !t.live && <span className={`${tag} bg-amber-50 text-amber-800`}>Dev</span>}
-                      {t.path && (
+                      {t.path && t.skills.length === 0 && (   // a card with skill rows goes straight to the skills: no middle page
                         <a href={t.path} className={`ml-auto inline-flex items-center gap-1 font-semibold text-indigo-700 hover:underline ${phone ? "min-h-[44px]" : ""}`}>
                           Open the tool <ChevronRight size={16} />
                         </a>
@@ -416,7 +417,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                 {current === "exam" && examShown && chapter.exam && (
                   <a href={chapter.exam.link.href} className={`${card} group flex items-center justify-between gap-4 p-4 hover:shadow-lift sm:px-5`}>
                     <span className="min-w-0">
-                      <span className="block font-semibold text-slate-900">Exam-style questions</span>
+                      <span className="flex items-center gap-2 font-semibold text-slate-900">Exam-style questions{planning && chapter.exam.link.studio && <StudioTag />}</span>
                       <span className="mt-0.5 block text-sm text-slate-500">{chapter.exam.text}</span>
                     </span>
                     <ChevronRight size={20} className="shrink-0 text-slate-300 group-hover:text-indigo-700" />
@@ -425,7 +426,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
               </div>
               {current === "practise" && showsA2 && <p className="mt-3 px-1 text-sm text-slate-500"><span className={a2Tag}>A2</span> marks anything beyond the AS course.</p>}
 
-            {planning && chapter.statements.some(x => x.legacy.length > 0 || x.note) && (
+            {current === "exam" && hasLegacy && (
               <details className={`${card} mt-4 px-4 py-3`}>
                 <summary className="cursor-pointer font-semibold text-slate-800">The older specification <span className={`${tag} ml-1 bg-amber-50 text-amber-800`}>Developing</span></summary>
                 <p className="mt-2 text-sm text-slate-500">Which legacy module each statement's content came from. To be built out as its own part of the hub.</p>
@@ -441,7 +442,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                 </ul>
               </details>
             )}
-            {planning && SHOW_OLDER_PAPERS && chapter.resources.length > 0 && (
+            {current === "exam" && hasBanks && (
               <details className={`${card} mt-4 px-4 py-3`}>
                 <summary className="cursor-pointer font-semibold text-slate-800">Question banks ({chapter.resources.length})</summary>
                 <div className="mt-3 grid gap-2 md:grid-cols-2">{chapter.resources.map(r => <ResourceLink key={r.url} r={r} />)}</div>

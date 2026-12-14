@@ -11,7 +11,7 @@ import { DECISION_CHAPTERS, DECISION_GENERAL_RESOURCES, DECISION_OUT_OF_SPEC, DE
 
 /** a sub-tool as a link that opens its tool on that sub-tool, with the course and kind of practice that show it */
 /** the tools already moved onto the Studio design: in Developing-tools mode the hub opens these pages instead of the classic ones (the classic routes stay until the cut-over) */
-const STUDIO_PAGE: Record<string, string> = { "lp-formulate": "/studio-formulating", "lp-graphical": "/studio-graphical", "lp-simplex": "/studio-simplex" };
+const STUDIO_PAGE: Record<string, string> = { "lp-formulate": "/studio-formulating", "lp-graphical": "/studio-graphical", "lp-simplex": "/studio-simplex", "lp-exam": "/studio-lab" };
 
 const linkOf = (studio: boolean) => (r: SubToolRef): SpecLink[] => {
   const t = ALL_TOOLS.find(x => x.id === r.tool);

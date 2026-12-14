@@ -33,13 +33,16 @@ const setUrl = (t: string | null, lv: number, p: DecisionProblem | null) => {
   window.history.replaceState(null, "", t && seed !== undefined ? `${window.location.pathname}?topic=${t}&level=${lv}&seed=${seed}` : window.location.pathname);
 };
 
-/** the state a link asks for, or null when it is missing, stale or invalid */
+/** the hub names an exam kind as `?tool=lpAny`; the page's own links say `?topic=any` */
+const TOPIC_OF_TOOL: Record<string, string> = { lpAny: "any", lpF: "lpF", lpG1: "lpG1", lpS2: "lpS2" };
+
+/** the state a link asks for, or null when it is missing, stale or invalid. A link with no level starts at AS and one with no seed (the hub's Exam card) draws a fresh question. */
 function fromLink(): { topic: string; level: number; problem: DecisionProblem } | null {
   try {
     const q = new URLSearchParams(window.location.search);
-    const topic = q.get("topic"), level = Number(q.get("level")), seed = Number(q.get("seed"));
-    if (!topic || !TOPICS.some((t) => t.key === topic) || !(level === 1 || level === 2) || !Number.isFinite(seed) || q.get("seed") === "") return null;
-    return { topic, level, problem: generateFromSeed(seed, () => build(topic, level)) };
+    const topic = q.get("topic") ?? TOPIC_OF_TOOL[q.get("tool") ?? ""], level = q.get("level") === null ? 1 : Number(q.get("level")), seedRaw = q.get("seed");
+    if (!topic || !TOPICS.some((t) => t.key === topic) || !(level === 1 || level === 2) || (seedRaw !== null && (seedRaw === "" || !Number.isFinite(Number(seedRaw))))) return null;
+    return { topic, level, problem: seedRaw === null ? fresh(topic, level) : generateFromSeed(Number(seedRaw), () => build(topic, level)) };
   } catch { return null; }
 }
 
@@ -70,7 +73,7 @@ export default function StudioLab() {
   };
 
   if (!topic || !problem)
-    return <StudioMenu eyebrow="Linear programming" title="Exam questions" topics={TOPICS} levels={LEVELS} level={level} onLevel={setLevel} onStart={(t) => show(t, level, fresh(t, level))} onBack={() => { window.location.href = "/"; }} />;
+    return <StudioMenu eyebrow="Linear programming" title="Exam questions" topics={TOPICS} levels={LEVELS} level={level} onLevel={setLevel} onStart={(t) => show(t, level, fresh(t, level))} onBack={() => { window.location.href = "/decision-overview"; }} backLabel="Decision Maths" />;
   return (
     <StudioQuestion practiseHref={practiseHref} key={problem.exam!.id} problem={problem} shown={shown} eyebrow={`${TOPICS.find((t) => t.key === topic)?.label ?? ""} · ${LEVELS[level - 1].label}`}
       condense={condenseLpWorking} onPrint={print} onShare={() => { void navigator.clipboard?.writeText(window.location.href); }}
