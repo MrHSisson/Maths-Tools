@@ -5,7 +5,10 @@ import { InlineMath } from "../components/MathRenderer";
 import { useLayoutMode, usePhoneDevice } from "../layoutMode";
 import { Figure } from "./figure";
 import type { CSSProperties } from "react";
-import StepContent from "./StepContent";
+import { rowsOf } from "./StepContent";
+import WorkingPage, { Newest } from "../decision/WorkingPage";
+import { Row } from "../decision/LpWorking";
+import type { SolveStep as MechStep } from "../decision/types";
 import StepCascade from "../decision/StepCascade";
 import QuestionText from "../decision/QuestionText";
 import { GxGraphOnly } from "../decision/GxWorking";
@@ -20,6 +23,22 @@ const useNarrowWindow = (): boolean => {
 
 /** The working as a pop-up, the same for an exam part and a skill question: the whole screen on a phone (one list of small steps, finished ones folded), and on a laptop or tablet the working
  *  space on the left with the steps beside it. `toggle` offers the key steps / every step switch when the tool can fold its working. */
+/** the mechanics canvas: the same working page every canvas tool uses (heading, centred column, the rows each step adds, the newest in blue); the picture is not on it, it is above the reasons */
+function MechPage({ steps, idx }: { steps: MechStep[]; idx: number }) {
+  const upto = steps.slice(0, idx + 1);
+  const col = { display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "0.5em" } as const;
+  return (
+    <WorkingPage watch={`${idx}`}>
+      <div style={col}>
+        {upto.map((st, i) => {
+          const rows = rowsOf(st), line = <div key={i} style={{ ...col, marginTop: i ? "0.7em" : 0 }}>{rows.map((r, j) => <Row key={j} r={r} fresh={i === idx} big={r.k === "tex"} />)}</div>;
+          return i === idx ? <Newest key={i}>{line}</Newest> : line;
+        })}
+      </div>
+    </WorkingPage>
+  );
+}
+
 export default function WorkingPopup({ problem, shown, title, prompt, steps, model, onClose, toggle }: {
   problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode;
   title: string; prompt: string; steps: SolveStep[]; model: string[] | null; onClose: () => void;
@@ -85,8 +104,8 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
                   <div className="absolute inset-2">{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : problem.mech ? <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:w-full"><MechPinned data={problem.mech} view={figStep.mechView} /></div> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
                 </div>
               : mechStatic
-              ? <div className="min-h-0 max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 px-8 py-6 lg:max-h-none lg:min-w-0 lg:flex-1 lg:border-b-0 lg:border-r">
-                  <div style={{ zoom: 1.35 }} className="mx-auto flex max-w-3xl flex-col gap-5">{steps.slice(0, step + 1).map((st, i) => <StepContent key={i} st={st} size="page" fresh={false} />)}</div>
+              ? <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:min-w-0 lg:flex-1 lg:border-b-0 lg:border-r" style={{ "--working-scale": 0.74 } as CSSProperties}>
+                  <div className="relative h-[320px] w-full lg:h-full lg:min-h-[320px]"><MechPage steps={steps} idx={step} /></div>
                 </div>
               : <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:min-w-0 lg:flex-1 lg:border-b-0 lg:border-r" style={{ "--working-scale": 0.74 } as CSSProperties}>
                   <Figure problem={problem} shown={shown} step={figStep} height={420} fill />

@@ -318,7 +318,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
             </div>
             {aboutOpen && <p role="note" className="mt-3 rounded-xl bg-slate-900 p-3 text-sm leading-snug text-white">{p.about}</p>}
 
-            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:min-h-0 lg:flex-1 lg:auto-rows-fr lg:grid-cols-3 lg:pb-2">
+            <div className="mt-5 grid content-start gap-4 sm:grid-cols-2 lg:auto-rows-[clamp(110px,calc((100dvh-15rem)/3),210px)] lg:grid-cols-3 lg:pb-2">
               {p.chapters.map((c, ci) => {
                 const open = shownTools(c.tools, planning).filter(t => !t.revision), ac = accentOf(ci);
                 return (

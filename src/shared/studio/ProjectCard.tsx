@@ -7,13 +7,13 @@ import QuestionText from "../decision/QuestionText";
  *  `ProjectButton` sits on the question card; `ProjectCard` is the full-screen card (Esc or Close leaves it).
  *  Layout: a diagram that is tall or square (an LP region, a table, a tableau) goes to one side with the question on the other; a wide diagram (a network, a flow, a critical path
  *  network: `wide`) takes the full width under a shorter question. The text is sized from the screen height and the length of the question, and the figure is scaled to its box. */
-export function ProjectButton({ onClick, inline = false }: { onClick: () => void; /** in a row of buttons (the floating actions) instead of fixed to the corner of a card */ inline?: boolean }) {
+export function ProjectButton({ onClick, inline = false, corner = false }: { onClick: () => void; /** tucked onto the top right corner of the picture's panel, sitting on its border */ corner?: boolean; /** in a row of buttons (the floating actions) instead of fixed to the corner of a card */ inline?: boolean }) {
   const { phone } = useLayoutMode();
   const phoneDevice = usePhoneDevice();
   const [narrow, setNarrow] = useState(() => typeof window !== "undefined" && window.innerWidth <= 640);   // the real width wins over "View as": a phone never gets the full-screen card
   useEffect(() => { const on = () => setNarrow(window.innerWidth <= 640); window.addEventListener("resize", on); return () => window.removeEventListener("resize", on); }, []);
   if (phone || phoneDevice || narrow) return null;
-  return <button onClick={onClick} aria-label="Show the question large" title="Show the question large" className={inline ? "flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-600 shadow-lg ring-1 ring-slate-200 hover:bg-slate-50" : "absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500 hover:bg-slate-200"}><PictureInPicture2 size={16} /></button>;
+  return <button onClick={onClick} aria-label="Show the question large" title="Show the question large" className={corner ? "absolute -right-px -top-px z-10 flex h-8 w-8 items-center justify-center rounded-bl-lg rounded-tr-lg bg-white text-slate-500 ring-1 ring-slate-300 hover:bg-slate-100" : inline ? "flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-600 shadow-lg ring-1 ring-slate-200 hover:bg-slate-50" : "absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500 hover:bg-slate-200"}><PictureInPicture2 size={16} /></button>;
 }
 
 export function ProjectCard({ actions, label, prompt, intro, figure, extra, wide, textLength, onClose }: {

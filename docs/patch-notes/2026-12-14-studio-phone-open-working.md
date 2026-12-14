@@ -32,3 +32,4 @@ Notes: Maths Tools — Build Log (agent:claude-code)
 - Working pop-up on a laptop: a tool with no diagram (Simplex, Formulating) keeps the canvas (the working) on the left with only the reasons on the right; Next step sits in the corner again; the question text on the card is smaller.
 - Mechanics working pop-up (laptop) is Canvas and Reasons: the diagram, when it does not change, sits above the reasons on the right and the working fills the canvas; a Build Diagram question keeps the picture panel.
 - The working pop-up's right column is 42% wide and a static mechanics picture there opens large in a pop-up when pressed.
+- Mechanics working canvas uses the shared working page (heading, centred column, newest in blue) like every canvas tool; the enlarge button sits on the corner border of the picture panel; Decision and Mechanics hub cards are the same height.

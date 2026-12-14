@@ -329,13 +329,13 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
           <section className="relative rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
             <div className="lg:flex lg:min-h-0 lg:flex-1 lg:items-stretch lg:gap-6">
               <div className="relative min-w-0 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
-                <div className="absolute right-0 top-0"><ProjectButton onClick={() => setProjected(true)} /></div>
                 <QuestionText prompt={problem.prompt} size={showFigure ? "text-base sm:text-lg lg:text-xl xl:text-2xl" : "text-base sm:text-lg lg:text-xl xl:text-2xl"} compact={showFigure} flat />
                 {studioExtra && <div className="mt-4">{studioExtra}</div>}
               </div>
               {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}
-              {showFigure && <FigurePanel className="lg:mt-0 lg:h-full lg:w-[46%] lg:shrink-0">{figureNode}</FigurePanel>}
+              {showFigure && <div className="relative mt-3 lg:mt-0 lg:h-full lg:w-[46%] lg:shrink-0"><FigurePanel className="!mt-0 lg:h-full">{figureNode}</FigurePanel><ProjectButton corner onClick={() => setProjected(true)} /></div>}
             </div>
+          {!showFigure && <div className="absolute right-3 top-3"><ProjectButton onClick={() => setProjected(true)} /></div>}
           </section>
           {/* phone: the actions in a row under the card; laptop and tablet: they float (below) */}
           <div className="mt-3 flex flex-wrap items-center gap-3 lg:hidden">
