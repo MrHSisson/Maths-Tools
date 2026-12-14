@@ -21,7 +21,7 @@ export function QuestionAuthor({ question: q, onChange, library, openOnly = fals
   const rich = (name: string, value: string, change: (value: string) => void, rows = 3, disabled = false) => {
     const id = `qa-${q.id}-${field++}`;
     return <div><div className="mb-1 flex items-end justify-between gap-2"><label htmlFor={id} className={label}>{name.startsWith("Worked steps") ? "Working" : name}</label>
-      {!disabled && <button type="button" className="shrink-0 rounded-md px-1.5 py-0.5 text-xs font-semibold text-blue-800 hover:bg-blue-50"
+      {!disabled && <button type="button" className="shrink-0 max-sm:min-h-10 max-sm:min-w-10 rounded-md px-1.5 py-0.5 text-xs font-semibold text-blue-800 hover:bg-blue-50"
         title="Insert maths" aria-label={`Insert maths into ${name}`} onClick={() => {
           const field = document.getElementById(id) as HTMLTextAreaElement;
           const start = activeField === id ? field.selectionStart : value.length;

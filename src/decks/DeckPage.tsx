@@ -332,7 +332,7 @@ function PlayerShow({ deck, onEdit, badge, backTo, phone }: PlayerProps & { phon
             <button className={iconBtn} onClick={() => void printSheet(here[0].el, "answers")}><Printer size={16} />Answer sheet</button>
           </>}
           {canEdit && <button className={iconBtn} onClick={() => onEdit!(index)} title="Edit this deck"><Pencil size={16} />Edit</button>}
-          {sheets.length > 0 && <button className={iconBtn} onClick={() => setSheetsOpen(true)} aria-label="Worksheets" title="Print the worksheets pinned to this lesson"><FileText size={16} />Worksheets</button>}
+          {(onEdit || sheets.length > 0) && <button className={iconBtn} onClick={() => setSheetsOpen(true)} aria-label="Worksheets" title="Lesson worksheets"><FileText size={16} />Worksheets</button>}
           <button className={iconBtn} onClick={() => setPrintSlidesOpen(true)} aria-label="Print slides" title="Print slides to stick into books: 1, 2, 4 or 8 to a page"><Printer size={16} />Print slides</button>
           <TimerMenu className={iconBtn} open={timerOpen} onOpenChange={setTimerOpen} onPick={(m) => timer.start(m)} />
           <button className={iconBtn} onClick={() => setJump((v) => !v)} aria-label="Jump to a slide" title="Jump to a slide (J)"><ListOrdered size={18} /></button>
@@ -398,7 +398,7 @@ function PlayerShow({ deck, onEdit, badge, backTo, phone }: PlayerProps & { phon
         </PlayerBar>
       )}
       {printSlidesOpen && <PrintSlidesDialog deck={deck} onClose={() => setPrintSlidesOpen(false)} />}
-      {sheetsOpen && <WorksheetsDialog deck={deck} onClose={() => setSheetsOpen(false)} onPatch={() => undefined} onGo={(n) => { go(n - 1); setSheetsOpen(false); }} />}
+      {sheetsOpen && <WorksheetsDialog working={!!onEdit} deck={deck} onClose={() => setSheetsOpen(false)} onPatch={() => undefined} onGo={(n) => { go(n - 1); setSheetsOpen(false); }} />}
     </div>
   );
   // upright phone: the show drawn landscape in a box as wide as the screen is tall, turned a quarter turn clockwise to fill the screen

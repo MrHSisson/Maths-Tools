@@ -1,5 +1,7 @@
 Strand: Maths
 
+## 2026-12-13 — Lesson precedents
+
 The deck command finds comparable lessons from the shared index or backups, shows actual slide sequences and printed groups, and checks a draft against the intended route. Claude and Codex now share the same authoring routine for lessons and worksheets.
 
 Agent: Codex

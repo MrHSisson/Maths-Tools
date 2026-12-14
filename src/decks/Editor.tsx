@@ -119,7 +119,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const [printSlidesOpen, setPrintSlidesOpen] = useState(false);
   const [versionsOpen, setVersionsOpen] = useState(false);
   const [depthSwap, setDepthSwap] = useState<string | null>(null);            // the Depth card being changed                  // File → Worksheets
-  const [question, setQuestion] = useState<{ id: string; items: CuratedQuestion[]; grid: boolean; initialId?: string; sheet?: boolean } | null>(null);
+  const [question, setQuestion] = useState<{ id: string; items: CuratedQuestion[]; grid: boolean; pending?: DeckElement; initialId?: string; sheet?: boolean } | null>(null);
   const [equation, setEquation] = useState<{ mode: "new" | "edit" | "insert"; id?: string; latex: string } | null>(null);
   const [generator, setGenerator] = useState<GeneratorElement | null>(null);
   const [bankVersion, setBankVersion] = useState(0);
@@ -419,10 +419,10 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   ];
   const QUESTION_PIECES = ["Skill practice", "Question grid", "Generator question", "Book activity"];
   const PIECES: { label: string; icon: ReactNode; note?: string; run: () => void }[] = [
-    { label: "Skill practice", icon: <MessagesSquare size={16} />, run: () => { const el: DeckElement = { id: uid(slide.id), kind: "questions", x: 24, y: 24, w: 1552, h: 852, items: [] }; addEls([el]); setQuestion({ id: el.id, items: [], grid: false }); } },
-    { label: "Question grid", icon: <LayoutGrid size={16} />, run: () => { const el: DeckElement = { id: uid(slide.id), kind: "grid", x: 100, y: 190, w: 1400, h: 660, bank: [], items: [], cols: 2 }; addEls([el]); setQuestion({ id: el.id, items: [], grid: true }); } },
-    { label: "Generator question", icon: <Dices size={16} />, run: () => addEls([{ id: uid(slide.id), kind: "generator", x: 24, y: 24, w: 1552, h: 852, tool: deck.tool ?? GENERATOR_TOOLS[0][0], preset: { level: "level1" }, seed: 1 }]) },
-    { label: "Book activity", icon: <BookOpen size={16} />, run: () => addEls([{ id: uid(slide.id), kind: "worksheet", x: 100, y: 170, w: 1400, h: 690, tool: deck.tool ?? GENERATOR_TOOLS[0][0], preset: { level: "level1" }, count: 12, cols: 3, seed: 1 }]) },
+    { label: "Skill practice", icon: <MessagesSquare size={16} />, run: () => { const el: DeckElement = { id: uid(slide.id), kind: "questions", x: 24, y: 24, w: 1552, h: 852, items: [] }; setQuestion({ pending: el, id: el.id, items: [], grid: false }); } },
+    { label: "Question grid", icon: <LayoutGrid size={16} />, run: () => { const el: DeckElement = { id: uid(slide.id), kind: "grid", x: 100, y: 190, w: 1400, h: 660, bank: [], items: [], cols: 2 }; setQuestion({ pending: el, id: el.id, items: [], grid: true }); } },
+    { label: "Generator question", icon: <Dices size={16} />, run: () => setGenerator({ id: uid(slide.id), kind: "generator", x: 24, y: 24, w: 1552, h: 852, tool: deck.tool ?? GENERATOR_TOOLS[0][0], preset: { level: "level1" }, seed: 1 }) },
+    { label: "Book activity", icon: <BookOpen size={16} />, run: () => setGenerator({ id: uid(slide.id), kind: "worksheet", x: 100, y: 170, w: 1400, h: 690, tool: deck.tool ?? GENERATOR_TOOLS[0][0], preset: { level: "level1" }, count: 12, cols: 3, seed: 1 }) },
     { label: "Ratio table", icon: <Table2 size={16} />, note: "Quantities across the top, a row per step, the factor between rows.", run: () => addEls([{ id: uid(slide.id), kind: "ratioTable", ...centre(1000, 420), table: { headers: ["Red", "Blue"], given: 1, rows: [["3", "2"], ["6", "4"], ["12", "8"]], operations: ["\\times 2", "\\times 2"] }, fill: "filled", size: 56 }]) },
     { label: "Number grid", icon: <LayoutGrid size={16} />, note: "1 to 100: tap to scribble, finish a times table in one click, or build the sieve click by click.", run: () => addEls([{ id: uid(slide.id), kind: "numberGrid", ...centre(760, 800), fill: "structure" }]) },
     { label: "Venn diagram", icon: <Table2 size={16} />, note: "A box with two circles and cards to drag: words, numbers or prime tiles. Cards can appear one per click, then the HCF and LCM lines.", run: () => addEls([{ id: uid(slide.id), kind: "venn", ...centre(1000, 680), left: "Left rule", right: "Right rule", cards: [{ text: "12" }, { text: "18" }, { text: "30" }] }]) },
@@ -929,7 +929,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
           <MenuItem icon={<Globe size={14} />} label={published ? "Publish again" : "Publish this deck"} note={published ? `Published ${new Date(published.publishedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}. Replaces it with this version.` : "A read-only copy for everyone to play, listed on the Decks tab."} onClick={() => { close(); void publish(); }} />
           {published && <MenuItem icon={<Globe size={14} />} label="Unpublish" note="Takes the published copy down. This working copy stays." onClick={() => { close(); if (window.confirm("Take the published copy of this deck down? Anyone with the link will lose it.")) void unpublish(); }} />}
           <MenuDivider />
-          <MenuItem icon={<FileText size={14} />} label="Worksheets…" note="Print the worksheets pinned to this lesson, and their answer sheets." onClick={() => { close(); setSheetsOpen(true); }} />
+          <MenuItem icon={<FileText size={14} />} label="Worksheets…" note="Print pinned activities or open linked worksheets." onClick={() => { close(); setSheetsOpen(true); }} />
           <MenuItem icon={<Printer size={14} />} label="Print slides…" note="Key points or every slide, 1, 2, 4 or 8 to an A4 sheet, to stick into books." onClick={() => { close(); setPrintSlidesOpen(true); }} />
           <MenuItem icon={<RefreshCw size={14} />} label="Check for changes" note="Look in the shared copy for edits made on another device or by Claude." onClick={() => { close(); void checkForUpdates(); }} />
           <MenuItem icon={<History size={14} />} label="Version history…" note="Go back to an earlier version of this deck." onClick={() => { close(); setVersionsOpen(true); }} />
@@ -1364,7 +1364,13 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
                 <InlineText key={editingEl.id} root={inlineRef} box={editingEl} onSelection={setSelection}
                   onText={(text, at) => live(d => patchEl(d, editingEl.id, changeText(editingEl, text, at)))}
                   onKeys={e => {
-                    if (e.key === "Escape") { e.preventDefault(); stopEditing(); return; }
+                    if (e.key === "Escape" && !e.nativeEvent.isComposing) {
+                      e.preventDefault();
+                      const before = editStart.current;
+                      if (before) live(() => before);
+                      stopEditing();
+                      return;
+                    }
                     if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
                     const key = e.key.toLowerCase();
                     if (key === "z" || key === "y") {
@@ -1454,7 +1460,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
           <button className={`${dockButton} ${rightOpen ? "bg-slate-100" : ""}`} onClick={() => setRightOpen(!rightOpen)} title="Show or hide the properties" aria-label="Properties" aria-pressed={rightOpen}><PanelRight size={13} /></button>
           <span className="mx-0.5 h-3.5 w-px shrink-0 bg-slate-200" />
           <button className={dockButton} onClick={openThread} aria-label="Lesson thread" title="Each slide's purpose and question brief, in order"><ListTree size={13} /></button>
-          {pinnedSheets(deck).length > 0 && <button onClick={() => setSheetsOpen(true)} aria-label="Worksheets" title="Print the worksheets pinned to this lesson" className={dockButton}><FileText size={13} /></button>}
+          {pinnedSheets(deck).length > 0 && <button onClick={() => setSheetsOpen(true)} aria-label="Worksheets" title="Lesson worksheets" className={dockButton}><FileText size={13} /></button>}
           <button onClick={present} aria-label="Present" className="ml-0.5 inline-flex h-6 shrink-0 items-center gap-1 rounded-md bg-blue-900 px-2 text-[11px] font-semibold text-white hover:bg-blue-800"><Play size={13} /><span className="hidden sm:inline">Present</span></button>
         </div>
       </div>
@@ -1474,16 +1480,22 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
         );
       })()}
       {printSlidesOpen && <PrintSlidesDialog deck={deck} onClose={() => setPrintSlidesOpen(false)} />}
-      {sheetsOpen && <WorksheetsDialog deck={deck} onClose={() => setSheetsOpen(false)} onPatch={(id, patch) => setEl(id, patch)} onGo={(n) => goSlide(n - 1)}
+      {sheetsOpen && <WorksheetsDialog working deck={deck} onClose={() => setSheetsOpen(false)} onPatch={(id, patch) => setEl(id, patch)} onGo={(n) => goSlide(n - 1)}
         onAdd={() => { const l = LAYOUTS.find((x) => x.key === "worksheet"); if (l) addSlide(l.make(uid("slide"))); }} />}
       {lessonMap && <LessonMap deckTitle={deck.title} slides={deck.slides} index={si} onClose={() => setLessonMap(false)} onApply={(slides) => { apply((d) => ({ ...d, slides })); setLessonMap(false); }} />}
-      {generator && <GeneratorDialog start={generator} brief={slide.brief} onClose={() => setGenerator(null)} onApply={(el) => { setEl(el.id, el); setGenerator(null); }} />}
+      {generator && <GeneratorDialog start={generator} brief={slide.brief} onClose={() => setGenerator(null)} onApply={(el) => { if (slide.els.some(e => e.id === el.id)) setEl(el.id, el);
+        else {
+          setSlide(s => ({ ...s, els: [...s.els, el] }));
+          setSel([el.id]);
+        }
+        setGenerator(null); }} />}
 
       {question && <QuestionWorkspace context={{ title: slide.title, brief: slide.brief }} identity={`${deck.title} / ${slide.id}`} mode={slide.family === "depth" ? "depth" : "skill"} display={(() => { const el = slide.els.find((e) => e.id === question.id); return el?.kind === "questions" ? { presentation: el.presentation, visualiser: el.visualiser } : {}; })()} start={question.items} tool={deck.tool ?? "estimation"} draftKey={`${deck.id}:${question.id}`} onWorksheet={!question.sheet && pinnedSheets(deck).length < MAX_PINNED ? (items, title) => {
         const next = authoredSheetSlide(uid(deck.id), title, items);
         stopEditing(); apply(d => ({ ...d, slides: [...d.slides.slice(0, si + 1), next, ...d.slides.slice(si + 1)] })); setSi(si + 1); setSel([]);
       } : undefined} initialId={question.initialId} grid={question.grid} onClose={() => setQuestion(null)} onApply={(items, context, display) => {
-        setSlide((s) => ({ ...s, title: context.title, brief: context.brief?.trim() ? context.brief : undefined, els: s.els.map((e) => e.id === question.id ? (e.kind === "worksheet" && e.authored ? { ...e, authored: items, count: items.length, pin: e.pin ? { ...e.pin, title: context.title } : undefined } : e.kind === "depth" ? { id: e.id, kind: "questions", x: e.x, y: e.y, w: e.w, h: e.h, ...(e.step ? { step: e.step } : {}), presentation: "full", visualiser: false, items } as DeckElement : ({ ...e, ...(question.grid ? { items, bank: [] } : { kind: "questions", items, ...display }) } as DeckElement)) : e.kind === "text" && e.text === s.title ? { ...e, text: context.title } : e) }));
+        if (question.pending) setSel([question.id]);
+        setSlide((s) => ({ ...s, title: context.title, brief: context.brief?.trim() ? context.brief : undefined, els: (question.pending ? [...s.els, question.pending] : s.els).map((e) => e.id === question.id ? (e.kind === "worksheet" && e.authored ? { ...e, authored: items, count: items.length, pin: e.pin ? { ...e.pin, title: context.title } : undefined } : e.kind === "depth" ? { id: e.id, kind: "questions", x: e.x, y: e.y, w: e.w, h: e.h, ...(e.step ? { step: e.step } : {}), presentation: "full", visualiser: false, items } as DeckElement : ({ ...e, ...(question.grid ? { items, bank: [] } : { kind: "questions", items, ...display }) } as DeckElement)) : e.kind === "text" && e.text === s.title ? { ...e, text: context.title } : e) }));
       }} />}
       {equation && (
         <EquationEditor initial={equation.latex} title={equation.mode === "edit" ? "Edit equation" : "Equation"} action={equation.mode === "insert" ? "Insert" : equation.mode === "new" ? "Add to slide" : "Done"}

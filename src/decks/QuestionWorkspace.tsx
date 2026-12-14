@@ -5,7 +5,7 @@ import { isQuestionDisplaySettings, type QuestionDisplaySettings } from "../../a
 import { QuestionFrame } from "./QuestionFrame";
 import { QuestionLayoutPicker } from "./QuestionLayoutPicker";
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUp, Copy, Eye, GripVertical, Plus, Trash2, X } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Copy, Eye, GripVertical, Plus, Trash2, X } from "lucide-react";
 import katex from "katex";
 import { isCuratedQuestion } from "../../api/_questions";
 import { DepthPicker } from "./DepthPicker";
@@ -92,7 +92,12 @@ export function QuestionWorkspace({ initialId, start, tool, draftKey, context: i
   };
   const add = () => { if (!window.matchMedia("(min-width: 1024px)").matches) setShowPreview(false); setItems((xs) => [...xs, makeQuestion(xs.length + 1, xs[xs.length - 1]?.level)]); setSelected(items.length); setPicking(false); };
   const copyBrief = () => { void navigator.clipboard.writeText(briefText(context, identity ?? draftKey, tool)).then(() => setCopied("Copied")).catch(() => setCopied("Copy unavailable")); };
-  const icon = "inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-30";
+  const jump = (index: number) => {
+    setSelected(index);
+    setPicking(false);
+    setShowPreview(false);
+  };
+  const icon = "inline-flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-30";
   return <dialog ref={dialog} tabIndex={-1} aria-labelledby="questions-title" onCancel={(e) => { e.preventDefault(); cancel(); }} className={`m-auto max-h-[96dvh] w-[calc(100%_-_1rem)] ${showPreview ? "max-w-7xl" : "max-w-3xl"} overflow-hidden outline-none rounded-2xl border border-slate-300 bg-[#f8f9fb] p-0 text-slate-900 shadow-lift backdrop:bg-slate-900/40`}>
     <div className="flex h-[min(88dvh,740px)] flex-col">
       <header className="shrink-0 border-b border-slate-200 bg-white px-4 py-3 sm:px-5">
@@ -116,6 +121,11 @@ export function QuestionWorkspace({ initialId, start, tool, draftKey, context: i
       {recovered && <div className="shrink-0 bg-amber-50 px-5 py-2 text-sm">Recovered your unsaved slide draft. <button className="underline" onClick={() => { setRemoved(null); setItems(structuredClone(original)); setContext(startingContext()); setDisplay(structuredClone(initialDisplay)); setSelected(0); setRecovered(false); }}>Discard recovered draft</button></div>}
       <div className={`grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] sm:grid-rows-1 ${showPreview ? "sm:grid-cols-[11rem_minmax(0,1fr)] lg:grid-cols-[11rem_minmax(0,1fr)_minmax(0,1fr)]" : "sm:grid-cols-[11rem_minmax(0,1fr)]"}`}>
         <nav ref={questionList} aria-label="Questions on this slide" className="flex gap-1.5 overflow-x-auto border-b border-slate-200 bg-slate-50 p-2 max-sm:min-h-[3.75rem] sm:flex-col sm:overflow-y-auto sm:overflow-x-hidden sm:border-b-0 sm:border-r">
+          {items.length > 0 && <div className="flex flex-1 items-center justify-between sm:hidden">
+            <button className={icon} aria-label="Previous question" disabled={at === 0} onClick={() => jump(at-1)}><ChevronLeft size={18}/></button>
+            <span className="whitespace-nowrap text-sm tabular-nums" aria-live="polite">{at+1} of {items.length}</span>
+            <button className={icon} aria-label="Next question" disabled={at+1 === items.length} onClick={() => jump(at+1)}><ChevronRight size={18}/></button>
+          </div>}
           {items.map((item, i) => {
             const draft = readyProblems(item).length > 0 || mathsProblems(item).length > 0;
             return <button key={item.id} draggable={items.length > 1}
@@ -128,14 +138,14 @@ export function QuestionWorkspace({ initialId, start, tool, draftKey, context: i
               }}
               onDragEnd={() => { dragging.current = null; setDropIndex(null); }}
               aria-current={!picking && i === at ? "step" : undefined} onClick={() => { if (!window.matchMedia("(min-width: 1024px)").matches) setShowPreview(false); setSelected(i); setPicking(false); }}
-              className={`${dropIndex === i ? "ring-2 ring-blue-600" : ""} group flex min-h-10 w-44 shrink-0 items-start gap-2 rounded-lg px-2 py-1.5 text-left sm:w-full ${!picking && i === at ? "bg-blue-50 ring-1 ring-blue-300" : "hover:bg-slate-50"}`}>
+              className={`${dropIndex === i ? "ring-2 ring-blue-600" : ""} group hidden sm:flex min-h-10 w-44 shrink-0 items-start gap-2 rounded-lg px-2 py-1.5 text-left sm:w-full ${!picking && i === at ? "bg-blue-50 ring-1 ring-blue-300" : "hover:bg-slate-50"}`}>
               {items.length > 1 && <GripVertical aria-hidden size={14} className="mt-1 hidden shrink-0 cursor-grab text-slate-400 group-hover:block" />}
               <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${draft ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-600"}`} title={draft ? "Draft: not finished" : undefined}>{i + 1}</span>
               <span className="line-clamp-2 min-w-0 text-xs text-slate-700"><QuestionText lines={item.question.some((s) => s.trim()) ? item.question : ["Write your question…"]} /></span>
             </button>;
           })}
-          {mode === "skill" && <button className="flex min-h-11 w-36 shrink-0 items-center justify-center gap-1.5 rounded-lg text-sm font-medium text-blue-800 hover:border-blue-400 hover:bg-blue-50 hover:text-blue-900 sm:w-full" onClick={add}><Plus size={15} />Add question</button>}
-          {mode === "depth" && <button className="flex min-h-11 w-40 shrink-0 items-center justify-center gap-1.5 rounded-lg text-sm font-medium text-blue-800 hover:bg-slate-50 sm:w-full" onClick={() => { setShowPreview(false); setPicking((v) => !v); setCardPreview(null); }}>{picking ? "Back to slide cards" : "Choose Depth card"}</button>}
+          {mode === "skill" && <button className="flex min-h-11 w-32 shrink-0 items-center justify-center gap-1.5 rounded-lg text-sm font-medium text-blue-800 hover:border-blue-400 hover:bg-blue-50 hover:text-blue-900 sm:w-full" onClick={add}><Plus size={15} />Add question</button>}
+          {mode === "depth" && <button className="flex min-h-11 w-32 shrink-0 items-center justify-center gap-1.5 rounded-lg text-sm font-medium text-blue-800 hover:bg-slate-50 sm:w-full" onClick={() => { setShowPreview(false); setPicking((v) => !v); setCardPreview(null); }}>{picking ? "Back to slide cards" : "Choose Depth card"}</button>}
         </nav>
         <section aria-label="Selected question" className={`min-w-0 overflow-y-auto bg-white p-4 sm:px-7 sm:py-5 ${showPreview ? "max-lg:hidden" : ""}`}>
           {picking ? <DepthPicker tool={tool} onPreview={card => { setCardPreview(card); setShowPreview(true); }} onChoose={(card) => { setItems((xs) => [...xs, copyQuestion(card)]); setSelected(items.length); setPicking(false); setCardPreview(null); }} />
@@ -161,7 +171,7 @@ export function QuestionWorkspace({ initialId, start, tool, draftKey, context: i
         setItems([...items.slice(0, index), removed.item, ...items.slice(index)]);
         setSelected(index); setPicking(false); setRemoved(null);
       }}>Undo removal</button>}
-      <button className={`${button} ml-auto`} onClick={cancel}>Cancel</button>{onWorksheet && items.some(q => q.rectilinear) && <button className={button} disabled={!items.length || drafts > 0 || errors.length > 0 || items.some(q => !q.rectilinear)} onClick={() => { onApply(structuredClone(items.map(revealSteps)), structuredClone(context), structuredClone(savedDisplay)); onWorksheet(structuredClone(items.map(revealSteps)), context.title); close(); }}>Make printable worksheet</button>}<button disabled={errors.length > 0 || !items.every(isCuratedQuestion)} className={`${button} !border-blue-900 !bg-blue-900 !text-white`} onClick={() => { onApply(structuredClone(items.map(revealSteps)), structuredClone(context), structuredClone(savedDisplay)); close(); }}>Apply to slide</button></footer>
+      <button className={`${button} ml-auto`} onClick={cancel}>Cancel</button>{onWorksheet && items.some(q => q.rectilinear) && <button className={button} disabled={!items.length || drafts > 0 || errors.length > 0 || items.some(q => !q.rectilinear)} onClick={() => { onApply(structuredClone(items.map(revealSteps)), structuredClone(context), structuredClone(savedDisplay)); onWorksheet(structuredClone(items.map(revealSteps)), context.title); close(); }}>Make printable worksheet</button>}<button disabled={!items.length || errors.length > 0 || !items.every(isCuratedQuestion)} className={`${button} !border-blue-900 !bg-blue-900 !text-white`} onClick={() => { onApply(structuredClone(items.map(revealSteps)), structuredClone(context), structuredClone(savedDisplay)); close(); }}>Apply to slide</button></footer>
     </div>
   </dialog>;
 }

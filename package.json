@@ -13,6 +13,7 @@
     "lint": "eslint src --max-warnings 0",
     "test:times": "node scripts/recordTestTimes.mjs",
     "smoke:shell": "node scripts/shellSmoke.mjs",
+    "smoke:recovery": "node scripts/lessonRecoverySmoke.mjs",
     "smoke:questions": "node scripts/questionsSmoke.mjs",
     "smoke:solutions": "node scripts/solutionSmoke.mjs",
     "smoke:deck-layout": "node scripts/deckLayoutSmoke.mjs",

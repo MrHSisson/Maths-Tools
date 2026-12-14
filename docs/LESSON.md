@@ -16,6 +16,10 @@ Use real slide headings for the route. Omit saved routes and absent handouts. A 
 
 Inspect every slide state, pupil and answer page, and review notes in the output folder. Independently solve the maths. Check spacing and teaching order. Open detailed logs only for problems. Proof writes local drafts only. Follow [release rules](design/DECK_BUILD_CHECKLIST.md) before sharing. Consult [style](design/LESSON_STYLE.md) or [worksheet formats](worksheet-studio.md) for exceptions.
 
+## Check editor changes
+
+With a local build running, set SMOKE_URL to its origin and run `npm run smoke:recovery`. This checks all four insertion routes, reload, save traffic, Apply and Undo, then the worksheet history boundary. Use a disposable browser context. For layout or print changes also run `npm run smoke:deck-layout -- ID` and `npm run smoke:deck-print -- ID`. The latter checks physical Chromium PDF counts as well as the print document. Inspect actual pages for labels, overlap and mathematical correctness.
+
 ## Handoff for Codex and Claude
 
 - **Choose the source.** A live edit starts from the latest working copy. A published copy is a separate snapshot. For an authored script, check the ID, spec, slide order and hand edits before regenerating. If offline, state the snapshot used and defer overwriting anything shared.

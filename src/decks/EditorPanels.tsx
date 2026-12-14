@@ -23,7 +23,7 @@ const w = () => window as any;
 
 export const uid = (prefix: string) => `${prefix}-${Date.now().toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`;
 export const snap = (v: number, free: boolean) => (free ? Math.round(v) : Math.round(v / SNAP) * SNAP);
-export const reId = (el: DeckElement, slideId: string): DeckElement => ({ ...el, id: uid(slideId) });
+const reId = (el: DeckElement, slideId: string): DeckElement => ({ ...el, id: uid(slideId) });
 export const reIdSlide = (s: Slide): Slide => { const id = uid("slide"); return { ...s, id, els: s.els.map((e) => reId(e, id)) }; };
 
 /** A KaTeX string's error, or null when it renders (KaTeX is loaded by the page). */

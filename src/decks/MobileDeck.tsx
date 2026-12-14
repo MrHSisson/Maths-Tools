@@ -145,7 +145,7 @@ export function MobileDeck({ start }: { start: DeckDef }) {
         <button aria-label="Undo" disabled={busy || !history.length} className={tap} onClick={() => {
           setDeck(history[history.length-1]); setHistory(history.slice(0,-1)); setSelected([]); setStatus("");
         }}><Undo2 size={19}/></button>
-        <button className={primary} disabled={busy || (!dirty && !retry)} onClick={save}>{retry ? "Retry save" : "Save"}</button>
+        <button className={primary} disabled={busy || (!dirty && !retry)} onClick={save}>{retry ? "Retry save" : dirty ? "Save changes" : "Save"}</button>
       </div>
       {(status || dirty || retry) && <p role="status" className="px-3 pb-2 text-center text-xs text-slate-600">{status || (dirty ? "Unsaved changes" : "Saved on this phone only")}</p>}
     </header>
@@ -173,7 +173,7 @@ export function MobileDeck({ start }: { start: DeckDef }) {
         </div>
         <Thumbnail slide={slide}/>
       </article>)}
-      {order && <MobileOrder items={deck.slides} title="Slide order" close={() => setOrder(false)} save={async ids => {
+      {order && <MobileOrder action="Done arranging" items={deck.slides} title="Slide order" close={() => setOrder(false)} save={async ids => {
         const byId = new Map(deck.slides.map(s => [s.id, s]));
         apply({ ...deck, slides: ids.map(id => byId.get(id)!) }); return null;
       }}/>}

@@ -6,8 +6,8 @@ type Item = { id: string; title: string };
 export const tap = "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-xl text-sm font-semibold text-blue-900 active:bg-blue-50 disabled:opacity-30";
 export const primary = tap + " bg-blue-900 px-4 !text-white active:!bg-blue-800";
 
-export function MobileOrder({ items, title, save, close }: {
-  items: Item[]; title: string; save: (ids: string[]) => Promise<string | null>; close: () => void;
+export function MobileOrder({ items, title, save, close, action = "Save order" }: {
+  items: Item[]; action?: string; title: string; save: (ids: string[]) => Promise<string | null>; close: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [rows, setRows] = useState(items);
@@ -31,7 +31,7 @@ export function MobileOrder({ items, title, save, close }: {
       <header className="flex shrink-0 items-center gap-2 border-b px-4 py-2">
         <button disabled={busy} aria-label="Cancel order" className={tap} onClick={close}><X size={19}/></button>
         <h2 className="flex-1 font-semibold">{title}</h2>
-        <button className={primary} disabled={busy} onClick={submit}>{busy ? "Saving…" : "Save order"}</button>
+        <button className={primary} disabled={busy} onClick={submit}>{busy ? "Saving…" : action}</button>
       </header>
       {error && <p className="p-3 text-red-700" role="alert">{error}</p>}
       <div className="overflow-y-auto overscroll-contain pb-[max(1rem,env(safe-area-inset-bottom))]">

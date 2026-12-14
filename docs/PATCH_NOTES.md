@@ -31,6 +31,199 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-14 — Triangle geometry
+
+The Angles in Triangles tool, slide editor and worksheet builder now share one drawing. Choose interior, isosceles or exterior angles, rotate the triangle and change the givens. Answers update automatically. Worksheet review recognises different diagrams with the same prompt.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio.
+
+## 2026-12-14 — Shared presets
+
+Save a representation to Shared and open it on another signed-in device or in either editor. Local copies stay private to the browser. A version check protects newer changes.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio.
+
+## 2026-12-14 — Saved presets
+
+Save editable representations by name in the current browser, reopen a copy or transfer a preset using Worksheet JSON. Graphs now offer full grids, numbered axes and sketch axes. Existing resources keep their original grids.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio.
+
+## 2026-12-14 — Representation gallery
+
+Browse nine editable models at /representations, search by topic, switch between pupil and answer views and export an example into Worksheet Studio. Grapher Lab opens separately from the gallery.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio.
+
+## 2026-12-14 — Quadratic graphs
+
+Edit quadratic graphs in Representations, decks and worksheets. Grapher Lab supplies the mathematics. Reveal the turning point and intercepts before the curve in class, or print matching pupil grids and answers.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio.
+
+## 2026-12-14 — Prime models
+
+Worksheet Studio now offers factor trees and prime Venn diagrams, with optional shared factors and automatic answer copies. Select Prime factors, HCF and LCM for a six-part A4 example. Teaching animations use the same prime factor calculations.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio. See docs/representations.md.
+
+## 2026-12-14 — Place value
+
+Place value tables now use the Powers of 10 grid in slides and Worksheet Studio. Edit the starting number and operation, reveal the move and answer separately, or use the eight-part A4 template. Deck review captures the stages for place value model slides.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio. See docs/representations.md.
+
+## 2026-12-14 — Overlapping inequalities
+
+Compare two to four linear inequalities in Representations, decks and Worksheet Studio. Draw each boundary in sequence, then reveal the common solution. Open circles mark excluded corners. Pupil copies include blank grids.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio.
+
+## 2026-12-14 — Safer lesson editing and worksheet printing
+
+Questions → Write and Generate now wait for Apply. Escape discards the current text edit. On phones use Done arranging, then Save changes. Question navigation shows the current position and total. Open Linked worksheets from a working lesson’s Worksheets menu.
+
+Worksheet Studio has local Undo and Redo with one step retained on reopening where storage permits. Printed textbook sheets reserve less space for part labels. The print check counts Chromium PDF pages and checks the printable area. See docs/TEACHING.md and docs/LESSON.md.
+
+**Still to do / next** — Compare with concurrent design work before merging. Keep both versions of the five changed decks. Verify shared storage and conflicts on a disposable deployment. The planner and project dashboard were not updated in this local handoff.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio.
+
+## 2026-12-14 — Lesson proof
+
+The lesson check now flags repeated straight-line tasks and checks simple equations and coordinate answers against their graphs. It recognises changes of grid style and leaves custom explanations alone.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio.
+
+## 2026-12-14 — Lesson links
+
+Connect shared worksheets to several decks from the filing menu or worksheet library on desktop and phone. Links follow the files when they move.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio.
+
+## 2026-12-14 — Lesson audit
+
+Audited the lesson library, editor, filing and print workflows. See docs/LESSON_AUDIT.md and docs/TEACHING.md. Hold release pending the question cancellation fix.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio.
+
+## 2026-12-14 — Inequality shading
+
+Linear and quadratic inequalities now have separate gallery cards. Reveal boundaries or roots before shading, and export pupil and answer worksheets. Exact endpoints use simplified surds.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio.
+
+## 2026-12-14 — Graph transformations
+
+Graph transformations now compares a dashed quadratic with its translation, vertical scaling or reflection in the x-axis. Reveal the new turning point before the answer in decks and print the starting graph for pupils.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio.
+
+## 2026-12-14 — Graph intersections
+
+Graph intersections opens a quadratic and straight line together. Change the scales and equations, reveal the solutions in a deck, or print matching grids and answers. Existing quadratic models retain their default axes.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio.
+
+## 2026-12-14 — Gallery worksheets
+
+Collect edited examples across the gallery and open them in a fresh Worksheet Studio draft. Each example becomes a separate editable question. You can also download the selection as worksheet JSON.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio.
+
+## 2026-12-14 — Editor representations
+
+Insert a representation or saved preset after the current deck slide or worksheet part. Straight-line graphs now have an editable slide with an answer reveal. Presets stay in this browser.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio.
+
+## 2026-12-13 — Worksheet studio
+
+Open Worksheets beside the slide library to edit A4 question grids, import a prepared JSON file and print pupil and answer copies. Decks can copy plain open questions into a new worksheet.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio. Drafts are browser-local. See docs/worksheet-studio.md for the authoring routine.
+
+## 2026-12-13 — Worksheet spacing
+
+Worksheet Studio measures typeset questions, chooses columns up to each section's limit and balances spacing and page breaks. The authoring guide includes an automated pupil and answer proof with a maths stress test.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio. The proof uses local Chromium and still needs a visual review.
+
+## 2026-12-13 — Worksheet library
+
+Save worksheets to a signed-in library, search by name and file them in class or topic folders. Phone users can move a sheet from its row. Older drafts cannot overwrite newer shared versions.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio. See docs/worksheet-studio.md. No existing worksheets were uploaded.
+
+## 2026-12-13 — Textbook studio
+
+Worksheet Studio supports numbered questions, lettered parts, per-section columns and separate pagination for answers. Open a copy of a pinned textbook or worded worksheet from the lesson's Worksheets dialog.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio. Diagram sheets retain their existing print routines.
+
+## 2026-12-13 — Shared diagrams
+
+Ratio Sharing, deck working and worksheet bars now use the same drawing component. Worksheet Studio adds editable area models, forward jumps and ratio tables in textbook sections. Try the Multiplication and proportion template. Agents can audit diagram references across tools and lesson resources.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio. Signed jumps still have separate geometry.
+
+## 2026-12-13 — Representation search
+
+Search lesson diagrams by teaching purpose. Copy worked ratio-sharing questions into Worksheet Studio with empty pupil bars and completed answer bars.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio. See docs/representations.md.
+
+## 2026-12-13 — Question menus
+
+**Question menus.** Choose Write or Generate on the Questions tab. The editor opens with the question list and writing area. Preview opens the classroom view and layout tools when needed. Worksheet settings are separate from editing a generator.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, Simpler question menus.
+
+## 2026-12-13 — Question editing
+
+**Deck questions.** Double-click a grid cell to edit that question. Insert equations at the cursor, type worked steps on separate lines and drag questions into order. Undo removal restores the most recently removed question. The Format picker is beside the question, and Brief opens on demand. The question and generator editors ask before discarding edits.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, Question editor review.
+
+## 2026-12-13 — Mobile decks
+
+**Decks on phones.** Signed-in teachers can move selected decks between folders, arrange a class or topic folder and open Organise to sort slides or make quick corrections. Tap the deck title for the existing player. Public decks remain read-only.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, Mobile deck management.
+
+## 2026-12-13 — Mixed worksheets
+
+Combine book work, write-on sections and straight-line graphs on one A4 worksheet. The answer copy plots the lines and omits working space. Studio uses a neutral grey canvas and black question text.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio. The mixed CLI sample is documented in docs/worksheet-studio.md.
+
 ## 2026-12-13 — Linear Programming exam questions: first slice (formulate, draw and solve, minimise by simplex)
 
 - New **Linear Programming Exam Questions** page (`/lp-exam`, off until reviewed): multi-part exam-style questions with marks, a model answer and a mark scheme for each part, in the same layout as the Critical Path and Network Flows exam pages (one part at a time or all parts, the picture pinned, a (?) for the working, Practise this on every part).
@@ -46,6 +239,27 @@ Keep the split even when a session only touches one.
 
 Agent: Claude Code
 Notes: branch claude/zen-curie-q5vvjr; the planner Build Log block and the Project plan ticks and progressions are still to be written (Project plan changes need Harry's approval).
+
+## 2026-12-13 — Lesson precedents
+
+The deck command finds comparable lessons from the shared index or backups, shows actual slide sequences and printed groups, and checks a draft against the intended route. Claude and Codex now share the same authoring routine for lessons and worksheets.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio. See docs/design/LESSON_STYLE.md. Reviewed 33 shared decks without writing to the shared service.
+
+## 2026-12-13 — Lesson fast path
+
+Decks and worksheets now share a short planning and proofing routine. Planning returns one example by default. A single local proof collects slide views, worksheet pages and review notes.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio. See docs/LESSON.md.
+
+## 2026-12-13 — Integer lines
+
+Signed jumps now work in decks and textbook worksheets. Choose a start and a change, including a negative change to move left. The diagram uses the integer tool's drawing, and repeated addition keeps its existing layout.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/worksheet-studio. The integer line regression test covers start and reveal states across the tool's input range.
 
 ## 2026-12-13 — Game theory: Mixed Strategies tool (hidden)
 
@@ -71,6 +285,38 @@ Notes: Brief `specs/game-mixed.md` marked implemented, with an As built section.
 Agent: Claude Code
 Notes: Brief `specs/game-lp.md` marked implemented, with an As built section. Not checked on a tablet yet.
 
+## 2026-12-13 — Folder panel templates
+
+The desktop deck library keeps folders in place while you browse. Collapse the panel to make room for decks, expand individual branches or page through long lists. The new Modelling group includes a worked example, paired practice, a methods comparison and a hinge question with staged reveals.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, local handoff for codex/deck-editor-refresh. Mobile filing is unchanged. Next candidate is a linked sequence of practice slides.
+
+## 2026-12-13 — Editor layouts
+
+**Deck editor.** Search slide layouts and saved templates together. The Questions category shows visual examples for fixed sets, live generators, grids and worksheets. Generator options, layout and preview open on demand. Multiple-choice reasoning folds away, claims have shorter rows and worked lines have individual removal controls.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, Slide layouts and generator menus.
+
+## 2026-12-13 — Deck library
+
+Handoff · Codex · codex/deck-editor-refresh · 72b5dcc2 local. Planner writes blocked. Production build and 83 tests passed. Simulated browser checks passed. Physical phone and live sync remain to verify. Release paused.
+
+**My decks.** Find recent lessons and favourites, mark lessons ready, filter published decks or archive a group by academic year. Restore keeps the same folder placements. Desktop gets a folder tree. Select several lessons on either device to add class and topic folders together.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, Deck library and shared organisation.
+
+## 2026-12-13 — Deck filing
+
+Handoff · Codex · codex/deck-editor-refresh · 52df0da5 local. Planner write failed. Production build and 43 tests passed. Mock phone and desktop checks passed. Physical device review outstanding. Push and merge on hold.
+
+**Deck filing.** Use the folders icon on phone or desktop to assign a lesson to several classes and topics. Search by folder path or jump directly to an unfiled list. Adding another placement preserves existing manual positions.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, Shared class and topic filing.
+
 ## 2026-12-12 — Game theory: Dominance tool (hidden) and loose ends
 
 - Pay-off Matrices (hidden): a *Win, draw, lose points* situation was tried and removed again (it repeated the shared-total skill). Kept as a deck discussion slide, recorded as a progression on the Game theory card.
@@ -86,6 +332,21 @@ Notes: Brief `specs/game-lp.md` marked implemented, with an As built section. No
 
 Agent: Claude Code
 Notes: Build Log block "Game theory: Pay-off Matrices, Play-Safe and Stability, Dominance" written 2026-12-12.
+
+## 2026-12-12 — Deck editor refresh
+
+**Deck editor.** The right panel starts closed. Open it to manage layers. The Home ribbon gives quick access to text and images when nothing is selected. Both plus buttons open a gallery grouped by lesson activity. Change Layout uses the same previews.
+
+Click text to type on the slide. Select words to apply bold, italic, underline or colour. With no selection, formatting applies to the whole box. Use Ctrl or Cmd with B, I or U for the three emphasis commands.
+
+Select several objects to resize them together or align them from Home. Choose Slide to position the selection as one unit. Hold Shift to move in a straight line and press Escape to cancel a drag. Properties now includes precise measurements above the layers.
+
+Questions, Draw and View now have dedicated tabs. Right-click an object or use the Home ellipsis to group, lock or reorder. Ctrl-drag makes a copy. Text controls include font, line spacing, bullets and word sizing. Format painter copies the overall style of a text box, line or shape.
+
+The title bar has been removed. Rename the deck in File. The deck controls sit beside zoom at the bottom right.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, Deck editor refresh.
 
 ## 2026-12-10 — Name Wheel: names grid in the settings window
 

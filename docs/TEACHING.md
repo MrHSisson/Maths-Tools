@@ -18,22 +18,22 @@ Ask for a correction by slide number or worksheet question and part. For example
 | Demonstrate something live | Open its teaching tool. Use Grapher Lab to explore curves. For a reusable example, select a supported graph in **Representations**. |
 | Keep one diagram with your own settings | **Representations** → model → adjust values → compare **Pupil** and **Answer** → **Save preset**. |
 | Print a resource that belongs to a slide | In that deck use **File → Worksheets** or the player's **Worksheets** control. These are pinned activities. |
-| Find a separate worksheet attached to a lesson | Open the deck's filing icon → **Worksheets**. This opens the shared worksheet library in a new tab. |
+| Find a separate worksheet attached to a lesson | In a working deck open **Worksheets → Linked worksheets**, or use the deck's filing icon → **Worksheets**. This opens the shared worksheet library in a new tab. |
 | Create a printable resource | **Worksheets → + New**. Choose a sectioned example for diagrams. Blank worksheet starts a simple grid. |
 
 ## Edit safely on desktop
 
-1. Double-click the text on the slide, place the cursor and edit. If selecting is awkward, select the box and use **Type**. Leaving the box can save changes. Use **Undo** immediately for a mistake. Escape is unreliable as a way to discard typed text.
-2. For a question already on screen, **double-click that question**. In a grid choose the actual cell. Edit the prompt, answer and working together. Give each worked step its own line. Check **Preview** and then **Apply to slide**. On smaller screens switch Preview off to return to editing.
+1. Double-click the text on the slide, place the cursor and edit. If selecting is awkward, select the box and use **Type**. Leaving the box can save changes. Use **Undo** immediately for a mistake. While typing on the slide, press **Escape** to discard the current edit.
+2. For a question already on screen, **double-click that question**. In a grid choose the actual cell. Edit the prompt, answer and working together. Give each worked step its own line. Check **Preview** and then **Apply to slide**. On smaller screens switch Preview off to return to editing. On a phone, use the arrows beside the question count to move through the set.
 3. To add practice, select the preceding slide. Choose **New slide → Questions → Fixed question set** or **Live generator**. A fixed set keeps your exact examples. A generator produces new examples. Start a new slide when the existing one is already full.
-4. **Known issue** — the Questions tab's Write and Generate actions add an object to the current slide before you confirm. Cancel can leave it there. If that happens, close the dialogue and use Undo immediately, before reloading. Verify the original slide. If already reloaded, export a backup before using **File → Version history**.
+4. To add to the current slide use **Questions → Write** or **Generate**. **Cancel** discards the new activity. **Apply to slide** inserts it. If it overlaps existing work, use **Undo** and start a separate slide instead.
 5. To rename a deck, open **File** and edit the name at the top. A title drawn on slide 1 is separate. Use **File → Export this deck** for a backup. Import slides adds slides to the current deck.
 6. Present from the intended slide. Check the first reveal, the last answer and any change between examples. **Publish this deck** makes a separate public copy. Use **Publish again** only when ready to replace that copy. Unpublish takes the public copy down.
 
 ## Organise from your phone
 
 - Tap the title for a preview or **Organise** for corrections. Use the pencil for slide name, slide text or an available question editor. **Done** returns to the sorter.
-- **Arrange slides → move with arrows, drag or tap a position → Save order** stages the change. Verify the first and last slides, then tap **Save** in the sorter. Undo is available before that save.
+- **Arrange slides → move with arrows, drag or tap a position → Done arranging** stages the change. Verify the first and last slides, then tap **Save changes** in the sorter. Undo is available before that save.
 - If you see **Retry save**, keep the browser open and retry when online. Check another device before relying on the shared version. A local save alone will not update the classroom computer.
 - Use the filing icon for class and topic membership. Check the intended tree before moving. Removing a deck from a folder differs from deleting the lesson. File and move can affect different memberships.
 - For a worksheet, use **Worksheet library** on the phone deck page. The folder icon moves a sheet. A chain manages its lesson links. Tap a tick to unlink only that pair. In a lesson's library use **Link worksheets** to add, **View linked** to check, and the library icon to see all.
@@ -43,7 +43,7 @@ Ask for a correction by slide number or worksheet question and part. For example
 1. Start from a suitable example. Select a part on the page. Set the section instruction, maximum columns and work space. In a sectioned sheet **Representations** inserts after the selected part. Check the section wording still fits.
 2. For a diagram use **New slide → Representations** in the deck, or **Representations** on the worksheet part. An inserted model stays independent. Editing the preset later will not update old lessons.
 3. **Saved** means this browser. **Save to Shared** makes a preset available to other signed-in teachers. Choose **Manage preset → Update shared preset** for a deliberate change. Use a different name for a variant.
-4. Before deleting parts or reorganising sections, **Export JSON**. There is no worksheet-wide Undo. Import JSON opens a new local draft. Name variants distinctly to tell them apart.
+4. Before deleting parts or reorganising sections, **Export JSON**. The curved arrows undo or redo up to 40 changes in this session. The last undo step is kept for the same local draft after reopening when storage is available. Undo affects only the local copy. Import JSON opens a new local draft. Name variants distinctly to tell them apart.
 5. Inspect **Pupil** and **Answers** separately. Check that equations stay together, diagrams have room, answers match the prompt, and every page has useful content. Use **Print / PDF** once per copy. Look at the last page and verify A4 in the print dialogue.
 6. **Library → Save current draft → Save new copy** creates a shared sheet. **Update shared copy** updates the version you opened. If someone moved or edited it, save a separate copy or export before reopening the latest. A new copy needs its own links.
 7. Link the shared sheet to the lesson and reopen it from the deck filing icon. Check that the worksheet numbers match the slide instructions. Open the answer copy before class.

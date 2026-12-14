@@ -66,8 +66,8 @@ export function SheetProps({ el, set, canPin }: { el: Sheet; set: (patch: Partia
 }
 
 /** File → Worksheets: the worksheets pinned to this lesson, with their print buttons. */
-export function WorksheetsDialog({ deck, onClose, onPatch, onGo, onAdd }: {
-  deck: Pick<DeckDef, "slides" | "title">; onClose: () => void; onPatch: (id: string, patch: Partial<Sheet>) => void; onGo: (slideNo: number) => void; onAdd?: () => void;
+export function WorksheetsDialog({ deck, onClose, onPatch, onGo, onAdd, working }: {
+  working?: boolean; deck: Pick<DeckDef, "slides" | "title" | "id">; onClose: () => void; onPatch: (id: string, patch: Partial<Sheet>) => void; onGo: (slideNo: number) => void; onAdd?: () => void;
 }) {
   const [, tick] = useState(0);
   useEffect(() => {
@@ -84,7 +84,11 @@ export function WorksheetsDialog({ deck, onClose, onPatch, onGo, onAdd }: {
       <div role="dialog" aria-modal="true" aria-label="Worksheets" onPointerDown={(e) => e.stopPropagation()} className="max-h-full w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-300 bg-white p-5 shadow-lift">
         <div className="mb-1 flex items-center justify-between"><h2 className="text-lg font-semibold text-slate-900">Worksheets for this lesson</h2>
           <button type="button" aria-label="Close" onClick={onClose} className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900"><X size={16} /></button></div>
-        <p className="mb-3 text-sm text-slate-600">Up to {MAX_PINNED}. Each has an answer sheet. Authored shape worksheets use A4 with working space and per-question scaffolding; generated sheets default to A5. To get two to an A4 sheet, choose "Pages per sheet: 2" in the print window.</p>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+          <h3 className="font-medium text-slate-600">Pinned to slides · {sheets.length} of {MAX_PINNED}</h3>
+          {working && <a className="rounded-lg bg-blue-50 px-3 py-2 font-semibold text-blue-900 hover:bg-blue-100"
+            href={"/worksheets?library&deck=" + encodeURIComponent(deck.id)} target="_blank" rel="noopener">Linked worksheets ↗</a>}
+        </div>
         {sheets.length === 0 && <p className="rounded-xl border border-dashed border-slate-300 p-4 text-sm text-slate-500">Nothing pinned yet. Pin one to print it, with its answers.</p>}
         {sheets.map(({ el, slideNo }) => (
           <div key={el.id} className="mb-2 rounded-xl border border-slate-200 p-3">

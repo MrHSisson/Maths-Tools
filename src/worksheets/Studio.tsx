@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Library, {type Reference} from "./Library";
 import {useDevMode} from "../devMode";
-import { Cloud, ArrowLeft, ArrowDown, ArrowUp, Copy, Download, Plus, Printer, Trash2, Upload } from "lucide-react";
+import { Undo2, Redo2, Cloud, ArrowLeft, ArrowDown, ArrowUp, Copy, Download, Plus, Printer, Trash2, Upload } from "lucide-react";
 import Grid from "./Grid";
 import {loadKaTeX} from "../shared/katex";
 import Book from "./Book";
@@ -38,6 +38,17 @@ function reference(key:string):Reference|undefined {
   catch { return undefined; }
 }
 
+type Revision = { sheet: Sheet; index: number };
+function recover(id: string, current: Sheet): Revision[] {
+  try {
+    const raw = localStorage.getItem("worksheet-undo:" + id);
+    if (!raw) return [];
+    const { previous, version } = JSON.parse(raw);
+    if (version !== JSON.stringify(current)) return [];
+    return [{ sheet: parseSheet(JSON.stringify(previous.sheet)), index: previous.index }];
+  } catch { return []; }
+}
+
 export default function Studio() {
   const [picking,pick]=useState(false);
   const signedIn=useDevMode();
@@ -55,6 +66,9 @@ export default function Studio() {
     try { localStorage.setItem("worksheet-source:"+key,JSON.stringify(ref)); }
     catch { warn("Shared successfully. This browser could not remember the link."); }
   }
+  const [past, setPast] = useState(() => recover(id, s));
+  const [future, setFuture] = useState<Revision[]>([]);
+  const [backupFailed, setBackupFailed] = useState(false);
   const [index, select] = useState(0);
   const [answers, show] = useState(false);
   const [error, warn] = useState("");
@@ -97,11 +111,35 @@ export default function Studio() {
     history.replaceState(history.state, "", "?"+params);
   }, [id, shared, lesson]);
 
+  useEffect(() => {
+    const key = "worksheet-undo:" + id;
+    try {
+      const previous = past[past.length - 1];
+      if (previous) localStorage.setItem(key, JSON.stringify({ previous, version: JSON.stringify(s) }));
+      else localStorage.removeItem(key);
+      setBackupFailed(false);
+    } catch { setBackupFailed(true); }
+  }, [id, s, past]);
+
   function open(sheet: Sheet, key: string = crypto.randomUUID()) {
+    setPast(recover(key, sheet)); setFuture([]);
     link(reference(key));setId(key); set(sheet); select(0); show(false); warn("");
     window.scrollTo(0,0);
   }
-  function patch(change: Partial<Sheet>) { set({...s,...change}); warn(""); }
+  function patch(change: Partial<Sheet>) {
+    setPast([...past.slice(-39), { sheet: s, index }]);
+    setFuture([]);
+    set({...s,...change}); warn("");
+  }
+  function restore(redo: boolean) {
+    const from = redo ? future : past;
+    const revision = from[from.length - 1];
+    if (!revision) return;
+    const current = { sheet: s, index };
+    setPast(redo ? [...past, current] : from.slice(0,-1));
+    setFuture(redo ? from.slice(0,-1) : [...future, current]);
+    set(revision.sheet); select(revision.index); warn("");
+  }
   function replace(at: number, remove: number, ...insert: typeof s.items) {
     const items = s.items.slice();
     items.splice(at, remove, ...insert);
@@ -166,6 +204,9 @@ export default function Studio() {
         const file = e.target.files?.[0]; e.target.value = "";
         if (file) try { open(parseSheet(await file.text())); } catch { warn("Could not read worksheet JSON. Your draft is unchanged."); }
       }}/>
+      <button title="Undo" aria-label="Undo" disabled={!past.length} onClick={() => restore(false)}><Undo2 size={16}/></button>
+      <button title="Redo" aria-label="Redo" disabled={!future.length} onClick={() => restore(true)}><Redo2 size={16}/></button>
+      {backupFailed && <span role="alert">Undo unavailable after reload. Export a backup.</span>}
       <button title="Import JSON" onClick={() => upload.current?.click()}><Upload size={16}/></button>
       <a title="Export JSON" download={(s.title || "worksheet") + ".json"} href={"data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(s,null,2))}><Download size={16}/></a>
       <div className="ml-auto flex gap-1">{["Pupil","Answers"].map((label,i) => <button key={label} aria-pressed={answers === !!i} onClick={() => {show(!!i); warn("");}}>{label}</button>)}</div>
