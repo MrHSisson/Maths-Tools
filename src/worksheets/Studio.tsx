@@ -7,7 +7,7 @@ import Grid from "./Grid";
 import {loadKaTeX} from "../shared/katex";
 import Book from "./Book";
 import DiagramControls from "./DiagramControls";
-import { placeSample, primeSample, diagramSample, withDiagram, withLine, diagramDefaults, type Working, mixedSample, textbookSample, papers, parseSheet, sample, type Sheet } from "./model";
+import { triangleSample, placeSample, primeSample, diagramSample, withDiagram, withLine, diagramDefaults, type Working, mixedSample, textbookSample, papers, parseSheet, sample, type Sheet } from "./model";
 import "./studio.css";
 
 const templates = [
@@ -19,6 +19,7 @@ const templates = [
   diagramSample(),
   primeSample(),
   placeSample(),
+  triangleSample(),
 ];
 const prefix = "worksheet:";
 function drafts() {
@@ -211,6 +212,7 @@ export default function Studio() {
             replace(index,1,next);
           }}>
             <option value="">None</option><option value="line">Line graph</option>
+            <option value="triangle">Triangle angles</option>
             <option value="placeValue">Place value</option>
             <option value="factorTree">Factor tree</option><option value="primeVenn">Prime Venn</option>
             <option value="areaModel">Area model</option><option value="numberLine">Number line</option><option value="integerLine">Signed jump</option>

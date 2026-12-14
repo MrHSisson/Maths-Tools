@@ -1,3 +1,4 @@
+import {TriangleModel} from "../shared/geometry/TriangleModel";
 import {PlaceGrid} from "../shared/representations/PlaceGrid";
 import {FactorTreeEl} from "../shared/representations/FactorTree";
 import {autoTree} from "../shared/factorTree";
@@ -52,6 +53,7 @@ export function SharingBars({rows,answers}:{rows:SharingRow[];answers:boolean}) 
 export function WorksheetDiagram({diagram:d,answers}:{diagram:Diagram;answers:boolean}) {
   const fill=answers?"filled":"structure";
   switch(d.kind) {
+    case "triangle": return <div style={{height:"51mm"}}><TriangleModel worksheet model={d.model} stage={answers?2:0}/></div>;
     case "placeValue": return <div style={{height:"40mm"}}><PlaceGrid model={d} stage={answers?"all":"vin"}/></div>;
     case "factorTree":
       return <div style={{height:"52mm"}}><FactorTreeEl el={{tree:autoTree(d.n)}} fill={fill} stage={0} outline/></div>;

@@ -7,6 +7,7 @@ export function sharingRows(value:unknown): value is SharingRow[] {
     [r.name,r.unitLabel,r.total].every(t=>typeof t==="string" && t.trim() && t.length<=24));
 }
 export type Diagram =
+  | {kind:"triangle";model:import("../src/shared/geometry/angles").TriangleSpec}
   | {kind:"placeValue";value:string;power:number}
   | {kind:"factorTree"; n:number}
   | {kind:"primeVenn"; a:number; b:number; sharedGiven?:boolean}
@@ -20,6 +21,13 @@ function validDiagram(d:Diagram) {
   const parts=(a:number[])=>Array.isArray(a) && a.length>=1 && a.length<=4 && a.every(n=>positive(n));
   const factor=(n:number)=>positive(n,120) && n>=2;
   switch(d?.kind) {
+    case "triangle": {
+      const t=d.model;
+      return !!t && ["interior","isosceles","exterior"].includes(t.mode) &&
+        Number.isInteger(t.rotation) && t.rotation>=0 && t.rotation<360 &&
+        Number.isInteger(t.a) && Number.isInteger(t.b) && t.a>=20 && t.b>=20 && t.a+t.b<=160 &&
+        (t.mode!=="isosceles" || t.a===t.b);
+    }
     case "placeValue": return typeof d.value==="string" && /^(0|[1-9]\d{0,3})(\.\d{1,3})?$/.test(d.value) &&
       Number.isInteger(d.power) && d.power!==0 && Math.abs(d.power)<=3;
     case "factorTree": return factor(d.n);

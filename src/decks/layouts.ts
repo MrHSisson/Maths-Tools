@@ -1,3 +1,5 @@
+import {triangleDrawing,type TriangleSpec} from "../shared/geometry/angles";
+import {triangleDefault} from "../shared/geometry/TriangleModel";
 import {shiftResult} from "../shared/placeShift";
 import {integerJump} from "../shared/integerJump";
 // Slide layouts: pre-arranged canvases a slide starts from. The built decks are written with them, the editor's
@@ -165,6 +167,14 @@ export const areaModelSlide = (id: string, title = "Area model", across: number[
     text(100, 60, 1400, 100, title, 64, { bold: true }),
     { kind: "areaModel", x: 60, y: 150, w: 1480, h: 730, across, down, fill, ...(staged ? { staged, stages } : { stages }) },
   ]);
+
+export const triangleSlide = (id:string,title:string,model:TriangleSpec=triangleDefault) => {
+  triangleDrawing(model);
+  return make(id,"teach",title,[
+    text(100,45,1400,100,title,64,{bold:true}),
+    {kind:"triangle",x:100,y:140,w:1400,h:730,model:{...model},staged:true},
+  ]);
+};
 
 export const placeValueSlide = (id:string,title:string,value:string,power:number) => {
   shiftResult({value,power});
@@ -347,6 +357,7 @@ export const LAYOUTS: { key: string; label: string; family: DeckFamily; group?: 
   { key: "inverse-graph", label: "Inverse graph", family: "teach", use: "The graph of sin x restricted to −π/2 ≤ x ≤ π/2, then reflected in y = x and separated into y = arcsin x, as an animation over four clicks.", make: (id) => inverseTrigSlide(id, "sin") },
   { key: "factor-tree", label: "Factor tree", family: "teach", use: "A factor tree: each number splits in two until every branch ends in a circled prime; built a split at a time, with the primes as a product, a tally and the index form on later clicks. Filled in / Structure only / Blank.", make: (id) => factorTreeSlide(id) },
   { key: "area-model", label: "Area model (grid method)", family: "teach", use: "A grid for multiplying by partitioning: one number split across the top, the other down the side (a × b is a lots of b), every box its row part times its column part; a click each for the top, the side, what each box means, its value and the total. Filled in / Structure only / Blank.", make: (id) => areaModelSlide(id, "21 lots of 12") },
+  { key:"triangle",label:"Triangle angles",family:"teach",use:"Find an interior, isosceles or exterior angle.",make:id=>triangleSlide(id,"Find the missing angle") },
   { key:"place-value",label:"Place value",family:"teach",use:"Move digits when multiplying or dividing by 10, 100 or 1000.",make:id=>placeValueSlide(id,"Powers of 10","4.07",2) },
   { key: "integer-line", label: "Signed jump", family: "teach", use: "Start at an integer and reveal a jump left or right.", make: (id) => integerLineSlide(id,"Integer jump",3,-7) },
   { key: "number-line", label: "Number line with jumps", family: "teach", use: "A number line from 0 with one jump per click and the number it lands on: repeated addition, such as 12 jumps of 3.", make: (id) => numberLineSlide(id, "12 jumps of 3", repeatedJumps(3, 12), "12 lots of 3") },

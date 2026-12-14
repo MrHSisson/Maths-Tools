@@ -55,7 +55,7 @@ function activity(s) {
   const els=s.els;
   const q=els.find(e=>e.kind==="questions");
   if (q) return "fixed ×"+q.items.length;
-  const visual=els.find(e=>["generator","grid","board","bar","ratioTable","venn","placeValue","areaModel","worksheet","numberLine","depth","inverseTrig","visualiser"].includes(e.kind));
+  const visual=els.find(e=>["generator","grid","board","bar","ratioTable","venn","triangle","placeValue","areaModel","worksheet","numberLine","depth","inverseTrig","visualiser"].includes(e.kind));
   if (visual) return visual.kind;
   const steps=new Set(els.map(e=>e.step).filter(n=>n>0)).size;
   return [s.family,els.some(e=>e.kind==="image")?"picture":"",steps?steps+(steps===1?" reveal":" reveals"):""].filter(Boolean).join(", ");
@@ -128,8 +128,11 @@ export function reviewSheet(sheet) {
     const notes=[];
     const prompts=new Map();
     sheet.items.forEach((q,i)=>{
-      const key=q.question.trim().replace(/\s+/g," ");
-      if (!key || !q.answer.trim()) notes.push("Complete worksheet item "+(i+1)+".");
+      const prompt=q.question.trim().replace(/\s+/g," ");
+      if (!prompt || !q.answer.trim()) notes.push("Complete worksheet item "+(i+1)+".");
+      const diagram=q.diagram;
+      const picture=diagram?.kind==="triangle" ? ["triangle",diagram.model.mode,diagram.model.a,diagram.model.b] : diagram;
+      const key=JSON.stringify([prompt,picture]);
       if (prompts.has(key) && !q.line) notes.push("Compare repeated worksheet prompts "+prompts.get(key)+" and "+(i+1)+".");
       prompts.set(key,i+1);
     });

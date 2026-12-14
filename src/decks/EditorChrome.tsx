@@ -123,7 +123,7 @@ export function Splitter({ side, width, min, max, onChange }: { side: "left" | "
 
 // ── element names (the list of what is on the slide, and the properties header) ─────────────────────────────────
 
-export const KIND_NAME: Record<string, string> = { ink: "Writing", text: "Text", maths: "Equation", shape: "Shape", line: "Line", image: "Image", board: "Board", ratioTable: "Ratio table", factorTree: "Factor tree", areaModel: "Area model", placeValue:"Place value", numberLine: "Number line", inverseTrig: "Inverse graph", venn: "Venn diagram", visualiser: "Visualiser", bar: "Bar model", questions: "Question set", practice: "Skill practice", generator: "Generator question", worksheet: "Book activity", grid: "Question grid", depth: "Depth question" };
+export const KIND_NAME: Record<string, string> = { ink: "Writing", text: "Text", maths: "Equation", shape: "Shape", line: "Line", image: "Image", board: "Board", ratioTable: "Ratio table", factorTree: "Factor tree", areaModel: "Area model", triangle:"Triangle angles", placeValue:"Place value", numberLine: "Number line", inverseTrig: "Inverse graph", venn: "Venn diagram", visualiser: "Visualiser", bar: "Bar model", questions: "Question set", practice: "Skill practice", generator: "Generator question", worksheet: "Book activity", grid: "Question grid", depth: "Depth question" };
 
 /** A short, human description of one element for the objects list. */
 function elementLabel(el: DeckElement): string {
@@ -141,6 +141,7 @@ function elementLabel(el: DeckElement): string {
     case "inverseTrig": return "Graph of sin x and arcsin x, animated";
     case "factorTree": return `Factor tree for ${el.tree.n}${el.staged ? ", staged" : ""}`;
     case "areaModel": return `Area model, ${el.down.join(" + ")} lots of ${el.across.join(" + ")}${el.staged ? ", staged" : ""}`;
+    case "triangle": return "Triangle angles, "+el.model.mode;
     case "placeValue": return "Place value, "+el.value;
     case "numberLine": return `Number line, ${el.jumps.length} jump${el.jumps.length === 1 ? "" : "s"}${el.staged ? ", staged" : ""}`;
     case "bar": return `Bar model, ${el.bar.parts.reduce((n, p) => n + p.units, 0)} boxes`;

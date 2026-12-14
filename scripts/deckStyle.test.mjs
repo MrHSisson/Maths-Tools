@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {guide,rank,reference,review,snapshots} from "./deckStyle.mjs";
+import {guide,rank,reference,review,reviewSheet,snapshots} from "./deckStyle.mjs";
 const decks=snapshots();
 const lookup=id=>decks.find(d=>d.id===id);
 test("finds a method, respects a named exemplar and excludes the draft",()=>{
@@ -54,4 +54,11 @@ test("compact planning reads one example and keeps the route",async()=>{
   const full=await guide({...options,full:true});
   assert.ok(reads.length>1 && reads.length<=3);
   assert.ok(short.length<full.length);
+});
+
+test("distinguishes different diagrams but catches rotated repeats",()=>{
+  const item=(a,rotation=0)=>({question:"Find x",answer:String(120-a),
+    diagram:{kind:"triangle",model:{mode:"interior",a,b:60,rotation}}});
+  assert.deepEqual(reviewSheet({items:[item(40),item(45),item(40,90)]}),
+    ["Compare repeated worksheet prompts 1 and 3."]);
 });

@@ -1,9 +1,11 @@
 // Node 22.18+ runs the same TypeScript model used in the browser.
 import { readFileSync } from "node:fs";
-import { placeSample, primeSample, withDiagram, diagramSample, sharingSheet, parseSheet, sample, pages, mixedSample, textbookSample } from "../src/worksheets/model.ts";
+import { triangleSample, placeSample, primeSample, withDiagram, diagramSample, sharingSheet, parseSheet, sample, pages, mixedSample, textbookSample } from "../src/worksheets/model.ts";
 import katex from "katex";
 const [action, file] = process.argv.slice(2);
-if(action==="place") {
+if(action==="triangles") {
+  console.log(JSON.stringify(triangleSample(),null,2));
+} else if(action==="place") {
   console.log(JSON.stringify(placeSample(),null,2));
 } else if(action==="primes") {
   console.log(JSON.stringify(primeSample(),null,2));
@@ -44,6 +46,6 @@ if(action==="place") {
   });
   console.log(sheet.items.length + " pairs, " + (sheet.sections ? sheet.sections.length+" sections. Check pagination in Studio." : "at least "+pages(sheet).length+" A4 page(s) per copy. Run the proof for measured pagination."));
 } else {
-  console.error("Use worksheet.mjs place, primes, integers, diagrams, bars DECK.json [SLIDE_ID], sample, textbook, mixed or check FILE.json");
+  console.error("Use worksheet.mjs triangles, place, primes, integers, diagrams, bars DECK.json [SLIDE_ID], sample, textbook, mixed or check FILE.json");
   process.exitCode = 1;
 }

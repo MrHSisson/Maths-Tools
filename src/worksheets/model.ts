@@ -1,3 +1,4 @@
+import {triangleDrawing,type TriangleSpec} from "../shared/geometry/angles.ts";
 import {shiftResult} from "../shared/placeShift.ts";
 import {autoTree,productText} from "../shared/factorTree.ts";
 import {splitPrimes,hcfOf,lcmOf} from "../shared/venn.ts";
@@ -164,6 +165,7 @@ export function sharingSheet(deck:Pick<DeckDef,"title"|"slides">, slideId?:strin
 }
 
 export const diagramDefaults:Record<Diagram["kind"], Diagram> = {
+  triangle:{kind:"triangle",model:{mode:"interior",a:55,b:70,rotation:0}},
   placeValue:{kind:"placeValue",value:"4.07",power:2},
   factorTree:{kind:"factorTree",n:36},
   primeVenn:{kind:"primeVenn",a:12,b:18},
@@ -175,6 +177,7 @@ export const diagramDefaults:Record<Diagram["kind"], Diagram> = {
 
 function diagramText(d:Diagram) {
   switch(d.kind) {
+    case "triangle": return {question:"Find $x$.",answer:triangleDrawing(d.model).answer};
     case "placeValue": {
       const {answer,expression}=shiftResult(d);
       return {question:"$"+expression+"$",answer:"$"+expression+" = "+answer+"$"};
@@ -236,4 +239,16 @@ export function placeSample():Sheet {
     sections:[{start:0,columns:2,instruction:"Multiply by powers of 10."},
       {start:4,columns:2,instruction:"Divide by powers of 10."}],
     items:tasks.map(([value,power])=>withDiagram({question:"",answer:""},{kind:"placeValue",value,power}))};
+}
+
+export function triangleSample():Sheet {
+  const tasks:TriangleSpec[]=[
+    {mode:"interior",a:52,b:67,rotation:0},{mode:"interior",a:90,b:32,rotation:90},
+    {mode:"isosceles",a:48,b:48,rotation:0},{mode:"isosceles",a:68,b:68,rotation:135},
+    {mode:"exterior",a:55,b:64,rotation:0},{mode:"exterior",a:39,b:72,rotation:180},
+  ];
+  return {...diagramSample(),title:"Angles in triangles",instruction:"Show your working. Give a reason for each answer.",
+    sections:[{start:0,columns:2,instruction:"Interior angles"},{start:2,columns:2,instruction:"Isosceles triangles"},
+      {start:4,columns:2,instruction:"Exterior angles"}],
+    items:tasks.map(model=>withDiagram({question:"",answer:""},{kind:"triangle",model}))};
 }

@@ -105,6 +105,7 @@ export type DeckElement = Box & (
   | { kind: "board"; grid: BoardGrid; fill?: FillMode; size?: number; fixed?: boolean }
   /** The site's ratio table as a slide piece. `fill` as a board (Filled in / Structure only / Blank); `staged` brings it in one row
    *  per click after the element's own click. `size` is the cell text size. */
+  | { kind:"triangle"; model:import("../shared/geometry/angles").TriangleSpec; staged?:boolean }
   | { kind: "placeValue"; value:string; power:number; fill?:FillMode; staged?:boolean }
   | { kind: "ratioTable"; table: RatioTableSpec; fill?: FillMode; size?: number; fixed?: boolean; staged?: boolean }
   /** The site's bar model as a slide piece. `fill`: all of it · the coloured boxes only · empty boxes. `staged`: one part per click, then one brace per click. */

@@ -1,3 +1,4 @@
+import {TriangleControls} from "../shared/geometry/TriangleModel";
 import {PlaceControls} from "../shared/representations/PlaceGrid";
 import { useState, type ReactNode } from "react";
 import { Minus, Plus, X } from "lucide-react";
@@ -270,6 +271,12 @@ export function AreaModelProps({ el, set }: { el: ElOf<"areaModel">; set: (p: Pa
 }
 
 /** The number line with jumps: a quick "n jumps of m", how it starts, one jump per click, and a caption on the last click. */
+export function TriangleProps({el,set}:{el:ElOf<"triangle">;set:(p:Partial<ElOf<"triangle">>)=>void}) {
+  return <><TriangleControls model={el.model} change={model=>set({model})}/>
+    <Check checked={!!el.staged} onChange={staged=>set({staged})}>Reveal clues then answer</Check>
+  </>;
+}
+
 export function PlaceProps({el,set}:{el:ElOf<"placeValue">;set:(p:Partial<ElOf<"placeValue">>)=>void}) {
   return <><PlaceControls model={el} change={set}/>
     <FillButtons value={el.fill??"filled"} onChange={fill=>set({fill})}/>

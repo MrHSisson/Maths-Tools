@@ -4,6 +4,7 @@ import {readFileSync,readdirSync} from "node:fs";
 import {routes} from "./representations.mjs";
 
 const patterns={
+  triangle:/[tT]riangle|AngleDrawing/,
   bar:/\b(?:BarModel|RowBars|FractionBar|barModel|barSlide|fracBar)\b/,
   sharing:/\b(?:sharingRowsOf|SharingBars|shareQuestion|sharingSheet|buildSharing|ratioSharing)\b/,
   areaModel:/\b(?:areaModel|AreaModel\w*|areaProduct|areaCells)\b/,

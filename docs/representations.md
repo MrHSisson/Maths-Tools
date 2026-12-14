@@ -31,6 +31,7 @@ Use the same model and renderer across tools, decks and worksheets. `src/shared/
 
 | Family | Supported today | Next gap |
 |---|---|---|
+| Triangle angles | Shared drawing for tool, slides and print. Interior, isosceles and exterior problems. | Side lengths and dimensions |
 | Sharing bars | Tool and deck use the same working steps. Studio uses the final rows to draw structure and answers. | Independent editing of imported names and values |
 | Ratio tables | Shared tool, deck and Studio renderer | Studio supports a two-column integer scale, without animated arrows |
 | Area models | Deck and Studio use one partition grid and value calculation | No dedicated tool connected yet |
@@ -65,3 +66,15 @@ Choose **Add slide → Diagrams → Place value** or **Diagram → Place value**
 Use `S.placeValue("pv-a","Powers of 10","4.07",2)` for ×100. Use a negative power for division. A staged deck starts with the input, reveals the direction on click one and the answer on click two. Use Structure to leave the answer row open. A neutral slide title stays accurate when changing operations.
 
 Use `withDiagram({question:"",answer:""},{kind:"placeValue",value:"7.2",power:-3})` for a worksheet item, or run `node scripts/worksheet.mjs place > new-place.json`. Values are strings so entered zeros survive. The operation updates generated text. Check custom headings and prompts after edits. Proof with the usual lesson command.
+
+## Triangle angles
+
+Use the same model for a staged slide and a worksheet item.
+
+```ts
+const model = {mode:"exterior",a:55,b:64,rotation:0} as const
+S.triangle("t","Find the exterior angle",model)
+withDiagram({question:"Find $x$.",answer:""},{kind:"triangle",model})
+```
+
+Choose `interior`, `isosceles` (equal base angles) or `exterior` (two remote angles). Use whole degrees, each at least 20° with a total up to 160°. Rotation accepts 0–359°. Slides reveal the givens then the answer. Run `node scripts/worksheet.mjs triangles` for a six-question starter sheet.
