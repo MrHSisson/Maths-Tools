@@ -1,3 +1,4 @@
+import {shiftResult} from "../shared/placeShift.ts";
 import {autoTree,productText} from "../shared/factorTree.ts";
 import {splitPrimes,hcfOf,lcmOf} from "../shared/venn.ts";
 import { parsePictureLine } from "../decks/pictureLine.ts";
@@ -163,6 +164,7 @@ export function sharingSheet(deck:Pick<DeckDef,"title"|"slides">, slideId?:strin
 }
 
 export const diagramDefaults:Record<Diagram["kind"], Diagram> = {
+  placeValue:{kind:"placeValue",value:"4.07",power:2},
   factorTree:{kind:"factorTree",n:36},
   primeVenn:{kind:"primeVenn",a:12,b:18},
   areaModel:{kind:"areaModel",across:[20,3],down:[10,4]},
@@ -173,6 +175,10 @@ export const diagramDefaults:Record<Diagram["kind"], Diagram> = {
 
 function diagramText(d:Diagram) {
   switch(d.kind) {
+    case "placeValue": {
+      const {answer,expression}=shiftResult(d);
+      return {question:"$"+expression+"$",answer:"$"+expression+" = "+answer+"$"};
+    }
     case "factorTree": {
       const tree=autoTree(d.n);
       return tree.kids ? {question:"Complete the factor tree for "+d.n+".",answer:d.n+" = "+productText(tree)}
@@ -221,4 +227,13 @@ export function primeSample():Sheet {
     sections:[{start:0,columns:2,instruction:"Write each number as a product of primes."},
       {start:2,columns:2,instruction:"Use each diagram to find the HCF and LCM."}],
     items:diagrams.map(d=>withDiagram({question:"",answer:""},d))};
+}
+
+export function placeSample():Sheet {
+  const tasks:[string,number][]=[["4.07",1],["4.07",2],["0.408",2],["0.408",3],
+    ["305",-1],["305",-2],["7.2",-2],["7.2",-3]];
+  return {...diagramSample(),title:"Powers of 10",instruction:"Complete each table and write the result.",
+    sections:[{start:0,columns:2,instruction:"Multiply by powers of 10."},
+      {start:4,columns:2,instruction:"Divide by powers of 10."}],
+    items:tasks.map(([value,power])=>withDiagram({question:"",answer:""},{kind:"placeValue",value,power}))};
 }

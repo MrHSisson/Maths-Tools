@@ -1,3 +1,4 @@
+import {validShift} from "../shared/placeShift";
 import { classifyQuestion, isCuratedQuestion } from "../../api/_questions";
 import { rectilinearQuestion } from "./rectilinear";
 import { textbookProblems } from "./textbookSheet";
@@ -131,6 +132,7 @@ export async function checkDeckContent(deck: DeckDef): Promise<DeckReport> {
         for (const p of areaProblems(el.across, el.down, el.stages)) problems.push(`${where}: ${p}`);
         if (el.staged && (el.fill ?? "filled") !== "filled") warnings.push(`${where}: a staged area model starts as Filled in, or its clicks show nothing`);
       }
+      if(el.kind==="placeValue" && !validShift(el)) problems.push(where+": invalid place value input or power");
       if (el.kind === "numberLine") {
         for (const p of numberLineProblems(el.jumps, el.max, el.signed)) problems.push(`${where}: ${p}`);
         if (el.caption) checkMaths(where, el.caption);

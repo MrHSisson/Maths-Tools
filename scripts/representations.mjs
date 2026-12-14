@@ -14,7 +14,7 @@ export const routes=[
   ["rectilinear","compound composite shapes perimeter area missing lengths","Q.rectilinear","decks/rectilinear.ts","S.pictureSheet (deck print)"],
   ["tiles","algebra tiles collecting like terms equations factorising",null,"tools/Interactive/AlgebraTiles.tsx"],
   ["counters","negative counters directed numbers integer addition subtraction zero pairs",null,"shared/components/Counters.tsx"],
-  ["placeValue","place value table powers ten decimals",null,"shared/components/PlaceValueTable.tsx"],
+  ["placeValue","place value table powers ten decimals 10 100 1000","S.placeValue","shared/representations/PlaceGrid.tsx","node scripts/worksheet.mjs place"],
   ["axes","straight line graph gradient intercept coordinate grid plotting",null,"worksheets/Diagrams.tsx","node scripts/worksheet.mjs mixed > new-sheet.json"],
 ];
 const words=s=>s.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>1 && !["the","in","of","and","for","with"].includes(w));

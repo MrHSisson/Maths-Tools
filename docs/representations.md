@@ -37,7 +37,8 @@ Use the same model and renderer across tools, decks and worksheets. `src/shared/
 | Number lines | The integer tool, deck and Studio share signed jumps. Repeated addition retains its own forward sequence | Multiple signed jumps |
 | Prime Venn and factor trees | Teaching scenes share the calculations. Slides and Studio share tree drawing and Venn geometry. | Interactive reveals stay with each controller |
 | Axes and number grids | Individual surfaces or deck printing | Review worksheet adapters |
-| Algebra tiles, place value, counters | Tool or shared component | Review interactive state before moving controls |
+| Place value | Powers of 10, deck and Studio share column sets and movement rows | Decimal arithmetic uses its own carries and exchanges |
+| Algebra tiles, counters | Tool or shared component | Review interactive state before moving controls |
 
 Choose **Multiplication and proportion** in Studio or run `node scripts/worksheet.mjs diagrams > new-models.json`. Use the Diagram menu inside a textbook section. Generated prompts and answers track numeric edits. Hand-edited wording is preserved, so check it after changing a value. In scripts use `withDiagram({question:"",answer:""}, diagram)` from the worksheet model to calculate both strings. Imported JSON must include both strings.
 
@@ -56,3 +57,11 @@ Agents can use `S.integerLine("jump","Crossing zero",3,-7)` and `withDiagram({qu
 Choose **Prime factors, HCF and LCM** in Worksheet Studio or use **Diagram → Factor tree** or **Prime Venn** in a textbook section. Values run from 2 to 120. The tree splits by the smallest prime each time. Other valid splits can give the same prime product. **Give shared factors** pre-fills the intersection, matching repeated primes one for one. The key includes every tile.
 
 For a starter run `node scripts/worksheet.mjs primes > new-primes.json`. To generate just one pair, use `withDiagram({question:"",answer:""},{kind:"primeVenn",a:24,b:36,sharedGiven:true})`. For a tree supply `{kind:"factorTree",n:24}`. Keep prime pairs numeric so both the printed diagram and its answer derive from the same inputs. Use `S.factorTree` with `autoTree(n)` for staged deck splits, and `S.vennSheet` for pinned Venn handouts.
+
+## Powers of 10
+
+Choose **Add slide → Diagrams → Place value** or **Diagram → Place value** in a textbook section. The **Powers of 10** worksheet template includes eight examples. Enter a non-negative decimal with up to four whole digits and three decimal places. Press Enter or leave the field to apply. Choose × or ÷ by 10, 100 or 1000. The grid keeps the decimal point fixed as digits move.
+
+Use `S.placeValue("pv-a","Powers of 10","4.07",2)` for ×100. Use a negative power for division. A staged deck starts with the input, reveals the direction on click one and the answer on click two. Use Structure to leave the answer row open. A neutral slide title stays accurate when changing operations.
+
+Use `withDiagram({question:"",answer:""},{kind:"placeValue",value:"7.2",power:-3})` for a worksheet item, or run `node scripts/worksheet.mjs place > new-place.json`. Values are strings so entered zeros survive. The operation updates generated text. Check custom headings and prompts after edits. Proof with the usual lesson command.

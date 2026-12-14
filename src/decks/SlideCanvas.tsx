@@ -1,3 +1,4 @@
+import {PlaceGrid} from "../shared/representations/PlaceGrid";
 import { styledLines } from "./textStyles";
 import { rectilinearQuestion } from "./rectilinear";
 import { isConcealed } from "./clicks";
@@ -827,6 +828,11 @@ function ElementViewInner({ el, live, fill, depthSlide, stage }: { el: DeckEleme
     case "inverseTrig": return <InverseTrigEl el={el} stage={stage} live={live} />;
     case "factorTree": return <FactorTreeEl el={el} fill={fill ?? el.fill ?? "filled"} stage={stage} />;
     case "areaModel": return <AreaModelEl el={el} fill={fill ?? el.fill ?? "filled"} stage={stage} />;
+    case "placeValue": {
+      const mode=fill??el.fill??"filled";
+      const step=mode==="blank"?"blank":mode==="structure"?"vin":!el.staged||stage>=2?"all":stage===1?"move":"vin";
+      return <PlaceGrid model={el} stage={step} title/>;
+    }
     case "numberLine": return <NumberLineEl el={el} fill={fill ?? el.fill ?? "filled"} stage={stage} />;
     case "questions": return <QuestionSequence items={el.items} live={live} size={el.size} fixed={el.fixed} reportId={el.id} display={el} depthSlide={depthSlide} />;
     case "practice": return <Practice el={el} live={live} depthSlide={depthSlide} />;
@@ -916,4 +922,4 @@ export function SlideCanvas({ slide, scale, turned = false, live = false, fills,
 export const slideSteps = (slide: Slide) => Math.max(0, ...slide.els.map((e) => (e.step ?? 0) + stagedClicks(e)));
 
 /** Extra clicks a staged piece takes after the click it appears on: a ratio table one per further row, a bar one per further part and brace. */
-export const stagedClicks = (el: DeckElement) => (el.kind === "depth" ? 1 : el.kind === "inverseTrig" ? INVERSE_STAGES : el.kind === "ratioTable" && el.staged ? Math.max(0, el.table.rows.length - 1) : el.kind === "bar" && el.staged ? barStages(el.bar) : el.kind === "numberGrid" && el.staged ? sieveSteps(el.stages) : el.kind === "factorTree" && el.staged ? treeSteps(el.tree, el.reveal) : el.kind === "areaModel" && el.staged ? (el.stages ?? DEFAULT_AREA_STAGES).length : el.kind === "numberLine" && el.staged ? lineClicks(el.jumps) : el.kind === "venn" ? (el.staged ? el.cards.length : 0) + (el.lines?.length ?? 0) : 0);
+export const stagedClicks = (el: DeckElement) => (el.kind === "depth" ? 1 : el.kind === "inverseTrig" ? INVERSE_STAGES : el.kind === "ratioTable" && el.staged ? Math.max(0, el.table.rows.length - 1) : el.kind === "bar" && el.staged ? barStages(el.bar) : el.kind === "numberGrid" && el.staged ? sieveSteps(el.stages) : el.kind === "factorTree" && el.staged ? treeSteps(el.tree, el.reveal) : el.kind === "areaModel" && el.staged ? (el.stages ?? DEFAULT_AREA_STAGES).length : el.kind==="placeValue" && el.staged ? 2 : el.kind === "numberLine" && el.staged ? lineClicks(el.jumps) : el.kind === "venn" ? (el.staged ? el.cards.length : 0) + (el.lines?.length ?? 0) : 0);

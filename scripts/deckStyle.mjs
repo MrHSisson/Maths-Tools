@@ -55,7 +55,7 @@ function activity(s) {
   const els=s.els;
   const q=els.find(e=>e.kind==="questions");
   if (q) return "fixed ×"+q.items.length;
-  const visual=els.find(e=>["generator","grid","board","bar","ratioTable","venn","areaModel","worksheet","numberLine","depth","inverseTrig","visualiser"].includes(e.kind));
+  const visual=els.find(e=>["generator","grid","board","bar","ratioTable","venn","placeValue","areaModel","worksheet","numberLine","depth","inverseTrig","visualiser"].includes(e.kind));
   if (visual) return visual.kind;
   const steps=new Set(els.map(e=>e.step).filter(n=>n>0)).size;
   return [s.family,els.some(e=>e.kind==="image")?"picture":"",steps?steps+(steps===1?" reveal":" reveals"):""].filter(Boolean).join(", ");

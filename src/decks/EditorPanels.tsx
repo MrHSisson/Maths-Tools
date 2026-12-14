@@ -1,3 +1,4 @@
+import {PlaceControls} from "../shared/representations/PlaceGrid";
 import { useState, type ReactNode } from "react";
 import { Minus, Plus, X } from "lucide-react";
 import { CANVAS_H, CANVAS_W, type DeckElement, type FillMode, type Slide } from "./types";
@@ -269,6 +270,13 @@ export function AreaModelProps({ el, set }: { el: ElOf<"areaModel">; set: (p: Pa
 }
 
 /** The number line with jumps: a quick "n jumps of m", how it starts, one jump per click, and a caption on the last click. */
+export function PlaceProps({el,set}:{el:ElOf<"placeValue">;set:(p:Partial<ElOf<"placeValue">>)=>void}) {
+  return <><PlaceControls model={el} change={set}/>
+    <FillButtons value={el.fill??"filled"} onChange={fill=>set({fill})}/>
+    <Check checked={!!el.staged} onChange={staged=>set({staged})}>Reveal direction then answer</Check>
+  </>;
+}
+
 export function NumberLineProps({ el, set }: { el: ElOf<"numberLine">; set: (p: Partial<ElOf<"numberLine">>) => void }) {
   const first = el.jumps[0], size = first ? first.to - first.from : 3;
   if(el.signed && first) return <>

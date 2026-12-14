@@ -1,3 +1,4 @@
+import {PlaceGrid} from "../shared/representations/PlaceGrid";
 import {FactorTreeEl} from "../shared/representations/FactorTree";
 import {autoTree} from "../shared/factorTree";
 import {vennItemSvg} from "../shared/representations/primeVenn";
@@ -51,6 +52,7 @@ export function SharingBars({rows,answers}:{rows:SharingRow[];answers:boolean}) 
 export function WorksheetDiagram({diagram:d,answers}:{diagram:Diagram;answers:boolean}) {
   const fill=answers?"filled":"structure";
   switch(d.kind) {
+    case "placeValue": return <div style={{height:"40mm"}}><PlaceGrid model={d} stage={answers?"all":"vin"}/></div>;
     case "factorTree":
       return <div style={{height:"52mm"}}><FactorTreeEl el={{tree:autoTree(d.n)}} fill={fill} stage={0} outline/></div>;
     case "primeVenn": {

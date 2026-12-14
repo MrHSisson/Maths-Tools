@@ -210,7 +210,7 @@ function PlayerShow({ deck, onEdit, badge, backTo, phone }: PlayerProps & { phon
   const backward = useCallback(() => { if (beat > 0) setBeat(beat - 1); else if (index > 0) go(index - 1, slideSteps(deck.slides[index - 1])); }, [beat, go, index, deck.slides]);
 
   // the pieces with a fill state: boards, ratio tables and bar models share the one control
-  const boards = useMemo(() => deck.slides[index].els.filter((e) => e.kind === "board" || e.kind === "ratioTable" || e.kind === "bar" || e.kind === "numberGrid" || e.kind === "factorTree" || e.kind === "areaModel" || e.kind === "numberLine"), [deck.slides, index]);
+  const boards = useMemo(() => deck.slides[index].els.filter((e) => e.kind === "board" || e.kind === "ratioTable" || e.kind === "bar" || e.kind === "numberGrid" || e.kind === "factorTree" || e.kind === "areaModel" || e.kind==="placeValue" || e.kind === "numberLine"), [deck.slides, index]);
   const fillNow: FillMode = boards.length ? fills[boards[0].id] ?? (boards[0] as { fill?: FillMode }).fill ?? "filled" : "filled";
   /** One control for every board on the slide, kept in the bar under the slide so it can never cover anything on it. */
   const setFill = useCallback((m: FillMode) => setFills((f) => ({ ...f, ...Object.fromEntries(boards.map((e) => [e.id, m])) })), [boards]);
@@ -341,7 +341,7 @@ function PlayerShow({ deck, onEdit, badge, backTo, phone }: PlayerProps & { phon
       </div>}
 
       <div className="flex min-h-0 flex-1 flex-col">
-      <div ref={stage} className="relative flex min-h-0 flex-1 items-center justify-center">
+      <div ref={stage} data-reveal-count={steps} data-reveal-step={beat} className="relative flex min-h-0 flex-1 items-center justify-center">
         <div className={full ? "relative overflow-hidden" : "relative overflow-hidden rounded-2xl border border-slate-300 shadow-card"}>
           <SlideCanvas key={slide.id} slide={slide} scale={full ? scale : scale * 0.995} turned={turned} live upTo={beat} fills={fills} />
         </div>

@@ -124,3 +124,18 @@ export const pvBaseColumnSet = (base: 2 | 16, digits: number) => {
 /** Digits of `n` in `base`, zero-padded to `digits` columns (one string per column, hex in capitals). */
 export const pvBaseCells = (n: number, base: 2 | 10 | 16, digits: number): string[] =>
   n.toString(base).toUpperCase().padStart(digits, "0").split("");
+
+export type GridStage = "blank" | "vin" | "move" | "all";
+/** The Powers of 10 grid remains the same size from the prompt to the completed example. */
+export function powerGrid(whole:number,decimals:number,input:string,answer:string,power:number,stage:GridStage):PlaceValueTableData {
+  const set=pvColumnSet(whole,decimals);
+  const cells=(text:string)=>pvCells(text,set.columns,set.onesIndex);
+  const blank=set.columns.map(()=>"");
+  const count=Math.abs(power);
+  const move="↓ Move "+(power>0?"LEFT":"RIGHT")+" by "+count+" place"+(count===1?"":"s");
+  return {...set,showPoint:decimals>0,rows:[
+    {kind:"cells",cells:stage==="blank"?blank:cells(input)},
+    {kind:"banner",text:stage==="move"||stage==="all"?move:"↓"},
+    {kind:"cells",cells:stage==="all"?cells(answer):blank},
+  ]};
+}
