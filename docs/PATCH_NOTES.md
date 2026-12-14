@@ -37,6 +37,7 @@ Keep the split even when a session only touches one.
 - It is presentational: it is given a `DecisionProblem` with `.exam` and a `shown(step)` that draws the figure, so any exam generator can use it.
 - **Studio Lab** (`/studio-lab`, Developing-tools mode) runs it on real Linear Programming exam questions so the look and feel can be judged before anything is wired in.
 - The Decision shell's top bar is blue again (the grey hub-style strip is gone).
+- The working opens as a pop-up (the whole screen on a phone; working space beside the steps on a tablet or laptop). On a phone the steps are small type with finished steps folded to one line. Its steps are folded to key steps (a line, its test and its shading are one step; a constraint is one step) by `lpCondense.ts`, with an "Every step" switch for the full working.
 - Not done: only LP exam questions are wired; no print, pin, saved questions, URL links or Question Options yet; phone and tablet have had one pass; the working step needs a proper design pass; the template is not used by any live tool.
 
 Agent: Claude Code
