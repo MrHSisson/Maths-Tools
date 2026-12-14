@@ -43,12 +43,14 @@ function fromLink(): { topic: string; level: number; problem: DecisionProblem } 
   } catch { return null; }
 }
 
-/** "Practise this" under a part: the Studio skill page for that part's skill. Only Formulating is on Studio so far, so the other skills have no page to go to yet (the button is left out). */
+/** "Practise this" under a part: the Studio skill page for that part's skill. Only the tools already on Studio have a page to go to (the rest leave the button out until they move). */
+const PRACTISE_PAGE: Record<string, string> = { problem: "/studio-formulating", region: "/studio-graphical", solve: "/studio-graphical" };
 const practiseHref = (t: { subTool: string; options?: Record<string, string> }): string | null => {
-  if (t.subTool !== "problem") return null;
-  const q = new URLSearchParams({ tool: "problem", level: "1" });
+  const page = PRACTISE_PAGE[t.subTool];
+  if (!page) return null;
+  const q = new URLSearchParams({ tool: t.subTool, level: "1" });
   for (const [k, v] of Object.entries(t.options ?? {})) q.set(`o_${k}`, v);
-  return `/studio-formulating?${q.toString()}`;
+  return `${page}?${q.toString()}`;
 };
 
 export default function StudioLab() {
