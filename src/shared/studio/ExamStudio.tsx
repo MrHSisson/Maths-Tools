@@ -1,9 +1,10 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Check, Clock, Eye, EyeOff, ListOrdered, MoreHorizontal, RefreshCw } from "lucide-react";
 import type { DecisionProblem, ExamPart, SolveStep } from "../decision/types";
 import { InlineMath } from "../components/MathRenderer";
 import { Figure, FigurePanel } from "./figure";
 import { ProjectButton, ProjectCard } from "./ProjectCard";
+import QuestionText from "../decision/QuestionText";
 import WorkingPopup from "./WorkingPopup";
 
 // ═════════════════════════════════════════════════════════════════════
@@ -88,6 +89,13 @@ export function MoreMenu({ onShare, onPrint, children }: { onShare?: () => void;
   );
 }
 
+/** the question's opening: each line of it laid out as short paragraphs (one limit or fact each, the task on its own), and a line of working-out (starting with $) set in from the edge */
+function IntroLines({ text, spaced }: { text: string; spaced?: boolean }) {
+  return <>{text.split("\n").map((ln, i) => ln.startsWith("$")
+    ? <p key={i} className={`pl-4 ${spaced ? "mb-2" : ""}`}><InlineMath text={ln} /></p>
+    : <div key={i} className={spaced ? "mb-2" : ""}><QuestionText prompt={ln} size="" compact /></div>)}</>;
+}
+
 /** a window wide enough for the one-window stage (a laptop, a tablet held landscape): the real width, whatever "View as" says */
 const useWide = (): boolean => {
   const [w, setW] = useState(() => typeof window !== "undefined" && window.innerWidth >= 1024);
@@ -116,6 +124,10 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
   const [projected, setProjected] = useState(false);
   const wide = useWide();
   const [sel, setSel] = useState(0);
+  // a question with no picture (a formulation with no table of data) gets no empty picture box: the question takes the whole card
+  const figBox = useRef<HTMLDivElement>(null);
+  const [hasFig, setHasFig] = useState(true);
+  useLayoutEffect(() => { const el = figBox.current; if (el) setHasFig(el.querySelector("svg, table, img, canvas") !== null || (el.textContent ?? "").trim().length > 0); }, [problem, sel, open, wide]);
   const revealed = open.filter(Boolean).length;
   const toggle = (i: number) => { setOpen((o) => o.map((v, k) => (k === i ? !v : v))); setWorking((w) => ({ ...w, [i]: false })); };
   const allOpen = revealed === parts.length;
@@ -163,7 +175,7 @@ const practise = (p: ExamPart) => { const h = p.practise && practiseHref ? pract
                     <ListOrdered size={14} /> {working[i] ? "Hide the working" : "Show the working"}
                   </button>
                 )}
-                {practise(p)}
+                {open[i] && practise(p)}
                 {working[i] && wSteps.length > 0 && (
                   <WorkingPopup key={String(every)} problem={problem} shown={shown} title={`Working · part ${p.label.replace(/[()]/g, "")}`} prompt={p.prompt} steps={wSteps} model={hasModel ? p.model : null}
                     onClose={() => setWorking((w) => ({ ...w, [i]: false }))}
@@ -202,12 +214,12 @@ const practise = (p: ExamPart) => { const h = p.practise && practiseHref ? pract
         <main className="mx-auto grid min-h-0 w-full max-w-[1800px] flex-1 grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-4 px-4 pb-4">
           <section className="relative flex min-h-0 flex-col rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200">
             <ProjectButton onClick={() => setProjected(true)} />
-            <div className="max-h-[38%] shrink-0 overflow-y-auto pr-10 text-base leading-relaxed text-slate-900">
-              {exam.intro.split("\n").map((ln, i) => <p key={i} className={ln.startsWith("$") ? "pl-4" : ""}><InlineMath text={ln} /></p>)}
+            <div className={`shrink-0 overflow-y-auto pr-10 leading-relaxed text-slate-900 ${hasFig ? "max-h-[38%] text-base" : "min-h-0 text-xl"}`}>
+              <IntroLines text={exam.intro} />
             </div>
             {/* the figure fits its box (nothing scrolls): the graph is scaled to the space left under the question */}
-            <div className="relative mt-3 min-h-0 flex-1 rounded-xl bg-slate-50 ring-1 ring-slate-200">
-              <div className="absolute inset-0 overflow-auto p-1" style={problem.gx || problem.sx ? undefined : { zoom: 0.8 }}>{shown(open[sel] ? figStep : undefined)}</div>
+            <div className={hasFig ? "relative mt-3 min-h-0 flex-1 rounded-xl bg-slate-50 ring-1 ring-slate-200" : "hidden"}>
+              <div ref={figBox} className="absolute inset-0 overflow-auto p-1" style={problem.gx || problem.sx ? undefined : { zoom: 0.8 }}>{shown(open[sel] ? figStep : undefined)}</div>
             </div>
             {open[sel] && figStep && <div className="mt-2 text-xs font-semibold text-indigo-700">Part {p.label.replace(/[()]/g, "")}: the answer is shown on the figure.</div>}
           </section>
@@ -234,8 +246,7 @@ const practise = (p: ExamPart) => { const h = p.practise && practiseHref ? pract
                   {open[sel] ? <EyeOff size={16} /> : <Eye size={16} />} {open[sel] ? "Hide answer" : "Reveal answer"}
                 </button>
                 {wSteps.length > 0 && <button onClick={() => setWorking((w) => ({ ...w, [sel]: true }))} className="inline-flex h-9 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"><ListOrdered size={16} /> Show the working</button>}
-                {practise(parts[sel])}
-                {sel < parts.length - 1 && <button onClick={() => setSel(sel + 1)} className="ml-auto text-sm font-semibold text-indigo-700 hover:underline">Next part ›</button>}
+                {open[sel] && practise(parts[sel])}
               </div>
               {open[sel] && (
                 <div className={`rounded-xl ${A.soft} p-4 ring-1 ${A.ring} flex flex-col gap-3`}>
@@ -260,7 +271,7 @@ const practise = (p: ExamPart) => { const h = p.practise && practiseHref ? pract
         {projected && <ProjectCard label="Exam question" onClose={() => setProjected(false)} wide={!(problem.lp || problem.sx || problem.gx)}
           textLength={exam.intro.length + parts.reduce((n, q) => n + q.prompt.length, 0)}
           intro={<>
-            {exam.intro.split("\n").map((ln, i) => <p key={i} className={`mb-2 ${ln.startsWith("$") ? "pl-4" : ""}`}><InlineMath text={ln} /></p>)}
+            <IntroLines text={exam.intro} spaced />
             <ol className="mt-3 flex flex-col gap-1.5 font-medium">
               {parts.map((q, i) => <li key={i} className="flex items-baseline gap-3"><span className="shrink-0 font-semibold text-indigo-700">{q.label}</span><span className="min-w-0 flex-1"><InlineMath text={q.prompt} /></span><span className="shrink-0 text-[0.6em] font-semibold text-slate-400">[{q.marks}]</span></li>)}
             </ol>
@@ -294,7 +305,7 @@ const practise = (p: ExamPart) => { const h = p.practise && practiseHref ? pract
           <section className="relative rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200 lg:sticky lg:top-4">
             <ProjectButton onClick={() => setProjected(true)} />
             <div className="text-base leading-relaxed text-slate-900">
-              {exam.intro.split("\n").map((ln, i) => <p key={i} className={ln.startsWith("$") ? "pl-4" : ""}><InlineMath text={ln} /></p>)}
+              <IntroLines text={exam.intro} />
             </div>
             <FigurePanel><Figure problem={problem} shown={shown} step={undefined} /></FigurePanel>
           </section>
@@ -302,7 +313,7 @@ const practise = (p: ExamPart) => { const h = p.practise && practiseHref ? pract
           {projected && <ProjectCard label="Exam question" onClose={() => setProjected(false)} wide={!(problem.lp || problem.sx || problem.gx)}
           textLength={exam.intro.length + parts.reduce((n, q) => n + q.prompt.length, 0)}
           intro={<>
-            {exam.intro.split("\n").map((ln, i) => <p key={i} className={`mb-2 ${ln.startsWith("$") ? "pl-4" : ""}`}><InlineMath text={ln} /></p>)}
+            <IntroLines text={exam.intro} spaced />
             <ol className="mt-3 flex flex-col gap-1.5 font-medium">
               {parts.map((q, i) => <li key={i} className="flex items-baseline gap-3"><span className="shrink-0 font-semibold text-indigo-700">{q.label}</span><span className="min-w-0 flex-1"><InlineMath text={q.prompt} /></span><span className="shrink-0 text-[0.6em] font-semibold text-slate-400">[{q.marks}]</span></li>)}
             </ol>

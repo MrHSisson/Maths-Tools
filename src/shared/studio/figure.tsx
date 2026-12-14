@@ -13,7 +13,8 @@ export function Figure({ problem, shown, step, height = 380, fill }: { problem: 
 export function FigurePanel({ children, className = "" }: { children: ReactNode; className?: string }) {
   const inner = useRef<HTMLDivElement>(null);
   const [has, setHas] = useState(true);
-  useLayoutEffect(() => { const el = inner.current; setHas(!!el && (el.querySelector("svg, table, img, canvas") !== null || (el.textContent ?? "").trim().length > 0)); }, []);
+  // checked after every render: the panel is reused when a new question replaces the old one, so one without a picture must not inherit the last one's panel
+  useLayoutEffect(() => { const el = inner.current; setHas(!!el && (el.querySelector("svg, table, img, canvas") !== null || (el.textContent ?? "").trim().length > 0)); }, [children]);
   return (
     <div className={has ? `mt-3 rounded-lg bg-slate-50 p-2 ring-1 ring-slate-200 ${className}` : "hidden"} style={{ backgroundImage: "radial-gradient(#e2e8f0 1px, transparent 1px)", backgroundSize: "18px 18px" }}>
       <div ref={inner}><div className="rounded-xl bg-white/90 p-2">{children}</div></div>
