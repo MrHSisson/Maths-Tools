@@ -48,3 +48,23 @@ it("moves without sending or replacing worksheet content",async()=>{
   expect((await send(1)).status).toBe(409);
   expect((await (await read("?id=graphs-two")).json()).data).toEqual(mixedSample());
 },20000);
+
+it("keeps independent lesson links through refiling and edits and removes only obsolete links",async()=>{
+  await read();
+  await db.query("INSERT INTO maths.decks(id,title,updated_at,data) VALUES ('a','First','now','{}'),('b','Second','now','{}')");
+  const send=(fields:object)=>POST(new Request(url,{method:"POST",headers,body:JSON.stringify({id:"practice",...fields})}));
+  const list=async()=> (await (await read()).json()).links;
+  expect((await send({version:0,folder:null,data:mixedSample()})).status).toBe(200);
+  expect((await send({deck:"bad",linked:true})).status).toBe(404);
+  expect((await send({deck:"a",linked:true,data:{}})).status).toBe(400);
+  for(const deck of ["a","a","b"]) expect((await send({deck,linked:true})).status).toBe(200);
+  await db.query("INSERT INTO maths.deck_folders(id,tree,name) VALUES ('practice-folder','topic','Practice')");
+  expect((await send({move:true,version:1,folder:"practice-folder"})).status).toBe(200);
+  expect((await send({version:2,folder:"practice-folder",data:{...mixedSample(),title:"Edited"}})).status).toBe(200);
+  expect(await list()).toHaveLength(2);
+  await send({deck:"b",linked:false});
+  expect(await list()).toEqual([{sheet:"practice",deck:"a"}]);
+  await db.query("DELETE FROM maths.decks WHERE id='a'");
+  expect(await list()).toEqual([]);
+  expect(await (await read("?id=practice")).json()).toMatchObject({version:3,folder:"practice-folder",title:"Edited"});
+},20000);

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Search, X } from 'lucide-react';
+import { FileText, Search, X } from 'lucide-react';
 import { flatten, pathTo, setDeckFolders, updateLibrary, useTree, type Tree } from '../decks/folders';
 
 const trees = ['class', 'topic'] as const;
@@ -59,6 +59,9 @@ export function DeckFiling({ deck, initial, close, bulk }: {
     <div className="flex h-[min(84dvh,640px)] flex-col">
       <header className="flex items-center justify-between gap-2 px-5 pt-4">
         <div className="min-w-0"><h2 className="font-semibold">{bulk ? "Add to folders" : "File deck"}</h2><p className="truncate text-sm text-slate-500">{bulk ? `${bulk.length} selected · Existing folders kept` : deck.title}</p></div>
+        {!bulk && <a href={"/worksheets?library&deck="+encodeURIComponent(deck.id)} target="_blank" rel="noopener"
+          className="flex min-h-11 shrink-0 items-center gap-1 text-sm font-semibold text-blue-900">
+          <FileText size={16}/>Worksheets</a>}
         <button aria-label="Close filing" className="grid h-11 w-11 shrink-0 place-items-center" disabled={busy} onClick={cancel}><X size={18}/></button>
       </header>
       {trees.some(key => data[key] === null) ? <div className="p-5" role="alert">Couldn’t load folders. <button className="font-semibold text-blue-900" onClick={() => setReload(n => n+1)}>Retry</button></div>

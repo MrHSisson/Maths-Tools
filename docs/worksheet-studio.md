@@ -30,9 +30,13 @@ Harry flagged the workflow for introducing new representations into decks and wo
 
 Signed-in teachers can open **Library** from Studio or **Worksheet library** on the phone deck page. Search titles and folder paths. Filtering by a year also shows worksheets in its classes. Use the folder icon on a row to move the shared worksheet without opening it. Each worksheet has one home in the existing class or topic trees, or is unfiled. Removing the folder leaves its worksheets unfiled.
 
+From **File deck → Worksheets**, use **Link worksheets** to browse shared sheets and select the chain icon beside each one. **View linked** returns to that lesson. A tick means linked. Select it to remove just that link. The library icon restores all worksheets. From the full library, the chain icon beside a worksheet lets you search decks and link it to several lessons. Selecting a deck title opens it.
+
+Links follow the shared files through moves, renames and edits. A new copy starts without links. Local drafts must be saved to the shared library first. The link itself never publishes either resource.
+
 Opening a shared worksheet makes a local draft on that device. It remains in browser storage after sign-out. Use a trusted browser. Edits are local until **Save current draft** and **Update shared copy**. Choose **Save new copy** to branch off a separate worksheet. If another device updated or moved the worksheet, refresh and reopen the latest copy or keep your changes separately. Existing local worksheets are never uploaded automatically.
 
-The private endpoint is /api/worksheets. GET lists summaries and folders. GET with id returns one sheet. POST with id, folder (or null), version and data saves it. Use version 0 to create, the current version to update, or move=true in place of data to change filing alone. A 409 means reread before proceeding.
+The private endpoint is /api/worksheets. GET lists summaries, folders, deck titles and links. POST with worksheet id, deck id in deck, and a boolean linked changes just that pair. GET with id returns one sheet. POST with id, folder (or null), version and data saves it. Use version 0 to create, the current version to update, or move=true in place of data to change filing alone. A 409 means reread before proceeding.
 
 ## Spacing and print proof
 

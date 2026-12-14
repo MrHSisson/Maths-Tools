@@ -41,6 +41,7 @@ function reference(key:string):Reference|undefined {
 export default function Studio() {
   const [picking,pick]=useState(false);
   const signedIn=useDevMode();
+  const [lesson,setLesson]=useState(()=>new URLSearchParams(location.search).get("deck"));
   const [shared,showShared]=useState(new URLSearchParams(location.search).has("library"));
   const [library, setLibrary] = useState(drafts);
   const [id, setId] = useState(() => {
@@ -88,8 +89,13 @@ export default function Studio() {
       setLibrary(prev => new Map(prev).set(id, s));
       mark(true);
     } catch { mark(false); }
-    history.replaceState(history.state, "", "?id=" + id);
   }, [s, id]);
+  useEffect(()=>{
+    const params=new URLSearchParams({id});
+    if(shared)params.set("library","");
+    if(shared && lesson)params.set("deck",lesson);
+    history.replaceState(history.state, "", "?"+params);
+  }, [id, shared, lesson]);
 
   function open(sheet: Sheet, key: string = crypto.randomUUID()) {
     link(reference(key));setId(key); set(sheet); select(0); show(false); warn("");
@@ -140,10 +146,10 @@ export default function Studio() {
     {picking && <RepresentationPicker close={()=>pick(false)} action="Insert after this part"
       insert={({item:next})=>{replace(index+1,0,next);show(false);pick(false);}}/>}
     <style>{'@media print { @page { size:A4 portrait; margin:0 } body { margin:0 } }'}</style>
-    {signedIn && shared && <Library sheet={s} source={source} close={()=>showShared(false)}
+    {signedIn && shared && <Library lesson={lesson} clearLesson={()=>setLesson(null)} sheet={s} source={source} close={()=>{showShared(false);setLesson(null);}}
       saved={ref=>remember(id,ref)} open={(data,ref)=>{
         const key=crypto.randomUUID();
-        open(data,key);remember(key,ref);showShared(false);
+        open(data,key);remember(key,ref);setLesson(null);showShared(false);
       }}/>}
     <header className="ws-bar">
       <Link to="/deck-gallery" aria-label="Back to decks"><ArrowLeft size={18}/></Link>

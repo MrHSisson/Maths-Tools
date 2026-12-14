@@ -21,13 +21,31 @@ export async function GET(req:Request) {
     }
     const worksheets=await db.query(`SELECT ${summary} FROM maths.worksheets ORDER BY updated_at DESC, id`);
     const folders=await db.query("SELECT id, name, tree, parent, position FROM maths.deck_folders WHERE tree IN ('class','topic')");
-    return reply({worksheets,folders});
+    const decks=await db.query("SELECT id,title FROM maths.decks ORDER BY lower(title),id");
+    const links=await db.query("SELECT worksheet_id AS sheet, deck_id AS deck FROM maths.worksheet_decks");
+    return reply({worksheets,folders,decks,links});
   } catch { return reply({error:"Shared worksheets are unavailable."},503); }
 }
 
 export async function POST(req:Request) {
   if (!allowed(req)) return reply({error:"Sign in to save shared worksheets."},401);
   const body=await req.json().catch(()=>null);
+  // Links are independent of worksheet content, version and folder membership.
+  if (body && typeof body==="object" && "linked" in body) {
+    if (!valid(body.id) || !valid(body.deck) || typeof body.linked!=="boolean" || "data" in body || "move" in body)
+      return reply({error:"Choose a worksheet and a deck."},400);
+    try {
+      const db=getDb();
+      await ensureSchema(db);
+      await db.query(body.linked
+        ? "INSERT INTO maths.worksheet_decks (worksheet_id,deck_id) VALUES ($1,$2) ON CONFLICT DO NOTHING"
+        : "DELETE FROM maths.worksheet_decks WHERE worksheet_id=$1 AND deck_id=$2",[body.id,body.deck]);
+      return reply({linked:body.linked});
+    } catch(err) {
+      return (err as {code?:string}).code==="23503" ? reply({error:"Deck or worksheet unavailable. Refresh the library."},404)
+        : reply({error:"Could not change this link."},503);
+    }
+  }
   if (!valid(body?.id) || !Number.isSafeInteger(body.version) || body.version<0 ||
       (body.folder!==null && !validFolderId(body.folder))) return reply({error:"Check the worksheet ID, version and folder."},400);
   if (body.move===true) {

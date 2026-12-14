@@ -89,3 +89,8 @@
 @media print {.grid-probe {display:none}}
 .book-row>div {align-items:baseline}
 .book-row h2 {text-wrap:balance}
+.ws-library .ws-file button[aria-pressed=true]{color:#193c89;background:#e9f0ff}
+.ws-library .ws-file button:not(.ws-open){flex-shrink:0;min-height:44px;min-width:44px;justify-content:center}
+.ws-library .ws-file .ws-open{min-width:0}
+.ws-library .ws-file small{overflow-wrap:anywhere}
+.ws-library label input{min-width:0}
