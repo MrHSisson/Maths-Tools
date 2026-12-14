@@ -8,10 +8,11 @@ import "./gallery.css";
 
 const Lab=lazy(()=>import("../tools/Interactive/GrapherLab"));
 type Model=Diagram | {kind:"axes";line:Line};
-type Example=Model["kind"]|"intersections";
+type Example=Model["kind"]|"intersections"|"transformations";
 const entries: [Example,string,string,string][]=[
   ["triangle","Triangle angles","Geometry","exterior interior isosceles missing angle"],
   ["quadratic","Quadratic graphs","Algebra","parabola sketch roots intercepts vertex turning point"],
+  ["transformations","Graph transformations","Algebra","translate reflection stretch quadratic shift turning point"],
   ["intersections","Graph intersections","Algebra","simultaneous equations parabola quadratic straight line tangent graphical solutions"],
   ["axes","Straight-line graphs","Algebra","axes coordinates gradient intercept plotting"],
   ["factorTree","Factor trees","Number","prime factors factorisation decomposition"],
@@ -23,6 +24,7 @@ const entries: [Example,string,string,string][]=[
   ["numberLine","Repeated addition","Number","number line multiples jumps"]
 ];
 function initial(id:Example):Model {
+  if(id==="transformations") return {kind:"quadratic",model:{a:1,b:0,c:0,transform:{h:2,k:-3,scale:1}}};
   if(id==="intersections") return {kind:"quadratic",model:{a:1,b:0,c:0,line:{m:1,k:2}}};
   return id==="axes"?{kind:id,line:{slope:2,intercept:1}}:diagramDefaults[id];
 }

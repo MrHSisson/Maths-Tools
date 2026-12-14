@@ -73,3 +73,38 @@ it("reveals both curves before solutions and exports edited answers",()=>{
   expect(quadraticData({...model,line:{m:0,k:2}}).solution).toContain("Approx.");
   expect(withDiagram(item,{kind:"quadratic",model:quadraticDefault}).answer).toContain("Turning point");
 });
+
+it("uses the original curve for pupils, then reveals the translated point and curve",()=>{
+  const model={...quadraticDefault,transform:{h:-2,k:1,scale:-2}};
+  const {comparison}=quadraticData(model);
+  expect(comparison?.target).toBe("y = -2f(x+2)+1");
+  expect(comparison).toMatchObject({x:-1,y:9});
+  const svg=(stage:number)=>render(h(QuadraticGraph,{model,stage,caption:true}));
+  expect(svg(0)).toContain("stroke-dasharray");
+  expect(svg(0)).not.toContain("<circle");
+  expect(svg(1)).toContain("<circle");
+  expect(svg(1)).not.toContain("#1759bc");
+  expect(svg(2)).toContain("#1759bc");
+  const item=withDiagram({question:"",answer:""},{kind:"quadratic",model});
+  const sheet=representationSheet(item,"Graphs");
+  expect(sheet.items[0].answer).toContain("(-1, 9)");
+  for(const invalid of [{transform:null},{line:{m:1,k:2}},{transform:{h:0,k:0,scale:0}}]){
+    const data={...sheet,items:[{...item,diagram:{kind:"quadratic",model:{...model,...invalid}}}]};
+    expect(()=>parseSheet(JSON.stringify(data))).toThrow();
+    expect(()=>quadraticData({...model,...invalid} as typeof model)).toThrow();
+  }
+});
+
+it("keeps transformed vertices and roots visible for every supported setting",()=>{
+  let count=0;
+  for(const a of [-2,-1,1,2]) for(let b=-4;b<=4;b++) for(let c=-5;c<=5;c++)
+    for(const scale of [-2,-1,0.5,1,2]) for(let h=-4;h<=4;h++) for(let k=-5;k<=5;k++){
+      const {comparison:t,xStep,yStep}=quadraticData({a,b,c,transform:{h,k,scale},xStep:0.5,yStep:0.5});
+      if(!t || t.x!==h-b/(2*a) || t.fn(t.x)!==t.y || t.fn(h)!==scale*c+k ||
+          !(Math.abs(t.x)<6*xStep && Math.abs(t.y)<10*yStep)) throw Error("Invalid transformed vertex");
+      const radius=Math.sqrt(-t.y/(scale*a));
+      if(Number.isFinite(radius) && Math.abs(t.x)+radius>=6*xStep) throw Error("Root outside grid");
+      count++;
+    }
+  expect(count).toBe(196020);
+});

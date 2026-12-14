@@ -32,7 +32,7 @@ Use the same model and renderer across tools, decks and worksheets. `src/shared/
 
 | Family | Supported today | Next gap |
 |---|---|---|
-| Quadratic graphs | Grapher Lab calculations, staged slides, printable sketches and gallery controls | Independent axis bounds and transformations |
+| Quadratic graphs | Grapher Lab calculations, staged slides, printable sketches and gallery controls | Independent axis bounds and inequality shading |
 | Triangle angles | Shared drawing for tool, slides and print. Interior, isosceles and exterior problems. | Side lengths and dimensions |
 | Sharing bars | Tool and deck use the same working steps. Studio uses the final rows to draw structure and answers. | Independent editing of imported names and values |
 | Ratio tables | Shared tool, deck and Studio renderer | Studio supports a two-column integer scale, without animated arrows |
@@ -88,3 +88,5 @@ Use `S.quadratic("q1","Sketch the graph",{a:1,b:-2,c:-3})` or pass `{kind:"quadr
 For **Graph intersections**, use `S.quadratic("q2","Where do the graphs meet?",{a:1,b:0,c:0,line:{m:1,k:2}})`. The line is y = mx + k with integer gradient −3 to 3 and intercept −5 to 5. Reveal the graphs together, then the intersections. Coordinates are rounded to two decimal places when needed. Run `node scripts/worksheet.mjs intersections` for four cases.
 
 Optional `xStep` (0.5, 1, 2) and `yStep` (0.5, 1, 2, 5) set units per grid square. Both default to 1. The frame expands to retain all key points.
+
+For **Graph transformations**, use `S.quadratic("q3","Where does the turning point move?",{a:1,b:0,c:0,transform:{h:2,k:-3,scale:1}})`. This plots the original quadratic f as a dashed curve and reveals the new turning point before the solid curve y = scale × f(x − h) + k. Integer h ranges from −4 to 4 and k from −5 to 5. The vertical factor can be −2, −1, 0.5, 1 or 2. Choose either a transformation or an intersecting line. Use `node scripts/worksheet.mjs transformations` for four examples.

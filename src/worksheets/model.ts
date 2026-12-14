@@ -180,7 +180,9 @@ export const diagramDefaults:Record<Diagram["kind"], Diagram> = {
 function diagramText(d:Diagram) {
   switch(d.kind) {
     case "quadratic": {
-      const {equation,vertex,linear,solution}=quadraticData(d.model);
+      const {comparison,equation,vertex,linear,solution}=quadraticData(d.model);
+      if(comparison) return {question:equation.replace("y =","f(x) =")+". Sketch "+comparison.target+".",
+        answer:"New turning point ("+comparison.x+", "+comparison.y+")."};
       if(linear) return {question:"Find the intersections of "+equation+" and "+linear+".",answer:solution+"."};
       return {question:"Sketch "+equation+".",answer:"Turning point ("+vertex.x+", "+vertex.y+")."};
     }

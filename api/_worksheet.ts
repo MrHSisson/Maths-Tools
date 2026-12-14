@@ -25,6 +25,10 @@ function validDiagram(d:Diagram) {
     case "quadratic": return !!d.model && [-2,-1,1,2].includes(d.model.a) && Number.isInteger(d.model.b) && Math.abs(d.model.b)<=4 && Number.isInteger(d.model.c) && Math.abs(d.model.c)<=5 &&
       (d.model.xStep===undefined || [0.5,1,2].includes(d.model.xStep)) &&
       (d.model.yStep===undefined || [0.5,1,2,5].includes(d.model.yStep)) &&
+      (d.model.transform===undefined || (!!d.model.transform && d.model.line===undefined &&
+      [-2,-1,0.5,1,2].includes(d.model.transform.scale) &&
+      Number.isInteger(d.model.transform.h) && Math.abs(d.model.transform.h)<=4 &&
+      Number.isInteger(d.model.transform.k) && Math.abs(d.model.transform.k)<=5)) &&
       (d.model.line===undefined || (!!d.model.line && Number.isInteger(d.model.line.m) && Math.abs(d.model.line.m)<=3 &&
         Number.isInteger(d.model.line.k) && Math.abs(d.model.line.k)<=5));
     case "triangle": {

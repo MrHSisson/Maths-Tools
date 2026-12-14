@@ -1,7 +1,7 @@
 import {quadraticData,type Quadratic} from "./quadratic";
 
 export function QuadraticControls({model,change}:{model:Quadratic;change:(q:Quadratic)=>void}){
-  const {line}=model;
+  const {line,transform}=model;
   const {xStep,yStep}=quadraticData(model);
   return <div className="flex gap-2 flex-wrap">
     {(["a","b","c"] as const).map(key=>{
@@ -12,8 +12,20 @@ export function QuadraticControls({model,change}:{model:Quadratic;change:(q:Quad
           .map(n=><option key={n}>{n}</option>)}
       </select></label>;
     })}
-    <label className="w-full"><input type="checkbox" checked={!!line} onChange={e=>
-      change({...model,line:e.target.checked?{m:1,k:1}:undefined})}/> Add straight line</label>
+    {!line && <label className="w-full"><input type="checkbox" checked={!!transform}
+      onChange={e=>change({...model,transform:e.target.checked?{h:2,k:0,scale:1}:undefined})}/> Transform graph</label>}
+    {transform && (["h","k","scale"] as const).map(key=>{
+      const limit=key==="h"?4:5;
+      const values=key==="scale"?[-2,-1,0.5,1,2]:Array.from({length:2*limit+1},(_,i)=>i-limit);
+      return <label key={key}>{{h:"Shift right",k:"Shift up",scale:"Multiply y by"}[key]}
+        <select className="block rounded border p-1" value={transform[key]}
+          onChange={e=>change({...model,transform:{...transform,[key]:Number(e.target.value)}})}>
+          {values.map(n=><option key={n}>{n}</option>)}
+        </select>
+      </label>;
+    })}
+    {!transform && <label className="w-full"><input type="checkbox" checked={!!line} onChange={e=>
+      change({...model,line:e.target.checked?{m:1,k:1}:undefined})}/> Add straight line</label>}
     {line && (["m","k"] as const).map(key=>{
       const limit=key==="m"?3:5;
       return <label key={key}>{key==="m"?"Gradient":"Intercept"}
@@ -37,19 +49,22 @@ export function QuadraticControls({model,change}:{model:Quadratic;change:(q:Quad
 }
 
 export function QuadraticGraph({model,stage,caption=false}:{model:Quadratic;stage:number;caption?:boolean}){
-  const {equation,f,points,linear,crossings,solution,xStep,yStep}=quadraticData(model);
+  const {comparison,vertex,equation,f,points,linear,crossings,solution,xStep,yStep}=quadraticData(model);
   const x=(n:number)=>180+24*n/xStep, y=(n:number)=>130-11*n/yStep;
   // A quadratic Bézier reproduces the polynomial exactly. The middle control
   // point lies at the intersection of the endpoint tangents.
   const bound=6*xStep;
-  const mid=2*f(0)-(f(-bound)+f(bound))/2;
+  function path(fn:(x:number)=>number){
+    const mid=2*fn(0)-(fn(-bound)+fn(bound))/2;
+    return `M36 ${y(fn(-bound))} Q180 ${y(mid)} 324 ${y(fn(bound))}`;
+  }
   const {line}=model;
-  const title=line?equation+"   and   "+linear:equation;
-  const phases=line?[" blank axes"," both graphs"," "+solution]:[" blank axes"," key points"," graph"];
+  const title=comparison?equation.replace("y =","f(x) =")+"    →    "+comparison.target:line?equation+"   and   "+linear:equation;
+  const phases=comparison?[" original graph"," new turning point"," transformed graph"]:line?[" blank axes"," both graphs"," "+solution]:[" blank axes"," key points"," graph"];
   return <svg width="100%" height="100%" viewBox={caption?(line?"0 -32 360 322":"0 -32 360 296"):"0 0 360 264"}
     role="img" aria-label={title+phases[Math.min(2,stage)]}
     fontSize="11" fill="#173452" textAnchor="middle">
-    {caption && <text y="-9" x="180" fontSize={line?16:21} fontWeight="600">{title}</text>}
+    {caption && <text y="-9" x="180" fontSize={comparison?13:line?16:21} fontWeight="600">{title}</text>}
     {Array.from({length:21},(_,i)=>i-10).map(n=><g key={n}>
       <path d={`M36 ${y(n*yStep)}h288`} stroke={n?"#cad3dd":"#25374d"} strokeWidth={n ? .6 : 1.2}/>
       {n%2===0 && <text x="29" textAnchor="end" y={y(n*yStep)+4}>{n*yStep}</text>}
@@ -60,9 +75,13 @@ export function QuadraticGraph({model,stage,caption=false}:{model:Quadratic;stag
     </g>)}
     <text x="337" y="133">x</text><text x="180" y="13">y</text>
     <svg x="36" y="20" width="288" height="220" viewBox="36 20 288 220" overflow="hidden">
-      {stage>=(line?1:2) && <path d={`M36 ${y(f(-bound))} Q180 ${y(mid)} 324 ${y(f(bound))}`} stroke="#1759bc" strokeWidth="2.3" fill="none"/>}
+      {comparison && <>
+        <path d={path(f)} stroke="#52677e" strokeWidth="1.9" strokeDasharray="5 3" fill="none"/>
+        {stage>=1 && <circle cx={x(vertex.x)} cy={y(vertex.y)} r="3" fill="#52677e"/>}
+      </>}
+      {stage>=(line?1:2) && <path d={path(comparison?.fn??f)} stroke="#1759bc" strokeWidth="2.3" fill="none"/>}
       {line && stage>=1 && <line x1="36" y1={y(line.k-line.m*bound)} x2="324" y2={y(line.k+line.m*bound)} stroke="#08775b" strokeWidth="2" strokeDasharray="6 3"/>}
-      {stage>=(line?2:1) && (line?crossings:points).map((p,i)=><circle key={i} cx={x(p.x)} cy={y(p.y)} r="3.3" stroke="white" fill="#b83c25"/>)}
+      {stage>=(line?2:1) && (comparison?[comparison]:line?crossings:points).map((p,i)=><circle key={i} cx={x(p.x)} cy={y(p.y)} r="3.3" stroke="white" fill="#b83c25"/>)}
     </svg>
     {caption && line && stage>=2 && <text x="180" y="282" fontSize="14" fontWeight="600">{solution}</text>}
   </svg>;
