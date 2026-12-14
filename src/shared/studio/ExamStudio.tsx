@@ -93,7 +93,7 @@ export function MoreMenu({ onShare, onPrint, children }: { onShare?: () => void;
 function IntroLines({ text, spaced, roomy }: { text: string; spaced?: boolean; roomy?: boolean }) {
   return <>{text.split("\n").map((ln, i) => ln.startsWith("$")
     ? <p key={i} className={`pl-4 ${spaced ? "mb-2" : ""}`}><InlineMath text={ln} /></p>
-    : <div key={i} className={spaced ? "mb-2" : ""}><QuestionText prompt={ln} size={roomy ? "leading-relaxed" : ""} compact={!roomy} flat /></div>)}</>;
+    : <div key={i} className={spaced ? "mb-2" : ""}><QuestionText prompt={ln} size={roomy ? "leading-relaxed" : ""} compact={!roomy} /></div>)}</>;
 }
 
 /** a window wide enough for the one-window stage (a laptop, a tablet held landscape): the real width, whatever "View as" says */

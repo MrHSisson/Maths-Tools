@@ -64,12 +64,12 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
             <span className={`min-w-0 flex-1 text-[13px] leading-snug text-slate-600 ${qOpen ? "" : "truncate"}`}>{qOpen ? null : <span className="font-semibold text-slate-800">Question · </span>}{qOpen ? null : <InlineMath text={prompt.replace(/\n+/g, " ")} />}{qOpen && <span className="font-semibold text-slate-800">Question</span>}</span>
             <ChevronDown size={16} className={`mt-0.5 shrink-0 text-slate-400 transition ${qOpen ? "rotate-180" : ""}`} />
           </button>
-          {qOpen && <div className="max-h-[38vh] overflow-y-auto px-4 pb-2.5"><QuestionText prompt={prompt} size="text-[13px] sm:text-sm" compact flat /></div>}
+          {qOpen && <div className="max-h-[38vh] overflow-y-auto px-4 pb-2.5"><QuestionText prompt={prompt} size="text-[13px] sm:text-sm" compact /></div>}
         </div>
         )}
         {phone ? (
-          /* phone: no split; the graph (if any) is pinned and the steps come down the page like written working, every step so far open at reading size */
-          <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} open />
+          /* phone: no split, small type; the graph is pinned and each finished step folds to one line */
+          <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} />
         ) : (
           <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
             {figStep && (diagram
@@ -87,7 +87,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Question</span>
                   <ChevronDown size={14} className={`text-slate-400 transition ${qOpen ? "rotate-180" : ""}`} />
                 </button>
-                {qOpen && <div className="max-h-[30vh] overflow-y-auto px-3 pb-2.5"><QuestionText prompt={prompt} size="text-[13px]" compact flat /></div>}
+                {qOpen && <div className="max-h-[30vh] overflow-y-auto px-3 pb-2.5"><QuestionText prompt={prompt} size="text-[13px]" compact /></div>}
               </div>
               {diagram
                 ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} roomy />

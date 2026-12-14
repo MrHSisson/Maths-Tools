@@ -50,7 +50,7 @@ export const tableauSize = (m: number, n: number): { rows: number; cols: number 
 
 const toRat = (f: Fr): Rat => rat(f[0], f[1]);
 
-interface LpSolution {
+export interface LpSolution {
   run: Run;
   final: Tab;
   /** V of the shifted game, the value of the mixer's own game (V − k), and the value of the original game to A */

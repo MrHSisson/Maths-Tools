@@ -1,11 +1,10 @@
-import OpenSolution from "../../shared/decision/OpenSolution";
 import {
   DecisionShell,
   type DecisionProblem,
   type GenerateContext,
   type SolveStep,
 } from "../../shared/decision";
-import DimCanvas from "../../shared/decision/DimWorking";
+import DimCanvas, { DimSolution } from "../../shared/decision/DimWorking";
 import { solveDim } from "../../shared/decision/dimSolve";
 import { generateDimExam, type DimChain } from "../../shared/decision/dimExam";
 import { genDimsName, genDimsExpr, genDimsConst, genConsistent, genPowers, type DimQuestion } from "../../shared/decision/dimGen";
@@ -69,7 +68,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
 const solve = (p: DecisionProblem): SolveStep[] => (p.exam ? [] : solveDim(p));
 const renderCanvas = (p: DecisionProblem, step: SolveStep | undefined) => <DimCanvas p={p} step={step} />;
 /** a phone shows the whole solution as one open page */
-const renderSolution = (p: DecisionProblem, steps: SolveStep[]) => <OpenSolution problem={p} steps={steps} />;
+const renderSolution = (_p: DecisionProblem, steps: SolveStep[]) => <DimSolution steps={steps} />;
 
 export default function App() {
   return (

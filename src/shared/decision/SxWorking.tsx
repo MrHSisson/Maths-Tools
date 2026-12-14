@@ -162,7 +162,7 @@ export function SxStageFigure({ p }: { p: DecisionProblem }) {
 }
 
 // ── the phone: the whole solution as one open page ──────────────────────────────────────────
-export function SxSolution({ steps, base = 15 }: { steps: SolveStep[]; base?: number }) {
+export function SxSolution({ steps }: { steps: SolveStep[] }) {
   const span = tabSpan(steps.flatMap((st) => st.sxView?.blocks ?? []));
   return (
     <div className="flex flex-col gap-5">
@@ -172,7 +172,7 @@ export function SxSolution({ steps, base = 15 }: { steps: SolveStep[]; base?: nu
         return (
           <div key={i}>
             <div style={{ fontSize: 14, color: "#475569", lineHeight: 1.45, marginBottom: 4 }}><Prose text={st.caption} /></div>
-            <div className="flex flex-col gap-2 items-start" style={{ fontSize: base, color: INK, maxWidth: "100%" }}>
+            <div className="flex flex-col gap-2 items-start" style={{ fontSize: 15, color: INK, maxWidth: "100%" }}>
               {added.map((b, j) => <PageBlock key={j} b={b} fresh={false} span={span} />)}
             </div>
           </div>

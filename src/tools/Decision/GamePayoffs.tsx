@@ -1,6 +1,5 @@
-import OpenSolution from "../../shared/decision/OpenSolution";
 import { DecisionShell, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
-import GameCanvas, { GameStageFigure } from "../../shared/decision/GameWorking";
+import GameCanvas, { GameSolution, GameStageFigure } from "../../shared/decision/GameWorking";
 import { genBuild, genRead, type GameQuestion } from "../../shared/decision/gameGenerate";
 import { solveGame } from "../../shared/decision/gameSolve";
 import { mathProblem } from "../../shared/decision/gameSteps";
@@ -34,7 +33,7 @@ function generateRaw(level: number, ctx?: GenerateContext): DecisionProblem {
 const generate = (level: number, ctx?: GenerateContext): DecisionProblem => mathProblem(generateRaw(level, ctx));
 const solve = (p: DecisionProblem): SolveStep[] => solveGame(p);
 const renderCanvas = (p: DecisionProblem, step: SolveStep | undefined) => <GameCanvas p={p} step={step} />;
-const renderSolution = (p: DecisionProblem, steps: SolveStep[]) => <OpenSolution problem={p} steps={steps} />;
+const renderSolution = (p: DecisionProblem, steps: SolveStep[]) => <GameSolution p={p} steps={steps} />;
 
 export default function App() {
   return (

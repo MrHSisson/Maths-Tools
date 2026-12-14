@@ -1,7 +1,6 @@
-import OpenSolution from "../../shared/decision/OpenSolution";
 import { DecisionShell, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
 import type { DecisionShellProps, ShellOption } from "../../shared/decision/types";
-import GxCanvas, { GxPrintFigure, GxPrintWorking, GxStageFigure } from "../../shared/decision/GxWorking";
+import GxCanvas, { GxSolution, GxPrintFigure, GxPrintWorking, GxStageFigure } from "../../shared/decision/GxWorking";
 import { generateRegion } from "../../shared/decision/lpGraphGen";
 import { generateSolve } from "../../shared/decision/lpGraphSolveGen";
 import { generateReason } from "../../shared/decision/lpGraphReasonGen";
@@ -41,7 +40,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
 
 const solve = (p: DecisionProblem): SolveStep[] => (p.gx?.kind === "reason" ? solveReason(p) : p.gx?.kind === "solve" || p.gx?.kind === "integer" ? solveOptimise(p) : solveRegion(p));
 const renderCanvas = (p: DecisionProblem, step: SolveStep | undefined) => <GxCanvas p={p} step={step} />;
-const renderSolution = (p: DecisionProblem, steps: SolveStep[]) => <OpenSolution problem={p} steps={steps} />;
+const renderSolution = (p: DecisionProblem, steps: SolveStep[]) => <GxSolution p={p} steps={steps} />;
 
 const OPTIONS: ShellOption[] = [
   {

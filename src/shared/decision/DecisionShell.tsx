@@ -34,6 +34,7 @@ import { PAGE_BG, getQuestionBg } from "../colors";
 import { GlossCaption, glossSegments } from "./glossary";
 import StepCascade, { StepDots, type StepMeta } from "./StepCascade";
 import PrintTemplates from "./PrintTemplates";
+import DevNotice from "../components/DevNotice";
 import { LevelInfoDialog, LevelInfoButton } from "../components/LevelInfoDialog";
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -545,6 +546,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
         </div>
       </div>
     </div>
+    {config.devNotice && <DevNotice id={window.location.pathname} text={config.devNotice} />}
     </>
   );
 
