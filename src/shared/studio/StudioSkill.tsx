@@ -106,6 +106,32 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const answerText = problem.answer?.text ?? "";
   const qs = config.questionStage;
 
+  // ── header pieces (shared by the laptop and phone arrangements)
+  const backBtn = <button onClick={() => show(null, level, {}, null)} aria-label="Back to the topics" title="Back to the topics" className="flex h-9 w-9 items-center justify-center gap-1 rounded-full text-xl leading-none text-slate-500 hover:bg-slate-100 hover:text-slate-800 lg:w-auto lg:px-3">‹<span className="hidden text-sm font-medium lg:inline">Topics</span></button>;
+  const titleBlock = (align: string) => (
+    <div className={align}>
+      <div className="truncate text-[11px] font-semibold uppercase tracking-widest text-slate-400">{config.pageTitle}</div>
+      <h1 className="truncate text-lg font-semibold leading-tight tracking-tight sm:text-xl">{tool.label}</h1>
+    </div>
+  );
+  const levelControl = (
+    <div className="flex items-center justify-center gap-1">
+      <div className="flex w-full rounded-full bg-slate-100 p-1 ring-1 ring-slate-200">
+        {Array.from({ length: levelCount }, (_, i) => (
+          <button key={i} onClick={() => show(sub, i + 1, {}, make(sub, i + 1, {}))} title={labelList(sub)[i]} aria-pressed={level === i + 1}
+            className={`flex-1 whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-semibold transition ${level === i + 1 ? "bg-indigo-600 text-white shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>Level {i + 1}</button>
+        ))}
+      </div>
+      {config.levelInfo && labelList(sub).length > 0 && <LevelInfoButton onClick={() => setLevelInfoOpen(true)} />}
+    </div>
+  );
+  const optionsBtn = (labelled: boolean) => offered.length > 0 ? (
+    <button onClick={() => setOptsOpen(true)} aria-label="Question options" title="Question options" className={`inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-white text-sm font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50 ${labelled ? "px-4" : "w-9 sm:w-auto sm:px-4"}`}>
+      <SlidersHorizontal size={16} /><span className={labelled ? "" : "hidden sm:inline"}>Question options</span>
+    </button>
+  ) : null;
+  const moreMenu = <MoreMenu onShare={() => { void navigator.clipboard?.writeText(window.location.href); }} />;
+
   // Customise sheet: the usual Question Options look (a card per group, an uppercase label, equal buttons two or more to a row, tabs when there are many), full screen on a phone and a panel from the right on a laptop.
   const TABS: QOTab[] = ["questions", "numbers", "method", "display"];
   const tabsPresent = TABS.filter((t) => offered.some((o) => (o.tab ?? "questions") === t));
@@ -146,28 +172,29 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-200/70 text-slate-900">
-      <main className="mx-auto max-w-5xl px-4 pt-4 pb-28">
-        <button onClick={() => show(null, level, {}, null)} className="text-xs font-medium text-slate-500 hover:text-slate-800">‹ Topics</button>
-        <header className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-2xl bg-white px-5 py-4 shadow-md ring-1 ring-slate-200">
-          <div className="min-w-0 flex-1 basis-72">
-            <div className="text-xs font-semibold uppercase tracking-widest text-slate-400">{config.pageTitle}</div>
-            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{tool.label}</h1>
-            {levelCount > 1 && labelList(sub)[level - 1] && <div className="mt-0.5 text-sm text-slate-500">{labelList(sub)[level - 1]}</div>}
+      <main className="mx-auto max-w-5xl px-4 pt-3 pb-28">
+        {/* one header card, balanced: laptop = title on the left, the level in the middle, the options on the right; phone = a centred title between back and more, then the level full width. The level's meaning is behind the (i), never written under the title. */}
+        <header className="rounded-2xl bg-white px-3 py-2.5 shadow-md ring-1 ring-slate-200 sm:px-4">
+          <div className="hidden items-center gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+            <div className="flex min-w-0 items-center gap-3">
+              {backBtn}
+              <div className="min-w-0">{titleBlock("text-left")}</div>
+            </div>
+            {levelCount > 1 ? levelControl : <span />}
+            <div className="flex items-center justify-end gap-2">{optionsBtn(true)}{moreMenu}</div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap">
-            {levelCount > 1 && (
-              <div className="inline-flex items-center gap-1">
-                <div className="inline-flex rounded-full bg-slate-200 p-1">
-                  {Array.from({ length: levelCount }, (_, i) => (
-                    <button key={i} onClick={() => show(sub, i + 1, {}, make(sub, i + 1, {}))} title={labelList(sub)[i]} aria-pressed={level === i + 1}
-                      className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold transition ${level === i + 1 ? "bg-indigo-600 text-white shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>Level {i + 1}</button>
-                  ))}
-                </div>
-                {config.levelInfo && labelList(sub).length > 0 && <LevelInfoButton onClick={() => setLevelInfoOpen(true)} />}
+          <div className="flex flex-col gap-2.5 lg:hidden">
+            <div className="grid grid-cols-[2.5rem_1fr_2.5rem] items-center">
+              {backBtn}
+              <div className="min-w-0 text-center">{titleBlock("text-center")}</div>
+              <div className="flex justify-end">{moreMenu}</div>
+            </div>
+            {(levelCount > 1 || offered.length > 0) && (
+              <div className="flex items-center gap-2">
+                {levelCount > 1 && <div className="min-w-0 flex-1">{levelControl}</div>}
+                {optionsBtn(levelCount <= 1)}
               </div>
             )}
-            {offered.length > 0 && <button onClick={() => setOptsOpen(true)} className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3 text-xs font-semibold text-slate-700 ring-1 ring-slate-400 hover:bg-slate-50"><SlidersHorizontal size={14} /> Question options</button>}
-            <MoreMenu onShare={() => { void navigator.clipboard?.writeText(window.location.href); }} />
           </div>
         </header>
 
