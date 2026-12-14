@@ -1,4 +1,4 @@
-import { DecisionShell, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
+import { DecisionShell, type DecisionProblem, type DecisionShellProps, type GenerateContext, type SolveStep } from "../../shared/decision";
 import type { ShellOption } from "../../shared/decision/types";
 import LpCanvas, { LpSolution, LpStageFigure } from "../../shared/decision/LpWorking";
 import { generateConstraint } from "../../shared/decision/lpGenL23";
@@ -140,33 +140,31 @@ const OPTIONS: ShellOption[] = [
   },
 ];
 
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioFormulating.tsx) */
+export const formulatingProps: DecisionShellProps = {
+  generate, solve, renderCanvas, renderSolution,
+  config: {
+    pageTitle: "Formulating Linear Programmes",
+    purpose: "Turn a situation into a constraint: the inequality that a limit, a comparison or a total puts on the variables, written with whole-number coefficients in lowest terms.",
+    instruction: "Question",
+    levels: 3,
+    levelInfo: true,
+    hideMatrix: true,
+    skillSheet: true,
+    questionStage: { hasFigure: (p) => !!p.lp && (p.lp.info.kind !== "problem" || !!p.lp.info.showTable), figure: (p) => <LpStageFigure p={p} /> },
+    noSandbox: true,
+    levelLabels: {
+      constraint: ["Resource use and direct comparisons", "Percentages, ratios, shares, and decimal or fractional amounts", "Blends, and either-or limits worked out from the capacity"],
+      problem: ["Resource limits and direct comparisons, with a profit or a cost per item", "Percentages, ratios, decimal amounts and fixed totals; price minus cost, a pack, another unit; integers", "Either-or limits, exactly half, a blend to minimise, a remainder or a relation between kinds substituted out"],
+      default: ["One question"],
+    },
+    subTools: SUB_TOOLS,
+    options: OPTIONS,
+  },
+};
+
 export default function App() {
-  return (
-    <DecisionShell
-      generate={generate}
-      solve={solve}
-      renderCanvas={renderCanvas}
-      renderSolution={renderSolution}
-      config={{
-        pageTitle: "Formulating Linear Programmes",
-        purpose: "Turn a situation into a constraint: the inequality that a limit, a comparison or a total puts on the variables, written with whole-number coefficients in lowest terms.",
-        instruction: "Question",
-        levels: 3,
-        levelInfo: true,
-        hideMatrix: true,
-        skillSheet: true,
-        questionStage: { hasFigure: (p) => !!p.lp && (p.lp.info.kind !== "problem" || !!p.lp.info.showTable), figure: (p) => <LpStageFigure p={p} /> },
-        noSandbox: true,
-        levelLabels: {
-          constraint: ["Resource use and direct comparisons", "Percentages, ratios, shares, and decimal or fractional amounts", "Blends, and either-or limits worked out from the capacity"],
-          problem: ["Resource limits and direct comparisons, with a profit or a cost per item", "Percentages, ratios, decimal amounts and fixed totals; price minus cost, a pack, another unit; integers", "Either-or limits, exactly half, a blend to minimise, a remainder or a relation between kinds substituted out"],
-          default: ["One question"],
-        },
-        subTools: SUB_TOOLS,
-        options: OPTIONS,
-      }}
-    />
-  );
+  return <DecisionShell {...formulatingProps} />;
 }
 
 export const __seed = { generate, subTools: SUB_TOOLS, options: OPTIONS };

@@ -34,16 +34,35 @@ function oneStep(parts: SolveStep[], caption: string, phase?: string): SolveStep
   return merged;
 }
 
+// The skill tool (no "Constraint n." in the captions) ends each constraint on a step whose phase is "The constraint"; what comes before it, back to the last heading, is that constraint's working.
+const IN_CONSTRAINT = new Set(["One kind at a time", "Add them up", "Whole numbers", "Check", "Translate", "Cross-multiply", "Expand", "Collect", "Amounts", "Tidy", "Lowest terms", "Move to the left", "The constraint"]);
+function runsOf(steps: SolveStep[]): (Run | null)[] {
+  const runs = steps.map(runOf);
+  if (steps.some((st) => /^Constraint \d+\./.test(st.caption)) || !steps.some((st) => st.phase === "The constraint")) return runs;
+  let n = 0, from = -1;
+  steps.forEach((st, i) => {
+    if (!st.phase || !IN_CONSTRAINT.has(st.phase)) { from = -1; return; }
+    if (from < 0) from = i;
+    if (st.phase !== "The constraint") return;
+    n++;
+    const run: Run = { key: `k${n}`, phase: `Constraint ${n}`, caption: () => `Constraint ${n}. Build the line from the situation and write it in its lowest terms.` };
+    for (let j = from; j <= i; j++) runs[j] = run;
+    from = -1;
+  });
+  return runs;
+}
+
 export function condenseLpWorking(steps: SolveStep[]): SolveStep[] {
   const out: SolveStep[] = [];
+  const runs = runsOf(steps);
   let run: SolveStep[] = [], cur: Run | null = null;
   const flush = () => {
     if (run.length === 1) out.push(run[0]);
     else if (run.length > 1 && cur) out.push(oneStep(run, cur.caption(run), cur.phase));
     run = []; cur = null;
   };
-  for (const st of steps) {
-    const r = runOf(st);
+  for (const [i, st] of steps.entries()) {
+    const r = runs[i];
     // a "Test the point" step belongs to the line it follows
     if (r && r.key === "test" && cur && cur.key.startsWith("line")) { run.push(st); continue; }
     if (r && cur && r.key === cur.key) { run.push(st); continue; }

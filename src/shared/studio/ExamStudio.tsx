@@ -1,10 +1,9 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { Check, Clock, Eye, EyeOff, X, ListOrdered, RefreshCw } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { Check, Clock, Eye, EyeOff, ListOrdered, MoreHorizontal, RefreshCw } from "lucide-react";
 import type { DecisionProblem, ExamPart, SolveStep } from "../decision/types";
-import StepCascade from "../decision/StepCascade";
 import { InlineMath } from "../components/MathRenderer";
-import { useLayoutMode } from "../layoutMode";
-import PhoneWorking from "./PhoneWorking";
+import { Figure, FigurePanel } from "./figure";
+import WorkingPopup from "./WorkingPopup";
 
 // ═════════════════════════════════════════════════════════════════════
 // ExamStudio — a template for an exam-style question, designed on its own (not inside DecisionShell).
@@ -38,12 +37,12 @@ export function StudioMenu({ eyebrow, title, topics, levels, level, onLevel, onS
         {onBack && <button onClick={onBack} className="text-xs font-medium text-slate-500 hover:text-slate-800">‹ Home</button>}
         <div className="mt-3 text-xs font-semibold uppercase tracking-widest text-slate-400">{eyebrow}</div>
         <h1 className="mt-1 text-3xl font-semibold tracking-tight">{title}</h1>
-        <div className="mt-5 inline-flex rounded-full bg-slate-200/70 p-1">
+        {levels.length > 1 && <div className="mt-5 inline-flex rounded-full bg-slate-200/70 p-1">
           {levels.map((l, i) => (
             <button key={l.label} onClick={() => onLevel(i + 1)} className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${level === i + 1 ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>{l.label}</button>
           ))}
-        </div>
-        <div className="mt-1.5 text-xs text-slate-500">{levels[level - 1]?.hint}</div>
+        </div>}
+        {levels.length > 1 && <div className="mt-1.5 text-xs text-slate-500">{levels[level - 1]?.hint}</div>}
         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {topics.map((t) => (
             <button key={t.key} onClick={() => onStart(t.key)}
@@ -59,23 +58,32 @@ export function StudioMenu({ eyebrow, title, topics, levels, level, onLevel, onS
   );
 }
 
-// ── The figure, at a readable size ──────────────────────────────────────────────────────────────
-function Figure({ problem, shown, step, height = 380, fill }: { problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; step: SolveStep | undefined; height?: number; fill?: boolean }) {
-  // `fill`: the working pop-up. Written working (formulation, simplex) is laid out to fill a box, so it needs one with a height of its own; a graph sizes itself.
-  if (fill && !problem.gx) return <div className="relative h-[320px] w-full lg:h-full lg:min-h-[320px] max-lg:h-full max-lg:min-h-[320px]">{shown(step)}</div>;
-  if (problem.lp || problem.sx) return <div className="relative">{shown(step)}</div>;
-  return <div className="relative w-full" style={{ height }}>{shown(step)}</div>;
-}
-
-/** the picture under the question: its panel only exists when the picture has something to draw (a formulation with no table of data has none, so no empty space is left for it) */
-function FigurePanel({ children }: { children: ReactNode }) {
-  const inner = useRef<HTMLDivElement>(null);
-  const [has, setHas] = useState(true);
-  useLayoutEffect(() => { const el = inner.current; setHas(!!el && (el.querySelector("svg, table, img, canvas") !== null || (el.textContent ?? "").trim().length > 0)); }, []);
+/** the quiet "⋯" beside the title: Copy link and Print, and anything a tool adds later */
+export function MoreMenu({ onShare, onPrint, children }: { onShare?: () => void; onPrint?: (what: "both" | "questions" | "answers") => void; children?: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const item = "px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-50";
   return (
-    <div className={has ? "mt-3 rounded-lg bg-slate-50 p-2 ring-1 ring-slate-100" : "hidden"} style={{ backgroundImage: "radial-gradient(#e2e8f0 1px, transparent 1px)", backgroundSize: "18px 18px" }}>
-      <div ref={inner}><div className="rounded-xl bg-white/90 p-2">{children}</div></div>
-    </div>
+    <span className="relative">
+      <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="More" className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><MoreHorizontal size={18} /></button>
+      {open && (
+        <>
+          <span className="fixed inset-0 z-30" onClick={() => setOpen(false)} aria-hidden />
+          <span className="absolute right-0 top-9 z-40 flex w-52 flex-col overflow-hidden rounded-xl bg-white py-1 shadow-lg ring-1 ring-slate-200">
+            <span className="contents" onClick={() => setOpen(false)}>{children}</span>
+            {onShare && <button onClick={() => { onShare(); setCopied(true); window.setTimeout(() => { setCopied(false); setOpen(false); }, 900); }} className={item}>{copied ? "Link copied" : "Copy link"}</button>}
+            {onPrint && (
+              <>
+                <span className="mt-1 border-t border-slate-100 px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Print</span>
+                {([["both", "Paper and mark scheme"], ["questions", "Question paper"], ["answers", "Mark scheme"]] as const).map(([k, label]) => (
+                  <button key={k} onClick={() => { setOpen(false); onPrint(k); }} className={item}>{label}</button>
+                ))}
+              </>
+            )}
+          </span>
+        </>
+      )}
+    </span>
   );
 }
 
@@ -90,15 +98,11 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
   /** copy a link that rebuilds exactly this question */
   onShare?: () => void;
 }) {
-  const phone = useLayoutMode().phone;
   const exam = problem.exam!;
   const parts = exam.parts;
   const [open, setOpen] = useState<boolean[]>(() => parts.map(() => false));
   const [working, setWorking] = useState<Record<number, boolean>>({});
-  const [at, setAt] = useState<Record<number, number>>({});
   const [every, setEvery] = useState(false);
-  const [printMenu, setPrintMenu] = useState(false);
-  const [copied, setCopied] = useState(false);
   const revealed = open.filter(Boolean).length;
   const toggle = (i: number) => { setOpen((o) => o.map((v, k) => (k === i ? !v : v))); setWorking((w) => ({ ...w, [i]: false })); };
   const allOpen = revealed === parts.length;
@@ -108,11 +112,7 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
     const rawSteps = p.working ?? [];
     const wSteps = condense && !every ? condense(rawSteps) : rawSteps;
     const hasModel = !p.onDiagram && p.model.length > 0;
-    const beats = wSteps.length + (hasModel ? 1 : 0);
-    const reach = Math.min(at[i] ?? 0, Math.max(0, beats - 1));
-    const step = Math.min(reach, Math.max(0, wSteps.length - 1));
-    const playing = working[i] && wSteps.length ? wSteps[step] : undefined;
-    const figStep = playing ?? answerStepOf(p);
+    const figStep = answerStepOf(p);
     return (
       <li key={i}>
         <div className={`rounded-2xl bg-white shadow-md shadow-slate-200/70 ring-1 transition ${open[i] ? `${a.ring} shadow-lg shadow-indigo-100/70` : "ring-slate-100"}`}>
@@ -145,40 +145,14 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
                   ))}
                 </div>
                 {wSteps.length > 0 && (
-                  <button onClick={() => { setWorking((w) => ({ ...w, [i]: !w[i] })); setAt((x) => ({ ...x, [i]: 0 })); }} className={`self-start inline-flex items-center gap-1.5 text-xs font-semibold ${a.text} hover:underline`}>
+                  <button onClick={() => setWorking((w) => ({ ...w, [i]: !w[i] }))} className={`self-start inline-flex items-center gap-1.5 text-xs font-semibold ${a.text} hover:underline`}>
                     <ListOrdered size={14} /> {working[i] ? "Hide the working" : "Show the working"}
                   </button>
                 )}
                 {working[i] && wSteps.length > 0 && (
-                  /* the working is a pop-up: the whole screen on a phone, a large dialog on a laptop */
-                  <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-6" onClick={() => setWorking((w) => ({ ...w, [i]: false }))}>
-                    <div role="dialog" aria-modal="true" aria-label={`Working for part ${p.label}`} onClick={(e) => e.stopPropagation()}
-                      className="flex w-full flex-col bg-white sm:h-[90vh] sm:max-w-6xl sm:rounded-2xl sm:shadow-2xl">
-                      <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
-                        <div className="min-w-0 flex-1 text-sm font-semibold">Working · part {p.label.replace(/[()]/g, "")}</div>
-                        {condense && rawSteps.length !== condense(rawSteps).length && <button onClick={() => { setEvery((e) => !e); setAt({}); }} className="text-xs font-semibold text-indigo-700 hover:underline">{every ? "Key steps" : "Every step"}</button>}
-                        <button onClick={() => setWorking((w) => ({ ...w, [i]: false }))} aria-label="Close the working" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={20} /></button>
-                      </div>
-                      <div className="border-b border-slate-100 px-4 py-2 text-sm text-slate-600"><InlineMath text={p.prompt} /></div>
-                      {/* the working space (what has been drawn or written so far) beside the steps; stacked on a phone */}
-                      {phone ? (
-                        /* phone: no split, small type; the graph is pinned and each finished step folds to one line */
-                        <PhoneWorking problem={problem} steps={wSteps} idx={step} answer={hasModel && reach >= wSteps.length ? p.model : null} />
-                      ) : (
-                      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-                        {figStep && <div className="max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:w-[58%] lg:border-b-0 lg:border-r"><Figure problem={problem} shown={shown} step={figStep} height={420} fill /></div>}
-                        <div className="relative min-h-0 min-w-0 flex-1"><div className="absolute inset-0">
-                          <StepCascade steps={wSteps} idx={step} answer={hasModel && reach >= wSteps.length ? p.model.join("\n") : null} all={false} big />
-                        </div></div>
-                      </div>
-                      )}
-                      <div className="flex items-center justify-between gap-3 border-t border-slate-200 px-4 py-3">
-                        <button onClick={() => setAt((x) => ({ ...x, [i]: Math.max(0, reach - 1) }))} disabled={reach === 0} className="h-10 rounded-full px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 disabled:opacity-30">‹ Back</button>
-                        <span className="text-xs font-semibold text-slate-400">Step {reach + 1} of {beats}</span>
-                        <button onClick={() => (reach >= beats - 1 ? setWorking((w) => ({ ...w, [i]: false })) : setAt((x) => ({ ...x, [i]: reach + 1 })))} className="h-10 rounded-full bg-indigo-600 px-5 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700">{reach >= beats - 1 ? "Done" : "Next step ›"}</button>
-                      </div>
-                    </div>
-                  </div>
+                  <WorkingPopup key={String(every)} problem={problem} shown={shown} title={`Working · part ${p.label.replace(/[()]/g, "")}`} prompt={p.prompt} steps={wSteps} model={hasModel ? p.model : null}
+                    onClose={() => setWorking((w) => ({ ...w, [i]: false }))}
+                    toggle={condense && rawSteps.length !== condense(rawSteps).length ? { every, onToggle: () => setEvery((e) => !e) } : undefined} />
                 )}
               </div>
             </div>
@@ -199,22 +173,7 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
           </div>
           <div className="flex items-center gap-4 text-xs font-medium text-slate-500">
             <span className="inline-flex items-center gap-1.5"><Clock size={14} /> about {exam.minutes} min · {exam.totalMarks} marks</span>
-            {onShare && <button onClick={() => { onShare(); setCopied(true); window.setTimeout(() => setCopied(false), 1800); }} className="font-semibold text-indigo-700 hover:underline">{copied ? "Link copied" : "Copy link"}</button>}
-            {onPrint && (
-              <span className="relative">
-                <button onClick={() => setPrintMenu((o) => !o)} aria-expanded={printMenu} className="font-semibold text-indigo-700 hover:underline">Print</button>
-                {printMenu && (
-                  <>
-                    <span className="fixed inset-0 z-30" onClick={() => setPrintMenu(false)} aria-hidden />
-                    <span className="absolute right-0 top-6 z-40 flex w-44 flex-col overflow-hidden rounded-xl bg-white py-1 text-sm shadow-lg ring-1 ring-slate-200">
-                      {([["both", "Paper and mark scheme"], ["questions", "Question paper"], ["answers", "Mark scheme"]] as const).map(([k, label]) => (
-                        <button key={k} onClick={() => { setPrintMenu(false); onPrint(k); }} className="px-3 py-2 text-left font-medium text-slate-700 hover:bg-slate-50">{label}</button>
-                      ))}
-                    </span>
-                  </>
-                )}
-              </span>
-            )}
+            {(onShare || onPrint) && <MoreMenu onShare={onShare} onPrint={onPrint} />}
           </div>
         </div>
 

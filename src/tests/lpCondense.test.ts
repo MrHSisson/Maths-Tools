@@ -26,3 +26,17 @@ describe("lpCondense", () => {
     expect(short.length).toBeLessThan(raw.length * 0.65);
   });
 });
+
+import { generateProblem } from "../shared/decision/lpProblem";
+import { solveLp } from "../shared/decision/lpSolve";
+describe("lpCondense — the Formulating skill tool", () => {
+  it("folds a formulated problem to a step per constraint, ending on the same page", () => {
+    for (let n = 0; n < 20; n++) for (const lv of [1, 2, 3]) {
+      const q = generateProblem(lv, { vars: [2], objective: ["max"], integers: true, table: false, limits: [1, 2], single: false, situations: ["half", "eitherOr", "remainder", "relation", "blend"] } as never);
+      const raw = solveLp({ lp: q.data, prompt: q.prompt, kind: q.data.kind, level: lv } as never), short = condenseLpWorking(raw);
+      expect(short.length).toBeLessThan(raw.length);
+      expect(short[short.length - 1].lpView?.rows.length).toBe(raw[raw.length - 1].lpView?.rows.length);
+      expect(short.flatMap((s) => s.more ?? [s]).length).toBe(raw.length);
+    }
+  });
+});
