@@ -5,6 +5,7 @@ import { InlineMath } from "../components/MathRenderer";
 import { useLayoutMode, usePhoneDevice } from "../layoutMode";
 import { Figure } from "./figure";
 import type { CSSProperties } from "react";
+import StepContent from "./StepContent";
 import StepCascade from "../decision/StepCascade";
 import QuestionText from "../decision/QuestionText";
 import { GxGraphOnly } from "../decision/GxWorking";
@@ -51,7 +52,9 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
     return () => window.removeEventListener("keydown", onKey);
   }, [beats, onClose]);
   // a tool with a dedicated diagram (a graph, a network, a flow) puts it on the left and the running working on the right; written working (a formulation, a tableau) is the left page and its steps the right
-  const diagram = !!(problem.gx || problem.mech?.scene || problem.network || problem.flow || problem.cpa || steps.some((x) => x.gxView || x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
+  // a mechanics diagram that does not change (every Diagram Display but "build") is a static picture: it sits above the reasons and the canvas keeps the room
+  const mechStatic = !!problem.mech?.scene && problem.mech.display !== "build";
+  const diagram = !!(problem.gx || (problem.mech?.scene && !mechStatic) || problem.network || problem.flow || problem.cpa || steps.some((x) => x.gxView || x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="relative flex w-full flex-col bg-white sm:h-[96vh] sm:max-w-none sm:rounded-2xl sm:shadow-2xl">
@@ -80,6 +83,10 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
               ? <div className="relative h-[42%] shrink-0 border-b border-slate-100 bg-slate-50/60 p-2 lg:h-auto lg:w-[46%] lg:border-b-0 lg:border-r">
                   <div className="absolute inset-2">{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : problem.mech ? <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:w-full"><MechPinned data={problem.mech} view={figStep.mechView} /></div> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
                 </div>
+              : mechStatic
+              ? <div className="min-h-0 max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 px-8 py-6 lg:max-h-none lg:min-w-0 lg:flex-1 lg:border-b-0 lg:border-r">
+                  <div style={{ zoom: 1.35 }} className="mx-auto flex max-w-3xl flex-col gap-5">{steps.slice(0, step + 1).map((st, i) => <StepContent key={i} st={st} size="page" fresh={false} />)}</div>
+                </div>
               : <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:min-w-0 lg:flex-1 lg:border-b-0 lg:border-r" style={{ "--working-scale": 0.74 } as CSSProperties}>
                   <Figure problem={problem} shown={shown} step={figStep} height={420} fill />
                 </div>)}
@@ -87,9 +94,11 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
               {/* two patterns: a picture beside the page (the page is both the maths and the reasons), or a canvas that holds the working with only the reasons beside it */}
               {diagram
                 ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} open scale={1.1} />
-                : <div className="relative min-h-0 flex-1"><div className="absolute inset-0">
+                : <div className="flex min-h-0 flex-1 flex-col">
+                  {mechStatic && problem.mech && problem.mech.display !== "hidden" && <div className="mx-auto w-full shrink-0 border-b border-slate-100 px-4 py-3 [&_svg]:mx-auto [&_svg]:max-h-[26vh] [&_svg]:w-auto [&_svg]:max-w-full"><MechPinned data={problem.mech} view={figStep?.mechView} /></div>}
+                  <div className="relative min-h-0 flex-1"><div className="absolute inset-0">
                     <StepCascade steps={steps} idx={step} answer={model && reach >= steps.length ? model.join("\n") : null} all={false} />
-                  </div></div>}
+                  </div></div></div>}
             </div>
           </div>
         )}

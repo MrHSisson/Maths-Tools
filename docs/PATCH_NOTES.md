@@ -61,6 +61,7 @@ Notes: Maths Tools — Build Log (agent:claude-code)
 - Hub chapter pages go back to a single scrolling column (only the hub front page is fitted to the screen); the question card's enlarge button is back in the question's top corner; Show the working floats bottom left; the "open each new question large" tick moved into the … menu; the enlarged question carries Show the working and Reveal answer.
 - Question Options apply straight away (no Done button; a change to the numbers gives a new question at once) and the (i) is smaller. The laptop working pop-up's text is smaller and its top question strip is replaced by a Question button that shows it as a pop-up.
 - Working pop-up on a laptop: a tool with no diagram (Simplex, Formulating) keeps the canvas (the working) on the left with only the reasons on the right; Next step sits in the corner again; the question text on the card is smaller.
+- Mechanics working pop-up (laptop) is Canvas and Reasons: the diagram, when it does not change, sits above the reasons on the right and the working fills the canvas; a Build Diagram question keeps the picture panel.
 
 ## 2026-12-13 — Studio Lab: a fresh template for exam questions, outside the Decision shell
 
