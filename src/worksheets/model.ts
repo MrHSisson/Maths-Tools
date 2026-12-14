@@ -1,3 +1,4 @@
+import {lineLabels} from "../shared/grapher/lineLabels.ts";
 import {regionData,regionDefault} from "../shared/grapher/region.ts";
 import {quadraticData,quadraticDefault} from "../shared/grapher/quadratic.ts";
 import {triangleDrawing,type TriangleSpec} from "../shared/geometry/angles.ts";
@@ -108,14 +109,8 @@ export function typeset(text:string) {
 
 // Preserve bespoke wording when a teacher edits the graph controls.
 export function withLine(item:Item, line:Line):Item {
-  function labels({slope:m,intercept:c}:Line) {
-    const term = m===0 ? "" : m===1 ? "x" : m===-1 ? "-x" : m+"x";
-    const constant = !m ? String(c) : c>0 ? "+"+c : c<0 ? String(c) : "";
-    const x = Math.abs(m+c)<=5 ? 1 : -1;
-    return {question:"$y="+term+constant+"$",answer:"Through $(0,"+c+")$ and $("+x+","+(m*x+c)+")$."};
-  }
-  const prev = item.line && labels(item.line);
-  const next = labels(line);
+  const prev = item.line && lineLabels(item.line);
+  const next = lineLabels(line);
   return {line, question:!item.question || item.question===prev?.question ? next.question : item.question,
     answer:!item.answer || item.answer===prev?.answer ? next.answer : item.answer};
 }

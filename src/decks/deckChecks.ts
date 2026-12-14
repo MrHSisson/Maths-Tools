@@ -135,6 +135,7 @@ export async function checkDeckContent(deck: DeckDef): Promise<DeckReport> {
         for (const p of areaProblems(el.across, el.down, el.stages)) problems.push(`${where}: ${p}`);
         if (el.staged && (el.fill ?? "filled") !== "filled") warnings.push(`${where}: a staged area model starts as Filled in, or its clicks show nothing`);
       }
+      if(el.kind==="axes" && (!Number.isInteger(el.line?.slope) || Math.abs(el.line.slope)>5 || !Number.isInteger(el.line.intercept) || Math.abs(el.line.intercept)>4 || (el.line.grid!==undefined && !["grid","axes","sketch"].includes(el.line.grid)))) problems.push(where+": invalid straight line");
       if(el.kind==="quadratic" && !validQuadratic(el.model)) problems.push(where+": invalid quadratic coefficients");
       if(el.kind==="region" && !validRegion(el.model)) problems.push(where+": invalid inequality boundaries");
       if(el.kind==="triangle" && (!el.model || !validTriangle(el.model))) problems.push(where+": invalid triangle angles or rotation");

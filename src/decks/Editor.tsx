@@ -1,3 +1,6 @@
+import {RepresentationPicker} from "../representations/Picker";
+import {representationSlide} from "./representationSlide";
+import {LineControls} from "../worksheets/LineControls";
 import {regionDefault} from "../shared/grapher/region";
 import {quadraticDefault} from "../shared/grapher/quadratic";
 import {triangleDefault} from "../shared/geometry/TriangleModel";
@@ -109,6 +112,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const [guides, setGuides] = useState<Guide[]>([]);
   const [marquee, setMarquee] = useState<Rect | null>(null);
   const [status, setStatus] = useState("");
+  const [pickingRepresentation,setPickingRepresentation]=useState(false);
   const [lessonMap, setLessonMap] = useState(false);
   const [keys, setKeys] = useState(false);                              // the keyboard shortcuts window
   const [sheetsOpen, setSheetsOpen] = useState(false);
@@ -755,7 +759,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest("input,textarea,select,[contenteditable],math-field")) return;
-      if (question || equation || generator || keys || lessonMap || context) return;
+      if (pickingRepresentation || question || equation || generator || keys || lessonMap || context) return;
       const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
       if (e.key === "Escape" && painter) { setPainter(null); return; }
       if (mod && one?.kind === "text" && (k === "b" || k === "i" || k === "u")) {
@@ -831,6 +835,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   /** The layouts a new slide can start from, grouped by kind (New slide in the toolbar, Add slide under the strip). */
   const slideLayouts = (close: () => void, pick: (l: (typeof LAYOUTS)[number]) => void = (l) => addSlide(l.make(uid("slide"))), withExtras = true) => (
     <>
+      {withExtras && <MenuItem icon={<LayoutGrid size={14}/>} label="Representations" note="Browse diagrams and saved presets" onClick={()=>{close();setPickingRepresentation(true);}}/>}
       <LayoutChooser pick={(layout) => { close(); pick(layout); }}
         templates={withExtras ? loadTemplates() : []}
         insert={slide => { close(); addSlide(reIdSlide(slide)); }}
@@ -1101,8 +1106,8 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
           {one.kind === "grid" && <Num label="Columns" value={one.cols} min={1} onChange={(cols) => setEl(one.id, { cols: Math.max(1, Math.min(4, cols)) })} />}
           {(one.kind === "grid" || one.kind === "worksheet") && (["left", "center"] as const).map((al) => <button key={al} className={`${toolBtn} ${iconOn((one.align ?? "left") === al)}`} aria-pressed={(one.align ?? "left") === al} title={`Questions ${al === "left" ? "at the left of" : "centred in"} their cells`} onClick={() => setEl(one.id, { align: al === "left" ? undefined : al })}>{al === "left" ? <AlignLeft size={16} /> : <AlignCenter size={16} />}</button>)}
         </RibbonGroup>}
-        {(one.kind === "board" || one.kind === "ratioTable" || one.kind === "numberGrid" || one.kind === "venn" || one.kind === "factorTree" || one.kind === "areaModel" || one.kind==="quadratic" || one.kind==="region" || one.kind==="triangle" || one.kind==="placeValue" || one.kind === "numberLine" || one.kind === "bar") && <RibbonGroup label={KIND_NAME[one.kind] ?? one.kind}>
-          <Menu panel label="Edit table" title="The cells, headings and options" button={<><Table2 size={16} /><span className="hidden lg:inline">{one.kind==="quadratic"?"Graph options":one.kind==="region"?"Graph options":one.kind==="triangle"?"Triangle options":one.kind === "bar" ? "Edit bar model" : one.kind === "numberGrid" ? "Grid options" : one.kind === "venn" ? "Venn options" : one.kind === "factorTree" ? "Tree options" : one.kind === "areaModel" ? "Area model options" : one.kind === "numberLine" ? "Number line options" : "Edit table"}</span></>}>
+        {(one.kind === "board" || one.kind === "ratioTable" || one.kind === "numberGrid" || one.kind === "venn" || one.kind === "factorTree" || one.kind === "areaModel" || one.kind==="quadratic" || one.kind==="axes" || one.kind==="region" || one.kind==="triangle" || one.kind==="placeValue" || one.kind === "numberLine" || one.kind === "bar") && <RibbonGroup label={KIND_NAME[one.kind] ?? one.kind}>
+          <Menu panel label="Edit table" title="The cells, headings and options" button={<><Table2 size={16} /><span className="hidden lg:inline">{one.kind==="quadratic"?"Graph options":(one.kind==="axes"||one.kind==="region")?"Graph options":one.kind==="triangle"?"Triangle options":one.kind === "bar" ? "Edit bar model" : one.kind === "numberGrid" ? "Grid options" : one.kind === "venn" ? "Venn options" : one.kind === "factorTree" ? "Tree options" : one.kind === "areaModel" ? "Area model options" : one.kind === "numberLine" ? "Number line options" : "Edit table"}</span></>}>
             {() => <div className="p-2">
               {one.kind === "board" && <BoardProps el={one} set={(pt) => setEl(one.id, pt)} />}
               {one.kind === "ratioTable" && <RatioTableProps el={one} set={(pt) => setEl(one.id, pt)} />}
@@ -1111,6 +1116,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
               {one.kind === "factorTree" && <FactorTreeProps el={one} set={(pt) => setEl(one.id, pt)} />}
               {one.kind === "areaModel" && <AreaModelProps el={one} set={(pt) => setEl(one.id, pt)} />}
               {one.kind==="quadratic" && <QuadraticProps el={one} set={pt=>setEl(one.id,pt)}/>}
+              {one.kind==="axes" && <LineControls line={one.line} change={line=>setEl(one.id,{line})}/>}
               {one.kind==="region" && <RegionProps el={one} set={pt=>setEl(one.id,pt)}/>}
               {one.kind==="triangle" && <TriangleProps el={one} set={pt=>setEl(one.id,pt)}/>}
               {one.kind==="placeValue" && <PlaceProps el={one} set={pt=>setEl(one.id,pt)}/>}
@@ -1282,6 +1288,11 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
 
   return (
     <div className="flex h-app flex-col" style={{ background: DECK_PAGE }}>
+      {pickingRepresentation && <RepresentationPicker action={"Insert after slide "+(si+1)}
+        close={()=>setPickingRepresentation(false)} insert={({model})=>{
+          addSlide(representationSlide(uid("slide"),model));
+          setPickingRepresentation(false);
+        }}/>}
       {context && !none && <ObjectMenu {...context} close={closeContext}>
         <MenuItem label="Copy" icon={<Clipboard size={15} />} shortcut="Ctrl+C" onClick={() => copy({ els: chosen })} />
         <MenuItem label="Duplicate" icon={<Copy size={15} />} shortcut="Ctrl+D" onClick={duplicateSel} />

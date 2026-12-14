@@ -178,6 +178,12 @@ export const quadraticSlide = (id:string,title:string,model:Quadratic=quadraticD
   ]);
 };
 
+export const axesSlide=(id:string,title:string,line:import("../../api/_worksheet").Line)=>
+  make(id,"teach",title,[
+    text(100,45,1400,100,title,64,{bold:true}),
+    {kind:"axes",x:100,y:140,w:1400,h:730,line:{...line},staged:true},
+  ]);
+
 export const regionSlide = (id:string,title:string,model:Region=regionDefault) => {
   regionData(model);
   return make(id,"teach",title,[

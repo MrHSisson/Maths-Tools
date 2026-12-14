@@ -1,9 +1,9 @@
 import {LineControls} from "../worksheets/LineControls";
-import {loadPresets,readPreset,storePreset,removePreset,type Model,type Preset} from "./presets";
+import {representationItem,loadPresets,readPreset,storePreset,removePreset,type Model,type Preset} from "./presets";
 import {collectionSheet,saveNewDraft} from "./sheet";
 import { lazy, Suspense, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, ArrowUpRight, Search, RotateCcw, LineChart, Download } from "lucide-react";
-import { diagramDefaults, withLine, withDiagram, type Item } from "../worksheets/model";
+import { diagramDefaults, type Item } from "../worksheets/model";
 import DiagramControls from "../worksheets/DiagramControls";
 import { Axes, WorksheetDiagram } from "../worksheets/Diagrams";
 import "./gallery.css";
@@ -61,7 +61,8 @@ function download(items:Item[],title:string){
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
-type Choice={item:Item;title:string;model:Model};
+type Picker={action:string;insert:(choice:Choice)=>void;scroll:()=>void};
+export type Choice={item:Item;title:string;model:Model};
 function example(model:Model):Example{
   if(model.kind!=="quadratic")return model.kind;
   const q=model.model;
@@ -72,8 +73,8 @@ function readSaved(){
   try{return loadPresets(localStorage);}catch{return [];}
 }
 type Save=(name:string,item:Item,id?:string)=>void;
-function Playground({entry:[id,label],preset,save,remove,add}:{
-  entry:typeof entries[number];preset?:Preset;save:Save;remove:(id:string)=>void;add?:(choice:Choice)=>void
+function Playground({entry:[id,label],picker,back,preset,save,remove,add}:{
+  entry:typeof entries[number];picker?:Picker;back:()=>void;preset?:Preset;save:Save;remove:(id:string)=>void;add?:(choice:Choice)=>void
 }){
   const title=preset?.name??label;
   const [model,set]=useState(()=>preset?.model??initial(id));
@@ -81,10 +82,9 @@ function Playground({entry:[id,label],preset,save,remove,add}:{
   const [notice,notify]=useState("");
   const [editing,edit]=useState(false);
   const [answers,show]=useState(true);
-  const blank={question:"",answer:""};
-  const item=model.kind==="axes"?withLine(blank,model.line):withDiagram(blank,model);
+  const item=representationItem(model);
   return <>
-    <a className="rep-link" href="#library"><ArrowLeft size={17}/> All representations</a>
+    <a className="rep-link" href="#library" onClick={e=>{e.preventDefault();back();}}><ArrowLeft size={17}/> All representations</a>
     <h1>{title}</h1>
     <div className="rep-work">
       <section>
@@ -99,7 +99,7 @@ function Playground({entry:[id,label],preset,save,remove,add}:{
         {model.kind==="axes"?<LineControls line={model.line} change={line=>set({kind:"axes",line})}/>
           :<DiagramControls diagram={model} change={set}/>}
         <div className="rep-actions">
-          <button disabled={!add} onClick={()=>add?.({item,title,model})}>{add?"Add to selection":"Selection full"}</button>
+          {picker?<button onClick={()=>picker.insert({item,title,model})}>{picker.action}</button>:<button disabled={!add} onClick={()=>add?.({item,title,model})}>{add?"Add to selection":"Selection full"}</button>}
           <button onClick={()=>{edit(!editing);notify("");}} aria-expanded={editing}>{preset?"Manage preset":"Save preset"}</button>
           {editing && <div className="rep-save">
             <label>Preset name<input value={name} maxLength={80} onChange={e=>rename(e.target.value)} placeholder={label}/></label>
@@ -119,9 +119,9 @@ function Playground({entry:[id,label],preset,save,remove,add}:{
             </>}
           </div>}
           {notice && <small role="status">{notice}</small>}
-          <SheetActions items={[item]} title={title}/>
+          {!picker && <SheetActions items={[item]} title={title}/>}
         </div>
-        {id==="axes" && <a className="rep-link" href="#grapher">Explore Grapher Lab <ArrowUpRight size={17}/></a>}
+        {!picker && id==="axes" && <a className="rep-link" href="#grapher">Explore Grapher Lab <ArrowUpRight size={17}/></a>}
       </aside>
     </div>
   </>;
@@ -131,8 +131,14 @@ function subscribe(change:()=>void){
   window.addEventListener("hashchange",navigate);
   return ()=>window.removeEventListener("hashchange",navigate);
 }
-export default function Gallery(){
-  const hash=useSyncExternalStore(subscribe,()=>window.location.hash.slice(1));
+export default function Gallery({picker}:{picker?:Picker}={}){
+  const [local,go]=useState("library");
+  const route=useSyncExternalStore(subscribe,()=>window.location.hash.slice(1));
+  const hash=picker?local:route;
+  function navigate(id:string){
+    if(picker){go(id);picker.scroll();}
+    else location.hash=id;
+  }
   const [choices,choose]=useState<Choice[]>([]);
   const [topic,select]=useState("All");
   const [query,search]=useState("");
@@ -152,7 +158,7 @@ export default function Gallery(){
   function remove(id:string){
     removePreset(localStorage,id);
     refresh(readSaved());
-    location.hash="library";
+    navigate("library");
   }
   if(hash==="grapher") return <Suspense fallback="Loading graphs…"><Lab onExit={()=>location.hash="library"}/></Suspense>;
   const matches=(title:string,group:string,tags:string)=>(topic==="All"||topic===group) &&
@@ -162,10 +168,10 @@ export default function Gallery(){
     const entry=entries.find(([id])=>id===example(p.model));
     return entry && matches(p.name+" "+entry[1],"Saved",entry[3]);
   });
-  const lab=matches("Grapher Lab","Algebra","graphs quadratic curves intersections transformations inequalities");
+  const lab=!picker && matches("Grapher Lab","Algebra","graphs quadratic curves intersections transformations inequalities");
   return <main className="rep" data-selection={choices.length>0}>
-    {active?<Playground preset={preset} save={save} remove={remove} entry={active} key={hash} add={choices.length<200?choice=>choose([...choices,choice]):undefined}/>:<>
-      {location.protocol!=="file:" && <a href="/" className="rep-link"><ArrowLeft size={16}/> Maths Tools</a>}
+    {active?<Playground picker={picker} back={()=>navigate("library")} preset={preset} save={save} remove={remove} entry={active} key={hash} add={choices.length<200?choice=>choose([...choices,choice]):undefined}/>:<>
+      {!picker && location.protocol!=="file:" && <a href="/" className="rep-link"><ArrowLeft size={16}/> Maths Tools</a>}
       <header><h1>Representations</h1><label><Search size={18}/><input type="search" aria-label="Search representations" placeholder="Search models or topics" value={query} onChange={e=>search(e.target.value)}/></label></header>
       <div className="rep-row">{["All",...new Set(entries.map(e=>e[2])),"Saved"].map(t=>
         <button key={t} aria-pressed={topic===t} onClick={()=>select(t)}>{t==="Saved"?"Saved ("+saved.length+")":t}</button>)}</div>
@@ -177,7 +183,7 @@ export default function Gallery(){
           try{
             if(file.size>200000)throw Error();
             const {name,model}=readPreset("",await file.text());
-            const item=model.kind==="axes"?withLine({question:"",answer:""},model.line):withDiagram({question:"",answer:""},model);
+            const item=representationItem(model);
             save(name,item);search("");report("Imported "+name);
           }catch(err){
             const reason=(err as Error).message;
@@ -187,12 +193,12 @@ export default function Gallery(){
         <span role="status">{message}</span>
       </div>}
       <div className="rep-grid">
-        {visible.map(p=><a key={p.id} href={"#saved-"+p.id} aria-label={p.name}>
+        {visible.map(p=><a key={p.id} href={"#saved-"+p.id} onClick={picker?e=>{e.preventDefault();navigate("saved-"+p.id);}:undefined} aria-label={p.name}>
           <div className="rep-thumb" aria-hidden><div><Drawing model={p.model} answers/></div></div>
           <small>Saved · {entries.find(([id])=>id===example(p.model))?.[1]}</small>
           <strong>{p.name}<ArrowUpRight size={17}/></strong>
         </a>)}
-        {filtered.map(([id,title,group])=><a key={id} href={"#"+id} aria-label={title}>
+        {filtered.map(([id,title,group])=><a key={id} href={"#"+id} onClick={picker?e=>{e.preventDefault();navigate(id);}:undefined} aria-label={title}>
           <div className="rep-thumb" aria-hidden><div><Drawing model={initial(id)} answers/></div></div>
           <small>{group}</small><strong>{title}<ArrowUpRight size={17}/></strong>
         </a>)}

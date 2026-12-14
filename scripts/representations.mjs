@@ -18,7 +18,7 @@ export const routes=[
   ["region","overlapping inequalities common feasible region linear programming shading","S.region","shared/grapher/RegionGraph.tsx","node scripts/worksheet.mjs regions"],
   ["triangle","triangle triangles angles interior exterior isosceles equal sides right angle missing","S.triangle","shared/geometry/TriangleModel.tsx","node scripts/worksheet.mjs triangles"],
   ["placeValue","place value table powers ten decimals 10 100 1000","S.placeValue","shared/representations/PlaceGrid.tsx","node scripts/worksheet.mjs place"],
-  ["axes","straight line graph gradient intercept coordinate grid plotting",null,"worksheets/Diagrams.tsx","node scripts/worksheet.mjs mixed > new-sheet.json"],
+  ["axes","straight line graph gradient intercept coordinate grid plotting","S.axes","shared/grapher/LineGraph.tsx","node scripts/worksheet.mjs mixed > new-sheet.json"],
 ];
 const words=s=>s.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>1 && !["the","in","of","and","for","with"].includes(w));
 export function findRoutes(query) {

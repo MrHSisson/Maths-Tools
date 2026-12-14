@@ -106,6 +106,7 @@ export type DeckElement = Box & (
   /** The site's ratio table as a slide piece. `fill` as a board (Filled in / Structure only / Blank); `staged` brings it in one row
    *  per click after the element's own click. `size` is the cell text size. */
   | { kind:"quadratic"; model:import("../shared/grapher/quadratic").Quadratic; staged?:boolean }
+  | { kind:"axes"; line:import("../../api/_worksheet").Line; staged?:boolean }
   | { kind:"region"; model:import("../shared/grapher/region").Region; staged?:boolean }
   | { kind:"triangle"; model:import("../shared/geometry/angles").TriangleSpec; staged?:boolean }
   | { kind: "placeValue"; value:string; power:number; fill?:FillMode; staged?:boolean }
@@ -120,7 +121,7 @@ export type DeckElement = Box & (
    *  `region` sits in that part of the diagram; a card without one starts scattered round the outside. In the player every card drags and stays
    *  where it is dropped (live only, never saved, never checked). `staged` brings the cards in one per click; `lines` adds the HCF and/or LCM
    *  answer line (from the placed prime tiles) on a click each, after the cards. `size` scales the cards (1 by default). */
-  | { kind: "venn"; left: string; right: string; box?: string; cards: VennCard[]; staged?: boolean; lines?: VennLine[]; size?: number;
+  | { kind: "venn"; givenCards?:number; left: string; right: string; box?: string; cards: VennCard[]; staged?: boolean; lines?: VennLine[]; size?: number;
       /** Build mode: the numbers listed as rows of prime tiles (`12 = 2 2 3`) in the left two fifths, the Venn in the right three fifths. The element is then the whole slide width. */
       listing?: number[];
       /** Prime tile buttons along the bottom: each press adds one more of that tile to the diagram, to drag where it goes (dropped back on the buttons it goes away). Live only, never saved. */

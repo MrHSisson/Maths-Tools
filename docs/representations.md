@@ -3,6 +3,26 @@
 Browse `/representations` and choose a model. **New worksheet** opens a fresh Studio draft. For mixed practice, use **Add to selection** for each example and **Use selection** to create one question per example. Selections last until you leave or refresh the gallery. In the standalone gallery use **Export selection**, then **Import JSON** in Studio. Grapher Lab is a separate explorer.
 Run `npm run -s lesson -- find "sharing in a ratio"`. Use `find list` for indexed names. A result names a builder where available, the implementation and a local slide example where found. Counts cover matching slides in repository snapshots. A missing print route means worksheet support is unconfirmed.
 
+## Insert into an existing resource
+
+- In the desktop deck editor select the preceding slide, then **New slide → Representations**. Choose a model or saved preset, preview the answer and insert. Undo works as for any new slide.
+- In a sectioned worksheet select the preceding part, then **Representations → Insert after this part**. The new part uses that section’s instructions and column settings. For a different task, start a section first. Text-only grids do not offer diagram insertion.
+- Presets stay in the current browser. Each insertion is a copy. Editing a slide or worksheet does not update a preset or other copies.
+
+## One model for both builders
+
+Use the same parameters for matching examples. For independent practice vary one parameter and regenerate the item. Keep the worksheet prompt and answer together.
+
+```ts
+import {S} from "/src/decks/builder";
+import {representationItem, type Model} from "/src/representations/presets";
+const graph:Model={kind:"axes",line:{slope:2,intercept:1}};
+const slide=S.representation("plot-1",graph);
+const part=representationItem(graph);
+```
+
+For a one-item Studio export, use `readPreset("example", jsonText).model` from the presets module. Use the normal lesson proof for both outputs.
+
 ## Worked example
 
 Use the existing deck builder. One part is £8, so the total is £64.

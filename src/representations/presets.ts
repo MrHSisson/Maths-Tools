@@ -1,4 +1,4 @@
-import {parseSheet,type Diagram,type Line} from "../worksheets/model";
+import {parseSheet,withDiagram,withLine,type Diagram,type Line} from "../worksheets/model.ts";
 
 export type Model=Diagram|{kind:"axes";line:Line};
 export type Preset={id:string;name:string;model:Model};
@@ -31,4 +31,11 @@ export function storePreset(storage:Storage,id:string,data:string){
 }
 export function removePreset(storage:Storage,id:string){
   storage.removeItem(prefix+id);
+}
+
+// Use the same parameters for pupil prompts and worked answers.
+export function representationItem(source:Model){
+  const model=structuredClone(source);
+  const blank={question:"",answer:""};
+  return model.kind==="axes"?withLine(blank,model.line):withDiagram(blank,model);
 }

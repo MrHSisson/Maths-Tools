@@ -1,3 +1,4 @@
+import {RepresentationPicker} from "../representations/Picker";
 import {LineControls} from "./LineControls";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -38,6 +39,7 @@ function reference(key:string):Reference|undefined {
 }
 
 export default function Studio() {
+  const [picking,pick]=useState(false);
   const signedIn=useDevMode();
   const [shared,showShared]=useState(new URLSearchParams(location.search).has("library"));
   const [library, setLibrary] = useState(drafts);
@@ -135,6 +137,8 @@ export default function Studio() {
     window.print();
   }
   return <div className="ws">
+    {picking && <RepresentationPicker close={()=>pick(false)} action="Insert after this part"
+      insert={({item:next})=>{replace(index+1,0,next);show(false);pick(false);}}/>}
     <style>{'@media print { @page { size:A4 portrait; margin:0 } body { margin:0 } }'}</style>
     {signedIn && shared && <Library sheet={s} source={source} close={()=>showShared(false)}
       saved={ref=>remember(id,ref)} open={(data,ref)=>{
@@ -203,6 +207,7 @@ export default function Studio() {
           <button title="Duplicate" disabled={s.items.length>=200} onClick={() => replace(index+1,0,item)}><Copy size={15}/></button>
           <button title="Delete" disabled={s.items.length===1} onClick={() => replace(index,1)}><Trash2 size={15}/></button>
         </div>
+        {current && <button disabled={s.items.length>=200} onClick={()=>pick(true)}><Plus size={15}/>Representations</button>}
         {current && <div className="flex items-end gap-2">
           <label>Diagram<select value={item.diagram?.kind ?? (item.bars?"bars":item.line?"line":"")} onChange={e=>{
             const kind=e.target.value;
