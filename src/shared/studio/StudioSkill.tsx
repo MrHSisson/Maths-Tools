@@ -110,7 +110,9 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const printRef = useRef<(problems: DecisionProblem[], mode: PrintMode, win: Window, subtitle?: string) => Promise<void>>(async () => {});
   const generateSaved = (lv: number, ctx?: { subTool?: string; options?: Record<string, string> }) => generate(lv, ctx ? { subTool: ctx.subTool ?? "", options: resolvedOptions(groups, ctx.options ?? {}, lv, ctx.subTool ?? "") } : undefined);
   const basket = usePrintBasket({ config, saved: keeper.saved!, generate: generateSaved, onLoad: (it) => keeper.onPick(savedId(it)), printProblems: (ps, mode, win, subtitle) => printRef.current(ps, mode, win, subtitle) });
-  const savedUi = hasBasketPrint(config) ? { ...keeper, basket: basket.basket } : keeper;
+  // (the topic menu is not a question: it never counts as a recent one)
+  const keeperShown = { ...keeper, history: keeper.history.filter((h) => h.id !== "q0") };
+  const savedUi = hasBasketPrint(config) ? { ...keeperShown, basket: basket.basket } : keeperShown;
   printRef.current = async (ps, mode, win, subtitle) => {
     const exam = ps.filter((x) => x.exam), skillQs = ps.filter((x) => !x.exam);
     const sp = config.skillPrint;
@@ -195,6 +197,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
     </button>
   ) : null;
   const menuItem = "px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-50";
+  const pinBtn = <PinButton keeper={savedUi} studio />;
   const moreMenu = (
     <MoreMenu onShare={() => { void navigator.clipboard?.writeText(window.location.href); }}>
       {hasBasketPrint(config) && <button onClick={() => printThis("both")} className={menuItem}>Print this question</button>}
@@ -251,7 +254,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
               <div className="min-w-0">{titleBlock("text-left")}</div>
             </div>
             {levelCount > 1 ? levelControl : <span />}
-            <div className="flex items-center justify-end gap-2">{optionsBtn(true)}{moreMenu}</div>
+            <div className="flex items-center justify-end gap-2">{optionsBtn(true)}{pinBtn}{moreMenu}</div>
           </div>
           <div className="flex flex-col gap-2.5 lg:hidden">
             <div className="grid grid-cols-[2.5rem_1fr_2.5rem] items-center">
@@ -263,6 +266,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
               <div className="flex items-center gap-2">
                 {levelCount > 1 && <div className="min-w-0 flex-1">{levelControl}</div>}
                 {optionsBtn(levelCount <= 1)}
+                {pinBtn}
               </div>
             )}
           </div>
@@ -279,7 +283,6 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
               </div>
             </section>
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <PinButton keeper={savedUi} />
               <button onClick={() => setWorking(true)} className="inline-flex h-9 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700"><ListOrdered size={16} /> Show the working</button>
               {answerText && <button onClick={() => setAnswer((a) => !a)} aria-expanded={answer} className="inline-flex h-9 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50">{answer ? <EyeOff size={16} /> : <Eye size={16} />} {answer ? "Hide answer" : "Reveal answer"}</button>}
             </div>

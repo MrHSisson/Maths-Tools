@@ -6,7 +6,7 @@ import { useLayoutMode } from "../layoutMode";
 /** The saved-questions control (toolbar; phone: the bottom bar). The main half saves / unsaves the question on screen (filled while it is
  *  saved; disabled when the list is full or the question cannot be saved). The attached chevron opens one panel: save, printing the saved
  *  questions (where the shell can), and the saved and recent questions to go back to. */
-export function PinButton({ keeper, size = "bar" }: { keeper?: QuestionKeeperMenu; size?: "bar" | "phone" }) {
+export function PinButton({ keeper, size = "bar", studio = false }: { keeper?: QuestionKeeperMenu; size?: "bar" | "phone"; /** the Studio look: a round pill in the indigo of the Studio pages */ studio?: boolean }) {
   const [open, setOpen] = useState(false);
   // on a phone or a tablet the controls are touch targets (40px); the panel opens towards the side that has room, so it never runs off the screen
   const { phone: isPhone, tablet: isTablet } = useLayoutMode();
@@ -34,7 +34,7 @@ export function PinButton({ keeper, size = "bar" }: { keeper?: QuestionKeeperMen
   const { isPinned, canPin, basket } = keeper;
   const phone = size === "phone";
   const title = isPinned ? "Remove from the saved list" : canPin ? "Save this question to come back to it" : `${keeper.maxPins} questions saved: remove one first`;
-  const tone = isPinned ? "bg-blue-900 text-white hover:bg-blue-800" : "bg-white text-blue-900 hover:bg-slate-50";
+  const tone = studio ? (isPinned ? "bg-indigo-600 text-white hover:bg-indigo-700" : "bg-white text-slate-700 hover:bg-slate-50") : isPinned ? "bg-blue-900 text-white hover:bg-blue-800" : "bg-white text-blue-900 hover:bg-slate-50";
   const row = `flex w-full items-center gap-2.5 px-4 text-left text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-40 ${touch ? "py-3" : "py-2.5"}`;
   const head = "px-4 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wide text-gray-400";
   const go = (id: string) => { keeper.onPick(id); setOpen(false); };
@@ -52,13 +52,13 @@ export function PinButton({ keeper, size = "bar" }: { keeper?: QuestionKeeperMen
   const field = touch ? "h-10" : "h-8";
   return (
     <div ref={wrap} className="relative shrink-0" data-saved-split>
-      <div className={`flex overflow-hidden rounded-xl border border-slate-200 ${phone ? "h-12" : "h-10"}`}>
+      <div className={`flex overflow-hidden ${studio ? "h-9 rounded-full ring-1 ring-slate-300" : `rounded-xl border border-slate-200 ${phone ? "h-12" : "h-10"}`}`}>
         <button onClick={keeper.onPin} disabled={!canPin} aria-label={title} aria-pressed={isPinned} title={title}
-          className={`flex items-center justify-center disabled:opacity-40 ${tone} ${phone ? "w-11" : "w-9 xl:w-10"}`}>
+          className={`flex items-center justify-center disabled:opacity-40 ${tone} ${phone ? "w-11" : studio ? "w-9" : "w-9 xl:w-10"}`}>
           <Pin size={phone ? 20 : 18} fill={isPinned ? "currentColor" : "none"} />
         </button>
         <button onClick={() => setOpen((o) => !o)} aria-label="Saved questions" aria-expanded={open} title="Saved and recent questions"
-          className={`flex items-center justify-center border-l border-slate-200 bg-white text-blue-900 hover:bg-slate-50 ${touch ? "w-10" : "w-6"}`}>
+          className={`flex items-center justify-center border-l border-slate-200 bg-white hover:bg-slate-50 ${studio ? "text-slate-600" : "text-blue-900"} ${touch ? "w-10" : "w-6"}`}>
           <ChevronDown size={14} style={{ transition: "transform 0.15s", transform: open ? "rotate(180deg)" : "rotate(0)" }} />
         </button>
       </div>
