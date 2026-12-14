@@ -1,5 +1,5 @@
 import OpenSolution from "../../shared/decision/OpenSolution";
-import { DecisionShell, mechProblem, solveMech, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
+import { DecisionShell, mechProblem, solveMech, type DecisionProblem, type GenerateContext, type SolveStep, type DecisionShellProps } from "../../shared/decision";
 import type { ShellOption } from "../../shared/decision/types";
 import { MechCanvas, MECH_STAGE, pickOne, type DiagramDisplay, type MechProblemData } from "../../shared/mechanics";
 import { MC_NOTICE } from "./mcNotice";
@@ -144,37 +144,39 @@ const OPTIONS: ShellOption[] = [
   },
 ];
 
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioPower.tsx) */
+export const powerProps: DecisionShellProps = {
+  generate,
+  solve: solveMech,
+  renderCanvas,
+  renderSolution,
+  config: {
+    pageTitle: "Power",
+    purpose: "Find average power from work done and time, use power = force × speed on level ground and on a slope, and find power from a displacement function or a speed-time graph.",
+    instruction: "Question",
+    levels: 3,
+    levelInfo: true,
+    hideMatrix: true,
+    skillSheet: true,
+    questionStage: MECH_STAGE,
+    skillPrint: MC_PRINT,
+    devNotice: MC_NOTICE,
+    noSandbox: true,
+    levelLabels: {
+      avgpower: ["Lifting a load: the power", "Work from a power and a time; braking", "A pump, or accelerating at constant power"],
+      forcespeed: ["Power, driving force, speed, resistance at constant speed", "Acceleration at an instant; a higher speed", "A resistance proportional to the speed"],
+      powerslope: ["Constant speed up a slope", "Down a slope; the angle", "The time to reach a speed; a resistance kv"],
+      motion: ["A displacement function s(t)", "A speed-time graph"],
+      default: ["One question"],
+    },
+    subTools: SUB_TOOLS,
+    options: OPTIONS,
+  },
+};
+
 export default function App() {
-  return (
-    <DecisionShell
-      generate={generate}
-      solve={solveMech}
-      renderCanvas={renderCanvas}
-      renderSolution={renderSolution}
-      config={{
-        pageTitle: "Power",
-        purpose: "Find average power from work done and time, use power = force × speed on level ground and on a slope, and find power from a displacement function or a speed-time graph.",
-        instruction: "Question",
-        levels: 3,
-        levelInfo: true,
-        hideMatrix: true,
-        skillSheet: true,
-        questionStage: MECH_STAGE,
-        skillPrint: MC_PRINT,
-        devNotice: MC_NOTICE,
-        noSandbox: true,
-        levelLabels: {
-          avgpower: ["Lifting a load: the power", "Work from a power and a time; braking", "A pump, or accelerating at constant power"],
-          forcespeed: ["Power, driving force, speed, resistance at constant speed", "Acceleration at an instant; a higher speed", "A resistance proportional to the speed"],
-          powerslope: ["Constant speed up a slope", "Down a slope; the angle", "The time to reach a speed; a resistance kv"],
-          motion: ["A displacement function s(t)", "A speed-time graph"],
-          default: ["One question"],
-        },
-        subTools: SUB_TOOLS,
-        options: OPTIONS,
-      }}
-    />
-  );
+  return <DecisionShell {...powerProps} />;
 }
+
 
 export const __seed = { generate, subTools: SUB_TOOLS };

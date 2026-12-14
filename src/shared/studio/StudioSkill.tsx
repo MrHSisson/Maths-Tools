@@ -25,6 +25,7 @@ import QuestionText from "../decision/QuestionText";
 import { ProjectButton, ProjectCard } from "./ProjectCard";
 import WorkingPopup from "./WorkingPopup";
 import { GxGraphOnly } from "../decision/GxWorking";
+import DevNotice from "../components/DevNotice";
 
 // ═════════════════════════════════════════════════════════════════════
 // StudioSkill — the Studio design for an ordinary skill tool (one question, its working, its answer), taking the same props as DecisionShell so a Decision tool can be switched over by
@@ -283,6 +284,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-200/70 text-slate-900">
       <main className="mx-auto max-w-5xl px-4 pt-3 pb-28">
+        {config.devNotice && <DevNotice id={window.location.pathname} text={config.devNotice} />}
         {/* one header card, balanced: laptop = title on the left, the level in the middle, the options on the right; phone = a centred title between back and more, then the level full width. The level's meaning is behind the (i), never written under the title. */}
         <header className="rounded-2xl bg-white px-3 py-2.5 shadow-md ring-1 ring-slate-200 sm:px-4">
           <div className="hidden items-center gap-4 lg:grid lg:grid-cols-[1.35fr_auto_1fr]">

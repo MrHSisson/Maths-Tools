@@ -80,3 +80,12 @@ export function MechLead({ p }: { p: { mech?: MechProblemData } }): ReactElement
   const m = p.mech;
   return m?.scene && m.display !== "hidden" ? <div style={{ maxWidth: 520, margin: "0 auto", width: "100%" }}><MechDiagram scene={m.scene} size="board" /></div> : null;
 }
+
+/** the diagram pinned above the working in the Studio pop-up, at the stage of the step: built up as the working goes on when the question builds it, otherwise whole (a blurred diagram counts as shown, since the working has been asked for); "hidden" has none */
+export function MechPinned({ data, view }: { data: MechProblemData; view?: MechViewState }): ReactElement | null {
+  if (!data.scene || data.display === "hidden") return null;
+  const stage = view ? (view.stage === "answer" ? ({ stage: "answer" } as const) : ({ stage: "working", shown: view.shown } as const)) : ({ stage: "question" } as const);
+  return data.display === "blurred"
+    ? <MechDiagram scene={data.scene} showAnswer={view?.stage === "answer"} size="board" />
+    : <MechPicture scene={data.scene} display={data.display} view={stage} size="board" />;
+}

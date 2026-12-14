@@ -11,5 +11,7 @@ Strand: Maths
 
 - Every Decision and Mechanics tool that writes its working now uses it: Simplex, Formulating, Graphical LP, the five Game Theory tools and Dimensional Analysis (their phone page is now `OpenSolution`, replacing five separate per-tool phone renderers) and Work Done, Power, Energy and Elastic (new: a diagram, then the working, instead of the picture-and-card layout). `StepContent` gained `dimView`, `gameView` and `mechView`. Diagram tools (networks, flows, CPA) are not yet on it.
 
+- **Mechanics on Studio:** Work Done, Energy, Power and Elastic Strings now have Studio pages (`/studio-work-done`, `/studio-energy`, `/studio-power`, `/studio-elastic`, Developing-tools mode, `enabled: false`), each a ~10-line wrapper over the tool's new `<tool>Props` export; the Further Mechanics hub opens them in Developing-tools mode. Studio now shows a tool's `devNotice` (the "Still in development" banner). In the working pop-up on a phone the diagram is pinned above the steps (`MechPinned`: built up step by step when the question builds it, whole otherwise, none when hidden); on a laptop the pop-up is unchanged. The four tools have no `exam` config, so nothing to carry over. Classic routes untouched.
+
 Agent: Claude Code
 Notes: Maths Tools — Build Log (agent:claude-code)

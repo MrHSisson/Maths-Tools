@@ -1,5 +1,5 @@
 import OpenSolution from "../../shared/decision/OpenSolution";
-import { DecisionShell, mechProblem, solveMech, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
+import { DecisionShell, mechProblem, solveMech, type DecisionProblem, type GenerateContext, type SolveStep, type DecisionShellProps } from "../../shared/decision";
 import type { ShellOption } from "../../shared/decision/types";
 import { MechCanvas, MECH_STAGE, type DiagramDisplay, type MechProblemData } from "../../shared/mechanics";
 import { MC_NOTICE } from "./mcNotice";
@@ -112,36 +112,38 @@ const OPTIONS: ShellOption[] = [
   },
 ];
 
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioElastic.tsx) */
+export const elasticProps: DecisionShellProps = {
+  generate,
+  solve: solveMech,
+  renderCanvas,
+  renderSolution,
+  config: {
+    pageTitle: "Elastic Strings and Springs",
+    purpose: "Use Hooke's law for springs and elastic strings, find elastic potential energy, and use conservation of energy where a spring or string stores energy.",
+    instruction: "Question",
+    levels: 3,
+    levelInfo: true,
+    hideMatrix: true,
+    skillSheet: true,
+    questionStage: MECH_STAGE,
+    skillPrint: MC_PRINT,
+    devNotice: MC_NOTICE,
+    noSandbox: true,
+    levelLabels: {
+      hooke: ["Tension or thrust from a length or extension", "The extension, k or the modulus; a hanging mass", "Two strings; a hanging mass"],
+      epe: ["Energy stored in a spring or string", "Work between two lengths; the modulus or length from the energy"],
+      elastic: ["Released on a smooth table", "A particle dropped on a string", "A rough table (A2); the greatest speed"],
+      default: ["One question"],
+    },
+    subTools: SUB_TOOLS,
+    options: OPTIONS,
+  },
+};
+
 export default function App() {
-  return (
-    <DecisionShell
-      generate={generate}
-      solve={solveMech}
-      renderCanvas={renderCanvas}
-      renderSolution={renderSolution}
-      config={{
-        pageTitle: "Elastic Strings and Springs",
-        purpose: "Use Hooke's law for springs and elastic strings, find elastic potential energy, and use conservation of energy where a spring or string stores energy.",
-        instruction: "Question",
-        levels: 3,
-        levelInfo: true,
-        hideMatrix: true,
-        skillSheet: true,
-        questionStage: MECH_STAGE,
-        skillPrint: MC_PRINT,
-        devNotice: MC_NOTICE,
-        noSandbox: true,
-        levelLabels: {
-          hooke: ["Tension or thrust from a length or extension", "The extension, k or the modulus; a hanging mass", "Two strings; a hanging mass"],
-          epe: ["Energy stored in a spring or string", "Work between two lengths; the modulus or length from the energy"],
-          elastic: ["Released on a smooth table", "A particle dropped on a string", "A rough table (A2); the greatest speed"],
-          default: ["One question"],
-        },
-        subTools: SUB_TOOLS,
-        options: OPTIONS,
-      }}
-    />
-  );
+  return <DecisionShell {...elasticProps} />;
 }
+
 
 export const __seed = { generate, subTools: SUB_TOOLS };

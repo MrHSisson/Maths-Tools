@@ -1,5 +1,5 @@
 import OpenSolution from "../../shared/decision/OpenSolution";
-import { DecisionShell, mechProblem, solveMech, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
+import { DecisionShell, mechProblem, solveMech, type DecisionProblem, type GenerateContext, type SolveStep, type DecisionShellProps } from "../../shared/decision";
 import type { ShellOption } from "../../shared/decision/types";
 import { MechCanvas, MECH_STAGE, pickOne, type DiagramDisplay, type MechProblemData } from "../../shared/mechanics";
 import { MC_NOTICE } from "./mcNotice";
@@ -138,36 +138,38 @@ const OPTIONS: ShellOption[] = [
   },
 ];
 
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioEnergy.tsx) */
+export const energyProps: DecisionShellProps = {
+  generate,
+  solve: solveMech,
+  renderCanvas,
+  renderSolution,
+  config: {
+    pageTitle: "Energy",
+    purpose: "Find kinetic and potential energy, use the work-energy principle with driving forces, resistances and gravity, and use conservation of energy for falls, projections and slopes.",
+    instruction: "Question",
+    levels: 3,
+    levelInfo: true,
+    hideMatrix: true,
+    skillSheet: true,
+    questionStage: MECH_STAGE,
+    skillPrint: MC_PRINT,
+    devNotice: MC_NOTICE,
+    noSandbox: true,
+    levelLabels: {
+      kepe: ["Find the kinetic or potential energy", "Find the mass, speed or height; with conversions", "Find a gain or loss between two states"],
+      workenergy: ["A driving force on level ground: the speed or the distance", "Braking and resistance: find the force", "With a slope: gravity, driving force and resistance"],
+      conserve: ["A drop from rest", "Projected up or down; the maximum height", "A slide down a slope, or how far up one"],
+      default: ["One question"],
+    },
+    subTools: SUB_TOOLS,
+    options: OPTIONS,
+  },
+};
+
 export default function App() {
-  return (
-    <DecisionShell
-      generate={generate}
-      solve={solveMech}
-      renderCanvas={renderCanvas}
-      renderSolution={renderSolution}
-      config={{
-        pageTitle: "Energy",
-        purpose: "Find kinetic and potential energy, use the work-energy principle with driving forces, resistances and gravity, and use conservation of energy for falls, projections and slopes.",
-        instruction: "Question",
-        levels: 3,
-        levelInfo: true,
-        hideMatrix: true,
-        skillSheet: true,
-        questionStage: MECH_STAGE,
-        skillPrint: MC_PRINT,
-        devNotice: MC_NOTICE,
-        noSandbox: true,
-        levelLabels: {
-          kepe: ["Find the kinetic or potential energy", "Find the mass, speed or height; with conversions", "Find a gain or loss between two states"],
-          workenergy: ["A driving force on level ground: the speed or the distance", "Braking and resistance: find the force", "With a slope: gravity, driving force and resistance"],
-          conserve: ["A drop from rest", "Projected up or down; the maximum height", "A slide down a slope, or how far up one"],
-          default: ["One question"],
-        },
-        subTools: SUB_TOOLS,
-        options: OPTIONS,
-      }}
-    />
-  );
+  return <DecisionShell {...energyProps} />;
 }
+
 
 export const __seed = { generate, subTools: SUB_TOOLS };

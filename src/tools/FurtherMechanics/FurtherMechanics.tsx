@@ -1,5 +1,7 @@
 import { SpecLanding, type SpecChapter, type SpecLink } from "../../shared/components/SpecLanding";
 import { ALL_TOOLS } from "../../registry";
+import { useMemo } from "react";
+import { useDevMode } from "../../devMode";
 import { MC_NOTICE } from "./mcNotice";
 import { CHAPTERS, GENERAL_RESOURCES, CHECK_NOTES, MECHANICS_TOOLS, MECHANICS_PAIRINGS, MECHANICS_PLANNED, MECHANICS_GROUPS, MECHANICS_EXAM, type MechSubRef } from "./mechanicsSpec";
 
@@ -8,10 +10,14 @@ import { CHAPTERS, GENERAL_RESOURCES, CHECK_NOTES, MECHANICS_TOOLS, MECHANICS_PA
 // so whether one is live is never typed here. Open to everyone (`public`), as Decision Maths is: the live generators first, then the statements; the planning
 // material (legacy papers, notes, tools still in development) stays in Developing-tools mode.
 
+/** the tools already moved onto the Studio design: in Developing-tools mode the hub opens these pages instead of the classic ones (the classic routes stay until the cut-over) */
+const STUDIO_PAGE: Record<string, string> = { "work-done": "/studio-work-done", energy: "/studio-energy", power: "/studio-power", "elastic-strings": "/studio-elastic" };
+
 /** a sub-tool as a link that opens its tool on that sub-tool (and kind of practice, for a tool that has the switch) */
-const linkOf = (r: MechSubRef): SpecLink[] => {
+const linkOf = (studio: boolean) => (r: MechSubRef): SpecLink[] => {
   const t = ALL_TOOLS.find((x) => x.id === r.tool);
-  return t ? [{ label: r.label, href: `${t.path}?tool=${r.sub}${r.practice ? `&o_practice=${r.practice}` : ""}`, live: t.enabled !== false, as: !r.a2 }] : [];
+  const path = studio && STUDIO_PAGE[r.tool] ? STUDIO_PAGE[r.tool] : t?.path;
+  return t ? [{ label: r.label, href: `${path}?tool=${r.sub}${r.practice ? `&o_practice=${r.practice}` : ""}`, live: t.enabled !== false, as: !r.a2, studio: !!(studio && STUDIO_PAGE[r.tool]) }] : [];
 };
 
 // revision tools (flashcards): each is a card at the end of its chapter, labelled Revision, and is not counted as a generator
@@ -20,29 +26,31 @@ const REVISION = ["further-maths-flashcards"].flatMap((id) => {
   return t ? [{ name: t.name, path: t.path, live: t.enabled !== false, revision: true }] : [];
 });
 
-const chapters: SpecChapter[] = CHAPTERS.map((c) => ({
+const buildChapters = (studio: boolean): SpecChapter[] => CHAPTERS.map((c) => ({
   ...c,
   notice: c.id === "MC" ? MC_NOTICE : undefined,
   statements: c.statements.map((s) => ({
     ...s,
     links: [
-      ...(s.links ?? []), ...(MECHANICS_PAIRINGS[s.ref] ?? []).flatMap(linkOf),
+      ...(s.links ?? []), ...(MECHANICS_PAIRINGS[s.ref] ?? []).flatMap(linkOf(studio)),
       // sub-tools still to be built: greyed out, so a teacher can see what is coming
       ...(MECHANICS_PLANNED[s.ref] ?? []).map((p): SpecLink => ({ label: p.label, href: "", live: false, as: !p.a2, provisional: true })),
     ],
   })),
   tools: [...c.tools, ...(MECHANICS_TOOLS[c.id] ?? []).flatMap((id) => {
     const t = ALL_TOOLS.find((x) => x.id === id);
-    return t ? [{ name: t.name, path: t.path, live: t.enabled !== false }] : [];
+    return t ? [{ name: t.name, path: studio && STUDIO_PAGE[id] ? STUDIO_PAGE[id] : t.path, live: t.enabled !== false, studio: !!(studio && STUDIO_PAGE[id]) }] : [];
   }),
   // the flashcards are revision for Work, energy and power: a card at the end of that chapter, not a generator
   ...(c.id === "MC" ? REVISION : [])],
-  groups: (MECHANICS_GROUPS[c.id] ?? []).filter((g) => !g.hidden).map((g) => ({ heading: g.heading, devOnly: g.devOnly, links: g.links.flatMap(linkOf) })),
-  exam: MECHANICS_EXAM[c.id] ? (l => (l[0] ? { text: MECHANICS_EXAM[c.id].text, link: l[0] } : undefined))(linkOf(MECHANICS_EXAM[c.id].ref)) : undefined,
+  groups: (MECHANICS_GROUPS[c.id] ?? []).filter((g) => !g.hidden).map((g) => ({ heading: g.heading, devOnly: g.devOnly, links: g.links.flatMap(linkOf(studio)) })),
+  exam: MECHANICS_EXAM[c.id] ? (l => (l[0] ? { text: MECHANICS_EXAM[c.id].text, link: l[0] } : undefined))(linkOf(studio)(MECHANICS_EXAM[c.id].ref)) : undefined,
 }));
 
 
 export default function FurtherMechanics() {
+  const studio = useDevMode();
+  const chapters = useMemo(() => buildChapters(studio), [studio]);
   return (
     <SpecLanding
       public
