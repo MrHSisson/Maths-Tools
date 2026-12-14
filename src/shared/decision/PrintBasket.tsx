@@ -1,6 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link2, Printer, RotateCcw, Trash2, X } from "lucide-react";
-import { BASKET_MAX } from "./printBasket";
 import type { SavedItem } from "../savedLists";
 
 // The saved-questions print page: the questions saved on this device, printed as questions, answers or both. Opened from the pin control's panel
@@ -31,49 +30,59 @@ export default function PrintBasket({ items, label, printable, here, busy, note,
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
+  const [mode, setMode] = useState<"questions" | "answers" | "both">("both");
   const empty = items.length === 0;
-  const btn = "inline-flex items-center justify-center gap-2 rounded-xl font-semibold px-4 py-2.5 text-sm disabled:opacity-40 disabled:cursor-not-allowed";
+  const canPrint = !empty && !busy && items.some(printable);
+  const icon = "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 disabled:opacity-40";
   return (
-    <div className="fixed inset-0 z-[400] flex flex-col" style={{ backgroundColor: "#f8f9fb" }}>
-      <div className="flex items-center justify-between gap-3 px-4 py-3 bg-white border-b border-slate-200 shrink-0">
-        <div>
-          <div className="text-lg font-semibold text-slate-900">Saved questions</div>
-          <div className="text-sm text-slate-500">Saved on this device ({items.length} of {BASKET_MAX}) until you remove them. Print them, or reload one to work through.</div>
+    <div className="fixed inset-0 z-[400] flex items-end justify-center bg-slate-900/40 sm:items-center sm:p-6" onClick={onClose}>
+      <div role="dialog" aria-modal="true" aria-label="Saved questions" onClick={(e) => e.stopPropagation()}
+        className="flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl ring-1 ring-slate-200 sm:max-w-2xl sm:rounded-2xl">
+        <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-5 py-3.5">
+          <div className="flex items-baseline gap-2">
+            <h2 className="text-lg font-semibold text-slate-900">Saved questions</h2>
+            <span className="text-sm text-slate-400">{items.length}</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <button onClick={onCopyLink} disabled={empty} aria-label="Copy a link to this list" title="Copy a link to this list" className={icon}><Link2 size={18} /></button>
+            <button onClick={() => { if (window.confirm("Remove all saved questions from this list?")) onClear(); }} disabled={empty} aria-label="Remove all" title="Remove all" className={`${icon} hover:!text-red-600`}><Trash2 size={18} /></button>
+            <button onClick={onClose} aria-label="Close" className={icon}><X size={20} /></button>
+          </div>
         </div>
-        <button onClick={onClose} aria-label="Close" className="w-9 h-9 rounded-full flex items-center justify-center text-slate-400 hover:bg-slate-100"><X size={20} /></button>
-      </div>
-      <div className="flex-1 min-h-0 overflow-auto p-4">
-        <div className="max-w-3xl mx-auto flex flex-col gap-4">
-          <div className="rounded-2xl border border-slate-300 shadow-card bg-white">
-            {empty ? (
-              <div className="p-6 text-slate-500 text-sm">Nothing saved yet. Press the pin beside New Question to save the question on screen.</div>
-            ) : (
-              <ol className="divide-y divide-slate-200">
-                {items.map((it, i) => (
-                  <li key={`${it.tab}-${it.level}-${it.seed}-${i}`} className="flex items-center gap-3 px-4 py-3">
-                    <span className="w-6 shrink-0 text-sm font-semibold text-slate-400">{i + 1}</span>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-sm font-semibold text-slate-900">{label(it)} · Level {it.level}{!printable(it) && <span className="ml-2 text-xs font-normal text-slate-400">{here(it) ? "no print sheet" : "other tool: reload to open it"}</span>}</div>
-                      <div className="text-sm text-slate-500 truncate">{it.preview}</div>
-                    </div>
-                    <button onClick={() => onLoad(it)} aria-label={`Reload question ${i + 1}`} title="Reload this question" className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-300 px-3 py-1.5 text-sm font-semibold text-blue-900 hover:bg-slate-50"><RotateCcw size={15} /> Reload</button>
-                    <button onClick={() => onRemove(it)} aria-label={`Remove question ${i + 1}`} title="Remove" className="w-9 h-9 rounded-full flex items-center justify-center text-slate-400 hover:bg-slate-100 hover:text-red-600"><Trash2 size={18} /></button>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <button onClick={() => onPrint("questions")} disabled={empty || !!busy || !items.some(printable)} data-trusted-click className={`${btn} bg-blue-900 text-white hover:bg-blue-800`}><Printer size={18} /> Print questions</button>
-            <button onClick={() => onPrint("answers")} disabled={empty || !!busy || !items.some(printable)} data-trusted-click className={`${btn} bg-white text-blue-900 border border-slate-300 hover:bg-slate-50`}><Printer size={18} /> Print answers</button>
-            <button onClick={() => onPrint("both")} disabled={empty || !!busy || !items.some(printable)} data-trusted-click className={`${btn} bg-white text-blue-900 border border-slate-300 hover:bg-slate-50`}><Printer size={18} /> Print both</button>
+
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          {empty ? (
+            <p className="px-5 py-10 text-center text-sm text-slate-400">Nothing saved yet.</p>
+          ) : (
+            <ol className="divide-y divide-slate-100">
+              {items.map((it, i) => (
+                <li key={`${it.tab}-${it.level}-${it.seed}-${i}`} className={`flex items-center gap-3 px-5 py-3 ${printable(it) ? "" : "opacity-60"}`}>
+                  <span className="w-5 shrink-0 text-sm font-semibold text-slate-300">{i + 1}</span>
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-sm font-semibold text-slate-900">{label(it)}<span className="font-normal text-slate-400"> · Level {it.level}</span>{!printable(it) && <span className="ml-2 text-xs font-normal text-slate-400">{here(it) ? "can't be printed" : "other tool"}</span>}</div>
+                    <div className="truncate text-sm text-slate-500">{it.preview}</div>
+                  </div>
+                  <button onClick={() => onLoad(it)} aria-label={`Open question ${i + 1}`} title="Open this question" className={`${icon} hover:!text-indigo-600`}><RotateCcw size={17} /></button>
+                  <button onClick={() => onRemove(it)} aria-label={`Remove question ${i + 1}`} title="Remove" className={`${icon} hover:!text-red-600`}><Trash2 size={17} /></button>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+
+        <div className="border-t border-slate-200 bg-slate-50 px-5 py-3.5">
+          {(busy || note) && <p className="mb-2 text-sm text-slate-600">{busy ?? note}</p>}
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex rounded-full bg-white p-1 ring-1 ring-slate-300" role="group" aria-label="What to print">
+              {([["questions", "Questions"], ["answers", "Answers"], ["both", "Both"]] as const).map(([k, l]) => (
+                <button key={k} onClick={() => setMode(k)} aria-pressed={mode === k}
+                  className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${mode === k ? "bg-indigo-600 text-white shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>{l}</button>
+              ))}
+            </div>
             <span className="flex-1" />
-            <button onClick={onCopyLink} disabled={empty} className={`${btn} bg-white text-slate-700 border border-slate-300 hover:bg-slate-50`}><Link2 size={18} /> Copy basket link</button>
-            <button onClick={onClear} disabled={empty} className={`${btn} bg-white text-red-700 border border-slate-300 hover:bg-red-50`}><Trash2 size={18} /> Clear basket</button>
+            <button onClick={() => onPrint(mode)} disabled={!canPrint} data-trusted-click
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-5 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700 disabled:opacity-40"><Printer size={17} /> Print</button>
           </div>
-          {busy && <div className="text-sm font-semibold text-blue-900">{busy}</div>}
-          {note && !busy && <div className="text-sm text-slate-600">{note}</div>}
-          <div className="text-xs text-slate-400">Only questions you save are included. Each Critical Path question prints on its own A4 sheet; exam-style questions print as papers with mark schemes, and skill questions as a worksheet with an answers page. &ldquo;Both&rdquo; prints every question first, then every answer. Reload brings a question back onto the page to work through. The link rebuilds the same questions on any device that opens it.</div>
         </div>
       </div>
     </div>

@@ -61,7 +61,7 @@ export function PinButton({ keeper, size = "bar", studio = false }: { keeper?: Q
       {studio ? (
         <button onClick={() => setOpen((o) => !o)} aria-label="Saved questions" aria-expanded={open} title="Saved and recent questions"
           className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold ring-1 ${keeper.pins.length > 0 ? "bg-indigo-50 text-indigo-700 ring-indigo-200 hover:bg-indigo-100" : "bg-white text-slate-700 ring-slate-300 hover:bg-slate-50"}`}>
-          <Bookmark size={16} fill={isPinned ? "currentColor" : "none"} /><span className="hidden sm:inline">Saved</span>{keeper.pins.length > 0 && <span>{keeper.pins.length}</span>}
+          <Bookmark size={16} fill={isPinned ? "currentColor" : "none"} />{keeper.pins.length > 0 && <span>{keeper.pins.length}</span>}
         </button>
       ) : (
       <div className={`flex overflow-hidden ${studio ? "h-9 rounded-full ring-1 ring-slate-300" : `rounded-xl border border-slate-200 ${phone ? "h-12" : "h-10"}`}`}>
