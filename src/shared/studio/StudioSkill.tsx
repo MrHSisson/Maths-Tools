@@ -1,9 +1,17 @@
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Eye, EyeOff, ListOrdered, RefreshCw, SlidersHorizontal, X } from "lucide-react";
 import type { DecisionProblem, DecisionShellProps, ShellOption, SolveStep } from "../decision/types";
 import { holds, levelOption, offeredAt, optionValue, resolvedOptions } from "../decision/options";
 import { generateFromSeed, generateSeeded, replaySeeded } from "../seededGenerate";
 import { extras } from "../questionExtras";
+import { useQuestionKeeper } from "../questionKeeper";
+import { useRecentQuestions, questionFingerprint } from "../recentQuestions";
+import { PinButton } from "../components/PinButton";
+import { usePrintBasket, decisionRecipe, hasBasketPrint } from "../decision/usePrintBasket";
+import { printSheets } from "../decision/printExam";
+import { examPrintInputs } from "../decision/examPrintInputs";
+import { savedId } from "../savedLists";
+import type { PrintMode } from "../types";
 import { InlineMath } from "../components/MathRenderer";
 import { LevelInfoButton, LevelInfoDialog } from "../components/LevelInfoDialog";
 import { OptionGrid, QOTabs, QO_TABS_ABOVE } from "../components/QOPopovers";
@@ -22,10 +30,13 @@ import WorkingPopup from "./WorkingPopup";
 //   Question the question and its picture on a card; "Show the working" opens the working pop-up (WorkingPopup); "Reveal answer" opens the answer in place; one round "New question".
 //   Options  a "Customise" button opens a sheet listing the tool's Question Options exactly as the tool defines them.
 //   Link     ?tool=&level=&seed=&o_<option>= rebuilds the same question (a stale or invalid link falls back to the menu).
-// Not wired yet: print, pinned / recent questions, the sandbox.
+//   Saved    the pin control (saved and recent questions) sits beside the answer buttons; printing sits behind the ⋯ menu.
+// Not wired yet: the sandbox.
 // ═════════════════════════════════════════════════════════════════════
 
 type Chosen = Record<string, string>;
+let problemCount = 0;
+const NONE = {} as DecisionProblem;
 const seedOf = (p: DecisionProblem): number | undefined => { const s = extras(p)._seed; return typeof s === "number" ? s : undefined; };
 
 export default function StudioSkill({ generate, solve, renderCanvas, config, condense }: DecisionShellProps & { condense?: (steps: SolveStep[], problem: DecisionProblem, subTool: string) => SolveStep[] }) {
@@ -73,9 +84,61 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
 
   const topics: StudioTopic[] = tools.map((t) => ({ key: t.key, label: t.label, blurb: t.blurb ?? "" }));
 
+  // ── recent and saved questions, and printing (the same machinery as the Decision shell)
+  const recent = useRecentQuestions(problem ?? NONE, 8);
+  const freshQuestion = (s: string, lv: number, ch: Chosen) => recent.fresh(() => make(s, lv, ch));
+  const problemIds = useRef(new WeakMap<object, number>());
+  const problemNo = (p: DecisionProblem) => { let n = problemIds.current.get(p); if (!n) { n = ++problemCount; problemIds.current.set(p, n); } return n; };
+  const chosenFrom = (o: Record<string, string>): Chosen => { const c: Chosen = {}; for (const g of groups) { const v = o[g.key]; if (v && v.split(",").every((x) => g.choices.some((k) => k.value === x))) c[g.key] = v; } return c; };
+  type Kept = { problem: DecisionProblem; level: number; sub: string; chosen: Chosen };
+  const keeper = useQuestionKeeper<Kept>(
+    { id: `q${problem ? problemNo(problem) : 0}`, label: `#${problem ? problemNo(problem) : 0} · ${tools.find((t) => t.key === sub)?.label ?? config.pageTitle}${levelsOf(sub ?? "") > 1 ? ` · L${level}` : ""}`, state: { problem: problem ?? NONE, level, sub: sub ?? "", chosen } },
+    (k) => show(k.sub, k.level, k.chosen, k.problem),
+    sub !== null && !!problem,
+    {
+      pageTitle: config.pageTitle,
+      toRecipe: (k) => (k.problem === NONE ? null : decisionRecipe(k.problem, k.sub, k.level, ctxOf(k.sub, k.level, k.chosen).options)),
+      fingerprint: (k) => questionFingerprint(k.problem),
+      fromRecipe: (it) => {
+        if (!tools.some((t) => t.key === it.tab)) return null;
+        const lv = Math.max(1, Math.min(it.level, levelsOf(it.tab)));
+        const ch = chosenFrom(it.options);
+        return { problem: generateFromSeed(it.seed, () => generate(lv, ctxOf(it.tab, lv, ch))), level: lv, sub: it.tab, chosen: ch };
+      },
+    },
+  );
+  const printRef = useRef<(problems: DecisionProblem[], mode: PrintMode, win: Window, subtitle?: string) => Promise<void>>(async () => {});
+  const generateSaved = (lv: number, ctx?: { subTool?: string; options?: Record<string, string> }) => generate(lv, ctx ? { subTool: ctx.subTool ?? "", options: resolvedOptions(groups, ctx.options ?? {}, lv, ctx.subTool ?? "") } : undefined);
+  const basket = usePrintBasket({ config, saved: keeper.saved!, generate: generateSaved, onLoad: (it) => keeper.onPick(savedId(it)), printProblems: (ps, mode, win, subtitle) => printRef.current(ps, mode, win, subtitle) });
+  const savedUi = hasBasketPrint(config) ? { ...keeper, basket: basket.basket } : keeper;
+  printRef.current = async (ps, mode, win, subtitle) => {
+    const exam = ps.filter((x) => x.exam), skillQs = ps.filter((x) => !x.exam);
+    const sp = config.skillPrint;
+    const html = async (node: ReactNode): Promise<string | undefined> => {
+      if (node == null) return undefined;
+      const { renderToStaticMarkup } = await import("react-dom/server");
+      return renderToStaticMarkup(<>{node}</>);
+    };
+    const questions = await Promise.all(skillQs.map(async (x) => ({
+      prompt: x.prompt, answer: x.answer?.text ?? "", space: "l" as const,
+      figure: sp?.figure ? await html(sp.figure(x)) : undefined,
+      working: sp?.working ? await html(sp.working(x, solve(x))) : undefined,
+    })));
+    const skill = skillQs.length ? { title: config.pageTitle, subtitle, layout: { perPage: !!sp?.perPage, fill: !!sp?.fill, space: sp?.noBox ? ("none" as const) : sp?.dots ? ("dots" as const) : ("auto" as const) }, questions } : null;
+    const inputs = exam.length ? await examPrintInputs(exam, renderCanvas, config.pageTitle, subtitle) : [];
+    printSheets(inputs, skill, { papers: mode !== "answers", schemes: mode !== "questions", win });
+  };
+  // print the question on screen (the window opens at the click, then fills)
+  const printThis = (mode: PrintMode) => {
+    if (!problem) return;
+    const win = window.open("", "_blank");
+    if (!win) { alert("Please allow popups to use the PDF export."); return; }
+    void printRef.current([problem], mode, win, tools.find((t) => t.key === sub)?.label);
+  };
+
   if (sub === null || !problem) {
     return <StudioMenu eyebrow={config.pageTitle} title={config.instruction ? `${config.instruction}s` : "Questions"} topics={topics} levels={[]} level={level} onLevel={setLevel}
-      onStart={(key) => { const lv = Math.min(level, levelsOf(key)); show(key, lv, {}, make(key, lv, {})); }} onBack={() => { window.location.href = "/"; }} />;
+      onStart={(key) => { const lv = Math.min(level, levelsOf(key)); show(key, lv, {}, freshQuestion(key, lv, {})); }} onBack={() => { window.location.href = "/"; }} />;
   }
 
   const tool = tools.find((t) => t.key === sub)!;
@@ -119,7 +182,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
     <div className="flex items-center justify-center gap-1">
       <div className="flex w-full rounded-full bg-slate-100 p-1 ring-1 ring-slate-200">
         {Array.from({ length: levelCount }, (_, i) => (
-          <button key={i} onClick={() => show(sub, i + 1, {}, make(sub, i + 1, {}))} title={labelList(sub)[i]} aria-pressed={level === i + 1}
+          <button key={i} onClick={() => show(sub, i + 1, {}, freshQuestion(sub, i + 1, {}))} title={labelList(sub)[i]} aria-pressed={level === i + 1}
             className={`flex-1 whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-semibold transition ${level === i + 1 ? "bg-indigo-600 text-white shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>Level {i + 1}</button>
         ))}
       </div>
@@ -131,7 +194,13 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
       <SlidersHorizontal size={16} /><span className={labelled ? "" : "hidden sm:inline"}>Question options</span>
     </button>
   ) : null;
-  const moreMenu = <MoreMenu onShare={() => { void navigator.clipboard?.writeText(window.location.href); }} />;
+  const menuItem = "px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-50";
+  const moreMenu = (
+    <MoreMenu onShare={() => { void navigator.clipboard?.writeText(window.location.href); }}>
+      {hasBasketPrint(config) && <button onClick={() => printThis("both")} className={menuItem}>Print this question</button>}
+      {basket.menuItems.map((m) => <button key={m.label} onClick={m.onClick} title={m.hint} className={menuItem}>{m.label}</button>)}
+    </MoreMenu>
+  );
 
   // Customise sheet: the usual Question Options look (a card per group, an uppercase label, equal buttons two or more to a row, tabs when there are many), full screen on a phone and a panel from the right on a laptop.
   const TABS: QOTab[] = ["questions", "numbers", "method", "display"];
@@ -165,7 +234,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
         </div>
         <div className="border-t border-slate-200 bg-white p-3 sm:pr-20">
           {pending && <p className="mb-2 text-center text-xs text-slate-500">These choices change the numbers, so they start with the next question.</p>}
-          <button onClick={() => { if (pending) { show(sub, level, chosen, make(sub, level, chosen)); } setOptsOpen(false); }} className="h-11 w-full rounded-full bg-indigo-600 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700">{pending ? "New question with these" : "Done"}</button>
+          <button onClick={() => { if (pending) { show(sub, level, chosen, freshQuestion(sub, level, chosen)); } setOptsOpen(false); }} className="h-11 w-full rounded-full bg-indigo-600 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700">{pending ? "New question with these" : "Done"}</button>
         </div>
       </div>
     </div>
@@ -210,6 +279,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
               </div>
             </section>
             <div className="mt-3 flex flex-wrap items-center gap-3">
+              <PinButton keeper={savedUi} />
               <button onClick={() => setWorking(true)} className="inline-flex h-9 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700"><ListOrdered size={16} /> Show the working</button>
               {answerText && <button onClick={() => setAnswer((a) => !a)} aria-expanded={answer} className="inline-flex h-9 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50">{answer ? <EyeOff size={16} /> : <Eye size={16} />} {answer ? "Hide answer" : "Reveal answer"}</button>}
             </div>
@@ -222,15 +292,16 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
         figure={showFigure ? (qs?.figure ? qs.figure(problem) : <Figure problem={problem} shown={shown} step={undefined} />) : undefined} />}
 
       {sheet}
+      {basket.ui}
 
-      {levelInfoOpen && <LevelInfoDialog title={tool.label} labels={labelList(sub).slice(0, levelCount)} level={level} onClose={() => setLevelInfoOpen(false)} onPickLevel={(i) => { setLevelInfoOpen(false); show(sub, i + 1, {}, make(sub, i + 1, {})); }}
+      {levelInfoOpen && <LevelInfoDialog title={tool.label} labels={labelList(sub).slice(0, levelCount)} level={level} onClose={() => setLevelInfoOpen(false)} onPickLevel={(i) => { setLevelInfoOpen(false); show(sub, i + 1, {}, freshQuestion(sub, i + 1, {})); }}
         optionsAt={(i) => groups.filter((o, k) => groups.findIndex((g) => g.key === o.key) === k && offeredAt(o, i + 1, sub)).map((o) => levelOption(o, i + 1)).filter((o) => o.choices.length > 1)
           .map((o) => { const on = optionValue(o, undefined, i + 1, sub).split(","); return { title: o.label, info: o.info, items: o.choices.map((c) => ({ label: c.label, on: on.includes(c.value) })) }; })} />}
 
       {working && <WorkingPopup key={String(every)} problem={problem} shown={shown} title="Working" prompt={problem.prompt} steps={wSteps} model={null} onClose={() => setWorking(false)}
         toggle={folded.length !== steps.length ? { every, onToggle: () => setEvery((e) => !e) } : undefined} />}
 
-      <button onClick={() => show(sub, level, chosen, make(sub, level, chosen))} className="fixed bottom-4 right-4 sm:right-16 z-20 inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-xl shadow-indigo-300/60 transition hover:bg-indigo-700">
+      <button onClick={() => show(sub, level, chosen, freshQuestion(sub, level, chosen))} className="fixed bottom-4 right-4 sm:right-16 z-20 inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-xl shadow-indigo-300/60 transition hover:bg-indigo-700">
         <RefreshCw size={16} /> New question
       </button>
     </div>
