@@ -46,8 +46,6 @@ Keep the split even when a session only touches one.
 - Formulating LP: Common Slips and Number Check now default to Hidden (the generator treats a missing value as off).
 - Not done: the other Decision and Mechanics tools, the exam-page Question Options, the sandbox, "Send to a deck", saved questions on the exam page; the template is not used by any live tool.
 
-Agent: Claude Code
-Notes: branch claude/youthful-knuth-ox9aqg.
 
 - **Wired through the hub.** In Developing-tools mode the Decision Maths hub (`/decision-overview`) now opens the Studio pages for Formulating LP and Graphical LP (a `STUDIO_PAGE` map in `DecisionOverview.tsx`); everyone else, and every other tool, still gets the classic pages. The Studio topic menu's back button returns to the hub (`backHref` / `backLabel`). The region question's limits now use the same shaded card as the LP question.
 - **Studio marker on the hub.** In Developing-tools mode a violet "Studio" tag sits on every tool card and skill row that now opens the Studio design (`studio` on `SpecLink` / `SpecTool`, set from `STUDIO_PAGE`). Adding a tool to `STUDIO_PAGE` marks it automatically.
@@ -58,6 +56,20 @@ Notes: branch claude/youthful-knuth-ox9aqg.
 - **Roadmap benched; no scrollbars on the section tabs.** The Linear Programming roadmap is no longer listed on the Decision Maths hub (it needs a significant rework; see `docs/BACKBENCH.md`). The chapter section tabs no longer scroll: the four labels fit a phone (the last reads "Exam" there), which also removes a stray vertical scrollbar the old tab bar produced.
 - **Hub: straight to the skills, exam wired to Studio Lab, tidier chapter page.** A tool card with skill rows no longer has "Open the tool" (no middle page: every row opens its skill; a card with no skill rows keeps the link). The chapter page lost its eyebrow line. "The older specification" and the question banks now live only under the Exam questions tab (the tab is available in Developing-tools mode whenever they exist). The Linear Programming Exam card opens Studio Lab (`/studio-lab?tool=lpAny`, tagged Studio) and Studio Lab now reads hub links: no level starts at AS, no seed draws a fresh question, and its back button returns to the hub.
 - **Exam tab laid out like Practise.** The Exam questions tab is now one card with a row per kind of exam question (Linear Programming: Any exam question, Formulate, Draw and solve, Minimise by simplex), each opening Studio Lab on that kind directly, with no middle page. Chapters with one exam kind (Network Flows, Critical Path) show the same card with one row. The kinds come from `DECISION_EXAM[chapter].more` in `decisionSpec.ts`.
+
+**Still to do / next** (the plan the next session starts from)
+- **Migrate the rest onto Studio, one batch per session.** Each tool is a ~10-line wrapper (`src/tools/TeacherTools/Studio<Tool>.tsx`, `export const <tool>Props` in the tool file), a registry entry (`enabled: false`), a `STUDIO_PAGE` line in `DecisionOverview.tsx` and its own working fold if it needs one. The old route and `DecisionShell` stay untouched until Harry approves the cut-over. Order:
+  1. **Mechanics skill tools** (Work Done, Energy, Power, Elastic): need Studio to show `devNotice`; check their `exam` config.
+  2. **Game theory** (Pay-offs, Play-Safe, Dominance, Mixed, Games as LPs): the matrix is the main picture; Dominance and Mixed have longer working to fold.
+  3. **Network Flows**, **Dimensional Analysis** and the **Critical Path** tools: `canvasFooter`, `sandbox`, `chooser`, exam configs, A4 sheets, async generation.
+  4. **Not yet:** Minimum Spanning Tree, Travelling Salesperson and Route Inspection. Harry wants MST reworked first, so they keep the classic pages; they would also need a `legend` in Studio.
+- **Shared gaps to close as the tools need them:** `devNotice`, `legend`, the matrix panel (`matrixMissing`, `questionMatrix`), `canvasFooter`, sandbox, `chooser`, "Send to a deck…", lesson stepping through saved questions, other exam generators on the exam page, Question Options and saved questions on the exam page. A parity checklist of every `DecisionShell` feature (brought across / replaced / waiting on a tool) with a test would make "lose nothing" checkable; it is not written, and is for Harry to approve as a plan card.
+- **Hub:** At a glance (no content yet) and Flashcards (only where a revision tool exists) are faded; a deep link to a section (`?section=`) and counts on the tabs are not built. The Exam tab for Linear Programming covers 3 of the 9 planned exam kinds (F, G1, S2; see `specs/linear-programming-exam-questions.md`, "Linear Programming exam questions still to build").
+- **Decide later (Harry):** whether the Studio topic menu goes once every tool is on Studio (the Topics button would return to the hub); the exam-page answers inside the card ("across the board"); the cut-over from `DecisionShell` to Studio.
+- **Housekeeping:** a Studio reference page in `docs/reference/`; fix the stale `DECISION_SHELL_PLAN.md` "Top strip" bullet and `2026-12-13-exam-paper-layout.md`; the planner Handoff note and Build Log were not updated from this session (no planner access used).
+
+Agent: Claude Code
+Notes: branch claude/youthful-knuth-ox9aqg.
 
 ## 2026-12-13 — Linear Programming exam questions: first slice (formulate, draw and solve, minimise by simplex)
 
