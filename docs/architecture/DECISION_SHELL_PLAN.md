@@ -356,6 +356,12 @@ a `solve` — rendering through a shared, consistent, CI-validated shell, with t
 walkthrough, matrix, sandbox and print all provided. MST, TSP and CPA stay independent tools but
 share every pixel of representation and every line of shell.
 
-## Studio working: one frame, one content renderer (2026-12-14)
+## Working is written one way, for every Decision and Mechanics tool (2026-12-14)
 
-The working pop-up is the same for every tool: `WorkingPopup` (stepping, Key steps / Every step) → `PhoneWorking` (the phone's open page: plain, every step so far open, words then working, newest scrolled into view) → `StepContent` (`src/shared/studio/StepContent.tsx`), which draws a step's written working. A tool supplies only the content on its `SolveStep` (`sxView`, `lpView`, `gxView`…). **Sizes, colours and spacing live once** (`PAGE` in `StepContent.tsx`: step words 14px, working drawn from an 18px base; open-page working is plain ink, never blue). To draw a new kind of working, add one branch to `StepContent`; never give a tool its own sizes or colours in the Studio pop-up. Not yet routed through it: network, flow, CPA, dimensional, game and mechanics views (they are not in the Studio yet).
+A tool supplies only the **content** on its `SolveStep` (`sxView`, `lpView`, `gxView`, `gameView`, `mechView`, `dimView`). How it is written is shared:
+
+- `StepContent` (`src/shared/studio/StepContent.tsx`) draws a step's written working, with one set of sizes (`PAGE`: step words 14px, working from an 18px base) and plain ink. To draw a new kind of working, add one branch here; never give a tool its own sizes or colours.
+- `OpenSolution` (`src/shared/decision/OpenSolution.tsx`) is the whole solution as one open page: a lead for the problem (finished graph, pay-off table, what is known, the mechanics diagram), then each step as its words and its working. Every tool's `renderSolution` is `<OpenSolution problem steps />`; a new written-working tool does the same.
+- The Studio pop-up (`WorkingPopup` → `PhoneWorking`) uses the same `StepContent`, one step at a time.
+
+Not yet on it: the diagram tools (network, flow, CPA, spanning tree, route inspection, TSP), whose working is words on a picture rather than written rows; they need a decision on how the picture is pinned above the steps.

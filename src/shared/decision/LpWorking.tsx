@@ -80,20 +80,3 @@ export function LpStageFigure({ p }: { p: DecisionProblem }) {
     </div>
   );
 }
-
-// ── the phone: the whole solution as one open page ──────────────────────────────────────────
-const added = (st: SolveStep): LpRow[] => { const v = st.lpView; return v && v.fresh ? v.rows.slice(v.rows.length - v.fresh) : []; };
-export function LpSolution({ steps }: { steps: SolveStep[] }) {
-  return (
-    <div className="flex flex-col gap-5">
-      {steps.map((st, i) => (
-        <div key={i}>
-          <div style={{ fontSize: 14, color: "#475569", lineHeight: 1.45, marginBottom: 4 }}><Prose text={st.caption} /></div>
-          <div className="flex flex-col gap-2 items-start" style={{ fontSize: 17, color: INK }}>
-            {added(st).map((r, j) => <Row key={j} r={r} fresh={false} big={r.k === "tex"} />)}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}

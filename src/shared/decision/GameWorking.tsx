@@ -27,7 +27,7 @@ function Prose({ text }: { text: string }) {
 }
 
 /** the tables and the working of one beat (or of the question, when `v` is undefined) */
-function Page({ p, v }: { p: DecisionProblem; v: GameViewState | undefined }) {
+export function Page({ p, v }: { p: DecisionProblem; v: GameViewState | undefined }) {
   const d = p.game!;
   const main = v?.main === "work" && d.work ? d.work : v?.main === "reduced" && d.reduced ? d.reduced : d.table;
   const showMain = d.kind !== "build" || d.showGiven;
@@ -112,22 +112,6 @@ export default function GameCanvas({ p, step }: { p: DecisionProblem; step: Solv
   );
 }
 
-/** a game solution on a phone: each step with its caption and working, on one open page, under the question's table */
-export function GameSolution({ p, steps }: { p: DecisionProblem; steps: SolveStep[] }) {
-  if (!p.game || steps.length === 0) return null;
-  const last = steps[steps.length - 1].gameView;
-  return (
-    <div className="flex flex-col gap-4">
-      <div style={{ fontSize: 17 }}><Page p={p} v={last} /></div>
-      {steps.map((s, i) => (
-        <div key={i}>
-          <div style={{ fontSize: 14, color: "#475569", lineHeight: 1.45 }}><Prose text={s.caption} /></div>
-          {s.gameView && s.gameView.lines.length > 0 && <div style={{ fontSize: 16, marginTop: 2, color: INK }}>{s.gameView.lines.map((l, k) => <div key={k}><Prose text={l} /></div>)}</div>}
-        </div>
-      ))}
-    </div>
-  );
-}
 
 /** the question's own tables, flowing under the question in the large question popup (the pay-off table the question is about) */
 export function GameStageFigure({ p }: { p: DecisionProblem }) {

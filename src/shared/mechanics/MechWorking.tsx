@@ -74,3 +74,9 @@ export const MECH_STAGE = {
   hasFigure: (p: { mech?: MechProblemData }): boolean => p.mech?.display === "full" && !!p.mech.scene,
   figure: (p: { mech?: MechProblemData }): ReactElement | null => (p.mech?.scene ? <div style={{ maxWidth: 560, margin: "0 auto" }}><MechDiagram scene={p.mech.scene} size="board" /></div> : null),
 };
+
+/** the diagram at the top of a Further Mechanics open page (the phone), whatever the Diagram Display: the working has been asked for, so a blurred or built diagram counts as shown in full; "hidden" has none */
+export function MechLead({ p }: { p: { mech?: MechProblemData } }): ReactElement | null {
+  const m = p.mech;
+  return m?.scene && m.display !== "hidden" ? <div style={{ maxWidth: 520, margin: "0 auto", width: "100%" }}><MechDiagram scene={m.scene} size="board" /></div> : null;
+}

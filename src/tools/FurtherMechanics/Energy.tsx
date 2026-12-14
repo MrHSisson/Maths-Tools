@@ -1,3 +1,4 @@
+import OpenSolution from "../../shared/decision/OpenSolution";
 import { DecisionShell, mechProblem, solveMech, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
 import type { ShellOption } from "../../shared/decision/types";
 import { MechCanvas, MECH_STAGE, pickOne, type DiagramDisplay, type MechProblemData } from "../../shared/mechanics";
@@ -53,6 +54,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
 }
 
 const renderCanvas = (p: DecisionProblem, step: SolveStep | undefined) => <MechCanvas data={p.mech!} view={step?.mechView} />;
+const renderSolution = (p: DecisionProblem, steps: SolveStep[]) => <OpenSolution problem={p} steps={steps} />;
 
 const lv = (v: Record<number, string>) => (level: number) => v[level] ?? v[1];
 
@@ -142,6 +144,7 @@ export default function App() {
       generate={generate}
       solve={solveMech}
       renderCanvas={renderCanvas}
+      renderSolution={renderSolution}
       config={{
         pageTitle: "Energy",
         purpose: "Find kinetic and potential energy, use the work-energy principle with driving forces, resistances and gravity, and use conservation of energy for falls, projections and slopes.",

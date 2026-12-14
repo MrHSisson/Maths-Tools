@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { DecisionProblem, LpRow, SolveStep } from "./types";
 import WorkingPage, { Newest } from "./WorkingPage";
-import { Prose, Row } from "./LpWorking";
+import { Row } from "./LpWorking";
 import LpGraphPicture, { type GraphView } from "./LpGraphPicture";
 import { latticePoints, surroundingPoints } from "./lpGraph";
 
@@ -85,24 +85,10 @@ export default function GxCanvas({ p, step }: { p: DecisionProblem; step: SolveS
   );
 }
 
-/** the whole solution as one open page (the phone): the finished graph first, then the working */
-export function GxSolution({ p, steps }: { p: DecisionProblem; steps: SolveStep[] }) {
+/** the finished graph, at the top of a Graphical LP open page */
+export function GxLead({ p }: { p: DecisionProblem }) {
   const view = viewOf(p, undefined, true);
-  return (
-    <div className="flex flex-col gap-5">
-      {view && <LpGraphPicture view={view} />}
-      {steps.map((st, i) => {
-        const v = st.gxView;
-        const added = v && v.fresh ? v.rows.slice(v.rows.length - v.fresh) : [];
-        return (
-          <div key={i}>
-            <div style={{ fontSize: 14, color: "#475569", lineHeight: 1.45, marginBottom: 4 }}><Prose text={st.caption} /></div>
-            <div className="flex flex-col gap-2 items-start" style={{ fontSize: 17, color: INK }}>{added.map((r, j) => <Row key={j} r={r} fresh={false} big={r.k === "tex"} />)}</div>
-          </div>
-        );
-      })}
-    </div>
-  );
+  return view ? <LpGraphPicture view={view} /> : null;
 }
 
 /** on paper: the blank axes the student draws on, under the question */

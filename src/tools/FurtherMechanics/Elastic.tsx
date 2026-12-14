@@ -1,3 +1,4 @@
+import OpenSolution from "../../shared/decision/OpenSolution";
 import { DecisionShell, mechProblem, solveMech, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
 import type { ShellOption } from "../../shared/decision/types";
 import { MechCanvas, MECH_STAGE, type DiagramDisplay, type MechProblemData } from "../../shared/mechanics";
@@ -51,6 +52,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
 }
 
 const renderCanvas = (p: DecisionProblem, step: SolveStep | undefined) => <MechCanvas data={p.mech!} view={step?.mechView} />;
+const renderSolution = (p: DecisionProblem, steps: SolveStep[]) => <OpenSolution problem={p} steps={steps} />;
 
 const lv = (v: Record<number, string>) => (level: number) => v[level] ?? v[1];
 
@@ -116,6 +118,7 @@ export default function App() {
       generate={generate}
       solve={solveMech}
       renderCanvas={renderCanvas}
+      renderSolution={renderSolution}
       config={{
         pageTitle: "Elastic Strings and Springs",
         purpose: "Use Hooke's law for springs and elastic strings, find elastic potential energy, and use conservation of energy where a spring or string stores energy.",

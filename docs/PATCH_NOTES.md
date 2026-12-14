@@ -40,6 +40,8 @@ Keep the split even when a session only touches one.
 
 - One shared content renderer: `StepContent` now draws every step's written working in the Studio pop-up (Simplex tableaus, Formulating and Graphical LP rows), from one set of sizes (`PAGE`): so Graphical LP and Formulating match Simplex (plain ink, same size) instead of their own 18px blue. A new kind of working is one branch there. See `docs/architecture/DECISION_SHELL_PLAN.md`.
 
+- Every Decision and Mechanics tool that writes its working now uses it: Simplex, Formulating, Graphical LP, the five Game Theory tools and Dimensional Analysis (their phone page is now `OpenSolution`, replacing five separate per-tool phone renderers) and Work Done, Power, Energy and Elastic (new: a diagram, then the working, instead of the picture-and-card layout). `StepContent` gained `dimView`, `gameView` and `mechView`. Diagram tools (networks, flows, CPA) are not yet on it.
+
 Agent: Claude Code
 Notes: Maths Tools — Build Log (agent:claude-code)
 
