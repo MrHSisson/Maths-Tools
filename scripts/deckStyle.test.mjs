@@ -62,3 +62,21 @@ test("distinguishes different diagrams but catches rotated repeats",()=>{
   assert.deepEqual(reviewSheet({items:[item(40),item(45),item(40,90)]}),
     ["Compare repeated worksheet prompts 1 and 3."]);
 });
+
+test("checks graph answers independently and recognises intentional grid changes",()=>{
+  const item={line:{slope:2,intercept:1},question:"$y=2x+1$",answer:"Through $(1,3)$ and $(-1,-1)$."};
+  const check=(...items)=>reviewSheet({items});
+  assert.deepEqual(check(item,{...item,line:{...item.line,grid:"sketch"}}),[]);
+  assert.match(check(item,{...item,line:{...item.line,grid:"grid"}}).join(),/repeated/);
+  assert.match(check({...item,question:"$y=2x-1$"}).join(),/equation/);
+  for(const answer of ["Through $(0,1)$ and $(1,2)$.","Through $(0,1)$ and $(0,1)$."])
+    assert.match(check({...item,answer}).join(),/distinct points/);
+  assert.deepEqual(check({...item,question:"Explain the gradient.",answer:"Two units up per unit across."}),[]);
+});
+
+test("accepts equivalent linear equations including zero and unit gradients",()=>{
+  const items=[[0,3,"3"],[-1,0,"-x"],[1,0,"1x+0"],[0,0,"0x"]].map(([slope,intercept,rhs])=>({
+    line:{slope,intercept},question:"$y="+rhs+"$",answer:"See graph."
+  }));
+  assert.deepEqual(reviewSheet({items}),[]);
+});

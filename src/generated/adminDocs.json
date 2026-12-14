@@ -446,6 +446,16 @@
    ]
   },
   {
+   "title": "Game theory pictures",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "**For:** showing a zero-sum game the way the A-level course draws it. **How it works:** the pay-off table (with row minima and column maxima for play-safe), a graph of expected pay-offs for mixed strategies (`MixedGraph`), number lines for the range of a value (`NumberLines`), and the simplex tableau drawn under the table when a game is written as a linear programme (`SxTabFit`). The table also appears under the question in the large question pop-up. **Where:** Game Theory tools (Pay-off Tables, Play Safe, Dominance, Mixed Strategies, Games as Linear Programmes)."
+    }
+   ]
+  },
+  {
    "title": "About this tool",
    "level": 3,
    "blocks": [
@@ -516,6 +526,16 @@
     {
      "t": "p",
      "s": "**For:** drawing and optimising two-variable linear programming problems, the AQA 7367 DD2 skill, in exact fractions. **How it works:** one tool with four sub-tools. **Draw the region** (three levels): plot each constraint from two points, shade out the unwanted side, label R, and find every vertex by solving two lines. **Solve a problem** (three levels): maximise, maximise with a negative coefficient, or minimise a cost, by a sliding objective line or a vertex table (a display switch, so the same question changes without redrawing). **Integer solutions** (two levels): the best whole-number point is one of the four around the optimum, and at Level 2 the nearest whole point is not the best; maximise or minimise. **Reasoning** (two levels): which constraint is redundant and why, which constraints are binding, and what changes when the objective or a limit changes or a limit is added. Options include Starting From (inequalities, a situation, or the region drawn), Shading (shade out or shade in), Method, Integer Method and Working Shown (full working, answer and vertices, or answer only). The graph is one clean picture: the equations sit in a key under it, corner coordinates show on hover or tap, and the unwanted side is a translucent grey. **Where:** `/lp-graphical`, behind Developing-tools mode."
+    }
+   ]
+  },
+  {
+   "title": "Exam questions: the question pop-out and enlargeable figures",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "**For:** reading a multi-part exam question the way the paper sets it, on any screen. **How it works:** on the exam pages (Critical Path, Network Flows, Linear Programming) the question is a pop-out card: the context with one condition to a line, the figure, and every part with its marks and the total. On a phone it opens as soon as a question loads, with **Show working** at the foot taking you through the parts and answers one at a time; the page icon at the top reopens it. On a tablet or laptop it is the **Whole question** link. A figure is small in the question and named (Figure 1 for a drawn graph); pressing it opens it larger on its own. **Where:** `/lp-exam` (behind Developing-tools mode), `/cpa-exam`, Network Flows exam questions."
     }
    ]
   },
@@ -873,7 +893,7 @@
    "stage": "established",
    "status": "",
    "measure": "",
-   "updated": "2026-12-05",
+   "updated": "2026-12-12",
    "sections": [
     {
      "title": "Intention",
@@ -896,7 +916,8 @@
         "A tool is started from the scaffold command, never by hand.",
         "Tools register in one place and never edit the landing page.",
         "Every tool keeps its test hook, so the checks find it.",
-        "Zero build errors before a push."
+        "Zero build errors before a push.",
+        "A tool can teach a skill an exam asks for on its own, a hard step practised in isolation, or a building block that only appears inside a bigger skill."
        ]
       }
      ]
@@ -1257,7 +1278,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-05",
+   "updated": "2026-12-13",
    "sections": [
     {
      "title": "Intention",
@@ -1280,7 +1301,9 @@
         "Parts come from a shared library and are put together by recipes. Nobody writes a part inside a chain.",
         "Every exam question is based on real past-paper questions, tagged in `specs/corpus/`.",
         "A checker re-works every answer before a tool goes live.",
-        "Printing is by hand-picked questions only. There is no random worksheet of exam questions."
+        "Printing is by hand-picked questions only. There is no random worksheet of exam questions.",
+        "Every exam question page has one look on every screen size. A page does not tweak its own layout, type sizes or figure style.",
+        "Tools build the skills and the hard steps; exam questions link those skills together, with small adaptations, so we do not try to cover every way an exam could word a question."
        ]
       }
      ]
@@ -1303,7 +1326,7 @@
        "t": "ul",
        "items": [
         "`docs/architecture/DECISION_SHELL_PLAN.md`",
-        "`specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`"
+        "`specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`, `specs/linear-programming-exam-questions.md`"
        ]
       }
      ]
@@ -1317,6 +1340,8 @@
        "items": [
         "Network Flows has the full pattern (parts library, recipes, Explain and justify, two-figure questions).",
         "Critical Path has 11 exam chains but is not yet on the parts and recipes pattern; its exam page is `/cpa-exam`, a thin page over those chains, meant to grow into a whole-paper tool.",
+        "Linear Programming: slice 1 is built (Formulate, Draw and solve, Minimise by simplex) on `/lp-exam`, hidden until Harry reviews it; slices 2 to 4 are planned. `specs/linear-programming-exam-questions.md` holds the plan, what was built and what comes next; it follows the current specification first.",
+        "**Open: one look for every exam page (decided as a goal 2026-12-13, to do after the branches are merged).** The exam pages were tweaked page by page, so phone, tablet and laptop differ and the pages differ from each other. The list of eleven differences to settle, and the shared files involved, is `specs/linear-programming-exam-questions.md`, \"What comes next\", sections 2 and 3. Its card in the Project plan is under this playbook's Actions.",
         "Minimum Spanning Tree is live as skill practice only. Travelling Salesperson, Route Inspection and Mixed Strategies are dev-gated with no exam chains.",
         "DecisionShell uses single-question practice and hand-selected basket printing only (2026-11-16).",
         "After those: Dijkstra, Route Inspection extras, best lower bound over every vertex for TSP."
@@ -1431,7 +1456,8 @@
        "items": [
         "Critical Path Analysis was split into four skill tools plus an exam page (`/cpa-networks`, `/cpa-times`, `/cpa-changes`, `/cpa-charts`, `/cpa-exam`). Shared code is `src/shared/decision/CpaTool.tsx`, `cpaHomes.ts`, `cpaGenerate.ts`. The map of old tab to new tool is `cpaHomes.ts`.",
         "Linear Programming, Resource levelling and Critical Path notes below are the old pathway files, kept whole.",
-        "The `resource-levelling` lesson deck still names the old tool; to attach it change `tool` and `toolPath` to `cpa-charts` and its path."
+        "The `resource-levelling` lesson deck still names the old tool; to attach it change `tool` and `toolPath` to `cpa-charts` and its path.",
+        "**Game theory (live, 2026-12-13).** Five tools on `DecisionShell`, all built from the three copyright textbook chapters (never committed; see `specs/sources.md`): `game-payoffs`, `game-playsafe`, `game-dominance`, `game-mixed` (DF5) and `game-lp` (DF6). Library: `src/shared/decision/game*.ts`; every answer is re-derived by an independent reference in `gameReference.ts` (grid search for mixed strategies, `certifyGame` minimax certificate for LP). Conventions: A is the row player and maximises, the matrix shows A's pay-offs. Briefs: `specs/game-mixed.md`, `specs/game-lp.md` (both with As built). The question pop-up shows the pay-off table through `questionStage` and `GameStageFigure`. Games whose value equals the smallest pay-off give V = 0 in the LP and are excluded by the generators. Open items are cards on the Project plan under each tool (ids `game-theory:*`): Increment 5 (exam tool and AQA D2 tagging) and whole-lesson decks come next."
        ]
       },
       {
@@ -5245,21 +5271,129 @@
     }
    ]
   },
-  "mixed-strategies": {
-   "purpose": "Find the best mixed strategy and the value of a zero-sum game from its payoff table.",
+  "game-payoffs": {
    "subTools": [
     {
-     "key": "mixed",
-     "name": "Mixed Strategies",
-     "purpose": "Find Rose's best mix and the value of the game.",
-     "levels": [
-      "A 2×2 game: look for a saddle point, then find the mix p and the value",
-      "A 3×3 game: remove the dominated row and column, then solve the 2×2 that is left",
-      "A 2×3 game solved with a graph: read off the peak of the lower line"
-     ]
+     "key": "gtRead",
+     "name": "Read a table",
+     "purpose": "What an entry means, best replies",
+     "levels": []
+    },
+    {
+     "key": "gtBuild",
+     "name": "Build a table",
+     "purpose": "Write a pay-off matrix from a situation, or the other player's",
+     "levels": []
     }
    ],
    "changes": []
+  },
+  "game-playsafe": {
+   "subTools": [
+    {
+     "key": "gtPlaySafe",
+     "name": "Play-safe strategies",
+     "purpose": "Maximin for A, minimax for B",
+     "levels": []
+    },
+    {
+     "key": "gtStable",
+     "name": "Stable or not",
+     "purpose": "Compare maximin and minimax, then the value",
+     "levels": []
+    }
+   ],
+   "changes": []
+  },
+  "game-dominance": {
+   "subTools": [
+    {
+     "key": "gtFind",
+     "name": "Find dominated lines",
+     "purpose": "Which line dominates which, or why none does",
+     "levels": []
+    },
+    {
+     "key": "gtReduce",
+     "name": "Reduce a game",
+     "purpose": "Delete dominated lines, then stability",
+     "levels": []
+    },
+    {
+     "key": "gtRange",
+     "name": "Range of values",
+     "purpose": "For which x is a line dominated?",
+     "levels": []
+    }
+   ],
+   "changes": [
+    {
+     "date": "2026-12-12",
+     "title": "Game theory: Dominance tool (hidden) and loose ends"
+    }
+   ]
+  },
+  "game-mixed": {
+   "subTools": [
+    {
+     "key": "gtMix2",
+     "name": "Solve a 2×2 game",
+     "purpose": "Mix two strategies so the opponent cannot gain",
+     "levels": []
+    },
+    {
+     "key": "gtMixGraph",
+     "name": "Solve from the graph",
+     "purpose": "Read the best mix off the lines",
+     "levels": []
+    },
+    {
+     "key": "gtMixReduce",
+     "name": "Reduce, then solve",
+     "purpose": "Delete dominated lines, then mix",
+     "levels": []
+    }
+   ],
+   "changes": [
+    {
+     "date": "2026-12-13",
+     "title": "Game theory: Mixed Strategies tool (hidden)"
+    }
+   ]
+  },
+  "game-lp": {
+   "subTools": [
+    {
+     "key": "gtLpShift",
+     "name": "Add a constant",
+     "purpose": "Make every pay-off non-negative",
+     "levels": []
+    },
+    {
+     "key": "gtLpFormulate",
+     "name": "Formulate",
+     "purpose": "The objective and the constraints",
+     "levels": []
+    },
+    {
+     "key": "gtLpTableau",
+     "name": "Slack equations and tableau",
+     "purpose": "Slack variables, then the initial tableau",
+     "levels": []
+    },
+    {
+     "key": "gtLpRead",
+     "name": "Read a final tableau",
+     "purpose": "The value and the mixes",
+     "levels": []
+    }
+   ],
+   "changes": [
+    {
+     "date": "2026-12-13",
+     "title": "Game theory: Games as Linear Programmes tool (hidden)"
+    }
+   ]
   },
   "lp-formulate": {
    "subTools": [
@@ -5386,6 +5520,40 @@
     {
      "date": "2026-11-28",
      "title": "Graphical linear programming (DD2) built, dev-gated; Formulating and the Simplex Algorithm go live"
+    }
+   ]
+  },
+  "lp-exam": {
+   "subTools": [
+    {
+     "key": "lpAny",
+     "name": "Any exam question",
+     "purpose": "A mixed multi-part question",
+     "levels": []
+    },
+    {
+     "key": "lpF",
+     "name": "Formulate",
+     "purpose": "Variables, objective and every constraint (AS and A-level)",
+     "levels": []
+    },
+    {
+     "key": "lpG1",
+     "name": "Draw and solve",
+     "purpose": "Draw the region, then find the optimum (AS and A-level)",
+     "levels": []
+    },
+    {
+     "key": "lpS2",
+     "name": "Minimise by simplex",
+     "purpose": "Modify, tableau, iterate, explain, read (A-level)",
+     "levels": []
+    }
+   ],
+   "changes": [
+    {
+     "date": "2026-12-13",
+     "title": "Linear Programming exam questions: first slice (formulate, draw and solve, minimise by simplex)"
     }
    ]
   },
@@ -5851,6 +6019,10 @@
   "name-wheel": {
    "changes": [
     {
+     "date": "2026-12-10",
+     "title": "Name Wheel: names grid in the settings window"
+    },
+    {
      "date": "2026-11-22",
      "title": "Name Wheel: three spin styles"
     },
@@ -5865,10 +6037,6 @@
     {
      "date": "2026-11-07",
      "title": "Name Wheel: settings hidden from the board"
-    },
-    {
-     "date": "2026-11-06",
-     "title": "Classroom tab; Name Wheel in the site style with saved wheels; Further Mechanics as a landing page"
     }
    ]
   },

@@ -1,5 +1,6 @@
 // Teaching decisions are curated. Slide numbers, materials and comparisons are read
 // from the corpus each run. A frequent layout is evidence, never a requirement.
+import {lineIssues} from "../src/shared/grapher/lineLabels.ts";
 import {existsSync,readFileSync,readdirSync} from "node:fs";
 
 const examples = {
@@ -55,7 +56,7 @@ function activity(s) {
   const els=s.els;
   const q=els.find(e=>e.kind==="questions");
   if (q) return "fixed ×"+q.items.length;
-  const visual=els.find(e=>["generator","grid","board","bar","ratioTable","venn","triangle","placeValue","areaModel","worksheet","numberLine","depth","inverseTrig","visualiser"].includes(e.kind));
+  const visual=els.find(e=>["generator","axes","quadratic","region","factorTree","grid","board","bar","ratioTable","venn","triangle","placeValue","areaModel","worksheet","numberLine","depth","inverseTrig","visualiser"].includes(e.kind));
   if (visual) return visual.kind;
   const steps=new Set(els.map(e=>e.step).filter(n=>n>0)).size;
   return [s.family,els.some(e=>e.kind==="image")?"picture":"",steps?steps+(steps===1?" reveal":" reveals"):""].filter(Boolean).join(", ");
@@ -132,8 +133,10 @@ export function reviewSheet(sheet) {
       if (!prompt || !q.answer.trim()) notes.push("Complete worksheet item "+(i+1)+".");
       const diagram=q.diagram;
       const picture=diagram?.kind==="triangle" ? ["triangle",diagram.model.mode,diagram.model.a,diagram.model.b] : diagram;
-      const key=JSON.stringify([prompt,picture]);
-      if (prompts.has(key) && !q.line) notes.push("Compare repeated worksheet prompts "+prompts.get(key)+" and "+(i+1)+".");
+      if(q.line)for(const warning of lineIssues(q.line,prompt,q.answer.trim()))
+        notes.push("Worksheet item "+(i+1)+". "+warning);
+      const key=JSON.stringify([prompt,picture,q.line && [q.line.slope,q.line.intercept,q.line.grid??"grid"],q.bars]);
+      if (prompts.has(key)) notes.push("Compare repeated worksheet prompts "+prompts.get(key)+" and "+(i+1)+".");
       prompts.set(key,i+1);
     });
     return notes;
