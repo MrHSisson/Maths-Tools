@@ -29,7 +29,7 @@ export default function InfoTip({ text, label }: { text: string; label: string }
     <>
       <button ref={btn} type="button" aria-label={label} aria-expanded={!!pos}
         onMouseEnter={place} onMouseLeave={close} onFocus={place} onBlur={close} onClick={() => (pos ? close() : place())}
-        className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full !text-[11px] font-bold text-slate-400 ring-1 ring-slate-300 hover:text-slate-600">i</button>
+        className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full !text-[9px] font-bold text-slate-400 ring-1 ring-slate-300 hover:text-slate-600">i</button>
       {pos && (
         <div role="tooltip" style={{ position: "fixed", left: pos.left, top: pos.top, width: WIDTH, transform: pos.below ? undefined : "translateY(-100%)", zIndex: 80 }}
           className="pointer-events-none rounded-lg bg-slate-900 px-3 py-2 text-xs font-medium leading-snug text-white shadow-xl">{text}</div>

@@ -86,7 +86,6 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [aboutOpen]);
-  const [pending, setPending] = useState(false);     // a choice was made that waits for the next question
   const [tabPicked, setTabPicked] = useState<QOTab | null>(null);
   const [working, setWorking] = useState(false);
   const [projected, setProjected] = useState(false);
@@ -111,7 +110,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
     for (const [k, v] of Object.entries(ch)) q.set(`o_${k}`, v);
     window.history.replaceState(null, "", `${window.location.pathname}?${q.toString()}`);
   };
-  const show = (s: string | null, lv: number, ch: Chosen, p: DecisionProblem | null) => { setPending(false); setSub(s); setLevel(lv); setChosen(ch); setProblem(p); setAnswer(false); setWorking(false); setProjected(autoLarge && bigScreen && !!p); setUrl(s, lv, ch, p); };
+  const show = (s: string | null, lv: number, ch: Chosen, p: DecisionProblem | null) => { setSub(s); setLevel(lv); setChosen(ch); setProblem(p); setAnswer(false); setWorking(false); setProjected(autoLarge && bigScreen && !!p); setUrl(s, lv, ch, p); };
 
   const topics: StudioTopic[] = tools.map((t) => ({ key: t.key, label: t.label, blurb: t.blurb ?? "" }));
 
@@ -201,7 +200,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
     if (o.displayOnly) {
       const again = replaySeeded(problem, () => generate(level, ctxOf(sub, level, next)));
       show(sub, level, next, again ?? problem);
-    } else { setChosen(next); setPending(true); setUrl(sub, level, next, problem); }
+    } else { show(sub, level, next, freshQuestion(sub, level, next)); setProjected(false); }   // a choice that changes the numbers gives a new question straight away
   };
   const pick = (o: ShellOption, v: string) => {
     if (!o.multi) return change(o, v);
@@ -256,6 +255,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const moreMenu = (
     <MoreMenu onShare={() => { void navigator.clipboard?.writeText(window.location.href); }}>
       <button onClick={() => setAboutOpen(true)} className={menuItem}>About this tool</button>
+      <label className={`${menuItem} hidden cursor-pointer items-center gap-2 lg:flex`}><input type="checkbox" checked={autoLarge} onChange={(e) => setAutoLarge(e.target.checked)} className="h-4 w-4 accent-indigo-600" />Open each new question large</label>
       {hasBasketPrint(config) && <button onClick={() => printThis("both")} className={menuItem}>Print this question</button>}
     </MoreMenu>
   );
@@ -288,10 +288,6 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
               </div>
             );
           })}
-        </div>
-        <div className="border-t border-slate-200 bg-white p-3 sm:pr-20">
-          {pending && <p className="mb-2 text-center text-xs text-slate-500">These choices change the numbers, so they start with the next question.</p>}
-          <button onClick={() => { if (pending) { show(sub, level, chosen, freshQuestion(sub, level, chosen)); } setOptsOpen(false); }} className="h-11 w-full rounded-full bg-indigo-600 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700">{pending ? "New question with these" : "Done"}</button>
         </div>
       </div>
     </div>
@@ -332,7 +328,8 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
         <div className="mt-4 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
           <section className="relative rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
             <div className="lg:flex lg:min-h-0 lg:flex-1 lg:items-stretch lg:gap-6">
-              <div className="min-w-0 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
+              <div className="relative min-w-0 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
+                <div className="absolute right-0 top-0"><ProjectButton onClick={() => setProjected(true)} /></div>
                 <QuestionText prompt={problem.prompt} size={showFigure ? "text-base sm:text-lg lg:text-xl xl:text-2xl" : "text-base sm:text-lg lg:text-2xl xl:text-3xl"} compact={showFigure} flat />
                 {studioExtra && <div className="mt-4">{studioExtra}</div>}
               </div>
@@ -347,7 +344,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
         </div>
       </main>
 
-      {projected && <ProjectCard auto={{ on: autoLarge, set: setAutoLarge }} label={tool.label} wide={!!qs?.studio?.wide?.(problem)} prompt={problem.prompt} onClose={() => setProjected(false)}
+      {projected && <ProjectCard actions={<>{workingBtn}{answerBtn}</>} label={tool.label} wide={!!qs?.studio?.wide?.(problem)} prompt={problem.prompt} onClose={() => setProjected(false)}
         figure={showFigure ? (qs?.studio ? qs.studio.figure?.(problem, true) : stageFig && qs?.figure ? qs.figure(problem) : canvasFigure) : undefined} extra={studioExtra} />}
 
       {sheet}
@@ -371,7 +368,8 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
         toggle={folded.length !== steps.length ? { every, onToggle: () => setEvery((e) => !e) } : undefined} />}
 
       {/* laptop and tablet: the actions float at the bottom right, so the card can use the whole screen above them; the phone keeps the row under the card and one floating New question */}
-      <div className="fixed bottom-4 right-4 z-20 hidden items-center gap-2 lg:flex"><ProjectButton inline onClick={() => setProjected(true)} />{workingBtn}{answerBtn}{newBtn}</div>
+      <div className="fixed bottom-4 left-4 z-20 hidden lg:flex">{workingBtn}</div>
+      <div className="fixed bottom-4 right-4 z-20 hidden items-center gap-2 lg:flex">{answerBtn}{newBtn}</div>
       <div className="fixed bottom-4 right-4 z-20 lg:hidden">{newBtn}</div>
     </div>
   );

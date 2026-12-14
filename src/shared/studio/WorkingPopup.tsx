@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronDown, X } from "lucide-react";
+import { ChevronDown, FileText, X } from "lucide-react";
 import type { DecisionProblem, SolveStep } from "../decision/types";
 import { InlineMath } from "../components/MathRenderer";
 import { useLayoutMode, usePhoneDevice } from "../layoutMode";
@@ -25,6 +25,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
 }) {
   const layoutPhone = useLayoutMode().phone, phoneDevice = usePhoneDevice(), narrow = useNarrowWindow(), phone = layoutPhone || phoneDevice || narrow;   // the real window width wins over "View as": the split cannot fit in under 641px   // a phone held sideways is still a phone
   const [at, setAt] = useState(0);
+  const [qPop, setQPop] = useState(false);   // laptop: the question on request, as a pop-up over the working
   const [qOpen, setQOpen] = useState(!phone);   // the question is always whole: open at full width on a laptop, folded to one line on a phone until asked for
   const beats = steps.length + (model ? 1 : 0);
   const reach = Math.min(at, Math.max(0, beats - 1));
@@ -52,9 +53,10 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
   const diagram = !!(problem.gx || problem.mech?.scene || problem.network || problem.flow || problem.cpa || steps.some((x) => x.gxView || x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="flex w-full flex-col bg-white sm:h-[96vh] sm:max-w-none sm:rounded-2xl sm:shadow-2xl">
+      <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="relative flex w-full flex-col bg-white sm:h-[96vh] sm:max-w-none sm:rounded-2xl sm:shadow-2xl">
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
           <div className="min-w-0 flex-1 text-sm font-semibold">{title}</div>
+          {!phone && <button onClick={() => setQPop(true)} className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"><FileText size={14} /> Question</button>}
           {toggle && <button onClick={toggle.onToggle} className="text-xs font-semibold text-indigo-700 hover:underline">{toggle.every ? "Key steps" : "Every step"}</button>}
           <button onClick={onClose} aria-label="Close the working" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={20} /></button>
         </div>
@@ -81,16 +83,16 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
                   <Figure problem={problem} shown={shown} step={figStep} height={420} fill />
                 </div>)}
             <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${diagram ? "" : "lg:w-[360px] lg:flex-none xl:w-[400px]"}`}>
-              {/* the question stays in view above the steps: whole, foldable, never a strip across the top */}
-              <div className="shrink-0 border-b border-slate-200 bg-slate-50">
-                <button onClick={() => { qTouched.current = true; setQOpen((o) => !o); }} aria-expanded={qOpen} className="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Question</span>
-                  <ChevronDown size={14} className={`text-slate-400 transition ${qOpen ? "rotate-180" : ""}`} />
-                </button>
-                {qOpen && <div className="max-h-[30vh] overflow-y-auto px-3 pb-2.5"><QuestionText prompt={prompt} size="text-[13px]" compact flat /></div>}
-              </div>
               {/* the same open page as on a phone, enlarged for projection */}
-              <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} open scale={1.4} />
+              <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} open scale={1.1} />
+            </div>
+          </div>
+        )}
+        {qPop && (
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-slate-900/30 p-6" onClick={() => setQPop(false)}>
+            <div role="dialog" aria-label="The question" onClick={(e) => e.stopPropagation()} className="max-h-full w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-slate-200">
+              <div className="mb-3 flex items-center justify-between"><span className="text-xs font-semibold uppercase tracking-widest text-slate-400">Question</span><button onClick={() => setQPop(false)} aria-label="Close the question" className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={18} /></button></div>
+              <QuestionText prompt={prompt} size="text-xl" flat />
             </div>
           </div>
         )}

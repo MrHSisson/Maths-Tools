@@ -292,8 +292,8 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
   const chapter = view.kind === "chapter" ? p.chapters.find(c => c.id === view.id) : undefined;
 
   return (
-    <div className="min-h-screen lg:h-dvh lg:overflow-hidden" style={{ background: "linear-gradient(180deg, #eef2ff 0%, #f1f5f9 45%, #e8edf5 100%)" }}>
-      <div className={`mx-auto flex flex-col lg:h-full ${view.kind === "chapter" ? "max-w-6xl" : "max-w-6xl"} ${phone ? "px-4 py-4" : "px-8 py-5"}`}>
+    <div className={`min-h-screen ${view.kind === "home" ? "lg:h-dvh lg:overflow-hidden" : ""}`} style={{ background: "linear-gradient(180deg, #eef2ff 0%, #f1f5f9 45%, #e8edf5 100%)" }}>
+      <div className={`mx-auto flex flex-col ${view.kind === "home" ? "max-w-6xl lg:h-full" : "max-w-3xl"} ${phone ? "px-4 py-4" : "px-8 py-6"}`}>
         {view.kind === "home" ? (
           <button onClick={() => { window.location.href = "/"; }} className="mb-3 inline-flex items-center gap-1.5 rounded-xl py-1 pr-2 text-sm font-medium text-slate-500 hover:text-slate-800">
             <Home size={16} /> Home
@@ -376,7 +376,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
 
               <SectionTabs current={current} has={has} onPick={setSection} />
 
-              <div className="mt-4 grid items-start gap-4 lg:min-h-0 lg:flex-1 lg:auto-rows-min lg:grid-cols-2 xl:grid-cols-3 lg:overflow-y-auto lg:pb-2">
+              <div className="mt-5 flex flex-col gap-4 pb-6">
                 {(current === "practise" ? practiseCards : current === "flashcards" ? revisionCards : []).map(t => (
                   <section key={t.name} className={`${card} overflow-hidden`}>
                     <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-l-4 border-indigo-600 bg-indigo-50/60 px-4 pb-3 pt-3 sm:px-5">
@@ -391,7 +391,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                       )}
                     </header>
                     {t.skills.length > 0 && (
-                      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,150px),1fr))] border-t border-slate-300">
+                      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] border-t border-slate-300">
                         {t.skills.map(l => <SkillRow key={l.href} l={l} planning={planning} />)}
                       </ul>
                     )}
