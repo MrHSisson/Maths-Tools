@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { X } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import type { DecisionProblem, SolveStep } from "../decision/types";
 import StepCascade from "../decision/StepCascade";
 import { InlineMath } from "../components/MathRenderer";
@@ -16,6 +16,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
 }) {
   const phone = useLayoutMode().phone;
   const [at, setAt] = useState(0);
+  const [qOpen, setQOpen] = useState(!phone);   // the question is always whole: open at full width on a laptop, folded to one line on a phone until asked for
   const beats = steps.length + (model ? 1 : 0);
   const reach = Math.min(at, Math.max(0, beats - 1));
   const step = Math.min(reach, Math.max(0, steps.length - 1));
@@ -28,7 +29,13 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
           {toggle && <button onClick={toggle.onToggle} className="text-xs font-semibold text-indigo-700 hover:underline">{toggle.every ? "Key steps" : "Every step"}</button>}
           <button onClick={onClose} aria-label="Close the working" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={20} /></button>
         </div>
-        <div className="line-clamp-2 border-b border-slate-100 px-4 py-2 text-sm text-slate-600"><InlineMath text={prompt} /></div>
+        <div className="border-b border-slate-100">
+          <button onClick={() => setQOpen((o) => !o)} aria-expanded={qOpen} className="flex w-full items-start gap-2 px-4 py-2 text-left">
+            <span className={`min-w-0 flex-1 text-[13px] leading-snug text-slate-600 ${qOpen ? "" : "truncate"}`}>{qOpen ? null : <span className="font-semibold text-slate-800">Question · </span>}{qOpen ? null : <InlineMath text={prompt.replace(/\n+/g, " ")} />}{qOpen && <span className="font-semibold text-slate-800">Question</span>}</span>
+            <ChevronDown size={16} className={`mt-0.5 shrink-0 text-slate-400 transition ${qOpen ? "rotate-180" : ""}`} />
+          </button>
+          {qOpen && <div className="max-h-[38vh] overflow-y-auto px-4 pb-2.5 text-[13px] leading-relaxed text-slate-700">{prompt.split("\n").map((ln, i) => <p key={i}><InlineMath text={ln} /></p>)}</div>}
+        </div>
         {phone ? (
           /* phone: no split, small type; the graph is pinned and each finished step folds to one line */
           <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} />
