@@ -330,7 +330,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
             <div className="lg:flex lg:min-h-0 lg:flex-1 lg:items-stretch lg:gap-6">
               <div className="relative min-w-0 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
                 <div className="absolute right-0 top-0"><ProjectButton onClick={() => setProjected(true)} /></div>
-                <QuestionText prompt={problem.prompt} size={showFigure ? "text-base sm:text-lg lg:text-xl xl:text-2xl" : "text-base sm:text-lg lg:text-2xl xl:text-3xl"} compact={showFigure} flat />
+                <QuestionText prompt={problem.prompt} size={showFigure ? "text-base sm:text-lg lg:text-xl xl:text-2xl" : "text-base sm:text-lg lg:text-xl xl:text-2xl"} compact={showFigure} flat />
                 {studioExtra && <div className="mt-4">{studioExtra}</div>}
               </div>
               {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}

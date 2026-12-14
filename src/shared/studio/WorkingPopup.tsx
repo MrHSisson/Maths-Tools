@@ -4,7 +4,7 @@ import type { DecisionProblem, SolveStep } from "../decision/types";
 import { InlineMath } from "../components/MathRenderer";
 import { useLayoutMode, usePhoneDevice } from "../layoutMode";
 import { Figure } from "./figure";
-import type { CSSProperties } from "react";
+
 import QuestionText from "../decision/QuestionText";
 import { GxGraphOnly } from "../decision/GxWorking";
 import { MechPinned } from "../mechanics/MechWorking";
@@ -79,10 +79,8 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
               ? <div className="relative h-[42%] shrink-0 border-b border-slate-100 bg-slate-50/60 p-2 lg:h-auto lg:w-[46%] lg:border-b-0 lg:border-r">
                   <div className="absolute inset-2">{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : problem.mech ? <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:w-full"><MechPinned data={problem.mech} view={figStep.mechView} /></div> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
                 </div>
-              : <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:min-w-0 lg:flex-1 lg:border-b-0 lg:border-r" style={{ "--working-scale": 0.74 } as CSSProperties}>
-                  <Figure problem={problem} shown={shown} step={figStep} height={420} fill />
-                </div>)}
-            <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${diagram ? "" : "lg:w-[360px] lg:flex-none xl:w-[400px]"}`}>
+              : null)}
+            <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${diagram ? "" : "mx-auto max-w-4xl"}`}>
               {/* the same open page as on a phone, enlarged for projection */}
               <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} open scale={1.1} />
             </div>
@@ -96,7 +94,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
             </div>
           </div>
         )}
-        <div className="flex items-center justify-between gap-3 border-t border-slate-200 px-4 py-3 sm:pr-20">
+        <div className="flex items-center justify-between gap-3 border-t border-slate-200 px-4 py-3">
           <button onClick={() => setAt(Math.max(0, reach - 1))} disabled={reach === 0} className="h-10 rounded-full px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 disabled:opacity-30">‹ Back</button>
           <span className="text-xs font-semibold text-slate-400">Step {reach + 1} of {beats}</span>
           <button onClick={() => (reach >= beats - 1 ? onClose() : setAt(reach + 1))} className="h-10 rounded-full bg-indigo-600 px-5 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700">{reach >= beats - 1 ? "Done" : "Next step ›"}</button>

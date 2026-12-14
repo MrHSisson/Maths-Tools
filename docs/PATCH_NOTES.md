@@ -60,6 +60,7 @@ Notes: Maths Tools — Build Log (agent:claude-code)
 - The enlarged question scales its diagram to the space (a long thin picture goes full width under the words), and a new question opens large by default on a laptop or tablet; a tick in the enlarged view switches that off (remembered on the device).
 - Hub chapter pages go back to a single scrolling column (only the hub front page is fitted to the screen); the question card's enlarge button is back in the question's top corner; Show the working floats bottom left; the "open each new question large" tick moved into the … menu; the enlarged question carries Show the working and Reveal answer.
 - Question Options apply straight away (no Done button; a change to the numbers gives a new question at once) and the (i) is smaller. The laptop working pop-up's text is smaller and its top question strip is replaced by a Question button that shows it as a pop-up.
+- Working pop-up on a laptop: a tool with no diagram (Simplex, Formulating) shows its working as one open page in the middle, not the same thing twice; Next step sits in the corner again; the question text on the card is smaller.
 
 ## 2026-12-13 — Studio Lab: a fresh template for exam questions, outside the Decision shell
 
