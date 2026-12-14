@@ -105,6 +105,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const wSteps = every ? steps : folded;
   const answerText = problem.answer?.text ?? "";
   const qs = config.questionStage;
+  const showFigure = (!qs?.figure || !qs.hasFigure || qs.hasFigure(problem)) && (!qs?.figureInStudio || qs.figureInStudio(problem));
 
   // ── header pieces (shared by the laptop and phone arrangements)
   const backBtn = <button onClick={() => show(null, level, {}, null)} aria-label="Back to the topics" title="Back to the topics" className="flex h-9 w-9 items-center justify-center gap-1 rounded-full text-xl leading-none text-slate-500 hover:bg-slate-100 hover:text-slate-800 lg:w-auto lg:px-3">‹<span className="hidden text-sm font-medium lg:inline">Topics</span></button>;
@@ -139,21 +140,21 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const activeTab = tabbed ? (tabPicked && tabsPresent.includes(tabPicked) ? tabPicked : tabsPresent[0]) : null;
   const sheet = optsOpen && (
     <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/40" onClick={() => setOptsOpen(false)}>
-      <div role="dialog" aria-modal="true" aria-label="Customise the question" onClick={(e) => e.stopPropagation()} className="flex h-full w-full flex-col bg-slate-50 sm:max-w-md sm:shadow-2xl">
+      <div role="dialog" aria-modal="true" aria-label="Customise the question" onClick={(e) => e.stopPropagation()} className="flex h-full w-full flex-col bg-slate-50 sm:max-w-sm sm:shadow-2xl">
         <div className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
           <div><div className="text-base font-semibold">Question options</div><div className="text-xs text-slate-500">{tool.label}{levelCount > 1 ? ` · Level ${level}` : ""}</div></div>
           <button onClick={() => setOptsOpen(false)} aria-label="Close" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={20} /></button>
         </div>
-        <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-4 [&_button[aria-pressed=true]]:!border-indigo-600 [&_button[aria-pressed=true]]:!bg-indigo-600 [&_button[aria-selected=true]]:!bg-indigo-600 [&_button]:min-h-10">
+        <div className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto px-3 py-3 [&_button[aria-pressed=true]]:!border-indigo-600 [&_button[aria-pressed=true]]:!bg-indigo-600 [&_button[aria-selected=true]]:!bg-indigo-600 [&_button]:!min-h-8 [&_button]:!px-2.5 [&_button]:!py-1.5 [&_button]:!text-xs [&_button]:!basis-auto [&_button]:!max-w-none [&_div.justify-center]:!justify-start">
           {tabbed && <QOTabs tabs={tabsPresent} active={activeTab} onPick={setTabPicked} />}
           {offered.filter((o) => !activeTab || (o.tab ?? "questions") === activeTab).map((o) => {
             const on = values[o.key].split(",");
             return (
-              <div key={o.key} className="rounded-2xl border border-slate-300 bg-white p-4">
-                <div className="mb-3 flex items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">{o.label}</span>
+              <div key={o.key} className="rounded-xl border border-slate-200 bg-white p-3">
+                <div className="mb-2 flex items-center gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">{o.label}</span>
                   {o.multi && <span className="text-[11px] text-slate-400">choose any</span>}
-                  {o.info && <button onClick={() => setInfoFor(infoFor === o.key ? null : o.key)} aria-label={`About ${o.label}`} aria-expanded={infoFor === o.key} className="flex h-5 w-5 !min-h-0 items-center justify-center rounded-full text-[11px] font-bold text-slate-400 ring-1 ring-slate-300 hover:text-slate-600">i</button>}
+                  {o.info && <button onClick={() => setInfoFor(infoFor === o.key ? null : o.key)} aria-label={`About ${o.label}`} aria-expanded={infoFor === o.key} className="flex !h-5 !w-5 !min-h-0 !px-0 !py-0 items-center justify-center rounded-full !text-[11px] font-bold text-slate-400 ring-1 ring-slate-300 hover:text-slate-600">i</button>}
                   {o.displayOnly && <span className="ml-auto text-[11px] text-slate-400">changes this question</span>}
                 </div>
                 {infoFor === o.key && o.info && <p className="mb-3 text-xs leading-snug text-slate-500">{o.info}</p>}
@@ -175,7 +176,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
       <main className="mx-auto max-w-5xl px-4 pt-3 pb-28">
         {/* one header card, balanced: laptop = title on the left, the level in the middle, the options on the right; phone = a centred title between back and more, then the level full width. The level's meaning is behind the (i), never written under the title. */}
         <header className="rounded-2xl bg-white px-3 py-2.5 shadow-md ring-1 ring-slate-200 sm:px-4">
-          <div className="hidden items-center gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+          <div className="hidden items-center gap-4 lg:grid lg:grid-cols-[1.35fr_auto_1fr]">
             <div className="flex min-w-0 items-center gap-3">
               {backBtn}
               <div className="min-w-0">{titleBlock("text-left")}</div>
@@ -205,7 +206,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
               <div className="lg:flex lg:items-start lg:gap-6">
               <div className="min-w-0 lg:flex-1"><QuestionText prompt={problem.prompt} size="text-base sm:text-lg" compact /></div>
               {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}
-              {(!qs?.figure || !qs.hasFigure || qs.hasFigure(problem)) && <FigurePanel className="lg:mt-9 lg:w-[42%] lg:shrink-0">{qs?.figure ? <div style={{ zoom: 0.8 }}>{qs.figure(problem)}</div> : <Figure problem={problem} shown={shown} step={undefined} />}</FigurePanel>}
+              {showFigure && <FigurePanel className="lg:mt-9 lg:w-[42%] lg:shrink-0">{qs?.figure ? <div style={{ zoom: 0.8 }}>{qs.figure(problem)}</div> : <Figure problem={problem} shown={shown} step={undefined} />}</FigurePanel>}
               </div>
             </section>
             <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -218,7 +219,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
       </main>
 
       {projected && <ProjectCard label={tool.label} prompt={problem.prompt} onClose={() => setProjected(false)}
-        figure={(!qs?.figure || !qs.hasFigure || qs.hasFigure(problem)) ? (qs?.figure ? qs.figure(problem) : <Figure problem={problem} shown={shown} step={undefined} />) : undefined} />}
+        figure={showFigure ? (qs?.figure ? qs.figure(problem) : <Figure problem={problem} shown={shown} step={undefined} />) : undefined} />}
 
       {sheet}
 

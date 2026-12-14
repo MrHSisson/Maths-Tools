@@ -213,7 +213,7 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
               {parts.map((q, i) => (
                 <button key={i} onClick={() => setSel(i)} aria-pressed={sel === i}
                   className={`inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-semibold ring-1 transition ${sel === i ? "bg-indigo-600 text-white ring-indigo-600 shadow" : "bg-white text-slate-700 ring-slate-300 hover:bg-slate-50"}`}>
-                  {open[i] && <Check size={14} />}{q.label}<span className={`text-xs font-medium ${sel === i ? "text-indigo-100" : "text-slate-400"}`}>{q.marks}</span>
+                  {open[i] && <Check size={14} />}{q.label}
                 </button>
               ))}
               <button onClick={() => { setOpen(parts.map(() => !allOpen)); setWorking({}); }} className="ml-auto text-xs font-semibold text-indigo-700 hover:underline">{allOpen ? "Hide all" : "Reveal all"}</button>

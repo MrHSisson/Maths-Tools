@@ -59,7 +59,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
               ? <div className="relative h-[42%] shrink-0 border-b border-slate-100 bg-slate-50/60 p-2 lg:h-auto lg:w-[46%] lg:border-b-0 lg:border-r">
                   <div className="absolute inset-2">{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
                 </div>
-              : <div className="min-h-0 max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:min-w-0 lg:flex-1 lg:border-b-0 lg:border-r" style={{ "--working-scale": 0.74 } as CSSProperties}>
+              : <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:min-w-0 lg:flex-1 lg:border-b-0 lg:border-r" style={{ "--working-scale": 0.74 } as CSSProperties}>
                   <Figure problem={problem} shown={shown} step={figStep} height={420} fill />
                 </div>)}
             <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${diagram ? "" : "lg:w-[360px] lg:flex-none xl:w-[400px]"}`}>

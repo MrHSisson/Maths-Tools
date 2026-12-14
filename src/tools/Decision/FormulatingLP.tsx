@@ -151,7 +151,7 @@ export const formulatingProps: DecisionShellProps = {
     levelInfo: true,
     hideMatrix: true,
     skillSheet: true,
-    questionStage: { hasFigure: (p) => !!p.lp && (p.lp.info.kind !== "problem" || !!p.lp.info.showTable), figure: (p) => <LpStageFigure p={p} /> },
+    questionStage: { hasFigure: (p) => !!p.lp && (p.lp.info.kind !== "problem" || !!p.lp.info.showTable), figureInStudio: (p) => !!p.lp && p.lp.info.kind === "problem" && !!p.lp.info.showTable, figure: (p) => <LpStageFigure p={p} /> },
     noSandbox: true,
     levelLabels: {
       constraint: ["Resource use and direct comparisons", "Percentages, ratios, shares, and decimal or fractional amounts", "Blends, and either-or limits worked out from the capacity"],

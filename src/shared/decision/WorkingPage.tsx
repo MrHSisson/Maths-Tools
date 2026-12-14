@@ -16,6 +16,8 @@ export default function WorkingPage({ children, watch, heading = "Your working",
   useEffect(() => {
     const b = box.current;
     if (!b) return;
+    // the Studio working pop-up always follows the end of the page, whatever the step added
+    if (b.closest("[data-working-bottom]")) { b.scrollTo({ top: b.scrollHeight, behavior: "smooth" }); return; }
     const first = b.querySelector<HTMLElement>("[data-newest]")?.firstElementChild as HTMLElement | null | undefined;
     if (!first) { b.scrollTo({ top: 0 }); return; }
     // keep the top of the new work in view, with a little of what came before it above
