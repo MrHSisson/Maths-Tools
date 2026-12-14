@@ -254,7 +254,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
           <div><div className="text-base font-semibold">Question options</div><div className="text-xs text-slate-500">{tool.label}{levelCount > 1 ? ` · Level ${level}` : ""}</div></div>
           <button onClick={() => setOptsOpen(false)} aria-label="Close" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={20} /></button>
         </div>
-        <div className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto px-3 py-3 [&_button[aria-pressed=true]]:!border-indigo-600 [&_button[aria-pressed=true]]:!bg-indigo-600 [&_button[aria-selected=true]]:!bg-indigo-600 sm:[&_button[aria-pressed]]:!min-h-8 sm:[&_button[aria-pressed]]:!px-2.5 sm:[&_button[aria-pressed]]:!py-1.5 sm:[&_button[aria-pressed]]:!text-xs sm:[&_button[aria-pressed]]:!basis-auto sm:[&_button[aria-pressed]]:!max-w-none sm:[&_div.justify-center]:!justify-start">
+        <div className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto px-3 py-3 [&_button[aria-pressed=true]]:!border-indigo-600 [&_button[aria-pressed=true]]:!bg-indigo-600 [&_button[aria-selected=true]]:!bg-indigo-600 sm:[&_button[aria-pressed]]:!min-h-8 sm:[&_button[aria-pressed]]:!px-2.5 sm:[&_button[aria-pressed]]:!py-1.5 sm:[&_button[aria-pressed]]:!text-xs">
           {tabbed && <QOTabs tabs={tabsPresent} active={activeTab} onPick={setTabPicked} />}
           {offered.filter((o) => !activeTab || (o.tab ?? "questions") === activeTab).map((o) => {
             const on = values[o.key].split(",");
@@ -264,7 +264,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">{o.label}</span>
                   {o.multi && <span className="text-[11px] text-slate-400">choose any</span>}
                   {o.info && <button onClick={() => setInfoFor(infoFor === o.key ? null : o.key)} aria-label={`About ${o.label}`} aria-expanded={infoFor === o.key} className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full !text-[11px] font-bold text-slate-400 ring-1 ring-slate-300 hover:text-slate-600">i</button>}
-                  {o.displayOnly && <span className="ml-auto text-[11px] text-slate-400">changes this question</span>}
+                  {o.displayOnly && <span className="text-[11px] text-slate-400">· changes this question</span>}
                 </div>
                 {infoFor === o.key && o.info && <p className="mb-3 text-xs leading-snug text-slate-500">{o.info}</p>}
                 <OptionGrid items={levelOption(o, level).choices.map((c) => { const off = !!c.disabledWhen && holds(c.disabledWhen, values); return { ...c, active: on.includes(c.value) && !off, disabled: off }; })} onPress={(v) => pick(o, v)} />
@@ -318,12 +318,17 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
               {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}
               {showFigure && <FigurePanel className="lg:mt-9 lg:w-[42%] lg:shrink-0">{stageFig && qs?.figure ? <div style={{ zoom: 0.8 }}>{qs.figure(problem)}</div> : canvasFigure}</FigurePanel>}
               </div>
+              {answer && answerText && (
+                <div className="-mx-5 -mb-5 mt-5 rounded-b-2xl border-t border-indigo-100 bg-indigo-50/70 px-5 py-4">
+                  <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-indigo-500">Answer</div>
+                  <div className="text-base leading-relaxed">{answerText.split("\n").map((ln, i) => <div key={i}><InlineMath text={ln} /></div>)}</div>
+                </div>
+              )}
             </section>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <button onClick={() => setWorking(true)} className="inline-flex h-9 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700"><ListOrdered size={16} /> Show the working</button>
               {answerText && <button onClick={() => setAnswer((a) => !a)} aria-expanded={answer} className="inline-flex h-9 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50">{answer ? <EyeOff size={16} /> : <Eye size={16} />} {answer ? "Hide answer" : "Reveal answer"}</button>}
             </div>
-            {answer && answerText && <section className="mt-3 rounded-2xl bg-indigo-50/70 p-4 text-base leading-relaxed ring-1 ring-indigo-200">{answerText.split("\n").map((ln, i) => <div key={i}><InlineMath text={ln} /></div>)}</section>}
           </div>
         </div>
       </main>

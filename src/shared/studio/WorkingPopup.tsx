@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, X } from "lucide-react";
 import type { DecisionProblem, SolveStep } from "../decision/types";
 import StepCascade from "../decision/StepCascade";
@@ -30,6 +30,9 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
   const reach = Math.min(at, Math.max(0, beats - 1));
   const step = Math.min(reach, Math.max(0, steps.length - 1));
   const figStep = steps[step];
+  // the question folds away by itself once the steps begin (the room goes to the working); opening or closing it by hand then stays as chosen
+  const qTouched = useRef(false);
+  useEffect(() => { if (step > 0 && !qTouched.current) setQOpen(false); }, [step]);
   // ← / → (or Space) step through the working, Home and End go to the first step and the last; Esc closes it
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -80,7 +83,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
             <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${diagram ? "" : "lg:w-[360px] lg:flex-none xl:w-[400px]"}`}>
               {/* the question stays in view above the steps: whole, foldable, never a strip across the top */}
               <div className="shrink-0 border-b border-slate-200 bg-slate-50">
-                <button onClick={() => setQOpen((o) => !o)} aria-expanded={qOpen} className="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left">
+                <button onClick={() => { qTouched.current = true; setQOpen((o) => !o); }} aria-expanded={qOpen} className="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Question</span>
                   <ChevronDown size={14} className={`text-slate-400 transition ${qOpen ? "rotate-180" : ""}`} />
                 </button>
