@@ -101,10 +101,10 @@ export default function QuestionText({ prompt, size = "text-xl xl:text-2xl", com
         </div>
       )}
       {q.ineq && (
-        <>
+        <div className={`flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50 ${compact ? "px-3 py-2" : "px-4 py-3"}`}>
           <p className="font-semibold text-slate-900"><InlineMath text={q.ineq.lead} /></p>
-          <div className={`rounded-xl border border-slate-200 bg-slate-50 ${compact ? "px-3 py-2" : "px-4 py-3"} self-start`}><Constraints lines={q.ineq.constraints} size="" /></div>
-        </>
+          <div className="w-fit max-w-full overflow-x-auto pl-1"><Constraints lines={q.ineq.constraints} size="" /></div>
+        </div>
       )}
       {q.paragraphs.map((p, i) => <p key={i} className="font-medium text-slate-800"><InlineMath text={p.join(" ")} /></p>)}
       {q.task.length > 0 && <p className="font-semibold text-slate-900"><InlineMath text={q.task.join(" ")} /></p>}
