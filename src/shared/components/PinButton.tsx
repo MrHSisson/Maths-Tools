@@ -1,11 +1,17 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Check, ChevronDown, Pencil, Pin, Plus, Printer, Trash2, X } from "lucide-react";
+import { Bookmark, Check, ChevronDown, Pencil, Pin, Plus, Printer, Trash2, X } from "lucide-react";
 import type { QuestionKeeperMenu } from "../questionKeeper";
 import { useLayoutMode } from "../layoutMode";
 
 /** The saved-questions control (toolbar; phone: the bottom bar). The main half saves / unsaves the question on screen (filled while it is
  *  saved; disabled when the list is full or the question cannot be saved). The attached chevron opens one panel: save, printing the saved
  *  questions (where the shell can), and the saved and recent questions to go back to. */
+/** a question's label: its first line, and (after a line break) what tells it from the others, quieter underneath */
+const Label = ({ text }: { text: string }) => {
+  const [a, b] = text.split("\n");
+  return <><span className="block truncate text-sm text-gray-700">{a}</span>{b && <span className="block truncate text-xs text-gray-400">{b}</span>}</>;
+};
+
 export function PinButton({ keeper, size = "bar", studio = false }: { keeper?: QuestionKeeperMenu; size?: "bar" | "phone"; /** the Studio look: a round pill in the indigo of the Studio pages */ studio?: boolean }) {
   const [open, setOpen] = useState(false);
   // on a phone or a tablet the controls are touch targets (40px); the panel opens towards the side that has room, so it never runs off the screen
@@ -52,6 +58,12 @@ export function PinButton({ keeper, size = "bar", studio = false }: { keeper?: Q
   const field = touch ? "h-10" : "h-8";
   return (
     <div ref={wrap} className="relative shrink-0" data-saved-split>
+      {studio ? (
+        <button onClick={() => setOpen((o) => !o)} aria-label="Saved questions" aria-expanded={open} title="Saved and recent questions"
+          className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold ring-1 ${keeper.pins.length > 0 ? "bg-indigo-50 text-indigo-700 ring-indigo-200 hover:bg-indigo-100" : "bg-white text-slate-700 ring-slate-300 hover:bg-slate-50"}`}>
+          <Bookmark size={16} fill={isPinned ? "currentColor" : "none"} /><span className="hidden sm:inline">Saved</span>{keeper.pins.length > 0 && <span>{keeper.pins.length}</span>}
+        </button>
+      ) : (
       <div className={`flex overflow-hidden ${studio ? "h-9 rounded-full ring-1 ring-slate-300" : `rounded-xl border border-slate-200 ${phone ? "h-12" : "h-10"}`}`}>
         <button onClick={keeper.onPin} disabled={!canPin} aria-label={title} aria-pressed={isPinned} title={title}
           className={`flex items-center justify-center disabled:opacity-40 ${tone} ${phone ? "w-11" : studio ? "w-9" : "w-9 xl:w-10"}`}>
@@ -62,14 +74,15 @@ export function PinButton({ keeper, size = "bar", studio = false }: { keeper?: Q
           <ChevronDown size={14} style={{ transition: "transform 0.15s", transform: open ? "rotate(180deg)" : "rotate(0)" }} />
         </button>
       </div>
-      {keeper.saved && keeper.pins.length > 0 && <span className="pointer-events-none absolute -top-1.5 -right-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-white bg-emerald-600 px-1 text-[11px] font-bold text-white">{keeper.pins.length}</span>}
+      )}
+      {!studio && keeper.saved && keeper.pins.length > 0 && <span className="pointer-events-none absolute -top-1.5 -right-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-white bg-emerald-600 px-1 text-[11px] font-bold text-white">{keeper.pins.length}</span>}
       {keeper.notice && <div role="status" className="fixed bottom-24 left-1/2 z-[500] w-[min(26rem,90vw)] -translate-x-1/2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-lift">{keeper.notice}</div>}
       {open && (
         <div className={`z-50 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lift ${phone
           // phone-width screens: across the screen just above the bottom bar; wider screens: above the control
           ? `fixed inset-x-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] sm:absolute sm:inset-x-auto sm:bottom-full sm:mb-1.5 sm:w-80 ${alignLeft ? "sm:left-0" : "sm:right-0"}`
           : `absolute top-full mt-1.5 w-72 max-w-[86vw] ${alignLeft ? "left-0" : "right-0"}`}`}>
-          {lists && (!studio || lists.length > 1 || naming) && (
+          {lists && (
             <div className="border-b border-gray-100 px-3 py-2">
               <div className="flex items-center gap-1.5">
                 <select value={keeper.currentListId} onChange={(e) => keeper.onSelectList?.(e.target.value)} aria-label="Saved list"
@@ -90,14 +103,14 @@ export function PinButton({ keeper, size = "bar", studio = false }: { keeper?: Q
               )}
             </div>
           )}
-          {!studio && (
-            <button className={row} onClick={() => { keeper.onPin(); setOpen(false); }} disabled={!canPin}>
-              <Pin size={16} className="shrink-0" fill={isPinned ? "currentColor" : "none"} />{isPinned ? "Remove from this list" : canPin ? `Save to ${keeper.currentListName ?? "saved"}` : `List full (${keeper.maxPins}): remove one first`}
+          {(
+            <button className={`${row} ${studio ? "font-semibold text-indigo-700" : ""}`} onClick={() => { keeper.onPin(); if (!studio) setOpen(false); }} disabled={!canPin}>
+              {studio ? <Bookmark size={16} className="shrink-0" fill={isPinned ? "currentColor" : "none"} /> : <Pin size={16} className="shrink-0" fill={isPinned ? "currentColor" : "none"} />}{isPinned ? (studio ? "Saved: tap to remove" : "Remove from this list") : canPin ? (studio ? "Save this question" : `Save to ${keeper.currentListName ?? "saved"}`) : `List full (${keeper.maxPins}): remove one first`}
             </button>
           )}
           {basket && (studio ? keeper.pins.length > 0 : true) && (
             <button className={row} onClick={() => { basket.onOpen(); setOpen(false); }}>
-              <Printer size={16} className="shrink-0" />{studio ? `Print saved (${basket.count})` : `Print saved questions (${basket.count})…`}
+              <Printer size={16} className="shrink-0" />{studio ? `Print saved questions (${basket.count})` : `Print saved questions (${basket.count})…`}
             </button>
           )}
           <div className="border-t border-gray-100">
@@ -106,14 +119,14 @@ export function PinButton({ keeper, size = "bar", studio = false }: { keeper?: Q
             {!studio && keeper.pins.length === 0 && <div className="px-4 pb-2 text-xs text-gray-400">Nothing in this list yet: save a question to come back to it.</div>}
             {keeper.pins.map((h) => (
               <div key={h.id} className={`flex items-center ${h.id === keeper.currentId ? (studio ? "bg-indigo-50" : "bg-blue-50") : ""}`}>
-                <button onClick={() => go(h.id)} title={h.label} className={`min-w-0 flex-1 truncate px-4 text-left text-sm text-gray-700 hover:bg-gray-50 ${touch ? "py-3" : "py-2"}`}>{h.label}</button>
+                <button onClick={() => go(h.id)} title={h.label} className={`min-w-0 flex-1 px-4 text-left hover:bg-gray-50 ${touch ? "py-3" : "py-2"}`}><Label text={h.label} /></button>
                 <button onClick={() => keeper.onUnpin(h.id)} aria-label="Remove from saved" className={`flex shrink-0 items-center justify-center text-gray-400 hover:text-gray-700 ${touch ? "h-10 w-10" : "h-9 w-9"}`}><X size={15} /></button>
               </div>
             ))}
             {(!studio || keeper.history.length > 0) && <div className={head}>Recent</div>}
             {!studio && keeper.history.length === 0 && <div className="px-4 pb-2 text-xs text-gray-400">Questions you move on from appear here.</div>}
             {keeper.history.map((h) => (
-              <button key={h.id} onClick={() => go(h.id)} title={h.label} className={`block w-full truncate px-4 text-left text-sm text-gray-700 hover:bg-gray-50 ${touch ? "py-3" : "py-2"}`}>{h.label}</button>
+              <button key={h.id} onClick={() => go(h.id)} title={h.label} className={`block w-full px-4 text-left hover:bg-gray-50 ${touch ? "py-3" : "py-2"}`}><Label text={h.label} /></button>
             ))}
           </div>
         </div>

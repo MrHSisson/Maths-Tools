@@ -37,7 +37,12 @@ import WorkingPopup from "./WorkingPopup";
 type Chosen = Record<string, string>;
 let problemCount = 0;
 const NONE = {} as DecisionProblem;
-const sentenceOf = (p: DecisionProblem): string => { const t = (p.exam ? p.exam.intro : p.prompt).replace(/\$/g, "").split(/(?<=[.?!])\s+/); return t[0].trim(); };
+const sentenceOf = (p: DecisionProblem): string => {
+  const t = (p.exam ? p.exam.intro : p.prompt).replace(/\$/g, "").split(/(?<=[.?!])\s+/).map((x) => x.trim()).filter(Boolean);
+  // the opening line, then the sentences with the numbers in them (not "Let x be…", not the instruction at the end)
+  const rest = t.slice(1, -1).filter((x) => !/^Let /.test(x)).join(" ");
+  return rest ? `${t[0]}\n${rest}` : t[0] ?? "";
+};
 const seedOf = (p: DecisionProblem): number | undefined => { const s = extras(p)._seed; return typeof s === "number" ? s : undefined; };
 
 export default function StudioSkill({ generate, solve, renderCanvas, config, condense }: DecisionShellProps & { condense?: (steps: SolveStep[], problem: DecisionProblem, subTool: string) => SolveStep[] }) {
