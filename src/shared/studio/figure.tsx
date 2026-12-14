@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { DecisionProblem, SolveStep } from "../decision/types";
 
 // ── The figure, at a readable size ──────────────────────────────────────────────────────────────
-export function Figure({ problem, shown, step, height = 380, fill }: { problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; step: SolveStep | undefined; height?: number; fill?: boolean }) {
+export function Figure({ problem, shown, step, height = 380, fill }: { problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; step: SolveStep | undefined; height?: number | string; fill?: boolean }) {
   // `fill`: the working pop-up. Written working (formulation, simplex) is laid out to fill a box, so it needs one with a height of its own; a graph sizes itself.
   if (fill && !problem.gx) return <div className="relative h-[320px] w-full lg:h-full lg:min-h-[320px] max-lg:h-full max-lg:min-h-[320px]">{shown(step)}</div>;
   if (problem.lp || problem.sx) return <div className="relative">{shown(step)}</div>;

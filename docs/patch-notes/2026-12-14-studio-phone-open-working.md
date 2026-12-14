@@ -17,5 +17,7 @@ Strand: Maths
 
 - **Round of fixes:** the Studio "Topics" button goes back to the hub page the student came from (history back, else the tool's hub) instead of the tool's own topic menu; the hub's four section tabs share the width evenly on every screen; the full-screen question card gives a question with no picture the whole card (it was capped at 42% and clipped); the ink opener is a slim tab fixed to the right edge on every screen (no round button).
 
+- **Studio question page, round 3:** the "Still in development" banner is off the Studio pages; the New question button sits at the right edge; Reveal answer opens a small pop-up (Esc or × closes) instead of a strip on the card; on a laptop the page no longer scrolls: the figure and the question column are capped to a share of the screen height (graph and tables 46vh, mechanics 32vh, question text 56vh), so the card hugs its content and nothing runs off the bottom (checked at 1366×768, 1920×1080 and 1024×768); `QuestionText` has a `flat` option (no grey box round the maths) used on every Studio page, so words and maths sit on the card the same way; the enlarged question uses one type scale (a normal question one size, a long one a notch smaller) for both layouts.
+
 Agent: Claude Code
 Notes: Maths Tools — Build Log (agent:claude-code)
