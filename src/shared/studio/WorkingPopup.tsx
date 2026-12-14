@@ -30,6 +30,21 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
   const reach = Math.min(at, Math.max(0, beats - 1));
   const step = Math.min(reach, Math.max(0, steps.length - 1));
   const figStep = steps[step];
+  // ← / → (or Space) step through the working, Home and End go to the first step and the last; Esc closes it
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (e.key === "Escape") { onClose(); return; }
+      if (e.ctrlKey || e.metaKey || e.altKey || (t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))) return;
+      const onControl = !!t && /^(BUTTON|A|SUMMARY)$/.test(t.tagName);
+      if (e.key === "ArrowRight" || (e.key === " " && !onControl)) { e.preventDefault(); setAt((i) => Math.min(beats - 1, Math.min(i, beats - 1) + 1)); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); setAt((i) => Math.max(0, Math.min(i, beats - 1) - 1)); }
+      else if (e.key === "Home" && !onControl) setAt(0);
+      else if (e.key === "End" && !onControl) setAt(beats - 1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [beats, onClose]);
   // a tool with a dedicated diagram (a graph, a network, a flow) puts it on the left and the running working on the right; written working (a formulation, a tableau) is the left page and its steps the right
   const diagram = !!(problem.gx || problem.network || problem.flow || problem.cpa || steps.some((x) => x.gxView || x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
   return (

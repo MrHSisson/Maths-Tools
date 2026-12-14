@@ -96,7 +96,7 @@ const useWide = (): boolean => {
 };
 
 // ── The question ───────────────────────────────────────────────────────────────────────────────
-export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condense, onPrint, onShare }: {
+export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condense, onPrint, onShare, practiseHref }: {
   problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; eyebrow: string;
   onNew: () => void; onMenu: () => void;
   /** folds a part's working into its key steps; the pop-up then offers "Every step" to play the full working */
@@ -105,6 +105,8 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
   onPrint?: (what: "both" | "questions" | "answers") => void;
   /** copy a link that rebuilds exactly this question */
   onShare?: () => void;
+  /** where "Practise this" under a part goes (the skill page for that part's skill), or null when there is not one yet */
+  practiseHref?: (target: { subTool: string; options?: Record<string, string> }) => string | null;
 }) {
   const exam = problem.exam!;
   const parts = exam.parts;
@@ -118,6 +120,7 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
   const toggle = (i: number) => { setOpen((o) => o.map((v, k) => (k === i ? !v : v))); setWorking((w) => ({ ...w, [i]: false })); };
   const allOpen = revealed === parts.length;
 
+const practise = (p: ExamPart) => { const h = p.practise && practiseHref ? practiseHref(p.practise) : null; return h ? <a href={h} className="text-xs font-semibold text-indigo-700 hover:underline">Practise this</a> : null; };
   const card = (p: ExamPart, i: number) => {
     const a = A;
     const rawSteps = p.working ?? [];
@@ -160,6 +163,7 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
                     <ListOrdered size={14} /> {working[i] ? "Hide the working" : "Show the working"}
                   </button>
                 )}
+                {practise(p)}
                 {working[i] && wSteps.length > 0 && (
                   <WorkingPopup key={String(every)} problem={problem} shown={shown} title={`Working · part ${p.label.replace(/[()]/g, "")}`} prompt={p.prompt} steps={wSteps} model={hasModel ? p.model : null}
                     onClose={() => setWorking((w) => ({ ...w, [i]: false }))}
@@ -230,6 +234,7 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
                   {open[sel] ? <EyeOff size={16} /> : <Eye size={16} />} {open[sel] ? "Hide answer" : "Reveal answer"}
                 </button>
                 {wSteps.length > 0 && <button onClick={() => setWorking((w) => ({ ...w, [sel]: true }))} className="inline-flex h-9 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"><ListOrdered size={16} /> Show the working</button>}
+                {practise(parts[sel])}
                 {sel < parts.length - 1 && <button onClick={() => setSel(sel + 1)} className="ml-auto text-sm font-semibold text-indigo-700 hover:underline">Next part ›</button>}
               </div>
               {open[sel] && (

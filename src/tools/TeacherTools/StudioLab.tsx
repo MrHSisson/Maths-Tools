@@ -43,6 +43,14 @@ function fromLink(): { topic: string; level: number; problem: DecisionProblem } 
   } catch { return null; }
 }
 
+/** "Practise this" under a part: the Studio skill page for that part's skill. Only Formulating is on Studio so far, so the other skills have no page to go to yet (the button is left out). */
+const practiseHref = (t: { subTool: string; options?: Record<string, string> }): string | null => {
+  if (t.subTool !== "problem") return null;
+  const q = new URLSearchParams({ tool: "problem", level: "1" });
+  for (const [k, v] of Object.entries(t.options ?? {})) q.set(`o_${k}`, v);
+  return `/studio-formulating?${q.toString()}`;
+};
+
 export default function StudioLab() {
   const [start0] = useState(fromLink);
   const [topic, setTopic] = useState<string | null>(start0?.topic ?? null);
@@ -61,7 +69,7 @@ export default function StudioLab() {
   if (!topic || !problem)
     return <StudioMenu eyebrow="Linear programming" title="Exam questions" topics={TOPICS} levels={LEVELS} level={level} onLevel={setLevel} onStart={(t) => show(t, level, fresh(t, level))} onBack={() => { window.location.href = "/"; }} />;
   return (
-    <StudioQuestion key={problem.exam!.id} problem={problem} shown={shown} eyebrow={`${TOPICS.find((t) => t.key === topic)?.label ?? ""} · ${LEVELS[level - 1].label}`}
+    <StudioQuestion practiseHref={practiseHref} key={problem.exam!.id} problem={problem} shown={shown} eyebrow={`${TOPICS.find((t) => t.key === topic)?.label ?? ""} · ${LEVELS[level - 1].label}`}
       condense={condenseLpWorking} onPrint={print} onShare={() => { void navigator.clipboard?.writeText(window.location.href); }}
       onNew={() => show(topic, level, fresh(topic, level))} onMenu={() => show(null, level, null)} />
   );

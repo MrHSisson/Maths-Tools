@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Eye, EyeOff, ListOrdered, RefreshCw, SlidersHorizontal, X } from "lucide-react";
 import type { DecisionProblem, DecisionShellProps, ShellOption, SolveStep } from "../decision/types";
 import { holds, levelOption, offeredAt, optionValue, resolvedOptions } from "../decision/options";
@@ -13,6 +13,9 @@ import { examPrintInputs } from "../decision/examPrintInputs";
 import { savedId } from "../savedLists";
 import type { PrintMode } from "../types";
 import { InlineMath } from "../components/MathRenderer";
+import { InfoModal } from "../components/InfoModal";
+import type { AboutModel } from "../about";
+import type { InfoSection } from "../types";
 import { LevelInfoButton, LevelInfoDialog } from "../components/LevelInfoDialog";
 import { OptionGrid, QOTabs, QO_TABS_ABOVE } from "../components/QOPopovers";
 import type { QOTab } from "../types";
@@ -58,10 +61,12 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
     try {
       const q = new URLSearchParams(window.location.search);
       const sub = q.get("tool") ?? "", lv = Number(q.get("level")), seedRaw = q.get("seed");
-      if (!tools.some((t) => t.key === sub) || !Number.isInteger(lv) || lv < 1 || lv > levelsOf(sub) || seedRaw === null || seedRaw === "" || !Number.isFinite(Number(seedRaw))) return null;
+      // a link with no seed (the exam page's "Practise this") draws a fresh question of that kind; a seed that is there but wrong is stale
+      const noSeed = seedRaw === null;
+      if (!tools.some((t) => t.key === sub) || !Number.isInteger(lv) || lv < 1 || lv > levelsOf(sub) || (!noSeed && (seedRaw === "" || !Number.isFinite(Number(seedRaw))))) return null;
       const chosen: Chosen = {};
       for (const o of groups) { const v = q.get(`o_${o.key}`); if (v && v.split(",").every((x) => o.choices.some((c) => c.value === x))) chosen[o.key] = v; }
-      return { sub, lv, chosen, problem: generateFromSeed(Number(seedRaw), () => generate(lv, ctxOf(sub, lv, chosen))) };
+      return { sub, lv, chosen, problem: noSeed ? generateSeeded(() => generate(lv, ctxOf(sub, lv, chosen))) : generateFromSeed(Number(seedRaw), () => generate(lv, ctxOf(sub, lv, chosen))) };
     } catch { return null; }
   };
   const [start0] = useState(fromLink);
@@ -71,6 +76,13 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const [problem, setProblem] = useState<DecisionProblem | null>(start0?.problem ?? null);
   const [optsOpen, setOptsOpen] = useState(false);   // the Customise sheet
   const [levelInfoOpen, setLevelInfoOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  useEffect(() => {
+    if (!aboutOpen) return;
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") setAboutOpen(false); };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [aboutOpen]);
   const [pending, setPending] = useState(false);     // a choice was made that waits for the next question
   const [infoFor, setInfoFor] = useState<string | null>(null);
   const [tabPicked, setTabPicked] = useState<QOTab | null>(null);
@@ -155,6 +167,21 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const offered = groups.filter((o, i) => groups.findIndex((g) => g.key === o.key) === i && offeredAt(o, level, sub) && levelOption(o, level).choices.length > 0 && holds(o.when, values));
   const levelCount = levelsOf(sub);
 
+  // "About this tool": its purpose, then each question type with what its levels mean and the options that apply to it
+  const aboutModel: AboutModel = {
+    summary: config.purpose ?? "",
+    topics: [],
+    subTools: tools.map((t) => {
+      const n = t.levels ?? config.levels ?? 1;
+      return {
+        key: t.key, name: t.label, purpose: t.blurb ?? "", levels: n > 1 ? labelList(t.key).slice(0, n) : [],
+        options: groups.filter((o, i) => groups.findIndex((g) => g.key === o.key) === i && (!o.forSubTools || o.forSubTools.includes(t.key)))
+          .map((o) => { const list = o.choices.map((c) => (c.sub ? `${c.label} ${c.sub}` : c.label)).join(" · "); return { label: o.label, detail: o.info ?? `${list}.`, ...(o.info ? { choices: list } : {}) }; }),
+      };
+    }),
+  };
+  const aboutSections: InfoSection[] = config.infoSections ?? [];
+
   const change = (o: ShellOption, value: string) => {
     const next = { ...chosen, [o.key]: value };
     // an option that only changes how the SAME question is shown redraws it from its seed; any other waits for the next question (the current one is never thrown away)
@@ -206,6 +233,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const pinBtn = <PinButton keeper={savedUi} studio />;
   const moreMenu = (
     <MoreMenu onShare={() => { void navigator.clipboard?.writeText(window.location.href); }}>
+      <button onClick={() => setAboutOpen(true)} className={menuItem}>About this tool</button>
       {hasBasketPrint(config) && <button onClick={() => printThis("both")} className={menuItem}>Print this question</button>}
     </MoreMenu>
   );
@@ -300,6 +328,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
         figure={showFigure ? (qs?.figure ? qs.figure(problem) : <Figure problem={problem} shown={shown} step={undefined} />) : undefined} />}
 
       {sheet}
+      {aboutOpen && <InfoModal infoSections={aboutSections} title={config.pageTitle} model={aboutModel} current={sub} onClose={() => setAboutOpen(false)} />}
       {basket.ui}
 
       {levelInfoOpen && <LevelInfoDialog title={tool.label} labels={labelList(sub).slice(0, levelCount)} level={level} onClose={() => setLevelInfoOpen(false)} onPickLevel={(i) => { setLevelInfoOpen(false); show(sub, i + 1, {}, freshQuestion(sub, i + 1, {})); }}
