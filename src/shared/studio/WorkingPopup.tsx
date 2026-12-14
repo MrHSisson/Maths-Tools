@@ -5,6 +5,7 @@ import StepCascade from "../decision/StepCascade";
 import { InlineMath } from "../components/MathRenderer";
 import { useLayoutMode, usePhoneDevice } from "../layoutMode";
 import { Figure } from "./figure";
+import type { CSSProperties } from "react";
 import QuestionText from "../decision/QuestionText";
 import PhoneWorking from "./PhoneWorking";
 
@@ -28,6 +29,8 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
   const reach = Math.min(at, Math.max(0, beats - 1));
   const step = Math.min(reach, Math.max(0, steps.length - 1));
   const figStep = steps[step];
+  // a tool with a dedicated diagram (a graph, a network, a flow) puts it on the left and the running working on the right; written working (a formulation, a tableau) is the left page and its steps the right
+  const diagram = !!(problem.gx || problem.network || problem.flow || problem.cpa || steps.some((x) => x.gxView || x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="flex w-full flex-col bg-white sm:h-[96vh] sm:max-w-none sm:rounded-2xl sm:shadow-2xl">
@@ -50,19 +53,23 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
           <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} />
         ) : (
           <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-            {figStep && <div className="max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:w-[62%] lg:border-b-0 lg:border-r"><Figure problem={problem} shown={shown} step={figStep} height={420} fill /></div>}
-            <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+            {figStep && <div className="min-h-0 max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:min-w-0 lg:flex-1 lg:border-b-0 lg:border-r" style={{ "--working-scale": 0.74 } as CSSProperties}>
+              <Figure problem={problem} shown={shown} step={figStep} height={420} fill={!diagram} />
+            </div>}
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col lg:w-[360px] lg:flex-none xl:w-[400px]">
               {/* the question stays in view above the steps: whole, foldable, never a strip across the top */}
               <div className="shrink-0 border-b border-slate-200 bg-slate-50">
-                <button onClick={() => setQOpen((o) => !o)} aria-expanded={qOpen} className="flex w-full items-center justify-between gap-2 px-4 py-2 text-left">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Question</span>
-                  <ChevronDown size={16} className={`text-slate-400 transition ${qOpen ? "rotate-180" : ""}`} />
+                <button onClick={() => setQOpen((o) => !o)} aria-expanded={qOpen} className="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Question</span>
+                  <ChevronDown size={14} className={`text-slate-400 transition ${qOpen ? "rotate-180" : ""}`} />
                 </button>
-                {qOpen && <div className="max-h-[32vh] overflow-y-auto px-4 pb-3"><QuestionText prompt={prompt} size="text-sm" compact /></div>}
+                {qOpen && <div className="max-h-[30vh] overflow-y-auto px-3 pb-2.5"><QuestionText prompt={prompt} size="text-[13px]" compact /></div>}
               </div>
-              <div className="relative min-h-0 flex-1"><div className="absolute inset-0">
-                <StepCascade steps={steps} idx={step} answer={model && reach >= steps.length ? model.join("\n") : null} all={false} big />
-              </div></div>
+              {diagram
+                ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} />
+                : <div className="relative min-h-0 flex-1"><div className="absolute inset-0">
+                    <StepCascade steps={steps} idx={step} answer={model && reach >= steps.length ? model.join("\n") : null} all={false} />
+                  </div></div>}
             </div>
           </div>
         )}

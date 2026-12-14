@@ -19,7 +19,7 @@ import WorkingPopup from "./WorkingPopup";
 
 // one accent for everything: colour is not used to tell the parts apart
 const A = { soft: "bg-indigo-50/70", ring: "ring-indigo-200", text: "text-indigo-700" };
-const PAGE = "min-h-screen bg-gradient-to-b from-slate-200 to-slate-300/60 text-slate-900";
+const PAGE = "min-h-screen bg-gradient-to-b from-slate-100 to-slate-200/70 text-slate-900";
 const viewStep = (view: unknown): SolveStep => ({ caption: "", edgeStates: {}, flowView: view as SolveStep["flowView"] });
 const answerStepOf = (p: ExamPart): SolveStep | undefined => p.stepView ?? (p.view ? viewStep(p.view) : undefined);
 
@@ -47,7 +47,7 @@ export function StudioMenu({ eyebrow, title, topics, levels, level, onLevel, onS
         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {topics.map((t) => (
             <button key={t.key} onClick={() => onStart(t.key)}
-              className="group text-left rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-300 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-100">
+              className="group text-left rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-100">
               <div className="text-lg font-semibold tracking-tight">{t.label}</div>
               <div className="mt-1 text-sm text-slate-500 leading-snug">{t.blurb}</div>
               <div className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-indigo-700">Start <span className="transition group-hover:translate-x-1" aria-hidden>›</span></div>
@@ -126,7 +126,7 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
     const figStep = answerStepOf(p);
     return (
       <li key={i}>
-        <div className={`rounded-2xl bg-white shadow-md shadow-slate-200/70 ring-1 transition ${open[i] ? `${a.ring} shadow-lg shadow-indigo-100/70` : "ring-slate-300"}`}>
+        <div className={`rounded-2xl bg-white shadow-md shadow-slate-200/70 ring-1 transition ${open[i] ? `${a.ring} shadow-lg shadow-indigo-100/70` : "ring-slate-200"}`}>
           <div className="flex items-start gap-3 px-5 pt-4 pb-2.5">
             <span className={`shrink-0 text-sm font-semibold ${open[i] ? a.text : "text-slate-400"} pt-0.5`}>{open[i] ? <Check size={16} /> : p.label}</span>
             <div className="flex-1 min-w-0 text-[17px] leading-relaxed text-slate-900"><InlineMath text={p.prompt} /></div>
@@ -196,7 +196,7 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
         </header>
 
         <main className="mx-auto grid min-h-0 w-full max-w-[1800px] flex-1 grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-4 px-4 pb-4">
-          <section className="relative flex min-h-0 flex-col rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-300">
+          <section className="relative flex min-h-0 flex-col rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200">
             <ProjectButton onClick={() => setProjected(true)} />
             <div className="max-h-[38%] shrink-0 overflow-y-auto pr-10 text-base leading-relaxed text-slate-900">
               {exam.intro.split("\n").map((ln, i) => <p key={i} className={ln.startsWith("$") ? "pl-4" : ""}><InlineMath text={ln} /></p>)}
@@ -218,7 +218,7 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
               <button onClick={() => { setOpen(parts.map(() => !allOpen)); setWorking({}); }} className="ml-auto text-xs font-semibold text-indigo-700 hover:underline">{allOpen ? "Hide all" : "Reveal all"}</button>
             </div>
 
-            <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-300">
+            <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200">
               <div className="flex items-start gap-3">
                 <div className="min-w-0 flex-1 text-xl leading-snug text-slate-900"><InlineMath text={p.prompt} /></div>
                 <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">{p.marks} {p.marks === 1 ? "mark" : "marks"}</span>
@@ -251,10 +251,9 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
           </section>
         </main>
 
-        {projected && <ProjectCard label="Exam question" onClose={() => setProjected(false)}>
-          {exam.intro.split("\n").map((ln, i) => <p key={i} className={`mb-3 ${ln.startsWith("$") ? "pl-4" : ""}`}><InlineMath text={ln} /></p>)}
-          <div className="mt-6"><FigurePanel><Figure problem={problem} shown={shown} step={undefined} /></FigurePanel></div>
-        </ProjectCard>}
+        {projected && <ProjectCard label="Exam question" onClose={() => setProjected(false)} wide={!(problem.lp || problem.sx || problem.gx)}
+          intro={exam.intro.split("\n").map((ln, i) => <p key={i} className={`mb-2 ${ln.startsWith("$") ? "pl-4" : ""}`}><InlineMath text={ln} /></p>)}
+          figure={<Figure problem={problem} shown={shown} step={undefined} />} />}
         {working[sel] && wSteps.length > 0 && (
           <WorkingPopup key={String(every)} problem={problem} shown={shown} title={`Working · part ${p.label.replace(/[()]/g, "")}`} prompt={p.prompt} steps={wSteps} model={hasModel ? p.model : null}
             onClose={() => setWorking((w) => ({ ...w, [sel]: false }))} toggle={canFold ? { every, onToggle: () => setEvery((e) => !e) } : undefined} />
@@ -280,7 +279,7 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
 
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2 [&>*]:min-w-0 items-start">
           {/* the hero: the problem and its figure */}
-          <section className="relative rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-300 lg:sticky lg:top-4">
+          <section className="relative rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200 lg:sticky lg:top-4">
             <ProjectButton onClick={() => setProjected(true)} />
             <div className="text-base leading-relaxed text-slate-900">
               {exam.intro.split("\n").map((ln, i) => <p key={i} className={ln.startsWith("$") ? "pl-4" : ""}><InlineMath text={ln} /></p>)}
@@ -288,10 +287,9 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
             <FigurePanel><Figure problem={problem} shown={shown} step={undefined} /></FigurePanel>
           </section>
 
-          {projected && <ProjectCard label="Exam question" onClose={() => setProjected(false)}>
-            {exam.intro.split("\n").map((ln, i) => <p key={i} className={`mb-3 ${ln.startsWith("$") ? "pl-4" : ""}`}><InlineMath text={ln} /></p>)}
-            <div className="mt-6"><FigurePanel><Figure problem={problem} shown={shown} step={undefined} /></FigurePanel></div>
-          </ProjectCard>}
+          {projected && <ProjectCard label="Exam question" onClose={() => setProjected(false)} wide={!(problem.lp || problem.sx || problem.gx)}
+          intro={exam.intro.split("\n").map((ln, i) => <p key={i} className={`mb-2 ${ln.startsWith("$") ? "pl-4" : ""}`}><InlineMath text={ln} /></p>)}
+          figure={<Figure problem={problem} shown={shown} step={undefined} />} />}
 
           {/* the parts */}
           <section>

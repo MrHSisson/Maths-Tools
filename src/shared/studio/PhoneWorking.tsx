@@ -14,14 +14,14 @@ const rowsOf = (st: SolveStep): LpRow[] => {
   return v && v.fresh ? v.rows.slice(v.rows.length - v.fresh) : [];
 };
 
-export default function PhoneWorking({ problem, steps, idx, answer }: { problem: DecisionProblem; steps: SolveStep[]; idx: number; answer: string[] | null }) {
+export default function PhoneWorking({ problem, steps, idx, answer, pinGraph = true }: { problem: DecisionProblem; steps: SolveStep[]; idx: number; answer: string[] | null; pinGraph?: boolean }) {
   const [opened, setOpened] = useState<Record<number, boolean>>({});
   const endRef = useRef<HTMLDivElement>(null);
   useEffect(() => { endRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [idx, answer]);
   const cur = steps[Math.min(idx, steps.length - 1)];
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      {problem.gx && (
+      {problem.gx && pinGraph && (
         <div className="h-[220px] shrink-0 border-b border-slate-100 bg-slate-50/60"><GxGraphOnly p={problem} step={cur} /></div>
       )}
       <div className="min-h-0 flex-1 overflow-y-auto px-3 py-2">

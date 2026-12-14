@@ -136,7 +136,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
             );
           })}
         </div>
-        <div className="border-t border-slate-200 bg-white p-3">
+        <div className="border-t border-slate-200 bg-white p-3 sm:pr-20">
           {pending && <p className="mb-2 text-center text-xs text-slate-500">These choices change the numbers, so they start with the next question.</p>}
           <button onClick={() => { if (pending) { show(sub, level, chosen, make(sub, level, chosen)); } setOptsOpen(false); }} className="h-11 w-full rounded-full bg-indigo-600 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700">{pending ? "New question with these" : "Done"}</button>
         </div>
@@ -145,10 +145,10 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-200 to-slate-300/60 text-slate-900">
+    <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-200/70 text-slate-900">
       <main className="mx-auto max-w-5xl px-4 pt-4 pb-28">
         <button onClick={() => show(null, level, {}, null)} className="text-xs font-medium text-slate-500 hover:text-slate-800">‹ Topics</button>
-        <header className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-2xl bg-white px-5 py-4 shadow-md ring-1 ring-slate-300">
+        <header className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-2xl bg-white px-5 py-4 shadow-md ring-1 ring-slate-200">
           <div className="min-w-0 flex-1 basis-72">
             <div className="text-xs font-semibold uppercase tracking-widest text-slate-400">{config.pageTitle}</div>
             <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{tool.label}</h1>
@@ -173,11 +173,13 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
 
         <div className="mt-4">
           <div className="min-w-0">
-            <section className="relative rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-300">
+            <section className="relative rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200">
               <ProjectButton onClick={() => setProjected(true)} />
-              <QuestionText prompt={problem.prompt} size="text-base sm:text-lg" compact />
+              <div className="lg:flex lg:items-start lg:gap-6">
+              <div className="min-w-0 lg:flex-1"><QuestionText prompt={problem.prompt} size="text-base sm:text-lg" compact /></div>
               {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}
-              {(!qs?.figure || !qs.hasFigure || qs.hasFigure(problem)) && <FigurePanel>{qs?.figure ? qs.figure(problem) : <Figure problem={problem} shown={shown} step={undefined} />}</FigurePanel>}
+              {(!qs?.figure || !qs.hasFigure || qs.hasFigure(problem)) && <FigurePanel className="lg:mt-9 lg:w-[42%] lg:shrink-0">{qs?.figure ? <div style={{ zoom: 0.8 }}>{qs.figure(problem)}</div> : <Figure problem={problem} shown={shown} step={undefined} />}</FigurePanel>}
+              </div>
             </section>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <button onClick={() => setWorking(true)} className="inline-flex h-9 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700"><ListOrdered size={16} /> Show the working</button>
@@ -188,10 +190,8 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
         </div>
       </main>
 
-      {projected && <ProjectCard label={tool.label} onClose={() => setProjected(false)}>
-        <QuestionText prompt={problem.prompt} size="text-2xl xl:text-3xl" />
-        {(!qs?.figure || !qs.hasFigure || qs.hasFigure(problem)) && <div className="mt-6"><FigurePanel>{qs?.figure ? qs.figure(problem) : <Figure problem={problem} shown={shown} step={undefined} />}</FigurePanel></div>}
-      </ProjectCard>}
+      {projected && <ProjectCard label={tool.label} prompt={problem.prompt} onClose={() => setProjected(false)}
+        figure={(!qs?.figure || !qs.hasFigure || qs.hasFigure(problem)) ? (qs?.figure ? qs.figure(problem) : <Figure problem={problem} shown={shown} step={undefined} />) : undefined} />}
 
       {sheet}
 
