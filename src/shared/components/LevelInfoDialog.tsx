@@ -4,7 +4,7 @@ import { Info, X, ChevronRight, ChevronLeft } from "lucide-react";
 /** The (i) beside the level buttons, and the pop-up it opens: what each level of this sub-tool means, the current one marked.
  *  Tap a level for more: its full description, what can be chosen at that level, and a button to switch to it. Shared by ToolShell and DecisionShell. */
 export const LevelInfoButton = ({ onClick }: { onClick: () => void }) => (
-  <button onClick={onClick} title="What the levels mean" aria-label="What the levels mean" className="w-8 h-8 rounded-full inline-flex items-center justify-center text-slate-400 hover:text-blue-900 hover:bg-slate-100">
+  <button onClick={onClick} title="What the levels mean" aria-label="What the levels mean" className="w-8 h-8 rounded-full inline-flex items-center justify-center text-slate-400 hover:text-indigo-700 hover:bg-slate-100">
     <Info size={18} />
   </button>
 );
@@ -47,7 +47,7 @@ export const LevelInfoDialog = ({ title, labels, level, onClose, optionsAt, onPi
           <>
             <div className="flex flex-col gap-2">
               {labels.map((l, i) => (
-                <button key={i} onClick={() => setOpen(i)} className={`text-left rounded-xl border px-3 py-2 flex items-center gap-2 hover:bg-slate-50 ${i + 1 === level ? "border-blue-900 bg-blue-50" : "border-slate-200"}`}>
+                <button key={i} onClick={() => setOpen(i)} className={`text-left rounded-xl border px-3 py-2 flex items-center gap-2 hover:bg-slate-50 ${i + 1 === level ? "border-indigo-600 bg-blue-50" : "border-slate-200"}`}>
                   <span className="flex-1 min-w-0">
                     <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400">Level {i + 1}{i + 1 === level ? " · now" : ""}</span>
                     <span className="block text-base text-slate-900 leading-snug">{l}</span>
@@ -70,7 +70,7 @@ export const LevelInfoDialog = ({ title, labels, level, onClose, optionsAt, onPi
                     {g.info && <div className="text-sm text-slate-500 leading-snug mb-1.5">{g.info}</div>}
                     <div className="flex flex-wrap gap-1.5">
                       {g.items.map(it => (
-                        <span key={it.label} className={`rounded-full border px-2.5 py-0.5 text-sm ${it.on ? "border-blue-900 bg-blue-50 text-blue-900 font-semibold" : "border-slate-300 text-slate-500"}`}>{it.label}</span>
+                        <span key={it.label} className={`rounded-full border px-2.5 py-0.5 text-sm ${it.on ? "border-indigo-600 bg-blue-50 text-indigo-700 font-semibold" : "border-slate-300 text-slate-500"}`}>{it.label}</span>
                       ))}
                     </div>
                     {g.items.some(it => it.info) && (
@@ -84,7 +84,7 @@ export const LevelInfoDialog = ({ title, labels, level, onClose, optionsAt, onPi
               </div>
             )}
             {onPickLevel && open + 1 !== level && (
-              <button onClick={() => { onPickLevel(open); onClose(); }} className="self-start rounded-xl bg-blue-900 text-white font-semibold px-4 py-2">Switch to Level {open + 1}</button>
+              <button onClick={() => { onPickLevel(open); onClose(); }} className="self-start rounded-xl bg-indigo-600 text-white font-semibold px-4 py-2">Switch to Level {open + 1}</button>
             )}
           </>
         )}

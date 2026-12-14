@@ -91,8 +91,8 @@ export function WhiteboardView(props: WhiteboardViewProps) {
       <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
         <SwapSidesButton />
         <PinButton keeper={keeperOn} />
-        <button onClick={handleNewQuestion} className="px-6 py-2 bg-blue-900 text-white rounded-xl font-semibold text-base hover:bg-blue-800 flex items-center gap-2"><RefreshCw size={18} /> New Question</button>
-        <button onClick={() => setShowWhiteboardAnswer(a => !a)} className="px-6 py-2 bg-blue-900 text-white rounded-xl font-semibold text-base hover:bg-blue-800 flex items-center gap-2"><Eye size={18} /> {showWhiteboardAnswer ? "Hide Answer" : "Show Answer"}</button>
+        <button onClick={handleNewQuestion} className="px-6 py-2 bg-indigo-600 text-white rounded-full shadow shadow-indigo-200 font-semibold text-base hover:bg-indigo-700 flex items-center gap-2"><RefreshCw size={18} /> New Question</button>
+        <button onClick={() => setShowWhiteboardAnswer(a => !a)} className="px-6 py-2 bg-indigo-600 text-white rounded-full shadow shadow-indigo-200 font-semibold text-base hover:bg-indigo-700 flex items-center gap-2"><Eye size={18} /> {showWhiteboardAnswer ? "Hide Answer" : "Show Answer"}</button>
       </div>
     </div>
   );
@@ -170,7 +170,7 @@ export function WhiteboardView(props: WhiteboardViewProps) {
   );
 
   const questionBox = () => (
-    <div className="rounded-xl border border-slate-300 shadow-pane flex items-center justify-center p-8" style={{ position: "relative", width: workingCollapsed ? "auto" : "480px", flex: workingCollapsed ? "1 1 auto" : "0 0 auto", height: "100%", backgroundColor: stepBg }}>
+    <div className="rounded-2xl border border-slate-200 shadow-pane flex items-center justify-center p-8" style={{ position: "relative", width: workingCollapsed ? "auto" : "480px", flex: workingCollapsed ? "1 1 auto" : "0 0 auto", height: "100%", backgroundColor: stepBg }}>
       {qBoxControls}
       {fit(
         <div className="w-full text-center flex flex-col gap-4 items-center">
