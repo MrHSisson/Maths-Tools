@@ -20,7 +20,7 @@ export const DifficultyToggle = ({
         <div key={val} className={fullWidth ? "flex-1" : ""}>
           <button
             onClick={() => onChange(val)}
-            className={`${fullWidth ? "w-full" : ""} px-5 py-1.5 whitespace-nowrap rounded-full font-semibold text-base transition-colors ${
+            className={`${fullWidth ? "w-full" : ""} ${fullWidth ? "px-1 text-sm" : "px-5 text-base"} py-1.5 whitespace-nowrap rounded-full font-semibold transition-colors ${
               value === val ? "bg-indigo-600 text-white shadow-sm" : "text-slate-700 hover:text-slate-900"
             }`}
           >

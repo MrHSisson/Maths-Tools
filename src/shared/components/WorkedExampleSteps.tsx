@@ -664,7 +664,7 @@ export const WorkedExampleSteps = ({
           </div>
         );
       }
-      return compact ? <div className="flex h-full min-h-0 flex-col">{body}{footer}</div> : <div className="p-1">{body}{footer}</div>;
+      return compact ? <div className="flex h-full min-h-0 flex-col"><div className="min-h-0 flex-1 overflow-y-auto">{body}</div>{footer}</div> : <div className="p-1">{body}{footer}</div>;
     }
 
     const single = (

@@ -137,8 +137,8 @@ export function NarrowShell(props: NarrowShellProps) {
 
       <div className="min-h-screen px-3 pt-3 pb-24" style={{ background: "linear-gradient(to bottom, #f1f5f9, #e2e8f0)" }}>
         <div className={`${isTablet ? "max-w-4xl" : "max-w-md"} mx-auto`}>
-          <div className="mb-3 rounded-2xl bg-white shadow-md ring-1 ring-slate-200">
-            <div className="flex items-center gap-1 px-2 pt-2">
+          <div className="mb-4 flex flex-col gap-3 rounded-2xl bg-white px-3 py-3 shadow-md ring-1 ring-slate-200">
+            <div className="flex items-center gap-1">
               <button onClick={() => { window.location.href = "/"; }} aria-label="Back" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-600 active:bg-slate-100"><ChevronLeft size={22} /></button>
               <button onClick={() => setNarrowDrawerOpen(true)} aria-label="Choose topic and mode" className="min-w-0 flex-1 px-1 text-center leading-tight">
                 <span className="block truncate text-[11px] font-semibold uppercase tracking-wider text-slate-400">{eyebrow}</span>
@@ -146,7 +146,7 @@ export function NarrowShell(props: NarrowShellProps) {
               </button>
               {renderMenu(true, true)}
             </div>
-            <div className="flex items-center gap-2 px-2.5 pb-2.5 pt-2">
+            <div className="flex items-center gap-2.5">
               <div className="min-w-0 flex-1">{showLevelToggle && <DifficultyToggle fullWidth value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />}</div>
               {showLevelToggle && levelInfoBtn}
               <button onClick={() => setNarrowDrawerOpen(true)} aria-label="Options" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-indigo-700 ring-1 ring-slate-300 active:bg-slate-50"><SlidersHorizontal size={18} /></button>
@@ -155,7 +155,7 @@ export function NarrowShell(props: NarrowShellProps) {
 
           {mode === "worksheet" ? (
             <>
-              <div className="mb-3 flex flex-wrap items-center gap-2">
+              <div className="mb-4 flex flex-wrap items-center gap-3">
                 <div className="flex h-10 items-center gap-0.5 rounded-full bg-white px-1 shadow-lg ring-1 ring-slate-200">
                   <button onClick={() => setNumQuestions(n => Math.max(1, n - 1))} aria-label="Fewer questions" className="flex h-8 w-8 items-center justify-center text-lg font-semibold text-slate-600">−</button>
                   <span className="w-7 text-center text-sm font-semibold text-slate-800">{numQuestions}</span>
@@ -163,7 +163,7 @@ export function NarrowShell(props: NarrowShellProps) {
                 </div>
                 {worksheet.length > 0 && answerBtn(showWorksheetAnswers, () => setShowWorksheetAnswers(x => !x), ["Show answers", "Hide answers"])}
               </div>
-              <div className={isTablet && !layout.portrait ? "grid grid-cols-2 gap-3" : "flex flex-col gap-2.5"}>
+              <div className={isTablet && !layout.portrait ? "grid grid-cols-2 gap-3" : "flex flex-col gap-3"}>
                 {worksheet.length === 0 && (
                   <div className="rounded-2xl bg-white py-10 text-center text-slate-400 shadow-md ring-1 ring-slate-200">Tap Generate for a set of questions</div>
                 )}
@@ -171,7 +171,7 @@ export function NarrowShell(props: NarrowShellProps) {
                   const revealed = showWorksheetAnswers || narrowRevealed.has(idx);
                   return (
                     <button key={idx} onClick={() => toggleNarrowReveal(idx)}
-                      className="rounded-2xl bg-white p-3.5 text-left shadow-md ring-1 ring-slate-200" style={{ backgroundColor: qBg }}>
+                      className="rounded-2xl bg-white p-5 text-left shadow-md ring-1 ring-slate-200" style={{ backgroundColor: qBg }}>
                       <div className="mb-1 text-xs font-semibold text-slate-400">{idx + 1}</div>
                       {getInstruction() && <div className="mb-1 text-sm font-semibold" style={{ color: "#000" }}>{getInstruction()}</div>}
                       {questionRenderer
@@ -191,10 +191,10 @@ export function NarrowShell(props: NarrowShellProps) {
             </>
           ) : (
             <>
-              <div className="overflow-clip rounded-2xl shadow-md ring-1 ring-slate-200" style={showAnswer ? { height: "calc(100dvh - 17rem - env(safe-area-inset-bottom))", minHeight: "22rem" } : undefined}>
+              <div className="overflow-clip rounded-2xl shadow-md ring-1 ring-slate-200" style={showAnswer ? { height: "calc(100dvh - 17.5rem - env(safe-area-inset-bottom))", minHeight: "22rem" } : undefined}>
                 {renderWorkedExample(true)}
               </div>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
+              <div className="mt-4 flex flex-wrap items-center gap-3">
                 {answerBtn(showAnswer, () => setShowAnswer(x => !x), ["Show answer", "Hide answer"])}
                 <PinButton keeper={keeperOn} size="phone" />
               </div>

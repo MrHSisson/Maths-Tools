@@ -157,8 +157,8 @@ export function WorkedExampleView(props: WorkedExampleViewProps) {
 
   return (
     <div className={compact ? "h-full" : stacked ? undefined : "overflow-y-auto"} style={compact || stacked ? undefined : { maxHeight: "120vh" }}>
-      <div className={compact ? "p-3 w-full h-full flex flex-col min-h-0" : "p-8 w-full"} style={{ backgroundColor: qBg }}>
-        <div className={compact ? "text-center py-2 relative shrink-0" : "text-center py-4 relative"}>
+      <div className={compact ? "px-5 pt-4 pb-3 w-full h-full flex flex-col min-h-0" : "p-8 w-full"} style={{ backgroundColor: qBg }}>
+        <div className={compact ? "text-center py-3 relative shrink-0" : "text-center py-4 relative"}>
           {weScaffoldBtn}
           {(!compact && (!hideFontControls || !compact)) && <div style={{ position: "absolute", top: 0, right: 0, display: "flex", gap: 6 }}>
             {!hideFontControls && <>
