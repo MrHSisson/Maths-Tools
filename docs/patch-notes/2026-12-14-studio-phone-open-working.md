@@ -34,3 +34,4 @@ Notes: Maths Tools — Build Log (agent:claude-code)
 - The working pop-up's right column is 42% wide and a static mechanics picture there opens large in a pop-up when pressed.
 - Mechanics working canvas uses the shared working page (heading, centred column, newest in blue) like every canvas tool; the enlarge button sits on the corner border of the picture panel; Decision and Mechanics hub cards are the same height.
 - Studio working pop-up canvases show no blue 'current line' and no step number badges, as on the phone (the old shell keeps them).
+- Removed the 'open each new question large' option: a new question stays on the card (the enlarge button opens it large).

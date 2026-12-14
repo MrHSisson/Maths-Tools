@@ -1,4 +1,3 @@
-import { useLayoutMode } from "../layoutMode";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Eye, ListOrdered, RefreshCw, SlidersHorizontal, X } from "lucide-react";
 import type { DecisionProblem, DecisionShellProps, ShellOption, SolveStep } from "../decision/types";
@@ -89,11 +88,6 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const [tabPicked, setTabPicked] = useState<QOTab | null>(null);
   const [working, setWorking] = useState(false);
   const [projected, setProjected] = useState(false);
-  // a new question opens large by default on a laptop or tablet (the room is projected); one switch, remembered on this device
-  const [autoLarge, setAutoLargeState] = useState(() => { try { return localStorage.getItem("studio-auto-large") !== "0"; } catch { return true; } });
-  const setAutoLarge = (v: boolean) => { setAutoLargeState(v); try { localStorage.setItem("studio-auto-large", v ? "1" : "0"); } catch { /* private mode */ } };
-  const layoutIsPhone = useLayoutMode().phone;
-  const bigScreen = typeof window !== "undefined" && window.innerWidth > 640 && !layoutIsPhone;
   const [every, setEvery] = useState(false);
   const [answer, setAnswer] = useState(false);
   useEffect(() => {
@@ -110,7 +104,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
     for (const [k, v] of Object.entries(ch)) q.set(`o_${k}`, v);
     window.history.replaceState(null, "", `${window.location.pathname}?${q.toString()}`);
   };
-  const show = (s: string | null, lv: number, ch: Chosen, p: DecisionProblem | null) => { setSub(s); setLevel(lv); setChosen(ch); setProblem(p); setAnswer(false); setWorking(false); setProjected(autoLarge && bigScreen && !!p); setUrl(s, lv, ch, p); };
+  const show = (s: string | null, lv: number, ch: Chosen, p: DecisionProblem | null) => { setSub(s); setLevel(lv); setChosen(ch); setProblem(p); setAnswer(false); setWorking(false); setProjected(false); setUrl(s, lv, ch, p); };
 
   const topics: StudioTopic[] = tools.map((t) => ({ key: t.key, label: t.label, blurb: t.blurb ?? "" }));
 
@@ -255,7 +249,6 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const moreMenu = (
     <MoreMenu onShare={() => { void navigator.clipboard?.writeText(window.location.href); }}>
       <button onClick={() => setAboutOpen(true)} className={menuItem}>About this tool</button>
-      <label className={`${menuItem} hidden cursor-pointer items-center gap-2 lg:flex`}><input type="checkbox" checked={autoLarge} onChange={(e) => setAutoLarge(e.target.checked)} className="h-4 w-4 accent-indigo-600" />Open each new question large</label>
       {hasBasketPrint(config) && <button onClick={() => printThis("both")} className={menuItem}>Print this question</button>}
     </MoreMenu>
   );
