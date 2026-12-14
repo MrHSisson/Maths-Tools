@@ -223,7 +223,8 @@ function standard(n: number, sense: "max" | "min", level: number, strict: boolea
     const rows = picked.vars.map((v, i) => [cap(v.noun), ...(price && cost ? [String(price[i]), String(cost[i])] : [String(itemObj[i])]), ...cols.map((c) => perOf(c, i))]);
     const avail = ["Available", ...(price && cost ? ["", ""] : [""]), ...tabled.map(({ q }) => {
       const info = q.data.info as { conv?: { n: number; unit: string }; amount: number; unit: string };
-      return `${opWord(q.data.op, false)} ${info.conv ? `${info.conv.n} ${info.conv.unit}` : `${info.amount}`}`;
+      const w = opWord(q.data.op, false);
+      return `${w === "at most" ? "" : `${w} `}${info.conv ? `${info.conv.n} ${info.conv.unit}` : `${info.amount}`}`;   // "at most" is the usual limit: the table just gives the number
     })];
     table = {
       head, rows: [...rows, avail], replaces: tabled.map(({ i }) => i),

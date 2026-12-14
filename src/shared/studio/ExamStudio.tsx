@@ -201,8 +201,9 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
             <div className="max-h-[38%] shrink-0 overflow-y-auto pr-10 text-base leading-relaxed text-slate-900">
               {exam.intro.split("\n").map((ln, i) => <p key={i} className={ln.startsWith("$") ? "pl-4" : ""}><InlineMath text={ln} /></p>)}
             </div>
-            <div className="mt-3 min-h-0 flex-1 overflow-auto rounded-xl bg-slate-50 p-2 ring-1 ring-slate-200">
-              <Figure problem={problem} shown={shown} step={open[sel] ? figStep : undefined} height={420} />
+            {/* the figure fits its box (nothing scrolls): the graph is scaled to the space left under the question */}
+            <div className="relative mt-3 min-h-0 flex-1 rounded-xl bg-slate-50 ring-1 ring-slate-200">
+              <div className="absolute inset-0 overflow-auto p-1" style={problem.gx || problem.sx ? undefined : { zoom: 0.8 }}>{shown(open[sel] ? figStep : undefined)}</div>
             </div>
             {open[sel] && figStep && <div className="mt-2 text-xs font-semibold text-indigo-700">Part {p.label.replace(/[()]/g, "")}: the answer is shown on the figure.</div>}
           </section>
@@ -252,8 +253,14 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
         </main>
 
         {projected && <ProjectCard label="Exam question" onClose={() => setProjected(false)} wide={!(problem.lp || problem.sx || problem.gx)}
-          intro={exam.intro.split("\n").map((ln, i) => <p key={i} className={`mb-2 ${ln.startsWith("$") ? "pl-4" : ""}`}><InlineMath text={ln} /></p>)}
-          figure={<Figure problem={problem} shown={shown} step={undefined} />} />}
+          textLength={exam.intro.length + parts.reduce((n, q) => n + q.prompt.length, 0)}
+          intro={<>
+            {exam.intro.split("\n").map((ln, i) => <p key={i} className={`mb-2 ${ln.startsWith("$") ? "pl-4" : ""}`}><InlineMath text={ln} /></p>)}
+            <ol className="mt-3 flex flex-col gap-1.5 font-medium">
+              {parts.map((q, i) => <li key={i} className="flex items-baseline gap-3"><span className="shrink-0 font-semibold text-indigo-700">{q.label}</span><span className="min-w-0 flex-1"><InlineMath text={q.prompt} /></span><span className="shrink-0 text-[0.6em] font-semibold text-slate-400">[{q.marks}]</span></li>)}
+            </ol>
+          </>}
+          figure={problem.gx ? <div className="absolute inset-0">{shown(undefined)}</div> : <Figure problem={problem} shown={shown} step={undefined} />} />}
         {working[sel] && wSteps.length > 0 && (
           <WorkingPopup key={String(every)} problem={problem} shown={shown} title={`Working · part ${p.label.replace(/[()]/g, "")}`} prompt={p.prompt} steps={wSteps} model={hasModel ? p.model : null}
             onClose={() => setWorking((w) => ({ ...w, [sel]: false }))} toggle={canFold ? { every, onToggle: () => setEvery((e) => !e) } : undefined} />
@@ -288,8 +295,14 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
           </section>
 
           {projected && <ProjectCard label="Exam question" onClose={() => setProjected(false)} wide={!(problem.lp || problem.sx || problem.gx)}
-          intro={exam.intro.split("\n").map((ln, i) => <p key={i} className={`mb-2 ${ln.startsWith("$") ? "pl-4" : ""}`}><InlineMath text={ln} /></p>)}
-          figure={<Figure problem={problem} shown={shown} step={undefined} />} />}
+          textLength={exam.intro.length + parts.reduce((n, q) => n + q.prompt.length, 0)}
+          intro={<>
+            {exam.intro.split("\n").map((ln, i) => <p key={i} className={`mb-2 ${ln.startsWith("$") ? "pl-4" : ""}`}><InlineMath text={ln} /></p>)}
+            <ol className="mt-3 flex flex-col gap-1.5 font-medium">
+              {parts.map((q, i) => <li key={i} className="flex items-baseline gap-3"><span className="shrink-0 font-semibold text-indigo-700">{q.label}</span><span className="min-w-0 flex-1"><InlineMath text={q.prompt} /></span><span className="shrink-0 text-[0.6em] font-semibold text-slate-400">[{q.marks}]</span></li>)}
+            </ol>
+          </>}
+          figure={problem.gx ? <div className="absolute inset-0">{shown(undefined)}</div> : <Figure problem={problem} shown={shown} step={undefined} />} />}
 
           {/* the parts */}
           <section>

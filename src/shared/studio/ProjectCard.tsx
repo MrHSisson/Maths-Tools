@@ -13,7 +13,7 @@ export function ProjectButton({ onClick }: { onClick: () => void }) {
   return <button onClick={onClick} aria-label="Show the question large" title="Show the question large" className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500 hover:bg-slate-200"><PictureInPicture2 size={16} /></button>;
 }
 
-export function ProjectCard({ label, prompt, intro, figure, wide, onClose }: {
+export function ProjectCard({ label, prompt, intro, figure, wide, textLength, onClose }: {
   label: string; onClose: () => void;
   /** a question written as one prompt (laid out in paragraphs) … */
   prompt?: string;
@@ -22,19 +22,21 @@ export function ProjectCard({ label, prompt, intro, figure, wide, onClose }: {
   figure?: ReactNode;
   /** a wide diagram (network, flow, critical path): the full width, under the question */
   wide?: boolean;
+  /** how much text there is, when `intro` is given (it sets the type size) */
+  textLength?: number;
 }) {
   useEffect(() => {
     const on = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", on);
     return () => window.removeEventListener("keydown", on);
   }, [onClose]);
-  const len = (prompt ?? "").length || 220;
+  const len = textLength ?? ((prompt ?? "").length || 220);
   const side = !!figure && !wide;
   // the longer the question, the smaller the type; always tied to the screen height so it fits at 768 as well as 1080
   const size = side ? (len > 320 ? "clamp(15px, 3.2vh, 30px)" : len > 180 ? "clamp(17px, 3.9vh, 38px)" : "clamp(19px, 4.6vh, 44px)")
                     : (len > 320 ? "clamp(14px, 3vh, 28px)" : len > 180 ? "clamp(15px, 3.6vh, 34px)" : "clamp(17px, 4.2vh, 40px)");
   const text = <div style={{ fontSize: size }}>{intro ?? <QuestionText prompt={prompt ?? ""} size="" />}</div>;
-  const fig = figure && <div className="flex min-h-0 min-w-0 items-center justify-center overflow-hidden rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200 [&_svg]:max-h-full [&_svg]:max-w-full [&_svg]:h-auto [&_svg]:w-auto [&>*]:max-h-full [&>*]:max-w-full">{figure}</div>;
+  const fig = figure && <div className="relative flex min-h-0 min-w-0 items-center justify-center overflow-hidden rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200 [&_svg]:max-h-full [&_svg]:max-w-full [&_svg]:h-auto [&_svg]:w-auto [&>*]:max-h-full [&>*]:max-w-full">{figure}</div>;
   return (
     <div role="dialog" aria-modal="true" aria-label="The question, large" className="fixed inset-0 z-50 flex flex-col bg-slate-100 p-3 sm:p-5">
       <div className="flex min-h-0 flex-1 flex-col gap-4 rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200 sm:p-7">

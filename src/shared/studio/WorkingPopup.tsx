@@ -7,6 +7,7 @@ import { useLayoutMode, usePhoneDevice } from "../layoutMode";
 import { Figure } from "./figure";
 import type { CSSProperties } from "react";
 import QuestionText from "../decision/QuestionText";
+import { GxGraphOnly } from "../decision/GxWorking";
 import PhoneWorking from "./PhoneWorking";
 
 const useNarrowWindow = (): boolean => {
@@ -53,10 +54,15 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
           <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} />
         ) : (
           <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-            {figStep && <div className="min-h-0 max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:min-w-0 lg:flex-1 lg:border-b-0 lg:border-r" style={{ "--working-scale": 0.74 } as CSSProperties}>
-              <Figure problem={problem} shown={shown} step={figStep} height={420} fill={!diagram} />
-            </div>}
-            <div className="flex min-h-0 min-w-0 flex-1 flex-col lg:w-[360px] lg:flex-none xl:w-[400px]">
+            {figStep && (diagram
+              /* a dedicated diagram: just the diagram on the left, at the size that fits; all the written working is in the steps on the right */
+              ? <div className="relative h-[42%] shrink-0 border-b border-slate-100 bg-slate-50/60 p-2 lg:h-auto lg:w-[46%] lg:border-b-0 lg:border-r">
+                  <div className="absolute inset-2">{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
+                </div>
+              : <div className="min-h-0 max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:min-w-0 lg:flex-1 lg:border-b-0 lg:border-r" style={{ "--working-scale": 0.74 } as CSSProperties}>
+                  <Figure problem={problem} shown={shown} step={figStep} height={420} fill />
+                </div>)}
+            <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${diagram ? "" : "lg:w-[360px] lg:flex-none xl:w-[400px]"}`}>
               {/* the question stays in view above the steps: whole, foldable, never a strip across the top */}
               <div className="shrink-0 border-b border-slate-200 bg-slate-50">
                 <button onClick={() => setQOpen((o) => !o)} aria-expanded={qOpen} className="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left">
@@ -66,7 +72,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
                 {qOpen && <div className="max-h-[30vh] overflow-y-auto px-3 pb-2.5"><QuestionText prompt={prompt} size="text-[13px]" compact /></div>}
               </div>
               {diagram
-                ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} />
+                ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} roomy />
                 : <div className="relative min-h-0 flex-1"><div className="absolute inset-0">
                     <StepCascade steps={steps} idx={step} answer={model && reach >= steps.length ? model.join("\n") : null} all={false} />
                   </div></div>}
