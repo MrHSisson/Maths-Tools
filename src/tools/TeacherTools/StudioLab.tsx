@@ -2,6 +2,7 @@ import { useState } from "react";
 import { StudioMenu, StudioQuestion, type StudioTopic } from "../../shared/studio/ExamStudio";
 import LpExamCanvas from "../../shared/decision/LpExamCanvas";
 import { generateLpExam, type LpChain } from "../../shared/decision/lpExam";
+import { condenseLpWorking } from "../../shared/decision/lpCondense";
 import type { DecisionProblem, SolveStep } from "../../shared/decision/types";
 
 // Studio Lab — the exam question template (src/shared/studio/ExamStudio.tsx) running on real Linear Programming exam questions, so the look and feel can be judged on its own,
@@ -30,6 +31,6 @@ export default function StudioLab() {
     return <StudioMenu eyebrow="Linear programming" title="Exam questions" topics={TOPICS} levels={LEVELS} level={level} onLevel={setLevel} onStart={start} onBack={() => { window.location.href = "/"; }} />;
   return (
     <StudioQuestion key={problem.exam!.id} problem={problem} shown={shown} eyebrow={`${TOPICS.find((t) => t.key === topic)?.label ?? ""} · ${LEVELS[level - 1].label}`}
-      onNew={() => setProblem(make(topic, level))} onMenu={() => { setTopic(null); setProblem(null); }} />
+      condense={condenseLpWorking} onNew={() => setProblem(make(topic, level))} onMenu={() => { setTopic(null); setProblem(null); }} />
   );
 }

@@ -68,9 +68,11 @@ function Figure({ problem, shown, step, height = 380, fill }: { problem: Decisio
 }
 
 // ── The question ───────────────────────────────────────────────────────────────────────────────
-export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu }: {
+export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condense }: {
   problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; eyebrow: string;
   onNew: () => void; onMenu: () => void;
+  /** folds a part's working into its key steps; the pop-up then offers "Every step" to play the full working */
+  condense?: (steps: SolveStep[]) => SolveStep[];
 }) {
   const phone = useLayoutMode().phone;
   const exam = problem.exam!;
@@ -78,13 +80,15 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu }: {
   const [open, setOpen] = useState<boolean[]>(() => parts.map(() => false));
   const [working, setWorking] = useState<Record<number, boolean>>({});
   const [at, setAt] = useState<Record<number, number>>({});
+  const [every, setEvery] = useState(false);
   const revealed = open.filter(Boolean).length;
   const toggle = (i: number) => { setOpen((o) => o.map((v, k) => (k === i ? !v : v))); setWorking((w) => ({ ...w, [i]: false })); };
   const allOpen = revealed === parts.length;
 
   const card = (p: ExamPart, i: number) => {
     const a = A;
-    const wSteps = p.working ?? [];
+    const rawSteps = p.working ?? [];
+    const wSteps = condense && !every ? condense(rawSteps) : rawSteps;
     const hasModel = !p.onDiagram && p.model.length > 0;
     const beats = wSteps.length + (hasModel ? 1 : 0);
     const reach = Math.min(at[i] ?? 0, Math.max(0, beats - 1));
@@ -133,7 +137,8 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu }: {
                     <div role="dialog" aria-modal="true" aria-label={`Working for part ${p.label}`} onClick={(e) => e.stopPropagation()}
                       className="flex w-full flex-col bg-white sm:h-[90vh] sm:max-w-6xl sm:rounded-2xl sm:shadow-2xl">
                       <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
-                        <div className="min-w-0 text-sm font-semibold">Working · part {p.label.replace(/[()]/g, "")}</div>
+                        <div className="min-w-0 flex-1 text-sm font-semibold">Working · part {p.label.replace(/[()]/g, "")}</div>
+                        {condense && rawSteps.length !== condense(rawSteps).length && <button onClick={() => { setEvery((e) => !e); setAt({}); }} className="text-xs font-semibold text-indigo-700 hover:underline">{every ? "Key steps" : "Every step"}</button>}
                         <button onClick={() => setWorking((w) => ({ ...w, [i]: false }))} aria-label="Close the working" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={20} /></button>
                       </div>
                       <div className="border-b border-slate-100 px-4 py-2 text-sm text-slate-600"><InlineMath text={p.prompt} /></div>
