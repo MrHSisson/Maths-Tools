@@ -394,7 +394,7 @@ function solveNodeCap(p: DecisionProblem): SolveStep[] {
 
 export function solveFlowProblem(p: DecisionProblem): SolveStep[] {
   switch (p.flow!.subTool) {
-    case "exam": return [{ caption: "", edgeStates: {} }]; // an exam question is worked part by part in ExamView, not stepped
+    case "exam": return [{ caption: "", edgeStates: {} }]; // an exam question is worked part by part in ExamPaper, not stepped
     case "nodeCap": return solveNodeCap(p);
     case "superST": return solveSuper(p);
     case "maxCut": return solveMaxCut(p);

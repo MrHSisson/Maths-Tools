@@ -12,7 +12,7 @@ export function sentences(text: string): string[] {
   return masked.split(/(?<=[.?!])\s+/).map((s) => s.replace(/\u0000(\d+)\u0000/g, (_, i) => maths[Number(i)]).trim()).filter(Boolean);
 }
 
-const TASK = /^(Draw|Formulate|Use|State|Write|Find|Choose|Explain|Show|Is |Say|Read|Carry|Give|Solve|Determine|Work|Complete|Describe|Then)\b/;
+const TASK = /^(Draw|Label|Formulate|Use|State|Write|Find|Choose|Explain|Show|Is |Say|Read|Carry|Give|Solve|Determine|Work|Complete|Describe|Then)\b/;
 /** a sentence after which a new paragraph starts: a limit, a fact about the whole problem, the profit, a definition of a letter */
 const ENDS_PARAGRAPH = /^(There (is|are)|The total|The mix|The number|Only |Let |A simplex tableau|The tableau|The initial)|profit of|sells for|must be integers|can be made/;
 const STARTS_PARAGRAPH = /^The simplex algorithm gives/;
@@ -20,12 +20,15 @@ const STARTS_PARAGRAPH = /^The simplex algorithm gives/;
 interface QuestionParts {
   /** an optimise-subject-to statement, when the prompt opens with one */
   lp?: { sense: string; objective: string; constraints: string[] };
+  /** "Draw the feasible region for A, B, C and D.": the limits as a block of their own, with the words that lead into them */
+  ineq?: { lead: string; constraints: string[] };
   /** the context, as paragraphs of sentences */
   paragraphs: string[][];
   /** the task: the trailing instructions */
   task: string[];
 }
 
+const INEQ_LIST = /^([^$]*?\bfor)\s+((?:\$[^$]+\$(?:,\s*|\s+and\s+)?)+)\.\s*/;
 const SUBJECT_TO = /^(Maximise|Minimise)\s+(\$[^$]+\$)\s+subject to\s+((?:\$[^$]+\$(?:,\s*|\s+and\s+)?)+)\.\s*/;
 
 export function splitQuestion(prompt: string): QuestionParts {
@@ -35,6 +38,12 @@ export function splitQuestion(prompt: string): QuestionParts {
   if (m) {
     lp = { sense: m[1], objective: m[2].slice(1, -1), constraints: (m[3].match(/\$[^$]+\$/g) ?? []).map((c) => c.slice(1, -1)) };
     rest = rest.slice(m[0].length);
+  }
+  let ineq: QuestionParts["ineq"];
+  const mi = INEQ_LIST.exec(rest);
+  if (!lp && mi) {
+    const cons = (mi[2].match(/\$[^$]+\$/g) ?? []).map((c) => c.slice(1, -1));
+    if (cons.length >= 3 && cons.every((c) => REL.test(c))) { ineq = { lead: mi[1].trim(), constraints: cons }; rest = rest.slice(mi[0].length); }
   }
   const ss = sentences(rest);
   let cut = ss.length;
@@ -49,7 +58,7 @@ export function splitQuestion(prompt: string): QuestionParts {
     if ((i === 0 && !lp && body.length > 2) || ENDS_PARAGRAPH.test(s)) { paragraphs.push(cur); cur = []; }
   });
   if (cur.length) paragraphs.push(cur);
-  return { lp, paragraphs, task };
+  return { lp, ineq, paragraphs, task };
 }
 
 const REL = /^(.*?)(\\leq|\\geq|\\le|\\ge|<|>|=)(.*)$/;
@@ -89,6 +98,12 @@ export default function QuestionText({ prompt, size = "text-xl xl:text-2xl", com
         <div className={`flex flex-col gap-1.5 rounded-xl border border-slate-200 bg-slate-50 ${compact ? "px-2.5 py-2" : "px-4 py-3"}`}>
           <div className={`flex items-baseline gap-3 font-semibold ${compact ? "flex-wrap gap-y-1 overflow-x-auto" : ""}`}><span className={`shrink-0 text-slate-500 text-[0.8em] ${compact ? "" : "w-24"}`}>{q.lp.sense}</span><InlineMath text={tex(q.lp.objective)} /></div>
           <div className={compact ? "flex flex-col items-start gap-1 overflow-x-auto" : "flex items-start gap-3"}><span className={`shrink-0 pt-0.5 text-slate-500 font-semibold text-[0.8em] ${compact ? "" : "w-24"}`}>subject to</span><Constraints lines={q.lp.constraints} size="" /></div>
+        </div>
+      )}
+      {q.ineq && (
+        <div className={`flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50 ${compact ? "px-3 py-2" : "px-4 py-3"}`}>
+          <p className="font-semibold text-slate-900"><InlineMath text={q.ineq.lead} /></p>
+          <div className="w-fit max-w-full overflow-x-auto pl-1"><Constraints lines={q.ineq.constraints} size="" /></div>
         </div>
       )}
       {q.paragraphs.map((p, i) => <p key={i} className="font-medium text-slate-800"><InlineMath text={p.join(" ")} /></p>)}

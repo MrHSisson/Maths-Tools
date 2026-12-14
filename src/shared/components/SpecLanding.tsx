@@ -39,6 +39,8 @@ export interface SpecLink {
   label: string; href: string; live: boolean; as: boolean;
   /** planned but not built: shown greyed out to everyone, and not a link */
   provisional?: boolean;
+  /** opens the Studio design (Developing-tools mode shows a marker) */
+  studio?: boolean;
 }
 
 export interface SpecResource {
@@ -49,7 +51,7 @@ export interface SpecResource {
 }
 
 /** `revision`: a revision tool (flashcards) rather than a generator: shown as a card in its chapter, labelled Revision, and not counted as a generator */
-interface SpecTool { name: string; path: string; live: boolean; revision?: boolean }
+interface SpecTool { name: string; path: string; live: boolean; revision?: boolean; studio?: boolean }
 
 export interface SpecChapter {
   id: string;
@@ -61,7 +63,7 @@ export interface SpecChapter {
   /** generators that belong to the chapter but to no one statement (exam-style questions; the older papers only) */
   groups?: { heading: string; links: SpecLink[]; /** shown in Developing-tools mode only */ devOnly?: boolean }[];
   /** the chapter's exam-style practice: one prominent card, with the one generator it opens */
-  exam?: { text: string; link: SpecLink };
+  exam?: { text: string; link: SpecLink; /** every kind of exam question, one row each (the mixed question first); defaults to `link` alone */ links?: SpecLink[] };
   /** a "still in development" notice under the chapter heading: the chapter is open to everyone but not in its final form */
   notice?: string;
 }
@@ -94,6 +96,7 @@ const card = "rounded-2xl border border-slate-300 bg-white shadow-card";
 /** the label on A2 content: the part of the course beyond AS (AS content needs no label, since A-level covers it too) */
 const a2Tag = "inline-block rounded-md bg-violet-100 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-violet-800";
 const tag = "rounded-md px-1.5 py-0.5 text-xs font-semibold";
+const StudioTag = () => <span className={`${tag} bg-indigo-600 text-white`} title="Moved onto the Studio design">Studio</span>;
 
 /** the tools a visitor sees: everything in Developing-tools mode, only the live ones otherwise */
 const shownTools = (tools: SpecTool[], planning: boolean): SpecTool[] => (planning ? tools : tools.filter(t => t.live));
@@ -122,7 +125,7 @@ function Gate({ title }: { title: string }) {
         {wrong && <p className="text-sm text-red-600">{wrong}</p>}
         <div className="flex justify-between">
           <button type="button" onClick={() => { window.location.href = "/"; }} className="rounded-lg px-3 py-2 font-semibold text-slate-600 hover:bg-slate-100">Home</button>
-          <button type="submit" className="rounded-lg bg-blue-900 px-4 py-2 font-semibold text-white">Unlock</button>
+          <button type="submit" className="rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white">Unlock</button>
         </div>
       </form>
     </div>
@@ -134,6 +137,7 @@ function ToolLink({ t, planning }: { t: SpecTool; planning: boolean }) {
     <a href={t.path} className="flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm text-slate-800 hover:border-slate-400 hover:bg-slate-50">
       <span className="min-w-0 flex-1 truncate font-semibold">{t.name}</span>
       {planning && <span className={`${tag} ${t.live ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-800"}`}>{t.live ? "Live" : "Dev"}</span>}
+      {planning && t.studio && <StudioTag />}
       <ChevronRight size={16} className="shrink-0 text-slate-300" />
     </a>
   );
@@ -179,17 +183,18 @@ function StatementRows({ items }: { items: SpecStatement[] }) {
 function SkillRow({ l, planning }: { l: SpecLink; planning: boolean }) {
   return (
     <li>
-      <a href={l.href} className="flex min-h-[44px] items-center gap-2 px-4 py-2.5 text-[15px] text-slate-900 hover:bg-blue-50/70 sm:px-5">
+      <a href={l.href} className="flex min-h-[44px] items-center gap-2 px-4 py-2.5 text-[15px] text-slate-900 hover:bg-indigo-50/60 sm:px-5">
         <span className="min-w-0 flex-1">{l.label}</span>
         {!l.as && <span className={a2Tag}>A2</span>}
         {planning && !l.live && <span className={`${tag} bg-amber-50 text-amber-800`}>Dev</span>}
+        {planning && l.studio && <StudioTag />}
         <ChevronRight size={16} className="shrink-0 text-slate-300" />
       </a>
     </li>
   );
 }
 
-interface ToolCardData { name: string; path: string; live: boolean; revision?: boolean; skills: SpecLink[]; statements: SpecStatement[] }
+interface ToolCardData { name: string; path: string; live: boolean; revision?: boolean; studio?: boolean; skills: SpecLink[]; statements: SpecStatement[] }
 
 /** the chapter's practice grouped by tool, with the statements each tool covers. Statements no built skill covers come back as `uncovered`
  *  (with the planned, unbuilt skills for them); skills that match no tool of the chapter go under "More practice". */
@@ -212,6 +217,32 @@ function practiceByTool(c: SpecChapter, planning: boolean): { cards: ToolCardDat
   return { cards, uncovered };
 }
 
+/** the four parts of a chapter page, in the order a student uses them. A part with nothing built yet is shown faded and cannot be opened, so the structure is visible before the content exists. */
+type SectionKey = "glance" | "practise" | "flashcards" | "exam";
+const SECTIONS: { key: SectionKey; label: string; short: string; hint: string }[] = [
+  { key: "glance", label: "At a glance", short: "At a glance", hint: "The topic on one page" },
+  { key: "practise", label: "Practise", short: "Practise", hint: "Skill generators" },
+  { key: "flashcards", label: "Flashcards", short: "Flashcards", hint: "Revision cards" },
+  { key: "exam", label: "Exam questions", short: "Exam", hint: "Exam-style questions" },
+];
+
+function SectionTabs({ current, has, onPick }: { current: SectionKey; has: Record<SectionKey, boolean>; onPick: (k: SectionKey) => void }) {
+  return (
+    <div role="tablist" aria-label="Sections of this chapter" className="mt-5 flex border-b border-slate-300 sm:gap-1">   {/* never scrolls: the four labels fit a phone (the last is shortened there) */}
+      {SECTIONS.map(s => {
+        const on = has[s.key], sel = s.key === current && on;
+        return (
+          <button key={s.key} role="tab" aria-selected={sel} aria-disabled={!on} disabled={!on} onClick={() => onPick(s.key)}
+            title={on ? s.hint : `${s.hint}: coming soon`}
+            className={`-mb-px flex min-h-[44px] min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap border-b-2 px-1 text-[13px] font-semibold transition-colors sm:flex-none sm:px-4 sm:text-sm ${sel ? "border-indigo-700 text-indigo-700" : on ? "border-transparent text-slate-600 hover:text-slate-900" : "cursor-not-allowed border-transparent text-slate-300"}`}>
+            <span className="sm:hidden">{s.short}</span><span className="hidden sm:inline">{s.label}</span>{!on && <span className="hidden rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400 sm:inline">Soon</span>}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export function SpecLanding(p: SpecLandingProps): JSX.Element {
   const devMode = useDevMode();
   const { phone } = useLayoutMode();
@@ -229,7 +260,8 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
     else window.history.replaceState(window.history.state, "", url);
   };
   const [aboutOpen, setAboutOpen] = useState(false);
-  useEffect(() => { window.scrollTo(0, 0); }, [view]);
+  const [section, setSection] = useState<SectionKey | null>(null);   // the chapter's open section: null until picked, then the first one that has something
+  useEffect(() => { window.scrollTo(0, 0); setSection(null); }, [view]);
   // a tool opened from this hub comes back to the chapter it was opened from
   useEffect(() => { rememberHubView(window.location.pathname, viewHash(view)); }, [view]);
   // a link to another chapter pasted into the address bar of this page opens it without a reload
@@ -251,12 +283,12 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
     <div className="min-h-screen" style={{ background: PAGE_BG }}>
       <div className={`mx-auto max-w-5xl ${view.kind === "chapter" ? "lg:max-w-[46rem]" : ""} ${phone ? "px-4 py-4" : "px-6 py-8"}`}>
         {view.kind === "home" ? (
-          <button onClick={() => { window.location.href = "/"; }} className="mb-3 inline-flex items-center gap-2 rounded-xl py-1 pr-2 text-sm font-semibold text-slate-600 hover:text-slate-900">
-            <Home size={18} /> Home
+          <button onClick={() => { window.location.href = "/"; }} className="mb-3 inline-flex items-center gap-1.5 rounded-xl py-1 pr-2 text-sm font-medium text-slate-500 hover:text-slate-800">
+            <Home size={16} /> Home
           </button>
         ) : (
-          <button onClick={back} className="mb-3 inline-flex items-center gap-1 rounded-xl py-1 pr-2 text-sm font-semibold text-slate-600 hover:text-slate-900">
-            <ChevronLeft size={18} /> {p.title}
+          <button onClick={back} className="mb-3 inline-flex items-center gap-1 rounded-xl py-1 pr-2 text-sm font-medium text-slate-500 hover:text-slate-800">
+            <ChevronLeft size={16} /> {p.title}
           </button>
         )}
 
@@ -264,11 +296,11 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
           <>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h1 className="text-3xl font-semibold text-slate-900">{p.title}</h1>
+                <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{p.title}</h1>
                 <p className="mt-1 text-slate-500">{p.subtitle}</p>
               </div>
               <button type="button" onClick={() => setAboutOpen(o => !o)} aria-expanded={aboutOpen} aria-label="About this page"
-                className={`mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${aboutOpen ? "bg-blue-900 text-white" : "text-slate-400 hover:bg-slate-100 hover:text-blue-900"}`}>
+                className={`mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${aboutOpen ? "bg-indigo-700 text-white" : "text-slate-400 hover:bg-slate-100 hover:text-indigo-700"}`}>
                 <Info size={20} />
               </button>
             </div>
@@ -285,7 +317,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                         <span className="font-mono text-xs font-semibold text-slate-400">{c.id}</span>
                         <h2 className="text-lg font-semibold leading-tight text-slate-900">{c.name}</h2>
                       </div>
-                      <ChevronRight size={20} className="mt-1 shrink-0 text-slate-300 group-hover:text-blue-900" />
+                      <ChevronRight size={20} className="mt-1 shrink-0 text-slate-300 group-hover:text-indigo-700" />
                     </div>
                     <p className={`line-clamp-2 text-sm ${open.length ? "text-slate-600" : "text-slate-400"}`}>
                       {open.length ? `${open.length} generator${open.length === 1 ? "" : "s"} available` : planning ? toolState(c, planning) : "Coming soon"}
@@ -319,23 +351,29 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
           const { cards, uncovered } = practiceByTool(chapter, planning);
           const planned = (x: SpecStatement) => (x.links ?? []).filter(l => l.provisional);
           const showsA2 = chapter.statements.some(x => !x.as || x.a2Adds) || cards.some(t => t.skills.some(l => !l.as));
+          const practiseCards = cards.filter(t => !t.revision), revisionCards = cards.filter(t => t.revision);
+          const examShown = !!chapter.exam && (planning || chapter.exam.link.live);
+          const hasLegacy = planning && chapter.statements.some(x => x.legacy.length > 0 || x.note);
+          const hasBanks = planning && SHOW_OLDER_PAPERS && chapter.resources.length > 0;
+          const has: Record<SectionKey, boolean> = { glance: false, practise: practiseCards.length > 0 || uncovered.length > 0, flashcards: revisionCards.length > 0, exam: examShown || hasLegacy || hasBanks };
+          const current: SectionKey = section && has[section] ? section : (["practise", "flashcards", "exam"] as const).find(k => has[k]) ?? "practise";
           return (
             <div>
-              <div className="flex flex-wrap items-baseline gap-x-3">
-                <h1 className="text-3xl font-semibold text-slate-900">{chapter.name}</h1>
-                <span className="font-mono text-sm font-semibold text-slate-400">{chapter.id}</span>
-              </div>
+              <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{chapter.name}</h1>
               {chapter.notice && <div className="mt-3 overflow-hidden rounded-xl border border-amber-200"><DevNotice id={`/hub/${chapter.id}`} text={chapter.notice} /></div>}
 
+              <SectionTabs current={current} has={has} onPick={setSection} />
+
               <div className="mt-5 flex flex-col gap-3">
-                {cards.map(t => (
+                {(current === "practise" ? practiseCards : current === "flashcards" ? revisionCards : []).map(t => (
                   <section key={t.name} className={`${card} overflow-hidden`}>
                     <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 pb-3 pt-4 sm:px-5">
                       <h2 className="text-lg font-semibold text-slate-900">{t.name}</h2>
                       {t.revision ? <span className="text-sm text-slate-500">Revision</span> : <span className="text-sm text-slate-500">{t.skills.length} skill{t.skills.length === 1 ? "" : "s"}</span>}
                       {planning && !t.live && <span className={`${tag} bg-amber-50 text-amber-800`}>Dev</span>}
-                      {t.path && (
-                        <a href={t.path} className={`ml-auto inline-flex items-center gap-1 font-semibold text-blue-900 hover:underline ${phone ? "min-h-[44px]" : ""}`}>
+                      {planning && t.studio && <StudioTag />}
+                      {t.path && t.skills.length === 0 && (   // a card with skill rows goes straight to the skills: no middle page
+                        <a href={t.path} className={`ml-auto inline-flex items-center gap-1 font-semibold text-indigo-700 hover:underline ${phone ? "min-h-[44px]" : ""}`}>
                           Open the tool <ChevronRight size={16} />
                         </a>
                       )}
@@ -354,7 +392,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                   </section>
                 ))}
 
-                {uncovered.length > 0 && (
+                {current === "practise" && uncovered.length > 0 && (
                   <section className={`${card} overflow-hidden`}>
                     <header className="px-4 pb-1 pt-4 sm:px-5">
                       <h2 className="text-lg font-semibold text-slate-900">{cards.length ? "Not built yet" : "What the specification asks"}</h2>
@@ -376,19 +414,28 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                   </section>
                 )}
 
-                {chapter.exam && (planning || chapter.exam.link.live) && (
-                  <a href={chapter.exam.link.href} className={`${card} group flex items-center justify-between gap-4 p-4 hover:shadow-lift sm:px-5`}>
-                    <span className="min-w-0">
-                      <span className="block font-semibold text-slate-900">Exam-style questions</span>
-                      <span className="mt-0.5 block text-sm text-slate-500">{chapter.exam.text}</span>
-                    </span>
-                    <ChevronRight size={20} className="shrink-0 text-slate-300 group-hover:text-blue-900" />
-                  </a>
-                )}
+                {current === "exam" && examShown && chapter.exam && (() => {
+                  const rows = (chapter.exam.links ?? [chapter.exam.link]).filter(l => planning || l.live);
+                  return (
+                    <section className={`${card} overflow-hidden`}>
+                      <header className="px-4 pb-3 pt-4 sm:px-5">
+                        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                          <h2 className="text-lg font-semibold text-slate-900">Exam-style questions</h2>
+                          <span className="text-sm text-slate-500">{rows.length} kind{rows.length === 1 ? "" : "s"}</span>
+                          {planning && chapter.exam.link.studio && <StudioTag />}
+                        </div>
+                        <p className="mt-1 text-sm text-slate-500">{chapter.exam.text}</p>
+                      </header>
+                      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] border-t border-slate-300">
+                        {rows.map(l => <SkillRow key={l.href} l={l} planning={planning} />)}
+                      </ul>
+                    </section>
+                  );
+                })()}
               </div>
-              {showsA2 && <p className="mt-3 px-1 text-sm text-slate-500"><span className={a2Tag}>A2</span> marks anything beyond the AS course.</p>}
+              {current === "practise" && showsA2 && <p className="mt-3 px-1 text-sm text-slate-500"><span className={a2Tag}>A2</span> marks anything beyond the AS course.</p>}
 
-            {planning && chapter.statements.some(x => x.legacy.length > 0 || x.note) && (
+            {current === "exam" && hasLegacy && (
               <details className={`${card} mt-4 px-4 py-3`}>
                 <summary className="cursor-pointer font-semibold text-slate-800">The older specification <span className={`${tag} ml-1 bg-amber-50 text-amber-800`}>Developing</span></summary>
                 <p className="mt-2 text-sm text-slate-500">Which legacy module each statement's content came from. To be built out as its own part of the hub.</p>
@@ -404,7 +451,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                 </ul>
               </details>
             )}
-            {planning && SHOW_OLDER_PAPERS && chapter.resources.length > 0 && (
+            {current === "exam" && hasBanks && (
               <details className={`${card} mt-4 px-4 py-3`}>
                 <summary className="cursor-pointer font-semibold text-slate-800">Question banks ({chapter.resources.length})</summary>
                 <div className="mt-3 grid gap-2 md:grid-cols-2">{chapter.resources.map(r => <ResourceLink key={r.url} r={r} />)}</div>

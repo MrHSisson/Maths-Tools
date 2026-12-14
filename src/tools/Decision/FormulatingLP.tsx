@@ -1,4 +1,4 @@
-import { DecisionShell, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
+import { DecisionShell, type DecisionProblem, type DecisionShellProps, type GenerateContext, type SolveStep } from "../../shared/decision";
 import type { ShellOption } from "../../shared/decision/types";
 import LpCanvas, { LpSolution, LpStageFigure } from "../../shared/decision/LpWorking";
 import { generateConstraint } from "../../shared/decision/lpGenL23";
@@ -25,7 +25,7 @@ const STYLES_L2 = "pctOne,pctMany,pctTotal,ratio,share,decimal,fractional";
 function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const o = ctx?.options ?? {};
   const vars = ticked(o.lpVars, "2").map(Number).filter((n) => n >= 2 && n <= 4);
-  const view = { slips: o.lpSlips !== "hide", checks: o.lpChecks !== "hide" };
+  const view = { slips: o.lpSlips === "show", checks: o.lpChecks === "show" };   // off unless switched on (the options default to hidden)
   if (ctx?.subTool === "problem") {
     const q = generateProblem(level, {
       vars, objective: ticked(o.lpObjective, "max"), integers: o.lpIntegers !== "leave", table: o.lpData === "table",
@@ -120,53 +120,51 @@ const OPTIONS: ShellOption[] = [
   },
   {
     key: "lpSlips", label: "Common Slips", info: "Whether the working ends with the common slip: the mistake a student often makes on this kind of constraint, and why it is wrong. It changes only what is shown.",
-    displayOnly: true, tab: "display", defaultFor: () => "show",
+    displayOnly: true, tab: "display", defaultFor: () => "hide",
     choices: [{ value: "show", label: "Shown" }, { value: "hide", label: "Hidden" }],
   },
   {
     key: "lpChecks", label: "Number Check", info: "Whether the working tries a number to check the constraint (a point that fits the words, or the case of making only one kind). It changes only what is shown.",
-    displayOnly: true, tab: "display", defaultFor: () => "show",
+    displayOnly: true, tab: "display", defaultFor: () => "hide",
     choices: [{ value: "show", label: "Shown" }, { value: "hide", label: "Hidden" }],
   },
   {
     key: "lpSlips", label: "Common Slips", info: "Whether the working ends with the common slip: the mistake a student often makes on this kind of constraint, and why it is wrong. It changes only what is shown.",
-    displayOnly: true, tab: "display", defaultFor: () => "show",
+    displayOnly: true, tab: "display", defaultFor: () => "hide",
     choices: [{ value: "show", label: "Shown" }, { value: "hide", label: "Hidden" }],
   },
   {
     key: "lpChecks", label: "Number Check", info: "Whether the working tries a number to check the constraint (a point that fits the words, or the case of making only one kind). It changes only what is shown.",
-    displayOnly: true, tab: "display", defaultFor: () => "show",
+    displayOnly: true, tab: "display", defaultFor: () => "hide",
     choices: [{ value: "show", label: "Shown" }, { value: "hide", label: "Hidden" }],
   },
 ];
 
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioFormulating.tsx) */
+export const formulatingProps: DecisionShellProps = {
+  generate, solve, renderCanvas, renderSolution,
+  config: {
+    pageTitle: "Formulating Linear Programmes",
+    purpose: "Turn a situation into a constraint: the inequality that a limit, a comparison or a total puts on the variables, written with whole-number coefficients in lowest terms.",
+    instruction: "Question",
+    levels: 3,
+    levelInfo: true,
+    hideMatrix: true,
+    skillSheet: true,
+    questionStage: { hasFigure: (p) => !!p.lp && (p.lp.info.kind !== "problem" || !!p.lp.info.showTable), figureInStudio: (p) => !!p.lp && p.lp.info.kind === "problem" && !!p.lp.info.showTable, figure: (p) => <LpStageFigure p={p} /> },
+    noSandbox: true,
+    levelLabels: {
+      constraint: ["Resource use and direct comparisons", "Percentages, ratios, shares, and decimal or fractional amounts", "Blends, and either-or limits worked out from the capacity"],
+      problem: ["Resource limits and direct comparisons, with a profit or a cost per item", "Percentages, ratios, decimal amounts and fixed totals; price minus cost, a pack, another unit; integers", "Either-or limits, exactly half, a blend to minimise, a remainder or a relation between kinds substituted out"],
+      default: ["One question"],
+    },
+    subTools: SUB_TOOLS,
+    options: OPTIONS,
+  },
+};
+
 export default function App() {
-  return (
-    <DecisionShell
-      generate={generate}
-      solve={solve}
-      renderCanvas={renderCanvas}
-      renderSolution={renderSolution}
-      config={{
-        pageTitle: "Formulating Linear Programmes",
-        purpose: "Turn a situation into a constraint: the inequality that a limit, a comparison or a total puts on the variables, written with whole-number coefficients in lowest terms.",
-        instruction: "Question",
-        levels: 3,
-        levelInfo: true,
-        hideMatrix: true,
-        skillSheet: true,
-        questionStage: { hasFigure: (p) => !!p.lp && (p.lp.info.kind !== "problem" || !!p.lp.info.showTable), figure: (p) => <LpStageFigure p={p} /> },
-        noSandbox: true,
-        levelLabels: {
-          constraint: ["Resource use and direct comparisons", "Percentages, ratios, shares, and decimal or fractional amounts", "Blends, and either-or limits worked out from the capacity"],
-          problem: ["Resource limits and direct comparisons, with a profit or a cost per item", "Percentages, ratios, decimal amounts and fixed totals; price minus cost, a pack, another unit; integers", "Either-or limits, exactly half, a blend to minimise, a remainder or a relation between kinds substituted out"],
-          default: ["One question"],
-        },
-        subTools: SUB_TOOLS,
-        options: OPTIONS,
-      }}
-    />
-  );
+  return <DecisionShell {...formulatingProps} />;
 }
 
 export const __seed = { generate, subTools: SUB_TOOLS, options: OPTIONS };

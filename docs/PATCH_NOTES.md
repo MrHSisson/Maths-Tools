@@ -31,6 +31,46 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-13 — Studio Lab: a fresh template for exam questions, outside the Decision shell
+
+- New `src/shared/studio/ExamStudio.tsx`: an exam-question template designed on its own, not patched out of `DecisionShell`. A **way in** (`StudioMenu`: big topic tiles and an AS / A-level choice on one friendly screen) and a **stage** (`StudioQuestion`): no header bar and no footer bar; the problem and its figure are the hero on the left (raised card, dotted figure panel); the parts are a rail of coloured cards on the right, each with its marks and one clear Reveal that opens the answer, the figure with the answer drawn on it, the mark scheme and the working in place; a progress line and "Reveal all"; one round New question button floats over the page.
+- It is presentational: it is given a `DecisionProblem` with `.exam` and a `shown(step)` that draws the figure, so any exam generator can use it.
+- **Studio Lab** (`/studio-lab`, Developing-tools mode) runs it on real Linear Programming exam questions so the look and feel can be judged before anything is wired in.
+- The Decision shell's top bar is blue again (the grey hub-style strip is gone).
+- The working opens as a pop-up (the whole screen on a phone; working space beside the steps on a tablet or laptop). On a phone the steps are small type with finished steps folded to one line. Its steps are folded to key steps (a line, its test and its shading are one step; a constraint is one step) by `lpCondense.ts`, with an "Every step" switch for the full working.
+- Print (question paper, mark scheme, or both) and "Copy link" are wired: a link rebuilds the same question from its seed (`?topic=&level=&seed=`; a stale or invalid link falls back to the menu). The print inputs are built by `examPrintInputs.tsx`, now shared with DecisionShell.
+- Print and Copy link now sit behind a "⋯" menu beside the title.
+- Studio Formulating (`/studio-formulating`, dev only): Formulating Linear Programmes in the Studio design through `StudioSkill`, which takes the same props as DecisionShell (the tool exports them as `formulatingProps`). It has the tile menu with a level switch, the question card, the working pop-up (shared with the exam page as `WorkingPopup`), a Question Options sheet behind "⋯", and a link that rebuilds the question and its options from a seed. Later rounds below.
+- Later rounds: both pages fit one window on a laptop (the exam page is a stage; the working and the projection card fit the screen). Skill page: one header card (back, title, level switch with its (i), Saved pill, Question options, ⋯), Question options as a side panel (full width on a phone), a **Saved pill** (a bookmark and a count: save, lists, print saved, recent) and a reworked print-from-saved dialog (`PrintBasket`, also used by the Decision shell), **About this tool**, **Practise this** under an exam part once its answer is shown (to the Studio skill page for that skill; hidden where a skill has no Studio page yet), keyboard stepping in the working pop-up (arrows, Space, Home, End, Esc), a Project button (full-screen question; not on a phone), questions laid out in paragraphs, and no empty picture box. **Ctrl+I** opens the project plan (or a log-in panel when not logged in).
+- **Studio Graphical LP** (`/studio-graphical`, dev only): Graphical Linear Programming (all four sub-tools) through `StudioSkill` (the tool exports `graphicalProps`); the question page shows the blank axes (`questionStage.blankCanvas`) and the working folds to key steps with `lpCondense.ts`.
+- Formulating LP: Common Slips and Number Check now default to Hidden (the generator treats a missing value as off).
+- Not done: the other Decision and Mechanics tools, the exam-page Question Options, the sandbox, "Send to a deck", saved questions on the exam page; the template is not used by any live tool.
+
+
+- **Wired through the hub.** In Developing-tools mode the Decision Maths hub (`/decision-overview`) now opens the Studio pages for Formulating LP and Graphical LP (a `STUDIO_PAGE` map in `DecisionOverview.tsx`); everyone else, and every other tool, still gets the classic pages. The Studio topic menu's back button returns to the hub (`backHref` / `backLabel`). The region question's limits now use the same shaded card as the LP question.
+- **Studio marker on the hub.** In Developing-tools mode a violet "Studio" tag sits on every tool card and skill row that now opens the Studio design (`studio` on `SpecLink` / `SpecTool`, set from `STUDIO_PAGE`). Adding a tool to `STUDIO_PAGE` marks it automatically.
+- **Simplex moved onto Studio.** `/studio-simplex` (Developing-tools mode) runs the same generator, working and Question Options as `/lp-simplex` (now exported as `simplexProps`); the hub opens it in Developing-tools mode and tags it Studio. Working is folded by `condenseSimplexWorking`: each pivot column and its ratio test become one "choose the pivot" step (the run stays behind it in `more`; the row operations keep their own step). Studio Lab's "Practise this" now reaches the Simplex page for the simplex parts (`practise.tool: "simplex"`, because "solve" is also a Graphical key).
+- **Hub skill rows go straight through.** A Studio link with no `level` now starts at Level 1 (it used to be read as invalid and dropped to the topic menu), so a skill row on the Decision hub opens that skill's question directly. "Open the tool" still opens the topic menu.
+- **Chapter pages have four sections.** Every hub chapter page (`SpecLanding`) now has underline tabs: At a glance, Practise, Flashcards, Exam questions. A section with nothing built is faded, marked Soon and cannot be opened; the page opens on the first section that has something. Practise is the existing tool cards and statements; Flashcards shows the revision tools (they used to sit among the cards); Exam questions is the chapter's exam card. At a glance has no content anywhere yet, so it is faded everywhere. Linear Programming's Exam tab now points at the LP exam generator (Developing-tools mode while that tool is not live).
+- **Hub chrome in the Studio style.** `SpecLanding` (Decision Maths, Further Mechanics) now uses the Studio accents and headings: indigo instead of navy for links, the active tab and hover, a small slate back link, and an uppercase eyebrow (`DECISION MATHS · DD`) above a tight 3xl chapter title. Content and layout are unchanged.
+- **Roadmap benched; no scrollbars on the section tabs.** The Linear Programming roadmap is no longer listed on the Decision Maths hub (it needs a significant rework; see `docs/BACKBENCH.md`). The chapter section tabs no longer scroll: the four labels fit a phone (the last reads "Exam" there), which also removes a stray vertical scrollbar the old tab bar produced.
+- **Hub: straight to the skills, exam wired to Studio Lab, tidier chapter page.** A tool card with skill rows no longer has "Open the tool" (no middle page: every row opens its skill; a card with no skill rows keeps the link). The chapter page lost its eyebrow line. "The older specification" and the question banks now live only under the Exam questions tab (the tab is available in Developing-tools mode whenever they exist). The Linear Programming Exam card opens Studio Lab (`/studio-lab?tool=lpAny`, tagged Studio) and Studio Lab now reads hub links: no level starts at AS, no seed draws a fresh question, and its back button returns to the hub.
+- **Exam tab laid out like Practise.** The Exam questions tab is now one card with a row per kind of exam question (Linear Programming: Any exam question, Formulate, Draw and solve, Minimise by simplex), each opening Studio Lab on that kind directly, with no middle page. Chapters with one exam kind (Network Flows, Critical Path) show the same card with one row. The kinds come from `DECISION_EXAM[chapter].more` in `decisionSpec.ts`.
+
+**Still to do / next** (the plan the next session starts from)
+- **Migrate the rest onto Studio, one batch per session.** Each tool is a ~10-line wrapper (`src/tools/TeacherTools/Studio<Tool>.tsx`, `export const <tool>Props` in the tool file), a registry entry (`enabled: false`), a `STUDIO_PAGE` line in `DecisionOverview.tsx` and its own working fold if it needs one. The old route and `DecisionShell` stay untouched until Harry approves the cut-over. Order:
+  1. **Mechanics skill tools** (Work Done, Energy, Power, Elastic): need Studio to show `devNotice`; check their `exam` config.
+  2. **Game theory** (Pay-offs, Play-Safe, Dominance, Mixed, Games as LPs): the matrix is the main picture; Dominance and Mixed have longer working to fold.
+  3. **Network Flows**, **Dimensional Analysis** and the **Critical Path** tools: `canvasFooter`, `sandbox`, `chooser`, exam configs, A4 sheets, async generation.
+  4. **Not yet:** Minimum Spanning Tree, Travelling Salesperson and Route Inspection. Harry wants MST reworked first, so they keep the classic pages; they would also need a `legend` in Studio.
+- **Shared gaps to close as the tools need them:** `devNotice`, `legend`, the matrix panel (`matrixMissing`, `questionMatrix`), `canvasFooter`, sandbox, `chooser`, "Send to a deck…", lesson stepping through saved questions, other exam generators on the exam page, Question Options and saved questions on the exam page. A parity checklist of every `DecisionShell` feature (brought across / replaced / waiting on a tool) with a test would make "lose nothing" checkable; it is not written, and is for Harry to approve as a plan card.
+- **Hub:** At a glance (no content yet) and Flashcards (only where a revision tool exists) are faded; a deep link to a section (`?section=`) and counts on the tabs are not built. The Exam tab for Linear Programming covers 3 of the 9 planned exam kinds (F, G1, S2; see `specs/linear-programming-exam-questions.md`, "Linear Programming exam questions still to build").
+- **Decide later (Harry):** whether the Studio topic menu goes once every tool is on Studio (the Topics button would return to the hub); the exam-page answers inside the card ("across the board"); the cut-over from `DecisionShell` to Studio.
+- **Housekeeping:** a Studio reference page in `docs/reference/`; fix the stale `DECISION_SHELL_PLAN.md` "Top strip" bullet and `2026-12-13-exam-paper-layout.md`; the planner Handoff note and Build Log were not updated from this session (no planner access used).
+
+Agent: Claude Code
+Notes: branch claude/youthful-knuth-ox9aqg.
+
 ## 2026-12-13 — Linear Programming exam questions: first slice (formulate, draw and solve, minimise by simplex)
 
 - New **Linear Programming Exam Questions** page (`/lp-exam`, off until reviewed): multi-part exam-style questions with marks, a model answer and a mark scheme for each part, in the same layout as the Critical Path and Network Flows exam pages (one part at a time or all parts, the picture pinned, a (?) for the working, Practise this on every part).
@@ -70,6 +110,22 @@ Notes: Brief `specs/game-mixed.md` marked implemented, with an As built section.
 
 Agent: Claude Code
 Notes: Brief `specs/game-lp.md` marked implemented, with an As built section. Not checked on a tablet yet.
+
+## 2026-12-13 — Exam questions as a paper page, and quieter Decision question pages
+
+- Exam-style questions (Linear Programming Exam Questions, and the exam tabs of Network Flows, Dimensional Analysis and Critical Path Analysis) are now set out like a page of the paper: the context, the figure at a readable size, then every part (a), (b)… with its marks in the margin and the total at the foot, in one scrolling column.
+- **Laptop:** the big title, tab row and control card are replaced by one slim sticky bar (title, question type as a dropdown, level, Question Options when there are any, pin, New Question). On a tool with the topic chooser, the chooser sits above the paper collapsed.
+- **Each part answers under itself:** Show mark scheme opens the answer, the marks (B1, M1, A1…) and the figure with the answer drawn on it; Show working opens the step by step beside the figure, inside the same part. Show all mark schemes opens every part at once.
+- **Tablet:** the same page inside the existing touch frame (bottom bar kept). **Phone:** the exam screen itself (`ExamPhone`) is unchanged.
+- New `src/shared/decision/ExamPaper.tsx` replaces `ExamView.tsx` (removed); the data (`ExamData`), print, mark schemes and generators are untouched.
+- **Quiet pages, every Decision tool (laptop):** the question page no longer carries the title, tab pills, topic chooser and control card. One slim sticky bar has the title, a single setup chip (e.g. "Find a flow · Level 1"), pin and New Question; everything you choose (question type or topic chooser, level, Question Options) is in one "Set up questions" sheet behind that chip. The working area is sized to the shorter chrome so it fits one screen with no scrolling.
+- **Phone and tablet, same direction:** the start screens are one quiet grouped list instead of a stack of shadowed cards; the question is plain left-aligned text (no longer large, bold and centred); the header's four underlined links are one line ("Kruskal's algorithm · L1 ▾") that reopens the options sheet; the "works best on a tablet or laptop" note is a whisper; the bottom bar's Options and New question buttons are ghost icons, leaving Show working as the one strong button.
+- **No header bar, no footer bar (Decision tools):** the blue header is replaced by the hubs' own top strip: a small "‹ Decision Maths" breadcrumb at the left and a quiet menu at the right, on the page itself. On a phone the one-line setup summary sits in that strip. The phone's start screen opens with the tool's title in the hubs' style. The Decision and Mechanics hubs are the model for where the rest of the site is headed.
+- **No bars that follow you (Decision tools):** the laptop's sticky bar is now an ordinary title row on the page (title, setup chip, pin, New Question) that scrolls away; the phone's fixed bottom bar is gone, with Options, Show working and New question sitting under the question card in the page. The only controls that stay in view are the ones inside the question card itself (the step controls).
+- Not done: the exam phone screen (`ExamPhone`), the working screens on a phone and the options drawer are unchanged; the paper has not had a pass on a real tablet, and print-view parity with the on-screen page is not reworked.
+
+Agent: Claude Code
+Notes: branch claude/youthful-knuth-ox9aqg (same branch as the Computer Science bench).
 
 ## 2026-12-12 — Game theory: Dominance tool (hidden) and loose ends
 
@@ -3197,6 +3253,17 @@ Notes: planner Build Log, "2026-10-28 — Decks: questions workspace, generator 
 
 # Computer Science
 
+## 2026-12-13 — Computer Science benched (archived, hidden everywhere)
+
+- The Computer Science strand is out of the live registry: its eight tools now sit in `src/archive/computerScience.ts` (`ARCHIVED_CATEGORIES`) instead of `CATEGORIES`. No route, no landing-page tab, nothing in Developing-tools mode, no Project plan card.
+- The Computer Science tab is gone from the landing page; a tab remembered from an earlier visit falls back to GCSE Maths.
+- Nothing deleted: `src/tools/ComputerScience/`, `src/tools/Binary/`, `src/shared/cs/` and the CS tests are untouched. The organisation test reads the archive file so the registered-tool check still holds. `npm run facts` regenerated.
+- **Project plan:** every card for the strand (the section, its eight tools, their sub-tools and any fixes or progressions filed under them) is hidden from the plan (`src/projectPlan/archive.ts`, used by `useProjectPlan`). The shared plan on the server still holds them and every save puts them back, so nothing is lost and un-benching brings them back as they were.
+- How to bring it back is in `docs/BACKBENCH.md`.
+- Not done: moving the folders themselves (kept in place so tests and imports are unchanged); CS patch-note history and `CS_SHELL_PLAN.md` left as they were.
+
+Agent: Claude Code
+Notes: branch claude/youthful-knuth-ox9aqg.
 
 ### 2026-10-27 — 1.1.3 Embedded Systems; System Architectures retired
 - **New tool `embedded-systems`** (`/embedded-systems`, id `1.1.3`), on the CS shell like 1.1.1 and 1.1.2 (pure data, `__topic` checked by `validateTopic`): four Learn lessons (one with a box schematic of a washing machine's embedded controller: inputs, CPU, ROM program, outputs), 13 core cards, 4 fill-ins, 6 misconception checks, 8 exam questions with a 6-mark discussion, 3 synoptic questions (with 1.1.1, 1.1.2 and 1.2.1). Brief `specs/cs/embedded-systems.md` (implemented). The J277 wording for 1.1.3 is purpose, characteristics and examples; real-time operating systems, firmware and microcontrollers are not in it, so they are flagged beyond spec (the old tool taught RTOS as core).

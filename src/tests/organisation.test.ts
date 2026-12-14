@@ -15,6 +15,8 @@
 //   5. Every tool file on disk is registered in src/registry.ts (no orphans).
 
 import { describe, it, expect } from "vitest";
+import { ALL_TOOLS } from "../registry";
+import { ARCHIVED_CATEGORIES } from "../archive/computerScience";
 
 // ── Read every tool's SOURCE text, keyed by "Category/Name" (no extension) ──────
 const rawTools = import.meta.glob("../tools/**/*.tsx", {
@@ -23,12 +25,13 @@ const rawTools = import.meta.glob("../tools/**/*.tsx", {
   eager: true,
 }) as Record<string, string>;
 
+// The live registry plus the archive (benched strands are registered there, not in the registry — src/archive/computerScience.ts).
 const registrySrc = Object.values(
-  import.meta.glob("../registry.ts", { query: "?raw", import: "default", eager: true }) as Record<
+  import.meta.glob(["../registry.ts", "../archive/*.ts"], { query: "?raw", import: "default", eager: true }) as Record<
     string,
     string
   >,
-)[0];
+).join("\n").replace(/import\('\.\.\/tools\//g, "import('./tools/");
 
 const key = (globPath: string) => globPath.replace(/^\.\.\/tools\//, "").replace(/\.tsx$/, "");
 const src: Record<string, string> = Object.fromEntries(
@@ -101,6 +104,9 @@ const STANDALONE_BY_DESIGN = [
   "TeacherTools/RationaliseDenominatorPreview",
   "TeacherTools/SimplifySurdPreview",
   "TeacherTools/SkillLibrary",
+  "TeacherTools/StudioLab",
+  "TeacherTools/StudioFormulating",
+  "TeacherTools/StudioGraphical", "TeacherTools/StudioSimplex",
   "TeacherTools/SolveFactorsPreview",
   "TeacherTools/SolveLinearEquationPreview",
   "TeacherTools/SolveLinearlyPreview",
@@ -184,12 +190,24 @@ describe("organisation — test coverage", () => {
 });
 
 describe("organisation — registry integrity", () => {
-  it("every tool file on disk is registered in src/registry.ts", () => {
+  it("every tool file on disk is registered in src/registry.ts (or the archive)", () => {
     for (const k of ALL_KEYS)
       expect(
         registrySrc.includes(`import('./tools/${k}')`),
         `"${k}" exists under src/tools but is not registered in src/registry.ts ` +
           `(no \`import('./tools/${k}')\`). Register it, or it is unreachable and untested.`,
       ).toBe(true);
+  });
+});
+
+describe("organisation — archive", () => {
+  it("archived tools are not live: no route, no landing-page listing", () => {
+    const live = new Set(ALL_TOOLS.flatMap(t => [t.id, t.path]));
+    for (const c of ARCHIVED_CATEGORIES)
+      for (const t of c.tools) {
+        expect(live.has(t.id), `${t.id} is archived but also in the live registry`).toBe(false);
+        expect(live.has(t.path), `${t.path} is archived but also in the live registry`).toBe(false);
+      }
+    expect(ALL_TOOLS.some(t => t.path === "/cpu-architecture")).toBe(false);
   });
 });

@@ -1,5 +1,5 @@
 import { DecisionShell, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
-import type { ShellOption } from "../../shared/decision/types";
+import type { DecisionShellProps, ShellOption } from "../../shared/decision/types";
 import GxCanvas, { GxSolution, GxPrintFigure, GxPrintWorking, GxStageFigure } from "../../shared/decision/GxWorking";
 import { generateRegion } from "../../shared/decision/lpGraphGen";
 import { generateSolve } from "../../shared/decision/lpGraphSolveGen";
@@ -105,14 +105,10 @@ const OPTIONS: ShellOption[] = [
   },
 ];
 
-export default function App() {
-  return (
-    <DecisionShell
-      generate={generate}
-      solve={solve}
-      renderCanvas={renderCanvas}
-      renderSolution={renderSolution}
-      config={{
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioGraphical.tsx) */
+export const graphicalProps: DecisionShellProps = {
+  generate, solve, renderCanvas, renderSolution,
+  config: {
         pageTitle: "Graphical Linear Programming",
         purpose: "Draw the feasible region of a linear programming problem and optimise over it: plot each constraint, shade out the unwanted side, label the region, find its vertices exactly, then slide an objective line or test the vertices to find the best point.",
         instruction: "Question",
@@ -120,7 +116,7 @@ export default function App() {
         levelInfo: true,
         hideMatrix: true,
         skillSheet: true,
-        questionStage: { hasFigure: (p) => p.gx?.start === "diagram", figure: (p) => <GxStageFigure p={p} /> },
+        questionStage: { hasFigure: (p) => p.gx?.start === "diagram", blankCanvas: () => true, figure: (p) => <GxStageFigure p={p} /> },
         // on paper the blank axes are printed under each question, one question to a page, and the answers page has the finished graph
         skillPrint: { figure: (p) => <GxPrintFigure p={p} />, working: (p) => <GxPrintWorking p={p} />, perPage: true, dots: false, noBox: true },
         noSandbox: true,
@@ -133,9 +129,11 @@ export default function App() {
         },
         subTools: SUB_TOOLS,
         options: OPTIONS,
-      }}
-    />
-  );
+      },
+};
+
+export default function App() {
+  return <DecisionShell {...graphicalProps} />;
 }
 
 export const __seed = { generate, subTools: SUB_TOOLS, options: OPTIONS };

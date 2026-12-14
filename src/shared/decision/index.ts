@@ -14,7 +14,7 @@ export type { FlowGenOptions } from "./flowGenerate";
 export { solveFlowProblem, questionView } from "./flowSolve";
 export { generateFlowExam, generateFlowReason, FLOW_IDEAS, EXAM_CHAINS } from "./flowExam";
 export type { ExamChain } from "./flowExam";
-export { default as ExamView } from "./ExamView";
+export { default as ExamPaper } from "./ExamPaper";
 export { sampleTemplate } from "./templating";
 export { validateProblem, primMST, referenceNearestNeighbour, referencePrimOrder, referenceKruskalOrder, referenceLowerBound, referenceOptimalTour } from "./validate";
 export { leastDistances, nearestNeighbour, completeNetworkLayout, placeEdgeLabels } from "./tsp";

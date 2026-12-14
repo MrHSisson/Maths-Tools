@@ -16,6 +16,8 @@ export default function WorkingPage({ children, watch, heading = "Your working",
   useEffect(() => {
     const b = box.current;
     if (!b) return;
+    // the Studio working pop-up always follows the end of the page, whatever the step added
+    if (b.closest("[data-working-bottom]")) { b.scrollTo({ top: b.scrollHeight, behavior: "smooth" }); return; }
     const first = b.querySelector<HTMLElement>("[data-newest]")?.firstElementChild as HTMLElement | null | undefined;
     if (!first) { b.scrollTo({ top: 0 }); return; }
     // keep the top of the new work in view, with a little of what came before it above
@@ -25,7 +27,7 @@ export default function WorkingPage({ children, watch, heading = "Your working",
   return (
     <div ref={box} style={{ position: "absolute", inset: 0, background: "#fff", overflowY: "auto", overflowX: "hidden", containerType: "inline-size" } as CSSProperties}>
       <div style={{ padding: "12px 60px 20px 18px", ...label }}>{heading}</div>
-      <div style={{ width: "100%", maxWidth: "46em", margin: "0 auto", padding: "0 1.2em 3em", boxSizing: "border-box", fontSize: "clamp(18px, 3cqw, 30px)", display: "flex", flexDirection: "column", gap: "1.1em" }}>
+      <div style={{ width: "100%", maxWidth: "46em", margin: "0 auto", padding: "0 1.2em 3em", boxSizing: "border-box", fontSize: "calc(clamp(18px, 3cqw, 30px) * var(--working-scale, 1))", display: "flex", flexDirection: "column", gap: "1.1em" }}>
         {children}
         {hint && <div style={{ ...label, textTransform: "none", letterSpacing: 0, fontSize: 14, fontWeight: 500 }}>{hint}</div>}
       </div>

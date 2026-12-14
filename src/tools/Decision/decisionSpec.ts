@@ -77,7 +77,7 @@ export const DECISION_CHAPTERS: DecisionChapter[] = [
     ],
   },
   {
-    id: "DD", name: "Linear programming", toolIds: ["lp-formulate", "lp-graphical", "lp-simplex", "lp-roadmap"],
+    id: "DD", name: "Linear programming", toolIds: ["lp-formulate", "lp-graphical", "lp-simplex"],
     resources: [
       aqa("D1", "D1 Linear Programming"), aqa("D2", "D2 Simplex Algorithm"), aqa("D2", "D2 Simplex Algorithm MS"),
       edx("D1", "D1 Linear programming - Formation of problems"), edx("D1", "D1 Linear programming - Graphical"),
@@ -180,7 +180,7 @@ export const DECISION_PAIRINGS: Record<string, SubToolRef[]> = {
   DC5: [nf("potentials", "Flow from potentials", "a"), nf("augment", "Augment flow", "a")],
   DC6: [nf("examLower", "Lower capacities, claims and upgrades", "a", "exam")],
   DC7: [nf("nodeCap", "Node capacities", "a")],
-  // DD: linear programming. DD2 (graphical methods) has Draw the region, Solve a problem and Integer solutions; the range of k and redundant constraints are still to come. The roadmap page is listed on the chapter card, not under a statement.
+  // DD: linear programming. DD2 (graphical methods) has Draw the region, Solve a problem and Integer solutions; the range of k and redundant constraints are still to come. The roadmap page is benched (docs/BACKBENCH.md): not listed on the hub until it is reworked.
   DD1: [plain("lp-formulate", "constraint", "Write a constraint", true), plain("lp-formulate", "problem", "Formulate a problem", true)],
   DD2: [plain("lp-graphical", "region", "Draw the region", true), plain("lp-graphical", "solve", "Solve a problem", true), plain("lp-graphical", "integer", "Integer solutions", true), plain("lp-graphical", "reason", "Reasoning", true)],
   DD3: [plain("lp-simplex", "setup", "Set up the tableau", false), plain("lp-simplex", "solve", "Solve a problem", false), plain("lp-simplex", "forms", "Non-standard problems", false), plain("lp-simplex", "practical", "Is it practical?", false)],
@@ -235,7 +235,9 @@ export const DECISION_GROUPS: Record<string, { heading: string; links: SubToolRe
 };
 
 /** A chapter's exam-style practice: the one mixed generator its page opens from the exam card (placed nowhere else, like every sub-tool). */
-export const DECISION_EXAM: Record<string, { text: string; ref: SubToolRef }> = {
+/** a chapter's exam-style practice: the card's text, the mixed question, and (where there are any) the single kinds listed as rows under it */
+export const DECISION_EXAM: Record<string, { text: string; ref: SubToolRef; more?: SubToolRef[] }> = {
   DC: { text: "Multi-part questions in the style of the paper, mixing everything in the chapter: flows, cuts, supersources and augmenting.", ref: nf("examAny", "Any exam question", "as", "exam") },
   DE: { text: "Multi-part questions in the style of the paper, mixing everything in the chapter: build the network, find the times, then a change or a claim.", ref: cpa("exAlAny", "Any A-level exam question", "a", "exam") },
+  DD: { text: "Multi-part questions in the style of the paper: formulate a situation, draw the feasible region and solve, or minimise by the simplex algorithm.", ref: plain("lp-exam", "lpAny", "Any exam question", true), more: [plain("lp-exam", "lpF", "Formulate", true), plain("lp-exam", "lpG1", "Draw and solve", true), plain("lp-exam", "lpS2", "Minimise by simplex", false)] },
 };

@@ -5,7 +5,7 @@ A web app of interactive teaching tools, hosting **two subjects** on one site:
 - **Mathematics** — question-generator tools built around the **"I Do, We Do, You Do"** pedagogy (GCSE strands plus an A-level Pure and Decision
   Mathematics band). Most tools offer Whiteboard, Worked Example and Worksheet modes with difficulty levels, differentiated worksheets and print; some
   add Depth (curated diagnose / explain / extend questions).
-- **Computer Science** — OCR J277 GCSE knowledge and revision tools (Learn · Study · Cards · Quiz · Fill · Exam) on a separate shell, `CSShell`, plus
+- **Computer Science** — *(archived, see `docs/BACKBENCH.md`; not shown on the site)* OCR J277 GCSE knowledge and revision tools (Learn · Study · Cards · Quiz · Fill · Exam) on a separate shell, `CSShell`, plus
   procedural generators (binary, number bases, data units) on the maths shell.
 
 The landing page bands tools by subject. Which tools exist, and which are live or still in development, is shown on the **Tools dashboard** (`/admin`,

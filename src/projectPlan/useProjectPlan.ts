@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { withCatalogue } from "./catalogue";
 import { isProjectPlan, type ProjectPlan } from "../../api/_projectPlan";
 import { mergeEdit } from "./mergePlan";
+import { visiblePlan, withArchived } from "./archive";
 
 import { refreshDevMode } from "../devMode";
 
@@ -17,13 +18,15 @@ async function request(init: RequestInit = {}): Promise<ProjectPlan> {
 }
 
 export function useProjectPlan(open: boolean) {
-  const [plan, setPlan] = useState<ProjectPlan>();
+  // `full` is everything the server holds; `plan` (returned) leaves out the archived strands, and a save puts them back.
+  const [full, setPlan] = useState<ProjectPlan>();
   const [saveError, setSaveError] = useState("");
   const [saving, setSaving] = useState(false);
   const [loadError, setLoadError] = useState("");
   const writing = useRef(false);
   const current = useRef<ProjectPlan>();
-  current.current = plan;
+  current.current = full;
+  const plan = useMemo(() => full && visiblePlan(full), [full]);
 
   const refresh = useCallback(async (signal?: AbortSignal) => {
     if (writing.current) return;
@@ -52,8 +55,9 @@ export function useProjectPlan(open: boolean) {
     };
   }, [open, refresh]);
 
-  async function save(next: ProjectPlan) {
+  async function save(edited: ProjectPlan) {
     if (writing.current) return false;
+    const next = current.current ? withArchived(edited, current.current) : edited;
     if (!isProjectPlan(next)) {
       setSaveError("Check for a circular dependency or a branch moved inside itself.");
       return false;

@@ -10,7 +10,7 @@ import type { InfoSection } from "../types";
 import NetworkView, { EDGE_STYLE, NODE_ROLE_STYLE } from "./representations/NetworkView";
 import MatrixView from "./representations/MatrixView";
 import { SandboxOverlay } from "./representations/SandboxBoard";
-import ExamView from "./ExamView";
+import ExamPaper from "./ExamPaper";
 import ExamPhone from "./ExamPhone";
 import { useQuestionKeeper } from "../questionKeeper";
 import { useRecentQuestions, questionFingerprint } from "../recentQuestions";
@@ -18,6 +18,7 @@ import { generateSeeded, generateFromSeed, replaySeeded } from "../seededGenerat
 import { PinButton } from "../components/PinButton";
 import { STAGE_H } from "./layout";
 import { printSheets } from "./printExam";
+import { examPrintInputs } from "./examPrintInputs";
 import { usePrintBasket, decisionRecipe, hasBasketPrint } from "./usePrintBasket";
 import { savedId } from "../savedLists";
 import { useLayoutMode } from "../layoutMode";
@@ -191,6 +192,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
   }, []);
   const [levelInfoOpen, setLevelInfoOpen] = useState(false);
   const [printOpen, setPrintOpen] = useState(false);
+  const [setupOpen, setSetupOpen] = useState(false); // laptop: the one setup sheet (question type, level, options) that the question page keeps out of sight
   const colorScheme = "default";   // the colour picker was removed (a future accessibility update)
   const optionsPop = usePopover();
 
@@ -503,28 +505,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
     })));
     const skill = skillProblems.length ? { title: config.pageTitle, subtitle, layout: { perPage: !!sp?.perPage, fill: !!sp?.fill, space: sp?.noBox ? ("none" as const) : sp?.dots ? ("dots" as const) : ("auto" as const) }, questions: skillQuestions } : null;
     let inputs: Parameters<typeof printSheets>[0] = [];
-    if (examProblems.length) {
-      const { renderToStaticMarkup } = await import("react-dom/server");
-      inputs = examProblems.map((pr) => {
-        // a written-working picture (Dimensional Analysis) is drawn to fit a screen panel: on paper the student writes their own, so nothing is drawn
-        const draw = (view?: unknown) => pr.dim ? "" : renderToStaticMarkup(<>{renderCanvas ? renderCanvas(pr, view ? { caption: "", edgeStates: {}, flowView: view as SolveStep["flowView"] } : undefined) : null}</>);
-        const drawStep = (st: SolveStep) => pr.dim ? "" : renderToStaticMarkup(<>{renderCanvas ? renderCanvas(pr, st) : null}</>);
-        const hasAug = pr.exam!.parts.some((x) => x.role === "augment");
-        return {
-          title: config.pageTitle, subtitle, exam: pr.exam!, questionFigure: pr.exam!.screenFigureOnly ? "" : draw(), workingBox: !!pr.dim, partFigures: pr.exam!.parts.map((p, k, all) => (p.figure && all[k - 1]?.figure?.label !== p.figure.label ? draw(p.figure.view) : null)), answerFigures: pr.exam!.parts.map((p) => (p.stepView ? drawStep(p.stepView) : p.view ? draw(p.view) : null)),
-          // where the student draws (potentials, flow augmentation) they get the network with nothing on it: no capacities, no flows
-          blankFigures: pr.exam!.parts.map((p) => {
-            if (p.blankStep) return drawStep(p.blankStep);
-            if (!p.view || !(p.role === "potentials" || p.role === "augment" || (p.role === "superAdd" && hasAug))) return null;
-            // the student ADDS the supersource / supersink, so none of these networks has them: they draw them on the first one and work on it
-            const addsSuper = pr.exam!.parts.some((x) => x.role === "superAdd");
-            const base = (p.figure?.view ?? pr.flow?.examView ?? {}) as { net?: unknown; labelPos?: unknown };
-            const v = (p.role === "superAdd" || (p.role === "augment" && addsSuper) ? base : p.view) as { net?: unknown; labelPos?: unknown };
-            return draw({ net: v.net, labelPos: v.labelPos ?? pr.flow?.labelPos, hideBounds: true });
-          }),
-        };
-      });
-    }
+    if (examProblems.length) inputs = await examPrintInputs(examProblems, renderCanvas, config.pageTitle, subtitle);
     printSheets(inputs, skill, { papers: mode !== "answers", schemes: mode !== "questions", win });
   };
   printProblemsRef.current = printProblemList;
@@ -536,37 +517,27 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
 
   // ── pieces ────────────────────────────────────────────────────────────────────
   const home = homeTarget();
+  // The top of every page, as on the Decision and Mechanics hubs: no coloured bar, just a small "‹ back" breadcrumb at the left, the menu at the right, on the page itself.
+  // On a phone, once a question is showing, the setup in one quiet line sits between them (tap to change it).
+  const setupLine = narrow && started && !chooser
+    ? [...topOptions.map((o) => o.choices.find((c) => c.value === options[o.key])?.label ?? ""), tabs.length > 1 ? tabs.find((t) => t.key === subTool)?.label ?? "" : "", hasLevels ? `L${level}` : ""].filter(Boolean).join(" · ")
+    : "";
   const navBar = (
     <>
     <div className="bg-blue-900 shadow-lg">
       <div className="max-w-[1500px] mx-auto px-2 sm:px-8 py-1.5 sm:py-3 flex justify-between items-center gap-2">
-        <button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} className="flex items-center gap-1.5 sm:gap-2 text-white hover:bg-blue-800 px-2.5 py-2 min-h-[40px] sm:px-4 rounded-lg transition-colors">
-          {home.hub ? <ChevronLeft size={narrow ? 20 : 24} /> : <Home size={narrow ? 20 : 24} />}
-          {!narrow && <span className="font-semibold text-lg">{home.label}</span>}
+        <button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} className="flex items-center gap-1.5 text-white hover:bg-blue-800 px-2.5 py-2 min-h-[40px] rounded-lg transition-colors shrink-0">
+          {home.hub ? <ChevronLeft size={18} /> : <Home size={18} />}
+          <span className="font-semibold text-base">{home.label}</span>
         </button>
-        {narrow && (
-          <div className="flex-1 min-w-0 text-center leading-tight">
-            <div className="text-white font-semibold text-[15px] truncate">{config.pageTitle}</div>
-            {started && !chooser && (
-              // breadcrumb: each part reopens the start screen where it was chosen
-              <div className="flex items-center justify-center gap-1 text-[12px] text-blue-200 whitespace-nowrap overflow-hidden">
-                {[
-                  ...topOptions.map((o, i) => ({ label: o.choices.find((c) => c.value === options[o.key])?.label ?? o.label, onClick: () => { setLaunchIdx(i); setStarted(false); } })),
-                  ...(tabs.length > 1 ? [{ label: tabs.find((t) => t.key === subTool)?.label ?? "", onClick: () => { setLaunchIdx(topOptions.length); setStarted(false); } }] : []),
-                  ...(hasLevels ? [{ label: `L${level}`, onClick: () => setDrawer(true) }] : []),
-                ].filter((c) => c.label).map((c, i) => (
-                  <span key={c.label + i} className="flex items-center gap-1 min-w-0">
-                    {i > 0 && <span className="text-blue-400">›</span>}
-                    <button onClick={c.onClick} className="py-3.5 -my-3.5 underline decoration-blue-400/60 underline-offset-2 truncate active:text-white">{c.label}</button>
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
+        {setupLine && (
+          <button onClick={() => setDrawer(true)} aria-label="Change the question type, level and options" className="min-w-0 flex items-center gap-1 px-2 py-2 -my-2 text-[13px] font-medium text-blue-100 active:text-white">
+            <span className="truncate">{setupLine}</span><ChevronDown size={14} className="shrink-0" />
+          </button>
         )}
-        <div className="relative">
+        <div className="relative shrink-0">
           <button onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close the menu" : "Open the menu"} aria-expanded={menuOpen} className="text-white hover:bg-blue-800 p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg transition-colors">
-            {menuOpen ? <X size={narrow ? 22 : 28} /> : <Menu size={narrow ? 22 : 28} />}
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
           {menuOpen && <MenuDropdown onClose={() => setMenuOpen(false)} onOpenInfo={() => setInfoOpen(true)} keeper={isPhone ? undefined : keeper} printables={isPhone ? [] : [
             ...(config.printTemplates ? [{ label: "Print templates…", hint: "Blank grids and boxes to plot histograms and Gantt charts", onClick: () => setPrintOpen(true) }] : []),
@@ -594,11 +565,11 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
     setOptions(opts);
     newQuestion(lv, subTool, opts);
   };
-  const controlRow = (
+  const controlRowFor = (compact: boolean) => (
       // three cells like ToolShell's toolbar: the level buttons at the start, Question Options always in the exact centre (whatever the number of
       // levels), pin and New Question at the end. Narrower windows wrap instead.
-      <div className="flex flex-wrap items-center justify-between gap-x-2 xl:gap-x-4 gap-y-3 lg:grid lg:grid-cols-[1fr_auto_1fr] [&_button]:whitespace-nowrap">
-        <div className="flex justify-start">{hasLevels && (
+      <div className={compact ? "flex flex-wrap items-center justify-end gap-2 [&_button]:whitespace-nowrap" : "flex flex-wrap items-center justify-between gap-x-2 xl:gap-x-4 gap-y-3 lg:grid lg:grid-cols-[1fr_auto_1fr] [&_button]:whitespace-nowrap"}>
+        <div className="flex justify-start">{hasLevels && !compact && (
           <div className="relative flex items-center">
           <DifficultyToggle
             value={levelKey(Math.min(level, levelCount))}
@@ -610,8 +581,8 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
           )}
           </div>
         )}</div>
-        {/* always present, always in the same place; greyed when this question type has nothing to choose */}
-        {(
+        {/* always present, always in the same place; greyed when this question type has nothing to choose (the slim exam bar leaves it out instead) */}
+        {!compact && (
           <div className="relative" ref={optionsPop.ref}>
             <button
               onClick={() => { if (visibleOptions.length > 0) optionsPop.setOpen(!optionsPop.open); }}
@@ -629,7 +600,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
             )}
           </div>
         )}
-        <div className="flex gap-2 xl:gap-3 items-center justify-end ml-auto lg:ml-0">
+        <div className={`flex gap-2 xl:gap-3 items-center justify-end ${compact ? "" : "ml-auto lg:ml-0"}`}>
           {hereItems.length > 0 && !isPhone && (
             <div className="flex items-center rounded-xl border border-slate-200 bg-white h-10" role="group" aria-label="Move through the saved questions">
               <button onClick={() => stepSaved(-1)} disabled={!canStepBack} aria-label="Previous saved question" title="Previous saved question" className="w-10 h-10 flex items-center justify-center text-blue-900 hover:bg-slate-50 rounded-l-xl disabled:opacity-30"><ChevronLeft size={18} /></button>
@@ -644,20 +615,63 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
         </div>
       </div>
   );
+  const controlRow = controlRowFor(false);
 
   // the tiles for every combination of the chooser's filters (course × practice…), so the open chooser keeps one height whatever is chosen
   const chooserVariants = chooser ? chooserFilters.reduce<Array<Record<string, string>>>((acc, o) => acc.flatMap((a) => o.choices.map((c) => ({ ...a, [o.key]: c.value }))), [{}]).map((values) => ({ values, tabs: tabsFor(config, settle(config, { ...options, ...values }, level)) })) : undefined;
-  const topicChooser = chooser ? (
+  const topicChooserFor = (startOpen: boolean, after?: () => void) => chooser ? (
     <TopicChooser chooser={chooser} filters={chooserFilters} options={options} tabs={tabs} variants={chooserVariants} subTool={subTool} narrow={narrow}
-      startOpen={typeof window !== "undefined" && !/[?&](tool|level)=/.test(window.location.search)}
-      onFilter={chooseTop} onTopic={(k) => { chooseSubTool(k); }} />
+      startOpen={startOpen}
+      onFilter={chooseTop} onTopic={(k) => { chooseSubTool(k); after?.(); }} />
   ) : null;
+  const topicChooser = topicChooserFor(typeof window !== "undefined" && !/[?&](tool|level)=/.test(window.location.search) && !problem.exam);
 
-  const controlBar = (
-    <div className={`${CARD} px-3 py-3 sm:px-5 sm:py-4 flex flex-col gap-3`}>
-      {controlRow}
-    </div>
+  // ── Laptop: the question page stays quiet. Choosing (question type, level, options) lives in one setup sheet, opened from a single chip on the slim bar. ──
+  const setupLabel = [tabs.find((t) => t.key === subTool)?.label, hasLevels ? `Level ${Math.min(level, levelCount)}` : ""].filter(Boolean).join(" · ");
+  const setupChip = (
+    <button onClick={() => setSetupOpen(true)} aria-haspopup="dialog" title="Change the question type, level and options"
+      className="h-10 min-w-0 max-w-[26rem] inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+      <SlidersHorizontal size={16} className="shrink-0 text-slate-500" /><span className="truncate">{setupLabel || "Set up"}</span><ChevronDown size={16} className="shrink-0 text-slate-400" />
+    </button>
   );
+  const setupHeading = (t: string) => <div className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-slate-400">{t}</div>;
+  const setupSheet = setupOpen ? (
+    <div className="fixed inset-0 z-[90] bg-slate-900/40 flex items-start justify-center overflow-y-auto p-4 sm:p-8" onClick={() => setSetupOpen(false)} role="dialog" aria-label="Set up questions">
+      <div className="w-full max-w-3xl rounded-2xl border border-slate-300 bg-white shadow-lift" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between px-6 pt-4 pb-3">
+          <div className="text-base font-semibold text-slate-900">Set up questions</div>
+          <button onClick={() => setSetupOpen(false)} aria-label="Close" className="-mr-2 w-10 h-10 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100"><X size={20} /></button>
+        </div>
+        <div className="px-6 pb-5 flex flex-col gap-6">
+          {!chooser && topOptions.map((o) => (
+            <div key={o.key}>{setupHeading(o.label)}<SegButtons value={options[o.key]} opts={o.choices} onChange={(v) => chooseTop(o.key, v)} /></div>
+          ))}
+          {chooser ? topicChooserFor(true, () => setSetupOpen(false)) : tabs.length > 1 && (
+            <div>{setupHeading("Question type")}
+              <div className="flex flex-wrap gap-2">
+                {tabs.map((t) => (
+                  <button key={t.key} disabled={tabOff(t, options, level, t.key)} title={tabOff(t, options, level, t.key) ? "Not available with this A2 Questions setting" : undefined}
+                    onClick={() => { chooseSubTool(t.key); setSetupOpen(false); }} className={`${tabBtn(subTool === t.key)} disabled:opacity-40 disabled:cursor-not-allowed`}>{t.label}</button>
+                ))}
+              </div>
+            </div>
+          )}
+          {hasLevels && (
+            <div>{setupHeading("Level")}
+              <div className="flex items-center gap-2">
+                <DifficultyToggle value={levelKey(Math.min(level, levelCount))} levels={Array.from({ length: levelCount }, (_, i) => levelKey(i + 1))} onChange={(v) => changeLevel(parseInt(v.replace("level", ""), 10))} />
+                {config.levelInfo && levelLabelList && <LevelInfoButton onClick={() => setLevelInfoOpen(true)} />}
+              </div>
+            </div>
+          )}
+          {visibleOptions.length > 0 && <div>{setupHeading("Question options")}<DecisionOptionGroups groups={visibleOptions} options={options} level={level} sub={subTool} onChange={changeOption} split={optionsSplit} /></div>}
+        </div>
+        <div className="border-t border-slate-200 px-6 py-3 flex justify-end">
+          <button onClick={() => setSetupOpen(false)} className="px-6 h-10 rounded-xl bg-blue-900 text-white font-semibold text-base hover:bg-blue-800">Done</button>
+        </div>
+      </div>
+    </div>
+  ) : null;
 
   // Step controls live at the foot of the Answer section (as in the other tools' worked examples), not in the
   // question control bar: ◀ back · where we are · Show all ⇄ Step by step · next ▶, then a dot strip.
@@ -862,7 +876,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
   );
 
   // an honest nudge: these tools are made for a bigger screen
-  const phoneNote = <p className="text-center text-xs text-slate-500 leading-snug px-3 pt-1">Works best on a tablet or laptop. Some features aren't available on a phone.</p>;
+  const phoneNote = <p className="text-center text-[11px] text-slate-400 leading-snug px-3 pt-1">Best on a tablet or laptop.</p>;
   // the phone's open page: the question as plain text, then (on request) the whole solution, scrolling: no cards, no stepper
   const examplePhoneSolution = (
     <div className="flex flex-col gap-5 px-1 pb-6">
@@ -877,9 +891,9 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
     // The table and the graph share the stage (a switch, automatic when a step builds the table).
     <div className={`flex flex-col gap-2.5 p-3 ${atQuestion ? "" : "h-full"}`}>
       {atQuestion
-        ? <div className="text-center font-semibold text-gray-900 leading-snug shrink-0 text-xl py-1"><InlineMath text={problem.prompt} /></div>
+        ? <div className="text-left font-medium text-gray-900 leading-relaxed shrink-0 text-lg py-1"><InlineMath text={problem.prompt} /></div>
         : <button type="button" onClick={() => setPromptOpen((o) => !o)} aria-expanded={promptOpen}
-            className={`text-center font-semibold text-gray-900 leading-snug shrink-0 text-sm ${promptOpen ? "" : "line-clamp-2"}`}><InlineMath text={problem.prompt} /></button>}
+            className={`text-left font-medium text-gray-900 leading-snug shrink-0 text-sm ${promptOpen ? "" : "line-clamp-2"}`}><InlineMath text={problem.prompt} /></button>}
       {showMatrix && (
         <div className="flex rounded-lg border border-gray-300 overflow-hidden self-center text-sm font-bold shrink-0">
           {(["graph", "table"] as const).map((t) => (
@@ -959,7 +973,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
           </div>
         </div>
   ) : null;
-  const body = problem.exam ? isPhone ? null : <ExamView key={problem.exam.id} problem={problem} shown={shown} onPractise={practiseThis} footer={footer} narrow={isPhone} tablet={isTablet} /> : example;
+  const body = problem.exam ? isPhone ? null : <ExamPaper key={problem.exam.id} problem={problem} shown={shown} onPractise={practiseThis} footer={footer} narrow={narrow} /> : example;
 
   if (failed)
     return (
@@ -1031,15 +1045,18 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
           {navBar}
           <RotateHint show={isTablet && layout.portrait} />
           <div className="min-h-screen px-4 pt-6 pb-10" style={{ backgroundColor: PAGE_BG }}>
-            <div className={`${isTablet ? "max-w-xl" : "max-w-md"} mx-auto flex flex-col gap-3`}>
+            <div className={`${isTablet ? "max-w-xl" : "max-w-md"} mx-auto flex flex-col gap-2`}>
               {launchIdx > 0 && <button onClick={() => setLaunchIdx(launchIdx - 1)} className="self-start text-sm font-semibold text-blue-900 mb-1">‹ Back</button>}
-              <h2 className="text-xl font-semibold text-slate-900 mb-1">{st.title}</h2>
+              <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{config.pageTitle}</h1>
+              <h2 className="text-sm font-medium text-slate-500 mb-1">{st.title}</h2>
+              <div className="overflow-hidden rounded-xl border border-slate-200 bg-white divide-y divide-slate-100">
               {st.choices.map((c) => (
                 <button key={c.value} onClick={() => { st.pick(c.value); if (launchIdx + 1 >= launchSteps.length) setStarted(true); else setLaunchIdx(launchIdx + 1); }}
-                  className="flex items-center justify-between text-left bg-white rounded-2xl border border-slate-300 shadow-card px-5 py-4 font-semibold text-slate-900 text-base active:bg-slate-50">
-                  {c.label}<span className="text-slate-300 text-xl">›</span>
+                  className="flex w-full items-center justify-between text-left px-4 py-3.5 font-medium text-slate-900 text-[15px] active:bg-slate-50">
+                  {c.label}<span className="text-slate-300 text-lg">›</span>
                 </button>
               ))}
+              </div>
             </div>
           </div>
         </div>
@@ -1092,19 +1109,27 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
         {isPhone && problem.exam && !drawer && <ExamPhone key={problem.exam.id} problem={problem} shown={shown} onHome={() => { window.location.href = home.href; }} onNew={() => newQuestion()} onOptions={() => setDrawer(true)} onPractise={practiseThis} />}
         {overlay}
         {infoOpen && <InfoModal infoSections={infoSections} title={config.pageTitle} model={aboutModel} current={subTool} onClose={() => setInfoOpen(false)} />}{levelInfoDialog}{printOpen && <PrintTemplates onClose={() => setPrintOpen(false)} />}{basket.ui}
-        <div className="min-h-screen px-3 pt-3 pb-24" style={{ backgroundColor: PAGE_BG }}>
+        <div className={`min-h-screen px-3 pt-3 ${isPhone ? "pb-10" : "pb-24"}`} style={{ backgroundColor: PAGE_BG }}>
           <div className={isTablet ? "max-w-[68rem] mx-auto" : undefined}>
             {topicChooser && <div className="sticky top-0 z-30 -mx-3 px-3 pb-2 pt-1" style={{ backgroundColor: PAGE_BG }}>{topicChooser}</div>}
             <div className={phoneSolution && !problem.exam ? "" : `${CARD} overflow-clip`} style={
               phoneSolution && !problem.exam ? undefined : tabletLand && !problem.exam ? { height: `calc(100dvh - ${atQuestion ? "9.5rem" : "12.5rem"} - env(safe-area-inset-bottom))`, minHeight: "24rem" }
               : atQuestion ? undefined : { height: "calc(100dvh - 12rem - env(safe-area-inset-bottom))", minHeight: "26rem" }}>{body}</div>
+            {isPhone && !problem.exam && !drawer && (
+              // a phone has no bar across the foot: the actions sit under the question, in the page
+              <div className="flex items-center gap-2 pt-3">
+                <button onClick={() => setDrawer(true)} aria-label="Options" className="w-12 h-12 shrink-0 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-100"><SlidersHorizontal size={20} /></button>
+                <button onClick={() => jump(atQuestion ? 0 : -1)} className="flex-1 h-12 bg-blue-900 text-white rounded-xl font-semibold text-base flex items-center justify-center gap-2 active:bg-blue-800"><Eye size={18} /> {atQuestion ? "Show working" : "Back to the question"}</button>
+                <button onClick={() => newQuestion()} aria-label="New question" title="New question" className="w-12 h-12 shrink-0 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-100"><RefreshCw size={20} /></button>
+              </div>
+            )}
           </div>
         </div>
-        {!drawer && (
+        {!drawer && !isPhone && (
           <>
             {!atQuestion && !(phoneSolution && !problem.exam) && (
               // the stepper: fixed just above the buttons, in the same columns as them (as in the other tools' phone Worked Example)
-              <div className="fixed inset-x-0 z-30 px-3 pt-2 pb-1 bg-white border-t border-slate-200" style={{ bottom: "calc(3.75rem + env(safe-area-inset-bottom))", ...(isTablet ? BAR_INSET : {}) }}>
+              <div className="fixed inset-x-0 z-30 px-3 pt-2 pb-1 bg-[#f8f9fb]/95 backdrop-blur" style={{ bottom: "calc(3.75rem + env(safe-area-inset-bottom))", ...(isTablet ? BAR_INSET : {}) }}>
                 <div className="flex items-center justify-between">
                   <button onClick={() => jump(stepIdx - 1)} aria-label="Previous step" disabled={stepIdx <= 0}
                     className="w-14 h-12 rounded-xl flex items-center justify-center bg-blue-900 text-white disabled:bg-black/10 disabled:text-gray-400 disabled:opacity-40"><ChevronLeft size={24} /></button>
@@ -1131,8 +1156,8 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
                 </div>
               </div>
             )}
-            <div className={`fixed bottom-0 inset-x-0 z-40 bg-white px-3 flex gap-2 ${atQuestion ? "pt-2 border-t border-slate-200" : "pt-1"}`} style={{ ...(isTablet ? BAR_INSET : {}), paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))", height: "calc(3.75rem + env(safe-area-inset-bottom))", boxShadow: atQuestion ? "0 -4px 16px rgba(0,0,0,0.06)" : "none" }}>
-              <button onClick={() => setDrawer(true)} aria-label="Options" className={`${isTablet ? "px-5 gap-2 font-semibold" : "w-14"} h-12 shrink-0 bg-white border border-slate-200 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-50`}><SlidersHorizontal size={20} />{isTablet && "Options"}</button>
+            <div className={`fixed bottom-0 inset-x-0 z-40 bg-[#f8f9fb]/95 backdrop-blur px-3 flex gap-2 ${atQuestion ? "pt-2" : "pt-1"}`} style={{ ...(isTablet ? BAR_INSET : {}), paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))", height: "calc(3.75rem + env(safe-area-inset-bottom))", boxShadow: atQuestion ? "0 -4px 16px rgba(0,0,0,0.06)" : "none" }}>
+              <button onClick={() => setDrawer(true)} aria-label="Options" className={`${isTablet ? "px-5 gap-2 font-semibold" : "w-14"} h-12 shrink-0 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-100`}><SlidersHorizontal size={20} />{isTablet && "Options"}</button>
               {problem.exam ? (
                 // an exam-style question reveals its answers part by part inside the question, so the bar just offers the next question
                 <>
@@ -1143,7 +1168,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
                 <>
                   <button onClick={() => jump(atQuestion ? 0 : -1)} className="flex-1 h-12 bg-blue-900 text-white rounded-xl font-semibold text-base flex items-center justify-center gap-2 active:bg-blue-800"><Eye size={18} /> {atQuestion ? "Show working" : "Hide working"}</button>
                   {!isPhone && <PinButton keeper={savedUi} size="phone" />}
-                  <button onClick={() => newQuestion()} aria-label="New question" title="New question" className={`${isTablet ? "px-5 gap-2 font-semibold" : "w-14"} h-12 shrink-0 bg-white border border-slate-200 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-50`}><RefreshCw size={20} />{isTablet && "New"}</button>
+                  <button onClick={() => newQuestion()} aria-label="New question" title="New question" className={`${isTablet ? "px-5 gap-2 font-semibold" : "w-14"} h-12 shrink-0 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-100`}><RefreshCw size={20} />{isTablet && "New"}</button>
                 </>
               )}
             </div>
@@ -1209,58 +1234,26 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
     );
   }
 
+  // ── Laptop: a quiet page. One slim sticky bar (title · the setup chip · pin · New Question), then the question; choosing lives in the setup sheet. An exam-style question
+  //    is set out as a page of the paper (ExamPaper), the rest keeps the lesson layout's stage. ──
   return (
     <div>
       {navBar}
       {overlay}
-
       {infoOpen && <InfoModal infoSections={infoSections} title={config.pageTitle} model={aboutModel} current={subTool} onClose={() => setInfoOpen(false)} />}{levelInfoDialog}{printOpen && <PrintTemplates onClose={() => setPrintOpen(false)} />}{basket.ui}
-      <div className="min-h-screen p-3 sm:px-8 sm:pt-5 sm:pb-3" style={{ backgroundColor: PAGE_BG }}>
-        <div className="max-w-[1180px] mx-auto">
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-center mb-3 sm:mb-5" style={{ color: "#0f172a" }}>{config.pageTitle}</h1>
-          {/* TOP TIER: the big either/or (e.g. capacity only ⇄ min and max) — it changes the whole kind of network */}
-          {!chooser && topOptions.map((o) => (
-            <div key={o.key} className="flex justify-center mb-4">
-              <div className="inline-flex gap-1 rounded-xl bg-slate-200/60 p-1">
-                {o.choices.map((c) => (
-                  <button
-                    key={c.value}
-                    onClick={() => chooseTop(o.key, c.value)}
-                    className={`px-5 sm:px-8 py-2 rounded-lg font-semibold text-sm sm:text-base transition-colors ${options[o.key] === c.value ? "bg-white text-blue-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}
-                  >
-                    {c.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ))}
-          {/* SECOND TIER: the question styles */}
-          {!chooser && tabs.length > 1 && (
-            <>
-              <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-4">
-                {tabs.map((t) => (
-                  <button
-                    key={t.key}
-                    disabled={tabOff(t, options, level, t.key)} title={tabOff(t, options, level, t.key) ? "Not available with this A2 Questions setting" : undefined}
-                    onClick={() => {
-                      setSubTool(t.key);
-                      newQuestion(level, t.key, options);
-                    }}
-                    className={`${tabBtn(subTool === t.key)} disabled:opacity-40 disabled:cursor-not-allowed`}
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
-            </>
-          )}
-          <div className="flex flex-col gap-4">
-            {topicChooser}
-            {controlBar}
-            <div className={`${CARD} overflow-clip relative`} style={stageOn && stageOpen ? { minHeight: "min(36rem, calc(100dvh - 8rem))" } : undefined}>
-              {body}
-              {stageEl}
-            </div>
+      {setupSheet}
+      <div style={{ backgroundColor: PAGE_BG }}>
+        <div className="max-w-[1180px] mx-auto px-4 sm:px-8 pt-1 pb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h1 className="min-w-0 truncate text-2xl font-semibold tracking-tight" style={{ color: "#0f172a" }}>{config.pageTitle}</h1>
+          <div className="mr-auto min-w-0">{setupChip}</div>
+          {controlRowFor(true)}
+        </div>
+      </div>
+      <div className={`min-h-[calc(100dvh-7.9rem)] px-3 pt-4 ${problem.exam ? "pb-10" : "sm:px-8 pb-3"}`} style={{ backgroundColor: PAGE_BG }}>
+        <div className={`${problem.exam ? "max-w-[900px]" : "max-w-[1180px]"} mx-auto flex flex-col gap-4`}>
+          <div className={`${CARD} overflow-clip relative`} style={stageOn && stageOpen ? { minHeight: "min(36rem, calc(100dvh - 8rem))" } : undefined}>
+            {body}
+            {stageEl}
           </div>
         </div>
       </div>

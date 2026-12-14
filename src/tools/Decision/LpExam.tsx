@@ -20,7 +20,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const key = ctx?.subTool ?? "lpAny";
   return generateLpExam(lv, key === "lpAny" ? "any" : (key as LpChain));
 }
-const solve = (): SolveStep[] => [{ caption: "", edgeStates: {} }]; // an exam question is worked part by part in ExamView, not stepped
+const solve = (): SolveStep[] => [{ caption: "", edgeStates: {} }]; // an exam question is worked part by part in ExamPaper, not stepped
 const renderCanvas = (p: DecisionProblem, step: SolveStep | undefined) => <LpExamCanvas p={p} step={step} />;
 
 export default function LpExam() {

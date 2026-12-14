@@ -1,4 +1,4 @@
-import { DecisionShell, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
+import { DecisionShell, type DecisionShellProps, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
 import type { ShellOption } from "../../shared/decision/types";
 import SxCanvas, { SxSolution, SxPrintFigure, SxPrintWorking, SxStageFigure } from "../../shared/decision/SxWorking";
 import { generateSimplex, type SxKind } from "../../shared/decision/lpSimplexGen";
@@ -223,14 +223,10 @@ const OPTIONS: ShellOption[] = [
   },
 ];
 
-export default function App() {
-  return (
-    <DecisionShell
-      generate={generate}
-      solve={solve}
-      renderCanvas={renderCanvas}
-      renderSolution={renderSolution}
-      config={{
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioSimplex.tsx) */
+export const simplexProps: DecisionShellProps = {
+      generate, solve, renderCanvas, renderSolution,
+      config: {
         pageTitle: "The Simplex Algorithm",
         purpose: "Set up a simplex tableau, choose a pivot and carry out the row operations, solve a problem to its optimum and read what a tableau says, in exact fractions.",
         instruction: "Question",
@@ -252,9 +248,11 @@ export default function App() {
         },
         subTools: SUB_TOOLS,
         options: OPTIONS,
-      }}
-    />
-  );
+      },
+};
+
+export default function App() {
+  return <DecisionShell {...simplexProps} />;
 }
 
 export const __seed = { generate, subTools: SUB_TOOLS, options: OPTIONS };

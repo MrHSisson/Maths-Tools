@@ -461,7 +461,7 @@
    "blocks": [
     {
      "t": "p",
-     "s": "**For:** telling the teacher in plain words what the tool is for. **How it works:** opened from the burger menu (\"About this tool\"); it says what the whole tool is for, then lists each sub-tool with its purpose; a sub-tool opens to show what each of its levels means and what its Question Options do (each one explained in a sentence, such as what 'Extended Range' extends; the same note appears when you hover an option's ⓘ). The level text is the same as in the level (i), which gives the quick version for the tab you are on. It does not explain the modes. It opens by itself the first time a live tool is used on a device (never from a shared link or a lesson step) and then stays out of the way; \"Show tool tips again\" on the landing page menu brings that back. On a phone it is a full-screen sheet. **Where:** every ToolShell, Decision and Computer Science tool, the word games, the Visualiser and the Parallel Lines Explorer (these last ones keep hand-written notes). Each ToolShell tool also has a level (i) beside the level buttons: it says what Level 1, 2 and 3 mean, and tapping a level opens a fuller pop-up with what can be chosen at that level and a button to switch to it."
+     "s": "**For:** telling the teacher in plain words what the tool is for. **How it works:** opened from the burger menu (\"About this tool\"); it says what the whole tool is for, then lists each sub-tool with its purpose; a sub-tool opens to show what each of its levels means and what its Question Options do (each one explained in a sentence, such as what 'Extended Range' extends; the same note appears when you hover an option's ⓘ). The level text is the same as in the level (i), which gives the quick version for the tab you are on. It does not explain the modes. It opens by itself the first time a live tool is used on a device (never from a shared link or a lesson step) and then stays out of the way; \"Show tool tips again\" on the landing page menu brings that back. On a phone it is a full-screen sheet. **Where:** every ToolShell and Decision tool, the word games, the Visualiser and the Parallel Lines Explorer (these last ones keep hand-written notes). Each ToolShell tool also has a level (i) beside the level buttons: it says what Level 1, 2 and 3 mean, and tapping a level opens a fuller pop-up with what can be chosen at that level and a button to switch to it."
     }
    ]
   },
@@ -501,7 +501,7 @@
    "blocks": [
     {
      "t": "p",
-     "s": "**For:** finding a tool by subject. **How it works:** three tabs, GCSE Maths, A-Level and Computer Science, each listing its strands in order of the scheme of work. Computer Science holds the revision topics (\"Computer systems\") and the binary and number-base generators (\"Binary & number bases\") together. The Classroom strand (the Visualiser) shows under every tab; internal pages sit in a Workshop strand that appears only in Developing-tools mode. **Where:** landing page."
+     "s": "**For:** finding a tool by subject. **How it works:** tabs for GCSE Maths, A-Level and Classroom (Computer Science is archived, `docs/BACKBENCH.md`), each listing its strands in order of the scheme of work. The Classroom strand (the Visualiser) shows under every tab; internal pages sit in a Workshop strand that appears only in Developing-tools mode. **Where:** landing page."
     }
    ]
   },
@@ -5468,6 +5468,10 @@
    ],
    "changes": [
     {
+     "date": "2026-12-13",
+     "title": "Studio Lab: a fresh template for exam questions, outside the Decision shell"
+    },
+    {
      "date": "2026-12-04",
      "title": "Simplex: Make It Feasible stages, and a clearer first pivot"
     },
@@ -5482,10 +5486,6 @@
     {
      "date": "2026-11-28",
      "title": "Simplex: Read a tableau in context at both levels; 4 × 4 removed"
-    },
-    {
-     "date": "2026-11-28",
-     "title": "Graphical linear programming (DD2) built, dev-gated; Formulating and the Simplex Algorithm go live"
     }
    ]
   },
@@ -5833,177 +5833,6 @@
     }
    ]
   },
-  "embedded-systems": {
-   "changes": [
-    {
-     "date": "2026-10-27",
-     "title": "1.1.3 Embedded Systems; System Architectures retired"
-    }
-   ]
-  },
-  "binary-addition": {
-   "purpose": "Add binary numbers and shift them, as in OCR J277.",
-   "subTools": [
-    {
-     "key": "binaryAddition",
-     "name": "Binary Addition",
-     "purpose": "Add 8-bit binary numbers column by column and check for overflow.",
-     "levels": [
-      "Two numbers with a carry, but never a column of 1 + 1 + 1",
-      "Two numbers that include a column of 1 + 1 + 1",
-      "Three numbers, added one after another"
-     ]
-    },
-    {
-     "key": "binaryShifts",
-     "name": "Binary Shifts",
-     "purpose": "Shift an 8-bit number left or right and see what it does to its value.",
-     "levels": [
-      "Do the shift and write the 8-bit result",
-      "Do the shift, then say what happens to the denary value (×2ⁿ or ÷2ⁿ)"
-     ]
-    }
-   ],
-   "changes": []
-  },
-  "number-bases": {
-   "purpose": "Convert between denary, binary and hexadecimal, with place-value working.",
-   "subTools": [
-    {
-     "key": "denBin",
-     "name": "Denary ↔ Binary",
-     "purpose": "Convert between denary and binary.",
-     "levels": [
-      "One nibble: 4-bit binary, denary 0–15",
-      "A full byte: 8-bit binary, denary 16–255"
-     ]
-    },
-    {
-     "key": "denHex",
-     "name": "Denary ↔ Hex",
-     "purpose": "Convert between denary and hexadecimal.",
-     "levels": [
-      "One nibble: denary 0–15, one hex digit",
-      "A full byte: denary 16–255, two hex digits"
-     ]
-    },
-    {
-     "key": "binHex",
-     "name": "Binary ↔ Hex",
-     "purpose": "Convert between binary and hexadecimal.",
-     "levels": [
-      "One nibble: 4-bit binary, one hex digit",
-      "A full byte: 8-bit binary, two hex digits"
-     ]
-    }
-   ],
-   "changes": [
-    {
-     "date": "2026-10-04",
-     "title": "Number Bases moved onto the shared place value table (stage 2 of 3)"
-    },
-    {
-     "date": "2026-10-03",
-     "title": "Duplicate green answer box retired across ToolShell tools"
-    }
-   ]
-  },
-  "data-units": {
-   "purpose": "Convert between bits, nibbles, bytes and bigger units, using the OCR J277 scale.",
-   "subTools": [
-    {
-     "key": "bytesUp",
-     "name": "Bytes & Above",
-     "purpose": "Convert between bytes and bigger units; every step is ×1000.",
-     "levels": [
-      "One step, such as 40 000 KB to MB",
-      "Two steps, such as 5 GB to KB",
-      "Three to five steps, such as 2 PB to GB"
-     ]
-    },
-    {
-     "key": "bitsNibbles",
-     "name": "Bits & Nibbles",
-     "purpose": "Convert when a bit or a nibble is at one end, so ×4 and ×2 steps join in.",
-     "levels": [
-      "One step, such as 3 bytes to bits",
-      "Two steps, such as 2 KB to bits",
-      "Three to five steps, such as 2 MB to nibbles"
-     ]
-    }
-   ],
-   "changes": [
-    {
-     "date": "2026-10-10",
-     "title": "Stronger tool pills and mode tabs; Data Units scale starts on the relevant units"
-    },
-    {
-     "date": "2026-10-04",
-     "title": "Data Units tool; Binary Counting controls tidied"
-    }
-   ]
-  },
-  "file-sizes": {
-   "purpose": "Work out how much storage text, images and sound need.",
-   "subTools": [
-    {
-     "key": "text",
-     "name": "Text",
-     "purpose": "Characters × bits per character gives the file size.",
-     "levels": [
-      "One multiplication, answer in bits",
-      "Answer in bytes or KB; may count a message (spaces and punctuation count)",
-      "Compare ASCII and Unicode, or work back to the characters or bits per character"
-     ]
-    },
-    {
-     "key": "images",
-     "name": "Images",
-     "purpose": "Pixels × colour depth gives the file size.",
-     "levels": [
-      "Small images in bits; work out the colours from the bits",
-      "Exam-size images in bytes, KB or MB; the fewest bits for a power-of-two number of colours",
-      "Colours that are not powers of two, colours given first, several images, and working backwards"
-     ]
-    },
-    {
-     "key": "sound",
-     "name": "Sound",
-     "purpose": "Sample rate × time × bit depth gives the file size.",
-     "levels": [
-      "Short recordings, answer in bits",
-      "Hz and seconds, answer in bytes or KB",
-      "kHz and minutes to convert, comparing recordings, and working backwards"
-     ]
-    }
-   ],
-   "changes": [
-    {
-     "date": "2026-11-09",
-     "title": "Saved questions: named lists that mix tools; pins and the print basket are one saved list; Advent Calendar names backup; every generator rebuilds from its seed"
-    },
-    {
-     "date": "2026-10-26",
-     "title": "File Sizes goes live; tools with no fate settled; Decision exam-style questions become a prong"
-    },
-    {
-     "date": "2026-10-10",
-     "title": "File Sizes (`/file-sizes`, dev-gated) and the shared unit ladder"
-    }
-   ]
-  },
-  "binary-counting": {
-   "changes": [
-    {
-     "date": "2026-10-04",
-     "title": "Data Units tool; Binary Counting controls tidied"
-    },
-    {
-     "date": "2026-10-04",
-     "title": "Binary Counting sandbox + base-aware place value table (stage 1 of 3)"
-    }
-   ]
-  },
   "visualiser": {
    "changes": [
     {
@@ -6073,6 +5902,38 @@
     {
      "date": "2026-11-07",
      "title": "Advent Calendar: big reveal and doors that open on their date"
+    }
+   ]
+  },
+  "studio-formulating": {
+   "changes": [
+    {
+     "date": "2026-12-13",
+     "title": "Studio Lab: a fresh template for exam questions, outside the Decision shell"
+    }
+   ]
+  },
+  "studio-graphical": {
+   "changes": [
+    {
+     "date": "2026-12-13",
+     "title": "Studio Lab: a fresh template for exam questions, outside the Decision shell"
+    }
+   ]
+  },
+  "studio-simplex": {
+   "changes": [
+    {
+     "date": "2026-12-13",
+     "title": "Studio Lab: a fresh template for exam questions, outside the Decision shell"
+    }
+   ]
+  },
+  "studio-lab": {
+   "changes": [
+    {
+     "date": "2026-12-13",
+     "title": "Studio Lab: a fresh template for exam questions, outside the Decision shell"
     }
    ]
   },

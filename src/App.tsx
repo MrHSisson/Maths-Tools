@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import LandingPage from './components/LandingPage';
 import { ToolErrorBoundary } from './components/ToolErrorBoundary';
@@ -57,7 +57,9 @@ function InkLayer() {
   const layout = useLayoutMode();   // ink is for a board or a tablet and up: on a phone (the real device, or View as: Mobile) there is none
   // a deck is a board: ink is on while it is presented (the deck clears it on a slide change), not in its editor or the slide library
   const onDeck = !phone && pathname.startsWith('/decks/') && pathname !== '/decks/library' && !new URLSearchParams(search).has('edit');   // a phone only previews a deck: no ink
-  if (phone || layout.phone) return null;
+  const [narrow, setNarrow] = useState(() => window.innerWidth <= 640);   // a window that narrow is a phone whatever "View as" says
+  useEffect(() => { const on = () => setNarrow(window.innerWidth <= 640); window.addEventListener('resize', on); return () => window.removeEventListener('resize', on); }, []);
+  if (phone || layout.phone || narrow) return null;
   return (TOOL_PATHS.has(pathname) || onDeck) && !NO_INK.has(pathname) ? <InkOverlay key={pathname} /> : null;   // not on the 404 page either
 }
 
