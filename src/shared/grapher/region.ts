@@ -3,12 +3,12 @@ import {symbols} from "./inequality.ts";
 import type {InequalityOp} from "./recipes.ts";
 
 export type Boundary={m:number|"vertical";op:InequalityOp;k:number};
-export type Region={bounds:Boundary[]};
+export type Region={grid?:import("./GridStyle").GridStyle;bounds:Boundary[]};
 export const regionDefault:Region={bounds:[
   {m:0,op:">=",k:0},{m:1,op:"<",k:3},{m:-1,op:"<=",k:3},
 ]};
 export function validRegion(q:Region){
-  return Array.isArray(q?.bounds) && q.bounds.length>=2 && q.bounds.length<=4 &&
+  return !!q && (q.grid===undefined || ["grid","axes","sketch"].includes(q.grid)) && Array.isArray(q.bounds) && q.bounds.length>=2 && q.bounds.length<=4 &&
     q.bounds.every(b=>b && (b.m==="vertical" || (Number.isInteger(b.m)&&Math.abs(b.m)<=3)) &&
       Number.isInteger(b.k)&&Math.abs(b.k)<=5 && typeof b.op==="string" && Object.prototype.hasOwnProperty.call(symbols,b.op));
 }

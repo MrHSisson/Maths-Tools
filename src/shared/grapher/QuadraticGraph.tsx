@@ -1,3 +1,4 @@
+import {GridControl} from "./GridStyle";
 import {GraphGrid} from "./GraphGrid";
 import {symbols} from "./inequality";
 import {quadraticData,type Quadratic} from "./quadratic";
@@ -54,6 +55,7 @@ export function QuadraticControls({model,change}:{model:Quadratic;change:(q:Quad
     </div>
     {(xStep!==(model.xStep??1)||yStep!==(model.yStep??1)) &&
       <small>Grid expanded to keep key points visible. x step {xStep}, y step {yStep}.</small>}
+    <GridControl value={model.grid} change={grid=>change({...model,grid})}/>
   </div>;
 }
 
@@ -74,7 +76,7 @@ export function QuadraticGraph({model,stage,caption=false}:{model:Quadratic;stag
     role="img" aria-label={title+phases[Math.min(2,stage)]}
     fontSize="11" fill="#173452" textAnchor="middle">
     {caption && <text y="-9" x="180" fontSize={comparison?13:line?16:21} fontWeight="600">{title}</text>}
-    <GraphGrid xStep={xStep} yStep={yStep}/>
+    <GraphGrid grid={model.grid} xStep={xStep} yStep={yStep}/>
     <svg x="36" y="20" width="288" height="220" viewBox="36 20 288 220" overflow="hidden">
       {region?.kind==="linear" && line && stage>=1 && <>
         {stage>=2 && <path d={`M36 ${y(line.k-line.m*bound)} L324 ${y(line.k+line.m*bound)} V${region.above?20:240} H36Z`}

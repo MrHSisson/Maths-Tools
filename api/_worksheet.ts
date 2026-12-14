@@ -1,5 +1,5 @@
 export const papers = ["Blank", "Lined", "Squared"] as const;
-export type Line = { slope: number; intercept: number };
+export type Line = { grid?:import("../src/shared/grapher/GridStyle").GridStyle; slope: number; intercept: number };
 export type SharingRow = {name:string; units:number; unitLabel:string; total:string};
 export function sharingRows(value:unknown): value is SharingRow[] {
   return Array.isArray(value) && [2,3].includes(value.length) && value.every(r =>
@@ -22,6 +22,7 @@ function validDiagram(d:Diagram) {
   const positive=(v:number,max=99)=>Number.isInteger(v) && v>0 && v<=max;
   const parts=(a:number[])=>Array.isArray(a) && a.length>=1 && a.length<=4 && a.every(n=>positive(n));
   const factor=(n:number)=>positive(n,120) && n>=2;
+  if((d?.kind==="region" || d?.kind==="quadratic") && d.model?.grid!==undefined && !["grid","axes","sketch"].includes(d.model.grid)) return false;
   switch(d?.kind) {
     case "quadratic": return !!d.model && [-2,-1,1,2].includes(d.model.a) && Number.isInteger(d.model.b) && Math.abs(d.model.b)<=4 && Number.isInteger(d.model.c) && Math.abs(d.model.c)<=5 &&
       (d.model.xStep===undefined || [0.5,1,2].includes(d.model.xStep)) &&
@@ -87,7 +88,8 @@ export function parseSheet(data: string): Sheet {
       throw new Error("Use one valid diagram per textbook item. Check the values and diagram type.");
     if (q.bars !== undefined && (!s.sections || q.line !== undefined || !sharingRows(q.bars)))
       throw new Error("Sharing bars require a textbook section and two or three complete rows.");
-    if (q.line !== undefined && (!s.sections || !Number.isInteger(q.line?.slope) ||
+    if (q.line !== undefined && (!s.sections ||
+        (q.line?.grid!==undefined && !["grid","axes","sketch"].includes(q.line.grid)) || !Number.isInteger(q.line?.slope) ||
         Math.abs(q.line.slope)>5 || !Number.isInteger(q.line.intercept) || Math.abs(q.line.intercept)>4))
       throw new Error("Line graphs require textbook sections and integer coefficients within range.");
   }

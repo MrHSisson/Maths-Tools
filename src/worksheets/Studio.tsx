@@ -1,3 +1,4 @@
+import {LineControls} from "./LineControls";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Library, {type Reference} from "./Library";
@@ -220,10 +221,8 @@ export default function Studio() {
             <option value="areaModel">Area model</option><option value="numberLine">Number line</option><option value="integerLine">Signed jump</option>
             <option value="ratioTable">Ratio table</option>{item.bars && <option value="bars">Sharing bars</option>}
           </select></label>
-          {item.line && (["slope","intercept"] as const).map(k=><label key={k}>{k==="slope"?"Gradient":"Intercept"}<select value={item.line![k]} onChange={e=>replace(index,1,withLine(item,{...item.line!,[k]:Number(e.target.value)}))}>
-            {Array.from({length:k==="slope"?11:9},(_,i)=><option key={i}>{i-(k==="slope"?5:4)}</option>)}
-          </select></label>)}
         </div>}
+        {current && item.line && <LineControls line={item.line} change={line=>replace(index,1,withLine(item,line))}/>}
         {current && item.diagram && <DiagramControls diagram={item.diagram} change={d=>replace(index,1,withDiagram(item,d))}/>}
         {(["question","answer"] as const).map(k => <label key={k}>{k==="question"?"Prompt":"Answer"}<textarea rows={3} value={item[k]} onChange={e => replace(index,1,{...item,[k]:e.target.value})}/></label>)}
         <button disabled={s.items.length>=200} onClick={() => replace(index+1,0,{question:"",answer:""})}><Plus size={15}/>{current?"Add part":"Add question"}</button>

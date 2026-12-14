@@ -2,10 +2,10 @@ import {linearRegion,quadraticRegion} from "./inequality.ts";
 import {transformation,type InequalityOp} from "./recipes.ts";
 import {buildCurveSpec,getQuadraticFOIs,quadraticRoots} from "./mathEngine.ts";
 
-export type Quadratic={a:number;b:number;c:number;inequality?:InequalityOp;xStep?:number;yStep?:number;transform?:{h:number;k:number;scale:number};line?:{m:number;k:number}};
+export type Quadratic={grid?:import("./GridStyle").GridStyle;a:number;b:number;c:number;inequality?:InequalityOp;xStep?:number;yStep?:number;transform?:{h:number;k:number;scale:number};line?:{m:number;k:number}};
 export const quadraticDefault:Quadratic={a:1,b:-2,c:-3};
 export function validQuadratic(q:Quadratic){
-  return !!q && [1,2,-1,-2].includes(q.a) && Number.isInteger(q.b) && Math.abs(q.b)<=4 &&
+  return !!q && (q.grid===undefined || ["grid","axes","sketch"].includes(q.grid)) && [1,2,-1,-2].includes(q.a) && Number.isInteger(q.b) && Math.abs(q.b)<=4 &&
     Number.isInteger(q.c) && Math.abs(q.c)<=5 &&
     (q.xStep===undefined || [0.5,1,2].includes(q.xStep)) &&
     (q.yStep===undefined || [0.5,1,2,5].includes(q.yStep)) &&

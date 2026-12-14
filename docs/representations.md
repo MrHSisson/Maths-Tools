@@ -100,3 +100,9 @@ Use **Quadratic inequalities** to solve for x. For example, `S.quadratic("i2","S
 ### Overlapping inequalities
 
 Use **Overlapping inequalities** in the gallery, slide chooser or worksheet diagram menu. Build a slide with `S.region("r1","Where do all three hold?",{bounds:[{m:0,op:">=",k:0},{m:1,op:"<",k:3},{m:-1,op:"<=",k:3}]})`. Each boundary is y compared with mx + k. Use `m:"vertical"` for x compared with k. Choose two to four boundaries, integer gradients from −3 to 3 and constants from −5 to 5. Each click draws one boundary. The final click shows the common solution. Use `node scripts/worksheet.mjs regions` for four examples.
+
+## Saved presets and graph styles
+
+Choose **Save preset** on any editable gallery card. **Saved** lists named copies stored in the current browser. Use **Manage preset** to rename, update, copy or delete one. Changes to settings stay temporary until saved. Export a reopened preset with **Worksheet JSON** to move it between browsers or give it to an author. In another gallery use **Saved → Import preset**. Import accepts one supported diagram or line, uses the sheet title for the name and regenerates prompts and answers from the maths. Existing drafts and gallery selections are independent.
+
+Use optional `grid` on a straight line, quadratic model or region model. Choose `"grid"` (default), `"axes"` (numbered ticks without grid lines) or `"sketch"` (unmarked axes). This setting is preserved in the worksheet and shared graph slides.

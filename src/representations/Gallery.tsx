@@ -1,13 +1,15 @@
+import {LineControls} from "../worksheets/LineControls";
+import {loadPresets,readPreset,storePreset,removePreset,type Model,type Preset} from "./presets";
 import {collectionSheet,saveNewDraft} from "./sheet";
 import { lazy, Suspense, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, ArrowUpRight, Search, RotateCcw, LineChart, Download } from "lucide-react";
-import { diagramDefaults, withLine, withDiagram, type Diagram, type Line, type Item } from "../worksheets/model";
+import { diagramDefaults, withLine, withDiagram, type Item } from "../worksheets/model";
 import DiagramControls from "../worksheets/DiagramControls";
 import { Axes, WorksheetDiagram } from "../worksheets/Diagrams";
 import "./gallery.css";
 
 const Lab=lazy(()=>import("../tools/Interactive/GrapherLab"));
-type Model=Diagram | {kind:"axes";line:Line};
+
 type Example=Model["kind"]|"intersections"|"transformations"|"linearInequality"|"quadraticInequality";
 const entries: [Example,string,string,string][]=[
   ["triangle","Triangle angles","Geometry","exterior interior isosceles missing angle"],
@@ -60,8 +62,24 @@ function download(items:Item[],title:string){
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 type Choice={item:Item;title:string;model:Model};
-function Playground({entry:[id,title],add}:{entry:typeof entries[number];add?:(choice:Choice)=>void}){
-  const [model,set]=useState(()=>initial(id));
+function example(model:Model):Example{
+  if(model.kind!=="quadratic")return model.kind;
+  const q=model.model;
+  if(q.inequality)return q.line?"linearInequality":"quadraticInequality";
+  return q.transform?"transformations":q.line?"intersections":"quadratic";
+}
+function readSaved(){
+  try{return loadPresets(localStorage);}catch{return [];}
+}
+type Save=(name:string,item:Item,id?:string)=>void;
+function Playground({entry:[id,label],preset,save,remove,add}:{
+  entry:typeof entries[number];preset?:Preset;save:Save;remove:(id:string)=>void;add?:(choice:Choice)=>void
+}){
+  const title=preset?.name??label;
+  const [model,set]=useState(()=>preset?.model??initial(id));
+  const [name,rename]=useState(preset?.name??"");
+  const [notice,notify]=useState("");
+  const [editing,edit]=useState(false);
   const [answers,show]=useState(true);
   const blank={question:"",answer:""};
   const item=model.kind==="axes"?withLine(blank,model.line):withDiagram(blank,model);
@@ -77,13 +95,30 @@ function Playground({entry:[id,title],add}:{entry:typeof entries[number];add?:(c
         <p aria-live="polite">{answers && item.answer.split("$").join("")}</p>
       </section>
       <aside>
-        <div className="rep-row"><strong>Settings</strong><button aria-label="Reset settings" onClick={()=>set(initial(id))}><RotateCcw size={16}/></button></div>
-        {model.kind==="axes"? (["slope","intercept"] as const).map((k,i)=>
-          <label key={k}>{i?"Intercept":"Gradient"}<select value={model.line[k]} onChange={e=>set({...model,line:{...model.line,[k]:Number(e.target.value)}})}>
-            {Array.from({length:11-2*i},(_,j)=><option key={j}>{j-5+i}</option>)}</select></label>)
+        <div className="rep-row"><strong>Settings</strong><button aria-label="Reset settings" onClick={()=>set(preset?.model??initial(id))}><RotateCcw size={16}/></button></div>
+        {model.kind==="axes"?<LineControls line={model.line} change={line=>set({kind:"axes",line})}/>
           :<DiagramControls diagram={model} change={set}/>}
         <div className="rep-actions">
           <button disabled={!add} onClick={()=>add?.({item,title,model})}>{add?"Add to selection":"Selection full"}</button>
+          <button onClick={()=>{edit(!editing);notify("");}} aria-expanded={editing}>{preset?"Manage preset":"Save preset"}</button>
+          {editing && <div className="rep-save">
+            <label>Preset name<input value={name} maxLength={80} onChange={e=>rename(e.target.value)} placeholder={label}/></label>
+            <button disabled={!name.trim()} onClick={()=>{
+              try{save(name.trim(),item,preset?.id);notify("Saved in this browser.");edit(false);}
+              catch(e){notify((e as Error).message);}
+            }}>{preset?"Update preset":"Save"}</button>
+            {preset && <>
+              <button disabled={!name.trim()||name.trim()===preset.name} onClick={()=>{
+                try{save(name.trim(),item);notify("Copy saved in this browser.");edit(false);}
+                catch(e){notify((e as Error).message);}
+              }}>Save copy</button>
+              <button onClick={()=>{
+                if(!window.confirm("Delete "+preset.name+" from this browser?")) return;
+                try{remove(preset.id);}catch{notify("Unable to delete this preset.");}
+              }}>Delete</button>
+            </>}
+          </div>}
+          {notice && <small role="status">{notice}</small>}
           <SheetActions items={[item]} title={title}/>
         </div>
         {id==="axes" && <a className="rep-link" href="#grapher">Explore Grapher Lab <ArrowUpRight size={17}/></a>}
@@ -101,25 +136,68 @@ export default function Gallery(){
   const [choices,choose]=useState<Choice[]>([]);
   const [topic,select]=useState("All");
   const [query,search]=useState("");
-  const active=entries.find(([id])=>id===hash);
+  const [saved,refresh]=useState(readSaved);
+  const [message,report]=useState("");
+  const preset=saved.find(p=>"saved-"+p.id===hash);
+  const active=entries.find(([id])=>id===(preset?example(preset.model):hash));
+  function save(name:string,item:Item,id?:string){
+    if(readSaved().some(p=>p.id!==id && p.name.toLowerCase()===name.toLowerCase()))
+      throw Error("That name is taken. Choose another name.");
+    const data=JSON.stringify(collectionSheet([item],name));
+    try{
+      storePreset(localStorage,id??crypto.randomUUID(),data);
+      refresh(readSaved());
+    }catch{throw Error("Browser storage unavailable. Use Worksheet JSON to keep a copy.");}
+  }
+  function remove(id:string){
+    removePreset(localStorage,id);
+    refresh(readSaved());
+    location.hash="library";
+  }
   if(hash==="grapher") return <Suspense fallback="Loading graphs…"><Lab onExit={()=>location.hash="library"}/></Suspense>;
   const matches=(title:string,group:string,tags:string)=>(topic==="All"||topic===group) &&
     query.trim().toLowerCase().split(/\s+/).every(word=>(title+" "+group+" "+tags).toLowerCase().includes(word));
   const filtered=entries.filter(([,title,group,tags])=>matches(title,group,tags));
+  const visible=saved.filter(p=>{
+    const entry=entries.find(([id])=>id===example(p.model));
+    return entry && matches(p.name+" "+entry[1],"Saved",entry[3]);
+  });
   const lab=matches("Grapher Lab","Algebra","graphs quadratic curves intersections transformations inequalities");
   return <main className="rep" data-selection={choices.length>0}>
-    {active?<Playground entry={active} key={hash} add={choices.length<200?choice=>choose([...choices,choice]):undefined}/>:<>
+    {active?<Playground preset={preset} save={save} remove={remove} entry={active} key={hash} add={choices.length<200?choice=>choose([...choices,choice]):undefined}/>:<>
       {location.protocol!=="file:" && <a href="/" className="rep-link"><ArrowLeft size={16}/> Maths Tools</a>}
       <header><h1>Representations</h1><label><Search size={18}/><input type="search" aria-label="Search representations" placeholder="Search models or topics" value={query} onChange={e=>search(e.target.value)}/></label></header>
-      <div className="rep-row">{["All",...new Set(entries.map(e=>e[2]))].map(t=>
-        <button key={t} aria-pressed={topic===t} onClick={()=>select(t)}>{t}</button>)}</div>
+      <div className="rep-row">{["All",...new Set(entries.map(e=>e[2])),"Saved"].map(t=>
+        <button key={t} aria-pressed={topic===t} onClick={()=>select(t)}>{t==="Saved"?"Saved ("+saved.length+")":t}</button>)}</div>
+      {topic==="Saved" && <div className="rep-import">
+        <span>Saved in this browser</span>
+        <label>Import preset<input type="file" accept=".json" className="sr-only" onChange={async e=>{
+          const file=e.target.files?.[0];e.target.value="";
+          if(!file)return;
+          try{
+            if(file.size>200000)throw Error();
+            const {name,model}=readPreset("",await file.text());
+            const item=model.kind==="axes"?withLine({question:"",answer:""},model.line):withDiagram({question:"",answer:""},model);
+            save(name,item);search("");report("Imported "+name);
+          }catch(err){
+            const reason=(err as Error).message;
+            report(reason.startsWith("That name")||reason.startsWith("Browser storage")?reason:"Choose a single diagram exported with Worksheet JSON.");
+          }
+        }}/></label>
+        <span role="status">{message}</span>
+      </div>}
       <div className="rep-grid">
+        {visible.map(p=><a key={p.id} href={"#saved-"+p.id} aria-label={p.name}>
+          <div className="rep-thumb" aria-hidden><div><Drawing model={p.model} answers/></div></div>
+          <small>Saved · {entries.find(([id])=>id===example(p.model))?.[1]}</small>
+          <strong>{p.name}<ArrowUpRight size={17}/></strong>
+        </a>)}
         {filtered.map(([id,title,group])=><a key={id} href={"#"+id} aria-label={title}>
           <div className="rep-thumb" aria-hidden><div><Drawing model={initial(id)} answers/></div></div>
           <small>{group}</small><strong>{title}<ArrowUpRight size={17}/></strong>
         </a>)}
         {lab && <a href="#grapher" className="rep-lab"><div className="rep-thumb"><LineChart size={92} strokeWidth={1.2}/></div><small>Algebra · Interactive tool</small><strong>Grapher Lab <ArrowUpRight size={17}/></strong></a>}
-        {!filtered.length&&!lab&&<button onClick={()=>{search("");select("All")}}>No matches · Clear filters</button>}
+        {topic==="Saved"&&!saved.length?<p>Choose a model and select Save preset to keep it here.</p>:!visible.length&&!filtered.length&&!lab&&<button onClick={()=>{search("");select("All")}}>No matches · Clear filters</button>}
       </div>
     </>}
     {!!choices.length && <section className="rep-selection">

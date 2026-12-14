@@ -42,3 +42,11 @@
 .rep-actions button.rep-link{width:100%;margin:0}
 .rep-actions button:first-child,.rep-selection button.rep-link:first-of-type{background:#163864;color:white}
 @media(max-width:600px){.rep-selection .rep-row button{font-size:12px;padding:7px}.rep-selection strong{font-size:13px}.rep-strip .rep-thumb{height:65px}.rep-strip .rep-thumb>div{transform:scale(.26)}}
+.rep-save,.rep-import{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rep-save{padding:12px;background:#f3f6fa;border-radius:12px}
+.rep-save label,.rep-save input{width:100%}
+.rep-save button:disabled{opacity:.5}
+.rep-import{margin-bottom:20px;font-size:14px}
+.rep-import label{cursor:pointer;padding:8px 12px;border-radius:8px;color:white;background:#163864}
+.rep-import label:focus-within{outline:2px solid #5287c9}
+.rep-grid strong,.rep h1{overflow-wrap:anywhere}
