@@ -214,7 +214,7 @@ function genMinimise(level: number): DecisionProblem {
       scheme: [mk("B1", `Maximise ${tex(P)} (the objective is replaced by its negative: ${tex("P = -Q")}, so that minimising ${tex("Q")} becomes maximising ${tex("P")})`)],
       model: [`Maximise ${tex(P)}, that is ${tex("P = -Q")}`], partId: "stateModification",
       explain: [`The simplex algorithm maximises. Minimising ${tex("Q")} is the same as maximising ${tex("-Q")}, so write ${tex("P = -Q")} and maximise ${tex(P)}.`],
-      practise: { subTool: "forms" },
+      practise: { subTool: "forms", tool: "simplex" },
     };
     // (b) the initial tableau
     const initial = tabView(t0, vars, slacks);
@@ -227,7 +227,7 @@ function genMinimise(level: number): DecisionProblem {
         sxStep("Write each constraint as an equation with a slack variable, and the objective as an equation equal to zero.", [rowsBlock(...eqs.map((e): LpRow => ({ k: "tex", t: e })), { k: "tex", t: `P - ${sxTerms(c, vars)} = 0` })]),
         sxStep("Each equation is one row of the tableau, with the objective row at the top and the right-hand sides in the value column.", [initial]),
       ],
-      practise: { subTool: "setup" },
+      practise: { subTool: "setup", tool: "simplex" },
     };
     // (c) one iteration
     const col = pivotColumn(t0)!.col;
@@ -242,7 +242,7 @@ function genMinimise(level: number): DecisionProblem {
         sxStep("The pivot row is the one with the smallest θ, the value divided by the (positive) entry in the pivot column.", [rowsBlock(...th.map((x): LpRow => ({ k: "tex", t: `\\mathrm{R}${x.row + 1}:\\ ${frTex(t0.rows[x.row][valueCol(t0)])} \\div ${frTex(t0.rows[x.row][col])} = ${frTex(x.value)}${x.row === it.row ? "\\quad\\leftarrow \\text{smallest}" : ""}` }))), tabView(t0, vars, slacks, { pivot: [it.row, it.col] })]),
         sxStep("Divide the pivot row by the pivot to make it 1, then use it to make every other entry in the pivot column 0.", [afterTab]),
       ],
-      practise: { subTool: "solve" },
+      practise: { subTool: "solve", tool: "simplex" },
     };
     // (d) why it is optimal
     const partD: ExamPart = {
@@ -250,7 +250,7 @@ function genMinimise(level: number): DecisionProblem {
       scheme: [mk("E1", `There are no negative values in the objective row (all are non-negative), so no further improvement is possible`)],
       model: [`There are no negative values in the objective row (every entry is non-negative), so the value of ${tex("P")} cannot be increased: the tableau is optimal.`], partId: "explainOptimal",
       explain: [`The objective row holds the rate at which ${tex("P")} would change. If all the entries are non-negative, increasing any variable cannot raise ${tex("P")}.`],
-      stepView: sxStep("", [afterTab]), practise: { subTool: "interpret" },
+      stepView: sxStep("", [afterTab]), practise: { subTool: "interpret", tool: "simplex" },
     };
     // (e) the optimum of the original problem
     const qmin = fr(-pvalue[0], pvalue[1]);
@@ -259,7 +259,7 @@ function genMinimise(level: number): DecisionProblem {
       scheme: [mk("M1", `Reads the values from the final tableau: ${vars.map((v, j) => tex(`${v} = ${frTex(x[j])}`)).join(", ")}, ${tex(`P = ${frTex(pvalue)}`)}`), mk("A1", `The minimum value of ${tex("Q")} is ${tex(`-${frTex(pvalue)}`)}, the negative of the maximum of ${tex("P")} (not ${tex(`${frTex(pvalue)}`)})`)],
       model: [`${vars.map((v, j) => tex(`${v} = ${frTex(x[j])}`)).join(", ")}`, `${tex(`P = ${frTex(pvalue)}`)}, so the minimum value of ${tex("Q")} is ${tex(`Q = -P = ${frTex(qmin)}`)}`], partId: "readOptimum",
       working: [sxStep("Read the values of the variables from the final tableau: a variable that is not basic is 0, and a basic variable is the value in its row.", [afterTab]), sxStep(`The tableau gives the maximum of ${tex("P")}. The original problem asked for the minimum of ${tex("Q")}, and ${tex("Q = -P")}.`, [rowsBlock({ k: "tex", t: `P = ${frTex(pvalue)} \\Rightarrow Q = -${frTex(pvalue)}` })])],
-      stepView: sxStep("", [afterTab]), practise: { subTool: "interpret" },
+      stepView: sxStep("", [afterTab]), practise: { subTool: "interpret", tool: "simplex" },
     };
     const sx = { kind: "setup" as const, level, layout: "A" as const, spec: { sense: "max" as const, c, cons: spec.cons }, startForm: "standard" as const, at: 0 };
     return assemble(intro, [partA, partB, partC, partD, partE], { kind: "lpS2", level, sx });

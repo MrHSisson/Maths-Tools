@@ -172,7 +172,7 @@ export interface ExamPart {
   /** where a student goes to practise this part's skill: a tab, and the Question Options to set there ("Practise this" under the answer) */
   /** which library part built it (so a corpus / report can find it) */
   partId?: string;
-  practise?: { subTool: string; options?: Record<string, string> };
+  practise?: { subTool: string; options?: Record<string, string>; /** which tool, when the same sub-tool key is used by two ("simplex") */ tool?: string };
   /** a question that gives TWO figures: the one this part is about, when it is not the question's main figure. Shown (labelled) while the part is active and as the figure above it on a printed paper. */
   figure?: { label: string; view: unknown };
   /** how the picture looks while this part's answer is showing (a tool's own view state) */

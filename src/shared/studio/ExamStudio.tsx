@@ -114,7 +114,7 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
   /** copy a link that rebuilds exactly this question */
   onShare?: () => void;
   /** where "Practise this" under a part goes (the skill page for that part's skill), or null when there is not one yet */
-  practiseHref?: (target: { subTool: string; options?: Record<string, string> }) => string | null;
+  practiseHref?: (target: { subTool: string; options?: Record<string, string>; tool?: string }) => string | null;
 }) {
   const exam = problem.exam!;
   const parts = exam.parts;

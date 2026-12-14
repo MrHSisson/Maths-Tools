@@ -5468,6 +5468,10 @@
    ],
    "changes": [
     {
+     "date": "2026-12-13",
+     "title": "Studio Lab: a fresh template for exam questions, outside the Decision shell"
+    },
+    {
      "date": "2026-12-04",
      "title": "Simplex: Make It Feasible stages, and a clearer first pivot"
     },
@@ -5482,10 +5486,6 @@
     {
      "date": "2026-11-28",
      "title": "Simplex: Read a tableau in context at both levels; 4 × 4 removed"
-    },
-    {
-     "date": "2026-11-28",
-     "title": "Graphical linear programming (DD2) built, dev-gated; Formulating and the Simplex Algorithm go live"
     }
    ]
   },
@@ -5914,6 +5914,14 @@
    ]
   },
   "studio-graphical": {
+   "changes": [
+    {
+     "date": "2026-12-13",
+     "title": "Studio Lab: a fresh template for exam questions, outside the Decision shell"
+    }
+   ]
+  },
+  "studio-simplex": {
    "changes": [
     {
      "date": "2026-12-13",

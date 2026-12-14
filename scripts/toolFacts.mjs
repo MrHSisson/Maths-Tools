@@ -103,7 +103,7 @@ function decisionSubTools(src) {
 }
 /** The number of levels a Decision tool offers (`levels: n` in its config), or null. */
 function decisionLevels(src) {
-  const m = src.match(/config=\{\{[\s\S]*?\blevels:\s*(\d)/);
+  const m = src.match(/config(?:=\{\{|:\s*\{)[\s\S]*?\blevels:\s*(\d)/);
   return m ? Number(m[1]) : null;
 }
 

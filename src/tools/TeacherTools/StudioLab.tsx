@@ -45,8 +45,9 @@ function fromLink(): { topic: string; level: number; problem: DecisionProblem } 
 
 /** "Practise this" under a part: the Studio skill page for that part's skill. Only the tools already on Studio have a page to go to (the rest leave the button out until they move). */
 const PRACTISE_PAGE: Record<string, string> = { problem: "/studio-formulating", region: "/studio-graphical", solve: "/studio-graphical" };
-const practiseHref = (t: { subTool: string; options?: Record<string, string> }): string | null => {
-  const page = PRACTISE_PAGE[t.subTool];
+const SIMPLEX_PAGE = "/studio-simplex";
+const practiseHref = (t: { subTool: string; options?: Record<string, string>; tool?: string }): string | null => {
+  const page = t.tool === "simplex" ? SIMPLEX_PAGE : PRACTISE_PAGE[t.subTool];
   if (!page) return null;
   const q = new URLSearchParams({ tool: t.subTool, level: "1" });
   for (const [k, v] of Object.entries(t.options ?? {})) q.set(`o_${k}`, v);
