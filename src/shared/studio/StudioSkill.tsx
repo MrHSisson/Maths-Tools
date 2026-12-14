@@ -9,6 +9,7 @@ import { OptionGrid, QOTabs, QO_TABS_ABOVE } from "../components/QOPopovers";
 import type { QOTab } from "../types";
 import { MoreMenu, StudioMenu, type StudioTopic } from "./ExamStudio";
 import { Figure, FigurePanel } from "./figure";
+import QuestionText from "../decision/QuestionText";
 import WorkingPopup from "./WorkingPopup";
 
 // ═════════════════════════════════════════════════════════════════════
@@ -168,7 +169,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
         <div className="mt-4">
           <div className="min-w-0">
             <section className="rounded-2xl bg-white p-5 shadow-lg shadow-indigo-100/60 ring-1 ring-slate-100">
-              <div className="text-[15px] leading-relaxed text-slate-900 sm:text-[17px]">{problem.prompt.split("\n").map((ln, i) => <p key={i} className={i ? "mt-2" : ""}><InlineMath text={ln} /></p>)}</div>
+              <QuestionText prompt={problem.prompt} size="text-base sm:text-lg" compact />
               {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}
               {(!qs?.figure || !qs.hasFigure || qs.hasFigure(problem)) && <FigurePanel>{qs?.figure ? qs.figure(problem) : <Figure problem={problem} shown={shown} step={undefined} />}</FigurePanel>}
             </section>

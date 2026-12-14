@@ -5,6 +5,7 @@ import StepCascade from "../decision/StepCascade";
 import { InlineMath } from "../components/MathRenderer";
 import { useLayoutMode, usePhoneDevice } from "../layoutMode";
 import { Figure } from "./figure";
+import QuestionText from "../decision/QuestionText";
 import PhoneWorking from "./PhoneWorking";
 
 const useNarrowWindow = (): boolean => {
@@ -40,7 +41,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
             <span className={`min-w-0 flex-1 text-[13px] leading-snug text-slate-600 ${qOpen ? "" : "truncate"}`}>{qOpen ? null : <span className="font-semibold text-slate-800">Question · </span>}{qOpen ? null : <InlineMath text={prompt.replace(/\n+/g, " ")} />}{qOpen && <span className="font-semibold text-slate-800">Question</span>}</span>
             <ChevronDown size={16} className={`mt-0.5 shrink-0 text-slate-400 transition ${qOpen ? "rotate-180" : ""}`} />
           </button>
-          {qOpen && <div className="max-h-[38vh] overflow-y-auto px-4 pb-2.5 text-[13px] leading-relaxed text-slate-700">{prompt.split("\n").map((ln, i) => <p key={i}><InlineMath text={ln} /></p>)}</div>}
+          {qOpen && <div className="max-h-[38vh] overflow-y-auto px-4 pb-2.5"><QuestionText prompt={prompt} size="text-[13px] sm:text-sm" compact /></div>}
         </div>
         {phone ? (
           /* phone: no split, small type; the graph is pinned and each finished step folds to one line */
