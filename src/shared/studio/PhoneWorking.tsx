@@ -4,7 +4,7 @@ import type { DecisionProblem, SolveStep } from "../decision/types";
 import { Prose } from "../decision/LpWorking";
 import StepContent, { PAGE, type StepSize } from "./StepContent";
 import { GxGraphOnly } from "../decision/GxWorking";
-import { MechPinned } from "../mechanics/MechWorking";
+import { MechPinned, buildChosen } from "../mechanics/MechWorking";
 import { InlineMath } from "../components/MathRenderer";
 
 // The working on a phone: no split and no big canvas. The graph (when there is one) stays pinned at a modest size at the top; below it the steps come down the page in small
@@ -21,14 +21,15 @@ export default function PhoneWorking({ problem, steps, idx, answer, pinGraph = t
     else endRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, [idx, answer, allOpen]);
   const cur = steps[Math.min(idx, steps.length - 1)];
+  const mech = problem.mech && buildChosen(problem.mech) ? { ...problem.mech, display: "build" as const } : problem.mech;   // a blurred diagram the teacher chose to Build keeps building
   const size: StepSize = allOpen ? "page" : roomy ? "roomy" : "small";
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {problem.gx && pinGraph && (
         <div className="h-[220px] shrink-0 border-b border-slate-100 bg-slate-50/60"><GxGraphOnly p={problem} step={cur} /></div>
       )}
-      {problem.mech?.scene && problem.mech.display !== "hidden" && pinGraph && (
-        <div className="flex h-[200px] shrink-0 items-center justify-center border-b border-slate-100 bg-slate-50/60 p-2 [&_svg]:h-full [&_svg]:max-h-full [&_svg]:w-auto [&_svg]:max-w-full"><MechPinned data={problem.mech} view={cur?.mechView} /></div>
+      {mech?.scene && mech.display !== "hidden" && pinGraph && (
+        <div className="flex h-[200px] shrink-0 items-center justify-center border-b border-slate-100 bg-slate-50/60 p-2 [&_svg]:h-full [&_svg]:max-h-full [&_svg]:w-auto [&_svg]:max-w-full"><MechPinned data={mech} view={cur?.mechView} /></div>
       )}
       <div className={`min-h-0 flex-1 overflow-y-auto px-3 ${roomy ? "py-3" : "py-2"}`}>
         <ol style={scale !== 1 ? { zoom: scale } : undefined} className={`flex flex-col ${allOpen ? "gap-6 pb-6" : roomy ? "gap-2.5" : "gap-1.5"}`}>

@@ -12,7 +12,7 @@ import type { SolveStep as MechStep } from "../decision/types";
 import StepCascade from "../decision/StepCascade";
 import QuestionText from "../decision/QuestionText";
 import { GxGraphOnly } from "../decision/GxWorking";
-import { MechPinned } from "../mechanics/MechWorking";
+import { MechPinned, buildChosen } from "../mechanics/MechWorking";
 import PhoneWorking from "./PhoneWorking";
 
 const useNarrowWindow = (): boolean => {
@@ -73,8 +73,10 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
   }, [beats, onClose]);
   // a tool with a dedicated diagram (a graph, a network, a flow) puts it on the left and the running working on the right; written working (a formulation, a tableau) is the left page and its steps the right
   // a mechanics diagram that does not change (every Diagram Display but "build") is a static picture: it sits above the reasons and the canvas keeps the room
-  const mechStatic = !!problem.mech?.scene && problem.mech.display !== "build";
-  const diagram = !!(problem.gx || (problem.mech?.scene && !mechStatic) || problem.network || problem.flow || problem.cpa || steps.some((x) => x.gxView || x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
+  // a blurred diagram the teacher chose to Build keeps building in the working
+  const mech = problem.mech && buildChosen(problem.mech) ? { ...problem.mech, display: "build" as const } : problem.mech;
+  const mechStatic = !!mech?.scene && mech.display !== "build";
+  const diagram = !!(problem.gx || (mech?.scene && !mechStatic) || problem.network || problem.flow || problem.cpa || steps.some((x) => x.gxView || x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="relative flex w-full flex-col bg-white sm:h-[96vh] sm:max-w-none sm:rounded-2xl sm:shadow-2xl [&_.step-badge]:!hidden" style={{ "--new-ink": "#0f172a" } as CSSProperties}>
@@ -101,7 +103,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
             {figStep && (diagram
               /* a dedicated diagram: just the diagram on the left, at the size that fits; all the written working is in the steps on the right */
               ? <div className="relative h-[42%] shrink-0 border-b border-slate-100 bg-slate-50/60 p-2 lg:h-auto lg:w-[46%] lg:border-b-0 lg:border-r">
-                  <div className="absolute inset-2">{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : problem.mech ? <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:w-full"><MechPinned data={problem.mech} view={figStep.mechView} /></div> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
+                  <div className="absolute inset-2">{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : mech ? <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:w-full"><MechPinned data={mech} view={figStep.mechView} /></div> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
                 </div>
               : mechStatic
               ? <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:min-w-0 lg:flex-1 lg:border-b-0 lg:border-r" style={{ "--working-scale": 0.74 } as CSSProperties}>
@@ -115,9 +117,9 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
               {diagram
                 ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} open scale={1.1} />
                 : <div className="flex min-h-0 flex-1 flex-col">
-                  {mechStatic && problem.mech && problem.mech.display !== "hidden" && (
+                  {mechStatic && mech && mech.display !== "hidden" && (
                     <button onClick={() => setPicPop(true)} title="Show the picture large" aria-label="Show the picture large" className="group relative mx-auto block w-full shrink-0 cursor-zoom-in border-b border-slate-100 px-4 py-3 text-left [&_svg]:mx-auto [&_svg]:max-h-[34vh] [&_svg]:w-auto [&_svg]:max-w-full">
-                      <MechPinned data={problem.mech} view={figStep?.mechView} />
+                      <MechPinned data={mech} view={figStep?.mechView} />
                       <span className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-slate-500 opacity-70 group-hover:opacity-100"><Maximize2 size={14} /></span>
                     </button>)}
                   <div className="relative min-h-0 flex-1"><div className="absolute inset-0">
@@ -126,11 +128,11 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
             </div>
           </div>
         )}
-        {picPop && problem.mech && (
+        {picPop && mech && (
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-slate-900/30 p-6" onClick={() => setPicPop(false)}>
             <div role="dialog" aria-label="The picture" onClick={(e) => e.stopPropagation()} className="w-full max-w-5xl rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-slate-200">
               <div className="mb-3 flex items-center justify-between"><span className="text-xs font-semibold uppercase tracking-widest text-slate-400">Picture</span><button onClick={() => setPicPop(false)} aria-label="Close the picture" className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={18} /></button></div>
-              <div className="[&_svg]:mx-auto [&_svg]:max-h-[70vh] [&_svg]:w-full"><MechPinned data={problem.mech} view={figStep?.mechView} /></div>
+              <div className="[&_svg]:mx-auto [&_svg]:max-h-[70vh] [&_svg]:w-full"><MechPinned data={mech} view={figStep?.mechView} /></div>
             </div>
           </div>
         )}

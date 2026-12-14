@@ -21,6 +21,9 @@ function Row({ row, fresh, base }: { row: string; fresh: boolean; base: string }
 }
 
 type RevealMode = "pending" | "full" | "build";
+// what was pressed on a blurred diagram (Reveal Full or Build Diagram), kept for the question so the working can follow it: Build Diagram draws the picture up as the working goes on
+const CHOSEN = new WeakMap<object, RevealMode>();
+export const buildChosen = (data: object): boolean => CHOSEN.get(data) === "build";
 
 const pill: CSSProperties = { padding: "10px 18px", minHeight: 44, borderRadius: 12, border: "1px solid #cbd5e1", background: "#fff", color: INK, fontWeight: 600, fontSize: 15, boxShadow: "0 2px 8px rgba(15,23,42,.15)", cursor: "pointer" };
 const BLUR: CSSProperties = { filter: "blur(10px)", opacity: 0.8, pointerEvents: "none", userSelect: "none" };
@@ -49,8 +52,8 @@ export default function MechCanvas({ data, view }: { data: MechProblemData; view
             </div>
             {hidden && (
               <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 10, flexWrap: "wrap" }}>
-                <button type="button" onClick={() => setMode("full")} style={pill}>Reveal Full</button>
-                <button type="button" onClick={() => setMode("build")} style={pill}>Build Diagram</button>
+                <button type="button" onClick={() => { CHOSEN.set(data, "full"); setMode("full"); }} style={pill}>Reveal Full</button>
+                <button type="button" onClick={() => { CHOSEN.set(data, "build"); setMode("build"); }} style={pill}>Build Diagram</button>
               </div>
             )}
           </div>
@@ -119,8 +122,8 @@ function MechQuestionFigure({ data, fill }: { data: MechProblemData; fill?: bool
         </div>
         {hidden && (
           <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 10, flexWrap: "wrap" }}>
-            <button type="button" onClick={() => setMode("full")} style={pill}>Reveal Full</button>
-            <button type="button" onClick={() => setMode("build")} style={pill}>Build Diagram</button>
+            <button type="button" onClick={() => { CHOSEN.set(data, "full"); setMode("full"); }} style={pill}>Reveal Full</button>
+            <button type="button" onClick={() => { CHOSEN.set(data, "build"); setMode("build"); }} style={pill}>Build Diagram</button>
           </div>
         )}
       </div>

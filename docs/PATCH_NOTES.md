@@ -66,6 +66,7 @@ Notes: Maths Tools — Build Log (agent:claude-code)
 - Mechanics working canvas uses the shared working page (heading, centred column, newest in blue) like every canvas tool; the enlarge button sits on the corner border of the picture panel; Decision and Mechanics hub cards are the same height.
 - Studio working pop-up canvases show no blue 'current line' and no step number badges, as on the phone (the old shell keeps them).
 - Removed the 'open each new question large' option: a new question stays on the card (the enlarge button opens it large).
+- Build Diagram now carries into the working: if the teacher presses Build Diagram on a blurred diagram, the working pop-up (and the phone page) draws the picture up step by step; Reveal Full keeps it whole.
 
 ## 2026-12-13 — Studio Lab: a fresh template for exam questions, outside the Decision shell
 
