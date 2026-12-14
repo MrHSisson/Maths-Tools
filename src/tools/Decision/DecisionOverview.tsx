@@ -23,7 +23,7 @@ const buildChapters = (studio: boolean): SpecChapter[] => DECISION_CHAPTERS.map(
   ...c,
   statements: c.statements.map(s => ({ ...s, links: (DECISION_PAIRINGS[s.ref] ?? []).flatMap(linkOf(studio)) })),
   groups: (DECISION_GROUPS[c.id] ?? []).filter((g) => !g.hidden).map(g => ({ heading: g.heading, devOnly: g.devOnly, links: g.links.flatMap(linkOf(studio)) })),
-  exam: DECISION_EXAM[c.id] ? (l => l[0] ? { text: DECISION_EXAM[c.id].text, link: l[0] } : undefined)(linkOf(studio)(DECISION_EXAM[c.id].ref)) : undefined,
+  exam: DECISION_EXAM[c.id] ? (l => l[0] ? { text: DECISION_EXAM[c.id].text, link: l[0], links: [...l, ...(DECISION_EXAM[c.id].more ?? []).flatMap(linkOf(studio))] } : undefined)(linkOf(studio)(DECISION_EXAM[c.id].ref)) : undefined,
   tools: toolIds.flatMap(id => {
     const t = ALL_TOOLS.find(x => x.id === id);
     return t ? [{ name: t.name, path: studio && STUDIO_PAGE[id] ? STUDIO_PAGE[id] : t.path, live: t.enabled !== false, studio: !!(studio && STUDIO_PAGE[id]) }] : [];

@@ -235,8 +235,9 @@ export const DECISION_GROUPS: Record<string, { heading: string; links: SubToolRe
 };
 
 /** A chapter's exam-style practice: the one mixed generator its page opens from the exam card (placed nowhere else, like every sub-tool). */
-export const DECISION_EXAM: Record<string, { text: string; ref: SubToolRef }> = {
+/** a chapter's exam-style practice: the card's text, the mixed question, and (where there are any) the single kinds listed as rows under it */
+export const DECISION_EXAM: Record<string, { text: string; ref: SubToolRef; more?: SubToolRef[] }> = {
   DC: { text: "Multi-part questions in the style of the paper, mixing everything in the chapter: flows, cuts, supersources and augmenting.", ref: nf("examAny", "Any exam question", "as", "exam") },
   DE: { text: "Multi-part questions in the style of the paper, mixing everything in the chapter: build the network, find the times, then a change or a claim.", ref: cpa("exAlAny", "Any A-level exam question", "a", "exam") },
-  DD: { text: "Multi-part questions in the style of the paper: formulate a situation, draw the feasible region and solve, or minimise by the simplex algorithm.", ref: plain("lp-exam", "lpAny", "Any exam question", true) },
+  DD: { text: "Multi-part questions in the style of the paper: formulate a situation, draw the feasible region and solve, or minimise by the simplex algorithm.", ref: plain("lp-exam", "lpAny", "Any exam question", true), more: [plain("lp-exam", "lpF", "Formulate", true), plain("lp-exam", "lpG1", "Draw and solve", true), plain("lp-exam", "lpS2", "Minimise by simplex", false)] },
 };

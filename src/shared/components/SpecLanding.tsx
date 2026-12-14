@@ -63,7 +63,7 @@ export interface SpecChapter {
   /** generators that belong to the chapter but to no one statement (exam-style questions; the older papers only) */
   groups?: { heading: string; links: SpecLink[]; /** shown in Developing-tools mode only */ devOnly?: boolean }[];
   /** the chapter's exam-style practice: one prominent card, with the one generator it opens */
-  exam?: { text: string; link: SpecLink };
+  exam?: { text: string; link: SpecLink; /** every kind of exam question, one row each (the mixed question first); defaults to `link` alone */ links?: SpecLink[] };
   /** a "still in development" notice under the chapter heading: the chapter is open to everyone but not in its final form */
   notice?: string;
 }
@@ -414,15 +414,24 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                   </section>
                 )}
 
-                {current === "exam" && examShown && chapter.exam && (
-                  <a href={chapter.exam.link.href} className={`${card} group flex items-center justify-between gap-4 p-4 hover:shadow-lift sm:px-5`}>
-                    <span className="min-w-0">
-                      <span className="flex items-center gap-2 font-semibold text-slate-900">Exam-style questions{planning && chapter.exam.link.studio && <StudioTag />}</span>
-                      <span className="mt-0.5 block text-sm text-slate-500">{chapter.exam.text}</span>
-                    </span>
-                    <ChevronRight size={20} className="shrink-0 text-slate-300 group-hover:text-indigo-700" />
-                  </a>
-                )}
+                {current === "exam" && examShown && chapter.exam && (() => {
+                  const rows = (chapter.exam.links ?? [chapter.exam.link]).filter(l => planning || l.live);
+                  return (
+                    <section className={`${card} overflow-hidden`}>
+                      <header className="px-4 pb-3 pt-4 sm:px-5">
+                        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                          <h2 className="text-lg font-semibold text-slate-900">Exam-style questions</h2>
+                          <span className="text-sm text-slate-500">{rows.length} kind{rows.length === 1 ? "" : "s"}</span>
+                          {planning && chapter.exam.link.studio && <StudioTag />}
+                        </div>
+                        <p className="mt-1 text-sm text-slate-500">{chapter.exam.text}</p>
+                      </header>
+                      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] border-t border-slate-300">
+                        {rows.map(l => <SkillRow key={l.href} l={l} planning={planning} />)}
+                      </ul>
+                    </section>
+                  );
+                })()}
               </div>
               {current === "practise" && showsA2 && <p className="mt-3 px-1 text-sm text-slate-500"><span className={a2Tag}>A2</span> marks anything beyond the AS course.</p>}
 
