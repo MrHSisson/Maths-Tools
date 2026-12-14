@@ -40,3 +40,51 @@ describe("lpCondense — the Formulating skill tool", () => {
     }
   });
 });
+
+import { graphicalProps } from "../tools/Decision/GraphicalLP";
+import { formulatingProps } from "../tools/Decision/FormulatingLP";
+import { resolvedOptions } from "../shared/decision/options";
+describe("lpCondense — the Graphical skill tool (Studio)", () => {
+  const groups = graphicalProps.config.options ?? [];
+  const cases = [["region", 1], ["region", 3], ["solve", 1], ["solve", 3], ["integer", 2], ["reason", 1], ["reason", 2]] as const;
+  it("every sub-tool folds to the same final page with the same new lines, and never gets longer", () => {
+    for (const [sub, lv] of cases) for (let n = 0; n < 12; n++) {
+      const p = graphicalProps.generate(lv, { subTool: sub, options: resolvedOptions(groups, {}, lv, sub) });
+      const raw = graphicalProps.solve(p), short = condenseLpWorking(raw);
+      expect(short.length).toBeLessThanOrEqual(raw.length);
+      expect(short.flatMap((s) => s.more ?? [s]).length).toBe(raw.length);
+      expect(short[short.length - 1].gxView?.rows.length).toBe(raw[raw.length - 1].gxView?.rows.length);
+    }
+  });
+  it("folds the lines and the corners of a region, and leaves a lone step alone", () => {
+    const p = graphicalProps.generate(1, { subTool: "region", options: resolvedOptions(groups, {}, 1, "region") });
+    const raw = graphicalProps.solve(p), short = condenseLpWorking(raw);
+    expect(short.length).toBeLessThan(raw.length);
+    expect(short.some((s) => s.phase === "Corners" && (s.more?.length ?? 0) > 1)).toBe(true);
+    expect(short.filter((s) => !s.more).length).toBeGreaterThan(0);
+  });
+});
+
+describe("Formulating LP — Common Slips and Number Check", () => {
+  const groups = formulatingProps.config.options ?? [];
+  const phases = (sub: string, ch: Record<string, string>) => {
+    const set = new Set<string>();
+    for (let i = 0; i < 20; i++) for (const lv of [1, 2, 3]) {
+      const p = formulatingProps.generate(lv, { subTool: sub, options: resolvedOptions(groups, ch, lv, sub) });
+      formulatingProps.solve(p).forEach((s) => s.phase && set.add(s.phase));
+    }
+    return [...set];
+  };
+  for (const sub of ["constraint", "problem"]) {
+    it(`${sub}: off by default, on when switched on`, () => {
+      expect(phases(sub, {}).some((x) => /slip|^Check$/i.test(x))).toBe(false);
+      const on = phases(sub, { lpSlips: "show", lpChecks: "show" });
+      expect(on.some((x) => /slip/i.test(x))).toBe(true);
+      expect(on.includes("Check")).toBe(true);
+    });
+  }
+  it("a question made with no option set leaves them out too", () => {
+    const p = formulatingProps.generate(2, { subTool: "constraint", options: {} });
+    expect(formulatingProps.solve(p).some((s) => /slip|^Check$/i.test(s.phase ?? ""))).toBe(false);
+  });
+});

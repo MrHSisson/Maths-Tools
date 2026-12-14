@@ -116,7 +116,7 @@ export const graphicalProps: DecisionShellProps = {
         levelInfo: true,
         hideMatrix: true,
         skillSheet: true,
-        questionStage: { hasFigure: (p) => p.gx?.start === "diagram", figure: (p) => <GxStageFigure p={p} /> },
+        questionStage: { hasFigure: (p) => p.gx?.start === "diagram", blankCanvas: () => true, figure: (p) => <GxStageFigure p={p} /> },
         // on paper the blank axes are printed under each question, one question to a page, and the answers page has the finished graph
         skillPrint: { figure: (p) => <GxPrintFigure p={p} />, working: (p) => <GxPrintWorking p={p} />, perPage: true, dots: false, noBox: true },
         noSandbox: true,

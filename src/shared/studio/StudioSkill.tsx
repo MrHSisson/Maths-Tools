@@ -24,6 +24,7 @@ import { Figure, FigurePanel } from "./figure";
 import QuestionText from "../decision/QuestionText";
 import { ProjectButton, ProjectCard } from "./ProjectCard";
 import WorkingPopup from "./WorkingPopup";
+import { GxGraphOnly } from "../decision/GxWorking";
 
 // ═════════════════════════════════════════════════════════════════════
 // StudioSkill — the Studio design for an ordinary skill tool (one question, its working, its answer), taking the same props as DecisionShell so a Decision tool can be switched over by
@@ -203,7 +204,10 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const wSteps = every ? steps : folded;
   const answerText = problem.answer?.text ?? "";
   const qs = config.questionStage;
-  const showFigure = (!qs?.figure || !qs.hasFigure || qs.hasFigure(problem)) && (!qs?.figureInStudio || qs.figureInStudio(problem));
+  const stageFig = !!qs?.figure && (!qs.hasFigure || qs.hasFigure(problem)) && (!qs.figureInStudio || qs.figureInStudio(problem));   // the tool's own question picture (a table, a given graph)
+  // the canvas before any working: a graph's blank axes on their own (not the old page's "your graph and working build up here"), any other tool's canvas as it is
+  const canvasFigure = problem.gx ? <div style={{ height: "min(380px, 80vw)" }}><GxGraphOnly p={problem} step={undefined} /></div> : <Figure problem={problem} shown={shown} step={undefined} />;
+  const showFigure = stageFig || !qs?.figure || !!qs.blankCanvas?.(problem);   // else its canvas as it stands before any working (a graph's blank axes)
 
   // ── header pieces (shared by the laptop and phone arrangements)
   const backBtn = <button onClick={() => show(null, level, {}, null)} aria-label="Back to the topics" title="Back to the topics" className="flex h-9 w-9 items-center justify-center gap-1 rounded-full text-xl leading-none text-slate-500 hover:bg-slate-100 hover:text-slate-800 lg:w-auto lg:px-3">‹<span className="hidden text-sm font-medium lg:inline">Topics</span></button>;
@@ -312,7 +316,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
               <div className="lg:flex lg:items-start lg:gap-6">
               <div className="min-w-0 lg:flex-1"><QuestionText prompt={problem.prompt} size={showFigure ? "text-base sm:text-lg" : "text-base sm:text-lg xl:text-xl"} compact={showFigure} /></div>
               {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}
-              {showFigure && <FigurePanel className="lg:mt-9 lg:w-[42%] lg:shrink-0">{qs?.figure ? <div style={{ zoom: 0.8 }}>{qs.figure(problem)}</div> : <Figure problem={problem} shown={shown} step={undefined} />}</FigurePanel>}
+              {showFigure && <FigurePanel className="lg:mt-9 lg:w-[42%] lg:shrink-0">{stageFig && qs?.figure ? <div style={{ zoom: 0.8 }}>{qs.figure(problem)}</div> : canvasFigure}</FigurePanel>}
               </div>
             </section>
             <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -325,7 +329,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
       </main>
 
       {projected && <ProjectCard label={tool.label} prompt={problem.prompt} onClose={() => setProjected(false)}
-        figure={showFigure ? (qs?.figure ? qs.figure(problem) : <Figure problem={problem} shown={shown} step={undefined} />) : undefined} />}
+        figure={showFigure ? (stageFig && qs?.figure ? qs.figure(problem) : canvasFigure) : undefined} />}
 
       {sheet}
       {aboutOpen && <InfoModal infoSections={aboutSections} title={config.pageTitle} model={aboutModel} current={sub} onClose={() => setAboutOpen(false)} />}
