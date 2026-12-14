@@ -3,7 +3,12 @@ import { readFileSync } from "node:fs";
 import { triangleSample, placeSample, primeSample, withDiagram, diagramSample, sharingSheet, parseSheet, sample, pages, mixedSample, textbookSample } from "../src/worksheets/model.ts";
 import katex from "katex";
 const [action, file] = process.argv.slice(2);
-if(action==="triangles") {
+if(action==="quadratics") {
+  const items=[[1,-2,-3],[1,4,4],[-1,2,3],[-2,0,4]].map(([a,b,c])=>
+    withDiagram({question:"",answer:""},{kind:"quadratic",model:{a,b,c}}));
+  console.log(JSON.stringify({...diagramSample(),title:"Quadratic graphs",instruction:"",items,
+    sections:[{start:0,columns:2,instruction:"Mark the turning point and any intercepts."}]},null,2));
+} else if(action==="triangles") {
   console.log(JSON.stringify(triangleSample(),null,2));
 } else if(action==="place") {
   console.log(JSON.stringify(placeSample(),null,2));
@@ -49,6 +54,6 @@ if(action==="triangles") {
   });
   console.log(sheet.items.length + " pairs, " + (sheet.sections ? sheet.sections.length+" sections. Check pagination in Studio." : "at least "+pages(sheet).length+" A4 page(s) per copy. Run the proof for measured pagination."));
 } else {
-  console.error("Use worksheet.mjs triangles, place, primes, integers, diagrams, bars DECK.json [SLIDE_ID], sample, textbook, mixed or check FILE.json");
+  console.error("Use worksheet.mjs quadratics, triangles, place, primes, integers, diagrams, bars DECK.json [SLIDE_ID], sample, textbook, mixed or check FILE.json");
   process.exitCode = 1;
 }

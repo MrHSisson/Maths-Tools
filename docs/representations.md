@@ -32,6 +32,7 @@ Use the same model and renderer across tools, decks and worksheets. `src/shared/
 
 | Family | Supported today | Next gap |
 |---|---|---|
+| Quadratic graphs | Grapher Lab calculations, staged slides, printable sketches and gallery controls | Custom bounds and multiple curves |
 | Triangle angles | Shared drawing for tool, slides and print. Interior, isosceles and exterior problems. | Side lengths and dimensions |
 | Sharing bars | Tool and deck use the same working steps. Studio uses the final rows to draw structure and answers. | Independent editing of imported names and values |
 | Ratio tables | Shared tool, deck and Studio renderer | Studio supports a two-column integer scale, without animated arrows |
@@ -79,3 +80,7 @@ withDiagram({question:"Find $x$.",answer:""},{kind:"triangle",model})
 ```
 
 Choose `interior`, `isosceles` (equal base angles) or `exterior` (two remote angles). Use whole degrees, each at least 20° with a total up to 160°. Rotation accepts 0–359°. Slides reveal the givens then the answer. Run `node scripts/worksheet.mjs triangles` for a six-question starter sheet.
+
+## Quadratic graphs
+
+Use `S.quadratic("q1","Sketch the graph",{a:1,b:-2,c:-3})` or pass `{kind:"quadratic",model:{a:1,b:-2,c:-3}}` to `withDiagram`. Run `node scripts/worksheet.mjs quadratics` for four examples. Integer coefficients are limited to a = ±1 or ±2, b from −4 to 4 and c from −5 to 5 so key points fit the fixed grid. The slide reveals intercepts and vertex together, then the curve. Pupil sheets show blank axes.

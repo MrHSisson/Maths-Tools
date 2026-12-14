@@ -1,3 +1,4 @@
+import {quadraticData,quadraticDefault} from "../shared/grapher/quadratic.ts";
 import {triangleDrawing,type TriangleSpec} from "../shared/geometry/angles.ts";
 import {shiftResult} from "../shared/placeShift.ts";
 import {autoTree,productText} from "../shared/factorTree.ts";
@@ -165,6 +166,7 @@ export function sharingSheet(deck:Pick<DeckDef,"title"|"slides">, slideId?:strin
 }
 
 export const diagramDefaults:Record<Diagram["kind"], Diagram> = {
+  quadratic:{kind:"quadratic",model:quadraticDefault},
   triangle:{kind:"triangle",model:{mode:"interior",a:55,b:70,rotation:0}},
   placeValue:{kind:"placeValue",value:"4.07",power:2},
   factorTree:{kind:"factorTree",n:36},
@@ -177,6 +179,10 @@ export const diagramDefaults:Record<Diagram["kind"], Diagram> = {
 
 function diagramText(d:Diagram) {
   switch(d.kind) {
+    case "quadratic": {
+      const {equation,vertex}=quadraticData(d.model);
+      return {question:"Sketch "+equation+".",answer:"Turning point ("+vertex.x+", "+vertex.y+")."};
+    }
     case "triangle": return {question:"Find $x$.",answer:triangleDrawing(d.model).answer};
     case "placeValue": {
       const {answer,expression}=shiftResult(d);

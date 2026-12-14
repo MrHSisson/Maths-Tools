@@ -1,3 +1,4 @@
+import {QuadraticControls} from "../shared/grapher/QuadraticGraph";
 import {TriangleControls} from "../shared/geometry/TriangleModel";
 import {PlaceControls} from "../shared/representations/PlaceGrid";
 import type {Diagram} from "./model";
@@ -12,6 +13,7 @@ export default function DiagramControls({diagram:d,change}:{diagram:Diagram;chan
       {Array.from({length:119},(_,i)=><option key={i}>{i+2}</option>)}
     </select></label>;
   return <div className="flex flex-wrap gap-2">
+    {d.kind==="quadratic" && <QuadraticControls model={d.model} change={model=>change({kind:"quadratic",model})}/>}
     {d.kind==="triangle" && <TriangleControls model={d.model} change={model=>change({kind:"triangle",model})}/>}
     {d.kind==="placeValue" && <PlaceControls model={d} change={next=>change({kind:"placeValue",...next})}/>}
     {d.kind==="factorTree" && factor("Number",d.n,n=>change({...d,n}))}

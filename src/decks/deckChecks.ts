@@ -1,3 +1,4 @@
+import {validQuadratic} from "../shared/grapher/quadratic";
 import {validTriangle} from "../shared/geometry/angles";
 import {validShift} from "../shared/placeShift";
 import { classifyQuestion, isCuratedQuestion } from "../../api/_questions";
@@ -133,6 +134,7 @@ export async function checkDeckContent(deck: DeckDef): Promise<DeckReport> {
         for (const p of areaProblems(el.across, el.down, el.stages)) problems.push(`${where}: ${p}`);
         if (el.staged && (el.fill ?? "filled") !== "filled") warnings.push(`${where}: a staged area model starts as Filled in, or its clicks show nothing`);
       }
+      if(el.kind==="quadratic" && !validQuadratic(el.model)) problems.push(where+": invalid quadratic coefficients");
       if(el.kind==="triangle" && (!el.model || !validTriangle(el.model))) problems.push(where+": invalid triangle angles or rotation");
       if(el.kind==="placeValue" && !validShift(el)) problems.push(where+": invalid place value input or power");
       if (el.kind === "numberLine") {

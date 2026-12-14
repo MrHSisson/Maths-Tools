@@ -1,3 +1,4 @@
+import {QuadraticControls} from "../shared/grapher/QuadraticGraph";
 import {TriangleControls} from "../shared/geometry/TriangleModel";
 import {PlaceControls} from "../shared/representations/PlaceGrid";
 import { useState, type ReactNode } from "react";
@@ -271,6 +272,12 @@ export function AreaModelProps({ el, set }: { el: ElOf<"areaModel">; set: (p: Pa
 }
 
 /** The number line with jumps: a quick "n jumps of m", how it starts, one jump per click, and a caption on the last click. */
+export function QuadraticProps({el,set}:{el:ElOf<"quadratic">;set:(p:Partial<ElOf<"quadratic">>)=>void}) {
+  return <><QuadraticControls model={el.model} change={model=>set({model})}/>
+    <Check checked={!!el.staged} onChange={staged=>set({staged})}>Reveal points then curve</Check>
+  </>;
+}
+
 export function TriangleProps({el,set}:{el:ElOf<"triangle">;set:(p:Partial<ElOf<"triangle">>)=>void}) {
   return <><TriangleControls model={el.model} change={model=>set({model})}/>
     <Check checked={!!el.staged} onChange={staged=>set({staged})}>Reveal clues then answer</Check>

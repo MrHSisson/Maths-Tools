@@ -1,3 +1,4 @@
+import {quadraticDefault,quadraticData,type Quadratic} from "../shared/grapher/quadratic";
 import {triangleDrawing,type TriangleSpec} from "../shared/geometry/angles";
 import {triangleDefault} from "../shared/geometry/TriangleModel";
 import {shiftResult} from "../shared/placeShift";
@@ -167,6 +168,14 @@ export const areaModelSlide = (id: string, title = "Area model", across: number[
     text(100, 60, 1400, 100, title, 64, { bold: true }),
     { kind: "areaModel", x: 60, y: 150, w: 1480, h: 730, across, down, fill, ...(staged ? { staged, stages } : { stages }) },
   ]);
+
+export const quadraticSlide = (id:string,title:string,model:Quadratic=quadraticDefault) => {
+  quadraticData(model);
+  return make(id,"teach",title,[
+    text(100,45,1400,100,title,64,{bold:true}),
+    {kind:"quadratic",x:100,y:140,w:1400,h:730,model:{...model},staged:true},
+  ]);
+};
 
 export const triangleSlide = (id:string,title:string,model:TriangleSpec=triangleDefault) => {
   triangleDrawing(model);
@@ -357,6 +366,7 @@ export const LAYOUTS: { key: string; label: string; family: DeckFamily; group?: 
   { key: "inverse-graph", label: "Inverse graph", family: "teach", use: "The graph of sin x restricted to −π/2 ≤ x ≤ π/2, then reflected in y = x and separated into y = arcsin x, as an animation over four clicks.", make: (id) => inverseTrigSlide(id, "sin") },
   { key: "factor-tree", label: "Factor tree", family: "teach", use: "A factor tree: each number splits in two until every branch ends in a circled prime; built a split at a time, with the primes as a product, a tally and the index form on later clicks. Filled in / Structure only / Blank.", make: (id) => factorTreeSlide(id) },
   { key: "area-model", label: "Area model (grid method)", family: "teach", use: "A grid for multiplying by partitioning: one number split across the top, the other down the side (a × b is a lots of b), every box its row part times its column part; a click each for the top, the side, what each box means, its value and the total. Filled in / Structure only / Blank.", make: (id) => areaModelSlide(id, "21 lots of 12") },
+  { key:"quadratic",label:"Quadratic graph",family:"teach",use:"Reveal key points and the parabola.",make:id=>quadraticSlide(id,"Sketch the graph") },
   { key:"triangle",label:"Triangle angles",family:"teach",use:"Find an interior, isosceles or exterior angle.",make:id=>triangleSlide(id,"Find the missing angle") },
   { key:"place-value",label:"Place value",family:"teach",use:"Move digits when multiplying or dividing by 10, 100 or 1000.",make:id=>placeValueSlide(id,"Powers of 10","4.07",2) },
   { key: "integer-line", label: "Signed jump", family: "teach", use: "Start at an integer and reveal a jump left or right.", make: (id) => integerLineSlide(id,"Integer jump",3,-7) },

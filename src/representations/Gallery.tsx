@@ -10,6 +10,7 @@ const Lab=lazy(()=>import("../tools/Interactive/GrapherLab"));
 type Model=Diagram | {kind:"axes";line:Line};
 const entries: [Model["kind"],string,string,string][]=[
   ["triangle","Triangle angles","Geometry","exterior interior isosceles missing angle"],
+  ["quadratic","Quadratic graphs","Algebra","parabola sketch roots intercepts vertex turning point"],
   ["axes","Straight-line graphs","Algebra","axes coordinates gradient intercept plotting"],
   ["factorTree","Factor trees","Number","prime factors factorisation decomposition"],
   ["primeVenn","Prime Venn diagrams","Number","HCF LCM highest common factor lowest common multiple"],
