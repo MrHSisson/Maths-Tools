@@ -3,7 +3,7 @@ import { ChevronDown, X } from "lucide-react";
 import type { DecisionProblem, SolveStep } from "../decision/types";
 import StepCascade from "../decision/StepCascade";
 import { InlineMath } from "../components/MathRenderer";
-import { useLayoutMode } from "../layoutMode";
+import { useLayoutMode, usePhoneDevice } from "../layoutMode";
 import { Figure } from "./figure";
 import PhoneWorking from "./PhoneWorking";
 
@@ -14,7 +14,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
   title: string; prompt: string; steps: SolveStep[]; model: string[] | null; onClose: () => void;
   toggle?: { every: boolean; onToggle: () => void };
 }) {
-  const phone = useLayoutMode().phone;
+  const layoutPhone = useLayoutMode().phone, phoneDevice = usePhoneDevice(), phone = layoutPhone || phoneDevice;   // a phone held sideways is still a phone
   const [at, setAt] = useState(0);
   const [qOpen, setQOpen] = useState(!phone);   // the question is always whole: open at full width on a laptop, folded to one line on a phone until asked for
   const beats = steps.length + (model ? 1 : 0);

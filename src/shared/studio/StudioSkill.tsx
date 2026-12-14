@@ -1,11 +1,10 @@
 import { useState, type ReactNode } from "react";
-import { ChevronDown, Eye, EyeOff, ListOrdered, RefreshCw } from "lucide-react";
+import { Check, Eye, EyeOff, ListOrdered, RefreshCw, SlidersHorizontal, X } from "lucide-react";
 import type { DecisionProblem, DecisionShellProps, ShellOption, SolveStep } from "../decision/types";
 import { holds, levelOption, offeredAt, optionValue, resolvedOptions } from "../decision/options";
 import { generateFromSeed, generateSeeded, replaySeeded } from "../seededGenerate";
 import { extras } from "../questionExtras";
 import { InlineMath } from "../components/MathRenderer";
-import { useLayoutMode } from "../layoutMode";
 import { MoreMenu, StudioMenu, type StudioTopic } from "./ExamStudio";
 import { Figure, FigurePanel } from "./figure";
 import WorkingPopup from "./WorkingPopup";
@@ -16,7 +15,7 @@ import WorkingPopup from "./WorkingPopup";
 //
 //   Way in   the question types as tiles, with a level switch (StudioMenu).
 //   Question the question and its picture on a card; "Show the working" opens the working pop-up (WorkingPopup); "Reveal answer" opens the answer in place; one round "New question".
-//   Options  behind the "⋯" menu: a sheet that lists the tool's Question Options exactly as the tool defines them.
+//   Options  a "Customise" button opens a sheet listing the tool's Question Options exactly as the tool defines them.
 //   Link     ?tool=&level=&seed=&o_<option>= rebuilds the same question (a stale or invalid link falls back to the menu).
 // Not wired yet: print, pinned / recent questions, the sandbox.
 // ═════════════════════════════════════════════════════════════════════
@@ -49,9 +48,9 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const [level, setLevel] = useState(start0?.lv ?? 1);
   const [chosen, setChosen] = useState<Chosen>(start0?.chosen ?? {});
   const [problem, setProblem] = useState<DecisionProblem | null>(start0?.problem ?? null);
-  const [optsOpen, setOptsOpen] = useState(false);   // phone and tablet: the options fold away under the title
+  const [optsOpen, setOptsOpen] = useState(false);   // the Customise sheet
+  const [pending, setPending] = useState(false);     // a choice was made that waits for the next question
   const [infoFor, setInfoFor] = useState<string | null>(null);
-  const laptop = useLayoutMode().laptop;
   const [working, setWorking] = useState(false);
   const [every, setEvery] = useState(false);
   const [answer, setAnswer] = useState(false);
@@ -63,7 +62,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
     for (const [k, v] of Object.entries(ch)) q.set(`o_${k}`, v);
     window.history.replaceState(null, "", `${window.location.pathname}?${q.toString()}`);
   };
-  const show = (s: string | null, lv: number, ch: Chosen, p: DecisionProblem | null) => { setSub(s); setLevel(lv); setChosen(ch); setProblem(p); setAnswer(false); setWorking(false); setUrl(s, lv, ch, p); };
+  const show = (s: string | null, lv: number, ch: Chosen, p: DecisionProblem | null) => { setPending(false); setSub(s); setLevel(lv); setChosen(ch); setProblem(p); setAnswer(false); setWorking(false); setUrl(s, lv, ch, p); };
 
   const topics: StudioTopic[] = tools.map((t) => ({ key: t.key, label: t.label, blurb: t.blurb ?? "" }));
   const levelLabels = Array.from({ length: maxLevels }, (_, i) => ({ label: `Level ${i + 1}`, hint: labelList(sub ?? tools[0].key)[i] ?? "" }));
@@ -85,7 +84,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
     if (o.displayOnly) {
       const again = replaySeeded(problem, () => generate(level, ctxOf(sub, level, next)));
       show(sub, level, next, again ?? problem);
-    } else { setChosen(next); setUrl(sub, level, next, problem); }
+    } else { setChosen(next); setPending(true); setUrl(sub, level, next, problem); }
   };
   const pick = (o: ShellOption, v: string) => {
     if (!o.multi) return change(o, v);
@@ -101,47 +100,58 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const answerText = problem.answer?.text ?? "";
   const qs = config.questionStage;
 
-  const optionsPanel = offered.length > 0 && (
-    <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 className="text-sm font-semibold">Question options</h2>
-        <button onClick={() => show(sub, level, chosen, make(sub, level, chosen))} className="text-xs font-semibold text-indigo-700 hover:underline">New question with these</button>
-      </div>
-      <div className="flex flex-col gap-3.5">
-        {offered.map((o) => {
-          const on = values[o.key].split(",");
-          return (
-            <div key={o.key}>
-              <div className="mb-1 flex items-center gap-1.5">
-                <span className="text-xs font-semibold text-slate-700">{o.label}</span>
-                {o.multi && <span className="text-[11px] text-slate-400">tick any</span>}
-                {o.info && <button onClick={() => setInfoFor(infoFor === o.key ? null : o.key)} aria-label={`About ${o.label}`} aria-expanded={infoFor === o.key} className="flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold text-slate-400 ring-1 ring-slate-300 hover:text-slate-600">i</button>}
-                {o.displayOnly && <span className="ml-auto text-[11px] text-slate-400">applies now</span>}
+  // Customise sheet: one row per option group (label, what it is for behind an (i), then its choices), full screen on a phone and a panel from the right on a laptop.
+  const sheet = optsOpen && (
+    <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/40" onClick={() => setOptsOpen(false)}>
+      <div role="dialog" aria-modal="true" aria-label="Customise the question" onClick={(e) => e.stopPropagation()} className="flex h-full w-full flex-col bg-white sm:max-w-md sm:shadow-2xl">
+        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
+          <div><div className="text-base font-semibold">Customise</div><div className="text-xs text-slate-500">{tool.label}{levelCount > 1 ? ` · Level ${level}` : ""}</div></div>
+          <button onClick={() => setOptsOpen(false)} aria-label="Close" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={20} /></button>
+        </div>
+        <div className="min-h-0 flex-1 divide-y divide-slate-100 overflow-y-auto px-4">
+          {offered.map((o) => {
+            const on = values[o.key].split(","), cs = levelOption(o, level).choices, rows = cs.some((c) => c.sub);
+            return (
+              <div key={o.key} className="py-3.5">
+                <div className="mb-2 flex items-center gap-2">
+                  <span className="text-sm font-semibold text-slate-800">{o.label}</span>
+                  {o.multi && <span className="text-xs text-slate-400">choose any</span>}
+                  {o.info && <button onClick={() => setInfoFor(infoFor === o.key ? null : o.key)} aria-label={`About ${o.label}`} aria-expanded={infoFor === o.key} className="flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold text-slate-400 ring-1 ring-slate-300 hover:text-slate-600">i</button>}
+                  {o.displayOnly && <span className="ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-500">changes this question</span>}
+                </div>
+                {infoFor === o.key && o.info && <p className="mb-2 text-xs leading-snug text-slate-500">{o.info}</p>}
+                <div className={rows ? "flex flex-col gap-1.5" : "flex flex-wrap gap-2"}>
+                  {cs.map((c) => {
+                    const off = !!c.disabledWhen && holds(c.disabledWhen, values), sel = on.includes(c.value);
+                    return (
+                      <button key={c.value} disabled={off} onClick={() => pick(o, c.value)} aria-pressed={sel}
+                        className={`flex min-h-[40px] items-center gap-2 rounded-xl px-3.5 py-2 text-left text-sm font-medium transition ${rows ? "w-full" : ""} ${sel ? "bg-indigo-50 text-indigo-800 ring-2 ring-indigo-500" : "bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"} ${off ? "opacity-40" : ""}`}>
+                        <span className="min-w-0 flex-1">{c.label}{c.sub && <span className="block text-xs font-normal text-slate-500">{c.sub}</span>}</span>
+                        {sel && <Check size={16} className="shrink-0 text-indigo-600" />}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              {infoFor === o.key && o.info && <p className="mb-1.5 text-xs leading-snug text-slate-500">{o.info}</p>}
-              <div className="flex flex-wrap gap-1.5">
-                {levelOption(o, level).choices.map((c) => {
-                  const off = !!c.disabledWhen && holds(c.disabledWhen, values), sel = on.includes(c.value);
-                  return <button key={c.value} disabled={off} onClick={() => pick(o, c.value)} aria-pressed={sel} title={c.sub}
-                    className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${sel ? "bg-indigo-600 text-white" : "bg-slate-50 text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100"} ${off ? "opacity-40" : ""}`}>{c.label}</button>;
-                })}
-              </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
+        <div className="border-t border-slate-200 p-3">
+          {pending && <p className="mb-2 text-center text-xs text-slate-500">These choices change the numbers, so they start with the next question.</p>}
+          <button onClick={() => { if (pending) { show(sub, level, chosen, make(sub, level, chosen)); } setOptsOpen(false); }} className="h-11 w-full rounded-full bg-indigo-600 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700">{pending ? "New question with these" : "Done"}</button>
+        </div>
       </div>
-      <p className="mt-3 text-[11px] leading-snug text-slate-400">A choice that changes the numbers applies to the next question; the question you are on is kept.</p>
-    </section>
+    </div>
   );
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50/70 text-slate-900">
-      <main className="mx-auto max-w-6xl px-4 pt-4 pb-28">
+      <main className="mx-auto max-w-5xl px-4 pt-4 pb-28">
         <button onClick={() => show(null, level, {}, null)} className="text-xs font-medium text-slate-500 hover:text-slate-800">‹ Topics</button>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-widest text-slate-400">{tool.label}</div>
-            <h1 className="text-3xl font-semibold tracking-tight">{config.instruction ?? "Question"}</h1>
+            <div className="text-xs font-semibold uppercase tracking-widest text-slate-400">{config.pageTitle}</div>
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{tool.label}</h1>
           </div>
           <div className="flex items-center gap-2">
             {levelCount > 1 && (
@@ -152,23 +162,13 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
                 ))}
               </div>
             )}
+            {offered.length > 0 && <button onClick={() => setOptsOpen(true)} className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white px-3 text-xs font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"><SlidersHorizontal size={14} /> Customise</button>}
             <MoreMenu onShare={() => { void navigator.clipboard?.writeText(window.location.href); }} />
           </div>
         </div>
         {levelCount > 1 && labelList(sub)[level - 1] && <div className="mt-1.5 text-xs text-slate-500">{labelList(sub)[level - 1]}</div>}
 
-        {/* phone and tablet: the options fold under the title; a laptop keeps them beside the question */}
-        {!laptop && offered.length > 0 && (
-          <div className="mt-3">
-            <button onClick={() => setOptsOpen((o) => !o)} aria-expanded={optsOpen} className="flex w-full items-center justify-between rounded-xl bg-white px-4 py-2.5 text-left text-sm font-semibold ring-1 ring-slate-200">
-              <span>Question options <span className="font-normal text-slate-400">· {offered.length}</span></span>
-              <ChevronDown size={16} className={`text-slate-400 transition ${optsOpen ? "rotate-180" : ""}`} />
-            </button>
-            {optsOpen && <div className="mt-2">{optionsPanel}</div>}
-          </div>
-        )}
-
-        <div className={`mt-4 grid items-start gap-4 ${laptop && offered.length > 0 ? "lg:grid-cols-[minmax(0,1fr)_320px]" : ""}`}>
+        <div className="mt-4">
           <div className="min-w-0">
             <section className="rounded-2xl bg-white p-5 shadow-lg shadow-indigo-100/60 ring-1 ring-slate-100">
               <div className="text-[15px] leading-relaxed text-slate-900 sm:text-[17px]">{problem.prompt.split("\n").map((ln, i) => <p key={i} className={i ? "mt-2" : ""}><InlineMath text={ln} /></p>)}</div>
@@ -181,9 +181,10 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
             </div>
             {answer && answerText && <section className="mt-3 rounded-2xl bg-indigo-50/70 p-4 text-base leading-relaxed ring-1 ring-indigo-200">{answerText.split("\n").map((ln, i) => <div key={i}><InlineMath text={ln} /></div>)}</section>}
           </div>
-          {laptop && offered.length > 0 && <aside className="lg:sticky lg:top-4">{optionsPanel}</aside>}
         </div>
       </main>
+
+      {sheet}
 
       {working && <WorkingPopup key={String(every)} problem={problem} shown={shown} title="Working" prompt={problem.prompt} steps={wSteps} model={null} onClose={() => setWorking(false)}
         toggle={folded.length !== steps.length ? { every, onToggle: () => setEvery((e) => !e) } : undefined} />}
