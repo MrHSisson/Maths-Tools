@@ -16,7 +16,7 @@ const STUDIO_PAGE: Record<string, string> = { "lp-formulate": "/studio-formulati
 const linkOf = (studio: boolean) => (r: SubToolRef): SpecLink[] => {
   const t = ALL_TOOLS.find(x => x.id === r.tool);
   const path = studio && STUDIO_PAGE[r.tool] ? STUDIO_PAGE[r.tool] : t?.path;
-  return t ? [{ label: r.label.replace(/\s*\*$/, ""), href: `${path}?tool=${r.sub}${r.course ? `&o_course=${r.course}` : ""}${r.practice ? `&o_practice=${r.practice}` : ""}`, live: t.enabled !== false, as: r.as }] : [];
+  return t ? [{ label: r.label.replace(/\s*\*$/, ""), href: `${path}?tool=${r.sub}${r.course ? `&o_course=${r.course}` : ""}${r.practice ? `&o_practice=${r.practice}` : ""}`, live: t.enabled !== false, as: r.as, studio: !!(studio && STUDIO_PAGE[r.tool]) }] : [];
 };
 
 const buildChapters = (studio: boolean): SpecChapter[] => DECISION_CHAPTERS.map(({ toolIds, ...c }) => ({
@@ -26,7 +26,7 @@ const buildChapters = (studio: boolean): SpecChapter[] => DECISION_CHAPTERS.map(
   exam: DECISION_EXAM[c.id] ? (l => l[0] ? { text: DECISION_EXAM[c.id].text, link: l[0] } : undefined)(linkOf(studio)(DECISION_EXAM[c.id].ref)) : undefined,
   tools: toolIds.flatMap(id => {
     const t = ALL_TOOLS.find(x => x.id === id);
-    return t ? [{ name: t.name, path: studio && STUDIO_PAGE[id] ? STUDIO_PAGE[id] : t.path, live: t.enabled !== false }] : [];
+    return t ? [{ name: t.name, path: studio && STUDIO_PAGE[id] ? STUDIO_PAGE[id] : t.path, live: t.enabled !== false, studio: !!(studio && STUDIO_PAGE[id]) }] : [];
   }),
 }));
 

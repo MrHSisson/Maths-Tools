@@ -19,3 +19,4 @@ Agent: Claude Code
 Notes: branch claude/youthful-knuth-ox9aqg.
 
 - **Wired through the hub.** In Developing-tools mode the Decision Maths hub (`/decision-overview`) now opens the Studio pages for Formulating LP and Graphical LP (a `STUDIO_PAGE` map in `DecisionOverview.tsx`); everyone else, and every other tool, still gets the classic pages. The Studio topic menu's back button returns to the hub (`backHref` / `backLabel`). The region question's limits now use the same shaded card as the LP question.
+- **Studio marker on the hub.** In Developing-tools mode a violet "Studio" tag sits on every tool card and skill row that now opens the Studio design (`studio` on `SpecLink` / `SpecTool`, set from `STUDIO_PAGE`). Adding a tool to `STUDIO_PAGE` marks it automatically.
