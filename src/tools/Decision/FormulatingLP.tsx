@@ -25,7 +25,7 @@ const STYLES_L2 = "pctOne,pctMany,pctTotal,ratio,share,decimal,fractional";
 function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const o = ctx?.options ?? {};
   const vars = ticked(o.lpVars, "2").map(Number).filter((n) => n >= 2 && n <= 4);
-  const view = { slips: o.lpSlips !== "hide", checks: o.lpChecks !== "hide" };
+  const view = { slips: o.lpSlips === "show", checks: o.lpChecks === "show" };   // off unless switched on (the options default to hidden)
   if (ctx?.subTool === "problem") {
     const q = generateProblem(level, {
       vars, objective: ticked(o.lpObjective, "max"), integers: o.lpIntegers !== "leave", table: o.lpData === "table",
@@ -120,22 +120,22 @@ const OPTIONS: ShellOption[] = [
   },
   {
     key: "lpSlips", label: "Common Slips", info: "Whether the working ends with the common slip: the mistake a student often makes on this kind of constraint, and why it is wrong. It changes only what is shown.",
-    displayOnly: true, tab: "display", defaultFor: () => "show",
+    displayOnly: true, tab: "display", defaultFor: () => "hide",
     choices: [{ value: "show", label: "Shown" }, { value: "hide", label: "Hidden" }],
   },
   {
     key: "lpChecks", label: "Number Check", info: "Whether the working tries a number to check the constraint (a point that fits the words, or the case of making only one kind). It changes only what is shown.",
-    displayOnly: true, tab: "display", defaultFor: () => "show",
+    displayOnly: true, tab: "display", defaultFor: () => "hide",
     choices: [{ value: "show", label: "Shown" }, { value: "hide", label: "Hidden" }],
   },
   {
     key: "lpSlips", label: "Common Slips", info: "Whether the working ends with the common slip: the mistake a student often makes on this kind of constraint, and why it is wrong. It changes only what is shown.",
-    displayOnly: true, tab: "display", defaultFor: () => "show",
+    displayOnly: true, tab: "display", defaultFor: () => "hide",
     choices: [{ value: "show", label: "Shown" }, { value: "hide", label: "Hidden" }],
   },
   {
     key: "lpChecks", label: "Number Check", info: "Whether the working tries a number to check the constraint (a point that fits the words, or the case of making only one kind). It changes only what is shown.",
-    displayOnly: true, tab: "display", defaultFor: () => "show",
+    displayOnly: true, tab: "display", defaultFor: () => "hide",
     choices: [{ value: "show", label: "Shown" }, { value: "hide", label: "Hidden" }],
   },
 ];
