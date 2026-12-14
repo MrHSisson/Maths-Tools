@@ -31,10 +31,8 @@ export type DeckFamily = "structure" | "language" | "teach" | "practice" | "dept
 /** How much of a board is filled in: everything · the given columns only · nothing (blank boxes to write in). */
 export type FillMode = import("../shared/representations/profiles").FillMode;
 
-/** Where a Venn card sits: in the left circle only, the middle, the right circle only, or inside the box but in neither circle. */
-export type VennRegion = "left" | "middle" | "right" | "neither";
-/** One Venn card: its text, whether it is a prime tile (a coloured square, the text a prime), and where it sits (none: scattered outside). */
-export interface VennCard { text: string; tile?: boolean; region?: VennRegion }
+import type {VennCard} from "../shared/representations/vennLayout";
+export type {VennRegion,VennCard} from "../shared/representations/vennLayout";
 export type VennLine = "hcf" | "lcm";
 
 /** How a pinned worksheet prints: the page, and the same layout choices as the tool pages' Worksheet. */

@@ -7,7 +7,7 @@ import Grid from "./Grid";
 import {loadKaTeX} from "../shared/katex";
 import Book from "./Book";
 import DiagramControls from "./DiagramControls";
-import { diagramSample, withDiagram, withLine, diagramDefaults, type Working, mixedSample, textbookSample, papers, parseSheet, sample, type Sheet } from "./model";
+import { primeSample, diagramSample, withDiagram, withLine, diagramDefaults, type Working, mixedSample, textbookSample, papers, parseSheet, sample, type Sheet } from "./model";
 import "./studio.css";
 
 const templates = [
@@ -17,6 +17,7 @@ const templates = [
   sample("Fluency", 3, 6, "Blank", 18),
   sample("Exit ticket", 1, 3, "Squared", 3),
   diagramSample(),
+  primeSample(),
 ];
 const prefix = "worksheet:";
 function drafts() {
@@ -209,6 +210,7 @@ export default function Studio() {
             replace(index,1,next);
           }}>
             <option value="">None</option><option value="line">Line graph</option>
+            <option value="factorTree">Factor tree</option><option value="primeVenn">Prime Venn</option>
             <option value="areaModel">Area model</option><option value="numberLine">Number line</option><option value="integerLine">Signed jump</option>
             <option value="ratioTable">Ratio table</option>{item.bars && <option value="bars">Sharing bars</option>}
           </select></label>

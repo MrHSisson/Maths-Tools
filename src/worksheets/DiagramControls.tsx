@@ -5,7 +5,17 @@ export default function DiagramControls({diagram:d,change}:{diagram:Diagram;chan
     <label key={label}>{label}<select value={value} onChange={e=>set(Number(e.target.value))}>
       {Array.from({length:max},(_,i)=><option key={i}>{i+1}</option>)}
     </select></label>;
+  const factor=(label:string,value:number,set:(n:number)=>void)=>
+    <label>{label}<select value={value} onChange={e=>set(Number(e.target.value))}>
+      {Array.from({length:119},(_,i)=><option key={i}>{i+2}</option>)}
+    </select></label>;
   return <div className="flex flex-wrap gap-2">
+    {d.kind==="factorTree" && factor("Number",d.n,n=>change({...d,n}))}
+    {d.kind==="primeVenn" && <>
+      {factor("Left",d.a,a=>change({...d,a}))}
+      {factor("Right",d.b,b=>change({...d,b}))}
+      <label><input type="checkbox" checked={!!d.sharedGiven} onChange={e=>change({...d,sharedGiven:e.target.checked})}/>Give shared factors</label>
+    </>}
     {d.kind==="integerLine" && (["start","change"] as const).map(k=>{
       const limit=k==="start"?20:12;
       return <label key={k}>{k==="start"?"Start":"Change"}<select value={d[k]} onChange={e=>change({...d,[k]:Number(e.target.value)})}>

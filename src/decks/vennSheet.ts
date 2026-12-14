@@ -5,16 +5,12 @@
 import type { PrintMode } from "../shared";
 import { openPrintWindow } from "../shared/print";
 import { vennWorksheet } from "../shared/printables";
-import { hcfLine, lcmLine, primeFactors, splitPrimes, tileColour, vennProblems, type VennRegions } from "../shared/venn";
-import type { DeckElement, Slide, VennCard } from "./types";
-import { BOX_H, BOX_W, CIRCLE_R, CIRCLE_Y, LEFT_C, LEFT_X, RIGHT_C, RIGHT_X, layoutCards } from "./vennLayout";
+import { hcfLine, lcmLine, primeFactors, splitPrimes, vennProblems, type VennRegions } from "../shared/venn";
+import type { DeckElement, Slide } from "./types";
+import {vennItemSvg, type PrimeVenn} from "../shared/representations/primeVenn";
+export {vennItemSvg};
 
-type Part = "left" | "middle" | "right";
-interface VennSheetItem {
-  a: number;
-  b: number;
-  /** The parts whose tiles are already printed (the fade: the first Venns carry more). Absent or empty: an empty Venn to fill. */
-  placed?: Part[];
+interface VennSheetItem extends PrimeVenn {
   /** The factorisations are printed beside the Venn (true unless set false). */
   factors?: boolean;
   /** An "HCF =" and an "LCM =" line under the Venn to fill in. */
@@ -48,25 +44,6 @@ export function vennSheetProblems(sheet: VennSheet): string[] {
 
 /** `12 = 2 × 2 × 3`; a prime says so. */
 export const factorisation = (n: number): string => (primeFactors(n).length === 1 ? `${n} is prime` : `${n} = ${primeFactors(n).join(" × ")}`);
-
-const text = (x: number, y: number, size: number, weight: number, fill: string, anchor: string, s: string | number) =>
-  `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}" font-family="'Segoe UI',Arial,sans-serif">${s}</text>`;
-
-/** The Venn as a static SVG: the box, the two circles labelled with their numbers and the tiles that are placed (every tile when `answers`). */
-export function vennItemSvg(it: VennSheetItem, answers: boolean): string {
-  const r = regionsFor(it), shown = answers ? ["left", "middle", "right"] as Part[] : it.placed ?? [];
-  const cards: VennCard[] = shown.flatMap((part) => r[part].map((n) => ({ text: String(n), tile: true, region: part })));
-  const at = layoutCards(cards);
-  let b = `<rect x="3" y="3" width="${BOX_W - 6}" height="${BOX_H - 6}" rx="14" fill="white" stroke="#94a3b8" stroke-width="3"/>`
-    + `<circle cx="${LEFT_X}" cy="${CIRCLE_Y}" r="${CIRCLE_R}" fill="${LEFT_C}" fill-opacity="0.07" stroke="${LEFT_C}" stroke-width="4"/>`
-    + `<circle cx="${RIGHT_X}" cy="${CIRCLE_Y}" r="${CIRCLE_R}" fill="${RIGHT_C}" fill-opacity="0.07" stroke="${RIGHT_C}" stroke-width="4"/>`
-    + text(LEFT_X - 60, CIRCLE_Y - CIRCLE_R - 14, 44, 700, LEFT_C, "middle", it.a) + text(RIGHT_X + 60, CIRCLE_Y - CIRCLE_R - 14, 44, 700, RIGHT_C, "middle", it.b);
-  cards.forEach((c, i) => {
-    const p = at[i];
-    b += `<g transform="translate(${p.x - p.w / 2} ${p.y - p.h / 2})"><rect width="${p.w}" height="${p.h}" rx="10" fill="${tileColour(Number(c.text))}"/>${text(p.w / 2, p.h / 2 + 14.4, 40, 700, "#fff", "middle", c.text)}</g>`;
-  });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${BOX_W} ${BOX_H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A Venn diagram of ${it.a} and ${it.b}">${b}</svg>`;
-}
 
 /** What each Venn on the page needs: its drawing (with and without the answer), its factorisations and its answer lines. */
 export function vennSheetCells(sheet: VennSheet) {

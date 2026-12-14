@@ -1,9 +1,11 @@
 // Node 22.18+ runs the same TypeScript model used in the browser.
 import { readFileSync } from "node:fs";
-import { withDiagram, diagramSample, sharingSheet, parseSheet, sample, pages, mixedSample, textbookSample } from "../src/worksheets/model.ts";
+import { primeSample, withDiagram, diagramSample, sharingSheet, parseSheet, sample, pages, mixedSample, textbookSample } from "../src/worksheets/model.ts";
 import katex from "katex";
 const [action, file] = process.argv.slice(2);
-if (action==="integers") {
+if(action==="primes") {
+  console.log(JSON.stringify(primeSample(),null,2));
+} else if (action==="integers") {
   const items=[[3,-7],[-4,6],[-2,-5],[6,-6],[-8,5]].map(([start,change])=>
     withDiagram({question:"",answer:""},{kind:"integerLine",start,change}));
   console.log(JSON.stringify({...diagramSample(),title:"Adding and subtracting integers",instruction:"Mark the landing point and write the result.",
@@ -40,6 +42,6 @@ if (action==="integers") {
   });
   console.log(sheet.items.length + " pairs, " + (sheet.sections ? sheet.sections.length+" sections. Check pagination in Studio." : "at least "+pages(sheet).length+" A4 page(s) per copy. Run the proof for measured pagination."));
 } else {
-  console.error("Use worksheet.mjs integers, diagrams, bars DECK.json [SLIDE_ID], sample, textbook, mixed or check FILE.json");
+  console.error("Use worksheet.mjs primes, integers, diagrams, bars DECK.json [SLIDE_ID], sample, textbook, mixed or check FILE.json");
   process.exitCode = 1;
 }

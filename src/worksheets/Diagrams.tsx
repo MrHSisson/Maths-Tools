@@ -1,3 +1,6 @@
+import {FactorTreeEl} from "../shared/representations/FactorTree";
+import {autoTree} from "../shared/factorTree";
+import {vennItemSvg} from "../shared/representations/primeVenn";
 import {RowBars} from "../shared/representations/RowBars";
 import type {SharingRow} from "./model";
 import type { Line, Working } from "./model";
@@ -48,6 +51,16 @@ export function SharingBars({rows,answers}:{rows:SharingRow[];answers:boolean}) 
 export function WorksheetDiagram({diagram:d,answers}:{diagram:Diagram;answers:boolean}) {
   const fill=answers?"filled":"structure";
   switch(d.kind) {
+    case "factorTree":
+      return <div style={{height:"52mm"}}><FactorTreeEl el={{tree:autoTree(d.n)}} fill={fill} stage={0} outline/></div>;
+    case "primeVenn": {
+      const svg=vennItemSvg({a:d.a,b:d.b,placed:d.sharedGiven?["middle"]:[]},answers);
+      return <><img style={{display:"block",width:"100%",height:"50mm",objectFit:"contain"}}
+        alt={"Prime factors of "+d.a+" and "+d.b} src={"data:image/svg+xml,"+encodeURIComponent(svg)}/>
+        {!answers && <div style={{display:"flex",gap:"4mm",marginTop:"2mm",flexWrap:"wrap"}}>
+          {["HCF","LCM"].map(label=><span key={label} style={{flex:"1 1 26mm"}}>{label} = <span style={{display:"inline-block",width:"13mm",borderBottom:"1px solid #777"}}/></span>)}
+        </div>}</>;
+    }
     case "areaModel":
       return <div style={{height:"54mm"}}><AreaModelEl el={{across:d.across,down:d.down,stages:["across","down","values"]}} fill={fill} stage={0}/></div>;
     case "integerLine":

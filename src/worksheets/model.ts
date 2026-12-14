@@ -1,3 +1,5 @@
+import {autoTree,productText} from "../shared/factorTree.ts";
+import {splitPrimes,hcfOf,lcmOf} from "../shared/venn.ts";
 import { parsePictureLine } from "../decks/pictureLine.ts";
 import type { DeckDef } from "../decks/types";
 
@@ -161,6 +163,8 @@ export function sharingSheet(deck:Pick<DeckDef,"title"|"slides">, slideId?:strin
 }
 
 export const diagramDefaults:Record<Diagram["kind"], Diagram> = {
+  factorTree:{kind:"factorTree",n:36},
+  primeVenn:{kind:"primeVenn",a:12,b:18},
   areaModel:{kind:"areaModel",across:[20,3],down:[10,4]},
   integerLine:{kind:"integerLine",start:3,change:-7},
   numberLine:{kind:"numberLine",step:6,count:5},
@@ -169,6 +173,16 @@ export const diagramDefaults:Record<Diagram["kind"], Diagram> = {
 
 function diagramText(d:Diagram) {
   switch(d.kind) {
+    case "factorTree": {
+      const tree=autoTree(d.n);
+      return tree.kids ? {question:"Complete the factor tree for "+d.n+".",answer:d.n+" = "+productText(tree)}
+        : {question:"Explain why the tree for "+d.n+" stops here.",answer:d.n+" is prime."};
+    }
+    case "primeVenn": {
+      const r=splitPrimes(d.a,d.b);
+      return {question:"Place the prime factors of "+d.a+" and "+d.b+".",
+        answer:"HCF = "+hcfOf(r)+", LCM = "+lcmOf(r)};
+    }
     case "areaModel": {
       const product=downTotal(d.down)+" × "+acrossTotal(d.across);
       return {question:"Use the grid to calculate $"+product+"$.",answer:"$"+product+" = "+areaProduct(d.across,d.down)+"$"};
@@ -195,4 +209,16 @@ export function diagramSample():Sheet {
   return {version:1,title:"Multiplication and proportion",instruction:"Show your working.",columns:1,rows:3,paper:"Blank",
     sections:[{start:0,columns:1,instruction:"Complete each model."}],
     items:[diagramDefaults.areaModel,diagramDefaults.numberLine,diagramDefaults.ratioTable].map(d=>withDiagram({question:"",answer:""},d))};
+}
+
+export function primeSample():Sheet {
+  const diagrams:Diagram[]=[
+    {kind:"factorTree",n:24},{kind:"factorTree",n:36},
+    {kind:"primeVenn",a:24,b:36,sharedGiven:true},{kind:"primeVenn",a:18,b:30},
+    {kind:"primeVenn",a:16,b:24},{kind:"primeVenn",a:14,b:15},
+  ];
+  return {...diagramSample(),title:"Prime factors, HCF and LCM",instruction:"Show your working.",
+    sections:[{start:0,columns:2,instruction:"Write each number as a product of primes."},
+      {start:2,columns:2,instruction:"Use each diagram to find the HCF and LCM."}],
+    items:diagrams.map(d=>withDiagram({question:"",answer:""},d))};
 }

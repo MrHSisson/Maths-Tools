@@ -35,7 +35,8 @@ Use the same model and renderer across tools, decks and worksheets. `src/shared/
 | Ratio tables | Shared tool, deck and Studio renderer | Studio supports a two-column integer scale, without animated arrows |
 | Area models | Deck and Studio use one partition grid and value calculation | No dedicated tool connected yet |
 | Number lines | The integer tool, deck and Studio share signed jumps. Repeated addition retains its own forward sequence | Multiple signed jumps |
-| Axes, Venn, factor trees, number grids | Individual surfaces or deck printing | Review worksheet adapters |
+| Prime Venn and factor trees | Teaching scenes share the calculations. Slides and Studio share tree drawing and Venn geometry. | Interactive reveals stay with each controller |
+| Axes and number grids | Individual surfaces or deck printing | Review worksheet adapters |
 | Algebra tiles, place value, counters | Tool or shared component | Review interactive state before moving controls |
 
 Choose **Multiplication and proportion** in Studio or run `node scripts/worksheet.mjs diagrams > new-models.json`. Use the Diagram menu inside a textbook section. Generated prompts and answers track numeric edits. Hand-edited wording is preserved, so check it after changing a value. In scripts use `withDiagram({question:"",answer:""}, diagram)` from the worksheet model to calculate both strings. Imported JSON must include both strings.
@@ -49,3 +50,9 @@ When adding a model, register its search terms and source path, test its visibil
 Choose **Add slide → Diagrams → Signed jump** or **Diagram → Signed jump** in a textbook worksheet section. Set Start (−20 to 20) and Change (−12 to 12). A negative change moves left. The start appears first, then the landing on click or in the answer copy. Use a neutral slide title when changing the numbers manually.
 
 Agents can use `S.integerLine("jump","Crossing zero",3,-7)` and `withDiagram({question:"",answer:""},{kind:"integerLine",start:3,change:-7})`. Run `node scripts/worksheet.mjs integers > new-jumps.json` for a complete sample. For repeated forward jumps use `S.numberLine` as before.
+
+## Factor trees and prime Venn diagrams
+
+Choose **Prime factors, HCF and LCM** in Worksheet Studio or use **Diagram → Factor tree** or **Prime Venn** in a textbook section. Values run from 2 to 120. The tree splits by the smallest prime each time. Other valid splits can give the same prime product. **Give shared factors** pre-fills the intersection, matching repeated primes one for one. The key includes every tile.
+
+For a starter run `node scripts/worksheet.mjs primes > new-primes.json`. To generate just one pair, use `withDiagram({question:"",answer:""},{kind:"primeVenn",a:24,b:36,sharedGiven:true})`. For a tree supply `{kind:"factorTree",n:24}`. Keep prime pairs numeric so both the printed diagram and its answer derive from the same inputs. Use `S.factorTree` with `autoTree(n)` for staged deck splits, and `S.vennSheet` for pinned Venn handouts.

@@ -7,6 +7,8 @@ export function sharingRows(value:unknown): value is SharingRow[] {
     [r.name,r.unitLabel,r.total].every(t=>typeof t==="string" && t.trim() && t.length<=24));
 }
 export type Diagram =
+  | {kind:"factorTree"; n:number}
+  | {kind:"primeVenn"; a:number; b:number; sharedGiven?:boolean}
   | {kind:"areaModel"; across:number[]; down:number[]}
   | {kind:"integerLine"; start:number; change:number}
   | {kind:"numberLine"; step:number; count:number}
@@ -15,7 +17,11 @@ export type Diagram =
 function validDiagram(d:Diagram) {
   const positive=(v:number,max=99)=>Number.isInteger(v) && v>0 && v<=max;
   const parts=(a:number[])=>Array.isArray(a) && a.length>=1 && a.length<=4 && a.every(n=>positive(n));
+  const factor=(n:number)=>positive(n,120) && n>=2;
   switch(d?.kind) {
+    case "factorTree": return factor(d.n);
+    case "primeVenn": return factor(d.a) && factor(d.b) &&
+      (d.sharedGiven===undefined || typeof d.sharedGiven==="boolean");
     case "areaModel": return parts(d.across) && parts(d.down) && d.across.length+d.down.length>2;
     case "integerLine": return Number.isInteger(d.start) && Math.abs(d.start)<=20 && Number.isInteger(d.change) && Math.abs(d.change)<=12;
     case "numberLine": return positive(d.step,20) && positive(d.count,10);
@@ -54,7 +60,7 @@ export function parseSheet(data: string): Sheet {
   }
   for (const q of s.items) {
     if (q.diagram !== undefined && (!s.sections || q.line!==undefined || q.bars!==undefined || !validDiagram(q.diagram)))
-      throw new Error("Use one valid diagram per textbook item. Check partitions, jumps or table values.");
+      throw new Error("Use one valid diagram per textbook item. Check the values and diagram type.");
     if (q.bars !== undefined && (!s.sections || q.line !== undefined || !sharingRows(q.bars)))
       throw new Error("Sharing bars require a textbook section and two or three complete rows.");
     if (q.line !== undefined && (!s.sections || !Number.isInteger(q.line?.slope) ||
