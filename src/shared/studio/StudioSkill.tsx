@@ -37,6 +37,7 @@ import WorkingPopup from "./WorkingPopup";
 type Chosen = Record<string, string>;
 let problemCount = 0;
 const NONE = {} as DecisionProblem;
+const sentenceOf = (p: DecisionProblem): string => { const t = (p.exam ? p.exam.intro : p.prompt).replace(/\$/g, "").split(/(?<=[.?!])\s+/); return t[0].trim(); };
 const seedOf = (p: DecisionProblem): number | undefined => { const s = extras(p)._seed; return typeof s === "number" ? s : undefined; };
 
 export default function StudioSkill({ generate, solve, renderCanvas, config, condense }: DecisionShellProps & { condense?: (steps: SolveStep[], problem: DecisionProblem, subTool: string) => SolveStep[] }) {
@@ -92,7 +93,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const chosenFrom = (o: Record<string, string>): Chosen => { const c: Chosen = {}; for (const g of groups) { const v = o[g.key]; if (v && v.split(",").every((x) => g.choices.some((k) => k.value === x))) c[g.key] = v; } return c; };
   type Kept = { problem: DecisionProblem; level: number; sub: string; chosen: Chosen };
   const keeper = useQuestionKeeper<Kept>(
-    { id: `q${problem ? problemNo(problem) : 0}`, label: `#${problem ? problemNo(problem) : 0} · ${tools.find((t) => t.key === sub)?.label ?? config.pageTitle}${levelsOf(sub ?? "") > 1 ? ` · L${level}` : ""}`, state: { problem: problem ?? NONE, level, sub: sub ?? "", chosen } },
+    { id: `q${problem ? problemNo(problem) : 0}`, label: problem ? sentenceOf(problem) : "", state: { problem: problem ?? NONE, level, sub: sub ?? "", chosen } },
     (k) => show(k.sub, k.level, k.chosen, k.problem),
     sub !== null && !!problem,
     {
@@ -185,7 +186,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
       <div className="flex w-full rounded-full bg-slate-100 p-1 ring-1 ring-slate-200">
         {Array.from({ length: levelCount }, (_, i) => (
           <button key={i} onClick={() => show(sub, i + 1, {}, freshQuestion(sub, i + 1, {}))} title={labelList(sub)[i]} aria-pressed={level === i + 1}
-            className={`flex-1 whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-semibold transition ${level === i + 1 ? "bg-indigo-600 text-white shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>Level {i + 1}</button>
+            className={`flex-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm sm:px-4 font-semibold transition ${level === i + 1 ? "bg-indigo-600 text-white shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>Level {i + 1}</button>
         ))}
       </div>
       {config.levelInfo && labelList(sub).length > 0 && <LevelInfoButton onClick={() => setLevelInfoOpen(true)} />}
@@ -201,7 +202,6 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const moreMenu = (
     <MoreMenu onShare={() => { void navigator.clipboard?.writeText(window.location.href); }}>
       {hasBasketPrint(config) && <button onClick={() => printThis("both")} className={menuItem}>Print this question</button>}
-      {basket.menuItems.map((m) => <button key={m.label} onClick={m.onClick} title={m.hint} className={menuItem}>{m.label}</button>)}
     </MoreMenu>
   );
 
@@ -254,7 +254,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
               <div className="min-w-0">{titleBlock("text-left")}</div>
             </div>
             {levelCount > 1 ? levelControl : <span />}
-            <div className="flex items-center justify-end gap-2">{optionsBtn(true)}{pinBtn}{moreMenu}</div>
+            <div className="flex items-center justify-end gap-2">{pinBtn}{optionsBtn(true)}{moreMenu}</div>
           </div>
           <div className="flex flex-col gap-2.5 lg:hidden">
             <div className="grid grid-cols-[2.5rem_1fr_2.5rem] items-center">
@@ -265,8 +265,8 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
             {(levelCount > 1 || offered.length > 0) && (
               <div className="flex items-center gap-2">
                 {levelCount > 1 && <div className="min-w-0 flex-1">{levelControl}</div>}
-                {optionsBtn(levelCount <= 1)}
                 {pinBtn}
+                {optionsBtn(levelCount <= 1)}
               </div>
             )}
           </div>

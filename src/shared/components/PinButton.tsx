@@ -68,8 +68,8 @@ export function PinButton({ keeper, size = "bar", studio = false }: { keeper?: Q
         <div className={`z-50 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lift ${phone
           // phone-width screens: across the screen just above the bottom bar; wider screens: above the control
           ? `fixed inset-x-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] sm:absolute sm:inset-x-auto sm:bottom-full sm:mb-1.5 sm:w-80 ${alignLeft ? "sm:left-0" : "sm:right-0"}`
-          : `absolute top-full mt-1.5 w-80 max-w-[86vw] ${alignLeft ? "left-0" : "right-0"}`}`}>
-          {lists && (
+          : `absolute top-full mt-1.5 w-72 max-w-[86vw] ${alignLeft ? "left-0" : "right-0"}`}`}>
+          {lists && (!studio || lists.length > 1 || naming) && (
             <div className="border-b border-gray-100 px-3 py-2">
               <div className="flex items-center gap-1.5">
                 <select value={keeper.currentListId} onChange={(e) => keeper.onSelectList?.(e.target.value)} aria-label="Saved list"
@@ -90,25 +90,28 @@ export function PinButton({ keeper, size = "bar", studio = false }: { keeper?: Q
               )}
             </div>
           )}
-          <button className={row} onClick={() => { keeper.onPin(); setOpen(false); }} disabled={!canPin}>
-            <Pin size={16} className="shrink-0" fill={isPinned ? "currentColor" : "none"} />{isPinned ? "Remove from this list" : canPin ? `Save to ${keeper.currentListName ?? "saved"}` : `List full (${keeper.maxPins}): remove one first`}
-          </button>
-          {basket && (
+          {!studio && (
+            <button className={row} onClick={() => { keeper.onPin(); setOpen(false); }} disabled={!canPin}>
+              <Pin size={16} className="shrink-0" fill={isPinned ? "currentColor" : "none"} />{isPinned ? "Remove from this list" : canPin ? `Save to ${keeper.currentListName ?? "saved"}` : `List full (${keeper.maxPins}): remove one first`}
+            </button>
+          )}
+          {basket && (studio ? keeper.pins.length > 0 : true) && (
             <button className={row} onClick={() => { basket.onOpen(); setOpen(false); }}>
-              <Printer size={16} className="shrink-0" />Print saved questions ({basket.count})…
+              <Printer size={16} className="shrink-0" />{studio ? `Print saved (${basket.count})` : `Print saved questions (${basket.count})…`}
             </button>
           )}
           <div className="border-t border-gray-100">
-            <div className={head}>{keeper.currentListName ?? "Saved"} ({keeper.pins.length}/{keeper.maxPins})</div>
-            {keeper.pins.length === 0 && <div className="px-4 pb-2 text-xs text-gray-400">Nothing in this list yet: save a question to come back to it.</div>}
+            {studio && keeper.pins.length === 0 && keeper.history.length === 0 && <div className="px-4 py-3 text-xs text-gray-400">Nothing here yet.</div>}
+            {(!studio || keeper.pins.length > 0) && <div className={head}>{studio ? "Saved" : `${keeper.currentListName ?? "Saved"} (${keeper.pins.length}/${keeper.maxPins})`}</div>}
+            {!studio && keeper.pins.length === 0 && <div className="px-4 pb-2 text-xs text-gray-400">Nothing in this list yet: save a question to come back to it.</div>}
             {keeper.pins.map((h) => (
-              <div key={h.id} className={`flex items-center ${h.id === keeper.currentId ? "bg-blue-50" : ""}`}>
+              <div key={h.id} className={`flex items-center ${h.id === keeper.currentId ? (studio ? "bg-indigo-50" : "bg-blue-50") : ""}`}>
                 <button onClick={() => go(h.id)} title={h.label} className={`min-w-0 flex-1 truncate px-4 text-left text-sm text-gray-700 hover:bg-gray-50 ${touch ? "py-3" : "py-2"}`}>{h.label}</button>
                 <button onClick={() => keeper.onUnpin(h.id)} aria-label="Remove from saved" className={`flex shrink-0 items-center justify-center text-gray-400 hover:text-gray-700 ${touch ? "h-10 w-10" : "h-9 w-9"}`}><X size={15} /></button>
               </div>
             ))}
-            <div className={head}>Recent</div>
-            {keeper.history.length === 0 && <div className="px-4 pb-2 text-xs text-gray-400">Questions you move on from appear here.</div>}
+            {(!studio || keeper.history.length > 0) && <div className={head}>Recent</div>}
+            {!studio && keeper.history.length === 0 && <div className="px-4 pb-2 text-xs text-gray-400">Questions you move on from appear here.</div>}
             {keeper.history.map((h) => (
               <button key={h.id} onClick={() => go(h.id)} title={h.label} className={`block w-full truncate px-4 text-left text-sm text-gray-700 hover:bg-gray-50 ${touch ? "py-3" : "py-2"}`}>{h.label}</button>
             ))}
