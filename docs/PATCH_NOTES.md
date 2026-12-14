@@ -46,6 +46,8 @@ Keep the split even when a session only touches one.
 
 - **Studio fixes:** the mechanics question card now shows the tool's own canvas (blurred diagram with Reveal Full / Build Diagram, and the givens) instead of nothing when the diagram is blurred (`MECH_STAGE.blankCanvas` / `figureInStudio`). The (i) beside a Question Option in the Studio sheet is now a shared `InfoTip`: hover or focus (a tap on touch) pops a dark text box out; no inline paragraph.
 
+- **Round of fixes:** the Studio "Topics" button goes back to the hub page the student came from (history back, else the tool's hub) instead of the tool's own topic menu; the hub's four section tabs share the width evenly on every screen; the full-screen question card gives a question with no picture the whole card (it was capped at 42% and clipped); the ink opener is a slim tab fixed to the right edge on every screen (no round button).
+
 Agent: Claude Code
 Notes: Maths Tools — Build Log (agent:claude-code)
 

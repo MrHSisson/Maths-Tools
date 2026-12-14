@@ -228,13 +228,13 @@ const SECTIONS: { key: SectionKey; label: string; short: string; hint: string }[
 
 function SectionTabs({ current, has, onPick }: { current: SectionKey; has: Record<SectionKey, boolean>; onPick: (k: SectionKey) => void }) {
   return (
-    <div role="tablist" aria-label="Sections of this chapter" className="mt-5 flex border-b border-slate-300 sm:gap-1">   {/* never scrolls: the four labels fit a phone (the last is shortened there) */}
+    <div role="tablist" aria-label="Sections of this chapter" className="mt-5 flex border-b border-slate-300 sm:gap-1">   {/* never scrolls: the four tabs share the width evenly on every screen (the last label is shortened on a phone) */}
       {SECTIONS.map(s => {
         const on = has[s.key], sel = s.key === current && on;
         return (
           <button key={s.key} role="tab" aria-selected={sel} aria-disabled={!on} disabled={!on} onClick={() => onPick(s.key)}
             title={on ? s.hint : `${s.hint}: coming soon`}
-            className={`-mb-px flex min-h-[44px] min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap border-b-2 px-1 text-[13px] font-semibold transition-colors sm:flex-none sm:px-4 sm:text-sm ${sel ? "border-indigo-700 text-indigo-700" : on ? "border-transparent text-slate-600 hover:text-slate-900" : "cursor-not-allowed border-transparent text-slate-300"}`}>
+            className={`-mb-px flex min-h-[44px] min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap border-b-2 px-1 text-[13px] font-semibold transition-colors sm:px-4 sm:text-sm ${sel ? "border-indigo-700 text-indigo-700" : on ? "border-transparent text-slate-600 hover:text-slate-900" : "cursor-not-allowed border-transparent text-slate-300"}`}>
             <span className="sm:hidden">{s.short}</span><span className="hidden sm:inline">{s.label}</span>{!on && <span className="hidden rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400 sm:inline">Soon</span>}
           </button>
         );

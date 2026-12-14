@@ -49,7 +49,7 @@ export function ProjectCard({ label, prompt, intro, figure, wide, textLength, on
         </div>
         {side
           ? <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6"><div className="min-h-0 overflow-auto">{text}</div>{fig}</div>
-          : <div className="flex min-h-0 flex-1 flex-col gap-4"><div className="max-h-[42%] shrink-0 overflow-auto">{text}</div>{fig && <div className="flex min-h-0 flex-1 [&>div]:flex-1">{fig}</div>}</div>}
+          : <div className="flex min-h-0 flex-1 flex-col gap-4"><div className={fig ? "max-h-[42%] shrink-0 overflow-auto" : "min-h-0 flex-1 overflow-auto"}>{text}</div>{fig && <div className="flex min-h-0 flex-1 [&>div]:flex-1">{fig}</div>}</div>}
       </div>
     </div>
   );
