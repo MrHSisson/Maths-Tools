@@ -13,5 +13,7 @@ Strand: Maths
 
 - **Mechanics on Studio:** Work Done, Energy, Power and Elastic Strings now have Studio pages (`/studio-work-done`, `/studio-energy`, `/studio-power`, `/studio-elastic`, Developing-tools mode, `enabled: false`), each a ~10-line wrapper over the tool's new `<tool>Props` export; the Further Mechanics hub opens them in Developing-tools mode. Studio now shows a tool's `devNotice` (the "Still in development" banner). In the working pop-up on a phone the diagram is pinned above the steps (`MechPinned`: built up step by step when the question builds it, whole otherwise, none when hidden); on a laptop the pop-up is unchanged. The four tools have no `exam` config, so nothing to carry over. Classic routes untouched.
 
+- **Studio fixes:** the mechanics question card now shows the tool's own canvas (blurred diagram with Reveal Full / Build Diagram, and the givens) instead of nothing when the diagram is blurred (`MECH_STAGE.blankCanvas` / `figureInStudio`). The (i) beside a Question Option in the Studio sheet is now a shared `InfoTip`: hover or focus (a tap on touch) pops a dark text box out; no inline paragraph.
+
 Agent: Claude Code
 Notes: Maths Tools — Build Log (agent:claude-code)

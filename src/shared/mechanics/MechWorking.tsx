@@ -71,6 +71,9 @@ export default function MechCanvas({ data, view }: { data: MechProblemData; view
 
 /** The question stage's picture (the enlarged question) for a Further Mechanics tool: the diagram when it is shown in full (the Full Diagram switch), never a blurred or built one. */
 export const MECH_STAGE = {
+  // the Studio pages show the tool's own canvas (the blurred diagram with Reveal Full / Build Diagram, and the givens), never just the bare diagram
+  figureInStudio: (): boolean => false,
+  blankCanvas: (p: { mech?: MechProblemData }): boolean => !!p.mech,
   hasFigure: (p: { mech?: MechProblemData }): boolean => p.mech?.display === "full" && !!p.mech.scene,
   figure: (p: { mech?: MechProblemData }): ReactElement | null => (p.mech?.scene ? <div style={{ maxWidth: 560, margin: "0 auto" }}><MechDiagram scene={p.mech.scene} size="board" /></div> : null),
 };

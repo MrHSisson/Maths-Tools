@@ -26,6 +26,7 @@ import { ProjectButton, ProjectCard } from "./ProjectCard";
 import WorkingPopup from "./WorkingPopup";
 import { GxGraphOnly } from "../decision/GxWorking";
 import DevNotice from "../components/DevNotice";
+import InfoTip from "./InfoTip";
 
 // ═════════════════════════════════════════════════════════════════════
 // StudioSkill — the Studio design for an ordinary skill tool (one question, its working, its answer), taking the same props as DecisionShell so a Decision tool can be switched over by
@@ -86,7 +87,6 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
     return () => window.removeEventListener("keydown", k);
   }, [aboutOpen]);
   const [pending, setPending] = useState(false);     // a choice was made that waits for the next question
-  const [infoFor, setInfoFor] = useState<string | null>(null);
   const [tabPicked, setTabPicked] = useState<QOTab | null>(null);
   const [working, setWorking] = useState(false);
   const [projected, setProjected] = useState(false);
@@ -264,10 +264,9 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
                 <div className="mb-2 flex items-center gap-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">{o.label}</span>
                   {o.multi && <span className="text-[11px] text-slate-400">choose any</span>}
-                  {o.info && <button onClick={() => setInfoFor(infoFor === o.key ? null : o.key)} aria-label={`About ${o.label}`} aria-expanded={infoFor === o.key} className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full !text-[11px] font-bold text-slate-400 ring-1 ring-slate-300 hover:text-slate-600">i</button>}
+                  {o.info && <InfoTip text={o.info} label={`About ${o.label}`} />}
                   {o.displayOnly && <span className="text-[11px] text-slate-400">· changes this question</span>}
                 </div>
-                {infoFor === o.key && o.info && <p className="mb-3 text-xs leading-snug text-slate-500">{o.info}</p>}
                 <OptionGrid items={levelOption(o, level).choices.map((c) => { const off = !!c.disabledWhen && holds(c.disabledWhen, values); return { ...c, active: on.includes(c.value) && !off, disabled: off }; })} onPress={(v) => pick(o, v)} />
               </div>
             );
