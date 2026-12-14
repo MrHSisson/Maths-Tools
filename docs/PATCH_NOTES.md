@@ -38,6 +38,8 @@ Keep the split even when a session only touches one.
 - Phone only: tablets and laptops keep their split layout. `PhoneWorking` gained an `open` prop; the default (folded) behaviour is unchanged for other callers.
 - Checked at 390×800 on Studio Simplex: no sideways scroll, no console errors.
 
+- One shared content renderer: `StepContent` now draws every step's written working in the Studio pop-up (Simplex tableaus, Formulating and Graphical LP rows), from one set of sizes (`PAGE`): so Graphical LP and Formulating match Simplex (plain ink, same size) instead of their own 18px blue. A new kind of working is one branch there. See `docs/architecture/DECISION_SHELL_PLAN.md`.
+
 Agent: Claude Code
 Notes: Maths Tools — Build Log (agent:claude-code)
 

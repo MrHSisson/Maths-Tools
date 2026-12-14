@@ -355,3 +355,7 @@ A new Decision Maths tool becomes **one file** — a set of `NetworkTemplate`s +
 a `solve` — rendering through a shared, consistent, CI-validated shell, with the algorithm
 walkthrough, matrix, sandbox and print all provided. MST, TSP and CPA stay independent tools but
 share every pixel of representation and every line of shell.
+
+## Studio working: one frame, one content renderer (2026-12-14)
+
+The working pop-up is the same for every tool: `WorkingPopup` (stepping, Key steps / Every step) → `PhoneWorking` (the phone's open page: plain, every step so far open, words then working, newest scrolled into view) → `StepContent` (`src/shared/studio/StepContent.tsx`), which draws a step's written working. A tool supplies only the content on its `SolveStep` (`sxView`, `lpView`, `gxView`…). **Sizes, colours and spacing live once** (`PAGE` in `StepContent.tsx`: step words 14px, working drawn from an 18px base; open-page working is plain ink, never blue). To draw a new kind of working, add one branch to `StepContent`; never give a tool its own sizes or colours in the Studio pop-up. Not yet routed through it: network, flow, CPA, dimensional, game and mechanics views (they are not in the Studio yet).
