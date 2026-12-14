@@ -68,8 +68,8 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
         </div>
         )}
         {phone ? (
-          /* phone: no split, small type; the graph is pinned and each finished step folds to one line */
-          <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} />
+          /* phone: no split; the graph (if any) is pinned and the steps come down the page like written working, every step so far open at reading size */
+          <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} open />
         ) : (
           <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
             {figStep && (diagram

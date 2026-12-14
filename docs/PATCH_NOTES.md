@@ -31,6 +31,15 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-14 — Studio phone working: an open page, not folded lines
+
+- On a phone the Studio working pop-up (`WorkingPopup` → `PhoneWorking`) now keeps every step so far open at reading size (16px steps, tableaus at full width, no shrink), like the old Decision-shell phone page, instead of folding finished steps to one small line. Back / Next and "Step n of N" still reveal it step by step, and the page scrolls so the newest step sits at the top with the step before it above. A pinned graph (graph tools) stays at the top.
+- Phone only: tablets and laptops keep their split layout. `PhoneWorking` gained an `open` prop; the default (folded) behaviour is unchanged for other callers.
+- Checked at 390×800 on Studio Simplex: no sideways scroll, no console errors.
+
+Agent: Claude Code
+Notes: Maths Tools — Build Log (agent:claude-code)
+
 ## 2026-12-13 — Studio Lab: a fresh template for exam questions, outside the Decision shell
 
 - New `src/shared/studio/ExamStudio.tsx`: an exam-question template designed on its own, not patched out of `DecisionShell`. A **way in** (`StudioMenu`: big topic tiles and an AS / A-level choice on one friendly screen) and a **stage** (`StudioQuestion`): no header bar and no footer bar; the problem and its figure are the hero on the left (raised card, dotted figure panel); the parts are a rail of coloured cards on the right, each with its marks and one clear Reveal that opens the answer, the figure with the answer drawn on it, the mark scheme and the working in place; a progress line and "Reveal all"; one round New question button floats over the page.
