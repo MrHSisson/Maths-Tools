@@ -1,6 +1,6 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Minimize2, PictureInPicture2 } from "lucide-react";
-import { useLayoutMode } from "../layoutMode";
+import { useLayoutMode, usePhoneDevice } from "../layoutMode";
 import QuestionText from "../decision/QuestionText";
 
 /** "Project": the question alone, large, on a card that fills the screen and always FITS it (no working, no answer), for showing a class. Laptop and tablet only; a phone has no use for it.
@@ -9,7 +9,10 @@ import QuestionText from "../decision/QuestionText";
  *  network: `wide`) takes the full width under a shorter question. The text is sized from the screen height and the length of the question, and the figure is scaled to its box. */
 export function ProjectButton({ onClick }: { onClick: () => void }) {
   const { phone } = useLayoutMode();
-  if (phone) return null;
+  const phoneDevice = usePhoneDevice();
+  const [narrow, setNarrow] = useState(() => typeof window !== "undefined" && window.innerWidth <= 640);   // the real width wins over "View as": a phone never gets the full-screen card
+  useEffect(() => { const on = () => setNarrow(window.innerWidth <= 640); window.addEventListener("resize", on); return () => window.removeEventListener("resize", on); }, []);
+  if (phone || phoneDevice || narrow) return null;
   return <button onClick={onClick} aria-label="Show the question large" title="Show the question large" className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500 hover:bg-slate-200"><PictureInPicture2 size={16} /></button>;
 }
 
