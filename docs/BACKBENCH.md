@@ -1,11 +1,21 @@
 # Back bench — parked until readdressed
 
 Work that is **deliberately not being developed**. It is not retired and the code stays — it is simply out of the active plan.
-Currently two things: the **Skills library** and **Computer Science** (archived 2026-12-13). Ideas that are not scheduled and have no code behind them are idea pathways in `docs/playbooks/`. (Teach decks used to be benched here; they are active again as lesson decks —
+Currently three things: the **Skills library**, **Computer Science** (archived 2026-12-13) and the **Roadmap pages** (benched 2026-12-14). Ideas that are not scheduled and have no code behind them are idea pathways in `docs/playbooks/`. (Teach decks used to be benched here; they are active again as lesson decks —
 see `docs/playbooks/decks.md` and `docs/design/LESSONS.md`.)
 
 **Revisit when** the Techniques engine and the better worked solutions (see `docs/playbooks/`) are in place: both feed Skills directly, so
 the library should be better supported by then and may be redesigned rather than resumed.
+
+---
+
+## Roadmap pages (benched 2026-12-14)
+
+> **Needs a significant rework, and Harry will not touch it until the rest of the hub is settled.** Not retired: the code and its tests stay.
+
+**What is benched.** The Linear Programming roadmap (`/lp-roadmap`, `src/tools/Decision/LinearProgrammingRoadmap.tsx`, `src/roadmaps/linearProgramming.ts`, `src/shared/roadmap/`, `docs/roadmaps/linear-programming.md`). It stays registered `enabled: false`, and it is no longer listed on the Decision Maths hub (`toolIds` for DD in `src/tools/Decision/decisionSpec.ts`).
+
+**To bring it back.** Rework it first, then add `lp-roadmap` back to DD's `toolIds` and (when it is ready for everyone) drop `enabled: false`; run `npm run facts`.
 
 ---
 
