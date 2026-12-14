@@ -28,3 +28,17 @@
 .rep aside .rep-link{margin-top:24px}
 @media(max-width:900px){.rep-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.rep-work,.rep-grid{grid-template-columns:minmax(0,1fr)}.rep{padding-top:18px}.rep-row{gap:4px}.rep-row button{padding:6px 9px}.rep-paper{min-height:190px;margin:8px auto}.rep-work section{padding:12px}.rep-grid{gap:12px}}
+.rep[data-selection=true]{padding-bottom:225px}
+.rep-selection{position:fixed;bottom:0;left:0;right:0;z-index:20;background:white;box-shadow:0 -4px 24px #172d4d17;padding:10px max(4%,calc(50% - 545px))}
+.rep-selection .rep-row{margin:0 0 8px}
+.rep-selection strong{margin-right:auto}
+.rep-strip{display:flex;overflow:auto;gap:10px;padding:2px}
+.rep-strip>div{flex:0 0 170px;position:relative;border-radius:10px;border:1px solid #dce1e7;text-align:center;font-size:12px;padding:4px}
+.rep-strip button{position:absolute;right:0;top:0;background:#edf1f5;border-radius:50%;width:26px;height:26px;font-size:18px}
+.rep-strip .rep-thumb{height:80px;margin:0}
+.rep-strip .rep-thumb>div{width:300%;transform:scale(.31)}
+.rep-actions{display:grid;gap:10px;margin-top:24px}
+.rep-actions button,.rep-selection button.rep-link{border:1px solid #dce1e7;border-radius:10px;padding:9px;font-size:14px;justify-content:center}
+.rep-actions button.rep-link{width:100%;margin:0}
+.rep-actions button:first-child,.rep-selection button.rep-link:first-of-type{background:#163864;color:white}
+@media(max-width:600px){.rep-selection .rep-row button{font-size:12px;padding:7px}.rep-selection strong{font-size:13px}.rep-strip .rep-thumb{height:65px}.rep-strip .rep-thumb>div{transform:scale(.26)}}

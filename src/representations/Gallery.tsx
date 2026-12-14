@@ -1,4 +1,4 @@
-import {representationSheet} from "./sheet";
+import {collectionSheet,saveNewDraft} from "./sheet";
 import { lazy, Suspense, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, ArrowUpRight, Search, RotateCcw, LineChart, Download } from "lucide-react";
 import { diagramDefaults, withLine, withDiagram, type Diagram, type Line, type Item } from "../worksheets/model";
@@ -26,15 +26,30 @@ function Drawing({model,answers}:{model:Model;answers:boolean}){
   return model.kind==="axes"?<Axes line={model.line} answers={answers}/>:
     <WorksheetDiagram diagram={model} answers={answers}/>;
 }
-function download(item:Item,title:string){
-  const sheet=representationSheet(item,title);
+function SheetActions({items,title,selected=false}:{items:Item[];title:string;selected?:boolean}){
+  const [error,warn]=useState(false);
+  function open(){
+    try {
+      const path=saveNewDraft(collectionSheet(items,title));
+      window.location.assign(path);
+    } catch {warn(true);}
+  }
+  return <>
+    {location.protocol!=="file:" && <button className="rep-link" onClick={open}>{selected?"Use selection":"New worksheet"} <ArrowUpRight size={16}/></button>}
+    <button className="rep-link" onClick={()=>download(items,title)}><Download size={16}/> {selected?"Export selection":"Worksheet JSON"}</button>
+    {error && <p role="alert">Couldn’t save a new draft. Download the JSON and import it in Studio.</p>}
+  </>;
+}
+function download(items:Item[],title:string){
+  const sheet=collectionSheet(items,title);
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([JSON.stringify(sheet)],{type:"application/json"}));
   a.download=title+".json";
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
-function Playground({entry:[id,title]}:{entry:typeof entries[number]}){
+type Choice={item:Item;title:string;model:Model};
+function Playground({entry:[id,title],add}:{entry:typeof entries[number];add?:(choice:Choice)=>void}){
   const [model,set]=useState(()=>initial(id));
   const [answers,show]=useState(true);
   const blank={question:"",answer:""};
@@ -56,7 +71,10 @@ function Playground({entry:[id,title]}:{entry:typeof entries[number]}){
           <label key={k}>{i?"Intercept":"Gradient"}<select value={model.line[k]} onChange={e=>set({...model,line:{...model.line,[k]:Number(e.target.value)}})}>
             {Array.from({length:11-2*i},(_,j)=><option key={j}>{j-5+i}</option>)}</select></label>)
           :<DiagramControls diagram={model} change={set}/>}
-        <button className="rep-link" onClick={()=>download(item,title)}><Download size={16}/> Worksheet JSON</button>
+        <div className="rep-actions">
+          <button disabled={!add} onClick={()=>add?.({item,title,model})}>{add?"Add to selection":"Selection full"}</button>
+          <SheetActions items={[item]} title={title}/>
+        </div>
         {id==="axes" && <a className="rep-link" href="#grapher">Explore Grapher Lab <ArrowUpRight size={17}/></a>}
       </aside>
     </div>
@@ -69,6 +87,7 @@ function subscribe(change:()=>void){
 }
 export default function Gallery(){
   const hash=useSyncExternalStore(subscribe,()=>window.location.hash.slice(1));
+  const [choices,choose]=useState<Choice[]>([]);
   const [topic,select]=useState("All");
   const [query,search]=useState("");
   const active=entries.find(([id])=>id===hash);
@@ -77,8 +96,8 @@ export default function Gallery(){
     query.trim().toLowerCase().split(/\s+/).every(word=>(title+" "+group+" "+tags).toLowerCase().includes(word));
   const filtered=entries.filter(([,title,group,tags])=>matches(title,group,tags));
   const lab=matches("Grapher Lab","Algebra","graphs quadratic curves intersections transformations inequalities");
-  return <main className="rep">
-    {active?<Playground entry={active} key={hash}/>:<>
+  return <main className="rep" data-selection={choices.length>0}>
+    {active?<Playground entry={active} key={hash} add={choices.length<200?choice=>choose([...choices,choice]):undefined}/>:<>
       {location.protocol!=="file:" && <a href="/" className="rep-link"><ArrowLeft size={16}/> Maths Tools</a>}
       <header><h1>Representations</h1><label><Search size={18}/><input type="search" aria-label="Search representations" placeholder="Search models or topics" value={query} onChange={e=>search(e.target.value)}/></label></header>
       <div className="rep-row">{["All",...new Set(entries.map(e=>e[2]))].map(t=>
@@ -92,5 +111,18 @@ export default function Gallery(){
         {!filtered.length&&!lab&&<button onClick={()=>{search("");select("All")}}>No matches · Clear filters</button>}
       </div>
     </>}
+    {!!choices.length && <section className="rep-selection">
+      <div className="rep-row">
+        <strong aria-live="polite">Selected ({choices.length})</strong>
+        <SheetActions selected items={choices.map(c=>c.item)} title={choices.every(c=>c.title===choices[0].title)?choices[0].title:"Mixed practice"}/>
+      </div>
+      <div className="rep-strip">
+        {choices.map(({title,model},index)=><div key={index}>
+          <div className="rep-thumb"><div><Drawing model={model} answers/></div></div>
+          <span>{index+1}. {title}</span>
+          <button aria-label={"Remove question "+(index+1)} onClick={()=>choose(choices.filter((_,i)=>i!==index))}>×</button>
+        </div>)}
+      </div>
+    </section>}
   </main>;
 }

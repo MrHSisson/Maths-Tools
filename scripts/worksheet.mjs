@@ -39,7 +39,10 @@ if(action==="triangles") {
   }
   check(sheet.title, "Title");
   if (sheet.instruction) check(sheet.instruction, "Instructions");
-  sheet.sections?.forEach((g,i)=>check(g.instruction,"Section "+(i+1)));
+  sheet.sections?.forEach((g,i,sections)=>{
+    const single=(sections[i+1]?.start ?? sheet.items.length)===g.start+1;
+    if (!single || g.instruction.trim()) check(g.instruction,"Section "+(i+1));
+  });
   sheet.items.forEach(({question,answer}, i) => {
     check(question, "Question " + (i+1));
     check(answer, "Answer " + (i+1));

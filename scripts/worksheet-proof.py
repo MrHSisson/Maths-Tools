@@ -35,7 +35,7 @@ def proof(page, mode, destination, count):
                 math.some(m=>m.getBoundingClientRect().right>rect.right+1) ||
                 cell.querySelector('.katex-error')) warnings.push(cell.title);
           }
-          return {parts:cells.length, columns:[...page.querySelectorAll('.book-row:has(h2),.ws-grid')].map(n=>+n.dataset.columns), warnings};
+          return {parts:cells.length, columns:[...page.querySelectorAll('.book-row:has(h2),.book-row:has(.book-part>b),.ws-grid')].map(n=>+n.dataset.columns), warnings};
         })""")
         pdf=page.pdf(prefer_css_page_size=True,print_background=True)
     finally:

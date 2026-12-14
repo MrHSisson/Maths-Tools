@@ -15,16 +15,18 @@ export default function Book({sheet,answers,index,select,zoom}: {
     const g=sections[i];
     const end = sections[i+1]?.start ?? sheet.items.length;
     const number = (sheet.firstQuestion ?? 1)+i;
+    const single = end === g.start + 1;
+    const inlineNumber = single && !g.instruction.trim();
     return Array.from({length:Math.ceil((end-g.start)/cols)},(_,r) => {
       const start = g.start + r*cols;
       const row=<section key={start} className="book-row" data-columns={cols}>
-        {!r && <h2><b>{number}.</b> <InlineMath text={typeset(g.instruction)}/></h2>}
+        {!inlineNumber && !r && <h2><b>{number}.</b> <InlineMath text={typeset(g.instruction)}/></h2>}
         <div style={{display:"grid",gridTemplateColumns:"repeat("+cols+",minmax(0,1fr))",gap:"5mm"}}>
           {sheet.items.slice(start,Math.min(start+cols,end)).map((q,k) => {
             const n = start+k, label = partLetter(n-g.start);
-            return <button key={n} title={"Question "+number+label} data-group={number} aria-pressed={index===n}
+            return <button key={n} title={"Question "+number+(single?"":label)} data-group={number} aria-pressed={index===n}
               className="book-part" onClick={() => select(n)}>
-              <span>({label})</span><div>
+              {inlineNumber ? <b>{number}.</b> : !single && <span>({label})</span>}<div>
                 <div className="ws-copy"><InlineMath text={typeset(answers?q.answer:q.question)}/></div>
                 {q.diagram && <WorksheetDiagram diagram={q.diagram} answers={answers}/>}
                 {q.bars && <SharingBars rows={q.bars} answers={answers}/>}
