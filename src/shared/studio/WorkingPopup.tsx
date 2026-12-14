@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, X } from "lucide-react";
 import type { DecisionProblem, SolveStep } from "../decision/types";
-import StepCascade from "../decision/StepCascade";
 import { InlineMath } from "../components/MathRenderer";
 import { useLayoutMode, usePhoneDevice } from "../layoutMode";
 import { Figure } from "./figure";
 import type { CSSProperties } from "react";
 import QuestionText from "../decision/QuestionText";
 import { GxGraphOnly } from "../decision/GxWorking";
+import { MechPinned } from "../mechanics/MechWorking";
 import PhoneWorking from "./PhoneWorking";
 
 const useNarrowWindow = (): boolean => {
@@ -49,7 +49,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
     return () => window.removeEventListener("keydown", onKey);
   }, [beats, onClose]);
   // a tool with a dedicated diagram (a graph, a network, a flow) puts it on the left and the running working on the right; written working (a formulation, a tableau) is the left page and its steps the right
-  const diagram = !!(problem.gx || problem.network || problem.flow || problem.cpa || steps.some((x) => x.gxView || x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
+  const diagram = !!(problem.gx || problem.mech?.scene || problem.network || problem.flow || problem.cpa || steps.some((x) => x.gxView || x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="flex w-full flex-col bg-white sm:h-[96vh] sm:max-w-none sm:rounded-2xl sm:shadow-2xl">
@@ -75,7 +75,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
             {figStep && (diagram
               /* a dedicated diagram: just the diagram on the left, at the size that fits; all the written working is in the steps on the right */
               ? <div className="relative h-[42%] shrink-0 border-b border-slate-100 bg-slate-50/60 p-2 lg:h-auto lg:w-[46%] lg:border-b-0 lg:border-r">
-                  <div className="absolute inset-2">{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
+                  <div className="absolute inset-2">{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : problem.mech ? <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:w-full"><MechPinned data={problem.mech} view={figStep.mechView} /></div> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
                 </div>
               : <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:min-w-0 lg:flex-1 lg:border-b-0 lg:border-r" style={{ "--working-scale": 0.74 } as CSSProperties}>
                   <Figure problem={problem} shown={shown} step={figStep} height={420} fill />
@@ -89,11 +89,8 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
                 </button>
                 {qOpen && <div className="max-h-[30vh] overflow-y-auto px-3 pb-2.5"><QuestionText prompt={prompt} size="text-[13px]" compact flat /></div>}
               </div>
-              {diagram
-                ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} roomy />
-                : <div className="relative min-h-0 flex-1"><div className="absolute inset-0">
-                    <StepCascade steps={steps} idx={step} answer={model && reach >= steps.length ? model.join("\n") : null} all={false} />
-                  </div></div>}
+              {/* the same open page as on a phone, enlarged for projection */}
+              <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} open scale={1.4} />
             </div>
           </div>
         )}

@@ -74,6 +74,7 @@ export const MECH_STAGE = {
   // the Studio question card: the diagram alone fills its cell (blurred until the teacher chooses), and the givens are written with the question, never inside the picture cell
   studio: {
     figure: (p: { mech?: MechProblemData }, fill?: boolean): ReactElement | null => (p.mech?.scene && p.mech.display !== "hidden" ? <MechQuestionFigure data={p.mech} fill={fill} /> : null),
+    wide: (p: { mech?: MechProblemData }): boolean => !!p.mech?.scene && p.mech.scene.w > p.mech.scene.h * 1.6,
     extra: (p: { mech?: MechProblemData }): ReactElement | null => (p.mech && p.mech.known.length > 0 ? <MechGivens data={p.mech} /> : null),
   },
   // the Studio pages show the tool's own canvas (the blurred diagram with Reveal Full / Build Diagram, and the givens), never just the bare diagram
@@ -108,8 +109,8 @@ function MechQuestionFigure({ data, fill }: { data: MechProblemData; fill?: bool
   const picStage = { stage: "question" } as const;
   return (
     <div style={{ display: "flex", justifyContent: "center", alignItems: "center", width: "100%", height: fill ? "100%" : "min(40vh, 340px)" }}>
-      <div style={{ position: "relative", maxHeight: "100%", maxWidth: "100%", width: "100%", aspectRatio: `${data.scene.w} / ${data.scene.h}` }}>
-        <div style={hidden ? BLUR : undefined} aria-hidden={hidden || undefined}>
+      <div style={fill ? { position: "relative", width: "100%", height: "100%" } : { position: "relative", maxHeight: "100%", maxWidth: "100%", width: "100%", aspectRatio: `${data.scene.w} / ${data.scene.h}` }}>
+        <div style={{ ...(hidden ? BLUR : {}), ...(fill ? { height: "100%" } : {}) }} aria-hidden={hidden || undefined}>
           {!blurKind
             ? <MechPicture scene={data.scene} display={data.display} view={picStage} size="board" />
             : mode === "build"

@@ -11,7 +11,7 @@ import { InlineMath } from "../components/MathRenderer";
 // type. By default each finished step folds to one line (tap to open it again) so only the step you are on is open, with the lines it adds in blue.
 // `open` (the phone's own pop-up) keeps every step so far open at reading size, like one page written down the screen, and scrolls to the newest step.
 
-export default function PhoneWorking({ problem, steps, idx, answer, pinGraph = true, roomy = false, open: allOpen = false }: { problem: DecisionProblem; steps: SolveStep[]; idx: number; answer: string[] | null; pinGraph?: boolean; roomy?: boolean; open?: boolean }) {
+export default function PhoneWorking({ problem, steps, idx, answer, pinGraph = true, roomy = false, open: allOpen = false, scale = 1 }: { problem: DecisionProblem; steps: SolveStep[]; idx: number; answer: string[] | null; pinGraph?: boolean; roomy?: boolean; open?: boolean; /** projection: the open page enlarged (laptop pop-up) */ scale?: number }) {
   const [opened, setOpened] = useState<Record<number, boolean>>({});
   const endRef = useRef<HTMLDivElement>(null);
   const newest = useRef<HTMLLIElement>(null);
@@ -31,7 +31,7 @@ export default function PhoneWorking({ problem, steps, idx, answer, pinGraph = t
         <div className="flex h-[200px] shrink-0 items-center justify-center border-b border-slate-100 bg-slate-50/60 p-2 [&_svg]:h-full [&_svg]:max-h-full [&_svg]:w-auto [&_svg]:max-w-full"><MechPinned data={problem.mech} view={cur?.mechView} /></div>
       )}
       <div className={`min-h-0 flex-1 overflow-y-auto px-3 ${roomy ? "py-3" : "py-2"}`}>
-        <ol className={`flex flex-col ${allOpen ? "gap-6 pb-6" : roomy ? "gap-2.5" : "gap-1.5"}`}>
+        <ol style={scale !== 1 ? { zoom: scale } : undefined} className={`flex flex-col ${allOpen ? "gap-6 pb-6" : roomy ? "gap-2.5" : "gap-1.5"}`}>
           {steps.slice(0, idx + 1).map((st, i) => {
             const now = i === idx && !answer;
             const open = allOpen || now || opened[i];

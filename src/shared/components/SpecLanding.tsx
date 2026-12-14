@@ -89,6 +89,21 @@ type View = { kind: "home" } | { kind: "chapter"; id: string } | { kind: "papers
  *  hubs are redesigned; the data stays in each subject's spec file, so set this to true to bring them back */
 const SHOW_OLDER_PAPERS = false;
 
+/** Title Case for names shown on the hubs (small joining words stay lower case; capitals already in a word, as in "LP", are kept) */
+const SMALL = new Set(["a", "an", "and", "as", "at", "by", "for", "in", "of", "on", "or", "the", "to", "with", "vs"]);
+const titleCase = (t: string): string => t.replace(/[A-Za-z][A-Za-z']*/g, (w, i: number) => (i > 0 && SMALL.has(w) ? w : w[0].toUpperCase() + w.slice(1)));
+/** one accent per chapter, so the hub has colour and contrast without a different style for each */
+const ACCENTS = [
+  { band: "bg-indigo-600", soft: "bg-indigo-50", text: "text-indigo-700", ring: "ring-indigo-200" },
+  { band: "bg-sky-600", soft: "bg-sky-50", text: "text-sky-700", ring: "ring-sky-200" },
+  { band: "bg-emerald-600", soft: "bg-emerald-50", text: "text-emerald-700", ring: "ring-emerald-200" },
+  { band: "bg-amber-600", soft: "bg-amber-50", text: "text-amber-700", ring: "ring-amber-200" },
+  { band: "bg-rose-600", soft: "bg-rose-50", text: "text-rose-700", ring: "ring-rose-200" },
+  { band: "bg-violet-600", soft: "bg-violet-50", text: "text-violet-700", ring: "ring-violet-200" },
+  { band: "bg-teal-600", soft: "bg-teal-50", text: "text-teal-700", ring: "ring-teal-200" },
+];
+const accentOf = (i: number) => ACCENTS[i % ACCENTS.length];
+
 const card = "rounded-2xl border border-slate-300 bg-white shadow-card";
 /** the label on A2 content: the part of the course beyond AS (AS content needs no label, since A-level covers it too) */
 const a2Tag = "inline-block rounded-md bg-violet-100 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-violet-800";
@@ -180,8 +195,8 @@ function StatementRows({ items }: { items: SpecStatement[] }) {
 function SkillRow({ l, planning }: { l: SpecLink; planning: boolean }) {
   return (
     <li>
-      <a href={l.href} className="flex min-h-[44px] items-center gap-2 px-4 py-2.5 text-[15px] text-slate-900 hover:bg-indigo-50/60 sm:px-5">
-        <span className="min-w-0 flex-1">{l.label}</span>
+      <a href={l.href} className="flex min-h-[44px] items-center gap-2 px-4 py-2 text-[15px] text-slate-900 hover:bg-indigo-50/60 sm:px-5">
+        <span className="min-w-0 flex-1 font-medium">{titleCase(l.label)}</span>
         {!l.as && <span className={a2Tag}>A2</span>}
         {planning && !l.live && <span className={`${tag} bg-amber-50 text-amber-800`}>Dev</span>}
         {planning && l.studio && <StudioTag />}
@@ -217,10 +232,10 @@ function practiceByTool(c: SpecChapter, planning: boolean): { cards: ToolCardDat
 /** the four parts of a chapter page, in the order a student uses them. A part with nothing built yet is shown faded and cannot be opened, so the structure is visible before the content exists. */
 type SectionKey = "glance" | "practise" | "flashcards" | "exam";
 const SECTIONS: { key: SectionKey; label: string; short: string; hint: string }[] = [
-  { key: "glance", label: "At a glance", short: "At a glance", hint: "The topic on one page" },
+  { key: "glance", label: "At a Glance", short: "At a Glance", hint: "The topic on one page" },
   { key: "practise", label: "Practise", short: "Practise", hint: "Skill generators" },
   { key: "flashcards", label: "Flashcards", short: "Flashcards", hint: "Revision cards" },
-  { key: "exam", label: "Exam questions", short: "Exam", hint: "Exam-style questions" },
+  { key: "exam", label: "Exam Questions", short: "Exam", hint: "Exam-style questions" },
 ];
 
 function SectionTabs({ current, has, onPick }: { current: SectionKey; has: Record<SectionKey, boolean>; onPick: (k: SectionKey) => void }) {
@@ -231,7 +246,7 @@ function SectionTabs({ current, has, onPick }: { current: SectionKey; has: Recor
         return (
           <button key={s.key} role="tab" aria-selected={sel} aria-disabled={!on} disabled={!on} onClick={() => onPick(s.key)}
             title={on ? s.hint : `${s.hint}: coming soon`}
-            className={`-mb-px flex min-h-[44px] min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap border-b-2 px-1 text-[13px] font-semibold transition-colors sm:px-4 sm:text-sm ${sel ? "border-indigo-700 text-indigo-700" : on ? "border-transparent text-slate-600 hover:text-slate-900" : "cursor-not-allowed border-transparent text-slate-300"}`}>
+            className={`-mb-px flex min-h-[44px] min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap border-b-2 px-1 text-[13px] font-semibold transition-colors sm:px-4 sm:text-sm ${sel ? "border-indigo-700 text-indigo-800" : on ? "border-transparent text-slate-700 hover:text-slate-900" : "cursor-not-allowed border-transparent text-slate-400"}`}>
             <span className="sm:hidden">{s.short}</span><span className="hidden sm:inline">{s.label}</span>{!on && <span className="hidden rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400 sm:inline">Soon</span>}
           </button>
         );
@@ -277,8 +292,8 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
   const chapter = view.kind === "chapter" ? p.chapters.find(c => c.id === view.id) : undefined;
 
   return (
-    <div className="min-h-screen" style={{ background: PAGE_BG }}>
-      <div className={`mx-auto max-w-5xl ${view.kind === "chapter" ? "lg:max-w-[46rem]" : ""} ${phone ? "px-4 py-4" : "px-6 py-8"}`}>
+    <div className="min-h-screen lg:h-dvh lg:overflow-hidden" style={{ background: "linear-gradient(180deg, #eef2ff 0%, #f1f5f9 45%, #e8edf5 100%)" }}>
+      <div className={`mx-auto flex flex-col lg:h-full ${view.kind === "chapter" ? "max-w-6xl" : "max-w-6xl"} ${phone ? "px-4 py-4" : "px-8 py-5"}`}>
         {view.kind === "home" ? (
           <button onClick={() => { window.location.href = "/"; }} className="mb-3 inline-flex items-center gap-1.5 rounded-xl py-1 pr-2 text-sm font-medium text-slate-500 hover:text-slate-800">
             <Home size={16} /> Home
@@ -293,8 +308,8 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
           <>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{p.title}</h1>
-                <p className="mt-1 text-slate-500">{p.subtitle}</p>
+                <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{titleCase(p.title)}</h1>
+                <p className="mt-1 text-slate-600">{p.subtitle}</p>
               </div>
               <button type="button" onClick={() => setAboutOpen(o => !o)} aria-expanded={aboutOpen} aria-label="About this page"
                 className={`mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${aboutOpen ? "bg-indigo-700 text-white" : "text-slate-400 hover:bg-slate-100 hover:text-indigo-700"}`}>
@@ -303,21 +318,22 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
             </div>
             {aboutOpen && <p role="note" className="mt-3 rounded-xl bg-slate-900 p-3 text-sm leading-snug text-white">{p.about}</p>}
 
-            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {p.chapters.map(c => {
-                const open = shownTools(c.tools, planning).filter(t => !t.revision);
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:min-h-0 lg:flex-1 lg:auto-rows-fr lg:grid-cols-3 lg:pb-2">
+              {p.chapters.map((c, ci) => {
+                const open = shownTools(c.tools, planning).filter(t => !t.revision), ac = accentOf(ci);
                 return (
                   <button key={c.id} onClick={() => setView({ kind: "chapter", id: c.id })}
-                    className={`${card} group flex min-h-[128px] min-w-0 flex-col justify-between gap-3 p-4 text-left transition-all hover:-translate-y-0.5 hover:shadow-lift ${open.length === 0 ? "bg-slate-50/60" : ""}`}>
-                    <div className="flex items-start justify-between gap-2">
+                    className={`${card} group relative flex min-h-[110px] min-w-0 flex-col justify-between gap-3 overflow-hidden p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-lift ${open.length === 0 ? "opacity-80" : ""}`}>
+                    <span className={`absolute inset-y-0 left-0 w-1.5 ${ac.band}`} aria-hidden />
+                    <div className="flex items-start justify-between gap-2 pl-1">
                       <div className="min-w-0">
-                        <span className="font-mono text-xs font-semibold text-slate-400">{c.id}</span>
-                        <h2 className="text-lg font-semibold leading-tight text-slate-900">{c.name}</h2>
+                        <span className={`inline-block rounded-md px-2 py-0.5 font-mono text-xs font-semibold ${ac.soft} ${ac.text}`}>{c.id}</span>
+                        <h2 className="mt-1.5 text-xl font-semibold leading-tight text-slate-900">{titleCase(c.name)}</h2>
                       </div>
-                      <ChevronRight size={20} className="mt-1 shrink-0 text-slate-300 group-hover:text-indigo-700" />
+                      <ChevronRight size={22} className={`mt-1 shrink-0 text-slate-400 group-hover:text-slate-700`} />
                     </div>
-                    <p className={`line-clamp-2 text-sm ${open.length ? "text-slate-600" : "text-slate-400"}`}>
-                      {open.length ? `${open.length} generator${open.length === 1 ? "" : "s"} available` : planning ? toolState(c, planning) : "Coming soon"}
+                    <p className={`pl-1 text-sm font-medium ${open.length ? ac.text : "text-slate-500"}`}>
+                      {open.length ? `${open.length} Generator${open.length === 1 ? "" : "s"} Available` : planning ? toolState(c, planning) : "Coming Soon"}
                     </p>
                   </button>
                 );
@@ -356,15 +372,15 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
           const current: SectionKey = section && has[section] ? section : (["practise", "flashcards", "exam"] as const).find(k => has[k]) ?? "practise";
           return (
             <div>
-              <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{chapter.name}</h1>
+              <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{titleCase(chapter.name)}</h1>
 
               <SectionTabs current={current} has={has} onPick={setSection} />
 
-              <div className="mt-5 flex flex-col gap-3">
+              <div className="mt-4 grid items-start gap-4 lg:min-h-0 lg:flex-1 lg:auto-rows-min lg:grid-cols-2 xl:grid-cols-3 lg:overflow-y-auto lg:pb-2">
                 {(current === "practise" ? practiseCards : current === "flashcards" ? revisionCards : []).map(t => (
                   <section key={t.name} className={`${card} overflow-hidden`}>
-                    <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 pb-3 pt-4 sm:px-5">
-                      <h2 className="text-lg font-semibold text-slate-900">{t.name}</h2>
+                    <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-l-4 border-indigo-600 bg-indigo-50/60 px-4 pb-3 pt-3 sm:px-5">
+                      <h2 className="text-lg font-semibold text-slate-900">{titleCase(t.name)}</h2>
                       {t.revision ? <span className="text-sm text-slate-500">Revision</span> : <span className="text-sm text-slate-500">{t.skills.length} skill{t.skills.length === 1 ? "" : "s"}</span>}
                       {planning && !t.live && <span className={`${tag} bg-amber-50 text-amber-800`}>Dev</span>}
                       {planning && t.studio && <StudioTag />}
@@ -375,15 +391,15 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                       )}
                     </header>
                     {t.skills.length > 0 && (
-                      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] border-t border-slate-300">
+                      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,150px),1fr))] border-t border-slate-300">
                         {t.skills.map(l => <SkillRow key={l.href} l={l} planning={planning} />)}
                       </ul>
                     )}
                     {t.statements.length > 0 && (
-                      <div className="border-t border-slate-300 bg-slate-50/70 px-4 pb-2 pt-3 sm:px-5">
-                        <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Covers in the specification</h3>
-                        <StatementRows items={t.statements} />
-                      </div>
+                      <details className="group border-t border-slate-300 bg-slate-50/70 px-4 sm:px-5">
+                        <summary className="flex min-h-[40px] cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wide text-slate-600"><span>Covers in the Specification ({t.statements.length})</span><ChevronRight size={14} className="transition group-open:rotate-90" /></summary>
+                        <div className="pb-2"><StatementRows items={t.statements} /></div>
+                      </details>
                     )}
                   </section>
                 ))}
@@ -416,7 +432,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                     <section className={`${card} overflow-hidden`}>
                       <header className="px-4 pb-3 pt-4 sm:px-5">
                         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                          <h2 className="text-lg font-semibold text-slate-900">Exam-style questions</h2>
+                          <h2 className="text-lg font-semibold text-slate-900">Exam-Style Questions</h2>
                           <span className="text-sm text-slate-500">{rows.length} kind{rows.length === 1 ? "" : "s"}</span>
                           {planning && chapter.exam.link.studio && <StudioTag />}
                         </div>
