@@ -1,6 +1,6 @@
 import { Suspense, lazy, useState, useEffect, useRef, useMemo, type ReactNode } from "react";
 import { useDevMode } from "../devMode";
-import { RefreshCw, Eye, Home, Menu, X, ChevronLeft } from "lucide-react";
+import { RefreshCw, Eye, Home, Menu, X, ChevronLeft, ChevronDown } from "lucide-react";
 import { homeTarget } from "./homeTarget";
 import type { DifficultyLevel, AnyQuestion, WorkingStep, ToolConfig, InfoSection, PrintMode, QOSnapshot, ToolShellDefaults } from "./types";
 import { PAGE_BG, getQuestionBg, getStepBg } from "./colors";
@@ -963,49 +963,49 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
 
   if (isNarrow && !(isTablet && narrowStarted && (mode === "whiteboard" || mode === "teach"))) return <>{faultNote}{renderNarrowShell()}</>;
 
-  const subTabs = toolKeys.length > 1 && mode !== "teach" ? (
-    <div role="tablist" aria-label="Question type" className="mb-4 flex flex-wrap justify-center gap-2">
-      {toolKeys.map(k => (
-        <button key={k} role="tab" aria-selected={currentTool === k} onClick={() => { selectTool(k); }}
-          className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${currentTool === k ? "bg-indigo-600 text-white shadow shadow-indigo-200" : "bg-white text-slate-800 shadow-sm ring-1 ring-slate-300 hover:bg-slate-50"}`}>
-          {config.tools[k].name}
+  // the one slim row at the top of the stage: Home and the title, the question type (a dropdown), the mode, the menu. No bar above it.
+  const topRow = (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5">
+      <div className="flex min-w-0 items-center gap-2">
+        <button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} title={home.hub ? `Back to ${home.label}` : "Home"}
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+          {home.hub ? <ChevronLeft size={20} /> : <Home size={18} />}
         </button>
-      ))}
+        <h1 className="truncate text-base font-semibold tracking-tight text-slate-900">{config.pageTitle}</h1>
+        {toolKeys.length > 1 && mode !== "teach" && (
+          <span className="relative ml-1">
+            <select aria-label="Question type" value={currentTool} onChange={e => selectTool(e.target.value)}
+              className="cursor-pointer appearance-none rounded-full bg-slate-100 py-1.5 pl-4 pr-9 text-sm font-semibold text-slate-800 ring-1 ring-slate-300 hover:bg-slate-200/70 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              {toolKeys.map(k => <option key={k} value={k}>{config.tools[k].name}</option>)}
+            </select>
+            <ChevronDown size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-500" />
+          </span>
+        )}
+      </div>
+      <div role="tablist" aria-label="Mode" className="mx-auto inline-flex rounded-full bg-slate-100 p-1 ring-1 ring-slate-300">
+        {([...(["whiteboard", "single", "worksheet"] as const), ...(showTeach && teachingSlides && teachingSlides.length ? (["teach"] as const) : []), ...(showDepth ? (["depth"] as const) : [])] as const)
+          .map(m => {
+            const label = m === "whiteboard" ? "Whiteboard" : m === "single" ? "Worked Example" : m === "teach" ? "Teach" : m === "depth" ? "Depth" : "Worksheet";
+            return (
+              <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setNarrowStarted(true); setPresenterMode(false); setWbFullscreen(false); setWeFullscreen(false); setWsFullscreen(false); }}
+                className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${mode === m ? "bg-white text-indigo-700 shadow-sm ring-1 ring-slate-200" : "text-slate-700 hover:text-slate-900"}`}>
+                {label}
+              </button>
+            );
+          })}
+      </div>
+      {renderMenu(false)}
     </div>
-  ) : null;
+  );
   return (
     <div>
       {faultNote}
       {inLessonDeck && renderNavBar(false)}
       {infoModal}{levelInfoDialog}
       {openSkillId && <SkillOverlay skillId={openSkillId} onClose={() => setOpenSkillId(null)} />}
-      <div className={`${inLessonDeck ? "min-h-screen px-8 pt-3 pb-4" : "min-h-screen p-8"} bg-gradient-to-b from-slate-100 to-slate-200`}>
+      <div className={`${inLessonDeck ? "min-h-screen px-8 pt-3 pb-4" : "min-h-screen px-8 pt-5 pb-8"} bg-gradient-to-b from-slate-100 to-slate-200`}>
         <div className={inLessonDeck ? "mx-auto" : "max-w-6xl mx-auto"}>
-          {!inLessonDeck && <div>
-            <div className="mb-4 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
-              <div className="flex min-w-0 items-center gap-2 justify-self-start">
-                <button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} title={home.hub ? `Back to ${home.label}` : "Home"}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-slate-700 shadow-sm ring-1 ring-slate-300 hover:bg-slate-50">
-                  {home.hub ? <ChevronLeft size={20} /> : <Home size={18} />}
-                </button>
-                <h1 className="truncate text-lg font-semibold tracking-tight text-slate-900">{config.pageTitle}</h1>
-              </div>
-              <div role="tablist" aria-label="Mode" className="inline-flex rounded-full bg-slate-300/50 p-1 ring-1 ring-slate-300">
-                {([...(["whiteboard", "single", "worksheet"] as const), ...(showTeach && teachingSlides && teachingSlides.length ? (["teach"] as const) : []), ...(showDepth ? (["depth"] as const) : [])] as const)
-                  .map(m => {
-                    const label = m === "whiteboard" ? "Whiteboard" : m === "single" ? "Worked Example" : m === "teach" ? "Teach" : m === "depth" ? "Depth" : "Worksheet";
-                    return (
-                      <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setNarrowStarted(true); setPresenterMode(false); setWbFullscreen(false); setWeFullscreen(false); setWsFullscreen(false); }}
-                        className={`rounded-full px-5 py-1.5 text-sm font-semibold transition-colors ${mode === m ? "bg-white text-indigo-700 shadow-sm ring-1 ring-slate-200" : "text-slate-700 hover:text-slate-900"}`}>
-                        {label}
-                      </button>
-                    );
-                  })}
-              </div>
-              <div className="justify-self-end">{renderMenu(false)}</div>
-            </div>
-            {subTabs}
-          </div>}
+          {!inLessonDeck && (mode === "worksheet" || mode === "teach" || mode === "depth") && <div className="mb-4 rounded-2xl bg-white shadow-md ring-1 ring-slate-300">{topRow}</div>}
 
           {mode === "worksheet" && (
             worksheetMode === "advanced"
@@ -1044,6 +1044,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
           )}
           {mode !== "worksheet" && mode !== "teach" && mode !== "depth" && (
             <div className="rounded-3xl bg-white shadow-lift ring-1 ring-slate-300 overflow-hidden">
+              {!inLessonDeck && <div className="border-b border-slate-200">{topRow}</div>}
               <div className="border-b border-slate-200 flex-shrink-0">
                 {renderControlBar()}
               </div>
