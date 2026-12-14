@@ -61,8 +61,8 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const fromLink = () => {
     try {
       const q = new URLSearchParams(window.location.search);
-      const sub = q.get("tool") ?? "", lv = Number(q.get("level")), seedRaw = q.get("seed");
-      // a link with no seed (the exam page's "Practise this") draws a fresh question of that kind; a seed that is there but wrong is stale
+      const sub = q.get("tool") ?? "", lv = q.get("level") === null ? 1 : Number(q.get("level")), seedRaw = q.get("seed");
+      // a link with no level starts at Level 1 and one with no seed (the hub's skill rows, the exam page's "Practise this") draws a fresh question of that kind; a seed that is there but wrong is stale
       const noSeed = seedRaw === null;
       if (!tools.some((t) => t.key === sub) || !Number.isInteger(lv) || lv < 1 || lv > levelsOf(sub) || (!noSeed && (seedRaw === "" || !Number.isFinite(Number(seedRaw))))) return null;
       const chosen: Chosen = {};
