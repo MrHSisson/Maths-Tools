@@ -337,7 +337,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
         </div>
       </main>
 
-      {projected && <ProjectCard actions={<>{workingBtn}{answerBtn}</>} label={tool.label} wide={!!qs?.studio?.wide?.(problem)} prompt={problem.prompt} onClose={() => setProjected(false)}
+      {projected && <ProjectCard actions={<>{!working && workingBtn}{answerBtn}</>} label={tool.label} wide={!!qs?.studio?.wide?.(problem)} prompt={problem.prompt} onClose={() => setProjected(false)}
         figure={showFigure ? (qs?.studio ? qs.studio.figure?.(problem, true) : stageFig && qs?.figure ? qs.figure(problem) : canvasFigure) : undefined} extra={studioExtra} />}
 
       {sheet}
@@ -357,7 +357,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
         optionsAt={(i) => groups.filter((o, k) => groups.findIndex((g) => g.key === o.key) === k && offeredAt(o, i + 1, sub)).map((o) => levelOption(o, i + 1)).filter((o) => o.choices.length > 1)
           .map((o) => { const on = optionValue(o, undefined, i + 1, sub).split(","); return { title: o.label, info: o.info, items: o.choices.map((c) => ({ label: c.label, on: on.includes(c.value) })) }; })} />}
 
-      {working && <WorkingPopup key={String(every)} problem={problem} shown={shown} title="Working" prompt={problem.prompt} steps={wSteps} model={null} onClose={() => setWorking(false)}
+      {working && <WorkingPopup key={String(every)} problem={problem} shown={shown} title="Working" prompt={problem.prompt} steps={wSteps} model={null} onClose={() => setWorking(false)} onShowQuestion={() => setProjected(true)}
         toggle={folded.length !== steps.length ? { every, onToggle: () => setEvery((e) => !e) } : undefined} />}
 
       {/* laptop and tablet: the actions float at the bottom right, so the card can use the whole screen above them; the phone keeps the row under the card and one floating New question */}

@@ -39,7 +39,9 @@ function MechPage({ steps, idx }: { steps: MechStep[]; idx: number }) {
   );
 }
 
-export default function WorkingPopup({ problem, shown, title, prompt, steps, model, onClose, toggle }: {
+export default function WorkingPopup({ problem, shown, title, prompt, steps, model, onClose, toggle, onShowQuestion }: {
+  /** opens the Enlarged Question (question, givens and picture) over the working; the Question button and the picture both use it */
+  onShowQuestion?: () => void;
   problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode;
   title: string; prompt: string; steps: SolveStep[]; model: string[] | null; onClose: () => void;
   toggle?: { every: boolean; onToggle: () => void };
@@ -82,7 +84,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
       <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="relative flex w-full flex-col bg-white sm:h-[96vh] sm:max-w-none sm:rounded-2xl sm:shadow-2xl [&_.step-badge]:!hidden" style={{ "--new-ink": "#0f172a" } as CSSProperties}>
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
           <div className="min-w-0 flex-1 text-sm font-semibold">{title}</div>
-          {!phone && <button onClick={() => setQPop(true)} className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"><FileText size={14} /> Question</button>}
+          {!phone && <button onClick={() => (onShowQuestion ? onShowQuestion() : setQPop(true))} className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"><FileText size={14} /> Question</button>}
           {toggle && <button onClick={toggle.onToggle} className="text-xs font-semibold text-indigo-700 hover:underline">{toggle.every ? "Key steps" : "Every step"}</button>}
           <button onClick={onClose} aria-label="Close the working" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={20} /></button>
         </div>
@@ -118,7 +120,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
                 ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} open scale={1.1} />
                 : <div className="flex min-h-0 flex-1 flex-col">
                   {mechStatic && mech && mech.display !== "hidden" && (
-                    <button onClick={() => setPicPop(true)} title="Show the picture large" aria-label="Show the picture large" className="group relative mx-auto block w-full shrink-0 cursor-zoom-in border-b border-slate-100 px-4 py-3 text-left [&_svg]:mx-auto [&_svg]:max-h-[34vh] [&_svg]:w-auto [&_svg]:max-w-full">
+                    <button onClick={() => (onShowQuestion ? onShowQuestion() : setPicPop(true))} title="Show the picture large" aria-label="Show the picture large" className="group relative mx-auto block w-full shrink-0 cursor-zoom-in border-b border-slate-100 px-4 py-3 text-left [&_svg]:mx-auto [&_svg]:max-h-[34vh] [&_svg]:w-auto [&_svg]:max-w-full">
                       <MechPinned data={mech} view={figStep?.mechView} />
                       <span className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-slate-500 opacity-70 group-hover:opacity-100"><Maximize2 size={14} /></span>
                     </button>)}

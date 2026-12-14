@@ -67,6 +67,7 @@ Notes: Maths Tools — Build Log (agent:claude-code)
 - Studio working pop-up canvases show no blue 'current line' and no step number badges, as on the phone (the old shell keeps them).
 - Removed the 'open each new question large' option: a new question stays on the card (the enlarge button opens it large).
 - Build Diagram now carries into the working: if the teacher presses Build Diagram on a blurred diagram, the working pop-up (and the phone page) draws the picture up step by step; Reveal Full keeps it whole.
+- The working pop-up has one way to see the question again: the Question button and pressing the picture both open the Enlarged Question (question, givens and picture) over the working, and the picture keeps what was chosen (Reveal Full or Build).
 
 ## 2026-12-13 — Studio Lab: a fresh template for exam questions, outside the Decision shell
 

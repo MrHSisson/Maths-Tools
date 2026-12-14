@@ -44,7 +44,7 @@ export function ProjectCard({ actions, label, prompt, intro, figure, extra, wide
   const text = <div style={{ fontSize: size }}>{intro ?? <QuestionText prompt={prompt ?? ""} size="" flat />}{extra && <div className="mt-4" style={{ fontSize: "0.7em" }}>{extra}</div>}</div>;
   const fig = figure && <div className="relative flex min-h-0 min-w-0 items-center justify-center overflow-hidden rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200 [&_svg]:!h-full [&_svg]:!w-full [&_svg]:max-h-full [&_svg]:max-w-full [&>*]:max-h-full [&>*]:max-w-full [&>*]:w-full">{figure}</div>;
   return (
-    <div role="dialog" aria-modal="true" aria-label="The question, large" className="fixed inset-0 z-50 flex flex-col bg-slate-100 p-3 sm:p-5">
+    <div role="dialog" aria-modal="true" aria-label="The question, large" className="fixed inset-0 z-[60] flex flex-col bg-slate-100 p-3 sm:p-5">
       <div className="flex min-h-0 flex-1 flex-col gap-4 rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200 sm:p-7">
         <div className="flex shrink-0 items-center justify-between gap-3">
           <div className="text-xs font-semibold uppercase tracking-widest text-slate-400">{label}</div>
@@ -53,7 +53,7 @@ export function ProjectCard({ actions, label, prompt, intro, figure, extra, wide
         </div>
         {side
           ? <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6"><div className="min-h-0 overflow-auto">{text}</div>{fig}</div>
-          : <div className="flex min-h-0 flex-1 flex-col gap-4"><div className={fig ? "max-h-[42%] shrink-0 overflow-auto" : "min-h-0 flex-1 overflow-auto"}>{text}</div>{fig && <div className="flex min-h-0 flex-1 [&>div]:flex-1">{fig}</div>}</div>}
+          : <div className="flex min-h-0 flex-1 flex-col gap-4"><div className={fig ? "max-h-[48%] shrink-0 overflow-auto" : "min-h-0 flex-1 overflow-auto"}>{text}</div>{fig && <div className="flex min-h-0 flex-1 [&>div]:flex-1">{fig}</div>}</div>}
       </div>
     </div>
   );

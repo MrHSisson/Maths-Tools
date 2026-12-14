@@ -33,8 +33,8 @@ const BLUR: CSSProperties = { filter: "blur(10px)", opacity: 0.8, pointerEvents:
 export default function MechCanvas({ data, view }: { data: MechProblemData; view?: MechViewState }): ReactElement {
   const rows = useMemo(() => (view ? view.lines : data.known), [view, data.known]);
   const firstFresh = view ? rows.length - view.fresh : rows.length;
-  const [mode, setMode] = useState<RevealMode>("pending");
-  useEffect(() => { setMode("pending"); }, [data]);
+  const [mode, setMode] = useState<RevealMode>(() => CHOSEN.get(data) ?? "pending");   // a copy of the picture (the enlarged question) starts where the other was left
+  useEffect(() => { setMode(CHOSEN.get(data) ?? "pending"); }, [data]);
   const blurKind = data.display === "blurred" && !!data.scene;
   const hidden = blurKind && mode === "pending" && !view;
   const picStage = view ? (view.stage === "answer" ? ({ stage: "answer" } as const) : ({ stage: "working", shown: view.shown } as const)) : ({ stage: "question" } as const);
@@ -104,8 +104,8 @@ export function MechPinned({ data, view }: { data: MechProblemData; view?: MechV
 
 /** the diagram of a Further Mechanics question on its own, sized to its cell: blurred first (when the question blurs it) with Reveal Full / Build Diagram, otherwise drawn as the question gives it */
 function MechQuestionFigure({ data, fill }: { data: MechProblemData; fill?: boolean }): ReactElement | null {
-  const [mode, setMode] = useState<RevealMode>("pending");
-  useEffect(() => { setMode("pending"); }, [data]);
+  const [mode, setMode] = useState<RevealMode>(() => CHOSEN.get(data) ?? "pending");   // a copy of the picture (the enlarged question) starts where the other was left
+  useEffect(() => { setMode(CHOSEN.get(data) ?? "pending"); }, [data]);
   if (!data.scene) return null;
   const blurKind = data.display === "blurred";
   const hidden = blurKind && mode === "pending";
