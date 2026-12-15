@@ -345,7 +345,8 @@ export const WorkedExampleSteps = ({
   /** Split with caption-only lines on a timeline (vs `keepWorking`: ordinary step cards beside the picture). */
   const captions = evolve && !keepWorking;
   /** Either split flavour: steps are flat rows on a numbered spine (no backing cards), with the answer as a green "A" line. */
-  const timeline = evolve;
+  // Every worked example reads this way now: flat rows on a numbered line, no boxed card per step
+  const timeline = true;
   /** The visual to show when `idx` is the current step: the nearest visual step at or before it. */
   const visualFor = (idx: number): JSX.Element | null => {
     for (let i = Math.min(idx, totalSteps - 1); i >= 0; i--) {
@@ -417,7 +418,7 @@ export const WorkedExampleSteps = ({
       <div key={i} className="flex items-start gap-3 py-2" style={{ opacity: state === "past" ? 0.5 : 1, transition: "opacity 0.3s ease" }}>
         <span
           className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold"
-          style={{ background: on ? "#1e3a8a" : "#fff", color: on ? "#fff" : "#475569", border: on ? "2px solid #1e3a8a" : "2px solid #cbd5e1", boxShadow: on ? "0 0 0 4px rgba(30,58,138,0.15)" : "none" }}
+          style={{ background: on ? "#4f46e5" : "#fff", color: on ? "#fff" : "#475569", border: on ? "2px solid #4f46e5" : "2px solid #cbd5e1", boxShadow: on ? "0 0 0 4px rgba(79,70,229,0.15)" : "none" }}
         >{i + 1}</span>
         <p className={compact ? "text-base leading-snug pt-1" : big ? "text-xl leading-snug pt-0.5" : "text-xl leading-snug pt-0.5"} style={{ color: on ? "#0f172a" : "#334155", fontWeight: on ? 600 : 400 }}>{s.plain}</p>
       </div>
@@ -431,13 +432,13 @@ export const WorkedExampleSteps = ({
     const custom = stepRenderer ? stepRenderer(s, qoSnapshot, reveal) : null;
     const text = compact ? "text-base leading-snug" : "text-xl leading-snug";
     const maths = compact ? "text-2xl" : "text-3xl";
-    const dotBg = isAnswer ? "#16a34a" : on ? "#1e3a8a" : "#fff";
-    const dotBorder = isAnswer ? "#16a34a" : on ? "#1e3a8a" : "#cbd5e1";
+    const dotBg = isAnswer ? "#16a34a" : on ? "#4f46e5" : "#fff";
+    const dotBorder = isAnswer ? "#16a34a" : on ? "#4f46e5" : "#cbd5e1";
     return (
       <div key={i} className="flex items-start gap-3 py-2" style={{ opacity: state === "past" ? 0.5 : 1, transition: "opacity 0.3s ease" }}>
         <span
           className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold"
-          style={{ background: dotBg, color: on || isAnswer ? "#fff" : "#475569", border: `2px solid ${dotBorder}`, boxShadow: on ? `0 0 0 4px ${isAnswer ? "rgba(22,163,74,0.15)" : "rgba(30,58,138,0.15)"}` : "none" }}
+          style={{ background: dotBg, color: on || isAnswer ? "#fff" : "#475569", border: `2px solid ${dotBorder}`, boxShadow: on ? `0 0 0 4px ${isAnswer ? "rgba(22,163,74,0.15)" : "rgba(79,70,229,0.15)"}` : "none" }}
         >{i + 1}</span>
         <div className="min-w-0 flex-1 pt-0.5" style={{ color: "#0f172a" }}>
           {custom ?? (s.type === "tStep"
