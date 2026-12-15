@@ -13,7 +13,7 @@ export default function WorksheetHome({library, templates, open, upload, shared}
   const recent = [...library].filter(([,s])=>matches(s));
   const examples = templates.filter(matches);
   return <div className="min-h-screen bg-stone-50 text-slate-900">
-    <header className="border-b border-slate-200 bg-white">
+    <header className="border-b border-blue-200 bg-blue-50">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2">
         <TeachingNav /><h1 className="text-lg font-bold">Worksheets</h1>
         <button className="ml-auto flex h-11 items-center gap-2 text-sm font-semibold text-slate-600" onClick={upload} title="Import JSON" aria-label="Import JSON">
