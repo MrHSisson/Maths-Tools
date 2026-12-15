@@ -524,40 +524,21 @@ function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIn
   const playbookRoots = playbookCards.filter(node => !partOf(node));
   /** the cards below a card; a playbook's parts count as below its umbrella */
   const kidsOf = (id: string) => [...branchChildren(index, id), ...playbookCards.filter(card => partOf(card) && `playbook:${partOf(card)}` === id)];
-  // a card shows if it, or any card below it, has a matching task
-  const memo = new Map<string, number>();
-  const count = (id: string): number => {
-    const known = memo.get(id);
-    if (known !== undefined) return known;
-    const total = own(id).filter(task => !task.done).length + kidsOf(id).reduce((sum, child) => sum + count(child.id), 0);
-    memo.set(id, total);
-    return total;
-  };
+  // a card is walked if it, or any card below it, has a matching task
   const shows = (id: string): boolean => own(id).length > 0 || kidsOf(id).some(child => shows(child.id));
   const toggle = (id: string) => setClosed(current => { const next = new Set(current); if (!next.delete(id)) next.add(id); return next; });
 
-  const branch = (node: PlanNode, depth: number): ReactNode => {
-    if (!shows(node.id)) return null;
+  /** The cards that have tasks of their own, in the order of the tree, each with the path above it. No nesting: the path says where a card sits. */
+  const sections: { node: PlanNode; path: string[]; tasks: PlanNode[] }[] = [];
+  const walk = (node: PlanNode, path: string[]) => {
+    if (!shows(node.id)) return;
     const tasks = own(node.id);
-    const kids = kidsOf(node.id).filter(child => shows(child.id));
-    const isOpen = !closed.has(node.id);
-    const open = count(node.id);
-    return <li key={node.id} className="min-w-0">
-      <div className="relative flex min-h-11 min-w-0 items-center gap-1 pr-2 hover:bg-slate-50/70" style={{ paddingLeft: 2 + depth * 10 }}>
-        <button type="button" className={`${iconButton} relative z-[1] size-9`} aria-label={`${isOpen ? "Collapse" : "Expand"} ${node.title}`} aria-expanded={isOpen} onClick={() => toggle(node.id)}>
-          {isOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
-        </button>
-        <button type="button" className="min-w-0 flex-1 break-words py-1.5 text-left text-sm font-medium hover:underline after:absolute after:inset-0" onClick={() => select(node.id)}><ItemName node={node} /></button>
-        {open > 0 && <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs tabular-nums text-slate-700" aria-label={`${open} open`}>{open}</span>}
-      </div>
-      {isOpen && <div style={{ paddingLeft: 10 + depth * 10 }}>
-        {tasks.length > 0 && <Checklist children={tasks} plan={plan} save={save} index={index} showList />}
-        {kids.length > 0 && <ul>{kids.map(child => branch(child, depth + 1))}</ul>}
-      </div>}
-    </li>;
+    if (tasks.length > 0) sections.push({ node, path, tasks });
+    for (const child of kidsOf(node.id)) walk(child, [...path, node.title]);
   };
-  const hasPlaybookTasks = playbookCards.some(node => own(node.id).length > 0);
-  const nothing = !siteRoots.some(node => shows(node.id)) && !hasPlaybookTasks;
+  for (const node of siteRoots) walk(node, []);
+  for (const node of playbookRoots) walk(node, ["Playbooks"]);
+  const nothing = sections.length === 0;
   return <section className="space-y-2" aria-label="Tasks">
     <div className="flex flex-wrap items-center justify-between gap-x-2 border-b border-slate-200">
       <h3 className="text-sm font-semibold">Tasks</h3>
@@ -570,12 +551,22 @@ function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIn
         aria-pressed={filter === item.key} onClick={() => setFilter(item.key)}>{item.label}</button>)}
     </div>
     {nothing && <p className="py-2 text-sm text-slate-600">{needle || filter !== "all" ? "No matching tasks." : "No tasks yet."}</p>}
-    <ul className="space-y-2">
-      {siteRoots.filter(node => shows(node.id)).map(node => <li key={node.id} className="overflow-hidden rounded-xl border border-slate-300 bg-white py-1 shadow-card"><ul>{branch(node, 0)}</ul></li>)}
-      {hasPlaybookTasks && <li className="overflow-hidden rounded-xl border border-slate-300 bg-white py-1 shadow-card">
-        <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-slate-600">Playbooks</p>
-        <ul>{playbookRoots.map(node => branch(node, 0))}</ul>
-      </li>}
+    <ul className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-300 bg-white shadow-card">
+      {sections.map(({ node, path, tasks }) => {
+        const isOpen = !closed.has(node.id);
+        const open = tasks.filter(task => !task.done).length;
+        return <li key={node.id} className="min-w-0 px-3 py-1">
+          <div className="relative flex min-h-11 min-w-0 items-center gap-2">
+            <button type="button" className="min-w-0 flex-1 py-1 text-left after:absolute after:inset-0" aria-expanded={isOpen} aria-label={`${isOpen ? "Collapse" : "Expand"} ${node.title}`} onClick={() => toggle(node.id)}>
+              {path.length > 0 && <span className="block break-words text-[11px] leading-tight text-slate-500">{path.join(" › ")}</span>}
+              <span className="block break-words text-sm font-semibold"><ItemName node={node} /></span>
+            </button>
+            {open > 0 && <span className="relative z-[1] shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs tabular-nums text-slate-700" aria-label={`${open} open`}>{open}</span>}
+            <button type="button" className="relative z-[1] min-h-9 shrink-0 rounded-lg px-2 text-xs font-medium text-teal-800 hover:bg-teal-50" aria-label={`Open the card for ${node.title}`} onClick={() => select(node.id)}>Open</button>
+          </div>
+          {isOpen && <div className="pb-1"><Checklist children={tasks} plan={plan} save={save} index={index} showList /></div>}
+        </li>;
+      })}
     </ul>
   </section>;
 }
