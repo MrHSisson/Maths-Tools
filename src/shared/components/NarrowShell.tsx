@@ -118,7 +118,7 @@ export function NarrowShell(props: NarrowShellProps) {
   const modeLabel = mode === "worksheet" ? "Worksheet" : "Worked example";
   const multiTopic = toolKeys.length > 1;
   const title = multiTopic ? toolName : config.pageTitle;
-  const eyebrow = multiTopic ? `${config.pageTitle} · ${modeLabel}` : modeLabel;
+  const eyebrow = multiTopic ? config.pageTitle : modeLabel;
   const pill = "inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold shadow-lg active:scale-[0.98]";
   const answerBtn = (on: boolean, toggle: () => void, labels: [string, string]) => (
     <button onClick={toggle} className={`${pill} ${on ? "bg-white text-slate-700 ring-1 ring-slate-200" : "bg-indigo-600 text-white shadow-indigo-200"}`}><Eye size={16} /> {on ? labels[1] : labels[0]}</button>
@@ -149,6 +149,7 @@ export function NarrowShell(props: NarrowShellProps) {
             <div className="flex items-center gap-2.5">
               <div className="min-w-0 flex-1">{showLevelToggle && <DifficultyToggle fullWidth value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />}</div>
               {showLevelToggle && levelInfoBtn}
+              {mode !== "worksheet" && <PinButton keeper={keeperOn} size="bar" studio />}
               <button onClick={() => setNarrowDrawerOpen(true)} aria-label="Options" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-indigo-700 ring-1 ring-slate-300 active:bg-slate-50"><SlidersHorizontal size={18} /></button>
             </div>
           </div>
@@ -196,7 +197,6 @@ export function NarrowShell(props: NarrowShellProps) {
               </div>
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 {answerBtn(showAnswer, () => setShowAnswer(x => !x), ["Show answer", "Hide answer"])}
-                <PinButton keeper={keeperOn} size="phone" />
               </div>
               {floatingBtn("New question", handleNewQuestion)}
             </>
