@@ -226,6 +226,18 @@ function playbookOpenCount(index: PlanIndex, book: PlaybookDoc): number {
   return cardTasks(index, playbookNodeId(book.id)).filter(task => !task.done).length;
 }
 
+/** The parts of an umbrella playbook in the list: a fold that opens to show them, each a row of its own. */
+function PlaybookPartsList({ parts, row }: { parts: PlaybookDoc[]; row: (book: PlaybookDoc, part?: boolean) => ReactNode }) {
+  const [open, setOpen] = useState(true);
+  if (parts.length === 0) return null;
+  return <div className="border-t border-slate-200">
+    <button type="button" className="flex min-h-9 w-full items-center gap-1 pl-3 text-left text-xs font-medium text-slate-600 hover:bg-slate-50" aria-expanded={open} onClick={() => setOpen(value => !value)}>
+      {open ? <ChevronDown size={14} aria-hidden /> : <ChevronRight size={14} aria-hidden />}{parts.length} parts
+    </button>
+    {open && parts.map(part => <div key={part.id} className="border-t border-slate-200">{row(part, true)}</div>)}
+  </div>;
+}
+
 /** The playbooks, one card each, grouped by stage. A row shows what it is for and how much is open; opening it opens its card. */
 function Playbooks({ index, select }: { index: PlanIndex; select: (id: string) => void }) {
   return <section aria-label="Playbooks" className="space-y-2">
@@ -251,7 +263,7 @@ function Playbooks({ index, select }: { index: PlanIndex; select: (id: string) =
         <h4 className="pt-2 text-xs font-semibold uppercase tracking-wide text-slate-600">{stage.label} <span className="font-normal normal-case text-slate-500">({books.length}): {stage.note}</span></h4>
         <ul className="space-y-2">{books.map(book => <li key={book.id} className="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-card">
           {row(book)}
-          {playbookDocs.filter(part => playbookParents[part.id] === book.id).map(part => <div key={part.id} className="border-t border-slate-200">{row(part, true)}</div>)}
+          <PlaybookPartsList parts={playbookDocs.filter(part => playbookParents[part.id] === book.id)} row={row} />
         </li>)}</ul>
       </div>;
     })}
@@ -330,6 +342,24 @@ function ChapterMatrix({ hubs, index, select }: { hubs: string[]; index: PlanInd
       </tbody>)}
     </table>
     <p className="pt-2 text-xs text-slate-500">Green means done. Tap a chapter to open its card and change a dot.</p>
+  </Collapsible>;
+}
+
+/** The parts of an umbrella playbook, each with how far its chapters have got; tap one to open it. */
+function PlaybookParts({ parent, index, select }: { parent: string; index: PlanIndex; select: (id: string) => void }) {
+  const parts = playbookDocs.filter(book => playbookParents[book.id] === parent);
+  return <Collapsible title="Parts" label="Parts" defaultOpen>
+    <ul className="divide-y divide-slate-200">{parts.map(book => {
+      const cells = chapterMatrix(matrixHubs[book.id] ?? []).rows.flatMap(row => row.cells);
+      const done = cells.filter(cell => index.byId.get(cell.id)?.done).length;
+      return <li key={book.id}>
+        <button type="button" className="flex min-h-11 w-full items-center gap-2 text-left hover:bg-slate-50" onClick={() => select(playbookNodeId(book.id))}>
+          <span className="min-w-0 flex-1 text-sm font-medium">{book.title}</span>
+          <span className="text-xs tabular-nums text-slate-600">{done}/{cells.length}</span>
+          <ChevronRight size={16} className="shrink-0 text-slate-500" aria-hidden />
+        </button>
+      </li>;
+    })}</ul>
   </Collapsible>;
 }
 
@@ -822,6 +852,10 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
         <ChevronRight className="shrink-0" size={12} aria-hidden />
         <button className="min-h-11 break-words text-left hover:underline" onClick={() => select(item.id)}>{item.title}</button>
       </span>)}
+      {playbook && playbookParents[playbook.id] && <span className="inline-flex min-w-0 items-center gap-1">
+        <ChevronRight className="shrink-0" size={12} aria-hidden />
+        <button className="min-h-11 break-words text-left hover:underline" onClick={() => select(playbookNodeId(playbookParents[playbook.id]))}>{playbookDocs.find(book => book.id === playbookParents[playbook.id])?.title}</button>
+      </span>}
     </nav>
     <div className="flex items-start justify-between gap-2">
       <h3 className="min-w-0 break-words py-2 text-lg font-semibold leading-snug"><ItemName node={node} /></h3>
@@ -856,6 +890,7 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
       </div>}
       <CardDots id={node.id} plan={plan} index={index} save={save} />
       {playbook?.id === "studio-migration" && <StudioMatrix index={index} select={select} />}
+      {playbook && Object.values(playbookParents).includes(playbook.id) && <PlaybookParts parent={playbook.id} index={index} select={select} />}
       {playbook && matrixHubs[playbook.id] && <ChapterMatrix hubs={matrixHubs[playbook.id]} index={index} select={select} />}
       {playbook
         ? <Collapsible title="Actions" label={`Actions on ${node.title}`} defaultOpen={tasks.length > 0}>

@@ -76,14 +76,17 @@ describe("shared project plan", () => {
     expect(withCatalogue(edited)).toEqual(edited);
   });
 
-  it("lays both hubs' chapters against the six shown deliverables on the A-Level Further Maths card, every cell a real tick", () => {
+  it("gives Decision Maths and Further Mechanics each their own chapter matrix, on their own playbook card", () => {
     const initial = withCatalogue(emptyPlan);
     const ids = new Set(initial.nodes.map(node => node.id));
-    expect(Object.keys(matrixHubs)).toEqual(["a-level-further-maths"]);
-    const matrix = chapterMatrix(matrixHubs["a-level-further-maths"]);
-    expect(matrix.rows).toHaveLength(12);
-    expect(matrix.columns).toHaveLength(6);
-    expect(matrix.rows.every(row => row.cells.length === 6 && row.cells.every(cell => chapterDeliverableIds.has(cell.id) && ids.has(cell.id)))).toBe(true);
+    expect(Object.keys(matrixHubs).sort()).toEqual(["further-discrete", "further-mechanics"]);
+    expect(chapterMatrix(matrixHubs["further-discrete"]).rows).toHaveLength(7);
+    expect(chapterMatrix(matrixHubs["further-mechanics"]).rows).toHaveLength(5);
+    for (const hubs of Object.values(matrixHubs)) {
+      const matrix = chapterMatrix(hubs);
+      expect(matrix.columns).toHaveLength(6);
+      expect(matrix.rows.every(row => row.cells.length === 6 && row.cells.every(cell => chapterDeliverableIds.has(cell.id) && ids.has(cell.id)))).toBe(true);
+    }
   });
 
   it("folds the Exam-style questions and Student Revision playbooks into A-Level Further Maths, keeping their cards' work", () => {

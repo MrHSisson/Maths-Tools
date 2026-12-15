@@ -78,7 +78,7 @@ export function chapterMatrix(hubs: string[]) {
   return { columns: shownDeliverables, rows };
 }
 /** Which hub's matrix a playbook card shows. */
-export const matrixHubs: Record<string, string[]> = { "a-level-further-maths": ["decision-overview", "further-mechanics"] };
+export const matrixHubs: Record<string, string[]> = { "further-discrete": ["decision-overview"], "further-mechanics": ["further-mechanics"] };
 /** A playbook that is a part of another: the Playbooks list shows it under its parent. */
 export const playbookParents: Record<string, string> = { "further-discrete": "a-level-further-maths", "further-mechanics": "a-level-further-maths" };
 /** Playbooks folded into another; their cards and everything on them move to it (once). */
