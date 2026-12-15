@@ -10,7 +10,7 @@ The A-Level Decision Maths tools (linear programming, critical path, resource le
 - Old links keep working: they are redirected to the right new tool.
 - Questions are checked against an independent solver before a tool goes live.
 - Every tool is checked on phone, tablet and laptop.
-- This card opens with **Chapters at a glance**: every chapter against Textbook, Exam Questions, Subtools, Exam tool, Topic page, Cards and Roadmap, each a tick you can set there.
+- This card opens with **Chapters at a glance**: every chapter against Textbook, Exam Questions, Subtools, Exam tool, Topic page and Cards, as green dots (read-only). Tap a chapter to open its card, where its own row of dots is set. Student roadmaps are hidden for now.
 - Read the textbook chapters before building a tool and the past papers before its exam questions; the record is in `specs/sources.md` (see the exam-style questions playbook).
 
 ## Routines

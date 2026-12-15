@@ -9,7 +9,7 @@ One place to see what needs doing on the site and how we handle each chunk of it
 - Everything attaches to a card: a tool, sub-tool, deck, page or feature.
 - A sub-tool is the lowest card. It has no sub-tree.
 - A card has two lists: fixes (something is wrong) and progressions (something new or better).
-- Every playbook has exactly one card, which holds its fixes and progressions. A playbook that has a per-chapter checklist (a rollout) shows it inside that card.
+- Every playbook has exactly one card, which holds its fixes and progressions. Per-chapter progress (textbook, exam questions, subtools…) is a green-dot matrix on the Further Discrete and Further Mechanics cards, and each chapter card has its own row of dots.
 - Now is the short list of what we are on this week.
 - Playbooks hold the rules and routines; cards hold the work.
 - Nothing is added to a playbook, task or routine without Harry asking or approving.

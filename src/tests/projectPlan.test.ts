@@ -4,7 +4,7 @@ import { GET, POST } from "../../api/project-plan";
 import { deletePlanTask, emptyPlan, isProjectPlan, makeNode, withoutReviews } from "../../api/_projectPlan";
 import { planRequestedByUrl } from "../projectPlan/openPlan";
 import { mergeEdit } from "../projectPlan/mergePlan";
-import { chapterDeliverableIds, chapterMatrix, matrixHubs, rollouts, rolloutsFor, routesById, withCatalogue } from "../projectPlan/catalogue";
+import { chapterDeliverableIds, chapterCells, chapterMatrix, matrixHubs, routesById, withCatalogue } from "../projectPlan/catalogue";
 
 vi.mock("@vercel/blob", async importOriginal => ({
   ...await importOriginal<typeof import("@vercel/blob")>(),
@@ -39,10 +39,12 @@ describe("shared project plan", () => {
     expect(planRequestedByUrl("")).toBe(false);
   });
 
-  it("lists every chapter deliverable once, in a rollout, so none has to appear in the tree", () => {
-    const ids = rollouts.flatMap(rollout => rollout.groups.flatMap(group => group.entries.map(entry => entry.id)));
-    expect(ids).toHaveLength(84);
-    expect(new Set(ids)).toEqual(chapterDeliverableIds);
+  it("keeps every chapter deliverable out of the tree, and leaves the roadmap tick in the plan but off the screen", () => {
+    expect(chapterDeliverableIds.size).toBe(84);
+    expect(chapterCells("spec:DD").map(cell => cell.title)).toEqual(["Textbook", "Exam Questions", "Subtools", "Exam Question Generator", "Topic on a Page", "Flashcards"]);
+    expect(chapterCells("spec:DD").every(cell => chapterDeliverableIds.has(cell.id))).toBe(true);
+    expect(chapterDeliverableIds.has("spec:DD:roadmap")).toBe(true);
+    expect(chapterCells("dimensional-analysis")).toEqual([]);
   });
 
   it("adds seven editable deliverables to each Decision and Mechanics chapter", () => {
@@ -66,15 +68,15 @@ describe("shared project plan", () => {
     expect(withCatalogue(edited)).toEqual(edited);
   });
 
-  it("lays each hub's chapters against the seven deliverables, every cell a real tick", () => {
+  it("lays each hub's chapters against the six shown deliverables, every cell a real tick", () => {
     const initial = withCatalogue(emptyPlan);
     const ids = new Set(initial.nodes.map(node => node.id));
     expect(Object.values(matrixHubs).sort()).toEqual(["decision-overview", "further-mechanics"]);
     const all = Object.values(matrixHubs).map(chapterMatrix);
     expect(all.map(matrix => matrix.rows.length)).toEqual([7, 5]);
     for (const matrix of all) {
-      expect(matrix.columns).toHaveLength(7);
-      expect(matrix.rows.every(row => row.cells.length === 7 && row.cells.every(cell => chapterDeliverableIds.has(cell.id) && ids.has(cell.id)))).toBe(true);
+      expect(matrix.columns).toHaveLength(6);
+      expect(matrix.rows.every(row => row.cells.length === 6 && row.cells.every(cell => chapterDeliverableIds.has(cell.id) && ids.has(cell.id)))).toBe(true);
     }
   });
 
@@ -122,14 +124,6 @@ describe("shared project plan", () => {
     expect(byId.get("pilot-task")?.parent).toBe("pilot");
     expect(isProjectPlan(rolled)).toBe(true);
     expect(withCatalogue(rolled)).toEqual(rolled);
-  });
-
-  it("puts each rollout in the playbook that owns it", () => {
-    expect(rolloutsFor("student-revision").map(rollout => rollout.key)).toEqual(["flashcards", "topic-page", "roadmap"]);
-    expect(rolloutsFor("exam-style-questions").map(rollout => rollout.key)).toEqual(["textbook", "exam-questions", "exam"]);
-    expect(rolloutsFor("further-discrete").flatMap(rollout => rollout.groups.map(group => group.title))).toEqual(["Decision Maths"]);
-    expect(rolloutsFor("further-mechanics").flatMap(rollout => rollout.groups.map(group => group.title))).toEqual(["Further Mechanics"]);
-    expect(rolloutsFor("depth")).toEqual([]);
   });
 
   it("puts one person's edit on top of another's save", () => {

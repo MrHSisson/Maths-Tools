@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Check, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { chapterDeliverableIds, chapterMatrix, matrixHubs, isPlaybookNode, playbookNodeId, rolloutsFor, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
+import { chapterCells, chapterDeliverableIds, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan, type TaskList } from "../../api/_projectPlan";
 import { useProjectPlan } from "./useProjectPlan";
 import { FEATURES, TOOLS } from "../admin/facts";
@@ -226,12 +226,6 @@ function playbookOpenCount(index: PlanIndex, book: PlaybookDoc): number {
   return cardTasks(index, playbookNodeId(book.id)).filter(task => !task.done).length;
 }
 
-/** Chapters ticked and in total across a playbook's rollouts (none when it has no rollout). */
-function playbookChapters(index: PlanIndex, book: PlaybookDoc) {
-  const ids = rolloutsFor(book.id).flatMap(rollout => rollout.groups.flatMap(group => group.entries.map(entry => entry.id)));
-  return { total: ids.length, done: ids.filter(id => index.byId.get(id)?.done).length };
-}
-
 /** The playbooks, one card each, grouped by stage. A row shows what it is for and how much is open; opening it opens its card. */
 function Playbooks({ index, select }: { index: PlanIndex; select: (id: string) => void }) {
   return <section aria-label="Playbooks" className="space-y-2">
@@ -244,7 +238,6 @@ function Playbooks({ index, select }: { index: PlanIndex; select: (id: string) =
         <ul className="space-y-2">{books.map(book => {
           const summary = playbookSummary(book);
           const open = playbookOpenCount(index, book);
-          const chapters = playbookChapters(index, book);
           return <li key={book.id} className="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-card">
             <button type="button" className="flex min-h-11 w-full items-start gap-1 py-1 pl-3 pr-3 text-left hover:bg-slate-50" onClick={() => select(playbookNodeId(book.id))}>
               <span className="min-w-0 flex-1 py-1.5">
@@ -253,7 +246,6 @@ function Playbooks({ index, select }: { index: PlanIndex; select: (id: string) =
               </span>
               <span className="mt-2 flex shrink-0 flex-col items-end gap-1">
                 {open > 0 && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{open} open</span>}
-                {chapters.total > 0 && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs tabular-nums text-slate-600">{chapters.done}/{chapters.total} chapters</span>}
               </span>
               <ChevronRight size={16} className="mt-3 shrink-0 text-slate-500" aria-hidden />
             </button>
@@ -292,90 +284,67 @@ function PlaybookSections({ book }: { book: PlaybookDoc }) {
   </div>;
 }
 
-/** Every chapter of a hub against every deliverable (textbook, exam questions, subtools, exam tool, topic page, cards, roadmap): what is done and what is not, in one grid. The ticks are the same ones the rollouts show. */
-function ChapterMatrix({ hub, plan, index, save, select }: { hub: string; plan: ProjectPlan; index: PlanIndex; save: Save; select: (id: string) => void }) {
+/** Every chapter of a hub against every deliverable: a green dot where it is done, a grey ring where it is not. Read-only; a row or a dot opens the chapter's card, where the dots are set. */
+function ChapterMatrix({ hub, index, select }: { hub: string; index: PlanIndex; select: (id: string) => void }) {
   const { columns, rows } = chapterMatrix(hub);
   const cells = rows.flatMap(row => row.cells);
   const done = cells.filter(cell => index.byId.get(cell.id)?.done).length;
-  const [first, ...rest] = [columns.slice(0, 2), columns.slice(2)];
-  const cell = "w-8 px-0";
+  const edge = (i: number) => i === READ_COLUMNS ? "border-l border-slate-200" : "";
   return <Collapsible title="Chapters at a glance" label="Chapters at a glance" defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">{done}/{cells.length}</span>}>
     <table className="w-full table-fixed border-collapse">
       <colgroup><col />{columns.map(column => <col key={column.key} className="w-8" />)}</colgroup>
       <thead>
         <tr className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
           <td />
-          <th scope="colgroup" colSpan={first.length} className="border-b border-slate-300 pb-0.5 text-center font-semibold">Read</th>
-          <th scope="colgroup" colSpan={rest[0].length} className="border-b border-slate-300 pb-0.5 text-center font-semibold">Built</th>
+          <th scope="colgroup" colSpan={READ_COLUMNS} className="border-b border-slate-300 pb-0.5 text-center font-semibold">Read</th>
+          <th scope="colgroup" colSpan={columns.length - READ_COLUMNS} className="border-b border-slate-300 pb-0.5 text-center font-semibold">Built</th>
         </tr>
         <tr>
           <th scope="col" className="text-left align-bottom text-xs font-semibold text-slate-600">Chapter</th>
-          {columns.map((column, i) => <th key={column.key} scope="col" title={column.title} className={`${cell} h-20 align-bottom ${i === 2 ? "border-l border-slate-200" : ""}`}>
+          {columns.map((column, i) => <th key={column.key} scope="col" title={column.title} className={`h-20 w-8 px-0 align-bottom ${edge(i)}`}>
             <span className="mx-auto block h-full whitespace-nowrap pb-1 text-[11px] font-semibold text-slate-600 [rotate:180deg] [writing-mode:vertical-rl]">{column.short}</span>
           </th>)}
         </tr>
       </thead>
       <tbody>{rows.map(row => {
         const [code, ...name] = row.chapter.split(" · ");
-        return <tr key={row.id} className="border-t border-slate-200">
+        return <tr key={row.id} className="border-t border-slate-200 hover:bg-slate-50">
           <th scope="row" className="py-0 pr-1 text-left font-normal">
-            <button type="button" className="flex min-h-11 w-full items-center gap-1.5 text-left hover:underline" onClick={() => select(row.id)}>
+            <button type="button" className="flex min-h-11 w-full items-center gap-1.5 text-left" onClick={() => select(row.id)}>
               <span className="shrink-0 text-xs font-semibold text-slate-900">{code}</span>
               <span className="min-w-0 pr-2 text-xs leading-tight text-slate-600">{name.join(" · ")}</span>
             </button>
           </th>
-          {row.cells.map((item, i) => {
-            const node = index.byId.get(item.id);
-            const title = columns.find(column => column.key === item.key)?.title;
-            return <td key={item.id} className={`${cell} p-0 text-center ${i === 2 ? "border-l border-slate-200" : ""}`}>{node &&
-              <button type="button" role="checkbox" aria-checked={node.done} aria-label={`${title}: ${row.chapter}`} title={`${title}: ${row.chapter}`}
-                className="mx-auto grid h-11 w-8 place-items-center" onClick={() => void save(updateNode(plan, node.id, { done: !node.done }))}>
-                <span className={`grid size-5 place-items-center rounded-md border ${node.done ? "border-teal-700 bg-teal-700 text-white" : "border-slate-300 bg-white"}`}>
-                  {node.done && <Check size={14} strokeWidth={3} aria-hidden />}
-                </span>
-              </button>}</td>;
-          })}
+          {row.cells.map((cell, i) => <td key={cell.id} className={`w-8 p-0 text-center ${edge(i)}`}>
+            <button type="button" tabIndex={-1} className="mx-auto grid h-11 w-8 place-items-center" onClick={() => select(row.id)}
+              aria-label={`${columns.find(column => column.key === cell.key)?.title}: ${row.chapter}`}>
+              <Dot on={!!index.byId.get(cell.id)?.done} label={columns.find(column => column.key === cell.key)?.title ?? ""} />
+            </button>
+          </td>)}
         </tr>;
       })}</tbody>
     </table>
-    <p className="pt-2 text-xs text-slate-500">Tap a box to tick it. Tap a chapter to open its card.</p>
+    <p className="pt-2 text-xs text-slate-500">Green means done. Tap a chapter to open its card and change a dot.</p>
   </Collapsible>;
 }
 
-/** Playbook work that repeats for every chapter: one row per kind of work, the chapters ticked off inside it. */
-function Rollouts({ playbook, plan, index, save, select }: { playbook: string; plan: ProjectPlan; index: PlanIndex; save: Save; select: (id: string) => void }) {
-  const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set());
-  const list = rolloutsFor(playbook);
-  if (list.length === 0) return null;
-  return <Collapsible title="Rollouts" label="Rollouts" defaultOpen={false}>
-    <ul className="divide-y divide-slate-200">{list.map(rollout => {
-      const entries = rollout.groups.flatMap(group => group.entries);
-      const done = entries.filter(entry => index.byId.get(entry.id)?.done).length;
-      const expanded = open.has(rollout.key);
-      return <li key={rollout.key}>
-        <button type="button" className="flex min-h-11 w-full items-center gap-1 text-left" aria-expanded={expanded}
-          onClick={() => setOpen(current => { const next = new Set(current); if (!next.delete(rollout.key)) next.add(rollout.key); return next; })}>
-          {expanded ? <ChevronDown size={16} className="shrink-0 text-slate-500" aria-hidden /> : <ChevronRight size={16} className="shrink-0 text-slate-500" aria-hidden />}
-          <span className="min-w-0 flex-1 text-sm font-medium">{rollout.title}</span>
-          <ProgressBar done={done} total={entries.length} label={`${rollout.title} rollout progress`} />
+/** A chapter card's own row of the matrix: the same dots, each one tapped to set it. */
+function ChapterDots({ id, plan, index, save }: { id: string; plan: ProjectPlan; index: PlanIndex; save: Save }) {
+  const cells = chapterCells(id);
+  if (cells.length === 0) return null;
+  return <Collapsible title="Progress" label="Progress" defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">{cells.filter(cell => index.byId.get(cell.id)?.done).length}/{cells.length}</span>}>
+    <ul className="grid grid-cols-3 gap-1 sm:grid-cols-6" aria-label="Textbook, exam questions and what is built for this chapter">{cells.map((cell, i) => {
+      const node = index.byId.get(cell.id);
+      return node && <li key={cell.id} className={i === READ_COLUMNS ? "sm:border-l sm:border-slate-200" : ""}>
+        <button type="button" role="checkbox" aria-checked={node.done} title={node.overview || cell.title}
+          className="flex min-h-14 w-full flex-col items-center justify-center gap-1 rounded-lg hover:bg-slate-50"
+          onClick={() => void save(updateNode(plan, node.id, { done: !node.done }))}>
+          <Dot on={node.done} label={cell.title} />
+          <span className={`text-[11px] font-medium leading-tight ${node.done ? "text-slate-900" : "text-slate-500"}`}>{cell.short}</span>
         </button>
-        {expanded && <div className="pb-2 pl-5 pt-1">
-          {rollout.groups.map(group => <div key={group.title}>
-            {rollout.groups.length > 1 && <h5 className="pt-1 text-xs font-semibold text-slate-600">{group.title}</h5>}
-            <ul>{group.entries.map(entry => {
-              const node = index.byId.get(entry.id);
-              return node && <li key={entry.id} className="flex min-h-10 min-w-0 items-center gap-1">
-                <label className="grid size-10 shrink-0 cursor-pointer place-items-center">
-                  <input type="checkbox" className="size-4 accent-teal-700" checked={node.done} aria-label={`${rollout.title}: ${entry.chapter}`}
-                    onChange={event => void save(updateNode(plan, node.id, { done: event.target.checked }))} />
-                </label>
-                <button type="button" className={`min-h-10 min-w-0 break-words text-left text-sm hover:underline ${node.done ? "text-slate-500" : ""}`} onClick={() => select(entry.id)}>{entry.chapter}</button>
-              </li>;
-            })}</ul>
-          </div>)}
-        </div>}
       </li>;
     })}</ul>
+    <p className="pt-1 text-xs text-slate-500">Textbook and Exam Qs: read and written up in the repo (see specs/sources.md). The rest: built and live.</p>
   </Collapsible>;
 }
 
@@ -862,7 +831,8 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
           <li key={id}><button className="min-h-11 break-words text-left text-teal-800 hover:underline" onClick={() => select(id)}>{index.byId.get(id)?.title}</button></li>
         ))}</ul>
       </div>}
-      {playbook && matrixHubs[playbook.id] && <ChapterMatrix hub={matrixHubs[playbook.id]} plan={plan} index={index} save={save} select={select} />}
+      <ChapterDots id={node.id} plan={plan} index={index} save={save} />
+      {playbook && matrixHubs[playbook.id] && <ChapterMatrix hub={matrixHubs[playbook.id]} index={index} select={select} />}
       {playbook
         ? <Collapsible title="Actions" label={`Actions on ${node.title}`} defaultOpen={tasks.length > 0}>
           {(["fix", "progression"] as const).map(list => <ListPart key={list} bare node={node} list={list} items={tasks.filter(task => listOf(task) === list)} plan={plan} save={save} index={index} />)}
@@ -874,7 +844,6 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
           {branches.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} />)}
         </ul>}
       </Part>}
-      {playbook && <Rollouts playbook={playbook.id} plan={plan} index={index} save={save} select={select} />}
       {playbook?.id === "depth" && <DepthRollout index={index} select={select} />}
       {playbook && <PlaybookBody book={playbook} />}
       <ToolFeatures id={node.id} />

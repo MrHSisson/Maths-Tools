@@ -55,53 +55,32 @@ const chapterNodes = specChapters.map(({ chapter, hub, tools, pairings, exam }) 
 
 const deliverableNodes = [...chapterDeliverables.values()].flat();
 
-/** Work that has to be done for every chapter (all the flashcards, all the roadmaps…). It is a pathway, not a task, so the Pathways tab lists it and the tree does not. */
-const hubTitles: Record<string, string> = { "decision-overview": "Decision Maths", "further-mechanics": "Further Mechanics" };
-export const rollouts = [
-  { key: "textbook", title: "Textbook" },
-  { key: "exam-questions", title: "Exam Questions" },
-  { key: "flashcards", title: "Flashcards" },
-  { key: "topic-page", title: "Topic on a Page" },
-  { key: "exam", title: "Exam Question Generator" },
-  { key: "subtools", title: "Subtools" },
-  { key: "roadmap", title: "Student Roadmap" },
-].map(kind => ({
-  ...kind,
-  groups: Object.entries(hubTitles).map(([hub, title]) => ({
-    hub, title,
-    entries: specChapters.filter(item => item.hub === hub).map(item => ({ id: `spec:${item.chapter.id}:${kind.key}`, chapter: `${item.chapter.id} · ${item.chapter.name}` })),
-  })),
-}));
-/** Which playbook card holds each rollout (and, for Subtools, only that playbook's own hub). */
-const rolloutOwners: Record<string, { playbook: string; hub?: string }[]> = {
-  textbook: [{ playbook: "exam-style-questions" }],
-  "exam-questions": [{ playbook: "exam-style-questions" }],
-  flashcards: [{ playbook: "student-revision" }],
-  "topic-page": [{ playbook: "student-revision" }],
-  roadmap: [{ playbook: "student-revision" }],
-  exam: [{ playbook: "exam-style-questions" }],
-  subtools: [{ playbook: "further-discrete", hub: "decision-overview" }, { playbook: "further-mechanics", hub: "further-mechanics" }],
-};
+/** What every chapter is tracked on, in the order the matrix shows it. `hidden` keeps the tick in the plan but off every screen (the student roadmaps are on hold). The first two are about reading sources, the rest about what is built. */
+export const deliverables = [
+  { key: "textbook", title: "Textbook", short: "Textbook" },
+  { key: "exam-questions", title: "Exam Questions", short: "Exam Qs" },
+  { key: "subtools", title: "Subtools", short: "Subtools" },
+  { key: "exam", title: "Exam Question Generator", short: "Exam tool" },
+  { key: "topic-page", title: "Topic on a Page", short: "Topic page" },
+  { key: "flashcards", title: "Flashcards", short: "Cards" },
+  { key: "roadmap", title: "Student Roadmap", short: "Roadmap", hidden: true },
+];
+export const shownDeliverables = deliverables.filter(item => !item.hidden);
+/** How many of the shown columns are about reading sources (the rest are about what is built). */
+export const READ_COLUMNS = 2;
 
-/** The chapter matrix of a hub (Decision or Mechanics): one row per chapter, one column per deliverable, sources first. Every cell is the same tick the rollouts show. */
-const matrixOrder = ["textbook", "exam-questions", "subtools", "exam", "topic-page", "flashcards", "roadmap"];
-const matrixShort: Record<string, string> = { textbook: "Textbook", "exam-questions": "Exam Qs", subtools: "Subtools", exam: "Exam tool", "topic-page": "Topic page", flashcards: "Cards", roadmap: "Roadmap" };
+/** The chapter matrix of a hub (Decision or Mechanics): one row per chapter, one column per shown deliverable. */
 export function chapterMatrix(hub: string) {
-  const columns = matrixOrder.map(key => ({ key, short: matrixShort[key], title: rollouts.find(rollout => rollout.key === key)!.title }));
   const rows = specChapters.filter(item => item.hub === hub).map(item => ({
     id: `spec:${item.chapter.id}`, chapter: `${item.chapter.id} · ${item.chapter.name}`,
-    cells: columns.map(column => ({ key: column.key, id: `spec:${item.chapter.id}:${column.key}` })),
+    cells: shownDeliverables.map(column => ({ key: column.key, id: `spec:${item.chapter.id}:${column.key}` })),
   }));
-  return { columns, rows };
+  return { columns: shownDeliverables, rows };
 }
 /** Which hub's matrix a playbook card shows. */
 export const matrixHubs: Record<string, string> = { "further-discrete": "decision-overview", "further-mechanics": "further-mechanics" };
-
-/** The rollouts a playbook's card carries, each limited to the hubs that playbook owns. */
-export function rolloutsFor(playbook: string) {
-  return rollouts.flatMap(rollout => (rolloutOwners[rollout.key] ?? []).filter(owner => owner.playbook === playbook)
-    .map(owner => ({ ...rollout, groups: rollout.groups.filter(group => !owner.hub || group.hub === owner.hub) })));
-}
+/** A chapter card's own row of the matrix, or nothing for any other card. */
+export const chapterCells = (id: string) => /^spec:[DM][A-G]$/.test(id) ? shownDeliverables.map(column => ({ ...column, id: `${id}:${column.key}` })) : [];
 
 export const chapterDeliverableIds = new Set(deliverableNodes.map(node => node.id));
 
