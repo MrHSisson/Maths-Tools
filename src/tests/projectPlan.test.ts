@@ -41,24 +41,27 @@ describe("shared project plan", () => {
 
   it("lists every chapter deliverable once, in a rollout, so none has to appear in the tree", () => {
     const ids = rollouts.flatMap(rollout => rollout.groups.flatMap(group => group.entries.map(entry => entry.id)));
-    expect(ids).toHaveLength(60);
+    expect(ids).toHaveLength(84);
     expect(new Set(ids)).toEqual(chapterDeliverableIds);
   });
 
-  it("adds five editable deliverables to each Decision and Mechanics chapter", () => {
+  it("adds seven editable deliverables to each Decision and Mechanics chapter", () => {
     const saved = { ...tool, parent: "further-mechanics", overview: "An existing note" };
     const initial = withCatalogue({ ...emptyPlan, nodes: [saved] });
     expect(isProjectPlan(initial)).toBe(true);
     expect(initial.nodes.find(node => node.id === tool.id)).toEqual({ ...saved, parent: "spec:MC" });
-    expect(chapterDeliverableIds.size).toBe(60);
+    expect(chapterDeliverableIds.size).toBe(84);
     for (const chapter of initial.nodes.filter(node => /^spec:[DM][A-G]$/.test(node.id))) {
       expect(initial.nodes.filter(node => node.parent === chapter.id && chapterDeliverableIds.has(node.id))
-        .map(node => node.title)).toEqual(["Flashcards", "Topic on a Page", "Exam Question Generator", "Subtools", "Student Roadmap"]);
+        .map(node => node.title)).toEqual(["Textbook", "Exam Questions", "Flashcards", "Topic on a Page", "Exam Question Generator", "Subtools", "Student Roadmap"]);
     }
     expect(initial.nodes.find(node => node.id === "spec:MC:flashcards")?.done).toBe(true);
     expect(initial.nodes.find(node => node.id === "spec:MA:exam")?.done).toBe(true);
     expect(initial.nodes.find(node => node.id === "spec:MB:exam")?.done).toBe(false);
     expect(initial.nodes.find(node => node.id === "spec:DD:roadmap")?.done).toBe(false);
+    expect(initial.nodes.find(node => node.id === "spec:MA:exam-questions")?.done).toBe(true);
+    expect(initial.nodes.find(node => node.id === "spec:MA:textbook")?.done).toBe(false);
+    expect(initial.nodes.find(node => node.id === "spec:DD:textbook")?.done).toBe(true);
     const edited = { ...initial, nodes: initial.nodes.map(node => node.id === "spec:MC:flashcards" ? { ...node, done: false } : node) };
     expect(withCatalogue(edited)).toEqual(edited);
   });
@@ -111,7 +114,7 @@ describe("shared project plan", () => {
 
   it("puts each rollout in the playbook that owns it", () => {
     expect(rolloutsFor("student-revision").map(rollout => rollout.key)).toEqual(["flashcards", "topic-page", "roadmap"]);
-    expect(rolloutsFor("exam-style-questions").map(rollout => rollout.key)).toEqual(["exam"]);
+    expect(rolloutsFor("exam-style-questions").map(rollout => rollout.key)).toEqual(["textbook", "exam-questions", "exam"]);
     expect(rolloutsFor("further-discrete").flatMap(rollout => rollout.groups.map(group => group.title))).toEqual(["Decision Maths"]);
     expect(rolloutsFor("further-mechanics").flatMap(rollout => rollout.groups.map(group => group.title))).toEqual(["Further Mechanics"]);
     expect(rolloutsFor("depth")).toEqual([]);

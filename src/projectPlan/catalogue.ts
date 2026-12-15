@@ -24,6 +24,12 @@ const specChapters = [
   })),
 ];
 
+/** Which chapters have had their textbook chapters and past papers read and written up (specs/sources.md holds the detail; this only seeds the ticks, which Harry and Claude then edit on the card). */
+const sourcesRead: Record<string, { textbook?: boolean; exam?: boolean }> = {
+  DC: { exam: true }, DD: { textbook: true }, DE: { exam: true }, DF: { textbook: true },
+  MA: { exam: true }, MC: { textbook: true },
+};
+
 const chapterByTool = new Map<string, { id: string; hub: string }>();
 const chapterDeliverables = new Map<string, PlanNode[]>();
 const chapterNodes = specChapters.map(({ chapter, hub, tools, pairings, exam }) => {
@@ -32,9 +38,12 @@ const chapterNodes = specChapters.map(({ chapter, hub, tools, pairings, exam }) 
   const subtoolsReady = chapter.statements.length > 0 && chapter.statements.every(
     statement => pairings[statement.ref]?.some(ref => liveTools.has(ref.tool)),
   );
-  const makeDeliverable = (key: string, title: string, done = false) =>
-    ({ ...makeNode(`${id}:${key}`, id, title, "task"), done });
+  const makeDeliverable = (key: string, title: string, done = false, overview = "") =>
+    ({ ...makeNode(`${id}:${key}`, id, title, "task", overview), done });
+  const read = sourcesRead[chapter.id];
   chapterDeliverables.set(id, [
+    makeDeliverable("textbook", "Textbook", !!read?.textbook, "Ticked when the textbook chapters on this topic have been read and written up in the repo (the corpus of question shapes and the brief). Where each source is and what came from it: specs/sources.md."),
+    makeDeliverable("exam-questions", "Exam Questions", !!read?.exam, "Ticked when the past-paper questions on this topic have been read and tagged in the repo. Where each source is and what came from it: specs/sources.md."),
     makeDeliverable("flashcards", "Flashcards", tools.includes("further-maths-flashcards") && liveTools.has("further-maths-flashcards")),
     makeDeliverable("topic-page", "Topic on a Page"),
     makeDeliverable("exam", "Exam Question Generator", !!exam && liveTools.has(exam.ref.tool)),
@@ -49,6 +58,8 @@ const deliverableNodes = [...chapterDeliverables.values()].flat();
 /** Work that has to be done for every chapter (all the flashcards, all the roadmaps…). It is a pathway, not a task, so the Pathways tab lists it and the tree does not. */
 const hubTitles: Record<string, string> = { "decision-overview": "Decision Maths", "further-mechanics": "Further Mechanics" };
 export const rollouts = [
+  { key: "textbook", title: "Textbook" },
+  { key: "exam-questions", title: "Exam Questions" },
   { key: "flashcards", title: "Flashcards" },
   { key: "topic-page", title: "Topic on a Page" },
   { key: "exam", title: "Exam Question Generator" },
@@ -63,6 +74,8 @@ export const rollouts = [
 }));
 /** Which playbook card holds each rollout (and, for Subtools, only that playbook's own hub). */
 const rolloutOwners: Record<string, { playbook: string; hub?: string }[]> = {
+  textbook: [{ playbook: "exam-style-questions" }],
+  "exam-questions": [{ playbook: "exam-style-questions" }],
   flashcards: [{ playbook: "student-revision" }],
   "topic-page": [{ playbook: "student-revision" }],
   roadmap: [{ playbook: "student-revision" }],

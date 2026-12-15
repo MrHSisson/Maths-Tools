@@ -11,6 +11,7 @@ Every tool that is ready for exams should offer real exam-style questions: a cha
 - Every exam question is based on real past-paper questions, tagged in `specs/corpus/`.
 - **Read the sources first (Harry, 2026-12-15).** A Decision or Mechanics tool is built only after we have read the textbook chapters on its topic, and its exam questions only after we have read the past papers on it.
 - What we read is written into the repo in our own words (the corpus of question shapes and the brief). The books and papers themselves are never committed; `specs/sources.md` says where each one is and what has been taken from it.
+- Every Decision and Mechanics chapter card in the Project plan has two ticks, **Textbook** and **Exam Questions**: tick one only when that source has been read and written up in the repo.
 - If a tool has no record of what it was built from, it is not ready to go live: read the source, write it up, then go on.
 - A checker re-works every answer before a tool goes live.
 - Printing is by hand-picked questions only. There is no random worksheet of exam questions.
@@ -22,7 +23,7 @@ Every tool that is ready for exams should offer real exam-style questions: a cha
 1. Look the topic up in the table in `specs/sources.md`: is the textbook chapter read, are the past papers read, where is the record?
 2. Anything missing: ask Harry for it (attach the pages, or add the file to the private Drive folder) and read it before designing.
 3. Tag what you read in `specs/corpus/<tool>.md` (shapes only) and name the source in the brief.
-4. Add the row to the table in `specs/sources.md` in the same commit.
+4. Add the row to the table in `specs/sources.md` and tick the chapter's Textbook / Exam Questions on its card, in the same session.
 
 **Building exam questions for a tool** (a first draft: Harry to correct)
 1. Tag the real past-paper questions in a corpus file for the tool.
@@ -36,7 +37,7 @@ Every tool that is ready for exams should offer real exam-style questions: a cha
 
 ## For agents
 - **The precedent (Linear Programming, Game theory, Work/Energy/Power).** Chapters read first, then a corpus file of question shapes with one row per style (`specs/corpus/*.md`, ids like L01, shapes only, never wording or numbers), then the brief (conventions and acceptance examples taken from the sources), then the build, with tests that re-derive every answer. Past-paper questions are tagged as chains of parts for the exam pass and checked by a corpus test (`flowCorpus.test.ts`, `lpExamCorpus.test.ts`). Dimensional Analysis and Critical Path were read from supplied question sets (`specs/exam/`), not a corpus file.
-- **Where it is recorded.** `specs/sources.md` is the index of sources and the table of which tool has had which source read. Keep it true: a new tool or exam pass adds its row there.
+- **Where it is recorded.** `specs/sources.md` is the index of sources and the table of which tool has had which source read. The two ticks per chapter are `spec:<chapter>:textbook` and `spec:<chapter>:exam-questions` (`src/projectPlan/catalogue.ts`, seeded from `sourcesRead`, then edited on the card; shown as rollouts on this playbook's card). Keep it true: a new tool or exam pass adds its row there.
 - Network Flows has the full pattern (parts library, recipes, Explain and justify, two-figure questions).
 - Critical Path has 11 exam chains but is not yet on the parts and recipes pattern; its exam page is `/cpa-exam`, a thin page over those chains, meant to grow into a whole-paper tool.
 - Linear Programming: slice 1 is built (Formulate, Draw and solve, Minimise by simplex) on `/lp-exam`, hidden until Harry reviews it; slices 2 to 4 are planned. `specs/linear-programming-exam-questions.md` holds the plan, what was built and what comes next; it follows the current specification first.
