@@ -52,6 +52,15 @@ Everything below shows only while Developing-tools mode is on (`useRestyle()` in
 Agent: Claude Code
 Notes: branch claude/laughing-noether-u5xs8d. Changes are in `ToolShellCore.tsx`, `NarrowShellStudio.tsx`, `SubToolMenu.tsx`, `WorkedExampleSteps.tsx`, `WorkedExampleView.tsx`, `DifficultyToggle.tsx`, `PinButton.tsx`, `MenuDropdown.tsx`, `InfoModal.tsx`, `QOPopovers.tsx`, `WhiteboardView.tsx`, `useRestyle.ts`, `index.css`.
 
+## 2026-12-15 — A playbook for the move onto the Studio
+
+The migration of Decision and Mechanics tools to the Studio design now has its own playbook, Studio migration, and so its own card in the Project plan (kept out of the chapter matrix). It records the rules (a moved tool keeps its generator and options, the old page stays until Harry approves the cut-over, nothing the old page does is lost), the routine for moving one tool, what is on the Studio now, and what comes next (game theory, then flows, Dimensional Analysis and Critical Path).
+
+**Still to do / next** — Harry to say which cards to add to it (a parity checklist, one per tool batch). No tasks were added. The planner was not updated.
+
+Agent: Claude Code
+Notes: Docs and plan only.
+
 ## 2026-12-15 — Read the sources first: a rule and a table
 
 Decision and Mechanics tools are now built from the textbook chapters on their topic, and their exam questions from the past papers. The rule is in the Exam-style questions playbook (with a short routine), mirrored in Further Discrete, Further Mechanics and Building a tool, and `specs/sources.md` has a table of which topic has had which source read and where that is recorded. Each Decision and Mechanics chapter card in the Project plan now has two green dots, Textbook and Exam Questions (Dimensional Analysis is on chapter MA); they start on only where the repo shows the source was read (Textbook: DD, DF, MC; Exam Questions: DC, DE, MA). The Further Discrete and Further Mechanics cards now open with Chapters at a glance, a grid of every chapter against Textbook, Exam Questions, Subtools, Exam tool, Topic page, Cards and Roadmap (the same ticks the rollouts use). Minimum Spanning Tree, Travelling Salesperson, Route Inspection and Dimensional Analysis have no textbook recorded; the past-paper folders in Drive are still empty.
