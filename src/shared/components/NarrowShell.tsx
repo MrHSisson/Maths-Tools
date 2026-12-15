@@ -193,12 +193,22 @@ export function NarrowShell(props: NarrowShellProps) {
             </>
           ) : (
             <>
-              <div className="overflow-clip rounded-2xl shadow-md ring-1 ring-slate-200" style={showAnswer ? { height: "calc(100dvh - 17.5rem - env(safe-area-inset-bottom))", minHeight: "22rem" } : undefined}>
-                {renderWorkedExample(true)}
+              <div className="overflow-clip rounded-2xl shadow-md ring-1 ring-slate-200">
+                {!showAnswer && renderWorkedExample(true)}
               </div>
               <div className="mt-4 flex flex-wrap items-center gap-3">
-                {answerBtn(showAnswer, () => setShowAnswer(x => !x), ["Show answer", "Hide answer"])}
+                <button onClick={() => setShowAnswer(true)} className={`${pill} bg-indigo-600 text-white shadow-indigo-200`}><Eye size={16} /> Show answer</button>
               </div>
+              {showAnswer && (
+                // like the Decision tools: the working opens as a page of its own (X to come back to the question), not squeezed under the question
+                <div role="dialog" aria-modal="true" aria-label="Working" className="fixed inset-0 z-50 flex flex-col bg-white">
+                  <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-4 py-3">
+                    <div className="text-sm font-semibold text-slate-900">Working</div>
+                    <button onClick={() => setShowAnswer(false)} aria-label="Close the working" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 active:bg-slate-100"><X size={20} /></button>
+                  </div>
+                  <div className="min-h-0 flex-1">{renderWorkedExample(true)}</div>
+                </div>
+              )}
               {floatingBtn("New question", handleNewQuestion)}
             </>
           )}
