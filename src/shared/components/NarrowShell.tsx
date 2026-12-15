@@ -34,6 +34,7 @@ interface NarrowShellProps {
   getQOSnapshot: () => QOSnapshot;
   keeperOn: QuestionKeeperMenu | undefined;
   currentQuestion: AnyQuestion;
+  onOpenAbout: () => void;
   nav: {
     mode: "whiteboard" | "single" | "worksheet" | "teach" | "depth";
     setMode: React.Dispatch<React.SetStateAction<"whiteboard" | "single" | "worksheet" | "teach" | "depth">>;
@@ -91,8 +92,8 @@ interface NarrowShellProps {
 }
 
 export function NarrowShell(props: NarrowShellProps) {
-  const { config, toolKeys, currentTool, questionRenderer, answerRenderer, layout, isTablet, qBg, renderMenu, currentQuestion, renderWorkedExample, getToolSettings, getInstruction, getQOSnapshot, keeperOn } = props;
-  const { mode, setMode, narrowDrawerOpen, setNarrowDrawerOpen, infoModal, openSkillId, setOpenSkillId, levelInfoDialog } = props.nav;
+  const { config, toolKeys, currentTool, questionRenderer, answerRenderer, layout, isTablet, qBg, renderMenu, currentQuestion, onOpenAbout, renderWorkedExample, getToolSettings, getInstruction, getQOSnapshot, keeperOn } = props;
+  const { mode, setMode, narrowStarted, setNarrowStarted, setLaunchStep, narrowDrawerOpen, setNarrowDrawerOpen, infoModal, openSkillId, setOpenSkillId, levelInfoDialog } = props.nav;
   const { difficulty, toolLevels, showLevelToggle, levelInfoBtn, setDifficultyGuarded, selectTool } = props.levels;
   const { toolMultiSelect, getDropdownValue, setDropdownValue, getVariableValues, setVariableValue, setMultiSelectValue } = props.options;
   const { showAnswer, setShowAnswer, handleNewQuestion } = props.question;
@@ -133,6 +134,39 @@ export function NarrowShell(props: NarrowShellProps) {
     </div>
   );
 
+  if (!narrowStarted) {
+    // the sub-tool menu: what the tool is for in a line or two, then one tile per sub-tool (name and what it is for)
+    return (
+      <div className="min-h-screen px-3 pt-3 pb-10" style={{ background: "linear-gradient(to bottom, #f1f5f9, #e2e8f0)" }}>
+        <RotateHint show={isTablet && layout.portrait} />
+        {infoModal}{levelInfoDialog}
+        <div className={`${isTablet ? "max-w-xl" : "max-w-md"} mx-auto`}>
+          <div className="mb-4 rounded-2xl bg-white px-3 py-3 shadow-md ring-1 ring-slate-200">
+            <div className="grid grid-cols-[2.5rem_1fr_2.5rem] items-center">
+              <button onClick={() => { window.location.href = "/"; }} aria-label="Back" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-600 active:bg-slate-100"><ChevronLeft size={22} /></button>
+              <div className="min-w-0 text-center text-base font-semibold text-slate-900"><span className="block truncate">{config.pageTitle}</span></div>
+              <div className="flex justify-end">{renderMenu(true, true)}</div>
+            </div>
+            {config.purpose && <p className="mt-2 px-1 text-center text-sm leading-snug text-slate-500">{config.purpose}</p>}
+          </div>
+          <div className="flex flex-col gap-3">
+            {toolKeys.map(k => (
+              <button key={k} onClick={() => { selectTool(k); setLaunchStep("mode"); setNarrowStarted(true); }}
+                className="flex items-center justify-between gap-3 rounded-2xl bg-white p-4 text-left shadow-md ring-1 ring-slate-200 active:bg-slate-50">
+                <span className="min-w-0">
+                  <span className="block text-base font-semibold text-slate-900">{config.tools[k].name}</span>
+                  {config.tools[k].purpose && <span className="mt-0.5 block text-sm leading-snug text-slate-500">{config.tools[k].purpose}</span>}
+                </span>
+                <span className="shrink-0 text-xl text-slate-300">›</span>
+              </button>
+            ))}
+          </div>
+          <button onClick={onOpenAbout} className="mx-auto mt-5 block text-sm font-semibold text-indigo-700 underline decoration-indigo-200 underline-offset-4">About this tool</button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div>
       <RotateHint show={isTablet && layout.portrait} />
@@ -143,7 +177,7 @@ export function NarrowShell(props: NarrowShellProps) {
         <div className={`${isTablet ? "max-w-4xl" : "max-w-md"} mx-auto`}>
           <div className="mb-4 flex flex-col gap-3 rounded-2xl bg-white px-3 py-3 shadow-md ring-1 ring-slate-200">
             <div className="flex items-center gap-1">
-              <button onClick={() => { window.location.href = "/"; }} aria-label="Back" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-600 active:bg-slate-100"><ChevronLeft size={22} /></button>
+              <button onClick={() => { if (multiTopic) { setLaunchStep("topic"); setNarrowStarted(false); } else window.location.href = "/"; }} aria-label="Back" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-600 active:bg-slate-100"><ChevronLeft size={22} /></button>
               <button onClick={() => setNarrowDrawerOpen(true)} aria-label="Choose topic and mode" className="min-w-0 flex-1 px-1 text-center leading-tight">
                 <span className="block truncate text-[11px] font-semibold uppercase tracking-wider text-slate-400">{eyebrow}</span>
                 <span className="block truncate text-base font-semibold text-slate-900">{title}</span>

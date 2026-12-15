@@ -371,10 +371,11 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const [isInfoOpen, setIsInfoOpen] = useState(false);
   // "About this tool" opens by itself the first time a live tool is opened on this device from a plain address (never from a shared link,
   // a lesson step or a set-up worksheet), then stays out of the way. The address is read at arrival, before the shell writes its own state to it.
+  const narrowRef = useRef(false);   // the sub-tool menu on a phone says what the tool is for, so About does not also pop up there (set where isNarrow is known)
   const arrivalSearch = useRef(typeof window === "undefined" ? "" : window.location.search);
   useEffect(() => {
     const path = window.location.pathname;
-    if (shouldAutoOpenAbout(path, arrivalSearch.current)) { markAboutSeen(path); setIsInfoOpen(true); }
+    if (shouldAutoOpenAbout(path, arrivalSearch.current) && !(Object.keys(config.tools).length > 1 && narrowRef.current)) { markAboutSeen(path); setIsInfoOpen(true); }
   }, []);
   const infoModal = isInfoOpen ? <InfoModal infoSections={infoSections ?? []} title={config.pageTitle} config={config} current={currentTool} onClose={() => setIsInfoOpen(false)} /> : null;
   const [lessonsOpen, setLessonsOpen] = useState(false);
@@ -393,12 +394,13 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const layout = useLayoutMode();
   const isPhone = layout.phone, isTablet = layout.tablet;
   const isNarrow = !layout.laptop;
+  narrowRef.current = isNarrow;
   // Whiteboard and Teach have no narrow layout — coerce a stale mode=whiteboard
   // link (or a desktop session shrunk mid-Whiteboard) back to Worked Example.
   useEffect(() => { if (isPhone && (mode === "whiteboard" || mode === "teach")) setMode("single"); }, [isPhone, mode]);
   const [narrowDrawerOpen, setNarrowDrawerOpen] = useState(false);
   // Phone: a click-through start (topic → mode) before the tool itself; a shared link that already names a setup skips it.
-  const [narrowStarted, setNarrowStarted] = useState(true);   // no click-through start screens: the phone opens straight on the tool, with mode and topic in its header
+  const [narrowStarted, setNarrowStarted] = useState(() => Object.keys(config.tools).length < 2 || (typeof window !== "undefined" && /[?&](mode|tool|level)=/.test(window.location.search)));   // phone: a tool with several sub-tools opens on one menu of them (it carries the tool's short description); one with a single sub-tool, or a shared link, opens straight on the question
   const [launchStep, setLaunchStep] = useState<"topic" | "mode">(() => (Object.keys(config.tools).length > 1 ? "topic" : "mode"));
   // Phone Back: the start screens (topic → mode → tool) are React state, so the phone's Back swipe would skip
   // straight past them to the landing page. Mirror the stage into history — one entry per screen — so Back steps
@@ -944,7 +946,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   // answerRenderer overrides are respected exactly as in the desktop paths).
   const renderNarrowShell = () => (
     screen("Phone layout", <NarrowShell
-      config={config} infoSections={infoSections} toolKeys={toolKeys} currentTool={currentTool} questionRenderer={questionRenderer} answerRenderer={answerRenderer} layout={layout} isTablet={isTablet} qBg={qBg} renderNavBar={renderNavBar} renderMenu={renderMenu} currentQuestion={currentQuestion} renderWorkedExample={renderWorkedExample} getToolSettings={getToolSettings} getInstruction={getInstruction} getQOSnapshot={getQOSnapshot} keeperOn={keeperOn}
+      config={config} infoSections={infoSections} toolKeys={toolKeys} currentTool={currentTool} questionRenderer={questionRenderer} answerRenderer={answerRenderer} layout={layout} isTablet={isTablet} qBg={qBg} renderNavBar={renderNavBar} renderMenu={renderMenu} onOpenAbout={() => setIsInfoOpen(true)} currentQuestion={currentQuestion} renderWorkedExample={renderWorkedExample} getToolSettings={getToolSettings} getInstruction={getInstruction} getQOSnapshot={getQOSnapshot} keeperOn={keeperOn}
       nav={{ mode, setMode, narrowStarted, setNarrowStarted, launchStep, setLaunchStep, narrowDrawerOpen, setNarrowDrawerOpen, infoModal, openSkillId, setOpenSkillId, levelInfoDialog }}
       levels={{ difficulty, toolLevels, showLevelToggle, levelInfoBtn, setDifficultyGuarded, selectTool }}
       options={{ toolMultiSelect, getDropdownValue, setDropdownValue, getVariableValues, setVariableValue, setMultiSelectValue }}
