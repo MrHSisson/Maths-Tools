@@ -1,7 +1,7 @@
 .rep{max-width:1190px;margin:auto;padding:36px 4% 80px;color:#172d4d}
-.rep header.bg-blue-50 h1 {margin:0;font-size:clamp(19px,3vw,24px)}
-.rep header.bg-blue-50 {margin-bottom:16px}
-.rep header.bg-blue-50 label {flex-wrap:nowrap;max-width:100%}
+.rep header.bg-blue-100 h1 {margin:0;font-size:clamp(19px,3vw,24px)}
+.rep header.bg-blue-100 {margin-bottom:16px}
+.rep header.bg-blue-100 label {flex-wrap:nowrap;max-width:100%}
 .rep h1{font-size:clamp(28px,4vw,42px);font-weight:720;letter-spacing:-.045em;margin:20px 0}
 .rep header,.rep-row,.rep-link,.rep-grid strong,.rep header label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rep header,.rep-grid strong,.rep aside .rep-row{justify-content:space-between}

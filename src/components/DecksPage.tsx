@@ -9,7 +9,7 @@ import DecksTab from './DecksTab';
 export default function DecksPage() {
   return (
     <div className="min-h-screen bg-white">
-      <header className="sticky top-0 z-50 border-b border-blue-200 bg-blue-50">
+      <header className="sticky top-0 z-50 border-b border-blue-300 bg-blue-100">
         <div className="max-w-7xl mx-auto flex items-center gap-3 px-4 sm:px-6 py-2">
           <TeachingNav />
           <h1 className="text-lg font-bold tracking-tight text-slate-900">Decks</h1>

@@ -292,7 +292,7 @@ export default function LandingPage(): JSX.Element {
   return (
     <div className="min-h-screen bg-white">
       {/* Header Bar */}
-      <header className="sticky top-0 z-50 border-b border-blue-200 bg-blue-50">
+      <header className="sticky top-0 z-50 border-b border-blue-300 bg-blue-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 sm:gap-3">
