@@ -3,7 +3,7 @@
 - **Updated:** 2026-12-15
 
 ## Intention
-Everything about A-Level Further Maths (Decision Maths and Further Mechanics) that is not one tool's own business: reading the sources first, exam-style questions, and what a student revises with. Decision Maths and Further Mechanics are its two parts and keep what is specific to their tools; Studio migration is its own playbook.
+Everything about A-Level Further Maths (Decision Maths and Further Mechanics) that is not one tool's own business: reading the sources first, exam-style questions, and what a student revises with. Further Discrete and Further Mechanics are its two parts and keep what is specific to their tools; Studio migration is its own playbook.
 
 ## Decisions and rules
 - **An umbrella, not a head.** This playbook holds what both parts share; Decision Maths and Further Mechanics are its parts, each with its own page and its own Chapters at a glance (every chapter against Textbook, Exam Questions, Subtools, Exam tool, Topic page and Cards, as green dots). Student roadmaps are hidden for now.
@@ -33,7 +33,7 @@ Adding a new roadmap: copy `src/roadmaps/linearProgramming.ts`, run the roadmap 
 - `specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`, `specs/linear-programming-exam-questions.md`
 - `docs/roadmaps/linear-programming.md`
 - `src/shared/roadmap/`, `src/tests/roadmap.test.ts`
-- `docs/playbooks/further-discrete.md` (Decision Maths), `docs/playbooks/further-mechanics.md` (the tools of each hub)
+- `docs/playbooks/further-discrete.md`, `docs/playbooks/further-mechanics.md` (the tools of each hub)
 
 ## For agents
 **Exam-style questions** (was its own playbook)

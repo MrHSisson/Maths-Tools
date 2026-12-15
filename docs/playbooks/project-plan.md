@@ -1,6 +1,6 @@
 # Project plan
 - **Stage:** developing
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-15
 
 ## Intention
 One place to see what needs doing on the site and how we handle each chunk of it.
@@ -10,6 +10,7 @@ One place to see what needs doing on the site and how we handle each chunk of it
 - A sub-tool is the lowest card. It has no sub-tree.
 - A card has two lists: fixes (something is wrong) and progressions (something new or better).
 - Every playbook has exactly one card, which holds its fixes and progressions. Per-chapter progress (textbook, exam questions, subtools…) is a green-dot matrix on the Further Discrete and Further Mechanics cards, and each chapter card has its own row of dots.
+- The plan has three views, one at a time: **Structure** (the cards, all the way down to sub-tools, with no tasks or bars), **Tasks** (the same tree, cut down to the cards that hold tasks, each task shown at its card's level and labelled Fix or Progression) and **Playbooks** (the playbooks, with umbrellas opening to their parts).
 - Now is the short list of what we are on this week.
 - Playbooks hold the rules and routines; cards hold the work.
 - Nothing is added to a playbook, task or routine without Harry asking or approving.

@@ -1,4 +1,4 @@
-# Decision Maths
+# Further Discrete
 - **Stage:** developing
 - **Updated:** 2026-12-15
 

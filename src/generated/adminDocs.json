@@ -916,7 +916,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Everything about A-Level Further Maths (Decision Maths and Further Mechanics) that is not one tool's own business: reading the sources first, exam-style questions, and what a student revises with. Decision Maths and Further Mechanics are its two parts and keep what is specific to their tools; Studio migration is its own playbook."
+       "s": "Everything about A-Level Further Maths (Decision Maths and Further Mechanics) that is not one tool's own business: reading the sources first, exam-style questions, and what a student revises with. Further Discrete and Further Mechanics are its two parts and keep what is specific to their tools; Studio migration is its own playbook."
       }
      ]
     },
@@ -966,7 +966,7 @@
         "`specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`, `specs/linear-programming-exam-questions.md`",
         "`docs/roadmaps/linear-programming.md`",
         "`src/shared/roadmap/`, `src/tests/roadmap.test.ts`",
-        "`docs/playbooks/further-discrete.md` (Decision Maths), `docs/playbooks/further-mechanics.md` (the tools of each hub)"
+        "`docs/playbooks/further-discrete.md`, `docs/playbooks/further-mechanics.md` (the tools of each hub)"
        ]
       }
      ]
@@ -1471,7 +1471,7 @@
   },
   {
    "id": "further-discrete",
-   "title": "Decision Maths",
+   "title": "Further Discrete",
    "stage": "developing",
    "status": "",
    "measure": "",
@@ -2309,7 +2309,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-05",
+   "updated": "2026-12-15",
    "sections": [
     {
      "title": "Intention",
@@ -2332,6 +2332,7 @@
         "A sub-tool is the lowest card. It has no sub-tree.",
         "A card has two lists: fixes (something is wrong) and progressions (something new or better).",
         "Every playbook has exactly one card, which holds its fixes and progressions. Per-chapter progress (textbook, exam questions, subtools…) is a green-dot matrix on the Further Discrete and Further Mechanics cards, and each chapter card has its own row of dots.",
+        "The plan has three views, one at a time: **Structure** (the cards, all the way down to sub-tools, with no tasks or bars), **Tasks** (the same tree, cut down to the cards that hold tasks, each task shown at its card's level and labelled Fix or Progression) and **Playbooks** (the playbooks, with umbrellas opening to their parts).",
         "Now is the short list of what we are on this week.",
         "Playbooks hold the rules and routines; cards hold the work.",
         "Nothing is added to a playbook, task or routine without Harry asking or approving."
