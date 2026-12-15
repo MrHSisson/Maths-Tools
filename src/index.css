@@ -52,3 +52,13 @@ html[data-mt-fs] .mt-lesson-bar { display: none; }
 
 /* Book work: a sum is never broken across two lines; the fit shrinks the text until it holds on one. */
 .deck-nowrap, .deck-nowrap .katex-html { white-space: nowrap !important; }
+
+/* ToolShell restyle (Developing-tools mode): the shell's navy becomes indigo, and its primary buttons round. ToolShellCore puts `restyle` on <html> while it is mounted in that mode. */
+html.restyle .bg-blue-900 { background-color: #4f46e5; }
+html.restyle .hover\:bg-blue-800:hover { background-color: #4338ca; }
+html.restyle .border-blue-900 { border-color: #4f46e5; }
+html.restyle .text-blue-900, html.restyle .hover\:text-blue-900:hover { color: #4338ca; }
+html.restyle button.bg-blue-900.rounded-xl { border-radius: 9999px; }
+html.restyle .qo-pill { border-radius: 9999px; }
+html.restyle .ts-q { background-color: #fff !important; border: 0; border-radius: 1rem; box-shadow: 0 0 0 1px #e2e8f0, 0 1px 2px rgba(15,23,42,.06); }
+html.restyle .ts-work { background-color: #f8fafc !important; background-image: radial-gradient(#e2e8f0 1.5px, transparent 1.5px); background-size: 22px 22px; border: 0; border-radius: 1rem; box-shadow: 0 0 0 1px #e2e8f0; }

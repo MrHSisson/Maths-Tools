@@ -46,6 +46,7 @@ import { ShellPartBoundary } from "./components/ShellPartBoundary";
 import { reportShellFault, describeFault } from "./shellDiagnostics";
 import { useVisualiser } from "./useVisualiser";
 import { NarrowShell } from "./components/NarrowShell";
+import { NarrowShellStudio } from "./components/NarrowShellStudio";
 import { WorksheetView } from "./components/WorksheetView";
 import { WorkedExampleView } from "./components/WorkedExampleView";
 import { WhiteboardView } from "./components/WhiteboardView";
@@ -153,7 +154,7 @@ function StatusBarTint({ barId }: { barId: string }) {
     const update = () => {
       const bar = document.getElementById(barId);
       const visible = !!bar && bar.getBoundingClientRect().bottom > 0;
-      meta.setAttribute("content", visible ? "#ffffff" : PAGE_BG);
+      meta.setAttribute("content", visible ? "#1e3a8a" : PAGE_BG);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -190,6 +191,12 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const [mode, setMode] = useState<"whiteboard" | "single" | "worksheet" | "teach" | "depth">(urlInit.mode);
   // Teach decks, lessons and the skill drill-downs are not live: they sit behind Developing-tools mode, like a tool that is not live.
   const devMode = useDevMode();
+  const restyle = devMode;   // the ToolShell restyle (and its own phone layout) is on while Developing-tools mode is on
+  useEffect(() => {
+    if (!restyle) return;
+    document.documentElement.classList.add("restyle");
+    return () => document.documentElement.classList.remove("restyle");
+  }, [restyle]);
   const showTeach = !!(devMode && ((teachingSlides && teachingSlides.length) || (teachingLessons && teachingLessons.length)));
   // Depth (curated diagnose / explain / extend questions) is live for any tool that passes `depthItems`.
   const [depthItemId, setDepthItemId] = useState<string | null>(urlInit.item);
@@ -345,7 +352,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   // It hides once the answer is up, since the answer includes the preview.
   const stagedBtn = (answerShown: boolean) => stagedLabels.length && !answerShown ? (
     <button onClick={() => setPreviewStage(p => (p < stagedLabels.length ? p + 1 : p - 1))}
-      className="mt-1 px-5 py-1.5 rounded-lg font-bold text-sm border-2 border-indigo-600 text-indigo-700 bg-white/70 hover:bg-white flex items-center gap-1.5">
+      className="mt-1 px-5 py-1.5 rounded-lg font-bold text-sm border-2 border-blue-900 text-blue-900 bg-white/70 hover:bg-white flex items-center gap-1.5">
       <Eye size={14} /> {previewStage < stagedLabels.length ? stagedLabels[previewStage] : stagedLabels[stagedLabels.length - 1].replace(/^Show/, "Hide")}
     </button>
   ) : null;
@@ -369,14 +376,14 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   useSyncedDecks(devMode && isMenuOpen);   // decks are not bundled: the menu asks the shared copy when it opens, and re-renders with the result
   const [isInfoOpen, setIsInfoOpen] = useState(false);
-  const [aboutAt, setAboutAt] = useState<string | undefined>(undefined);   // phone: a sub-tool tile opens About straight on that sub-tool
+  const [aboutAt, setAboutAt] = useState<string | undefined>(undefined);   // restyle, phone: a sub-tool tile opens About straight on that sub-tool
   // "About this tool" opens by itself the first time a live tool is opened on this device from a plain address (never from a shared link,
   // a lesson step or a set-up worksheet), then stays out of the way. The address is read at arrival, before the shell writes its own state to it.
-  const narrowRef = useRef(false);   // the sub-tool menu on a phone says what the tool is for, so About does not also pop up there (set where isNarrow is known)
+  const narrowRef = useRef(false);   // restyle: the phone's sub-tool menu says what the tool is for, so About does not also pop up there (set where isNarrow is known)
   const arrivalSearch = useRef(typeof window === "undefined" ? "" : window.location.search);
   useEffect(() => {
     const path = window.location.pathname;
-    if (shouldAutoOpenAbout(path, arrivalSearch.current) && !(Object.keys(config.tools).length > 1 && narrowRef.current)) { markAboutSeen(path); setIsInfoOpen(true); }
+    if (shouldAutoOpenAbout(path, arrivalSearch.current) && !(restyle && Object.keys(config.tools).length > 1 && narrowRef.current)) { markAboutSeen(path); setIsInfoOpen(true); }
   }, []);
   const infoModal = isInfoOpen ? <InfoModal infoSections={infoSections ?? []} title={config.pageTitle} config={config} current={currentTool} openAt={aboutAt} onClose={() => { setIsInfoOpen(false); setAboutAt(undefined); }} /> : null;
   const [lessonsOpen, setLessonsOpen] = useState(false);
@@ -401,7 +408,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   useEffect(() => { if (isPhone && (mode === "whiteboard" || mode === "teach")) setMode("single"); }, [isPhone, mode]);
   const [narrowDrawerOpen, setNarrowDrawerOpen] = useState(false);
   // Phone: a click-through start (topic → mode) before the tool itself; a shared link that already names a setup skips it.
-  const [narrowStarted, setNarrowStarted] = useState(() => Object.keys(config.tools).length < 2 || (typeof window !== "undefined" && /[?&](mode|tool|level)=/.test(window.location.search)));   // phone: a tool with several sub-tools opens on one menu of them (it carries the tool's short description); one with a single sub-tool, or a shared link, opens straight on the question
+  const [narrowStarted, setNarrowStarted] = useState(() => typeof window !== "undefined" && /[?&](mode|tool|level)=/.test(window.location.search));
   const [launchStep, setLaunchStep] = useState<"topic" | "mode">(() => (Object.keys(config.tools).length > 1 ? "topic" : "mode"));
   // Phone Back: the start screens (topic → mode → tool) are React state, so the phone's Back swipe would skip
   // straight past them to the landing page. Mirror the stage into history — one entry per screen — so Back steps
@@ -801,7 +808,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const advancedToggle = (
     <label className="flex items-center gap-2 cursor-pointer">
       <div onClick={() => setWorksheetMode(worksheetMode === "advanced" ? "standard" : "advanced")}
-        className={`w-11 h-6 rounded-full transition-colors relative ${worksheetMode === "advanced" ? "bg-indigo-600" : "bg-gray-300"}`}>
+        className={`w-11 h-6 rounded-full transition-colors relative ${worksheetMode === "advanced" ? "bg-blue-900" : "bg-gray-300"}`}>
         <div className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform ${worksheetMode === "advanced" ? "translate-x-6" : "translate-x-1"}`} />
       </div>
       <span className="text-sm font-bold text-gray-500">Advanced</span>
@@ -831,17 +838,17 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
     }
 
     return (
-      <div className="px-5 py-3">
+      <div className={restyle ? "px-5 py-3" : "px-5 py-4 rounded-2xl border border-slate-200"} style={restyle ? undefined : { backgroundColor: qBg }}>
         <div className="flex flex-wrap items-center justify-between gap-x-2 xl:gap-x-4 gap-y-3 [&_button]:whitespace-nowrap">
           {showLevelToggle && <div className="flex items-center gap-1.5"><DifficultyToggle value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />{levelInfoBtn}</div>}
           {qoEl()}
           <div className="flex gap-2 xl:gap-3 items-center">
             <PinButton keeper={keeperOn} />
-            <button onClick={handleNewQuestion} className="px-4 xl:px-6 py-2 bg-white text-slate-700 rounded-full ring-1 ring-slate-300 shadow-sm font-semibold text-base hover:bg-slate-50 flex items-center gap-2">
+            <button onClick={handleNewQuestion} className={`px-4 xl:px-6 py-2 font-semibold text-base flex items-center gap-2 ${restyle ? "bg-white text-slate-700 rounded-full ring-1 ring-slate-300 shadow-sm hover:bg-slate-50" : "bg-blue-900 text-white rounded-xl hover:bg-blue-800"}`}>
               <RefreshCw size={18} /> New Question
             </button>
             <button onClick={() => mode === "whiteboard" ? setShowWhiteboardAnswer(!showWhiteboardAnswer) : setShowAnswer(!showAnswer)}
-              className="px-4 xl:px-6 py-2 bg-indigo-600 text-white rounded-full shadow shadow-indigo-200 font-semibold text-base hover:bg-indigo-700 flex items-center gap-2">
+              className="px-4 xl:px-6 py-2 bg-blue-900 text-white rounded-xl font-semibold text-base hover:bg-blue-800 flex items-center gap-2">
               <Eye size={18} /> {(mode === "whiteboard" ? showWhiteboardAnswer : showAnswer) ? "Hide Answer" : "Show Answer"}
             </button>
           </div>
@@ -893,7 +900,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const home = homeTarget();
   const renderMenu = (compact: boolean, dots = false) => (
         <div className="relative justify-self-end">
-          <button onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Menu" className={dots ? "flex h-8 w-8 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-200/70 hover:text-slate-900" : compact ? "text-slate-700 hover:bg-slate-100 p-1.5 rounded-lg transition-colors" : "text-slate-700 hover:bg-slate-100 p-2 rounded-lg transition-colors"}>
+          <button onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Menu" className={dots ? "flex h-8 w-8 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-200/70 hover:text-slate-900" : compact ? "text-white hover:bg-blue-800 p-1.5 rounded-lg transition-colors" : "text-white hover:bg-blue-800 p-2 rounded-lg transition-colors"}>
             {isMenuOpen ? <X size={dots ? 18 : compact ? 22 : 28} /> : dots ? <MoreHorizontal size={20} /> : <Menu size={compact ? 22 : 28} />}
           </button>
           {depthSend && (
@@ -912,29 +919,28 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
         </div>
   );
   const renderNavBar = (compact: boolean, title?: string, crumbs?: Array<{ label: string; onClick: () => void }>) => (
-    <div id="tool-nav-bar" className={compact ? "bg-transparent" : "bg-white/90 backdrop-blur border-b border-slate-200"}>
+    <div id="tool-nav-bar" className="bg-blue-900 shadow-lg">
       <StatusBarTint barId="tool-nav-bar" />
-      <div className={compact ? "px-2 py-1.5 flex justify-between items-center gap-2" : "max-w-6xl mx-auto px-8 py-2.5 grid grid-cols-[1fr_auto_1fr] items-center"}>
-        <button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} className={compact ? "flex items-center gap-1.5 text-slate-700 hover:bg-slate-100 px-2.5 py-1.5 rounded-lg transition-colors" : "justify-self-start flex items-center gap-2 text-slate-700 hover:bg-slate-100 px-3 py-1.5 rounded-full transition-colors"}>
+      <div className={compact ? "px-2 py-1.5 flex justify-between items-center gap-2" : "max-w-6xl mx-auto px-8 py-4 flex justify-between items-center"}>
+        <button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} className={compact ? "flex items-center gap-1.5 text-white hover:bg-blue-800 px-2.5 py-1.5 rounded-lg transition-colors" : "flex items-center gap-2 text-white hover:bg-blue-800 px-4 py-2 rounded-lg transition-colors"}>
           {home.hub ? <ChevronLeft size={compact ? 20 : 24} /> : <Home size={compact ? 20 : 24} />}{!compact && <span className="font-semibold text-lg">{home.label}</span>}
         </button>
         {compact && title && (
           <div className="flex-1 min-w-0 text-center leading-tight">
-            <div className="text-slate-900 font-semibold text-[15px] truncate">{title}</div>
+            <div className="text-white font-semibold text-[15px] truncate">{title}</div>
             {crumbs && crumbs.length > 0 && (
               // a breadcrumb back to the start screens: each part reopens the step where it was chosen
-              <div className="flex items-center justify-center gap-1 text-[12px] text-slate-500 whitespace-nowrap overflow-hidden">
+              <div className="flex items-center justify-center gap-1 text-[12px] text-blue-200 whitespace-nowrap overflow-hidden">
                 {crumbs.map((c, i) => (
                   <span key={c.label + i} className="flex items-center gap-1 min-w-0">
-                    {i > 0 && <span className="text-slate-300">›</span>}
-                    <button onClick={c.onClick} className="underline decoration-slate-300 underline-offset-2 truncate active:text-slate-900">{c.label}</button>
+                    {i > 0 && <span className="text-blue-400">›</span>}
+                    <button onClick={c.onClick} className="underline decoration-blue-400/60 underline-offset-2 truncate active:text-white">{c.label}</button>
                   </span>
                 ))}
               </div>
             )}
           </div>
         )}
-        {!compact && <h1 className="text-base font-semibold tracking-tight text-slate-900">{config.pageTitle}</h1>}
         {renderMenu(compact)}
       </div>
     </div>
@@ -945,8 +951,10 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   // Built entirely from state/handlers already defined above, so it works for
   // every tool with zero per-tool code (diagram tools' questionRenderer /
   // answerRenderer overrides are respected exactly as in the desktop paths).
+  // the restyled phone layout is a second component (NarrowShellStudio); it takes a superset of the props the original NarrowShell does
+  const Narrow = (restyle ? NarrowShellStudio : NarrowShell) as typeof NarrowShellStudio;
   const renderNarrowShell = () => (
-    screen("Phone layout", <NarrowShell
+    screen("Phone layout", <Narrow
       config={config} infoSections={infoSections} toolKeys={toolKeys} currentTool={currentTool} questionRenderer={questionRenderer} answerRenderer={answerRenderer} layout={layout} isTablet={isTablet} qBg={qBg} renderNavBar={renderNavBar} renderMenu={renderMenu} onOpenAbout={(sub) => { setAboutAt(sub); setIsInfoOpen(true); }} currentQuestion={currentQuestion} renderWorkedExample={renderWorkedExample} getToolSettings={getToolSettings} getInstruction={getInstruction} getQOSnapshot={getQOSnapshot} keeperOn={keeperOn}
       nav={{ mode, setMode, narrowStarted, setNarrowStarted, launchStep, setLaunchStep, narrowDrawerOpen, setNarrowDrawerOpen, infoModal, openSkillId, setOpenSkillId, levelInfoDialog }}
       levels={{ difficulty, toolLevels, showLevelToggle, levelInfoBtn, setDifficultyGuarded, selectTool }}
@@ -961,12 +969,13 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const faultNote = generationFault && (
     <div role="alert" className="fixed inset-x-3 top-3 z-[300] mx-auto flex max-w-xl items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-slate-800 shadow-lift">
       <span className="min-w-0 flex-1 break-words"><b className="font-semibold">That did not work.</b> Your question is unchanged. <span className="font-mono text-xs text-slate-500">{generationFault}</span></span>
-      <button onClick={() => setGenerationFault(null)} className="shrink-0 font-semibold text-indigo-700">Dismiss</button>
+      <button onClick={() => setGenerationFault(null)} className="shrink-0 font-semibold text-blue-900">Dismiss</button>
     </div>
   );
 
   if (isNarrow && !(isTablet && narrowStarted && (mode === "whiteboard" || mode === "teach"))) return <>{faultNote}{renderNarrowShell()}</>;
 
+  if (restyle) {
   // the one slim row at the top of the stage: Home and the title, the question type (a dropdown), the mode, the menu. No bar above it.
   const topRow = (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -1046,6 +1055,105 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
                 {renderControlBar()}
               </div>
               <div>
+                {mode === "whiteboard" && renderWhiteboard()}
+                {mode === "single" && renderWorkedExample()}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+  }
+
+  return (
+    <div>
+      {faultNote}
+      {renderNavBar(false)}
+      {infoModal}{levelInfoDialog}
+      {openSkillId && <SkillOverlay skillId={openSkillId} onClose={() => setOpenSkillId(null)} />}
+      <div className={inLessonDeck ? "min-h-screen px-8 pt-3 pb-4" : "min-h-screen p-8"} style={{ backgroundColor: PAGE_BG }}>
+        <div className={inLessonDeck ? "mx-auto" : "max-w-6xl mx-auto"}>
+          {!inLessonDeck && <div>
+            <h1 className="text-3xl font-semibold tracking-tight text-center mb-6" style={{ color: "#0f172a" }}>{config.pageTitle}</h1>
+            {toolKeys.length > 1 && mode !== "teach" && (
+              <>
+                <div className="flex flex-col items-center gap-2.5 mb-6">
+                  {(() => {
+                    const rowSizes = defaults.toolTabRows ?? [toolKeys.length];
+                    const rows: string[][] = [];
+                    let idx = 0;
+                    for (const size of rowSizes) { rows.push(toolKeys.slice(idx, idx + size)); idx += size; }
+                    if (idx < toolKeys.length) rows.push(toolKeys.slice(idx));
+                    return rows.map((row, ri) => (
+                      <div key={ri} className="flex flex-wrap justify-center gap-2.5">
+                        {row.map(k => (
+                          <button key={k} onClick={() => { selectTool(k); }}
+                            className={`px-5 py-2 rounded-full font-semibold text-[15px] transition-colors ${currentTool === k ? "bg-blue-900 border border-blue-900 text-white shadow-sm" : "bg-white border border-slate-300 text-slate-800 shadow-sm hover:bg-slate-50 hover:border-slate-400"}`}>
+                            {config.tools[k].name}
+                          </button>
+                        ))}
+                      </div>
+                    ));
+                  })()}
+                </div>
+              </>
+            )}
+            <div className="flex justify-center gap-7 mb-6 border-b border-slate-300">
+              {([...(["whiteboard", "single", "worksheet"] as const), ...(showTeach && teachingSlides && teachingSlides.length ? (["teach"] as const) : []), ...(showDepth ? (["depth"] as const) : [])] as const)
+                .map(m => {
+                  const label = m === "whiteboard" ? "Whiteboard" : m === "single" ? "Worked Example" : m === "teach" ? "Teach" : m === "depth" ? "Depth" : "Worksheet";
+                  return (
+                    <button key={m} onClick={() => { setMode(m); setNarrowStarted(true); setPresenterMode(false); setWbFullscreen(false); setWeFullscreen(false); setWsFullscreen(false); }}
+                      className={`pb-3 -mb-px text-base font-semibold border-b-2 transition-colors ${mode === m ? "border-blue-900 text-blue-900" : "border-transparent text-slate-600 hover:text-slate-900"}`}>
+                      {label}
+                    </button>
+                  );
+                })}
+            </div>
+          </div>}
+
+          {mode === "worksheet" && (
+            worksheetMode === "advanced"
+              ? screen("Advanced worksheet builder", <WorksheetBuilder
+                  config={config}
+                  generateQuestion={generateQuestion}
+                  questionRenderer={questionRenderer}
+                  customPrintHandler={customPrintHandler}
+                  hideFontControls={hideFontControls}
+                  initialTool={currentTool}
+                  headerSlot={advancedToggle}
+                />)
+              : <>
+                  {renderControlBar()}
+                  <div ref={worksheetWrapRef}>{renderWorksheet()}</div>
+                </>
+          )}
+          {mode === "teach" && showTeach && (
+            screen("Teach deck", <TeachingDeck slides={teachingSlides} lessons={teachingLessons} tool={currentTool} onHandoff={onHandoff} initialLesson={new URLSearchParams(window.location.search).get("deck") ?? undefined} onFinish={lessonControls?.active ? () => lessonControls.go(1) : undefined} onBack={lessonControls?.active ? lessonControls.overview : undefined} />)
+          )}
+          {mode === "depth" && lessonDepthItem && lessonControls?.active && (
+            <div>
+              <button onClick={lessonControls.overview} className="mb-3 inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-slate-900">← Lesson</button>
+              <SlideDeck key={lessonDepthItem.id} slides={[{ kind: "depth", category: "concept", title: lessonDepthItem.title, item: lessonDepthItem }]} color="#1e3a8a" onDone={() => lessonControls.go(1)} doneLabel="Next step ▸" chromeRem={LESSON_CHROME_REM} />
+            </div>
+          )}
+          {mode === "depth" && showDepth && !lessonDepthItem && (
+            <div className="flex flex-col gap-6">
+              <div className="rounded-2xl border border-slate-300 shadow-card bg-white p-4 flex flex-wrap items-center justify-center gap-4">
+                <div className="flex items-center gap-1.5"><DifficultyToggle value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />{levelInfoBtn}</div>
+                {/* the same Question Options as every other mode: they decide which Depth questions are possible */}
+                {Object.keys(depthOptionInfo).length > 0 && qoEl()}
+              </div>
+              {screen("Depth", <DepthMode onEditInDeck={devMode && !phoneDevice ? setDepthSend : undefined} items={toolDepthItems} level={difficulty} onLevelChange={l => setDifficultyGuarded(l)} itemId={depthItemId} onItemChange={setDepthItemId} optionInfo={depthOptionInfo} activeOptions={depthActiveOptions} />)}
+            </div>
+          )}
+          {mode !== "worksheet" && mode !== "teach" && mode !== "depth" && (
+            <div className="flex flex-col gap-6">
+              <div className="rounded-2xl border border-slate-300 shadow-card flex-shrink-0">
+                {renderControlBar()}
+              </div>
+              <div className="rounded-2xl border border-slate-300 shadow-card overflow-hidden">
                 {mode === "whiteboard" && renderWhiteboard()}
                 {mode === "single" && renderWorkedExample()}
               </div>

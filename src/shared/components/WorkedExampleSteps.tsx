@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, type ReactNode } from "react";
-import { useSwapSides } from "../layoutMode";
+import { useLayoutMode, useSwapSides } from "../layoutMode";
+import { useRestyle } from "../useRestyle";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { WorkingStep, QOSnapshot } from "../types";
 import { getStepBg } from "../colors";
@@ -172,6 +173,9 @@ export const WorkedExampleSteps = ({
   stepThroughEnabled, onOpenSkill, resetKey, layout = "single", hideAnswerStep = false, compact = false, fullscreen = false,
 }: WorkedExampleStepsProps) => {
   const swapSides = useSwapSides();   // picture on the left, steps on the right
+  const restyle = useRestyle();   // the restyle: every step a flat row on a numbered line, and the phone's own Back / Next controls
+  const accent = restyle ? "#4f46e5" : "#1e3a8a", accentRgb = restyle ? "79,70,229" : "30,58,138";
+  const tabletBars = useLayoutMode().tablet;   // on a tablet the fixed stepper keeps to the same column as the page's bottom bar
   const big = fullscreen && !compact;
   const [steppedMode, setSteppedMode] = useState(true);
   const [stepIdx, setStepIdx] = useState(0);
@@ -345,8 +349,7 @@ export const WorkedExampleSteps = ({
   /** Split with caption-only lines on a timeline (vs `keepWorking`: ordinary step cards beside the picture). */
   const captions = evolve && !keepWorking;
   /** Either split flavour: steps are flat rows on a numbered spine (no backing cards), with the answer as a green "A" line. */
-  // Every worked example reads this way now: flat rows on a numbered line, no boxed card per step
-  const timeline = true;
+  const timeline = restyle || evolve;
   /** The visual to show when `idx` is the current step: the nearest visual step at or before it. */
   const visualFor = (idx: number): JSX.Element | null => {
     for (let i = Math.min(idx, totalSteps - 1); i >= 0; i--) {
@@ -359,8 +362,8 @@ export const WorkedExampleSteps = ({
     const vis = evolve ? visualFor(idx) : null;
     // phone: the working lives in its own closed, bordered box that scrolls inside itself (no fade, no page scroll)
     const phoneList = (
-      <div className="relative min-h-[8rem] flex-1">
-        <div ref={listRef} className="thin-scroll absolute inset-0 overflow-y-auto py-1">{list}</div>
+      <div className={`relative min-h-[8rem] flex-1 ${restyle ? "" : "rounded-2xl border border-slate-200 bg-slate-50/70"}`}>
+        <div ref={listRef} className={`thin-scroll absolute inset-0 overflow-y-auto ${restyle ? "py-1" : "p-2.5"}`}>{list}</div>
       </div>
     );
     if (compact && !fullscreen) {
@@ -418,7 +421,7 @@ export const WorkedExampleSteps = ({
       <div key={i} className="flex items-start gap-3 py-2" style={{ opacity: state === "past" ? 0.5 : 1, transition: "opacity 0.3s ease" }}>
         <span
           className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold"
-          style={{ background: on ? "#4f46e5" : "#fff", color: on ? "#fff" : "#475569", border: on ? "2px solid #4f46e5" : "2px solid #cbd5e1", boxShadow: on ? "0 0 0 4px rgba(79,70,229,0.15)" : "none" }}
+          style={{ background: on ? accent : "#fff", color: on ? "#fff" : "#475569", border: on ? `2px solid ${accent}` : "2px solid #cbd5e1", boxShadow: on ? `0 0 0 4px rgba(${accentRgb},0.15)` : "none" }}
         >{i + 1}</span>
         <p className={compact ? "text-base leading-snug pt-1" : big ? "text-xl leading-snug pt-0.5" : "text-xl leading-snug pt-0.5"} style={{ color: on ? "#0f172a" : "#334155", fontWeight: on ? 600 : 400 }}>{s.plain}</p>
       </div>
@@ -432,13 +435,13 @@ export const WorkedExampleSteps = ({
     const custom = stepRenderer ? stepRenderer(s, qoSnapshot, reveal) : null;
     const text = compact ? "text-base leading-snug" : "text-xl leading-snug";
     const maths = compact ? "text-2xl" : "text-3xl";
-    const dotBg = isAnswer ? "#16a34a" : on ? "#4f46e5" : "#fff";
-    const dotBorder = isAnswer ? "#16a34a" : on ? "#4f46e5" : "#cbd5e1";
+    const dotBg = isAnswer ? "#16a34a" : on ? accent : "#fff";
+    const dotBorder = isAnswer ? "#16a34a" : on ? "#1e3a8a" : "#cbd5e1";
     return (
       <div key={i} className="flex items-start gap-3 py-2" style={{ opacity: state === "past" ? 0.5 : 1, transition: "opacity 0.3s ease" }}>
         <span
           className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold"
-          style={{ background: dotBg, color: on || isAnswer ? "#fff" : "#475569", border: `2px solid ${dotBorder}`, boxShadow: on ? `0 0 0 4px ${isAnswer ? "rgba(22,163,74,0.15)" : "rgba(79,70,229,0.15)"}` : "none" }}
+          style={{ background: dotBg, color: on || isAnswer ? "#fff" : "#475569", border: `2px solid ${dotBorder}`, boxShadow: on ? `0 0 0 4px ${isAnswer ? "rgba(22,163,74,0.15)" : `rgba(${accentRgb},0.15)`}` : "none" }}
         >{i + 1}</span>
         <div className="min-w-0 flex-1 pt-0.5" style={{ color: "#0f172a" }}>
           {custom ?? (s.type === "tStep"
@@ -584,7 +587,7 @@ export const WorkedExampleSteps = ({
   );
 
   if (stepped) {
-    const navRow = compact ? (
+    const navRow = compact && restyle ? (
       // phone: Back, where you are, Next — the same three controls as the Decision tools' working page
       <div className="flex items-center justify-between gap-3">
         <button disabled={!canPrev} onClick={() => canPrev && (captureFooterTop(), goPrevBeat())} aria-label="Previous step" className="h-10 rounded-full px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 disabled:opacity-30">‹ Back</button>
@@ -596,12 +599,28 @@ export const WorkedExampleSteps = ({
         <button style={navArrowStyle(canPrev)} title="Previous step" aria-label="Previous step" onClick={() => canPrev && (captureFooterTop(), goPrevBeat())}>
           <ChevronLeft size={24} />
         </button>
+        {compact ? (
+          // phone dock: label + toggle over a thin progress track, flanked by the two arrows (same columns as the action bar below)
+          <div className="flex flex-1 min-w-0 flex-col items-center gap-1.5 px-3">
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-semibold text-slate-600 whitespace-nowrap">{atAnswer ? "Answer" : `Step ${stepIdx + 1} of ${totalSteps}`}</span>
+              {steppedToggle}
+            </div>
+            <div className="flex w-full gap-1">
+              {Array.from({ length: hideAnswerStep ? totalSteps : totalSteps + 1 }, (_, i) => (
+                <button key={i} aria-label={i === totalSteps ? "Answer" : `Step ${i + 1}`} onClick={() => { captureFooterTop(); jumpToStep(i); }}
+                  className="h-1.5 flex-1 rounded-full" style={{ background: i <= (atAnswer ? totalSteps : stepIdx) ? "#1e3a8a" : "#e2e8f0" }} />
+              ))}
+            </div>
+          </div>
+        ) : (
         <div className="flex items-center gap-3">
           <span className={`${big ? "text-lg" : "text-sm"} font-bold text-gray-500`}>
             {atAnswer ? "Answer" : `Step ${stepIdx + 1} of ${totalSteps}`}
           </span>
           {steppedToggle}
         </div>
+        )}
         <button style={navArrowStyle(canNext && !atAnswer)} title="Next step" aria-label="Next step" onClick={() => canNext && !atAnswer && (captureFooterTop(), goNextBeat())}>
           <ChevronRight size={24} />
         </button>
@@ -639,7 +658,7 @@ export const WorkedExampleSteps = ({
             </div>, totalSteps - 1));
       const footer = (
         <>
-                <div ref={footerRef} className={compact ? "flex-none px-3 pt-2 pb-2 bg-white border-t border-slate-200" : "pt-4 mt-4 border-t"} style={compact ? undefined : { borderColor: "rgba(0,0,0,0.08)" }}>
+                <div ref={footerRef} className={compact ? (restyle ? "flex-none px-3 pt-2 pb-2 bg-white border-t border-slate-200" : "fixed inset-x-0 z-30 px-3 pt-2 pb-1 bg-white border-t border-slate-200") : "pt-4 mt-4 border-t"} style={compact && restyle ? undefined : compact ? { bottom: "calc(4.1rem + env(safe-area-inset-bottom))", ...(tabletBars ? { paddingLeft: "max(0.75rem, calc((100vw - 56rem) / 2))", paddingRight: "max(0.75rem, calc((100vw - 56rem) / 2))" } : {}) } : { borderColor: "rgba(0,0,0,0.08)" }}>
           {navRow}
           {!compact && <div className="mt-3">{dotStrip}</div>}
         </div>
@@ -656,7 +675,7 @@ export const WorkedExampleSteps = ({
           </div>
         );
       }
-      return compact ? <div className="flex h-full min-h-0 flex-col"><div className="min-h-0 flex-1 overflow-y-auto">{body}</div>{footer}</div> : <div className="p-1">{body}{footer}</div>;
+      return compact ? <div className="flex h-full min-h-0 flex-col">{restyle ? <div className="min-h-0 flex-1 overflow-y-auto">{body}</div> : body}{footer}</div> : <div className="p-1">{body}{footer}</div>;
     }
 
     const single = (

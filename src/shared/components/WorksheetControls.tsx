@@ -83,7 +83,7 @@ export function WorksheetControls(props: WorksheetControlsProps) {
           {qoEl(isDifferentiated)}
           {showLevelToggle && (() => { const diffDisabled = availableLevels.length < 2; return (
             <button onClick={toggleDiffMode}
-              className={`px-6 py-2 rounded-xl font-bold text-base shadow-sm border-2 transition-colors ${diffDisabled ? "bg-gray-100 text-gray-300 border-gray-200 cursor-not-allowed" : diffToggle ? "bg-indigo-600 text-white border-indigo-600" : "bg-white text-gray-600 border-gray-300 hover:border-indigo-600 hover:text-indigo-700"}`}>
+              className={`px-6 py-2 rounded-xl font-bold text-base shadow-sm border-2 transition-colors ${diffDisabled ? "bg-gray-100 text-gray-300 border-gray-200 cursor-not-allowed" : diffToggle ? "bg-blue-900 text-white border-blue-900" : "bg-white text-gray-600 border-gray-300 hover:border-blue-900 hover:text-blue-900"}`}>
               Differentiated
             </button>
           ); })()}
@@ -113,7 +113,7 @@ export function WorksheetControls(props: WorksheetControlsProps) {
             <label className="text-base font-semibold text-gray-700">Settings:</label>
             <div className="relative">
             <button onClick={() => setWsSettingsOpen(o => !o)}
-              className={`px-4 py-2 rounded-lg font-semibold text-base border-2 transition-colors flex items-center gap-2 ${wsSettingsOpen ? "bg-indigo-600 text-white border-indigo-600" : "bg-white text-gray-600 border-gray-300 hover:border-indigo-600 hover:text-indigo-700"}`}>
+              className={`px-4 py-2 rounded-lg font-semibold text-base border-2 transition-colors flex items-center gap-2 ${wsSettingsOpen ? "bg-blue-900 text-white border-blue-900" : "bg-white text-gray-600 border-gray-300 hover:border-blue-900 hover:text-blue-900"}`}>
               <SlidersHorizontal size={18} /> <ChevronDown size={16} className={`transition-transform ${wsSettingsOpen ? "rotate-180" : ""}`} />
             </button>
             {wsSettingsOpen && (
@@ -123,18 +123,18 @@ export function WorksheetControls(props: WorksheetControlsProps) {
                   <div className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Layout</div>
                   <div className="flex rounded-lg border border-slate-200 overflow-hidden mb-4">
                     <button onClick={() => setWorksheetLayout("grid")}
-                      className={`flex-1 px-4 py-2 text-sm font-bold transition-colors ${worksheetLayout === "grid" ? "bg-indigo-600 text-white" : "bg-white text-gray-500 hover:bg-gray-50"}`}>
+                      className={`flex-1 px-4 py-2 text-sm font-bold transition-colors ${worksheetLayout === "grid" ? "bg-blue-900 text-white" : "bg-white text-gray-500 hover:bg-gray-50"}`}>
                       Worksheet
                     </button>
                     <button onClick={() => setWorksheetLayout("list")}
-                      className={`flex-1 px-4 py-2 text-sm font-bold transition-colors ${worksheetLayout === "list" ? "bg-indigo-600 text-white" : "bg-white text-gray-500 hover:bg-gray-50"}`}>
+                      className={`flex-1 px-4 py-2 text-sm font-bold transition-colors ${worksheetLayout === "list" ? "bg-blue-900 text-white" : "bg-white text-gray-500 hover:bg-gray-50"}`}>
                       Textbook
                     </button>
                   </div>
                   <label className={`flex items-center justify-between gap-3 ${bordersDisabled ? "opacity-40 cursor-not-allowed" : "cursor-pointer"}`}>
                     <span className="text-sm font-semibold text-gray-600">Borders</span>
                     <div onClick={() => { if (!bordersDisabled) setWorksheetBorders(!worksheetBorders); }}
-                      className={`w-9 h-5 rounded-full transition-colors relative flex-shrink-0 ${worksheetBorders && !bordersDisabled ? "bg-indigo-600" : "bg-gray-300"}`}>
+                      className={`w-9 h-5 rounded-full transition-colors relative flex-shrink-0 ${worksheetBorders && !bordersDisabled ? "bg-blue-900" : "bg-gray-300"}`}>
                       <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${worksheetBorders ? "translate-x-4" : "translate-x-0.5"}`} />
                     </div>
                   </label>
@@ -142,7 +142,7 @@ export function WorksheetControls(props: WorksheetControlsProps) {
                     <label className="flex items-center justify-between gap-3 cursor-pointer mt-3">
                       <span className="text-sm font-semibold text-gray-600">Condensed wording</span>
                       <div onClick={() => setCondensedWording(!condensedWording)}
-                        className={`w-9 h-5 rounded-full transition-colors relative flex-shrink-0 ${condensedWording ? "bg-indigo-600" : "bg-gray-300"}`}>
+                        className={`w-9 h-5 rounded-full transition-colors relative flex-shrink-0 ${condensedWording ? "bg-blue-900" : "bg-gray-300"}`}>
                         <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${condensedWording ? "translate-x-4" : "translate-x-0.5"}`} />
                       </div>
                     </label>
@@ -151,7 +151,7 @@ export function WorksheetControls(props: WorksheetControlsProps) {
                     <label className="flex items-center justify-between gap-3 cursor-pointer mt-3">
                       <span className="text-sm font-semibold text-gray-600">Say the prompt once</span>
                       <div onClick={() => setHideRepeatedText(!hideRepeatedText)}
-                        className={`w-9 h-5 rounded-full transition-colors relative flex-shrink-0 ${hideRepeatedText ? "bg-indigo-600" : "bg-gray-300"}`}>
+                        className={`w-9 h-5 rounded-full transition-colors relative flex-shrink-0 ${hideRepeatedText ? "bg-blue-900" : "bg-gray-300"}`}>
                         <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${hideRepeatedText ? "translate-x-4" : "translate-x-0.5"}`} />
                       </div>
                     </label>
@@ -160,7 +160,7 @@ export function WorksheetControls(props: WorksheetControlsProps) {
                     <label className="flex items-center justify-between gap-3 cursor-pointer mt-3">
                       <span className="text-sm font-semibold text-gray-600">Smart Progressor</span>
                       <div onClick={() => setSmartProgressorEnabled(!smartProgressorEnabled)}
-                        className={`w-9 h-5 rounded-full transition-colors relative flex-shrink-0 ${smartProgressorEnabled ? "bg-indigo-600" : "bg-gray-300"}`}>
+                        className={`w-9 h-5 rounded-full transition-colors relative flex-shrink-0 ${smartProgressorEnabled ? "bg-blue-900" : "bg-gray-300"}`}>
                         <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${smartProgressorEnabled ? "translate-x-4" : "translate-x-0.5"}`} />
                       </div>
                     </label>
@@ -180,7 +180,7 @@ export function WorksheetControls(props: WorksheetControlsProps) {
                       <label className="flex items-center justify-between gap-3 cursor-pointer mt-3">
                         <span className="text-sm font-semibold text-gray-600">Colour levels</span>
                         <div onClick={() => setDiffColorLevels(!diffColorLevels)}
-                          className={`w-9 h-5 rounded-full transition-colors relative flex-shrink-0 ${diffColorLevels ? "bg-indigo-600" : "bg-gray-300"}`}>
+                          className={`w-9 h-5 rounded-full transition-colors relative flex-shrink-0 ${diffColorLevels ? "bg-blue-900" : "bg-gray-300"}`}>
                           <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${diffColorLevels ? "translate-x-4" : "translate-x-0.5"}`} />
                         </div>
                       </label>
@@ -195,12 +195,12 @@ export function WorksheetControls(props: WorksheetControlsProps) {
 
         {/* Row 3: actions — generate · answers · print */}
         <div className="flex justify-center items-center gap-4 flex-wrap">
-          <button onClick={handleGenerateWorksheet} className="px-6 py-2 bg-indigo-600 text-white rounded-full shadow shadow-indigo-200 font-semibold text-base hover:bg-indigo-700 flex items-center gap-2">
+          <button onClick={handleGenerateWorksheet} className="px-6 py-2 bg-blue-900 text-white rounded-xl font-semibold text-base hover:bg-blue-800 flex items-center gap-2">
             <RefreshCw size={18} /> Generate
           </button>
           {worksheet.length > 0 && (
             <>
-              <button onClick={() => setShowWorksheetAnswers(!showWorksheetAnswers)} className="px-6 py-2 bg-indigo-600 text-white rounded-full shadow shadow-indigo-200 font-semibold text-base hover:bg-indigo-700 flex items-center gap-2">
+              <button onClick={() => setShowWorksheetAnswers(!showWorksheetAnswers)} className="px-6 py-2 bg-blue-900 text-white rounded-xl font-semibold text-base hover:bg-blue-800 flex items-center gap-2">
                 <Eye size={18} /> {showWorksheetAnswers ? "Hide Answers" : "Show Answers"}
               </button>
               <PrintSplitButton

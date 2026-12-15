@@ -26,7 +26,7 @@ export const usePopover = () => {
 const PopoverButton = ({ open, onClick }: { open: boolean; onClick: () => void }) => (
   <button
     onClick={onClick}
-    className={`px-4 py-2 whitespace-nowrap rounded-full border font-semibold text-base transition-colors flex items-center gap-2 ${open ? "bg-indigo-600 border-indigo-600 text-white" : "bg-white border-slate-300 text-slate-600 hover:border-indigo-600 hover:text-indigo-700"}`}
+    className={`qo-pill px-4 py-2 whitespace-nowrap rounded-xl border font-semibold text-base transition-colors flex items-center gap-2 ${open ? "bg-blue-900 border-blue-900 text-white" : "bg-white border-slate-200 text-slate-600 hover:border-blue-900 hover:text-blue-900"}`}
   >
     Question Options{" "}
     <ChevronDown size={18} style={{ transition: "transform 0.2s", transform: open ? "rotate(180deg)" : "rotate(0)" }} />
@@ -37,7 +37,7 @@ export const TogglePill = ({ checked, onChange, label }: { checked: boolean; onC
   <label className="flex items-center gap-3 cursor-pointer py-1">
     <div
       onClick={() => onChange(!checked)}
-      className={`w-12 h-6 rounded-full transition-colors relative flex-shrink-0 cursor-pointer ${checked ? "bg-indigo-600" : "bg-gray-300"}`}
+      className={`w-12 h-6 rounded-full transition-colors relative flex-shrink-0 cursor-pointer ${checked ? "bg-blue-900" : "bg-gray-300"}`}
     >
       <div className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform ${checked ? "translate-x-7" : "translate-x-1"}`} />
     </div>
@@ -87,7 +87,7 @@ export const QOTabs = ({ tabs, active, onPick, center }: { tabs: QOTab[]; active
     <div role="tablist" aria-label="Option groups" className={`flex flex-wrap gap-1.5 ${center ? "justify-center" : ""}`}>
       {tabs.map(t => (
         <button key={t} type="button" role="tab" aria-selected={t === active} onClick={() => onPick(t)}
-          className={`rounded-full px-3 py-1 text-sm font-semibold transition-colors ${t === active ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}>
+          className={`rounded-full px-3 py-1 text-sm font-semibold transition-colors ${t === active ? "bg-blue-900 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}>
           {TAB_LABEL[t]}
         </button>
       ))}
@@ -129,7 +129,7 @@ export const OptionGrid = ({
           style={{ flexBasis: `calc((100% - ${(cols - 1) * GRID_GAP}px) / ${cols})`, maxWidth: `calc((100% - ${(cols - 1) * GRID_GAP}px) / ${cols})` }}
           className={`min-w-0 grow-0 px-3 py-2 rounded-lg border text-sm font-semibold leading-snug text-center !whitespace-normal transition-colors ${
             it.disabled ? "bg-gray-50 border-gray-200 text-gray-300 line-through cursor-not-allowed"
-            : it.active ? "bg-indigo-600 border-indigo-600 text-white" : "bg-white border-slate-300 text-gray-700 hover:bg-gray-50"}`}
+            : it.active ? "bg-blue-900 border-blue-900 text-white" : "bg-white border-slate-300 text-gray-700 hover:bg-gray-50"}`}
         >
           {it.label}
           {it.sub && <span className={`block text-xs font-normal mt-0.5 ${it.active ? "text-blue-100" : "text-gray-500"}`}>{it.sub}</span>}
@@ -195,7 +195,7 @@ const RangeBar = ({ multiSelect, values, onChange }: {
         if (d) { e.preventDefault(); move(which, i + d); }
       }}
       style={{ left: pct(i) }}
-      className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-indigo-600 border-2 border-white shadow-card cursor-grab active:cursor-grabbing focus:outline-none focus:ring-2 focus:ring-blue-400" />
+      className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-blue-900 border-2 border-white shadow-card cursor-grab active:cursor-grabbing focus:outline-none focus:ring-2 focus:ring-blue-400" />
   );
   return (
     <div className="flex flex-col gap-2">
@@ -211,9 +211,9 @@ const RangeBar = ({ multiSelect, values, onChange }: {
           onPointerMove={e => { if (drag.current) move(drag.current, idxAt(e.clientX)); }}
           onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
           <div className="absolute top-1/2 -translate-y-1/2 h-1 w-full rounded bg-slate-200" />
-          <div className="absolute top-1/2 -translate-y-1/2 h-1 rounded bg-indigo-600" style={{ left: pct(lo), width: `${((hi - lo) / (n - 1)) * 100}%` }} />
+          <div className="absolute top-1/2 -translate-y-1/2 h-1 rounded bg-blue-900" style={{ left: pct(lo), width: `${((hi - lo) / (n - 1)) * 100}%` }} />
           {opts.map((o, i) => (
-            <div key={o.value} className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full ${i >= lo && i <= hi ? "bg-indigo-600" : "bg-slate-400"}`} style={{ left: pct(i) }} />
+            <div key={o.value} className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full ${i >= lo && i <= hi ? "bg-blue-900" : "bg-slate-400"}`} style={{ left: pct(i) }} />
           ))}
           {handle("lo", lo)}{handle("hi", hi)}
         </div>
@@ -295,7 +295,7 @@ export const VariablesSection = ({
       <label key={v.key} className="flex items-center gap-3 cursor-pointer py-1">
         <div
           onClick={() => onChange(v.key, !values[v.key])}
-          className={`w-12 h-6 rounded-full transition-colors relative flex-shrink-0 ${values[v.key] ? "bg-indigo-600" : "bg-gray-300"}`}
+          className={`w-12 h-6 rounded-full transition-colors relative flex-shrink-0 ${values[v.key] ? "bg-blue-900" : "bg-gray-300"}`}
         >
           <div className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform ${values[v.key] ? "translate-x-7" : "translate-x-1"}`} />
         </div>

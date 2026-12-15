@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { ArrowLeftRight, ChevronLeft, ChevronDown, GitFork, Pin, X } from "lucide-react";
 import type { QuestionKeeperMenu } from "../questionKeeper";
 import { setSwapSides, useSwapSides, useLayoutMode } from "../layoutMode";
+import { useRestyle } from "../useRestyle";
 import { useDevMode } from "../../devMode";
 import { openProjectPlan } from "../../projectPlan/openPlan";
 
@@ -34,7 +35,8 @@ export const MenuDropdown = ({
   keeper?: QuestionKeeperMenu;
 }) => {
   const swapped = useSwapSides();
-  const isPhone = useLayoutMode().phone;   // a phone has one column: no side to swap, and each sub-tool tile carries its own details
+  const phoneLayout = useLayoutMode().phone, restyle = useRestyle();
+  const isPhone = phoneLayout && restyle;   // restyle: a phone has one column (no side to swap) and each sub-tool tile carries its own details
   const devMode = useDevMode();
   const [copied, setCopied] = useState(false);
   const [keptOpen, setKeptOpen] = useState(false);   // the recent / pinned questions pop out beside the menu (below it on a phone)
@@ -90,7 +92,7 @@ export const MenuDropdown = ({
             <ArrowLeftRight size={16} className="text-gray-400 flex-shrink-0" />
             Swap Sides
           </span>
-          <span className={`text-xs font-semibold ${swapped ? "text-indigo-700" : "text-gray-400"}`}>{swapped ? "On" : "Off"}</span>
+          <span className={`text-xs font-semibold ${swapped ? "text-blue-900" : "text-gray-400"}`}>{swapped ? "On" : "Off"}</span>
         </button>}
         {printables && printables.length > 0 && (<>
           <div className="border-t border-gray-100 my-1" />
@@ -135,7 +137,7 @@ export const MenuDropdown = ({
                   </div>
                 ))}
                 <button onClick={keeper.onPin} disabled={!keeper.canPin}
-                  className="w-full flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-indigo-700 hover:bg-gray-100 sm:hover:bg-gray-50 transition-colors disabled:text-gray-400 disabled:hover:bg-transparent">
+                  className="w-full flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-blue-900 hover:bg-gray-100 sm:hover:bg-gray-50 transition-colors disabled:text-gray-400 disabled:hover:bg-transparent">
                   <Pin size={15} className="shrink-0" />{keeper.isPinned ? "Remove from saved" : keeper.canPin ? "Save this question" : `Remove one first (${keeper.maxPins} saved)`}
                 </button>
               </div>

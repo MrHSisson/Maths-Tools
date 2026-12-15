@@ -82,7 +82,7 @@ export function WhiteboardView(props: WhiteboardViewProps) {
   const { displayFontSize, setDisplayFontSize, displayFontSizes, canDisplayIncrease, canDisplayDecrease, hideFontControls } = props.font;
   const { wbFullscreen, setWbFullscreen, workingCollapsed, setWorkingCollapsed, scaffoldHidden, setScaffoldHidden, splitPct, setSplitPct, isDraggingRef, splitContainerRef } = props.panel;
   const { presenterMode, setPresenterMode, camDevices, currentCamId, camError, camDropdownOpen, setCamDropdownOpen, videoRef, camDropdownRef, longPressTimer, didLongPress, startCam } = props.vis;
-  const { qBg, fsToolbarBg, fsQuestionBg, fsWorkingBg } = props.bg;
+  const { qBg, stepBg, fsToolbarBg, fsQuestionBg, fsWorkingBg } = props.bg;
   const swap = useSwapSides();   // question on the right, working on the left
   const fsToolbar = (
     <div style={{ background: fsToolbarBg, borderBottom: "2px solid #000", padding: "16px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexShrink: 0, zIndex: 210 }}>
@@ -91,8 +91,8 @@ export function WhiteboardView(props: WhiteboardViewProps) {
       <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
         <SwapSidesButton />
         <PinButton keeper={keeperOn} />
-        <button onClick={handleNewQuestion} className="px-6 py-2 bg-indigo-600 text-white rounded-full shadow shadow-indigo-200 font-semibold text-base hover:bg-indigo-700 flex items-center gap-2"><RefreshCw size={18} /> New Question</button>
-        <button onClick={() => setShowWhiteboardAnswer(a => !a)} className="px-6 py-2 bg-indigo-600 text-white rounded-full shadow shadow-indigo-200 font-semibold text-base hover:bg-indigo-700 flex items-center gap-2"><Eye size={18} /> {showWhiteboardAnswer ? "Hide Answer" : "Show Answer"}</button>
+        <button onClick={handleNewQuestion} className="px-6 py-2 bg-blue-900 text-white rounded-xl font-semibold text-base hover:bg-blue-800 flex items-center gap-2"><RefreshCw size={18} /> New Question</button>
+        <button onClick={() => setShowWhiteboardAnswer(a => !a)} className="px-6 py-2 bg-blue-900 text-white rounded-xl font-semibold text-base hover:bg-blue-800 flex items-center gap-2"><Eye size={18} /> {showWhiteboardAnswer ? "Hide Answer" : "Show Answer"}</button>
       </div>
     </div>
   );
@@ -170,7 +170,7 @@ export function WhiteboardView(props: WhiteboardViewProps) {
   );
 
   const questionBox = () => (
-    <div className="rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 flex items-center justify-center p-8" style={{ position: "relative", width: workingCollapsed ? "auto" : "480px", flex: workingCollapsed ? "1 1 auto" : "0 0 auto", height: "100%" }}>
+    <div className="ts-q rounded-xl border border-slate-300 shadow-pane flex items-center justify-center p-8" style={{ position: "relative", width: workingCollapsed ? "auto" : "480px", flex: workingCollapsed ? "1 1 auto" : "0 0 auto", height: "100%", backgroundColor: stepBg }}>
       {qBoxControls}
       {fit(
         <div className="w-full text-center flex flex-col gap-4 items-center">
@@ -206,7 +206,7 @@ export function WhiteboardView(props: WhiteboardViewProps) {
   );
 
   const makeRightPanel = (isFS: boolean) => (
-    <div style={{ flex: 1, height: "100%", position: "relative", overflow: "hidden", backgroundColor: presenterMode ? "#000" : (isFS ? fsWorkingBg : "#f8fafc"), backgroundImage: presenterMode || isFS ? undefined : "radial-gradient(#e2e8f0 1.5px, transparent 1px)", backgroundSize: "22px 22px", borderRadius: isFS ? 0 : undefined }} className={isFS ? "" : "flex-1 rounded-2xl ring-1 ring-slate-200"}>
+    <div style={{ flex: 1, height: "100%", position: "relative", overflow: "hidden", backgroundColor: presenterMode ? "#000" : (isFS ? fsWorkingBg : stepBg), borderRadius: isFS ? 0 : undefined }} className={isFS ? "" : `flex-1 rounded-xl border border-slate-300 shadow-pane${presenterMode ? "" : " ts-work"}`}>
       {presenterMode && (
         <>
           <video ref={videoRef} autoPlay playsInline muted style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />

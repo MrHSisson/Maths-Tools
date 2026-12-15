@@ -23,13 +23,13 @@ export const InfoModal = ({ infoSections, onClose, title, config, current, model
   infoSections: InfoSection[]; onClose: () => void; title?: string; config?: ToolConfig; current?: string;
   /** a ready-made content model (the Decision shell builds its own from its sub-tools); otherwise it is built from `config` or the notes */
   model?: AboutModel;
-  /** open straight on one sub-tool's detail (its Back button then closes the pop-up) */
+  /** open straight on one sub-tool's detail, as a pop-out card (the phone's sub-tool tiles) */
   openAt?: string;
 }) => {
   const about = useMemo(() => model ?? buildAbout({ infoSections, config }), [infoSections, config, model]);
   const [open, setOpen] = useState<string | null>(openAt ?? null);
   const { phone: isPhone } = useLayoutMode();
-  const phone = isPhone && !openAt;   // a sub-tool opened from its tile is a pop-out card, not a full page
+  const phone = isPhone && !openAt;
   const single = about.subTools.length === 1 ? about.subTools[0] : null;
   const sub = about.subTools.find((t) => t.key === open) ?? null;
   const topic = about.topics.find((t) => t.id === open) ?? null;
@@ -65,7 +65,7 @@ export const InfoModal = ({ infoSections, onClose, title, config, current, model
         role="dialog" aria-label="About this tool"
       >
         <div className="flex items-center gap-2 px-6 py-4 border-b border-slate-200 flex-shrink-0">
-          {(sub || topic) && !openAt && <button onClick={() => setOpen(null)} className="text-sm font-semibold text-indigo-700 -ml-1 pr-1">‹ Back</button>}
+          {(sub || topic) && !openAt && <button onClick={() => setOpen(null)} className="text-sm font-semibold text-blue-900 -ml-1 pr-1">‹ Back</button>}
           <div className="min-w-0 flex-1">
             <h2 className="text-lg font-semibold text-slate-900 truncate">{sub ? sub.name : topic ? topic.title : "About this tool"}</h2>
             {!sub && !topic && title && <p className="text-sm text-slate-500 truncate">{title}</p>}
@@ -84,7 +84,7 @@ export const InfoModal = ({ infoSections, onClose, title, config, current, model
                     {about.subTools.map((t) => (
                       <button key={t.key} onClick={() => setOpen(t.key)} className="flex items-center gap-3 px-4 py-3 text-left hover:bg-slate-50 min-h-[44px]">
                         <span className="flex-1 min-w-0">
-                          <span className="block text-sm font-semibold text-slate-800">{t.name}{t.key === current && <span className="ml-2 text-xs font-medium text-indigo-700">this tab</span>}</span>
+                          <span className="block text-sm font-semibold text-slate-800">{t.name}{t.key === current && <span className="ml-2 text-xs font-medium text-blue-900">this tab</span>}</span>
                           {t.purpose && <span className="block text-sm text-slate-500 leading-snug">{t.purpose}</span>}
                         </span>
                         <ChevronRight size={16} className="text-slate-400 flex-shrink-0" />
@@ -108,7 +108,7 @@ export const InfoModal = ({ infoSections, onClose, title, config, current, model
           )}
         </div>
         <div className="px-6 py-3 border-t border-slate-200 flex justify-end flex-shrink-0">
-          <button onClick={onClose} className="px-5 py-2 bg-indigo-600 text-white rounded-full shadow shadow-indigo-200 font-semibold text-sm hover:bg-indigo-700">Close</button>
+          <button onClick={onClose} className="px-5 py-2 bg-blue-900 text-white rounded-xl font-semibold text-sm hover:bg-blue-800">Close</button>
         </div>
       </div>
     </div>

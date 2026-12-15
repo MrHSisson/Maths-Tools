@@ -175,16 +175,16 @@ export function WorksheetView(props: WorksheetViewProps) {
       const chevrons = hideWsFontControls ? null : (
         <>
           <button disabled={!canDecrease} onClick={() => canDecrease && stepFont(-1)}
-            className={`w-8 h-8 rounded flex items-center justify-center transition-colors ${canDecrease ? "bg-indigo-600 text-white hover:bg-indigo-700" : "bg-gray-200 text-gray-400 cursor-not-allowed"}`}><ChevronDown size={20} /></button>
+            className={`w-8 h-8 rounded flex items-center justify-center transition-colors ${canDecrease ? "bg-blue-900 text-white hover:bg-blue-800" : "bg-gray-200 text-gray-400 cursor-not-allowed"}`}><ChevronDown size={20} /></button>
           <button disabled={!canIncrease} onClick={() => canIncrease && stepFont(1)}
-            className={`w-8 h-8 rounded flex items-center justify-center transition-colors ${canIncrease ? "bg-indigo-600 text-white hover:bg-indigo-700" : "bg-gray-200 text-gray-400 cursor-not-allowed"}`}><ChevronUp size={20} /></button>
+            className={`w-8 h-8 rounded flex items-center justify-center transition-colors ${canIncrease ? "bg-blue-900 text-white hover:bg-blue-800" : "bg-gray-200 text-gray-400 cursor-not-allowed"}`}><ChevronUp size={20} /></button>
         </>
       );
       const fontSizeControls = fs ? null : (
         <div className="absolute top-4 right-4 flex items-center gap-1">
           {chevrons}
           <button onClick={() => setWsFullscreen(true)} title="Fullscreen" aria-label="Fullscreen"
-            className="w-8 h-8 rounded flex items-center justify-center bg-indigo-600 text-white hover:bg-indigo-700 transition-colors"><Maximize2 size={16} /></button>
+            className="w-8 h-8 rounded flex items-center justify-center bg-blue-900 text-white hover:bg-blue-800 transition-colors"><Maximize2 size={16} /></button>
         </div>
       );
       const toolTitle = config.tools[currentTool].name;
@@ -316,7 +316,7 @@ export function WorksheetView(props: WorksheetViewProps) {
       const sheet = renderSheet();
       if (!wsFullscreen || worksheet.length === 0) return sheet;
       const colsNow = fsCols || Math.max(effCols, 3);
-      const btn = "w-9 h-9 rounded-lg flex items-center justify-center bg-white border border-slate-200 text-indigo-700 hover:bg-slate-50";
+      const btn = "w-9 h-9 rounded-lg flex items-center justify-center bg-white border border-slate-200 text-blue-900 hover:bg-slate-50";
       return (
         <div style={{ position: "fixed", inset: 0, zIndex: 200, backgroundColor: PAGE_BG, display: "flex", flexDirection: "column" }}>
           <div className="flex items-center justify-between gap-3 px-4 py-2 bg-white border-b border-slate-200 flex-shrink-0 flex-wrap">
@@ -333,9 +333,9 @@ export function WorksheetView(props: WorksheetViewProps) {
               {!(hideFontControls && !defaults.worksheetFontControls) && <div className="flex items-center gap-1">
                 <button className={btn} disabled={!canDecrease} onClick={() => canDecrease && stepFont(-1)} aria-label="Smaller text"><ChevronDown size={18} /></button>
                 <button className={btn} disabled={!canIncrease} onClick={() => canIncrease && stepFont(1)} aria-label="Larger text"><ChevronUp size={18} /></button>
-                {!fsAuto && <button className="px-3 h-9 rounded-lg bg-white border border-slate-200 text-indigo-700 text-sm font-semibold hover:bg-slate-50" onClick={() => setFsAuto(true)} title="Fit the text size to the screen">Auto-fit</button>}
+                {!fsAuto && <button className="px-3 h-9 rounded-lg bg-white border border-slate-200 text-blue-900 text-sm font-semibold hover:bg-slate-50" onClick={() => setFsAuto(true)} title="Fit the text size to the screen">Auto-fit</button>}
               </div>}
-              <button onClick={() => setShowWorksheetAnswers(x => !x)} className="px-4 h-9 bg-indigo-600 text-white rounded-lg font-semibold text-sm hover:bg-indigo-700 flex items-center gap-2"><Eye size={16} />{showWorksheetAnswers ? "Hide Answers" : "Show Answers"}</button>
+              <button onClick={() => setShowWorksheetAnswers(x => !x)} className="px-4 h-9 bg-blue-900 text-white rounded-lg font-semibold text-sm hover:bg-blue-800 flex items-center gap-2"><Eye size={16} />{showWorksheetAnswers ? "Hide Answers" : "Show Answers"}</button>
               <button onClick={() => setWsFullscreen(false)} title="Exit Fullscreen (Esc)" aria-label="Exit fullscreen" className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: "#374151" }}><Minimize2 size={16} color="#ffffff" /></button>
             </div>
           </div>
