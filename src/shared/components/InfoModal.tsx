@@ -28,7 +28,8 @@ export const InfoModal = ({ infoSections, onClose, title, config, current, model
 }) => {
   const about = useMemo(() => model ?? buildAbout({ infoSections, config }), [infoSections, config, model]);
   const [open, setOpen] = useState<string | null>(openAt ?? null);
-  const { phone } = useLayoutMode();
+  const { phone: isPhone } = useLayoutMode();
+  const phone = isPhone && !openAt;   // a sub-tool opened from its tile is a pop-out card, not a full page
   const single = about.subTools.length === 1 ? about.subTools[0] : null;
   const sub = about.subTools.find((t) => t.key === open) ?? null;
   const topic = about.topics.find((t) => t.id === open) ?? null;
@@ -59,12 +60,12 @@ export const InfoModal = ({ infoSections, onClose, title, config, current, model
     <div className={`fixed inset-0 z-[100] flex ${phone ? "" : "items-center justify-center"}`} style={{ backgroundColor: "rgba(15,23,42,0.45)" }} onClick={onClose}>
       <div
         className={`bg-white flex flex-col w-full ${phone ? "h-full" : "max-w-xl mx-4 rounded-2xl border border-slate-300 shadow-lift"}`}
-        style={phone ? undefined : { height: "min(80vh, 680px)" }}
+        style={phone ? undefined : openAt ? { maxHeight: "80vh" } : { height: "min(80vh, 680px)" }}
         onClick={(e) => e.stopPropagation()}
         role="dialog" aria-label="About this tool"
       >
         <div className="flex items-center gap-2 px-6 py-4 border-b border-slate-200 flex-shrink-0">
-          {(sub || topic) && <button onClick={() => (openAt ? onClose() : setOpen(null))} className="text-sm font-semibold text-indigo-700 -ml-1 pr-1">‹ Back</button>}
+          {(sub || topic) && !openAt && <button onClick={() => setOpen(null)} className="text-sm font-semibold text-indigo-700 -ml-1 pr-1">‹ Back</button>}
           <div className="min-w-0 flex-1">
             <h2 className="text-lg font-semibold text-slate-900 truncate">{sub ? sub.name : topic ? topic.title : "About this tool"}</h2>
             {!sub && !topic && title && <p className="text-sm text-slate-500 truncate">{title}</p>}
