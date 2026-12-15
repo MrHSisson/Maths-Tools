@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Check, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { chapterCells, chapterDeliverableIds, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
+import { cardDots, chapterDeliverableIds, studioColumns, studioRows, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan, type TaskList } from "../../api/_projectPlan";
 import { useProjectPlan } from "./useProjectPlan";
 import { FEATURES, TOOLS } from "../admin/facts";
@@ -328,14 +328,47 @@ function ChapterMatrix({ hub, index, select }: { hub: string; index: PlanIndex; 
   </Collapsible>;
 }
 
-/** A chapter card's own row of the matrix: the same dots, each one tapped to set it. */
-function ChapterDots({ id, plan, index, save }: { id: string; plan: ProjectPlan; index: PlanIndex; save: Save }) {
-  const cells = chapterCells(id);
-  if (cells.length === 0) return null;
-  return <Collapsible title="Progress" label="Progress" defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">{cells.filter(cell => index.byId.get(cell.id)?.done).length}/{cells.length}</span>}>
-    <ul className="grid grid-cols-3 gap-1 sm:grid-cols-6" aria-label="Textbook, exam questions and what is built for this chapter">{cells.map((cell, i) => {
+/** The Studio migration: every Decision and Mechanics tool against what has been rolled out. Read-only green dots; a row opens the tool's card, where its dots are set. */
+function StudioMatrix({ index, select }: { index: PlanIndex; select: (id: string) => void }) {
+  const cells = studioRows.flatMap(row => row.cells);
+  const done = cells.filter(cell => index.byId.get(cell.id)?.done).length;
+  const hubs = [...new Set(studioRows.map(row => row.hubTitle))];
+  return <Collapsible title="Rolled out to the Studio" label="Rolled out to the Studio" defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">{done}/{cells.length}</span>}>
+    <table className="w-full table-fixed border-collapse">
+      <colgroup><col />{studioColumns.map(column => <col key={column.key} className="w-14" />)}</colgroup>
+      <thead><tr>
+        <th scope="col" className="pb-1 text-left align-bottom text-xs font-semibold text-slate-600">Tool</th>
+        {studioColumns.map(column => <th key={column.key} scope="col" title={column.title} className="w-14 px-0 pb-1 text-center align-bottom text-[11px] font-semibold leading-tight text-slate-600">{column.short}</th>)}
+      </tr></thead>
+      {hubs.map(hub => <tbody key={hub}>
+        <tr><th scope="rowgroup" colSpan={studioColumns.length + 1} className="border-t border-slate-300 pb-0.5 pt-2 text-left text-[10px] font-semibold uppercase tracking-wide text-slate-500">{hub}</th></tr>
+        {studioRows.filter(row => row.hubTitle === hub).map(row => <tr key={row.id} className="border-t border-slate-200 hover:bg-slate-50">
+          <th scope="row" className="py-0 pr-1 text-left font-normal">
+            <button type="button" className="flex min-h-11 w-full items-center text-left" onClick={() => select(row.id)}>
+              <span className="min-w-0 pr-2 text-xs leading-tight text-slate-800">{row.name}</span>
+            </button>
+          </th>
+          {row.cells.map(cell => <td key={cell.id} className="w-14 p-0 text-center">
+            <button type="button" tabIndex={-1} className="mx-auto grid h-11 w-14 place-items-center" onClick={() => select(row.id)} aria-label={`${cell.title}: ${row.name}`}>
+              <Dot on={!!index.byId.get(cell.id)?.done} label={cell.title} />
+            </button>
+          </td>)}
+        </tr>)}
+      </tbody>)}
+    </table>
+    <p className="pt-2 text-xs text-slate-500">Green means done. Tap a tool to open its card and change a dot.</p>
+  </Collapsible>;
+}
+
+/** A card's own row of dots (a chapter's progress, or a tool's Studio migration), each tapped to set it. */
+function CardDots({ id, plan, index, save }: { id: string; plan: ProjectPlan; index: PlanIndex; save: Save }) {
+  const dots = cardDots(id);
+  if (!dots) return null;
+  const { cells } = dots;
+  return <Collapsible title={dots.title} label={dots.title} defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">{cells.filter(cell => index.byId.get(cell.id)?.done).length}/{cells.length}</span>}>
+    <ul className={`grid gap-1 ${cells.length > 4 ? "grid-cols-3 sm:grid-cols-6" : "grid-cols-4"}`} aria-label={dots.title}>{cells.map((cell, i) => {
       const node = index.byId.get(cell.id);
-      return node && <li key={cell.id} className={i === READ_COLUMNS ? "sm:border-l sm:border-slate-200" : ""}>
+      return node && <li key={cell.id} className={cells.length > 4 && i === READ_COLUMNS ? "sm:border-l sm:border-slate-200" : ""}>
         <button type="button" role="checkbox" aria-checked={node.done} title={node.overview || cell.title}
           className="flex min-h-14 w-full flex-col items-center justify-center gap-1 rounded-lg hover:bg-slate-50"
           onClick={() => void save(updateNode(plan, node.id, { done: !node.done }))}>
@@ -344,7 +377,7 @@ function ChapterDots({ id, plan, index, save }: { id: string; plan: ProjectPlan;
         </button>
       </li>;
     })}</ul>
-    <p className="pt-1 text-xs text-slate-500">Textbook and Exam Qs: read and written up in the repo (see specs/sources.md). The rest: built and live.</p>
+    <p className="pt-1 text-xs text-slate-500">{dots.note}</p>
   </Collapsible>;
 }
 
@@ -831,7 +864,8 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
           <li key={id}><button className="min-h-11 break-words text-left text-teal-800 hover:underline" onClick={() => select(id)}>{index.byId.get(id)?.title}</button></li>
         ))}</ul>
       </div>}
-      <ChapterDots id={node.id} plan={plan} index={index} save={save} />
+      <CardDots id={node.id} plan={plan} index={index} save={save} />
+      {playbook?.id === "studio-migration" && <StudioMatrix index={index} select={select} />}
       {playbook && matrixHubs[playbook.id] && <ChapterMatrix hub={matrixHubs[playbook.id]} index={index} select={select} />}
       {playbook
         ? <Collapsible title="Actions" label={`Actions on ${node.title}`} defaultOpen={tasks.length > 0}>

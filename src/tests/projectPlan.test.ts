@@ -4,7 +4,7 @@ import { GET, POST } from "../../api/project-plan";
 import { deletePlanTask, emptyPlan, isProjectPlan, makeNode, withoutReviews } from "../../api/_projectPlan";
 import { planRequestedByUrl } from "../projectPlan/openPlan";
 import { mergeEdit } from "../projectPlan/mergePlan";
-import { chapterDeliverableIds, chapterCells, chapterMatrix, matrixHubs, routesById, withCatalogue } from "../projectPlan/catalogue";
+import { chapterDeliverableIds, cardDots, chapterMatrix, studioRows, matrixHubs, routesById, withCatalogue } from "../projectPlan/catalogue";
 
 vi.mock("@vercel/blob", async importOriginal => ({
   ...await importOriginal<typeof import("@vercel/blob")>(),
@@ -39,12 +39,24 @@ describe("shared project plan", () => {
     expect(planRequestedByUrl("")).toBe(false);
   });
 
-  it("keeps every chapter deliverable out of the tree, and leaves the roadmap tick in the plan but off the screen", () => {
-    expect(chapterDeliverableIds.size).toBe(84);
-    expect(chapterCells("spec:DD").map(cell => cell.title)).toEqual(["Textbook", "Exam Questions", "Subtools", "Exam Question Generator", "Topic on a Page", "Flashcards"]);
-    expect(chapterCells("spec:DD").every(cell => chapterDeliverableIds.has(cell.id))).toBe(true);
+  it("keeps every dot out of the tree, and leaves the roadmap dot in the plan but off the screen", () => {
+    expect([...chapterDeliverableIds].filter(id => id.startsWith("spec:"))).toHaveLength(84);
+    expect(cardDots("spec:DD")?.cells.map(cell => cell.title)).toEqual(["Textbook", "Exam Questions", "Subtools", "Exam Question Generator", "Topic on a Page", "Flashcards"]);
+    expect(cardDots("spec:DD")?.cells.every(cell => chapterDeliverableIds.has(cell.id))).toBe(true);
     expect(chapterDeliverableIds.has("spec:DD:roadmap")).toBe(true);
-    expect(chapterCells("dimensional-analysis")).toEqual([]);
+    expect(cardDots("dimensional-analysis")?.title).toBe("Studio migration");
+    expect(cardDots("standard-form")).toBeNull();
+  });
+
+  it("lists every Decision and Mechanics tool in the Studio matrix, with only the built pages seeded", () => {
+    const initial = withCatalogue(emptyPlan);
+    expect(isProjectPlan(initial)).toBe(true);
+    const ids = studioRows.map(row => row.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ["lp-formulate", "lp-exam", "work-done", "elastic-strings", "network-flows", "dimensional-analysis", "game-mixed", "minimum-spanning-tree"]) expect(ids).toContain(id);
+    const seeded = studioRows.filter(row => initial.nodes.find(node => node.id === `studio:${row.id}:page`)?.done).map(row => row.id).sort();
+    expect(seeded).toEqual(["elastic-strings", "energy", "lp-exam", "lp-formulate", "lp-graphical", "lp-simplex", "power", "work-done"]);
+    expect(studioRows.flatMap(row => row.cells).filter(cell => cell.key !== "page").every(cell => !initial.nodes.find(node => node.id === cell.id)?.done)).toBe(true);
   });
 
   it("adds seven editable deliverables to each Decision and Mechanics chapter", () => {
@@ -52,7 +64,7 @@ describe("shared project plan", () => {
     const initial = withCatalogue({ ...emptyPlan, nodes: [saved] });
     expect(isProjectPlan(initial)).toBe(true);
     expect(initial.nodes.find(node => node.id === tool.id)).toEqual({ ...saved, parent: "spec:MC" });
-    expect(chapterDeliverableIds.size).toBe(84);
+    expect([...chapterDeliverableIds].filter(id => id.startsWith("spec:"))).toHaveLength(84);
     for (const chapter of initial.nodes.filter(node => /^spec:[DM][A-G]$/.test(node.id))) {
       expect(initial.nodes.filter(node => node.parent === chapter.id && chapterDeliverableIds.has(node.id))
         .map(node => node.title)).toEqual(["Textbook", "Exam Questions", "Flashcards", "Topic on a Page", "Exam Question Generator", "Subtools", "Student Roadmap"]);

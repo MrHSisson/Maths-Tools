@@ -2845,7 +2845,7 @@
         "Working is written one way for every tool; a tool never has its own sizes or colours.",
         "A tool moves in a small batch with its tests, not all at once.",
         "Minimum Spanning Tree, Travelling Salesperson and Route Inspection wait until Minimum Spanning Tree is reworked.",
-        "This is tracked on its own cards, not in the chapter matrix: the matrix says what exists, this says where it is shown."
+        "Progress is a green-dot matrix at the top of this card, one row per tool and four dots: Studio page, Working, Checked, Cut over. It is separate from the chapter matrix: that says what exists, this says where it is shown. A tool's own card has its row of dots to set."
        ]
       }
      ]
@@ -2856,7 +2856,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "**Moving one tool** 1. Give the tool a Studio wrapper and export its props from the tool file. 2. Add it to the hub's Studio map so Developing-tools mode opens the Studio page. 3. Fold its working into key steps if it is long, and check what the old page offered (print, saved questions, sandbox) is still there or noted as waiting. 4. Check phone, tablet and laptop, then add the patch note."
+       "s": "**Moving one tool** 0. Switch on its Page dot when the Studio page is in; switch on Working, Checked and Cut over on its card as each becomes true. 1. Give the tool a Studio wrapper and export its props from the tool file. 2. Add it to the hub's Studio map so Developing-tools mode opens the Studio page. 3. Fold its working into key steps if it is long, and check what the old page offered (print, saved questions, sandbox) is still there or noted as waiting. 4. Check phone, tablet and laptop, then add the patch note."
       }
      ]
     },
@@ -2880,6 +2880,7 @@
       {
        "t": "ul",
        "items": [
+        "**The matrix** is `studio:<tool>:<page|working|checked|cutover>` nodes under each tool's card (`src/projectPlan/catalogue.ts`, `studioRows`). Only `page` is seeded from the code (`onStudio`: keep it in step with the `STUDIO_PAGE` maps when a tool moves); the other three are ticked by hand when true.",
         "**On the Studio now (Developing-tools mode):** Formulating, Graphical and Simplex Linear Programming; the Linear Programming exam page (`/studio-lab`); Work Done, Energy, Power and Elastic Strings. Hubs: the `STUDIO_PAGE` maps in `src/tools/Decision/DecisionOverview.tsx` and `src/tools/FurtherMechanics/FurtherMechanics.tsx`; a violet \"Studio\" tag marks each one.",
         "**A wrapper** is about ten lines: `src/tools/TeacherTools/Studio<Tool>.tsx`, `export const <tool>Props` in the tool file, a registry entry with `enabled: false`, a `STUDIO_PAGE` line, and its own working fold if needed (`lpCondense.ts` is the model).",
         "**Next, in this order:** Game theory (five tools; the pay-off matrix is the main picture, Dominance and Mixed have long working to fold); then Network Flows, Dimensional Analysis and the Critical Path tools (they need `canvasFooter`, `sandbox`, `chooser`, exam configs, A4 sheets and async generation); the diagram tools' building picture is still undecided.",

@@ -79,10 +79,37 @@ export function chapterMatrix(hub: string) {
 }
 /** Which hub's matrix a playbook card shows. */
 export const matrixHubs: Record<string, string> = { "further-discrete": "decision-overview", "further-mechanics": "further-mechanics" };
-/** A chapter card's own row of the matrix, or nothing for any other card. */
-export const chapterCells = (id: string) => /^spec:[DM][A-G]$/.test(id) ? shownDeliverables.map(column => ({ ...column, id: `${id}:${column.key}` })) : [];
 
-export const chapterDeliverableIds = new Set(deliverableNodes.map(node => node.id));
+/** The Studio migration (docs/playbooks/studio-migration.md): for every Decision and Mechanics tool, what has been rolled out. Four dots a tool; only the first is seeded from the code. */
+export const studioColumns = [
+  { key: "page", title: "Studio page built", short: "Page" },
+  { key: "working", title: "Working shown the Studio way", short: "Working" },
+  { key: "checked", title: "Checked on phone, tablet and laptop", short: "Checked" },
+  { key: "cutover", title: "Old page retired", short: "Cut over" },
+];
+/** Tools that already have a Studio page (the `STUDIO_PAGE` maps in DecisionOverview.tsx and FurtherMechanics.tsx). */
+const onStudio = new Set(["lp-formulate", "lp-graphical", "lp-simplex", "lp-exam", "work-done", "energy", "power", "elastic-strings"]);
+const hubTitles: Record<string, string> = { "decision-overview": "Decision Maths", "further-mechanics": "Further Mechanics" };
+const studioRowIds = [
+  ...DECISION_CHAPTERS.flatMap(chapter => chapter.toolIds.map(id => ({ id, hub: "decision-overview" }))),
+  { id: "lp-exam", hub: "decision-overview" },
+  ...Object.values(MECHANICS_TOOLS).flat().map(id => ({ id, hub: "further-mechanics" })),
+].filter((row, i, all) => routesById.has(row.id) && all.findIndex(other => other.id === row.id) === i);
+const toolNames = new Map(toolRoutes.map(tool => [tool.id, tool.name]));
+export const studioRows = studioRowIds.map(row => ({ ...row, name: toolNames.get(row.id) ?? row.id, hubTitle: hubTitles[row.hub] ?? row.hub,
+  cells: studioColumns.map(column => ({ ...column, id: `studio:${row.id}:${column.key}` })) }));
+const studioNodes = studioRows.flatMap(row => row.cells.map((cell): PlanNode => ({
+  ...makeNode(cell.id, row.id, cell.title, "task"), done: cell.key === "page" && onStudio.has(row.id),
+})));
+
+/** A card's own row of dots: a chapter's deliverables, or a tool's Studio migration. */
+export function cardDots(id: string): { title: string; note: string; cells: { id: string; title: string; short: string }[] } | null {
+  if (/^spec:[DM][A-G]$/.test(id)) return { title: "Progress", note: "Textbook and Exam Qs: read and written up in the repo (see specs/sources.md). The rest: built and live.", cells: shownDeliverables.map(column => ({ ...column, id: `${id}:${column.key}` })) };
+  const row = studioRows.find(item => item.id === id);
+  return row ? { title: "Studio migration", note: "Where this tool has got to on the move to the Studio (docs/playbooks/studio-migration.md).", cells: row.cells } : null;
+}
+
+export const chapterDeliverableIds = new Set([...deliverableNodes, ...studioNodes].map(node => node.id));
 
 const overviews = new Map([
   ["further-mechanics", "Help teachers cover the full AQA Further Mechanics course with practice tools and exam-style questions."],
@@ -216,6 +243,7 @@ const initialNodes = [
   }),
   ...chapterNodes,
   ...deliverableNodes,
+  ...studioNodes,
   makeNode("mechanics-exam-questions", "further-mechanics", "Exam-style questions", "branch", "Build linked question parts from past-paper examples."),
   makeNode("mechanics-print-check", "further-mechanics", "Print a sample worksheet from the live tools", "task"),
 ];
