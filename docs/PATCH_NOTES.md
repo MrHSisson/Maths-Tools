@@ -127,6 +127,8 @@ Notes: Maths Tools — Build Log (agent:claude-code)
 - Build Diagram now carries into the working: if the teacher presses Build Diagram on a blurred diagram, the working pop-up (and the phone page) draws the picture up step by step; Reveal Full keeps it whole.
 - The working pop-up has one way to see the question again: the Question button and pressing the picture both open the Enlarged Question (question, givens and picture) over the working, and the picture keeps what was chosen (Reveal Full or Build).
 
+- Glossary §7c and the Decision shell plan name the working layouts (Canvas and Reasons, Picture and Page, Written Page, Reference Picture, Building Picture, Question Card, Enlarged Question).
+
 ## 2026-12-14 — Shared presets
 
 Save a representation to Shared and open it on another signed-in device or in either editor. Local copies stay private to the browser. A version check protects newer changes.

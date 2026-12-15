@@ -365,3 +365,7 @@ A tool supplies only the **content** on its `SolveStep` (`sxView`, `lpView`, `gx
 - The Studio pop-up (`WorkingPopup` → `PhoneWorking`) uses the same `StepContent`, one step at a time.
 
 Not yet on it: the diagram tools (network, flow, CPA, spanning tree, route inspection, TSP), whose working is words on a picture rather than written rows; they need a decision on how the picture is pinned above the steps.
+
+### Names for the working layouts (2026-12-15)
+
+Laptop working is **Canvas and Reasons** (left canvas builds the working, right column gives the reasons) or **Picture and Page** (picture left, steps and maths together on the right); phone working is the **Written Page**. A static picture (a pay-off matrix, a mechanics diagram) is a **Reference Picture**: it sits at the top of the reasons column, capped at about a quarter of the height, and opens large when pressed, so the canvas keeps its width. A picture the working marks is a **Marked Picture**; a picture that is redrawn each step is a **Building Picture** (the diagram tools, not yet on the Studio). The full table is in `docs/GLOSSARY.md` §7c.

@@ -213,6 +213,27 @@ spine of the matching skill. Browse skills at **`/skills`** (Developing-tools mo
 
 ---
 
+### 7c. Studio — how a Decision or Mechanics tool shows a question and its working
+
+The Studio (`src/shared/studio/`) is the one design for Decision and Mechanics tools. A tool supplies content only; these names say where it goes.
+
+| Term | Means | In code |
+|---|---|---|
+| **Question Card** | The card on the Studio page: question text, its picture (if any) and the floating actions (Show the working, Reveal answer, New question). | `StudioSkill` |
+| **Enlarged Question** | The question and its picture shown large for the room. Opened by the enlarge button on the card's corner, by the picture, and by the Question button in the working pop-up. | `ProjectCard` |
+| **Answer Pop-up** | The answer opened over the Question Card by Reveal answer. | `StudioSkill` |
+| **Question Pop-up** | The Enlarged Question when opened from inside the working pop-up. | `onShowQuestion` in `WorkingPopup` |
+| **Working pop-up** | The full-screen working, one step at a time, with Back / Next step. | `WorkingPopup` |
+| **Written Page** | Phone working: the whole solution as one open scrolling page, steps as words plus working, no cell outlines or badges. | `PhoneWorking`, `StepContent` |
+| **Canvas and Reasons** | Laptop working: a left canvas that builds up the working, and a right column that gives only the reasons. Used by Simplex, Formulating, Game Theory, Dimensional Analysis and mechanics with a static diagram. | `WorkingPopup`, `WorkingPage`, `StepCascade` |
+| **Picture and Page** | A picture on the left that changes or stays, with step words and maths together on the right; phone: picture pinned above the Written Page. Used by Graphical LP, and by mechanics when Build Diagram is on. | `WorkingPopup`, `PhoneWorking` |
+| **Building Picture** | The picture is the working and is redrawn each step (MST, TSP, Route Inspection, Network Flows, CPA). Not yet on the Studio. | |
+| **Reference Picture** | A static picture that never changes (a pay-off matrix, a mechanics diagram). Shown with the question; in Canvas and Reasons it sits at the top of the reasons column, capped about a quarter of the height, and opens large when pressed. | `questionStage.studio.figure` |
+| **Marked Picture** | A static picture that the working marks as it goes. | |
+| **Diagram display state** | How a mechanics diagram is shown: **Blurred** (shape only), **Built** (drawn up step by step with Build Diagram) or **Whole**. | `DiagramDisplay` |
+
+---
+
 ## 8. Dev / release state
 
 | Term | Means | In code |
