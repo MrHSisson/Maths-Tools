@@ -10,6 +10,7 @@ Practice tools for every chapter of the AQA Further Maths mechanics option, buil
 - Each chapter's tools stay behind Developing tools until the chapter is ready.
 - Every answer is re-worked by a test before the tool goes live.
 - AS and A2 versions of a statement are kept apart.
+- This card opens with **Chapters at a glance**: every chapter against Textbook, Exam Questions, Subtools, Exam tool, Topic page, Cards and Roadmap, each a tick you can set there.
 - Read the textbook chapters before building a tool and the past papers before its exam questions; the record is in `specs/sources.md` (see the exam-style questions playbook).
 
 ## Routines

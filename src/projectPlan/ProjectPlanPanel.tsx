@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Check, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { chapterDeliverableIds, isPlaybookNode, playbookNodeId, rolloutsFor, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
+import { chapterDeliverableIds, chapterMatrix, matrixHubs, isPlaybookNode, playbookNodeId, rolloutsFor, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan, type TaskList } from "../../api/_projectPlan";
 import { useProjectPlan } from "./useProjectPlan";
 import { FEATURES, TOOLS } from "../admin/facts";
@@ -290,6 +290,37 @@ function PlaybookSections({ book }: { book: PlaybookDoc }) {
         </div>)}
     {book.updated && <p className="text-xs text-slate-500">Updated {book.updated.slice(0, 10)}</p>}
   </div>;
+}
+
+/** Every chapter of a hub against every deliverable (textbook, exam questions, subtools, exam tool, topic page, cards, roadmap): what is done and what is not, in one grid. The ticks are the same ones the rollouts show. */
+function ChapterMatrix({ hub, plan, index, save, select }: { hub: string; plan: ProjectPlan; index: PlanIndex; save: Save; select: (id: string) => void }) {
+  const { columns, rows } = chapterMatrix(hub);
+  const cells = rows.flatMap(row => row.cells);
+  const done = cells.filter(cell => index.byId.get(cell.id)?.done).length;
+  return <Collapsible title="Chapters at a glance" label="Chapters at a glance" defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">{done}/{cells.length}</span>}>
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-max border-collapse text-sm">
+        <thead><tr>
+          <th scope="col" className="py-1 pr-2 text-left text-xs font-semibold text-slate-600">Chapter</th>
+          {columns.map(column => <th key={column.key} scope="col" title={column.title} className="w-10 px-0 py-1 text-center text-[11px] font-semibold leading-tight text-slate-600">{column.short}</th>)}
+        </tr></thead>
+        <tbody className="divide-y divide-slate-200">{rows.map(row => <tr key={row.id}>
+          <th scope="row" className="py-0 pr-2 text-left font-normal">
+            <button type="button" className="min-h-10 break-words text-left hover:underline" onClick={() => select(row.id)}>{row.chapter}</button>
+          </th>
+          {row.cells.map(cell => {
+            const node = index.byId.get(cell.id);
+            return <td key={cell.id} className="p-0 text-center">{node && <label className="mx-auto grid size-10 cursor-pointer place-items-center">
+              <input type="checkbox" className="size-4 accent-teal-700" checked={node.done}
+                aria-label={`${columns.find(column => column.key === cell.key)?.title}: ${row.chapter}`}
+                onChange={event => void save(updateNode(plan, node.id, { done: event.target.checked }))} />
+            </label>}</td>;
+          })}
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p className="pt-1 text-xs text-slate-500">Ticked means done. Open a chapter to see its tools and its fixes and progressions.</p>
+  </Collapsible>;
 }
 
 /** Playbook work that repeats for every chapter: one row per kind of work, the chapters ticked off inside it. */
@@ -812,6 +843,7 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
           <li key={id}><button className="min-h-11 break-words text-left text-teal-800 hover:underline" onClick={() => select(id)}>{index.byId.get(id)?.title}</button></li>
         ))}</ul>
       </div>}
+      {playbook && matrixHubs[playbook.id] && <ChapterMatrix hub={matrixHubs[playbook.id]} plan={plan} index={index} save={save} select={select} />}
       {playbook
         ? <Collapsible title="Actions" label={`Actions on ${node.title}`} defaultOpen={tasks.length > 0}>
           {(["fix", "progression"] as const).map(list => <ListPart key={list} bare node={node} list={list} items={tasks.filter(task => listOf(task) === list)} plan={plan} save={save} index={index} />)}

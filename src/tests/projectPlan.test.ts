@@ -4,7 +4,7 @@ import { GET, POST } from "../../api/project-plan";
 import { deletePlanTask, emptyPlan, isProjectPlan, makeNode, withoutReviews } from "../../api/_projectPlan";
 import { planRequestedByUrl } from "../projectPlan/openPlan";
 import { mergeEdit } from "../projectPlan/mergePlan";
-import { chapterDeliverableIds, rollouts, rolloutsFor, routesById, withCatalogue } from "../projectPlan/catalogue";
+import { chapterDeliverableIds, chapterMatrix, matrixHubs, rollouts, rolloutsFor, routesById, withCatalogue } from "../projectPlan/catalogue";
 
 vi.mock("@vercel/blob", async importOriginal => ({
   ...await importOriginal<typeof import("@vercel/blob")>(),
@@ -64,6 +64,18 @@ describe("shared project plan", () => {
     expect(initial.nodes.find(node => node.id === "spec:DD:textbook")?.done).toBe(true);
     const edited = { ...initial, nodes: initial.nodes.map(node => node.id === "spec:MC:flashcards" ? { ...node, done: false } : node) };
     expect(withCatalogue(edited)).toEqual(edited);
+  });
+
+  it("lays each hub's chapters against the seven deliverables, every cell a real tick", () => {
+    const initial = withCatalogue(emptyPlan);
+    const ids = new Set(initial.nodes.map(node => node.id));
+    expect(Object.values(matrixHubs).sort()).toEqual(["decision-overview", "further-mechanics"]);
+    const all = Object.values(matrixHubs).map(chapterMatrix);
+    expect(all.map(matrix => matrix.rows.length)).toEqual([7, 5]);
+    for (const matrix of all) {
+      expect(matrix.columns).toHaveLength(7);
+      expect(matrix.rows.every(row => row.cells.length === 7 && row.cells.every(cell => chapterDeliverableIds.has(cell.id) && ids.has(cell.id)))).toBe(true);
+    }
   });
 
   it("adds named subtool cards for both shells and preserves existing subtools and tasks", () => {

@@ -83,6 +83,20 @@ const rolloutOwners: Record<string, { playbook: string; hub?: string }[]> = {
   subtools: [{ playbook: "further-discrete", hub: "decision-overview" }, { playbook: "further-mechanics", hub: "further-mechanics" }],
 };
 
+/** The chapter matrix of a hub (Decision or Mechanics): one row per chapter, one column per deliverable, sources first. Every cell is the same tick the rollouts show. */
+const matrixOrder = ["textbook", "exam-questions", "subtools", "exam", "topic-page", "flashcards", "roadmap"];
+const matrixShort: Record<string, string> = { textbook: "Textbook", "exam-questions": "Exam Qs", subtools: "Subtools", exam: "Exam tool", "topic-page": "Topic page", flashcards: "Cards", roadmap: "Roadmap" };
+export function chapterMatrix(hub: string) {
+  const columns = matrixOrder.map(key => ({ key, short: matrixShort[key], title: rollouts.find(rollout => rollout.key === key)!.title }));
+  const rows = specChapters.filter(item => item.hub === hub).map(item => ({
+    id: `spec:${item.chapter.id}`, chapter: `${item.chapter.id} · ${item.chapter.name}`,
+    cells: columns.map(column => ({ key: column.key, id: `spec:${item.chapter.id}:${column.key}` })),
+  }));
+  return { columns, rows };
+}
+/** Which hub's matrix a playbook card shows. */
+export const matrixHubs: Record<string, string> = { "further-discrete": "decision-overview", "further-mechanics": "further-mechanics" };
+
 /** The rollouts a playbook's card carries, each limited to the hubs that playbook owns. */
 export function rolloutsFor(playbook: string) {
   return rollouts.flatMap(rollout => (rolloutOwners[rollout.key] ?? []).filter(owner => owner.playbook === playbook)
