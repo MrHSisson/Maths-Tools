@@ -9,10 +9,10 @@ import DecksTab from './DecksTab';
 export default function DecksPage() {
   return (
     <div className="min-h-screen bg-white">
-      <header className="sticky top-0 z-50 border-b border-blue-300 bg-blue-100">
+      <header className="sticky top-0 z-50 border-b border-blue-900 bg-blue-900">
         <div className="max-w-7xl mx-auto flex items-center gap-3 px-4 sm:px-6 py-2">
           <TeachingNav />
-          <h1 className="text-lg font-bold tracking-tight text-slate-900">Decks</h1>
+          <h1 className="text-lg font-bold tracking-tight text-white">Decks</h1>
           <SignIn />
         </div>
       </header>
@@ -27,7 +27,7 @@ function SignIn() {
   const [open, setOpen] = useState(false);
   const [password, setPassword] = useState('');
   const [wrong, setWrong] = useState("");
-  const link = 'rounded-lg px-2 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100';
+  const link = 'rounded-lg px-2 py-1.5 text-sm font-medium text-white hover:bg-blue-800';
   if (signedIn) return <button type="button" onClick={() => void lockDevMode()} className={`ml-auto ${link}`}>Sign out</button>;
   return (
     <div className="relative ml-auto">

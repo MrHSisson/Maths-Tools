@@ -39,7 +39,7 @@ export default function TeachingNav() {
   return <div ref={root} className="relative shrink-0 print:hidden">
     <button ref={trigger} type="button" aria-label="Switch teaching area" title="Switch teaching area"
       aria-expanded={open} aria-controls={id} onClick={() => setOpen(v => !v)}
-      className="inline-flex h-11 items-center justify-center gap-1 rounded-xl bg-blue-200 px-2 text-blue-950 hover:bg-blue-300 aria-expanded:bg-blue-300">
+      className="inline-flex h-11 items-center justify-center gap-1 rounded-xl bg-white px-2 text-blue-900 hover:bg-blue-50 aria-expanded:bg-blue-100">
       <Calculator size={21} /><ChevronDown size={14} className={open ? "rotate-180" : ""} />
     </button>
     {open && <nav id={id} aria-label="Teaching resources"

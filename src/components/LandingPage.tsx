@@ -292,12 +292,12 @@ export default function LandingPage(): JSX.Element {
   return (
     <div className="min-h-screen bg-white">
       {/* Header Bar */}
-      <header className="sticky top-0 z-50 border-b border-blue-300 bg-blue-100">
+      <header className="sticky top-0 z-50 border-b border-blue-900 bg-blue-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 sm:gap-3">
               <TeachingNav />
-              <h1 className="text-slate-900 font-bold text-lg tracking-tight">Maths Tools</h1>
+              <h1 className="text-white font-bold text-lg tracking-tight">Maths Tools</h1>
             </div>
             <div className="flex items-center gap-1 sm:gap-2">
             {/* Menu — developing tools (needs a server session) and "view as" (phone / tablet / laptop); room for more settings later */}
@@ -305,7 +305,7 @@ export default function LandingPage(): JSX.Element {
               <button
                 onClick={() => setMenuOpen((o) => !o)}
                 aria-label="Menu" aria-expanded={menuOpen}
-                className={`relative w-11 h-11 rounded-xl flex items-center justify-center text-slate-700 transition-colors ${menuOpen ? 'bg-slate-100' : 'hover:bg-slate-100'}`}
+                className={`relative w-11 h-11 rounded-xl flex items-center justify-center text-white transition-colors ${menuOpen ? 'bg-blue-800' : 'hover:bg-blue-800'}`}
               >
                 {menuOpen ? <X size={24} /> : <Menu size={24} />}
                 {(devMode || viewOverride) && <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-amber-400 border border-blue-900" />}

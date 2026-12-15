@@ -198,7 +198,7 @@ export default function Gallery({picker}:{picker?:Picker}={}){
   const lab=!picker && matches("Grapher Lab","Algebra","graphs quadratic curves intersections transformations inequalities");
   return <main className="rep" data-selection={choices.length>0}>
     {active?<Playground picker={picker} cloud={cloud} updated={shared.update} back={()=>{if(cloud){select("Shared");shared.reload();}navigate("library");}} preset={preset} save={save} remove={remove} entry={active} key={hash} add={choices.length<200?choice=>choose([...choices,choice]):undefined}/>:<>
-      <header className={picker ? undefined : "rounded-2xl border border-blue-300 bg-blue-100 px-4 py-2"}><div className="flex items-center gap-2">{!picker && location.protocol!=="file:" && <TeachingNav />}<h1>Representations</h1></div><label><Search size={18}/><input type="search" aria-label="Search representations" placeholder="Search models or topics" value={query} onChange={e=>search(e.target.value)}/></label></header>
+      <header className={picker ? undefined : "rounded-2xl border border-blue-900 bg-blue-900 px-4 py-2"}><div className="flex items-center gap-2">{!picker && location.protocol!=="file:" && <TeachingNav />}<h1>Representations</h1></div><label><Search size={18}/><input type="search" aria-label="Search representations" placeholder="Search models or topics" value={query} onChange={e=>search(e.target.value)}/></label></header>
       <div className="rep-row">{["All",...new Set(entries.map(e=>e[2])),"Saved",...(signedIn?["Shared"]:[])].map(t=>
         <button key={t} aria-pressed={topic===t} onClick={()=>{select(t);if(sharedRoute)navigate("library");}}>{t==="Saved"?"Saved ("+saved.length+")":t}</button>)}</div>
       {inShared && <div className="rep-import">
