@@ -369,6 +369,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   useSyncedDecks(devMode && isMenuOpen);   // decks are not bundled: the menu asks the shared copy when it opens, and re-renders with the result
   const [isInfoOpen, setIsInfoOpen] = useState(false);
+  const [aboutAt, setAboutAt] = useState<string | undefined>(undefined);   // phone: a sub-tool tile opens About straight on that sub-tool
   // "About this tool" opens by itself the first time a live tool is opened on this device from a plain address (never from a shared link,
   // a lesson step or a set-up worksheet), then stays out of the way. The address is read at arrival, before the shell writes its own state to it.
   const narrowRef = useRef(false);   // the sub-tool menu on a phone says what the tool is for, so About does not also pop up there (set where isNarrow is known)
@@ -377,7 +378,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
     const path = window.location.pathname;
     if (shouldAutoOpenAbout(path, arrivalSearch.current) && !(Object.keys(config.tools).length > 1 && narrowRef.current)) { markAboutSeen(path); setIsInfoOpen(true); }
   }, []);
-  const infoModal = isInfoOpen ? <InfoModal infoSections={infoSections ?? []} title={config.pageTitle} config={config} current={currentTool} onClose={() => setIsInfoOpen(false)} /> : null;
+  const infoModal = isInfoOpen ? <InfoModal infoSections={infoSections ?? []} title={config.pageTitle} config={config} current={currentTool} openAt={aboutAt} onClose={() => { setIsInfoOpen(false); setAboutAt(undefined); }} /> : null;
   const [lessonsOpen, setLessonsOpen] = useState(false);
   const phoneDevice = usePhoneDevice();   // a phone only previews decks: no sending questions into one
   const [sendOpen, setSendOpen] = useState(false);   // "Send to a deck" (Developing-tools mode)
@@ -946,7 +947,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   // answerRenderer overrides are respected exactly as in the desktop paths).
   const renderNarrowShell = () => (
     screen("Phone layout", <NarrowShell
-      config={config} infoSections={infoSections} toolKeys={toolKeys} currentTool={currentTool} questionRenderer={questionRenderer} answerRenderer={answerRenderer} layout={layout} isTablet={isTablet} qBg={qBg} renderNavBar={renderNavBar} renderMenu={renderMenu} onOpenAbout={() => setIsInfoOpen(true)} currentQuestion={currentQuestion} renderWorkedExample={renderWorkedExample} getToolSettings={getToolSettings} getInstruction={getInstruction} getQOSnapshot={getQOSnapshot} keeperOn={keeperOn}
+      config={config} infoSections={infoSections} toolKeys={toolKeys} currentTool={currentTool} questionRenderer={questionRenderer} answerRenderer={answerRenderer} layout={layout} isTablet={isTablet} qBg={qBg} renderNavBar={renderNavBar} renderMenu={renderMenu} onOpenAbout={(sub) => { setAboutAt(sub); setIsInfoOpen(true); }} currentQuestion={currentQuestion} renderWorkedExample={renderWorkedExample} getToolSettings={getToolSettings} getInstruction={getInstruction} getQOSnapshot={getQOSnapshot} keeperOn={keeperOn}
       nav={{ mode, setMode, narrowStarted, setNarrowStarted, launchStep, setLaunchStep, narrowDrawerOpen, setNarrowDrawerOpen, infoModal, openSkillId, setOpenSkillId, levelInfoDialog }}
       levels={{ difficulty, toolLevels, showLevelToggle, levelInfoBtn, setDifficultyGuarded, selectTool }}
       options={{ toolMultiSelect, getDropdownValue, setDropdownValue, getVariableValues, setVariableValue, setMultiSelectValue }}

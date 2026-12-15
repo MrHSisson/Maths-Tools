@@ -12,7 +12,7 @@ import { PinButton } from "./PinButton";
 import { QuestionDisplay, AnswerDisplay } from "./QuestionDisplay";
 import { InlineMath } from "./MathRenderer";
 import { InlineQOPanel } from "./QOPopovers";
-import { ChevronLeft, ChevronDown } from "lucide-react";
+import { ChevronLeft, ChevronDown, Info } from "lucide-react";
 import { RotateHint } from "./RotateHint";
 import { SkillOverlay } from "../skills";
 
@@ -34,7 +34,7 @@ interface NarrowShellProps {
   getQOSnapshot: () => QOSnapshot;
   keeperOn: QuestionKeeperMenu | undefined;
   currentQuestion: AnyQuestion;
-  onOpenAbout: () => void;
+  onOpenAbout: (sub?: string) => void;
   nav: {
     mode: "whiteboard" | "single" | "worksheet" | "teach" | "depth";
     setMode: React.Dispatch<React.SetStateAction<"whiteboard" | "single" | "worksheet" | "teach" | "depth">>;
@@ -151,17 +151,18 @@ export function NarrowShell(props: NarrowShellProps) {
           </div>
           <div className="flex flex-col gap-3">
             {toolKeys.map(k => (
-              <button key={k} onClick={() => { selectTool(k); setLaunchStep("mode"); setNarrowStarted(true); }}
-                className="flex items-center justify-between gap-3 rounded-2xl bg-white p-4 text-left shadow-md ring-1 ring-slate-200 active:bg-slate-50">
-                <span className="min-w-0">
-                  <span className="block text-base font-semibold text-slate-900">{config.tools[k].name}</span>
-                  {config.tools[k].purpose && <span className="mt-0.5 block text-sm leading-snug text-slate-500">{config.tools[k].purpose}</span>}
-                </span>
-                <span className="shrink-0 text-xl text-slate-300">›</span>
-              </button>
+              <div key={k} className="flex items-stretch rounded-2xl bg-white shadow-md ring-1 ring-slate-200">
+                <button onClick={() => { selectTool(k); setLaunchStep("mode"); setNarrowStarted(true); }} className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-l-2xl p-4 text-left active:bg-slate-50">
+                  <span className="min-w-0">
+                    <span className="block text-base font-semibold text-slate-900">{config.tools[k].name}</span>
+                    {config.tools[k].purpose && <span className="mt-0.5 block text-sm leading-snug text-slate-500">{config.tools[k].purpose}</span>}
+                  </span>
+                  <span className="shrink-0 text-xl text-slate-300">›</span>
+                </button>
+                <button onClick={() => onOpenAbout(k)} aria-label={`More about ${config.tools[k].name}`} className="flex w-12 shrink-0 items-center justify-center rounded-r-2xl border-l border-slate-100 text-slate-400 active:bg-slate-50"><Info size={18} /></button>
+              </div>
             ))}
           </div>
-          <button onClick={onOpenAbout} className="mx-auto mt-5 block text-sm font-semibold text-indigo-700 underline decoration-indigo-200 underline-offset-4">About this tool</button>
         </div>
       </div>
     );
@@ -187,7 +188,7 @@ export function NarrowShell(props: NarrowShellProps) {
             <div className="flex items-center gap-2.5">
               <div className="min-w-0 flex-1">{showLevelToggle && <DifficultyToggle fullWidth value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />}</div>
               {showLevelToggle && levelInfoBtn}
-              {mode !== "worksheet" && <PinButton keeper={keeperOn} size="bar" studio />}
+              {mode !== "worksheet" && !layout.phone && <PinButton keeper={keeperOn} size="bar" studio />}
               <button onClick={() => setNarrowDrawerOpen(true)} aria-label="Options" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-indigo-700 ring-1 ring-slate-300 active:bg-slate-50"><SlidersHorizontal size={18} /></button>
             </div>
           </div>
