@@ -96,8 +96,8 @@ export function NarrowShell(props: NarrowShellProps) {
   const { showAnswer, setShowAnswer, handleNewQuestion } = props.question;
   const { numQuestions, setNumQuestions, worksheet, showWorksheetAnswers, setShowWorksheetAnswers, worksheetFontSize, narrowRevealed, setNarrowRevealed, handleGenerateWorksheet } = props.sheet;
   const toolName = config.tools[currentTool].name;
-  // Depth has no phone layout: an old link or saved mode lands on Worked example instead
-  useEffect(() => { if (mode === "depth") setMode("single"); }, [mode, setMode]);
+  // Depth (and, on a phone, Worksheet) has no narrow layout: an old link or saved mode lands on Worked example instead
+  useEffect(() => { if (mode === "depth" || (mode === "worksheet" && !isTablet)) setMode("single"); }, [mode, setMode, isTablet]);
   const toggleNarrowReveal = (idx: number) => {
     // A no-op while "Show All" is on — every card already reads as revealed
     // via showWorksheetAnswers, so recording it here too would let it stay
@@ -113,7 +113,8 @@ export function NarrowShell(props: NarrowShellProps) {
   const modeChoices: Array<{ m: "whiteboard" | "single" | "worksheet"; label: string; sub: string }> = [
     ...(isTablet ? [{ m: "whiteboard" as const, label: "Whiteboard", sub: "Show it to the class" }] : []),
     { m: "single", label: "Worked example", sub: "Step through a full solution" },
-    { m: "worksheet", label: "Worksheet", sub: "A set of questions to try" },
+    // the phone has no Worksheet for now; tablets keep it
+    ...(isTablet ? [{ m: "worksheet" as const, label: "Worksheet", sub: "A set of questions to try" }] : []),
   ];
   const modeLabel = mode === "worksheet" ? "Worksheet" : "Worked example";
   const multiTopic = toolKeys.length > 1;
@@ -215,6 +216,7 @@ export function NarrowShell(props: NarrowShellProps) {
             <button onClick={() => setNarrowDrawerOpen(false)} aria-label="Close" className="w-10 h-10 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100"><X size={22} /></button>
           </div>
           <div className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-4">
+            {modeChoices.length > 1 && (
             <div className="bg-white rounded-2xl border border-slate-200 p-4">
               <div className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3 text-center">Mode</div>
               <div className="flex flex-wrap justify-center gap-2">
@@ -224,6 +226,7 @@ export function NarrowShell(props: NarrowShellProps) {
                 ))}
               </div>
             </div>
+            )}
             {toolKeys.length > 1 && (
               <div className="bg-white rounded-2xl border border-gray-200 p-4">
                 <div className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3 text-center">Topic</div>
