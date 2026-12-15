@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { DecisionProblem, SolveStep } from "../decision/types";
 
 // ── The figure, at a readable size ──────────────────────────────────────────────────────────────
-export function Figure({ problem, shown, step, height = 380, fill }: { problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; step: SolveStep | undefined; height?: number; fill?: boolean }) {
+export function Figure({ problem, shown, step, height = 380, fill }: { problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; step: SolveStep | undefined; height?: number | string; fill?: boolean }) {
   // `fill`: the working pop-up. Written working (formulation, simplex) is laid out to fill a box, so it needs one with a height of its own; a graph sizes itself.
   if (fill && !problem.gx) return <div className="relative h-[320px] w-full lg:h-full lg:min-h-[320px] max-lg:h-full max-lg:min-h-[320px]">{shown(step)}</div>;
   if (problem.lp || problem.sx) return <div className="relative">{shown(step)}</div>;
@@ -17,7 +17,7 @@ export function FigurePanel({ children, className = "" }: { children: ReactNode;
   useLayoutEffect(() => { const el = inner.current; setHas(!!el && (el.querySelector("svg, table, img, canvas") !== null || (el.textContent ?? "").trim().length > 0)); }, [children]);
   return (
     <div className={has ? `mt-3 rounded-lg bg-slate-50 p-2 ring-1 ring-slate-200 ${className}` : "hidden"} style={{ backgroundImage: "radial-gradient(#e2e8f0 1px, transparent 1px)", backgroundSize: "18px 18px" }}>
-      <div ref={inner}><div className="rounded-xl bg-white/90 p-2">{children}</div></div>
+      <div ref={inner} className="lg:h-full"><div className="rounded-xl bg-white/90 p-2 lg:h-full">{children}</div></div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
+import OpenSolution from "../../shared/decision/OpenSolution";
 import { DecisionShell, type DecisionProblem, type DecisionShellProps, type GenerateContext, type SolveStep } from "../../shared/decision";
 import type { ShellOption } from "../../shared/decision/types";
-import LpCanvas, { LpSolution, LpStageFigure } from "../../shared/decision/LpWorking";
+import LpCanvas, { LpStageFigure } from "../../shared/decision/LpWorking";
 import { generateConstraint } from "../../shared/decision/lpGenL23";
 import { generateProblem } from "../../shared/decision/lpProblem";
 import { solveLp } from "../../shared/decision/lpSolve";
@@ -51,7 +52,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
 const solve = (p: DecisionProblem): SolveStep[] => solveLp(p);
 const renderCanvas = (p: DecisionProblem, step: SolveStep | undefined) => <LpCanvas p={p} step={step} />;
 /** a phone shows the whole solution as one open page */
-const renderSolution = (_p: DecisionProblem, steps: SolveStep[]) => <LpSolution steps={steps} />;
+const renderSolution = (p: DecisionProblem, steps: SolveStep[]) => <OpenSolution problem={p} steps={steps} />;
 
 const OPTIONS: ShellOption[] = [
   {

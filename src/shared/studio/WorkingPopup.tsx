@@ -1,13 +1,18 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronDown, X } from "lucide-react";
+import { ChevronDown, FileText, Maximize2, X } from "lucide-react";
 import type { DecisionProblem, SolveStep } from "../decision/types";
-import StepCascade from "../decision/StepCascade";
 import { InlineMath } from "../components/MathRenderer";
 import { useLayoutMode, usePhoneDevice } from "../layoutMode";
 import { Figure } from "./figure";
 import type { CSSProperties } from "react";
+import { rowsOf } from "./StepContent";
+import WorkingPage, { Newest } from "../decision/WorkingPage";
+import { Row } from "../decision/LpWorking";
+import type { SolveStep as MechStep } from "../decision/types";
+import StepCascade from "../decision/StepCascade";
 import QuestionText from "../decision/QuestionText";
 import { GxGraphOnly } from "../decision/GxWorking";
+import { MechPinned, buildChosen } from "../mechanics/MechWorking";
 import PhoneWorking from "./PhoneWorking";
 
 const useNarrowWindow = (): boolean => {
@@ -18,13 +23,33 @@ const useNarrowWindow = (): boolean => {
 
 /** The working as a pop-up, the same for an exam part and a skill question: the whole screen on a phone (one list of small steps, finished ones folded), and on a laptop or tablet the working
  *  space on the left with the steps beside it. `toggle` offers the key steps / every step switch when the tool can fold its working. */
-export default function WorkingPopup({ problem, shown, title, prompt, steps, model, onClose, toggle }: {
+/** the mechanics canvas: the same working page every canvas tool uses (heading, centred column, the rows each step adds, the newest in blue); the picture is not on it, it is above the reasons */
+function MechPage({ steps, idx }: { steps: MechStep[]; idx: number }) {
+  const upto = steps.slice(0, idx + 1);
+  const col = { display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "0.5em" } as const;
+  return (
+    <WorkingPage watch={`${idx}`}>
+      <div style={col}>
+        {upto.map((st, i) => {
+          const rows = rowsOf(st), line = <div key={i} style={{ ...col, marginTop: i ? "0.7em" : 0 }}>{rows.map((r, j) => <Row key={j} r={r} fresh={i === idx} big={r.k === "tex"} />)}</div>;
+          return i === idx ? <Newest key={i}>{line}</Newest> : line;
+        })}
+      </div>
+    </WorkingPage>
+  );
+}
+
+export default function WorkingPopup({ problem, shown, title, prompt, steps, model, onClose, toggle, onShowQuestion }: {
+  /** opens the Enlarged Question (question, givens and picture) over the working; the Question button and the picture both use it */
+  onShowQuestion?: () => void;
   problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode;
   title: string; prompt: string; steps: SolveStep[]; model: string[] | null; onClose: () => void;
   toggle?: { every: boolean; onToggle: () => void };
 }) {
   const layoutPhone = useLayoutMode().phone, phoneDevice = usePhoneDevice(), narrow = useNarrowWindow(), phone = layoutPhone || phoneDevice || narrow;   // the real window width wins over "View as": the split cannot fit in under 641px   // a phone held sideways is still a phone
   const [at, setAt] = useState(0);
+  const [qPop, setQPop] = useState(false);
+  const [picPop, setPicPop] = useState(false);   // a static picture, large, on request   // laptop: the question on request, as a pop-up over the working
   const [qOpen, setQOpen] = useState(!phone);   // the question is always whole: open at full width on a laptop, folded to one line on a phone until asked for
   const beats = steps.length + (model ? 1 : 0);
   const reach = Math.min(at, Math.max(0, beats - 1));
@@ -49,12 +74,17 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
     return () => window.removeEventListener("keydown", onKey);
   }, [beats, onClose]);
   // a tool with a dedicated diagram (a graph, a network, a flow) puts it on the left and the running working on the right; written working (a formulation, a tableau) is the left page and its steps the right
-  const diagram = !!(problem.gx || problem.network || problem.flow || problem.cpa || steps.some((x) => x.gxView || x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
+  // a mechanics diagram that does not change (every Diagram Display but "build") is a static picture: it sits above the reasons and the canvas keeps the room
+  // a blurred diagram the teacher chose to Build keeps building in the working
+  const mech = problem.mech && buildChosen(problem.mech) ? { ...problem.mech, display: "build" as const } : problem.mech;
+  const mechStatic = !!mech?.scene && mech.display !== "build";
+  const diagram = !!(problem.gx || (mech?.scene && !mechStatic) || problem.network || problem.flow || problem.cpa || steps.some((x) => x.gxView || x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="flex w-full flex-col bg-white sm:h-[96vh] sm:max-w-none sm:rounded-2xl sm:shadow-2xl">
+      <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="relative flex w-full flex-col bg-white sm:h-[96vh] sm:max-w-none sm:rounded-2xl sm:shadow-2xl [&_.step-badge]:!hidden" style={{ "--new-ink": "#0f172a" } as CSSProperties}>
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
           <div className="min-w-0 flex-1 text-sm font-semibold">{title}</div>
+          {!phone && <button onClick={() => (onShowQuestion ? onShowQuestion() : setQPop(true))} className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"><FileText size={14} /> Question</button>}
           {toggle && <button onClick={toggle.onToggle} className="text-xs font-semibold text-indigo-700 hover:underline">{toggle.every ? "Key steps" : "Every step"}</button>}
           <button onClick={onClose} aria-label="Close the working" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={20} /></button>
         </div>
@@ -64,40 +94,59 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
             <span className={`min-w-0 flex-1 text-[13px] leading-snug text-slate-600 ${qOpen ? "" : "truncate"}`}>{qOpen ? null : <span className="font-semibold text-slate-800">Question · </span>}{qOpen ? null : <InlineMath text={prompt.replace(/\n+/g, " ")} />}{qOpen && <span className="font-semibold text-slate-800">Question</span>}</span>
             <ChevronDown size={16} className={`mt-0.5 shrink-0 text-slate-400 transition ${qOpen ? "rotate-180" : ""}`} />
           </button>
-          {qOpen && <div className="max-h-[38vh] overflow-y-auto px-4 pb-2.5"><QuestionText prompt={prompt} size="text-[13px] sm:text-sm" compact /></div>}
+          {qOpen && <div className="max-h-[38vh] overflow-y-auto px-4 pb-2.5"><QuestionText prompt={prompt} size="text-[13px] sm:text-sm" compact flat /></div>}
         </div>
         )}
         {phone ? (
-          /* phone: no split, small type; the graph is pinned and each finished step folds to one line */
-          <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} />
+          /* phone: no split; the graph (if any) is pinned and the steps come down the page like written working, every step so far open at reading size */
+          <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} open />
         ) : (
           <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
             {figStep && (diagram
               /* a dedicated diagram: just the diagram on the left, at the size that fits; all the written working is in the steps on the right */
               ? <div className="relative h-[42%] shrink-0 border-b border-slate-100 bg-slate-50/60 p-2 lg:h-auto lg:w-[46%] lg:border-b-0 lg:border-r">
-                  <div className="absolute inset-2">{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
+                  <div className="absolute inset-2">{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : mech ? <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:w-full"><MechPinned data={mech} view={figStep.mechView} /></div> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
+                </div>
+              : mechStatic
+              ? <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:min-w-0 lg:flex-1 lg:border-b-0 lg:border-r" style={{ "--working-scale": 0.74 } as CSSProperties}>
+                  <div className="relative h-[320px] w-full lg:h-full lg:min-h-[320px]"><MechPage steps={steps} idx={step} /></div>
                 </div>
               : <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:min-w-0 lg:flex-1 lg:border-b-0 lg:border-r" style={{ "--working-scale": 0.74 } as CSSProperties}>
                   <Figure problem={problem} shown={shown} step={figStep} height={420} fill />
                 </div>)}
-            <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${diagram ? "" : "lg:w-[360px] lg:flex-none xl:w-[400px]"}`}>
-              {/* the question stays in view above the steps: whole, foldable, never a strip across the top */}
-              <div className="shrink-0 border-b border-slate-200 bg-slate-50">
-                <button onClick={() => { qTouched.current = true; setQOpen((o) => !o); }} aria-expanded={qOpen} className="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Question</span>
-                  <ChevronDown size={14} className={`text-slate-400 transition ${qOpen ? "rotate-180" : ""}`} />
-                </button>
-                {qOpen && <div className="max-h-[30vh] overflow-y-auto px-3 pb-2.5"><QuestionText prompt={prompt} size="text-[13px]" compact /></div>}
-              </div>
+            <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${diagram ? "" : "lg:w-[42%] lg:flex-none"}`}>
+              {/* two patterns: a picture beside the page (the page is both the maths and the reasons), or a canvas that holds the working with only the reasons beside it */}
               {diagram
-                ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} roomy />
-                : <div className="relative min-h-0 flex-1"><div className="absolute inset-0">
+                ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} open scale={1.1} />
+                : <div className="flex min-h-0 flex-1 flex-col">
+                  {mechStatic && mech && mech.display !== "hidden" && (
+                    <button onClick={() => (onShowQuestion ? onShowQuestion() : setPicPop(true))} title="Show the picture large" aria-label="Show the picture large" className="group relative mx-auto block w-full shrink-0 cursor-zoom-in border-b border-slate-100 px-4 py-3 text-left [&_svg]:mx-auto [&_svg]:max-h-[34vh] [&_svg]:w-auto [&_svg]:max-w-full">
+                      <MechPinned data={mech} view={figStep?.mechView} />
+                      <span className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-slate-500 opacity-70 group-hover:opacity-100"><Maximize2 size={14} /></span>
+                    </button>)}
+                  <div className="relative min-h-0 flex-1"><div className="absolute inset-0">
                     <StepCascade steps={steps} idx={step} answer={model && reach >= steps.length ? model.join("\n") : null} all={false} />
-                  </div></div>}
+                  </div></div></div>}
             </div>
           </div>
         )}
-        <div className="flex items-center justify-between gap-3 border-t border-slate-200 px-4 py-3 sm:pr-20">
+        {picPop && mech && (
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-slate-900/30 p-6" onClick={() => setPicPop(false)}>
+            <div role="dialog" aria-label="The picture" onClick={(e) => e.stopPropagation()} className="w-full max-w-5xl rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-slate-200">
+              <div className="mb-3 flex items-center justify-between"><span className="text-xs font-semibold uppercase tracking-widest text-slate-400">Picture</span><button onClick={() => setPicPop(false)} aria-label="Close the picture" className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={18} /></button></div>
+              <div className="[&_svg]:mx-auto [&_svg]:max-h-[70vh] [&_svg]:w-full"><MechPinned data={mech} view={figStep?.mechView} /></div>
+            </div>
+          </div>
+        )}
+        {qPop && (
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-slate-900/30 p-6" onClick={() => setQPop(false)}>
+            <div role="dialog" aria-label="The question" onClick={(e) => e.stopPropagation()} className="max-h-full w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-slate-200">
+              <div className="mb-3 flex items-center justify-between"><span className="text-xs font-semibold uppercase tracking-widest text-slate-400">Question</span><button onClick={() => setQPop(false)} aria-label="Close the question" className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={18} /></button></div>
+              <QuestionText prompt={prompt} size="text-xl" flat />
+            </div>
+          </div>
+        )}
+        <div className="flex items-center justify-between gap-3 border-t border-slate-200 px-4 py-3">
           <button onClick={() => setAt(Math.max(0, reach - 1))} disabled={reach === 0} className="h-10 rounded-full px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 disabled:opacity-30">‹ Back</button>
           <span className="text-xs font-semibold text-slate-400">Step {reach + 1} of {beats}</span>
           <button onClick={() => (reach >= beats - 1 ? onClose() : setAt(reach + 1))} className="h-10 rounded-full bg-indigo-600 px-5 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700">{reach >= beats - 1 ? "Done" : "Next step ›"}</button>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Eye, EyeOff, ListOrdered, RefreshCw, SlidersHorizontal, X } from "lucide-react";
+import { Eye, ListOrdered, RefreshCw, SlidersHorizontal, X } from "lucide-react";
 import type { DecisionProblem, DecisionShellProps, ShellOption, SolveStep } from "../decision/types";
 import { holds, levelOption, offeredAt, optionValue, resolvedOptions } from "../decision/options";
 import { generateFromSeed, generateSeeded, replaySeeded } from "../seededGenerate";
@@ -25,6 +25,7 @@ import QuestionText from "../decision/QuestionText";
 import { ProjectButton, ProjectCard } from "./ProjectCard";
 import WorkingPopup from "./WorkingPopup";
 import { GxGraphOnly } from "../decision/GxWorking";
+import InfoTip from "./InfoTip";
 
 // ═════════════════════════════════════════════════════════════════════
 // StudioSkill — the Studio design for an ordinary skill tool (one question, its working, its answer), taking the same props as DecisionShell so a Decision tool can be switched over by
@@ -84,13 +85,17 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [aboutOpen]);
-  const [pending, setPending] = useState(false);     // a choice was made that waits for the next question
-  const [infoFor, setInfoFor] = useState<string | null>(null);
   const [tabPicked, setTabPicked] = useState<QOTab | null>(null);
   const [working, setWorking] = useState(false);
   const [projected, setProjected] = useState(false);
   const [every, setEvery] = useState(false);
   const [answer, setAnswer] = useState(false);
+  useEffect(() => {
+    if (!answer) return;
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") setAnswer(false); };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [answer]);
 
   const setUrl = (s: string | null, lv: number, ch: Chosen, p: DecisionProblem | null) => {
     const seed = p && seedOf(p);
@@ -99,7 +104,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
     for (const [k, v] of Object.entries(ch)) q.set(`o_${k}`, v);
     window.history.replaceState(null, "", `${window.location.pathname}?${q.toString()}`);
   };
-  const show = (s: string | null, lv: number, ch: Chosen, p: DecisionProblem | null) => { setPending(false); setSub(s); setLevel(lv); setChosen(ch); setProblem(p); setAnswer(false); setWorking(false); setProjected(false); setUrl(s, lv, ch, p); };
+  const show = (s: string | null, lv: number, ch: Chosen, p: DecisionProblem | null) => { setSub(s); setLevel(lv); setChosen(ch); setProblem(p); setAnswer(false); setWorking(false); setProjected(false); setUrl(s, lv, ch, p); };
 
   const topics: StudioTopic[] = tools.map((t) => ({ key: t.key, label: t.label, blurb: t.blurb ?? "" }));
 
@@ -189,7 +194,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
     if (o.displayOnly) {
       const again = replaySeeded(problem, () => generate(level, ctxOf(sub, level, next)));
       show(sub, level, next, again ?? problem);
-    } else { setChosen(next); setPending(true); setUrl(sub, level, next, problem); }
+    } else { show(sub, level, next, freshQuestion(sub, level, next)); setProjected(false); }   // a choice that changes the numbers gives a new question straight away
   };
   const pick = (o: ShellOption, v: string) => {
     if (!o.multi) return change(o, v);
@@ -206,11 +211,17 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const qs = config.questionStage;
   const stageFig = !!qs?.figure && (!qs.hasFigure || qs.hasFigure(problem)) && (!qs.figureInStudio || qs.figureInStudio(problem));   // the tool's own question picture (a table, a given graph)
   // the canvas before any working: a graph's blank axes on their own (not the old page's "your graph and working build up here"), any other tool's canvas as it is
-  const canvasFigure = problem.gx ? <div style={{ height: "min(380px, 80vw)" }}><GxGraphOnly p={problem} step={undefined} /></div> : <Figure problem={problem} shown={shown} step={undefined} />;
-  const showFigure = stageFig || !qs?.figure || !!qs.blankCanvas?.(problem);   // else its canvas as it stands before any working (a graph's blank axes)
+  const canvasFigure = problem.gx ? <div className="h-[min(46vh,420px,80vw)] lg:h-full"><GxGraphOnly p={problem} step={undefined} /></div> : <div className="h-[min(46vh,420px)] lg:h-full"><Figure problem={problem} shown={shown} step={undefined} height="100%" /></div>;
+  // a tool with its own Studio question layout (mechanics: the diagram alone in its cell, the givens under the words) uses that; otherwise its question figure or its canvas as it stands
+  const studioFig = qs?.studio ? (qs.studio.figure?.(problem, false) ?? null) : null;
+  const studioExtra = qs?.studio?.extra?.(problem) ?? null;
+  const showFigure = qs?.studio ? !!studioFig : stageFig || !qs?.figure || !!qs.blankCanvas?.(problem);   // else its canvas as it stands before any working (a graph's blank axes)
+  const figureNode: ReactNode = qs?.studio ? studioFig : stageFig && qs?.figure ? <div className="max-h-[50vh] overflow-auto lg:flex lg:h-full lg:max-h-none lg:items-center lg:justify-center" style={{ zoom: 0.8 }}>{qs.figure(problem)}</div> : canvasFigure;
 
   // ── header pieces (shared by the laptop and phone arrangements)
-  const backBtn = <button onClick={() => show(null, level, {}, null)} aria-label="Back to the topics" title="Back to the topics" className="flex h-9 w-9 items-center justify-center gap-1 rounded-full text-xl leading-none text-slate-500 hover:bg-slate-100 hover:text-slate-800 lg:w-auto lg:px-3">‹<span className="hidden text-sm font-medium lg:inline">Topics</span></button>;
+  // "Topics" goes back to the hub page the student came from (the chapter, on its Practise tab), never to a menu of this tool's topics
+  const goBack = () => { if (document.referrer && new URL(document.referrer).origin === window.location.origin && window.history.length > 1) window.history.back(); else window.location.href = backHref; };
+  const backBtn = <button onClick={goBack} aria-label="Back to the topics" title="Back to the topics" className="flex h-9 w-9 items-center justify-center gap-1 rounded-full text-xl leading-none text-slate-500 hover:bg-slate-100 hover:text-slate-800 lg:w-auto lg:px-3">‹<span className="hidden text-sm font-medium lg:inline">Topics</span></button>;
   const titleBlock = (align: string) => (
     <div className={align}>
       <div className="truncate text-[11px] font-semibold uppercase tracking-widest text-slate-400">{config.pageTitle}</div>
@@ -263,26 +274,24 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
                 <div className="mb-2 flex items-center gap-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">{o.label}</span>
                   {o.multi && <span className="text-[11px] text-slate-400">choose any</span>}
-                  {o.info && <button onClick={() => setInfoFor(infoFor === o.key ? null : o.key)} aria-label={`About ${o.label}`} aria-expanded={infoFor === o.key} className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full !text-[11px] font-bold text-slate-400 ring-1 ring-slate-300 hover:text-slate-600">i</button>}
+                  {o.info && <InfoTip text={o.info} label={`About ${o.label}`} />}
                   {o.displayOnly && <span className="text-[11px] text-slate-400">· changes this question</span>}
                 </div>
-                {infoFor === o.key && o.info && <p className="mb-3 text-xs leading-snug text-slate-500">{o.info}</p>}
                 <OptionGrid items={levelOption(o, level).choices.map((c) => { const off = !!c.disabledWhen && holds(c.disabledWhen, values); return { ...c, active: on.includes(c.value) && !off, disabled: off }; })} onPress={(v) => pick(o, v)} />
               </div>
             );
           })}
         </div>
-        <div className="border-t border-slate-200 bg-white p-3 sm:pr-20">
-          {pending && <p className="mb-2 text-center text-xs text-slate-500">These choices change the numbers, so they start with the next question.</p>}
-          <button onClick={() => { if (pending) { show(sub, level, chosen, freshQuestion(sub, level, chosen)); } setOptsOpen(false); }} className="h-11 w-full rounded-full bg-indigo-600 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700">{pending ? "New question with these" : "Done"}</button>
-        </div>
       </div>
     </div>
   );
 
+  const workingBtn = <button onClick={() => setWorking(true)} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-lg shadow-indigo-200 hover:bg-indigo-700"><ListOrdered size={16} /> Show the working</button>;
+  const answerBtn = answerText ? <button onClick={() => setAnswer(true)} className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-slate-700 shadow-lg ring-1 ring-slate-200 hover:bg-slate-50"><Eye size={16} /> Reveal answer</button> : null;
+  const newBtn = <button onClick={() => show(sub, level, chosen, freshQuestion(sub, level, chosen))} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-xl shadow-indigo-300/60 transition hover:bg-indigo-700"><RefreshCw size={16} /> New question</button>;
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-200/70 text-slate-900">
-      <main className="mx-auto max-w-5xl px-4 pt-3 pb-28">
+    <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-200/70 text-slate-900 lg:h-dvh lg:overflow-hidden">
+      <main className="mx-auto max-w-5xl px-4 pt-3 pb-28 lg:flex lg:h-full lg:flex-col lg:pb-20">
         {/* one header card, balanced: laptop = title on the left, the level in the middle, the options on the right; phone = a centred title between back and more, then the level full width. The level's meaning is behind the (i), never written under the title. */}
         <header className="rounded-2xl bg-white px-3 py-2.5 shadow-md ring-1 ring-slate-200 sm:px-4">
           <div className="hidden items-center gap-4 lg:grid lg:grid-cols-[1.35fr_auto_1fr]">
@@ -309,34 +318,38 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
           </div>
         </header>
 
-        <div className="mt-4">
-          <div className="min-w-0">
-            <section className="relative rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200">
-              <ProjectButton onClick={() => setProjected(true)} />
-              <div className="lg:flex lg:items-start lg:gap-6">
-              <div className="min-w-0 lg:flex-1"><QuestionText prompt={problem.prompt} size={showFigure ? "text-base sm:text-lg" : "text-base sm:text-lg xl:text-xl"} compact={showFigure} /></div>
-              {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}
-              {showFigure && <FigurePanel className="lg:mt-9 lg:w-[42%] lg:shrink-0">{stageFig && qs?.figure ? <div style={{ zoom: 0.8 }}>{qs.figure(problem)}</div> : canvasFigure}</FigurePanel>}
+        <div className="mt-4 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
+          <section className="relative rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
+            <div className="lg:flex lg:min-h-0 lg:flex-1 lg:items-stretch lg:gap-6">
+              <div className="relative min-w-0 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
+                <QuestionText prompt={problem.prompt} size={showFigure ? "text-base sm:text-lg lg:text-xl xl:text-2xl" : "text-base sm:text-lg lg:text-xl xl:text-2xl"} compact={showFigure} flat />
+                {studioExtra && <div className="mt-4">{studioExtra}</div>}
               </div>
-              {answer && answerText && (
-                <div className="-mx-5 -mb-5 mt-5 rounded-b-2xl border-t border-indigo-100 bg-indigo-50/70 px-5 py-4">
-                  <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-indigo-500">Answer</div>
-                  <div className="text-base leading-relaxed">{answerText.split("\n").map((ln, i) => <div key={i}><InlineMath text={ln} /></div>)}</div>
-                </div>
-              )}
-            </section>
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-              <button onClick={() => setWorking(true)} className="inline-flex h-9 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow shadow-indigo-200 hover:bg-indigo-700"><ListOrdered size={16} /> Show the working</button>
-              {answerText && <button onClick={() => setAnswer((a) => !a)} aria-expanded={answer} className="inline-flex h-9 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50">{answer ? <EyeOff size={16} /> : <Eye size={16} />} {answer ? "Hide answer" : "Reveal answer"}</button>}
+              {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}
+              {showFigure && <div className="relative mt-3 lg:mt-0 lg:h-full lg:w-[46%] lg:shrink-0"><FigurePanel className="!mt-0 lg:h-full">{figureNode}</FigurePanel><ProjectButton corner onClick={() => setProjected(true)} /></div>}
             </div>
+          {!showFigure && <div className="absolute right-3 top-3"><ProjectButton onClick={() => setProjected(true)} /></div>}
+          </section>
+          {/* phone: the actions in a row under the card; laptop and tablet: they float (below) */}
+          <div className="mt-3 flex flex-wrap items-center gap-3 lg:hidden">
+            {workingBtn}{answerBtn}
           </div>
         </div>
       </main>
 
-      {projected && <ProjectCard label={tool.label} prompt={problem.prompt} onClose={() => setProjected(false)}
-        figure={showFigure ? (stageFig && qs?.figure ? qs.figure(problem) : canvasFigure) : undefined} />}
+      {projected && <ProjectCard actions={<>{!working && workingBtn}{answerBtn}</>} label={tool.label} wide={!!qs?.studio?.wide?.(problem)} prompt={problem.prompt} onClose={() => setProjected(false)}
+        figure={showFigure ? (qs?.studio ? qs.studio.figure?.(problem, true) : stageFig && qs?.figure ? qs.figure(problem) : canvasFigure) : undefined} extra={studioExtra} />}
 
       {sheet}
+      {answer && answerText && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4" onClick={() => setAnswer(false)}>
+          <div role="dialog" aria-modal="true" aria-label="Answer" onClick={(e) => e.stopPropagation()} className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-slate-200">
+            <div className="mb-2 flex items-center justify-between"><div className="text-[11px] font-bold uppercase tracking-wider text-indigo-500">Answer</div>
+              <button onClick={() => setAnswer(false)} aria-label="Close the answer" className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={18} /></button></div>
+            <div className="text-xl leading-relaxed">{answerText.split("\n").map((ln, i) => <div key={i}><InlineMath text={ln} /></div>)}</div>
+          </div>
+        </div>
+      )}
       {aboutOpen && <InfoModal infoSections={aboutSections} title={config.pageTitle} model={aboutModel} current={sub} onClose={() => setAboutOpen(false)} />}
       {basket.ui}
 
@@ -344,12 +357,13 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
         optionsAt={(i) => groups.filter((o, k) => groups.findIndex((g) => g.key === o.key) === k && offeredAt(o, i + 1, sub)).map((o) => levelOption(o, i + 1)).filter((o) => o.choices.length > 1)
           .map((o) => { const on = optionValue(o, undefined, i + 1, sub).split(","); return { title: o.label, info: o.info, items: o.choices.map((c) => ({ label: c.label, on: on.includes(c.value) })) }; })} />}
 
-      {working && <WorkingPopup key={String(every)} problem={problem} shown={shown} title="Working" prompt={problem.prompt} steps={wSteps} model={null} onClose={() => setWorking(false)}
+      {working && <WorkingPopup key={String(every)} problem={problem} shown={shown} title="Working" prompt={problem.prompt} steps={wSteps} model={null} onClose={() => setWorking(false)} onShowQuestion={() => setProjected(true)}
         toggle={folded.length !== steps.length ? { every, onToggle: () => setEvery((e) => !e) } : undefined} />}
 
-      <button onClick={() => show(sub, level, chosen, freshQuestion(sub, level, chosen))} className="fixed bottom-4 right-4 sm:right-16 z-20 inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-xl shadow-indigo-300/60 transition hover:bg-indigo-700">
-        <RefreshCw size={16} /> New question
-      </button>
+      {/* laptop and tablet: the actions float at the bottom right, so the card can use the whole screen above them; the phone keeps the row under the card and one floating New question */}
+      <div className="fixed bottom-4 left-4 z-20 hidden lg:flex">{workingBtn}</div>
+      <div className="fixed bottom-4 right-4 z-20 hidden items-center gap-2 lg:flex">{answerBtn}{newBtn}</div>
+      <div className="fixed bottom-4 right-4 z-20 lg:hidden">{newBtn}</div>
     </div>
   );
 }

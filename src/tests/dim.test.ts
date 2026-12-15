@@ -13,7 +13,8 @@ import { symTex, frTex, dimTex, M } from "../shared/decision/dimTex";
 import { examSetHtml, skillSheetHtml } from "../shared/decision/printExam";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
-import DimCanvas, { DimSolution } from "../shared/decision/DimWorking";
+import DimCanvas from "../shared/decision/DimWorking";
+import OpenSolution from "../shared/decision/OpenSolution";
 import { withSeededRandom } from "./seededRandom";
 
 // an independent exact solver: the 3×3 system by Cramer's rule on plain fractions (numerator/denominator pairs)
@@ -533,8 +534,9 @@ describe("the phone's open solution page", () => {
     withSeededRandom(95, () => {
       const qs = [genDimsName(2, false, false), genDimsExpr(2, false), genDimsConst(false), genConsistent(2, "show", true), genPowers(3, { context: "named", ask: "find", given: "dims" })];
       for (const q of qs) {
-        const steps = solveDim({ dim: q.data, prompt: q.prompt, answer: { text: q.answerText } } as DecisionProblem);
-        const html = renderToStaticMarkup(createElement(DimSolution, { steps }));
+        const prob = { dim: q.data, prompt: q.prompt, answer: { text: q.answerText } } as DecisionProblem;
+        const steps = solveDim(prob);
+        const html = renderToStaticMarkup(createElement(OpenSolution, { problem: prob, steps }));
         expect(html, q.prompt).not.toContain("katex-error");
         expect(html, q.prompt).toContain("katex");
       }

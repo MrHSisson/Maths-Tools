@@ -1,7 +1,7 @@
-import { DecisionShell, mechProblem, solveMech, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
+import OpenSolution from "../../shared/decision/OpenSolution";
+import { DecisionShell, mechProblem, solveMech, type DecisionProblem, type GenerateContext, type SolveStep, type DecisionShellProps } from "../../shared/decision";
 import type { ShellOption } from "../../shared/decision/types";
 import { MechCanvas, MECH_STAGE, pickOne, type MechProblemData, type DiagramDisplay } from "../../shared/mechanics";
-import { MC_NOTICE } from "./mcNotice";
 import { MC_PRINT } from "./mcPrint";
 import { generateFd } from "./workDone/fd";
 import { generateGrav } from "./workDone/grav";
@@ -56,6 +56,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
 }
 
 const renderCanvas = (p: DecisionProblem, step: SolveStep | undefined) => <MechCanvas data={p.mech!} view={step?.mechView} />;
+const renderSolution = (p: DecisionProblem, steps: SolveStep[]) => <OpenSolution problem={p} steps={steps} />;
 
 const lv = (v: Record<number, string>) => (level: number) => v[level] ?? v[1];
 
@@ -140,37 +141,39 @@ const OPTIONS: ShellOption[] = [
   },
 ];
 
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioWorkDone.tsx) */
+export const workDoneProps: DecisionShellProps = {
+  generate,
+  solve: solveMech,
+  renderCanvas,
+  renderSolution,
+  config: {
+    pageTitle: "Work Done",
+    purpose: "Find the work done by a force: along its line of motion, against resistance, against or by gravity, at an angle (A2), over several stages, and by a force that varies with distance.",
+    instruction: "Question",
+    levels: 3,
+    levelInfo: true,
+    hideMatrix: true,
+    skillSheet: true,
+    questionStage: MECH_STAGE,
+    skillPrint: MC_PRINT,
+    noSandbox: true,
+    levelLabels: {
+      fd: ["Whole numbers in standard units", "Decimals and conversions, answered in kJ", "Find the force or the distance from the work done"],
+      grav: ["Find the work done", "Find the height or the mass", "Worded situations, with slopes at A2"],
+      angle: ["Find the work done", "Find the force or the distance", "Find the angle, or the work and then the power"],
+      several: ["Two forces over one distance", "A journey with a height change", "Find a distance first, or two stages"],
+      variable: ["A polynomial or kx to a power", "A root, a trigonometric force, a reciprocal; a constant or a limit", "A driving force against a resistance that varies: the speed, or where it stops"],
+      default: ["One question"],
+    },
+    subTools: SUB_TOOLS,
+    options: OPTIONS,
+  },
+};
+
 export default function App() {
-  return (
-    <DecisionShell
-      generate={generate}
-      solve={solveMech}
-      renderCanvas={renderCanvas}
-      config={{
-        pageTitle: "Work Done",
-        purpose: "Find the work done by a force: along its line of motion, against resistance, against or by gravity, at an angle (A2), over several stages, and by a force that varies with distance.",
-        instruction: "Question",
-        levels: 3,
-        levelInfo: true,
-        hideMatrix: true,
-        skillSheet: true,
-        questionStage: MECH_STAGE,
-        skillPrint: MC_PRINT,
-        devNotice: MC_NOTICE,
-        noSandbox: true,
-        levelLabels: {
-          fd: ["Whole numbers in standard units", "Decimals and conversions, answered in kJ", "Find the force or the distance from the work done"],
-          grav: ["Find the work done", "Find the height or the mass", "Worded situations, with slopes at A2"],
-          angle: ["Find the work done", "Find the force or the distance", "Find the angle, or the work and then the power"],
-          several: ["Two forces over one distance", "A journey with a height change", "Find a distance first, or two stages"],
-          variable: ["A polynomial or kx to a power", "A root, a trigonometric force, a reciprocal; a constant or a limit", "A driving force against a resistance that varies: the speed, or where it stops"],
-          default: ["One question"],
-        },
-        subTools: SUB_TOOLS,
-        options: OPTIONS,
-      }}
-    />
-  );
+  return <DecisionShell {...workDoneProps} />;
 }
+
 
 export const __seed = { generate, subTools: SUB_TOOLS };

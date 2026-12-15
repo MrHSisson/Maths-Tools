@@ -1,6 +1,7 @@
+import OpenSolution from "../../shared/decision/OpenSolution";
 import { DecisionShell, type DecisionShellProps, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
 import type { ShellOption } from "../../shared/decision/types";
-import SxCanvas, { SxSolution, SxPrintFigure, SxPrintWorking, SxStageFigure } from "../../shared/decision/SxWorking";
+import SxCanvas, { SxPrintFigure, SxPrintWorking, SxStageFigure } from "../../shared/decision/SxWorking";
 import { generateSimplex, type SxKind } from "../../shared/decision/lpSimplexGen";
 import { solveSimplex, questionBlocks } from "../../shared/decision/lpSimplexSolve";
 
@@ -85,7 +86,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
 
 const solve = (p: DecisionProblem): SolveStep[] => solveSimplex(p);
 const renderCanvas = (p: DecisionProblem, step: SolveStep | undefined) => <SxCanvas p={p} step={step} />;
-const renderSolution = (_p: DecisionProblem, steps: SolveStep[]) => <SxSolution steps={steps} />;
+const renderSolution = (p: DecisionProblem, steps: SolveStep[]) => <OpenSolution problem={p} steps={steps} />;
 
 const OPTIONS: ShellOption[] = [
   {

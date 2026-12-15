@@ -12,7 +12,7 @@ import type { DecisionProblem, SolveStep } from "./types";
 // above it and the working lines below, the newest step's lines in blue. The page never scrolls: it shrinks to the panel it sits in.
 
 const INK = "#0f172a";
-const NEW = "#1d4ed8";
+const NEW = "var(--new-ink, #1d4ed8)";   // the Studio working pop-up sets --new-ink to the ordinary ink: no blue "current line"
 const useIso = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 const label: CSSProperties = { fontSize: 11, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "#64748b", marginBottom: 4 };
 
@@ -27,7 +27,7 @@ function Prose({ text }: { text: string }) {
 }
 
 /** the tables and the working of one beat (or of the question, when `v` is undefined) */
-function Page({ p, v }: { p: DecisionProblem; v: GameViewState | undefined }) {
+export function Page({ p, v }: { p: DecisionProblem; v: GameViewState | undefined }) {
   const d = p.game!;
   const main = v?.main === "work" && d.work ? d.work : v?.main === "reduced" && d.reduced ? d.reduced : d.table;
   const showMain = d.kind !== "build" || d.showGiven;
@@ -112,22 +112,6 @@ export default function GameCanvas({ p, step }: { p: DecisionProblem; step: Solv
   );
 }
 
-/** a game solution on a phone: each step with its caption and working, on one open page, under the question's table */
-export function GameSolution({ p, steps }: { p: DecisionProblem; steps: SolveStep[] }) {
-  if (!p.game || steps.length === 0) return null;
-  const last = steps[steps.length - 1].gameView;
-  return (
-    <div className="flex flex-col gap-4">
-      <div style={{ fontSize: 17 }}><Page p={p} v={last} /></div>
-      {steps.map((s, i) => (
-        <div key={i}>
-          <div style={{ fontSize: 14, color: "#475569", lineHeight: 1.45 }}><Prose text={s.caption} /></div>
-          {s.gameView && s.gameView.lines.length > 0 && <div style={{ fontSize: 16, marginTop: 2, color: INK }}>{s.gameView.lines.map((l, k) => <div key={k}><Prose text={l} /></div>)}</div>}
-        </div>
-      ))}
-    </div>
-  );
-}
 
 /** the question's own tables, flowing under the question in the large question popup (the pay-off table the question is about) */
 export function GameStageFigure({ p }: { p: DecisionProblem }) {

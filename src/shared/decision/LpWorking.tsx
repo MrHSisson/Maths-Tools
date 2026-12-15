@@ -9,7 +9,7 @@ import WorkingPage, { Newest } from "./WorkingPage";
 // grows downward (WorkingPage). Rows are KaTeX rendered to a string with inline styles, so the layout holds on every screen.
 
 const INK = "#0f172a";
-const NEW = "#1d4ed8";
+const NEW = "var(--new-ink, #1d4ed8)";   // the Studio working pop-up sets --new-ink to the ordinary ink: no blue "current line"
 const GIVEN = "#475569";
 
 function Tex({ t }: { t: string }) {
@@ -77,23 +77,6 @@ export function LpStageFigure({ p }: { p: DecisionProblem }) {
           <tbody>{prob.table.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} style={{ border: "1px solid #cbd5e1", padding: "0.25em 0.6em", textAlign: j === 0 ? "left" : "center", fontWeight: j === 0 || i === prob.table!.rows.length - 1 ? 600 : 400 }}>{c}</td>)}</tr>)}</tbody>
         </table>
       )}
-    </div>
-  );
-}
-
-// ── the phone: the whole solution as one open page ──────────────────────────────────────────
-const added = (st: SolveStep): LpRow[] => { const v = st.lpView; return v && v.fresh ? v.rows.slice(v.rows.length - v.fresh) : []; };
-export function LpSolution({ steps }: { steps: SolveStep[] }) {
-  return (
-    <div className="flex flex-col gap-5">
-      {steps.map((st, i) => (
-        <div key={i}>
-          <div style={{ fontSize: 14, color: "#475569", lineHeight: 1.45, marginBottom: 4 }}><Prose text={st.caption} /></div>
-          <div className="flex flex-col gap-2 items-start" style={{ fontSize: 17, color: INK }}>
-            {added(st).map((r, j) => <Row key={j} r={r} fresh={false} big={r.k === "tex"} />)}
-          </div>
-        </div>
-      ))}
     </div>
   );
 }
