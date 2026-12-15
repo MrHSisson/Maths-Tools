@@ -104,6 +104,11 @@
        "`ToolShell.tsx` is the small lessons wrapper; `ToolShellCore.tsx` (about 990 lines) holds the state and picks the screen. The screens (Whiteboard, Worked Example, Worksheet, phone layout) are components in `components/`, and the share-link, option, saved-setup, worksheet-generation and question-lifecycle logic are small files beside it (`shellUrl`, `shellOptions`, `shellPersist`, `worksheetGenerate`, `questionLifecycle`, `useWorksheetFit`, `useVisualiser`); each screen runs behind a failure guard that names it (`shellDiagnostics`, `ShellPartBoundary`), `npm run lint` checks the React hooks rules, and `npm run smoke:shell` opens every screen in a browser to check (both run in CI)"
       ],
       [
+       "`src/shared/components/NarrowShell.tsx` + `NarrowShellStudio.tsx`",
+       "The phone (and tablet-portrait) layout",
+       "`NarrowShell.tsx` is the original; `NarrowShellStudio.tsx` is the restyled one, used only while Developing-tools mode is on (`useRestyle()`); a change to the phone layout goes in both until the restyle replaces the original."
+      ],
+      [
        "`src/shared/index.ts`",
        "The barrel: the one door tools import through",
        "Tools import from `../../shared` only. Several tools still reach around it (a recorded decision)"
@@ -472,6 +477,16 @@
     {
      "t": "p",
      "s": "**For:** several related question types in one tool (for example Elimination and Substitution). **How it works:** small tabs under the title; a tool with only one sub-tool shows none. **Where:** most ToolShell tools."
+    }
+   ]
+  },
+  {
+   "title": "ToolShell restyle (Developing-tools mode, in development)",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "**For:** a quieter, more focused shell for the classroom tools. **How it works:** with Developing-tools mode on, a tool has no header bar (one slim row above one stage card), rounder indigo controls, worked-example steps as flat numbered rows, and its own phone layout (a menu of sub-tools with an (i) on each tile, one header card, no footer bar, the working as a full-screen page). Without the mode everything is as before. **Where:** every ToolShell tool; code in `ToolShellCore.tsx`, `NarrowShellStudio.tsx` and `useRestyle.ts`."
     }
    ]
   },

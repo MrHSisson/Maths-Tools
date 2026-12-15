@@ -19,14 +19,17 @@ const Detail = ({ items }: { items: { label: string; detail: string; choices?: s
 /** "About this tool": what the tool is for, then each sub-tool with its purpose, what its levels mean and what its Question Options do.
  *  With a `config` all of that is read from it (the same level text as the level (i)); without one (games, CS topics) it shows the
  *  hand-written notes. A sub-tool opens its detail with a Back button; phones get a full-screen sheet. */
-export const InfoModal = ({ infoSections, onClose, title, config, current, model }: {
+export const InfoModal = ({ infoSections, onClose, title, config, current, model, openAt }: {
   infoSections: InfoSection[]; onClose: () => void; title?: string; config?: ToolConfig; current?: string;
   /** a ready-made content model (the Decision shell builds its own from its sub-tools); otherwise it is built from `config` or the notes */
   model?: AboutModel;
+  /** open straight on one sub-tool's detail, as a pop-out card (the phone's sub-tool tiles) */
+  openAt?: string;
 }) => {
   const about = useMemo(() => model ?? buildAbout({ infoSections, config }), [infoSections, config, model]);
-  const [open, setOpen] = useState<string | null>(null);
-  const { phone } = useLayoutMode();
+  const [open, setOpen] = useState<string | null>(openAt ?? null);
+  const { phone: isPhone } = useLayoutMode();
+  const phone = isPhone && !openAt;
   const single = about.subTools.length === 1 ? about.subTools[0] : null;
   const sub = about.subTools.find((t) => t.key === open) ?? null;
   const topic = about.topics.find((t) => t.id === open) ?? null;
@@ -57,12 +60,12 @@ export const InfoModal = ({ infoSections, onClose, title, config, current, model
     <div className={`fixed inset-0 z-[100] flex ${phone ? "" : "items-center justify-center"}`} style={{ backgroundColor: "rgba(15,23,42,0.45)" }} onClick={onClose}>
       <div
         className={`bg-white flex flex-col w-full ${phone ? "h-full" : "max-w-xl mx-4 rounded-2xl border border-slate-300 shadow-lift"}`}
-        style={phone ? undefined : { height: "min(80vh, 680px)" }}
+        style={phone ? undefined : openAt ? { maxHeight: "80vh" } : { height: "min(80vh, 680px)" }}
         onClick={(e) => e.stopPropagation()}
         role="dialog" aria-label="About this tool"
       >
         <div className="flex items-center gap-2 px-6 py-4 border-b border-slate-200 flex-shrink-0">
-          {(sub || topic) && <button onClick={() => setOpen(null)} className="text-sm font-semibold text-blue-900 -ml-1 pr-1">‹ Back</button>}
+          {(sub || topic) && !openAt && <button onClick={() => setOpen(null)} className="text-sm font-semibold text-blue-900 -ml-1 pr-1">‹ Back</button>}
           <div className="min-w-0 flex-1">
             <h2 className="text-lg font-semibold text-slate-900 truncate">{sub ? sub.name : topic ? topic.title : "About this tool"}</h2>
             {!sub && !topic && title && <p className="text-sm text-slate-500 truncate">{title}</p>}

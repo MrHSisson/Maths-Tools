@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Bookmark, Check, ChevronDown, Pencil, Pin, Plus, Printer, Trash2, X } from "lucide-react";
 import type { QuestionKeeperMenu } from "../questionKeeper";
 import { useLayoutMode } from "../layoutMode";
+import { useRestyle } from "../useRestyle";
 
 /** The saved-questions control (toolbar; phone: the bottom bar). The main half saves / unsaves the question on screen (filled while it is
  *  saved; disabled when the list is full or the question cannot be saved). The attached chevron opens one panel: save, printing the saved
@@ -13,6 +14,7 @@ const Label = ({ text }: { text: string }) => {
 };
 
 export function PinButton({ keeper, size = "bar", studio = false }: { keeper?: QuestionKeeperMenu; size?: "bar" | "phone"; /** the Studio look: a round pill in the indigo of the Studio pages */ studio?: boolean }) {
+  const restyle = useRestyle();
   const [open, setOpen] = useState(false);
   // on a phone or a tablet the controls are touch targets (40px); the panel opens towards the side that has room, so it never runs off the screen
   const { phone: isPhone, tablet: isTablet } = useLayoutMode();
@@ -64,7 +66,7 @@ export function PinButton({ keeper, size = "bar", studio = false }: { keeper?: Q
           <Bookmark size={16} fill={isPinned ? "currentColor" : "none"} />{keeper.pins.length > 0 && <span>{keeper.pins.length}</span>}
         </button>
       ) : (
-      <div className={`flex overflow-hidden ${studio ? "h-9 rounded-full ring-1 ring-slate-300" : `rounded-xl border border-slate-200 ${phone ? "h-12" : "h-10"}`}`}>
+      <div className={`flex overflow-hidden ${studio ? "h-9 rounded-full ring-1 ring-slate-300" : `${restyle ? "rounded-full" : "rounded-xl"} border border-slate-200 ${phone ? "h-12" : "h-10"}`}`}>
         <button onClick={keeper.onPin} disabled={!canPin} aria-label={title} aria-pressed={isPinned} title={title}
           className={`flex items-center justify-center disabled:opacity-40 ${tone} ${phone ? "w-11" : studio ? "w-9" : "w-9 xl:w-10"}`}>
           <Pin size={phone ? 20 : 18} fill={isPinned ? "currentColor" : "none"} />
