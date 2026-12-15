@@ -3,8 +3,8 @@ import {InlineMath} from "../shared/components/MathRenderer";
 import {pages, typeset, type Sheet} from "./model";
 import {fitGrid} from "./layout";
 
-export default function Grid({sheet,answers,index,select,zoom}:{
-  sheet: Sheet; answers:boolean; index:number; select:(i:number)=>void; zoom:number;
+export default function Grid({sheet,answers,index,select,zoom,heading:onHeading}:{
+  sheet: Sheet; answers:boolean; index:number; select:(i:number)=>void; zoom:number; heading:()=>void;
 }) {
   const probe=useRef<HTMLDivElement>(null);
   const [shape,setShape]=useState({columns:sheet.columns,rows:sheet.rows});
@@ -51,7 +51,7 @@ export default function Grid({sheet,answers,index,select,zoom}:{
       </div>)}
     </div>
     {sheets.map((group,p)=><article key={p} style={{zoom}}>
-      <div className="ws-head">
+      <div className="ws-head" role="button" tabIndex={0} onClick={onHeading} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onHeading();}}}>
         <div className="flex justify-between text-xs font-bold uppercase tracking-widest"><span>{answers?"Answer sheet":"Practice"}</span>{!answers && <span>Name ___________________</span>}</div>
         <h1>{sheet.title}</h1><InlineMath text={typeset(sheet.instruction)}/>
       </div>

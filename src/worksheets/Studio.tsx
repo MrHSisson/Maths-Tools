@@ -1,10 +1,11 @@
+import WorksheetHome from "./WorksheetHome";
 import TeachingNav from "../components/TeachingNav";
 import {RepresentationPicker} from "../representations/Picker";
 import {LineControls} from "./LineControls";
 import { useEffect, useRef, useState } from "react";
 import Library, {type Reference} from "./Library";
 import {useDevMode} from "../devMode";
-import { Undo2, Redo2, Cloud, ArrowDown, ArrowUp, Copy, Download, Plus, Printer, Trash2, Upload } from "lucide-react";
+import { ArrowLeft, X, Undo2, Redo2, Cloud, ArrowDown, ArrowUp, Copy, Download, Plus, Printer, Trash2, Upload } from "lucide-react";
 import Grid from "./Grid";
 import {loadKaTeX} from "../shared/katex";
 import Book from "./Book";
@@ -30,7 +31,7 @@ function drafts() {
     try { list.set(key.slice(prefix.length), parseSheet(localStorage.getItem(key)!)); }
     catch { /* Leave unreadable drafts untouched. */ }
   }
-  return list;
+  return new Map([...list].sort(([a],[b])=>Number(localStorage.getItem("ws-recent:"+b))-Number(localStorage.getItem("ws-recent:"+a))));
 }
 
 function reference(key:string):Reference|undefined {
@@ -59,6 +60,9 @@ export default function Studio() {
     const requested = new URLSearchParams(location.search).get("id");
     return requested && library.has(requested) ? requested : library.keys().next().value ?? crypto.randomUUID();
   });
+  const [home, setHome] = useState(() => !library.has(new URLSearchParams(location.search).get("id") ?? ""));
+  const [panel, inspect] = useState<"Sheet"|"Layout"|"Question"|null>(null);
+  const edit = (n:number) => { select(n); inspect("Question"); };
   const [s, set] = useState(library.get(id) ?? templates[0]);
   const [source,link]=useState(()=>reference(id));
   function remember(key:string,ref:Reference) {
@@ -93,25 +97,29 @@ export default function Studio() {
     patch({sections,items}); select(at);
   }
   useEffect(() => {
+    if (home) return;
     const watch = new ResizeObserver(([entry]) => scale(Math.min(1, entry.contentRect.width / 795)));
     watch.observe(canvas.current!);
     return () => watch.disconnect();
-  }, []);
+  }, [home]);
   useEffect(() => {
+    if (home) return;
     try {
       localStorage.setItem(prefix + id, JSON.stringify(s));
-      setLibrary(prev => new Map(prev).set(id, s));
+      setLibrary(prev => new Map([[id,s], ...[...prev].filter(([key])=>key!==id)]));
+      localStorage.setItem("ws-recent:"+id,String(Date.now()));
       mark(true);
     } catch { mark(false); }
-  }, [s, id]);
+  }, [s, id, home]);
   useEffect(()=>{
-    const params=new URLSearchParams({id});
+    const params=new URLSearchParams(home ? {} : {id});
     if(shared)params.set("library","");
     if(shared && lesson)params.set("deck",lesson);
-    history.replaceState(history.state, "", "?"+params);
-  }, [id, shared, lesson]);
+    history.replaceState(history.state, "", location.pathname+(params.size ? "?"+params : ""));
+  }, [id, shared, lesson, home]);
 
   useEffect(() => {
+    if (home) return;
     const key = "worksheet-undo:" + id;
     try {
       const previous = past[past.length - 1];
@@ -119,9 +127,10 @@ export default function Studio() {
       else localStorage.removeItem(key);
       setBackupFailed(false);
     } catch { setBackupFailed(true); }
-  }, [id, s, past]);
+  }, [id, s, past, home]);
 
   function open(sheet: Sheet, key: string = crypto.randomUUID()) {
+    setHome(false); inspect(null); setLesson(null); showShared(false);
     setPast(recover(key, sheet)); setFuture([]);
     link(reference(key));setId(key); set(sheet); select(0); show(false); warn("");
     window.scrollTo(0,0);
@@ -167,7 +176,7 @@ export default function Studio() {
       return;
     }
     const bad = s.items.findIndex(q => !q.question.trim() || (answers && !q.answer.trim()));
-    if (bad >= 0) { select(bad); warn("Complete question " + (bad+1) + " before printing."); return; }
+    if (bad >= 0) { edit(bad); warn("Complete question " + (bad+1) + " before printing."); return; }
     const visible=canvas.current.querySelectorAll("article .book-part, article .ws-cell");
     if (visible.length!==s.items.length) {warn("Layout is still updating. Try printing again.");return;}
     for (const el of canvas.current!.querySelectorAll<HTMLElement>("article .ws-cell, article .ws-head, article .book-body, article .book-part")) {
@@ -180,42 +189,67 @@ export default function Studio() {
     }
     window.print();
   }
-  return <div className="ws">
-    {picking && <RepresentationPicker close={()=>pick(false)} action="Insert after this part"
-      insert={({item:next})=>{replace(index+1,0,next);show(false);pick(false);}}/>}
-    <style>{'@media print { @page { size:A4 portrait; margin:0 } body { margin:0 } }'}</style>
-    {signedIn && shared && <Library lesson={lesson} clearLesson={()=>setLesson(null)} sheet={s} source={source} close={()=>{showShared(false);setLesson(null);}}
-      saved={ref=>remember(id,ref)} open={(data,ref)=>{
-        const key=crypto.randomUUID();
-        open(data,key);remember(key,ref);setLesson(null);showShared(false);
-      }}/>}
-    <header className="ws-bar">
-      <TeachingNav />
-      <strong>Worksheets</strong>
-      {signedIn && <button title="Shared worksheets" onClick={()=>showShared(true)}><Cloud size={17}/>Library</button>}
-      <select aria-label="Local worksheets" value={id} onChange={e => open(library.get(e.target.value)!, e.target.value)}>
-        {[...library].map(([key,d]) => <option key={key} value={key}>{d.title || "Untitled"}</option>)}
-      </select>
-      <select aria-label="New worksheet" value="" onChange={e => open(templates[Number(e.target.value)] ?? {...templates[2],title:"Untitled", instruction:"",items:[{question:"",answer:""}]})}>
-        <option disabled value="">+ New</option>
-        <option value="-1">Blank worksheet</option>{templates.map((t,i) => <option key={i} value={i}>{t.title}</option>)}
-      </select>
+  useEffect(() => {
+    if (!panel || home || !window.matchMedia("(max-width:900px)").matches) return;
+    const frame = requestAnimationFrame(() => {
+      const target = panel === "Sheet" ? canvas.current?.querySelector("article h1") :
+        canvas.current?.querySelector('article [aria-pressed="true"]');
+      if (!target) return;
+      const top = target.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.4) window.scrollBy(0, top - window.innerHeight * 0.22);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [panel, index, home]);
+  const visibleIndex = panel ? index : -1;
+  const headings = {heading:()=>inspect("Sheet"),section:(i:number)=>{select(i);inspect("Layout");}};
+  return <>
       <input hidden type="file" accept=".json" ref={upload} onChange={async e => {
         const file = e.target.files?.[0]; e.target.value = "";
         if (file) try { open(parseSheet(await file.text())); } catch { warn("Could not read worksheet JSON. Your draft is unchanged."); }
       }}/>
+    {error && <p role="alert" className="sticky top-0 z-10 bg-red-50 p-3 text-center text-sm text-red-800 print:hidden">{error}</p>}
+    {picking && <RepresentationPicker close={()=>pick(false)} action="Insert after this part"
+      insert={({item:next})=>{replace(index+1,0,next);show(false);pick(false);}}/>}
+    <style>{'@media print { @page { size:A4 portrait; margin:0 } body { margin:0 } }'}</style>
+    {signedIn && shared && <Library editing={!home} lesson={lesson} clearLesson={()=>setLesson(null)} sheet={s} source={source} close={()=>{showShared(false);setLesson(null);}}
+      saved={ref=>remember(id,ref)} open={(data,ref)=>{
+        const key=crypto.randomUUID();
+        open(data,key);remember(key,ref);setLesson(null);showShared(false);
+      }}/>}
+    {home ? <WorksheetHome library={library} templates={templates} open={open} upload={()=>upload.current?.click()}
+      shared={signedIn ? ()=>showShared(true) : undefined}/> :
+    <div className="ws">
+    <header className="ws-bar">
+      <TeachingNav />
+      <button aria-label="Back to worksheets" title="Back to worksheets" onClick={()=>{
+        if(saved || window.confirm("This worksheet could not be saved. Leave without saving?")) {setHome(true);warn("");window.scrollTo(0,0);}
+      }}><ArrowLeft size={17}/></button>
+      <button className="ws-name" title="Edit worksheet title" onClick={()=>inspect("Sheet")}><span className="truncate">{s.title || "Untitled"}</span></button>
+      {signedIn && <button aria-label="Shared worksheets" title="Shared worksheets" onClick={()=>showShared(true)}><Cloud size={17}/><span className="hidden sm:inline">Library</span></button>}
       <button title="Undo" aria-label="Undo" disabled={!past.length} onClick={() => restore(false)}><Undo2 size={16}/></button>
       <button title="Redo" aria-label="Redo" disabled={!future.length} onClick={() => restore(true)}><Redo2 size={16}/></button>
       {backupFailed && <span role="alert">Undo unavailable after reload. Export a backup.</span>}
-      <button title="Import JSON" onClick={() => upload.current?.click()}><Upload size={16}/></button>
-      <a title="Export JSON" download={(s.title || "worksheet") + ".json"} href={"data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(s,null,2))}><Download size={16}/></a>
       <div className="ml-auto flex gap-1">{["Pupil","Answers"].map((label,i) => <button key={label} aria-pressed={answers === !!i} onClick={() => {show(!!i); warn("");}}>{label}</button>)}</div>
       <button className="ws-primary" onClick={print}><Printer size={16}/>Print / PDF</button>
     </header>
-    <main>
-      <aside>
+    {!saved && <div role="alert" className="bg-amber-50 p-2 text-center print:hidden">Unsaved · Export JSON from Sheet</div>}
+    <main className={panel?"editing":""}>
+      <div ref={canvas} className="ws-canvas" onClick={e=>{if(!(e.target as HTMLElement).closest("button,[role=button]")) inspect(null);}}>
+        {s.sections ? <Book sheet={s} answers={answers} index={visibleIndex} select={edit} zoom={zoom} {...headings}/> : <Grid sheet={s} answers={answers} index={visibleIndex} select={edit} zoom={zoom} heading={headings.heading}/>}
+      </div>
+      {panel && <aside aria-label="Worksheet settings" onKeyDown={e=>{if(e.key==="Escape")inspect(null);}}>
+        <div className="flex items-center gap-1">
+          {(["Sheet","Layout","Question"] as const).map(tab=><button key={tab} aria-pressed={panel===tab} onClick={()=>inspect(tab)}>{tab}</button>)}
+          <button aria-label="Close settings" className="ml-auto" onClick={()=>inspect(null)}><X size={16}/></button>
+        </div>
+        {panel==="Sheet" && <>
         <label>Title<input value={s.title} onChange={e => patch({title:e.target.value})}/></label>
         <label>Instructions<textarea value={s.instruction} onChange={e => patch({instruction:e.target.value})}/></label>
+        <div className="flex gap-2">
+          <button onClick={()=>upload.current?.click()}><Upload size={15}/>Import JSON</button>
+      <a title="Export JSON" download={(s.title || "worksheet") + ".json"} href={"data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(s,null,2))}><Download size={15}/>Export JSON</a>
+        </div></>}
+        {panel==="Layout" && <>
         {current && s.sections ? <>
           <div className="flex gap-2">
             <label>Section<select value={group} onChange={e=>select(s.sections![Number(e.target.value)].start)}>
@@ -247,7 +281,8 @@ export default function Studio() {
             {Array.from({length:k==="rows"?10:3},(_,i) => <option key={i}>{i+1}</option>)}</select></label>)}
           <label>Space<select value={s.paper} onChange={e => patch({paper:e.target.value as Sheet["paper"]})}>{papers.map(p => <option key={p}>{p}</option>)}</select></label>
         </div></>}
-        <hr/>
+        </>}
+        {panel==="Question" && <>
         <div className="flex items-center gap-1"><strong className="mr-auto">{current?"Part ":"Question "}{index+1-(current?.start??0)}</strong>
           <button title="Move earlier" disabled={index===(current?.start??0)} onClick={() => move(-1)}><ArrowUp size={15}/></button>
           <button title="Move later" disabled={index===end-1} onClick={() => move(1)}><ArrowDown size={15}/></button>
@@ -255,7 +290,8 @@ export default function Studio() {
           <button title="Delete" disabled={s.items.length===1} onClick={() => replace(index,1)}><Trash2 size={15}/></button>
         </div>
         {current && <button disabled={s.items.length>=200} onClick={()=>pick(true)}><Plus size={15}/>Representations</button>}
-        {current && <div className="flex items-end gap-2">
+        {current && <details key={index} open={!!(item.line || item.diagram || item.bars)}>
+          <summary className="cursor-pointer text-sm font-medium text-slate-600">{item.line || item.diagram || item.bars ? "Diagram settings" : "Attach a diagram"}</summary>
           <label>Diagram<select value={item.diagram?.kind ?? (item.bars?"bars":item.line?"line":"")} onChange={e=>{
             const kind=e.target.value;
             if(kind==="bars") return;
@@ -273,17 +309,15 @@ export default function Studio() {
             <option value="areaModel">Area model</option><option value="numberLine">Number line</option><option value="integerLine">Signed jump</option>
             <option value="ratioTable">Ratio table</option>{item.bars && <option value="bars">Sharing bars</option>}
           </select></label>
-        </div>}
         {current && item.line && <LineControls line={item.line} change={line=>replace(index,1,withLine(item,line))}/>}
         {current && item.diagram && <DiagramControls diagram={item.diagram} change={d=>replace(index,1,withDiagram(item,d))}/>}
+        </details>}
         {(["question","answer"] as const).map(k => <label key={k}>{k==="question"?"Prompt":"Answer"}<textarea rows={3} value={item[k]} onChange={e => replace(index,1,{...item,[k]:e.target.value})}/></label>)}
         <button disabled={s.items.length>=200} onClick={() => replace(index+1,0,{question:"",answer:""})}><Plus size={15}/>{current?"Add part":"Add question"}</button>
-        <small>{saved?"Saved in this browser":"Unsaved — export JSON"} · A4 · {s.items.length} {current?"parts":"questions"}</small>
-        {error && <p role="alert" className="text-red-700">{error}</p>}
-      </aside>
-      <div ref={canvas} className="ws-canvas">
-        {s.sections ? <Book sheet={s} answers={answers} index={index} select={select} zoom={zoom}/> : <Grid sheet={s} answers={answers} index={index} select={select} zoom={zoom}/>}
-      </div>
+        </>}
+        <small>{saved?"Saved in this browser":"Unsaved"} · A4 · {s.items.length} {current?"parts":"questions"}</small>
+      </aside>}
     </main>
-  </div>;
+    </div>}
+  </>;
 }

@@ -64,9 +64,14 @@ try {
   await expect.poll(saved).toEqual(original);
   console.log("PASS apply once and undo once");
   await page.goto(base + "/worksheets");
+  await expect(page.getByRole("heading", {name:"Worksheets"})).toBeVisible();
+  expect(await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith("worksheet:")))).toEqual([]);
+  await page.getByRole("button",{name:/Solving equations/}).first().click();
+  await expect(page.locator(".ws aside")).toHaveCount(0);
   const parts = page.locator("article .book-part");
   await parts.first().waitFor();
   const count = await parts.count();
+  await parts.first().click();
   await page.getByTitle("Delete",{exact:true}).click();
   await expect(parts).toHaveCount(count-1);
   await page.reload();
@@ -75,7 +80,8 @@ try {
   await expect(parts).toHaveCount(count);
   await button("Redo").click();
   await expect(parts).toHaveCount(count-1);
-  await page.getByLabel("New worksheet").selectOption("-1");
+  await button("Back to worksheets").click();
+  await button("New worksheet").click();
   await expect(button("Undo")).toBeDisabled();
   console.log("PASS worksheet recovery and draft isolation");
 } finally { await browser.close(); }

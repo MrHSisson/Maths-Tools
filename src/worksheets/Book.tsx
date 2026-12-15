@@ -5,8 +5,8 @@ import {partLetter} from "../decks/textbookSheet";
 import {typeset, type Sheet} from "./model";
 import {measureBook} from "./layout";
 
-export default function Book({sheet,answers,index,select,zoom}: {
-  sheet: Sheet; answers:boolean; index:number; select:(i:number)=>void; zoom:number;
+export default function Book({sheet,answers,index,select,zoom,heading:onHeading,section}: {
+  sheet: Sheet; answers:boolean; index:number; select:(i:number)=>void; zoom:number; heading:()=>void; section:(i:number)=>void;
 }) {
   const probe = useRef<HTMLDivElement>(null);
   const [plan, setPlan] = useState<ReturnType<typeof measureBook>>({columns:[],pages:[],size:11,overflow:false,slack:0});
@@ -20,7 +20,7 @@ export default function Book({sheet,answers,index,select,zoom}: {
     return Array.from({length:Math.ceil((end-g.start)/cols)},(_,r) => {
       const start = g.start + r*cols;
       const row=<section key={start} className="book-row" data-columns={cols}>
-        {!inlineNumber && !r && <h2><b>{number}.</b> <InlineMath text={typeset(g.instruction)}/></h2>}
+        {!inlineNumber && !r && <h2 role="button" tabIndex={0} onClick={()=>section(g.start)} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();section(g.start);}}}><b>{number}.</b> <InlineMath text={typeset(g.instruction)}/></h2>}
         <div style={{display:"grid",gridTemplateColumns:"repeat("+cols+",minmax(0,1fr))",gap:"5mm"}}>
           {sheet.items.slice(start,Math.min(start+cols,end)).map((q,k) => {
             const n = start+k, label = partLetter(n-g.start);
@@ -41,7 +41,7 @@ export default function Book({sheet,answers,index,select,zoom}: {
     });
   }
   const rows=sections.flatMap((g,i)=>renderRows(i,plan.columns[i]??g.columns));
-  const heading = <div className="book-heading"><h1>{sheet.title}{answers?" · Answers":""}</h1>
+  const heading = <div className="book-heading" role="button" tabIndex={0} onClick={onHeading} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onHeading();}}}><h1>{sheet.title}{answers?" · Answers":""}</h1>
     {!answers && <InlineMath text={typeset(sheet.instruction)}/>}</div>;
   useLayoutEffect(() => {
     const root=probe.current!;

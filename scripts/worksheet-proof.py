@@ -66,7 +66,7 @@ def main():
         page=browser.new_page(viewport={'width':1440,'height':1200})
         page.goto(f'http://127.0.0.1:{args.port}/worksheets')
         page.locator('input[type=file]').set_input_files(args.input)
-        page.wait_for_function("localStorage.length && Object.keys(localStorage).filter(k=>k.startsWith('worksheet:')).length>=2 || document.querySelector('[role=alert]')")
+        page.wait_for_function("localStorage.length && Object.keys(localStorage).filter(k=>k.startsWith('worksheet:')).length>=1 || document.querySelector('[role=alert]')")
         if page.locator('[role=alert]').count():
             raise ValueError('Studio rejected the input')
         report={m:proof(page,m,args.output,count) for m in ['Pupil','Answers']}

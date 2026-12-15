@@ -17,8 +17,8 @@ async function request<T>(suffix="",body?:unknown):Promise<T> {
   return result;
 }
 
-export default function Library({lesson,clearLesson,sheet,source,close,open,saved}:{
-  lesson:string|null;clearLesson:()=>void;sheet:Sheet;source?:Reference;close:()=>void;open:(sheet:Sheet,ref:Reference)=>void;saved:(ref:Reference)=>void;
+export default function Library({editing,lesson,clearLesson,sheet,source,close,open,saved}:{
+  editing:boolean;lesson:string|null;clearLesson:()=>void;sheet:Sheet;source?:Reference;close:()=>void;open:(sheet:Sheet,ref:Reference)=>void;saved:(ref:Reference)=>void;
 }) {
   const dialog=useRef<HTMLDialogElement>(null);
   const [index,setIndex]=useState<Index>();
@@ -164,7 +164,7 @@ export default function Library({lesson,clearLesson,sheet,source,close,open,save
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <small role="status">{notice || "Opening a sheet creates a local draft."}</small>
-        {!deck && <button className="primary" disabled={pending} onClick={()=>{
+        {editing && !deck && <button className="primary" disabled={pending} onClick={()=>{
           file(latest?.folder ?? (filter==="*"?"":filter));saveMode(true);warn("");
         }}>Save current draft</button>}
       </div>

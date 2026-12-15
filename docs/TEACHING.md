@@ -21,7 +21,7 @@ Ask for a correction by slide number or worksheet question and part. For example
 | Keep one diagram with your own settings | **Representations** → model → adjust values → compare **Pupil** and **Answer** → **Save preset**. |
 | Print a resource that belongs to a slide | In that deck use **File → Worksheets** or the player's **Worksheets** control. These are pinned activities. |
 | Find a separate worksheet attached to a lesson | In a working deck open **Worksheets → Linked worksheets**, or use the deck's filing icon → **Worksheets**. This opens the shared worksheet library in a new tab. |
-| Create a printable resource | **Worksheets → + New**. Choose a sectioned example for diagrams. Blank worksheet starts a simple grid. |
+| Create a printable resource | **Worksheets → New worksheet** for a blank grid, or select a template. Use **View all** for the full set. |
 
 ## Edit safely on desktop
 
@@ -42,10 +42,10 @@ Ask for a correction by slide number or worksheet question and part. For example
 
 ## Build and print a worksheet
 
-1. Start from a suitable example. Select a part on the page. Set the section instruction, maximum columns and work space. In a sectioned sheet **Representations** inserts after the selected part. Check the section wording still fits.
+1. Open a recent draft, the **Shared library** or a template. Click the heading for title and instructions, a section for layout, or a question for its prompt and answer. Click blank paper to close the panel. On a phone the same controls slide up from below. Select a part on the page. Set the section instruction, maximum columns and work space. In a sectioned sheet **Representations** inserts after the selected part. Check the section wording still fits.
 2. For a diagram use **New slide → Representations** in the deck, or **Representations** on the worksheet part. An inserted model stays independent. Editing the preset later will not update old lessons.
 3. **Saved** means this browser. **Save to Shared** makes a preset available to other signed-in teachers. Choose **Manage preset → Update shared preset** for a deliberate change. Use a different name for a variant.
-4. Before deleting parts or reorganising sections, **Export JSON**. The curved arrows undo or redo up to 40 changes in this session. The last undo step is kept for the same local draft after reopening when storage is available. Undo affects only the local copy. Import JSON opens a new local draft. Name variants distinctly to tell them apart.
+4. Before deleting parts or reorganising sections, click the title and choose **Export JSON**. The curved arrows undo or redo up to 40 changes in this session. The last undo step is kept for the same local draft after reopening when storage is available. Undo affects only the local copy. Import JSON opens a new local draft. Name variants distinctly to tell them apart.
 5. Inspect **Pupil** and **Answers** separately. Check that equations stay together, diagrams have room, answers match the prompt, and every page has useful content. Use **Print / PDF** once per copy. Look at the last page and verify A4 in the print dialogue.
 6. **Library → Save current draft → Save new copy** creates a shared sheet. **Update shared copy** updates the version you opened. If someone moved or edited it, save a separate copy or export before reopening the latest. A new copy needs its own links.
 7. Link the shared sheet to the lesson and reopen it from the deck filing icon. Check that the worksheet numbers match the slide instructions. Open the answer copy before class.

@@ -6,7 +6,7 @@ Use Node 22.18 or newer. Create a starter file with `node scripts/worksheet.mjs 
 
 Version 1 stores a plain title, instruction, columns (1–3), rows per page (1–10), paper (Blank, Lined or Squared) and 1–200 ordered items. Each item has question and answer strings. Wrap inline maths in dollar signs and escape backslashes in JSON. Include solutions in the answer field if needed. The checker verifies required fields and maths syntax. Verify correctness separately.
 
-Open /worksheets and use the upload arrow to import a new local draft. Select each question to edit it. Check both Pupil and Answers with Print / PDF, using A4 portrait, 100% scale, no browser headers. Reduce rows or columns if a prompt overflows. Export JSON for backup or transfer. Each copy uses the same question order. To reuse lesson content, open File → Worksheets in a deck and copy text-only open questions or [complete ratio-sharing models](representations.md) as a separate sheet. Visual, depth, choice, error and generated activities stay in the deck.
+Open /worksheets and select Import to create a local draft. Browsing the library creates no draft. Click a title for sheet settings, a section heading for layout or a part for editing. Select each question to edit it. Check both Pupil and Answers with Print / PDF, using A4 portrait, 100% scale, no browser headers. Reduce rows or columns if a prompt overflows. Click the title and use Export JSON for backup or transfer. Each copy uses the same question order. To reuse lesson content, open File → Worksheets in a deck and copy text-only open questions or [complete ratio-sharing models](representations.md) as a separate sheet. Visual, depth, choice, error and generated activities stay in the deck.
 
 ## Textbook workflow
 
@@ -28,7 +28,7 @@ Harry flagged the workflow for introducing new representations into decks and wo
 
 ## Shared library
 
-Signed-in teachers can open **Library** from Studio or **Worksheet library** on the phone deck page. Search titles and folder paths. Filtering by a year also shows worksheets in its classes. Use the folder icon on a row to move the shared worksheet without opening it. Each worksheet has one home in the existing class or topic trees, or is unfiled. Removing the folder leaves its worksheets unfiled.
+Signed-in teachers can open **Shared library** from Worksheets or **Library** from the editor or **Worksheet library** on the phone deck page. Search titles and folder paths. Filtering by a year also shows worksheets in its classes. Use the folder icon on a row to move the shared worksheet without opening it. Each worksheet has one home in the existing class or topic trees, or is unfiled. Removing the folder leaves its worksheets unfiled.
 
 From **File deck → Worksheets**, use **Link worksheets** to browse shared sheets and select the chain icon beside each one. **View linked** returns to that lesson. A tick means linked. Select it to remove just that link. The library icon restores all worksheets. From the full library, the chain icon beside a worksheet lets you search decks and link it to several lessons. Selecting a deck title opens it.
 
