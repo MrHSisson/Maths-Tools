@@ -4,6 +4,7 @@
 //   npm run deck -- backup [<id>|all]     write the live copy(ies) into src/decks/data as the repo snapshot (commit it); a file with unpushed edits is left alone
 //   npm run deck -- pull <id>             write the shared copy to src/decks/data/<id>.json (always do this before changing a deck)
 //   npm run deck -- push <id>             send src/decks/data/<id>.json to the shared copy (devices pick it up the next time they open decks)
+//   npm run deck -- style "topic and method" [--live] [--full] [--like ID] [--route "first > next"] [--draft FILE] [--sheet FILE]   find lesson precedents and review a draft
 //   npm run deck -- list                  every shared deck
 //   npm run deck -- publish <id>          publish the LIVE copy: a read-only copy for the Decks tab, then back it up into the repo (only when Harry asks; unpublish <id> takes it down; --file publishes the file instead)
 //   npm run deck -- build <script|brief.md> [--replace] [--no-push]   run a build script, or turn a Lesson Brief (specs/decks/<id>.brief.md) into a deck (see src/decks/builder.ts), check the deck, write src/decks/data/<id>.json and push it to the shared copy (--no-push skips that; no key set also skips it)
@@ -118,7 +119,33 @@ async function withServer(fn) {
 const runScript = (script, scriptArgs, url, extraEnv = {}) => new Promise((resolve) => spawn("node", [script, ...scriptArgs], { stdio: "inherit", env: { ...process.env, SMOKE_URL: url, ...extraEnv } }).on("exit", (code) => resolve(code ?? 1)));
 const layoutCheck = (deckId, deckFile) => withServer((url) => runScript("scripts/deckLayoutSmoke.mjs", [deckId], url, { DECK_FILE: deckFile ?? file(deckId) }));   // the app does not bundle decks: the page is served this file
 
-if (cmd === "list") {
+const option = name => {
+  const at = args.indexOf(name);
+  if (at<0) return undefined;
+  if (!args[at+1] || args[at+1].startsWith("--")) fail("Missing value for "+name);
+  return args[at+1];
+};
+async function teachingGuide(query,draft,live=false) {
+  const {guide,specDefaults}=await import("./deckStyle.mjs");
+  const defaults=specDefaults(draft?.id);
+  const sheetPath=option("--sheet");
+  const sheet=sheetPath ? (await import("../api/_worksheet.ts")).parseSheet(readFileSync(sheetPath,"utf8")) : undefined;
+  const route=(option("--route")??defaults.route??"").split(">").map(x=>x.trim()).filter(Boolean);
+  return guide({query,full:flags.has("--full"),like:option("--like")??defaults.like,draft,sheet,route,live:live?{
+    index:async()=>{
+      const {base,headers}=remote();
+      const response=await fetch(base,{headers});
+      if(!response.ok) fail("Cannot read shared library: "+response.status);
+      return Object.entries((await response.json()).index.decks).map(([key,value])=>({...value,id:key}));
+    },
+    read:fetchLive
+  }:undefined});
+}
+if (cmd === "style") {
+  if(!args[1] || args[1].startsWith("--")) fail('Use npm run deck -- style "topic and method"');
+  const path=option("--draft");
+  console.log(await teachingGuide(args[1],path?JSON.parse(readFileSync(path,"utf8")):undefined,flags.has("--live")));
+} else if (cmd === "list") {
   const { base, headers } = remote();
   const { index } = await (await fetch(base, { headers })).json();
   for (const [i, e] of Object.entries(index.decks)) console.log(`${i}\t${e.slides} slides\t${e.updatedAt}\t${e.updatedBy}`);
@@ -189,6 +216,9 @@ if (cmd === "list") {
     const { checkDeckContent } = await load("/src/decks/deckChecks.ts");
     const deck = await buildDeck(input);
     const report = await checkDeckContent(deck);
+    const defaults=(await import("./deckStyle.mjs")).specDefaults(deck.id);
+    if (!flags.has("--lesson-run") && (defaults.route || defaults.like || flags.has("--like") || flags.has("--route") || flags.has("--sheet")))
+      console.log(await teachingGuide(deck.title,deck,flags.has("--live")));
     // a question that asks about a number a slide already works through is a failure when BUILDING a deck (it is only a warning for an older one); --allow-repeats overrides
     const AGAIN = "already shows or works through";
     if (!flags.has("--allow-repeats")) { const again = report.warnings.filter((w) => w.includes(AGAIN)); report.warnings = report.warnings.filter((w) => !again.includes(w)); report.problems.push(...again.map((w) => `${w} (fresh numbers: a worked example is not asked again; --allow-repeats to build anyway)`)); }
@@ -352,6 +382,7 @@ export default () => ({
   let bad = 0;
   await withVite(async (load) => { const { checkDeckContent } = await load("/src/decks/deckChecks.ts"); bad += print(id, await checkDeckContent(JSON.parse(readFileSync(file(id), "utf8")))); });
   const deck = JSON.parse(readFileSync(file(id), "utf8"));
+  console.log(await teachingGuide(deck.title,deck,flags.has("--live")));
   const pinned = deck.slides.some((sl) => sl.els.some((e) => e.kind === "worksheet" && e.pin));
   const hasDepth = deck.slides.some((sl) => sl.els.some((e) => e.kind === "depth" || (e.kind === "questions" && e.items?.some((q) => q.source?.kind === "depth"))));
   bad += await withServer(async (url) => {

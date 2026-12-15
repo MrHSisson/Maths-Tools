@@ -1,5 +1,7 @@
 # Collecting Like Terms
 
+<!-- teaching-order: Adding one type of term > Worksheet · Questions 1–3 > Subtracting and negative terms > Worksheet · Questions 4–6 > Circling different types > Worksheet · Questions 7–8 > Circling with negatives > Worksheet · Questions 9–10 -->
+
 The lesson follows Identifying Like Terms. Four stages run from one term type to several, with a separate focus on negatives in each phase.
 
 | Stage | Teaching progression | Worksheet |

@@ -1,3 +1,9 @@
+import {regionDefault,regionData,type Region} from "../shared/grapher/region";
+import {quadraticDefault,quadraticData,type Quadratic} from "../shared/grapher/quadratic";
+import {triangleDrawing,type TriangleSpec} from "../shared/geometry/angles";
+import {triangleDefault} from "../shared/geometry/TriangleModel";
+import {shiftResult} from "../shared/placeShift";
+import {integerJump} from "../shared/integerJump";
 // Slide layouts: pre-arranged canvases a slide starts from. The built decks are written with them, the editor's
 // "Add slide" offers them, and the Slide library (/decks/library) shows each one with its sample content.
 // A layout only places ordinary elements: once made, every part of the slide can be moved, edited or deleted.
@@ -164,6 +170,50 @@ export const areaModelSlide = (id: string, title = "Area model", across: number[
     { kind: "areaModel", x: 60, y: 150, w: 1480, h: 730, across, down, fill, ...(staged ? { staged, stages } : { stages }) },
   ]);
 
+export const quadraticSlide = (id:string,title:string,model:Quadratic=quadraticDefault) => {
+  quadraticData(model);
+  return make(id,"teach",title,[
+    text(100,45,1400,100,title,64,{bold:true}),
+    {kind:"quadratic",x:100,y:140,w:1400,h:730,model:{...model},staged:true},
+  ]);
+};
+
+export const axesSlide=(id:string,title:string,line:import("../../api/_worksheet").Line)=>
+  make(id,"teach",title,[
+    text(100,45,1400,100,title,64,{bold:true}),
+    {kind:"axes",x:100,y:140,w:1400,h:730,line:{...line},staged:true},
+  ]);
+
+export const regionSlide = (id:string,title:string,model:Region=regionDefault) => {
+  regionData(model);
+  return make(id,"teach",title,[
+    text(100,45,1400,100,title,64,{bold:true}),
+    {kind:"region",x:100,y:140,w:1400,h:730,model:{...model},staged:true},
+  ]);
+};
+
+export const triangleSlide = (id:string,title:string,model:TriangleSpec=triangleDefault) => {
+  triangleDrawing(model);
+  return make(id,"teach",title,[
+    text(100,45,1400,100,title,64,{bold:true}),
+    {kind:"triangle",x:100,y:140,w:1400,h:730,model:{...model},staged:true},
+  ]);
+};
+
+export const placeValueSlide = (id:string,title:string,value:string,power:number) => {
+  shiftResult({value,power});
+  return make(id,"teach",title,[
+    text(100,60,1400,100,title,64,{bold:true}),
+    {kind:"placeValue",x:100,y:180,w:1400,h:650,value,power,fill:"filled",staged:true},
+  ]);
+};
+
+export const integerLineSlide = (id:string,title:string,start:number,change:number) =>
+  make(id,"teach",title,[
+    text(100,60,1400,100,title,64,{bold:true}),
+    {kind:"numberLine",x:50,y:260,w:1500,h:360,signed:true,jumps:[integerJump(start,change)],fill:"filled",staged:true},
+  ]);
+
 /** A number line with jumps (repeated addition): one jump per click, the number it lands on with it, then the caption on the last. */
 export const numberLineSlide = (id: string, title = "Number line", jumps: NumberLineJump[] = repeatedJumps(3, 12), caption = "", fill: FillMode = "filled", staged = true) =>
   make(id, "teach", title, [
@@ -265,14 +315,63 @@ export const worksheetSlide = (id: string, tool = "estimation", preset: Generato
 
 const blankSlide = (id: string) => make(id, "teach", "Blank", []);
 
+// These examples deliberately use ordinary editable text and shapes, including the reveals.
+const panel = (x: number, y: number, w: number, h: number, fill: string): NoId<DeckElement> =>
+  ({ kind: "shape", shape: "rect", x, y, w, h, fill, radius: 24 });
+const navy = "#1e3a8a";
+const heading = (title: string) => text(88, 62, 1424, 100, title, 66, { bold: true });
+const tag = (x: number, t: string, colour = navy) => text(x, 240, 570, 56, t, 32, { bold: true, colour });
+
+const modelExample = (id: string) => make(id, "teach", "Worked example", [
+  heading("Solve 3x + 5 = 20"),
+  panel(88, 192, 1424, 600, "#f1f5f9"),
+  ...["3x + 5 = 20", "3x = 15", "x = 5", "3 × 5 + 5 = 20"].flatMap((line, i) => [
+    text(150, 245+i*132, 620, 88, line, 54, { bold: true, step: i, colour: i === 3 ? "#047857" : navy }),
+    text(820, 252+i*132, 625, 92, ["Start with the equation", "Subtract 5 from both sides", "Divide both sides by 3", "Check by substitution"][i], 38, { step: i }),
+  ]),
+]);
+
+const pairedExamples = (id: string) => make(id, "teach", "My turn, your turn", [
+  heading("Find the missing value"),
+  panel(88, 194, 690, 596, "#eff6ff"), panel(822, 194, 690, 596, "#f5f3ff"),
+  tag(136, "MY TURN"), tag(870, "YOUR TURN", VIOLET),
+  ...["4x + 3 = 23", "4x = 20", "x = 5"].map((t,i) => text(136, 354+i*128, 580, 90, t, 54, { step: i, bold: i === 2 })),
+  ...["4x + 3 = 31", "4x = 28", "x = 7"].map((t,i) => text(870, 354+i*128, 580, 90, t, 54, { step: i+3, bold: i === 2 })),
+]);
+
+const compareMethods = (id: string) => make(id, "discussion", "Compare methods", [
+  heading("Which method would you choose?"),
+  panel(88, 188, 690, 480, "#eff6ff"), panel(822, 188, 690, 480, "#f0fdfa"),
+  tag(136, "METHOD A"), tag(870, "METHOD B", "#0f766e"),
+  text(136, 330, 590, 275, "15 × 18\n= 15 × (20 − 2)\n= 300 − 30 = 270", 52),
+  text(870, 330, 590, 275, "15 × 18\n= 30 × 9\n= 270", 52),
+  text(88, 720, 1424, 120, "Why does doubling one factor and halving the other work?", 43, { step: 1, bold: true }),
+]);
+
+const hingeCheck = (id: string) => make(id, "retrieval", "Hinge question", [
+  heading("Which expression is equal to 3(x + 4)?"),
+  ...["3x + 4", "3x + 12", "7x", "12x"].flatMap((option, i) => {
+    const x = 88 + (i%2)*734, y = 198 + Math.floor(i/2)*214;
+    return [panel(x, y, 690, 178, "#f1f5f9"),
+      text(x+42, y+53, 88, 72, "ABCD"[i], 48, { bold: true, colour: navy }),
+      text(x+150, y+47, 490, 90, option, 55)];
+  }),
+  text(88, 665, 1424, 78, "B     3x + 12", 52, { colour: "#047857", bold: true, step: 1 }),
+  text(88, 750, 1424, 90, "Multiply both terms inside the brackets by 3.", 42, { step: 2 }),
+]);
+
 /** Every layout, with its sample content and when to reach for it. */
-export const LAYOUTS: { key: string; label: string; family: DeckFamily; group?: "Questions"; use: string; make: (id: string) => Slide }[] = [
+export const LAYOUTS: { key: string; label: string; family: DeckFamily; group?: "Questions" | "Modelling"; use: string; make: (id: string) => Slide }[] = [
   { key: "title", label: "Title", family: "structure", use: "The first slide: the lesson's name and a short subtitle.", make: (id) => titleSlide(id) },
   { key: "objective", label: "Learning objective", family: "structure", use: "What the class will be able to do, with success criteria.", make: (id) => objectiveSlide(id) },
   { key: "divider", label: "Section divider", family: "structure", use: "Marks a new part of the lesson.", make: (id) => dividerSlide(id) },
   { key: "plenary", label: "Summary", family: "structure", use: "The key points to take away, at the end or between sections.", make: (id) => plenarySlide(id) },
   { key: "vocab", label: "Key vocabulary", family: "language", use: "Up to four words and their meanings.", make: (id) => vocabSlide(id) },
   { key: "definition", label: "Key definition", family: "language", use: "One definition to copy, in formal wording.", make: (id) => definitionSlide(id) },
+  { key: "worked-example", group: "Modelling", label: "Worked example", family: "teach", use: "Reveal a solution step by step with a reason beside each line.", make: modelExample },
+  { key: "my-turn", group: "Modelling", label: "My turn, your turn", family: "teach", use: "Model one question, then reveal a matching problem for independent practice.", make: pairedExamples },
+  { key: "compare-methods", group: "Modelling", label: "Compare methods", family: "discussion", use: "Compare two approaches side by side and reveal a discussion prompt.", make: compareMethods },
+  { key: "hinge-check", group: "Modelling", label: "Hinge question", family: "retrieval", use: "Check understanding with four choices. Reveal the answer and then the reason.", make: hingeCheck },
   { key: "two-column", label: "Two columns", family: "teach", use: "Compare two things side by side, or text beside a picture.", make: (id) => twoColumnSlide(id) },
   { key: "board", label: "Board", family: "teach", use: "A table to fill in live, with Filled in / Structure only / Blank.", make: (id) => boardSlide(id) },
   { key: "starter", label: "Starter (2 × 2)", family: "retrieval", use: "Four numbered boxes in a 2 × 2 grid for a starter: write in them with the Pen or type. Add a timer line along the bottom if the slide has one.", make: (id) => starterSlide(id) },
@@ -282,6 +381,11 @@ export const LAYOUTS: { key: string; label: string; family: DeckFamily; group?: 
   { key: "inverse-graph", label: "Inverse graph", family: "teach", use: "The graph of sin x restricted to −π/2 ≤ x ≤ π/2, then reflected in y = x and separated into y = arcsin x, as an animation over four clicks.", make: (id) => inverseTrigSlide(id, "sin") },
   { key: "factor-tree", label: "Factor tree", family: "teach", use: "A factor tree: each number splits in two until every branch ends in a circled prime; built a split at a time, with the primes as a product, a tally and the index form on later clicks. Filled in / Structure only / Blank.", make: (id) => factorTreeSlide(id) },
   { key: "area-model", label: "Area model (grid method)", family: "teach", use: "A grid for multiplying by partitioning: one number split across the top, the other down the side (a × b is a lots of b), every box its row part times its column part; a click each for the top, the side, what each box means, its value and the total. Filled in / Structure only / Blank.", make: (id) => areaModelSlide(id, "21 lots of 12") },
+  { key:"quadratic",label:"Quadratic graph",family:"teach",use:"Reveal key points and the parabola.",make:id=>quadraticSlide(id,"Sketch the graph") },
+  { key:"region",label:"Overlapping inequalities",family:"teach",use:"Reveal boundaries then the common region.",make:id=>regionSlide(id,"Find the common region") },
+  { key:"triangle",label:"Triangle angles",family:"teach",use:"Find an interior, isosceles or exterior angle.",make:id=>triangleSlide(id,"Find the missing angle") },
+  { key:"place-value",label:"Place value",family:"teach",use:"Move digits when multiplying or dividing by 10, 100 or 1000.",make:id=>placeValueSlide(id,"Powers of 10","4.07",2) },
+  { key: "integer-line", label: "Signed jump", family: "teach", use: "Start at an integer and reveal a jump left or right.", make: (id) => integerLineSlide(id,"Integer jump",3,-7) },
   { key: "number-line", label: "Number line with jumps", family: "teach", use: "A number line from 0 with one jump per click and the number it lands on: repeated addition, such as 12 jumps of 3.", make: (id) => numberLineSlide(id, "12 jumps of 3", repeatedJumps(3, 12), "12 lots of 3") },
   { key: "ratio-table", label: "Ratio table", family: "teach", use: "A ratio table to model on: headings, a row per step and the factor between rows; Filled in / Structure only / Blank, or one row per click.", make: (id) => ratioTableSlide(id) },
   { key: "bar-model", label: "Bar model", family: "teach", use: "Boxes in coloured parts with braces for the parts and the total; Filled in / Structure only / Blank, or one step per click.", make: (id) => barSlide(id) },

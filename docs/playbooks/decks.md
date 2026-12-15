@@ -1,6 +1,6 @@
 # Decks
 - **Stage:** developing
-- **Updated:** 2026-12-08
+- **Updated:** 2026-12-13
 
 ## Intention
 A deck is a whole lesson on one page, like a stripped-down PowerPoint built from the site's own pieces. Harry edits the decks Claude builds, adds his own, and keeps them tidy in folders.
@@ -15,9 +15,9 @@ A deck is a whole lesson on one page, like a stripped-down PowerPoint built from
 
 ## Routines
 **Building a deck from a lesson plan**
-1. Read the lesson plan, or the textbook pages Harry sent.
-2. Build it with the deck commands, then run the checks.
-3. Look at the key slides, then tell Harry where to see it.
+1. Follow `docs/LESSON.md`. Keep Harry’s teaching order and use one matching example.
+2. Record the slide range and teaching move in the lesson spec. Use the shared pieces, check the look card and build a draft.
+3. Run lesson proof once, inspect all slide states and both worksheet copies, then report exceptions.
 
 ## Where to read more
 - `docs/reference/decks.md` and its three topic files

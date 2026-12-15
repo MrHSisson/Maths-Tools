@@ -5,11 +5,11 @@ import type { DeckDef } from "../decks/types";
 const sent: { deck: DeckDef; base?: DeckDef }[] = [];
 let handler: ((r: { sent: DeckDef; merged?: DeckDef }) => void) | null = null;
 vi.mock("../decks/cloud", () => ({
-  fetchIndex: vi.fn(), fetchDeck: vi.fn(), pushRemoveDeck: vi.fn(),
+  pushDeckNow: vi.fn(), fetchIndex: vi.fn(), fetchDeck: vi.fn(), pushRemoveDeck: vi.fn(),
   pushDeck: (deck: DeckDef, base?: DeckDef) => { sent.push({ deck, base }); },
   setSyncHandler: (fn: typeof handler) => { handler = fn; },
 }));
-const { saveDeck, loadDeck, deckBase, onDeckMerged, syncAllDecks, deckSummaries, ensureDeck } = await import("../decks/store");
+const { saveMobileDeck, saveDeck, loadDeck, deckBase, onDeckMerged, syncAllDecks, deckSummaries, ensureDeck } = await import("../decks/store");
 const cloud = await import("../decks/cloud");
 
 const el = (id: string, text: string) => ({ id, kind: "text" as const, x: 0, y: 0, w: 10, h: 10, text, size: 40 });
@@ -22,6 +22,19 @@ describe("shared editing on this device", () => {
   beforeEach(() => {
     memory.clear(); sent.length = 0;
     vi.stubGlobal("localStorage", { getItem: (k: string) => memory.get(k) ?? null, setItem: (k: string, v: string) => memory.set(k, v), removeItem: (k: string) => memory.delete(k), clear: () => memory.clear() });
+  });
+
+  it("a phone save keeps offline edits, retries against the original base and waits for acknowledgement", async () => {
+    const original = deck("original", "c");
+    saveDeck(original, false);
+    const edited = deck("from phone", "c");
+    vi.mocked(cloud.pushDeckNow).mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+    expect(await saveMobileDeck(edited)).toBe("local");
+    expect(stored().slides).toEqual(edited.slides);
+    expect(deckBase(original.id)).toEqual(original);
+    expect(await saveMobileDeck(stored())).toBe("shared");
+    expect(cloud.pushDeckNow).toHaveBeenLastCalledWith(stored(), original);
+    expect(sent).toHaveLength(0);
   });
 
   it("a save sends the version the page started from as its base, then the accepted save becomes the base", () => {

@@ -32,7 +32,7 @@ export function VennEl({ el, stage, live }: { el: El; stage: number; live: boole
   const grab = useRef<{ key: string; dx: number; dy: number } | null>(null);
   const lines = el.lines ?? [];
   const regions = lines.length ? regionsOf(el.cards) : null;
-  const base = el.staged ? el.cards.length : 0;
+  const base = el.staged ? Math.max(0,el.cards.length-(el.givenCards??0)) : 0;
   const showLine = (k: number) => stage >= base + k + 1;
   const lab = el.labelScale ?? 1;                       // box and circle labels only
   const text = Math.max(1, size);                       // labels and answer lines grow with the cards, so a small Venn stays readable
@@ -126,7 +126,7 @@ export function VennEl({ el, stage, live }: { el: El; stage: number; live: boole
         )}
         {order.map((it) => {
           const p = at(it);
-          if (!p || (el.staged && !it.added && stage < Number(it.key.slice(1)) + 1)) return null;
+          if (!p || (el.staged && !it.added && stage+(el.givenCards??0) < Number(it.key.slice(1)) + 1)) return null;
           const fs = (it.tile ? 40 : 32) * size;
           return (
             <g key={it.key} transform={`translate(${p.x - p.w / 2} ${p.y - p.h / 2})`} data-card={it.text} data-tile={it.tile ? "" : undefined} data-added={it.added ? "" : undefined} data-no-swipe=""

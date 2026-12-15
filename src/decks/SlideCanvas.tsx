@@ -1,3 +1,9 @@
+import {Axes} from "../shared/grapher/LineGraph";
+import {RegionGraph} from "../shared/grapher/RegionGraph";
+import {QuadraticGraph} from "../shared/grapher/QuadraticGraph";
+import {TriangleModel} from "../shared/geometry/TriangleModel";
+import {PlaceGrid} from "../shared/representations/PlaceGrid";
+import { styledLines } from "./textStyles";
 import { rectilinearQuestion } from "./rectilinear";
 import { isConcealed } from "./clicks";
 import { ShapeQuestion } from "./ShapeQuestion";
@@ -678,7 +684,7 @@ const FIT_FILL = 0.75;
 function TextEl({ el }: { el: Extract<DeckElement, { kind: "text" }> }) {
   const share = useContext(FitShareCtx);
   const measure = useRef<HTMLDivElement>(null), inner = useRef<HTMLDivElement>(null);
-  const fitted = useFitSize(el.size, 20, `${el.text}|${el.size}|${el.bold}|${el.w}|${el.h}`,
+  const fitted = useFitSize(el.size, 20, `${el.text}|${el.size}|${el.bold}|${el.italic}|${el.font}|${el.spacing}|${JSON.stringify(el.runs)}|${el.w}|${el.h}`,
     () => { const o = measure.current, i = inner.current; return !!o && !!i && (i.scrollHeight > o.clientHeight * FIT_FILL + 1 || i.scrollWidth > o.clientWidth + 1); },
     () => (inner.current ? [inner.current] : []), !!el.fixed);
   const role = roleOf(el.size);
@@ -690,13 +696,18 @@ function TextEl({ el }: { el: Extract<DeckElement, { kind: "text" }> }) {
   const peers = share && !el.fixed ? Object.values(share.sizes[role] ?? {}) : [];
   const shown = el.fixed ? el.size : Math.min(fitted, ...peers);
   useReportSize(el.id, shown);
-  const box = { width: "100%", height: "100%", lineHeight: 1.25, color: el.colour ?? "#0f172a", fontWeight: el.bold ? 600 : 400, textAlign: el.align ?? "left",
+  const content = el.runs?.length || el.italic || el.underline || el.spacing
+    ? styledLines(el).map((line, i) => <div key={i} style={{ minHeight: `${el.spacing ?? 1.25}em`, whiteSpace: "pre-wrap" }}>
+        {line.map((run, j) => <span key={j} style={run.style}><InlineMath text={run.text} /></span>)}
+      </div>)
+    : <Lines text={el.text} />;
+  const box = { width: "100%", height: "100%", lineHeight: el.spacing ?? 1.25, fontFamily: el.font, color: el.colour ?? "#0f172a", fontWeight: el.bold ? 600 : 400, textAlign: el.align ?? "left",
     display: "flex", flexDirection: "column", justifyContent: el.middle ? "center" : "flex-start" } as const;
   return (
     <div style={{ position: "relative", width: "100%", height: "100%" }}>
       {/* the same text at its own fitted size, unseen, is what is measured: the shown size may be smaller than this box needs */}
-      <div ref={measure} aria-hidden style={{ ...box, position: "absolute", inset: 0, fontSize: fitted, visibility: "hidden", pointerEvents: "none", overflow: "hidden" }}><div ref={inner}><Lines text={el.text} /></div></div>
-      <div style={{ ...box, fontSize: shown, overflow: el.fixed ? "visible" : "hidden" }}><Lines text={el.text} /></div>
+      <div ref={measure} aria-hidden style={{ ...box, position: "absolute", inset: 0, fontSize: fitted, visibility: "hidden", pointerEvents: "none", overflow: "hidden" }}><div ref={inner}>{content}</div></div>
+      <div style={{ ...box, fontSize: shown, overflow: el.fixed ? "visible" : "hidden" }}>{content}</div>
     </div>
   );
 }
@@ -740,7 +751,7 @@ function GridEl({ el, live }: { el: Extract<DeckElement, { kind: "grid" }>; live
       {/* a question that is one short instruction and one line of maths is set like a generated one (the maths large, the instruction small),
           and when every question opens with the same instruction it is said once above the set */}
       {sharedInstruction && <div style={{ fontSize: 40, color: "#64748b", marginBottom: 8 }}><InlineMath text={sharedInstruction} /></div>}
-      <div ref={gridRef} style={bookGridStyle(el.cols)}>
+      <div ref={gridRef} data-question-grid={el.id} style={bookGridStyle(el.cols)}>
         {qs.map((q, i) => (
           <BookCell key={q.id} centre={el.align === "center"} num={i + 1} qSize={size * Q_SCALE} answerSize={answerSize} up={(answers || forceAnswers) !== flips.has(q.id)}
             onHold={live ? (e) => tap(e, q.id) : undefined} onNumber={live ? () => setFlips((f) => { const n = new Set(f); if (n.has(q.id)) n.delete(q.id); else n.add(q.id); return n; }) : undefined} title={live ? "Press the number to flip between the question and its answer" : undefined}
@@ -821,6 +832,15 @@ function ElementViewInner({ el, live, fill, depthSlide, stage }: { el: DeckEleme
     case "inverseTrig": return <InverseTrigEl el={el} stage={stage} live={live} />;
     case "factorTree": return <FactorTreeEl el={el} fill={fill ?? el.fill ?? "filled"} stage={stage} />;
     case "areaModel": return <AreaModelEl el={el} fill={fill ?? el.fill ?? "filled"} stage={stage} />;
+    case "quadratic": return <QuadraticGraph caption model={el.model} stage={el.staged?stage:2}/>;
+    case "axes": return <Axes line={el.line} slide answers={!el.staged||stage>=1}/>;
+    case "region": return <RegionGraph caption model={el.model} stage={el.staged?stage:Infinity}/>;
+    case "triangle": return <TriangleModel model={el.model} stage={el.staged?stage:0}/>;
+    case "placeValue": {
+      const mode=fill??el.fill??"filled";
+      const step=mode==="blank"?"blank":mode==="structure"?"vin":!el.staged||stage>=2?"all":stage===1?"move":"vin";
+      return <PlaceGrid model={el} stage={step} title/>;
+    }
     case "numberLine": return <NumberLineEl el={el} fill={fill ?? el.fill ?? "filled"} stage={stage} />;
     case "questions": return <QuestionSequence items={el.items} live={live} size={el.size} fixed={el.fixed} reportId={el.id} display={el} depthSlide={depthSlide} />;
     case "practice": return <Practice el={el} live={live} depthSlide={depthSlide} />;
@@ -910,4 +930,4 @@ export function SlideCanvas({ slide, scale, turned = false, live = false, fills,
 export const slideSteps = (slide: Slide) => Math.max(0, ...slide.els.map((e) => (e.step ?? 0) + stagedClicks(e)));
 
 /** Extra clicks a staged piece takes after the click it appears on: a ratio table one per further row, a bar one per further part and brace. */
-export const stagedClicks = (el: DeckElement) => (el.kind === "depth" ? 1 : el.kind === "inverseTrig" ? INVERSE_STAGES : el.kind === "ratioTable" && el.staged ? Math.max(0, el.table.rows.length - 1) : el.kind === "bar" && el.staged ? barStages(el.bar) : el.kind === "numberGrid" && el.staged ? sieveSteps(el.stages) : el.kind === "factorTree" && el.staged ? treeSteps(el.tree, el.reveal) : el.kind === "areaModel" && el.staged ? (el.stages ?? DEFAULT_AREA_STAGES).length : el.kind === "numberLine" && el.staged ? lineClicks(el.jumps) : el.kind === "venn" ? (el.staged ? el.cards.length : 0) + (el.lines?.length ?? 0) : 0);
+export const stagedClicks = (el: DeckElement) => (el.kind==="axes" && el.staged ? 1 : el.kind==="region" && el.staged ? el.model.bounds.length+1 : el.kind === "depth" ? 1 : el.kind === "inverseTrig" ? INVERSE_STAGES : el.kind === "ratioTable" && el.staged ? Math.max(0, el.table.rows.length - 1) : el.kind === "bar" && el.staged ? barStages(el.bar) : el.kind === "numberGrid" && el.staged ? sieveSteps(el.stages) : el.kind === "factorTree" && el.staged ? treeSteps(el.tree, el.reveal) : el.kind === "areaModel" && el.staged ? (el.stages ?? DEFAULT_AREA_STAGES).length : (el.kind==="quadratic" || el.kind==="triangle" || el.kind==="placeValue") && el.staged ? 2 : el.kind === "numberLine" && el.staged ? lineClicks(el.jumps) : el.kind === "venn" ? (el.staged ? Math.max(0,el.cards.length-(el.givenCards??0)) : 0) + (el.lines?.length ?? 0) : 0);

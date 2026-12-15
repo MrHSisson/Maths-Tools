@@ -1,3 +1,4 @@
+import {validIntegerJump} from "./integerJump";
 // The number line with jumps: the pure logic behind the deck's Number line slide piece. A line from 0 to `max` with arcs above it, one per
 // jump (each from one number to a bigger one). Used for repeated addition: 12 jumps of 3 against 3 jumps of 12. No React in here.
 
@@ -31,7 +32,12 @@ export function tickLabels(jumps: NumberLineJump[], max: number, every?: number,
 }
 
 /** What is wrong with a number line, in plain words (empty when it is a good one). */
-export function numberLineProblems(jumps: NumberLineJump[], max?: number): string[] {
+export function numberLineProblems(jumps: NumberLineJump[], max?: number, signed=false): string[] {
+  if (signed) {
+    const j=jumps[0];
+    return jumps.length===1 && validIntegerJump(j.from,j.to-j.from) && max===undefined && j.click===undefined
+      ? [] : ["An integer line needs one jump, a start from −20 to 20 and a change from −12 to 12."];
+  }
   const problems: string[] = [];
   const end = lineEnd(jumps, max);
   if (jumps.length > MAX_JUMPS) problems.push(`a number line takes at most ${MAX_JUMPS} jumps`);

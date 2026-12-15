@@ -29,12 +29,10 @@ export const MIN_TEXT = 26;
 export type DeckFamily = "structure" | "language" | "teach" | "practice" | "depth" | "discussion" | "retrieval";
 
 /** How much of a board is filled in: everything · the given columns only · nothing (blank boxes to write in). */
-export type FillMode = "filled" | "structure" | "blank";
+export type FillMode = import("../shared/representations/profiles").FillMode;
 
-/** Where a Venn card sits: in the left circle only, the middle, the right circle only, or inside the box but in neither circle. */
-export type VennRegion = "left" | "middle" | "right" | "neither";
-/** One Venn card: its text, whether it is a prime tile (a coloured square, the text a prime), and where it sits (none: scattered outside). */
-export interface VennCard { text: string; tile?: boolean; region?: VennRegion }
+import type {VennCard} from "../shared/representations/vennLayout";
+export type {VennRegion,VennCard} from "../shared/representations/vennLayout";
 export type VennLine = "hcf" | "lcm";
 
 /** How a pinned worksheet prints: the page, and the same layout choices as the tool pages' Worksheet. */
@@ -94,12 +92,12 @@ export interface GeneratorPreset {
 /** Every element is a box: `x, y` its top-left and `w, h` its size, in canvas units. A line runs from (x, y) to
  *  (x + w, y + h), so its `w` / `h` may be negative. `step` is the click it appears on when presenting (0 or absent:
  *  with the slide; 1: the first press of Next; …), for a slide with a fixed click order such as the split discussion. */
-interface Box { id: string; x: number; y: number; w: number; h: number; step?: number;
+interface Box { id: string; groupId?: string; positionLocked?: boolean; x: number; y: number; w: number; h: number; step?: number;
   /** The click it goes away on (a highlight that follows the working): shown for `step` up to, not including, `hideAt`. Not drawn in print. */ hideAt?: number }
 
 type TextAlign = "left" | "center" | "right";
 export type DeckElement = Box & (
-  | { kind: "text"; text: string; size: number; fixed?: boolean; bold?: boolean; colour?: string; align?: TextAlign; middle?: boolean }
+  | { kind: "text"; text: string; size: number; font?: string; spacing?: number; fixed?: boolean; bold?: boolean; italic?: boolean; underline?: boolean; runs?: import("./textStyles").TextRun[]; colour?: string; align?: TextAlign; middle?: boolean }
   | { kind: "maths"; latex: string; size: number; fixed?: boolean; colour?: string; align?: TextAlign }
   | { kind: "shape"; shape: "rect" | "ellipse"; fill?: string; stroke?: string; strokeWidth?: number; radius?: number; movable?: boolean }
   | { kind: "line"; colour?: string; width?: number; arrow?: boolean }
@@ -107,6 +105,11 @@ export type DeckElement = Box & (
   | { kind: "board"; grid: BoardGrid; fill?: FillMode; size?: number; fixed?: boolean }
   /** The site's ratio table as a slide piece. `fill` as a board (Filled in / Structure only / Blank); `staged` brings it in one row
    *  per click after the element's own click. `size` is the cell text size. */
+  | { kind:"quadratic"; model:import("../shared/grapher/quadratic").Quadratic; staged?:boolean }
+  | { kind:"axes"; line:import("../../api/_worksheet").Line; staged?:boolean }
+  | { kind:"region"; model:import("../shared/grapher/region").Region; staged?:boolean }
+  | { kind:"triangle"; model:import("../shared/geometry/angles").TriangleSpec; staged?:boolean }
+  | { kind: "placeValue"; value:string; power:number; fill?:FillMode; staged?:boolean }
   | { kind: "ratioTable"; table: RatioTableSpec; fill?: FillMode; size?: number; fixed?: boolean; staged?: boolean }
   /** The site's bar model as a slide piece. `fill`: all of it · the coloured boxes only · empty boxes. `staged`: one part per click, then one brace per click. */
   | { kind: "bar"; bar: BarModelData; fill?: FillMode; size?: number; staged?: boolean }
@@ -118,7 +121,7 @@ export type DeckElement = Box & (
    *  `region` sits in that part of the diagram; a card without one starts scattered round the outside. In the player every card drags and stays
    *  where it is dropped (live only, never saved, never checked). `staged` brings the cards in one per click; `lines` adds the HCF and/or LCM
    *  answer line (from the placed prime tiles) on a click each, after the cards. `size` scales the cards (1 by default). */
-  | { kind: "venn"; left: string; right: string; box?: string; cards: VennCard[]; staged?: boolean; lines?: VennLine[]; size?: number;
+  | { kind: "venn"; givenCards?:number; left: string; right: string; box?: string; cards: VennCard[]; staged?: boolean; lines?: VennLine[]; size?: number;
       /** Build mode: the numbers listed as rows of prime tiles (`12 = 2 2 3`) in the left two fifths, the Venn in the right three fifths. The element is then the whole slide width. */
       listing?: number[];
       /** Prime tile buttons along the bottom: each press adds one more of that tile to the diagram, to drag where it goes (dropped back on the buttons it goes away). Live only, never saved. */
@@ -135,7 +138,7 @@ export type DeckElement = Box & (
   | { kind: "areaModel"; across: number[]; down: number[]; fill?: FillMode; staged?: boolean; stages?: AreaStage[]; proportional?: boolean; size?: number }
   /** A number line from 0 with a jump arc for each of `jumps` (repeated addition: 12 jumps of 3). `staged` brings in one jump per click, its landing number with it, and the caption on the last. `fill`:
    *  Filled in, Structure only (the line with its numbers, no jumps, to draw on) or Blank (the line alone). */
-  | { kind: "numberLine"; jumps: NumberLineJump[]; max?: number; fill?: FillMode; staged?: boolean; caption?: string; labelEvery?: number; size?: number }
+  | { kind: "numberLine"; signed?:boolean; jumps: NumberLineJump[]; max?: number; fill?: FillMode; staged?: boolean; caption?: string; labelEvery?: number; size?: number }
   | { kind: "factorTree"; tree: TreeNode; fill?: FillMode; staged?: boolean; reveal?: TreeReveal[]; strip?: boolean; rules?: boolean }
   /** Hand-writing on a slide, drawn with the editor's Pen: one full-slide layer per slide (x 0, y 0, the whole canvas), strokes in slide units. */
   | { kind: "ink"; strokes: InkStroke[] }

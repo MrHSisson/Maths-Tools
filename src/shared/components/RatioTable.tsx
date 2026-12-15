@@ -1,3 +1,4 @@
+import {profiles} from "../representations/profiles";
 import { useEffect, useRef, useState } from "react";
 import type { RatioTableData, WorkingStep } from "../types";
 import { MathRenderer } from "./MathRenderer";
@@ -167,8 +168,8 @@ export const RatioTable = ({ data, label, scale = 1 }: { data: RatioTableData; l
 // render through ToolShell's normal path — the same fallback pattern a
 // diagram tool's questionRenderer uses.
 export const ratioTableStepRenderer = (s: WorkingStep): JSX.Element | null =>
-  s.type === "ratioTable" ? <RatioTable data={s.extra as RatioTableData} label={s.label} scale={1.1} /> : null;
+  s.type === "ratioTable" ? <RatioTable data={s.extra as RatioTableData} label={s.label} scale={profiles.tool.tableScale} /> : null;
 
 /** `stepVisualRenderer` for `rStepBuild` tools: just the table as it stands at that step (null for any other step). */
 export const ratioTableStepVisual = (s: WorkingStep): JSX.Element | null =>
-  s.type === "ratioTable" && (s.extra as RatioTableData | undefined)?.grow ? <RatioTable data={s.extra as RatioTableData} scale={1.1} /> : null;
+  s.type === "ratioTable" && (s.extra as RatioTableData | undefined)?.grow ? <RatioTable data={s.extra as RatioTableData} scale={profiles.tool.tableScale} /> : null;

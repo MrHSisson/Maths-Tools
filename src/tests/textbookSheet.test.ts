@@ -11,6 +11,15 @@ const sheet = (n = 6): TextbookSheet => ({
 });
 
 describe("textbook sheet", () => {
+  it("keeps a domain beside the equation without changing the stored maths", () => {
+    const s = sheet();
+    const expression = String.raw`\sin x = 1, \qquad -2\pi \le x \le 2\pi`;
+    s.blocks[0].parts[0] = expression;
+    expect(textbookSheetHtml(s, "questions")).toContain(String.raw`\sin x = 1,\; -2\pi \le x \le 2\pi`);
+    expect(s.blocks[0].parts[0]).toBe(expression);
+    s.blocks[0].cols = 1;
+    expect(textbookSheetHtml(s, "questions")).toContain(expression);
+  });
   it("lettered parts run a to z and then aa, ab", () => {
     expect([0, 1, 25, 26, 27, 51, 52].map(partLetter)).toEqual(["a", "b", "z", "aa", "ab", "az", "ba"]);
   });

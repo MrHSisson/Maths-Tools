@@ -108,13 +108,21 @@ const output = fs.mkdtempSync(path.join(os.tmpdir(), "rectilinear-deck-smoke-"))
     const print = await popup;
     await print.waitForLoadState();
     await print.setViewportSize({ width: 794, height: 1123 });
-    if (await print.locator("section.page").count() !== 6) throw Error("Wrong print page count");
+    // Ten split exercises at four per page and two subtraction exercises in their own section.
+    const groups = await print.locator("section.page").evaluateAll(pages =>
+      pages.map(page => page.querySelectorAll("article").length));
+    if (groups.join() !== "4,4,2,2,4,4,2,2") throw Error("Wrong section grouping " + groups);
     const over = await print.locator("article").evaluateAll((es) => es.filter((e) => e.scrollHeight > e.clientHeight + 2).length);
     if (over) throw Error("Printed cell content clips " + over);
     await print.screenshot({ path: path.join(output, "print.png") });
     await print.pdf({ path: path.join(output, "print.pdf"), preferCSSPageSize: true });
-    if (await print.locator('svg text[font-size="12"]').count() === 0 || await print.locator('svg text[font-size="30"]').count() !== 0) throw Error("Worksheet label size changed");
-    console.log("PASS six print pages without clipping; worksheet labels unchanged");
+    // Label units vary with the viewBox. Measure the actual font size on A4.
+    const sizes = await print.locator("article").evaluateAll(cells => cells.map(cell => {
+      const label = [...cell.querySelectorAll("svg text")].find(t => t.textContent.includes("cm"));
+      return label ? parseFloat(getComputedStyle(label).fontSize) * label.getScreenCTM().a * 25.4 / 96 : 0;
+    }));
+    if (sizes.some(mm => !(mm >= 4.5 && mm < 5.5))) throw Error("Unexpected print label sizes (mm) " + sizes);
+    console.log("PASS eight section pages, 24 unclipped cells and scaled labels");
     if (errors.length) throw Error(errors.join("\n"));
     console.log("PASS no browser errors; artifacts:", output);
     await context.close();

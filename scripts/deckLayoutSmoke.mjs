@@ -58,7 +58,7 @@ const measure = () => {
     const walker = document.createTreeWalker(wrap, NodeFilter.SHOW_TEXT);
     let text = null;
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-      if (!n.textContent.trim()) continue;
+      if (!n.textContent.trim() || getComputedStyle(n.parentElement).visibility === "hidden") continue;
       const range = document.createRange(); range.selectNodeContents(n);
       for (const rect of range.getClientRects()) {
         if (rect.width < 1) continue;
@@ -100,6 +100,14 @@ try {
     await page.goto(`${base}/decks/${id}?s=${s}`);
     await page.waitForFunction(() => [...document.querySelectorAll("div")].some((d) => d.style.width === "1600px" && d.style.height === "900px"), null, { timeout: 20000 }).catch(() => {});
     await page.waitForTimeout(700);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      const canvas = document.querySelector("[data-slide-canvas]");
+      const transitions = canvas?.getAnimations({ subtree: true }).filter(a =>
+        a.playState === "running" && a.effect?.getComputedTiming().endTime < 1500) ?? [];
+      await Promise.allSettled(transitions.map(a => a.finished));
+      await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+    });
     const els = await page.evaluate(measure);
     const at = `slide ${s} (${slides[s - 1].id})`;
     if (!els) { problems.push(`${at}: did not render`); continue; }
