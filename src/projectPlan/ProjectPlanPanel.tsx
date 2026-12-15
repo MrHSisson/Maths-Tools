@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Check, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { cardDots, chapterDeliverableIds, studioColumns, studioRows, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
+import { cardDots, chapterDeliverableIds, studioRows, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan, type TaskList } from "../../api/_projectPlan";
 import { useProjectPlan } from "./useProjectPlan";
 import { FEATURES, TOOLS } from "../admin/facts";
@@ -328,35 +328,20 @@ function ChapterMatrix({ hub, index, select }: { hub: string; index: PlanIndex; 
   </Collapsible>;
 }
 
-/** The Studio migration: every Decision and Mechanics tool against what has been rolled out. Read-only green dots; a row opens the tool's card, where its dots are set. */
+/** The Studio migration: every Decision and Mechanics tool, with a green dot if it is on the Studio and a grey ring if it is still on the Shell. Read from the code, so nothing is ticked by hand. */
 function StudioMatrix({ index, select }: { index: PlanIndex; select: (id: string) => void }) {
-  const cells = studioRows.flatMap(row => row.cells);
-  const done = cells.filter(cell => index.byId.get(cell.id)?.done).length;
   const hubs = [...new Set(studioRows.map(row => row.hubTitle))];
-  return <Collapsible title="Rolled out to the Studio" label="Rolled out to the Studio" defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">{done}/{cells.length}</span>}>
-    <table className="w-full table-fixed border-collapse">
-      <colgroup><col />{studioColumns.map(column => <col key={column.key} className="w-14" />)}</colgroup>
-      <thead><tr>
-        <th scope="col" className="pb-1 text-left align-bottom text-xs font-semibold text-slate-600">Tool</th>
-        {studioColumns.map(column => <th key={column.key} scope="col" title={column.title} className="w-14 px-0 pb-1 text-center align-bottom text-[11px] font-semibold leading-tight text-slate-600">{column.short}</th>)}
-      </tr></thead>
-      {hubs.map(hub => <tbody key={hub}>
-        <tr><th scope="rowgroup" colSpan={studioColumns.length + 1} className="border-t border-slate-300 pb-0.5 pt-2 text-left text-[10px] font-semibold uppercase tracking-wide text-slate-500">{hub}</th></tr>
-        {studioRows.filter(row => row.hubTitle === hub).map(row => <tr key={row.id} className="border-t border-slate-200 hover:bg-slate-50">
-          <th scope="row" className="py-0 pr-1 text-left font-normal">
-            <button type="button" className="flex min-h-11 w-full items-center text-left" onClick={() => select(row.id)}>
-              <span className="min-w-0 pr-2 text-xs leading-tight text-slate-800">{row.name}</span>
-            </button>
-          </th>
-          {row.cells.map(cell => <td key={cell.id} className="w-14 p-0 text-center">
-            <button type="button" tabIndex={-1} className="mx-auto grid h-11 w-14 place-items-center" onClick={() => select(row.id)} aria-label={`${cell.title}: ${row.name}`}>
-              <Dot on={!!index.byId.get(cell.id)?.done} label={cell.title} />
-            </button>
-          </td>)}
-        </tr>)}
-      </tbody>)}
-    </table>
-    <p className="pt-2 text-xs text-slate-500">Green means done. Tap a tool to open its card and change a dot.</p>
+  return <Collapsible title="Shell or Studio" label="Shell or Studio" defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">{studioRows.filter(row => row.studio).length}/{studioRows.length}</span>}>
+    {hubs.map(hub => <div key={hub}>
+      <h5 className="pb-0.5 pt-2 text-[10px] font-semibold uppercase tracking-wide text-slate-500">{hub}</h5>
+      <ul className="divide-y divide-slate-200 border-t border-slate-200">{studioRows.filter(row => row.hubTitle === hub).map(row => <li key={row.id}>
+        <button type="button" className="flex min-h-11 w-full items-center gap-2 text-left hover:bg-slate-50" disabled={!index.byId.has(row.id)} onClick={() => select(row.id)}>
+          <span className="min-w-0 flex-1 text-xs leading-tight text-slate-800">{row.name}</span>
+          <span className="flex shrink-0 items-center gap-2 pr-2 text-[11px] font-medium text-slate-500">{row.studio ? "Studio" : "Shell"}<Dot on={row.studio} label="the Studio" /></span>
+        </button>
+      </li>)}</ul>
+    </div>)}
+    <p className="pt-2 text-xs text-slate-500">Green means the tool is on the Studio; grey means it is still on the Shell.</p>
   </Collapsible>;
 }
 

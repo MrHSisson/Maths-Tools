@@ -44,19 +44,15 @@ describe("shared project plan", () => {
     expect(cardDots("spec:DD")?.cells.map(cell => cell.title)).toEqual(["Textbook", "Exam Questions", "Subtools", "Exam Question Generator", "Topic on a Page", "Flashcards"]);
     expect(cardDots("spec:DD")?.cells.every(cell => chapterDeliverableIds.has(cell.id))).toBe(true);
     expect(chapterDeliverableIds.has("spec:DD:roadmap")).toBe(true);
-    expect(cardDots("dimensional-analysis")?.title).toBe("Studio migration");
+    expect(cardDots("dimensional-analysis")).toBeNull();
     expect(cardDots("standard-form")).toBeNull();
   });
 
-  it("lists every Decision and Mechanics tool in the Studio matrix, with only the built pages seeded", () => {
-    const initial = withCatalogue(emptyPlan);
-    expect(isProjectPlan(initial)).toBe(true);
+  it("lists every Decision and Mechanics tool once, and marks only those with a Studio page", () => {
     const ids = studioRows.map(row => row.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ["lp-formulate", "lp-exam", "work-done", "elastic-strings", "network-flows", "dimensional-analysis", "game-mixed", "minimum-spanning-tree"]) expect(ids).toContain(id);
-    const seeded = studioRows.filter(row => initial.nodes.find(node => node.id === `studio:${row.id}:page`)?.done).map(row => row.id).sort();
-    expect(seeded).toEqual(["elastic-strings", "energy", "lp-exam", "lp-formulate", "lp-graphical", "lp-simplex", "power", "work-done"]);
-    expect(studioRows.flatMap(row => row.cells).filter(cell => cell.key !== "page").every(cell => !initial.nodes.find(node => node.id === cell.id)?.done)).toBe(true);
+    expect(studioRows.filter(row => row.studio).map(row => row.id).sort()).toEqual(["elastic-strings", "energy", "lp-exam", "lp-formulate", "lp-graphical", "lp-simplex", "power", "work-done"]);
   });
 
   it("adds seven editable deliverables to each Decision and Mechanics chapter", () => {
