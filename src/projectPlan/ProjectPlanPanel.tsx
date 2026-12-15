@@ -528,17 +528,29 @@ function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIn
   const shows = (id: string): boolean => own(id).length > 0 || kidsOf(id).some(child => shows(child.id));
   const toggle = (id: string) => setClosed(current => { const next = new Set(current); if (!next.delete(id)) next.add(id); return next; });
 
-  /** The cards that have tasks of their own, in the order of the tree, each with the path above it. No nesting: the path says where a card sits. */
-  const sections: { node: PlanNode; path: string[]; tasks: PlanNode[] }[] = [];
-  const walk = (node: PlanNode, path: string[]) => {
-    if (!shows(node.id)) return;
+  /** One card of the tree: its name, its own tasks, then the cards below it, each level set off by a thin vertical line instead of an indent. */
+  const branch = (node: PlanNode): ReactNode => {
+    if (!shows(node.id)) return null;
     const tasks = own(node.id);
-    if (tasks.length > 0) sections.push({ node, path, tasks });
-    for (const child of kidsOf(node.id)) walk(child, [...path, node.title]);
+    const kids = kidsOf(node.id).filter(child => shows(child.id));
+    const isOpen = !closed.has(node.id);
+    const open = tasks.filter(task => !task.done).length;
+    return <li key={node.id} className="min-w-0">
+      <div className="relative flex min-h-11 min-w-0 items-center gap-1">
+        <button type="button" className={`${iconButton} size-8`} aria-expanded={isOpen} aria-label={`${isOpen ? "Collapse" : "Expand"} ${node.title}`} onClick={() => toggle(node.id)}>
+          {isOpen ? <ChevronDown size={14} aria-hidden /> : <ChevronRight size={14} aria-hidden />}
+        </button>
+        <button type="button" className="min-w-0 flex-1 break-words py-1 text-left text-sm font-semibold hover:underline" onClick={() => select(node.id)}><ItemName node={node} /></button>
+        {open > 0 && <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs tabular-nums text-slate-700" aria-label={`${open} open`}>{open}</span>}
+      </div>
+      {isOpen && <>
+        {tasks.length > 0 && <Checklist children={tasks} plan={plan} save={save} index={index} showList />}
+        {kids.length > 0 && <ul className="ml-2 border-l border-slate-300 pl-2">{kids.map(branch)}</ul>}
+      </>}
+    </li>;
   };
-  for (const node of siteRoots) walk(node, []);
-  for (const node of playbookRoots) walk(node, ["Playbooks"]);
-  const nothing = sections.length === 0;
+  const roots = [...siteRoots, ...playbookRoots].filter(node => shows(node.id));
+  const nothing = roots.length === 0;
   return <section className="space-y-2" aria-label="Tasks">
     <div className="flex flex-wrap items-center justify-between gap-x-2 border-b border-slate-200">
       <h3 className="text-sm font-semibold">Tasks</h3>
@@ -551,23 +563,7 @@ function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIn
         aria-pressed={filter === item.key} onClick={() => setFilter(item.key)}>{item.label}</button>)}
     </div>
     {nothing && <p className="py-2 text-sm text-slate-600">{needle || filter !== "all" ? "No matching tasks." : "No tasks yet."}</p>}
-    <ul className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-300 bg-white shadow-card">
-      {sections.map(({ node, path, tasks }) => {
-        const isOpen = !closed.has(node.id);
-        const open = tasks.filter(task => !task.done).length;
-        return <li key={node.id} className="min-w-0 px-3 py-1">
-          <div className="relative flex min-h-11 min-w-0 items-center gap-2">
-            <button type="button" className="min-w-0 flex-1 py-1 text-left after:absolute after:inset-0" aria-expanded={isOpen} aria-label={`${isOpen ? "Collapse" : "Expand"} ${node.title}`} onClick={() => toggle(node.id)}>
-              {path.length > 0 && <span className="block break-words text-[11px] leading-tight text-slate-500">{path.join(" › ")}</span>}
-              <span className="block break-words text-sm font-semibold"><ItemName node={node} /></span>
-            </button>
-            {open > 0 && <span className="relative z-[1] shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs tabular-nums text-slate-700" aria-label={`${open} open`}>{open}</span>}
-            <button type="button" className="relative z-[1] min-h-9 shrink-0 rounded-lg px-2 text-xs font-medium text-teal-800 hover:bg-teal-50" aria-label={`Open the card for ${node.title}`} onClick={() => select(node.id)}>Open</button>
-          </div>
-          {isOpen && <div className="pb-1"><Checklist children={tasks} plan={plan} save={save} index={index} showList /></div>}
-        </li>;
-      })}
-    </ul>
+    <ul className="space-y-2">{roots.map(node => <li key={node.id} className="overflow-hidden rounded-xl border border-slate-300 bg-white px-3 py-1 shadow-card"><ul>{branch(node)}</ul></li>)}</ul>
   </section>;
 }
 
