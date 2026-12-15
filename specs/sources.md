@@ -28,3 +28,21 @@
 | Mark schemes and examiner reports | none uploaded yet | the Linear Programming misconceptions (AQA 7367/3D June 2023 and June 2025 examiner reports, still unread in full) | |
 
 In the corpus and the briefs these are "T4" (the Cambridge chapter, also called the first textbook), "T14" (the Oxford chapter 14, the second textbook) and "T30" (the Oxford chapter 30, the same book, simplex and games).
+
+
+## What has been read, tool by tool
+
+**The rule (Harry, 2026-12-15).** A Decision or Mechanics tool is built from the textbook chapters on its topic, and its exam questions from the past papers on it. This table is the check: before building, find the topic here; after reading a source, add or correct its row in the same commit. "Not recorded" means the repo does not say, so read the source before changing the tool (do not assume it was read). Checked 2026-12-15 from the briefs and corpus files; correct anything wrong.
+
+| Topic (tools) | Textbook chapters read | Past papers read | Where it is recorded |
+|---|---|---|---|
+| Linear Programming (formulate, graphical, simplex, exam) | T4, T14 §14.1, T30 §30.1 | two AQA questions inside T4; AQA 7367/3D June 2023 and June 2025 examiner reports not read in full | `specs/corpus/linear-programming-styles.md`, `specs/linear-programming*.md`, `specs/linear-programming-exam-questions.md` |
+| Game theory (payoffs, play-safe, dominance, mixed, LP) | Ch 6, Ch 14 §14.2 on, Ch 30 §30.2 | not yet (exam pass is Increment 5) | `specs/corpus/game-theory-styles.md`, `specs/game-theory.md`, `specs/game-mixed.md`, `specs/game-lp.md` |
+| Network Flows | textbook shapes used in the brief; chapters not named | current A-level, AS and legacy questions, tagged as chains | `specs/corpus/network-flows.md`, `specs/flow-networks.md`, `specs/flow-exam-questions.md` |
+| Critical Path, resource histogram and levelling | OUP ch 29, Cambridge ch 5 (named for the resource tools) | AS, A-level and legacy papers | `specs/exam/critical-path-analysis.md`, `specs/cpa-skill-tools.md`, `specs/resource-levelling.md`, `specs/cpa-exam-questions.md` |
+| Work Done, Energy, Power, Elastic Strings (MC) | a textbook (109 styles tagged; chapter not named in the corpus) | AQA past-paper questions inside it; legacy M1 to M3 papers mapped in the spec data | `specs/corpus/mechanics-mc-question-styles.md`, `specs/further-mechanics-mc.md` |
+| Dimensional Analysis (MA) | none recorded | 20 current-spec and 16 legacy questions (Exampro, supplied by Harry) | `specs/dimensional-analysis.md` (no corpus file) |
+| Minimum Spanning Tree, Travelling Salesperson, Route Inspection | not recorded | not recorded | `specs/route-inspection.md` names no source; no brief for the other two |
+| Momentum, Circular Motion, Centres of Mass (not built) | not read | not read | none |
+
+**Gap to fix.** The Drive "Past papers" and "Mark schemes and examiner reports" folders are empty, and the local copies in `specs/exam/sources/` are git-ignored, so a fresh session cannot see the papers. Harry adds the files to Drive (or attaches them) when a build needs them, and this table says what was taken.

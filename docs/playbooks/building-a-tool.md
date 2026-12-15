@@ -1,12 +1,13 @@
 # Building a tool
 - **Stage:** established
-- **Updated:** 2026-12-12
+- **Updated:** 2026-12-15
 
 ## Intention
 Every tool is built the same way from a ready brief, so a new one looks and behaves like the rest.
 
 ## Decisions and rules
 - Only a brief marked ready gets built.
+- A brief for a Decision or Mechanics tool names the textbook chapters it came from; if none were read, read them first (`specs/sources.md`).
 - A tool is started from the scaffold command, never by hand.
 - Tools register in one place and never edit the landing page.
 - Every tool keeps its test hook, so the checks find it.

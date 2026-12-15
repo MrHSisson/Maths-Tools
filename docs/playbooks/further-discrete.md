@@ -1,6 +1,6 @@
 # Further Discrete
 - **Stage:** developing
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-15
 
 ## Intention
 The A-Level Decision Maths tools (linear programming, critical path, resource levelling and the rest) should feel like one set: same layout, same options, same way into exam questions.
@@ -10,6 +10,7 @@ The A-Level Decision Maths tools (linear programming, critical path, resource le
 - Old links keep working: they are redirected to the right new tool.
 - Questions are checked against an independent solver before a tool goes live.
 - Every tool is checked on phone, tablet and laptop.
+- Read the textbook chapters before building a tool and the past papers before its exam questions; the record is in `specs/sources.md` (see the exam-style questions playbook).
 
 ## Routines
 Building or changing a Decision tool follows the exam-style questions playbook, then the viewports routine.
