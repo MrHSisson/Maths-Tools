@@ -76,16 +76,31 @@ describe("shared project plan", () => {
     expect(withCatalogue(edited)).toEqual(edited);
   });
 
-  it("lays each hub's chapters against the six shown deliverables, every cell a real tick", () => {
+  it("lays both hubs' chapters against the six shown deliverables on the A-Level Further Maths card, every cell a real tick", () => {
     const initial = withCatalogue(emptyPlan);
     const ids = new Set(initial.nodes.map(node => node.id));
-    expect(Object.values(matrixHubs).sort()).toEqual(["decision-overview", "further-mechanics"]);
-    const all = Object.values(matrixHubs).map(chapterMatrix);
-    expect(all.map(matrix => matrix.rows.length)).toEqual([7, 5]);
-    for (const matrix of all) {
-      expect(matrix.columns).toHaveLength(6);
-      expect(matrix.rows.every(row => row.cells.length === 6 && row.cells.every(cell => chapterDeliverableIds.has(cell.id) && ids.has(cell.id)))).toBe(true);
-    }
+    expect(Object.keys(matrixHubs)).toEqual(["a-level-further-maths"]);
+    const matrix = chapterMatrix(matrixHubs["a-level-further-maths"]);
+    expect(matrix.rows).toHaveLength(12);
+    expect(matrix.columns).toHaveLength(6);
+    expect(matrix.rows.every(row => row.cells.length === 6 && row.cells.every(cell => chapterDeliverableIds.has(cell.id) && ids.has(cell.id)))).toBe(true);
+  });
+
+  it("folds the Exam-style questions and Student Revision playbooks into A-Level Further Maths, keeping their cards' work", () => {
+    const old = { ...emptyPlan, nodes: [
+      makeNode("playbook:exam-style-questions", null, "Exam-style questions", "branch"),
+      { ...makeNode("exam-note", "playbook:exam-style-questions", "A saved idea", "task"), list: "progression" as const },
+      makeNode("playbook:student-revision", null, "Student Revision", "branch"),
+      { ...makeNode("rev-note", "playbook:student-revision", "Another", "task", "kept"), list: "fix" as const, needs: ["exam-note"] },
+    ] };
+    const merged = withCatalogue(old);
+    const byId = new Map(merged.nodes.map(node => [node.id, node]));
+    expect(isProjectPlan(merged)).toBe(true);
+    expect(byId.has("playbook:exam-style-questions")).toBe(false);
+    expect(byId.has("playbook:student-revision")).toBe(false);
+    expect(byId.get("exam-note")?.parent).toBe("playbook:a-level-further-maths");
+    expect(byId.get("rev-note")).toMatchObject({ parent: "playbook:a-level-further-maths", list: "fix", overview: "kept" });
+    expect(withCatalogue(merged)).toEqual(merged);
   });
 
   it("adds named subtool cards for both shells and preserves existing subtools and tasks", () => {
@@ -109,7 +124,7 @@ describe("shared project plan", () => {
   it("gives every playbook one card, starting empty, and keeps it stable", () => {
     const first = withCatalogue(emptyPlan);
     const cards = first.nodes.filter(node => node.id.startsWith("playbook:") && node.parent === null);
-    expect(cards).toHaveLength(16);
+    expect(cards).toHaveLength(15);
     expect(first.nodes.filter(node => node.parent === "playbook:decks")).toHaveLength(0);
     expect(withCatalogue(first)).toEqual(first);
   });
@@ -126,9 +141,9 @@ describe("shared project plan", () => {
     const rolled = withCatalogue({ ...emptyPlan, nodes: old });
     const byId = new Map(rolled.nodes.map(node => [node.id, node]));
     expect(byId.has("admin-import:decision-exams")).toBe(false);
-    expect(byId.get("exam-task")).toMatchObject({ parent: "playbook:exam-style-questions", kind: "task", list: "progression" });
+    expect(byId.get("exam-task")).toMatchObject({ parent: "playbook:a-level-further-maths", kind: "task", list: "progression" });
     expect(byId.get("admin-import:decision-exams:critical-path")).toMatchObject({ parent: "cpa-exam", list: "progression" });
-    expect(byId.get("pilot")).toMatchObject({ parent: "playbook:student-revision", kind: "task", list: "progression", overview: "One page per topic" });
+    expect(byId.get("pilot")).toMatchObject({ parent: "playbook:a-level-further-maths", kind: "task", list: "progression", overview: "One page per topic" });
     expect(byId.get("pilot-task")?.parent).toBe("pilot");
     expect(isProjectPlan(rolled)).toBe(true);
     expect(withCatalogue(rolled)).toEqual(rolled);

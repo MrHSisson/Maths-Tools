@@ -70,19 +70,23 @@ export const shownDeliverables = deliverables.filter(item => !item.hidden);
 export const READ_COLUMNS = 2;
 
 /** The chapter matrix of a hub (Decision or Mechanics): one row per chapter, one column per shown deliverable. */
-export function chapterMatrix(hub: string) {
-  const rows = specChapters.filter(item => item.hub === hub).map(item => ({
-    id: `spec:${item.chapter.id}`, chapter: `${item.chapter.id} · ${item.chapter.name}`,
+export function chapterMatrix(hubs: string[]) {
+  const rows = specChapters.filter(item => hubs.includes(item.hub)).map(item => ({
+    id: `spec:${item.chapter.id}`, hub: item.hub, chapter: `${item.chapter.id} · ${item.chapter.name}`,
     cells: shownDeliverables.map(column => ({ key: column.key, id: `spec:${item.chapter.id}:${column.key}` })),
   }));
   return { columns: shownDeliverables, rows };
 }
 /** Which hub's matrix a playbook card shows. */
-export const matrixHubs: Record<string, string> = { "further-discrete": "decision-overview", "further-mechanics": "further-mechanics" };
+export const matrixHubs: Record<string, string[]> = { "a-level-further-maths": ["decision-overview", "further-mechanics"] };
+/** A playbook that is a part of another: the Playbooks list shows it under its parent. */
+export const playbookParents: Record<string, string> = { "further-discrete": "a-level-further-maths", "further-mechanics": "a-level-further-maths" };
+/** Playbooks folded into another; their cards and everything on them move to it (once). */
+const retiredPlaybooks: Record<string, string> = { "exam-style-questions": "a-level-further-maths", "student-revision": "a-level-further-maths" };
 
 /** Tools that are on the Studio rather than the old Shell (the `STUDIO_PAGE` maps in DecisionOverview.tsx and FurtherMechanics.tsx): keep it in step when a tool moves. */
 const onStudio = new Set(["lp-formulate", "lp-graphical", "lp-simplex", "lp-exam", "work-done", "energy", "power", "elastic-strings"]);
-const hubTitles: Record<string, string> = { "decision-overview": "Decision Maths", "further-mechanics": "Further Mechanics" };
+export const hubTitles: Record<string, string> = { "decision-overview": "Decision Maths", "further-mechanics": "Further Mechanics" };
 const toolNames = new Map(toolRoutes.map(tool => [tool.id, tool.name]));
 /** Every Decision and Mechanics tool, and whether it is on the Studio (a green dot) or still on the Shell. */
 export const studioRows = [
@@ -167,9 +171,9 @@ function playbookCard(book: typeof playbookBooks[number]): PlanNode[] {
 /** The old pathway cards, and the playbook card each moves into. Their tasks become progressions on the playbook card; a branch under one becomes a task. */
 const legacyPathways: Record<string, string> = {
   "project:decks": "decks",
-  "project:phase-2-student-revision": "student-revision",
-  "project:phase-2-student-revision:account": "student-revision",
-  "admin-import:decision-exams": "exam-style-questions",
+  "project:phase-2-student-revision": "a-level-further-maths",
+  "project:phase-2-student-revision:account": "a-level-further-maths",
+  "admin-import:decision-exams": "a-level-further-maths",
   "admin-import:practice-depth": "depth",
   "admin-import:worked-examples": "worked-solutions-and-techniques",
   "admin-import:calibration": "smart-progressor",
@@ -251,7 +255,13 @@ export function withCatalogue(plan: ProjectPlan): ProjectPlan {
   const playbooks = playbookBooks.flatMap(book => ids.has(playbookNodeId(book.id)) ? [] : playbookCard(book));
   const added = [...playbooks, ...initialNodes.filter(node => !ids.has(node.id)), ...subtools];
   const rolled = rollLegacyPathways([...nodes, ...added]);
-  const live = new Set(rolled.map(node => node.id));
-  const tidy = rolled.map(node => node.needs.some(id => !live.has(id) && id in legacyPathways) ? { ...node, needs: node.needs.filter(id => !(id in legacyPathways)) } : node);
+  const retired = new Map(Object.entries(retiredPlaybooks).map(([from, to]) => [playbookNodeId(from), playbookNodeId(to)]));
+  const merged = rolled.filter(node => !retired.has(node.id)).map(node => {
+    const parent = node.parent !== null ? retired.get(node.parent) : undefined;
+    const needs = node.needs.map(id => retired.get(id) ?? id);
+    return parent || needs.some((id, i) => id !== node.needs[i]) ? { ...node, parent: parent ?? node.parent, needs: [...new Set(needs)] } : node;
+  });
+  const live = new Set(merged.map(node => node.id));
+  const tidy = merged.map(node => node.needs.some(id => !live.has(id) && id in legacyPathways) ? { ...node, needs: node.needs.filter(id => !(id in legacyPathways)) } : node);
   return { ...plan, nodes: tidy };
 }

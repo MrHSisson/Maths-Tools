@@ -1,22 +1,17 @@
-# Exam-style questions
+# A-Level Further Maths
 - **Stage:** developing
 - **Updated:** 2026-12-15
 
 ## Intention
-Every tool that is ready for exams should offer real exam-style questions: a chain of parts with marks, a model answer, a mark scheme and a picture for each part. This playbook is where we say what that means across the site.
+Everything about A-Level Further Maths (Decision Maths and Further Mechanics) that is not one tool's own business: reading the sources first, exam-style questions, and what a student revises with. Further Discrete and Further Mechanics are its two parts and keep what is specific to their tools; Studio migration is its own playbook.
 
 ## Decisions and rules
-- An exam question is a chain of parts shown one at a time, printed as a paper and then a mark scheme.
-- Parts come from a shared library and are put together by recipes. Nobody writes a part inside a chain.
-- Every exam question is based on real past-paper questions, tagged in `specs/corpus/`.
-- **Read the sources first (Harry, 2026-12-15).** A Decision or Mechanics tool is built only after we have read the textbook chapters on its topic, and its exam questions only after we have read the past papers on it.
-- What we read is written into the repo in our own words (the corpus of question shapes and the brief). The books and papers themselves are never committed; `specs/sources.md` says where each one is and what has been taken from it.
-- Every Decision and Mechanics chapter card in the Project plan has two green dots, **Textbook** and **Exam Questions**: switch one on only when that source has been read and written up in the repo.
-- If a tool has no record of what it was built from, it is not ready to go live: read the source, write it up, then go on.
-- A checker re-works every answer before a tool goes live.
-- Printing is by hand-picked questions only. There is no random worksheet of exam questions.
-- Every exam question page has one look on every screen size. A page does not tweak its own layout, type sizes or figure style.
-- Tools build the skills and the hard steps; exam questions link those skills together, with small adaptations, so we do not try to cover every way an exam could word a question.
+- **One matrix.** The top of this card shows every chapter of both hubs against Textbook, Exam Questions, Subtools, Exam tool, Topic page and Cards, as green dots. Tap a chapter to open its card and set its dots. Student roadmaps are hidden for now.
+- **Read the sources first (Harry, 2026-12-15).** A tool is built only after we have read the textbook chapters on its topic, and its exam questions only after we have read the past papers. A tool with no record of what it was built from is not ready to go live.
+- **Write it up, never copy it.** What we read goes into the repo in our own words (the corpus of question shapes, the brief); the books and papers are never committed. `specs/sources.md` says where each is and what came from it. Switch a chapter's Textbook or Exam Questions dot on only when that is done.
+- **Exam questions** are a chain of parts shown one at a time, printed as a paper then a mark scheme. Parts come from a shared library put together by recipes; nobody writes a part inside a chain. Every one is based on real past-paper questions, and a checker re-works every answer before a tool goes live.
+- Tools build the skills and the hard steps; exam questions link them with small adaptations. Printing is by hand-picked questions only, and every exam page has the same look on every screen size.
+- **Student revision** pages are short and calm, never the full Question Options. A roadmap stores no questions: it opens a real tool with the options set. Ticks and flashcard piles stay on the student's own device.
 
 ## Routines
 **Before building a tool or its exam questions**
@@ -31,11 +26,17 @@ Every tool that is ready for exams should offer real exam-style questions: a cha
 3. Add checks that re-work each answer, then look at it on a phone, tablet and laptop.
 4. Add a go-live tick, remove `enabled: false`, and tell Harry where to see it.
 
+Adding a new roadmap: copy `src/roadmaps/linearProgramming.ts`, run the roadmap test, check it on a phone.
+
 ## Where to read more
 - `docs/architecture/DECISION_SHELL_PLAN.md`
 - `specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`, `specs/linear-programming-exam-questions.md`
+- `docs/roadmaps/linear-programming.md`
+- `src/shared/roadmap/`, `src/tests/roadmap.test.ts`
+- `docs/playbooks/further-discrete.md`, `docs/playbooks/further-mechanics.md` (the tools of each hub)
 
 ## For agents
+**Exam-style questions** (was its own playbook)
 - **The precedent (Linear Programming, Game theory, Work/Energy/Power).** Chapters read first, then a corpus file of question shapes with one row per style (`specs/corpus/*.md`, ids like L01, shapes only, never wording or numbers), then the brief (conventions and acceptance examples taken from the sources), then the build, with tests that re-derive every answer. Past-paper questions are tagged as chains of parts for the exam pass and checked by a corpus test (`flowCorpus.test.ts`, `lpExamCorpus.test.ts`). Dimensional Analysis and Critical Path were read from supplied question sets (`specs/exam/`), not a corpus file.
 - **Where it is recorded.** `specs/sources.md` is the index of sources and the table of which tool has had which source read. The two dots per chapter are `spec:<chapter>:textbook` and `spec:<chapter>:exam-questions` (`src/projectPlan/catalogue.ts`, seeded from `sourcesRead`, then set on the chapter card; the Further Discrete and Further Mechanics cards show every chapter's dots). Keep it true: a new tool or exam pass adds its row there.
 - Network Flows has the full pattern (parts library, recipes, Explain and justify, two-figure questions).
@@ -67,3 +68,24 @@ Exam-style questions are the shape every Decision tool should end up with. A que
 
 **Where to read more (older notes)**
 `docs/architecture/DECISION_SHELL_PLAN.md`, `specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`.
+
+**Student revision** (was its own playbook)
+- Roadmap page: `src/shared/roadmap/RoadmapPage.tsx`, single column in series with a rail, a Next pill and part collapse. Page `/lp-roadmap` (Developing tools).
+- Flashcards: `/further-maths-flashcards` (Work, Energy and Power; four decks, three piles).
+
+**From `student-roadmaps.md`**
+
+**Intention (older notes)**
+A student-facing route through a whole section, one page per section, so a student always knows what to do next. The page is cosmetic: a nested list of parts, topics and steps with a tick on each step (kept on the device only), and each step opens a real tool with the Question Options already set. It does not store questions; it narrows the options so the tool guides the student through the section, and the heavy Question Options are kept off the student. Linear Programming is the first section; the shared page is meant to take any other (Algebra, Mechanics, and so on) from a data file alone.
+
+**Progress (older notes)**
+- 2026-12-04. Built the first version for Linear Programming at `/lp-roadmap` (Developing-tools mode only): shared code in `src/shared/roadmap/` (`model.ts` counting and storage, `RoadmapPage.tsx`), data in `src/roadmaps/linearProgramming.ts` (3 parts, 12 topics, 45 steps, decks as steps, textbook exercises as teacher notes), ticks in localStorage. `roadmap.test.ts` checks every step opens a real sub-tool, level and option and that the tool makes a question from it.
+- 2026-12-04 (later). Redesigned as one column in series after Harry found the first layout overwhelming: steps run down a rail, the next step is marked and offered at the top, only the part the student is up to is open, topic detail is behind an (i). Not yet looked at in a browser at phone, tablet and laptop size, and Harry's view is that a lot of work is still to do on it: the content and the structure, not only the layout.
+
+**Next steps (older notes)**
+To be agreed with Harry. Nothing is queued; this pathway holds the idea and what exists so far.
+
+**Where to read more (older notes)**
+- `docs/roadmaps/linear-programming.md` (the stage table the Linear Programming data follows)
+- `src/shared/roadmap/`, `src/roadmaps/linearProgramming.ts`, `src/tests/roadmap.test.ts`
+- `docs/playbooks/further-discrete.md` (the tools the steps open)

@@ -24,6 +24,6 @@ Each playbook has **one card** in the Project plan. Its **Actions** (the playboo
 ## For agents            the detail for sessions: numbers, names, edge cases, history. Folded away in the Project plan.
 ```
 
-**The playbooks.** Decks · Exam-style questions · Further Discrete · Further Mechanics · Studio migration · Student Revision · Saved questions and printing · Question Options selector · Project plan · Worked solutions and techniques · Building a tool · Pictures · Depth · Smart Progressor · Viewports · Ideas. The old pathway files were merged into these; their full older notes are kept at the end of each file's **For agents** section, marked "older notes".
+**The playbooks.** Decks · A-Level Further Maths (with Further Discrete and Further Mechanics as its two parts) · Studio migration · Saved questions and printing · Question Options selector · Project plan · Worked solutions and techniques · Building a tool · Pictures · Depth · Smart Progressor · Viewports · Ideas. The old pathway files were merged into these; their full older notes are kept at the end of each file's **For agents** section, marked "older notes".
 
 **Never add a playbook, a task or a routine on your own:** only when Harry asks, or after you suggest it in chat and he approves.
