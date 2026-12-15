@@ -1,6 +1,9 @@
+import {RegionControls} from "../shared/grapher/RegionGraph";
+import {QuadraticControls} from "../shared/grapher/QuadraticGraph";
+import {TriangleControls} from "../shared/geometry/TriangleModel";
+import {PlaceControls} from "../shared/representations/PlaceGrid";
 import { useState, type ReactNode } from "react";
 import { Minus, Plus, X } from "lucide-react";
-import { GENERATOR_TOOLS } from "./generators";
 import { CANVAS_H, CANVAS_W, type DeckElement, type FillMode, type Slide } from "./types";
 import { AREA_STAGES, DEFAULT_AREA_STAGES, MAX_AREA_PARTS, areaProblems, type AreaStage } from "../shared/areaModel";
 import { MAX_JUMPS, numberLineProblems, repeatedJumps } from "../shared/numberLine";
@@ -20,7 +23,7 @@ const w = () => window as any;
 
 export const uid = (prefix: string) => `${prefix}-${Date.now().toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`;
 export const snap = (v: number, free: boolean) => (free ? Math.round(v) : Math.round(v / SNAP) * SNAP);
-export const reId = (el: DeckElement, slideId: string): DeckElement => ({ ...el, id: uid(slideId) });
+const reId = (el: DeckElement, slideId: string): DeckElement => ({ ...el, id: uid(slideId) });
 export const reIdSlide = (s: Slide): Slide => { const id = uid("slide"); return { ...s, id, els: s.els.map((e) => reId(e, id)) }; };
 
 /** A KaTeX string's error, or null when it renders (KaTeX is loaded by the page). */
@@ -270,8 +273,46 @@ export function AreaModelProps({ el, set }: { el: ElOf<"areaModel">; set: (p: Pa
 }
 
 /** The number line with jumps: a quick "n jumps of m", how it starts, one jump per click, and a caption on the last click. */
+export function QuadraticProps({el,set}:{el:ElOf<"quadratic">;set:(p:Partial<ElOf<"quadratic">>)=>void}) {
+  return <><QuadraticControls model={el.model} change={model=>set({model})}/>
+    <Check checked={!!el.staged} onChange={staged=>set({staged})}>{el.model.inequality?"Reveal boundary then solution":el.model.transform?"Reveal turning point then curve":el.model.line?"Reveal graphs then intersections":"Reveal points then curve"}</Check>
+  </>;
+}
+
+export function RegionProps({el,set}:{el:ElOf<"region">;set:(p:Partial<ElOf<"region">>)=>void}) {
+  return <><RegionControls model={el.model} change={model=>set({model})}/>
+    <Check checked={!!el.staged} onChange={staged=>set({staged})}>Reveal each boundary then the solution</Check>
+  </>;
+}
+
+export function TriangleProps({el,set}:{el:ElOf<"triangle">;set:(p:Partial<ElOf<"triangle">>)=>void}) {
+  return <><TriangleControls model={el.model} change={model=>set({model})}/>
+    <Check checked={!!el.staged} onChange={staged=>set({staged})}>Reveal clues then answer</Check>
+  </>;
+}
+
+export function PlaceProps({el,set}:{el:ElOf<"placeValue">;set:(p:Partial<ElOf<"placeValue">>)=>void}) {
+  return <><PlaceControls model={el} change={set}/>
+    <FillButtons value={el.fill??"filled"} onChange={fill=>set({fill})}/>
+    <Check checked={!!el.staged} onChange={staged=>set({staged})}>Reveal direction then answer</Check>
+  </>;
+}
+
 export function NumberLineProps({ el, set }: { el: ElOf<"numberLine">; set: (p: Partial<ElOf<"numberLine">>) => void }) {
   const first = el.jumps[0], size = first ? first.to - first.from : 3;
+  if(el.signed && first) return <>
+    <div className="flex gap-3">
+      {(["Start","Change"] as const).map((label,i)=>{
+        const limit=i?12:20;
+        return <label key={label}>{label}<select className={input} value={i?size:first.from} onChange={e=>{
+          const n=Number(e.target.value),from=i?first.from:n;
+          set({jumps:[{from,to:from+(i?n:size)}]});
+        }}>{Array.from({length:limit*2+1},(_,j)=><option key={j}>{j-limit}</option>)}</select></label>;
+      })}
+    </div>
+    <FillButtons value={el.fill??"filled"} onChange={fill=>set({fill})}/>
+    <Check checked={!!el.staged} onChange={staged=>set({staged})}>Reveal jump on click</Check>
+  </>;
   const problems = numberLineProblems(el.jumps, el.max);
   return (
     <>
@@ -411,14 +452,25 @@ export function BarProps({ el, set }: { el: ElOf<"bar">; set: (p: Partial<ElOf<"
   );
 }
 
-/** Generator setup belongs in the central dialog; this panel keeps only its summary. */
-export function GeneratorProps({ el, onConfigure }: { el: ElOf<"generator"> | ElOf<"worksheet">; onConfigure: () => void }) {
-  return (
-    <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
-      <div className="font-semibold text-slate-900">{GENERATOR_TOOLS.find(([id]) => id === el.tool)?.[1] ?? el.tool}</div>
-      <p className="mt-1 text-sm text-slate-500">Level {el.preset.level.slice(-1)}{el.kind === "worksheet" ? ` · ${el.count} questions · ${el.cols} columns` : el.presentation === "full-inverted" ? " · full-width, flipped" : el.presentation === "whiteboard" ? " · workspace right" : el.presentation === "whiteboard-inverted" ? " · workspace left" : " · live generator"}</p>
-      <button className={`${small} mt-3 min-h-10 w-full justify-center`} onClick={onConfigure}>{el.kind === "worksheet" && el.authored ? "Edit authored questions…" : "Configure generator…"}</button>
-      <p className="mt-2 text-xs text-slate-500">{el.kind === "worksheet" && el.authored ? "Edit the fixed shapes and each question’s worksheet support." : "Choose the tool, level and Question Options, with a preview."}</p>
-    </div>
-  );
+/** Commit each numeric edit once, so Backspace and negative positions work and Undo is one step. */
+export function PositionField({ label, value, min, commit, disabled }: {
+  label: string; value: number; min?: number; disabled?: boolean; commit: (n: number) => void;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  return <label className="flex items-center gap-2 text-xs text-slate-600">
+    <span className="w-9 shrink-0">{label}</span>
+    <input className={input} type="number" disabled={disabled} min={min} value={draft ?? Math.round(value)}
+      onFocus={e => e.currentTarget.select()} onChange={e => setDraft(e.target.value)}
+      onKeyDown={e => {
+        if (e.key === "Enter") e.currentTarget.blur();
+        if (e.key === "Escape") { e.preventDefault(); setDraft(null); }
+      }}
+      onBlur={() => {
+        if (draft && Number.isFinite(Number(draft))) {
+          const n = Math.max(min ?? -Infinity, Math.round(Number(draft)));
+          if (n !== value) commit(n);
+        }
+        setDraft(null);
+      }} />
+  </label>;
 }

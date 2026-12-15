@@ -1,3 +1,4 @@
+import { MobileDeck } from "./MobileDeck";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Navigate, useNavigate, useParams, useSearchParams, Link } from "react-router-dom";
 import { ArrowLeft, ChevronLeft, ChevronRight, FileText, ListOrdered, Maximize, Pencil, Printer, Smartphone } from "lucide-react";
@@ -59,7 +60,11 @@ function useFit(ref: React.RefObject<HTMLDivElement | null>) {
 function Library() {
   useEffect(() => { void loadKaTeX(); }, []);
   const families = [...new Set(LAYOUTS.filter((l) => !l.group).map((l) => l.family))];
-  const groups = [{ label: "Questions", colour: "#1e3a8a", layouts: LAYOUTS.filter((l) => l.group === "Questions") }, ...families.map((family) => ({ label: FAMILY_STYLE[family].label, colour: FAMILY_STYLE[family].colour, layouts: LAYOUTS.filter((l) => !l.group && l.family === family) }))];
+  const namedGroups = [...new Set(LAYOUTS.flatMap(l => l.group ? [l.group] : []))];
+  const groups = [
+    ...namedGroups.map(label => ({ label, colour: "#1e3a8a", layouts: LAYOUTS.filter(l => l.group === label) })),
+    ...families.map((family) => ({ label: FAMILY_STYLE[family].label, colour: FAMILY_STYLE[family].colour, layouts: LAYOUTS.filter((l) => !l.group && l.family === family) })),
+  ];
   return (
     <div className="min-h-screen px-4 py-8" style={{ background: DECK_PAGE }}>
       <div className="mx-auto max-w-6xl">
@@ -101,7 +106,7 @@ function Library() {
 
 interface PlayerProps { deck: DeckDef; onEdit?: (index: number) => void; badge?: string; backTo?: string }
 
-/** The turned-on-its-side player and the start card before it. A phone only previews a deck: it has no editing, opens straight into the full-screen show
+/** The turned-on-its-side player and the start card before it. The phone player opens straight into the full-screen show
  *  after one tap (which is also what lets the browser go full screen and turn to landscape), and swipes from slide to slide. */
 function Player(props: PlayerProps) {
   const phone = usePhoneDevice();
@@ -137,7 +142,7 @@ function PhoneStart({ deck, backTo, onStart }: { deck: DeckDef; backTo: string; 
 function PlayerShow({ deck, onEdit, badge, backTo, phone }: PlayerProps & { phone: boolean }) {
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
-  const canEdit = !!onEdit && !phone;       // a phone only previews a deck
+  const canEdit = !!onEdit && !phone;       // the phone player is read-only
   const total = deck.slides.length;
   const raw = Number(params.get("s") ?? 1);
   const index = Math.min(total - 1, Math.max(0, (Number.isFinite(raw) ? raw : 1) - 1));
@@ -205,7 +210,7 @@ function PlayerShow({ deck, onEdit, badge, backTo, phone }: PlayerProps & { phon
   const backward = useCallback(() => { if (beat > 0) setBeat(beat - 1); else if (index > 0) go(index - 1, slideSteps(deck.slides[index - 1])); }, [beat, go, index, deck.slides]);
 
   // the pieces with a fill state: boards, ratio tables and bar models share the one control
-  const boards = useMemo(() => deck.slides[index].els.filter((e) => e.kind === "board" || e.kind === "ratioTable" || e.kind === "bar" || e.kind === "numberGrid" || e.kind === "factorTree" || e.kind === "areaModel" || e.kind === "numberLine"), [deck.slides, index]);
+  const boards = useMemo(() => deck.slides[index].els.filter((e) => e.kind === "board" || e.kind === "ratioTable" || e.kind === "bar" || e.kind === "numberGrid" || e.kind === "factorTree" || e.kind === "areaModel" || e.kind==="placeValue" || e.kind === "numberLine"), [deck.slides, index]);
   const fillNow: FillMode = boards.length ? fills[boards[0].id] ?? (boards[0] as { fill?: FillMode }).fill ?? "filled" : "filled";
   /** One control for every board on the slide, kept in the bar under the slide so it can never cover anything on it. */
   const setFill = useCallback((m: FillMode) => setFills((f) => ({ ...f, ...Object.fromEntries(boards.map((e) => [e.id, m])) })), [boards]);
@@ -327,7 +332,7 @@ function PlayerShow({ deck, onEdit, badge, backTo, phone }: PlayerProps & { phon
             <button className={iconBtn} onClick={() => void printSheet(here[0].el, "answers")}><Printer size={16} />Answer sheet</button>
           </>}
           {canEdit && <button className={iconBtn} onClick={() => onEdit!(index)} title="Edit this deck"><Pencil size={16} />Edit</button>}
-          {sheets.length > 0 && <button className={iconBtn} onClick={() => setSheetsOpen(true)} aria-label="Worksheets" title="Print the worksheets pinned to this lesson"><FileText size={16} />Worksheets</button>}
+          {(onEdit || sheets.length > 0) && <button className={iconBtn} onClick={() => setSheetsOpen(true)} aria-label="Worksheets" title="Lesson worksheets"><FileText size={16} />Worksheets</button>}
           <button className={iconBtn} onClick={() => setPrintSlidesOpen(true)} aria-label="Print slides" title="Print slides to stick into books: 1, 2, 4 or 8 to a page"><Printer size={16} />Print slides</button>
           <TimerMenu className={iconBtn} open={timerOpen} onOpenChange={setTimerOpen} onPick={(m) => timer.start(m)} />
           <button className={iconBtn} onClick={() => setJump((v) => !v)} aria-label="Jump to a slide" title="Jump to a slide (J)"><ListOrdered size={18} /></button>
@@ -336,7 +341,7 @@ function PlayerShow({ deck, onEdit, badge, backTo, phone }: PlayerProps & { phon
       </div>}
 
       <div className="flex min-h-0 flex-1 flex-col">
-      <div ref={stage} className="relative flex min-h-0 flex-1 items-center justify-center">
+      <div ref={stage} data-reveal-count={steps} data-reveal-step={beat} className="relative flex min-h-0 flex-1 items-center justify-center">
         <div className={full ? "relative overflow-hidden" : "relative overflow-hidden rounded-2xl border border-slate-300 shadow-card"}>
           <SlideCanvas key={slide.id} slide={slide} scale={full ? scale : scale * 0.995} turned={turned} live upTo={beat} fills={fills} />
         </div>
@@ -393,7 +398,7 @@ function PlayerShow({ deck, onEdit, badge, backTo, phone }: PlayerProps & { phon
         </PlayerBar>
       )}
       {printSlidesOpen && <PrintSlidesDialog deck={deck} onClose={() => setPrintSlidesOpen(false)} />}
-      {sheetsOpen && <WorksheetsDialog deck={deck} onClose={() => setSheetsOpen(false)} onPatch={() => undefined} onGo={(n) => { go(n - 1); setSheetsOpen(false); }} />}
+      {sheetsOpen && <WorksheetsDialog working={!!onEdit} deck={deck} onClose={() => setSheetsOpen(false)} onPatch={() => undefined} onGo={(n) => { go(n - 1); setSheetsOpen(false); }} />}
     </div>
   );
   // upright phone: the show drawn landscape in a box as wide as the screen is tall, turned a quarter turn clockwise to fill the screen
@@ -409,7 +414,7 @@ function PlayerShow({ deck, onEdit, badge, backTo, phone }: PlayerProps & { phon
 /** The longest the first open waits for the shared copy before using the device's. */
 const LIVE_WAIT_MS = 4000;
 
-function DeckView({ id }: { id: string }) {
+function DeckView({ id, organise }: { id: string; organise: boolean }) {
   const [params, setParams] = useSearchParams();
   const editing = params.get("edit") === "1";
   const [deck, setDeck] = useState(() => loadDeck(id));
@@ -423,11 +428,12 @@ function DeckView({ id }: { id: string }) {
     void syncFromCloud(id).catch(() => false).then(() => { window.clearTimeout(stop); if (on) { setDeck(loadDeck(id)); setLoaded(id); } });
     return () => { on = false; window.clearTimeout(stop); };
   }, [id]);
-  useEffect(() => { setDeck(loadDeck(id)); }, [id, editing]);
+  useEffect(() => { setDeck(loadDeck(id)); }, [id, editing, organise]);
   // a newer copy saved on another device replaces this one when leaving the editor (not while editing, so nothing is pulled from under the teacher)
-  useEffect(() => { if (!editing && loaded === id) void syncFromCloud(id).then((changed) => { if (changed) setDeck(loadDeck(id)); }); }, [id, editing]); // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: re-sync on leaving the editor, not when the first load finishes
+  useEffect(() => { if (!editing && !organise && loaded === id) void syncFromCloud(id).then((changed) => { if (changed) setDeck(loadDeck(id)); }); }, [id, editing, organise]); // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: re-sync on leaving the editor, not when the first load finishes
   if (loaded !== id) return <div className="flex min-h-screen items-center justify-center" style={{ background: DECK_PAGE }}><p className="font-medium text-slate-500" role="status">Loading the latest copy…</p></div>;
   if (!deck) return <div className="p-8"><Link to="/deck-gallery" className="font-semibold text-blue-900">← No such deck. See all decks</Link></div>;
+  if (organise) return <MobileDeck start={deck} />;
   if (editing) return <Editor start={deck} startIndex={Math.max(0, (Number.isFinite(s) ? s : 1) - 1)} onPresent={(d, i) => { setDeck(d); clearInk(); setParams({ s: String(i + 1) }); }} />;
   return <Player deck={deck} badge="Working copy" onEdit={(i) => { clearInk(); setParams({ s: String(i + 1), edit: "1" }); }} />;
 }
@@ -457,12 +463,12 @@ export default function DeckPage() {
   const phone = usePhoneDevice();
   useEffect(() => { document.title = id === "library" ? "Slide library · Maths Tools" : id ? `${loadDeck(id)?.title ?? "Deck"} · Maths Tools` : "Deck editor · Maths Tools"; }, [id]);
   // The deck list, the slide library and the editor need the admin password; the player shows the published copy to everyone else.
-  // a phone only previews a deck: no deck list, slide library or editor, and no Edit
+  // Phones use a dedicated organiser. Never mount the desktop editor or library.
   if (phone && id === "library") return <Navigate to="/deck-gallery" replace />;
   if (phone && params.get("edit") === "1") { const q = new URLSearchParams(params); q.delete("edit"); return <Navigate to={`/decks/${id}${q.toString() ? `?${q}` : ""}`} replace />; }
   if (!id) return <Navigate to="/deck-gallery" replace />;   // the deck list is the Decks page: one page, with the editing controls when signed in
   if (id === "library") return <AdminGate what="slide library"><Library /></AdminGate>;
   if (params.get("edit") === "1" && !admin) return <AdminGate what="deck editor"><></></AdminGate>;
   if (!admin || params.has("published")) return <PublishedView key={id} id={id} />;
-  return <DeckView key={id} id={id} />;
+  return <DeckView key={id} id={id} organise={phone && params.get("organise") === "1"} />;
 }

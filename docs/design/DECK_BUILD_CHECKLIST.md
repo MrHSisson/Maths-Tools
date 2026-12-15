@@ -1,21 +1,23 @@
 # Building a deck: what has gone wrong, and the guard for each
 
-Read before building or changing a deck (after `docs/reference/decks.md`). Every row is something that cost a round of feedback; the right-hand column is the thing that now catches it, or the rule that stops it. **If a guard says "rule", nothing catches it automatically: check it by hand before showing Harry.**
+Start with [the short routine](../LESSON.md). Look up specific guards here. Check manual rules before delivery.
 
 ## The process (every deck)
 
+Before the look card, follow [the teaching direction routine](LESSON_STYLE.md). Use the agent-selected example to check the first model, practice handover and printed work.
+
 0. **The look card, before anything is built:** write the build script's first slide of each kind (or the whole script), then `npm run deck -- looks <script>`. It builds to a temp file (the repo is untouched) and writes contact sheets of one slide of each kind in every state. Harry says yes, or what to change, on those pictures. Most rework in this project came from describing a layout in words and building the whole deck on a reading of them.
 1. **Preflight each tool the lesson uses:** `npm run deck -- preflight <tool-id>`. It says whether the tool draws on every tab and level, whether a mixed set is really mixed, whether it has a Depth bank and whether it has a fixed-question builder. Whatever is missing is built **as part of this deck** (the next sections say how), never skipped and never left for review to find. A tool with no Depth bank gets none in the deck unless Harry asks for a bank.
-2. **Plan** the lesson on the skeleton below, with a "what already exists" table against the tool.
+2. **Plan** the lesson around Harry’s route and the selected precedent, with a "what already exists" table against the tool.
 3. **Build** the script, using only `Q.*` builders for authored questions and `S.*` for slides. If a picture the lesson needs is not a slide piece yet, note it for the deck's side-task list (below) and use a plain-words version for now.
-4. **Verify, then look:** `npm run deck -- verify <id>` (content, layout at rest, with the working open and with the answers shown, printed worksheets, the deck's Depth cards), then `npm run deck -- review <id>` and read every sheet. The checks cannot tell you whether it looks right. Fix everything before Harry sees the deck.
+4. **Verify and inspect** with `npm run -s lesson -- proof INPUT`. Inspect every output sheet and fix issues before delivery.
 4a. **The live copy is the master; the repo holds a backup of it (the app does not bundle it).** `npm run deck -- check <id> --live` checks what Harry sees without touching the repo, `backup` writes live copies into `src/decks/data` for git to keep (commit them), and `publish` publishes the live copy then backs it up. The shared version history (File → Version history) is the rollback for a bad edit.
 4b. **A deck that needs new code cannot be pushed until that code is on `main`.** The shared server checks every question with `main`'s validators, so a new shape or field is refused (`A question activity contains invalid question content`). Merge the code first, then push the deck; a branch preview is behind the Vercel login, so pushing there needs the bypass secret planned in `docs/TASKS.md`.
 4b. **Harry and Claude can edit the same deck** (decided 2026-11-01, built the same day). A pull records the version a change starts from (`.deck-base/<id>.json`); a push sends it, and the server merges the push into the stored deck by slide and element (`api/_deckMerge.ts`). Changes to different things from both sides are both kept; if both changed the very same field, **Harry's version wins** and the push lists the clashes. Pull first, change the JSON by slide or element id, push, and read what the push says it merged. The push refuses to run against a deployment that does not merge yet (`x-deck-merge`), so it cannot overwrite a whole deck by mistake. **Slide order is Harry's:** a merged push never reorders slides (and the CLI writes the merged deck back over your file); to move slides, pull, delete `.deck-base/<id>.json` and push with `--replace-whole`, then read the shared copy back. Until the branch with the merge is deployed, deliver changes as a list, or as slides Harry imports (**File → Import slides**).
 5. **Rebuilding later is safe:** `build --replace` keeps whatever Harry changed in the editor (see `docs/reference/decks-text-and-print.md`); `diff <id>` shows what that was.
 6. **Show it, then push** (`npm run deck -- push <id>`; pull first if Harry may have edited).
 
-### The lesson skeleton
+### One possible skill lesson skeleton
 
 Title · Learning objective · Starter (retrieval grid, optional) · for each idea: Divider → teach with a picture (ratio table, bar model, board) → discussion (a claim to test) → fixed set (5 or more, the tool's own working) → live generator · **then ONE take-home piece per idea or stage: a pinned worksheet (A4, 12, with answers) OR book work (3 × 4), not both** · Depth card at the end of each section (numbers the deck does not use elsewhere) · Summary. Sections are pick-up points, not timed.
 

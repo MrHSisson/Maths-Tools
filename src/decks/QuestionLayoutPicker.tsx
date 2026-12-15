@@ -11,9 +11,9 @@ export function QuestionLayoutPicker({ value, onChange, compact }: { value: Ques
   const current = value.presentation ?? "full";
   if (compact) return <div className="flex flex-wrap items-center gap-2">
     <div role="group" aria-label="Question layout" className="inline-flex rounded-lg border border-slate-300 bg-white p-0.5">
-      {layouts.map(([id, title, hint]) => <button key={id} type="button" aria-pressed={current === id} aria-label={`${title}: ${hint}`} title={hint} onClick={() => onChange({ ...value, presentation: id })}
+      {layouts.map(([id, title, hint]) => <button key={id} type="button" aria-pressed={current === id} aria-label={`${title}: ${hint}`} title={`${title} — ${hint}`} onClick={() => onChange({ ...value, presentation: id })}
         className={`inline-flex min-h-9 items-center gap-1.5 rounded-md px-2 text-xs font-semibold ${current === id ? "bg-blue-50 text-blue-900 ring-1 ring-blue-200" : "text-slate-600 hover:bg-slate-50"}`}>
-        <span aria-hidden="true" className={`flex h-3.5 w-6 gap-0.5 rounded-sm border border-slate-300 p-px ${id === "whiteboard-inverted" || id === "full" ? "flex-row-reverse" : ""}`}><span className="flex-1 rounded-[1px] bg-blue-300" />{id.startsWith("whiteboard") ? <span className="flex-1 rounded-[1px] border border-dashed border-slate-400" /> : <span className="flex-1 rounded-[1px] bg-slate-200" />}</span>{title}
+        <span aria-hidden="true" className={`flex h-3.5 w-6 gap-0.5 rounded-sm border border-slate-300 p-px ${id === "whiteboard-inverted" || id === "full" ? "flex-row-reverse" : ""}`}><span className="flex-1 rounded-[1px] bg-blue-300" />{id.startsWith("whiteboard") ? <span className="flex-1 rounded-[1px] border border-dashed border-slate-400" /> : <span className="flex-1 rounded-[1px] bg-slate-200" />}</span>
       </button>)}
     </div>
     {current.startsWith("whiteboard") && <label className="flex min-h-9 items-center gap-2 text-xs text-slate-600"><input type="checkbox" checked={value.visualiser !== false} onChange={(e) => onChange({ ...value, visualiser: e.target.checked })} />Camera when presenting</label>}

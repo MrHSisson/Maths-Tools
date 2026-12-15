@@ -48,6 +48,8 @@ export function textbookProblems(sheet: TextbookSheet): string[] {
 }
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+// In a column, a double quad before the domain can push a whole equation into the margin.
+const columnMaths = (latex: string) => latex.replace(/,\s*\\qquad\s+(?=[-0-9][^,]*\\le\b)/g, ",\\; ");
 const maths = (latex: string) => `<span class="m" data-latex="${esc(latex)}"></span>`;
 
 /** The printable page: the questions, the answers, or both (answers start a new page). A4 portrait, KaTeX from the same CDN the tool printing uses. */
@@ -57,7 +59,7 @@ export function textbookSheetHtml(sheet: TextbookSheet, mode: PrintMode, paper: 
   <h1>${esc(sheet.title)}${answers ? " <span>Answers</span>" : ""}</h1>
   ${!answers && sheet.note ? `<p class="note">${esc(sheet.note)}</p>` : ""}
   ${sheet.blocks.map((b, bi) => `<div class="q"><p class="qh"><b>Question ${(sheet.firstQuestion ?? 1) + bi}:</b> ${esc(b.instruction)}</p>
-    <div class="parts" style="grid-template-columns:repeat(${blockCols(sheet, b)},1fr)">${b.parts.map((part, i) => `<div class="part"><span class="l">(${partLetter(i)})</span>${maths(answers ? b.answers[i] : part)}</div>`).join("")}</div></div>`).join("")}
+    <div class="parts" style="grid-template-columns:repeat(${blockCols(sheet, b)},1fr)">${b.parts.map((part, i) => `<div class="part"><span class="l">(${partLetter(i)})</span>${maths(answers ? b.answers[i] : blockCols(sheet,b) > 1 ? columnMaths(part) : part)}</div>`).join("")}</div></div>`).join("")}
 </section>`;
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(sheet.title)}</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
@@ -71,10 +73,10 @@ export function textbookSheetHtml(sheet: TextbookSheet, mode: PrintMode, paper: 
   .q{margin-top:${compact ? 5 : paper === "A4" ? 9 : 6}mm;break-inside:avoid}
   .qh{margin:0 0 4mm;font-size:${paper === "A4" ? 17 : 14}px}
   .parts{display:grid;column-gap:${compact ? 6 : 9}mm;row-gap:${paper === "A4" ? (compact ? 5 : 7.4) : 4.6}mm}
-  .part{display:flex;align-items:baseline;gap:2mm;font-size:${paper === "A4" ? 20 : 15}px;white-space:nowrap}
-  .l{color:#0f172a;font-size:.72em;font-weight:600;min-width:8mm}
+  .part{display:flex;align-items:baseline;gap:${compact ? 1.5 : 2}mm;font-size:${paper === "A4" ? 20 : 15}px;white-space:nowrap}
+  .l{color:#0f172a;font-size:.72em;font-weight:600;min-width:${compact ? 5 : 5.5}mm}
   .ans .m{color:#1e3a8a}
-  .m .katex{font-size:1.08em}
+  .m .katex{font-size:${compact ? 1.05 : 1.08}em}
 </style></head><body>${mode !== "answers" ? section(false) : ""}${mode !== "questions" ? section(true) : ""}
 <script>document.querySelectorAll('.m').forEach(function(e){try{katex.render(e.getAttribute('data-latex'),e,{throwOnError:false})}catch(x){e.textContent=e.getAttribute('data-latex')}});<\/script>
 </body></html>`;

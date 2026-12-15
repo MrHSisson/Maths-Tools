@@ -34,6 +34,19 @@ try {
     await page.goto(`${base}/decks/${id}?s=${n}`);
     await page.waitForFunction(() => [...document.querySelectorAll("div")].some((d) => d.style.width === "1600px" && d.style.height === "900px"), null, { timeout: 20000 }).catch(() => {});
     await page.waitForTimeout(900);
+    // Use the player's actual timeline for staged diagrams, including mixed slides.
+    if (s.els.some(e=>(e.kind==="placeValue" || e.kind==="axes" || e.kind==="quadratic" || e.kind==="region" || e.kind==="triangle")) && !s.els.some(e=>e.kind==="questions")) {
+      const player=page.locator("[data-reveal-count]");
+      const count=Number(await player.getAttribute("data-reveal-count"));
+      const title=(s.title||s.id).slice(0,38);
+      for(let i=0;i<=count;i++){
+        if(i) await page.keyboard.press("ArrowRight");
+        await page.locator('[data-reveal-step="'+i+'"]').waitFor({timeout:5000});
+        if(i===0 || i===count || s.els.some(e=>e.kind==="region") || s.els.some(e=>(e.kind==="placeValue" || e.kind==="axes" || e.kind==="quadratic" || e.kind==="region" || e.kind==="triangle") && i===(e.step??0)+1))
+          await shot(n+". "+title+" · "+i+"/"+count);
+      }
+      continue;
+    }
     const steps = Math.max(0, ...s.els.map((e) => e.step ?? 0), ...s.els.filter((e) => e.kind === "venn").map((e) => (e.staged ? e.cards.length : 0) + (e.lines?.length ?? 0)), ...s.els.filter((e) => e.kind === "ratioTable").map((e) => (e.staged ? e.table.rows.length - 1 : 0)), ...s.els.filter((e) => e.kind === "areaModel").map((e) => (e.staged ? (e.stages ?? [1, 2, 3, 4, 5]).length : 0)), ...s.els.filter((e) => e.kind === "numberLine").map((e) => (e.staged ? Math.max(0, ...e.jumps.map((j, i) => j.click ?? i + 1)) : 0)));   // a Venn's staged cards and answer lines, and a staged ratio table's rows, are clicks too
     for (let i = 0; i < steps; i++) { await page.keyboard.press("ArrowRight"); await page.waitForTimeout(220); }
     const items = s.els.find((e) => e.kind === "questions")?.items?.length ?? 0;

@@ -30,6 +30,33 @@ export function QuestionText({ lines }: { lines: string[] }) {
     return <div key={i} style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", lineHeight: 1.4, ...(ratio(line) ? { fontSize: "1.2em", fontWeight: 600, marginBottom: "0.25em" } : {}) }}><InlineMath text={line} /></div>;
   })}</>;
 }
+// The question column narrows during the working reveal. Fit only an overflowing
+// answer, keeping the prompt and working at their normal board sizes.
+function QuickAnswer({ lines, visible }: { lines: string[]; visible: boolean }) {
+  const box = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const node = box.current;
+    if (!visible || !node) return;
+    let active = true;
+    const fit = () => {
+      if (!active) return;
+      node.style.fontSize = "";
+      const width = node.clientWidth;
+      if (width && node.scrollWidth > width + 1) {
+        node.style.fontSize = Math.max(0.75, (width - 2) / node.scrollWidth) + "em";
+      }
+    };
+    const observer = new ResizeObserver(fit);
+    observer.observe(node.parentElement!);
+    fit();
+    void document.fonts.ready.then(fit);
+    return () => { active = false; observer.disconnect(); node.style.fontSize = ""; };
+  }, [lines, visible]);
+  return <div ref={box} data-quick-answer="" aria-hidden={!visible}
+    style={{ color: "#15803d", fontWeight: 600, visibility: visible ? "visible" : "hidden" }}>
+    <QuestionText lines={lines} />
+  </div>;
+}
 function Visual({ reference }: { reference: NonNullable<CuratedQuestion["visual"]> }) {
   const [visual, setVisual] = useState<DepthVisual | null | undefined>();
   useEffect(() => { let on = true; void loadDepthItems(reference.tool).then((items) => { if (on) setVisual(items.find((i) => i.id === reference.item)?.visual ?? null); }); return () => { on = false; }; }, [reference.tool, reference.item]);
@@ -89,7 +116,7 @@ function ClassroomQuestion({ question: q, live = false, base = 46, stacked = fal
         {q.format === "error" && <div>{q.lines.map((line, i) => <B key={i} onClick={() => !answer && setPick(i)} style={{ ...button, display: "flex", width: "100%", alignItems: "center", gap: 20, margin: "6px 0", textAlign: "left", borderColor: answer && i === q.wrongLine ? "#dc2626" : pick === i ? "#2563eb" : "#e2e8f0", background: answer && i === q.wrongLine ? "#fef2f2" : "white" }}><span style={{ fontSize: "0.6em", color: "#64748b" }}>{i + 1}</span><MathRenderer latex={line} />{answer && i === q.wrongLine && <span style={{ marginLeft: "auto", fontSize: "0.55em", color: "#b91c1c" }}>FIRST ERROR</span>}{!answer && pick === i && <span style={{ marginLeft: "auto", fontSize: "0.55em" }}>OUR PICK</span>}</B>)}</div>}
         {!!options.length && <div style={{ display: "grid", gridTemplateColumns: `repeat(${options.length <= 3 ? options.length : 2},minmax(0,1fr))`, gap: "0.35em" }}>{options.map((o, i) => <B key={i} onClick={() => !answer && setPick(i)} aria-pressed={pick === i} style={{ ...button, textAlign: "left", borderColor: answer && o.correct ? "#16a34a" : pick === i ? "#2563eb" : "#cbd5e1", background: answer && o.correct ? "#f0fdf4" : "white", fontSize: "1em" }}><b>{String.fromCharCode(65 + i)}. </b><InlineMath text={o.text} />{answer && <div style={{ fontSize: "0.75em", marginTop: 8 }}>{o.correct ? "Correct" : <InlineMath text={o.reasoning} />}</div>}</B>)}</div>}
       {answer && q.visual && <Visual reference={q.visual} />}
-      {quickAnswerAvailable && <div data-quick-answer="" aria-hidden={!quick} style={{ color: "#15803d", fontWeight: 600, opacity: quick ? 1 : 0, visibility: quick ? "visible" : "hidden" }}><QuestionText lines={q.answer} /></div>}
+      {quickAnswerAvailable && <QuickAnswer lines={q.answer} visible={quick} />}
     </div>;
   return <div style={{ display: "flex", flexDirection: "column", height: "100%", gap: 20, color: "#0f172a" }} data-question-id={q.id}>
     {!shape && <div style={{ fontSize: base * 0.55, color: "#64748b", fontWeight: 600 }}>{PURPOSE[q.purpose]}{q.status === "draft" && " · Draft"}</div>}

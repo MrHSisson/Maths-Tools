@@ -1,6 +1,6 @@
 # Lesson plan (for a deck)
 
-Fill in what you have; leave out what you don't. House rules for the shape of a deck are in `../LESSON_STYLE.md`. Anything missing, Claude chooses, and says so in the slide's short brief. A rough list of slide ideas is a perfectly good plan.
+Fill in what you have; leave out what you don't. House rules for the shape of a deck are in `../LESSON_STYLE.md`. Anything missing, the agent chooses, and says so in the slide's short brief. A rough list of slide ideas is a perfectly good plan.
 
 **Lesson:** <topic> · **Class / year:** · **Length:** <minutes> · **Tool it uses (if any):** <tool>
 
@@ -35,3 +35,11 @@ Fill in what you have; leave out what you don't. House rules for the shape of a 
 **Words and definitions to teach:** …
 
 **Must include / must avoid:** …
+
+
+## Agent notes
+
+Harry can give the route in ordinary language. The agent records the chosen example and what to transfer in one line. For automatic checks in build and verify, add the following HTML comments to `specs/decks/<id>.md` using the actual reference ID and ordered slide IDs or distinctive titles. Omit any unused line.
+
+    <!-- reference-deck: ratio-sharing -->
+    <!-- teaching-order: Sharing a total > A known share > A difference > Mixed -->
