@@ -5,15 +5,17 @@ import { useDevMode } from '../devMode';
 import { usePhoneDevice } from '../shared/layoutMode';
 import { newDeckId, saveDeck, syncAllDecks } from '../decks/store';
 import { titleSlide } from '../decks/layouts';
+import { DeckLibrary } from './DeckLibrary';
 import FolderView from './FolderView';
 
 /** The one Decks page's list (/deck-gallery), for everyone. Signed out: the published decks in the topic folders, read-only, and nothing else. Signed in (the same
  *  password and switch as Developing tools): **By class** (the default) and **By topic**, both file explorers over every deck, plus New deck, the Slide library
- *  and a check for decks changed elsewhere. A phone signed in browses the same folders but only previews a deck, so it never shows the editing controls. */
+ *  and a check for decks changed elsewhere. A phone signed in browses the same folders but can organise working copies without opening the desktop editor. */
 export default function DecksTab() {
   const unlocked = useDevMode();
   const phone = usePhoneDevice();
   const [view, setView] = useView();
+  const [library, setLibrary] = useState(false);
   if (!unlocked) {
     return (
       <div className="mt-8 mb-8">
@@ -24,9 +26,13 @@ export default function DecksTab() {
   }
   return (
     <>
-      <Toolbar viewOnly={phone} />
-      <ViewSwitch view={view} onChange={setView} />
-      <FolderView key={view} tree={view} canEdit={!phone} />
+      {!phone && <Toolbar />}
+      {phone && <Link className="mt-4 inline-block text-sm font-semibold text-blue-900" to="/worksheets?library">Worksheet library</Link>}
+      <ViewSwitch view={library ? 'library' : view} onChange={next => {
+        setLibrary(next === 'library');
+        if (next !== 'library') setView(next);
+      }} />
+      {library ? <DeckLibrary phone={phone} /> : <FolderView key={view} tree={view} canEdit mobile={phone} />}
     </>
   );
 }
@@ -39,16 +45,16 @@ function useView(): [View, (v: View) => void] {
   return [view, (v) => { set(v); try { localStorage.setItem(VIEW_KEY, v); } catch { /* the choice just is not remembered */ } }];
 }
 /** By class or By topic: the same explorer over a different set of folders. */
-function ViewSwitch({ view, onChange }: { view: View; onChange: (v: View) => void }) {
-  const tab = (v: View, label: string) => (
+function ViewSwitch({ view, onChange }: { view: View | 'library'; onChange: (v: View | 'library') => void }) {
+  const tab = (v: View | 'library', label: string) => (
     <button key={v} role="tab" aria-selected={view === v} onClick={() => onChange(v)}
       className={`border-b-2 px-1 pb-2 text-sm font-semibold ${view === v ? 'border-blue-900 text-blue-900' : 'border-transparent text-slate-500 hover:text-slate-800'}`}>{label}</button>
   );
-  return <div role="tablist" aria-label="Organise decks" className="mt-6 flex gap-6 border-b border-slate-200">{tab('class', 'By class')}{tab('topic', 'By topic')}</div>;
+  return <div role="tablist" aria-label="Organise decks" className="mt-6 flex gap-6 border-b border-slate-200">{tab('class', 'By class')}{tab('topic', 'By topic')}{tab('library', 'My decks')}</div>;
 }
 
 /** New deck, the Slide library and a look for decks changed on another device or by Claude (nothing checks in the background: it would keep the database awake). */
-function Toolbar({ viewOnly }: { viewOnly: boolean }) {
+function Toolbar() {
   const navigate = useNavigate();
   const [checking, setChecking] = useState<string | null>(null);
   const check = async () => {
@@ -69,8 +75,9 @@ function Toolbar({ viewOnly }: { viewOnly: boolean }) {
       <Heading inline>Decks</Heading>
       {checking && <span className="ml-auto text-sm text-slate-500" role="status">{checking}</span>}
       <button onClick={() => void check()} disabled={checking === 'Checking…'} title="Look for decks changed on another device or by Claude" className={`${checking ? '' : 'ml-auto '}${button} disabled:opacity-60`}>Check for changes</button>
-      {!viewOnly && <Link to="/decks/library" className={button}>Slide library</Link>}
-      {!viewOnly && (<button onClick={create} className="inline-flex items-center gap-1 rounded-xl bg-blue-900 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-800"><Plus size={16} />New deck</button>)}
+      <Link to="/worksheets" className={button}>Worksheets</Link>
+      <Link to="/decks/library" className={button}>Slide library</Link>
+      <button onClick={create} className="inline-flex items-center gap-1 rounded-xl bg-blue-900 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-800"><Plus size={16} />New deck</button>
     </div>
   );
 }

@@ -108,7 +108,7 @@ const slides: Slide[] = [
 
   // 9 - context: find a, b and m from a graph
   ...pair(WIDE("find-a-b-m"), "tm-ctx-graph", "Board Work - Context",
-    "The graph shown has the equation $y = a\\cos bx + m$. Find the values of $a$, $b$ and $m$.",
+    "The graph shown has the equation $y = a\\cos bx + m$.\nFind the values of $a$, $b$ and $m$.",
     ["$a = \\dfrac{7 - 3}{2} = 2$", "$m = \\dfrac{7 + 3}{2} = 5$", "Period $= \\dfrac{2\\pi}{3}$, so $b = 3$"],
     "Find a, b and m from the maximum, minimum and the gap between two maxima on a cosine graph with a vertical shift.", { size: 42, qSize: 34, pw: 660 }),
 

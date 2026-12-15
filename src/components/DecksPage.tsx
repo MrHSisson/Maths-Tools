@@ -1,3 +1,4 @@
+import TeachingNav from "./TeachingNav";
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Presentation } from 'lucide-react';
@@ -6,7 +7,7 @@ import DecksTab from './DecksTab';
 
 /** The one Decks page (/deck-gallery): decks are whole lessons, not tools, so they are not a tab of the landing page. Signed out it shows
  *  the published decks; signed in it also lists every other deck and the editing controls. The sign-in is the Developing tools password
- *  and switch, so one sign-in opens everything. A phone can sign in too, to see every deck (the unpublished ones included), but it only previews them: no editing controls. */
+ *  and switch, so one sign-in opens everything. Signed-in phones get their own organiser for working copies. */
 export default function DecksPage() {
   return (
     <div className="min-h-screen bg-white">
@@ -18,6 +19,7 @@ export default function DecksPage() {
           <SignIn />
         </div>
       </header>
+      <div className="border-b py-1"><TeachingNav /></div>
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24"><DecksTab /></main>
     </div>
   );

@@ -1,3 +1,4 @@
+import { fromBook, fromDeck, sharingSheet } from "../worksheets/model";
 import { useEffect, useState } from "react";
 import { FileText, Plus, Printer, RefreshCw, X } from "lucide-react";
 import type { PrintMode } from "../shared";
@@ -65,8 +66,8 @@ export function SheetProps({ el, set, canPin }: { el: Sheet; set: (patch: Partia
 }
 
 /** File → Worksheets: the worksheets pinned to this lesson, with their print buttons. */
-export function WorksheetsDialog({ deck, onClose, onPatch, onGo, onAdd }: {
-  deck: Pick<DeckDef, "slides">; onClose: () => void; onPatch: (id: string, patch: Partial<Sheet>) => void; onGo: (slideNo: number) => void; onAdd?: () => void;
+export function WorksheetsDialog({ deck, onClose, onPatch, onGo, onAdd, working }: {
+  working?: boolean; deck: Pick<DeckDef, "slides" | "title" | "id">; onClose: () => void; onPatch: (id: string, patch: Partial<Sheet>) => void; onGo: (slideNo: number) => void; onAdd?: () => void;
 }) {
   const [, tick] = useState(0);
   useEffect(() => {
@@ -75,26 +76,42 @@ export function WorksheetsDialog({ deck, onClose, onPatch, onGo, onAdd }: {
     return () => window.removeEventListener("keydown", key, true);
   }, [onClose]);
   const sheets = pinnedSheets(deck);
+  const draft = fromDeck(deck);
+  const bars = sharingSheet(deck);
   const print = usePrint((id, patch) => { onPatch(id, patch); tick((n) => n + 1); });
   return (
     <div className="fixed inset-0 z-[2600] flex items-center justify-center bg-slate-900/30 p-4" onPointerDown={onClose}>
       <div role="dialog" aria-modal="true" aria-label="Worksheets" onPointerDown={(e) => e.stopPropagation()} className="max-h-full w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-300 bg-white p-5 shadow-lift">
         <div className="mb-1 flex items-center justify-between"><h2 className="text-lg font-semibold text-slate-900">Worksheets for this lesson</h2>
           <button type="button" aria-label="Close" onClick={onClose} className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900"><X size={16} /></button></div>
-        <p className="mb-3 text-sm text-slate-600">Up to {MAX_PINNED}. Each has an answer sheet. Authored shape worksheets use A4 with working space and per-question scaffolding; generated sheets default to A5. To get two to an A4 sheet, choose "Pages per sheet: 2" in the print window.</p>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+          <h3 className="font-medium text-slate-600">Pinned to slides · {sheets.length} of {MAX_PINNED}</h3>
+          {working && <a className="rounded-lg bg-blue-50 px-3 py-2 font-semibold text-blue-900 hover:bg-blue-100"
+            href={"/worksheets?library&deck=" + encodeURIComponent(deck.id)} target="_blank" rel="noopener">Linked worksheets ↗</a>}
+        </div>
         {sheets.length === 0 && <p className="rounded-xl border border-dashed border-slate-300 p-4 text-sm text-slate-500">Nothing pinned yet. Pin one to print it, with its answers.</p>}
         {sheets.map(({ el, slideNo }) => (
           <div key={el.id} className="mb-2 rounded-xl border border-slate-200 p-3">
             <div className="flex items-baseline justify-between gap-2"><div className="font-semibold text-slate-900">{el.pin?.title}</div>
               <button className="text-xs font-semibold text-blue-800 underline" onClick={() => { onGo(slideNo); onClose(); }}>Slide {slideNo}</button></div>
-            <div className="mt-0.5 text-xs text-slate-500">{el.count} questions · {el.cols} column{el.cols === 1 ? "" : "s"} · {el.pin?.paper ?? "A5"} · {el.authored ? "Authored shapes" : `Level ${el.preset.level.slice(-1)}`}</div>
+            <div className="mt-0.5 text-xs text-slate-500">{el.bookSheet || el.textbook ? fromBook(el).items.length+" parts · A4" : <>{el.count} questions · {el.cols} column{el.cols === 1 ? "" : "s"} · {el.pin?.paper ?? "A5"} · {el.authored ? "Authored shapes" : `Level ${el.preset.level.slice(-1)}`}</>}</div>
             <div className="mt-2 flex flex-wrap gap-1">
+              {(el.textbook || el.bookSheet) && <button className={small} onClick={()=>{
+                const id = crypto.randomUUID();
+                localStorage.setItem("worksheet:"+id,JSON.stringify(fromBook(el)));
+                window.open("/worksheets?id="+id,"_blank","noopener");
+              }}>Edit a copy</button>}
               <button className={small} onClick={() => print(el, "questions")}><Printer size={12} />Print</button>
               <button className={small} onClick={() => print(el, "answers")}><Printer size={12} />Answer sheet</button>
               <button className={small} onClick={() => print(el, "both")}><Printer size={12} />Both</button>
             </div>
           </div>
         ))}
+        {[draft,bars].map(copy => copy.items.length > 0 && copy.items.length <= 200 && <button key={copy===bars?"bars":"plain"} className={small} onClick={() => {
+          const id = crypto.randomUUID();
+          localStorage.setItem("worksheet:" + id, JSON.stringify(copy));
+          window.open("/worksheets?id=" + id, "_blank", "noopener");
+        }}>Copy {copy.items.length} {copy===bars?"sharing bar":"text-only open"} questions to A4</button>)}
         {onAdd && <button className={`${small} mt-1 min-h-10`} disabled={sheets.length >= MAX_PINNED} onClick={() => { onAdd(); onClose(); }}><Plus size={12} />Pin a new worksheet</button>}
       </div>
     </div>

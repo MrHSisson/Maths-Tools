@@ -37,7 +37,16 @@ const timers = new Map<string, number>();
 export function pushDeck(deck: DeckDef, base?: DeckDef) {
   window.clearTimeout(timers.get(deck.id));
   // `base` is the version this save started from: the server merges the save into whatever is stored (see api/_deckMerge.ts)
-  timers.set(deck.id, window.setTimeout(() => { timers.delete(deck.id); void post({ deck, ...(base ? { base } : {}) }).then((r) => { if (r.ok) onSynced?.({ sent: deck, merged: r.data?.merged && r.data.deck ? r.data.deck : undefined }); }); }, 1500));
+  timers.set(deck.id, window.setTimeout(() => { void pushDeckNow(deck, base); }, 1500));
+}
+
+/** Explicit phone saves wait for this deck's acknowledgement before offering navigation. */
+export async function pushDeckNow(deck: DeckDef, base?: DeckDef) {
+  window.clearTimeout(timers.get(deck.id));
+  timers.delete(deck.id);
+  const result = await post({ deck, ...(base ? { base } : {}) });
+  if (result.ok) onSynced?.({ sent: deck, merged: result.data?.merged ? result.data.deck : undefined });
+  return result.ok;
 }
 export const pushRemoveDeck = (id: string) => { window.clearTimeout(timers.get(id)); timers.delete(id); void post({ remove: id }); };
 

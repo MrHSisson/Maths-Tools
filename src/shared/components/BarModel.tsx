@@ -36,7 +36,7 @@ function RowsBar({ data, layout, width, height, size, fill }: { data: BarModelDa
               const extra = filled && ((r.extraFrom !== undefined && bi >= r.extraFrom) || r.role === "denominator");
               return (
                 <div key={bi} style={{ position: "absolute", left: left + nw + bi * (bw + g), top: y, width: bw, height: bh, boxSizing: "border-box", borderRadius: z * 0.2, border: `${Math.max(2, z * 0.075)}px solid ${extra ? EXTRA_BORDER : ROW_BORDER}`,
-                  background: extra ? EXTRA_FILL : filled && (r.known || r.role === "numerator") ? ROW_KNOWN : "#ffffff", opacity: filled && r.role === "dim" ? 0.35 : 1, display: "flex", alignItems: "center", justifyContent: "center", fontSize: z * 0.7, fontWeight: 700, color: "#000", whiteSpace: "nowrap" }}>
+                  background: extra ? EXTRA_FILL : filled && (r.known || r.role === "numerator") ? ROW_KNOWN : "#ffffff", opacity: filled && r.role === "dim" ? 0.35 : 1, display: "flex", alignItems: "center", justifyContent: "center", fontSize: z * Math.min(0.7, 2.05 / Math.max(1, r.unitLabel?.length ?? 0)), fontWeight: 700, color: "#000", whiteSpace: "nowrap" }}>
                   {filled && r.unitLabel ? <InlineMath text={r.unitLabel} /> : null}
                 </div>
               );

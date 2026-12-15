@@ -1,7 +1,8 @@
+import {RowBars} from "../../shared/representations/RowBars";
 import {
   ToolShell,
   type ToolConfig, type ToolMultiSelect, type DifficultyLevel, type AnyQuestion, type WordedQuestion, type WorkingStep,
-  step, mStep, fracStr, mStr, randInt, pick, resolveMultiSelectValues, ratioTableStepRenderer, ratioTableStepVisual, ratioTableSheet, BarModel, FitWidth, rowsBarNatural, type BarModelData,
+  step, mStep, fracStr, mStr, randInt, pick, resolveMultiSelectValues, ratioTableStepRenderer, ratioTableStepVisual, ratioTableSheet, type BarModelData,
 } from "../../shared";
 import { applyAbout } from "../../shared";
 import { ABOUT } from "./RatioManipulation.about";
@@ -499,11 +500,7 @@ export const __test = { TOOL_CONFIG, generateQuestion, depthItems: DEPTH_ITEMS }
 const PRINTABLES = [ratioTableSheet()];
 
 /** The fraction working's bar model (the ratio look, as in Ratio Sharing), drawn at its natural size. */
-const FractionBar = ({ data }: { data: BarModelData }) => {
-  const size = 28, { w, h } = rowsBarNatural(data, size);
-  // FitWidth scales a long bar down to its panel (a phone, a narrow column) instead of clipping it
-  return <FitWidth><BarModel data={data} width={Math.ceil(w) + 8} height={Math.ceil(h) + 8} size={size} /></FitWidth>;
-};
+const FractionBar = ({ data }: { data: BarModelData }) => <RowBars profile="tool" model={data}/>;
 const stepVisual = (s: WorkingStep): JSX.Element | null | false => (s.type === "fracBar" ? <FractionBar data={s.extra as BarModelData} /> : ratioTableStepVisual(s));
 const stepRender = (s: WorkingStep): JSX.Element | null =>
   s.type === "fracBar" ? <div className="flex flex-col items-center gap-3"><p className="text-xl">{s.plain}</p><FractionBar data={s.extra as BarModelData} /></div> : ratioTableStepRenderer(s);

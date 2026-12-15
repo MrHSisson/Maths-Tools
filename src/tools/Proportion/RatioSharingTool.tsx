@@ -1,5 +1,6 @@
+import {RowBars} from "../../shared/representations/RowBars";
 import {
-  ToolShell, getQuestionBg, FitWidth,
+  ToolShell,
   type ToolConfig, type ToolMultiSelect, type ToolVariable, type DifficultyLevel, type AnyQuestion, type WordedQuestion, type WorkingStep,
   pick, randInt, gcdAll,
 } from "../../shared";
@@ -7,7 +8,7 @@ import { applyAbout } from "../../shared";
 import { ABOUT } from "./RatioSharingTool.about";
 import { DEPTH_ITEMS } from "./RatioSharingDepth";
 import {
-  buildSharing, buildKnown, buildDifference, fa, QUANTITY_CONTEXTS,
+  buildSharing, buildKnown, buildDifference, sharingRowsOf, fa, QUANTITY_CONTEXTS,
   type ContextId,
 } from "./ratioSharing";
 
@@ -296,116 +297,22 @@ const generateQuestion = (
   return generateMixedQuestion(level, variables, multiSelectValues);
 };
 
-// ── 11. Bar colour helpers ────────────────────────────────────────────────────
-
-const getBarEmptyBg = (cs: string) => getQuestionBg(cs);
-const getBarKnownBg = (cs: string) => ({ blue: "#7eb8e0", pink: "#e07eb8", yellow: "#e0e07e" }[cs] ?? "#93c5fd");
-const getBarDiffBg  = (cs: string) => ({ blue: "#d8b4fe", pink: "#fed8b4", yellow: "#b4fed8" }[cs] ?? "#e9d5ff");
-
-// ── 15. Bar component ─────────────────────────────────────────────────────────
-
-const BOX_W = 52, BOX_H = 48, BOX_GAP = 3, NAME_W = 110;
-
-const BarRow = ({ person, boxes, fillBg, borderColor, cellLabel, totalLabel }: {
-  person: string; boxes: number;
-  fillBg: string; borderColor: string;
-  cellLabel?: string; totalLabel?: string;
-}) => (
-  <div className="flex items-center gap-3">
-    <div className="font-bold text-base text-right flex-shrink-0" style={{ width: NAME_W, color: "#000" }}>{person}</div>
-    <div className="flex flex-shrink-0" style={{ gap: BOX_GAP }}>
-      {Array.from({ length: boxes }, (_, bi) => (
-        <div key={bi} className="flex items-center justify-center rounded"
-          style={{ width: BOX_W, height: BOX_H, border: `3px solid ${borderColor}`, backgroundColor: fillBg, flexShrink: 0 }}>
-          {cellLabel && (
-            <span className="font-bold text-center leading-tight" style={{ color: "#000", fontSize: "0.7rem" }}>{cellLabel}</span>
-          )}
-        </div>
-      ))}
-    </div>
-    {totalLabel && <span className="text-lg font-bold ml-2" style={{ color: "#000" }}>= {totalLabel}</span>}
-  </div>
-);
-
-// ── 16. ratioStepRenderer ─────────────────────────────────────────────────────
-
-type BarEntry = { person: string; boxes: number; isKnown?: boolean; knownAmount?: number | null; value?: number; total?: number };
-
-// The bar model alone (no heading): the one picture the cascade keeps on screen and updates in place.
-const barVisual = (step: WorkingStep): JSX.Element | null => {
-  const d = (step.extra ?? {}) as Record<string, unknown>;
-  const f = (n: number) => fa(d.ctx as string | undefined, n);
-  // a box is small: a quantity shows its number only (the unit is in the question and the totals)
-  const box = (n: number) => (d.ctx && d.ctx !== "money" ? String(n) : f(n));
-  const bars = d.bars as BarEntry[] | undefined;
-  if (!bars) return null;
-  const T = step.type;
-  if (T === "bar_empty") return (
-    <div className="flex flex-col gap-3" style={{ width: "fit-content", margin: "0 auto" }}>
-      {bars.map((bar, i) => <BarRow key={i} person={bar.person} boxes={bar.boxes} fillBg={getBarEmptyBg("default")} borderColor="#1e3a8a" />)}
-    </div>
-  );
-  // the value of one part goes into every box first (bar_part and its two cousins), the shares follow (bar_filled)
-  if (T === "bar_filled" || T === "bar_part") return (
-    <div className="flex flex-col gap-3" style={{ width: "fit-content", margin: "0 auto" }}>
-      {bars.map((bar, i) => (
-        <BarRow key={i} person={bar.person} boxes={bar.boxes} fillBg={getBarEmptyBg("default")} borderColor="#1e3a8a"
-          cellLabel={bar.value !== undefined ? box(bar.value) : undefined}
-          totalLabel={bar.total !== undefined ? f(bar.total) : undefined} />
-      ))}
-    </div>
-  );
-  if (T === "ka_bar_known" || T === "ka_part_val") return (
-    <div className="flex flex-col gap-3" style={{ width: "fit-content", margin: "0 auto" }}>
-      {bars.map((bar, i) => (
-        <BarRow key={i} person={bar.person} boxes={bar.boxes}
-          cellLabel={bar.value !== undefined ? box(bar.value) : undefined}
-          fillBg={bar.isKnown ? getBarKnownBg("default") : getBarEmptyBg("default")} borderColor="#1e3a8a"
-          totalLabel={bar.isKnown && bar.knownAmount != null ? f(bar.knownAmount) : undefined} />
-      ))}
-    </div>
-  );
-  if (T === "diff_bar" || T === "diff_part_val") {
-    const smallerCount = typeof d.smallerPerson === "number" ? bars[d.smallerPerson].boxes : Math.min(bars[0].boxes, bars[1].boxes);
-    return (
-      <div className="flex flex-col gap-3" style={{ width: "fit-content", margin: "0 auto" }}>
-        {bars.map((bar, i) => {
-          const isLarger = i === (d.largerPerson as number);
-          return (
-            <div key={i} className="flex items-center gap-3">
-              <div className="font-bold text-base text-right flex-shrink-0" style={{ width: NAME_W, color: "#000" }}>{bar.person}</div>
-              <div className="flex flex-shrink-0" style={{ gap: BOX_GAP }}>
-                {Array.from({ length: bar.boxes }, (_, bi) => {
-                  const isDiff = isLarger && bi >= smallerCount;
-                  return (
-                    <div key={bi} className="rounded flex-shrink-0 flex items-center justify-center"
-                      style={{ width: BOX_W, height: BOX_H, border: `3px solid ${isDiff ? "#a855f7" : "#1e3a8a"}`, backgroundColor: isDiff ? getBarDiffBg("default") : getBarEmptyBg("default") }}>
-                      {bar.value !== undefined && <span className="font-bold text-center leading-tight" style={{ color: "#000", fontSize: "0.7rem" }}>{box(bar.value)}</span>}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
-        <div className="flex items-center gap-2 mt-1" style={{ marginLeft: NAME_W + 12 }}>
-          <div className="rounded" style={{ width: Math.round(BOX_W * 0.55), height: Math.round(BOX_H * 0.55), border: "3px solid #a855f7", backgroundColor: getBarDiffBg("default"), flexShrink: 0 }} />
-          <span className="text-base font-bold" style={{ color: "#000" }}>= {f(d.difference as number)}</span>
-        </div>
-      </div>
-    );
-  }
-  return null;
+const barVisual = (step: WorkingStep) => {
+  const rows = sharingRowsOf(step);
+  if (!rows) return null;
+  const {ctx,difference}=step.extra as {ctx?:string;difference?:number};
+  const model=<RowBars profile="tool" model={{parts:[],rows}}/>;
+  return difference===undefined ? model : <div className="w-full">
+    {model}
+    <div className="text-center font-semibold">Extra boxes together = {fa(ctx,difference)}</div>
+  </div>;
 };
-
-const BAR_STEP_TYPES = new Set(["bar_empty", "bar_filled", "ka_bar_known", "diff_bar", "bar_part", "ka_part_val", "diff_part_val"]);
 
 /** `stepVisualRenderer`: the bar model for a bar step; `false` for the other steps of this tool (they are
  *  caption-only — the bar stays on screen); `null` for anything else. */
 const ratioStepVisual = (step: WorkingStep): JSX.Element | null | false => {
   if (!step.extra) return null;
-  // FitWidth scales a long bar down to the screen (mobile) rather than overflowing the panel.
-  return BAR_STEP_TYPES.has(step.type) ? <FitWidth>{barVisual(step)}</FitWidth> : false;
+  return barVisual(step) ?? false;
 };
 
 const ratioStepRenderer = (step: WorkingStep): JSX.Element | null => {
@@ -413,7 +320,7 @@ const ratioStepRenderer = (step: WorkingStep): JSX.Element | null => {
   const d = step.extra as Record<string, unknown>;
   const f = (n: number) => fa(d.ctx as string | undefined, n);
   const T = step.type;
-  const bars = d.bars as BarEntry[] | undefined;
+  const bars = d.bars;
 
   if (T === "simplify" || T.startsWith("check_")) return (
     <div className="text-center">

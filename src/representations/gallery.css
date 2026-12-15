@@ -1,0 +1,54 @@
+.rep{max-width:1190px;margin:auto;padding:36px 4% 80px;color:#172d4d}
+.rep h1{font-size:clamp(28px,4vw,42px);font-weight:720;letter-spacing:-.045em;margin:20px 0}
+.rep header,.rep-row,.rep-link,.rep-grid strong,.rep header label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rep header,.rep-grid strong,.rep aside .rep-row{justify-content:space-between}
+.rep header label,.rep select,.rep-row button,.rep aside>button{padding:9px 14px;border-radius:10px;background:white;border:1px solid #dce1e7;font-size:14px}
+.rep header input{min-width:0;width:210px}
+.rep-row{margin:12px 0 24px}
+.rep-row button{border-radius:30px;padding:7px 14px}
+.rep button[aria-pressed=true],.rep aside>button{background:#163864;color:white}
+.rep-link{font-size:14px;font-weight:600;width:fit-content}
+.rep-grid,.rep-work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rep-grid>a,.rep-work>*{background:white;border-radius:18px;padding:18px;box-shadow:0 2px 8px #172d4d0b;border:1px solid #172d4d12;min-width:0}
+.rep-grid>a:hover,.rep button:hover{border-color:#5287c9;box-shadow:0 3px 15px #172d4d18}
+.rep-grid small{color:#57718b;font-weight:500}
+.rep-grid strong{font-size:18px;letter-spacing:-.02em}
+.rep-thumb,.rep-thumb>div,.rep-paper{display:grid;align-content:center;justify-items:stretch;grid-template-columns:minmax(0,1fr)}
+.rep-thumb{height:185px;overflow:hidden;margin-bottom:10px}
+.rep-thumb>div{width:132%;justify-self:center;transform:scale(.74)}
+.rep .ws-axes{width:100%;height:240px;display:block;font-size:4.6px}
+.rep-grid .rep-lab{background:#153b62;color:white}
+.rep-lab small,.rep-lab svg{color:#acf0e2;justify-self:center}
+.rep-work{grid-template-columns:minmax(0,1fr) 300px;align-items:start}
+.rep-work section{text-align:center;font-size:19px;font-weight:600}
+.rep-work .rep-row{justify-content:center;margin-top:0}
+.rep-paper{margin:20px auto;min-height:255px;max-width:540px;font-weight:400}
+.rep aside label{display:block;font-size:14px;font-weight:500;max-width:100%}
+.rep aside select,.rep aside input:not([type=checkbox]){display:block;max-width:100%;border:1px solid #ced9e3;border-radius:8px;padding:6px}
+.rep aside .rep-link{margin-top:24px}
+@media(max-width:900px){.rep-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.rep-work,.rep-grid{grid-template-columns:minmax(0,1fr)}.rep{padding-top:18px}.rep-row{gap:4px}.rep-row button{padding:6px 9px}.rep-paper{min-height:190px;margin:8px auto}.rep-work section{padding:12px}.rep-grid{gap:12px}}
+.rep[data-selection=true]{padding-bottom:225px}
+.rep-selection{position:fixed;bottom:0;left:0;right:0;z-index:20;background:white;box-shadow:0 -4px 24px #172d4d17;padding:10px max(4%,calc(50% - 545px))}
+.rep-selection .rep-row{margin:0 0 8px}
+.rep-selection strong{margin-right:auto}
+.rep-strip{display:flex;overflow:auto;gap:10px;padding:2px}
+.rep-strip>div{flex:0 0 170px;position:relative;border-radius:10px;border:1px solid #dce1e7;text-align:center;font-size:12px;padding:4px}
+.rep-strip button{position:absolute;right:0;top:0;background:#edf1f5;border-radius:50%;width:26px;height:26px;font-size:18px}
+.rep-strip .rep-thumb{height:80px;margin:0}
+.rep-strip .rep-thumb>div{width:300%;transform:scale(.31)}
+.rep-actions{display:grid;gap:10px;margin-top:24px}
+.rep-actions button,.rep-selection button.rep-link{border:1px solid #dce1e7;border-radius:10px;padding:9px;font-size:14px;justify-content:center}
+.rep-actions button.rep-link{width:100%;margin:0}
+.rep-actions button:first-child,.rep-selection button.rep-link:first-of-type{background:#163864;color:white}
+@media(max-width:600px){.rep-selection .rep-row button{font-size:12px;padding:7px}.rep-selection strong{font-size:13px}.rep-strip .rep-thumb{height:65px}.rep-strip .rep-thumb>div{transform:scale(.26)}}
+.rep-save,.rep-import{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rep-save{padding:12px;background:#f3f6fa;border-radius:12px}
+.rep-save label,.rep-save input{width:100%}
+.rep-save button:disabled{opacity:.5}
+.rep-import{margin-bottom:20px;font-size:14px}
+.rep-import label{cursor:pointer;padding:8px 12px;border-radius:8px;color:white;background:#163864}
+.rep-import label:focus-within{outline:2px solid #5287c9}
+.rep-grid strong,.rep h1{overflow-wrap:anywhere}
+.rep-refresh{display:grid;place-items:center;width:40px;height:40px;border:1px solid #dce1e7;border-radius:50%;background:white}
+@media(max-width:700px){.rep .rep-row button,.rep .rep-actions button,.rep aside select{min-height:40px}.rep-save{min-width:0}}

@@ -78,6 +78,12 @@ export async function GET(req: Request) {
   const denied = authorised(req);
   if (denied) return denied;
   const db = getDb(); await ensureSchema(db);
+  if (params.has("library")) {
+    const decks = await db.query(`SELECT d.id, d.title, d.slides, d.updated_at AS edited, d.favourite, d.ready,
+      d.archive_year AS archive, (p.id IS NOT NULL) AS published
+      FROM maths.decks d LEFT JOIN maths.published_decks p ON p.id=d.id ORDER BY d.updated_at DESC, d.id`);
+    return json({ decks });
+  }
   if (searchText !== null) return json({ decks: await searchDecks(db, searchText, { previews }) });
   if (folder !== null) {                              // the folder view is for signed-in use only
     if (!validFolderId(folder)) return json({ error: "Bad folder" }, 400);
@@ -153,6 +159,33 @@ export async function POST(req: Request) {
     if (!validId(body.unpublish)) return json({ error: "Bad id" }, 400);
     await removePublished(db, body.unpublish);
     return json({ unpublished: true });
+  }
+  if ("library" in body) {
+    const change = body.library as { ids?: unknown; field?: unknown; value?: unknown } | null;
+    if (!change || !Array.isArray(change.ids) || !change.ids.length || change.ids.length > 1000 || !change.ids.every(validId)) {
+      return json({ error: "Select between 1 and 1000 decks." }, 400);
+    }
+    const { field, value } = change;
+    const ids = [...new Set(change.ids)];
+    if (field === "folders") {
+      if (!Array.isArray(value) || !value.length || value.length > 100 || !value.every(validFolderId)) return json({ error: "Select between 1 and 100 folders." }, 400);
+      const folders = [...new Set(value)];
+      // One additive statement. Refuse a stale selection instead of filing only part of it.
+      const [result] = await db.query<{ ok: boolean }>(`WITH chosen AS (SELECT id FROM maths.decks WHERE id=ANY($1::text[])),
+        targets AS (SELECT id FROM maths.deck_folders WHERE id=ANY($2::text[])),
+        valid AS (SELECT (SELECT count(*) FROM chosen) = $3 AND (SELECT count(*) FROM targets) = $4 AS ok),
+        added AS (INSERT INTO maths.deck_folder_items (deck_id, folder_id)
+          SELECT d.id, f.id FROM chosen d CROSS JOIN targets f WHERE (SELECT ok FROM valid) ON CONFLICT DO NOTHING)
+        SELECT ok FROM valid`, [ids, folders, ids.length, folders.length]);
+      return result.ok ? json({ ok: true }) : json({ error: "A deck or folder changed. Refresh and select again." }, 409);
+    }
+    const column = field === "archive" ? "archive_year" : field === "ready" ? "ready" : field === "favourite" ? "favourite" : null;
+    if (!column || (field === "archive" ? value !== null && !(typeof value === "string" && /^20[0-9]{2}$/.test(value)) : typeof value !== "boolean")) {
+      return json({ error: "Invalid library setting." }, 400);
+    }
+    const rows = await db.query(`UPDATE maths.decks SET ${column}=$1 WHERE id=ANY($2::text[])
+      AND (SELECT count(*) FROM maths.decks WHERE id=ANY($2::text[]))=$3 RETURNING id`, [value, ids, ids.length]);
+    return rows.length === ids.length ? json({ ok: true }) : json({ error: "Deck list changed. Refresh and select again." }, 409);
   }
   if ("folderOp" in body) {
     const op = parseFolderOp(body.folderOp);

@@ -33,6 +33,9 @@ const SCHEMA = [
      version integer NOT NULL DEFAULT 1,
      data jsonb NOT NULL
    )`,
+  `ALTER TABLE maths.decks ADD COLUMN IF NOT EXISTS favourite boolean NOT NULL DEFAULT false,
+     ADD COLUMN IF NOT EXISTS ready boolean NOT NULL DEFAULT false,
+     ADD COLUMN IF NOT EXISTS archive_year text`,
   `CREATE TABLE IF NOT EXISTS maths.deck_versions (
      deck_id text NOT NULL,
      key text NOT NULL,
@@ -74,6 +77,22 @@ const SCHEMA = [
      name text NOT NULL,
      parent text,
      position integer NOT NULL DEFAULT 0
+   )`,
+  `CREATE TABLE IF NOT EXISTS maths.representation_presets (
+     id uuid PRIMARY KEY, version integer NOT NULL DEFAULT 1, data jsonb NOT NULL
+   )`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS representation_names ON maths.representation_presets (lower(data->>'title'))`,
+  `CREATE TABLE IF NOT EXISTS maths.worksheets (
+     id text PRIMARY KEY,
+     version integer NOT NULL DEFAULT 1,
+     folder text REFERENCES maths.deck_folders(id) ON DELETE SET NULL,
+     updated_at text NOT NULL,
+     data jsonb NOT NULL
+   )`,
+  `CREATE TABLE IF NOT EXISTS maths.worksheet_decks (
+     worksheet_id text NOT NULL REFERENCES maths.worksheets(id) ON DELETE CASCADE,
+     deck_id text NOT NULL REFERENCES maths.decks(id) ON DELETE CASCADE,
+     PRIMARY KEY (worksheet_id,deck_id)
    )`,
   `CREATE TABLE IF NOT EXISTS maths.deck_folder_items (
      folder_id text NOT NULL,

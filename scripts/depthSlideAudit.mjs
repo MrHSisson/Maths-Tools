@@ -22,7 +22,7 @@ const items = await page.evaluate(async (ids) => {
   return out;
 }, toolIds);
 // DEPTH_DECK=<id>: only the Depth cards that deck uses
-const only = process.env.DEPTH_DECK ? JSON.parse(fs.readFileSync(`src/decks/data/${process.env.DEPTH_DECK}.json`, "utf8")).slides.flatMap((sl) => sl.els.flatMap((e) => (e.kind === "depth" ? [e.item] : e.kind === "questions" ? (e.items ?? []).flatMap((q) => (q.source?.kind === "depth" ? [q.source.id] : [])) : []))) : null;
+const only = process.env.DEPTH_DECK ? JSON.parse(fs.readFileSync(process.env.DECK_FILE ?? `src/decks/data/${process.env.DEPTH_DECK}.json`, "utf8")).slides.flatMap((sl) => sl.els.flatMap((e) => (e.kind === "depth" ? [e.item] : e.kind === "questions" ? (e.items ?? []).flatMap((q) => (q.source?.kind === "depth" ? [q.source.id] : [])) : []))) : null;
 if (only) for (let i = items.length - 1; i >= 0; i--) if (!only.includes(items[i].id)) items.splice(i, 1);
 console.log(`${items.length} Depth items in ${new Set(items.map((i) => i.tool)).size} tools`);
 const deck = {

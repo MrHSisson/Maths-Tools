@@ -2,7 +2,7 @@
 // bigger than 1) until every branch ends in a prime; a prime is circled and stops. Primality comes from the number itself, so a wrong
 // circle cannot be authored. No React in here.
 
-import { PRIME_COLOURS, isPrime } from "./numberGrid";
+import { PRIME_COLOURS, isPrime } from "./numberGrid.ts";
 
 /** One number in a tree. `kids` is the split (two numbers that multiply to `n`); a prime has none. `given` shows the number in the
  *  Structure only state (the root is always shown, and so are the ancestors of a given number): it makes a partly drawn tree. */

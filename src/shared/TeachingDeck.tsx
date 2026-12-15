@@ -8,7 +8,8 @@ import { slideSlotWidth, SLIDE_CHROME_REM, LESSON_CHROME_REM } from "./slideSize
 import { useFullscreenFlag } from "./fullscreenFlag";
 import { SfBoxRow, sfDecorFor, type SfDecor } from "./components/SfBoxRow";
 import { classifySf, sfCounts, roundToSf, type SfKind } from "./sigFigs";
-import { gcd, lcm } from "./math";
+import {primeFactors as primeFactorsOf,splitPrimes} from "./venn";
+import { lcm } from "./math";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // TeachingDeck — an embeddable teaching aid with a category menu and
@@ -165,25 +166,10 @@ function Bar({ num, den, label, shade = true }: TeachBar) {
 // ── Animated scenes ───────────────────────────────────────────────────────────
 
 
-// Prime factors of n in ascending order, with multiplicity: 12 → [2, 2, 3].
-const primeFactorsOf = (n: number): number[] => {
-  const out: number[] = [];
-  let m = n;
-  for (let p = 2; p * p <= m; p++) while (m % p === 0) { out.push(p); m /= p; }
-  if (m > 1) out.push(m);
-  return out;
-};
-
-// The three regions of a prime-factor Venn: shared primes (the gcd's factors)
-// and each number's leftovers, all as multisets.
+// The animation keeps its own reveal order but shares the deck and print calculation.
 const vennParts = (a: number, b: number) => {
-  const shared = primeFactorsOf(gcd(a, b));
-  const remove = (list: number[], rem: number[]) => {
-    const c = [...list];
-    rem.forEach((r) => { const i = c.indexOf(r); if (i >= 0) c.splice(i, 1); });
-    return c;
-  };
-  return { shared, aOnly: remove(primeFactorsOf(a), shared), bOnly: remove(primeFactorsOf(b), shared) };
+  const {middle:shared,left:aOnly,right:bOnly}=splitPrimes(a,b);
+  return {shared,aOnly,bOnly};
 };
 
 // How many beats (max step index) a scene runs for.

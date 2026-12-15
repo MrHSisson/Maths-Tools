@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
-import { ArrowDown, ArrowUp, CopyPlus, FileText, FolderInput, GripVertical, Pencil, X } from 'lucide-react';
-import type { FolderDeck, SortDir, SortKey } from '../decks/folders';
+import { ArrowDown, ArrowUp, Folders, FileText, FolderInput, GripVertical, Pencil, X } from 'lucide-react';
+import { deckStatus, type FolderDeck, type SortDir, type SortKey } from '../decks/folders';
 import { PITCH_LABEL, type Pitch } from '../decks/types';
 
 const dateOf = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -17,12 +17,12 @@ function BandTag({ pitch }: { pitch?: string }) {
 }
 
 /** A folder's decks as a plain list: title (with its summary beneath), band, slides, made, last edited and whether it is published. Click a column to sort. */
-export default function DeckList({ decks, canEdit, sortKey, sortDir, onSort, onRemove, onRepeat, onMove, selected, onToggle, onToggleAll, ordering, dragId, onReorder, onDragStart, onDragEnd, folderName, pathOf }: {
+export default function DeckList({ decks, canEdit, sortKey, sortDir, onSort, onRemove, onFile, onMove, selected, onToggle, onToggleAll, ordering, dragId, onReorder, onDragStart, onDragEnd, folderName, pathOf }: {
   decks: FolderDeck[]; canEdit: boolean; sortKey: SortKey; sortDir: SortDir; onSort: (k: SortKey) => void;
   /** Takes a deck out of the open folder; left out where there is no folder to take it from (search results, Not filed). */
   onRemove?: (id: string) => void;
-  /** Starts putting a deck in a second folder as well (Repeat); left out where that is not offered. */
-  onRepeat?: (deck: FolderDeck) => void; onDragStart?: (id: string) => void; onDragEnd?: () => void; folderName?: string;
+  /** Edit class and topic memberships together. */
+  onFile?: (deck: FolderDeck) => void; onDragStart?: (id: string) => void; onDragEnd?: () => void; folderName?: string;
   /** Opens the folder picker for one deck (Move to…), and ticks for moving several at once; left out where moving is not offered. */
   onMove?: (deck: FolderDeck) => void; selected?: Set<string>; onToggle?: (id: string) => void; onToggleAll?: () => void;
   /** In Harry's own order: a deck being dragged (`dragId`) can be dropped above or below another, and `onReorder` puts it before that deck (null: at the end). */
@@ -62,20 +62,20 @@ export default function DeckList({ decks, canEdit, sortKey, sortDir, onSort, onR
               <span className="block truncate font-semibold text-slate-900">{d.title}</span>
               {pathOf && <span className="block truncate text-xs font-medium text-blue-900">{pathOf(d.id)}</span>}
               {d.summary && <span className="block truncate text-xs text-slate-500">{d.summary}</span>}
-              <span className="block text-xs text-slate-400 md:hidden">{`${d.slides} slides · made ${dateOf(d.madeAt)}${d.published ? '' : ' · not published'}`}</span>
+              <span className="block text-xs text-slate-400 md:hidden">{`${d.slides} slides · made ${dateOf(d.madeAt)} · ${deckStatus(d)}`}</span>
             </span>
           </Link>
           <span role="cell"><BandTag pitch={d.pitch} /></span>
           <span role="cell" className="hidden text-sm text-slate-600 md:block">{d.slides}</span>
           <span role="cell" className="hidden text-sm text-slate-600 md:block">{dateOf(d.madeAt)}</span>
           <span role="cell" className="hidden text-sm text-slate-600 md:block">{dateOf(d.editedAt)}</span>
-          <span role="cell" className={`hidden text-sm md:block ${d.published ? 'text-emerald-700' : 'text-slate-400'}`}>{d.published ? 'Published' : 'Not published'}</span>
+          <span role="cell" className={`hidden text-sm md:block ${d.published ? 'text-emerald-700' : 'text-slate-400'}`}>{deckStatus(d)}</span>
           <span className="flex w-[8.5rem] justify-end">
             {canEdit && (
               <>
                 <Link to={`/decks/${d.id}?edit=1`} draggable={false} aria-label={`Edit ${d.title}`} title="Edit this deck" className={iconBtn}><Pencil size={15} /></Link>
                 {onMove && <button onClick={() => onMove(d)} aria-label={`Move ${d.title} to a folder`} title="Move to a folder" className={iconBtn}><FolderInput size={15} /></button>}
-                {onRepeat && <button onClick={() => onRepeat(d)} aria-label={`Repeat ${d.title} in another folder`} title="Repeat in another folder" className={iconBtn}><CopyPlus size={15} /></button>}
+                {onFile && <button onClick={() => onFile(d)} aria-label={`File ${d.title}`} title="Classes and topics" className={iconBtn}><Folders size={15} /></button>}
                 {onRemove && <button onClick={() => onRemove(d.id)} aria-label={`Take ${d.title} out of ${folderName ?? 'this folder'}`} title="Take out of this folder" className={`${iconBtn} hover:bg-red-50 hover:text-red-600`}><X size={15} /></button>}
               </>
             )}
