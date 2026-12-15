@@ -38,6 +38,20 @@ Search local drafts and templates, start a blank sheet or open the signed-in sha
 Agent: Codex
 Notes: Maths Tools — Build Log, local handoff for codex/lesson-integration. Planner and dashboard updates remain outstanding.
 
+## 2026-12-15 — ToolShell restyle (Developing-tools mode only): a quieter shell, its own phone layout, flat worked-example steps
+
+Everything below shows only while Developing-tools mode is on (`useRestyle()` in `src/shared/useRestyle.ts`, which is `useDevMode()`; `ToolShellCore` puts a `restyle` class on `<html>` while it is mounted in that mode). Without it every tool looks and behaves as before.
+
+- **Laptop and tablet:** no header bar. One slim row (Home, title, a sub-tool menu with each type's purpose, the mode switch, a "…" menu) detached above one stage card that holds the control bar and the working area. Show Answer is the primary button, New Question secondary. Level pills, Question Options, the saved-questions button and the primary buttons are rounder and indigo (the navy of the original shell becomes indigo through `html.restyle` rules in `index.css`). The Whiteboard's question box is flat and its working panel is a near-white dotted page.
+- **Phone:** a second component, `NarrowShellStudio.tsx` (the original `NarrowShell.tsx` is untouched). A tool with several sub-tools opens on a menu of them (the tool's purpose, then one tile per sub-tool with its purpose and an (i) that opens that sub-tool's About as a pop-out card); a single-sub-tool tool opens straight on the question. One header card (back, topic label, title, "…" menu, level pills with the level (i), the saved-questions bookmark and a Question options button that opens the full-screen options sheet, which also holds the topic). Show answer sits under the question card, New question floats bottom-right, and there is no footer bar. Worksheet and Depth are not offered on a phone (a tablet keeps Worksheet and Whiteboard). Swap Sides, Saved questions and About this tool are not in the phone's "…" menu. The About pop-up no longer opens by itself on a phone for a multi-sub-tool tool (the menu says what the tool is for).
+- **Working on a phone** opens as its own full-screen page, like the Decision tools: the question folded to one line (tap to open it), the picture pinned near the top, the steps down the page, and "‹ Back / Step n of m / Next step ›" at the bottom (no Step-by-Step toggle or progress track).
+- **Worked-example steps** are flat rows on a numbered line instead of a bordered card per step, for every tool (the picture-beside-the-steps tools already read this way); markers are indigo and the final step turns green with the answer.
+- Not changed: the Worksheet set-up card (a remodel was tried and dropped), the Whiteboard on a phone, Teach, Depth on laptop, lessons (they keep the original navy bar).
+- Not yet checked: tablet widths, tools with diagrams, tables or custom step layouts, and the Worksheet on tablet in the new look.
+
+Agent: Claude Code
+Notes: branch claude/laughing-noether-u5xs8d. Changes are in `ToolShellCore.tsx`, `NarrowShellStudio.tsx`, `SubToolMenu.tsx`, `WorkedExampleSteps.tsx`, `WorkedExampleView.tsx`, `DifficultyToggle.tsx`, `PinButton.tsx`, `MenuDropdown.tsx`, `InfoModal.tsx`, `QOPopovers.tsx`, `WhiteboardView.tsx`, `useRestyle.ts`, `index.css`.
+
 ## 2026-12-15 — Four teaching areas
 
 Tools, Decks, Worksheets and Representations now link to each other on desktop and phone. The active area is highlighted. Presentation and slide editing keep their existing controls.

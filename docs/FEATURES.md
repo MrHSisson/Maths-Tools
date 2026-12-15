@@ -83,6 +83,9 @@ Critical Path’s Delays and changes levels differ by the change being considere
 ### Sub-tool tabs
 **For:** several related question types in one tool (for example Elimination and Substitution). **How it works:** small tabs under the title; a tool with only one sub-tool shows none. **Where:** most ToolShell tools.
 
+### ToolShell restyle (Developing-tools mode, in development)
+**For:** a quieter, more focused shell for the classroom tools. **How it works:** with Developing-tools mode on, a tool has no header bar (one slim row above one stage card), rounder indigo controls, worked-example steps as flat numbered rows, and its own phone layout (a menu of sub-tools with an (i) on each tile, one header card, no footer bar, the working as a full-screen page). Without the mode everything is as before. **Where:** every ToolShell tool; code in `ToolShellCore.tsx`, `NarrowShellStudio.tsx` and `useRestyle.ts`.
+
 ### Share link (Copy Link to Setup)
 **For:** sending a colleague or a class the exact setup: mode, level, options, question count. **How it works:** the address bar always holds the current setup; the burger menu copies it. A worksheet link generates the sheet on arrival. Old links never break, and when a tool's address changes the old address still opens it (Times Tables moved from `/timestables` to `/times-tables`). **Where:** every ToolShell tool.
 

@@ -384,7 +384,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   useEffect(() => {
     const path = window.location.pathname;
     if (shouldAutoOpenAbout(path, arrivalSearch.current) && !(restyle && Object.keys(config.tools).length > 1 && narrowRef.current)) { markAboutSeen(path); setIsInfoOpen(true); }
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: About opens once, on arrival, so the mode and tool count are read as they were then
   const infoModal = isInfoOpen ? <InfoModal infoSections={infoSections ?? []} title={config.pageTitle} config={config} current={currentTool} openAt={aboutAt} onClose={() => { setIsInfoOpen(false); setAboutAt(undefined); }} /> : null;
   const [lessonsOpen, setLessonsOpen] = useState(false);
   const phoneDevice = usePhoneDevice();   // a phone only previews decks: no sending questions into one
