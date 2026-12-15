@@ -1,5 +1,5 @@
 import type React from "react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { RefreshCw, Eye, SlidersHorizontal, X } from "lucide-react";
 import { useLayoutMode } from "../layoutMode";
 import type { AnyQuestion, DifficultyLevel, QOSnapshot, ToolConfig, InfoSection, ToolEntry } from "../types";
@@ -10,8 +10,9 @@ import { WORKSHEET_FONT_SIZES as fontSizes } from "../useWorksheetFit";
 import { DifficultyToggle } from "./DifficultyToggle";
 import { PinButton } from "./PinButton";
 import { QuestionDisplay, AnswerDisplay } from "./QuestionDisplay";
+import { InlineMath } from "./MathRenderer";
 import { InlineQOPanel } from "./QOPopovers";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, ChevronDown } from "lucide-react";
 import { RotateHint } from "./RotateHint";
 import { SkillOverlay } from "../skills";
 
@@ -32,6 +33,7 @@ interface NarrowShellProps {
   getInstruction: (tool?: string) => string;
   getQOSnapshot: () => QOSnapshot;
   keeperOn: QuestionKeeperMenu | undefined;
+  currentQuestion: AnyQuestion;
   nav: {
     mode: "whiteboard" | "single" | "worksheet" | "teach" | "depth";
     setMode: React.Dispatch<React.SetStateAction<"whiteboard" | "single" | "worksheet" | "teach" | "depth">>;
@@ -89,13 +91,14 @@ interface NarrowShellProps {
 }
 
 export function NarrowShell(props: NarrowShellProps) {
-  const { config, toolKeys, currentTool, questionRenderer, answerRenderer, layout, isTablet, qBg, renderMenu, renderWorkedExample, getToolSettings, getInstruction, getQOSnapshot, keeperOn } = props;
+  const { config, toolKeys, currentTool, questionRenderer, answerRenderer, layout, isTablet, qBg, renderMenu, currentQuestion, renderWorkedExample, getToolSettings, getInstruction, getQOSnapshot, keeperOn } = props;
   const { mode, setMode, narrowDrawerOpen, setNarrowDrawerOpen, infoModal, openSkillId, setOpenSkillId, levelInfoDialog } = props.nav;
   const { difficulty, toolLevels, showLevelToggle, levelInfoBtn, setDifficultyGuarded, selectTool } = props.levels;
   const { toolMultiSelect, getDropdownValue, setDropdownValue, getVariableValues, setVariableValue, setMultiSelectValue } = props.options;
   const { showAnswer, setShowAnswer, handleNewQuestion } = props.question;
   const { numQuestions, setNumQuestions, worksheet, showWorksheetAnswers, setShowWorksheetAnswers, worksheetFontSize, narrowRevealed, setNarrowRevealed, handleGenerateWorksheet } = props.sheet;
   const toolName = config.tools[currentTool].name;
+  const [qOpen, setQOpen] = useState(false);   // the question folded to one line on the working page
   // Depth (and, on a phone, Worksheet) has no narrow layout: an old link or saved mode lands on Worked example instead
   useEffect(() => { if (mode === "depth" || (mode === "worksheet" && !isTablet)) setMode("single"); }, [mode, setMode, isTablet]);
   const toggleNarrowReveal = (idx: number) => {
@@ -206,7 +209,17 @@ export function NarrowShell(props: NarrowShellProps) {
                     <div className="text-sm font-semibold text-slate-900">Working</div>
                     <button onClick={() => setShowAnswer(false)} aria-label="Close the working" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 active:bg-slate-100"><X size={20} /></button>
                   </div>
-                  <div className="min-h-0 flex-1">{renderWorkedExample(true)}</div>
+                  <div className="shrink-0 border-b border-slate-100">
+                    <button onClick={() => setQOpen(o => !o)} aria-expanded={qOpen} className="flex w-full items-start gap-2 px-4 py-2 text-left">
+                      <span className={`min-w-0 flex-1 text-[13px] leading-snug text-slate-600 ${qOpen ? "" : "truncate"}`}>
+                        {!qOpen && <span className="font-semibold text-slate-800">Question · </span>}
+                        {qOpen && (questionRenderer ? questionRenderer(currentQuestion, false, true, undefined, getQOSnapshot(), "text-base") : <QuestionDisplay q={currentQuestion} cls="text-base" />)}
+                        {!qOpen && <InlineMath text={(currentQuestion.kind === "simple" ? currentQuestion.display : currentQuestion.lines.join(" ")).replace(/\n+/g, " ")} />}
+                      </span>
+                      <ChevronDown size={16} className={`mt-0.5 shrink-0 text-slate-400 transition ${qOpen ? "rotate-180" : ""}`} />
+                    </button>
+                  </div>
+                  <div className="min-h-0 flex-1 [&_[data-we-question]]:hidden">{renderWorkedExample(true)}</div>
                 </div>
               )}
               {floatingBtn("New question", handleNewQuestion)}

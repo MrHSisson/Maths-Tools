@@ -358,8 +358,8 @@ export const WorkedExampleSteps = ({
     const vis = evolve ? visualFor(idx) : null;
     // phone: the working lives in its own closed, bordered box that scrolls inside itself (no fade, no page scroll)
     const phoneList = (
-      <div className="relative min-h-[8rem] flex-1 rounded-2xl border border-slate-200 bg-slate-50/70">
-        <div ref={listRef} className="thin-scroll absolute inset-0 overflow-y-auto p-2.5">{list}</div>
+      <div className="relative min-h-[8rem] flex-1">
+        <div ref={listRef} className="thin-scroll absolute inset-0 overflow-y-auto py-1">{list}</div>
       </div>
     );
     if (compact && !fullscreen) {
@@ -583,33 +583,24 @@ export const WorkedExampleSteps = ({
   );
 
   if (stepped) {
-    const navRow = (
+    const navRow = compact ? (
+      // phone: Back, where you are, Next — the same three controls as the Decision tools' working page
+      <div className="flex items-center justify-between gap-3">
+        <button disabled={!canPrev} onClick={() => canPrev && (captureFooterTop(), goPrevBeat())} aria-label="Previous step" className="h-10 rounded-full px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 disabled:opacity-30">‹ Back</button>
+        <span className="text-xs font-semibold text-slate-400">{atAnswer ? "Answer" : `Step ${stepIdx + 1} of ${totalSteps}`}</span>
+        <button disabled={!(canNext && !atAnswer)} onClick={() => canNext && !atAnswer && (captureFooterTop(), goNextBeat())} aria-label="Next step" className="h-10 rounded-full bg-indigo-600 px-5 text-sm font-semibold text-white shadow shadow-indigo-200 disabled:opacity-30">Next step ›</button>
+      </div>
+    ) : (
       <div className="flex items-center justify-between">
         <button style={navArrowStyle(canPrev)} title="Previous step" aria-label="Previous step" onClick={() => canPrev && (captureFooterTop(), goPrevBeat())}>
           <ChevronLeft size={24} />
         </button>
-        {compact ? (
-          // phone dock: label + toggle over a thin progress track, flanked by the two arrows (same columns as the action bar below)
-          <div className="flex flex-1 min-w-0 flex-col items-center gap-1.5 px-3">
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold text-slate-600 whitespace-nowrap">{atAnswer ? "Answer" : `Step ${stepIdx + 1} of ${totalSteps}`}</span>
-              {steppedToggle}
-            </div>
-            <div className="flex w-full gap-1">
-              {Array.from({ length: hideAnswerStep ? totalSteps : totalSteps + 1 }, (_, i) => (
-                <button key={i} aria-label={i === totalSteps ? "Answer" : `Step ${i + 1}`} onClick={() => { captureFooterTop(); jumpToStep(i); }}
-                  className="h-1.5 flex-1 rounded-full" style={{ background: i <= (atAnswer ? totalSteps : stepIdx) ? "#1e3a8a" : "#e2e8f0" }} />
-              ))}
-            </div>
-          </div>
-        ) : (
         <div className="flex items-center gap-3">
           <span className={`${big ? "text-lg" : "text-sm"} font-bold text-gray-500`}>
             {atAnswer ? "Answer" : `Step ${stepIdx + 1} of ${totalSteps}`}
           </span>
           {steppedToggle}
         </div>
-        )}
         <button style={navArrowStyle(canNext && !atAnswer)} title="Next step" aria-label="Next step" onClick={() => canNext && !atAnswer && (captureFooterTop(), goNextBeat())}>
           <ChevronRight size={24} />
         </button>
