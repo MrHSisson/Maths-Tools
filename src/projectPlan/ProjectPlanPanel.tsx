@@ -297,29 +297,48 @@ function ChapterMatrix({ hub, plan, index, save, select }: { hub: string; plan: 
   const { columns, rows } = chapterMatrix(hub);
   const cells = rows.flatMap(row => row.cells);
   const done = cells.filter(cell => index.byId.get(cell.id)?.done).length;
+  const [first, ...rest] = [columns.slice(0, 2), columns.slice(2)];
+  const cell = "w-8 px-0";
   return <Collapsible title="Chapters at a glance" label="Chapters at a glance" defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">{done}/{cells.length}</span>}>
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-max border-collapse text-sm">
-        <thead><tr>
-          <th scope="col" className="py-1 pr-2 text-left text-xs font-semibold text-slate-600">Chapter</th>
-          {columns.map(column => <th key={column.key} scope="col" title={column.title} className="w-10 px-0 py-1 text-center text-[11px] font-semibold leading-tight text-slate-600">{column.short}</th>)}
-        </tr></thead>
-        <tbody className="divide-y divide-slate-200">{rows.map(row => <tr key={row.id}>
-          <th scope="row" className="py-0 pr-2 text-left font-normal">
-            <button type="button" className="min-h-10 break-words text-left hover:underline" onClick={() => select(row.id)}>{row.chapter}</button>
+    <table className="w-full table-fixed border-collapse">
+      <colgroup><col />{columns.map(column => <col key={column.key} className="w-8" />)}</colgroup>
+      <thead>
+        <tr className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+          <td />
+          <th scope="colgroup" colSpan={first.length} className="border-b border-slate-300 pb-0.5 text-center font-semibold">Read</th>
+          <th scope="colgroup" colSpan={rest[0].length} className="border-b border-slate-300 pb-0.5 text-center font-semibold">Built</th>
+        </tr>
+        <tr>
+          <th scope="col" className="text-left align-bottom text-xs font-semibold text-slate-600">Chapter</th>
+          {columns.map((column, i) => <th key={column.key} scope="col" title={column.title} className={`${cell} h-20 align-bottom ${i === 2 ? "border-l border-slate-200" : ""}`}>
+            <span className="mx-auto block h-full whitespace-nowrap pb-1 text-[11px] font-semibold text-slate-600 [rotate:180deg] [writing-mode:vertical-rl]">{column.short}</span>
+          </th>)}
+        </tr>
+      </thead>
+      <tbody>{rows.map(row => {
+        const [code, ...name] = row.chapter.split(" · ");
+        return <tr key={row.id} className="border-t border-slate-200">
+          <th scope="row" className="py-0 pr-1 text-left font-normal">
+            <button type="button" className="flex min-h-11 w-full items-center gap-1.5 text-left hover:underline" onClick={() => select(row.id)}>
+              <span className="shrink-0 text-xs font-semibold text-slate-900">{code}</span>
+              <span className="min-w-0 pr-2 text-xs leading-tight text-slate-600">{name.join(" · ")}</span>
+            </button>
           </th>
-          {row.cells.map(cell => {
-            const node = index.byId.get(cell.id);
-            return <td key={cell.id} className="p-0 text-center">{node && <label className="mx-auto grid size-10 cursor-pointer place-items-center">
-              <input type="checkbox" className="size-4 accent-teal-700" checked={node.done}
-                aria-label={`${columns.find(column => column.key === cell.key)?.title}: ${row.chapter}`}
-                onChange={event => void save(updateNode(plan, node.id, { done: event.target.checked }))} />
-            </label>}</td>;
+          {row.cells.map((item, i) => {
+            const node = index.byId.get(item.id);
+            const title = columns.find(column => column.key === item.key)?.title;
+            return <td key={item.id} className={`${cell} p-0 text-center ${i === 2 ? "border-l border-slate-200" : ""}`}>{node &&
+              <button type="button" role="checkbox" aria-checked={node.done} aria-label={`${title}: ${row.chapter}`} title={`${title}: ${row.chapter}`}
+                className="mx-auto grid h-11 w-8 place-items-center" onClick={() => void save(updateNode(plan, node.id, { done: !node.done }))}>
+                <span className={`grid size-5 place-items-center rounded-md border ${node.done ? "border-teal-700 bg-teal-700 text-white" : "border-slate-300 bg-white"}`}>
+                  {node.done && <Check size={14} strokeWidth={3} aria-hidden />}
+                </span>
+              </button>}</td>;
           })}
-        </tr>)}</tbody>
-      </table>
-    </div>
-    <p className="pt-1 text-xs text-slate-500">Ticked means done. Open a chapter to see its tools and its fixes and progressions.</p>
+        </tr>;
+      })}</tbody>
+    </table>
+    <p className="pt-2 text-xs text-slate-500">Tap a box to tick it. Tap a chapter to open its card.</p>
   </Collapsible>;
 }
 
