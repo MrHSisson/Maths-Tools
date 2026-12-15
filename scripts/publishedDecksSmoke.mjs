@@ -87,8 +87,8 @@ try {
   await expect(page.getByRole("link", { name: "Slide library" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
   await page.getByRole("button", { name: "New deck" }).click();
+  await page.getByTitle("Export, import, reset").click();
   await expect(page.getByLabel("Deck title")).toBeVisible();
-  await page.getByRole("button", { name: "File", exact: true }).click();
   await page.getByRole("button", { name: "Publish this deck", exact: true }).click();
   await expect.poll(() => sent.some((b) => b.publish?.id?.startsWith("my-"))).toBe(true);
   expect(sent.find((b) => b.publish).publish.slides.length).toBe(1);

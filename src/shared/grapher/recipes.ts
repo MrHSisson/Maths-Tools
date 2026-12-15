@@ -16,8 +16,8 @@
 import {
   quadraticRoots, cubicRoots, buildCurveSpec, findFunctionIntersections,
   computeFeasibleRegion, optimiseLinear,
-} from "./mathEngine";
-import type { FOI, LinearConstraint } from "./mathEngine";
+} from "./mathEngine.ts";
+import type { FOI, LinearConstraint } from "./mathEngine.ts";
 import type { ShadeRegion, Guide } from "./drawGraph";
 import type { GraphSeries, GrapherConfig } from "./SmartGrapher";
 

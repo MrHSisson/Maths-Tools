@@ -1,12 +1,23 @@
+import {RepresentationPicker} from "../representations/Picker";
+import {representationSlide} from "./representationSlide";
+import {LineControls} from "../worksheets/LineControls";
+import {regionDefault} from "../shared/grapher/region";
+import {quadraticDefault} from "../shared/grapher/quadratic";
+import {triangleDefault} from "../shared/geometry/TriangleModel";
+import { ObjectMenu } from "./ObjectMenu";
+import { copyObjects, paintFormat, selectionIds, toggleObject } from "./objectSelection";
+import { InlineText, selectText, selectionIn } from "./InlineText";
+import { changeText, formatText, styleAt, toggleBullets, type Span, type TextStyle, type Mark } from "./textStyles";
+import { LayoutChooser } from "./LayoutChooser";
 import { authoredSheetSlide } from "./worksheets";
 import { DECK_PAGE } from "./theme";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import {
   AlignCenterHorizontal, AlignCenterVertical, AlignEndHorizontal, AlignEndVertical, AlignHorizontalDistributeCenter, AlignStartHorizontal, AlignStartVertical,
   AlignVerticalDistributeCenter, ArrowDown, ArrowUp, Replace, ChevronsDown, ChevronsUp, Circle, Copy, Download, Image as ImageIcon, Minus, Move, MoveUpRight, Shapes,
-  AlertTriangle, AlignCenter, AlignLeft, AlignRight, ArrowLeft, Bold, BookOpen, Eraser, PenLine, ChevronLeft, ChevronRight, Clipboard, ClipboardPaste, Dices, Globe, History, Keyboard, Layers, LayoutGrid, ListTree, MessagesSquare,
+  AlertTriangle, AlignCenter, AlignLeft, AlignRight, ArrowLeft, Bold, Italic, Underline, BookOpen, Eraser, PenLine, ChevronLeft, ChevronRight, Clipboard, ClipboardPaste, Dices, Globe, History, Keyboard, Layers, LayoutGrid, ListTree, MessagesSquare,
   BarChartHorizontal, FileText, PaintBucket, PanelLeft, PanelRight, Pencil, Play, Plus, Redo2, Sigma, Square, Table2, Trash2, Type, Undo2, Upload,
-  Printer, RefreshCw,
+  Printer, RefreshCw, X, Lock, Unlock, Link2, Unlink, MoreHorizontal, Paintbrush, List,
 } from "lucide-react";
 import { loadKaTeX } from "../shared/katex";
 import { autoTree } from "../shared/factorTree";
@@ -24,10 +35,10 @@ import { VersionsDialog } from "./VersionsDialog";
 import { applyLayout, loadTemplates, removeTemplate, saveTemplate } from "./relayout";
 import { MAX_PINNED, nextSheetTitle, pinnedSheets } from "./worksheets";
 import { useShownSize } from "./shownSize";
-import { AreaModelProps, NumberLineProps, BarProps, BoardProps, FactorTreeProps, GeneratorProps, NumberGridProps, RatioTableProps, VennProps, Num, SNAP, Swatches, inlineErrors, input, readImage, reId, reIdSlide, small, snap, toolBtn, uid } from "./EditorPanels";
-import { BarDivider, Menu, MenuDivider, MenuHeading, MenuItem, ObjectList, RibbonGroup, RibbonPanel, RibbonTabs, ShortcutsDialog, KIND_NAME, SlideStrip, Splitter, usePref } from "./EditorChrome";
+import { PositionField, AreaModelProps, QuadraticProps, RegionProps, TriangleProps, PlaceProps, NumberLineProps, BarProps, BoardProps, FactorTreeProps, NumberGridProps, RatioTableProps, VennProps, Num, SNAP, Swatches, inlineErrors, input, readImage, reIdSlide, small, snap, toolBtn, uid } from "./EditorPanels";
+import { BarDivider, Menu, MenuDivider, MenuItem, ObjectList, RibbonGroup, RibbonPanel, RibbonTabs, ShortcutsDialog, KIND_NAME, SlideStrip, Splitter, usePref } from "./EditorChrome";
 import { GENERATOR_TOOLS } from "./generators";
-import { align, bbox, distribute, intersects, moveIndex, snapBox, snapEdge, snapTargets, unionBox, type AlignHow, type Guide, type Rect } from "./geometry";
+import { align, alignFrame, proportionalSize, resizeSelection, bbox, distribute, intersects, moveIndex, snapBox, snapEdge, snapTargets, unionBox, type AlignHow, type Guide, type Rect } from "./geometry";
 import { INK, LAYOUTS } from "./layouts";
 import { SlideCanvas } from "./SlideCanvas";
 import { QuestionWorkspace } from "./QuestionWorkspace";
@@ -50,12 +61,13 @@ import { FileUnder } from "./FileUnder";
 // The deck editor: a small slide editor around the site's own pieces. Slide strip on the left, the canvas in the
 // middle, the selection's properties on the right. On the canvas: click to select (Shift-click adds; drag on empty
 // space draws a selection box), drag to move with smart guides (edges and centres of the slide and of other
-// elements; grid otherwise; Alt places freely), handles to resize, double-click text to type into it on the slide,
+// elements; grid otherwise; Alt places freely), handles to resize, click text to type into it on the slide,
 // double-click an equation to edit it. Every change is saved on this device as it happens; Undo / Redo cover the
 // session. Keys: Delete · Ctrl+Z / Ctrl+Shift+Z · Ctrl+A · Ctrl+D · Ctrl+C / Ctrl+V (also between decks) · arrows
 // nudge · Enter types into a selected text box · Esc stops typing, then clears the selection.
 // ─────────────────────────────────────────────────────────────────────────────
 
+const dockButton = "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded text-slate-600 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-40";
 const HISTORY_MAX = 100;
 const CLIP_KEY = "mt-deck-clip";
 const PIECE_NOTE: Record<string, string> = {
@@ -72,8 +84,8 @@ const GUIDE_PX = 7;                                    // how close (on screen) 
 
 type Handle = "nw" | "n" | "ne" | "e" | "se" | "s" | "sw" | "w" | "p1" | "p2";
 type Drag =
-  | { mode: "move"; x0: number; y0: number; origs: DeckElement[]; before: DeckDef; moved: boolean }
-  | { mode: Handle; x0: number; y0: number; orig: DeckElement; before: DeckDef; moved: boolean }
+  | { mode: "move"; copyOnDrag?: boolean; previous?: string[]; selectId?: string; editId?: string; x0: number; y0: number; origs: DeckElement[]; before: DeckDef; moved: boolean }
+  | { mode: Handle; x0: number; y0: number; orig: Rect; origs: DeckElement[]; before: DeckDef; moved: boolean }
   | { mode: "marquee"; cx: number; cy: number; base: string[] };
 
 type Clip = { els?: DeckElement[]; el?: DeckElement; slide?: Slide };
@@ -100,20 +112,21 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const [guides, setGuides] = useState<Guide[]>([]);
   const [marquee, setMarquee] = useState<Rect | null>(null);
   const [status, setStatus] = useState("");
+  const [pickingRepresentation,setPickingRepresentation]=useState(false);
   const [lessonMap, setLessonMap] = useState(false);
   const [keys, setKeys] = useState(false);                              // the keyboard shortcuts window
   const [sheetsOpen, setSheetsOpen] = useState(false);
   const [printSlidesOpen, setPrintSlidesOpen] = useState(false);
   const [versionsOpen, setVersionsOpen] = useState(false);
   const [depthSwap, setDepthSwap] = useState<string | null>(null);            // the Depth card being changed                  // File → Worksheets
-  const [question, setQuestion] = useState<{ id: string; items: CuratedQuestion[]; grid: boolean; sheet?: boolean } | null>(null);
+  const [question, setQuestion] = useState<{ id: string; items: CuratedQuestion[]; grid: boolean; pending?: DeckElement; initialId?: string; sheet?: boolean } | null>(null);
   const [equation, setEquation] = useState<{ mode: "new" | "edit" | "insert"; id?: string; latex: string } | null>(null);
   const [generator, setGenerator] = useState<GeneratorElement | null>(null);
   const [bankVersion, setBankVersion] = useState(0);
-  const [ribbonTab, setRibbonTab] = usePref<"home" | "insert" | "design" | "arrange">("ribbon-tab", "home");           // which ribbon tab is showing, and whether it is folded away
+  const [ribbonTab, setRibbonTab] = usePref<"home" | "insert" | "design" | "arrange" | "questions" | "draw" | "view">("ribbon-tab", "home");           // which ribbon tab is showing, and whether it is folded away
   const [ribbonOpen, setRibbonOpen] = usePref("ribbon-open", true);
   const [leftPref, setLeftPref] = usePref("left-open", true);          // panel sizes and views are remembered on this device
-  const [rightPref, setRightPref] = usePref("right-open", true);
+  const [rightPref, setRightPref] = useState(false);
   // On a phone the slide gets the screen: both panels start shut and only one opens at a time (not remembered).
   const { phone } = useLayoutMode();
   const [phonePanel, setPhonePanel] = useState<"left" | "right" | null>(null);
@@ -135,10 +148,11 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const future = useRef<DeckDef[]>([]);
   const drag = useRef<Drag | null>(null);
   const editStart = useRef<DeckDef | null>(null);
-  const caret = useRef<number | null>(null);
+  const [selection, setSelection] = useState<Span>({ start: 0, end: 0 });
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
-  const inlineRef = useRef<HTMLTextAreaElement>(null);
+  const pendingFocus = useRef<{ id: string; selectAll: boolean; point?: { clientX: number; clientY: number } } | null>(null);
+  const inlineRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const importRef = useRef<HTMLInputElement>(null);
 
@@ -172,6 +186,8 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const apply = useCallback((fn: (d: DeckDef) => DeckDef) => {
     const d = deckRef.current, n = fn(d);
     if (n === d) return;
+    if (editStart.current && editStart.current !== d) record(editStart.current);
+    if (editStart.current) editStart.current = n;
     record(d); deckRef.current = n; setDeck(n);
   }, []);
   /** A change made many times a second (dragging, typing): no history entry here; the caller records once at the end. */
@@ -206,9 +222,16 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   }, [start.id, takeShared]);
 
   const slide = deck.slides[Math.min(si, deck.slides.length - 1)];
-  const selSet = new Set(sel);
+  const [painter, setPainter] = useState<DeckElement | null>(null);
+  const [context, setContext] = useState<{x: number; y: number} | null>(null);
+  const closeContext = useCallback(() => setContext(null), []);
+  const selSet = new Set(selectionIds(slide.els, sel));
   const chosen = slide.els.filter((e) => selSet.has(e.id));
   const one = chosen.length === 1 ? chosen[0] : null;
+  const locked = chosen.some(el => el.positionLocked);
+  const allGrouped = !!chosen[0]?.groupId && chosen.every(el => el.groupId === chosen[0].groupId);
+  const canGroup = chosen.length > 1 && !allGrouped && !chosen.some(el => el.kind === "ink");
+  const canUngroup = chosen.some(el => el.groupId);
   const shownSize = useShownSize(one?.id);
   const shownAnswerSize = useShownSize(one ? `${one.id}#a` : undefined);
   /** The Questions / Answers switch: Answers shows every book activity and grid on the slide with its answers up, and the size control then sets the answers' own size. */
@@ -227,11 +250,20 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const patchEl = (d: DeckDef, id: string, patch: Partial<DeckElement>): DeckDef => ({ ...d, slides: d.slides.map((s) => s.els.some((e) => e.id === id) ? { ...s, els: s.els.map((e) => e.id === id ? ({ ...e, ...patch } as DeckElement) : e) } : s) });
   const setEl = (id: string, patch: Partial<DeckElement>) => apply((d) => patchEl(d, id, patch));
   const addEls = (els: DeckElement[]) => { setSlide((s) => ({ ...s, els: [...s.els, ...els] })); setSel(els.map((e) => e.id)); const g = els.find((e) => e.kind === "generator" || e.kind === "worksheet"); if (g) setGenerator(g as GeneratorElement); };
-  const openQuestions = async (el: DeckElement) => {
+  const openQuestions = async (el: DeckElement, point?: { clientX: number; clientY: number }) => {
     stopEditing();
     if (el.kind === "worksheet" && el.authored) setQuestion({ id: el.id, items: el.authored, grid: false, sheet: true });
     else if (el.kind === "questions") setQuestion({ id: el.id, items: el.items, grid: false });
-    else if (el.kind === "grid") setQuestion({ id: el.id, items: legacyItems(el, bankQuestion), grid: true });
+    else if (el.kind === "grid") {
+      const items = legacyItems(el, bankQuestion);
+      const grid = point && Array.from(canvasRef.current?.querySelectorAll<HTMLElement>("[data-question-grid]") ?? [])
+        .find(node => node.dataset.questionGrid === el.id);
+      const index = grid && point ? Array.from(grid.children).findIndex(cell => {
+        const { left, right, top, bottom } = cell.getBoundingClientRect();
+        return point.clientX >= left && point.clientX < right && point.clientY >= top && point.clientY < bottom;
+      }) : -1;
+      setQuestion({ id: el.id, items, grid: true, initialId: items[index]?.id });
+    }
     else if (el.kind === "depth") {
       // a Depth card from the bank becomes this deck's own copy (same slide, same design), so its wording can be tweaked; the bank is not touched
       const item = (await loadDepthItems(el.tool)).find((i) => i.id === el.item);
@@ -244,8 +276,16 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
       if (next.kind === "questions") { setEl(el.id, next); setQuestion({ id: el.id, items: next.items, grid: false }); }
     }
   };
-  const deleteSel = () => { setSlide((s) => ({ ...s, els: s.els.filter((e) => !selSet.has(e.id)) })); setSel([]); };
-  const duplicateSel = () => addEls(chosen.map((e) => ({ ...reId(e, slide.id), x: e.x + 30, y: e.y + 30 })));
+  const updateSelection = (patch: { groupId?: string; positionLocked?: boolean }) => {
+    stopEditing();
+    setSel(chosen.map(el => el.id));
+    setSlide(s => ({ ...s, els: s.els.map(el => selSet.has(el.id) ? { ...el, ...patch } : el) }));
+  };
+  const groupSelection = () => { if (canGroup) updateSelection({ groupId: uid("group") }); };
+  const ungroupSelection = () => { if (canUngroup) updateSelection({ groupId: undefined }); };
+  const toggleLock = () => updateSelection({ positionLocked: locked ? undefined : true });
+  const deleteSel = () => { stopEditing(); setSlide((s) => ({ ...s, els: s.els.filter((e) => !selSet.has(e.id)) })); setSel([]); };
+  const duplicateSel = () => addEls(copyObjects(chosen, () => uid(slide.id)).map((e) => ({ ...e, x: e.x + 30, y: e.y + 30 })));
   const layer = (to: "front" | "back" | "up" | "down") => setSlide((s) => {
     const moving = s.els.filter((e) => selSet.has(e.id)), rest = s.els.filter((e) => !selSet.has(e.id));
     if (!moving.length) return s;
@@ -261,41 +301,79 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     }
     return { ...s, els };
   });
-  const doAlign = (how: AlignHow) => setSlide((s) => ({ ...s, els: align(s.els, selSet, how) }));
+  const [toSlide, setToSlide] = useState(false);
+  const doAlign = (how: AlignHow) => setSlide((s) => ({ ...s, els: (toSlide ? alignFrame : align)(s.els, selSet, how) }));
   const doDistribute = (axis: "x" | "y") => setSlide((s) => ({ ...s, els: distribute(s.els, selSet, axis) }));
 
   // ── typing on the slide ──
   const stopEditing = useCallback(() => {
     if (editStart.current && editStart.current !== deckRef.current) record(editStart.current);
-    editStart.current = null; caret.current = null;
+    editStart.current = null; setSelection({ start: 0, end: 0 });
     setEditing(null);
   }, []);
-  const startEditing = (id: string, selectAll = false) => {
+  const startEditing = (id: string, selectAll = false, point?: { clientX: number; clientY: number }) => {
     stopEditing();
     editStart.current = deckRef.current;
     setSel([id]); setEditing(id);
-    requestAnimationFrame(() => { const ta = inlineRef.current; if (!ta) return; ta.focus(); if (selectAll) ta.select(); else ta.setSelectionRange(ta.value.length, ta.value.length); });
+    setRibbonTab("home");
+    pendingFocus.current = { id, selectAll, point };
   };
   const editingEl = editing ? slide.els.find((e) => e.id === editing && e.kind === "text") as Extract<DeckElement, { kind: "text" }> | undefined : undefined;
   // a text box grows to fit what is typed into it
   useLayoutEffect(() => {
     const ta = inlineRef.current;
     if (!ta || !editingEl) return;
+    ta.style.paddingTop = "0px";
     ta.style.height = "auto";
     const need = Math.ceil(ta.scrollHeight);
-    ta.style.height = "";
-    if (need > editingEl.h + 1) live((d) => patchEl(d, editingEl.id, { h: Math.min(need, CANVAS_H - editingEl.y) }));
+    ta.style.height = editingEl.h + "px";
+    if (editingEl.middle) ta.style.paddingTop = Math.max(0, (editingEl.h - need) / 2) + "px";
+    if (Math.min(need, CANVAS_H - editingEl.y) > editingEl.h + 1) live((d) => patchEl(d, editingEl.id, { h: Math.min(need, CANVAS_H - editingEl.y) }));
   });   // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: measures after every render while a box is being typed into
+  // The editable node and its text spans must exist before we position the
+  // selection. A frame callback can fire before React commits a new text box.
+  useLayoutEffect(() => {
+    const ta = inlineRef.current;
+    const target = pendingFocus.current;
+    if (!ta || !target || target.id !== editing) return;
+    pendingFocus.current = null;
+    ta.focus({ preventScroll: true });
+    const { point, selectAll } = target;
+    const hit = point && document.caretPositionFromPoint?.(point.clientX, point.clientY);
+    if (!selectAll && hit && ta.contains(hit.offsetNode)) {
+      window.getSelection()?.collapse(hit.offsetNode, hit.offset);
+    } else {
+      const end = ta.textContent?.length ?? 0;
+      selectText(ta, { start: selectAll ? 0 : end, end });
+    }
+  });
   /** Puts `$latex$` where the caret was in the text box being typed into (or the selected one, at its end). */
   const insertMaths = (latex: string) => {
     const el = editingEl ?? (one?.kind === "text" ? one : null);
     if (!el) return;
-    const at = editingEl && caret.current !== null ? caret.current : el.text.length;
+    const { start, end } = editingEl ? selection : { start: el.text.length, end: el.text.length };
     const piece = `$${latex}$`;
-    const text = el.text.slice(0, at) + piece + el.text.slice(at);
-    if (editingEl) { live((d) => patchEl(d, el.id, { text })); caret.current = at + piece.length; requestAnimationFrame(() => { const ta = inlineRef.current; if (ta) { ta.focus(); ta.setSelectionRange(at + piece.length, at + piece.length); } }); }
-    else setEl(el.id, { text });
+    const at = start + piece.length;
+    setEl(el.id, changeText(el, el.text.slice(0, start) + piece + el.text.slice(end), at));
+    if (editingEl) restoreSelection({ start: at, end: at });
   };
+  function restoreSelection(range: Span) {
+    requestAnimationFrame(() => {
+      const root = inlineRef.current;
+      if (root) { root.focus(); selectText(root, range); }
+    });
+  }
+  const textRange = editingEl ? selection : { start: 0, end: 0 };
+  const activeStyle = one?.kind === "text" ? (textRange.start === textRange.end ? one : styleAt(one, textRange.start)) : {};
+  const format = (change: TextStyle) => {
+    if (one?.kind !== "text") return;
+    const range = inlineRef.current && selectionIn(inlineRef.current) || textRange;
+    setEl(one.id, formatText(one, range, change));
+    if (editingEl) restoreSelection(range);
+  };
+  const toggleMark = (key: Mark) => format({ [key]: !activeStyle[key] });
+  const finishUndo = () => { stopEditing(); undo(); };
+  const finishRedo = () => { stopEditing(); redo(); };
 
   // ── slides ──
   const goSlide = (i: number) => { stopEditing(); setSi(Math.max(0, Math.min(deck.slides.length - 1, i))); setSel([]); };
@@ -306,7 +384,10 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   /** Drag in the slide strip: the open slide stays open wherever it ends up. */
   const reorderSlide = (from: number, to: number) => { const next = moveIndex(deck.slides, from, to); apply((d) => ({ ...d, slides: moveIndex(d.slides, from, to) })); setSi(next.findIndex((s) => s.id === slide.id)); };
   /** From the list of what is on the slide: select it (Shift adds or removes). */
-  const pickFromList = (id: string, add: boolean) => { stopEditing(); setSel((cur) => (add ? (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]) : [id])); };
+  const pickFromList = (id: string, add: boolean) => {
+    stopEditing();
+    setSel(cur => add ? toggleObject(slide.els, cur, id) : [id]);
+  };
   /** One layer step for one element, from the list (+1 is nearer the front). */
   const layerOne = (id: string, dir: 1 | -1) => setSlide((s) => {
     const i = s.els.findIndex((e) => e.id === id), j = i + dir;
@@ -318,7 +399,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     let clip: Clip = {};
     try { clip = JSON.parse(localStorage.getItem(CLIP_KEY) ?? "{}") as Clip; } catch { /* ignore */ }
     const els = clip.els ?? (clip.el ? [clip.el] : []);
-    if (els.length) addEls(els.map((e) => reId(e, slide.id)));
+    if (els.length) addEls(copyObjects(els, () => uid(slide.id)));
     else if (clip.slide) addSlide(reIdSlide(clip.slide));
   };
 
@@ -338,15 +419,19 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   ];
   const QUESTION_PIECES = ["Skill practice", "Question grid", "Generator question", "Book activity"];
   const PIECES: { label: string; icon: ReactNode; note?: string; run: () => void }[] = [
-    { label: "Skill practice", icon: <MessagesSquare size={16} />, run: () => { const el: DeckElement = { id: uid(slide.id), kind: "questions", x: 24, y: 24, w: 1552, h: 852, items: [] }; addEls([el]); setQuestion({ id: el.id, items: [], grid: false }); } },
-    { label: "Question grid", icon: <LayoutGrid size={16} />, run: () => { const el: DeckElement = { id: uid(slide.id), kind: "grid", x: 100, y: 190, w: 1400, h: 660, bank: [], items: [], cols: 2 }; addEls([el]); setQuestion({ id: el.id, items: [], grid: true }); } },
-    { label: "Generator question", icon: <Dices size={16} />, run: () => addEls([{ id: uid(slide.id), kind: "generator", x: 24, y: 24, w: 1552, h: 852, tool: deck.tool ?? GENERATOR_TOOLS[0][0], preset: { level: "level1" }, seed: 1 }]) },
-    { label: "Book activity", icon: <BookOpen size={16} />, run: () => addEls([{ id: uid(slide.id), kind: "worksheet", x: 100, y: 170, w: 1400, h: 690, tool: deck.tool ?? GENERATOR_TOOLS[0][0], preset: { level: "level1" }, count: 12, cols: 3, seed: 1 }]) },
+    { label: "Skill practice", icon: <MessagesSquare size={16} />, run: () => { const el: DeckElement = { id: uid(slide.id), kind: "questions", x: 24, y: 24, w: 1552, h: 852, items: [] }; setQuestion({ pending: el, id: el.id, items: [], grid: false }); } },
+    { label: "Question grid", icon: <LayoutGrid size={16} />, run: () => { const el: DeckElement = { id: uid(slide.id), kind: "grid", x: 100, y: 190, w: 1400, h: 660, bank: [], items: [], cols: 2 }; setQuestion({ pending: el, id: el.id, items: [], grid: true }); } },
+    { label: "Generator question", icon: <Dices size={16} />, run: () => setGenerator({ id: uid(slide.id), kind: "generator", x: 24, y: 24, w: 1552, h: 852, tool: deck.tool ?? GENERATOR_TOOLS[0][0], preset: { level: "level1" }, seed: 1 }) },
+    { label: "Book activity", icon: <BookOpen size={16} />, run: () => setGenerator({ id: uid(slide.id), kind: "worksheet", x: 100, y: 170, w: 1400, h: 690, tool: deck.tool ?? GENERATOR_TOOLS[0][0], preset: { level: "level1" }, count: 12, cols: 3, seed: 1 }) },
     { label: "Ratio table", icon: <Table2 size={16} />, note: "Quantities across the top, a row per step, the factor between rows.", run: () => addEls([{ id: uid(slide.id), kind: "ratioTable", ...centre(1000, 420), table: { headers: ["Red", "Blue"], given: 1, rows: [["3", "2"], ["6", "4"], ["12", "8"]], operations: ["\\times 2", "\\times 2"] }, fill: "filled", size: 56 }]) },
     { label: "Number grid", icon: <LayoutGrid size={16} />, note: "1 to 100: tap to scribble, finish a times table in one click, or build the sieve click by click.", run: () => addEls([{ id: uid(slide.id), kind: "numberGrid", ...centre(760, 800), fill: "structure" }]) },
     { label: "Venn diagram", icon: <Table2 size={16} />, note: "A box with two circles and cards to drag: words, numbers or prime tiles. Cards can appear one per click, then the HCF and LCM lines.", run: () => addEls([{ id: uid(slide.id), kind: "venn", ...centre(1000, 680), left: "Left rule", right: "Right rule", cards: [{ text: "12" }, { text: "18" }, { text: "30" }] }]) },
     { label: "Factor tree", icon: <Table2 size={16} />, note: "A number splits in two until every branch ends in a circled prime; one split per click.", run: () => addEls([{ id: uid(slide.id), kind: "factorTree", ...centre(1300, 640), tree: autoTree(20), fill: "filled", staged: true }]) },
     { label: "Area model", icon: <LayoutGrid size={16} />, note: "A grid for multiplying by partitioning: one number across the top, one down the side, every box its row part times its column part.", run: () => addEls([{ id: uid(slide.id), kind: "areaModel", ...centre(1300, 720), across: [10, 2], down: [20, 1], fill: "filled", staged: true, stages: ["across", "down", "products", "values", "total"] }]) },
+    { label:"Quadratic graph",icon:<Table2 size={16}/>,note:"Sketch a parabola.",run:()=>addEls([{id:uid(slide.id),kind:"quadratic",...centre(900,700),model:{...quadraticDefault},staged:true}]) },
+    { label:"Overlapping inequalities",icon:<Table2 size={16}/>,note:"Shade a common region.",run:()=>addEls([{id:uid(slide.id),kind:"region",...centre(900,700),model:{...regionDefault},staged:true}]) },
+    { label:"Triangle angles",icon:<Table2 size={16}/>,note:"Find a missing angle.",run:()=>addEls([{id:uid(slide.id),kind:"triangle",...centre(750,700),model:{...triangleDefault},staged:true}]) },
+    { label:"Place value",icon:<Table2 size={16}/>,note:"Multiply or divide by powers of 10.",run:()=>addEls([{id:uid(slide.id),kind:"placeValue",...centre(1200,620),value:"4.07",power:2,fill:"filled",staged:true}]) },
     { label: "Number line", icon: <Table2 size={16} />, note: "A number line from 0 with jumps, one per click: repeated addition.", run: () => addEls([{ id: uid(slide.id), kind: "numberLine", ...centre(1500, 600), jumps: repeatedJumps(3, 12), fill: "filled", staged: true }]) },
     { label: "Bar model", icon: <BarChartHorizontal size={16} />, note: "Boxes in coloured parts, with braces for the parts and the total.", run: () => addEls([{ id: uid(slide.id), kind: "bar", ...centre(1200, 420), bar: { parts: [], rows: [{ name: "Red", units: 3 }, { name: "Blue", units: 2 }], sideBrace: { label: "total: 5 parts" } }, fill: "filled", size: 64 }]) },
     { label: "Board", icon: <Table2 size={16} />, run: () => addEls([{ id: uid(slide.id), kind: "board", ...centre(1000, 400), grid: { head: ["", ""], given: 1, rows: [["", ""], ["", ""], ["", ""]] }, fill: "filled", size: 46 }]) },
@@ -446,6 +531,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
       pinch.current = { d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, z0: zoom, u: unitAt((a.x + b.x) / 2, (a.y + b.y) / 2) };
       inking.current = null; showLive(null);
       const d = drag.current; drag.current = null; setMarquee(null); setGuides([]);
+      if (d?.mode === "move" && d.copyOnDrag) setSel(d.previous ?? []);
       if (d && d.mode !== "marquee" && d.moved) { deckRef.current = d.before; setDeck(d.before); }
       e.stopPropagation();
     }
@@ -527,27 +613,42 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
 
   const pressElement = (e: React.PointerEvent, el: DeckElement) => {
     e.stopPropagation();
-    if (editing === el.id) return;                               // clicks inside the box being typed into stay there
+    if (editing === el.id || e.button !== 0) return;
     e.preventDefault();
     stopEditing();
-    const additive = e.shiftKey || e.ctrlKey || e.metaKey;
-    let next = sel;
-    if (additive) next = selSet.has(el.id) ? sel.filter((x) => x !== el.id) : [...sel, el.id];
-    else if (!selSet.has(el.id)) next = [el.id];
+    if (painter) {
+      const styled = paintFormat(painter, el);
+      if (styled !== el) {
+        setEl(el.id, styled);
+        setSel([el.id]);
+        setPainter(null);
+      }
+      return;
+    }
+    const copyOnDrag = e.ctrlKey || e.metaKey;
+    const additive = e.shiftKey || copyOnDrag;
+    const next = additive ? toggleObject(slide.els, sel, el.id)
+      : selSet.has(el.id) ? [...selSet] : selectionIds(slide.els, [el.id]);
     setSel(next);
-    if (additive && !next.includes(el.id)) return;
-    const ids = new Set(next);
-    drag.current = { mode: "move", x0: e.clientX, y0: e.clientY, origs: slide.els.filter((x) => ids.has(x.id)), before: deck, moved: false };
+    if (!copyOnDrag && !next.includes(el.id)) return;
+    const ids = copyOnDrag ? (selSet.has(el.id) ? selSet : new Set(selectionIds(slide.els, [el.id]))) : new Set(next);
+    if (slide.els.some(item => ids.has(item.id) && item.positionLocked)) {
+      if (!additive && next.length === 1 && el.kind === "text") startEditing(el.id, false, e);
+      return;
+    }
+    drag.current = { mode: "move", copyOnDrag, previous: sel, selectId: !additive && next.length > 1 ? el.id : undefined, editId: el.kind === "text" && !additive && next.length === 1 && e.button === 0 ? el.id : undefined, x0: e.clientX, y0: e.clientY, origs: slide.els.filter((x) => ids.has(x.id)), before: deck, moved: false };
   };
-  const pressHandle = (e: React.PointerEvent, el: DeckElement, mode: Handle) => {
+  const pressHandle = (e: React.PointerEvent, el: Rect, mode: Handle) => {
     e.stopPropagation(); e.preventDefault();
-    drag.current = { mode, x0: e.clientX, y0: e.clientY, orig: el, before: deck, moved: false };
+    drag.current = { mode, x0: e.clientX, y0: e.clientY, orig: el, origs: chosen, before: deck, moved: false };
   };
   const pressCanvas = (e: React.PointerEvent) => {
     e.stopPropagation();
     stopEditing();
     const p = toCanvas(e);
-    const base = e.shiftKey ? sel : [];
+    if (e.button !== 0) return;
+    setPainter(null);
+    const base = e.shiftKey ? [...selSet] : [];
     setSel(base);
     drag.current = { mode: "marquee", cx: p.x, cy: p.y, base };
   };
@@ -563,23 +664,32 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
         setSel([...new Set([...d.base, ...hit])]);
         return;
       }
-      const dx = (e.clientX - d.x0) / scale, dy = (e.clientY - d.y0) / scale;
+      let dx = (e.clientX - d.x0) / scale, dy = (e.clientY - d.y0) / scale;
       if (!d.moved && Math.hypot(dx, dy) * scale < 3) return;
+      if (d.mode === "move" && d.copyOnDrag && !d.moved) {
+        const copies = copyObjects(d.origs, () => uid(slide.id));
+        d.origs = copies;
+        setSel(copies.map(el => el.id));
+        live(deck => mapSlide(deck, sl => ({ ...sl, els: [...sl.els, ...copies] })));
+      }
       d.moved = true;
       const free = e.altKey, thr = GUIDE_PX / scale;
       if (d.mode === "move") {
+        const lock = e.shiftKey ? (Math.abs(dx) >= Math.abs(dy) ? "y" : "x") : null;
+        if (lock === "y") dy = 0;
+        if (lock === "x") dx = 0;
         const box = unionBox(d.origs.map(bbox));
         const moved = { ...box, x: box.x + dx, y: box.y + dy };
         const s = free ? { dx: 0, dy: 0, guides: [] as Guide[] } : snapBox(moved, snapTargets(slide.els, new Set(d.origs.map((o) => o.id))), thr);
-        const gx = s.guides.some((g) => g.axis === "x") ? s.dx : free ? 0 : snap(moved.x, false) - moved.x;
-        const gy = s.guides.some((g) => g.axis === "y") ? s.dy : free ? 0 : snap(moved.y, false) - moved.y;
-        setGuides(s.guides);
+        const gx = lock === "x" ? 0 : s.guides.some((g) => g.axis === "x") ? s.dx : free ? 0 : snap(moved.x, false) - moved.x;
+        const gy = lock === "y" ? 0 : s.guides.some((g) => g.axis === "y") ? s.dy : free ? 0 : snap(moved.y, false) - moved.y;
+        setGuides(s.guides.filter(g => g.axis !== lock));
         const byId = new Map(d.origs.map((o) => [o.id, o]));
         live((x) => mapSlide(x, (sl) => ({ ...sl, els: sl.els.map((el) => { const o = byId.get(el.id); return o ? { ...el, x: Math.round(o.x + dx + gx), y: Math.round(o.y + dy + gy) } : el; }) })));
         return;
       }
       // resizing: snap whichever edges (or line end) are moving
-      const o = d.orig, t = snapTargets(slide.els, new Set([o.id]));
+      const o = d.orig, t = snapTargets(slide.els, new Set(d.origs.map(el => el.id)));
       const g: Guide[] = [];
       const sx = (v: number) => { if (free) return Math.round(v); const r = snapEdge(v, t.xs, thr); if (r.at !== null) { g.push({ axis: "x", at: r.at }); return r.v; } return snap(v, false); };
       const sy = (v: number) => { if (free) return Math.round(v); const r = snapEdge(v, t.ys, thr); if (r.at !== null) { g.push({ axis: "y", at: r.at }); return r.v; } return snap(v, false); };
@@ -593,39 +703,82 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
         if (m.includes("e")) R = Math.max(sx(R + dx), L + min);
         if (m === "n" || m === "ne" || m === "nw") T = Math.min(sy(T + dy), B - min);
         if (m === "s" || m === "se" || m === "sw") B = Math.max(sy(B + dy), T + min);
-        if (o.kind === "image" && m.length === 2 && !e.shiftKey) {          // a picture keeps its shape from a corner (Shift to stretch)
-          const k = Math.max((R - L) / o.w, (B - T) / o.h);
-          const W = Math.round(o.w * k), H = Math.round(o.h * k);
+        const keepRatio = d.origs.length > 1 || d.origs[0].kind === "image";
+        if (m.length === 2 && o.w && o.h && keepRatio !== e.shiftKey) {
+          const { w: W, h: H } = proportionalSize(o, R - L, B - T);
           if (m.includes("w")) L = R - W; else R = L + W;
           if (m.includes("n")) T = B - H; else B = T + H;
         }
+        const visibleGuides = g.filter(line => (line.axis === "x" ? [L, R] : [T, B]).includes(line.at));
+        setGuides(visibleGuides);
+        if (d.origs.length > 1) {
+          const scaled = resizeSelection(d.origs, o, { x: L, y: T, w: R - L, h: B - T });
+          const updates = new Map(scaled.map(el => [el.id, el]));
+          live(deck => mapSlide(deck, sl => ({ ...sl, els: sl.els.map(el => updates.get(el.id) ?? el) })));
+          return;
+        }
         patch = { x: L, y: T, w: R - L, h: B - T };
       }
-      setGuides(g);
-      live((x) => patchEl(x, o.id, patch));
+      if (d.mode === "p1" || d.mode === "p2") setGuides(g);
+      live((x) => patchEl(x, d.origs[0].id, patch));
     };
     const up = () => {
       const d = drag.current; drag.current = null;
       setGuides([]); setMarquee(null);
       if (d && d.mode !== "marquee" && d.moved) record(d.before);
+      else if (d?.mode === "move" && d.selectId) setSel([d.selectId]);
+      else if (d?.mode === "move" && d.editId) startEditing(d.editId, false, { clientX: d.x0, clientY: d.y0 });
     };
+    const cancel = () => {
+      const d = drag.current;
+      if (!d) return;
+      drag.current = null;
+      setMarquee(null); setGuides([]);
+      if (d.mode === "move" && d.copyOnDrag) setSel(d.previous ?? []);
+      if (d.mode === "marquee") setSel(d.base);
+      else if (d.moved) { deckRef.current = d.before; setDeck(d.before); }
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && drag.current) { e.preventDefault(); e.stopImmediatePropagation(); cancel(); }
+    };
+    window.addEventListener("keydown", escape, true);
+    window.addEventListener("pointercancel", cancel);
+    window.addEventListener("blur", cancel);
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
-    return () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+    return () => {
+      window.removeEventListener("keydown", escape, true);
+      window.removeEventListener("pointercancel", cancel);
+      window.removeEventListener("blur", cancel);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+    };
   });   // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: re-bound every render so it always sees the current slide and scale
 
   // ── keys ──
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest("input,textarea,select,[contenteditable],math-field")) return;
-      if (question || equation || generator || keys || lessonMap) return;
+      if (pickingRepresentation || question || equation || generator || keys || lessonMap || context) return;
       const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
+      if (e.key === "Escape" && painter) { setPainter(null); return; }
+      if (mod && one?.kind === "text" && (k === "b" || k === "i" || k === "u")) {
+        e.preventDefault(); toggleMark(k === "b" ? "bold" : k === "i" ? "italic" : "underline"); return;
+      }
       if (mod && k === "z") { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
       if (mod && k === "y") { e.preventDefault(); redo(); return; }
       if (e.key === "?" && !mod) { e.preventDefault(); setKeys(true); return; }
       if (e.key === "\\" && !mod) { e.preventDefault(); const show = !(leftOpen || rightOpen); setLeftOpen(show); setRightOpen(show); return; }
       if (mod && k === "a") { e.preventDefault(); setSel(slide.els.map((x) => x.id)); return; }
       if (chosen.length) {
+        if (e.key === "ContextMenu" || (e.shiftKey && e.key === "F10")) {
+          e.preventDefault();
+          const r = canvasRef.current?.getBoundingClientRect();
+          const box = unionBox(chosen.map(bbox));
+          setContext({ x: (r?.left ?? 0) + box.x * scale, y: (r?.top ?? 0) + box.y * scale });
+          return;
+        }
+        if (mod && k === "g") { e.preventDefault(); if (e.shiftKey) ungroupSelection(); else groupSelection(); return; }
         if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); deleteSel(); }
         else if (mod && k === "d") { e.preventDefault(); duplicateSel(); }
         else if (mod && k === "c") { e.preventDefault(); copy({ els: chosen }); }
@@ -633,6 +786,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
         else if (e.key === "Enter" && one?.kind === "text") { e.preventDefault(); startEditing(one.id); }
         else if (e.key.startsWith("Arrow")) {
           e.preventDefault();
+          if (locked) return;
           const step = e.shiftKey ? 1 : SNAP;
           const dx = e.key === "ArrowLeft" ? -step : e.key === "ArrowRight" ? step : 0, dy = e.key === "ArrowUp" ? -step : e.key === "ArrowDown" ? step : 0;
           setSlide((s) => ({ ...s, els: s.els.map((el) => (selSet.has(el.id) ? { ...el, x: el.x + dx, y: el.y + dy } : el)) }));
@@ -658,18 +812,22 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     return () => window.removeEventListener("paste", h);
   });   // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: re-bound every render so it always sees the current slide
 
-  const handles = (el: DeckElement) => {
-    const pts = el.kind === "line"
+  const handles = (el: Rect) => {
+    const pts = one?.kind === "line"
       ? [["p1", el.x, el.y], ["p2", el.x + el.w, el.y + el.h]] as const
       : ([["nw", 0, 0], ["n", 0.5, 0], ["ne", 1, 0], ["e", 1, 0.5], ["se", 1, 1], ["s", 0.5, 1], ["sw", 0, 1], ["w", 0, 0.5]] as const).map(([m, fx, fy]) => [m, el.x + el.w * fx, el.y + el.h * fy] as const);
-    const r = 8 / scale;
-    return pts.map(([m, x, y]) => (
-      <div key={m} onPointerDown={(e) => pressHandle(e, el, m)}
-        style={{ position: "absolute", left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: 999, background: "white", border: `${2 / scale}px solid #2563eb`, cursor: m === "p1" || m === "p2" ? "crosshair" : `${m}-resize`, zIndex: 10 }} />
+    const r = 11 / scale;
+    return pts.filter(([m]) => m.startsWith("p") || (el.w || !/[ew]/.test(m)) && (el.h || !/[ns]/.test(m)))
+      .map(([m, x, y]) => (
+      <div key={m} data-resize={m} onPointerDown={e => pressHandle(e, el, m)}
+        style={{ position: "absolute", left: x - r, top: y - r, width: r * 2, height: r * 2, display: "grid", placeItems: "center",
+          cursor: m.startsWith("p") ? "crosshair" : `${m}-resize`, touchAction: "none", zIndex: 10 }}>
+        <div style={{ width: 10 / scale, height: 10 / scale, borderRadius: 3 / scale, background: "white", border: `${1.5 / scale}px solid #2563eb` }} />
+      </div>
     ));
   };
 
-  const hist = { canUndo: past.current.length > 0, canRedo: future.current.length > 0 };
+  const hist = { canUndo: past.current.length > 0 || !!editStart.current && editStart.current !== deck, canRedo: future.current.length > 0 };
   const group = chosen.length > 1 ? unionBox(chosen.map(bbox)) : null;
 
   const present = () => { stopEditing(); onPresent(deckRef.current, si); };
@@ -677,14 +835,12 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   /** The layouts a new slide can start from, grouped by kind (New slide in the toolbar, Add slide under the strip). */
   const slideLayouts = (close: () => void, pick: (l: (typeof LAYOUTS)[number]) => void = (l) => addSlide(l.make(uid("slide"))), withExtras = true) => (
     <>
-      <div><MenuHeading colour="#1e3a8a">Questions</MenuHeading>{LAYOUTS.filter((l) => l.group === "Questions").map((l) => <MenuItem key={l.key} label={l.label} note={l.use} onClick={() => { close(); pick(l); }} />)}</div>
-      {(Object.keys(FAMILY_STYLE) as DeckFamily[]).filter((f) => LAYOUTS.some((l) => !l.group && l.family === f)).map((f) => (
-        <div key={f}><MenuHeading colour={FAMILY_STYLE[f].colour}>{FAMILY_STYLE[f].label}</MenuHeading>
-          {LAYOUTS.filter((l) => !l.group && l.family === f).map((l) => <MenuItem key={l.key} label={l.label} note={l.use} onClick={() => { close(); pick(l); }} />)}</div>
-      ))}
+      {withExtras && <MenuItem icon={<LayoutGrid size={14}/>} label="Representations" note="Browse diagrams and saved presets" onClick={()=>{close();setPickingRepresentation(true);}}/>}
+      <LayoutChooser pick={(layout) => { close(); pick(layout); }}
+        templates={withExtras ? loadTemplates() : []}
+        insert={slide => { close(); addSlide(reIdSlide(slide)); }}
+        remove={name => { removeTemplate(name); close(); }} />
       {withExtras && <>
-        {loadTemplates().length > 0 && <div><MenuHeading colour="#475569">My templates</MenuHeading>{loadTemplates().map((t) => <MenuItem key={t.name} label={t.name} note="A slide you saved." onClick={() => { close(); addSlide(reIdSlide(t.slide)); }} />)}
-          <MenuItem danger label="Remove a template…" onClick={() => { close(); const name = window.prompt(`Remove which template?\n${loadTemplates().map((t) => t.name).join(", ")}`); if (name) removeTemplate(name.trim()); }} /></div>}
         <MenuDivider /><MenuItem icon={<ClipboardPaste size={14} />} label="Paste a copied slide" onClick={() => { close(); paste(); }} />
       </>}
     </>
@@ -698,7 +854,17 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const sizeField = (value: number, onChange: (n: number) => void) => (
     <div className="flex h-9 shrink-0 items-center rounded-lg border border-slate-300" title="Text size">
       <button className="h-full rounded-l-lg px-1.5 text-slate-600 hover:bg-slate-100" aria-label="Smaller" onClick={() => onChange(Math.max(12, value - sizeStep(value)))}><Minus size={14} /></button>
-      <input type="number" aria-label="Size" value={Math.round(value)} min={12} onChange={(e) => { const n = Number(e.target.value); if (Number.isFinite(n) && n > 0) onChange(n); }}
+      <input key={Math.round(value)} type="number" aria-label="Size" defaultValue={Math.round(value)} min={12}
+        onFocus={e => e.target.select()}
+        onKeyDown={e => {
+          if (e.key === "Escape") e.currentTarget.value = String(Math.round(value));
+          if (e.key === "Enter" || e.key === "Escape") e.currentTarget.blur();
+        }}
+        onBlur={e => {
+          const n = e.target.valueAsNumber;
+          if (Number.isFinite(n) && n >= 12 && n !== Math.round(value)) onChange(n);
+          else e.target.value = String(Math.round(value));
+        }}
         className={`h-full w-11 border-x border-slate-200 text-center text-sm tabular-nums focus:outline-none ${value < MIN_TEXT ? "text-amber-700" : "text-slate-800"}`} />
       <button className="h-full rounded-r-lg px-1.5 text-slate-600 hover:bg-slate-100" aria-label="Bigger" onClick={() => onChange(value + sizeStep(value))}><Plus size={14} /></button>
     </div>
@@ -712,7 +878,14 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   const sizeNow = sized2 ? (answerMode
     ? (sized2.answerFixed || shownAnswerSize === undefined ? sized2.answerSize ?? DEFAULT_SIZE[sized2.kind] ?? 46 : shownAnswerSize)
     : (sized2.fixed || shownSize === undefined ? sized2.size ?? DEFAULT_SIZE[sized2.kind] ?? 46 : shownSize)) : 0;
-  const setSize = (n: number) => { if (sized2) setEl(sized2.id, (answerMode ? { answerSize: n, answerFixed: true } : sized2.kind === "bar" ? { size: n } : { size: n, fixed: true }) as Partial<DeckElement>); };
+  const setSize = (n: number) => {
+    if (one?.kind === "text") {
+      const patch = formatText(one, textRange, { size: n });
+      setEl(one.id, { ...patch, fixed: true });
+      if (editingEl) restoreSelection(textRange);
+      return;
+    }
+    if (sized2) setEl(sized2.id, (answerMode ? { answerSize: n, answerFixed: true } : sized2.kind === "bar" ? { size: n } : { size: n, fixed: true }) as Partial<DeckElement>); };
   // Turning Auto off keeps the size on screen: the number that was shown becomes the hand-set size, so nothing jumps and the box and the number agree.
   const toggleAuto = () => {
     if (!sized2) return;
@@ -729,7 +902,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   );
   const sizeControl = sized && (
     <>
-      {sizeField(sizeNow, setSize)}
+      {sizeField(textRange.start !== textRange.end ? activeStyle.size ?? sizeNow : sizeNow, setSize)}
       {sized.kind !== "bar" && <button className={`${toolBtn} ${iconOn(!isFixed)}`} title="Auto: fit the text to its box. Pressing bigger or smaller (or typing a size) sets it by hand instead." aria-pressed={!isFixed}
         onClick={toggleAuto}>Auto</button>}
     </>
@@ -744,13 +917,19 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     <Menu bare button="File" title="Export, import, reset">
       {(close) => (
         <>
+          <div className="p-1">
+            <input value={deck.title} onChange={(e) => apply((d) => ({ ...d, title: e.target.value }))} size={Math.max(8, Math.min(32, deck.title.length + 1))}
+            className="w-full min-w-0 rounded-md px-1.5 text-base font-semibold text-slate-900 hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" aria-label="Deck title" />
+            <div className="mt-1 px-1.5 text-xs text-slate-500">{status || "Changes save on this device"}</div>
+          </div>
+          <MenuDivider />
           <MenuItem icon={<Download size={14} />} label="Export this deck" note="Download it as a file." onClick={() => { close(); exportDeck(); }} />
           <MenuItem icon={<Upload size={14} />} label="Import slides" note="Add the slides from a deck file." onClick={() => { close(); importRef.current?.click(); }} />
           <MenuDivider />
           <MenuItem icon={<Globe size={14} />} label={published ? "Publish again" : "Publish this deck"} note={published ? `Published ${new Date(published.publishedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}. Replaces it with this version.` : "A read-only copy for everyone to play, listed on the Decks tab."} onClick={() => { close(); void publish(); }} />
           {published && <MenuItem icon={<Globe size={14} />} label="Unpublish" note="Takes the published copy down. This working copy stays." onClick={() => { close(); if (window.confirm("Take the published copy of this deck down? Anyone with the link will lose it.")) void unpublish(); }} />}
           <MenuDivider />
-          <MenuItem icon={<FileText size={14} />} label="Worksheets…" note="Print the worksheets pinned to this lesson, and their answer sheets." onClick={() => { close(); setSheetsOpen(true); }} />
+          <MenuItem icon={<FileText size={14} />} label="Worksheets…" note="Print pinned activities or open linked worksheets." onClick={() => { close(); setSheetsOpen(true); }} />
           <MenuItem icon={<Printer size={14} />} label="Print slides…" note="Key points or every slide, 1, 2, 4 or 8 to an A4 sheet, to stick into books." onClick={() => { close(); setPrintSlidesOpen(true); }} />
           <MenuItem icon={<RefreshCw size={14} />} label="Check for changes" note="Look in the shared copy for edits made on another device or by Claude." onClick={() => { close(); void checkForUpdates(); }} />
           <MenuItem icon={<History size={14} />} label="Version history…" note="Go back to an earlier version of this deck." onClick={() => { close(); setVersionsOpen(true); }} />
@@ -763,24 +942,8 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
       )}
     </Menu>
   );
-  const menuView = (
-    <Menu bare button="View">
-      {(close) => (
-        <>
-          <MenuItem label="Slide list" checked={leftOpen} onClick={() => { close(); setLeftOpen(!leftOpen); }} />
-          <MenuItem label="Properties" checked={rightOpen} onClick={() => { close(); setRightOpen(!rightOpen); }} />
-          <MenuItem label="Hide both panels" shortcut={"\\"} checked={!leftOpen && !rightOpen} onClick={() => { close(); const show = !leftOpen && !rightOpen; setLeftOpen(show); setRightOpen(show); }} />
-          <MenuDivider />
-          <MenuItem label="Slide list as pictures" checked={stripView === "thumbs"} onClick={() => { close(); setStripView("thumbs"); setLeftOpen(true); }} />
-          <MenuItem label="Slide list as a compact list" checked={stripView === "list"} onClick={() => { close(); setStripView("list"); setLeftOpen(true); }} />
-          <MenuDivider />
-          <MenuItem icon={<Keyboard size={14} />} label="Keyboard shortcuts" shortcut="?" onClick={() => { close(); setKeys(true); }} />
-        </>
-      )}
-    </Menu>
-  );
   const menuSlide = (
-    <Menu label="Slide" title="Duplicate, copy, move or delete this slide" button={<><LayoutGrid size={16} /><span className="hidden lg:inline">Slide</span></>}>
+    <Menu label="Slide" title="Duplicate, copy, move or delete this slide" button={<><LayoutGrid size={16} /></>}>
       {(close) => (
         <>
           <MenuItem icon={<Copy size={14} />} label="Duplicate slide" onClick={() => { close(); duplicateAt(si); }} />
@@ -801,7 +964,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
     </Menu>
   );
   const menuLayout = (
-    <Menu label="Layout" title="Change this slide to another layout, keeping what is on it" button={<><LayoutGrid size={16} />Layout</>}>
+    <Menu panel label="Layout" title="Change this slide to another layout, keeping what is on it" button={<><LayoutGrid size={16} />Layout</>}>
       {(close) => slideLayouts(close, (l) => { stopEditing(); setSlide((cur) => applyLayout(cur, l.make(cur.id))); setSel([]); }, false)}
     </Menu>
   );
@@ -817,38 +980,107 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   );
 
   const hint = (text: string) => <span className="max-w-[16rem] px-1 text-xs leading-tight text-slate-500">{text}</span>;
-  const textBtn = (label: string, icon: ReactNode, onClick: () => void, extra = "", title?: string) => <button className={`${toolBtn} ${extra}`} onClick={onClick} title={title ?? label}>{icon}<span className="hidden lg:inline">{label}</span></button>;
+  const textBtn = (label: string, icon: ReactNode, onClick: () => void, extra = "", title?: string) => <button className={`${toolBtn} ${extra}`} onClick={onClick} title={title ?? label}>{icon}<span className="sr-only">{label}</span></button>;
+
+  const none = chosen.length === 0;
+  const frame = one ?? group;
+  const positionFields = frame && (
+    <div className="grid grid-cols-2 gap-2" key={chosen.map(el => el.id).join(",")}>
+      {([["x", "X"], ["y", "Y"], ["w", "Width"], ["h", "Height"]] as const).map(([key, label]) => (
+        <PositionField disabled={locked || !!group && (key === "w" || key === "h") && !frame[key]} key={key} label={label} value={frame[key]}
+          min={(key === "w" || key === "h") && one?.kind !== "line" ? 1 : undefined}
+          commit={value => {
+            if (one) setEl(one.id, { [key]: value });
+            else {
+              const resized = resizeSelection(chosen, frame, { ...frame, [key]: value });
+              const updates = new Map(resized.map(el => [el.id, el]));
+              setSlide(sl => ({ ...sl, els: sl.els.map(el => updates.get(el.id) ?? el) }));
+            }
+          }} />
+      ))}
+    </div>
+  );
+  const objectActions = <>
+    <button className={toolBtn} aria-label="Group" title="Group (Ctrl+G)" disabled={!canGroup} onClick={groupSelection}><Link2 size={17} /></button>
+    <button className={toolBtn} aria-label="Ungroup" title="Ungroup (Ctrl+Shift+G)" disabled={!canUngroup} onClick={ungroupSelection}><Unlink size={17} /></button>
+    <button className={`${toolBtn} ${iconOn(locked)}`} disabled={none} aria-pressed={locked} aria-label={locked ? "Unlock position" : "Lock position"} title={locked ? "Unlock position" : "Lock position"} onClick={toggleLock}>
+      {locked ? <Lock size={16} /> : <Unlock size={16} />}
+    </button>
+  </>;
+  const alignment = <>
+    {group && <select className="h-8 rounded-md border border-slate-200 bg-white px-1 text-xs text-slate-700"
+      aria-label="Align relative to" value={toSlide ? "slide" : "selection"} onChange={e => setToSlide(e.target.value === "slide")}>
+      <option value="selection">Selection</option><option value="slide">Slide</option>
+    </select>}
+    {([["left", AlignStartVertical], ["centre", AlignCenterVertical], ["right", AlignEndVertical],
+      ["top", AlignStartHorizontal], ["middle", AlignCenterHorizontal], ["bottom", AlignEndHorizontal]] as const)
+      .map(([how, Icon]) => <button key={how} className={toolBtn} disabled={none || locked} aria-label={`Align ${how}`}
+        title={`Align ${how}`} onClick={() => doAlign(how)}><Icon size={17} /></button>)}
+    {chosen.length >= 3 && !locked && <>
+      <BarDivider />
+      {textBtn("Space evenly across", <AlignHorizontalDistributeCenter size={17} />, () => doDistribute("x"))}
+      {textBtn("Space evenly down", <AlignVerticalDistributeCenter size={17} />, () => doDistribute("y"))}
+    </>}
+  </>;
 
   // ── Home: the selection's own formatting, in labelled groups ──
   const formatGroups = (() => {
-    if (chosen.length > 1) return <RibbonGroup label="Selection"><span className="whitespace-nowrap px-1 text-sm font-semibold text-slate-700">{chosen.length} selected</span>{hint("Line them up on the Arrange tab.")}</RibbonGroup>;
-    if (!one) return <RibbonGroup label="Format">{hint("Click something on the slide to change its text size, colour and more.")}</RibbonGroup>;
+    if (group) return <RibbonGroup label="Align">{alignment}</RibbonGroup>;
+    if (!one) return <RibbonGroup label="Insert">
+      {textBtn("Text box", <Type size={17} />, addText)}
+      {textBtn("Image", <ImageIcon size={17} />, () => fileRef.current?.click())}
+    </RibbonGroup>;
     const kindBadge = <span className="mr-1 hidden whitespace-nowrap rounded-md bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-600 xl:inline">{KIND_NAME[one.kind] ?? one.kind}</span>;
     return (
       <>
-        {sized && <RibbonGroup label="Font">{kindBadge}{answerToggle}{sizeControl}
+        {sized && <RibbonGroup label="Font">{one.kind !== "text" && kindBadge}{answerToggle}
+          {one.kind === "text" && <select className="h-8 w-24 rounded-md border border-slate-200 px-1 text-sm" aria-label="Font"
+            value={one.font ?? ""} onChange={e => { setEl(one.id, { font: e.target.value || undefined }); if (editingEl) restoreSelection(textRange); }}>
+            <option value="">Default</option>
+            {["Arial", "Georgia", "Verdana", "Trebuchet MS", "Times New Roman", "Courier New"].map(font =>
+              <option key={font} style={{ fontFamily: font }}>{font}</option>)}
+          </select>}
+          {sizeControl}
           {one.kind === "text" && <>
-            <button className={`${toolBtn} ${iconOn(!!one.bold)}`} title="Bold" aria-label="Bold" aria-pressed={!!one.bold} onClick={() => setEl(one.id, { bold: !one.bold })}><Bold size={16} /></button>
-            {colourMenu("Text colour", one.colour ?? INK, (colour) => setEl(one.id, { colour: colour ?? INK }))}
+            {([["bold", "Bold", Bold, "B"], ["italic", "Italic", Italic, "I"], ["underline", "Underline", Underline, "U"]] as const).map(([key, label, Icon, shortcut]) =>
+              <button key={key} className={`${toolBtn} ${iconOn(!!activeStyle[key])}`} title={`${label} (Ctrl+${shortcut})`}
+                aria-label={label} aria-pressed={!!activeStyle[key]} onMouseDown={e => e.preventDefault()} onClick={() => toggleMark(key)}>
+                <Icon size={16} />
+              </button>)}
+            {colourMenu("Text colour", activeStyle.colour ?? INK, (colour) => format({ colour: colour ?? INK }))}
           </>}
           {one.kind === "maths" && colourMenu("Colour", one.colour ?? INK, (colour) => setEl(one.id, { colour: colour ?? INK }))}
         </RibbonGroup>}
         {(one.kind === "text" || one.kind === "maths") && <RibbonGroup label="Paragraph">
           {alignButtons(one.align ?? (one.kind === "maths" ? "center" : "left"), (a) => setEl(one.id, { align: a }))}
+          {one.kind === "text" && <>
+            <button className={toolBtn} title="Bullets" aria-label="Bullets" onMouseDown={e => e.preventDefault()} onClick={() => {
+              const patch = toggleBullets(one, textRange);
+              setEl(one.id, patch);
+              if (editingEl) {
+                const end = Math.max(0, textRange.end + patch.text.length - one.text.length);
+                restoreSelection({ start: Math.min(textRange.start, end), end });
+              }
+            }}><List size={17} /></button>
+            <select className="h-8 rounded-md border border-slate-200 px-1 text-xs" title="Line spacing" aria-label="Line spacing"
+              value={one.spacing ?? 1.25} onChange={e => { setEl(one.id, { spacing: Number(e.target.value) }); if (editingEl) restoreSelection(textRange); }}>
+              {[1, 1.15, 1.25, 1.5, 2].map(n => <option key={n} value={n}>{n}×</option>)}
+            </select>
+          </>}
           {one.kind === "text" && <button className={`${toolBtn} ${iconOn(!!one.middle)}`} title="Centre the text vertically in its box" aria-pressed={!!one.middle} onClick={() => setEl(one.id, { middle: !one.middle })}>Middle</button>}
         </RibbonGroup>}
         {one.kind === "text" && <RibbonGroup label="Text">
-          {textBtn("Type", <Type size={16} />, () => startEditing(one.id), "", "Type on the slide")}
+          {!editing && textBtn("Type", <Type size={16} />, () => startEditing(one.id), "", "Type on the slide")}
           {textBtn("Equation", <Sigma size={16} />, () => setEquation({ mode: "insert", latex: "" }), "", "Insert an equation into the text")}
-          <Menu wide label="Edit text" title="The text in a box, with any maths errors" button={<><FileText size={16} /><span className="hidden lg:inline">Edit text</span></>}>
+          {!editing && <Menu wide label="Edit text" title="The text in a box, with any maths errors" button={<><FileText size={16} /></>}>
             {() => (
               <div className="p-2">
-                <textarea value={one.text} rows={5} onChange={(e) => setEl(one.id, { text: e.target.value })} className={`${input} ${inlineErrors(one.text).length ? "border-red-400" : ""}`} aria-label="Text" />
+                <textarea value={one.text} rows={5} onChange={(e) => setEl(one.id, changeText(one, e.target.value, e.target.selectionStart))} className={`${input} ${inlineErrors(one.text).length ? "border-red-400" : ""}`} aria-label="Text" />
                 {inlineErrors(one.text).map((er, i) => <div key={i} className="text-xs text-red-600">{er}</div>)}
                 {one.size < MIN_TEXT && <div className="mt-1 text-xs text-amber-700">Smaller than {MIN_TEXT}: hard to read from the back of the room.</div>}
               </div>
             )}
-          </Menu>
+          </Menu>}
         </RibbonGroup>}
         {one.kind === "maths" && <RibbonGroup label="Equation">{textBtn("Edit", <Sigma size={16} />, () => setEquation({ mode: "edit", id: one.id, latex: one.latex }), "", "Edit the equation")}</RibbonGroup>}
         {one.kind === "shape" && <>
@@ -867,15 +1099,15 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
         {(one.kind === "questions" || one.kind === "practice" || one.kind === "grid" || one.kind === "depth" || one.kind === "generator" || one.kind === "worksheet") && <RibbonGroup label="Questions">
           {(one.kind === "questions" || one.kind === "practice" || one.kind === "grid") && textBtn("Edit questions", <Pencil size={16} />, () => { void openQuestions(one); })}
           {one.kind === "depth" && <>{textBtn("Edit card", <Pencil size={16} />, () => { void openQuestions(one); })}{textBtn("Change card", <Replace size={16} />, () => setDepthSwap(one.id))}</>}
-          {(one.kind === "generator" || one.kind === "worksheet") && textBtn("Configure", <Dices size={16} />, () => { stopEditing(); one.kind === "worksheet" && one.authored ? void openQuestions(one) : setGenerator(one); })}
-          {(one.kind === "generator" || one.kind === "worksheet") && <Menu panel label="Generator settings" title="Level, count, columns and more" button={<><Dices size={16} /><span className="hidden lg:inline">Settings</span></>}>
-            {() => <div className="p-2"><GeneratorProps el={one} onConfigure={() => { stopEditing(); one.kind === "worksheet" && one.authored ? void openQuestions(one) : setGenerator(one); }} />{one.kind === "worksheet" && <SheetProps el={one} set={(pt) => setEl(one.id, pt)} canPin={pinnedSheets(deck).length < MAX_PINNED} />}</div>}
+          {(one.kind === "generator" || one.kind === "worksheet") && textBtn(one.kind === "worksheet" && one.authored ? "Edit questions" : "Edit generator", <Pencil size={16} />, () => { stopEditing(); one.kind === "worksheet" && one.authored ? void openQuestions(one) : setGenerator(one); })}
+          {one.kind === "worksheet" && <Menu panel label="Worksheet settings" title="Worksheet and print settings" button={<><BookOpen size={16} /><span className="hidden lg:inline">Worksheet</span></>}>
+            {() => <div className="p-2"><SheetProps el={one} set={(pt) => setEl(one.id, pt)} canPin={pinnedSheets(deck).length < MAX_PINNED} /></div>}
           </Menu>}
           {one.kind === "grid" && <Num label="Columns" value={one.cols} min={1} onChange={(cols) => setEl(one.id, { cols: Math.max(1, Math.min(4, cols)) })} />}
           {(one.kind === "grid" || one.kind === "worksheet") && (["left", "center"] as const).map((al) => <button key={al} className={`${toolBtn} ${iconOn((one.align ?? "left") === al)}`} aria-pressed={(one.align ?? "left") === al} title={`Questions ${al === "left" ? "at the left of" : "centred in"} their cells`} onClick={() => setEl(one.id, { align: al === "left" ? undefined : al })}>{al === "left" ? <AlignLeft size={16} /> : <AlignCenter size={16} />}</button>)}
         </RibbonGroup>}
-        {(one.kind === "board" || one.kind === "ratioTable" || one.kind === "numberGrid" || one.kind === "venn" || one.kind === "factorTree" || one.kind === "areaModel" || one.kind === "numberLine" || one.kind === "bar") && <RibbonGroup label={KIND_NAME[one.kind] ?? one.kind}>
-          <Menu panel label="Edit table" title="The cells, headings and options" button={<><Table2 size={16} /><span className="hidden lg:inline">{one.kind === "bar" ? "Edit bar model" : one.kind === "numberGrid" ? "Grid options" : one.kind === "venn" ? "Venn options" : one.kind === "factorTree" ? "Tree options" : one.kind === "areaModel" ? "Area model options" : one.kind === "numberLine" ? "Number line options" : "Edit table"}</span></>}>
+        {(one.kind === "board" || one.kind === "ratioTable" || one.kind === "numberGrid" || one.kind === "venn" || one.kind === "factorTree" || one.kind === "areaModel" || one.kind==="quadratic" || one.kind==="axes" || one.kind==="region" || one.kind==="triangle" || one.kind==="placeValue" || one.kind === "numberLine" || one.kind === "bar") && <RibbonGroup label={KIND_NAME[one.kind] ?? one.kind}>
+          <Menu panel label="Edit table" title="The cells, headings and options" button={<><Table2 size={16} /><span className="hidden lg:inline">{one.kind==="quadratic"?"Graph options":(one.kind==="axes"||one.kind==="region")?"Graph options":one.kind==="triangle"?"Triangle options":one.kind === "bar" ? "Edit bar model" : one.kind === "numberGrid" ? "Grid options" : one.kind === "venn" ? "Venn options" : one.kind === "factorTree" ? "Tree options" : one.kind === "areaModel" ? "Area model options" : one.kind === "numberLine" ? "Number line options" : "Edit table"}</span></>}>
             {() => <div className="p-2">
               {one.kind === "board" && <BoardProps el={one} set={(pt) => setEl(one.id, pt)} />}
               {one.kind === "ratioTable" && <RatioTableProps el={one} set={(pt) => setEl(one.id, pt)} />}
@@ -883,6 +1115,11 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
               {one.kind === "venn" && <VennProps el={one} set={(pt) => setEl(one.id, pt)} />}
               {one.kind === "factorTree" && <FactorTreeProps el={one} set={(pt) => setEl(one.id, pt)} />}
               {one.kind === "areaModel" && <AreaModelProps el={one} set={(pt) => setEl(one.id, pt)} />}
+              {one.kind==="quadratic" && <QuadraticProps el={one} set={pt=>setEl(one.id,pt)}/>}
+              {one.kind==="axes" && <LineControls line={one.line} change={line=>setEl(one.id,{line})}/>}
+              {one.kind==="region" && <RegionProps el={one} set={pt=>setEl(one.id,pt)}/>}
+              {one.kind==="triangle" && <TriangleProps el={one} set={pt=>setEl(one.id,pt)}/>}
+              {one.kind==="placeValue" && <PlaceProps el={one} set={pt=>setEl(one.id,pt)}/>}
               {one.kind === "numberLine" && <NumberLineProps el={one} set={(pt) => setEl(one.id, pt)} />}
               {one.kind === "bar" && <BarProps el={one} set={(pt) => setEl(one.id, pt)} />}
             </div>}
@@ -894,42 +1131,95 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   })();
 
   const setTimerMinutes = (m: number) => setSlide((sl) => { const { timer: _t, ...rest } = sl; void _t; return m ? { ...rest, timer: { minutes: m, ...(sl.timer?.auto === false ? { auto: false } : {}) } } : rest; });
-  const none = chosen.length === 0;
 
   const ribbonBody = ribbonTab === "home" ? (
     <>
-      <RibbonGroup label="Undo"><button className={toolBtn} onClick={undo} disabled={!hist.canUndo} title="Undo (Ctrl+Z)" aria-label="Undo"><Undo2 size={16} /></button>
-        <button className={toolBtn} onClick={redo} disabled={!hist.canRedo} title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><Redo2 size={16} /></button></RibbonGroup>
-      <RibbonGroup label="Slides">
-        <Menu wide title="Add a slide after this one" button={<><Plus size={16} />New slide</>}>{(close) => slideLayouts(close)}</Menu>
+      <RibbonGroup label="Undo"><button className={toolBtn} onClick={finishUndo} disabled={!hist.canUndo} title="Undo (Ctrl+Z)" aria-label="Undo"><Undo2 size={16} /></button>
+        <button className={toolBtn} onClick={finishRedo} disabled={!hist.canRedo} title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><Redo2 size={16} /></button></RibbonGroup>
+      {(group || editing) && formatGroups}
+      {editing && <RibbonGroup label="Finish editing">
+        <button className="rounded-lg bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-800 hover:bg-blue-100" title="Finish editing (Esc)" onClick={stopEditing}>Done</button>
+      </RibbonGroup>}
+      {!editing && <RibbonGroup label="Slides">
+        <Menu panel label="New slide" title="New slide" button={<Plus size={18} />}>{(close) => slideLayouts(close)}</Menu>
         {menuSlide}
         <button className={toolBtn} onClick={() => goSlide(si - 1)} disabled={si === 0} title="Previous slide (Page Up)" aria-label="Previous slide"><ChevronLeft size={16} /></button>
         <span className="whitespace-nowrap px-0.5 text-sm tabular-nums text-slate-600">{si + 1} / {deck.slides.length}</span>
         <button className={toolBtn} onClick={() => goSlide(si + 1)} disabled={si === deck.slides.length - 1} title="Next slide (Page Down)" aria-label="Next slide"><ChevronRight size={16} /></button>
-      </RibbonGroup>
-      <RibbonGroup label="Edit">
+      </RibbonGroup>}
+      {!editing && <RibbonGroup label="Edit">
         <button className={toolBtn} onClick={() => copy({ els: chosen })} disabled={none} title="Copy (Ctrl+C)" aria-label="Copy"><Clipboard size={16} /></button>
         <button className={toolBtn} onClick={paste} title="Paste (Ctrl+V)" aria-label="Paste"><ClipboardPaste size={16} /></button>
         <button className={toolBtn} onClick={duplicateSel} disabled={none} title="Duplicate (Ctrl+D)" aria-label="Duplicate"><Copy size={16} /></button>
         <button className={`${toolBtn} hover:text-red-700`} onClick={deleteSel} disabled={none} title="Delete (Del)" aria-label="Delete"><Trash2 size={16} /></button>
+        {(painter || one?.kind === "text" || one?.kind === "shape" || one?.kind === "line") &&
+          <button className={`${toolBtn} ${iconOn(!!painter)}`} title="Copy formatting to another object of the same type (Esc to cancel)"
+            aria-label="Format painter" aria-pressed={!!painter} onClick={() => { stopEditing(); setPainter(painter ? null : one); }}>
+            <Paintbrush size={16} />
+          </button>}
         {menuSelect}
-      </RibbonGroup>
+        <button className={toolBtn} disabled={none} title="Object actions" aria-label="Object actions"
+          onClick={e => { const r = e.currentTarget.getBoundingClientRect(); stopEditing(); setContext({ x: r.left, y: r.bottom }); }}>
+          <MoreHorizontal size={17} />
+        </button>
+      </RibbonGroup>}
       {none && hasAnswers && <RibbonGroup label="Show">{answerToggle}</RibbonGroup>}
-      {formatGroups}
+      {!group && !editing && formatGroups}
+    </>
+  ) : ribbonTab === "questions" ? (
+    <>
+      <RibbonGroup label="Questions">
+        <Menu label="Write" title="Write your own questions" button={<><Pencil size={16} />Write</>}>
+          {close => PIECES.filter(a => ["Skill practice", "Question grid"].includes(a.label)).map(a =>
+            <MenuItem key={a.label} icon={a.icon} label={a.label === "Skill practice" ? "One at a time" : "Question grid"} onClick={() => { close(); a.run(); }} />)}
+        </Menu>
+        <Menu label="Generate" title="Generate questions from a tool" button={<><Dices size={16} />Generate</>}>
+          {close => PIECES.filter(a => ["Generator question", "Book activity"].includes(a.label)).map(a =>
+            <MenuItem key={a.label} icon={a.icon} label={a.label === "Generator question" ? "Live question" : "Worksheet"} onClick={() => { close(); a.run(); }} />)}
+        </Menu>
+      </RibbonGroup>
+      {hasAnswers && <RibbonGroup label="Answers">{answerToggle}</RibbonGroup>}
+    </>
+  ) : ribbonTab === "draw" ? (
+    <RibbonGroup label="Draw">
+        <button className={`${toolBtn} ${iconOn(!!pen)}`} aria-pressed={!!pen} title="Write or draw on the slide with a pen. It is saved with the slide (Esc to stop)" aria-label="Pen"
+          onClick={() => { stopEditing(); setSel([]); setPen((p) => (p ? null : { colour: PEN_COLORS[0], width: 9, erase: false })); }}><PenLine size={16} />Pen</button>
+      {pen && <>
+              {PEN_COLORS.map((c) => <button key={c} aria-label={`Pen colour ${c}`} aria-pressed={!pen.erase && pen.colour === c} onClick={() => setPen({ ...pen, colour: c, erase: false })}
+                className={`h-7 w-7 rounded-full border-2 ${!pen.erase && pen.colour === c ? "border-slate-900" : "border-white ring-1 ring-slate-300"}`} style={{ background: c }} />)}
+              <span className="mx-1 h-5 w-px bg-slate-200" />
+              {[5, 9, 15, 26].map((w) => <button key={w} aria-label={`Pen thickness ${w}`} aria-pressed={pen.width === w} onClick={() => setPen({ ...pen, width: w, erase: false })}
+                className={`flex h-8 w-8 items-center justify-center rounded-lg ${pen.width === w && !pen.erase ? "bg-slate-200" : "hover:bg-slate-100"}`}><span className="rounded-full bg-slate-800" style={{ width: Math.max(4, w / 1.6), height: Math.max(4, w / 1.6) }} /></button>)}
+              <span className="mx-1 h-5 w-px bg-slate-200" />
+              <button className={`${toolBtn} whitespace-nowrap ${iconOn(pen.erase)}`} aria-pressed={pen.erase} title="Rub out whole lines you touch" onClick={() => setPen({ ...pen, erase: !pen.erase })}><Eraser size={16} />Rub out</button>
+              <button className={`${toolBtn} whitespace-nowrap hover:text-red-700`} title="Remove all the writing on this slide" disabled={!inkOf(slide)} onClick={() => apply((d) => mapSlide(d, (sl) => ({ ...sl, els: sl.els.filter((e) => e.kind !== "ink") })))}><Trash2 size={16} />Clear</button>
+              <button className="ml-1 inline-flex h-8 items-center rounded-lg bg-blue-900 px-3 text-sm font-semibold text-white hover:bg-blue-800" onClick={() => setPen(null)} title="Stop writing (Esc)">Done</button>
+      </>}
+    </RibbonGroup>
+  ) : ribbonTab === "view" ? (
+    <>
+      <RibbonGroup label="Panels">
+        <button className={`${toolBtn} ${iconOn(leftOpen)}`} aria-pressed={leftOpen} onClick={() => setLeftOpen(!leftOpen)}><PanelLeft size={16} />Slides</button>
+        <button className={`${toolBtn} ${iconOn(rightOpen)}`} aria-pressed={rightOpen} onClick={() => setRightOpen(!rightOpen)}><PanelRight size={16} />Properties</button>
+        <button className={toolBtn} onClick={() => { const show = !leftOpen && !rightOpen; setLeftOpen(show); setRightOpen(show); }}>{leftOpen || rightOpen ? "Hide panels" : "Show panels"}</button>
+      </RibbonGroup>
+      <RibbonGroup label="Slide list">
+        {(["thumbs", "list"] as const).map(mode => <button key={mode} className={`${toolBtn} ${iconOn(leftOpen && stripView === mode)}`}
+          onClick={() => { setStripView(mode); setLeftOpen(true); }}>{mode === "thumbs" ? "Thumbnails" : "List"}</button>)}
+      </RibbonGroup>
+      <RibbonGroup label="View">
+        <button className={toolBtn} onClick={zoomFit}>Fit slide</button>
+        {textBtn("Keyboard shortcuts", <Keyboard size={17} />, () => setKeys(true))}
+      </RibbonGroup>
     </>
   ) : ribbonTab === "insert" ? (
     <>
       <RibbonGroup label="Basics">
         {BASIC.map((a) => <button key={a.label} className={toolBtn} onClick={a.run} title={a.note} aria-label={`Add ${a.label.toLowerCase()}`}>{a.icon}<span className="hidden lg:inline">{a.label}</span></button>)}
-        <button className={`${toolBtn} ${iconOn(!!pen)}`} aria-pressed={!!pen} title="Write or draw on the slide with a pen. It is saved with the slide (Esc to stop)" aria-label="Pen"
-          onClick={() => { stopEditing(); setSel([]); setPen((p) => (p ? null : { colour: PEN_COLORS[0], width: 9, erase: false })); }}><PenLine size={16} /><span className="hidden lg:inline">Pen</span></button>
       </RibbonGroup>
       <RibbonGroup label="Add">
         <Menu label="Shapes" title="Rectangles, ellipses, lines and arrows" button={<><Shapes size={16} /><span className="hidden lg:inline">Shapes</span></>}>
           {(close) => SHAPES.map((a) => <MenuItem key={a.label} icon={a.icon} label={a.label} onClick={() => { close(); a.run(); }} />)}
-        </Menu>
-        <Menu wide label="Questions" title="Practice, question grids, generators and book activities" button={<><MessagesSquare size={16} /><span className="hidden lg:inline">Questions</span></>}>
-          {(close) => PIECES.filter((a) => QUESTION_PIECES.includes(a.label)).map((a) => <MenuItem key={a.label} icon={a.icon} label={a.label} note={PIECE_NOTE[a.label]} onClick={() => { close(); a.run(); }} />)}
         </Menu>
         <Menu wide label="Tables and pictures" title="Boards, ratio tables, number grids and bar models" button={<><Table2 size={16} /><span className="hidden lg:inline">Tables</span></>}>
           {(close) => PIECES.filter((a) => !QUESTION_PIECES.includes(a.label)).map((a) => <MenuItem key={a.label} icon={a.icon} label={a.label} note={PIECE_NOTE[a.label]} onClick={() => { close(); a.run(); }} />)}
@@ -978,28 +1268,14 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
   ) : (
     <>
       <RibbonGroup label="Arrange">
-        <Menu label="Align" title="Line up the selection, or one thing on the slide" button={<><AlignStartVertical size={16} /><span className="hidden lg:inline">Align</span></>}>
-          {(close) => (
-            <>
-              {([["left", <AlignStartVertical size={14} />, "Left edges"], ["centre", <AlignCenterVertical size={14} />, "Centres (across)"], ["right", <AlignEndVertical size={14} />, "Right edges"],
-                ["top", <AlignStartHorizontal size={14} />, "Tops"], ["middle", <AlignCenterHorizontal size={14} />, "Middles (down)"], ["bottom", <AlignEndHorizontal size={14} />, "Bottoms"]] as const).map(([how, icon, title]) => <MenuItem key={how} icon={icon} label={title} disabled={none} onClick={() => { close(); doAlign(how); }} />)}
-              <MenuDivider />
-              <MenuItem icon={<AlignHorizontalDistributeCenter size={14} />} label="Space evenly across" disabled={chosen.length < 3} onClick={() => { close(); doDistribute("x"); }} />
-              <MenuItem icon={<AlignVerticalDistributeCenter size={14} />} label="Space evenly down" disabled={chosen.length < 3} onClick={() => { close(); doDistribute("y"); }} />
-            </>
-          )}
-        </Menu>
+        {objectActions}<BarDivider />
+        {alignment}
+        <BarDivider />
         <Menu label="Layer" title="Bring forward or send back" button={<><Layers size={16} /><span className="hidden lg:inline">Layer</span></>}>
           {(close) => ([["front", <ChevronsUp size={14} />, "Bring to front"], ["up", <ArrowUp size={14} />, "Forward one"], ["down", <ArrowDown size={14} />, "Back one"], ["back", <ChevronsDown size={14} />, "Send behind all"]] as const).map(([how, icon, title]) => <MenuItem key={how} icon={icon} label={title} disabled={none} onClick={() => { close(); layer(how); }} />)}
         </Menu>
-        <Menu wide label="Size and position" title="Size and position of the selected thing" button={<><Move size={16} /><span className="hidden lg:inline">Size</span></>}>
-          {() => one ? (
-            <div className="grid grid-cols-2 gap-2 p-2">
-              <Num label="X" value={one.x} onChange={(x) => setEl(one.id, { x })} /><Num label="Y" value={one.y} onChange={(y) => setEl(one.id, { y })} />
-              <Num label="W" value={one.w} onChange={(w) => setEl(one.id, { w })} /><Num label="H" value={one.h} onChange={(h) => setEl(one.id, { h })} />
-            </div>
-          ) : <p className="p-3 text-sm text-slate-500">Select one thing on the slide.</p>}
-        </Menu>
+        <button className={toolBtn} title="Size and position" aria-label="Size and position"
+          aria-pressed={rightOpen} onClick={() => setRightOpen(!rightOpen)}><Move size={17} /></button>
       </RibbonGroup>
       <RibbonGroup label="Reveal">
         {one ? <select value={one.step ?? 0} onChange={(e) => setEl(one.id, { step: Number(e.target.value) || undefined })} className={`${input} !w-auto`} aria-label="Appears when presenting" title="When this appears in the player">
@@ -1012,30 +1288,36 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
 
   return (
     <div className="flex h-app flex-col" style={{ background: DECK_PAGE }}>
-      {/* header: back, the deck's name, the menus, Lesson thread and Present */}
-      <div className="flex items-center gap-1 border-b border-slate-200 bg-white px-2 py-1.5 sm:px-3">
-        <a href="/deck-gallery" title="All decks" aria-label="All decks" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"><ArrowLeft size={18} /></a>
-        <div className="flex min-w-0 flex-col">
-          <input value={deck.title} onChange={(e) => apply((d) => ({ ...d, title: e.target.value }))} size={Math.max(8, Math.min(32, deck.title.length + 1))}
-            className="min-w-0 rounded-md px-1.5 text-base font-semibold text-slate-900 hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" aria-label="Deck title" />
-        </div>
-        <span role="status" className="ml-auto hidden min-w-0 truncate px-2 text-right text-xs leading-tight text-slate-500 md:block" title={cloud.message || undefined}>
-          {status || "Changes save on this device"}
-          {publishNote && <span className="block truncate text-slate-600">{publishNote}</span>}
-          {cloud.message && <span className={`block truncate ${cloud.mode === "error" ? "text-red-600" : cloud.mode === "shared" ? "text-emerald-700" : "text-slate-400"}`}>{cloud.message}</span>}
-        </span>
-        <button className={`${toolBtn} hidden md:inline-flex ${leftOpen ? "bg-slate-100 text-slate-900" : "text-slate-500"}`} onClick={() => setLeftOpen(!leftOpen)} title="Show or hide the slide list" aria-label="Slide list" aria-pressed={leftOpen}><PanelLeft size={16} /></button>
-        <button className={`${toolBtn} hidden md:inline-flex ${rightOpen ? "bg-slate-100 text-slate-900" : "text-slate-500"}`} onClick={() => setRightOpen(!rightOpen)} title="Show or hide the properties" aria-label="Properties" aria-pressed={rightOpen}><PanelRight size={16} /></button>
-        <BarDivider />
-        <button className={`${toolBtn} ml-auto md:ml-0`} onClick={openThread} aria-label="Lesson thread" title="Each slide's purpose and question brief, in order"><ListTree size={16} /><span className="hidden sm:inline">Lesson thread</span></button>
-        {pinnedSheets(deck).length > 0 && <button onClick={() => setSheetsOpen(true)} aria-label="Worksheets" title="Print the worksheets pinned to this lesson" className="ml-1 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"><FileText size={16} /><span className="hidden sm:inline">Worksheets</span></button>}
-        <button onClick={present} aria-label="Present" className="ml-1 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-blue-900 px-3 text-sm font-semibold text-white hover:bg-blue-800"><Play size={16} /><span className="hidden sm:inline">Present</span></button>
+      {pickingRepresentation && <RepresentationPicker action={"Insert after slide "+(si+1)}
+        close={()=>setPickingRepresentation(false)} insert={({model})=>{
+          addSlide(representationSlide(uid("slide"),model));
+          setPickingRepresentation(false);
+        }}/>}
+      {context && !none && <ObjectMenu {...context} close={closeContext}>
+        <MenuItem label="Copy" icon={<Clipboard size={15} />} shortcut="Ctrl+C" onClick={() => copy({ els: chosen })} />
+        <MenuItem label="Duplicate" icon={<Copy size={15} />} shortcut="Ctrl+D" onClick={duplicateSel} />
+        <MenuDivider />
+        {canGroup && <MenuItem label="Group" icon={<Link2 size={15} />} shortcut="Ctrl+G" onClick={groupSelection} />}
+        {canUngroup && <MenuItem label="Ungroup" icon={<Unlink size={15} />} shortcut="Ctrl+Shift+G" onClick={ungroupSelection} />}
+        <MenuItem label={locked ? "Unlock position" : "Lock position"} icon={locked ? <Unlock size={15} /> : <Lock size={15} />} onClick={toggleLock} />
+        <MenuItem label="Bring to front" icon={<ChevronsUp size={15} />} onClick={() => layer("front")} />
+        <MenuItem label="Send to back" icon={<ChevronsDown size={15} />} onClick={() => layer("back")} />
+        <MenuItem label="Properties" icon={<PanelRight size={15} />} onClick={() => setRightOpen(true)} />
+        <MenuDivider />
+        <MenuItem danger label="Delete" icon={<Trash2 size={15} />} shortcut="Del" onClick={deleteSel} />
+      </ObjectMenu>}
         <input ref={importRef} type="file" accept=".json,application/json" className="hidden" onChange={(e) => { void importSlides(e.target.files?.[0]); e.target.value = ""; }} />
         <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => { void onImage(e.target.files?.[0]); e.target.value = ""; }} />
-      </div>
-
-      {/* the ribbon: Home (formatting what is selected), Insert, Design (the slide) and Arrange */}
-      <RibbonTabs tabs={[{ key: "home", label: "Home" }, { key: "insert", label: "Insert" }, { key: "design", label: "Design" }, { key: "arrange", label: "Arrange" }]} value={ribbonTab} onChange={setRibbonTab} lead={menuFile} trail={menuView} open={ribbonOpen} onToggle={() => setRibbonOpen(!ribbonOpen)} />
+      <RibbonTabs tabs={[
+        { key: "home", label: "Home" }, { key: "insert", label: "Insert" },
+        { key: "questions", label: "Questions" }, { key: "draw", label: "Draw" },
+        { key: "design", label: "Design" }, { key: "arrange", label: "Arrange" }, { key: "view", label: "View" },
+      ]} value={ribbonTab} onChange={tab => {
+        if (tab !== "draw") setPen(null);
+        setPainter(null);
+        if (tab !== "home") stopEditing();
+        setRibbonTab(tab);
+      }} lead={menuFile} open={ribbonOpen} onToggle={() => { if (ribbonOpen) setPen(null); setRibbonOpen(!ribbonOpen); }} />
       {ribbonOpen && <RibbonPanel>{ribbonBody}</RibbonPanel>}
 
       <div className="flex min-h-0 flex-1">
@@ -1043,7 +1325,7 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
         {leftOpen && <div style={{ width: leftW }} className="shrink-0 overflow-hidden border-r border-slate-200 bg-white">
           <SlideStrip slides={deck.slides} si={si} width={leftW} view={stripView} setView={setStripView} onGo={goSlide} onReorder={reorderSlide} onDuplicate={duplicateAt} onDelete={deleteAt} bankVersion={bankVersion}
             add={(
-              <Menu up full wide button={<><Plus size={14} />Add slide</>}>{(close) => slideLayouts(close)}</Menu>
+              <Menu up full panel label="Add slide" title="Add slide" button={<Plus size={18} />}>{(close) => slideLayouts(close)}</Menu>
             )} />
         </div>}
         {leftOpen && <Splitter side="left" width={leftW} min={170} max={420} onChange={setLeftW} />}
@@ -1062,27 +1344,51 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
                 const pad = el.kind === "line" ? 14 / scale : 0;
                 const picked = selSet.has(el.id);
                 return (
-                  <div key={el.id} onPointerDown={(e) => pressElement(e, el)}
-                    onDoubleClick={() => { if (el.kind === "text") startEditing(el.id); else if (el.kind === "maths") setEquation({ mode: "edit", id: el.id, latex: el.latex }); else if (el.kind === "worksheet" && el.authored) void openQuestions(el); else if (el.kind === "generator" || el.kind === "worksheet") setGenerator(el); else if (["questions", "practice", "depth", "grid"].includes(el.kind)) void openQuestions(el); }}
-                    style={{ position: "absolute", left: b.x - pad, top: b.y - pad, width: b.w + pad * 2, height: b.h + pad * 2, cursor: el.kind === "text" ? "text" : "move",
+                  <div key={el.id} data-object={el.id}
+                    onContextMenu={e => {
+                      e.preventDefault(); e.stopPropagation(); stopEditing(); drag.current = null;
+                      if (!selSet.has(el.id)) setSel([el.id]);
+                      setContext({ x: e.clientX, y: e.clientY });
+                    }}
+                    onPointerDown={(e) => pressElement(e, el)}
+                    onDoubleClick={(e) => { if (el.groupId) return; if (el.kind === "text") startEditing(el.id, false, e); else if (el.kind === "maths") setEquation({ mode: "edit", id: el.id, latex: el.latex }); else if (el.kind === "worksheet" && el.authored) void openQuestions(el); else if (el.kind === "generator" || el.kind === "worksheet") setGenerator(el); else if (["questions", "practice", "depth", "grid"].includes(el.kind)) void openQuestions(el, e); }}
+                    style={{ position: "absolute", left: b.x - pad, top: b.y - pad, width: b.w + pad * 2, height: b.h + pad * 2, cursor: painter ? painter.kind === el.kind ? "copy" : "not-allowed" : el.kind === "text" ? "text" : el.positionLocked ? "default" : "move",
                       outline: picked ? `${2 / scale}px solid #2563eb` : issueIds.has(el.id) ? `${2 / scale}px dashed #d97706` : undefined, outlineOffset: 2 / scale }}
-                    className={picked ? "" : "hover:outline hover:outline-1 hover:outline-blue-300"} />
+                    className={picked ? "" : "hover:outline hover:outline-1 hover:outline-blue-300"}>
+                    {picked && el.positionLocked && !editing && <Lock aria-label="Position locked" size={18 / scale}
+                      className="pointer-events-none absolute right-0 top-0 rounded bg-blue-600 text-white" style={{ padding: 2 / scale }} />}
+                  </div>
                 );
               })}
               {editingEl && (
-                <textarea ref={inlineRef} value={editingEl.text} spellCheck={false}
-                  onPointerDown={(e) => e.stopPropagation()}
-                  onChange={(e) => { caret.current = e.target.selectionStart; const text = e.target.value; live((d) => patchEl(d, editingEl.id, { text })); }}
-                  onSelect={(e) => { caret.current = (e.target as HTMLTextAreaElement).selectionStart; }}
-                  onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); stopEditing(); } }}
-                  style={{ position: "absolute", left: editingEl.x, top: editingEl.y, width: editingEl.w, height: editingEl.h, fontSize: editingEl.size, lineHeight: 1.25,
-                    fontWeight: editingEl.bold ? 600 : 400, color: editingEl.colour ?? INK, textAlign: editingEl.align ?? "left", fontFamily: "inherit",
+                <InlineText key={editingEl.id} root={inlineRef} box={editingEl} onSelection={setSelection}
+                  onText={(text, at) => live(d => patchEl(d, editingEl.id, changeText(editingEl, text, at)))}
+                  onKeys={e => {
+                    if (e.key === "Escape" && !e.nativeEvent.isComposing) {
+                      e.preventDefault();
+                      const before = editStart.current;
+                      if (before) live(() => before);
+                      stopEditing();
+                      return;
+                    }
+                    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+                    const key = e.key.toLowerCase();
+                    if (key === "z" || key === "y") {
+                      e.preventDefault();
+                      if (key === "y" || e.shiftKey) finishRedo(); else finishUndo();
+                    } else if (key === "b" || key === "i" || key === "u") {
+                      e.preventDefault();
+                      toggleMark(key === "b" ? "bold" : key === "i" ? "italic" : "underline");
+                    }
+                  }}
+                  style={{ position: "absolute", left: editingEl.x, top: editingEl.y, width: editingEl.w, height: editingEl.h, fontSize: editingEl.size, lineHeight: editingEl.spacing ?? 1.25,
+                    fontWeight: editingEl.bold ? 600 : 400, color: editingEl.colour ?? INK, textAlign: editingEl.align ?? "left", fontFamily: editingEl.font ?? "inherit",
                     background: "rgba(255,255,255,0.96)", outline: `${2 / scale}px solid #2563eb`, border: "none", resize: "none", padding: 0, margin: 0, overflow: "hidden", zIndex: 20 }} />
               )}
               {slide.els.filter((el) => (el.step ?? 0) > 0).map((el) => { const b = bbox(el); const r = 18 / scale; return (
                 <div key={`step-${el.id}`} title={`Appears on click ${el.step}`} style={{ position: "absolute", left: b.x - r, top: b.y - r, width: r * 2, height: r * 2, borderRadius: 999, background: "#be185d", color: "white",
                   fontSize: 20 / scale, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none", zIndex: 15 }}>{el.step}</div>); })}
-              {one && !editing && handles(one)}
+              {!editing && !locked && frame && handles(frame)}
               {group && <div style={{ position: "absolute", left: group.x, top: group.y, width: group.w, height: group.h, outline: `${1.5 / scale}px dashed #2563eb`, pointerEvents: "none" }} />}
               {pen && (
                 <div onPointerDown={penDown} onPointerMove={penMove} onPointerUp={penUp} onPointerCancel={penUp}
@@ -1097,21 +1403,8 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
             </SlideCanvas>
           </div>
         </div>
-        {pen && (
-            <div role="toolbar" aria-label="Pen" onPointerDown={(e) => e.stopPropagation()} className="absolute left-1/2 top-3 z-40 flex -translate-x-1/2 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-2 py-1.5 shadow-lift">
-              {PEN_COLORS.map((c) => <button key={c} aria-label={`Pen colour ${c}`} aria-pressed={!pen.erase && pen.colour === c} onClick={() => setPen({ ...pen, colour: c, erase: false })}
-                className={`h-7 w-7 rounded-full border-2 ${!pen.erase && pen.colour === c ? "border-slate-900" : "border-white ring-1 ring-slate-300"}`} style={{ background: c }} />)}
-              <span className="mx-1 h-5 w-px bg-slate-200" />
-              {[5, 9, 15, 26].map((w) => <button key={w} aria-label={`Pen thickness ${w}`} aria-pressed={pen.width === w} onClick={() => setPen({ ...pen, width: w, erase: false })}
-                className={`flex h-8 w-8 items-center justify-center rounded-lg ${pen.width === w && !pen.erase ? "bg-slate-200" : "hover:bg-slate-100"}`}><span className="rounded-full bg-slate-800" style={{ width: Math.max(4, w / 1.6), height: Math.max(4, w / 1.6) }} /></button>)}
-              <span className="mx-1 h-5 w-px bg-slate-200" />
-              <button className={`${toolBtn} whitespace-nowrap ${iconOn(pen.erase)}`} aria-pressed={pen.erase} title="Rub out whole lines you touch" onClick={() => setPen({ ...pen, erase: !pen.erase })}><Eraser size={16} />Rub out</button>
-              <button className={`${toolBtn} whitespace-nowrap hover:text-red-700`} title="Remove all the writing on this slide" disabled={!inkOf(slide)} onClick={() => apply((d) => mapSlide(d, (sl) => ({ ...sl, els: sl.els.filter((e) => e.kind !== "ink") })))}><Trash2 size={16} />Clear</button>
-              <button className="ml-1 inline-flex h-8 items-center rounded-lg bg-blue-900 px-3 text-sm font-semibold text-white hover:bg-blue-800" onClick={() => setPen(null)} title="Stop writing (Esc)">Done</button>
-            </div>
-          )}
         {layoutIssues.length > 0 && (
-          <div className="absolute bottom-16 right-3 z-40 flex max-w-[min(22rem,calc(100%-1.5rem))] flex-col items-end gap-2" onPointerDown={(e) => e.stopPropagation()}>
+          <div className="absolute bottom-3 right-3 z-40 flex max-w-[min(22rem,calc(100%-1.5rem))] flex-col items-end gap-2" onPointerDown={(e) => e.stopPropagation()}>
             {issuesOpen && (
               <div role="dialog" aria-label="Layout warnings" className="w-full rounded-xl border border-amber-300 bg-white p-2 shadow-lift">
                 <div className="px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-amber-800">Layout warnings on this slide</div>
@@ -1129,20 +1422,47 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
             </button>
           </div>
         )}
-        <div className="absolute bottom-3 right-3 z-40 flex items-center gap-0.5 rounded-xl border border-slate-300 bg-white p-1 shadow-card" onPointerDown={(e) => e.stopPropagation()}>
-          <button className={toolBtn} onClick={() => zoomBy(1 / 1.5)} disabled={zoom <= ZOOM_MIN + 0.001} aria-label="Zoom out" title="Zoom out"><Minus size={16} /></button>
-          <button className="h-9 min-w-[3.6rem] rounded-lg px-1 text-xs font-semibold tabular-nums text-slate-700 hover:bg-slate-100" onClick={zoomFit} aria-label="Fit the whole slide" title="Fit the whole slide (pinch with two fingers, or Ctrl + scroll, to zoom)">{Math.round(zoom * 100)}%</button>
-          <button className={toolBtn} onClick={() => zoomBy(1.5)} disabled={zoom >= ZOOM_MAX} aria-label="Zoom in" title="Zoom in"><Plus size={16} /></button>
-        </div>
         </div>
 
         {/* properties */}
         {rightOpen && <Splitter side="right" width={rightW} min={260} max={560} onChange={setRightW} />}
         {rightOpen && <div style={{ width: rightW }} className="shrink-0 overflow-y-auto border-l border-slate-200 bg-white p-3 text-sm">
-          <div className="mb-1 flex items-center justify-between"><span className="font-semibold text-slate-900">On this slide</span><span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">{slide.els.length}</span></div>
-          <p className="mb-2 text-xs text-slate-500">Click one to select it, or use the arrows to change what is in front.</p>
+          <div className="mb-2 flex items-center justify-between">
+            <strong>{one ? KIND_NAME[one.kind] ?? "Properties" : group ? `${chosen.length} selected` : "Layers"}</strong>
+            <button className={toolBtn} onClick={() => setRightOpen(false)} aria-label="Close properties" title="Close properties"><X size={16} /></button>
+          </div>
+          {frame && <>
+            <div className="mb-2 flex items-center">{objectActions}</div>
+            <div className="mb-3 border-b border-slate-200 pb-4">
+              <h3 className="mb-2 text-xs font-semibold text-slate-600">Size and position</h3>
+              {positionFields}
+            </div>
+            <h3 className="mb-2 text-sm font-semibold">Layers</h3>
+          </>}
           <ObjectList els={slide.els} selected={selSet} onSelect={pickFromList} onLayer={layerOne} />
         </div>}
+      </div>
+
+      <div className="flex shrink-0 items-center justify-end gap-2 px-1 pb-1">
+        <div role="status" className="min-w-0 truncate text-right text-xs text-slate-500" title={[status, publishNote, cloud.message].filter(Boolean).join(" · ")}>
+          {status}
+          {publishNote && <span className="block truncate text-slate-600">{publishNote}</span>}
+          {cloud.message && <span className={`block truncate ${cloud.mode === "error" ? "text-red-600" : cloud.mode === "shared" ? "text-emerald-700" : "text-slate-500"}`}>{cloud.message}</span>}
+        </div>
+        <div role="group" aria-label="Deck controls" className="flex max-w-full shrink-0 items-center overflow-x-auto rounded-lg border border-slate-200 bg-white p-px shadow-sm">
+          <a href="/deck-gallery" title="All decks" aria-label="All decks" className={dockButton}><ArrowLeft size={13} /></a>
+          <span className="mx-0.5 h-3.5 w-px shrink-0 bg-slate-200" />
+          <button className={dockButton} onClick={() => zoomBy(1 / 1.5)} disabled={zoom <= ZOOM_MIN + 0.001} aria-label="Zoom out" title="Zoom out"><Minus size={13} /></button>
+          <button className="h-6 min-w-10 rounded px-1 text-[11px] font-semibold tabular-nums text-slate-700 hover:bg-slate-100" onClick={zoomFit} aria-label="Fit the whole slide" title="Fit the whole slide (pinch with two fingers, or Ctrl + scroll, to zoom)">{Math.round(zoom * 100)}%</button>
+          <button className={dockButton} onClick={() => zoomBy(1.5)} disabled={zoom >= ZOOM_MAX} aria-label="Zoom in" title="Zoom in"><Plus size={13} /></button>
+          <span className="mx-0.5 h-3.5 w-px shrink-0 bg-slate-200" />
+          <button className={`${dockButton} ${leftOpen ? "bg-slate-100" : ""}`} onClick={() => setLeftOpen(!leftOpen)} title="Show or hide the slide list" aria-label="Slide list" aria-pressed={leftOpen}><PanelLeft size={13} /></button>
+          <button className={`${dockButton} ${rightOpen ? "bg-slate-100" : ""}`} onClick={() => setRightOpen(!rightOpen)} title="Show or hide the properties" aria-label="Properties" aria-pressed={rightOpen}><PanelRight size={13} /></button>
+          <span className="mx-0.5 h-3.5 w-px shrink-0 bg-slate-200" />
+          <button className={dockButton} onClick={openThread} aria-label="Lesson thread" title="Each slide's purpose and question brief, in order"><ListTree size={13} /></button>
+          {pinnedSheets(deck).length > 0 && <button onClick={() => setSheetsOpen(true)} aria-label="Worksheets" title="Lesson worksheets" className={dockButton}><FileText size={13} /></button>}
+          <button onClick={present} aria-label="Present" className="ml-0.5 inline-flex h-6 shrink-0 items-center gap-1 rounded-md bg-blue-900 px-2 text-[11px] font-semibold text-white hover:bg-blue-800"><Play size={13} /><span className="hidden sm:inline">Present</span></button>
+        </div>
       </div>
 
       {keys && <ShortcutsDialog onClose={() => setKeys(false)} />}
@@ -1160,16 +1480,22 @@ function EditorInner({ start, startIndex, onPresent }: { start: DeckDef; startIn
         );
       })()}
       {printSlidesOpen && <PrintSlidesDialog deck={deck} onClose={() => setPrintSlidesOpen(false)} />}
-      {sheetsOpen && <WorksheetsDialog deck={deck} onClose={() => setSheetsOpen(false)} onPatch={(id, patch) => setEl(id, patch)} onGo={(n) => goSlide(n - 1)}
+      {sheetsOpen && <WorksheetsDialog working deck={deck} onClose={() => setSheetsOpen(false)} onPatch={(id, patch) => setEl(id, patch)} onGo={(n) => goSlide(n - 1)}
         onAdd={() => { const l = LAYOUTS.find((x) => x.key === "worksheet"); if (l) addSlide(l.make(uid("slide"))); }} />}
       {lessonMap && <LessonMap deckTitle={deck.title} slides={deck.slides} index={si} onClose={() => setLessonMap(false)} onApply={(slides) => { apply((d) => ({ ...d, slides })); setLessonMap(false); }} />}
-      {generator && <GeneratorDialog start={generator} brief={slide.brief} onClose={() => setGenerator(null)} onApply={(el) => { setEl(el.id, el); setGenerator(null); }} />}
+      {generator && <GeneratorDialog start={generator} brief={slide.brief} onClose={() => setGenerator(null)} onApply={(el) => { if (slide.els.some(e => e.id === el.id)) setEl(el.id, el);
+        else {
+          setSlide(s => ({ ...s, els: [...s.els, el] }));
+          setSel([el.id]);
+        }
+        setGenerator(null); }} />}
 
       {question && <QuestionWorkspace context={{ title: slide.title, brief: slide.brief }} identity={`${deck.title} / ${slide.id}`} mode={slide.family === "depth" ? "depth" : "skill"} display={(() => { const el = slide.els.find((e) => e.id === question.id); return el?.kind === "questions" ? { presentation: el.presentation, visualiser: el.visualiser } : {}; })()} start={question.items} tool={deck.tool ?? "estimation"} draftKey={`${deck.id}:${question.id}`} onWorksheet={!question.sheet && pinnedSheets(deck).length < MAX_PINNED ? (items, title) => {
         const next = authoredSheetSlide(uid(deck.id), title, items);
         stopEditing(); apply(d => ({ ...d, slides: [...d.slides.slice(0, si + 1), next, ...d.slides.slice(si + 1)] })); setSi(si + 1); setSel([]);
-      } : undefined} grid={question.grid} onClose={() => setQuestion(null)} onApply={(items, context, display) => {
-        setSlide((s) => ({ ...s, title: context.title, brief: context.brief?.trim() ? context.brief : undefined, els: s.els.map((e) => e.id === question.id ? (e.kind === "worksheet" && e.authored ? { ...e, authored: items, count: items.length, pin: e.pin ? { ...e.pin, title: context.title } : undefined } : e.kind === "depth" ? { id: e.id, kind: "questions", x: e.x, y: e.y, w: e.w, h: e.h, ...(e.step ? { step: e.step } : {}), presentation: "full", visualiser: false, items } as DeckElement : ({ ...e, ...(question.grid ? { items, bank: [] } : { kind: "questions", items, ...display }) } as DeckElement)) : e.kind === "text" && e.text === s.title ? { ...e, text: context.title } : e) }));
+      } : undefined} initialId={question.initialId} grid={question.grid} onClose={() => setQuestion(null)} onApply={(items, context, display) => {
+        if (question.pending) setSel([question.id]);
+        setSlide((s) => ({ ...s, title: context.title, brief: context.brief?.trim() ? context.brief : undefined, els: (question.pending ? [...s.els, question.pending] : s.els).map((e) => e.id === question.id ? (e.kind === "worksheet" && e.authored ? { ...e, authored: items, count: items.length, pin: e.pin ? { ...e.pin, title: context.title } : undefined } : e.kind === "depth" ? { id: e.id, kind: "questions", x: e.x, y: e.y, w: e.w, h: e.h, ...(e.step ? { step: e.step } : {}), presentation: "full", visualiser: false, items } as DeckElement : ({ ...e, ...(question.grid ? { items, bank: [] } : { kind: "questions", items, ...display }) } as DeckElement)) : e.kind === "text" && e.text === s.title ? { ...e, text: context.title } : e) }));
       }} />}
       {equation && (
         <EquationEditor initial={equation.latex} title={equation.mode === "edit" ? "Edit equation" : "Equation"} action={equation.mode === "insert" ? "Insert" : equation.mode === "new" ? "Add to slide" : "Done"}

@@ -1,7 +1,8 @@
+import {powerGrid,type GridStage} from "../../shared/placeValue";
 import {
   ToolShell,
   type ToolConfig, type DifficultyLevel, type AnyQuestion, type QOSnapshot, type WorkingStep,
-  MathRenderer, formatNumber, texNumber, tStep, pvStep, placeValueStepRenderer, placeValueStepVisual, PlaceValueTable, pvCells, pvColumnSet, pvDisplay, PV_WORD_HEADERS_VAR, PV_WORD_HEADERS_KEY, type PlaceValueTableData,
+  MathRenderer, formatNumber, texNumber, tStep, pvStep, placeValueStepRenderer, placeValueStepVisual, PlaceValueTable, pvDisplay, PV_WORD_HEADERS_VAR, PV_WORD_HEADERS_KEY, type PlaceValueTableData,
   extras,
   placeValueSheet,
   type SimpleQuestion,
@@ -94,9 +95,6 @@ const toLatexNum = texNumber;
 
 const powerLatex = (power: number, usePowers: boolean): string =>
   usePowers ? `10^{${countZeros(power)}}` : toLatexNum(power);
-
-// Level 1 is whole numbers (M … O); Level 2 adds six decimal places (t … mth).
-const getPlaceValueSet = (level?: DifficultyLevel) => pvColumnSet(7, level === "level1" ? 0 : 6);
 
 // ── 5. Question maths (preserved) ──────────────────────────────────────────────
 
@@ -288,22 +286,9 @@ const reformatQuestion = (q: AnyQuestion, qo: QOSnapshot): AnyQuestion | null =>
 /** The three-row grid at a stage: "blank" (to write into), "vin" (the number placed), "move" (the direction
  *  stated), "all" (the answer row filled). Same three rows and row height in every state, so it never
  *  resizes as it develops. */
-type GridStage = "blank" | "vin" | "move" | "all";
 const gridData = (level: DifficultyLevel, vin: number, vout: number, op: "multiply" | "divide", zeros: number, stage: GridStage): PlaceValueTableData => {
-  const set = getPlaceValueSet(level);
-  const { columns, onesIndex } = set;
   const plain = (n: number) => formatNumber(n).replace(/,/g, "");
-  const blank = columns.map(() => "");
-  const zPlural = zeros !== 1 ? "s" : "";
-  return {
-    ...set,
-    showPoint: level === "level2",
-    rows: [
-      { kind: "cells", cells: stage === "blank" ? blank : pvCells(plain(vin), columns, onesIndex) },
-      { kind: "banner", text: stage === "move" || stage === "all" ? `↓ ${op === "multiply" ? "Move LEFT" : "Move RIGHT"} by ${zeros} place${zPlural}` : "↓" },
-      { kind: "cells", cells: stage === "all" ? pvCells(plain(vout), columns, onesIndex) : blank },
-    ],
-  };
+  return powerGrid(7,level==="level1"?0:6,plain(vin),plain(vout),op==="multiply"?zeros:-zeros,stage);
 };
 
 function PlaceValueGrid({ vin, vout, op, zeros, level, filled, qo }: GridData & { filled: boolean; qo?: QOSnapshot }) {

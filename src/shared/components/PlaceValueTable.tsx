@@ -225,7 +225,7 @@ export function PlaceValueSvg({ data, title, idx, answerIdx, rowH = SVG_ROW_H, f
         );
       })}
       {showPoint && [yHead + SVG_HEAD_H / 2, ...rows.map((_r, ri) => yRows + ri * rowH + rowH / 2)].map((cy, i) => (
-        <circle key={`d${i}`} cx={dotX} cy={cy} r={7} fill="#000" />
+        i>0 && rows[i-1].kind==="banner" ? null : <circle key={`d${i}`} cx={dotX} cy={cy} r={7} fill="#000" />
       ))}
     </svg>
   );

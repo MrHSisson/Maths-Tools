@@ -104,7 +104,7 @@ const round = (n: number) => {
   return Object.is(r, -0) ? 0 : r;
 };
 
-export default function App() {
+export default function App({onExit}: {onExit?:()=>void} = {}) {
   const [mode, setMode] = useState<Mode>("preset");
   const [typeIdx, setTypeIdx] = useState(1); // quadratic
   const [op, setOp] = useState<InequalityOp>(">");
@@ -320,10 +320,10 @@ export default function App() {
       <div className="bg-blue-900 shadow-card">
         <div className="max-w-6xl mx-auto px-8 py-4 flex items-center gap-4">
           <button
-            onClick={() => { window.location.href = "/"; }}
+            onClick={onExit ?? (() => { window.location.href = "/"; })}
             className="flex items-center gap-2 text-white hover:bg-blue-800 px-4 py-2 rounded-lg transition-colors"
           >
-            <Home size={24} /><span className="font-semibold text-lg">Home</span>
+            <Home size={24} /><span className="font-semibold text-lg">{onExit ? "Library" : "Home"}</span>
           </button>
           <h1 className="text-xl font-bold text-white">Grapher Lab</h1>
           <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300 bg-white/10 border border-white/20 rounded px-2 py-1">Dev</span>

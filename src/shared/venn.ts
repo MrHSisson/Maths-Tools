@@ -3,7 +3,7 @@
 // product of the middle and the LCM the product of everything. The regions are always computed from the two numbers, so a wrong
 // Venn cannot be authored. No React in here.
 
-import { primeColour } from "./factorTree";
+import { primeColour } from "./factorTree.ts";
 
 /** The prime factors of `n`, smallest first, repeats kept: 12 gives [2, 2, 3]. */
 export function primeFactors(n: number): number[] {
