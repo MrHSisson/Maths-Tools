@@ -8,6 +8,7 @@ import { ScaleToFit } from "./ScaleToFit";
 import { SwapSidesButton } from "./SwapSidesButton";
 import { QuestionDisplay, AnswerDisplay } from "./QuestionDisplay";
 import { WorkedExampleSteps } from "./WorkedExampleSteps";
+import { useRestyle } from "../useRestyle";
 
 interface WorkedExampleViewProps {
   answerRenderer: ((q: AnyQuestion, qo?: QOSnapshot) => JSX.Element | null) | undefined;
@@ -63,6 +64,7 @@ interface WorkedExampleViewProps {
 }
 
 export function WorkedExampleView(props: WorkedExampleViewProps) {
+  const restyle = useRestyle();
   const { answerRenderer, questionRenderer, stepRenderer, stepVisualRenderer, stepVisualKeepsWorking, stepVisualPlacement, workingScaffold, compact, skillLinks, setOpenSkillId, hideAnswerStep, workedExampleLayout, workedResetNonce } = props;
   const { difficulty, toolLevels, showLevelToggle, levelInfoBtn, setDifficultyGuarded } = props.levels;
   const { currentQuestion, showAnswer, setShowAnswer, stagedBtn, getQOSnapshot, handleNewQuestion, getInstruction, qoEl, keeperOn } = props.question;
@@ -157,8 +159,8 @@ export function WorkedExampleView(props: WorkedExampleViewProps) {
 
   return (
     <div className={compact ? "h-full" : stacked ? undefined : "overflow-y-auto"} style={compact || stacked ? undefined : { maxHeight: "120vh" }}>
-      <div className={compact ? "p-3 w-full h-full flex flex-col min-h-0" : "p-8 w-full"} style={{ backgroundColor: qBg }}>
-        <div className={compact ? "text-center py-2 relative shrink-0" : "text-center py-4 relative"}>
+      <div className={compact ? (restyle ? "px-5 pt-4 pb-3 w-full h-full flex flex-col min-h-0" : "p-3 w-full h-full flex flex-col min-h-0") : "p-8 w-full"} style={{ backgroundColor: qBg }}>
+        <div data-we-question="" className={compact ? (restyle ? "text-center py-3 relative shrink-0" : "text-center py-2 relative shrink-0") : "text-center py-4 relative"}>
           {weScaffoldBtn}
           {(!compact && (!hideFontControls || !compact)) && <div style={{ position: "absolute", top: 0, right: 0, display: "flex", gap: 6 }}>
             {!hideFontControls && <>
