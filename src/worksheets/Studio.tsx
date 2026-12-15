@@ -189,8 +189,8 @@ export default function Studio() {
         const key=crypto.randomUUID();
         open(data,key);remember(key,ref);setLesson(null);showShared(false);
       }}/>}
-    <div className="border-b bg-white py-1 print:hidden"><TeachingNav /></div>
     <header className="ws-bar">
+      <TeachingNav />
       <strong>Worksheets</strong>
       {signedIn && <button title="Shared worksheets" onClick={()=>showShared(true)}><Cloud size={17}/>Library</button>}
       <select aria-label="Local worksheets" value={id} onChange={e => open(library.get(e.target.value)!, e.target.value)}>

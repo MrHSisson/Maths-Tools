@@ -219,15 +219,7 @@ export default function LandingPage(): JSX.Element {
     return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', esc); };
   }, [infoId]);
 
-  // Tint the phone's status bar to match the navy header so they read as one bar
-  // (the rest of the site keeps the light page colour from index.html).
-  useEffect(() => {
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (!meta) return;
-    const prev = meta.getAttribute('content');
-    meta.setAttribute('content', '#1e3a8a');
-    return () => { if (prev) meta.setAttribute('content', prev); };
-  }, []);
+
   const navigate = useNavigate();
   const devMode = useDevMode();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -300,27 +292,20 @@ export default function LandingPage(): JSX.Element {
   return (
     <div className="min-h-screen bg-white">
       {/* Header Bar */}
-      <header className="sticky top-0 z-50 bg-blue-900 shadow-xl shadow-blue-900/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 sm:gap-3">
-              <div className="w-9 h-9 sm:w-11 sm:h-11 bg-white rounded-xl flex items-center justify-center shadow-md">
-                <Calculator className="text-blue-900" size={20} />
-              </div>
-              <div>
-                <h1 className="text-white font-bold text-lg sm:text-xl tracking-tight">Maths Tools</h1>
-                <p className="text-blue-200 text-xs hidden sm:block">Interactive Learning</p>
-              </div>
+              <TeachingNav />
+              <h1 className="text-slate-900 font-bold text-lg tracking-tight">Maths Tools</h1>
             </div>
-
-            <div className="order-last w-full lg:order-none lg:w-auto"><TeachingNav dark /></div>
             <div className="flex items-center gap-1 sm:gap-2">
             {/* Menu — developing tools (needs a server session) and "view as" (phone / tablet / laptop); room for more settings later */}
             <div className="relative" ref={menuRef}>
               <button
                 onClick={() => setMenuOpen((o) => !o)}
                 aria-label="Menu" aria-expanded={menuOpen}
-                className={`relative w-11 h-11 rounded-xl flex items-center justify-center text-white transition-colors ${menuOpen ? 'bg-blue-800' : 'hover:bg-blue-800'}`}
+                className={`relative w-11 h-11 rounded-xl flex items-center justify-center text-slate-700 transition-colors ${menuOpen ? 'bg-slate-100' : 'hover:bg-slate-100'}`}
               >
                 {menuOpen ? <X size={24} /> : <Menu size={24} />}
                 {(devMode || viewOverride) && <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-amber-400 border border-blue-900" />}

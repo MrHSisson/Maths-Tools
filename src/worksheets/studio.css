@@ -1,7 +1,7 @@
 .ws {background:#ededed; min-height:100vh; color:#192840; font-size:14px}
 .ws-bar,.ws aside {background:white; padding:14px 22px; position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:10px; flex-wrap:wrap; border-bottom:1px solid #d4ddea}
 .ws-bar strong {font-size:17px; margin-right:14px}
-.ws :is(header,aside) :is(button,a,select,input:not([hidden]),textarea) {display:flex; align-items:center; justify-content:center; gap:7px; padding:7px; border:1px solid #dae1ea; border-radius:7px; background:white; font-weight:500; color:#243854; max-width:220px}
+.ws :is(header,aside) :is(button,a,select,input:not([hidden]),textarea):not([aria-controls],nav a) {display:flex; align-items:center; justify-content:center; gap:7px; padding:7px; border:1px solid #dae1ea; border-radius:7px; background:white; font-weight:500; color:#243854; max-width:220px}
 .ws :is(header,aside) :is(button,a):hover,.ws header button[aria-pressed=true] {background:#edf4ff;color:#153f97}
 .ws header button.ws-primary {background:#193c89;color:white;padding-inline:14px}
 .ws button:disabled {opacity:.35}

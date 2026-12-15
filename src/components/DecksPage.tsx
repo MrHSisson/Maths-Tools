@@ -1,7 +1,5 @@
 import TeachingNav from "./TeachingNav";
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, Presentation } from 'lucide-react';
 import { lockDevMode, unlockDevMode, useDevMode } from '../devMode';
 import DecksTab from './DecksTab';
 
@@ -11,15 +9,13 @@ import DecksTab from './DecksTab';
 export default function DecksPage() {
   return (
     <div className="min-h-screen bg-white">
-      <header className="sticky top-0 z-50 bg-blue-900 shadow-xl shadow-blue-900/10">
-        <div className="max-w-7xl mx-auto flex items-center gap-3 px-4 sm:px-6 py-3 sm:py-4">
-          <Link to="/" aria-label="Back to Maths Tools" className="grid h-11 w-11 place-items-center rounded-xl text-white hover:bg-blue-800"><ArrowLeft size={22} /></Link>
-          <Presentation className="text-blue-200" size={20} />
-          <h1 className="text-lg font-bold tracking-tight text-white sm:text-xl">Decks</h1>
+      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
+        <div className="max-w-7xl mx-auto flex items-center gap-3 px-4 sm:px-6 py-2">
+          <TeachingNav />
+          <h1 className="text-lg font-bold tracking-tight text-slate-900">Decks</h1>
           <SignIn />
         </div>
       </header>
-      <div className="border-b py-1"><TeachingNav /></div>
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24"><DecksTab /></main>
     </div>
   );
@@ -31,7 +27,7 @@ function SignIn() {
   const [open, setOpen] = useState(false);
   const [password, setPassword] = useState('');
   const [wrong, setWrong] = useState("");
-  const link = 'rounded-lg px-2 py-1.5 text-sm font-medium text-blue-200 hover:bg-blue-800 hover:text-white';
+  const link = 'rounded-lg px-2 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100';
   if (signedIn) return <button type="button" onClick={() => void lockDevMode()} className={`ml-auto ${link}`}>Sign out</button>;
   return (
     <div className="relative ml-auto">
