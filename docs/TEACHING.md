@@ -1,6 +1,6 @@
 # Preparing and teaching a lesson
 
-Use the calculator beside the page title to switch between **Tools**, **Decks**, **Worksheets** and **Representations**. The tick marks the current area.
+Use the calculator at the top left to switch between **Tools**, **Decks**, **Worksheets** and **Representations**. The tick marks the current area.
 
 Use this guide for the worksheet-studio preview. Sign in on **Decks** to see the working library. A Vercel login opens a protected preview. **Sign in** inside Maths Tools unlocks teaching controls. Use a trusted device. Signing out can leave drafts in the browser.
 

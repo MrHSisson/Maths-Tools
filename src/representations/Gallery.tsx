@@ -1,4 +1,4 @@
-import TeachingNav from "../components/TeachingNav";
+import { TeachingHeader } from "../components/TeachingNav";
 import {useDevMode} from "../devMode";
 import {share,unshare,useShared,type Shared} from "./shared";
 import {LineControls} from "../worksheets/LineControls";
@@ -196,11 +196,23 @@ export default function Gallery({picker}:{picker?:Picker}={}){
     return entry && matches(p.name+" "+entry[1],inShared?"Shared":"Saved",entry[3]);
   });
   const lab=!picker && matches("Grapher Lab","Algebra","graphs quadratic curves intersections transformations inequalities");
-  return <main className="rep" data-selection={choices.length>0}>
+  const standalone = !picker && location.protocol !== "file:";
+  const groups = ["All",...new Set(entries.map(e=>e[2])),"Saved",...(signedIn?["Shared"]:[])];
+  const filter = (value:string) => {select(value);if(sharedRoute)navigate("library");};
+  const label = (value:string) => value==="Saved" ? "Saved ("+saved.length+")" : value;
+  return <div className={standalone ? "rep-library" : undefined}>
+    {standalone && <TeachingHeader title="Representations" />}
+    <main className="rep" data-selection={choices.length>0}>
     {active?<Playground picker={picker} cloud={cloud} updated={shared.update} back={()=>{if(cloud){select("Shared");shared.reload();}navigate("library");}} preset={preset} save={save} remove={remove} entry={active} key={hash} add={choices.length<200?choice=>choose([...choices,choice]):undefined}/>:<>
-      <header className={picker ? undefined : "rounded-2xl border border-blue-900 bg-blue-900 px-4 py-2"}><div className="flex items-center gap-2">{!picker && location.protocol!=="file:" && <TeachingNav />}<h1>Representations</h1></div><label><Search size={18}/><input type="search" aria-label="Search representations" placeholder="Search models or topics" value={query} onChange={e=>search(e.target.value)}/></label></header>
-      <div className="rep-row">{["All",...new Set(entries.map(e=>e[2])),"Saved",...(signedIn?["Shared"]:[])].map(t=>
-        <button key={t} aria-pressed={topic===t} onClick={()=>{select(t);if(sharedRoute)navigate("library");}}>{t==="Saved"?"Saved ("+saved.length+")":t}</button>)}</div>
+      <header>
+        {!standalone && <h1>Representations</h1>}
+        <label><Search size={17}/><input type="search" aria-label="Search representations" placeholder="Search models or topics" value={query} onChange={e=>search(e.target.value)}/></label>
+        {standalone && <select aria-label="Filter representations" value={topic} onChange={e=>filter(e.target.value)}>
+          {groups.map(t=><option key={t} value={t}>{t==="All"?"All topics":label(t)}</option>)}
+        </select>}
+      </header>
+      <div className="rep-row rep-filters">{groups.map(t=>
+        <button key={t} aria-pressed={topic===t} onClick={()=>filter(t)}>{label(t)}</button>)}</div>
       {inShared && <div className="rep-import">
         <button className="rep-refresh" aria-label="Refresh shared presets" onClick={shared.reload}><RefreshCw size={16}/></button>
         <span role="status">{shared.status}</span>
@@ -250,5 +262,5 @@ export default function Gallery({picker}:{picker?:Picker}={}){
         </div>)}
       </div>
     </section>}
-  </main>;
+  </main></div>;
 }

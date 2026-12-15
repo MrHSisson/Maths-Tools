@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {ArrowUpRight, Cloud, FileText, Plus, Search, Upload} from "lucide-react";
-import TeachingNav from "../components/TeachingNav";
+import { TeachingHeader } from "../components/TeachingNav";
 import type {Sheet} from "./model";
 
 export default function WorksheetHome({library, templates, open, upload, shared}: {
@@ -13,14 +13,11 @@ export default function WorksheetHome({library, templates, open, upload, shared}
   const recent = [...library].filter(([,s])=>matches(s));
   const examples = templates.filter(matches);
   return <div className="min-h-screen bg-stone-50 text-slate-900">
-    <header className="border-b border-blue-900 bg-blue-900">
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2">
-        <TeachingNav /><h1 className="text-lg font-bold text-white">Worksheets</h1>
+    <TeachingHeader title="Worksheets">
         <button className="ml-auto flex h-11 items-center gap-2 text-sm font-semibold text-white" onClick={upload} title="Import JSON" aria-label="Import JSON">
           <Upload size={17}/><span className="hidden sm:inline">Import</span>
         </button>
-      </div>
-    </header>
+    </TeachingHeader>
     <main className="mx-auto max-w-6xl px-4 pb-12 pt-6 sm:pt-10">
       <div className="mb-8 flex flex-wrap items-center gap-3">
         <label className="mr-auto flex h-11 w-full items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-slate-500 focus-within:ring-2 sm:w-80">

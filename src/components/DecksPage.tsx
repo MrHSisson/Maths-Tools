@@ -1,4 +1,4 @@
-import TeachingNav from "./TeachingNav";
+import { TeachingHeader } from "./TeachingNav";
 import { useState } from 'react';
 import { lockDevMode, unlockDevMode, useDevMode } from '../devMode';
 import DecksTab from './DecksTab';
@@ -9,13 +9,9 @@ import DecksTab from './DecksTab';
 export default function DecksPage() {
   return (
     <div className="min-h-screen bg-white">
-      <header className="sticky top-0 z-50 border-b border-blue-900 bg-blue-900">
-        <div className="max-w-7xl mx-auto flex items-center gap-3 px-4 sm:px-6 py-2">
-          <TeachingNav />
-          <h1 className="text-lg font-bold tracking-tight text-white">Decks</h1>
-          <SignIn />
-        </div>
-      </header>
+      <TeachingHeader title="Decks">
+        <SignIn />
+      </TeachingHeader>
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24"><DecksTab /></main>
     </div>
   );

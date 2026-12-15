@@ -1,7 +1,4 @@
 .rep{max-width:1190px;margin:auto;padding:36px 4% 80px;color:#172d4d}
-.rep header.bg-blue-900 h1 {color:white;margin:0;font-size:clamp(19px,3vw,24px)}
-.rep header.bg-blue-900 {margin-bottom:16px}
-.rep header.bg-blue-900 label {flex-wrap:nowrap;max-width:100%}
 .rep h1{font-size:clamp(28px,4vw,42px);font-weight:720;letter-spacing:-.045em;margin:20px 0}
 .rep header,.rep-row,.rep-link,.rep-grid strong,.rep header label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rep header,.rep-grid strong,.rep aside .rep-row{justify-content:space-between}
@@ -55,3 +52,25 @@
 .rep-grid strong,.rep h1{overflow-wrap:anywhere}
 .rep-refresh{display:grid;place-items:center;width:40px;height:40px;border:1px solid #dce1e7;border-radius:50%;background:white}
 @media(max-width:700px){.rep .rep-row button,.rep .rep-actions button,.rep aside select{min-height:40px}.rep-save{min-width:0}}
+
+/* Keep library styling separate from the embedded picker. */
+.rep-library {min-height:100vh;background:#fafaf9}
+.rep-library .rep {max-width:1152px;padding:40px 16px 80px;color:#0f172a}
+.rep-library .rep>header label {width:min(100%,320px);flex-wrap:nowrap;color:#64748b;height:44px;padding:0 12px;border-color:#e2e8f0;border-radius:12px}
+.rep-library .rep>header input {width:auto;flex:1;color:#0f172a}
+.rep-library .rep>header select {display:none}
+.rep-library .rep-filters button {border-radius:8px;font-size:13px;font-weight:500;padding:8px 12px}
+.rep-library .rep-filters button[aria-pressed=true] {background:#1e293b;border-color:#1e293b}
+.rep-library .rep-grid {gap:12px}
+.rep-library .rep-grid>a {padding:16px;border-radius:16px;box-shadow:none;border:1px solid #e2e8f0;background:white;color:#0f172a}
+.rep-library .rep-grid>a:hover {border-color:#93b5e2;box-shadow:0 2px 8px #172d4d0b}
+.rep-library .rep-grid strong {font-size:15px}
+.rep-library .rep-grid small {color:#64748b;font-size:12px}
+.rep-library .rep-lab svg {color:#1e3a8a}
+@media(max-width:700px) {
+  .rep-library .rep {padding-top:24px}
+  .rep-library .rep-filters {display:none}
+  .rep-library .rep>header {margin-bottom:16px}
+  .rep-library .rep>header select {display:block;width:100%;height:44px;color:#1e293b}
+  .rep-library .rep>header label {width:100%}
+}

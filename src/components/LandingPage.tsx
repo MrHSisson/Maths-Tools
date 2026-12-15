@@ -1,4 +1,4 @@
-import TeachingNav from "./TeachingNav";
+import { TeachingHeader } from "./TeachingNav";
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Calculator, ChevronDown, ChevronRight, Columns, FlaskConical, Info, Menu, Monitor, Search, Smartphone, Tablet, X } from 'lucide-react';
@@ -292,14 +292,8 @@ export default function LandingPage(): JSX.Element {
   return (
     <div className="min-h-screen bg-white">
       {/* Header Bar */}
-      <header className="sticky top-0 z-50 border-b border-blue-900 bg-blue-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 sm:gap-3">
-              <TeachingNav />
-              <h1 className="text-white font-bold text-lg tracking-tight">Maths Tools</h1>
-            </div>
-            <div className="flex items-center gap-1 sm:gap-2">
+      <TeachingHeader title="Maths Tools">
+        <div className="flex items-center gap-1 sm:gap-2">
             {/* Menu — developing tools (needs a server session) and "view as" (phone / tablet / laptop); room for more settings later */}
             <div className="relative" ref={menuRef}>
               <button
@@ -400,9 +394,7 @@ export default function LandingPage(): JSX.Element {
               )}
             </div>
             </div>
-          </div>
-        </div>
-      </header>
+      </TeachingHeader>
 
       {/* Hero Section */}
       <div className="px-4 pt-8 pb-2 sm:pt-14 sm:px-6">

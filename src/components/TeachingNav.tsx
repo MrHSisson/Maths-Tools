@@ -1,5 +1,5 @@
-import { useEffect, useId, useRef, useState } from "react";
-import { Calculator, Check, ChevronDown, FileText, Presentation, Shapes } from "lucide-react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { Calculator, Check, FileText, Presentation, Shapes } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 const areas = [
@@ -39,8 +39,8 @@ export default function TeachingNav() {
   return <div ref={root} className="relative shrink-0 print:hidden">
     <button ref={trigger} type="button" aria-label="Switch teaching area" title="Switch teaching area"
       aria-expanded={open} aria-controls={id} onClick={() => setOpen(v => !v)}
-      className="inline-flex h-11 items-center justify-center gap-1 rounded-xl bg-white px-2 text-blue-900 hover:bg-blue-50 aria-expanded:bg-blue-100">
-      <Calculator size={21} /><ChevronDown size={14} className={open ? "rotate-180" : ""} />
+      className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-blue-900 hover:bg-blue-50 aria-expanded:bg-blue-100">
+      <Calculator size={21} />
     </button>
     {open && <nav id={id} aria-label="Teaching resources"
       className="absolute left-0 top-full z-50 mt-2 w-60 max-w-[85vw] rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl shadow-slate-900/10">
@@ -51,4 +51,14 @@ export default function TeachingNav() {
         </NavLink>)}
     </nav>}
   </div>;
+}
+
+export function TeachingHeader({title, children}: {title: string; children?: ReactNode}) {
+  return <header className="sticky top-0 z-50 border-b border-blue-900 bg-blue-900">
+    <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
+      <TeachingNav />
+      <h1 className="sr-only">{title}</h1>
+      {children}
+    </div>
+  </header>;
 }
