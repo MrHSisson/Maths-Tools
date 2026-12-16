@@ -12,7 +12,7 @@ export interface PicturePart { key: string; title: string; node: ReactNode; /** 
 const useIso = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /** a picture shown at a size of its own and scaled to fit the box it is in (the small copy, and a table that has no size of its own) */
-export function Scaled({ node, natural, max = 1.6 }: { node: ReactNode; natural?: boolean; max?: number }) {
+function Scaled({ node, natural, max = 1.6 }: { node: ReactNode; natural?: boolean; max?: number }) {
   const box = useRef<HTMLDivElement>(null), inner = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(1);
   useIso(() => {
