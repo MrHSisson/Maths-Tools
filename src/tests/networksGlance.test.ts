@@ -12,3 +12,14 @@ it("distinguishes the tree, closed inspection walk and shortest tour on one road
     expect(article).toContain("<strong>" + [9, 27, 15][i] + " km</strong>");
   });
 });
+
+it("leads with reusable methods and covers modelling before relying on examples", () => {
+  const page = renderToStaticMarkup(createElement(NetworksGlance));
+  for (const section of ["DB1 ·", "DB2 ·", "DB3 ·", "DB4 ·", "DB5 ·"]) expect(page).toContain(section);
+  for (const article of page.split("<article").slice(1)) {
+    const [guide, worked] = article.split("<figure>");
+    expect(guide).toContain("<h4>");
+    expect(guide).not.toContain(" km");
+    expect(worked).toContain("Worked example");
+  }
+});

@@ -27,74 +27,89 @@ function trace(route: string, caption: string, colour: EdgeState): SolveStep {
   return { caption, runningTotal, edgeStates };
 }
 
-const methods: { goal: string; name: string; purpose: string; step: SolveStep;
-  measure: string; sections: { title: string; lines: string[] }[] }[] = [
+interface Method {
+  goal: string;
+  name: string;
+  purpose: string;
+  result: string;
+  principle: string;
+  techniques: { title: string; steps: string[] }[];
+  distinction: string;
+  example: { step: SolveStep; explanation: string };
+}
+
+const methods: Method[] = [
   {
-    goal: "Connect every site", name: "Minimum spanning tree",
-    purpose: "Lay the least cable along roads so every site can reach every other site. Pay once per link.",
-    measure: "Cable length",
-    step: trace("ABCD", "Tree edges AB, BC and CD", "tree"),
-    sections: [
-      { title: "Kruskal’s algorithm", lines: [
-        "Sort the edges by increasing weight. Start with no edges.",
-        "Accept the next edge unless it closes a cycle. Separate pieces can grow before they join.",
-        "Stop after n − 1 accepted edges for n nodes. Add their weights.",
+    goal: "Connect all nodes",
+    name: "Minimum spanning tree",
+    purpose: "Choose which links to build so every node can reach every other at the least total cost. Use this for laying cables, pipes or access roads. Pay for each chosen link once.",
+    result: "Minimum connector · n − 1 arcs",
+    principle: "A spanning tree connects all n nodes without cycles. There is exactly one path between each pair. Removing any tree arc disconnects it. Adding one extra arc creates a cycle.",
+    techniques: [
+      { title: "Kruskal’s algorithm", steps: [
+        "List all arcs in increasing order of weight. Start with no arcs selected.",
+        "Accept the next arc if its ends are in different components. Reject it if a path already joins them, since it would close a cycle.",
+        "Stop at n − 1 accepted arcs. Record their order and sum their weights.",
       ] },
-      { title: "Prim’s algorithm", lines: [
-        "Start at any node. Choose the cheapest edge joining a selected node to an unselected one.",
-        "Add the new node. In a matrix, scan selected rows against unselected columns.",
-        "Repeat until all nodes are included. Record the order. Ties can give different trees of equal cost.",
-      ] },
-      { title: "Growing from C", lines: [
-        "Choose BC (3), cheaper than CD (4) or AC (7).",
-        "From B and C, choose BA (2). Then take CD (4) to reach D.",
-        "Three edges connect four sites. 3 + 2 + 4 = 9 km.",
+      { title: "Prim’s algorithm", steps: [
+        "Select the specified start node, or any node if none is given.",
+        "Choose the lightest arc from any selected node to an unselected node. Add the arc and the new node.",
+        "For a matrix, highlight selected rows and cross out selected columns. Take the smallest available entry across all highlighted rows. Repeat until all nodes are included.",
       ] },
     ],
+    distinction: "Kruskal can grow separate trees. Prim grows one tree. Both give the minimum total on a connected undirected network. Ties can produce different trees of the same weight.",
+    example: {
+      step: trace("ABCD", "Tree arcs AB, BC and CD", "tree"),
+      explanation: "Prim from C selects CB (3), then BA (2) from the growing tree, then CD (4). Kruskal takes AB, BC, CD in weight order. Both connect four nodes for 2 + 3 + 4.",
+    },
   },
   {
-    goal: "Cover every road", name: "Route inspection",
-    purpose: "Inspect every road at least once and return to the depot. Pay for each traversal.",
-    measure: "Closed walk",
-    step: trace("ABCDACBA", "Repeat AB and BC (purple)", "tree"),
-    sections: [
-      { title: "Chinese postman algorithm", lines: [
-        "Add all edge weights once. Find all nodes of odd degree. If none are odd, an Eulerian circuit already exists.",
-        "List all pairings of the odd nodes. Use shortest path distances within each pair, including indirect paths.",
-        "Choose the least total pairing cost. Duplicate those paths and add that cost to the original total.",
-        "Trace an Eulerian circuit through every edge copy exactly once.",
+    goal: "Traverse every arc",
+    name: "Route inspection",
+    purpose: "Find the shortest walk covering each arc at least once. Use this for gritting roads or checking every pipe. Repeated arcs are allowed and each traversal adds to the cost.",
+    result: "All arc weights + least extra cost",
+    principle: "Every arrival needs a departure except at distinct endpoints. A connected network has an Eulerian circuit if all degrees are even. Exactly two odd nodes give an open Eulerian trail between them.",
+    techniques: [
+      { title: "Closed route · Chinese postman", steps: [
+        "Add all arc weights once and list the odd nodes. If there are none, no repeats are needed.",
+        "Pair the odd nodes in every possible way. For A, B, C, D compare AB + CD, AC + BD and AD + BC using shortest path distances.",
+        "Choose the least total pairing cost. Duplicate every arc along those paths. Only the path endpoints change parity.",
+        "Add the extra cost and trace a circuit using each arc copy once. Start and finish at the same node.",
       ] },
-      { title: "Different start and finish", lines: [
-        "For fixed distinct endpoints, adjust the list of odd nodes. Remove it if present or add it if absent. Pair the resulting set as above.",
-      ] },
-      { title: "Repairing odd degrees", lines: [
-        "All roads total 22. Only A and C have odd degree.",
-        "A–B–C costs 5, less than AC at 7. Repeat AB and BC.",
-        "A–B–C–D–A–C–B–A covers all roads. 22 + 5 = 27 km.",
+      { title: "Open route", steps: [
+        "For two specified endpoints, remove each from the odd list if present, or add it if absent. Pair the revised list.",
+        "If endpoints are free, compare the permitted choices. Leave exactly the two endpoints odd in the augmented network.",
       ] },
     ],
+    distinction: "A shortest path can pass through other nodes. Choosing the cheapest pair first may leave an expensive final pair. Compare whole pairings.",
+    example: {
+      step: trace("ABCDACBA", "Repeat AB and BC", "tree"),
+      explanation: "The arcs total 22. A and C are odd. Repeat A–B–C for 5 instead of AC for 7. A closed walk is A–B–C–D–A–C–B–A. Starting at A and finishing at C would cost just 22.",
+    },
   },
   {
-    goal: "Visit every site", name: "Travelling salesperson",
-    purpose: "Visit every site and return to the start at minimum cost. A tour need not use every road.",
-    measure: "Shortest tour",
-    step: trace("ABCDA", "Tour A–B–C–D–A", "added"),
-    sections: [
-      { title: "Upper bound · nearest neighbour", lines: [
-        "Go to the nearest unvisited site. Repeat until all sites are visited, then include the return journey.",
-        "Any valid tour gives an upper bound. Try other starts and ties. Keep the smallest tour cost.",
+    goal: "Visit every node",
+    name: "Travelling salesperson",
+    purpose: "Plan the cheapest round trip for deliveries or service calls. Visit every destination and return to the start. A valid tour can skip roads.",
+    result: "Best lower ≤ optimum ≤ best upper",
+    principle: "A Hamiltonian cycle visits each node once before returning. If revisits are allowed, work on a complete table of shortest distances, then expand each journey back into roads.",
+    techniques: [
+      { title: "Upper bound · nearest neighbour", steps: [
+        "Move to the nearest unvisited node. Unlike Prim, choose only from the current node.",
+        "After the last visit, add the return cost. No valid tour costs less than the optimum.",
+        "Try other starts and ties. Keep the smallest upper bound.",
       ] },
-      { title: "Lower bound · vertex deletion", lines: [
-        "Delete one vertex and its edges. Find a minimum spanning tree on the remaining vertices.",
-        "Add the two cheapest distinct edges incident to the deleted vertex. Repeat for other deletions and keep the largest bound.",
-        "Deleting a vertex from a tour leaves a spanning path. It cannot cost less than the remaining minimum tree.",
-      ] },
-      { title: "Proving the optimum", lines: [
-        "From A, nearest neighbour gives A–B–C–D–A for 2 + 3 + 4 + 6 = 15.",
-        "Delete D. The tree AB, BC costs 5. Reconnect D for 4 + 6.",
-        "Bounds agree at 15, so 15 km is optimal.",
+      { title: "Lower bound · vertex deletion", steps: [
+        "Delete a node and its arcs. Find a minimum tree spanning the rest.",
+        "Add its two cheapest distinct incident arcs. Try other deletions. Keep the largest lower bound.",
+        "Any tour loses two arcs and leaves a spanning path when a node is deleted. That path costs at least the tree weight.",
       ] },
     ],
+    distinction: "The lower bound may come from a branched graph. Matching bounds prove optimality. Their gap is the most the best known tour could improve.",
+    example: {
+      step: trace("ABCDA", "Tour A–B–C–D–A", "added"),
+      explanation: "AC = 5 via B and BD = 7 via C. From A, nearest neighbour gives A–B–C–D–A for 15. Delete D. The tree costs 5. Add 4 + 6 to prove 15 is optimal.",
+    },
   },
 ];
 
@@ -104,34 +119,51 @@ export default function NetworksGlance() {
       <header>
         <div>
           <h2>Networks · DB1–5</h2>
-          <p><strong>One map, three costs.</strong> Nodes A–D are sites. Each edge is a two-way road weighted by its length in km.
-            Decide whether to connect sites, cover roads or visit sites.</p>
+          <div className="hidden print:block">Connect sites · traverse links · visit destinations</div>
+          <p><strong>Choose the method by what must be included.</strong> Building a network, covering every link and visiting every destination are three different optimisation problems.</p>
         </div>
+        <div className="db-print-map"><span>Example network (km)<br />AB 2 · BC 3 · CD 4<br />AD 6 · AC 7</span><NetworkView network={network} background="white" /></div>
         <button type="button" onClick={() => window.print()}><Printer size={17} /> Print A4</button>
       </header>
+      <div className="db-basics">
+        <h3>DB1 · Read the network</h3>
+        <p>A <b>network</b> is a weighted graph. A <b>node</b> is a vertex. An <b>arc</b> links nodes. Its <b>weight</b> measures cost, time or distance. <b>Degree</b> counts incident arc ends. In an undirected network the degrees sum to twice the number of arcs.</p>
+        <p>In a <b>weight matrix</b>, read from row to column. Two-way links of equal weight give a symmetric matrix. Check the key for missing arcs. Do not treat a missing arc as free. A shortest-distance table can include indirect journeys.</p>
+      </div>
       <div className="db-methods">
-        {methods.map(({ goal, name, purpose, step, measure, sections }, index) => (
+        {methods.map(({ goal, name, purpose, result, principle, techniques, distinction, example }, index) => (
           <article key={name}>
-            <div className="db-goal">0{index + 1} · {goal}</div>
-            <h3>{name}</h3>
-            <p>{purpose}</p>
-            <figure>
-              <div className="db-map" role="img" aria-label={network.edges.map(e => e.id + " " + e.weight + " km").join(", ")}><NetworkView network={network} step={step} background="white" /></div>
-              <figcaption>{step.caption}</figcaption>
-            </figure>
-            <div className="db-total">{measure}<strong>{step.runningTotal} km</strong></div>
-            {sections.map(({ title, lines }) => (
+            <div className="db-lead">
+              <div className="db-goal">DB{index + 2} · {goal}</div>
+              <h3>{name}</h3>
+              <p>{purpose}</p>
+            </div>
+            <div className="db-result">{result}</div>
+            <p>{principle}</p>
+            {techniques.map(({ title, steps }) => (
               <section key={title}>
                 <h4>{title}</h4>
-                <ol>{lines.map(line => <li key={line}>{line}</li>)}</ol>
+                <ol>{steps.map(line => <li key={line}>{line}</li>)}</ol>
               </section>
             ))}
+            <p className="db-key">{distinction}</p>
+            <figure>
+              <div className="db-total">Worked example<strong>{example.step.runningTotal} km</strong></div>
+              <div className="db-map" role="img" aria-label={network.edges.map(e => e.id + " " + e.weight + " km").join(", ")}>
+                <NetworkView network={network} step={example.step} background="white" />
+              </div>
+              <figcaption><b>{example.step.caption}</b> · weights in km</figcaption>
+              <p>{example.explanation}</p>
+            </figure>
           </article>
         ))}
       </div>
-      <aside><strong>Model checks · DB5</strong>　For a tour where revisiting junctions is allowed, complete the distance table with shortest paths.
-        Here BD costs 7 via C and AC costs 5 via B. A missing road never means zero cost.
-        For one-way roads, model directions explicitly. The undirected odd-degree method no longer applies.</aside>
+      <aside>
+        <h3>DB5 · Evaluate and refine the model</h3>
+        <p><b>Weights.</b> Shorter roads may take longer in traffic. Replace distance with travel time for the relevant time of day and recalculate.</p>
+        <p><b>Restrictions.</b> Remove closed links and check connectivity. For a compulsory tree arc, select it before applying Kruskal and reject cycles.</p>
+        <p><b>Direction.</b> Model one-way roads with directed arcs. Check that the required journeys remain possible. The undirected odd-node rule no longer applies.</p>
+      </aside>
     </section>
   );
 }
