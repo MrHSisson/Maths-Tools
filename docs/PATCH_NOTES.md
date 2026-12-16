@@ -142,6 +142,13 @@ Every picture on a Studio page now has the full-screen button, not just Critical
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc.
 
+## 2026-12-16 — Studio: two pictures as a large one and a small one (phone, trial)
+
+On a phone, a network with its matrix is pinned in the working as one large picture and one small one; tapping the small one swaps them. Two placements of the small one are on the layouts page to compare: a row above the large picture, and its corner (?focus=corner).
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Trial for Harry to choose from; the laptop working is unchanged.
+
 ## 2026-12-16 — Studio: Explain and justify becomes a reasoning topic on each Network flows page
 
 - Cuts, Max flow and min cut, Augmenting flows and Refining flow models each have a "Reason about …" topic with only the reasoning ideas that belong to that page (for example "what a cut tells you" on Cuts). The Network flows exam page no longer has an Explain and justify row, and the hub lists each reasoning topic under its specification statement. Older-spec-only ideas are left out.

@@ -4,13 +4,15 @@ import { useEffect, useRef, useState } from "react";
 // iframe at a real laptop width (1366×768) or a real phone width (390×800), so what is judged here is exactly what is built and cannot drift from it.
 // Pages open with ?working=1&wstep=N (StudioSkill, WorkingPopup). Developing-tools mode only.
 
-type Layout = { id: string; name: string; parts: string; page: string; url: string; step: number };
+type Layout = { id: string; name: string; parts: string; page: string; url: string; step: number; phoneOnly?: boolean };
 const Q = "&level=1&seed=11";
 const LAYOUTS: Layout[] = [
   { id: "steps-devpic", name: "Steps + developing picture", parts: "Working steps · developing picture", page: "Augmenting flows", url: `/studio-flow-augment?tool=augment${Q}`, step: 3 },
   { id: "steps-static", name: "Steps + static diagram", parts: "Working steps · static diagram", page: "Work done", url: `/studio-work-done?tool=fd${Q}`, step: 2 },
   { id: "canvas-devpic", name: "Working canvas + developing picture", parts: "Working canvas · developing picture", page: "Graphical linear programming", url: `/studio-graphical?tool=region${Q}`, step: 3 },
   { id: "pages-steps", name: "Picture pages + working", parts: "Picture pages · working", page: "Mixed strategies", url: `/studio-game-mixed?tool=gtMixGraph${Q}`, step: 3 },
+  { id: "two-above", name: "Two pictures: small one above", parts: "Network + matrix: one large, one small row above it; tap the small one to swap", page: "Minimum spanning tree (Prim's on a table)", url: `/studio-minimum-spanning-tree?tool=primMatrix${Q}&focus=above`, step: 3, phoneOnly: true },
+  { id: "two-corner", name: "Two pictures: small one in the corner", parts: "Network + matrix: one large, one small in its corner; tap the small one to swap", page: "Minimum spanning tree (Prim's on a table)", url: `/studio-minimum-spanning-tree?tool=primMatrix${Q}&focus=corner`, step: 3, phoneOnly: true },
   { id: "steps-only", name: "Steps only", parts: "Working steps", page: "Formulating linear programmes", url: `/studio-formulating?tool=constraint${Q}`, step: 2 },
 ];
 
@@ -41,7 +43,7 @@ export default function StudioLayouts() {
         <h1 className="mt-2 text-3xl font-semibold">Studio layouts</h1>
         <p className="mt-1 text-sm text-slate-500">Each layout is the real Studio page, at a real laptop or phone width. Click inside it to use it as normal.</p>
 
-        <div className="mt-5 flex flex-wrap gap-2">{LAYOUTS.map((l, i) => <button key={l.id} onClick={() => setId(l.id)} className={pill(l.id === id)}>{i + 1} · {l.name}</button>)}</div>
+        <div className="mt-5 flex flex-wrap gap-2">{LAYOUTS.map((l, i) => <button key={l.id} onClick={() => { setId(l.id); if (l.phoneOnly) setMobile(true); }} className={pill(l.id === id)}>{i + 1} · {l.name}</button>)}</div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <button onClick={() => setMobile(false)} className={pill(!mobile)}>Desktop</button>
           <button onClick={() => setMobile(true)} className={pill(mobile)}>Mobile</button>

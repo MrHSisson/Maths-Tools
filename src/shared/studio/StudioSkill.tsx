@@ -32,6 +32,7 @@ import { GxGraphOnly } from "../decision/GxWorking";
 import InfoTip from "./InfoTip";
 import { InStudio } from "./studioContext";
 import { WithExpand, ExpandButton } from "./Expandable";
+import type { PicturePart } from "./FocusPair";
 
 // ═════════════════════════════════════════════════════════════════════
 // StudioSkill — the Studio design for an ordinary skill tool (one question, its working, its answer), taking the same props as DecisionShell so a Decision tool can be switched over by
@@ -224,8 +225,15 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   // the picture as the old page drew it: the tool's own canvas, or the network; with the matrix, the key and the tool's footer beneath
   const questionNet = () => (problem.vertexOnlyQuestion ? { ...netOf(problem), edges: [] } : netOf(problem));   // a table-only question draws just the vertices
   const matrixMode = problem.matrixMode ?? (config.hideMatrix ? "off" : config.questionMatrix ? "question" : "working");
+  const canvasOf = (st: SolveStep | undefined): ReactNode => (renderCanvas ? renderCanvas(problem, st) : problem.network || st?.network ? <NetworkView network={st?.network ?? (!st ? questionNet() : netOf(problem))} step={st} background="#ffffff" /> : null);
+  // a network and its matrix are two pictures at a step: the phone's working pins them as a large one and a small one that swap (FocusPair)
+  const partsOf = (st: SolveStep | undefined): PicturePart[] | null => {
+    const canvas = canvasOf(st);
+    if (!canvas || !problem.network || !(matrixMode === "question" || (matrixMode === "working" && !!st))) return null;
+    return [{ key: "network", title: "Network", node: canvas }, { key: "matrix", title: "Table", natural: true, node: <MatrixView network={netOf(problem)} step={st} bare missing={config.matrixMissing} /> }];
+  };
   const shown = (st: SolveStep | undefined): ReactNode => {
-    const canvas = renderCanvas ? renderCanvas(problem, st) : problem.network || st?.network ? <NetworkView network={st?.network ?? (!st ? questionNet() : netOf(problem))} step={st} background="#ffffff" /> : null;
+    const canvas = canvasOf(st);
     const legend = problem.legend ?? config.legend;
     const footer = typeof config.canvasFooter === "function" ? config.canvasFooter(problem) : config.canvasFooter;
     const matrix = (matrixMode === "question" || (matrixMode === "working" && !!st)) && !!problem.network;
@@ -412,7 +420,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
         optionsAt={(i) => groups.filter((o, k) => groups.findIndex((g) => g.key === o.key) === k && offeredAt(o, i + 1, sub)).map((o) => levelOption(o, i + 1)).filter((o) => o.choices.length > 1)
           .map((o) => { const on = optionValue(o, undefined, i + 1, sub).split(","); return { title: o.label, info: o.info, items: o.choices.map((c) => ({ label: c.label, on: on.includes(c.value) })) }; })} />}
 
-      {working && <WorkingPopup key={String(every)} problem={problem} shown={shown} title="Working" prompt={problem.prompt} steps={wSteps} model={null} onClose={() => setWorking(false)} onShowQuestion={() => setProjected(true)}
+      {working && <WorkingPopup key={String(every)} problem={problem} shown={shown} parts={partsOf} title="Working" prompt={problem.prompt} steps={wSteps} model={null} onClose={() => setWorking(false)} onShowQuestion={() => setProjected(true)}
         toggle={folded.length !== steps.length ? { every, onToggle: () => setEvery((e) => !e) } : undefined} />}
 
       {/* laptop and tablet: the actions float at the bottom right, so the card can use the whole screen above them; the phone keeps the row under the card and one floating New question */}

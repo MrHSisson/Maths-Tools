@@ -15,6 +15,7 @@ import QuestionText from "../decision/QuestionText";
 import { GxGraphOnly } from "../decision/GxWorking";
 import { MechPinned, buildChosen } from "../mechanics/MechWorking";
 import PhoneWorking from "./PhoneWorking";
+import type { PicturePart } from "./FocusPair";
 
 const useNarrowWindow = (): boolean => {
   const [n, setN] = useState(() => typeof window !== "undefined" && window.innerWidth <= 640);
@@ -40,10 +41,10 @@ function MechPage({ steps, idx }: { steps: MechStep[]; idx: number }) {
   );
 }
 
-export default function WorkingPopup({ problem, shown, title, prompt, steps, model, onClose, toggle, onShowQuestion }: {
+export default function WorkingPopup({ problem, shown, parts, title, prompt, steps, model, onClose, toggle, onShowQuestion }: {
   /** opens the Enlarged Question (question, givens and picture) over the working; the Question button and the picture both use it */
   onShowQuestion?: () => void;
-  problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode;
+  problem: DecisionProblem; shown: (st: SolveStep | undefined) => ReactNode; parts?: (st: SolveStep | undefined) => PicturePart[] | null;
   title: string; prompt: string; steps: SolveStep[]; model: string[] | null; onClose: () => void;
   toggle?: { every: boolean; onToggle: () => void };
 }) {
@@ -100,7 +101,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
         {phone && qOpen && <div className="max-h-[38vh] overflow-y-auto border-b border-slate-100 px-4 py-2.5"><QuestionText prompt={prompt} size="text-[13px] sm:text-sm" compact flat /></div>}
         {phone ? (
           /* phone: no split; the graph (if any) is pinned and the steps come down the page like written working, every step so far open at reading size */
-          <PhoneWorking problem={problem} shown={shown} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} open />
+          <PhoneWorking problem={problem} shown={shown} parts={parts} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} open />
         ) : (
           <div className="flex min-h-0 flex-1 flex-col gap-3 bg-slate-100/70 p-3 lg:flex-row">
             {figStep && (diagram

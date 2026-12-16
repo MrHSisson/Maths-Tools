@@ -7,13 +7,18 @@ import { GxGraphOnly } from "../decision/GxWorking";
 import { MechPinned, buildChosen } from "../mechanics/MechWorking";
 import { InlineMath } from "../components/MathRenderer";
 import { ExpandButton } from "./Expandable";
+import FocusPair, { type PicturePart } from "./FocusPair";
 
 // The working on a phone: no split and no big canvas. The graph (when there is one) stays pinned at a modest size at the top; below it the steps come down the page in small
 // type. By default each finished step folds to one line (tap to open it again) so only the step you are on is open, with the lines it adds in blue.
 // `open` (the phone's own pop-up) keeps every step so far open at reading size, like one page written down the screen, and scrolls to the newest step.
 
-export default function PhoneWorking({ problem, steps, idx, answer, shown, pinGraph = true, roomy = false, open: allOpen = false, scale = 1 }: { /** the tool's own picture at a step (a network, a flow, the critical-path boxes): pinned at the top as the developing picture, as the graph is */ shown?: (st: SolveStep | undefined) => ReactNode; problem: DecisionProblem; steps: SolveStep[]; idx: number; answer: string[] | null; pinGraph?: boolean; roomy?: boolean; open?: boolean; /** projection: the open page enlarged (laptop pop-up) */ scale?: number }) {
+/** where the small picture of a pair sits: above the large one (the default) or in its corner; ?focus=corner shows the second, for comparing */
+const focusVariant = (): "above" | "corner" => (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("focus") === "corner" ? "corner" : "above");
+
+export default function PhoneWorking({ problem, steps, idx, answer, shown, parts, pinGraph = true, roomy = false, open: allOpen = false, scale = 1 }: { /** two pictures that belong together at a step (a network and its matrix), pinned as a large one and a small one that swap */ parts?: (st: SolveStep | undefined) => PicturePart[] | null; /** the tool's own picture at a step (a network, a flow, the critical-path boxes): pinned at the top as the developing picture, as the graph is */ shown?: (st: SolveStep | undefined) => ReactNode; problem: DecisionProblem; steps: SolveStep[]; idx: number; answer: string[] | null; pinGraph?: boolean; roomy?: boolean; open?: boolean; /** projection: the open page enlarged (laptop pop-up) */ scale?: number }) {
   const [opened, setOpened] = useState<Record<number, boolean>>({});
+  const [bigKey, setBigKey] = useState("");   // which of two pinned pictures is the large one (the first, until one is tapped)
   const endRef = useRef<HTMLDivElement>(null);
   const newest = useRef<HTMLLIElement>(null);
   useEffect(() => {
@@ -25,6 +30,7 @@ export default function PhoneWorking({ problem, steps, idx, answer, shown, pinGr
   const mech = problem.mech && buildChosen(problem.mech) ? { ...problem.mech, display: "build" as const } : problem.mech;   // a blurred diagram the teacher chose to Build keeps building
   // a network, a flow, a pay-off table or a critical-path picture that develops with the working (the graph and mechanics diagrams have their own pins above)
   const developing = !problem.gx && !problem.mech?.scene && !!(problem.network || problem.flow || problem.cpa || problem.game || steps.some((x) => x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
+  const pair = developing && parts && cur ? parts(cur) : null;
   const size: StepSize = allOpen ? "page" : roomy ? "roomy" : "small";
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -33,8 +39,15 @@ export default function PhoneWorking({ problem, steps, idx, answer, shown, pinGr
       )}
       {developing && shown && pinGraph && cur && (
         <div className="relative shrink-0 border-b border-slate-100 bg-slate-50/60" data-developing-picture="">
-          <div className="relative h-[40vh] min-h-[230px] overflow-auto p-1"><div className="relative h-full min-w-[340px]">{shown(cur)}</div></div>
-          <ExpandButton render={() => shown(cur)} />
+          {pair
+            ? <>
+                <div className="relative h-[46vh] min-h-[260px] p-1"><FocusPair parts={pair} big={bigKey} onBig={setBigKey} variant={focusVariant()} /></div>
+                <ExpandButton render={() => (pair.find((x) => x.key === (bigKey || pair[0].key)) ?? pair[0]).node} />
+              </>
+            : <>
+                <div className="relative h-[40vh] min-h-[230px] overflow-auto p-1"><div className="relative h-full min-w-[340px]">{shown(cur)}</div></div>
+                <ExpandButton render={() => shown(cur)} />
+              </>}
         </div>
       )}
       {mech?.scene && mech.display !== "hidden" && pinGraph && (
