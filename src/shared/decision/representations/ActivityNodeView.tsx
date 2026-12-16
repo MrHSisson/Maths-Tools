@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useInStudio } from "../../studio/studioContext";
 import { END, START, type CpaActivity, type CpaLayout, type CpaViewState } from "../cpa";
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -23,6 +24,7 @@ interface ActivityNodeViewProps {
 }
 
 export default function ActivityNodeView({ acts, layout, view, qIndex, background = "#ffffff" }: ActivityNodeViewProps) {
+  const studio = useInStudio();   // on a Studio page a picture fits its page (full screen is for the detail); the old pages keep their readable minimum width and scroll
   // when the activities need different numbers of workers a box is headed D(3)
   const severalW = acts.some((a) => (a.workers ?? 1) > 1);
   const headOf = (id: string) => (severalW ? `${id}(${acts.find((a) => a.id === id)?.workers ?? 1})` : id);
@@ -41,7 +43,7 @@ export default function ActivityNodeView({ acts, layout, view, qIndex, backgroun
   return (
     <svg
       viewBox={`0 0 ${layout.width} ${layout.height}`}
-      style={{ display: "block", width: "100%", minWidth: "min(560px, 125vw)", height: "auto", maxHeight: "100%", margin: "auto", background }}
+      style={{ display: "block", width: "100%", minWidth: studio ? 0 : "min(560px, 125vw)", height: "auto", maxHeight: "100%", margin: "auto", background }}
       preserveAspectRatio="xMidYMid meet"
       {...(qIndex !== undefined ? { "data-q-index": qIndex } : {})}
     >

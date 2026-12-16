@@ -1,4 +1,5 @@
 import { histBaseAt, type HistogramData, type HistViewState } from "../cpa";
+import { useInStudio } from "../../studio/studioContext";
 import { tickStep } from "./GanttView";
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -42,6 +43,7 @@ interface HistogramViewProps {
 }
 
 export default function HistogramView({ data, view, unit, limit, over, axisT, axisPeak, plotH = 250, cellMax = 44, minWidth = 560, qIndex, background = "#ffffff", fineGrid = false }: HistogramViewProps) {
+  const studio = useInStudio();   // on a Studio page a picture fits its page (full screen is for the detail); the old pages keep their readable minimum width and scroll
   const T = Math.max(data.T, axisT ?? 0);
   const peak = Math.max(data.peak, limit ?? 0, axisPeak ?? 0);
   const rows = peak + 1; // one spare unit of height above the tallest stack
@@ -70,7 +72,7 @@ export default function HistogramView({ data, view, unit, limit, over, axisT, ax
   return (
     <svg
       viewBox={`0 0 ${LEFT + PLOT + 62} ${H}`}
-      style={{ display: "block", width: "100%", minWidth, height: "auto", maxHeight: "100%", margin: "auto", background }}
+      style={{ display: "block", width: "100%", minWidth: studio ? 0 : minWidth, height: "auto", maxHeight: "100%", margin: "auto", background }}
       preserveAspectRatio="xMidYMid meet"
       {...(qIndex !== undefined ? { "data-q-index": qIndex } : {})}
     >

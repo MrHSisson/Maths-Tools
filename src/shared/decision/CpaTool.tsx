@@ -19,7 +19,6 @@ import { generateInWorker } from "./cpaAsync";
 import { useDevMode } from "../../devMode";
 import { useInStudio } from "../studio/studioContext";
 import PanelStrip from "../studio/PanelStrip";
-import EdgeFades from "../studio/EdgeFades";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Critical Path Analysis — Decision Maths (AQA Further Maths, Discrete / Edexcel D1). Activity ON NODE, no dummy activities, total float
@@ -289,7 +288,7 @@ function CpaCanvas({ p, step }: { p: DecisionProblem; step: SolveStep | undefine
     const g = step?.ganttView ?? { bars: cg.given ?? [], floats: (cg.given ?? []).filter((id) => d.times.float[id] > 0) };
     if (studio) return <PanelStrip active="chart" activeToken={step?.phase ?? ""} panels={[
       { key: "net", title: "Network", body: <ActivityNodeView acts={d.acts} layout={d.layout} view={step?.cpaView ? { ...everyTimes, ...step.cpaView } : passesFirst ? { es: { Start: 0 } } : everyTimes} /> },
-      { key: "chart", title: "Cascade chart", width: "min(640px, 150vw)", body: <GanttView data={cg} view={g} unit={d.unit} /> },
+      { key: "chart", title: "Cascade chart", body: <GanttView data={cg} view={g} unit={d.unit} /> },
     ]} />;
     return (
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", gap: 6, padding: "6px 0" }}>
@@ -334,7 +333,7 @@ function CpaCanvas({ p, step }: { p: DecisionProblem; step: SolveStep | undefine
     const g = step?.ganttView ?? { bars: [], floats: [] };
     if (studio) return <PanelStrip active="chart" activeToken={step?.phase ?? ""} panels={[
       { key: "net", title: "Network", body: <ActivityNodeView acts={d.acts} layout={d.layout} view={{ ...everyTimes, ...(step?.cpaView ?? {}) }} /> },
-      { key: "chart", title: "Workers", width: "min(640px, 150vw)", body: <GanttView data={al.chart} view={g} unit={d.unit} /> },
+      { key: "chart", title: "Workers", body: <GanttView data={al.chart} view={g} unit={d.unit} /> },
     ]} />;
     return (
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", gap: 6, padding: "6px 0" }}>
@@ -398,8 +397,8 @@ function CpaCanvas({ p, step }: { p: DecisionProblem; step: SolveStep | undefine
       // the histogram being built is the first card; the network, cascade chart, floats, quick sums and list of options sit beside it
       const keys = ["net", ...(cas ? ["chart"] : []), "floats", "quick", "list"];
       return <PanelStrip active={g.quick || g.options ? keys[cur] : "hist"} activeToken={stepKey + (g.quick ? "q" : g.options ? "o" : "")} panels={[
-        { key: "hist", title: "Histogram", width: "min(640px, 150vw)", body: <HistogramView data={data} view={g} unit={d.unit} axisPeak={Math.max(lv.before.peak, lv.after.peak, ...(lv.tryHist ?? []).map((h) => h.peak))} limit={g.showLimit ? lv.limit : undefined} over={g.showOver ? (g.which === "try" ? overRanges(data.profile, lv.limit) : lv.over) : undefined} axisT={axis} /> },
-        ...panels.map((pn, i) => ({ key: keys[i], title: pn.title, width: pn.width === "auto" ? "min(420px, 110vw)" : "min(560px, 125vw)", body: pn.body })),
+        { key: "hist", title: "Histogram", body: <HistogramView data={data} view={g} unit={d.unit} axisPeak={Math.max(lv.before.peak, lv.after.peak, ...(lv.tryHist ?? []).map((h) => h.peak))} limit={g.showLimit ? lv.limit : undefined} over={g.showOver ? (g.which === "try" ? overRanges(data.profile, lv.limit) : lv.over) : undefined} axisT={axis} /> },
+        ...panels.map((pn, i) => ({ key: keys[i], title: pn.title, body: pn.body })),
       ]} />;
     }
     return (
@@ -429,10 +428,10 @@ function CpaCanvas({ p, step }: { p: DecisionProblem; step: SolveStep | undefine
     // the must-run step is drawn on the cascade chart, so it switches there by itself
     const onNetwork = refIdx === 0 && !step?.ganttView?.mustRun && !step?.ganttView?.band;
     if (studio) return <PanelStrip active={cut && cas && !onNetwork ? "chart" : "hist"} activeToken={step?.phase ?? ""} panels={[
-      { key: "hist", title: "Histogram", width: "min(640px, 150vw)", body: <HistogramView data={cut && g.which === "try" ? cut.states[g.tryIndex ?? 0] : d.extra!.histogram!} view={g} unit={d.unit} axisPeak={cut ? Math.max(...cut.states.map((h) => h.peak)) : undefined} /> },
+      { key: "hist", title: "Histogram", body: <HistogramView data={cut && g.which === "try" ? cut.states[g.tryIndex ?? 0] : d.extra!.histogram!} view={g} unit={d.unit} axisPeak={cut ? Math.max(...cut.states.map((h) => h.peak)) : undefined} /> },
       { key: "net", title: "Network", body: <ActivityNodeView acts={d.acts} layout={d.layout} view={{ ...everyTimes, ...(step?.cpaView ?? {}) }} /> },
-      ...(cut && cas ? [{ key: "chart", title: "Cascade chart", width: "min(640px, 150vw)", body: <GanttView data={cas} view={step?.ganttView ?? { bars: d.acts.map((a) => a.id), floats: d.acts.filter((a) => d.times.float[a.id] > 0).map((a) => a.id) }} unit={d.unit} axisT={d.times.projectTime} /> }] : []),
-      ...(several ? [{ key: "workers", title: "Workers", width: "min(420px, 110vw)", body: <div style={{ margin: "auto", padding: "0 12px" }}><FitBox><WorkersTable p={p} /></FitBox></div> }] : []),
+      ...(cut && cas ? [{ key: "chart", title: "Cascade chart", body: <GanttView data={cas} view={step?.ganttView ?? { bars: d.acts.map((a) => a.id), floats: d.acts.filter((a) => d.times.float[a.id] > 0).map((a) => a.id) }} unit={d.unit} axisT={d.times.projectTime} /> }] : []),
+      ...(several ? [{ key: "workers", title: "Workers", body: <div style={{ margin: "auto", padding: "0 12px" }}><FitBox><WorkersTable p={p} /></FitBox></div> }] : []),
     ]} />;
     return (
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", gap: 6, padding: "6px 0" }}>
@@ -469,7 +468,6 @@ function CpaCanvas({ p, step }: { p: DecisionProblem; step: SolveStep | undefine
         <div ref={box} style={{ flex: 1, minHeight: 0, overflow: "auto", display: "flex" }}>
           <ActivityNodeView acts={d.acts} layout={d.layout} view={view} />
         </div>
-        {studio && <EdgeFades target={box} />}
       </div>
     </div>
   );

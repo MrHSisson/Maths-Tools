@@ -1,4 +1,5 @@
 import type { CascadeData, GanttViewState } from "../cpa";
+import { useInStudio } from "../../studio/studioContext";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // GanttView — a PURE renderer of a cascade (Gantt) chart. Time runs along the bottom with dashed grid lines (as in an exam answer
@@ -36,6 +37,7 @@ interface GanttViewProps {
 }
 
 export default function GanttView({ data, view, unit, axisT, rowH: rowHProp, fineGrid = false, labelWidth = 64, qIndex, background = "#ffffff" }: GanttViewProps) {
+  const studio = useInStudio();   // on a Studio page a picture fits its page (full screen is for the detail); the old pages keep their readable minimum width and scroll
   const LEFT = labelWidth;
   const { rowLabels, style } = data;
   const T = Math.max(data.T, axisT ?? 0);
@@ -60,7 +62,7 @@ export default function GanttView({ data, view, unit, axisT, rowH: rowHProp, fin
   return (
     <svg
       viewBox={`0 0 ${LEFT + PLOT + 62} ${H}`}
-      style={{ display: "block", width: "100%", minWidth: 560, height: "auto", maxHeight: "100%", margin: "auto", background }}
+      style={{ display: "block", width: "100%", minWidth: studio ? 0 : 560, height: "auto", maxHeight: "100%", margin: "auto", background }}
       preserveAspectRatio="xMidYMid meet"
       {...(qIndex !== undefined ? { "data-q-index": qIndex } : {})}
     >
