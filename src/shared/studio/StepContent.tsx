@@ -13,6 +13,10 @@ export const PAGE = { caption: 14, base: 18 } as const;
 
 export type StepSize = "page" | "roomy" | "small";
 
+/** a step whose working was written into its caption on later lines (Network flows: "Arcs leaving S" then one line per arc): the first line is the reason, the others are its working rows */
+export const captionHead = (st: SolveStep): string => st.caption.split("\n")[0];
+const captionRows = (st: SolveStep): LpRow[] => st.caption.split("\n").slice(1).map((t) => t.trim()).filter(Boolean).map((t): LpRow => ({ k: "words", t }));
+
 /** the rows a step adds, whichever tool wrote them: a maths row, a heading (`#…`, mechanics), or a line of words (game theory) */
 export const rowsOf = (st: SolveStep): LpRow[] => {
   const v = st.lpView ?? st.gxView;
@@ -21,7 +25,7 @@ export const rowsOf = (st: SolveStep): LpRow[] => {
   if (m) return (m.fresh ? m.lines.slice(m.lines.length - m.fresh) : []).map((t): LpRow => (t.startsWith("#") ? { k: "head", t: t.slice(1) } : { k: "tex", t }));
   const g = st.gameView;
   if (g) return g.lines.map((t): LpRow => ({ k: "words", t }));
-  return [];
+  return captionRows(st);
 };
 
 export default function StepContent({ st, size, fresh }: { st: SolveStep; size: StepSize; fresh: boolean }) {

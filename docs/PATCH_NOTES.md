@@ -31,6 +31,15 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-16 — Studio: wider diagram in the working, one line per arc, centred LP block
+
+- Working pop-up on a laptop or tablet, for a diagram (network, flow, graph, critical path): the diagram takes about two thirds of the width and the working steps about a third, so the diagram is easy to see.
+- Working that a tool wrote into a step's caption on later lines (Network flows: "Arcs leaving S", then one line per arc) now comes out as working rows under the reason, one to a line, like the other tools' working.
+- The "Maximise … subject to …" block is centred on the Studio question card, the Project card and the question pop-up. The old pages are unchanged.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Checked headless at 1366 px wide only.
+
 ## 2026-12-16 — Studio pictures: side by side, easier to swipe, full screen in landscape
 
 On a Studio page the Critical Path pictures are no longer stacked or switched with arrows. The network, cascade chart, histogram being built, floats, quick sums and list of options are pages you flick through: a swipe always lands on one whole picture (no continuous scrolling), dots show where you are and jump to a page, and as the working moves on the page it is about turns into view (question page and working pop-up). Each picture fits its page; the detail is in full screen. Every picture has a full-screen button that opens it on its own screen in landscape (asks the phone for full screen and landscape; if it will not, it stays upright and re-fits when you turn the phone, never rotated by the page). The old pages are unchanged.

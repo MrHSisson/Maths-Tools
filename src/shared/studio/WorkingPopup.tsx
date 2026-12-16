@@ -103,7 +103,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
           <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
             {figStep && (diagram
               /* a dedicated diagram: just the diagram on the left, at the size that fits; all the written working is in the steps on the right */
-              ? <div className="relative h-[42%] shrink-0 border-b border-slate-100 bg-slate-50/60 p-2 lg:h-auto lg:w-[46%] lg:border-b-0 lg:border-r">
+              ? <div className="relative h-[42%] shrink-0 border-b border-slate-100 bg-slate-50/60 p-2 lg:h-auto lg:w-[66%] lg:border-b-0 lg:border-r">
                   <div className="absolute inset-2">{(problem.gx || mech) && <ExpandButton render={() => (problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:max-h-full [&_svg]:w-full"><MechPinned data={mech!} view={figStep.mechView} /></div>)} />}{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : mech ? <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:w-full"><MechPinned data={mech} view={figStep.mechView} /></div> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
                 </div>
               : mechStatic
@@ -116,7 +116,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
             <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${diagram ? "" : "lg:w-[42%] lg:flex-none"}`}>
               {/* two patterns: a picture beside the page (the page is both the maths and the reasons), or a canvas that holds the working with only the reasons beside it */}
               {diagram
-                ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} open scale={1.1} />
+                ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} open scale={1} />
                 : <div className="flex min-h-0 flex-1 flex-col">
                   {mechStatic && mech && mech.display !== "hidden" && (
                     <button onClick={() => (onShowQuestion ? onShowQuestion() : setPicPop(true))} title="Show the picture large" aria-label="Show the picture large" className="group relative mx-auto block w-full shrink-0 cursor-zoom-in border-b border-slate-100 px-4 py-3 text-left [&_svg]:mx-auto [&_svg]:max-h-[34vh] [&_svg]:w-auto [&_svg]:max-w-full">
@@ -141,7 +141,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-slate-900/30 p-6" onClick={() => setQPop(false)}>
             <div role="dialog" aria-label="The question" onClick={(e) => e.stopPropagation()} className="max-h-full w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-slate-200">
               <div className="mb-3 flex items-center justify-between"><span className="text-xs font-semibold uppercase tracking-widest text-slate-400">Question</span><button onClick={() => setQPop(false)} aria-label="Close the question" className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={18} /></button></div>
-              <QuestionText prompt={prompt} size="text-xl" flat />
+              <QuestionText centre prompt={prompt} size="text-xl" flat />
             </div>
           </div>
         )}

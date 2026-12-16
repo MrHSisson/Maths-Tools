@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check } from "lucide-react";
 import type { DecisionProblem, SolveStep } from "../decision/types";
 import { Prose } from "../decision/LpWorking";
-import StepContent, { PAGE, type StepSize } from "./StepContent";
+import StepContent, { PAGE, captionHead, type StepSize } from "./StepContent";
 import { GxGraphOnly } from "../decision/GxWorking";
 import { MechPinned, buildChosen } from "../mechanics/MechWorking";
 import { InlineMath } from "../components/MathRenderer";
@@ -49,7 +49,7 @@ export default function PhoneWorking({ problem, steps, idx, answer, shown, pinGr
               <li key={i} ref={i === idx && !answer ? newest : undefined} className={`scroll-mt-2 ${allOpen ? "" : `rounded-lg ${now ? "bg-indigo-50/70 ring-1 ring-indigo-200" : "bg-white ring-1 ring-slate-100"}`}`}>
                 <button disabled={now || allOpen} onClick={() => setOpened((o) => ({ ...o, [i]: !o[i] }))} className={`flex w-full items-start gap-2 text-left ${allOpen ? "cursor-default px-0.5 pb-1.5" : "px-2.5 py-1.5"}`}>
                   {!allOpen && <span className={`mt-px flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${now ? "bg-indigo-600 text-white" : "bg-slate-200 text-slate-500"}`}>{now ? i + 1 : <Check size={10} />}</span>}
-                  <span style={allOpen ? { fontSize: PAGE.caption } : undefined} className={`min-w-0 flex-1 ${roomy ? "text-[16px]" : allOpen ? "" : "text-[13px]"} leading-snug ${now && !allOpen ? "font-medium text-slate-900" : allOpen ? "text-slate-600" : `text-slate-500 ${open ? "" : "truncate"}`}`}><Prose text={st.caption} /></span>
+                  <span style={allOpen ? { fontSize: PAGE.caption } : undefined} className={`min-w-0 flex-1 ${roomy ? "text-[16px]" : allOpen ? "" : "text-[13px]"} leading-snug ${now && !allOpen ? "font-medium text-slate-900" : allOpen ? "text-slate-600" : `text-slate-500 ${open ? "" : "truncate"}`}`}><Prose text={captionHead(st)} /></span>
                 </button>
                 {open && <div className={allOpen ? "" : st.sxView ? "px-2.5 pb-2" : "px-2.5 pb-2 pl-8"}><StepContent st={st} size={size} fresh={now} /></div>}
               </li>
