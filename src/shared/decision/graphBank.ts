@@ -294,12 +294,13 @@ function connected(nodes: GNode[], edges: Array<{ a: string; b: string }>): bool
 function roadLayout(g: BankGraph, edges: BankEdge[]): GNode[] {
   const at = Object.fromEntries(edges.map(e => [e.id, e.at]));
   const crossings = crossingPairs(g.nodes, edges);
-  for (const spread of [62, 48, 36, 24, 14]) {
+  const spreads = crossings.length ? [48, 36, 26, 18, 14, 10, 7, 4, 2] : [62, 48, 36, 24, 14];
+  for (const spread of spreads) {
     const shift = () => rnd(2 * spread + 1) - spread;
     // Dense complete diagrams need room between the crossing chords.
-    const wide = crossings.length > 0 ? 1.15 + Math.random() * 0.32 : 1;
+    const wide = crossings.length > 0 ? 1.18 + Math.random() * 0.22 : 1;
     const nodes = g.nodes.map(n => ({
-      ...n, x: Math.round(n.x * wide) + shift(), y: Math.round(n.y * (wide > 1 ? 1.1 : 1)) + shift(),
+      ...n, x: Math.round(n.x * wide) + shift(), y: Math.round(n.y * (wide > 1 ? 1.18 : 1)) + shift(),
     }));
     if (nodes.some((p, i) => nodes.slice(i + 1).some(q => Math.hypot(p.x - q.x, p.y - q.y) < 120))) continue;
     if (edges.some(e => {

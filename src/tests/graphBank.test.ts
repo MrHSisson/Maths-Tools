@@ -195,7 +195,22 @@ describe("Networks practice drawings", () => {
         if (use !== "tspComplete") expect(crossingPairs(net.nodes, edges)).toEqual([]);
         shapes.add(net.nodes.map(n => [n.x, n.y].join(",")).join(";"));
       }
-      expect(shapes.size).toBeGreaterThan(20);
+      expect(shapes.size).toBeGreaterThan(35);
     });
   }
+});
+
+describe("exam-style network drawing", () => {
+  it("places letters beside junctions and only curves outer roads", async () => {
+    const { networkDrawing } = await import("../shared/decision/networkDrawing");
+    const net = sampleBankGraph({ ids: ["road-Bridge"], optionalChance: 1 });
+    const { letters, lines } = networkDrawing(net);
+    for (const n of net.nodes) {
+      const label = letters.get(n.id)!;
+      expect(Math.hypot(label.x - n.x, label.y - n.y)).toBeCloseTo(24);
+    }
+    expect([...lines.values()].some(line => line.d.includes("Q"))).toBe(true);
+    expect(lines.get("CD")!.d).toContain("L");
+    expect([...lines.values()].some(line => !line.inline)).toBe(true);
+  });
 });
