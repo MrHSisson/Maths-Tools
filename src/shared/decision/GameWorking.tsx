@@ -110,7 +110,7 @@ export default function GameCanvas({ p, step }: { p: DecisionProblem; step: Solv
       <div style={{ position: "absolute", inset: 0, background: "#fff", overflow: "hidden" }}>
         <PanelStrip active="graph" activeToken={`${step.phase}|${step.caption}`} panels={[
           { key: "table", title: "Pay-off table", body: <div className="relative h-full w-full"><GameCanvas p={p} step={{ ...step, gameView: { ...v, graph: undefined } }} /></div> },
-          { key: "graph", title: `Expected pay-offs for ${p.game.players.a}`, body: <div className="h-full w-full p-1 [&_svg]:h-full [&_svg]:max-h-full [&_svg]:w-full"><MixedGraph g={v.graph} /></div> },
+          { key: "graph", title: `Expected pay-offs for ${p.game.players.a}`, body: <div className="h-full w-full p-1"><MixedGraph g={v.graph} fill /></div> },
         ]} />
       </div>
     );

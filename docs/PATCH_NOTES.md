@@ -126,6 +126,13 @@ Notes: Branch claude/lucid-einstein-6o9fwc. Harry asked for side-by-side pages r
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc. Other developing pictures (network, histogram…) already used the same page-by-page strip.
 
+## 2026-12-16 — Studio: the game graph fills its panel
+
+The mixed-strategy graph in the working's picture pages was a small drawing in one corner of a large panel (it had a fixed width in em). It now takes all the room the panel gives, on laptop and phone. The classic pages keep their size.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. MixedGraph gains a fill option, used only by the Studio picture pages.
+
 ## 2026-12-16 — Full screen on every Studio diagram; the pay-off table pinned in the working; no more turned view
 
 Every picture on a Studio page now has the full-screen button, not just Critical Path: graphs, mechanics diagrams, networks, flows, pay-off tables and the question figures, on the question page and in the working pop-up. The pay-off table is now pinned above the steps in the phone working (it was missing). In Resource levelling and the histogram question the working turns to the histogram whenever a step redraws it. The Floats, quick-sum and workers tables fit their page. The full-screen view no longer rotates the picture itself: it asks the phone for landscape where it can, otherwise it stays upright and re-fits when you turn the phone (the page's own turning fought the phone's auto-rotate and left it sideways).

@@ -18,7 +18,7 @@ function Label({ x, y, text, color, bold, anchor }: { x: number; y: number; text
   return <text {...common}>{m[1]}<tspan fontSize={9.5} dy={3}>{[...m[2]].map((c) => SUBS.indexOf(c)).join("")}</tspan><tspan dy={-3}>{m[3]}</tspan></text>;
 }
 
-export default function MixedGraph({ g }: { g: MixedGraphView }) {
+export default function MixedGraph({ g, fill }: { g: MixedGraphView; fill?: boolean }) {   // fill: take all the room the panel gives (the Studio's picture pages)
   const [y0, y1] = g.y;
   const px = (t: number) => LEFT + t * (W - LEFT - RIGHT);
   const py = (v: number) => TOP + (1 - (v - y0) / (y1 - y0)) * (H - TOP - BOTTOM);
@@ -50,7 +50,7 @@ export default function MixedGraph({ g }: { g: MixedGraphView }) {
   const showOpt = !!g.opt;
   const bottom = H - BOTTOM;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "24em", maxWidth: "100%", height: "auto", display: "block" }} role="img" aria-label="graph of expected pay-offs">
+    <svg viewBox={`0 0 ${W} ${H}`} style={fill ? { width: "100%", height: "100%", display: "block" } : { width: "24em", maxWidth: "100%", height: "auto", display: "block" }} role="img" aria-label="graph of expected pay-offs">
       {ticks.map((v) => (
         <g key={v}>
           <line x1={LEFT} x2={W - RIGHT} y1={py(v)} y2={py(v)} stroke={v === 0 ? "#94a3b8" : GRID} strokeWidth={v === 0 ? 1.5 : 1} />
