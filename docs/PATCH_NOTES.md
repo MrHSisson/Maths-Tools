@@ -128,6 +128,13 @@ The Developing-tools page /studio-layouts shows each of the five working layouts
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc. Replaces the placeholder mock-ups first pushed this session.
 
+## 2026-12-16 — Studio layout guide
+
+The layouts page is now the Studio layout guide: three choices for pictures (None, One, Two), then Device, Working (steps or canvas) and, on a laptop, Split. No per-picture options, because every picture is placed the same way; one real Studio page stands for each count. It is the central reference for how Decision and Mechanics tools show their working.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc.
+
 ## 2026-12-16 — Studio: double-click a picture to enlarge it on a laptop
 
 - On a laptop there is no enlarge button on a picture any more; a double click on it opens it as a pop-up card over the page, like the working (Esc, the close button or a click outside closes it). This also stops the picture button clashing with the "show the question large" button.

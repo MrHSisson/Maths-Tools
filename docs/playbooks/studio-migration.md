@@ -70,3 +70,6 @@ The laptop working shares its width as picture : working = 2:3, 1:1, 3:2 or 2:1 
 
 ## One View menu
 The working's header holds only Question, View and close. Anything that changes how the working is shown (steps or canvas, the picture : working split, key or every step) goes in the View menu (`ViewMenu` in `WorkingPopup`); do not add another header control.
+
+## The layout guide
+`/studio-layouts` (Developing-tools mode) is the one reference for how a Decision or Mechanics tool shows its working: Pictures (none, one, two) × Device (laptop, phone) × Working (steps, canvas) × Split (laptop). A picture's kind (fixed, redrawn, built) is never a layout option. Build a tool to this guide; do not add a new arrangement without adding it here.

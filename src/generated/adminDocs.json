@@ -2933,6 +2933,16 @@
        "s": "The working's header holds only Question, View and close. Anything that changes how the working is shown (steps or canvas, the picture : working split, key or every step) goes in the View menu (`ViewMenu` in `WorkingPopup`); do not add another header control."
       }
      ]
+    },
+    {
+     "title": "The layout guide",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "`/studio-layouts` (Developing-tools mode) is the one reference for how a Decision or Mechanics tool shows its working: Pictures (none, one, two) × Device (laptop, phone) × Working (steps, canvas) × Split (laptop). A picture's kind (fixed, redrawn, built) is never a layout option. Build a tool to this guide; do not add a new arrangement without adding it here."
+      }
+     ]
     }
    ]
   },
@@ -6126,7 +6136,7 @@
    "changes": [
     {
      "date": "2026-12-16",
-     "title": "Studio layouts page shows the real pages"
+     "title": "Studio layout guide"
     }
    ]
   },
