@@ -1,0 +1,58 @@
+.db-glance {
+  margin-top: 1.25rem;
+  color: #183149;
+  line-height: 1.45;
+  & header, & button, & .db-total { display:flex; justify-content:space-between; align-items:center; gap:.65em }
+  & header { margin-bottom:1em }
+  & header p { max-width: 48em }
+  & h2 { display:none }
+  & button { background:#3730a3; color:white; border-radius:.65em; padding:.7em 1em; white-space:nowrap; font-weight:600 }
+  & button:hover { background:#312e81 }
+  & .db-methods { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1em }
+  & article {
+    --accent:#00695f;
+    --tint:#e4f5ef;
+    background:white;
+    border:1px solid #d7e0e5;
+    border-top:4px solid var(--accent);
+    border-radius:.85em;
+    display:flex;
+    flex-direction:column;
+    padding:1em;
+  }
+  & article:nth-child(2) { --accent:#994010; --tint:#fff0e4 }
+  & article:nth-child(3) { --accent:#58429c; --tint:#f0edff }
+  & .db-goal, & h4 { color:var(--accent); font-size:.83em; font-weight:750; letter-spacing:.035em; text-transform:uppercase }
+  & h3, & h2 { font-size:1.32em; font-weight:700; letter-spacing:-.025em; margin:.25em 0 }
+  & .db-map { aspect-ratio: 1.42; max-width:19em; margin:auto }
+  & figcaption { text-align:center; font-size:.88em; margin-bottom:.8em }
+  & .db-total { margin:0 -1em; padding:.35em 1em; background:var(--tint); color:var(--accent); font-weight:600 }
+  & .db-total strong { font-size:1.6em }
+  & article section { padding:1em 0 }
+  & article section + section { border-top:1px solid #dae3ec }
+  & article section:last-child { margin-top:auto; padding:.8em; background:var(--tint); border:0; border-radius:.5em }
+  & ol { list-style:decimal; padding-left:1.2em }
+  & li { margin-top:.35em }
+  & li::marker { color:var(--accent); font-weight:700 }
+  & aside { margin-top:1em; padding:1em; background:#183149; color:white; border-radius:.7em }
+  @media screen and (max-width: 990px) {
+    & .db-methods { grid-template-columns:1fr }
+    & header { flex-wrap:wrap }
+  }
+}
+@media print {
+  @page networks { size:A4 portrait; margin:9mm }
+  body:has(.db-glance) { background:white; page:networks; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  body:has(.db-glance) :is(div,main):has(.db-glance) { background:white !important; min-height:0; padding:0; max-width:none; display:block }
+  body:has(.db-glance) > :not(:has(.db-glance)),
+  div:has(> div > .db-glance) > button,
+  div:has(> .db-glance) > :not(.db-glance), .db-glance button { display:none }
+  .db-glance { margin:0; font:9pt/1.28 Arial,sans-serif }
+  .db-glance h2 { display:block; font-size:1.8em }
+  .db-glance header p { max-width:none }
+  .db-glance .db-methods { gap:.65em }
+  .db-glance article { padding:.7em }
+  .db-glance .db-total { margin:0 -.7em }
+  .db-glance article section { padding:.7em 0 }
+  .db-glance .db-map { max-width:16em }
+}

@@ -16,7 +16,7 @@ export const TEST_AREAS = {
   docs: /^(claudeDocs|glossary|toolFacts|dashboardCounts|toolFactsTruth|registryIds|levelLabels|prompts|aboutTool|patchNotes|testAreas|testShards)\.test\.ts$/,
   cpa: /^(cpa.*|criticalPath(Options|Split)|levelling.*|workerLabels)\.test\.ts$/,
   flow: /^(flow(?!chart).*|superFlow)\.test\.ts$/,
-  graphs: /^(mst|routeInspection|tsp.*|graphBank|decisionRandomNetwork|decisionTsp)\.test\.ts$/,
+  graphs: /^(networksGlance|mst|routeInspection|tsp.*|graphBank|decisionRandomNetwork|decisionTsp)\.test\.ts$/,
   mechanics: /^(dim|mechanics.*|workDone|energy|power|elastic)\.test\.ts$/,
   decision: /^(decision|decisionOptions|decisionPairings|decisionPairingsTools)\.test\.ts$/,
   decks: /^(deck.*|decks.*|slidePrint|relayout|splitLayout|whiteboardDeck|rectilinear.*|migrateDecks|curatedQuestion.*|flowchart|playerBar|textbookSheet|vennSheet|vennLayout|ratioDeckQuestions|printFrame|printBasket|newerCode)\.test\.ts$/,

@@ -53,6 +53,7 @@ export interface SpecResource {
 interface SpecTool { name: string; path: string; live: boolean; revision?: boolean; studio?: boolean }
 
 export interface SpecChapter {
+  glance?: React.ReactNode;
   id: string;
   name: string;
   statements: SpecStatement[];
@@ -291,9 +292,12 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
   const back = () => setView({ kind: "home" });
   const chapter = view.kind === "chapter" ? p.chapters.find(c => c.id === view.id) : undefined;
 
+  const showGlance = !!chapter?.glance && (section === "glance" ||
+    (section === null && new URLSearchParams(window.location.search).get("section") === "glance"));
+
   return (
     <div className={`min-h-screen ${view.kind === "home" ? "lg:h-dvh lg:overflow-hidden" : ""}`} style={{ background: "linear-gradient(180deg, #eef2ff 0%, #f1f5f9 45%, #e8edf5 100%)" }}>
-      <div className={`mx-auto flex flex-col ${view.kind === "home" ? "max-w-6xl lg:h-full" : "max-w-3xl"} ${phone ? "px-4 py-4" : "px-8 py-6"}`}>
+      <div className={`mx-auto flex flex-col ${view.kind === "home" ? "max-w-6xl lg:h-full" : showGlance ? "max-w-7xl print:max-w-none print:p-0" : "max-w-3xl"} ${phone ? "px-4 py-4" : "px-8 py-6"}`}>
         {view.kind === "home" ? (
           <button onClick={() => { window.location.href = "/"; }} className="mb-3 inline-flex items-center gap-1.5 rounded-xl py-1 pr-2 text-sm font-medium text-slate-500 hover:text-slate-800">
             <Home size={16} /> Home
@@ -368,14 +372,15 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
           const examShown = !!chapter.exam && (planning || chapter.exam.link.live);
           const hasLegacy = planning && chapter.statements.some(x => x.legacy.length > 0 || x.note);
           const hasBanks = planning && SHOW_OLDER_PAPERS && chapter.resources.length > 0;
-          const has: Record<SectionKey, boolean> = { glance: false, practise: practiseCards.length > 0 || uncovered.length > 0, flashcards: revisionCards.length > 0, exam: examShown || hasLegacy || hasBanks };
-          const current: SectionKey = section && has[section] ? section : (["practise", "flashcards", "exam"] as const).find(k => has[k]) ?? "practise";
+          const has: Record<SectionKey, boolean> = { glance: !!chapter.glance, practise: practiseCards.length > 0 || uncovered.length > 0, flashcards: revisionCards.length > 0, exam: examShown || hasLegacy || hasBanks };
+          const current: SectionKey = showGlance ? "glance" : section && has[section] ? section : (["practise", "flashcards", "exam"] as const).find(k => has[k]) ?? "practise";
           return (
             <div>
               <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{titleCase(chapter.name)}</h1>
 
               <SectionTabs current={current} has={has} onPick={setSection} />
 
+              {current === "glance" && chapter.glance}
               <div className="mt-5 flex flex-col gap-4 pb-6">
                 {(current === "practise" ? practiseCards : current === "flashcards" ? revisionCards : []).map(t => (
                   <section key={t.name} className={`${card} overflow-hidden`}>

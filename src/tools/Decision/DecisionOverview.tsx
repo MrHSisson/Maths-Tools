@@ -1,3 +1,4 @@
+import NetworksGlance from "./NetworksGlance";
 import { SpecLanding, type SpecChapter, type SpecLink } from "../../shared/components/SpecLanding";
 import { useMemo } from "react";
 import { ALL_TOOLS } from "../../registry";
@@ -21,6 +22,7 @@ const linkOf = (studio: boolean) => (r: SubToolRef): SpecLink[] => {
 
 const buildChapters = (studio: boolean): SpecChapter[] => DECISION_CHAPTERS.map(({ toolIds, ...c }) => ({
   ...c,
+  glance: studio && c.id === "DB" ? <NetworksGlance /> : undefined,
   statements: c.statements.map(s => ({ ...s, links: (DECISION_PAIRINGS[s.ref] ?? []).flatMap(linkOf(studio)) })),
   groups: (DECISION_GROUPS[c.id] ?? []).filter((g) => !g.hidden).map(g => ({ heading: g.heading, devOnly: g.devOnly, links: g.links.flatMap(linkOf(studio)) })),
   exam: DECISION_EXAM[c.id] ? (l => l[0] ? { text: DECISION_EXAM[c.id].text, link: l[0], links: [...l, ...(DECISION_EXAM[c.id].more ?? []).flatMap(linkOf(studio))] } : undefined)(linkOf(studio)(DECISION_EXAM[c.id].ref)) : undefined,

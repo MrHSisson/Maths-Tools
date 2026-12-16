@@ -1,6 +1,6 @@
 # Further Discrete
 - **Stage:** developing
-- **Updated:** 2026-12-15
+- **Updated:** 2026-12-16
 
 ## Intention
 The A-Level Decision Maths tools (linear programming, critical path, resource levelling and the rest) should feel like one set: same layout, same options, same way into exam questions.
@@ -21,6 +21,7 @@ Building or changing a Decision tool follows the A-Level Further Maths playbook,
 - `specs/resource-levelling.md`, `specs/cpa-skill-tools.md`
 
 ## For agents
+- Networks (DB) has a printable At a Glance draft in Developing tools. Review this page before extending the format to other chapters.
 - Critical Path Analysis was split into four skill tools plus an exam page (`/cpa-networks`, `/cpa-times`, `/cpa-changes`, `/cpa-charts`, `/cpa-exam`). Shared code is `src/shared/decision/CpaTool.tsx`, `cpaHomes.ts`, `cpaGenerate.ts`. The map of old tab to new tool is `cpaHomes.ts`.
 - Linear Programming, Resource levelling and Critical Path notes below are the old pathway files, kept whole.
 - The `resource-levelling` lesson deck still names the old tool; to attach it change `tool` and `toolPath` to `cpa-charts` and its path.

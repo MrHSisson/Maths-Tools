@@ -882,6 +882,16 @@
   },
   {
    "status": "Done (recent)",
+   "title": "Networks at a glance",
+   "blocks": [
+    {
+     "t": "p",
+     "s": "The Decision hub has a Developing tools draft comparing three objectives on the same network, with an A4 print layout."
+    }
+   ]
+  },
+  {
+   "status": "Done (recent)",
    "title": "Decks: see new deck content before its code is merged",
    "blocks": [
     {
@@ -1475,7 +1485,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "sections": [
     {
      "title": "Intention",
@@ -1534,6 +1544,7 @@
       {
        "t": "ul",
        "items": [
+        "Networks (DB) has a printable At a Glance draft in Developing tools. Review this page before extending the format to other chapters.",
         "Critical Path Analysis was split into four skill tools plus an exam page (`/cpa-networks`, `/cpa-times`, `/cpa-changes`, `/cpa-charts`, `/cpa-exam`). Shared code is `src/shared/decision/CpaTool.tsx`, `cpaHomes.ts`, `cpaGenerate.ts`. The map of old tab to new tool is `cpaHomes.ts`.",
         "Linear Programming, Resource levelling and Critical Path notes below are the old pathway files, kept whole.",
         "The `resource-levelling` lesson deck still names the old tool; to attach it change `tool` and `toolPath` to `cpa-charts` and its path.",
