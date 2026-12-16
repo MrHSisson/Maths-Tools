@@ -102,20 +102,21 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
           /* phone: no split; the graph (if any) is pinned and the steps come down the page like written working, every step so far open at reading size */
           <PhoneWorking problem={problem} shown={shown} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} open />
         ) : (
-          <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+          <div className="flex min-h-0 flex-1 flex-col gap-3 bg-slate-100/70 p-3 lg:flex-row">
             {figStep && (diagram
               /* a dedicated diagram: just the diagram on the left, at the size that fits; all the written working is in the steps on the right */
-              ? <div className="relative h-[42%] shrink-0 border-b border-slate-100 bg-slate-50/60 p-2 lg:h-auto lg:w-[66%] lg:border-b-0 lg:border-r">
-                  <div className="absolute inset-2">{(problem.gx || mech) && <ExpandButton render={() => (problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:max-h-full [&_svg]:w-full"><MechPinned data={mech!} view={figStep.mechView} /></div>)} />}{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : mech ? <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:w-full"><MechPinned data={mech} view={figStep.mechView} /></div> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
+              ? <div className="h-[42%] shrink-0 px-2 pb-2 pt-8 lg:h-auto lg:w-[66%] relative rounded-xl border border-slate-200 bg-white shadow-sm before:absolute before:left-3.5 before:top-2.5 before:text-[11px] before:font-semibold before:uppercase before:tracking-wider before:text-slate-400 before:content-['Picture']">
+                  <div className="absolute inset-x-2 bottom-2 top-8">{(problem.gx || mech) && <ExpandButton render={() => (problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:max-h-full [&_svg]:w-full"><MechPinned data={mech!} view={figStep.mechView} /></div>)} />}{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : mech ? <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:w-full"><MechPinned data={mech} view={figStep.mechView} /></div> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
                 </div>
               : mechStatic
-              ? <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:min-w-0 lg:flex-1 lg:border-b-0 lg:border-r" style={{ "--working-scale": 0.74 } as CSSProperties}>
+              ? <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto px-2 pb-2 pt-8 lg:max-h-none lg:min-w-0 lg:flex-1 relative rounded-xl border border-slate-200 bg-white shadow-sm before:absolute before:left-3.5 before:top-2.5 before:text-[11px] before:font-semibold before:uppercase before:tracking-wider before:text-slate-400 before:content-['Picture']" style={{ "--working-scale": 0.74 } as CSSProperties}>
                   <div className="relative h-[320px] w-full lg:h-full lg:min-h-[320px]"><MechPage steps={steps} idx={step} /></div>
                 </div>
-              : <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-2 lg:max-h-none lg:min-w-0 lg:flex-1 lg:border-b-0 lg:border-r" style={{ "--working-scale": 0.74 } as CSSProperties}>
+              : <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto px-2 pb-2 pt-8 lg:max-h-none lg:min-w-0 lg:flex-1 relative rounded-xl border border-slate-200 bg-white shadow-sm before:absolute before:left-3.5 before:top-2.5 before:text-[11px] before:font-semibold before:uppercase before:tracking-wider before:text-slate-400 before:content-['Picture']" style={{ "--working-scale": 0.74 } as CSSProperties}>
                   <Figure problem={problem} shown={shown} step={figStep} height={420} fill />
                 </div>)}
-            <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${diagram ? "" : "lg:w-[42%] lg:flex-none"}`}>
+            <div className={`flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm ${diagram ? "" : "lg:w-[42%] lg:flex-none"}`}>
+              <div className="shrink-0 border-b border-slate-100 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Working</div>
               {/* two patterns: a picture beside the page (the page is both the maths and the reasons), or a canvas that holds the working with only the reasons beside it */}
               {rowsDiagram
                 ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} open scale={1} />

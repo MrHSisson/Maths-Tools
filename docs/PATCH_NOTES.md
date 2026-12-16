@@ -37,6 +37,7 @@ Keep the split even when a session only touches one.
 - Working that a tool wrote into a step's caption on later lines (Network flows: "Arcs leaving S", then one line per arc) now comes out as working rows under the reason, one to a line, like the other tools' working.
 - The "Maximise … subject to …" block is centred on the Studio question card, the Project card and the question pop-up. The old pages are unchanged.
 - On a laptop or tablet, a network, flow or critical path picture now sits beside the numbered step list (1, 2, 3, with the stage chips), not the open page used on a phone. Graphs and mechanics diagrams keep the open page because their maths is written in rows.
+- The working pop-up (laptop and tablet) is now two separate cards on a soft grey backdrop, labelled PICTURE and WORKING, so it is clear which is which.
 
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc. Checked headless at 1366 px wide only.
