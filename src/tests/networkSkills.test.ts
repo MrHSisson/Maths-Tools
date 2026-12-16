@@ -63,6 +63,7 @@ import { cycles, practicalTour } from "../shared/decision/tspSkills";
 for(const level of [1,2,3]) it("DB4 actual road times L"+level,()=>{
   for(let seed=1;seed<=20;seed++){
     const p=generateFromSeed(seed,()=>practicalTour(level));
+    for(const step of solveLesson(p)) expect(step.edgeStates).toBeDefined();
     const [route,time]=p.answer.text.match(/Drive ([A-Z–]+) in (\d+)/)!.slice(1);
     const path=route.split("–");
     expect(path[0]).toBe(path[path.length-1]);
@@ -77,8 +78,9 @@ import { modelling } from "../shared/decision/networkModelling";
 import { primTrace } from "../shared/decision/mst";
 for(const level of [1,2,3]) it("DB5 changes and predictions L"+level,()=>{
   for(let seed=1;seed<=25;seed++) for(const subTool of ["select","modify","evaluate"]){
-    const p=generateFromSeed(seed,()=>modelling(level,{subTool}));
+    const p=generateFromSeed(seed,()=>modelling(level,{subTool,options:{}}));
     expect(JSON.stringify(p)).not.toMatch(/undefined|NaN|Infinity/);
+    for(const step of solveLesson(p)) expect(step.edgeStates).toBeDefined();
     if(subTool!=="modify") continue;
     const revised=solveLesson(p)[1].network!;
     expect(revised.edges.length).toBe(p.network!.edges.length-1);
