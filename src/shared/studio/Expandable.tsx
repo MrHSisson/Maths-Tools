@@ -26,12 +26,12 @@ function Viewer({ onClose, title, children }: { onClose: () => void; title?: str
       try { orient?.unlock?.(); if (document.fullscreenElement) void document.exitFullscreen(); } catch { /* nothing to undo */ }
     };
   }, [onClose]);
+  const [hint, setHint] = useState(true);
+  useEffect(() => { const t = setTimeout(() => setHint(false), 3500); return () => clearTimeout(t); }, []);
   return createPortal(
     <div className="fixed inset-0 z-[90] flex flex-col bg-white" role="dialog" aria-modal="true" aria-label={title ?? "Picture"} data-fullscreen-picture={portrait ? "portrait" : "landscape"}>
-      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-3 py-1.5">
-        <span className="truncate text-xs font-semibold uppercase tracking-widest text-slate-500">{title ?? "Picture"}{portrait && <span className="ml-2 normal-case tracking-normal text-slate-400">· turn your phone sideways for more room</span>}</span>
-        <button onClick={onClose} aria-label="Close the full screen picture" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-600 hover:bg-slate-100"><X size={20} /></button>
-      </div>
+      <button onClick={onClose} aria-label="Close the full screen picture" className="absolute right-2 top-2 z-30 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-600 shadow ring-1 ring-slate-300 hover:bg-slate-100"><X size={20} /></button>
+      {portrait && hint && <div className="pointer-events-none absolute left-1/2 top-11 z-30 whitespace-nowrap -translate-x-1/2 rounded-full bg-slate-800/85 px-3 py-1 text-xs text-white">Turn your phone sideways for more room</div>}
       <div className="relative min-h-0 flex-1 overflow-auto p-1"><div className="relative h-full w-full">{children}</div></div>
     </div>,
     document.body,

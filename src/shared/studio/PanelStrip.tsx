@@ -16,9 +16,9 @@ export default function PanelStrip({ panels, active, activeToken }: { panels: St
   const shown = panels[Math.min(at, panels.length - 1)];
   return (
     <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", gap: 4, padding: "4px 0" }}>
-      <div className="flex shrink-0 flex-col items-center gap-1 pr-10">
-        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{shown.title} <span className="font-semibold text-slate-400">· {at + 1} of {panels.length}</span></div>
-        <div className="flex items-center gap-1.5">
+      <div className="flex shrink-0 items-center justify-between gap-2 pl-2 pr-12">
+        <div className="min-w-0 truncate text-[11px] font-bold uppercase tracking-wider text-slate-500">{shown.title}</div>
+        <div className="flex shrink-0 items-center gap-1.5">
           {panels.map((p, i) => <button key={p.key} onClick={() => go(i)} aria-label={`Show ${p.title}`} aria-current={at === i} className={`h-2 rounded-full transition-all ${at === i ? "w-5 bg-indigo-600" : "w-2 bg-slate-300"}`} />)}
         </div>
       </div>

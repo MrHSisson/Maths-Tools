@@ -83,21 +83,19 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="relative flex w-full flex-col bg-white sm:h-[96vh] sm:max-w-none sm:rounded-2xl sm:shadow-2xl [&_.step-badge]:!hidden" style={{ "--new-ink": "#0f172a" } as CSSProperties}>
-        <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
-          <div className="min-w-0 flex-1 text-sm font-semibold">{title}</div>
+        <div className={`flex items-center justify-between gap-3 border-b border-slate-200 ${phone ? "py-1.5 pl-4 pr-2" : "px-4 py-3"}`}>
+          <div className={phone ? "shrink-0 text-sm font-semibold" : "min-w-0 flex-1 text-sm font-semibold"}>{title}</div>
+          {phone && (
+            <button onClick={() => setQOpen((o) => !o)} aria-expanded={qOpen} className="flex min-w-0 flex-1 items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-left">
+              <span className="min-w-0 flex-1 truncate text-xs text-slate-600"><span className="font-semibold text-slate-800">Q · </span>{!qOpen && <InlineMath text={prompt.replace(/\n+/g, " ")} />}{qOpen && "showing below"}</span>
+              <ChevronDown size={14} className={`shrink-0 text-slate-400 transition ${qOpen ? "rotate-180" : ""}`} />
+            </button>
+          )}
           {!phone && <button onClick={() => (onShowQuestion ? onShowQuestion() : setQPop(true))} className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"><FileText size={14} /> Question</button>}
           {toggle && <button onClick={toggle.onToggle} className="text-xs font-semibold text-indigo-700 hover:underline">{toggle.every ? "Key steps" : "Every step"}</button>}
           <button onClick={onClose} aria-label="Close the working" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={20} /></button>
         </div>
-        {phone && (
-          <div className="border-b border-slate-100">
-          <button onClick={() => setQOpen((o) => !o)} aria-expanded={qOpen} className="flex w-full items-start gap-2 px-4 py-2 text-left">
-            <span className={`min-w-0 flex-1 text-[13px] leading-snug text-slate-600 ${qOpen ? "" : "truncate"}`}>{qOpen ? null : <span className="font-semibold text-slate-800">Question · </span>}{qOpen ? null : <InlineMath text={prompt.replace(/\n+/g, " ")} />}{qOpen && <span className="font-semibold text-slate-800">Question</span>}</span>
-            <ChevronDown size={16} className={`mt-0.5 shrink-0 text-slate-400 transition ${qOpen ? "rotate-180" : ""}`} />
-          </button>
-          {qOpen && <div className="max-h-[38vh] overflow-y-auto px-4 pb-2.5"><QuestionText prompt={prompt} size="text-[13px] sm:text-sm" compact flat /></div>}
-        </div>
-        )}
+        {phone && qOpen && <div className="max-h-[38vh] overflow-y-auto border-b border-slate-100 px-4 py-2.5"><QuestionText prompt={prompt} size="text-[13px] sm:text-sm" compact flat /></div>}
         {phone ? (
           /* phone: no split; the graph (if any) is pinned and the steps come down the page like written working, every step so far open at reading size */
           <PhoneWorking problem={problem} shown={shown} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} open />
