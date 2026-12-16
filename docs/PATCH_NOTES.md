@@ -49,6 +49,24 @@ On a phone, the Studio working pop-up showed only the steps for a network, flow 
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc. Files: `src/shared/studio/PhoneWorking.tsx`, `WorkingPopup.tsx`.
 
+## 2026-12-16 — Studio: Network flows split into six pages by specification point
+
+- Flows (DC1), Cuts (DC2), Max flow and min cut with supersources (DC3, DC4), Augmenting flows (DC5), Refining flow models (DC6, DC7) and a Network flows exam page.
+- Each page offers only its own questions and Question Options; the Practice switch is gone (the exam is its own page) and the AS / A-level switch stays only where a page covers both.
+- The Decision hub links each specification statement to its page in Developing-tools mode. The old Network Flows page is unchanged.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Studio only; the old /network-flows page stays until the cut-over.
+
+## 2026-12-16 — Studio: tidier top of the working pop-up and full-screen picture
+
+- Phone working pop-up: the title, the question line and the close button now share one row (tap the question to open it in full below).
+- Picture strip: the picture's name and its dots share one row; the "N of M" count is gone (the dots show it).
+- Full-screen picture: no header bar any more; a round close button floats at the top right and the "turn your phone sideways" hint is a small pill that fades after a few seconds.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Read Harry's cut-off message ("…a way to relay") as "re-lay out"; not confirmed.
+
 ## 2026-12-16 — Game theory on the Studio
 
 The five Game theory tools (Pay-off Matrices, Play-Safe and Stability, Dominance, Mixed Strategies, Games as Linear Programmes) now have Studio pages, reached from the Decision Maths hub in Developing-tools mode (`/studio-game-payoffs`, `-playsafe`, `-dominance`, `-mixed`, `-lp`). Each keeps its generator, working and Question Options exactly as they were; only the page around them is new. The old pages are unchanged. The Studio migration playbook and its green-dot list are brought up to date.
@@ -57,6 +75,20 @@ The five Game theory tools (Pay-off Matrices, Play-Safe and Stability, Dominance
 
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc. Files: the five Game tool files (props exported), five `Studio*` wrappers, registry, DecisionOverview hub map, project plan catalogue, tests.
+
+## 2026-12-16 — Studio: game pay-off table and graph as swipe pages everywhere
+
+- Mixed-strategy games worked with a graph now draw the pay-off table and the graph as two pages to swipe between (phone and laptop working, and anywhere the game picture is shown on a Studio page), turning to the graph while it is drawn. This replaces the phone-only pin from earlier today, so the old pages are unchanged.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Harry asked for side-by-side pages rather than a stacked picture.
+
+## 2026-12-16 — Studio: the graph shows in the phone working for mixed-strategy games
+
+- Solving a game from its graph (and a 2×2 game worked with the graph): the phone working pop-up now pins two pages, the pay-off table and the graph, and turns to the graph while it is being drawn. Before, the graph was pushed out of sight below the table.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Other developing pictures (network, histogram…) already used the same page-by-page strip.
 
 ## 2026-12-16 — Full screen on every Studio diagram; the pay-off table pinned in the working; no more turned view
 

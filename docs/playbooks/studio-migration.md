@@ -38,3 +38,10 @@ Move every Decision and Mechanics tool onto the Studio design, one tool at a tim
 - **Shared gaps to close as tools need them:** `legend`, the matrix panel, `canvasFooter`, sandbox, `chooser`, "Send to a deck", stepping through saved questions in a lesson, Question Options and saved questions on the exam page. A parity checklist of every `DecisionShell` feature (with a test) would make "lose nothing" checkable; it is not written and is for Harry to approve as a card.
 - **To decide (Harry):** whether the Studio topic menu goes once every tool is on the Studio; the cut-over from `DecisionShell`.
 - Not part of this: the ToolShell restyle for the GCSE maths tools, which is being polished in place (`useRestyle`).
+
+
+## Network flows is six pages on the Studio (2026-12-16)
+
+Harry asked for the old single Network Flows tool to be split, by specification point. On the Studio it is now: **Flows** (DC1), **Cuts** (DC2), **Max flow, min cut** (DC3, and DC4's supersources folded in), **Augmenting flows** (DC5, A2), **Refining flow models** (DC6 and DC7, A2: node capacities and lower capacities) and **Network flows exam** (all exam styles, plus Explain and justify). The scopes are data in `src/tools/Decision/flowScopes.ts`; `networkFlowsProps(dev, scope)` keeps only the sub-tools and Question Options that belong, and drops the Practice switch everywhere and the Course switch where every question is one course. The generators and working are unchanged. The old `/network-flows` page is untouched until the cut-over; `/studio-network-flows?tool=…` redirects to the page that holds that sub-tool, and the Decision hub links each statement to its page in Developing-tools mode.
+
+Ideas not built yet (Harry to decide): a "reading a flow network" starter under DC1, a "is this flow valid?" question, a DC3 question that justifies a maximal flow without finding the cut. Tile art for each page's topic menu is still to do.

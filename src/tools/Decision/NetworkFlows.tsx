@@ -18,8 +18,11 @@ import {
   type GenerateContext,
   type CanvasExtras,
   type SolveStep,
+  type ShellSubTool,
+  type ShellWhen,
 } from "../../shared/decision";
 import FlowTileArt from "../../shared/decision/FlowTileArt";
+import type { FlowScope } from "./flowScopes";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Network Flows — Decision Maths (D2). Potentials, cut values, flow augmentation and
@@ -162,9 +165,33 @@ function FlowKey({ p }: { p: DecisionProblem }) {
 // Still being previewed, so only offered in Developing-tools mode (see the dashboard notes, Network Flows: needs more work)
 const DEV_ONLY_TABS = ["reason", "examTable", "examForced"];
 
-/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioNetworkFlows.tsx) */
-export const networkFlowsProps = (dev: boolean): DecisionShellProps => {
-  const subTools = dev ? SUB_TOOLS : SUB_TOOLS.filter((t) => !DEV_ONLY_TABS.includes(t.key));
+/**
+ * Network flows is one tool on the old page and SIX on the Studio: a page for each part of the specification (DC1 to DC7), plus the exam. Each
+ * scope names the sub-tools it keeps; the Practice switch goes (the exam is its own page) and so does the Course switch where every question is
+ * one course. Same generators and working: only what is offered changes.
+ */
+
+
+const whenList = (w: ShellWhen | ShellWhen[] | undefined): ShellWhen[] => (w ? (Array.isArray(w) ? w : [w]) : []);
+/** a scope's view of a `when`: the Practice switch never applies; the Course switch only where the scope keeps it */
+const scopedWhen = (w: ShellWhen | ShellWhen[] | undefined, scope: FlowScope): ShellWhen[] | undefined => {
+  const l = whenList(w).filter((c) => c.key !== "practice" && (scope.course || c.key !== "course"));
+  return l.length ? l : undefined;
+};
+
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioNetworkFlows.tsx); a `scope` gives one of the six Studio pages */
+export const networkFlowsProps = (dev: boolean, scope?: FlowScope): DecisionShellProps => {
+  const all = dev ? SUB_TOOLS : SUB_TOOLS.filter((t) => !DEV_ONLY_TABS.includes(t.key));
+  const subTools = scope ? scope.subs.flatMap((k) => all.filter((t) => t.key === k)).map((t) => ({ ...t, when: scopedWhen(t.when, scope) })) : all;
+  const base = baseProps(subTools);
+  if (!scope) return base;
+  const options = (base.config.options ?? [])
+    .filter((o) => o.key !== "practice" && (scope.course || o.key !== "course") && (!o.forSubTools || o.forSubTools.some((k) => scope.subs.includes(k))))
+    .map((o) => ({ ...o, when: scopedWhen(o.when, scope), ...(o.forSubTools ? { forSubTools: o.forSubTools.filter((k) => scope.subs.includes(k)) } : {}) }));
+  return { ...base, config: { ...base.config, pageTitle: scope.title, purpose: scope.purpose, options, chooser: { ...base.config.chooser!, filters: scope.course ? ["course"] : [], groups: scope.groups } } };
+};
+
+const baseProps = (subTools: ShellSubTool[]): DecisionShellProps => {
   return {
       generate, solve: solveFlowProblem, renderCanvas,
       config: {
