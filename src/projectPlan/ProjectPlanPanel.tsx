@@ -32,7 +32,7 @@ type Save = (plan: ProjectPlan) => Promise<boolean>;
 type FsView = "site" | "developments" | "tasks" | "features" | "decks";
 const fsNav: { view: FsView; label: string; Icon: typeof MapIcon }[] = [
   { view: "site", label: "Structure", Icon: MapIcon },
-  { view: "tasks", label: "Tasks", Icon: LayoutGrid },
+  { view: "tasks", label: "To-Do's", Icon: LayoutGrid },
   { view: "developments", label: "Playbooks", Icon: ListChecks },
   { view: "features", label: "Features", Icon: Sparkles },
   { view: "decks", label: "Decks", Icon: Presentation },
@@ -173,15 +173,15 @@ function AddItem({ parent, plan, save, branch = false, tree, close, subtask = fa
 }
 
 /** One row of the tree. Every row has the same chevron slot (empty when there is nothing inside), the same height and one fixed indent per level, so titles always line up. */
-function MapNode({ node, index, select, expandedIds, toggle, depth = 0, area = false, showSummary = false }: {
+function MapNode({ node, index, select, expandedIds, toggle, area = false, showSummary = false }: {
   node: PlanNode; index: PlanIndex; select: (id: string) => void;
-  expandedIds: ReadonlySet<string>; toggle: (id: string) => void; depth?: number; area?: boolean; showSummary?: boolean;
+  expandedIds: ReadonlySet<string>; toggle: (id: string) => void; area?: boolean; showSummary?: boolean;
 }) {
   const expanded = expandedIds.has(node.id);
   const children = branchChildren(index, node.id);
   const summary = showSummary ? overviewLines(node.overview)[0] : undefined;
   return <li className={`min-w-0 ${area ? "overflow-hidden rounded-xl border border-slate-300 bg-white shadow-card" : ""}`}>
-    <div className={`relative flex min-h-11 min-w-0 items-center gap-1 pr-3 ${area ? "hover:bg-slate-50" : "hover:bg-slate-50/70"}`} style={{ paddingLeft: 4 + depth * 20 }}>
+    <div className={`relative flex min-h-11 min-w-0 items-center gap-1 pr-3 ${area ? "hover:bg-slate-50" : "hover:bg-slate-50/70"}`} style={{ paddingLeft: 4 }}>
       {children.length > 0
         ? <button type="button" className={`${iconButton} relative z-[1] size-9`} aria-label={`${expanded ? "Collapse" : "Expand"} ${node.title}`}
           aria-expanded={expanded} onClick={() => toggle(node.id)}>
@@ -193,9 +193,9 @@ function MapNode({ node, index, select, expandedIds, toggle, depth = 0, area = f
         <ItemName node={node} />
       </button>
     </div>
-    {summary && <p className="line-clamp-2 break-words pb-2 pr-3 text-xs text-slate-600" style={{ paddingLeft: 4 + depth * 20 + 40 }}>{summary}</p>}
-    {expanded && children.length > 0 && <ul className={area ? "border-t border-slate-200 py-1" : ""}>
-      {children.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} depth={depth + 1} />)}
+    {summary && <p className="line-clamp-2 break-words pb-2 pr-3 text-xs text-slate-600" style={{ paddingLeft: 44 }}>{summary}</p>}
+    {expanded && children.length > 0 && <ul className={area ? "border-t border-slate-200 px-1 py-1" : "ml-5 border-l border-slate-300 pl-1"}>
+      {children.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} />)}
     </ul>}
   </li>;
 }
@@ -510,7 +510,8 @@ const taskFilters: { key: TaskFilter; label: string }[] = [
 function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIndex; save: Save; select: (id: string) => void }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<TaskFilter>("all");
-  const [closed, setClosed] = useState<ReadonlySet<string>>(() => new Set());
+  const [scope, setScope] = useState<"tasks" | "playbooks">("tasks");
+  const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set());
   const needle = query.trim().toLowerCase();
   const matches = (node: PlanNode): boolean => {
     const parent = node.parent ? index.byId.get(node.parent)?.title : undefined;
@@ -526,15 +527,17 @@ function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIn
   const kidsOf = (id: string) => [...branchChildren(index, id), ...playbookCards.filter(card => partOf(card) && `playbook:${partOf(card)}` === id)];
   // a card is walked if it, or any card below it, has a matching task
   const shows = (id: string): boolean => own(id).length > 0 || kidsOf(id).some(child => shows(child.id));
-  const toggle = (id: string) => setClosed(current => { const next = new Set(current); if (!next.delete(id)) next.add(id); return next; });
+  /** open tasks on a card and every card below it, so a closed row still says where the work is */
+  const openCount = (id: string): number => own(id).filter(task => !task.done).length + kidsOf(id).reduce((sum, child) => sum + openCount(child.id), 0);
+  const toggle = (id: string) => setOpened(current => { const next = new Set(current); if (!next.delete(id)) next.add(id); return next; });
 
   /** One card of the tree: its name, its own tasks, then the cards below it, each level set off by a thin vertical line instead of an indent. */
   const branch = (node: PlanNode): ReactNode => {
     if (!shows(node.id)) return null;
     const tasks = own(node.id);
     const kids = kidsOf(node.id).filter(child => shows(child.id));
-    const isOpen = !closed.has(node.id);
-    const open = tasks.filter(task => !task.done).length;
+    const isOpen = opened.has(node.id);
+    const open = openCount(node.id);
     return <li key={node.id} className="min-w-0">
       <div className="relative flex min-h-11 min-w-0 items-center gap-1">
         <button type="button" className={`${iconButton} size-8`} aria-expanded={isOpen} aria-label={`${isOpen ? "Collapse" : "Expand"} ${node.title}`} onClick={() => toggle(node.id)}>
@@ -549,12 +552,16 @@ function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIn
       </>}
     </li>;
   };
-  const roots = [...siteRoots, ...playbookRoots].filter(node => shows(node.id));
+  const roots = (scope === "tasks" ? siteRoots : playbookRoots).filter(node => shows(node.id));
   const nothing = roots.length === 0;
-  return <section className="space-y-2" aria-label="Tasks">
+  return <section className="space-y-2" aria-label="To-Do's">
     <div className="flex flex-wrap items-center justify-between gap-x-2 border-b border-slate-200">
-      <h3 className="text-sm font-semibold">Tasks</h3>
+      <h3 className="text-sm font-semibold">To-Do's</h3>
       <AddTaskToCard plan={plan} index={index} save={save} />
+    </div>
+    <div className="flex items-center gap-1" role="group" aria-label="Scope">
+      {(["tasks", "playbooks"] as const).map(item => <button key={item} type="button" className={`min-h-9 rounded-full border px-3 text-xs ${scope === item ? "border-teal-700 bg-teal-50 font-semibold text-teal-900" : "border-slate-300 hover:bg-slate-100"}`}
+        aria-pressed={scope === item} onClick={() => setScope(item)}>{item === "tasks" ? "Tasks" : "Playbooks"}</button>)}
     </div>
     <input className={`${input} w-full`} aria-label="Search tasks" placeholder="Search tasks"
       value={query} onChange={event => setQuery(event.target.value)} />
@@ -981,7 +988,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
   const [trackerOpened, setTrackerOpened] = useState(false);
   const returnView = useRef<string | null>(null);
   const backTo = returnView.current;
-  const backLabel = backTo === "all-tasks" ? "Tasks" : backTo ? index.byId.get(backTo)?.title ?? "Project plan" : tree === "developments" ? "Playbooks" : "Project plan";
+  const backLabel = backTo === "all-tasks" ? "To-Do's" : backTo ? index.byId.get(backTo)?.title ?? "Project plan" : tree === "developments" ? "Playbooks" : "Project plan";
   const referenceFrom = useRef<string | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const positions = useRef(new Map<string, number>());
@@ -1150,7 +1157,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
         </div>
         {!fullscreen && <nav aria-label="Project plan views" className="flex items-center gap-x-2 overflow-x-auto">
           <button className={viewControl} aria-pressed={!selectedId && tree === "site"} onClick={() => selectTree("site")}>Structure</button>
-          <button className={viewControl} aria-pressed={selectedId === "all-tasks"} onClick={() => select("all-tasks")}>Tasks</button>
+          <button className={viewControl} aria-pressed={selectedId === "all-tasks"} onClick={() => select("all-tasks")}>To-Do's</button>
           <button className={viewControl} aria-pressed={!selectedId && tree === "developments"} onClick={() => selectTree("developments")}>Playbooks</button>
           <button className={viewControl} aria-pressed={features} onClick={() => select("feature-tracker")}>Features</button>
           {hereId && <button className={`${viewControl} ml-auto`} aria-pressed={selectedId === hereId} onClick={() => select(hereId)}>{hereId === tool?.id ? "This tool" : "This sub-tool"}</button>}
