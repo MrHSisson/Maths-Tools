@@ -149,6 +149,13 @@ On a phone, a network with its matrix is pinned in the working as one large pict
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc. Trial for Harry to choose from; the laptop working is unchanged.
 
+## 2026-12-16 — Studio: two pictures, large and small, on the laptop too
+
+The laptop working now pins a network and its matrix the same way as the phone: one large, one small that swaps when tapped. On a laptop the small one sits in a column beside the large one by default; ?focus=above or ?focus=corner shows the other placements, all on the layouts page.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Trial; Harry chooses the placement for each device.
+
 ## 2026-12-16 — Studio: Explain and justify becomes a reasoning topic on each Network flows page
 
 - Cuts, Max flow and min cut, Augmenting flows and Refining flow models each have a "Reason about …" topic with only the reasoning ideas that belong to that page (for example "what a cut tells you" on Cuts). The Network flows exam page no longer has an Explain and justify row, and the hub lists each reasoning topic under its specification statement. Older-spec-only ideas are left out.

@@ -15,7 +15,7 @@ import QuestionText from "../decision/QuestionText";
 import { GxGraphOnly } from "../decision/GxWorking";
 import { MechPinned, buildChosen } from "../mechanics/MechWorking";
 import PhoneWorking from "./PhoneWorking";
-import type { PicturePart } from "./FocusPair";
+import FocusPair, { focusVariant, type PicturePart } from "./FocusPair";
 
 const useNarrowWindow = (): boolean => {
   const [n, setN] = useState(() => typeof window !== "undefined" && window.innerWidth <= 640);
@@ -50,6 +50,7 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
 }) {
   const layoutPhone = useLayoutMode().phone, phoneDevice = usePhoneDevice(), narrow = useNarrowWindow(), phone = layoutPhone || phoneDevice || narrow;   // the real window width wins over "View as": the split cannot fit in under 641px   // a phone held sideways is still a phone
   const [at, setAt] = useState(() => Math.max(0, Number(new URLSearchParams(window.location.search).get("wstep")) || 0));   // wstep=N opens part-way through (the layouts page)
+  const [bigKey, setBigKey] = useState("");   // which of two pictures is the large one (the first, until one is tapped)
   const [qPop, setQPop] = useState(false);
   const [picPop, setPicPop] = useState(false);   // a static picture, large, on request   // laptop: the question on request, as a pop-up over the working
   const [qOpen, setQOpen] = useState(!phone);   // the question is always whole: open at full width on a laptop, folded to one line on a phone until asked for
@@ -82,6 +83,7 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
   const mechStatic = !!mech?.scene && mech.display !== "build";
   const diagram = !!(problem.gx || (mech?.scene && !mechStatic) || problem.network || problem.flow || problem.cpa || steps.some((x) => x.gxView || x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
   // a graph or a mechanics diagram holds its maths in written rows beside the picture (the open page); a network, flow or critical path picture is only reasons, so those are the numbered steps
+  const pair = !phone && figStep && parts ? parts(figStep) : null;   // a network and its matrix: a large picture and a small one that swap
   const rowsDiagram = diagram && !!(problem.gx || (mech?.scene && !mechStatic));
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3" onClick={onClose}>
@@ -107,14 +109,16 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
             {figStep && (diagram
               /* a dedicated diagram: just the diagram on the left, at the size that fits; all the written working is in the steps on the right */
               ? <div className="h-[42%] shrink-0 px-2 pb-2 pt-8 lg:h-auto lg:w-[66%] relative rounded-xl border border-slate-200 bg-white shadow-sm before:absolute before:left-3.5 before:top-2.5 before:text-[11px] before:font-semibold before:uppercase before:tracking-wider before:text-slate-400 before:content-['Picture']">
-                  <div className="absolute inset-x-2 bottom-2 top-8">{(problem.gx || mech) && <ExpandButton render={() => (problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:max-h-full [&_svg]:w-full"><MechPinned data={mech!} view={figStep.mechView} /></div>)} />}{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : mech ? <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:w-full"><MechPinned data={mech} view={figStep.mechView} /></div> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
+                  <div className="absolute inset-x-2 bottom-2 top-8">{(problem.gx || mech) && <ExpandButton render={() => (problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:max-h-full [&_svg]:w-full"><MechPinned data={mech!} view={figStep.mechView} /></div>)} />}{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : mech ? <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:w-full"><MechPinned data={mech} view={figStep.mechView} /></div> : pair ? <FocusPair parts={pair} big={bigKey} onBig={setBigKey} variant={focusVariant(true)} /> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
                 </div>
               : mechStatic
               ? <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto px-2 pb-2 pt-8 lg:max-h-none lg:min-w-0 lg:flex-1 relative rounded-xl border border-slate-200 bg-white shadow-sm before:absolute before:left-3.5 before:top-2.5 before:text-[11px] before:font-semibold before:uppercase before:tracking-wider before:text-slate-400 before:content-['Picture']" style={{ "--working-scale": 0.74 } as CSSProperties}>
                   <div className="relative h-[320px] w-full lg:h-full lg:min-h-[320px]"><MechPage steps={steps} idx={step} /></div>
                 </div>
               : <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto px-2 pb-2 pt-8 lg:max-h-none lg:min-w-0 lg:flex-1 relative rounded-xl border border-slate-200 bg-white shadow-sm before:absolute before:left-3.5 before:top-2.5 before:text-[11px] before:font-semibold before:uppercase before:tracking-wider before:text-slate-400 before:content-['Picture']" style={{ "--working-scale": 0.74 } as CSSProperties}>
-                  <Figure problem={problem} shown={shown} step={figStep} height={420} fill />
+                  {pair
+                    ? <div className="relative h-[320px] w-full lg:h-full lg:min-h-[320px]"><FocusPair parts={pair} big={bigKey} onBig={setBigKey} variant={focusVariant(true)} /></div>
+                    : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}
                 </div>)}
             <div className={`flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm ${diagram ? "" : "lg:w-[42%] lg:flex-none"}`}>
               <div className="shrink-0 border-b border-slate-100 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Working</div>

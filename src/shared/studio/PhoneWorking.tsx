@@ -7,14 +7,11 @@ import { GxGraphOnly } from "../decision/GxWorking";
 import { MechPinned, buildChosen } from "../mechanics/MechWorking";
 import { InlineMath } from "../components/MathRenderer";
 import { ExpandButton } from "./Expandable";
-import FocusPair, { type PicturePart } from "./FocusPair";
+import FocusPair, { focusVariant, type PicturePart } from "./FocusPair";
 
 // The working on a phone: no split and no big canvas. The graph (when there is one) stays pinned at a modest size at the top; below it the steps come down the page in small
 // type. By default each finished step folds to one line (tap to open it again) so only the step you are on is open, with the lines it adds in blue.
 // `open` (the phone's own pop-up) keeps every step so far open at reading size, like one page written down the screen, and scrolls to the newest step.
-
-/** where the small picture of a pair sits: above the large one (the default) or in its corner; ?focus=corner shows the second, for comparing */
-const focusVariant = (): "above" | "corner" => (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("focus") === "corner" ? "corner" : "above");
 
 export default function PhoneWorking({ problem, steps, idx, answer, shown, parts, pinGraph = true, roomy = false, open: allOpen = false, scale = 1 }: { /** two pictures that belong together at a step (a network and its matrix), pinned as a large one and a small one that swap */ parts?: (st: SolveStep | undefined) => PicturePart[] | null; /** the tool's own picture at a step (a network, a flow, the critical-path boxes): pinned at the top as the developing picture, as the graph is */ shown?: (st: SolveStep | undefined) => ReactNode; problem: DecisionProblem; steps: SolveStep[]; idx: number; answer: string[] | null; pinGraph?: boolean; roomy?: boolean; open?: boolean; /** projection: the open page enlarged (laptop pop-up) */ scale?: number }) {
   const [opened, setOpened] = useState<Record<number, boolean>>({});
@@ -41,7 +38,7 @@ export default function PhoneWorking({ problem, steps, idx, answer, shown, parts
         <div className="relative shrink-0 border-b border-slate-100 bg-slate-50/60" data-developing-picture="">
           {pair
             ? <>
-                <div className="relative h-[46vh] min-h-[260px] p-1"><FocusPair parts={pair} big={bigKey} onBig={setBigKey} variant={focusVariant()} /></div>
+                <div className="relative h-[46vh] min-h-[260px] p-1"><FocusPair parts={pair} big={bigKey} onBig={setBigKey} variant={focusVariant(false)} /></div>
                 <ExpandButton render={() => (pair.find((x) => x.key === (bigKey || pair[0].key)) ?? pair[0]).node} />
               </>
             : <>

@@ -3,6 +3,13 @@ import { ArrowLeftRight } from "lucide-react";
 
 // Two pictures that belong together (a network and its matrix): one large, one small, and a tap swaps them. Where the small one sits is `variant`:
 // "above" is a short row at the top of the picture, over the large one; "corner" floats it over the large one's corner. (Both are shown on the layouts page so one can be chosen; ?focus=corner picks the second.)
+export type FocusVariant = "above" | "corner" | "side";
+/** where the small picture sits: ?focus= picks one for comparing on the layouts page; otherwise above on a phone, beside on a laptop */
+export const focusVariant = (desktop: boolean): FocusVariant => {
+  const v = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("focus");
+  return v === "above" || v === "corner" || v === "side" ? v : desktop ? "side" : "above";
+};
+
 export interface PicturePart { key: string; title: string; node: ReactNode; /** drawn at its natural size and scaled to fit, rather than filling the box it is given */ natural?: boolean }
 
 const useIso = typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -27,7 +34,7 @@ function Scaled({ node, natural, max = 1.6 }: { node: ReactNode; natural?: boole
   );
 }
 
-export default function FocusPair({ parts, big: bigKey, onBig, variant }: { parts: PicturePart[]; big: string; onBig: (key: string) => void; variant: "above" | "corner" }) {
+export default function FocusPair({ parts, big: bigKey, onBig, variant }: { parts: PicturePart[]; big: string; onBig: (key: string) => void; variant: FocusVariant }) {
   const big = parts.find((p) => p.key === bigKey) ?? parts[0];
   const small = parts.find((p) => p !== big) ?? parts[1];
   const swap = () => onBig(small.key);
@@ -43,6 +50,14 @@ export default function FocusPair({ parts, big: bigKey, onBig, variant }: { part
       <div className="relative h-full w-full">
         {bigBox}
         {thumb("absolute bottom-1 right-1 h-[96px] w-[132px]")}
+      </div>
+    );
+  }
+  if (variant === "side") {
+    return (
+      <div className="flex h-full w-full gap-2">
+        <div className="min-w-0 flex-1">{bigBox}</div>
+        {thumb("relative h-full w-[34%] shrink-0")}
       </div>
     );
   }
