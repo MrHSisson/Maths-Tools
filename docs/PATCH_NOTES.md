@@ -60,6 +60,13 @@ On a phone, the Studio working pop-up showed only the steps for a network, flow 
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc. Files: `src/shared/studio/PhoneWorking.tsx`, `WorkingPopup.tsx`.
 
+## 2026-12-16 — Studio: no per-tool topic menu
+
+A Studio page opened without a topic (a hub tool card, an old link) now starts its first topic in place instead of showing a menu of that tool's topics. The hub is where topics are chosen, so Back from a question goes straight to the hub.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Checked headless: /studio-flows opens a question and one Back lands on the Decision hub.
+
 ## 2026-12-16 — Studio: Network flows split into six pages by specification point
 
 - Flows (DC1), Cuts (DC2), Max flow and min cut with supersources (DC3, DC4), Augmenting flows (DC5), Refining flow models (DC6, DC7) and a Network flows exam page.

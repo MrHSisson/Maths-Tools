@@ -2863,6 +2863,16 @@
        "s": "Explain and justify (provisional, 2026-12-16): split by idea into a \"Reason about …\" sub-tool on Cuts (DC2), Max flow (DC3), Augmenting flows (DC5) and Refining models (DC6), defined by `reason` on each scope in `flowScopes.ts`; the exam page has none. The old page keeps its single tab."
       }
      ]
+    },
+    {
+     "title": "No per-tool topic menu",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "A Studio skill page opened with no `?tool=` starts its first topic (replaceState, no extra history entry). The hub chooses topics, so there is no intermediate menu to land on when pressing Back."
+      }
+     ]
     }
    ]
   },

@@ -176,6 +176,10 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
     void printRef.current([problem], mode, win, tools.find((t) => t.key === sub)?.label);
   };
 
+  // no topic in the address (a hub tool card, an old link): open the first topic in place rather than a menu of this tool's topics, because the hub is where topics are chosen
+  const firstTopic = topics[0]?.key;
+  useEffect(() => { if (sub === null && firstTopic) { const lv = Math.min(level, levelsOf(firstTopic)); show(firstTopic, lv, {}, freshQuestion(firstTopic, lv, {})); } }, [sub, firstTopic]); // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: runs once when the page opens with no topic
+  if (sub === null && firstTopic) return null;
   if (sub === null || !problem) {
     return <StudioMenu eyebrow={config.pageTitle} title={config.instruction ? `${config.instruction}s` : "Questions"} topics={topics} levels={[]} level={level} onLevel={setLevel}
       onStart={(key) => { const lv = Math.min(level, levelsOf(key)); show(key, lv, {}, freshQuestion(key, lv, {})); }} onBack={() => { window.location.href = backHref; }} backLabel={backLabel} />;
