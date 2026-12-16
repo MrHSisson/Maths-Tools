@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
-import NetworksGlance from "../tools/Decision/NetworksGlance";
+import NetworksGlance from "../shared/revision/NetworksGlance";
 
 it("distinguishes the tree, closed inspection walk and shortest tour on one road map", () => {
   const page = renderToStaticMarkup(createElement(NetworksGlance));

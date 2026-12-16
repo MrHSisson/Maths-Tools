@@ -1,4 +1,4 @@
-import NetworksGlance from "./NetworksGlance";
+import NetworksGlance from "../../shared/revision/NetworksGlance";
 import { SpecLanding, type SpecChapter, type SpecLink } from "../../shared/components/SpecLanding";
 import { useMemo } from "react";
 import { ALL_TOOLS } from "../../registry";

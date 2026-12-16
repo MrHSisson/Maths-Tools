@@ -1,6 +1,6 @@
 import { Printer } from "lucide-react";
-import NetworkView from "../../shared/decision/representations/NetworkView";
-import type { EdgeState, Network, SolveStep } from "../../shared/decision/types";
+import NetworkView from "../decision/representations/NetworkView";
+import type { EdgeState, Network, SolveStep } from "../decision/types";
 import "./NetworksGlance.css";
 
 const network: Network = {
