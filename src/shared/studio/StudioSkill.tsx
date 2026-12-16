@@ -97,7 +97,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
     return () => window.removeEventListener("keydown", k);
   }, [aboutOpen]);
   const [tabPicked, setTabPicked] = useState<QOTab | null>(null);
-  const [working, setWorking] = useState(false);
+  const [working, setWorking] = useState(() => !!start0 && /[?&]working=1\b/.test(window.location.search));   // a link with working=1 opens the working at once (the layouts page)
   const [projected, setProjected] = useState(false);
   const [every, setEvery] = useState(false);
   const [answer, setAnswer] = useState(false);

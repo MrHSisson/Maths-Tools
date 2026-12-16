@@ -48,7 +48,7 @@ export default function WorkingPopup({ problem, shown, title, prompt, steps, mod
   toggle?: { every: boolean; onToggle: () => void };
 }) {
   const layoutPhone = useLayoutMode().phone, phoneDevice = usePhoneDevice(), narrow = useNarrowWindow(), phone = layoutPhone || phoneDevice || narrow;   // the real window width wins over "View as": the split cannot fit in under 641px   // a phone held sideways is still a phone
-  const [at, setAt] = useState(0);
+  const [at, setAt] = useState(() => Math.max(0, Number(new URLSearchParams(window.location.search).get("wstep")) || 0));   // wstep=N opens part-way through (the layouts page)
   const [qPop, setQPop] = useState(false);
   const [picPop, setPicPop] = useState(false);   // a static picture, large, on request   // laptop: the question on request, as a pop-up over the working
   const [qOpen, setQOpen] = useState(!phone);   // the question is always whole: open at full width on a laptop, folded to one line on a phone until asked for

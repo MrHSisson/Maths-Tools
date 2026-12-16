@@ -2880,7 +2880,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Parts: working steps, working canvas, developing picture, static diagram, picture pages. Five layouts, each defined for mobile (phone and tablet interaction) and desktop. Mock-ups: `/studio-layouts` (Developing-tools mode). Nothing is standardised in code until Harry picks the set."
+       "s": "Parts: working steps, working canvas, developing picture, static diagram, picture pages. Five layouts, each defined for mobile (phone and tablet interaction) and desktop. Shown as the real pages (not mock-ups) at `/studio-layouts` (Developing-tools mode); `?working=1&wstep=N` opens a Studio page with its working open. Nothing is standardised in code until Harry picks the set."
       }
      ]
     }
@@ -6076,7 +6076,7 @@
    "changes": [
     {
      "date": "2026-12-16",
-     "title": "Studio layouts mock-up"
+     "title": "Studio layouts page shows the real pages"
     }
    ]
   },
