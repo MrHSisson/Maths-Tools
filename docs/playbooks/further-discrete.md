@@ -19,6 +19,7 @@ Building or changing a Decision tool follows the A-Level Further Maths playbook,
 ## Where to read more
 - `docs/architecture/DECISION_SHELL_PLAN.md`
 - `specs/resource-levelling.md`, `specs/cpa-skill-tools.md`
+- `specs/network-practice.md` covers the Networks diagram families and mathematical challenge options.
 
 ## For agents
 - Networks (DB) has a printable At a Glance draft in Developing tools. Review this page before extending the format to other chapters.

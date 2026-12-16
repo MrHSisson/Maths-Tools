@@ -4,7 +4,7 @@
 // on the shoulder; the edges that must be repeated are drawn purple.
 // ═══════════════════════════════════════════════════════════════════════════
 
-import { eulerRoute, inspectRoute, networkType, type InspectionRun } from "./routeInspection";
+import { greedyTrap, eulerRoute, inspectRoute, networkType, type InspectionRun } from "./routeInspection";
 import type { DecisionProblem, EdgeState, Network, NodeRole, SolveStep, StepListItem } from "./types";
 import { netOf } from "./types";
 
@@ -39,6 +39,7 @@ export function solveRoute(p: DecisionProblem): SolveStep[] {
   const steps: SolveStep[] = [];
   const base = (extra: Partial<SolveStep> & Pick<SolveStep, "caption">): SolveStep => ({ edgeStates: idle(net), ...extra });
   const W = run.totalWeight;
+  const measure = p.route?.measure ?? "Length";
 
   // ── classify: degrees → type ───────────────────────────────────────────────
   if (kind === "routeClassify") {
@@ -90,8 +91,8 @@ export function solveRoute(p: DecisionProblem): SolveStep[] {
     const states = idle(net);
     for (const id of repeatedEdges) states[id] = "added";
     steps.push(base({
-      caption: `Length = ${W} + ${run.extra} = ${run.routeLength}.\nRoute: ${route.join("–")}`,
-      phase: "Length of the route",
+      caption: `${measure} = ${W} + ${run.extra} = ${run.routeLength}${p.route?.unit ?? ""}.\nRoute: ${route.join("–")}`,
+      phase: `${measure} of the route`,
       edgeStates: states,
       ...oddView(net, run),
       runningTotal: run.routeLength,
@@ -142,7 +143,7 @@ export function solveRoute(p: DecisionProblem): SolveStep[] {
       }));
     });
     steps.push(base({
-      caption: `Cheapest pairing: ${text(run.best!)}.`,
+      caption: `Cheapest pairing: ${text(run.best!)}.` + (greedyTrap(run) ? " Taking the shortest pair first leaves a more expensive partner. Compare both paths together." : ""),
       phase: "Cheapest pairing",
       list: { title: "Ways to pair the odd vertices", items: run.pairings.map<StepListItem>((pr) => ({ text: `${pairName(pr)} = ${pr.total}`, tone: pr === run.best ? "good" : "bad" })) },
       ...oddView(net, run),

@@ -113,6 +113,17 @@ function road(id: string, points: [number, number][], links: string) {
 }
 
 const NEW: Array<Omit<BankGraph, "uses">> = [
+  // Original exam families. Junctions have 5–6 approaches, enclosures put
+  // islands inside the perimeter and bypasses span several local streets.
+  road("Causeway", [[30,193],[167,42],[218,310],[363,144],[497,397],[687,120]], "AB AC BC BD CD DE EF DF BF?"),
+  road("Interchange", [[40,190],[188,30],[219,414],[331,209],[471,63],[599,348]], "AD BD CD DE DF AB AC BE EF? CF?"),
+  road("Terminus", [[20,315],[163,208],[248,34],[318,391],[455,186],[620,30],[769,215]], "AB BC BD CD CE DE EF EG FG DG?"),
+  road("Sixways", [[25,194],[167,28],[184,387],[334,223],[452,46],[479,430],[666,173]], "AD BD CD DE DF DG AB AC BE EG? GF? CF?"),
+  road("Island", [[20,38],[72,496],[208,181],[292,336],[495,201],[689,500],[742,38]], "AB BF FG AG AC CD DE CE BD? DF? EG?"),
+  road("Arcade", [[20,69],[58,453],[199,237],[279,116],[409,340],[503,188],[640,472],[749,32]], "AB BG GH AH AC BC CD CE DF EF FH EG? FG?"),
+  road("Twin bridges", [[26,166],[122,379],[186,25],[298,253],[474,173],[599,428],[665,49],[787,268]], "AB AC BD CD AD DE EF EG FH GH EH BF? CG?"),
+  road("Courtyard", [[25,40],[82,525],[198,182],[256,369],[394,260],[557,149],[591,396],[777,539],[830,38]], "AB BH HI AI AC BD CD CF DG FG CE DE EF EG GH? FI?"),
+  road("Outer ring", [[22,140],[121,420],[206,32],[291,241],[407,419],[491,75],[604,291],[743,483],[813,158]], "AB AC BD CD DE DF EG FG GH HI FI AD? EH? GI? BE? CF?"),
   road("Quay", [[30,230],[202,42],[340,310],[606,160]], "AB AC CD BC? BD?"),
   road("Hill", [[40,75],[153,356],[283,142],[521,278]], "AB BC CD AC? BD?"),
   road("Fork", [[35,205],[197,43],[249,319],[421,138],[670,227]], "AB AC BC BD CD DE CE?"),
@@ -289,6 +300,26 @@ function connected(nodes: GNode[], edges: Array<{ a: string; b: string }>): bool
   return seen.size === nodes.length;
 }
 
+// Reject narrow wedges at a junction and extreme aspect ratios before
+// measuring label clearance. These tests concern the question, not its weights.
+export function legibleShape(nodes: GNode[], edges: { a: string; b: string }[]) {
+  const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
+  const aspect = (Math.max(...xs) - Math.min(...xs)) / (Math.max(...ys) - Math.min(...ys));
+  if (aspect < .55 || aspect > 2.65) return false;
+  const lookup = new Map(nodes.map(n => [n.id, n]));
+  return nodes.every(n => {
+    const angles: number[] = [];
+    for (const e of edges) {
+      if (e.a !== n.id && e.b !== n.id) continue;
+      const v = lookup.get(e.a === n.id ? e.b : e.a)!;
+      const angle = Math.atan2(v.y - n.y, v.x - n.x);
+      if (angles.some(other => Math.cos(angle - other) > Math.cos(Math.PI / 12))) return false;
+      angles.push(angle);
+    }
+    return true;
+  });
+}
+
 // Vary the drawing once per question, before rendering or stepping through a solution.
 // Keep the measured original if no variation leaves all labels and junctions clear.
 function roadLayout(g: BankGraph, edges: BankEdge[]): GNode[] {
@@ -312,6 +343,7 @@ function roadLayout(g: BankGraph, edges: BankEdge[]): GNode[] {
         return Math.hypot(n.x - p.x - t * dx, n.y - p.y - t * dy) <= 44;
       });
     })) continue;
+    if (!legibleShape(nodes, edges)) continue;
     const pairs = crossingPairs(nodes, edges);
     if (pairs.length !== crossings.length || pairs.some(([a, b], i) => crossings[i][0] !== a || crossings[i][1] !== b)) continue;
     if (measureLabels(nodes, edges, at).every(r => r.pill >= 3 && r.badge >= 0)) return nodes;
@@ -337,6 +369,7 @@ export function sampleBankGraph(opts: SampleOptions = {}): Network & { bankId: s
     if (!connected(g.nodes, edges)) continue;
     const gEdges: GEdge[] = edges.map((e) => ({ id: e.id, from: e.a, to: e.b, weight: 0, labelAt: e.at }));
     const nodes = practice ? roadLayout(g, edges) : g.nodes;
+    if (practice && nodes === g.nodes && !legibleShape(nodes, edges) && pool.length > 1) continue;
     return { nodes: nodes.map((n) => ({ ...n })), edges: gEdges, bankId: g.id };
   }
   throw new Error("graph bank: could not sample a graph for " + JSON.stringify(opts));

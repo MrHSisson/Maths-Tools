@@ -105,6 +105,9 @@ interface GxViewState {
 }
 
 export interface DecisionProblem {
+  exchange?: string[]; // equal-cost alternatives on the same cycle
+  compareDeletion?: string;
+  improvement?: { tour: string[]; total: number };
   /** The network the question is about. Absent for a tool whose picture is not a network (Critical Path, and Mechanics chapters): those carry their own data field and draw it through `renderCanvas`. */
   network?: Network;
   prompt: string; // "Find the minimum spanning tree and its total weight."
@@ -133,7 +136,7 @@ export interface DecisionProblem {
   gx?: GxData;
   cpa?: CpaProblemData; // Critical Path Analysis: the activities, their times and the laid-out network
   /** Route Inspection: which question this is — the working and the independent reference are both rebuilt from the network and these ends */
-  route?: { start: string; end?: string };
+  route?: { start: string; end?: string; measure?: string; unit?: string };
   start?: string; // the start vertex, for algorithms that begin somewhere (NN, Prim from X, Dijkstra)
   /** which question this is, for the CI validator to pick its independent reference ("kruskal", "primNetwork", "primMatrix", "tspNN", "tspLower", "tspBounds", "tspTable") */
   kind?: string;

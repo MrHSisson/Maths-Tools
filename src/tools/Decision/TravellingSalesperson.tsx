@@ -32,7 +32,8 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const lv = Math.min(3, Math.max(1, level)) as 1 | 2 | 3;
   const kind = KIND[ctx?.subTool ?? "upper"] ?? "tspNN";
   const o = ctx?.options ?? {};
-  return generateTsp(lv, kind, { starts: o.starts === "two" ? 2 : 1, setting: o.setting === "context" ? "context" : "plain", weights: o.weights === "holds" ? "holds" : o.weights === "breaks" ? "breaks" : "either" });
+  const focus = kind === "tspNN" && o.tour === "suboptimal" ? "suboptimal" : kind === "tspLower" && o.deletions === "compare" ? "compare" : kind === "tspBounds" && o.interval === "equal" ? "equal" : undefined;
+  return generateTsp(lv, kind, { focus, starts: o.starts === "two" ? 2 : 1, setting: o.setting === "context" ? "context" : "plain", weights: o.weights === "holds" ? "holds" : o.weights === "breaks" ? "breaks" : "either" });
 }
 
 const LEGEND: LegendItem[] = [
@@ -66,6 +67,21 @@ export default function App() {
         subTools: SUB_TOOLS,
         legend: LEGEND,
         options: [
+          {
+            key: "tour", tab: "method", label: "Tour quality", forSubTools: ["upper"],
+            info: "Choose an example where the nearest-neighbour tour can be improved.",
+            choices: [{ value: "any", label: "Any tour" }, { value: "suboptimal", label: "Suboptimal tour" }],
+          },
+          {
+            key: "deletions", tab: "method", label: "Vertex deletion", forSubTools: ["lower"],
+            info: "Compare two different lower bounds from the same distance table.",
+            choices: [{ value: "one", label: "One vertex" }, { value: "compare", label: "Compare two deletions" }],
+          },
+          {
+            key: "interval", tab: "method", label: "Bounds", forSubTools: ["bounds"],
+            info: "When the bounds agree the tour is provably optimal.",
+            choices: [{ value: "gap", label: "Distinct bounds" }, { value: "equal", label: "Matching bounds" }],
+          },
           {
             key: "starts",
             tab: "method",

@@ -1,3 +1,4 @@
+import { inspectRoute } from "../../shared/decision/routeInspection";
 import {
   DecisionShell,
   generateRouteNetwork,
@@ -53,12 +54,18 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const o = ctx?.options ?? {};
   const oddChoice: OddChoice = o.odd === "two" ? "two" : o.odd === "four" ? "four" : "any";
   const triangle: TriangleChoice = o.triangle === "holds" ? "holds" : o.triangle === "breaks" ? "breaks" : "either";
-  const { network, run, start, end, type } = generateRouteNetwork(lv, kind, oddChoice, triangle);
-  // lengths always obey the triangle inequality, so a context that breaks it must be a time or a cost
+  const challenge = kind === "routeClosed" && o.challenge === "pairing" ? "pairing"
+    : kind !== "routeClassify" && o.challenge === "via" ? "via" : "standard";
+  const { network, run: original, start, end, type } = generateRouteNetwork(lv, kind, oddChoice, triangle, challenge);
+  // Use journey times or costs for explicitly requested detours.
   const otherWeights = (o.setting === "contextOther" || (o.setting === "context" && triangle === "breaks")) && kind !== "routeClassify";
   const inContext = (o.setting === "context" || otherWeights) && kind !== "routeClassify";
   const c = otherWeights ? pickOne(OTHER_CONTEXTS) : pickOne(CONTEXTS);
+  const scale = inContext && c.unit === "m" ? 20 : inContext && c.unit === "km" && lv > 1 ? .5 : 1;
+  for (const e of network.edges) e.weight *= scale;
+  const run = scale === 1 ? original : inspectRoute(network, original.ends);
   const measure = "measure" in c ? (c as { measure: string }).measure : "length";
+  const task = measure === "time" ? "minimum time" : measure === "cost" ? "minimum cost" : "minimum length";
   const unit = inContext ? ` ${c.unit}` : "";
 
   if (kind === "routeClassify") {
@@ -77,20 +84,20 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   if (kind === "routeClosed") {
     const at = `, starting and finishing at ${start}`;
     prompt = inContext
-      ? `${c.intro(at)} Find the ${measure === "length" ? "length" : "total " + measure} of the shortest route, and say which ${c.thing} are repeated.`
+      ? `${c.intro(at)} Find the ${task} for such a route, and say which ${c.thing} are repeated.`
       : `Find the length of the shortest route that starts and finishes at ${start} and uses every edge at least once. State the routes that are repeated.`;
   } else {
     const at = `, starting at ${start} and finishing at ${end}`;
     prompt = inContext
-      ? `${c.intro(at)} Find the ${measure === "length" ? "length" : "total " + measure} of the shortest such route, and say which ${c.thing} are repeated.`
+      ? `${c.intro(at)} Find the ${task} for such a route, and say which ${c.thing} are repeated.`
       : `Find the length of the shortest route that starts at ${start}, finishes at ${end} and uses every edge at least once. State the routes that are repeated.`;
   }
   return {
     network, kind,
-    route: { start, end },
+    route: { start, end, unit, measure: inContext ? measure[0].toUpperCase() + measure.slice(1) : "Length" },
     prompt,
     caption: `Sum of all the edges = ${run.totalWeight}${unit}`,
-    answer: { text: `Shortest route ${run.routeLength}${unit}.${repeats}`, value: run.routeLength },
+    answer: { text: `${inContext ? "Minimum " + measure : "Shortest route"} ${run.routeLength}${unit}.${repeats}`, value: run.routeLength },
     matrixMode: "off",
   };
 }
@@ -121,7 +128,7 @@ export default function App() {
         legend: LEGEND,
         options: [
           {
-            key: "odd",
+            key: "odd", when: { key: "challenge", values: ["standard", "via"] },
             tab: "numbers",
             label: "Odd vertices",
             info: "How many odd vertices the network has.",
@@ -130,6 +137,11 @@ export default function App() {
               { value: "two", label: "Two" },
               { value: "four", label: "Four" },
             ],
+          },
+          {
+            key: "challenge", tab: "numbers", label: "Repeated paths", forSubTools: ["closed"],
+            info: "The pairing challenge uses four odd vertices. An indirect repeat passes through another junction.",
+            choices: [{ value: "standard", label: "Standard" }, { value: "via", label: "Indirect repeat" }, { value: "pairing", label: "Shortest pair is misleading" }],
           },
           {
             key: "triangle",

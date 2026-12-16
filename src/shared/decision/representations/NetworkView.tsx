@@ -76,8 +76,8 @@ export default function NetworkView({ network, drawingNetwork, step, directed = 
     for (const n of network.nodes) m[n.id] = n;
     return m;
   }, [network.nodes]);
-  const frame = useMemo(() => box ?? networkBox(network), [box, network]);
   const drawing = useMemo(() => drawingNetwork && networkDrawing(drawingNetwork), [drawingNetwork]);
+  const frame = box ?? drawing?.frame ?? networkBox(network);
   const stateOf = (edgeId: string): EdgeState => step?.edgeStates[edgeId] ?? "idle";
 
   return (
@@ -133,7 +133,7 @@ export default function NetworkView({ network, drawingNetwork, step, directed = 
               />}
               {showWeights && (
                 <g onClick={onWeightClick ? () => onWeightClick(e.id) : undefined} onPointerDown={onWeightClick ? (ev) => ev.stopPropagation() : undefined} style={{ cursor: onWeightClick ? "pointer" : undefined }}>
-                  {!road && <rect x={mx - 13} y={my - 12} width={26} height={22} rx={5} fill="#ffffff" stroke={onWeightClick ? "#93c5fd" : "#e2e8f0"} strokeWidth={1} />}
+                  {!road && <rect x={mx - Math.max(13, String(e.weight).length * 5)} y={my - 12} width={Math.max(26, String(e.weight).length * 10)} height={22} rx={5} fill="#ffffff" stroke={onWeightClick ? "#93c5fd" : "#e2e8f0"} strokeWidth={1} />}
                   <text x={mx} y={my} textAnchor="middle" dominantBaseline="central" fontSize={road ? 18 : 15} fontWeight={road ? 500 : 700} stroke={road ? "white" : undefined} strokeWidth={road?.inline ? 6 : 3} paintOrder="stroke" fill={WEIGHT_FILL[st]} style={{ transition: "fill 220ms" }}>
                     {e.weight}
                   </text>
@@ -142,8 +142,8 @@ export default function NetworkView({ network, drawingNetwork, step, directed = 
               {step?.edgeOrder?.[e.id] && (
                 // the number this edge was chosen at, on the corner of its weight label
                 <g style={{ pointerEvents: "none" }}>
-                  <circle cx={mx + 15} cy={my - 15} r={10} fill="#15803d" stroke="#ffffff" strokeWidth={2} />
-                  <text x={mx + 15} y={my - 15} textAnchor="middle" dominantBaseline="central" fontSize={12} fontWeight={800} fill="#ffffff">
+                  <circle cx={road?.badge.x ?? mx + 15} cy={road?.badge.y ?? my - 15} r={10} fill="#15803d" stroke="#ffffff" strokeWidth={2} />
+                  <text x={road?.badge.x ?? mx + 15} y={road?.badge.y ?? my - 15} textAnchor="middle" dominantBaseline="central" fontSize={12} fontWeight={800} fill="#ffffff">
                     {step.edgeOrder[e.id]}
                   </text>
                 </g>

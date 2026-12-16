@@ -188,10 +188,10 @@ interface RouteNetwork { network: Network; run: InspectionRun; start: string; en
  * classify question also draws 0, so a network with none is met too); the cheapest pairing is unique; and above Level 1 the cheapest
  * connection between some pair of odd vertices is NOT simply the edge between them (so the shortest-path work is real).
  */
-export function generateRouteNetwork(level: 1 | 2 | 3, kind: RouteKind, odd: OddChoice = "any", triangle: TriangleChoice = "either"): RouteNetwork {
+export function generateRouteNetwork(level: 1 | 2 | 3, kind: RouteKind, odd: OddChoice = "any", triangle: TriangleChoice = "either", challenge: "standard" | "pairing" | "via" = "standard"): RouteNetwork {
   const spec = ROUTE_LEVELS[level];
   for (let attempt = 0; attempt < 6000; attempt++) {
-    const want = kind === "routeClassify"
+    const want = challenge === "pairing" || (kind === "routeOpen" && (challenge === "via" || triangle === "breaks")) ? 4 : kind === "routeClassify"
       ? (odd === "two" ? 2 : odd === "four" ? 4 : [0, 2, 4][ri(0, 2)])
       : (odd === "two" ? 2 : odd === "four" ? 4 : ri(0, 1) ? 4 : 2);
     const sampled = sampleBankGraph({ use: "routeInspection", size: spec.nodes });
@@ -238,7 +238,16 @@ export function generateRouteNetwork(level: 1 | 2 | 3, kind: RouteKind, odd: Odd
     }
     // the answer must differ from the cheaper-looking "just the total weight" so the repeats matter
     if (run.extra <= 0 && kind === "routeClosed") continue;
+    if (challenge === "via" && !run.repeated.some(path => path.length >= 3)) continue;
+    if (challenge === "pairing" && !greedyTrap(run)) continue;
     return { network, run, start, end: ends?.end, type: networkType(ids.length) };
   }
   throw new Error("route inspection generator: no suitable network found");
+}
+
+// With four odd vertices each possible first pair forces its partner.
+export function greedyTrap(run: InspectionRun) {
+  if (run.toPair.length !== 4 || !run.best) return false;
+  const lengths = run.pairings.flatMap(p => p.lengths).sort((a,b) => a-b);
+  return lengths[0] < lengths[1] && !run.best.lengths.includes(lengths[0]);
 }

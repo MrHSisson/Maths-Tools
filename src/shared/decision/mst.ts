@@ -186,3 +186,15 @@ export function generateMstNetwork(level: 1 | 2 | 3, kind: MstKind, huge = false
   }
   throw new Error("mst generator: no suitable network found");
 }
+
+// A rejected edge closes a cycle. Lower it to the maximum weight along
+// that tree path: exchanging those two edges now gives another optimum.
+export function tieCycle(net: Network) {
+  const run = kruskalTrace(net);
+  const rejected = run.entries.find(entry => !entry.accepted)!;
+  const path = rejected.cycle!;
+  const hops = path.slice(1).map((v,i) => run.tree.find(e => e.id === [path[i], v].sort().join(""))!);
+  const heaviest = hops.reduce((a,b) => a.weight > b.weight ? a : b);
+  rejected.edge.weight = heaviest.weight;
+  return [heaviest.id, rejected.edge.id].sort();
+}

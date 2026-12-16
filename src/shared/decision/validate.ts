@@ -126,7 +126,7 @@ export function referencePrimOrder(network: Network, start: string): string[] {
     let best: (typeof network.edges)[number] | null = null;
     for (const e of network.edges) {
       if (have.has(e.from) === have.has(e.to)) continue;
-      if (best === null || e.weight < best.weight) best = e;
+      if (best === null || e.weight < best.weight || (e.weight === best.weight && e.id < best.id)) best = e;
     }
     if (!best) break;
     have.add(have.has(best.from) ? best.to : best.from);
@@ -139,7 +139,7 @@ export function referencePrimOrder(network: Network, start: string): string[] {
 export function referenceKruskalOrder(network: Network): string[] {
   const label: Record<string, string> = Object.fromEntries(network.nodes.map((n) => [n.id, n.id]));
   const order: string[] = [];
-  for (const e of [...network.edges].sort((a, b) => a.weight - b.weight)) {
+  for (const e of [...network.edges].sort((a, b) => a.weight - b.weight || a.id.localeCompare(b.id))) {
     const la = label[e.from], lb = label[e.to];
     if (la === lb) continue;
     for (const k of Object.keys(label)) if (label[k] === lb) label[k] = la;
@@ -279,7 +279,13 @@ export function validateProblem(exp: DecisionProblemExport, levels = exp.levels 
         const kind = p.kind;
         if (kind === "kruskal" || kind === "primNetwork" || kind === "primMatrix") {
           ref = { total: mst.total, name: "MST weight" };
-          if (new Set(netOf(p).edges.map((e) => e.weight)).size !== netOf(p).edges.length) errors.push(`${where} has two edges of equal weight — the tree would not be unique`);
+          if (p.exchange) {
+            const [a,b] = p.exchange;
+            const alt = netOf(p).edges.filter(e => !(p.answer.edges?.includes(e.id) && p.exchange!.includes(e.id)));
+            const check = primMST({ ...netOf(p), edges: alt });
+            if (a === b || !check.connected || check.total !== mst.total || p.exchange.filter(id => p.answer.edges?.includes(id)).length !== 1)
+              errors.push(`${where} invalid alternative spanning tree`);
+          } else if (new Set(netOf(p).edges.map(e => e.weight)).size !== netOf(p).edges.length) errors.push(`${where} unrequested weight tie`);
           if (crossingEdges(netOf(p))) errors.push(`${where} drew edges that cross`);
           const want = kind === "kruskal" ? referenceKruskalOrder(netOf(p)) : referencePrimOrder(netOf(p), p.start ?? "");
           if (kind !== "kruskal" && (!p.start || !nodeIds.has(p.start))) errors.push(`${where} has no valid start vertex (${p.start})`);
@@ -326,7 +332,9 @@ export function validateProblem(exp: DecisionProblemExport, levels = exp.levels 
               }
               ref = { total: nn.total, name: "upper bound" };
             } else {
-              ref = { total: lowerRef.total, name: "lower bound" };
+              const other = p.compareDeletion ? referenceLowerBound(netOf(p), p.compareDeletion) : undefined;
+              if (other && (other.tied || other.total === lowerRef.total)) errors.push(`${where} invalid comparison`);
+              ref = { total: Math.max(lowerRef.total, other?.total ?? lowerRef.total), name: "lower bound" };
             }
           }
         } else if (exp.reference === "nearestNeighbour" || kind === "tspNN") {

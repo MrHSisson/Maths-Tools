@@ -1532,7 +1532,8 @@
        "t": "ul",
        "items": [
         "`docs/architecture/DECISION_SHELL_PLAN.md`",
-        "`specs/resource-levelling.md`, `specs/cpa-skill-tools.md`"
+        "`specs/resource-levelling.md`, `specs/cpa-skill-tools.md`",
+        "`specs/network-practice.md` covers the Networks diagram families and mathematical challenge options."
        ]
       }
      ]

@@ -24,6 +24,7 @@ import { randInt, pick } from "../helpers";
 
 export type TspKind = "tspNN" | "tspLower" | "tspBounds" | "tspTable";
 export interface TspGenOptions {
+  focus?: "suboptimal" | "equal" | "compare";
   starts: 1 | 2; // nearest neighbour from one start vertex or two (best upper bound)
   setting: "plain" | "context";
   /**
@@ -58,16 +59,21 @@ function isOutsideRing(net: Network, tour: string[]): boolean {
 }
 
 /** The length of the best tour (exhaustive: at most 5! = 120 orders for six vertices). */
-function optimalLength(ids: string[], dist: Record<string, Record<string, number>>): number {
+function bestTour(ids: string[], dist: Record<string, Record<string, number>>) {
+  let tour: string[] = [];
   const [first, ...rest] = ids;
   let best = Infinity;
-  const go = (prev: string, left: string[], total: number) => {
+  const go = (prev: string, left: string[], total: number, path: string[]) => {
     if (total >= best) return;
-    if (!left.length) { best = Math.min(best, total + dist[prev][first]); return; }
-    left.forEach((v, i) => go(v, left.filter((_, j) => j !== i), total + dist[prev][v]));
+    if (!left.length) {
+      const cost = total + dist[prev][first];
+      if (cost < best) { best = cost; tour = [...path,first]; }
+      return;
+    }
+    left.forEach((v, i) => go(v, left.filter((_, j) => j !== i), total + dist[prev][v], [...path,v]));
   };
-  go(first, rest, 0);
-  return best;
+  go(first, rest, 0, [first]);
+  return { total: best, tour };
 }
 
 /** Pairs whose table entry differs from the drawn network: not joined directly, or joined by an edge that a detour beats. */
@@ -190,7 +196,9 @@ const SETTINGS = [
 ];
 
 export function generateTsp(level: 1 | 2 | 3, kind: TspKind, opts: TspGenOptions): DecisionProblem {
-  for (let attempt = 0; attempt < 400; attempt++) {
+  const equality = kind === "tspBounds" && opts.focus === "equal";
+  const compare = kind === "tspLower" && opts.focus === "compare";
+  for (let attempt = 0; attempt < (opts.focus ? 1200 : 400); attempt++) {
     // Level 1 is a complete network; Levels 2–3 (and the table question, at every level) are practical networks with missing edges
     const n = pick(SIZES[kind].filter((m) => level < 3 || m >= 5));
     const mode: WeightsMode = opts.weights ?? "either";
@@ -224,16 +232,17 @@ export function generateTsp(level: 1 | 2 | 3, kind: TspKind, opts: TspGenOptions
       // the tour must not simply be the outline of the drawing, and (most of the time) the nearest-neighbour tour is not already optimal —
       // otherwise the upper bound is no more than a restatement of the picture
       if (isOutsideRing(network, tour)) continue;
-      if (Math.random() < 0.6 && upper === optimalLength(ld.ids, ld.dist)) continue;
+      if (!equality && (opts.focus === "suboptimal" || Math.random() < 0.6) && upper === bestTour(ld.ids, ld.dist).total) continue;
       starts = [...starts]; // the first is the question's start; the best is recorded in answer.tour
     }
     if (kind === "tspLower" || kind === "tspBounds") {
       // for both bounds the interval must be worth stating: not a sliver (a few units AND a few percent wide)
-      const wide = (l: number) => upper === undefined || upper - l >= Math.max(3, Math.round(upper * 0.08));
+      const wide = (l: number) => upper === undefined || (equality ? upper === l : upper - l >= Math.max(3, Math.round(upper * 0.08)));
       const cands = shuffle(ld.ids).filter((v) => lowerBound(ld, v).unique && wide(lowerBound(ld, v).lower));
       if (!cands.length) continue;
       deleted = cands[0];
       lower = lowerBound(ld, deleted).lower;
+      if (compare && !cands.some(v => lowerBound(ld, v).lower !== lower)) continue;
     }
     if (kind === "tspTable" && todo.length < 2) continue;
 
@@ -261,7 +270,7 @@ function buildProblem(kind: TspKind, network: Network, ld: LeastDistances, b: Bu
   const inContext = opts.setting === "context";
   const complete = network.edges.length === (network.nodes.length * (network.nodes.length - 1)) / 2;
   const lead = inContext
-    ? `${ctx.who} must visit each of ${network.nodes.length} ${ctx.what} once and return to the start, travelling ${complete ? "directly between any two of them" : "along the routes shown"} (the weights are ${ctx.measure}). `
+    ? `${ctx.who} must visit each of ${network.nodes.length} ${ctx.what} and return to the start. Intermediate stops may be revisited. Travel ${complete ? "directly between any two of them" : "along the routes shown"} (the weights are ${ctx.measure}). `
     : "";
   const scale = " The diagram is not drawn to scale.";
   const tableFirst = b.practical && kind !== "tspTable" ? "Complete a table of least distances, then " : "";
@@ -301,8 +310,24 @@ function buildProblem(kind: TspKind, network: Network, ld: LeastDistances, b: Bu
     value = b.upper;
   }
 
+  let compareDeletion: string | undefined;
+  if (opts.focus === "compare" && kind === "tspLower") {
+    const second = ld.ids.map(v => lowerBound(ld,v)).find(r => r.unique && r.lower !== b.lower)!;
+    compareDeletion = second.deleted;
+    value = Math.max(second.lower, b.lower!);
+    prompt += ` Repeat by deleting ${compareDeletion}. Which lower bound is stronger?`;
+    text += ` Deleting ${compareDeletion} gives ${second.lower}. Keep the greater bound, ${Math.max(second.lower, b.lower!)}.`;
+  }
+  if (kind === "tspBounds" && b.lower === b.upper) text += " The bounds coincide, proving the tour is optimal.";
+  const improvement = opts.focus === "suboptimal" && kind === "tspNN" ? bestTour(ld.ids, ld.dist) : undefined;
+  if (improvement) {
+    prompt += " Show that the upper bound can be improved.";
+    text += ` A shorter tour is ${improvement.tour.join("–")} costing ${improvement.total}.`;
+  }
   return {
     network,
+    improvement,
+    compareDeletion,
     start: b.starts[0],
     kind,
     deleted: b.deleted,

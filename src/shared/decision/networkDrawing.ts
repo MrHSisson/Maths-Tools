@@ -21,7 +21,8 @@ export function networkDrawing({ nodes, edges }: Network) {
     const side = nodes.filter(n => n !== a && n !== b).map(n => (n.x-a.x)*nx + (n.y-a.y)*ny);
     // Only bow a long supporting edge into the empty half-plane outside the hull.
     const outward = side.every(d => d > 20) ? -1 : side.every(d => d < -20) ? 1 : 0;
-    const bend = length > 265 && edges.length < nodes.length * 2 ? outward * 24 : 0;
+    const bend = length > 265 && edges.length < nodes.length * 2
+      ? outward * Math.min(66, Math.round(length * .095)) : 0;
     const point = (t: number, shift = 0) => {
       const h = bend * 4*t*(1-t) + shift;
       return offset(a, dx*t + nx*h, dy*t + ny*h);
@@ -45,26 +46,53 @@ export function networkDrawing({ nodes, edges }: Network) {
       if (score > best) { letters.set(n.id,p); best = score; }
     }
   }
-  const occupied = [...letters.values(), ...nodes];
-  const lines = new Map<string, { d: string; x: number; y: number; inline: boolean }>();
-  for (const { e, d, point, ny } of paths) {
+  const occupied = [...letters.values(), ...nodes].map(p => ({ ...p, half: 12 }));
+  const lines = new Map<string, { d: string; x: number; y: number; inline: boolean; badge: Point }>();
+  // The width of 29.5 or 380 matters on both sides of the arc, including
+  // the order number that will appear later in Prim's or Kruskal's working.
+  const halfWidth = (w: number) => Math.max(11, String(w).length * 5.5 + 2);
+  const pending = paths.map(({ e }, i) => ({ ...anchors[i], half: halfWidth(e.weight) }));
+  for (const [index, { e, d, point, ny }] of paths.entries()) {
     const t = e.labelAt ?? .5;
-    const normal = Math.abs(ny) > .65 ? 16 : 20;
+    const half = halfWidth(e.weight);
+    const normal = Math.ceil(12 * Math.abs(ny) + half * Math.sqrt(1 - ny*ny)) + 4;
     let position = point(t), inline = true;
-    // Keep the baked inline position available for cramped complete graphs.
-    for (const sign of [-1, 1]) {
-      const p = point(t, sign * normal);
-      const order = offset(p,15,-15);
-      if (gap(p) < 13 || gap(order) < 11) continue;
-      if (paths.some(other => other.e !== e && other.segments.some(([a, b]) => clearance(p, a, b) < normal + 8))) continue;
-      if (occupied.some(q => distance(p,q) < 33 || distance(order,q) < 29)) continue;
-      if (paths.some(other => other.e !== e && distance(p,other.point(other.e.labelAt ?? .5)) < 43)) continue;
-      position = p;
-      inline = false;
-      break;
+    let badge = offset(position,half + 4,-15);
+    let best = -Infinity;
+    // Try beside the line first. For crowded regions keep a small white
+    // break in the road, and try neighbouring positions along the same arc.
+    search: for (const u of [t,.5,.4,.6,.3,.7,.22,.78]) {
+      for (const shift of [-normal, normal, 0]) {
+        const p = point(u,shift);
+        const radius = Math.hypot(half,10);
+        if (shift && gap(p) < normal - 4) continue;
+        const otherGap = Math.min(...paths.filter(other => other.e !== e).flatMap(other =>
+          other.segments.map(([a,b]) => clearance(p,a,b))));
+        if (shift && otherGap < normal + 7) continue;
+        const obstacles = [...occupied, ...pending.slice(index + 1)];
+        const room = Math.min(otherGap - radius, ...obstacles.map(q =>
+          Math.max(Math.abs(p.x-q.x) - half - q.half, Math.abs(p.y-q.y) - 23)));
+        if (room < best) continue;
+        for (const dir of [1,-1]) {
+          const order = offset(p,dir*(half + 4),-15);
+          const safe = Math.min(room, gap(order)-11, ...obstacles.map(q => distance(order,q)-q.half-14));
+          if (safe > best) {
+            best = safe;
+            position = p;
+            badge = order;
+            inline = !shift;
+          }
+          if (best >= 1) break search;
+        }
+      }
     }
-    occupied.push(position, offset(position,15,-15));
-    lines.set(e.id, { d, ...position, inline });
+    occupied.push({ ...position, half }, { ...badge, half: 11 });
+    lines.set(e.id, { d, ...position, inline, badge });
   }
-  return { letters, lines };
+  // Include the extremities of bows, type and late order badges in the viewBox.
+  const points = [...segments.flat(), ...occupied];
+  const xs = points.map(p => p.x), ys = points.map(p => p.y);
+  const x = Math.min(...xs)-28, y = Math.min(...ys)-23;
+  const frame = { x, y, w: Math.max(...xs)+28-x, h: Math.max(...ys)+23-y };
+  return { letters, lines, frame };
 }
