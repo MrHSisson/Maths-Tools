@@ -1,4 +1,4 @@
-import { Printer } from "lucide-react";
+import { ArrowDown, GitFork, Printer, Map, MapPin } from "lucide-react";
 import NetworkView from "../decision/representations/NetworkView";
 import type { EdgeState, Network, SolveStep } from "../decision/types";
 import "./NetworksGlance.css";
@@ -113,40 +113,67 @@ const methods: Method[] = [
   },
 ];
 
+const icons = [GitFork, Map, MapPin];
+const panel = "rounded-2xl border border-slate-300 bg-white shadow-card";
+
 export default function NetworksGlance() {
   return (
-    <section className="db-glance" aria-label="Networks at a glance">
-      <header>
+    <section className="db-glance mt-5 text-slate-700" aria-label="Networks at a glance">
+      <header className="flex items-center justify-between gap-2">
         <div>
           <h2>Networks · DB1–5</h2>
           <div className="hidden print:block">Connect sites · traverse links · visit destinations</div>
-          <p><strong>Choose the method by what must be included.</strong> Building a network, covering every link and visiting every destination are three different optimisation problems.</p>
+          <p className="text-xl font-semibold tracking-tight text-slate-900">Choose a method</p>
         </div>
         <div className="db-print-map"><span>Example network (km)<br />AB 2 · BC 3 · CD 4<br />AD 6 · AC 7</span><NetworkView network={network} background="white" /></div>
-        <button type="button" onClick={() => window.print()}><Printer size={17} /> Print A4</button>
+        <button type="button" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50" onClick={() => window.print()}><Printer size={17} /> Print A4</button>
       </header>
-      <div className="db-basics">
+      <nav aria-label="Jump to a network method" className="my-4 grid gap-3 lg:grid-cols-3 print:hidden">
+        {methods.map(({ goal, name }, index) => {
+          const Icon = icons[index];
+          return (
+            <button key={name} type="button" aria-controls={`db-method-${index}`}
+              onClick={() => {
+                const target = document.getElementById(`db-method-${index}`);
+                target?.focus({ preventScroll: true });
+                target?.scrollIntoView({ block: "start" });
+              }}
+              className={`${panel} flex items-center gap-3 px-4 py-3 text-left transition-shadow hover:border-indigo-400 hover:shadow-lift sm:py-4`}>
+              <span className="rounded-xl bg-indigo-50 p-2 text-indigo-700"><Icon size={22} /></span>
+              <span className="min-w-0">
+                <span className="block text-sm font-medium text-slate-600">{goal}</span>
+                <span className="block font-semibold leading-tight text-slate-900">{name}</span>
+              </span>
+              <ArrowDown className="ml-auto shrink-0 text-slate-400" size={17} />
+            </button>
+          );
+        })}
+      </nav>
+      <div className={`db-basics ${panel}`}>
         <h3>DB1 · Read the network</h3>
         <p>A <b>network</b> is a weighted graph. A <b>node</b> is a vertex. An <b>arc</b> links nodes. Its <b>weight</b> measures cost, time or distance. <b>Degree</b> counts incident arc ends. In an undirected network the degrees sum to twice the number of arcs.</p>
         <p>In a <b>weight matrix</b>, read from row to column. Two-way links of equal weight give a symmetric matrix. Check the key for missing arcs. Do not treat a missing arc as free. A shortest-distance table can include indirect journeys.</p>
       </div>
       <div className="db-methods">
         {methods.map(({ goal, name, purpose, result, principle, techniques, distinction, example }, index) => (
-          <article key={name}>
-            <div className="db-lead">
-              <div className="db-goal">DB{index + 2} · {goal}</div>
-              <h3>{name}</h3>
-              <p>{purpose}</p>
+          <article key={name} id={`db-method-${index}`} tabIndex={-1} aria-label={name}
+            className={`${panel} scroll-mt-4 focus-visible:outline-indigo-500`}>
+            <div className="db-notes">
+              <div className="db-lead">
+                <div className="db-goal"><span>DB{index + 2}</span> · {goal}</div>
+                <h3>{name}</h3>
+                <p>{purpose}</p>
+              </div>
+              <div className="db-result">{result}</div>
+              <p>{principle}</p>
+              {techniques.map(({ title, steps }) => (
+                <section key={title}>
+                  <h4>{title}</h4>
+                  <ol>{steps.map(line => <li key={line}>{line}</li>)}</ol>
+                </section>
+              ))}
+              <p className="db-key">{distinction}</p>
             </div>
-            <div className="db-result">{result}</div>
-            <p>{principle}</p>
-            {techniques.map(({ title, steps }) => (
-              <section key={title}>
-                <h4>{title}</h4>
-                <ol>{steps.map(line => <li key={line}>{line}</li>)}</ol>
-              </section>
-            ))}
-            <p className="db-key">{distinction}</p>
             <figure>
               <div className="db-total">Worked example<strong>{example.step.runningTotal} km</strong></div>
               <div className="db-map" role="img" aria-label={network.edges.map(e => e.id + " " + e.weight + " km").join(", ")}>
@@ -158,7 +185,7 @@ export default function NetworksGlance() {
           </article>
         ))}
       </div>
-      <aside>
+      <aside className={panel}>
         <h3>DB5 · Evaluate and refine the model</h3>
         <p><b>Weights.</b> Shorter roads may take longer in traffic. Replace distance with travel time for the relevant time of day and recalculate.</p>
         <p><b>Restrictions.</b> Remove closed links and check connectivity. For a compulsory tree arc, select it before applying Kruskal and reject cycles.</p>
