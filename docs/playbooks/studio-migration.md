@@ -1,6 +1,6 @@
 # Studio migration
 - **Stage:** developing
-- **Updated:** 2026-12-15
+- **Updated:** 2026-12-16
 
 ## Intention
 Move every Decision and Mechanics tool onto the Studio design, one tool at a time, without losing anything the old page does.
@@ -28,9 +28,10 @@ Move every Decision and Mechanics tool onto the Studio design, one tool at a tim
 
 ## For agents
 - **The list at the top of the card** reads `studioRows` in `src/projectPlan/catalogue.ts`; add a tool to its `onStudio` set when it gets a Studio page (alongside the hub's `STUDIO_PAGE` map). Nothing is stored in the plan.
-- **On the Studio now (Developing-tools mode):** Formulating, Graphical and Simplex Linear Programming; the Linear Programming exam page (`/studio-lab`); Work Done, Energy, Power and Elastic Strings. Hubs: the `STUDIO_PAGE` maps in `src/tools/Decision/DecisionOverview.tsx` and `src/tools/FurtherMechanics/FurtherMechanics.tsx`; a violet "Studio" tag marks each one.
+- **On the Studio now (Developing-tools mode):** Formulating, Graphical and Simplex Linear Programming; the Linear Programming exam page (`/studio-lab`); the five Game theory tools (Pay-off Matrices, Play-Safe and Stability, Dominance, Mixed Strategies, Games as Linear Programmes); Work Done, Energy, Power and Elastic Strings. Hubs: the `STUDIO_PAGE` maps in `src/tools/Decision/DecisionOverview.tsx` and `src/tools/FurtherMechanics/FurtherMechanics.tsx`; a violet "Studio" tag marks each one.
 - **A wrapper** is about ten lines: `src/tools/TeacherTools/Studio<Tool>.tsx`, `export const <tool>Props` in the tool file, a registry entry with `enabled: false`, a `STUDIO_PAGE` line, and its own working fold if needed (`lpCondense.ts` is the model).
-- **Next, in this order:** Game theory (five tools; the pay-off matrix is the main picture, Dominance and Mixed have long working to fold); then Network Flows, Dimensional Analysis and the Critical Path tools (they need `canvasFooter`, `sandbox`, `chooser`, exam configs, A4 sheets and async generation); the diagram tools' building picture is still undecided.
+- **Game theory** moved with no wrapper-specific changes (plain `StudioSkill`, no fold yet). Still to check by eye: whether Dominance and Mixed Strategies working needs folding to key steps like Simplex (`sxCondense.ts` is the model).
+- **Next, in this order:** Network Flows, Dimensional Analysis and the Critical Path tools (they need `canvasFooter`, `sandbox`, `chooser`, exam configs, A4 sheets and async generation); the diagram tools' building picture is still undecided.
 - **Shared gaps to close as tools need them:** `legend`, the matrix panel, `canvasFooter`, sandbox, `chooser`, "Send to a deck", stepping through saved questions in a lesson, Question Options and saved questions on the exam page. A parity checklist of every `DecisionShell` feature (with a test) would make "lose nothing" checkable; it is not written and is for Harry to approve as a card.
 - **To decide (Harry):** whether the Studio topic menu goes once every tool is on the Studio; the cut-over from `DecisionShell`.
 - Not part of this: the ToolShell restyle for the GCSE maths tools, which is being polished in place (`useRestyle`).

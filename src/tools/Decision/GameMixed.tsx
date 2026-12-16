@@ -1,5 +1,5 @@
 import OpenSolution from "../../shared/decision/OpenSolution";
-import { DecisionShell, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
+import { DecisionShell, type DecisionShellProps, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
 import GameCanvas, { GameStageFigure } from "../../shared/decision/GameWorking";
 import { genMix2, genMixGraph, genMixReduce } from "../../shared/decision/gameMixedGenerate";
 import type { GameQuestion } from "../../shared/decision/gameGenerate";
@@ -38,14 +38,10 @@ const solve = (p: DecisionProblem): SolveStep[] => solveGame(p);
 const renderCanvas = (p: DecisionProblem, step: SolveStep | undefined) => <GameCanvas p={p} step={step} />;
 const renderSolution = (p: DecisionProblem, steps: SolveStep[]) => <OpenSolution problem={p} steps={steps} />;
 
-export default function App() {
-  return (
-    <DecisionShell
-      generate={generate}
-      solve={solve}
-      renderCanvas={renderCanvas}
-      renderSolution={renderSolution}
-      config={{
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioMixed.tsx) */
+export const gameMixedProps: DecisionShellProps = {
+      generate, solve, renderCanvas, renderSolution,
+      config: {
         pageTitle: "Mixed Strategies",
         purpose: "Find the optimal mixed strategy and the value of a game that has no stable solution, by equating expected pay-offs in a 2×2 game, reading the best mix from a graph, or reducing the game by dominance first.",
         instruction: "Question",
@@ -148,9 +144,11 @@ export default function App() {
             ],
           },
         ],
-      }}
-    />
-  );
+      },
+};
+
+export default function App() {
+  return <DecisionShell {...gameMixedProps} />;
 }
 
 export const __seed = { generate: generateRaw, subTools: SUB_TOOLS };

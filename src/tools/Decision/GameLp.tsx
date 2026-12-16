@@ -1,5 +1,5 @@
 import OpenSolution from "../../shared/decision/OpenSolution";
-import { DecisionShell, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
+import { DecisionShell, type DecisionShellProps, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
 import GameCanvas, { GameStageFigure } from "../../shared/decision/GameWorking";
 import { genLpFormulate, genLpRead, genLpShift, genLpTableau } from "../../shared/decision/gameLpGenerate";
 import type { GameQuestion } from "../../shared/decision/gameGenerate";
@@ -43,14 +43,10 @@ const renderSolution = (p: DecisionProblem, steps: SolveStep[]) => <OpenSolution
 
 const ALL_SUBS = ["gtLpShift", "gtLpFormulate", "gtLpTableau", "gtLpRead"];
 
-export default function App() {
-  return (
-    <DecisionShell
-      generate={generate}
-      solve={solve}
-      renderCanvas={renderCanvas}
-      renderSolution={renderSolution}
-      config={{
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioLp.tsx) */
+export const gameLpProps: DecisionShellProps = {
+      generate, solve, renderCanvas, renderSolution,
+      config: {
         pageTitle: "Games as Linear Programmes",
         purpose: "Turn a game with three or more strategies into a linear programme: add a constant so every pay-off is non-negative, formulate the problem, set up the initial simplex tableau, and read the value and the two optimal mixed strategies from a final tableau.",
         instruction: "Question",
@@ -144,9 +140,11 @@ export default function App() {
             ],
           },
         ],
-      }}
-    />
-  );
+      },
+};
+
+export default function App() {
+  return <DecisionShell {...gameLpProps} />;
 }
 
 export const __seed = { generate: generateRaw, subTools: SUB_TOOLS };
