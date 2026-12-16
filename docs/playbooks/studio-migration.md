@@ -52,3 +52,6 @@ Explain and justify (provisional, 2026-12-16): split by idea into a "Reason abou
 
 ## No per-tool topic menu
 A Studio skill page opened with no `?tool=` starts its first topic (replaceState, no extra history entry). The hub chooses topics, so there is no intermediate menu to land on when pressing Back.
+
+## Standardising the working layouts
+Parts: working steps, working canvas, developing picture, static diagram, picture pages. Five layouts, each defined for mobile (phone and tablet interaction) and desktop. Mock-ups: `/studio-layouts` (Developing-tools mode). Nothing is standardised in code until Harry picks the set.

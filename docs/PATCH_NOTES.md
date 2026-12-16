@@ -79,6 +79,13 @@ Notes: Branch claude/lucid-einstein-6o9fwc. Checked headless: /studio-flows open
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc. Studio only; the old /network-flows page stays until the cut-over.
 
+## 2026-12-16 — Studio layouts mock-up
+
+A new Developing-tools page, /studio-layouts, shows the five working layouts (steps + developing picture, steps + static diagram, working canvas + developing picture, picture pages + steps, steps only) as mock-ups, each with a Desktop and a Mobile version, so the standard set can be chosen before the code is standardised.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Placeholder content only; no generators.
+
 ## 2026-12-16 — Studio: double-click a picture to enlarge it on a laptop
 
 - On a laptop there is no enlarge button on a picture any more; a double click on it opens it as a pop-up card over the page, like the working (Esc, the close button or a click outside closes it). This also stops the picture button clashing with the "show the question large" button.
