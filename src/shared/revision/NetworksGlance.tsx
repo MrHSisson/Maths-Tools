@@ -1,4 +1,5 @@
-import { ArrowDown, GitFork, Printer, Map, MapPin } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown, GitFork, Printer, Map, MapPin } from "lucide-react";
 import NetworkView from "../decision/representations/NetworkView";
 import type { EdgeState, Network, SolveStep } from "../decision/types";
 import "./NetworksGlance.css";
@@ -117,73 +118,75 @@ const icons = [GitFork, Map, MapPin];
 const panel = "rounded-2xl border border-slate-300 bg-white shadow-card";
 
 export default function NetworksGlance() {
+  const [open, setOpen] = useState<boolean[]>(() => methods.map(() => false));
+  const allOpen = open.every(Boolean);
   return (
     <section className="db-glance mt-5 text-slate-700" aria-label="Networks at a glance">
       <header className="flex items-center justify-between gap-2">
         <div>
           <h2>Networks · DB1–5</h2>
           <div className="hidden print:block">Connect sites · traverse links · visit destinations</div>
-          <p className="text-xl font-semibold tracking-tight text-slate-900">Choose a method</p>
+          <p className="text-xl font-semibold tracking-tight text-slate-900">Network optimisation</p>
         </div>
         <div className="db-print-map"><span>Example network (km)<br />AB 2 · BC 3 · CD 4<br />AD 6 · AC 7</span><NetworkView network={network} background="white" /></div>
         <button type="button" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50" onClick={() => window.print()}><Printer size={17} /> Print A4</button>
       </header>
-      <nav aria-label="Jump to a network method" className="my-4 grid gap-3 lg:grid-cols-3 print:hidden">
-        {methods.map(({ goal, name }, index) => {
-          const Icon = icons[index];
-          return (
-            <button key={name} type="button" aria-controls={`db-method-${index}`}
-              onClick={() => {
-                const target = document.getElementById(`db-method-${index}`);
-                target?.focus({ preventScroll: true });
-                target?.scrollIntoView({ block: "start" });
-              }}
-              className={`${panel} flex items-center gap-3 px-4 py-3 text-left transition-shadow hover:border-indigo-400 hover:shadow-lift sm:py-4`}>
-              <span className="rounded-xl bg-indigo-50 p-2 text-indigo-700"><Icon size={22} /></span>
-              <span className="min-w-0">
-                <span className="block text-sm font-medium text-slate-600">{goal}</span>
-                <span className="block font-semibold leading-tight text-slate-900">{name}</span>
-              </span>
-              <ArrowDown className="ml-auto shrink-0 text-slate-400" size={17} />
-            </button>
-          );
-        })}
-      </nav>
       <div className={`db-basics ${panel}`}>
         <h3>DB1 · Read the network</h3>
         <p>A <b>network</b> is a weighted graph. A <b>node</b> is a vertex. An <b>arc</b> links nodes. Its <b>weight</b> measures cost, time or distance. <b>Degree</b> counts incident arc ends. In an undirected network the degrees sum to twice the number of arcs.</p>
         <p>In a <b>weight matrix</b>, read from row to column. Two-way links of equal weight give a symmetric matrix. Check the key for missing arcs. Do not treat a missing arc as free. A shortest-distance table can include indirect journeys.</p>
       </div>
+      <div className="mt-6 flex items-center justify-between gap-2 print:hidden">
+        <h2 className="text-lg font-semibold text-slate-900">Compare methods</h2>
+        <button type="button" className="min-h-11 px-1 text-sm font-semibold text-indigo-700 hover:underline"
+          onClick={() => setOpen(methods.map(() => !allOpen))}>
+          {allOpen ? "Collapse all" : "Expand all"}
+        </button>
+      </div>
       <div className="db-methods">
-        {methods.map(({ goal, name, purpose, result, principle, techniques, distinction, example }, index) => (
-          <article key={name} id={`db-method-${index}`} tabIndex={-1} aria-label={name}
-            className={`${panel} scroll-mt-4 focus-visible:outline-indigo-500`}>
-            <div className="db-notes">
-              <div className="db-lead">
-                <div className="db-goal"><span>DB{index + 2}</span> · {goal}</div>
-                <h3>{name}</h3>
-                <p>{purpose}</p>
+        {methods.map(({ goal, name, purpose, result, principle, techniques, distinction, example }, index) => {
+          const Icon = icons[index];
+          const id = `db-details-${index}`;
+          return (
+            <article key={name} aria-label={name} className={panel}>
+              <h3>
+                <button className="db-summary" type="button" aria-expanded={open[index]} aria-controls={id}
+                  onClick={() => setOpen(prev => prev.map((value, i) => i === index ? !value : value))}>
+                  <span className="db-title">
+                    <span className="db-symbol"><Icon size={23} aria-hidden /></span>
+                    <span>
+                      <span className="db-goal">DB{index + 2} · {goal}</span>
+                      <span className="db-name">{name}</span>
+                    </span>
+                  </span>
+                  <span className="db-purpose">{purpose}</span>
+                  <span className="db-result">{result}</span>
+                  <ChevronDown className="db-chevron" size={20} aria-hidden />
+                </button>
+              </h3>
+              <div id={id} className={open[index] ? "db-details" : "db-details db-closed"}>
+                <div className="db-notes">
+                  <p>{principle}</p>
+                  {techniques.map(({ title, steps }) => (
+                    <section key={title}>
+                      <h4>{title}</h4>
+                      <ol>{steps.map(line => <li key={line}>{line}</li>)}</ol>
+                    </section>
+                  ))}
+                  <p className="db-key">{distinction}</p>
+                </div>
+                <figure>
+                  <div className="db-total">Worked example<strong>{example.step.runningTotal} km</strong></div>
+                  <div className="db-map" role="img" aria-label={network.edges.map(e => e.id + " " + e.weight + " km").join(", ")}>
+                    <NetworkView network={network} step={example.step} background="white" />
+                  </div>
+                  <figcaption><b>{example.step.caption}</b> · weights in km</figcaption>
+                  <p>{example.explanation}</p>
+                </figure>
               </div>
-              <div className="db-result">{result}</div>
-              <p>{principle}</p>
-              {techniques.map(({ title, steps }) => (
-                <section key={title}>
-                  <h4>{title}</h4>
-                  <ol>{steps.map(line => <li key={line}>{line}</li>)}</ol>
-                </section>
-              ))}
-              <p className="db-key">{distinction}</p>
-            </div>
-            <figure>
-              <div className="db-total">Worked example<strong>{example.step.runningTotal} km</strong></div>
-              <div className="db-map" role="img" aria-label={network.edges.map(e => e.id + " " + e.weight + " km").join(", ")}>
-                <NetworkView network={network} step={example.step} background="white" />
-              </div>
-              <figcaption><b>{example.step.caption}</b> · weights in km</figcaption>
-              <p>{example.explanation}</p>
-            </figure>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
       <aside className={panel}>
         <h3>DB5 · Evaluate and refine the model</h3>

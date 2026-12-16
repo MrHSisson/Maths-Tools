@@ -24,10 +24,14 @@ it("leads with reusable methods and covers modelling before relying on examples"
   }
 });
 
-it("links each objective to the matching focusable guide without changing the chapter hash", () => {
+it("keeps the three summaries and their expandable guides together without jump links", () => {
   const page = renderToStaticMarkup(createElement(NetworksGlance));
-  for (const [i, name] of ["Minimum spanning tree", "Route inspection", "Travelling salesperson"].entries()) {
-    expect(page).toContain(`aria-controls="db-method-${i}"`);
-    expect(page).toMatch(new RegExp(`<article id="db-method-${i}"[^>]*aria-label="${name}"`));
-  }
+  expect(page).not.toContain("<nav");
+  const articles = page.split("<article").slice(1);
+  articles.forEach((article, i) => {
+    expect(article).toContain(`aria-controls="db-details-${i}"`);
+    expect(article).toContain(`id="db-details-${i}"`);
+    expect(article).toContain('aria-expanded="false"');
+    expect(article.indexOf("db-result")).toBeLessThan(article.indexOf("</button>"));
+  });
 });
