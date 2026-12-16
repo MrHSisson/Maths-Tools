@@ -38,7 +38,7 @@ export default function PhoneWorking({ problem, steps, idx, answer, shown, parts
         <div className="relative shrink-0 border-b border-slate-100 bg-slate-50/60" data-developing-picture="">
           {pair
             ? <>
-                <div className="relative h-[46vh] min-h-[260px] p-1"><FocusPair parts={pair} big={bigKey} onBig={setBigKey} variant={focusVariant(false)} /></div>
+                <div className="relative h-[46vh] min-h-[260px] p-1"><FocusPair parts={pair} big={bigKey} onBig={setBigKey} variant={focusVariant()} /></div>
                 <ExpandButton render={() => (pair.find((x) => x.key === (bigKey || pair[0].key)) ?? pair[0]).node} />
               </>
             : <>

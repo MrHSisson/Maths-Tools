@@ -42,6 +42,13 @@ Keep the split even when a session only touches one.
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc. Checked headless at 1366 px wide only.
 
+## 2026-12-16 — Studio: the second picture sits over the steps (laptop)
+
+When a step has two pictures (a network and its matrix), the laptop working keeps the network large in the Picture card and puts the second picture at the top of the Working card, where a static diagram sits, with the steps cut down to the room left. Tapping the small one swaps the two. Replaces the side-column trial from earlier today.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. The phone keeps its large-and-small pair (above or corner, to choose).
+
 ## 2026-12-16 — Studio pictures: side by side, easier to swipe, full screen in landscape
 
 On a Studio page the Critical Path pictures are no longer stacked or switched with arrows. The network, cascade chart, histogram being built, floats, quick sums and list of options are pages you flick through: a swipe always lands on one whole picture (no continuous scrolling), dots show where you are and jump to a page, and as the working moves on the page it is about turns into view (question page and working pop-up). Each picture fits its page; the detail is in full screen. Every picture has a full-screen button that opens it on its own screen in landscape (asks the phone for full screen and landscape; if it will not, it stays upright and re-fits when you turn the phone, never rotated by the page). The old pages are unchanged.

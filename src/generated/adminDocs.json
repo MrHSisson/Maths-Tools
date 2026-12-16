@@ -2890,7 +2890,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Network + matrix on a phone: `FocusPair` pins one large and one small (tap to swap), the small one above (default) or in the corner (`?focus=corner`), both on `/studio-layouts`. Harry picks one; then the other is removed. Laptop: the small one is a column beside the large one (`?focus=side`, the default there), also swappable. Planned arrangements: Together (desktop), Focus (phone, tablet), Paged (three or more)."
+       "s": "Network + matrix on a phone: `FocusPair` pins one large and one small (tap to swap), the small one above (default) or in the corner (`?focus=corner`), both on `/studio-layouts`. Harry picks one; then the other is removed. Laptop: the second picture sits at the top of the Working card (where a static diagram sits) with the steps below, swappable. Planned arrangements: Together (desktop), Focus (phone, tablet), Paged (three or more)."
       }
      ]
     }

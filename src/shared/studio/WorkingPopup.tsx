@@ -15,7 +15,7 @@ import QuestionText from "../decision/QuestionText";
 import { GxGraphOnly } from "../decision/GxWorking";
 import { MechPinned, buildChosen } from "../mechanics/MechWorking";
 import PhoneWorking from "./PhoneWorking";
-import FocusPair, { focusVariant, type PicturePart } from "./FocusPair";
+import { BigPicture, SmallPicture, type PicturePart } from "./FocusPair";
 
 const useNarrowWindow = (): boolean => {
   const [n, setN] = useState(() => typeof window !== "undefined" && window.innerWidth <= 640);
@@ -84,6 +84,7 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
   const diagram = !!(problem.gx || (mech?.scene && !mechStatic) || problem.network || problem.flow || problem.cpa || steps.some((x) => x.gxView || x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
   // a graph or a mechanics diagram holds its maths in written rows beside the picture (the open page); a network, flow or critical path picture is only reasons, so those are the numbered steps
   const pair = !phone && figStep && parts ? parts(figStep) : null;   // a network and its matrix: a large picture and a small one that swap
+  const pairBig = pair ? (pair.find((x) => x.key === bigKey) ?? pair[0]) : null, pairSmall = pair && pairBig ? pair.find((x) => x !== pairBig) ?? null : null;
   const rowsDiagram = diagram && !!(problem.gx || (mech?.scene && !mechStatic));
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3" onClick={onClose}>
@@ -109,15 +110,15 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
             {figStep && (diagram
               /* a dedicated diagram: just the diagram on the left, at the size that fits; all the written working is in the steps on the right */
               ? <div className="h-[42%] shrink-0 px-2 pb-2 pt-8 lg:h-auto lg:w-[66%] relative rounded-xl border border-slate-200 bg-white shadow-sm before:absolute before:left-3.5 before:top-2.5 before:text-[11px] before:font-semibold before:uppercase before:tracking-wider before:text-slate-400 before:content-['Picture']">
-                  <div className="absolute inset-x-2 bottom-2 top-8">{(problem.gx || mech) && <ExpandButton render={() => (problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:max-h-full [&_svg]:w-full"><MechPinned data={mech!} view={figStep.mechView} /></div>)} />}{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : mech ? <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:w-full"><MechPinned data={mech} view={figStep.mechView} /></div> : pair ? <FocusPair parts={pair} big={bigKey} onBig={setBigKey} variant={focusVariant(true)} /> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
+                  <div className="absolute inset-x-2 bottom-2 top-8">{(problem.gx || mech) && <ExpandButton render={() => (problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:max-h-full [&_svg]:w-full"><MechPinned data={mech!} view={figStep.mechView} /></div>)} />}{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : mech ? <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:w-full"><MechPinned data={mech} view={figStep.mechView} /></div> : pairBig ? <BigPicture part={pairBig} /> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
                 </div>
               : mechStatic
               ? <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto px-2 pb-2 pt-8 lg:max-h-none lg:min-w-0 lg:flex-1 relative rounded-xl border border-slate-200 bg-white shadow-sm before:absolute before:left-3.5 before:top-2.5 before:text-[11px] before:font-semibold before:uppercase before:tracking-wider before:text-slate-400 before:content-['Picture']" style={{ "--working-scale": 0.74 } as CSSProperties}>
                   <div className="relative h-[320px] w-full lg:h-full lg:min-h-[320px]"><MechPage steps={steps} idx={step} /></div>
                 </div>
               : <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto px-2 pb-2 pt-8 lg:max-h-none lg:min-w-0 lg:flex-1 relative rounded-xl border border-slate-200 bg-white shadow-sm before:absolute before:left-3.5 before:top-2.5 before:text-[11px] before:font-semibold before:uppercase before:tracking-wider before:text-slate-400 before:content-['Picture']" style={{ "--working-scale": 0.74 } as CSSProperties}>
-                  {pair
-                    ? <div className="relative h-[320px] w-full lg:h-full lg:min-h-[320px]"><FocusPair parts={pair} big={bigKey} onBig={setBigKey} variant={focusVariant(true)} /></div>
+                  {pairBig
+                    ? <div className="relative h-[320px] w-full lg:h-full lg:min-h-[320px]"><BigPicture part={pairBig} /></div>
                     : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}
                 </div>)}
             <div className={`flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm ${diagram ? "" : "lg:w-[42%] lg:flex-none"}`}>
@@ -126,6 +127,7 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
               {rowsDiagram
                 ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} open scale={1} />
                 : <div className="flex min-h-0 flex-1 flex-col">
+                  {pairSmall && <div className="shrink-0 border-b border-slate-100 px-3 py-3"><SmallPicture part={pairSmall} onSwap={() => setBigKey(pairSmall.key)} className="h-[34vh] max-h-[300px] min-h-[150px] w-full" /></div>}
                   {mechStatic && mech && mech.display !== "hidden" && (
                     <button onClick={() => (onShowQuestion ? onShowQuestion() : setPicPop(true))} title="Show the picture large" aria-label="Show the picture large" className="group relative mx-auto block w-full shrink-0 cursor-zoom-in border-b border-slate-100 px-4 py-3 text-left [&_svg]:mx-auto [&_svg]:max-h-[34vh] [&_svg]:w-auto [&_svg]:max-w-full">
                       <MechPinned data={mech} view={figStep?.mechView} />

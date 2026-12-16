@@ -3,19 +3,16 @@ import { ArrowLeftRight } from "lucide-react";
 
 // Two pictures that belong together (a network and its matrix): one large, one small, and a tap swaps them. Where the small one sits is `variant`:
 // "above" is a short row at the top of the picture, over the large one; "corner" floats it over the large one's corner. (Both are shown on the layouts page so one can be chosen; ?focus=corner picks the second.)
-type FocusVariant = "above" | "corner" | "side";
-/** where the small picture sits: ?focus= picks one for comparing on the layouts page; otherwise above on a phone, beside on a laptop */
-export const focusVariant = (desktop: boolean): FocusVariant => {
-  const v = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("focus");
-  return v === "above" || v === "corner" || v === "side" ? v : desktop ? "side" : "above";
-};
+type FocusVariant = "above" | "corner";
+/** where the small picture sits on a phone: ?focus=corner picks the corner, for comparing on the layouts page; otherwise above the large one */
+export const focusVariant = (): FocusVariant => (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("focus") === "corner" ? "corner" : "above");
 
 export interface PicturePart { key: string; title: string; node: ReactNode; /** drawn at its natural size and scaled to fit, rather than filling the box it is given */ natural?: boolean }
 
 const useIso = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /** a picture shown at a size of its own and scaled to fit the box it is in (the small copy, and a table that has no size of its own) */
-function Scaled({ node, natural, max = 1.6 }: { node: ReactNode; natural?: boolean; max?: number }) {
+export function Scaled({ node, natural, max = 1.6 }: { node: ReactNode; natural?: boolean; max?: number }) {
   const box = useRef<HTMLDivElement>(null), inner = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(1);
   useIso(() => {
@@ -53,18 +50,25 @@ export default function FocusPair({ parts, big: bigKey, onBig, variant }: { part
       </div>
     );
   }
-  if (variant === "side") {
-    return (
-      <div className="flex h-full w-full gap-2">
-        <div className="min-w-0 flex-1">{bigBox}</div>
-        {thumb("relative h-full w-[34%] shrink-0")}
-      </div>
-    );
-  }
   return (
     <div className="flex h-full w-full flex-col gap-1.5">
       {thumb("relative h-[104px] w-full shrink-0")}
       <div className="min-h-0 flex-1">{bigBox}</div>
     </div>
+  );
+}
+
+/** the large picture of a pair: its own size where it has one, scaled to fit where it has not (a table) */
+export function BigPicture({ part }: { part: PicturePart }) {
+  return <div className="relative h-full w-full overflow-hidden">{part.natural ? <Scaled node={part.node} natural max={2} /> : part.node}</div>;
+}
+
+/** the small picture of a pair, in a box of the caller's size: a tap swaps it with the large one (the laptop working puts it at the top of the Working card, where a static diagram sits) */
+export function SmallPicture({ part, onSwap, className }: { part: PicturePart; onSwap: () => void; className: string }) {
+  return (
+    <button onClick={onSwap} aria-label={`Make the ${part.title} large`} title="Tap to swap with the large picture" className={`group relative overflow-hidden rounded-lg border border-slate-300 bg-white text-left shadow-sm ${className}`}>
+      <div className="pointer-events-none h-full w-full"><Scaled node={part.node} natural={part.natural} max={1.2} /></div>
+      <span className="absolute left-1 top-1 inline-flex items-center gap-1 rounded-full bg-slate-900/75 px-1.5 py-0.5 text-[10px] font-semibold text-white"><ArrowLeftRight size={9} />{part.title}</span>
+    </button>
   );
 }
