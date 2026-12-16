@@ -12,8 +12,7 @@ const LAYOUTS: Layout[] = [
   { id: "canvas-devpic", name: "Working canvas + developing picture", parts: "Working canvas · developing picture", page: "Graphical linear programming", url: `/studio-graphical?tool=region${Q}`, step: 3 },
   { id: "pages-steps", name: "Picture pages + working", parts: "Picture pages · working", page: "Mixed strategies", url: `/studio-game-mixed?tool=gtMixGraph${Q}`, step: 3 },
   { id: "two-pictures", name: "Two pictures: second one over the steps (laptop)", parts: "Network large on the left; the matrix where a static diagram sits, over the steps; tap it to swap", page: "Minimum spanning tree (Prim's on a table)", url: `/studio-minimum-spanning-tree?tool=primMatrix${Q}`, step: 3 },
-  { id: "two-above", name: "Two pictures: small one above", parts: "Network + matrix: one large, one small row above it; tap the small one to swap", page: "Minimum spanning tree (Prim's on a table)", url: `/studio-minimum-spanning-tree?tool=primMatrix${Q}&focus=above`, step: 3, phoneOnly: true },
-  { id: "two-corner", name: "Two pictures: small one in the corner", parts: "Network + matrix: one large, one small in its corner; tap the small one to swap", page: "Minimum spanning tree (Prim's on a table)", url: `/studio-minimum-spanning-tree?tool=primMatrix${Q}&focus=corner`, step: 3, phoneOnly: true },
+  { id: "two-phone", name: "Two pictures: swipe between them (phone)", parts: "Network and matrix as pages: swipe, snap, one full size at a time", page: "Minimum spanning tree (Prim's on a table)", url: `/studio-minimum-spanning-tree?tool=primMatrix${Q}`, step: 3, phoneOnly: true },
   { id: "steps-only", name: "Steps only", parts: "Working steps", page: "Formulating linear programmes", url: `/studio-formulating?tool=constraint${Q}`, step: 2 },
 ];
 

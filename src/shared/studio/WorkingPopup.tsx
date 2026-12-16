@@ -15,7 +15,7 @@ import QuestionText from "../decision/QuestionText";
 import { GxGraphOnly } from "../decision/GxWorking";
 import { MechPinned, buildChosen } from "../mechanics/MechWorking";
 import PhoneWorking from "./PhoneWorking";
-import { BigPicture, SmallPicture, type PicturePart } from "./FocusPair";
+import { BigPicture, SmallPicture, type PicturePart } from "./PicturePair";
 
 const useNarrowWindow = (): boolean => {
   const [n, setN] = useState(() => typeof window !== "undefined" && window.innerWidth <= 640);

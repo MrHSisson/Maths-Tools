@@ -56,5 +56,5 @@ A Studio skill page opened with no `?tool=` starts its first topic (replaceState
 ## Standardising the working layouts
 Parts: working steps, working canvas, developing picture, static diagram, picture pages. Five layouts, each defined for mobile (phone and tablet interaction) and desktop. Shown as the real pages (not mock-ups) at `/studio-layouts` (Developing-tools mode); `?working=1&wstep=N` opens a Studio page with its working open. Nothing is standardised in code until Harry picks the set.
 
-## Two pictures at a step (trial)
-Network + matrix on a phone: `FocusPair` pins one large and one small (tap to swap), the small one above (default) or in the corner (`?focus=corner`), both on `/studio-layouts`. Harry picks one; then the other is removed. Laptop: the second picture sits at the top of the Working card (where a static diagram sits) with the steps below, swappable. Planned arrangements: Together (desktop), Focus (phone, tablet), Paged (three or more).
+## Two pictures at a step
+Network + matrix (`PicturePair`, `parts` on the working): the phone swipes between them as snap pages (PanelStrip); the laptop keeps the network large in the Picture card and puts the matrix at the top of the Working card, where a static diagram sits, with the steps below and a tap to swap. Decided with Harry after trying large-and-small placements (above, corner, side column) on the phone and laptop. Not built yet: the picture a step is about turning to the front by itself. Planned arrangements by number of pictures stay: Together, Paged.

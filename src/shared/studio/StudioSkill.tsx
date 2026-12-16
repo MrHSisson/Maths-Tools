@@ -32,7 +32,7 @@ import { GxGraphOnly } from "../decision/GxWorking";
 import InfoTip from "./InfoTip";
 import { InStudio } from "./studioContext";
 import { WithExpand, ExpandButton } from "./Expandable";
-import type { PicturePart } from "./FocusPair";
+import type { PicturePart } from "./PicturePair";
 
 // ═════════════════════════════════════════════════════════════════════
 // StudioSkill — the Studio design for an ordinary skill tool (one question, its working, its answer), taking the same props as DecisionShell so a Decision tool can be switched over by
@@ -226,7 +226,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   const questionNet = () => (problem.vertexOnlyQuestion ? { ...netOf(problem), edges: [] } : netOf(problem));   // a table-only question draws just the vertices
   const matrixMode = problem.matrixMode ?? (config.hideMatrix ? "off" : config.questionMatrix ? "question" : "working");
   const canvasOf = (st: SolveStep | undefined): ReactNode => (renderCanvas ? renderCanvas(problem, st) : problem.network || st?.network ? <NetworkView network={st?.network ?? (!st ? questionNet() : netOf(problem))} step={st} background="#ffffff" /> : null);
-  // a network and its matrix are two pictures at a step: the phone's working pins them as a large one and a small one that swap (FocusPair)
+  // a network and its matrix are two pictures at a step: the phone swipes between them as pages, the laptop keeps the network large and puts the matrix over the steps (PicturePair)
   const partsOf = (st: SolveStep | undefined): PicturePart[] | null => {
     const canvas = canvasOf(st);
     if (!canvas || !problem.network || !(matrixMode === "question" || (matrixMode === "working" && !!st))) return null;

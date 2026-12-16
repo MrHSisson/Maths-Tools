@@ -7,15 +7,15 @@ import { GxGraphOnly } from "../decision/GxWorking";
 import { MechPinned, buildChosen } from "../mechanics/MechWorking";
 import { InlineMath } from "../components/MathRenderer";
 import { ExpandButton } from "./Expandable";
-import FocusPair, { focusVariant, type PicturePart } from "./FocusPair";
+import { BigPicture, type PicturePart } from "./PicturePair";
+import PanelStrip from "./PanelStrip";
 
 // The working on a phone: no split and no big canvas. The graph (when there is one) stays pinned at a modest size at the top; below it the steps come down the page in small
 // type. By default each finished step folds to one line (tap to open it again) so only the step you are on is open, with the lines it adds in blue.
 // `open` (the phone's own pop-up) keeps every step so far open at reading size, like one page written down the screen, and scrolls to the newest step.
 
-export default function PhoneWorking({ problem, steps, idx, answer, shown, parts, pinGraph = true, roomy = false, open: allOpen = false, scale = 1 }: { /** two pictures that belong together at a step (a network and its matrix), pinned as a large one and a small one that swap */ parts?: (st: SolveStep | undefined) => PicturePart[] | null; /** the tool's own picture at a step (a network, a flow, the critical-path boxes): pinned at the top as the developing picture, as the graph is */ shown?: (st: SolveStep | undefined) => ReactNode; problem: DecisionProblem; steps: SolveStep[]; idx: number; answer: string[] | null; pinGraph?: boolean; roomy?: boolean; open?: boolean; /** projection: the open page enlarged (laptop pop-up) */ scale?: number }) {
+export default function PhoneWorking({ problem, steps, idx, answer, shown, parts, pinGraph = true, roomy = false, open: allOpen = false, scale = 1 }: { /** two pictures that belong together at a step (a network and its matrix), pinned as pages to swipe between */ parts?: (st: SolveStep | undefined) => PicturePart[] | null; /** the tool's own picture at a step (a network, a flow, the critical-path boxes): pinned at the top as the developing picture, as the graph is */ shown?: (st: SolveStep | undefined) => ReactNode; problem: DecisionProblem; steps: SolveStep[]; idx: number; answer: string[] | null; pinGraph?: boolean; roomy?: boolean; open?: boolean; /** projection: the open page enlarged (laptop pop-up) */ scale?: number }) {
   const [opened, setOpened] = useState<Record<number, boolean>>({});
-  const [bigKey, setBigKey] = useState("");   // which of two pinned pictures is the large one (the first, until one is tapped)
   const endRef = useRef<HTMLDivElement>(null);
   const newest = useRef<HTMLLIElement>(null);
   useEffect(() => {
@@ -38,8 +38,8 @@ export default function PhoneWorking({ problem, steps, idx, answer, shown, parts
         <div className="relative shrink-0 border-b border-slate-100 bg-slate-50/60" data-developing-picture="">
           {pair
             ? <>
-                <div className="relative h-[46vh] min-h-[260px] p-1"><FocusPair parts={pair} big={bigKey} onBig={setBigKey} variant={focusVariant()} /></div>
-                <ExpandButton render={() => (pair.find((x) => x.key === (bigKey || pair[0].key)) ?? pair[0]).node} />
+                <div className="relative h-[46vh] min-h-[260px]"><PanelStrip panels={pair.map((x) => ({ key: x.key, title: x.title, body: <BigPicture part={x} /> }))} /></div>
+                <ExpandButton render={() => pair[0].node} />
               </>
             : <>
                 <div className="relative h-[40vh] min-h-[230px] overflow-auto p-1"><div className="relative h-full min-w-[340px]">{shown(cur)}</div></div>
