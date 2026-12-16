@@ -38,6 +38,13 @@ In Developing tools, open Decision Maths → Networks → At a Glance. Start wit
 Agent: Codex
 Notes: Maths Tools — Build Log, Networks at a glance (codex/networks-glance). Review before rolling out further topics.
 
+## 2026-12-16 — More varied Networks diagrams
+
+Minimum Spanning Tree, Route Inspection and Travelling Salesperson now use uneven junctions, branches and linked clusters. New questions vary the spacing while keeping the same drawing through each solution. Complete networks still join every pair of vertices.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, Networks (codex/networks-glance).
+
 ## 2026-12-15 — Open worksheets in the library
 
 Search local drafts and templates, start a blank sheet or open the signed-in shared library. Selecting paper content opens the matching controls on the right or below on phones. Click the heading for import and export. The existing layout engine still fits each pupil and answer page independently.
