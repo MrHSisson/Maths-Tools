@@ -66,6 +66,7 @@ const STANDALONE_BY_DESIGN = [
   "Decision/LinearProgrammingRoadmap",
   "Decision/DecisionOverview",
   "Decision/NetworkFundamentals",
+  "Decision/NetworkModelling",
   "Decision/MinimumSpanningTree",
   "Decision/NetworkFlows",
   "Decision/RouteInspection",

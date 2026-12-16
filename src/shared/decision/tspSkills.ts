@@ -60,7 +60,7 @@ export function practicalTour(level:number):DecisionProblem {
   if(lv===1) return lesson(net,"Road times are in minutes. Follow the stop order "+order.join("–")+" using the quickest route for each leg. Give the actual drive and its time. Passing a stop early is allowed.",roads,steps);
   const service = choose([4,5,8,10]), extra = service*(ld.ids.length-1);
   const interval = lv===3 ? " With service, "+(p.bounds!.lower!+extra)+" ≤ minimum total time ≤ "+(total+extra)+" minutes." : "";
-  if(lv===3) steps.push({phase:"Service",network:net,caption:"Add "+(ld.ids.length-1)+" × "+service+" = "+extra+" minutes to both bounds. Each delivery is made once, even on repeated visits."+interval});
+  if(lv===3) steps.push({edgeStates:{},phase:"Service",network:net,caption:"Add "+(ld.ids.length-1)+" × "+service+" = "+extra+" minutes to both bounds. Each delivery is made once, even on repeated visits."+interval});
   return {...p, teachingSteps:steps, prompt:"Road weights are minutes. "+p.prompt+" Trace the resulting tour on the roads."+
     (lv===3 ? " Each stop except depot "+p.start+" needs "+service+" minutes of service once. Bound the minimum total time including service." : ""),
     answer:{...p.answer,text:p.answer.text+" "+roads+interval}};

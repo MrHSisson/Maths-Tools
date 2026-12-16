@@ -60,7 +60,7 @@ describe("test areas", () => {
     expect(toolFilter(["src/shared/decision/flowSolve.ts"])).toEqual([T + "NetworkFlows.tsx"]);
     expect(toolFilter(["src/shared/decision/dimSolve.ts"])).toEqual(["src/tools/FurtherMechanics/DimensionalAnalysis.tsx"]);
     // the graph tools build on two flow files, so those run the graph tools and the graph tests as well
-    expect(toolFilter(["src/shared/decision/flowGeometry.ts"])).toEqual([T + "MinimumSpanningTree.tsx", T + "NetworkFlows.tsx", T + "NetworkFundamentals.tsx", T + "RouteInspection.tsx", T + "TravellingSalesperson.tsx"]);
+    expect(toolFilter(["src/shared/decision/flowGeometry.ts"])).toEqual([T + "MinimumSpanningTree.tsx", T + "NetworkFlows.tsx", T + "NetworkFundamentals.tsx", T + "NetworkModelling.tsx", T + "RouteInspection.tsx", T + "TravellingSalesperson.tsx"]);
     expect(sorted(areasForChange(["src/shared/decision/flowTemplates.ts"]))).toEqual(["cross", "decision", "docs", "flow", "graphs"]);
     // the shell itself: every Decision and mechanics tool (and every Decision topic's tests)
     const shell = toolFilter(["src/shared/decision/DecisionShell.tsx"]) as string[];

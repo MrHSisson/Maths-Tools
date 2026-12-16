@@ -7,7 +7,7 @@ import { DECISION_CHAPTERS, DECISION_PAIRINGS, DECISION_GROUPS, DECISION_EXAM, t
 import { TOOLS } from "../admin/facts";
 
 interface Sub { key: string; label: string; course?: string; practice?: string }
-const TOOL_IDS = ["network-fundamentals", "minimum-spanning-tree", "route-inspection", "travelling-salesperson", "network-flows", "lp-formulate", "lp-simplex", "game-mixed"];
+const TOOL_IDS = ["network-modelling", "network-fundamentals", "minimum-spanning-tree", "route-inspection", "travelling-salesperson", "network-flows", "lp-formulate", "lp-simplex", "game-mixed"];
 const fileOf = (id: string): string => { const t = TOOLS.find((x) => x.id === id); if (!t) throw new Error(`no tool ${id}`); return t.file; };
 
 /** the sub-tools a tool really has: from its `__seed` when it exports one, from its SUB_TOOLS list in the source otherwise, from its config for a one-tab ToolShell tool */

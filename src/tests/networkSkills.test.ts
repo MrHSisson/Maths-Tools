@@ -72,3 +72,19 @@ for(const level of [1,2,3]) it("DB4 actual road times L"+level,()=>{
     expect(generateFromSeed(seed,()=>cycles(level)).answer.text).not.toMatch(/NaN|undefined/);
   }
 });
+
+import { modelling } from "../shared/decision/networkModelling";
+import { primTrace } from "../shared/decision/mst";
+for(const level of [1,2,3]) it("DB5 changes and predictions L"+level,()=>{
+  for(let seed=1;seed<=25;seed++) for(const subTool of ["select","modify","evaluate"]){
+    const p=generateFromSeed(seed,()=>modelling(level,{subTool}));
+    expect(JSON.stringify(p)).not.toMatch(/undefined|NaN|Infinity/);
+    if(subTool!=="modify") continue;
+    const revised=solveLesson(p)[1].network!;
+    expect(revised.edges.length).toBe(p.network!.edges.length-1);
+    const start=revised.nodes[0].id;
+    const minimum=primTrace(revised,start).total;
+    expect(p.answer.text).toContain("Minimum £"+minimum+" ");
+    if(level===1) expect(minimum).toEqual(primTrace(p.network!,start).total);
+  }
+});

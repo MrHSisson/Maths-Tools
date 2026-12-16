@@ -4885,6 +4885,29 @@
    ],
    "changes": []
   },
+  "network-modelling": {
+   "subTools": [
+    {
+     "key": "select",
+     "name": "Choosing a model",
+     "purpose": "Connect sites, cover roads or visit destinations",
+     "levels": []
+    },
+    {
+     "key": "modify",
+     "name": "Changing a network",
+     "purpose": "Replan after closures and price changes",
+     "levels": []
+    },
+    {
+     "key": "evaluate",
+     "name": "Evaluating predictions",
+     "purpose": "Test assumptions against observations and deadlines",
+     "levels": []
+    }
+   ],
+   "changes": []
+  },
   "minimum-spanning-tree": {
    "subTools": [
     {
