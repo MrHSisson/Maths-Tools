@@ -22,7 +22,7 @@ import {
   type ShellWhen,
 } from "../../shared/decision";
 import FlowTileArt from "../../shared/decision/FlowTileArt";
-import type { FlowScope } from "./flowScopes";
+import { FLOW_MERGED, type FlowScope } from "./flowScopes";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Network Flows — Decision Maths (D2). Potentials, cut values, flow augmentation and
@@ -182,13 +182,20 @@ const scopedWhen = (w: ShellWhen | ShellWhen[] | undefined, scope: FlowScope): S
 /** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioNetworkFlows.tsx); a `scope` gives one of the six Studio pages */
 export const networkFlowsProps = (dev: boolean, scope?: FlowScope): DecisionShellProps => {
   const all = dev ? SUB_TOOLS : SUB_TOOLS.filter((t) => !DEV_ONLY_TABS.includes(t.key));
-  const subTools = scope ? scope.subs.flatMap((k) => all.filter((t) => t.key === k)).map((t) => ({ ...t, when: scopedWhen(t.when, scope) })) : all;
+  // the topics that are one topic in two courses (Max flow & min cut, Supersource / supersink) are on offer in both
+  const BOTH = ["maxFlow", "superST"];
+  const subTools = scope ? scope.subs.flatMap((k) => all.filter((t) => t.key === k)).map((t) => ({ ...t, when: scope.course && BOTH.includes(t.key) ? undefined : scopedWhen(t.when, scope) })) : all;
   const base = baseProps(subTools);
   if (!scope) return base;
   const options = (base.config.options ?? [])
     .filter((o) => o.key !== "practice" && (scope.course || o.key !== "course") && (!o.forSubTools || o.forSubTools.some((k) => scope.subs.includes(k))))
-    .map((o) => ({ ...o, when: scopedWhen(o.when, scope), ...(o.forSubTools ? { forSubTools: o.forSubTools.filter((k) => scope.subs.includes(k)) } : {}) }));
-  return { ...base, config: { ...base.config, pageTitle: scope.title, purpose: scope.purpose, options, chooser: { ...base.config.chooser!, filters: scope.course ? ["course"] : [], groups: scope.groups } } };
+    .map((o) => ({ ...o, when: scope.course && ["backSteps", "shape"].includes(o.key) ? A_ONLY : scopedWhen(o.when, scope), ...(o.forSubTools ? { forSubTools: o.forSubTools.filter((k) => scope.subs.includes(k)) } : {}) }));
+  // the AS version of a merged topic is the older question of the same name
+  const generateScoped: typeof generate = (level, ctx) => {
+    const old = ctx && ctx.options.course === "as" ? Object.entries(FLOW_MERGED).find(([, now]) => now === ctx.subTool)?.[0] : undefined;
+    return generate(level, ctx && old ? { ...ctx, subTool: old } : ctx);
+  };
+  return { ...base, generate: generateScoped, config: { ...base.config, pageTitle: scope.title, purpose: scope.purpose, options, chooser: { ...base.config.chooser!, filters: scope.course ? ["course"] : [], groups: scope.groups } } };
 };
 
 const baseProps = (subTools: ShellSubTool[]): DecisionShellProps => {

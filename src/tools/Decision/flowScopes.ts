@@ -5,8 +5,8 @@ export const FLOW_SCOPES: FlowScope[] = [
     purpose: "Read a network of directed arcs and its flow: find a valid flow, and find a missing flow where flow in equals flow out." },
   { id: "cuts", title: "Cuts", path: "/studio-flow-cuts", blurb: "DC2 · The value of a cut", course: true, subs: ["cutValue", "cutTable"], groups: [{ title: "Cuts", keys: ["cutValue", "cutTable"] }],
     purpose: "Find the capacity of a cut, and list the value of every cut in a network." },
-  { id: "maxflow", title: "Max flow, min cut", path: "/studio-flow-max", blurb: "DC3 and DC4 · The theorem and supersources", course: true, subs: ["maxInspect", "maxCut", "maxFlow", "superAS", "superST"],
-    groups: [{ title: "Maximum flow and minimum cut", keys: ["maxInspect", "maxCut", "maxFlow"] }, { title: "Several sources or sinks", keys: ["superAS", "superST"] }],
+  { id: "maxflow", title: "Max flow, min cut", path: "/studio-flow-max", blurb: "DC3 and DC4 · The theorem and supersources", course: true, subs: ["maxInspect", "maxFlow", "superST"],
+    groups: [{ title: "Maximum flow and minimum cut", keys: ["maxInspect", "maxFlow"] }, { title: "Several sources or sinks", keys: ["superST"] }],
     purpose: "Find a maximum flow and show it is maximal with a minimum cut, including networks with several sources or sinks that need a supersource or supersink." },
   { id: "augment", title: "Augmenting flows", path: "/studio-flow-augment", blurb: "DC5 · Potentials and augmenting paths (A2)", course: false, subs: ["potentials", "augment"], groups: [{ title: "Improving a flow", keys: ["potentials", "augment"] }],
     purpose: "Label the potentials on a flow and use them to find a flow-augmenting path." },
@@ -17,3 +17,6 @@ export const FLOW_SCOPES: FlowScope[] = [
     purpose: "Multi-part questions in the style of the paper, mixing flows, cuts, supersources and augmenting, and reasoning questions about flows." },
 ];
 
+
+/** On the Studio the AS and A-level versions of two topics are ONE topic each (the course switch picks the version): old sub-tool → the sub-tool that now holds it */
+export const FLOW_MERGED: Record<string, string> = { maxCut: "maxFlow", superAS: "superST" };

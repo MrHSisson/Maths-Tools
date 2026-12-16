@@ -2,7 +2,7 @@ import { SpecLanding, type SpecChapter, type SpecLink } from "../../shared/compo
 import { useMemo } from "react";
 import { ALL_TOOLS } from "../../registry";
 import { useDevMode } from "../../devMode";
-import { FLOW_SCOPES } from "./flowScopes";
+import { FLOW_SCOPES, FLOW_MERGED } from "./flowScopes";
 import { DECISION_CHAPTERS, DECISION_GENERAL_RESOURCES, DECISION_OUT_OF_SPEC, DECISION_CHECK_NOTES, DECISION_PAIRINGS, DECISION_GROUPS, DECISION_EXAM, type SubToolRef } from "./decisionSpec";
 
 // Decision Maths: the hub for the AQA 7367 Discrete option (DA–DG), and where every Decision tool is opened from (the landing page shows this
@@ -14,7 +14,9 @@ import { DECISION_CHAPTERS, DECISION_GENERAL_RESOURCES, DECISION_OUT_OF_SPEC, DE
 /** the tools already moved onto the Studio design: in Developing-tools mode the hub opens these pages instead of the classic ones (the classic routes stay until the cut-over) */
 const STUDIO_PAGE: Record<string, string> = { "lp-formulate": "/studio-formulating", "lp-graphical": "/studio-graphical", "lp-simplex": "/studio-simplex", "lp-exam": "/studio-lab", "game-payoffs": "/studio-game-payoffs", "game-playsafe": "/studio-game-playsafe", "game-dominance": "/studio-game-dominance", "game-mixed": "/studio-game-mixed", "game-lp": "/studio-game-lp", "minimum-spanning-tree": "/studio-minimum-spanning-tree", "travelling-salesperson": "/studio-travelling-salesperson", "route-inspection": "/studio-route-inspection", "cpa-networks": "/studio-cpa-networks", "cpa-times": "/studio-cpa-times", "cpa-changes": "/studio-cpa-changes", "cpa-charts": "/studio-cpa-charts", "cpa-exam": "/studio-cpa-exam" };
 
-const linkOf = (studio: boolean) => (r: SubToolRef): SpecLink[] => {
+const linkOf = (studio: boolean) => (r0: SubToolRef): SpecLink[] => {
+  // on the Studio the AS and A-level versions of a flows topic are one topic: the AS link stands for both
+  const r = studio && r0.tool === "network-flows" && FLOW_MERGED[r0.sub] ? { ...r0, sub: FLOW_MERGED[r0.sub], label: r0.sub === "maxCut" ? "Max flow & min cut" : r0.label } : r0;
   const t = ALL_TOOLS.find(x => x.id === r.tool);
   // Network flows is six pages on the Studio: the one that holds this sub-tool
   const flowPage = studio && r.tool === "network-flows" ? FLOW_SCOPES.find((s) => s.subs.includes(r.sub))?.path : undefined;
@@ -22,9 +24,12 @@ const linkOf = (studio: boolean) => (r: SubToolRef): SpecLink[] => {
   return t ? [{ label: r.label.replace(/\s*\*$/, ""), href: `${path}?tool=${r.sub}${r.course ? `&o_course=${r.course}` : ""}${r.practice ? `&o_practice=${r.practice}` : ""}`, live: t.enabled !== false, as: r.as, studio: !!(flowPage || (studio && STUDIO_PAGE[r.tool])) }] : [];
 };
 
+/** the same topic reached twice (the AS and A-level versions merged on the Studio) is listed once */
+const oneEach = (l: SpecLink[]): SpecLink[] => l.filter((x, i) => l.findIndex((y) => y.href.split("&")[0] === x.href.split("&")[0]) === i);
+
 const buildChapters = (studio: boolean): SpecChapter[] => DECISION_CHAPTERS.map(({ toolIds, ...c }) => ({
   ...c,
-  statements: c.statements.map(s => ({ ...s, links: (DECISION_PAIRINGS[s.ref] ?? []).flatMap(linkOf(studio)) })),
+  statements: c.statements.map(s => ({ ...s, links: oneEach((DECISION_PAIRINGS[s.ref] ?? []).flatMap(linkOf(studio))) })),
   groups: (DECISION_GROUPS[c.id] ?? []).filter((g) => !g.hidden).map(g => ({ heading: g.heading, devOnly: g.devOnly, links: g.links.flatMap(linkOf(studio)) })),
   exam: DECISION_EXAM[c.id] ? (l => l[0] ? { text: DECISION_EXAM[c.id].text, link: l[0], links: [...l, ...(DECISION_EXAM[c.id].more ?? []).flatMap(linkOf(studio))] } : undefined)(linkOf(studio)(DECISION_EXAM[c.id].ref)) : undefined,
   tools: toolIds.flatMap(id => {

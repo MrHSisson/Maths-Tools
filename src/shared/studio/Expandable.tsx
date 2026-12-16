@@ -39,12 +39,12 @@ function Viewer({ onClose, title, children }: { onClose: () => void; title?: str
 }
 
 /** the small "full screen" button for the top right corner of a picture (its parent must be `relative`); `render` draws the picture again for the viewer */
-export function ExpandButton({ render, title }: { render: () => ReactNode; title?: string }) {
+export function ExpandButton({ render, title, clearProject = false }: { render: () => ReactNode; title?: string; /** on the question card, where the "show the question large" button sits on the picture's top right corner: sit just below it */ clearProject?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <button onClick={(e) => { e.stopPropagation(); setOpen(true); }} aria-label="Show the picture full screen" title="Full screen"
-        className="absolute right-1.5 top-1.5 z-20 flex h-8 w-8 items-center justify-center rounded-lg bg-white/90 text-slate-600 shadow ring-1 ring-slate-300 hover:bg-white hover:text-slate-900"><Maximize2 size={15} /></button>
+        className={`absolute right-1.5 ${clearProject ? "top-1.5 sm:top-11" : "top-1.5"} z-20 flex h-8 w-8 items-center justify-center rounded-lg bg-white/90 text-slate-600 shadow ring-1 ring-slate-300 hover:bg-white hover:text-slate-900`}><Maximize2 size={15} /></button>
       {open && <Viewer title={title} onClose={() => setOpen(false)}>{render()}</Viewer>}
     </>
   );
@@ -52,5 +52,5 @@ export function ExpandButton({ render, title }: { render: () => ReactNode; title
 
 /** a picture with its full screen button: the wrapper is `relative` (give it the picture's size with `className`), and the viewer draws the same picture */
 export function WithExpand({ children, className = "", title }: { children: ReactNode; className?: string; title?: string }) {
-  return <div className={`relative ${className}`}>{children}<ExpandButton title={title} render={() => children} /></div>;
+  return <div className={`relative ${className}`}>{children}<ExpandButton clearProject title={title} render={() => children} /></div>;
 }
