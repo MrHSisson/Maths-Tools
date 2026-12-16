@@ -20,3 +20,21 @@ for(const level of [1,2,3]) it("DB1 conversions and distances L"+level,()=>{
     } else for(const i of d.keys())for(const j of d.keys())if(i!==j)expect(end.matrix!.values[ids[i]][ids[j]]).toBe(isFinite(d[i][j])?d[i][j]:null);
   }
 });
+
+it("DB2 optimises restricted trees against independent Prim with a discounted compulsory edge",async()=>{
+  const {__problem}=await import("../tools/Decision/MinimumSpanningTree");
+  const {primMST}=await import("../shared/decision/validate");
+  for(const level of [1,2,3])for(let seed=1;seed<=20;seed++){
+    const p=generateFromSeed(seed,()=>__problem.generate(level,{subTool:"constraints",options:{}}));
+    const net=p.network!;
+    const req=p.prompt.match(/include ([A-Z]{2})/i)?.[1],ban=p.prompt.match(/not use ([A-Z]{2})/)?.[1];
+    const edges=net.edges.filter(e=>e.id!==ban).map(e=>e.id===req?{...e,weight:0}:e);
+    const total=primMST({...net,edges}).total+(net.edges.find(e=>e.id===req)?.weight??0);
+    expect(p.answer.value).toBe(total);
+    expect(p.answer.edges).toHaveLength(net.nodes.length-1);
+    if(req)expect(p.answer.edges).toContain(req);
+    if(ban)expect(p.answer.edges).not.toContain(ban);
+    const tree=__problem.generate(level,{subTool:"trees",options:{}});
+    expect(__problem.solve(tree).length).toBeGreaterThan(1);
+  }
+});

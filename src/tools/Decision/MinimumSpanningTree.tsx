@@ -1,3 +1,4 @@
+import { treeSkill } from "../../shared/decision/mstSkills";
 import { tieCycle } from "../../shared/decision/mst";
 import {
   DecisionShell,
@@ -30,6 +31,8 @@ const SUB_TOOLS = [
   { key: "kruskal", label: "Kruskal's algorithm", blurb: "Add the cheapest edges that make no cycle" },
   { key: "primNetwork", label: "Prim's algorithm", blurb: "Grow the tree from one vertex on the network" },
   { key: "primMatrix", label: "Prim's on a table", blurb: "Grow the tree from a distance table" },
+  { key: "trees", label: "Spanning trees", blurb: "Recognise, construct and compare spanning trees" },
+  { key: "constraints", label: "Constrained trees", blurb: "Handle forbidden and compulsory links" },
 ];
 
 const KIND: Record<string, MstKind> = { kruskal: "kruskal", primNetwork: "primNetwork", primMatrix: "primMatrix" };
@@ -50,6 +53,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const kind = KIND[sub] ?? "kruskal";
   const o = ctx?.options ?? {};
   const { network, start } = generateMstNetwork(lv, kind, o.size === "huge");
+  if (sub === "trees" || sub === "constraints") return treeSkill(network, lv, sub === "constraints");
   const n = network.nodes.length;
   const exchange = o.ties === "alternative" ? tieCycle(network) : undefined;
   const inContext = o.setting === "context" || o.setting === "cost" || o.setting === "decimal";
@@ -109,6 +113,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
 }
 
 function solve(p: DecisionProblem): SolveStep[] {
+  if (p.teachingSteps) return p.teachingSteps;
   const steps = p.kind === "primMatrix" ? solvePrimMatrix(netOf(p), p.start!, (p.level ?? 1) > 1)
     : p.kind === "primNetwork" ? solvePrimNetwork(netOf(p), p.start!) : solveKruskal(netOf(p));
   if (p.exchange) {
@@ -141,13 +146,17 @@ export default function App() {
         instruction: "Question",
         levels: 3,
         levelInfo: true,
-        levelLabels: ["Small networks (5–6 vertices)", "Medium networks (7 vertices)", "Large networks (8–9 vertices)"],
+        levelLabels: {
+          default: ["5–6 nodes, a cycle to reject", "7 nodes, competing links", "8–9 nodes, several competing cycles"],
+          trees: ["Recognise a tree","Construct a tree with a given link","Compare two trees"],
+          constraints: ["Forbidden link","Compulsory link","Both restrictions"],
+        },
         subTools: SUB_TOOLS,
         matrixMissing: "–",
         legend: LEGEND,
         options: [
           {
-            key: "setting",
+            key: "setting", forSubTools: ["kruskal","primNetwork","primMatrix"],
             label: "Setting",
             info: "Whether the question is a plain network or set in a real-life context.",
             choices: [
@@ -158,7 +167,7 @@ export default function App() {
             ],
           },
           {
-            key: "ties", tab: "numbers", label: "Edge weights",
+            key: "ties", forSubTools: ["kruskal","primNetwork","primMatrix"], tab: "numbers", label: "Edge weights",
             info: "Practise exchanging equal-weight edges on a cycle to find a second minimum spanning tree.",
             choices: [{ value: "distinct", label: "All different" }, { value: "alternative", label: "Two minimum trees" }],
           },
@@ -174,7 +183,7 @@ export default function App() {
             ],
           },
           {
-            key: "ask",
+            key: "ask", forSubTools: ["kruskal","primNetwork","primMatrix"],
             label: "Ask for",
             info: "What to find.",
             choices: [

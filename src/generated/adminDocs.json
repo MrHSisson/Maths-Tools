@@ -4904,6 +4904,18 @@
      "name": "Prim's on a table",
      "purpose": "Grow the tree from a distance table",
      "levels": []
+    },
+    {
+     "key": "trees",
+     "name": "Spanning trees",
+     "purpose": "Recognise, construct and compare spanning trees",
+     "levels": []
+    },
+    {
+     "key": "constraints",
+     "name": "Constrained trees",
+     "purpose": "Handle forbidden and compulsory links",
+     "levels": []
     }
    ],
    "changes": [

@@ -170,7 +170,7 @@ export const DECISION_CHECK_NOTES = {
 export const DECISION_PAIRINGS: Record<string, SubToolRef[]> = {
   // Networks teaching tools, grouped by the AQA statement.
   DB1: [plain("network-fundamentals", "terms", "Network terminology", true), plain("network-fundamentals", "matrix", "Networks and matrices", true), plain("network-fundamentals", "least", "Least distances", true)],
-  DB2: [plain("minimum-spanning-tree", "kruskal", "Kruskal's algorithm", true), plain("minimum-spanning-tree", "primNetwork", "Prim's algorithm", true), plain("minimum-spanning-tree", "primMatrix", "Prim's on a table", true)],
+  DB2: [plain("minimum-spanning-tree", "trees", "Spanning trees", true), plain("minimum-spanning-tree", "kruskal", "Kruskal's algorithm", true), plain("minimum-spanning-tree", "primNetwork", "Prim's algorithm", true), plain("minimum-spanning-tree", "primMatrix", "Prim's on a table", true), plain("minimum-spanning-tree", "constraints", "Constrained trees", true)],
   DB3: [plain("route-inspection", "classify", "Degrees & type", true), plain("route-inspection", "closed", "Closed route", true), plain("route-inspection", "open", "Start and finish", true)],
   DB4: [plain("travelling-salesperson", "upper", "Nearest neighbour", true), plain("travelling-salesperson", "lower", "Lower bound", true), plain("travelling-salesperson", "bounds", "Both bounds", true), plain("travelling-salesperson", "table", "Table of least distances", true)],
   // DC: network flows. The skills in each statement come first; the exam-style kinds are in DECISION_GROUPS and DECISION_EXAM.
