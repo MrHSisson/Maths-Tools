@@ -3,7 +3,7 @@ import { ArrowLeftRight } from "lucide-react";
 
 // Two pictures that belong together at a step (a network and its matrix). On a phone they are pages to swipe between (PanelStrip); on a laptop the network stays large in the Picture card and the
 // second picture sits at the top of the Working card, where a static diagram sits, and a tap swaps them.
-export interface PicturePart { key: string; title: string; node: ReactNode; /** drawn at its natural size and scaled to fit, rather than filling the box it is given */ natural?: boolean }
+export interface PicturePart { key: string; title: string; node: ReactNode; /** drawn at its natural size and scaled to fit, rather than filling the box it is given */ natural?: boolean; /** the step on show is about this picture: the phone turns to it by itself */ current?: boolean }
 
 const useIso = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 

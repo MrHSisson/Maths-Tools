@@ -38,8 +38,7 @@ export default function PhoneWorking({ problem, steps, idx, answer, shown, parts
         <div className="relative shrink-0 border-b border-slate-100 bg-slate-50/60" data-developing-picture="">
           {pair
             ? <>
-                <div className="relative h-[46vh] min-h-[260px]"><PanelStrip panels={pair.map((x) => ({ key: x.key, title: x.title, body: <BigPicture part={x} /> }))} /></div>
-                <ExpandButton render={() => pair[0].node} />
+                <div className="relative h-[46vh] min-h-[260px]"><PanelStrip active={pair.find((x) => x.current)?.key} activeToken={`${idx}|${cur.caption}`} panels={pair.map((x) => ({ key: x.key, title: x.title, body: <div className="relative h-full w-full"><BigPicture part={x} /><ExpandButton render={() => x.node} /></div> }))} /></div>
               </>
             : <>
                 <div className="relative h-[40vh] min-h-[230px] overflow-auto p-1"><div className="relative h-full min-w-[340px]">{shown(cur)}</div></div>
