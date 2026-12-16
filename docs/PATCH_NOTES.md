@@ -132,6 +132,13 @@ To carry them the Studio skill page learned: the network picture when a tool has
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc.
 
+## 2026-12-16 — Studio: the answer pop-up includes the finished picture
+
+- Reveal answer now shows the finished picture under the written answer where the answer is partly a picture: the flow after augmenting, the graph with its best point, the finished tree or route, and a critical path diagram. It is the last step of the working, and it can be enlarged like any other picture.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Checked headless at 1366 px wide on Augment flow, Graphical, MST and Simplex (no picture, so none added); not checked on a phone.
+
 ## 2026-12-15 — Open worksheets in the library
 
 Search local drafts and templates, start a blank sheet or open the signed-in shared library. Selecting paper content opens the matching controls on the right or below on phones. Click the heading for import and export. The existing layout engine still fits each pupil and answer page independently.

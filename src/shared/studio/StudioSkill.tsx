@@ -31,7 +31,7 @@ import WorkingPopup from "./WorkingPopup";
 import { GxGraphOnly } from "../decision/GxWorking";
 import InfoTip from "./InfoTip";
 import { InStudio } from "./studioContext";
-import { WithExpand } from "./Expandable";
+import { WithExpand, ExpandButton } from "./Expandable";
 
 // ═════════════════════════════════════════════════════════════════════
 // StudioSkill — the Studio design for an ordinary skill tool (one question, its working, its answer), taking the same props as DecisionShell so a Decision tool can be switched over by
@@ -253,6 +253,10 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   const folded = condense ? condense(steps, problem, sub) : steps;
   const wSteps = every ? steps : folded;
   const answerText = problem.answer?.text ?? "";
+  // part of the answer is often the finished picture (the flow after augmenting, the graph with its best point, the tree): the last step's picture goes under the answer
+  const lastStep = steps[steps.length - 1];
+  const answerPicture: ReactNode = lastStep && !problem.mech?.scene && (problem.gx || problem.network || problem.flow || problem.cpa || steps.some((x) => x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0))
+    ? (problem.gx ? <GxGraphOnly p={problem} step={lastStep} /> : shown(lastStep)) : null;
   const qs = config.questionStage;
   const stageFig = !!qs?.figure && (!qs.hasFigure || qs.hasFigure(problem)) && (!qs.figureInStudio || qs.figureInStudio(problem));   // the tool's own question picture (a table, a given graph)
   // the canvas before any working: a graph's blank axes on their own (not the old page's "your graph and working build up here"), any other tool's canvas as it is
@@ -389,10 +393,11 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
       {sheet}
       {answer && answerText && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4" onClick={() => setAnswer(false)}>
-          <div role="dialog" aria-modal="true" aria-label="Answer" onClick={(e) => e.stopPropagation()} className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-slate-200">
+          <div role="dialog" aria-modal="true" aria-label="Answer" onClick={(e) => e.stopPropagation()} className={`max-h-full w-full overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-slate-200 ${answerPicture ? "max-w-4xl" : "max-w-lg"}`}>
             <div className="mb-2 flex items-center justify-between"><div className="text-[11px] font-bold uppercase tracking-wider text-indigo-500">Answer</div>
               <button onClick={() => setAnswer(false)} aria-label="Close the answer" className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={18} /></button></div>
             <div className="text-xl leading-relaxed">{answerText.split("\n").map((ln, i) => <div key={i}><InlineMath text={ln} /></div>)}</div>
+            {answerPicture && <div className="relative mt-4 h-[min(52vh,460px)] overflow-hidden rounded-xl border border-slate-200 bg-white" data-answer-picture="">{answerPicture}<ExpandButton render={() => answerPicture} /></div>}
           </div>
         </div>
       )}
