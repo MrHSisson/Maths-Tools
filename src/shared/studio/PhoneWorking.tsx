@@ -6,6 +6,7 @@ import StepContent, { PAGE, type StepSize } from "./StepContent";
 import { GxGraphOnly } from "../decision/GxWorking";
 import { MechPinned, buildChosen } from "../mechanics/MechWorking";
 import { InlineMath } from "../components/MathRenderer";
+import { ExpandButton } from "./Expandable";
 
 // The working on a phone: no split and no big canvas. The graph (when there is one) stays pinned at a modest size at the top; below it the steps come down the page in small
 // type. By default each finished step folds to one line (tap to open it again) so only the step you are on is open, with the lines it adds in blue.
@@ -31,7 +32,10 @@ export default function PhoneWorking({ problem, steps, idx, answer, shown, pinGr
         <div className="h-[220px] shrink-0 border-b border-slate-100 bg-slate-50/60"><GxGraphOnly p={problem} step={cur} /></div>
       )}
       {developing && shown && pinGraph && cur && (
-        <div className="relative h-[34vh] min-h-[210px] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-1" data-developing-picture=""><div className="relative h-full min-w-[340px]">{shown(cur)}</div></div>
+        <div className="relative shrink-0 border-b border-slate-100 bg-slate-50/60" data-developing-picture="">
+          <div className="relative h-[40vh] min-h-[230px] overflow-auto p-1"><div className="relative h-full min-w-[340px]">{shown(cur)}</div></div>
+          <ExpandButton render={() => shown(cur)} />
+        </div>
       )}
       {mech?.scene && mech.display !== "hidden" && pinGraph && (
         <div className="flex h-[200px] shrink-0 items-center justify-center border-b border-slate-100 bg-slate-50/60 p-2 [&_svg]:h-full [&_svg]:max-h-full [&_svg]:w-auto [&_svg]:max-w-full"><MechPinned data={mech} view={cur?.mechView} /></div>

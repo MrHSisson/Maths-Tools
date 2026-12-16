@@ -30,6 +30,7 @@ import { ProjectButton, ProjectCard } from "./ProjectCard";
 import WorkingPopup from "./WorkingPopup";
 import { GxGraphOnly } from "../decision/GxWorking";
 import InfoTip from "./InfoTip";
+import { InStudio } from "./studioContext";
 
 // ═════════════════════════════════════════════════════════════════════
 // StudioSkill — the Studio design for an ordinary skill tool (one question, its working, its answer), taking the same props as DecisionShell so a Decision tool can be switched over by
@@ -54,7 +55,7 @@ const sentenceOf = (p: DecisionProblem): string => {
 };
 const seedOf = (p: DecisionProblem): number | undefined => { const s = extras(p)._seed; return typeof s === "number" ? s : undefined; };
 
-export default function StudioSkill({ generate, solve, renderCanvas, config, condense, backHref = "/", backLabel }: DecisionShellProps & { backHref?: string; backLabel?: string; condense?: (steps: SolveStep[], problem: DecisionProblem, subTool: string) => SolveStep[] }) {
+function StudioSkillPage({ generate, solve, renderCanvas, config, condense, backHref = "/", backLabel }: DecisionShellProps & { backHref?: string; backLabel?: string; condense?: (steps: SolveStep[], problem: DecisionProblem, subTool: string) => SolveStep[] }) {
   const groups: ShellOption[] = config.options ?? [];
   const tools = config.subTools?.length ? config.subTools : [{ key: "", label: config.pageTitle, blurb: config.purpose, levels: config.levels }];
   const levelsOf = (sub: string) => tools.find((t) => t.key === sub)?.levels ?? config.levels ?? 1;
@@ -409,4 +410,8 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
       <div className="fixed bottom-4 right-4 z-20 lg:hidden">{newBtn}</div>
     </div>
   );
+}
+
+export default function StudioSkill(props: Parameters<typeof StudioSkillPage>[0]) {
+  return <InStudio.Provider value><StudioSkillPage {...props} /></InStudio.Provider>;
 }
