@@ -65,7 +65,7 @@ export const deliverables = [
   { key: "flashcards", title: "Flashcards", short: "Cards" },
   { key: "roadmap", title: "Student Roadmap", short: "Roadmap", hidden: true },
 ];
-export const shownDeliverables = deliverables.filter(item => !item.hidden);
+const shownDeliverables = deliverables.filter(item => !item.hidden);
 /** How many of the shown columns are about reading sources (the rest are about what is built). */
 export const READ_COLUMNS = 2;
 
