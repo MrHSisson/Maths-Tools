@@ -49,6 +49,13 @@ The working opens as a written canvas on a phone and as numbered steps on a lapt
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc. Decided with Harry: phone defaults to canvas, laptop to steps. ?form=steps|canvas fixes it for the layouts page.
 
+## 2026-12-16 — Studio: one View menu in the working, and a tidier layouts page
+
+The working's header had grown to five controls. Steps/canvas, the picture : working split (laptop) and Key steps / Every step (where a page has it) are now in one View menu, so the header reads Question, View, close. The layouts page is tidied to a row of example pages grouped by number of pictures and one row of settings (Device, Working, Split, Shows).
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc.
+
 ## 2026-12-16 — Studio: two pictures swipe on the phone
 
 On a phone, a network and its matrix are now two pages to swipe between, each at full size, in the same way as the game pictures. The large-and-small trials (small one above, small one in the corner) are removed, because the small picture was hard to read or covered the diagram. The laptop keeps the network large with the matrix over the steps.

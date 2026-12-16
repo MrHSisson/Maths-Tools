@@ -67,3 +67,6 @@ A picture is a picture: fixed (a mechanics scene), redrawn (a network, a flow) o
 
 ## Proportions
 The laptop working shares its width as picture : working = 2:3, 1:1, 3:2 or 2:1 (`SPLITS` in `WorkingPopup`), chosen from the header, with a page default (mechanics 1:1, otherwise 2:1). Not remembered between questions yet; a per-device setting in the home menu is the natural next step.
+
+## One View menu
+The working's header holds only Question, View and close. Anything that changes how the working is shown (steps or canvas, the picture : working split, key or every step) goes in the View menu (`ViewMenu` in `WorkingPopup`); do not add another header control.

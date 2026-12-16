@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AlignLeft, ChevronDown, FileText, ListOrdered, X } from "lucide-react";
+import { ChevronDown, FileText, SlidersHorizontal, X } from "lucide-react";
 import type { DecisionProblem, SolveStep } from "../decision/types";
 import { InlineMath } from "../components/MathRenderer";
 import { useLayoutMode, usePhoneDevice } from "../layoutMode";
@@ -50,6 +50,46 @@ const SPLITS = [
   { id: "21", label: "2:1", title: "Picture two thirds, working one third", pic: "lg:w-[66%]", work: "lg:w-[34%]" },
 ] as const;
 type SplitId = (typeof SPLITS)[number]["id"];
+
+/** the working's view settings in one place: steps or canvas, how a laptop shares its width, and (where a page has it) every step or only the key ones */
+function ViewMenu({ phone, form, onForm, splits, every }: { phone: boolean; form: "steps" | "canvas"; onForm: (f: "steps" | "canvas") => void; splits: { id: SplitId; onPick: (id: SplitId) => void } | null; every?: { every: boolean; onToggle: () => void } }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const down = (e: MouseEvent) => { if (box.current && !box.current.contains(e.target as Node)) setOpen(false); };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { e.stopPropagation(); setOpen(false); } };
+    document.addEventListener("mousedown", down);
+    document.addEventListener("keydown", key, true);
+    return () => { document.removeEventListener("mousedown", down); document.removeEventListener("keydown", key, true); };
+  }, [open]);
+  const seg = (on: boolean) => `h-8 flex-1 px-3 text-xs font-semibold ${on ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-50"}`;
+  return (
+    <div ref={box} className="relative" onClick={(e) => e.stopPropagation()}>
+      <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="View settings" title="View settings" className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"><SlidersHorizontal size={14} />{!phone && "View"}</button>
+      {open && (
+        <div role="dialog" aria-label="View settings" className="absolute right-0 top-10 z-20 w-64 space-y-3 rounded-xl border border-slate-200 bg-white p-3 shadow-lift">
+          <div>
+            <div className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-slate-400">Working</div>
+            <div className="flex overflow-hidden rounded-full ring-1 ring-slate-300"><button onClick={() => onForm("steps")} className={seg(form === "steps")}>Steps</button><button onClick={() => onForm("canvas")} className={seg(form === "canvas")}>Canvas</button></div>
+          </div>
+          {splits && (
+            <div>
+              <div className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-slate-400">Picture : working</div>
+              <div className="flex overflow-hidden rounded-full ring-1 ring-slate-300">{SPLITS.map((x) => <button key={x.id} onClick={() => splits.onPick(x.id)} title={x.title} className={seg(splits.id === x.id)}>{x.label}</button>)}</div>
+            </div>
+          )}
+          {every && (
+            <div>
+              <div className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-slate-400">Steps shown</div>
+              <div className="flex overflow-hidden rounded-full ring-1 ring-slate-300"><button onClick={() => every.every && every.onToggle()} className={seg(!every.every)}>Key steps</button><button onClick={() => !every.every && every.onToggle()} className={seg(every.every)}>Every step</button></div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function WorkingPopup({ problem, shown, parts, title, prompt, steps, model, onClose, toggle, onShowQuestion }: {
   /** opens the Enlarged Question (question, givens and picture) over the working; the Question button and the picture both use it */
@@ -114,14 +154,8 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
               <ChevronDown size={14} className={`shrink-0 text-slate-400 transition ${qOpen ? "rotate-180" : ""}`} />
             </button>
           )}
-          {!phone && (
-            <div role="group" aria-label="How the width is shared between the picture and the working" className="hidden items-center rounded-full ring-1 ring-slate-300 lg:inline-flex">
-              {SPLITS.map((x) => <button key={x.id} onClick={() => setSplitPick(x.id)} title={x.title} aria-pressed={split.id === x.id} className={`h-8 px-2.5 text-xs font-semibold first:rounded-l-full last:rounded-r-full ${split.id === x.id ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-50"}`}>{x.label}</button>)}
-            </div>
-          )}
           {!phone && <button onClick={() => (onShowQuestion ? onShowQuestion() : setQPop(true))} className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"><FileText size={14} /> Question</button>}
-          {toggle && <button onClick={toggle.onToggle} className="text-xs font-semibold text-indigo-700 hover:underline">{toggle.every ? "Key steps" : "Every step"}</button>}
-          <button onClick={() => setForm((f) => (f === "steps" ? "canvas" : "steps"))} aria-label={canvasForm ? "Show the working as numbered steps" : "Show the working as a canvas"} title={canvasForm ? "Numbered steps" : "Written canvas"} className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50">{canvasForm ? <ListOrdered size={14} /> : <AlignLeft size={14} />}{!phone && (canvasForm ? "Steps" : "Canvas")}</button>
+          <ViewMenu phone={phone} form={form} onForm={setForm} splits={phone ? null : { id: split.id, onPick: setSplitPick }} every={toggle} />
           <button onClick={onClose} aria-label="Close the working" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={20} /></button>
         </div>
         {phone && qOpen && <div className="max-h-[38vh] overflow-y-auto border-b border-slate-100 px-4 py-2.5"><QuestionText prompt={prompt} size="text-[13px] sm:text-sm" compact flat /></div>}

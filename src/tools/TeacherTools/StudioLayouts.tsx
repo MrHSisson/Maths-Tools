@@ -18,6 +18,7 @@ const TWO: Example[] = [
   { id: "game", label: "Pay-off table + graph", page: "Mixed strategies", url: `/studio-game-mixed?tool=gtMixGraph${Q}`, step: 4 },
 ];
 const NONE: Example = { id: "none", label: "No picture", page: "Formulating linear programmes", url: `/studio-formulating?tool=constraint${Q}`, step: 2 };
+const GROUPS = [{ label: "One picture", items: ONE }, { label: "Two pictures", items: TWO }, { label: "No picture", items: [NONE] }];
 const NOTE = {
   one: "One picture, large on the left of a laptop and pinned over the working on a phone; fixed or redrawn as you step",
   two: "Laptop: the picture the step is about large, the other over the steps (tap to swap). Phone: the two as pages to swipe between",
@@ -26,8 +27,19 @@ const NOTE = {
 
 const DESKTOP = { w: 1366, h: 768 }, MOBILE = { w: 390, h: 800 };
 
+/** a small labelled switch between a few options */
+function Seg({ label, value, onPick, options }: { label: string; value: string; onPick: (v: string) => void; options: [string, string][] }) {
+  return (
+    <div className="flex items-center gap-1.5">
+      <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">{label}</span>
+      <div className="flex overflow-hidden rounded-full border border-slate-300 bg-white">
+        {options.map(([v, l]) => <button key={v} onClick={() => onPick(v)} className={`px-3 py-1 text-sm font-semibold ${value === v ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-50"}`}>{l}</button>)}
+      </div>
+    </div>
+  );
+}
+
 export default function StudioLayouts() {
-  const [count, setCount] = useState<"one" | "two" | "none">("one");
   const [exId, setExId] = useState(ONE[0].id);
   const [mobile, setMobile] = useState(false);
   const [form, setForm] = useState<"" | "steps" | "canvas">("");   // the working's form: each device's own default (canvas on a phone, steps on a laptop), or fixed
@@ -41,8 +53,8 @@ export default function StudioLayouts() {
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
   }, []);
-  const examples = count === "one" ? ONE : count === "two" ? TWO : [NONE];
-  const layout = examples.find((e) => e.id === exId) ?? examples[0];
+  const layout = [...ONE, ...TWO, NONE].find((e) => e.id === exId) ?? ONE[0];
+  const count: "one" | "two" | "none" = TWO.includes(layout) ? "two" : layout === NONE ? "none" : "one";
   const size = mobile ? MOBILE : DESKTOP;
   const scale = mobile ? 1 : Math.min(1, avail / size.w);
   const src = `${layout.url}${open ? `&working=1&wstep=${layout.step}` : ""}${open && form ? `&form=${form}` : ""}${open && split ? `&split=${split}` : ""}`;
@@ -55,40 +67,24 @@ export default function StudioLayouts() {
         <h1 className="mt-2 text-3xl font-semibold">Studio layouts</h1>
         <p className="mt-1 text-sm text-slate-500">Each layout is the real Studio page, at a real laptop or phone width. Click inside it to use it as normal.</p>
 
-        <div className="mt-5 flex flex-wrap items-center gap-2">
-          <span className="w-20 text-xs font-semibold uppercase tracking-wider text-slate-400">Layout</span>
-          <button onClick={() => { setCount("one"); setExId(ONE[0].id); }} className={pill(count !== "none")}>Picture + working</button>
-          <button onClick={() => { setCount("none"); setExId(NONE.id); }} className={pill(count === "none")}>Working only</button>
-        </div>
-        {count !== "none" && (
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            <span className="w-20 text-xs font-semibold uppercase tracking-wider text-slate-400">Pictures</span>
-            <button onClick={() => { setCount("one"); setExId(ONE[0].id); }} className={pill(count === "one")}>One</button>
-            <button onClick={() => { setCount("two"); setExId(TWO[0].id); }} className={pill(count === "two")}>Two</button>
-            <span className="mx-1 text-slate-300">|</span>
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Example</span>
-            {examples.map((e) => <button key={e.id} onClick={() => setExId(e.id)} className={pill(e.id === layout.id)}>{e.page}</button>)}
+        <div className="mt-5 space-y-2">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            {GROUPS.map((g) => (
+              <div key={g.label} className="flex flex-wrap items-center gap-1.5">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">{g.label}</span>
+                {g.items.map((e) => <button key={e.id} onClick={() => setExId(e.id)} className={pill(e.id === layout.id)}>{e.page}</button>)}
+              </div>
+            ))}
           </div>
-        )}
-        <div className="mt-2 flex flex-wrap items-center gap-2">
-          <span className="w-20 text-xs font-semibold uppercase tracking-wider text-slate-400">Device</span>
-          <button onClick={() => setMobile(false)} className={pill(!mobile)}>Desktop</button>
-          <button onClick={() => setMobile(true)} className={pill(mobile)}>Mobile</button>
-          <span className="mx-1 text-slate-300">|</span>
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Working</span>
-          <button onClick={() => setOpen(true)} className={pill(open)}>Working open</button>
-          <button onClick={() => setOpen(false)} className={pill(!open)}>Question page</button>
-          <span className="mx-1 text-slate-300">|</span>
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Form</span>
-          <button onClick={() => setForm("")} className={pill(form === "")}>Device default</button>
-          <button onClick={() => setForm("steps")} className={pill(form === "steps")}>Steps</button>
-          <button onClick={() => setForm("canvas")} className={pill(form === "canvas")}>Canvas</button>
-          <span className="mx-1 text-slate-300">|</span>
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Split</span>
-          {[["", "Page default"], ["23", "2:3"], ["11", "1:1"], ["32", "3:2"], ["21", "2:1"]].map(([v, l]) => <button key={v} onClick={() => setSplit(v)} className={pill(split === v)}>{l}</button>)}
-          <a href={src} target="_blank" rel="noreferrer" className="ml-2 text-sm text-indigo-600 hover:underline">Open the page itself</a>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Seg label="Device" value={mobile ? "m" : "d"} onPick={(v) => setMobile(v === "m")} options={[["d", "Desktop"], ["m", "Mobile"]]} />
+            <Seg label="Working" value={form} onPick={setForm as (v: string) => void} options={[["", "Device default"], ["steps", "Steps"], ["canvas", "Canvas"]]} />
+            {!mobile && <Seg label="Split" value={split} onPick={setSplit} options={[["", "Page default"], ["23", "2:3"], ["11", "1:1"], ["32", "3:2"], ["21", "2:1"]]} />}
+            <Seg label="Shows" value={open ? "w" : "q"} onPick={(v) => setOpen(v === "w")} options={[["w", "Working"], ["q", "Question"]]} />
+            <a href={src} target="_blank" rel="noreferrer" className="text-sm text-indigo-600 hover:underline">Open the page itself</a>
+          </div>
         </div>
-        <p className="mt-2 text-sm text-slate-500">{NOTE[count]} · <b>{layout.page}</b> ({layout.label.toLowerCase()}) · {size.w} × {size.h}</p>
+        <p className="mt-3 text-sm text-slate-500">{NOTE[count]} · {size.w} × {size.h}</p>
 
         <div ref={box} className="mt-4 flex justify-center">
           <div style={{ width: size.w * scale, height: size.h * scale }} className={`overflow-hidden border border-slate-300 bg-white shadow-card ${mobile ? "rounded-[28px] border-2" : "rounded-2xl"}`}>
