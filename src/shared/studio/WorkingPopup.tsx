@@ -42,6 +42,15 @@ function MechPage({ steps, idx }: { steps: MechStep[]; idx: number }) {
   );
 }
 
+/** how the laptop's width is shared: the picture to the working, in fifths or halves (written out whole so Tailwind sees them) */
+const SPLITS = [
+  { id: "23", label: "2:3", title: "Picture two fifths, working three fifths", pic: "lg:w-[40%]", work: "lg:w-[60%]" },
+  { id: "11", label: "1:1", title: "Picture and working half each", pic: "lg:w-[50%]", work: "lg:w-[50%]" },
+  { id: "32", label: "3:2", title: "Picture three fifths, working two fifths", pic: "lg:w-[60%]", work: "lg:w-[40%]" },
+  { id: "21", label: "2:1", title: "Picture two thirds, working one third", pic: "lg:w-[66%]", work: "lg:w-[34%]" },
+] as const;
+type SplitId = (typeof SPLITS)[number]["id"];
+
 export default function WorkingPopup({ problem, shown, parts, title, prompt, steps, model, onClose, toggle, onShowQuestion }: {
   /** opens the Enlarged Question (question, givens and picture) over the working; the Question button and the picture both use it */
   onShowQuestion?: () => void;
@@ -55,6 +64,8 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
   // the working's form: numbered steps (a laptop's default) or one written canvas (a phone's); a switch in the header flips it, ?form=steps|canvas fixes it for the layouts page
   const formParam = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("form");
   const [form, setForm] = useState<"steps" | "canvas">(formParam === "steps" || formParam === "canvas" ? formParam : phone ? "canvas" : "steps");
+  const splitParam = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("split");
+  const [splitPick, setSplitPick] = useState<SplitId | null>(SPLITS.some((x) => x.id === splitParam) ? (splitParam as SplitId) : null);   // null: the page's own proportion (a mechanics scene needs less width than a network)
   const [qPop, setQPop] = useState(false);
   // laptop: the question on request, as a pop-up over the working
   const [qOpen, setQOpen] = useState(!phone);   // the question is always whole: open at full width on a laptop, folded to one line on a phone until asked for
@@ -91,6 +102,7 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
   const pairBig = pair ? (pair.find((x) => x.key === bigKey) ?? pair.find((x) => x.current) ?? pair[0]) : null, pairSmall = pair && pairBig ? pair.find((x) => x !== pairBig) ?? null : null;
   const rowsTool = diagram && !!(problem.gx || mech?.scene);   // graph and mechanics working carries its maths lines in rows
   const canvasForm = form === "canvas";
+  const split = SPLITS.find((x) => x.id === (splitPick ?? (mech?.scene ? "11" : "21")))!;
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="relative flex w-full flex-col bg-white sm:h-[96vh] sm:max-w-none sm:rounded-2xl sm:shadow-2xl [&_.step-badge]:!hidden" style={{ "--new-ink": "#0f172a" } as CSSProperties}>
@@ -101,6 +113,11 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
               <span className="min-w-0 flex-1 truncate text-xs text-slate-600"><span className="font-semibold text-slate-800">Q · </span>{!qOpen && <InlineMath text={prompt.replace(/\n+/g, " ")} />}{qOpen && "showing below"}</span>
               <ChevronDown size={14} className={`shrink-0 text-slate-400 transition ${qOpen ? "rotate-180" : ""}`} />
             </button>
+          )}
+          {!phone && (
+            <div role="group" aria-label="How the width is shared between the picture and the working" className="hidden items-center rounded-full ring-1 ring-slate-300 lg:inline-flex">
+              {SPLITS.map((x) => <button key={x.id} onClick={() => setSplitPick(x.id)} title={x.title} aria-pressed={split.id === x.id} className={`h-8 px-2.5 text-xs font-semibold first:rounded-l-full last:rounded-r-full ${split.id === x.id ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-50"}`}>{x.label}</button>)}
+            </div>
           )}
           {!phone && <button onClick={() => (onShowQuestion ? onShowQuestion() : setQPop(true))} className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"><FileText size={14} /> Question</button>}
           {toggle && <button onClick={toggle.onToggle} className="text-xs font-semibold text-indigo-700 hover:underline">{toggle.every ? "Key steps" : "Every step"}</button>}
@@ -115,7 +132,7 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
           <div className="flex min-h-0 flex-1 flex-col gap-3 bg-slate-100/70 p-3 lg:flex-row">
             {figStep && (diagram
               /* a dedicated diagram: just the diagram on the left, at the size that fits; all the written working is in the steps on the right */
-              ? <div className="h-[42%] shrink-0 px-2 pb-2 pt-8 lg:h-auto lg:w-[66%] relative rounded-xl border border-slate-200 bg-white shadow-sm before:absolute before:left-3.5 before:top-2.5 before:text-[11px] before:font-semibold before:uppercase before:tracking-wider before:text-slate-400 before:content-['Picture']">
+              ? <div className={`h-[42%] shrink-0 px-2 pb-2 pt-8 lg:h-auto lg:flex-none ${split.pic} relative rounded-xl border border-slate-200 bg-white shadow-sm before:absolute before:left-3.5 before:top-2.5 before:text-[11px] before:font-semibold before:uppercase before:tracking-wider before:text-slate-400 before:content-['Picture']`}>
                   <div className="absolute inset-x-2 bottom-2 top-8">{(problem.gx || mech) && <ExpandButton render={() => (problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:max-h-full [&_svg]:w-full"><MechPinned data={mech!} view={figStep.mechView} /></div>)} />}{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : mech ? <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:w-full"><MechPinned data={mech} view={figStep.mechView} /></div> : pairBig ? <BigPicture part={pairBig} /> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
                 </div>
               : mechStatic
@@ -127,7 +144,7 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
                     ? <div className="relative h-[320px] w-full lg:h-full lg:min-h-[320px]"><BigPicture part={pairBig} /></div>
                     : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}
                 </div>)}
-            <div className={`flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm ${diagram ? "" : "lg:w-[42%] lg:flex-none"}`}>
+            <div className={`flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm ${diagram ? "" : splitPick ? `lg:flex-none ${split.work}` : "lg:w-[42%] lg:flex-none"}`}>
               <div className="shrink-0 border-b border-slate-100 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Working</div>
               {/* two patterns: a picture beside the page (the page is both the maths and the reasons), or a canvas that holds the working with only the reasons beside it */}
               {canvasForm

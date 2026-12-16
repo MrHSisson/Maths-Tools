@@ -31,6 +31,7 @@ export default function StudioLayouts() {
   const [exId, setExId] = useState(ONE[0].id);
   const [mobile, setMobile] = useState(false);
   const [form, setForm] = useState<"" | "steps" | "canvas">("");   // the working's form: each device's own default (canvas on a phone, steps on a laptop), or fixed
+  const [split, setSplit] = useState("");   // how a laptop shares its width: the page's own, or fixed
   const [open, setOpen] = useState(true);   // working open, or the question page it sits over
   const box = useRef<HTMLDivElement>(null);
   const [avail, setAvail] = useState(1000);
@@ -44,7 +45,7 @@ export default function StudioLayouts() {
   const layout = examples.find((e) => e.id === exId) ?? examples[0];
   const size = mobile ? MOBILE : DESKTOP;
   const scale = mobile ? 1 : Math.min(1, avail / size.w);
-  const src = `${layout.url}${open ? `&working=1&wstep=${layout.step}` : ""}${open && form ? `&form=${form}` : ""}`;
+  const src = `${layout.url}${open ? `&working=1&wstep=${layout.step}` : ""}${open && form ? `&form=${form}` : ""}${open && split ? `&split=${split}` : ""}`;
   const pill = (on: boolean) => `rounded-full border px-3 py-1 text-sm font-semibold ${on ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 bg-white text-slate-600 hover:bg-slate-50"}`;
 
   return (
@@ -82,6 +83,9 @@ export default function StudioLayouts() {
           <button onClick={() => setForm("")} className={pill(form === "")}>Device default</button>
           <button onClick={() => setForm("steps")} className={pill(form === "steps")}>Steps</button>
           <button onClick={() => setForm("canvas")} className={pill(form === "canvas")}>Canvas</button>
+          <span className="mx-1 text-slate-300">|</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Split</span>
+          {[["", "Page default"], ["23", "2:3"], ["11", "1:1"], ["32", "3:2"], ["21", "2:1"]].map(([v, l]) => <button key={v} onClick={() => setSplit(v)} className={pill(split === v)}>{l}</button>)}
           <a href={src} target="_blank" rel="noreferrer" className="ml-2 text-sm text-indigo-600 hover:underline">Open the page itself</a>
         </div>
         <p className="mt-2 text-sm text-slate-500">{NOTE[count]} · <b>{layout.page}</b> ({layout.label.toLowerCase()}) · {size.w} × {size.h}</p>

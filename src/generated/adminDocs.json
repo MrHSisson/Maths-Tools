@@ -2913,6 +2913,16 @@
        "s": "A picture is a picture: fixed (a mechanics scene), redrawn (a network, a flow) or built (a graph) differ in content only. One picture sits large on the left of a laptop and pinned over the working on a phone; two pictures (network + matrix, a game's table + graph) use the same rule: the picture the step is about large on the left, the other over the steps with a tap to swap, and pages to swipe between on a phone. Work done's old \"your working\" page in the Picture card is gone (kept only for a hidden scene). The code still branches in `WorkingPopup`; folding it into one layout component is the next step."
       }
      ]
+    },
+    {
+     "title": "Proportions",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "The laptop working shares its width as picture : working = 2:3, 1:1, 3:2 or 2:1 (`SPLITS` in `WorkingPopup`), chosen from the header, with a page default (mechanics 1:1, otherwise 2:1). Not remembered between questions yet; a per-device setting in the home menu is the natural next step."
+      }
+     ]
     }
    ]
   },

@@ -56,6 +56,13 @@ On a phone, a network and its matrix are now two pages to swipe between, each at
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc. The page also turns to the picture a step is about (the table when the step marks table cells), and each page has its own full-screen button.
 
+## 2026-12-16 — Studio: choose how the laptop working shares its width
+
+A control in the working's header (laptop and tablet) shares the width between the picture and the working as 2:3, 1:1, 3:2 or 2:1 (fifths and halves, two thirds to a third). A page opens with its own proportion: a mechanics scene 1:1, everything else 2:1. The layouts page has a Split selector to compare them.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. ?split=23|11|32|21 fixes it. The choice is not yet remembered between questions.
+
 ## 2026-12-16 — Studio: the second picture sits over the steps (laptop)
 
 When a step has two pictures (a network and its matrix), the laptop working keeps the network large in the Picture card and puts the second picture at the top of the Working card, where a static diagram sits, with the steps cut down to the room left. Tapping the small one swaps the two. Replaces the side-column trial from earlier today.
