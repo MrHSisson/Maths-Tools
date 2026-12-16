@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowRight, Check, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Search, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { cardDots, chapterDeliverableIds, hubTitles, playbookParents, studioRows, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan, type TaskList } from "../../api/_projectPlan";
@@ -501,9 +501,9 @@ function AddTaskToCard({ plan, index, save }: { plan: ProjectPlan; index: PlanIn
   </div>;
 }
 
-type TaskFilter = "all" | "fix" | "progression" | "waiting";
+type TaskFilter = "all" | "fix" | "progression";
 const taskFilters: { key: TaskFilter; label: string }[] = [
-  { key: "all", label: "All" }, { key: "fix", label: "Fixes" }, { key: "progression", label: "Progressions" }, { key: "waiting", label: "Waiting on Harry" },
+  { key: "all", label: "All" }, { key: "fix", label: "Fixes" }, { key: "progression", label: "Progressions" },
 ];
 
 /** Tasks, in the shape of the tree: only the cards that hold tasks, each with its tasks (labelled Fix or Progression) first and the cards below it after. */
@@ -517,7 +517,7 @@ function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIn
     const parent = node.parent ? index.byId.get(node.parent)?.title : undefined;
     return node.title.toLowerCase().includes(needle) || !!parent?.toLowerCase().includes(needle) || subtasksOf(index, node.id).some(matches);
   };
-  const passes = (node: PlanNode) => filter === "all" || (filter === "waiting" ? node.waitingOn === "harry" : listOf(node) === filter);
+  const passes = (node: PlanNode) => filter === "all" || listOf(node) === filter;
   const own = (id: string) => cardTasks(index, id).filter(task => matches(task) && passes(task));
   const siteRoots = (index.children.get(null) ?? []).filter(node => node.kind === "branch" && treeForRoot(node) === "site");
   const playbookCards = (index.children.get(null) ?? []).filter(node => node.kind === "branch" && isPlaybookNode(node));
@@ -559,14 +559,16 @@ function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIn
       <h3 className="text-sm font-semibold">To-Do's</h3>
       <AddTaskToCard plan={plan} index={index} save={save} />
     </div>
-    <div className="flex items-center gap-1" role="group" aria-label="Scope">
-      {(["tasks", "playbooks"] as const).map(item => <button key={item} type="button" className={`min-h-9 rounded-full border px-3 text-xs ${scope === item ? "border-teal-700 bg-teal-50 font-semibold text-teal-900" : "border-slate-300 hover:bg-slate-100"}`}
+    <div className="flex rounded-lg bg-slate-100 p-0.5" role="group" aria-label="Scope">
+      {(["tasks", "playbooks"] as const).map(item => <button key={item} type="button" className={`min-h-9 flex-1 rounded-md px-3 text-sm ${scope === item ? "bg-white font-semibold text-slate-900 shadow-card" : "text-slate-600 hover:text-slate-900"}`}
         aria-pressed={scope === item} onClick={() => setScope(item)}>{item === "tasks" ? "Tasks" : "Playbooks"}</button>)}
     </div>
-    <input className={`${input} w-full`} aria-label="Search tasks" placeholder="Search tasks"
-      value={query} onChange={event => setQuery(event.target.value)} />
-    <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Show">
-      {taskFilters.map(item => <button key={item.key} type="button" className={`min-h-9 rounded-full border px-3 text-xs ${filter === item.key ? "border-teal-700 bg-teal-50 font-semibold text-teal-900" : "border-slate-300 hover:bg-slate-100"}`}
+    <div className="relative">
+      <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden />
+      <input className={`${input} w-full pl-9`} aria-label="Search tasks" placeholder="Search tasks" value={query} onChange={event => setQuery(event.target.value)} />
+    </div>
+    <div className="flex items-center gap-4 border-b border-slate-200" role="group" aria-label="Show">
+      {taskFilters.map(item => <button key={item.key} type="button" className={`-mb-px min-h-9 border-b-2 text-sm ${filter === item.key ? "border-teal-700 font-semibold text-slate-900" : "border-transparent text-slate-600 hover:text-slate-900"}`}
         aria-pressed={filter === item.key} onClick={() => setFilter(item.key)}>{item.label}</button>)}
     </div>
     {nothing && <p className="py-2 text-sm text-slate-600">{needle || filter !== "all" ? "No matching tasks." : "No tasks yet."}</p>}
@@ -632,9 +634,8 @@ function Checklist({ children, plan, save, index, context, showList = false }: {
           <button type="button" className={control} onClick={() => setMode(undefined)}>Cancel</button>
         </form> : <>
           <span className={`min-w-0 flex-1 break-words py-1.5 text-sm ${node.done && depth > 0 ? "text-slate-500 line-through" : ""}`}>
-            {showList && depth === 0 && <span className={`mr-2 inline-block rounded-full px-2 py-0.5 text-xs font-medium ${listOf(node) === "fix" ? "bg-rose-100 text-rose-900" : "bg-slate-100 text-slate-700"}`}>{listOf(node) === "fix" ? "Fix" : "Progression"}</span>}
+            {showList && depth === 0 && <span className="mr-2 text-xs font-medium uppercase tracking-wide text-slate-500">{listOf(node) === "fix" ? "Fix" : "Progression"}</span>}
             {node.title}
-            {node.waitingOn === "harry" && <span className="ml-2 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900 no-underline">Waiting on Harry</span>}
             {parentTitle && <span className="block break-words text-xs text-slate-600 no-underline">{parentTitle}{" · "}{node.parent && isPlaybookNode({ id: node.parent }) ? `Action ${listLabels[listOf(node)].title.replace(/s$/, "").toLowerCase()}` : listLabels[listOf(node)].title.replace(/s$/, "")}</span>}
           </span>
           {subs.length > 0 && <button type="button" className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg px-2 text-xs tabular-nums text-slate-700 hover:bg-slate-100"
@@ -654,9 +655,6 @@ function Checklist({ children, plan, save, index, context, showList = false }: {
               {depth === 0 && <button type="button" className={menuAction} onClick={() => { setMenu(undefined); toggle(node.id, true); setMode({ id: node.id, type: "add" }); }}>Add subtask</button>}
               {depth === 0 && <button type="button" className={menuAction} aria-pressed={node.pinned} onClick={() => { setMenu(undefined); void save(updateNode(plan, node.id, { pinned: !node.pinned })); }}>
                 <Pin size={17} fill={node.pinned ? "currentColor" : "none"} aria-hidden /> {node.pinned ? "Take off Now" : "Put on Now"}
-              </button>}
-              {depth === 0 && <button type="button" className={menuAction} aria-pressed={node.waitingOn === "harry"} onClick={() => { setMenu(undefined); void save(updateNode(plan, node.id, { waitingOn: node.waitingOn === "harry" ? undefined : "harry" })); }}>
-                {node.waitingOn === "harry" ? "Not waiting on Harry" : "Waiting on Harry"}
               </button>}
               {depth === 0 && <button type="button" className={menuAction} onClick={() => { setMenu(undefined); void save(updateNode(plan, node.id, { list: listOf(node) === "fix" ? "progression" : "fix" })); }}>
                 Move to {listLabels[listOf(node) === "fix" ? "progression" : "fix"].title}

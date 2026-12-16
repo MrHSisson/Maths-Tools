@@ -78,6 +78,8 @@ The plan's views are now three pills, one at a time. **Structure** is the cards 
 
 **Later the same day** — the middle pill is now **To-Do's**, with a Tasks | Playbooks switch inside it. Everything starts closed, and each row shows the open tasks beneath it. The Structure tree uses the same thin vertical lines instead of indenting. No task was lost: all 24 real tasks are still in the plan; the old flat list had become a tree where completed tasks sit behind each card's Show completed.
 
+**Polish** — the Waiting on Harry marks are gone (badge, filter and menu item). The Fix / Progression colour pills are now a quiet grey label. The Tasks | Playbooks switch is a segmented control, the search has an icon, and the All / Fixes / Progressions filter is an underline tab row.
+
 **Still to do / next** — Harry to try it and say what is missing (weighting tasks, showing chapter progress in the tree, were discussed and not wanted). The planner was not updated.
 
 Agent: Claude Code
