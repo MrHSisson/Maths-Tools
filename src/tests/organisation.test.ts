@@ -106,7 +106,7 @@ const STANDALONE_BY_DESIGN = [
   "TeacherTools/SkillLibrary",
   "TeacherTools/StudioLab",
   "TeacherTools/StudioFormulating",
-  "TeacherTools/StudioGraphical", "TeacherTools/StudioSimplex", "TeacherTools/StudioWorkDone", "TeacherTools/StudioEnergy", "TeacherTools/StudioPower", "TeacherTools/StudioElastic", "TeacherTools/StudioGamePayoffs", "TeacherTools/StudioGamePlaySafe", "TeacherTools/StudioGameDominance", "TeacherTools/StudioGameMixed", "TeacherTools/StudioGameLp",
+  "TeacherTools/StudioGraphical", "TeacherTools/StudioSimplex", "TeacherTools/StudioWorkDone", "TeacherTools/StudioEnergy", "TeacherTools/StudioPower", "TeacherTools/StudioElastic", "TeacherTools/StudioGamePayoffs", "TeacherTools/StudioGamePlaySafe", "TeacherTools/StudioGameDominance", "TeacherTools/StudioGameMixed", "TeacherTools/StudioGameLp", "TeacherTools/StudioMinimumSpanningTree", "TeacherTools/StudioTravellingSalesperson", "TeacherTools/StudioRouteInspection", "TeacherTools/StudioCpaNetworks", "TeacherTools/StudioCpaTimes", "TeacherTools/StudioCpaChanges", "TeacherTools/StudioCpaCharts", "TeacherTools/StudioCpaExam", "TeacherTools/StudioNetworkFlows", "TeacherTools/StudioDimensionalAnalysis",
   "TeacherTools/SolveFactorsPreview",
   "TeacherTools/SolveLinearEquationPreview",
   "TeacherTools/SolveLinearlyPreview",

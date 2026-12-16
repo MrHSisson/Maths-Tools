@@ -1,5 +1,6 @@
 import {
   DecisionShell,
+  type DecisionShellProps,
   generateRouteNetwork,
   solveRoute,
   type DecisionProblem,
@@ -104,12 +105,10 @@ const LEGEND: LegendItem[] = [
   { swatch: "added", label: "Repeated edge" },
 ];
 
-export default function App() {
-  return (
-    <DecisionShell
-      generate={generate}
-      solve={solve}
-      config={{
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioRouteInspection.tsx) */
+export const routeInspectionProps: DecisionShellProps = {
+      generate, solve,
+      config: {
         pageTitle: "Route Inspection",
         purpose: "Find the shortest route that uses every edge of a network at least once (the Chinese postman problem).",
         instruction: "Question",
@@ -155,9 +154,11 @@ export default function App() {
             ],
           },
         ],
-      }}
-    />
-  );
+      },
+};
+
+export default function App() {
+  return <DecisionShell {...routeInspectionProps} />;
 }
 
 // CI contract surface — discovered by src/tests/decision.test.ts.

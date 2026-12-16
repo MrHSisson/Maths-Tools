@@ -10,6 +10,7 @@ import {
   solveCpa,
   type CpaViewState,
   type DecisionProblem,
+  type DecisionShellProps,
   type SolveStep,
 } from "./index";
 import type { CpaHome } from "./cpaHomes";
@@ -546,7 +547,8 @@ function CpaKey({ p }: { p?: DecisionProblem }) {
 }
 
 /** One of the five Critical Path tools (`home` in cpaHomes.ts): its tabs, and only the Question Options those tabs use. The four skill tools show their tabs as one row of pills; the exam-style questions (eleven chains) are picked from a chooser in two groups, AS and A-level. */
-export function CpaTool({ home }: { home: CpaHome }) {
+/** `shell` is the page design the tool is shown in: the Decision shell, or the Studio (src/tools/TeacherTools/StudioCpa*.tsx) */
+export function CpaTool({ home, shell: Shell = DecisionShell }: { home: CpaHome; shell?: (p: DecisionShellProps) => JSX.Element }) {
   const exam = home.id === "cpa-exam";
   const dev = useDevMode();
   // Worker allocation (and the exam chain that ends with it) is from the older papers only: Developing-tools mode only
@@ -555,7 +557,7 @@ export function CpaTool({ home }: { home: CpaHome }) {
   const scopeOptions = <T extends { key: string; forSubTools?: string[] }>(os: T[]): T[] =>
     os.filter((o) => !o.forSubTools || o.forSubTools.some((k) => subKeys.includes(k)));
   return (
-    <DecisionShell
+    <Shell
       generate={generate}
       solve={solve}
       renderCanvas={renderCanvas}

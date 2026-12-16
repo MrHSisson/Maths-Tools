@@ -1,5 +1,6 @@
 import {
   DecisionShell,
+  type DecisionShellProps,
   generateMstNetwork,
   kruskalTrace,
   primTrace,
@@ -109,12 +110,10 @@ const LEGEND: LegendItem[] = [
   { swatch: "visited", label: "In the tree (vertex)" },
 ];
 
-export default function App() {
-  return (
-    <DecisionShell
-      generate={generate}
-      solve={solve}
-      config={{
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioMinimumSpanningTree.tsx) */
+export const minimumSpanningTreeProps: DecisionShellProps = {
+      generate, solve,
+      config: {
         pageTitle: "Minimum Spanning Tree",
         purpose: "Find the cheapest set of edges that joins every vertex, using Kruskal's or Prim's algorithm.",
         instruction: "Question",
@@ -156,9 +155,11 @@ export default function App() {
             ],
           },
         ],
-      }}
-    />
-  );
+      },
+};
+
+export default function App() {
+  return <DecisionShell {...minimumSpanningTreeProps} />;
 }
 
 // CI contract surface — discovered by src/tests/decision.test.ts.

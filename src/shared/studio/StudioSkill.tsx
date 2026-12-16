@@ -19,7 +19,11 @@ import type { InfoSection } from "../types";
 import { LevelInfoButton, LevelInfoDialog } from "../components/LevelInfoDialog";
 import { OptionGrid, QOTabs, QO_TABS_ABOVE } from "../components/QOPopovers";
 import type { QOTab } from "../types";
-import { MoreMenu, StudioMenu, type StudioTopic } from "./ExamStudio";
+import { MoreMenu, StudioMenu, StudioQuestion, type StudioTopic } from "./ExamStudio";
+import NetworkView from "../decision/representations/NetworkView";
+import MatrixView from "../decision/representations/MatrixView";
+import { Legend, ListCard, RouteCard } from "../decision/DecisionShell";
+import { netOf } from "../decision";
 import { Figure, FigurePanel } from "./figure";
 import QuestionText from "../decision/QuestionText";
 import { ProjectButton, ProjectCard } from "./ProjectCard";
@@ -56,7 +60,12 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const levelsOf = (sub: string) => tools.find((t) => t.key === sub)?.levels ?? config.levels ?? 1;
   const labelList = (sub: string): string[] => (Array.isArray(config.levelLabels) ? config.levelLabels : config.levelLabels?.[sub] ?? config.levelLabels?.default ?? []);
 
-  const ctxOf = (sub: string, lv: number, chosen: Chosen) => ({ subTool: sub, options: resolvedOptions(groups, chosen, lv, sub) });
+  // a topic that only exists under one course or kind of practice (`when`) carries that choice with it, since the Studio has no course or practice switch of its own
+  const whenOf = (sub: string): Chosen => {
+    const w = tools.find((t) => t.key === sub)?.when;
+    return Object.fromEntries((w ? (Array.isArray(w) ? w : [w]) : []).map((c) => [c.key, c.values[0]]));
+  };
+  const ctxOf = (sub: string, lv: number, chosen: Chosen) => ({ subTool: sub, options: resolvedOptions(groups, { ...whenOf(sub), ...chosen }, lv, sub) });
   const make = (sub: string, lv: number, chosen: Chosen) => generateSeeded(() => generate(lv, ctxOf(sub, lv, chosen)));
 
   const fromLink = () => {
@@ -106,7 +115,10 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   };
   const show = (s: string | null, lv: number, ch: Chosen, p: DecisionProblem | null) => { setSub(s); setLevel(lv); setChosen(ch); setProblem(p); setAnswer(false); setWorking(false); setProjected(false); setUrl(s, lv, ch, p); };
 
-  const topics: StudioTopic[] = tools.map((t) => ({ key: t.key, label: t.label, blurb: t.blurb ?? "" }));
+  // the tool's chooser groups ("Flows", "Exam style questions"…) become headings on the menu
+  const groupOf = (key: string) => config.chooser?.groups.find((g) => g.keys.includes(key))?.title;
+  const topics: StudioTopic[] = tools.map((t) => ({ key: t.key, label: t.label, blurb: t.blurb ?? "", group: groupOf(t.key) }))
+    .sort((a, b) => (config.chooser ? (config.chooser.groups.findIndex((g) => g.title === a.group) + 1 || 99) - (config.chooser.groups.findIndex((g) => g.title === b.group) + 1 || 99) : 0));
 
   // ── recent and saved questions, and printing (the same machinery as the Decision shell)
   const recent = useRecentQuestions(problem ?? NONE, 8);
@@ -170,7 +182,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const tool = tools.find((t) => t.key === sub)!;
   const values = Object.fromEntries(groups.map((o) => [o.key, optionValue(o, chosen[o.key], level, sub)]));
   // (a tool may define the same option twice, as FormulatingLP does for its two display options: the first is the one shown)
-  const offered = groups.filter((o, i) => groups.findIndex((g) => g.key === o.key) === i && offeredAt(o, level, sub) && levelOption(o, level).choices.length > 0 && holds(o.when, values));
+  const offered = groups.filter((o, i) => !o.top && groups.findIndex((g) => g.key === o.key) === i && offeredAt(o, level, sub) && levelOption(o, level).choices.length > 0 && holds(o.when, values));
   const levelCount = levelsOf(sub);
 
   // "About this tool": its purpose, then each question type with what its levels mean and the options that apply to it
@@ -203,7 +215,38 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
     if (next.length) change(o, levelOption(o, level).choices.map((c) => c.value).filter((x) => next.includes(x)).join(","));
   };
 
-  const shown = (st: SolveStep | undefined): ReactNode => (renderCanvas ? renderCanvas(problem, st) : null);
+  // the picture as the old page drew it: the tool's own canvas, or the network; with the matrix, the key and the tool's footer beneath
+  const questionNet = () => (problem.vertexOnlyQuestion ? { ...netOf(problem), edges: [] } : netOf(problem));   // a table-only question draws just the vertices
+  const matrixMode = problem.matrixMode ?? (config.hideMatrix ? "off" : config.questionMatrix ? "question" : "working");
+  const shown = (st: SolveStep | undefined): ReactNode => {
+    const canvas = renderCanvas ? renderCanvas(problem, st) : problem.network || st?.network ? <NetworkView network={st?.network ?? (!st ? questionNet() : netOf(problem))} step={st} background="#ffffff" /> : null;
+    const legend = problem.legend ?? config.legend;
+    const footer = typeof config.canvasFooter === "function" ? config.canvasFooter(problem) : config.canvasFooter;
+    const matrix = (matrixMode === "question" || (matrixMode === "working" && !!st)) && !!problem.network;
+    if (!canvas || (!legend && !footer && !matrix && !st?.list?.items.length && !st?.route?.length && !problem.caption)) return canvas;
+    return (
+      <div className="flex h-full w-full flex-col gap-2">
+        <div className="relative min-h-0 flex-1">{canvas}</div>
+        {matrix && <div className="mx-auto max-w-full shrink-0 overflow-x-auto"><MatrixView network={netOf(problem)} step={st} bare missing={config.matrixMissing} /></div>}
+        {st?.list && st.list.items.length > 0 && <ListCard list={st.list} />}
+        {st?.route && st.route.length > 0 && <RouteCard route={st.route} />}
+        {problem.caption && !st && <div className="shrink-0 text-center text-sm text-slate-600">{problem.caption}</div>}
+        {legend && <div className="shrink-0"><Legend items={legend} /></div>}
+        {footer}
+      </div>
+    );
+  };
+  // an exam-style question (one picture, then lettered parts with marks) has its own Studio page; the tool's canvas, working and printing are the same
+  if (problem.exam) {
+    const label = tools.find((t) => t.key === sub)?.label ?? "";
+    return (
+      <StudioQuestion key={problem.exam.id} problem={problem} shown={shown} eyebrow={`${label} · Level ${level}`}
+        condense={condense ? (st) => condense(st, problem, sub) : undefined} onPrint={printThis}
+        onShare={() => { void navigator.clipboard?.writeText(window.location.href); }}
+        onNew={() => show(sub, level, chosen, freshQuestion(sub, level, chosen))} onMenu={() => show(null, level, {}, null)} />
+    );
+  }
+
   const steps = solve(problem);
   const folded = condense ? condense(steps, problem, sub) : steps;
   const wSteps = every ? steps : folded;

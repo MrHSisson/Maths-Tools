@@ -1,5 +1,6 @@
 import {
   DecisionShell,
+  type DecisionShellProps,
   generateTsp,
   solveTsp,
   type DecisionProblem,
@@ -46,12 +47,10 @@ const LEGEND: LegendItem[] = [
   { swatch: "deleted", label: "Deleted vertex" },
 ];
 
-export default function App() {
-  return (
-    <DecisionShell
-      generate={generate}
-      solve={solveTsp}
-      config={{
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioTravellingSalesperson.tsx) */
+export const travellingSalespersonProps: DecisionShellProps = {
+      generate, solve: solveTsp,
+      config: {
         pageTitle: "Travelling Salesperson",
         purpose: "Find upper and lower bounds for the shortest tour that visits every vertex, using the nearest-neighbour method and the deleted-vertex method.",
         instruction: "Question",
@@ -98,9 +97,11 @@ export default function App() {
             ],
           },
         ],
-      }}
-    />
-  );
+      },
+};
+
+export default function App() {
+  return <DecisionShell {...travellingSalespersonProps} />;
 }
 
 // CI contract surface — discovered by src/tests/decision.test.ts.

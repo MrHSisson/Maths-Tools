@@ -52,7 +52,7 @@ describe("shared project plan", () => {
     const ids = studioRows.map(row => row.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ["lp-formulate", "lp-exam", "work-done", "elastic-strings", "network-flows", "dimensional-analysis", "game-mixed", "minimum-spanning-tree"]) expect(ids).toContain(id);
-    expect(studioRows.filter(row => row.studio).map(row => row.id).sort()).toEqual(["elastic-strings", "energy", "game-dominance", "game-lp", "game-mixed", "game-payoffs", "game-playsafe", "lp-exam", "lp-formulate", "lp-graphical", "lp-simplex", "power", "work-done"]);
+    expect(studioRows.filter(row => row.studio).map(row => row.id).sort()).toEqual(["cpa-changes", "cpa-charts", "cpa-exam", "cpa-networks", "cpa-times", "dimensional-analysis", "elastic-strings", "energy", "game-dominance", "game-lp", "game-mixed", "game-payoffs", "game-playsafe", "lp-exam", "lp-formulate", "lp-graphical", "lp-simplex", "minimum-spanning-tree", "network-flows", "power", "route-inspection", "travelling-salesperson", "work-done"]);
   });
 
   it("adds seven editable deliverables to each Decision and Mechanics chapter", () => {

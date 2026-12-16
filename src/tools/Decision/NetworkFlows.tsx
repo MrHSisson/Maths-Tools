@@ -1,6 +1,7 @@
 import { useDevMode } from "../../devMode";
 import {
   DecisionShell,
+  type DecisionShellProps,
   FlowView,
   flowBox,
   generateFlowProblem,
@@ -161,15 +162,12 @@ function FlowKey({ p }: { p: DecisionProblem }) {
 // Still being previewed, so only offered in Developing-tools mode (see the dashboard notes, Network Flows: needs more work)
 const DEV_ONLY_TABS = ["reason", "examTable", "examForced"];
 
-export default function App() {
-  const dev = useDevMode();
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioNetworkFlows.tsx) */
+export const networkFlowsProps = (dev: boolean): DecisionShellProps => {
   const subTools = dev ? SUB_TOOLS : SUB_TOOLS.filter((t) => !DEV_ONLY_TABS.includes(t.key));
-  return (
-    <DecisionShell
-      generate={generate}
-      solve={solveFlowProblem}
-      renderCanvas={renderCanvas}
-      config={{
+  return {
+      generate, solve: solveFlowProblem, renderCanvas,
+      config: {
         pageTitle: "Network Flows",
         instruction: "Question",
         levels: 3,
@@ -305,9 +303,13 @@ export default function App() {
           },
         ],
         canvasFooter: (p: DecisionProblem) => <FlowKey p={p} />,
-      }}
-    />
-  );
+      },
+  };
+};
+
+export default function App() {
+  const dev = useDevMode();
+  return <DecisionShell {...networkFlowsProps(dev)} />;
 }
 
 export { INSTRUCTION };

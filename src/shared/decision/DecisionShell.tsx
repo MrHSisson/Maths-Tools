@@ -1326,7 +1326,7 @@ const CHIP_TONE: Record<NonNullable<StepListItem["tone"]>, { bg: string; border:
 };
 
 // A titled row of chips: Kruskal's edges in order, Prim's candidates, the tour so far…
-function ListCard({ list }: { list: StepList }) {
+export function ListCard({ list }: { list: StepList }) {
   if (list.prose) {
     const lines = list.items.filter((it) => it.tone !== "good"), write = list.items.filter((it) => it.tone === "good");
     return (
@@ -1362,7 +1362,7 @@ function ListCard({ list }: { list: StepList }) {
   );
 }
 
-function RouteCard({ route }: { route: string[] }) {
+export function RouteCard({ route }: { route: string[] }) {
   return (
     <div className="rounded-xl border border-gray-200 bg-white px-4 py-3">
       <div className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Route so far</div>
@@ -1386,7 +1386,7 @@ function RouteCard({ route }: { route: string[] }) {
   );
 }
 
-function Legend({ items }: { items: LegendItem[] }) {
+export function Legend({ items }: { items: LegendItem[] }) {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "6px 16px" }}>
       {items.map((it) => (
