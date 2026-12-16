@@ -33,7 +33,7 @@ Keep the split even when a session only touches one.
 
 ## 2026-12-16 — Studio pictures: side by side, easier to swipe, full screen in landscape
 
-On a Studio page the Critical Path pictures are no longer stacked or switched with arrows. The network, cascade chart, histogram being built, floats, quick sums and list of options are pages you flick through: a swipe always lands on one whole picture (no continuous scrolling), dots show where you are and jump to a page, and as the working moves on the page it is about turns into view (question page and working pop-up). Each picture fits its page; the detail is in full screen. Every picture has a full-screen button that opens it on its own screen in landscape (asks the phone for full screen and landscape; if it will not, the picture is turned so you read it with the phone on its side). The old pages are unchanged.
+On a Studio page the Critical Path pictures are no longer stacked or switched with arrows. The network, cascade chart, histogram being built, floats, quick sums and list of options are pages you flick through: a swipe always lands on one whole picture (no continuous scrolling), dots show where you are and jump to a page, and as the working moves on the page it is about turns into view (question page and working pop-up). Each picture fits its page; the detail is in full screen. Every picture has a full-screen button that opens it on its own screen in landscape (asks the phone for full screen and landscape; if it will not, it stays upright and re-fits when you turn the phone, never rotated by the page). The old pages are unchanged.
 
 **Still to do / next** — test on a real iPhone and by swiping inside the turned view; pictures are small on a phone until full screen (tap-to-enlarge?); the other tools' pictures only get the full-screen button; the pinned picture height in the working pop-up (40% of the screen) may want tuning. The planner was not updated.
 
@@ -57,6 +57,15 @@ The five Game theory tools (Pay-off Matrices, Play-Safe and Stability, Dominance
 
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc. Files: the five Game tool files (props exported), five `Studio*` wrappers, registry, DecisionOverview hub map, project plan catalogue, tests.
+
+## 2026-12-16 — Full screen on every Studio diagram; the pay-off table pinned in the working; no more turned view
+
+Every picture on a Studio page now has the full-screen button, not just Critical Path: graphs, mechanics diagrams, networks, flows, pay-off tables and the question figures, on the question page and in the working pop-up. The pay-off table is now pinned above the steps in the phone working (it was missing). In Resource levelling and the histogram question the working turns to the histogram whenever a step redraws it. The Floats, quick-sum and workers tables fit their page. The full-screen view no longer rotates the picture itself: it asks the phone for landscape where it can, otherwise it stays upright and re-fits when you turn the phone (the page's own turning fought the phone's auto-rotate and left it sideways).
+
+**Still to do / next** — test full screen on a real iPhone and Android; the simplex and written-working tools have no picture to enlarge. The planner was not updated.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc.
 
 ## 2026-12-16 — Every Decision and Mechanics tool on the Studio
 

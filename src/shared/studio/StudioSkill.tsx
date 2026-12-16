@@ -31,6 +31,7 @@ import WorkingPopup from "./WorkingPopup";
 import { GxGraphOnly } from "../decision/GxWorking";
 import InfoTip from "./InfoTip";
 import { InStudio } from "./studioContext";
+import { WithExpand } from "./Expandable";
 
 // ═════════════════════════════════════════════════════════════════════
 // StudioSkill — the Studio design for an ordinary skill tool (one question, its working, its answer), taking the same props as DecisionShell so a Decision tool can be switched over by
@@ -255,12 +256,13 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   const qs = config.questionStage;
   const stageFig = !!qs?.figure && (!qs.hasFigure || qs.hasFigure(problem)) && (!qs.figureInStudio || qs.figureInStudio(problem));   // the tool's own question picture (a table, a given graph)
   // the canvas before any working: a graph's blank axes on their own (not the old page's "your graph and working build up here"), any other tool's canvas as it is
-  const canvasFigure = problem.gx ? <div className="h-[min(46vh,420px,80vw)] lg:h-full"><GxGraphOnly p={problem} step={undefined} /></div> : <div className="h-[min(46vh,420px)] lg:h-full"><Figure problem={problem} shown={shown} step={undefined} height="100%" /></div>;
+  const canvasFigure = problem.gx ? <WithExpand className="h-[min(46vh,420px,80vw)] lg:h-full"><GxGraphOnly p={problem} step={undefined} /></WithExpand> : <div className="h-[min(46vh,420px)] lg:h-full"><Figure problem={problem} shown={shown} step={undefined} height="100%" /></div>;
   // a tool with its own Studio question layout (mechanics: the diagram alone in its cell, the givens under the words) uses that; otherwise its question figure or its canvas as it stands
-  const studioFig = qs?.studio ? (qs.studio.figure?.(problem, false) ?? null) : null;
+  const studioFigRaw = qs?.studio ? (qs.studio.figure?.(problem, false) ?? null) : null;
+  const studioFig = studioFigRaw ? <WithExpand className="h-full">{studioFigRaw}</WithExpand> : null;   // a mechanics diagram: its own full screen button
   const studioExtra = qs?.studio?.extra?.(problem) ?? null;
   const showFigure = qs?.studio ? !!studioFig : stageFig || !qs?.figure || !!qs.blankCanvas?.(problem);   // else its canvas as it stands before any working (a graph's blank axes)
-  const figureNode: ReactNode = qs?.studio ? studioFig : stageFig && qs?.figure ? <div className="max-h-[50vh] overflow-auto lg:flex lg:h-full lg:max-h-none lg:items-center lg:justify-center" style={{ zoom: 0.8 }}>{qs.figure(problem)}</div> : canvasFigure;
+  const figureNode: ReactNode = qs?.studio ? studioFig : stageFig && qs?.figure ? <WithExpand className="lg:h-full"><div className="max-h-[50vh] overflow-auto lg:flex lg:h-full lg:max-h-none lg:items-center lg:justify-center" style={{ zoom: 0.8 }}>{qs.figure(problem)}</div></WithExpand> : canvasFigure;
 
   // ── header pieces (shared by the laptop and phone arrangements)
   // "Topics" goes back to the hub page the student came from (the chapter, on its Practise tab), never to a menu of this tool's topics

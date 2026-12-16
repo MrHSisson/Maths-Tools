@@ -286,7 +286,7 @@ function CpaCanvas({ p, step }: { p: DecisionProblem; step: SolveStep | undefine
     // the network (with its times) above, the cascade chart being drawn below it
     const cg = d.extra!.cascade!;
     const g = step?.ganttView ?? { bars: cg.given ?? [], floats: (cg.given ?? []).filter((id) => d.times.float[id] > 0) };
-    if (studio) return <PanelStrip active="chart" activeToken={step?.phase ?? ""} panels={[
+    if (studio) return <PanelStrip active="chart" activeToken={`${step?.phase ?? ""}|${step?.caption ?? ""}`} panels={[
       { key: "net", title: "Network", body: <ActivityNodeView acts={d.acts} layout={d.layout} view={step?.cpaView ? { ...everyTimes, ...step.cpaView } : passesFirst ? { es: { Start: 0 } } : everyTimes} /> },
       { key: "chart", title: "Cascade chart", body: <GanttView data={cg} view={g} unit={d.unit} /> },
     ]} />;
@@ -331,7 +331,7 @@ function CpaCanvas({ p, step }: { p: DecisionProblem; step: SolveStep | undefine
     // the network above, a row for each worker below (empty to start, then each activity on its worker's row)
     const al = d.extra!.alloc!;
     const g = step?.ganttView ?? { bars: [], floats: [] };
-    if (studio) return <PanelStrip active="chart" activeToken={step?.phase ?? ""} panels={[
+    if (studio) return <PanelStrip active="chart" activeToken={`${step?.phase ?? ""}|${step?.caption ?? ""}`} panels={[
       { key: "net", title: "Network", body: <ActivityNodeView acts={d.acts} layout={d.layout} view={{ ...everyTimes, ...(step?.cpaView ?? {}) }} /> },
       { key: "chart", title: "Workers", body: <GanttView data={al.chart} view={g} unit={d.unit} /> },
     ]} />;
@@ -381,12 +381,12 @@ function CpaCanvas({ p, step }: { p: DecisionProblem; step: SolveStep | undefine
     const panels: Array<{ title: string; width: string; body: React.ReactNode; ref?: boolean }> = [
       { title: "Network", width: "min(92%, 900px)", ref: true, body: <ActivityNodeView acts={d.acts} layout={d.layout} view={{ ...everyTimes, ...(step?.cpaView ?? {}) }} /> },
       ...(cas ? [{ title: "Cascade chart", width: "min(92%, 900px)", body: <GanttView data={cas} view={step?.ganttView ?? { bars: d.acts.map((a) => a.id), floats: d.acts.filter((a) => d.times.float[a.id] > 0).map((a) => a.id) }} unit={d.unit} axisT={axis} /> }] : []),
-      { title: several ? "Floats and workers" : "Floats", width: "auto", body: <div style={{ margin: "auto", padding: "0 12px" }}><FitBox><FloatTable p={p} current={step?.cpaView?.current} /></FitBox></div> },
+      { title: several ? "Floats and workers" : "Floats", width: "auto", body: <div style={{ margin: "auto", padding: "0 12px", width: studio ? "100%" : undefined }}><FitBox><FloatTable p={p} current={step?.cpaView?.current} /></FitBox></div> },
     ];
     // the quick sums and the list of options are tabs too, always there so the tabs never change in number or the picture in height; a step that is about one of
     // them opens it (the quick-sum steps the table, the tries the list), and a tab chosen by hand stays for that step
     const noteStyle = { margin: "auto", padding: "0 16px", color: "#94a3b8", fontSize: 14, textAlign: "center" as const };
-    panels.push({ title: "Quick sums", width: "auto", body: g.quick ? <div style={{ margin: "auto", padding: "0 12px" }}><FitBox><QuickSumTable quick={g.quick} /></FitBox></div> : <div style={noteStyle}>The quick sums for a clash appear on the quick-sum steps.</div> });
+    panels.push({ title: "Quick sums", width: "auto", body: g.quick ? <div style={{ margin: "auto", padding: "0 12px", width: studio ? "100%" : undefined }}><FitBox><QuickSumTable quick={g.quick} /></FitBox></div> : <div style={noteStyle}>The quick sums for a clash appear on the quick-sum steps.</div> });
     panels.push({ title: "List of options", width: "auto", body: g.options ? <OptionList items={g.options.items} /> : <div style={noteStyle}>The list of options starts at the quick-sum step.</div> });
     const quickIdx = panels.length - 2, listIdx = panels.length - 1;
     const stepKey = step?.phase ?? "";
@@ -396,7 +396,9 @@ function CpaCanvas({ p, step }: { p: DecisionProblem; step: SolveStep | undefine
     if (studio) {
       // the histogram being built is the first card; the network, cascade chart, floats, quick sums and list of options sit beside it
       const keys = ["net", ...(cas ? ["chart"] : []), "floats", "quick", "list"];
-      return <PanelStrip active={g.quick || g.options ? keys[cur] : "hist"} activeToken={stepKey + (g.quick ? "q" : g.options ? "o" : "")} panels={[
+      // a step that redraws the histogram (a try, or the result) always turns to it; the quick-sum step turns to the quick sums; the list of options is a swipe away
+      const redrawn = g.which === "try" || g.which === "after";
+      return <PanelStrip active={!redrawn && g.quick ? "quick" : "hist"} activeToken={`${stepKey}|${step?.caption ?? ""}`} panels={[
         { key: "hist", title: "Histogram", body: <HistogramView data={data} view={g} unit={d.unit} axisPeak={Math.max(lv.before.peak, lv.after.peak, ...(lv.tryHist ?? []).map((h) => h.peak))} limit={g.showLimit ? lv.limit : undefined} over={g.showOver ? (g.which === "try" ? overRanges(data.profile, lv.limit) : lv.over) : undefined} axisT={axis} /> },
         ...panels.map((pn, i) => ({ key: keys[i], title: pn.title, body: pn.body })),
       ]} />;
@@ -427,11 +429,11 @@ function CpaCanvas({ p, step }: { p: DecisionProblem; step: SolveStep | undefine
     const cas = d.extra!.cascade;
     // the must-run step is drawn on the cascade chart, so it switches there by itself
     const onNetwork = refIdx === 0 && !step?.ganttView?.mustRun && !step?.ganttView?.band;
-    if (studio) return <PanelStrip active={cut && cas && !onNetwork ? "chart" : "hist"} activeToken={step?.phase ?? ""} panels={[
+    if (studio) return <PanelStrip active={cut && cas && !onNetwork ? "chart" : "hist"} activeToken={`${step?.phase ?? ""}|${step?.caption ?? ""}`} panels={[
       { key: "hist", title: "Histogram", body: <HistogramView data={cut && g.which === "try" ? cut.states[g.tryIndex ?? 0] : d.extra!.histogram!} view={g} unit={d.unit} axisPeak={cut ? Math.max(...cut.states.map((h) => h.peak)) : undefined} /> },
       { key: "net", title: "Network", body: <ActivityNodeView acts={d.acts} layout={d.layout} view={{ ...everyTimes, ...(step?.cpaView ?? {}) }} /> },
       ...(cut && cas ? [{ key: "chart", title: "Cascade chart", body: <GanttView data={cas} view={step?.ganttView ?? { bars: d.acts.map((a) => a.id), floats: d.acts.filter((a) => d.times.float[a.id] > 0).map((a) => a.id) }} unit={d.unit} axisT={d.times.projectTime} /> }] : []),
-      ...(several ? [{ key: "workers", title: "Workers", body: <div style={{ margin: "auto", padding: "0 12px" }}><FitBox><WorkersTable p={p} /></FitBox></div> }] : []),
+      ...(several ? [{ key: "workers", title: "Workers", body: <div style={{ margin: "auto", padding: "0 12px", width: "100%" }}><FitBox><WorkersTable p={p} /></FitBox></div> }] : []),
     ]} />;
     return (
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", gap: 6, padding: "6px 0" }}>

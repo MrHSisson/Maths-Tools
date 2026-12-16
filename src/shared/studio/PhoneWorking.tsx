@@ -23,13 +23,13 @@ export default function PhoneWorking({ problem, steps, idx, answer, shown, pinGr
   }, [idx, answer, allOpen]);
   const cur = steps[Math.min(idx, steps.length - 1)];
   const mech = problem.mech && buildChosen(problem.mech) ? { ...problem.mech, display: "build" as const } : problem.mech;   // a blurred diagram the teacher chose to Build keeps building
-  // a network, a flow or a critical-path picture that develops with the working (the graph and mechanics diagrams have their own pins above)
-  const developing = !problem.gx && !problem.mech?.scene && !!(problem.network || problem.flow || problem.cpa || steps.some((x) => x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
+  // a network, a flow, a pay-off table or a critical-path picture that develops with the working (the graph and mechanics diagrams have their own pins above)
+  const developing = !problem.gx && !problem.mech?.scene && !!(problem.network || problem.flow || problem.cpa || problem.game || steps.some((x) => x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
   const size: StepSize = allOpen ? "page" : roomy ? "roomy" : "small";
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {problem.gx && pinGraph && (
-        <div className="h-[220px] shrink-0 border-b border-slate-100 bg-slate-50/60"><GxGraphOnly p={problem} step={cur} /></div>
+        <div className="relative h-[220px] shrink-0 border-b border-slate-100 bg-slate-50/60"><GxGraphOnly p={problem} step={cur} /><ExpandButton render={() => <GxGraphOnly p={problem} step={cur} />} /></div>
       )}
       {developing && shown && pinGraph && cur && (
         <div className="relative shrink-0 border-b border-slate-100 bg-slate-50/60" data-developing-picture="">
@@ -38,7 +38,7 @@ export default function PhoneWorking({ problem, steps, idx, answer, shown, pinGr
         </div>
       )}
       {mech?.scene && mech.display !== "hidden" && pinGraph && (
-        <div className="flex h-[200px] shrink-0 items-center justify-center border-b border-slate-100 bg-slate-50/60 p-2 [&_svg]:h-full [&_svg]:max-h-full [&_svg]:w-auto [&_svg]:max-w-full"><MechPinned data={mech} view={cur?.mechView} /></div>
+        <div className="relative shrink-0 border-b border-slate-100 bg-slate-50/60"><div className="flex h-[200px] items-center justify-center p-2 [&_svg]:h-full [&_svg]:max-h-full [&_svg]:w-auto [&_svg]:max-w-full"><MechPinned data={mech} view={cur?.mechView} /></div><ExpandButton render={() => <div className="flex h-full items-center justify-center [&_svg]:h-full [&_svg]:max-h-full [&_svg]:w-auto [&_svg]:max-w-full"><MechPinned data={mech} view={cur?.mechView} /></div>} /></div>
       )}
       <div className={`min-h-0 flex-1 overflow-y-auto px-3 ${roomy ? "py-3" : "py-2"}`}>
         <ol style={scale !== 1 ? { zoom: scale } : undefined} className={`flex flex-col ${allOpen ? "gap-6 pb-6" : roomy ? "gap-2.5" : "gap-1.5"}`}>
