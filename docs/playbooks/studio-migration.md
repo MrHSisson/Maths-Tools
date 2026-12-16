@@ -61,3 +61,6 @@ Network + matrix (`PicturePair`, `parts` on the working): the phone swipes betwe
 
 ## Working form: steps or canvas
 Decided with Harry: a phone opens the working as a written canvas, a laptop as numbered steps, and a switch in the working's header flips either (`?form=steps|canvas` fixes it, for the layouts page). Steps = numbered cards (a named action with its working beneath); on a laptop a graph or mechanics card carries its maths lines through `StepCascade`'s `body`. Canvas = one continuous page of written working (PhoneWorking, open). Still to do: rework the canvas (a thin rule, the current line kept in view), and the prompt-beside-working layout for "Working only".
+
+## One picture model
+A picture is a picture: fixed (a mechanics scene), redrawn (a network, a flow) or built (a graph) differ in content only. One picture sits large on the left of a laptop and pinned over the working on a phone; two pictures (network + matrix, a game's table + graph) use the same rule: the picture the step is about large on the left, the other over the steps with a tap to swap, and pages to swipe between on a phone. Work done's old "your working" page in the Picture card is gone (kept only for a hidden scene). The code still branches in `WorkingPopup`; folding it into one layout component is the next step.

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AlignLeft, ChevronDown, FileText, ListOrdered, Maximize2, X } from "lucide-react";
+import { AlignLeft, ChevronDown, FileText, ListOrdered, X } from "lucide-react";
 import type { DecisionProblem, SolveStep } from "../decision/types";
 import { InlineMath } from "../components/MathRenderer";
 import { useLayoutMode, usePhoneDevice } from "../layoutMode";
@@ -56,7 +56,7 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
   const formParam = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("form");
   const [form, setForm] = useState<"steps" | "canvas">(formParam === "steps" || formParam === "canvas" ? formParam : phone ? "canvas" : "steps");
   const [qPop, setQPop] = useState(false);
-  const [picPop, setPicPop] = useState(false);   // a static picture, large, on request   // laptop: the question on request, as a pop-up over the working
+  // laptop: the question on request, as a pop-up over the working
   const [qOpen, setQOpen] = useState(!phone);   // the question is always whole: open at full width on a laptop, folded to one line on a phone until asked for
   const beats = steps.length + (model ? 1 : 0);
   const reach = Math.min(at, Math.max(0, beats - 1));
@@ -84,12 +84,12 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
   // a mechanics diagram that does not change (every Diagram Display but "build") is a static picture: it sits above the reasons and the canvas keeps the room
   // a blurred diagram the teacher chose to Build keeps building in the working
   const mech = problem.mech && buildChosen(problem.mech) ? { ...problem.mech, display: "build" as const } : problem.mech;
-  const mechStatic = !!mech?.scene && mech.display !== "build";
+  const mechStatic = !!mech?.scene && mech.display === "hidden";   // a hidden scene: the page the teacher fills in stands in for the picture (the old mechanics page); any other scene is a picture like the rest
   const diagram = !!(problem.gx || (mech?.scene && !mechStatic) || problem.network || problem.flow || problem.cpa || steps.some((x) => x.gxView || x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
   // a graph or a mechanics diagram holds its maths in written rows beside the picture (the open page); a network, flow or critical path picture is only reasons, so those are the numbered steps
   const pair = !phone && figStep && parts ? parts(figStep) : null;   // a network and its matrix: a large picture and a small one that swap
-  const pairBig = pair ? (pair.find((x) => x.key === bigKey) ?? pair[0]) : null, pairSmall = pair && pairBig ? pair.find((x) => x !== pairBig) ?? null : null;
-  const rowsTool = diagram && !!(problem.gx || (mech?.scene && !mechStatic));   // graph and mechanics working carries its maths lines in rows
+  const pairBig = pair ? (pair.find((x) => x.key === bigKey) ?? pair.find((x) => x.current) ?? pair[0]) : null, pairSmall = pair && pairBig ? pair.find((x) => x !== pairBig) ?? null : null;
+  const rowsTool = diagram && !!(problem.gx || mech?.scene);   // graph and mechanics working carries its maths lines in rows
   const canvasForm = form === "canvas";
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3" onClick={onClose}>
@@ -134,22 +134,9 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
                 ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} open scale={1} />
                 : <div className="flex min-h-0 flex-1 flex-col">
                   {pairSmall && <div className="shrink-0 border-b border-slate-100 px-3 py-3"><SmallPicture part={pairSmall} onSwap={() => setBigKey(pairSmall.key)} className="h-[34vh] max-h-[300px] min-h-[150px] w-full" /></div>}
-                  {mechStatic && mech && mech.display !== "hidden" && (
-                    <button onClick={() => (onShowQuestion ? onShowQuestion() : setPicPop(true))} title="Show the picture large" aria-label="Show the picture large" className="group relative mx-auto block w-full shrink-0 cursor-zoom-in border-b border-slate-100 px-4 py-3 text-left [&_svg]:mx-auto [&_svg]:max-h-[34vh] [&_svg]:w-auto [&_svg]:max-w-full">
-                      <MechPinned data={mech} view={figStep?.mechView} />
-                      <span className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-slate-500 opacity-70 group-hover:opacity-100"><Maximize2 size={14} /></span>
-                    </button>)}
                   <div className="relative min-h-0 flex-1"><div className="absolute inset-0">
                     <StepCascade steps={steps} idx={step} answer={model && reach >= steps.length ? model.join("\n") : null} all={false} body={rowsTool ? (st, i, now) => <StepContent st={st} size="small" fresh={now && i === step} /> : undefined} />
                   </div></div></div>}
-            </div>
-          </div>
-        )}
-        {picPop && mech && (
-          <div className="absolute inset-0 z-10 flex items-center justify-center bg-slate-900/30 p-6" onClick={() => setPicPop(false)}>
-            <div role="dialog" aria-label="The picture" onClick={(e) => e.stopPropagation()} className="w-full max-w-5xl rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-slate-200">
-              <div className="mb-3 flex items-center justify-between"><span className="text-xs font-semibold uppercase tracking-widest text-slate-400">Picture</span><button onClick={() => setPicPop(false)} aria-label="Close the picture" className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={18} /></button></div>
-              <div className="[&_svg]:mx-auto [&_svg]:max-h-[70vh] [&_svg]:w-full"><MechPinned data={mech} view={figStep?.mechView} /></div>
             </div>
           </div>
         )}

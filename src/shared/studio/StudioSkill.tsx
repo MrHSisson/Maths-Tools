@@ -33,6 +33,7 @@ import InfoTip from "./InfoTip";
 import { InStudio } from "./studioContext";
 import { WithExpand, ExpandButton } from "./Expandable";
 import type { PicturePart } from "./PicturePair";
+import MixedGraph from "../decision/representations/MixedGraph";
 
 // ═════════════════════════════════════════════════════════════════════
 // StudioSkill — the Studio design for an ordinary skill tool (one question, its working, its answer), taking the same props as DecisionShell so a Decision tool can be switched over by
@@ -228,6 +229,14 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   const canvasOf = (st: SolveStep | undefined): ReactNode => (renderCanvas ? renderCanvas(problem, st) : problem.network || st?.network ? <NetworkView network={st?.network ?? (!st ? questionNet() : netOf(problem))} step={st} background="#ffffff" /> : null);
   // a network and its matrix are two pictures at a step: the phone swipes between them as pages, the laptop keeps the network large and puts the matrix over the steps (PicturePair)
   const partsOf = (st: SolveStep | undefined): PicturePart[] | null => {
+    // a game with its graph drawn: the pay-off table and the graph are two pictures, the graph the one a step is about
+    const gv = problem.game ? st?.gameView : undefined;
+    if (gv?.graph) {
+      return [
+        { key: "table", title: "Pay-off table", node: canvasOf(st ? { ...st, gameView: { ...gv, graph: undefined } } : st) },
+        { key: "graph", title: `Expected pay-offs for ${problem.game!.players.a}`, current: true, node: <div className="h-full w-full p-1"><MixedGraph g={gv.graph} fill /></div> },
+      ];
+    }
     const canvas = canvasOf(st);
     if (!canvas || !problem.network || !(matrixMode === "question" || (matrixMode === "working" && !!st))) return null;
     const aboutTable = !!st?.matrixCells?.length;   // a step that marks cells of the table is about the table
