@@ -334,6 +334,8 @@ export interface FlowProblemData {
   cutsAll?: boolean;
   /** exam: how the picture looks in the question, before any part\'s answer is showing */
   examView?: FlowViewState;
+  /** a "Reason about it" skill question made from one exam part: that part's model answer, a line each (the working is these lines, one to a step) */
+  reasonModel?: string[];
   showCutLine?: boolean; // cutValue: draw the cut on the diagram
   /** per-arc label positions (fractions from the tail) so crossings stay readable */
   labelPos: Record<string, ArcLabelPos>;

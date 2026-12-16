@@ -200,11 +200,22 @@ export const networkFlowsProps = (dev: boolean, scope?: FlowScope): DecisionShel
   const generateScoped: typeof generate = (level, ctx) => {
     const old = ctx && ctx.options.course === "as" ? Object.entries(FLOW_MERGED).find(([, now]) => now === ctx.subTool)?.[0] : undefined;
     // a page's "Reason about it" topic is Explain and justify on that page's own ideas
-    if (ctx && ctx.subTool.startsWith("reason")) return generate(level, { ...ctx, subTool: "reason" });
+    if (ctx && ctx.subTool.startsWith("reason")) return reasonAsSkill(generate(level, { ...ctx, subTool: "reason" }));
     return generate(level, ctx && old ? { ...ctx, subTool: old } : ctx);
   };
-  return { ...base, generate: generateScoped, config: { ...base.config, pageTitle: scope.title, purpose: scope.purpose, options, chooser: { ...base.config.chooser!, filters: scope.course ? ["course"] : [], groups: rk ? [...scope.groups, { title: "Reasoning", keys: [rk] }] : scope.groups }, ...(rk ? { levelLabels: { ...base.config.levelLabels!, [rk]: EXAM_LEVELS } } : {}) } };
+  return { ...base, generate: generateScoped, solve: solveScoped, config: { ...base.config, pageTitle: scope.title, purpose: scope.purpose, options, chooser: { ...base.config.chooser!, filters: scope.course ? ["course"] : [], groups: rk ? [...scope.groups, { title: "Reasoning", keys: [rk] }] : scope.groups }, ...(rk ? { levelLabels: { ...base.config.levelLabels!, [rk]: EXAM_LEVELS } } : {}) } };
 };
+
+/** a "Reason about it" question on a skill page is the exam part on its own, in the ordinary skill layout: the situation and the part's question, the model answer, no marks or timing */
+const reasonAsSkill = (p: DecisionProblem): DecisionProblem => {
+  const { exam, ...rest } = p;
+  const part = exam!.parts[0];
+  return { ...rest, prompt: `${exam!.intro}\n${part.prompt}`, answer: { text: part.model.join("\n") }, flow: { ...p.flow!, reasonModel: part.model } };
+};
+/** its working is the model answer, a line to a step, drawn on the picture the question gave */
+const solveScoped = (p: DecisionProblem): SolveStep[] => (p.flow?.reasonModel
+  ? p.flow.reasonModel.map((caption): SolveStep => ({ caption, edgeStates: {}, ...(p.flow!.examView ? { flowView: p.flow!.examView } : {}) }))
+  : solveFlowProblem(p));
 
 const baseProps = (subTools: ShellSubTool[]): DecisionShellProps => {
   return {
