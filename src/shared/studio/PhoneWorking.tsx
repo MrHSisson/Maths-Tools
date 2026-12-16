@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check } from "lucide-react";
 import type { DecisionProblem, SolveStep } from "../decision/types";
 import { Prose } from "../decision/LpWorking";
@@ -11,7 +11,7 @@ import { InlineMath } from "../components/MathRenderer";
 // type. By default each finished step folds to one line (tap to open it again) so only the step you are on is open, with the lines it adds in blue.
 // `open` (the phone's own pop-up) keeps every step so far open at reading size, like one page written down the screen, and scrolls to the newest step.
 
-export default function PhoneWorking({ problem, steps, idx, answer, pinGraph = true, roomy = false, open: allOpen = false, scale = 1 }: { problem: DecisionProblem; steps: SolveStep[]; idx: number; answer: string[] | null; pinGraph?: boolean; roomy?: boolean; open?: boolean; /** projection: the open page enlarged (laptop pop-up) */ scale?: number }) {
+export default function PhoneWorking({ problem, steps, idx, answer, shown, pinGraph = true, roomy = false, open: allOpen = false, scale = 1 }: { /** the tool's own picture at a step (a network, a flow, the critical-path boxes): pinned at the top as the developing picture, as the graph is */ shown?: (st: SolveStep | undefined) => ReactNode; problem: DecisionProblem; steps: SolveStep[]; idx: number; answer: string[] | null; pinGraph?: boolean; roomy?: boolean; open?: boolean; /** projection: the open page enlarged (laptop pop-up) */ scale?: number }) {
   const [opened, setOpened] = useState<Record<number, boolean>>({});
   const endRef = useRef<HTMLDivElement>(null);
   const newest = useRef<HTMLLIElement>(null);
@@ -22,11 +22,16 @@ export default function PhoneWorking({ problem, steps, idx, answer, pinGraph = t
   }, [idx, answer, allOpen]);
   const cur = steps[Math.min(idx, steps.length - 1)];
   const mech = problem.mech && buildChosen(problem.mech) ? { ...problem.mech, display: "build" as const } : problem.mech;   // a blurred diagram the teacher chose to Build keeps building
+  // a network, a flow or a critical-path picture that develops with the working (the graph and mechanics diagrams have their own pins above)
+  const developing = !problem.gx && !problem.mech?.scene && !!(problem.network || problem.flow || problem.cpa || steps.some((x) => x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
   const size: StepSize = allOpen ? "page" : roomy ? "roomy" : "small";
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {problem.gx && pinGraph && (
         <div className="h-[220px] shrink-0 border-b border-slate-100 bg-slate-50/60"><GxGraphOnly p={problem} step={cur} /></div>
+      )}
+      {developing && shown && pinGraph && cur && (
+        <div className="relative h-[34vh] min-h-[210px] shrink-0 overflow-auto border-b border-slate-100 bg-slate-50/60 p-1" data-developing-picture=""><div className="relative h-full min-w-[340px]">{shown(cur)}</div></div>
       )}
       {mech?.scene && mech.display !== "hidden" && pinGraph && (
         <div className="flex h-[200px] shrink-0 items-center justify-center border-b border-slate-100 bg-slate-50/60 p-2 [&_svg]:h-full [&_svg]:max-h-full [&_svg]:w-auto [&_svg]:max-w-full"><MechPinned data={mech} view={cur?.mechView} /></div>
