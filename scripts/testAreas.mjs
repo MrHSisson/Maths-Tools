@@ -43,7 +43,7 @@ export const PATH_RULES = [
   // the graph topics build on two flow files (graphBank uses the flow templates and geometry), so a change to those runs the graph tests too
   [/^src\/shared\/decision\/(flowTemplates|flowGeometry)/, [...topic("flow"), "graphs"]],
   [/^src\/shared\/decision\/(flow|FlowTileArt|cutCurve)|^src\/tools\/Decision\/NetworkFlows/, topic("flow")],
-  [/^src\/shared\/decision\/(mst|tsp|routeInspection|graphBank)|^src\/tools\/Decision\/(MinimumSpanningTree|TravellingSalesperson|RouteInspection)/, topic("graphs")],
+  [/^src\/shared\/decision\/(mst|tsp|routeInspection|graphBank)|^src\/tools\/Decision\/(NetworkFundamentals|MinimumSpanningTree|TravellingSalesperson|RouteInspection)/, topic("graphs")],
   [/^src\/shared\/decision\/(dim|DimWorking)|^src\/tools\/FurtherMechanics\/|^src\/shared\/mechanics\//, topic("mechanics")],
   // the Decision shell itself and what every Decision topic uses (the shell, types, options, layout, representations, print, the hub): every Decision topic
   [/^src\/shared\/decision\/|^src\/tools\/Decision\//, [...DECISION_ALL, "cross", "docs"]],
@@ -57,15 +57,15 @@ export const PATH_RULES = [
 // Which tools a changed file under src/shared/decision/ can affect (for the cross-tool checks). Checked by reading the imports: no Decision topic imports
 // another except the graph topics, which use the flow templates and geometry; the Decision tools reach their topic through the shell, and only
 // Dimensional Analysis (mechanics) imports the dim files directly.
-const T = "src/tools/Decision/", CPAX = T + "CpaExam.tsx", CPAT = T + "CpaTimes.tsx", CPAN = T + "CpaNetworks.tsx", CPAC = T + "CpaChanges.tsx", CPAH = T + "CpaCharts.tsx", FLOW = T + "NetworkFlows.tsx", MST = T + "MinimumSpanningTree.tsx", TSP = T + "TravellingSalesperson.tsx", ROUTE = T + "RouteInspection.tsx", DIM = "src/tools/FurtherMechanics/DimensionalAnalysis.tsx", WORK = "src/tools/FurtherMechanics/WorkDone.tsx", ENERGY = "src/tools/FurtherMechanics/Energy.tsx", POWER = "src/tools/FurtherMechanics/Power.tsx", ELASTIC = "src/tools/FurtherMechanics/Elastic.tsx";
+const T = "src/tools/Decision/", FUND = T + "NetworkFundamentals.tsx", CPAX = T + "CpaExam.tsx", CPAT = T + "CpaTimes.tsx", CPAN = T + "CpaNetworks.tsx", CPAC = T + "CpaChanges.tsx", CPAH = T + "CpaCharts.tsx", FLOW = T + "NetworkFlows.tsx", MST = T + "MinimumSpanningTree.tsx", TSP = T + "TravellingSalesperson.tsx", ROUTE = T + "RouteInspection.tsx", DIM = "src/tools/FurtherMechanics/DimensionalAnalysis.tsx", WORK = "src/tools/FurtherMechanics/WorkDone.tsx", ENERGY = "src/tools/FurtherMechanics/Energy.tsx", POWER = "src/tools/FurtherMechanics/Power.tsx", ELASTIC = "src/tools/FurtherMechanics/Elastic.tsx";
 const TOPIC_TOOLS = [
   [/^src\/shared\/decision\/(cpa|CpaTool|printCpa)/, [CPAT, CPAN, CPAC, CPAH, CPAX]],
-  [/^src\/shared\/decision\/(flowTemplates|flowGeometry)/, [FLOW, MST, TSP, ROUTE]],
+  [/^src\/shared\/decision\/(flowTemplates|flowGeometry)/, [FLOW, FUND, MST, TSP, ROUTE]],
   [/^src\/shared\/decision\/(flow|FlowTileArt|cutCurve)/, [FLOW]],
   [/^src\/shared\/decision\/mst/, [MST]],
-  [/^src\/shared\/decision\/tsp/, [TSP]],
+  [/^src\/shared\/decision\/tsp/, [FUND, TSP]],
   [/^src\/shared\/decision\/routeInspection/, [ROUTE]],
-  [/^src\/shared\/decision\/graphBank/, [MST, TSP, ROUTE]],
+  [/^src\/shared\/decision\/graphBank/, [FUND, MST, TSP, ROUTE]],
   [/^src\/shared\/decision\/(dim|DimWorking)/, [DIM]],
   [/^src\/shared\/decision\/mechSolve/, [WORK, ENERGY, POWER, ELASTIC]],
   [/^src\/shared\/mechanics\//, [WORK, ENERGY, POWER, ELASTIC]],

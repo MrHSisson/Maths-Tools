@@ -105,6 +105,8 @@ interface GxViewState {
 }
 
 export interface DecisionProblem {
+  teachingSteps?: SolveStep[];
+  givenMatrix?: DistanceTable;
   exchange?: string[]; // equal-cost alternatives on the same cycle
   compareDeletion?: string;
   improvement?: { tour: string[]; total: number };

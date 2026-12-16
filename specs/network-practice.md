@@ -28,3 +28,17 @@ For a new family, run the label bake documented in `src/tests/graphBank.test.ts`
 - **Matching bounds.** A valid nearest-neighbour tour meets a deletion lower bound. Equality proves the tour is optimal.
 
 Use `src/tests/networkChallenges.test.ts` for these cases and the independent references in `validate.ts` for numerical checks.
+
+## Coverage audit for the teaching tools
+
+The AQA 7367 DB1–DB5 statements are shared with 7366. The current DB export has 23 questions (133 marks). The two legacy sets have 60 (608) and 58 (564). Every question total agrees with its paired mark scheme in sequence. These are raw export totals before exclusions and overlap. Question numbers below refer to the current export, not original paper numbers. Q15 and Q18 cover DC flows.
+
+| Home | Current evidence | Teaching decision |
+|---|---|---|
+| DB1 | Representations in Q1, Q2, Q9, Q13, Q22 | AQA names node, arc and weight. Use one two-way conversion skill and one least-distance progression to support the later algorithms. A direct arc and a cheapest journey can differ. |
+| DB2 | Q2, Q3, Q5, Q7, Q12, Q14, Q16, Q21 | Show why n − 1 links are needed, how to construct a tree, how to justify exclusions and how to adapt to unavailable links. Compulsory links are a teaching extension of optimisation. |
+| DB3 | Q6, Q8, Q10, Q11, Q19, Q20, Q22 | Cover every arc. Teach parity, repeated paths, endpoint changes, explicit walks and total cost or time. Separate finding the length from constructing a traversal. |
+| DB4 | Q1, Q4, Q9, Q13, Q17, Q19, Q23 | Assess the strength of bounds and claims about them. Include practical expansion into roads and fixed service time. Hamiltonian language also belongs to DA2. |
+| DB5 | Q3, Q5, Q7, Q8, Q12–14, Q16, Q17, Q19, Q20, Q22–23 | Give a concrete assumption, its consequence and a usable refinement. A closed road can leave an optimum unchanged. A feasible route alone cannot prove optimality. |
+
+Cambridge chapter 2 links the tree, inspection and tour problems. Hodder chapter 2 uses weight tables and removal of expensive links to motivate trees. Oxford sections 12.3–12.6 include choice of endpoints and improvement of bounds. Legacy set 1 Q2, Q11, Q37 and Q48 and set 2 Q21, Q28 and Q39 provide additional variations on methods and restrictions. Legacy examples inform variety only. This is a teaching coverage map, not a count of independent questions or a forecast of assessment frequency.

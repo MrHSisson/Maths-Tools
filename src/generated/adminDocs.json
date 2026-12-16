@@ -4862,6 +4862,29 @@
     }
    ]
   },
+  "network-fundamentals": {
+   "subTools": [
+    {
+     "key": "terms",
+     "name": "Network terminology",
+     "purpose": "Interpret nodes, arcs, degrees and weights",
+     "levels": []
+    },
+    {
+     "key": "matrix",
+     "name": "Networks and matrices",
+     "purpose": "Convert between diagrams and tables of direct distances",
+     "levels": []
+    },
+    {
+     "key": "least",
+     "name": "Least distances",
+     "purpose": "Find shortest connections and complete distance tables",
+     "levels": []
+    }
+   ],
+   "changes": []
+  },
   "minimum-spanning-tree": {
    "subTools": [
     {

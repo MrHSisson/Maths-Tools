@@ -1,0 +1,8 @@
+Strand: Maths
+
+## 2026-12-16 — Networks teaching tools
+
+In Developing tools, open Networks under Decision Maths. DB1 covers terminology, both directions of matrix conversion, and least distances from a single connection through to a complete table.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, Networks (codex/networks-glance).

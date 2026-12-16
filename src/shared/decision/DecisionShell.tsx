@@ -816,7 +816,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
   // The table is the working's main object, so it sits right under the question — above the step text, always in view with it
   const matrixInner = (
     <div className="mx-auto w-fit">
-      <MatrixView network={netOf(problem)} step={canvasStep} bare missing={config.matrixMissing} />
+      <MatrixView network={netOf(problem)} step={canvasStep ?? (problem.givenMatrix ? { edgeStates: {}, caption: "", matrix: problem.givenMatrix } : undefined)} bare missing={config.matrixMissing} />
     </div>
   );
   const matrixCard = showMatrix ? (
