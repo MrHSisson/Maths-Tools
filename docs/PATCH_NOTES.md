@@ -121,6 +121,14 @@ Every picture on a Studio page now has the full-screen button, not just Critical
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc.
 
+## 2026-12-16 — Studio: Explain and justify becomes a reasoning topic on each Network flows page
+
+- Cuts, Max flow and min cut, Augmenting flows and Refining flow models each have a "Reason about …" topic with only the reasoning ideas that belong to that page (for example "what a cut tells you" on Cuts). The Network flows exam page no longer has an Explain and justify row, and the hub lists each reasoning topic under its specification statement. Older-spec-only ideas are left out.
+- Provisional: Harry wants to try it and decide.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Studio only; the old Network Flows page still has its single Explain and justify tab.
+
 ## 2026-12-16 — Every Decision and Mechanics tool on the Studio
 
 The remaining ten Decision and Mechanics tools now have Studio pages in Developing-tools mode: Minimum Spanning Tree, Travelling Salesperson, Route Inspection, the five Critical Path tools (Activity Networks, Times, Changes, Charts, Exam Questions), Network Flows and Dimensional Analysis (`/studio-<tool>`). With the Game theory tools earlier today, every Decision and Mechanics tool in the Project plan's list now has a green dot. The old pages are unchanged and the Studio pages are Developing-tools mode only.

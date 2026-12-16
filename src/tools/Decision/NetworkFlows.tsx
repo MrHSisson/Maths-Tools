@@ -184,18 +184,26 @@ export const networkFlowsProps = (dev: boolean, scope?: FlowScope): DecisionShel
   const all = dev ? SUB_TOOLS : SUB_TOOLS.filter((t) => !DEV_ONLY_TABS.includes(t.key));
   // the topics that are one topic in two courses (Max flow & min cut, Supersource / supersink) are on offer in both
   const BOTH = ["maxFlow", "superST"];
-  const subTools = scope ? scope.subs.flatMap((k) => all.filter((t) => t.key === k)).map((t) => ({ ...t, when: scope.course && BOTH.includes(t.key) ? undefined : scopedWhen(t.when, scope) })) : all;
+  const reasonTool: ShellSubTool[] = scope?.reason ? [{ key: scope.reason.key, label: scope.reason.label, blurb: scope.reason.blurb }] : [];
+  const subTools = scope ? [...scope.subs.flatMap((k) => all.filter((t) => t.key === k)), ...reasonTool].map((t) => ({ ...t, when: scope.course && BOTH.includes(t.key) ? undefined : scopedWhen(t.when, scope) })) : all;
   const base = baseProps(subTools);
   if (!scope) return base;
+  const rk = scope.reason?.key;
+  const subsHere = rk ? [...scope.subs, rk] : scope.subs;
+  const ideasHere = (course: "as" | "a") => FLOW_IDEAS.filter((i) => !i.legacy && i.courses.includes(course) && !!scope.reason?.ideas.includes(i.key));
   const options = (base.config.options ?? [])
-    .filter((o) => o.key !== "practice" && (scope.course || o.key !== "course") && (!o.forSubTools || o.forSubTools.some((k) => scope.subs.includes(k))))
-    .map((o) => ({ ...o, when: scope.course && ["backSteps", "shape"].includes(o.key) ? A_ONLY : scopedWhen(o.when, scope), ...(o.forSubTools ? { forSubTools: o.forSubTools.filter((k) => scope.subs.includes(k)) } : {}) }));
+    .filter((o) => (o.key !== "ideaAs" || (rk && ideasHere("as").length > 0)) && (o.key !== "ideaA" || (rk && ideasHere("a").length > 0)))
+    .map((o) => (o.key === "ideaAs" || o.key === "ideaA") && rk ? { ...o, forSubTools: [rk], choices: ideasHere(o.key === "ideaAs" ? "as" : "a").map((i) => ({ value: i.key, label: i.label })), defaultFor: () => ideasHere(o.key === "ideaAs" ? "as" : "a").map((i) => i.key).join(",") } : o)
+    .filter((o) => o.key !== "practice" && (scope.course || o.key !== "course") && (!o.forSubTools || o.forSubTools.some((k) => subsHere.includes(k))))
+    .map((o) => ({ ...o, when: scope.course && ["backSteps", "shape"].includes(o.key) ? A_ONLY : scopedWhen(o.when, scope), ...(o.forSubTools ? { forSubTools: o.forSubTools.filter((k) => subsHere.includes(k)) } : {}) }));
   // the AS version of a merged topic is the older question of the same name
   const generateScoped: typeof generate = (level, ctx) => {
     const old = ctx && ctx.options.course === "as" ? Object.entries(FLOW_MERGED).find(([, now]) => now === ctx.subTool)?.[0] : undefined;
+    // a page's "Reason about it" topic is Explain and justify on that page's own ideas
+    if (ctx && ctx.subTool.startsWith("reason")) return generate(level, { ...ctx, subTool: "reason" });
     return generate(level, ctx && old ? { ...ctx, subTool: old } : ctx);
   };
-  return { ...base, generate: generateScoped, config: { ...base.config, pageTitle: scope.title, purpose: scope.purpose, options, chooser: { ...base.config.chooser!, filters: scope.course ? ["course"] : [], groups: scope.groups } } };
+  return { ...base, generate: generateScoped, config: { ...base.config, pageTitle: scope.title, purpose: scope.purpose, options, chooser: { ...base.config.chooser!, filters: scope.course ? ["course"] : [], groups: rk ? [...scope.groups, { title: "Reasoning", keys: [rk] }] : scope.groups }, ...(rk ? { levelLabels: { ...base.config.levelLabels!, [rk]: EXAM_LEVELS } } : {}) } };
 };
 
 const baseProps = (subTools: ShellSubTool[]): DecisionShellProps => {

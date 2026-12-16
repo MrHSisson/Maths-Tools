@@ -27,10 +27,13 @@ const linkOf = (studio: boolean) => (r0: SubToolRef): SpecLink[] => {
 /** the same topic reached twice (the AS and A-level versions merged on the Studio) is listed once */
 const oneEach = (l: SpecLink[]): SpecLink[] => l.filter((x, i) => l.findIndex((y) => y.href.split("&")[0] === x.href.split("&")[0]) === i);
 
+/** on the Studio, Explain and justify is a "Reason about it" topic on each flows page, listed under the statement it belongs to */
+const reasonLinks = (studio: boolean, ref: string): SpecLink[] => (studio ? FLOW_SCOPES.flatMap((sc) => (sc.reason?.ref === ref ? [{ label: sc.reason.label, href: `${sc.path}?tool=${sc.reason.key}`, live: false, as: sc.course, studio: true }] : [])) : []);
+
 const buildChapters = (studio: boolean): SpecChapter[] => DECISION_CHAPTERS.map(({ toolIds, ...c }) => ({
   ...c,
-  statements: c.statements.map(s => ({ ...s, links: oneEach((DECISION_PAIRINGS[s.ref] ?? []).flatMap(linkOf(studio))) })),
-  groups: (DECISION_GROUPS[c.id] ?? []).filter((g) => !g.hidden).map(g => ({ heading: g.heading, devOnly: g.devOnly, links: g.links.flatMap(linkOf(studio)) })),
+  statements: c.statements.map(s => ({ ...s, links: [...oneEach((DECISION_PAIRINGS[s.ref] ?? []).flatMap(linkOf(studio))), ...reasonLinks(studio, s.ref)] })),
+  groups: (DECISION_GROUPS[c.id] ?? []).filter((g) => !g.hidden).map(g => ({ heading: g.heading, devOnly: g.devOnly, links: g.links.filter(r => !(studio && r.tool === "network-flows" && r.sub === "reason")).flatMap(linkOf(studio)) })).filter(g => g.links.length > 0),
   exam: DECISION_EXAM[c.id] ? (l => l[0] ? { text: DECISION_EXAM[c.id].text, link: l[0], links: [...l, ...(DECISION_EXAM[c.id].more ?? []).flatMap(linkOf(studio))] } : undefined)(linkOf(studio)(DECISION_EXAM[c.id].ref)) : undefined,
   tools: toolIds.flatMap(id => {
     const t = ALL_TOOLS.find(x => x.id === id);

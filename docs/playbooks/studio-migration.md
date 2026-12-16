@@ -47,3 +47,5 @@ Harry asked for the old single Network Flows tool to be split, by specification 
 Ideas not built yet (Harry to decide): a "reading a flow network" starter under DC1, a "is this flow valid?" question, a DC3 question that justifies a maximal flow without finding the cut. Tile art for each page's topic menu is still to do.
 
 **Enlarging a picture (2026-12-16):** laptop: double-click the picture, which opens as a pop-up card like the working (no button); phone and tablet: the corner button and full screen. Both are `ExpandButton` in `src/shared/studio/Expandable.tsx`, chosen by `useLayoutMode()`.
+
+Explain and justify (provisional, 2026-12-16): split by idea into a "Reason about …" sub-tool on Cuts (DC2), Max flow (DC3), Augmenting flows (DC5) and Refining models (DC6), defined by `reason` on each scope in `flowScopes.ts`; the exam page has none. The old page keeps its single tab.
