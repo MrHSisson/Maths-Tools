@@ -4,7 +4,7 @@ import { GET, POST } from "../../api/project-plan";
 import { deletePlanTask, emptyPlan, isProjectPlan, makeNode, withoutReviews } from "../../api/_projectPlan";
 import { planRequestedByUrl } from "../projectPlan/openPlan";
 import { mergeEdit } from "../projectPlan/mergePlan";
-import { chapterDeliverableIds, rollouts, rolloutsFor, routesById, withCatalogue } from "../projectPlan/catalogue";
+import { chapterDeliverableIds, cardDots, chapterMatrix, studioRows, matrixHubs, routesById, withCatalogue } from "../projectPlan/catalogue";
 
 vi.mock("@vercel/blob", async importOriginal => ({
   ...await importOriginal<typeof import("@vercel/blob")>(),
@@ -39,28 +39,71 @@ describe("shared project plan", () => {
     expect(planRequestedByUrl("")).toBe(false);
   });
 
-  it("lists every chapter deliverable once, in a rollout, so none has to appear in the tree", () => {
-    const ids = rollouts.flatMap(rollout => rollout.groups.flatMap(group => group.entries.map(entry => entry.id)));
-    expect(ids).toHaveLength(60);
-    expect(new Set(ids)).toEqual(chapterDeliverableIds);
+  it("keeps every dot out of the tree, and leaves the roadmap dot in the plan but off the screen", () => {
+    expect([...chapterDeliverableIds].filter(id => id.startsWith("spec:"))).toHaveLength(84);
+    expect(cardDots("spec:DD")?.cells.map(cell => cell.title)).toEqual(["Textbook", "Exam Questions", "Subtools", "Exam Question Generator", "Topic on a Page", "Flashcards"]);
+    expect(cardDots("spec:DD")?.cells.every(cell => chapterDeliverableIds.has(cell.id))).toBe(true);
+    expect(chapterDeliverableIds.has("spec:DD:roadmap")).toBe(true);
+    expect(cardDots("dimensional-analysis")).toBeNull();
+    expect(cardDots("standard-form")).toBeNull();
   });
 
-  it("adds five editable deliverables to each Decision and Mechanics chapter", () => {
+  it("lists every Decision and Mechanics tool once, and marks only those with a Studio page", () => {
+    const ids = studioRows.map(row => row.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ["lp-formulate", "lp-exam", "work-done", "elastic-strings", "network-flows", "dimensional-analysis", "game-mixed", "minimum-spanning-tree"]) expect(ids).toContain(id);
+    expect(studioRows.filter(row => row.studio).map(row => row.id).sort()).toEqual(["elastic-strings", "energy", "lp-exam", "lp-formulate", "lp-graphical", "lp-simplex", "power", "work-done"]);
+  });
+
+  it("adds seven editable deliverables to each Decision and Mechanics chapter", () => {
     const saved = { ...tool, parent: "further-mechanics", overview: "An existing note" };
     const initial = withCatalogue({ ...emptyPlan, nodes: [saved] });
     expect(isProjectPlan(initial)).toBe(true);
     expect(initial.nodes.find(node => node.id === tool.id)).toEqual({ ...saved, parent: "spec:MC" });
-    expect(chapterDeliverableIds.size).toBe(60);
+    expect([...chapterDeliverableIds].filter(id => id.startsWith("spec:"))).toHaveLength(84);
     for (const chapter of initial.nodes.filter(node => /^spec:[DM][A-G]$/.test(node.id))) {
       expect(initial.nodes.filter(node => node.parent === chapter.id && chapterDeliverableIds.has(node.id))
-        .map(node => node.title)).toEqual(["Flashcards", "Topic on a Page", "Exam Question Generator", "Subtools", "Student Roadmap"]);
+        .map(node => node.title)).toEqual(["Textbook", "Exam Questions", "Flashcards", "Topic on a Page", "Exam Question Generator", "Subtools", "Student Roadmap"]);
     }
     expect(initial.nodes.find(node => node.id === "spec:MC:flashcards")?.done).toBe(true);
     expect(initial.nodes.find(node => node.id === "spec:MA:exam")?.done).toBe(true);
     expect(initial.nodes.find(node => node.id === "spec:MB:exam")?.done).toBe(false);
     expect(initial.nodes.find(node => node.id === "spec:DD:roadmap")?.done).toBe(false);
+    expect(initial.nodes.find(node => node.id === "spec:MA:exam-questions")?.done).toBe(true);
+    expect(initial.nodes.find(node => node.id === "spec:MA:textbook")?.done).toBe(false);
+    expect(initial.nodes.find(node => node.id === "spec:DD:textbook")?.done).toBe(true);
     const edited = { ...initial, nodes: initial.nodes.map(node => node.id === "spec:MC:flashcards" ? { ...node, done: false } : node) };
     expect(withCatalogue(edited)).toEqual(edited);
+  });
+
+  it("gives Decision Maths and Further Mechanics each their own chapter matrix, on their own playbook card", () => {
+    const initial = withCatalogue(emptyPlan);
+    const ids = new Set(initial.nodes.map(node => node.id));
+    expect(Object.keys(matrixHubs).sort()).toEqual(["further-discrete", "further-mechanics"]);
+    expect(chapterMatrix(matrixHubs["further-discrete"]).rows).toHaveLength(7);
+    expect(chapterMatrix(matrixHubs["further-mechanics"]).rows).toHaveLength(5);
+    for (const hubs of Object.values(matrixHubs)) {
+      const matrix = chapterMatrix(hubs);
+      expect(matrix.columns).toHaveLength(6);
+      expect(matrix.rows.every(row => row.cells.length === 6 && row.cells.every(cell => chapterDeliverableIds.has(cell.id) && ids.has(cell.id)))).toBe(true);
+    }
+  });
+
+  it("folds the Exam-style questions and Student Revision playbooks into A-Level Further Maths, keeping their cards' work", () => {
+    const old = { ...emptyPlan, nodes: [
+      makeNode("playbook:exam-style-questions", null, "Exam-style questions", "branch"),
+      { ...makeNode("exam-note", "playbook:exam-style-questions", "A saved idea", "task"), list: "progression" as const },
+      makeNode("playbook:student-revision", null, "Student Revision", "branch"),
+      { ...makeNode("rev-note", "playbook:student-revision", "Another", "task", "kept"), list: "fix" as const, needs: ["exam-note"] },
+    ] };
+    const merged = withCatalogue(old);
+    const byId = new Map(merged.nodes.map(node => [node.id, node]));
+    expect(isProjectPlan(merged)).toBe(true);
+    expect(byId.has("playbook:exam-style-questions")).toBe(false);
+    expect(byId.has("playbook:student-revision")).toBe(false);
+    expect(byId.get("exam-note")?.parent).toBe("playbook:a-level-further-maths");
+    expect(byId.get("rev-note")).toMatchObject({ parent: "playbook:a-level-further-maths", list: "fix", overview: "kept" });
+    expect(withCatalogue(merged)).toEqual(merged);
   });
 
   it("adds named subtool cards for both shells and preserves existing subtools and tasks", () => {
@@ -101,20 +144,12 @@ describe("shared project plan", () => {
     const rolled = withCatalogue({ ...emptyPlan, nodes: old });
     const byId = new Map(rolled.nodes.map(node => [node.id, node]));
     expect(byId.has("admin-import:decision-exams")).toBe(false);
-    expect(byId.get("exam-task")).toMatchObject({ parent: "playbook:exam-style-questions", kind: "task", list: "progression" });
+    expect(byId.get("exam-task")).toMatchObject({ parent: "playbook:a-level-further-maths", kind: "task", list: "progression" });
     expect(byId.get("admin-import:decision-exams:critical-path")).toMatchObject({ parent: "cpa-exam", list: "progression" });
-    expect(byId.get("pilot")).toMatchObject({ parent: "playbook:student-revision", kind: "task", list: "progression", overview: "One page per topic" });
+    expect(byId.get("pilot")).toMatchObject({ parent: "playbook:a-level-further-maths", kind: "task", list: "progression", overview: "One page per topic" });
     expect(byId.get("pilot-task")?.parent).toBe("pilot");
     expect(isProjectPlan(rolled)).toBe(true);
     expect(withCatalogue(rolled)).toEqual(rolled);
-  });
-
-  it("puts each rollout in the playbook that owns it", () => {
-    expect(rolloutsFor("student-revision").map(rollout => rollout.key)).toEqual(["flashcards", "topic-page", "roadmap"]);
-    expect(rolloutsFor("exam-style-questions").map(rollout => rollout.key)).toEqual(["exam"]);
-    expect(rolloutsFor("further-discrete").flatMap(rollout => rollout.groups.map(group => group.title))).toEqual(["Decision Maths"]);
-    expect(rolloutsFor("further-mechanics").flatMap(rollout => rollout.groups.map(group => group.title))).toEqual(["Further Mechanics"]);
-    expect(rolloutsFor("depth")).toEqual([]);
   });
 
   it("puts one person's edit on top of another's save", () => {

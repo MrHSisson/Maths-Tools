@@ -903,12 +903,193 @@
  ],
  "playbooks": [
   {
+   "id": "a-level-further-maths",
+   "title": "A-Level Further Maths",
+   "stage": "developing",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-15",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Everything about A-Level Further Maths (Decision Maths and Further Mechanics) that is not one tool's own business: reading the sources first, exam-style questions, and what a student revises with. Further Discrete and Further Mechanics are its two parts and keep what is specific to their tools; Studio migration is its own playbook."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**An umbrella, not a head.** This playbook holds what both parts share; Decision Maths and Further Mechanics are its parts, each with its own page and its own Chapters at a glance (every chapter against Textbook, Exam Questions, Subtools, Exam tool, Topic page and Cards, as green dots). Student roadmaps are hidden for now.",
+        "**Read the sources first (Harry, 2026-12-15).** A tool is built only after we have read the textbook chapters on its topic, and its exam questions only after we have read the past papers. A tool with no record of what it was built from is not ready to go live.",
+        "**Write it up, never copy it.** What we read goes into the repo in our own words (the corpus of question shapes, the brief); the books and papers are never committed. `specs/sources.md` says where each is and what came from it. Switch a chapter's Textbook or Exam Questions dot on only when that is done.",
+        "**Exam questions** are a chain of parts shown one at a time, printed as a paper then a mark scheme. Parts come from a shared library put together by recipes; nobody writes a part inside a chain. Every one is based on real past-paper questions, and a checker re-works every answer before a tool goes live.",
+        "Tools build the skills and the hard steps; exam questions link them with small adaptations. Printing is by hand-picked questions only, and every exam page has the same look on every screen size.",
+        "**Student revision** pages are short and calm, never the full Question Options. A roadmap stores no questions: it opens a real tool with the options set. Ticks and flashcard piles stay on the student's own device."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Routines",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "**Before building a tool or its exam questions** 1. Look the topic up in the table in `specs/sources.md`: is the textbook chapter read, are the past papers read, where is the record? 2. Anything missing: ask Harry for it (attach the pages, or add the file to the private Drive folder) and read it before designing. 3. Tag what you read in `specs/corpus/<tool>.md` (shapes only) and name the source in the brief. 4. Add the row to the table in `specs/sources.md` and switch on the chapter's Textbook / Exam Questions dot on its card, in the same session."
+      },
+      {
+       "t": "p",
+       "s": "**Building exam questions for a tool** (a first draft: Harry to correct) 1. Tag the real past-paper questions in a corpus file for the tool. 2. Write the parts and recipes, and check the first questions by hand. 3. Add checks that re-work each answer, then look at it on a phone, tablet and laptop. 4. Add a go-live tick, remove `enabled: false`, and tell Harry where to see it."
+      },
+      {
+       "t": "p",
+       "s": "Adding a new roadmap: copy `src/roadmaps/linearProgramming.ts`, run the roadmap test, check it on a phone."
+      }
+     ]
+    },
+    {
+     "title": "Where to read more",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`docs/architecture/DECISION_SHELL_PLAN.md`",
+        "`specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`, `specs/linear-programming-exam-questions.md`",
+        "`docs/roadmaps/linear-programming.md`",
+        "`src/shared/roadmap/`, `src/tests/roadmap.test.ts`",
+        "`docs/playbooks/further-discrete.md`, `docs/playbooks/further-mechanics.md` (the tools of each hub)"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "**Exam-style questions** (was its own playbook)"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**The precedent (Linear Programming, Game theory, Work/Energy/Power).** Chapters read first, then a corpus file of question shapes with one row per style (`specs/corpus/*.md`, ids like L01, shapes only, never wording or numbers), then the brief (conventions and acceptance examples taken from the sources), then the build, with tests that re-derive every answer. Past-paper questions are tagged as chains of parts for the exam pass and checked by a corpus test (`flowCorpus.test.ts`, `lpExamCorpus.test.ts`). Dimensional Analysis and Critical Path were read from supplied question sets (`specs/exam/`), not a corpus file.",
+        "**Where it is recorded.** `specs/sources.md` is the index of sources and the table of which tool has had which source read. The two dots per chapter are `spec:<chapter>:textbook` and `spec:<chapter>:exam-questions` (`src/projectPlan/catalogue.ts`, seeded from `sourcesRead`, then set on the chapter card; the Further Discrete and Further Mechanics cards show every chapter's dots). Keep it true: a new tool or exam pass adds its row there.",
+        "Network Flows has the full pattern (parts library, recipes, Explain and justify, two-figure questions).",
+        "Critical Path has 11 exam chains but is not yet on the parts and recipes pattern; its exam page is `/cpa-exam`, a thin page over those chains, meant to grow into a whole-paper tool.",
+        "Linear Programming: slice 1 is built (Formulate, Draw and solve, Minimise by simplex) on `/lp-exam`, hidden until Harry reviews it; slices 2 to 4 are planned. `specs/linear-programming-exam-questions.md` holds the plan, what was built and what comes next; it follows the current specification first.",
+        "**Open: one look for every exam page (decided as a goal 2026-12-13, to do after the branches are merged).** The exam pages were tweaked page by page, so phone, tablet and laptop differ and the pages differ from each other. The list of eleven differences to settle, and the shared files involved, is `specs/linear-programming-exam-questions.md`, \"What comes next\", sections 2 and 3. Its card in the Project plan is under this playbook's Actions.",
+        "Minimum Spanning Tree is live as skill practice only. Travelling Salesperson, Route Inspection and Mixed Strategies are dev-gated with no exam chains.",
+        "DecisionShell uses single-question practice and hand-selected basket printing only (2026-11-16).",
+        "After those: Dijkstra, Route Inspection extras, best lower bound over every vertex for TSP."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**From `decision-exam-questions.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** Exam-style questions are the shape every Decision tool should end up with. A question is an exam chain of parts (intro, marks, minutes, model answer, mark scheme, stepped working behind the (?), a picture per part) composed from a parts library and recipes, shown one part at a time and printed as paper then mark scheme. For the three Decision tools that are not live it is also the route to go-live."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "2026-11-16. DecisionShell now uses single-question practice and hand-selected basket printing only. Worksheet mode and random batch generation removed, including for Dimensional Analysis; saved exam chains retain their papers and mark schemes.",
+        "Decided 2026-10-26. Network Flows has the full pattern (parts library, recipes, Explain and justify, two-figure questions, Practice and Worksheet).",
+        "Critical Path Analysis has 11 exam chains but is not yet on the parts and recipes pattern.",
+        "Minimum Spanning Tree is live as skill practice only. Travelling Salesperson, Route Inspection and Mixed Strategies are dev-gated with no exam chains.",
+        "Paper questions are tagged as part chains in `specs/corpus/<tool>.md` and checked by a corpus test."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Move CPA onto the parts library and recipes.",
+        "Exam chains for Minimum Spanning Tree, then Route Inspection and Travelling Salesperson (corpus tagged first).",
+        "Mixed Strategies: an answer check and review, then exam parts (decide whether game theory shares the recipes or only the exam view).",
+        "A go-live checklist per tool: exam chains, corpus, validators that re-derive each answer, phone / tablet / laptop check, then remove `enabled: false`.",
+        "After those: Dijkstra, Route Inspection extras, best lower bound over every vertex for TSP."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Where to read more (older notes)** `docs/architecture/DECISION_SHELL_PLAN.md`, `specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`."
+      },
+      {
+       "t": "p",
+       "s": "**Student revision** (was its own playbook)"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Roadmap page: `src/shared/roadmap/RoadmapPage.tsx`, single column in series with a rail, a Next pill and part collapse. Page `/lp-roadmap` (Developing tools).",
+        "Flashcards: `/further-maths-flashcards` (Work, Energy and Power; four decks, three piles)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**From `student-roadmaps.md`**"
+      },
+      {
+       "t": "p",
+       "s": "**Intention (older notes)** A student-facing route through a whole section, one page per section, so a student always knows what to do next. The page is cosmetic: a nested list of parts, topics and steps with a tick on each step (kept on the device only), and each step opens a real tool with the Question Options already set. It does not store questions; it narrows the options so the tool guides the student through the section, and the heavy Question Options are kept off the student. Linear Programming is the first section; the shared page is meant to take any other (Algebra, Mechanics, and so on) from a data file alone."
+      },
+      {
+       "t": "p",
+       "s": "**Progress (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "2026-12-04. Built the first version for Linear Programming at `/lp-roadmap` (Developing-tools mode only): shared code in `src/shared/roadmap/` (`model.ts` counting and storage, `RoadmapPage.tsx`), data in `src/roadmaps/linearProgramming.ts` (3 parts, 12 topics, 45 steps, decks as steps, textbook exercises as teacher notes), ticks in localStorage. `roadmap.test.ts` checks every step opens a real sub-tool, level and option and that the tool makes a question from it.",
+        "2026-12-04 (later). Redesigned as one column in series after Harry found the first layout overwhelming: steps run down a rail, the next step is marked and offered at the top, only the part the student is up to is open, topic detail is behind an (i). Not yet looked at in a browser at phone, tablet and laptop size, and Harry's view is that a lot of work is still to do on it: the content and the structure, not only the layout."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Next steps (older notes)** To be agreed with Harry. Nothing is queued; this pathway holds the idea and what exists so far."
+      },
+      {
+       "t": "p",
+       "s": "**Where to read more (older notes)**"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`docs/roadmaps/linear-programming.md` (the stage table the Linear Programming data follows)",
+        "`src/shared/roadmap/`, `src/roadmaps/linearProgramming.ts`, `src/tests/roadmap.test.ts`",
+        "`docs/playbooks/further-discrete.md` (the tools the steps open)"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "building-a-tool",
    "title": "Building a tool",
    "stage": "established",
    "status": "",
    "measure": "",
-   "updated": "2026-12-12",
+   "updated": "2026-12-15",
    "sections": [
     {
      "title": "Intention",
@@ -928,6 +1109,7 @@
        "t": "ul",
        "items": [
         "Only a brief marked ready gets built.",
+        "A brief for a Decision or Mechanics tool names the textbook chapters it came from; if none were read, read them first (`specs/sources.md`).",
         "A tool is started from the scaffold command, never by hand.",
         "Tools register in one place and never edit the landing page.",
         "Every tool keeps its test hook, so the checks find it.",
@@ -1288,131 +1470,12 @@
    ]
   },
   {
-   "id": "exam-style-questions",
-   "title": "Exam-style questions",
-   "stage": "developing",
-   "status": "",
-   "measure": "",
-   "updated": "2026-12-13",
-   "sections": [
-    {
-     "title": "Intention",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "Every tool that is ready for exams should offer real exam-style questions: a chain of parts with marks, a model answer, a mark scheme and a picture for each part. This playbook is where we say what that means across the site."
-      }
-     ]
-    },
-    {
-     "title": "Decisions and rules",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "An exam question is a chain of parts shown one at a time, printed as a paper and then a mark scheme.",
-        "Parts come from a shared library and are put together by recipes. Nobody writes a part inside a chain.",
-        "Every exam question is based on real past-paper questions, tagged in `specs/corpus/`.",
-        "A checker re-works every answer before a tool goes live.",
-        "Printing is by hand-picked questions only. There is no random worksheet of exam questions.",
-        "Every exam question page has one look on every screen size. A page does not tweak its own layout, type sizes or figure style.",
-        "Tools build the skills and the hard steps; exam questions link those skills together, with small adaptations, so we do not try to cover every way an exam could word a question."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Routines",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "p",
-       "s": "**Building exam questions for a tool** (a first draft: Harry to correct) 1. Tag the real past-paper questions in a corpus file for the tool. 2. Write the parts and recipes, and check the first questions by hand. 3. Add checks that re-work each answer, then look at it on a phone, tablet and laptop. 4. Add a go-live tick, remove `enabled: false`, and tell Harry where to see it."
-      }
-     ]
-    },
-    {
-     "title": "Where to read more",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "`docs/architecture/DECISION_SHELL_PLAN.md`",
-        "`specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`, `specs/linear-programming-exam-questions.md`"
-       ]
-      }
-     ]
-    },
-    {
-     "title": "For agents",
-     "level": 2,
-     "blocks": [
-      {
-       "t": "ul",
-       "items": [
-        "Network Flows has the full pattern (parts library, recipes, Explain and justify, two-figure questions).",
-        "Critical Path has 11 exam chains but is not yet on the parts and recipes pattern; its exam page is `/cpa-exam`, a thin page over those chains, meant to grow into a whole-paper tool.",
-        "Linear Programming: slice 1 is built (Formulate, Draw and solve, Minimise by simplex) on `/lp-exam`, hidden until Harry reviews it; slices 2 to 4 are planned. `specs/linear-programming-exam-questions.md` holds the plan, what was built and what comes next; it follows the current specification first.",
-        "**Open: one look for every exam page (decided as a goal 2026-12-13, to do after the branches are merged).** The exam pages were tweaked page by page, so phone, tablet and laptop differ and the pages differ from each other. The list of eleven differences to settle, and the shared files involved, is `specs/linear-programming-exam-questions.md`, \"What comes next\", sections 2 and 3. Its card in the Project plan is under this playbook's Actions.",
-        "Minimum Spanning Tree is live as skill practice only. Travelling Salesperson, Route Inspection and Mixed Strategies are dev-gated with no exam chains.",
-        "DecisionShell uses single-question practice and hand-selected basket printing only (2026-11-16).",
-        "After those: Dijkstra, Route Inspection extras, best lower bound over every vertex for TSP."
-       ]
-      },
-      {
-       "t": "p",
-       "s": "**From `decision-exam-questions.md`**"
-      },
-      {
-       "t": "p",
-       "s": "**Intention (older notes)** Exam-style questions are the shape every Decision tool should end up with. A question is an exam chain of parts (intro, marks, minutes, model answer, mark scheme, stepped working behind the (?), a picture per part) composed from a parts library and recipes, shown one part at a time and printed as paper then mark scheme. For the three Decision tools that are not live it is also the route to go-live."
-      },
-      {
-       "t": "p",
-       "s": "**Progress (older notes)**"
-      },
-      {
-       "t": "ul",
-       "items": [
-        "2026-11-16. DecisionShell now uses single-question practice and hand-selected basket printing only. Worksheet mode and random batch generation removed, including for Dimensional Analysis; saved exam chains retain their papers and mark schemes.",
-        "Decided 2026-10-26. Network Flows has the full pattern (parts library, recipes, Explain and justify, two-figure questions, Practice and Worksheet).",
-        "Critical Path Analysis has 11 exam chains but is not yet on the parts and recipes pattern.",
-        "Minimum Spanning Tree is live as skill practice only. Travelling Salesperson, Route Inspection and Mixed Strategies are dev-gated with no exam chains.",
-        "Paper questions are tagged as part chains in `specs/corpus/<tool>.md` and checked by a corpus test."
-       ]
-      },
-      {
-       "t": "p",
-       "s": "**Next steps (older notes)**"
-      },
-      {
-       "t": "ul",
-       "items": [
-        "Move CPA onto the parts library and recipes.",
-        "Exam chains for Minimum Spanning Tree, then Route Inspection and Travelling Salesperson (corpus tagged first).",
-        "Mixed Strategies: an answer check and review, then exam parts (decide whether game theory shares the recipes or only the exam view).",
-        "A go-live checklist per tool: exam chains, corpus, validators that re-derive each answer, phone / tablet / laptop check, then remove `enabled: false`.",
-        "After those: Dijkstra, Route Inspection extras, best lower bound over every vertex for TSP."
-       ]
-      },
-      {
-       "t": "p",
-       "s": "**Where to read more (older notes)** `docs/architecture/DECISION_SHELL_PLAN.md`, `specs/flow-parts-library.md`, `specs/flow-exam-questions.md`, `specs/cpa-exam-questions.md`."
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "further-discrete",
    "title": "Further Discrete",
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-05",
+   "updated": "2026-12-15",
    "sections": [
     {
      "title": "Intention",
@@ -1434,7 +1497,9 @@
         "Each tool teaches one skill with a single row of tabs and only its own options.",
         "Old links keep working: they are redirected to the right new tool.",
         "Questions are checked against an independent solver before a tool goes live.",
-        "Every tool is checked on phone, tablet and laptop."
+        "Every tool is checked on phone, tablet and laptop.",
+        "This card opens with **Chapters at a glance**: every chapter against Textbook, Exam Questions, Subtools, Exam tool, Topic page and Cards, as green dots (read-only). Tap a chapter to open its card, where its own row of dots is set. It is a part of the A-Level Further Maths playbook.",
+        "Read the textbook chapters before building a tool and the past papers before its exam questions; the record is in `specs/sources.md` (see the A-Level Further Maths playbook)."
        ]
       }
      ]
@@ -1445,7 +1510,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Building or changing a Decision tool follows the exam-style questions playbook, then the viewports routine."
+       "s": "Building or changing a Decision tool follows the A-Level Further Maths playbook, then the viewports routine."
       }
      ]
     },
@@ -1725,11 +1790,11 @@
       },
       {
        "t": "p",
-       "s": "**Next steps (older notes)** Rounding up after the merge (Harry asked for these to be noted, 2026-11-26): 1. **The exam side needs more work** (Harry). The exam page (`/cpa-exam`) is a thin page over the eleven existing chains; what to change is still to be decided. It is meant to grow into an exam-paper tool (a whole paper, mixed chains). See also `docs/playbooks/exam-style-questions.md`. 2. **The `resource-levelling` lesson deck is left unattached** (Harry's decision). Its data still names the old tool (`tool: critical-path`, `toolPath: /critical-path`), so Cascade Charts and Resources does not list it and its link goes through the redirect to Activity Networks (it names no tab), not to levelling. To attach it: change both fields to `cpa-charts` and `/cpa-charts` in `src/decks/data/resource-levelling.json` and in the shared copy (`npm run deck`). 3. **Dashboard Review notes** for the five tools (Activity Networks, Times Float and Critical Paths, Changes and Reasoning, Cascade Charts and Resources, Critical Path Exam Questions), through the dashboard notes API (`AGENTS.md`). 4. **Phone and tablet look** by eye: Changes and Reasoning and Cascade Charts and Resources on a phone; the exam page on a phone and a tablet. (The shell smoke check passes for all five.) 5. **Handoff block** \"split Critical Path Analysis into four skill tools\": delete once merged. Then delete this pathway file when items 1 to 4 are settled, with a summary in the Build Log (the Build Log block for the split is written)."
+       "s": "**Next steps (older notes)** Rounding up after the merge (Harry asked for these to be noted, 2026-11-26): 1. **The exam side needs more work** (Harry). The exam page (`/cpa-exam`) is a thin page over the eleven existing chains; what to change is still to be decided. It is meant to grow into an exam-paper tool (a whole paper, mixed chains). See also `docs/playbooks/a-level-further-maths.md`. 2. **The `resource-levelling` lesson deck is left unattached** (Harry's decision). Its data still names the old tool (`tool: critical-path`, `toolPath: /critical-path`), so Cascade Charts and Resources does not list it and its link goes through the redirect to Activity Networks (it names no tab), not to levelling. To attach it: change both fields to `cpa-charts` and `/cpa-charts` in `src/decks/data/resource-levelling.json` and in the shared copy (`npm run deck`). 3. **Dashboard Review notes** for the five tools (Activity Networks, Times Float and Critical Paths, Changes and Reasoning, Cascade Charts and Resources, Critical Path Exam Questions), through the dashboard notes API (`AGENTS.md`). 4. **Phone and tablet look** by eye: Changes and Reasoning and Cascade Charts and Resources on a phone; the exam page on a phone and a tablet. (The shell smoke check passes for all five.) 5. **Handoff block** \"split Critical Path Analysis into four skill tools\": delete once merged. Then delete this pathway file when items 1 to 4 are settled, with a summary in the Build Log (the Build Log block for the split is written)."
       },
       {
        "t": "p",
-       "s": "**Where to read more (older notes)** `src/shared/decision/CpaTool.tsx`, `cpaHomes.ts`, `cpaGenerate.ts`, `src/tools/Decision/decisionSpec.ts`; `docs/playbooks/further-discrete.md`; `docs/playbooks/exam-style-questions.md`; `docs/architecture/DECISION_SHELL_PLAN.md`."
+       "s": "**Where to read more (older notes)** `src/shared/decision/CpaTool.tsx`, `cpaHomes.ts`, `cpaGenerate.ts`, `src/tools/Decision/decisionSpec.ts`; `docs/playbooks/further-discrete.md`; `docs/playbooks/a-level-further-maths.md`; `docs/architecture/DECISION_SHELL_PLAN.md`."
       },
       {
        "t": "p",
@@ -1778,7 +1843,7 @@
         "\"Last start\" is still a selectable wording at levelling Level 3 (the shell cannot hide one choice by level); it asks for the time there.",
         "Print basket: questions can be saved and printed later, on this device or by link (`printBasket.ts`).",
         "Printing: question and answer sheets exist for the histogram and levelling tabs (one question per A4 page); several questions per sheet and squared-paper histograms are not built.",
-        "Later, via `docs/playbooks/exam-style-questions.md`: a CPA corpus file and levelling exam parts on the new engine (the exam-style chains still use the older levelling question; plan in the spec; not a priority)."
+        "Later, via `docs/playbooks/a-level-further-maths.md`: a CPA corpus file and levelling exam parts on the new engine (the exam-style chains still use the older levelling question; plan in the spec; not a priority)."
        ]
       },
       {
@@ -1795,7 +1860,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-05",
+   "updated": "2026-12-15",
    "sections": [
     {
      "title": "Intention",
@@ -1817,7 +1882,9 @@
         "One tool per chapter, with sub-tools for clusters of statements.",
         "Each chapter's tools stay behind Developing tools until the chapter is ready.",
         "Every answer is re-worked by a test before the tool goes live.",
-        "AS and A2 versions of a statement are kept apart."
+        "AS and A2 versions of a statement are kept apart.",
+        "This card opens with **Chapters at a glance**: every chapter against Textbook, Exam Questions, Subtools, Exam tool, Topic page and Cards, as green dots (read-only). Tap a chapter to open its card, where its own row of dots is set. It is a part of the A-Level Further Maths playbook.",
+        "Read the textbook chapters before building a tool and the past papers before its exam questions; the record is in `specs/sources.md` (see the A-Level Further Maths playbook)."
        ]
       }
      ]
@@ -1828,7 +1895,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Building a chapter follows the exam-style questions playbook, with flashcards added as a second step."
+       "s": "Building a chapter follows the A-Level Further Maths playbook, with flashcards added as a second step."
       }
      ]
     },
@@ -2242,7 +2309,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-05",
+   "updated": "2026-12-15",
    "sections": [
     {
      "title": "Intention",
@@ -2264,7 +2331,8 @@
         "Everything attaches to a card: a tool, sub-tool, deck, page or feature.",
         "A sub-tool is the lowest card. It has no sub-tree.",
         "A card has two lists: fixes (something is wrong) and progressions (something new or better).",
-        "Every playbook has exactly one card, which holds its fixes and progressions. A playbook that has a per-chapter checklist (a rollout) shows it inside that card.",
+        "Every playbook has exactly one card, which holds its fixes and progressions. Per-chapter progress (textbook, exam questions, subtools…) is a green-dot matrix on the Further Discrete and Further Mechanics cards, and each chapter card has its own row of dots.",
+        "The plan has three views, one at a time: **Structure** (the cards, all the way down to sub-tools, with no tasks or bars), **To-Do's** (a Tasks | Playbooks switch, everything closed to begin with, each row showing the open count beneath it; the cards that hold tasks, as the tree with thin vertical lines to show each level, a card's tasks labelled Fix or Progression under its name; barely any indenting) and **Playbooks** (the playbooks, with umbrellas opening to their parts).",
         "Now is the short list of what we are on this week.",
         "Playbooks hold the rules and routines; cards hold the work.",
         "Nothing is added to a playbook, task or routine without Harry asking or approving."
@@ -2693,12 +2761,12 @@
    ]
   },
   {
-   "id": "student-revision",
-   "title": "Student Revision",
+   "id": "studio-migration",
+   "title": "Studio migration",
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-05",
+   "updated": "2026-12-15",
    "sections": [
     {
      "title": "Intention",
@@ -2706,7 +2774,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Things a student uses on their own to revise: a roadmap through a section, a Topic on a Page, and flashcards. Each should tell the student what to do next."
+       "s": "Move every Decision and Mechanics tool onto the Studio design, one tool at a time, without losing anything the old page does."
       }
      ]
     },
@@ -2717,10 +2785,14 @@
       {
        "t": "ul",
        "items": [
-        "The student sees a short, calm page, never the full set of Question Options.",
-        "A roadmap does not store questions. It opens a real tool with the options already set.",
-        "Ticks are kept on the student's own device.",
-        "Flashcards have piles (Not yet, Got it) kept on the device."
+        "The Studio is the one design for Decision and Mechanics tools: a tool supplies content, the Studio decides how it looks.",
+        "A moved tool keeps its generator, working and Question Options exactly as they are; only the page around them changes.",
+        "The old page stays until Harry approves the cut-over. Until then the Studio page is for Developing-tools mode only.",
+        "Nothing the old page does may be lost: each feature is brought across, replaced, or marked as waiting on a tool.",
+        "Working is written one way for every tool; a tool never has its own sizes or colours.",
+        "A tool moves in a small batch with its tests, not all at once.",
+        "Minimum Spanning Tree, Travelling Salesperson and Route Inspection wait until Minimum Spanning Tree is reworked.",
+        "The top of this card lists every Decision and Mechanics tool with a green dot if it is on the Studio and a grey ring if it is still on the Shell."
        ]
       }
      ]
@@ -2731,7 +2803,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Adding a new roadmap: copy `src/roadmaps/linearProgramming.ts`, run the roadmap test, check it on a phone."
+       "s": "**Moving one tool** 1. Give the tool a Studio wrapper and export its props from the tool file. 2. Add it to the hub's Studio map so Developing-tools mode opens the Studio page. 3. Fold its working into key steps if it is long, and check what the old page offered (print, saved questions, sandbox) is still there or noted as waiting. 4. Check phone, tablet and laptop, then add the patch note."
       }
      ]
     },
@@ -2742,8 +2814,8 @@
       {
        "t": "ul",
        "items": [
-        "`docs/roadmaps/linear-programming.md`",
-        "`src/shared/roadmap/`, `src/tests/roadmap.test.ts`"
+        "`docs/architecture/DECISION_SHELL_PLAN.md` (Studio working layouts), `docs/GLOSSARY.md` section 7c",
+        "`docs/patch-notes/2026-12-13-studio-lab.md` (the plan the next session starts from)"
        ]
       }
      ]
@@ -2755,43 +2827,13 @@
       {
        "t": "ul",
        "items": [
-        "Roadmap page: `src/shared/roadmap/RoadmapPage.tsx`, single column in series with a rail, a Next pill and part collapse. Page `/lp-roadmap` (Developing tools).",
-        "Flashcards: `/further-maths-flashcards` (Work, Energy and Power; four decks, three piles)."
-       ]
-      },
-      {
-       "t": "p",
-       "s": "**From `student-roadmaps.md`**"
-      },
-      {
-       "t": "p",
-       "s": "**Intention (older notes)** A student-facing route through a whole section, one page per section, so a student always knows what to do next. The page is cosmetic: a nested list of parts, topics and steps with a tick on each step (kept on the device only), and each step opens a real tool with the Question Options already set. It does not store questions; it narrows the options so the tool guides the student through the section, and the heavy Question Options are kept off the student. Linear Programming is the first section; the shared page is meant to take any other (Algebra, Mechanics, and so on) from a data file alone."
-      },
-      {
-       "t": "p",
-       "s": "**Progress (older notes)**"
-      },
-      {
-       "t": "ul",
-       "items": [
-        "2026-12-04. Built the first version for Linear Programming at `/lp-roadmap` (Developing-tools mode only): shared code in `src/shared/roadmap/` (`model.ts` counting and storage, `RoadmapPage.tsx`), data in `src/roadmaps/linearProgramming.ts` (3 parts, 12 topics, 45 steps, decks as steps, textbook exercises as teacher notes), ticks in localStorage. `roadmap.test.ts` checks every step opens a real sub-tool, level and option and that the tool makes a question from it.",
-        "2026-12-04 (later). Redesigned as one column in series after Harry found the first layout overwhelming: steps run down a rail, the next step is marked and offered at the top, only the part the student is up to is open, topic detail is behind an (i). Not yet looked at in a browser at phone, tablet and laptop size, and Harry's view is that a lot of work is still to do on it: the content and the structure, not only the layout."
-       ]
-      },
-      {
-       "t": "p",
-       "s": "**Next steps (older notes)** To be agreed with Harry. Nothing is queued; this pathway holds the idea and what exists so far."
-      },
-      {
-       "t": "p",
-       "s": "**Where to read more (older notes)**"
-      },
-      {
-       "t": "ul",
-       "items": [
-        "`docs/roadmaps/linear-programming.md` (the stage table the Linear Programming data follows)",
-        "`src/shared/roadmap/`, `src/roadmaps/linearProgramming.ts`, `src/tests/roadmap.test.ts`",
-        "`docs/playbooks/further-discrete.md` (the tools the steps open)"
+        "**The list at the top of the card** reads `studioRows` in `src/projectPlan/catalogue.ts`; add a tool to its `onStudio` set when it gets a Studio page (alongside the hub's `STUDIO_PAGE` map). Nothing is stored in the plan.",
+        "**On the Studio now (Developing-tools mode):** Formulating, Graphical and Simplex Linear Programming; the Linear Programming exam page (`/studio-lab`); Work Done, Energy, Power and Elastic Strings. Hubs: the `STUDIO_PAGE` maps in `src/tools/Decision/DecisionOverview.tsx` and `src/tools/FurtherMechanics/FurtherMechanics.tsx`; a violet \"Studio\" tag marks each one.",
+        "**A wrapper** is about ten lines: `src/tools/TeacherTools/Studio<Tool>.tsx`, `export const <tool>Props` in the tool file, a registry entry with `enabled: false`, a `STUDIO_PAGE` line, and its own working fold if needed (`lpCondense.ts` is the model).",
+        "**Next, in this order:** Game theory (five tools; the pay-off matrix is the main picture, Dominance and Mixed have long working to fold); then Network Flows, Dimensional Analysis and the Critical Path tools (they need `canvasFooter`, `sandbox`, `chooser`, exam configs, A4 sheets and async generation); the diagram tools' building picture is still undecided.",
+        "**Shared gaps to close as tools need them:** `legend`, the matrix panel, `canvasFooter`, sandbox, `chooser`, \"Send to a deck\", stepping through saved questions in a lesson, Question Options and saved questions on the exam page. A parity checklist of every `DecisionShell` feature (with a test) would make \"lose nothing\" checkable; it is not written and is for Harry to approve as a card.",
+        "**To decide (Harry):** whether the Studio topic menu goes once every tool is on the Studio; the cut-over from `DecisionShell`.",
+        "Not part of this: the ToolShell restyle for the GCSE maths tools, which is being polished in place (`useRestyle`)."
        ]
       }
      ]

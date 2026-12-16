@@ -52,6 +52,39 @@ Everything below shows only while Developing-tools mode is on (`useRestyle()` in
 Agent: Claude Code
 Notes: branch claude/laughing-noether-u5xs8d. Changes are in `ToolShellCore.tsx`, `NarrowShellStudio.tsx`, `SubToolMenu.tsx`, `WorkedExampleSteps.tsx`, `WorkedExampleView.tsx`, `DifficultyToggle.tsx`, `PinButton.tsx`, `MenuDropdown.tsx`, `InfoModal.tsx`, `QOPopovers.tsx`, `WhiteboardView.tsx`, `useRestyle.ts`, `index.css`.
 
+## 2026-12-15 — A playbook for the move onto the Studio
+
+The migration of Decision and Mechanics tools to the Studio design now has its own playbook, Studio migration, and so its own card in the Project plan (kept out of the chapter matrix). It records the rules (a moved tool keeps its generator and options, the old page stays until Harry approves the cut-over, nothing the old page does is lost), the routine for moving one tool, what is on the Studio now, and what comes next (game theory, then flows, Dimensional Analysis and Critical Path).
+
+The playbook card opens with a list of every Decision and Mechanics tool with a green dot if it is on the Studio and a grey ring if it is still on the Shell (read from the code; 8 tools are on the Studio).
+
+**Still to do / next** — A parity checklist card is still Harry's call. No tasks were added. The planner was not updated.
+
+Agent: Claude Code
+Notes: Docs and plan only.
+
+## 2026-12-15 — Read the sources first: a rule and a table
+
+Decision and Mechanics tools are now built from the textbook chapters on their topic, and their exam questions from the past papers. The rule is in the Exam-style questions playbook (with a short routine), mirrored in Further Discrete, Further Mechanics and Building a tool, and `specs/sources.md` has a table of which topic has had which source read and where that is recorded. Each Decision and Mechanics chapter card in the Project plan now has two green dots, Textbook and Exam Questions (Dimensional Analysis is on chapter MA); they start on only where the repo shows the source was read (Textbook: DD, DF, MC; Exam Questions: DC, DE, MA). The Further Discrete and Further Mechanics cards now open with Chapters at a glance, a grid of every chapter against Textbook, Exam Questions, Subtools, Exam tool, Topic page, Cards and Roadmap (the same ticks the rollouts use). Minimum Spanning Tree, Travelling Salesperson, Route Inspection and Dimensional Analysis have no textbook recorded; the past-paper folders in Drive are still empty.
+
+**Still to do / next** — Harry to fill the gaps in the table (or supply the chapters); cards for any missing reads, if he wants them. The live project plan picks the new ticks up the next time it is opened in Developing-tools mode; the planner was not updated. DE's textbook is only named for the resource tools, so its tick is left off.
+
+Agent: Claude Code
+Notes: Docs only; no Build Log block written.
+
+## 2026-12-15 — Project plan: Structure, Tasks and Playbooks
+
+The plan's views are now three pills, one at a time. **Structure** is the cards all the way down to sub-tools, with no progress bars and no tasks. **Tasks** is the tree cut down to the cards that hold tasks, with a thin vertical line for each level instead of an indent; a card's tasks sit under its name (labelled Fix or Progression) before the cards below it, so a tool's tasks and its sub-tools sit side by side; the title opens the card and the chevron folds it; the search, the Fix / Progression / Waiting on Harry filters and Add task stay, and playbook cards with tasks appear under a Playbooks group. **Playbooks** is the playbook list, with A-Level Further Maths opening to Further Discrete and Further Mechanics. The old Site tab is now Structure. Nothing stored in the plan changed.
+
+**Later the same day** — the middle pill is now **To-Do's**, with a Tasks | Playbooks switch inside it. Everything starts closed, and each row shows the open tasks beneath it. The Structure tree uses the same thin vertical lines instead of indenting. No task was lost: all 24 real tasks are still in the plan; the old flat list had become a tree where completed tasks sit behind each card's Show completed.
+
+**Polish** — the Waiting on Harry marks are gone (badge, filter and menu item). The Fix / Progression colour pills are now a quiet grey label. The Tasks | Playbooks switch is a segmented control, the search has an icon, and the All / Fixes / Progressions filter is an underline tab row.
+
+**Still to do / next** — Harry to try it and say what is missing (weighting tasks, showing chapter progress in the tree, were discussed and not wanted). The planner was not updated.
+
+Agent: Claude Code
+Notes: Plan UI only.
+
 ## 2026-12-15 — Four teaching areas
 
 Tools, Decks, Worksheets and Representations now link to each other on desktop and phone. The active area is highlighted. Presentation and slide editing keep their existing controls.
@@ -81,6 +114,15 @@ The calculator opens Tools, Decks, Worksheets and Representations. The current p
 
 Agent: Codex
 Notes: Maths Tools — Build Log, local handoff for codex/lesson-integration. Planner and dashboard updates remain outstanding.
+
+## 2026-12-15 — One A-Level Further Maths playbook
+
+Exam-style questions and Student Revision are folded into a single umbrella playbook, **A-Level Further Maths**, because neither exists outside it. It holds the shared rules (read the sources first, exam questions, student revision) and lists its two parts. Further Discrete and Further Mechanics keep their own pages, each with its own Chapters at a glance; they sit under the umbrella in the Playbooks list (a fold that opens) and link back to it; Studio migration stays separate. Anything saved on the two old cards (fixes, progressions, links) moves onto the umbrella card the first time the plan loads; nothing else changes.
+
+**Still to do / next** — Evaluate how the site tree is used to track ideas (Harry's next ask). The planner was not updated.
+
+Agent: Claude Code
+Notes: Docs and plan only.
 
 ## 2026-12-14 — Triangle geometry
 

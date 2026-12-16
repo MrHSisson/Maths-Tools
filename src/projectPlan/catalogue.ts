@@ -24,6 +24,12 @@ const specChapters = [
   })),
 ];
 
+/** Which chapters have had their textbook chapters and past papers read and written up (specs/sources.md holds the detail; this only seeds the ticks, which Harry and Claude then edit on the card). */
+const sourcesRead: Record<string, { textbook?: boolean; exam?: boolean }> = {
+  DC: { exam: true }, DD: { textbook: true }, DE: { exam: true }, DF: { textbook: true },
+  MA: { exam: true }, MC: { textbook: true },
+};
+
 const chapterByTool = new Map<string, { id: string; hub: string }>();
 const chapterDeliverables = new Map<string, PlanNode[]>();
 const chapterNodes = specChapters.map(({ chapter, hub, tools, pairings, exam }) => {
@@ -32,9 +38,12 @@ const chapterNodes = specChapters.map(({ chapter, hub, tools, pairings, exam }) 
   const subtoolsReady = chapter.statements.length > 0 && chapter.statements.every(
     statement => pairings[statement.ref]?.some(ref => liveTools.has(ref.tool)),
   );
-  const makeDeliverable = (key: string, title: string, done = false) =>
-    ({ ...makeNode(`${id}:${key}`, id, title, "task"), done });
+  const makeDeliverable = (key: string, title: string, done = false, overview = "") =>
+    ({ ...makeNode(`${id}:${key}`, id, title, "task", overview), done });
+  const read = sourcesRead[chapter.id];
   chapterDeliverables.set(id, [
+    makeDeliverable("textbook", "Textbook", !!read?.textbook, "Ticked when the textbook chapters on this topic have been read and written up in the repo (the corpus of question shapes and the brief). Where each source is and what came from it: specs/sources.md."),
+    makeDeliverable("exam-questions", "Exam Questions", !!read?.exam, "Ticked when the past-paper questions on this topic have been read and tagged in the repo. Where each source is and what came from it: specs/sources.md."),
     makeDeliverable("flashcards", "Flashcards", tools.includes("further-maths-flashcards") && liveTools.has("further-maths-flashcards")),
     makeDeliverable("topic-page", "Topic on a Page"),
     makeDeliverable("exam", "Exam Question Generator", !!exam && liveTools.has(exam.ref.tool)),
@@ -46,34 +55,51 @@ const chapterNodes = specChapters.map(({ chapter, hub, tools, pairings, exam }) 
 
 const deliverableNodes = [...chapterDeliverables.values()].flat();
 
-/** Work that has to be done for every chapter (all the flashcards, all the roadmaps…). It is a pathway, not a task, so the Pathways tab lists it and the tree does not. */
-const hubTitles: Record<string, string> = { "decision-overview": "Decision Maths", "further-mechanics": "Further Mechanics" };
-export const rollouts = [
-  { key: "flashcards", title: "Flashcards" },
-  { key: "topic-page", title: "Topic on a Page" },
-  { key: "exam", title: "Exam Question Generator" },
-  { key: "subtools", title: "Subtools" },
-  { key: "roadmap", title: "Student Roadmap" },
-].map(kind => ({
-  ...kind,
-  groups: Object.entries(hubTitles).map(([hub, title]) => ({
-    hub, title,
-    entries: specChapters.filter(item => item.hub === hub).map(item => ({ id: `spec:${item.chapter.id}:${kind.key}`, chapter: `${item.chapter.id} · ${item.chapter.name}` })),
-  })),
-}));
-/** Which playbook card holds each rollout (and, for Subtools, only that playbook's own hub). */
-const rolloutOwners: Record<string, { playbook: string; hub?: string }[]> = {
-  flashcards: [{ playbook: "student-revision" }],
-  "topic-page": [{ playbook: "student-revision" }],
-  roadmap: [{ playbook: "student-revision" }],
-  exam: [{ playbook: "exam-style-questions" }],
-  subtools: [{ playbook: "further-discrete", hub: "decision-overview" }, { playbook: "further-mechanics", hub: "further-mechanics" }],
-};
+/** What every chapter is tracked on, in the order the matrix shows it. `hidden` keeps the tick in the plan but off every screen (the student roadmaps are on hold). The first two are about reading sources, the rest about what is built. */
+export const deliverables = [
+  { key: "textbook", title: "Textbook", short: "Textbook" },
+  { key: "exam-questions", title: "Exam Questions", short: "Exam Qs" },
+  { key: "subtools", title: "Subtools", short: "Subtools" },
+  { key: "exam", title: "Exam Question Generator", short: "Exam tool" },
+  { key: "topic-page", title: "Topic on a Page", short: "Topic page" },
+  { key: "flashcards", title: "Flashcards", short: "Cards" },
+  { key: "roadmap", title: "Student Roadmap", short: "Roadmap", hidden: true },
+];
+const shownDeliverables = deliverables.filter(item => !item.hidden);
+/** How many of the shown columns are about reading sources (the rest are about what is built). */
+export const READ_COLUMNS = 2;
 
-/** The rollouts a playbook's card carries, each limited to the hubs that playbook owns. */
-export function rolloutsFor(playbook: string) {
-  return rollouts.flatMap(rollout => (rolloutOwners[rollout.key] ?? []).filter(owner => owner.playbook === playbook)
-    .map(owner => ({ ...rollout, groups: rollout.groups.filter(group => !owner.hub || group.hub === owner.hub) })));
+/** The chapter matrix of a hub (Decision or Mechanics): one row per chapter, one column per shown deliverable. */
+export function chapterMatrix(hubs: string[]) {
+  const rows = specChapters.filter(item => hubs.includes(item.hub)).map(item => ({
+    id: `spec:${item.chapter.id}`, hub: item.hub, chapter: `${item.chapter.id} · ${item.chapter.name}`,
+    cells: shownDeliverables.map(column => ({ key: column.key, id: `spec:${item.chapter.id}:${column.key}` })),
+  }));
+  return { columns: shownDeliverables, rows };
+}
+/** Which hub's matrix a playbook card shows. */
+export const matrixHubs: Record<string, string[]> = { "further-discrete": ["decision-overview"], "further-mechanics": ["further-mechanics"] };
+/** A playbook that is a part of another: the Playbooks list shows it under its parent. */
+export const playbookParents: Record<string, string> = { "further-discrete": "a-level-further-maths", "further-mechanics": "a-level-further-maths" };
+/** Playbooks folded into another; their cards and everything on them move to it (once). */
+const retiredPlaybooks: Record<string, string> = { "exam-style-questions": "a-level-further-maths", "student-revision": "a-level-further-maths" };
+
+/** Tools that are on the Studio rather than the old Shell (the `STUDIO_PAGE` maps in DecisionOverview.tsx and FurtherMechanics.tsx): keep it in step when a tool moves. */
+const onStudio = new Set(["lp-formulate", "lp-graphical", "lp-simplex", "lp-exam", "work-done", "energy", "power", "elastic-strings"]);
+export const hubTitles: Record<string, string> = { "decision-overview": "Decision Maths", "further-mechanics": "Further Mechanics" };
+const toolNames = new Map(toolRoutes.map(tool => [tool.id, tool.name]));
+/** Every Decision and Mechanics tool, and whether it is on the Studio (a green dot) or still on the Shell. */
+export const studioRows = [
+  ...DECISION_CHAPTERS.flatMap(chapter => chapter.toolIds.map(id => ({ id, hub: "decision-overview" }))),
+  { id: "lp-exam", hub: "decision-overview" },
+  ...Object.values(MECHANICS_TOOLS).flat().map(id => ({ id, hub: "further-mechanics" })),
+].filter((row, i, all) => routesById.has(row.id) && all.findIndex(other => other.id === row.id) === i)
+  .map(row => ({ ...row, name: toolNames.get(row.id) ?? row.id, hubTitle: hubTitles[row.hub] ?? row.hub, studio: onStudio.has(row.id) }));
+
+/** A chapter card's own row of dots. */
+export function cardDots(id: string): { title: string; note: string; cells: { id: string; title: string; short: string }[] } | null {
+  if (!/^spec:[DM][A-G]$/.test(id)) return null;
+  return { title: "Progress", note: "Textbook and Exam Qs: read and written up in the repo (see specs/sources.md). The rest: built and live.", cells: shownDeliverables.map(column => ({ ...column, id: `${id}:${column.key}` })) };
 }
 
 export const chapterDeliverableIds = new Set(deliverableNodes.map(node => node.id));
@@ -145,9 +171,9 @@ function playbookCard(book: typeof playbookBooks[number]): PlanNode[] {
 /** The old pathway cards, and the playbook card each moves into. Their tasks become progressions on the playbook card; a branch under one becomes a task. */
 const legacyPathways: Record<string, string> = {
   "project:decks": "decks",
-  "project:phase-2-student-revision": "student-revision",
-  "project:phase-2-student-revision:account": "student-revision",
-  "admin-import:decision-exams": "exam-style-questions",
+  "project:phase-2-student-revision": "a-level-further-maths",
+  "project:phase-2-student-revision:account": "a-level-further-maths",
+  "admin-import:decision-exams": "a-level-further-maths",
   "admin-import:practice-depth": "depth",
   "admin-import:worked-examples": "worked-solutions-and-techniques",
   "admin-import:calibration": "smart-progressor",
@@ -229,7 +255,13 @@ export function withCatalogue(plan: ProjectPlan): ProjectPlan {
   const playbooks = playbookBooks.flatMap(book => ids.has(playbookNodeId(book.id)) ? [] : playbookCard(book));
   const added = [...playbooks, ...initialNodes.filter(node => !ids.has(node.id)), ...subtools];
   const rolled = rollLegacyPathways([...nodes, ...added]);
-  const live = new Set(rolled.map(node => node.id));
-  const tidy = rolled.map(node => node.needs.some(id => !live.has(id) && id in legacyPathways) ? { ...node, needs: node.needs.filter(id => !(id in legacyPathways)) } : node);
+  const retired = new Map(Object.entries(retiredPlaybooks).map(([from, to]) => [playbookNodeId(from), playbookNodeId(to)]));
+  const merged = rolled.filter(node => !retired.has(node.id)).map(node => {
+    const parent = node.parent !== null ? retired.get(node.parent) : undefined;
+    const needs = node.needs.map(id => retired.get(id) ?? id);
+    return parent || needs.some((id, i) => id !== node.needs[i]) ? { ...node, parent: parent ?? node.parent, needs: [...new Set(needs)] } : node;
+  });
+  const live = new Set(merged.map(node => node.id));
+  const tidy = merged.map(node => node.needs.some(id => !live.has(id) && id in legacyPathways) ? { ...node, needs: node.needs.filter(id => !(id in legacyPathways)) } : node);
   return { ...plan, nodes: tidy };
 }

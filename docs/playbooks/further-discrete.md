@@ -1,6 +1,6 @@
 # Further Discrete
 - **Stage:** developing
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-15
 
 ## Intention
 The A-Level Decision Maths tools (linear programming, critical path, resource levelling and the rest) should feel like one set: same layout, same options, same way into exam questions.
@@ -10,9 +10,11 @@ The A-Level Decision Maths tools (linear programming, critical path, resource le
 - Old links keep working: they are redirected to the right new tool.
 - Questions are checked against an independent solver before a tool goes live.
 - Every tool is checked on phone, tablet and laptop.
+- This card opens with **Chapters at a glance**: every chapter against Textbook, Exam Questions, Subtools, Exam tool, Topic page and Cards, as green dots (read-only). Tap a chapter to open its card, where its own row of dots is set. It is a part of the A-Level Further Maths playbook.
+- Read the textbook chapters before building a tool and the past papers before its exam questions; the record is in `specs/sources.md` (see the A-Level Further Maths playbook).
 
 ## Routines
-Building or changing a Decision tool follows the exam-style questions playbook, then the viewports routine.
+Building or changing a Decision tool follows the A-Level Further Maths playbook, then the viewports routine.
 
 ## Where to read more
 - `docs/architecture/DECISION_SHELL_PLAN.md`
@@ -134,14 +136,14 @@ Decided with Harry (2026-11-26): the shared generators and solver stay as they a
 
 **Next steps (older notes)**
 Rounding up after the merge (Harry asked for these to be noted, 2026-11-26):
-1. **The exam side needs more work** (Harry). The exam page (`/cpa-exam`) is a thin page over the eleven existing chains; what to change is still to be decided. It is meant to grow into an exam-paper tool (a whole paper, mixed chains). See also `docs/playbooks/exam-style-questions.md`.
+1. **The exam side needs more work** (Harry). The exam page (`/cpa-exam`) is a thin page over the eleven existing chains; what to change is still to be decided. It is meant to grow into an exam-paper tool (a whole paper, mixed chains). See also `docs/playbooks/a-level-further-maths.md`.
 2. **The `resource-levelling` lesson deck is left unattached** (Harry's decision). Its data still names the old tool (`tool: critical-path`, `toolPath: /critical-path`), so Cascade Charts and Resources does not list it and its link goes through the redirect to Activity Networks (it names no tab), not to levelling. To attach it: change both fields to `cpa-charts` and `/cpa-charts` in `src/decks/data/resource-levelling.json` and in the shared copy (`npm run deck`).
 3. **Dashboard Review notes** for the five tools (Activity Networks, Times Float and Critical Paths, Changes and Reasoning, Cascade Charts and Resources, Critical Path Exam Questions), through the dashboard notes API (`AGENTS.md`).
 4. **Phone and tablet look** by eye: Changes and Reasoning and Cascade Charts and Resources on a phone; the exam page on a phone and a tablet. (The shell smoke check passes for all five.)
 5. **Handoff block** "split Critical Path Analysis into four skill tools": delete once merged. Then delete this pathway file when items 1 to 4 are settled, with a summary in the Build Log (the Build Log block for the split is written).
 
 **Where to read more (older notes)**
-`src/shared/decision/CpaTool.tsx`, `cpaHomes.ts`, `cpaGenerate.ts`, `src/tools/Decision/decisionSpec.ts`; `docs/playbooks/further-discrete.md`; `docs/playbooks/exam-style-questions.md`; `docs/architecture/DECISION_SHELL_PLAN.md`.
+`src/shared/decision/CpaTool.tsx`, `cpaHomes.ts`, `cpaGenerate.ts`, `src/tools/Decision/decisionSpec.ts`; `docs/playbooks/further-discrete.md`; `docs/playbooks/a-level-further-maths.md`; `docs/architecture/DECISION_SHELL_PLAN.md`.
 
 **From `resource-levelling.md`**
 
@@ -170,7 +172,7 @@ Rework the A-Level **Resource histogram** and **Resource levelling** tabs of the
 - "Last start" is still a selectable wording at levelling Level 3 (the shell cannot hide one choice by level); it asks for the time there.
 - Print basket: questions can be saved and printed later, on this device or by link (`printBasket.ts`).
 - Printing: question and answer sheets exist for the histogram and levelling tabs (one question per A4 page); several questions per sheet and squared-paper histograms are not built.
-- Later, via `docs/playbooks/exam-style-questions.md`: a CPA corpus file and levelling exam parts on the new engine (the exam-style chains still use the older levelling question; plan in the spec; not a priority).
+- Later, via `docs/playbooks/a-level-further-maths.md`: a CPA corpus file and levelling exam parts on the new engine (the exam-style chains still use the older levelling question; plan in the spec; not a priority).
 
 **Where to read more (older notes)**
 `specs/resource-levelling.md` (start with "As built"), `specs/cpa-skill-tools.md`, `specs/exam/critical-path-analysis.md`, `src/shared/decision/cpa.ts` (`levelMethod`, `cutSearch`), `src/shared/decision/cpaSolve.ts` (`solveLevelMethod`, `solveHistogramCut`), `src/shared/decision/CpaTool.tsx`, `src/tests/levellingMethod.test.ts`.
