@@ -58,3 +58,6 @@ Parts: working steps, working canvas, developing picture, static diagram, pictur
 
 ## Two pictures at a step
 Network + matrix (`PicturePair`, `parts` on the working): the phone swipes between them as snap pages (PanelStrip); the laptop keeps the network large in the Picture card and puts the matrix at the top of the Working card, where a static diagram sits, with the steps below and a tap to swap. Decided with Harry after trying large-and-small placements (above, corner, side column) on the phone and laptop. Not built yet: the picture a step is about turning to the front by itself. Planned arrangements by number of pictures stay: Together, Paged.
+
+## Working form: steps or canvas
+Decided with Harry: a phone opens the working as a written canvas, a laptop as numbered steps, and a switch in the working's header flips either (`?form=steps|canvas` fixes it, for the layouts page). Steps = numbered cards (a named action with its working beneath); on a laptop a graph or mechanics card carries its maths lines through `StepCascade`'s `body`. Canvas = one continuous page of written working (PhoneWorking, open). Still to do: rework the canvas (a thin rule, the current line kept in view), and the prompt-beside-working layout for "Working only".

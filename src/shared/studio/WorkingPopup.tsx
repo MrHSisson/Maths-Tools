@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronDown, FileText, Maximize2, X } from "lucide-react";
+import { AlignLeft, ChevronDown, FileText, ListOrdered, Maximize2, X } from "lucide-react";
 import type { DecisionProblem, SolveStep } from "../decision/types";
 import { InlineMath } from "../components/MathRenderer";
 import { useLayoutMode, usePhoneDevice } from "../layoutMode";
@@ -15,6 +15,7 @@ import QuestionText from "../decision/QuestionText";
 import { GxGraphOnly } from "../decision/GxWorking";
 import { MechPinned, buildChosen } from "../mechanics/MechWorking";
 import PhoneWorking from "./PhoneWorking";
+import StepContent from "./StepContent";
 import { BigPicture, SmallPicture, type PicturePart } from "./PicturePair";
 
 const useNarrowWindow = (): boolean => {
@@ -51,6 +52,9 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
   const layoutPhone = useLayoutMode().phone, phoneDevice = usePhoneDevice(), narrow = useNarrowWindow(), phone = layoutPhone || phoneDevice || narrow;   // the real window width wins over "View as": the split cannot fit in under 641px   // a phone held sideways is still a phone
   const [at, setAt] = useState(() => Math.max(0, Number(new URLSearchParams(window.location.search).get("wstep")) || 0));   // wstep=N opens part-way through (the layouts page)
   const [bigKey, setBigKey] = useState("");   // which of two pictures is the large one (the first, until one is tapped)
+  // the working's form: numbered steps (a laptop's default) or one written canvas (a phone's); a switch in the header flips it, ?form=steps|canvas fixes it for the layouts page
+  const formParam = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("form");
+  const [form, setForm] = useState<"steps" | "canvas">(formParam === "steps" || formParam === "canvas" ? formParam : phone ? "canvas" : "steps");
   const [qPop, setQPop] = useState(false);
   const [picPop, setPicPop] = useState(false);   // a static picture, large, on request   // laptop: the question on request, as a pop-up over the working
   const [qOpen, setQOpen] = useState(!phone);   // the question is always whole: open at full width on a laptop, folded to one line on a phone until asked for
@@ -85,7 +89,8 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
   // a graph or a mechanics diagram holds its maths in written rows beside the picture (the open page); a network, flow or critical path picture is only reasons, so those are the numbered steps
   const pair = !phone && figStep && parts ? parts(figStep) : null;   // a network and its matrix: a large picture and a small one that swap
   const pairBig = pair ? (pair.find((x) => x.key === bigKey) ?? pair[0]) : null, pairSmall = pair && pairBig ? pair.find((x) => x !== pairBig) ?? null : null;
-  const rowsDiagram = diagram && !!(problem.gx || (mech?.scene && !mechStatic));
+  const rowsTool = diagram && !!(problem.gx || (mech?.scene && !mechStatic));   // graph and mechanics working carries its maths lines in rows
+  const canvasForm = form === "canvas";
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="relative flex w-full flex-col bg-white sm:h-[96vh] sm:max-w-none sm:rounded-2xl sm:shadow-2xl [&_.step-badge]:!hidden" style={{ "--new-ink": "#0f172a" } as CSSProperties}>
@@ -99,12 +104,13 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
           )}
           {!phone && <button onClick={() => (onShowQuestion ? onShowQuestion() : setQPop(true))} className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"><FileText size={14} /> Question</button>}
           {toggle && <button onClick={toggle.onToggle} className="text-xs font-semibold text-indigo-700 hover:underline">{toggle.every ? "Key steps" : "Every step"}</button>}
+          <button onClick={() => setForm((f) => (f === "steps" ? "canvas" : "steps"))} aria-label={canvasForm ? "Show the working as numbered steps" : "Show the working as a canvas"} title={canvasForm ? "Numbered steps" : "Written canvas"} className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50">{canvasForm ? <ListOrdered size={14} /> : <AlignLeft size={14} />}{!phone && (canvasForm ? "Steps" : "Canvas")}</button>
           <button onClick={onClose} aria-label="Close the working" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={20} /></button>
         </div>
         {phone && qOpen && <div className="max-h-[38vh] overflow-y-auto border-b border-slate-100 px-4 py-2.5"><QuestionText prompt={prompt} size="text-[13px] sm:text-sm" compact flat /></div>}
         {phone ? (
           /* phone: no split; the graph (if any) is pinned and the steps come down the page like written working, every step so far open at reading size */
-          <PhoneWorking problem={problem} shown={shown} parts={parts} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} open />
+          <PhoneWorking problem={problem} shown={shown} parts={parts} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} open={canvasForm} />
         ) : (
           <div className="flex min-h-0 flex-1 flex-col gap-3 bg-slate-100/70 p-3 lg:flex-row">
             {figStep && (diagram
@@ -124,7 +130,7 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
             <div className={`flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm ${diagram ? "" : "lg:w-[42%] lg:flex-none"}`}>
               <div className="shrink-0 border-b border-slate-100 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Working</div>
               {/* two patterns: a picture beside the page (the page is both the maths and the reasons), or a canvas that holds the working with only the reasons beside it */}
-              {rowsDiagram
+              {canvasForm
                 ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} open scale={1} />
                 : <div className="flex min-h-0 flex-1 flex-col">
                   {pairSmall && <div className="shrink-0 border-b border-slate-100 px-3 py-3"><SmallPicture part={pairSmall} onSwap={() => setBigKey(pairSmall.key)} className="h-[34vh] max-h-[300px] min-h-[150px] w-full" /></div>}
@@ -134,7 +140,7 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
                       <span className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-slate-500 opacity-70 group-hover:opacity-100"><Maximize2 size={14} /></span>
                     </button>)}
                   <div className="relative min-h-0 flex-1"><div className="absolute inset-0">
-                    <StepCascade steps={steps} idx={step} answer={model && reach >= steps.length ? model.join("\n") : null} all={false} />
+                    <StepCascade steps={steps} idx={step} answer={model && reach >= steps.length ? model.join("\n") : null} all={false} body={rowsTool ? (st, i, now) => <StepContent st={st} size="small" fresh={now && i === step} /> : undefined} />
                   </div></div></div>}
             </div>
           </div>

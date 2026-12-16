@@ -42,6 +42,13 @@ Keep the split even when a session only touches one.
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc. Checked headless at 1366 px wide only.
 
+## 2026-12-16 — Studio: steps or canvas, by device, with a switch
+
+The working opens as a written canvas on a phone and as numbered steps on a laptop, and a switch in its header flips either one on any page. The laptop's numbered steps now carry the maths lines of graph and mechanics working inside each card, so every tool can show as steps. The layouts page is cut down to the layouts in use (picture + working with a developing picture, static diagram, graph, pages or two pictures, and working only), with a Steps / Canvas selector.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Decided with Harry: phone defaults to canvas, laptop to steps. ?form=steps|canvas fixes it for the layouts page.
+
 ## 2026-12-16 — Studio: two pictures swipe on the phone
 
 On a phone, a network and its matrix are now two pages to swipe between, each at full size, in the same way as the game pictures. The large-and-small trials (small one above, small one in the corner) are removed, because the small picture was hard to read or covered the diagram. The laptop keeps the network large with the matrix over the steps.
