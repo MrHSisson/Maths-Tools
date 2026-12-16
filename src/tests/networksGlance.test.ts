@@ -35,3 +35,11 @@ it("keeps the three summaries and their expandable guides together without jump 
     expect(article.indexOf("db-result")).toBeLessThan(article.indexOf("</button>"));
   });
 });
+
+it("defines the vocabulary and distinguishes a direct arc from a shortest journey", () => {
+  const page = renderToStaticMarkup(createElement(NetworksGlance));
+  expect(page.match(/<dt>/g)?.length).toBeGreaterThanOrEqual(20);
+  for (const term of ["Trail", "Walk", "Hamiltonian cycle", "Tour", "Weight matrix"]) expect(page).toContain(`<dt>${term}</dt>`);
+  expect(page).toContain("The direct arc still weighs 7 km");
+  expect(page).toContain("this attempt gives no bound");
+});
