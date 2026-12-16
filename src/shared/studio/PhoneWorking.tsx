@@ -7,8 +7,6 @@ import { GxGraphOnly } from "../decision/GxWorking";
 import { MechPinned, buildChosen } from "../mechanics/MechWorking";
 import { InlineMath } from "../components/MathRenderer";
 import { ExpandButton } from "./Expandable";
-import PanelStrip from "./PanelStrip";
-import MixedGraph from "../decision/representations/MixedGraph";
 
 // The working on a phone: no split and no big canvas. The graph (when there is one) stays pinned at a modest size at the top; below it the steps come down the page in small
 // type. By default each finished step folds to one line (tap to open it again) so only the step you are on is open, with the lines it adds in blue.
@@ -27,15 +25,6 @@ export default function PhoneWorking({ problem, steps, idx, answer, shown, pinGr
   const mech = problem.mech && buildChosen(problem.mech) ? { ...problem.mech, display: "build" as const } : problem.mech;   // a blurred diagram the teacher chose to Build keeps building
   // a network, a flow, a pay-off table or a critical-path picture that develops with the working (the graph and mechanics diagrams have their own pins above)
   const developing = !problem.gx && !problem.mech?.scene && !!(problem.network || problem.flow || problem.cpa || problem.game || steps.some((x) => x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0));
-  // a game solved from its lines: the pay-off table and the graph are two pages (the graph is the page that is open while it is being drawn), so neither is pushed out of view
-  const pic = (st: SolveStep): ReactNode => {
-    const gv = st.gameView;
-    if (!gv?.graph || !shown) return shown?.(st) ?? null;
-    return <PanelStrip active="graph" activeToken={`${st.phase}|${st.caption}`} panels={[
-      { key: "table", title: "Pay-off table", body: <div className="relative h-full w-full">{shown({ ...st, gameView: { ...gv, graph: undefined } })}</div> },
-      { key: "graph", title: "Graph", body: <div className="h-full w-full [&_svg]:h-full [&_svg]:max-h-full [&_svg]:w-full"><MixedGraph g={gv.graph} /></div> },
-    ]} />;
-  };
   const size: StepSize = allOpen ? "page" : roomy ? "roomy" : "small";
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -44,8 +33,8 @@ export default function PhoneWorking({ problem, steps, idx, answer, shown, pinGr
       )}
       {developing && shown && pinGraph && cur && (
         <div className="relative shrink-0 border-b border-slate-100 bg-slate-50/60" data-developing-picture="">
-          <div className="relative h-[40vh] min-h-[230px] overflow-auto p-1"><div className="relative h-full min-w-[340px]">{pic(cur)}</div></div>
-          <ExpandButton render={() => pic(cur)} />
+          <div className="relative h-[40vh] min-h-[230px] overflow-auto p-1"><div className="relative h-full min-w-[340px]">{shown(cur)}</div></div>
+          <ExpandButton render={() => shown(cur)} />
         </div>
       )}
       {mech?.scene && mech.display !== "hidden" && pinGraph && (
