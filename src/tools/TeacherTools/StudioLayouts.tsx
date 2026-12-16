@@ -29,7 +29,8 @@ function Seg({ label, value, onPick, options }: { label: string; value: string; 
   );
 }
 
-export default function StudioLayouts() {
+/** the guide itself (the switches and the real page): the layouts page wraps it, and the Project plan shows it under Features */
+export function LayoutGuide() {
   const [count, setCount] = useState<Count>("one");
   const [mobile, setMobile] = useState(false);
   const [form, setForm] = useState("");    // the working's form: each device's own default (canvas on a phone, steps on a laptop), or fixed
@@ -48,25 +49,32 @@ export default function StudioLayouts() {
   const src = `${ex.url}&working=1&wstep=${ex.step}${form ? `&form=${form}` : ""}${!mobile && split ? `&split=${split}` : ""}`;
 
   return (
+    <div>
+      <div className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <Seg label="Pictures" value={count} onPick={(v) => setCount(v as Count)} options={[["none", "None"], ["one", "One"], ["two", "Two"]]} />
+        <Seg label="Device" value={mobile ? "m" : "d"} onPick={(v) => setMobile(v === "m")} options={[["d", "Laptop"], ["m", "Phone"]]} />
+        <Seg label="Working" value={form} onPick={setForm} options={[["", "Default"], ["steps", "Steps"], ["canvas", "Canvas"]]} />
+        {!mobile && <Seg label="Split" value={split} onPick={setSplit} options={[["", "Default"], ["23", "2:3"], ["11", "1:1"], ["32", "3:2"], ["21", "2:1"]]} />}
+      </div>
+      <p className="mt-3 text-sm text-slate-500">{ex.note} <a href={src} target="_blank" rel="noreferrer" className="text-indigo-600 hover:underline">Open {ex.page}</a></p>
+
+      <div ref={box} className="mt-4 flex justify-center">
+        <div style={{ width: size.w * scale, height: size.h * scale }} className={`overflow-hidden border border-slate-300 bg-white shadow-card ${mobile ? "rounded-[28px] border-2" : "rounded-2xl"}`}>
+          <iframe key={src} src={src} title="Studio layout" style={{ width: size.w, height: size.h, border: 0, transform: `scale(${scale})`, transformOrigin: "0 0" }} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function StudioLayouts() {
+  return (
     <div className="min-h-screen bg-[#f8f9fb] p-4 text-slate-900 sm:p-8">
       <div className="mx-auto max-w-6xl">
         <a href="/" className="text-sm text-slate-500 hover:text-slate-800">← Home</a>
         <h1 className="mt-2 text-3xl font-semibold">Studio layout guide</h1>
         <p className="mt-1 text-sm text-slate-500">How every Decision and Mechanics tool shows its working. The real Studio page, at a real laptop or phone width.</p>
-
-        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Seg label="Pictures" value={count} onPick={(v) => setCount(v as Count)} options={[["none", "None"], ["one", "One"], ["two", "Two"]]} />
-          <Seg label="Device" value={mobile ? "m" : "d"} onPick={(v) => setMobile(v === "m")} options={[["d", "Laptop"], ["m", "Phone"]]} />
-          <Seg label="Working" value={form} onPick={setForm} options={[["", "Default"], ["steps", "Steps"], ["canvas", "Canvas"]]} />
-          {!mobile && <Seg label="Split" value={split} onPick={setSplit} options={[["", "Default"], ["23", "2:3"], ["11", "1:1"], ["32", "3:2"], ["21", "2:1"]]} />}
-        </div>
-        <p className="mt-3 text-sm text-slate-500">{ex.note} <a href={src} target="_blank" rel="noreferrer" className="text-indigo-600 hover:underline">Open {ex.page}</a></p>
-
-        <div ref={box} className="mt-4 flex justify-center">
-          <div style={{ width: size.w * scale, height: size.h * scale }} className={`overflow-hidden border border-slate-300 bg-white shadow-card ${mobile ? "rounded-[28px] border-2" : "rounded-2xl"}`}>
-            <iframe key={src} src={src} title="Studio layout" style={{ width: size.w, height: size.h, border: 0, transform: `scale(${scale})`, transformOrigin: "0 0" }} />
-          </div>
-        </div>
+        <LayoutGuide />
       </div>
     </div>
   );
