@@ -131,6 +131,7 @@ export default function NetworkView({ network, drawingNetwork, step, directed = 
                 markerEnd={directed ? "url(#dm-arrow)" : undefined}
                 style={{ transition: "stroke 220ms, stroke-width 220ms" }}
               />}
+              {road && step?.copies?.includes(e.id) && <path d={road.copy} fill="none" stroke="#7c3aed" strokeWidth={2.5} strokeDasharray="7 4" />}
               {showWeights && (
                 <g onClick={onWeightClick ? () => onWeightClick(e.id) : undefined} onPointerDown={onWeightClick ? (ev) => ev.stopPropagation() : undefined} style={{ cursor: onWeightClick ? "pointer" : undefined }}>
                   {!road && <rect x={mx - Math.max(13, String(e.weight).length * 5)} y={my - 12} width={Math.max(26, String(e.weight).length * 10)} height={22} rx={5} fill="#ffffff" stroke={onWeightClick ? "#93c5fd" : "#e2e8f0"} strokeWidth={1} />}

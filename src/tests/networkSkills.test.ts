@@ -38,3 +38,23 @@ it("DB2 optimises restricted trees against independent Prim with a discounted co
     expect(__problem.solve(tree).length).toBeGreaterThan(1);
   }
 });
+
+it("DB3 traces every road and minimises over allowed finishes",async()=>{
+  const {traversal,endpoints}=await import("../shared/decision/routeInspectionSkills");
+  const {referenceRoute}=await import("../shared/decision/validate");
+  const {oddVertices}=await import("../shared/decision/routeInspection");
+  for(const level of [1,2,3] as const)for(let seed=1;seed<=12;seed++){
+    for(const p of generateFromSeed(seed,()=>({items:[traversal(level),endpoints(level,false),endpoints(level,true)]})).items){
+      const net=p.network!;
+      const last=solveLesson(p).slice(-1)[0];
+      const walk=last.route!;
+      const edges=walk.slice(1).map((v,i)=>net.edges.find(e=>e.id===[walk[i],v].sort().join(""))!);
+      expect(new Set(edges).size).toBe(net.edges.length);
+      expect(edges.reduce((t,e)=>t+e.weight,0)).toBe(last.runningTotal);
+      expect(walk[walk.length-1]).toBe(p.route?.end??walk[0]);
+      expect(referenceRoute(net,p.route as {start:string;end:string}|undefined).length).toBe(last.runningTotal);
+      if(p.prompt.includes("choose the best"))for(const end of oddVertices(net).filter(v=>v!==walk[0]))
+        expect(referenceRoute(net,{start:walk[0],end}).length).toBeGreaterThanOrEqual(last.runningTotal!);
+    }
+  }
+});

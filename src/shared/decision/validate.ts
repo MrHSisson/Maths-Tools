@@ -169,7 +169,7 @@ export function referenceRoute(network: Network, ends?: { start: string; end: st
   for (const id of ids) deg[id] = 0;
   for (const e of network.edges) { deg[e.from]++; deg[e.to]++; }
   const odd = ids.filter((id) => deg[id] % 2 === 1);
-  const need = ends ? odd.filter((v) => v !== ends.start && v !== ends.end) : odd;
+  const need = ends ? ids.filter(v => (deg[v]+Number(v===ends.start)+Number(v===ends.end))%2===1) : odd;
   const dist = (a: string, b: string): number => {
     const d: Record<string, number> = Object.fromEntries(ids.map((id) => [id, Infinity]));
     d[a] = 0;

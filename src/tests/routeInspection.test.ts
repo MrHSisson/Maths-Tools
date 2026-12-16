@@ -45,7 +45,10 @@ describe("route inspection maths", () => {
     expect(run.toPair).toEqual(["D", "E"]);
     expect(run.extra).toBe(3);
     expect(run.routeLength).toBe(41);
-    expect(() => inspectRoute(NET, { start: "A", end: "C" })).toThrow();
+    const evenFinish = inspectRoute(NET, { start: "A", end: "C" });
+    expect(evenFinish.toPair).toEqual(["B","C","D","E"]);
+    expect(evenFinish.routeLength).toBe(referenceRoute(NET, evenFinish.ends).length);
+    expect(() => inspectRoute(NET, { start: "A", end: "A" })).toThrow();
   });
   it("matches the independent reference on the hand-worked network", () => {
     expect(referenceRoute(NET).length).toBe(45);

@@ -4994,6 +4994,12 @@
      "name": "Start and finish",
      "purpose": "Choose where to start and finish for the shortest route",
      "levels": []
+    },
+    {
+     "key": "walk",
+     "name": "Constructing routes",
+     "purpose": "Trace an optimal walk and account for every repeated road",
+     "levels": []
     }
    ],
    "changes": [

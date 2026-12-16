@@ -1,3 +1,4 @@
+import { traversal, endpoints } from "../../shared/decision/routeInspectionSkills";
 import { inspectRoute } from "../../shared/decision/routeInspection";
 import {
   DecisionShell,
@@ -27,6 +28,7 @@ const SUB_TOOLS = [
   { key: "classify", label: "Degrees & type", blurb: "Find the odd vertices and say what kind of route is possible" },
   { key: "closed", label: "Closed route", blurb: "Pair up the odd vertices to find the shortest closed route" },
   { key: "open", label: "Start and finish", blurb: "Choose where to start and finish for the shortest route" },
+  { key: "walk", label: "Constructing routes", blurb: "Trace an optimal walk and account for every repeated road" },
 ];
 const KIND: Record<string, RouteKind> = { classify: "routeClassify", closed: "routeClosed", open: "routeOpen" };
 
@@ -52,6 +54,8 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const sub = ctx?.subTool ?? "closed";
   const kind = KIND[sub] ?? "routeClosed";
   const o = ctx?.options ?? {};
+  if(sub==="walk")return traversal(lv);
+  if(sub==="open" && (o.ends==="parity" || o.ends==="compare"))return endpoints(lv,o.ends==="compare");
   const oddChoice: OddChoice = o.odd === "two" ? "two" : o.odd === "four" ? "four" : "any";
   const triangle: TriangleChoice = o.triangle === "holds" ? "holds" : o.triangle === "breaks" ? "breaks" : "either";
   const challenge = kind === "routeClosed" && o.challenge === "pairing" ? "pairing"
@@ -103,7 +107,7 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
 }
 
 function solve(p: DecisionProblem): SolveStep[] {
-  return solveRoute(p);
+  return p.teachingSteps ?? solveRoute(p);
 }
 
 const LEGEND: LegendItem[] = [
@@ -122,13 +126,26 @@ export default function App() {
         instruction: "Question",
         levels: 3,
         levelInfo: true,
-        levelLabels: ["Small networks (5–6 vertices)", "Medium networks (7 vertices)", "Large networks (8 vertices)"],
+        levelLabels: {
+          default:["Small networks","Medium networks","Large networks"],
+          walk:["Eulerian circuit","Duplicate one path","Compare pairings and trace the full circuit"],
+          open:["Odd endpoints","Change the target parity","Compare possible finishes"],
+          closed:["Two odd vertices","Four odd vertices","Compare indirect routes"],
+        },
         subTools: SUB_TOOLS,
         hideMatrix: true,
         legend: LEGEND,
         options: [
           {
-            key: "odd", when: { key: "challenge", values: ["standard", "via"] },
+            key:"ends",label:"Endpoints",forSubTools:["open"],tab:"method",
+            defaultFor:(level,sub)=>sub!=="open" || level===1?"odd":level===2?"parity":"compare",
+            info:"Practise two odd endpoints, an even finish or a choice of finishes.",
+            choices:[{value:"odd",label:"Two odd endpoints"},{value:"parity",label:"Even finish"},{value:"compare",label:"Choose the finish"}],
+          },
+          {
+            key: "odd", forSubTools:["closed","open","classify"],
+            defaultFor:(level,sub)=>sub==="closed"?(level===1?"two":"four"):"any",
+            when: [{ key: "challenge", values: ["standard", "via"] }, {key:"ends",values:["odd"]}],
             tab: "numbers",
             label: "Odd vertices",
             info: "How many odd vertices the network has.",
@@ -148,7 +165,7 @@ export default function App() {
             tab: "numbers",
             label: "Triangle inequality",
             info: "Whether the direct edge is always the shortest way between two odd vertices (obeys the triangle inequality), or sometimes a route through other vertices is shorter (breaks it).",
-            forSubTools: ["closed", "open"],
+            forSubTools: ["closed", "open"], when:{key:"ends",values:["odd"]},
             choices: [
               { value: "either", label: "Either" },
               { value: "holds", label: "Obeys it" },
@@ -159,7 +176,7 @@ export default function App() {
             key: "setting",
             label: "Setting",
             info: "Whether the question is a plain network, or set in a context with lengths, or with times or costs.",
-            forSubTools: ["closed", "open"],
+            forSubTools: ["closed", "open"], when:{key:"ends",values:["odd"]},
             choices: [
               { value: "plain", label: "Plain" },
               { value: "context", label: "In context (lengths)" },

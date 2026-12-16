@@ -222,6 +222,7 @@ export interface DistanceTable {
 export type NodeRole = "current" | "visited" | "deleted";
 
 export interface SolveStep {
+  copies?: string[]; // duplicated arcs in an inspection walk
   caption: string; // the teaching voice for this beat
   phase?: string; // short stage label shown above the caption, e.g. "Complete the table"
   route?: string[]; // vertices visited so far, shown as a trail (TSP tours, Prim order)

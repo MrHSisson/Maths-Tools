@@ -54,8 +54,8 @@ const CARD = "bg-white rounded-2xl border border-slate-300 shadow-card min-w-0";
 const BTN = "px-4 sm:px-6 py-2 rounded-xl font-semibold text-base transition-colors flex items-center gap-2";
 const BTN_PRIMARY = `${BTN} bg-blue-900 text-white hover:bg-blue-800`;
 
-const defaultOptions = (config: DecisionShellProps["config"], level: number): Record<string, string> =>
-  Object.fromEntries((config.options ?? []).map((o) => [o.key, o.multi ? "" : o.defaultFor?.(level) ?? o.choices[0].value]));
+const defaultOptions = (config: DecisionShellProps["config"], level: number, sub?: string): Record<string, string> =>
+  Object.fromEntries((config.options ?? []).map((o) => [o.key, o.multi ? "" : o.defaultFor?.(level, sub) ?? o.choices[0].value]));
 /** The ticks a multi option shows and the generator sees: the teacher's own, or what the level and sub-tool call for (a comma list). */
 const ticksOf = (o: NonNullable<DecisionShellProps["config"]["options"]>[number], value: string | undefined, level: number, sub: string): string[] => {
   return optionValue(o, value, level, sub).split(",").filter(Boolean);
@@ -86,7 +86,7 @@ function readUrl(config: DecisionShellProps["config"]) {
   const lv = parseInt(q.get("level") ?? "", 10);
   const level = lv >= 1 && lv <= levels ? lv : 1;
   const tool = q.get("tool");
-  let options = defaultOptions(config, level);
+  let options = defaultOptions(config, level, config.subTools?.find(t => t.key === tool)?.key ?? config.subTools?.[0]?.key);
   for (const o of config.options ?? []) {
     const v = q.get(`o_${o.key}`);
     if (v && (o.multi ? v.split(",").every((x) => o.choices.some((c) => c.value === x)) : o.choices.some((c) => c.value === v))) options[o.key] = v;

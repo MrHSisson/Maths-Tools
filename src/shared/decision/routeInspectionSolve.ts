@@ -94,6 +94,7 @@ export function solveRoute(p: DecisionProblem): SolveStep[] {
       caption: `${measure} = ${W} + ${run.extra} = ${run.routeLength}${p.route?.unit ?? ""}.\nRoute: ${route.join("–")}`,
       phase: `${measure} of the route`,
       edgeStates: states,
+      copies: repeatedEdges,
       ...oddView(net, run),
       runningTotal: run.routeLength,
       totalLabel: "Route",

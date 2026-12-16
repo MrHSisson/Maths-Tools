@@ -4,8 +4,8 @@
 //   • degreeMap / oddVertices   — which vertices have an odd number of edges;
 //   • shortestPaths(net)        — least distances and routes between every pair (Floyd–Warshall);
 //   • inspectRoute(net, ends?)  — the whole working as data: total weight of the edges, every way of pairing the odd vertices
-//                                 with its cost, the cheapest pairing, the edges to repeat. With `ends` (an odd start and an odd
-//                                 finish) those two need no repeats and only the REST are paired — the "start at A, finish at B" question;
+//                                 with its cost, the cheapest pairing, the edges to repeat. With `ends` toggle the parity of
+//                                 both endpoints before pairing — the "start at A, finish at B" question;
 //   • eulerRoute(net, …)        — an actual route (Hierholzer) over the network plus the repeated edges, so the working can end with one;
 //   • generateRouteNetwork()    — a network from the graph bank (GRAPH_POLICY.routeInspection) with a chosen number of odd vertices.
 //
@@ -107,9 +107,9 @@ export interface InspectionRun {
   totalWeight: number;
   degrees: Record<string, number>;
   odd: string[];
-  /** with `ends`: the start and finish (both odd) — they are not paired */
+  /** with `ends`: the two vertices which should be odd in the final walk */
   ends?: { start: string; end: string };
-  /** the odd vertices that DO have to be paired (all of them, or all but the two ends) */
+  /** the odd vertices that DO have to be paired (the symmetric difference with the requested endpoints) */
   toPair: string[];
   shortest: Shortest;
   pairings: Pairing[];
@@ -126,8 +126,8 @@ export interface InspectionRun {
 export function inspectRoute(net: Network, ends?: { start: string; end: string }): InspectionRun {
   const degrees = degreeMap(net);
   const odd = oddVertices(net);
-  if (ends && (!odd.includes(ends.start) || !odd.includes(ends.end) || ends.start === ends.end)) throw new Error("inspectRoute: the start and finish must be two different odd vertices");
-  const toPair = ends ? odd.filter((v) => v !== ends.start && v !== ends.end) : odd;
+  if (ends && (ends.start===ends.end || !(ends.start in degrees) || !(ends.end in degrees))) throw new Error("Choose two distinct endpoints in the network");
+  const toPair = ends ? net.nodes.map(n=>n.id).filter(v=>odd.includes(v)!==(v===ends.start || v===ends.end)).sort() : odd;
   const shortest = shortestPaths(net);
   const pairings: Pairing[] = pairingsOf(toPair).map((pairs) => {
     const lengths = pairs.map(([a, b]) => shortest.dist[a][b]);

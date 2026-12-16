@@ -29,9 +29,11 @@ export function networkDrawing({ nodes, edges }: Network) {
     };
     const control = point(.5, bend);
     const d = bend ? `M${a.x} ${a.y} Q${control.x} ${control.y} ${b.x} ${b.y}` : `M${a.x} ${a.y} L${b.x} ${b.y}`;
+    const parallel = point(.5, bend + (bend < 0 ? -18 : 18));
+    const copy = `M${a.x} ${a.y} Q${parallel.x} ${parallel.y} ${b.x} ${b.y}`;
     const count = bend ? 12 : 1;
     const segments = Array.from({ length: count }, (_, i) => [point(i/count), point((i+1)/count)] as const);
-    return { e, d, point, segments, ny };
+    return { e, d, copy, point, segments, ny };
   });
   const segments = paths.flatMap(p => p.segments);
   const gap = (p: Point) => Math.min(...segments.map(([a,b]) => clearance(p,a,b)));
@@ -47,12 +49,12 @@ export function networkDrawing({ nodes, edges }: Network) {
     }
   }
   const occupied = [...letters.values(), ...nodes].map(p => ({ ...p, half: 12 }));
-  const lines = new Map<string, { d: string; x: number; y: number; inline: boolean; badge: Point }>();
+  const lines = new Map<string, { d: string; copy: string; x: number; y: number; inline: boolean; badge: Point }>();
   // The width of 29.5 or 380 matters on both sides of the arc, including
   // the order number that will appear later in Prim's or Kruskal's working.
   const halfWidth = (w: number) => Math.max(11, String(w).length * 5.5 + 2);
   const pending = paths.map(({ e }, i) => ({ ...anchors[i], half: halfWidth(e.weight) }));
-  for (const [index, { e, d, point, ny }] of paths.entries()) {
+  for (const [index, { e, d, copy, point, ny }] of paths.entries()) {
     const t = e.labelAt ?? .5;
     const half = halfWidth(e.weight);
     const normal = Math.ceil(12 * Math.abs(ny) + half * Math.sqrt(1 - ny*ny)) + 4;
@@ -87,7 +89,7 @@ export function networkDrawing({ nodes, edges }: Network) {
       }
     }
     occupied.push({ ...position, half }, { ...badge, half: 11 });
-    lines.set(e.id, { d, ...position, inline, badge });
+    lines.set(e.id, { d, copy, ...position, inline, badge });
   }
   // Include the extremities of bows, type and late order badges in the viewBox.
   const points = [...segments.flat(), ...occupied];
