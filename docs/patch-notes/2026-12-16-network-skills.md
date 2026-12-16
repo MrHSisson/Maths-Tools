@@ -6,3 +6,4 @@ In Developing tools, open Networks under Decision Maths. DB1 covers terminology,
 
 Agent: Codex
 Notes: Maths Tools — Build Log, Networks (codex/networks-glance).
+- DB4 adds Hamiltonian cycles and practical tours. Trace real roads and adjust both bounds for service time.

@@ -4928,6 +4928,12 @@
   "travelling-salesperson": {
    "subTools": [
     {
+     "key": "cycles",
+     "name": "Hamiltonian cycles",
+     "purpose": "Check visits and construct a cycle",
+     "levels": []
+    },
+    {
      "key": "upper",
      "name": "Nearest neighbour",
      "purpose": "Build a tour for an upper bound",
@@ -4947,8 +4953,8 @@
     },
     {
      "key": "table",
-     "name": "Table of least distances",
-     "purpose": "Fill in the shortest distance between every pair",
+     "name": "Practical tours",
+     "purpose": "Trace journeys and interpret bounds on real roads",
      "levels": []
     }
    ],

@@ -58,3 +58,17 @@ it("DB3 traces every road and minimises over allowed finishes",async()=>{
     }
   }
 });
+
+import { cycles, practicalTour } from "../shared/decision/tspSkills";
+for(const level of [1,2,3]) it("DB4 actual road times L"+level,()=>{
+  for(let seed=1;seed<=20;seed++){
+    const p=generateFromSeed(seed,()=>practicalTour(level));
+    const [route,time]=p.answer.text.match(/Drive ([A-Z–]+) in (\d+)/)!.slice(1);
+    const path=route.split("–");
+    expect(path[0]).toBe(path[path.length-1]);
+    expect(new Set(path).size).toBe(p.network!.nodes.length);
+    expect(path.slice(1).reduce((s,v,i)=>s+p.network!.edges.find(e=>e.id===[path[i],v].sort().join(""))!.weight,0)).toBe(+time);
+    if(level===3) expect(+time).toBe(p.bounds!.upper);
+    expect(generateFromSeed(seed,()=>cycles(level)).answer.text).not.toMatch(/NaN|undefined/);
+  }
+});
