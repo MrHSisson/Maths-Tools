@@ -2853,6 +2853,10 @@
       {
        "t": "p",
        "s": "Ideas not built yet (Harry to decide): a \"reading a flow network\" starter under DC1, a \"is this flow valid?\" question, a DC3 question that justifies a maximal flow without finding the cut. Tile art for each page's topic menu is still to do."
+      },
+      {
+       "t": "p",
+       "s": "**Enlarging a picture (2026-12-16):** laptop: double-click the picture, which opens as a pop-up card like the working (no button); phone and tablet: the corner button and full screen. Both are `ExpandButton` in `src/shared/studio/Expandable.tsx`, chosen by `useLayoutMode()`."
       }
      ]
     }
