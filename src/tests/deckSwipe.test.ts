@@ -34,9 +34,9 @@ describe("what a phone is", () => {
     expect(dev({ width: 844, coarse: false, shortSide: 390 })).toBe(false);  // a wide window with a mouse is not a phone
     expect(dev({ width: 390, coarse: false, shortSide: 900 })).toBe(false);  // a laptop's window narrowed to phone width keeps the editor
   });
-  it("View as decides: Mobile is a phone, Tablet and Desktop are not", () => {
+  it("View as decides: Mobile is a phone, Desktop is not", () => {
     expect(dev({ override: "phone" })).toBe(true);
-    expect(dev({ override: "tablet", width: 390, coarse: true, shortSide: 390 })).toBe(false);
+    expect(dev({ override: "laptop", width: 390, coarse: true, shortSide: 390 })).toBe(false);
     expect(dev({ override: "laptop", width: 390 })).toBe(false);
   });
 });

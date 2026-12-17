@@ -1,7 +1,7 @@
 import { TeachingHeader } from "./TeachingNav";
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Calculator, ChevronDown, ChevronRight, Columns, FlaskConical, Info, Menu, Monitor, Search, Smartphone, Tablet, X } from 'lucide-react';
+import { Calculator, ChevronDown, ChevronRight, Columns, FlaskConical, Info, Menu, Monitor, Search, Smartphone, X } from 'lucide-react';
 import { CATEGORIES } from '../registry';
 import { useDevMode, lockDevMode, unlockDevMode } from '../devMode';
 import { setViewOverride, useViewOverride, setSwapSides, useSwapSides, useLayoutMode, type ViewOverride } from '../shared/layoutMode';
@@ -308,8 +308,8 @@ export default function LandingPage(): JSX.Element {
                 <div className="absolute right-0 top-full mt-2 z-50 w-80 max-w-[calc(100vw-2rem)] bg-white rounded-2xl border border-slate-300 shadow-lift p-4 flex flex-col gap-4">
                   <div>
                     <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">View as</div>
-                    <div className="grid grid-cols-4 gap-1 rounded-xl bg-slate-100 p-1">
-                      {([[null, 'Auto', null], ['phone', 'Mobile', Smartphone], ['tablet', 'Tablet', Tablet], ['laptop', 'Desktop', Monitor]] as Array<[ViewOverride, string, typeof Monitor | null]>).map(([v, label, Icon]) => (
+                    <div className="grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1">
+                      {([[null, 'Auto', null], ['phone', 'Mobile', Smartphone], ['laptop', 'Desktop', Monitor]] as Array<[ViewOverride, string, typeof Monitor | null]>).map(([v, label, Icon]) => (
                         <button key={label} onClick={() => setViewOverride(v)}
                           className={`flex flex-col items-center gap-0.5 rounded-lg px-1 py-2 text-xs font-semibold transition-colors ${viewOverride === v ? 'bg-white text-blue-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}>
                           {Icon ? <Icon size={18} /> : <span className="h-[18px] text-[13px] leading-[18px]">A</span>}
@@ -317,7 +317,7 @@ export default function LandingPage(): JSX.Element {
                         </button>
                       ))}
                     </div>
-                    <p className="text-xs text-slate-500 mt-2 leading-snug">Treat this device as a phone, a tablet or a desktop in every tool. Auto picks from the screen size.</p>
+                    <p className="text-xs text-slate-500 mt-2 leading-snug">Treat this device as a phone or a desktop in every tool. Auto picks from the screen: a tablet held upright is the mobile view, held sideways the desktop view.</p>
                   </div>
                   <div className="border-t border-slate-200 pt-3">
                     <button onClick={() => setLayoutOpen((o) => !o)} aria-expanded={layoutOpen} className="w-full flex items-center justify-between gap-3 text-left">
