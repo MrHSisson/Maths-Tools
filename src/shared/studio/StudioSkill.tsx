@@ -267,7 +267,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
       <StudioQuestion key={problem.exam.id} problem={problem} shown={shown} eyebrow={`${label} · Level ${level}`}
         condense={condense ? (st) => condense(st, problem, sub) : undefined} onPrint={printThis}
         onShare={() => { void navigator.clipboard?.writeText(window.location.href); }}
-        onNew={() => show(sub, level, chosen, freshQuestion(sub, level, chosen))} onMenu={() => show(null, level, {}, null)} />
+        onNew={() => show(sub, level, chosen, freshQuestion(sub, level, chosen))} onMenu={() => toHub(backHref)} />
     );
   }
 
@@ -292,7 +292,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
 
   // ── header pieces (shared by the laptop and phone arrangements)
   // "Topics" goes back to the hub page the student came from (the chapter, on its Practise tab), never to a menu of this tool's topics
-  const goBack = () => { if (document.referrer && new URL(document.referrer).origin === window.location.origin && window.history.length > 1) window.history.back(); else window.location.href = backHref; };
+  const goBack = () => toHub(backHref);
   const backBtn = <button onClick={goBack} aria-label="Back to the topics" title="Back to the topics" className="flex h-9 w-9 items-center justify-center gap-1 rounded-full text-xl leading-none text-slate-500 hover:bg-slate-100 hover:text-slate-800 lg:w-auto lg:px-3">‹<span className="hidden text-sm font-medium lg:inline">Topics</span></button>;
   const titleBlock = (align: string) => (
     <div className={align}>
@@ -440,6 +440,9 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
     </div>
   );
 }
+
+/** back to the hub the student came from (the browser's own Back when they came from this site), else the hub itself; never a menu of this tool's topics */
+export const toHub = (backHref: string) => { if (document.referrer && new URL(document.referrer).origin === window.location.origin && window.history.length > 1) window.history.back(); else window.location.href = backHref; };
 
 export default function StudioSkill(props: Parameters<typeof StudioSkillPage>[0]) {
   return <InStudio.Provider value><StudioSkillPage {...props} /></InStudio.Provider>;

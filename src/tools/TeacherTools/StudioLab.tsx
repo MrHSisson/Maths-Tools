@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { StudioMenu, StudioQuestion, type StudioTopic } from "../../shared/studio/ExamStudio";
+import { useEffect, useState } from "react";
+import { StudioQuestion, type StudioTopic } from "../../shared/studio/ExamStudio";
+import { toHub } from "../../shared/studio/StudioSkill";
 import LpExamCanvas from "../../shared/decision/LpExamCanvas";
 import { generateLpExam, type LpChain } from "../../shared/decision/lpExam";
 import { condenseLpWorking } from "../../shared/decision/lpCondense";
@@ -11,7 +12,7 @@ import type { DecisionProblem, SolveStep } from "../../shared/decision/types";
 
 // Studio Lab — the exam question template (src/shared/studio/ExamStudio.tsx) running on real Linear Programming exam questions, so the look and feel can be judged on its own,
 // outside DecisionShell. Developing-tools mode only.
-// A question is rebuilt from its link: ?topic=lpG1&level=2&seed=123 (the seed is how every generator replays the same numbers). An old or odd link falls back to the menu.
+// A question is rebuilt from its link: ?topic=lpG1&level=2&seed=123 (the seed is how every generator replays the same numbers). An old or odd link opens the first topic.
 
 const TOPICS: StudioTopic[] = [
   { key: "any", label: "Any exam question", blurb: "A mixed, multi-part question: the kind that turns up on the paper." },
@@ -72,11 +73,12 @@ export default function StudioLab() {
     printSheets(inputs, null, { papers: what !== "answers", schemes: what !== "questions", win });
   };
 
-  if (!topic || !problem)
-    return <StudioMenu eyebrow="Linear programming" title="Exam questions" topics={TOPICS} levels={LEVELS} level={level} onLevel={setLevel} onStart={(t) => show(t, level, fresh(t, level))} onBack={() => { window.location.href = "/decision-overview"; }} backLabel="Decision Maths" />;
+  // no topic in the address (a hub tool card): open the first topic in place, not a menu of topics; the hub is where they are chosen
+  useEffect(() => { if (!topic) show(TOPICS[0].key, level, fresh(TOPICS[0].key, level)); }, []);   // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: runs once when the page opens with no topic
+  if (!topic || !problem) return null;
   return (
     <StudioQuestion practiseHref={practiseHref} key={problem.exam!.id} problem={problem} shown={shown} eyebrow={`${TOPICS.find((t) => t.key === topic)?.label ?? ""} · ${LEVELS[level - 1].label}`}
       condense={condenseLpWorking} onPrint={print} onShare={() => { void navigator.clipboard?.writeText(window.location.href); }}
-      onNew={() => show(topic, level, fresh(topic, level))} onMenu={() => show(null, level, null)} />
+      onNew={() => show(topic, level, fresh(topic, level))} onMenu={() => toHub("/decision-overview")} />
   );
 }

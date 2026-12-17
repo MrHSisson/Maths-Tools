@@ -31,6 +31,13 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-17 — Studio: "Topics" on exam pages and the lab goes back to the hub
+
+The ‹ Topics button on the Studio exam pages (CPA exam, flow exam, the exam chains) looped back to the first topic after the no-menu change, and the Linear Programming exam page (Studio Lab) still showed its own topic menu. Both now behave like the skill pages: a bare page opens its first topic, and ‹ Topics returns to the hub the student came from.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Checked in headless Chromium from the Decision hub on five Studio pages: Topics lands on /decision-overview. The lab opens at AS level; the AS / A-level switch that lived on its menu has no home yet (?level=2 in the address still works).
+
 ## 2026-12-17 — Studio: one working layout, and the guide in the Project plan
 
 Every Studio page's laptop working now goes through one layout component (WorkingLayout): a Picture card, an optional second picture over the working, and a Working card in steps or canvas, with the width shared by the chosen split. The separate branches that each laid out a case themselves are gone; WorkingPopup only adapts each kind of picture to it. A tool's default split is now: a mechanics scene 1:1, a drawn picture 2:1, a written page 3:2. The second picture also shows when the working is in canvas form (it was missing there). The Studio layout guide is also under Features in the Project plan, as Layout guide.
