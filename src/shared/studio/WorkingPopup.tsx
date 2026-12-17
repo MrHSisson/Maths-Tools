@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, FileText, SlidersHorizontal, X } from "lucide-react";
-import type { DecisionProblem, SolveStep, SxBlock, SxTabView } from "../decision/types";
+import type { DecisionProblem, SolveStep } from "../decision/types";
 import { SxBlocksOnly } from "../decision/SxWorking";
-import { questionBlocks } from "../decision/lpSimplexSolve";
 import { InlineMath } from "../components/MathRenderer";
 import { useLayoutMode, usePhoneDevice } from "../layoutMode";
 import { Figure } from "./figure";
@@ -13,7 +12,7 @@ import QuestionText from "../decision/QuestionText";
 import { GxGraphOnly } from "../decision/GxWorking";
 import { MechPinned, buildChosen } from "../mechanics/MechWorking";
 import PhoneWorking from "./PhoneWorking";
-import StepContent from "./StepContent";
+import StepContent, { tableauAt, withoutTableaus } from "./StepContent";
 import WorkingLayout from "./WorkingLayout";
 import { BigPicture, SmallPicture, type PicturePart } from "./PicturePair";
 
@@ -73,18 +72,6 @@ function ViewMenu({ phone, form, onForm, splits, every }: { phone: boolean; form
     </div>
   );
 }
-
-/** the tableau a simplex step is on: the newest tableau written so far (the question's own before the first), drawn as the developing picture */
-const tableauAt = (problem: DecisionProblem, steps: SolveStep[], upTo: number): SxTabView | null => {
-  for (let i = upTo; i >= 0; i--) { const t = [...(steps[i]?.sxView?.blocks ?? [])].reverse().find((b: SxBlock): b is SxTabView => b.k === "tab"); if (t) return t; }
-  return [...questionBlocks(problem)].reverse().find((b: SxBlock): b is SxTabView => b.k === "tab") ?? null;
-};
-/** a simplex step without its tableaus (they are the picture): the words and lines it adds */
-const withoutTableaus = (st: SolveStep): SolveStep => {
-  const v = st.sxView; if (!v) return st;
-  const added = v.blocks.slice(v.blocks.length - (v.fresh ?? 0)).filter((b) => b.k !== "tab");
-  return { ...st, sxView: { blocks: added, fresh: added.length } };
-};
 
 export default function WorkingPopup({ problem, shown, parts, title, prompt, steps, model, onClose, toggle, onShowQuestion }: {
   /** opens the Enlarged Question (question, givens and picture) over the working; the Question button and the picture both use it */
@@ -180,7 +167,7 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
               : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}
             second={pairSmall ? <SmallPicture part={pairSmall} onSwap={() => setBigKey(pairSmall.key)} className="h-[34vh] max-h-[300px] min-h-[150px] w-full" /> : null}
             working={canvasForm
-              ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} open scale={1} />
+              ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} sxPicture={!!tab} open scale={1} />
               : <div className="relative min-h-0 flex-1"><div className="absolute inset-0">
                   <StepCascade steps={steps} idx={step} answer={model && reach >= steps.length ? model.join("\n") : null} all={false} body={rowsTool ? (st, i, now) => { const own = sx ? withoutTableaus(st) : st; return sx && !own.sxView?.fresh ? null : <StepContent st={own} size="small" fresh={now && i === step} />; } : undefined} />
                 </div></div>}

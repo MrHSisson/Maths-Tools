@@ -239,7 +239,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
     }
     const canvas = canvasOf(st);
     if (!canvas || !problem.network || !(matrixMode === "question" || (matrixMode === "working" && !!st))) return null;
-    const aboutTable = !!st?.matrixCells?.length;   // a step that marks cells of the table is about the table
+    const aboutTable = st?.focus ? st.focus === "matrix" : !!st?.matrixCells?.length;   // a step that marks cells of the table is about the table, unless it says which picture it is about
     return [{ key: "network", title: "Network", current: !aboutTable, node: canvas }, { key: "matrix", title: "Table", current: aboutTable, natural: true, node: <MatrixView network={netOf(problem)} step={st} bare missing={config.matrixMissing} /> }];
   };
   const shown = (st: SolveStep | undefined): ReactNode => {

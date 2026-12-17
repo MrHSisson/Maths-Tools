@@ -400,7 +400,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   // The three screen sizes (src/shared/layoutMode.ts): a phone and a tablet both use this narrow, touch-first flow (click-through start,
   // fixed bottom bar); a tablet lays it out wider and keeps the Whiteboard (the phone has none).
   const layout = useLayoutMode();
-  const isPhone = layout.phone, isTablet = layout.tablet;
+  const isPhone = layout.phone;
   const isNarrow = !layout.laptop;
   narrowRef.current = isNarrow;
   // Whiteboard and Teach have no narrow layout — coerce a stale mode=whiteboard
@@ -955,7 +955,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const Narrow = (restyle ? NarrowShellStudio : NarrowShell) as typeof NarrowShellStudio;
   const renderNarrowShell = () => (
     screen("Phone layout", <Narrow
-      config={config} infoSections={infoSections} toolKeys={toolKeys} currentTool={currentTool} questionRenderer={questionRenderer} answerRenderer={answerRenderer} layout={layout} isTablet={isTablet} qBg={qBg} renderNavBar={renderNavBar} renderMenu={renderMenu} onOpenAbout={(sub) => { setAboutAt(sub); setIsInfoOpen(true); }} currentQuestion={currentQuestion} renderWorkedExample={renderWorkedExample} getToolSettings={getToolSettings} getInstruction={getInstruction} getQOSnapshot={getQOSnapshot} keeperOn={keeperOn}
+      config={config} infoSections={infoSections} toolKeys={toolKeys} currentTool={currentTool} questionRenderer={questionRenderer} answerRenderer={answerRenderer} layout={layout} qBg={qBg} renderNavBar={renderNavBar} renderMenu={renderMenu} onOpenAbout={(sub) => { setAboutAt(sub); setIsInfoOpen(true); }} currentQuestion={currentQuestion} renderWorkedExample={renderWorkedExample} getToolSettings={getToolSettings} getInstruction={getInstruction} getQOSnapshot={getQOSnapshot} keeperOn={keeperOn}
       nav={{ mode, setMode, narrowStarted, setNarrowStarted, launchStep, setLaunchStep, narrowDrawerOpen, setNarrowDrawerOpen, infoModal, openSkillId, setOpenSkillId, levelInfoDialog }}
       levels={{ difficulty, toolLevels, showLevelToggle, levelInfoBtn, setDifficultyGuarded, selectTool }}
       options={{ toolMultiSelect, getDropdownValue, setDropdownValue, getVariableValues, setVariableValue, setMultiSelectValue }}
@@ -973,7 +973,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
     </div>
   );
 
-  if (isNarrow && !(isTablet && narrowStarted && (mode === "whiteboard" || mode === "teach"))) return <>{faultNote}{renderNarrowShell()}</>;
+  if (isNarrow) return <>{faultNote}{renderNarrowShell()}</>;
 
   if (restyle) {
   // the one slim row at the top of the stage: Home and the title, the question type (a dropdown), the mode, the menu. No bar above it.

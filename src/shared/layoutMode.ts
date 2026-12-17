@@ -5,8 +5,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 //   phone  — up to 640px wide, OR any screen held upright (portrait) up to 1180px wide: a tablet held upright is the mobile view, scaled up
 //   laptop — everything else, including a tablet held sideways: the desktop view, shrunk to fit
 // (No initial-scale in the tablet tags: with one, a browser widens a narrower layout back to the screen, so the phone design would not be scaled up.) There is no separate tablet design. On a touch tablet `useTabletViewport()` makes the browser lay the page out at a phone's width (portrait) or a laptop's (landscape) and
-// scale it to the screen, so every media query and every layout rule sees the design it is meant for. `tablet` stays on the hook as always false (the shells' old tablet
-// branches are dead and can be deleted). ToolShell and DecisionShell both read this one hook.
+// scale it to the screen, so every media query and every layout rule sees the design it is meant for. ToolShell and DecisionShell both read this one hook.
 // ═══════════════════════════════════════════════════════════════════════════
 
 export type LayoutMode = "phone" | "laptop";
@@ -29,7 +28,7 @@ export function tabletViewportOf(o: { coarse: boolean; shortSide: number; portra
   return o.portrait ? TABLET_VIEWPORT.upright : TABLET_VIEWPORT.sideways;
 }
 
-// ── "View as": the landing-page menu lets a teacher treat this device as a phone, tablet or laptop (to preview, or when a device guesses wrong).
+// ── "View as": the landing-page menu lets a teacher treat this device as a phone or a laptop (to preview, or when a device guesses wrong).
 // Kept per device (localStorage), shared across tabs, and applied by every shell through useLayoutMode(). It changes the layout logic, not the
 // browser's own width, so the CSS that depends on the real width (e.g. Tailwind's lg:) still follows the actual window.
 const VIEW_KEY = "mt-view-mode";
@@ -50,7 +49,7 @@ const subscribeView = (cb: () => void): (() => void) => {
 };
 export const useViewOverride = (): ViewOverride => useSyncExternalStore(subscribeView, getViewOverride, () => null);
 
-// ── Is this a phone? `useLayoutMode()` calls a phone held sideways a tablet (it is more than 640px wide), but some things belong to the device,
+// ── Is this a phone? `useLayoutMode()` calls a phone held sideways a laptop (it is more than 640px wide), but some things belong to the device,
 // not the window: a phone keeps the lightweight deck organiser, whichever way it is held. So a phone is a touch-first screen whose shorter side is at most 600px
 // (an iPad mini is 744). A narrow browser window on a laptop is not a phone: it keeps everything. "View as" overrides it, so Mobile counts as a
 // phone and Desktop does not.
@@ -125,7 +124,7 @@ const read = (): { mode: LayoutMode; portrait: boolean; short: boolean; narrowWi
 /** The live layout mode (follows resizing and rotating) and whether the window is portrait.
  *  `short` is the real window height (≤ 820px) and is never overridden. `narrow` is the stacked single-column layout
  *  (≤ 767px wide, or "View as" phone) used by the Computer Science shell. */
-export function useLayoutMode(): { mode: LayoutMode; portrait: boolean; short: boolean; narrow: boolean; phone: boolean; tablet: boolean; laptop: boolean } {
+export function useLayoutMode(): { mode: LayoutMode; portrait: boolean; short: boolean; narrow: boolean; phone: boolean; laptop: boolean } {
   const [state, setState] = useState(read);
   useEffect(() => {
     const on = () => setState((prev) => { const next = read(); return prev.mode === next.mode && prev.portrait === next.portrait && prev.short === next.short && prev.narrowWidth === next.narrowWidth ? prev : next; });
@@ -136,5 +135,5 @@ export function useLayoutMode(): { mode: LayoutMode; portrait: boolean; short: b
   const override = useViewOverride();
   const mode = override ?? state.mode;
   const narrow = override ? override === "phone" : state.narrowWidth;
-  return { mode, portrait: state.portrait, short: state.short, narrow, phone: mode === "phone", tablet: false, laptop: mode === "laptop" };
+  return { mode, portrait: state.portrait, short: state.short, narrow, phone: mode === "phone", laptop: mode === "laptop" };
 }

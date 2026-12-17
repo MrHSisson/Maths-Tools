@@ -22,7 +22,6 @@ import { examPrintInputs } from "./examPrintInputs";
 import { usePrintBasket, decisionRecipe, hasBasketPrint } from "./usePrintBasket";
 import { savedId } from "../savedLists";
 import { useLayoutMode } from "../layoutMode";
-import { RotateHint } from "../components/RotateHint";
 import type { QOTab, PrintMode } from "../types";
 import TopicChooser from "./TopicChooser";
 import { DifficultyToggle } from "../components/DifficultyToggle";
@@ -49,7 +48,6 @@ import { LevelInfoDialog, LevelInfoButton } from "../components/LevelInfoDialog"
 
 const levelKey = (n: number) => `level${n}`;
 /** on a tablet the fixed bars keep their buttons in the same 68rem column as the page */
-const BAR_INSET = { paddingLeft: "max(0.75rem, calc((100vw - 68rem) / 2))", paddingRight: "max(4.75rem, calc((100vw - 68rem) / 2))" } as const;   // the right side leaves room for the pen (ink) button
 const CARD = "bg-white rounded-2xl border border-slate-300 shadow-card min-w-0";
 const BTN = "px-4 sm:px-6 py-2 rounded-xl font-semibold text-base transition-colors flex items-center gap-2";
 const BTN_PRIMARY = `${BTN} bg-blue-900 text-white hover:bg-blue-800`;
@@ -168,11 +166,10 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
   // The three screen sizes (src/shared/layoutMode.ts): a phone and a tablet both use the click-through start screens and the fixed bottom
   // bar (`narrow`); the tablet lays them out landscape, picture beside question and steps.
   const layout = useLayoutMode();
-  const isPhone = layout.phone, isTablet = layout.tablet;
-  const tabletLand = isTablet && !layout.portrait;   // a tablet held upright keeps the phone's stacked arrangement
+  const isPhone = layout.phone;
   const narrow = !layout.laptop;
   // a phone (or an upright tablet) with a tool that can draw its whole solution as one open page shows that, not the stepped picture
-  const phoneSolution = narrow && !tabletLand && !!renderSolution;
+  const phoneSolution = narrow && !!renderSolution;
   const [drawer, setDrawer] = useState(false);
   const [promptOpen, setPromptOpen] = useState(false); // phone: with the answer showing, the question shrinks to two lines — tap for all of it
   // Phone: click-through start (the big either/or option, then the question type) before the tool; a link naming a setup skips it.
@@ -837,42 +834,6 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
     </>
   );
 
-  // tablet (landscape): the phone's way of working (question, picture, then the working appears, the stepper and buttons fixed at the foot)
-  // with the picture beside the question and steps instead of above them
-  const exampleTablet = (
-    <div className="grid gap-4 p-4 h-full" style={{ gridTemplateColumns: "minmax(0, 1.35fr) minmax(0, 1fr)" }}>
-      <div className="flex flex-col gap-2 min-w-0 min-h-0">
-        {showMatrix && (
-          <div className="flex rounded-lg border border-gray-300 overflow-hidden self-center text-sm font-bold shrink-0">
-            {(["graph", "table"] as const).map((t) => (
-              <button key={t} onClick={() => setStageTab(t)} className={`px-5 py-1.5 ${stageView === t ? "bg-blue-900 text-white" : "bg-white text-gray-600"}`}>{t === "graph" ? "Graph" : "Table"}</button>
-            ))}
-          </div>
-        )}
-        <div className="flex-1 min-h-0">
-          {showMatrix && stageView === "table"
-            ? <div className="h-full overflow-auto rounded-xl border border-gray-200 bg-white p-2 flex justify-center">{matrixInner}</div>
-            : canvasBox("100%")}
-        </div>
-        {footer && <div className="flex justify-center shrink-0">{footer}</div>}
-        {legendItems && <div className="shrink-0"><Legend items={legendItems} /></div>}
-      </div>
-      <div className="flex flex-col gap-3 min-w-0 min-h-0">
-        <div className="shrink-0 rounded-xl border border-gray-200 bg-white px-4 py-3 overflow-y-auto" style={{ maxHeight: "42%" }}>{cardPrompt("text-lg")}</div>
-        {((current?.list && current.list.items.length > 0) || (current?.route && current.route.length > 0)) && (
-          <div className="flex flex-col gap-2 shrink-0 overflow-y-auto" style={{ maxHeight: "16%" }}>{workingExtras}</div>
-        )}
-        <div className="relative flex-1 min-h-[8rem] rounded-2xl border border-slate-200 bg-slate-50/70 overflow-hidden">
-          <div className="absolute inset-0">
-            {atQuestion
-              ? <div className="p-5 text-base text-gray-500 leading-snug">Press Show working to work it through, one step at a time.</div>
-              : <StepCascade steps={steps} idx={idx} answer={onAnswer ? answerText : null} all={showAll} onOpen={openStep} onClose={closeStep} meta={meta} />}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-
   // an honest nudge: these tools are made for a bigger screen
   const phoneNote = <p className="text-center text-[11px] text-slate-400 leading-snug px-3 pt-1">Best on a tablet or laptop.</p>;
   // the phone's open page: the question as plain text, then (on request) the whole solution, scrolling: no cards, no stepper
@@ -883,7 +844,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
       {phoneNote}
     </div>
   );
-  const example = tabletLand ? exampleTablet : phoneSolution ? examplePhoneSolution : narrow ? (
+  const example = phoneSolution ? examplePhoneSolution : narrow ? (
     // phone: laid out like the other tools' phone Worked Example — the whole question, the picture, then (once the answer is
     // asked for) the working in its own closed box that scrolls inside itself; the stepper and buttons are fixed at the bottom.
     // The table and the graph share the stage (a switch, automatic when a step builds the table).
@@ -1041,9 +1002,8 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
       return (
         <div>
           {navBar}
-          <RotateHint show={isTablet && layout.portrait} />
           <div className="min-h-screen px-4 pt-6 pb-10" style={{ backgroundColor: PAGE_BG }}>
-            <div className={`${isTablet ? "max-w-xl" : "max-w-md"} mx-auto flex flex-col gap-2`}>
+            <div className={`max-w-md mx-auto flex flex-col gap-2`}>
               {launchIdx > 0 && <button onClick={() => setLaunchIdx(launchIdx - 1)} className="self-start text-sm font-semibold text-blue-900 mb-1">‹ Back</button>}
               <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{config.pageTitle}</h1>
               <h2 className="text-sm font-medium text-slate-500 mb-1">{st.title}</h2>
@@ -1063,9 +1023,8 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
     return (
       <div>
         {navBar}
-        <RotateHint show={isTablet && layout.portrait} />
         {/* phone: once the working starts it gets a screen of its own: the picture, the steps (scrolling) and < Step 4/19 > (nothing else) */}
-        {narrow && !tabletLand && !problem.exam && !phoneSolution && !drawer && !atQuestion && (
+        {narrow && !problem.exam && !phoneSolution && !drawer && !atQuestion && (
           <div className="fixed inset-0 z-[60] flex flex-col bg-white" style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}>
             <div className="flex items-center justify-between px-2 h-12 shrink-0">
               <button onClick={() => jump(-1)} aria-label="Back to the question" className="w-11 h-11 rounded-xl flex items-center justify-center text-slate-500 active:bg-slate-100"><X size={22} /></button>
@@ -1108,11 +1067,10 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
         {overlay}
         {infoOpen && <InfoModal infoSections={infoSections} title={config.pageTitle} model={aboutModel} current={subTool} onClose={() => setInfoOpen(false)} />}{levelInfoDialog}{printOpen && <PrintTemplates onClose={() => setPrintOpen(false)} />}{basket.ui}
         <div className={`min-h-screen px-3 pt-3 ${isPhone ? "pb-10" : "pb-24"}`} style={{ backgroundColor: PAGE_BG }}>
-          <div className={isTablet ? "max-w-[68rem] mx-auto" : undefined}>
+          <div>
             {topicChooser && <div className="sticky top-0 z-30 -mx-3 px-3 pb-2 pt-1" style={{ backgroundColor: PAGE_BG }}>{topicChooser}</div>}
             <div className={phoneSolution && !problem.exam ? "" : `${CARD} overflow-clip`} style={
-              phoneSolution && !problem.exam ? undefined : tabletLand && !problem.exam ? { height: `calc(100dvh - ${atQuestion ? "9.5rem" : "12.5rem"} - env(safe-area-inset-bottom))`, minHeight: "24rem" }
-              : atQuestion ? undefined : { height: "calc(100dvh - 12rem - env(safe-area-inset-bottom))", minHeight: "26rem" }}>{body}</div>
+              phoneSolution && !problem.exam ? undefined :  atQuestion ? undefined : { height: "calc(100dvh - 12rem - env(safe-area-inset-bottom))", minHeight: "26rem" }}>{body}</div>
             {isPhone && !problem.exam && !drawer && (
               // a phone has no bar across the foot: the actions sit under the question, in the page
               <div className="flex items-center gap-2 pt-3">
@@ -1127,7 +1085,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
           <>
             {!atQuestion && !(phoneSolution && !problem.exam) && (
               // the stepper: fixed just above the buttons, in the same columns as them (as in the other tools' phone Worked Example)
-              <div className="fixed inset-x-0 z-30 px-3 pt-2 pb-1 bg-[#f8f9fb]/95 backdrop-blur" style={{ bottom: "calc(3.75rem + env(safe-area-inset-bottom))", ...(isTablet ? BAR_INSET : {}) }}>
+              <div className="fixed inset-x-0 z-30 px-3 pt-2 pb-1 bg-[#f8f9fb]/95 backdrop-blur" style={{ bottom: "calc(3.75rem + env(safe-area-inset-bottom))" }}>
                 <div className="flex items-center justify-between">
                   <button onClick={() => jump(stepIdx - 1)} aria-label="Previous step" disabled={stepIdx <= 0}
                     className="w-14 h-12 rounded-xl flex items-center justify-center bg-blue-900 text-white disabled:bg-black/10 disabled:text-gray-400 disabled:opacity-40"><ChevronLeft size={24} /></button>
@@ -1154,8 +1112,8 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
                 </div>
               </div>
             )}
-            <div className={`fixed bottom-0 inset-x-0 z-40 bg-[#f8f9fb]/95 backdrop-blur px-3 flex gap-2 ${atQuestion ? "pt-2" : "pt-1"}`} style={{ ...(isTablet ? BAR_INSET : {}), paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))", height: "calc(3.75rem + env(safe-area-inset-bottom))", boxShadow: atQuestion ? "0 -4px 16px rgba(0,0,0,0.06)" : "none" }}>
-              <button onClick={() => setDrawer(true)} aria-label="Options" className={`${isTablet ? "px-5 gap-2 font-semibold" : "w-14"} h-12 shrink-0 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-100`}><SlidersHorizontal size={20} />{isTablet && "Options"}</button>
+            <div className={`fixed bottom-0 inset-x-0 z-40 bg-[#f8f9fb]/95 backdrop-blur px-3 flex gap-2 ${atQuestion ? "pt-2" : "pt-1"}`} style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))", height: "calc(3.75rem + env(safe-area-inset-bottom))", boxShadow: atQuestion ? "0 -4px 16px rgba(0,0,0,0.06)" : "none" }}>
+              <button onClick={() => setDrawer(true)} aria-label="Options" className={`w-14 h-12 shrink-0 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-100`}><SlidersHorizontal size={20} /></button>
               {problem.exam ? (
                 // an exam-style question reveals its answers part by part inside the question, so the bar just offers the next question
                 <>
@@ -1166,7 +1124,7 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
                 <>
                   <button onClick={() => jump(atQuestion ? 0 : -1)} className="flex-1 h-12 bg-blue-900 text-white rounded-xl font-semibold text-base flex items-center justify-center gap-2 active:bg-blue-800"><Eye size={18} /> {atQuestion ? "Show working" : "Hide working"}</button>
                   {!isPhone && <PinButton keeper={savedUi} size="phone" />}
-                  <button onClick={() => newQuestion()} aria-label="New question" title="New question" className={`${isTablet ? "px-5 gap-2 font-semibold" : "w-14"} h-12 shrink-0 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-100`}><RefreshCw size={20} />{isTablet && "New"}</button>
+                  <button onClick={() => newQuestion()} aria-label="New question" title="New question" className={`w-14 h-12 shrink-0 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-100`}><RefreshCw size={20} /></button>
                 </>
               )}
             </div>

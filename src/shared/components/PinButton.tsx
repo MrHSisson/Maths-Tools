@@ -16,9 +16,8 @@ const Label = ({ text }: { text: string }) => {
 export function PinButton({ keeper, size = "bar", studio = false }: { keeper?: QuestionKeeperMenu; size?: "bar" | "phone"; /** the Studio look: a round pill in the indigo of the Studio pages */ studio?: boolean }) {
   const restyle = useRestyle();
   const [open, setOpen] = useState(false);
-  // on a phone or a tablet the controls are touch targets (40px); the panel opens towards the side that has room, so it never runs off the screen
-  const { phone: isPhone, tablet: isTablet } = useLayoutMode();
-  const touch = isPhone || isTablet;
+  // on a phone or a touch screen the controls are touch targets (40px); the panel opens towards the side that has room, so it never runs off the screen
+  const touch = useLayoutMode().phone || (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches);   // a finger on a tablet held sideways too
   const wrap = useRef<HTMLDivElement>(null);
   const [alignLeft, setAlignLeft] = useState(false);
   useLayoutEffect(() => {

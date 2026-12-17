@@ -66,6 +66,13 @@ Merged main into the Studio branch. The new Networks material (the DB1 Network F
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc. Two conflicts resolved by hand (the Decision overview and Travelling Salesperson, whose new Hamiltonian-cycle and practical-tour generators are kept). Every topic of the five Networks Studio pages opened its working on a laptop and phone at levels 1 and 3 with no errors.
 
+## 2026-12-17 — Studio: canvas rework, phone Simplex tableau, Prim's on a table, tablet code removed
+
+The canvas (the open written page of the working) now has a thin rule down its left with each step numbered on it; the current step's stretch is indigo and the newest step is brought into view with a little of the one before. On a phone the Simplex tableau is pinned at the top, as on the laptop, and the steps and canvas hold only the words and lines. In Prim's on a table the network is the large picture on the beat that adds an edge and the table on the beat that finds the smallest entry (before, the table stayed large for every beat). The old tablet branches in ToolShell, DecisionShell and the worked-example stepper are deleted, with the unused rotate hint; the pin button keeps its touch-sized controls on any touch screen.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Checked on a phone size in headless Chromium (Simplex tableau pinned, canvas rule, Prim's network on an Add beat); not on a real device. The sandbox is not being carried across to the Studio.
+
 ## 2026-12-16 — Studio: wider diagram in the working, one line per arc, centred LP block
 
 - Working pop-up on a laptop or tablet, for a diagram (network, flow, graph, critical path): the diagram takes about two thirds of the width and the working steps about a third, so the diagram is easy to see.

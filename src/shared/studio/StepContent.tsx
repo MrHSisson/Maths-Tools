@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import type { LpRow, SolveStep } from "../decision/types";
+import type { DecisionProblem, LpRow, SolveStep, SxBlock, SxTabView } from "../decision/types";
+import { questionBlocks } from "../decision/lpSimplexSolve";
 import { Row } from "../decision/LpWorking";
 import { SxSolution } from "../decision/SxWorking";
 import { DimRows, dimAdded } from "../decision/DimWorking";
@@ -28,8 +29,21 @@ export const rowsOf = (st: SolveStep): LpRow[] => {
   return captionRows(st);
 };
 
+/** the tableau a simplex step is on: the newest tableau written so far (the question's own before the first), drawn as the developing picture */
+export const tableauAt = (problem: DecisionProblem, steps: SolveStep[], upTo: number): SxTabView | null => {
+  for (let i = upTo; i >= 0; i--) { const t = [...(steps[i]?.sxView?.blocks ?? [])].reverse().find((b: SxBlock): b is SxTabView => b.k === "tab"); if (t) return t; }
+  return [...questionBlocks(problem)].reverse().find((b: SxBlock): b is SxTabView => b.k === "tab") ?? null;
+};
+/** a simplex step without its tableaus (they are the picture): the words and lines it adds */
+export const withoutTableaus = (st: SolveStep): SolveStep => {
+  const v = st.sxView; if (!v) return st;
+  const added = v.blocks.slice(v.blocks.length - (v.fresh ?? 0)).filter((b) => b.k !== "tab");
+  return { ...st, sxView: { blocks: added, fresh: added.length } };
+};
+
 export default function StepContent({ st, size, fresh }: { st: SolveStep; size: StepSize; fresh: boolean }) {
   if (st.sxView) {
+    if (!(st.sxView.fresh ?? 0)) return null;   // a step that adds nothing to draw (its caption says it all)
     const style: CSSProperties | undefined = size === "page" ? undefined : { zoom: size === "roomy" ? 1 : 0.8 };
     return <div style={style}><SxSolution steps={[{ ...st, caption: "" }]} base={size === "page" ? PAGE.base : undefined} /></div>;
   }
