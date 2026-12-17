@@ -9,7 +9,7 @@ describe("the generated tool facts are true", () => {
     expect(tool("lp-simplex").subTools).toBe(5);
     expect(tool("lp-formulate").subTools).toBe(2);
     expect(tool("lp-simplex").levels).toBe(3);
-    expect(tool("minimum-spanning-tree").subTools).toBe(3);
+    expect(tool("minimum-spanning-tree").subTools).toBe(5);
   });
   it("finds a brief by the tool named in its header, not only by its filename", () => {
     expect(tool("lp-simplex").spec).toBe(true);   // specs/linear-programming-simplex.md

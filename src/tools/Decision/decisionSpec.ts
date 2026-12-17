@@ -50,7 +50,7 @@ export const DECISION_CHAPTERS: DecisionChapter[] = [
     ],
   },
   {
-    id: "DB", name: "Networks", toolIds: ["minimum-spanning-tree", "route-inspection", "travelling-salesperson"],
+    id: "DB", name: "Networks", toolIds: ["network-fundamentals", "minimum-spanning-tree", "route-inspection", "travelling-salesperson", "network-modelling"],
     resources: [
       aqa("D1", "D1 Minimum Spanning Tree"), aqa("D1", "D1 Route Inspection"), aqa("D1", "D1 Travelling Salesman"),
       edx("D1", "D1 Minimum connectors - Kruskal's"), edx("D1", "D1 Minimum connectors - Prim's"), edx("D1", "D1 Route inspection"), edx("D2", "D2 Travelling salesman problems"),
@@ -168,10 +168,12 @@ export const DECISION_CHECK_NOTES = {
 
 /** The sub-tools that address each statement (by statement ref). Each sub-tool is listed under one statement only. */
 export const DECISION_PAIRINGS: Record<string, SubToolRef[]> = {
-  // DB: the three network tools. DB1 (the language of networks) and DB5 (refining models) are skills within them, not sub-tools of their own.
-  DB2: [plain("minimum-spanning-tree", "kruskal", "Kruskal's algorithm", true), plain("minimum-spanning-tree", "primNetwork", "Prim's algorithm", true), plain("minimum-spanning-tree", "primMatrix", "Prim's on a table", true)],
-  DB3: [plain("route-inspection", "classify", "Degrees & type", true), plain("route-inspection", "closed", "Closed route", true), plain("route-inspection", "open", "Start and finish", true)],
-  DB4: [plain("travelling-salesperson", "upper", "Nearest neighbour", true), plain("travelling-salesperson", "lower", "Lower bound", true), plain("travelling-salesperson", "bounds", "Both bounds", true), plain("travelling-salesperson", "table", "Table of least distances", true)],
+  // Networks teaching tools, grouped by the AQA statement.
+  DB1: [plain("network-fundamentals", "terms", "Network terminology", true), plain("network-fundamentals", "matrix", "Networks and matrices", true), plain("network-fundamentals", "least", "Least distances", true)],
+  DB2: [plain("minimum-spanning-tree", "trees", "Spanning trees", true), plain("minimum-spanning-tree", "kruskal", "Kruskal's algorithm", true), plain("minimum-spanning-tree", "primNetwork", "Prim's algorithm", true), plain("minimum-spanning-tree", "primMatrix", "Prim's on a table", true), plain("minimum-spanning-tree", "constraints", "Constrained trees", true)],
+  DB3: [plain("route-inspection", "classify", "Degrees & type", true), plain("route-inspection", "closed", "Closed route", true), plain("route-inspection", "open", "Start and finish", true), plain("route-inspection", "walk", "Constructing routes", true)],
+  DB4: [plain("travelling-salesperson", "cycles", "Hamiltonian cycles", true), plain("travelling-salesperson", "upper", "Nearest neighbour", true), plain("travelling-salesperson", "lower", "Lower bound", true), plain("travelling-salesperson", "bounds", "Both bounds", true), plain("travelling-salesperson", "table", "Practical tours", true)],
+  DB5: [plain("network-modelling", "select", "Choosing a model", true), plain("network-modelling", "modify", "Changing a network", true), plain("network-modelling", "evaluate", "Evaluating predictions", true)],
   // DC: network flows. The skills in each statement come first; the exam-style kinds are in DECISION_GROUPS and DECISION_EXAM.
   DC1: [nf("initialFind", "Find a flow", "as"), nf("missingFlow", "Missing flow", "as")],
   DC2: [nf("cutValue", "Cut values", "as"), nf("cutTable", "Table of cuts", "as")],

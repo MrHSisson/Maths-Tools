@@ -882,6 +882,16 @@
   },
   {
    "status": "Done (recent)",
+   "title": "Networks at a glance",
+   "blocks": [
+    {
+     "t": "p",
+     "s": "The Decision hub has a Developing tools draft comparing three objectives on the same network, with an A4 print layout."
+    }
+   ]
+  },
+  {
+   "status": "Done (recent)",
    "title": "Decks: see new deck content before its code is merged",
    "blocks": [
     {
@@ -1475,7 +1485,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "sections": [
     {
      "title": "Intention",
@@ -1522,7 +1532,8 @@
        "t": "ul",
        "items": [
         "`docs/architecture/DECISION_SHELL_PLAN.md`",
-        "`specs/resource-levelling.md`, `specs/cpa-skill-tools.md`"
+        "`specs/resource-levelling.md`, `specs/cpa-skill-tools.md`",
+        "`specs/network-practice.md` covers the Networks diagram families and mathematical challenge options."
        ]
       }
      ]
@@ -1534,6 +1545,7 @@
       {
        "t": "ul",
        "items": [
+        "Networks (DB) has a printable At a Glance draft in Developing tools. Review this page before extending the format to other chapters.",
         "Critical Path Analysis was split into four skill tools plus an exam page (`/cpa-networks`, `/cpa-times`, `/cpa-changes`, `/cpa-charts`, `/cpa-exam`). Shared code is `src/shared/decision/CpaTool.tsx`, `cpaHomes.ts`, `cpaGenerate.ts`. The map of old tab to new tool is `cpaHomes.ts`.",
         "Linear Programming, Resource levelling and Critical Path notes below are the old pathway files, kept whole.",
         "The `resource-levelling` lesson deck still names the old tool; to attach it change `tool` and `toolPath` to `cpa-charts` and its path.",
@@ -2828,7 +2840,7 @@
        "t": "ul",
        "items": [
         "**The list at the top of the card** reads `studioRows` in `src/projectPlan/catalogue.ts`; add a tool to its `onStudio` set when it gets a Studio page (alongside the hub's `STUDIO_PAGE` map). Nothing is stored in the plan.",
-        "**On the Studio now (Developing-tools mode):** Formulating, Graphical and Simplex Linear Programming; the Linear Programming exam page (`/studio-lab`); the five Game theory tools (Pay-off Matrices, Play-Safe and Stability, Dominance, Mixed Strategies, Games as Linear Programmes); Work Done, Energy, Power and Elastic Strings. **Every Decision and Mechanics tool in the list is now on the Studio** (Minimum Spanning Tree, Travelling Salesperson, Route Inspection, the five Critical Path tools, Network Flows, Dimensional Analysis joined on 2026-12-16). Hubs: the `STUDIO_PAGE` maps in `src/tools/Decision/DecisionOverview.tsx` and `src/tools/FurtherMechanics/FurtherMechanics.tsx`; a violet \"Studio\" tag marks each one.",
+        "**On the Studio now (Developing-tools mode):** Formulating, Graphical and Simplex Linear Programming; the Linear Programming exam page (`/studio-lab`); the five Game theory tools (Pay-off Matrices, Play-Safe and Stability, Dominance, Mixed Strategies, Games as Linear Programmes); Work Done, Energy, Power and Elastic Strings. **Every Decision and Mechanics tool in the list is now on the Studio** (Minimum Spanning Tree, Travelling Salesperson, Route Inspection, the five Critical Path tools, Network Flows, Dimensional Analysis joined on 2026-12-16; Network Fundamentals and Network Modelling, new on main, joined on 2026-12-17). Hubs: the `STUDIO_PAGE` maps in `src/tools/Decision/DecisionOverview.tsx` and `src/tools/FurtherMechanics/FurtherMechanics.tsx`; a violet \"Studio\" tag marks each one.",
         "**A wrapper** is about ten lines: `src/tools/TeacherTools/Studio<Tool>.tsx`, `export const <tool>Props` in the tool file, a registry entry with `enabled: false`, a `STUDIO_PAGE` line, and its own working fold if needed (`lpCondense.ts` is the model).",
         "**What the Studio page now does for these tools** (`StudioSkill`): the tool's own canvas, or the network when it has none; the matrix under the picture when the problem shows one; the key (`legend`) and `canvasFooter`; a topic's `when` choice (course, practice) carries with it, and the top options (Course, Practice) are not in Customise; the topic menu is grouped by the tool's `chooser` groups; an exam-style question (`problem.exam`) opens the exam page (`StudioQuestion`) with the tool's canvas. The Critical Path tools pass `shell` to `CpaTool` (`<CpaTool home=… shell={…StudioSkill…} />`).",
         "**The developing picture on a phone** (2026-12-16): the working pop-up on a phone pinned only a graph or a mechanics diagram, so a network, flow or critical-path picture was missing from the working. `PhoneWorking` now takes `shown` and pins the tool's own picture at a step (a `data-developing-picture` box, 34vh, scrolling sideways like the old page). Audited on every Critical Path topic at 390px: the picture is there at every step and changes as the working goes (Changes: only 3 picture states over 15 steps, which is how that tool's views are written). Flows and the other network tools use the same pin; check each by eye.",
@@ -4966,6 +4978,52 @@
     }
    ]
   },
+  "network-fundamentals": {
+   "subTools": [
+    {
+     "key": "terms",
+     "name": "Network terminology",
+     "purpose": "Interpret nodes, arcs, degrees and weights",
+     "levels": []
+    },
+    {
+     "key": "matrix",
+     "name": "Networks and matrices",
+     "purpose": "Convert between diagrams and tables of direct distances",
+     "levels": []
+    },
+    {
+     "key": "least",
+     "name": "Least distances",
+     "purpose": "Find shortest connections and complete distance tables",
+     "levels": []
+    }
+   ],
+   "changes": []
+  },
+  "network-modelling": {
+   "subTools": [
+    {
+     "key": "select",
+     "name": "Choosing a model",
+     "purpose": "Connect sites, cover roads or visit destinations",
+     "levels": []
+    },
+    {
+     "key": "modify",
+     "name": "Changing a network",
+     "purpose": "Replan after closures and price changes",
+     "levels": []
+    },
+    {
+     "key": "evaluate",
+     "name": "Evaluating predictions",
+     "purpose": "Test assumptions against observations and deadlines",
+     "levels": []
+    }
+   ],
+   "changes": []
+  },
   "minimum-spanning-tree": {
    "subTools": [
     {
@@ -4985,6 +5043,18 @@
      "name": "Prim's on a table",
      "purpose": "Grow the tree from a distance table",
      "levels": []
+    },
+    {
+     "key": "trees",
+     "name": "Spanning trees",
+     "purpose": "Recognise, construct and compare spanning trees",
+     "levels": []
+    },
+    {
+     "key": "constraints",
+     "name": "Constrained trees",
+     "purpose": "Handle forbidden and compulsory links",
+     "levels": []
     }
    ],
    "changes": [
@@ -4996,6 +5066,12 @@
   },
   "travelling-salesperson": {
    "subTools": [
+    {
+     "key": "cycles",
+     "name": "Hamiltonian cycles",
+     "purpose": "Check visits and construct a cycle",
+     "levels": []
+    },
     {
      "key": "upper",
      "name": "Nearest neighbour",
@@ -5016,8 +5092,8 @@
     },
     {
      "key": "table",
-     "name": "Table of least distances",
-     "purpose": "Fill in the shortest distance between every pair",
+     "name": "Practical tours",
+     "purpose": "Trace journeys and interpret bounds on real roads",
      "levels": []
     }
    ],
@@ -5062,6 +5138,12 @@
      "key": "open",
      "name": "Start and finish",
      "purpose": "Choose where to start and finish for the shortest route",
+     "levels": []
+    },
+    {
+     "key": "walk",
+     "name": "Constructing routes",
+     "purpose": "Trace an optimal walk and account for every repeated road",
      "levels": []
     }
    ],
@@ -6107,6 +6189,22 @@
     {
      "date": "2026-12-16",
      "title": "Game theory on the Studio"
+    }
+   ]
+  },
+  "studio-network-fundamentals": {
+   "changes": [
+    {
+     "date": "2026-12-17",
+     "title": "Studio: brought up to date with the new Networks work on main"
+    }
+   ]
+  },
+  "studio-network-modelling": {
+   "changes": [
+    {
+     "date": "2026-12-17",
+     "title": "Studio: brought up to date with the new Networks work on main"
     }
    ]
   },

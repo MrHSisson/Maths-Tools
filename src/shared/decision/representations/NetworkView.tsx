@@ -1,3 +1,4 @@
+import { networkDrawing } from "../networkDrawing";
 import { useMemo } from "react";
 import type { EdgeState, Network, NodeRole, SolveStep } from "../types";
 
@@ -36,6 +37,7 @@ const WEIGHT_FILL: Record<EdgeState, string> = {
 };
 
 interface NetworkViewProps {
+  drawingNetwork?: Network;
   network: Network;
   /** Colour edges by this beat's states; omit for a plain idle network. */
   step?: SolveStep;
@@ -68,13 +70,14 @@ export function networkBox(network: Network): Box {
   return { x: Math.min(...xs) - pad, y: Math.min(...ys) - pad - 14, w: Math.max(...xs) - Math.min(...xs) + pad * 2, h: Math.max(...ys) - Math.min(...ys) + pad * 2 + 14 };
 }
 
-export default function NetworkView({ network, step, directed = false, showWeights = true, qIndex, background = "#f8fafc", box, onNodeDown, onWeightClick }: NetworkViewProps) {
+export default function NetworkView({ network, drawingNetwork, step, directed = false, showWeights = true, qIndex, background = "#f8fafc", box, onNodeDown, onWeightClick }: NetworkViewProps) {
   const nodeById = useMemo(() => {
     const m: Record<string, { id: string; x: number; y: number }> = {};
     for (const n of network.nodes) m[n.id] = n;
     return m;
   }, [network.nodes]);
-  const frame = useMemo(() => box ?? networkBox(network), [box, network]);
+  const drawing = useMemo(() => drawingNetwork && networkDrawing(drawingNetwork), [drawingNetwork]);
+  const frame = box ?? drawing?.frame ?? networkBox(network);
   const stateOf = (edgeId: string): EdgeState => step?.edgeStates[edgeId] ?? "idle";
 
   return (
@@ -110,11 +113,13 @@ export default function NetworkView({ network, step, directed = false, showWeigh
           const x2 = b.x - ux * NODE_R;
           const y2 = b.y - uy * NODE_R;
           const lt = e.labelAt ?? 0.5;
-          const mx = a.x + dx * lt;
-          const my = a.y + dy * lt;
+          const road = drawing?.lines.get(e.id);
+          const mx = road?.x ?? a.x + dx * lt;
+          const my = road?.y ?? a.y + dy * lt;
           return (
             <g key={e.id} style={{ transition: "opacity 220ms" }} opacity={sty.opacity}>
-              <line
+              {road ? <path d={road.d} fill="none" stroke={st === "idle" ? "#334155" : sty.stroke}
+                strokeWidth={st === "idle" ? 1.8 : sty.width} strokeLinecap="round" strokeDasharray={sty.dash} /> : <line
                 x1={x1}
                 y1={y1}
                 x2={x2}
@@ -125,11 +130,12 @@ export default function NetworkView({ network, step, directed = false, showWeigh
                 strokeDasharray={sty.dash}
                 markerEnd={directed ? "url(#dm-arrow)" : undefined}
                 style={{ transition: "stroke 220ms, stroke-width 220ms" }}
-              />
+              />}
+              {road && step?.copies?.includes(e.id) && <path d={road.copy} fill="none" stroke="#7c3aed" strokeWidth={2.5} strokeDasharray="7 4" />}
               {showWeights && (
                 <g onClick={onWeightClick ? () => onWeightClick(e.id) : undefined} onPointerDown={onWeightClick ? (ev) => ev.stopPropagation() : undefined} style={{ cursor: onWeightClick ? "pointer" : undefined }}>
-                  <rect x={mx - 13} y={my - 12} width={26} height={22} rx={5} fill="#ffffff" stroke={onWeightClick ? "#93c5fd" : "#e2e8f0"} strokeWidth={1} />
-                  <text x={mx} y={my} textAnchor="middle" dominantBaseline="central" fontSize={15} fontWeight={700} fill={WEIGHT_FILL[st]} style={{ transition: "fill 220ms" }}>
+                  {!road && <rect x={mx - Math.max(13, String(e.weight).length * 5)} y={my - 12} width={Math.max(26, String(e.weight).length * 10)} height={22} rx={5} fill="#ffffff" stroke={onWeightClick ? "#93c5fd" : "#e2e8f0"} strokeWidth={1} />}
+                  <text x={mx} y={my} textAnchor="middle" dominantBaseline="central" fontSize={road ? 18 : 15} fontWeight={road ? 500 : 700} stroke={road ? "white" : undefined} strokeWidth={road?.inline ? 6 : 3} paintOrder="stroke" fill={WEIGHT_FILL[st]} style={{ transition: "fill 220ms" }}>
                     {e.weight}
                   </text>
                 </g>
@@ -137,8 +143,8 @@ export default function NetworkView({ network, step, directed = false, showWeigh
               {step?.edgeOrder?.[e.id] && (
                 // the number this edge was chosen at, on the corner of its weight label
                 <g style={{ pointerEvents: "none" }}>
-                  <circle cx={mx + 15} cy={my - 15} r={10} fill="#15803d" stroke="#ffffff" strokeWidth={2} />
-                  <text x={mx + 15} y={my - 15} textAnchor="middle" dominantBaseline="central" fontSize={12} fontWeight={800} fill="#ffffff">
+                  <circle cx={road?.badge.x ?? mx + 15} cy={road?.badge.y ?? my - 15} r={10} fill="#15803d" stroke="#ffffff" strokeWidth={2} />
+                  <text x={road?.badge.x ?? mx + 15} y={road?.badge.y ?? my - 15} textAnchor="middle" dominantBaseline="central" fontSize={12} fontWeight={800} fill="#ffffff">
                     {step.edgeOrder[e.id]}
                   </text>
                 </g>
@@ -151,14 +157,21 @@ export default function NetworkView({ network, step, directed = false, showWeigh
         {network.nodes.map((n) => {
           const annot = step?.nodeStates?.[n.id];
           const role = step?.nodeRoles?.[n.id];
+          const letter = drawing?.letters.get(n.id);
           const ring = role ? NODE_ROLE_STYLE[role] : { fill: "#ffffff", stroke: "#1e3a8a" };
           return (
             <g key={n.id} onPointerDown={onNodeDown ? (ev) => onNodeDown(n.id, ev) : undefined} style={{ cursor: onNodeDown ? "move" : "default", touchAction: onNodeDown ? "none" : undefined }}>
-              <circle cx={n.x} cy={n.y} r={NODE_R} fill={ring.fill} stroke={ring.stroke} strokeWidth={role === "current" ? 4 : 2.75} strokeDasharray={role === "deleted" ? "5 4" : undefined} style={{ transition: "fill 220ms, stroke 220ms" }} />
-              <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize={18} fontWeight={800} fill={role === "deleted" ? "#6b7280" : "#1e3a8a"} style={{ userSelect: "none", pointerEvents: "none" }}>
+              <circle data-junction={letter ? n.id : undefined} cx={n.x} cy={n.y} r={letter ? (annot ? 11 : role ? 8 : 5.5) : NODE_R} fill={letter && !role ? (annot ? "#1e3a8a" : "#172033") : ring.fill} stroke={letter && !role ? "none" : ring.stroke} strokeWidth={role === "current" ? 4 : 2.75} strokeDasharray={role === "deleted" ? "5 4" : undefined} style={{ transition: "fill 220ms, stroke 220ms" }} />
+              <text x={letter?.x ?? n.x} y={letter?.y ?? n.y} textAnchor="middle" dominantBaseline="central"
+                fontSize={letter ? 20 : 18} fontStyle={letter ? "italic" : undefined} fontWeight={letter ? 600 : 800}
+                stroke={letter ? "white" : undefined} strokeWidth={3} paintOrder="stroke"
+                fill={role === "deleted" ? "#6b7280" : letter ? "#172033" : "#1e3a8a"} style={{ userSelect: "none", pointerEvents: "none" }}>
                 {n.label ?? n.id}
               </text>
-              {annot && (
+              {annot && letter && (
+                <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize={14} fontWeight={700} fill={role ? "#172033" : "white"}>{annot}</text>
+              )}
+              {annot && !letter && (
                 // a solid badge on the vertex's top-right shoulder (visit order, labels…)
                 <g style={{ pointerEvents: "none" }}>
                   <rect x={n.x + NODE_R * 0.55} y={n.y - NODE_R * 1.45} width={Math.max(22, annot.length * 9 + 12)} height={22} rx={11} fill="#1e3a8a" stroke="#ffffff" strokeWidth={2} />

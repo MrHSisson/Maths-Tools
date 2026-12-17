@@ -48,7 +48,7 @@ export default function SandboxBoard({ problem, step, steps, idx = -1, onStep, r
   const [weights, setWeights] = useState(true);
   const [editing, setEditing] = useState<{ id: string; value: string } | null>(null); // a weight being changed (standalone page)
   const [grid, setGrid] = useState(true);
-  const hasMatrix = !isFlow && (problem.matrixMode ?? "off") !== "off";
+  const hasMatrix = !isFlow && (problem.matrixMode === "question" || (problem.matrixMode === "working" && !!step));
   const [matrix, setMatrix] = useState(hasMatrix && problem.matrixMode === "question");
   const narrow = useLayoutMode().phone;   // honours the landing page's "view as" setting
   // a different drawing (the standalone page loading another graph, a new question) starts from its own layout; a changed weight does not move anything
@@ -93,7 +93,7 @@ export default function SandboxBoard({ problem, step, steps, idx = -1, onStep, r
     }
     // a beat that draws its own network (the complete network of least distances) is shown as it is: its vertices are not the question's, so they do not drag
     if (step?.network) return <NetworkView network={step.network} step={step} showWeights={weights} box={networkBox(step.network)} background="transparent" />;
-    return <NetworkView network={{ ...netOf(problem), nodes }} step={step} showWeights={weights} box={box} onNodeDown={onNodeDown} onWeightClick={onWeightChange ? (id) => setEditing({ id, value: String(netOf(problem).edges.find((e) => e.id === id)?.weight ?? "") }) : undefined} background="transparent" />;
+    return <NetworkView network={{ ...netOf(problem), nodes, edges: !step && problem.vertexOnlyQuestion ? [] : netOf(problem).edges }} step={step} showWeights={weights} box={box} onNodeDown={onNodeDown} onWeightClick={onWeightChange ? (id) => setEditing({ id, value: String(netOf(problem).edges.find((e) => e.id === id)?.weight ?? "") }) : undefined} background="transparent" />;
   })();
 
   const moved = Object.keys(pos).length > 0;
@@ -136,7 +136,7 @@ export default function SandboxBoard({ problem, step, steps, idx = -1, onStep, r
           )}
           {matrix && hasMatrix && (
             <div style={{ position: "absolute", left: 12, top: 12, maxWidth: "calc(100% - 24px)", overflow: "auto", background: "#fff", borderRadius: 12, boxShadow: "0 6px 24px rgba(15,23,42,0.14)", border: "1px solid #e2e8f0", padding: 10 }}>
-              <MatrixView network={netOf(problem)} step={step} bare missing={matrixMissing} />
+              <MatrixView network={netOf(problem)} step={step ?? (problem.givenMatrix ? {edgeStates:{},caption:"",matrix:problem.givenMatrix} : undefined)} bare missing={matrixMissing} />
             </div>
           )}
         </div>

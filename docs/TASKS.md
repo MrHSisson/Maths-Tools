@@ -24,6 +24,10 @@ Anything visual is checked at phone, tablet and laptop (see `CLAUDE.md`).
 
 ## Done (recent)
 
+### Networks at a glance
+
+The Decision hub has a Developing tools draft comparing three objectives on the same network, with an A4 print layout.
+
 ### Decks: see new deck content before its code is merged
 Done 2026-11-21 on branch `claude/great-heisenberg-5a3nko` (pull request 146), takes effect when merged and deployed. The deck server now keeps a question that needs newer code (a new question format or rectilinear shape or version), the site shows "This needs a newer version of the site" for it, and a branch preview (same storage) draws it properly; a deck with such content cannot be published. A separate preview database and bypass secret were judged not needed; `.claude/settings.json` allows the routine deck commands (whether a push still prompts is to be confirmed after the merge).
 Links: `scripts/deck.mjs`, `api/_decks.ts`, `docs/reference/decks.md`

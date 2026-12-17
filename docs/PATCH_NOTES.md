@@ -52,6 +52,13 @@ Every Studio page's laptop working now goes through one layout component (Workin
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc. Smoke-tested every Studio page (28) on a laptop and a phone: working opens and steps through with no errors; the exam pages (cpa-exam, flow-exam, lab) have their own working flow and behave as before.
 
+## 2026-12-17 — Studio: brought up to date with the new Networks work on main
+
+Merged main into the Studio branch. The new Networks material (the DB1 Network Fundamentals and DB5 Network Modelling tools, the new Minimum Spanning Tree, Route Inspection and Travelling Salesperson topics and the practical-network question families, the Networks At a Glance sheet) now shows in the Studio too. Network Fundamentals and Network Modelling have Studio pages (`/studio-network-fundamentals`, `/studio-network-modelling`) and Studio links on the Decision hub; the Studio hub's DB1 to DB5 chapter keeps main's At a Glance tab. On a phone, a tall question table (nine vertices) no longer spills out of its card over the buttons: it scrolls inside the card.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Two conflicts resolved by hand (the Decision overview and Travelling Salesperson, whose new Hamiltonian-cycle and practical-tour generators are kept). Every topic of the five Networks Studio pages opened its working on a laptop and phone at levels 1 and 3 with no errors.
+
 ## 2026-12-16 — Studio: wider diagram in the working, one line per arc, centred LP block
 
 - Working pop-up on a laptop or tablet, for a diagram (network, flow, graph, critical path): the diagram takes about two thirds of the width and the working steps about a third, so the diagram is easy to see.
@@ -252,6 +259,36 @@ Notes: Branch claude/lucid-einstein-6o9fwc.
 
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc. Checked headless at 1366 px wide on Augment flow, Graphical, MST and Simplex (no picture, so none added); Phone checked headless at 390 px on Graphical LP, Mixed strategies and Augment flow.
+
+## 2026-12-16 — Networks at a glance
+
+In Developing tools, open Decision Maths → Networks → At a Glance. Start with network language and choosing an objective. Each method explains its purpose, reasoning and techniques before its worked example. Compare the three objectives in horizontal panels. Expand one guide in place or open all three together. Use the searchable glossary to compare terms and the explanations to see why each algorithm works. The material follows Cambridge AQA Discrete chapter 2 and DB1–5. Other chapters and the public hub are unchanged.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, Networks at a glance (codex/networks-glance). Review before rolling out further topics.
+
+## 2026-12-16 — Networks teaching tools
+
+In Developing tools, open Networks under Decision Maths. DB1 covers terminology, both directions of matrix conversion, and least distances from a single connection through to a complete table. DB2 adds recognising, constructing and comparing trees, then finding minimum trees with forbidden or compulsory links. DB3 adds endpoint choices and a step-by-step walk over duplicated roads.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, Networks (codex/networks-glance).
+- DB4 adds Hamiltonian cycles and practical tours. Trace real roads and adjust both bounds for service time.
+- DB5 asks students to select a method, replan around closures, test predictions and interpret deadlines.
+
+## 2026-12-16 — More varied Networks diagrams
+
+Minimum Spanning Tree, Route Inspection and Travelling Salesperson now use uneven junctions, branches and linked clusters. New questions vary the spacing while keeping the same drawing through each solution. Junctions use solid dots with separate letters. Weights sit beside roads where space allows and some outer roads curve. Complete networks still join every pair of vertices.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, Networks (codex/networks-glance).
+
+## 2026-12-16 — Networks practice challenges
+
+Choose Two minimum trees to exchange tied links on a cycle. Practise with installation costs or decimal kilometres. In Route Inspection, try an indirect repeat or a closed route where taking the shortest pair first costs more overall. In Travelling Salesperson, improve a nearest-neighbour tour, compare two vertex deletions or prove optimality with matching bounds. New diagrams include nested roads, bypasses and busy junctions.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, Networks (codex/networks-glance).
 
 ## 2026-12-15 — Open worksheets in the library
 

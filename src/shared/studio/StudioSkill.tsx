@@ -282,7 +282,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   const qs = config.questionStage;
   const stageFig = !!qs?.figure && (!qs.hasFigure || qs.hasFigure(problem)) && (!qs.figureInStudio || qs.figureInStudio(problem));   // the tool's own question picture (a table, a given graph)
   // the canvas before any working: a graph's blank axes on their own (not the old page's "your graph and working build up here"), any other tool's canvas as it is
-  const canvasFigure = problem.gx ? <WithExpand className="h-[min(46vh,420px,80vw)] lg:h-full"><GxGraphOnly p={problem} step={undefined} /></WithExpand> : <div className="h-[min(46vh,420px)] lg:h-full"><Figure problem={problem} shown={shown} step={undefined} height="100%" /></div>;
+  const canvasFigure = problem.gx ? <WithExpand className="h-[min(46vh,420px,80vw)] lg:h-full"><GxGraphOnly p={problem} step={undefined} /></WithExpand> : <div className="h-[min(46vh,420px)] overflow-y-auto lg:h-full lg:overflow-visible"><Figure problem={problem} shown={shown} step={undefined} height="100%" /></div>;
   // a tool with its own Studio question layout (mechanics: the diagram alone in its cell, the givens under the words) uses that; otherwise its question figure or its canvas as it stands
   const studioFigRaw = qs?.studio ? (qs.studio.figure?.(problem, false) ?? null) : null;
   const studioFig = studioFigRaw ? <WithExpand className="h-full">{studioFigRaw}</WithExpand> : null;   // a mechanics diagram: its own full screen button

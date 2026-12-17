@@ -1,0 +1,64 @@
+.db-glance {
+  & .db-glossary { margin-top:1rem; padding:1rem 1.25rem; line-height:1.5 }
+  & summary { cursor:pointer; font-weight:600; color:#0f172a; font-size:1.125rem }
+  & summary span { color:#4338ca; margin-left:.75rem; font-size:.875rem }
+  & input { width:100%; padding:.65rem .85rem; border:1px solid #94a3b8; border-radius:.6rem; margin:1rem 0 }
+  & dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr)); gap:1rem 2rem }
+  & dl div { padding-top:.75rem; border-top:1px solid #e2e8f0 }
+  & dt { font-weight:600; color:#3730a3 }
+  & dd { margin-top:.25rem; font-size:.95rem }
+  & .db-basics, & aside { display:grid; gap:.65rem 1.6rem; padding:1.25rem; font-size:.95rem; line-height:1.55 }
+  & h3 { grid-column:1/-1; color:#0f172a; font-size:1.125rem; font-weight:600; line-height:1.25; letter-spacing:-.02em }
+  & b, & strong { font-weight:600; color:#0f172a }
+  & .db-methods { display:grid; gap:1rem; margin:.35rem 0 1.25rem }
+  & .db-details { padding:clamp(1rem,2vw,1.65rem); display:grid; gap:1.4rem; line-height:1.55 }
+  & .db-notes { display:grid; gap:1rem; align-content:start }
+  & .db-summary {
+    display:grid; align-items:center; text-align:left; width:100%; gap:1.35rem;
+    grid-template-columns: minmax(15rem,1.25fr) 2fr 1fr auto;
+    padding:1.35rem; border-radius:1rem; letter-spacing:normal;
+  }
+  & .db-summary:hover { background:#f8fafc }
+  & .db-summary[aria-expanded=true] { background:#f8faff; border-radius:1rem 1rem 0 0 }
+  & .db-chevron { color:#64748b }
+  & [aria-expanded=true] .db-chevron { transform:rotate(180deg); color:#4338ca }
+  & .db-title { display:flex; align-items:center; gap:.85rem }
+  & .db-symbol { display:grid; place-items:center; padding:.65rem; border-radius:.8rem; background:#eef2ff; color:#4338ca }
+  & article:nth-child(2) .db-symbol { color:#0f766e; background:#e6f7f4 }
+  & article:nth-child(3) .db-symbol { color:#7e22ce; background:#faf0ff }
+  & .db-goal { display:block; color:#475569; font-size:.8rem; font-weight:500 }
+  & .db-name { display:block; font-weight:600; letter-spacing:-.025em; margin-top:.25rem; font-size:1.15rem }
+  & .db-purpose { color:#334155; font-size:.95rem; font-weight:400; line-height:1.5 }
+  & .db-result { font-size:.92rem; line-height:1.45; border-left:1px solid #d6dce6; padding-left:1.25rem; color:#3730a3 }
+  & .db-details { border-top:1px solid #e2e8f0 }
+  @media screen {
+    & .db-closed { display:none }
+    & .db-notes section { border:1px solid #e2e8f0; border-radius:.8rem; padding:1rem }
+  }
+  @media screen and (max-width: 1050px) {
+    & .db-summary { grid-template-columns:1fr auto; gap:.65rem; padding:1rem }
+    & .db-chevron { grid-area:1/2 }
+    & .db-result, & .db-purpose { grid-column:1/-1; border:none; padding:0 }
+  }
+  & h4 { font-weight:600; color:#0f172a; font-size:1.05rem }
+
+  & ol { counter-reset:step }
+  & li { counter-increment:step; display:grid; grid-template-columns:1.5rem 1fr; gap:.6rem; margin-top:.65rem }
+  & li::before { content:counter(step); border-radius:50%; background:#eef2ff; color:#4338ca; font-size:.825rem; font-weight:600; text-align:center; line-height:1.5rem; height:1.5rem }
+  & .db-key { background:#f1f5f9; padding:.8rem 1rem; border-radius:.75rem; font-size:.94rem }
+  & figure { align-self:start; border:1px solid #e2e8f0; border-radius:.85rem; padding:1rem; font-size:.94rem }
+  & .db-total { display:flex; justify-content:space-between; align-items:center; font-weight:600; color:#0f172a }
+  & .db-total strong { background:#eef2ff; color:#3730a3; padding:.2em .6em; border-radius:.5em }
+  & .db-map { aspect-ratio:1.42; max-width:17rem; margin:auto }
+  & figcaption { text-align:center; font-size:.85rem; padding-bottom:1rem; border-bottom:1px solid #e2e8f0; margin-bottom:1rem }
+  @media screen and (min-width: 850px) {
+    & .db-basics { grid-template-columns:1fr 1fr }
+    & aside { grid-template-columns:repeat(3,1fr) }
+    & .db-details { grid-template-columns:minmax(0,1fr) minmax(17rem,31%); gap:2rem }
+
+  }
+  @media screen and (min-width: 1140px) {
+    & .db-notes { grid-template-columns:1fr 1fr; column-gap:1.6rem }
+    & .db-notes > :not(section) { grid-column:1/-1 }
+  }
+}

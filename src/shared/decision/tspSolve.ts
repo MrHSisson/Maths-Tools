@@ -443,13 +443,34 @@ export function solveTsp(p: DecisionProblem): SolveStep[] {
     // the tour is on the complete network: say what route in the ORIGINAL network it is
     const rb = practical ? routeBeat(c0, runs[bestIdx].tour, upper) : null;
     if (rb) steps.push(rb);
+    if (p.improvement) {
+      const { tour, total } = p.improvement;
+      const states = idle(c);
+      for (const id of pathEdges(c,tour)) states[id] = "tree";
+      const weights = tour.slice(1).map((v,i) => real.dist[tour[i]][v]);
+      steps.push(onK({
+        caption: `Nearest neighbour chooses locally. A better tour, ${tour.join("–")}, costs ${weights.join(" + ")} = ${total}, saving ${upper! - total}.`,
+        phase: "Improve the tour", edgeStates: states, route: tour, matrix: fullTable(c), matrixTitle: title,
+        runningTotal: upper, totalLabel: "Nearest neighbour",
+      }));
+    }
   }
   if (kind === "tspLower" || kind === "tspBounds") {
     const r = lowerBeats(c, p.deleted!);
     steps.push(...r.steps.map(onK));
+    if (p.compareDeletion) {
+      const second = lowerBeats(c, p.compareDeletion);
+      steps.push(...second.steps.map(onK));
+      const stronger = Math.max(r.lower, second.lower);
+      steps.push(onK({
+        caption: `Deleting ${p.deleted} gives ${r.lower}. Deleting ${p.compareDeletion} gives ${second.lower}. Both are lower bounds, so the optimum is at least ${stronger}.`,
+        phase: "Compare lower bounds", runningTotal: stronger, totalLabel: "Best lower bound",
+        edgeStates: idle(c), matrix: fullTable(c), matrixTitle: title,
+      }));
+    }
     if (kind === "tspBounds") {
       steps.push(onK({
-        caption: `Upper bound ${upper}, lower bound ${r.lower}: ${r.lower} ≤ optimal tour ≤ ${upper}.`,
+        caption: `Upper bound ${upper}, lower bound ${r.lower}: ${r.lower} ≤ optimal tour ≤ ${upper}.` + (r.lower === upper ? " The tour attains the lower bound, so no cheaper tour is possible." : ""),
         phase: "Interval",
         edgeStates: idle(c),
         matrix: fullTable(c),

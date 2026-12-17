@@ -2,8 +2,7 @@
 // Graph bank — where the weight labels go (pure geometry, no React).
 //
 // A bank graph's vertices are authored; its weight labels are OPTIMISED once, offline (`optimiseLabels`) and baked into
-// graphBankLabels.generated.ts, so a question never searches for a layout at run time and every drawing of a bank graph is
-// identical and known-good. `measureLabels` re-measures a baked layout independently (graphBank.test.ts), so a drawing that
+// graphBankLabels.generated.ts, giving each diagram a tested baseline before the practice tools vary node positions. `measureLabels` re-measures a baked layout independently (graphBank.test.ts), so a drawing that
 // drifts out of tolerance fails CI.
 //
 // What a label must clear (every edge of the graph present — the worst case; optional edges only ever remove clutter):

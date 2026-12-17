@@ -4,8 +4,8 @@
 //   • degreeMap / oddVertices   — which vertices have an odd number of edges;
 //   • shortestPaths(net)        — least distances and routes between every pair (Floyd–Warshall);
 //   • inspectRoute(net, ends?)  — the whole working as data: total weight of the edges, every way of pairing the odd vertices
-//                                 with its cost, the cheapest pairing, the edges to repeat. With `ends` (an odd start and an odd
-//                                 finish) those two need no repeats and only the REST are paired — the "start at A, finish at B" question;
+//                                 with its cost, the cheapest pairing, the edges to repeat. With `ends` toggle the parity of
+//                                 both endpoints before pairing — the "start at A, finish at B" question;
 //   • eulerRoute(net, …)        — an actual route (Hierholzer) over the network plus the repeated edges, so the working can end with one;
 //   • generateRouteNetwork()    — a network from the graph bank (GRAPH_POLICY.routeInspection) with a chosen number of odd vertices.
 //
@@ -107,9 +107,9 @@ export interface InspectionRun {
   totalWeight: number;
   degrees: Record<string, number>;
   odd: string[];
-  /** with `ends`: the start and finish (both odd) — they are not paired */
+  /** with `ends`: the two vertices which should be odd in the final walk */
   ends?: { start: string; end: string };
-  /** the odd vertices that DO have to be paired (all of them, or all but the two ends) */
+  /** the odd vertices that DO have to be paired (the symmetric difference with the requested endpoints) */
   toPair: string[];
   shortest: Shortest;
   pairings: Pairing[];
@@ -126,8 +126,8 @@ export interface InspectionRun {
 export function inspectRoute(net: Network, ends?: { start: string; end: string }): InspectionRun {
   const degrees = degreeMap(net);
   const odd = oddVertices(net);
-  if (ends && (!odd.includes(ends.start) || !odd.includes(ends.end) || ends.start === ends.end)) throw new Error("inspectRoute: the start and finish must be two different odd vertices");
-  const toPair = ends ? odd.filter((v) => v !== ends.start && v !== ends.end) : odd;
+  if (ends && (ends.start===ends.end || !(ends.start in degrees) || !(ends.end in degrees))) throw new Error("Choose two distinct endpoints in the network");
+  const toPair = ends ? net.nodes.map(n=>n.id).filter(v=>odd.includes(v)!==(v===ends.start || v===ends.end)).sort() : odd;
   const shortest = shortestPaths(net);
   const pairings: Pairing[] = pairingsOf(toPair).map((pairs) => {
     const lengths = pairs.map(([a, b]) => shortest.dist[a][b]);
@@ -188,10 +188,10 @@ interface RouteNetwork { network: Network; run: InspectionRun; start: string; en
  * classify question also draws 0, so a network with none is met too); the cheapest pairing is unique; and above Level 1 the cheapest
  * connection between some pair of odd vertices is NOT simply the edge between them (so the shortest-path work is real).
  */
-export function generateRouteNetwork(level: 1 | 2 | 3, kind: RouteKind, odd: OddChoice = "any", triangle: TriangleChoice = "either"): RouteNetwork {
+export function generateRouteNetwork(level: 1 | 2 | 3, kind: RouteKind, odd: OddChoice = "any", triangle: TriangleChoice = "either", challenge: "standard" | "pairing" | "via" = "standard"): RouteNetwork {
   const spec = ROUTE_LEVELS[level];
   for (let attempt = 0; attempt < 6000; attempt++) {
-    const want = kind === "routeClassify"
+    const want = challenge === "pairing" || (kind === "routeOpen" && (challenge === "via" || triangle === "breaks")) ? 4 : kind === "routeClassify"
       ? (odd === "two" ? 2 : odd === "four" ? 4 : [0, 2, 4][ri(0, 2)])
       : (odd === "two" ? 2 : odd === "four" ? 4 : ri(0, 1) ? 4 : 2);
     const sampled = sampleBankGraph({ use: "routeInspection", size: spec.nodes });
@@ -238,7 +238,16 @@ export function generateRouteNetwork(level: 1 | 2 | 3, kind: RouteKind, odd: Odd
     }
     // the answer must differ from the cheaper-looking "just the total weight" so the repeats matter
     if (run.extra <= 0 && kind === "routeClosed") continue;
+    if (challenge === "via" && !run.repeated.some(path => path.length >= 3)) continue;
+    if (challenge === "pairing" && !greedyTrap(run)) continue;
     return { network, run, start, end: ends?.end, type: networkType(ids.length) };
   }
   throw new Error("route inspection generator: no suitable network found");
+}
+
+// With four odd vertices each possible first pair forces its partner.
+export function greedyTrap(run: InspectionRun) {
+  if (run.toPair.length !== 4 || !run.best) return false;
+  const lengths = run.pairings.flatMap(p => p.lengths).sort((a,b) => a-b);
+  return lengths[0] < lengths[1] && !run.best.lengths.includes(lengths[0]);
 }

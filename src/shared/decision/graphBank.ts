@@ -4,7 +4,7 @@
 //
 //   • Vertex positions are authored (clean, no crossings except where declared); weight-label positions are OPTIMISED once and
 //     baked (graphBankLabels.generated.ts — run `npx vitest run src/tests/graphBank.test.ts -t bake` after editing a graph),
-//     so a drawing never searches for a layout at run time and every drawing of a bank graph is identical and known-good.
+//     giving each question a safe fallback if varying the positions would obscure a label.
 //   • `?` marks an OPTIONAL edge: each question includes it by a coin flip, so one layout gives many networks. The mandatory
 //     edges alone always connect every vertex.
 //   • The nine Network Flows shapes are in the bank too (diamond, fan, ladder, hexagon, tower, big network…), read as
@@ -21,7 +21,7 @@
 
 import { FLOW_TEMPLATES } from "./flowTemplates";
 import { BANK_LABELS } from "./graphBankLabels.generated";
-import { crossingPairs } from "./graphBankLayout";
+import { crossingPairs, measureLabels } from "./graphBankLayout";
 import type { GEdge, GNode, Network } from "./types";
 
 interface BankEdge {
@@ -104,7 +104,45 @@ function fromFlow(t: (typeof FLOW_TEMPLATES)[number]): Omit<BankGraph, "uses"> {
 
 // ── the new graphs ────────────────────────────────────────────────────────────
 // Every coordinate pair is in the same board units as the flow shapes (a vertex is 22 across; edges are at least ~130 long).
+// Road networks have uneven blocks, outlying stops and several local junctions.
+// Each mandatory backbone stays connected even when every shortcut is omitted.
+function road(id: string, points: [number, number][], links: string) {
+  const nodes = Object.fromEntries(points.map((pt, i) => [LETTERS[i], pt]));
+  const edges = links.split(" ").map(link => link[0] + "-" + link.slice(1)).join(" ");
+  return lettered("road-" + id, id, "planar", { nodes, edges });
+}
+
 const NEW: Array<Omit<BankGraph, "uses">> = [
+  // Original exam families. Junctions have 5–6 approaches, enclosures put
+  // islands inside the perimeter and bypasses span several local streets.
+  road("Causeway", [[30,193],[167,42],[218,310],[363,144],[497,397],[687,120]], "AB AC BC BD CD DE EF DF BF?"),
+  road("Interchange", [[40,190],[188,30],[219,414],[331,209],[471,63],[599,348]], "AD BD CD DE DF AB AC BE EF? CF?"),
+  road("Terminus", [[20,315],[163,208],[248,34],[318,391],[455,186],[620,30],[769,215]], "AB BC BD CD CE DE EF EG FG DG?"),
+  road("Sixways", [[25,194],[167,28],[184,387],[334,223],[452,46],[479,430],[666,173]], "AD BD CD DE DF DG AB AC BE EG? GF? CF?"),
+  road("Island", [[20,38],[72,496],[208,181],[292,336],[495,201],[689,500],[742,38]], "AB BF FG AG AC CD DE CE BD? DF? EG?"),
+  road("Arcade", [[20,69],[58,453],[199,237],[279,116],[409,340],[503,188],[640,472],[749,32]], "AB BG GH AH AC BC CD CE DF EF FH EG? FG?"),
+  road("Twin bridges", [[26,166],[122,379],[186,25],[298,253],[474,173],[599,428],[665,49],[787,268]], "AB AC BD CD AD DE EF EG FH GH EH BF? CG?"),
+  road("Courtyard", [[25,40],[82,525],[198,182],[256,369],[394,260],[557,149],[591,396],[777,539],[830,38]], "AB BH HI AI AC BD CD CF DG FG CE DE EF EG GH? FI?"),
+  road("Outer ring", [[22,140],[121,420],[206,32],[291,241],[407,419],[491,75],[604,291],[743,483],[813,158]], "AB AC BD CD DE DF EG FG GH HI FI AD? EH? GI? BE? CF?"),
+  road("Quay", [[30,230],[202,42],[340,310],[606,160]], "AB AC CD BC? BD?"),
+  road("Hill", [[40,75],[153,356],[283,142],[521,278]], "AB BC CD AC? BD?"),
+  road("Fork", [[35,205],[197,43],[249,319],[421,138],[670,227]], "AB AC BC BD CD DE CE?"),
+  road("Marsh", [[30,340],[124,104],[318,218],[477,32],[590,375]], "AB BC AC CD DE CE BD?"),
+  road("Spur", [[30,64],[163,226],[232,425],[414,80],[603,300]], "AB BC BD CE DE BE?"),
+  road("Ridge", [[30,320],[190,65],[244,260],[377,428],[455,131],[685,292]], "AB AC BC CD CE EF DF BE? DE?"),
+  road("Port", [[29,203],[169,391],[245,48],[389,237],[531,372],[680,104]], "AB AC BD CD CF DF DE BE? EF?"),
+  road("Bridge", [[30,96],[97,353],[255,195],[421,225],[597,48],[658,358]], "AB AC BC CD DE DF EF BD? CE?"),
+  road("Heath", [[30,264],[138,45],[220,410],[311,189],[480,305],[547,60],[710,232]], "AB AC BD CD DE DF EF EG FG AD? CE? BF?"),
+  road("Delta", [[30,147],[155,350],[250,48],[330,279],[418,460],[535,120],[685,316]], "AB AC BD CD BE DE DF FG EG AD? CF? DG?"),
+  road("Bay", [[20,315],[154,98],[232,287],[368,455],[426,39],[530,244],[721,130]], "AB BC AC CD DF EF FG EG BE? CF? CE?"),
+  road("Vale", [[20,248],[140,61],[195,408],[295,198],[442,329],[495,38],[654,439],[730,161]], "AB AC BD CD DE DF EF EG FH GH AD? CE? BF? EH?"),
+  road("Crossroads", [[25,100],[91,391],[200,228],[362,35],[398,430],[490,200],[664,62],[740,344]], "AC BC CD CE DF EF FG FH GH AB? BE? CF? EH?"),
+  road("Orchard", [[25,306],[100,62],[214,206],[298,435],[411,75],[486,268],[664,405],[738,150]], "AB AC BC CD CE DF EF FG GH FH AD? CF? EH?"),
+  road("Docks", [[25,250],[140,49],[195,412],[298,194],[420,345],[480,38],[600,215],[720,420],[823,99]], "AB AC BD CD DE DF EG FG GH GI HI AD? CE? EH? FI? DG?"),
+  road("Estuary", [[30,112],[78,372],[214,235],[340,37],[360,433],[482,205],[590,383],[689,45],[769,254],[913,130]], "AB AC BC CD CE DF EF EG FH GI HI IJ HJ AD? CF? FG? FI?"),
+  road("Valley", [[30,224],[151,40],[183,386],[309,163],[396,346],[505,45],[590,220],[643,462],[787,85],[848,320],[1002,175]], "AB AC BD CD DE DF EG FG EH GI HJ IJ IK JK AD? BF? CE? DG? GH? GJ?"),
+  road("District", [[30,190],[145,380],[197,49],[291,231],[413,411],[457,96],[588,278],[655,487],[747,53],[821,260],[970,420],[1040,147]], "AB AC BD CD BE DF EG FG GH FI GJ IJ JK JL KL AD? DE? CF? EH? DG? HJ? IL?"),
+
   // 5 vertices
   lettered("pentagon-chords", "Pentagon with chords", "planar", { nodes: rimNodes(350, 250, 210, 5, false), edges: `${rimEdges(5)} r1-r3? r1-r4?` }),
   lettered("wheel4", "Wheel (4 rim)", "planar", { nodes: rimNodes(350, 250, 200, 4, true), edges: `${rimEdges(4)} ${spokes(4)}` }),
@@ -262,6 +300,57 @@ function connected(nodes: GNode[], edges: Array<{ a: string; b: string }>): bool
   return seen.size === nodes.length;
 }
 
+// Reject narrow wedges at a junction and extreme aspect ratios before
+// measuring label clearance. These tests concern the question, not its weights.
+export function legibleShape(nodes: GNode[], edges: { a: string; b: string }[]) {
+  const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
+  const aspect = (Math.max(...xs) - Math.min(...xs)) / (Math.max(...ys) - Math.min(...ys));
+  if (aspect < .55 || aspect > 2.65) return false;
+  const lookup = new Map(nodes.map(n => [n.id, n]));
+  return nodes.every(n => {
+    const angles: number[] = [];
+    for (const e of edges) {
+      if (e.a !== n.id && e.b !== n.id) continue;
+      const v = lookup.get(e.a === n.id ? e.b : e.a)!;
+      const angle = Math.atan2(v.y - n.y, v.x - n.x);
+      if (angles.some(other => Math.cos(angle - other) > Math.cos(Math.PI / 12))) return false;
+      angles.push(angle);
+    }
+    return true;
+  });
+}
+
+// Vary the drawing once per question, before rendering or stepping through a solution.
+// Keep the measured original if no variation leaves all labels and junctions clear.
+function roadLayout(g: BankGraph, edges: BankEdge[]): GNode[] {
+  const at = Object.fromEntries(edges.map(e => [e.id, e.at]));
+  const crossings = crossingPairs(g.nodes, edges);
+  const spreads = crossings.length ? [48, 36, 26, 18, 14, 10, 7, 4, 2] : [62, 48, 36, 24, 14];
+  for (const spread of spreads) {
+    const shift = () => rnd(2 * spread + 1) - spread;
+    // Dense complete diagrams need room between the crossing chords.
+    const wide = crossings.length > 0 ? 1.18 + Math.random() * 0.22 : 1;
+    const nodes = g.nodes.map(n => ({
+      ...n, x: Math.round(n.x * wide) + shift(), y: Math.round(n.y * (wide > 1 ? 1.18 : 1)) + shift(),
+    }));
+    if (nodes.some((p, i) => nodes.slice(i + 1).some(q => Math.hypot(p.x - q.x, p.y - q.y) < 120))) continue;
+    if (edges.some(e => {
+      const p = nodes[LETTERS.indexOf(e.a)], q = nodes[LETTERS.indexOf(e.b)];
+      const dx = q.x - p.x, dy = q.y - p.y;
+      return nodes.some(n => {
+        if (n === p || n === q) return false;
+        const t = Math.max(0, Math.min(1, ((n.x - p.x) * dx + (n.y - p.y) * dy) / (dx * dx + dy * dy)));
+        return Math.hypot(n.x - p.x - t * dx, n.y - p.y - t * dy) <= 44;
+      });
+    })) continue;
+    if (!legibleShape(nodes, edges)) continue;
+    const pairs = crossingPairs(nodes, edges);
+    if (pairs.length !== crossings.length || pairs.some(([a, b], i) => crossings[i][0] !== a || crossings[i][1] !== b)) continue;
+    if (measureLabels(nodes, edges, at).every(r => r.pill >= 3 && r.badge >= 0)) return nodes;
+  }
+  return g.nodes;
+}
+
 /**
  * A concrete network from the bank: a random graph that fits `opts`, randomly mirrored, optional edges flipped in or out
  * (the result is always connected and within `opts.edges`). Weights are 0 — the tool fills them in. `labelAt` is the baked,
@@ -270,14 +359,18 @@ function connected(nodes: GNode[], edges: Array<{ a: string; b: string }>): bool
 export function sampleBankGraph(opts: SampleOptions = {}): Network & { bankId: string } {
   const pool = bankCandidates(opts);
   if (!pool.length) throw new Error("graph bank: nothing matches " + JSON.stringify(opts));
+  const practice = opts.use && opts.use !== "sandbox";
+  const roads = practice ? pool.filter(g => g.id.startsWith("road-")) : [];
   const chance = opts.optionalChance ?? 0.5;
   for (let attempt = 0; attempt < 500; attempt++) {
-    const g = mirrored(pickOne(pool), Math.random() < 0.5, Math.random() < 0.5);
+    const g = mirrored(pickOne(roads.length && Math.random() < 0.75 ? roads : pool), Math.random() < 0.5, Math.random() < 0.5);
     const edges = g.edges.filter((e) => !e.optional || Math.random() < chance);
     if (opts.edges && (edges.length < opts.edges[0] || edges.length > opts.edges[1])) continue;
     if (!connected(g.nodes, edges)) continue;
     const gEdges: GEdge[] = edges.map((e) => ({ id: e.id, from: e.a, to: e.b, weight: 0, labelAt: e.at }));
-    return { nodes: g.nodes.map((n) => ({ ...n })), edges: gEdges, bankId: g.id };
+    const nodes = practice ? roadLayout(g, edges) : g.nodes;
+    if (practice && nodes === g.nodes && !legibleShape(nodes, edges) && pool.length > 1) continue;
+    return { nodes: nodes.map((n) => ({ ...n })), edges: gEdges, bankId: g.id };
   }
   throw new Error("graph bank: could not sample a graph for " + JSON.stringify(opts));
 }

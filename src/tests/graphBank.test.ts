@@ -3,6 +3,7 @@
 //
 // To re-bake the label positions after editing a graph:   BAKE_GRAPH_LABELS=1 npx vitest run src/tests/graphBank.test.ts -t bake
 
+import { generateFromSeed } from "../shared/seededGenerate";
 import { describe, expect, it } from "vitest";
 import { GRAPH_BANK, GRAPH_POLICY, bankCandidates, mirrored, sampleBankGraph, type BankUse } from "../shared/decision/graphBank";
 import { crossingPairs, measureLabels, optimiseLabels } from "../shared/decision/graphBankLayout";
@@ -177,5 +178,39 @@ describe("sampling", () => {
       }
       expect(seen.size, `distinct drawings with ${size} vertices`).toBeGreaterThan(40);
     }
+  });
+});
+
+describe("Networks practice drawings", () => {
+  for (const use of ["mst", "routeInspection", "tspPractical", "tspComplete"] as const) {
+    it(`varies ${use} beyond reflections and replays each measured drawing`, () => {
+      const shapes = new Set<string>();
+      for (let seed = 1; seed <= 40; seed++) {
+        const draw = () => sampleBankGraph({ use, size: 6, ids: [use === "tspComplete" ? "k6" : "road-Bridge"] });
+        const net = generateFromSeed(seed, draw);
+        expect(generateFromSeed(seed, draw)).toEqual(net);
+        const edges = net.edges.map(e => ({ id: e.id, a: e.from, b: e.to }));
+        const labels = Object.fromEntries(net.edges.map(e => [e.id, e.labelAt!]));
+        expect(measureLabels(net.nodes, edges, labels).every(r => r.pill >= 3 && r.badge >= 0)).toBe(true);
+        if (use !== "tspComplete") expect(crossingPairs(net.nodes, edges)).toEqual([]);
+        shapes.add(net.nodes.map(n => [n.x, n.y].join(",")).join(";"));
+      }
+      expect(shapes.size).toBeGreaterThan(35);
+    });
+  }
+});
+
+describe("exam-style network drawing", () => {
+  it("places letters beside junctions and only curves outer roads", async () => {
+    const { networkDrawing } = await import("../shared/decision/networkDrawing");
+    const net = sampleBankGraph({ ids: ["road-Bridge"], optionalChance: 1 });
+    const { letters, lines } = networkDrawing(net);
+    for (const n of net.nodes) {
+      const label = letters.get(n.id)!;
+      expect(Math.hypot(label.x - n.x, label.y - n.y)).toBeCloseTo(24);
+    }
+    expect([...lines.values()].some(line => line.d.includes("Q"))).toBe(true);
+    expect(lines.get("CD")!.d).toContain("L");
+    expect([...lines.values()].some(line => !line.inline)).toBe(true);
   });
 });

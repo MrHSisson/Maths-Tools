@@ -1,0 +1,92 @@
+import { it, expect } from "vitest";
+import { fundamentals, solveLesson } from "../shared/decision/networkSkills";
+import { generateFromSeed } from "../shared/seededGenerate";
+
+for(const level of [1,2,3]) it("DB1 conversions and distances L"+level,()=>{
+  for(const subTool of ["terms","matrix","least"]) for(let seed=1;seed<=12;seed++){
+    const p=generateFromSeed(seed,()=>fundamentals(level,{subTool,options:{direction:seed%2?"draw":"read"}}));
+    const net=p.network!, steps=solveLesson(p);
+    expect(steps.length).toBeGreaterThan(0);
+    expect(JSON.stringify(p)).not.toMatch(/undefined|NaN/);
+    const end=steps[steps.length-1];
+    if(subTool==="terms")continue;
+    if(subTool==="matrix")expect(p.vertexOnlyQuestion).toBe(Boolean(seed%2));
+    const ids=net.nodes.map(v=>v.id);
+    const d=ids.map(a=>ids.map(b=>a===b?0:net.edges.find(e=>e.id===[a,b].sort().join(""))?.weight??Infinity));
+    if(subTool==="least")for(const k of d.keys())for(const i of d.keys())for(const j of d.keys())d[i][j]=Math.min(d[i][j],d[i][k]+d[k][j]);
+    if(subTool==="least"&&level===1){
+      const [a,b]=p.prompt.match(/from ([A-Z]) to ([A-Z])/)!.slice(1);
+      expect(p.answer.text).toContain("= "+d[ids.indexOf(a)][ids.indexOf(b)]);
+    } else for(const i of d.keys())for(const j of d.keys())if(i!==j)expect(end.matrix!.values[ids[i]][ids[j]]).toBe(isFinite(d[i][j])?d[i][j]:null);
+  }
+});
+
+it("DB2 optimises restricted trees against independent Prim with a discounted compulsory edge",async()=>{
+  const {__problem}=await import("../tools/Decision/MinimumSpanningTree");
+  const {primMST}=await import("../shared/decision/validate");
+  for(const level of [1,2,3])for(let seed=1;seed<=20;seed++){
+    const p=generateFromSeed(seed,()=>__problem.generate(level,{subTool:"constraints",options:{}}));
+    const net=p.network!;
+    const req=p.prompt.match(/include ([A-Z]{2})/i)?.[1],ban=p.prompt.match(/not use ([A-Z]{2})/)?.[1];
+    const edges=net.edges.filter(e=>e.id!==ban).map(e=>e.id===req?{...e,weight:0}:e);
+    const total=primMST({...net,edges}).total+(net.edges.find(e=>e.id===req)?.weight??0);
+    expect(p.answer.value).toBe(total);
+    expect(p.answer.edges).toHaveLength(net.nodes.length-1);
+    if(req)expect(p.answer.edges).toContain(req);
+    if(ban)expect(p.answer.edges).not.toContain(ban);
+    const tree=__problem.generate(level,{subTool:"trees",options:{}});
+    expect(__problem.solve(tree).length).toBeGreaterThan(1);
+  }
+});
+
+it("DB3 traces every road and minimises over allowed finishes",async()=>{
+  const {traversal,endpoints}=await import("../shared/decision/routeInspectionSkills");
+  const {referenceRoute}=await import("../shared/decision/validate");
+  const {oddVertices}=await import("../shared/decision/routeInspection");
+  for(const level of [1,2,3] as const)for(let seed=1;seed<=12;seed++){
+    for(const p of generateFromSeed(seed,()=>({items:[traversal(level),endpoints(level,false),endpoints(level,true)]})).items){
+      const net=p.network!;
+      const last=solveLesson(p).slice(-1)[0];
+      const walk=last.route!;
+      const edges=walk.slice(1).map((v,i)=>net.edges.find(e=>e.id===[walk[i],v].sort().join(""))!);
+      expect(new Set(edges).size).toBe(net.edges.length);
+      expect(edges.reduce((t,e)=>t+e.weight,0)).toBe(last.runningTotal);
+      expect(walk[walk.length-1]).toBe(p.route?.end??walk[0]);
+      expect(referenceRoute(net,p.route as {start:string;end:string}|undefined).length).toBe(last.runningTotal);
+      if(p.prompt.includes("choose the best"))for(const end of oddVertices(net).filter(v=>v!==walk[0]))
+        expect(referenceRoute(net,{start:walk[0],end}).length).toBeGreaterThanOrEqual(last.runningTotal!);
+    }
+  }
+});
+
+import { cycles, practicalTour } from "../shared/decision/tspSkills";
+for(const level of [1,2,3]) it("DB4 actual road times L"+level,()=>{
+  for(let seed=1;seed<=20;seed++){
+    const p=generateFromSeed(seed,()=>practicalTour(level));
+    for(const step of solveLesson(p)) expect(step.edgeStates).toBeDefined();
+    const [route,time]=p.answer.text.match(/Drive ([A-Z–]+) in (\d+)/)!.slice(1);
+    const path=route.split("–");
+    expect(path[0]).toBe(path[path.length-1]);
+    expect(new Set(path).size).toBe(p.network!.nodes.length);
+    expect(path.slice(1).reduce((s,v,i)=>s+p.network!.edges.find(e=>e.id===[path[i],v].sort().join(""))!.weight,0)).toBe(+time);
+    if(level===3) expect(+time).toBe(p.bounds!.upper);
+    expect(generateFromSeed(seed,()=>cycles(level)).answer.text).not.toMatch(/NaN|undefined/);
+  }
+});
+
+import { modelling } from "../shared/decision/networkModelling";
+import { primTrace } from "../shared/decision/mst";
+for(const level of [1,2,3]) it("DB5 changes and predictions L"+level,()=>{
+  for(let seed=1;seed<=25;seed++) for(const subTool of ["select","modify","evaluate"]){
+    const p=generateFromSeed(seed,()=>modelling(level,{subTool,options:{}}));
+    expect(JSON.stringify(p)).not.toMatch(/undefined|NaN|Infinity/);
+    for(const step of solveLesson(p)) expect(step.edgeStates).toBeDefined();
+    if(subTool!=="modify") continue;
+    const revised=solveLesson(p)[1].network!;
+    expect(revised.edges.length).toBe(p.network!.edges.length-1);
+    const start=revised.nodes[0].id;
+    const minimum=primTrace(revised,start).total;
+    expect(p.answer.text).toContain("Minimum £"+minimum+" ");
+    if(level===1) expect(minimum).toEqual(primTrace(p.network!,start).total);
+  }
+});

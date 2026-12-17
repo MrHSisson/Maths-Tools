@@ -1,3 +1,5 @@
+import { treeSkill } from "../../shared/decision/mstSkills";
+import { tieCycle } from "../../shared/decision/mst";
 import {
   DecisionShell,
   type DecisionShellProps,
@@ -22,7 +24,7 @@ import {
 // DecisionShell, at three levels that are graph size (5–6, 7, 8–9 vertices) plus an optional very large size (10–12):
 //   Kruskal's algorithm · Prim's algorithm on the network · Prim's algorithm on a table (the network is given as a
 //   table of distances, so Question mode draws only the vertices).
-// Every network is connected and crossing-free with ALL weights different, so the tree, the order of every choice and the
+// Every network is connected and crossing-free with distinct weights by default, so the tree, the order of every choice and the
 // total are unique — no tie-break rule is ever needed. The maths lives in shared/decision/mst.ts, the working in mstSolve.ts.
 // ═══════════════════════════════════════════════════════════════════════════
 
@@ -30,6 +32,8 @@ const SUB_TOOLS = [
   { key: "kruskal", label: "Kruskal's algorithm", blurb: "Add the cheapest edges that make no cycle" },
   { key: "primNetwork", label: "Prim's algorithm", blurb: "Grow the tree from one vertex on the network" },
   { key: "primMatrix", label: "Prim's on a table", blurb: "Grow the tree from a distance table" },
+  { key: "trees", label: "Spanning trees", blurb: "Recognise, construct and compare spanning trees" },
+  { key: "constraints", label: "Constrained trees", blurb: "Handle forbidden and compulsory links" },
 ];
 
 const KIND: Record<string, MstKind> = { kruskal: "kruskal", primNetwork: "primNetwork", primMatrix: "primMatrix" };
@@ -50,15 +54,24 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   const kind = KIND[sub] ?? "kruskal";
   const o = ctx?.options ?? {};
   const { network, start } = generateMstNetwork(lv, kind, o.size === "huge");
+  if (sub === "trees" || sub === "constraints") return treeSkill(network, lv, sub === "constraints");
   const n = network.nodes.length;
+  const exchange = o.ties === "alternative" ? tieCycle(network) : undefined;
+  const inContext = o.setting === "context" || o.setting === "cost" || o.setting === "decimal";
+  const c = o.setting === "cost"
+    ? { sites: "offices", thing: "data link", need: "installation cost", unit: "pounds" }
+    : o.setting === "decimal" ? CONTEXTS[1] : pickOne(CONTEXTS);
+  // Half kilometres are exact in the matrix, running totals and printed working.
+  const scale = !inContext ? 1 : c.unit === "pounds" ? 10 : c.unit === "m" ? 10 : o.setting === "decimal" ? .5 : 1;
+  for (const e of network.edges) e.weight *= scale;
+  const quantity = c.unit === "pounds" ? "installation costs" : "distances";
 
   const tree = kind === "kruskal" ? kruskalTrace(network).tree : primTrace(network, start).tree;
   const total = tree.reduce((t, e) => t + e.weight, 0);
   const order = tree.map(edgeName).join(", ");
 
   const ask = o.ask ?? "both";
-  const inContext = o.setting === "context";
-  const c = pickOne(CONTEXTS);
+
   const wantOrder = ask === "both" || ask === "order";
   const wantWeight = ask === "both" || ask === "weight";
   const how =
@@ -71,21 +84,24 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
   let prompt: string;
   if (kind === "primMatrix") {
     prompt = inContext
-      ? `The table shows the distances, in ${c.unit}, between ${n} ${c.sites} (a blank means no direct link). A ${c.thing} is to join them all. Use ${how} to find the minimum spanning tree. ${asks}.`
+      ? `The table shows the ${quantity}, in ${c.unit}, between ${n} ${c.sites} (a blank means no direct link). Connect all the ${c.sites} using ${c.thing}. Use ${how} to find the minimum spanning tree. ${asks}.`
       : `The table shows the weights of the edges of a network with ${n} vertices (a blank means no edge). Use ${how} to find the minimum spanning tree and draw it on the vertices. ${asks}.`;
   } else if (inContext) {
-    prompt = `The weights on the network are the distances, in ${c.unit}, between ${n} ${c.sites}. A ${c.thing} is to join them all. Use ${how} to find the minimum spanning tree. ${asks}.`;
+    prompt = `The weights on the network are the ${quantity}, in ${c.unit}, between ${n} ${c.sites}. Connect all the ${c.sites} using ${c.thing}. Use ${how} to find the minimum spanning tree. ${asks}.`;
   } else {
     prompt = `Use ${how} to find a minimum spanning tree for the network. ${asks}.`;
   }
 
+  if (exchange) prompt += " Break ties by choosing the alphabetically first edge. Give one exchange that produces a different minimum tree.";
   const unit = inContext ? ` ${c.unit}` : "";
   const parts = [
     wantOrder ? `Edges added: ${order}` : "",
     wantWeight ? `${wantOrder ? "total " : "Total "}weight ${total}${unit}` : `Tree: ${order}`,
   ].filter(Boolean);
 
+  if (exchange) parts.push(`Swap ${exchange.join(" and ")} for another tree of the same weight`);
   return {
+    exchange,
     network,
     level: lv,
     start: kind === "kruskal" ? undefined : start,
@@ -98,9 +114,19 @@ function generate(level: number, ctx?: GenerateContext): DecisionProblem {
 }
 
 function solve(p: DecisionProblem): SolveStep[] {
-  if (p.kind === "primMatrix") return solvePrimMatrix(netOf(p), p.start!, (p.level ?? 1) > 1);
-  if (p.kind === "primNetwork") return solvePrimNetwork(netOf(p), p.start!);
-  return solveKruskal(netOf(p));
+  if (p.teachingSteps) return p.teachingSteps;
+  const steps = p.kind === "primMatrix" ? solvePrimMatrix(netOf(p), p.start!, (p.level ?? 1) > 1)
+    : p.kind === "primNetwork" ? solvePrimNetwork(netOf(p), p.start!) : solveKruskal(netOf(p));
+  if (p.exchange) {
+    const out = p.exchange.find(id => p.answer.edges!.includes(id))!;
+    const add = p.exchange.find(id => id !== out)!;
+    const last = steps[steps.length - 1];
+    steps.push({ ...last, list: undefined, edgeOrder: undefined, matrixCells: undefined,
+      edgeStates: { ...last.edgeStates, [out]: "rejected", [add]: "tree" },
+      caption: `Adding ${add} creates a cycle containing ${out}. Remove ${out} to restore a tree. The two edges have equal weight, so the new tree also has weight ${p.answer.value}.`,
+    });
+  }
+  return steps;
 }
 
 const LEGEND: LegendItem[] = [
@@ -119,19 +145,30 @@ export const minimumSpanningTreeProps: DecisionShellProps = {
         instruction: "Question",
         levels: 3,
         levelInfo: true,
-        levelLabels: ["Small networks (5–6 vertices)", "Medium networks (7 vertices)", "Large networks (8–9 vertices)"],
+        levelLabels: {
+          default: ["5–6 nodes, a cycle to reject", "7 nodes, competing links", "8–9 nodes, several competing cycles"],
+          trees: ["Recognise a tree","Construct a tree with a given link","Compare two trees"],
+          constraints: ["Forbidden link","Compulsory link","Both restrictions"],
+        },
         subTools: SUB_TOOLS,
         matrixMissing: "–",
         legend: LEGEND,
         options: [
           {
-            key: "setting",
+            key: "setting", forSubTools: ["kruskal","primNetwork","primMatrix"],
             label: "Setting",
             info: "Whether the question is a plain network or set in a real-life context.",
             choices: [
               { value: "plain", label: "Plain" },
-              { value: "context", label: "In context" },
+              { value: "context", label: "Distances in context" },
+              { value: "decimal", label: "Decimal kilometres" },
+              { value: "cost", label: "Installation costs (£)" },
             ],
+          },
+          {
+            key: "ties", forSubTools: ["kruskal","primNetwork","primMatrix"], tab: "numbers", label: "Edge weights",
+            info: "Practise exchanging equal-weight edges on a cycle to find a second minimum spanning tree.",
+            choices: [{ value: "distinct", label: "All different" }, { value: "alternative", label: "Two minimum trees" }],
           },
           {
             key: "size",
@@ -145,7 +182,7 @@ export const minimumSpanningTreeProps: DecisionShellProps = {
             ],
           },
           {
-            key: "ask",
+            key: "ask", forSubTools: ["kruskal","primNetwork","primMatrix"],
             label: "Ask for",
             info: "What to find.",
             choices: [
