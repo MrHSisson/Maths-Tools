@@ -2910,7 +2910,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "A picture is a picture: fixed (a mechanics scene), redrawn (a network, a flow) or built (a graph) differ in content only. One picture sits large on the left of a laptop and pinned over the working on a phone; two pictures (network + matrix, a game's table + graph) use the same rule: the picture the step is about large on the left, the other over the steps with a tap to swap, and pages to swipe between on a phone. Work done's old \"your working\" page in the Picture card is gone (kept only for a hidden scene). The code still branches in `WorkingPopup`; folding it into one layout component is the next step."
+       "s": "A picture is a picture: fixed (a mechanics scene), redrawn (a network, a flow) or built (a graph) differ in content only. One picture sits large on the left of a laptop and pinned over the working on a phone; two pictures (network + matrix, a game's table + graph) use the same rule: the picture the step is about large on the left, the other over the steps with a tap to swap, and pages to swipe between on a phone. Work done's old \"your working\" page in the Picture card is gone (kept only for a hidden scene). The laptop working is now one component, `WorkingLayout` (picture card, optional second picture over the working, working card, split); `WorkingPopup` only adapts each kind of picture to it."
       }
      ]
     },
@@ -2941,6 +2941,16 @@
       {
        "t": "p",
        "s": "`/studio-layouts` (Developing-tools mode) is the one reference for how a Decision or Mechanics tool shows its working: Pictures (none, one, two) × Device (laptop, phone) × Working (steps, canvas) × Split (laptop). A picture's kind (fixed, redrawn, built) is never a layout option. Build a tool to this guide; do not add a new arrangement without adding it here."
+      }
+     ]
+    },
+    {
+     "title": "The layout guide in the Project plan",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Features → Layout guide shows the same guide (`LayoutGuide`) inside the Project plan. Remaining against the guide: a no-picture tool should put the prompt beside the working (formulating and simplex still show their written page in the Picture card), the canvas rework, and remembering the split and form per device."
       }
      ]
     }

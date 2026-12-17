@@ -16,6 +16,7 @@ import { GxGraphOnly } from "../decision/GxWorking";
 import { MechPinned, buildChosen } from "../mechanics/MechWorking";
 import PhoneWorking from "./PhoneWorking";
 import StepContent from "./StepContent";
+import WorkingLayout from "./WorkingLayout";
 import { BigPicture, SmallPicture, type PicturePart } from "./PicturePair";
 
 const useNarrowWindow = (): boolean => {
@@ -142,7 +143,7 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
   const pairBig = pair ? (pair.find((x) => x.key === bigKey) ?? pair.find((x) => x.current) ?? pair[0]) : null, pairSmall = pair && pairBig ? pair.find((x) => x !== pairBig) ?? null : null;
   const rowsTool = diagram && !!(problem.gx || mech?.scene);   // graph and mechanics working carries its maths lines in rows
   const canvasForm = form === "canvas";
-  const split = SPLITS.find((x) => x.id === (splitPick ?? (mech?.scene ? "11" : "21")))!;
+  const split = SPLITS.find((x) => x.id === (splitPick ?? (mech?.scene ? "11" : diagram ? "21" : "32")))!;   // a page's own proportion: a mechanics scene half and half, a drawn picture two thirds, a written page (a tableau, a formulation) three fifths
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="relative flex w-full flex-col bg-white sm:h-[96vh] sm:max-w-none sm:rounded-2xl sm:shadow-2xl [&_.step-badge]:!hidden" style={{ "--new-ink": "#0f172a" } as CSSProperties}>
@@ -163,33 +164,24 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
           /* phone: no split; the graph (if any) is pinned and the steps come down the page like written working, every step so far open at reading size */
           <PhoneWorking problem={problem} shown={shown} parts={parts} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} open={canvasForm} />
         ) : (
-          <div className="flex min-h-0 flex-1 flex-col gap-3 bg-slate-100/70 p-3 lg:flex-row">
-            {figStep && (diagram
-              /* a dedicated diagram: just the diagram on the left, at the size that fits; all the written working is in the steps on the right */
-              ? <div className={`h-[42%] shrink-0 px-2 pb-2 pt-8 lg:h-auto lg:flex-none ${split.pic} relative rounded-xl border border-slate-200 bg-white shadow-sm before:absolute before:left-3.5 before:top-2.5 before:text-[11px] before:font-semibold before:uppercase before:tracking-wider before:text-slate-400 before:content-['Picture']`}>
-                  <div className="absolute inset-x-2 bottom-2 top-8">{(problem.gx || mech) && <ExpandButton render={() => (problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:max-h-full [&_svg]:w-full"><MechPinned data={mech!} view={figStep.mechView} /></div>)} />}{problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : mech ? <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:w-full"><MechPinned data={mech} view={figStep.mechView} /></div> : pairBig ? <BigPicture part={pairBig} /> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}</div>
-                </div>
+          <WorkingLayout
+            fill={diagram}
+            split={split}
+            picture={!figStep ? null : diagram
+              ? <>
+                  {(problem.gx || mech) && <ExpandButton render={() => (problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:max-h-full [&_svg]:w-full"><MechPinned data={mech!} view={figStep.mechView} /></div>)} />}
+                  {problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : mech ? <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:w-full"><MechPinned data={mech} view={figStep.mechView} /></div> : pairBig ? <BigPicture part={pairBig} /> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}
+                </>
               : mechStatic
-              ? <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto px-2 pb-2 pt-8 lg:max-h-none lg:min-w-0 lg:flex-1 relative rounded-xl border border-slate-200 bg-white shadow-sm before:absolute before:left-3.5 before:top-2.5 before:text-[11px] before:font-semibold before:uppercase before:tracking-wider before:text-slate-400 before:content-['Picture']" style={{ "--working-scale": 0.74 } as CSSProperties}>
-                  <div className="relative h-[320px] w-full lg:h-full lg:min-h-[320px]"><MechPage steps={steps} idx={step} /></div>
-                </div>
-              : <div data-working-bottom="" className="min-h-0 max-h-[48%] shrink-0 overflow-auto px-2 pb-2 pt-8 lg:max-h-none lg:min-w-0 lg:flex-1 relative rounded-xl border border-slate-200 bg-white shadow-sm before:absolute before:left-3.5 before:top-2.5 before:text-[11px] before:font-semibold before:uppercase before:tracking-wider before:text-slate-400 before:content-['Picture']" style={{ "--working-scale": 0.74 } as CSSProperties}>
-                  {pairBig
-                    ? <div className="relative h-[320px] w-full lg:h-full lg:min-h-[320px]"><BigPicture part={pairBig} /></div>
-                    : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}
-                </div>)}
-            <div className={`flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm ${diagram ? "" : splitPick ? `lg:flex-none ${split.work}` : "lg:w-[42%] lg:flex-none"}`}>
-              <div className="shrink-0 border-b border-slate-100 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Working</div>
-              {/* two patterns: a picture beside the page (the page is both the maths and the reasons), or a canvas that holds the working with only the reasons beside it */}
-              {canvasForm
-                ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} open scale={1} />
-                : <div className="flex min-h-0 flex-1 flex-col">
-                  {pairSmall && <div className="shrink-0 border-b border-slate-100 px-3 py-3"><SmallPicture part={pairSmall} onSwap={() => setBigKey(pairSmall.key)} className="h-[34vh] max-h-[300px] min-h-[150px] w-full" /></div>}
-                  <div className="relative min-h-0 flex-1"><div className="absolute inset-0">
-                    <StepCascade steps={steps} idx={step} answer={model && reach >= steps.length ? model.join("\n") : null} all={false} body={rowsTool ? (st, i, now) => <StepContent st={st} size="small" fresh={now && i === step} /> : undefined} />
-                  </div></div></div>}
-            </div>
-          </div>
+              ? <div className="relative h-[320px] w-full lg:h-full lg:min-h-[320px]"><MechPage steps={steps} idx={step} /></div>
+              : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}
+            second={pairSmall ? <SmallPicture part={pairSmall} onSwap={() => setBigKey(pairSmall.key)} className="h-[34vh] max-h-[300px] min-h-[150px] w-full" /> : null}
+            working={canvasForm
+              ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} open scale={1} />
+              : <div className="relative min-h-0 flex-1"><div className="absolute inset-0">
+                  <StepCascade steps={steps} idx={step} answer={model && reach >= steps.length ? model.join("\n") : null} all={false} body={rowsTool ? (st, i, now) => <StepContent st={st} size="small" fresh={now && i === step} /> : undefined} />
+                </div></div>}
+          />
         )}
         {qPop && (
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-slate-900/30 p-6" onClick={() => setQPop(false)}>

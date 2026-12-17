@@ -63,7 +63,7 @@ Network + matrix (`PicturePair`, `parts` on the working): the phone swipes betwe
 Decided with Harry: a phone opens the working as a written canvas, a laptop as numbered steps, and a switch in the working's header flips either (`?form=steps|canvas` fixes it, for the layouts page). Steps = numbered cards (a named action with its working beneath); on a laptop a graph or mechanics card carries its maths lines through `StepCascade`'s `body`. Canvas = one continuous page of written working (PhoneWorking, open). Still to do: rework the canvas (a thin rule, the current line kept in view), and the prompt-beside-working layout for "Working only".
 
 ## One picture model
-A picture is a picture: fixed (a mechanics scene), redrawn (a network, a flow) or built (a graph) differ in content only. One picture sits large on the left of a laptop and pinned over the working on a phone; two pictures (network + matrix, a game's table + graph) use the same rule: the picture the step is about large on the left, the other over the steps with a tap to swap, and pages to swipe between on a phone. Work done's old "your working" page in the Picture card is gone (kept only for a hidden scene). The code still branches in `WorkingPopup`; folding it into one layout component is the next step.
+A picture is a picture: fixed (a mechanics scene), redrawn (a network, a flow) or built (a graph) differ in content only. One picture sits large on the left of a laptop and pinned over the working on a phone; two pictures (network + matrix, a game's table + graph) use the same rule: the picture the step is about large on the left, the other over the steps with a tap to swap, and pages to swipe between on a phone. Work done's old "your working" page in the Picture card is gone (kept only for a hidden scene). The laptop working is now one component, `WorkingLayout` (picture card, optional second picture over the working, working card, split); `WorkingPopup` only adapts each kind of picture to it.
 
 ## Proportions
 The laptop working shares its width as picture : working = 2:3, 1:1, 3:2 or 2:1 (`SPLITS` in `WorkingPopup`), chosen from the header, with a page default (mechanics 1:1, otherwise 2:1). Not remembered between questions yet; a per-device setting in the home menu is the natural next step.
@@ -73,3 +73,6 @@ The working's header holds only Question, View and close. Anything that changes 
 
 ## The layout guide
 `/studio-layouts` (Developing-tools mode) is the one reference for how a Decision or Mechanics tool shows its working: Pictures (none, one, two) × Device (laptop, phone) × Working (steps, canvas) × Split (laptop). A picture's kind (fixed, redrawn, built) is never a layout option. Build a tool to this guide; do not add a new arrangement without adding it here.
+
+## The layout guide in the Project plan
+Features → Layout guide shows the same guide (`LayoutGuide`) inside the Project plan. Remaining against the guide: a no-picture tool should put the prompt beside the working (formulating and simplex still show their written page in the Picture card), the canvas rework, and remembering the split and form per device.
