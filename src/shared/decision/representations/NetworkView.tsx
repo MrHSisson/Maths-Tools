@@ -76,7 +76,9 @@ export default function NetworkView({ network, drawingNetwork, step, directed = 
     for (const n of network.nodes) m[n.id] = n;
     return m;
   }, [network.nodes]);
-  const drawing = useMemo(() => drawingNetwork && networkDrawing(drawingNetwork), [drawingNetwork]);
+  // Directed arcs need the arrowheads and endpoint clearance of the line renderer.
+  const layout = drawingNetwork ?? network;
+  const drawing = useMemo(() => directed ? undefined : networkDrawing(layout), [directed, layout]);
   const frame = box ?? drawing?.frame ?? networkBox(network);
   const stateOf = (edgeId: string): EdgeState => step?.edgeStates[edgeId] ?? "idle";
 

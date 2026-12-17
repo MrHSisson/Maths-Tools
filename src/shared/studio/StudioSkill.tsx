@@ -226,7 +226,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   // the picture as the old page drew it: the tool's own canvas, or the network; with the matrix, the key and the tool's footer beneath
   const questionNet = () => (problem.vertexOnlyQuestion ? { ...netOf(problem), edges: [] } : netOf(problem));   // a table-only question draws just the vertices
   const matrixMode = problem.matrixMode ?? (config.hideMatrix ? "off" : config.questionMatrix ? "question" : "working");
-  const canvasOf = (st: SolveStep | undefined): ReactNode => (renderCanvas ? renderCanvas(problem, st) : problem.network || st?.network ? <NetworkView network={st?.network ?? (!st ? questionNet() : netOf(problem))} step={st} background="#ffffff" /> : null);
+  const canvasOf = (st: SolveStep | undefined): ReactNode => (renderCanvas ? renderCanvas(problem, st) : problem.network || st?.network ? <NetworkView drawingNetwork={st?.network ?? netOf(problem)} network={st?.network ?? (!st ? questionNet() : netOf(problem))} step={st} background="#ffffff" /> : null);
   // a network and its matrix are two pictures at a step: the phone swipes between them as pages, the laptop keeps the network large and puts the matrix over the steps (PicturePair)
   const partsOf = (st: SolveStep | undefined): PicturePart[] | null => {
     // a game with its graph drawn: the pay-off table and the graph are two pictures, the graph the one a step is about

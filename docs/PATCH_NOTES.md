@@ -52,6 +52,13 @@ On a laptop the Simplex working now has the tableau as its developing picture: t
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc. Checked all 28 Studio pages on a laptop: each is no picture (formulating, dimensional analysis, lab), one picture (the rest) or two (network plus matrix, game table plus graph). Not changed: the phone's Simplex (still one written page).
 
+## 2026-12-17 — Network diagrams in Studio
+
+Studio, the sandbox and Networks at a Glance now use the same small junctions, separate italic letters and curved outer roads as the teaching tools. Only long outer links with enough space bend.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, Studio network diagrams.
+
 ## 2026-12-17 — Studio: one working layout, and the guide in the Project plan
 
 Every Studio page's laptop working now goes through one layout component (WorkingLayout): a Picture card, an optional second picture over the working, and a Working card in steps or canvas, with the width shared by the chosen split. The separate branches that each laid out a case themselves are gone; WorkingPopup only adapts each kind of picture to it. A tool's default split is now: a mechanics scene 1:1, a drawn picture 2:1, a written page 3:2. The second picture also shows when the working is in canvas form (it was missing there). The Studio layout guide is also under Features in the Project plan, as Layout guide.
