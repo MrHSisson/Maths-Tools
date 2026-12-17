@@ -63,7 +63,7 @@ export interface Box {
 }
 
 /** The frame that fits a network's vertices with room for labels and badges. */
-export function networkBox(network: Network): Box {
+function networkBox(network: Network): Box {
   const xs = network.nodes.map((n) => n.x);
   const ys = network.nodes.map((n) => n.y);
   const pad = NODE_R + 24;
