@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, FileText, SlidersHorizontal, X } from "lucide-react";
-import type { DecisionProblem, SolveStep } from "../decision/types";
+import type { DecisionProblem, SolveStep, SxBlock, SxTabView } from "../decision/types";
+import { SxBlocksOnly } from "../decision/SxWorking";
+import { questionBlocks } from "../decision/lpSimplexSolve";
 import { InlineMath } from "../components/MathRenderer";
 import { useLayoutMode, usePhoneDevice } from "../layoutMode";
 import { Figure } from "./figure";
 import { ExpandButton } from "./Expandable";
 import type { CSSProperties } from "react";
-import { rowsOf } from "./StepContent";
-import WorkingPage, { Newest } from "../decision/WorkingPage";
-import { Row } from "../decision/LpWorking";
-import type { SolveStep as MechStep } from "../decision/types";
 import StepCascade from "../decision/StepCascade";
 import QuestionText from "../decision/QuestionText";
 import { GxGraphOnly } from "../decision/GxWorking";
@@ -27,22 +25,6 @@ const useNarrowWindow = (): boolean => {
 
 /** The working as a pop-up, the same for an exam part and a skill question: the whole screen on a phone (one list of small steps, finished ones folded), and on a laptop or tablet the working
  *  space on the left with the steps beside it. `toggle` offers the key steps / every step switch when the tool can fold its working. */
-/** the mechanics canvas: the same working page every canvas tool uses (heading, centred column, the rows each step adds, the newest in blue); the picture is not on it, it is above the reasons */
-function MechPage({ steps, idx }: { steps: MechStep[]; idx: number }) {
-  const upto = steps.slice(0, idx + 1);
-  const col = { display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "0.5em" } as const;
-  return (
-    <WorkingPage watch={`${idx}`}>
-      <div style={col}>
-        {upto.map((st, i) => {
-          const rows = rowsOf(st), line = <div key={i} style={{ ...col, marginTop: i ? "0.7em" : 0 }}>{rows.map((r, j) => <Row key={j} r={r} fresh={i === idx} big={r.k === "tex"} />)}</div>;
-          return i === idx ? <Newest key={i}>{line}</Newest> : line;
-        })}
-      </div>
-    </WorkingPage>
-  );
-}
-
 /** how the laptop's width is shared: the picture to the working, in fifths or halves (written out whole so Tailwind sees them) */
 const SPLITS = [
   { id: "23", label: "2:3", title: "Picture two fifths, working three fifths", pic: "lg:w-[40%]", work: "lg:w-[60%]" },
@@ -91,6 +73,18 @@ function ViewMenu({ phone, form, onForm, splits, every }: { phone: boolean; form
     </div>
   );
 }
+
+/** the tableau a simplex step is on: the newest tableau written so far (the question's own before the first), drawn as the developing picture */
+const tableauAt = (problem: DecisionProblem, steps: SolveStep[], upTo: number): SxTabView | null => {
+  for (let i = upTo; i >= 0; i--) { const t = [...(steps[i]?.sxView?.blocks ?? [])].reverse().find((b: SxBlock): b is SxTabView => b.k === "tab"); if (t) return t; }
+  return [...questionBlocks(problem)].reverse().find((b: SxBlock): b is SxTabView => b.k === "tab") ?? null;
+};
+/** a simplex step without its tableaus (they are the picture): the words and lines it adds */
+const withoutTableaus = (st: SolveStep): SolveStep => {
+  const v = st.sxView; if (!v) return st;
+  const added = v.blocks.slice(v.blocks.length - (v.fresh ?? 0)).filter((b) => b.k !== "tab");
+  return { ...st, sxView: { blocks: added, fresh: added.length } };
+};
 
 export default function WorkingPopup({ problem, shown, parts, title, prompt, steps, model, onClose, toggle, onShowQuestion }: {
   /** opens the Enlarged Question (question, givens and picture) over the working; the Question button and the picture both use it */
@@ -141,9 +135,12 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
   // a graph or a mechanics diagram holds its maths in written rows beside the picture (the open page); a network, flow or critical path picture is only reasons, so those are the numbered steps
   const pair = !phone && figStep && parts ? parts(figStep) : null;   // a network and its matrix: a large picture and a small one that swap
   const pairBig = pair ? (pair.find((x) => x.key === bigKey) ?? pair.find((x) => x.current) ?? pair[0]) : null, pairSmall = pair && pairBig ? pair.find((x) => x !== pairBig) ?? null : null;
-  const rowsTool = diagram && !!(problem.gx || mech?.scene);   // graph and mechanics working carries its maths lines in rows
+  const sx = steps.some((x) => x.sxView);
+  const tab = sx && figStep ? tableauAt(problem, steps, step) : null;   // a simplex tableau is the developing picture; its words and row operations are the steps
+  const noPicture = !diagram && !tab && !problem.game;   // a tool with no picture (a formulation, a dimensional analysis): the question stands where the picture would be
+  const rowsTool = (diagram && !!(problem.gx || mech?.scene)) || sx || noPicture;   // these carry their maths lines in rows under each step's reason
   const canvasForm = form === "canvas";
-  const split = SPLITS.find((x) => x.id === (splitPick ?? (mech?.scene ? "11" : diagram ? "21" : "32")))!;   // a page's own proportion: a mechanics scene half and half, a drawn picture two thirds, a written page (a tableau, a formulation) three fifths
+  const split = SPLITS.find((x) => x.id === (splitPick ?? (mech?.scene ? "11" : diagram ? "21" : noPicture ? "23" : "32")))!;   // a page's own proportion: a mechanics scene half and half, a drawn picture two thirds, a written page (a tableau, a formulation) three fifths
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/40 sm:items-center sm:p-3" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="relative flex w-full flex-col bg-white sm:h-[96vh] sm:max-w-none sm:rounded-2xl sm:shadow-2xl [&_.step-badge]:!hidden" style={{ "--new-ink": "#0f172a" } as CSSProperties}>
@@ -165,21 +162,27 @@ export default function WorkingPopup({ problem, shown, parts, title, prompt, ste
           <PhoneWorking problem={problem} shown={shown} parts={parts} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} open={canvasForm} />
         ) : (
           <WorkingLayout
-            fill={diagram}
+            fill={diagram || !!tab}
             split={split}
-            picture={!figStep ? null : diagram
+            pictureLabel={noPicture ? "Question" : "Picture"}
+            picture={!figStep ? null : tab
+              ? <>
+                  <ExpandButton render={() => <SxBlocksOnly blocks={[tab]} />} />
+                  <SxBlocksOnly blocks={[tab]} grow />
+                </>
+              : noPicture
+              ? <div className="px-2 pb-2"><QuestionText prompt={prompt} size="text-lg" flat /></div>
+              : diagram
               ? <>
                   {(problem.gx || mech) && <ExpandButton render={() => (problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:max-h-full [&_svg]:w-full"><MechPinned data={mech!} view={figStep.mechView} /></div>)} />}
                   {problem.gx ? <GxGraphOnly p={problem} step={figStep} /> : mech ? <div className="flex h-full items-center justify-center [&_svg]:h-auto [&_svg]:w-full"><MechPinned data={mech} view={figStep.mechView} /></div> : pairBig ? <BigPicture part={pairBig} /> : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}
                 </>
-              : mechStatic
-              ? <div className="relative h-[320px] w-full lg:h-full lg:min-h-[320px]"><MechPage steps={steps} idx={step} /></div>
               : <Figure problem={problem} shown={shown} step={figStep} height={420} fill />}
             second={pairSmall ? <SmallPicture part={pairSmall} onSwap={() => setBigKey(pairSmall.key)} className="h-[34vh] max-h-[300px] min-h-[150px] w-full" /> : null}
             working={canvasForm
               ? <PhoneWorking problem={problem} steps={steps} idx={step} answer={model && reach >= steps.length ? model : null} pinGraph={false} open scale={1} />
               : <div className="relative min-h-0 flex-1"><div className="absolute inset-0">
-                  <StepCascade steps={steps} idx={step} answer={model && reach >= steps.length ? model.join("\n") : null} all={false} body={rowsTool ? (st, i, now) => <StepContent st={st} size="small" fresh={now && i === step} /> : undefined} />
+                  <StepCascade steps={steps} idx={step} answer={model && reach >= steps.length ? model.join("\n") : null} all={false} body={rowsTool ? (st, i, now) => { const own = sx ? withoutTableaus(st) : st; return sx && !own.sxView?.fresh ? null : <StepContent st={own} size="small" fresh={now && i === step} />; } : undefined} />
                 </div></div>}
           />
         )}

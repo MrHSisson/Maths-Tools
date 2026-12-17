@@ -38,6 +38,13 @@ The ‹ Topics button on the Studio exam pages (CPA exam, flow exam, the exam ch
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc. Checked in headless Chromium from the Decision hub on five Studio pages: Topics lands on /decision-overview. The lab opens at AS level; the AS / A-level switch that lived on its menu has no home yet (?level=2 in the address still works).
 
+## 2026-12-17 — Studio: the Simplex tableau is the picture; a tool with no picture shows the question
+
+On a laptop the Simplex working now has the tableau as its developing picture: the newest tableau, with the pivot and row operations, is drawn large in the Picture card and changes at each step, while the steps beside it carry the words and lines. A tool with no picture (Formulating, Dimensional Analysis, the lab, a mechanics question whose diagram is hidden) shows the question in the left card, headed Question, with its maths rows under each step in the working. The old "your working" page for a hidden diagram is gone. Split and working form stay per question (not remembered per device).
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Checked all 28 Studio pages on a laptop: each is no picture (formulating, dimensional analysis, lab), one picture (the rest) or two (network plus matrix, game table plus graph). Not changed: the phone's Simplex (still one written page).
+
 ## 2026-12-17 — Studio: one working layout, and the guide in the Project plan
 
 Every Studio page's laptop working now goes through one layout component (WorkingLayout): a Picture card, an optional second picture over the working, and a Working card in steps or canvas, with the width shared by the chosen split. The separate branches that each laid out a case themselves are gone; WorkingPopup only adapts each kind of picture to it. A tool's default split is now: a mechanics scene 1:1, a drawn picture 2:1, a written page 3:2. The second picture also shows when the working is in canvas form (it was missing there). The Studio layout guide is also under Features in the Project plan, as Layout guide.

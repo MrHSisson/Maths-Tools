@@ -140,11 +140,11 @@ function PageBlock({ b, fresh, span }: { b: SxBlock; fresh: boolean; span: numbe
 }
 
 /** blocks drawn on their own, centred, at the size of the widest tableau, with none of the working page's heading or numbered steps (an exam answer drawn on the figure, or the blank tableau a paper gives) */
-export function SxBlocksOnly({ blocks }: { blocks: SxBlock[] }) {
+export function SxBlocksOnly({ blocks, grow = false }: { blocks: SxBlock[]; /** the developing picture of the Studio: drawn larger, to fill its card */ grow?: boolean }) {
   const span = tabSpan(blocks);
   return (
     <div style={{ containerType: "inline-size", height: "100%", display: "flex", alignItems: "center" }}>
-      <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: "0.9em", padding: 12, fontSize: "clamp(16px, 2.6cqw, 26px)", color: INK }}>{blocks.map((b, i) => <PageBlock key={i} b={b} fresh={false} span={span} />)}</div>
+      <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: "0.9em", padding: 12, fontSize: grow ? "clamp(20px, 4.6cqw, 44px)" : "clamp(16px, 2.6cqw, 26px)", color: INK }}>{blocks.map((b, i) => <PageBlock key={i} b={b} fresh={false} span={span} />)}</div>
     </div>
   );
 }

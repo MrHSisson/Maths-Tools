@@ -2950,7 +2950,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Features → Layout guide shows the same guide (`LayoutGuide`) inside the Project plan. Remaining against the guide: a no-picture tool should put the prompt beside the working (formulating and simplex still show their written page in the Picture card), the canvas rework, and remembering the split and form per device."
+       "s": "Features → Layout guide shows the same guide (`LayoutGuide`) inside the Project plan. Done 2026-12-17: a tool with no picture (formulating, dimensional analysis, the lab, a mechanics question with its diagram hidden) shows the question in the left card, called Question, and its maths rows sit under each step in the working; the Simplex tableau is the developing picture (the newest tableau, with its pivot and row operations, drawn large), its words and lines are the steps. The split and the working form are not remembered per device: they are chosen for each question (a page's own proportion, steps on a laptop and canvas on a phone) and reset with the next one. Remaining: the canvas rework; the phone's Simplex still reads as one written page (tableaus in the page) rather than a pinned tableau."
       }
      ]
     }
