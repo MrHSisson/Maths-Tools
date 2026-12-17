@@ -37,11 +37,11 @@ const setUrl = (t: string | null, lv: number, p: DecisionProblem | null) => {
 /** the hub names an exam kind as `?tool=lpAny`; the page's own links say `?topic=any` */
 const TOPIC_OF_TOOL: Record<string, string> = { lpAny: "any", lpF: "lpF", lpG1: "lpG1", lpS2: "lpS2" };
 
-/** the state a link asks for, or null when it is missing, stale or invalid. A link with no level starts at AS and one with no seed (the hub's Exam card) draws a fresh question. */
+/** the state a link asks for, or null when it is missing, stale or invalid. A link with no level starts at AS (the hub's A-level links say `o_course=a`) and one with no seed (the hub's Exam card) draws a fresh question. */
 function fromLink(): { topic: string; level: number; problem: DecisionProblem } | null {
   try {
     const q = new URLSearchParams(window.location.search);
-    const topic = q.get("topic") ?? TOPIC_OF_TOOL[q.get("tool") ?? ""], level = q.get("level") === null ? 1 : Number(q.get("level")), seedRaw = q.get("seed");
+    const topic = q.get("topic") ?? TOPIC_OF_TOOL[q.get("tool") ?? ""], level = q.get("level") !== null ? Number(q.get("level")) : q.get("o_course") === "a" ? 2 : 1, seedRaw = q.get("seed");
     if (!topic || !TOPICS.some((t) => t.key === topic) || !(level === 1 || level === 2) || (seedRaw !== null && (seedRaw === "" || !Number.isFinite(Number(seedRaw))))) return null;
     return { topic, level, problem: seedRaw === null ? fresh(topic, level) : generateFromSeed(Number(seedRaw), () => build(topic, level)) };
   } catch { return null; }

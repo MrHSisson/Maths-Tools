@@ -73,6 +73,13 @@ The canvas (the open written page of the working) now has a thin rule down its l
 Agent: Claude Code
 Notes: Branch claude/lucid-einstein-6o9fwc. Checked on a phone size in headless Chromium (Simplex tableau pinned, canvas rule, Prim's network on an Add beat); not on a real device. The sandbox is not being carried across to the Studio.
 
+## 2026-12-17 — Decision hub: Linear Programming exam questions by AS, A-level and chain
+
+The Linear Programming exam card on the Decision hub now lists Any AS question, Any A-level question, then the individual chains: Formulate and Draw and solve (AS-sized) and Minimise by simplex (A-level, since the simplex is not in the AS course). The Studio lab page reads the course from the link and opens at that level, so it needs no level switch of its own.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. The links resolve and open at the right level in headless Chromium; the hub's exam card itself was not looked at (it needs Developing-tools mode). The old Linear Programming Exam Questions page ignores the new course parameter and behaves as before.
+
 ## 2026-12-16 — Studio: wider diagram in the working, one line per arc, centred LP block
 
 - Working pop-up on a laptop or tablet, for a diagram (network, flow, graph, critical path): the diagram takes about two thirds of the width and the working steps about a third, so the diagram is easy to see.
