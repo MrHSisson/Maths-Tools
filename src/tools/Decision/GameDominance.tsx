@@ -1,5 +1,5 @@
 import OpenSolution from "../../shared/decision/OpenSolution";
-import { DecisionShell, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
+import { DecisionShell, type DecisionShellProps, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
 import GameCanvas, { GameStageFigure } from "../../shared/decision/GameWorking";
 import { genFind, genRange, genReduce } from "../../shared/decision/gameDominanceGenerate";
 import type { GameQuestion } from "../../shared/decision/gameGenerate";
@@ -48,14 +48,10 @@ const KIND_CHOICES = [
   { value: "either", label: "Strict or weak" },
 ];
 
-export default function App() {
-  return (
-    <DecisionShell
-      generate={generate}
-      solve={solve}
-      renderCanvas={renderCanvas}
-      renderSolution={renderSolution}
-      config={{
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioDominance.tsx) */
+export const gameDominanceProps: DecisionShellProps = {
+      generate, solve, renderCanvas, renderSolution,
+      config: {
         pageTitle: "Dominance",
         purpose: "Find the rows and columns of a pay-off matrix that are dominated, reduce a game by deleting them and check the stability of what is left, and find the range of a letter for which a line is dominated.",
         instruction: "Question",
@@ -187,9 +183,11 @@ export default function App() {
             ],
           },
         ],
-      }}
-    />
-  );
+      },
+};
+
+export default function App() {
+  return <DecisionShell {...gameDominanceProps} />;
 }
 
 export const __seed = { generate: generateRaw, subTools: SUB_TOOLS };

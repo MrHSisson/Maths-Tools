@@ -1,4 +1,4 @@
-import { DecisionShell } from "../../shared/decision";
+import { DecisionShell, type DecisionShellProps } from "../../shared/decision";
 import { fundamentals, solveLesson } from "../../shared/decision/networkSkills";
 
 const SUB_TOOLS = [
@@ -7,8 +7,8 @@ const SUB_TOOLS = [
   { key: "least", label: "Least distances", blurb: "Find shortest connections and complete distance tables" },
 ];
 
-export default function App() {
-  return <DecisionShell generate={fundamentals} solve={solveLesson} config={{
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioNetworkFundamentals.tsx) */
+export const networkFundamentalsProps: DecisionShellProps = { generate: fundamentals, solve: solveLesson, config: {
     pageTitle:"Network Fundamentals", purpose:"DB1 · Read a weighted network and distinguish direct links from shortest journeys.",
     levels:3, levelInfo:true, subTools:SUB_TOOLS, matrixMissing:"–",
     levelLabels:{
@@ -24,5 +24,8 @@ export default function App() {
       {key:"format",label:"Distances",forSubTools:["matrix","terms"],info:"Choose the units and number format.",choices:[
         {value:"auto",label:"As the level"},{value:"whole",label:"Whole kilometres"},{value:"decimal",label:"Decimal kilometres"},{value:"metres",label:"Metres"}]},
     ],
-  }} />;
+  } };
+
+export default function App() {
+  return <DecisionShell {...networkFundamentalsProps} />;
 }

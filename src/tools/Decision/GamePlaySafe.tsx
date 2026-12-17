@@ -1,5 +1,5 @@
 import OpenSolution from "../../shared/decision/OpenSolution";
-import { DecisionShell, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
+import { DecisionShell, type DecisionShellProps, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
 import GameCanvas, { GameStageFigure } from "../../shared/decision/GameWorking";
 import { genPure, type GameQuestion } from "../../shared/decision/gameGenerate";
 import { solveGame } from "../../shared/decision/gameSolve";
@@ -37,14 +37,10 @@ const solve = (p: DecisionProblem): SolveStep[] => solveGame(p);
 const renderCanvas = (p: DecisionProblem, step: SolveStep | undefined) => <GameCanvas p={p} step={step} />;
 const renderSolution = (p: DecisionProblem, steps: SolveStep[]) => <OpenSolution problem={p} steps={steps} />;
 
-export default function App() {
-  return (
-    <DecisionShell
-      generate={generate}
-      solve={solve}
-      renderCanvas={renderCanvas}
-      renderSolution={renderSolution}
-      config={{
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioPlaySafe.tsx) */
+export const gamePlaySafeProps: DecisionShellProps = {
+      generate, solve, renderCanvas, renderSolution,
+      config: {
         pageTitle: "Play-Safe and Stability",
         purpose: "Find each player's play-safe strategy, decide whether a game has a stable solution and find its value, with the row minima and column maxima built up step by step.",
         instruction: "Question",
@@ -128,9 +124,11 @@ export default function App() {
             ],
           },
         ],
-      }}
-    />
-  );
+      },
+};
+
+export default function App() {
+  return <DecisionShell {...gamePlaySafeProps} />;
 }
 
 export const __seed = { generate: generateRaw, subTools: SUB_TOOLS };

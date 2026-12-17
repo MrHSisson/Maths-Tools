@@ -219,6 +219,7 @@ export function solvePrimMatrix(net: Network, start: string, merge = false): Sol
     steps.push({
       caption: `Add ${edgeName(e)}: write ${i + 2} above column ${en.added}, cross out row ${en.added}.`,
       phase: `Edge ${i + 1} of ${n - 1}`,
+      focus: "network",   // the smallest entry was found on the table; adding the edge is the tree growing, so the network is the large picture here
       edgeStates: doneStates,
       matrixOrder: { ...order },
       matrixCrossed: [...crossed],

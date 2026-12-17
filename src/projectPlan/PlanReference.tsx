@@ -1,16 +1,18 @@
 import { useState } from "react";
 import { Blocks, type Section } from "../admin/DevelopmentsPage";
 import docs from "../generated/adminDocs.json";
+import { LayoutGuide } from "../tools/TeacherTools/StudioLayouts";
 
 const deckTitle = /\bdecks?\b/i;
 const summary = "min-h-11 cursor-pointer py-3 text-sm font-medium";
 
 const featureSections = (docs.features as Section[]).filter(section => section.level === 3 && !deckTitle.test(section.title));
 const guideSections = (docs.guide as Section[]).filter(section => !deckTitle.test(section.title) && section.blocks.length);
-type PlanReferenceView = "feature-guide" | "build-guide";
+type PlanReferenceView = "feature-guide" | "build-guide" | "layout-guide";
 
 export function PlanReference({ view }: { view: PlanReferenceView }) {
   const [query, setQuery] = useState("");
+  if (view === "layout-guide") return <section className="min-w-0 space-y-2"><h3 className="text-sm font-semibold">Layout guide</h3><p className="text-xs text-slate-500">How every Decision and Mechanics tool shows its working, on the real Studio page.</p><LayoutGuide /></section>;
   const needle = query.trim().toLowerCase();
 
   const title = view === "feature-guide" ? "Feature guide" : "How tools are built";
@@ -34,5 +36,5 @@ export function PlanReference({ view }: { view: PlanReferenceView }) {
 }
 
 export function isPlanReference(view: string | null | undefined): view is PlanReferenceView {
-  return view === "feature-guide" || view === "build-guide";
+  return view === "feature-guide" || view === "build-guide" || view === "layout-guide";
 }

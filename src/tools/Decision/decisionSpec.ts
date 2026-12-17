@@ -22,6 +22,9 @@ const nf = (sub: string, label: string, course: "as" | "a", practice: "skills" |
 /** a sub-tool of a tool with no course or practice switch (the label is the tool's own name for it; `as` is whether it is in the AS course) */
 const plain = (tool: string, sub: string, label: string, as: boolean): SubToolRef => ({ tool, sub, label, as });
 
+/** a Linear Programming exam question kind; the course says whether it is the AS-sized question (two variables) or the A-level one, which the Studio page reads as its level */
+const lpx = (sub: string, label: string, course: "as" | "a"): SubToolRef => ({ tool: "lp-exam", sub, label, course, as: course === "as" });
+
 const P = "https://pmt.physicsandmathstutor.com/download/Maths/A-level/";
 const enc = (path: string) => P + path.split("/").map(encodeURIComponent).join("/");
 const aqa = (mod: "D1" | "D2", name: string): SpecResource => ({ label: name, from: "AQA legacy", url: enc(`${mod}/Topic-Qs/AQA/${name}.pdf`) });
@@ -241,5 +244,5 @@ export const DECISION_GROUPS: Record<string, { heading: string; links: SubToolRe
 export const DECISION_EXAM: Record<string, { text: string; ref: SubToolRef; more?: SubToolRef[] }> = {
   DC: { text: "Multi-part questions in the style of the paper, mixing everything in the chapter: flows, cuts, supersources and augmenting.", ref: nf("examAny", "Any exam question", "as", "exam") },
   DE: { text: "Multi-part questions in the style of the paper, mixing everything in the chapter: build the network, find the times, then a change or a claim.", ref: cpa("exAlAny", "Any A-level exam question", "a", "exam") },
-  DD: { text: "Multi-part questions in the style of the paper: formulate a situation, draw the feasible region and solve, or minimise by the simplex algorithm.", ref: plain("lp-exam", "lpAny", "Any exam question", true), more: [plain("lp-exam", "lpF", "Formulate", true), plain("lp-exam", "lpG1", "Draw and solve", true), plain("lp-exam", "lpS2", "Minimise by simplex", false)] },
+  DD: { text: "Multi-part questions in the style of the paper: formulate a situation, draw the feasible region and solve, or minimise by the simplex algorithm.", ref: lpx("lpAny", "Any AS question", "as"), more: [lpx("lpAny", "Any A-level question", "a"), lpx("lpF", "Formulate", "as"), lpx("lpG1", "Draw and solve", "as"), lpx("lpS2", "Minimise by simplex", "a")] },
 };

@@ -10,12 +10,15 @@ import {
   solveCpa,
   type CpaViewState,
   type DecisionProblem,
+  type DecisionShellProps,
   type SolveStep,
 } from "./index";
 import type { CpaHome } from "./cpaHomes";
 import { generate, EXAM_CHAIN, CHART_SUBS } from "./cpaGenerate";
 import { generateInWorker } from "./cpaAsync";
 import { useDevMode } from "../../devMode";
+import { useInStudio } from "../studio/studioContext";
+import PanelStrip from "../studio/PanelStrip";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Critical Path Analysis — Decision Maths (AQA Further Maths, Discrete / Edexcel D1). Activity ON NODE, no dummy activities, total float
@@ -238,6 +241,7 @@ function OptionList({ items }: { items: { text: string; tone: "current" | "good"
 function CpaCanvas({ p, step }: { p: DecisionProblem; step: SolveStep | undefined }) {
   const d = p.cpa!;
   const box = useRef<HTMLDivElement>(null);
+  const studio = useInStudio();   // on a Studio page the pictures that belong together sit side by side in one swipeable strip
   const [refIdx, setRefIdx] = useState(0); // resource levelling: which of the reference tabs (network, cascade chart, floats…) the student last chose
   const [pick, setPick] = useState<{ key: string; idx: number } | null>(null); // a tab chosen on one particular step, which beats the tab the step would open by itself
   const current = step?.cpaView?.current ?? step?.cpaView?.compare?.[0];
@@ -282,6 +286,10 @@ function CpaCanvas({ p, step }: { p: DecisionProblem; step: SolveStep | undefine
     // the network (with its times) above, the cascade chart being drawn below it
     const cg = d.extra!.cascade!;
     const g = step?.ganttView ?? { bars: cg.given ?? [], floats: (cg.given ?? []).filter((id) => d.times.float[id] > 0) };
+    if (studio) return <PanelStrip active="chart" activeToken={`${step?.phase ?? ""}|${step?.caption ?? ""}`} panels={[
+      { key: "net", title: "Network", body: <ActivityNodeView acts={d.acts} layout={d.layout} view={step?.cpaView ? { ...everyTimes, ...step.cpaView } : passesFirst ? { es: { Start: 0 } } : everyTimes} /> },
+      { key: "chart", title: "Cascade chart", body: <GanttView data={cg} view={g} unit={d.unit} /> },
+    ]} />;
     return (
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", gap: 6, padding: "6px 0" }}>
         <div ref={box} style={{ flex: "4 1 0", minHeight: 0, overflow: "auto", display: "flex" }}>
@@ -323,6 +331,10 @@ function CpaCanvas({ p, step }: { p: DecisionProblem; step: SolveStep | undefine
     // the network above, a row for each worker below (empty to start, then each activity on its worker's row)
     const al = d.extra!.alloc!;
     const g = step?.ganttView ?? { bars: [], floats: [] };
+    if (studio) return <PanelStrip active="chart" activeToken={`${step?.phase ?? ""}|${step?.caption ?? ""}`} panels={[
+      { key: "net", title: "Network", body: <ActivityNodeView acts={d.acts} layout={d.layout} view={{ ...everyTimes, ...(step?.cpaView ?? {}) }} /> },
+      { key: "chart", title: "Workers", body: <GanttView data={al.chart} view={g} unit={d.unit} /> },
+    ]} />;
     return (
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", gap: 6, padding: "6px 0" }}>
         <div ref={box} style={{ flex: "5 1 0", minHeight: 0, overflow: "auto", display: "flex" }}>
@@ -369,18 +381,28 @@ function CpaCanvas({ p, step }: { p: DecisionProblem; step: SolveStep | undefine
     const panels: Array<{ title: string; width: string; body: React.ReactNode; ref?: boolean }> = [
       { title: "Network", width: "min(92%, 900px)", ref: true, body: <ActivityNodeView acts={d.acts} layout={d.layout} view={{ ...everyTimes, ...(step?.cpaView ?? {}) }} /> },
       ...(cas ? [{ title: "Cascade chart", width: "min(92%, 900px)", body: <GanttView data={cas} view={step?.ganttView ?? { bars: d.acts.map((a) => a.id), floats: d.acts.filter((a) => d.times.float[a.id] > 0).map((a) => a.id) }} unit={d.unit} axisT={axis} /> }] : []),
-      { title: several ? "Floats and workers" : "Floats", width: "auto", body: <div style={{ margin: "auto", padding: "0 12px" }}><FitBox><FloatTable p={p} current={step?.cpaView?.current} /></FitBox></div> },
+      { title: several ? "Floats and workers" : "Floats", width: "auto", body: <div style={{ margin: "auto", padding: "0 12px", width: studio ? "100%" : undefined }}><FitBox><FloatTable p={p} current={step?.cpaView?.current} /></FitBox></div> },
     ];
     // the quick sums and the list of options are tabs too, always there so the tabs never change in number or the picture in height; a step that is about one of
     // them opens it (the quick-sum steps the table, the tries the list), and a tab chosen by hand stays for that step
     const noteStyle = { margin: "auto", padding: "0 16px", color: "#94a3b8", fontSize: 14, textAlign: "center" as const };
-    panels.push({ title: "Quick sums", width: "auto", body: g.quick ? <div style={{ margin: "auto", padding: "0 12px" }}><FitBox><QuickSumTable quick={g.quick} /></FitBox></div> : <div style={noteStyle}>The quick sums for a clash appear on the quick-sum steps.</div> });
+    panels.push({ title: "Quick sums", width: "auto", body: g.quick ? <div style={{ margin: "auto", padding: "0 12px", width: studio ? "100%" : undefined }}><FitBox><QuickSumTable quick={g.quick} /></FitBox></div> : <div style={noteStyle}>The quick sums for a clash appear on the quick-sum steps.</div> });
     panels.push({ title: "List of options", width: "auto", body: g.options ? <OptionList items={g.options.items} /> : <div style={noteStyle}>The list of options starts at the quick-sum step.</div> });
     const quickIdx = panels.length - 2, listIdx = panels.length - 1;
     const stepKey = step?.phase ?? "";
     const auto = g.quick ? quickIdx : g.options ? listIdx : Math.min(refIdx, panels.length - 3);
     const cur = Math.min(pick && pick.key === stepKey ? pick.idx : auto, panels.length - 1);
     const goto = (idx: number) => { setPick({ key: stepKey, idx }); if (idx < panels.length - 2) setRefIdx(idx); };
+    if (studio) {
+      // the histogram being built is the first card; the network, cascade chart, floats, quick sums and list of options sit beside it
+      const keys = ["net", ...(cas ? ["chart"] : []), "floats", "quick", "list"];
+      // a step that redraws the histogram (a try, or the result) always turns to it; the quick-sum step turns to the quick sums; the list of options is a swipe away
+      const redrawn = g.which === "try" || g.which === "after";
+      return <PanelStrip active={!redrawn && g.quick ? "quick" : "hist"} activeToken={`${stepKey}|${step?.caption ?? ""}`} panels={[
+        { key: "hist", title: "Histogram", body: <HistogramView data={data} view={g} unit={d.unit} axisPeak={Math.max(lv.before.peak, lv.after.peak, ...(lv.tryHist ?? []).map((h) => h.peak))} limit={g.showLimit ? lv.limit : undefined} over={g.showOver ? (g.which === "try" ? overRanges(data.profile, lv.limit) : lv.over) : undefined} axisT={axis} /> },
+        ...panels.map((pn, i) => ({ key: keys[i], title: pn.title, body: pn.body })),
+      ]} />;
+    }
     return (
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", gap: 6, padding: "6px 0" }}>
         <div style={{ flex: "6 1 0", minHeight: 0, display: "flex", flexDirection: "column", margin: "0 8px", border: "1px solid #e2e8f0", borderRadius: 10 }}>
@@ -407,6 +429,12 @@ function CpaCanvas({ p, step }: { p: DecisionProblem; step: SolveStep | undefine
     const cas = d.extra!.cascade;
     // the must-run step is drawn on the cascade chart, so it switches there by itself
     const onNetwork = refIdx === 0 && !step?.ganttView?.mustRun && !step?.ganttView?.band;
+    if (studio) return <PanelStrip active={cut && cas && !onNetwork ? "chart" : "hist"} activeToken={`${step?.phase ?? ""}|${step?.caption ?? ""}`} panels={[
+      { key: "hist", title: "Histogram", body: <HistogramView data={cut && g.which === "try" ? cut.states[g.tryIndex ?? 0] : d.extra!.histogram!} view={g} unit={d.unit} axisPeak={cut ? Math.max(...cut.states.map((h) => h.peak)) : undefined} /> },
+      { key: "net", title: "Network", body: <ActivityNodeView acts={d.acts} layout={d.layout} view={{ ...everyTimes, ...(step?.cpaView ?? {}) }} /> },
+      ...(cut && cas ? [{ key: "chart", title: "Cascade chart", body: <GanttView data={cas} view={step?.ganttView ?? { bars: d.acts.map((a) => a.id), floats: d.acts.filter((a) => d.times.float[a.id] > 0).map((a) => a.id) }} unit={d.unit} axisT={d.times.projectTime} /> }] : []),
+      ...(several ? [{ key: "workers", title: "Workers", body: <div style={{ margin: "auto", padding: "0 12px", width: "100%" }}><FitBox><WorkersTable p={p} /></FitBox></div> }] : []),
+    ]} />;
     return (
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", gap: 6, padding: "6px 0" }}>
         <div ref={box} style={{ flex: "5 1 0", minHeight: 0, overflow: "auto", display: "flex" }}>
@@ -438,8 +466,10 @@ function CpaCanvas({ p, step }: { p: DecisionProblem; step: SolveStep | undefine
   return (
     <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column" }}>
       {tableAbove && <div style={{ padding: "10px 12px 4px 52px", flexShrink: 0 }}><FitBox><PrecedenceTable p={p} across done={tableDone} /></FitBox></div>}
-      <div ref={box} style={{ flex: 1, minHeight: 0, overflow: "auto", display: "flex" }}>
-        <ActivityNodeView acts={d.acts} layout={d.layout} view={view} />
+      <div style={{ flex: 1, minHeight: 0, position: "relative", display: "flex" }}>
+        <div ref={box} style={{ flex: 1, minHeight: 0, overflow: "auto", display: "flex" }}>
+          <ActivityNodeView acts={d.acts} layout={d.layout} view={view} />
+        </div>
       </div>
     </div>
   );
@@ -546,7 +576,8 @@ function CpaKey({ p }: { p?: DecisionProblem }) {
 }
 
 /** One of the five Critical Path tools (`home` in cpaHomes.ts): its tabs, and only the Question Options those tabs use. The four skill tools show their tabs as one row of pills; the exam-style questions (eleven chains) are picked from a chooser in two groups, AS and A-level. */
-export function CpaTool({ home }: { home: CpaHome }) {
+/** `shell` is the page design the tool is shown in: the Decision shell, or the Studio (src/tools/TeacherTools/StudioCpa*.tsx) */
+export function CpaTool({ home, shell: Shell = DecisionShell }: { home: CpaHome; shell?: (p: DecisionShellProps) => JSX.Element }) {
   const exam = home.id === "cpa-exam";
   const dev = useDevMode();
   // Worker allocation (and the exam chain that ends with it) is from the older papers only: Developing-tools mode only
@@ -555,7 +586,7 @@ export function CpaTool({ home }: { home: CpaHome }) {
   const scopeOptions = <T extends { key: string; forSubTools?: string[] }>(os: T[]): T[] =>
     os.filter((o) => !o.forSubTools || o.forSubTools.some((k) => subKeys.includes(k)));
   return (
-    <DecisionShell
+    <Shell
       generate={generate}
       solve={solve}
       renderCanvas={renderCanvas}

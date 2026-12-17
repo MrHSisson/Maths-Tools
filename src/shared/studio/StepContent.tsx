@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import type { LpRow, SolveStep } from "../decision/types";
+import type { DecisionProblem, LpRow, SolveStep, SxBlock, SxTabView } from "../decision/types";
+import { questionBlocks } from "../decision/lpSimplexSolve";
 import { Row } from "../decision/LpWorking";
 import { SxSolution } from "../decision/SxWorking";
 import { DimRows, dimAdded } from "../decision/DimWorking";
@@ -13,6 +14,10 @@ export const PAGE = { caption: 14, base: 18 } as const;
 
 export type StepSize = "page" | "roomy" | "small";
 
+/** a step whose working was written into its caption on later lines (Network flows: "Arcs leaving S" then one line per arc): the first line is the reason, the others are its working rows */
+export const captionHead = (st: SolveStep): string => st.caption.split("\n")[0];
+const captionRows = (st: SolveStep): LpRow[] => st.caption.split("\n").slice(1).map((t) => t.trim()).filter(Boolean).map((t): LpRow => ({ k: "words", t }));
+
 /** the rows a step adds, whichever tool wrote them: a maths row, a heading (`#…`, mechanics), or a line of words (game theory) */
 export const rowsOf = (st: SolveStep): LpRow[] => {
   const v = st.lpView ?? st.gxView;
@@ -21,11 +26,24 @@ export const rowsOf = (st: SolveStep): LpRow[] => {
   if (m) return (m.fresh ? m.lines.slice(m.lines.length - m.fresh) : []).map((t): LpRow => (t.startsWith("#") ? { k: "head", t: t.slice(1) } : { k: "tex", t }));
   const g = st.gameView;
   if (g) return g.lines.map((t): LpRow => ({ k: "words", t }));
-  return [];
+  return captionRows(st);
+};
+
+/** the tableau a simplex step is on: the newest tableau written so far (the question's own before the first), drawn as the developing picture */
+export const tableauAt = (problem: DecisionProblem, steps: SolveStep[], upTo: number): SxTabView | null => {
+  for (let i = upTo; i >= 0; i--) { const t = [...(steps[i]?.sxView?.blocks ?? [])].reverse().find((b: SxBlock): b is SxTabView => b.k === "tab"); if (t) return t; }
+  return [...questionBlocks(problem)].reverse().find((b: SxBlock): b is SxTabView => b.k === "tab") ?? null;
+};
+/** a simplex step without its tableaus (they are the picture): the words and lines it adds */
+export const withoutTableaus = (st: SolveStep): SolveStep => {
+  const v = st.sxView; if (!v) return st;
+  const added = v.blocks.slice(v.blocks.length - (v.fresh ?? 0)).filter((b) => b.k !== "tab");
+  return { ...st, sxView: { blocks: added, fresh: added.length } };
 };
 
 export default function StepContent({ st, size, fresh }: { st: SolveStep; size: StepSize; fresh: boolean }) {
   if (st.sxView) {
+    if (!(st.sxView.fresh ?? 0)) return null;   // a step that adds nothing to draw (its caption says it all)
     const style: CSSProperties | undefined = size === "page" ? undefined : { zoom: size === "roomy" ? 1 : 0.8 };
     return <div style={style}><SxSolution steps={[{ ...st, caption: "" }]} base={size === "page" ? PAGE.base : undefined} /></div>;
   }

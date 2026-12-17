@@ -10,7 +10,7 @@ import { CHAPTERS, GENERAL_RESOURCES, CHECK_NOTES, MECHANICS_TOOLS, MECHANICS_PA
 // material (legacy papers, notes, tools still in development) stays in Developing-tools mode.
 
 /** the tools already moved onto the Studio design: in Developing-tools mode the hub opens these pages instead of the classic ones (the classic routes stay until the cut-over) */
-const STUDIO_PAGE: Record<string, string> = { "work-done": "/studio-work-done", energy: "/studio-energy", power: "/studio-power", "elastic-strings": "/studio-elastic" };
+const STUDIO_PAGE: Record<string, string> = { "work-done": "/studio-work-done", energy: "/studio-energy", power: "/studio-power", "elastic-strings": "/studio-elastic", "dimensional-analysis": "/studio-dimensional-analysis" };
 
 /** a sub-tool as a link that opens its tool on that sub-tool (and kind of practice, for a tool that has the switch) */
 const linkOf = (studio: boolean) => (r: MechSubRef): SpecLink[] => {

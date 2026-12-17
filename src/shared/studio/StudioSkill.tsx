@@ -19,13 +19,21 @@ import type { InfoSection } from "../types";
 import { LevelInfoButton, LevelInfoDialog } from "../components/LevelInfoDialog";
 import { OptionGrid, QOTabs, QO_TABS_ABOVE } from "../components/QOPopovers";
 import type { QOTab } from "../types";
-import { MoreMenu, StudioMenu, type StudioTopic } from "./ExamStudio";
+import { MoreMenu, StudioMenu, StudioQuestion, type StudioTopic } from "./ExamStudio";
+import NetworkView from "../decision/representations/NetworkView";
+import MatrixView from "../decision/representations/MatrixView";
+import { Legend, ListCard, RouteCard } from "../decision/DecisionShell";
+import { netOf } from "../decision";
 import { Figure, FigurePanel } from "./figure";
 import QuestionText from "../decision/QuestionText";
 import { ProjectButton, ProjectCard } from "./ProjectCard";
 import WorkingPopup from "./WorkingPopup";
 import { GxGraphOnly } from "../decision/GxWorking";
 import InfoTip from "./InfoTip";
+import { InStudio } from "./studioContext";
+import { WithExpand, ExpandButton } from "./Expandable";
+import type { PicturePart } from "./PicturePair";
+import MixedGraph from "../decision/representations/MixedGraph";
 
 // ═════════════════════════════════════════════════════════════════════
 // StudioSkill — the Studio design for an ordinary skill tool (one question, its working, its answer), taking the same props as DecisionShell so a Decision tool can be switched over by
@@ -50,13 +58,18 @@ const sentenceOf = (p: DecisionProblem): string => {
 };
 const seedOf = (p: DecisionProblem): number | undefined => { const s = extras(p)._seed; return typeof s === "number" ? s : undefined; };
 
-export default function StudioSkill({ generate, solve, renderCanvas, config, condense, backHref = "/", backLabel }: DecisionShellProps & { backHref?: string; backLabel?: string; condense?: (steps: SolveStep[], problem: DecisionProblem, subTool: string) => SolveStep[] }) {
+function StudioSkillPage({ generate, solve, renderCanvas, config, condense, backHref = "/", backLabel }: DecisionShellProps & { backHref?: string; backLabel?: string; condense?: (steps: SolveStep[], problem: DecisionProblem, subTool: string) => SolveStep[] }) {
   const groups: ShellOption[] = config.options ?? [];
   const tools = config.subTools?.length ? config.subTools : [{ key: "", label: config.pageTitle, blurb: config.purpose, levels: config.levels }];
   const levelsOf = (sub: string) => tools.find((t) => t.key === sub)?.levels ?? config.levels ?? 1;
   const labelList = (sub: string): string[] => (Array.isArray(config.levelLabels) ? config.levelLabels : config.levelLabels?.[sub] ?? config.levelLabels?.default ?? []);
 
-  const ctxOf = (sub: string, lv: number, chosen: Chosen) => ({ subTool: sub, options: resolvedOptions(groups, chosen, lv, sub) });
+  // a topic that only exists under one course or kind of practice (`when`) carries that choice with it, since the Studio has no course or practice switch of its own
+  const whenOf = (sub: string): Chosen => {
+    const w = tools.find((t) => t.key === sub)?.when;
+    return Object.fromEntries((w ? (Array.isArray(w) ? w : [w]) : []).map((c) => [c.key, c.values[0]]));
+  };
+  const ctxOf = (sub: string, lv: number, chosen: Chosen) => ({ subTool: sub, options: resolvedOptions(groups, { ...whenOf(sub), ...chosen }, lv, sub) });
   const make = (sub: string, lv: number, chosen: Chosen) => generateSeeded(() => generate(lv, ctxOf(sub, lv, chosen)));
 
   const fromLink = () => {
@@ -86,7 +99,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
     return () => window.removeEventListener("keydown", k);
   }, [aboutOpen]);
   const [tabPicked, setTabPicked] = useState<QOTab | null>(null);
-  const [working, setWorking] = useState(false);
+  const [working, setWorking] = useState(() => !!start0 && /[?&]working=1\b/.test(window.location.search));   // a link with working=1 opens the working at once (the layouts page)
   const [projected, setProjected] = useState(false);
   const [every, setEvery] = useState(false);
   const [answer, setAnswer] = useState(false);
@@ -106,7 +119,10 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   };
   const show = (s: string | null, lv: number, ch: Chosen, p: DecisionProblem | null) => { setSub(s); setLevel(lv); setChosen(ch); setProblem(p); setAnswer(false); setWorking(false); setProjected(false); setUrl(s, lv, ch, p); };
 
-  const topics: StudioTopic[] = tools.map((t) => ({ key: t.key, label: t.label, blurb: t.blurb ?? "" }));
+  // the tool's chooser groups ("Flows", "Exam style questions"…) become headings on the menu
+  const groupOf = (key: string) => config.chooser?.groups.find((g) => g.keys.includes(key))?.title;
+  const topics: StudioTopic[] = tools.map((t) => ({ key: t.key, label: t.label, blurb: t.blurb ?? "", group: groupOf(t.key) }))
+    .sort((a, b) => (config.chooser ? (config.chooser.groups.findIndex((g) => g.title === a.group) + 1 || 99) - (config.chooser.groups.findIndex((g) => g.title === b.group) + 1 || 99) : 0));
 
   // ── recent and saved questions, and printing (the same machinery as the Decision shell)
   const recent = useRecentQuestions(problem ?? NONE, 8);
@@ -162,6 +178,10 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
     void printRef.current([problem], mode, win, tools.find((t) => t.key === sub)?.label);
   };
 
+  // no topic in the address (a hub tool card, an old link): open the first topic in place rather than a menu of this tool's topics, because the hub is where topics are chosen
+  const firstTopic = topics[0]?.key;
+  useEffect(() => { if (sub === null && firstTopic) { const lv = Math.min(level, levelsOf(firstTopic)); show(firstTopic, lv, {}, freshQuestion(firstTopic, lv, {})); } }, [sub, firstTopic]); // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: runs once when the page opens with no topic
+  if (sub === null && firstTopic) return null;
   if (sub === null || !problem) {
     return <StudioMenu eyebrow={config.pageTitle} title={config.instruction ? `${config.instruction}s` : "Questions"} topics={topics} levels={[]} level={level} onLevel={setLevel}
       onStart={(key) => { const lv = Math.min(level, levelsOf(key)); show(key, lv, {}, freshQuestion(key, lv, {})); }} onBack={() => { window.location.href = backHref; }} backLabel={backLabel} />;
@@ -170,7 +190,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
   const tool = tools.find((t) => t.key === sub)!;
   const values = Object.fromEntries(groups.map((o) => [o.key, optionValue(o, chosen[o.key], level, sub)]));
   // (a tool may define the same option twice, as FormulatingLP does for its two display options: the first is the one shown)
-  const offered = groups.filter((o, i) => groups.findIndex((g) => g.key === o.key) === i && offeredAt(o, level, sub) && levelOption(o, level).choices.length > 0 && holds(o.when, values));
+  const offered = groups.filter((o, i) => !o.top && groups.findIndex((g) => g.key === o.key) === i && offeredAt(o, level, sub) && levelOption(o, level).choices.length > 0 && holds(o.when, values));
   const levelCount = levelsOf(sub);
 
   // "About this tool": its purpose, then each question type with what its levels mean and the options that apply to it
@@ -203,24 +223,76 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
     if (next.length) change(o, levelOption(o, level).choices.map((c) => c.value).filter((x) => next.includes(x)).join(","));
   };
 
-  const shown = (st: SolveStep | undefined): ReactNode => (renderCanvas ? renderCanvas(problem, st) : null);
+  // the picture as the old page drew it: the tool's own canvas, or the network; with the matrix, the key and the tool's footer beneath
+  const questionNet = () => (problem.vertexOnlyQuestion ? { ...netOf(problem), edges: [] } : netOf(problem));   // a table-only question draws just the vertices
+  const matrixMode = problem.matrixMode ?? (config.hideMatrix ? "off" : config.questionMatrix ? "question" : "working");
+  const canvasOf = (st: SolveStep | undefined): ReactNode => (renderCanvas ? renderCanvas(problem, st) : problem.network || st?.network ? <NetworkView network={st?.network ?? (!st ? questionNet() : netOf(problem))} step={st} background="#ffffff" /> : null);
+  // a network and its matrix are two pictures at a step: the phone swipes between them as pages, the laptop keeps the network large and puts the matrix over the steps (PicturePair)
+  const partsOf = (st: SolveStep | undefined): PicturePart[] | null => {
+    // a game with its graph drawn: the pay-off table and the graph are two pictures, the graph the one a step is about
+    const gv = problem.game ? st?.gameView : undefined;
+    if (gv?.graph) {
+      return [
+        { key: "table", title: "Pay-off table", node: canvasOf(st ? { ...st, gameView: { ...gv, graph: undefined } } : st) },
+        { key: "graph", title: `Expected pay-offs for ${problem.game!.players.a}`, current: true, node: <div className="h-full w-full p-1"><MixedGraph g={gv.graph} fill /></div> },
+      ];
+    }
+    const canvas = canvasOf(st);
+    if (!canvas || !problem.network || !(matrixMode === "question" || (matrixMode === "working" && !!st))) return null;
+    const aboutTable = st?.focus ? st.focus === "matrix" : !!st?.matrixCells?.length;   // a step that marks cells of the table is about the table, unless it says which picture it is about
+    return [{ key: "network", title: "Network", current: !aboutTable, node: canvas }, { key: "matrix", title: "Table", current: aboutTable, natural: true, node: <MatrixView network={netOf(problem)} step={st} bare missing={config.matrixMissing} /> }];
+  };
+  const shown = (st: SolveStep | undefined): ReactNode => {
+    const canvas = canvasOf(st);
+    const legend = problem.legend ?? config.legend;
+    const footer = typeof config.canvasFooter === "function" ? config.canvasFooter(problem) : config.canvasFooter;
+    const matrix = (matrixMode === "question" || (matrixMode === "working" && !!st)) && !!problem.network;
+    if (!canvas || (!legend && !footer && !matrix && !st?.list?.items.length && !st?.route?.length && !problem.caption)) return canvas;
+    return (
+      <div className="flex h-full w-full flex-col gap-2">
+        <div className="relative min-h-0 flex-1">{canvas}</div>
+        {matrix && <div className="mx-auto max-w-full shrink-0 overflow-x-auto"><MatrixView network={netOf(problem)} step={st} bare missing={config.matrixMissing} /></div>}
+        {st?.list && st.list.items.length > 0 && <ListCard list={st.list} />}
+        {st?.route && st.route.length > 0 && <RouteCard route={st.route} />}
+        {problem.caption && !st && <div className="shrink-0 text-center text-sm text-slate-600">{problem.caption}</div>}
+        {legend && <div className="shrink-0"><Legend items={legend} /></div>}
+        {footer}
+      </div>
+    );
+  };
+  // an exam-style question (one picture, then lettered parts with marks) has its own Studio page; the tool's canvas, working and printing are the same
+  if (problem.exam) {
+    const label = tools.find((t) => t.key === sub)?.label ?? "";
+    return (
+      <StudioQuestion key={problem.exam.id} problem={problem} shown={shown} eyebrow={`${label} · Level ${level}`}
+        condense={condense ? (st) => condense(st, problem, sub) : undefined} onPrint={printThis}
+        onShare={() => { void navigator.clipboard?.writeText(window.location.href); }}
+        onNew={() => show(sub, level, chosen, freshQuestion(sub, level, chosen))} onMenu={() => toHub(backHref)} />
+    );
+  }
+
   const steps = solve(problem);
   const folded = condense ? condense(steps, problem, sub) : steps;
   const wSteps = every ? steps : folded;
   const answerText = problem.answer?.text ?? "";
+  // part of the answer is often the finished picture (the flow after augmenting, the graph with its best point, the tree): the last step's picture goes under the answer
+  const lastStep = steps[steps.length - 1];
+  const answerPicture: ReactNode = lastStep && !problem.mech?.scene && (problem.gx || problem.network || problem.flow || problem.cpa || problem.game || steps.some((x) => x.flowView || x.cpaView || Object.keys(x.edgeStates ?? {}).length > 0))
+    ? (problem.gx ? <GxGraphOnly p={problem} step={lastStep} /> : shown(lastStep)) : null;
   const qs = config.questionStage;
   const stageFig = !!qs?.figure && (!qs.hasFigure || qs.hasFigure(problem)) && (!qs.figureInStudio || qs.figureInStudio(problem));   // the tool's own question picture (a table, a given graph)
   // the canvas before any working: a graph's blank axes on their own (not the old page's "your graph and working build up here"), any other tool's canvas as it is
-  const canvasFigure = problem.gx ? <div className="h-[min(46vh,420px,80vw)] lg:h-full"><GxGraphOnly p={problem} step={undefined} /></div> : <div className="h-[min(46vh,420px)] lg:h-full"><Figure problem={problem} shown={shown} step={undefined} height="100%" /></div>;
+  const canvasFigure = problem.gx ? <WithExpand className="h-[min(46vh,420px,80vw)] lg:h-full"><GxGraphOnly p={problem} step={undefined} /></WithExpand> : <div className="h-[min(46vh,420px)] overflow-y-auto lg:h-full lg:overflow-visible"><Figure problem={problem} shown={shown} step={undefined} height="100%" /></div>;
   // a tool with its own Studio question layout (mechanics: the diagram alone in its cell, the givens under the words) uses that; otherwise its question figure or its canvas as it stands
-  const studioFig = qs?.studio ? (qs.studio.figure?.(problem, false) ?? null) : null;
+  const studioFigRaw = qs?.studio ? (qs.studio.figure?.(problem, false) ?? null) : null;
+  const studioFig = studioFigRaw ? <WithExpand className="h-full">{studioFigRaw}</WithExpand> : null;   // a mechanics diagram: its own full screen button
   const studioExtra = qs?.studio?.extra?.(problem) ?? null;
   const showFigure = qs?.studio ? !!studioFig : stageFig || !qs?.figure || !!qs.blankCanvas?.(problem);   // else its canvas as it stands before any working (a graph's blank axes)
-  const figureNode: ReactNode = qs?.studio ? studioFig : stageFig && qs?.figure ? <div className="max-h-[50vh] overflow-auto lg:flex lg:h-full lg:max-h-none lg:items-center lg:justify-center" style={{ zoom: 0.8 }}>{qs.figure(problem)}</div> : canvasFigure;
+  const figureNode: ReactNode = qs?.studio ? studioFig : stageFig && qs?.figure ? <WithExpand className="lg:h-full"><div className="max-h-[50vh] overflow-auto lg:flex lg:h-full lg:max-h-none lg:items-center lg:justify-center" style={{ zoom: 0.8 }}>{qs.figure(problem)}</div></WithExpand> : canvasFigure;
 
   // ── header pieces (shared by the laptop and phone arrangements)
   // "Topics" goes back to the hub page the student came from (the chapter, on its Practise tab), never to a menu of this tool's topics
-  const goBack = () => { if (document.referrer && new URL(document.referrer).origin === window.location.origin && window.history.length > 1) window.history.back(); else window.location.href = backHref; };
+  const goBack = () => toHub(backHref);
   const backBtn = <button onClick={goBack} aria-label="Back to the topics" title="Back to the topics" className="flex h-9 w-9 items-center justify-center gap-1 rounded-full text-xl leading-none text-slate-500 hover:bg-slate-100 hover:text-slate-800 lg:w-auto lg:px-3">‹<span className="hidden text-sm font-medium lg:inline">Topics</span></button>;
   const titleBlock = (align: string) => (
     <div className={align}>
@@ -322,7 +394,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
           <section className="relative rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
             <div className="lg:flex lg:min-h-0 lg:flex-1 lg:items-stretch lg:gap-6">
               <div className="relative min-w-0 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
-                <QuestionText prompt={problem.prompt} size={showFigure ? "text-base sm:text-lg lg:text-xl xl:text-2xl" : "text-base sm:text-lg lg:text-xl xl:text-2xl"} compact={showFigure} flat />
+                <QuestionText centre={!showFigure} prompt={problem.prompt} size={showFigure ? "text-base sm:text-lg lg:text-xl xl:text-2xl" : "text-base sm:text-lg lg:text-xl xl:text-2xl"} compact={showFigure} flat />
                 {studioExtra && <div className="mt-4">{studioExtra}</div>}
               </div>
               {/* the picture the tool gives the question: its own question figure when it has one (the table of data, the tableau), else its canvas; nothing when it has none */}
@@ -343,10 +415,11 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
       {sheet}
       {answer && answerText && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4" onClick={() => setAnswer(false)}>
-          <div role="dialog" aria-modal="true" aria-label="Answer" onClick={(e) => e.stopPropagation()} className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-slate-200">
+          <div role="dialog" aria-modal="true" aria-label="Answer" onClick={(e) => e.stopPropagation()} className={`max-h-full w-full overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-slate-200 ${answerPicture ? "max-w-4xl" : "max-w-lg"}`}>
             <div className="mb-2 flex items-center justify-between"><div className="text-[11px] font-bold uppercase tracking-wider text-indigo-500">Answer</div>
               <button onClick={() => setAnswer(false)} aria-label="Close the answer" className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={18} /></button></div>
             <div className="text-xl leading-relaxed">{answerText.split("\n").map((ln, i) => <div key={i}><InlineMath text={ln} /></div>)}</div>
+            {answerPicture && <div className="relative mt-4 h-[min(52vh,460px)] overflow-hidden rounded-xl border border-slate-200 bg-white" data-answer-picture="">{answerPicture}<ExpandButton render={() => answerPicture} /></div>}
           </div>
         </div>
       )}
@@ -357,7 +430,7 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
         optionsAt={(i) => groups.filter((o, k) => groups.findIndex((g) => g.key === o.key) === k && offeredAt(o, i + 1, sub)).map((o) => levelOption(o, i + 1)).filter((o) => o.choices.length > 1)
           .map((o) => { const on = optionValue(o, undefined, i + 1, sub).split(","); return { title: o.label, info: o.info, items: o.choices.map((c) => ({ label: c.label, on: on.includes(c.value) })) }; })} />}
 
-      {working && <WorkingPopup key={String(every)} problem={problem} shown={shown} title="Working" prompt={problem.prompt} steps={wSteps} model={null} onClose={() => setWorking(false)} onShowQuestion={() => setProjected(true)}
+      {working && <WorkingPopup key={String(every)} problem={problem} shown={shown} parts={partsOf} title="Working" prompt={problem.prompt} steps={wSteps} model={null} onClose={() => setWorking(false)} onShowQuestion={() => setProjected(true)}
         toggle={folded.length !== steps.length ? { every, onToggle: () => setEvery((e) => !e) } : undefined} />}
 
       {/* laptop and tablet: the actions float at the bottom right, so the card can use the whole screen above them; the phone keeps the row under the card and one floating New question */}
@@ -366,4 +439,11 @@ export default function StudioSkill({ generate, solve, renderCanvas, config, con
       <div className="fixed bottom-4 right-4 z-20 lg:hidden">{newBtn}</div>
     </div>
   );
+}
+
+/** back to the hub the student came from (the browser's own Back when they came from this site), else the hub itself; never a menu of this tool's topics */
+export const toHub = (backHref: string) => { if (document.referrer && new URL(document.referrer).origin === window.location.origin && window.history.length > 1) window.history.back(); else window.location.href = backHref; };
+
+export default function StudioSkill(props: Parameters<typeof StudioSkillPage>[0]) {
+  return <InStudio.Provider value><StudioSkillPage {...props} /></InStudio.Provider>;
 }

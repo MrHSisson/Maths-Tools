@@ -41,7 +41,7 @@ export function ProjectCard({ actions, label, prompt, intro, figure, extra, wide
   const side = !!figure && !wide;
   // one type scale whatever the layout: a normal question is one size, a long one a notch smaller; always tied to the screen height so it fits at 768 as well as 1080
   const size = len > 320 ? "clamp(15px, 3.2vh, 30px)" : "clamp(20px, 4.6vh, 44px)";
-  const text = <div style={{ fontSize: size }}>{intro ?? <QuestionText prompt={prompt ?? ""} size="" flat />}{extra && <div className="mt-4" style={{ fontSize: "0.7em" }}>{extra}</div>}</div>;
+  const text = <div style={{ fontSize: size }}>{intro ?? <QuestionText centre prompt={prompt ?? ""} size="" flat />}{extra && <div className="mt-4" style={{ fontSize: "0.7em" }}>{extra}</div>}</div>;
   const fig = figure && <div className="relative flex min-h-0 min-w-0 items-center justify-center overflow-hidden rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200 [&_svg]:!h-full [&_svg]:!w-full [&_svg]:max-h-full [&_svg]:max-w-full [&>*]:max-h-full [&>*]:max-w-full [&>*]:w-full">{figure}</div>;
   return (
     <div role="dialog" aria-modal="true" aria-label="The question, large" className="fixed inset-0 z-[60] flex flex-col bg-slate-100 p-3 sm:p-5">

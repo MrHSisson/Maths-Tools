@@ -1,6 +1,7 @@
 import { useDevMode } from "../../devMode";
 import {
   DecisionShell,
+  type DecisionShellProps,
   FlowView,
   flowBox,
   generateFlowProblem,
@@ -17,8 +18,11 @@ import {
   type GenerateContext,
   type CanvasExtras,
   type SolveStep,
+  type ShellSubTool,
+  type ShellWhen,
 } from "../../shared/decision";
 import FlowTileArt from "../../shared/decision/FlowTileArt";
+import { FLOW_MERGED, type FlowScope } from "./flowScopes";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Network Flows — Decision Maths (D2). Potentials, cut values, flow augmentation and
@@ -161,15 +165,62 @@ function FlowKey({ p }: { p: DecisionProblem }) {
 // Still being previewed, so only offered in Developing-tools mode (see the dashboard notes, Network Flows: needs more work)
 const DEV_ONLY_TABS = ["reason", "examTable", "examForced"];
 
-export default function App() {
-  const dev = useDevMode();
-  const subTools = dev ? SUB_TOOLS : SUB_TOOLS.filter((t) => !DEV_ONLY_TABS.includes(t.key));
-  return (
-    <DecisionShell
-      generate={generate}
-      solve={solveFlowProblem}
-      renderCanvas={renderCanvas}
-      config={{
+/**
+ * Network flows is one tool on the old page and SIX on the Studio: a page for each part of the specification (DC1 to DC7), plus the exam. Each
+ * scope names the sub-tools it keeps; the Practice switch goes (the exam is its own page) and so does the Course switch where every question is
+ * one course. Same generators and working: only what is offered changes.
+ */
+
+
+const whenList = (w: ShellWhen | ShellWhen[] | undefined): ShellWhen[] => (w ? (Array.isArray(w) ? w : [w]) : []);
+/** a scope's view of a `when`: the Practice switch never applies; the Course switch only where the scope keeps it */
+const scopedWhen = (w: ShellWhen | ShellWhen[] | undefined, scope: FlowScope): ShellWhen[] | undefined => {
+  const l = whenList(w).filter((c) => c.key !== "practice" && (scope.course || c.key !== "course"));
+  return l.length ? l : undefined;
+};
+
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioNetworkFlows.tsx); a `scope` gives one of the six Studio pages */
+export const networkFlowsProps = (dev: boolean, scope?: FlowScope): DecisionShellProps => {
+  const all = dev ? SUB_TOOLS : SUB_TOOLS.filter((t) => !DEV_ONLY_TABS.includes(t.key));
+  // the topics that are one topic in two courses (Max flow & min cut, Supersource / supersink) are on offer in both
+  const BOTH = ["maxFlow", "superST"];
+  const reasonTool: ShellSubTool[] = scope?.reason ? [{ key: scope.reason.key, label: scope.reason.label, blurb: scope.reason.blurb }] : [];
+  const subTools = scope ? [...scope.subs.flatMap((k) => all.filter((t) => t.key === k)), ...reasonTool].map((t) => ({ ...t, when: scope.course && BOTH.includes(t.key) ? undefined : scopedWhen(t.when, scope) })) : all;
+  const base = baseProps(subTools);
+  if (!scope) return base;
+  const rk = scope.reason?.key;
+  const subsHere = rk ? [...scope.subs, rk] : scope.subs;
+  const ideasHere = (course: "as" | "a") => FLOW_IDEAS.filter((i) => !i.legacy && i.courses.includes(course) && !!scope.reason?.ideas.includes(i.key));
+  const options = (base.config.options ?? [])
+    .filter((o) => (o.key !== "ideaAs" || (rk && ideasHere("as").length > 0)) && (o.key !== "ideaA" || (rk && ideasHere("a").length > 0)))
+    .map((o) => (o.key === "ideaAs" || o.key === "ideaA") && rk ? { ...o, forSubTools: [rk], choices: ideasHere(o.key === "ideaAs" ? "as" : "a").map((i) => ({ value: i.key, label: i.label })), defaultFor: () => ideasHere(o.key === "ideaAs" ? "as" : "a").map((i) => i.key).join(",") } : o)
+    .filter((o) => o.key !== "practice" && (scope.course || o.key !== "course") && (!o.forSubTools || o.forSubTools.some((k) => subsHere.includes(k))))
+    .map((o) => ({ ...o, when: scope.course && ["backSteps", "shape"].includes(o.key) ? A_ONLY : scopedWhen(o.when, scope), ...(o.forSubTools ? { forSubTools: o.forSubTools.filter((k) => subsHere.includes(k)) } : {}) }));
+  // the AS version of a merged topic is the older question of the same name
+  const generateScoped: typeof generate = (level, ctx) => {
+    const old = ctx && ctx.options.course === "as" ? Object.entries(FLOW_MERGED).find(([, now]) => now === ctx.subTool)?.[0] : undefined;
+    // a page's "Reason about it" topic is Explain and justify on that page's own ideas
+    if (ctx && ctx.subTool.startsWith("reason")) return reasonAsSkill(generate(level, { ...ctx, subTool: "reason" }));
+    return generate(level, ctx && old ? { ...ctx, subTool: old } : ctx);
+  };
+  return { ...base, generate: generateScoped, solve: solveScoped, config: { ...base.config, pageTitle: scope.title, purpose: scope.purpose, options, chooser: { ...base.config.chooser!, filters: scope.course ? ["course"] : [], groups: rk ? [...scope.groups, { title: "Reasoning", keys: [rk] }] : scope.groups }, ...(rk ? { levelLabels: { ...base.config.levelLabels!, [rk]: EXAM_LEVELS } } : {}) } };
+};
+
+/** a "Reason about it" question on a skill page is the exam part on its own, in the ordinary skill layout: the situation and the part's question, the model answer, no marks or timing */
+const reasonAsSkill = (p: DecisionProblem): DecisionProblem => {
+  const { exam, ...rest } = p;
+  const part = exam!.parts[0];
+  return { ...rest, prompt: `${exam!.intro}\n${part.prompt}`, answer: { text: part.model.join("\n") }, flow: { ...p.flow!, reasonModel: part.model } };
+};
+/** its working is the model answer, a line to a step, drawn on the picture the question gave */
+const solveScoped = (p: DecisionProblem): SolveStep[] => (p.flow?.reasonModel
+  ? p.flow.reasonModel.map((caption): SolveStep => ({ caption, edgeStates: {}, ...(p.flow!.examView ? { flowView: p.flow!.examView } : {}) }))
+  : solveFlowProblem(p));
+
+const baseProps = (subTools: ShellSubTool[]): DecisionShellProps => {
+  return {
+      generate, solve: solveFlowProblem, renderCanvas,
+      config: {
         pageTitle: "Network Flows",
         instruction: "Question",
         levels: 3,
@@ -305,9 +356,13 @@ export default function App() {
           },
         ],
         canvasFooter: (p: DecisionProblem) => <FlowKey p={p} />,
-      }}
-    />
-  );
+      },
+  };
+};
+
+export default function App() {
+  const dev = useDevMode();
+  return <DecisionShell {...networkFlowsProps(dev)} />;
 }
 
 export { INSTRUCTION };

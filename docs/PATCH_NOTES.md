@@ -31,6 +31,256 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-17 — Tablets: upright is the mobile view, sideways is the desktop view
+
+There is no separate tablet design now. A tablet held upright shows the phone's design scaled up to the screen; held sideways it shows the laptop's design shrunk to fit. On a touch tablet the page tells the browser to lay out at 480px wide (upright) or 1366px wide (sideways) and the browser scales it, so every layout rule sees the phone or the laptop it was designed for, and rotating switches between them. Without a touch screen, a browser window held upright up to 1180px wide counts as a phone. The landing menu's View as now offers Auto, Mobile and Desktop.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Applies to every tool, not just the Studio. Not tried on a real tablet (only headless Chromium, with the widths the tag gives): the scaling by the viewport tag, including when the tablet is rotated, needs a look on an iPad. The old tablet branches in ToolShell, DecisionShell and the worked-example stepper are now never taken and can be deleted in a later pass.
+
+## 2026-12-17 — Studio: "Topics" on exam pages and the lab goes back to the hub
+
+The ‹ Topics button on the Studio exam pages (CPA exam, flow exam, the exam chains) looped back to the first topic after the no-menu change, and the Linear Programming exam page (Studio Lab) still showed its own topic menu. Both now behave like the skill pages: a bare page opens its first topic, and ‹ Topics returns to the hub the student came from.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Checked in headless Chromium from the Decision hub on five Studio pages: Topics lands on /decision-overview. The lab opens at AS level; the AS / A-level switch that lived on its menu has no home yet (?level=2 in the address still works).
+
+## 2026-12-17 — Studio: the Simplex tableau is the picture; a tool with no picture shows the question
+
+On a laptop the Simplex working now has the tableau as its developing picture: the newest tableau, with the pivot and row operations, is drawn large in the Picture card and changes at each step, while the steps beside it carry the words and lines. A tool with no picture (Formulating, Dimensional Analysis, the lab, a mechanics question whose diagram is hidden) shows the question in the left card, headed Question, with its maths rows under each step in the working. The old "your working" page for a hidden diagram is gone. Split and working form stay per question (not remembered per device).
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Checked all 28 Studio pages on a laptop: each is no picture (formulating, dimensional analysis, lab), one picture (the rest) or two (network plus matrix, game table plus graph). Not changed: the phone's Simplex (still one written page).
+
+## 2026-12-17 — Studio: one working layout, and the guide in the Project plan
+
+Every Studio page's laptop working now goes through one layout component (WorkingLayout): a Picture card, an optional second picture over the working, and a Working card in steps or canvas, with the width shared by the chosen split. The separate branches that each laid out a case themselves are gone; WorkingPopup only adapts each kind of picture to it. A tool's default split is now: a mechanics scene 1:1, a drawn picture 2:1, a written page 3:2. The second picture also shows when the working is in canvas form (it was missing there). The Studio layout guide is also under Features in the Project plan, as Layout guide.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Smoke-tested every Studio page (28) on a laptop and a phone: working opens and steps through with no errors; the exam pages (cpa-exam, flow-exam, lab) have their own working flow and behave as before.
+
+## 2026-12-17 — Studio: brought up to date with the new Networks work on main
+
+Merged main into the Studio branch. The new Networks material (the DB1 Network Fundamentals and DB5 Network Modelling tools, the new Minimum Spanning Tree, Route Inspection and Travelling Salesperson topics and the practical-network question families, the Networks At a Glance sheet) now shows in the Studio too. Network Fundamentals and Network Modelling have Studio pages (`/studio-network-fundamentals`, `/studio-network-modelling`) and Studio links on the Decision hub; the Studio hub's DB1 to DB5 chapter keeps main's At a Glance tab. On a phone, a tall question table (nine vertices) no longer spills out of its card over the buttons: it scrolls inside the card.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Two conflicts resolved by hand (the Decision overview and Travelling Salesperson, whose new Hamiltonian-cycle and practical-tour generators are kept). Every topic of the five Networks Studio pages opened its working on a laptop and phone at levels 1 and 3 with no errors.
+
+## 2026-12-17 — Studio: canvas rework, phone Simplex tableau, Prim's on a table, tablet code removed
+
+The canvas (the open written page of the working) now has a thin rule down its left with each step numbered on it; the current step's stretch is indigo and the newest step is brought into view with a little of the one before. On a phone the Simplex tableau is pinned at the top, as on the laptop, and the steps and canvas hold only the words and lines. In Prim's on a table the network is the large picture on the beat that adds an edge and the table on the beat that finds the smallest entry (before, the table stayed large for every beat). The old tablet branches in ToolShell, DecisionShell and the worked-example stepper are deleted, with the unused rotate hint; the pin button keeps its touch-sized controls on any touch screen.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Checked on a phone size in headless Chromium (Simplex tableau pinned, canvas rule, Prim's network on an Add beat); not on a real device. The sandbox is not being carried across to the Studio.
+
+## 2026-12-17 — Decision hub: Linear Programming exam questions by AS, A-level and chain
+
+The Linear Programming exam card on the Decision hub now lists Any AS question, Any A-level question, then the individual chains: Formulate and Draw and solve (AS-sized) and Minimise by simplex (A-level, since the simplex is not in the AS course). The Studio lab page reads the course from the link and opens at that level, so it needs no level switch of its own.
+
+Agent: Claude Code
+Notes: Build Log block "Claude Code — Decision and Mechanics tools on the Studio page design · 17 December 2026". Branch claude/lucid-einstein-6o9fwc. The links resolve and open at the right level in headless Chromium; the hub's exam card itself was not looked at (it needs Developing-tools mode). The old Linear Programming Exam Questions page ignores the new course parameter and behaves as before.
+
+## 2026-12-16 — Studio: wider diagram in the working, one line per arc, centred LP block
+
+- Working pop-up on a laptop or tablet, for a diagram (network, flow, graph, critical path): the diagram takes about two thirds of the width and the working steps about a third, so the diagram is easy to see.
+- Working that a tool wrote into a step's caption on later lines (Network flows: "Arcs leaving S", then one line per arc) now comes out as working rows under the reason, one to a line, like the other tools' working.
+- The "Maximise … subject to …" block is centred on the Studio question card, the Project card and the question pop-up. The old pages are unchanged.
+- On a laptop or tablet, a network, flow or critical path picture now sits beside the numbered step list (1, 2, 3, with the stage chips), not the open page used on a phone. Graphs and mechanics diagrams keep the open page because their maths is written in rows.
+- The working pop-up (laptop and tablet) is now two separate cards on a soft grey backdrop, labelled PICTURE and WORKING, so it is clear which is which.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Checked headless at 1366 px wide only.
+
+## 2026-12-16 — Studio: steps or canvas, by device, with a switch
+
+The working opens as a written canvas on a phone and as numbered steps on a laptop, and a switch in its header flips either one on any page. The laptop's numbered steps now carry the maths lines of graph and mechanics working inside each card, so every tool can show as steps. The layouts page now shows the real model: two layouts (Picture + working, Working only), the picture kind as a setting (developing, static, graph, pages, two pictures) and the working form (steps or canvas) as a setting.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Decided with Harry: phone defaults to canvas, laptop to steps. ?form=steps|canvas fixes it for the layouts page.
+
+## 2026-12-16 — Studio: one View menu in the working, and a tidier layouts page
+
+The working's header had grown to five controls. Steps/canvas, the picture : working split (laptop) and Key steps / Every step (where a page has it) are now in one View menu, so the header reads Question, View, close. The layouts page is tidied to a row of example pages grouped by number of pictures and one row of settings (Device, Working, Split, Shows).
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc.
+
+## 2026-12-16 — Studio: two pictures swipe on the phone
+
+On a phone, a network and its matrix are now two pages to swipe between, each at full size, in the same way as the game pictures. The large-and-small trials (small one above, small one in the corner) are removed, because the small picture was hard to read or covered the diagram. The laptop keeps the network large with the matrix over the steps.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. The page also turns to the picture a step is about (the table when the step marks table cells), and each page has its own full-screen button.
+
+## 2026-12-16 — Studio: choose how the laptop working shares its width
+
+A control in the working's header (laptop and tablet) shares the width between the picture and the working as 2:3, 1:1, 3:2 or 2:1 (fifths and halves, two thirds to a third). A page opens with its own proportion: a mechanics scene 1:1, everything else 2:1. The layouts page has a Split selector to compare them.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. ?split=23|11|32|21 fixes it. The choice is not yet remembered between questions.
+
+## 2026-12-16 — Studio: the second picture sits over the steps (laptop)
+
+When a step has two pictures (a network and its matrix), the laptop working keeps the network large in the Picture card and puts the second picture at the top of the Working card, where a static diagram sits, with the steps cut down to the room left. Tapping the small one swaps the two. Replaces the side-column trial from earlier today.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. The phone keeps its large-and-small pair (above or corner, to choose).
+
+## 2026-12-16 — Studio pictures: side by side, easier to swipe, full screen in landscape
+
+On a Studio page the Critical Path pictures are no longer stacked or switched with arrows. The network, cascade chart, histogram being built, floats, quick sums and list of options are pages you flick through: a swipe always lands on one whole picture (no continuous scrolling), dots show where you are and jump to a page, and as the working moves on the page it is about turns into view (question page and working pop-up). Each picture fits its page; the detail is in full screen. Every picture has a full-screen button that opens it on its own screen in landscape (asks the phone for full screen and landscape; if it will not, it stays upright and re-fits when you turn the phone, never rotated by the page). The old pages are unchanged.
+
+**Still to do / next** — test on a real iPhone and by swiping inside the turned view; pictures are small on a phone until full screen (tap-to-enlarge?); the other tools' pictures only get the full-screen button; the pinned picture height in the working pop-up (40% of the screen) may want tuning. The planner was not updated.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Files: `src/shared/studio/{PanelStrip,Expandable,studioContext}`, the Network / Gantt / Histogram views, `figure.tsx`, `PhoneWorking.tsx`, `StudioSkill.tsx`, `src/shared/decision/CpaTool.tsx`.
+
+## 2026-12-16 — Critical Path working keeps its picture on a phone (Studio)
+
+On a phone, the Studio working pop-up showed only the steps for a network, flow or critical-path question: the developing picture (the activity network filling in, the cascade chart, the histogram) was missing. It is now pinned above the steps and changes with each step, for every Critical Path topic and exam part (checked at 390px wide, step by step). Network Flows, Minimum Spanning Tree, Travelling Salesperson and Route Inspection share the same pin. The picture scrolls sideways on a phone, as on the old page, and follows the activity being worked on.
+
+**Still to do / next** — look at each topic by eye on a phone (the pinned box is a fixed 34% of the screen height); a "swipe sideways" hint on the wide networks; the Changes and Reasoning working only changes its picture a few times. The planner was not updated.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Files: `src/shared/studio/PhoneWorking.tsx`, `WorkingPopup.tsx`.
+
+## 2026-12-16 — Studio: a picture is a picture (fixed or redrawn), one or two
+
+On the laptop, a fixed mechanics diagram (Work done) now sits in the Picture card with numbered steps that carry the maths lines, the same as every other picture; the old written page that stood in the Picture card is kept only for a hidden scene. A game's pay-off table and graph are now handled as two pictures the same way as a network and its matrix: the graph (or the picture the step is about) large, the other over the steps with a tap to swap, and pages to swipe between on a phone. The layouts page lists Picture + working (one picture or two, with real example pages) and Working only, rather than five picture models.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. A fixed picture, one that redraws and one that builds differ only in content, not in how they are placed.
+
+## 2026-12-16 — Studio: no per-tool topic menu
+
+A Studio page opened without a topic (a hub tool card, an old link) now starts its first topic in place instead of showing a menu of that tool's topics. The hub is where topics are chosen, so Back from a question goes straight to the hub.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Checked headless: /studio-flows opens a question and one Back lands on the Decision hub.
+
+## 2026-12-16 — Studio: Network flows split into six pages by specification point
+
+- Flows (DC1), Cuts (DC2), Max flow and min cut with supersources (DC3, DC4), Augmenting flows (DC5), Refining flow models (DC6, DC7) and a Network flows exam page.
+- Each page offers only its own questions and Question Options; the Practice switch is gone (the exam is its own page) and the AS / A-level switch stays only where a page covers both.
+- The Decision hub links each specification statement to its page in Developing-tools mode. The old Network Flows page is unchanged.
+
+- The AS and A-level versions of two topics are now one topic each (Max flow and min cut; Supersource and supersink): the course switch picks the version, so the hub lists each once.
+- On the question card the full-screen picture button no longer sits on top of the "show the question large" button.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Studio only; the old /network-flows page stays until the cut-over.
+
+## 2026-12-16 — Studio layouts page shows the real pages
+
+The Developing-tools page /studio-layouts shows each of the five working layouts as the real Studio page in a frame at a real laptop (1366 × 768) or phone (390 × 800) width, with the working open part-way through, so what is judged is exactly what is built. Studio links accept working=1 (open the working) and wstep=N (open at step N).
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Replaces the placeholder mock-ups first pushed this session.
+
+## 2026-12-16 — Studio layout guide
+
+The layouts page is now the Studio layout guide: three choices for pictures (None, One, Two), then Device, Working (steps or canvas) and, on a laptop, Split. No per-picture options, because every picture is placed the same way; one real Studio page stands for each count. It is the central reference for how Decision and Mechanics tools show their working.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc.
+
+## 2026-12-16 — Studio: double-click a picture to enlarge it on a laptop
+
+- On a laptop there is no enlarge button on a picture any more; a double click on it opens it as a pop-up card over the page, like the working (Esc, the close button or a click outside closes it). This also stops the picture button clashing with the "show the question large" button.
+- Phone and tablet keep the button and the full-screen view (with the landscape lock where the browser allows it).
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Tested headless at 1366 and 390 px wide only.
+
+## 2026-12-16 — Studio: tidier top of the working pop-up and full-screen picture
+
+- Phone working pop-up: the title, the question line and the close button now share one row (tap the question to open it in full below).
+- Picture strip: the picture's name and its dots share one row; the "N of M" count is gone (the dots show it).
+- Full-screen picture: no header bar any more; a round close button floats at the top right and the "turn your phone sideways" hint is a small pill that fades after a few seconds.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Read Harry's cut-off message ("…a way to relay") as "re-lay out"; not confirmed.
+
+## 2026-12-16 — Game theory on the Studio
+
+The five Game theory tools (Pay-off Matrices, Play-Safe and Stability, Dominance, Mixed Strategies, Games as Linear Programmes) now have Studio pages, reached from the Decision Maths hub in Developing-tools mode (`/studio-game-payoffs`, `-playsafe`, `-dominance`, `-mixed`, `-lp`). Each keeps its generator, working and Question Options exactly as they were; only the page around them is new. The old pages are unchanged. The Studio migration playbook and its green-dot list are brought up to date.
+
+**Still to do / next** — Dominance and Mixed Strategies working may want folding to key steps (not done; check by eye). Then Network Flows, Dimensional Analysis and the Critical Path tools. The planner was not updated.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Files: the five Game tool files (props exported), five `Studio*` wrappers, registry, DecisionOverview hub map, project plan catalogue, tests.
+
+## 2026-12-16 — Studio: game pay-off table and graph as swipe pages everywhere
+
+- Mixed-strategy games worked with a graph now draw the pay-off table and the graph as two pages to swipe between (phone and laptop working, and anywhere the game picture is shown on a Studio page), turning to the graph while it is drawn. This replaces the phone-only pin from earlier today, so the old pages are unchanged.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Harry asked for side-by-side pages rather than a stacked picture.
+
+## 2026-12-16 — Studio: the graph shows in the phone working for mixed-strategy games
+
+- Solving a game from its graph (and a 2×2 game worked with the graph): the phone working pop-up now pins two pages, the pay-off table and the graph, and turns to the graph while it is being drawn. Before, the graph was pushed out of sight below the table.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Other developing pictures (network, histogram…) already used the same page-by-page strip.
+
+## 2026-12-16 — Studio: the game graph fills its panel
+
+The mixed-strategy graph in the working's picture pages was a small drawing in one corner of a large panel (it had a fixed width in em). It now takes all the room the panel gives, on laptop and phone. The classic pages keep their size.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. MixedGraph gains a fill option, used only by the Studio picture pages.
+
+## 2026-12-16 — Full screen on every Studio diagram; the pay-off table pinned in the working; no more turned view
+
+Every picture on a Studio page now has the full-screen button, not just Critical Path: graphs, mechanics diagrams, networks, flows, pay-off tables and the question figures, on the question page and in the working pop-up. The pay-off table is now pinned above the steps in the phone working (it was missing). In Resource levelling and the histogram question the working turns to the histogram whenever a step redraws it. The Floats, quick-sum and workers tables fit their page. The full-screen view no longer rotates the picture itself: it asks the phone for landscape where it can, otherwise it stays upright and re-fits when you turn the phone (the page's own turning fought the phone's auto-rotate and left it sideways).
+
+**Still to do / next** — test full screen on a real iPhone and Android; the simplex and written-working tools have no picture to enlarge. The planner was not updated.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc.
+
+## 2026-12-16 — Studio: two pictures as a large one and a small one (phone, trial)
+
+On a phone, a network with its matrix is pinned in the working as one large picture and one small one; tapping the small one swaps them. Two placements of the small one are on the layouts page to compare: a row above the large picture, and its corner (?focus=corner).
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Trial for Harry to choose from; the laptop working is unchanged.
+
+## 2026-12-16 — Studio: two pictures, large and small, on the laptop too
+
+The laptop working now pins a network and its matrix the same way as the phone: one large, one small that swaps when tapped. On a laptop the small one sits in a column beside the large one by default; ?focus=above or ?focus=corner shows the other placements, all on the layouts page.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Trial; Harry chooses the placement for each device.
+
+## 2026-12-16 — Studio: Explain and justify becomes a reasoning topic on each Network flows page
+
+- Cuts, Max flow and min cut, Augmenting flows and Refining flow models each have a "Reason about …" topic with only the reasoning ideas that belong to that page (for example "what a cut tells you" on Cuts). The Network flows exam page no longer has an Explain and justify row, and the hub lists each reasoning topic under its specification statement. Older-spec-only ideas are left out.
+- A reasoning topic is an ordinary skill question (the situation and the one reasoning part, the picture, the model answer as the working) in the normal Studio layout, with no marks or timing. The same reasoning parts still appear inside the exam question chains.
+- Provisional: Harry wants to try it and decide.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Studio only; the old Network Flows page still has its single Explain and justify tab.
+
+## 2026-12-16 — Every Decision and Mechanics tool on the Studio
+
+The remaining ten Decision and Mechanics tools now have Studio pages in Developing-tools mode: Minimum Spanning Tree, Travelling Salesperson, Route Inspection, the five Critical Path tools (Activity Networks, Times, Changes, Charts, Exam Questions), Network Flows and Dimensional Analysis (`/studio-<tool>`). With the Game theory tools earlier today, every Decision and Mechanics tool in the Project plan's list now has a green dot. The old pages are unchanged and the Studio pages are Developing-tools mode only.
+
+To carry them the Studio skill page learned: the network picture when a tool has no canvas of its own, the matrix, the key and a tool's footer under the picture, a topic's course or practice choice, topic menu headings from the tool's chooser groups, and the exam question page for exam-style questions. Critical Path's `CpaTool` takes a `shell`.
+
+**Still to do / next** — the first pass is plain: the sandbox, flows tile art, Critical Path's background generation, A4 sheets and folding long working are not on the Studio page yet (listed in the Studio migration playbook). Design choices and working steps come next, tool by tool. The planner was not updated.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc.
+
+## 2026-12-16 — Studio: the answer pop-up includes the finished picture
+
+- Reveal answer now shows the finished picture under the written answer where the answer is partly a picture: the flow after augmenting, the graph with its best point, the finished tree or route, a critical path diagram, and a game's pay-off table and graph. It is the last step of the working, and it can be enlarged like any other picture.
+
+Agent: Claude Code
+Notes: Branch claude/lucid-einstein-6o9fwc. Checked headless at 1366 px wide on Augment flow, Graphical, MST and Simplex (no picture, so none added); Phone checked headless at 390 px on Graphical LP, Mixed strategies and Augment flow.
+
 ## 2026-12-16 — Networks at a glance
 
 In Developing tools, open Decision Maths → Networks → At a Glance. Start with network language and choosing an objective. Each method explains its purpose, reasoning and techniques before its worked example. Compare the three objectives in horizontal panels. Expand one guide in place or open all three together. Use the searchable glossary to compare terms and the explanations to see why each algorithm works. The material follows Cambridge AQA Discrete chapter 2 and DB1–5. Other chapters and the public hub are unchanged.

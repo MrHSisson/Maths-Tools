@@ -1,6 +1,7 @@
 import OpenSolution from "../../shared/decision/OpenSolution";
 import {
   DecisionShell,
+  type DecisionShellProps,
   type DecisionProblem,
   type GenerateContext,
   type SolveStep,
@@ -71,14 +72,10 @@ const renderCanvas = (p: DecisionProblem, step: SolveStep | undefined) => <DimCa
 /** a phone shows the whole solution as one open page */
 const renderSolution = (p: DecisionProblem, steps: SolveStep[]) => <OpenSolution problem={p} steps={steps} />;
 
-export default function App() {
-  return (
-    <DecisionShell
-      generate={generate}
-      solve={solve}
-      renderCanvas={renderCanvas}
-      renderSolution={renderSolution}
-      config={{
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioDimensionalAnalysis.tsx) */
+export const dimensionalAnalysisProps: DecisionShellProps = {
+      generate, solve, renderCanvas, renderSolution,
+      config: {
         pageTitle: "Dimensional Analysis",
         purpose: "Find the dimensions of quantities and constants, check that a formula is dimensionally consistent, and predict a formula by equating the powers of mass, length and time.",
         instruction: "Question",
@@ -229,9 +226,11 @@ export default function App() {
             ],
           },
         ],
-      }}
-    />
-  );
+      },
+};
+
+export default function App() {
+  return <DecisionShell {...dimensionalAnalysisProps} />;
 }
 
 export const __seed = { generate, subTools: SUB_TOOLS };

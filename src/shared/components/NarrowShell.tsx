@@ -10,7 +10,6 @@ import { DifficultyToggle } from "./DifficultyToggle";
 import { PinButton } from "./PinButton";
 import { QuestionDisplay, AnswerDisplay } from "./QuestionDisplay";
 import { InlineQOPanel } from "./QOPopovers";
-import { RotateHint } from "./RotateHint";
 import { DepthMode } from "./DepthMode";
 import { SkillOverlay } from "../skills";
 
@@ -22,7 +21,6 @@ interface NarrowShellProps {
   questionRenderer: ((q: AnyQuestion, showAnswer: boolean, compact?: boolean, idx?: number, qo?: QOSnapshot, fontClass?: string) => JSX.Element | null) | undefined;
   answerRenderer: ((q: AnyQuestion, qo?: QOSnapshot) => JSX.Element | null) | undefined;
   layout: ReturnType<typeof useLayoutMode>;
-  isTablet: boolean;
   qBg: string;
   renderNavBar: (compact: boolean, title?: string, crumbs?: Array<{ label: string; onClick: () => void; }>) => React.JSX.Element;
   renderWorkedExample: (compact?: boolean) => React.JSX.Element;
@@ -87,7 +85,7 @@ interface NarrowShellProps {
 }
 
 export function NarrowShell(props: NarrowShellProps) {
-  const { config, toolKeys, currentTool, questionRenderer, answerRenderer, layout, isTablet, qBg, renderNavBar, renderWorkedExample, getToolSettings, getInstruction, getQOSnapshot, keeperOn } = props;
+  const { config, toolKeys, currentTool, questionRenderer, answerRenderer, qBg, renderNavBar, renderWorkedExample, getToolSettings, getInstruction, getQOSnapshot, keeperOn } = props;
   const { mode, setMode, narrowStarted, setNarrowStarted, launchStep, setLaunchStep, narrowDrawerOpen, setNarrowDrawerOpen, infoModal, openSkillId, setOpenSkillId, levelInfoDialog } = props.nav;
   const { difficulty, toolLevels, showLevelToggle, levelInfoBtn, setDifficultyGuarded, selectTool } = props.levels;
   const { toolMultiSelect, getDropdownValue, setDropdownValue, getVariableValues, setVariableValue, setMultiSelectValue } = props.options;
@@ -108,7 +106,6 @@ export function NarrowShell(props: NarrowShellProps) {
   };
 
   const modeChoices: Array<{ m: "whiteboard" | "single" | "worksheet" | "depth"; label: string; sub: string }> = [
-    ...(isTablet ? [{ m: "whiteboard" as const, label: "Whiteboard", sub: "Show it to the class" }] : []),
     { m: "single", label: "Worked example", sub: "Step through a full solution" },
     { m: "worksheet", label: "Worksheet", sub: "A set of questions to try" },
     ...(showDepth ? [{ m: "depth" as const, label: "Depth", sub: "Diagnose, explain and extend" }] : []),
@@ -117,10 +114,9 @@ export function NarrowShell(props: NarrowShellProps) {
     return (
       <div>
         {renderNavBar(true, config.pageTitle)}
-        <RotateHint show={isTablet && layout.portrait} />
         {infoModal}{levelInfoDialog}
         <div className="min-h-screen px-4 pt-6 pb-10" style={{ backgroundColor: PAGE_BG }}>
-          <div className={`${isTablet ? "max-w-xl" : "max-w-md"} mx-auto flex flex-col gap-3`}>
+          <div className={`max-w-md mx-auto flex flex-col gap-3`}>
             {launchStep === "mode" && toolKeys.length > 1 && (
               <button onClick={() => setLaunchStep("topic")} className="self-start text-sm font-semibold text-blue-900 mb-1">‹ {toolName}</button>
             )}
@@ -152,12 +148,11 @@ export function NarrowShell(props: NarrowShellProps) {
   return (
     <div>
       {renderNavBar(true, config.pageTitle, crumbs)}
-      <RotateHint show={isTablet && layout.portrait} />
       {infoModal}{levelInfoDialog}
       {openSkillId && <SkillOverlay skillId={openSkillId} onClose={() => setOpenSkillId(null)} />}
 
       <div className="min-h-screen px-3 pt-3 pb-24" style={{ backgroundColor: PAGE_BG }}>
-        <div className={`${isTablet ? "max-w-4xl" : "max-w-md"} mx-auto`}>
+        <div className={`max-w-md mx-auto`}>
           {mode === "depth" && showDepth ? (
             <DepthMode narrow items={toolDepthItems} level={difficulty} onLevelChange={l => setDifficultyGuarded(l)} itemId={depthItemId} onItemChange={setDepthItemId} optionInfo={depthOptionInfo} activeOptions={depthActiveOptions} />
           ) : mode === "worksheet" ? (
@@ -169,7 +164,7 @@ export function NarrowShell(props: NarrowShellProps) {
                   <button onClick={() => setNumQuestions(n => Math.min(24, n + 1))} className="w-7 h-7 flex items-center justify-center text-gray-500 font-bold">+</button>
                 </div>
               </div>
-              <div className={isTablet && !layout.portrait ? "grid grid-cols-2 gap-3" : "flex flex-col gap-2.5"}>
+              <div className={"flex flex-col gap-2.5"}>
                 {worksheet.length === 0 && (
                   <div className="text-center text-gray-400 py-10 bg-white rounded-xl border border-gray-200">Generate a set of questions</div>
                 )}
@@ -205,22 +200,22 @@ export function NarrowShell(props: NarrowShellProps) {
       </div>
 
       {(
-        <div className={`fixed bottom-0 inset-x-0 z-40 bg-white px-3 flex gap-2 pt-2 border-t ${mode === "single" && showAnswer ? "border-transparent" : "border-slate-200"}`} style={{ ...(isTablet ? { paddingLeft: "max(0.75rem, calc((100vw - 56rem) / 2))", paddingRight: "max(4.75rem, calc((100vw - 56rem) / 2))" } : {}), paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))", height: "calc(4.1rem + env(safe-area-inset-bottom))", boxShadow: mode === "single" && showAnswer ? "none" : "0 -4px 16px rgba(0,0,0,0.06)" }}>
+        <div className={`fixed bottom-0 inset-x-0 z-40 bg-white px-3 flex gap-2 pt-2 border-t ${mode === "single" && showAnswer ? "border-transparent" : "border-slate-200"}`} style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))", height: "calc(4.1rem + env(safe-area-inset-bottom))", boxShadow: mode === "single" && showAnswer ? "none" : "0 -4px 16px rgba(0,0,0,0.06)" }}>
           {mode === "depth" ? (
             <button onClick={() => setNarrowDrawerOpen(true)} aria-label="Options" className="flex-1 h-12 gap-2 font-semibold text-base bg-white border border-slate-200 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-50"><SlidersHorizontal size={20} /> Options</button>
           ) : mode === "worksheet" ? (
             <>
-              <button onClick={() => setNarrowDrawerOpen(true)} aria-label="Options" className={`${isTablet ? "px-5 gap-2 font-semibold" : "w-14"} h-12 shrink-0 bg-white border border-slate-200 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-50`}><SlidersHorizontal size={20} />{isTablet && "Options"}</button>
+              <button onClick={() => setNarrowDrawerOpen(true)} aria-label="Options" className={`w-14 h-12 shrink-0 bg-white border border-slate-200 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-50`}><SlidersHorizontal size={20} /></button>
               <button onClick={handleGenerateWorksheet} className="flex-1 h-12 bg-blue-900 text-white rounded-xl font-semibold text-base flex items-center justify-center gap-2 active:bg-blue-800"><RefreshCw size={18} /> Generate</button>
               {worksheet.length > 0 && <button onClick={() => setShowWorksheetAnswers(x => !x)} className="flex-1 h-12 bg-blue-900 text-white rounded-xl font-semibold text-base flex items-center justify-center gap-2 active:bg-blue-800"><Eye size={18} /> {showWorksheetAnswers ? "Hide all" : "Show all"}</button>}
             </>
           ) : (
             // one dock with the stepper above it: Options and New sit in the same two side columns as the step arrows, the answer button in the middle
             <>
-              <button onClick={() => setNarrowDrawerOpen(true)} aria-label="Options" className={`${isTablet ? "px-5 gap-2 font-semibold" : "w-14"} h-12 shrink-0 bg-white border border-slate-200 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-50`}><SlidersHorizontal size={20} />{isTablet && "Options"}</button>
+              <button onClick={() => setNarrowDrawerOpen(true)} aria-label="Options" className={`w-14 h-12 shrink-0 bg-white border border-slate-200 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-50`}><SlidersHorizontal size={20} /></button>
               <button onClick={() => setShowAnswer(x => !x)} className="flex-1 h-12 bg-blue-900 text-white rounded-xl font-semibold text-base flex items-center justify-center gap-2 active:bg-blue-800"><Eye size={18} /> {showAnswer ? "Hide answer" : "Show answer"}</button>
               <PinButton keeper={keeperOn} size="phone" />
-              <button onClick={handleNewQuestion} aria-label="New question" title="New question" className={`${isTablet ? "px-5 gap-2 font-semibold" : "w-14"} h-12 shrink-0 bg-white border border-slate-200 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-50`}><RefreshCw size={20} />{isTablet && "New"}</button>
+              <button onClick={handleNewQuestion} aria-label="New question" title="New question" className={`w-14 h-12 shrink-0 bg-white border border-slate-200 text-blue-900 rounded-xl flex items-center justify-center active:bg-slate-50`}><RefreshCw size={20} /></button>
             </>
           )}
         </div>

@@ -7,6 +7,8 @@ import PayoffView from "./representations/PayoffView";
 import { SxTabFit } from "./SxWorking";
 import type { GameViewState } from "./gameTypes";
 import type { DecisionProblem, SolveStep } from "./types";
+import { useInStudio } from "../studio/studioContext";
+import PanelStrip from "../studio/PanelStrip";
 
 // The picture of a Game Theory question: the pay-off table (and, for a build or an "other" question, the table being written), the short setting
 // above it and the working lines below, the newest step's lines in blue. The page never scrolls: it shrinks to the panel it sits in.
@@ -87,6 +89,7 @@ export default function GameCanvas({ p, step }: { p: DecisionProblem; step: Solv
   const inner = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   const v = step?.gameView;
+  const studio = useInStudio();
   // shrink the page to fit the panel (never scroll): measure the natural size, then scale to the room there is
   useIso(() => {
     const b = box.current, i = inner.current;
@@ -101,6 +104,17 @@ export default function GameCanvas({ p, step }: { p: DecisionProblem; step: Solv
     return () => ro.disconnect();
   }, [p, v]);
   if (!p.game) return null;
+  // Studio: the pay-off table and the graph are two pages to swipe between, not one crowded picture; the strip turns to the graph while it is being drawn
+  if (studio && step && v?.graph) {
+    return (
+      <div style={{ position: "absolute", inset: 0, background: "#fff", overflow: "hidden" }}>
+        <PanelStrip active="graph" activeToken={`${step.phase}|${step.caption}`} panels={[
+          { key: "table", title: "Pay-off table", body: <div className="relative h-full w-full"><GameCanvas p={p} step={{ ...step, gameView: { ...v, graph: undefined } }} /></div> },
+          { key: "graph", title: `Expected pay-offs for ${p.game.players.a}`, body: <div className="h-full w-full p-1"><MixedGraph g={v.graph} fill /></div> },
+        ]} />
+      </div>
+    );
+  }
   return (
     <div style={{ position: "absolute", inset: 0, background: "#fff", overflow: "hidden" }}>
       <div ref={box} style={{ position: "absolute", inset: 10, display: "flex", alignItems: "flex-start", justifyContent: "center", overflow: "hidden" }}>

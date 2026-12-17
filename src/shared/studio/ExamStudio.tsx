@@ -25,7 +25,7 @@ const viewStep = (view: unknown): SolveStep => ({ caption: "", edgeStates: {}, f
 const answerStepOf = (p: ExamPart): SolveStep | undefined => p.stepView ?? (p.view ? viewStep(p.view) : undefined);
 
 // ── Way in ─────────────────────────────────────────────────────────────────────────────────────
-export interface StudioTopic { key: string; label: string; blurb: string }
+export interface StudioTopic { key: string; label: string; blurb: string; /** a heading the tile sits under (the tool's chooser groups) */ group?: string }
 
 /** a plain list of question types and one AS / A-level switch above it; tapping a row starts that question at the chosen level */
 export function StudioMenu({ eyebrow, title, topics, levels, level, onLevel, onStart, onBack, backLabel = "Home" }: {
@@ -45,16 +45,24 @@ export function StudioMenu({ eyebrow, title, topics, levels, level, onLevel, onS
           ))}
         </div>}
         {levels.length > 1 && <div className="mt-1.5 text-xs text-slate-500">{levels[level - 1]?.hint}</div>}
-        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {topics.map((t) => (
-            <button key={t.key} onClick={() => onStart(t.key)}
-              className="group text-left rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-100">
-              <div className="text-lg font-semibold tracking-tight">{t.label}</div>
-              <div className="mt-1 text-sm text-slate-500 leading-snug">{t.blurb}</div>
-              <div className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-indigo-700">Start <span className="transition group-hover:translate-x-1" aria-hidden>›</span></div>
-            </button>
-          ))}
-        </div>
+        {topics.filter((t, i) => (t.group ?? "") !== (topics[i - 1]?.group ?? "") || i === 0).map((first) => {
+          const list = topics.filter((t) => (t.group ?? "") === (first.group ?? ""));
+          return (
+            <section key={first.group ?? ""}>
+              {first.group && <h2 className="mt-7 text-xs font-semibold uppercase tracking-widest text-slate-400">{first.group}</h2>}
+              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {list.map((t) => (
+                  <button key={t.key} onClick={() => onStart(t.key)}
+                    className="group text-left rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-100">
+                    <div className="text-lg font-semibold tracking-tight">{t.label}</div>
+                    <div className="mt-1 text-sm text-slate-500 leading-snug">{t.blurb}</div>
+                    <div className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-indigo-700">Start <span className="transition group-hover:translate-x-1" aria-hidden>›</span></div>
+                  </button>
+                ))}
+              </div>
+            </section>
+          );
+        })}
       </main>
     </div>
   );

@@ -85,7 +85,7 @@ export const playbookParents: Record<string, string> = { "further-discrete": "a-
 const retiredPlaybooks: Record<string, string> = { "exam-style-questions": "a-level-further-maths", "student-revision": "a-level-further-maths" };
 
 /** Tools that are on the Studio rather than the old Shell (the `STUDIO_PAGE` maps in DecisionOverview.tsx and FurtherMechanics.tsx): keep it in step when a tool moves. */
-const onStudio = new Set(["lp-formulate", "lp-graphical", "lp-simplex", "lp-exam", "work-done", "energy", "power", "elastic-strings"]);
+const onStudio = new Set(["lp-formulate", "lp-graphical", "lp-simplex", "lp-exam", "game-payoffs", "game-playsafe", "game-dominance", "game-mixed", "game-lp", "minimum-spanning-tree", "travelling-salesperson", "route-inspection", "cpa-networks", "cpa-times", "cpa-changes", "cpa-charts", "cpa-exam", "network-flows", "dimensional-analysis", "work-done", "energy", "power", "elastic-strings"]);
 export const hubTitles: Record<string, string> = { "decision-overview": "Decision Maths", "further-mechanics": "Further Mechanics" };
 const toolNames = new Map(toolRoutes.map(tool => [tool.id, tool.name]));
 /** Every Decision and Mechanics tool, and whether it is on the Studio (a green dot) or still on the Shell. */

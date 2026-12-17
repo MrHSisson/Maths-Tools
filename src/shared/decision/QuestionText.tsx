@@ -90,13 +90,13 @@ function Constraints({ lines, size }: { lines: string[]; size: string }) {
   );
 }
 
-export default function QuestionText({ prompt, size = "text-xl xl:text-2xl", compact = false, flat = false }: { prompt: string; size?: string; compact?: boolean; /** no grey box round the maths: the question already sits on a card, so every part (words and maths) sits flat on it the same way */ flat?: boolean }): ReactNode {
+export default function QuestionText({ prompt, size = "text-xl xl:text-2xl", compact = false, flat = false, centre = false }: { prompt: string; /** the "maximise … subject to" block sits in the middle of the card (Studio pages) */ centre?: boolean; size?: string; compact?: boolean; /** no grey box round the maths: the question already sits on a card, so every part (words and maths) sits flat on it the same way */ flat?: boolean }): ReactNode {
   const q = splitQuestion(prompt);
   const box = flat ? "" : "rounded-xl border border-slate-200 bg-slate-50";
   return (
     <div className={`min-w-0 flex flex-col ${compact ? "gap-2" : "gap-3"} text-slate-900 leading-snug ${size}`}>
       {q.lp && (
-        <div className={`flex flex-col gap-1.5 ${box} ${flat ? "" : compact ? "px-2.5 py-2" : "px-4 py-3"}`}>
+        <div className={`flex flex-col gap-1.5 ${centre ? "w-fit max-w-full self-center" : ""} ${box} ${flat ? "" : compact ? "px-2.5 py-2" : "px-4 py-3"}`}>
           <div className={`flex items-baseline gap-3 font-semibold ${compact ? "flex-wrap gap-y-1 overflow-x-auto" : ""}`}><span className={`shrink-0 text-slate-500 text-[0.8em] ${compact ? "" : "w-24"}`}>{q.lp.sense}</span><InlineMath text={tex(q.lp.objective)} /></div>
           <div className={compact ? "flex flex-col items-start gap-1 overflow-x-auto" : "flex items-start gap-3"}><span className={`shrink-0 pt-0.5 text-slate-500 font-semibold text-[0.8em] ${compact ? "" : "w-24"}`}>subject to</span><Constraints lines={q.lp.constraints} size="" /></div>
         </div>

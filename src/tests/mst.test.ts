@@ -181,6 +181,8 @@ describe("the working", () => {
           expect(Object.keys(look.matrixOrder!)).toContain(c.c);
         }
         expect(look.matrixCells!.filter((c) => c.state === "highlight").length).toBe(1);
+        expect(look.focus).toBeUndefined();     // finding the smallest entry is table work: the table is the large picture
+        expect(done.focus).toBe("network");      // adding the edge is the tree growing: the network is
         expect(done.matrixOrder![en.added]).toBe(String(k + 2));
         expect(done.matrixCrossed).toContain(en.added);
       });

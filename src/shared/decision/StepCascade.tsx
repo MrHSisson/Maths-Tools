@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { SolveStep } from "./types";
 import { GlossCaption, glossSegments } from "./glossary";
 import { InlineMath } from "../components/MathRenderer";
@@ -16,14 +16,14 @@ function FadeIn({ children }: { children: React.ReactNode }) {
 
 /** where each listed step sits in the working: `part` is its place inside an opened chain (-1 when it is an ordinary step), `raw` the number it carries in the list */
 export interface StepMeta { raw: number; part: number; of: number }
-export default function StepCascade({ steps, idx, answer, all, big, onOpen, onClose, meta }: { steps: SolveStep[]; idx: number; answer: string | null; all: boolean; big?: boolean; onOpen?: (i: number) => void; onClose?: (i: number) => void; meta?: StepMeta[] }) {
+export default function StepCascade({ steps, idx, answer, all, big, onOpen, onClose, meta, body }: { steps: SolveStep[]; idx: number; answer: string | null; all: boolean; big?: boolean; onOpen?: (i: number) => void; onClose?: (i: number) => void; meta?: StepMeta[]; /** the step's working under its caption (the Studio's graph and mechanics steps carry their maths lines in the numbered card); the card then shows the first line of the caption only */ body?: (st: SolveStep, i: number, now: boolean) => ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
   // underline each glossary term the first time it appears in the solution; hover or press gives the definition
   const gloss = useMemo(() => {
     const seen = new Set<string>();
-    return steps.slice(0, idx + 1).map((st) => glossSegments(st.caption, seen));
-  }, [steps, idx]);
+    return steps.slice(0, idx + 1).map((st) => glossSegments(body ? st.caption.split("\n")[0] : st.caption, seen));
+  }, [steps, idx, body]);
   // Follow the newest step: show it from its TOP when it is taller than the box (never cut off its first line),
   // otherwise keep the end in view so the earlier steps stay above it.
   useEffect(() => {
@@ -99,6 +99,7 @@ export default function StepCascade({ steps, idx, answer, all, big, onOpen, onCl
                     </div>
                   )}
                   <div style={{ fontSize: sub ? (big ? 15 : 14) : big ? 16 : 15, fontWeight: 500, color: "#0f172a", lineHeight: 1.5, whiteSpace: "pre-line", overflowWrap: "anywhere" }}><GlossCaption segments={gloss[i]} /></div>
+                  {body && <div style={{ marginTop: 6 }}>{body(st, i, now)}</div>}
                 </div>
               </div>
             </FadeIn>

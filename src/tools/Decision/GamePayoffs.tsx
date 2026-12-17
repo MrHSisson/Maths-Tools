@@ -1,5 +1,5 @@
 import OpenSolution from "../../shared/decision/OpenSolution";
-import { DecisionShell, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
+import { DecisionShell, type DecisionShellProps, type DecisionProblem, type GenerateContext, type SolveStep } from "../../shared/decision";
 import GameCanvas, { GameStageFigure } from "../../shared/decision/GameWorking";
 import { genBuild, genRead, type GameQuestion } from "../../shared/decision/gameGenerate";
 import { solveGame } from "../../shared/decision/gameSolve";
@@ -36,14 +36,10 @@ const solve = (p: DecisionProblem): SolveStep[] => solveGame(p);
 const renderCanvas = (p: DecisionProblem, step: SolveStep | undefined) => <GameCanvas p={p} step={step} />;
 const renderSolution = (p: DecisionProblem, steps: SolveStep[]) => <OpenSolution problem={p} steps={steps} />;
 
-export default function App() {
-  return (
-    <DecisionShell
-      generate={generate}
-      solve={solve}
-      renderCanvas={renderCanvas}
-      renderSolution={renderSolution}
-      config={{
+/** the tool's whole definition, so the same tool can be shown in another page design (src/tools/TeacherTools/StudioPayoffs.tsx) */
+export const gamePayoffsProps: DecisionShellProps = {
+      generate, solve, renderCanvas, renderSolution,
+      config: {
         pageTitle: "Pay-off Matrices",
         purpose: "Read a pay-off table, build one from a situation (including turning a shared total into a zero-sum game) and write the other player's table.",
         instruction: "Question",
@@ -126,9 +122,11 @@ export default function App() {
             ],
           },
         ],
-      }}
-    />
-  );
+      },
+};
+
+export default function App() {
+  return <DecisionShell {...gamePayoffsProps} />;
 }
 
 export const __seed = { generate: generateRaw, subTools: SUB_TOOLS };

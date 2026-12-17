@@ -14,7 +14,6 @@ import { QuestionDisplay, AnswerDisplay } from "./QuestionDisplay";
 import { InlineMath } from "./MathRenderer";
 import { InlineQOPanel } from "./QOPopovers";
 import { ChevronLeft, ChevronDown, Info } from "lucide-react";
-import { RotateHint } from "./RotateHint";
 import { SkillOverlay } from "../skills";
 
 interface NarrowShellStudioProps {
@@ -25,7 +24,6 @@ interface NarrowShellStudioProps {
   questionRenderer: ((q: AnyQuestion, showAnswer: boolean, compact?: boolean, idx?: number, qo?: QOSnapshot, fontClass?: string) => JSX.Element | null) | undefined;
   answerRenderer: ((q: AnyQuestion, qo?: QOSnapshot) => JSX.Element | null) | undefined;
   layout: ReturnType<typeof useLayoutMode>;
-  isTablet: boolean;
   qBg: string;
   renderNavBar: (compact: boolean, title?: string, crumbs?: Array<{ label: string; onClick: () => void; }>) => React.JSX.Element;
   renderMenu: (compact: boolean, dots?: boolean) => React.JSX.Element;
@@ -93,7 +91,7 @@ interface NarrowShellStudioProps {
 }
 
 export function NarrowShellStudio(props: NarrowShellStudioProps) {
-  const { config, toolKeys, currentTool, questionRenderer, answerRenderer, layout, isTablet, qBg, renderMenu, currentQuestion, onOpenAbout, renderWorkedExample, getToolSettings, getInstruction, getQOSnapshot, keeperOn } = props;
+  const { config, toolKeys, currentTool, questionRenderer, answerRenderer, layout, qBg, renderMenu, currentQuestion, onOpenAbout, renderWorkedExample, getToolSettings, getInstruction, getQOSnapshot, keeperOn } = props;
   const { mode, setMode, narrowStarted, setNarrowStarted, setLaunchStep, narrowDrawerOpen, setNarrowDrawerOpen, infoModal, openSkillId, setOpenSkillId, levelInfoDialog } = props.nav;
   const { difficulty, toolLevels, showLevelToggle, levelInfoBtn, setDifficultyGuarded, selectTool } = props.levels;
   const { toolMultiSelect, getDropdownValue, setDropdownValue, getVariableValues, setVariableValue, setMultiSelectValue } = props.options;
@@ -104,7 +102,7 @@ export function NarrowShellStudio(props: NarrowShellStudioProps) {
   // a tool with one sub-tool has no menu of them: straight to the question
   useEffect(() => { if (!narrowStarted && toolKeys.length < 2) setNarrowStarted(true); }, [narrowStarted, toolKeys.length, setNarrowStarted]);   // the question folded to one line on the working page
   // Depth (and, on a phone, Worksheet) has no narrow layout: an old link or saved mode lands on Worked example instead
-  useEffect(() => { if (mode === "depth" || (mode === "worksheet" && !isTablet)) setMode("single"); }, [mode, setMode, isTablet]);
+  useEffect(() => { if (mode === "depth" || mode === "worksheet") setMode("single"); }, [mode, setMode]);
   const toggleNarrowReveal = (idx: number) => {
     // A no-op while "Show All" is on — every card already reads as revealed
     // via showWorksheetAnswers, so recording it here too would let it stay
@@ -118,10 +116,8 @@ export function NarrowShellStudio(props: NarrowShellStudioProps) {
   };
 
   const modeChoices: Array<{ m: "whiteboard" | "single" | "worksheet"; label: string; sub: string }> = [
-    ...(isTablet ? [{ m: "whiteboard" as const, label: "Whiteboard", sub: "Show it to the class" }] : []),
     { m: "single", label: "Worked example", sub: "Step through a full solution" },
     // the phone has no Worksheet for now; tablets keep it
-    ...(isTablet ? [{ m: "worksheet" as const, label: "Worksheet", sub: "A set of questions to try" }] : []),
   ];
   const modeLabel = mode === "worksheet" ? "Worksheet" : "Worked example";
   const multiTopic = toolKeys.length > 1;
@@ -141,9 +137,8 @@ export function NarrowShellStudio(props: NarrowShellStudioProps) {
     // the sub-tool menu: what the tool is for in a line or two, then one tile per sub-tool (name and what it is for)
     return (
       <div className="min-h-screen px-3 pt-3 pb-10" style={{ background: "linear-gradient(to bottom, #f1f5f9, #e2e8f0)" }}>
-        <RotateHint show={isTablet && layout.portrait} />
         {infoModal}{levelInfoDialog}
-        <div className={`${isTablet ? "max-w-xl" : "max-w-md"} mx-auto`}>
+        <div className={`max-w-md mx-auto`}>
           <div className="mb-4 rounded-2xl bg-white px-3 py-3 shadow-md ring-1 ring-slate-200">
             <div className="grid grid-cols-[2.5rem_1fr_2.5rem] items-center">
               <button onClick={() => { window.location.href = "/"; }} aria-label="Back" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-600 active:bg-slate-100"><ChevronLeft size={22} /></button>
@@ -173,12 +168,11 @@ export function NarrowShellStudio(props: NarrowShellStudioProps) {
 
   return (
     <div>
-      <RotateHint show={isTablet && layout.portrait} />
       {infoModal}{levelInfoDialog}
       {openSkillId && <SkillOverlay skillId={openSkillId} onClose={() => setOpenSkillId(null)} />}
 
       <div className="min-h-screen px-3 pt-3 pb-24" style={{ background: "linear-gradient(to bottom, #f1f5f9, #e2e8f0)" }}>
-        <div className={`${isTablet ? "max-w-4xl" : "max-w-md"} mx-auto`}>
+        <div className={`max-w-md mx-auto`}>
           <div className="mb-4 flex flex-col gap-3 rounded-2xl bg-white px-3 py-3 shadow-md ring-1 ring-slate-200">
             <div className="flex items-center gap-1">
               <button onClick={() => { if (multiTopic) { setLaunchStep("topic"); setNarrowStarted(false); } else window.location.href = "/"; }} aria-label="Back" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-600 active:bg-slate-100"><ChevronLeft size={22} /></button>
@@ -206,7 +200,7 @@ export function NarrowShellStudio(props: NarrowShellStudioProps) {
                 </div>
                 {worksheet.length > 0 && answerBtn(showWorksheetAnswers, () => setShowWorksheetAnswers(x => !x), ["Show answers", "Hide answers"])}
               </div>
-              <div className={isTablet && !layout.portrait ? "grid grid-cols-2 gap-3" : "flex flex-col gap-3"}>
+              <div className={"flex flex-col gap-3"}>
                 {worksheet.length === 0 && (
                   <div className="rounded-2xl bg-white py-10 text-center text-slate-400 shadow-md ring-1 ring-slate-200">Tap Generate for a set of questions</div>
                 )}

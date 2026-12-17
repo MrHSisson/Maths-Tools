@@ -7,7 +7,7 @@ import ProjectWorkspace from './projectPlan/ProjectWorkspace';
 import { ALL_TOOLS, PAGES } from './registry';
 import { setLivePaths } from './shared/about';
 import { InkOverlay } from './shared/components/InkOverlay';
-import { usePhoneDevice, useLayoutMode } from './shared/layoutMode';
+import { usePhoneDevice, useLayoutMode, useTabletViewport } from './shared/layoutMode';
 import { cpaRedirect } from './shared/decision/cpaHomes';
 
 // Routes are generated from the registry. Each tool is lazy-loaded so it
@@ -80,6 +80,7 @@ function CriticalPathRedirect() {
 
 function App() {
   const devMode = useDevMode();
+  useTabletViewport();   // a touch tablet is laid out as the mobile view (upright) or the desktop view (sideways), scaled to the screen
   return (
     <ToolErrorBoundary>
       <ProjectWorkspace enabled={devMode}>

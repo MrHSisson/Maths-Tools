@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { StudioMenu, StudioQuestion, type StudioTopic } from "../../shared/studio/ExamStudio";
+import { useEffect, useState } from "react";
+import { StudioQuestion, type StudioTopic } from "../../shared/studio/ExamStudio";
+import { toHub } from "../../shared/studio/StudioSkill";
 import LpExamCanvas from "../../shared/decision/LpExamCanvas";
 import { generateLpExam, type LpChain } from "../../shared/decision/lpExam";
 import { condenseLpWorking } from "../../shared/decision/lpCondense";
@@ -11,7 +12,7 @@ import type { DecisionProblem, SolveStep } from "../../shared/decision/types";
 
 // Studio Lab — the exam question template (src/shared/studio/ExamStudio.tsx) running on real Linear Programming exam questions, so the look and feel can be judged on its own,
 // outside DecisionShell. Developing-tools mode only.
-// A question is rebuilt from its link: ?topic=lpG1&level=2&seed=123 (the seed is how every generator replays the same numbers). An old or odd link falls back to the menu.
+// A question is rebuilt from its link: ?topic=lpG1&level=2&seed=123 (the seed is how every generator replays the same numbers). An old or odd link opens the first topic.
 
 const TOPICS: StudioTopic[] = [
   { key: "any", label: "Any exam question", blurb: "A mixed, multi-part question: the kind that turns up on the paper." },
@@ -36,11 +37,11 @@ const setUrl = (t: string | null, lv: number, p: DecisionProblem | null) => {
 /** the hub names an exam kind as `?tool=lpAny`; the page's own links say `?topic=any` */
 const TOPIC_OF_TOOL: Record<string, string> = { lpAny: "any", lpF: "lpF", lpG1: "lpG1", lpS2: "lpS2" };
 
-/** the state a link asks for, or null when it is missing, stale or invalid. A link with no level starts at AS and one with no seed (the hub's Exam card) draws a fresh question. */
+/** the state a link asks for, or null when it is missing, stale or invalid. A link with no level starts at AS (the hub's A-level links say `o_course=a`) and one with no seed (the hub's Exam card) draws a fresh question. */
 function fromLink(): { topic: string; level: number; problem: DecisionProblem } | null {
   try {
     const q = new URLSearchParams(window.location.search);
-    const topic = q.get("topic") ?? TOPIC_OF_TOOL[q.get("tool") ?? ""], level = q.get("level") === null ? 1 : Number(q.get("level")), seedRaw = q.get("seed");
+    const topic = q.get("topic") ?? TOPIC_OF_TOOL[q.get("tool") ?? ""], level = q.get("level") !== null ? Number(q.get("level")) : q.get("o_course") === "a" ? 2 : 1, seedRaw = q.get("seed");
     if (!topic || !TOPICS.some((t) => t.key === topic) || !(level === 1 || level === 2) || (seedRaw !== null && (seedRaw === "" || !Number.isFinite(Number(seedRaw))))) return null;
     return { topic, level, problem: seedRaw === null ? fresh(topic, level) : generateFromSeed(Number(seedRaw), () => build(topic, level)) };
   } catch { return null; }
@@ -72,11 +73,12 @@ export default function StudioLab() {
     printSheets(inputs, null, { papers: what !== "answers", schemes: what !== "questions", win });
   };
 
-  if (!topic || !problem)
-    return <StudioMenu eyebrow="Linear programming" title="Exam questions" topics={TOPICS} levels={LEVELS} level={level} onLevel={setLevel} onStart={(t) => show(t, level, fresh(t, level))} onBack={() => { window.location.href = "/decision-overview"; }} backLabel="Decision Maths" />;
+  // no topic in the address (a hub tool card): open the first topic in place, not a menu of topics; the hub is where they are chosen
+  useEffect(() => { if (!topic) show(TOPICS[0].key, level, fresh(TOPICS[0].key, level)); }, []);   // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: runs once when the page opens with no topic
+  if (!topic || !problem) return null;
   return (
     <StudioQuestion practiseHref={practiseHref} key={problem.exam!.id} problem={problem} shown={shown} eyebrow={`${TOPICS.find((t) => t.key === topic)?.label ?? ""} · ${LEVELS[level - 1].label}`}
       condense={condenseLpWorking} onPrint={print} onShare={() => { void navigator.clipboard?.writeText(window.location.href); }}
-      onNew={() => show(topic, level, fresh(topic, level))} onMenu={() => show(null, level, null)} />
+      onNew={() => show(topic, level, fresh(topic, level))} onMenu={() => toHub("/decision-overview")} />
   );
 }
