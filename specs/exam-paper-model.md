@@ -1,8 +1,10 @@
-# Exam paper model: one structure, one printer, every subject
+# Print model: one structure, one printer, every subject (skill questions and exam questions)
 
 Status: draft (design agreed in chat 2026-12-17, not yet approved to build)
 
 ## Why
+
+Skill worksheets (`skillSheetHtml`, with the full Simplex/Graphical worked solutions) and exam questions (`questionHtml`, the paper and mark scheme) are two separate prints that drifted apart: the exam print dropped the worked solutions the skill print has. They are one thing: a question with an answer. **Decision 2026-12-17 (Harry): a skill question and an exam question print in the same way; the only difference is that an exam question has parts and marks.** A skill question is a `Question` with one unnamed part and no marks.
 
 Exam-style questions are printed by branches on `ExamPart.role` in `src/shared/decision/printExam.ts` (`potentials`, `augment`, `superAdd`, `graph`, `tableau`), with blank figures worked out separately in `examPrintInputs.tsx`. A new exam kind means a new branch in the printer. There are also three print routes (`printExam`, `cpaSheet`/`printCpa`, `mcPrint`). The aim is one description of a paper that the Studio page, the printed paper and the mark scheme all read, so a new tool or subject adds a generator and a way to draw its pictures, never printer code.
 
@@ -36,13 +38,16 @@ MarkRow    { code: "B1" | "B1F" | "E1F" …, text }     // as today: a chip and 
 
 ## What can be printed from one question
 
-| Output | Contents |
-|---|---|
-| Question paper | stem, resources given, parts with their answer space |
-| Mark scheme (the current answer card, kept as it is) | per part: the prompt with its marks, the model answer in bold (one or two lines), then a chip and a sentence for each mark; the answered picture where the answer is drawn |
-| Worked solutions | the same answer card, with the part's working added under the marks (see below). Earlier idea, kept for reference: per part: the step-by-step working (`Part.solution`) always in the **working-canvas form** (Harry, 2026-12-17): one continuous page of written working down a thin rule, steps numbered on the rule, a short caption then the lines as a student would write them, the mark each step earns in the margin, the answer boxed at the end. The picture sits once beside the part (its final or developing state), not repeated per step. Key steps by default (the existing fold, `condense`), every step on request |
+Questions print alike; the answers differ by kind (Harry, 2026-12-17).
 
-Worked solutions already exist as data: each exam part carries `working` from the same solver as its skill page, and the Studio page shows it ("Show the working"). Print does not use it for exam papers today (skill sheets such as Simplex and Graphical do, `skillPrint.working`). Page length is the risk (many steps with pictures), hence key steps by default and a pagination test.
+| Output | Skill question (no parts, no marks) | Exam question (parts, marks) |
+|---|---|---|
+| Question | prompt, picture, working space; several per sheet | stem, resources given, parts with their answer space and marks; one per paper |
+| Answers | **Worked solutions**: the short answer, then the step-by-step working (a sentence, the tableau or picture with the pivot / theta / row operations, as the Simplex skill print does today) | **Mark scheme** (the current answer card, kept as it is): prompt with marks, the model answer in bold, a chip and one plain sentence per mark, the answered picture where the answer is drawn. **Plus optional worked solutions**: the same working as the skill question, added under each part's marks when the teacher turns it on |
+
+So there is one worked-solution block, written once and used by both kinds. It comes from `working` (today's `SolveStep[]`, the same solver as the Studio "Show the working"), drawn as in `skillPrint.working`: key steps by default (the existing fold, `condense`), every step on request, each step kept whole on a page (the skill print today leaves a stray last sentence alone on a page). The earlier arrow-chain "canvas" idea and the Exampro AO / typical-solution table were dropped as messy.
+
+The data already exists: each exam part carries `working` from the same solver as its skill page. Exam print does not use it today; skill sheets such as Simplex and Graphical do (`skillPrint.working`). Page length is the risk (many steps with pictures), hence key steps by default and a pagination test.
 
 ## Where subject knowledge lives
 
@@ -67,7 +72,7 @@ Lines per part from marks, more for "Fully justify" and command words (explain, 
 ## Build order
 
 1. This spec, agreed with Harry (look: Exampro/AQA style or the site's own; real page with lines).
-2. The printer on the model, plus an adapter from today's `ExamData` so every exam still prints.
+2. The printer on the model, plus adapters from today's `ExamData` and from the skill sheets' `SkillPrintQuestion`, so everything still prints. Start with Simplex (it has both kinds) and add the worked-solution block to the exam mark scheme as an option.
 3. Test: print every chain of every exam generator; every part has its space; no overflow; page counts stable.
 4. Move generators across one at a time; delete the `role` branches and `workingBox` as each goes.
 5. Studio page and mark scheme read the same model; `choice` and `lead` added to the Studio page.
@@ -80,4 +85,4 @@ Lines per part from marks, more for "Fully justify" and command words (explain, 
 
 ## Decision 2026-12-17 (Harry): keep the current answer card
 
-The current mark scheme print (`printExam.ts`) is the standard: prompt and marks, the model answer in bold, then a coloured chip and one plain sentence per mark. The Exampro-style table (AO, mark, typical solution columns) and the arrow-chain working canvas drawn in the mock-up were judged messy. So: no AO or typical-solution columns on the model, and worked solutions are added to this card, not drawn as a separate layout. The current paper print already gives ruled answer lines (`lines(min(9, 2 + 2 x marks))`); the new answer spaces (working then answer line, choice, blank resource) extend that.
+The current mark scheme print (`printExam.ts`) is the standard: prompt and marks, the model answer in bold, then a coloured chip and one plain sentence per mark. The Exampro-style table (AO, mark, typical solution columns) and the arrow-chain working canvas drawn in the mock-up were judged messy. So: no AO or typical-solution columns on the model, and worked solutions are added to this card, not drawn as a separate layout. The worked-solution block is shared with the skill print (see the table above). The current paper print already gives ruled answer lines (`lines(min(9, 2 + 2 x marks))`); the new answer spaces (working then answer line, choice, blank resource) extend that.
