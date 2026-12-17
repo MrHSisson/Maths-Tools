@@ -27,7 +27,7 @@ Resource   { id, label: "Figure 1" | "Table 1" | "Grid 1", kind, draw(state) }  
 Part       { label, lead?: Block[], prompt, marks, uses: ResourceId[], space: AnswerSpace, subParts?: Part[], scheme: MarkRow[], model: Block[], solution?: Step[] }
 Step       { caption, lines: Block[], picture?: { resource: ResourceId, state: step view } }   // today's SolveStep, from the same solver as the skill page
 AnswerSpace  lines(n) | working(n) + answerLine(unit?) | blank(resourceId) | table(template) | gridpaper(axes) | choice({ options, as: "tick" | "circle" }) | none
-MarkRow    { code: "M1", ao?: "3.3", ft?: boolean, note?: "PI" | "CAO" | "Condone units", instruction, solution }
+MarkRow    { code: "B1" | "B1F" | "E1F" …, text }     // as today: a chip and one plain sentence (units, follow-through and what is condoned are said in the sentence); no AO column, no typical-solution column
 ```
 
 - A resource's three states replace the per-role blank-network logic: "potentials and augmentation share one network" is two parts pointing at one blank resource.
@@ -39,8 +39,8 @@ MarkRow    { code: "M1", ao?: "3.3", ft?: boolean, note?: "PI" | "CAO" | "Condon
 | Output | Contents |
 |---|---|
 | Question paper | stem, resources given, parts with their answer space |
-| Mark scheme | per part: mark rows (AO, F, notes), typical solution, answered resource |
-| Worked solutions | per part: the step-by-step working (`Part.solution`) always in the **working-canvas form** (Harry, 2026-12-17): one continuous page of written working down a thin rule, steps numbered on the rule, a short caption then the lines as a student would write them, the mark each step earns in the margin, the answer boxed at the end. The picture sits once beside the part (its final or developing state), not repeated per step. Key steps by default (the existing fold, `condense`), every step on request |
+| Mark scheme (the current answer card, kept as it is) | per part: the prompt with its marks, the model answer in bold (one or two lines), then a chip and a sentence for each mark; the answered picture where the answer is drawn |
+| Worked solutions | the same answer card, with the part's working added under the marks (see below). Earlier idea, kept for reference: per part: the step-by-step working (`Part.solution`) always in the **working-canvas form** (Harry, 2026-12-17): one continuous page of written working down a thin rule, steps numbered on the rule, a short caption then the lines as a student would write them, the mark each step earns in the margin, the answer boxed at the end. The picture sits once beside the part (its final or developing state), not repeated per step. Key steps by default (the existing fold, `condense`), every step on request |
 
 Worked solutions already exist as data: each exam part carries `working` from the same solver as its skill page, and the Studio page shows it ("Show the working"). Print does not use it for exam papers today (skill sheets such as Simplex and Graphical do, `skillPrint.working`). Page length is the risk (many steps with pictures), hence key steps by default and a pagination test.
 
@@ -77,3 +77,7 @@ Lines per part from marks, more for "Fully justify" and command words (explain, 
 - Look: close to a real paper, or the site's own style?
 - A real page with its lines, to set spacing and the answer line.
 - Do printed papers need a cover or formula sheet? Not assumed.
+
+## Decision 2026-12-17 (Harry): keep the current answer card
+
+The current mark scheme print (`printExam.ts`) is the standard: prompt and marks, the model answer in bold, then a coloured chip and one plain sentence per mark. The Exampro-style table (AO, mark, typical solution columns) and the arrow-chain working canvas drawn in the mock-up were judged messy. So: no AO or typical-solution columns on the model, and worked solutions are added to this card, not drawn as a separate layout. The current paper print already gives ruled answer lines (`lines(min(9, 2 + 2 x marks))`); the new answer spaces (working then answer line, choice, blank resource) extend that.
