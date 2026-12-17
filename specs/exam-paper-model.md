@@ -24,7 +24,8 @@ Paper      { title, questions: Question[] }
 Question   { number, stem: Block[], resources: Resource[], parts: Part[], totalMarks }
 Block      text (with maths) | resource-ref
 Resource   { id, label: "Figure 1" | "Table 1" | "Grid 1", kind, draw(state) }   // state: given | blank | answer(partId)
-Part       { label, lead?: Block[], prompt, marks, uses: ResourceId[], space: AnswerSpace, subParts?: Part[], scheme: MarkRow[], model: Block[] }
+Part       { label, lead?: Block[], prompt, marks, uses: ResourceId[], space: AnswerSpace, subParts?: Part[], scheme: MarkRow[], model: Block[], solution?: Step[] }
+Step       { caption, lines: Block[], picture?: { resource: ResourceId, state: step view } }   // today's SolveStep, from the same solver as the skill page
 AnswerSpace  lines(n) | working(n) + answerLine(unit?) | blank(resourceId) | table(template) | gridpaper(axes) | choice({ options, as: "tick" | "circle" }) | none
 MarkRow    { code: "M1", ao?: "3.3", ft?: boolean, note?: "PI" | "CAO" | "Condone units", instruction, solution }
 ```
@@ -32,6 +33,16 @@ MarkRow    { code: "M1", ao?: "3.3", ft?: boolean, note?: "PI" | "CAO" | "Condon
 - A resource's three states replace the per-role blank-network logic: "potentials and augmentation share one network" is two parts pointing at one blank resource.
 - The Studio page's carousel (2026-12-17) already lists a question's figures; that list is `resources`.
 - `ExamPart.figure` (second figure) becomes a resource; `blankStep` / `view` / `stepView` become its blank and answer states.
+
+## What can be printed from one question
+
+| Output | Contents |
+|---|---|
+| Question paper | stem, resources given, parts with their answer space |
+| Mark scheme | per part: mark rows (AO, F, notes), typical solution, answered resource |
+| Worked solutions | per part: the model answer, then the step-by-step working (`Part.solution`), each step with its line and, where the step has one, the picture at that step; key steps by default (the existing fold, `condense`), every step on request |
+
+Worked solutions already exist as data: each exam part carries `working` from the same solver as its skill page, and the Studio page shows it ("Show the working"). Print does not use it for exam papers today (skill sheets such as Simplex and Graphical do, `skillPrint.working`). Page length is the risk (many steps with pictures), hence key steps by default and a pagination test.
 
 ## Where subject knowledge lives
 
