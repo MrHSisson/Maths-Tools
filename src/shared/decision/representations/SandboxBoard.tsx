@@ -6,7 +6,8 @@ import { netOf } from "../types";
 import { flowBox } from "../cutCurve";
 import FlowView from "./FlowView";
 import MatrixView from "./MatrixView";
-import NetworkView, { networkBox } from "./NetworkView";
+import { networkDrawing } from "../networkDrawing";
+import NetworkView from "./NetworkView";
 import PanZoom from "./PanZoom";
 import { questionView } from "../flowSolve";
 
@@ -58,7 +59,7 @@ export default function SandboxBoard({ problem, step, steps, idx = -1, onStep, r
   const nodes = useMemo<GNode[]>(() => original.map((n) => ({ ...n, ...(pos[n.id] ?? {}) })), [original, pos]);
   // the frame is taken from the ORIGINAL drawing and padded, so the picture keeps its size while a vertex is dragged outwards
   const box = useMemo(() => {
-    const b = problem.flow ? flowBox(problem.flow.net) : networkBox(netOf(problem));
+    const b = problem.flow ? flowBox(problem.flow.net) : networkDrawing(netOf(problem)).frame;
     return { x: b.x - 30, y: b.y - 30, w: b.w + 60, h: b.h + 60 };
   }, [problem]);
 
@@ -92,8 +93,8 @@ export default function SandboxBoard({ problem, step, steps, idx = -1, onStep, r
       return <FlowView net={{ ...d.net, nodes }} mode={d.mode} view={step?.flowView ?? questionView(problem)} labelPos={d.labelPos} frame={box} onNodeDown={onNodeDown} background="transparent" />;
     }
     // a beat that draws its own network (the complete network of least distances) is shown as it is: its vertices are not the question's, so they do not drag
-    if (step?.network) return <NetworkView network={step.network} step={step} showWeights={weights} box={networkBox(step.network)} background="transparent" />;
-    return <NetworkView network={{ ...netOf(problem), nodes, edges: !step && problem.vertexOnlyQuestion ? [] : netOf(problem).edges }} step={step} showWeights={weights} box={box} onNodeDown={onNodeDown} onWeightClick={onWeightChange ? (id) => setEditing({ id, value: String(netOf(problem).edges.find((e) => e.id === id)?.weight ?? "") }) : undefined} background="transparent" />;
+    if (step?.network) return <NetworkView network={step.network} step={step} showWeights={weights} background="transparent" />;
+    return <NetworkView drawingNetwork={{ ...netOf(problem), nodes }} network={{ ...netOf(problem), nodes, edges: !step && problem.vertexOnlyQuestion ? [] : netOf(problem).edges }} step={step} showWeights={weights} box={box} onNodeDown={onNodeDown} onWeightClick={onWeightChange ? (id) => setEditing({ id, value: String(netOf(problem).edges.find((e) => e.id === id)?.weight ?? "") }) : undefined} background="transparent" />;
   })();
 
   const moved = Object.keys(pos).length > 0;
