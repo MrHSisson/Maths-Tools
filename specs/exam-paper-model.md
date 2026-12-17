@@ -40,7 +40,7 @@ MarkRow    { code: "M1", ao?: "3.3", ft?: boolean, note?: "PI" | "CAO" | "Condon
 |---|---|
 | Question paper | stem, resources given, parts with their answer space |
 | Mark scheme | per part: mark rows (AO, F, notes), typical solution, answered resource |
-| Worked solutions | per part: the model answer, then the step-by-step working (`Part.solution`), each step with its line and, where the step has one, the picture at that step; key steps by default (the existing fold, `condense`), every step on request |
+| Worked solutions | per part: the step-by-step working (`Part.solution`) always in the **working-canvas form** (Harry, 2026-12-17): one continuous page of written working down a thin rule, steps numbered on the rule, a short caption then the lines as a student would write them, the mark each step earns in the margin, the answer boxed at the end. The picture sits once beside the part (its final or developing state), not repeated per step. Key steps by default (the existing fold, `condense`), every step on request |
 
 Worked solutions already exist as data: each exam part carries `working` from the same solver as its skill page, and the Studio page shows it ("Show the working"). Print does not use it for exam papers today (skill sheets such as Simplex and Graphical do, `skillPrint.working`). Page length is the risk (many steps with pictures), hence key steps by default and a pagination test.
 
