@@ -302,9 +302,8 @@ function ChapterMatrix({ hubs, index, select }: { hubs: string[]; index: PlanInd
   const done = cells.filter(cell => index.byId.get(cell.id)?.done).length;
   const edge = (i: number) => i === READ_COLUMNS || i === layerLabels.length + READ_COLUMNS ? "border-l border-slate-200" : "";
   return <Collapsible title="Chapters at a glance" label="Chapters at a glance" defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">Read &amp; built {done}/{cells.length}</span>}>
-    <div className="overflow-x-auto">
-    <table className="min-w-[370px] w-full table-fixed border-collapse">
-      <colgroup><col />{columns.map(column => <col key={column.key} className="w-6 @[480px]:w-8" />)}</colgroup>
+    <table className="w-full table-fixed border-collapse">
+      <colgroup><col className="w-[30%] [@container(min-width:480px)]:w-auto" />{columns.map(column => <col key={column.key} className="[@container(min-width:480px)]:w-8" />)}</colgroup>
       <thead>
         <tr className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
           <td />
@@ -313,8 +312,8 @@ function ChapterMatrix({ hubs, index, select }: { hubs: string[]; index: PlanInd
           <th scope="colgroup" colSpan={delivery.length - READ_COLUMNS} className="border-b border-slate-300 pb-0.5 text-center font-semibold">Built</th>
         </tr>
         <tr>
-          <th scope="col" className="text-left align-bottom text-xs font-semibold text-slate-600">Chapter</th>
-          {columns.map((column, i) => <th key={column.key} scope="col" title={column.title} className={`h-20 w-6 @[480px]:w-8 px-0 align-bottom ${edge(i)}`}>
+          <th scope="col" className="text-left align-bottom text-xs font-semibold text-slate-600"><span className="[@container(max-width:309px)]:hidden">Chapter</span><span className="[@container(min-width:310px)]:hidden">Code</span></th>
+          {columns.map((column, i) => <th key={column.key} scope="col" title={column.title} className={`h-20 px-0 align-bottom ${edge(i)}`}>
             <span className="mx-auto block h-full whitespace-nowrap pb-1 text-[11px] font-semibold text-slate-600 [rotate:180deg] [writing-mode:vertical-rl]">{column.short}</span>
           </th>)}
         </tr>
@@ -326,10 +325,10 @@ function ChapterMatrix({ hubs, index, select }: { hubs: string[]; index: PlanInd
           const flags = row.cells.map(cell => !!index.byId.get(cell.id)?.done);
           flags.splice(READ_COLUMNS, 0, ...topicLayers(code).map(cell => cell.on));
           return <tr key={row.id} className="border-t border-slate-200 hover:bg-slate-50">
-            <th scope="row" className="sticky left-0 bg-white py-0 pr-1 text-left font-normal">
-              <button type="button" className="flex min-h-11 w-full items-center gap-1.5 text-left" onClick={() => select(row.id)}>
+            <th scope="row" className="py-0 pr-1 text-left font-normal">
+              <button type="button" title={row.chapter} className="flex min-h-11 w-full flex-col items-start justify-center py-1 text-left [@container(min-width:400px)]:flex-row [@container(min-width:400px)]:items-center [@container(min-width:400px)]:justify-start [@container(min-width:400px)]:gap-1.5" onClick={() => select(row.id)}>
                 <span className="shrink-0 text-xs font-semibold text-slate-900">{code}</span>
-                <span className="min-w-0 [overflow-wrap:anywhere] pr-2 text-xs leading-tight text-slate-600">{name.join(" · ")}</span>
+                <span className="min-w-0 [@container(max-width:309px)]:sr-only [overflow-wrap:anywhere] text-xs leading-tight text-slate-600">{name.join(" · ")}</span>
               </button>
             </th>
             {columns.map((column, i) => <td key={column.key} className={`p-0 text-center ${edge(i)}`}>
@@ -341,7 +340,6 @@ function ChapterMatrix({ hubs, index, select }: { hubs: string[]; index: PlanInd
         })}
       </tbody>)}
     </table>
-    </div>
     <p className="pt-2 text-xs text-slate-500">Green means recorded. Extraction shows a first pass. Ideas are optional. Tap a chapter for records or to edit Read and Built.</p>
   </Collapsible>;
 }

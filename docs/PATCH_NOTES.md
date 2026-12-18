@@ -68,7 +68,7 @@ Notes: Build Log block "Codex — MC research pilot · 18 December 2026". Branch
 
 ## 2026-12-18 — Further Maths chapter dots
 
-Chapters at a glance and chapter cards show Read first, then Layers and Built. The main playbook shows both options together. Each option shows its own rows. Open a chapter for records and checks.
+Chapters at a glance and chapter cards show Read first, then Layers and Built. All ten dot columns fit without sideways scrolling. The main playbook shows both options together. Each option shows its own rows. Open a chapter for records and checks.
 
 Agent: Codex
 Notes: Build Log block "Codex — Further Maths dots · 18 December 2026". Branch codex/knowledge-mc.
