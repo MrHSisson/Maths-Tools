@@ -187,7 +187,7 @@ export function SxSolution({ steps, base = 15 }: { steps: SolveStep[]; base?: nu
 export function SxPrintFigure({ p }: { p: DecisionProblem }) {
   const blocks = questionBlocks(p);
   if (!blocks.length) return null;
-  return <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.6em", color: INK }}>{blocks.map((b, i) => <Block key={i} b={b} fresh={false} />)}</div>;
+  return <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.6em", color: INK }}>{blocks.map((b, i) => <Block key={i} b={b} fresh={false} size="1em" />)}</div>;
 }
 export function SxPrintWorking({ steps }: { steps: SolveStep[] }) {
   return (
@@ -198,7 +198,7 @@ export function SxPrintWorking({ steps }: { steps: SolveStep[] }) {
         return (
           <div key={i} style={{ breakInside: "avoid" }}>
             <div style={{ fontSize: "0.9em", color: INK, lineHeight: 1.4, marginBottom: 2 }}><Prose text={st.caption} /></div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.4em", alignItems: "flex-start", color: INK }}>{added.map((b, j) => <div key={j} style={b.k === "tab" ? { alignSelf: "stretch", display: "flex", justifyContent: "center" } : undefined}><Block b={b} fresh={false} hang /></div>)}</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.4em", alignItems: "flex-start", color: INK }}>{added.map((b, j) => <div key={j} style={b.k === "tab" ? { alignSelf: "stretch", display: "flex", justifyContent: "center" } : undefined}><Block b={b} fresh={false} size="1em" hang /></div>)}</div>
           </div>
         );
       })}

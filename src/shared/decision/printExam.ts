@@ -117,17 +117,19 @@ const CSS = `
   .xp .ms tr { break-inside: avoid; }
   .xp .ms .fig { margin: 0; }
   .xp .ms .fig.tiny { max-height: 45mm; }
+  .xp .ms .see { color: var(--soft); font-style: italic; }
+  .xp .ms .fr .fig { margin: 2mm auto; font-size: 16pt; width: 100%; }
   /* practice worksheets and their answers: the same page, type and indent as an exam question */
   .xp .skillq { grid-template-columns: var(--col) 1fr; margin-bottom: 7mm; }
   .xp .skillq .n { font-size: var(--num); font-weight: 700; line-height: 1.2; }
   .xp .skillq .intro { font-weight: 400; margin: 0; }
   .xp .skillq .box { border: none; border-radius: 0; }
   .xp .skillq .box.lines, .xp .skillq .box.grid, .xp .skillq .box.dots { border: none; }
-  .xp .skillq .skillfig { font-size: var(--body); justify-content: flex-start; }
+  .xp .skillq .skillfig { font-size: 14pt; justify-content: flex-start; margin-top: 3mm; }   /* a tableau or table is sized to be read and worked on, not set in the text scale */
   .xp .answers { column-gap: 12mm; }
   .xp .answers .a { grid-template-columns: var(--col) 1fr; margin-bottom: 4mm; }
   .xp .answers .a b { color: #111; font-weight: 700; }
-  .xp .answers .working { font-size: var(--small); margin-top: 2mm; }
+  .xp .answers .working { font-size: 11.5pt; margin-top: 2mm; }
   /* pagination rules (checked over every generator by src/tests/examPagination.test.ts and scripts/checkExamPagination.mjs):
      1. a part (its figure, its prompt, its space and its mark) never splits across pages;
      2. the header, the question number and the stem stay with the figure and the first part: a question never starts a page's last lines;
@@ -183,13 +185,18 @@ function questionHtml({ title, subtitle, exam, questionFigure, answerFigures, bl
   // The typical solution (the model answer, or the answered picture where the answer is drawn) is one tall cell for the whole part.
   const many = exam.parts.length > 1;
   const body = exam.parts.map((p, i) => {
-    const fig = answerFigures[i];
-    const typical = p.onDiagram
-      ? (fig ? `<div class="fig tiny">${fig}</div>` : "")
-      : `${p.model.map((l) => `<div>${mathHtml(l)}</div>`).join("")}${fig ? `<div class="fig tiny">${fig}</div>` : ""}`;
+    // a picture the answer to an earlier part already showed (the final tableau under the parts that read from it) is not drawn again
+    const fig = answerFigures[i] && !answerFigures.slice(0, i).includes(answerFigures[i]) ? answerFigures[i] : null;
+    // a network or picture is small enough for the last column; a tableau or a graph needs the width of the table, so it gets its own full-width row under the marks
+    const wide = !!fig && (p.role === "tableau" || p.role === "graph");
+    const typical = wide
+      ? `${p.model.map((l) => `<div>${mathHtml(l)}</div>`).join("")}${p.model.length ? "" : `<div class="see">See the ${p.role === "graph" ? "graph" : "tableau"} below</div>`}`
+      : p.onDiagram
+        ? (fig ? `<div class="fig tiny">${fig}</div>` : "")
+        : `${p.model.map((l) => `<div>${mathHtml(l)}</div>`).join("")}${fig ? `<div class="fig tiny">${fig}</div>` : ""}`;
     const marks = p.scheme.map((m, k) => `<tr class="mk"><td>${mathHtml(m.text)}</td><td class="c">${esc(m.code)}</td>${k === 0 ? `<td rowspan="${p.scheme.length}">${typical}</td>` : ""}</tr>`).join("");
     // one tbody a part, so a part is never split across pages and its name never sits alone at the foot of one
-    return `<tbody class="pt">${many ? `<tr class="pl"><td colspan="3">${esc(p.label)}</td></tr>` : ""}${marks}</tbody>`;
+    return `<tbody class="pt">${many ? `<tr class="pl"><td colspan="3">${esc(p.label)}</td></tr>` : ""}${marks}${wide ? `<tr class="fr"><td colspan="3"><div class="fig">${fig}</div></td></tr>` : ""}</tbody>`;
   }).join("");
   const scheme = `<table class="ms"><thead><tr><th>Marking instructions</th><th class="c">Mark</th><th>Typical solution</th></tr></thead>${body}<tbody class="tt"><tr><td colspan="3">Total ${exam.totalMarks} mark${exam.totalMarks > 1 ? "s" : ""}</td></tr></tbody></table>`;
 
