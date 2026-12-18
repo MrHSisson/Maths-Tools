@@ -31,7 +31,8 @@ interface ExamPrintInput {
 const texHtml = (tex: string): string => { try { return katex.renderToString(tex, { throwOnError: false, output: "html" }); } catch { return esc(tex); } };
 /** text with maths between $…$ as HTML: the prose escaped, each formula typeset */
 const mathHtml = (s: string): string => s.split(/(\$[^$]+\$)/g).map((part, i) => (i % 2 === 1 ? texHtml(part.slice(1, -1)) : esc(part))).join("");
-const CODE_BG: Record<string, string> = { B: "#1e3a8a", M: "#7c3aed", A: "#166534", E: "#b45309", R: "#b45309" };
+/** the assessment objective printed in the AO column when a mark gives none: a placeholder by the kind of mark (M and B for method and recall, A for accuracy, E and R for explaining), until each generator names its own */
+const defaultAo = (code: string): string => ({ M: "1.1a", B: "1.1a", A: "1.1b", E: "2.4", R: "2.4" } as Record<string, string>)[code[0]] ?? "1.1a";
 
 const CSS = `
   ${FRAME_CSS}
@@ -85,16 +86,45 @@ const CSS = `
   .paper + .paper { break-before: page; }
   .markscheme { break-before: page; }
   body > .markscheme:first-child { break-before: auto; }
-  .model { margin: 1.5mm 0 1mm 9mm; font-weight: 600; white-space: pre-line; }
-  .marks { margin: 1.5mm 0 0 9mm; }
-  .mk { display: flex; gap: 2mm; align-items: baseline; font-size: 9.5pt; color: #374151; margin-bottom: 1mm; }
-  .code { color: #fff; font-weight: 700; font-size: 8.5pt; border-radius: 1mm; padding: 0 1.5mm; flex-shrink: 0; }
+  /* ── the exam paper and its mark scheme: Exampro's layout (specs/mockups/exam-paper-mockup.html) ──
+     One family; four sizes: body, small (marks, table), label (header, footer), number. Maths is sized to the text. */
+  @page xp { size: A4; margin: 20mm 22mm 22mm; @bottom-left { content: "Maths Tools · exam-style question"; font: 8.5pt Arial, Helvetica, sans-serif; color: #6b7280; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8.5pt Arial, Helvetica, sans-serif; color: #6b7280; } }
+  .xp { page: xp; --body: 10.5pt; --small: 9.5pt; --label: 8.5pt; --num: 13pt; --col: 11mm; --soft: #6b7280; font-family: Arial, Helvetica, "Liberation Sans", sans-serif; font-size: var(--body); line-height: 1.45; color: #111; }
+  .xp .katex { font-size: 1.1em; }
+  .xp .xhead { display: flex; justify-content: space-between; gap: 6mm; font-size: var(--label); color: var(--soft); margin: 0 0 9mm; }
+  .xp .xq { display: grid; grid-template-columns: var(--col) 1fr; align-items: baseline; margin-bottom: 4mm; }
+  .xp .xq .n, .xp h3.xn { font-size: var(--num); font-weight: 700; margin: 0; }
+  .xp h3.xn { margin-bottom: 4mm; }
+  .xp .stem p { margin: 0 0 2.5mm; } .xp .stem p.disp { padding-left: 8mm; }
+  .xp .fig { border: none; border-radius: 0; height: auto; margin: 3mm 0 3mm var(--col); }
+  .xp .fig.small, .xp .fig.tall, .xp .fig.tiny { height: auto; }
+  .xp .fig > div, .xp .fig svg { height: auto; }
+  .xp .cap { font-size: var(--small); font-weight: 700; color: #111; margin: 3mm 0 0 var(--col); }
+  .xp .note { font-size: var(--small); color: var(--soft); margin-left: var(--col); }
+  .xp .part { break-inside: avoid; margin: 0 0 7mm; }
+  .xp .prompt { display: grid; grid-template-columns: var(--col) 1fr; gap: 0; align-items: baseline; }
+  .xp .prompt b { font-weight: 400; }
+  .xp .rule { margin-left: var(--col); height: 8mm; border-bottom: 0.2mm solid #9ca3af; }
+  .xp .pm, .xp .tot { text-align: right; font-size: var(--small); font-weight: 700; margin-top: 2mm; }
+  .xp .tot { margin-top: 1mm; }
+  .xp table.aug { margin-left: var(--col); width: calc(100% - var(--col)); }
+  .xp .workbox { margin-left: var(--col); width: calc(100% - var(--col)); border-radius: 0; border-color: #9ca3af; }
+  .xp table.ms { width: 100%; border-collapse: collapse; font-size: var(--small); }
+  .xp .ms th, .xp .ms td { border: 0.25mm solid #111; padding: 1.6mm 2.2mm; text-align: left; vertical-align: top; }
+  .xp .ms th { background: #e5e7eb; font-weight: 700; }
+  .xp .ms th:nth-child(1) { width: 44%; } .xp .ms th:nth-child(2), .xp .ms th:nth-child(3) { width: 9%; }
+  .xp .ms .c { text-align: center; }
+  .xp .ms .pl td { background: #f3f4f6; font-weight: 700; }
+  .xp .ms .tt td { text-align: right; font-weight: 700; }
+  .xp .ms tr { break-inside: avoid; }
+  .xp .ms .fig { margin: 0; }
+  .xp .ms .fig.tiny { max-height: 45mm; }
   `;
 
 type PartHtml = { paper: string; scheme: string };
 
 /** one question's paper and mark scheme (n of total numbers them when there are several) */
-function questionHtml({ title, subtitle, exam, questionFigure, answerFigures, blankFigures = [], partFigures = [], workingBox }: ExamPrintInput, n: number, total: number): PartHtml {
+function questionHtml({ title, subtitle, exam, questionFigure, answerFigures, blankFigures = [], partFigures = [], workingBox }: ExamPrintInput, n: number): PartHtml {
   const lines = (n: number) => Array.from({ length: n }, () => `<div class="rule"></div>`).join("");
   // potentials then augmentation: both are worked on the SAME network (the potentials crossed out and updated as the paths are used), so that one
   // copy is given with the potentials part, and the augmentation part only gets a second copy for the maximum flow
@@ -117,29 +147,33 @@ function questionHtml({ title, subtitle, exam, questionFigure, answerFigures, bl
               : lines(2)}`
         : lines(Math.min(9, 2 + p.marks * 2));
     const fig2 = partFigures[i] ? `<div class="cap">${esc(p.figure?.label ?? "Figure 2")}</div><div class="fig">${partFigures[i]}</div>` : "";
-    return `<section class="part">${fig2}<div class="prompt"><b>${esc(p.label)}</b><span>${mathHtml(p.prompt)}</span><em>[${p.marks} mark${p.marks > 1 ? "s" : ""}]</em></div>${space}</section>`;
+    return `<section class="part">${fig2}<div class="prompt"><b>${esc(p.label)}</b><span>${mathHtml(p.prompt)}</span></div>${space}<div class="pm">(${p.marks})</div></section>`;
   }).join("");
 
-  const scheme = exam.parts.map((p, i) => {
+  // the mark scheme is Exampro's table: Marking instructions | AO | Mark | Typical solution, a row per mark, a row naming each part, the total closing it.
+  // The typical solution (the model answer, or the answered picture where the answer is drawn) is one tall cell for the whole part.
+  const many = exam.parts.length > 1;
+  const rows = exam.parts.map((p, i) => {
     const fig = answerFigures[i];
-    const answer = p.onDiagram
-      ? (fig ? `<div class="fig ${p.role === "graph" ? "tall" : "small"}">${fig}</div>` : "")
-      : `<div class="model">${p.model.map((l) => `<div>${mathHtml(l)}</div>`).join("")}</div>${fig ? `<div class="fig tiny">${fig}</div>` : ""}`;
-    const marks = p.scheme.map((m) => `<div class="mk"><span class="code" style="background:${CODE_BG[m.code[0]] ?? "#475569"}">${esc(m.code)}</span><span>${mathHtml(m.text)}</span></div>`).join("");
-    return `<section class="part"><div class="prompt"><b>${esc(p.label)}</b><span>${mathHtml(p.prompt)}</span><em>[${p.marks}]</em></div>${answer}<div class="marks">${marks}</div></section>`;
+    const typical = p.onDiagram
+      ? (fig ? `<div class="fig tiny">${fig}</div>` : "")
+      : `${p.model.map((l) => `<div>${mathHtml(l)}</div>`).join("")}${fig ? `<div class="fig tiny">${fig}</div>` : ""}`;
+    const marks = p.scheme.map((m, k) => `<tr class="mk"><td>${mathHtml(m.text)}</td><td class="c">${esc(m.ao ?? defaultAo(m.code))}</td><td class="c">${esc(m.code)}</td>${k === 0 ? `<td rowspan="${p.scheme.length}">${typical}</td>` : ""}</tr>`).join("");
+    return `${many ? `<tr class="pl"><td colspan="4">${esc(p.label)}</td></tr>` : ""}${marks}`;
   }).join("");
+  const scheme = `<table class="ms"><thead><tr><th>Marking instructions</th><th class="c">AO</th><th class="c">Mark</th><th>Typical solution</th></tr></thead><tbody>${rows}<tr class="tt"><td colspan="4">Total ${exam.totalMarks} mark${exam.totalMarks > 1 ? "s" : ""}</td></tr></tbody></table>`;
 
-  const tag = total > 1 ? `Question ${n} of ${total} · ` : "";
-  const paper = `<div class="paper">
-    ${frameHeader(title, subtitle)}
-    <div class="meta">${tag}${exam.totalMarks} marks · about ${exam.minutes} minutes</div>
-    <div class="intro">${exam.intro.split("\n").map((ln) => `<div${ln.startsWith("$") ? ' style="padding-left:8mm"' : ""}>${mathHtml(ln)}</div>`).join("")}</div>
+  const head = (right: string) => `<div class="xhead"><span>${esc(title)}${subtitle ? ` · ${esc(subtitle)}` : ""}</span><span>${right}</span></div>`;
+  const paper = `<div class="paper xp">
+    ${head("Name ______________________ &nbsp; Date __________")}
+    <div class="xq"><span class="n">${n}.</span><div class="stem">${exam.intro.split("\n").map((ln) => `<p${ln.startsWith("$") ? ' class="disp"' : ""}>${mathHtml(ln)}</p>`).join("")}</div></div>
     ${questionFigure ? `${exam.parts.some((x) => x.figure) ? `<div class="cap">Figure 1</div>` : ""}<div class="fig">${questionFigure}</div>` : workingBox ? `<div class="workbox"><span>Working</span></div>` : ""}
     ${parts}
+    <div class="tot">(Total ${exam.totalMarks} mark${exam.totalMarks > 1 ? "s" : ""})</div>
   </div>`;
-  const markScheme = `<div class="markscheme">
-    ${frameHeader(title, subtitle, { tag: "mark scheme", who: false })}
-    <div class="meta">${total > 1 ? `Question ${n} · ` : ""}${exam.totalMarks} marks</div>
+  const markScheme = `<div class="markscheme xp">
+    ${head("Mark scheme")}
+    <h3 class="xn">${n}.</h3>
     ${scheme}
   </div>`;
   return { paper, scheme: markScheme };
@@ -221,7 +255,7 @@ export function skillSheetHtml(title: string, questions: SkillPrintQuestion[], o
 
 /** exam papers and skill questions together in one document: every paper first (exam papers, then the skill sheet), then every mark scheme and the answers page */
 function sheetsHtml(exams: ExamPrintInput[], skill: { title: string; subtitle?: string; questions: SkillPrintQuestion[]; layout?: SkillLayout } | null, opts: { papers?: boolean; schemes?: boolean; autoPrint?: boolean }): string {
-  const items = exams.map((inp, i) => questionHtml(inp, i + 1, exams.length));
+  const items = exams.map((inp, i) => questionHtml(inp, i + 1));
   const s = skill && skill.questions.length ? skillParts(skill.title, skill.subtitle, skill.questions, skill.layout) : null;
   const title = exams[0]?.title ?? skill?.title ?? "";
   return documentHtml(`${title} — worksheet`, opts.papers === false ? [] : [...items.map((x) => x.paper), ...(s ? [s.paper] : [])], opts.schemes === false ? [] : [...items.map((x) => x.scheme), ...(s ? [s.answers] : [])], opts.autoPrint);
@@ -237,7 +271,7 @@ export function printSheets(exams: ExamPrintInput[], skill: { title: string; sub
 
 /** the HTML of a whole print: every question paper first, then every mark scheme (exported so it can be tested without a window) */
 export function examSetHtml(inputs: ExamPrintInput[], opts: { papers?: boolean; schemes?: boolean; autoPrint?: boolean } = {}): string {
-  const items = inputs.map((inp, i) => questionHtml(inp, i + 1, inputs.length));
+  const items = inputs.map((inp, i) => questionHtml(inp, i + 1));
   const title = inputs[0]?.title ?? "";
   return documentHtml(`${title} — exam question${inputs.length > 1 ? "s" : ""}`, opts.papers === false ? [] : items.map((x) => x.paper), opts.schemes === false ? [] : items.map((x) => x.scheme), opts.autoPrint);
 }
