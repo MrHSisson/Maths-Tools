@@ -7,6 +7,7 @@ CLAUDE.md is read automatically by Claude Code at the start of every session. It
 ---
 
 ## Documentation map — which doc, and when
+For Further Maths research and authoring, both Claude and Codex start at [topic knowledge](specs/knowledge/README.md). Respect the topic review state and record source gaps before designing a new generator.
 
 The repo's knowledge is split across a small set of docs, each with one job. Read
 this table first; it tells you where to look and where to write.

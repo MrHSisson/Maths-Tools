@@ -12,6 +12,15 @@ const cards = MECHANICS_MC.cards;
 const maths = (s: string) => s.split(/(\$[^$]+\$)/g).filter((_, i) => i % 2 === 1).map((p) => p.slice(1, -1));
 
 describe("the Mechanics MC card set", () => {
+  it("keeps the signed gravity and elastic-energy conditions on the original review IDs", () => {
+    const back = (id: string) => cards.find(c => c.id === id)!.back;
+    expect(back("mc1-gravity")).toContain("-mgh");
+    expect(back("mc1-gravity")).toContain("+mgh");
+    expect(back("mc1-weight")).toContain("net work");
+    expect(back("mc1-slope-angle")).toContain(String.raw`90^\circ+\alpha`);
+    expect(back("mc2-which")).toContain("EPE");
+  });
+
   it("has ids that are unique and a real statement, course and kind on every card", () => {
     const ids = new Set<string>();
     const statements = new Set(MECHANICS_MC.statements.map((s) => s.code));

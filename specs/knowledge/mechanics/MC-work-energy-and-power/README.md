@@ -1,12 +1,14 @@
 # MC · Work, energy and power
 
-Codex pilot · 18 December 2026 · partial. Reuse the mathematics with the stated limits. All 138 question entries now have a task summary and printed mark split. One supplied scheme is defective. Next review the mark criteria and diagram-dependent parts independently, starting with the damaged L2-24 scheme and the circular motion diagrams.
+Codex pilot · 18 December 2026 · partial. Reuse the mathematics with the stated limits. All 138 question entries now have a task summary and printed mark split. One supplied scheme is defective. The [review brief](review.md) records the remaining checks and the decision needed before rollout.
 
 | Need | Record |
 |---|---|
 | Course boundaries | [Specification](specification.md) |
 | Rules, units and exclusions | [Mathematics](mathematics.md) |
 | Practice variants and tests | [Question styles](question-styles.md) |
+| Classroom trials | [Audit](applications.md), [student overview](overview.md), [paper](paper.md), [lesson](lesson.md) |
+| Textbook lookup | [Exercise index](exercises.md) and [worked examples](textbooks.md) |
 | Item-by-item map | [Chains and marks](chains.md) and [publisher comparison](textbooks.md) |
 | Marking and chains | [Assessment](assessment.md) |
 | Overview, cards and lessons | [Teaching](teaching.md) |

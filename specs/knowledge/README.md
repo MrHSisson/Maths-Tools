@@ -15,3 +15,7 @@ Use [conventions](conventions.md) for references. Follow the [method](methodolog
 To start a topic copy the seven [templates](templates/topic/) into a folder one level below the strand, replace TOPIC and fill the fields as tables or short labelled sections. Add the folder to coverage. Link established records instead of transcribing them.
 
 Run `node specs/knowledge/check.mjs` to check local links and reconcile the MC map with its locator and style register. This checks structure only. Verify marking judgements against the private scheme.
+
+## Before extending the pilot
+
+Follow the [MC independent review](mechanics/MC-work-energy-and-power/review.md). Use the [classroom trials](mechanics/MC-work-energy-and-power/applications.md) to evaluate what the abstraction supports. Treat this as a candidate method until reviewer and teacher decisions are recorded. The MC-specific checks use its own inventory. For another topic, derive counts and exceptions from the new sources.

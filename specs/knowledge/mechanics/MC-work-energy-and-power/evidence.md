@@ -14,3 +14,9 @@ Codex · 18 December 2026. Partial examination of the [private MC folder](https:
 | L2 | Legacy Spec 2 Qs and MS | 1–40 mapped. 39 totals match after resolving repeated Q21. Q24 has no usable marking criteria in this extract. |
 
 The [chain register](chains.md) is a first pass. The sum of each question’s printed allocations was compared with the scheme total in the original PDF, excluding L2-24. Matching totals cannot verify the award of individual method marks. Hodder and Oxford evidence combines OCR and selected visual checks. Verify diagram labels and typeset expressions from the scans. Finish exercise-level analysis, record repeats and exclusions, reconcile exam parts with schemes and examiner reports, identify reprints and record peer review. No publisher or exam collection is signed off. The historic UNHOMED flags conflict with live tools such as S73 in Elastic. Use code and tests until the style audit is complete.
+
+## Pre-review pass · 18 December 2026
+
+The [exercise lookup](exercises.md) covers 267 numbered questions across 21 exercise sets. Worked examples are located separately in [textbooks](textbooks.md). This counts each numbered question once, including mixed practice and repeats. It does not count distinct methods. Cambridge exercise references draw on the existing corpus. Hodder and Oxford were mapped from OCR, selected diagrams and page images. Check the inverse asks, multi-column ordering and diagram-dependent variants against originals during independent review.
+
+[Report observations](teaching.md) separate examiner comments from suggested prompts. C-40 was checked directly against the original graph. The full-paper folder was empty at the previous check. No substitute for the missing L2-24 marking instructions was found. No synthetic marking rubric may be labelled official.

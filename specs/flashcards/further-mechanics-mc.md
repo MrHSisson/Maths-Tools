@@ -84,3 +84,7 @@ The cards are the data in `src/flashcards/mechanicsMC.ts`, which is the source o
 - only formula and definition cards are reversed, each with a `name`; every picture draws cleanly with its answer hidden and shown;
 - all maths is valid KaTeX; ids are unique and never reused;
 - wording is original: facts, formulae and conditions, never the textbook's sentences.
+
+## 18 December 2026 · mathematical corrections
+
+The [MC audit](../knowledge/mechanics/MC-work-energy-and-power/applications.md) records corrections to the existing prompts and conditions. In particular, weight does negative work uphill, net work determines the change in KE, and an elastic store belongs in a conservation equation whenever it changes. The implemented card set keeps the original identifiers and review history. Use the live source for exact wording.

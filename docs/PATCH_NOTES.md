@@ -31,6 +31,13 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-18 — MC classroom trials and card corrections
+
+Updated the Further Mechanics revision cards on signed work, energy stores and model assumptions, keeping existing card IDs. Added a textbook exercise lookup, practice audit, local exam generator trial, sample paper, student overview, lesson brief and independent review instructions in specs/knowledge. Updated the source register, playbook, agent guidance and checks. No new classroom generator or deck went live. Independent verification and the damaged legacy scheme remain open.
+
+Agent: Codex
+Notes: Build Log block "Codex — MC pre-review · 18 December 2026". Branch codex/knowledge-mc.
+
 ## 2026-12-18 — Further Maths topic research and the MC pilot
 
 Added a shared method and templates in specs/knowledge, linked from the specs index, sources and A-level Further Maths playbook. The MC pilot indexes 138 question entries and checks selected chains. Full paper review and independent sign-off remain open. The Power test now distinguishes exact zero resistance from floating point noise in the force balance. No classroom tools changed.
