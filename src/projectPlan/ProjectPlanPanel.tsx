@@ -1,4 +1,4 @@
-import { FurtherMathsProgress } from "./FurtherMathsProgress";
+import { FurtherMathsProgress, layerLabels, topicLayers } from "./FurtherMathsProgress";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Check, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Search, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
@@ -296,22 +296,25 @@ function PlaybookSections({ book }: { book: PlaybookDoc }) {
 
 /** Every chapter of a hub against every deliverable: a green dot where it is done, a grey ring where it is not. Read-only; a row or a dot opens the chapter's card, where the dots are set. */
 function ChapterMatrix({ hubs, index, select }: { hubs: string[]; index: PlanIndex; select: (id: string) => void }) {
-  const { columns, rows } = chapterMatrix(hubs);
+  const { columns: delivery, rows } = chapterMatrix(hubs);
+  const columns = [...layerLabels.map(title => ({ key: title, short: title, title })), ...delivery];
   const cells = rows.flatMap(row => row.cells);
   const done = cells.filter(cell => index.byId.get(cell.id)?.done).length;
-  const edge = (i: number) => i === READ_COLUMNS ? "border-l border-slate-200" : "";
-  return <Collapsible title="Chapters at a glance" label="Chapters at a glance" defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">{done}/{cells.length}</span>}>
-    <table className="w-full table-fixed border-collapse">
-      <colgroup><col />{columns.map(column => <col key={column.key} className="w-8" />)}</colgroup>
+  const edge = (i: number) => i === layerLabels.length || i === layerLabels.length + READ_COLUMNS ? "border-l border-slate-200" : "";
+  return <Collapsible title="Chapters at a glance" label="Chapters at a glance" defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">Read &amp; built {done}/{cells.length}</span>}>
+    <div className="overflow-x-auto">
+    <table className="min-w-[370px] w-full table-fixed border-collapse">
+      <colgroup><col />{columns.map(column => <col key={column.key} className="w-6 @[480px]:w-8" />)}</colgroup>
       <thead>
         <tr className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
           <td />
+          <th scope="colgroup" colSpan={layerLabels.length} className="border-b border-slate-300">Layers</th>
           <th scope="colgroup" colSpan={READ_COLUMNS} className="border-b border-slate-300 pb-0.5 text-center font-semibold">Read</th>
-          <th scope="colgroup" colSpan={columns.length - READ_COLUMNS} className="border-b border-slate-300 pb-0.5 text-center font-semibold">Built</th>
+          <th scope="colgroup" colSpan={delivery.length - READ_COLUMNS} className="border-b border-slate-300 pb-0.5 text-center font-semibold">Built</th>
         </tr>
         <tr>
           <th scope="col" className="text-left align-bottom text-xs font-semibold text-slate-600">Chapter</th>
-          {columns.map((column, i) => <th key={column.key} scope="col" title={column.title} className={`h-20 w-8 px-0 align-bottom ${edge(i)}`}>
+          {columns.map((column, i) => <th key={column.key} scope="col" title={column.title} className={`h-20 w-6 @[480px]:w-8 px-0 align-bottom ${edge(i)}`}>
             <span className="mx-auto block h-full whitespace-nowrap pb-1 text-[11px] font-semibold text-slate-600 [rotate:180deg] [writing-mode:vertical-rl]">{column.short}</span>
           </th>)}
         </tr>
@@ -320,24 +323,25 @@ function ChapterMatrix({ hubs, index, select }: { hubs: string[]; index: PlanInd
         {hubs.length > 1 && <tr><th scope="rowgroup" colSpan={columns.length + 1} className="border-t border-slate-300 pb-0.5 pt-2 text-left text-[10px] font-semibold uppercase tracking-wide text-slate-500">{hubTitles[hub] ?? hub}</th></tr>}
         {rows.filter(row => row.hub === hub).map(row => {
           const [code, ...name] = row.chapter.split(" · ");
+          const flags = [...topicLayers(code).map(cell => cell.on), ...row.cells.map(cell => !!index.byId.get(cell.id)?.done)];
           return <tr key={row.id} className="border-t border-slate-200 hover:bg-slate-50">
-            <th scope="row" className="py-0 pr-1 text-left font-normal">
+            <th scope="row" className="sticky left-0 bg-white py-0 pr-1 text-left font-normal">
               <button type="button" className="flex min-h-11 w-full items-center gap-1.5 text-left" onClick={() => select(row.id)}>
                 <span className="shrink-0 text-xs font-semibold text-slate-900">{code}</span>
-                <span className="min-w-0 pr-2 text-xs leading-tight text-slate-600">{name.join(" · ")}</span>
+                <span className="min-w-0 [overflow-wrap:anywhere] pr-2 text-xs leading-tight text-slate-600">{name.join(" · ")}</span>
               </button>
             </th>
-            {row.cells.map((cell, i) => <td key={cell.id} className={`w-8 p-0 text-center ${edge(i)}`}>
-              <button type="button" tabIndex={-1} className="mx-auto grid h-11 w-8 place-items-center" onClick={() => select(row.id)}
-                aria-label={`${columns.find(column => column.key === cell.key)?.title}: ${row.chapter}`}>
-                <Dot on={!!index.byId.get(cell.id)?.done} label={columns.find(column => column.key === cell.key)?.title ?? ""} />
+            {columns.map((column, i) => <td key={column.key} className={`p-0 text-center ${edge(i)}`}>
+              <button type="button" tabIndex={-1} className="grid h-11 w-full place-items-center" onClick={() => select(row.id)}>
+                <Dot on={flags[i]} label={column.title} />
               </button>
             </td>)}
           </tr>;
         })}
       </tbody>)}
     </table>
-    <p className="pt-2 text-xs text-slate-500">Green means done. Tap a chapter to open its card and change a dot.</p>
+    </div>
+    <p className="pt-2 text-xs text-slate-500">Green means recorded. Extraction shows a first pass. Ideas are optional. Tap a chapter for records or to edit Read and Built.</p>
   </Collapsible>;
 }
 
@@ -382,6 +386,7 @@ function CardDots({ id, plan, index, save }: { id: string; plan: ProjectPlan; in
   if (!dots) return null;
   const { cells } = dots;
   return <Collapsible title={dots.title} label={dots.title} defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">{cells.filter(cell => index.byId.get(cell.id)?.done).length}/{cells.length}</span>}>
+    <FurtherMathsProgress id={id} />
     <ul className={`grid gap-1 ${cells.length > 4 ? "grid-cols-3 sm:grid-cols-6" : "grid-cols-4"}`} aria-label={dots.title}>{cells.map((cell, i) => {
       const node = index.byId.get(cell.id);
       return node && <li key={cell.id} className={cells.length > 4 && i === READ_COLUMNS ? "sm:border-l sm:border-slate-200" : ""}>
@@ -908,7 +913,7 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
         ))}</ul>
       </div>}
       <CardDots id={node.id} plan={plan} index={index} save={save} />
-      <FurtherMathsProgress id={node.id} select={select} />
+      {playbook?.id === "a-level-further-maths" && <ChapterMatrix hubs={Object.values(matrixHubs).flat()} index={index} select={select} />}
       {playbook?.id === "studio-migration" && <StudioMatrix index={index} select={select} />}
       {playbook && Object.values(playbookParents).includes(playbook.id) && <PlaybookParts parent={playbook.id} index={index} select={select} />}
       {playbook && matrixHubs[playbook.id] && <ChapterMatrix hubs={matrixHubs[playbook.id]} index={index} select={select} />}

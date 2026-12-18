@@ -6,12 +6,12 @@
 The A-Level Decision Maths tools (linear programming, critical path, resource levelling and the rest) should feel like one set: same layout, same options, same way into exam questions.
 
 ## Decisions and rules
-- Open **Four layers** in Project Plan for inventory, extraction review, optional ideas and linked briefs. Select a chapter for gaps and records. Follow the [tracking workflow](../../specs/README.md#tracking-further-maths-in-project-plan) at handoff. Reading and delivery dots stay separate.
+- **Chapters at a glance** shows green dots for sources, a completed first extraction, optional ideas and design briefs alongside reading and builds.
+- Open a chapter for records and review notes or to change its reading and build dots.
 - Each tool teaches one skill with a single row of tabs and only its own options.
 - Old links keep working: they are redirected to the right new tool.
 - Questions are checked against an independent solver before a tool goes live.
 - Every tool is checked on phone, tablet and laptop.
-- This card opens with **Chapters at a glance**: every chapter against Textbook, Exam Questions, Subtools, Exam tool, Topic page and Cards, as green dots (read-only). Tap a chapter to open its card, where its own row of dots is set. It is a part of the A-Level Further Maths playbook.
 - Read the textbook chapters before building a tool and the past papers before its exam questions; the record is in `specs/sources.md` (see the A-Level Further Maths playbook).
 
 ## Routines

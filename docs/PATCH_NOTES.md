@@ -66,6 +66,13 @@ Added a shared method and templates in specs/knowledge, linked from the specs in
 Agent: Codex
 Notes: Build Log block "Codex — MC research pilot · 18 December 2026". Branch codex/knowledge-mc.
 
+## 2026-12-18 — Further Maths chapter dots
+
+Combined the four layers with the existing reading and build dots in Chapters at a glance. The main playbook shows both options together. Each option shows its own rows. Open a chapter for records and checks.
+
+Agent: Codex
+Notes: Build Log block "Codex — Further Maths dots · 18 December 2026". Branch codex/knowledge-mc.
+
 ## 2026-12-18 — MC question chains and textbook comparison
 
 Mapped 54 current and 84 legacy questions in specs/knowledge. Checked the two published course boundaries and compared the textbook ranges. The supplied Legacy 2 scheme repeats Q21 and has no usable marking guidance for Q24. The sources index and playbook record that exception. Individual marking decisions and independent review remain open. No tool changes.

@@ -6,12 +6,12 @@
 Practice tools for every chapter of the AQA Further Maths mechanics option, built on the specification so teachers practise exactly what the papers ask.
 
 ## Decisions and rules
-- Open **Four layers** in Project Plan for inventory, extraction review, optional ideas and linked briefs. Select a chapter for gaps and records. Follow the [tracking workflow](../../specs/README.md#tracking-further-maths-in-project-plan) at handoff. Reading and delivery dots stay separate.
+- **Chapters at a glance** shows green dots for sources, a completed first extraction, optional ideas and design briefs alongside reading and builds.
+- Open a chapter for records and review notes or to change its reading and build dots.
 - One tool per chapter, with sub-tools for clusters of statements.
 - Each chapter's tools stay behind Developing tools until the chapter is ready.
 - Every answer is re-worked by a test before the tool goes live.
 - AS and A2 versions of a statement are kept apart.
-- This card opens with **Chapters at a glance**: every chapter against Textbook, Exam Questions, Subtools, Exam tool, Topic page and Cards, as green dots (read-only). Tap a chapter to open its card, where its own row of dots is set. It is a part of the A-Level Further Maths playbook.
 - Read the textbook chapters before building a tool and the past papers before its exam questions; the record is in `specs/sources.md` (see the A-Level Further Maths playbook).
 
 ## Routines

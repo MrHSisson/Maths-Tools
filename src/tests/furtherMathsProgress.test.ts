@@ -19,12 +19,11 @@ it("tracks each chapter once and links to existing records", () => {
   expect(topicLayers("other")).toEqual([]);
 });
 
-it("keeps mapping, corrections and independent review distinct", () => {
+it("shows a completed first pass independently of review", () => {
   const stage = (review: string, last = "M") =>
-    extractionRows(`| MC | S | M | M | M | M | ${last} | — | ${review} |`).get("MC")?.short;
-  expect(stage("—", "P")).toBe("In progress");
-  expect(stage("—")).toBe("Mapped");
-  expect(stage("pending")).toBe("Review due");
-  expect(stage("changes")).toBe("Corrections");
-  expect(stage("reviewed")).toBe("Reviewed");
+    extractionRows(`| MC | S | M | M | M | M | ${last} | — | ${review} |`).get("MC")?.mapped;
+  expect(stage("—", "P")).toBe(false);
+  expect(stage("pending")).toBe(true);
+  expect(stage("reviewed")).toBe(true);
+  expect(topicLayers("MC").map(cell => cell.on)).toEqual([true, true, true, true]);
 });

@@ -11,7 +11,7 @@ Follow links back to the evidence. During extraction, stop at Layer 2. If a usef
 
 ## Tracking Further Maths in Project Plan
 
-Open A-Level Further Maths → Four layers. Select a chapter to see the records and gaps. The two option playbooks show their own chapters. This view updates on deployment. Reading and delivery dots continue to track work on tools separately.
+Open A-Level Further Maths → Chapters at a glance. Select a chapter to see the records and gaps. The two option playbooks show their own chapters. Green layer dots indicate textbook and current paper materials, a full first mapping, a linked idea or a linked brief respectively. Review stays in Records and checks. This view updates on deployment. Reading and delivery dots continue to track work on tools separately.
 
 Start the Handoff with the topic, layer, source range and stopping point. At close, link the changed record, list unresolved evidence and name the next check. Update only the relevant records.
 
