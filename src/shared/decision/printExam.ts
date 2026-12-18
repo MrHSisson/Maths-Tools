@@ -119,6 +119,22 @@ const CSS = `
   .xp .ms tr { break-inside: avoid; }
   .xp .ms .fig { margin: 0; }
   .xp .ms .fig.tiny { max-height: 45mm; }
+  /* pagination rules (checked over every generator by src/tests/examPagination.test.ts and scripts/checkExamPagination.mjs):
+     1. a part (its figure, its prompt, its space and its mark) never splits across pages;
+     2. the header, the question number and the stem stay with the figure and the first part: a question never starts a page's last lines;
+     3. (Total n marks) stays with the last part;
+     4. in the mark scheme a part's rows never split, its name never ends a page, the header row repeats, and the total stays with the last part. */
+  .xp .xhead { break-after: avoid; }
+  .xp .xq, .xp .stem p, .xp .cap { break-after: avoid; }
+  .xp .fig { break-inside: avoid; }
+  .xp > .fig { break-after: avoid; }
+  .xp .part:last-of-type { break-after: avoid; }
+  .xp .tot { break-before: avoid; }
+  .xp h3.xn { break-after: avoid; }
+  .xp .ms thead { display: table-header-group; }
+  .xp .ms tbody.pt { break-inside: avoid; }
+  .xp .ms tbody.tt { break-before: avoid; }
+  .xp .ms .pl { break-after: avoid; }
   `;
 
 type PartHtml = { paper: string; scheme: string };
@@ -153,15 +169,16 @@ function questionHtml({ title, subtitle, exam, questionFigure, answerFigures, bl
   // the mark scheme is Exampro's table: Marking instructions | AO | Mark | Typical solution, a row per mark, a row naming each part, the total closing it.
   // The typical solution (the model answer, or the answered picture where the answer is drawn) is one tall cell for the whole part.
   const many = exam.parts.length > 1;
-  const rows = exam.parts.map((p, i) => {
+  const body = exam.parts.map((p, i) => {
     const fig = answerFigures[i];
     const typical = p.onDiagram
       ? (fig ? `<div class="fig tiny">${fig}</div>` : "")
       : `${p.model.map((l) => `<div>${mathHtml(l)}</div>`).join("")}${fig ? `<div class="fig tiny">${fig}</div>` : ""}`;
     const marks = p.scheme.map((m, k) => `<tr class="mk"><td>${mathHtml(m.text)}</td><td class="c">${esc(m.ao ?? defaultAo(m.code))}</td><td class="c">${esc(m.code)}</td>${k === 0 ? `<td rowspan="${p.scheme.length}">${typical}</td>` : ""}</tr>`).join("");
-    return `${many ? `<tr class="pl"><td colspan="4">${esc(p.label)}</td></tr>` : ""}${marks}`;
+    // one tbody a part, so a part is never split across pages and its name never sits alone at the foot of one
+    return `<tbody class="pt">${many ? `<tr class="pl"><td colspan="4">${esc(p.label)}</td></tr>` : ""}${marks}</tbody>`;
   }).join("");
-  const scheme = `<table class="ms"><thead><tr><th>Marking instructions</th><th class="c">AO</th><th class="c">Mark</th><th>Typical solution</th></tr></thead><tbody>${rows}<tr class="tt"><td colspan="4">Total ${exam.totalMarks} mark${exam.totalMarks > 1 ? "s" : ""}</td></tr></tbody></table>`;
+  const scheme = `<table class="ms"><thead><tr><th>Marking instructions</th><th class="c">AO</th><th class="c">Mark</th><th>Typical solution</th></tr></thead>${body}<tbody class="tt"><tr><td colspan="4">Total ${exam.totalMarks} mark${exam.totalMarks > 1 ? "s" : ""}</td></tr></tbody></table>`;
 
   const head = (right: string) => `<div class="xhead"><span>${esc(title)}${subtitle ? ` · ${esc(subtitle)}` : ""}</span><span>${right}</span></div>`;
   const paper = `<div class="paper xp">
