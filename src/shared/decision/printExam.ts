@@ -31,8 +31,6 @@ interface ExamPrintInput {
 const texHtml = (tex: string): string => { try { return katex.renderToString(tex, { throwOnError: false, output: "html" }); } catch { return esc(tex); } };
 /** text with maths between $…$ as HTML: the prose escaped, each formula typeset */
 const mathHtml = (s: string): string => s.split(/(\$[^$]+\$)/g).map((part, i) => (i % 2 === 1 ? texHtml(part.slice(1, -1)) : esc(part))).join("");
-/** the assessment objective printed in the AO column when a mark gives none: a placeholder by the kind of mark (M and B for method and recall, A for accuracy, E and R for explaining), until each generator names its own */
-const defaultAo = (code: string): string => ({ M: "1.1a", B: "1.1a", A: "1.1b", E: "2.4", R: "2.4" } as Record<string, string>)[code[0]] ?? "1.1a";
 
 const CSS = `
   ${FRAME_CSS}
@@ -112,7 +110,7 @@ const CSS = `
   .xp table.ms { width: 100%; border-collapse: collapse; font-size: var(--small); }
   .xp .ms th, .xp .ms td { border: 0.25mm solid #111; padding: 1.6mm 2.2mm; text-align: left; vertical-align: top; }
   .xp .ms th { background: #e5e7eb; font-weight: 700; }
-  .xp .ms th:nth-child(1) { width: 44%; } .xp .ms th:nth-child(2), .xp .ms th:nth-child(3) { width: 9%; }
+  .xp .ms th:nth-child(1) { width: 50%; } .xp .ms th:nth-child(2) { width: 10%; }
   .xp .ms .c { text-align: center; }
   .xp .ms .pl td { background: #f3f4f6; font-weight: 700; }
   .xp .ms .tt td { text-align: right; font-weight: 700; }
@@ -166,7 +164,7 @@ function questionHtml({ title, subtitle, exam, questionFigure, answerFigures, bl
     return `<section class="part">${fig2}<div class="prompt"><b>${esc(p.label)}</b><span>${mathHtml(p.prompt)}</span></div>${space}<div class="pm">(${p.marks})</div></section>`;
   }).join("");
 
-  // the mark scheme is Exampro's table: Marking instructions | AO | Mark | Typical solution, a row per mark, a row naming each part, the total closing it.
+  // the mark scheme is Exampro's table: Marking instructions | Mark | Typical solution, a row per mark, a row naming each part, the total closing it.
   // The typical solution (the model answer, or the answered picture where the answer is drawn) is one tall cell for the whole part.
   const many = exam.parts.length > 1;
   const body = exam.parts.map((p, i) => {
@@ -174,11 +172,11 @@ function questionHtml({ title, subtitle, exam, questionFigure, answerFigures, bl
     const typical = p.onDiagram
       ? (fig ? `<div class="fig tiny">${fig}</div>` : "")
       : `${p.model.map((l) => `<div>${mathHtml(l)}</div>`).join("")}${fig ? `<div class="fig tiny">${fig}</div>` : ""}`;
-    const marks = p.scheme.map((m, k) => `<tr class="mk"><td>${mathHtml(m.text)}</td><td class="c">${esc(m.ao ?? defaultAo(m.code))}</td><td class="c">${esc(m.code)}</td>${k === 0 ? `<td rowspan="${p.scheme.length}">${typical}</td>` : ""}</tr>`).join("");
+    const marks = p.scheme.map((m, k) => `<tr class="mk"><td>${mathHtml(m.text)}</td><td class="c">${esc(m.code)}</td>${k === 0 ? `<td rowspan="${p.scheme.length}">${typical}</td>` : ""}</tr>`).join("");
     // one tbody a part, so a part is never split across pages and its name never sits alone at the foot of one
-    return `<tbody class="pt">${many ? `<tr class="pl"><td colspan="4">${esc(p.label)}</td></tr>` : ""}${marks}</tbody>`;
+    return `<tbody class="pt">${many ? `<tr class="pl"><td colspan="3">${esc(p.label)}</td></tr>` : ""}${marks}</tbody>`;
   }).join("");
-  const scheme = `<table class="ms"><thead><tr><th>Marking instructions</th><th class="c">AO</th><th class="c">Mark</th><th>Typical solution</th></tr></thead>${body}<tbody class="tt"><tr><td colspan="4">Total ${exam.totalMarks} mark${exam.totalMarks > 1 ? "s" : ""}</td></tr></tbody></table>`;
+  const scheme = `<table class="ms"><thead><tr><th>Marking instructions</th><th class="c">Mark</th><th>Typical solution</th></tr></thead>${body}<tbody class="tt"><tr><td colspan="3">Total ${exam.totalMarks} mark${exam.totalMarks > 1 ? "s" : ""}</td></tr></tbody></table>`;
 
   const head = (right: string) => `<div class="xhead"><span>${esc(title)}${subtitle ? ` · ${esc(subtitle)}` : ""}</span><span>${right}</span></div>`;
   const paper = `<div class="paper xp">

@@ -160,7 +160,7 @@ export interface DecisionProblem {
 
 // ── An exam-style question ───────────────────────────────────────────────────
 /** One mark on a mark scheme: B1 independent · M1 method · A1 accuracy · E1 explanation · R1 reasoned argument (a trailing F = follow-through). */
-export interface ExamMark { code: string; text: string; /** the assessment objective printed in the mark scheme table (default by the kind of mark) */ ao?: string }
+export interface ExamMark { code: string; text: string }
 export interface ExamPart {
   label: string; // "(a)", "(b)"
   prompt: string;

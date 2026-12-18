@@ -29,7 +29,7 @@ Resource   { id, label: "Figure 1" | "Table 1" | "Grid 1", kind, draw(state) }  
 Part       { label, lead?: Block[], prompt, marks, uses: ResourceId[], space: AnswerSpace, subParts?: Part[], scheme: MarkRow[], model: Block[], solution?: Step[] }
 Step       { caption, lines: Block[], picture?: { resource: ResourceId, state: step view } }   // today's SolveStep, from the same solver as the skill page
 AnswerSpace  lines(n) | working(n) + answerLine(unit?) | blank(resourceId) | table(template) | gridpaper(axes) | choice({ options, as: "tick" | "circle" }) | none
-MarkRow    { code: "B1" | "B1F" | "E1F" …, ao: "1.1a", text, note?: "Condone missing units" | "PI" | "CAO" | "FT their …", typical?: Block[] }   // the Exampro columns: Marking instructions, AO, Mark, Typical solution
+MarkRow    { code: "B1" | "B1F" | "E1F" …, text, note?: "Condone missing units" | "PI" | "CAO" | "FT their …", typical?: Block[] }   // the Exampro columns without AO: Marking instructions, Mark, Typical solution
 ```
 
 - A resource's three states replace the per-role blank-network logic: "potentials and augmentation share one network" is two parts pointing at one blank resource.
@@ -43,7 +43,7 @@ Questions print alike; the answers differ by kind (Harry, 2026-12-17).
 | Output | Skill question (no parts, no marks) | Exam question (parts, marks) |
 |---|---|---|
 | Question | prompt, picture, working space; several per sheet | stem, resources given, parts with their answer space and marks; one per paper |
-| Answers | **Worked solutions**: the short answer, then the step-by-step working (a sentence, the tableau or picture with the pivot / theta / row operations, as the Simplex skill print does today) | **Mark scheme in the Exampro layout**: a table per question, Marking instructions / AO / Mark / Typical solution, a row per mark, part rows (a), (b), the answered picture in the Typical solution cell where the answer is drawn, notes (PI, FT, condone) italic in the instruction, `Total n marks` closing the table. **Plus optional worked solutions**: the same working as the skill question, added under each part's marks when the teacher turns it on |
+| Answers | **Worked solutions**: the short answer, then the step-by-step working (a sentence, the tableau or picture with the pivot / theta / row operations, as the Simplex skill print does today) | **Mark scheme in the Exampro layout**: a table per question, Marking instructions / Mark / Typical solution, a row per mark, part rows (a), (b), the answered picture in the Typical solution cell where the answer is drawn, notes (PI, FT, condone) italic in the instruction, `Total n marks` closing the table. **Plus optional worked solutions**: the same working as the skill question, added under each part's marks when the teacher turns it on |
 
 So there is one worked-solution block, written once and used by both kinds. It comes from `working` (today's `SolveStep[]`, the same solver as the Studio "Show the working"), drawn as in `skillPrint.working`: key steps by default (the existing fold, `condense`), every step on request, each step kept whole on a page (the skill print today leaves a stray last sentence alone on a page). Only the arrow-chain "canvas" idea was dropped as messy (Harry, 2026-12-17).
 
@@ -96,3 +96,5 @@ Corrected 2026-12-18: an earlier version of this section said to keep the curren
 The three-page mock-up (`specs/mockups/exam-paper-mockup.html`: question paper pages 1 and 2, then the mark scheme as an Exampro table) is "exactly the sort of fantastic styling and layout we want". Open it in a browser to see it. One change from it: **no boxes round the question numbers** (a plain bold `1.` hung in the left margin; the mock-up file has them removed).
 
 Also agreed: **the live (on-screen) exam mode may move its marking to the same table**, Marking instructions / AO / Mark / Typical solution, not only the printed mark scheme. So the table is one component used by the printed mark scheme and the Studio exam page's "Reveal answer" / marks view.
+
+**Decision 2026-12-18 (Harry): no AO column.** The mark scheme table is Marking instructions / Mark / Typical solution.
