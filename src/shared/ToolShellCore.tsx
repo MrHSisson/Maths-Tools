@@ -4,7 +4,7 @@ import { RefreshCw, Eye, Home, Menu, X, ChevronLeft, MoreHorizontal, ListOrdered
 import { SubToolMenu } from "./components/SubToolMenu";
 import { homeTarget } from "./homeTarget";
 import type { DifficultyLevel, AnyQuestion, WorkingStep, ToolConfig, InfoSection, PrintMode, QOSnapshot, ToolShellDefaults } from "./types";
-import { PAGE_BG, getQuestionBg, getStepBg } from "./colors";
+import { PAGE_BG, LV_LABELS, getQuestionBg, getStepBg } from "./colors";
 import { commonPrompt, withoutPrompt } from "./prompts";
 import { normalizeMultiSelect, resolveMultiSelectValues, makeUniqueQ } from "./helpers";
 import { loadKaTeX } from "./katex";
@@ -1027,14 +1027,20 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   // Whiteboard and Worked Example: one compact header card, as in the Studio and Decision tools: Home, the tool and its question type, the modes, then the level, Question Options and the pin.
   // The question card below it keeps its natural height, so nothing scrolls or is covered by the floating actions.
   const headerCard = (
-    <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-slate-300 bg-white px-5 py-3 shadow-card [&_button]:whitespace-nowrap">
+    <div className="tsh-hdr mb-5 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-slate-300 bg-white px-5 py-3 shadow-card [&_button]:whitespace-nowrap">
       <div className="mr-1">{homeBtn}</div>
       {toolKeys.length > 1
         ? <SubToolMenu items={toolKeys.map(k => ({ key: k, name: config.tools[k].name, purpose: config.tools[k].purpose }))} current={currentTool} onPick={selectTool} />
         : <h1 className="truncate text-base font-semibold tracking-tight text-slate-900">{config.pageTitle}</h1>}
       <SubToolMenu label="Mode" items={modeKeys.map(m => ({ key: m, name: modeName(m) }))} current={mode} onPick={k => pickMode(k as typeof modeKeys[number])} />
       <div className="ml-auto flex items-center gap-3 [&_.qo-label]:hidden [&_.qo-icon]:block [&_.qo-pill]:h-9 [&_.qo-pill]:px-3 [&_.qo-pill]:py-0 [&_.qo-pill]:rounded-full [&_[aria-label^='Save']]:h-9 [&_[aria-label='Saved questions']]:h-9">
-        {showLevelToggle && <div className="flex items-center gap-1.5"><DifficultyToggle compact value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />{levelInfoBtn}</div>}
+        {showLevelToggle && (
+          <>
+            <div className="tsh-lv-full flex items-center gap-1.5"><DifficultyToggle compact value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />{levelInfoBtn}</div>
+            {/* a narrower header folds the three levels into one dropdown, so the row stays on one line */}
+            <div className="tsh-lv-compact items-center gap-1.5"><SubToolMenu label="Level" align="right" narrow items={toolLevels.map(l => ({ key: l, name: LV_LABELS[l] }))} current={difficulty} onPick={k => setDifficultyGuarded(k as DifficultyLevel)} />{levelInfoBtn}</div>
+          </>
+        )}
         {qoEl()}
         <PinButton keeper={keeperOn} />
         {renderMenu(false, true)}
@@ -1087,7 +1093,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
             </div>
           )}
           {mode !== "worksheet" && mode !== "teach" && mode !== "depth" && (
-            <div className="rounded-3xl bg-white shadow-lift ring-1 ring-slate-300 overflow-hidden">
+            <div className="rounded-3xl bg-white shadow-lift ring-1 ring-slate-300 overflow-hidden" style={{ minHeight: "calc(100dvh - 12.5rem)" }}>
               {renderControlBar()}
               <div>
                 {mode === "whiteboard" && renderWhiteboard()}

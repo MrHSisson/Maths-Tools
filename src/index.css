@@ -62,3 +62,10 @@ html.restyle button.bg-blue-900.rounded-xl { border-radius: 9999px; }
 html.restyle .qo-pill { border-radius: 9999px; }
 html.restyle .ts-q { background-color: #fff !important; border: 0; border-radius: 1rem; box-shadow: 0 0 0 1px #e2e8f0, 0 1px 2px rgba(15,23,42,.06); }
 html.restyle .ts-work { background-color: #f8fafc !important; background-image: radial-gradient(#e2e8f0 1.5px, transparent 1.5px); background-size: 22px 22px; border: 0; border-radius: 1rem; box-shadow: 0 0 0 1px #e2e8f0; }
+/* the restyled ToolShell header: one row at every width. Above 1000px the three levels sit in the row; narrower, they fold into one dropdown */
+html.restyle .tsh-hdr { container-type: inline-size; }
+html.restyle .tsh-hdr .tsh-lv-compact { display: none; }
+@container (max-width: 1000px) {
+  html.restyle .tsh-hdr .tsh-lv-full { display: none; }
+  html.restyle .tsh-hdr .tsh-lv-compact { display: flex; }
+}
