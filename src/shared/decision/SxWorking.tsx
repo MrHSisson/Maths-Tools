@@ -197,7 +197,7 @@ export function SxPrintWorking({ steps }: { steps: SolveStep[] }) {
         const added = v ? v.blocks.slice(v.blocks.length - (v.fresh ?? 0)) : [];
         return (
           <div key={i} style={{ breakInside: "avoid" }}>
-            <div style={{ fontSize: "0.9em", color: GIVEN, lineHeight: 1.4, marginBottom: 2 }}><Prose text={st.caption} /></div>
+            <div style={{ fontSize: "0.9em", color: INK, lineHeight: 1.4, marginBottom: 2 }}><Prose text={st.caption} /></div>
             <div style={{ display: "flex", flexDirection: "column", gap: "0.4em", alignItems: "flex-start", color: INK }}>{added.map((b, j) => <div key={j} style={b.k === "tab" ? { alignSelf: "stretch", display: "flex", justifyContent: "center" } : undefined}><Block b={b} fresh={false} hang /></div>)}</div>
           </div>
         );

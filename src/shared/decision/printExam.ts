@@ -2,7 +2,7 @@ import { splitQuestion, splitRelation } from "./QuestionText";
 import katex from "katex";
 import katexCss from "katex/dist/katex.min.css?inline";   // the stylesheet is part of the page and its fonts come from the site itself: a printed paper needs no connection
 import type { ExamData } from "./types";
-import { FRAME_CSS, esc, frameHeader } from "./printFrame";
+import { FRAME_CSS, esc } from "./printFrame";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Print an exam-style question as a PDF (the browser's print dialog → Save as PDF). Two sheets:
@@ -86,7 +86,7 @@ const CSS = `
   body > .markscheme:first-child { break-before: auto; }
   /* ── the exam paper and its mark scheme: Exampro's layout (specs/mockups/exam-paper-mockup.html) ──
      One family; four sizes: body, small (marks, table), label (header, footer), number. Maths is sized to the text. */
-  @page xp { size: A4; margin: 20mm 22mm 22mm; @bottom-left { content: "Maths Tools · exam-style question"; font: 8.5pt Arial, Helvetica, sans-serif; color: #6b7280; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8.5pt Arial, Helvetica, sans-serif; color: #6b7280; } }
+  @page xp { size: A4; margin: 20mm 22mm 22mm; @bottom-left { content: "Maths Tools"; font: 8.5pt Arial, Helvetica, sans-serif; color: #6b7280; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8.5pt Arial, Helvetica, sans-serif; color: #6b7280; } }
   .xp { page: xp; --body: 10.5pt; --small: 9.5pt; --label: 8.5pt; --num: 13pt; --col: 11mm; --soft: #6b7280; font-family: Arial, Helvetica, "Liberation Sans", sans-serif; font-size: var(--body); line-height: 1.45; color: #111; }
   .xp .katex { font-size: 1.1em; }
   .xp .xhead { display: flex; justify-content: space-between; gap: 6mm; font-size: var(--label); color: var(--soft); margin: 0 0 9mm; }
@@ -117,6 +117,17 @@ const CSS = `
   .xp .ms tr { break-inside: avoid; }
   .xp .ms .fig { margin: 0; }
   .xp .ms .fig.tiny { max-height: 45mm; }
+  /* practice worksheets and their answers: the same page, type and indent as an exam question */
+  .xp .skillq { grid-template-columns: var(--col) 1fr; margin-bottom: 7mm; }
+  .xp .skillq .n { font-size: var(--num); font-weight: 700; line-height: 1.2; }
+  .xp .skillq .intro { font-weight: 400; margin: 0; }
+  .xp .skillq .box { border: none; border-radius: 0; }
+  .xp .skillq .box.lines, .xp .skillq .box.grid, .xp .skillq .box.dots { border: none; }
+  .xp .skillq .skillfig { font-size: var(--body); justify-content: flex-start; }
+  .xp .answers { column-gap: 12mm; }
+  .xp .answers .a { grid-template-columns: var(--col) 1fr; margin-bottom: 4mm; }
+  .xp .answers .a b { color: #111; font-weight: 700; }
+  .xp .answers .working { font-size: var(--small); margin-top: 2mm; }
   /* pagination rules (checked over every generator by src/tests/examPagination.test.ts and scripts/checkExamPagination.mjs):
      1. a part (its figure, its prompt, its space and its mark) never splits across pages;
      2. the header, the question number and the stem stay with the figure and the first part: a question never starts a page's last lines;
@@ -134,6 +145,10 @@ const CSS = `
   .xp .ms tbody.tt { break-before: avoid; }
   .xp .ms .pl { break-after: avoid; }
   `;
+
+/** the quiet one-line header of an exam question or a practice worksheet: the tool and what it is on the left, Name and Date (or what the page is) on the right */
+const xhead = (title: string, subtitle: string | undefined, right: string): string => `<div class="xhead"><span>${esc(title)}${subtitle ? ` · ${esc(subtitle)}` : ""}</span><span>${right}</span></div>`;
+const WHO = "Name ______________________ &nbsp; Date __________";
 
 type PartHtml = { paper: string; scheme: string };
 
@@ -178,9 +193,9 @@ function questionHtml({ title, subtitle, exam, questionFigure, answerFigures, bl
   }).join("");
   const scheme = `<table class="ms"><thead><tr><th>Marking instructions</th><th class="c">Mark</th><th>Typical solution</th></tr></thead>${body}<tbody class="tt"><tr><td colspan="3">Total ${exam.totalMarks} mark${exam.totalMarks > 1 ? "s" : ""}</td></tr></tbody></table>`;
 
-  const head = (right: string) => `<div class="xhead"><span>${esc(title)}${subtitle ? ` · ${esc(subtitle)}` : ""}</span><span>${right}</span></div>`;
+  const head = (right: string) => xhead(title, subtitle, right);
   const paper = `<div class="paper xp">
-    ${head("Name ______________________ &nbsp; Date __________")}
+    ${head(WHO)}
     <div class="xq"><span class="n">${n}.</span><div class="stem">${exam.intro.split("\n").map((ln) => `<p${ln.startsWith("$") ? ' class="disp"' : ""}>${mathHtml(ln)}</p>`).join("")}</div></div>
     ${questionFigure ? `${exam.parts.some((x) => x.figure) ? `<div class="cap">Figure 1</div>` : ""}<div class="fig">${questionFigure}</div>` : workingBox ? `<div class="workbox"><span>Working</span></div>` : ""}
     ${parts}
@@ -243,16 +258,13 @@ function skillParts(title: string, subtitle: string | undefined, questions: Skil
     const size = layout.space === "s" || layout.space === "m" || layout.space === "l" ? layout.space : q.space ?? "m";
     return `<div class="box ${size}${layout.space === "lines" ? " lines" : layout.space === "grid" ? " grid" : layout.space === "dots" ? " dots" : ""}"></div>`;
   };
-  const count = `${questions.length} question${questions.length === 1 ? "" : "s"}`;
   return {
-    paper: `<div class="paper">
-    ${frameHeader(title, subtitle)}
-    <div class="meta">${count}</div>
+    paper: `<div class="paper xp">
+    ${xhead(title, subtitle, WHO)}
     ${layout.fill ? questions.map((q, i) => `<section class="skillq fill ${layout.space === "grid" ? "grid" : layout.space === "lines" ? "lines" : layout.space === "none" ? "" : "dots"}"><div class="qcard"><div class="n">${i + 1}.</div><div class="words">${questionWordsHtml(q.prompt)}</div>${q.figure ? `<div class="skillfig">${q.figure}</div>` : ""}</div></section>`).join("\n") : questions.map((q, i) => `<section class="skillq${layout.perPage ? " single" : ""}"><div class="n">${i + 1}.</div><div class="intro" style="margin:0">${mathHtml(q.prompt)}</div>${q.figure ? `<div class="skillfig">${q.figure}</div>` : ""}${area(q)}</section>`).join("\n")}
   </div>`,
-    answers: `<div class="markscheme">
-    ${frameHeader(title, subtitle, { tag: "answers", who: false })}
-    <div class="meta">${count}</div>
+    answers: `<div class="markscheme xp">
+    ${xhead(title, subtitle, questions.some((q) => q.working) ? "Worked solutions" : "Answers")}
     <div class="answers${questions.some((q) => q.working) ? " wide" : ""}${layout.fill ? " perpage" : ""}">${questions.map((q, i) => `<div class="a"><b>${i + 1}.</b><div>${mathHtml(q.answer)}${q.working ? `<div class="working">${q.working}</div>` : ""}</div></div>`).join("\n")}</div>
   </div>`,
   };
