@@ -1022,13 +1022,13 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   // Whiteboard and Worked Example: one compact header card, as in the Studio and Decision tools: Home, the tool and its question type, the modes, then the level, Question Options and the pin.
   // The question card below it keeps its natural height, so nothing scrolls or is covered by the floating actions.
   const headerCard = (
-    <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-slate-300 bg-white px-4 py-2 shadow-card [&_button]:whitespace-nowrap">
-      {homeBtn}
+    <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-slate-300 bg-white px-5 py-3 shadow-card [&_button]:whitespace-nowrap">
+      <div className="mr-1">{homeBtn}</div>
       {toolKeys.length > 1
         ? <SubToolMenu items={toolKeys.map(k => ({ key: k, name: config.tools[k].name, purpose: config.tools[k].purpose }))} current={currentTool} onPick={selectTool} />
         : <h1 className="truncate text-base font-semibold tracking-tight text-slate-900">{config.pageTitle}</h1>}
       <SubToolMenu label="Mode" items={modeKeys.map(m => ({ key: m, name: modeName(m) }))} current={mode} onPick={k => pickMode(k as typeof modeKeys[number])} />
-      <div className="ml-auto flex items-center gap-2 [&_.qo-label]:hidden [&_.qo-icon]:block [&_.qo-pill]:h-9 [&_.qo-pill]:px-3 [&_.qo-pill]:py-0 [&_.qo-pill]:rounded-full [&_[aria-label^='Save']]:h-9 [&_[aria-label='Saved questions']]:h-9">
+      <div className="ml-auto flex items-center gap-3 [&_.qo-label]:hidden [&_.qo-icon]:block [&_.qo-pill]:h-9 [&_.qo-pill]:px-3 [&_.qo-pill]:py-0 [&_.qo-pill]:rounded-full [&_[aria-label^='Save']]:h-9 [&_[aria-label='Saved questions']]:h-9">
         {showLevelToggle && <div className="flex items-center gap-1.5"><DifficultyToggle compact value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />{levelInfoBtn}</div>}
         {qoEl()}
         <PinButton keeper={keeperOn} />
@@ -1042,7 +1042,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
       {inLessonDeck && renderNavBar(false)}
       {infoModal}{levelInfoDialog}
       {openSkillId && <SkillOverlay skillId={openSkillId} onClose={() => setOpenSkillId(null)} />}
-      <div className={`${inLessonDeck ? "min-h-screen px-8 pt-3 pb-4" : "min-h-screen px-8 pt-5 pb-20"} bg-gradient-to-b from-slate-100 to-slate-200`}>
+      <div className={`${inLessonDeck ? "min-h-screen px-8 pt-3 pb-4" : "min-h-screen px-8 pt-6 pb-24"} bg-gradient-to-b from-slate-100 to-slate-200`}>
         <div className={inLessonDeck ? "mx-auto" : "max-w-6xl mx-auto"}>
           {!inLessonDeck && (mode === "whiteboard" || mode === "single" ? headerCard : <div className="mb-3">{topRow}</div>)}
 
