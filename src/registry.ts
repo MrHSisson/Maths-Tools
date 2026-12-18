@@ -36,6 +36,7 @@ interface ToolMeta {
 }
 
 interface CategoryMeta {
+  hideOnMobile?: boolean;
   name: string;
   /** Top-level subject the landing page groups this category under.
    *  Defaults to "GCSE Maths" when omitted. Set "A-Level" for A-Level strands (Pure, Decision); "Classroom" for the Classroom tab (the Visualiser, classroom sandboxes and the Workshop pages). */
@@ -113,12 +114,11 @@ export const CATEGORIES: CategoryMeta[] = [
   },
   {
     name: 'Interactive Tools',
+    hideOnMobile: true,
     tools: [
       { group: 'Sandboxes & explorers', id: 'algebra-tiles', path: '/algebra-tiles', name: 'Algebra Tiles', description: 'Interactive sandbox for dragging and manipulating algebra tiles', load: () => import('./tools/Interactive/AlgebraTiles') },
       { group: 'Sandboxes & explorers', id: 'negative-counters', path: '/negative-counters', name: 'Negative Counters', description: 'Interactive sandbox for positive and negative counters — build numbers, make zero pairs, add and subtract directed numbers', load: () => import('./tools/Interactive/NegativeCounters') },
       { group: 'Sandboxes & explorers', id: 'parallel-lines-explorer', path: '/parallel-lines-explorer', name: 'Parallel Lines Explorer', description: 'Interactive canvas for exploring angles formed when a transversal crosses parallel lines — drag, reveal, and explore', load: () => import('./tools/Interactive/ParallelLinesInteractive') },
-      { group: 'Sandboxes & explorers', id: 'unit-circle', path: '/unit-circle', name: 'Unit Circle', description: 'A unit circle joined to the sin, cos and tan graphs, in degrees and radians, with exact values marked on the circle', load: () => import('./tools/Interactive/UnitCircle') },
-      { group: 'Sandboxes & explorers', id: 'p-value', path: '/p-value', name: 'P-Value Grapher', description: 'A tool to generate P-Values from Binomial Distributions', load: () => import('./tools/Interactive/p-value') },
       { group: 'Games', id: 'maths-words-bingo', path: '/maths-words-bingo', name: 'Maths Words Bingo', description: 'Class bingo where the clues are definitions, symbols and pictures instead of the words themselves, plus unit topic sets (number key words, answers with a hint, times tables, collecting like terms)', load: () => import('./tools/Interactive/WordsBingo') },
       { group: 'Games', id: 'maths-words-hangman', path: '/maths-words-hangman', name: 'Maths Words Hangman', description: 'Hangman with maths clues: work out the hidden word from a definition, symbol or picture before the balloons pop', enabled: false, load: () => import('./tools/Interactive/WordsHangman') },
       { group: 'Games', id: 'maths-words-pairs', path: '/maths-words-pairs', name: 'Maths Words Pairs', description: 'A memory game: match each maths word to its definition, symbol or picture', enabled: false, load: () => import('./tools/Interactive/WordsPairs') },
@@ -131,8 +131,16 @@ export const CATEGORIES: CategoryMeta[] = [
     tools: [
       { id: 'factor-theorem', path: '/factor-theorem', name: 'Factor Theorem', description: 'Factorise and solve polynomials using the factor theorem — Year 12 (x − c) and Year 13 (ax − b)', load: () => import('./tools/Algebra/FactorTheorem') },
       { id: 'solving-trig-equations', path: '/solving-trig-equations', name: 'Solving Trig Equations', description: 'Solve sin, cos and tan equations in a given range, in degrees or radians, with a graph that builds up the solutions step by step', load: () => import('./tools/Algebra/SolvingTrigEquations') },
+      { id: 'unit-circle', path: '/unit-circle', name: 'Unit Circle', description: 'A unit circle joined to the sin, cos and tan graphs, in degrees and radians, with exact values marked on the circle', load: () => import('./tools/Interactive/UnitCircle') },
       { id: 'partial-fractions', path: '/partial-fractions', name: 'Partial Fractions', description: 'Split a fraction p(x)/q(x) into two or three partial fractions, including repeated factors and dividing first when the numerator is too big', load: () => import('./tools/Algebra/PartialFractions') },
       { id: 'binomial-expansion', path: '/binomial-expansion', name: 'Binomial Expansion', description: 'Expand (a + bx)ⁿ for negative and fractional n, expand fractions (with and without partial fractions), state and overlap ranges of validity, find unknown constants and approximate', load: () => import('./tools/Algebra/BinomialExpansion') },
+    ],
+  },
+  {
+    name: 'Statistics',
+    subject: 'A-Level',
+    tools: [
+      { id: 'p-value', path: '/p-value', name: 'P-Value Grapher', description: 'A tool to generate P-Values from Binomial Distributions', load: () => import('./tools/Interactive/p-value') },
     ],
   },
   {
@@ -165,6 +173,7 @@ export const CATEGORIES: CategoryMeta[] = [
   },
   {
     name: 'A-Level Games',
+    hideOnMobile: true,
     subject: 'A-Level',
     tools: [
       { id: 'a-level-bingo', path: '/a-level-bingo', name: 'A-Level Bingo', description: 'Class bingo for A-level revision: the board of 25 answers pools from any of the three decks (AS Pure, A2 Pure, Statistics and Mechanics) and either level; students pick 9, you ask the questions, and Check bingo verifies a claim', enabled: true, load: () => import('./tools/Interactive/ALevelBingo') },

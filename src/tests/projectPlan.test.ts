@@ -278,3 +278,16 @@ it("keeps saved work attached when a playbook is renamed", () => {
   expect(plan.nodes.find(node => node.id === id)?.title).toBe("Representations");
   expect(plan.nodes).toContainEqual(task);
 });
+
+it("moves the two explorers to A-Level while retaining their tasks and custom filing", () => {
+  const circle = makeNode("unit-circle", "section:Interactive Tools", "Unit Circle", "branch");
+  const grapher = makeNode("p-value", "section:Interactive Tools", "P-Value Grapher", "branch");
+  const task = makeNode("check-circle", circle.id, "Check", "task");
+  const plan = withCatalogue({ ...emptyPlan, nodes: [circle, grapher, task] });
+  expect(plan.nodes.find(n => n.id === circle.id)?.parent).toBe("section:Pure Mathematics");
+  expect(plan.nodes.find(n => n.id === grapher.id)?.parent).toBe("section:Statistics");
+  expect(plan.nodes).toContainEqual(task);
+  expect(withCatalogue(plan)).toEqual(plan);
+  const custom = { ...circle, parent: "section:Algebra" };
+  expect(withCatalogue({ ...emptyPlan, nodes: [custom] }).nodes).toContainEqual(custom);
+});

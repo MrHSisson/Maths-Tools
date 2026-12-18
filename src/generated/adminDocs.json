@@ -3243,18 +3243,6 @@
     }
    ]
   },
-  "unit-circle": {
-   "changes": [
-    {
-     "date": "2026-11-18",
-     "title": "Unit Circle: symmetry and periodicity worksheet"
-    },
-    {
-     "date": "2026-11-17",
-     "title": "Unit Circle sandbox"
-    }
-   ]
-  },
   "maths-words-bingo": {
    "changes": [
     {
@@ -3348,6 +3336,18 @@
     {
      "date": "2026-11-17",
      "title": "Solving Trig Equations (A-level) and the grapher's angle axis"
+    }
+   ]
+  },
+  "unit-circle": {
+   "changes": [
+    {
+     "date": "2026-11-18",
+     "title": "Unit Circle: symmetry and periodicity worksheet"
+    },
+    {
+     "date": "2026-11-17",
+     "title": "Unit Circle sandbox"
     }
    ]
   },

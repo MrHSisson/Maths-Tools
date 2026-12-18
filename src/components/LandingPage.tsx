@@ -173,6 +173,7 @@ const CATEGORY_THEMES: Record<string, { gradient: string; theme: CategoryTheme }
     },
   },
 };
+CATEGORY_THEMES.Statistics = CATEGORY_THEMES['Probability & Statistics'];
 // The Workshop strand (internal pages, shown only in Developing-tools mode) wears the Classroom colours.
 CATEGORY_THEMES.Workshop = CATEGORY_THEMES.Classroom;
 // Further Mechanics (A-Level, Developing-tools mode) wears the Pure Mathematics colours.
@@ -183,6 +184,7 @@ const inBand = (c: { subject: string }, band: string) => c.subject === band;
 
 const categories = CATEGORIES.map((category) => ({
   name: category.name,
+  hideOnMobile: category.hideOnMobile,
   subject: category.subject ?? 'GCSE Maths',
   tools: category.tools,
   ...(CATEGORY_THEMES[category.name] ?? DEFAULT_THEME),
@@ -285,8 +287,8 @@ export default function LandingPage(): JSX.Element {
     return sections;
   };
 
-  const totalShown = categories
-    .filter((c) => inBand(c, subjectFilter))
+  const subjectCats = categories.filter(c => inBand(c, subjectFilter) && !(phone && c.hideOnMobile));
+  const totalShown = subjectCats
     .reduce((acc, c) => acc + visibleIn(c.tools).length, 0);
 
   return (
@@ -464,10 +466,8 @@ export default function LandingPage(): JSX.Element {
           <p className="text-center text-slate-500 py-12">No tools match “{query.trim()}”.</p>
         )}
         {SUBJECTS.filter((s) => subjectFilter === s).map((s) => {
-          const subjectCats = categories.filter((c) => inBand(c, s));
           if (!subjectCats.length) return null;
-          const subjectCount = subjectCats.reduce((acc, c) => acc + visibleIn(c.tools).length, 0);
-          if (q && subjectCount === 0) return null;
+          if (q && totalShown === 0) return null;
 
           return (
             <div key={s} className="mt-8 mb-8">
