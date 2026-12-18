@@ -29,7 +29,7 @@ Resource   { id, label: "Figure 1" | "Table 1" | "Grid 1", kind, draw(state) }  
 Part       { label, lead?: Block[], prompt, marks, uses: ResourceId[], space: AnswerSpace, subParts?: Part[], scheme: MarkRow[], model: Block[], solution?: Step[] }
 Step       { caption, lines: Block[], picture?: { resource: ResourceId, state: step view } }   // today's SolveStep, from the same solver as the skill page
 AnswerSpace  lines(n) | working(n) + answerLine(unit?) | blank(resourceId) | table(template) | gridpaper(axes) | choice({ options, as: "tick" | "circle" }) | none
-MarkRow    { code: "B1" | "B1F" | "E1F" …, text }     // as today: a chip and one plain sentence (units, follow-through and what is condoned are said in the sentence); no AO column, no typical-solution column
+MarkRow    { code: "B1" | "B1F" | "E1F" …, ao: "1.1a", text, note?: "Condone missing units" | "PI" | "CAO" | "FT their …", typical?: Block[] }   // the Exampro columns: Marking instructions, AO, Mark, Typical solution
 ```
 
 - A resource's three states replace the per-role blank-network logic: "potentials and augmentation share one network" is two parts pointing at one blank resource.
@@ -43,9 +43,9 @@ Questions print alike; the answers differ by kind (Harry, 2026-12-17).
 | Output | Skill question (no parts, no marks) | Exam question (parts, marks) |
 |---|---|---|
 | Question | prompt, picture, working space; several per sheet | stem, resources given, parts with their answer space and marks; one per paper |
-| Answers | **Worked solutions**: the short answer, then the step-by-step working (a sentence, the tableau or picture with the pivot / theta / row operations, as the Simplex skill print does today) | **Mark scheme** (the current answer card, kept as it is): prompt with marks, the model answer in bold, a chip and one plain sentence per mark, the answered picture where the answer is drawn. **Plus optional worked solutions**: the same working as the skill question, added under each part's marks when the teacher turns it on |
+| Answers | **Worked solutions**: the short answer, then the step-by-step working (a sentence, the tableau or picture with the pivot / theta / row operations, as the Simplex skill print does today) | **Mark scheme in the Exampro layout**: a table per question, Marking instructions / AO / Mark / Typical solution, a row per mark, part rows (a), (b), the answered picture in the Typical solution cell where the answer is drawn, notes (PI, FT, condone) italic in the instruction, `Total n marks` closing the table. **Plus optional worked solutions**: the same working as the skill question, added under each part's marks when the teacher turns it on |
 
-So there is one worked-solution block, written once and used by both kinds. It comes from `working` (today's `SolveStep[]`, the same solver as the Studio "Show the working"), drawn as in `skillPrint.working`: key steps by default (the existing fold, `condense`), every step on request, each step kept whole on a page (the skill print today leaves a stray last sentence alone on a page). The earlier arrow-chain "canvas" idea and the Exampro AO / typical-solution table were dropped as messy.
+So there is one worked-solution block, written once and used by both kinds. It comes from `working` (today's `SolveStep[]`, the same solver as the Studio "Show the working"), drawn as in `skillPrint.working`: key steps by default (the existing fold, `condense`), every step on request, each step kept whole on a page (the skill print today leaves a stray last sentence alone on a page). Only the arrow-chain "canvas" idea was dropped as messy (Harry, 2026-12-17).
 
 The data already exists: each exam part carries `working` from the same solver as its skill page. Exam print does not use it today; skill sheets such as Simplex and Graphical do (`skillPrint.working`). Page length is the risk (many steps with pictures), hence key steps by default and a pagination test.
 
@@ -83,6 +83,10 @@ Lines per part from marks, more for "Fully justify" and command words (explain, 
 - A real page with its lines, to set spacing and the answer line.
 - Do printed papers need a cover or formula sheet? Not assumed.
 
-## Decision 2026-12-17 (Harry): keep the current answer card
+## Decision 2026-12-17 (Harry): Exampro look throughout, mark scheme as an Exampro table
 
-The current mark scheme print (`printExam.ts`) is the standard: prompt and marks, the model answer in bold, then a coloured chip and one plain sentence per mark. The Exampro-style table (AO, mark, typical solution columns) and the arrow-chain working canvas drawn in the mock-up were judged messy. So: no AO or typical-solution columns on the model, and worked solutions are added to this card, not drawn as a separate layout. The worked-solution block is shared with the skill print (see the table above). The current paper print already gives ruled answer lines (`lines(min(9, 2 + 2 x marks))`); the new answer spaces (working then answer line, choice, blank resource) extend that.
+Corrected 2026-12-18: an earlier version of this section said to keep the current chip-and-sentence answer card and called the Exampro table "messy". That was a mistake of mine: Harry's "messy" was about the arrow-chain working canvas, and he had approved the Exampro-style paper and mark-scheme mock-ups ("incredible"). The standard is therefore:
+
+- **Question paper and mark scheme follow the Exampro layout** (see Evidence). The mark scheme is the table: Marking instructions, AO, Mark, Typical solution. The coloured chips and the one-sentence card are retired for exam questions.
+- **Typography copies Exampro's discipline** (measured from the paper): one sans family; four sizes only (body, bold marks, hung question number, small header and footer); plain `1.` with no box; plain `(a)` labels; marks as `(n)` closing each part; `(Total n marks)` flush right; unframed figures and tables; one shared left indent; maths sized to the text.
+- **Worked solutions** (optional on exam questions, the answer on skill questions) use the same type scale and sit after the mark scheme, not inside its table; the arrow-chain canvas is not used.
