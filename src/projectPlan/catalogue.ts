@@ -109,15 +109,27 @@ const overviews = new Map([
   ["work-done", "Help students see how forces do work and explain each step of their calculations."],
 ]);
 
+const subjectByRoot = new Map<string, string>();
+
+export function structureSections(roots: PlanNode[]) {
+  const groups = new Map<string, PlanNode[]>();
+  for (const subject of subjectByRoot.values()) groups.set(subject, []);
+  groups.set("Other areas", []);
+  for (const node of roots) groups.get(subjectByRoot.get(node.id) ?? "Other areas")!.push(node);
+  return [...groups].filter(([, nodes]) => nodes.length > 0);
+}
+
 const catalogueNodes = CATEGORIES.flatMap(category => {
   const group = makeNode(`section:${category.name}`, null, category.name, "branch");
   const tools = category.tools.map(tool => makeNode(tool.id, tool.hub ?? group.id, tool.name, "branch", overviews.get(tool.id) ?? tool.description));
   // Categories already represented by their hub can use the hub directly in the map.
   const onlyHub = tools.filter(node => node.parent === group.id);
   if (onlyHub.length === 1 && hubs.has(onlyHub[0].id)) {
+    subjectByRoot.set(onlyHub[0].id, category.subject ?? "GCSE Maths");
     onlyHub[0].parent = null;
     return tools;
   }
+  subjectByRoot.set(group.id, category.subject ?? "GCSE Maths");
   return [group, ...tools];
 });
 

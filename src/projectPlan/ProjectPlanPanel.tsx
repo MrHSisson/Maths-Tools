@@ -2,7 +2,7 @@ import { FurtherMathsProgress, layerLabels, topicLayers } from "./FurtherMathsPr
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Check, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Search, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { cardDots, chapterDeliverableIds, hubTitles, playbookParents, studioRows, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
+import { structureSections, cardDots, chapterDeliverableIds, hubTitles, playbookParents, studioRows, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan, type TaskList } from "../../api/_projectPlan";
 import { useProjectPlan } from "./useProjectPlan";
 import { FEATURES, TOOLS } from "../admin/facts";
@@ -206,8 +206,8 @@ interface PlaybookDoc { id: string; title: string; stage?: string; updated: stri
 const playbookDocs = docs.playbooks as unknown as PlaybookDoc[];
 
 const playbookStages = [
-  { key: "established", label: "Established", note: "settled and in use" },
   { key: "developing", label: "Developing", note: "being built, rules may still move" },
+  { key: "established", label: "Established", note: "settled and in use" },
   { key: "conceptual", label: "Conceptual", note: "an idea, not started" },
 ];
 
@@ -223,11 +223,10 @@ function playbookOpenCount(index: PlanIndex, book: PlaybookDoc): number {
 }
 
 /** The parts of an umbrella playbook in the list: a fold that opens to show them, each a row of its own. */
-function PlaybookPartsList({ parts, row }: { parts: PlaybookDoc[]; row: (book: PlaybookDoc, part?: boolean) => ReactNode }) {
-  const [open, setOpen] = useState(true);
+function PlaybookPartsList({ parts, row, open, toggle }: { open: boolean; toggle: () => void; parts: PlaybookDoc[]; row: (book: PlaybookDoc, part?: boolean) => ReactNode }) {
   if (parts.length === 0) return null;
   return <div className="border-t border-slate-200">
-    <button type="button" className="flex min-h-9 w-full items-center gap-1 pl-3 text-left text-xs font-medium text-slate-600 hover:bg-slate-50" aria-expanded={open} onClick={() => setOpen(value => !value)}>
+    <button type="button" className="flex min-h-9 w-full items-center gap-1 pl-3 text-left text-xs font-medium text-slate-600 hover:bg-slate-50" aria-expanded={open} onClick={toggle}>
       {open ? <ChevronDown size={14} aria-hidden /> : <ChevronRight size={14} aria-hidden />}{parts.length} parts
     </button>
     {open && parts.map(part => <div key={part.id} className="border-t border-slate-200">{row(part, true)}</div>)}
@@ -235,7 +234,7 @@ function PlaybookPartsList({ parts, row }: { parts: PlaybookDoc[]; row: (book: P
 }
 
 /** The playbooks, one card each, grouped by stage. A row shows what it is for and how much is open; opening it opens its card. */
-function Playbooks({ index, select }: { index: PlanIndex; select: (id: string) => void }) {
+function Playbooks({ index, select, expandedIds, toggle }: { expandedIds: ReadonlySet<string>; toggle: (id: string) => void; index: PlanIndex; select: (id: string) => void }) {
   return <section aria-label="Playbooks" className="space-y-2">
     <h3 className="border-b border-slate-200 py-2 text-sm font-semibold text-slate-900">Playbooks</h3>
     <p className="text-xs text-slate-600">How we handle each essential chunk of the site: what it is for, the rules we have settled and the routines we follow. Each has one card for its fixes and progressions.</p>
@@ -255,12 +254,22 @@ function Playbooks({ index, select }: { index: PlanIndex; select: (id: string) =
           <ChevronRight size={16} className="mt-3 shrink-0 text-slate-500" aria-hidden />
         </button>;
       };
+      const stageId = `stage:${stage.key}`;
+      const expanded = expandedIds.has(stageId);
       return books.length > 0 && <div key={stage.key} className="space-y-2">
-        <h4 className="pt-2 text-xs font-semibold uppercase tracking-wide text-slate-600">{stage.label} <span className="font-normal normal-case text-slate-500">({books.length}): {stage.note}</span></h4>
-        <ul className="space-y-2">{books.map(book => <li key={book.id} className="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-card">
+        <h4>
+          <button type="button" className="flex min-h-11 w-full items-center gap-2 border-b border-slate-300 text-left text-xs text-slate-600 hover:bg-slate-100"
+            aria-expanded={expanded} onClick={() => toggle(stageId)}>
+            {expanded ? <ChevronDown size={16} aria-hidden /> : <ChevronRight size={16} aria-hidden />}
+            <span className="shrink-0 font-semibold uppercase tracking-wide text-slate-800">{stage.label} ({books.length})</span>
+            <span className="text-slate-500">{stage.note}</span>
+          </button>
+        </h4>
+        {expanded && <ul className="space-y-2">{books.map(book => <li key={book.id} className="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-card">
           {row(book)}
-          <PlaybookPartsList parts={playbookDocs.filter(part => playbookParents[part.id] === book.id)} row={row} />
-        </li>)}</ul>
+          <PlaybookPartsList parts={playbookDocs.filter(part => playbookParents[part.id] === book.id)} row={row}
+            open={expandedIds.has(playbookNodeId(book.id))} toggle={() => toggle(playbookNodeId(book.id))} />
+        </li>)}</ul>}
       </div>;
     })}
   </section>;
@@ -347,7 +356,7 @@ function ChapterMatrix({ hubs, index, select }: { hubs: string[]; index: PlanInd
 /** The parts of an umbrella playbook, each with how far its chapters have got; tap one to open it. */
 function PlaybookParts({ parent, index, select }: { parent: string; index: PlanIndex; select: (id: string) => void }) {
   const parts = playbookDocs.filter(book => playbookParents[book.id] === parent);
-  return <Collapsible title="Parts" label="Parts" defaultOpen>
+  return <Collapsible title="Parts" label="Parts" defaultOpen={false}>
     <ul className="divide-y divide-slate-200">{parts.map(book => {
       const cells = chapterMatrix(matrixHubs[book.id] ?? []).rows.flatMap(row => row.cells);
       const done = cells.filter(cell => index.byId.get(cell.id)?.done).length;
@@ -442,7 +451,7 @@ function ProjectMap({ plan, index, select, save, expandedIds, toggle, tree }: {
   const dependencies = visible.flatMap(node => node.needs
     .filter(id => !index.deckItems.has(id) && index.byId.get(id)?.kind === "branch").map(id => ({ node, prerequisite: index.byId.get(id)! })));
   return <div className="space-y-6">
-    {tree === "developments" && <Playbooks index={index} select={select} />}
+    {tree === "developments" && <Playbooks index={index} select={select} expandedIds={expandedIds} toggle={toggle} />}
     {tree === "site" && <section aria-label="Project tree" className="space-y-2">
     <h3 className="border-b border-slate-200 py-2 text-sm font-semibold text-slate-900">{heading}</h3>
     {pinned.length > 0 && <section aria-label="Now" className="rounded-xl border border-teal-700/40 bg-white p-2">
@@ -454,10 +463,12 @@ function ProjectMap({ plan, index, select, save, expandedIds, toggle, tree }: {
         </button>
       </li>)}</ul>}
     </section>}
-    <ul className="space-y-2">{roots.map(node => (
-      <MapNode key={node.id} node={node} index={index} select={select} expandedIds={expandedIds} toggle={toggle}
-        area showSummary={tree !== "site"} />
-    ))}</ul>
+    {structureSections(roots).map(([subject, areas]) => <section key={subject} aria-label={subject}>
+      <h4 className="mb-2 border-b border-slate-300 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-700">{subject}</h4>
+      <ul className="space-y-2">{areas.map(node => (
+        <MapNode key={node.id} node={node} index={index} select={select} expandedIds={expandedIds} toggle={toggle} area />
+      ))}</ul>
+    </section>)}
     <AddItem key={tree} parent={null} plan={plan} save={save} branch tree={tree} />
     {dependencies.length > 0 && <details className="border-t border-slate-200 pt-2">
       <summary className="cursor-pointer py-2 text-sm font-medium">Dependencies ({dependencies.length})</summary>
@@ -521,7 +532,7 @@ function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIn
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<TaskFilter>("all");
   const [scope, setScope] = useState<"tasks" | "playbooks">("tasks");
-  const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set());
+  const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set(playbookStages.map(stage => `stage:${stage.key}`)));
   const needle = query.trim().toLowerCase();
   const matches = (node: PlanNode): boolean => {
     const parent = node.parent ? index.byId.get(node.parent)?.title : undefined;
@@ -604,7 +615,7 @@ function Checklist({ children, plan, save, index, context, showList = false }: {
   children: PlanNode[]; plan: ProjectPlan; save: Save; index: PlanIndex;
   context?: ReadonlyMap<string, PlanNode>; showList?: boolean;
 }) {
-  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set());
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set(playbookStages.map(stage => `stage:${stage.key}`)));
   const [menu, setMenu] = useState<string>();
   const [menuPos, setMenuPos] = useState<{ top?: number; bottom?: number; right: number }>({ right: 8 });
   const [mode, setMode] = useState<TaskMode>();
@@ -1002,7 +1013,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
   const scroller = useRef<HTMLDivElement>(null);
   const positions = useRef(new Map<string, number>());
   const viewKey = `${pageKey}:${tree}:${selectedId ?? "overview"}`;
-  const [expandedIds, setExpandedIds] = useState<ReadonlySet<string>>(() => new Set());
+  const [expandedIds, setExpandedIds] = useState<ReadonlySet<string>>(() => new Set(playbookStages.map(stage => `stage:${stage.key}`)));
   const [fsView, setFsView] = useState<FsView>("site");
   const wasFullscreen = useRef(false);
 

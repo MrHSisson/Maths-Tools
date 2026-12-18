@@ -4,7 +4,7 @@ import { GET, POST } from "../../api/project-plan";
 import { deletePlanTask, emptyPlan, isProjectPlan, makeNode, withoutReviews } from "../../api/_projectPlan";
 import { planRequestedByUrl } from "../projectPlan/openPlan";
 import { mergeEdit } from "../projectPlan/mergePlan";
-import { chapterDeliverableIds, cardDots, chapterMatrix, studioRows, matrixHubs, routesById, withCatalogue } from "../projectPlan/catalogue";
+import { structureSections, treeForRoot, chapterDeliverableIds, cardDots, chapterMatrix, studioRows, matrixHubs, routesById, withCatalogue } from "../projectPlan/catalogue";
 
 vi.mock("@vercel/blob", async importOriginal => ({
   ...await importOriginal<typeof import("@vercel/blob")>(),
@@ -257,4 +257,14 @@ describe("shared project plan", () => {
     vi.mocked(put).mockRejectedValue(new BlobPreconditionFailedError());
     expect((await POST(request({ ...plan, revision: 1 }))).status).toBe(409);
   });
+});
+
+it("groups Structure by subject, keeping hubs and custom areas visible once", () => {
+  const roots = withCatalogue(emptyPlan).nodes.filter(n => n.parent === null && treeForRoot(n) === "site");
+  const custom = makeNode("custom", null, "My area", "branch");
+  const sections = structureSections([custom, ...roots]);
+  expect(sections.map(([name]) => name)).toEqual(["GCSE Maths", "A-Level", "Classroom", "Other areas"]);
+  expect(sections[1][1].map(n => n.id)).toEqual(expect.arrayContaining(["decision-overview", "further-mechanics"]));
+  expect(sections[3][1]).toEqual([custom]);
+  expect(sections.flatMap(([, nodes]) => nodes.map(n => n.id)).sort()).toEqual([custom, ...roots].map(n => n.id).sort());
 });

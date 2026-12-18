@@ -31,6 +31,13 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-18 — Project Plan sections
+
+Structure groups cards by subject. Playbooks opens with Developing, then Established and Conceptual. Each stage can be collapsed independently. Parts start closed in the list and on the parent card.
+
+Agent: Codex
+Notes: Build Log block "Codex — Project Plan sections · 18 December 2026". Branch codex/knowledge-mc.
+
 ## 2026-12-18 — Separate Further Maths extraction from resource design
 
 Narrowed the knowledge templates and MC review to source verification and consolidation. Moved classroom trials and their checks to specs/trials. Kept report observations separate from proposed explanations. No change to classroom tools or review status.
