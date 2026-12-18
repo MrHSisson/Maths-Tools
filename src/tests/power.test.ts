@@ -69,6 +69,10 @@ describe("Power: every answer is re-derived by another route", () => {
       else expect(rel(i.P * m.answer.value, 0.5 * i.m * (i.v ** 2 - i.u ** 2))).toBeLessThan(T3);
     }
   });
+  it("forcespeed: zero resistance when the driving force supplies only ma", () => {
+    const result = buildForceSpeed({ ...FS, ask: "resist", motion: "accel", m: 700, v: 5, a: 1.4 });
+    expect(result.answer.value).toBe(0);
+  });
   it("forcespeed: every answer closes P = (R + ma) v", () => {
     const over = { fsAsk: "power,force,speed,resist,acc,newpower", fsMotion: "accel" };
     for (const level of [1, 2]) for (const m of many("forcespeed", level, 150, { ...over, fsResist: "const" })) {
@@ -79,7 +83,14 @@ describe("Power: every answer is re-derived by another route", () => {
       if (i.ask === "power") expect(rel(ans * (i.pUnit === "kW" ? 1000 : 1), P)).toBeLessThan(T3);
       else if (i.ask === "force") expect(rel(ans * i.v, P)).toBeLessThan(T3);
       else if (i.ask === "speed") expect(rel(ans * kv * T0, P)).toBeLessThan(T3);
-      else if (i.ask === "resist") expect(rel(ans, P / i.v - (i.motion === "accel" ? i.m * i.a : 0))).toBeLessThan(T3);
+      else if (i.ask === "resist") {
+        const inferred = P / i.v - (i.motion === "accel" ? i.m * i.a : 0);
+        // Cancellation leaves a few ulps at zero. Check the answer exactly and the force balance in N.
+        if (i.R === 0) {
+          expect(ans).toBe(0);
+          expect(inferred).toBeCloseTo(0, 9);
+        } else expect(rel(ans, inferred)).toBeLessThan(T3);
+      }
       else if (i.ask === "acc") expect(rel(i.m * ans + i.R, P / i.v)).toBeLessThan(0.0101);
       else expect(rel(ans * (i.pUnit === "kW" ? 1000 : 1), (P / i.v) * i.v2)).toBeLessThan(T3);
     }

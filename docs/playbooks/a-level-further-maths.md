@@ -1,6 +1,6 @@
 # A-Level Further Maths
 - **Stage:** developing
-- **Updated:** 2026-12-15
+- **Updated:** 2026-12-18
 
 ## Intention
 Everything about A-Level Further Maths (Decision Maths and Further Mechanics) that is not one tool's own business: reading the sources first, exam-style questions, and what a student revises with. Further Discrete and Further Mechanics are its two parts and keep what is specific to their tools; Studio migration is its own playbook.
@@ -14,9 +14,11 @@ Everything about A-Level Further Maths (Decision Maths and Further Mechanics) th
 - **Student revision** pages are short and calm, never the full Question Options. A roadmap stores no questions: it opens a real tool with the options set. Ticks and flashcard piles stay on the student's own device.
 
 ## Routines
+Start from [shared topic knowledge](../../specs/knowledge/README.md). Check the evidence status before reusing a result. MC is a pilot. Finish the part-by-part scheme review and independent checks before marking the exam research complete.
+
 **Before building a tool or its exam questions**
 1. Look the topic up in the table in `specs/sources.md`: is the textbook chapter read, are the past papers read, where is the record?
-2. Anything missing: ask Harry for it (attach the pages, or add the file to the private Drive folder) and read it before designing.
+2. Anything missing: check the authorised Drive topic folder first. If unavailable ask Harry for it (attach the pages, or add the file to the private Drive folder) and read it before designing.
 3. Tag what you read in `specs/corpus/<tool>.md` (shapes only) and name the source in the brief.
 4. Add the row to the table in `specs/sources.md` and switch on the chapter's Textbook / Exam Questions dot on its card, in the same session.
 

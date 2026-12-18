@@ -1,5 +1,7 @@
 # Specs — design briefs for Claude Code
 
+For Claude and Codex, start with the [shared knowledge and coverage register](knowledge/README.md) before writing a Further Maths brief.
+
 Completed design briefs, produced by thinking a build through with **Claude in a
 normal chat** (repo linked; see `../docs/design/DESIGN_STUDIO.md`) and implemented by **Claude
 Code**. Five kinds of build, each with its own template and home:
