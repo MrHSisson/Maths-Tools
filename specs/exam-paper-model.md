@@ -90,3 +90,9 @@ Corrected 2026-12-18: an earlier version of this section said to keep the curren
 - **Question paper and mark scheme follow the Exampro layout** (see Evidence). The mark scheme is the table: Marking instructions, AO, Mark, Typical solution. The coloured chips and the one-sentence card are retired for exam questions.
 - **Typography copies Exampro's discipline** (measured from the paper): one sans family; four sizes only (body, bold marks, hung question number, small header and footer); plain `1.` with no box; plain `(a)` labels; marks as `(n)` closing each part; `(Total n marks)` flush right; unframed figures and tables; one shared left indent; maths sized to the text.
 - **Worked solutions** (optional on exam questions, the answer on skill questions) use the same type scale and sit after the mark scheme, not inside its table; the arrow-chain canvas is not used.
+
+## Decision 2026-12-18 (Harry): the mock-up is the target
+
+The three-page mock-up (`specs/mockups/exam-paper-mockup.html`: question paper pages 1 and 2, then the mark scheme as an Exampro table) is "exactly the sort of fantastic styling and layout we want". Open it in a browser to see it. One change from it: **no boxes round the question numbers** (a plain bold `1.` hung in the left margin; the mock-up file has them removed).
+
+Also agreed: **the live (on-screen) exam mode may move its marking to the same table**, Marking instructions / AO / Mark / Typical solution, not only the printed mark scheme. So the table is one component used by the printed mark scheme and the Studio exam page's "Reveal answer" / marks view.
