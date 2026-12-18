@@ -297,10 +297,10 @@ function PlaybookSections({ book }: { book: PlaybookDoc }) {
 /** Every chapter of a hub against every deliverable: a green dot where it is done, a grey ring where it is not. Read-only; a row or a dot opens the chapter's card, where the dots are set. */
 function ChapterMatrix({ hubs, index, select }: { hubs: string[]; index: PlanIndex; select: (id: string) => void }) {
   const { columns: delivery, rows } = chapterMatrix(hubs);
-  const columns = [...layerLabels.map(title => ({ key: title, short: title, title })), ...delivery];
+  const columns = [...delivery.slice(0, READ_COLUMNS), ...layerLabels.map(title => ({ key: title, short: title, title })), ...delivery.slice(READ_COLUMNS)];
   const cells = rows.flatMap(row => row.cells);
   const done = cells.filter(cell => index.byId.get(cell.id)?.done).length;
-  const edge = (i: number) => i === layerLabels.length || i === layerLabels.length + READ_COLUMNS ? "border-l border-slate-200" : "";
+  const edge = (i: number) => i === READ_COLUMNS || i === layerLabels.length + READ_COLUMNS ? "border-l border-slate-200" : "";
   return <Collapsible title="Chapters at a glance" label="Chapters at a glance" defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">Read &amp; built {done}/{cells.length}</span>}>
     <div className="overflow-x-auto">
     <table className="min-w-[370px] w-full table-fixed border-collapse">
@@ -308,8 +308,8 @@ function ChapterMatrix({ hubs, index, select }: { hubs: string[]; index: PlanInd
       <thead>
         <tr className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
           <td />
-          <th scope="colgroup" colSpan={layerLabels.length} className="border-b border-slate-300">Layers</th>
           <th scope="colgroup" colSpan={READ_COLUMNS} className="border-b border-slate-300 pb-0.5 text-center font-semibold">Read</th>
+          <th scope="colgroup" colSpan={layerLabels.length} className="border-b border-slate-300">Layers</th>
           <th scope="colgroup" colSpan={delivery.length - READ_COLUMNS} className="border-b border-slate-300 pb-0.5 text-center font-semibold">Built</th>
         </tr>
         <tr>
@@ -323,7 +323,8 @@ function ChapterMatrix({ hubs, index, select }: { hubs: string[]; index: PlanInd
         {hubs.length > 1 && <tr><th scope="rowgroup" colSpan={columns.length + 1} className="border-t border-slate-300 pb-0.5 pt-2 text-left text-[10px] font-semibold uppercase tracking-wide text-slate-500">{hubTitles[hub] ?? hub}</th></tr>}
         {rows.filter(row => row.hub === hub).map(row => {
           const [code, ...name] = row.chapter.split(" · ");
-          const flags = [...topicLayers(code).map(cell => cell.on), ...row.cells.map(cell => !!index.byId.get(cell.id)?.done)];
+          const flags = row.cells.map(cell => !!index.byId.get(cell.id)?.done);
+          flags.splice(READ_COLUMNS, 0, ...topicLayers(code).map(cell => cell.on));
           return <tr key={row.id} className="border-t border-slate-200 hover:bg-slate-50">
             <th scope="row" className="sticky left-0 bg-white py-0 pr-1 text-left font-normal">
               <button type="button" className="flex min-h-11 w-full items-center gap-1.5 text-left" onClick={() => select(row.id)}>
@@ -385,11 +386,10 @@ function CardDots({ id, plan, index, save }: { id: string; plan: ProjectPlan; in
   const dots = cardDots(id);
   if (!dots) return null;
   const { cells } = dots;
-  return <Collapsible title={dots.title} label={dots.title} defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">{cells.filter(cell => index.byId.get(cell.id)?.done).length}/{cells.length}</span>}>
-    <FurtherMathsProgress id={id} />
-    <ul className={`grid gap-1 ${cells.length > 4 ? "grid-cols-3 sm:grid-cols-6" : "grid-cols-4"}`} aria-label={dots.title}>{cells.map((cell, i) => {
+  const group = (label: string, items: typeof cells) => (
+    <ul className={`grid gap-1 ${label === "Read" ? "grid-cols-2 border-b border-slate-200" : "grid-cols-4"}`} aria-label={label}>{items.map(cell => {
       const node = index.byId.get(cell.id);
-      return node && <li key={cell.id} className={cells.length > 4 && i === READ_COLUMNS ? "sm:border-l sm:border-slate-200" : ""}>
+      return node && <li key={cell.id}>
         <button type="button" role="checkbox" aria-checked={node.done} title={node.overview || cell.title}
           className="flex min-h-14 w-full flex-col items-center justify-center gap-1 rounded-lg hover:bg-slate-50"
           onClick={() => void save(updateNode(plan, node.id, { done: !node.done }))}>
@@ -398,6 +398,11 @@ function CardDots({ id, plan, index, save }: { id: string; plan: ProjectPlan; in
         </button>
       </li>;
     })}</ul>
+  );
+  return <Collapsible title={dots.title} label={dots.title} defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">{cells.filter(cell => index.byId.get(cell.id)?.done).length}/{cells.length}</span>}>
+    {group("Read", cells.slice(0, READ_COLUMNS))}
+    <FurtherMathsProgress id={id} />
+    {group("Built", cells.slice(READ_COLUMNS))}
     <p className="pt-1 text-xs text-slate-500">{dots.note}</p>
   </Collapsible>;
 }
