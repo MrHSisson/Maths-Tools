@@ -1,5 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, SlidersHorizontal } from "lucide-react";
 import type { ToolEntry, DifficultyLevel, QOTab } from "../types";
 import { LV_LABELS, LV_HEADER_COLORS } from "../colors";
 import { normalizeMultiSelect, unmetRequires } from "../helpers";
@@ -28,7 +28,8 @@ const PopoverButton = ({ open, onClick }: { open: boolean; onClick: () => void }
     onClick={onClick}
     className={`qo-pill px-4 py-2 whitespace-nowrap rounded-xl border font-semibold text-base transition-colors flex items-center gap-2 ${open ? "bg-blue-900 border-blue-900 text-white" : "bg-white border-slate-200 text-slate-600 hover:border-blue-900 hover:text-blue-900"}`}
   >
-    Question Options{" "}
+    <SlidersHorizontal size={16} className="qo-icon hidden" aria-hidden />
+    <span className="qo-label">Question Options</span>{" "}
     <ChevronDown size={18} style={{ transition: "transform 0.2s", transform: open ? "rotate(180deg)" : "rotate(0)" }} />
   </button>
 );

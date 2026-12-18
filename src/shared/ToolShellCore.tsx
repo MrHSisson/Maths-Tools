@@ -839,30 +839,30 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
 
     const answerOn = mode === "whiteboard" ? showWhiteboardAnswer : showAnswer;
     const toggleAnswer = () => (mode === "whiteboard" ? setShowWhiteboardAnswer(!showWhiteboardAnswer) : setShowAnswer(!showAnswer));
+    if (restyle) {
+      // the level, Question Options and the pin are in the header card; the actions float at the bottom right, as in the Studio and Decision tools
+      return (
+        <div className="fixed bottom-4 right-4 z-20 flex items-center gap-2 [&_button]:whitespace-nowrap">
+          <button onClick={toggleAnswer} className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-slate-700 shadow-lg ring-1 ring-slate-200 hover:bg-slate-50"><Eye size={16} /> {answerOn ? "Hide answer" : "Reveal answer"}</button>
+          <button onClick={handleNewQuestion} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-xl shadow-indigo-300/60 transition hover:bg-indigo-700"><RefreshCw size={16} /> New question</button>
+        </div>
+      );
+    }
     return (
-      <div className={restyle ? "px-5 py-3" : "px-5 py-4 rounded-2xl border border-slate-200"} style={restyle ? undefined : { backgroundColor: qBg }}>
+      <div className="px-5 py-4 rounded-2xl border border-slate-200" style={{ backgroundColor: qBg }}>
         <div className="flex flex-wrap items-center justify-between gap-x-2 xl:gap-x-4 gap-y-3 [&_button]:whitespace-nowrap">
           {showLevelToggle && <div className="flex items-center gap-1.5"><DifficultyToggle value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />{levelInfoBtn}</div>}
-          {restyle ? <div className="flex items-center gap-2">{qoEl()}<PinButton keeper={keeperOn} /></div> : qoEl()}
-          {!restyle && (
-            <div className="flex gap-2 xl:gap-3 items-center">
-              <PinButton keeper={keeperOn} />
-              <button onClick={handleNewQuestion} className="px-4 xl:px-6 py-2 font-semibold text-base flex items-center gap-2 bg-blue-900 text-white rounded-xl hover:bg-blue-800">
-                <RefreshCw size={18} /> New Question
-              </button>
-              <button onClick={toggleAnswer} className="px-4 xl:px-6 py-2 bg-blue-900 text-white rounded-xl font-semibold text-base hover:bg-blue-800 flex items-center gap-2">
-                <Eye size={18} /> {answerOn ? "Hide Answer" : "Show Answer"}
-              </button>
-            </div>
-          )}
-        </div>
-        {/* the restyled laptop: the actions float at the bottom right, as in the Studio and Decision tools, so the card can use the whole screen above them */}
-        {restyle && (
-          <div className="fixed bottom-4 right-4 z-20 flex items-center gap-2 [&_button]:whitespace-nowrap">
-            <button onClick={toggleAnswer} className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-slate-700 shadow-lg ring-1 ring-slate-200 hover:bg-slate-50"><Eye size={16} /> {answerOn ? "Hide answer" : "Reveal answer"}</button>
-            <button onClick={handleNewQuestion} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-xl shadow-indigo-300/60 transition hover:bg-indigo-700"><RefreshCw size={16} /> New question</button>
+          {qoEl()}
+          <div className="flex gap-2 xl:gap-3 items-center">
+            <PinButton keeper={keeperOn} />
+            <button onClick={handleNewQuestion} className="px-4 xl:px-6 py-2 font-semibold text-base flex items-center gap-2 bg-blue-900 text-white rounded-xl hover:bg-blue-800">
+              <RefreshCw size={18} /> New Question
+            </button>
+            <button onClick={toggleAnswer} className="px-4 xl:px-6 py-2 bg-blue-900 text-white rounded-xl font-semibold text-base hover:bg-blue-800 flex items-center gap-2">
+              <Eye size={18} /> {answerOn ? "Hide Answer" : "Show Answer"}
+            </button>
           </div>
-        )}
+        </div>
       </div>
     );
   };
@@ -986,32 +986,54 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   if (isNarrow) return <>{faultNote}{renderNarrowShell()}</>;
 
   if (restyle) {
+  const homeBtn = (
+<button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} title={home.hub ? `Back to ${home.label}` : "Home"}
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-200/70 hover:text-slate-900">
+          {home.hub ? <ChevronLeft size={18} /> : <Home size={16} />}
+        </button>
+  );
+  const modeKeys = [...(["whiteboard", "single", "worksheet"] as const), ...(showTeach && teachingSlides && teachingSlides.length ? (["teach"] as const) : []), ...(showDepth ? (["depth"] as const) : [])];
+  const modeName = (m: string) => (m === "whiteboard" ? "Whiteboard" : m === "single" ? "Worked Example" : m === "teach" ? "Teach" : m === "depth" ? "Depth" : "Worksheet");
+  const pickMode = (m: typeof modeKeys[number]) => { setMode(m); setNarrowStarted(true); setPresenterMode(false); setWbFullscreen(false); setWeFullscreen(false); setWsFullscreen(false); };
+  const modeTabs = (
+      <div role="tablist" aria-label="Mode" className="mx-auto inline-flex rounded-full bg-slate-300/50 p-1 ring-1 ring-slate-300">
+        {modeKeys.map(m => (
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => pickMode(m)}
+            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${mode === m ? "bg-white text-indigo-700 shadow-sm ring-1 ring-slate-200" : "text-slate-700 hover:text-slate-900"}`}>
+            {modeName(m)}
+          </button>
+        ))}
+      </div>
+  );
   // the one slim row at the top of the stage: Home and the title, the question type (a dropdown), the mode, the menu. No bar above it.
   const topRow = (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
       <div className="flex min-w-0 items-center gap-2">
-        <button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} title={home.hub ? `Back to ${home.label}` : "Home"}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-200/70 hover:text-slate-900">
-          {home.hub ? <ChevronLeft size={18} /> : <Home size={16} />}
-        </button>
+        {homeBtn}
         <h1 className="truncate text-base font-semibold tracking-tight text-slate-900">{config.pageTitle}</h1>
         {toolKeys.length > 1 && mode !== "teach" && (
           <div className="ml-1"><SubToolMenu items={toolKeys.map(k => ({ key: k, name: config.tools[k].name, purpose: config.tools[k].purpose }))} current={currentTool} onPick={selectTool} /></div>
         )}
       </div>
-      <div role="tablist" aria-label="Mode" className="mx-auto inline-flex rounded-full bg-slate-300/50 p-1 ring-1 ring-slate-300">
-        {([...(["whiteboard", "single", "worksheet"] as const), ...(showTeach && teachingSlides && teachingSlides.length ? (["teach"] as const) : []), ...(showDepth ? (["depth"] as const) : [])] as const)
-          .map(m => {
-            const label = m === "whiteboard" ? "Whiteboard" : m === "single" ? "Worked Example" : m === "teach" ? "Teach" : m === "depth" ? "Depth" : "Worksheet";
-            return (
-              <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setNarrowStarted(true); setPresenterMode(false); setWbFullscreen(false); setWeFullscreen(false); setWsFullscreen(false); }}
-                className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${mode === m ? "bg-white text-indigo-700 shadow-sm ring-1 ring-slate-200" : "text-slate-700 hover:text-slate-900"}`}>
-                {label}
-              </button>
-            );
-          })}
-      </div>
+      {modeTabs}
       {renderMenu(false, true)}
+    </div>
+  );
+  // Whiteboard and Worked Example: one compact header card, as in the Studio and Decision tools: Home, the tool and its question type, the modes, then the level, Question Options and the pin.
+  // The question card below it keeps its natural height, so nothing scrolls or is covered by the floating actions.
+  const headerCard = (
+    <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-slate-300 bg-white px-4 py-2 shadow-card [&_button]:whitespace-nowrap">
+      {homeBtn}
+      {toolKeys.length > 1
+        ? <SubToolMenu items={toolKeys.map(k => ({ key: k, name: config.tools[k].name, purpose: config.tools[k].purpose }))} current={currentTool} onPick={selectTool} />
+        : <h1 className="truncate text-base font-semibold tracking-tight text-slate-900">{config.pageTitle}</h1>}
+      <SubToolMenu label="Mode" items={modeKeys.map(m => ({ key: m, name: modeName(m) }))} current={mode} onPick={k => pickMode(k as typeof modeKeys[number])} />
+      <div className="ml-auto flex items-center gap-2 [&_.qo-label]:hidden [&_.qo-icon]:block [&_.qo-pill]:h-9 [&_.qo-pill]:px-3 [&_.qo-pill]:py-0 [&_.qo-pill]:rounded-full [&_[aria-label^='Save']]:h-9 [&_[aria-label='Saved questions']]:h-9">
+        {showLevelToggle && <div className="flex items-center gap-1.5"><DifficultyToggle compact value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />{levelInfoBtn}</div>}
+        {qoEl()}
+        <PinButton keeper={keeperOn} />
+        {renderMenu(false, true)}
+      </div>
     </div>
   );
   return (
@@ -1022,7 +1044,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
       {openSkillId && <SkillOverlay skillId={openSkillId} onClose={() => setOpenSkillId(null)} />}
       <div className={`${inLessonDeck ? "min-h-screen px-8 pt-3 pb-4" : "min-h-screen px-8 pt-5 pb-20"} bg-gradient-to-b from-slate-100 to-slate-200`}>
         <div className={inLessonDeck ? "mx-auto" : "max-w-6xl mx-auto"}>
-          {!inLessonDeck && <div className="mb-3">{topRow}</div>}
+          {!inLessonDeck && (mode === "whiteboard" || mode === "single" ? headerCard : <div className="mb-3">{topRow}</div>)}
 
           {mode === "worksheet" && (
             worksheetMode === "advanced"
@@ -1061,9 +1083,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
           )}
           {mode !== "worksheet" && mode !== "teach" && mode !== "depth" && (
             <div className="rounded-3xl bg-white shadow-lift ring-1 ring-slate-300 overflow-hidden">
-              <div className="border-b border-slate-200 flex-shrink-0">
-                {renderControlBar()}
-              </div>
+              {renderControlBar()}
               <div>
                 {mode === "whiteboard" && renderWhiteboard()}
                 {mode === "single" && renderWorkedExample()}

@@ -3,7 +3,7 @@ import { Check, ChevronDown } from "lucide-react";
 
 /** The question-type picker at the top of a ToolShell tool: a quiet button showing the current type, opening a small menu of every type
  *  (name, and the one-sentence purpose under it). Esc or a click outside closes it; the arrow keys move through it. */
-export function SubToolMenu({ items, current, onPick }: { items: { key: string; name: string; purpose?: string }[]; current: string; onPick: (key: string) => void }) {
+export function SubToolMenu({ items, current, onPick, label = "Question type" }: { items: { key: string; name: string; purpose?: string }[]; current: string; onPick: (key: string) => void; /** what the button is for, read out by a screen reader */ label?: string }) {
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -25,7 +25,7 @@ export function SubToolMenu({ items, current, onPick }: { items: { key: string; 
   const cur = items.find((i) => i.key === current);
   return (
     <div ref={wrap} className="relative">
-      <button onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open} aria-label="Question type"
+      <button onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open} aria-label={label}
         className="inline-flex h-9 items-center gap-2 rounded-full bg-white pl-4 pr-3 text-sm font-semibold text-slate-800 shadow-sm ring-1 ring-slate-300 transition hover:bg-slate-50">
         {cur?.name}
         <ChevronDown size={16} className={`text-slate-500 transition-transform ${open ? "rotate-180" : ""}`} />
