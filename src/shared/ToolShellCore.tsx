@@ -1008,8 +1008,13 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const onTopics = topicsOpen && toolKeys.length > 1 && !inLessonDeck;
   const hasSubs = toolKeys.length > 1;
   const showQuestionControls = !onTopics && (mode === "whiteboard" || mode === "single");
-  const topRow = (
-    <div className="flex items-center gap-x-7 rounded-2xl border border-slate-300 bg-white px-7 py-4 shadow-card [&_.qo-pill]:h-10 [&_.qo-pill]:py-0 [&_button]:whitespace-nowrap">
+  const topRow = onTopics ? (
+    <div className="flex items-center gap-3">
+      {homeBtn}
+      <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{config.pageTitle}</h1>
+    </div>
+  ) : (
+    <div className="flex items-center gap-x-7 rounded-2xl border border-slate-300 bg-white px-7 py-4 shadow-card [&_.qo-pill]:h-10 [&_.qo-pill]:py-0 [&_[data-saved-split]>button]:h-10 [&_button]:whitespace-nowrap">
       {hasSubs && !onTopics
         ? <button onClick={() => setTopicsOpen(true)} className="shrink-0 text-sm font-medium text-slate-500 hover:text-slate-800">‹ Topics</button>
         : homeBtn}
@@ -1017,16 +1022,15 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
         {hasSubs && !onTopics && <div className="truncate text-[11px] font-semibold uppercase tracking-wider text-slate-400">{config.pageTitle}</div>}
         <h1 className="truncate text-lg font-semibold tracking-tight text-slate-900">{hasSubs && !onTopics ? config.tools[currentTool].name : config.pageTitle}</h1>
       </div>
-      {onTopics && <button onClick={() => setIsInfoOpen(true)} title="About this tool" aria-label="About this tool" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-800"><Info size={18} /></button>}
       {showQuestionControls && (
         <div className="flex min-w-0 items-center gap-5">
           {showLevelToggle && <div className="flex items-center gap-1.5"><DifficultyToggle compact value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />{levelInfoBtn}</div>}
-          <PinButton keeper={keeperOn} />
           {qoEl()}
         </div>
       )}
       <div className="ml-auto flex shrink-0 items-center gap-5">
         {!onTopics && modeMenu}
+        {showQuestionControls && <PinButton keeper={keeperOn} studio />}
         {renderMenu(false, true)}
       </div>
     </div>
@@ -1036,10 +1040,10 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
       <p className="mb-4 text-sm text-slate-500">Choose a topic to practise.</p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {toolKeys.map(k => (
-          <button key={k} onClick={() => { selectTool(k); setTopicsOpen(false); }} className="rounded-2xl border border-slate-300 bg-white p-5 text-left shadow-card transition hover:shadow-lift">
-            <div className="text-lg font-semibold text-slate-900">{config.tools[k].name}</div>
-            {config.tools[k].purpose && <div className="mt-1 text-sm text-slate-600">{config.tools[k].purpose}</div>}
-          </button>
+          <div key={k} className="relative rounded-2xl border border-slate-300 bg-white shadow-card transition hover:shadow-lift">
+            <button onClick={() => { selectTool(k); setTopicsOpen(false); }} className="block w-full rounded-2xl p-5 pr-14 text-left text-lg font-semibold text-slate-900">{config.tools[k].name}</button>
+            <button onClick={() => { setAboutAt(k); setIsInfoOpen(true); }} title={`About ${config.tools[k].name}`} aria-label={`About ${config.tools[k].name}`} className="absolute right-3 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-800"><Info size={18} /></button>
+          </div>
         ))}
       </div>
     </div>
