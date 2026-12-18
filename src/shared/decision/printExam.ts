@@ -87,7 +87,7 @@ const CSS = `
   body > .markscheme:first-child { break-before: auto; }
   /* ── the exam paper and its mark scheme: Exampro's layout (specs/mockups/exam-paper-mockup.html) ──
      One family; four sizes: body, small (marks, table), label (header, footer), number. Maths is sized to the text. */
-${kindCss()}
+  /*KINDS*/
   @page xp { size: A4; margin: 20mm 22mm 22mm; @bottom-left { content: "Maths Tools"; font: 8.5pt Arial, Helvetica, sans-serif; color: #6b7280; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8.5pt Arial, Helvetica, sans-serif; color: #6b7280; } }
   .xp { page: xp; --body: 10.5pt; --small: 9.5pt; --label: 8.5pt; --num: 13pt; --col: 11mm; --soft: #6b7280; font-family: Arial, Helvetica, "Liberation Sans", sans-serif; font-size: var(--body); line-height: 1.45; color: #111; }
   .xp .katex { font-size: 1.1em; }
@@ -285,7 +285,7 @@ function skillParts(title: string, subtitle: string | undefined, questions: Skil
   </div>`,
   };
 }
-const documentHtml = (title: string, papers: string[], schemes: string[], autoPrint?: boolean): string => `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title>${KATEX_HEAD}<style>${CSS}</style></head><body${autoPrint ? ' data-autoprint="1"' : ""}>
+const documentHtml = (title: string, papers: string[], schemes: string[], autoPrint?: boolean): string => `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title>${KATEX_HEAD}<style>${CSS.replace("/*KINDS*/", kindCss())}</style></head><body${autoPrint ? ' data-autoprint="1"' : ""}>
   ${papers.join("\n")}
   ${schemes.join("\n")}
   ${PRINT_SCRIPT}

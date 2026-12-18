@@ -51,7 +51,11 @@ describe("print kinds: this device's choices and the coverage table", () => {
       setKindOverride("tableau", "left");
       expect(kindStyles().tableau.align).toBe("left");
       expect(kindCss()).toContain(".k-tableau { --fig-justify: flex-start");
+      // a paper built AFTER the choice carries it (the stylesheet is made when the document is, not when the module loads)
+      const paper = () => examSetHtml([{ title: "T", exam: generateLpExam(2, "lpS2").exam!, questionFigure: "", answerFigures: [] }]);
+      expect(paper()).toContain(".k-tableau { --fig-justify: flex-start");
       setKindOverride("tableau", null);
+      expect(paper()).toContain(".k-tableau { --fig-justify: center");
       expect(kindStyles().tableau.align).toBe("centre");
       store["maths-tools:print-kind-alignment"] = JSON.stringify({ tableau: "sideways", nonsense: "left" });
       expect(kindOverrides()).toEqual({});
