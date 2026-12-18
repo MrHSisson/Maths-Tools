@@ -14,7 +14,7 @@ Everything about A-Level Further Maths (Decision Maths and Further Mechanics) th
 - **Student revision** pages are short and calm, never the full Question Options. A roadmap stores no questions: it opens a real tool with the options set. Ticks and flashcard piles stay on the student's own device.
 
 ## Routines
-Start from [shared topic knowledge](../../specs/knowledge/README.md). Check the evidence status before reusing a result. MC is a pilot. Finish the part-by-part scheme review and independent checks before marking the exam research complete.
+Start from [shared topic knowledge](../../specs/knowledge/README.md). Check the evidence status before reusing a result. MC has a first pass for every question. Review individual marking criteria, find a replacement for Legacy 2 Q24 and complete independent checks before marking the research complete.
 
 **Before building a tool or its exam questions**
 1. Look the topic up in the table in `specs/sources.md`: is the textbook chapter read, are the past papers read, where is the record?

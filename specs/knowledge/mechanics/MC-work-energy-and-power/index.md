@@ -1,6 +1,6 @@
 # MC question locator
 
-C, L1 and L2 refer to [evidence](evidence.md). IDs are ordinal positions in each question PDF, located by extracted total marks. Page is the page containing that total. Match the corresponding scheme by item number, not page. Terms are automatic search hints only. A missing term does not rule out a skill. These counts include possible reprints.
+C, L1 and L2 refer to [evidence](evidence.md). IDs are ordinal positions in each question PDF, located by extracted total marks. Page is the page containing that total. Match the corresponding scheme by item number, not page. For reasoning, allocations and MS pages use the [chain register](chains.md). Terms are automatic search hints only. A missing term does not rule out a skill. These counts include possible reprints.
 
 | Item | End page | Marks | Search terms |
 |---|---|---|---|

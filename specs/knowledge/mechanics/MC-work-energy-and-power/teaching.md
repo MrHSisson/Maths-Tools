@@ -10,3 +10,11 @@ These are diagnostic ideas for Harry to review. No frequency of student errors i
 | MC-T4 · K4 | If speed is constant, is engine power zero? | Separate drive from resultant on the force diagram. Contrast the two instants in MC-A2. |
 
 For an overview connect work to changing stores, then rate of transfer. For recall cards pair each law with its condition. A deck can reveal prediction, diagram, calculation and a changed assumption in sequence.
+
+## Observations from the reports
+
+The current scheme’s examiner reports for C-4 and C-5 identify recurring wrong choices. The explanations below are teaching hypotheses. Test them by asking for working.
+
+- For C-4 the common distractor is consistent with treating kilowatts as watts. Ask students to write both power units before dividing by speed.
+- For C-5 the common distractor corresponds to the whole triangle. Ask for a shaded interval before requesting a calculation. Compare the omitted triangle with the retained trapezium.
+- L1-1 reports adding the gravitational gain to the starting kinetic energy. Label the two stores at both endpoints before rearranging. Contrast an ascent with the same path in reverse.

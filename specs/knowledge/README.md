@@ -13,3 +13,5 @@ Start with [coverage](coverage.md) and the topic README. The [MC pilot](mechanic
 Use [conventions](conventions.md) for references. Follow the [method](methodology.md) to add evidence. The [source register](../sources.md) remains the private library index. Record product choices in the existing briefs. Never commit scans, OCR, original questions, their numbers as data for generation, or solutions. Question identifiers and page numbers are locators.
 
 To start a topic copy the seven [templates](templates/topic/) into a folder one level below the strand, replace TOPIC and fill the fields as tables or short labelled sections. Add the folder to coverage. Link established records instead of transcribing them.
+
+Run `node specs/knowledge/check.mjs` to check local links and reconcile the MC map with its locator and style register. This checks structure only. Verify marking judgements against the private scheme.

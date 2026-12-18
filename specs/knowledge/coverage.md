@@ -1,6 +1,6 @@
 # AQA Further Maths coverage
 
-This tracks consolidation here. Existing tool and source progress lives in [sources](../sources.md). A dash means no assessment here yet. I means indexed, P means partly examined. No topic has independent sign-off here.
+This tracks consolidation here. Existing tool and source progress lives in [sources](../sources.md). A dash means no assessment here yet. I means indexed, P means partly examined. M means every item has a first-pass mapping. S means both official specification sections have been compared. No topic has independent sign-off here.
 
 | Topic | Spec | Cambridge | Hodder | Oxford | Current | Legacy | Consolidation | Review |
 |---|---|---|---|---|---|---|---|---|
@@ -13,7 +13,7 @@ This tracks consolidation here. Existing tool and source progress lives in [sour
 | DG | — | — | — | — | — | — | — | — |
 | MA | — | — | — | — | — | — | — | — |
 | MB | — | — | — | — | — | — | — | — |
-| [MC](mechanics/MC-work-energy-and-power/README.md) | P | P | P | P | P | P | pilot | pending |
+| [MC](mechanics/MC-work-energy-and-power/README.md) | S | P | P | P | M | M | [138 mappings](mechanics/MC-work-energy-and-power/chains.md), one damaged scheme | pending |
 | MD | — | — | — | — | — | — | — | — |
 | ME | — | — | — | — | — | — | — | — |
 | Pure (clause inventory pending) | — | — | — | — | — | — | — | — |

@@ -1,6 +1,6 @@
 # MC scope
 
-AQA 7367 §3.3.3 (S). Course boundaries follow the [existing 7366 comparison](../../../exam/spec/aqa-mechanics.md). The AS original still needs separate confirmation. The methods below interpret scope. They do not prescribe question formats.
+Checked §3.3.3 in [AQA AS 7366](https://filestore.aqa.org.uk/resources/mathematics/specifications/AQA-7366-SP-2017.PDF) pp 17–18 and [AQA A-level 7367](https://filestore.aqa.org.uk/resources/mathematics/specifications/AQA-7367-SP-2017.PDF) pp 21–22 against the [repo comparison](../../../exam/spec/aqa-mechanics.md). The methods below interpret scope. They do not prescribe question formats.
 
 | Clause | Student action | Prerequisite and limit | Rule | Example style |
 |---|---|---|---|---|

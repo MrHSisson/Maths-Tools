@@ -4,13 +4,13 @@ Codex · 18 December 2026. Partial examination of the [private MC folder](https:
 
 | Key | Source and examined scope | Disposition |
 |---|---|---|
-| S | AQA 7367 v1.1 §3.3.3, pp 21–22 and repo comparison | MC1–7. Text extraction loses some symbols. Recheck typeset equations and AS 7366 original. |
-| C1, C5 | Cambridge AQA Mechanics chapters 1 and 5, exercise headings and existing CUP1 references | Reuse S01–109. Full exercise reconciliation pending. |
-| H5 | Hodder chapter 5, PDF 10–12, 19, 25 | Height, drive power and graph area support K1, K2, K4. Check low-text pages 24 and 28 visually. |
-| H8 | Hodder chapter 8, PDF 2, 15 | Compression distinction and stored energy support K3. |
-| O | Oxford 7.1–7.2, PDF 3, 7–10, 14–15 | Supports K1–4. Pages 7 and 8 appear repeated in OCR. Confirm before counting. |
-| C | Current spec Qs and MS | Indexed 1–54. Examined 1–5 including the Q5 graph. MC-A1–3 and MC-Q1. |
-| L1 | Legacy Spec 1 Qs and MS | Indexed 1–44. Examined 1, MC-A4. |
-| L2 | Legacy Spec 2 Qs and MS | Indexed 1–40. Examined 1–2, MC-A5. |
+| S | AQA 7366 and 7367 §3.3.3 | [Course boundaries](specification.md) compared directly. Elastic notation checked visually. |
+| C1, C5 | Cambridge AQA Mechanics chapters 1 and 5, exercise headings and existing CUP1 references | Reuse S01–109. [Exercise ranges](textbooks.md) compared. Individual subparts still need checking. |
+| H5 | Hodder chapter 5, PDF 10–12, 19, 25 | Height, drive power and graph area support K1, K2, K4. Page 24 contains image-based algebra. Page 28 adds power variants. |
+| H8 | Hodder chapter 8, PDF 2, 11–13, 15 | Compression distinction and stored energy support K3. See MC-Q2, Q4 and Q5. |
+| O | Oxford 7.1–7.2, PDF 3, 7–10, 14–15, 19 | Supports K1–4 and MC-Q3. Pages 7 and 8 are identical renders. |
+| C | Current spec Qs and MS | 1–54 mapped. All totals match. Detailed examples MC-A1–3 and MC-A6–9. |
+| L1 | Legacy Spec 1 Qs and MS | 1–44 mapped. All totals match. Q41 and Q43 share wording. |
+| L2 | Legacy Spec 2 Qs and MS | 1–40 mapped. 39 totals match after resolving repeated Q21. Q24 has no usable marking criteria in this extract. |
 
-Hodder and Oxford evidence is sampled OCR. Verify diagram labels and typeset expressions from the scans. Finish exercise-level analysis, record repeats and exclusions, reconcile exam parts with schemes and examiner reports, identify reprints and record peer review. No publisher or exam collection is signed off. The historic UNHOMED flags conflict with live tools such as S73 in Elastic. Use code and tests until the style audit is complete.
+The [chain register](chains.md) is a first pass. The sum of each question’s printed allocations was compared with the scheme total in the original PDF, excluding L2-24. Matching totals cannot verify the award of individual method marks. Hodder and Oxford evidence combines OCR and selected visual checks. Verify diagram labels and typeset expressions from the scans. Finish exercise-level analysis, record repeats and exclusions, reconcile exam parts with schemes and examiner reports, identify reprints and record peer review. No publisher or exam collection is signed off. The historic UNHOMED flags conflict with live tools such as S73 in Elastic. Use code and tests until the style audit is complete.
