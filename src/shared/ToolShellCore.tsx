@@ -1,6 +1,6 @@
 import { Suspense, lazy, useState, useEffect, useRef, useMemo, type ReactNode } from "react";
 import { useDevMode } from "../devMode";
-import { RefreshCw, Eye, Home, Menu, X, ChevronLeft, MoreHorizontal } from "lucide-react";
+import { RefreshCw, Eye, Home, Menu, X, ChevronLeft, MoreHorizontal, ListOrdered } from "lucide-react";
 import { SubToolMenu } from "./components/SubToolMenu";
 import { homeTarget } from "./homeTarget";
 import type { DifficultyLevel, AnyQuestion, WorkingStep, ToolConfig, InfoSection, PrintMode, QOSnapshot, ToolShellDefaults } from "./types";
@@ -840,12 +840,17 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
     const answerOn = mode === "whiteboard" ? showWhiteboardAnswer : showAnswer;
     const toggleAnswer = () => (mode === "whiteboard" ? setShowWhiteboardAnswer(!showWhiteboardAnswer) : setShowAnswer(!showAnswer));
     if (restyle) {
-      // the level, Question Options and the pin are in the header card; the actions float at the bottom right, as in the Studio and Decision tools
+      // the level, Question Options and the pin are in the header card; the actions float at the bottom corners, as in the Studio and Decision tools:
+      // "Show the working" bottom left, "New question" bottom right. The shell has one switch for the working and the answer, so there is one button for it.
       return (
-        <div className="fixed bottom-4 right-4 z-20 flex items-center gap-2 [&_button]:whitespace-nowrap">
-          <button onClick={toggleAnswer} className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-slate-700 shadow-lg ring-1 ring-slate-200 hover:bg-slate-50"><Eye size={16} /> {answerOn ? "Hide answer" : "Reveal answer"}</button>
-          <button onClick={handleNewQuestion} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-xl shadow-indigo-300/60 transition hover:bg-indigo-700"><RefreshCw size={16} /> New question</button>
-        </div>
+        <>
+          <div className="fixed bottom-4 left-4 z-20 [&_button]:whitespace-nowrap">
+            <button onClick={toggleAnswer} aria-pressed={answerOn} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-lg shadow-indigo-200 hover:bg-indigo-700"><ListOrdered size={16} /> {answerOn ? "Hide the working" : "Show the working"}</button>
+          </div>
+          <div className="fixed bottom-4 right-4 z-20 [&_button]:whitespace-nowrap">
+            <button onClick={handleNewQuestion} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-xl shadow-indigo-300/60 transition hover:bg-indigo-700"><RefreshCw size={16} /> New question</button>
+          </div>
+        </>
       );
     }
     return (
