@@ -4,7 +4,7 @@ import { RefreshCw, Eye, Home, Menu, X, ChevronLeft, MoreHorizontal, ListOrdered
 import { homeTarget } from "./homeTarget";
 import type { DifficultyLevel, AnyQuestion, WorkingStep, ToolConfig, InfoSection, PrintMode, QOSnapshot, ToolShellDefaults } from "./types";
 import { SubToolMenu } from "./components/SubToolMenu";
-import { PAGE_BG, getQuestionBg, getStepBg } from "./colors";
+import { PAGE_BG, LV_LABELS, getQuestionBg, getStepBg } from "./colors";
 import { commonPrompt, withoutPrompt } from "./prompts";
 import { normalizeMultiSelect, resolveMultiSelectValues, makeUniqueQ } from "./helpers";
 import { loadKaTeX } from "./katex";
@@ -33,6 +33,7 @@ import { depthOnTool, type DepthItem, type DepthOptionInfo } from "./depth";
 import { SkillOverlay } from "./skills";
 import { useQuestionKeeper } from "./questionKeeper";
 import { useRecentQuestions, questionFingerprint } from "./recentQuestions";
+import { FitBox } from "./components/FitBox";
 import { PinButton } from "./components/PinButton";
 import { useLayoutMode, usePhoneDevice } from "./layoutMode";
 import { LessonsPage } from "./components/LessonsPage";
@@ -817,25 +818,14 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
     </label>
   );
 
+  const wsControlProps = {
+    advancedToggle, config, defaults, currentTool, customPrintHandler, getInstruction, qoEl, showLevelToggle, toolLevels, availableLevels, difficulty, diffToggle, diffLevels, isDifferentiated, toggleDiffLevel, toggleDiffMode, diffSameSize, setDiffSameSize, diffColorLevels, setDiffColorLevels, numQuestions, setNumQuestions, effCols, maxCols, colCap, setNumColumns, wsSettingsOpen, setWsSettingsOpen, worksheetLayout, setWorksheetLayout, worksheetBorders, setWorksheetBorders, condensedWording, setCondensedWording, sharedPrompt, hideRepeatedText, setHideRepeatedText, hasSmartProgressor, smartProgressorEnabled, setSmartProgressorEnabled, worksheet, worksheetWrapRef, handleGenerateWorksheet, showWorksheetAnswers, setShowWorksheetAnswers, printMode, setPrintMode,
+  };
   const renderControlBar = () => {
     if (mode === "worksheet") {
       // Standard mode only — advanced mode renders via the WorksheetBuilder header slot.
       return (
-        screen("Worksheet controls", <WorksheetControls
-          advancedToggle={advancedToggle} config={config} defaults={defaults} currentTool={currentTool} customPrintHandler={customPrintHandler}
-          getInstruction={getInstruction} qoEl={qoEl}
-          showLevelToggle={showLevelToggle} toolLevels={toolLevels} availableLevels={availableLevels} difficulty={difficulty}
-          diffToggle={diffToggle} diffLevels={diffLevels} isDifferentiated={isDifferentiated} toggleDiffLevel={toggleDiffLevel} toggleDiffMode={toggleDiffMode}
-          diffSameSize={diffSameSize} setDiffSameSize={setDiffSameSize} diffColorLevels={diffColorLevels} setDiffColorLevels={setDiffColorLevels}
-          numQuestions={numQuestions} setNumQuestions={setNumQuestions} effCols={effCols} maxCols={maxCols} colCap={colCap} setNumColumns={setNumColumns}
-          wsSettingsOpen={wsSettingsOpen} setWsSettingsOpen={setWsSettingsOpen}
-          worksheetLayout={worksheetLayout} setWorksheetLayout={setWorksheetLayout} worksheetBorders={worksheetBorders} setWorksheetBorders={setWorksheetBorders}
-          condensedWording={condensedWording} setCondensedWording={setCondensedWording}
-          sharedPrompt={sharedPrompt} hideRepeatedText={hideRepeatedText} setHideRepeatedText={setHideRepeatedText}
-          hasSmartProgressor={hasSmartProgressor} smartProgressorEnabled={smartProgressorEnabled} setSmartProgressorEnabled={setSmartProgressorEnabled}
-          worksheet={worksheet} worksheetWrapRef={worksheetWrapRef} handleGenerateWorksheet={handleGenerateWorksheet}
-          showWorksheetAnswers={showWorksheetAnswers} setShowWorksheetAnswers={setShowWorksheetAnswers} printMode={printMode} setPrintMode={setPrintMode}
-        />)
+        screen("Worksheet controls", <WorksheetControls {...wsControlProps} />)
       );
     }
 
@@ -1008,6 +998,19 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const onTopics = topicsOpen && toolKeys.length > 1 && !inLessonDeck;
   const hasSubs = toolKeys.length > 1;
   const showQuestionControls = !onTopics && (mode === "whiteboard" || mode === "single");
+  // every mode keeps its own controls in this one bar: the level and Question Options for the question pages and Depth, the worksheet's own pair (levels that can be several, Differentiated) for a standard Worksheet
+  const barLevels = !onTopics && (mode === "whiteboard" || mode === "single" || mode === "depth");
+  const wsLevelPills = showLevelToggle && (
+    <div className="flex items-center gap-1.5">
+      <div className="flex h-10 items-center gap-0.5 rounded-full bg-slate-100 p-0.5 ring-1 ring-slate-200">
+        {toolLevels.map(val => {
+          const active = diffToggle ? diffLevels.includes(val) : difficulty === val;
+          return <button key={val} onClick={() => toggleDiffLevel(val)} aria-pressed={active} className={`h-full rounded-full px-4 text-sm font-semibold transition-colors ${active ? "bg-indigo-600 text-white shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>{LV_LABELS[val]}</button>;
+        })}
+      </div>
+      {levelInfoBtn}
+    </div>
+  );
   const topRow = onTopics ? (
     <div className="flex items-center gap-3">
       {homeBtn}
@@ -1022,10 +1025,10 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
         {hasSubs && !onTopics && <div className="truncate text-[11px] font-semibold uppercase tracking-wider text-slate-400">{config.pageTitle}</div>}
         <h1 className="truncate text-lg font-semibold tracking-tight text-slate-900">{hasSubs && !onTopics ? config.tools[currentTool].name : config.pageTitle}</h1>
       </div>
-      {showQuestionControls && (
+      {barLevels && (
         <div className="flex min-w-0 items-center gap-5">
           {showLevelToggle && <div className="flex items-center gap-1.5"><DifficultyToggle compact value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />{levelInfoBtn}</div>}
-          {qoEl()}
+          {(mode !== "depth" || Object.keys(depthOptionInfo).length > 0) && qoEl()}
         </div>
       )}
       <div className="ml-auto flex shrink-0 items-center gap-5">
@@ -1071,8 +1074,17 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
                   headerSlot={advancedToggle}
                 />)
               : <>
-                  {renderControlBar()}
-                  <div ref={worksheetWrapRef}>{renderWorksheet()}</div>
+                  {screen("Worksheet actions", <WorksheetControls {...wsControlProps} part="actions" />)}
+                  {/* the worksheet's own controls: a bar of their own under the page bar, not squeezed into it */}
+                  <div className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-slate-300 bg-white px-7 py-3 shadow-card [&_.qo-pill]:h-10 [&_.qo-pill]:py-0 [&_button]:whitespace-nowrap">
+                    {wsLevelPills}
+                    {qoEl(isDifferentiated)}
+                    {showLevelToggle && <button onClick={toggleDiffMode} disabled={availableLevels.length < 2} aria-pressed={diffToggle} className={`h-10 rounded-full px-4 text-sm font-semibold ring-1 transition-colors disabled:opacity-40 ${diffToggle ? "bg-indigo-600 text-white ring-indigo-600" : "bg-white text-slate-700 ring-slate-300 hover:bg-slate-50"}`}>Differentiated</button>}
+                    <div className="ml-auto">{screen("Worksheet settings", <WorksheetControls {...wsControlProps} part="settings" />)}</div>
+                  </div>
+                  <div className="flex flex-col" style={{ height: "max(420px, calc(100dvh - 19.5rem))" }}>
+                    <FitBox anchor="top"><div ref={worksheetWrapRef}>{renderWorksheet()}</div></FitBox>
+                  </div>
                 </>
           )}
           {mode === "teach" && showTeach && (
@@ -1086,11 +1098,6 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
           )}
           {mode === "depth" && showDepth && !lessonDepthItem && (
             <div className="flex flex-col gap-6">
-              <div className="rounded-2xl border border-slate-200 shadow-card bg-white p-4 flex flex-wrap items-center justify-center gap-4">
-                <div className="flex items-center gap-1.5"><DifficultyToggle value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />{levelInfoBtn}</div>
-                {/* the same Question Options as every other mode: they decide which Depth questions are possible */}
-                {Object.keys(depthOptionInfo).length > 0 && qoEl()}
-              </div>
               {screen("Depth", <DepthMode onEditInDeck={devMode && !phoneDevice ? setDepthSend : undefined} items={toolDepthItems} level={difficulty} onLevelChange={l => setDifficultyGuarded(l)} itemId={depthItemId} onItemChange={setDepthItemId} optionInfo={depthOptionInfo} activeOptions={depthActiveOptions} />)}
             </div>
           )}

@@ -12,10 +12,13 @@ export const PrintSplitButton = ({
   onPrint,
   printMode,
   setPrintMode,
+  pill = false,
 }: {
   onPrint: (mode: PrintMode) => void;
   printMode: PrintMode;
   setPrintMode: (m: PrintMode) => void;
+  /** the restyle: a white round pill that opens its menu upwards, to sit in the floating bottom bar */
+  pill?: boolean;
 }) => {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -32,24 +35,24 @@ export const PrintSplitButton = ({
 
   return (
     <div className="relative flex-shrink-0" ref={ref}>
-      <div className="flex rounded-xl overflow-hidden shadow-sm" style={{ border: "none" }}>
+      <div className={pill ? "flex h-10 overflow-hidden rounded-full bg-white text-slate-700 shadow-lg ring-1 ring-slate-300" : "flex rounded-xl overflow-hidden shadow-sm"} style={{ border: "none" }}>
         <button
           data-trusted-click
           onClick={() => onPrint(printMode)}
-          className="px-5 py-2 bg-green-700 text-white font-bold text-base hover:bg-green-800 flex items-center gap-2 transition-colors"
+          className={pill ? "flex items-center gap-2 pl-4 pr-3 text-sm font-semibold hover:bg-slate-50 transition-colors" : "px-5 py-2 bg-green-700 text-white font-bold text-base hover:bg-green-800 flex items-center gap-2 transition-colors"}
         >
           <Printer size={18} /> {PRINT_MODE_LABELS[printMode]}
         </button>
-        <div style={{ width: "1px", backgroundColor: "rgba(255,255,255,0.3)", flexShrink: 0 }} />
+        <div style={{ width: "1px", backgroundColor: pill ? "#cbd5e1" : "rgba(255,255,255,0.3)", flexShrink: 0 }} />
         <button
           onClick={() => setOpen(o => !o)}
-          className="px-2.5 py-2 bg-green-700 text-white hover:bg-green-800 flex items-center transition-colors"
+          className={pill ? "flex items-center px-2.5 hover:bg-slate-50 transition-colors" : "px-2.5 py-2 bg-green-700 text-white hover:bg-green-800 flex items-center transition-colors"}
         >
           <ChevronDown size={16} style={{ transition: "transform 0.15s", transform: open ? "rotate(180deg)" : "rotate(0)" }} />
         </button>
       </div>
       {open && (
-        <div className="absolute right-0 top-full mt-1.5 bg-white rounded-xl shadow-xl border border-gray-200 z-50 overflow-hidden" style={{ minWidth: "160px" }}>
+        <div className={`absolute right-0 ${pill ? "bottom-full mb-1.5" : "top-full mt-1.5"} bg-white rounded-xl shadow-xl border border-gray-200 z-50 overflow-hidden`} style={{ minWidth: "160px" }}>
           {(["both", "questions", "answers"] as PrintMode[]).map(m => (
             <button
               key={m}
