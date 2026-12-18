@@ -1,3 +1,4 @@
+// Layer 3 · exploratory prototype. Marking rules are author proposals.
 // Local authoring trial. Run with node exam.mjs 0, or use --check for all variants.
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";

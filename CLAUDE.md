@@ -7,7 +7,7 @@ CLAUDE.md is read automatically by Claude Code at the start of every session. It
 ---
 
 ## Documentation map — which doc, and when
-For Further Maths research, both Claude and Codex start at [topic knowledge](specs/knowledge/README.md). Record only source-backed distinctions, justified deductions and explicit gaps. Resource design is a separate task.
+For Further Maths, follow the [four layers](specs/README.md). Keep evidence in specs/knowledge, optional implications in specs/ideas and project decisions in their design briefs. Extraction and its review cover Layers 1–2 only.
 
 The repo's knowledge is split across a small set of docs, each with one job. Read
 this table first; it tells you where to look and where to write.

@@ -1,6 +1,6 @@
 // Run with node specs/knowledge/check.mjs from the repository root.
 import { readFileSync, readdirSync, existsSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 import assert from "node:assert/strict";
 
 const root = "specs/knowledge";
@@ -11,7 +11,10 @@ function checkLinks(dir) {
     if (file.isDirectory()) checkLinks(path);
     else if (file.name.endsWith(".md")) {
       for (const [, url] of read(path).matchAll(/\]\(([^)]+)\)/g)) {
-        if (!/^https?:/.test(url)) assert(existsSync(join(dirname(path), url.split("#")[0])), path + " → " + url);
+        if (/^https?:/.test(url)) continue;
+        const target = resolve(dirname(path), url.split("#")[0]);
+        assert(existsSync(target), path + " → " + url);
+        assert(!target.startsWith(resolve("specs/ideas") + sep), "Keep Layer 3 outside the extraction: " + path);
       }
     }
   }
@@ -19,7 +22,9 @@ function checkLinks(dir) {
 checkLinks(root);
 
 const mc = join(root, "mechanics/MC-work-energy-and-power");
-const styles = new Set([...read("specs/corpus/mechanics-mc-question-styles.md").matchAll(/^\| (S\d+) \|/gm)].map(m => m[1]));
+const corpus = read("specs/corpus/mechanics-mc-question-styles.md");
+assert(!/^\| ID .*\| Home \|/m.test(corpus), "Keep proposed tool assignments in Layer 3");
+const styles = new Set([...corpus.matchAll(/^\| (S\d+) \|/gm)].map(m => m[1]));
 function rows(name) {
   const table = new Map();
   for (const line of read(join(mc, name)).split("\n")) {

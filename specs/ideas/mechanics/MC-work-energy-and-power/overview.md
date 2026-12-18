@@ -1,5 +1,7 @@
 # Work, energy and power · student overview
 
+> Layer 3 · exploratory material. No design approval is implied. See the [ideas register](README.md).
+
 ## Which equation will help?
 
 | What do you know? | Start here | Check before solving |

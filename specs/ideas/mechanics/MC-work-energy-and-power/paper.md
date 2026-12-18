@@ -1,5 +1,7 @@
 # MC practice paper · 28 marks
 
+> Layer 3 · exploratory material. No design approval is implied. See the [ideas register](README.md).
+
 Original classroom trial · 21 marks of AS content followed by 7 marks of A-level content. Show your working.
 
 ## Question 1 · 6 marks

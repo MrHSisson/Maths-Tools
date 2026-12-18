@@ -1,4 +1,4 @@
-# Further Maths extraction
+# Layer 2 · Pure abstraction
 
 Use [coverage](coverage.md) to find a topic. Read its evidence limits before relying on a claim. The [MC pilot](mechanics/MC-work-energy-and-power/README.md) awaits [independent review](mechanics/MC-work-energy-and-power/review.md).
 

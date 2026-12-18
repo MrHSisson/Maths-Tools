@@ -45,6 +45,13 @@ Updated the Further Mechanics revision cards on signed work, energy stores and m
 Agent: Codex
 Notes: Build Log block "Codex — MC pre-review · 18 December 2026". Branch codex/knowledge-mc.
 
+## 2026-12-18 — Four layers for Further Maths
+
+Separated original materials, pure abstraction, project ideas and actual designs in the specs index and agent guidance. Moved the trial files and historical MC tool assignments into specs/ideas. Kept the mathematical rows and source IDs in the corpus. No classroom behaviour changed.
+
+Agent: Codex
+Notes: Build Log block "Codex — four layers · 18 December 2026". Branch codex/knowledge-mc.
+
 ## 2026-12-18 — Further Maths topic research and the MC pilot
 
 Added a shared method and templates in specs/knowledge, linked from the specs index, sources and A-level Further Maths playbook. The MC pilot indexes 138 question entries and checks selected chains. Full paper review and independent sign-off remain open. The Power test now distinguishes exact zero resistance from floating point noise in the force balance. No classroom tools changed.

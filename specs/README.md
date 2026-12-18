@@ -1,6 +1,15 @@
-# Specs — design briefs for Claude Code
+# Further Maths · four layers
 
-For Claude and Codex, start with the [shared knowledge and coverage register](knowledge/README.md) before writing a Further Maths brief.
+| Layer | Question | Record |
+|---|---|---|
+| 1. Raw materials | What does the original say? | Private Drive originals, located through [sources](sources.md). |
+| 2. Pure abstraction | What can we establish from those materials? | [Knowledge](knowledge/README.md), source-backed task shapes, justified deductions and explicit gaps. |
+| 3. Project implications and ideas | What might this mean for Maths-Tools? | [Ideas](ideas/README.md), including hypotheses, alternatives and exploratory drafts. |
+| 4. Actual designs | What have we chosen to design and how will it work? | Specific project briefs such as the [MC programme](further-mechanics-mc.md). Check each brief’s approval and implementation status. |
+
+Follow links back to the evidence. During extraction, stop at Layer 2. If a useful implication occurs, park it in Layer 3 without developing it. No quota of ideas or designs is required. Move an idea into a design conversation only when Harry chooses to pursue it. A design decision never changes what a source says.
+
+## Design briefs
 
 Completed design briefs, produced by thinking a build through with **Claude in a
 normal chat** (repo linked; see `../docs/design/DESIGN_STUDIO.md`) and implemented by **Claude

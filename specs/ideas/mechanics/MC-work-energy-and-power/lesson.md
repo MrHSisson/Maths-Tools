@@ -1,5 +1,7 @@
 # Lesson brief · Does a falling object always speed up?
 
+> Layer 3 · exploratory material. No design approval is implied. See the [ideas register](README.md).
+
 AS Further Maths · suggested 50 minutes · MC1, MC2, MC3 and MC5 · Work Done and Energy tools
 
 Pupils should be able to distinguish work by a single force from net work, read work from a graph and use it to predict a speed. They need signed arithmetic, triangle and trapezium areas and kinetic energy. Ask for a prediction in words before calculators appear.

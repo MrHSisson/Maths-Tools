@@ -1,6 +1,6 @@
 # MC independent extraction review
 
-Review the [MC record](README.md) against the [originals](evidence.md). Report findings before editing. Limit the review to accuracy, omissions, attribution and unnecessary content. No resource creation, product audit or teaching recommendations.
+Review Layers 1 and 2 only. Exclude specs/ideas and design briefs as evidence. Review the [MC record](README.md) against the [originals](evidence.md). Report findings before editing. Limit the review to accuracy, omissions, attribution and unnecessary content. No resource creation, product audit or teaching recommendations.
 
 1. Check MC1–7 and AS boundaries against both published specifications. Trace each mathematical rule to its source or derive it from stated assumptions. Flag any missing conditions.
 2. Compare the numbered exercises and worked examples with the assigned methods. Check diagrams and multi-column scans directly. Start with H5 5.3 Q9, H8 8.2 Q3–4, Oxford 7.1B Q28 and 7.2B Q6 and Q11. Record every range actually examined. A matching count alone does not validate a mapping.

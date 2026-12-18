@@ -1,5 +1,7 @@
 # MC teaching proposals
 
+> Layer 3 · exploratory material. No design approval is implied. See the [ideas register](README.md).
+
 These are diagnostic ideas for Harry to review. No frequency of student errors is inferred.
 
 | ID | Prompt and likely error | Representation and next step |

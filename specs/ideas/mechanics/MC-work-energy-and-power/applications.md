@@ -1,4 +1,6 @@
-# MC development trial · review before rollout
+# MC development trial
+
+> Layer 3 · exploratory material. No design approval is implied. See the [ideas register](README.md).
 
 ## What the foundation supported
 
