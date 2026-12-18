@@ -837,22 +837,32 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
       );
     }
 
+    const answerOn = mode === "whiteboard" ? showWhiteboardAnswer : showAnswer;
+    const toggleAnswer = () => (mode === "whiteboard" ? setShowWhiteboardAnswer(!showWhiteboardAnswer) : setShowAnswer(!showAnswer));
     return (
       <div className={restyle ? "px-5 py-3" : "px-5 py-4 rounded-2xl border border-slate-200"} style={restyle ? undefined : { backgroundColor: qBg }}>
         <div className="flex flex-wrap items-center justify-between gap-x-2 xl:gap-x-4 gap-y-3 [&_button]:whitespace-nowrap">
           {showLevelToggle && <div className="flex items-center gap-1.5"><DifficultyToggle value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />{levelInfoBtn}</div>}
-          {qoEl()}
-          <div className="flex gap-2 xl:gap-3 items-center">
-            <PinButton keeper={keeperOn} />
-            <button onClick={handleNewQuestion} className={`px-4 xl:px-6 py-2 font-semibold text-base flex items-center gap-2 ${restyle ? "bg-white text-slate-700 rounded-full ring-1 ring-slate-300 shadow-sm hover:bg-slate-50" : "bg-blue-900 text-white rounded-xl hover:bg-blue-800"}`}>
-              <RefreshCw size={18} /> New Question
-            </button>
-            <button onClick={() => mode === "whiteboard" ? setShowWhiteboardAnswer(!showWhiteboardAnswer) : setShowAnswer(!showAnswer)}
-              className="px-4 xl:px-6 py-2 bg-blue-900 text-white rounded-xl font-semibold text-base hover:bg-blue-800 flex items-center gap-2">
-              <Eye size={18} /> {(mode === "whiteboard" ? showWhiteboardAnswer : showAnswer) ? "Hide Answer" : "Show Answer"}
-            </button>
-          </div>
+          {restyle ? <div className="flex items-center gap-2">{qoEl()}<PinButton keeper={keeperOn} /></div> : qoEl()}
+          {!restyle && (
+            <div className="flex gap-2 xl:gap-3 items-center">
+              <PinButton keeper={keeperOn} />
+              <button onClick={handleNewQuestion} className="px-4 xl:px-6 py-2 font-semibold text-base flex items-center gap-2 bg-blue-900 text-white rounded-xl hover:bg-blue-800">
+                <RefreshCw size={18} /> New Question
+              </button>
+              <button onClick={toggleAnswer} className="px-4 xl:px-6 py-2 bg-blue-900 text-white rounded-xl font-semibold text-base hover:bg-blue-800 flex items-center gap-2">
+                <Eye size={18} /> {answerOn ? "Hide Answer" : "Show Answer"}
+              </button>
+            </div>
+          )}
         </div>
+        {/* the restyled laptop: the actions float at the bottom right, as in the Studio and Decision tools, so the card can use the whole screen above them */}
+        {restyle && (
+          <div className="fixed bottom-4 right-4 z-20 flex items-center gap-2 [&_button]:whitespace-nowrap">
+            <button onClick={toggleAnswer} className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-slate-700 shadow-lg ring-1 ring-slate-200 hover:bg-slate-50"><Eye size={16} /> {answerOn ? "Hide answer" : "Reveal answer"}</button>
+            <button onClick={handleNewQuestion} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-xl shadow-indigo-300/60 transition hover:bg-indigo-700"><RefreshCw size={16} /> New question</button>
+          </div>
+        )}
       </div>
     );
   };
@@ -1010,7 +1020,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
       {inLessonDeck && renderNavBar(false)}
       {infoModal}{levelInfoDialog}
       {openSkillId && <SkillOverlay skillId={openSkillId} onClose={() => setOpenSkillId(null)} />}
-      <div className={`${inLessonDeck ? "min-h-screen px-8 pt-3 pb-4" : "min-h-screen px-8 pt-5 pb-8"} bg-gradient-to-b from-slate-100 to-slate-200`}>
+      <div className={`${inLessonDeck ? "min-h-screen px-8 pt-3 pb-4" : "min-h-screen px-8 pt-5 pb-20"} bg-gradient-to-b from-slate-100 to-slate-200`}>
         <div className={inLessonDeck ? "mx-auto" : "max-w-6xl mx-auto"}>
           {!inLessonDeck && <div className="mb-3">{topRow}</div>}
 
