@@ -45,6 +45,13 @@ Updated the Further Mechanics revision cards on signed work, energy stores and m
 Agent: Codex
 Notes: Build Log block "Codex — MC pre-review · 18 December 2026". Branch codex/knowledge-mc.
 
+## 2026-12-18 — Further Maths progress in Project Plan
+
+Open Four layers on A-Level Further Maths or either option to see the Drive inventory, extraction review, optional ideas and design briefs. Select a chapter for its evidence links and gaps. The existing reading and delivery dots are unchanged.
+
+Agent: Codex
+Notes: Build Log block "Codex — Further Maths progress · 18 December 2026". Branch codex/knowledge-mc.
+
 ## 2026-12-18 — Four layers for Further Maths
 
 Separated original materials, pure abstraction, project ideas and actual designs in the specs index and agent guidance. Moved the trial files and historical MC tool assignments into specs/ideas. Kept the mathematical rows and source IDs in the corpus. No classroom behaviour changed.

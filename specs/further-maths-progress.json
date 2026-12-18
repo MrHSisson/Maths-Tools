@@ -1,0 +1,22 @@
+{
+  "inventoryDate": "2026-12-18",
+  "topics": {
+    "DA": { "chapters": 4, "current": 1, "legacy": 1 },
+    "DB": { "chapters": 3, "current": 1, "legacy": 2, "briefs": ["network-practice.md"] },
+    "DC": { "chapters": 4, "current": 1, "legacy": 1, "briefs": ["flow-networks.md", "flow-exam-questions.md"] },
+    "DD": { "chapters": 4, "current": 1, "legacy": 2, "briefs": ["linear-programming.md", "linear-programming-exam-questions.md"] },
+    "DE": { "chapters": 4, "current": 1, "legacy": 1, "briefs": ["critical-path.md", "cpa-exam-questions.md"] },
+    "DF": { "chapters": 4, "current": 1, "legacy": 1, "briefs": ["game-theory.md"] },
+    "DG": { "chapters": 5, "current": 1, "legacy": 0, "gap": "No legacy pair located. Check whether older papers cover this topic." },
+    "MA": { "chapters": 3, "current": 1, "legacy": 1, "briefs": ["dimensional-analysis.md"] },
+    "MB": { "chapters": 4, "current": 1, "legacy": 2 },
+    "MC": {
+      "chapters": 5, "current": 1, "legacy": 2,
+      "gap": "Legacy 2 Q24 lacks usable marking guidance. Keep its credit criteria open.",
+      "ideas": "ideas/mechanics/MC-work-energy-and-power/README.md",
+      "briefs": ["further-mechanics-mc.md", "flashcards/further-mechanics-mc.md"]
+    },
+    "MD": { "chapters": 6, "current": 1, "legacy": 2 },
+    "ME": { "chapters": 5, "current": 1, "legacy": 2 }
+  }
+}

@@ -1,11 +1,12 @@
 # Further Discrete
 - **Stage:** developing
-- **Updated:** 2026-12-16
+- **Updated:** 2026-12-18
 
 ## Intention
 The A-Level Decision Maths tools (linear programming, critical path, resource levelling and the rest) should feel like one set: same layout, same options, same way into exam questions.
 
 ## Decisions and rules
+- Open **Four layers** in Project Plan for inventory, extraction review, optional ideas and linked briefs. Select a chapter for gaps and records. Follow the [tracking workflow](../../specs/README.md#tracking-further-maths-in-project-plan) at handoff. Reading and delivery dots stay separate.
 - Each tool teaches one skill with a single row of tabs and only its own options.
 - Old links keep working: they are redirected to the right new tool.
 - Questions are checked against an independent solver before a tool goes live.

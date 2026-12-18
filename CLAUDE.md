@@ -7,7 +7,7 @@ CLAUDE.md is read automatically by Claude Code at the start of every session. It
 ---
 
 ## Documentation map — which doc, and when
-For Further Maths, follow the [four layers](specs/README.md). Keep evidence in specs/knowledge, optional implications in specs/ideas and project decisions in their design briefs. Extraction and its review cover Layers 1–2 only.
+For Further Maths, update the [Project Plan records](specs/README.md#tracking-further-maths-in-project-plan) for the layer worked on. Reading ticks cannot sign off evidence. Follow the [four layers](specs/README.md). Keep evidence in specs/knowledge, optional implications in specs/ideas and project decisions in their design briefs. Extraction and its review cover Layers 1–2 only.
 
 The repo's knowledge is split across a small set of docs, each with one job. Read
 this table first; it tells you where to look and where to write.

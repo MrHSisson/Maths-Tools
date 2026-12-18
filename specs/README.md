@@ -9,6 +9,19 @@
 
 Follow links back to the evidence. During extraction, stop at Layer 2. If a useful implication occurs, park it in Layer 3 without developing it. No quota of ideas or designs is required. Move an idea into a design conversation only when Harry chooses to pursue it. A design decision never changes what a source says.
 
+## Tracking Further Maths in Project Plan
+
+Open A-Level Further Maths → Four layers. Select a chapter to see the records and gaps. The two option playbooks show their own chapters. This view updates on deployment. Reading and delivery dots continue to track work on tools separately.
+
+Start the Handoff with the topic, layer, source range and stopping point. At close, link the changed record, list unresolved evidence and name the next check. Update only the relevant records.
+
+1. **Inventory.** Check Drive against [sources](sources.md). In [the inventory](further-maths-progress.json), count textbook PDFs and complete question/mark scheme file pairs by era. Record missing or unusable material as a gap. The date covers the full inventory. A listing establishes presence only.
+2. **Extraction and review.** Record locators, scope and exceptions in the topic folder. Update [coverage](knowledge/coverage.md) in the same change. Use `pending` when ready for independent checking. The reviewer checks against originals and records reviewer, date, scope, findings and exclusions in the topic review. Use `changes` for corrections and `reviewed` only for signed scope. Reopen affected evidence when sources or claims change. Stop here on extraction tasks.
+3. **Implications and ideas.** If worth saving, label the proposal and link its evidence under `ideas/`. Add its path to the inventory’s `ideas` field. A blank entry is fine.
+4. **Actual designs.** When Harry commissions a design, link its brief in `briefs`. Paths are relative to `specs/`. Keep approval and implementation status in the brief. Never infer either from a link.
+
+Run `node specs/knowledge/check.mjs` and `npm test -- src/tests/furtherMathsProgress.test.ts`. These check structure and links. Only an independent source check can establish fidelity.
+
 ## Design briefs
 
 Completed design briefs, produced by thinking a build through with **Claude in a

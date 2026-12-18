@@ -1,11 +1,12 @@
 # Further Mechanics
 - **Stage:** developing
-- **Updated:** 2026-12-15
+- **Updated:** 2026-12-18
 
 ## Intention
 Practice tools for every chapter of the AQA Further Maths mechanics option, built on the specification so teachers practise exactly what the papers ask.
 
 ## Decisions and rules
+- Open **Four layers** in Project Plan for inventory, extraction review, optional ideas and linked briefs. Select a chapter for gaps and records. Follow the [tracking workflow](../../specs/README.md#tracking-further-maths-in-project-plan) at handoff. Reading and delivery dots stay separate.
 - One tool per chapter, with sub-tools for clusters of statements.
 - Each chapter's tools stay behind Developing tools until the chapter is ready.
 - Every answer is re-worked by a test before the tool goes live.

@@ -6,6 +6,7 @@
 Everything about A-Level Further Maths (Decision Maths and Further Mechanics) that is not one tool's own business: reading the sources first, exam-style questions, and what a student revises with. Further Discrete and Further Mechanics are its two parts and keep what is specific to their tools; Studio migration is its own playbook.
 
 ## Decisions and rules
+- Open **Four layers** in Project Plan for inventory, extraction review, optional ideas and linked briefs. Select a chapter for gaps and records. Follow the [tracking workflow](../../specs/README.md#tracking-further-maths-in-project-plan) at handoff. Reading and delivery dots stay separate.
 - **An umbrella, not a head.** This playbook holds what both parts share; Decision Maths and Further Mechanics are its parts, each with its own page and its own Chapters at a glance (every chapter against Textbook, Exam Questions, Subtools, Exam tool, Topic page and Cards, as green dots). Student roadmaps are hidden for now.
 - **Read the sources first (Harry, 2026-12-15).** A tool is built only after we have read the textbook chapters on its topic, and its exam questions only after we have read the past papers. A tool with no record of what it was built from is not ready to go live.
 - **Write it up, never copy it.** What we read goes into the repo in our own words (the corpus of question shapes, the brief); the books and papers are never committed. `specs/sources.md` says where each is and what came from it. Switch a chapter's Textbook or Exam Questions dot on only when that is done.

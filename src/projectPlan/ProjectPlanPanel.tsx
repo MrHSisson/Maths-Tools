@@ -1,3 +1,4 @@
+import { FurtherMathsProgress } from "./FurtherMathsProgress";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Check, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Search, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
@@ -907,6 +908,7 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
         ))}</ul>
       </div>}
       <CardDots id={node.id} plan={plan} index={index} save={save} />
+      <FurtherMathsProgress id={node.id} select={select} />
       {playbook?.id === "studio-migration" && <StudioMatrix index={index} select={select} />}
       {playbook && Object.values(playbookParents).includes(playbook.id) && <PlaybookParts parent={playbook.id} index={index} select={select} />}
       {playbook && matrixHubs[playbook.id] && <ChapterMatrix hubs={matrixHubs[playbook.id]} index={index} select={select} />}

@@ -6,6 +6,8 @@ This file is read automatically by Codex. **`CLAUDE.md` is the rulebook for ever
 
 Harry runs more than one agent at once (Claude Code and Codex), each in its own session on its own branch. Both follow the same rules, update the same three places (repo, dashboard, planner) and are held to the same bar before merging. The difference is only who is working on what at the time, so say what you are in the first message and keep to it.
 
+For Further Maths, use the [tracking workflow](specs/README.md#tracking-further-maths-in-project-plan). Claim the topic, layer and range in Handoff. Close with the record, outstanding gaps and next check. Extraction ends at Layer 2.
+
 ## Setup and checks (every session)
 
 For decks and worksheets, follow `docs/LESSON.md`. Start from Harry’s teaching route. Read specialist references only as needed. For diagrams in tools, decks or worksheets, run `npm run -s lesson -- find "purpose"` first. Share the model and renderer, keep controls local, and test every supported surface. See `docs/representations.md` for extensions.
