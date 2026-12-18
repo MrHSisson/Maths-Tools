@@ -22,6 +22,6 @@ Use a title, the Stage and Updated lines, then these headings in order.
 - **References** lists one repo-relative path per bullet in backticks. End folder paths with a slash.
 - **For agents** holds current technical guidance. Earlier notes live in [history](history/) and may contain superseded decisions. They are excluded from the active catalogue.
 
-Coverage tables are generated where applicable. Put cross-cutting work under Actions on the playbook card. Put individual fixes and progressions on the affected tool, sub-tool, page or deck. Use patch notes for session history.
+Coverage tables are generated where applicable. Put cross-cutting work under Actions on the playbook card. Put individual fixes and progressions under Actions on the affected tool, sub-tool, page or deck. Use patch notes for session history.
 
 Update the date when guidance changes. Run `npm run facts` to refresh the dashboard and `npm test -- src/tests/projectPlan.test.ts src/tests/projectPlanArchive.test.ts` to check the plan.

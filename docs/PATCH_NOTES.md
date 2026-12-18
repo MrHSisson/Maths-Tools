@@ -94,6 +94,13 @@ Mapped 54 current and 84 legacy questions in specs/knowledge. Checked the two pu
 Agent: Codex
 Notes: Build Log block "Codex — MC assessment mapping · 18 December 2026". Branch codex/knowledge-mc.
 
+## 2026-12-18 — One Actions section per card
+
+Task and playbook cards group Fixes and Progressions under Actions. Cards with tasks open this section automatically. The plus button opens the form even when its list is closed.
+
+Agent: Codex
+Notes: Build Log block "Codex — Card actions · 18 December 2026". Branch codex/knowledge-mc.
+
 ## 2026-12-17 — Tablets: upright is the mobile view, sideways is the desktop view
 
 There is no separate tablet design now. A tablet held upright shows the phone's design scaled up to the screen; held sideways it shows the laptop's design shrunk to fit. On a touch tablet the page tells the browser to lay out at 480px wide (upright) or 1366px wide (sideways) and the browser scales it, so every layout rule sees the phone or the laptop it was designed for, and rotating switches between them. Without a touch screen, a browser window held upright up to 1180px wide counts as a phone. The landing menu's View as now offers Auto, Mobile and Desktop.

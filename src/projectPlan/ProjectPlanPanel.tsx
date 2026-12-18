@@ -878,10 +878,10 @@ function Part({ title, label, defaultOpen, add, onAdd, bare, children }: {
 }
 
 /** A card's list part with its own + form: Fixes or Progressions. */
-function ListPart({ node, list, items, plan, save, index, bare }: { node: PlanNode; list: TaskList; items: PlanNode[]; plan: ProjectPlan; save: Save; index: PlanIndex; bare?: boolean }) {
+function ListPart({ node, list, items, plan, save, index }: { node: PlanNode; list: TaskList; items: PlanNode[]; plan: ProjectPlan; save: Save; index: PlanIndex }) {
   const [adding, setAdding] = useState(false);
   const text = listLabels[list];
-  return <Part title={text.title} label={`${text.title} on ${node.title}`} add={text.add} defaultOpen={items.length > 0 || adding} bare={bare}
+  return <Part key={adding ? "adding" : "list"} title={text.title} label={`${text.title} on ${node.title}`} add={text.add} defaultOpen={items.length > 0 || adding} bare
     onAdd={() => setAdding(value => !value)}>
     {items.length === 0 && !adding && <p className="px-1 py-1 text-sm text-slate-500">{text.empty}</p>}
     {adding && <AddItem parent={node.id} plan={plan} save={save} list={list} inline close={() => setAdding(false)} />}
@@ -962,11 +962,10 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
       {playbook?.id === "studio-migration" && <StudioMatrix index={index} select={select} />}
       {playbook && Object.values(playbookParents).includes(playbook.id) && <PlaybookParts parent={playbook.id} index={index} select={select} />}
       {playbook && matrixHubs[playbook.id] && <ChapterMatrix hubs={matrixHubs[playbook.id]} index={index} select={select} />}
-      {playbook
-        ? <Collapsible title="Actions" label={`Actions on ${node.title}`} defaultOpen={tasks.length > 0}>
-          {(["fix", "progression"] as const).map(list => <ListPart key={list} bare node={node} list={list} items={tasks.filter(task => listOf(task) === list)} plan={plan} save={save} index={index} />)}
-        </Collapsible>
-        : (["fix", "progression"] as const).map(list => <ListPart key={list} node={node} list={list} items={tasks.filter(task => listOf(task) === list)} plan={plan} save={save} index={index} />)}
+      <Collapsible title="Actions" label={`Actions on ${node.title}`} defaultOpen={tasks.length > 0}>
+        {(["fix", "progression"] as const).map(list => <ListPart key={list} node={node} list={list}
+          items={tasks.filter(task => listOf(task) === list)} plan={plan} save={save} index={index} />)}
+      </Collapsible>
       {!lowest && <Part title="Sub-tree" label={`Branches in ${node.title}`} add="Add branch" onAdd={() => setAction("add")}>
         {branches.length === 0 && <p className="px-1 py-1 text-sm text-slate-500">No branches below this card yet.</p>}
         {branches.length > 0 && <ul className="divide-y divide-slate-200">
