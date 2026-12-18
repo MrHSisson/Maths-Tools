@@ -254,7 +254,10 @@ const initialNodes = [
 
 export function withCatalogue(plan: ProjectPlan): ProjectPlan {
   const ids = new Set(plan.nodes.map(node => node.id));
+  const titles = new Map(playbookBooks.map(book => [playbookNodeId(book.id), book.title]));
   const nodes = plan.nodes.map(node => {
+    const title = titles.get(node.id);
+    if (title && title !== node.title) return { ...node, title };
     const chapter = chapterByTool.get(node.id);
     // On first load, group existing tools that still sit directly under their hub.
     return chapter && node.parent === chapter.hub && !ids.has(chapter.id) ? { ...node, parent: chapter.id } : node;

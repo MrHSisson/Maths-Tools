@@ -127,7 +127,9 @@ describe("shared project plan", () => {
   it("gives every playbook one card, starting empty, and keeps it stable", () => {
     const first = withCatalogue(emptyPlan);
     const cards = first.nodes.filter(node => node.id.startsWith("playbook:") && node.parent === null);
-    expect(cards).toHaveLength(15);
+    expect(cards).toHaveLength(13);
+    expect(cards.map(card => card.id)).not.toContain("playbook:ideas");
+    expect(cards.map(card => card.id)).not.toContain("playbook:project-plan");
     expect(first.nodes.filter(node => node.parent === "playbook:decks")).toHaveLength(0);
     expect(withCatalogue(first)).toEqual(first);
   });
@@ -267,4 +269,12 @@ it("groups Structure by subject, keeping hubs and custom areas visible once", ()
   expect(sections[1][1].map(n => n.id)).toEqual(expect.arrayContaining(["decision-overview", "further-mechanics"]));
   expect(sections[3][1]).toEqual([custom]);
   expect(sections.flatMap(([, nodes]) => nodes.map(n => n.id)).sort()).toEqual([custom, ...roots].map(n => n.id).sort());
+});
+
+it("keeps saved work attached when a playbook is renamed", () => {
+  const id = "playbook:pictures";
+  const task = makeNode("saved-picture-task", id, "Review", "task");
+  const plan = withCatalogue({ ...emptyPlan, nodes: [makeNode(id, null, "Pictures", "branch"), task] });
+  expect(plan.nodes.find(node => node.id === id)?.title).toBe("Representations");
+  expect(plan.nodes).toContainEqual(task);
 });

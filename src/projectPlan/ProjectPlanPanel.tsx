@@ -10,7 +10,7 @@ import { ToolsSection } from "../admin/ToolsSection";
 import { DecksSection } from "../admin/DecksSection";
 import { Dot } from "../admin/ui";
 import { PlanReference, isPlanReference } from "./PlanReference";
-import { Blocks, type Section } from "../admin/DevelopmentsPage";
+import { Blocks, inline, type Section } from "../admin/DevelopmentsPage";
 import docs from "../generated/adminDocs.json";
 import { PAGE_BG } from "../shared/colors";
 
@@ -203,7 +203,7 @@ function MapNode({ node, index, select, expandedIds, toggle, area = false, showS
 }
 
 interface PlaybookDoc { id: string; title: string; stage?: string; updated: string; sections: Section[] }
-const playbookDocs = docs.playbooks as unknown as PlaybookDoc[];
+const playbookDocs = [...docs.playbooks as unknown as PlaybookDoc[]].sort((a, b) => a.title.localeCompare(b.title));
 
 const playbookStages = [
   { key: "developing", label: "Developing", note: "being built, rules may still move" },
@@ -237,7 +237,7 @@ function PlaybookPartsList({ parts, row, open, toggle }: { open: boolean; toggle
 function Playbooks({ index, select, expandedIds, toggle }: { expandedIds: ReadonlySet<string>; toggle: (id: string) => void; index: PlanIndex; select: (id: string) => void }) {
   return <section aria-label="Playbooks" className="space-y-2">
     <h3 className="border-b border-slate-200 py-2 text-sm font-semibold text-slate-900">Playbooks</h3>
-    <p className="text-xs text-slate-600">How we handle each essential chunk of the site: what it is for, the rules we have settled and the routines we follow. Each has one card for its fixes and progressions.</p>
+    <p className="text-xs text-slate-600">Open a playbook for agreed rules, the workflow and its actions.</p>
     {playbookStages.map(stage => {
       const books = playbookDocs.filter(book => !playbookParents[book.id] && (playbookStages.some(item => item.key === book.stage) ? book.stage : "developing") === stage.key);
       const row = (book: PlaybookDoc, part = false) => {
@@ -281,25 +281,54 @@ function PlaybookIntro({ book }: { book: PlaybookDoc }) {
   return section ? <p className="mt-2 text-base leading-relaxed text-slate-900">{section.blocks.map(block => block.t === "p" ? block.s.replace(/[`*]/g, "") : "").join(" ")}</p> : null;
 }
 
-/** The rest of a playbook (decisions and rules, routines, where to read more, For agents), folded under the card's own lists. */
 function PlaybookBody({ book }: { book: PlaybookDoc }) {
-  return <Collapsible title="Decisions, routines and more" label="Decisions, routines and more" defaultOpen={false}>
+  return <Collapsible title="Decisions and workflow" label="Decisions and workflow">
     <PlaybookSections book={book} />
   </Collapsible>;
 }
 
+const referenceNames: Record<string, string> = {
+  "specs/README.md": "Four layers and tracking",
+  "specs/knowledge/coverage.md": "Extraction coverage",
+  "specs/sources.md": "Source inventory",
+  "specs/knowledge/mechanics/MC-work-energy-and-power/review.md": "MC independent review brief",
+  "CLAUDE.md": "Project rules",
+};
+
+function RepoLink({ path, children }: { path: string; children: ReactNode }) {
+  const revision = import.meta.env.VITE_VERCEL_GIT_COMMIT_SHA || "main";
+  const kind = path.endsWith("/") ? "tree" : "blob";
+  return <a href={`https://github.com/MrHSisson/Maths-Tools/${kind}/${revision}/${path}`}
+    target="_blank" rel="noreferrer" className="break-words text-teal-800 underline underline-offset-2">{children}</a>;
+}
+
 function PlaybookSections({ book }: { book: PlaybookDoc }) {
-  return <div className="space-y-4 pb-2">
-    {book.sections.filter(section => !/^intention/i.test(section.title)).map(section => /^for agents/i.test(section.title)
-      ? <details key={section.title} className="border-t border-slate-200 pt-2">
-        <summary className="min-h-11 cursor-pointer py-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{section.title} (detail for sessions)</summary>
-        <Blocks blocks={section.blocks} />
-      </details>
-      : <div key={section.title}>
-          <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-600">{section.title}</h4>
-          <Blocks blocks={section.blocks} />
-        </div>)}
-    {book.updated && <p className="text-xs text-slate-500">Updated {book.updated.slice(0, 10)}</p>}
+  return <div className="space-y-3 pb-2 text-sm leading-relaxed text-slate-700">
+    {book.sections.filter(section => section.title !== "Intention").map(({ title, blocks }) => {
+      if (title === "For agents") return <details key={title} className="border-t border-slate-200">
+        <summary className="cursor-pointer py-2 font-medium">{title}</summary>
+        <Blocks blocks={blocks} />
+        <RepoLink path={`docs/playbooks/history/${book.id}.md`}>Earlier notes (historical)</RepoLink>
+      </details>;
+      if (title === "References") return <details key={title} className="border-t border-slate-200">
+        <summary className="cursor-pointer py-2 font-medium">{title}</summary>
+        <ul>{blocks.flatMap(block => block.t === "ul" ? block.items : []).map(item => {
+          const path = item.replace(/`/g, "");
+          const related = playbookDocs.find(other => path === `docs/playbooks/${other.id}.md`);
+          return <li key={path} className="py-1 [overflow-wrap:anywhere]"><RepoLink path={path}>{related?.title ?? referenceNames[path] ?? path}</RepoLink></li>;
+        })}</ul>
+      </details>;
+      const List = title === "Workflow" ? "ol" : "ul";
+      return <div key={title}>
+        <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-600">{title}</h4>
+        {blocks.map((block, i) => block.t === "ul"
+          ? <List key={i} className={`space-y-1 pl-5 ${List === "ol" ? "list-decimal" : "list-disc"}`}>
+            {block.items.map((item, j) => <li key={j}>{inline(item)}</li>)}
+          </List>
+          : <Blocks key={i} blocks={[block]} />)}
+      </div>;
+    })}
+    <p className="text-xs text-slate-500">Updated {book.updated}</p>
   </div>;
 }
 
@@ -926,6 +955,8 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
           <li key={id}><button className="min-h-11 break-words text-left text-teal-800 hover:underline" onClick={() => select(id)}>{index.byId.get(id)?.title}</button></li>
         ))}</ul>
       </div>}
+      {playbook && <PlaybookBody book={playbook} />}
+      {playbook?.id === "depth" && <DepthRollout index={index} select={select} />}
       <CardDots id={node.id} plan={plan} index={index} save={save} />
       {playbook?.id === "a-level-further-maths" && <ChapterMatrix hubs={Object.values(matrixHubs).flat()} index={index} select={select} />}
       {playbook?.id === "studio-migration" && <StudioMatrix index={index} select={select} />}
@@ -942,8 +973,6 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
           {branches.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} />)}
         </ul>}
       </Part>}
-      {playbook?.id === "depth" && <DepthRollout index={index} select={select} />}
-      {playbook && <PlaybookBody book={playbook} />}
       <ToolFeatures id={node.id} />
     </>}
   </section>;

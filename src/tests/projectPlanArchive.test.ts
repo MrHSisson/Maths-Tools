@@ -30,3 +30,13 @@ describe("project plan hides archived strands without deleting them", () => {
     expect(saved.nodes.some(n => n.id === "fix-cpu")).toBe(true);
   });
 });
+
+it("keeps retired playbook actions in storage and out of the active plan", () => {
+  const full = { revision: 1, nodes: ["ideas", "project-plan"].flatMap(key => [
+    makeNode("playbook:" + key, null, key, "branch"),
+    makeNode(key + "-action", "playbook:" + key, "Saved action", "task"),
+  ]) };
+  const visible = visiblePlan(full);
+  expect(visible.nodes).toEqual([]);
+  expect(withArchived(visible, full)).toEqual(full);
+});

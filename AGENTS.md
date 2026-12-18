@@ -78,8 +78,7 @@ The plan lives in **`docs/playbooks/`** (the large developments, one file each) 
 instead, kickoff blocks are **generated on demand** from a playbook file, and no session's
 kickoff is ever saved to a file.
 
-**When you finish a unit of a multi-session build:** update the playbook's
-**Tasks** and **Updated** line (and, if a rule or routine changed, its Decisions and rules or Routines) in `docs/playbooks/<name>.md`; keep the top plain and put detail under **For agents**, and add the patch-notes session file (`docs/patch-notes/`). If the user wants to carry straight on, also output a kickoff block in chat (below) —
+**When you finish a unit of a multi-session build:** update the relevant card’s Actions. When guidance changes, update Decisions and rules, Workflow and Updated following `docs/playbooks/README.md`. Keep session history out of current instructions. Add the patch-notes session file (`docs/patch-notes/`). If the user wants to carry straight on, also output a kickoff block in chat (below) —
 but only in chat; never write it into a doc.
 
 **End of a session — keep the three sources in step** (see "How the three sources work together"):
@@ -97,7 +96,7 @@ but only in chat; never write it into a doc.
 | When | Do |
 |---|---|
 | **Start** | Read the planner note **Maths Tools — Handoff** and add your branch's block. Read `docs/TASKS.md` and the playbook files for what you will touch, the newest 2–3 `docs/PATCH_NOTES.md` entries, and — if you will touch tools — that tool's card in the Project plan. Run `npm run facts` and check `git status`: a changed `toolFacts.json` means the code moved under the docs. |
-| **As you change something** | One change, one home. A rule or API → `CLAUDE.md`. A decision about direction → the playbook file (its Decisions and rules, or Routines). A small task → that tool's card in the Project plan; an across-the-board item → an Action on the playbook's card. A tool gained or lost a feature → run `npm run facts` and commit the JSON (the Project plan updates itself). A new idea → a pathway with status `idea`; a small job or loose end → `docs/TASKS.md`; never a comment in code. |
+| **As you change something** | One change, one home. A rule or API → `CLAUDE.md`. A decision about direction → the playbook file (its Decisions and rules, or Workflow). A small task → that tool's card in the Project plan; an across-the-board item → an Action on the playbook's card. A tool gained or lost a feature → run `npm run facts` and commit the JSON (the Project plan updates itself). Keep proposals separate from decisions. Put Further Maths ideas in `specs/ideas/`. Only add tasks Harry has requested or approved. |
 | **End** | The three-step routine above (repo entry → project plan → planner Build Log and the pages you touched), then say in the final message what you updated in each, and what you chose not to. |
 
 What belongs where, so nothing is typed twice:
@@ -127,7 +126,7 @@ that playbook's `docs/playbooks/<name>.md` file: a fenced code block (triple bac
 the paste boundary is unmistakable) containing:
 
 - a one-line **current-state** summary for the playbook;
-- the **exact next task** — the specific option chosen from that playbook's *Tasks*
+- the **exact next task** — the specific option chosen from that playbook card’s *Actions*
   (ask which, if it's not obvious), sized as **one small chunk** that can merge on its own (see "Small chunks, merged early");
 - the **minimal files to read** (and which large files *not* to re-read whole);
 - the **verification bar** before pushing (`npm run build` clean, `npm test`, any eyeball check);

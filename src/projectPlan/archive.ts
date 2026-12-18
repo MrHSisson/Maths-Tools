@@ -6,6 +6,10 @@ import type { ProjectPlan } from "../../api/_projectPlan";
 
 const seeds = new Set(ARCHIVED_CATEGORIES.flatMap(category => [`section:${category.name}`, ...category.tools.map(tool => tool.id)]));
 
+// Retired playbooks and their saved actions follow the same reversible archive path.
+seeds.add("playbook:ideas");
+seeds.add("playbook:project-plan");
+
 /** The ids of every card that belongs to an archived strand: the strand, its tools, and everything filed under them (sub-tools, fixes, progressions). */
 export function archivedIds(plan: ProjectPlan): Set<string> {
   const hidden = new Set([...seeds].filter(id => plan.nodes.some(node => node.id === id)));
