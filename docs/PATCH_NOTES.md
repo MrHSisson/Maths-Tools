@@ -43,6 +43,8 @@ Kinds: what a printed element is now decides how it sits. `src/shared/decision/p
 
 **Print Elements page** (`/print-elements`, Developing-tools mode): one page per kind (text, statement, table, diagram, tableau, graph) showing the real printed question that holds it, with a Left / Centre switch per kind kept on this device and used by every print from it (`kindOverrides` in `printKinds.ts`; "Copy the settings" gives the values to make the site's default), and a table of which kinds each question sends. Tableaux stay centred by default.
 
+**Workbench** (`/workbench`, Developing-tools mode): one place for the design spaces. It lists the labs (ToolShell Lab, Studio Lab, Print Elements, Grapher Lab) and every Studio page. **ToolShell Lab** (`/toolshell-lab`) shows any tool's Whiteboard, Worked Example and Worksheet side by side at the phone's size or the laptop's, each a real running copy. **Print Elements** now shows every question type that sends each kind (17 papers for text, 8 networks for diagrams, and so on), drawn as you scroll, and its Left / Centre switch updates all of them at once. A critical-path question prints through its own sheet, so it is not on the page yet.
+
 **Still to do / next** —  — the optional worked-solution block after the table is not built (the data is on each part as `working`); the live Studio exam page still shows its own marks view (the spec says it may move to this table); the old chips layout is not kept; the practice worksheet was looked at as a PDF for Simplex only, and its fill, grid and dots layouts keep their own boxes. Looked at as a PDF for the Simplex question only (not the network chains, Mechanics or Dimensional Analysis by eye). The planner was not updated.
 
 Agent: Claude Code
