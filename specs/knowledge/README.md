@@ -1,21 +1,9 @@
-# Further Maths knowledge for Codex and Claude
+# Further Maths extraction
 
-Start with [coverage](coverage.md) and the topic README. The [MC pilot](mechanics/MC-work-energy-and-power/README.md) shows how much can be used today. Check its evidence limits before relying on it.
+Use [coverage](coverage.md) to find a topic. Read its evidence limits before relying on a claim. The [MC pilot](mechanics/MC-work-energy-and-power/README.md) awaits [independent review](mechanics/MC-work-energy-and-power/review.md).
 
-| To make | Read in the topic | Deliver to |
-|---|---|---|
-| Practice | specification, mathematics, question-styles | tool brief, constraints and independent tests |
-| Exam chains | those three plus assessment | parts library, recipes, marks and answer checks |
-| Topic overview | specification, mathematics, teaching | sequence, prerequisites and scope |
-| Revision cards | mathematics and course boundaries | one recall prompt per fact with its condition |
-| Lesson deck | teaching, styles and prerequisites | examples, contrasts and checks for understanding |
+Keep the smallest record that preserves a meaningful difference in scope, mathematics, task, marking or documented examiner feedback. A repeated example usually needs only another locator. Preserve printed order for retrieval. Any discussion of teaching sequence or resource design belongs in a separate conversation.
 
-Use [conventions](conventions.md) for references. Follow the [method](methodology.md) to add evidence. The [source register](../sources.md) remains the private library index. Record product choices in the existing briefs. Never commit scans, OCR, original questions, their numbers as data for generation, or solutions. Question identifiers and page numbers are locators.
+Follow the [method](methodology.md) and [conventions](conventions.md). Use only the relevant [templates](templates/topic/). Keep originals in the [private library](../sources.md). Record source IDs and locators, never copied questions, scans or OCR.
 
-To start a topic copy the seven [templates](templates/topic/) into a folder one level below the strand, replace TOPIC and fill the fields as tables or short labelled sections. Add the folder to coverage. Link established records instead of transcribing them.
-
-Run `node specs/knowledge/check.mjs` to check local links and reconcile the MC map with its locator and style register. This checks structure only. Verify marking judgements against the private scheme.
-
-## Before extending the pilot
-
-Follow the [MC independent review](mechanics/MC-work-energy-and-power/review.md). Use the [classroom trials](mechanics/MC-work-energy-and-power/applications.md) to evaluate what the abstraction supports. Treat this as a candidate method until reviewer and teacher decisions are recorded. The MC-specific checks use its own inventory. For another topic, derive counts and exceptions from the new sources.
+Run `node specs/knowledge/check.mjs` for link, inventory and mark-count consistency. The script cannot establish whether a source supports a statement.

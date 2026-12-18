@@ -14,7 +14,7 @@ Everything about A-Level Further Maths (Decision Maths and Further Mechanics) th
 - **Student revision** pages are short and calm, never the full Question Options. A roadmap stores no questions: it opens a real tool with the options set. Ticks and flashcard piles stay on the student's own device.
 
 ## Routines
-For the MC pilot, see the [review brief](../../specs/knowledge/mechanics/MC-work-energy-and-power/review.md). The trial paper and lesson are authoring examples. Keep the next topic on hold until independent review.
+For the MC pilot, see the [review brief](../../specs/knowledge/mechanics/MC-work-energy-and-power/review.md). Review the evidence only. Handle teaching sequence and resource design separately.
 Start from [shared topic knowledge](../../specs/knowledge/README.md). Check the evidence status before reusing a result. MC has a first pass for every question. Review individual marking criteria, find a replacement for Legacy 2 Q24 and complete independent checks before marking the research complete.
 
 **Before building a tool or its exam questions**

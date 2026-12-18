@@ -31,6 +31,13 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-18 — Separate Further Maths extraction from resource design
+
+Narrowed the knowledge templates and MC review to source verification and consolidation. Moved classroom trials and their checks to specs/trials. Kept report observations separate from proposed explanations. No change to classroom tools or review status.
+
+Agent: Codex
+Notes: Build Log block "Codex — MC extraction scope · 18 December 2026". Branch codex/knowledge-mc.
+
 ## 2026-12-18 — MC classroom trials and card corrections
 
 Updated the Further Mechanics revision cards on signed work, energy stores and model assumptions, keeping existing card IDs. Added a textbook exercise lookup, practice audit, local exam generator trial, sample paper, student overview, lesson brief and independent review instructions in specs/knowledge. Updated the source register, playbook, agent guidance and checks. No new classroom generator or deck went live. Independent verification and the damaged legacy scheme remain open.

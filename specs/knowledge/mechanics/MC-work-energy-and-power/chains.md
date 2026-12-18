@@ -1,8 +1,8 @@
 # MC assessment map
 
-Each row is a research summary of a question and its paired scheme. Use the item key in the [locator](index.md) to find the question. The MS column gives the PDF page containing the total, with exceptions discussed in [assessment](assessment.md). Marks follow printed subparts in order. A single number means one printed total. These are item-specific allocations. Never generate marks by counting solution lines.
+Each row is a research summary of a question and its paired scheme. Use the item key in the [locator](index.md) to find the question. The MS column gives the PDF page containing the total, with exceptions discussed in [assessment](assessment.md). Marks follow printed subparts in order. A single number means one printed total. These are item-specific allocations.
 
-S numbers point to the closest [practice styles](../../../corpus/mechanics-mc-question-styles.md). They are starting points for related methods, not assertions that a tool already generates this task. G means MC-Q1. D requires a circular motion check, B restitution, X a separate differential equation or oscillation scope check. Read the chain for changes to the ask. Keep those dependencies out of isolated MC drills.
+S numbers point to the closest [practice styles](../../../corpus/mechanics-mc-question-styles.md). G means MC-Q1. D requires a circular motion check, B restitution, X a separate differential equation or oscillation scope check. Read the chain for changes to the ask.
 
 ## Current
 

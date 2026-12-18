@@ -1,14 +1,14 @@
 # MC assessment observations
 
-Question numbers refer to the [collection index](index.md). These examples describe individual schemes. Course and paper dates are unassigned unless independently identified. New numbers below are checks for developers.
+Question numbers refer to the [collection index](index.md). These examples describe individual schemes. Course and paper dates are unassigned unless independently identified.
 
 ## Current
 
-- **MC-A1 · C-1 Q and MS, 2 marks.** MC4, S73. Equilibrium from a supplied weight. One method mark for applying Hooke’s law with the parameters, one accuracy mark for extension. The item tolerates omitted units. Keep units in generated solutions.
-- **MC-A2 · C-2 Q and MS, 5 marks.** MC7, S58 and S56 with the unknowns reversed. (a)(i) Build the three-term equation of motion and show a step beyond substitution for the supplied drive result (M1 R1). (ii) Convert instantaneous power to kW (M1 A1). (b) Use steady motion at maximum speed (B1). Preserve the same resistance throughout. Check with a 600 kg vehicle at 8 m/s accelerating at 0.5 m/s² against 200 N. Drive is 500 N and power is 4 kW. At 24 m/s steady the required power is 4.8 kW.
-- **MC-A3 · C-3 Q and MS, 7 marks.** MC6, MC3, MC1. Stored energy (M1 A1) feeds two alternative models. Smooth impact speed and constant friction for a just-reached endpoint each earn M1 A1F. A final modelling explanation earns E1F. Extra air resistance reduces the friction needed for the same stop. Bind both calculations to part (a), never to each other. For stiffness 80 N/m, extension 0.3 m and mass 1.8 kg the store is 3.6 J. Smooth speed is 2 m/s. Over 1.2 m the required friction is 3 N. Reject a larger friction for this exact endpoint.
+- **MC-A1 · C-1 Q and MS, 2 marks.** MC4, S73. Equilibrium from a supplied weight. One method mark for applying Hooke’s law with the parameters, one accuracy mark for extension. The item tolerates omitted units.
+- **MC-A2 · C-2 Q and MS, 5 marks.** MC7, S58 and S56 with the unknowns reversed. (a)(i) Build the three-term equation of motion and show a step beyond substitution for the supplied drive result (M1 R1). (ii) Convert instantaneous power to kW (M1 A1). (b) Use steady motion at maximum speed (B1). Preserve the same resistance throughout.
+- **MC-A3 · C-3 Q and MS, 7 marks.** MC6, MC3, MC1. Stored energy (M1 A1) feeds two alternative models. Smooth impact speed and constant friction for a just-reached endpoint each earn M1 A1F. A final modelling explanation earns E1F. Extra air resistance reduces the friction needed for the same stop. Bind both calculations to part (a), never to each other.
 - **C-4 · Q and MS, B1.** S56. At limiting speed on a level road infer total resistance from maximum power divided by speed. Convert kW first. Independently recalculated and matched the keyed option.
-- **C-5 · Q and MS, B1.** MC-Q1. The graph on PDF page 2 is linear through the origin. Only the second half of the displacement is requested. Its trapezium occupies three quarters of the full triangle by similarity. Both area methods agree with the keyed option. A full-triangle distractor diagnoses an incorrect lower bound.
+- **C-5 · Q and MS, B1.** MC-Q1. The graph on PDF page 2 is linear through the origin. Only the second half of the displacement is requested. Its trapezium occupies three quarters of the full triangle by similarity. Both area methods agree with the keyed option.
 
 ## Legacy comparisons
 
@@ -17,11 +17,11 @@ Question numbers refer to the [collection index](index.md). These examples descr
 
 ## Full collection pass
 
-The [chain register](chains.md) maps each item to its printed mark split, scheme location and closest style. Use the following choices when adapting chains.
+The [chain register](chains.md) maps each item to its printed mark split, scheme location and closest style.
 
 ### MC-A6 · Energy with circular motion
 
-C-12, C-17, C-44, L1-11, L2-22. Use energy to transfer speed between heights. Tension does no work on a fixed-radius path because it is perpendicular to instantaneous displacement. Use radial dynamics separately. At a just-taut upper point the radial tension is zero, so v² = gr at the very top. At other angles project weight first. Do not impose the string condition on a bead constrained to a wire. C-12 additionally needs the launch impulse and an argument about energy lost. Separate MB and MD credit from MC.
+C-12, C-17, C-44, L1-11, L2-22. Use energy to transfer speed between heights. Tension does no work on a fixed-radius path because it is perpendicular to instantaneous displacement. Use radial dynamics separately. At a just-taut upper point the radial tension is zero, so v² = gr at the very top. At other angles project weight first. Do not impose the string condition on a bead constrained to a wire. C-12 additionally needs the launch impulse and an argument about energy lost.
 
 ### MC-A7 · Terminal speed and model criticism
 
@@ -33,7 +33,7 @@ C-7, 11, 18, 25, 27, 31, 51, 54. Choose a positive path direction. Find interior
 
 ### MC-A9 · Model and safety decisions
 
-C-16, 27, 36, 46, 48, 53. Compute a margin before rounding. State the changed assumption and its direction of effect on the outcome. C-46 needs a comparison of free-flight rise with the distance to re-tension. C-48 distinguishes a point particle from a person of finite height. C-53 links varying normal reaction to varying friction. Do not award a contextual conclusion for an unconnected list of assumptions.
+C-16, 27, 36, 46, 48, 53. Compute a margin before rounding. State the changed assumption and its direction of effect on the outcome. C-46 needs a comparison of free-flight rise with the distance to re-tension. C-48 distinguishes a point particle from a person of finite height. C-53 links varying normal reaction to varying friction.
 
 ## Legacy 2 source exception
 
@@ -45,4 +45,4 @@ The examiner report for L2-24 survives. It discusses velocity arrows being mista
 
 ## Sign convention in C-40
 
-The original graph on question PDF p 18 shows a positive resistance magnitude, initially constant then falling linearly to zero. Rectangle plus triangle gives the positive energy dissipated accepted by the scheme. Signed work by the resisting force is negative. In generated prompts ask explicitly for either the energy dissipated or the signed work, and align the answer and diagram labels. Never infer a general sign convention from this multiple-choice item.
+The original graph on question PDF p 18 shows a positive resistance magnitude, initially constant then falling linearly to zero. Rectangle plus triangle gives the positive energy dissipated accepted by the scheme. Signed work by the resisting force is negative.

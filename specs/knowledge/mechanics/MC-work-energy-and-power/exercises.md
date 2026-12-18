@@ -1,6 +1,6 @@
 # MC exercise lookup
 
-Use the printed exercise and question number within each Drive chapter. MP denotes mixed practice. Each row points to the closest mathematical family for retrieval. A plus joins useful references, not necessarily in part order. Read the [publisher notes](textbooks.md) for the variations. These are proposed associations from the exercise pass, not independently checked solutions or evidence of live tool coverage.
+Use the printed exercise and question number within each Drive chapter. MP denotes mixed practice. Each row points to the closest mathematical family for retrieval. A plus joins useful references, not necessarily in part order. Read the [publisher notes](textbooks.md) for the variations. These are proposed associations from the exercise pass, not independently checked solutions.
 
 S refers to the [Cambridge register](../../../corpus/mechanics-mc-question-styles.md). Q denotes an [MC-Q variation](question-styles.md). D requires circular motion, E moments, X a separate check on calculus or scope. A reference can cover the primary technique while the ask, context or other parts differ. For example an inverse task may start from the same force law.
 
