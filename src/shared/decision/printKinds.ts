@@ -6,7 +6,7 @@
 // ═══════════════════════════════════════════════════════════════════════════
 
 export type PrintKind = "text" | "statement" | "table" | "diagram" | "tableau" | "graph";
-type PrintAlign = "left" | "centre";
+export type PrintAlign = "left" | "centre";
 
 interface KindStyle {
   /** the name shown in the elements page */
@@ -27,11 +27,39 @@ export const PRINT_KINDS: Record<PrintKind, KindStyle> = {
 
 export const PRINT_KIND_ORDER: PrintKind[] = ["text", "statement", "table", "diagram", "tableau", "graph"];
 
+const STORE = "maths-tools:print-kind-alignment";
+
+/** the alignments chosen on the Elements page, kept on this device; an unknown kind or value is ignored, so a stale value never breaks a print */
+export function kindOverrides(): Partial<Record<PrintKind, PrintAlign>> {
+  try {
+    const raw = JSON.parse(window.localStorage.getItem(STORE) ?? "{}") as Record<string, unknown>;
+    const out: Partial<Record<PrintKind, PrintAlign>> = {};
+    for (const k of PRINT_KIND_ORDER) if (raw[k] === "left" || raw[k] === "centre") out[k] = raw[k] as PrintAlign;
+    return out;
+  } catch { return {}; }
+}
+
+/** keep one kind's alignment (or, with null, go back to the default) */
+export function setKindOverride(kind: PrintKind, align: PrintAlign | null): void {
+  try {
+    const now = kindOverrides();
+    if (align) now[kind] = align; else delete now[kind];
+    window.localStorage.setItem(STORE, JSON.stringify(now));
+  } catch { /* storage unavailable: the choice lasts only for this page */ }
+}
+
+/** the styles in force: the table, with this device's choices laid over it */
+export function kindStyles(over: Partial<Record<PrintKind, PrintAlign>> = kindOverrides()): Record<PrintKind, KindStyle> {
+  const out = { ...PRINT_KINDS };
+  for (const k of PRINT_KIND_ORDER) if (over[k]) out[k] = { ...out[k], align: over[k] as PrintAlign };
+  return out;
+}
+
 /** the class a printed element of this kind carries */
 export const kindClass = (kind: PrintKind): string => `k-${kind}`;
 
 /** the stylesheet for the kinds: each sets the two variables the self-centring renderers read, and the text-align of what has none */
-export function kindCss(styles: Record<PrintKind, KindStyle> = PRINT_KINDS): string {
+export function kindCss(styles: Record<PrintKind, KindStyle> = kindStyles()): string {
   return PRINT_KIND_ORDER.map((k) => {
     const left = styles[k].align === "left";
     return `  .${kindClass(k)} { --fig-justify: ${left ? "flex-start" : "center"}; --fig-margin: ${left ? "0" : "0 auto"}; text-align: ${left ? "left" : "center"}; }`;

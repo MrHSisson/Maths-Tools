@@ -159,7 +159,7 @@ const xhead = (title: string, subtitle: string | undefined, right: string): stri
 const WHO = "Name ______________________ &nbsp; Date __________";
 
 /** what a part's drawn answer is, for how it sits: a tableau and a graph have their own kinds, every other picture is a diagram */
-const kindOfRole = (role: string | undefined): PrintKind => (role === "tableau" ? "tableau" : role === "graph" ? "graph" : "diagram");
+export const kindOfRole = (role: string | undefined): PrintKind => (role === "tableau" ? "tableau" : role === "graph" ? "graph" : "diagram");
 
 type PartHtml = { paper: string; scheme: string };
 

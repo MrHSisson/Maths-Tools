@@ -40,3 +40,27 @@ describe("the minimise question's problem is text, not a figure", () => {
     expect(examSetHtml([{ title: "T", exam: p.exam!, questionFigure: "<table></table>", answerFigures: p.exam!.parts.map(() => null) }])).toContain('class="fig k-table"');
   });
 });
+
+describe("print kinds: this device's choices and the coverage table", () => {
+  it("a stored choice changes the stylesheet and a stale one is ignored", async () => {
+    const store: Record<string, string> = {};
+    (globalThis as unknown as { window: unknown }).window = { localStorage: { getItem: (k: string) => store[k] ?? null, setItem: (k: string, v: string) => { store[k] = v; } } };
+    try {
+      const { kindOverrides, setKindOverride, kindStyles } = await import("../shared/decision/printKinds");
+      expect(kindOverrides()).toEqual({});
+      setKindOverride("tableau", "left");
+      expect(kindStyles().tableau.align).toBe("left");
+      expect(kindCss()).toContain(".k-tableau { --fig-justify: flex-start");
+      setKindOverride("tableau", null);
+      expect(kindStyles().tableau.align).toBe("centre");
+      store["maths-tools:print-kind-alignment"] = JSON.stringify({ tableau: "sideways", nonsense: "left" });
+      expect(kindOverrides()).toEqual({});
+    } finally { delete (globalThis as unknown as { window?: unknown }).window; }
+  });
+  it("the coverage lists the statement for a minimise question and a table for a formulation", async () => {
+    const { kindsOf } = await import("../tools/TeacherTools/PrintElements");
+    const { generateLpExam } = await import("../shared/decision/lpExam");
+    expect(kindsOf(generateLpExam(2, "lpS2"))).toContain("statement");
+    expect(kindsOf(generateLpExam(1, "lpF"))).toContain("table");
+  });
+});
