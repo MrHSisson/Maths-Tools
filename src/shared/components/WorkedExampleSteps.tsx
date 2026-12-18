@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, type ReactNode } from "react";
+import { FitBox } from "./FitBox";
 import { useSwapSides } from "../layoutMode";
 import { useRestyle } from "../useRestyle";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -693,7 +694,7 @@ export const WorkedExampleSteps = ({
           </div>
         );
       }
-      return compact ? <div className="flex h-full min-h-0 flex-col">{restyle ? <div className="min-h-0 flex-1 overflow-y-auto">{body}</div> : body}{footer}</div> : <div className="p-1">{body}{footer}</div>;
+      return compact ? <div className="flex h-full min-h-0 flex-col">{restyle ? <div className="min-h-0 flex-1 overflow-y-auto">{body}</div> : body}{footer}</div> : restyle ? <div className="flex h-full min-h-0 flex-col p-1"><FitBox>{body}</FitBox>{footer}</div> : <div className="p-1">{body}{footer}</div>;
     }
 
     const single = (

@@ -309,7 +309,7 @@ export function WhiteboardView(props: WhiteboardViewProps) {
   );
 
   return (
-    <div className="p-8" style={{ backgroundColor: qBg, height: restyle ? "max(480px, calc(100dvh - 15rem))" : "480px", boxSizing: "border-box" }}>
+    <div className="p-8" style={{ backgroundColor: qBg, height: restyle ? "100%" : "480px", minHeight: restyle ? 440 : undefined, boxSizing: "border-box" }}>
       <div className="flex gap-6" style={{ height: "100%", flexDirection: swap ? "row-reverse" : "row" }}>
         {questionBox()}
         {!workingCollapsed && makeRightPanel(false)}
