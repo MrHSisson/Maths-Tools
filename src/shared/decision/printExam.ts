@@ -3,6 +3,7 @@ import katex from "katex";
 import katexCss from "katex/dist/katex.min.css?inline";   // the stylesheet is part of the page and its fonts come from the site itself: a printed paper needs no connection
 import type { ExamData } from "./types";
 import { FRAME_CSS, esc } from "./printFrame";
+import { kindClass, kindCss, type PrintKind } from "./printKinds";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Print an exam-style question as a PDF (the browser's print dialog → Save as PDF). Two sheets:
@@ -86,6 +87,7 @@ const CSS = `
   body > .markscheme:first-child { break-before: auto; }
   /* ── the exam paper and its mark scheme: Exampro's layout (specs/mockups/exam-paper-mockup.html) ──
      One family; four sizes: body, small (marks, table), label (header, footer), number. Maths is sized to the text. */
+${kindCss()}
   @page xp { size: A4; margin: 20mm 22mm 22mm; @bottom-left { content: "Maths Tools"; font: 8.5pt Arial, Helvetica, sans-serif; color: #6b7280; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8.5pt Arial, Helvetica, sans-serif; color: #6b7280; } }
   .xp { page: xp; --body: 10.5pt; --small: 9.5pt; --label: 8.5pt; --num: 13pt; --col: 11mm; --soft: #6b7280; font-family: Arial, Helvetica, "Liberation Sans", sans-serif; font-size: var(--body); line-height: 1.45; color: #111; }
   .xp .katex { font-size: 1.1em; }
@@ -117,6 +119,10 @@ const CSS = `
   .xp .ms tr { break-inside: avoid; }
   .xp .ms .fig { margin: 0; }
   .xp .ms .fig.tiny { max-height: 45mm; }
+  .xp .stmt { margin: 1mm 0 3mm 8mm; font-size: 12pt; }
+  /* a table of data is sized to fit the text width at a readable size (the screen sizes it from the window, which on paper is the page) */
+  .xp .fig.k-table > div { font-size: 11.5pt !important; min-height: 0 !important; }
+  .xp .stmt .katex-display, .xp .stmt .katex { text-align: left; }
   .xp .ms .see { color: var(--soft); font-style: italic; }
   .xp .ms .fr .fig { margin: 2mm auto; font-size: 16pt; width: 100%; }
   /* practice worksheets and their answers: the same page, type and indent as an exam question */
@@ -152,6 +158,9 @@ const CSS = `
 const xhead = (title: string, subtitle: string | undefined, right: string): string => `<div class="xhead"><span>${esc(title)}${subtitle ? ` · ${esc(subtitle)}` : ""}</span><span>${right}</span></div>`;
 const WHO = "Name ______________________ &nbsp; Date __________";
 
+/** what a part's drawn answer is, for how it sits: a tableau and a graph have their own kinds, every other picture is a diagram */
+const kindOfRole = (role: string | undefined): PrintKind => (role === "tableau" ? "tableau" : role === "graph" ? "graph" : "diagram");
+
 type PartHtml = { paper: string; scheme: string };
 
 /** one question's paper and mark scheme (n of total numbers them when there are several) */
@@ -168,7 +177,7 @@ function questionHtml({ title, subtitle, exam, questionFigure, answerFigures, bl
     const augTable = p.role === "augment";
     const drawn = !!p.onDiagram;
     const space = drawn
-      ? `<div class="fig ${p.role === "graph" ? "tall" : "small"}">${blankFigures[i] ?? questionFigure}</div><div class="note">${shared && isPot(p) ? "Use this network for the potentials here and then for your flow augmentations in the next part, crossing out and updating the potentials as you go." : shared && isSuperAdd(p) ? "Add the supersource / supersink to this network, then use it for the potentials and your flow augmentations in the next part, crossing out and updating the potentials as you go." : p.role === "graph" ? "Figure 1: draw your graph on this grid." : p.role === "tableau" ? "Write your tableau here." : "Use this copy of the network for your answer."}</div>`
+      ? `<div class="fig ${kindClass(kindOfRole(p.role))} ${p.role === "graph" ? "tall" : "small"}">${blankFigures[i] ?? questionFigure}</div><div class="note">${shared && isPot(p) ? "Use this network for the potentials here and then for your flow augmentations in the next part, crossing out and updating the potentials as you go." : shared && isSuperAdd(p) ? "Add the supersource / supersink to this network, then use it for the potentials and your flow augmentations in the next part, crossing out and updating the potentials as you go." : p.role === "graph" ? "Figure 1: draw your graph on this grid." : p.role === "tableau" ? "Write your tableau here." : "Use this copy of the network for your answer."}</div>`
       : augTable
         ? `<table class="aug"><tr><th>Augmenting path</th><th>Extra flow</th></tr>${Array.from({ length: 5 }, () => "<tr><td></td><td></td></tr>").join("")}</table>${
             blankFigures[i]
@@ -192,19 +201,19 @@ function questionHtml({ title, subtitle, exam, questionFigure, answerFigures, bl
     const typical = wide
       ? `${p.model.map((l) => `<div>${mathHtml(l)}</div>`).join("")}${p.model.length ? "" : `<div class="see">See the ${p.role === "graph" ? "graph" : "tableau"} below</div>`}`
       : p.onDiagram
-        ? (fig ? `<div class="fig tiny">${fig}</div>` : "")
-        : `${p.model.map((l) => `<div>${mathHtml(l)}</div>`).join("")}${fig ? `<div class="fig tiny">${fig}</div>` : ""}`;
+        ? (fig ? `<div class="fig tiny ${kindClass("diagram")}">${fig}</div>` : "")
+        : `${p.model.map((l) => `<div>${mathHtml(l)}</div>`).join("")}${fig ? `<div class="fig tiny ${kindClass("diagram")}">${fig}</div>` : ""}`;
     const marks = p.scheme.map((m, k) => `<tr class="mk"><td>${mathHtml(m.text)}</td><td class="c">${esc(m.code)}</td>${k === 0 ? `<td rowspan="${p.scheme.length}">${typical}</td>` : ""}</tr>`).join("");
     // one tbody a part, so a part is never split across pages and its name never sits alone at the foot of one
-    return `<tbody class="pt">${many ? `<tr class="pl"><td colspan="3">${esc(p.label)}</td></tr>` : ""}${marks}${wide ? `<tr class="fr"><td colspan="3"><div class="fig">${fig}</div></td></tr>` : ""}</tbody>`;
+    return `<tbody class="pt">${many ? `<tr class="pl"><td colspan="3">${esc(p.label)}</td></tr>` : ""}${marks}${wide ? `<tr class="fr"><td colspan="3"><div class="fig ${kindClass(kindOfRole(p.role))}">${fig}</div></td></tr>` : ""}</tbody>`;
   }).join("");
   const scheme = `<table class="ms"><thead><tr><th>Marking instructions</th><th class="c">Mark</th><th>Typical solution</th></tr></thead>${body}<tbody class="tt"><tr><td colspan="3">Total ${exam.totalMarks} mark${exam.totalMarks > 1 ? "s" : ""}</td></tr></tbody></table>`;
 
   const head = (right: string) => xhead(title, subtitle, right);
   const paper = `<div class="paper xp">
     ${head(WHO)}
-    <div class="xq"><span class="n">${n}.</span><div class="stem">${exam.intro.split("\n").map((ln) => `<p${ln.startsWith("$") ? ' class="disp"' : ""}>${mathHtml(ln)}</p>`).join("")}</div></div>
-    ${questionFigure ? `${exam.parts.some((x) => x.figure) ? `<div class="cap">Figure 1</div>` : ""}<div class="fig">${questionFigure}</div>` : workingBox ? `<div class="workbox"><span>Working</span></div>` : ""}
+    <div class="xq"><span class="n">${n}.</span><div class="stem">${exam.intro.split("\n").map((ln) => `<p${ln.startsWith("$") ? ' class="disp"' : ""}>${mathHtml(ln)}</p>`).join("")}${exam.statement ? `<div class="stmt ${kindClass("statement")}">${exam.statement.map(texHtml).join("")}</div>` : ""}</div></div>
+    ${questionFigure ? `${exam.parts.some((x) => x.figure) ? `<div class="cap">Figure 1</div>` : ""}<div class="fig ${kindClass(exam.figureKind ?? "diagram")}">${questionFigure}</div>` : workingBox ? `<div class="workbox"><span>Working</span></div>` : ""}
     ${parts}
     <div class="tot">(Total ${exam.totalMarks} mark${exam.totalMarks > 1 ? "s" : ""})</div>
   </div>`;

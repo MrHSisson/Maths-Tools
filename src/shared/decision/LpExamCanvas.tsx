@@ -15,7 +15,7 @@ function DataTable({ p }: { p: DecisionProblem }) {
   if (!t) return null;
   const cell = { border: "1px solid #cbd5e1", padding: "0.3em 0.35em", overflowWrap: "normal", wordBreak: "normal", hyphens: "manual" } as const;
   return (
-    <div style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "100%", padding: "12px 4px", color: "#0f172a", fontSize: "clamp(11px, 3vw, 20px)" }}>
+    <div style={{ display: "flex", justifyContent: "var(--fig-justify, center)", alignItems: "center", minHeight: "100%", padding: "12px 4px", color: "#0f172a", fontSize: "clamp(11px, 3vw, 20px)" }}>
       <table style={{ borderCollapse: "collapse", maxWidth: "100%" }}>
         <thead><tr>{t.head.map((h, i) => <th key={i} style={{ ...cell, background: "#f1f5f9", fontWeight: 600, textAlign: i === 0 ? "left" : "center" }}>{h}</th>)}</tr></thead>
         <tbody>{t.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} style={{ ...cell, textAlign: j === 0 ? "left" : "center", fontWeight: j === 0 ? 600 : 400 }}>{c}</td>)}</tr>)}</tbody>

@@ -82,7 +82,9 @@ function genFormulate(level: number): DecisionProblem {
       model, working: steps, partId: "formulateAll",
       practise: { subTool: "problem", options: { lpVars: String(n) } },
     };
-    return assemble(intro, [part], { kind: "problem", level, lp: p.lp });
+    const out = assemble(intro, [part], { kind: "problem", level, lp: p.lp });
+    out.exam!.figureKind = "table";   // the situation's table of data
+    return out;
   }
   throw new Error("lp exam: no suitable formulation found");
 }
@@ -262,7 +264,11 @@ function genMinimise(level: number): DecisionProblem {
       stepView: sxStep("", [afterTab]), practise: { subTool: "interpret", tool: "simplex" },
     };
     const sx = { kind: "setup" as const, level, layout: "A" as const, spec: { sense: "max" as const, c, cons: spec.cons }, startForm: "standard" as const, at: 0 };
-    return assemble(intro, [partA, partB, partC, partD, partE], { kind: "lpS2", level, sx });
+    const out = assemble(intro, [partA, partB, partC, partD, partE], { kind: "lpS2", level, sx });
+    // the problem is the question's own text (Minimise … subject to …): the paper sets it with the stem, not as a figure
+    out.exam!.statement = lpStatement(out);
+    out.exam!.screenFigureOnly = true;
+    return out;
   }
   throw new Error("lp exam: no suitable minimise question found");
 }
