@@ -8,7 +8,7 @@ export function chooseCamera(devices: Pick<MediaDeviceInfo, "deviceId" | "label"
 }
 
 export const initialView = { zoom: 1, x: 0, y: 0, angle: 0, flipX: false, flipY: false, fill: false };
-export type CameraView = typeof initialView;
+type CameraView = typeof initialView;
 
 // x and y are offsets as fractions of the displayed frame, independent of screen size.
 export function frameLayout(width: number, height: number, sw: number, sh: number, view: CameraView) {
