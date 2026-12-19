@@ -1,14 +1,16 @@
 import {useState} from "react";
 import {ArrowUpRight, Cloud, FileText, Plus, Search, Upload} from "lucide-react";
 import { TeachingHeader } from "../components/TeachingNav";
+import { PrintableLibrary } from "../tools/TeacherTools/Printables";
 import type {Sheet} from "./model";
 
-export default function WorksheetHome({library, templates, open, upload, shared}: {
+export default function WorksheetHome({area, setArea, library, templates, open, upload, shared}: {
+  area: string; setArea: (area:string)=>void;
   library: Map<string,Sheet>; templates: Sheet[]; open:(s:Sheet,key?:string)=>void;
   upload:()=>void; shared?:()=>void;
 }) {
   const [query, search] = useState("");
-  const [all, expand] = useState(false);
+
   const matches = (s:Sheet) => (s.title || "Untitled").toLowerCase().includes(query.trim().toLowerCase());
   const recent = [...library].filter(([,s])=>matches(s));
   const examples = templates.filter(matches);
@@ -19,28 +21,33 @@ export default function WorksheetHome({library, templates, open, upload, shared}
         </button>
     </TeachingHeader>
     <main className="mx-auto max-w-6xl px-4 pb-12 pt-6 sm:pt-10">
-      <div className="mb-8 flex flex-wrap items-center gap-3">
+      <nav aria-label="Worksheet sections" className="mb-5 flex gap-4 border-b border-slate-300 text-sm font-semibold sm:gap-7 sm:text-base">
+        {[["mine","My worksheets"],["templates","Templates"],["printables","Printables"]].map(([id,label]) =>
+          <button key={id} aria-pressed={area===id} onClick={()=>{setArea(id);search("");}}
+            className="min-h-11 border-b-2 border-transparent text-slate-500 aria-pressed:border-blue-900 aria-pressed:text-blue-900">{label}</button>)}
+      </nav>
+      <div className="mb-6 flex flex-wrap items-center gap-3">
         <label className="mr-auto flex h-11 w-full items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-slate-500 focus-within:ring-2 sm:w-80">
-          <Search size={17}/><input className="min-w-0 flex-1 text-sm outline-none" type="search" aria-label="Search worksheets" placeholder="Search drafts and templates" value={query} onChange={e=>search(e.target.value)}/>
+          <Search size={17}/><input className="min-w-0 flex-1 text-sm outline-none" type="search" aria-label="Search worksheets" placeholder={area==="mine" ? "Search my worksheets" : "Search "+area} value={query} onChange={e=>search(e.target.value)}/>
         </label>
         {shared && <button className="flex h-11 items-center gap-2 rounded-xl border bg-white px-3 text-sm font-semibold" onClick={shared}><Cloud size={16}/>Shared library</button>}
         <button className="flex h-11 items-center gap-2 rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white" onClick={()=>open({...templates[2],title:"Untitled",instruction:"",items:[{question:"",answer:""}]})}><Plus size={17}/>New worksheet</button>
       </div>
-      {!!library.size && <section className="mb-9">
+      {area==="mine" && <section className="mb-9">
         <h2 className="mb-3 font-semibold">Recent on this device</h2>
         <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white">
           {recent.map(([key,s])=><button key={key} className="flex w-full items-center gap-3 px-4 py-4 text-left text-sm hover:bg-slate-50" onClick={()=>open(s,key)}>
             <FileText size={18} className="shrink-0 text-slate-500"/><span className="truncate font-semibold">{s.title || "Untitled"}</span>
             <span className="ml-auto shrink-0 text-xs text-slate-500">{s.items.length} {s.sections?"parts":"questions"}</span><ArrowUpRight size={15}/>
           </button>)}
-          {!recent.length && <p className="p-4 text-sm">No matching drafts</p>}
+          {!recent.length && <p className="p-4 text-sm">{library.size ? "No matching drafts" : "Your saved worksheets will appear here. Create a worksheet or start from Templates."}</p>}
         </div>
       </section>}
-      <div className="mb-3 flex items-center justify-between"><h2 className="font-semibold">Start from a template</h2>
-        {!query && examples.length>3 && <button className="text-sm font-semibold text-slate-600" onClick={()=>expand(!all)}>{all?"Show fewer":"View all"}</button>}
-      </div>
+      {area==="printables" && <PrintableLibrary query={query}/>}
+      {area==="templates" && <section>
+      <h2 className="mb-3 font-semibold">Start from a template</h2>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {examples.slice(0,all || query ? undefined : 3).map(s=><button key={s.title} onClick={()=>open(s)} className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 text-left hover:border-slate-400">
+        {examples.map(s=><button key={s.title} onClick={()=>open(s)} className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 text-left hover:border-slate-400">
           <span aria-hidden className="grid h-20 w-16 shrink-0 place-items-center rounded-lg bg-stone-100">
             <span className="h-16 w-12 rounded-sm border bg-white p-1.5 shadow-sm">
               <span className="mb-2 block h-1 w-6 bg-slate-600"/>
@@ -53,6 +60,7 @@ export default function WorksheetHome({library, templates, open, upload, shared}
         </button>)}
         {!examples.length && <p className="text-sm text-slate-500">No matching templates</p>}
       </div>
+      </section>}
     </main>
   </div>;
 }

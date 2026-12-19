@@ -1505,7 +1505,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-18",
+   "updated": "2026-12-19",
    "sections": [
     {
      "title": "Intention",
@@ -1526,7 +1526,7 @@
        "items": [
         "Pinning and printing use the same saved question.",
         "Named lists can mix tools and stay on the device. Warn the teacher if a tool has changed.",
-        "List every sheet in Printables. Offer it in a tool when students fill in blanks."
+        "List every sheet in Worksheets → Printables. Offer it in a tool when students fill in blanks."
        ]
       }
      ]
@@ -4618,6 +4618,10 @@
   "visualiser": {
    "changes": [
     {
+     "date": "2026-12-19",
+     "title": "Visualiser and worksheet library"
+    },
+    {
      "date": "2026-11-22",
      "title": "Venn, HCF and LCM deck: section 2, prime factors in a Venn (slides 8 to 27)"
     },
@@ -4648,18 +4652,6 @@
     {
      "date": "2026-11-07",
      "title": "Name Wheel: settings hidden from the board"
-    }
-   ]
-  },
-  "printables": {
-   "changes": [
-    {
-     "date": "2026-12-06",
-     "title": "Printables page, pupil number line strips and a whiteboard number line"
-    },
-    {
-     "date": "2026-10-26",
-     "title": "Printables: ready-made sheets named, wrapped into the shell and put on the tools that warrant them"
     }
    ]
   },
@@ -4825,6 +4817,22 @@
     {
      "date": "2026-10-17",
      "title": "Decision shell toolbar: level buttons always shown, Question Options fixed in place; cascade chart reads bottom to top"
+    }
+   ]
+  },
+  "printables": {
+   "changes": [
+    {
+     "date": "2026-12-19",
+     "title": "Visualiser and worksheet library"
+    },
+    {
+     "date": "2026-12-06",
+     "title": "Printables page, pupil number line strips and a whiteboard number line"
+    },
+    {
+     "date": "2026-10-26",
+     "title": "Printables: ready-made sheets named, wrapped into the shell and put on the tools that warrant them"
     }
    ]
   }

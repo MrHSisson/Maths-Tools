@@ -198,9 +198,8 @@ export const CATEGORIES: CategoryMeta[] = [
     name: 'Classroom',
     subject: 'Classroom',
     tools: [
-      { id: 'visualiser', path: '/visualiser', name: 'Visualiser', description: 'A tool for displaying your visualiser', load: () => import('./tools/TeacherTools/Visualiser') },
+      { id: 'visualiser', path: '/visualiser', name: 'Visualiser', description: 'Show paper work live, freeze and annotate a frame, or compare two examples side by side.', load: () => import('./tools/TeacherTools/Visualiser') },
       { id: 'name-wheel', path: '/name-wheel', name: 'Name Wheel', description: 'Spin a wheel to pick a name at random, with extra entries per name, four colour sets, three spin styles (classic wheel, carnival reel, sliding case strip) and a list of who has been picked. The list stays on this device.', load: () => import('./tools/TeacherTools/NameWheel') },
-      { id: 'printables', path: '/printables', name: 'Printables', description: 'Ready-made A4 sheets to print and cut out or fill in: number lines for pupils and for the whiteboard, blank tables and grids.', load: () => import('./tools/TeacherTools/Printables') },
       { id: 'advent-calendar', path: '/advent-calendar', name: 'Advent Calendar', description: 'A 24-door advent calendar (4 rows of 6) with a pupil name, set door by door, (or a greeting) behind each door. The names stay on this device.', enabled: false, load: () => import('./tools/TeacherTools/AdventCalendar') },
     ],
   },
@@ -251,6 +250,7 @@ export const ALL_TOOLS: ToolMeta[] = CATEGORIES.flatMap((c) => c.tools);
 
 /** Routes that are not tools: the old dashboard address (it opens the Project plan) and the technique previews. Never on the landing page; reachable by address. */
 export const PAGES: ToolMeta[] = [
+  { id: 'printables', path: '/printables', name: 'Printables', description: 'Ready-made A4 sheets to print and cut out or fill in: number lines for pupils and for the whiteboard, blank tables and grids.', load: () => import('./tools/TeacherTools/Printables') },
   { id: 'admin', path: '/admin', name: 'Tools dashboard (moved)', description: 'The old address of the dashboard, now the full-screen Project plan: opens the plan', load: () => import('./projectPlan/OldDashboard') },
   { id: 'technique-preview-quadratic-formula', path: '/techniques/quadratic-formula', name: 'Technique Preview — Quadratic Formula', description: 'A real tool page built around the quadraticFormulaSteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/QuadraticFormulaPreview') },
   { id: 'technique-preview-solving-a-linear-equation', path: '/techniques/solving-a-linear-equation', name: 'Technique Preview — Solving a Linear Equation', description: 'A real tool page built around the solveLinearEquationSteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/SolveLinearEquationPreview') },

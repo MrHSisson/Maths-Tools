@@ -483,8 +483,8 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const [scaffoldHidden, setScaffoldHidden] = useState(false);
   const [weScaffoldShown, setWeScaffoldShown] = useState(false); // Worked Example: representation box up before the steps (off by default)
   const [workingCollapsed, setWorkingCollapsed] = useState(defaults.collapseWorkingByDefault ?? false);
-  const vis = useVisualiser(`${wbFullscreen}${workingCollapsed}`);
-  const { presenterMode, setPresenterMode, camDevices, currentCamId, camError, camDropdownOpen, setCamDropdownOpen, videoRef, camDropdownRef, longPressTimer, didLongPress, startCam } = vis;
+  const vis = useVisualiser(mode === "whiteboard" && !workingCollapsed);
+  const { presenterMode, setPresenterMode } = vis;
   useFullscreenFlag(presenterMode || wbFullscreen || weFullscreen || wsFullscreen);   // the lesson step bar hides itself meanwhile
 
   const worksheetWrapRef = useRef<HTMLDivElement>(null);
@@ -864,7 +864,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
       question={{ currentQuestion, showWhiteboardAnswer, setShowWhiteboardAnswer, stagedBtn, getQOSnapshot, handleNewQuestion, getInstruction, qoEl, keeperOn }}
       font={{ displayFontSize, setDisplayFontSize, displayFontSizes, canDisplayIncrease, canDisplayDecrease, hideFontControls }}
       panel={{ wbFullscreen, setWbFullscreen, workingCollapsed, setWorkingCollapsed, scaffoldHidden, setScaffoldHidden, splitPct, setSplitPct, isDraggingRef, splitContainerRef }}
-      vis={{ presenterMode, setPresenterMode, camDevices, currentCamId, camError, camDropdownOpen, setCamDropdownOpen, videoRef, camDropdownRef, longPressTimer, didLongPress, startCam }}
+      vis={vis}
       bg={{ qBg, stepBg, fsToolbarBg, fsQuestionBg, fsWorkingBg }}
     />, currentQuestion.key)
   );

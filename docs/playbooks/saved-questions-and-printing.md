@@ -1,6 +1,6 @@
 # Saved questions and printing
 - **Stage:** developing
-- **Updated:** 2026-12-18
+- **Updated:** 2026-12-19
 
 ## Intention
 Let a teacher keep an exact question, revisit it and print it with questions from other tools.
@@ -8,7 +8,7 @@ Let a teacher keep an exact question, revisit it and print it with questions fro
 ## Decisions and rules
 - Pinning and printing use the same saved question.
 - Named lists can mix tools and stay on the device. Warn the teacher if a tool has changed.
-- List every sheet in Printables. Offer it in a tool when students fill in blanks.
+- List every sheet in Worksheets → Printables. Offer it in a tool when students fill in blanks.
 
 ## Workflow
 1. Check that reopening a pin reproduces the question.
