@@ -21,8 +21,4 @@ Checking a change to the shell or to print: open the matching viewer on a previe
 
 ## For agents
 - The ToolShell Lab was reworked for phone and laptop on 2026-12-18 (one device frame at a time, scaled to fit, pill controls, a mode dropdown, an all-modes row). The Workbench hub and Print Elements still show their first layout.
-- **Actions (to go on this playbook's card in the Project plan; the live plan needs Harry's key, so they are written here until he or a session with the key adds them):**
-  - Improve: rework the Workbench hub for the phone (one column, large tap targets, same chrome as the ToolShell Lab). Progression.
-  - Improve: rework Print Elements for the phone (one kind at a time, the sample question scaled to the screen, left or centre control as pills, coverage table behind a button). Progression.
-  - Improve: give all three viewers one shared look and one shared "device frame" so they match. Progression.
-  - Check each reworked viewer at 390×800, 820×1180 and 1366×768 (the viewports rule).
+- **Actions** (rework the hub and Print Elements for the phone, one shared look, and the viewport check) are on this playbook's card in the Project plan.
