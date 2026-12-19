@@ -257,7 +257,8 @@ export function withCatalogue(plan: ProjectPlan): ProjectPlan {
   const titles = new Map(playbookBooks.map(book => [playbookNodeId(book.id), book.title]));
   const nodes = plan.nodes.map(node => {
     // Follow the registry move only for cards still filed in the old default section.
-    if (node.parent === "section:Interactive Tools" && (node.id === "unit-circle" || node.id === "p-value")) {
+    if ((node.id === "unit-circle" && (node.parent === "section:Interactive Tools" || node.parent === "section:Pure Mathematics")) ||
+        (node.id === "p-value" && (node.parent === "section:Interactive Tools" || node.parent === "section:Statistics"))) {
       const parent = catalogueNodes.find(tool => tool.id === node.id)?.parent;
       if (parent) return { ...node, parent };
     }

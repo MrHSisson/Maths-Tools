@@ -284,8 +284,8 @@ it("moves the two explorers to A-Level while retaining their tasks and custom fi
   const grapher = makeNode("p-value", "section:Interactive Tools", "P-Value Grapher", "branch");
   const task = makeNode("check-circle", circle.id, "Check", "task");
   const plan = withCatalogue({ ...emptyPlan, nodes: [circle, grapher, task] });
-  expect(plan.nodes.find(n => n.id === circle.id)?.parent).toBe("section:Pure Mathematics");
-  expect(plan.nodes.find(n => n.id === grapher.id)?.parent).toBe("section:Statistics");
+  expect(plan.nodes.find(n => n.id === circle.id)?.parent).toBe("section:A-Level Interactive Tools");
+  expect(plan.nodes.find(n => n.id === grapher.id)?.parent).toBe("section:A-Level Interactive Tools");
   expect(plan.nodes).toContainEqual(task);
   expect(withCatalogue(plan)).toEqual(plan);
   const custom = { ...circle, parent: "section:Algebra" };

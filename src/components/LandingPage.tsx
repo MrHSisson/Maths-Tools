@@ -173,7 +173,7 @@ const CATEGORY_THEMES: Record<string, { gradient: string; theme: CategoryTheme }
     },
   },
 };
-CATEGORY_THEMES.Statistics = CATEGORY_THEMES['Probability & Statistics'];
+CATEGORY_THEMES['A-Level Interactive Tools'] = CATEGORY_THEMES['Interactive Tools'];
 // The Workshop strand (internal pages, shown only in Developing-tools mode) wears the Classroom colours.
 CATEGORY_THEMES.Workshop = CATEGORY_THEMES.Classroom;
 // Further Mechanics (A-Level, Developing-tools mode) wears the Pure Mathematics colours.
@@ -483,7 +483,7 @@ export default function LandingPage(): JSX.Element {
               {category.name !== s && (
                 <h2 className="flex items-center gap-2.5 mb-4 text-lg sm:text-xl font-bold text-slate-900">
                   <span className={`w-2.5 h-2.5 rounded-full ${category.theme.border.replace('border-l-', 'bg-')}`} />
-                  {category.name}
+                  {category.name === 'A-Level Interactive Tools' ? 'Interactive Tools' : category.name}
                 </h2>
               )}
 

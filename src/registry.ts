@@ -131,16 +131,8 @@ export const CATEGORIES: CategoryMeta[] = [
     tools: [
       { id: 'factor-theorem', path: '/factor-theorem', name: 'Factor Theorem', description: 'Factorise and solve polynomials using the factor theorem — Year 12 (x − c) and Year 13 (ax − b)', load: () => import('./tools/Algebra/FactorTheorem') },
       { id: 'solving-trig-equations', path: '/solving-trig-equations', name: 'Solving Trig Equations', description: 'Solve sin, cos and tan equations in a given range, in degrees or radians, with a graph that builds up the solutions step by step', load: () => import('./tools/Algebra/SolvingTrigEquations') },
-      { id: 'unit-circle', path: '/unit-circle', name: 'Unit Circle', description: 'A unit circle joined to the sin, cos and tan graphs, in degrees and radians, with exact values marked on the circle', load: () => import('./tools/Interactive/UnitCircle') },
       { id: 'partial-fractions', path: '/partial-fractions', name: 'Partial Fractions', description: 'Split a fraction p(x)/q(x) into two or three partial fractions, including repeated factors and dividing first when the numerator is too big', load: () => import('./tools/Algebra/PartialFractions') },
       { id: 'binomial-expansion', path: '/binomial-expansion', name: 'Binomial Expansion', description: 'Expand (a + bx)ⁿ for negative and fractional n, expand fractions (with and without partial fractions), state and overlap ranges of validity, find unknown constants and approximate', load: () => import('./tools/Algebra/BinomialExpansion') },
-    ],
-  },
-  {
-    name: 'Statistics',
-    subject: 'A-Level',
-    tools: [
-      { id: 'p-value', path: '/p-value', name: 'P-Value Grapher', description: 'A tool to generate P-Values from Binomial Distributions', load: () => import('./tools/Interactive/p-value') },
     ],
   },
   {
@@ -169,6 +161,15 @@ export const CATEGORIES: CategoryMeta[] = [
       { hub: 'decision-overview', id: 'lp-graphical', path: '/lp-graphical', name: 'Graphical Linear Programming', description: 'Draw the feasible region of a linear programming problem: plot each constraint, shade out the unwanted side, label the region and find its vertices exactly (AQA 7367 DD2)', enabled: false, load: () => import('./tools/Decision/GraphicalLP') },
       { hub: 'decision-overview', id: 'lp-exam', path: '/lp-exam', name: 'Linear Programming Exam Questions', description: 'Multi-part exam-style questions on linear programming: formulate a situation, draw the feasible region and solve, or minimise by the simplex algorithm, each with a model answer and a mark scheme (AQA 7367 DD1–DD4)', enabled: false, load: () => import('./tools/Decision/LpExam') },
       { hub: 'decision-overview', id: 'lp-roadmap', path: '/lp-roadmap', name: 'Linear Programming Roadmap', description: 'The whole Linear Programming section on one page for a class: formulating, graphical and simplex, each with its topics and a tick on every step (one per level), each step opening the tool on the right sub-tool and level, with the decks and the textbook stop-offs', enabled: false, load: () => import('./tools/Decision/LinearProgrammingRoadmap') },
+    ],
+  },
+  {
+    name: 'A-Level Interactive Tools',
+    hideOnMobile: true,
+    subject: 'A-Level',
+    tools: [
+      { id: 'unit-circle', path: '/unit-circle', name: 'Unit Circle', description: 'A unit circle joined to the sin, cos and tan graphs, in degrees and radians, with exact values marked on the circle', load: () => import('./tools/Interactive/UnitCircle') },
+      { id: 'p-value', path: '/p-value', name: 'P-Value Grapher', description: 'A tool to generate P-Values from Binomial Distributions', load: () => import('./tools/Interactive/p-value') },
     ],
   },
   {
