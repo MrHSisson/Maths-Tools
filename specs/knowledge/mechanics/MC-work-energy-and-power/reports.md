@@ -6,8 +6,8 @@ Selected observations checked against the examiner sections of the [scheme PDFs]
 |---|---|---|
 | C-4 | 40 | The most common incorrect response was 1.25 N. |
 | C-5 | 40 | The most common incorrect response was 40 J. |
-| C-7 | 41 | Missing friction in the force balance, or omitted elastic energy at equilibrium or friction work in the energy balance. Some assumed maximum speed at slackening. |
-| C-12 | 42 | Some reversed the effect of resistance on required initial speed. |
+| C-7 | 41 | In (b), only a small number recognised that maximum speed requires zero resultant force here. A large proportion placed it at slackening. Common omissions included friction and the elastic store at equilibrium. |
+| C-12 | 42 | The main error was using energy alone and assuming zero speed at C without considering the forces there. In (b), some reversed the effect of resistance on the required initial speed. |
 | C-15 | 42 | 80% earned all three marks in (a)(i). Errors included misusing Newton’s second law or power. |
 | C-47 | 47 | 94% selected the correct answer. |
 | C-48 | 47–48 | Mean marks for (a), (b), (c) were 51%, 43%, 19% respectively. A person taller than the calculated clearance could get wet. Any reference to air resistance in (c) scored zero. |
@@ -17,4 +17,4 @@ Selected observations checked against the examiner sections of the [scheme PDFs]
 | L2-2 | 61 | Some stopped after calculating the energy change. |
 | L2-21 | 64 | Some mixed states in the energy balance or missed the resultant force at maximum extension. |
 | L2-24 | 64 | Some drew velocity as a force or omitted drive. Quadratic solution errors occurred even after correct setup. |
-| L2-25 | 64 | Many omitted weight. Some used a whole period for the first equilibrium crossing. |
+| L2-25 | 64 | In (b), the majority ignored the sphere’s weight. Some used a whole period for the first equilibrium crossing. |

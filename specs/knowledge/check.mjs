@@ -1,6 +1,8 @@
 // Run with node specs/knowledge/check.mjs from the repository root.
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 
 const root = "specs/knowledge";
@@ -27,6 +29,10 @@ assert(!/^\| ID .*\| Home \|/m.test(corpus), "Keep proposed tool assignments in 
 const styles = new Set([...corpus.matchAll(/^\| (S\d+) \|/gm)].map(m => m[1]));
 const lines = name => read(join(mc, name)).split("\n");
 const cells = line => line.split("|").slice(1,-1).map(s => s.trim());
+const variants = new Set([...read(join(mc,"question-styles.md")).matchAll(/MC-(Q\d+)\b/g)].map(m=>m[1]));
+const rules = new Set([...read(join(mc,"mathematics.md")).matchAll(/^## MC-(K\d+) /gm)].map(m=>m[1]));
+const digest = text => createHash("sha256").update(text).digest("hex");
+const credits = [], mappings = [], observations = [], exercises = [];
 const inventory = new Map();
 for (const line of lines("index.md").filter(line => /^\| (C|L1|L2)-/.test(line))) {
   const [key, question, scheme, split] = cells(line);
@@ -56,17 +62,22 @@ for (const line of lines("specification.md").filter(line => /^\| [DBX] \|/.test(
 const linearSlope = new Set(["C-52", "L1-28", "L1-41", "L1-43", "L2-9", "L2-24", "L2-40"]);
 const seen = new Set();
 for (const line of lines("chains.md").filter(line => /^\| (C|L1|L2)-/.test(line))) {
-  const [key, scheme, split, tags, summary, credit] = cells(line);
+  const fields = cells(line);
+  const status = fields.pop();
+  const [key, scheme, split, tags, summary, credit] = fields;
+  assert.equal(fields.length, key.startsWith("C-") ? 6 : 5, key);
+  mappings.push({id:key, status, line});
   assert(summary && !seen.has(key), key);
   seen.add(key);
   assert.deepEqual({scheme, split}, inventory.get(key), key);
   const refs = tags.split(" ");
-  for (const tag of refs) assert(styles.has(tag) || ["G","D","B","X"].includes(tag), line);
+  for (const tag of refs) assert(styles.has(tag) || rules.has(tag) || variants.has(tag) || ["G","D","B","X"].includes(tag), line);
   assert.deepEqual(refs.filter(tag => ["D","B","X"].includes(tag)), owners.get(key) ?? [], key);
   if (linearSlope.has(key)) assert(refs.includes("S101"), key + " requires linear drag on a slope");
   if (refs.includes("S95")) assert.match(summary, /\b(time|duration)\b/i, key);
   if (refs.includes("S101")) assert.match(summary, /hill|incline|slope|climb/i, key);
   if (key.startsWith("C-") || credit) {
+    credits.push(credit.replaceAll(" / ", " "));
     const counts = credit.split(" / ").map(group => {
       const tokens = group.split(" ");
       for (const token of tokens) assert.match(token, /^[MABRE]F?$/, key);
@@ -84,6 +95,7 @@ for (const line of lines("reports.md").filter(line => /^\| (C|L1|L2)-/.test(line
   assert(seen.has(key) && !reports.has(key) && finding, line);
   assert.match(page, /^\d+(–\d+)?$/);
   reports.add(key);
+  observations.push(line);
 }
 const expected = new Set();
 for (const line of lines("textbooks.md").filter(line => /^\| (C1|C5|H5|H8|O) \|/.test(line))) {
@@ -98,22 +110,48 @@ for (const line of lines("textbooks.md").filter(line => /^\| (C1|C5|H5|H8|O) \|/
 }
 const exerciseCount = expected.size;
 assert(exerciseCount);
-const variants = new Set([...read(join(mc,"question-styles.md")).matchAll(/MC-(Q\d+)\b/g)].map(m=>m[1]));
-// Regression examples checked against the printed tasks during the first audit.
-const anchors = {
-  "C5/5D/5": "S95", "O/7.1B/24": "S42+D", "O/7.1B/25": "S94",
-  "O/7.1B/26": "S101", "O/7.2B/8": "S78", "O/7.2B/12": "Q13",
-  "H8/8.2/8": "Q13", "H8/8.2/10": "Q14",
-};
 for (const line of read(join(mc, "exercises.md")).split("\n").slice(1)) {
   if (!line.startsWith("| ") || line.startsWith("| Source ")) continue;
-  const [,book,exercise,n,methods] = line.split("|").map(s=>s.trim());
+  const [book,exercise,n,methods,status] = cells(line);
   assert(expected.delete([book, exercise, n].join("/")), line);
   const id = [book,exercise,n].join("/");
-  if (anchors[id]) assert.equal(methods, anchors[id], id);
+  exercises.push({id,status,line});
   for (const ref of methods.split("+")) {
-    assert(styles.has(ref) || variants.has(ref) || ["D","E","X"].includes(ref), line);
+    assert(styles.has(ref) || rules.has(ref) || variants.has(ref) || ["D","E","X"].includes(ref), line);
   }
 }
 assert.equal(expected.size, 0, "Unmapped exercises: "+[...expected].join(", "));
-console.log(`Structural checks only: ${seen.size} entries, ${owners.size} shared, ${reports.size} report locators, ${exerciseCount} exercises. No source certification.`);
+// Pin reviewed records separately from raw evidence. Any change reopens comparison.
+const sampleSeed = "4311939e";
+for (const rows of [mappings, exercises]) {
+  const rank = id => digest(sampleSeed + ":" + id);
+  const sample = new Set(rows.map(r => r.id).sort((a,b) => rank(a).localeCompare(rank(b))).slice(0,Math.ceil(rows.length/10)));
+  for (const {id,status} of rows) {
+    assert(["Sample","Source","Style","—"].includes(status), id);
+    assert.equal(status === "Sample", sample.has(id), "Sample selection: " + id);
+  }
+}
+const snapshot = JSON.parse(read(join(mc,"checks.json")));
+const baseline = {
+  reports: digest(observations.join("\n")),
+  mappings: digest(mappings.map(row => row.line).join("\n")),
+  exercises: digest(exercises.map(row => row.line).join("\n")),
+};
+const mode = process.argv[2];
+let sources = snapshot.sources;
+if (mode) {
+  assert(["--sources","--candidate"].includes(mode) && process.argv[3], "Use --sources or --candidate with a private PDF directory");
+  sources = JSON.parse(execFileSync("python3", [join(root,"mc_sources.py"),process.argv[3]],{encoding:"utf8"}));
+}
+assert.equal(digest(credits.join("\n")), sources.credits, "Credit or follow-through changed");
+if (mode === "--candidate") {
+  // Produce a reviewable diff. Never replace a baseline automatically.
+  console.log(JSON.stringify({sources,...baseline},null,2));
+} else {
+  if (mode) assert.deepEqual(sources,snapshot.sources,"Private source evidence changed");
+  for (const [section,value] of Object.entries(baseline)) {
+    assert.equal(value,snapshot[section],section + " changed. Recheck against originals.");
+  }
+  if (mode) console.log("Private locator, current credit sequence and sampled report pages match.");
+  console.log(`Consistency checks: ${seen.size} entries, ${owners.size} shared, ${reports.size} report locators, ${exerciseCount} exercises. No source certification.`);
+}

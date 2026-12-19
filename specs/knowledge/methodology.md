@@ -15,3 +15,9 @@ Stop after the evidence record and audit. Leave teaching decisions, sequencing, 
 - Search available paper packs. Record the series, paper, question and locator when matched. Distinguish a common method, shared stem, partial reprint and identical question. Compare schemes and reports separately. Count entries explicitly when the number of independent sittings is unknown.
 - Cite examiner observations by item, part and report page. Preserve stated proportions with their denominator or part. Name the sample and omissions. Flag mismatched labels. Keep mathematical explanations of wrong answers separate from reported causes.
 - Check both source coverage and the meaning of the mappings. Rebuild source-derived records independently of the lookup. Test known misclassifications. Record the scope of the second reader’s checks and reopen changed claims until rechecked.
+
+## Verification sample
+
+For each question and exercise record the verification level, reviewer and scope, using a shared key where possible. Keep unexamined mappings visibly open. Draw a reproducible 10% sample of each inventory, rounded up, with a new recorded seed for each pass. Derive the method from the original before comparing the assigned ID. Add known risks separately. Reopen related entries when a mismatch appears. Use a different reader for independent sign-off.
+
+Compare the full sequence of mark types, including follow-through, where the source supports it. Preserve the main finding and strength of examiner wording. Check report locations and text against the private source. Keep only fingerprints and findings in the repo. When a reader cannot access scans, supply page extracts privately with original page numbers. Record that reader’s verification as pending until the images are checked.

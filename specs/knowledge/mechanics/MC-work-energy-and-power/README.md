@@ -1,6 +1,6 @@
 # MC · Work, energy and power
 
-Codex pilot · 19 December 2026 · revised after conditional audit, recheck pending. Reuse the mathematics with the stated limits. All 138 question entries now have a task summary and printed mark split. One supplied scheme is defective. The [review brief](review.md) records the remaining checks and the decision needed before rollout.
+Codex pilot · 19 December 2026 · revised after two conditional audits, independent Hodder check pending. Reuse the mathematics with the stated limits. All 138 question entries now have a task summary and printed mark split. One supplied scheme is defective. The [review brief](review.md) records the remaining checks and the decision needed before rollout.
 
 | Need | Record |
 |---|---|
