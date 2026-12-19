@@ -23,9 +23,9 @@ describe("Linear Programming exam questions — print", () => {
       const p = generateLpExam(2, chain as LpChain);
       const html = examSetHtml([printInput(p)], { autoPrint: false });
       const e = p.exam!;
-      for (const part of e.parts) expect(html).toContain(`[${part.marks} mark${part.marks > 1 ? "s" : ""}]`);
-      expect(html).toContain(`${e.totalMarks} marks`);
-      const paperEnd = html.indexOf(`class="markscheme"`);
+      for (const part of e.parts) expect(html).toContain(`<div class="pm">(${part.marks})</div>`);
+      expect(html).toContain(`(Total ${e.totalMarks} mark`);
+      const paperEnd = html.indexOf(`class="markscheme xp"`);
       expect(paperEnd).toBeGreaterThan(0);
       // each drawn part has a blank figure on the paper (the paper is everything before the mark scheme)
       const drawn = e.parts.filter((x) => x.onDiagram).length;

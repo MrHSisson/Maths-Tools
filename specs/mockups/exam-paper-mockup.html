@@ -1,0 +1,144 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:#cbd5e1;padding:24px;display:flex;gap:24px;width:3400px}
+.wrap{width:794px}
+.page{width:794px;height:1123px;background:#fff;padding:56px 64px 40px;position:relative;font-size:13.2px;line-height:1.45;color:#111;box-shadow:0 2px 10px #0004}
+.cap{margin-top:10px;font:600 13px Arial;color:#334155;width:794px}
+.q{position:relative;padding-left:44px;margin-bottom:26px}
+.n{position:absolute;left:0;top:0;color:#111;font-weight:700;font-size:15px}
+.stem p{margin:0 0 7px}
+table.t{border-collapse:collapse;margin:8px auto 10px}.t td,.t th{border:1px solid #111;padding:4px 11px;text-align:center;min-width:44px}.t th{font-weight:700}
+.part{position:relative;margin:12px 0 0 0;padding-left:34px}.part>.l{position:absolute;left:0}
+.sub{padding-left:34px}
+.mk{text-align:right;font-weight:700;margin-top:2px}
+.tot{text-align:right;font-weight:700;margin-top:4px}
+.lines{margin:6px 0 2px 34px}.lines i{display:block;height:24px;border-bottom:1px solid #8a8f98}
+.ans{margin:10px 0 0 34px;display:flex;align-items:flex-end;gap:8px}.ans b{font-weight:400}.ans u{flex:0 0 150px;border-bottom:1px solid #111;height:16px}
+.ansbox{margin-left:34px}
+.blank{margin:8px 0 4px 34px;border:1px solid #8a8f98;height:250px;position:relative}
+.blank .tag{position:absolute;left:6px;top:4px;font:700 11px Arial;color:#555}
+.tick{display:flex;align-items:center;margin:10px 0 6px 34px;gap:0}
+.tick table{border-collapse:collapse}.tick th,.tick td{border:1px solid #111;padding:6px 26px;text-align:center}
+.boxes{margin-left:22px;display:flex;flex-direction:column}.boxes span{display:block;width:22px;height:22px;border:1px solid #111;margin-top:0;margin-bottom:13.5px}
+.boxes{padding-top:35px}
+.foot{position:absolute;left:64px;right:64px;bottom:26px;display:flex;justify-content:space-between;font-size:10.5px;color:#444}
+.head{display:flex;justify-content:space-between;font-size:11px;color:#444;margin-bottom:18px}
+table.ms{border-collapse:collapse;width:100%;font-size:11.4px;margin-bottom:6px}.ms th,.ms td{border:1px solid #111;padding:4px 6px;vertical-align:top;text-align:left}.ms th{background:#e5e7eb}.ms td.c{text-align:center;white-space:nowrap}
+.ms .pl{background:#f3f4f6;font-weight:700}
+.ft{font-size:10px;font-style:italic;color:#444}
+h3{margin:0 0 6px;font-size:15px}
+
+.ws{margin:0 0 4px}.wp{margin:10px 0 3px;font-size:13.5px}.mt1{font-weight:700}
+.row{display:flex;gap:18px;align-items:flex-start;margin-bottom:6px}.steps{flex:1}.pic{width:230px;text-align:center}.pc{font-size:10px;color:#555;margin-top:3px}
+.st{position:relative;display:flex;gap:10px;margin:5px 0;padding-right:50px}.sn{flex:0 0 20px;height:20px;border-radius:10px;background:#1d4ed8;color:#fff;font:700 11px Arial;text-align:center;line-height:20px;margin-top:1px}
+.mark{position:absolute;right:0;top:1px;font:700 11px Arial;color:#166534;background:#dcfce7;border-radius:3px;padding:1px 5px}
+.ans2{margin:6px 0 0 30px;font-weight:700;border-top:1px solid #111;display:inline-block;padding-top:3px}
+.x{color:#b91c1c}
+table.mt{border-collapse:collapse;margin:0 auto;font-size:11px}.mt td,.mt th{border:1px solid #777;padding:2px 7px;text-align:center}.mt th{background:#eee}.mt td.hl{background:#bfdbfe;font-weight:700}.mt td.dim{color:#aaa;background:#f5f5f5}
+
+.part2{margin:0 0 12px}.ph{font-size:13.5px;margin-bottom:2px}.ph b{margin-right:8px}
+.part2{position:relative}.pic2{position:absolute;right:0;top:0;width:235px}.part2:has(.pic2) .canvas{margin-right:245px}.pic2 svg{width:230px;height:auto}.pic2 table{margin:0 auto}.pic2 .mt{font-size:10px}.pic2 svg{display:block}
+.canvas{margin-left:8px;border-left:2px solid #6366f1;padding-left:16px;position:relative}
+.cs{position:relative;margin:5px 0;padding-right:44px}.cn{position:absolute;left:-30px;top:0;width:20px;height:20px;border-radius:10px;background:#fff;border:2px solid #6366f1;color:#4338ca;font:700 11px Arial;text-align:center;line-height:16px}
+.cap2{font-size:11px;color:#666;margin-bottom:1px}.ml{font:14.5px "Times New Roman",serif;margin:0 0 0 4px;line-height:1.35}
+.fin{margin:6px 0 2px 4px;font:700 15px "Times New Roman",serif;display:inline-block;border:1.5px solid #111;padding:2px 10px}
+</style></head><body>
+
+<div class="wrap"><div class="page">
+ <div class="head"><span>Further Mathematics · Decision · Networks</span><span>Name: ______________________</span></div>
+ <div class="q"><span class="n">1.</span><div class="stem">
+  <p>A courier must visit five depots, A, B, C, D and E. The courier starts and finishes at A and wants to travel the least possible total distance.</p>
+  <p>The table shows the shortest distances, in kilometres, between each pair of depots.</p>
+  <table class="t"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+  <tr><th>A</th><td>–</td><td>12</td><td>15</td><td>20</td><td>18</td></tr><tr><th>B</th><td>12</td><td>–</td><td>10</td><td>16</td><td>22</td></tr><tr><th>C</th><td>15</td><td>10</td><td>–</td><td>14</td><td>11</td></tr><tr><th>D</th><td>20</td><td>16</td><td>14</td><td>–</td><td>9</td></tr><tr><th>E</th><td>18</td><td>22</td><td>11</td><td>9</td><td>–</td></tr></table></div>
+  <div class="part"><span class="l">(a)</span>Using the nearest neighbour algorithm starting from A, find an upper bound for the total distance.
+   <div class="lines"><i></i><i></i><i></i></div><div class="ans"><b>Answer</b><u></u><b>km</b></div><div class="mk">(2)</div></div>
+  <div class="part"><span class="l">(b)</span>By deleting A, find a lower bound for the total distance.
+   <div class="lines"><i></i><i></i><i></i><i></i><i></i></div><div class="ans"><b>Answer</b><u></u><b>km</b></div><div class="mk">(3)</div></div>
+  <div class="part"><span class="l">(c)</span>The courier's manager says that a total distance of less than 55 km is possible.<br>Comment on the manager's claim.
+   <div class="lines"><i></i><i></i></div><div class="mk">(1)</div></div>
+  <div class="tot">(Total 6 marks)</div>
+ </div>
+ <div class="foot"><span>Maths Tools · exam-style question</span><span>Page 1 of 4</span></div>
+</div><div class="cap">QUESTION PAPER, page 1: stem + given table (a resource in its given state). Parts with <b>working lines + answer line + unit</b> (calculation) and plain <b>lines</b> (comment). Marks flush right, total at the end.</div></div>
+
+<div class="wrap"><div class="page">
+ <div class="q"><span class="n">2.</span><div class="stem">
+  <p>A network of pipes connects six pumping stations, P, Q, R, S, T and U. The weight on each arc is the length, in kilometres, of the pipe.</p>
+  <svg viewBox="0 0 420 200" width="420" style="display:block;margin:6px auto 4px"><g stroke="#111" stroke-width="1.4"><line x1="50" y1="50" x2="150" y2="30"/><line x1="50" y1="50" x2="130" y2="110"/><line x1="150" y1="30" x2="130" y2="110"/><line x1="150" y1="30" x2="260" y2="70"/><line x1="130" y1="110" x2="190" y2="170"/><line x1="260" y1="70" x2="190" y2="170"/><line x1="260" y1="70" x2="330" y2="150"/><line x1="190" y1="170" x2="330" y2="150"/></g><g font-size="11" text-anchor="middle"><text x="100.0" y="37.0">5</text><text x="82.0" y="84.0">7</text><text x="150.0" y="74.0">6</text><text x="205.0" y="47.0">8</text><text x="151.0" y="148.0">4</text><text x="235.0" y="124.0">9</text><text x="305.0" y="112.0">3</text><text x="260.0" y="178.0">10</text></g><g fill="#111"><circle cx="50" cy="50" r="3.5"/><circle cx="150" cy="30" r="3.5"/><circle cx="130" cy="110" r="3.5"/><circle cx="260" cy="70" r="3.5"/><circle cx="190" cy="170" r="3.5"/><circle cx="330" cy="150" r="3.5"/></g><g font-size="12" font-style="italic"><text x="36" y="48">P</text><text x="152" y="22">Q</text><text x="116" y="118">R</text><text x="262" y="62">S</text><text x="184" y="186">T</text><text x="334" y="166">U</text></g></svg>
+  <div style="text-align:center;font-size:11px;margin-bottom:6px"><b>Figure 1</b></div></div>
+  <div class="part"><span class="l">(a)</span>Draw, in the space below, the minimum spanning tree for this network.
+   <div class="blank"><span class="tag">Figure 2</span><svg viewBox="0 0 420 200" width="100%" height="100%" style="position:absolute;inset:0;padding:12px 40px"><g fill="#111"><circle cx="50" cy="50" r="3.5"/><circle cx="150" cy="30" r="3.5"/><circle cx="130" cy="110" r="3.5"/><circle cx="260" cy="70" r="3.5"/><circle cx="190" cy="170" r="3.5"/><circle cx="330" cy="150" r="3.5"/></g><g font-size="12" font-style="italic"><text x="36" y="48">P</text><text x="152" y="22">Q</text><text x="116" y="118">R</text><text x="262" y="62">S</text><text x="184" y="186">T</text><text x="334" y="168">U</text></g></svg></div>
+   <div class="mk">(3)</div></div>
+  <div class="part"><span class="l">(b)</span>Find the total length of the tree you drew in part (a).
+   <div class="ans"><b>Answer</b><u></u><b>km</b></div><div class="mk">(1)</div></div>
+  <div class="tot">(Total 4 marks)</div>
+ </div>
+ <div class="q"><span class="n">3.</span><div class="stem">
+  <p>A student finds two lower bounds, 41 and 47, and two upper bounds, 60 and 66, for a travelling salesperson problem.</p>
+  <p>Which pair gives the best lower bound and the best upper bound?  Tick (✓) <b>one</b> box.</p></div>
+  <div class="tick"><table><tr><th>Best lower bound</th><th>Best upper bound</th></tr><tr><td>41</td><td>60</td></tr><tr><td>41</td><td>66</td></tr><tr><td>47</td><td>60</td></tr><tr><td>47</td><td>66</td></tr></table><div class="boxes"><span></span><span></span><span></span><span></span></div></div>
+  <div class="tot">(Total 1 mark)</div>
+ </div>
+ <div class="foot"><span>Maths Tools · exam-style question</span><span>Page 2 of 4</span></div>
+</div><div class="cap">QUESTION PAPER, page 2: Figure 1 given; Figure 2 is the same resource in its <b>blank</b> state (nodes only) as the answer space for a "draw" part; a <b>choice</b> answer space (tick table with boxes).</div></div>
+
+<div class="wrap"><div class="page">
+ <div class="head"><span>Mark scheme</span><span>Further Mathematics · Decision · Networks</span></div>
+ <h3>1.</h3>
+ <table class="ms"><tr><th style="width:36%">Marking instructions</th><th>AO</th><th>Mark</th><th>Typical solution</th></tr>
+ <tr><td class="pl" colspan="4">(a)</td></tr>
+ <tr><td>Uses the nearest neighbour algorithm from A: finds the first two arcs of the cycle</td><td class="c">1.1a</td><td class="c">M1</td><td rowspan="2">A–B–C–E–D–A<br>12 + 10 + 11 + 9 + 20 = 62<br>Upper bound = 62 km</td></tr>
+ <tr><td>Obtains 62. <span class="ft">Condone missing units</span></td><td class="c">1.1b</td><td class="c">A1</td></tr>
+ <tr><td class="pl" colspan="4">(b)</td></tr>
+ <tr><td>Finds the minimum spanning tree for B, C, D, E (total 30)</td><td class="c">3.4</td><td class="c">M1</td><td rowspan="3">MST without A: DE 9, BC 10, CE 11 = 30<br>Two shortest arcs from A: 12 and 15<br>Lower bound = 30 + 12 + 15 = 57 km</td></tr>
+ <tr><td>Identifies the two shortest arcs from A (<span class="ft">PI by 27</span>)</td><td class="c">1.1a</td><td class="c">B1</td></tr>
+ <tr><td>Obtains 57. <span class="ft">FT their spanning tree. Condone missing units</span></td><td class="c">1.1b</td><td class="c">A1F</td></tr>
+ <tr><td class="pl" colspan="4">(c)</td></tr>
+ <tr><td>Compares their lower bound with 55 and comments. <span class="ft">FT their lower bound from (b)</span></td><td class="c">2.3</td><td class="c">E1F</td><td>As 57 &gt; 55, the claim is incorrect</td></tr>
+ <tr><td colspan="4" style="text-align:right;font-weight:700">Total 6 marks</td></tr></table>
+ <h3 style="margin-top:14px">2.</h3>
+ <table class="ms"><tr><th style="width:36%">Marking instructions</th><th>AO</th><th>Mark</th><th>Typical solution</th></tr>
+ <tr><td class="pl" colspan="4">(a)</td></tr>
+ <tr><td>Draws a tree with all vertices labelled, at least four edges correct</td><td class="c">3.4</td><td class="c">M1</td><td rowspan="3">
+  <svg viewBox="0 0 420 200" width="190"><g stroke="#111" stroke-width="2.4"><line x1="50" y1="50" x2="150" y2="30"/><line x1="150" y1="30" x2="130" y2="110"/><line x1="150" y1="30" x2="260" y2="70"/><line x1="130" y1="110" x2="190" y2="170"/><line x1="260" y1="70" x2="330" y2="150"/></g><g fill="#111"><circle cx="50" cy="50" r="3.5"/><circle cx="150" cy="30" r="3.5"/><circle cx="130" cy="110" r="3.5"/><circle cx="260" cy="70" r="3.5"/><circle cx="190" cy="170" r="3.5"/><circle cx="330" cy="150" r="3.5"/></g><g font-size="12" font-style="italic"><text x="36" y="48">P</text><text x="152" y="22">Q</text><text x="116" y="118">R</text><text x="262" y="62">S</text><text x="184" y="186">T</text><text x="334" y="166">U</text></g></svg><br><span class="ft">(the answered state of Figure 2)</span></td></tr>
+ <tr><td>Draws a spanning tree with exactly five edges</td><td class="c">1.1a</td><td class="c">M1</td></tr>
+ <tr><td>Fully correct minimum spanning tree</td><td class="c">1.1b</td><td class="c">A1</td></tr>
+ <tr><td class="pl" colspan="4">(b)</td></tr>
+ <tr><td>Total length of their tree. <span class="ft">FT part (a)</span></td><td class="c">1.1b</td><td class="c">B1F</td><td>3 + 4 + 5 + 6 + 8 = 26 km</td></tr>
+ <tr><td colspan="4" style="text-align:right;font-weight:700">Total 4 marks</td></tr></table>
+ <h3 style="margin-top:14px">3.</h3>
+ <table class="ms"><tr><th style="width:36%">Marking instructions</th><th>AO</th><th>Mark</th><th>Typical solution</th></tr>
+ <tr><td>Ticks the third box</td><td class="c">1.1b</td><td class="c">B1</td><td>47, 60</td></tr>
+ <tr><td colspan="4" style="text-align:right;font-weight:700">Total 1 mark</td></tr></table>
+ <div class="foot"><span>Maths Tools · mark scheme</span><span>Page 3 of 4</span></div>
+</div><div class="cap">MARK SCHEME, page 3: mirrors the paper part by part. Mark rows carry <b>AO</b>, code, <b>F</b> (follow through) and notes (PI, condone units). The drawn answer is the Figure 2 resource in its <b>answer</b> state.</div></div>
+
+
+<div class="wrap"><div class="page">
+ <div class="head"><span>Worked solutions</span><span>Further Mathematics · Decision · Networks</span></div>
+ <h3>1.</h3>
+ <div class="part2"><div class="ph"><b>(a)</b> Upper bound, nearest neighbour from A <span class="pic2"><table class="mt"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><th>A</th><td>–</td><td class="hl">12</td><td>15</td><td class="hl">20</td><td>18</td></tr><tr><th>B</th><td class="hl">12</td><td>–</td><td class="hl">10</td><td>16</td><td>22</td></tr><tr><th>C</th><td>15</td><td class="hl">10</td><td>–</td><td>14</td><td class="hl">11</td></tr><tr><th>D</th><td class="hl">20</td><td>16</td><td>14</td><td>–</td><td class="hl">9</td></tr><tr><th>E</th><td>18</td><td>22</td><td class="hl">11</td><td class="hl">9</td><td>–</td></tr></table></span></div>
+  <div class="canvas">
+   <div class="cs"><span class="cn">1</span><div class="cap2">Nearest unvisited depot from each stop</div><div class="ml">A → B  (12)</div><div class="ml">B → C  (10)</div><div class="ml">C → E  (11)</div><div class="ml">E → D  (9)</div><span class="mark">M1</span></div>
+   <div class="cs"><span class="cn">2</span><div class="cap2">Return to A and add</div><div class="ml">D → A  (20)</div><div class="ml">12 + 10 + 11 + 9 + 20 = 62</div><span class="mark">A1</span></div>
+   <div class="fin">Upper bound = 62 km</div></div></div>
+ <div class="part2"><div class="ph"><b>(b)</b> Lower bound, delete A <span class="pic2"><table class="mt"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><th>A</th><td class="dim">–</td><td class="dim">12</td><td class="dim">15</td><td class="dim">20</td><td class="dim">18</td></tr><tr><th>B</th><td class="dim">12</td><td>–</td><td class="hl">10</td><td>16</td><td>22</td></tr><tr><th>C</th><td class="dim">15</td><td class="hl">10</td><td>–</td><td>14</td><td class="hl">11</td></tr><tr><th>D</th><td class="dim">20</td><td>16</td><td>14</td><td>–</td><td class="hl">9</td></tr><tr><th>E</th><td class="dim">18</td><td>22</td><td class="hl">11</td><td class="hl">9</td><td>–</td></tr></table></span></div>
+  <div class="canvas">
+   <div class="cs"><span class="cn">1</span><div class="cap2">Minimum spanning tree of B, C, D, E (Kruskal)</div><div class="ml">DE 9  ✓</div><div class="ml">BC 10  ✓</div><div class="ml">CE 11  ✓</div><div class="ml">Tree = 9 + 10 + 11 = 30</div><span class="mark">M1</span></div>
+   <div class="cs"><span class="cn">2</span><div class="cap2">Two shortest arcs from A</div><div class="ml">AB 12,  AC 15</div><div class="ml">12 + 15 = 27</div><span class="mark">B1</span></div>
+   <div class="cs"><span class="cn">3</span><div class="cap2">Add</div><div class="ml">30 + 27 = 57</div><span class="mark">A1F</span></div>
+   <div class="fin">Lower bound = 57 km</div></div></div>
+ <div class="part2"><div class="ph"><b>(c)</b> Comment</div>
+  <div class="canvas"><div class="cs"><span class="cn">1</span><div class="cap2">Compare with the claim</div><div class="ml">57 &gt; 55,  so the claim cannot be true</div><span class="mark">E1F</span></div></div></div>
+ <h3 style="margin-top:10px">2.</h3>
+ <div class="part2"><div class="ph"><b>(a)</b> Minimum spanning tree (Kruskal) <span class="pic2"><svg viewBox="0 0 420 200" width="260"><line x1="50" y1="50" x2="150" y2="30" stroke="#111" stroke-width="3"/><line x1="50" y1="50" x2="130" y2="110" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5 4"/><line x1="150" y1="30" x2="130" y2="110" stroke="#111" stroke-width="3"/><line x1="150" y1="30" x2="260" y2="70" stroke="#111" stroke-width="3"/><line x1="130" y1="110" x2="190" y2="170" stroke="#111" stroke-width="3"/><line x1="260" y1="70" x2="190" y2="170" stroke="#bbb" stroke-width="1.2"/><line x1="260" y1="70" x2="330" y2="150" stroke="#111" stroke-width="3"/><line x1="190" y1="170" x2="330" y2="150" stroke="#bbb" stroke-width="1.2"/><g fill="#111"><circle cx="50" cy="50" r="4"/><circle cx="150" cy="30" r="4"/><circle cx="130" cy="110" r="4"/><circle cx="260" cy="70" r="4"/><circle cx="190" cy="170" r="4"/><circle cx="330" cy="150" r="4"/></g><g font-size="16" font-style="italic"><text x="34" y="48">P</text><text x="152" y="21">Q</text><text x="114" y="120">R</text><text x="262" y="61">S</text><text x="184" y="188">T</text><text x="334" y="168">U</text></g></svg></span></div>
+  <div class="canvas">
+   <div class="cs"><span class="cn">1</span><div class="cap2">Arcs in order of length</div><div class="ml">SU 3,  RT 4,  PQ 5,  QR 6,  PR 7,  QS 8,  ST 9,  TU 10</div><span class="mark">M1</span></div>
+   <div class="cs"><span class="cn">2</span><div class="cap2">Add arcs that do not make a cycle</div><div class="ml">SU ✓   RT ✓   PQ ✓   QR ✓</div><div class="ml"><span class="x">PR ✗  (P, Q, R already joined)</span></div><div class="ml">QS ✓</div><span class="mark">M1 A1</span></div>
+   <div class="cs"><span class="cn">3</span><div class="cap2">Stop</div><div class="ml">6 vertices, 5 arcs</div></div></div></div>
+ <div class="part2"><div class="ph"><b>(b)</b> Total length</div>
+  <div class="canvas"><div class="cs"><span class="cn">1</span><div class="cap2">Add the arcs of the tree</div><div class="ml">3 + 4 + 5 + 6 + 8 = 26</div><span class="mark">B1F</span></div><div class="fin">26 km</div></div></div>
+ <div class="foot"><span>Maths Tools · worked solutions</span><span>Page 4 of 4</span></div>
+</div><div class="cap">WORKED SOLUTIONS, page 4, <b>working-canvas form</b>: one continuous page of written working down a thin rule, steps numbered on the rule, a short caption then the lines as a student would write them, the mark each step earns in the margin. The picture sits once beside the part (the developing/final picture), not repeated per step.</div></div>
+</body></html>

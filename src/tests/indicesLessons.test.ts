@@ -57,9 +57,6 @@ describe("Indices lessons", () => {
     expect(p.get("item")).toBe(l.steps[i].item);
     expect(p.get("lesson")).toBe(l.id);
     expect(p.get("step")).toBe(String(i));
-    const t = lessonStepParams(l, l.steps.findIndex(s => s.kind === "teach"));
-    expect(t.get("mode")).toBe("teach");
-    expect(t.get("deck")).toBe("laws");
   });
 
   it("the overview link names the tool and lesson, with no step", () => {

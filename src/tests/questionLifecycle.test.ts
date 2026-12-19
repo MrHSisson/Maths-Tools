@@ -9,7 +9,7 @@ describe("what happens to the question when the setup changes", () => {
   it("plans by mode, restore and level / sub-tool switch", () => {
     expect(planQoChange(base)).toBe("adapt");
     expect(planQoChange({ ...base, levelOrToolChanged: true })).toBe("fresh");
-    for (const mode of ["worksheet", "teach", "depth"]) expect(planQoChange({ ...base, mode, levelOrToolChanged: true })).toBe("ignore");
+    for (const mode of ["worksheet", "depth"]) expect(planQoChange({ ...base, mode, levelOrToolChanged: true })).toBe("ignore");
     expect(planQoChange({ ...base, restoredCurrent: true, levelOrToolChanged: true })).toBe("ignore");
     expect(planQoChange({ ...base, mode: "single", levelOrToolChanged: true })).toBe("fresh");
   });

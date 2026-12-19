@@ -165,7 +165,7 @@
       ],
       [
        "`src/shared/depth.ts`, `lessons.ts`, `TeachingDeck.tsx`",
-       "Depth questions, lessons, and Teach slide decks",
+       "Depth questions, lessons, and the slide player (skills, Depth)",
        "Optional extras a tool opts into"
       ],
       [
@@ -234,7 +234,7 @@
      "t": "ul",
      "items": [
       "`<Tool>Depth.ts` holds the Depth questions (for example `OrderOfOperationsDepth.ts`).",
-      "`<Tool>Lessons.ts` holds the lesson steps; `<Tool>Teach.ts` holds the Teach slides.",
+      "`<Tool>Lessons.ts` holds the lesson steps.",
       "`<Tool>.calibration.ts` holds the measured difficulty table. It is written by a test run, not by hand.",
       "Large tools split their maths into `…Core.ts`, `…Algebra.ts` and so on (Indices does this)."
      ]
@@ -295,16 +295,6 @@
     {
      "t": "p",
      "s": "**For:** going beyond generated practice: hand-written questions that find misconceptions, make students explain, and stretch the secure. **How it works:** the teacher dips in by purpose (diagnose, explain, extend) and level, in whatever order the class needs. Each item is a question slide then an answer slide, with cartoon speakers, lettered options that name the misconception behind each wrong choice, and Feathers the owl as a quiet mascot at the left (he does not speak). The question never moves when the answer is shown: the right option is ticked in place and the answer fades into a gap reserved below. A \"Start here\" quick check gives one question per level. Items grey out when the Question Options needed for them are off. **Where:** the tools that have a question bank (see the Matrix)."
-    }
-   ]
-  },
-  {
-   "title": "Teach deck",
-   "level": 3,
-   "blocks": [
-    {
-     "t": "p",
-     "s": "**For:** the teaching part of a lesson, as slides pressed through one beat at a time before moving to practice. **How it works:** hand-written, misconception-driven slides with animated pictures (split bars, factor trees, index tiles). **Status:** Developing-tools mode only for now. **Where:** the tools with a deck (see the Matrix)."
     }
    ]
   },
@@ -1288,7 +1278,7 @@
         "Deck categories (2026-11-03): a deck can be filed under a strand (About the deck); the Decks page, `/deck-gallery`, opened from a Decks button in the landing header (published, plus unpublished with Developing tools on) and the deck editor's list share one strand-grouped card layout (`src/components/DeckGallery.tsx`).",
         "Decks page and Pen (2026-11-04): Decks are no longer a tab of the landing page: a Decks button in the landing header opens `/deck-gallery` (old `/?tab=decks` redirects); deck cards are full width on a phone. The dashboard has a Decks section (`src/admin/DecksSection.tsx`). The editor's Pen has palm rejection. The deck check reports three Depth slides in a row (rule R44).",
         "Estimation decimals (2026-11-04): Level 2 gained the Sizes Of Number pool (tenths, both below 1, hundredths, whole numbers); the Decimals section has the \"dividing by less than 1\" discussion, then eight whiteboard questions, then a hand-written 4 × 4 book set of 16 (`y9-bd1…16`). Pushed to the shared copy.",
-        "Lessons pilots (dev-gated): Indices (2 lessons) and Rounding (2 lessons); Fractions +/- has a Teach tab. Nothing live yet."
+        "Lessons pilots (dev-gated): Indices (2 lessons) and Rounding (2 lessons). Nothing live yet. The ToolShell Teach tab was removed 2026-12-18."
        ]
       },
       {
@@ -1304,7 +1294,7 @@
         "Remove the legacy bank code (`practice`, `grid.bank`, `estimationBank`, `materializeDeck`); add teacher notes per slide and an outline view for wording edits.",
         "The remaining core representations as slide elements (place value table, algebra tiles, counters, prime factor tiles; the area model and number line with jumps were built on 2026-12-03 for the Multiplying by partitioning lesson). Lesson 2, `column-multiplication` (13 slides, built 2026-12-08), draws column sums from single-digit text elements on a place-value grid (the `column` helper in `specs/decks/column-multiplication.build.ts`; copy it for the next one), so no slide piece was needed; its worked slides use translucent bubbles (`bub` helper) that go away on the next click via the new element field `hideAt`, each with a blank state; draw ratio-table working in generator slides and allow it in fixed questions; a visible timer; match-up and sort.",
         "Editor: group / ungroup, rotate, a tablet check (laid out for a laptop).",
-        "Decide which slide surfaces survive (leaning: keep decks and Depth, fold the Teach tab and skill slides in), try the lesson pilots with a class, retire the Teach tab and lesson decks, and decide when decks go live.",
+        "Decide which slide surfaces survive (the Teach tab is gone; skill slides still use the slide player), try the lesson pilots with a class, and decide when decks go live.",
         "Side tasks for decks, done when a deck needs them (not before): more slide pieces (place value table, number line, area model, counters, algebra tiles, prime factor tiles), Depth banks and fixed-question builders for tools that lack them. `npm run deck -- preflight <tool>` shows what a tool is missing."
        ]
       },
@@ -2557,7 +2547,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-06",
+   "updated": "2026-12-19",
    "sections": [
     {
      "title": "Intention",
@@ -2617,7 +2607,8 @@
        "t": "ul",
        "items": [
         "Pinned questions are saved recipes (30 at most) with a fingerprint; every generator rebuilds the same question from the same seed (`seedReplay.test.ts`, R45).",
-        "Print basket: `src/shared/decision/usePrintBasket.tsx`. Lists: `savedLists.ts`. Picking a question from another tool uses `?pick=`."
+        "Print basket: `src/shared/decision/usePrintBasket.tsx`. Lists: `savedLists.ts`. Picking a question from another tool uses `?pick=`.",
+        "**Open print jobs** (working space, worked-solution block, tableau caption, Critical Path frame, `.skillfig` kinds, real-printer check) are Actions on this playbook's card in the Project plan."
        ]
       },
       {
@@ -2962,7 +2953,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Features → Layout guide shows the same guide (`LayoutGuide`) inside the Project plan. Done 2026-12-17: a tool with no picture (formulating, dimensional analysis, the lab, a mechanics question with its diagram hidden) shows the question in the left card, called Question, and its maths rows sit under each step in the working; the Simplex tableau is the developing picture (the newest tableau, with its pivot and row operations, drawn large), its words and lines are the steps. The split and the working form are not remembered per device: they are chosen for each question (a page's own proportion, steps on a laptop and canvas on a phone) and reset with the next one. Done 2026-12-17 (later): the phone's Simplex pins the current tableau at the top, as the laptop's Picture card does, and the steps and the canvas hold only the words and lines (tableaus live in the picture on both); the canvas (the open written page) has a thin rule down its left with each step numbered on it, the current step's stretch in indigo and the newest step brought into view with a little of the one before; Prim's on a table makes the network the large picture on the beat that adds an edge (`SolveStep.focus`), the table on the beat that finds the smallest entry. Decided: the sandbox (movable vertices) is not carried across, unless a generator turns out to need it. The Linear Programming lab's AS / A-level choice is made in the hub's exam menu (Any AS question, Any A-level question, then the chains), not on the page. Remaining: exam pages do not pass `parts`; remembered per-question settings are not needed (set per question)."
+       "s": "Features → Layout guide shows the same guide (`LayoutGuide`) inside the Project plan. Done 2026-12-17: a tool with no picture (formulating, dimensional analysis, the lab, a mechanics question with its diagram hidden) shows the question in the left card, called Question, and its maths rows sit under each step in the working; the Simplex tableau is the developing picture (the newest tableau, with its pivot and row operations, drawn large), its words and lines are the steps. The split and the working form are not remembered per device: they are chosen for each question (a page's own proportion, steps on a laptop and canvas on a phone) and reset with the next one. Done 2026-12-17 (later): the phone's Simplex pins the current tableau at the top, as the laptop's Picture card does, and the steps and the canvas hold only the words and lines (tableaus live in the picture on both); the canvas (the open written page) has a thin rule down its left with each step numbered on it, the current step's stretch in indigo and the newest step brought into view with a little of the one before; Prim's on a table makes the network the large picture on the beat that adds an edge (`SolveStep.focus`), the table on the beat that finds the smallest entry. Decided: the sandbox (movable vertices) is not carried across, unless a generator turns out to need it. The Linear Programming lab's AS / A-level choice is made in the hub's exam menu (Any AS question, Any A-level question, then the chains), not on the page. Done 2026-12-17: an exam question with two figures (`ExamPart.figure`) shows them as a carousel in the left spot (Figure 1 first, a part's button turns to its own, a revealed answer turns to the figure it is drawn on). Remaining: exam pages do not pass `parts` (network + matrix); remembered per-question settings are not needed (set per question)."
       }
      ]
     }
@@ -3044,6 +3035,78 @@
         "**Do not add a fourth size** without a reason.",
         "**Cheap checks first:** a headless browser run with a DOM assertion (right controls present, no console errors, nothing off the edge). One screenshot at modest size, only for a layout judgement.",
         "**Not this:** the old pathway \"Sandboxes and viewports\" was about embedding an interactive picture inside a tool, a different idea; it belongs with the pictures playbook."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "workbench",
+   "title": "Workbench",
+   "stage": "developing",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-19",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "A place for Harry and Claude to look at the site's building blocks on their own, away from any one tool: how a print element looks, how the tool shell lays itself out on a phone and a laptop. It is for checking and deciding, not for students."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "The Workbench is a hub (`/workbench`) that links to its viewers; every viewer is Developing-tools only (`enabled: false`, in the Workshop category).",
+        "The viewers are the **ToolShell Lab** (`/toolshell-lab`: the shell in a phone frame and a laptop frame, every mode) and **Print Elements** (`/print-elements`: every print kind on a real printed question).",
+        "A viewer must itself work well on a phone: one thing at a time, scaled to fit, no sideways scrolling.",
+        "A viewer shows the real component, never a copy, so what we check is what ships.",
+        "A new viewer is added to the hub and to the standalone list in `organisation.test.ts`."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Routines",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Checking a change to the shell or to print: open the matching viewer on a preview, look at phone and laptop, then say what you saw in plain words."
+      }
+     ]
+    },
+    {
+     "title": "Where to read more",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`src/tools/TeacherTools/ToolShellLab.tsx`, the Print Elements page and the hub in `src/registry.ts` (Workshop category)",
+        "`docs/playbooks/viewports.md`, `docs/playbooks/saved-questions-and-printing.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "The ToolShell Lab was reworked for phone and laptop on 2026-12-18 (one device frame at a time, scaled to fit, pill controls, a mode dropdown, an all-modes row). The Workbench hub and Print Elements still show their first layout.",
+        "**Actions** (rework the hub and Print Elements for the phone, one shared look, and the viewport check) are on this playbook's card in the Project plan."
        ]
       }
      ]
@@ -6248,6 +6311,30 @@
     }
    ]
   },
+  "workbench": {
+   "changes": [
+    {
+     "date": "2026-12-18",
+     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
+    }
+   ]
+  },
+  "toolshell-lab": {
+   "changes": [
+    {
+     "date": "2026-12-18",
+     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
+    }
+   ]
+  },
+  "print-elements": {
+   "changes": [
+    {
+     "date": "2026-12-18",
+     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
+    }
+   ]
+  },
   "studio-lab": {
    "changes": [
     {
@@ -6291,6 +6378,10 @@
     }
    ],
    "changes": [
+    {
+     "date": "2026-12-18",
+     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
+    },
     {
      "date": "2026-10-25",
      "title": "Admin tidy, the level (i) on every tool, options keep your question"

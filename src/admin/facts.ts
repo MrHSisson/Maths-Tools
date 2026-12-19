@@ -16,7 +16,7 @@ export interface ToolFacts {
   enabled: boolean;
   file: string; shell: "ToolShell" | "DecisionShell" | "CSShell" | "Standalone";
   subTools: number | null; levels: number | null; lines: number;
-  depth: boolean; teach: boolean; lessons: boolean; workedSplit: boolean; calibrated: boolean;
+  depth: boolean; lessons: boolean; workedSplit: boolean; calibrated: boolean;
   scaffold: boolean; reformat: boolean; customPrint: boolean; printables: boolean; printBasket: boolean; tests: boolean;
   skillLinks: boolean; spec: boolean; about: boolean; decks: string[]; representations: string[];
 }
@@ -28,11 +28,10 @@ export type Availability = "live" | "dev";
 export const availabilityOf = (t: ToolFacts): Availability => (t.enabled ? "live" : "dev");
 export const AVAILABILITY_LABEL: Record<Availability, string> = { live: "Live", dev: "Not live" };
 
-export type FeatureKey = "depth" | "lessons" | "teach" | "workedSplit" | "calibrated" | "scaffold" | "printables" | "printBasket" | "tests" | "spec";
+export type FeatureKey = "depth" | "lessons" | "workedSplit" | "calibrated" | "scaffold" | "printables" | "printBasket" | "tests" | "spec";
 export const FEATURES: { key: FeatureKey; label: string; hint: string }[] = [
   { key: "depth", label: "Depth", hint: "Has a bank of Depth questions" },
   { key: "lessons", label: "Lessons", hint: "Has lessons (ordered steps)" },
-  { key: "teach", label: "Teach deck", hint: "Has a Teach slide deck" },
   { key: "workedSplit", label: "Developing picture", hint: "Worked Example shows a picture that builds up" },
   { key: "calibrated", label: "Calibrated", hint: "Worksheets run easy to hard by measured difficulty (Smart Progressor)" },
   { key: "scaffold", label: "Scaffold", hint: "Whiteboard scaffold (e.g. a place value table)" },

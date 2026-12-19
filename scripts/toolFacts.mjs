@@ -120,7 +120,6 @@ function sourceFacts(src, tool, specs, testImports, decks) {
     levels: shell === "DecisionShell" ? decisionLevels(src) : null,
     lines: src.split("\n").length,
     depth: has(/depthItems\s*=/),
-    teach: has(/teachingSlides\s*=|teachingLessons\s*=/),
     lessons: has(/\blessons\s*=\s*\{/),
     workedSplit: has(/stepVisualRenderer|diagramStepVisual|withDiagramSteps|graphStepVisual/),
     calibrated: calibration || has(/calibrated:\s*true/) || has(/_rawDifficulty/),

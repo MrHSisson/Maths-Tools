@@ -13,7 +13,6 @@ import { DEPTH_ITEMS } from "./RoundingDepth";
 import { SF_ID_DEPTH_ITEMS } from "./RoundingSfIdDepth";
 import { SF_ROUND_DEPTH_ITEMS } from "./RoundingSfDepth";
 import { LESSONS } from "./RoundingLessons";
-import { TEACH_LESSONS } from "./RoundingSfTeach";
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // TOOL-SPECIFIC SECTION
@@ -860,7 +859,6 @@ export default function App() {
       stepVisualPlacement="top"
       reformatQuestion={reformatQuestion}
       depthItems={ALL_DEPTH_ITEMS}
-      teachingLessons={TEACH_LESSONS}
       lessons={LESSONS as ToolLesson[]}
       customPrintHandler={printRounding}
       printables={PRINTABLES}
@@ -871,4 +869,4 @@ export default function App() {
 
 applyAbout(TOOL_CONFIG, ABOUT);
 
-export const __test = { TOOL_CONFIG, generateQuestion, depthItems: ALL_DEPTH_ITEMS, lessons: LESSONS, teachLessons: TEACH_LESSONS, levels: ["level1", "level2", "level3"] };
+export const __test = { TOOL_CONFIG, generateQuestion, depthItems: ALL_DEPTH_ITEMS, lessons: LESSONS, levels: ["level1", "level2", "level3"] };

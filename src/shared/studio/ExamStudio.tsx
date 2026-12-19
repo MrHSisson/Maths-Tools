@@ -6,6 +6,7 @@ import { Figure, FigurePanel } from "./figure";
 import { ProjectButton, ProjectCard } from "./ProjectCard";
 import QuestionText from "../decision/QuestionText";
 import WorkingPopup from "./WorkingPopup";
+import PanelStrip from "./PanelStrip";
 
 // ═════════════════════════════════════════════════════════════════════
 // ExamStudio — a template for an exam-style question, designed on its own (not inside DecisionShell).
@@ -23,6 +24,9 @@ const A = { soft: "bg-indigo-50/70", ring: "ring-indigo-200", text: "text-indigo
 const PAGE = "min-h-screen bg-gradient-to-b from-slate-100 to-slate-200/70 text-slate-900";
 const viewStep = (view: unknown): SolveStep => ({ caption: "", edgeStates: {}, flowView: view as SolveStep["flowView"] });
 const answerStepOf = (p: ExamPart): SolveStep | undefined => p.stepView ?? (p.view ? viewStep(p.view) : undefined);
+/** a question that gives two figures: the one a part is about is named on the part (`figure`); a part with none is about the question's own figure */
+const MAIN_FIGURE = "Figure 1";
+const figureOf = (p: ExamPart): string => p.figure?.label ?? MAIN_FIGURE;
 
 // ── Way in ─────────────────────────────────────────────────────────────────────────────────────
 export interface StudioTopic { key: string; label: string; blurb: string; /** a heading the tile sits under (the tool's chooser groups) */ group?: string }
@@ -132,12 +136,31 @@ export function StudioQuestion({ problem, shown, eyebrow, onNew, onMenu, condens
   const [projected, setProjected] = useState(false);
   const wide = useWide();
   const [sel, setSel] = useState(0);
+  // the figures of the question, one page each of a carousel: Figure 1 is on show when the question opens, a part's own figure (a second network, a table) only when its button, a dot or an arrow turns to it
+  const figures: { key: string; step: SolveStep | undefined }[] = [{ key: MAIN_FIGURE, step: undefined }];
+  parts.forEach((q) => { if (q.figure && !figures.some((f) => f.key === q.figure!.label)) figures.push({ key: q.figure.label, step: viewStep(q.figure.view) }); });
+  const manyFigures = figures.length > 1;
   // a question with no picture (a formulation with no table of data) gets no empty picture box: the question takes the whole card
   const figBox = useRef<HTMLDivElement>(null);
   const [hasFig, setHasFig] = useState(true);
-  useLayoutEffect(() => { const el = figBox.current; if (el) setHasFig(el.querySelector("svg, table, img, canvas") !== null || (el.textContent ?? "").trim().length > 0); }, [problem, sel, open, wide]);
+  useLayoutEffect(() => { const el = figBox.current; if (manyFigures) setHasFig(true); else if (el) setHasFig(el.querySelector("svg, table, img, canvas") !== null || (el.textContent ?? "").trim().length > 0); }, [problem, sel, open, wide, manyFigures]);
   const revealed = open.filter(Boolean).length;
-  const toggle = (i: number) => { setOpen((o) => o.map((v, k) => (k === i ? !v : v))); setWorking((w) => ({ ...w, [i]: false })); };
+  const [turn, setTurn] = useState({ key: MAIN_FIGURE, n: 0 });
+  const showFigure = (key: string) => setTurn((t) => ({ key, n: t.n + 1 }));
+  // a revealed answer is drawn on its own part's figure, so the carousel turns to it (the one time it moves without a press)
+  const toggle = (i: number) => {
+    if (!open[i] && manyFigures && (parts[i].onDiagram || answerStepOf(parts[i]))) showFigure(figureOf(parts[i]));
+    setOpen((o) => o.map((v, k) => (k === i ? !v : v))); setWorking((w) => ({ ...w, [i]: false }));
+  };
+  /** the part's figure button: only when the question has more than one figure; it turns the carousel to the figure the part is about */
+  const figureButton = (q: ExamPart) => manyFigures ? (
+    <button onClick={() => showFigure(figureOf(q))} className="ml-2 inline-flex h-7 items-center rounded-full border border-indigo-600 bg-indigo-50 px-3 text-xs font-semibold text-indigo-700 hover:bg-indigo-100">{figureOf(q)}</button>
+  ) : null;
+  /** the figures as a carousel; `step` is the answer drawn on the part on show, if any */
+  const figureStrip = (onShow: ExamPart | undefined, answer: SolveStep | undefined) => (
+    <PanelStrip active={turn.key} activeToken={String(turn.n)}
+      panels={figures.map((f) => ({ key: f.key, title: f.key, body: <div className="relative h-full w-full"><div className="absolute inset-0 overflow-auto p-1" style={problem.gx || problem.sx ? undefined : { zoom: 0.8 }}>{shown(onShow && answer && figureOf(onShow) === f.key ? answer : f.step)}</div></div> }))} />
+  );
   const allOpen = revealed === parts.length;
 
 const practise = (p: ExamPart) => { const h = p.practise && practiseHref ? practiseHref(p.practise) : null; return h ? <a href={h} className="text-xs font-semibold text-indigo-700 hover:underline">Practise this</a> : null; };
@@ -160,6 +183,7 @@ const practise = (p: ExamPart) => { const h = p.practise && practiseHref ? pract
               className={`inline-flex items-center gap-2 rounded-full px-4 h-9 text-sm font-semibold transition ${open[i] ? "bg-slate-100 text-slate-700 hover:bg-slate-200" : "bg-indigo-600 text-white shadow shadow-indigo-200 hover:bg-indigo-700"}`}>
               {open[i] ? <EyeOff size={16} /> : <Eye size={16} />} {open[i] ? "Hide answer" : "Reveal answer"}
             </button>
+            {figureButton(p)}
           </div>
           {/* the answer opens in place */}
           <div style={{ display: "grid", gridTemplateRows: open[i] ? "1fr" : "0fr", transition: "grid-template-rows .35s ease" }}>
@@ -227,7 +251,9 @@ const practise = (p: ExamPart) => { const h = p.practise && practiseHref ? pract
             </div>
             {/* the figure fits its box (nothing scrolls): the graph is scaled to the space left under the question */}
             <div className={hasFig ? "relative mt-3 min-h-0 flex-1 rounded-xl bg-slate-50 ring-1 ring-slate-200" : "hidden"}>
-              <div ref={figBox} className="absolute inset-0 overflow-auto p-1" style={problem.gx || problem.sx ? undefined : { zoom: 0.8 }}>{shown(open[sel] ? figStep : undefined)}</div>
+              {manyFigures
+                ? figureStrip(open[sel] ? p : undefined, open[sel] ? figStep : undefined)
+                : <div ref={figBox} className="absolute inset-0 overflow-auto p-1" style={problem.gx || problem.sx ? undefined : { zoom: 0.8 }}>{shown(open[sel] ? figStep : undefined)}</div>}
             </div>
             {open[sel] && figStep && <div className="mt-2 text-xs font-semibold text-indigo-700">Part {p.label.replace(/[()]/g, "")}: the answer is shown on the figure.</div>}
           </section>
@@ -254,6 +280,7 @@ const practise = (p: ExamPart) => { const h = p.practise && practiseHref ? pract
                   {open[sel] ? <EyeOff size={16} /> : <Eye size={16} />} {open[sel] ? "Hide answer" : "Reveal answer"}
                 </button>
                 {wSteps.length > 0 && <button onClick={() => setWorking((w) => ({ ...w, [sel]: true }))} className="inline-flex h-9 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"><ListOrdered size={16} /> Show the working</button>}
+                {figureButton(p)}
                 {open[sel] && practise(parts[sel])}
               </div>
               {open[sel] && (
@@ -315,7 +342,9 @@ const practise = (p: ExamPart) => { const h = p.practise && practiseHref ? pract
             <div className="text-base leading-relaxed text-slate-900">
               <IntroLines text={exam.intro} />
             </div>
-            <FigurePanel><Figure problem={problem} shown={shown} step={undefined} /></FigurePanel>
+            {manyFigures
+              ? <div className="relative mt-3 h-[min(52vh,420px)] rounded-xl bg-slate-50 ring-1 ring-slate-200">{figureStrip(undefined, undefined)}</div>
+              : <FigurePanel><Figure problem={problem} shown={shown} step={undefined} /></FigurePanel>}
           </section>
 
           {projected && <ProjectCard label="Exam question" onClose={() => setProjected(false)} wide={!(problem.lp || problem.sx || problem.gx)}

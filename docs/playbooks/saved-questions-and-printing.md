@@ -1,6 +1,6 @@
 # Saved questions and printing
 - **Stage:** developing
-- **Updated:** 2026-12-06
+- **Updated:** 2026-12-19
 
 ## Intention
 A teacher can keep a question to come back to, put it in a named list, and print it. Keeping and printing are one idea.
@@ -23,6 +23,7 @@ Adding a printable sheet: write it in `printables.ts`, add one line to `printabl
 ## For agents
 - Pinned questions are saved recipes (30 at most) with a fingerprint; every generator rebuilds the same question from the same seed (`seedReplay.test.ts`, R45).
 - Print basket: `src/shared/decision/usePrintBasket.tsx`. Lists: `savedLists.ts`. Picking a question from another tool uses `?pick=`.
+- **Open print jobs** (working space, worked-solution block, tableau caption, Critical Path frame, `.skillfig` kinds, real-printer check) are Actions on this playbook's card in the Project plan.
 
 **From `saved-questions.md`**
 

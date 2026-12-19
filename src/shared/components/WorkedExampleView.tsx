@@ -158,9 +158,9 @@ export function WorkedExampleView(props: WorkedExampleViewProps) {
   }
 
   return (
-    <div className={compact ? "h-full" : stacked ? undefined : "overflow-y-auto"} style={compact || stacked ? undefined : { maxHeight: "120vh" }}>
-      <div className={compact ? (restyle ? "px-5 pt-4 pb-3 w-full h-full flex flex-col min-h-0" : "p-3 w-full h-full flex flex-col min-h-0") : "p-8 w-full"} style={{ backgroundColor: qBg }}>
-        <div data-we-question="" className={compact ? (restyle ? "text-center py-3 relative shrink-0" : "text-center py-2 relative shrink-0") : "text-center py-4 relative"}>
+    <div className={compact || (restyle && !compact && stacked) ? "h-full" : stacked ? undefined : "overflow-y-auto"} style={compact || stacked ? undefined : { maxHeight: "120vh" }}>
+      <div className={compact ? (restyle ? "px-5 pt-4 pb-3 w-full h-full flex flex-col min-h-0" : "p-3 w-full h-full flex flex-col min-h-0") : (restyle && !compact && stacked ? "px-8 pt-6 pb-4 w-full h-full flex flex-col min-h-0" : "p-8 w-full")} style={{ backgroundColor: qBg }}>
+        <div data-we-question="" className={compact ? (restyle ? "text-center py-3 relative shrink-0" : "text-center py-2 relative shrink-0") : (restyle && !compact && stacked ? "text-center py-2 relative shrink-0" : "text-center py-4 relative")}>
           {weScaffoldBtn}
           {(!compact && (!hideFontControls || !compact)) && <div style={{ position: "absolute", top: 0, right: 0, display: "flex", gap: 6 }}>
             {!hideFontControls && <>
@@ -176,7 +176,7 @@ export function WorkedExampleView(props: WorkedExampleViewProps) {
           }
           {weScaffold}
         </div>
-        {showAnswer && <div className={compact ? "flex-1 min-h-0" : undefined}>{stepsEl(false)}</div>}
+        {showAnswer && <div className={compact ? "flex-1 min-h-0" : restyle && !compact && stacked ? "flex-1 min-h-0" : undefined}>{stepsEl(false)}</div>}
       </div>
     </div>
   );

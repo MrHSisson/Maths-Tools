@@ -195,6 +195,11 @@ export interface ExamData {
   minutes: number; // suggested time
   /** the figure shown at the question on screen is not printed on the paper: the paper gives the blank figure with the part that is drawn on it (a graph's axes) */
   screenFigureOnly?: boolean;
+  /** TeX lines of a problem the question states as displayed maths (a linear programme: Minimise … subject to …). The paper sets it with the question's text, in the text's column, not as a figure;
+   *  on screen the tool's picture still draws it */
+  statement?: string[];
+  /** what the picture at the question is (default "diagram"; a table of data is "table"), so the paper sets it the way that kind is set */
+  figureKind?: "table" | "diagram" | "tableau" | "graph";
 }
 
 // ── One beat of an algorithm walkthrough — the crux primitive ───────────────
