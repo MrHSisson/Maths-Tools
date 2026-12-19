@@ -50,7 +50,7 @@ Whiteboard, Worked Example (step by step, with the line building up one mark at 
 | `src/shared/layoutMode.ts` | Decides phone, tablet or laptop layout, including the "View as" override | Never read `matchMedia` yourself; use `useLayoutMode()` |
 | `src/shared/placeValue.ts`, `ratioTable.ts`, `counters.ts`, `sigFigs.ts`, `carry.ts`, `longDivision.ts` | The pictures (representations) and their data | Pick one of the eight core pictures before inventing a new one |
 | `src/shared/components/` | The shared screens and widgets (question display, popovers, tables, Depth stage, ink pen) | Tools use these through the barrel |
-| `src/shared/depth.ts`, `lessons.ts`, `TeachingDeck.tsx` | Depth questions, lessons, and Teach slide decks | Optional extras a tool opts into |
+| `src/shared/depth.ts`, `lessons.ts`, `TeachingDeck.tsx` | Depth questions, lessons, and the slide player (skills, Depth) | Optional extras a tool opts into |
 | `src/shared/calibration.ts` | Measures how hard questions are so worksheets run easy to hard | Re-run the calibration after any change to a calibrated generator |
 | `src/shared/decision/`, `src/shared/cs/` | The two other shells (Decision Maths; Computer Science revision) | Separate by design; they do not use `ToolShell` |
 | `src/tests/` | The automatic checks | `generators.test.ts` renders every maths string for every tool; `organisation.test.ts` fails if a tool is unregistered or uncategorised |
@@ -67,7 +67,7 @@ Whiteboard, Worked Example (step by step, with the line building up one mark at 
 A bigger tool can have helper files next to it, named after it:
 
 - `<Tool>Depth.ts` holds the Depth questions (for example `OrderOfOperationsDepth.ts`).
-- `<Tool>Lessons.ts` holds the lesson steps; `<Tool>Teach.ts` holds the Teach slides.
+- `<Tool>Lessons.ts` holds the lesson steps.
 - `<Tool>.calibration.ts` holds the measured difficulty table. It is written by a test run, not by hand.
 - Large tools split their maths into `…Core.ts`, `…Algebra.ts` and so on (Indices does this).
 
@@ -83,7 +83,7 @@ Each of these is optional and only appears when the tool passes it to the shell.
 - Option headings follow the shared wording (Title Case; "Method", "Working Shown", "Answer Format", "Ask for"); the label test fails otherwise.
 - A tool's `id` is its route without the slash; it is also the key of its dashboard note.
 - Check the three screen sizes (phone, tablet, laptop) by hand for anything with a custom picture.
-- Developing tools mode hides unfinished things (tools with `enabled: false`, Teach decks, lessons). A tool goes live by deleting `enabled: false`.
+- Developing tools mode hides unfinished things (tools with `enabled: false`, lessons). A tool goes live by deleting `enabled: false`.
 - A worksheet generated from a calibrated tool is spread across measured difficulty; the Smart Progressor switch turns this off.
 - Work on a fresh branch, run `npm install` first, and make sure `npm run build` and `npm test` pass before pushing.
 

@@ -73,7 +73,7 @@ Whole lessons on their own page (`/decks/<id>`, also reached from a tool's burge
 - Deck categories (2026-11-03): a deck can be filed under a strand (About the deck); the Decks page, `/deck-gallery`, opened from a Decks button in the landing header (published, plus unpublished with Developing tools on) and the deck editor's list share one strand-grouped card layout (`src/components/DeckGallery.tsx`).
 - Decks page and Pen (2026-11-04): Decks are no longer a tab of the landing page: a Decks button in the landing header opens `/deck-gallery` (old `/?tab=decks` redirects); deck cards are full width on a phone. The dashboard has a Decks section (`src/admin/DecksSection.tsx`). The editor's Pen has palm rejection. The deck check reports three Depth slides in a row (rule R44).
 - Estimation decimals (2026-11-04): Level 2 gained the Sizes Of Number pool (tenths, both below 1, hundredths, whole numbers); the Decimals section has the "dividing by less than 1" discussion, then eight whiteboard questions, then a hand-written 4 × 4 book set of 16 (`y9-bd1…16`). Pushed to the shared copy.
-- Lessons pilots (dev-gated): Indices (2 lessons) and Rounding (2 lessons); Fractions +/- has a Teach tab. Nothing live yet.
+- Lessons pilots (dev-gated): Indices (2 lessons) and Rounding (2 lessons). Nothing live yet. The ToolShell Teach tab was removed 2026-12-18.
 
 **Next steps (older notes)**
 - Teach from the Year 9 Estimation deck, note what to change, then publish it (Publish this deck in the editor, after the merge).
@@ -82,7 +82,7 @@ Whole lessons on their own page (`/decks/<id>`, also reached from a tool's burge
 - Remove the legacy bank code (`practice`, `grid.bank`, `estimationBank`, `materializeDeck`); add teacher notes per slide and an outline view for wording edits.
 - The remaining core representations as slide elements (place value table, algebra tiles, counters, prime factor tiles; the area model and number line with jumps were built on 2026-12-03 for the Multiplying by partitioning lesson). Lesson 2, `column-multiplication` (13 slides, built 2026-12-08), draws column sums from single-digit text elements on a place-value grid (the `column` helper in `specs/decks/column-multiplication.build.ts`; copy it for the next one), so no slide piece was needed; its worked slides use translucent bubbles (`bub` helper) that go away on the next click via the new element field `hideAt`, each with a blank state; draw ratio-table working in generator slides and allow it in fixed questions; a visible timer; match-up and sort.
 - Editor: group / ungroup, rotate, a tablet check (laid out for a laptop).
-- Decide which slide surfaces survive (leaning: keep decks and Depth, fold the Teach tab and skill slides in), try the lesson pilots with a class, retire the Teach tab and lesson decks, and decide when decks go live.
+- Decide which slide surfaces survive (the Teach tab is gone; skill slides still use the slide player), try the lesson pilots with a class, and decide when decks go live.
 - Side tasks for decks, done when a deck needs them (not before): more slide pieces (place value table, number line, area model, counters, algebra tiles, prime factor tiles), Depth banks and fixed-question builders for tools that lack them. `npm run deck -- preflight <tool>` shows what a tool is missing.
 
 **Where to read more (older notes)**

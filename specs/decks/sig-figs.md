@@ -1,5 +1,7 @@
 # Teach Deck Spec: Significant figures (identifying, then rounding)
 
+> **Retired 2026-12-18.** The ToolShell Teach mode and its decks were removed; this brief is kept only for the maths, wording and lesson plan it records. Build a whole-lesson deck instead.
+
 **Status:** implemented — Lesson 1 (identifying) and Lesson 2 (rounding), 2026-10-17 <!-- Lesson 1: RoundingLessons.ts `identifying-sig-figs`; Lesson 2: `rounding-sig-figs`; decks in RoundingSfTeach.ts; scenes `sigFigs` and `sfRound` in TeachingDeck.tsx; Depth items RoundingSfIdDepth.ts and RoundingSfDepth.ts. -->
 
 Two lessons for the Rounding tool, built the way the Indices lessons are (`docs/design/LESSONS.md`, `specs/decks/indices.md`,

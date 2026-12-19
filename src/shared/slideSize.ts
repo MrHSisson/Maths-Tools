@@ -1,4 +1,4 @@
-// One size for every 16:9 slide out of full screen: a Teach deck's slide and a Depth question's stage use the same width rule, so a lesson
+// One size for every 16:9 slide out of full screen: a deck slide and a Depth question's stage use the same width rule, so a lesson
 // that moves from a deck to a Depth question keeps the same picture on the screen. The width comes from the height left over once the page's
 // own chrome (header, tabs, the row of buttons under the slide) is taken off; presenting (full screen) uses almost all of the window.
 export const SLIDE_CHROME_REM = 16;

@@ -12,7 +12,7 @@ export type { ToolShellProps } from "./ToolShellCore";
 // so the shell opens exactly that setup (no per-tool state plumbing). Tools without lessons render
 // the core directly, as before.
 export const ToolShell = ({ lessons: lessonsProp, ...props }: ToolShellProps) => {
-  // Lessons sit behind Developing-tools mode, like Teach. With the mode off there are no lessons at all:
+  // Lessons sit behind Developing-tools mode. With the mode off there are no lessons at all:
   // no menu section, no lesson bar, and an open lesson closes.
   const devMode = useDevMode();
   const lessons = devMode ? lessonsProp : undefined;

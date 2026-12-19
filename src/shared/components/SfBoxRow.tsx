@@ -1,6 +1,6 @@
 import { classifySf, type SfKind } from "../sigFigs";
 
-// The number as a row of digit boxes, shared by the Rounding tool (Identify Sig. Figs) and the significant-figure Teach scenes so the
+// The number as a row of digit boxes, shared by the Rounding tool (Identify Sig. Figs) and the significant-figure slide scenes so the
 // two look identical. Marks (one per kind of zero, see specs/decks/sig-figs.md §3): significant digits blue; a trapped zero is
 // blue with a GREEN underline; a trailing zero that counts is blue with an AMBER underline; leading zeros and placeholder
 // zeros are grey. The caller decides what is shown at each moment through `decorate`.

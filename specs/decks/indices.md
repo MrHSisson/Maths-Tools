@@ -1,5 +1,7 @@
 # Teach Deck Spec: Indices
 
+> **Retired 2026-12-18.** The ToolShell Teach mode and its decks were removed; this brief is kept only for the maths, wording and lesson plan it records. Build a whole-lesson deck instead.
+
 **Status:** draft (built so far: four decks in `src/tools/Number/IndicesTeach.ts` — Laws of indices, Laws with coefficients, Zero and negative powers, Negative laws — wired into two lessons in `IndicesLessons.ts`; Powers & Roots and Common Base decks still to build) <!-- redesigned: a deck is now the teacher's initial input, one lesson per SoL topic. Needs the build items in §5. -->
 
 Deck for the **Indices** tool (`specs/indices.md`, `src/tools/Number/Indices.tsx` once built), paired with the Depth bank

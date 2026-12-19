@@ -1,6 +1,6 @@
 # Saved questions and printing
 - **Stage:** developing
-- **Updated:** 2026-12-06
+- **Updated:** 2026-12-19
 
 ## Intention
 A teacher can keep a question to come back to, put it in a named list, and print it. Keeping and printing are one idea.
@@ -23,6 +23,13 @@ Adding a printable sheet: write it in `printables.ts`, add one line to `printabl
 ## For agents
 - Pinned questions are saved recipes (30 at most) with a fingerprint; every generator rebuilds the same question from the same seed (`seedReplay.test.ts`, R45).
 - Print basket: `src/shared/decision/usePrintBasket.tsx`. Lists: `savedLists.ts`. Picking a question from another tool uses `?pick=`.
+- **Open print jobs (to go on this playbook's card in the Project plan as Actions; the live plan needs Harry's key, so they are written here until they are added):**
+  - Practice sheets: size the working space for each question by what it needs (a tableau or a table needs more room than a one-line answer), instead of one fixed gap. Fix.
+  - Practice sheets: an optional worked-solution block under each question, switched on in the print menu, off by default. Progression.
+  - Tableau questions: a "Write your tableau here" caption above the empty space on the question page. Progression.
+  - Critical Path: give it a proper print frame on the same Exampro layout as the other exam pages (network, then the answer lines). Progression.
+  - `.skillfig` kinds: finish the print kinds for skill figures so each one sits correctly (left or centre, text-width tables); check each on the Print Elements page. Progression.
+  - Check each of these on a real printer, not only on screen.
 
 **From `saved-questions.md`**
 

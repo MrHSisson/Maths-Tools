@@ -19,9 +19,6 @@ Every feature a tool can have, and what it is for. To see which tools have each 
 ### Depth
 **For:** going beyond generated practice: hand-written questions that find misconceptions, make students explain, and stretch the secure. **How it works:** the teacher dips in by purpose (diagnose, explain, extend) and level, in whatever order the class needs. Each item is a question slide then an answer slide, with cartoon speakers, lettered options that name the misconception behind each wrong choice, and Feathers the owl as a quiet mascot at the left (he does not speak). The question never moves when the answer is shown: the right option is ticked in place and the answer fades into a gap reserved below. A "Start here" quick check gives one question per level. Items grey out when the Question Options needed for them are off. **Where:** the tools that have a question bank (see the Matrix).
 
-### Teach deck
-**For:** the teaching part of a lesson, as slides pressed through one beat at a time before moving to practice. **How it works:** hand-written, misconception-driven slides with animated pictures (split bars, factor trees, index tiles). **Status:** Developing-tools mode only for now. **Where:** the tools with a deck (see the Matrix).
-
 ### Lessons
 **For:** a teacher's sequence inside one tool: for example a Depth check, a Whiteboard practice, a Worksheet to set, then an extension. **How it works:** the burger menu's Lessons page shows a card per lesson; each step opens a pre-set mode, level and options, and a step bar keeps the place. **Status:** Developing-tools mode only for now.
 

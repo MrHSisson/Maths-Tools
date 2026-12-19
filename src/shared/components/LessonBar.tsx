@@ -68,7 +68,7 @@ export const LessonOverview = ({ lesson, title, onOpenStep, onClose }: {
 );
 
 /** The running lesson's step bar: a card floating at the bottom-left of the viewport, so Back / Next are always in reach — on a
- *  long page, in fullscreen and in a Teach deck — rather than sitting in the header where they scroll off screen. On phone and
+ *  long page, in fullscreen and in a lesson deck — rather than sitting in the header where they scroll off screen. On phone and
  *  tablet it lifts clear of the fixed bottom action bar. */
 export const LessonStepBar = ({ lesson, index, controls }: { lesson: ToolLesson; index: number; controls: LessonControls }) => {
   const layout = useLayoutMode();

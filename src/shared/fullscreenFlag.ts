@@ -1,4 +1,4 @@
-// "Something is full screen" flag: while any full-screen view (worksheet, whiteboard, worked example, Teach present, Depth present) is up,
+// "Something is full screen" flag: while any full-screen view (worksheet, whiteboard, worked example, Depth present) is up,
 // <html> carries data-mt-fs, and chrome that would cover the content (the lesson step bar) hides itself with CSS (`html[data-mt-fs] .mt-lesson-bar`).
 import { useEffect } from "react";
 

@@ -1,5 +1,5 @@
 // Significant figures — which digit of a plain number string counts, and why. One source for the Rounding tool's digit boxes,
-// its generators and the Teach decks (see specs/decks/sig-figs.md for the wording of the rules).
+// its generators and the skill slides (see specs/decks/sig-figs.md for the wording of the rules).
 //
 // Leading zero  : no non-zero digit BEFORE it       → never counts
 // Trapped zero  : a non-zero digit before AND after → always counts

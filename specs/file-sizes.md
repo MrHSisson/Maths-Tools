@@ -407,8 +407,6 @@ calculation. All numbers are chosen to be doable without a calculator."
   questions; reference `BasicAngleFacts.tsx` for SVG and print conventions). *Sampled wave:* a graph with sample
   points, asking for the sample rate or the bit depth from the plot. Both are real representation costs; v1 is
   text-only.
-- **Teach deck.** A Teach deck (brief not yet written — `specs/decks/file-sizes.md` would follow TEACH_DECK_SPEC_TEMPLATE) for the slide sequence;
-  the current Monday lesson PowerPoint is a lesson-specific deck and does not replace it.
 - **Compression (1.2.5)** is a separate tool (ratios, lossy vs lossless).
 - **Binary prefix units (KiB, MiB)** are not used in questions; the ladder's bracketed ×1024 labels remain.
 - **Bits per character for Unicode beyond 16 bits** and **variable-width encodings** are out of scope.
