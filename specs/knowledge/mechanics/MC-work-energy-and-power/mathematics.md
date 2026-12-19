@@ -17,3 +17,9 @@ For natural length $l>0$, modulus $\lambda>0$ and length $L$, $k=\lambda/l$ in N
 ## MC-K4 · Power (MC7)
 
 Mean power is work divided by positive elapsed time. Instantaneous power is $\mathbf F\cdot\mathbf v$. For forward drive $D$ on level ground against resistance $R$, $P=Dv=(R+ma)v$. At steady speed $D=R$ even when the engine supplies positive power. With a constant positive resistance and a power ceiling, the limiting steady speed is $P_{\max}/R$. Never divide by zero speed. C1 §4, H5 PDF 19, O PDF 3, C-2.
+
+## MC-K5 · Drive on a slope (MC7)
+
+Take forward along the motion, speed v > 0, signed acceleration a and signed inclination θ positive uphill. With opposing resistance R ≥ 0 and tangential drive D, Newton’s law gives D − R − mg sin θ = ma. Hence P = v(R + mg sin θ + ma). For a downhill gradient use negative θ. A negative required drive means braking.
+
+At steady speed set a = 0. For R = kv with k > 0 and fixed P > 0 solve kv² + mg sin θ v − P = 0. The roots have opposite signs. Keep the positive root and check the original balance. For prescribed speed and unknown gradient, check the sine is physically possible. For elapsed time under constant power use PΔt = ΔK + mgΔh + work against resistance, assuming no other transfers. This interval calculation also works from rest. See C5 5D Q5 and Q10, H5 5.3 Q13, O 7.1B Q25–26, C-52 and L2-24.

@@ -1,6 +1,6 @@
 # Layer 2 · Pure abstraction
 
-Use [coverage](coverage.md) to find a topic. Read its evidence limits before relying on a claim. The [MC pilot](mechanics/MC-work-energy-and-power/README.md) awaits [independent review](mechanics/MC-work-energy-and-power/review.md).
+Use [coverage](coverage.md) to find a topic. Read its evidence limits before relying on a claim. The [MC pilot](mechanics/MC-work-energy-and-power/README.md) awaits a [second review](mechanics/MC-work-energy-and-power/review.md).
 
 Keep the smallest record that preserves a meaningful difference in scope, mathematics, task, marking or documented examiner feedback. A repeated example usually needs only another locator. Preserve printed order for retrieval. Any discussion of teaching sequence or resource design belongs in a separate conversation.
 

@@ -1,12 +1,17 @@
-# MC independent extraction review
+# MC second independent review
 
-Review Layers 1 and 2 only. Exclude specs/ideas and design briefs as evidence. Review the [MC record](README.md) against the [originals](evidence.md). Report findings before editing. Limit the review to accuracy, omissions, attribution and unnecessary content. No resource creation, product audit or teaching recommendations.
+Read-only review of Layers 1 and 2 on codex/knowledge-mc. Record the exact commit. Read [the method](../../methodology.md), [MC record](README.md) and [evidence register](evidence.md). Use the [private originals](https://drive.google.com/drive/folders/1lr628g60Wl8iJVhLHfq2btyvLP4glb9U). Do not use ideas, designs or previous findings as evidence. Report before editing. No product or teaching recommendations.
 
-1. Check MC1–7 and AS boundaries against both published specifications. Trace each mathematical rule to its source or derive it from stated assumptions. Flag any missing conditions.
-2. Compare the numbered exercises and worked examples with the assigned methods. Check diagrams and multi-column scans directly. Start with H5 5.3 Q9, H8 8.2 Q3–4, Oxford 7.1B Q28 and 7.2B Q6 and Q11. Record every range actually examined. A matching count alone does not validate a mapping.
-3. Compare question parts with their schemes, including follow-through, alternative methods and modelling judgements. Recheck C-5 and C-40 against their graphs. Examine L1-41/43 for repetition and L2-21–25 for alignment. Keep L2-24 unresolved unless the original marking criteria are recovered. Trace each examiner observation to its report.
-4. Identify missing material and redundant or unsupported entries. Check both directions from source to record and from record to source. Run `node specs/knowledge/check.mjs` from the repo root for structural checks only.
+## First audit
 
-Separately verify the [DG scope note](../../../sources.md#dg-legacy-check) against both January 2006 MFP1 page images. Confirm the limit of DG1 overlap. Do not expand this into a DG extraction.
+Claude reviewed 2305394d. Findings reconciled by Codex on 19 December 2026. Conditional go, with corrections required. The first audit covered specification boundaries, printed totals, current credit tokens and a sample of approximately 40 chains. It excluded Hodder image checks, most diagram work, detailed legacy credit and most report items. Its 25 shared-item count listed 26 distinct IDs. The revised record adds L2-19.
 
-Return a short list of discrepancies with source locator, record ID, evidence and proposed correction or deletion. State reviewed and unreviewed ranges, unresolved conflicts and what can safely be relied upon. If an original is unavailable, record the gap. Do not certify unchecked material.
+## Checks for the second reader
+
+1. **M1 · methods.** Derive the method before reading the assigned style. Test S94, S95 and S101 against C5 5D Q5 and Q10, C-52, L1-28, L2-9, L2-24 and Oxford 7.1B Q24–26. Check Oxford 7.2B Q6, Q8, Q11–12, H8 8.2 Q8 and Q10 and MC-Q13–16 against their named exercises. Verify the assumptions in MC-K5 and compare C-20 with C-9.
+2. **M2 · inventory.** Regenerate the locator using the evidence instructions. Check the 21 printed ranges against original pages, particularly all 76 Hodder entries. Inspect H5 5.3 Q9 and H8 8.2 Q3–4 directly. Try a wrong style, swapped mark split and missing scope reference in a disposable copy. Run `node specs/knowledge/check.mjs`. State what still passes without source verification.
+3. **M3–4 · provenance.** Verify [paper matches](provenance.md) against the printed headers and question parts. Distinguish L1-36/38, 41/43 and 42/44. Compare scheme and report differences. Check C5 MP5 Q10 against L1-26 before classifying it as a reprint. Preserve L2-24 as a credit exception unless an intact matching scheme is recovered.
+4. **M5 · ownership.** Reconcile MC1–7 with both specifications, including the AS resolving limit and publisher labels. Check all [shared entries](specification.md#shared-questions), particularly C-12, L1-40, L2-19, L2-32 and L2-38. Look for omissions across the other chains. Recheck the C-5 and C-40 graphs. Separate diagram evidence from deductions.
+5. **M6 · attribution.** Trace all [sampled reports](reports.md), especially C-4, C-5, C-15, C-47, C-48, L1-43 and L1-44. Check that each reported cause, percentage and part number has a locator. Flag any implied coverage beyond the sample.
+
+Return a verdict for each finding with source page, record ID and minimal correction. List inspected and uninspected ranges, unsupported claims, omissions and redundancy. Give separate recommendations for MC sign-off and for reusing the method on the next topic. Leave unavailable evidence open.

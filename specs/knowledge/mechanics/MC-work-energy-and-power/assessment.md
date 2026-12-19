@@ -1,6 +1,6 @@
 # MC assessment observations
 
-Question numbers refer to the [collection index](index.md). These examples describe individual schemes. Course and paper dates are unassigned unless independently identified.
+Question numbers refer to the [collection index](index.md). These examples describe individual schemes. See [paper matches and repeated tasks](provenance.md).
 
 ## Current
 
@@ -39,11 +39,7 @@ C-16, 27, 36, 46, 48, 53. Compute a margin before rounding. State the changed as
 
 The bungee solution for L2-21 appears twice in the scheme extraction. Match L2-22 by its zero normal reaction at the top and L2-23 by its elastic energy. The latter continues onto PDF p 35. L2-24 has a damaged scheme on p 36 containing editing samples. The 1 + 4 + 6 split comes from the question. No detailed official credit can be inferred. Resume at L2-25 on p 37.
 
-**L2-24 · independent answer check, 19 December 2026.** [Question p 13](https://drive.google.com/file/d/1s03vie38YuivHgd6HsakklJo46kc9x44/view) and [scheme p 36, report p 64](https://drive.google.com/file/d/1uxAXlRPRCDKpaafRdx3ZNTWIlzJ-c9_n/view). The page image preserves a quadratic formula using 1281 N among the editing samples. It gives no trustworthy mark codes or tolerances.
-
-- (a) Weight vertically down, reaction normal to the slope, drive uphill and resistance downhill.
-- (b) With g = 9.8 m s⁻², the downslope weight component is 1500g sin 5° ≈ 1281.19 N. At 10 m s⁻¹ the required power is 10(1281.19 + 300) ≈ 15 800 W (3 s.f.).
-- (c) At limiting speed, 30v² + (1500g sin 5°)v = 35 000. Required power increases for v ≥ 0. The positive root is 18.92865… m s⁻¹, giving 18.9 m s⁻¹ (3 s.f.).
+**L2-24 · independent answer check, 19 December 2026.** [Question p 13](https://drive.google.com/file/d/1s03vie38YuivHgd6HsakklJo46kc9x44/view) and [scheme p 36, report p 64](https://drive.google.com/file/d/1uxAXlRPRCDKpaafRdx3ZNTWIlzJ-c9_n/view). The image contains a quadratic formula among editing samples. The positive root was checked by substitution using [MC-K5](mathematics.md). Exclude this item from official credit rules.
 
 The examiner report for L2-24 survives. It discusses velocity arrows being mistaken for forces and algebraic errors when solving the quadratic. These observations support diagnostics but do not recover the allocation of method marks.
 

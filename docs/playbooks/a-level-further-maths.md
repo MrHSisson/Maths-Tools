@@ -1,6 +1,6 @@
 # A-Level Further Maths
 - **Stage:** developing
-- **Updated:** 2026-12-18
+- **Updated:** 2026-12-19
 
 ## Intention
 Keep practice, exam questions and revision materials faithful to the AQA specification and traceable to the original sources.
@@ -8,6 +8,7 @@ Keep practice, exam questions and revision materials faithful to the AQA specifi
 ## Decisions and rules
 - Keep originals in private Drive. Record source locations and concise findings in the repo.
 - Keep evidence, optional ideas and commissioned designs separate. A green extraction dot means a first pass. Check the review record before relying on it.
+- Follow the [extraction method](../../specs/knowledge/methodology.md). Check original pages, shared clauses, repeated questions, report coverage and independent review separately. Structural checks alone cannot sign off evidence.
 - Practice isolates skills. Exam questions combine them in linked parts. Revision pages open the relevant practice with minimal choices.
 
 ## Workflow

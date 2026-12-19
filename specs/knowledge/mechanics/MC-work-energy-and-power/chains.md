@@ -2,7 +2,7 @@
 
 Each row is a research summary of a question and its paired scheme. Use the item key in the [locator](index.md) to find the question. The MS column gives the PDF page containing the total, with exceptions discussed in [assessment](assessment.md). Marks follow printed subparts in order. A single number means one printed total. These are item-specific allocations.
 
-S numbers point to the closest [practice styles](../../../corpus/mechanics-mc-question-styles.md). G means MC-Q1. D requires a circular motion check, B restitution, X a separate differential equation or oscillation scope check. Read the chain for changes to the ask.
+S numbers point to the closest [practice styles](../../../corpus/mechanics-mc-question-styles.md). G means MC-Q1. D requires a circular motion check, B momentum, impulse or restitution, X a separate differential equation or oscillation scope check. Read the chain for changes to the ask.
 
 ## Current
 
@@ -22,7 +22,7 @@ Credit is a compact transcription of mark types in scheme order, grouped by the 
 | C-9 | 6 | 1+2+2+2+1 | S44 S35 | Initial K → ideal rise → infer lost work and mean drag → evaluate constant drag | B / M A / M A / M AF / E |
 | C-10 | 7 | 4 | S61 | At limiting speed equate drive and speed-dependent drag before solving for coefficient | B M E A |
 | C-11 | 8 | 2+2+3+3 | S80 | Elastic store → gravitational gain → speed → check acceleration along motion | M A / M A / M AF A / B M R |
-| C-12 | 9 | 6+2 | S42 D | Energy and limiting radial condition → strengthen speed bound for losses | M A B M A R / M R |
+| C-12 | 9 | 6+2 | S42 D B | Impulse to speed → energy and limiting radial condition → strengthen speed bound for losses | M A B M A R / M R |
 | C-13 | 9 | 1 | S64 | Integrate polynomial over displacement interval | B |
 | C-14 | 9 | 1 | S25 | Initial kinetic energy only | B |
 | C-15 | 10 | 3+2+2+2+2+1 | S56 S61 | Calibrate constant and variable resistance → compare limiting speeds → critique and refine models | B M R / M A / M A / M AF / E E / E |
@@ -30,8 +30,8 @@ Credit is a compact transcription of mark types in scheme order, grouped by the 
 | C-17 | 12 | 3+1+6+2 | S42 D | Speed at bottom → string assumption → prove tension maximum → assess measurement | M A A / B / M M A M B R / BF E |
 | C-18 | 13 | 4+1+4+4 | S102 S107 | Stopping position → limitation → peak speed at balance → test reach after slack | B B M R / B / B M A A / M A AF E |
 | C-19 | 13 | 1 | S01 | Parallel work. Ignore elapsed time | B |
-| C-20 | 14 | 1+3 | S42 | Initial energy → compare model prediction with observation | B / M A E |
-| C-21 | 14 | 5 | S61 | Identify steady limit and evaluate resistance there → rated power with units | E B M M A |
+| C-20 | 14 | 1+3 | S42 | Initial energy → explain ideal and resistive predictions for maximum height | B / M A E |
+| C-21 | 14 | 5 | S86 | Identify steady limit and evaluate resistance there → rated power with units | E B M M A |
 | C-22 | 15 | 1+4+2+1 | S70 D | Linear tension → radial equation → admissible radius → limitation | B / M B M R / M A / E |
 | C-23 | 15 | 1 | S55 | Steady engine power against total resistance | B |
 | C-24 | 16 | 2+2 | S64 | Integrate buffer force → use stopping energy to infer coefficient | M A / M AF |
@@ -48,10 +48,10 @@ Credit is a compact transcription of mark types in scheme order, grouped by the 
 | C-35 | 23 | 5 | S87 | Aggregate train resistance → convert steady speed → engine power with units | E B M B A |
 | C-36 | 24 | 4+2+3 | S83 | Compressed spring release → free rise → threshold decision with modelling caveat | B M A AF / M A / E EF RF |
 | C-37 | 25 | 1 | S75 | Difference of stored energies between extensions | B |
-| C-38 | 25 | 2+3+1+2 | S61 | Calibrate power → two acceleration predictions → critique low-speed behaviour | M R / M M A / B / E E |
+| C-38 | 25 | 2+3+1+2 | S86 | Calibrate power → two acceleration predictions → critique low-speed behaviour | M R / M M A / B / E E |
 | C-39 | 26 | 6+2 | S96 | Resolve pull for normal force and friction → infer travel → explain change using work | B M A M A A / M E |
 | C-40 | 26 | 1 | G | Area under resistance graph. Distinguish energy dissipated from signed work | B |
-| C-41 | 27 | 7 | S61 | Use terminal condition to calibrate drag → evaluate at new speed → acceleration | M E A M M A A |
+| C-41 | 27 | 7 | S86 | Use terminal condition to calibrate drag → evaluate at new speed → acceleration | M E A M M A A |
 | C-42 | 28 | 4+2+3 | S47 S35 | Infer loss → mean resistance over path → compare available energy with next climb | M A M A / M A / M AF E |
 | C-43 | 29 | 1 | S75 | Single extension store from modulus | B |
 | C-44 | 29 | 3+3+2 | S42 D | Bottom speed → maximum radial tension → return-height safety argument | M A A / M A A / B EF |
@@ -60,9 +60,9 @@ Credit is a compact transcription of mark types in scheme order, grouped by the 
 | C-47 | 32 | 1 | S56 | Invert steady power for speed | B |
 | C-48 | 33 | 2+5+2 | S79 | Free fall to taut → compare turning point with clearance → sensitivity to assumption | M A / M A M A EF / E EF |
 | C-49 | 34 | 5 | S42 | Same start speed and height → prove same final speed independently of angle | R B M M R |
-| C-50 | 35 | 3+4 | S61 | Maximum power from steady motion → net force at second speed | M B A / M A M AF |
+| C-50 | 35 | 3+4 | S86 | Maximum power from steady motion → net force at second speed | M B A / M A M AF |
 | C-51 | 36 | 6+1 | S79 | Locate peak speed by balance → evaluate energy → suggest refinement | M A M AF M A / E |
-| C-52 | 37 | 5 | S95 | Downhill steady balance with gravity assisting → positive limiting speed | B M A M AF |
+| C-52 | 37 | 5 | S101 | Downhill steady balance with gravity assisting → positive limiting speed | B M A M AF |
 | C-53 | 38 | 3+2+2+1 | S47 D | Ideal descent relation → radial condition for contact loss → sensitivity and varying resistance | M A R / M AF / E R / E |
 | C-54 | 39 | 7+3 | S92 | Upward travel with friction → compare downslope demand with available static friction before reversal | B B M A M A R / M R R |
 
@@ -79,7 +79,7 @@ Credit is a compact transcription of mark types in scheme order, grouped by the 
 | L1-7 | 10 | 4+2+2+4+2 | S70 X | Combine signed spring forces → SHM period, speed and phase |
 | L1-8 | 12 | 4+10+5 | S79 X | Damped bungee equation → displacement over time → first rest |
 | L1-9 | 13 | 2+2+2+2 | S42 | Horizontal launch K → gravitational loss → impact K and speed |
-| L1-10 | 14 | 2+4 | S58 | Steady calibration → acceleration under same power |
+| L1-10 | 14 | 2+4 | S86 | Steady calibration → acceleration under same power |
 | L1-11 | 15 | 2+7+2 | S42 D | Top and bottom speed relation → tension ratio → speed ratio |
 | L1-12 | 17 | 3+6+2+2+1 | S107 | Initial store → friction → reject rest → slack travel → total path |
 | L1-13 | 18 | 2+2+2+2 | S42 | Initial K → gravitational loss → final K and speed |
@@ -93,11 +93,11 @@ Credit is a compact transcription of mark types in scheme order, grouped by the 
 | L1-21 | 29 | 2+5 | S42 | Initial energy → speed at lower point |
 | L1-22 | 30 | 1+3 | S55 | Convert road speed → total drive power |
 | L1-23 | 33 | 3+5+2 | S42 D | Full revolution criterion → normal reaction → zero contact angle |
-| L1-24 | 36 | 3+3+8 | S78 | Compute store → stopping length in alternative resistance models |
+| L1-24 | 36 | 3+3+8 | S108 | Compute store → stopping length in alternative resistance models |
 | L1-25 | 36 | 3 | S11 | Project pull onto displacement |
 | L1-26 | 39 | 6+1+4+3+2 | S105 | Taut-domain speed law → maximum travel → optimise squared speed |
 | L1-27 | 40 | 2+2+4+1 | S42 | Initial K → impact energy and speed → assumption |
-| L1-28 | 42 | 2+4+7 | S61 S95 | Calibrate power → acceleration → downhill limiting speed |
+| L1-28 | 42 | 2+4+7 | S86 S101 | Calibrate power → acceleration → downhill limiting speed |
 | L1-29 | 44 | 8 | S70 D | Radial tension with radius-dependent extension |
 | L1-30 | 45 | 2+2+3+2 | S42 | Initial K → final K and speed → model assumptions |
 | L1-31 | 46 | 3+4 | S56 S33 | Rated power → energy lost during slowing → distance |
@@ -110,9 +110,9 @@ Credit is a compact transcription of mark types in scheme order, grouped by the 
 | L1-38 | 53 | 2+3+4+1 | S44 | As L1-36 with explicit modelling assumption |
 | L1-39 | 55 | 2+5+3 | S103 | Store → speed at slack → rule out reaching anchor |
 | L1-40 | 56 | 4+1+5 | S58 X | Form powered and unpowered equations → integrate decay time |
-| L1-41 | 57 | 2+3+6 | S58 S94 | Steady calibration → acceleration → uphill limit |
+| L1-41 | 57 | 2+3+6 | S86 S101 | Steady calibration → acceleration → uphill limit |
 | L1-42 | 59 | 3+2+2+4 | S84 S73 S80 | Derive work → static extension → store → speed at anchor |
-| L1-43 | 60 | 2+3+6 | S58 S94 | As L1-41. Treat as one recipe |
+| L1-43 | 60 | 2+3+6 | S86 S101 | Uphill limit as L1-41, different scheme and report |
 | L1-44 | 62 | 3+2+2+7+2 | S84 S73 S80 | Derive work → equilibrium store → taut speed law → admissible speed |
 
 ## Legacy 2
@@ -123,11 +123,11 @@ Credit is a compact transcription of mark types in scheme order, grouped by the 
 | L2-2 | 2 | 3+1+4 | S35 | Ideal speed → missing mechanism → infer mean resistance |
 | L2-3 | 3 | 3 | S61 | Infer drag parameter from terminal speed |
 | L2-4 | 4 | 3+2+5+2 | S73 S83 | Static extension → stored energy → turning quadratic and admissible root |
-| L2-5 | 5 | 4+5 | S58 | Rated power → acceleration at lower speed |
+| L2-5 | 5 | 4+5 | S86 | Rated power → acceleration at lower speed |
 | L2-6 | 7 | 2+4+5 | S79 | Speed at taut → infer modulus at turning position → speed at intermediate point |
 | L2-7 | 8 | 2+3+3+2 | S42 | Initial K → impact K → speed and assumptions |
 | L2-8 | 10 | 2+3+7 | S102 | Store → compare smooth and rough speeds at slack |
-| L2-9 | 11 | 2+4+2 | S61 S95 | Calibrate power → incline quadratic → positive root |
+| L2-9 | 11 | 2+4+2 | S86 S101 | Calibrate power → incline quadratic → positive root |
 | L2-10 | 12 | 2+2+3+1 | S42 | Initial K → impact energy and speed → assumption |
 | L2-11 | 14 | 2+2+7+3 | S73 S80 | Equilibrium → store → taut speed law and domain |
 | L2-12 | 15 | 2+5+3+5 | S102 | Store → slack transition → compare arrival speeds |
@@ -137,12 +137,12 @@ Credit is a compact transcription of mark types in scheme order, grouped by the 
 | L2-16 | 19 | 2+2+3 | S79 | Drop geometry → final store → stiffness |
 | L2-17 | 22 | 3+4+4+3 | S42 D | Transfer to crest → speed as a function of angle → reaction and contact |
 | L2-18 | 23 | 2+4+3 | S83 | Compression store → exit speed → final height |
-| L2-19 | 25 | 1+3+1+5+2 | S91 | Free body diagram → two tensions → parameter → store |
+| L2-19 | 25 | 1+3+1+5+2 | S70 S75 D | Resolve two tensions → radial equation → stiffness → elastic store |
 | L2-20 | 28 | 2+4+1+4+2+3 | S42 D | Speed law → radial reaction and threshold → braking |
 | L2-21 | 30 | 2+4+2+4 | S79 S81 | Taut speed → extension quadratic → acceleration at lowest point |
 | L2-22 | 33 | 3+4+3+1 | S42 D | Zero top reaction → required bottom speed → release height → refinement |
 | L2-23 | 35 | 2+3+5 | S78 | Initial store → slack speed → residual store at another point |
-| L2-24 | 36* | 1+4+6 | S95 | Force diagram → uphill power → limiting quadratic. Scheme defective |
+| L2-24 | 36* | 1+4+6 | S101 | Force diagram → uphill power → limiting quadratic. Scheme defective |
 | L2-25 | 38 | 3+5+4 | S73 X | Static balance → spring equation → first equilibrium crossing |
 | L2-26 | 40 | 2+3+2+3+3 | S47 S35 | Initial K → energy change → speed → infer friction → stopping length |
 | L2-27 | 41 | 2+4+4 | S80 | Initial store → speed → test for renewed tension at maximum rise |
@@ -150,12 +150,12 @@ Credit is a compact transcription of mark types in scheme order, grouped by the 
 | L2-29 | 43 | 3+4 | S42 D | Energy at angle → reaction on hemisphere |
 | L2-30 | 44 | 2+2+3+2 | S44 | Initial energy → peak rise → impact speed and modelling |
 | L2-31 | 45 | 3+5+3 | S79 | Modulus → turning equation → admissible total length |
-| L2-32 | 48 | 4+6+9 | S70 X | Static calibration → differential equation → displacement function |
+| L2-32 | 48 | 4+6+9 | S70 X | Static calibration → damped spring equation → displacement function |
 | L2-33 | 50 | 2+3+4+3+1 | S79 | Free fall K and speed → maximum length → assumption |
 | L2-34 | 51 | 4+2+4 | S94 S61 | Slope power → drag coefficient → level limiting speed |
 | L2-35 | 52 | 2+2+5 | S44 | Initial K → maximum height → intermediate speed |
 | L2-36 | 53 | 2+2+2+7 | S80 | Initial store → slack speed → further rise to rest |
 | L2-37 | 55 | 2+5+2+2 | S73 X | Equilibrium → restoring acceleration → period and sensitivity |
-| L2-38 | 57 | 3+10+4 | S70 X | Construct elastic equation of motion → solve initial value problem |
+| L2-38 | 57 | 3+10+4 | S70 X | Set up damped elastic motion → solve initial value problem |
 | L2-39 | 58 | 2+3+4 | S35 | Energy after partial fall → impact speed → infer resistance |
-| L2-40 | 60 | 4+5+6 | S58 S94 | Rated power → acceleration → limiting climb speed |
+| L2-40 | 60 | 4+5+6 | S86 S101 | Rated power → acceleration → limiting climb speed |

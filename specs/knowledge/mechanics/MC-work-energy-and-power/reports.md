@@ -1,17 +1,20 @@
 # MC examiner observations
 
-Sample from the examiner commentary in the [scheme collections](evidence.md). The keys below refer to report items. Confirm the attribution in the original before treating a row as checked. Frequency and causes are unknown unless the report explicitly establishes them.
+Selected observations checked against the examiner sections of the [scheme PDFs](evidence.md) on 19 December 2026. Coverage is limited to the IDs below. Percentages apply only to the stated part. A selected distractor does not establish a method or cause.
 
-| Item | Reported difficulty |
-|---|---|
-| C-4 | Selection of a resistance a factor of 1000 too small. |
-| C-5 | Selection of the numerical value corresponding to the entire triangle. |
-| C-7 | Incomplete force or energy balances, including friction |
-| C-12 | Reversing the effect of resistance on required launch speed |
-| C-48 | A generic reference to drag could not replace analysis of the particle assumption |
-| L1-1 | Adding a rise in GPE to starting KE |
-| L1-44 | Failure to exclude the initial root |
-| L2-2 | Stopping at the loss in energy |
-| L2-21 | Failure to apply net force at maximum extension |
-| L2-24 | Drawing velocity as a force |
-| L2-25 | Weight omitted in vertical motion and a full period used for first equilibrium crossing |
+| Item | PDF page | Reported finding |
+|---|---|---|
+| C-4 | 40 | The most common incorrect response was 1.25 N. |
+| C-5 | 40 | The most common incorrect response was 40 J. |
+| C-7 | 41 | Missing friction in the force balance, or omitted elastic energy at equilibrium or friction work in the energy balance. Some assumed maximum speed at slackening. |
+| C-12 | 42 | Some reversed the effect of resistance on required initial speed. |
+| C-15 | 42 | 80% earned all three marks in (a)(i). Errors included misusing Newton’s second law or power. |
+| C-47 | 47 | 94% selected the correct answer. |
+| C-48 | 47–48 | Mean marks for (a), (b), (c) were 51%, 43%, 19% respectively. A person taller than the calculated clearance could get wet. Any reference to air resistance in (c) scored zero. |
+| L1-1 | 63 | Some added the energies in (c)(i) instead of subtracting. |
+| L1-43 | 69 | Some used cosine instead of sine or misread the slope angle by a factor of ten. |
+| L1-44 | 70 | Some failed to exclude the zero root. The report calls this (c), the question prints (b)(iv). Retain the mismatch. |
+| L2-2 | 61 | Some stopped after calculating the energy change. |
+| L2-21 | 64 | Some mixed states in the energy balance or missed the resultant force at maximum extension. |
+| L2-24 | 64 | Some drew velocity as a force or omitted drive. Quadratic solution errors occurred even after correct setup. |
+| L2-25 | 64 | Many omitted weight. Some used a whole period for the first equilibrium crossing. |

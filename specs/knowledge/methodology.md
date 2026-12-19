@@ -7,3 +7,11 @@
 5. Audit in both directions. Trace claims back to originals and account for each source range through a mapping, repeat, exclusion or gap. Remove duplication and unsupported interpretations. Record the reviewer, date, evidence examined and outstanding limitations. A sample supports only its stated range.
 
 Stop after the evidence record and audit. Leave teaching decisions, sequencing, product design, examples invented for practice and implementation work outside the extraction. When a new source arrives, retain existing IDs and reopen only the affected claims.
+
+## Before reusing an extraction
+
+- Build the inventory from originals. Retain page ranges and printed endpoints for scans. Record unreadable ranges. Use a private page render when text extraction fails. Keep the source and renders out of Git.
+- Match each method by givens, requested result, constraints and decisive step. A valid style ID can still be the wrong method. Record additional clause owners per step, using one question ID across topics. Keep publisher level labels separate from board requirements.
+- Search available paper packs. Record the series, paper, question and locator when matched. Distinguish a common method, shared stem, partial reprint and identical question. Compare schemes and reports separately. Count entries explicitly when the number of independent sittings is unknown.
+- Cite examiner observations by item, part and report page. Preserve stated proportions with their denominator or part. Name the sample and omissions. Flag mismatched labels. Keep mathematical explanations of wrong answers separate from reported causes.
+- Check both source coverage and the meaning of the mappings. Rebuild source-derived records independently of the lookup. Test known misclassifications. Record the scope of the second reader’s checks and reopen changed claims until rechecked.

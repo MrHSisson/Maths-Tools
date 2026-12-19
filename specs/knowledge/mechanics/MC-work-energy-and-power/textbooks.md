@@ -13,13 +13,13 @@ Use the [Cambridge corpus](../../../corpus/mechanics-mc-question-styles.md) for 
 | 5C 1–10 | S11–24 direction and slopes | O pp 4–5 gives angle alongside force and distance. H5 pp 13–17 adds reasoning about zero work. |
 | 5D 1–10 | S91–101 incl. friction, resolving, maximum speed | H8 pp 8–13 and O pp 17–20 add equilibrium constraints. H8 p 11 Q4 couples strap geometry to limiting friction. |
 | Mixed 1 1–17 | S86–90 plus corpus Repeat appearances | Reuse the elementary methods. Preserve the switch between energy, Newton and power. |
-| Mixed 5 1–19 | S86, S92, S94, S101–109 plus repeats | Compare with L1-6, 12, 24, 26, 39 before counting as independent exam evidence. Match tasks without assuming paper provenance. |
+| Mixed 5 1–19 | S86, S92, S94, S101–109 plus repeats | See the [overlap register](provenance.md) for shared tasks. |
 
 ## Additional source checks
 
-- H5 p 1 introduces the chapter. Page 24 is worked algebra in an image. Page 25 connects the integral with area. Page 28 includes train loads and variable resistance. A change of vehicle alone adds no style.
+- H5 p 1 introduces the chapter. Page 24 is worked algebra in an image. Page 25 connects the integral with area. On p 28, 5.3 Q12 extends the level S86 model to uphill acceleration using [MC-K5](mathematics.md). Q13 uses steady uphill speed (S94). A change of vehicle alone adds no style.
 - H8 pp 14–20 and 23–26 link elastic stores, turning points and equilibrium. Pages 21–22 use calculus. If solving an equation of motion is essential, check the required pure content separately. A calculus method in a textbook does not establish an MC requirement.
-- O pp 1–13 cover work and power. Pages 7 and 8 rendered identically, so count once. Pages 14–20 cover elasticity. In 7.2B on PDF p 19, Q1 and Q7 share S75 and S84, Q2–3 contrast series and parallel, Q4 combines calibration and compression, Q5 combines initial acceleration and energy, Q6 needs momentum, Q8 contrasts smooth and rough stops, and Q9 continues onto the following page.
+- O pp 1–13 cover work and power. Pages 7 and 8 rendered identically, so count once. Pages 14–20 cover elasticity. In 7.2B on PDF p 19, Q1 and Q7 share S75 and S84, Q2–3 contrast series and parallel, Q4 combines calibration and compression, Q5 combines initial acceleration and energy, Q6 needs momentum, Q8 asks for the first stop on a smooth surface, and Q9 continues onto the following page.
 - Scan checks used PDF page numbers. H8 p 11 Q3–4 and O p 19 were read visually. Exercise boundaries in Cambridge were compared with the existing corpus. Other scanned ranges were screened with OCR. Their diagrams, individual subparts and complete exercise coverage still require review.
 
 ## Worked examples and exercise navigation
@@ -50,4 +50,32 @@ The [exercise locator](exercises.md) supplies one retrieval entry per numbered q
 
 ## Scope decisions for a reviewer
 
-Use S references for the part that transfers. H5 5.3 Q15 adds escape conditions beyond a finite variable-force integral. O 7.1B Q24 has a constrained path. O 7.2B Q14 introduces rotation and a moment balance. H8 8.4 Q10 links to MD. These examples alone cannot establish a new MC requirement.
+Use S references for the part that transfers. H5 5.3 Q15 adds escape conditions beyond a finite variable-force integral. O 7.1B Q24 uses energy on a vertical hoop (MD6). O 7.2B Q14 introduces rotation and a moment balance. H8 8.4 Q10 links to MD. These examples alone cannot establish a new MC requirement.
+
+## Printed exercise inventory
+
+One-based PDF pages where numbered questions appear. Cambridge numbering was read from the chapter text. Hodder and Oxford numbering was read from page images. Endpoints are separate from proposed method assignments.
+
+| Book | Exercise | PDF pages | Last question |
+|---|---|---|---|
+| C1 | 1A | 5 | 8 |
+| C1 | 1B | 9 | 10 |
+| C1 | 1C | 13–14 | 11 |
+| C1 | 1D | 19 | 14 |
+| C1 | MP1 | 21–23 | 17 |
+| C5 | 5A | 5 | 7 |
+| C5 | 5B | 13–14 | 18 |
+| C5 | 5C | 17 | 10 |
+| C5 | 5D | 22–23 | 10 |
+| C5 | MP5 | 24–28 | 19 |
+| H5 | 5.1 | 8–9 | 9 |
+| H5 | 5.2 | 15–18 | 13 |
+| H5 | 5.3 | 26–29 | 15 |
+| H8 | 8.1 | 6–7 | 8 |
+| H8 | 8.2 | 11–13 | 10 |
+| H8 | 8.3 | 17–18 | 9 |
+| H8 | 8.4 | 23–25 | 12 |
+| O | 7.1A | 4–5 | 15 |
+| O | 7.1B | 10–13 | 28 |
+| O | 7.2A | 16–17 | 10 |
+| O | 7.2B | 19–20 | 14 |
