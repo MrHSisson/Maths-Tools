@@ -1,6 +1,6 @@
 # MC review record
 
-**Conditional.** The first pass is mapped. No whole-topic sign-off. The review covers Layers 1–2 only.
+**NO-GO.** The first pass is mapped. No whole-topic sign-off. The review covers Layers 1–2 only.
 
 ## Independent reviews
 
@@ -14,11 +14,29 @@ Sample marks a Codex comparison of the task and method with the original (14 exa
 
 Source marks five additional Hodder checks by Codex. Style indicates the specific method or task wording covered by Claude’s second review. A dash leaves verification open. These checks do not certify every calculation or mark. The [scope register](specification.md) and [paper matches](provenance.md) state separate evidence limits.
 
-## Remaining independent check
+## Targeted handoff · 19 December 2026
 
-Use the two private Hodder exercise extracts. Bookmarks give original PDF pages. H5 extract pages 1–2, 3–6 and 7–10 contain exercises 5.1–5.3. H8 pages 1–2, 3–5, 6–7 and 8–10 contain 8.1–8.4. Check 37 H5 and 39 H8 entries against [the map](exercises.md). Derive the method before consulting the assigned ID. Report discrepancies by exercise, number, page and mathematical difference. Include the graph or time dependence in H5 5.3 Q9, H5 5.2 Q11, and the force geometry and static conditions in H8 8.2 Q3, Q4, Q8 and Q10. Record unreadable material and ranges actually checked.
+**NO-GO for merge and the next topic. Hodder is unverified by second reader.** The reviewer’s follow-up on f991aad9 confirmed C-7, C-12 and L2-25, the source comparisons and mutation checks. The reviewer could not access the chapter scans. Providing readable extracts does not close the review.
 
-Also check the three corrected report rows and the sampled changes. Return separate recommendations on MC and method reuse. Do not expand into resource design.
+The full H5 and H8 chapters remain **not re-verifiable via connector** for this reviewer (over 10 MB and image-only). Use these seven private PDFs in the [MC folder](https://drive.google.com/drive/folders/1lr628g60Wl8iJVhLHfq2btyvLP4glb9U). Every extract page has a bookmark named `Source PDF page N`. N is the one-based chapter PDF page, independent of printed pagination. Searchable OCR is a navigation aid. Read the original image for notation, question numbers and diagrams. Report any image that cannot be opened.
+
+| Drive file | Questions | Extract pages | Source PDF pages |
+|---|---|---|---|
+| [MC - Hodder - Exercise 5.1.pdf](https://drive.google.com/file/d/1t87roizh1Q3dKjrU_NE9GUhm4d3L6EGF/view?usp=drivesdk) | 1–9 | 1–2 | 8–9 |
+| [MC - Hodder - Exercise 5.2.pdf](https://drive.google.com/file/d/1okD34pu-Tc6fz8gvhFRRa5GNgLcvsGZH/view?usp=drivesdk) | 1–13 | 1–4 | 15–18 |
+| [MC - Hodder - Exercise 5.3.pdf](https://drive.google.com/file/d/1XkX203PJySBHoYmys4BBT28oCDepxTur/view?usp=drivesdk) | 1–15 | 1–4 | 26–29 |
+| [MC - Hodder - Exercise 8.1.pdf](https://drive.google.com/file/d/1OsDVyGatk05pWDd8tdkxQVmzpKRoN6z0/view?usp=drivesdk) | 1–8 | 1–3 | 6–8 |
+| [MC - Hodder - Exercise 8.2.pdf](https://drive.google.com/file/d/1YtDa03Fg0ZzIhwHEn7kYskp1JP1ggCIA/view?usp=drivesdk) | 1–10 | 1–4 | 10–13 |
+| [MC - Hodder - Exercise 8.3.pdf](https://drive.google.com/file/d/1dfZGBjcM2qalZQmAoJaf8Dr_Hd8ThZb0/view?usp=drivesdk) | 1–9 | 1–3 | 17–19 |
+| [MC - Hodder - Exercise 8.4.pdf](https://drive.google.com/file/d/1IykIB8Ylu-0DLI60GhSPNDmyemNAn1mk/view?usp=drivesdk) | 1–12 | 1–3 | 23–25 |
+
+These replace the earlier two-file handoff. H8 p 8 contains 8.1 Q8. Page 10 contains 8.2 Q1–2. Page 19 completes 8.3 Q8 and contains Q9. Use the exercise headings on shared pages.
+
+### Request to the independent reviewer
+
+Please review Layers 1–2 only, read-only. Derive each method from the printed question **before** consulting [the assigned ID](exercises.md). Check all 37 H5 and 39 H8 entries. Focus on 5.3 Q9 (force against time or displacement), 5.2 Q11 (whether any perpendicular-force link is supported) and 8.2 Q3, Q4, Q8, Q10 (geometry, tension and static conditions). Also recheck the final unknown in [L1-44](chains.md) against [question p 21](https://drive.google.com/file/d/13vLTONUdB1mvAJWitJ8djAht8aqJwHg5/view) and [scheme pp 61–62](https://drive.google.com/file/d/177DSal6eO5RrdUjveQpqPTaIb4zb-UpG/view).
+
+Report each discrepancy by exercise, question number, extract and source page, mathematical difference and minimal correction. State the exact ranges inspected, unreadable material, omissions and whether each targeted correction is supported. Give separate GO or NO-GO decisions for merge and starting the next topic. Leave unchecked items open.
 
 ## Reproducing checks
 

@@ -47,6 +47,13 @@ Corrected power and elasticity mappings, recorded shared topics, linked repeated
 Agent: Codex
 Notes: Build Log block "Codex — MC audit response · 19 December 2026". Branch codex/knowledge-mc.
 
+## 2026-12-19 — MC reviewer access
+
+Seven private Hodder extracts now cover all 76 questions. Corrected the source page ranges for exercises 8.1–8.3 in specs/knowledge. Merge and the next topic remain on hold for independent review.
+
+Agent: Codex
+Notes: Build Log block "Codex — MC reviewer access · 19 December 2026". Branch codex/knowledge-mc.
+
 ## 2026-12-19 — MC second audit follow-up
 
 Corrected three examiner summaries and marked the verification scope of each mapping. Added comparisons for current credit codes, examiner pages and the checked records. Independent Hodder verification remains open.
