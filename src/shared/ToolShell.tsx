@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useDevMode } from "../devMode";
-import { lessonStepParams, lessonOverviewParams, readLessonFromUrl, setupParams, type ToolLesson, type TeachHandoff } from "./lessons";
+import { lessonStepParams, lessonOverviewParams, readLessonFromUrl, type ToolLesson } from "./lessons";
 import { LessonOverview, LessonStepBar, type LessonControls } from "./components/LessonBar";
 import { ToolShellCore, type ToolShellProps } from "./ToolShellCore";
 
@@ -40,21 +40,6 @@ export const ToolShell = ({ lessons: lessonsProp, ...props }: ToolShellProps) =>
     setActive(null);
   };
   useEffect(() => { if (!devMode && active) exit(); }, [devMode, active]);
-  // A Teach slide's hand-off: open the Whiteboard / Worksheet / Depth set up as the link says (a remount, like a lesson step).
-  const handoff = (to: TeachHandoff) => {
-    const p = setupParams(to.tool, to.step);
-    let stepNo = active?.step ?? null;
-    if (active && lesson && stepNo !== null) {
-      // The hand-off lands on the lesson's own step for that activity (the Worksheet after the deck), so the step bar moves with it.
-      const same = (st: ToolLesson["steps"][number]) => st.kind === to.step.kind && (st.tool ?? lesson.tool) === to.tool;
-      const at = lesson.steps.findIndex((st, i) => i > stepNo! && same(st));
-      if (at >= 0) stepNo = at;
-    }
-    if (active) { p.set("lesson", active.id); if (stepNo !== null) p.set("step", String(stepNo)); }
-    writeUrl(p);
-    if (active && stepNo !== null && stepNo !== active.step) setActive({ id: active.id, step: stepNo });
-    setRevision(r => r + 1);
-  };
   const lessonControls: LessonControls | undefined = lessons?.length ? {
     lessons,
     active: lesson ? { lesson, index } : null,
@@ -73,5 +58,5 @@ export const ToolShell = ({ lessons: lessonsProp, ...props }: ToolShellProps) =>
     return <LessonOverview lesson={lesson} title={props.config.pageTitle} onOpenStep={(i) => showStep(lesson, i)} onClose={exit} />;
   }
   const bar = lesson && index !== null && lessonControls ? <LessonStepBar lesson={lesson} index={index} controls={lessonControls} /> : null;
-  return <><ToolShellCore key={revision} {...props} lessonControls={lessonControls} onHandoff={handoff} />{bar}</>;
+  return <><ToolShellCore key={revision} {...props} lessonControls={lessonControls} />{bar}</>;
 };

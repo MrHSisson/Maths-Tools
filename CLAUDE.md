@@ -206,8 +206,8 @@ One line per rule, grouped by file. **These apply even if you have not opened th
 - **R31** SVG diagram tools: never a fixed pixel height; the renderer must emit `<svg data-q-index={idx}>`; never hand-write a `customPrintHandler` grid, use `handleDiagramPrint`.
 
 **Depth, Teach, lessons** (`depth-teach-lessons.md`)
-- **R32** Teach scenes: the beat count is derived from the scene; reserve space for everything (opacity, not mounting); size for readability, never inflate to fill the card.
-- **R33** Teach slides are hand-authored, never generated; no emoji; the title is a short topic label.
+- **R32** Slide scenes (skill library): the beat count is derived from the scene; reserve space for everything (opacity, not mounting); size for readability, never inflate to fill the card.
+- **R33** Skill slides are hand-authored, never generated; no emoji; the title is a short topic label.
 - **R34** Depth items are fixed (never generated); the `title` must not give the answer away; every wrong option names its `misconception`; speakers come from the eight named cast; Feathers is a mascot only (no speech bubble, no teacher notes); the question zone never moves when the answer is revealed; `ifSecure` never goes down a level.
 - **R35** Depth `needs`: write items so every Question Option has something to offer, and every named option must exist.
 - **R36** Lessons are never on the landing page.

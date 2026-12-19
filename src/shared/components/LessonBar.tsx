@@ -15,7 +15,6 @@ export interface LessonControls {
 }
 
 const LESSON_KIND_LABEL: Record<ToolLesson["steps"][number]["kind"], string> = {
-  teach: "Slides",
   depth: "Depth",
   whiteboard: "Whiteboard",
   example: "Worked example",

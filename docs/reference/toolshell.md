@@ -109,10 +109,6 @@ export interface ToolShellProps {
     ctx: PrintContext,  // { toolName, difficulty, isDifferentiated, numColumns, instruction, layout, showBorders }
   ) => void;
 
-  /** Optional. When provided, ToolShell shows a "Teach" mode — a PowerPoint-style
-   *  deck the teacher presses through (→ / space / click; ← steps back). Omit it
-   *  and no Teach tab appears. See "Teaching slides" below. */
-  teachingSlides?: TeachingSlide[];
 
   /** Optional scaffold drawn inside the whiteboard's working box (e.g. a place
    *  value table to model on). A toolbar button in the box hides/shows it so the
@@ -202,7 +198,7 @@ ToolShell mirrors the current setup into the URL query string (`history.replaceS
 | Param | Meaning | Example |
 |---|---|---|
 | `tool` | sub-tool key (omitted for the first tab) | `tool=findingRoots` |
-| `mode` | `example`, `worksheet` or `teach` (whiteboard is default) | `mode=worksheet` |
+| `mode` | `example`, `worksheet` or `depth` (whiteboard is default) | `mode=worksheet` |
 | `level` | `1` `2` `3` | `level=2` |
 | `dd` | dropdown value for the current tool+level | `dd=fraction` |
 | `vars` | variable toggles; `-` prefix = off | `vars=integerC,-negCoeff` |
@@ -214,7 +210,7 @@ Only the current tool+level's QO state is encoded (the URL reflects what is on s
 
 ## Shell failures name the part that broke (`shellDiagnostics.ts`)
 
-Every screen of the shell (Whiteboard, Worked Example, Worksheet and its control panel, the phone layout, Depth, Teach, the advanced builder) runs inside a `ShellPartBoundary`. If one fails to draw, only that screen is replaced by a short message naming it with a **Try again** button; the menu, the tabs and the way home keep working. Generator calls (a new question, a worksheet, one regenerated cell, a Question Option change) run behind `attempt`: a throwing generator leaves the question or sheet on screen and shows a note naming what failed. Every failure is recorded by `reportShellFault` with the screen, sub-tool, level and mode: read it in the browser console as `window.__mtFaults`, or as a `[ToolShell:<part>]` console error. Tools add nothing; **never swallow an error inside a tool's own generator** (let it throw so the shell can name it). Checks: `src/tests/shellDiagnostics.test.ts`, and `npm run smoke:shell` (opens every screen of three representative tools at laptop, tablet and phone sizes in a real browser and fails naming any screen that reported a fault; needs Playwright, not a project dependency; `SMOKE_TOOLS=/rounding` narrows it). Run it after any change under `src/shared/`. **Lint:** `npm run lint` (ESLint, React hooks rules only; runs in CI beside the build and tests, and `smoke:shell` runs in CI as its own job). A new effect, memo or callback must list everything it reads. Where it should deliberately react to less, switch the check off on that line with a reason: `// eslint-disable-line react-hooks/exhaustive-deps -- deliberate: <why>` (`src/tests/hookDisables.test.ts` fails without it anywhere under `src/`). <!-- R12 R13 -->
+Every screen of the shell (Whiteboard, Worked Example, Worksheet and its control panel, the phone layout, Depth, the advanced builder) runs inside a `ShellPartBoundary`. If one fails to draw, only that screen is replaced by a short message naming it with a **Try again** button; the menu, the tabs and the way home keep working. Generator calls (a new question, a worksheet, one regenerated cell, a Question Option change) run behind `attempt`: a throwing generator leaves the question or sheet on screen and shows a note naming what failed. Every failure is recorded by `reportShellFault` with the screen, sub-tool, level and mode: read it in the browser console as `window.__mtFaults`, or as a `[ToolShell:<part>]` console error. Tools add nothing; **never swallow an error inside a tool's own generator** (let it throw so the shell can name it). Checks: `src/tests/shellDiagnostics.test.ts`, and `npm run smoke:shell` (opens every screen of three representative tools at laptop, tablet and phone sizes in a real browser and fails naming any screen that reported a fault; needs Playwright, not a project dependency; `SMOKE_TOOLS=/rounding` narrows it). Run it after any change under `src/shared/`. **Lint:** `npm run lint` (ESLint, React hooks rules only; runs in CI beside the build and tests, and `smoke:shell` runs in CI as its own job). A new effect, memo or callback must list everything it reads. Where it should deliberately react to less, switch the check off on that line with a reason: `// eslint-disable-line react-hooks/exhaustive-deps -- deliberate: <why>` (`src/tests/hookDisables.test.ts` fails without it anywhere under `src/`). <!-- R12 R13 -->
 
 ## Single sub-tool — no tab buttons needed
 

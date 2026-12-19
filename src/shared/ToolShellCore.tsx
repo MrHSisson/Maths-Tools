@@ -23,11 +23,11 @@ import { shouldAutoOpenAbout, markAboutSeen } from "./about";
 import { MenuDropdown } from "./components/MenuDropdown";
 import { decksForPath } from "../decks/store";
 import { useSyncedDecks } from "../decks/useSyncedDecks";
-import { type ToolLesson, type TeachHandoff } from "./lessons";
+import { type ToolLesson } from "./lessons";
 import type { PrintContext } from "./printDiagram";
 import { WorksheetBuilder } from "./WorksheetBuilder";
 import { LESSON_CHROME_REM } from "./slideSize";
-import { TeachingDeck, SlideDeck, type TeachingSlide, type TeachLesson } from "./TeachingDeck";
+import { SlideDeck } from "./TeachingDeck";
 import { DepthMode } from "./components/DepthMode";
 import { depthOnTool, type DepthItem, type DepthOptionInfo } from "./depth";
 import { SkillOverlay } from "./skills";
@@ -109,11 +109,6 @@ export interface ToolShellProps {
   /** Optional extra burger-menu items (e.g. "Print blank number lines"). `onClick` runs on a genuine click, so it may open a print window. */
   /** Ready-made A4 sheets (blank number lines, place value tables…) listed under "Printables" in the burger menu. */
   printables?: Printable[];
-  /** Optional curated teaching slides. When provided, a "Teach" mode is shown
-   *  that runs the slides as a PowerPoint-style deck (see TeachingDeck). */
-  teachingSlides?: TeachingSlide[];
-  /** Optional. Teach lessons (one per sub-tool topic) in place of the category deck: the Teach menu lists the lessons on the current tab. */
-  teachingLessons?: TeachLesson[];
   /** Optional curated Depth questions (diagnose / explain / extend). When provided, a "Depth" mode
    *  appears (behind Developing-tools mode while piloting). See src/shared/depth.ts. */
   depthItems?: DepthItem[];
@@ -169,7 +164,7 @@ function StatusBarTint({ barId }: { barId: string }) {
   return null;
 }
 
-export const ToolShellCore = ({ config, infoSections, generateQuestion, generateUniqueQ: generateUniqueQProp, defaults = {}, stepRenderer, stepVisualRenderer, stepVisualKeepsWorking, stepVisualPlacement, questionRenderer, answerRenderer, reformatQuestion, customPrintHandler, printables, teachingSlides, teachingLessons, depthItems, workingScaffold, lessonControls, onHandoff }: ToolShellProps & { lessonControls?: LessonControls; onHandoff?: (to: TeachHandoff) => void }) => {
+export const ToolShellCore = ({ config, infoSections, generateQuestion, generateUniqueQ: generateUniqueQProp, defaults = {}, stepRenderer, stepVisualRenderer, stepVisualKeepsWorking, stepVisualPlacement, questionRenderer, answerRenderer, reformatQuestion, customPrintHandler, printables, depthItems, workingScaffold, lessonControls }: ToolShellProps & { lessonControls?: LessonControls }) => {
   const generateUniqueQ = generateUniqueQProp ?? makeUniqueQ(generateQuestion);
   const toolKeys = Object.keys(config.tools);
   // Seeds a smaller default question font size on a narrow viewport (the
@@ -189,8 +184,8 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const [wbInit] = useState<WBPersist | null>(() => loadWbPersist(wbStorageKey));
 
   const [currentTool, setCurrentTool] = useState<string>(urlInit.tool);
-  const [mode, setMode] = useState<"whiteboard" | "single" | "worksheet" | "teach" | "depth">(urlInit.mode);
-  // Teach decks, lessons and the skill drill-downs are not live: they sit behind Developing-tools mode, like a tool that is not live.
+  const [mode, setMode] = useState<"whiteboard" | "single" | "worksheet" | "depth">(urlInit.mode);
+  // Lessons and the skill drill-downs are not live: they sit behind Developing-tools mode, like a tool that is not live.
   const devMode = useDevMode();
   const restyle = devMode;   // the ToolShell restyle (and its own phone layout) is on while Developing-tools mode is on
   useEffect(() => {
@@ -198,7 +193,6 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
     document.documentElement.classList.add("restyle");
     return () => document.documentElement.classList.remove("restyle");
   }, [restyle]);
-  const showTeach = !!(devMode && ((teachingSlides && teachingSlides.length) || (teachingLessons && teachingLessons.length)));
   // Depth (curated diagnose / explain / extend questions) is live for any tool that passes `depthItems`.
   const [depthItemId, setDepthItemId] = useState<string | null>(urlInit.item);
   const toolDepthItems = useMemo(
@@ -206,14 +200,14 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
     [depthItems, currentTool],
   );
   const showDepth = toolDepthItems.length > 0;
-  // A lesson's Depth step plays inside the deck surface (same size and chrome as a Teach deck), not the Depth tab.
+  // A lesson's Depth step plays inside the deck surface (same size and chrome as a slide deck), not the Depth tab.
   const lessonDepthItem = (() => {
     const a = lessonControls?.active;
     const st = a && a.index !== null ? a.lesson.steps[a.index] : undefined;
     return st?.kind === "depth" && st.item ? (depthItems ?? []).find((i) => i.id === st.item) : undefined;
   })();
   // a lesson step's deck / Depth slide: the page drops its title, tabs and padding so the slide can be bigger
-  const inLessonDeck = !!lessonControls?.active && (mode === "teach" || (mode === "depth" && !!lessonDepthItem));
+  const inLessonDeck = !!lessonControls?.active && (mode === "depth" && !!lessonDepthItem);
   const hideFontControls = defaults.hideFontControls ?? false;
   // Step-by-Step is the cascading ("stacked") layout for every tool; "single" (one card replaced per press) is opt-in.
   const workedExampleLayout = defaults.workedExampleLayout ?? "stacked";
@@ -395,7 +389,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   // ── Narrow-viewport layout ─────────────────────────────────────────────────
   // Below NARROW_BREAKPOINT, ToolShell swaps its desktop chrome for a compact
   // single-column layout limited to Worked Example + a light Worksheet list
-  // (no Whiteboard/Teach — see renderNarrowShell near the end of this file).
+  // (no Whiteboard — see renderNarrowShell near the end of this file).
   // Driven purely by viewport width, not a URL/user toggle, so shrinking a
   // desktop window narrow enough previews it too.
   // The three screen sizes (src/shared/layoutMode.ts): a phone and a tablet both use this narrow, touch-first flow (click-through start,
@@ -404,9 +398,9 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const isPhone = layout.phone;
   const isNarrow = !layout.laptop;
   narrowRef.current = isNarrow;
-  // Whiteboard and Teach have no narrow layout — coerce a stale mode=whiteboard
+  // Whiteboard has no narrow layout — coerce a stale mode=whiteboard
   // link (or a desktop session shrunk mid-Whiteboard) back to Worked Example.
-  useEffect(() => { if (isPhone && (mode === "whiteboard" || mode === "teach")) setMode("single"); }, [isPhone, mode]);
+  useEffect(() => { if (isPhone && (mode === "whiteboard")) setMode("single"); }, [isPhone, mode]);
   const [narrowDrawerOpen, setNarrowDrawerOpen] = useState(false);
   // Phone: a click-through start (topic → mode) before the tool itself; a shared link that already names a setup skips it.
   // the restyled laptop opens a tool with sub-tools on a Topics page that lists them (as the Decision tools do); a link that names a tool, mode or level goes straight in
@@ -495,8 +489,6 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const splitContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { loadKaTeX(); }, []);
-  // If Teach isn't available (dev mode off, or a stale mode=teach link), fall back.
-  useEffect(() => { if (mode === "teach" && !showTeach) setMode("whiteboard"); }, [mode, showTeach]);
   useEffect(() => { if (mode === "depth" && !showDepth) setMode(isNarrow ? "single" : "whiteboard"); }, [mode, showDepth, isNarrow]);
 
   useEffect(() => {
@@ -728,7 +720,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
     { id: currentQuestion.key, label: keptLabel(currentQuestion), state: { q: currentQuestion, tool: currentTool, level: difficulty, vars: getVariableValues(), ms: toolMultiSelect[currentTool] ?? {}, dd: getDropdownValue() } },
     (k) => {
       restoredQ.current = k.q;
-      if (mode === "worksheet" || mode === "teach" || mode === "depth") setMode(isNarrow ? "single" : "whiteboard");
+      if (mode === "worksheet" || mode === "depth") setMode(isNarrow ? "single" : "whiteboard");
       setCurrentTool(k.tool);
       setDifficulty(k.level);
       setToolVariables(p => ({ ...p, [k.tool]: { ...(p[k.tool] ?? {}), [k.level]: k.vars } }));
@@ -954,7 +946,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   );
 
   // Narrow layout: Worked Example + a light, in-app Worksheet list — no
-  // Whiteboard/Teach, no differentiated builder, no print-oriented grid.
+  // Whiteboard, no differentiated builder, no print-oriented grid.
   // Built entirely from state/handlers already defined above, so it works for
   // every tool with zero per-tool code (diagram tools' questionRenderer /
   // answerRenderer overrides are respected exactly as in the desktop paths).
@@ -972,7 +964,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
     />, currentQuestion.key)
   );
 
-  // a tablet starts on the touch start screens like a phone; once it has chosen Whiteboard (or Teach) it uses the big-screen page for that mode
+  // a tablet starts on the touch start screens like a phone; once it has chosen Whiteboard it uses the big-screen page for that mode
   const faultNote = generationFault && (
     <div role="alert" className="fixed inset-x-3 top-3 z-[300] mx-auto flex max-w-xl items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-slate-800 shadow-lift">
       <span className="min-w-0 flex-1 break-words"><b className="font-semibold">That did not work.</b> Your question is unchanged. <span className="font-mono text-xs text-slate-500">{generationFault}</span></span>
@@ -989,8 +981,8 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
           {home.hub ? <ChevronLeft size={18} /> : <Home size={16} />}
         </button>
   );
-  const modeKeys = [...(["whiteboard", "single", "worksheet"] as const), ...(showTeach && teachingSlides && teachingSlides.length ? (["teach"] as const) : []), ...(showDepth ? (["depth"] as const) : [])];
-  const modeName = (m: string) => (m === "whiteboard" ? "Whiteboard" : m === "single" ? "Worked Example" : m === "teach" ? "Teach" : m === "depth" ? "Depth" : "Worksheet");
+  const modeKeys = [...(["whiteboard", "single", "worksheet"] as const), ...(showDepth ? (["depth"] as const) : [])];
+  const modeName = (m: string) => (m === "whiteboard" ? "Whiteboard" : m === "single" ? "Worked Example" : m === "depth" ? "Depth" : "Worksheet");
   const pickMode = (m: typeof modeKeys[number]) => { setMode(m); setNarrowStarted(true); setPresenterMode(false); setWbFullscreen(false); setWeFullscreen(false); setWsFullscreen(false); };
   const modeMenu = <SubToolMenu label="View" align="right" narrow items={modeKeys.map(m => ({ key: m, name: modeName(m) }))} current={mode} onPick={k => pickMode(k as typeof modeKeys[number])} />;
   // the isolated control bar, as on the Decision tools: one card holding the way back (Topics, or Home), the title, the level, the pin, Question Options, the view and the menu.
@@ -1087,9 +1079,6 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
                   </div>
                 </>
           )}
-          {mode === "teach" && showTeach && (
-            screen("Teach deck", <TeachingDeck slides={teachingSlides} lessons={teachingLessons} tool={currentTool} onHandoff={onHandoff} initialLesson={new URLSearchParams(window.location.search).get("deck") ?? undefined} onFinish={lessonControls?.active ? () => lessonControls.go(1) : undefined} onBack={lessonControls?.active ? lessonControls.overview : undefined} />)
-          )}
           {mode === "depth" && lessonDepthItem && lessonControls?.active && (
             <div>
               <button onClick={lessonControls.overview} className="mb-3 inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-slate-900">← Lesson</button>
@@ -1101,7 +1090,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
               {screen("Depth", <DepthMode onEditInDeck={devMode && !phoneDevice ? setDepthSend : undefined} items={toolDepthItems} level={difficulty} onLevelChange={l => setDifficultyGuarded(l)} itemId={depthItemId} onItemChange={setDepthItemId} optionInfo={depthOptionInfo} activeOptions={depthActiveOptions} />)}
             </div>
           )}
-          {mode !== "worksheet" && mode !== "teach" && mode !== "depth" && (
+          {mode !== "worksheet" && mode !== "depth" && (
             <div className="flex flex-col rounded-3xl bg-white shadow-lift ring-1 ring-slate-300 overflow-hidden" style={{ height: "max(480px, calc(100dvh - 14.5rem))" }}>
               {renderControlBar()}
               <div className="min-h-0 flex-1 overflow-y-auto">
@@ -1127,7 +1116,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
         <div className={inLessonDeck ? "mx-auto" : "max-w-6xl mx-auto"}>
           {!inLessonDeck && <div>
             <h1 className="text-3xl font-semibold tracking-tight text-center mb-6" style={{ color: "#0f172a" }}>{config.pageTitle}</h1>
-            {toolKeys.length > 1 && mode !== "teach" && (
+            {toolKeys.length > 1 && (
               <>
                 <div className="flex flex-col items-center gap-2.5 mb-6">
                   {(() => {
@@ -1151,9 +1140,9 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
               </>
             )}
             <div className="flex justify-center gap-7 mb-6 border-b border-slate-300">
-              {([...(["whiteboard", "single", "worksheet"] as const), ...(showTeach && teachingSlides && teachingSlides.length ? (["teach"] as const) : []), ...(showDepth ? (["depth"] as const) : [])] as const)
+              {([...(["whiteboard", "single", "worksheet"] as const), ...(showDepth ? (["depth"] as const) : [])] as const)
                 .map(m => {
-                  const label = m === "whiteboard" ? "Whiteboard" : m === "single" ? "Worked Example" : m === "teach" ? "Teach" : m === "depth" ? "Depth" : "Worksheet";
+                  const label = m === "whiteboard" ? "Whiteboard" : m === "single" ? "Worked Example" : m === "depth" ? "Depth" : "Worksheet";
                   return (
                     <button key={m} onClick={() => { setMode(m); setNarrowStarted(true); setPresenterMode(false); setWbFullscreen(false); setWeFullscreen(false); setWsFullscreen(false); }}
                       className={`pb-3 -mb-px text-base font-semibold border-b-2 transition-colors ${mode === m ? "border-blue-900 text-blue-900" : "border-transparent text-slate-600 hover:text-slate-900"}`}>
@@ -1180,9 +1169,6 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
                   <div ref={worksheetWrapRef}>{renderWorksheet()}</div>
                 </>
           )}
-          {mode === "teach" && showTeach && (
-            screen("Teach deck", <TeachingDeck slides={teachingSlides} lessons={teachingLessons} tool={currentTool} onHandoff={onHandoff} initialLesson={new URLSearchParams(window.location.search).get("deck") ?? undefined} onFinish={lessonControls?.active ? () => lessonControls.go(1) : undefined} onBack={lessonControls?.active ? lessonControls.overview : undefined} />)
-          )}
           {mode === "depth" && lessonDepthItem && lessonControls?.active && (
             <div>
               <button onClick={lessonControls.overview} className="mb-3 inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-slate-900">← Lesson</button>
@@ -1199,7 +1185,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
               {screen("Depth", <DepthMode onEditInDeck={devMode && !phoneDevice ? setDepthSend : undefined} items={toolDepthItems} level={difficulty} onLevelChange={l => setDifficultyGuarded(l)} itemId={depthItemId} onItemChange={setDepthItemId} optionInfo={depthOptionInfo} activeOptions={depthActiveOptions} />)}
             </div>
           )}
-          {mode !== "worksheet" && mode !== "teach" && mode !== "depth" && (
+          {mode !== "worksheet" && mode !== "depth" && (
             <div className="flex flex-col gap-6">
               <div className="rounded-2xl border border-slate-300 shadow-card flex-shrink-0">
                 {renderControlBar()}

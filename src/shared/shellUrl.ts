@@ -13,11 +13,11 @@ import { normalizeMultiSelect } from "./helpers";
 // opts into per-level cell sizing; `diffColor=0` turns off each level's tint.
 
 export const ALL_LEVELS: DifficultyLevel[] = ["level1", "level2", "level3"];
-type ShellMode = "whiteboard" | "single" | "worksheet" | "teach" | "depth";
+type ShellMode = "whiteboard" | "single" | "worksheet" | "depth";
 
 // "builder" used to be its own top-level mode; it is now Worksheet mode's Advanced toggle.
 // Old `mode=builder` links still land on Worksheet mode with Advanced on (`builderRequested`).
-const MODE_FROM_URL: Record<string, ShellMode> = { whiteboard: "whiteboard", example: "single", worksheet: "worksheet", builder: "worksheet", teach: "teach", depth: "depth" };
+const MODE_FROM_URL: Record<string, ShellMode> = { whiteboard: "whiteboard", example: "single", worksheet: "worksheet", builder: "worksheet", depth: "depth" };
 const LEVEL_FROM_URL: Record<string, DifficultyLevel> = { "1": "level1", "2": "level2", "3": "level3" };
 
 export interface ShellUrlInit {
@@ -100,7 +100,7 @@ export function buildShellQuery(s: ShellUrlState, config: ToolConfig, defaults: 
   const toolKeys = Object.keys(config.tools);
   const p = new URLSearchParams();
   if (s.currentTool !== toolKeys[0]) p.set("tool", s.currentTool);
-  if (s.mode !== "whiteboard") p.set("mode", s.mode === "single" ? "example" : s.mode === "teach" ? "teach" : s.mode === "depth" ? "depth" : "worksheet");
+  if (s.mode !== "whiteboard") p.set("mode", s.mode === "single" ? "example" : s.mode === "depth" ? "depth" : "worksheet");
   if (s.difficulty !== "level1") p.set("level", s.difficulty.slice(-1));
   const t = config.tools[s.currentTool];
   const ddCfg = t.difficultySettings?.[s.difficulty]?.dropdown ?? t.dropdown;

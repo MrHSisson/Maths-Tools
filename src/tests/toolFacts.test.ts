@@ -12,7 +12,7 @@ describe("tool facts", () => {
   it("lists every registered tool once with a name, route and shell", () => {
     expect(new Set(TOOLS.map(t => t.id)).size).toBe(TOOLS.length);
     TOOLS.forEach(t => { expect(t.name, t.id).toBeTruthy(); expect(t.path.startsWith("/"), t.id).toBe(true); expect(t.shell, t.id).toBeTruthy(); });
-    expect(TOOLS.find(t => t.id === "indices")).toMatchObject({ depth: true, lessons: true, teach: true, shell: "ToolShell" });
+    expect(TOOLS.find(t => t.id === "indices")).toMatchObject({ depth: true, lessons: true, shell: "ToolShell" });
   });
   it("classifies every entry so techniques, games and sandboxes never count as whole tools", () => {
     TOOLS.forEach(t => expect(["tool", "sandbox", "game", "generator", "workshop"], t.id).toContain(t.kind));

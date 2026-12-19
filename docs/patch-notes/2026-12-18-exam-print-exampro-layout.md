@@ -20,3 +20,5 @@ Kinds: what a printed element is now decides how it sits. `src/shared/decision/p
 
 Agent: Claude Code
 Notes: Branch claude/sweet-knuth-rmdkow. Files: `scripts/checkExamPagination.mjs`, `src/tests/examPagination.test.ts`, `src/tests/examPaginationSamples.test.ts`, `src/shared/decision/printExam.ts`, `src/shared/decision/types.ts`, `src/tests/flowExam.test.ts`, `src/tests/lpExamPrint.test.ts`, `src/tests/printFrame.test.ts`, `specs/mockups/exam-paper-mockup.html`.
+
+**Teach mode removed from the ToolShell.** Depth and the whole-lesson decks replaced it, so the Teach tab, the `teachingSlides` / `teachingLessons` props, the category menu, the hand-off buttons and the two Teach decks (Indices, Rounding and significant figures) are gone, along with the Teach steps in those two lessons. An old `mode=teach` link falls back to the default view. `SlideDeck` and the slide scenes stay, because the skill library, Depth and lesson steps still play slides.

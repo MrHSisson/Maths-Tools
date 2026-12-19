@@ -52,6 +52,8 @@ Kinds: what a printed element is now decides how it sits. `src/shared/decision/p
 Agent: Claude Code
 Notes: Branch claude/sweet-knuth-rmdkow. Files: `scripts/checkExamPagination.mjs`, `src/tests/examPagination.test.ts`, `src/tests/examPaginationSamples.test.ts`, `src/shared/decision/printExam.ts`, `src/shared/decision/types.ts`, `src/tests/flowExam.test.ts`, `src/tests/lpExamPrint.test.ts`, `src/tests/printFrame.test.ts`, `specs/mockups/exam-paper-mockup.html`.
 
+**Teach mode removed from the ToolShell.** Depth and the whole-lesson decks replaced it, so the Teach tab, the `teachingSlides` / `teachingLessons` props, the category menu, the hand-off buttons and the two Teach decks (Indices, Rounding and significant figures) are gone, along with the Teach steps in those two lessons. An old `mode=teach` link falls back to the default view. `SlideDeck` and the slide scenes stay, because the skill library, Depth and lesson steps still play slides.
+
 ## 2026-12-17 — Tablets: upright is the mobile view, sideways is the desktop view
 
 There is no separate tablet design now. A tablet held upright shows the phone's design scaled up to the screen; held sideways it shows the laptop's design shrunk to fit. On a touch tablet the page tells the browser to lay out at 480px wide (upright) or 1366px wide (sideways) and the browser scales it, so every layout rule sees the phone or the laptop it was designed for, and rotating switches between them. Without a touch screen, a browser window held upright up to 1180px wide counts as a phone. The landing menu's View as now offers Auto, Mobile and Desktop.

@@ -3,14 +3,14 @@ import { replaySeeded } from "./seededGenerate";
 
 /**
  * What the shell does with the question on screen when the setup changes (a Question Option, the level or the sub-tool).
- *  - ignore: leave it (Worksheet, Teach and Depth have no single question; or a recent / pinned question was just put back)
+ *  - ignore: leave it (Worksheet and Depth have no single question; or a recent / pinned question was just put back)
  *  - fresh:  a level or sub-tool switch always gives a new question
  *  - adapt:  an option changed; the question stays, redrawn only if the tool reformats it or every changed option is display-only
  */
 type QoAction = "ignore" | "fresh" | "adapt";
 
 export function planQoChange(s: { mode: string; restoredCurrent: boolean; levelOrToolChanged: boolean }): QoAction {
-  if (s.mode === "worksheet" || s.mode === "teach" || s.mode === "depth") return "ignore";
+  if (s.mode === "worksheet" || s.mode === "depth") return "ignore";
   if (s.restoredCurrent) return "ignore";
   return s.levelOrToolChanged ? "fresh" : "adapt";
 }
