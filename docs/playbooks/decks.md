@@ -1,6 +1,6 @@
 # Lesson decks
 - **Stage:** developing
-- **Updated:** 2026-12-18
+- **Updated:** 2026-12-19
 
 ## Intention
 Build editable lessons around the teaching sequence Harry chooses.
@@ -25,3 +25,4 @@ Build editable lessons around the teaching sequence Harry chooses.
 
 ## For agents
 Follow the shared deck editing procedure in AGENTS.md. Pull before editing, preserve the base version and check for concurrent changes before pushing.
+The Indices and Rounding lesson pilots remain development-only. The Teach tab was removed. Check skill slides in the slide player.

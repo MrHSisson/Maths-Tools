@@ -127,7 +127,8 @@ describe("shared project plan", () => {
   it("gives every playbook one card, starting empty, and keeps it stable", () => {
     const first = withCatalogue(emptyPlan);
     const cards = first.nodes.filter(node => node.id.startsWith("playbook:") && node.parent === null);
-    expect(cards).toHaveLength(13);
+    expect(cards).toHaveLength(14);
+    expect(cards.map(card => card.id)).toContain("playbook:workbench");
     expect(cards.map(card => card.id)).not.toContain("playbook:ideas");
     expect(cards.map(card => card.id)).not.toContain("playbook:project-plan");
     expect(first.nodes.filter(node => node.parent === "playbook:decks")).toHaveLength(0);

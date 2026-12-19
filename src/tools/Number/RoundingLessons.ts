@@ -20,10 +20,8 @@ export const LESSONS: ToolLesson[] = [
     summary: "Where significant figures start, the zero trapped between digits, then leading and trailing zeros with a before / after routine and four rules to write down.",
     tool: "identifySf",
     steps: [
-      { title: "Teach: where do significant figures start?", kind: "teach", level: "level1", deck: "sf-start", ms: L1 },
       { title: "Practise: name the 1st, 2nd or 3rd", kind: "whiteboard", level: "level1", ms: L1 },
       { title: "Set it: 10 questions, no zeros or trapped zeros", kind: "worksheet", level: "level1", n: 10, cols: 2, ms: L1 },
-      { title: "Teach: zeros at the start and the end", kind: "teach", level: "level2", deck: "sf-zeros", ms: L2 },
       { title: "Practise: leading and trailing zeros", kind: "whiteboard", level: "level2", ms: L2 },
       { title: "Set it: 12 questions with leading or trailing zeros", kind: "worksheet", level: "level2", n: 12, cols: 2, ms: L2 },
       { title: "Extend: is a zero always significant?", kind: "depth", level: "level2", item: "rnd-sfid-zero-always", ms: L2 },
@@ -39,11 +37,9 @@ export const LESSONS: ToolLesson[] = [
     tool: "sf",
     steps: [
       { title: "Think: decimal places or significant figures?", kind: "depth", level: "level1", item: "rnd-sfr-dp-or-sf", ms: SF1 },
-      { title: "Teach: rounding to significant figures", kind: "teach", level: "level1", deck: "sf-round", ms: SF1 },
       { title: "Practise: no zeros or trapped zeros", kind: "whiteboard", level: "level1", ms: SF1 },
       { title: "Practise: with a labelled number line", kind: "whiteboard", level: "level1", ms: SF1_LINE },
       { title: "Set it: 10 questions, no zeros or trapped zeros", kind: "worksheet", level: "level1", n: 10, cols: 2, ms: SF1 },
-      { title: "Teach: zeros when you round", kind: "teach", level: "level2", deck: "sf-round-zeros", ms: SF2 },
       { title: "Practise: leading and trailing zeros", kind: "whiteboard", level: "level2", ms: SF2 },
       { title: "Set it: 12 questions with leading or trailing zeros", kind: "worksheet", level: "level2", n: 12, cols: 2, ms: SF2 },
       { title: "Extend: smallest and largest", kind: "depth", level: "level2", item: "rnd-sfr-range", ms: SF2 },

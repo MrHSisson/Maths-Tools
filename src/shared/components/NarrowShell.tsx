@@ -29,8 +29,8 @@ interface NarrowShellProps {
   getQOSnapshot: () => QOSnapshot;
   keeperOn: QuestionKeeperMenu | undefined;
   nav: {
-    mode: "whiteboard" | "single" | "worksheet" | "teach" | "depth";
-    setMode: React.Dispatch<React.SetStateAction<"whiteboard" | "single" | "worksheet" | "teach" | "depth">>;
+    mode: "whiteboard" | "single" | "worksheet" | "depth";
+    setMode: React.Dispatch<React.SetStateAction<"whiteboard" | "single" | "worksheet" | "depth">>;
     narrowStarted: boolean;
     setNarrowStarted: React.Dispatch<React.SetStateAction<boolean>>;
     launchStep: "topic" | "mode";

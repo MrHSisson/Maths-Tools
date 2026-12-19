@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, type ReactNode } from "react";
+import { FitBox } from "./FitBox";
 import { useSwapSides } from "../layoutMode";
 import { useRestyle } from "../useRestyle";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -586,7 +587,26 @@ export const WorkedExampleSteps = ({
   );
 
   if (stepped) {
-    const navRow = compact && restyle ? (
+    // the restyled laptop: the phone's Back / where you are / Next, with a progress track you can click and the Show all switch kept quiet, in one calm row
+    const laptopNav = restyle && !compact ? (
+      <div className="flex items-center gap-5">
+        <button disabled={!canPrev} onClick={() => canPrev && (captureFooterTop(), goPrevBeat())} aria-label="Previous step" className="h-10 shrink-0 rounded-full bg-white px-5 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-300 transition hover:bg-slate-50 disabled:opacity-30">‹ Back</button>
+        <div className="flex min-w-0 flex-1 flex-col items-center gap-2">
+          <div className="flex items-center gap-3">
+            <span className="whitespace-nowrap text-sm font-semibold text-slate-700">{atAnswer ? "Answer" : `Step ${stepIdx + 1} of ${totalSteps}`}</span>
+            <button onClick={() => setSteppedMode(m => !m)} className="h-7 whitespace-nowrap rounded-full px-3 text-xs font-semibold text-slate-600 ring-1 ring-slate-300 transition hover:bg-slate-50">{steppedMode ? "Show all" : "Step-by-step"}</button>
+          </div>
+          <div className="flex w-full max-w-sm gap-1.5">
+            {Array.from({ length: hideAnswerStep ? totalSteps : totalSteps + 1 }, (_, i) => (
+              <button key={i} aria-label={i === totalSteps ? "Answer" : `Step ${i + 1}`} title={i === totalSteps ? "Answer" : `Step ${i + 1}`} onClick={() => { captureFooterTop(); jumpToStep(i); }}
+                className="h-1.5 flex-1 rounded-full transition-colors" style={{ background: i <= (atAnswer ? totalSteps : stepIdx) ? "#4f46e5" : "#e2e8f0" }} />
+            ))}
+          </div>
+        </div>
+        <button disabled={!(canNext && !atAnswer)} onClick={() => canNext && !atAnswer && (captureFooterTop(), goNextBeat())} aria-label="Next step" className="h-10 shrink-0 rounded-full bg-indigo-600 px-6 text-sm font-semibold text-white shadow shadow-indigo-200 transition hover:bg-indigo-700 disabled:opacity-30">Next step ›</button>
+      </div>
+    ) : null;
+    const navRow = laptopNav ? laptopNav : compact && restyle ? (
       // phone: Back, where you are, Next — the same three controls as the Decision tools' working page
       <div className="flex items-center justify-between gap-3">
         <button disabled={!canPrev} onClick={() => canPrev && (captureFooterTop(), goPrevBeat())} aria-label="Previous step" className="h-10 rounded-full px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 disabled:opacity-30">‹ Back</button>
@@ -659,7 +679,7 @@ export const WorkedExampleSteps = ({
         <>
                 <div ref={footerRef} className={compact ? (restyle ? "flex-none px-3 pt-2 pb-2 bg-white border-t border-slate-200" : "fixed inset-x-0 z-30 px-3 pt-2 pb-1 bg-white border-t border-slate-200") : "pt-4 mt-4 border-t"} style={compact && restyle ? undefined : compact ? { bottom: "calc(4.1rem + env(safe-area-inset-bottom))" } : { borderColor: "rgba(0,0,0,0.08)" }}>
           {navRow}
-          {!compact && <div className="mt-3">{dotStrip}</div>}
+          {!compact && !restyle && <div className="mt-3">{dotStrip}</div>}
         </div>
         </>
       );
@@ -674,7 +694,7 @@ export const WorkedExampleSteps = ({
           </div>
         );
       }
-      return compact ? <div className="flex h-full min-h-0 flex-col">{restyle ? <div className="min-h-0 flex-1 overflow-y-auto">{body}</div> : body}{footer}</div> : <div className="p-1">{body}{footer}</div>;
+      return compact ? <div className="flex h-full min-h-0 flex-col">{restyle ? <div className="min-h-0 flex-1 overflow-y-auto">{body}</div> : body}{footer}</div> : restyle ? <div className="flex h-full min-h-0 flex-col p-1"><FitBox>{body}</FitBox>{footer}</div> : <div className="p-1">{body}{footer}</div>;
     }
 
     const single = (
@@ -685,7 +705,7 @@ export const WorkedExampleSteps = ({
             {renderStep(working[stepIdx], stepIdx, fragIdx)}
           </div>
         ) : answerBox("")}
-        <div className="mt-4">{dotStrip}</div>
+        {!(restyle && !compact) && <div className="mt-4">{dotStrip}</div>}
       </>
     );
     return fullscreen ? <div className="thin-scroll h-full overflow-y-auto p-1">{single}</div> : single;

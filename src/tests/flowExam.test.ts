@@ -330,11 +330,12 @@ describe("printing several exam questions", () => {
       return { title: "Network Flows", exam: p.exam!, questionFigure: "<svg></svg>", answerFigures: p.exam!.parts.map(() => null) };
     });
     const html = examSetHtml(inputs);
-    expect((html.match(/class="paper"/g) ?? []).length).toBe(3);
-    expect((html.match(/class="markscheme"/g) ?? []).length).toBe(3);
-    expect(html.lastIndexOf('class="paper"')).toBeLessThan(html.indexOf('class="markscheme"'));
-    expect(html).toContain("Question 2 of 3");
-    expect(examSetHtml(inputs, { schemes: false })).not.toContain('class="markscheme"');
+    expect((html.match(/class="paper xp"/g) ?? []).length).toBe(3);
+    expect((html.match(/class="markscheme xp"/g) ?? []).length).toBe(3);
+    expect(html.lastIndexOf('class="paper xp"')).toBeLessThan(html.indexOf('class="markscheme xp"'));
+    expect(html).toContain(`<span class="n">2.</span>`);
+    expect(html).toContain(`<h3 class="xn">3.</h3>`);
+    expect(examSetHtml(inputs, { schemes: false })).not.toContain('class="markscheme xp"');
   });
 });
 

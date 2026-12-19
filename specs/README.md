@@ -33,7 +33,6 @@ Code**. Five kinds of build, each with its own template and home:
 | **Maths tool** (question generator) | `../docs/design/templates/TOOL_SPEC_TEMPLATE.md` | `./<tool-id>.md` (this folder) |
 | **CS tool** (J277 revision topic) | `../docs/design/templates/CS_TOPIC_SPEC_TEMPLATE.md` | `./cs/<topic-id>.md` |
 | **Technique** (reusable working-step block) | `../docs/design/templates/TECHNIQUE_SPEC_TEMPLATE.md` | `./techniques/<technique-id>.md` |
-| **Teach deck** (a tool's Teach-mode slides) | `../docs/design/templates/TEACH_DECK_SPEC_TEMPLATE.md` | `./decks/<tool-id>.md` |
 | **Depth bank** (a tool's curated questions) | `../docs/design/templates/DEPTH_SPEC_TEMPLATE.md` | `./depth/<tool-id>.md` |
 
 Maths-tool briefs sit at the root of this folder (as `<tool-id>.md`), together with a few cross-cutting briefs for the Decision tools (`flow-*.md`, `cpa-*.md`); the other

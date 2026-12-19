@@ -43,7 +43,7 @@ export interface DepthModeProps {
    *  `needs` aren't met are greyed out in the picker, so a class building up never gets a question it can't meet. */
   optionInfo?: DepthOptionInfo;
   activeOptions?: ReadonlySet<string>;
-  /** A Teach deck plays ONE item as two beats (question, then answer): the deck owns the slide index and the keys, and the
+  /** A slide deck plays ONE item as two beats (question, then answer): the deck owns the slide index and the keys, and the
    *  picker, slide switch, Present and follow-on buttons are left out. Same stage, speakers, options and owl. */
   embedded?: { slide: 0 | 1 };
   /** Developing-tools mode: shows an "Edit in a deck" button that hands the open card to the deck editor as an editable copy. */

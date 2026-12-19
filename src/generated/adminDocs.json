@@ -165,7 +165,7 @@
       ],
       [
        "`src/shared/depth.ts`, `lessons.ts`, `TeachingDeck.tsx`",
-       "Depth questions, lessons, and Teach slide decks",
+       "Depth questions, lessons, and the slide player (skills, Depth)",
        "Optional extras a tool opts into"
       ],
       [
@@ -234,7 +234,7 @@
      "t": "ul",
      "items": [
       "`<Tool>Depth.ts` holds the Depth questions (for example `OrderOfOperationsDepth.ts`).",
-      "`<Tool>Lessons.ts` holds the lesson steps; `<Tool>Teach.ts` holds the Teach slides.",
+      "`<Tool>Lessons.ts` holds the lesson steps.",
       "`<Tool>.calibration.ts` holds the measured difficulty table. It is written by a test run, not by hand.",
       "Large tools split their maths into `…Core.ts`, `…Algebra.ts` and so on (Indices does this)."
      ]
@@ -295,16 +295,6 @@
     {
      "t": "p",
      "s": "**For:** going beyond generated practice: hand-written questions that find misconceptions, make students explain, and stretch the secure. **How it works:** the teacher dips in by purpose (diagnose, explain, extend) and level, in whatever order the class needs. Each item is a question slide then an answer slide, with cartoon speakers, lettered options that name the misconception behind each wrong choice, and Feathers the owl as a quiet mascot at the left (he does not speak). The question never moves when the answer is shown: the right option is ticked in place and the answer fades into a gap reserved below. A \"Start here\" quick check gives one question per level. Items grey out when the Question Options needed for them are off. **Where:** the tools that have a question bank (see the Matrix)."
-    }
-   ]
-  },
-  {
-   "title": "Teach deck",
-   "level": 3,
-   "blocks": [
-    {
-     "t": "p",
-     "s": "**For:** the teaching part of a lesson, as slides pressed through one beat at a time before moving to practice. **How it works:** hand-written, misconception-driven slides with animated pictures (split bars, factor trees, index tiles). **Status:** Developing-tools mode only for now. **Where:** the tools with a deck (see the Matrix)."
     }
    ]
   },
@@ -1066,7 +1056,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-18",
+   "updated": "2026-12-19",
    "sections": [
     {
      "title": "Intention",
@@ -1129,7 +1119,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Follow the shared deck editing procedure in AGENTS.md. Pull before editing, preserve the base version and check for concurrent changes before pushing."
+       "s": "Follow the shared deck editing procedure in AGENTS.md. Pull before editing, preserve the base version and check for concurrent changes before pushing. The Indices and Rounding lesson pilots remain development-only. The Teach tab was removed. Check skill slides in the slide player."
       }
      ]
     }
@@ -1566,7 +1556,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Use printables.ts and printableLibrary.ts for sheets. Check seed replay and the saved question fingerprint when changing a generator."
+       "s": "Use printables.ts and printableLibrary.ts for sheets. Check seed replay and the saved question fingerprint when changing a generator. Track open print jobs and real-printer checks in Actions on this playbook’s Project Plan card."
       }
      ]
     }
@@ -1710,7 +1700,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Keep the Studio map in each hub and onStudio in src/projectPlan/catalogue.ts aligned. Separate migration work from later design changes."
+       "s": "Keep the Studio map in each hub and onStudio in src/projectPlan/catalogue.ts aligned. Separate migration work from later design changes. Check the Layout guide under Features in Project Plan when reviewing pictures and working layouts."
       }
      ]
     }
@@ -1780,6 +1770,84 @@
       {
        "t": "p",
        "s": "Use the shared View as controls. Follow the current sizing rules in CLAUDE.md. Use screenshots for visual judgement when needed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "workbench",
+   "title": "Workbench",
+   "stage": "developing",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-19",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "A place for Harry and Claude to look at the site's building blocks on their own, away from any one tool: how a print element looks, how the tool shell lays itself out on a phone and a laptop. It is for checking and deciding, not for students."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "The Workbench is a hub (`/workbench`) that links to its viewers; every viewer is Developing-tools only (`enabled: false`, in the Workshop category).",
+        "The viewers are the **ToolShell Lab** (`/toolshell-lab`: the shell in a phone frame and a laptop frame, every mode) and **Print Elements** (`/print-elements`: every print kind on a real printed question).",
+        "A viewer must itself work well on a phone: one thing at a time, scaled to fit, no sideways scrolling.",
+        "A viewer shows the real component, never a copy, so what we check is what ships.",
+        "A new viewer is added to the hub and to the standalone list in `organisation.test.ts`."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Workflow",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Open the relevant viewer on the preview.",
+        "Check phone and laptop layouts.",
+        "Record what changed and any faults."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "References",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`src/tools/TeacherTools/ToolShellLab.tsx`",
+        "`src/registry.ts`",
+        "`docs/playbooks/viewports.md`",
+        "`docs/playbooks/saved-questions-and-printing.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "The ToolShell Lab was reworked for phone and laptop on 2026-12-18 (one device frame at a time, scaled to fit, pill controls, a mode dropdown, an all-modes row). The Workbench hub and Print Elements still show their first layout.",
+        "**Actions** (rework the hub and Print Elements for the phone, one shared look, and the viewport check) are on this playbook's card in the Project plan."
+       ]
       }
      ]
     }
@@ -4768,6 +4836,30 @@
     }
    ]
   },
+  "workbench": {
+   "changes": [
+    {
+     "date": "2026-12-18",
+     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
+    }
+   ]
+  },
+  "toolshell-lab": {
+   "changes": [
+    {
+     "date": "2026-12-18",
+     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
+    }
+   ]
+  },
+  "print-elements": {
+   "changes": [
+    {
+     "date": "2026-12-18",
+     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
+    }
+   ]
+  },
   "studio-lab": {
    "changes": [
     {
@@ -4811,6 +4903,10 @@
     }
    ],
    "changes": [
+    {
+     "date": "2026-12-18",
+     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
+    },
     {
      "date": "2026-10-25",
      "title": "Admin tidy, the level (i) on every tool, options keep your question"

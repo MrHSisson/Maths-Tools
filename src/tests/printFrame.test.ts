@@ -22,18 +22,20 @@ describe("the shared print frame", () => {
     expect((html.match(/class="answer"/g) ?? []).length).toBe(1);     // the empty answer has no box
     expect(cpaSheetsHtml([cpa(false)])).not.toContain("Question 1 of");  // a single sheet is not numbered
   });
-  it("a skill worksheet and an exam set use the same page, header and tags", () => {
+  it("a practice worksheet and an exam set have the same Exampro frame", () => {
     const skill = skillSheetHtml("Dimensional Analysis", [{ prompt: "A", answer: "B" }], { subtitle: "Find the powers · Level 2" });
-    expect(skill).toContain(PAGE);
-    expect(skill).toContain("Dimensional Analysis — Find the powers · Level 2");
-    expect(skill).toContain('class="tag">answers');
+    // a practice worksheet has the same frame as an exam question (Exampro's: specs/mockups/exam-paper-mockup.html): the quiet header, Name and Date, "Answers" on the answers page
+    expect(skill).toContain("@page xp");
+    expect(skill).toContain("Dimensional Analysis · Find the powers · Level 2");
+    expect(skill).toContain("<span>Answers</span>");
     expect(skill).toMatch(/Name _+/);
     withSeededRandom(98, () => {
       const p = generateDimExam(1, "find");
       const exam = examSetHtml([{ title: "Dimensional Analysis", subtitle: "State the dimensions, then find the powers", exam: p.exam!, questionFigure: "", workingBox: true, answerFigures: p.exam!.parts.map(() => null) }]);
-      expect(exam).toContain(PAGE);
-      expect(exam).toContain("Dimensional Analysis — State the dimensions, then find the powers");
-      expect(exam).toContain('class="tag">mark scheme');
+      // an exam question has its own frame, Exampro's (specs/mockups/exam-paper-mockup.html): a quiet header line, Name and Date, and "Mark scheme" on the table page
+      expect(exam).toContain("@page xp");
+      expect(exam).toContain("Dimensional Analysis · State the dimensions, then find the powers");
+      expect(exam).toContain("<span>Mark scheme</span>");
       expect(exam).toMatch(/Name _+/);
     });
   });

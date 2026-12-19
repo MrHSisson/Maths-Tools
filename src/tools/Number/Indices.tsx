@@ -9,7 +9,6 @@ import { ABOUT } from "./Indices.about";
 import { BANDS } from "./Indices.calibration";
 import { DEPTH_ITEMS } from "./IndicesDepth";
 import { LESSONS } from "./IndicesLessons";
-import { TEACH_LESSONS } from "./IndicesTeach";
 import type { Built, Form } from "./IndicesCore";
 import {
   genPowerL1, genRootL1, genZero, genNegative, genReverse, genUnitFraction, genGeneralFraction, genNegativeFraction,
@@ -765,7 +764,7 @@ const generateQuestion = (
 
 applyAbout(TOOL_CONFIG, ABOUT);
 
-export const __test = { TOOL_CONFIG, generateQuestion, depthItems: DEPTH_ITEMS, lessons: LESSONS, teachLessons: TEACH_LESSONS };
+export const __test = { TOOL_CONFIG, generateQuestion, depthItems: DEPTH_ITEMS, lessons: LESSONS };
 
 export default function App() {
   return (
@@ -773,7 +772,6 @@ export default function App() {
       config={TOOL_CONFIG}
       generateQuestion={generateQuestion}
       depthItems={DEPTH_ITEMS}
-      teachingLessons={TEACH_LESSONS}
       lessons={LESSONS as ToolLesson[]}
       defaults={{ numColumns: 3, maxColumns: 3 }}
     />

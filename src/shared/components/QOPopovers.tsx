@@ -1,5 +1,6 @@
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, SlidersHorizontal } from "lucide-react";
+import { useRestyle } from "../useRestyle";
 import type { ToolEntry, DifficultyLevel, QOTab } from "../types";
 import { LV_LABELS, LV_HEADER_COLORS } from "../colors";
 import { normalizeMultiSelect, unmetRequires } from "../helpers";
@@ -23,15 +24,20 @@ export const usePopover = () => {
   return { open, setOpen, ref };
 };
 
-const PopoverButton = ({ open, onClick }: { open: boolean; onClick: () => void }) => (
-  <button
-    onClick={onClick}
-    className={`qo-pill px-4 py-2 whitespace-nowrap rounded-xl border font-semibold text-base transition-colors flex items-center gap-2 ${open ? "bg-blue-900 border-blue-900 text-white" : "bg-white border-slate-200 text-slate-600 hover:border-blue-900 hover:text-blue-900"}`}
-  >
-    Question Options{" "}
-    <ChevronDown size={18} style={{ transition: "transform 0.2s", transform: open ? "rotate(180deg)" : "rotate(0)" }} />
-  </button>
-);
+const PopoverButton = ({ open, onClick }: { open: boolean; onClick: () => void }) => {
+  const restyle = useRestyle();
+  // the restyle matches the Decision tools: a settings (sliders) icon, then the label, then the drop-down arrow
+  return (
+    <button
+      onClick={onClick}
+      className={`qo-pill px-4 py-2 whitespace-nowrap rounded-xl border font-semibold text-base transition-colors flex items-center gap-2 ${open ? "bg-blue-900 border-blue-900 text-white" : "bg-white border-slate-200 text-slate-600 hover:border-blue-900 hover:text-blue-900"}`}
+    >
+      {restyle && <SlidersHorizontal size={18} />}
+      Question Options{" "}
+      <ChevronDown size={18} style={{ transition: "transform 0.2s", transform: open ? "rotate(180deg)" : "rotate(0)" }} />
+    </button>
+  );
+};
 
 export const TogglePill = ({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) => (
   <label className="flex items-center gap-3 cursor-pointer py-1">

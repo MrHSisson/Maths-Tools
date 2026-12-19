@@ -1,10 +1,10 @@
 import { Suspense, lazy, useState, useEffect, useRef, useMemo, type ReactNode } from "react";
 import { useDevMode } from "../devMode";
-import { RefreshCw, Eye, Home, Menu, X, ChevronLeft, MoreHorizontal } from "lucide-react";
-import { SubToolMenu } from "./components/SubToolMenu";
+import { RefreshCw, Eye, Home, Menu, X, ChevronLeft, MoreHorizontal, ListOrdered, Info } from "lucide-react";
 import { homeTarget } from "./homeTarget";
 import type { DifficultyLevel, AnyQuestion, WorkingStep, ToolConfig, InfoSection, PrintMode, QOSnapshot, ToolShellDefaults } from "./types";
-import { PAGE_BG, getQuestionBg, getStepBg } from "./colors";
+import { SubToolMenu } from "./components/SubToolMenu";
+import { PAGE_BG, LV_LABELS, getQuestionBg, getStepBg } from "./colors";
 import { commonPrompt, withoutPrompt } from "./prompts";
 import { normalizeMultiSelect, resolveMultiSelectValues, makeUniqueQ } from "./helpers";
 import { loadKaTeX } from "./katex";
@@ -23,16 +23,17 @@ import { shouldAutoOpenAbout, markAboutSeen } from "./about";
 import { MenuDropdown } from "./components/MenuDropdown";
 import { decksForPath } from "../decks/store";
 import { useSyncedDecks } from "../decks/useSyncedDecks";
-import { type ToolLesson, type TeachHandoff } from "./lessons";
+import { type ToolLesson } from "./lessons";
 import type { PrintContext } from "./printDiagram";
 import { WorksheetBuilder } from "./WorksheetBuilder";
 import { LESSON_CHROME_REM } from "./slideSize";
-import { TeachingDeck, SlideDeck, type TeachingSlide, type TeachLesson } from "./TeachingDeck";
+import { SlideDeck } from "./TeachingDeck";
 import { DepthMode } from "./components/DepthMode";
 import { depthOnTool, type DepthItem, type DepthOptionInfo } from "./depth";
 import { SkillOverlay } from "./skills";
 import { useQuestionKeeper } from "./questionKeeper";
 import { useRecentQuestions, questionFingerprint } from "./recentQuestions";
+import { FitBox } from "./components/FitBox";
 import { PinButton } from "./components/PinButton";
 import { useLayoutMode, usePhoneDevice } from "./layoutMode";
 import { LessonsPage } from "./components/LessonsPage";
@@ -108,11 +109,6 @@ export interface ToolShellProps {
   /** Optional extra burger-menu items (e.g. "Print blank number lines"). `onClick` runs on a genuine click, so it may open a print window. */
   /** Ready-made A4 sheets (blank number lines, place value tables…) listed under "Printables" in the burger menu. */
   printables?: Printable[];
-  /** Optional curated teaching slides. When provided, a "Teach" mode is shown
-   *  that runs the slides as a PowerPoint-style deck (see TeachingDeck). */
-  teachingSlides?: TeachingSlide[];
-  /** Optional. Teach lessons (one per sub-tool topic) in place of the category deck: the Teach menu lists the lessons on the current tab. */
-  teachingLessons?: TeachLesson[];
   /** Optional curated Depth questions (diagnose / explain / extend). When provided, a "Depth" mode
    *  appears (behind Developing-tools mode while piloting). See src/shared/depth.ts. */
   depthItems?: DepthItem[];
@@ -168,7 +164,7 @@ function StatusBarTint({ barId }: { barId: string }) {
   return null;
 }
 
-export const ToolShellCore = ({ config, infoSections, generateQuestion, generateUniqueQ: generateUniqueQProp, defaults = {}, stepRenderer, stepVisualRenderer, stepVisualKeepsWorking, stepVisualPlacement, questionRenderer, answerRenderer, reformatQuestion, customPrintHandler, printables, teachingSlides, teachingLessons, depthItems, workingScaffold, lessonControls, onHandoff }: ToolShellProps & { lessonControls?: LessonControls; onHandoff?: (to: TeachHandoff) => void }) => {
+export const ToolShellCore = ({ config, infoSections, generateQuestion, generateUniqueQ: generateUniqueQProp, defaults = {}, stepRenderer, stepVisualRenderer, stepVisualKeepsWorking, stepVisualPlacement, questionRenderer, answerRenderer, reformatQuestion, customPrintHandler, printables, depthItems, workingScaffold, lessonControls }: ToolShellProps & { lessonControls?: LessonControls }) => {
   const generateUniqueQ = generateUniqueQProp ?? makeUniqueQ(generateQuestion);
   const toolKeys = Object.keys(config.tools);
   // Seeds a smaller default question font size on a narrow viewport (the
@@ -188,8 +184,8 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const [wbInit] = useState<WBPersist | null>(() => loadWbPersist(wbStorageKey));
 
   const [currentTool, setCurrentTool] = useState<string>(urlInit.tool);
-  const [mode, setMode] = useState<"whiteboard" | "single" | "worksheet" | "teach" | "depth">(urlInit.mode);
-  // Teach decks, lessons and the skill drill-downs are not live: they sit behind Developing-tools mode, like a tool that is not live.
+  const [mode, setMode] = useState<"whiteboard" | "single" | "worksheet" | "depth">(urlInit.mode);
+  // Lessons and the skill drill-downs are not live: they sit behind Developing-tools mode, like a tool that is not live.
   const devMode = useDevMode();
   const restyle = devMode;   // the ToolShell restyle (and its own phone layout) is on while Developing-tools mode is on
   useEffect(() => {
@@ -197,7 +193,6 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
     document.documentElement.classList.add("restyle");
     return () => document.documentElement.classList.remove("restyle");
   }, [restyle]);
-  const showTeach = !!(devMode && ((teachingSlides && teachingSlides.length) || (teachingLessons && teachingLessons.length)));
   // Depth (curated diagnose / explain / extend questions) is live for any tool that passes `depthItems`.
   const [depthItemId, setDepthItemId] = useState<string | null>(urlInit.item);
   const toolDepthItems = useMemo(
@@ -205,14 +200,14 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
     [depthItems, currentTool],
   );
   const showDepth = toolDepthItems.length > 0;
-  // A lesson's Depth step plays inside the deck surface (same size and chrome as a Teach deck), not the Depth tab.
+  // A lesson's Depth step plays inside the deck surface (same size and chrome as a slide deck), not the Depth tab.
   const lessonDepthItem = (() => {
     const a = lessonControls?.active;
     const st = a && a.index !== null ? a.lesson.steps[a.index] : undefined;
     return st?.kind === "depth" && st.item ? (depthItems ?? []).find((i) => i.id === st.item) : undefined;
   })();
   // a lesson step's deck / Depth slide: the page drops its title, tabs and padding so the slide can be bigger
-  const inLessonDeck = !!lessonControls?.active && (mode === "teach" || (mode === "depth" && !!lessonDepthItem));
+  const inLessonDeck = !!lessonControls?.active && (mode === "depth" && !!lessonDepthItem);
   const hideFontControls = defaults.hideFontControls ?? false;
   // Step-by-Step is the cascading ("stacked") layout for every tool; "single" (one card replaced per press) is opt-in.
   const workedExampleLayout = defaults.workedExampleLayout ?? "stacked";
@@ -383,7 +378,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const arrivalSearch = useRef(typeof window === "undefined" ? "" : window.location.search);
   useEffect(() => {
     const path = window.location.pathname;
-    if (shouldAutoOpenAbout(path, arrivalSearch.current) && !(restyle && Object.keys(config.tools).length > 1 && narrowRef.current)) { markAboutSeen(path); setIsInfoOpen(true); }
+    if (shouldAutoOpenAbout(path, arrivalSearch.current) && !(restyle && Object.keys(config.tools).length > 1 && (narrowRef.current || !/[?&](mode|tool|level)=/.test(arrivalSearch.current)))) { markAboutSeen(path); setIsInfoOpen(true); }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: About opens once, on arrival, so the mode and tool count are read as they were then
   const infoModal = isInfoOpen ? <InfoModal infoSections={infoSections ?? []} title={config.pageTitle} config={config} current={currentTool} openAt={aboutAt} onClose={() => { setIsInfoOpen(false); setAboutAt(undefined); }} /> : null;
   const [lessonsOpen, setLessonsOpen] = useState(false);
@@ -394,7 +389,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   // ── Narrow-viewport layout ─────────────────────────────────────────────────
   // Below NARROW_BREAKPOINT, ToolShell swaps its desktop chrome for a compact
   // single-column layout limited to Worked Example + a light Worksheet list
-  // (no Whiteboard/Teach — see renderNarrowShell near the end of this file).
+  // (no Whiteboard — see renderNarrowShell near the end of this file).
   // Driven purely by viewport width, not a URL/user toggle, so shrinking a
   // desktop window narrow enough previews it too.
   // The three screen sizes (src/shared/layoutMode.ts): a phone and a tablet both use this narrow, touch-first flow (click-through start,
@@ -403,11 +398,13 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const isPhone = layout.phone;
   const isNarrow = !layout.laptop;
   narrowRef.current = isNarrow;
-  // Whiteboard and Teach have no narrow layout — coerce a stale mode=whiteboard
+  // Whiteboard has no narrow layout — coerce a stale mode=whiteboard
   // link (or a desktop session shrunk mid-Whiteboard) back to Worked Example.
-  useEffect(() => { if (isPhone && (mode === "whiteboard" || mode === "teach")) setMode("single"); }, [isPhone, mode]);
+  useEffect(() => { if (isPhone && (mode === "whiteboard")) setMode("single"); }, [isPhone, mode]);
   const [narrowDrawerOpen, setNarrowDrawerOpen] = useState(false);
   // Phone: a click-through start (topic → mode) before the tool itself; a shared link that already names a setup skips it.
+  // the restyled laptop opens a tool with sub-tools on a Topics page that lists them (as the Decision tools do); a link that names a tool, mode or level goes straight in
+  const [topicsOpen, setTopicsOpen] = useState(() => toolKeys.length > 1 && typeof window !== "undefined" && !/[?&](mode|tool|level)=/.test(window.location.search));
   const [narrowStarted, setNarrowStarted] = useState(() => typeof window !== "undefined" && /[?&](mode|tool|level)=/.test(window.location.search));
   const [launchStep, setLaunchStep] = useState<"topic" | "mode">(() => (Object.keys(config.tools).length > 1 ? "topic" : "mode"));
   // Phone Back: the start screens (topic → mode → tool) are React state, so the phone's Back swipe would skip
@@ -492,8 +489,6 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const splitContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { loadKaTeX(); }, []);
-  // If Teach isn't available (dev mode off, or a stale mode=teach link), fall back.
-  useEffect(() => { if (mode === "teach" && !showTeach) setMode("whiteboard"); }, [mode, showTeach]);
   useEffect(() => { if (mode === "depth" && !showDepth) setMode(isNarrow ? "single" : "whiteboard"); }, [mode, showDepth, isNarrow]);
 
   useEffect(() => {
@@ -725,7 +720,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
     { id: currentQuestion.key, label: keptLabel(currentQuestion), state: { q: currentQuestion, tool: currentTool, level: difficulty, vars: getVariableValues(), ms: toolMultiSelect[currentTool] ?? {}, dd: getDropdownValue() } },
     (k) => {
       restoredQ.current = k.q;
-      if (mode === "worksheet" || mode === "teach" || mode === "depth") setMode(isNarrow ? "single" : "whiteboard");
+      if (mode === "worksheet" || mode === "depth") setMode(isNarrow ? "single" : "whiteboard");
       setCurrentTool(k.tool);
       setDifficulty(k.level);
       setToolVariables(p => ({ ...p, [k.tool]: { ...(p[k.tool] ?? {}), [k.level]: k.vars } }));
@@ -815,41 +810,45 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
     </label>
   );
 
+  const wsControlProps = {
+    advancedToggle, config, defaults, currentTool, customPrintHandler, getInstruction, qoEl, showLevelToggle, toolLevels, availableLevels, difficulty, diffToggle, diffLevels, isDifferentiated, toggleDiffLevel, toggleDiffMode, diffSameSize, setDiffSameSize, diffColorLevels, setDiffColorLevels, numQuestions, setNumQuestions, effCols, maxCols, colCap, setNumColumns, wsSettingsOpen, setWsSettingsOpen, worksheetLayout, setWorksheetLayout, worksheetBorders, setWorksheetBorders, condensedWording, setCondensedWording, sharedPrompt, hideRepeatedText, setHideRepeatedText, hasSmartProgressor, smartProgressorEnabled, setSmartProgressorEnabled, worksheet, worksheetWrapRef, handleGenerateWorksheet, showWorksheetAnswers, setShowWorksheetAnswers, printMode, setPrintMode,
+  };
   const renderControlBar = () => {
     if (mode === "worksheet") {
       // Standard mode only — advanced mode renders via the WorksheetBuilder header slot.
       return (
-        screen("Worksheet controls", <WorksheetControls
-          advancedToggle={advancedToggle} config={config} defaults={defaults} currentTool={currentTool} customPrintHandler={customPrintHandler}
-          getInstruction={getInstruction} qoEl={qoEl}
-          showLevelToggle={showLevelToggle} toolLevels={toolLevels} availableLevels={availableLevels} difficulty={difficulty}
-          diffToggle={diffToggle} diffLevels={diffLevels} isDifferentiated={isDifferentiated} toggleDiffLevel={toggleDiffLevel} toggleDiffMode={toggleDiffMode}
-          diffSameSize={diffSameSize} setDiffSameSize={setDiffSameSize} diffColorLevels={diffColorLevels} setDiffColorLevels={setDiffColorLevels}
-          numQuestions={numQuestions} setNumQuestions={setNumQuestions} effCols={effCols} maxCols={maxCols} colCap={colCap} setNumColumns={setNumColumns}
-          wsSettingsOpen={wsSettingsOpen} setWsSettingsOpen={setWsSettingsOpen}
-          worksheetLayout={worksheetLayout} setWorksheetLayout={setWorksheetLayout} worksheetBorders={worksheetBorders} setWorksheetBorders={setWorksheetBorders}
-          condensedWording={condensedWording} setCondensedWording={setCondensedWording}
-          sharedPrompt={sharedPrompt} hideRepeatedText={hideRepeatedText} setHideRepeatedText={setHideRepeatedText}
-          hasSmartProgressor={hasSmartProgressor} smartProgressorEnabled={smartProgressorEnabled} setSmartProgressorEnabled={setSmartProgressorEnabled}
-          worksheet={worksheet} worksheetWrapRef={worksheetWrapRef} handleGenerateWorksheet={handleGenerateWorksheet}
-          showWorksheetAnswers={showWorksheetAnswers} setShowWorksheetAnswers={setShowWorksheetAnswers} printMode={printMode} setPrintMode={setPrintMode}
-        />)
+        screen("Worksheet controls", <WorksheetControls {...wsControlProps} />)
       );
     }
 
+    const answerOn = mode === "whiteboard" ? showWhiteboardAnswer : showAnswer;
+    const toggleAnswer = () => (mode === "whiteboard" ? setShowWhiteboardAnswer(!showWhiteboardAnswer) : setShowAnswer(!showAnswer));
+    if (restyle) {
+      // the level, pin and Question Options are in the control bar card above (topRow); the actions float at the bottom corners, as in the Studio and Decision tools:
+      // "Show the working" bottom left, "New question" bottom right. The shell has one switch for the working and the answer, so there is one button for it.
+      return (
+        <>
+          <div className="fixed bottom-4 left-4 z-20 [&_button]:whitespace-nowrap">
+            <button onClick={toggleAnswer} aria-pressed={answerOn} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-lg shadow-indigo-200 hover:bg-indigo-700"><ListOrdered size={16} /> {answerOn ? "Hide the working" : "Show the working"}</button>
+          </div>
+          <div className="fixed bottom-4 right-4 z-20 [&_button]:whitespace-nowrap">
+            <button onClick={handleNewQuestion} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-xl shadow-indigo-300/60 transition hover:bg-indigo-700"><RefreshCw size={16} /> New question</button>
+          </div>
+        </>
+      );
+    }
     return (
-      <div className={restyle ? "px-5 py-3" : "px-5 py-4 rounded-2xl border border-slate-200"} style={restyle ? undefined : { backgroundColor: qBg }}>
+      <div className="px-5 py-4 rounded-2xl border border-slate-200" style={{ backgroundColor: qBg }}>
         <div className="flex flex-wrap items-center justify-between gap-x-2 xl:gap-x-4 gap-y-3 [&_button]:whitespace-nowrap">
           {showLevelToggle && <div className="flex items-center gap-1.5"><DifficultyToggle value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />{levelInfoBtn}</div>}
           {qoEl()}
           <div className="flex gap-2 xl:gap-3 items-center">
             <PinButton keeper={keeperOn} />
-            <button onClick={handleNewQuestion} className={`px-4 xl:px-6 py-2 font-semibold text-base flex items-center gap-2 ${restyle ? "bg-white text-slate-700 rounded-full ring-1 ring-slate-300 shadow-sm hover:bg-slate-50" : "bg-blue-900 text-white rounded-xl hover:bg-blue-800"}`}>
+            <button onClick={handleNewQuestion} className="px-4 xl:px-6 py-2 font-semibold text-base flex items-center gap-2 bg-blue-900 text-white rounded-xl hover:bg-blue-800">
               <RefreshCw size={18} /> New Question
             </button>
-            <button onClick={() => mode === "whiteboard" ? setShowWhiteboardAnswer(!showWhiteboardAnswer) : setShowAnswer(!showAnswer)}
-              className="px-4 xl:px-6 py-2 bg-blue-900 text-white rounded-xl font-semibold text-base hover:bg-blue-800 flex items-center gap-2">
-              <Eye size={18} /> {(mode === "whiteboard" ? showWhiteboardAnswer : showAnswer) ? "Hide Answer" : "Show Answer"}
+            <button onClick={toggleAnswer} className="px-4 xl:px-6 py-2 bg-blue-900 text-white rounded-xl font-semibold text-base hover:bg-blue-800 flex items-center gap-2">
+              <Eye size={18} /> {answerOn ? "Hide Answer" : "Show Answer"}
             </button>
           </div>
         </div>
@@ -947,7 +946,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   );
 
   // Narrow layout: Worked Example + a light, in-app Worksheet list — no
-  // Whiteboard/Teach, no differentiated builder, no print-oriented grid.
+  // Whiteboard, no differentiated builder, no print-oriented grid.
   // Built entirely from state/handlers already defined above, so it works for
   // every tool with zero per-tool code (diagram tools' questionRenderer /
   // answerRenderer overrides are respected exactly as in the desktop paths).
@@ -965,7 +964,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
     />, currentQuestion.key)
   );
 
-  // a tablet starts on the touch start screens like a phone; once it has chosen Whiteboard (or Teach) it uses the big-screen page for that mode
+  // a tablet starts on the touch start screens like a phone; once it has chosen Whiteboard it uses the big-screen page for that mode
   const faultNote = generationFault && (
     <div role="alert" className="fixed inset-x-3 top-3 z-[300] mx-auto flex max-w-xl items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-slate-800 shadow-lift">
       <span className="min-w-0 flex-1 break-words"><b className="font-semibold">That did not work.</b> Your question is unchanged. <span className="font-mono text-xs text-slate-500">{generationFault}</span></span>
@@ -976,32 +975,72 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   if (isNarrow) return <>{faultNote}{renderNarrowShell()}</>;
 
   if (restyle) {
-  // the one slim row at the top of the stage: Home and the title, the question type (a dropdown), the mode, the menu. No bar above it.
-  const topRow = (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-      <div className="flex min-w-0 items-center gap-2">
-        <button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} title={home.hub ? `Back to ${home.label}` : "Home"}
+  const homeBtn = (
+<button onClick={() => { window.location.href = home.href; }} aria-label={home.hub ? `Back to ${home.label}` : "Home"} title={home.hub ? `Back to ${home.label}` : "Home"}
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-200/70 hover:text-slate-900">
           {home.hub ? <ChevronLeft size={18} /> : <Home size={16} />}
         </button>
-        <h1 className="truncate text-base font-semibold tracking-tight text-slate-900">{config.pageTitle}</h1>
-        {toolKeys.length > 1 && mode !== "teach" && (
-          <div className="ml-1"><SubToolMenu items={toolKeys.map(k => ({ key: k, name: config.tools[k].name, purpose: config.tools[k].purpose }))} current={currentTool} onPick={selectTool} /></div>
-        )}
+  );
+  const modeKeys = [...(["whiteboard", "single", "worksheet"] as const), ...(showDepth ? (["depth"] as const) : [])];
+  const modeName = (m: string) => (m === "whiteboard" ? "Whiteboard" : m === "single" ? "Worked Example" : m === "depth" ? "Depth" : "Worksheet");
+  const pickMode = (m: typeof modeKeys[number]) => { setMode(m); setNarrowStarted(true); setPresenterMode(false); setWbFullscreen(false); setWeFullscreen(false); setWsFullscreen(false); };
+  const modeMenu = <SubToolMenu label="View" align="right" narrow items={modeKeys.map(m => ({ key: m, name: modeName(m) }))} current={mode} onPick={k => pickMode(k as typeof modeKeys[number])} />;
+  // the isolated control bar, as on the Decision tools: one card holding the way back (Topics, or Home), the title, the level, the pin, Question Options, the view and the menu.
+  // The question sits in its own card below it, so nothing in the bar can squeeze the question.
+  const onTopics = topicsOpen && toolKeys.length > 1 && !inLessonDeck;
+  const hasSubs = toolKeys.length > 1;
+  const showQuestionControls = !onTopics && (mode === "whiteboard" || mode === "single");
+  // every mode keeps its own controls in this one bar: the level and Question Options for the question pages and Depth, the worksheet's own pair (levels that can be several, Differentiated) for a standard Worksheet
+  const barLevels = !onTopics && (mode === "whiteboard" || mode === "single" || mode === "depth");
+  const wsLevelPills = showLevelToggle && (
+    <div className="flex items-center gap-1.5">
+      <div className="flex h-10 items-center gap-0.5 rounded-full bg-slate-100 p-0.5 ring-1 ring-slate-200">
+        {toolLevels.map(val => {
+          const active = diffToggle ? diffLevels.includes(val) : difficulty === val;
+          return <button key={val} onClick={() => toggleDiffLevel(val)} aria-pressed={active} className={`h-full rounded-full px-4 text-sm font-semibold transition-colors ${active ? "bg-indigo-600 text-white shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>{LV_LABELS[val]}</button>;
+        })}
       </div>
-      <div role="tablist" aria-label="Mode" className="mx-auto inline-flex rounded-full bg-slate-300/50 p-1 ring-1 ring-slate-300">
-        {([...(["whiteboard", "single", "worksheet"] as const), ...(showTeach && teachingSlides && teachingSlides.length ? (["teach"] as const) : []), ...(showDepth ? (["depth"] as const) : [])] as const)
-          .map(m => {
-            const label = m === "whiteboard" ? "Whiteboard" : m === "single" ? "Worked Example" : m === "teach" ? "Teach" : m === "depth" ? "Depth" : "Worksheet";
-            return (
-              <button key={m} role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setNarrowStarted(true); setPresenterMode(false); setWbFullscreen(false); setWeFullscreen(false); setWsFullscreen(false); }}
-                className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${mode === m ? "bg-white text-indigo-700 shadow-sm ring-1 ring-slate-200" : "text-slate-700 hover:text-slate-900"}`}>
-                {label}
-              </button>
-            );
-          })}
+      {levelInfoBtn}
+    </div>
+  );
+  const topRow = onTopics ? (
+    <div className="flex items-center gap-3">
+      {homeBtn}
+      <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{config.pageTitle}</h1>
+    </div>
+  ) : (
+    <div className="flex items-center gap-x-7 rounded-2xl border border-slate-300 bg-white px-7 py-4 shadow-card [&_.qo-pill]:h-10 [&_.qo-pill]:py-0 [&_[data-saved-split]>button]:h-10 [&_button]:whitespace-nowrap">
+      {hasSubs && !onTopics
+        ? <button onClick={() => setTopicsOpen(true)} className="shrink-0 text-sm font-medium text-slate-500 hover:text-slate-800">‹ Topics</button>
+        : homeBtn}
+      <div className="min-w-0 shrink">
+        {hasSubs && !onTopics && <div className="truncate text-[11px] font-semibold uppercase tracking-wider text-slate-400">{config.pageTitle}</div>}
+        <h1 className="truncate text-lg font-semibold tracking-tight text-slate-900">{hasSubs && !onTopics ? config.tools[currentTool].name : config.pageTitle}</h1>
       </div>
-      {renderMenu(false, true)}
+      {barLevels && (
+        <div className="flex min-w-0 items-center gap-5">
+          {showLevelToggle && <div className="flex items-center gap-1.5"><DifficultyToggle compact value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />{levelInfoBtn}</div>}
+          {(mode !== "depth" || Object.keys(depthOptionInfo).length > 0) && qoEl()}
+        </div>
+      )}
+      <div className="ml-auto flex shrink-0 items-center gap-5">
+        {!onTopics && modeMenu}
+        {showQuestionControls && <PinButton keeper={keeperOn} studio />}
+        {renderMenu(false, true)}
+      </div>
+    </div>
+  );
+  const topicsPage = (
+    <div>
+      <p className="mb-4 text-sm text-slate-500">Choose a topic to practise.</p>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {toolKeys.map(k => (
+          <div key={k} className="relative rounded-2xl border border-slate-300 bg-white shadow-card transition hover:shadow-lift">
+            <button onClick={() => { selectTool(k); setTopicsOpen(false); }} className="block w-full rounded-2xl p-5 pr-14 text-left text-lg font-semibold text-slate-900">{config.tools[k].name}</button>
+            <button onClick={() => { setAboutAt(k); setIsInfoOpen(true); }} title={`About ${config.tools[k].name}`} aria-label={`About ${config.tools[k].name}`} className="absolute right-3 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-800"><Info size={18} /></button>
+          </div>
+        ))}
+      </div>
     </div>
   );
   return (
@@ -1010,9 +1049,10 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
       {inLessonDeck && renderNavBar(false)}
       {infoModal}{levelInfoDialog}
       {openSkillId && <SkillOverlay skillId={openSkillId} onClose={() => setOpenSkillId(null)} />}
-      <div className={`${inLessonDeck ? "min-h-screen px-8 pt-3 pb-4" : "min-h-screen px-8 pt-5 pb-8"} bg-gradient-to-b from-slate-100 to-slate-200`}>
-        <div className={inLessonDeck ? "mx-auto" : "max-w-6xl mx-auto"}>
-          {!inLessonDeck && <div className="mb-3">{topRow}</div>}
+      <div className={`${inLessonDeck ? "min-h-screen px-8 pt-3 pb-4" : "min-h-screen px-8 pt-6 pb-24"} bg-gradient-to-b from-slate-100 to-slate-200`}>
+        <div className={inLessonDeck ? "mx-auto" : "max-w-[1500px] mx-auto"}>
+          {!inLessonDeck && <div className="mb-4">{topRow}</div>}
+          {onTopics ? topicsPage : <>
 
           {mode === "worksheet" && (
             worksheetMode === "advanced"
@@ -1026,12 +1066,18 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
                   headerSlot={advancedToggle}
                 />)
               : <>
-                  {renderControlBar()}
-                  <div ref={worksheetWrapRef}>{renderWorksheet()}</div>
+                  {screen("Worksheet actions", <WorksheetControls {...wsControlProps} part="actions" />)}
+                  {/* the worksheet's own controls: a bar of their own under the page bar, not squeezed into it */}
+                  <div className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-slate-300 bg-white px-7 py-3 shadow-card [&_.qo-pill]:h-10 [&_.qo-pill]:py-0 [&_button]:whitespace-nowrap">
+                    {wsLevelPills}
+                    {qoEl(isDifferentiated)}
+                    {showLevelToggle && <button onClick={toggleDiffMode} disabled={availableLevels.length < 2} aria-pressed={diffToggle} className={`h-10 rounded-full px-4 text-sm font-semibold ring-1 transition-colors disabled:opacity-40 ${diffToggle ? "bg-indigo-600 text-white ring-indigo-600" : "bg-white text-slate-700 ring-slate-300 hover:bg-slate-50"}`}>Differentiated</button>}
+                    <div className="ml-auto">{screen("Worksheet settings", <WorksheetControls {...wsControlProps} part="settings" />)}</div>
+                  </div>
+                  <div className="flex flex-col" style={{ height: "max(420px, calc(100dvh - 19.5rem))" }}>
+                    <FitBox anchor="top"><div ref={worksheetWrapRef}>{renderWorksheet()}</div></FitBox>
+                  </div>
                 </>
-          )}
-          {mode === "teach" && showTeach && (
-            screen("Teach deck", <TeachingDeck slides={teachingSlides} lessons={teachingLessons} tool={currentTool} onHandoff={onHandoff} initialLesson={new URLSearchParams(window.location.search).get("deck") ?? undefined} onFinish={lessonControls?.active ? () => lessonControls.go(1) : undefined} onBack={lessonControls?.active ? lessonControls.overview : undefined} />)
           )}
           {mode === "depth" && lessonDepthItem && lessonControls?.active && (
             <div>
@@ -1041,25 +1087,19 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
           )}
           {mode === "depth" && showDepth && !lessonDepthItem && (
             <div className="flex flex-col gap-6">
-              <div className="rounded-2xl border border-slate-200 shadow-card bg-white p-4 flex flex-wrap items-center justify-center gap-4">
-                <div className="flex items-center gap-1.5"><DifficultyToggle value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />{levelInfoBtn}</div>
-                {/* the same Question Options as every other mode: they decide which Depth questions are possible */}
-                {Object.keys(depthOptionInfo).length > 0 && qoEl()}
-              </div>
               {screen("Depth", <DepthMode onEditInDeck={devMode && !phoneDevice ? setDepthSend : undefined} items={toolDepthItems} level={difficulty} onLevelChange={l => setDifficultyGuarded(l)} itemId={depthItemId} onItemChange={setDepthItemId} optionInfo={depthOptionInfo} activeOptions={depthActiveOptions} />)}
             </div>
           )}
-          {mode !== "worksheet" && mode !== "teach" && mode !== "depth" && (
-            <div className="rounded-3xl bg-white shadow-lift ring-1 ring-slate-300 overflow-hidden">
-              <div className="border-b border-slate-200 flex-shrink-0">
-                {renderControlBar()}
-              </div>
-              <div>
+          {mode !== "worksheet" && mode !== "depth" && (
+            <div className="flex flex-col rounded-3xl bg-white shadow-lift ring-1 ring-slate-300 overflow-hidden" style={{ height: "max(480px, calc(100dvh - 14.5rem))" }}>
+              {renderControlBar()}
+              <div className="min-h-0 flex-1 overflow-y-auto">
                 {mode === "whiteboard" && renderWhiteboard()}
                 {mode === "single" && renderWorkedExample()}
               </div>
             </div>
           )}
+          </>}
         </div>
       </div>
     </div>
@@ -1076,7 +1116,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
         <div className={inLessonDeck ? "mx-auto" : "max-w-6xl mx-auto"}>
           {!inLessonDeck && <div>
             <h1 className="text-3xl font-semibold tracking-tight text-center mb-6" style={{ color: "#0f172a" }}>{config.pageTitle}</h1>
-            {toolKeys.length > 1 && mode !== "teach" && (
+            {toolKeys.length > 1 && (
               <>
                 <div className="flex flex-col items-center gap-2.5 mb-6">
                   {(() => {
@@ -1100,9 +1140,9 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
               </>
             )}
             <div className="flex justify-center gap-7 mb-6 border-b border-slate-300">
-              {([...(["whiteboard", "single", "worksheet"] as const), ...(showTeach && teachingSlides && teachingSlides.length ? (["teach"] as const) : []), ...(showDepth ? (["depth"] as const) : [])] as const)
+              {([...(["whiteboard", "single", "worksheet"] as const), ...(showDepth ? (["depth"] as const) : [])] as const)
                 .map(m => {
-                  const label = m === "whiteboard" ? "Whiteboard" : m === "single" ? "Worked Example" : m === "teach" ? "Teach" : m === "depth" ? "Depth" : "Worksheet";
+                  const label = m === "whiteboard" ? "Whiteboard" : m === "single" ? "Worked Example" : m === "depth" ? "Depth" : "Worksheet";
                   return (
                     <button key={m} onClick={() => { setMode(m); setNarrowStarted(true); setPresenterMode(false); setWbFullscreen(false); setWeFullscreen(false); setWsFullscreen(false); }}
                       className={`pb-3 -mb-px text-base font-semibold border-b-2 transition-colors ${mode === m ? "border-blue-900 text-blue-900" : "border-transparent text-slate-600 hover:text-slate-900"}`}>
@@ -1129,9 +1169,6 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
                   <div ref={worksheetWrapRef}>{renderWorksheet()}</div>
                 </>
           )}
-          {mode === "teach" && showTeach && (
-            screen("Teach deck", <TeachingDeck slides={teachingSlides} lessons={teachingLessons} tool={currentTool} onHandoff={onHandoff} initialLesson={new URLSearchParams(window.location.search).get("deck") ?? undefined} onFinish={lessonControls?.active ? () => lessonControls.go(1) : undefined} onBack={lessonControls?.active ? lessonControls.overview : undefined} />)
-          )}
           {mode === "depth" && lessonDepthItem && lessonControls?.active && (
             <div>
               <button onClick={lessonControls.overview} className="mb-3 inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-slate-900">← Lesson</button>
@@ -1148,7 +1185,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
               {screen("Depth", <DepthMode onEditInDeck={devMode && !phoneDevice ? setDepthSend : undefined} items={toolDepthItems} level={difficulty} onLevelChange={l => setDifficultyGuarded(l)} itemId={depthItemId} onItemChange={setDepthItemId} optionInfo={depthOptionInfo} activeOptions={depthActiveOptions} />)}
             </div>
           )}
-          {mode !== "worksheet" && mode !== "teach" && mode !== "depth" && (
+          {mode !== "worksheet" && mode !== "depth" && (
             <div className="flex flex-col gap-6">
               <div className="rounded-2xl border border-slate-300 shadow-card flex-shrink-0">
                 {renderControlBar()}

@@ -22,3 +22,4 @@ Let a teacher keep an exact question, revisit it and print it with questions fro
 
 ## For agents
 Use printables.ts and printableLibrary.ts for sheets. Check seed replay and the saved question fingerprint when changing a generator.
+Track open print jobs and real-printer checks in Actions on this playbook’s Project Plan card.

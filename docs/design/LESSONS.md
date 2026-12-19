@@ -8,10 +8,9 @@ in `docs/GLOSSARY.md` §5c–6; the Indices design record is `specs/decks/indice
 ## 1. What a lesson is
 
 A lesson is the teacher's **sequence**, in the order a class meets it: **teach → practise → set → extend**. Each stop is one *lesson step*,
-a shareable-link setup (a Teach deck, a Depth item, a Whiteboard / Worked Example, or a Worksheet).
+a shareable-link setup (a Depth item, a Whiteboard / Worked Example, or a Worksheet).
 
-- **Reached from the burger menu only** (Developing-tools mode). There is no "Teach" header tab: a tool with `teachingLessons` has decks
-  that only open through a lesson step (`kind: "teach"`, `deck: "<id>"`). A tool with only `teachingSlides` still gets the Teach tab.
+- **Reached from the burger menu only** (Developing-tools mode). The Teach tab and its decks were removed on 2026-12-18; Depth and the whole-lesson decks replaced them.
 - **A lesson may cross tabs.** A step can name its own `tool`, so one lesson runs Index Laws → Zero & negative powers. (The old "never
   crosses tools" rule is gone.) The lesson's own `tool` is where its overview opens.
 - **Opening a lesson shows the overview** (one card per step); a card opens that step; the step bar's title returns to the overview.
@@ -36,7 +35,9 @@ Rules that came out of it:
   the next lesson feel needed. Depth items stay in the bank; a lesson only references them by id.
 - **Don't keep two lessons that overlap.** When a new lesson absorbed an older one, the old one was removed (its Depth items stay in the bank).
 
-## 3. Teach decks inside a lesson
+## 3. Slide rules (skill slides and Depth in a deck)
+
+> The ToolShell Teach mode is gone (2026-12-18). These rules still hold wherever slides are played: the skill library, Depth cards and the whole-lesson decks.
 
 - **Every slide is the same 16:9 slot** (card, scene and Depth stage alike). Content is laid out at one design width (`FS_DESIGN_W = 760`)
   and scaled to the slot, so type and proportions are identical on every screen. Full screen is the same slide, bigger — on a **light**
@@ -56,8 +57,6 @@ Rules that came out of it:
   as one group — the picture does the "two jobs" idea.
 - **Teach the mechanism the class will reuse.** Power of a power is *write the bracket n times*, then the multiply law adds the indices
   (m + m + … = m × n) — not a memorised "multiply the indices".
-- **Hand off with presets.** The last slide's buttons open a Whiteboard / Worksheet / Depth already set to the level and Question Options just
-  taught. Test the presets (`indicesLessons.test.ts`).
 - **Sizing check.** Look at the real slide at 1280×720: nothing may be clipped, the slide plus the button row must fit under the site header
   (the slot's width budget uses `100vh − 20rem`, `− 6rem` in full screen).
 
@@ -83,7 +82,5 @@ Rules that came out of it:
 
 ## 6. Open questions
 
-- Where the deck (not the lesson) still needs a Teach tab for tools without lessons — and whether decks go fully live (they are
-  Developing-tools gated) once Indices has been taught from.
 - Lessons for Powers & Roots and Common Base (specs/decks/indices.md lessons 1 and 4) are not built.
 - Whether Level 2 coefficient material wants its own Depth bridge at the start of lesson 1's second half.

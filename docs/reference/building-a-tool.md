@@ -11,7 +11,6 @@ The preferred pipeline: the user designs the build conversationally with **Claud
 | Maths tool (question generator) | `docs/design/templates/TOOL_SPEC_TEMPLATE.md` | `specs/<tool-id>.md` |
 | CS tool (J277 revision topic) | `docs/design/templates/CS_TOPIC_SPEC_TEMPLATE.md` | `specs/cs/<topic-id>.md` |
 | Technique (reusable working-step block) | `docs/design/templates/TECHNIQUE_SPEC_TEMPLATE.md` | `specs/techniques/<technique-id>.md` |
-| Teach deck (a tool's Teach-mode slides) | `docs/design/templates/TEACH_DECK_SPEC_TEMPLATE.md` | `specs/decks/<tool-id>.md` |
 | Depth bank (a tool's curated questions) | `docs/design/templates/DEPTH_SPEC_TEMPLATE.md` | `specs/depth/<tool-id>.md` |
 
 The deep maths-tool pedagogy guide (`docs/design/TOOL_DESIGNER_PROMPT.md`) still stands and is usable as claude.ai Project instructions; `docs/design/DESIGN_STUDIO.md` routes the maths branch to it.
@@ -24,7 +23,6 @@ When the user provides a brief (pasted, or already in `specs/`):
    - maths tool → sample questions produce those shapes with matching answers and working;
    - CS tool → cards/exam questions match their answers and **mark schemes**;
    - technique → the worked numeric example matches at each grain;
-   - Teach deck → the slides reproduce the coherent example beat-by-beat;
    - Depth bank → `depth.test.ts` passes and the bank's numbers match the brief's acceptance reference.
 4. Take the "About this tool" words (`<Tool>.about.ts`: the tool's purpose, each sub-tool's purpose and one plain line per level) from the brief's info section.
 5. After it builds clean and tests pass, change the brief's status line to `**Status:** implemented` in the same commit.

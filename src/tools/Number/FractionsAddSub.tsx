@@ -1,7 +1,6 @@
 import {
   ToolShell,
   type ToolConfig, type DifficultyLevel, type AnyQuestion, type WorkingStep, type QOSnapshot,
-  type TeachingSlide,
   randInt, mStep, pickActive,
   extras,
 } from "../../shared";
@@ -435,59 +434,6 @@ const reformatQuestion = (q: AnyQuestion, qo: QOSnapshot): AnyQuestion | null =>
   return { ...q, answer, answerLatex, working } as unknown as AnyQuestion;
 };
 
-// ── Teaching slides ────────────────────────────────────────────────────────────
-// Hand-authored, misconception-driven examples that cover the teaching part of a
-// lesson (before moving to Whiteboard / Worksheet). The Concepts sequence below
-// runs I do → We do → You do on equivalent fractions by splitting. The True or
-// False and Spot the Mistake categories are yet to be built (they show as
-// "Coming soon" in the Teach menu until slides with those categories exist).
-
-const TEACHING_SLIDES: TeachingSlide[] = [
-  {
-    // I DO — demonstrate that splitting each piece doesn't change the value.
-    kind: "anim", category: "concept",
-    title: "Equivalent fractions",
-    scene: { type: "split", num: 3, den: 5, factor: 2 },
-    steps: [
-      "Here is $\\dfrac{3}{5}$ — three of five equal pieces shaded.",
-      "Watch: I split the first fifth in half…",
-      "…the second…",
-      "…the third…",
-      "…the fourth…",
-      "…and the fifth. Every piece is now in two.",
-      "Six shaded out of ten — I've multiplied the top and bottom by 2.",
-    ],
-  },
-  {
-    // WE DO — same fraction, split into 3 this time → a different equivalent.
-    kind: "anim", category: "concept",
-    title: "Equivalent fractions",
-    scene: { type: "split", num: 3, den: 5, factor: 3 },
-    steps: [
-      "The same $\\dfrac{3}{5}$. This time, what if we split each piece into 3?",
-      "Split the first fifth into three…",
-      "…the second…",
-      "…the third…",
-      "…the fourth…",
-      "…and the fifth. Each piece is now three.",
-      "Nine shaded out of fifteen — this time the top and bottom are multiplied by 3.",
-    ],
-  },
-  {
-    // YOU DO — students find two equivalents; the four common answers are revealed.
-    kind: "anim", category: "concept",
-    title: "Equivalent fractions",
-    scene: { type: "equivalents", num: 3, den: 5, factors: [2, 3, 4, 5] },
-    steps: [
-      "Your turn — write down two different equivalent fractions before we check.",
-      "Splitting into 2 gives one answer…",
-      "…into 3, another…",
-      "…into 4…",
-      "…into 5. Any two of these are correct — did you find two?",
-    ],
-  },
-];
-
 // ─────────────────────────────────────────────────────────────────────────────
 
 // Exposed for the generator smoke-test suite (src/tests/generators.test.ts).
@@ -501,7 +447,6 @@ export default function App() {
       config={TOOL_CONFIG}
       generateQuestion={generateQuestion}
       reformatQuestion={reformatQuestion}
-      teachingSlides={TEACHING_SLIDES}
       defaults={{ numQuestions: 12, numColumns: 3 }}
     />
   );

@@ -122,16 +122,15 @@ spine of the matching skill. Browse skills at **`/skills`** (Developing-tools mo
 | Term | Means |
 |---|---|
 | **Lesson** | An ordered run of steps (teach → practise → set → extend) listed in a tool's burger menu. Steps may name another sub-tool tab, so a lesson can cross tabs. See `docs/design/LESSONS.md`. |
-| **Lesson step** | One stop in a lesson: a Teach deck (`teach`), a Depth item, or a Whiteboard / Worked Example / Worksheet setup. |
+| **Lesson step** | One stop in a lesson: a Depth item, or a Whiteboard / Worked Example / Worksheet setup. |
 | **Hand-off** | A button on a deck's last slide that opens a pre-set Whiteboard / Worksheet / Depth and moves the lesson to its matching step. |
 | **Depth slide** | The one design for a Depth item (`DepthSlide`): question beat, then answer beat. A deck holds it as a `kind: "depth"` reference, and the tool's Depth section draws the same slide. |
 | **Lesson bar** | The strip under the tool header that shows the lesson, the step, and Back / Next / Finish. |
 
-## 6. Teach decks
+## 6. Decks
 
 | Term | Means |
 |---|---|
-| **Teach deck** | The whole Teach-mode slide sequence for a tool (Developing-tools only; being replaced by the whole-lesson **Deck** in §6a). |
 | **Lesson pitch** | A deck's label for who it is pitched at: **Upper band**, **Middle band** or **Lower band** (`DeckDef.pitch`). Set in the editor's About the deck; shown only in the deck card's (i). | `src/decks/types.ts` |
 | **Deck folder** | How decks are filed and found on the Decks page: a folder (inside another folder, to six levels) in one of two trees: **topics** (Number ... Probability & Statistics, A-Level with Maths and Further Maths, Starters) and **classes** (a year, then its classes such as 9M6). Harry's to control (New folder, rename, move, drag a card); a deck can be in several folders, and decks in none are under **Not filed**. *Not* a Depth deck category (below). | `api/_folders.ts`, `src/components/FolderView.tsx` |
 | **Deck category** | A group of slides within a deck: **Concepts**, **True or False**, **Spot the Mistake** (`concept` / `trueFalse` / `spotMistake`). |
@@ -144,7 +143,7 @@ spine of the matching skill. Browse skills at **`/skills`** (Developing-tools mo
 ---
 
 ### 6a. Decks — whole lessons on their own page
-- **Deck** — one directed lesson that can span tools: an ordered list of slide configs, played at `/decks/<id>` (it is not a Teach deck, which belongs to one tool and is being retired). Reference: `docs/reference/decks.md`.
+- **Deck** — one directed lesson that can span tools: an ordered list of slide configs, played at `/decks/<id>` (the old one-tool Teach deck was removed 2026-12-18). Reference: `docs/reference/decks.md`.
 - **Slide family** — Lesson (structure), Language, Teach, Practice, Depth, Discussion, Retrieval. Each has one accent and one job.
 - **Element** — one thing on a slide's canvas: text, equation, shape, line, image, board, practice question, question grid, Depth item, generator question or book activity.
 - **Generator question / book activity** — a tool's own generator on a slide: one question at a time like the Whiteboard (labelled **General practice**), or a numbered set to copy into books.
@@ -255,6 +254,6 @@ The Studio (`src/shared/studio/`) is the one design for Decision and Mechanics t
 | **step title** | "label", "heading" | the prose on a titled step |
 | **fragment** | "sub-step", "part" | a reveal-piece of ONE line |
 | **technique** | "skill", "step block" | *skill* = the slide drill-down |
-| **skill** | "technique", "deck" | *deck* = a tool's Teach slides |
+| **skill** | "technique", "deck" | *deck* = a whole-lesson Deck |
 | **Question Options / QO** | "settings", "options" | the per-question control popover |
 | **Level 1/2/3** | "grade", "tier" | the difficulty toggle |

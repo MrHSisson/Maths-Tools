@@ -1,10 +1,8 @@
-import { createContext, useContext, useEffect, useLayoutEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useLayoutEffect, useState, useCallback, useRef } from "react";
 import { Maximize, Minimize } from "lucide-react";
-import { loadKaTeX } from "./katex";
-import type { TeachHandoff } from "./lessons";
 import type { DepthItem } from "./depth";
 import { DepthMode } from "./components/DepthMode";
-import { slideSlotWidth, SLIDE_CHROME_REM, LESSON_CHROME_REM } from "./slideSize";
+import { slideSlotWidth, SLIDE_CHROME_REM } from "./slideSize";
 import { useFullscreenFlag } from "./fullscreenFlag";
 import { SfBoxRow, sfDecorFor, type SfDecor } from "./components/SfBoxRow";
 import { classifySf, sfCounts, roundToSf, type SfKind } from "./sigFigs";
@@ -32,7 +30,7 @@ const FS_DESIGN_W = 760;
 const range = (a: number, b: number) => Array.from({ length: Math.max(0, b - a) }, (_, i) => a + i);
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n));
 
-export type TeachCategory = "concept" | "trueFalse" | "spotMistake";
+type TeachCategory = "concept" | "trueFalse" | "spotMistake";
 
 export type TeachBar = { num: number; den: number; label?: string; shade?: boolean };
 
@@ -41,8 +39,7 @@ export type TeachBlock =
   | { t: "math"; s: string }                       // large centred KaTeX
   | { t: "bars"; bars: TeachBar[] }                // stacked static bar models
   | { t: "verdict"; value: boolean }               // True / False
-  | { t: "note"; tone?: "good" | "bad" | "plain"; label?: string; s: string }  // clean bordered note (no emoji)
-  | { t: "handoff"; buttons: { label: string; to: TeachHandoff }[] };           // buttons that move the class to a pre-set Whiteboard / Worksheet / Depth
+  | { t: "note"; tone?: "good" | "bad" | "plain"; label?: string; s: string };  // clean bordered note (no emoji)
 
 // Scenes are grouped into representation families (see "Core representations"
 // in docs/reference/pictures.md): bar model (split, combine, equivalents), number line
@@ -73,16 +70,6 @@ export type TeachScene =
   | { type: "sfRound"; raw: string; sf: number };
 
 /** One lesson of a tool's Teach deck (one per sub-tool topic): an ordered run of slides that ends in a hand-off. */
-export interface TeachLesson {
-  id: string;
-  title: string;
-  /** One line for the lesson card. */
-  summary: string;
-  /** The sub-tool tab this lesson belongs to; it is listed only on that tab. */
-  tool: string;
-  slides: TeachingSlide[];
-}
-
 interface StaticSlide {
   kind?: "static";
   category: TeachCategory;
@@ -116,12 +103,6 @@ const CUT = "#64748b";    // slate-500 — the "split" cut lines (neutral, reads
 const RED = "#dc2626";    // red-600
 const GREEN = "#16a34a";  // green-600
 
-const CATEGORY: { key: TeachCategory; label: string; color: string }[] = [
-  { key: "concept",     label: "Concepts",         color: NAVY },
-  { key: "trueFalse",   label: "True or False",    color: AMBER },
-  { key: "spotMistake", label: "Spot the Mistake", color: RED },
-];
-const catMeta = (k: TeachCategory) => CATEGORY.find((c) => c.key === k)!;
 
 // ── KaTeX + rich text ─────────────────────────────────────────────────────────
 
@@ -891,19 +872,7 @@ function SceneView({ scene, step }: { scene: TeachScene; step: number }) {
 
 // ── Static blocks ─────────────────────────────────────────────────────────────
 
-// Hand-off buttons move the class to a pre-set Whiteboard / Worksheet / Depth. The shell supplies the callback; elsewhere they are inert.
-const HandoffCtx = createContext<((to: TeachHandoff) => void) | null>(null);
-
 function BlockView({ b }: { b: TeachBlock }) {
-  const onHandoff = useContext(HandoffCtx);
-  if (b.t === "handoff") return (
-    <div className="flex flex-wrap justify-center gap-4">
-      {b.buttons.map((btn, i) => (
-        <button key={i} disabled={!onHandoff} onClick={(e) => { e.stopPropagation(); onHandoff?.(btn.to); }}
-          className="px-6 py-3 rounded-xl text-white font-semibold text-xl shadow-card transition-opacity disabled:opacity-40" style={{ background: NAVY }}>{btn.label}</button>
-      ))}
-    </div>
-  );
   if (b.t === "text") return <p className="text-2xl text-gray-700 text-center leading-relaxed"><RichText s={b.s} /></p>;
   if (b.t === "math") return <div className="text-center text-gray-900" style={{ fontSize: "2.2rem" }}><Tex tex={b.s} /></div>;
   if (b.t === "bars") return <div className="flex flex-col gap-3 items-center">{b.bars.map((bar, i) => <Bar key={i} {...bar} />)}</div>;
@@ -1116,107 +1085,6 @@ export function SlideDeck({ slides, color, onEscape, onDone, doneLabel, fill, ch
         <div style={fill ? { height: "100%" } : { height: "calc(100cqw * 0.5625)" }}>{cardEl}</div>
         {!fill && <div className="mt-1">{navRow}</div>}
       </div>
-    </div>
-  );
-}
-
-export function TeachingDeck({ slides, lessons, tool, onHandoff, initialLesson, onFinish, onBack }: {
-  slides?: TeachingSlide[];
-  /** Lessons, one per sub-tool topic; when given they replace the category menu (only those on `tool` are listed). */
-  lessons?: TeachLesson[];
-  tool?: string;
-  onHandoff?: (to: TeachHandoff) => void;
-  /** Open this lesson straight away (a lesson step's link). */
-  initialLesson?: string;
-  /** Called by the last slide's button (a running lesson moves on to its next step). */
-  onFinish?: () => void;
-  /** A lesson step's deck: back to the lesson overview (instead of a deck menu the lesson never shows). */
-  onBack?: () => void;
-}) {
-  const [ready, setReady] = useState(!!w().katex);
-  const [cat, setCat] = useState<TeachCategory | null>(null);
-  const [lessonId, setLessonId] = useState<string | null>(initialLesson ?? null);
-  // a deck opened by a lesson step stays that way: the page's link soon loses its `deck` parameter, which must not bring the deck menu back
-  const [pinned] = useState(initialLesson);
-
-  useEffect(() => {
-    if (!w().katex) loadKaTeX().then(() => setReady(true)).catch(() => setReady(true));
-    else setReady(true);
-  }, []);
-
-  const toMenu = useCallback(() => { setCat(null); setLessonId(null); }, []);
-
-  if (!ready) return <div className="text-center text-gray-400 py-16">Loading…</div>;
-
-  // ── Lesson menu / lesson ──
-  if (lessons?.length) {
-    const here = lessons.filter((l) => !tool || l.tool === tool);
-    const lesson = here.find((l) => l.id === lessonId);
-    if (lesson) {
-      return (
-        <HandoffCtx.Provider value={onHandoff ?? null}>
-          <div className="flex flex-col gap-2">
-            {(!pinned || onBack) && (
-              <div className="relative flex items-center h-9">
-                <button onClick={pinned ? onBack : toMenu} className="absolute left-0 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 font-semibold text-sm hover:border-blue-900 hover:text-blue-900 transition-colors">{pinned ? "← Lesson" : "← Lessons"}</button>
-                <span className="mx-auto text-xs font-semibold uppercase tracking-widest" style={{ color: NAVY }}>{lesson.title}</span>
-              </div>
-            )}
-            <SlideDeck key={lesson.id} slides={lesson.slides} color={NAVY} onEscape={pinned ? undefined : toMenu} onDone={onFinish} doneLabel={onFinish ? "Next step ▸" : undefined} chromeRem={onBack ? LESSON_CHROME_REM : undefined} />
-          </div>
-        </HandoffCtx.Provider>
-      );
-    }
-    if (!here.length) return <div className="text-center text-slate-500 py-16">There is no Teach lesson on this tab yet.</div>;
-    return (
-      <div className="flex flex-col gap-4">
-        {here.map((l) => (
-          <button key={l.id} onClick={() => setLessonId(l.id)}
-            className="bg-white rounded-2xl border border-slate-300 shadow-card p-6 flex items-center justify-between gap-4 text-left transition-all hover:shadow-lift hover:-translate-y-0.5">
-            <span className="min-w-0">
-              <span className="flex items-center gap-3 text-xl font-semibold text-slate-900"><span className="w-2.5 h-2.5 rounded-full" style={{ background: NAVY }} />{l.title}</span>
-              <span className="block text-slate-600 mt-1">{l.summary}</span>
-            </span>
-            <span className="text-xs font-semibold uppercase tracking-wider shrink-0" style={{ color: NAVY }}>{`${l.slides.length} slides`}</span>
-          </button>
-        ))}
-      </div>
-    );
-  }
-
-  const all = slides ?? [];
-
-  // ── Menu ──
-  if (!cat) {
-    return (
-      <div className="flex flex-col gap-4">
-        {CATEGORY.map((c) => {
-          const count = all.filter((s) => s.category === c.key).length;
-          const disabled = count === 0;
-          return (
-            <button key={c.key} disabled={disabled} onClick={() => setCat(c.key)}
-              className={`bg-white rounded-2xl border border-slate-200 shadow-card p-6 flex items-center justify-between text-left transition-all ${disabled ? "opacity-60 cursor-default" : "hover:shadow-lift hover:-translate-y-0.5"}`}
-              >
-              <span className="flex items-center gap-3 text-xl font-semibold" style={{ color: disabled ? "#9ca3af" : "#0f172a" }}><span className="w-2.5 h-2.5 rounded-full" style={{ background: disabled ? "#d1d5db" : c.color }} />{c.label}</span>
-              <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: disabled ? "#9ca3af" : c.color }}>
-                {disabled ? "Coming soon" : `${count} slide${count > 1 ? "s" : ""}`}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    );
-  }
-
-  // ── Deck ── (keyed by category so slide/beat state resets on re-entry)
-  const color = catMeta(cat).color;
-  return (
-    <div className="flex flex-col gap-2">
-      <div className="relative flex items-center h-9">
-        <button onClick={toMenu} className="absolute left-0 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 font-semibold text-sm hover:border-blue-900 hover:text-blue-900 transition-colors">← Menu</button>
-        <span className="mx-auto text-xs font-semibold uppercase tracking-widest" style={{ color }}>{catMeta(cat).label}</span>
-      </div>
-      <SlideDeck key={cat} slides={all.filter((s) => s.category === cat)} color={color} onEscape={toMenu} />
     </div>
   );
 }

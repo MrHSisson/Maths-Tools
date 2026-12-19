@@ -4,7 +4,7 @@ A playbook records how we approach a recurring part of the project. Each active 
 
 ## Current playbooks
 
-- **Developing** · A-Level Further Maths (Decision Maths and Further Mechanics), Depth, Lesson decks, Representations, Saved questions and printing, Smart Progressor, Studio migration, Worked solutions and techniques.
+- **Developing** · A-Level Further Maths (Decision Maths and Further Mechanics), Depth, Lesson decks, Representations, Saved questions and printing, Smart Progressor, Studio migration, Workbench, Worked solutions and techniques.
 - **Established** · Building a tool, Question options, Viewports.
 - **Conceptual** · Reserved for approved topics that have yet to start. Empty stages are hidden.
 

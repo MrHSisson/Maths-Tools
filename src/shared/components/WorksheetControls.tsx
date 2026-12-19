@@ -12,6 +12,9 @@ type Set<T> = (v: T) => void;
 
 interface WorksheetControlsProps {
   advancedToggle: ReactNode;
+  /** the restyle splits this panel in two, each drawn where it belongs: "settings" is the worksheet's own bar (questions, columns and a Settings panel for layout and the rest),
+   *  "actions" is the floating bottom bar (Show Answers left, Generate and Print right). Left out, the whole panel is drawn as before. */
+  part?: "settings" | "actions";
   config: ToolConfig;
   defaults: ToolShellDefaults;
   currentTool: string;
@@ -50,7 +53,7 @@ interface WorksheetControlsProps {
 /** The standard Worksheet tab's control panel: levels, Question Options, Differentiated, questions, columns, settings, generate, answers, print. */
 export function WorksheetControls(props: WorksheetControlsProps) {
   const {
-    advancedToggle, config, defaults, currentTool, customPrintHandler, getInstruction, qoEl,
+    advancedToggle, part, config, defaults, currentTool, customPrintHandler, getInstruction, qoEl,
     showLevelToggle, toolLevels, availableLevels, difficulty, diffToggle, diffLevels, isDifferentiated, toggleDiffLevel, toggleDiffMode,
     diffSameSize, setDiffSameSize, diffColorLevels, setDiffColorLevels,
     numQuestions, setNumQuestions, effCols, maxCols, colCap, setNumColumns, wsSettingsOpen, setWsSettingsOpen,
@@ -59,67 +62,10 @@ export function WorksheetControls(props: WorksheetControlsProps) {
     worksheet, worksheetWrapRef, handleGenerateWorksheet, showWorksheetAnswers, setShowWorksheetAnswers, printMode, setPrintMode,
   } = props;
   const bordersDisabled = worksheetLayout !== "grid";
-  return (
-    <div className="bg-white rounded-2xl border border-slate-300 shadow-card mb-6">
-      <div className="px-6 py-4 border-b-2 border-gray-200">
-        {advancedToggle}
-      </div>
-      <div className="p-6">
-        {/* Row 1: levels · QO · differentiated */}
-        <div className="flex justify-center items-center gap-6 mb-5">
-          {showLevelToggle && <div className="flex rounded-xl border border-slate-200 overflow-hidden ">
-            {toolLevels.map((val) => {
-              const label = LV_LABELS[val];
-              const col = LV_SELECTOR[val];
-              const active = diffToggle ? diffLevels.includes(val) : difficulty === val;
-              return (
-                <button key={val} onClick={() => toggleDiffLevel(val)}
-                  className={`px-5 py-2 font-bold text-base transition-colors ${active ? `${col.bg} ${col.text}` : "bg-white text-gray-500 hover:bg-gray-50"}`}>
-                  {label}
-                </button>
-              );
-            })}
-          </div>}
-          {qoEl(isDifferentiated)}
-          {showLevelToggle && (() => { const diffDisabled = availableLevels.length < 2; return (
-            <button onClick={toggleDiffMode}
-              className={`px-6 py-2 rounded-xl font-bold text-base shadow-sm border-2 transition-colors ${diffDisabled ? "bg-gray-100 text-gray-300 border-gray-200 cursor-not-allowed" : diffToggle ? "bg-blue-900 text-white border-blue-900" : "bg-white text-gray-600 border-gray-300 hover:border-blue-900 hover:text-blue-900"}`}>
-              Differentiated
-            </button>
-          ); })()}
-        </div>
 
-        {/* Row 2: questions · columns · settings */}
-        <div className="flex justify-center items-center gap-6 mb-5 flex-wrap">
-          <div className="flex items-center gap-3">
-            <label className="text-base font-semibold text-gray-700">Questions:</label>
-            <input type="number" min="1" max="24" value={numQuestions}
-              onChange={e => setNumQuestions(Math.max(1, Math.min(24, parseInt(e.target.value) || (defaults.numQuestions ?? 15))))}
-              className="w-20 px-4 py-2 border border-slate-200 rounded-lg text-base font-semibold text-center" />
-          </div>
-          {!defaults.fixedColumns && (
-            <div className="flex items-center gap-3">
-              <label className="text-base font-semibold text-gray-700">Columns:</label>
-              <input type="number" min="1" max={Math.min(maxCols, colCap)} value={isDifferentiated ? diffLevels.length : effCols}
-                onChange={e => { if (!isDifferentiated) setNumColumns(Math.max(1, Math.min(Math.min(maxCols, colCap), parseInt(e.target.value) || (defaults.numColumns ?? 3)))); }}
-                disabled={isDifferentiated}
-                className={`w-20 px-4 py-2 border-2 rounded-lg text-base font-semibold text-center transition-colors ${isDifferentiated ? "border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed" : "border-gray-300 bg-white"}`} />
-            </div>
-          )}
-
-          {/* Layout & borders tucked into a settings popover, labelled to
-              match the Questions/Columns selectors */}
-          <div className="flex items-center gap-3">
-            <label className="text-base font-semibold text-gray-700">Settings:</label>
-            <div className="relative">
-            <button onClick={() => setWsSettingsOpen(o => !o)}
-              className={`px-4 py-2 rounded-lg font-semibold text-base border-2 transition-colors flex items-center gap-2 ${wsSettingsOpen ? "bg-blue-900 text-white border-blue-900" : "bg-white text-gray-600 border-gray-300 hover:border-blue-900 hover:text-blue-900"}`}>
-              <SlidersHorizontal size={18} /> <ChevronDown size={16} className={`transition-transform ${wsSettingsOpen ? "rotate-180" : ""}`} />
-            </button>
-            {wsSettingsOpen && (
-              <>
-                <div className="fixed inset-0 z-40" onClick={() => setWsSettingsOpen(false)} />
-                <div className="absolute z-50 mt-2 left-1/2 -translate-x-1/2 bg-white rounded-xl shadow-xl border border-slate-200 p-4" style={{ minWidth: 220 }}>
+  // the sheet's layout and style choices (shared by the full panel's Settings popover and the restyle's Sheet settings panel)
+  const settingsBody = (
+    <>
                   <div className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Layout</div>
                   <div className="flex rounded-lg border border-slate-200 overflow-hidden mb-4">
                     <button onClick={() => setWorksheetLayout("grid")}
@@ -186,6 +132,129 @@ export function WorksheetControls(props: WorksheetControlsProps) {
                       </label>
                     </>
                   )}
+    </>
+  );
+  const pillBtn = "inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold shadow-lg";
+  if (part === "settings") {
+    const numField = "h-10 w-16 rounded-full border border-slate-300 bg-white text-center text-sm font-semibold text-slate-800";
+    return (
+      <div className="flex items-center gap-5">
+        <label className="flex items-center gap-2 text-sm font-semibold text-slate-600">Questions
+          <input type="number" min="1" max="24" value={numQuestions} className={numField}
+            onChange={e => setNumQuestions(Math.max(1, Math.min(24, parseInt(e.target.value) || (defaults.numQuestions ?? 15))))} />
+        </label>
+        {!defaults.fixedColumns && (
+          <label className="flex items-center gap-2 text-sm font-semibold text-slate-600">Columns
+            <input type="number" min="1" max={Math.min(maxCols, colCap)} value={isDifferentiated ? diffLevels.length : effCols} disabled={isDifferentiated}
+              onChange={e => { if (!isDifferentiated) setNumColumns(Math.max(1, Math.min(Math.min(maxCols, colCap), parseInt(e.target.value) || (defaults.numColumns ?? 3)))); }}
+              className={`${numField} ${isDifferentiated ? "bg-slate-100 text-slate-400" : ""}`} />
+          </label>
+        )}
+        <div className="relative">
+          <button onClick={() => setWsSettingsOpen(!wsSettingsOpen)} aria-expanded={wsSettingsOpen}
+            className={`inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold ring-1 transition-colors ${wsSettingsOpen ? "bg-indigo-600 text-white ring-indigo-600" : "bg-white text-slate-700 ring-slate-300 hover:bg-slate-50"}`}>
+            <SlidersHorizontal size={16} /> Settings <ChevronDown size={16} className={`transition-transform ${wsSettingsOpen ? "rotate-180" : ""}`} />
+          </button>
+          {wsSettingsOpen && (
+            <>
+              <div className="fixed inset-0 z-40" onClick={() => setWsSettingsOpen(false)} />
+              <div className="absolute right-0 top-full z-50 mt-2 w-80 rounded-2xl border border-slate-200 bg-white p-4 shadow-lift">
+                {settingsBody}
+                <div className="mt-4 border-t border-slate-200 pt-3">{advancedToggle}</div>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    );
+  }
+  if (part === "actions") {
+    return (
+      <>
+        <div className="fixed bottom-4 left-4 z-20">
+          {worksheet.length > 0 && (
+            <button onClick={() => setShowWorksheetAnswers(!showWorksheetAnswers)} aria-pressed={showWorksheetAnswers} className={`${pillBtn} bg-indigo-600 text-white shadow-indigo-200 hover:bg-indigo-700`}>
+              <Eye size={16} /> {showWorksheetAnswers ? "Hide Answers" : "Show Answers"}
+            </button>
+          )}
+        </div>
+        <div className="fixed bottom-4 right-4 z-20 flex items-center gap-3">
+          {worksheet.length > 0 && (
+            <PrintSplitButton pill
+              onPrint={m => customPrintHandler
+                ? customPrintHandler(worksheet, m, worksheetWrapRef.current, {
+                    toolName: config.tools[currentTool].name, difficulty, isDifferentiated, diffLevels, diffSameSize, diffColorLevels,
+                    numColumns: effCols, instruction: getInstruction(), layout: worksheetLayout, showBorders: worksheetBorders,
+                  })
+                : handlePrint(worksheet, config.tools[currentTool].name, difficulty, isDifferentiated, diffLevels, effCols, getInstruction(), m, worksheetLayout, worksheetBorders, diffSameSize, diffColorLevels)}
+              printMode={printMode} setPrintMode={setPrintMode}
+            />
+          )}
+          <button onClick={handleGenerateWorksheet} className={`${pillBtn} bg-indigo-600 text-white shadow-xl shadow-indigo-300/60 hover:bg-indigo-700`}><RefreshCw size={16} /> Generate</button>
+        </div>
+      </>
+    );
+  }
+  return (
+    <div className="bg-white rounded-2xl border border-slate-300 shadow-card mb-6">
+      <div className="px-6 py-4 border-b-2 border-gray-200">{advancedToggle}</div>
+      <div className="p-6">
+        {/* Row 1: levels · QO · differentiated */}
+        <div className="flex justify-center items-center gap-6 mb-5">
+          {showLevelToggle && <div className="flex rounded-xl border border-slate-200 overflow-hidden ">
+            {toolLevels.map((val) => {
+              const label = LV_LABELS[val];
+              const col = LV_SELECTOR[val];
+              const active = diffToggle ? diffLevels.includes(val) : difficulty === val;
+              return (
+                <button key={val} onClick={() => toggleDiffLevel(val)}
+                  className={`px-5 py-2 font-bold text-base transition-colors ${active ? `${col.bg} ${col.text}` : "bg-white text-gray-500 hover:bg-gray-50"}`}>
+                  {label}
+                </button>
+              );
+            })}
+          </div>}
+          {qoEl(isDifferentiated)}
+          {showLevelToggle && (() => { const diffDisabled = availableLevels.length < 2; return (
+            <button onClick={toggleDiffMode}
+              className={`px-6 py-2 rounded-xl font-bold text-base shadow-sm border-2 transition-colors ${diffDisabled ? "bg-gray-100 text-gray-300 border-gray-200 cursor-not-allowed" : diffToggle ? "bg-blue-900 text-white border-blue-900" : "bg-white text-gray-600 border-gray-300 hover:border-blue-900 hover:text-blue-900"}`}>
+              Differentiated
+            </button>
+          ); })()}
+        </div>
+
+        {/* Row 2: questions · columns · settings */}
+        <div className="flex justify-center items-center gap-6 mb-5 flex-wrap">
+          <div className="flex items-center gap-3">
+            <label className="text-base font-semibold text-gray-700">Questions:</label>
+            <input type="number" min="1" max="24" value={numQuestions}
+              onChange={e => setNumQuestions(Math.max(1, Math.min(24, parseInt(e.target.value) || (defaults.numQuestions ?? 15))))}
+              className="w-20 px-4 py-2 border border-slate-200 rounded-lg text-base font-semibold text-center" />
+          </div>
+          {!defaults.fixedColumns && (
+            <div className="flex items-center gap-3">
+              <label className="text-base font-semibold text-gray-700">Columns:</label>
+              <input type="number" min="1" max={Math.min(maxCols, colCap)} value={isDifferentiated ? diffLevels.length : effCols}
+                onChange={e => { if (!isDifferentiated) setNumColumns(Math.max(1, Math.min(Math.min(maxCols, colCap), parseInt(e.target.value) || (defaults.numColumns ?? 3)))); }}
+                disabled={isDifferentiated}
+                className={`w-20 px-4 py-2 border-2 rounded-lg text-base font-semibold text-center transition-colors ${isDifferentiated ? "border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed" : "border-gray-300 bg-white"}`} />
+            </div>
+          )}
+
+          {/* Layout & borders tucked into a settings popover, labelled to
+              match the Questions/Columns selectors */}
+          <div className="flex items-center gap-3">
+            <label className="text-base font-semibold text-gray-700">Settings:</label>
+            <div className="relative">
+            <button onClick={() => setWsSettingsOpen(o => !o)}
+              className={`px-4 py-2 rounded-lg font-semibold text-base border-2 transition-colors flex items-center gap-2 ${wsSettingsOpen ? "bg-blue-900 text-white border-blue-900" : "bg-white text-gray-600 border-gray-300 hover:border-blue-900 hover:text-blue-900"}`}>
+              <SlidersHorizontal size={18} /> <ChevronDown size={16} className={`transition-transform ${wsSettingsOpen ? "rotate-180" : ""}`} />
+            </button>
+            {wsSettingsOpen && (
+              <>
+                <div className="fixed inset-0 z-40" onClick={() => setWsSettingsOpen(false)} />
+                <div className="absolute z-50 mt-2 left-1/2 -translate-x-1/2 bg-white rounded-xl shadow-xl border border-slate-200 p-4" style={{ minWidth: 220 }}>
+                  {settingsBody}
                 </div>
               </>
             )}

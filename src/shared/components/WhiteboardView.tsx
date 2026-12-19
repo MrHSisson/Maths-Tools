@@ -9,6 +9,7 @@ import { DifficultyToggle } from "./DifficultyToggle";
 import { PinButton } from "./PinButton";
 import { ScaleToFit } from "./ScaleToFit";
 import { useSwapSides } from "../layoutMode";
+import { useRestyle } from "../useRestyle";
 import { SwapSidesButton } from "./SwapSidesButton";
 import { QuestionDisplay, AnswerDisplay } from "./QuestionDisplay";
 
@@ -73,6 +74,7 @@ export function WhiteboardView(props: WhiteboardViewProps) {
   const { presenterMode, setPresenterMode } = props.vis;
   const { qBg, stepBg, fsToolbarBg, fsQuestionBg, fsWorkingBg } = props.bg;
   const swap = useSwapSides();   // question on the right, working on the left
+  const restyle = useRestyle();
   const fsToolbar = (
     <div style={{ background: fsToolbarBg, borderBottom: "2px solid #000", padding: "16px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexShrink: 0, zIndex: 210 }}>
       {showLevelToggle && <div className="flex items-center gap-1.5"><DifficultyToggle value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />{levelInfoBtn}</div>}
@@ -272,7 +274,7 @@ export function WhiteboardView(props: WhiteboardViewProps) {
   );
 
   return (
-    <div className="p-8" style={{ backgroundColor: qBg, height: "480px", boxSizing: "border-box" }}>
+    <div className="p-8" style={{ backgroundColor: qBg, height: restyle ? "100%" : "480px", minHeight: restyle ? 440 : undefined, boxSizing: "border-box" }}>
       <div className="flex gap-6" style={{ height: "100%", flexDirection: swap ? "row-reverse" : "row" }}>
         {questionBox()}
         {!workingCollapsed && makeRightPanel(false)}

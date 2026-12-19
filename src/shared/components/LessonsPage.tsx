@@ -7,7 +7,7 @@ import type { ToolLesson } from "../lessons";
 // (instead of listing each lesson in the menu). Picking a card opens that lesson's overview.
 
 const KIND_LABEL: Record<ToolLesson["steps"][number]["kind"], string> = {
-  teach: "Slides", depth: "Depth", whiteboard: "Whiteboard", example: "Worked example", worksheet: "Worksheet",
+  depth: "Depth", whiteboard: "Whiteboard", example: "Worked example", worksheet: "Worksheet",
 };
 
 export function LessonsPage({ title, lessons, onPick, onClose }: {

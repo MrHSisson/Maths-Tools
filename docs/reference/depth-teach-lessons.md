@@ -1,6 +1,6 @@
-# Depth, Teach decks, lessons and skills
+# Depth, slide scenes, lessons and skills
 
-**Read when:** Authoring a Depth bank, a Teach deck, a lesson, or touching the Skill library.
+**Read when:** Authoring a Depth bank, a skill slide, a lesson, or touching the Skill library.
 
 Moved out of `CLAUDE.md` unchanged, so every session need not load it. Every rule stated here is listed, one line each, in the **Rules checklist** in `CLAUDE.md`: a rule line carries its id in a comment (for example `R12`), and `src/tests/claudeDocs.test.ts` checks the two stay in step.
 
@@ -31,7 +31,9 @@ A Teach slide and a Depth stage out of full screen use the same width (`slideSlo
 - **Tests**: expose the bank as `__test.depthItems` — `src/tests/depth.test.ts` checks unique ids, well-formed items, one correct option per multiple-choice item with a named misconception for every wrong one, links that resolve, diagnose + explain + extend at every level, one Start here per level, and that every `$...$` renders. Assert the bank's numbers in the tool's own test (see `OrderOfOperations`).
 - **Spec**: `docs/design/templates/DEPTH_SPEC_TEMPLATE.md` → `specs/depth/<tool-id>.md`. Reference bank: `src/tools/Number/OrderOfOperationsDepth.ts` (32 items).
 
-## Teaching slides — the "Teach" deck  (authoring guide)
+## Teaching slides — scenes and slides  (authoring guide)
+
+> **The ToolShell "Teach" mode was removed (2026-12-18).** Depth and the whole-lesson decks replaced it. `SlideDeck` and the slide and scene types below remain: the skill library, Depth and lesson steps still play slides. Ignore any mention of a Teach tab, `teachingSlides`, `teachingLessons` or the category menu.
 
 The **Teach** deck (`TeachingDeck`, `src/shared/TeachingDeck.tsx`) is a slide-based "teaching part of the lesson": the teacher picks a category, then presses through hand-authored, misconception-driven slides one **beat** at a time before moving to Whiteboard / Worksheet. This section is the complete guide to authoring them.
 
