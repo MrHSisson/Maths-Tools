@@ -96,12 +96,15 @@ export const studioRows = [
 ].filter((row, i, all) => routesById.has(row.id) && all.findIndex(other => other.id === row.id) === i)
   .map(row => ({ ...row, name: toolNames.get(row.id) ?? row.id, hubTitle: hubTitles[row.hub] ?? row.hub, studio: onStudio.has(row.id) }));
 
-/** Every tool or page card is tracked on the two devices it can be used on. Ticked by hand on the card; the first tick comes from here (generators are desktop only, everything else starts on both, to be corrected as each is checked on a phone). */
+/** Every tool or page card is tracked on the two devices it can be used on. Ticked by hand on the card; the first tick comes from here (generators and the two whiteboard sandboxes are desktop only, everything else starts on both, to be corrected as each is checked on a phone). */
 const DEVICES = [
   { key: "desktop", title: "Desktop", short: "Desktop" },
   { key: "mobile", title: "Mobile", short: "Mobile" },
 ];
-const desktopOnlyTools = new Set(CATEGORIES.filter(category => category.name === "Generators").flatMap(category => category.tools.map(tool => tool.id)));
+const desktopOnlyTools = new Set([
+  ...CATEGORIES.filter(category => category.name === "Generators").flatMap(category => category.tools.map(tool => tool.id)),
+  "algebra-tiles", "negative-counters",   // the whiteboard sandboxes show a "needs a larger screen" notice on a phone
+]);
 export const deviceNodeId = (tool: string, key: string) => `device:${tool}:${key}`;
 const deviceNodes = [...toolRoutes.map(tool => tool.id), ...specChapters.map(item => `spec:${item.chapter.id}`)].flatMap(cardId => DEVICES.map(device => ({
   ...makeNode(deviceNodeId(cardId, device.key), cardId, device.title, "task",

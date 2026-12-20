@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { Home, Undo2, Trash2, LayoutGrid, RefreshCw, X, Menu, Plus, Minus } from "lucide-react";
+import { Undo2, Trash2, LayoutGrid, RefreshCw, X, Plus, Minus } from "lucide-react";
 import { CounterDot, pairBoxStyle, DrawHotbar, HotBtn, PEN_COLORS, eraseNear, strokePath, type Stroke, type CounterState } from "../../shared";
+import { SandboxHeader, DesktopOnly } from "../../shared/components/SandboxChrome";
 
 // Negative Counters — an interactive sandbox, the directed-number sibling of Algebra Tiles. Yellow counters
 // are +1, red counters are −1, and one of each is a zero pair. Drag counters out of the tray, move them,
@@ -104,7 +105,7 @@ const pairUp = (items: CounterItem[]): Set<number> => {
   return paired;
 };
 
-export default function App() {
+function Sandbox() {
   const [items, setItems] = useState<CounterItem[]>([]);
   const [history, setHistory] = useState<CounterItem[][]>([]);
   const [mode, setMode] = useState<Mode>("move");
@@ -435,27 +436,11 @@ export default function App() {
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100dvh", fontFamily: "'Inter', system-ui, sans-serif" }}>
 
-      {/* ── Header ──────────────────────────────────────────────────────── */}
-      <div className="bg-blue-900 shadow-card flex-shrink-0">
-        <div className="px-8 py-4 flex justify-between items-center">
-          <button onClick={() => { window.location.href = "/"; }}
-            className="flex items-center gap-2 text-white hover:bg-blue-800 px-4 py-2 rounded-lg transition-colors"
-            style={{ border: "none", background: "transparent", cursor: "pointer", fontSize: 16, fontWeight: 600 }}>
-            <Home size={24} color="#fff" /><span className="text-white font-semibold text-lg">Home</span>
-          </button>
-          <div className="relative">
-            <button onClick={() => setMenuOpen((o) => !o)}
-              className="text-white hover:bg-blue-800 p-2 rounded-lg transition-colors"
-              style={{ border: "none", background: "transparent", cursor: "pointer" }}>
-              {menuOpen ? <X size={28} /> : <Menu size={28} />}
-            </button>
-            {menuOpen && (
-              <BurgerMenu showReadout={showReadout} setShowReadout={setShowReadout} scale={scale} setScale={setScale}
-                onResetView={() => { setScale(1); setPan({ x: 0, y: 0 }); }} onClose={() => setMenuOpen(false)} />
-            )}
-          </div>
-        </div>
-      </div>
+      <SandboxHeader title="Negative Counters" menuOpen={menuOpen} onMenu={() => setMenuOpen(o => !o)}
+        menu={menuOpen && (
+          <BurgerMenu showReadout={showReadout} setShowReadout={setShowReadout} scale={scale} setScale={setScale}
+              onResetView={() => { setScale(1); setPan({ x: 0, y: 0 }); }} onClose={() => setMenuOpen(false)} />
+        )} />
 
       {/* ── Main: side panel + canvas ─────────────────────────────────── */}
       <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
@@ -711,4 +696,8 @@ function TogglePill({ on }: { on: boolean }) {
       <div style={{ width: 16, height: 16, borderRadius: 8, background: "#fff", transition: "transform 0.15s", transform: on ? "translateX(16px)" : "translateX(0)" }} />
     </div>
   );
+}
+
+export default function App() {
+  return <DesktopOnly title="Negative Counters"><Sandbox /></DesktopOnly>;
 }

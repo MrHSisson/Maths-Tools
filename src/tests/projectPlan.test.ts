@@ -58,6 +58,8 @@ describe("shared project plan", () => {
     const done = (id: string) => seeded.nodes.find(node => node.id === id)?.done;
     expect(done("device:times-tables:desktop")).toBe(true);
     expect(done("device:times-tables:mobile")).toBe(false);
+    expect(done("device:algebra-tiles:mobile")).toBe(false);
+    expect(done("device:negative-counters:mobile")).toBe(false);
     expect(done("device:visualiser:mobile")).toBe(true);
   });
 

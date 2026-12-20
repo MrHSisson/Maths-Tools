@@ -31,6 +31,16 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-20 — Algebra Tiles and Negative Counters restyled; desktop only
+
+The two whiteboard sandboxes (`src/tools/Interactive/AlgebraTiles.tsx`, `NegativeCounters.tsx`) had the old dark-blue header bar with a white Home label and burger. They now share `src/shared/components/SandboxChrome.tsx`: a `PAGE_BG` header with a hairline under it, a round Home button, a `font-semibold` title and a round menu button (`SandboxHeader`). Chrome only: the tray, canvas, tools, hotbar and menu contents are unchanged.
+
+Desktop only. The sandboxes have no phone layout. `DesktopOnly` wraps each one and, on a phone (or a tablet held upright, or "View as: Mobile"), shows a short "needs a larger screen" card with a Home button instead of the sandbox. Sideways tablets and laptops get the sandbox as before. The Project plan Devices dots for both start with Desktop ticked and Mobile unticked, like the generators.
+
+Checked headless at 1366×768 (menu opens, no console errors) and 390×800 (notice shown, no errors). Not done: Parallel Lines, Unit Circle and p-value explorers, Visualiser and the 404 page.
+
+Agent: Claude Code
+
 ## 2026-12-20 — Project plan: Desktop and Mobile on every tool and page card
 
 Every tool and page card in the Project plan now has a **Devices** row of two green dots, Desktop and Mobile, tapped to set like the chapter progress dots (they are plan nodes, `device:<tool>:desktop` and `:mobile`, kept out of the task counts and lists). The first tick is seeded in `src/projectPlan/catalogue.ts`: everything starts on Desktop; Mobile starts ticked except for the four PDF generators, which are desktop only. The Mobile ticks for the other tools are a starting assumption, not a checked fact: untick any that do not work on a phone (the Visualiser's camera is one to check).

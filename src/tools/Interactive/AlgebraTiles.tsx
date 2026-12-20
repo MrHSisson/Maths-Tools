@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import {
-  Home, Trash2, Undo2, RotateCw, Plus, Minus, Eye, EyeOff,
-  ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Menu, X,
+  Trash2, Undo2, RotateCw, Plus, Minus, Eye, EyeOff,
+  ArrowUp, ArrowDown, ArrowLeft, ArrowRight,
   Scissors, Eraser,
 } from "lucide-react";
 import { DrawHotbar, PEN_COLORS, eraseNear, strokePath, type Stroke } from "../../shared";
+import { SandboxHeader, DesktopOnly } from "../../shared/components/SandboxChrome";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -339,7 +340,7 @@ const multiplyKinds = (a: TileKind, b: TileKind): TileKind => {
 
 // ── Component ────────────────────────────────────────────────────────────────
 
-export default function App() {
+function Sandbox() {
   const [tiles, setTiles] = useState<TileState[]>([]);
   const [history, setHistory] = useState<TileState[][]>([]);
   const [showY, setShowY] = useState(false);
@@ -1233,32 +1234,16 @@ export default function App() {
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100dvh", fontFamily: "'Inter', system-ui, sans-serif" }}>
 
-      {/* ── Header ──────────────────────────────────────────────────────── */}
-      <div className="bg-blue-900 shadow-card flex-shrink-0">
-        <div className="px-8 py-4 flex justify-between items-center">
-          <button onClick={() => { window.location.href = "/"; }}
-            className="flex items-center gap-2 text-white hover:bg-blue-800 px-4 py-2 rounded-lg transition-colors"
-            style={{ border: "none", background: "transparent", cursor: "pointer", fontSize: 16, fontWeight: 600 }}>
-            <Home size={24} color="#fff" /><span className="text-white font-semibold text-lg">Home</span>
-          </button>
-          <div className="relative">
-            <button onClick={() => setMenuOpen(o => !o)}
-              className="text-white hover:bg-blue-800 p-2 rounded-lg transition-colors"
-              style={{ border: "none", background: "transparent", cursor: "pointer" }}>
-              {menuOpen ? <X size={28} /> : <Menu size={28} />}
-            </button>
-            {menuOpen && (
-              <BurgerMenu
-                scale={scale} setScale={setScale}
-                showBuilder={showBuilder} setShowBuilder={setShowBuilder}
-                showExprBar={showExprBar} setShowExprBar={setShowExprBar}
-                onResetView={() => { setScale(1); setPan({ x: 0, y: 0 }); }}
-                onClose={() => setMenuOpen(false)}
-              />
-            )}
-          </div>
-        </div>
-      </div>
+      <SandboxHeader title="Algebra Tiles" menuOpen={menuOpen} onMenu={() => setMenuOpen(o => !o)}
+        menu={menuOpen && (
+          <BurgerMenu
+            scale={scale} setScale={setScale}
+            showBuilder={showBuilder} setShowBuilder={setShowBuilder}
+            showExprBar={showExprBar} setShowExprBar={setShowExprBar}
+            onResetView={() => { setScale(1); setPan({ x: 0, y: 0 }); }}
+            onClose={() => setMenuOpen(false)}
+          />
+        )} />
 
       {/* ── Main: side panel + canvas ─────────────────────────────────── */}
       <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
@@ -2036,4 +2021,8 @@ function TogglePill({ on }: { on: boolean }) {
       }} />
     </div>
   );
+}
+
+export default function App() {
+  return <DesktopOnly title="Algebra Tiles"><Sandbox /></DesktopOnly>;
 }

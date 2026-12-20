@@ -4771,8 +4771,20 @@
     }
    ]
   },
+  "algebra-tiles": {
+   "changes": [
+    {
+     "date": "2026-12-20",
+     "title": "Algebra Tiles and Negative Counters restyled; desktop only"
+    }
+   ]
+  },
   "negative-counters": {
    "changes": [
+    {
+     "date": "2026-12-20",
+     "title": "Algebra Tiles and Negative Counters restyled; desktop only"
+    },
     {
      "date": "2026-10-03",
      "title": "Negative counters (shared representation + sandbox)"
