@@ -5,7 +5,7 @@
   "sources": "https://drive.google.com/file/d/1N4QcTNQVCpRw8P-eqKqXuQgcWLXP7d2B/view",
   "sourceRevision": "855cb2498a85fbc16135227375f2672c9844feec472ad4b8243f577c58389d6d",
   "layer": "2",
-  "step": "recheck",
+  "step": "approval",
   "extraction": {
     "by": "Claude",
     "verdict": "GO",
@@ -39,19 +39,45 @@
     ],
     "deps": "b2455d37d9ffd0d93541c53ad92c624b80cf233ec344ad08aab6cc05deac1623"
   },
-  "abstraction": null,
-  "findings": [
-    "B1–B4. Test file fingerprints, stale approvals, CI and image evidence requirements.",
-    "N1/N9. Check the conditional Q29 wording and exclusion.",
-    "N3. Test the revised citation guard.",
-    "N8. Review the Project Plan changes separately using git diff a4ee2543..667567b6 -- api/_projectPlan.ts src/projectPlan src/generated/adminDocs.json src/tests/projectPlan.test.ts. Check shared edits, unlinking, counts and access from Further Maths. Use isolated data only."
-  ],
+  "abstraction": {
+    "by": "Claude",
+    "verdict": "GO",
+    "commit": "90f84a93993801900c9d9720575c70dc4d71252a",
+    "date": "2026-12-20",
+    "scope": "MC task-level Layer 2 including the revised Q29 exclusion. Prior coverage carried forward within recorded limits.",
+    "sourceRevision": "855cb2498a85fbc16135227375f2672c9844feec472ad4b8243f577c58389d6d",
+    "deps": "b2455d37d9ffd0d93541c53ad92c624b80cf233ec344ad08aab6cc05deac1623",
+    "content": "4336db9f5b7acebed919e4f258f78a88d8479c54ea7e56d8b9c541bb8a3d083d",
+    "report": "review.md#targeted-recheck-at-90f84a93",
+    "images": {
+      "author": [
+        {
+          "file": "5-18-26.pdf",
+          "pages": "7–8 (H8 original PDF 24–25), Q9 and Q12 checked when recording the decision"
+        }
+      ],
+      "reviewer": [
+        {
+          "file": "visual/MC H8 pp 14–26.html",
+          "pages": "H8 original PDF 24–25, carried forward from 667567b6. No fresh page review claimed."
+        }
+      ]
+    },
+    "unread": [
+      "Prior review limits retained, including incomplete Cambridge definition coverage and excluded evidence, provenance and older review records.",
+      "Claude did not compare 22 manifest entries (AS and spec PDFs, C1/C5/O Markdown, 17 visual HTML parts).",
+      "No Q9 answer supplied. Legacy credit tokens unavailable. L2-24 scheme defective."
+    ]
+  },
+  "findings": [],
   "limits": [
     "The pilot received both decisions retrospectively. No earlier standalone 1b approval is claimed.",
     "About 40 of 109 Cambridge definitions read in full by Claude. Evidence register, provenance families and older log excluded from that review.",
-    "Only 54 current entries carry credit tokens. Legacy allocations only. L2-24 scheme defective. Search text is provisional."
+    "Only 54 current entries carry credit tokens. Legacy allocations only. L2-24 scheme defective. Search text is provisional.",
+    "Claude independently matched 25 of 47 manifest entries. The remaining 22 were unavailable for comparison.",
+    "Receipt checks detect stale or missing evidence. Reviewer identity and ledger accuracy require human confirmation."
   ],
-  "next": "Claude gave a scoped Layer 2 GO at 667567b6. Compare that revision to HEAD for the corrections below. Check Q29 against H8 8.4 Q9 and Q12. Give separate scoped decisions on Layer 2, rollout and combined merge. Preserve the historical limits of 1b. No full MC re-audit requested.",
+  "next": "Harry decides separately on merge, starting the next topic and later design work. No action is authorised by this receipt.",
   "dependsOn": [
     "specs/corpus/mechanics-mc-question-styles.md",
     "specs/knowledge/methodology.md",

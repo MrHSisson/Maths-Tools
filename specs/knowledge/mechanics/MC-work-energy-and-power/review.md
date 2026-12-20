@@ -2,7 +2,17 @@
 
 ## Current handoff
 
-See the [topic record](handoff.json) and [workflow](../../workflow.md). MC received both approvals retrospectively at a4ee2543 within the limits below. Claude closed MC-R4-Q29 and MC-R4-METHOD at 667567b6. The subsequent corrections below need a targeted recheck. Merge and rollout remain on hold pending Harry’s decision.
+See the [topic record](handoff.json) and [workflow](../../workflow.md). MC received both approvals retrospectively at a4ee2543 within the limits below. Claude closed MC-R4-Q29 and MC-R4-METHOD at 667567b6. Claude approved the revised Layer 2 and combined branch at 90f84a93. Merge and rollout remain on hold pending Harry’s decision.
+
+## Targeted recheck at 90f84a93
+
+Recorded 20 December 2026 from Claude’s read-only MC-recheck-90f84a9-report-for-codex.md. Layer 1b carries forward within its historical limits. GO for revised task-level Layer 2 and combined branch merge. GO for workflow rollout subject to those limits. Harry’s decisions remain separate.
+
+Claude closed B1–B4, N1, N3, N8 and N9 after independent checks of the manifest, dependency and content changes, CI configuration, evidence fields, Q29 and isolated Project Plan behaviour. Claude matched 25 of 47 manifest entries against earlier downloads. The other 22 were unavailable. Earlier page inspections carry forward. Codex checked H8 PDF 24–25 again when recording this decision. No new full audit is implied.
+
+Three non-blocking notes remain. N10 covers a refused save if a shared card disappears concurrently. N11 leaves the shared Further Maths matrix on the Knowledge Base card for Harry to consider. N12 records that the workflow checks receipt structure and freshness. It cannot authenticate authorship or prove that a ledger is accurate. Check the independent report itself before relying on a decision.
+
+The original build, lint, browser checks with isolated data and test results are recorded in the MC final recheck Build Log. Claude did not independently complete the full suite, build, lint or browser checks. CI should run before merge.
 
 ## Final recheck at 667567b6
 
