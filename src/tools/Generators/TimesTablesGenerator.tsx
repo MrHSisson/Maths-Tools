@@ -1,5 +1,6 @@
-import { Fragment, useState, useEffect, useRef } from 'react';
-import { Download, Home, Eye, RefreshCw, ChevronDown } from 'lucide-react';
+import { Fragment, useState, useEffect } from 'react';
+import { RefreshCw } from 'lucide-react';
+import { GeneratorWorkspace, GeneratorSection, GeneratorChip } from '../../shared/components/GeneratorChrome';
 import { shuffle, openPrintWindow } from "../../shared";
 
 const TOOL_CONFIG = {
@@ -347,36 +348,6 @@ export default function TimesTablesQuizGenerator() {
   const [layoutMode, setLayoutMode] = useState<LayoutMode>('list');
   const [error, setError] = useState<string>('');
   const [previewQuestions, setPreviewQuestions] = useState<Question[]>([]);
-  const [optionsOpen, setOptionsOpen] = useState<boolean>(false);
-
-  // Close the Question Options popover on an outside click.
-  const optionsRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!optionsOpen) return;
-    const h = (e: MouseEvent) => {
-      if (optionsRef.current && !optionsRef.current.contains(e.target as Node)) setOptionsOpen(false);
-    };
-    document.addEventListener('mousedown', h);
-    return () => document.removeEventListener('mousedown', h);
-  }, [optionsOpen]);
-
-  // ── Reusable pill controls (matching the Maths Skills generator) ────────────
-  const SectionLabel = ({ children }: { children: string }) => (
-    <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 text-center">{children}</p>
-  );
-
-  const PillToggle = ({ label, active, onToggle }: { label: string; active: boolean; onToggle: () => void }) => (
-    <button
-      onClick={onToggle}
-      className={`px-4 py-1.5 rounded-lg text-sm font-semibold border-2 transition-all ${
-        active
-          ? 'bg-blue-900 border-blue-900 text-white'
-          : 'bg-white border-gray-200 text-gray-500 hover:border-blue-300 hover:text-blue-900'
-      }`}
-    >
-      {label}
-    </button>
-  );
 
   // Switch-style toggle used inside the Question Options popover (matches the
   // standard tool's QO menu).
@@ -384,11 +355,11 @@ export default function TimesTablesQuizGenerator() {
     <label className="flex items-center gap-3 cursor-pointer py-1">
       <div
         onClick={() => onChange(!checked)}
-        className={`w-12 h-6 rounded-full transition-colors relative flex-shrink-0 cursor-pointer ${checked ? 'bg-blue-900' : 'bg-gray-300'}`}
+        className={`w-12 h-6 rounded-full transition-colors relative flex-shrink-0 cursor-pointer ${checked ? 'bg-indigo-600' : 'bg-slate-300'}`}
       >
         <div className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform ${checked ? 'translate-x-7' : 'translate-x-1'}`} />
       </div>
-      <span className="text-sm font-semibold text-gray-700">{label}</span>
+      <span className="text-sm font-semibold text-slate-700">{label}</span>
     </label>
   );
 
@@ -444,11 +415,13 @@ export default function TimesTablesQuizGenerator() {
   const getQuestions = (): Question[] =>
     generateQuestions(selectedTables, numQuestions, includeMultiply, includeDivide, includeStandard, includeMissingFactor, missingPct, separateSections, excludedFactors, suppressCommutative, suppressSelfDivide);
 
-  const handleGeneratePreview = (): void => {
-    if (!validate()) return;
+  // The worksheet preview is live: it redraws whenever an option changes, and Shuffle draws a new set.
+  // Download prints exactly what is shown.
+  const shuffleQuestions = (): void => {
+    if (selectedTables.length === 0 || !hasOperation || !hasFormat) { setPreviewQuestions([]); return; }
     setPreviewQuestions(getQuestions());
-    setError('');
   };
+  useEffect(shuffleQuestions, [selectedTables, numQuestions, includeMultiply, includeDivide, includeStandard, includeMissingFactor, missingPct, separateSections, excludedFactors, suppressCommutative, suppressSelfDivide]); // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: redraw only when an option changes, not on every render
 
   // Refresh a single preview question — replace it with a fresh one of the same
   // format (standard vs missing) that isn't already on the sheet.
@@ -481,180 +454,91 @@ export default function TimesTablesQuizGenerator() {
 
   const canGenerate = selectedTables.length > 0 && hasOperation && hasFormat;
 
+  const Chip = ({ label, active, onToggle }: { label: string; active: boolean; onToggle: () => void }) => (
+    <GeneratorChip active={active} onClick={onToggle}>{label}</GeneratorChip>
+  );
+  const miniBtn = 'rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 hover:border-slate-400 hover:text-slate-900';
+
   return (
-    <>
-      {/* Header */}
-      <div style={{ backgroundColor: '#1e3a8a' }}>
-        <div className="max-w-6xl mx-auto px-8 py-4 flex items-center justify-between">
-          <button onClick={() => window.location.href = '/'}
-            className="flex items-center gap-2 text-white hover:bg-blue-800 px-4 py-2 rounded-lg transition-colors">
-            <Home size={24} />
-            <span className="font-semibold text-lg">Home</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Main */}
-      <div className="min-h-screen p-8" style={{ backgroundColor: '#f8f9fb' }}>
-        <div className="max-w-3xl mx-auto">
-
-          <h1 className="text-3xl font-semibold tracking-tight text-center mb-2" style={{ color: "#0f172a" }}>
-            {TOOL_CONFIG.pageTitle}
-          </h1>
-          <p className="text-center text-gray-500 mb-6">Build a custom times tables worksheet, then export it to PDF</p>
-
-          {/* Question setup — one centred, flowing row of option groups */}
-          <div className="bg-white rounded-2xl shadow-card p-6 mb-6">
-            <div className="flex flex-wrap justify-center items-start gap-x-10 gap-y-5">
-
-              {/* Operations */}
-              <div className="flex flex-col items-center">
-                <SectionLabel>Operations</SectionLabel>
-                <div className="flex gap-2">
-                  <PillToggle label="× Multiply" active={includeMultiply} onToggle={() => setIncludeMultiply(v => !v)} />
-                  <PillToggle label="÷ Divide" active={includeDivide} onToggle={() => setIncludeDivide(v => !v)} />
-                </div>
-              </div>
-
-              {/* Question format */}
-              <div className="flex flex-col items-center">
-                <SectionLabel>Question format</SectionLabel>
-                <div className="flex gap-2">
-                  <PillToggle label="Standard" active={includeStandard} onToggle={() => setIncludeStandard(v => !v)} />
-                  <PillToggle label="Missing factor" active={includeMissingFactor} onToggle={() => setIncludeMissingFactor(v => !v)} />
-                </div>
-              </div>
-
-              {/* Missing factor split — visible in the flow when both formats are on */}
-              {bothFormats && (
-                <div className="flex flex-col items-center">
-                  <SectionLabel>Missing factor split</SectionLabel>
-                  <div className="flex gap-2 items-center">
-                    <PillToggle label="Mixed in" active={!separateSections} onToggle={() => setSeparateSections(false)} />
-                    <PillToggle label="Separate" active={separateSections} onToggle={() => setSeparateSections(true)} />
-                    <input
-                      type="number"
-                      min={5}
-                      max={95}
-                      step={5}
-                      value={pctInput}
-                      onChange={e => setPctInput(e.target.value)}
-                      onBlur={commitPctInput}
-                      className="w-14 px-2 py-1.5 border border-slate-200 rounded-lg text-sm font-bold text-gray-800 text-center focus:outline-none focus:border-blue-900"
-                    />
-                    <span className="text-xs font-bold text-gray-400 whitespace-nowrap">% missing</span>
-                  </div>
-                </div>
-              )}
+    <GeneratorWorkspace
+      title={TOOL_CONFIG.pageTitle}
+      subtitle="Build a custom times tables worksheet, then export it to PDF"
+      previewLabel={`Worksheet preview · ${previewQuestions.length} questions`}
+      canAct={canGenerate}
+      error={error}
+      onShuffle={shuffleQuestions}
+      onDownload={handleGeneratePDF}
+      controls={
+        <>
+          <GeneratorSection label="Operations">
+            <div className="flex flex-wrap gap-2">
+              <Chip label="× Multiply" active={includeMultiply} onToggle={() => setIncludeMultiply(v => !v)} />
+              <Chip label="÷ Divide" active={includeDivide} onToggle={() => setIncludeDivide(v => !v)} />
             </div>
+          </GeneratorSection>
 
-            {/* Question Options — centred menu for the extra fine-tuning toggles */}
-            <div className="flex justify-center mt-5">
-              <div className="relative" ref={optionsRef}>
-                <button
-                  onClick={() => setOptionsOpen(o => !o)}
-                  className={`px-4 py-1.5 rounded-lg border-2 font-semibold text-sm transition-colors flex items-center gap-2 ${
-                    optionsOpen
-                      ? 'bg-blue-900 border-blue-900 text-white'
-                      : 'bg-white border-gray-200 text-gray-500 hover:border-blue-300 hover:text-blue-900'
-                  }`}
-                >
-                  More options
-                  <ChevronDown size={16} style={{ transition: 'transform 0.2s', transform: optionsOpen ? 'rotate(180deg)' : 'rotate(0)' }} />
-                </button>
-                {optionsOpen && (
-                  <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 bg-white rounded-xl shadow-card border border-gray-200 z-50 min-w-[22rem] p-5 flex flex-col gap-4">
-
-                    {/* Exclude specific fact families — one header, four buttons */}
-                    <div className="flex flex-col gap-2">
-                      <span className="text-sm font-bold text-gray-400 uppercase tracking-wider text-center">Exclude facts</span>
-                      <div className="flex gap-2 justify-center flex-wrap">
-                        {[1, 2, 5, 10].map(f => (
-                          <PillToggle
-                            key={f}
-                            label={`×${f} / ÷${f}`}
-                            active={excludedFactors.includes(f)}
-                            onToggle={() => toggleFactor(f)}
-                          />
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Duplicate suppression */}
-                    {(includeMultiply || includeDivide) && (
-                      <div className="flex flex-col gap-3">
-                        {includeMultiply && (
-                          <TogglePill
-                            label="Suppress 4×5 / 5×4 duplicates"
-                            checked={suppressCommutative}
-                            onChange={setSuppressCommutative}
-                          />
-                        )}
-                        {includeDivide && (
-                          <TogglePill
-                            label="Suppress n ÷ n = 1"
-                            checked={suppressSelfDivide}
-                            onChange={setSuppressSelfDivide}
-                          />
-                        )}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
+          <GeneratorSection label="Question format">
+            <div className="flex flex-wrap gap-2">
+              <Chip label="Standard" active={includeStandard} onToggle={() => setIncludeStandard(v => !v)} />
+              <Chip label="Missing factor" active={includeMissingFactor} onToggle={() => setIncludeMissingFactor(v => !v)} />
             </div>
-          </div>
-
-          {/* Times tables */}
-          <div className="bg-white rounded-2xl shadow-card p-6 mb-6">
-            <div className="flex items-center justify-center gap-3 mb-3">
-              <SectionLabel>Times tables</SectionLabel>
-              <div className="flex gap-2 mb-2">
-                <button onClick={selectAll} className="px-3 py-1 rounded-lg text-xs font-bold border border-slate-200 bg-white text-gray-500 hover:border-blue-300 hover:text-blue-900 transition-all">
-                  All
-                </button>
-                <button onClick={selectNone} className="px-3 py-1 rounded-lg text-xs font-bold border border-slate-200 bg-white text-gray-500 hover:border-blue-300 hover:text-blue-900 transition-all">
-                  None
-                </button>
+            {bothFormats && (
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <Chip label="Mixed in" active={!separateSections} onToggle={() => setSeparateSections(false)} />
+                <Chip label="Separate" active={separateSections} onToggle={() => setSeparateSections(true)} />
+                <input
+                  type="number"
+                  min={5}
+                  max={95}
+                  step={5}
+                  value={pctInput}
+                  onChange={e => setPctInput(e.target.value)}
+                  onBlur={commitPctInput}
+                  aria-label="Percentage of questions with a missing factor"
+                  className="w-14 rounded-lg border border-slate-300 px-2 py-1.5 text-center text-sm font-semibold text-slate-800 focus:border-indigo-600 focus:outline-none"
+                />
+                <span className="text-xs font-semibold text-slate-400">% missing</span>
               </div>
+            )}
+          </GeneratorSection>
+
+          <GeneratorSection label="Times tables">
+            <div className="mb-2 flex gap-2">
+              <button onClick={selectAll} className={miniBtn}>All</button>
+              <button onClick={selectNone} className={miniBtn}>None</button>
             </div>
-            <div className="grid grid-cols-10 gap-2">
+            <div className="grid grid-cols-5 gap-1.5">
               {Array.from({ length: 20 }, (_, i) => i + 1).map(table => (
                 <button
                   key={table}
                   onClick={() => toggleTable(table)}
-                  className={`py-2 rounded-lg font-bold text-sm border-2 transition-all ${
+                  aria-pressed={selectedTables.includes(table)}
+                  className={`rounded-lg border py-1.5 text-sm font-semibold transition-colors ${
                     selectedTables.includes(table)
-                      ? 'bg-blue-900 border-blue-900 text-white'
-                      : 'bg-white border-gray-200 text-gray-500 hover:border-blue-300 hover:text-blue-900'
+                      ? 'border-indigo-600 bg-indigo-600 text-white'
+                      : 'border-slate-300 bg-white text-slate-600 hover:border-slate-400 hover:text-slate-900'
                   }`}
                 >
                   {table}
                 </button>
               ))}
             </div>
-          </div>
+          </GeneratorSection>
 
-          {/* Toolbar — layout + questions */}
-          <div className="bg-white rounded-2xl shadow-card mb-6 px-6 py-4 flex items-center gap-4 flex-wrap justify-center">
+          <GeneratorSection label="Layout and length">
             <div className="flex items-center gap-2">
-              <label className="text-xs font-bold text-gray-400 uppercase tracking-widest whitespace-nowrap">Layout</label>
-              <div className="flex rounded-lg overflow-hidden border border-slate-200">
+              <div className="flex overflow-hidden rounded-lg border border-slate-300">
                 <button
                   onClick={() => setLayoutAndClamp('list')}
-                  className={`px-3 py-1.5 text-sm font-bold transition-all ${layoutMode === 'list' ? 'bg-blue-900 text-white' : 'bg-white text-gray-500 hover:text-blue-900'}`}
+                  className={`px-3 py-1.5 text-sm font-semibold ${layoutMode === 'list' ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 hover:text-slate-900'}`}
                 >No cells</button>
                 <button
                   onClick={() => setLayoutAndClamp('cells')}
-                  className={`px-3 py-1.5 text-sm font-bold transition-all border-l-2 border-gray-200 ${layoutMode === 'cells' ? 'bg-blue-900 text-white' : 'bg-white text-gray-500 hover:text-blue-900'}`}
+                  className={`border-l border-slate-300 px-3 py-1.5 text-sm font-semibold ${layoutMode === 'cells' ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 hover:text-slate-900'}`}
                 >Cells</button>
               </div>
             </div>
-
-            <div className="w-px self-stretch bg-gray-200 flex-shrink-0" />
-
-            <div className="flex items-center gap-2">
-              <label className="text-xs font-bold text-gray-400 uppercase tracking-widest whitespace-nowrap">Questions</label>
+            <div className="mt-3 flex items-center gap-2">
               <input
                 type="number"
                 min={21}
@@ -662,104 +546,60 @@ export default function TimesTablesQuizGenerator() {
                 value={qInput}
                 onChange={e => setQInput(e.target.value)}
                 onBlur={commitQInput}
-                className="w-16 px-2 py-1.5 border border-slate-200 rounded-lg text-sm font-bold text-gray-800 text-center focus:outline-none focus:border-blue-900"
+                aria-label={`Number of questions, 21 to ${maxQ}`}
+                className="w-16 rounded-lg border border-slate-300 px-2 py-1.5 text-center text-sm font-semibold text-slate-800 focus:border-indigo-600 focus:outline-none"
               />
-              <span className="text-xs text-gray-400 font-semibold whitespace-nowrap">max {maxQ}</span>
+              <span className="text-xs font-semibold text-slate-400">questions (21–{maxQ})</span>
             </div>
-          </div>
+          </GeneratorSection>
 
-          {/* Error */}
-          {error && (
-            <div className="mb-4 px-4 py-3 bg-red-50 border-2 border-red-400 rounded-xl text-red-700 font-semibold text-sm text-center">
-              {error}
-            </div>
-          )}
-
-          {/* Buttons */}
-          <div className="flex gap-3 mb-6">
-            <button
-              onClick={handleGeneratePreview}
-              disabled={!canGenerate}
-              className={`flex-1 py-3.5 rounded-xl font-bold text-base flex items-center justify-center gap-2 transition-all ${
-                !canGenerate
-                  ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                  : 'bg-white border-2 border-blue-900 text-blue-900 hover:bg-blue-50 shadow-sm'}`}
-            >
-              <Eye size={20} /> Preview
-            </button>
-            <button
-              onClick={handleGeneratePDF}
-              disabled={!canGenerate}
-              className={`flex-1 py-3.5 rounded-xl font-bold text-base flex items-center justify-center gap-2 transition-all ${
-                !canGenerate
-                  ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                  : 'bg-blue-900 text-white hover:bg-blue-800 shadow-card'}`}
-            >
-              <Download size={20} /> Generate PDF
-            </button>
-          </div>
-
-          {/* Preview */}
-          {previewQuestions.length > 0 && (
-            <div className="bg-white rounded-2xl shadow-card p-6 mb-6">
-              <div className="flex items-baseline justify-between mb-1">
-                <h2 className="text-lg font-bold" style={{ color: '#000000' }}>
-                  Preview — {previewQuestions.length} questions
-                </h2>
-              </div>
-              <p className="text-sm text-gray-400 mb-4 font-semibold flex items-center gap-1">
-                Hover a question and click <RefreshCw size={13} className="inline" /> to swap it for a new one
-              </p>
-              <div className="grid grid-cols-3 gap-2">
-                {previewQuestions.map((q, idx) => (
-                  <Fragment key={q.key}>
-                    {separateSections && bothFormats && q.missing && idx > 0 && !previewQuestions[idx - 1].missing && (
-                      <div className="col-span-3 w-3/5 mx-auto border-b border-gray-300 my-1" />
-                    )}
-                    <div className="group relative p-3 bg-gray-50 rounded-lg border border-gray-100 hover:border-blue-200 transition-colors">
-                      <span className="text-sm font-semibold text-gray-800 pr-5 block">
-                        {idx + 1}. {q.question}
-                      </span>
-                      <button
-                        onClick={() => regenPreviewQuestion(idx)}
-                        title="Refresh this question"
-                        className="absolute top-2 right-2 p-1 rounded text-gray-300 hover:text-blue-900 hover:bg-blue-50 opacity-0 group-hover:opacity-100 transition-all"
-                      >
-                        <RefreshCw size={13} />
-                      </button>
-                    </div>
-                  </Fragment>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Info */}
-          <div className="bg-white rounded-2xl shadow-card p-6">
-            <h3 className="font-bold text-gray-900 mb-3">How it works</h3>
-            <ul className="space-y-1.5 text-sm text-gray-600">
-              {[
-                'Pick one or both operations (× and/or ÷), then choose your question format — Standard (answer at the end) or Missing Factor (gap in the middle), or both together.',
-                'With both formats on, set what percentage of questions are missing factor, and choose whether they are mixed in or grouped into a separate section below a divider line.',
-                'Use Exclude × 1 / ÷ 1 to drop the trivial one-times-table facts, and Suppress duplicates so 4 × 5 and 5 × 4 are never both included.',
-                'Select which times tables to include from 1–20.',
-                '"No cells" generates a numbered list (21–60 questions). "Cells" generates a bordered grid (21–45 cells).',
-                'Preview shows the full worksheet — hover any question and click the refresh icon to swap just that one. Generate PDF opens a printable worksheet with an answer key on the second page.',
-              ].map((t, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <span className="text-blue-900 font-bold mt-0.5">·</span>
-                  <span>{t}</span>
-                </li>
+          <GeneratorSection label="Fine-tuning">
+            <p className="mb-2 text-xs text-slate-500">Leave out facts</p>
+            <div className="mb-3 flex flex-wrap gap-2">
+              {[1, 2, 5, 10].map(f => (
+                <Chip key={f} label={`×${f} / ÷${f}`} active={excludedFactors.includes(f)} onToggle={() => toggleFactor(f)} />
               ))}
-            </ul>
+            </div>
+            {includeMultiply && (
+              <TogglePill label="No 4×5 / 5×4 duplicates" checked={suppressCommutative} onChange={setSuppressCommutative} />
+            )}
+            {includeDivide && (
+              <TogglePill label="No n ÷ n = 1" checked={suppressSelfDivide} onChange={setSuppressSelfDivide} />
+            )}
+          </GeneratorSection>
+        </>
+      }
+    >
+      {previewQuestions.length === 0 ? (
+        <p className="py-16 text-center text-slate-500">Choose a times table, an operation and a question format to see your worksheet.</p>
+      ) : (
+        <>
+          <p className="mb-3 flex items-center gap-1 text-sm text-slate-400">
+            Hover a question and click <RefreshCw size={13} className="inline" /> to swap just that one
+          </p>
+          <div className="grid grid-cols-3 gap-2">
+            {previewQuestions.map((q, idx) => (
+              <Fragment key={q.key}>
+                {separateSections && bothFormats && q.missing && idx > 0 && !previewQuestions[idx - 1].missing && (
+                  <div className="col-span-full mx-auto my-1 w-3/5 border-b border-slate-300" />
+                )}
+                <div className="group relative rounded-lg border border-slate-100 bg-slate-50 p-3 transition-colors hover:border-slate-300">
+                  <span className="block pr-5 text-sm font-semibold text-slate-800">
+                    {idx + 1}. {q.question}
+                  </span>
+                  <button
+                    onClick={() => regenPreviewQuestion(idx)}
+                    title="Swap this question"
+                    className="absolute right-2 top-2 rounded p-1 text-slate-300 opacity-0 transition-all hover:bg-indigo-50 hover:text-indigo-600 group-hover:opacity-100"
+                  >
+                    <RefreshCw size={13} />
+                  </button>
+                </div>
+              </Fragment>
+            ))}
           </div>
-
-        </div>
-      </div>
-    </>
+        </>
+      )}
+    </GeneratorWorkspace>
   );
 }
-
-
-
-

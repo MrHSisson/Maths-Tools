@@ -31,6 +31,24 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-20 — Algebra Tiles and Negative Counters restyled; desktop only
+
+The two whiteboard sandboxes (`src/tools/Interactive/AlgebraTiles.tsx`, `NegativeCounters.tsx`) had the old dark-blue header bar with a white Home label and burger. They now share `src/shared/components/SandboxChrome.tsx`: a `PAGE_BG` header with a hairline under it, a round Home button, a `font-semibold` title and a round menu button (`SandboxHeader`). Chrome only: the tray, canvas, tools, hotbar and menu contents are unchanged.
+
+Desktop only. The sandboxes have no phone layout. `DesktopOnly` wraps each one and, on a phone (or a tablet held upright, or "View as: Mobile"), shows a short "needs a larger screen" card with a Home button instead of the sandbox. Sideways tablets and laptops get the sandbox as before. The landing page already hides Interactive Tools on mobile (Codex, `hideOnMobile`); the notice covers direct links. The Project plan Devices dots for both start with Desktop ticked and Mobile unticked, like the generators.
+
+Checked headless at 1366×768 (menu opens, no console errors) and 390×800 (notice shown, no errors). Not done: Parallel Lines, Unit Circle and p-value explorers, Visualiser and the 404 page.
+
+Agent: Claude Code
+Notes: Planner Handoff block "standalone Generators restyle" (now also covers the two sandboxes).
+
+## 2026-12-20 — Project plan: Desktop and Mobile on every tool and page card
+
+Every tool and page card in the Project plan now has a **Devices** row of two green dots, Desktop and Mobile, tapped to set like the chapter progress dots (they are plan nodes, `device:<tool>:desktop` and `:mobile`, kept out of the task counts and lists). The first tick is seeded in `src/projectPlan/catalogue.ts`: everything starts on Desktop; Mobile starts ticked except for the four PDF generators, which are desktop only. The Mobile ticks for the other tools are a starting assumption, not a checked fact: untick any that do not work on a phone (the Visualiser's camera is one to check).
+
+Agent: Claude Code
+Notes: Planner Handoff block "standalone Generators restyle" (now also covers `src/projectPlan/`).
+
 ## 2026-12-20 — MC source extraction and synthesis
 
 Linked the private page transcriptions to a clause-by-clause MC synthesis in specs/knowledge. Updated the Further Maths playbook and review procedure. Independent checks in both directions remain open. No resource builds, merge or next topic.
@@ -72,6 +90,21 @@ Cards, tasks and playbooks can appear in several places. Edits stay together and
 
 Agent: Codex
 Notes: Branch codex/knowledge-mc. Build Log block "Knowledge Base workflow (Codex)".
+
+## 2026-12-20 — The four standalone PDF generators on the quiet page style
+
+Times Tables, Negative Operations, Multiplication Methods and Functional Skills (`src/tools/Generators/`) were the oldest pages on the site: a dark-blue header bar, `border-2` and `font-bold` controls, a heavy rule under the title, blue-900 selected states. They now share one small kit, `src/shared/components/GeneratorChrome.tsx` (`GeneratorPage`, `GeneratorChip`, `GeneratorCheck`, `GeneratorButton`, `GeneratorError`), and follow the Visual direction in `CLAUDE.md`: `PAGE_BG` page, a round Home button beside a `text-3xl` semibold title (no header bar, no divider rule), `rounded-2xl border border-slate-300 shadow-card` cards, 1px borders, semibold controls, indigo selected state and primary button, slate text.
+
+Chrome only. The questions, option logic and printed PDFs are untouched. Small fixes on the way: Multiplication's structure choice is now three chips instead of radio buttons (same state); Negative Operations' four near-identical operation blocks are one mapped block; Checked at 1024, 1366 and 1920 wide: no sideways overflow, no console errors.
+
+New layout (Multiplication Methods, Times Tables, Negative Operations): the page is the worksheet, not a form. `GeneratorWorkspace` (in `GeneratorChrome.tsx`) puts a sticky options panel on the left and a live worksheet preview on the right. The preview redraws as options change, Shuffle draws a new set, and Download PDF (in the preview toolbar) prints exactly what is shown. Each opens with a sensible default ticked so a worksheet is already on the page (2-digit × 2-digit; times tables 2–12 multiply; addition, all sign combinations). Times Tables' "More options" popover is now a Fine-tuning section in the panel. Desktop and sideways tablet only: Harry is hiding the generators on phones, so there is no phone layout.
+
+Functional Skills keeps its own two-column builder (topic tabs and skill tiles beside "Your worksheet"), restyled only.
+
+Not done: ToolShell tools (own restyle, `useRestyle`), Studio pages, the PDF/print HTML of these generators.
+
+Agent: Claude Code
+Notes: Planner Handoff block "standalone Generators restyle".
 
 ## 2026-12-19 — Visualiser and worksheet library
 

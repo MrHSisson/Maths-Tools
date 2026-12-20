@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Home, Eye, Download } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { GeneratorWorkspace, GeneratorSection, GeneratorCheck } from '../../shared/components/GeneratorChrome';
 import { openPrintWindow } from '../../shared';
 
 // NEGATIVE NUMBERS OPERATIONS
@@ -550,7 +550,7 @@ document.addEventListener("DOMContentLoaded", function() {
 export default function NegativeNumbersOperations() {
   // Per-operation combination state
   const [operationCombinations, setOperationCombinations] = useState<Record<OperationType, SignCombination[]>>({
-    addition: [],
+    addition: ['pos_pos', 'pos_neg', 'neg_pos', 'neg_neg'],
     subtraction: [],
     multiplication: [],
     division: [],
@@ -588,32 +588,15 @@ export default function NegativeNumbersOperations() {
     setError('');
   };
 
-  const handleGeneratePreview = (): void => {
-    const activeOperations = (Object.keys(operationCombinations) as OperationType[])
-      .filter(op => operationCombinations[op].length > 0);
-
-    if (activeOperations.length === 0) {
-      setError('Please select at least one operation and sign combination');
-      return;
-    }
-
-    if (!standardQuestions && !missingNumberQuestions) {
-      setError('Please select at least one question type (standard or missing number)');
-      return;
-    }
-
-    // Calculate percentage: both checked = 50%, only missing = 100%, only standard = 0%
+  // The worksheet preview is live: it redraws when the operations, the question styles or the count change; Shuffle draws a new set.
+  const shuffleQuestions = (): void => {
+    const hasOperation = (Object.keys(operationCombinations) as OperationType[]).some(op => operationCombinations[op].length > 0);
+    if (!hasOperation || (!standardQuestions && !missingNumberQuestions)) { setPreviewQuestions([]); return; }
+    // Both styles ticked = 50% missing number, only missing = 100%, only standard = 0%
     const missingPercent = standardQuestions && missingNumberQuestions ? 50 : missingNumberQuestions ? 100 : 0;
-    const questions = generateQuestions(operationCombinations, numQuestions, useBrackets, missingPercent);
-
-    if (questions.length === 0) {
-      setError('No questions could be generated with the current settings');
-      return;
-    }
-
-    setPreviewQuestions(questions);
-    setError('');
+    setPreviewQuestions(generateQuestions(operationCombinations, numQuestions, useBrackets, missingPercent));
   };
+  useEffect(shuffleQuestions, [operationCombinations, numQuestions, useBrackets, standardQuestions, missingNumberQuestions]); // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: redraw only when the question set changes, not on every render
 
   const handleGeneratePDF = (): void => {
     const activeOperations = (Object.keys(operationCombinations) as OperationType[])
@@ -641,215 +624,62 @@ export default function NegativeNumbersOperations() {
     setError('');
   };
 
+  const noOperation = (Object.keys(operationCombinations) as OperationType[]).every(op => operationCombinations[op].length === 0) || (!standardQuestions && !missingNumberQuestions);
+  const opBlocks: { op: OperationType; title: string; sym: string }[] = [
+    { op: 'addition', title: 'Addition (+)', sym: '+' },
+    { op: 'subtraction', title: 'Subtraction (−)', sym: '−' },
+    { op: 'multiplication', title: 'Multiplication (×)', sym: '×' },
+    { op: 'division', title: 'Division (÷)', sym: '÷' },
+  ];
+  const comboLabel = (combo: SignCombination, sym: string) => {
+    const [a, b] = combo.split('_');
+    const word = (x: string) => (x === 'pos' ? 'Positive' : 'Negative');
+    return `${word(a)} ${sym} ${word(b)}`;
+  };
   return (
-    <>
-      {/* Header Bar */}
-      <div className="bg-blue-900 shadow-card" style={{backgroundColor:"#1e3a8a"}}>
-        <div className="max-w-6xl mx-auto px-8 py-4 flex justify-between items-center">
-          <button 
-            onClick={() => window.location.href = '/'}
-            className="flex items-center gap-2 text-white hover:bg-blue-800 px-4 py-2 rounded-lg transition-colors"
-          >
-            <Home size={24} />
-            <span className="font-semibold text-lg">Home</span>
-          </button>
-          
-        </div>
-      </div>
-      
-      {/* Main Content */}
-      <div className="min-h-screen p-8" style={{ backgroundColor: '#f8f9fb' }}>
-        <div className="max-w-6xl mx-auto">
-          <h1 className="text-3xl font-semibold tracking-tight text-center mb-8" style={{ color: "#0f172a" }}>
-            {TOOL_CONFIG.pageTitle}
-          </h1>
-          
-          <div className="flex justify-center mb-8">
-            <div style={{ width: '90%', height: '2px', backgroundColor: '#d1d5db' }}></div>
-          </div>
-          
-          {/* Configuration Panel */}
-          <div className="bg-white rounded-xl shadow-card p-8 mb-8">
-            <h2 className="text-2xl font-bold text-center mb-4" style={{ color: '#000000' }}>
-              Customisation Options
-            </h2>
-
-            <div className="flex justify-center mb-6">
-              <div style={{ width: '100%', height: '1px', backgroundColor: '#e5e7eb' }}></div>
-            </div>
-
-            {/* Operation Selection Grid */}
-            <div className="mb-8">
-              <div className="grid grid-cols-2 gap-8 max-w-2xl mx-auto">
-
-                {/* Addition */}
-                <div className="text-center">
-                  <label className="flex items-center justify-center gap-3 cursor-pointer mb-3">
-                    <input 
-                      type="checkbox" 
-                      checked={isOperationFullySelected('addition')}
-                      onChange={() => toggleOperation('addition')}
-                      className="w-5 h-5 cursor-pointer"
-                      style={{ accentColor: '#1e3a8a' }}
-                    />
-                    <span className="text-xl font-bold" style={{ color: '#000000' }}>Addition (+)</span>
-                  </label>
-                  <div className="flex flex-col gap-2 items-center">
-                    {(['pos_pos', 'pos_neg', 'neg_pos', 'neg_neg'] as SignCombination[]).map(combo => (
-                      <label key={combo} className="flex items-center gap-2 cursor-pointer text-gray-700">
-                        <input 
-                          type="checkbox"
-                          checked={operationCombinations.addition.includes(combo)}
-                          onChange={() => toggleCombination('addition', combo)}
-                          className="w-4 h-4 cursor-pointer"
-                          style={{ accentColor: '#1e3a8a' }}
-                        />
-                        <span>{combo === 'pos_pos' ? 'Positive + Positive' : combo === 'pos_neg' ? 'Positive + Negative' : combo === 'neg_pos' ? 'Negative + Positive' : 'Negative + Negative'}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Subtraction */}
-                <div className="text-center">
-                  <label className="flex items-center justify-center gap-3 cursor-pointer mb-3">
-                    <input 
-                      type="checkbox" 
-                      checked={isOperationFullySelected('subtraction')}
-                      onChange={() => toggleOperation('subtraction')}
-                      className="w-5 h-5 cursor-pointer"
-                      style={{ accentColor: '#1e3a8a' }}
-                    />
-                    <span className="text-xl font-bold" style={{ color: '#000000' }}>Subtraction (−)</span>
-                  </label>
-                  <div className="flex flex-col gap-2 items-center">
-                    {(['pos_pos', 'pos_neg', 'neg_pos', 'neg_neg'] as SignCombination[]).map(combo => (
-                      <label key={combo} className="flex items-center gap-2 cursor-pointer text-gray-700">
-                        <input 
-                          type="checkbox"
-                          checked={operationCombinations.subtraction.includes(combo)}
-                          onChange={() => toggleCombination('subtraction', combo)}
-                          className="w-4 h-4 cursor-pointer"
-                          style={{ accentColor: '#1e3a8a' }}
-                        />
-                        <span>{combo === 'pos_pos' ? 'Positive − Positive' : combo === 'pos_neg' ? 'Positive − Negative' : combo === 'neg_pos' ? 'Negative − Positive' : 'Negative − Negative'}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Multiplication */}
-                <div className="text-center">
-                  <label className="flex items-center justify-center gap-3 cursor-pointer mb-3">
-                    <input 
-                      type="checkbox" 
-                      checked={isOperationFullySelected('multiplication')}
-                      onChange={() => toggleOperation('multiplication')}
-                      className="w-5 h-5 cursor-pointer"
-                      style={{ accentColor: '#1e3a8a' }}
-                    />
-                    <span className="text-xl font-bold" style={{ color: '#000000' }}>Multiplication (×)</span>
-                  </label>
-                  <div className="flex flex-col gap-2 items-center">
-                    {(['pos_pos', 'pos_neg', 'neg_pos', 'neg_neg'] as SignCombination[]).map(combo => (
-                      <label key={combo} className="flex items-center gap-2 cursor-pointer text-gray-700">
-                        <input 
-                          type="checkbox"
-                          checked={operationCombinations.multiplication.includes(combo)}
-                          onChange={() => toggleCombination('multiplication', combo)}
-                          className="w-4 h-4 cursor-pointer"
-                          style={{ accentColor: '#1e3a8a' }}
-                        />
-                        <span>{combo === 'pos_pos' ? 'Positive × Positive' : combo === 'pos_neg' ? 'Positive × Negative' : combo === 'neg_pos' ? 'Negative × Positive' : 'Negative × Negative'}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Division */}
-                <div className="text-center">
-                  <label className="flex items-center justify-center gap-3 cursor-pointer mb-3">
-                    <input 
-                      type="checkbox" 
-                      checked={isOperationFullySelected('division')}
-                      onChange={() => toggleOperation('division')}
-                      className="w-5 h-5 cursor-pointer"
-                      style={{ accentColor: '#1e3a8a' }}
-                    />
-                    <span className="text-xl font-bold" style={{ color: '#000000' }}>Division (÷)</span>
-                  </label>
-                  <div className="flex flex-col gap-2 items-center">
-                    {(['pos_pos', 'pos_neg', 'neg_pos', 'neg_neg'] as SignCombination[]).map(combo => (
-                      <label key={combo} className="flex items-center gap-2 cursor-pointer text-gray-700">
-                        <input 
-                          type="checkbox"
-                          checked={operationCombinations.division.includes(combo)}
-                          onChange={() => toggleCombination('division', combo)}
-                          className="w-4 h-4 cursor-pointer"
-                          style={{ accentColor: '#1e3a8a' }}
-                        />
-                        <span>{combo === 'pos_pos' ? 'Positive ÷ Positive' : combo === 'pos_neg' ? 'Positive ÷ Negative' : combo === 'neg_pos' ? 'Negative ÷ Positive' : 'Negative ÷ Negative'}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-
+    <GeneratorWorkspace
+      title={TOOL_CONFIG.pageTitle}
+      previewLabel={`Worksheet preview · ${previewQuestions.length} questions`}
+      canAct={!noOperation}
+      error={error}
+      onShuffle={shuffleQuestions}
+      onDownload={handleGeneratePDF}
+      controls={
+        <>
+          {opBlocks.map(({ op, title, sym }) => (
+            <GeneratorSection key={op} label={title}>
+              <div className="mb-2">
+                <GeneratorCheck checked={isOperationFullySelected(op)} onChange={() => toggleOperation(op)}>All combinations</GeneratorCheck>
               </div>
+              <div className="flex flex-col gap-1.5 pl-7 text-sm text-slate-700">
+                {(['pos_pos', 'pos_neg', 'neg_pos', 'neg_neg'] as SignCombination[]).map(combo => (
+                  <label key={combo} className="flex cursor-pointer items-center gap-2">
+                    <input
+                      type="checkbox"
+                      checked={operationCombinations[op].includes(combo)}
+                      onChange={() => toggleCombination(op, combo)}
+                      className="h-4 w-4 cursor-pointer accent-indigo-600"
+                    />
+                    <span>{comboLabel(combo, sym)}</span>
+                  </label>
+                ))}
+              </div>
+            </GeneratorSection>
+          ))}
+          <GeneratorSection label="Question style">
+            <div className="flex flex-col gap-2.5">
+              <GeneratorCheck checked={useBrackets} onChange={() => setUseBrackets(!useBrackets)}>Use brackets for negative numbers</GeneratorCheck>
+              <GeneratorCheck checked={standardQuestions} onChange={() => setStandardQuestions(!standardQuestions)} hint="e.g. 2 + 3 = ___">Standard questions</GeneratorCheck>
+              <GeneratorCheck checked={missingNumberQuestions} onChange={() => setMissingNumberQuestions(!missingNumberQuestions)} hint="e.g. 2 + __ = 5">Missing number questions</GeneratorCheck>
             </div>
-
-            <div className="flex justify-center my-6">
-              <div style={{ width: '80%', height: '1px', backgroundColor: '#e5e7eb' }}></div>
-            </div>
-
-            {/* All Question Options */}
-            <div className="flex flex-col justify-center items-center gap-2 mb-6">
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input 
-                  type="checkbox" 
-                  checked={useBrackets}
-                  onChange={(e) => setUseBrackets(e.target.checked)}
-                  className="w-5 h-5 cursor-pointer"
-                  style={{ accentColor: '#1e3a8a' }}
-                />
-                <span className="text-lg font-semibold" style={{ color: '#000000' }}>
-                  Use brackets for negative numbers
-                </span>
-              </label>
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input 
-                  type="checkbox" 
-                  checked={standardQuestions}
-                  onChange={(e) => setStandardQuestions(e.target.checked)}
-                  className="w-5 h-5 cursor-pointer"
-                  style={{ accentColor: '#1e3a8a' }}
-                />
-                <span className="text-lg font-semibold" style={{ color: '#000000' }}>
-                  Standard questions (e.g., 2 + 3 = ___)
-                </span>
-              </label>
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input 
-                  type="checkbox" 
-                  checked={missingNumberQuestions}
-                  onChange={(e) => setMissingNumberQuestions(e.target.checked)}
-                  className="w-5 h-5 cursor-pointer"
-                  style={{ accentColor: '#1e3a8a' }}
-                />
-                <span className="text-lg font-semibold" style={{ color: '#000000' }}>
-                  Missing number questions (e.g., 2 + __ = 5)
-                </span>
-              </label>
-            </div>
-
-            {/* Number of Questions */}
-            <div className="flex justify-center items-center gap-4 mb-6">
-              <label className="text-lg font-semibold" style={{ color: '#000000' }}>
-                Questions (15-45):
-              </label>
-              <input 
-                type="number" 
-                min="15" 
-                max="45" 
+          </GeneratorSection>
+          <GeneratorSection label="Questions">
+            <div className="flex items-center gap-3">
+              <input
+                aria-label="Number of questions, 15 to 45"
+                type="number"
+                min="15"
+                max="45"
                 value={numQuestions}
                 onChange={(e) => {
                   const val = parseInt(e.target.value) || 15;
@@ -860,115 +690,27 @@ export default function NegativeNumbersOperations() {
                     setError('Please enter a number between 15 and 45');
                   }
                 }}
-                className="w-24 px-4 py-2 border border-slate-200 rounded-lg text-lg"
+                className="w-20 rounded-lg border border-slate-300 px-3 py-1.5 text-center text-base focus:border-indigo-600 focus:outline-none"
               />
+              <span className="text-sm text-slate-500">15–45</span>
             </div>
-
-            {/* Error Message */}
-            {error && (
-              <div className="flex justify-center mb-4">
-                <div className="px-4 py-2 bg-red-100 border-2 border-red-500 rounded-lg text-red-700 font-semibold">
-                  {error}
-                </div>
-              </div>
-            )}
-
-            {/* Generate Buttons */}
-            <div className="flex justify-center gap-4">
-              <button 
-                onClick={handleGeneratePreview}
-                disabled={(Object.keys(operationCombinations) as OperationType[]).every(op => operationCombinations[op].length === 0)}
-                className={`px-8 py-3 rounded-lg font-bold text-lg flex items-center gap-2 transition-all ${
-                  (Object.keys(operationCombinations) as OperationType[]).every(op => operationCombinations[op].length === 0)
-                    ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                    : 'bg-blue-900 text-white hover:bg-blue-800 shadow-card'
-                }`}
-              >
-                <Eye size={24} />
-                Generate Example
-              </button>
-              <button 
-                onClick={handleGeneratePDF}
-                disabled={(Object.keys(operationCombinations) as OperationType[]).every(op => operationCombinations[op].length === 0)}
-                className={`px-8 py-3 rounded-lg font-bold text-lg flex items-center gap-2 transition-all ${
-                  (Object.keys(operationCombinations) as OperationType[]).every(op => operationCombinations[op].length === 0)
-                    ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                    : 'bg-blue-900 text-white hover:bg-blue-800 shadow-card'
-                }`}
-              >
-                <Download size={24} />
-                Generate PDF
-              </button>
+          </GeneratorSection>
+        </>
+      }
+    >
+      {previewQuestions.length === 0 ? (
+        <p className="py-16 text-center text-slate-500">Choose an operation and a question style to see your worksheet.</p>
+      ) : (
+        <div className="grid grid-cols-3 gap-x-6 gap-y-1">
+          {previewQuestions.map((q, idx) => (
+            <div key={idx} className="p-2">
+              <span className="text-lg font-semibold text-slate-900">
+                {idx + 1}. {q.question.includes('__') ? q.question : `${q.question} = ___`}
+              </span>
             </div>
-          </div>
-
-          {/* Preview Questions */}
-          {previewQuestions.length > 0 && (
-            <div className="bg-white rounded-xl shadow-card p-8 mb-8">
-              <h2 className="text-3xl font-bold text-center mb-6" style={{ color: '#000000' }}>
-                Question Preview
-              </h2>
-              <div className="grid grid-cols-3 gap-6">
-                {previewQuestions.slice(0, 12).map((q, idx) => (
-                  <div key={idx} className="p-3">
-                    <span className="text-xl font-semibold" style={{ color: '#000000' }}>
-                      {idx + 1}. {q.question.includes('__') ? q.question : `${q.question} = ___`}
-                    </span>
-                  </div>
-                ))}
-              </div>
-              {previewQuestions.length > 12 && (
-                <p className="text-center mt-6 text-gray-700 font-semibold text-lg">
-                  ...plus {previewQuestions.length - 12} more questions
-                </p>
-              )}
-            </div>
-          )}
-
-          {/* Info Box */}
-          <div className="bg-white rounded-xl shadow-card p-6">
-            <h3 className="text-xl font-bold mb-3" style={{ color: '#000000' }}>How it works:</h3>
-            <ul className="space-y-2 text-gray-700">
-              <li className="flex items-start gap-2">
-                <span className="text-blue-900 font-bold">•</span>
-                <span>Select which operations you want to practice</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-blue-900 font-bold">•</span>
-                <span>Uncheck specific sign combinations if you want to focus on particular cases</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-blue-900 font-bold">•</span>
-                <span>Addition and Subtraction use numbers from −25 to 25</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-blue-900 font-bold">•</span>
-                <span>Multiplication and Division tests up to 12×12</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-blue-900 font-bold">•</span>
-                <span>All division questions use integer results to keep focus on sign rules</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-blue-900 font-bold">•</span>
-                <span>Missing number questions put the unknown in different positions</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-blue-900 font-bold">•</span>
-                <span>Set the number of questions (15-45)</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-blue-900 font-bold">•</span>
-                <span>Click "Generate Example" to see your style of questions</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-blue-900 font-bold">•</span>
-                <span>Click "Generate PDF" to generate your worksheet in a new tab</span>
-              </li>
-            </ul>
-          </div>
+          ))}
         </div>
-      </div>
-    </>
+      )}
+    </GeneratorWorkspace>
   );
 }

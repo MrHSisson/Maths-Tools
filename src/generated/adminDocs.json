@@ -2405,6 +2405,12 @@
       {
        "t": "p",
        "s": "Use the shared View as controls. Follow the current sizing rules in CLAUDE.md. Use screenshots for visual judgement when needed."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Every tool, page and chapter card in the Project plan has a Devices row (Desktop, Mobile) of green dots. Generators and the two whiteboard sandboxes (Algebra Tiles, Negative Counters) are desktop only: the sandboxes show a \"needs a larger screen\" notice on a phone (`DesktopOnly`, `src/shared/components/SandboxChrome.tsx`)."
+       ]
       }
      ]
     }
@@ -3939,8 +3945,20 @@
     }
    ]
   },
+  "algebra-tiles": {
+   "changes": [
+    {
+     "date": "2026-12-20",
+     "title": "Algebra Tiles and Negative Counters restyled; desktop only"
+    }
+   ]
+  },
   "negative-counters": {
    "changes": [
+    {
+     "date": "2026-12-20",
+     "title": "Algebra Tiles and Negative Counters restyled; desktop only"
+    },
     {
      "date": "2026-10-03",
      "title": "Negative counters (shared representation + sandbox)"

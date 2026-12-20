@@ -2,7 +2,7 @@ import { FurtherMathsProgress, layerLabels, topicLayers } from "./FurtherMathsPr
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Check, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Search, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { structureSections, cardDots, chapterDeliverableIds, hubTitles, knowledgeParts, playbookParents, studioRows, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
+import { structureSections, cardDotRows, chapterDeliverableIds, hubTitles, knowledgeParts, playbookParents, studioRows, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan, type TaskList } from "../../api/_projectPlan";
 import { useProjectPlan } from "./useProjectPlan";
 import { FEATURES, TOOLS } from "../admin/facts";
@@ -422,13 +422,12 @@ function StudioMatrix({ index, select }: { index: PlanIndex; select: (id: string
   </Collapsible>;
 }
 
-/** A card's own row of dots (a chapter's progress, or a tool's Studio migration), each tapped to set it. */
-function CardDots({ id, plan, index, save }: { id: string; plan: ProjectPlan; index: PlanIndex; save: Save }) {
-  const dots = cardDots(id);
-  if (!dots) return null;
+/** A card's own row of dots (a chapter's progress, a tool's Studio migration or the devices it works on), each tapped to set it. */
+function CardDots({ id, dots, plan, index, save }: { id: string; dots: ReturnType<typeof cardDotRows>[number]; plan: ProjectPlan; index: PlanIndex; save: Save }) {
   const { cells } = dots;
+  const progress = dots.title === "Progress";
   const group = (label: string, items: typeof cells) => (
-    <ul className={`grid gap-1 ${label === "Read" ? "grid-cols-2 border-b border-slate-200" : "grid-cols-4"}`} aria-label={label}>{items.map(cell => {
+    <ul className={`grid gap-1 ${label === "Read" ? "grid-cols-2 border-b border-slate-200" : label === "Devices" ? "grid-cols-2" : "grid-cols-4"}`} aria-label={label}>{items.map(cell => {
       const node = index.byId.get(cell.id);
       return node && <li key={cell.id}>
         <button type="button" role="checkbox" aria-checked={node.done} title={node.overview || cell.title}
@@ -441,9 +440,11 @@ function CardDots({ id, plan, index, save }: { id: string; plan: ProjectPlan; in
     })}</ul>
   );
   return <Collapsible title={dots.title} label={dots.title} defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">{cells.filter(cell => index.byId.get(cell.id)?.done).length}/{cells.length}</span>}>
-    {group("Read", cells.slice(0, READ_COLUMNS))}
-    <FurtherMathsProgress id={id} />
-    {group("Built", cells.slice(READ_COLUMNS))}
+    {progress ? <>
+      {group("Read", cells.slice(0, READ_COLUMNS))}
+      <FurtherMathsProgress id={id} />
+      {group("Built", cells.slice(READ_COLUMNS))}
+    </> : group(dots.title, cells)}
     <p className="pt-1 text-xs text-slate-500">{dots.note}</p>
   </Collapsible>;
 }
@@ -1009,7 +1010,7 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
       {playbook?.id === "knowledge-base" && <PlaybookParts parent={playbook.id} index={index} select={select} />}
       {playbook && <PlaybookBody book={playbook} />}
       {playbook?.id === "depth" && <DepthRollout index={index} select={select} />}
-      <CardDots id={node.id} plan={plan} index={index} save={save} />
+      {cardDotRows(node.id).map(dots => <CardDots key={dots.title} id={node.id} dots={dots} plan={plan} index={index} save={save} />)}
       {(playbook?.id === "a-level-further-maths" || playbook?.id === "knowledge-base") && <ChapterMatrix hubs={Object.values(matrixHubs).flat()} index={index} select={select} />}
       {playbook?.id === "studio-migration" && <StudioMatrix index={index} select={select} />}
       {playbook && playbook.id !== "knowledge-base" && Object.values(playbookParents).includes(playbook.id) && <PlaybookParts parent={playbook.id} index={index} select={select} />}

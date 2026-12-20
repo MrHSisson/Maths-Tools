@@ -4,7 +4,7 @@ import { GET, POST } from "../../api/project-plan";
 import { deletePlanTask, emptyPlan, isProjectPlan, makeNode, withoutReviews } from "../../api/_projectPlan";
 import { planRequestedByUrl } from "../projectPlan/openPlan";
 import { mergeEdit } from "../projectPlan/mergePlan";
-import { structureSections, treeForRoot, chapterDeliverableIds, cardDots, chapterMatrix, studioRows, matrixHubs, routesById, withCatalogue } from "../projectPlan/catalogue";
+import { structureSections, treeForRoot, chapterDeliverableIds, cardDots, cardDotRows, chapterMatrix, studioRows, matrixHubs, routesById, withCatalogue } from "../projectPlan/catalogue";
 
 vi.mock("@vercel/blob", async importOriginal => ({
   ...await importOriginal<typeof import("@vercel/blob")>(),
@@ -44,8 +44,23 @@ describe("shared project plan", () => {
     expect(cardDots("spec:DD")?.cells.map(cell => cell.title)).toEqual(["Textbook", "Exam Questions", "Subtools", "Exam Question Generator", "Topic on a Page", "Flashcards"]);
     expect(cardDots("spec:DD")?.cells.every(cell => chapterDeliverableIds.has(cell.id))).toBe(true);
     expect(chapterDeliverableIds.has("spec:DD:roadmap")).toBe(true);
-    expect(cardDots("dimensional-analysis")).toBeNull();
-    expect(cardDots("standard-form")).toBeNull();
+    expect(cardDots("subtool:rounding:sf")).toBeNull();
+  });
+
+  it("tracks Desktop and Mobile on every tool and page card, and the generators start desktop only", () => {
+    for (const id of ["standard-form", "visualiser", "times-tables"]) {
+      const dots = cardDots(id);
+      expect(dots?.cells.map(cell => cell.title)).toEqual(["Desktop", "Mobile"]);
+      expect(dots?.cells.every(cell => chapterDeliverableIds.has(cell.id))).toBe(true);
+    }
+    expect(cardDotRows("spec:DD").map(row => row.title)).toEqual(["Progress", "Devices"]);
+    const seeded = withCatalogue({ ...emptyPlan });
+    const done = (id: string) => seeded.nodes.find(node => node.id === id)?.done;
+    expect(done("device:times-tables:desktop")).toBe(true);
+    expect(done("device:times-tables:mobile")).toBe(false);
+    expect(done("device:algebra-tiles:mobile")).toBe(false);
+    expect(done("device:negative-counters:mobile")).toBe(false);
+    expect(done("device:visualiser:mobile")).toBe(true);
   });
 
   it("lists every Decision and Mechanics tool once, and marks only those with a Studio page", () => {
@@ -55,7 +70,7 @@ describe("shared project plan", () => {
     expect(studioRows.filter(row => row.studio).map(row => row.id).sort()).toEqual(["cpa-changes", "cpa-charts", "cpa-exam", "cpa-networks", "cpa-times", "dimensional-analysis", "elastic-strings", "energy", "game-dominance", "game-lp", "game-mixed", "game-payoffs", "game-playsafe", "lp-exam", "lp-formulate", "lp-graphical", "lp-simplex", "minimum-spanning-tree", "network-flows", "power", "route-inspection", "travelling-salesperson", "work-done"]);
   });
 
-  it("adds seven editable deliverables to each Decision and Mechanics chapter", () => {
+  it("adds seven editable deliverables (and the two device dots) to each Decision and Mechanics chapter", () => {
     const saved = { ...tool, parent: "further-mechanics", overview: "An existing note" };
     const initial = withCatalogue({ ...emptyPlan, nodes: [saved] });
     expect(isProjectPlan(initial)).toBe(true);
@@ -63,7 +78,7 @@ describe("shared project plan", () => {
     expect([...chapterDeliverableIds].filter(id => id.startsWith("spec:"))).toHaveLength(84);
     for (const chapter of initial.nodes.filter(node => /^spec:[DM][A-G]$/.test(node.id))) {
       expect(initial.nodes.filter(node => node.parent === chapter.id && chapterDeliverableIds.has(node.id))
-        .map(node => node.title)).toEqual(["Textbook", "Exam Questions", "Flashcards", "Topic on a Page", "Exam Question Generator", "Subtools", "Student Roadmap"]);
+        .map(node => node.title)).toEqual(["Textbook", "Exam Questions", "Flashcards", "Topic on a Page", "Exam Question Generator", "Subtools", "Student Roadmap", "Desktop", "Mobile"]);
     }
     expect(initial.nodes.find(node => node.id === "spec:MC:flashcards")?.done).toBe(true);
     expect(initial.nodes.find(node => node.id === "spec:MA:exam")?.done).toBe(true);
