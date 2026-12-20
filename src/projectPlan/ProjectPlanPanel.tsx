@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Check, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Search, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { cardDots, chapterDeliverableIds, hubTitles, playbookParents, studioRows, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
+import { cardDotRows, chapterDeliverableIds, hubTitles, playbookParents, studioRows, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan, type TaskList } from "../../api/_projectPlan";
 import { useProjectPlan } from "./useProjectPlan";
 import { FEATURES, TOOLS } from "../admin/facts";
@@ -376,9 +376,7 @@ function StudioMatrix({ index, select }: { index: PlanIndex; select: (id: string
 }
 
 /** A card's own row of dots (a chapter's progress, or a tool's Studio migration), each tapped to set it. */
-function CardDots({ id, plan, index, save }: { id: string; plan: ProjectPlan; index: PlanIndex; save: Save }) {
-  const dots = cardDots(id);
-  if (!dots) return null;
+function CardDots({ dots, plan, index, save }: { dots: ReturnType<typeof cardDotRows>[number]; plan: ProjectPlan; index: PlanIndex; save: Save }) {
   const { cells } = dots;
   return <Collapsible title={dots.title} label={dots.title} defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">{cells.filter(cell => index.byId.get(cell.id)?.done).length}/{cells.length}</span>}>
     <ul className={`grid gap-1 ${cells.length > 4 ? "grid-cols-3 sm:grid-cols-6" : cells.length === 2 ? "grid-cols-2" : "grid-cols-4"}`} aria-label={dots.title}>{cells.map((cell, i) => {
@@ -906,7 +904,7 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
           <li key={id}><button className="min-h-11 break-words text-left text-teal-800 hover:underline" onClick={() => select(id)}>{index.byId.get(id)?.title}</button></li>
         ))}</ul>
       </div>}
-      <CardDots id={node.id} plan={plan} index={index} save={save} />
+      {cardDotRows(node.id).map(dots => <CardDots key={dots.title} dots={dots} plan={plan} index={index} save={save} />)}
       {playbook?.id === "studio-migration" && <StudioMatrix index={index} select={select} />}
       {playbook && Object.values(playbookParents).includes(playbook.id) && <PlaybookParts parent={playbook.id} index={index} select={select} />}
       {playbook && matrixHubs[playbook.id] && <ChapterMatrix hubs={matrixHubs[playbook.id]} index={index} select={select} />}
