@@ -1,0 +1,19 @@
+{
+  "topic": "TOPIC",
+  "qualification": "",
+  "scope": "",
+  "sources": "",
+  "sourceRevision": "",
+  "layer": "1b",
+  "step": "author",
+  "extraction": null,
+  "abstraction": null,
+  "findings": [],
+  "limits": [],
+  "next": "",
+  "dependsOn": [
+    "specs/knowledge/methodology.md",
+    "specs/knowledge/workflow.md",
+    "specs/knowledge/handoff.mjs"
+  ]
+}

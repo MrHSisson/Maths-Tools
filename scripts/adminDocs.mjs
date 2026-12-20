@@ -76,7 +76,8 @@ function readPlaybooks() {
     return {
       id: f.replace(/\.md$/, ""), title: lines[0].replace(/^# /, "").trim(),
       stage: head("Stage").toLowerCase(), status: head("Status"), measure: head("Measure"), updated: head("Updated"),
-      sections: sections(lines.slice(firstSection), ["## "]),
+      // Preserve step boundaries for the numbered workflow on each card.
+      sections: sections(lines.slice(firstSection).map(line => line.replace(/^\d+\. /, "- ")), ["## "]),
     };
   });
 }

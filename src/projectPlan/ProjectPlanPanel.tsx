@@ -1,7 +1,8 @@
+import { FurtherMathsProgress, layerLabels, topicLayers } from "./FurtherMathsProgress";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Check, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Search, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { cardDotRows, chapterDeliverableIds, hubTitles, playbookParents, studioRows, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
+import { structureSections, cardDotRows, chapterDeliverableIds, hubTitles, knowledgeParts, playbookParents, studioRows, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan, type TaskList } from "../../api/_projectPlan";
 import { useProjectPlan } from "./useProjectPlan";
 import { FEATURES, TOOLS } from "../admin/facts";
@@ -9,7 +10,7 @@ import { ToolsSection } from "../admin/ToolsSection";
 import { DecksSection } from "../admin/DecksSection";
 import { Dot } from "../admin/ui";
 import { PlanReference, isPlanReference } from "./PlanReference";
-import { Blocks, type Section } from "../admin/DevelopmentsPage";
+import { Blocks, inline, type Section } from "../admin/DevelopmentsPage";
 import docs from "../generated/adminDocs.json";
 import { PAGE_BG } from "../shared/colors";
 
@@ -202,11 +203,11 @@ function MapNode({ node, index, select, expandedIds, toggle, area = false, showS
 }
 
 interface PlaybookDoc { id: string; title: string; stage?: string; updated: string; sections: Section[] }
-const playbookDocs = docs.playbooks as unknown as PlaybookDoc[];
+const playbookDocs = [...docs.playbooks as unknown as PlaybookDoc[]].sort((a, b) => a.title.localeCompare(b.title));
 
 const playbookStages = [
-  { key: "established", label: "Established", note: "settled and in use" },
   { key: "developing", label: "Developing", note: "being built, rules may still move" },
+  { key: "established", label: "Established", note: "settled and in use" },
   { key: "conceptual", label: "Conceptual", note: "an idea, not started" },
 ];
 
@@ -222,11 +223,15 @@ function playbookOpenCount(index: PlanIndex, book: PlaybookDoc): number {
 }
 
 /** The parts of an umbrella playbook in the list: a fold that opens to show them, each a row of its own. */
-function PlaybookPartsList({ parts, row }: { parts: PlaybookDoc[]; row: (book: PlaybookDoc, part?: boolean) => ReactNode }) {
-  const [open, setOpen] = useState(true);
+function partsOf(parent: string) {
+  return playbookDocs.filter(book => playbookParents[book.id] === parent)
+    .sort((a, b) => knowledgeParts.indexOf(a.id) - knowledgeParts.indexOf(b.id));
+}
+
+function PlaybookPartsList({ parts, row, open, toggle }: { open: boolean; toggle: () => void; parts: PlaybookDoc[]; row: (book: PlaybookDoc, part?: boolean) => ReactNode }) {
   if (parts.length === 0) return null;
   return <div className="border-t border-slate-200">
-    <button type="button" className="flex min-h-9 w-full items-center gap-1 pl-3 text-left text-xs font-medium text-slate-600 hover:bg-slate-50" aria-expanded={open} onClick={() => setOpen(value => !value)}>
+    <button type="button" className="flex min-h-9 w-full items-center gap-1 pl-3 text-left text-xs font-medium text-slate-600 hover:bg-slate-50" aria-expanded={open} onClick={toggle}>
       {open ? <ChevronDown size={14} aria-hidden /> : <ChevronRight size={14} aria-hidden />}{parts.length} parts
     </button>
     {open && parts.map(part => <div key={part.id} className="border-t border-slate-200">{row(part, true)}</div>)}
@@ -234,10 +239,10 @@ function PlaybookPartsList({ parts, row }: { parts: PlaybookDoc[]; row: (book: P
 }
 
 /** The playbooks, one card each, grouped by stage. A row shows what it is for and how much is open; opening it opens its card. */
-function Playbooks({ index, select }: { index: PlanIndex; select: (id: string) => void }) {
+function Playbooks({ index, select, expandedIds, toggle }: { expandedIds: ReadonlySet<string>; toggle: (id: string) => void; index: PlanIndex; select: (id: string) => void }) {
   return <section aria-label="Playbooks" className="space-y-2">
     <h3 className="border-b border-slate-200 py-2 text-sm font-semibold text-slate-900">Playbooks</h3>
-    <p className="text-xs text-slate-600">How we handle each essential chunk of the site: what it is for, the rules we have settled and the routines we follow. Each has one card for its fixes and progressions.</p>
+    <p className="text-xs text-slate-600">Open a playbook for agreed rules, the workflow and its actions.</p>
     {playbookStages.map(stage => {
       const books = playbookDocs.filter(book => !playbookParents[book.id] && (playbookStages.some(item => item.key === book.stage) ? book.stage : "developing") === stage.key);
       const row = (book: PlaybookDoc, part = false) => {
@@ -254,12 +259,22 @@ function Playbooks({ index, select }: { index: PlanIndex; select: (id: string) =
           <ChevronRight size={16} className="mt-3 shrink-0 text-slate-500" aria-hidden />
         </button>;
       };
+      const stageId = `stage:${stage.key}`;
+      const expanded = expandedIds.has(stageId);
       return books.length > 0 && <div key={stage.key} className="space-y-2">
-        <h4 className="pt-2 text-xs font-semibold uppercase tracking-wide text-slate-600">{stage.label} <span className="font-normal normal-case text-slate-500">({books.length}): {stage.note}</span></h4>
-        <ul className="space-y-2">{books.map(book => <li key={book.id} className="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-card">
+        <h4>
+          <button type="button" className="flex min-h-11 w-full items-center gap-2 border-b border-slate-300 text-left text-xs text-slate-600 hover:bg-slate-100"
+            aria-expanded={expanded} onClick={() => toggle(stageId)}>
+            {expanded ? <ChevronDown size={16} aria-hidden /> : <ChevronRight size={16} aria-hidden />}
+            <span className="shrink-0 font-semibold uppercase tracking-wide text-slate-800">{stage.label} ({books.length})</span>
+            <span className="text-slate-500">{stage.note}</span>
+          </button>
+        </h4>
+        {expanded && <ul className="space-y-2">{books.map(book => <li key={book.id} className="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-card">
           {row(book)}
-          <PlaybookPartsList parts={playbookDocs.filter(part => playbookParents[part.id] === book.id)} row={row} />
-        </li>)}</ul>
+          <PlaybookPartsList parts={partsOf(book.id)} row={row}
+            open={expandedIds.has(playbookNodeId(book.id))} toggle={() => toggle(playbookNodeId(book.id))} />
+        </li>)}</ul>}
       </div>;
     })}
   </section>;
@@ -271,46 +286,77 @@ function PlaybookIntro({ book }: { book: PlaybookDoc }) {
   return section ? <p className="mt-2 text-base leading-relaxed text-slate-900">{section.blocks.map(block => block.t === "p" ? block.s.replace(/[`*]/g, "") : "").join(" ")}</p> : null;
 }
 
-/** The rest of a playbook (decisions and rules, routines, where to read more, For agents), folded under the card's own lists. */
 function PlaybookBody({ book }: { book: PlaybookDoc }) {
-  return <Collapsible title="Decisions, routines and more" label="Decisions, routines and more" defaultOpen={false}>
+  return <Collapsible title="Decisions and workflow" label="Decisions and workflow">
     <PlaybookSections book={book} />
   </Collapsible>;
 }
 
+const referenceNames: Record<string, string> = {
+  "specs/README.md": "Four layers and tracking",
+  "specs/knowledge/coverage.md": "Extraction coverage",
+  "specs/sources.md": "Source inventory",
+  "specs/knowledge/mechanics/MC-work-energy-and-power/review.md": "MC independent review brief",
+  "CLAUDE.md": "Project rules",
+};
+
+function RepoLink({ path, children }: { path: string; children: ReactNode }) {
+  const revision = import.meta.env.VITE_VERCEL_GIT_COMMIT_SHA || "main";
+  const kind = path.endsWith("/") ? "tree" : "blob";
+  return <a href={`https://github.com/MrHSisson/Maths-Tools/${kind}/${revision}/${path}`}
+    target="_blank" rel="noreferrer" className="break-words text-teal-800 underline underline-offset-2">{children}</a>;
+}
+
 function PlaybookSections({ book }: { book: PlaybookDoc }) {
-  return <div className="space-y-4 pb-2">
-    {book.sections.filter(section => !/^intention/i.test(section.title)).map(section => /^for agents/i.test(section.title)
-      ? <details key={section.title} className="border-t border-slate-200 pt-2">
-        <summary className="min-h-11 cursor-pointer py-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{section.title} (detail for sessions)</summary>
-        <Blocks blocks={section.blocks} />
-      </details>
-      : <div key={section.title}>
-          <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-600">{section.title}</h4>
-          <Blocks blocks={section.blocks} />
-        </div>)}
-    {book.updated && <p className="text-xs text-slate-500">Updated {book.updated.slice(0, 10)}</p>}
+  return <div className="space-y-3 pb-2 text-sm leading-relaxed text-slate-700">
+    {book.sections.filter(section => section.title !== "Intention").map(({ title, blocks }) => {
+      if (title === "For agents") return <details key={title} className="border-t border-slate-200">
+        <summary className="cursor-pointer py-2 font-medium">{title}</summary>
+        <Blocks blocks={blocks} />
+        {!book.id.startsWith("knowledge-") && <RepoLink path={`docs/playbooks/history/${book.id}.md`}>Earlier notes (historical)</RepoLink>}
+      </details>;
+      if (title === "References") return <details key={title} className="border-t border-slate-200">
+        <summary className="cursor-pointer py-2 font-medium">{title}</summary>
+        <ul>{blocks.flatMap(block => block.t === "ul" ? block.items : []).map(item => {
+          const path = item.replace(/`/g, "");
+          const related = playbookDocs.find(other => path === `docs/playbooks/${other.id}.md`);
+          return <li key={path} className="py-1 [overflow-wrap:anywhere]"><RepoLink path={path}>{related?.title ?? referenceNames[path] ?? path}</RepoLink></li>;
+        })}</ul>
+      </details>;
+      const List = title === "Workflow" ? "ol" : "ul";
+      return <div key={title}>
+        <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-600">{title}</h4>
+        {blocks.map((block, i) => block.t === "ul"
+          ? <List key={i} className={`space-y-1 pl-5 ${List === "ol" ? "list-decimal" : "list-disc"}`}>
+            {block.items.map((item, j) => <li key={j}>{inline(item)}</li>)}
+          </List>
+          : <Blocks key={i} blocks={[block]} />)}
+      </div>;
+    })}
+    <p className="text-xs text-slate-500">Updated {book.updated}</p>
   </div>;
 }
 
 /** Every chapter of a hub against every deliverable: a green dot where it is done, a grey ring where it is not. Read-only; a row or a dot opens the chapter's card, where the dots are set. */
 function ChapterMatrix({ hubs, index, select }: { hubs: string[]; index: PlanIndex; select: (id: string) => void }) {
-  const { columns, rows } = chapterMatrix(hubs);
+  const { columns: delivery, rows } = chapterMatrix(hubs);
+  const columns = [...delivery.slice(0, READ_COLUMNS), ...layerLabels.map(title => ({ key: title, short: title, title })), ...delivery.slice(READ_COLUMNS)];
   const cells = rows.flatMap(row => row.cells);
   const done = cells.filter(cell => index.byId.get(cell.id)?.done).length;
-  const edge = (i: number) => i === READ_COLUMNS ? "border-l border-slate-200" : "";
-  return <Collapsible title="Chapters at a glance" label="Chapters at a glance" defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">{done}/{cells.length}</span>}>
+  const edge = (i: number) => i === READ_COLUMNS || i === layerLabels.length + READ_COLUMNS ? "border-l border-slate-200" : "";
+  return <Collapsible title="Chapters at a glance" label="Chapters at a glance" defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">Read &amp; built {done}/{cells.length}</span>}>
     <table className="w-full table-fixed border-collapse">
-      <colgroup><col />{columns.map(column => <col key={column.key} className="w-8" />)}</colgroup>
+      <colgroup><col className="w-[30%] [@container(min-width:480px)]:w-auto" />{columns.map(column => <col key={column.key} className="[@container(min-width:480px)]:w-8" />)}</colgroup>
       <thead>
         <tr className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
           <td />
           <th scope="colgroup" colSpan={READ_COLUMNS} className="border-b border-slate-300 pb-0.5 text-center font-semibold">Read</th>
-          <th scope="colgroup" colSpan={columns.length - READ_COLUMNS} className="border-b border-slate-300 pb-0.5 text-center font-semibold">Built</th>
+          <th scope="colgroup" colSpan={layerLabels.length} className="border-b border-slate-300">Layers</th>
+          <th scope="colgroup" colSpan={delivery.length - READ_COLUMNS} className="border-b border-slate-300 pb-0.5 text-center font-semibold">Built</th>
         </tr>
         <tr>
-          <th scope="col" className="text-left align-bottom text-xs font-semibold text-slate-600">Chapter</th>
-          {columns.map((column, i) => <th key={column.key} scope="col" title={column.title} className={`h-20 w-8 px-0 align-bottom ${edge(i)}`}>
+          <th scope="col" className="text-left align-bottom text-xs font-semibold text-slate-600"><span className="[@container(max-width:309px)]:hidden">Chapter</span><span className="[@container(min-width:310px)]:hidden">Code</span></th>
+          {columns.map((column, i) => <th key={column.key} scope="col" title={column.title} className={`h-20 px-0 align-bottom ${edge(i)}`}>
             <span className="mx-auto block h-full whitespace-nowrap pb-1 text-[11px] font-semibold text-slate-600 [rotate:180deg] [writing-mode:vertical-rl]">{column.short}</span>
           </th>)}
         </tr>
@@ -319,38 +365,39 @@ function ChapterMatrix({ hubs, index, select }: { hubs: string[]; index: PlanInd
         {hubs.length > 1 && <tr><th scope="rowgroup" colSpan={columns.length + 1} className="border-t border-slate-300 pb-0.5 pt-2 text-left text-[10px] font-semibold uppercase tracking-wide text-slate-500">{hubTitles[hub] ?? hub}</th></tr>}
         {rows.filter(row => row.hub === hub).map(row => {
           const [code, ...name] = row.chapter.split(" · ");
+          const flags = row.cells.map(cell => !!index.byId.get(cell.id)?.done);
+          flags.splice(READ_COLUMNS, 0, ...topicLayers(code).map(cell => cell.on));
           return <tr key={row.id} className="border-t border-slate-200 hover:bg-slate-50">
             <th scope="row" className="py-0 pr-1 text-left font-normal">
-              <button type="button" className="flex min-h-11 w-full items-center gap-1.5 text-left" onClick={() => select(row.id)}>
+              <button type="button" title={row.chapter} className="flex min-h-11 w-full flex-col items-start justify-center py-1 text-left [@container(min-width:400px)]:flex-row [@container(min-width:400px)]:items-center [@container(min-width:400px)]:justify-start [@container(min-width:400px)]:gap-1.5" onClick={() => select(row.id)}>
                 <span className="shrink-0 text-xs font-semibold text-slate-900">{code}</span>
-                <span className="min-w-0 pr-2 text-xs leading-tight text-slate-600">{name.join(" · ")}</span>
+                <span className="min-w-0 [@container(max-width:309px)]:sr-only [overflow-wrap:anywhere] text-xs leading-tight text-slate-600">{name.join(" · ")}</span>
               </button>
             </th>
-            {row.cells.map((cell, i) => <td key={cell.id} className={`w-8 p-0 text-center ${edge(i)}`}>
-              <button type="button" tabIndex={-1} className="mx-auto grid h-11 w-8 place-items-center" onClick={() => select(row.id)}
-                aria-label={`${columns.find(column => column.key === cell.key)?.title}: ${row.chapter}`}>
-                <Dot on={!!index.byId.get(cell.id)?.done} label={columns.find(column => column.key === cell.key)?.title ?? ""} />
+            {columns.map((column, i) => <td key={column.key} className={`p-0 text-center ${edge(i)}`}>
+              <button type="button" tabIndex={-1} className="grid h-11 w-full place-items-center" onClick={() => select(row.id)}>
+                <Dot on={flags[i]} label={column.title} />
               </button>
             </td>)}
           </tr>;
         })}
       </tbody>)}
     </table>
-    <p className="pt-2 text-xs text-slate-500">Green means done. Tap a chapter to open its card and change a dot.</p>
+    <p className="pt-2 text-xs text-slate-500">Green means recorded. Extraction shows a first pass. Ideas are optional. Tap a chapter for records or to edit Read and Built.</p>
   </Collapsible>;
 }
 
 /** The parts of an umbrella playbook, each with how far its chapters have got; tap one to open it. */
 function PlaybookParts({ parent, index, select }: { parent: string; index: PlanIndex; select: (id: string) => void }) {
-  const parts = playbookDocs.filter(book => playbookParents[book.id] === parent);
-  return <Collapsible title="Parts" label="Parts" defaultOpen>
+  const parts = partsOf(parent);
+  return <Collapsible title="Parts" label="Parts" defaultOpen={false}>
     <ul className="divide-y divide-slate-200">{parts.map(book => {
       const cells = chapterMatrix(matrixHubs[book.id] ?? []).rows.flatMap(row => row.cells);
       const done = cells.filter(cell => index.byId.get(cell.id)?.done).length;
       return <li key={book.id}>
         <button type="button" className="flex min-h-11 w-full items-center gap-2 text-left hover:bg-slate-50" onClick={() => select(playbookNodeId(book.id))}>
           <span className="min-w-0 flex-1 text-sm font-medium">{book.title}</span>
-          <span className="text-xs tabular-nums text-slate-600">{done}/{cells.length}</span>
+          {cells.length > 0 && <span className="text-xs tabular-nums text-slate-600">{done}/{cells.length}</span>}
           <ChevronRight size={16} className="shrink-0 text-slate-500" aria-hidden />
         </button>
       </li>;
@@ -375,13 +422,14 @@ function StudioMatrix({ index, select }: { index: PlanIndex; select: (id: string
   </Collapsible>;
 }
 
-/** A card's own row of dots (a chapter's progress, or a tool's Studio migration), each tapped to set it. */
-function CardDots({ dots, plan, index, save }: { dots: ReturnType<typeof cardDotRows>[number]; plan: ProjectPlan; index: PlanIndex; save: Save }) {
+/** A card's own row of dots (a chapter's progress, a tool's Studio migration or the devices it works on), each tapped to set it. */
+function CardDots({ id, dots, plan, index, save }: { id: string; dots: ReturnType<typeof cardDotRows>[number]; plan: ProjectPlan; index: PlanIndex; save: Save }) {
   const { cells } = dots;
-  return <Collapsible title={dots.title} label={dots.title} defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">{cells.filter(cell => index.byId.get(cell.id)?.done).length}/{cells.length}</span>}>
-    <ul className={`grid gap-1 ${cells.length > 4 ? "grid-cols-3 sm:grid-cols-6" : cells.length === 2 ? "grid-cols-2" : "grid-cols-4"}`} aria-label={dots.title}>{cells.map((cell, i) => {
+  const progress = dots.title === "Progress";
+  const group = (label: string, items: typeof cells) => (
+    <ul className={`grid gap-1 ${label === "Read" ? "grid-cols-2 border-b border-slate-200" : label === "Devices" ? "grid-cols-2" : "grid-cols-4"}`} aria-label={label}>{items.map(cell => {
       const node = index.byId.get(cell.id);
-      return node && <li key={cell.id} className={cells.length > 4 && i === READ_COLUMNS ? "sm:border-l sm:border-slate-200" : ""}>
+      return node && <li key={cell.id}>
         <button type="button" role="checkbox" aria-checked={node.done} title={node.overview || cell.title}
           className="flex min-h-14 w-full flex-col items-center justify-center gap-1 rounded-lg hover:bg-slate-50"
           onClick={() => void save(updateNode(plan, node.id, { done: !node.done }))}>
@@ -390,6 +438,13 @@ function CardDots({ dots, plan, index, save }: { dots: ReturnType<typeof cardDot
         </button>
       </li>;
     })}</ul>
+  );
+  return <Collapsible title={dots.title} label={dots.title} defaultOpen action={<span className="px-2 text-xs tabular-nums text-slate-600">{cells.filter(cell => index.byId.get(cell.id)?.done).length}/{cells.length}</span>}>
+    {progress ? <>
+      {group("Read", cells.slice(0, READ_COLUMNS))}
+      <FurtherMathsProgress id={id} />
+      {group("Built", cells.slice(READ_COLUMNS))}
+    </> : group(dots.title, cells)}
     <p className="pt-1 text-xs text-slate-500">{dots.note}</p>
   </Collapsible>;
 }
@@ -431,7 +486,7 @@ function ProjectMap({ plan, index, select, save, expandedIds, toggle, tree }: {
   const dependencies = visible.flatMap(node => node.needs
     .filter(id => !index.deckItems.has(id) && index.byId.get(id)?.kind === "branch").map(id => ({ node, prerequisite: index.byId.get(id)! })));
   return <div className="space-y-6">
-    {tree === "developments" && <Playbooks index={index} select={select} />}
+    {tree === "developments" && <Playbooks index={index} select={select} expandedIds={expandedIds} toggle={toggle} />}
     {tree === "site" && <section aria-label="Project tree" className="space-y-2">
     <h3 className="border-b border-slate-200 py-2 text-sm font-semibold text-slate-900">{heading}</h3>
     {pinned.length > 0 && <section aria-label="Now" className="rounded-xl border border-teal-700/40 bg-white p-2">
@@ -443,10 +498,12 @@ function ProjectMap({ plan, index, select, save, expandedIds, toggle, tree }: {
         </button>
       </li>)}</ul>}
     </section>}
-    <ul className="space-y-2">{roots.map(node => (
-      <MapNode key={node.id} node={node} index={index} select={select} expandedIds={expandedIds} toggle={toggle}
-        area showSummary={tree !== "site"} />
-    ))}</ul>
+    {structureSections(roots).map(([subject, areas]) => <section key={subject} aria-label={subject}>
+      <h4 className="mb-2 border-b border-slate-300 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-700">{subject}</h4>
+      <ul className="space-y-2">{areas.map(node => (
+        <MapNode key={node.id} node={node} index={index} select={select} expandedIds={expandedIds} toggle={toggle} area />
+      ))}</ul>
+    </section>)}
     <AddItem key={tree} parent={null} plan={plan} save={save} branch tree={tree} />
     {dependencies.length > 0 && <details className="border-t border-slate-200 pt-2">
       <summary className="cursor-pointer py-2 text-sm font-medium">Dependencies ({dependencies.length})</summary>
@@ -510,7 +567,7 @@ function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIn
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<TaskFilter>("all");
   const [scope, setScope] = useState<"tasks" | "playbooks">("tasks");
-  const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set());
+  const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set(playbookStages.map(stage => `stage:${stage.key}`)));
   const needle = query.trim().toLowerCase();
   const matches = (node: PlanNode): boolean => {
     const parent = node.parent ? index.byId.get(node.parent)?.title : undefined;
@@ -587,13 +644,41 @@ function deleteTaskAndSubtasks(plan: ProjectPlan, index: PlanIndex, id: string):
   return ids.reduce((next, task) => deletePlanTask(next, task), plan);
 }
 
-type TaskMode = { id: string; type: "rename" | "add" | "delete" };
+/** Membership is independent of the ownership tree. Never walk shared links recursively. */
+function Locations({ node, plan, index, save }: { node: PlanNode; plan: ProjectPlan; index: PlanIndex; save: Save }) {
+  const [query, setQuery] = useState("");
+  const locations = node.sharedIn ?? [];
+  const bookParent = playbookParents[node.id.replace(/^playbook:/, "")];
+  const cards = plan.nodes.filter(item => item.kind === "branch" && !index.deckItems.has(item.id)
+    && item.id !== node.id && item.id !== node.parent && item.id !== playbookNodeId(bookParent));
+  const name = (item: PlanNode) => [isPlaybookNode(item) ? "Playbook" : item.parent && index.byId.get(item.parent)?.title, item.title].filter(Boolean).join(" · ");
+  const matches = cards.filter(item => !locations.includes(item.id) && name(item).toLowerCase().includes(query.trim().toLowerCase()))
+    .sort((a,b) => a.title.localeCompare(b.title));
+  function set(sharedIn: string[]) {
+    void save(updateNode(plan, node.id, { sharedIn }));
+  }
+  return <div className="space-y-2 py-2 text-sm">
+    <p className="text-xs text-slate-600">Changes appear everywhere. Removing a location keeps the original and its work.</p>
+    {cards.filter(item => locations.includes(item.id)).map(item => <div key={item.id} className="flex items-center justify-between gap-2">
+      <span className="break-words">{name(item)}</span>
+      <button type="button" className={control} aria-label={`Unlink from ${name(item)}`} onClick={() => set(locations.filter(id => id !== item.id))}>Unlink</button>
+    </div>)}
+    <input className={`${input} w-full`} aria-label="Find another location" placeholder="Find a card or playbook" value={query} onChange={e => setQuery(e.target.value)} />
+    <div className="max-h-48 overflow-auto">
+      {matches.map(item => <button type="button" key={item.id} className="flex min-h-11 w-full items-center gap-2 text-left text-teal-800 hover:bg-teal-50"
+        onClick={() => set([...locations, item.id])}><Plus size={15} className="shrink-0" aria-hidden />{name(item)}</button>)}
+      {!matches.length && <p>No matching locations</p>}
+    </div>
+  </div>;
+}
+
+type TaskMode = { id: string; type: "rename" | "add" | "delete" | "share" };
 
 function Checklist({ children, plan, save, index, context, showList = false }: {
   children: PlanNode[]; plan: ProjectPlan; save: Save; index: PlanIndex;
   context?: ReadonlyMap<string, PlanNode>; showList?: boolean;
 }) {
-  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set());
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set(playbookStages.map(stage => `stage:${stage.key}`)));
   const [menu, setMenu] = useState<string>();
   const [menuPos, setMenuPos] = useState<{ top?: number; bottom?: number; right: number }>({ right: 8 });
   const [mode, setMode] = useState<TaskMode>();
@@ -635,6 +720,7 @@ function Checklist({ children, plan, save, index, context, showList = false }: {
           <span className={`min-w-0 flex-1 break-words py-1.5 text-sm ${node.done && depth > 0 ? "text-slate-500 line-through" : ""}`}>
             {showList && depth === 0 && <span className="mr-2 text-xs font-medium uppercase tracking-wide text-slate-500">{listOf(node) === "fix" ? "Fix" : "Progression"}</span>}
             {node.title}
+            {!!node.sharedIn?.length && <span className="block text-xs text-teal-800">Shared · {[node.parent, ...node.sharedIn].map(id => id && index.byId.get(id)?.title).filter(Boolean).join(" · ")}</span>}
             {parentTitle && <span className="block break-words text-xs text-slate-600 no-underline">{parentTitle}{" · "}{node.parent && isPlaybookNode({ id: node.parent }) ? `Action ${listLabels[listOf(node)].title.replace(/s$/, "").toLowerCase()}` : listLabels[listOf(node)].title.replace(/s$/, "")}</span>}
           </span>
           {subs.length > 0 && <button type="button" className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg px-2 text-xs tabular-nums text-slate-700 hover:bg-slate-100"
@@ -658,13 +744,18 @@ function Checklist({ children, plan, save, index, context, showList = false }: {
               {depth === 0 && <button type="button" className={menuAction} onClick={() => { setMenu(undefined); void save(updateNode(plan, node.id, { list: listOf(node) === "fix" ? "progression" : "fix" })); }}>
                 Move to {listLabels[listOf(node) === "fix" ? "progression" : "fix"].title}
               </button>}
+              <button type="button" className={menuAction} onClick={() => { setMenu(undefined); setMode({ id: node.id, type: "share" }); }}>Share across cards</button>
               <button type="button" className={`${menuAction} text-red-700`} onClick={() => { setMenu(undefined); setMode({ id: node.id, type: "delete" }); }}>Delete task</button>
             </div>}
           </div>
         </>}
       </div>
+      {editing === "share" && <div className="ml-5 border-l pl-3">
+        <Locations node={node} plan={plan} index={index} save={save} />
+        <button type="button" className={control} onClick={() => setMode(undefined)}>Close locations</button>
+      </div>}
       {editing === "delete" && <div className="ml-11 space-y-2 pb-2">
-        <p className="text-sm">Delete this task{subs.length > 0 ? ` and its ${subs.length} ${subs.length === 1 ? "subtask" : "subtasks"}` : ""}?</p>
+        <p className="text-sm">Delete this task everywhere{subs.length > 0 ? ` and its ${subs.length} ${subs.length === 1 ? "subtask" : "subtasks"}` : ""}?</p>
         <div className="flex gap-2">
           <button type="button" className={control} onClick={() => setMode(undefined)} autoFocus>Cancel</button>
           <button type="button" className="min-h-11 rounded-lg bg-red-700 px-3 text-sm font-semibold text-white hover:bg-red-800"
@@ -707,7 +798,7 @@ function EditItem({ node, plan, index, save, close, organise }: {
       const newTree = treeTabs.find(tree => location === `tree:${tree}`);
       const parent = newTree ? null : location || null;
       const tree = newTree && (node.parent !== null || newTree !== treeForRoot(node)) ? newTree : node.tree;
-      if (await save(updateNode(plan, node.id, { classification, parent, needs, tree }))) close();
+      if (await save(updateNode(plan, node.id, { classification, parent, needs, tree, sharedIn: node.sharedIn?.filter(id => id !== parent) }))) close();
       return;
     }
     const title = String(data.get("title")).trim();
@@ -827,10 +918,10 @@ function Part({ title, label, defaultOpen, add, onAdd, bare, children }: {
 }
 
 /** A card's list part with its own + form: Fixes or Progressions. */
-function ListPart({ node, list, items, plan, save, index, bare }: { node: PlanNode; list: TaskList; items: PlanNode[]; plan: ProjectPlan; save: Save; index: PlanIndex; bare?: boolean }) {
+function ListPart({ node, list, items, plan, save, index }: { node: PlanNode; list: TaskList; items: PlanNode[]; plan: ProjectPlan; save: Save; index: PlanIndex }) {
   const [adding, setAdding] = useState(false);
   const text = listLabels[list];
-  return <Part title={text.title} label={`${text.title} on ${node.title}`} add={text.add} defaultOpen={items.length > 0 || adding} bare={bare}
+  return <Part key={adding ? "adding" : "list"} title={text.title} label={`${text.title} on ${node.title}`} add={text.add} defaultOpen={items.length > 0 || adding} bare
     onAdd={() => setAdding(value => !value)}>
     {items.length === 0 && !adding && <p className="px-1 py-1 text-sm text-slate-500">{text.empty}</p>}
     {adding && <AddItem parent={node.id} plan={plan} save={save} list={list} inline close={() => setAdding(false)} />}
@@ -856,7 +947,8 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
     parent = parent.parent ? index.byId.get(parent.parent) : undefined;
   }
   const branches = branchChildren(index, node.id);
-  const tasks = cardTasks(index, node.id);
+  const shared = plan.nodes.filter(item => !index.deckItems.has(item.id) && item.sharedIn?.includes(node.id));
+  const tasks = [...cardTasks(index, node.id), ...shared.filter(item => item.kind === "task")];
   const playbook = isPlaybookNode(node) ? playbookDocs.find(book => playbookNodeId(book.id) === node.id) : undefined;
   const lowest = node.classification === "subtool" || !!playbook; // a sub-tool or a playbook card is the lowest level: it holds fixes and progressions, never a tree
   const subtoolRoute = node.classification === "subtool" ? routesById.get(node.id) : undefined;
@@ -898,29 +990,41 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
       <div className="flex flex-wrap items-center gap-x-3">
         {subtoolRoute && <Link className={control} to={subtoolRoute} onClick={close}>Open subtool</Link>}
       </div>
+      {shared.filter(item => item.kind === "branch").map(item =>
+        <button type="button" key={item.id} className="my-2 flex min-h-11 w-full items-center gap-2 rounded-lg border border-teal-200 bg-teal-50 px-3 text-left text-sm font-medium text-teal-900" onClick={() => select(item.id)}>
+          <span className="flex-1">{item.title}</span><span className="text-xs">Shared</span><ChevronRight size={16} aria-hidden />
+        </button>)}
+      {!!node.sharedIn?.length && <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-600">Also appears in
+        {node.sharedIn.map(id => index.byId.has(id) && <button type="button" key={id} className="min-h-11 text-teal-800 underline" onClick={() => select(id)}>{index.byId.get(id)?.title}</button>)}
+      </div>}
+      <details key={node.id} className="border-b border-slate-200">
+        <summary className="cursor-pointer py-3 text-xs font-medium text-teal-800">Share across cards</summary>
+        <Locations node={node} plan={plan} index={index} save={save} />
+      </details>
       {shownNeeds.length > 0 && <div className="mt-2 text-sm">
         <p className="font-medium">Depends on</p>
         <ul className="list-disc pl-5">{shownNeeds.map(id => (
           <li key={id}><button className="min-h-11 break-words text-left text-teal-800 hover:underline" onClick={() => select(id)}>{index.byId.get(id)?.title}</button></li>
         ))}</ul>
       </div>}
-      {cardDotRows(node.id).map(dots => <CardDots key={dots.title} dots={dots} plan={plan} index={index} save={save} />)}
+      {playbook?.id === "knowledge-base" && <PlaybookParts parent={playbook.id} index={index} select={select} />}
+      {playbook && <PlaybookBody book={playbook} />}
+      {playbook?.id === "depth" && <DepthRollout index={index} select={select} />}
+      {cardDotRows(node.id).map(dots => <CardDots key={dots.title} id={node.id} dots={dots} plan={plan} index={index} save={save} />)}
+      {(playbook?.id === "a-level-further-maths" || playbook?.id === "knowledge-base") && <ChapterMatrix hubs={Object.values(matrixHubs).flat()} index={index} select={select} />}
       {playbook?.id === "studio-migration" && <StudioMatrix index={index} select={select} />}
-      {playbook && Object.values(playbookParents).includes(playbook.id) && <PlaybookParts parent={playbook.id} index={index} select={select} />}
+      {playbook && playbook.id !== "knowledge-base" && Object.values(playbookParents).includes(playbook.id) && <PlaybookParts parent={playbook.id} index={index} select={select} />}
       {playbook && matrixHubs[playbook.id] && <ChapterMatrix hubs={matrixHubs[playbook.id]} index={index} select={select} />}
-      {playbook
-        ? <Collapsible title="Actions" label={`Actions on ${node.title}`} defaultOpen={tasks.length > 0}>
-          {(["fix", "progression"] as const).map(list => <ListPart key={list} bare node={node} list={list} items={tasks.filter(task => listOf(task) === list)} plan={plan} save={save} index={index} />)}
-        </Collapsible>
-        : (["fix", "progression"] as const).map(list => <ListPart key={list} node={node} list={list} items={tasks.filter(task => listOf(task) === list)} plan={plan} save={save} index={index} />)}
+      <Collapsible title="Actions" label={`Actions on ${node.title}`} defaultOpen={tasks.length > 0}>
+        {(["fix", "progression"] as const).map(list => <ListPart key={list} node={node} list={list}
+          items={tasks.filter(task => listOf(task) === list)} plan={plan} save={save} index={index} />)}
+      </Collapsible>
       {!lowest && <Part title="Sub-tree" label={`Branches in ${node.title}`} add="Add branch" onAdd={() => setAction("add")}>
         {branches.length === 0 && <p className="px-1 py-1 text-sm text-slate-500">No branches below this card yet.</p>}
         {branches.length > 0 && <ul className="divide-y divide-slate-200">
           {branches.map(child => <MapNode key={child.id} node={child} index={index} select={select} expandedIds={expandedIds} toggle={toggle} />)}
         </ul>}
       </Part>}
-      {playbook?.id === "depth" && <DepthRollout index={index} select={select} />}
-      {playbook && <PlaybookBody book={playbook} />}
       <ToolFeatures id={node.id} />
     </>}
   </section>;
@@ -990,7 +1094,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
   const scroller = useRef<HTMLDivElement>(null);
   const positions = useRef(new Map<string, number>());
   const viewKey = `${pageKey}:${tree}:${selectedId ?? "overview"}`;
-  const [expandedIds, setExpandedIds] = useState<ReadonlySet<string>>(() => new Set());
+  const [expandedIds, setExpandedIds] = useState<ReadonlySet<string>>(() => new Set(playbookStages.map(stage => `stage:${stage.key}`)));
   const [fsView, setFsView] = useState<FsView>("site");
   const wasFullscreen = useRef(false);
 

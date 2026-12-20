@@ -36,6 +36,7 @@ interface ToolMeta {
 }
 
 interface CategoryMeta {
+  hideOnMobile?: boolean;
   name: string;
   /** Top-level subject the landing page groups this category under.
    *  Defaults to "GCSE Maths" when omitted. Set "A-Level" for A-Level strands (Pure, Decision); "Classroom" for the Classroom tab (the Visualiser, classroom sandboxes and the Workshop pages). */
@@ -113,12 +114,11 @@ export const CATEGORIES: CategoryMeta[] = [
   },
   {
     name: 'Interactive Tools',
+    hideOnMobile: true,
     tools: [
       { group: 'Sandboxes & explorers', id: 'algebra-tiles', path: '/algebra-tiles', name: 'Algebra Tiles', description: 'Interactive sandbox for dragging and manipulating algebra tiles', load: () => import('./tools/Interactive/AlgebraTiles') },
       { group: 'Sandboxes & explorers', id: 'negative-counters', path: '/negative-counters', name: 'Negative Counters', description: 'Interactive sandbox for positive and negative counters — build numbers, make zero pairs, add and subtract directed numbers', load: () => import('./tools/Interactive/NegativeCounters') },
       { group: 'Sandboxes & explorers', id: 'parallel-lines-explorer', path: '/parallel-lines-explorer', name: 'Parallel Lines Explorer', description: 'Interactive canvas for exploring angles formed when a transversal crosses parallel lines — drag, reveal, and explore', load: () => import('./tools/Interactive/ParallelLinesInteractive') },
-      { group: 'Sandboxes & explorers', id: 'unit-circle', path: '/unit-circle', name: 'Unit Circle', description: 'A unit circle joined to the sin, cos and tan graphs, in degrees and radians, with exact values marked on the circle', load: () => import('./tools/Interactive/UnitCircle') },
-      { group: 'Sandboxes & explorers', id: 'p-value', path: '/p-value', name: 'P-Value Grapher', description: 'A tool to generate P-Values from Binomial Distributions', load: () => import('./tools/Interactive/p-value') },
       { group: 'Games', id: 'maths-words-bingo', path: '/maths-words-bingo', name: 'Maths Words Bingo', description: 'Class bingo where the clues are definitions, symbols and pictures instead of the words themselves, plus unit topic sets (number key words, answers with a hint, times tables, collecting like terms)', load: () => import('./tools/Interactive/WordsBingo') },
       { group: 'Games', id: 'maths-words-hangman', path: '/maths-words-hangman', name: 'Maths Words Hangman', description: 'Hangman with maths clues: work out the hidden word from a definition, symbol or picture before the balloons pop', enabled: false, load: () => import('./tools/Interactive/WordsHangman') },
       { group: 'Games', id: 'maths-words-pairs', path: '/maths-words-pairs', name: 'Maths Words Pairs', description: 'A memory game: match each maths word to its definition, symbol or picture', enabled: false, load: () => import('./tools/Interactive/WordsPairs') },
@@ -164,7 +164,17 @@ export const CATEGORIES: CategoryMeta[] = [
     ],
   },
   {
+    name: 'A-Level Interactive Tools',
+    hideOnMobile: true,
+    subject: 'A-Level',
+    tools: [
+      { id: 'unit-circle', path: '/unit-circle', name: 'Unit Circle', description: 'A unit circle joined to the sin, cos and tan graphs, in degrees and radians, with exact values marked on the circle', load: () => import('./tools/Interactive/UnitCircle') },
+      { id: 'p-value', path: '/p-value', name: 'P-Value Grapher', description: 'A tool to generate P-Values from Binomial Distributions', load: () => import('./tools/Interactive/p-value') },
+    ],
+  },
+  {
     name: 'A-Level Games',
+    hideOnMobile: true,
     subject: 'A-Level',
     tools: [
       { id: 'a-level-bingo', path: '/a-level-bingo', name: 'A-Level Bingo', description: 'Class bingo for A-level revision: the board of 25 answers pools from any of the three decks (AS Pure, A2 Pure, Statistics and Mechanics) and either level; students pick 9, you ask the questions, and Check bingo verifies a claim', enabled: true, load: () => import('./tools/Interactive/ALevelBingo') },
@@ -188,10 +198,9 @@ export const CATEGORIES: CategoryMeta[] = [
     name: 'Classroom',
     subject: 'Classroom',
     tools: [
-      { id: 'visualiser', path: '/visualiser', name: 'Visualiser', description: 'A tool for displaying your visualiser', load: () => import('./tools/TeacherTools/Visualiser') },
+      { id: 'visualiser', path: '/visualiser', name: 'Visualiser', description: 'Show paper work live, freeze and annotate a frame, or compare two examples side by side.', load: () => import('./tools/TeacherTools/Visualiser') },
       { id: 'name-wheel', path: '/name-wheel', name: 'Name Wheel', description: 'Spin a wheel to pick a name at random, with extra entries per name, four colour sets, three spin styles (classic wheel, carnival reel, sliding case strip) and a list of who has been picked. The list stays on this device.', load: () => import('./tools/TeacherTools/NameWheel') },
-      { id: 'printables', path: '/printables', name: 'Printables', description: 'Ready-made A4 sheets to print and cut out or fill in: number lines for pupils and for the whiteboard, blank tables and grids.', load: () => import('./tools/TeacherTools/Printables') },
-      { id: 'advent-calendar', path: '/advent-calendar', name: 'Advent Calendar', description: 'A 24-door advent calendar (4 rows of 6) with a pupil name, set door by door, (or a greeting) behind each door. The names stay on this device.', load: () => import('./tools/TeacherTools/AdventCalendar') },
+      { id: 'advent-calendar', path: '/advent-calendar', name: 'Advent Calendar', description: 'A 24-door advent calendar (4 rows of 6) with a pupil name, set door by door, (or a greeting) behind each door. The names stay on this device.', enabled: false, load: () => import('./tools/TeacherTools/AdventCalendar') },
     ],
   },
   {
@@ -244,6 +253,7 @@ export const ALL_TOOLS: ToolMeta[] = CATEGORIES.flatMap((c) => c.tools);
 
 /** Routes that are not tools: the old dashboard address (it opens the Project plan) and the technique previews. Never on the landing page; reachable by address. */
 export const PAGES: ToolMeta[] = [
+  { id: 'printables', path: '/printables', name: 'Printables', description: 'Ready-made A4 sheets to print and cut out or fill in: number lines for pupils and for the whiteboard, blank tables and grids.', load: () => import('./tools/TeacherTools/Printables') },
   { id: 'admin', path: '/admin', name: 'Tools dashboard (moved)', description: 'The old address of the dashboard, now the full-screen Project plan: opens the plan', load: () => import('./projectPlan/OldDashboard') },
   { id: 'technique-preview-quadratic-formula', path: '/techniques/quadratic-formula', name: 'Technique Preview — Quadratic Formula', description: 'A real tool page built around the quadraticFormulaSteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/QuadraticFormulaPreview') },
   { id: 'technique-preview-solving-a-linear-equation', path: '/techniques/solving-a-linear-equation', name: 'Technique Preview — Solving a Linear Equation', description: 'A real tool page built around the solveLinearEquationSteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/SolveLinearEquationPreview') },

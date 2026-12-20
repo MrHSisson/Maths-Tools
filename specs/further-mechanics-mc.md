@@ -1,5 +1,7 @@
 # Programme Spec: Further Mechanics MC — Work, Energy and Power (four tools, fifteen sub-tools)
 
+Layer 4 · project design. The status below applies to this brief. [Related ideas](ideas/mechanics/MC-work-energy-and-power/README.md) have their own status.
+
 **Status:** draft (2026-11-20). Not `ready`: section 2 lists the decisions Harry still has to make. Nothing is built from this until he says so, and each tool then gets its own brief (or is built straight from its section here).
 
 **Evidence:** the 109 question styles in `specs/corpus/mechanics-mc-question-styles.md` (S01 to S109), drawn from the Cambridge A Level Further Maths for AQA Mechanics Year 1/AS textbook (the work-energy-power chapter, Chapter 5 sections 1, 2 and 4, Exercises 1A to 1D, 5A to 5D, Mixed practice 1 and 5) and the AQA past-paper questions inside it (2008 to 2015). This document quotes **shapes, never the textbook's wording or numbers**; every acceptance example below uses numbers made up for this brief.

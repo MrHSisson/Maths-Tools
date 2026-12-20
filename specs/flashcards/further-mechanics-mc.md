@@ -1,5 +1,7 @@
 # Flashcards: Further Maths, starting with Mechanics MC (Work, Energy and Power) — design and the first card set
 
+Layer 4 · project design. The status below applies to this brief. [Related ideas](../ideas/mechanics/MC-work-energy-and-power/README.md) have their own status.
+
 **Status:** implemented (2026-11-21, revised the same day twice after Harry's reviews), except printing the cards and the chapters after MC. Harry approved it for the Further Mechanics hub with the recommended answers to the open questions (facts and short conditions only; per-device boxes; printing later). Live at `/further-maths-flashcards`. A student asked for flashcards; Harry wants a revamp of the Computer Science cards for Further Maths: key formulas, equations, properties. This file holds the design; the first card set is Work, Energy and Power, written from the textbook chapter while it was in the conversation. **The card wording is original: facts and formulae only, never the textbook's sentences.**
 
 **Spec statements covered:** MC1 to MC7 (`specs/exam/spec/aqa-mechanics.md`). AS or A2 is a flag on each card (A2 cards are the cos θ, resolving, slope and vector ones), the same Course idea as the MC tools (`specs/further-mechanics-mc.md` §4.5).
@@ -84,3 +86,7 @@ The cards are the data in `src/flashcards/mechanicsMC.ts`, which is the source o
 - only formula and definition cards are reversed, each with a `name`; every picture draws cleanly with its answer hidden and shown;
 - all maths is valid KaTeX; ids are unique and never reused;
 - wording is original: facts, formulae and conditions, never the textbook's sentences.
+
+## 18 December 2026 · mathematical corrections
+
+The [MC audit](../ideas/mechanics/MC-work-energy-and-power/applications.md) records corrections to the existing prompts and conditions. In particular, weight does negative work uphill, net work determines the change in KE, and an elastic store belongs in a conservation equation whenever it changes. The implemented card set keeps the original identifiers and review history. Use the live source for exact wording.

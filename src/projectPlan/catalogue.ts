@@ -80,7 +80,8 @@ export function chapterMatrix(hubs: string[]) {
 /** Which hub's matrix a playbook card shows. */
 export const matrixHubs: Record<string, string[]> = { "further-discrete": ["decision-overview"], "further-mechanics": ["further-mechanics"] };
 /** A playbook that is a part of another: the Playbooks list shows it under its parent. */
-export const playbookParents: Record<string, string> = { "further-discrete": "a-level-further-maths", "further-mechanics": "a-level-further-maths" };
+export const knowledgeParts = ["principles", "sources", "extraction", "abstraction", "verification", "handoff", "reading", "maintenance"].map(id => "knowledge-" + id);
+export const playbookParents: Record<string, string> = { ...Object.fromEntries(knowledgeParts.map(id => [id, "knowledge-base"])), "further-discrete": "a-level-further-maths", "further-mechanics": "a-level-further-maths" };
 /** Playbooks folded into another; their cards and everything on them move to it (once). */
 const retiredPlaybooks: Record<string, string> = { "exam-style-questions": "a-level-further-maths", "student-revision": "a-level-further-maths" };
 
@@ -139,15 +140,27 @@ const overviews = new Map([
   ["work-done", "Help students see how forces do work and explain each step of their calculations."],
 ]);
 
+const subjectByRoot = new Map<string, string>();
+
+export function structureSections(roots: PlanNode[]) {
+  const groups = new Map<string, PlanNode[]>();
+  for (const subject of subjectByRoot.values()) groups.set(subject, []);
+  groups.set("Other areas", []);
+  for (const node of roots) groups.get(subjectByRoot.get(node.id) ?? "Other areas")!.push(node);
+  return [...groups].filter(([, nodes]) => nodes.length > 0);
+}
+
 const catalogueNodes = CATEGORIES.flatMap(category => {
   const group = makeNode(`section:${category.name}`, null, category.name, "branch");
   const tools = category.tools.map(tool => makeNode(tool.id, tool.hub ?? group.id, tool.name, "branch", overviews.get(tool.id) ?? tool.description));
   // Categories already represented by their hub can use the hub directly in the map.
   const onlyHub = tools.filter(node => node.parent === group.id);
   if (onlyHub.length === 1 && hubs.has(onlyHub[0].id)) {
+    subjectByRoot.set(onlyHub[0].id, category.subject ?? "GCSE Maths");
     onlyHub[0].parent = null;
     return tools;
   }
+  subjectByRoot.set(group.id, category.subject ?? "GCSE Maths");
   return [group, ...tools];
 });
 
@@ -194,6 +207,8 @@ const playbookBooks = docs.playbooks as unknown as { id: string; title: string; 
 function playbookCard(book: typeof playbookBooks[number]): PlanNode[] {
   const id = playbookNodeId(book.id);
   const card: PlanNode = { ...makeNode(id, null, book.title, "branch", intentionOf(book)), tree: "developments" };
+  // Seed once so unlinking a shared location survives catalogue refreshes.
+  if (book.id === "knowledge-base") card.sharedIn = [playbookNodeId("a-level-further-maths")];
   const seeded = (playbookSeeds[book.id] ?? []).map((title, i): PlanNode => ({ ...makeNode(`${id}:seed${i + 1}`, id, title, "task"), list: "progression" }));
   return [card, ...seeded];
 }
@@ -273,7 +288,16 @@ const initialNodes = [
 
 export function withCatalogue(plan: ProjectPlan): ProjectPlan {
   const ids = new Set(plan.nodes.map(node => node.id));
+  const titles = new Map(playbookBooks.map(book => [playbookNodeId(book.id), book.title]));
   const nodes = plan.nodes.map(node => {
+    // Follow the registry move only for cards still filed in the old default section.
+    if ((node.id === "unit-circle" && (node.parent === "section:Interactive Tools" || node.parent === "section:Pure Mathematics")) ||
+        (node.id === "p-value" && (node.parent === "section:Interactive Tools" || node.parent === "section:Statistics"))) {
+      const parent = catalogueNodes.find(tool => tool.id === node.id)?.parent;
+      if (parent) return { ...node, parent };
+    }
+    const title = titles.get(node.id);
+    if (title && title !== node.title) return { ...node, title };
     const chapter = chapterByTool.get(node.id);
     // On first load, group existing tools that still sit directly under their hub.
     return chapter && node.parent === chapter.hub && !ids.has(chapter.id) ? { ...node, parent: chapter.id } : node;
@@ -293,6 +317,11 @@ export function withCatalogue(plan: ProjectPlan): ProjectPlan {
     return parent || needs.some((id, i) => id !== node.needs[i]) ? { ...node, parent: parent ?? node.parent, needs: [...new Set(needs)] } : node;
   });
   const live = new Set(merged.map(node => node.id));
+  for (const [i, node] of merged.entries()) {
+    if (!node.sharedIn) continue;
+    const links = node.sharedIn.map(id => retired.get(id) ?? (legacyPathways[id] ? playbookNodeId(legacyPathways[id]) : id));
+    merged[i] = { ...node, sharedIn: [...new Set(links.filter(id => live.has(id) && id !== node.id && id !== node.parent))] };
+  }
   const tidy = merged.map(node => node.needs.some(id => !live.has(id) && id in legacyPathways) ? { ...node, needs: node.needs.filter(id => !(id in legacyPathways)) } : node);
   return { ...plan, nodes: tidy };
 }

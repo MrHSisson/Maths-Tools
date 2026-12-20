@@ -1,4 +1,30 @@
-# Specs — design briefs for Claude Code
+# Further Maths · four layers
+
+Layer 1 contains originals (1a) and faithful private extraction (1b). Follow the [shared handoff workflow](knowledge/workflow.md) before starting Layer 2.
+
+| Layer | Question | Record |
+|---|---|---|
+| 1. Raw materials | What does the original say? | Private Drive originals and separate [source transcriptions](knowledge/methodology.md#private-source-extraction), located through [sources](sources.md). |
+| 2. Pure abstraction | What can we establish from those materials? | [Knowledge](knowledge/README.md), source-backed task shapes, justified deductions and explicit gaps. |
+| 3. Project implications and ideas | What might this mean for Maths-Tools? | [Ideas](ideas/README.md), including hypotheses, alternatives and exploratory drafts. |
+| 4. Actual designs | What have we chosen to design and how will it work? | Specific project briefs such as the [MC programme](further-mechanics-mc.md). Check each brief’s approval and implementation status. |
+
+Follow links back to the evidence. During extraction, stop at Layer 2. If a useful implication occurs, park it in Layer 3 without developing it. No quota of ideas or designs is required. Move an idea into a design conversation only when Harry chooses to pursue it. A design decision never changes what a source says.
+
+## Tracking Further Maths in Project Plan
+
+Open A-Level Further Maths → Chapters at a glance. Select a chapter to see the records and gaps. The two option playbooks show their own chapters. Green layer dots indicate textbook and current paper materials, a full first mapping, a linked idea or a linked brief respectively. Review stays in Records and checks. This view updates on deployment. Reading and delivery dots continue to track work on tools separately.
+
+Start the Handoff with the topic, layer, source range and stopping point. At close, link the changed record, list unresolved evidence and name the next check. Update only the relevant records.
+
+1. **Inventory.** Check Drive against [sources](sources.md). In [the inventory](further-maths-progress.json), count textbook PDFs and complete question/mark scheme file pairs by era. Record missing or unusable material as a gap. The date covers the full inventory. A listing establishes presence only.
+2. **Extraction and review.** Record locators, scope and exceptions in the topic folder. Update [coverage](knowledge/coverage.md) in the same change. Use `pending` when ready for independent checking. The reviewer checks against originals and records reviewer, date, scope, findings and exclusions in the topic review. Use `changes` for corrections and `reviewed` only for signed scope. Reopen affected evidence when sources or claims change. Stop here on extraction tasks.
+3. **Implications and ideas.** If worth saving, label the proposal and link its evidence under `ideas/`. Add its path to the inventory’s `ideas` field. A blank entry is fine.
+4. **Actual designs.** When Harry commissions a design, link its brief in `briefs`. Paths are relative to `specs/`. Keep approval and implementation status in the brief. Never infer either from a link.
+
+Run `node specs/knowledge/check.mjs` and `npm test -- src/tests/furtherMathsProgress.test.ts`. These check structure and links. Only an independent source check can establish fidelity.
+
+## Design briefs
 
 Completed design briefs, produced by thinking a build through with **Claude in a
 normal chat** (repo linked; see `../docs/design/DESIGN_STUDIO.md`) and implemented by **Claude

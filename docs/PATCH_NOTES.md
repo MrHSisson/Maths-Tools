@@ -35,7 +35,7 @@ Keep the split even when a session only touches one.
 
 The two whiteboard sandboxes (`src/tools/Interactive/AlgebraTiles.tsx`, `NegativeCounters.tsx`) had the old dark-blue header bar with a white Home label and burger. They now share `src/shared/components/SandboxChrome.tsx`: a `PAGE_BG` header with a hairline under it, a round Home button, a `font-semibold` title and a round menu button (`SandboxHeader`). Chrome only: the tray, canvas, tools, hotbar and menu contents are unchanged.
 
-Desktop only. The sandboxes have no phone layout. `DesktopOnly` wraps each one and, on a phone (or a tablet held upright, or "View as: Mobile"), shows a short "needs a larger screen" card with a Home button instead of the sandbox. Sideways tablets and laptops get the sandbox as before. The Project plan Devices dots for both start with Desktop ticked and Mobile unticked, like the generators.
+Desktop only. The sandboxes have no phone layout. `DesktopOnly` wraps each one and, on a phone (or a tablet held upright, or "View as: Mobile"), shows a short "needs a larger screen" card with a Home button instead of the sandbox. Sideways tablets and laptops get the sandbox as before. The landing page already hides Interactive Tools on mobile (Codex, `hideOnMobile`); the notice covers direct links. The Project plan Devices dots for both start with Desktop ticked and Mobile unticked, like the generators.
 
 Checked headless at 1366×768 (menu opens, no console errors) and 390×800 (notice shown, no errors). Not done: Parallel Lines, Unit Circle and p-value explorers, Visualiser and the 404 page.
 
@@ -47,6 +47,48 @@ Every tool and page card in the Project plan now has a **Devices** row of two gr
 
 Agent: Claude Code
 Notes: Planner Handoff block "standalone Generators restyle" (now also covers `src/projectPlan/`).
+
+## 2026-12-20 — MC source extraction and synthesis
+
+Linked the private page transcriptions to a clause-by-clause MC synthesis in specs/knowledge. Updated the Further Maths playbook and review procedure. Independent checks in both directions remain open. No resource builds, merge or next topic.
+
+Agent: Codex
+Notes: Build Log block "MC source extraction and synthesis (Codex)". Branch codex/knowledge-mc.
+
+## 2026-12-20 — MC round four corrections
+
+Corrected MC method assignments, examiner wording and chain checkpoints. Recorded printed anomalies and the disputed rope bound. Updated methodology and the consistency check for one-way citations. Independent recheck pending. No merge or shared-record changes.
+
+Agent: Codex
+Notes: Build Log block "MC round four corrections (Codex)". Branch codex/knowledge-mc.
+
+## 2026-12-20 — MC final review and source checks
+
+The Knowledge Base now checks source fingerprints, shared dependencies and review evidence in CI. The MC record distinguishes Claude’s scoped approvals from changes awaiting independent recheck.
+
+Agent: Codex
+Notes: Branch codex/knowledge-mc. Build Log block "MC final recheck (Codex)".
+
+## 2026-12-20 — MC independent re-audit
+
+Recorded Claude's scoped approval at a4ee2543. Moved pack counts out of the shared method, added image coverage fields and clarified the release assumption behind Q29. No merge or rollout.
+
+Agent: Codex
+Notes: Branch codex/knowledge-mc. Build Log block "MC independent re-audit (Codex)".
+
+## 2026-12-20 — MC author review
+
+Added a private visual extraction check for 381 pages. Revised exercise and exam method links in specs/knowledge, expanded examiner observations and checked report coverage. The MC review record sets out the independent checks required before merge, rollout or resource design. Search text remains provisional.
+
+Agent: Codex
+Notes: Build Log block "MC author review (Codex)". Branch codex/knowledge-mc.
+
+## 2026-12-20 — Shared Project Plan records and Knowledge Base
+
+Cards, tasks and playbooks can appear in several places. Edits stay together and unlinking keeps the original. The Knowledge Base opens from Further Maths or its own playbook. Each topic has separate extraction and abstraction reviews.
+
+Agent: Codex
+Notes: Branch codex/knowledge-mc. Build Log block "Knowledge Base workflow (Codex)".
 
 ## 2026-12-20 — The four standalone PDF generators on the quiet page style
 
@@ -62,6 +104,106 @@ Not done: ToolShell tools (own restyle, `useRestyle`), Studio pages, the PDF/pri
 
 Agent: Claude Code
 Notes: Planner Handoff block "standalone Generators restyle".
+
+## 2026-12-19 — Visualiser and worksheet library
+
+Worksheets groups saved drafts, templates and Printables. The old Printables link opens the new section. Classroom keeps Visualiser and Name Wheel.
+
+The standalone Visualiser and Whiteboards share camera selection, freeze, zoom, pan, rotation, annotation, capture, comparison and a privacy screen. The selected camera is remembered on this device. Captures stay in memory for the session. Download a copy to keep it.
+
+Agent: Codex
+Notes: Build Log block "Codex — Visualiser and worksheets · 19 December 2026". Branch codex/knowledge-mc.
+
+## 2026-12-19 — MC evidence review
+
+Corrected power and elasticity mappings, recorded shared topics, linked repeated questions and checked a sample of examiner reports. The MC locator now rebuilds from the six private exam extracts. A second independent review is pending.
+
+Agent: Codex
+Notes: Build Log block "Codex — MC audit response · 19 December 2026". Branch codex/knowledge-mc.
+
+## 2026-12-19 — MC reviewer access
+
+Seven private Hodder extracts now cover all 76 questions. Corrected the source page ranges for exercises 8.1–8.3 in specs/knowledge. Merge and the next topic remain on hold for independent review.
+
+Agent: Codex
+Notes: Build Log block "Codex — MC reviewer access · 19 December 2026". Branch codex/knowledge-mc.
+
+## 2026-12-19 — MC second audit follow-up
+
+Corrected three examiner summaries and marked the verification scope of each mapping. Added comparisons for current credit codes, examiner pages and the checked records. Independent Hodder verification remains open.
+
+Agent: Codex
+Notes: Build Log block "Codex — MC second audit · 19 December 2026". Branch codex/knowledge-mc. See specs/knowledge and docs/playbooks/a-level-further-maths.md.
+
+## 2026-12-18 — Playbook reorganisation
+
+Removed the Project Plan and Ideas playbooks from active lists while retaining any saved actions in the archive. Depth and Smart Progressor move to Developing. The remaining cards show decisions and numbered workflows before coverage and actions. References and technical notes open separately. Historical notes are kept outside the active catalogue.
+
+Agent: Codex
+Notes: Build Log block "Codex — Playbook reorganisation · 18 December 2026". Branch codex/knowledge-mc.
+
+## 2026-12-18 — Project Plan sections
+
+Structure groups cards by subject. Playbooks opens with Developing, then Established and Conceptual. Each stage can be collapsed independently. Parts start closed in the list and on the parent card.
+
+Agent: Codex
+Notes: Build Log block "Codex — Project Plan sections · 18 December 2026". Branch codex/knowledge-mc.
+
+## 2026-12-18 — A-Level explorers and mobile sections
+
+Unit Circle and P-Value Grapher share the Interactive Tools section on the A-Level tab. Mobile hides Interactive Tools and A-Level Games from the home page and search. Direct links still work.
+
+Agent: Codex
+Notes: Build Log block "Codex — Mobile sections · 18 December 2026". Branch codex/knowledge-mc.
+
+## 2026-12-18 — Separate Further Maths extraction from resource design
+
+Narrowed the knowledge templates and MC review to source verification and consolidation. Moved classroom trials and their checks to specs/trials. Kept report observations separate from proposed explanations. No change to classroom tools or review status.
+
+Agent: Codex
+Notes: Build Log block "Codex — MC extraction scope · 18 December 2026". Branch codex/knowledge-mc.
+
+## 2026-12-18 — MC classroom trials and card corrections
+
+Updated the Further Mechanics revision cards on signed work, energy stores and model assumptions, keeping existing card IDs. Added a textbook exercise lookup, practice audit, local exam generator trial, sample paper, student overview, lesson brief and independent review instructions in specs/knowledge. Updated the source register, playbook, agent guidance and checks. No new classroom generator or deck went live. Independent verification and the damaged legacy scheme remain open.
+
+Agent: Codex
+Notes: Build Log block "Codex — MC pre-review · 18 December 2026". Branch codex/knowledge-mc.
+
+## 2026-12-18 — Further Maths progress in Project Plan
+
+Open Four layers on A-Level Further Maths or either option to see the Drive inventory, extraction review, optional ideas and design briefs. Select a chapter for its evidence links and gaps. The existing reading and delivery dots are unchanged.
+
+Agent: Codex
+Notes: Build Log block "Codex — Further Maths progress · 18 December 2026". Branch codex/knowledge-mc.
+
+## 2026-12-18 — Four layers for Further Maths
+
+Separated original materials, pure abstraction, project ideas and actual designs in the specs index and agent guidance. Moved the trial files and historical MC tool assignments into specs/ideas. Kept the mathematical rows and source IDs in the corpus. No classroom behaviour changed.
+
+Agent: Codex
+Notes: Build Log block "Codex — four layers · 18 December 2026". Branch codex/knowledge-mc.
+
+## 2026-12-18 — Further Maths topic research and the MC pilot
+
+Added a shared method and templates in specs/knowledge, linked from the specs index, sources and A-level Further Maths playbook. The MC pilot indexes 138 question entries and checks selected chains. Full paper review and independent sign-off remain open. The Power test now distinguishes exact zero resistance from floating point noise in the force balance. No classroom tools changed.
+
+Agent: Codex
+Notes: Build Log block "Codex — MC research pilot · 18 December 2026". Branch codex/knowledge-mc.
+
+## 2026-12-18 — Further Maths chapter dots
+
+Chapters at a glance and chapter cards show Read first, then Layers and Built. All ten dot columns fit without sideways scrolling. The main playbook shows both options together. Each option shows its own rows. Open a chapter for records and checks.
+
+Agent: Codex
+Notes: Build Log block "Codex — Further Maths dots · 18 December 2026". Branch codex/knowledge-mc.
+
+## 2026-12-18 — MC question chains and textbook comparison
+
+Mapped 54 current and 84 legacy questions in specs/knowledge. Checked the two published course boundaries and compared the textbook ranges. The supplied Legacy 2 scheme repeats Q21 and has no usable marking guidance for Q24. The sources index and playbook record that exception. Individual marking decisions and independent review remain open. No tool changes.
+
+Agent: Codex
+Notes: Build Log block "Codex — MC assessment mapping · 18 December 2026". Branch codex/knowledge-mc.
 
 ## 2026-12-18 — Printed exam questions: Exampro's layout, and the mark scheme as a table
 
@@ -87,6 +229,20 @@ Notes: Branch claude/sweet-knuth-rmdkow. Files: `scripts/checkExamPagination.mjs
 **Teach mode removed from the ToolShell.** Depth and the whole-lesson decks replaced it, so the Teach tab, the `teachingSlides` / `teachingLessons` props, the category menu, the hand-off buttons and the two Teach decks (Indices, Rounding and significant figures) are gone, along with the Teach steps in those two lessons. An old `mode=teach` link falls back to the default view. `SlideDeck` and the slide scenes stay, because the skill library, Depth and lesson steps still play slides.
 
 **Teach clean-up, Workbench playbook and print jobs.** The leftover Teach pieces are gone: the "Teach deck" feature in the tool facts and the Features matrix, the Teach deck spec template and its pointers, and the Teach wording in the lesson, glossary and build docs (the Indices and significant figures deck briefs are marked retired). A new Workbench playbook covers the ToolShell Lab, Print Elements and the hub, with the improve actions for the phone. The open print jobs (practice-sheet working space, an optional worked solution, the tableau caption, the Critical Path frame, the skill figure kinds) are listed in the Saved questions and printing playbook.
+
+## 2026-12-18 — One Actions section per card
+
+Task and playbook cards group Fixes and Progressions under Actions. Cards with tasks open this section automatically. The plus button opens the form even when its list is closed.
+
+Agent: Codex
+Notes: Build Log block "Codex — Card actions · 18 December 2026". Branch codex/knowledge-mc.
+
+## 2026-12-18 — Hide the Advent Calendar
+
+The Advent Calendar is hidden from regular browsing and search. It remains available in Developing tools and by direct link.
+
+Agent: Codex
+Notes: Build Log block "Codex — Advent Calendar · 18 December 2026". Branch codex/knowledge-mc.
 
 ## 2026-12-17 — Tablets: upright is the mobile view, sideways is the desktop view
 

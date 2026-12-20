@@ -1,24 +1,25 @@
 # Building a tool
 - **Stage:** established
-- **Updated:** 2026-12-15
+- **Updated:** 2026-12-18
 
 ## Intention
-Every tool is built the same way from a ready brief, so a new one looks and behaves like the rest.
+Turn a ready design brief into a tested tool that works consistently with the rest of the site.
 
 ## Decisions and rules
-- Only a brief marked ready gets built.
-- A brief for a Decision or Mechanics tool names the textbook chapters it came from; if none were read, read them first (`specs/sources.md`).
-- A tool is started from the scaffold command, never by hand.
-- Tools register in one place and never edit the landing page.
-- Every tool keeps its test hook, so the checks find it.
-- Zero build errors before a push.
-- A tool can teach a skill an exam asks for on its own, a hard step practised in isolation, or a building block that only appears inside a bigger skill.
+- Build only from a brief marked ready. Follow the Further Maths source checks when relevant.
+- Create the tool with the scaffold and register it once.
+- Keep its test hook and resolve build errors before pushing.
 
-## Routines
-**New tool:** scaffold it, write the generator, check on three sizes, add tests, add the patch note.
+## Workflow
+1. Check the brief and examples, then create the tool from the scaffold.
+2. Build the generator and test its answers and options.
+3. Check screen layouts, run the build and tests, and record the change.
 
-## Where to read more
-- `docs/reference/building-a-tool.md`, `docs/HOW_A_TOOL_IS_BUILT.md`
+## References
+- `docs/reference/building-a-tool.md`
+- `docs/HOW_A_TOOL_IS_BUILT.md`
+- `docs/playbooks/a-level-further-maths.md`
+- `docs/playbooks/viewports.md`
 
 ## For agents
-- Scaffold: `npm run new-tool -- --name "..." --category <Folder> --path /url --description "..."`. Registry: `src/registry.ts`. Test hook: `export const __test = { TOOL_CONFIG, generateQuestion }`.
+Use npm run new-tool and src/registry.ts. A tool may isolate a prerequisite, a difficult step or a whole assessed skill.

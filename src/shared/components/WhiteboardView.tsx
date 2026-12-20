@@ -1,3 +1,5 @@
+import { CameraBoard } from "./CameraBoard";
+import type { VisualiserSession } from "../useVisualiser";
 import type { ReactNode } from "react";
 import { RefreshCw, Eye, ChevronUp, ChevronDown, Video, Maximize2, Minimize2, PanelRightClose, PanelRightOpen, Table2 } from "lucide-react";
 import type React from "react";
@@ -53,20 +55,7 @@ interface WhiteboardViewProps {
     isDraggingRef: React.MutableRefObject<boolean>;
     splitContainerRef: React.RefObject<HTMLDivElement>;
   };
-  vis: {
-    presenterMode: boolean;
-    setPresenterMode: React.Dispatch<React.SetStateAction<boolean>>;
-    camDevices: MediaDeviceInfo[];
-    currentCamId: string | null;
-    camError: string | null;
-    camDropdownOpen: boolean;
-    setCamDropdownOpen: React.Dispatch<React.SetStateAction<boolean>>;
-    videoRef: React.RefObject<HTMLVideoElement>;
-    camDropdownRef: React.RefObject<HTMLDivElement>;
-    longPressTimer: React.MutableRefObject<NodeJS.Timeout | null>;
-    didLongPress: React.MutableRefObject<boolean>;
-    startCam: (deviceId?: string) => Promise<void>;
-  };
+  vis: VisualiserSession;
   bg: {
     qBg: string;
     stepBg: string;
@@ -82,7 +71,7 @@ export function WhiteboardView(props: WhiteboardViewProps) {
   const { currentQuestion, showWhiteboardAnswer, setShowWhiteboardAnswer, stagedBtn, getQOSnapshot, handleNewQuestion, getInstruction, qoEl, keeperOn } = props.question;
   const { displayFontSize, setDisplayFontSize, displayFontSizes, canDisplayIncrease, canDisplayDecrease, hideFontControls } = props.font;
   const { wbFullscreen, setWbFullscreen, workingCollapsed, setWorkingCollapsed, scaffoldHidden, setScaffoldHidden, splitPct, setSplitPct, isDraggingRef, splitContainerRef } = props.panel;
-  const { presenterMode, setPresenterMode, camDevices, currentCamId, camError, camDropdownOpen, setCamDropdownOpen, videoRef, camDropdownRef, longPressTimer, didLongPress, startCam } = props.vis;
+  const { presenterMode, setPresenterMode } = props.vis;
   const { qBg, stepBg, fsToolbarBg, fsQuestionBg, fsWorkingBg } = props.bg;
   const swap = useSwapSides();   // question on the right, working on the left
   const restyle = useRestyle();
@@ -209,12 +198,7 @@ export function WhiteboardView(props: WhiteboardViewProps) {
 
   const makeRightPanel = (isFS: boolean) => (
     <div style={{ flex: 1, height: "100%", position: "relative", overflow: "hidden", backgroundColor: presenterMode ? "#000" : (isFS ? fsWorkingBg : stepBg), borderRadius: isFS ? 0 : undefined }} className={isFS ? "" : `flex-1 rounded-xl border border-slate-300 shadow-pane${presenterMode ? "" : " ts-work"}`}>
-      {presenterMode && (
-        <>
-          <video ref={videoRef} autoPlay playsInline muted style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-          {camError && <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: "rgba(255,255,255,0.4)", fontSize: "0.85rem", padding: "2rem", textAlign: "center", zIndex: 1 }}>{camError}</div>}
-        </>
-      )}
+      {presenterMode && <CameraBoard camera={props.vis}/>}
       {workingScaffold && workingScaffold.placement === "workingCorner" && !presenterMode && !scaffoldHidden && (
         <div style={{ position: "absolute", top: 10, left: 10, width: (workingScaffold.cornerWidth ?? 190) * (isFS ? 1.4 : 1), zIndex: 5 }}>
           {workingScaffold.render(currentQuestion, showWhiteboardAnswer, getQOSnapshot())}
@@ -229,27 +213,8 @@ export function WhiteboardView(props: WhiteboardViewProps) {
       )}
       <div style={{ position: "absolute", top: 10, right: 10, display: "flex", gap: 6, zIndex: 20 }}>
         {presenterMode ? (
-          <div style={{ position: "relative" }} ref={camDropdownRef}>
-            <button title="Exit Visualiser (hold for cameras)"
-              onMouseDown={() => { didLongPress.current = false; longPressTimer.current = setTimeout(() => { didLongPress.current = true; setCamDropdownOpen(o => !o); }, 500); }}
-              onMouseUp={() => { if (longPressTimer.current) clearTimeout(longPressTimer.current); if (!didLongPress.current) setPresenterMode(false); }}
-              onMouseLeave={() => { if (longPressTimer.current) clearTimeout(longPressTimer.current); }}
-              style={{ background: "rgba(0,0,0,0.55)", border: "1px solid rgba(255,255,255,0.15)", borderRadius: 8, cursor: "pointer", width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center", backdropFilter: "blur(6px)" }}
-              onMouseEnter={e => (e.currentTarget.style.background = "rgba(0,0,0,0.75)")}
-            ><Video size={16} color="rgba(255,255,255,0.85)" /></button>
-            {camDropdownOpen && (
-              <div style={{ position: "absolute", top: 40, right: 0, background: "rgba(12,12,12,0.96)", backdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, minWidth: 200, overflow: "hidden", zIndex: 30 }}>
-                <div style={{ padding: "6px 14px", fontSize: "0.55rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(255,255,255,0.25)" }}>Camera</div>
-                {camDevices.map((d, i) => (
-                  <div key={d.deviceId} onClick={() => { setCamDropdownOpen(false); if (d.deviceId !== currentCamId) startCam(d.deviceId); }}
-                    style={{ padding: "10px 14px", fontSize: "0.75rem", color: d.deviceId === currentCamId ? "#60a5fa" : "rgba(255,255,255,0.65)", cursor: "pointer", display: "flex", alignItems: "center", gap: 8 }}
-                    onMouseEnter={e => (e.currentTarget.style.background = "rgba(255,255,255,0.07)")}
-                    onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
-                  ><div style={{ width: 5, height: 5, borderRadius: "50%", background: d.deviceId === currentCamId ? "#60a5fa" : "transparent", flexShrink: 0 }} />{d.label || `Camera ${i + 1}`}</div>
-                ))}
-              </div>
-            )}
-          </div>
+          <button title="Exit Visualiser" aria-label="Exit Visualiser" className="grid h-8 w-8 place-items-center rounded-lg bg-black/60 text-white"
+            onClick={() => setPresenterMode(false)}><Video size={16}/></button>
         ) : (
           <button onClick={() => setPresenterMode(true)} title="Visualiser mode"
             style={{ background: "rgba(0,0,0,0.08)", border: "none", borderRadius: 8, cursor: "pointer", width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center" }}

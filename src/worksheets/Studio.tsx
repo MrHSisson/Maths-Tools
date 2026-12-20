@@ -60,6 +60,10 @@ export default function Studio() {
     const requested = new URLSearchParams(location.search).get("id");
     return requested && library.has(requested) ? requested : library.keys().next().value ?? crypto.randomUUID();
   });
+  const [area, setArea] = useState(() => {
+    const tab = new URLSearchParams(location.search).get("tab");
+    return tab === "printables" || tab === "templates" ? tab : library.size ? "mine" : "templates";
+  });
   const [home, setHome] = useState(() => !library.has(new URLSearchParams(location.search).get("id") ?? ""));
   const [panel, inspect] = useState<"Sheet"|"Layout"|"Question"|null>(null);
   const edit = (n:number) => { select(n); inspect("Question"); };
@@ -113,10 +117,11 @@ export default function Studio() {
   }, [s, id, home]);
   useEffect(()=>{
     const params=new URLSearchParams(home ? {} : {id});
+    if(home)params.set("tab",area);
     if(shared)params.set("library","");
     if(shared && lesson)params.set("deck",lesson);
     history.replaceState(history.state, "", location.pathname+(params.size ? "?"+params : ""));
-  }, [id, shared, lesson, home]);
+  }, [id, shared, lesson, home, area]);
 
   useEffect(() => {
     if (home) return;
@@ -216,13 +221,13 @@ export default function Studio() {
         const key=crypto.randomUUID();
         open(data,key);remember(key,ref);setLesson(null);showShared(false);
       }}/>}
-    {home ? <WorksheetHome library={library} templates={templates} open={open} upload={()=>upload.current?.click()}
+    {home ? <WorksheetHome area={area} setArea={setArea} library={library} templates={templates} open={open} upload={()=>upload.current?.click()}
       shared={signedIn ? ()=>showShared(true) : undefined}/> :
     <div className="ws">
     <header className="ws-bar">
       <TeachingNav />
       <button aria-label="Back to worksheets" title="Back to worksheets" onClick={()=>{
-        if(saved || window.confirm("This worksheet could not be saved. Leave without saving?")) {setHome(true);warn("");window.scrollTo(0,0);}
+        if(saved || window.confirm("This worksheet could not be saved. Leave without saving?")) {setArea("mine");setHome(true);warn("");window.scrollTo(0,0);}
       }}><ArrowLeft size={17}/></button>
       <button className="ws-name" title="Edit worksheet title" onClick={()=>inspect("Sheet")}><span className="truncate">{s.title || "Untitled"}</span></button>
       {signedIn && <button aria-label="Shared worksheets" title="Shared worksheets" onClick={()=>showShared(true)}><Cloud size={17}/><span className="hidden sm:inline">Library</span></button>}

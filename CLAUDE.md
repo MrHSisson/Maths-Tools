@@ -1,5 +1,7 @@
 # Maths Tools — Claude Code Instructions
 
+Knowledge Base work follows [the handoff workflow](specs/knowledge/workflow.md). Run `node specs/knowledge/handoff.mjs MC` with the requested topic code. Stop at the assigned gate.
+
 ## What this file is
 
 CLAUDE.md is read automatically by Claude Code at the start of every session. It holds the rules and a short **Rules checklist**, and it points to the reference files in `docs/reference/` that document every interface, type, export and convention in full, so no shared source files need to be read before starting work. **It is deliberately kept small** (a test caps its size): long reference goes in `docs/reference/`, not here. **The session workflow (start and end of a session, the record, kickoffs) is in `AGENTS.md`: read it at the start and end of every session.**
@@ -7,6 +9,7 @@ CLAUDE.md is read automatically by Claude Code at the start of every session. It
 ---
 
 ## Documentation map — which doc, and when
+For Further Maths, update the [Project Plan records](specs/README.md#tracking-further-maths-in-project-plan) for the layer worked on. Reading ticks cannot sign off evidence. Follow the [four layers](specs/README.md). Keep evidence in specs/knowledge, optional implications in specs/ideas and project decisions in their design briefs. Extraction and its review cover Layers 1–2 only.
 
 The repo's knowledge is split across a small set of docs, each with one job. Read
 this table first; it tells you where to look and where to write.
@@ -17,7 +20,7 @@ this table first; it tells you where to look and where to write.
 | **`AGENTS.md`** | The workflow, for Claude Code and Codex alike: setup and checks, branches and merge order, the Handoff note, the end-of-session record (repo, project plan, planner) and kickoffs. Read automatically by Codex. | **At the start and end of every session.** |
 | **`docs/END_OF_SESSION.md`** | The short checklist for finishing a session: checks, repo record, plan, final message, what has been missed before. | **At the end of every session.** |
 | **`README.md`** | Human-facing project overview, tech stack, local setup. | First orientation; onboarding a person. |
-| **`docs/TASKS.md`** · **`docs/playbooks/`** | The plan. Tasks: small to-dos specific to one tool or sub-tool (checks, consistency fixes, one-off jobs), which now live on their tool's card in the Project plan; `docs/TASKS.md` keeps only the recurring jobs and a short done log. Playbooks: how we handle each essential chunk of the site, one file each (intention, decisions and rules, routines, For agents; a playbook's own to-do list is its **Actions**, on its one card in the Project plan; shown in the Project plan). **Never add a task, a playbook or a routine on your own: only when Harry asks, or after you suggest it in chat and he approves.** | **Start of a session** (what is open / what is being built). Update the task or playbook you moved at the end. The shape of a playbook file is in `docs/playbooks/README.md`. |
+| **`docs/TASKS.md`** · **`docs/playbooks/`** | The plan. Tasks: small to-dos specific to one tool or sub-tool (checks, consistency fixes, one-off jobs), which now live on their tool's card in the Project plan; `docs/TASKS.md` keeps only the recurring jobs and a short done log. Playbooks: how we handle each essential chunk of the site, one file each (intention, decisions and rules, workflow, references, For agents. Treat history/ as superseded context; a playbook's own to-do list is its **Actions**, on its one card in the Project plan; shown in the Project plan). **Never add a task, a playbook or a routine on your own: only when Harry asks, or after you suggest it in chat and he approves.** | **Start of a session** (what is open / what is being built). Update the task or playbook you moved at the end. The shape of a playbook file is in `docs/playbooks/README.md`. |
 | **`docs/BACKBENCH.md`** | Paused work (the Skills library) lifted out of the plan until readdressed. | Only when someone decides to pick the Skills library back up. |
 | **`docs/reference/*.md`** (see the index below) | The shared-library reference that used to live in this file: the `ToolShellProps` interface, question and working-step types, `TOOL_CONFIG` and Question Options, representations and diagram printing, Depth / lessons, ink / printables / Decision shell. | Before changing or building anything it covers: **read the one file the index below points to.** Its never/always rules are all in the Rules checklist below. |
 | **Project plan** (full screen, Developing-tools mode) | The friendly overview of every tool (live / not live, what it has, pictures used), the decks, the playbooks and tasks, and each card's Fixes and Progressions. It replaced the Tools dashboard (`/admin`, retired 2026-12-04). **Read and written by both Harry and Claude.** | Overseeing the project; at the end of a session, tick the to-dos you finished and add what you found (see `AGENTS.md`). |
