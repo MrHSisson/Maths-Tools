@@ -40,6 +40,7 @@ Desktop only. The sandboxes have no phone layout. `DesktopOnly` wraps each one a
 Checked headless at 1366×768 (menu opens, no console errors) and 390×800 (notice shown, no errors). Not done: Parallel Lines, Unit Circle and p-value explorers, Visualiser and the 404 page.
 
 Agent: Claude Code
+Notes: Planner Handoff block "standalone Generators restyle" (now also covers the two sandboxes).
 
 ## 2026-12-20 — Project plan: Desktop and Mobile on every tool and page card
 
