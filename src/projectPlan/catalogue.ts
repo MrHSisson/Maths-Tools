@@ -106,7 +106,7 @@ const desktopOnlyTools = new Set([
   ...CATEGORIES.filter(category => category.name === "Generators").flatMap(category => category.tools.map(tool => tool.id)),
   "algebra-tiles", "negative-counters",   // the whiteboard sandboxes show a "needs a larger screen" notice on a phone
 ]);
-export const deviceNodeId = (tool: string, key: string) => `device:${tool}:${key}`;
+const deviceNodeId = (tool: string, key: string) => `device:${tool}:${key}`;
 const deviceNodes = [...toolRoutes.map(tool => tool.id), ...specChapters.map(item => `spec:${item.chapter.id}`)].flatMap(cardId => DEVICES.map(device => ({
   ...makeNode(deviceNodeId(cardId, device.key), cardId, device.title, "task",
     device.key === "desktop" ? "Ticked when the tool or page works properly on a laptop or desktop screen (including a tablet held sideways)." : "Ticked when the tool or page works properly on a phone (including a tablet held upright)."),
