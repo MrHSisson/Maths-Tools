@@ -12,7 +12,7 @@ Use the [Cambridge corpus](../../../corpus/mechanics-mc-question-styles.md) for 
 | 5B 1–18 | S70–85 elasticity, energy and proof | H8 pp 1–7 and O pp 14–16 agree on stiffness and elastic storage. O 7.2B Q7 generalises S84 to two nonzero extensions. |
 | 5C 1–10 | S11–24 direction and slopes | O pp 4–5 gives angle alongside force and distance. H5 pp 13–17 adds reasoning about zero work. |
 | 5D 1–10 | S91–101 incl. friction, resolving, maximum speed | H8 pp 8–13 and O pp 17–20 add equilibrium constraints. H8 p 11 Q4 couples strap geometry to limiting friction. |
-| Mixed 1 1–17 | S86–90 plus corpus Repeat appearances | Reuse the elementary methods. Preserve the switch between energy, Newton and power. |
+| Mixed 1 1–17 | S86–90 plus [exercise lookup](exercises.md) | Reuse the elementary methods. Preserve the switch between energy, Newton and power. |
 | Mixed 5 1–19 | S86, S92, S94, S101–109 plus repeats | See the [overlap register](provenance.md) for shared tasks. |
 
 ## Additional source checks
@@ -79,3 +79,9 @@ One-based PDF pages where numbered questions appear. Cambridge numbering was rea
 | O | 7.1B | 10–13 | 28 |
 | O | 7.2A | 16–17 | 10 |
 | O | 7.2B | 19–20 | 14 |
+
+## Printed qualifications
+
+- C1 1C Q8, PDF pp 13–14. The slide is described as smooth but the final prompt asks for work against resistance. Keep the energy deficit calculation. Do not infer a particular source of resistance.
+- C5 MP5 Q4, PDF p 24. The final character in the resistance law is the displacement variable. Use S65. Reading it as a digit would incorrectly make the resistance constant.
+- H8 8.4 Q9, PDF p 24. See [Q29](question-styles.md) for the disputed direction of the bound.

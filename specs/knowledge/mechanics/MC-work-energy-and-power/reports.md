@@ -22,7 +22,7 @@ Selected observations checked against the examiner sections of the [scheme PDFs]
 | C-18 | 44 | In (c) the most commonly omitted term was work by the applied force. Some equated distance travelled with extension. |
 | C-19 | 44 | The report links the common 25 J response to dividing by elapsed time. |
 | C-20 | 44 | A repeated but rare error was omitting the square on initial speed. |
-| C-21 | 44 | Some lost the last mark through missing units. |
+| C-21 | 44 | The most common error was failing to convert km/h to m/s. A handful lost the final mark for missing units. |
 | C-22 | 45 | Some solved for extension but did not convert it to radius. |
 | C-23 | 45 | The most common incorrect option was the product of mass and speed. |
 | C-24 | 45 | Some multiplied the force by displacement instead of integrating. Others used momentum in the stopping calculation. |
@@ -47,11 +47,11 @@ Selected observations checked against the examiner sections of the [scheme PDFs]
 | L1-44 | 70 | Some failed to exclude the zero root. The report calls this (c), the question prints (b)(iv). Retain the mismatch. |
 | L2-2 | 61 | Some stopped after calculating the energy change. |
 | L2-11 | 62 | Omissions included the initial store. The report recommends showing both roots before selecting the relevant one. |
-| L2-18 | 63 | Some measured the final rise from natural length and missed the initial compression distance. |
+| L2-18 | 63 | In (c) a mark was often lost for failing to add the initial 3 cm when using kinetic and potential energy. |
 | L2-21 | 64 | Some mixed states in the energy balance or missed the resultant force at maximum extension. |
-| L2-23 | 64 | In (c) some included gravitational energy in the horizontal motion. |
+| L2-23 | 64 | In (c) the main errors were assuming kinetic energy was 10 J or including gravitational potential energy. |
 | L2-24 | 64 | Some drew velocity as a force or omitted drive. Quadratic solution errors occurred even after correct setup. |
-| L2-25 | 64 | In (b), the majority ignored the sphere’s weight. Some used a whole period for the first equilibrium crossing. |
+| L2-25 | 64 | In (b), the majority ignored the sphere’s weight. In the last part some found the period but missed that the time needed was a quarter of it. |
 | L2-31 | 65 | Common errors included omitting gravitational energy or using extension for its distance. |
 | L2-36 | 66 | A few omitted the half in the elastic store. |
 | L2-39 | 67 | Many calculated work against resistance without converting it to force. |

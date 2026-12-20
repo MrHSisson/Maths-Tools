@@ -50,11 +50,11 @@ O 7.1A Q14–15 and 7.1B Q19, Q27. For motion along a straight path evaluate the
 
 ### MC-Q16 · Speed-dependent resistance (MC7)
 
-O 7.1B Q15–17. For R = a + bv² with a ≥ 0 and b > 0, the positive steady speed solves av + bv³ = P for P > 0. The left side increases strictly. If a = 0 take the cube root. Convert resistance per unit mass to whole-vehicle resistance before solving. At any specified positive speed use (P/v − R)/m for acceleration. Compare S86 where drag is linear.
+O 7.1B Q15–17. In Q15 power is proportional to speed. For v > 0, P/v is constant, so equate this drive to the constant-plus-quadratic resistance at steady speed. For **fixed power** and R = a + bv² with a ≥ 0 and b > 0, the positive steady speed solves av + bv³ = P for P > 0. The left side increases strictly. If a = 0 take the cube root. Convert resistance per unit mass to whole-vehicle resistance before solving. At any specified positive speed use (P/v − R)/m for acceleration. Compare S86 where drag is linear.
 
 ### MC-Q17 · Driving work from speeds (MC1, MC3)
 
-H5 5.1 Q3–4 and O 7.1B Q5–6 use an interval. Over a horizontal distance d, driving work is ΔK plus work against resistance. Divide by d for the distance-averaged drive. With constant drive this is also the force at each endpoint. Multiply by the corresponding speed for instantaneous power. Compare H5 5.1 Q2, where even negative ΔK is possible.
+H5 5.1 Q3–4 and O 7.1B Q5–6 and Q8–9 use an interval. In Q8–9 compare the two runs at equal acceleration. Adding constant resistance raises the required drive by that resistance. Check with Newton’s second law and evaluate maximum power at the final speed. Over a horizontal distance d, driving work is ΔK plus work against resistance. Divide by d for the distance-averaged drive. With constant drive this is also the force at each endpoint. Multiply by the corresponding speed for instantaneous power. Compare H5 5.1 Q2, where even negative ΔK is possible.
 
 ### MC-Q18 · Departure from natural length (MC2, MC6)
 
@@ -95,3 +95,11 @@ C-36 and L2-18. For a vertical projectile resting freely on a spring, check whet
 ### MC-Q27 · Endpoint speeds and elapsed time (MC2, MC3, MC7)
 
 H5 5.3 Q8. Test the constant-acceleration assumption by comparing the displacement with elapsed time times the arithmetic mean of the endpoint velocities. A mismatch rules it out. The average mechanical input power can still be determined from the gains in kinetic and gravitational energy divided by time, assuming no losses.
+
+### MC-Q28 · Vertical spring with initial compression or speed (MC2, MC3, MC6)
+
+H8 8.4 Q4 and Q6, PDF 23. Let s be downward travel and x₀ the signed initial deformation, defined so that downward travel adds s to x₀. For a hanging spring use extension, for a spring underneath use compression. Then mv²/2 = mu²/2 + mgs + k[x₀² − (x₀ + s)²]/2. Q4 starts compressed on a hanging spring, so x₀ < 0 and u = 0. Q6 starts at natural length with u > 0. Check contact and convert the first subsequent stop into the requested length. Q1–2 have x₀ = u = 0 (Q18). S79 includes free fall before tension starts.
+
+### MC-Q29 · Bound on peak rope tension (MC4, MC6)
+
+**Printed conclusion unsupported under the standard model.** H8 8.4 Q9, PDF 24. Assume release from rest at the support, a light Hookean rope of natural length l and no losses. At maximum extension x > 0, Tx/2 = mg(l + x). A total length at most 4l gives x ≤ 3l, hence T = 2mg(1 + l/x) ≥ 8mg/3. For example x = l gives 4mg at total length 2l. Equality at the limit cannot establish the printed upper bound. Preserve the discrepancy and exclude that bound from accepted results.

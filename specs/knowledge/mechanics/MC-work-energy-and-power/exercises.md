@@ -55,7 +55,7 @@ K cites the [rule](mathematics.md) directly. S refers to the [Cambridge register
 | C1 | MP1 | 2 | S42 | — |
 | C1 | MP1 | 3 | S42 | — |
 | C1 | MP1 | 4 | S42 | — |
-| C1 | MP1 | 5 | S61 | — |
+| C1 | MP1 | 5 | S86 | — |
 | C1 | MP1 | 6 | S51 | — |
 | C1 | MP1 | 7 | S54 | — |
 | C1 | MP1 | 8 | S38 | — |
@@ -87,7 +87,7 @@ K cites the [rule](mathematics.md) directly. S refers to the [Cambridge register
 | C5 | 5B | 10 | S75 | — |
 | C5 | 5B | 11 | S76 | — |
 | C5 | 5B | 12 | S76 | — |
-| C5 | 5B | 13 | S79 | — |
+| C5 | 5B | 13 | S82 | — |
 | C5 | 5B | 14 | S79+S81 | — |
 | C5 | 5B | 15 | S80 | — |
 | C5 | 5B | 16 | S74 | — |
@@ -114,7 +114,7 @@ K cites the [rule](mathematics.md) directly. S refers to the [Cambridge register
 | C5 | 5D | 9 | K4+S94 | — |
 | C5 | 5D | 10 | S101 | — |
 | C5 | MP5 | 1 | S18+S23 | — |
-| C5 | MP5 | 2 | S96 | — |
+| C5 | MP5 | 2 | S11 | — |
 | C5 | MP5 | 3 | S45 | — |
 | C5 | MP5 | 4 | S65 | — |
 | C5 | MP5 | 5 | S102+S78 | — |
@@ -199,12 +199,12 @@ K cites the [rule](mathematics.md) directly. S refers to the [Cambridge register
 | H8 | 8.4 | 1 | Q18 | — |
 | H8 | 8.4 | 2 | Q18 | — |
 | H8 | 8.4 | 3 | Q18 | — |
-| H8 | 8.4 | 4 | K2+K3 | — |
+| H8 | 8.4 | 4 | Q28 | — |
 | H8 | 8.4 | 5 | S79+K3 | — |
-| H8 | 8.4 | 6 | K2+K3 | — |
+| H8 | 8.4 | 6 | Q28 | — |
 | H8 | 8.4 | 7 | S73+K2+K3 | — |
 | H8 | 8.4 | 8 | Q10+Q24+X | — |
-| H8 | 8.4 | 9 | S105 | — |
+| H8 | 8.4 | 9 | Q29 | — |
 | H8 | 8.4 | 10 | S70+D | — |
 | H8 | 8.4 | 11 | Q19 | — |
 | H8 | 8.4 | 12 | S79 | — |
@@ -231,13 +231,13 @@ K cites the [rule](mathematics.md) directly. S refers to the [Cambridge register
 | O | 7.1B | 6 | Q17+S55 | — |
 | O | 7.1B | 7 | S42+K1 | — |
 | O | 7.1B | 8 | Q17 | — |
-| O | 7.1B | 9 | K2+K4 | Sample |
+| O | 7.1B | 9 | Q17+K4 | Sample |
 | O | 7.1B | 10 | S48 | — |
 | O | 7.1B | 11 | S47 | — |
 | O | 7.1B | 12 | S56 | Sample |
 | O | 7.1B | 13 | S54 | — |
 | O | 7.1B | 14 | S54+Q11 | — |
-| O | 7.1B | 15 | S61+Q16 | — |
+| O | 7.1B | 15 | Q16 | — |
 | O | 7.1B | 16 | Q16 | — |
 | O | 7.1B | 17 | Q16 | — |
 | O | 7.1B | 18 | S86 | Sample |
@@ -251,7 +251,7 @@ K cites the [rule](mathematics.md) directly. S refers to the [Cambridge register
 | O | 7.1B | 26 | S101 | Style |
 | O | 7.1B | 27 | S64+Q15 | — |
 | O | 7.1B | 28 | Q12 | — |
-| O | 7.2A | 1 | S70+S75 | Sample |
+| O | 7.2A | 1 | S70+K3 | Sample |
 | O | 7.2A | 2 | K3 | — |
 | O | 7.2A | 3 | K3 | — |
 | O | 7.2A | 4 | S75 | — |

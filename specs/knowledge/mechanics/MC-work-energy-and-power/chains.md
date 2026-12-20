@@ -8,7 +8,7 @@ K references cite a [rule](mathematics.md) when no narrower style fits. Q refere
 
 ## Current
 
-Credit is a compact transcription of mark types in scheme order, grouped by the printed split. Each token represents one mark. M indicates method, A accuracy, B an independent mark, R reasoning and E explanation. F appended to a token signals follow-through. Slashes separate parts. Treat this as a navigation aid. Verify dependencies, conditional credit and alternative routes in the original before writing a marking rule. Legacy schemes vary in format and are kept separate.
+Credit is a compact transcription of mark types in scheme order, grouped by the printed split. Each token represents one mark. M indicates method, A accuracy, B an independent mark, R reasoning and E explanation. F appended to a token signals follow-through. Slashes separate parts. Treat this as a navigation aid. Verify dependencies, conditional credit and alternative routes in the original before writing a marking rule. **Token coverage is 54 of 138 entries.** All 44 L1 and 40 L2 entries lack a Credit column. The 84 legacy chains record part allocations only and cannot support token-level verification.
 
 
 | Item | MS | Marks | Related styles | Reasoning and credit checkpoints | Credit | Check |
@@ -30,7 +30,7 @@ Credit is a compact transcription of mark types in scheme order, grouped by the 
 | C-15 | 10 | 3+2+2+2+2+1 | S56 S61 | Calibrate constant and variable resistance → compare limiting speeds → critique and refine models | B M R / M A / M A / M AF / E E / E | — |
 | C-16 | 11 | 5+2 | S79 | Infer natural length from safe stopping condition → test effect of modelling assumption | B B B M A / E E | — |
 | C-17 | 12 | 3+1+6+2 | S42 D | Speed at bottom → string assumption → prove tension maximum → assess measurement | M A A / B / M M A M B R / BF E | — |
-| C-18 | 13 | 4+1+4+4 | S102 S107 | Stopping position → limitation → peak speed at balance → test reach after slack | B B M R / B / B M A A / M A AF E | — |
+| C-18 | 13 | 4+1+4+4 | K2 K3 | Resolve reaction → find travel to force balance after slack is taken up → limitation → peak speed there → test wall contact allowing for block size | B B M R / B / B M A A / M A AF E | — |
 | C-19 | 13 | 1 | S01 | Parallel work. Ignore elapsed time | B | — |
 | C-20 | 14 | 1+3 | S42 | Initial energy → explain ideal and resistive predictions for maximum height | B / M A E | Style |
 | C-21 | 14 | 5 | S86 | Identify steady limit and evaluate resistance there → rated power with units | E B M M A | — |
@@ -63,7 +63,7 @@ Credit is a compact transcription of mark types in scheme order, grouped by the 
 | C-48 | 33 | 2+5+2 | S79 | Free fall to taut → compare turning point with clearance → sensitivity to assumption | M A / M A M A EF / E EF | — |
 | C-49 | 34 | 5 | S42 | Same start speed and height → prove same final speed independently of angle | R B M M R | — |
 | C-50 | 35 | 3+4 | S86 | Maximum power from steady motion → net force at second speed | M B A / M A M AF | — |
-| C-51 | 36 | 6+1 | S79 | Locate peak speed by balance → evaluate energy → suggest refinement | M A M AF M A / E | — |
+| C-51 | 36 | 6+1 | K3 S82 | Infer modulus from rest-to-rest energy with a slack upper endpoint → locate peak speed by force balance → evaluate energy → suggest refinement | M A M AF M A / E | — |
 | C-52 | 37 | 5 | S101 | Downhill steady balance with gravity assisting → positive limiting speed | B M A M AF | Style |
 | C-53 | 38 | 3+2+2+1 | K2 D | Ideal descent relation → radial condition for contact loss → sensitivity and varying resistance | M A R / M AF / E R / E | Sample |
 | C-54 | 39 | 7+3 | Q25 | Upward travel with friction → compare downslope demand with available static friction before reversal | B B M A M A R / M R R | — |

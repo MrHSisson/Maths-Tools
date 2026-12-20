@@ -46,3 +46,9 @@ The examiner report for L2-24 survives. It discusses velocity arrows being mista
 ## Sign convention in C-40
 
 The original graph on question PDF p 18 shows a positive resistance magnitude, initially constant then falling linearly to zero. Rectangle plus triangle gives the positive energy dissipated accepted by the scheme. Signed work by the resisting force is negative.
+
+### Printed mark discrepancies
+
+- L2-20(b)(i). Question PDF p 10 awards four marks. Scheme p 26 prints a subtotal of three before the final accuracy mark. The alternative on p 27 has four marks. Only four gives the total of 16 on question p 11 and scheme p 28. Retain the question allocation.
+- L2-21. The first solution runs across pp 29–30. The repeat begins on p 30 and finishes on p 32 before Q22. Count the item once.
+- L2-23 ends on scheme p 35. The unusable Q24 material is on p 36.

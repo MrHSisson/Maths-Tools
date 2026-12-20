@@ -1,6 +1,6 @@
 # MC · Work, energy and power
 
-Codex pilot · 20 December 2026 · author check complete at task level. Independent review is required before merge, rollout or resource design. Use the private page images for mathematics and diagrams. All 138 question entries now have a task summary and printed mark split. One supplied scheme is defective. The [review brief](review.md) records the remaining checks and the decision needed before rollout.
+Codex pilot · 20 December 2026 · round 4 corrections ready for independent recheck. Merge, rollout and resource design remain on hold. Use the private page images for mathematics and diagrams. All 138 question entries now have a task summary and printed mark split. One supplied scheme is defective. The [review brief](review.md) records the remaining checks and the decision needed before rollout.
 
 | Need | Record |
 |---|---|

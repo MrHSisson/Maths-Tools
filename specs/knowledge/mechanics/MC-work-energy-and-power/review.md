@@ -1,5 +1,25 @@
 # MC review record
 
+## Round 4 · Return to Claude
+
+Review the diff from 4cd85141. Derive each answer from the [private pages](https://drive.google.com/file/d/1N4QcTNQVCpRw8P-eqKqXuQgcWLXP7d2B/view) before reading the revised links. The independent audit gave pure abstraction a GO, source extraction and a Markdown-only merge a conditional GO, and methodology rollout a NO-GO. No merge or rollout is authorised by this response. The earlier review notes below describe earlier revisions.
+
+| Finding | Printed evidence and decision |
+|---|---|
+| D1–2 | C5 pp 14 and 24. 5B Q13 asks for the extension at maximum speed (S82). Q14(a) retains S79 at maximum extension. MP5 Q2 needs angled work alone (S11). |
+| D3 | C1 MP1 Q5 p 21 uses linear drag at steady speed (S86). |
+| D4–5 | O 7.1B p 11. Q15 has a constant plus quadratic drag and power proportional to speed (Q16). Q8–9 use the same acceleration with different resistance (Q17). Q9 retains K4 for peak power. |
+| D6 | H8 8.4 p 23. Keep Q18 for Q1–2. Q4 starts compressed and Q6 has initial speed. Added Q28 for both. None starts with the slack fall of S79. |
+| D7 | C-21 MS p 44. Restored the main conversion error and the smaller units issue. Matched L2-18, L2-23 and L2-25 to MS pp 63–64. Preserved the L1-44 label mismatch (Q p 21, MS p 70). |
+| D9–10 | C-18 Q p 9, MS pp 12–13. Force balance occurs at peak speed before the stopping position. C-51 Q p 23, MS p 36. Infer modulus from turning points first, then find equilibrium and peak speed. Credit unchanged. |
+| D11 | H5 5.2 Q13 p 18 asks for work over a day. Retain K2. S54 would add a rate calculation. |
+| D12 | H8 8.4 Q9 p 24. Independently test the inequality in [Q29](question-styles.md). The printed upper bound fails under the standard release assumptions used in the derivation. |
+| D13 | C1 MP1 Q12 p 22. Retain K4. Given instantaneous power, resistance and speed, solve for acceleration. S57 changes power and S58 asks for resistance. |
+| D14 | O 7.2A Q1 p 16. Use S70 and K3 for tension, stiffness and a single store. |
+| S1–4 | See [scheme discrepancies](assessment.md#printed-mark-discrepancies) and [printed qualifications](textbooks.md#printed-qualifications). |
+
+Check the [methodology](../../methodology.md) independently. The [register](../../../corpus/mechanics-mc-question-styles.md) retains worked examples and proofs. Only the [lookup](exercises.md) assigns numbered exercises. Verify the image requirement and the 54 current versus 84 legacy credit boundary. Separate the Markdown verdict from any review of validation code. Record remaining unexamined ranges, including S definitions outside the prior sample. Return separate verdicts for extraction, abstraction, merge and rollout.
+
 ## Author check · 20 December 2026
 
 **Ready for independent review. NO-GO for merge, reuse on the next topic or building resources.** The author check covers the named sources and the task-level abstraction. It does not certify every numerical solution, OCR character or possible mark award.
