@@ -2,7 +2,15 @@
 
 ## Current handoff
 
-See the [topic record](handoff.json) and [workflow](../../workflow.md). MC received both approvals retrospectively at a4ee2543 within the limits below. The later Q29 clarification and process changes await targeted independent recheck. Merge and rollout remain on hold pending Harry’s decision.
+See the [topic record](handoff.json) and [workflow](../../workflow.md). MC received both approvals retrospectively at a4ee2543 within the limits below. Claude closed MC-R4-Q29 and MC-R4-METHOD at 667567b6. The subsequent corrections below need a targeted recheck. Merge and rollout remain on hold pending Harry’s decision.
+
+## Final recheck at 667567b6
+
+Claude, 20 December 2026, MC-final-recheck-report-for-codex.md, sections 1–6. GO for 1b carried forward from a4ee2543. GO for task-level Layer 2 at 667567b6 within the earlier limits. NO-GO for combined merge pending separate app review. NO-GO for rollout pending B1–B4. No approval of later revisions.
+
+Claude visually checked H8 PDF 24–25 via the 14–26 visual part. Q12 supports the release convention. Q9 lacks a release point and supplied answer. The printed upper bound stays excluded. Codex applied N1 and N9 to the wording and exercise guidance. Earlier image coverage comes from MC-audit-round4-for-chatgpt.md, opening and section G. Claude reported rendering all 13 working PDFs page by page, with specification image inspection limited to pages 21–22. The final recheck did not compare the other private file versions. The original per-file ledger is unavailable. Codex's pilot records selected visual checks only, with no complete author page log. No missing views have been inferred.
+
+The new manifest fingerprints the local working copies after review. These hashes cannot establish retrospective Drive identity. Historical approvals retain their original limits. The current Layer 2 receipt is withheld pending recheck. B1–B4 cover manifest integrity, dependency checks, CI and structured evidence. N3 extends the register guard. The MC validator remains specific to MC. Future topics need their own mapping checks.
 
 ## Independent re-audit · received 20 December 2026
 

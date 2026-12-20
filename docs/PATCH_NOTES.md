@@ -45,6 +45,13 @@ Corrected MC method assignments, examiner wording and chain checkpoints. Recorde
 Agent: Codex
 Notes: Build Log block "MC round four corrections (Codex)". Branch codex/knowledge-mc.
 
+## 2026-12-20 — MC final review and source checks
+
+The Knowledge Base now checks source fingerprints, shared dependencies and review evidence in CI. The MC record distinguishes Claude’s scoped approvals from changes awaiting independent recheck.
+
+Agent: Codex
+Notes: Branch codex/knowledge-mc. Build Log block "MC final recheck (Codex)".
+
 ## 2026-12-20 — MC independent re-audit
 
 Recorded Claude's scoped approval at a4ee2543. Moved pack counts out of the shared method, added image coverage fields and clarified the release assumption behind Q29. No merge or rollout.

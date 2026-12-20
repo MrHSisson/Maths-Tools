@@ -10,5 +10,10 @@
   "abstraction": null,
   "findings": [],
   "limits": [],
-  "next": ""
+  "next": "",
+  "dependsOn": [
+    "specs/knowledge/methodology.md",
+    "specs/knowledge/workflow.md",
+    "specs/knowledge/handoff.mjs"
+  ]
 }

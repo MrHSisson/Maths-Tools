@@ -3,7 +3,7 @@
   "qualification": "AQA Further Mathematics 7366 and 7367",
   "scope": "Work, Energy and Power, MC1–7. Five chapters, six exam packs and two specification extracts. 381 page positions, 267 exercises and 138 exam entries.",
   "sources": "https://drive.google.com/file/d/1N4QcTNQVCpRw8P-eqKqXuQgcWLXP7d2B/view",
-  "sourceRevision": "MC visual set recorded at 4cd85141, 13 source ranges and 19 HTML parts. Compare review.md and mc_extract_check.py before reuse.",
+  "sourceRevision": "855cb2498a85fbc16135227375f2672c9844feec472ad4b8243f577c58389d6d",
   "layer": "2",
   "step": "recheck",
   "extraction": {
@@ -11,25 +11,54 @@
     "verdict": "GO",
     "commit": "a4ee2543",
     "date": "2026-12-20",
-    "scope": "Supplied MC evidence within round 4 limits",
-    "sourceRevision": "MC visual set recorded at 4cd85141, 13 source ranges and 19 HTML parts. Compare review.md and mc_extract_check.py before reuse."
+    "scope": "Historical MC 1b scope only. Manifest and dependency fingerprints added retrospectively, not authenticated by Claude.",
+    "sourceRevision": "855cb2498a85fbc16135227375f2672c9844feec472ad4b8243f577c58389d6d",
+    "report": "review.md#final-recheck-at-667567b6",
+    "images": {
+      "author": [
+        {
+          "file": "historical summary",
+          "pages": "Hodder and Oxford selected checks only, exact ranges unrecorded (retrospective MC pilot)"
+        }
+      ],
+      "reviewer": [
+        {
+          "file": "historical summary",
+          "pages": "13 working PDFs, all pages reported in round 4, specification images only pp 21–22"
+        },
+        {
+          "file": "visual/MC H8 pp 14–26.html",
+          "pages": "H8 PDF 24–25 rechecked at 667567b6"
+        }
+      ]
+    },
+    "unread": [
+      "Author complete range ledger unavailable",
+      "Other specification pages text only",
+      "Private version identity since round 4 unproven"
+    ],
+    "deps": "b2455d37d9ffd0d93541c53ad92c624b80cf233ec344ad08aab6cc05deac1623"
   },
-  "abstraction": {
-    "by": "Claude",
-    "verdict": "GO",
-    "commit": "a4ee2543",
-    "date": "2026-12-20",
-    "scope": "Round 4 corrections and task-level abstraction at that commit only",
-    "sourceRevision": "MC visual set recorded at 4cd85141, 13 source ranges and 19 HTML parts. Compare review.md and mc_extract_check.py before reuse."
-  },
+  "abstraction": null,
   "findings": [
-    "MC-R4-Q29. Check the author's later release-height clarification against H8 8.4 Q9, PDF 24. Decide whether the printed bound remains excluded.",
-    "MC-R4-METHOD. Confirm the count relocation, image fields, citation guard and separate pre-abstraction approval requirement. Report any new inconsistency."
+    "B1–B4. Test file fingerprints, stale approvals, CI and image evidence requirements.",
+    "N1/N9. Check the conditional Q29 wording and exclusion.",
+    "N3. Test the revised citation guard.",
+    "N8. Review the Project Plan changes separately using git diff a4ee2543..667567b6 -- api/_projectPlan.ts src/projectPlan src/generated/adminDocs.json src/tests/projectPlan.test.ts. Check shared edits, unlinking, counts and access from Further Maths. Use isolated data only."
   ],
   "limits": [
     "The pilot received both decisions retrospectively. No earlier standalone 1b approval is claimed.",
     "About 40 of 109 Cambridge definitions read in full by Claude. Evidence register, provenance families and older log excluded from that review.",
     "Only 54 current entries carry credit tokens. Legacy allocations only. L2-24 scheme defective. Search text is provisional."
   ],
-  "next": "Review the changes since a4ee2543, especially d8ab16c5. Return a scoped decision on the revised items and workflow. Keep prior verified ranges separate. Harry has not authorised merge or rollout."
+  "next": "Claude gave a scoped Layer 2 GO at 667567b6. Compare that revision to HEAD for the corrections below. Check Q29 against H8 8.4 Q9 and Q12. Give separate scoped decisions on Layer 2, rollout and combined merge. Preserve the historical limits of 1b. No full MC re-audit requested.",
+  "dependsOn": [
+    "specs/corpus/mechanics-mc-question-styles.md",
+    "specs/knowledge/methodology.md",
+    "specs/knowledge/check.mjs",
+    "specs/knowledge/workflow.md",
+    "specs/knowledge/handoff.mjs",
+    "specs/knowledge/mc_sources.py",
+    "specs/knowledge/mc_extract_check.py"
+  ]
 }
