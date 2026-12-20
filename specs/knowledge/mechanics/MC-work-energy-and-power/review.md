@@ -2,6 +2,25 @@
 
 **NO-GO.** The first pass is mapped. No whole-topic sign-off. The review covers Layers 1–2 only.
 
+## Private evidence for the synthesis · Codex · 20 December 2026
+
+The [private transcription folder](https://drive.google.com/drive/folders/1iixZN4hyxx_ZZfstCmbde3K8wL6VrcXa) has one Markdown file per source below. Each page heading links to the working PDF and identifies its local page. Use original PDF numbering in the repo. The transcription is provisional. Check images for equations, diagrams, ordering and mark annotations.
+
+| Key | Source PDF pages included | Reading limits |
+|---|---|---|
+| AS, spec | 7366 PDF 17–18 and 7367 PDF 20–21 (printed 21–22) | §3.3.3 in context. Check displayed fractions visually. |
+| C1, C5 | 1–23, 1–28 | OCR. C1 p 2 visually blank. |
+| H5 | [1–16](https://drive.google.com/file/d/1BYALtgppfMGr5iuPl-yhuhRt3RYK5z5s/view), [17–29](https://drive.google.com/file/d/1Zaxj3tjlzcMXhW9qI54ZhkMcDtYdvLPT/view) | OCR with manual reading of p 24. |
+| H8 | [1–17](https://drive.google.com/file/d/1RLLS0ciIbUY0_jZUn7S7gHknCGsSicHZ/view), [18–26](https://drive.google.com/file/d/1grn9mzQjuNECMNDgai62DyQ9U9iajIvi/view) | OCR. Exercise 8.3 crosses the split. |
+| O | 1–20 | OCR. Retain duplicate pp 7–8 for numbering. |
+| C, Cm | 1–25, 1–48 | Questions, then separate schemes and reports. |
+| L1, L1m | 1–21, 1–70 | Preserve both repeated stems and their schemes. |
+| L2, L2m | 1–20, 1–67 | L2-24 marking evidence remains defective. |
+
+Codex checked page sequence and re-read L1-44(iv) on question PDF p 21. The unknown is displacement above the release point at the first subsequent rest while taut. No independent confirmation recorded. The 13 files cover the named MC sources only. Separate publisher answer volumes and complete paper collections are outside this transcription.
+
+Claude should first account for every original page and item in the transcription, then trace each transcription back to its original, including symbols and figures. Record omissions, additions and illegible passages separately. Next cross-check the [synthesis](consolidation.md) against those readings and account for each item in the registers or record a gap. Give the ranges covered in each direction. All four comparisons remain open. Hold builds until signed off.
+
 ## Independent reviews
 
 - Claude, 2305394d, 19 December 2026. Checked totals and current credit, sampled about 40 chains and identified attribution, method, scope, provenance and validation issues. See [first response](evidence.md).
@@ -18,7 +37,7 @@ Source marks five additional Hodder checks by Codex. Style indicates the specifi
 
 **NO-GO for merge and the next topic. Hodder is unverified by second reader.** The reviewer’s follow-up on f991aad9 confirmed C-7, C-12 and L2-25, the source comparisons and mutation checks. The reviewer could not access the chapter scans. Providing readable extracts does not close the review.
 
-The full H5 and H8 chapters remain **not re-verifiable via connector** for this reviewer (over 10 MB and image-only). Use these seven private PDFs in the [MC folder](https://drive.google.com/drive/folders/1lr628g60Wl8iJVhLHfq2btyvLP4glb9U). Every extract page has a bookmark named `Source PDF page N`. N is the one-based chapter PDF page, independent of printed pagination. Searchable OCR is a navigation aid. Read the original image for notation, question numbers and diagrams. Report any image that cannot be opened.
+The archived unsplit H5 and H8 chapters remain **not re-verifiable via connector** for this reviewer (over 10 MB and image-only). Use these seven private PDFs in the [MC folder](https://drive.google.com/drive/folders/1lr628g60Wl8iJVhLHfq2btyvLP4glb9U). Every extract page has a bookmark named `Source PDF page N`. N is the one-based chapter PDF page, independent of printed pagination. Searchable OCR is a navigation aid. Read the original image for notation, question numbers and diagrams. Report any image that cannot be opened.
 
 | Drive file | Questions | Extract pages | Source PDF pages |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 | Layer | Question | Record |
 |---|---|---|
-| 1. Raw materials | What does the original say? | Private Drive originals, located through [sources](sources.md). |
+| 1. Raw materials | What does the original say? | Private Drive originals and separate [source transcriptions](knowledge/methodology.md#private-source-extraction), located through [sources](sources.md). |
 | 2. Pure abstraction | What can we establish from those materials? | [Knowledge](knowledge/README.md), source-backed task shapes, justified deductions and explicit gaps. |
 | 3. Project implications and ideas | What might this mean for Maths-Tools? | [Ideas](ideas/README.md), including hypotheses, alternatives and exploratory drafts. |
 | 4. Actual designs | What have we chosen to design and how will it work? | Specific project briefs such as the [MC programme](further-mechanics-mc.md). Check each brief’s approval and implementation status. |

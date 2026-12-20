@@ -930,6 +930,7 @@
         "Keep originals in private Drive. Record source locations and concise findings in the repo.",
         "Keep evidence, optional ideas and commissioned designs separate. A green extraction dot means a first pass. Check the review record before relying on it.",
         "Follow the [extraction method](../../specs/knowledge/methodology.md). Check original pages, shared clauses, repeated questions, report coverage and independent review separately. Structural checks alone cannot sign off evidence.",
+        "Use working PDFs under 10 MB and keep transcriptions private. Claude checks both directions between originals, transcriptions and the repo abstraction before any build.",
         "Record individual checks and re-derive a seeded sample from originals. Require a second reader for independent sign-off. Keep inaccessible scans open.",
         "Practice isolates skills. Exam questions combine them in linked parts. Revision pages open the relevant practice with minimal choices."
        ]

@@ -1,5 +1,7 @@
 # Sources — where the copyrighted source material is kept
 
+[Working PDF index](https://drive.google.com/file/d/1l0lp3mk1F-odK2nLRAHRmZQ6jhY8s-xw/view) · Use source PDF page numbers across split files. See the [private extraction procedure](knowledge/methodology.md#private-source-extraction).
+
 **Why this file exists.** The textbooks, past papers, mark schemes and examiner reports that briefs are built from are copyright, and this repository is public, so **none of them is ever committed** (`.gitignore` already keeps `specs/exam/sources/` out for the same reason). They live in Harry's private Google Drive. This index says where, what each source is, and what has already been taken from it, so a session can find a source when asked and never needs to re-read one that has been used up. It holds no copyrighted content.
 
 **The rule.** A session reads a source (with the Google Drive connector, or from a file Harry attaches) only when asked. What a build needs from a source goes into the repo in our own words: a corpus of question *shapes* (`specs/corpus/`), the conventions and acceptance examples in the brief, never the wording or numbers of the source's questions. Attaching a PDF in chat shows every page as an image, which is better than reading it through Drive (Drive gives text, and diagrams and tables may be lost: untested), so Drive is the backup, attach when pictures matter.

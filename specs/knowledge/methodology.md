@@ -8,6 +8,12 @@
 
 Stop after the evidence record and audit. Leave teaching decisions, sequencing, product design, examples invented for practice and implementation work outside the extraction. When a new source arrives, retain existing IDs and reopen only the affected claims.
 
+## Private source extraction
+
+Keep a faithful transcription beside the raw materials in Drive. Keep original order, page identifiers, question and part labels, diagram references, scheme tokens and reports. Split every working PDF below 10,000,000 bytes. Preserve the master privately, index original pages and record continuations. Compare pages in sequence and check uploaded sizes and reviewer access. Flag unreadable text and verify notation visually. Keep interpretations in the repository.
+
+Codex authors. Claude independently checks source to transcription for omissions and transcription to source for accuracy. Then check every retained claim back to its evidence and each source item forward to its mapping, repeat, exclusion or gap. Record exact ranges and unresolved readings. Require independent sign-off before building from the topic.
+
 ## Before reusing an extraction
 
 - Build the inventory from originals. Retain page ranges and printed endpoints for scans. Record unreadable ranges. Use a private page render when text extraction fails. Keep the source and renders out of Git.
