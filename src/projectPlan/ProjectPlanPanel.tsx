@@ -2,7 +2,7 @@ import { FurtherMathsProgress, layerLabels, topicLayers } from "./FurtherMathsPr
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Check, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Search, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { structureSections, cardDots, chapterDeliverableIds, hubTitles, playbookParents, studioRows, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
+import { structureSections, cardDots, chapterDeliverableIds, hubTitles, knowledgeParts, playbookParents, studioRows, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan, type TaskList } from "../../api/_projectPlan";
 import { useProjectPlan } from "./useProjectPlan";
 import { FEATURES, TOOLS } from "../admin/facts";
@@ -223,6 +223,11 @@ function playbookOpenCount(index: PlanIndex, book: PlaybookDoc): number {
 }
 
 /** The parts of an umbrella playbook in the list: a fold that opens to show them, each a row of its own. */
+function partsOf(parent: string) {
+  return playbookDocs.filter(book => playbookParents[book.id] === parent)
+    .sort((a, b) => knowledgeParts.indexOf(a.id) - knowledgeParts.indexOf(b.id));
+}
+
 function PlaybookPartsList({ parts, row, open, toggle }: { open: boolean; toggle: () => void; parts: PlaybookDoc[]; row: (book: PlaybookDoc, part?: boolean) => ReactNode }) {
   if (parts.length === 0) return null;
   return <div className="border-t border-slate-200">
@@ -267,7 +272,7 @@ function Playbooks({ index, select, expandedIds, toggle }: { expandedIds: Readon
         </h4>
         {expanded && <ul className="space-y-2">{books.map(book => <li key={book.id} className="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-card">
           {row(book)}
-          <PlaybookPartsList parts={playbookDocs.filter(part => playbookParents[part.id] === book.id)} row={row}
+          <PlaybookPartsList parts={partsOf(book.id)} row={row}
             open={expandedIds.has(playbookNodeId(book.id))} toggle={() => toggle(playbookNodeId(book.id))} />
         </li>)}</ul>}
       </div>;
@@ -308,7 +313,7 @@ function PlaybookSections({ book }: { book: PlaybookDoc }) {
       if (title === "For agents") return <details key={title} className="border-t border-slate-200">
         <summary className="cursor-pointer py-2 font-medium">{title}</summary>
         <Blocks blocks={blocks} />
-        <RepoLink path={`docs/playbooks/history/${book.id}.md`}>Earlier notes (historical)</RepoLink>
+        {!book.id.startsWith("knowledge-") && <RepoLink path={`docs/playbooks/history/${book.id}.md`}>Earlier notes (historical)</RepoLink>}
       </details>;
       if (title === "References") return <details key={title} className="border-t border-slate-200">
         <summary className="cursor-pointer py-2 font-medium">{title}</summary>
@@ -384,7 +389,7 @@ function ChapterMatrix({ hubs, index, select }: { hubs: string[]; index: PlanInd
 
 /** The parts of an umbrella playbook, each with how far its chapters have got; tap one to open it. */
 function PlaybookParts({ parent, index, select }: { parent: string; index: PlanIndex; select: (id: string) => void }) {
-  const parts = playbookDocs.filter(book => playbookParents[book.id] === parent);
+  const parts = partsOf(parent);
   return <Collapsible title="Parts" label="Parts" defaultOpen={false}>
     <ul className="divide-y divide-slate-200">{parts.map(book => {
       const cells = chapterMatrix(matrixHubs[book.id] ?? []).rows.flatMap(row => row.cells);
@@ -392,7 +397,7 @@ function PlaybookParts({ parent, index, select }: { parent: string; index: PlanI
       return <li key={book.id}>
         <button type="button" className="flex min-h-11 w-full items-center gap-2 text-left hover:bg-slate-50" onClick={() => select(playbookNodeId(book.id))}>
           <span className="min-w-0 flex-1 text-sm font-medium">{book.title}</span>
-          <span className="text-xs tabular-nums text-slate-600">{done}/{cells.length}</span>
+          {cells.length > 0 && <span className="text-xs tabular-nums text-slate-600">{done}/{cells.length}</span>}
           <ChevronRight size={16} className="shrink-0 text-slate-500" aria-hidden />
         </button>
       </li>;
@@ -638,7 +643,35 @@ function deleteTaskAndSubtasks(plan: ProjectPlan, index: PlanIndex, id: string):
   return ids.reduce((next, task) => deletePlanTask(next, task), plan);
 }
 
-type TaskMode = { id: string; type: "rename" | "add" | "delete" };
+/** Membership is independent of the ownership tree. Never walk shared links recursively. */
+function Locations({ node, plan, index, save }: { node: PlanNode; plan: ProjectPlan; index: PlanIndex; save: Save }) {
+  const [query, setQuery] = useState("");
+  const locations = node.sharedIn ?? [];
+  const bookParent = playbookParents[node.id.replace(/^playbook:/, "")];
+  const cards = plan.nodes.filter(item => item.kind === "branch" && !index.deckItems.has(item.id)
+    && item.id !== node.id && item.id !== node.parent && item.id !== playbookNodeId(bookParent));
+  const name = (item: PlanNode) => [isPlaybookNode(item) ? "Playbook" : item.parent && index.byId.get(item.parent)?.title, item.title].filter(Boolean).join(" · ");
+  const matches = cards.filter(item => !locations.includes(item.id) && name(item).toLowerCase().includes(query.trim().toLowerCase()))
+    .sort((a,b) => a.title.localeCompare(b.title));
+  function set(sharedIn: string[]) {
+    void save(updateNode(plan, node.id, { sharedIn }));
+  }
+  return <div className="space-y-2 py-2 text-sm">
+    <p className="text-xs text-slate-600">Changes appear everywhere. Removing a location keeps the original and its work.</p>
+    {cards.filter(item => locations.includes(item.id)).map(item => <div key={item.id} className="flex items-center justify-between gap-2">
+      <span className="break-words">{name(item)}</span>
+      <button type="button" className={control} aria-label={`Unlink from ${name(item)}`} onClick={() => set(locations.filter(id => id !== item.id))}>Unlink</button>
+    </div>)}
+    <input className={`${input} w-full`} aria-label="Find another location" placeholder="Find a card or playbook" value={query} onChange={e => setQuery(e.target.value)} />
+    <div className="max-h-48 overflow-auto">
+      {matches.map(item => <button type="button" key={item.id} className="flex min-h-11 w-full items-center gap-2 text-left text-teal-800 hover:bg-teal-50"
+        onClick={() => set([...locations, item.id])}><Plus size={15} className="shrink-0" aria-hidden />{name(item)}</button>)}
+      {!matches.length && <p>No matching locations</p>}
+    </div>
+  </div>;
+}
+
+type TaskMode = { id: string; type: "rename" | "add" | "delete" | "share" };
 
 function Checklist({ children, plan, save, index, context, showList = false }: {
   children: PlanNode[]; plan: ProjectPlan; save: Save; index: PlanIndex;
@@ -686,6 +719,7 @@ function Checklist({ children, plan, save, index, context, showList = false }: {
           <span className={`min-w-0 flex-1 break-words py-1.5 text-sm ${node.done && depth > 0 ? "text-slate-500 line-through" : ""}`}>
             {showList && depth === 0 && <span className="mr-2 text-xs font-medium uppercase tracking-wide text-slate-500">{listOf(node) === "fix" ? "Fix" : "Progression"}</span>}
             {node.title}
+            {!!node.sharedIn?.length && <span className="block text-xs text-teal-800">Shared · {[node.parent, ...node.sharedIn].map(id => id && index.byId.get(id)?.title).filter(Boolean).join(" · ")}</span>}
             {parentTitle && <span className="block break-words text-xs text-slate-600 no-underline">{parentTitle}{" · "}{node.parent && isPlaybookNode({ id: node.parent }) ? `Action ${listLabels[listOf(node)].title.replace(/s$/, "").toLowerCase()}` : listLabels[listOf(node)].title.replace(/s$/, "")}</span>}
           </span>
           {subs.length > 0 && <button type="button" className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg px-2 text-xs tabular-nums text-slate-700 hover:bg-slate-100"
@@ -709,13 +743,18 @@ function Checklist({ children, plan, save, index, context, showList = false }: {
               {depth === 0 && <button type="button" className={menuAction} onClick={() => { setMenu(undefined); void save(updateNode(plan, node.id, { list: listOf(node) === "fix" ? "progression" : "fix" })); }}>
                 Move to {listLabels[listOf(node) === "fix" ? "progression" : "fix"].title}
               </button>}
+              <button type="button" className={menuAction} onClick={() => { setMenu(undefined); setMode({ id: node.id, type: "share" }); }}>Share across cards</button>
               <button type="button" className={`${menuAction} text-red-700`} onClick={() => { setMenu(undefined); setMode({ id: node.id, type: "delete" }); }}>Delete task</button>
             </div>}
           </div>
         </>}
       </div>
+      {editing === "share" && <div className="ml-5 border-l pl-3">
+        <Locations node={node} plan={plan} index={index} save={save} />
+        <button type="button" className={control} onClick={() => setMode(undefined)}>Close locations</button>
+      </div>}
       {editing === "delete" && <div className="ml-11 space-y-2 pb-2">
-        <p className="text-sm">Delete this task{subs.length > 0 ? ` and its ${subs.length} ${subs.length === 1 ? "subtask" : "subtasks"}` : ""}?</p>
+        <p className="text-sm">Delete this task everywhere{subs.length > 0 ? ` and its ${subs.length} ${subs.length === 1 ? "subtask" : "subtasks"}` : ""}?</p>
         <div className="flex gap-2">
           <button type="button" className={control} onClick={() => setMode(undefined)} autoFocus>Cancel</button>
           <button type="button" className="min-h-11 rounded-lg bg-red-700 px-3 text-sm font-semibold text-white hover:bg-red-800"
@@ -758,7 +797,7 @@ function EditItem({ node, plan, index, save, close, organise }: {
       const newTree = treeTabs.find(tree => location === `tree:${tree}`);
       const parent = newTree ? null : location || null;
       const tree = newTree && (node.parent !== null || newTree !== treeForRoot(node)) ? newTree : node.tree;
-      if (await save(updateNode(plan, node.id, { classification, parent, needs, tree }))) close();
+      if (await save(updateNode(plan, node.id, { classification, parent, needs, tree, sharedIn: node.sharedIn?.filter(id => id !== parent) }))) close();
       return;
     }
     const title = String(data.get("title")).trim();
@@ -907,7 +946,8 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
     parent = parent.parent ? index.byId.get(parent.parent) : undefined;
   }
   const branches = branchChildren(index, node.id);
-  const tasks = cardTasks(index, node.id);
+  const shared = plan.nodes.filter(item => !index.deckItems.has(item.id) && item.sharedIn?.includes(node.id));
+  const tasks = [...cardTasks(index, node.id), ...shared.filter(item => item.kind === "task")];
   const playbook = isPlaybookNode(node) ? playbookDocs.find(book => playbookNodeId(book.id) === node.id) : undefined;
   const lowest = node.classification === "subtool" || !!playbook; // a sub-tool or a playbook card is the lowest level: it holds fixes and progressions, never a tree
   const subtoolRoute = node.classification === "subtool" ? routesById.get(node.id) : undefined;
@@ -949,18 +989,30 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
       <div className="flex flex-wrap items-center gap-x-3">
         {subtoolRoute && <Link className={control} to={subtoolRoute} onClick={close}>Open subtool</Link>}
       </div>
+      {shared.filter(item => item.kind === "branch").map(item =>
+        <button type="button" key={item.id} className="my-2 flex min-h-11 w-full items-center gap-2 rounded-lg border border-teal-200 bg-teal-50 px-3 text-left text-sm font-medium text-teal-900" onClick={() => select(item.id)}>
+          <span className="flex-1">{item.title}</span><span className="text-xs">Shared</span><ChevronRight size={16} aria-hidden />
+        </button>)}
+      {!!node.sharedIn?.length && <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-600">Also appears in
+        {node.sharedIn.map(id => index.byId.has(id) && <button type="button" key={id} className="min-h-11 text-teal-800 underline" onClick={() => select(id)}>{index.byId.get(id)?.title}</button>)}
+      </div>}
+      <details key={node.id} className="border-b border-slate-200">
+        <summary className="cursor-pointer py-3 text-xs font-medium text-teal-800">Share across cards</summary>
+        <Locations node={node} plan={plan} index={index} save={save} />
+      </details>
       {shownNeeds.length > 0 && <div className="mt-2 text-sm">
         <p className="font-medium">Depends on</p>
         <ul className="list-disc pl-5">{shownNeeds.map(id => (
           <li key={id}><button className="min-h-11 break-words text-left text-teal-800 hover:underline" onClick={() => select(id)}>{index.byId.get(id)?.title}</button></li>
         ))}</ul>
       </div>}
+      {playbook?.id === "knowledge-base" && <PlaybookParts parent={playbook.id} index={index} select={select} />}
       {playbook && <PlaybookBody book={playbook} />}
       {playbook?.id === "depth" && <DepthRollout index={index} select={select} />}
       <CardDots id={node.id} plan={plan} index={index} save={save} />
-      {playbook?.id === "a-level-further-maths" && <ChapterMatrix hubs={Object.values(matrixHubs).flat()} index={index} select={select} />}
+      {(playbook?.id === "a-level-further-maths" || playbook?.id === "knowledge-base") && <ChapterMatrix hubs={Object.values(matrixHubs).flat()} index={index} select={select} />}
       {playbook?.id === "studio-migration" && <StudioMatrix index={index} select={select} />}
-      {playbook && Object.values(playbookParents).includes(playbook.id) && <PlaybookParts parent={playbook.id} index={index} select={select} />}
+      {playbook && playbook.id !== "knowledge-base" && Object.values(playbookParents).includes(playbook.id) && <PlaybookParts parent={playbook.id} index={index} select={select} />}
       {playbook && matrixHubs[playbook.id] && <ChapterMatrix hubs={matrixHubs[playbook.id]} index={index} select={select} />}
       <Collapsible title="Actions" label={`Actions on ${node.title}`} defaultOpen={tasks.length > 0}>
         {(["fix", "progression"] as const).map(list => <ListPart key={list} node={node} list={list}

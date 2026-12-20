@@ -1,0 +1,35 @@
+{
+  "topic": "MC",
+  "qualification": "AQA Further Mathematics 7366 and 7367",
+  "scope": "Work, Energy and Power, MC1–7. Five chapters, six exam packs and two specification extracts. 381 page positions, 267 exercises and 138 exam entries.",
+  "sources": "https://drive.google.com/file/d/1N4QcTNQVCpRw8P-eqKqXuQgcWLXP7d2B/view",
+  "sourceRevision": "MC visual set recorded at 4cd85141, 13 source ranges and 19 HTML parts. Compare review.md and mc_extract_check.py before reuse.",
+  "layer": "2",
+  "step": "recheck",
+  "extraction": {
+    "by": "Claude",
+    "verdict": "GO",
+    "commit": "a4ee2543",
+    "date": "2026-12-20",
+    "scope": "Supplied MC evidence within round 4 limits",
+    "sourceRevision": "MC visual set recorded at 4cd85141, 13 source ranges and 19 HTML parts. Compare review.md and mc_extract_check.py before reuse."
+  },
+  "abstraction": {
+    "by": "Claude",
+    "verdict": "GO",
+    "commit": "a4ee2543",
+    "date": "2026-12-20",
+    "scope": "Round 4 corrections and task-level abstraction at that commit only",
+    "sourceRevision": "MC visual set recorded at 4cd85141, 13 source ranges and 19 HTML parts. Compare review.md and mc_extract_check.py before reuse."
+  },
+  "findings": [
+    "MC-R4-Q29. Check the author's later release-height clarification against H8 8.4 Q9, PDF 24. Decide whether the printed bound remains excluded.",
+    "MC-R4-METHOD. Confirm the count relocation, image fields, citation guard and separate pre-abstraction approval requirement. Report any new inconsistency."
+  ],
+  "limits": [
+    "The pilot received both decisions retrospectively. No earlier standalone 1b approval is claimed.",
+    "About 40 of 109 Cambridge definitions read in full by Claude. Evidence register, provenance families and older log excluded from that review.",
+    "Only 54 current entries carry credit tokens. Legacy allocations only. L2-24 scheme defective. Search text is provisional."
+  ],
+  "next": "Review the changes since a4ee2543, especially d8ab16c5. Return a scoped decision on the revised items and workflow. Keep prior verified ranges separate. Harry has not authorised merge or rollout."
+}

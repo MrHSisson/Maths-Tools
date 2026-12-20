@@ -4,7 +4,7 @@ A playbook records how we approach a recurring part of the project. Each active 
 
 ## Current playbooks
 
-- **Developing** · A-Level Further Maths (Decision Maths and Further Mechanics), Depth, Lesson decks, Representations, Saved questions and printing, Smart Progressor, Studio migration, Workbench, Worked solutions and techniques.
+- **Developing** · Knowledge Base (eight shared procedures), A-Level Further Maths (Decision Maths and Further Mechanics), Depth, Lesson decks, Representations, Saved questions and printing, Smart Progressor, Studio migration, Workbench, Worked solutions and techniques.
 - **Established** · Building a tool, Question options, Viewports.
 - **Conceptual** · Reserved for approved topics that have yet to start. Empty stages are hidden.
 
@@ -25,3 +25,7 @@ Use a title, the Stage and Updated lines, then these headings in order.
 Coverage tables are generated where applicable. Put cross-cutting work under Actions on the playbook card. Put individual fixes and progressions under Actions on the affected tool, sub-tool, page or deck. Use patch notes for session history.
 
 Update the date when guidance changes. Run `npm run facts` to refresh the dashboard and `npm test -- src/tests/projectPlan.test.ts src/tests/projectPlanArchive.test.ts` to check the plan.
+
+## Shared locations
+
+Open a card or playbook and choose **Share across cards**. For a task use its action menu. Choose a destination to display the same record there. Unlink removes that placement only. Editing, completing or permanently deleting a task affects it everywhere. Its home owns its subtasks, counts and To-do grouping. Extra locations are shortcuts and never dependencies. Knowledge Base opens from Further Maths and both use the same chapter cards. Playbook text is edited once in its Markdown file.

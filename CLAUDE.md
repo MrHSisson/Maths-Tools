@@ -1,5 +1,7 @@
 # Maths Tools — Claude Code Instructions
 
+Knowledge Base work follows [the handoff workflow](specs/knowledge/workflow.md). Run `node specs/knowledge/handoff.mjs MC` with the requested topic code. Stop at the assigned gate.
+
 ## What this file is
 
 CLAUDE.md is read automatically by Claude Code at the start of every session. It holds the rules and a short **Rules checklist**, and it points to the reference files in `docs/reference/` that document every interface, type, export and convention in full, so no shared source files need to be read before starting work. **It is deliberately kept small** (a test caps its size): long reference goes in `docs/reference/`, not here. **The session workflow (start and end of a session, the record, kickoffs) is in `AGENTS.md`: read it at the start and end of every session.**

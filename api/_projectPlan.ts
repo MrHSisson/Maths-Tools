@@ -22,6 +22,8 @@ export interface PlanNode {
   done: boolean;
   pinned: boolean;
   needs: string[];
+  /** Extra display locations only. Ownership, totals and deletion follow parent. */
+  sharedIn?: string[];
 }
 
 export interface ProjectPlan {
@@ -50,6 +52,7 @@ export function deletePlanTask(plan: ProjectPlan, id: string): ProjectPlan {
     if (!child && !node.needs.includes(id)) return node;
     return {
       ...node,
+      ...(child && node.sharedIn ? { sharedIn: node.sharedIn.filter(id => id !== task.parent) } : {}),
       parent: child ? task.parent : node.parent,
       tree: child && task.parent === null ? node.tree ?? task.tree : node.tree,
       needs: node.needs.filter(prerequisite => prerequisite !== id),
@@ -111,6 +114,9 @@ function isNode(value: unknown): value is PlanNode {
     && (node.list === undefined || (node.kind === "task" && taskLists.includes(node.list)))
     && (node.waitingOn === undefined || (node.kind === "task" && node.waitingOn === "harry"))
     && isText(node.overview, 500) && typeof node.done === "boolean" && typeof node.pinned === "boolean"
+    && (node.sharedIn === undefined || (Array.isArray(node.sharedIn)
+      && node.sharedIn.every(id => isText(id, 100, true) && id !== node.id && id !== node.parent)
+      && new Set(node.sharedIn).size === node.sharedIn.length))
     && Array.isArray(node.needs) && node.needs.length <= 30 && node.needs.every(id => isText(id, 100, true))
     && new Set(node.needs).size === node.needs.length;
 }
@@ -122,6 +128,8 @@ export function isProjectPlan(value: unknown): value is ProjectPlan {
     || plan.nodes.length > 1500 || !plan.nodes.every(isNode)) return false;
   const ids = new Set(plan.nodes.map(node => node.id));
   if (ids.size !== plan.nodes.length) return false;
+  const cards = new Set(plan.nodes.filter(n => n.kind === "branch").map(n => n.id));
+  if (plan.nodes.some(n => n.sharedIn?.some(id => !cards.has(id)))) return false;
   return acyclic(plan.nodes, node => node.parent === null ? [] : [node.parent])
     && acyclic(plan.nodes, node => node.needs);
 }

@@ -64,6 +64,8 @@ export function FurtherMathsProgress({ id }: { id: string }) {
     </ul>
     <details key={id} className="text-xs text-slate-600">
       <summary className="cursor-pointer py-1">Records and checks</summary>
+      <RecordLink path="knowledge/workflow.md" />
+      {extraction.get(code)?.path && <p>Resume with <code>node specs/knowledge/handoff.mjs {code}</code></p>}
       <p>{t.chapters} textbook PDFs · {t.current} current and {t.legacy} legacy pairs · {inventory.inventoryDate}</p>
       {t.gap && <p>{t.gap}</p>}
       {extraction.get(code)?.review === "pending" && <p>Independent review pending.</p>}

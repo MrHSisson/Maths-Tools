@@ -80,7 +80,8 @@ export function chapterMatrix(hubs: string[]) {
 /** Which hub's matrix a playbook card shows. */
 export const matrixHubs: Record<string, string[]> = { "further-discrete": ["decision-overview"], "further-mechanics": ["further-mechanics"] };
 /** A playbook that is a part of another: the Playbooks list shows it under its parent. */
-export const playbookParents: Record<string, string> = { "further-discrete": "a-level-further-maths", "further-mechanics": "a-level-further-maths" };
+export const knowledgeParts = ["principles", "sources", "extraction", "abstraction", "verification", "handoff", "reading", "maintenance"].map(id => "knowledge-" + id);
+export const playbookParents: Record<string, string> = { ...Object.fromEntries(knowledgeParts.map(id => [id, "knowledge-base"])), "further-discrete": "a-level-further-maths", "further-mechanics": "a-level-further-maths" };
 /** Playbooks folded into another; their cards and everything on them move to it (once). */
 const retiredPlaybooks: Record<string, string> = { "exam-style-questions": "a-level-further-maths", "student-revision": "a-level-further-maths" };
 
@@ -176,6 +177,8 @@ const playbookBooks = docs.playbooks as unknown as { id: string; title: string; 
 function playbookCard(book: typeof playbookBooks[number]): PlanNode[] {
   const id = playbookNodeId(book.id);
   const card: PlanNode = { ...makeNode(id, null, book.title, "branch", intentionOf(book)), tree: "developments" };
+  // Seed once so unlinking a shared location survives catalogue refreshes.
+  if (book.id === "knowledge-base") card.sharedIn = [playbookNodeId("a-level-further-maths")];
   const seeded = (playbookSeeds[book.id] ?? []).map((title, i): PlanNode => ({ ...makeNode(`${id}:seed${i + 1}`, id, title, "task"), list: "progression" }));
   return [card, ...seeded];
 }
@@ -283,6 +286,11 @@ export function withCatalogue(plan: ProjectPlan): ProjectPlan {
     return parent || needs.some((id, i) => id !== node.needs[i]) ? { ...node, parent: parent ?? node.parent, needs: [...new Set(needs)] } : node;
   });
   const live = new Set(merged.map(node => node.id));
+  for (const [i, node] of merged.entries()) {
+    if (!node.sharedIn) continue;
+    const links = node.sharedIn.map(id => retired.get(id) ?? (legacyPathways[id] ? playbookNodeId(legacyPathways[id]) : id));
+    merged[i] = { ...node, sharedIn: [...new Set(links.filter(id => live.has(id) && id !== node.id && id !== node.parent))] };
+  }
   const tidy = merged.map(node => node.needs.some(id => !live.has(id) && id in legacyPathways) ? { ...node, needs: node.needs.filter(id => !(id in legacyPathways)) } : node);
   return { ...plan, nodes: tidy };
 }

@@ -908,7 +908,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-19",
+   "updated": "2026-12-20",
    "sections": [
     {
      "title": "Intention",
@@ -927,11 +927,8 @@
       {
        "t": "ul",
        "items": [
-        "Keep originals in private Drive. Record source locations and concise findings in the repo.",
-        "Keep evidence, optional ideas and commissioned designs separate. A green extraction dot means a first pass. Check the review record before relying on it.",
-        "Follow the [extraction method](../../specs/knowledge/methodology.md). Check original pages, shared clauses, repeated questions, report coverage and independent review separately. Structural checks alone cannot sign off evidence.",
-        "Use working PDFs under 10 MB and keep transcriptions private. Claude checks both directions between originals, transcriptions and the repo abstraction before any build.",
-        "Record individual checks and re-derive a seeded sample from originals. Require a second reader for independent sign-off. Keep inaccessible scans open.",
+        "Use the shared Knowledge Base playbook for sources, extraction, abstraction and independent review. Open it here or from Developing.",
+        "This qualification owns the AQA clause boundaries, chapter inventory, reading dots, audit evidence and resource priorities. Green dots record work done, not sign-off.",
         "Practice isolates skills. Exam questions combine them in linked parts. Revision pages open the relevant practice with minimal choices."
        ]
       }
@@ -958,6 +955,7 @@
       {
        "t": "ul",
        "items": [
+        "`docs/playbooks/knowledge-base.md`",
         "`specs/README.md`",
         "`specs/knowledge/coverage.md`",
         "`specs/sources.md`",
@@ -1343,6 +1341,641 @@
       {
        "t": "p",
        "s": "Use src/tools/FurtherMechanics/mechanicsSpec.ts for the chapter map. Keep unfinished chapters in Developing tools."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knowledge-abstraction",
+   "title": "Pure abstraction",
+   "stage": "developing",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-20",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Keep the smallest record that preserves a meaningful mathematical difference."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Work only from an independently accepted extraction. The specification controls scope. Keep current and legacy evidence distinct.",
+        "Separate methods when the unknown, constraints, representation, admissible solution or argument changes. Context and numbers alone do not justify a new method."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Workflow",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Read each task before its assigned ID. Identify givens, target and decisive step. Check diagrams, signs, domains, units and limiting cases.",
+        "Map items to stable IDs. Preserve part order and additional owners. Log repeats, exclusions, defects and unresolved differences.",
+        "Check every item forward and claim backward. Give deductions their assumptions and a check. Send the finished record to Claude."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "References",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`specs/knowledge/workflow.md`",
+        "`specs/knowledge/methodology.md`",
+        "`specs/knowledge/conventions.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Keep numbered mappings in the lookup alone. State credit-token coverage per pack. Never treat matching totals as a check of method marks."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knowledge-base",
+   "title": "Knowledge Base",
+   "stage": "developing",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-20",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Establish what a qualification requires and show the evidence behind each mathematical claim."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Use the same method for every qualification. The qualification owns its specification, source inventory, topic records, progress and resource priorities.",
+        "A review covers a named range and revision. Green progress dots show work carried out. Harry decides whether to progress."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Workflow",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Open Parts for the eight shared procedures. For the pilot, open the Further Maths chapter grid and select MC.",
+        "Prepare sources and extract them. Wait for an independent extraction decision before authoring the abstraction.",
+        "Review the abstraction separately. Resolve findings and record both verdicts before requesting Harry’s approval."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "References",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`specs/knowledge/workflow.md`",
+        "`specs/knowledge/methodology.md`",
+        "`docs/playbooks/a-level-further-maths.md`",
+        "`specs/knowledge/coverage.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Start with the topic handoff. No merge, new topic or design follows automatically from a GO."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knowledge-extraction",
+   "title": "Source extraction",
+   "stage": "developing",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-20",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Preserve what was printed before interpreting it."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Preserve reading order, question labels, subparts, constraints, graphs, units, mark codes, comments and figure labels. Keep anomalies visible.",
+        "Keep source text and images in private Drive. Use OCR for finding material only."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Workflow",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Download the binary and render pages. Check formulas, columns, diagrams, negative signs and superscripts visually.",
+        "Account for every page and item forward. Trace every extracted block back to its source. Flag missing and unreadable passages separately.",
+        "Hand the frozen source index to Claude. Resolve discrepancies and repeat the affected checks until Layer 1b has an explicit GO."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "References",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`specs/knowledge/workflow.md`",
+        "`specs/knowledge/methodology.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Use pdftotext -layout for native search text, PyMuPDF for images and optional OCR for scans. Zoom or crop ambiguous regions. Never reconstruct missing print by inference."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knowledge-handoff",
+   "title": "Agent handoff",
+   "stage": "developing",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-20",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Resume from a topic record without needing the previous conversation."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "The topic handoff identifies the next actor, scope, source revision, evidence, outstanding findings and stopping point. The review log preserves earlier decisions.",
+        "Use the same identifiers through review, correction and recheck. Retain a reason when declining a proposed correction."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Workflow",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Run the handoff command from the repository root. Confirm the topic and revision before starting.",
+        "Send the generated brief with the private source index. Claude returns a read-only report. Codex records it against the reviewed commit.",
+        "Update the topic record and progress together. Run the checks and generate the next brief after committing."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "References",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`specs/knowledge/workflow.md`",
+        "`specs/knowledge/methodology.md`",
+        "`specs/knowledge/templates/topic/`",
+        "`specs/knowledge/handoff.mjs`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Run node specs/knowledge/handoff.mjs MC for the pilot. Use the templates in the workflow guide. Do not mark a handoff sent or approved on the basis of generating it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knowledge-maintenance",
+   "title": "Corrections and maintenance",
+   "stage": "developing",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-20",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Keep verified claims traceable when a source, mapping or interpretation changes."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Preserve stable identifiers, source versions and prior verdicts. Record replacements and aliases explicitly.",
+        "A changed source reopens dependent extraction and abstraction checks. A change to reasoning alone reopens the affected abstraction."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Workflow",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "List the changed ranges and follow references to affected evidence, related methods and existing outputs.",
+        "Suspend reliance on those claims. Compare the previous and replacement evidence, then document corrections or disagreements.",
+        "Repeat each affected direction with a second reader. Record the new scope and revision before restoring reviewed status."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "References",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`specs/knowledge/workflow.md`",
+        "`specs/knowledge/methodology.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Keep private snapshots distinguishable. A replacement file with the same name needs a fresh revision or fingerprint."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knowledge-principles",
+   "title": "Principles and architecture",
+   "stage": "developing",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-20",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Keep printed evidence, mathematical deductions and teaching decisions distinguishable."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Layer 1 holds private originals. Layer 1b preserves the source in order. Layer 2 consolidates supported mathematics in the repo.",
+        "Layer 3 holds optional ideas. Layer 4 holds commissioned designs. Neither can supply evidence for earlier layers."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Workflow",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Identify the qualification, course, specification version, topic and precise range.",
+        "Classify each claim as specification, observation, deduction or unresolved. Preserve a route to the original.",
+        "Move ideas out of evidence and finish at the requested layer."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "References",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`specs/knowledge/workflow.md`",
+        "`specs/knowledge/methodology.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Keep the authority of each source explicit. A publisher’s difficulty label cannot establish a course requirement."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knowledge-reading",
+   "title": "Human-readable view",
+   "stage": "developing",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-20",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Let a teacher inspect the same evidence and challenge individual claims."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "This is a requirement for a future viewer. One Layer 2 record supplies both the structured and teacher-facing views.",
+        "Keep private sources behind their existing permissions. Never embed extracted material in the public website bundle."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Workflow",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Present the course boundary, mathematics, task types, publisher differences, assessment evidence and reported errors in plain language.",
+        "For each claim expose its assumptions, evidence locator, verified range and known limitations. Allow a return to the original page.",
+        "Record a teacher challenge against the claim ID. Reopen the affected check and refresh both views from one correction."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "References",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`specs/knowledge/workflow.md`",
+        "`specs/knowledge/methodology.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Do not create an independent paraphrase store. The viewer requires a separate design decision and server-side access control."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knowledge-sources",
+   "title": "Source management",
+   "stage": "developing",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-20",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Make the same complete sources readable to both agents."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Keep masters private. Every working PDF must be below 10,000,000 bytes. Preserve full resolution, page order and shared or repeated pages.",
+        "Use stable source keys. Distinguish printed pages, source PDF pages and local pages in a split."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Workflow",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Inventory each edition, specification, chapter, question pack, scheme and report. Record missing material.",
+        "Split at logical boundaries. Name each part with the source, part number and original PDF range. Bookmark pages and cross-reference continuations.",
+        "Compare renders page by page. Verify uploaded names, sizes, access and the first and last pages before archiving a master."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "References",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`specs/knowledge/workflow.md`",
+        "`specs/knowledge/methodology.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Test a binary download and open a page image as the reader. A connector listing or placeholder never proves readability."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knowledge-verification",
+   "title": "Independent verification",
+   "stage": "developing",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-20",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Show what was checked, by whom, against which revision and with what limits."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Codex authors and self-checks. Claude independently reads the print and returns findings without editing. Separate verdicts are required for extraction and abstraction.",
+        "Inaccessible images stay open. A sample supports only its named scope. Checksums detect edits but cannot judge meaning."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Workflow",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "For 1b check original to extract for omissions and extract to original for unsupported or altered readings.",
+        "For 2 derive each method blind. Check extraction to abstraction for lost distinctions and abstraction to extraction for unsupported claims.",
+        "Return exact ranges, exclusions and findings. Codex corrects with evidence. Claude rechecks changes and related cases before sign-off."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "References",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`specs/knowledge/workflow.md`",
+        "`specs/knowledge/methodology.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Record images viewed separately for each reader. Distinguish source defects, OCR defects and mapping errors. A known exclusion must remain visible on reuse."
       }
      ]
     }

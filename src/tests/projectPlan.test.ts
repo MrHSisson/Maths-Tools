@@ -127,7 +127,7 @@ describe("shared project plan", () => {
   it("gives every playbook one card, starting empty, and keeps it stable", () => {
     const first = withCatalogue(emptyPlan);
     const cards = first.nodes.filter(node => node.id.startsWith("playbook:") && node.parent === null);
-    expect(cards).toHaveLength(14);
+    expect(cards).toHaveLength(23);
     expect(cards.map(card => card.id)).toContain("playbook:workbench");
     expect(cards.map(card => card.id)).not.toContain("playbook:ideas");
     expect(cards.map(card => card.id)).not.toContain("playbook:project-plan");
@@ -291,4 +291,34 @@ it("moves the two explorers to A-Level while retaining their tasks and custom fi
   expect(withCatalogue(plan)).toEqual(plan);
   const custom = { ...circle, parent: "section:Algebra" };
   expect(withCatalogue({ ...emptyPlan, nodes: [custom] }).nodes).toContainEqual(custom);
+});
+
+describe("Shared locations", () => {
+  const other = makeNode("other", null, "Other", "branch");
+  const base = { ...plan, nodes: [tool, other, check] };
+  const shared = { ...base, nodes: [tool, other, { ...check, sharedIn: [other.id] }] };
+
+  it("keeps one task with a concurrent tick and placement", () => {
+    const tick = { ...base, nodes: [tool, other, { ...check, done: true }] };
+    for (const result of [mergeEdit(base, tick, shared), mergeEdit(base, shared, tick)]) {
+      expect(isProjectPlan(result)).toBe(true);
+      expect(result.nodes.filter(n => n.id === check.id)).toEqual([{ ...check, sharedIn: [other.id], done: true }]);
+    }
+  });
+
+  it("rejects duplicate, invalid and redundant locations", () => {
+    for (const sharedIn of [[other.id,other.id], [tool.id], [check.id], ["missing"]]) {
+      expect(isProjectPlan({ ...base, nodes: [tool, other, { ...check, sharedIn }] })).toBe(false);
+    }
+  });
+
+  it("seeds a single Knowledge Base and respects unlinking after refresh", () => {
+    const initial = withCatalogue(emptyPlan);
+    const books = initial.nodes.filter(n => n.id === "playbook:knowledge-base");
+    expect(books).toHaveLength(1);
+    expect(books[0].sharedIn).toEqual(["playbook:a-level-further-maths"]);
+    const unlinked = { ...initial, nodes: initial.nodes.map(n => n === books[0] ? { ...n, sharedIn: [] } : n) };
+    expect(withCatalogue(unlinked)).toEqual(unlinked);
+    expect(isProjectPlan(initial)).toBe(true);
+  });
 });

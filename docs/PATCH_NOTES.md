@@ -59,6 +59,13 @@ Added a private visual extraction check for 381 pages. Revised exercise and exam
 Agent: Codex
 Notes: Build Log block "MC author review (Codex)". Branch codex/knowledge-mc.
 
+## 2026-12-20 — Shared Project Plan records and Knowledge Base
+
+Cards, tasks and playbooks can appear in several places. Edits stay together and unlinking keeps the original. The Knowledge Base opens from Further Maths or its own playbook. Each topic has separate extraction and abstraction reviews.
+
+Agent: Codex
+Notes: Branch codex/knowledge-mc. Build Log block "Knowledge Base workflow (Codex)".
+
 ## 2026-12-19 — Visualiser and worksheet library
 
 Worksheets groups saved drafts, templates and Printables. The old Printables link opens the new section. Classroom keeps Visualiser and Name Wheel.

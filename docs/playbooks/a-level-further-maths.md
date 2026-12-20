@@ -1,16 +1,13 @@
 # A-Level Further Maths
 - **Stage:** developing
-- **Updated:** 2026-12-19
+- **Updated:** 2026-12-20
 
 ## Intention
 Keep practice, exam questions and revision materials faithful to the AQA specification and traceable to the original sources.
 
 ## Decisions and rules
-- Keep originals in private Drive. Record source locations and concise findings in the repo.
-- Keep evidence, optional ideas and commissioned designs separate. A green extraction dot means a first pass. Check the review record before relying on it.
-- Follow the [extraction method](../../specs/knowledge/methodology.md). Check original pages, shared clauses, repeated questions, report coverage and independent review separately. Structural checks alone cannot sign off evidence.
-- Use working PDFs under 10 MB and keep transcriptions private. Claude checks both directions between originals, transcriptions and the repo abstraction before any build.
-- Record individual checks and re-derive a seeded sample from originals. Require a second reader for independent sign-off. Keep inaccessible scans open.
+- Use the shared Knowledge Base playbook for sources, extraction, abstraction and independent review. Open it here or from Developing.
+- This qualification owns the AQA clause boundaries, chapter inventory, reading dots, audit evidence and resource priorities. Green dots record work done, not sign-off.
 - Practice isolates skills. Exam questions combine them in linked parts. Revision pages open the relevant practice with minimal choices.
 
 ## Workflow
@@ -19,6 +16,7 @@ Keep practice, exam questions and revision materials faithful to the AQA specifi
 3. For a commissioned resource, work from the brief. Check the answers independently and test the relevant screens and printouts.
 
 ## References
+- `docs/playbooks/knowledge-base.md`
 - `specs/README.md`
 - `specs/knowledge/coverage.md`
 - `specs/sources.md`

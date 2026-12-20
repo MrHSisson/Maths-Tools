@@ -1,5 +1,7 @@
 # Extraction and review
 
+Follow the [handoff workflow](workflow.md). Complete steps 1–2 and the private extraction, then obtain Claude’s independent two-way 1b GO before step 3. Require a separate two-way Layer 2 review after consolidation.
+
 1. Inventory each edition, course and source range. Keep the original order and precise locators. Inspect the original image wherever OCR loses notation, diagrams or column order. Leave unresolved readings open.
 2. **Check page images before assigning methods.** Both author and independent reviewer must open the original PDF or verified renders and inspect each page in scope. Check symbols, diagrams, layout, continuity, printed labels and scheme content. Record ranges viewed and any inaccessible pages. Text and OCR support navigation only. Keep any unread range open.
 3. Compare each source independently with the specification. Separate explicit requirements, source observations and mathematical deductions. Give each retained claim an exact locator or a reproducible derivation from cited premises. Mark any unconfirmed association as provisional.

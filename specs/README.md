@@ -1,5 +1,7 @@
 # Further Maths · four layers
 
+Layer 1 contains originals (1a) and faithful private extraction (1b). Follow the [shared handoff workflow](knowledge/workflow.md) before starting Layer 2.
+
 | Layer | Question | Record |
 |---|---|---|
 | 1. Raw materials | What does the original say? | Private Drive originals and separate [source transcriptions](knowledge/methodology.md#private-source-extraction), located through [sources](sources.md). |

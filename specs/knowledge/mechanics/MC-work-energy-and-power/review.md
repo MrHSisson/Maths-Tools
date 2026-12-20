@@ -1,5 +1,9 @@
 # MC review record
 
+## Current handoff
+
+See the [topic record](handoff.json) and [workflow](../../workflow.md). MC received both approvals retrospectively at a4ee2543 within the limits below. The later Q29 clarification and process changes await targeted independent recheck. Merge and rollout remain on hold pending Harry’s decision.
+
 ## Independent re-audit · received 20 December 2026
 
 Claude reviewed 2703a224 and a4ee2543 separately against 4cd85141. **GO for source extraction, pure abstraction and merge of Markdown plus validator.** Rollout received a conditional GO. Codex moved the MC credit counts to the [pack README](README.md) and retained the per-pack rule in the [methodology](../../methodology.md), satisfying the stated condition. No merge or rollout is recorded here.
