@@ -37,7 +37,9 @@ Times Tables, Negative Operations, Multiplication Methods and Functional Skills 
 
 Chrome only. The questions, option logic and printed PDFs are untouched. Small fixes on the way: Multiplication's structure choice is now three chips instead of radio buttons (same state); Negative Operations' four near-identical operation blocks are one mapped block; Times Tables' table picker is five across on a phone (ten on wider screens), the preview is one column on a phone, and the swap-this-question icon is always visible on touch screens (hover-only before). Checked at 390, 820 and 1366 wide: no sideways overflow, no console errors.
 
-Not done: ToolShell tools (own restyle, `useRestyle`), Studio pages, the PDF/print HTML of these generators (a separate job if wanted).
+Layout pilot (Multiplication Methods): the page is now the worksheet, not a form. `GeneratorWorkspace` puts a sticky options panel on the left and a live worksheet preview on the right (it redraws as options change; Shuffle draws a new set; Download PDF is in the preview toolbar). On a phone the options fold into one card showing a one-line summary, the preview is first, and Shuffle / Download PDF are a fixed bottom bar. A question type is ticked by default so the page opens with a worksheet. The other three generators still use the stacked form layout.
+
+Not done: the same layout for Times Tables, Negative Operations and Functional Skills (waiting for Harry's view of the pilot); ToolShell tools (own restyle, `useRestyle`), Studio pages, the PDF/print HTML of these generators (a separate job if wanted).
 
 Agent: Claude Code
 Notes: Planner Handoff block "standalone Generators restyle".

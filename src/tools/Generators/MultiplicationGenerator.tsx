@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
-import { Eye, Download } from 'lucide-react';
-import { GeneratorPage, GeneratorCard, GeneratorLabel, GeneratorChip, GeneratorCheck, GeneratorButton, GeneratorError } from '../../shared/components/GeneratorChrome';
+import React, { useState, useEffect } from 'react';
+import { GeneratorWorkspace, GeneratorSection, GeneratorChip, GeneratorCheck } from '../../shared/components/GeneratorChrome';
 import { openPrintWindow, randInt } from '../../shared';
 
 const TOOL_CONFIG = {
@@ -284,7 +283,7 @@ export default function MultiplicationGenerator() {
     '3x3': 'e.g. 312 × 274',
   };
 
-  const [selectedTypes, setSelectedTypes] = useState<MultType[]>([]);
+  const [selectedTypes, setSelectedTypes] = useState<MultType[]>(['2x2']);
   const [method, setMethod] = useState<Method>('blank');
   const [numQuestions, setNumQuestions] = useState<number>(12);
   const [error, setError] = useState<string>('');
@@ -317,15 +316,12 @@ export default function MultiplicationGenerator() {
     }
   };
 
-  const handleGeneratePreview = () => {
-    if (selectedTypes.length === 0) {
-      setError('Please select at least one question type');
-      return;
-    }
-    const qs = generateQuestions(selectedTypes, Math.min(numQuestions, maxQ));
-    setPreviewQuestions(qs);
-    setError('');
+  // The worksheet preview is live: it redraws whenever the question types or the count change, and Shuffle draws a new set.
+  const shuffleQuestions = () => {
+    if (selectedTypes.length === 0) { setPreviewQuestions([]); return; }
+    setPreviewQuestions(generateQuestions(selectedTypes, Math.min(numQuestions, maxQ)));
   };
+  useEffect(shuffleQuestions, [selectedTypes, numQuestions]); // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: redraw only when the question set changes, not on every render
 
   const handleGeneratePDF = () => {
     if (selectedTypes.length === 0) {
@@ -349,107 +345,75 @@ export default function MultiplicationGenerator() {
   const noSelection = selectedTypes.length === 0;
 
   const previewCols = 3;
-  const previewCount = 12;
 
-  const infoLines = [
-    'Select which question types you want to practise using the checkboxes above.',
-    'Single-digit factors are always 2–9 (never 1).',
-    'Choose a question structure: Blank leaves generous working space; Grid pre-draws a blank partial-products grid; Lattice pre-draws a blank diagonal lattice.',
-    'The working space is the same size regardless of structure — students can always use whichever approach they prefer.',
-    '3×3 questions get extra working space and use 3 columns × 4 rows, capped at 12 questions.',
-    'All other combinations fit 3 columns × 5 rows, capped at 15 questions.',
-    'Set the number of questions (9–15, or 9–12 with 3×3 selected).',
-    'Click "Generate example" to preview your questions.',
-    'Click "Generate PDF" to produce a printable worksheet with an answer key on page 2.',
-  ];
+  const summary = `${selectedTypes.map(t => typeLabels[t]).join(', ') || 'No question types'} · ${method} · ${numQuestions} questions`;
 
   return (
-    <GeneratorPage title={TOOL_CONFIG.pageTitle} width="max-w-5xl">
-      <GeneratorCard title="Customisation options" className="mb-6">
-        <div className="mb-6">
-          <GeneratorLabel>Question types</GeneratorLabel>
-          <div className="mx-auto flex max-w-md flex-col gap-3">
-            {(['2x1', '2x2', '3x1', '3x2', '3x3'] as MultType[]).map(type => (
-              <GeneratorCheck
-                key={type}
-                checked={selectedTypes.includes(type)}
-                onChange={() => toggleType(type)}
-                hint={<span className="font-mono">{typeExamples[type]}</span>}
-              >
-                {typeLabels[type]}
-              </GeneratorCheck>
-            ))}
-          </div>
-        </div>
-
-        <div className="mb-6 border-t border-slate-200 pt-6">
-          <GeneratorLabel>Question structure</GeneratorLabel>
-          <div className="flex flex-wrap justify-center gap-2">
-            {(['blank', 'grid', 'lattice'] as Method[]).map(m => (
-              <GeneratorChip key={m} active={method === m} onClick={() => handleMethodChange(m)}>
-                {m === 'blank' ? 'Blank' : m === 'grid' ? 'Grid' : 'Lattice'}
-              </GeneratorChip>
-            ))}
-          </div>
-          <p className="mt-3 text-center text-sm text-slate-500">
-            {method === 'blank' && 'Blank working space — sized to also fit a grid or lattice if students prefer'}
-            {method === 'grid' && 'A blank n×m grid is pre-drawn for students to fill in partial products'}
-            {method === 'lattice' && 'A blank n×m lattice with diagonals is pre-drawn for students to fill in'}
-          </p>
-        </div>
-
-        <div className="mb-6 flex items-center justify-center gap-3 border-t border-slate-200 pt-6">
-          <label htmlFor="mult-count" className="font-semibold text-slate-800">
-            Questions ({minQ}–{maxQ})
-          </label>
-          <input
-            id="mult-count"
-            type="number"
-            min={minQ}
-            max={maxQ}
-            value={numQuestions}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleNumChange(e.target.value)}
-            className="w-20 rounded-lg border border-slate-300 px-3 py-1.5 text-center text-base focus:border-indigo-600 focus:outline-none"
-          />
-        </div>
-
-        {error && <div className="mb-4 flex justify-center"><GeneratorError>{error}</GeneratorError></div>}
-
-        <div className="flex flex-wrap justify-center gap-3">
-          <GeneratorButton variant="secondary" disabled={noSelection} onClick={handleGeneratePreview} icon={<Eye size={20} />}>
-            Generate example
-          </GeneratorButton>
-          <GeneratorButton disabled={noSelection} onClick={handleGeneratePDF} icon={<Download size={20} />}>
-            Generate PDF
-          </GeneratorButton>
-        </div>
-      </GeneratorCard>
-
-      {previewQuestions.length > 0 && (
-        <GeneratorCard title="Question preview" className="mb-6">
-          <div className="grid" style={{ gridTemplateColumns: `repeat(${previewCols}, minmax(0, 1fr))` }}>
-            {previewQuestions.slice(0, previewCount).map((q, idx) => (
-              <PreviewQuestion key={idx} q={q} idx={idx} method={method} has3x3={selectedTypes.includes('3x3')} />
-            ))}
-          </div>
-          {previewQuestions.length > previewCount && (
-            <p className="mt-6 text-center font-semibold text-slate-600">
-              …plus {previewQuestions.length - previewCount} more questions
+    <GeneratorWorkspace
+      title={TOOL_CONFIG.pageTitle}
+      summary={summary}
+      previewLabel={`Worksheet preview · ${previewQuestions.length} questions`}
+      canAct={!noSelection}
+      error={error}
+      onShuffle={shuffleQuestions}
+      onDownload={handleGeneratePDF}
+      controls={
+        <>
+          <GeneratorSection label="Question types">
+            <div className="flex flex-col gap-2.5">
+              {(['2x1', '2x2', '3x1', '3x2', '3x3'] as MultType[]).map(type => (
+                <GeneratorCheck
+                  key={type}
+                  checked={selectedTypes.includes(type)}
+                  onChange={() => toggleType(type)}
+                  hint={<span className="font-mono text-xs">{typeExamples[type]}</span>}
+                >
+                  {typeLabels[type]}
+                </GeneratorCheck>
+              ))}
+            </div>
+          </GeneratorSection>
+          <GeneratorSection label="Working space">
+            <div className="flex flex-wrap gap-2">
+              {(['blank', 'grid', 'lattice'] as Method[]).map(m => (
+                <GeneratorChip key={m} active={method === m} onClick={() => handleMethodChange(m)}>
+                  {m === 'blank' ? 'Blank' : m === 'grid' ? 'Grid' : 'Lattice'}
+                </GeneratorChip>
+              ))}
+            </div>
+            <p className="mt-2 text-xs text-slate-500">
+              {method === 'blank' && 'Blank working space, sized to also fit a grid or lattice.'}
+              {method === 'grid' && 'A blank grid is pre-drawn for partial products.'}
+              {method === 'lattice' && 'A blank lattice with diagonals is pre-drawn.'}
             </p>
-          )}
-        </GeneratorCard>
-      )}
-
-      <GeneratorCard title="How it works">
-        <ul className="space-y-2 text-sm text-slate-600">
-          {infoLines.map((text, i) => (
-            <li key={i} className="flex items-start gap-2">
-              <span className="font-semibold text-indigo-600">•</span>
-              <span>{text}</span>
-            </li>
+          </GeneratorSection>
+          <GeneratorSection label="Questions">
+            <div className="flex items-center gap-3">
+              <input
+                id="mult-count"
+                aria-label={`Number of questions, ${minQ} to ${maxQ}`}
+                type="number"
+                min={minQ}
+                max={maxQ}
+                value={numQuestions}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleNumChange(e.target.value)}
+                className="w-20 rounded-lg border border-slate-300 px-3 py-1.5 text-center text-base focus:border-indigo-600 focus:outline-none"
+              />
+              <span className="text-sm text-slate-500">{minQ}–{maxQ}{has3x3 ? ' (3×3 fits 12)' : ''}</span>
+            </div>
+          </GeneratorSection>
+        </>
+      }
+    >
+      {previewQuestions.length === 0 ? (
+        <p className="py-16 text-center text-slate-500">Choose a question type to see your worksheet.</p>
+      ) : (
+        <div className="grid" style={{ gridTemplateColumns: `repeat(${previewCols}, minmax(0, 1fr))` }}>
+          {previewQuestions.map((q, idx) => (
+            <PreviewQuestion key={idx} q={q} idx={idx} method={method} has3x3={has3x3} />
           ))}
-        </ul>
-      </GeneratorCard>
-    </GeneratorPage>
+        </div>
+      )}
+    </GeneratorWorkspace>
   );
 }
