@@ -2,7 +2,7 @@
 
 ## Current handoff
 
-See the [topic record](handoff.json) and [workflow](../../workflow.md). MC received both approvals retrospectively at a4ee2543 within the limits below. Claude closed MC-R4-Q29 and MC-R4-METHOD at 667567b6. Claude approved the revised Layer 2 and combined branch at 90f84a93. Merge and rollout remain on hold pending Harry’s decision.
+See the [topic record](handoff.json) and [workflow](../../workflow.md). MC received both approvals retrospectively at a4ee2543 within the limits below. Claude closed MC-R4-Q29 and MC-R4-METHOD at 667567b6. Claude approved the revised Layer 2 and combined branch at 90f84a93. Harry authorised merge and production deployment on 20 December 2026. Starting another topic and building the viewer remain separate decisions.
 
 ## Targeted recheck at 90f84a93
 
