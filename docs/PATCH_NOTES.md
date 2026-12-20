@@ -31,6 +31,13 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-20 — Maths Tools icon
+
+Refreshed the browser and home-screen icons with a blue gradient, white calculator outline and amber key. Versioned the icon URLs for cached installs.
+
+Agent: Codex
+Notes: Branch codex/maths-app-icon. Icon assets only. No MC changes.
+
 ## 2026-12-18 — Printed exam questions: Exampro's layout, and the mark scheme as a table
 
 The printed exam-style question (every Decision and Mechanics exam page, through `printExam.ts`) now follows the approved mock-up (`specs/mockups/exam-paper-mockup.html`, design in `specs/exam-paper-model.md`). The paper: a quiet one-line header with Name and Date, a plain hung question number (no box), the stem, the figure unframed, parts `(a)`, `(b)` in a narrow column with ruled lines or the blank figure, each part's marks as a bold `(n)` closing it, and `(Total n marks)`. One font family and four sizes, maths sized to the text, A4 with wider margins and a "Page x of y" footer. The mark scheme: a table per question, Marking instructions / Mark / Typical solution, a row per mark, a row naming each part, the model answer or the answered picture as one cell for the part, `Total n marks` closing it. The coloured B/M/A/E chips are gone from the print. Practice worksheets (every tool's skill questions, with their answers / worked solutions page) now use the same frame, type scale and indent: the quiet header, a plain hung number, no frames; the answers page reads "Answers" or "Worked solutions", and the worked-solution captions are in the ink colour. the practice sheet's blank working space is still one fixed size per question (too small for a Simplex iteration; to be sized from the question). Critical Path's own A4 sheets keep the shared frame for now.
