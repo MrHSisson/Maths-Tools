@@ -106,6 +106,26 @@ Not done: ToolShell tools (own restyle, `useRestyle`), Studio pages, the PDF/pri
 Agent: Claude Code
 Notes: Planner Handoff block "standalone Generators restyle".
 
+## 2026-12-20 — New | Classic design switch; the new look is the default
+
+The ToolShell restyle no longer depends on Developing-tools mode. A per-device **Design** setting (`src/shared/designMode.ts`, localStorage `mt-design`, shared across tabs, like View as) is **New** by default, so every ToolShell tool now shows the restyle and its own phone layout; **Classic** brings back the original look. `useRestyle()` reads the setting, and `ToolShellCore` uses it in place of the Developing-tools flag. Lessons, skill links, deck tools and the other dev-only features still follow Developing-tools mode.
+
+The switch is `DesignSwitch` (`src/shared/components/DesignSwitch.tsx`), a New | Classic control in the landing page's menu (under View as) and in each ToolShell tool's own menu. `DEFAULT_DESIGN` in `designMode.ts` is the one place to change the default.
+
+Not yet: the Studio pages (Decision, Mechanics, Critical Path) are still separate dev-only routes, and the pages restyled in place (sandboxes, generators, 404, Visualiser) have no Classic version. Those are the next steps.
+
+Agent: Claude Code
+Notes: Planner Handoff block "standalone Generators restyle".
+
+## 2026-12-20 — 404 page and Visualiser restyled
+
+The 404 page (`NotFound` in `src/App.tsx`) now sits on `PAGE_BG` in a `rounded-2xl` card with a 1px `slate-300` border and `shadow-card`, a `font-semibold` title and a pill Home button, in place of the old `rounded-xl` / `shadow-md` / bold card.
+
+The Visualiser (`src/tools/TeacherTools/Visualiser.tsx`) had a dark-blue header bar. It now has the quiet header used by the sandboxes: `PAGE_BG` with a hairline, a round Home button, a `font-semibold` title and a round info button; the help panel is a light strip under it. Chrome only: the camera area stays dark, and the camera, capture and compare controls are unchanged.
+
+Agent: Claude Code
+Notes: Planner Handoff block "standalone Generators restyle".
+
 ## 2026-12-19 — Visualiser and worksheet library
 
 Worksheets groups saved drafts, templates and Printables. The old Printables link opens the new section. Classroom keeps Visualiser and Name Wheel.

@@ -1,3 +1,4 @@
+import { DesignSwitch } from "../shared/components/DesignSwitch";
 import { TeachingHeader } from "./TeachingNav";
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -321,6 +322,7 @@ export default function LandingPage(): JSX.Element {
                     </div>
                     <p className="text-xs text-slate-500 mt-2 leading-snug">Treat this device as a phone or a desktop in every tool. Auto picks from the screen: a tablet held upright is the mobile view, held sideways the desktop view.</p>
                   </div>
+                  <div className="border-t border-slate-200 pt-3"><DesignSwitch /></div>
                   <div className="border-t border-slate-200 pt-3">
                     <button onClick={() => setLayoutOpen((o) => !o)} aria-expanded={layoutOpen} className="w-full flex items-center justify-between gap-3 text-left">
                       <span className="flex items-center gap-2 font-semibold text-slate-800 text-sm"><Columns size={16} className="text-slate-500" /> Two-sided layouts</span>
