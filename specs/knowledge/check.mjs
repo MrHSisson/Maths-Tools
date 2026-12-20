@@ -27,6 +27,7 @@ const mc = join(root, "mechanics/MC-work-energy-and-power");
 const corpus = read("specs/corpus/mechanics-mc-question-styles.md");
 assert(!/^\| ID .*\| Home \|/m.test(corpus), "Keep proposed tool assignments in Layer 3");
 const styles = new Set([...corpus.matchAll(/^\| (S\d+) \|/gm)].map(m => m[1]));
+assert.doesNotMatch(corpus, /\bQ\d+\b/, "Keep numbered assignments in the exercise lookup");
 const lines = name => read(join(mc, name)).split("\n");
 const cells = line => line.split("|").slice(1,-1).map(s => s.trim());
 const variants = new Set([...read(join(mc,"question-styles.md")).matchAll(/MC-(Q\d+)\b/g)].map(m=>m[1]));
