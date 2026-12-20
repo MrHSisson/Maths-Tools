@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Check, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Search, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { cardDots, chapterDeliverableIds, hubTitles, playbookParents, studioRows, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
+import { cardDots, chapterDeliverableIds, deviceNodeId, hubTitles, playbookParents, studioRows, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan, type TaskList } from "../../api/_projectPlan";
 import { useProjectPlan } from "./useProjectPlan";
 import { FEATURES, TOOLS } from "../admin/facts";
@@ -174,6 +174,18 @@ function AddItem({ parent, plan, save, branch = false, tree, close, subtask = fa
 }
 
 /** One row of the tree. Every row has the same chevron slot (empty when there is nothing inside), the same height and one fixed indent per level, so titles always line up. */
+/** Two small marks at the end of a tool or page row: green where it works on a laptop (D) or a phone (M), grey ring where it does not. */
+function DeviceBadges({ id, index }: { id: string; index: PlanIndex }) {
+  const desktop = index.byId.get(deviceNodeId(id, "desktop"));
+  const mobile = index.byId.get(deviceNodeId(id, "mobile"));
+  if (!desktop || !mobile) return null;
+  return <span className="relative z-[1] flex shrink-0 items-center gap-2 text-[11px] font-medium text-slate-500">
+    {[["D", "Desktop", desktop], ["M", "Mobile", mobile]].map(([short, title, node]) => <span key={short as string} className="flex items-center gap-1">
+      {short as string}<Dot on={(node as PlanNode).done} label={title as string} />
+    </span>)}
+  </span>;
+}
+
 function MapNode({ node, index, select, expandedIds, toggle, area = false, showSummary = false }: {
   node: PlanNode; index: PlanIndex; select: (id: string) => void;
   expandedIds: ReadonlySet<string>; toggle: (id: string) => void; area?: boolean; showSummary?: boolean;
@@ -193,6 +205,7 @@ function MapNode({ node, index, select, expandedIds, toggle, area = false, showS
         onClick={() => select(node.id)}>
         <ItemName node={node} />
       </button>
+      <DeviceBadges id={node.id} index={index} />
     </div>
     {summary && <p className="line-clamp-2 break-words pb-2 pr-3 text-xs text-slate-600" style={{ paddingLeft: 44 }}>{summary}</p>}
     {expanded && children.length > 0 && <ul className={area ? "border-t border-slate-200 px-1 py-1" : "ml-5 border-l border-slate-300 pl-1"}>

@@ -96,13 +96,30 @@ export const studioRows = [
 ].filter((row, i, all) => routesById.has(row.id) && all.findIndex(other => other.id === row.id) === i)
   .map(row => ({ ...row, name: toolNames.get(row.id) ?? row.id, hubTitle: hubTitles[row.hub] ?? row.hub, studio: onStudio.has(row.id) }));
 
-/** A chapter card's own row of dots. */
+/** Every tool or page card is tracked on the two devices it can be used on. Ticked by hand on the card; the first tick comes from here (generators are desktop only, everything else starts on both, to be corrected as each is checked on a phone). */
+const DEVICES = [
+  { key: "desktop", title: "Desktop", short: "Desktop" },
+  { key: "mobile", title: "Mobile", short: "Mobile" },
+];
+const desktopOnlyTools = new Set(CATEGORIES.filter(category => category.name === "Generators").flatMap(category => category.tools.map(tool => tool.id)));
+export const deviceNodeId = (tool: string, key: string) => `device:${tool}:${key}`;
+const deviceNodes = toolRoutes.flatMap(tool => DEVICES.map(device => ({
+  ...makeNode(deviceNodeId(tool.id, device.key), tool.id, device.title, "task",
+    device.key === "desktop" ? "Ticked when the tool or page works properly on a laptop or desktop screen (including a tablet held sideways)." : "Ticked when the tool or page works properly on a phone (including a tablet held upright)."),
+  done: device.key === "desktop" || !desktopOnlyTools.has(tool.id),
+})));
+
+/** A card's own row of dots: a chapter's progress, or a tool or page's devices. */
 export function cardDots(id: string): { title: string; note: string; cells: { id: string; title: string; short: string }[] } | null {
+  if (routesById.has(id) && !id.startsWith("subtool:")) {
+    return { title: "Devices", note: "Tap to set. Desktop includes a tablet held sideways; Mobile includes a tablet held upright.", cells: DEVICES.map(device => ({ ...device, id: deviceNodeId(id, device.key) })) };
+  }
   if (!/^spec:[DM][A-G]$/.test(id)) return null;
   return { title: "Progress", note: "Textbook and Exam Qs: read and written up in the repo (see specs/sources.md). The rest: built and live.", cells: shownDeliverables.map(column => ({ ...column, id: `${id}:${column.key}` })) };
 }
 
-export const chapterDeliverableIds = new Set(deliverableNodes.map(node => node.id));
+/** Nodes that are dots on a card, never tasks: a chapter's deliverables and a tool's devices. */
+export const chapterDeliverableIds = new Set([...deliverableNodes, ...deviceNodes].map(node => node.id));
 
 const overviews = new Map([
   ["further-mechanics", "Help teachers cover the full AQA Further Mechanics course with practice tools and exam-style questions."],
@@ -236,6 +253,7 @@ const initialNodes = [
   }),
   ...chapterNodes,
   ...deliverableNodes,
+  ...deviceNodes,
   makeNode("mechanics-exam-questions", "further-mechanics", "Exam-style questions", "branch", "Build linked question parts from past-paper examples."),
   makeNode("mechanics-print-check", "further-mechanics", "Print a sample worksheet from the live tools", "task"),
 ];

@@ -31,6 +31,13 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-20 — Project plan: Desktop and Mobile on every tool and page card
+
+Every tool and page card in the Project plan now has a **Devices** row of two green dots, Desktop and Mobile, tapped to set like the chapter progress dots (they are plan nodes, `device:<tool>:desktop` and `:mobile`, kept out of the task counts and lists). Each row in the map also ends with small D and M marks (green where it works, grey ring where it does not) so a list shows at a glance which tools are on both. The first tick is seeded in `src/projectPlan/catalogue.ts`: everything starts on Desktop; Mobile starts ticked except for the four PDF generators, which are desktop only. The Mobile ticks for the other tools are a starting assumption, not a checked fact: untick any that do not work on a phone (the Visualiser's camera is one to check).
+
+Agent: Claude Code
+Notes: Planner Handoff block "standalone Generators restyle" (now also covers `src/projectPlan/`).
+
 ## 2026-12-20 — The four standalone PDF generators on the quiet page style
 
 Times Tables, Negative Operations, Multiplication Methods and Functional Skills (`src/tools/Generators/`) were the oldest pages on the site: a dark-blue header bar, `border-2` and `font-bold` controls, a heavy rule under the title, blue-900 selected states. They now share one small kit, `src/shared/components/GeneratorChrome.tsx` (`GeneratorPage`, `GeneratorCard`, `GeneratorChip`, `GeneratorCheck`, `GeneratorButton`, `GeneratorLabel`, `GeneratorError`), and follow the Visual direction in `CLAUDE.md`: `PAGE_BG` page, a round Home button beside a `text-3xl` semibold title (no header bar, no divider rule), `rounded-2xl border border-slate-300 shadow-card` cards, 1px borders, semibold controls, indigo selected state and primary button, slate text.

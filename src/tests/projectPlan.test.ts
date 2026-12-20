@@ -44,8 +44,20 @@ describe("shared project plan", () => {
     expect(cardDots("spec:DD")?.cells.map(cell => cell.title)).toEqual(["Textbook", "Exam Questions", "Subtools", "Exam Question Generator", "Topic on a Page", "Flashcards"]);
     expect(cardDots("spec:DD")?.cells.every(cell => chapterDeliverableIds.has(cell.id))).toBe(true);
     expect(chapterDeliverableIds.has("spec:DD:roadmap")).toBe(true);
-    expect(cardDots("dimensional-analysis")).toBeNull();
-    expect(cardDots("standard-form")).toBeNull();
+    expect(cardDots("subtool:rounding:sf")).toBeNull();
+  });
+
+  it("tracks Desktop and Mobile on every tool and page card, and the generators start desktop only", () => {
+    for (const id of ["standard-form", "visualiser", "times-tables"]) {
+      const dots = cardDots(id);
+      expect(dots?.cells.map(cell => cell.title)).toEqual(["Desktop", "Mobile"]);
+      expect(dots?.cells.every(cell => chapterDeliverableIds.has(cell.id))).toBe(true);
+    }
+    const seeded = withCatalogue({ ...emptyPlan });
+    const done = (id: string) => seeded.nodes.find(node => node.id === id)?.done;
+    expect(done("device:times-tables:desktop")).toBe(true);
+    expect(done("device:times-tables:mobile")).toBe(false);
+    expect(done("device:visualiser:mobile")).toBe(true);
   });
 
   it("lists every Decision and Mechanics tool once, and marks only those with a Studio page", () => {
