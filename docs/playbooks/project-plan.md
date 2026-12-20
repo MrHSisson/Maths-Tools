@@ -9,7 +9,7 @@ One place to see what needs doing on the site and how we handle each chunk of it
 - Everything attaches to a card: a tool, sub-tool, deck, page or feature.
 - A sub-tool is the lowest card. It has no sub-tree.
 - A card has two lists: fixes (something is wrong) and progressions (something new or better).
-- Every playbook has exactly one card, which holds its fixes and progressions. Per-chapter progress (textbook, exam questions, subtools…) is a green-dot matrix on the Further Discrete and Further Mechanics cards, and each chapter card has its own row of dots. Every tool and page card also has a Devices row (Desktop, Mobile) of the same dots, and a D and M mark in the map.
+- Every playbook has exactly one card, which holds its fixes and progressions. Per-chapter progress (textbook, exam questions, subtools…) is a green-dot matrix on the Further Discrete and Further Mechanics cards, and each chapter card has its own row of dots. Every tool and page card also has a Devices row (Desktop, Mobile) of the same dots, spread evenly across one row.
 - The plan has three views, one at a time: **Structure** (the cards, all the way down to sub-tools, with no tasks or bars), **To-Do's** (a Tasks | Playbooks switch, everything closed to begin with, each row showing the open count beneath it; the cards that hold tasks, as the tree with thin vertical lines to show each level, a card's tasks labelled Fix or Progression under its name; barely any indenting) and **Playbooks** (the playbooks, with umbrellas opening to their parts).
 - Now is the short list of what we are on this week.
 - Playbooks hold the rules and routines; cards hold the work.
