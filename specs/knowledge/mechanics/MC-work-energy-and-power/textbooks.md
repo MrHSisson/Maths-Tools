@@ -50,7 +50,7 @@ The [exercise locator](exercises.md) supplies one retrieval entry per numbered q
 
 ## Scope decisions for a reviewer
 
-Use S references for the part that transfers. H5 5.3 Q15 adds escape conditions beyond a finite variable-force integral. O 7.1B Q24 uses energy on a vertical hoop (MD6). O 7.2B Q14 introduces rotation and a moment balance. H8 8.4 Q10 links to MD. These examples alone cannot establish a new MC requirement.
+Use S references for the part that transfers. H5 5.3 Q15 adds escape conditions beyond a finite variable-force integral. O 7.1B Q24 uses height geometry and energy on a vertical hoop (Q23). It requires no radial force balance. O 7.2B Q14 introduces rotation and a moment balance. H8 8.4 Q10 links to MD. These examples alone cannot establish a new MC requirement.
 
 ## Printed exercise inventory
 

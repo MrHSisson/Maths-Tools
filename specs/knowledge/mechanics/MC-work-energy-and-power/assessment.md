@@ -13,7 +13,7 @@ Question numbers refer to the [collection index](index.md). These examples descr
 ## Legacy comparisons
 
 - **MC-A4 · L1-1 Q and MS.** MC2–3. Build initial kinetic energy, vertical potential gain, remaining kinetic energy and final speed in four two-mark steps. The energy change has a sign. A wrong sign affects credit differently across parts.
-- **MC-A5 · L2-1 and L2-2 Q and MS.** Rest-to-rest lifting reduces to gain in potential energy (3 marks). The next item contrasts ideal descent, a physical loss mechanism and inference of resistance from lost energy over path length (3 + 1 + 4). These support S09 and S35. Preserve the distinction between height and travel distance.
+- **MC-A5 · L2-1 and L2-2 Q and MS.** Rest-to-rest lifting reduces to gain in potential energy (3 marks). The next item contrasts ideal descent, a physical loss mechanism and inference of resistance from lost energy over path length (3 + 1 + 4). These support S03 and S35. Preserve the distinction between height and travel distance.
 
 ## Full collection pass
 

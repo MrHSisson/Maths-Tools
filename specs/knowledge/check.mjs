@@ -152,6 +152,6 @@ if (mode === "--candidate") {
   for (const [section,value] of Object.entries(baseline)) {
     assert.equal(value,snapshot[section],section + " changed. Recheck against originals.");
   }
-  if (mode) console.log("Private locator, current credit sequence and sampled report pages match.");
+  if (mode) console.log("Private locator, question numbers, current credit sequence and report pages match.");
   console.log(`Consistency checks: ${seen.size} entries, ${owners.size} shared, ${reports.size} report locators, ${exerciseCount} exercises. No source certification.`);
 }

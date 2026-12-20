@@ -51,3 +51,47 @@ O 7.1A Q14–15 and 7.1B Q19, Q27. For motion along a straight path evaluate the
 ### MC-Q16 · Speed-dependent resistance (MC7)
 
 O 7.1B Q15–17. For R = a + bv² with a ≥ 0 and b > 0, the positive steady speed solves av + bv³ = P for P > 0. The left side increases strictly. If a = 0 take the cube root. Convert resistance per unit mass to whole-vehicle resistance before solving. At any specified positive speed use (P/v − R)/m for acceleration. Compare S86 where drag is linear.
+
+### MC-Q17 · Driving work from speeds (MC1, MC3)
+
+H5 5.1 Q3–4 and O 7.1B Q5–6 use an interval. Over a horizontal distance d, driving work is ΔK plus work against resistance. Divide by d for the distance-averaged drive. With constant drive this is also the force at each endpoint. Multiply by the corresponding speed for instantaneous power. Compare H5 5.1 Q2, where even negative ΔK is possible.
+
+### MC-Q18 · Departure from natural length (MC2, MC6)
+
+H8 8.4 Q1–3. Release from rest with no initial extension, no losses and constant positive gravity component G along the motion. For displacement s along the spring, K = Gs − ks²/2. The next stop is at s = 2G/k. Use G = mg vertically or mg sin θ on the incline. Check that any spring under compression has room to compress. A slack interval before stretching would change the gravitational term.
+
+### MC-Q19 · Opposed elastic elements (MC4, MC6)
+
+H8 8.2 Q6–7, Q9, 8.3 Q6–7, Q9, 8.4 Q11 and O 7.2A Q7–8. For a moving junction between fixed ends, one length increases as the other decreases. Resolve both forces with signs, including any weight component. When both elements remain active, displacement y from equilibrium raises the combined elastic and gravitational potential by (k₁ + k₂)y²/2. The linear terms cancel by equilibrium. A string reaching natural length changes the force law. In H8 8.3 Q9 compare the initial store with the store at that boundary before solving for the turning point. A compressed spring continues to exert thrust.
+
+### MC-Q20 · Model limits (MC4)
+
+H8 8.1 Q7–8. Convert the permitted length interval into a signed force interval using k(L − l). Respect both the minimum compressed length and the excluded elastic limit. An algebraic equilibrium requiring negative length is evidence that the linear model has failed.
+
+### MC-Q21 · Inverse-square field and flight time (MC5 plus calculus)
+
+H5 5.3 Q15, PDF 29. For inward acceleration of magnitude c/r², integrate v dv/dr = −c/r². The threshold for escape from radius h is v² = 2c/h. For inward fall from rest at infinity use the negative velocity branch and integrate dr/v from h to the surface radius. The printed force includes mass, so it cancels. For surface radius R below h the fall time is 2(h^(3/2) − R^(3/2))/(3√(2c)). This differs from S67, whose integral is logarithmic.
+
+### MC-Q22 · Reconstructing energy from position (MC2, MC3)
+
+H5 5.2 Q11. Differentiate the position vector to obtain velocity and acceleration. Read gravity from the vertical component, restrict time to the flight, and use zero vertical velocity at the apex. Sum kinetic energy from both components and potential energy from height. Check whether all time-dependent terms cancel.
+
+### MC-Q23 · Arc length and height (MC1–3)
+
+O 7.1B Q21, Q24. Use the vertical projection of the radius for height change. For constant tangential resistance use radius times swept angle in radians for distance. A ring constrained to a hoop can reach the top at zero speed. In Q24 the specified speed ratio occurs strictly between the endpoints, so the cosine lies strictly between −1 and 1. No radial reaction calculation is needed.
+
+### MC-Q24 · Resistance proportional to speed after release (MC1, MC3 plus calculus)
+
+H8 8.4 Q8. Use Q10 to determine launch speed from the initial elastic store. After separation, with resistance mkv and forward speed v positive, v dv/ds = −kv gives dv/ds = −k. The limiting travel is launch speed divided by k. The speed decays exponentially in time, so the model only approaches rest asymptotically.
+
+### MC-Q25 · Uphill release on a rough plane (MC2, MC4, MC6)
+
+C-7 and C-54 start stretched and move uphill. During ascent let R = mg(sin θ + μ cos θ) and x₀ be the initial extension. While taut, K(s) = k[x₀² − (x₀ − s)²]/2 − Rs for distance s from rest. Require kx₀ > R for that launch. The maximum occurs at s = x₀ − R/k. Additional positive drag at this speed shifts the peak earlier. At a stop, compare the absolute imbalance between tension and downslope weight with the static friction bound. Reversal is not automatic. Compare the downhill start in S92.
+
+### MC-Q26 · Launch from a compressed spring (MC2, MC6)
+
+C-36 and L2-18. For a vertical projectile resting freely on a spring, check whether the initial store pays for the rise to natural length. With positive exit speed the remaining kinetic energy then funds free rise. Measure maximum height from the requested datum. O 7.2B Q4 reverses this transfer and includes the approach distance before compression.
+
+### MC-Q27 · Endpoint speeds and elapsed time (MC2, MC3, MC7)
+
+H5 5.3 Q8. Test the constant-acceleration assumption by comparing the displacement with elapsed time times the arithmetic mean of the endpoint velocities. A mismatch rules it out. The average mechanical input power can still be determined from the gains in kinetic and gravitational energy divided by time, assuming no losses.

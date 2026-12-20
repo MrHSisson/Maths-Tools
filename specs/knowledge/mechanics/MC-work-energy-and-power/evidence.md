@@ -1,5 +1,7 @@
 # MC evidence register
 
+For current coverage, the visual extracts and the independent review request, start with the [20 December author check](review.md). The dated notes below preserve earlier checks.
+
 Codex · 18 December 2026. Partial examination of the [private MC folder](https://drive.google.com/drive/folders/1lr628g60Wl8iJVhLHfq2btyvLP4glb9U). PDF page numbers are one-based within each extract. Use the [question index](index.md) for remaining work.
 
 | Key | Source and examined scope | Disposition |

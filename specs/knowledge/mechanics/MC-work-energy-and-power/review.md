@@ -1,10 +1,35 @@
 # MC review record
 
-**NO-GO.** The first pass is mapped. No whole-topic sign-off. The review covers Layers 1–2 only.
+## Author check · 20 December 2026
+
+**Ready for independent review. NO-GO for merge, reuse on the next topic or building resources.** The author check covers the named sources and the task-level abstraction. It does not certify every numerical solution, OCR character or possible mark award.
+
+[Blind review request](https://drive.google.com/file/d/1IxjVOGxM3_M55J4I4QTAW0bMciIr9m4G/view) · [Private reading index](https://drive.google.com/file/d/1N4QcTNQVCpRw8P-eqKqXuQgcWLXP7d2B/view) · [Visual extracts](https://drive.google.com/drive/folders/1rrJNqr-1F0_h5aguu1WwX_BGUrUwUhTS) · [Search files](https://drive.google.com/drive/folders/1iixZN4hyxx_ZZfstCmbde3K8wL6VrcXa)
+
+Use the embedded page images for exact readings. If Drive shows HTML source, download and open the file locally. Each page has its own working PDF link. Markdown and expandable text serve as search aids only. For example, OCR drops the series equation on H8 p 12 and interleaves columns on O p 4. Neither is safe for quoting algebra. The original PDF takes precedence over a render.
+
+| Direction | Codex check | Boundary |
+|---|---|---|
+| Source → extract | Matched 381 pages in order across 13 sources, including the blank C1 page, both duplicate Oxford pages and the H5 and H8 split boundaries. | 126 textbook pages, 251 exam pages and four specification pages. |
+| Extract → source | Decoded each saved image and compared the pixels with a fresh 1500-pixel-high source render. Compared page IDs, local numbers and text with Markdown. Re-read all 13 Markdown files from Drive byte for byte. Checked names and sizes of the 19 uploaded visual files. | Pixel equality applies at this resolution. Reader access through Claude's connector has to be tested independently. |
+| Extract → abstraction | Read the exercise pages for the 21 sets in the [printed inventory](textbooks.md#printed-exercise-inventory). Compared the 267 numbered tasks with the [lookup](exercises.md), including all 76 Hodder items. Checked final asks against the 138 [chains](chains.md), numbering, mark totals and current credit tokens. Indexed the 118 report headings, retaining 52 selected observations. | Distinct methods and changes of conditions are retained. Repeated arithmetic, narrative and duplicate feedback are omitted. Worked examples are indexed by range. See [report gaps](reports.md) and the L2-24 exception in [assessment](assessment.md). |
+| Abstraction → extract | Traced the seven [clause decisions](consolidation.md) back to the specification, textbook examples and exam entries. Rechecked revised links against the printed task, including the final unknown, force direction, active elastic elements and interval of motion. | A method link describes the step that transfers. The cited question may contain other steps. Detailed scheme dependencies and publisher solutions are outside the claim. |
+
+### Rechecks for Claude
+
+Read the print first. Record a method before opening the assigned ID. For a blind pass, stop here and return to the author notes afterwards.
+
+- H5 5.2 Q11, p 17. Differentiate position, restrict time to flight and test conservation. No perpendicular-force argument. H5 5.3 Q9, p 27 uses a force varying in time. The area gives impulse. The graph in 5.1 Q9, p 9 instead gives speed against time.
+- H8 8.2 Q3, p 11. Cutting preserves modulus, halves the natural length and doubles each stiffness. Both halves act in parallel. Q4, pp 11–12 uses the whole strap path and two downward components before limiting friction and braking.
+- H8 8.2 Q8, p 13. Reverse the limiting friction direction between impending ascent and descent. Q10 on the same page uses the given static friction to get tension, then subtracts the known length from the total stretched length.
+- L1-44, Q p 21 and MS pp 61–62. The nonzero root gives displacement **above the release point**, while taut. Compare L1-42, which asks for speed at the anchor, and L1-3, which specifies a speed.
+- Recheck the [new distinctions Q17–27](question-styles.md), especially opposing elements, uphill release and compression. The changes since 2b12dddf affect 67 exercise links and 10 exam links. These counts include refinements to broad matches. They do not count confirmed mathematical errors.
+
+Return a range-by-range decision for each of the four directions. Identify every discrepancy by file, page, item, mathematical difference and correction. Separate access failures, unreadable print and search-text defects. Give separate decisions for merge and rollout. All independent checks of the revised material remain open.
 
 ## Private evidence for the synthesis · Codex · 20 December 2026
 
-The [private transcription folder](https://drive.google.com/drive/folders/1iixZN4hyxx_ZZfstCmbde3K8wL6VrcXa) has one Markdown file per source below. Each page heading links to the working PDF and identifies its local page. Use original PDF numbering in the repo. The transcription is provisional. Check images for equations, diagrams, ordering and mark annotations.
+The [private transcription folder](https://drive.google.com/drive/folders/1iixZN4hyxx_ZZfstCmbde3K8wL6VrcXa) has one Markdown file per source below. Each page heading links to the working PDF and identifies its local page. Use original PDF numbering in the repo. The searchable transcription is provisional. Check images for equations, diagrams, ordering and mark annotations.
 
 | Key | Source PDF pages included | Reading limits |
 |---|---|---|
@@ -19,7 +44,7 @@ The [private transcription folder](https://drive.google.com/drive/folders/1iixZN
 
 Codex checked page sequence and re-read L1-44(iv) on question PDF p 21. The unknown is displacement above the release point at the first subsequent rest while taut. No independent confirmation recorded. The 13 files cover the named MC sources only. Separate publisher answer volumes and complete paper collections are outside this transcription.
 
-Claude should first account for every original page and item in the transcription, then trace each transcription back to its original, including symbols and figures. Record omissions, additions and illegible passages separately. Next cross-check the [synthesis](consolidation.md) against those readings and account for each item in the registers or record a gap. Give the ranges covered in each direction. All four comparisons remain open. Hold builds until signed off.
+Claude should first account for every original page and item in the transcription, then trace each transcription back to its original, including symbols and figures. Record omissions, additions and illegible passages separately. Next cross-check the [synthesis](consolidation.md) against those readings and account for each item in the registers or record a gap. Give the ranges covered in each direction. All four independent comparisons remain open. Hold builds until signed off.
 
 ## Independent reviews
 
@@ -33,7 +58,7 @@ Sample marks a Codex comparison of the task and method with the original (14 exa
 
 Source marks five additional Hodder checks by Codex. Style indicates the specific method or task wording covered by Claude’s second review. A dash leaves verification open. These checks do not certify every calculation or mark. The [scope register](specification.md) and [paper matches](provenance.md) state separate evidence limits.
 
-## Targeted handoff · 19 December 2026
+## Earlier targeted handoff · 19 December 2026
 
 **NO-GO for merge and the next topic. Hodder is unverified by second reader.** The reviewer’s follow-up on f991aad9 confirmed C-7, C-12 and L2-25, the source comparisons and mutation checks. The reviewer could not access the chapter scans. Providing readable extracts does not close the review.
 
@@ -59,8 +84,11 @@ Report each discrepancy by exercise, question number, extract and source page, m
 
 ## Reproducing checks
 
-Run `node specs/knowledge/check.mjs` for consistency against the recorded baseline. With the six private exam PDFs named as in [evidence](evidence.md), use `node specs/knowledge/check.mjs --sources PRIVATE_DIRECTORY`. Requires Poppler and Python 3. This rebuilds the locator, reads the ordered current credit codes including follow-through, and compares normalised text fingerprints of the ten sampled report pages. Scans and mathematical interpretations require a reader.
+Run `node specs/knowledge/check.mjs` for consistency against the recorded baseline. With the six private exam PDFs named as in [evidence](evidence.md), use `node specs/knowledge/check.mjs --sources PRIVATE_DIRECTORY`. Requires Poppler and Python 3. This checks question numbers and report headings, rebuilds the locator, reads the ordered current credit codes including follow-through, and compares normalised text fingerprints of all 24 report pages. Scans and mathematical interpretations require a reader.
 
 The record fingerprints in checks.json detect edits even to valid style IDs. They cannot prove an unchanged mapping correct. If a comparison fails, inspect the changed rows and original pages, re-open affected checks and document the review before updating the baseline. Differences in PDF extraction software may also alter page fingerprints.
 
 After checking the changed records, use `node specs/knowledge/check.mjs --candidate PRIVATE_DIRECTORY` to print a candidate checks.json. Compare the diff and retain only reviewed changes. This command never writes the baseline.
+
+
+For the private visual comparison run `python specs/knowledge/mc_extract_check.py PRIVATE_DIRECTORY` with PyMuPDF 1.26.6. Use the 13 Markdown files, the 19 HTML files and original PDFs named AS, spec, C1, C5, H5, H8, O, C, Cm, L1, L1m, L2 and L2m with a .pdf suffix. H5 and H8 use the chapter masters. Other renderer versions may produce pixel differences. Claude can review the split PDFs directly without running this check.
