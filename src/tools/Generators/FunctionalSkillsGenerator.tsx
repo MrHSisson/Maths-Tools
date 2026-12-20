@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
-import { Home, Eye, Download, RefreshCw, RotateCcw, Plus, Check, X, ChevronUp, ChevronDown, Menu, Settings, SlidersHorizontal } from 'lucide-react';
+import { Eye, Download, RefreshCw, RotateCcw, Plus, Check, X, ChevronUp, ChevronDown, Menu, Settings, SlidersHorizontal } from 'lucide-react';
 import { useDevMode } from '../../devMode';
 import { shuffle, openPrintWindow, randInt, pick } from "../../shared";
+import { GeneratorPage } from '../../shared/components/GeneratorChrome';
 
 const TOOL_CONFIG = {
   pageTitle: 'Maths Skills Generator',
@@ -1372,7 +1373,7 @@ export default function MathsSkillsGenerator() {
   }) => {
     return (
       <div className="mb-4">
-        <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">{label}</p>
+        <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">{label}</p>
         <div className="flex flex-wrap gap-1.5 justify-center">
           {options.map(opt => {
             const active = selected.includes(opt);
@@ -1380,10 +1381,10 @@ export default function MathsSkillsGenerator() {
               <button
                 key={String(opt)}
                 onClick={() => onToggle(opt)}
-                className={`px-3 py-1.5 rounded-full text-sm font-semibold border-2 transition-all ${
+                className={`px-3 py-1.5 rounded-full text-sm font-semibold border transition-all ${
                   active
-                    ? 'bg-blue-900 border-blue-900 text-white'
-                    : 'bg-white border-gray-200 text-gray-500 hover:border-blue-300 hover:text-blue-900'
+                    ? 'bg-indigo-600 border-indigo-600 text-white'
+                    : 'bg-white border-slate-300 text-slate-600 hover:border-slate-400 hover:text-slate-900'
                 }`}
               >
                 {format ? format(opt) : String(opt)}
@@ -1407,7 +1408,7 @@ export default function MathsSkillsGenerator() {
   }) => {
     return (
       <div className="mb-4">
-        <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">{label}</p>
+        <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">{label}</p>
         <div className="flex flex-wrap gap-1.5 justify-center">
           {options.map(opt => {
             const active = selected === opt;
@@ -1415,10 +1416,10 @@ export default function MathsSkillsGenerator() {
               <button
                 key={String(opt)}
                 onClick={() => onSelect(opt)}
-                className={`px-3 py-1.5 rounded-full text-sm font-semibold border-2 transition-all ${
+                className={`px-3 py-1.5 rounded-full text-sm font-semibold border transition-all ${
                   active
-                    ? 'bg-blue-900 border-blue-900 text-white'
-                    : 'bg-white border-gray-200 text-gray-500 hover:border-blue-300 hover:text-blue-900'
+                    ? 'bg-indigo-600 border-indigo-600 text-white'
+                    : 'bg-white border-slate-300 text-slate-600 hover:border-slate-400 hover:text-slate-900'
                 }`}
               >
                 {format ? format(opt) : String(opt)}
@@ -1434,10 +1435,10 @@ export default function MathsSkillsGenerator() {
   const PillToggle = ({ label, active, onToggle }: { label: string; active: boolean; onToggle: () => void }) => (
     <button
       onClick={onToggle}
-      className={`px-3 py-1.5 rounded-full text-sm font-semibold border-2 transition-all ${
+      className={`px-3 py-1.5 rounded-full text-sm font-semibold border transition-all ${
         active
-          ? 'bg-blue-900 border-blue-900 text-white'
-          : 'bg-white border-gray-200 text-gray-500 hover:border-blue-300 hover:text-blue-900'
+          ? 'bg-indigo-600 border-indigo-600 text-white'
+          : 'bg-white border-slate-300 text-slate-600 hover:border-slate-400 hover:text-slate-900'
       }`}
     >
       {label}
@@ -1470,7 +1471,7 @@ export default function MathsSkillsGenerator() {
             format={v => `Up to ${v}×${v}`}
           />
           <div className="mb-4">
-            <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">
+            <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">
               Specific tables <span className="normal-case font-normal">(leave blank for all)</span>
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: `repeat(${c.timesTables.range / 2}, 36px)`, gap: '6px', justifyContent: 'center' }}>
@@ -1478,10 +1479,10 @@ export default function MathsSkillsGenerator() {
                 <button
                   key={t}
                   onClick={() => updateConfig('timesTables', { specificTables: toggleArr(c.timesTables.specificTables, t) })}
-                  className={`w-9 h-9 rounded-full text-sm font-bold border-2 transition-all ${
+                  className={`w-9 h-9 rounded-full text-sm font-semibold border transition-all ${
                     c.timesTables.specificTables.includes(t)
-                      ? 'bg-blue-900 border-blue-900 text-white'
-                      : 'bg-white border-gray-200 text-gray-500 hover:border-blue-300 hover:text-blue-900'
+                      ? 'bg-indigo-600 border-indigo-600 text-white'
+                      : 'bg-white border-slate-300 text-slate-600 hover:border-slate-400 hover:text-slate-900'
                   }`}
                 >
                   {t}
@@ -1727,7 +1728,7 @@ export default function MathsSkillsGenerator() {
             format={v => `${v}-step`}
           />
           <div className="mb-4">
-            <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Operations included</p>
+            <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">Operations included</p>
             <div className="flex justify-center gap-2">
               <PillToggle
                 label="Brackets"
@@ -1840,29 +1841,23 @@ export default function MathsSkillsGenerator() {
   const canGenerate = enabledSkills.length > 0 && total > 0;
 
   return (
-    <>
-      {/* Header */}
-      <div style={{ backgroundColor: '#1e3a8a' }}>
-        <div className="max-w-6xl mx-auto px-8 py-4 flex items-center justify-between">
-          <button onClick={() => window.location.href = '/'}
-            className="flex items-center gap-2 text-white hover:bg-blue-800 px-4 py-2 rounded-lg transition-colors">
-            <Home size={24} />
-            <span className="font-semibold text-lg">Home</span>
-          </button>
-
-          {/* Burger menu — how it works */}
+    <GeneratorPage
+      title={TOOL_CONFIG.pageTitle}
+      subtitle="Pick a topic, tap the skills you want, and set their options."
+      width="max-w-6xl"
+      menu={
           <div className="relative" ref={infoRef}>
             <button
               onClick={() => setInfoOpen(o => !o)}
-              className="text-white hover:bg-blue-800 p-2 rounded-lg transition-colors"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 transition-colors"
               title="How it works"
             >
-              {infoOpen ? <X size={24} /> : <Menu size={24} />}
+              {infoOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
             {infoOpen && (
-              <div className="absolute right-0 top-full mt-2 z-50 w-[22rem] max-w-[calc(100vw-2rem)] bg-white rounded-xl shadow-card border border-gray-200 p-5">
-                <h3 className="font-bold text-gray-900 mb-3">How it works</h3>
-                <ul className="space-y-2 text-sm text-gray-600">
+              <div className="absolute right-0 top-full mt-2 z-50 w-[22rem] max-w-[calc(100vw-2rem)] bg-white rounded-xl shadow-card border border-slate-300 p-5">
+                <h3 className="font-semibold text-slate-900 mb-3">How it works</h3>
+                <ul className="space-y-2 text-sm text-slate-600">
                   {[
                     'Pick a topic tab on the left (the number shows how many of its skills you have added) and tap a tile to add it (tap again to remove); it appears in "Your worksheet" on the right.',
                     'Once a skill is added its options open on the left — set its difficulty and ranges there (the Options bar on the tile reopens them). In your worksheet, use − / + to set how many questions each skill contributes.',
@@ -1876,7 +1871,7 @@ export default function MathsSkillsGenerator() {
                     'Your setup is saved automatically and restored when you come back — turn this off under Settings > Remember setup. This is per-browser, not shared with other teachers.',
                   ].map((t, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <span className="text-blue-900 font-bold mt-0.5">·</span>
+                      <span className="text-indigo-600 font-semibold mt-0.5">·</span>
                       <span>{t}</span>
                     </li>
                   ))}
@@ -1884,17 +1879,10 @@ export default function MathsSkillsGenerator() {
               </div>
             )}
           </div>
-        </div>
-      </div>
+      }
+    >
+      <div>
 
-      {/* Main */}
-      <div className="min-h-screen p-8" style={{ backgroundColor: '#f8f9fb' }}>
-        <div className="max-w-6xl mx-auto">
-
-          <h1 className="text-3xl font-semibold tracking-tight text-center mb-1" style={{ color: "#0f172a" }}>
-            {TOOL_CONFIG.pageTitle}
-          </h1>
-          <p className="text-center text-gray-500 mb-5">Pick a topic, tap the skills you want, and set their options.</p>
 
           {/* Browse (tiles) + build (controls) */}
           <div className="flex flex-col md:flex-row gap-6 items-start mb-6">
@@ -1911,11 +1899,11 @@ export default function MathsSkillsGenerator() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveGroup(gi)}
-                      className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 h-10 px-2.5 rounded-xl border-2 text-[13px] font-bold transition-all ${active ? 'bg-blue-900 border-blue-900 text-white shadow-md' : 'bg-white border-gray-200 text-gray-600 hover:border-blue-300 hover:text-blue-900'}`}
+                      className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 h-10 px-2.5 rounded-xl border text-[13px] font-semibold transition-all ${active ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm' : 'bg-white border-slate-300 text-slate-600 hover:border-slate-400 hover:text-slate-900'}`}
                     >
                       {group.short}
                       {picked > 0 && (
-                        <span className={`min-w-[1.25rem] h-5 px-1 rounded-full text-xs font-bold flex items-center justify-center ${active ? 'bg-white text-blue-900' : 'bg-blue-900 text-white'}`}>{picked}</span>
+                        <span className={`min-w-[1.25rem] h-5 px-1 rounded-full text-xs font-semibold flex items-center justify-center ${active ? 'bg-white text-indigo-600' : 'bg-indigo-600 text-white'}`}>{picked}</span>
                       )}
                     </button>
                   );
@@ -1929,15 +1917,15 @@ export default function MathsSkillsGenerator() {
                   return (
                     <div
                       key={skill}
-                      className={`flex flex-col rounded-xl border-2 overflow-hidden transition-all ${enabled ? 'border-blue-900 shadow-md' : 'border-gray-200 bg-white shadow-sm hover:border-blue-300'}`}
+                      className={`flex flex-col rounded-xl border overflow-hidden transition-all ${enabled ? 'border-indigo-600 shadow-card' : 'border-slate-300 bg-white shadow-sm hover:border-slate-400'}`}
                     >
                       <button
                         onClick={() => toggleSkill(skill)}
-                        className={`relative flex-1 text-left p-4 pr-11 min-h-[5.5rem] flex flex-col justify-center transition-colors ${enabled ? 'bg-blue-900' : 'bg-white'}`}
+                        className={`relative flex-1 text-left p-4 pr-11 min-h-[5.5rem] flex flex-col justify-center transition-colors ${enabled ? 'bg-indigo-600' : 'bg-white'}`}
                       >
-                        <span className={`font-bold text-base leading-tight ${enabled ? 'text-white' : 'text-gray-800'}`}>{SKILL_META[skill].label}</span>
-                        <span className={`block text-xs mt-1 leading-snug ${enabled ? 'text-blue-200' : 'text-gray-500'}`}>{SKILL_META[skill].description}</span>
-                        <span className={`absolute top-3 right-3 w-6 h-6 flex items-center justify-center rounded-full ${enabled ? 'bg-white text-blue-900' : 'border border-slate-200 text-gray-300'}`}>
+                        <span className={`font-semibold text-base leading-tight ${enabled ? 'text-white' : 'text-slate-800'}`}>{SKILL_META[skill].label}</span>
+                        <span className={`block text-xs mt-1 leading-snug ${enabled ? 'text-indigo-200' : 'text-slate-500'}`}>{SKILL_META[skill].description}</span>
+                        <span className={`absolute top-3 right-3 w-6 h-6 flex items-center justify-center rounded-full ${enabled ? 'bg-white text-indigo-600' : 'border border-slate-200 text-slate-300'}`}>
                           {enabled ? <Check size={15} /> : <Plus size={14} />}
                         </span>
                       </button>
@@ -1945,7 +1933,7 @@ export default function MathsSkillsGenerator() {
                         <button
                           onClick={() => setExpandedSkill(expanded ? null : skill)}
                           aria-expanded={expanded}
-                          className={`flex items-center justify-between px-4 py-2 text-xs font-bold transition-colors ${expanded ? 'bg-blue-50 text-blue-900' : 'bg-white text-gray-600 hover:bg-blue-50 hover:text-blue-900'}`}
+                          className={`flex items-center justify-between px-4 py-2 text-xs font-semibold transition-colors ${expanded ? 'bg-indigo-50 text-indigo-600' : 'bg-white text-slate-600 hover:bg-indigo-50 hover:text-indigo-600'}`}
                         >
                           <span>Options</span>
                           {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
@@ -1958,10 +1946,10 @@ export default function MathsSkillsGenerator() {
 
               {/* The open skill's options — under the tiles, in the left container (tiles keep their places) */}
               {expandedSkill && enabledSkills.includes(expandedSkill) && SKILL_GROUPS[activeGroup].skills.includes(expandedSkill) && (
-                <div className="mt-3 rounded-xl border-2 border-blue-900 bg-white overflow-hidden">
-                  <div className="flex items-center justify-between px-4 py-2.5 bg-blue-900 text-white">
-                    <span className="font-bold text-sm">{SKILL_META[expandedSkill].label} — options</span>
-                    <button onClick={() => setExpandedSkill(null)} title="Close options" className="p-1 rounded hover:bg-blue-800"><X size={16} /></button>
+                <div className="mt-3 rounded-xl border border-indigo-600 bg-white overflow-hidden">
+                  <div className="flex items-center justify-between px-4 py-2.5 bg-indigo-600 text-white">
+                    <span className="font-semibold text-sm">{SKILL_META[expandedSkill].label} — options</span>
+                    <button onClick={() => setExpandedSkill(null)} title="Close options" className="p-1 rounded hover:bg-indigo-700"><X size={16} /></button>
                   </div>
                   <div className="px-4 pb-4 bg-slate-50">
                     {renderConfig(expandedSkill)}
@@ -1972,40 +1960,40 @@ export default function MathsSkillsGenerator() {
 
             {/* RIGHT — worksheet controls (sticky) */}
             <div className="w-full md:w-80 flex-shrink-0 md:sticky md:top-6">
-              <div className="bg-white rounded-2xl shadow-card p-5">
+              <div className="bg-white rounded-2xl border border-slate-300 shadow-card p-5">
 
                 <div className="flex items-center justify-between mb-3">
-                  <h2 className="text-lg font-bold text-gray-900">Your worksheet</h2>
+                  <h2 className="text-lg font-semibold text-slate-900">Your worksheet</h2>
                   <div className="flex items-center gap-1">
                     <div className="relative" ref={settingsRef}>
                       <button
                         onClick={() => setSettingsOpen(o => !o)}
-                        className={`flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg border transition-all ${settingsOpen ? 'bg-blue-900 border-blue-900 text-white' : 'border-gray-200 text-gray-500 hover:border-blue-300 hover:text-blue-900'}`}
+                        className={`flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-lg border transition-all ${settingsOpen ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-200 text-slate-500 hover:border-slate-400 hover:text-indigo-600'}`}
                         title="Worksheet settings"
                       >
                         <Settings size={13} /> Settings
                       </button>
                       {settingsOpen && (
-                        <div className="absolute right-0 top-full mt-2 z-50 w-60 bg-white rounded-xl shadow-card border border-gray-200 p-4 space-y-3">
+                        <div className="absolute right-0 top-full mt-2 z-50 w-60 bg-white rounded-xl shadow-card border border-slate-300 p-4 space-y-3">
                           {devMode && (
                             <div className="flex items-center justify-between">
-                              <label className="text-xs font-bold text-gray-400 uppercase tracking-widest">Orientation</label>
+                              <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Orientation</label>
                               <div className="flex rounded-lg overflow-hidden border border-slate-200">
                                 <button
                                   onClick={() => setOrientation('portrait')}
                                   title="A4 portrait — 3 columns, up to 30 questions"
-                                  className={`px-3 py-1 text-sm font-bold transition-all ${orientation === 'portrait' ? 'bg-blue-900 text-white' : 'bg-white text-gray-500 hover:text-blue-900'}`}
+                                  className={`px-3 py-1 text-sm font-semibold transition-all ${orientation === 'portrait' ? 'bg-indigo-600 text-white' : 'bg-white text-slate-500 hover:text-indigo-600'}`}
                                 >Portrait</button>
                                 <button
                                   onClick={() => setOrientation('landscape')}
                                   title="A4 landscape — 4 columns, up to 32 questions"
-                                  className={`px-3 py-1 text-sm font-bold transition-all border-l-2 border-gray-200 ${orientation === 'landscape' ? 'bg-blue-900 text-white' : 'bg-white text-gray-500 hover:text-blue-900'}`}
+                                  className={`px-3 py-1 text-sm font-semibold transition-all border-l-2 border-slate-200 ${orientation === 'landscape' ? 'bg-indigo-600 text-white' : 'bg-white text-slate-500 hover:text-indigo-600'}`}
                                 >Landscape</button>
                               </div>
                             </div>
                           )}
                           <div className="flex items-center justify-between">
-                            <label className="text-xs font-bold text-gray-400 uppercase tracking-widest">Max questions</label>
+                            <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Max questions</label>
                             <input
                               type="number"
                               min={effectiveOrientation === 'landscape' ? 4 : 3}
@@ -2013,35 +2001,35 @@ export default function MathsSkillsGenerator() {
                               step={effectiveOrientation === 'landscape' ? 4 : 3}
                               value={maxQuestions}
                               onChange={e => setMaxQuestions(Math.min(maxQuestionsLimit, Math.max(1, parseInt(e.target.value) || 1)))}
-                              className="w-16 px-2 py-1.5 border border-slate-200 rounded-lg text-sm font-bold text-gray-800 text-center focus:outline-none focus:border-blue-900"
+                              className="w-16 px-2 py-1.5 border border-slate-200 rounded-lg text-sm font-semibold text-slate-800 text-center focus:outline-none focus:border-indigo-600"
                             />
                           </div>
                           <div className="flex items-center justify-between">
-                            <label className="text-xs font-bold text-gray-400 uppercase tracking-widest">Pages</label>
+                            <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Pages</label>
                             <input
                               type="number"
                               min={1} max={12} step={1}
                               value={numPages}
                               onChange={e => setNumPages(Math.min(12, Math.max(1, parseInt(e.target.value) || 1)))}
-                              className="w-16 px-2 py-1.5 border border-slate-200 rounded-lg text-sm font-bold text-gray-800 text-center focus:outline-none focus:border-blue-900"
+                              className="w-16 px-2 py-1.5 border border-slate-200 rounded-lg text-sm font-semibold text-slate-800 text-center focus:outline-none focus:border-indigo-600"
                             />
                           </div>
                           <div className="flex items-center justify-between">
-                            <label className="text-xs font-bold text-gray-400 uppercase tracking-widest">Order</label>
+                            <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Order</label>
                             <div className="flex rounded-lg overflow-hidden border border-slate-200">
                               <button
                                 onClick={() => setGrouped(false)}
-                                className={`px-3 py-1 text-sm font-bold transition-all ${!grouped ? 'bg-blue-900 text-white' : 'bg-white text-gray-500 hover:text-blue-900'}`}
+                                className={`px-3 py-1 text-sm font-semibold transition-all ${!grouped ? 'bg-indigo-600 text-white' : 'bg-white text-slate-500 hover:text-indigo-600'}`}
                               >Mixed</button>
                               <button
                                 onClick={() => setGrouped(true)}
-                                className={`px-3 py-1 text-sm font-bold transition-all border-l-2 border-gray-200 ${grouped ? 'bg-blue-900 text-white' : 'bg-white text-gray-500 hover:text-blue-900'}`}
+                                className={`px-3 py-1 text-sm font-semibold transition-all border-l-2 border-slate-200 ${grouped ? 'bg-indigo-600 text-white' : 'bg-white text-slate-500 hover:text-indigo-600'}`}
                               >Grouped</button>
                             </div>
                           </div>
                           {devMode && (
                             <div className="flex items-center justify-between">
-                              <label htmlFor="fs-squared-paper" className="text-xs font-bold text-gray-400 uppercase tracking-widest pr-2">
+                              <label htmlFor="fs-squared-paper" className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider pr-2">
                                 Squared paper
                               </label>
                               <button
@@ -2050,14 +2038,14 @@ export default function MathsSkillsGenerator() {
                                 aria-checked={squaredPaper}
                                 onClick={() => setSquaredPaper(s => !s)}
                                 title="Add a page of squared paper for rough working before each worksheet page"
-                                className={`relative w-9 h-5 rounded-full flex-shrink-0 transition-colors ${squaredPaper ? 'bg-blue-900' : 'bg-gray-300'}`}
+                                className={`relative w-9 h-5 rounded-full flex-shrink-0 transition-colors ${squaredPaper ? 'bg-indigo-600' : 'bg-slate-300'}`}
                               >
                                 <span className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform ${squaredPaper ? 'translate-x-4' : ''}`} />
                               </button>
                             </div>
                           )}
-                          <div className="flex items-center justify-between pt-1 border-t border-gray-100">
-                            <label htmlFor="fs-remember-setup" className="text-xs font-bold text-gray-400 uppercase tracking-widest pr-2">
+                          <div className="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <label htmlFor="fs-remember-setup" className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider pr-2">
                               Remember setup
                             </label>
                             <button
@@ -2066,7 +2054,7 @@ export default function MathsSkillsGenerator() {
                               aria-checked={rememberSetup}
                               onClick={() => setRememberSetup(r => !r)}
                               title="Remember my setup on this browser"
-                              className={`relative w-9 h-5 rounded-full flex-shrink-0 transition-colors ${rememberSetup ? 'bg-blue-900' : 'bg-gray-300'}`}
+                              className={`relative w-9 h-5 rounded-full flex-shrink-0 transition-colors ${rememberSetup ? 'bg-indigo-600' : 'bg-slate-300'}`}
                             >
                               <span className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform ${rememberSetup ? 'translate-x-4' : ''}`} />
                             </button>
@@ -2079,20 +2067,20 @@ export default function MathsSkillsGenerator() {
 
                 {/* Budget bar */}
                 <div className="flex items-center gap-3 mb-1">
-                  <div className="flex-1 h-2.5 bg-gray-100 rounded-full overflow-hidden">
+                  <div className="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all ${overBudget ? 'bg-red-500' : 'bg-blue-900'}`}
+                      className={`h-full rounded-full transition-all ${overBudget ? 'bg-red-500' : 'bg-indigo-600'}`}
                       style={{ width: `${Math.min(100, (total / maxQuestions) * 100)}%` }}
                     />
                   </div>
-                  <span className={`text-sm font-bold tabular-nums ${overBudget ? 'text-red-600' : 'text-gray-700'}`}>
+                  <span className={`text-sm font-semibold tabular-nums ${overBudget ? 'text-red-600' : 'text-slate-700'}`}>
                     {total} / {maxQuestions}
                   </span>
                 </div>
-                <div className="flex items-center justify-between mb-4 text-xs text-gray-400">
+                <div className="flex items-center justify-between mb-4 text-xs text-slate-400">
                   <span>{enabledSkills.length === 0 ? 'Tap a tile to add a skill.' : `${enabledSkills.length} skill${enabledSkills.length > 1 ? 's' : ''} selected`}</span>
                   {enabledSkills.length > 0 && (
-                    <button onClick={clearAll} title="Remove all skills" className="flex items-center gap-1 font-bold hover:text-red-600 transition-colors">
+                    <button onClick={clearAll} title="Remove all skills" className="flex items-center gap-1 font-semibold hover:text-red-600 transition-colors">
                       <RotateCcw size={12} /> Clear all
                     </button>
                   )}
@@ -2103,35 +2091,35 @@ export default function MathsSkillsGenerator() {
                   <div className="space-y-2 mb-4">
                     {enabledSkills.map(skill => {
                       return (
-                        <div key={skill} className="rounded-xl border border-gray-200 overflow-hidden">
+                        <div key={skill} className="rounded-xl border border-slate-200 overflow-hidden">
                           <div className="px-3 pt-2 pb-2">
                             <div className="flex items-center gap-2">
-                              <span className="flex-1 min-w-0 truncate text-sm font-bold text-gray-900">{SKILL_META[skill].label}</span>
+                              <span className="flex-1 min-w-0 truncate text-sm font-semibold text-slate-900">{SKILL_META[skill].label}</span>
                               <button
                                 onClick={() => toggleSkill(skill)}
                                 title="Remove"
-                                className="w-6 h-6 flex items-center justify-center rounded text-gray-300 hover:text-red-600 hover:bg-red-50 flex-shrink-0 transition-all"
+                                className="w-6 h-6 flex items-center justify-center rounded text-slate-300 hover:text-red-600 hover:bg-red-50 flex-shrink-0 transition-all"
                               ><X size={15} /></button>
                             </div>
                             <div className="flex items-center justify-between mt-1.5">
-                              <div className="flex items-center gap-1 bg-gray-100 rounded-lg p-0.5">
+                              <div className="flex items-center gap-1 bg-slate-100 rounded-lg p-0.5">
                                 <button
                                   onClick={() => adjustCount(skill, -1)}
                                   disabled={skillCounts[skill] <= 1}
-                                  className="w-7 h-7 flex items-center justify-center rounded-md text-gray-600 hover:bg-white hover:text-blue-900 disabled:opacity-30 disabled:cursor-not-allowed font-bold text-lg leading-none"
+                                  className="w-7 h-7 flex items-center justify-center rounded-md text-slate-600 hover:bg-white hover:text-indigo-600 disabled:opacity-30 disabled:cursor-not-allowed font-semibold text-lg leading-none"
                                 >−</button>
-                                <span className="w-7 text-center text-sm font-bold text-gray-800 tabular-nums">{skillCounts[skill]}</span>
+                                <span className="w-7 text-center text-sm font-semibold text-slate-800 tabular-nums">{skillCounts[skill]}</span>
                                 <button
                                   onClick={() => adjustCount(skill, 1)}
                                   disabled={total >= maxQuestions}
-                                  className="w-7 h-7 flex items-center justify-center rounded-md text-gray-600 hover:bg-white hover:text-blue-900 disabled:opacity-30 disabled:cursor-not-allowed font-bold text-lg leading-none"
+                                  className="w-7 h-7 flex items-center justify-center rounded-md text-slate-600 hover:bg-white hover:text-indigo-600 disabled:opacity-30 disabled:cursor-not-allowed font-semibold text-lg leading-none"
                                 >+</button>
                               </div>
                               <button
                                 onClick={() => { setActiveGroup(Math.max(0, SKILL_GROUPS.findIndex(g => g.skills.includes(skill)))); setExpandedSkill(skill); }}
                                 title="Edit this skill's options (shown on the left)"
                                 aria-label={`Options for ${SKILL_META[skill].label}`}
-                                className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:bg-blue-50 hover:text-blue-900 transition-all"
+                                className="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:bg-indigo-50 hover:text-indigo-600 transition-all"
                               >
                                 <SlidersHorizontal size={16} />
                               </button>
@@ -2145,7 +2133,7 @@ export default function MathsSkillsGenerator() {
 
                 {/* Error */}
                 {error && (
-                  <div className="mt-4 px-3 py-2 bg-red-50 border-2 border-red-400 rounded-xl text-red-700 font-semibold text-xs text-center">
+                  <div className="mt-4 px-3 py-2 bg-red-50 border border-red-200 rounded-xl text-red-700 font-semibold text-xs text-center">
                     {error}
                   </div>
                 )}
@@ -2155,14 +2143,14 @@ export default function MathsSkillsGenerator() {
                   <button
                     onClick={handleGeneratePreview}
                     disabled={!canGenerate || overBudget}
-                    className={`w-full py-3 rounded-xl font-bold text-base flex items-center justify-center gap-2 transition-all ${(!canGenerate || overBudget) ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-white border-2 border-blue-900 text-blue-900 hover:bg-blue-50 shadow-sm'}`}
+                    className={`w-full py-3 rounded-xl font-semibold text-base flex items-center justify-center gap-2 transition-all ${(!canGenerate || overBudget) ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-white border border-slate-300 text-slate-700 hover:border-slate-400 hover:text-slate-900'}`}
                   >
                     <Eye size={20} /> Preview
                   </button>
                   <button
                     onClick={handleGeneratePDF}
                     disabled={!canGenerate || overBudget}
-                    className={`w-full py-3 rounded-xl font-bold text-base flex items-center justify-center gap-2 transition-all ${(!canGenerate || overBudget) ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-blue-900 text-white hover:bg-blue-800 shadow-card'}`}
+                    className={`w-full py-3 rounded-xl font-semibold text-base flex items-center justify-center gap-2 transition-all ${(!canGenerate || overBudget) ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-card'}`}
                   >
                     <Download size={20} /> Generate PDF
                   </button>
@@ -2176,14 +2164,14 @@ export default function MathsSkillsGenerator() {
 
           {/* Preview grid */}
           {previewQuestions.length > 0 && (
-            <div className="bg-white rounded-2xl shadow-card p-6 mb-6">
-              <h2 className="text-lg font-bold mb-4" style={{ color: '#000000' }}>
+            <div className="bg-white rounded-2xl border border-slate-300 shadow-card p-6 mb-6">
+              <h2 className="text-lg font-semibold mb-4" style={{ color: '#000000' }}>
                 Preview — {previewQuestions.length} questions
               </h2>
               <div className="grid grid-cols-3 gap-2">
                 {previewQuestions.map((q, i) => (
-                  <div key={i} className="group relative p-3 bg-gray-50 rounded-lg border border-gray-100 hover:border-blue-200 transition-colors">
-                    <span className="text-sm font-semibold text-gray-800 pr-5 block">
+                  <div key={i} className="group relative p-3 bg-slate-50 rounded-lg border border-slate-100 hover:border-slate-300 transition-colors">
+                    <span className="text-sm font-semibold text-slate-800 pr-5 block">
                       {i + 1}.{' '}
                       {q.displayQuestion
                         ? <span dangerouslySetInnerHTML={{ __html: q.displayQuestion }} />
@@ -2191,7 +2179,7 @@ export default function MathsSkillsGenerator() {
                     </span>
                     <button
                       onClick={() => regenQuestion(i)}
-                      className="absolute top-2 right-2 p-1 rounded text-gray-300 hover:text-blue-900 hover:bg-blue-50 opacity-0 group-hover:opacity-100 transition-all"
+                      className="absolute top-2 right-2 p-1 rounded text-slate-300 hover:text-indigo-600 hover:bg-indigo-50 sm:opacity-0 sm:group-hover:opacity-100 transition-all"
                       title="Regenerate this question"
                     >
                       <RefreshCw size={13} />
@@ -2201,10 +2189,7 @@ export default function MathsSkillsGenerator() {
               </div>
             </div>
           )}
-
-
-        </div>
       </div>
-    </>
+    </GeneratorPage>
   );
 }

@@ -1,0 +1,144 @@
+import React from "react";
+import { Home } from "lucide-react";
+import { PAGE_BG } from "../colors";
+
+/**
+ * Page chrome for the standalone PDF generators (Times Tables, Negative Operations,
+ * Multiplication Methods, Functional Skills). These pages are not ToolShell tools, so
+ * they share this small kit instead: the quiet page look of the ToolShell restyle
+ * (soft page background, round Home button, bordered cards, indigo selected state).
+ * Chrome only: a generator's questions and PDF output do not live here.
+ */
+
+export function GeneratorPage({ title, subtitle, width = "max-w-3xl", menu, children }: {
+  title: string;
+  subtitle?: React.ReactNode;
+  /** Tailwind max-width class for the content column. */
+  width?: string;
+  /** Optional control placed at the right of the title row (for example a How-it-works menu). */
+  menu?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="min-h-screen px-4 py-6 sm:px-8 sm:py-8" style={{ backgroundColor: PAGE_BG }}>
+      <div className={`mx-auto ${width}`}>
+        <div className="mb-6 flex items-center gap-3">
+          <button
+            onClick={() => { window.location.href = "/"; }}
+            aria-label="Home"
+            title="Home"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-200/70 hover:text-slate-900"
+          >
+            <Home size={18} />
+          </button>
+          <div className="min-w-0 flex-1">
+            <h1 className="text-2xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-3xl">{title}</h1>
+            {subtitle && <p className="mt-0.5 text-sm text-slate-500">{subtitle}</p>}
+          </div>
+          {menu && <div className="shrink-0">{menu}</div>}
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export function GeneratorCard({ title, className = "", children }: {
+  title?: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className={`rounded-2xl border border-slate-300 bg-white p-6 shadow-card ${className}`}>
+      {title && <h2 className="mb-4 text-lg font-semibold tracking-tight text-slate-900">{title}</h2>}
+      {children}
+    </section>
+  );
+}
+
+export function GeneratorLabel({ children }: { children: React.ReactNode }) {
+  return <p className="mb-2 text-center text-[11px] font-semibold uppercase tracking-wider text-slate-400">{children}</p>;
+}
+
+/** A pill the teacher switches on or off (or picks one of a few). */
+export function GeneratorChip({ active, onClick, children, disabled }: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+  disabled?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-pressed={active}
+      className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+        active
+          ? "border-indigo-600 bg-indigo-600 text-white shadow-sm"
+          : "border-slate-300 bg-white text-slate-600 hover:border-slate-400 hover:text-slate-900"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
+
+/** A tick box or radio with its label, in the page's accent colour. */
+export function GeneratorCheck({ type = "checkbox", checked, onChange, name, children, hint }: {
+  type?: "checkbox" | "radio";
+  checked: boolean;
+  onChange: () => void;
+  name?: string;
+  children: React.ReactNode;
+  hint?: React.ReactNode;
+}) {
+  return (
+    <label className="flex cursor-pointer items-start gap-3 text-slate-800">
+      <input
+        type={type}
+        name={name}
+        checked={checked}
+        onChange={onChange}
+        className="mt-1 h-4 w-4 cursor-pointer accent-indigo-600"
+      />
+      <span>
+        <span className="font-semibold">{children}</span>
+        {hint && <span className="block text-sm text-slate-500">{hint}</span>}
+      </span>
+    </label>
+  );
+}
+
+export function GeneratorButton({ variant = "primary", icon, disabled, onClick, children }: {
+  variant?: "primary" | "secondary";
+  icon?: React.ReactNode;
+  disabled?: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  const look = disabled
+    ? "cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400"
+    : variant === "primary"
+      ? "border-indigo-600 bg-indigo-600 text-white shadow-card hover:bg-indigo-700"
+      : "border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:text-slate-900";
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      className={`flex items-center justify-center gap-2 rounded-xl border px-6 py-2.5 text-base font-semibold transition-colors ${look}`}
+    >
+      {icon}
+      {children}
+    </button>
+  );
+}
+
+export function GeneratorError({ children }: { children: React.ReactNode }) {
+  return (
+    <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700">
+      {children}
+    </div>
+  );
+}

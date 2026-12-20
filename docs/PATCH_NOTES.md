@@ -31,6 +31,17 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-20 — The four standalone PDF generators on the quiet page style
+
+Times Tables, Negative Operations, Multiplication Methods and Functional Skills (`src/tools/Generators/`) were the oldest pages on the site: a dark-blue header bar, `border-2` and `font-bold` controls, a heavy rule under the title, blue-900 selected states. They now share one small kit, `src/shared/components/GeneratorChrome.tsx` (`GeneratorPage`, `GeneratorCard`, `GeneratorChip`, `GeneratorCheck`, `GeneratorButton`, `GeneratorLabel`, `GeneratorError`), and follow the Visual direction in `CLAUDE.md`: `PAGE_BG` page, a round Home button beside a `text-3xl` semibold title (no header bar, no divider rule), `rounded-2xl border border-slate-300 shadow-card` cards, 1px borders, semibold controls, indigo selected state and primary button, slate text.
+
+Chrome only. The questions, option logic and printed PDFs are untouched. Small fixes on the way: Multiplication's structure choice is now three chips instead of radio buttons (same state); Negative Operations' four near-identical operation blocks are one mapped block; Times Tables' table picker is five across on a phone (ten on wider screens), the preview is one column on a phone, and the swap-this-question icon is always visible on touch screens (hover-only before). Checked at 390, 820 and 1366 wide: no sideways overflow, no console errors.
+
+Not done: ToolShell tools (own restyle, `useRestyle`), Studio pages, the PDF/print HTML of these generators (a separate job if wanted).
+
+Agent: Claude Code
+Notes: Planner Handoff block "standalone Generators restyle".
+
 ## 2026-12-18 — Printed exam questions: Exampro's layout, and the mark scheme as a table
 
 The printed exam-style question (every Decision and Mechanics exam page, through `printExam.ts`) now follows the approved mock-up (`specs/mockups/exam-paper-mockup.html`, design in `specs/exam-paper-model.md`). The paper: a quiet one-line header with Name and Date, a plain hung question number (no box), the stem, the figure unframed, parts `(a)`, `(b)` in a narrow column with ruled lines or the blank figure, each part's marks as a bold `(n)` closing it, and `(Total n marks)`. One font family and four sizes, maths sized to the text, A4 with wider margins and a "Page x of y" footer. The mark scheme: a table per question, Marking instructions / Mark / Typical solution, a row per mark, a row naming each part, the model answer or the answered picture as one cell for the part, `Total n marks` closing it. The coloured B/M/A/E chips are gone from the print. Practice worksheets (every tool's skill questions, with their answers / worked solutions page) now use the same frame, type scale and indent: the quiet header, a plain hung number, no frames; the answers page reads "Answers" or "Worked solutions", and the worked-solution captions are in the ink colour. the practice sheet's blank working space is still one fixed size per question (too small for a Simplex iteration; to be sized from the question). Critical Path's own A4 sheets keep the shared frame for now.

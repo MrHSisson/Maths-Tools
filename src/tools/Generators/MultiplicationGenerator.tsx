@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Home, Eye, Download } from 'lucide-react';
+import { Eye, Download } from 'lucide-react';
+import { GeneratorPage, GeneratorCard, GeneratorLabel, GeneratorChip, GeneratorCheck, GeneratorButton, GeneratorError } from '../../shared/components/GeneratorChrome';
 import { openPrintWindow, randInt } from '../../shared';
 
 const TOOL_CONFIG = {
@@ -350,209 +351,105 @@ export default function MultiplicationGenerator() {
   const previewCols = 3;
   const previewCount = 12;
 
+  const infoLines = [
+    'Select which question types you want to practise using the checkboxes above.',
+    'Single-digit factors are always 2–9 (never 1).',
+    'Choose a question structure: Blank leaves generous working space; Grid pre-draws a blank partial-products grid; Lattice pre-draws a blank diagonal lattice.',
+    'The working space is the same size regardless of structure — students can always use whichever approach they prefer.',
+    '3×3 questions get extra working space and use 3 columns × 4 rows, capped at 12 questions.',
+    'All other combinations fit 3 columns × 5 rows, capped at 15 questions.',
+    'Set the number of questions (9–15, or 9–12 with 3×3 selected).',
+    'Click "Generate example" to preview your questions.',
+    'Click "Generate PDF" to produce a printable worksheet with an answer key on page 2.',
+  ];
+
   return (
-    <>
-      {/* Header Bar */}
-      <div className="bg-blue-900 shadow-card">
-        <div className="max-w-6xl mx-auto px-8 py-4 flex justify-between items-center">
-          <button
-            onClick={() => (window.location.href = '/')}
-            className="flex items-center gap-2 text-white hover:bg-blue-800 px-4 py-2 rounded-lg transition-colors"
-          >
-            <Home size={24} />
-            <span className="font-semibold text-lg">Home</span>
-          </button>
-
+    <GeneratorPage title={TOOL_CONFIG.pageTitle} width="max-w-5xl">
+      <GeneratorCard title="Customisation options" className="mb-6">
+        <div className="mb-6">
+          <GeneratorLabel>Question types</GeneratorLabel>
+          <div className="mx-auto flex max-w-md flex-col gap-3">
+            {(['2x1', '2x2', '3x1', '3x2', '3x3'] as MultType[]).map(type => (
+              <GeneratorCheck
+                key={type}
+                checked={selectedTypes.includes(type)}
+                onChange={() => toggleType(type)}
+                hint={<span className="font-mono">{typeExamples[type]}</span>}
+              >
+                {typeLabels[type]}
+              </GeneratorCheck>
+            ))}
+          </div>
         </div>
-      </div>
 
-      {/* Main Content */}
-      <div className="min-h-screen p-8" style={{ backgroundColor: '#f8f9fb' }}>
-        <div className="max-w-6xl mx-auto">
-
-          {/* Title */}
-          <h1 className="text-3xl font-semibold tracking-tight text-center mb-8" style={{ color: "#0f172a" }}>
-            {TOOL_CONFIG.pageTitle}
-          </h1>
-
-          <div className="flex justify-center mb-8">
-            <div style={{ width: '90%', height: '2px', backgroundColor: '#d1d5db' }} />
+        <div className="mb-6 border-t border-slate-200 pt-6">
+          <GeneratorLabel>Question structure</GeneratorLabel>
+          <div className="flex flex-wrap justify-center gap-2">
+            {(['blank', 'grid', 'lattice'] as Method[]).map(m => (
+              <GeneratorChip key={m} active={method === m} onClick={() => handleMethodChange(m)}>
+                {m === 'blank' ? 'Blank' : m === 'grid' ? 'Grid' : 'Lattice'}
+              </GeneratorChip>
+            ))}
           </div>
+          <p className="mt-3 text-center text-sm text-slate-500">
+            {method === 'blank' && 'Blank working space — sized to also fit a grid or lattice if students prefer'}
+            {method === 'grid' && 'A blank n×m grid is pre-drawn for students to fill in partial products'}
+            {method === 'lattice' && 'A blank n×m lattice with diagonals is pre-drawn for students to fill in'}
+          </p>
+        </div>
 
-          {/* Configuration Panel */}
-          <div className="bg-white rounded-xl shadow-card p-8 mb-8">
-            <h2 className="text-2xl font-bold text-center mb-4" style={{ color: '#000000' }}>
-              Customisation Options
-            </h2>
+        <div className="mb-6 flex items-center justify-center gap-3 border-t border-slate-200 pt-6">
+          <label htmlFor="mult-count" className="font-semibold text-slate-800">
+            Questions ({minQ}–{maxQ})
+          </label>
+          <input
+            id="mult-count"
+            type="number"
+            min={minQ}
+            max={maxQ}
+            value={numQuestions}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleNumChange(e.target.value)}
+            className="w-20 rounded-lg border border-slate-300 px-3 py-1.5 text-center text-base focus:border-indigo-600 focus:outline-none"
+          />
+        </div>
 
-            <div className="flex justify-center mb-6">
-              <div style={{ width: '100%', height: '1px', backgroundColor: '#e5e7eb' }} />
-            </div>
+        {error && <div className="mb-4 flex justify-center"><GeneratorError>{error}</GeneratorError></div>}
 
-            {/* Question type selection */}
-            <div className="mb-8">
-              <div className="flex flex-col items-center gap-3">
-                {(['2x1', '2x2', '3x1', '3x2', '3x3'] as MultType[]).map(type => (
-                  <div key={type} className="text-center">
-                    <label className="flex items-center justify-center gap-3 cursor-pointer mb-1">
-                      <input
-                        type="checkbox"
-                        checked={selectedTypes.includes(type)}
-                        onChange={() => toggleType(type)}
-                        className="w-5 h-5 cursor-pointer"
-                        style={{ accentColor: '#1e3a8a' }}
-                      />
-                      <span className="text-xl font-bold" style={{ color: '#000000' }}>
-                        {typeLabels[type]}
-                      </span>
-                    </label>
-                    <p className="text-gray-500 text-sm font-mono">{typeExamples[type]}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+        <div className="flex flex-wrap justify-center gap-3">
+          <GeneratorButton variant="secondary" disabled={noSelection} onClick={handleGeneratePreview} icon={<Eye size={20} />}>
+            Generate example
+          </GeneratorButton>
+          <GeneratorButton disabled={noSelection} onClick={handleGeneratePDF} icon={<Download size={20} />}>
+            Generate PDF
+          </GeneratorButton>
+        </div>
+      </GeneratorCard>
 
-            <div className="flex justify-center my-6">
-              <div style={{ width: '80%', height: '1px', backgroundColor: '#e5e7eb' }} />
-            </div>
-
-            {/* Method selection */}
-            <div className="mb-6">
-              <div className="flex justify-center items-center gap-8">
-                <span className="text-lg font-semibold" style={{ color: '#000000' }}>
-                  Question Structure:
-                </span>
-                {(['blank', 'grid', 'lattice'] as Method[]).map(m => (
-                  <label key={m} className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="radio"
-                      name="method"
-                      value={m}
-                      checked={method === m}
-                      onChange={() => handleMethodChange(m)}
-                      className="w-5 h-5 cursor-pointer"
-                      style={{ accentColor: '#1e3a8a' }}
-                    />
-                    <span className="text-lg font-semibold capitalize" style={{ color: '#000000' }}>
-                      {m === 'blank' ? 'Blank' : m === 'grid' ? 'Grid' : 'Lattice'}
-                    </span>
-                  </label>
-                ))}
-              </div>
-              <p className="text-center text-gray-500 text-sm mt-2">
-                {method === 'blank' && 'Blank working space — sized to also fit a grid or lattice if students prefer'}
-                {method === 'grid' && 'A blank n×m grid is pre-drawn for students to fill in partial products'}
-                {method === 'lattice' && 'A blank n×m lattice with diagonals is pre-drawn for students to fill in'}
-              </p>
-            </div>
-
-            <div className="flex justify-center my-6">
-              <div style={{ width: '80%', height: '1px', backgroundColor: '#e5e7eb' }} />
-            </div>
-
-            {/* Number of questions */}
-            <div className="flex justify-center items-center gap-4 mb-6">
-              <label className="text-lg font-semibold" style={{ color: '#000000' }}>
-                Questions ({minQ}–{maxQ}):
-              </label>
-              <input
-                type="number"
-                min={minQ}
-                max={maxQ}
-                value={numQuestions}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleNumChange(e.target.value)}
-                className="w-24 px-4 py-2 border border-slate-200 rounded-lg text-lg"
-              />
-            </div>
-
-            {/* Error Message */}
-            {error && (
-              <div className="flex justify-center mb-4">
-                <div className="px-4 py-2 bg-red-100 border-2 border-red-500 rounded-lg text-red-700 font-semibold">
-                  {error}
-                </div>
-              </div>
-            )}
-
-            {/* Generate Buttons */}
-            <div className="flex justify-center gap-4">
-              <button
-                onClick={handleGeneratePreview}
-                disabled={noSelection}
-                className={`px-8 py-3 rounded-lg font-bold text-lg flex items-center gap-2 transition-all ${
-                  noSelection
-                    ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                    : 'bg-blue-900 text-white hover:bg-blue-800 shadow-card'
-                }`}
-              >
-                <Eye size={24} />
-                Generate Example
-              </button>
-              <button
-                onClick={handleGeneratePDF}
-                disabled={noSelection}
-                className={`px-8 py-3 rounded-lg font-bold text-lg flex items-center gap-2 transition-all ${
-                  noSelection
-                    ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                    : 'bg-blue-900 text-white hover:bg-blue-800 shadow-card'
-                }`}
-              >
-                <Download size={24} />
-                Generate PDF
-              </button>
-            </div>
+      {previewQuestions.length > 0 && (
+        <GeneratorCard title="Question preview" className="mb-6">
+          <div className="grid" style={{ gridTemplateColumns: `repeat(${previewCols}, minmax(0, 1fr))` }}>
+            {previewQuestions.slice(0, previewCount).map((q, idx) => (
+              <PreviewQuestion key={idx} q={q} idx={idx} method={method} has3x3={selectedTypes.includes('3x3')} />
+            ))}
           </div>
-
-          {/* Preview Questions */}
-          {previewQuestions.length > 0 && (
-            <div className="bg-white rounded-xl shadow-card p-8 mb-8">
-              <h2 className="text-3xl font-bold text-center mb-6" style={{ color: '#000000' }}>
-                Question Preview
-              </h2>
-              <div
-                className="grid"
-                style={{ gridTemplateColumns: `repeat(${previewCols}, minmax(0, 1fr))` }}
-              >
-                {previewQuestions.slice(0, previewCount).map((q, idx) => (
-                  <PreviewQuestion key={idx} q={q} idx={idx} method={method} has3x3={selectedTypes.includes('3x3')} />
-                ))}
-              </div>
-              {previewQuestions.length > previewCount && (
-                <p className="text-center mt-6 text-gray-700 font-semibold text-lg">
-                  ...plus {previewQuestions.length - previewCount} more questions
-                </p>
-              )}
-            </div>
+          {previewQuestions.length > previewCount && (
+            <p className="mt-6 text-center font-semibold text-slate-600">
+              …plus {previewQuestions.length - previewCount} more questions
+            </p>
           )}
+        </GeneratorCard>
+      )}
 
-          {/* Info Box */}
-          <div className="bg-white rounded-xl shadow-card p-6">
-            <h3 className="text-xl font-bold mb-3" style={{ color: '#000000' }}>
-              How it works:
-            </h3>
-            <ul className="space-y-2 text-gray-700">
-              {[
-                'Select which question types you want to practise using the checkboxes above.',
-                'Single-digit factors are always 2–9 (never 1).',
-                'Choose a question structure: Blank leaves generous working space; Grid pre-draws a blank partial-products grid; Lattice pre-draws a blank diagonal lattice.',
-                'The working space is the same size regardless of structure — students can always use whichever approach they prefer.',
-                '3×3 questions get extra working space and use 3 columns × 4 rows, capped at 12 questions.',
-                'All other combinations fit 3 columns × 5 rows, capped at 15 questions.',
-                'Set the number of questions (9–15, or 9–12 with 3×3 selected).',
-                'Click "Generate Example" to preview your questions.',
-                'Click "Generate PDF" to produce a printable worksheet with an answer key on page 2.',
-              ].map((text, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <span className="font-bold" style={{ color: '#1e3a8a' }}>•</span>
-                  <span>{text}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-        </div>
-      </div>
-    </>
+      <GeneratorCard title="How it works">
+        <ul className="space-y-2 text-sm text-slate-600">
+          {infoLines.map((text, i) => (
+            <li key={i} className="flex items-start gap-2">
+              <span className="font-semibold text-indigo-600">•</span>
+              <span>{text}</span>
+            </li>
+          ))}
+        </ul>
+      </GeneratorCard>
+    </GeneratorPage>
   );
 }
-

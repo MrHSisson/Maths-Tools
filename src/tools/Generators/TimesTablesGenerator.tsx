@@ -1,5 +1,6 @@
 import { Fragment, useState, useEffect, useRef } from 'react';
-import { Download, Home, Eye, RefreshCw, ChevronDown } from 'lucide-react';
+import { Download, Eye, RefreshCw, ChevronDown } from 'lucide-react';
+import { GeneratorPage } from '../../shared/components/GeneratorChrome';
 import { shuffle, openPrintWindow } from "../../shared";
 
 const TOOL_CONFIG = {
@@ -362,16 +363,16 @@ export default function TimesTablesQuizGenerator() {
 
   // ── Reusable pill controls (matching the Maths Skills generator) ────────────
   const SectionLabel = ({ children }: { children: string }) => (
-    <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 text-center">{children}</p>
+    <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2 text-center">{children}</p>
   );
 
   const PillToggle = ({ label, active, onToggle }: { label: string; active: boolean; onToggle: () => void }) => (
     <button
       onClick={onToggle}
-      className={`px-4 py-1.5 rounded-lg text-sm font-semibold border-2 transition-all ${
+      className={`px-4 py-1.5 rounded-full text-sm font-semibold border transition-colors ${
         active
-          ? 'bg-blue-900 border-blue-900 text-white'
-          : 'bg-white border-gray-200 text-gray-500 hover:border-blue-300 hover:text-blue-900'
+          ? 'bg-indigo-600 border-indigo-600 text-white'
+          : 'bg-white border-slate-300 text-slate-600 hover:border-slate-400 hover:text-slate-900'
       }`}
     >
       {label}
@@ -384,11 +385,11 @@ export default function TimesTablesQuizGenerator() {
     <label className="flex items-center gap-3 cursor-pointer py-1">
       <div
         onClick={() => onChange(!checked)}
-        className={`w-12 h-6 rounded-full transition-colors relative flex-shrink-0 cursor-pointer ${checked ? 'bg-blue-900' : 'bg-gray-300'}`}
+        className={`w-12 h-6 rounded-full transition-colors relative flex-shrink-0 cursor-pointer ${checked ? 'bg-indigo-600' : 'bg-slate-300'}`}
       >
         <div className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform ${checked ? 'translate-x-7' : 'translate-x-1'}`} />
       </div>
-      <span className="text-sm font-semibold text-gray-700">{label}</span>
+      <span className="text-sm font-semibold text-slate-700">{label}</span>
     </label>
   );
 
@@ -482,29 +483,11 @@ export default function TimesTablesQuizGenerator() {
   const canGenerate = selectedTables.length > 0 && hasOperation && hasFormat;
 
   return (
-    <>
-      {/* Header */}
-      <div style={{ backgroundColor: '#1e3a8a' }}>
-        <div className="max-w-6xl mx-auto px-8 py-4 flex items-center justify-between">
-          <button onClick={() => window.location.href = '/'}
-            className="flex items-center gap-2 text-white hover:bg-blue-800 px-4 py-2 rounded-lg transition-colors">
-            <Home size={24} />
-            <span className="font-semibold text-lg">Home</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Main */}
-      <div className="min-h-screen p-8" style={{ backgroundColor: '#f8f9fb' }}>
-        <div className="max-w-3xl mx-auto">
-
-          <h1 className="text-3xl font-semibold tracking-tight text-center mb-2" style={{ color: "#0f172a" }}>
-            {TOOL_CONFIG.pageTitle}
-          </h1>
-          <p className="text-center text-gray-500 mb-6">Build a custom times tables worksheet, then export it to PDF</p>
+    <GeneratorPage title={TOOL_CONFIG.pageTitle} subtitle="Build a custom times tables worksheet, then export it to PDF">
+      <div>
 
           {/* Question setup — one centred, flowing row of option groups */}
-          <div className="bg-white rounded-2xl shadow-card p-6 mb-6">
+          <div className="bg-white rounded-2xl border border-slate-300 shadow-card p-6 mb-6">
             <div className="flex flex-wrap justify-center items-start gap-x-10 gap-y-5">
 
               {/* Operations */}
@@ -540,9 +523,9 @@ export default function TimesTablesQuizGenerator() {
                       value={pctInput}
                       onChange={e => setPctInput(e.target.value)}
                       onBlur={commitPctInput}
-                      className="w-14 px-2 py-1.5 border border-slate-200 rounded-lg text-sm font-bold text-gray-800 text-center focus:outline-none focus:border-blue-900"
+                      className="w-14 px-2 py-1.5 border border-slate-200 rounded-lg text-sm font-semibold text-slate-800 text-center focus:outline-none focus:border-indigo-600"
                     />
-                    <span className="text-xs font-bold text-gray-400 whitespace-nowrap">% missing</span>
+                    <span className="text-xs font-semibold text-slate-400 whitespace-nowrap">% missing</span>
                   </div>
                 </div>
               )}
@@ -553,21 +536,21 @@ export default function TimesTablesQuizGenerator() {
               <div className="relative" ref={optionsRef}>
                 <button
                   onClick={() => setOptionsOpen(o => !o)}
-                  className={`px-4 py-1.5 rounded-lg border-2 font-semibold text-sm transition-colors flex items-center gap-2 ${
+                  className={`px-4 py-1.5 rounded-lg border font-semibold text-sm transition-colors flex items-center gap-2 ${
                     optionsOpen
-                      ? 'bg-blue-900 border-blue-900 text-white'
-                      : 'bg-white border-gray-200 text-gray-500 hover:border-blue-300 hover:text-blue-900'
+                      ? 'bg-indigo-600 border-indigo-600 text-white'
+                      : 'bg-white border-slate-300 text-slate-600 hover:border-slate-400 hover:text-slate-900'
                   }`}
                 >
                   More options
                   <ChevronDown size={16} style={{ transition: 'transform 0.2s', transform: optionsOpen ? 'rotate(180deg)' : 'rotate(0)' }} />
                 </button>
                 {optionsOpen && (
-                  <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 bg-white rounded-xl shadow-card border border-gray-200 z-50 min-w-[22rem] p-5 flex flex-col gap-4">
+                  <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 bg-white rounded-xl shadow-card border border-slate-300 z-50 min-w-[22rem] p-5 flex flex-col gap-4">
 
                     {/* Exclude specific fact families — one header, four buttons */}
                     <div className="flex flex-col gap-2">
-                      <span className="text-sm font-bold text-gray-400 uppercase tracking-wider text-center">Exclude facts</span>
+                      <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider text-center">Exclude facts</span>
                       <div className="flex gap-2 justify-center flex-wrap">
                         {[1, 2, 5, 10].map(f => (
                           <PillToggle
@@ -606,27 +589,27 @@ export default function TimesTablesQuizGenerator() {
           </div>
 
           {/* Times tables */}
-          <div className="bg-white rounded-2xl shadow-card p-6 mb-6">
+          <div className="bg-white rounded-2xl border border-slate-300 shadow-card p-6 mb-6">
             <div className="flex items-center justify-center gap-3 mb-3">
               <SectionLabel>Times tables</SectionLabel>
               <div className="flex gap-2 mb-2">
-                <button onClick={selectAll} className="px-3 py-1 rounded-lg text-xs font-bold border border-slate-200 bg-white text-gray-500 hover:border-blue-300 hover:text-blue-900 transition-all">
+                <button onClick={selectAll} className="px-3 py-1 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-600 hover:border-slate-400 hover:text-slate-900 transition-all">
                   All
                 </button>
-                <button onClick={selectNone} className="px-3 py-1 rounded-lg text-xs font-bold border border-slate-200 bg-white text-gray-500 hover:border-blue-300 hover:text-blue-900 transition-all">
+                <button onClick={selectNone} className="px-3 py-1 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-600 hover:border-slate-400 hover:text-slate-900 transition-all">
                   None
                 </button>
               </div>
             </div>
-            <div className="grid grid-cols-10 gap-2">
+            <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">
               {Array.from({ length: 20 }, (_, i) => i + 1).map(table => (
                 <button
                   key={table}
                   onClick={() => toggleTable(table)}
-                  className={`py-2 rounded-lg font-bold text-sm border-2 transition-all ${
+                  className={`py-2 rounded-lg font-semibold text-sm border transition-all ${
                     selectedTables.includes(table)
-                      ? 'bg-blue-900 border-blue-900 text-white'
-                      : 'bg-white border-gray-200 text-gray-500 hover:border-blue-300 hover:text-blue-900'
+                      ? 'bg-indigo-600 border-indigo-600 text-white'
+                      : 'bg-white border-slate-300 text-slate-600 hover:border-slate-400 hover:text-slate-900'
                   }`}
                 >
                   {table}
@@ -636,25 +619,25 @@ export default function TimesTablesQuizGenerator() {
           </div>
 
           {/* Toolbar — layout + questions */}
-          <div className="bg-white rounded-2xl shadow-card mb-6 px-6 py-4 flex items-center gap-4 flex-wrap justify-center">
+          <div className="bg-white rounded-2xl border border-slate-300 shadow-card mb-6 px-6 py-4 flex items-center gap-4 flex-wrap justify-center">
             <div className="flex items-center gap-2">
-              <label className="text-xs font-bold text-gray-400 uppercase tracking-widest whitespace-nowrap">Layout</label>
+              <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider whitespace-nowrap">Layout</label>
               <div className="flex rounded-lg overflow-hidden border border-slate-200">
                 <button
                   onClick={() => setLayoutAndClamp('list')}
-                  className={`px-3 py-1.5 text-sm font-bold transition-all ${layoutMode === 'list' ? 'bg-blue-900 text-white' : 'bg-white text-gray-500 hover:text-blue-900'}`}
+                  className={`px-3 py-1.5 text-sm font-semibold transition-all ${layoutMode === 'list' ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 hover:text-slate-900'}`}
                 >No cells</button>
                 <button
                   onClick={() => setLayoutAndClamp('cells')}
-                  className={`px-3 py-1.5 text-sm font-bold transition-all border-l-2 border-gray-200 ${layoutMode === 'cells' ? 'bg-blue-900 text-white' : 'bg-white text-gray-500 hover:text-blue-900'}`}
+                  className={`px-3 py-1.5 text-sm font-semibold transition-all border-l border-slate-300 ${layoutMode === 'cells' ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 hover:text-slate-900'}`}
                 >Cells</button>
               </div>
             </div>
 
-            <div className="w-px self-stretch bg-gray-200 flex-shrink-0" />
+            <div className="w-px self-stretch bg-slate-200 flex-shrink-0" />
 
             <div className="flex items-center gap-2">
-              <label className="text-xs font-bold text-gray-400 uppercase tracking-widest whitespace-nowrap">Questions</label>
+              <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider whitespace-nowrap">Questions</label>
               <input
                 type="number"
                 min={21}
@@ -662,15 +645,15 @@ export default function TimesTablesQuizGenerator() {
                 value={qInput}
                 onChange={e => setQInput(e.target.value)}
                 onBlur={commitQInput}
-                className="w-16 px-2 py-1.5 border border-slate-200 rounded-lg text-sm font-bold text-gray-800 text-center focus:outline-none focus:border-blue-900"
+                className="w-16 px-2 py-1.5 border border-slate-200 rounded-lg text-sm font-semibold text-slate-800 text-center focus:outline-none focus:border-indigo-600"
               />
-              <span className="text-xs text-gray-400 font-semibold whitespace-nowrap">max {maxQ}</span>
+              <span className="text-xs text-slate-400 font-semibold whitespace-nowrap">max {maxQ}</span>
             </div>
           </div>
 
           {/* Error */}
           {error && (
-            <div className="mb-4 px-4 py-3 bg-red-50 border-2 border-red-400 rounded-xl text-red-700 font-semibold text-sm text-center">
+            <div className="mb-4 px-4 py-3 bg-red-50 border border-red-200 rounded-xl text-red-700 font-semibold text-sm text-center">
               {error}
             </div>
           )}
@@ -680,20 +663,20 @@ export default function TimesTablesQuizGenerator() {
             <button
               onClick={handleGeneratePreview}
               disabled={!canGenerate}
-              className={`flex-1 py-3.5 rounded-xl font-bold text-base flex items-center justify-center gap-2 transition-all ${
+              className={`flex-1 py-3.5 rounded-xl font-semibold text-base flex items-center justify-center gap-2 transition-all ${
                 !canGenerate
-                  ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                  : 'bg-white border-2 border-blue-900 text-blue-900 hover:bg-blue-50 shadow-sm'}`}
+                  ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                  : 'bg-white border border-slate-300 text-slate-700 hover:border-slate-400 hover:text-slate-900'}`}
             >
               <Eye size={20} /> Preview
             </button>
             <button
               onClick={handleGeneratePDF}
               disabled={!canGenerate}
-              className={`flex-1 py-3.5 rounded-xl font-bold text-base flex items-center justify-center gap-2 transition-all ${
+              className={`flex-1 py-3.5 rounded-xl font-semibold text-base flex items-center justify-center gap-2 transition-all ${
                 !canGenerate
-                  ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                  : 'bg-blue-900 text-white hover:bg-blue-800 shadow-card'}`}
+                  ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                  : 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-card'}`}
             >
               <Download size={20} /> Generate PDF
             </button>
@@ -701,29 +684,29 @@ export default function TimesTablesQuizGenerator() {
 
           {/* Preview */}
           {previewQuestions.length > 0 && (
-            <div className="bg-white rounded-2xl shadow-card p-6 mb-6">
+            <div className="bg-white rounded-2xl border border-slate-300 shadow-card p-6 mb-6">
               <div className="flex items-baseline justify-between mb-1">
-                <h2 className="text-lg font-bold" style={{ color: '#000000' }}>
+                <h2 className="text-lg font-semibold tracking-tight text-slate-900">
                   Preview — {previewQuestions.length} questions
                 </h2>
               </div>
-              <p className="text-sm text-gray-400 mb-4 font-semibold flex items-center gap-1">
+              <p className="text-sm text-slate-400 mb-4 font-semibold flex items-center gap-1">
                 Hover a question and click <RefreshCw size={13} className="inline" /> to swap it for a new one
               </p>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 {previewQuestions.map((q, idx) => (
                   <Fragment key={q.key}>
                     {separateSections && bothFormats && q.missing && idx > 0 && !previewQuestions[idx - 1].missing && (
-                      <div className="col-span-3 w-3/5 mx-auto border-b border-gray-300 my-1" />
+                      <div className="col-span-full w-3/5 mx-auto border-b border-slate-300 my-1" />
                     )}
-                    <div className="group relative p-3 bg-gray-50 rounded-lg border border-gray-100 hover:border-blue-200 transition-colors">
-                      <span className="text-sm font-semibold text-gray-800 pr-5 block">
+                    <div className="group relative p-3 bg-slate-50 rounded-lg border border-slate-100 hover:border-slate-300 transition-colors">
+                      <span className="text-sm font-semibold text-slate-800 pr-5 block">
                         {idx + 1}. {q.question}
                       </span>
                       <button
                         onClick={() => regenPreviewQuestion(idx)}
                         title="Refresh this question"
-                        className="absolute top-2 right-2 p-1 rounded text-gray-300 hover:text-blue-900 hover:bg-blue-50 opacity-0 group-hover:opacity-100 transition-all"
+                        className="absolute top-2 right-2 p-1 rounded text-slate-300 hover:text-indigo-700 hover:bg-indigo-50 sm:opacity-0 sm:group-hover:opacity-100 transition-all"
                       >
                         <RefreshCw size={13} />
                       </button>
@@ -735,9 +718,9 @@ export default function TimesTablesQuizGenerator() {
           )}
 
           {/* Info */}
-          <div className="bg-white rounded-2xl shadow-card p-6">
-            <h3 className="font-bold text-gray-900 mb-3">How it works</h3>
-            <ul className="space-y-1.5 text-sm text-gray-600">
+          <div className="bg-white rounded-2xl border border-slate-300 shadow-card p-6">
+            <h3 className="text-lg font-semibold tracking-tight text-slate-900 mb-3">How it works</h3>
+            <ul className="space-y-1.5 text-sm text-slate-600">
               {[
                 'Pick one or both operations (× and/or ÷), then choose your question format — Standard (answer at the end) or Missing Factor (gap in the middle), or both together.',
                 'With both formats on, set what percentage of questions are missing factor, and choose whether they are mixed in or grouped into a separate section below a divider line.',
@@ -747,16 +730,15 @@ export default function TimesTablesQuizGenerator() {
                 'Preview shows the full worksheet — hover any question and click the refresh icon to swap just that one. Generate PDF opens a printable worksheet with an answer key on the second page.',
               ].map((t, i) => (
                 <li key={i} className="flex items-start gap-2">
-                  <span className="text-blue-900 font-bold mt-0.5">·</span>
+                  <span className="text-indigo-600 font-semibold mt-0.5">·</span>
                   <span>{t}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-        </div>
       </div>
-    </>
+    </GeneratorPage>
   );
 }
 
