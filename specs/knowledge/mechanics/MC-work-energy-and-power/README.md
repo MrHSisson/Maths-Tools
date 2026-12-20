@@ -1,6 +1,8 @@
 # MC · Work, energy and power
 
-Codex pilot · 20 December 2026 · round 4 corrections ready for independent recheck. Merge, rollout and resource design remain on hold. Use the private page images for mathematics and diagrams. All 138 question entries now have a task summary and printed mark split. One supplied scheme is defective. The [review brief](review.md) records the remaining checks and the decision needed before rollout.
+Codex pilot · 20 December 2026 · Claude approved the extraction, abstraction and merge at a4ee2543 within the [reviewed scope](review.md). The rollout condition has been addressed. Use the private page images for mathematics and diagrams. All 138 question entries now have a task summary and printed mark split. One supplied scheme is defective. The [review brief](review.md) records the remaining checks and the decision needed before rollout.
+
+**Credit coverage.** Current C has tokens for 54/54 chains. Legacy L1 has 0/44 and L2 has 0/40. Those 84 legacy entries record allocations only. L2-24 relies on the question alone.
 
 | Need | Record |
 |---|---|

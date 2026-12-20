@@ -13,7 +13,7 @@ This tracks consolidation here. Existing tool and source progress lives in [sour
 | DG | — | — | — | — | — | — | — | — |
 | MA | — | — | — | — | — | — | — | — |
 | MB | — | — | — | — | — | — | — | — |
-| [MC](mechanics/MC-work-energy-and-power/README.md) | S | M | M | M | M | M | [267 exercises](mechanics/MC-work-energy-and-power/exercises.md), [138 mappings](mechanics/MC-work-energy-and-power/chains.md), one damaged scheme | pending |
+| [MC](mechanics/MC-work-energy-and-power/README.md) | S | M | M | M | M | M | [267 exercises](mechanics/MC-work-energy-and-power/exercises.md), [138 mappings](mechanics/MC-work-energy-and-power/chains.md), one damaged scheme. [Review limits](mechanics/MC-work-energy-and-power/review.md) | reviewed |
 | MD | — | — | — | — | — | — | — | — |
 | ME | — | — | — | — | — | — | — | — |
 | Pure (clause inventory pending) | — | — | — | — | — | — | — | — |

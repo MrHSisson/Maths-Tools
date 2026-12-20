@@ -102,4 +102,6 @@ H8 8.4 Q4 and Q6, PDF 23. Let s be downward travel and x₀ the signed initial d
 
 ### MC-Q29 · Bound on peak rope tension (MC4, MC6)
 
-**Printed conclusion unsupported under the standard model.** H8 8.4 Q9, PDF 24. Assume release from rest at the support, a light Hookean rope of natural length l and no losses. At maximum extension x > 0, Tx/2 = mg(l + x). A total length at most 4l gives x ≤ 3l, hence T = 2mg(1 + l/x) ≥ 8mg/3. For example x = l gives 4mg at total length 2l. Equality at the limit cannot establish the printed upper bound. Preserve the discrepancy and exclude that bound from accepted results.
+**Source defect only. Exclude from student tasks and accepted results.** H8 8.4 Q9, PDF 24. The release point is unspecified. Assume a light Hookean rope of natural length l, release from rest at the support and no losses. At maximum extension x > 0, peak tension T satisfies Tx/2 = mg(l + x). A total length at most 4l gives x ≤ 3l, hence T = 2mg(1 + l/x) ≥ 8mg/3. For example x = l gives 4mg at total length 2l. This refutes the printed upper bound.
+
+More generally, if the free fall before the rope first becomes taut is h ≥ 0, then T = 2mg(1 + h/x). For h ≥ l the same lower bound follows. At natural length h = 0 and T = 2mg. The lower bound therefore depends on the release geometry.

@@ -45,6 +45,13 @@ Corrected MC method assignments, examiner wording and chain checkpoints. Recorde
 Agent: Codex
 Notes: Build Log block "MC round four corrections (Codex)". Branch codex/knowledge-mc.
 
+## 2026-12-20 — MC independent re-audit
+
+Recorded Claude's scoped approval at a4ee2543. Moved pack counts out of the shared method, added image coverage fields and clarified the release assumption behind Q29. No merge or rollout.
+
+Agent: Codex
+Notes: Branch codex/knowledge-mc. Build Log block "MC independent re-audit (Codex)".
+
 ## 2026-12-20 — MC author review
 
 Added a private visual extraction check for 381 pages. Revised exercise and exam method links in specs/knowledge, expanded examiner observations and checked report coverage. The MC review record sets out the independent checks required before merge, rollout or resource design. Search text remains provisional.

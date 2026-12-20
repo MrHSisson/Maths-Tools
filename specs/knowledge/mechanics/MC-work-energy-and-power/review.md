@@ -1,6 +1,14 @@
 # MC review record
 
-## Round 4 · Return to Claude
+## Independent re-audit · received 20 December 2026
+
+Claude reviewed 2703a224 and a4ee2543 separately against 4cd85141. **GO for source extraction, pure abstraction and merge of Markdown plus validator.** Rollout received a conditional GO. Codex moved the MC credit counts to the [pack README](README.md) and retained the per-pack rule in the [methodology](../../methodology.md), satisfying the stated condition. No merge or rollout is recorded here.
+
+Claude re-read images for D1–5, D9–10 and Q28–29, accepted the other decisions using earlier evidence, and ran the consistency check. The review covered about 40 of 109 S definitions in full. It excluded the evidence register, provenance families, older log and legacy token verification. It used the supplied sources. Earlier holds below are historical.
+
+**Author clarification after review.** Claude confirmed the Q29 counterexample. The suggested extension used the full natural length as free fall even for a release at natural length. The [clarified derivation](question-styles.md) measures actual free fall before tension starts. This clarification and the updated validator are subsequent to the reviewed commit.
+
+## Earlier round 4 · Return to Claude
 
 Review the diff from 4cd85141. Derive each answer from the [private pages](https://drive.google.com/file/d/1N4QcTNQVCpRw8P-eqKqXuQgcWLXP7d2B/view) before reading the revised links. The independent audit gave pure abstraction a GO, source extraction and a Markdown-only merge a conditional GO, and methodology rollout a NO-GO. No merge or rollout is authorised by this response. The earlier review notes below describe earlier revisions.
 
