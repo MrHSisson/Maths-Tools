@@ -1,6 +1,5 @@
 import React from "react";
-import { Home, Download, Shuffle, SlidersHorizontal, ChevronDown } from "lucide-react";
-import { useLayoutMode } from "../layoutMode";
+import { Home, Download, Shuffle } from "lucide-react";
 import { PAGE_BG } from "../colors";
 
 /**
@@ -146,17 +145,15 @@ export function GeneratorError({ children }: { children: React.ReactNode }) {
 
 /**
  * The working layout for a PDF generator: the worksheet is the page, the options sit beside it.
- * Laptop: a sticky options panel on the left, the live worksheet on the right with Shuffle and
- * Download in its toolbar. Phone: options fold into one card above the worksheet and Shuffle /
- * Download live in a fixed bottom bar. The caller keeps the preview current as options change.
+ * A sticky options panel on the left, the live worksheet on the right with Shuffle and Download in
+ * its toolbar. Desktop and sideways tablet only: the generators are not offered on a phone. The
+ * caller keeps the preview current as options change.
  */
-export function GeneratorWorkspace({ title, subtitle, menu, controls, summary, previewLabel, canAct, error, onShuffle, onDownload, children }: {
+export function GeneratorWorkspace({ title, subtitle, menu, controls, previewLabel, canAct, error, onShuffle, onDownload, children }: {
   title: string;
   subtitle?: React.ReactNode;
   menu?: React.ReactNode;
   controls: React.ReactNode;
-  /** One line shown on the folded options card on a phone, for example "2-digit × 2-digit · Blank · 12 questions". */
-  summary: string;
   previewLabel: string;
   canAct: boolean;
   error?: string;
@@ -164,8 +161,6 @@ export function GeneratorWorkspace({ title, subtitle, menu, controls, summary, p
   onDownload: () => void;
   children: React.ReactNode;
 }) {
-  const { phone } = useLayoutMode();
-  const [open, setOpen] = React.useState(false);
   const actions = (
     <>
       <GeneratorButton variant="secondary" disabled={!canAct} onClick={onShuffle} icon={<Shuffle size={18} />}>Shuffle</GeneratorButton>
@@ -173,35 +168,6 @@ export function GeneratorWorkspace({ title, subtitle, menu, controls, summary, p
     </>
   );
   const errorNote = error ? <div className="mb-3"><GeneratorError>{error}</GeneratorError></div> : null;
-
-  if (phone) {
-    return (
-      <div className="min-h-screen px-4 pb-28 pt-5" style={{ backgroundColor: PAGE_BG }}>
-        <div className="mb-4 flex items-center gap-3">
-          <button onClick={() => { window.location.href = "/"; }} aria-label="Home" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-600 hover:bg-slate-200/70">
-            <Home size={18} />
-          </button>
-          <h1 className="min-w-0 flex-1 text-2xl font-semibold leading-tight tracking-tight text-slate-900">{title}</h1>
-          {menu}
-        </div>
-        <section className="mb-4 rounded-2xl border border-slate-300 bg-white shadow-card">
-          <button onClick={() => setOpen(o => !o)} aria-expanded={open} className="flex w-full items-center gap-3 px-4 py-3 text-left">
-            <SlidersHorizontal size={18} className="shrink-0 text-slate-500" />
-            <span className="min-w-0 flex-1">
-              <span className="block text-sm font-semibold text-slate-900">Options</span>
-              {!open && <span className="block truncate text-xs text-slate-500">{summary}</span>}
-            </span>
-            <ChevronDown size={18} className={`shrink-0 text-slate-400 transition-transform ${open ? "rotate-180" : ""}`} />
-          </button>
-          {open && <div className="border-t border-slate-200 px-4 py-4">{controls}</div>}
-        </section>
-        {errorNote}
-        <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">{previewLabel}</div>
-        <div className="overflow-hidden rounded-2xl border border-slate-300 bg-white p-3 shadow-card">{children}</div>
-        <div className="fixed inset-x-0 bottom-0 z-30 flex gap-3 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur [&>button]:flex-1">{actions}</div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen px-8 py-8" style={{ backgroundColor: PAGE_BG }}>

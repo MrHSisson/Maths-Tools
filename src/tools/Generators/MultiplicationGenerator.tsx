@@ -346,12 +346,9 @@ export default function MultiplicationGenerator() {
 
   const previewCols = 3;
 
-  const summary = `${selectedTypes.map(t => typeLabels[t]).join(', ') || 'No question types'} · ${method} · ${numQuestions} questions`;
-
   return (
     <GeneratorWorkspace
       title={TOOL_CONFIG.pageTitle}
-      summary={summary}
       previewLabel={`Worksheet preview · ${previewQuestions.length} questions`}
       canAct={!noSelection}
       error={error}

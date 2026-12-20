@@ -1,6 +1,5 @@
-import { useState } from 'react';
-import { Eye, Download } from 'lucide-react';
-import { GeneratorPage, GeneratorCard, GeneratorLabel, GeneratorCheck, GeneratorButton, GeneratorError } from '../../shared/components/GeneratorChrome';
+import { useState, useEffect } from 'react';
+import { GeneratorWorkspace, GeneratorSection, GeneratorCheck } from '../../shared/components/GeneratorChrome';
 import { openPrintWindow } from '../../shared';
 
 // NEGATIVE NUMBERS OPERATIONS
@@ -551,7 +550,7 @@ document.addEventListener("DOMContentLoaded", function() {
 export default function NegativeNumbersOperations() {
   // Per-operation combination state
   const [operationCombinations, setOperationCombinations] = useState<Record<OperationType, SignCombination[]>>({
-    addition: [],
+    addition: ['pos_pos', 'pos_neg', 'neg_pos', 'neg_neg'],
     subtraction: [],
     multiplication: [],
     division: [],
@@ -589,32 +588,15 @@ export default function NegativeNumbersOperations() {
     setError('');
   };
 
-  const handleGeneratePreview = (): void => {
-    const activeOperations = (Object.keys(operationCombinations) as OperationType[])
-      .filter(op => operationCombinations[op].length > 0);
-
-    if (activeOperations.length === 0) {
-      setError('Please select at least one operation and sign combination');
-      return;
-    }
-
-    if (!standardQuestions && !missingNumberQuestions) {
-      setError('Please select at least one question type (standard or missing number)');
-      return;
-    }
-
-    // Calculate percentage: both checked = 50%, only missing = 100%, only standard = 0%
+  // The worksheet preview is live: it redraws when the operations, the question styles or the count change; Shuffle draws a new set.
+  const shuffleQuestions = (): void => {
+    const hasOperation = (Object.keys(operationCombinations) as OperationType[]).some(op => operationCombinations[op].length > 0);
+    if (!hasOperation || (!standardQuestions && !missingNumberQuestions)) { setPreviewQuestions([]); return; }
+    // Both styles ticked = 50% missing number, only missing = 100%, only standard = 0%
     const missingPercent = standardQuestions && missingNumberQuestions ? 50 : missingNumberQuestions ? 100 : 0;
-    const questions = generateQuestions(operationCombinations, numQuestions, useBrackets, missingPercent);
-
-    if (questions.length === 0) {
-      setError('No questions could be generated with the current settings');
-      return;
-    }
-
-    setPreviewQuestions(questions);
-    setError('');
+    setPreviewQuestions(generateQuestions(operationCombinations, numQuestions, useBrackets, missingPercent));
   };
+  useEffect(shuffleQuestions, [operationCombinations, numQuestions, useBrackets, standardQuestions, missingNumberQuestions]); // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: redraw only when the question set changes, not on every render
 
   const handleGeneratePDF = (): void => {
     const activeOperations = (Object.keys(operationCombinations) as OperationType[])
@@ -642,7 +624,7 @@ export default function NegativeNumbersOperations() {
     setError('');
   };
 
-  const noOperation = (Object.keys(operationCombinations) as OperationType[]).every(op => operationCombinations[op].length === 0);
+  const noOperation = (Object.keys(operationCombinations) as OperationType[]).every(op => operationCombinations[op].length === 0) || (!standardQuestions && !missingNumberQuestions);
   const opBlocks: { op: OperationType; title: string; sym: string }[] = [
     { op: 'addition', title: 'Addition (+)', sym: '+' },
     { op: 'subtraction', title: 'Subtraction (−)', sym: '−' },
@@ -654,30 +636,22 @@ export default function NegativeNumbersOperations() {
     const word = (x: string) => (x === 'pos' ? 'Positive' : 'Negative');
     return `${word(a)} ${sym} ${word(b)}`;
   };
-  const infoLines = [
-    'Select which operations you want to practice',
-    'Uncheck specific sign combinations if you want to focus on particular cases',
-    'Addition and Subtraction use numbers from −25 to 25',
-    'Multiplication and Division tests up to 12×12',
-    'All division questions use integer results to keep focus on sign rules',
-    'Missing number questions put the unknown in different positions',
-    'Set the number of questions (15-45)',
-    'Click "Generate example" to see your style of questions',
-    'Click "Generate PDF" to generate your worksheet in a new tab',
-  ];
-
   return (
-    <GeneratorPage title={TOOL_CONFIG.pageTitle} width="max-w-5xl">
-      <GeneratorCard title="Customisation options" className="mb-6">
-        <div className="mx-auto mb-6 grid max-w-2xl grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
+    <GeneratorWorkspace
+      title={TOOL_CONFIG.pageTitle}
+      previewLabel={`Worksheet preview · ${previewQuestions.length} questions`}
+      canAct={!noOperation}
+      error={error}
+      onShuffle={shuffleQuestions}
+      onDownload={handleGeneratePDF}
+      controls={
+        <>
           {opBlocks.map(({ op, title, sym }) => (
-            <div key={op}>
-              <div className="mb-3">
-                <GeneratorCheck checked={isOperationFullySelected(op)} onChange={() => toggleOperation(op)}>
-                  <span className="text-lg">{title}</span>
-                </GeneratorCheck>
+            <GeneratorSection key={op} label={title}>
+              <div className="mb-2">
+                <GeneratorCheck checked={isOperationFullySelected(op)} onChange={() => toggleOperation(op)}>All combinations</GeneratorCheck>
               </div>
-              <div className="flex flex-col gap-2 pl-7 text-sm text-slate-700">
+              <div className="flex flex-col gap-1.5 pl-7 text-sm text-slate-700">
                 {(['pos_pos', 'pos_neg', 'neg_pos', 'neg_neg'] as SignCombination[]).map(combo => (
                   <label key={combo} className="flex cursor-pointer items-center gap-2">
                     <input
@@ -690,87 +664,53 @@ export default function NegativeNumbersOperations() {
                   </label>
                 ))}
               </div>
+            </GeneratorSection>
+          ))}
+          <GeneratorSection label="Question style">
+            <div className="flex flex-col gap-2.5">
+              <GeneratorCheck checked={useBrackets} onChange={() => setUseBrackets(!useBrackets)}>Use brackets for negative numbers</GeneratorCheck>
+              <GeneratorCheck checked={standardQuestions} onChange={() => setStandardQuestions(!standardQuestions)} hint="e.g. 2 + 3 = ___">Standard questions</GeneratorCheck>
+              <GeneratorCheck checked={missingNumberQuestions} onChange={() => setMissingNumberQuestions(!missingNumberQuestions)} hint="e.g. 2 + __ = 5">Missing number questions</GeneratorCheck>
+            </div>
+          </GeneratorSection>
+          <GeneratorSection label="Questions">
+            <div className="flex items-center gap-3">
+              <input
+                aria-label="Number of questions, 15 to 45"
+                type="number"
+                min="15"
+                max="45"
+                value={numQuestions}
+                onChange={(e) => {
+                  const val = parseInt(e.target.value) || 15;
+                  if (val >= 15 && val <= 45) {
+                    setNumQuestions(val);
+                    setError('');
+                  } else {
+                    setError('Please enter a number between 15 and 45');
+                  }
+                }}
+                className="w-20 rounded-lg border border-slate-300 px-3 py-1.5 text-center text-base focus:border-indigo-600 focus:outline-none"
+              />
+              <span className="text-sm text-slate-500">15–45</span>
+            </div>
+          </GeneratorSection>
+        </>
+      }
+    >
+      {previewQuestions.length === 0 ? (
+        <p className="py-16 text-center text-slate-500">Choose an operation and a question style to see your worksheet.</p>
+      ) : (
+        <div className="grid grid-cols-3 gap-x-6 gap-y-1">
+          {previewQuestions.map((q, idx) => (
+            <div key={idx} className="p-2">
+              <span className="text-lg font-semibold text-slate-900">
+                {idx + 1}. {q.question.includes('__') ? q.question : `${q.question} = ___`}
+              </span>
             </div>
           ))}
         </div>
-
-        <div className="mb-6 border-t border-slate-200 pt-6">
-          <GeneratorLabel>Question style</GeneratorLabel>
-          <div className="mx-auto flex max-w-md flex-col gap-3">
-            <GeneratorCheck checked={useBrackets} onChange={() => setUseBrackets(!useBrackets)}>
-              Use brackets for negative numbers
-            </GeneratorCheck>
-            <GeneratorCheck checked={standardQuestions} onChange={() => setStandardQuestions(!standardQuestions)}>
-              Standard questions (e.g., 2 + 3 = ___)
-            </GeneratorCheck>
-            <GeneratorCheck checked={missingNumberQuestions} onChange={() => setMissingNumberQuestions(!missingNumberQuestions)}>
-              Missing number questions (e.g., 2 + __ = 5)
-            </GeneratorCheck>
-          </div>
-        </div>
-
-        <div className="mb-6 flex items-center justify-center gap-3 border-t border-slate-200 pt-6">
-          <label htmlFor="neg-count" className="font-semibold text-slate-800">Questions (15–45)</label>
-          <input
-            id="neg-count"
-            type="number"
-            min="15"
-            max="45"
-            value={numQuestions}
-            onChange={(e) => {
-              const val = parseInt(e.target.value) || 15;
-              if (val >= 15 && val <= 45) {
-                setNumQuestions(val);
-                setError('');
-              } else {
-                setError('Please enter a number between 15 and 45');
-              }
-            }}
-            className="w-20 rounded-lg border border-slate-300 px-3 py-1.5 text-center text-base focus:border-indigo-600 focus:outline-none"
-          />
-        </div>
-
-        {error && <div className="mb-4 flex justify-center"><GeneratorError>{error}</GeneratorError></div>}
-
-        <div className="flex flex-wrap justify-center gap-3">
-          <GeneratorButton variant="secondary" disabled={noOperation} onClick={handleGeneratePreview} icon={<Eye size={20} />}>
-            Generate example
-          </GeneratorButton>
-          <GeneratorButton disabled={noOperation} onClick={handleGeneratePDF} icon={<Download size={20} />}>
-            Generate PDF
-          </GeneratorButton>
-        </div>
-      </GeneratorCard>
-
-      {previewQuestions.length > 0 && (
-        <GeneratorCard title="Question preview" className="mb-6">
-          <div className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-3">
-            {previewQuestions.slice(0, 12).map((q, idx) => (
-              <div key={idx} className="p-2">
-                <span className="text-lg font-semibold text-slate-900">
-                  {idx + 1}. {q.question.includes('__') ? q.question : `${q.question} = ___`}
-                </span>
-              </div>
-            ))}
-          </div>
-          {previewQuestions.length > 12 && (
-            <p className="mt-6 text-center font-semibold text-slate-600">
-              …plus {previewQuestions.length - 12} more questions
-            </p>
-          )}
-        </GeneratorCard>
       )}
-
-      <GeneratorCard title="How it works">
-        <ul className="space-y-2 text-sm text-slate-600">
-          {infoLines.map((text, i) => (
-            <li key={i} className="flex items-start gap-2">
-              <span className="font-semibold text-indigo-600">•</span>
-              <span>{text}</span>
-            </li>
-          ))}
-        </ul>
-      </GeneratorCard>
-    </GeneratorPage>
+    </GeneratorWorkspace>
   );
 }
