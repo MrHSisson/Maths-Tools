@@ -76,28 +76,14 @@ When naming a specific control, say e.g. *"the `coeffs` multi-select"* or *"the
 | **Step title** | The prose label on a titled step ("Substitute into the quadratic formula"). | the `label` of an `mStep` |
 | **Fragment** | A piece of a **single** step's line that reveals one at a time (live modelling). Fragments join into one line everywhere except stepped mode. | `string[]` passed to `step`/`mStep` |
 | **Live modelling** | Revealing fragments one press at a time, as a teacher writes on a board. | the stepped Worked Example |
-| **Technique** | A reusable block that emits titled + fragmented steps for **one recurring move** (e.g. the quadratic formula). Authored once, reused across tools. | `src/shared/techniques/` |
+| **Technique** | The one agreed way a recurring move (e.g. the quadratic formula) is explained: step labels and order. Written in the guide; each tool writes its steps to match. | `docs/design/TECHNIQUES_GUIDE.md` |
 | **Grain** | A technique's level of detail: **brief** (assume the move, one line) · **standard** (default worked-example grain) · **full** (every micro-step — the fundamental teaching pattern). | `Grain` = `brief\|standard\|full` |
 | **Workings builder** | The fluent authoring helper a tool uses to assemble its working from bespoke steps + technique blocks. | `workings()` |
 
 > To name a technique's output precisely: *"the **full grain** of `quadraticFormulaSteps`"*
 > or *"the **standard grain** of the expand-brackets technique."*
 
-Browse them all at **`/techniques`** (dev mode).
-
----
-
-## 5. Skills — the drill-down teaching
-
-| Term | Means | In code |
-|---|---|---|
-| **Skill** | A short, self-contained **slide sequence** teaching one prerequisite (e.g. *Lowest Common Multiple*), with visuals. | `SkillDef` in `src/shared/skills/` |
-| **Skill link** | A `[[skill-id\|term]]` marker in a step title that drills down into a skill. | `SKILL_MARKER_RE` |
-| **Skill variant / method** | Two ways to teach the same skill (LCM *from times tables* vs *from prime factors*) — separate skills, shared title, a `method` label. | `method` on `SkillDef` |
-
-**Skill vs Technique:** a *skill* teaches with **slides + visuals** (the drill-down); a
-*technique* narrates with **working steps**. A technique's **full grain** is the text
-spine of the matching skill. Browse skills at **`/skills`** (Developing-tools mode).
+The guide is in the Project plan (Techniques).
 
 ---
 
@@ -239,7 +225,7 @@ The Studio (`src/shared/studio/`) is the one design for Decision and Mechanics t
 |---|---|---|
 | **Developing-tools mode** (a.k.a. **dev mode**) | The global switch that reveals unfinished work. | `useDevMode()`, `mt-dev-mode` |
 | **Dev-gated / DEV-badged** | A tool that only shows in dev mode (**not live**). | `enabled: false` in the registry |
-| **Page** | A route that is not a tool (the Tools dashboard, technique previews): no state, no card. | `PAGES` in `src/registry.ts` |
+| **Page** | A route that is not a tool (the Tools dashboard, the Studio pages): no state, no card. | `PAGES` in `src/registry.ts` |
 | **State** (on the Tools dashboard) | **Live** or **Not live** (`enabled: false`), read from the registry. A tool's separate **Plan status** (idea → shelved) is a note written by hand. | `availabilityOf` in `src/admin/facts.ts` |
 
 ---

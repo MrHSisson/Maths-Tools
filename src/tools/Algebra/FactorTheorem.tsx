@@ -1,4 +1,4 @@
-import {
+import { withoutRepeatedAnswer,
   ToolShell,
   type ToolConfig, type QOSnapshot, type DifficultyLevel, type AnyQuestion, type WorkingStep, type ToolMultiSelect,
   randInt, pick, mStep, pickActive, bandFromTable, largestNumber, ldStep, longDivisionStepRenderer,
@@ -816,13 +816,14 @@ const generateQuestion = (
 // Exposed for the generator smoke-test suite (src/tests/generators.test.ts).
 applyAbout(TOOL_CONFIG, ABOUT);
 
-export const __test = { TOOL_CONFIG, generateQuestion };
+const generateClean = withoutRepeatedAnswer(generateQuestion);
+export const __test = { TOOL_CONFIG, generateQuestion: generateClean };
 
 export default function App() {
   return (
     <ToolShell
       config={TOOL_CONFIG}
-      generateQuestion={generateQuestion}
+      generateQuestion={generateClean}
       reformatQuestion={reformatQuestion}
       stepRenderer={longDivisionStepRenderer}
       defaults={{ numQuestions: 6, numColumns: 2, collapseWorkingByDefault: true }}

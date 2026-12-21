@@ -1,4 +1,4 @@
-import {
+import { withoutRepeatedAnswer,
   ToolShell, handleDiagramPrint,
   type ToolConfig, type DifficultyLevel, type AnyQuestion,
   type WorkingStep, type QOSnapshot,
@@ -624,7 +624,7 @@ const questionRenderer = (
 // _aspect of 1 applies with no per-question override needed.
 
 // Two-view Worked Example: the diagram moves into the picture slot beside the steps (see src/shared/diagramSplit.tsx).
-const splitGenerate = withDiagramSteps(generateQuestion);
+const splitGenerate = withDiagramSteps(withoutRepeatedAnswer(generateQuestion));
 const splitGenerateUnique = withDiagramSteps(generateUniqueQ);
 const splitQuestion = diagramSplitQuestion(questionRenderer, { promptInDiagram: true });
 const splitVisual = diagramStepVisual(questionRenderer);
@@ -647,4 +647,5 @@ export default function App() {
 
 applyAbout(TOOL_CONFIG, ABOUT);
 
-export const __test = { TOOL_CONFIG, generateQuestion };
+const generateClean = withoutRepeatedAnswer(generateQuestion);
+export const __test = { TOOL_CONFIG, generateQuestion: generateClean };

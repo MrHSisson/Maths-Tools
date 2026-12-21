@@ -31,12 +31,52 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-21 — Working sweep, second pass
+
+Agent: Claude Code
+Notes: Simultaneous equations now label every move (eliminate, divide both sides, substitute, solve) and no longer print a "solve" step that repeats the elimination line; the worded form uses the same steps. Iterations labels each line (write the equation, rearrange, write the iteration formula, start with the first value). Collecting Like Terms drops the "cannot be collected" notes for single terms. Angles in Quadrilaterals groups its text into a rule label plus phased equation lines. Equations of Lines no longer writes "+ -3". Best Buys writes discounts as "price after 10% off". The ratio table says "18 to 63 is not a whole-number step, so go via 9" in one line. Fractions add/subtract drops the "Same denominator —" prefix. Surds expand now shows each product as a multiplication before the answer line. Basic Angle Facts uses the same labelled, phased angle working as Angles in Quadrilaterals. Fractions of Amounts (Finding Amounts, levels 1 and 2) now has a bar model in the worked example: the bar is cut into the denominator, then the numerator boxes are shaded.
+
+## 2026-12-21 — Working sweep, first pass
+
+Agent: Claude Code
+Notes: Brought working steps into line with the Techniques guide. Solving Linear Equations now explains every form the same way (expand, then "Subtract / Add … from both sides" showing the equation after each, then "Divide both sides by …"; the old "Reduce x's / Isolate constant" wording and the divide-by-1 step are gone). Completing the Square now halves the coefficient, writes (x + h)² − h², multiplies the bracket by a where needed, and adds the constants (the old "Expand the square brackets" step was mislabelled and never reached the final form). Expanding Brackets, Fractions of Amounts, Percentages and the fraction tools use the guide's labels ("Divide top and bottom by …", "Divide by the denominator", "Find the multiplier").
+
+## 2026-12-21 — Workbench rebuilt, Studio pages and tags removed from the Workshop
+
+Agent: Claude Code
+Notes: The Studio pages are now simply the New design of each tool, so they no longer sit in the Workshop strand or on the Workbench (their routes still work, held in the registry's PAGES). The "Studio" tag is gone from the Decision and Mechanics landing cards. The Workbench is rebuilt as one consistent page: every Workshop page as a card, grouped into Labs, Libraries and Guides, one column on a phone and two on a laptop. Studio Lab is now Exam Question Lab and the Studio layout guide is the Layout Guide.
+
+## 2026-12-21 — Technique Library stripped, answers never printed twice
+
+Agent: Claude Code
+Notes: The Technique Library page, its eleven preview pages and the technique spec template are removed. The Techniques guide (`docs/design/TECHNIQUES_GUIDE.md`) is now the one place a move's wording lives, and it can be read in the Project plan under Techniques. Separately, a closing step that only restates the result the step before it reached ("Answer:", "Write the final answer:", "The solutions are:") is dropped: Data Units, File Sizes, Standard Form (multiply and divide, add and subtract), Surds, Collecting Like Terms, Circle Properties, Solving Trig Equations and Factor Theorem were doing it. A new check in the generator tests fails any tool that does it again.
+
+## 2026-12-21 — Techniques guide
+
+Agent: Claude Code
+Notes: New `docs/design/TECHNIQUES_GUIDE.md`: one table of how each move (factorising, quadratic formula, solving, simplifying, sharing in a ratio and so on) is explained: same step labels, same order, every time. There is nothing to wire up. The worked-solutions playbook now points to it and carries a one-row-per-tool rollout list that pairs the working rewrite with the developing picture for that tool.
+
+## 2026-12-21 — Every tool opens on a Topics page
+
+Agent: Claude Code
+Notes: On the laptop layout a tool with only one sub-tool now opens on the Topics page too (one card, with its (i)), and has the same "‹ Topics" way back as tools with several. Links that name a mode, tool or level still go straight in. The phone start screens are unchanged.
+
+## 2026-12-21 — Shared technique builders retired
+
+Agent: Claude Code
+Notes: NonLinearSimEq, AnglesInTriangles and Surds now write their own working to the Techniques guide (nonLinearWorking.ts, a local solve helper, surdWorking.ts). `src/shared/techniques/` is deleted. NonLinearSimEq always uses the new chain (no dev-mode gate).
+
 ## 2026-12-21 — "View as" removed from the landing menu
 
 The landing page menu no longer has **View as** (Auto | Mobile | Desktop): the layout always follows the screen. The override in `src/shared/layoutMode.ts` is now always automatic, so a device that had saved a Mobile or Desktop choice goes back to automatic instead of being stuck with it. To check the other size, use a real viewport (headless browser or the browser's device mode). `CLAUDE.md`, `docs/FEATURES.md`, `docs/playbooks/viewports.md` and `docs/HOW_A_TOOL_IS_BUILT.md` are updated.
 
 Agent: Claude Code
 Notes: Planner Handoff block "standalone Generators restyle".
+
+## 2026-12-21 — Skill Library removed
+
+Agent: Claude Code
+Notes: The Skill Library (`/skills`, the `src/shared/skills` folder, the drill-down overlay, the `[[skill-id|term]]` markers and their tests) is deleted. It was not going to be built in that form. The three tools that carried an LCM marker (Fractions Add and Subtract, Simultaneous Equations, Ratio Manipulation) now show the plain word. The docs that described it (CLAUDE.md, back bench, reference files) are updated.
 
 ## 2026-12-21 — Phone landing page: no Generators, no Classroom, a two-part subject switch
 
@@ -46,6 +86,11 @@ Also brings in Codex's refreshed Maths Tools icon (branch `codex/maths-app-icon`
 
 Agent: Claude Code
 Notes: Planner Handoff block "standalone Generators restyle".
+
+## 2026-12-21 — Angles in Parallel Lines working shows the sum
+
+Agent: Claude Code
+Notes: The working was one line of prose with the answer ("Angles on a straight line add up to 180°, x = 111°"). Each step now names the rule and then does the arithmetic, e.g. "Angles on a straight line add up to 180°: x = 180° − 69° = 111°", and the chained levels show the first angle feeding the second.
 
 ## 2026-12-21 — One page colour everywhere
 

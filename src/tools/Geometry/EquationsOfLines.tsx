@@ -199,31 +199,32 @@ const TOOL_CONFIG: ToolConfig = {
 // ── Missing question generator ────────────────────────────────────────────────
 const buildMissingWorking = (mv: MissingVar, m: Rat, c: Rat, x: Rat, y: Rat): WorkingStep[] => {
   const mL = ratLatex(m), cL = ratLatex(c), xL = ratLatex(x), yL = ratLatex(y);
+  const plus = (v: string) => (v.startsWith("-") ? `- ${v.slice(1)}` : `+ ${v}`);
   const mx = ratMul(m, x); const mxL = ratLatex(mx);
   switch (mv) {
     case "y": return [
-      mStep("Substitute into y = mx + c", `y = ${mL} \\times ${xL} + ${cL}`),
-      mStep("Simplify", `y = ${mxL} + ${cL} = ${yL}`),
+      mStep("Substitute into y = mx + c:", `y = ${mL} \\times ${xL} ${plus(cL)}`),
+      mStep("Simplify:", `y = ${mxL} ${plus(cL)} = ${yL}`),
     ];
     case "x": {
       const ymc = ratSub(y, c);
       return [
-        mStep("Substitute known values", `${yL} = ${mL} \\times x + ${cL}`),
-        mStep("Rearrange", `${ratLatex(ymc)} = ${mL} \\times x`),
-        mStep("Solve for x", `x = \\dfrac{${ratLatex(ymc)}}{${mL}} = ${xL}`),
+        mStep("Substitute known values:", `${yL} = ${mL} \\times x ${plus(cL)}`),
+        mStep("Rearrange:", `${ratLatex(ymc)} = ${mL} \\times x`),
+        mStep("Solve for x:", `x = \\dfrac{${ratLatex(ymc)}}{${mL}} = ${xL}`),
       ];
     }
     case "m": {
       const ymc = ratSub(y, c);
       return [
-        mStep("Substitute known values", `${yL} = m \\times ${xL} + ${cL}`),
-        mStep("Rearrange", `${ratLatex(ymc)} = m \\times ${xL}`),
-        mStep("Solve for m", `m = \\dfrac{${ratLatex(ymc)}}{${xL}} = ${mL}`),
+        mStep("Substitute known values:", `${yL} = m \\times ${xL} ${plus(cL)}`),
+        mStep("Rearrange:", `${ratLatex(ymc)} = m \\times ${xL}`),
+        mStep("Solve for m:", `m = \\dfrac{${ratLatex(ymc)}}{${xL}} = ${mL}`),
       ];
     }
     case "c": return [
-      mStep("Substitute known values", `${yL} = ${mL} \\times ${xL} + c`),
-      mStep("Solve for c", `c = ${yL} - ${mxL} = ${cL}`),
+      mStep("Substitute known values:", `${yL} = ${mL} \\times ${xL} + c`),
+      mStep("Solve for c:", `c = ${yL} - ${mxL} = ${cL}`),
     ];
   }
 };

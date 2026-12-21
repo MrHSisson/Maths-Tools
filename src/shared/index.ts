@@ -41,8 +41,6 @@ export { sigSeq, roundSeq, sceneMaxStep } from "./TeachingDeck";
 export { classifySf, sfCounts, roundToSf, type SfKind, type SfCell } from "./sigFigs";
 export { SfBoxRow, sfDecorFor, SF_UNDERLINE, type SfDecor, type SfTone } from "./components/SfBoxRow";
 
-export { SKILLS, getSkill, SkillLabel, SkillOverlay } from "./skills";
-export type { SkillDef } from "./skills";
 
 export { WorksheetBuilder } from "./WorksheetBuilder";
 export type { WorksheetBuilderProps } from "./WorksheetBuilder";
@@ -55,7 +53,7 @@ export type { PrintContext } from "./printDiagram";
 export { LV_COLORS, LV_LABELS, LV_HEADER_COLORS, getQuestionBg, getStepBg } from "./colors";
 
 export { gcd, lcm, gcdAll, shuffle, formatNumber, texNumber } from "./math";
-export { randInt, pick, fracStr, mStr, pickActive, normalizeMultiSelect, resolveMultiSelectValues, unmetRequires, maskUnmetOptions, step, tStep, mStep, fmt, ansEq, makeUniqueQ, stripSkillMarkers, SKILL_MARKER_RE, splitAnswerStep, sortByDifficulty, spreadByBand, buildQuotaOverrides } from "./helpers";
+export { dropRepeatedAnswer, withoutRepeatedAnswer, randInt, pick, fracStr, mStr, pickActive, normalizeMultiSelect, resolveMultiSelectValues, unmetRequires, maskUnmetOptions, step, tStep, mStep, fmt, ansEq, makeUniqueQ, splitAnswerStep, sortByDifficulty, spreadByBand, buildQuotaOverrides } from "./helpers";
 
 // Ratio table — core representation for proportional scaling (speed/distance/
 // time, currency conversion, recipe scaling…). See src/shared/ratioTable.ts.
@@ -96,17 +94,7 @@ export {
 } from "./surds";
 export type { SurdTerm, SurdFraction } from "./surds";
 
-// Techniques — reusable pedagogical working-step sequences (see src/shared/techniques).
-export {
-  workings, quadraticFormulaSteps, solveLinearEquationSteps, solveFactorsSteps,
-  substituteBackSteps, makeSubjectSteps, solveLinearlySteps,
-  simplifySurdSteps, collectLikeSurdsSteps, expandSurdBracketsSteps, rationaliseDenominatorSteps,
-} from "./techniques";
-export type { Workings, Grain } from "./techniques";
 
-// Technique preview pages — a lean, purpose-built page (not the full ToolShell
-// chrome) around the real WorkedExampleSteps viewer.
-export { TechniquePreviewPage, type TechniquePreviewPageDef } from "./components/TechniquePreviewPage";
 
 export { MathRenderer, InlineMath } from "./components/MathRenderer";
 export { QuestionDisplay, AnswerDisplay } from "./components/QuestionDisplay";

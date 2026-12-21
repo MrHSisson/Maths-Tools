@@ -161,17 +161,6 @@ export const maskUnmetOptions = (
   return out;
 };
 
-// ── Skill-link markers ────────────────────────────────────────────────────────
-// A prose label may mark a term as a drill-down into the skill library:
-//   mStep("Find the common denominator — the [[lcm|LCM]] of 11 and 13:", "143")
-// In the dev-gated Worked Example the marked term renders underlined and opens
-// the skill's slides in an overlay; everywhere else only the term shows.
-
-export const SKILL_MARKER_RE = /\[\[([a-z0-9-]+)\|([^\]]+)\]\]/g;
-
-// Replaces every [[skill-id|term]] marker with its bare term.
-export const stripSkillMarkers = (s: string): string => s.replace(SKILL_MARKER_RE, "$2");
-
 // step()/mStep() accept the latex as a string[] of ordered fragments — the line
 // then reveals one fragment per press in the dev-gated step-by-step Worked
 // Example ("live modelling": the line is written in the order a teacher would
@@ -186,20 +175,18 @@ export const step = (latex: string | string[], plain?: string) => {
   return { type: "step", latex: j.latex, plain: plain ?? j.latex, ...(j.frags ? { frags: j.frags } : {}) };
 };
 
-// Plain text step — use ONLY for genuinely numberless prose. May contain
-// [[skill-id|term]] markers; they are stripped from the latex fallback.
+// Plain text step — use ONLY for genuinely numberless prose.
 // LaTeX specials (% # & _) are escaped in the latex fallback — a bare % would
 // otherwise start a KaTeX comment and fail the smoke tests' render check.
 export const tStep = (text: string) =>
-  ({ type: "tStep", latex: `\\text{${stripSkillMarkers(text).replace(/([%#&_])/g, "\\$1")}}`, plain: text });
+  ({ type: "tStep", latex: `\\text{${text.replace(/([%#&_])/g, "\\$1")}}`, plain: text });
 
-// Prose label + KaTeX on the right. The label may contain [[skill-id|term]]
-// markers; `plain` gets the stripped label so markers never leak into text output.
+// Prose label + KaTeX on the right. 
 export const mStep = (label: string, latex: string | string[], unit?: string) => {
   const j = joinFrags(latex);
   return {
     type: "mStep", latex: j.latex,
-    plain: `${stripSkillMarkers(label)} ${j.latex}${unit ? " " + unit : ""}`,
+    plain: `${label} ${j.latex}${unit ? " " + unit : ""}`,
     label, unit,
     ...(j.frags ? { frags: j.frags } : {}),
   };
@@ -272,6 +259,28 @@ export const makeUniqueQ = <Q extends { key: string }, L extends string = string
  * of its own, the answer — labelled "Answer:" — (`x = 34°`), built from the chain's own left-hand side. In the worked example the answer
  * step is the green, prominent one. Anything that doesn't fit that shape is returned unchanged.
  */
+// The last thing a step states: its text after the final "=" (or ⇒ / ≈), with spacing, brackets and sizing commands ignored.
+const lastValue = (latex: string | undefined): string =>
+  (latex ?? "").replace(/\\(left|right|,|;|!|quad|qquad)/g, "").replace(/\\[dt]frac/g, "\\frac").replace(/\^\{?\\circ\}?/g, "").replace(/\{,\}/g, "")
+    .replace(/[\s{}$]/g, "").split(/=|\\Rightarrow|\\rightarrow|\\approx/).pop() ?? "";
+
+/**
+ * Never print an answer twice. A closing step that only restates the result the step before it already reached
+ * ("Answer:", "Write the final answer:", "The solutions are:") is dropped; the shell shows the answer itself.
+ * Steps that add something (a unit, a rounding, a conclusion in words) are kept: only an identical final value is dropped.
+ */
+export const dropRepeatedAnswer = (steps: WorkingStep[]): WorkingStep[] => {
+  const n = steps.length, last = steps[n - 1], prev = steps[n - 2];
+  if (n < 2 || !/^(answer|write the (final answer|collected expression)|the solutions are)\b/i.test(last.label ?? "")) return steps;
+  const a = lastValue(prev.latex), b = lastValue(last.latex);
+  return a && a === b ? steps.slice(0, -1) : steps;
+};
+
+/** Wrap a tool's `generateQuestion` so no question closes by printing its answer twice (see `dropRepeatedAnswer`). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const withoutRepeatedAnswer = <F extends (...a: any[]) => any>(gen: F): F =>
+  ((...a: Parameters<F>) => { const q = gen(...a); return q?.working ? { ...q, working: dropRepeatedAnswer(q.working) } : q; }) as F;
+
 export const splitAnswerStep = (steps: WorkingStep[]): WorkingStep[] => {
   const last = steps[steps.length - 1];
   const f = last?.frags;

@@ -2,7 +2,7 @@ import {
   ToolShell,
   type ToolConfig, type ToolVariable, type DifficultyLevel, type AnyQuestion, type ToolMultiSelect, type WorkingStep,
   type FsRecipeDef, type FsVisual,
-  mStep, randInt, pick, bandFromTable, fmtT, unitName,
+  mStep, dropRepeatedAnswer, randInt, pick, bandFromTable, fmtT, unitName,
   recipeAt, fsStep, fileSizeStepVisual, FileSizeVisual,
   extras,
 } from "../../shared";
@@ -248,6 +248,12 @@ const finish = (f: Finish): AnyQuestion => {
     const base = mStep(s.label, s.frags.length === 1 ? s.frags[0] : s.frags, s.unit);
     return fsStep(base, visual);
   });
+  // the closing step only restates the result the step before it reached: drop it, and carry its unit onto that step
+  const trimmed = dropRepeatedAnswer(working);
+  if (trimmed.length < working.length && f.answerSuffix) {
+    const l = trimmed[trimmed.length - 1];
+    trimmed[trimmed.length - 1] = { ...l, unit: f.answerSuffix, plain: `${l.plain} ${f.answerSuffix}` };
+  }
   const id = randInt(0, 999999);
   const unitConv = plan.steps.filter((s) => /(Bits to bytes|Bytes to KB|KB to MB|MB to KB|KB to bytes|Bytes to bits)/.test(s.label)).length;
   return {
@@ -256,7 +262,7 @@ const finish = (f: Finish): AnyQuestion => {
     answer: f.answerPlain,
     answerLatex: f.answerLatex,
     ...(f.answerSuffix ? { answerSuffix: f.answerSuffix } : {}),
-    working,
+    working: trimmed,
     key: `file-sizes-${f.sub}-${f.level}-${f.task}-${f.keyParts.join("-")}-${id}`,
     difficulty: f.level,
     ...rank(f.sub, f.level, f.task, plan.steps.length - 1, unitConv, f.lines),

@@ -316,7 +316,7 @@ export default function App({onExit}: {onExit?:()=>void} = {}) {
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#f8f9fb" }}>
-      {/* Header — matches the Skill Library house style */}
+      {/* Header */}
       <div className="bg-blue-900 shadow-card">
         <div className="max-w-6xl mx-auto px-8 py-4 flex items-center gap-4">
           <button

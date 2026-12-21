@@ -30,7 +30,6 @@ import { LESSON_CHROME_REM } from "./slideSize";
 import { SlideDeck } from "./TeachingDeck";
 import { DepthMode } from "./components/DepthMode";
 import { depthOnTool, type DepthItem, type DepthOptionInfo } from "./depth";
-import { SkillOverlay } from "./skills";
 import { useQuestionKeeper } from "./questionKeeper";
 import { useRecentQuestions, questionFingerprint } from "./recentQuestions";
 import { FitBox } from "./components/FitBox";
@@ -355,8 +354,6 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   // (new question, or a reformat) — tells WorkedExampleSteps to reset position
   // back to the start. Step-by-Step/Show All itself lives inside that component.
   const [workedResetNonce, setWorkedResetNonce] = useState(0);
-  // Skill drill-down overlay, opened from a [[skill-id|term]] marker in a step label.
-  const [openSkillId, setOpenSkillId] = useState<string | null>(null);
   const [numQuestions, setNumQuestions] = useState(urlInit.n ?? defaults.numQuestions ?? 15);
   const [numColumns, setNumColumns] = useState(urlInit.cols ?? defaults.numColumns ?? 3);
   const [worksheet, setWorksheet] = useState<AnyQuestion[]>([]);
@@ -395,7 +392,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const [narrowDrawerOpen, setNarrowDrawerOpen] = useState(false);
   // Phone: a click-through start (topic → mode) before the tool itself; a shared link that already names a setup skips it.
   // the restyled laptop opens a tool with sub-tools on a Topics page that lists them (as the Decision tools do); a link that names a tool, mode or level goes straight in
-  const [topicsOpen, setTopicsOpen] = useState(() => toolKeys.length > 1 && typeof window !== "undefined" && !/[?&](mode|tool|level)=/.test(window.location.search));
+  const [topicsOpen, setTopicsOpen] = useState(() => typeof window !== "undefined" && !/[?&](mode|tool|level)=/.test(window.location.search));
   const [narrowStarted, setNarrowStarted] = useState(() => typeof window !== "undefined" && /[?&](mode|tool|level)=/.test(window.location.search));
   const [launchStep, setLaunchStep] = useState<"topic" | "mode">(() => (Object.keys(config.tools).length > 1 ? "topic" : "mode"));
   // Phone Back: the start screens (topic → mode → tool) are React state, so the phone's Back swipe would skip
@@ -864,7 +861,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   // the desktop call site (renderWorkedExample()) is unaffected.
   const renderWorkedExample = (compact?: boolean) => (
     screen("Worked Example", <WorkedExampleView
-      answerRenderer={answerRenderer} questionRenderer={questionRenderer} stepRenderer={stepRenderer} stepVisualRenderer={stepVisualRenderer} stepVisualKeepsWorking={stepVisualKeepsWorking} stepVisualPlacement={stepVisualPlacement} workingScaffold={workingScaffold} compact={compact} skillLinks={devMode} setOpenSkillId={setOpenSkillId} hideAnswerStep={hideAnswerStep} workedExampleLayout={workedExampleLayout} workedResetNonce={workedResetNonce}
+      answerRenderer={answerRenderer} questionRenderer={questionRenderer} stepRenderer={stepRenderer} stepVisualRenderer={stepVisualRenderer} stepVisualKeepsWorking={stepVisualKeepsWorking} stepVisualPlacement={stepVisualPlacement} workingScaffold={workingScaffold} compact={compact} hideAnswerStep={hideAnswerStep} workedExampleLayout={workedExampleLayout} workedResetNonce={workedResetNonce}
       levels={{ difficulty, toolLevels, showLevelToggle, levelInfoBtn, setDifficultyGuarded }}
       question={{ currentQuestion, showAnswer, setShowAnswer, stagedBtn, getQOSnapshot, handleNewQuestion, getInstruction, qoEl, keeperOn }}
       font={{ displayFontSize, setDisplayFontSize, displayFontSizes, canDisplayIncrease, canDisplayDecrease, hideFontControls }}
@@ -946,7 +943,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const renderNarrowShell = () => (
     screen("Phone layout", <Narrow
       config={config} infoSections={infoSections} toolKeys={toolKeys} currentTool={currentTool} questionRenderer={questionRenderer} answerRenderer={answerRenderer} layout={layout} qBg={qBg} renderNavBar={renderNavBar} renderMenu={renderMenu} onOpenAbout={(sub) => { setAboutAt(sub); setIsInfoOpen(true); }} currentQuestion={currentQuestion} renderWorkedExample={renderWorkedExample} getToolSettings={getToolSettings} getInstruction={getInstruction} getQOSnapshot={getQOSnapshot} keeperOn={keeperOn}
-      nav={{ mode, setMode, narrowStarted, setNarrowStarted, launchStep, setLaunchStep, narrowDrawerOpen, setNarrowDrawerOpen, infoModal, openSkillId, setOpenSkillId, levelInfoDialog }}
+      nav={{ mode, setMode, narrowStarted, setNarrowStarted, launchStep, setLaunchStep, narrowDrawerOpen, setNarrowDrawerOpen, infoModal, levelInfoDialog }}
       levels={{ difficulty, toolLevels, showLevelToggle, levelInfoBtn, setDifficultyGuarded, selectTool }}
       options={{ toolMultiSelect, getDropdownValue, setDropdownValue, getVariableValues, setVariableValue, setMultiSelectValue }}
       depth={{ showDepth, toolDepthItems, depthItemId, setDepthItemId, depthOptionInfo, depthActiveOptions }}
@@ -978,7 +975,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const modeMenu = <SubToolMenu label="View" align="right" narrow items={modeKeys.map(m => ({ key: m, name: modeName(m) }))} current={mode} onPick={k => pickMode(k as typeof modeKeys[number])} />;
   // the isolated control bar, as on the Decision tools: one card holding the way back (Topics, or Home), the title, the level, the pin, Question Options, the view and the menu.
   // The question sits in its own card below it, so nothing in the bar can squeeze the question.
-  const onTopics = topicsOpen && toolKeys.length > 1 && !inLessonDeck;
+  const onTopics = topicsOpen && !inLessonDeck;
   const hasSubs = toolKeys.length > 1;
   const showQuestionControls = !onTopics && (mode === "whiteboard" || mode === "single");
   // every mode keeps its own controls in this one bar: the level and Question Options for the question pages and Depth, the worksheet's own pair (levels that can be several, Differentiated) for a standard Worksheet
@@ -1001,7 +998,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
     </div>
   ) : (
     <div className="flex items-center gap-x-7 rounded-2xl border border-slate-300 bg-white px-7 py-4 shadow-card [&_.qo-pill]:h-10 [&_.qo-pill]:py-0 [&_[data-saved-split]>button]:h-10 [&_button]:whitespace-nowrap">
-      {hasSubs && !onTopics
+      {!onTopics
         ? <button onClick={() => setTopicsOpen(true)} className="shrink-0 text-sm font-medium text-slate-500 hover:text-slate-800">‹ Topics</button>
         : homeBtn}
       <div className="min-w-0 shrink">
@@ -1023,7 +1020,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   );
   const topicsPage = (
     <div>
-      <p className="mb-4 text-sm text-slate-500">Choose a topic to practise.</p>
+      <p className="mb-4 text-sm text-slate-500">{hasSubs ? "Choose a topic to practise." : "Open the tool."}</p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {toolKeys.map(k => (
           <div key={k} className="relative rounded-2xl border border-slate-300 bg-white shadow-card transition hover:shadow-lift">
@@ -1039,7 +1036,6 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
       {faultNote}
       {inLessonDeck && renderNavBar(false)}
       {infoModal}{levelInfoDialog}
-      {openSkillId && <SkillOverlay skillId={openSkillId} onClose={() => setOpenSkillId(null)} />}
       <div className={`${inLessonDeck ? "min-h-screen px-8 pt-3 pb-4" : "min-h-screen px-8 pt-6 pb-24"} bg-gradient-to-b from-slate-100 to-slate-200`}>
         <div className={inLessonDeck ? "mx-auto" : "max-w-[1500px] mx-auto"}>
           {!inLessonDeck && <div className="mb-4">{topRow}</div>}
@@ -1102,7 +1098,6 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
       {faultNote}
       {renderNavBar(false)}
       {infoModal}{levelInfoDialog}
-      {openSkillId && <SkillOverlay skillId={openSkillId} onClose={() => setOpenSkillId(null)} />}
       <div className={inLessonDeck ? "min-h-screen px-8 pt-3 pb-4" : "min-h-screen p-8"} style={{ backgroundColor: PAGE_BG }}>
         <div className={inLessonDeck ? "mx-auto" : "max-w-6xl mx-auto"}>
           {!inLessonDeck && <div>

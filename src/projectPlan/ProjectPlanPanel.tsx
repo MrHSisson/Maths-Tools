@@ -28,6 +28,7 @@ const featureViews = [
   { id: "feature-guide", label: "Guide" },
   { id: "build-guide", label: "Build guide" },
   { id: "layout-guide", label: "Layout guide" },
+  { id: "techniques-guide", label: "Techniques" },
 ] as const;
 const viewControl = "min-h-11 shrink-0 whitespace-nowrap border-b-2 border-transparent px-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 aria-pressed:border-teal-700 aria-pressed:font-semibold aria-pressed:text-teal-900";
 const menuAction = "flex min-h-11 w-full items-center gap-2 rounded-md px-2 text-left text-sm font-medium hover:bg-slate-100";

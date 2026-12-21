@@ -124,14 +124,13 @@ const buildDisplay = (rv: RawValues, useFractions: boolean): Built => {
   }
 
   const coeffStr = a !== 1 ? L(fmtP(b / a)) : String(b);
-  working.push(mStep("Half the coefficient of x:", `${coeffStr} \\div 2 = ${L(fmtP(b / (2 * a)))}`));
+  working.push(mStep("Halve the coefficient of x:", `${coeffStr} \\div 2 = ${L(fmtP(b / (2 * a)))}`));
 
   if (a !== 1) {
-    working.push(mStep("Complete the square:", `y = ${a}[(x ${pStr})^2 - ${pSqL}] ${cPart}`));
-    working.push(mStep("Expand the square brackets:", `y = ${a}(x ${pStr})^2 - ${aPSqL} ${cPart}`));
+    working.push(mStep("Write (x + h)² − h²:", `y = ${a}[(x ${pStr})^2 - ${pSqL}] ${cPart}`));
+    working.push(mStep(`Multiply the bracket by ${a}:`, `y = ${a}(x ${pStr})^2 - ${aPSqL} ${cPart}`));
   } else {
-    working.push(mStep("Complete the square:", `y = [(x ${pStr})^2 - ${pSqL}] ${cPart}`));
-    working.push(mStep("Expand the square brackets:", `y = (x ${pStr})^2 - ${pSqL} ${cPart}`));
+    working.push(mStep("Write (x + h)² − h²:", `y = (x ${pStr})^2 - ${pSqL} ${cPart}`));
   }
 
   const aFinal  = a === 1 ? "" : a === -1 ? "-" : String(a);
@@ -139,6 +138,8 @@ const buildDisplay = (rv: RawValues, useFractions: boolean): Built => {
   const qFinal  = q > 0 ? `+ ${L(fmtP(q))}` : q < 0 ? `- ${L(fmtP(Math.abs(q)))}` : "";
   const negP    = -p;
   const negPStr = negP > 0 ? L(fmtP(negP)) : negP < 0 ? `-${L(fmtP(Math.abs(negP)))}` : "0";
+
+  working.push(mStep("Add the constants:", `y = ${aFinal}(x ${pFinal})^2 ${qFinal}`));
 
   let answerLatex = "";
 

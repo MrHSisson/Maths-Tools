@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import {
   ToolShell,
   type ToolConfig, type DifficultyLevel, type AnyQuestion,
-  tStep,
+  tStep, mStep,
   withDiagramSteps, diagramStepVisual, diagramSplitQuestion,
   extras,
 } from "../../shared";
@@ -415,19 +415,23 @@ function dataToQuestion(d: DiagramData, level: DifficultyLevel): AnyQuestion {
   const isChain = d.isChain && !!d.rule2;
   const isL3 = level === "level3";
   const answer = isChain && !isL3 ? `x = ${d.midVal}°, y = ${d.xVal}°` : `x = ${d.xVal}°`;
+  // Each step names the rule, then does the arithmetic: the given angle, the rule, the angle found.
+  const ruleStep = (rule: RuleDef, from: number, to: number, name: string, lead = "") => {
+    const sums = rule.key === "straightLine" || rule.key === "coInterior";
+    const body = sums ? [`${name} = 180^\\circ - ${from}^\\circ`, `= ${to}^\\circ`] : [`${name} = ${from}^\\circ`];
+    return mStep(`${lead}${rule.statement}:`, body);
+  };
   const working = isChain
     ? (isL3
         ? [
-            { type: "tStep", latex: "", plain: `First find the missing angle: ${d.rule.statement}, missing angle = ${d.midVal}°`, label: "" },
-            { type: "tStep", latex: "", plain: `Then use it to find x: ${d.rule2!.statement}, x = ${d.xVal}°`, label: "" },
+            ruleStep(d.rule, d.knownVal, d.midVal!, "m", "First find the missing angle m. "),
+            ruleStep(d.rule2!, d.midVal!, d.xVal, "x", "Then use it to find x. "),
           ]
         : [
-            { type: "tStep", latex: "", plain: `${d.rule.statement}, x = ${d.midVal}°`, label: "" },
-            { type: "tStep", latex: "", plain: `${d.rule2!.statement}, y = ${d.xVal}°`, label: "" },
+            ruleStep(d.rule, d.knownVal, d.midVal!, "x"),
+            ruleStep(d.rule2!, d.midVal!, d.xVal, "y"),
           ])
-    : [
-        { type: "tStep", latex: "", plain: `${d.rule.statement}, x = ${d.xVal}°`, label: "" },
-      ];
+    : [ruleStep(d.rule, d.knownVal, d.xVal, "x")];
 
   const id = Math.floor(Math.random() * 1_000_000);
   const key = `parallel-${level}-${d.rule.key}-${d.knownVal}-${d.xVal}-${id}`;

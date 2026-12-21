@@ -1,0 +1,5 @@
+# Knowledge Base audit depth
+
+Standing rule for Claude and Codex. This file is deliberately separate from `workflow.md`, which recorded approvals fingerprint: editing that file would invalidate them.
+
+Knowledge Base work is exempt from usage and token economy. A 1b or Layer 2 audit covers, for the whole scope and not a sample: every original page against the extraction (omissions) and every extracted record against print (fidelity); every textbook exercise question the draft's tables or K-step claims rely on, read in the actual file; every figure, graph, diagram, notation, mark code and report, viewed at readable size with small items zoomed; and the mathematics recomputed independently from the question data and compared with the printed scheme. A check that was skipped is a stated limit, never a silent gap, and the verdict covers only what was read. Printed errors in source papers are recorded as notes and never silently corrected. Running low on usage is a reason to stop at a clean boundary and log the unread ranges, not to thin the check.

@@ -1,5 +1,4 @@
 import type { WorkingStep, WordedQuestion } from "../shared";
-import { stripSkillMarkers } from "../shared/helpers";
 import { buildSharing, buildKnown, buildDifference, sharingRowsOf, type SharingSpec, type KnownSpec, type DiffSpec } from "../tools/Proportion/ratioSharing";
 import { newQuestion } from "./questions";
 import { pictureLine } from "./WorkedPicture";
@@ -11,7 +10,7 @@ import type { CuratedQuestion } from "./types";
 const line = (w: WorkingStep): string => {
   const rows = sharingRowsOf(w);
   if (rows) return pictureLine(w.plain ?? "", "bar", { parts: [], rows });
-  if (w.type === "mStep") return `${stripSkillMarkers(w.label ?? "")} $${w.latex}$`.trim();
+  if (w.type === "mStep") return `${w.label ?? ""} $${w.latex}$`.trim();
   return w.plain ?? "";
 };
 

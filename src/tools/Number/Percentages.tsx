@@ -238,7 +238,7 @@ const genPercentageChange = (level: DifficultyLevel, direction: string, showMult
     ? mStep("Find the multiplier:", isIncrease
         ? [`100\\% + ${percent}\\%`, `= ${100 + percent}\\%`, `= ${mult}`]
         : [`100\\% - ${percent}\\%`, `= ${100 - percent}\\%`, `= ${mult}`])
-    : mStep("Multiplier:", `${mult}`);
+    : mStep("Find the multiplier:", `${mult}`);
 
   return {
     kind: "worded",

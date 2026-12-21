@@ -21,7 +21,7 @@ this table first; it tells you where to look and where to write.
 | **`docs/END_OF_SESSION.md`** | The short checklist for finishing a session: checks, repo record, plan, final message, what has been missed before. | **At the end of every session.** |
 | **`README.md`** | Human-facing project overview, tech stack, local setup. | First orientation; onboarding a person. |
 | **`docs/TASKS.md`** · **`docs/playbooks/`** | The plan. Tasks: small to-dos specific to one tool or sub-tool (checks, consistency fixes, one-off jobs), which now live on their tool's card in the Project plan; `docs/TASKS.md` keeps only the recurring jobs and a short done log. Playbooks: how we handle each essential chunk of the site, one file each (intention, decisions and rules, workflow, references, For agents. Treat history/ as superseded context; a playbook's own to-do list is its **Actions**, on its one card in the Project plan; shown in the Project plan). **Never add a task, a playbook or a routine on your own: only when Harry asks, or after you suggest it in chat and he approves.** | **Start of a session** (what is open / what is being built). Update the task or playbook you moved at the end. The shape of a playbook file is in `docs/playbooks/README.md`. |
-| **`docs/BACKBENCH.md`** | Paused work (the Skills library) lifted out of the plan until readdressed. | Only when someone decides to pick the Skills library back up. |
+| **`docs/BACKBENCH.md`** | Paused work lifted out of the plan until readdressed. | Only when someone decides to pick paused work back up. |
 | **`docs/reference/*.md`** (see the index below) | The shared-library reference that used to live in this file: the `ToolShellProps` interface, question and working-step types, `TOOL_CONFIG` and Question Options, representations and diagram printing, Depth / lessons, ink / printables / Decision shell. | Before changing or building anything it covers: **read the one file the index below points to.** Its never/always rules are all in the Rules checklist below. |
 | **Project plan** (full screen, Developing-tools mode) | The friendly overview of every tool (live / not live, what it has, pictures used), the decks, the playbooks and tasks, and each card's Fixes and Progressions. It replaced the Tools dashboard (`/admin`, retired 2026-12-04). **Read and written by both Harry and Claude.** | Overseeing the project; at the end of a session, tick the to-dos you finished and add what you found (see `AGENTS.md`). |
 | **`docs/FEATURES.md`** | Plain-language name and purpose of every feature (Whiteboard, Worked Example, Depth, instant reformat, the information (i), Smart Progressor…). Shown in the Project plan (Features). | Describing a feature to a person, or adding one: **add or update its entry in the same session you build it**, then run `npm run facts`. |
@@ -32,11 +32,12 @@ this table first; it tells you where to look and where to write.
 | **`docs/GLOSSARY.md`** | Canonical name for every element (tool, grain, technique, skill, QO…). | Naming or discussing anything — use these words. |
 | **`docs/design/TEXTBOOK_LESSON_DECKS.md`** · **`specs/decks/textbookLesson.ts`** | The standing way to build a lesson deck from textbook screenshots: the shared kit, the PowerPoint look, one slide per part, diagram questions as two slides, the steps to publish. | Harry sends textbook pages or screenshots for a lesson: **read it first**, then copy `specs/decks/trig-modelling-1.build.ts`. |
 | **`docs/design/DECK_BUILD_CHECKLIST.md`** | What has gone wrong building decks, and the guard (automatic or by hand) for each; the standard layouts (book work 3 × 4, worksheets A4). | Specific deck checks and release rules. |
+| **`docs/design/TECHNIQUES_GUIDE.md`** | The one way each move (factorising, the quadratic formula, solving, simplifying…) is explained: step labels and order. | Writing or changing any working steps — follow it so a move reads the same everywhere. |
 | **`docs/design/LESSONS.md`** | How a lesson is structured (teach → practise → set → extend), how decks sit inside it, QO rules that serve it, and what the Indices pilot taught us. | Authoring a lesson or lesson steps. |
 | **`docs/design/CAST.md`** | The Depth cast (eight named characters + Feathers the owl): names, rules, how to add a member. | Writing Depth speakers or touching `DepthArt.tsx`. |
 | **`docs/design/LESSON_STYLE.md`** · **`docs/design/SLIDE_FEATURES.md`** · **`docs/design/templates/LESSON_PLAN_TEMPLATE.md`** | How Harry's whole-lesson decks are shaped, what can go on a slide, and the short plan he can send. | When the short routine needs more detail. |
 | **`docs/design/DESIGN_STUDIO.md`** | The one entry point for designing a new build *with Claude in chat* (repo linked): routes to the right template for a maths tool / CS tool / technique / Depth bank. | Understanding where a brief in `specs/` came from, or how new ones are produced. |
-| **`docs/design/templates/TOOL_SPEC_TEMPLATE.md`** · **`docs/design/templates/CS_TOPIC_SPEC_TEMPLATE.md`** · **`docs/design/templates/TECHNIQUE_SPEC_TEMPLATE.md`** · **`docs/design/templates/DEPTH_SPEC_TEMPLATE.md`** · **`docs/design/TOOL_DESIGNER_PROMPT.md`** · **`specs/`** | The spec pipeline — one fill-in template per build type, the deep maths-tool designer prompt, and the completed briefs. | Designing or implementing any build from a brief. |
+| **`docs/design/templates/TOOL_SPEC_TEMPLATE.md`** · **`docs/design/templates/CS_TOPIC_SPEC_TEMPLATE.md`** · **`docs/design/templates/DEPTH_SPEC_TEMPLATE.md`** · **`docs/design/TOOL_DESIGNER_PROMPT.md`** · **`specs/`** | The spec pipeline — one fill-in template per build type, the deep maths-tool designer prompt, and the completed briefs. | Designing or implementing any build from a brief. |
 
 ## Visual direction — clean, subtle, modern
 
@@ -62,7 +63,7 @@ Spacing and sizes are chosen for these two designs; do not add a third special c
 
 **Landing page menu.** The burger menu at the top right of the landing page holds the **Design** switch (New | Classic, `src/shared/designMode.ts`), **Two-sided layouts**, and the password-protected **Admin log in**. There is no "View as": layout always follows the screen (`useLayoutMode()`); check the other size with a real viewport. CSS keyed to the real window width (Tailwind `lg:` etc.) follows the actual window. New device-wide settings go in this menu. Never read `window.matchMedia("(max-width: 640px)")` directly in a tool or shell: use `useLayoutMode()`.
 
-**In-development work** — what's unfinished, whether behind Developing-tools mode (`enabled: false` tools, lessons, the Technique Library, Grapher Lab) (the Skill Library is simply `enabled: false`) — is tracked on a card in the Project plan (a fix or a progression), in a playbook in `docs/playbooks/` (decisions, rules and routines for a chunk of the site) or as a task in `docs/TASKS.md` (smaller jobs). Read the relevant one when picking up feature work; keep its status and progress current as work lands.
+**In-development work** — what's unfinished, whether behind Developing-tools mode (`enabled: false` tools, lessons, Grapher Lab) — is tracked on a card in the Project plan (a fix or a progression), in a playbook in `docs/playbooks/` (decisions, rules and routines for a chunk of the site) or as a task in `docs/TASKS.md` (smaller jobs). Read the relevant one when picking up feature work; keep its status and progress current as work lands.
 
 **Terminology** — the canonical name for every element (tool, sub-tool, strand, grain, technique, step, skill, deck, QO, …) is in `docs/GLOSSARY.md`. Use those names when discussing or documenting changes.
 
@@ -91,6 +92,12 @@ migrate to `ToolShell`. **The exception is procedural CS skills** — binary add
 number-base conversions (`src/tools/Binary/`) are genuine question generators, so they are built on
 `ToolShell` like a maths tool (usually with fewer levels — see `ToolEntry.levels`). When adding a CS category to the registry, set
 `subject: 'Computer Science'` so the landing page bands it correctly.
+
+---
+
+## Knowledge Base audits and extractions are exempt from usage limits
+
+The Knowledge Base feeds every tool, topic and revision card, so an error here is repeated everywhere. **Thoroughness outranks token and usage savings for every Knowledge Base extraction (Layer 1a), audit (1b, Layer 2) and recheck: the "Working efficiently" advice below does not apply to them.** Do not sample, skip a source type, or stop to ask permission for a check the brief already requires. Cover everything: every page of every paper, mark scheme and report; every textbook exercise question against the draft's exercise tables and K-step claims; every figure, graph and diagram viewed and its maths recomputed; every mark-scheme value checked. Viewing screenshots is expected here. If usage will run out, finish the current unit, log exactly what is unread in review.md, and stop at that boundary; never shorten the check or report a verdict wider than the coverage. Detail: `specs/knowledge/audit-depth.md`.
 
 ---
 
@@ -155,9 +162,9 @@ The API reference and long how-to sections live in `docs/reference/`, so every s
 | [`docs/reference/knowledge-reader.md`](docs/reference/knowledge-reader.md) | maintaining the private Knowledge Base reader or its API |
 | [`docs/reference/toolshell.md`](docs/reference/toolshell.md) | writing or changing a ToolShell tool: `ToolShellProps`, `defaults`, what the shell provides (About panel, share links, step reveal…), worksheet and fullscreen behaviour, QO-driven behaviour and `reformatQuestion` |
 | [`docs/reference/options-and-calibration.md`](docs/reference/options-and-calibration.md) | writing `TOOL_CONFIG`: option types and pools, `difficultySettings`, calibrating a tool, balanced pools |
-| [`docs/reference/questions-and-working.md`](docs/reference/questions-and-working.md) | writing a generator: question types and fields, helpers, working steps and fragments, skill links, KaTeX rules |
+| [`docs/reference/questions-and-working.md`](docs/reference/questions-and-working.md) | writing a generator: question types and fields, helpers, working steps and fragments, KaTeX rules |
 | [`docs/reference/pictures.md`](docs/reference/pictures.md) | building a picture: the eight core representations (bar model, place value table, ratio table, counters…), the shape model, the split worked example, SVG diagram tools and their print |
-| [`docs/reference/depth-teach-lessons.md`](docs/reference/depth-teach-lessons.md) | authoring a Depth bank, a skill slide, a lesson, or touching the Skill library |
+| [`docs/reference/depth-teach-lessons.md`](docs/reference/depth-teach-lessons.md) | authoring a Depth bank, a teaching slide or a lesson |
 | [`docs/reference/decks.md`](docs/reference/decks.md) | the deck pages, the model (slides and elements), published decks, worksheets pinned to a lesson, layouts, storage and the player; it also lists the three topic files below |
 | [`docs/reference/decks-building.md`](docs/reference/decks-building.md) | building or checking a deck (`npm run deck`), categories, the build rules, sharing one deck between Harry and Claude, the timer and zoom |
 | [`docs/reference/decks-editor.md`](docs/reference/decks-editor.md) | the slide editor, generator configuration, shared question layouts, the slide-owned question editor, Depth characters, the deck tests |
@@ -182,7 +189,7 @@ One line per rule, grouped by file. **These apply even if you have not opened th
 - **R9** KaTeX: `verticalAlign` is `"baseline"`; `displayMode` is always `false`; never wrap plain-text answers in `katexSpan()` in print; thousands separators use `texNumber` / `{,}`.
 
 **ToolShell** (`toolshell.md`)
-- **R10** Never re-implement what the shell provides: the About panel, the modes, URL and share links, the step reveal, the skill overlay.
+- **R10** Never re-implement what the shell provides: the About panel, the modes, URL and share links, the step reveal.
 - **R11** Option explainers (`<Tool>.about.ts`) say what a group is for, never a list of its choices; every option is explained; a switch's `info` is never shown beside the switch.
 - **R12** Never swallow an error inside a tool's generator; let it throw so the shell can name it.
 - **R13** A new effect, memo or callback lists everything it reads; a deliberate omission carries `// eslint-disable-line react-hooks/exhaustive-deps -- deliberate: <why>`.
@@ -210,8 +217,8 @@ One line per rule, grouped by file. **These apply even if you have not opened th
 - **R31** SVG diagram tools: never a fixed pixel height; the renderer must emit `<svg data-q-index={idx}>`; never hand-write a `customPrintHandler` grid, use `handleDiagramPrint`.
 
 **Depth, Teach, lessons** (`depth-teach-lessons.md`)
-- **R32** Slide scenes (skill library): the beat count is derived from the scene; reserve space for everything (opacity, not mounting); size for readability, never inflate to fill the card.
-- **R33** Skill slides are hand-authored, never generated; no emoji; the title is a short topic label.
+- **R32** Slide scenes (TeachScene): the beat count is derived from the scene; reserve space for everything (opacity, not mounting); size for readability, never inflate to fill the card.
+- **R33** Teaching slides are hand-authored, never generated; no emoji; the title is a short topic label.
 - **R34** Depth items are fixed (never generated); the `title` must not give the answer away; every wrong option names its `misconception`; speakers come from the eight named cast; Feathers is a mascot only (no speech bubble, no teacher notes); the question zone never moves when the answer is revealed; `ifSecure` never goes down a level.
 - **R35** Depth `needs`: write items so every Question Option has something to offer, and every named option must exist.
 - **R36** Lessons are never on the landing page.
@@ -262,7 +269,6 @@ npm install && npm run build 2>&1 | grep "error TS"
 
 CI runs these tests (Vitest, `src/tests/generators.test.ts`), choosing the areas a change touches (`AGENTS.md`, `scripts/testAreas.mjs`); a nightly run runs them all. The suite discovers every tool exporting `__test = { TOOL_CONFIG, generateQuestion }` and, for each sub-tool × level with default QO settings, generates 40 questions asserting: no throw, unique non-empty keys, and every KaTeX string (`displayLatex`, `answerLatex`, working-step latex, **each fragment individually**, `$...$` segments in worded lines) renders under `katex.renderToString` with `throwOnError`. It also asserts every `[[skill-id|term]]` marker resolves to a registered skill and that markers never leak into `plain`. This catches `£`/`<` in KaTeX, malformed latex, key collisions and dangling skill links at CI time. **Every new or migrated tool must keep its `__test` export.** Restrict levels with `levels: ["level1", "level2"]` when the tool offers fewer than three. It also fails any `step()` / `mStep()` whose KaTeX contains `\text{}` (two older tools are allow-listed in the test until their review).
 
-`src/tests/skills.test.ts` separately validates every skill in the skill library (see `docs/reference/depth-teach-lessons.md`).
 
 `src/tests/organisation.test.ts` is the **drift-check**: it guards the shell-status bookkeeping (see "How to migrate an old tool") — every tool categorised, no migrated tool left in the backlog, every ToolShell tool covered by `__test`, every tool file registered. It reads tool source text, so it needs no per-tool wiring; it just fails when the docs' lists stop matching the code.
 

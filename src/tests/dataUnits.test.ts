@@ -21,7 +21,7 @@ describe("Data Units", () => {
           const [min, max] = STEPS[tool][level];
           expect(span).toBeGreaterThanOrEqual(min);
           expect(span).toBeLessThanOrEqual(max);
-          expect(q.working).toHaveLength(span + 1);          // one step per hop + the answer line
+          expect(q.working).toHaveLength(span);              // one step per hop; the closing answer line is dropped (never print an answer twice)
           if (tool === "bitsNibbles") expect(Math.min(a, b)).toBeLessThanOrEqual(1);   // a bit or nibble at one end
           else expect(Math.min(a, b)).toBeGreaterThanOrEqual(2);                       // byte and above only
         }

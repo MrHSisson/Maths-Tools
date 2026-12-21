@@ -109,7 +109,6 @@ const card = "rounded-2xl border border-slate-300 bg-white shadow-card";
 /** the label on A2 content: the part of the course beyond AS (AS content needs no label, since A-level covers it too) */
 const a2Tag = "inline-block rounded-md bg-violet-100 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-violet-800";
 const tag = "rounded-md px-1.5 py-0.5 text-xs font-semibold";
-const StudioTag = () => <span className={`${tag} bg-indigo-600 text-white`} title="Moved onto the Studio design">Studio</span>;
 
 /** the tools a visitor sees: everything in Developing-tools mode, only the live ones otherwise */
 const shownTools = (tools: SpecTool[], planning: boolean): SpecTool[] => (planning ? tools : tools.filter(t => t.live));
@@ -150,7 +149,6 @@ function ToolLink({ t, planning }: { t: SpecTool; planning: boolean }) {
     <a href={t.path} className="flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm text-slate-800 hover:border-slate-400 hover:bg-slate-50">
       <span className="min-w-0 flex-1 truncate font-semibold">{t.name}</span>
       {planning && <span className={`${tag} ${t.live ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-800"}`}>{t.live ? "Live" : "Dev"}</span>}
-      {planning && t.studio && <StudioTag />}
       <ChevronRight size={16} className="shrink-0 text-slate-300" />
     </a>
   );
@@ -200,7 +198,6 @@ function SkillRow({ l, planning }: { l: SpecLink; planning: boolean }) {
         <span className="min-w-0 flex-1 font-medium">{titleCase(l.label)}</span>
         {!l.as && <span className={a2Tag}>A2</span>}
         {planning && !l.live && <span className={`${tag} bg-amber-50 text-amber-800`}>Dev</span>}
-        {planning && l.studio && <StudioTag />}
         <ChevronRight size={16} className="shrink-0 text-slate-300" />
       </a>
     </li>
@@ -391,7 +388,6 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                       <h2 className="text-lg font-semibold text-slate-900">{titleCase(t.name)}</h2>
                       {t.revision ? <span className="text-sm text-slate-500">Revision</span> : <span className="text-sm text-slate-500">{t.skills.length} skill{t.skills.length === 1 ? "" : "s"}</span>}
                       {planning && !t.live && <span className={`${tag} bg-amber-50 text-amber-800`}>Dev</span>}
-                      {planning && t.studio && <StudioTag />}
                       {t.path && t.skills.length === 0 && (   // a card with skill rows goes straight to the skills: no middle page
                         <a href={t.path} className={`ml-auto inline-flex items-center gap-1 font-semibold text-indigo-700 hover:underline ${phone ? "min-h-[44px]" : ""}`}>
                           Open the tool <ChevronRight size={16} />
@@ -442,7 +438,6 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                           <h2 className="text-lg font-semibold text-slate-900">Exam-Style Questions</h2>
                           <span className="text-sm text-slate-500">{rows.length} kind{rows.length === 1 ? "" : "s"}</span>
-                          {planning && chapter.exam.link.studio && <StudioTag />}
                         </div>
                         <p className="mt-1 text-sm text-slate-500">{chapter.exam.text}</p>
                       </header>

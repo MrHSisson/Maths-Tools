@@ -96,7 +96,7 @@ describe("File Sizes", () => {
             // every KB / MB figure is whole or one decimal place (tenths are exact integers by construction); text of the answer is sane
             expect(q.answer).not.toMatch(/NaN|undefined|Infinity/);
             expect(q.lines.join(" ")).not.toMatch(/NaN|undefined/);
-            expect(q.working.length).toBeGreaterThanOrEqual(2);
+            expect(q.working.length).toBeGreaterThanOrEqual(1);   // the closing answer line is dropped (never print an answer twice)
           }
           expect(seen.size).toBeGreaterThan(0);
         });

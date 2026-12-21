@@ -1,6 +1,6 @@
-# Depth, slide scenes, lessons and skills
+# Depth, slide scenes and lessons
 
-**Read when:** Authoring a Depth bank, a skill slide, a lesson, or touching the Skill library.
+**Read when:** Authoring a Depth bank, a teaching slide or a lesson.
 
 Moved out of `CLAUDE.md` unchanged, so every session need not load it. Every rule stated here is listed, one line each, in the **Rules checklist** in `CLAUDE.md`: a rule line carries its id in a comment (for example `R12`), and `src/tests/claudeDocs.test.ts` checks the two stay in step.
 
@@ -97,26 +97,5 @@ A **lesson** is an ordered run of steps inside one tool (`docs/GLOSSARY.md` §5c
 - **Tests**: `src/tests/indicesLessons.test.ts` is the pattern. Every preset names a real sub-tool, level, option and Depth item on that sub-tool.
 - **Opening a lesson shows its overview** (one card per step). A card opens that step; the step bar's title returns to the overview, and Finish on the last step does too. The close button leaves the lesson.
 - A running lesson keeps `lesson=<id>&step=<n>` in the URL (`lesson=<id>` alone on the overview). Changing mode or options mid-step is allowed; the step bar stays until Finish or the close button.
-
----
-
-## Skill library (`src/shared/skills/`)
-
-Small, reusable slide sequences that each teach **one** core skill pedagogically, on hand-picked model-friendly exemplar numbers. They are the drill-downs behind `[[skill-id|term]]` markers, and are browsable at `/skills` (the **Skill Library** page — registered `enabled: false`, so it shows only with Developing-tools mode on).
-
-```ts
-interface SkillDef {
-  id: string;           // kebab-case, referenced by [[id|term]] markers; variants use <base>-<method>
-  title: string;        // variants of one skill share the SAME title — /skills groups on it
-  method?: string;      // variant label when a skill has multiple methods, e.g. "From times tables"
-  description: string;  // one sentence, shown on the Skill Library card
-  category: string;     // landing-page strand name (Number, Algebra, …)
-  slides: TeachingSlide[];   // same slide types as the Teach deck
-}
-```
-
-**While the library is on the back bench** (`docs/BACKBENCH.md`) the `[[skill-id|term]]` markers render as plain text unless Developing-tools mode is on, and the smoke tests still fail on a marker whose id is not in `SKILLS`. The authoring rules (variants, adding a skill, exemplars, the existing skills) are kept in `docs/BACKBENCH.md` → "Authoring a skill" for when the library resumes. Two skills exist: `lcm` and `lcm-prime-factors`.
-
-CI (`src/tests/skills.test.ts`) validates every skill: unique kebab-case ids, every KaTeX string renders, anim slides never supply more captions than beats. <!-- ref -->
 
 ---
