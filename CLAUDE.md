@@ -152,6 +152,7 @@ The API reference and long how-to sections live in `docs/reference/`, so every s
 
 | Read | When you are… |
 |---|---|
+| [`docs/reference/knowledge-reader.md`](docs/reference/knowledge-reader.md) | maintaining the private Knowledge Base reader or its API |
 | [`docs/reference/toolshell.md`](docs/reference/toolshell.md) | writing or changing a ToolShell tool: `ToolShellProps`, `defaults`, what the shell provides (About panel, share links, step reveal…), worksheet and fullscreen behaviour, QO-driven behaviour and `reformatQuestion` |
 | [`docs/reference/options-and-calibration.md`](docs/reference/options-and-calibration.md) | writing `TOOL_CONFIG`: option types and pools, `difficultySettings`, calibrating a tool, balanced pools |
 | [`docs/reference/questions-and-working.md`](docs/reference/questions-and-working.md) | writing a generator: question types and fields, helpers, working steps and fragments, skill links, KaTeX rules |
