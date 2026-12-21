@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Home, Menu, X, RefreshCw, Maximize2, Minimize2, ChevronUp, ChevronDown } from "lucide-react";
 import { InfoModal, type InfoSection } from "../../shared";
-import { shouldAutoOpenAbout, markAboutSeen } from "../../shared/about";
 
 const INFO_SECTIONS: InfoSection[] = [
   { title: "Parallel Lines & Angles", icon: "📐", content: [
@@ -146,11 +145,6 @@ export default function App() {
   const [isNavMenuOpen,    setIsNavMenuOpen]    = useState(false);
   const [isCanvasMenuOpen, setIsCanvasMenuOpen] = useState(false);
   const [isInfoOpen,       setIsInfoOpen]       = useState(false);
-  const arrivalSearch = useRef(typeof window === "undefined" ? "" : window.location.search);
-  useEffect(() => {   // "About this tool" opens once per device, the first time, from a plain address only
-    const path = window.location.pathname;
-    if (shouldAutoOpenAbout(path, arrivalSearch.current)) { markAboutSeen(path); setIsInfoOpen(true); }
-  }, []);
   const [isFullscreen,     setIsFullscreen]     = useState(false);
   const [lineAngleDeg,     setLineAngleDeg]     = useState(0);
   const lineAngleRef   = useRef(0);

@@ -31,6 +31,13 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-21 — "View as" removed from the landing menu
+
+The landing page menu no longer has **View as** (Auto | Mobile | Desktop): the layout always follows the screen. The override in `src/shared/layoutMode.ts` is now always automatic, so a device that had saved a Mobile or Desktop choice goes back to automatic instead of being stuck with it. To check the other size, use a real viewport (headless browser or the browser's device mode). `CLAUDE.md`, `docs/FEATURES.md`, `docs/playbooks/viewports.md` and `docs/HOW_A_TOOL_IS_BUILT.md` are updated.
+
+Agent: Claude Code
+Notes: Planner Handoff block "standalone Generators restyle".
+
 ## 2026-12-21 — Phone landing page: no Generators, no Classroom, a two-part subject switch
 
 On a phone (or View as: Mobile) the landing page no longer lists the Generators category (`hideOnMobile` in the registry), and the Classroom tab is gone. The subject drop-down is now a two-part switch, GCSE Maths | A-Level (`src/components/LandingPage.tsx`). A remembered Classroom tab falls back to GCSE Maths on a phone. Laptops and sideways tablets are unchanged: three tabs, Generators listed.
@@ -47,9 +54,25 @@ Every page now sits on `PAGE_BG` (`#f8f9fb`, `src/shared/colors.ts`). Changed: t
 Agent: Claude Code
 Notes: Planner Handoff block "standalone Generators restyle".
 
+## 2026-12-21 — Maths Tools home-screen icon: calculator smaller inside its circle
+
+On Android the home screen crops the installable icon to a circle, and the calculator filled it more than the other app icons. The maskable icon (`public/icon-maskable-512.png`) is redrawn from `public/favicon.svg` with the calculator at 80% of its size on the full-bleed blue (about the same height and width as the football-pitch icon). The browser, standard and Apple icons are unchanged. Icon URLs in the manifest and `index.html` are now `?v=6` so installs refresh; an already-installed home-screen icon may need removing and adding again.
+
+Agent: Claude Code
+Notes: Planner Handoff block "standalone Generators restyle".
+
 ## 2026-12-21 — Generators: the options panel no longer scrolls on its own
 
 On the four PDF generators the controls panel is no longer sticky or height-capped, so it never scrolls inside itself: the page scrolls instead (`GeneratorWorkspace` in `src/shared/components/GeneratorChrome.tsx`, and the Functional Skills panel). Classic pages are unchanged.
+
+Agent: Claude Code
+Notes: Planner Handoff block "standalone Generators restyle".
+
+## 2026-12-21 — Admin log in replaces the Developing-tools switch; no first-visit pop-ups
+
+The landing page menu no longer has a "Developing tools" toggle: being signed in is all it ever meant, so it is now an **Admin log in** (password form) and, when signed in, a stylised **Project plan** button and a **Log out of admin** button. The session, the API and what admin unlocks are unchanged.
+
+"About this tool" no longer opens by itself on a first visit, and "Show tool tips again" is gone from the menu: the (i) on each topics page and the menu item open it. Removed from ToolShell, DecisionShell, CSShell, Unit Circle and Parallel Lines; `shouldAutoOpenAbout`, `markAboutSeen`, `resetAboutSeen` and `setLivePaths` are deleted from `src/shared/about.ts`.
 
 Agent: Claude Code
 Notes: Planner Handoff block "standalone Generators restyle".

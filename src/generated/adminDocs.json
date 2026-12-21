@@ -150,7 +150,7 @@
       ],
       [
        "`src/shared/layoutMode.ts`",
-       "Decides phone, tablet or laptop layout, including the \"View as\" override",
+       "Decides phone, tablet or laptop layout, from the screen",
        "Never read `matchMedia` yourself; use `useLayoutMode()`"
       ],
       [
@@ -456,7 +456,7 @@
    "blocks": [
     {
      "t": "p",
-     "s": "**For:** telling the teacher in plain words what the tool is for. **How it works:** opened from the burger menu (\"About this tool\"); it says what the whole tool is for, then lists each sub-tool with its purpose; a sub-tool opens to show what each of its levels means and what its Question Options do (each one explained in a sentence, such as what 'Extended Range' extends; the same note appears when you hover an option's ⓘ). The level text is the same as in the level (i), which gives the quick version for the tab you are on. It does not explain the modes. It opens by itself the first time a live tool is used on a device (never from a shared link or a lesson step) and then stays out of the way; \"Show tool tips again\" on the landing page menu brings that back. On a phone it is a full-screen sheet. **Where:** every ToolShell and Decision tool, the word games, the Visualiser and the Parallel Lines Explorer (these last ones keep hand-written notes). Each ToolShell tool also has a level (i) beside the level buttons: it says what Level 1, 2 and 3 mean, and tapping a level opens a fuller pop-up with what can be chosen at that level and a button to switch to it."
+     "s": "**For:** telling the teacher in plain words what the tool is for. **How it works:** opened from the burger menu (\"About this tool\"); it says what the whole tool is for, then lists each sub-tool with its purpose; a sub-tool opens to show what each of its levels means and what its Question Options do (each one explained in a sentence, such as what 'Extended Range' extends; the same note appears when you hover an option's ⓘ). The level text is the same as in the level (i), which gives the quick version for the tab you are on. It does not explain the modes. It never opens by itself: the (i) on each topics page and the burger menu item open it. On a phone it is a full-screen sheet. **Where:** every ToolShell and Decision tool, the word games, the Visualiser and the Parallel Lines Explorer (these last ones keep hand-written notes). Each ToolShell tool also has a level (i) beside the level buttons: it says what Level 1, 2 and 3 mean, and tapping a level opens a fuller pop-up with what can be chosen at that level and a button to switch to it."
     }
    ]
   },
@@ -591,16 +591,6 @@
     {
      "t": "p",
      "s": "**For:** learning the key formulas, definitions, what a situation implies, and the common mistakes of a Further Maths topic, and a quick check of what a student remembers. **How it works:** choose a topic (the statements, AS or AS and A2), then one of four decks: **Formulas**, **Definitions**, **Implications** (what a situation tells you: maximum speed implies zero acceleration and zero resultant force) or **Common mistakes**, or a mix. Each deck shows its size and a coloured bar of where the student stands. The card turns over; the student says Not yet or Got it. Every card is in one of three piles (learning, getting there, secure): Not yet sends it back to the first, Got it moves it up, and a secure card comes back after a week. Fronts are always a clear prompt (\"State…\", \"Define…\", \"What does this imply?\"). Formula and definition cards can also be asked back to front, and some cards carry a mechanics diagram. The piles are kept on the student's own device and nowhere else. **Where:** Further Mechanics hub, under Revision; Work, Energy and Power (MC1 to MC7) so far. **Plan:** `specs/flashcards/further-mechanics-mc.md`."
-    }
-   ]
-  },
-  {
-   "title": "View as (Auto · Mobile · Tablet · Desktop)",
-   "level": 3,
-   "blocks": [
-    {
-     "t": "p",
-     "s": "**For:** previewing the phone or tablet layout, or fixing a device that guesses wrong. **How it works:** a landing-page menu setting, stored per device, that every shell obeys. **Where:** landing page burger menu."
     }
    ]
   },
@@ -2404,7 +2394,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Use the shared View as controls. Follow the current sizing rules in CLAUDE.md. Use screenshots for visual judgement when needed."
+       "s": "Check each size with a real viewport (headless Chromium); the layout follows the screen, there is no \"View as\" setting. Follow the current sizing rules in CLAUDE.md. Use screenshots for visual judgement when needed."
       },
       {
        "t": "ul",

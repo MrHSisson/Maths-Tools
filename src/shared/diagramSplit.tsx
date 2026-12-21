@@ -31,7 +31,7 @@ type QuestionRenderer = (
   q: AnyQuestion, showAnswer: boolean, compact?: boolean, idx?: number, qo?: QOSnapshot, fontClass?: string,
 ) => JSX.Element | null;
 
-const usePhone = () => useLayoutMode().phone;   // ToolShell's narrow (phone) layout, honouring the landing page's "view as" setting
+const usePhone = () => useLayoutMode().phone;   // ToolShell's narrow (phone) layout
 
 /** Phone question: the prompt, then the diagram SMALL (so the page is not just a huge picture); tap it to enlarge and tap
  *  again to shrink. Once the answer is showing the diagram is in the step picture slot and this is no longer drawn. */

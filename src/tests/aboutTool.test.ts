@@ -1,6 +1,6 @@
 // "About this tool": the generated Question Options topic, the summary/topic split, and the once-per-tool first visit.
-import { describe, expect, it, beforeEach } from "vitest";
-import { buildAbout, applyAbout, describeOptions, setLivePaths, shouldAutoOpenAbout, markAboutSeen, resetAboutSeen } from "../shared/about";
+import { describe, expect, it } from "vitest";
+import { buildAbout, applyAbout, describeOptions } from "../shared/about";
 import type { InfoSection, ToolConfig, ToolEntry } from "../shared/types";
 
 const entry = (over: Partial<ToolEntry> = {}): ToolEntry => ({
@@ -67,32 +67,6 @@ describe("applyAbout", () => {
     expect(cfg.tools.a.levelLabels).toEqual(["1", "2", "3"]);
     expect(() => applyAbout(cfg, { purpose: "P", tools: {} })).toThrow(/missing/);
     expect(() => applyAbout(cfg, { purpose: "P", tools: { a: { purpose: "x" }, b: { purpose: "y" } } })).toThrow(/unknown/);
-  });
-});
-
-describe("first visit", () => {
-  const store = new Map<string, string>();
-  beforeEach(() => {
-    store.clear();
-    (globalThis as unknown as { window: unknown }).window = { localStorage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => { store.set(k, v); }, removeItem: (k: string) => { store.delete(k); } } };
-    setLivePaths(["/live"]);
-  });
-  it("opens once for a live tool, then not again", () => {
-    expect(shouldAutoOpenAbout("/live", "")).toBe(true);
-    markAboutSeen("/live");
-    expect(shouldAutoOpenAbout("/live", "")).toBe(false);
-  });
-  it("never opens for a tool that is not live, or from a shared link", () => {
-    expect(shouldAutoOpenAbout("/dev", "")).toBe(false);
-    expect(shouldAutoOpenAbout("/live", "?mode=worksheet")).toBe(false);
-  });
-  it("can be reset", () => {
-    markAboutSeen("/live"); resetAboutSeen();
-    expect(shouldAutoOpenAbout("/live", "")).toBe(true);
-  });
-  it("does not open when storage is blocked", () => {
-    (globalThis as unknown as { window: unknown }).window = { localStorage: { getItem: () => { throw new Error("blocked"); }, setItem: () => { throw new Error("blocked"); }, removeItem: () => {} } };
-    expect(shouldAutoOpenAbout("/live", "")).toBe(false);
   });
 });
 

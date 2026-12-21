@@ -27,7 +27,7 @@ import TopicChooser from "./TopicChooser";
 import { DifficultyToggle } from "../components/DifficultyToggle";
 import { MenuDropdown } from "../components/MenuDropdown";
 import { InfoModal } from "../components/InfoModal";
-import { shouldAutoOpenAbout, markAboutSeen, type AboutModel } from "../about";
+import type { AboutModel } from "../about";
 import { OptionGrid, SegButtons, usePopover, QOTabs, QO_TABS_ABOVE } from "../components/QOPopovers";
 import { PAGE_BG, getQuestionBg } from "../colors";
 import { GlossCaption, glossSegments } from "./glossary";
@@ -181,11 +181,6 @@ function DecisionShellInner({ generate, solve, renderCanvas, renderSolution, con
   const short = layout.short;
   const [menuOpen, setMenuOpen] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
-  const arrivalSearch = useRef(typeof window === "undefined" ? "" : window.location.search);
-  useEffect(() => {   // "About this tool" opens once per live tool per device, from a plain address only
-    const path = window.location.pathname;
-    if (shouldAutoOpenAbout(path, arrivalSearch.current)) { markAboutSeen(path); setInfoOpen(true); }
-  }, []);
   const [levelInfoOpen, setLevelInfoOpen] = useState(false);
   const [printOpen, setPrintOpen] = useState(false);
   const [setupOpen, setSetupOpen] = useState(false); // laptop: the one setup sheet (question type, level, options) that the question page keeps out of sight
