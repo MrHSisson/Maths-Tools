@@ -9,6 +9,7 @@ Organise AQA Mathematics 7357 by chapter and make the scope of each tool clear.
 - Pure A–I can appear on all three papers. Vectors J joins Mechanics P–S on Paper 2. Statistics K–O joins Pure A–I on Paper 3.
 - Use 7356 for AS boundaries and 7357 for the complete course.
 - Treat the specification as an index. Record textbook reading, assessment evidence and independent review separately.
+- Search across strands by skill, AQA point or Cambridge reference such as Book 1 Ch 22. A point link such as /a-level-statistics#O1 opens that point. Select All for the full chapter. Keep reading suggestions provisional.
 
 ## Workflow
 1. Open a strand and check the statement against the AQA PDF.

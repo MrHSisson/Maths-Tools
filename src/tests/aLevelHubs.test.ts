@@ -1,3 +1,4 @@
+import { findPoints, locationLabel, preview, readings } from "../tools/ALevel/navigation";
 import { expect, it } from "vitest";
 import { emptyPlan, isProjectPlan, makeNode } from "../../api/_projectPlan";
 import { ALL_TOOLS } from "../registry";
@@ -52,4 +53,32 @@ it("moves only default Pure filings and preserves saved work and shared location
   expect(migrated.nodes.find(n => n.id === custom.id)).toEqual(custom);
   expect(migrated.nodes.find(n => n.id === kb.id)?.sharedIn).toContain("playbook:a-level-maths");
   expect(withCatalogue(migrated)).toEqual(migrated);
+});
+
+it("maps every point to a provisional locator across all 44 chapters", () => {
+  const chapters = new Set<string>();
+  const sections = new Set<string>();
+  for (const c of course.flatMap(chaptersFor)) {
+    expect(preview(c)).toBeTruthy();
+    for (const s of c.statements) {
+      expect(findPoints(s.ref)[0]?.href).toMatch(new RegExp("#" + s.ref + "$"));
+      expect(readings(s.ref).length).toBeGreaterThan(0);
+      for (const p of readings(s.ref)) {
+        expect(p.page).toBeGreaterThan(0);
+        expect(p.page).toBeLessThanOrEqual(p.book === 1 ? 1177 : 1395);
+        chapters.add(p.book + "." + p.chapter);
+        if (typeof p.section === "number") sections.add(locationLabel(p));
+      }
+    }
+  }
+  expect(chapters.size).toBe(44);
+  expect(sections.size).toBe(176);
+});
+
+it("finds skills and exact book chapters across strands", () => {
+  expect(findPoints("pulleys")[0].href).toBe("/a-level-mechanics#R4");
+  expect(findPoints("correlation tests")[0].ref).toBe("O1");
+  expect(findPoints("Book 1 Ch 2").map(m => m.ref)).toEqual(["B1", "B2"]);
+  expect(findPoints("Book 2 Ch 17").map(m => m.ref)).toContain("C4");
+  expect(findPoints(" ")).toEqual([]);
 });

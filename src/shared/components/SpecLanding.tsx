@@ -55,6 +55,7 @@ interface SpecTool { name: string; path: string; live: boolean; revision?: boole
 export interface SpecChapter {
   glance?: React.ReactNode;
   specification?: React.ReactNode;
+  preview?: string;
   id: string;
   name: string;
   statements: SpecStatement[];
@@ -264,6 +265,8 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
   // a chapter has an address of its own (#DB), so a link can open straight to it, and opening one is a step in the browser history, so Back returns to the hub's front page
   const viewOf = useCallback((hash: string): View => {
     const id = hash.replace(/^#/, "");
+    const owner = p.chapters.find(c => c.specification && c.statements.some(s => s.ref === id));
+    if (owner) return { kind: "chapter", id: owner.id };
     return id === "papers" && SHOW_OLDER_PAPERS && p.papers ? { kind: "papers" } : id && p.chapters.some(c => c.id === id) ? { kind: "chapter", id } : { kind: "home" };
   }, [p.chapters, p.papers]);
   const [view, setViewState] = useState<View>(() => viewOf(typeof window === "undefined" ? "" : window.location.hash));
@@ -330,7 +333,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                 const open = shownTools(c.tools, planning).filter(t => !t.revision), ac = accentOf(ci);
                 return (
                   <button key={c.id} onClick={() => setView({ kind: "chapter", id: c.id })}
-                    className={`${card} group relative flex min-h-[110px] min-w-0 flex-col justify-between gap-3 overflow-hidden p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-lift ${open.length === 0 ? "opacity-80" : ""}`}>
+                    className={`${card} group relative flex min-h-[110px] min-w-0 flex-col justify-between gap-3 overflow-hidden p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-lift ${open.length === 0 && !c.specification ? "opacity-80" : ""}`}>
                     <span className={`absolute inset-y-0 left-0 w-1.5 ${ac.band}`} aria-hidden />
                     <div className="flex items-start justify-between gap-2 pl-1">
                       <div className="min-w-0">
@@ -339,6 +342,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                       </div>
                       <ChevronRight size={22} className={`mt-1 shrink-0 text-slate-400 group-hover:text-slate-700`} />
                     </div>
+                    {c.preview && <p className="flex-1 pl-1 text-sm leading-5 text-slate-600">{c.preview}</p>}
                     <p className={`pl-1 text-sm font-medium ${open.length ? ac.text : "text-slate-500"}`}>
                       {c.specification ? `${c.statements.length} statement${c.statements.length === 1 ? "" : "s"}${open.length ? " · " + open.length + " generator" + (open.length === 1 ? "" : "s") : ""}` : open.length ? `${open.length} Generator${open.length === 1 ? "" : "s"} Available` : planning ? toolState(c, planning) : "Coming Soon"}
                     </p>
@@ -383,7 +387,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
 
               <SectionTabs specification={!!chapter.specification} current={current} has={has} onPick={setSection} />
 
-              {current === "glance" && (chapter.specification ?? chapter.glance)}
+              {current === "glance" && (chapter.specification ? <div key={window.location.hash}>{chapter.specification}</div> : chapter.glance)}
               <div className="mt-5 flex flex-col gap-4 pb-6">
                 {(current === "practise" ? practiseCards : current === "flashcards" ? revisionCards : []).map(t => (
                   <section key={t.name} className={`${card} overflow-hidden`}>

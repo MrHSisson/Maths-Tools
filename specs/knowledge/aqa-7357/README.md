@@ -14,6 +14,12 @@ The hub grouping is for navigation. See 7357 pp 7–9 for paper boundaries. Use 
 
 ## Evidence status
 
-Specification indexed. No chapter textbook collection or examination pairs have been indexed here. No Layer 1b decision or Layer 2 approval. Existing tools demonstrate selected skills only. The A-level chapter records are separate from 7367 Further Mathematics, including where names overlap.
+Specification indexed. Cambridge section starts are indexed separately below. Exam pairs remain unindexed. No Layer 1b decision or Layer 2 approval. Existing tools demonstrate selected skills only. The A-level chapter records are separate from 7367 Further Mathematics, including where names overlap.
 
 The public hubs and Project plan read the same chapter data. Keep future private working materials outside Git. Follow the [workflow](../workflow.md) and [methodology](../methodology.md) when source material arrives. Test binary access with the independent reviewer before extending extraction.
+
+## Cambridge navigation
+
+[Navigation](navigation.json) maps AQA points to provisional reading suggestions for Cambridge A Level Mathematics for AQA Student Books 1 and 2. Labels are short descriptions for search. The 176 numbered section starts and two additional practice locations use one-based original PDF pages in Harry’s copies. A location can support several points. Book 2 chapter 17 section 2, for example, links parametric modelling C4 with projectile trajectories Q5. The private Cambridge index translates these pages to working parts and contains answer and solution locators.
+
+These pointers do not certify what a section covers. Use the AQA documents for boundaries. Book numbers do not determine AS scope. Keep the PDFs and private file IDs out of site data. No formal Layer 1b or Layer 2 decision follows from adding a pointer.
