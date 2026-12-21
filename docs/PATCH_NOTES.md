@@ -64,6 +64,15 @@ Still to do / next
 Agent: Codex
 Notes: Maths Tools — Build Log, “Decision extraction (Codex)”.
 
+## 2026-12-21 — AQA A-Level Maths hubs
+
+Open A-Level for Pure Mathematics, Statistics and Mechanics. Browse all 19 chapters, compare AS and A-level scope and follow references to AQA’s PDFs. The existing Pure generators retain their addresses. Vectors are linked from Mechanics.
+
+Branch `codex/kb-teacher-review` adds the 7357 chapter index, three public hubs and Project plan records. The Knowledge Base menu links to specification summaries. Textbooks and exam evidence remain unindexed for these chapters.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, “A-Level Maths hubs (Codex)”.
+
 ## 2026-12-20 — Algebra Tiles and Negative Counters restyled; desktop only
 
 The two whiteboard sandboxes (`src/tools/Interactive/AlgebraTiles.tsx`, `NegativeCounters.tsx`) had the old dark-blue header bar with a white Home label and burger. They now share `src/shared/components/SandboxChrome.tsx`: a `PAGE_BG` header with a hairline under it, a round Home button, a `font-semibold` title and a round menu button (`SandboxHeader`). Chrome only: the tray, canvas, tools, hotbar and menu contents are unchanged.

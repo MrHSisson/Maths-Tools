@@ -1,8 +1,9 @@
+import { course, chaptersFor } from "../tools/ALevel/course";
 import { FurtherMathsProgress, layerLabels, topicLayers } from "./FurtherMathsProgress";
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowLeft, BookOpen, ArrowRight, Check, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Search, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { structureSections, cardDotRows, chapterDeliverableIds, hubTitles, knowledgeParts, playbookParents, studioRows, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
+import { structureSections, cardDotRows, chapterDeliverableIds, hubTitles, knowledgeParts, playbookParents, studioRows, chapterMatrix, matrixHubs, regularHubs, furtherHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan, type TaskList } from "../../api/_projectPlan";
 import { readerTopics } from "../../api/_knowledgeTopics";
 import { useProjectPlan } from "./useProjectPlan";
@@ -1017,7 +1018,8 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
       {playbook && <PlaybookBody book={playbook} />}
       {playbook?.id === "depth" && <DepthRollout index={index} select={select} />}
       {cardDotRows(node.id).map(dots => <CardDots key={dots.title} id={node.id} dots={dots} plan={plan} index={index} save={save} />)}
-      {(playbook?.id === "a-level-further-maths" || playbook?.id === "knowledge-base") && <ChapterMatrix hubs={Object.values(matrixHubs).flat()} index={index} select={select} />}
+      {(playbook?.id === "a-level-further-maths" || playbook?.id === "knowledge-base") && <ChapterMatrix hubs={furtherHubs} index={index} select={select} />}
+      {(playbook?.id === "a-level-maths" || playbook?.id === "knowledge-base") && <ChapterMatrix hubs={regularHubs} index={index} select={select} />}
       {playbook?.id === "studio-migration" && <StudioMatrix index={index} select={select} />}
       {playbook && playbook.id !== "knowledge-base" && Object.values(playbookParents).includes(playbook.id) && <PlaybookParts parent={playbook.id} index={index} select={select} />}
       {playbook && matrixHubs[playbook.id] && <ChapterMatrix hubs={matrixHubs[playbook.id]} index={index} select={select} />}
@@ -1080,7 +1082,7 @@ function KnowledgeMenu({ read }: { read: (topic: string) => void }) {
   return <section aria-label="Knowledge Base topics" className="mx-auto w-full max-w-2xl overflow-y-auto overscroll-contain p-4">
     <h3 className="border-b border-slate-200 py-2 text-sm font-semibold text-slate-900">Knowledge Base</h3>
     <h4 className="border-b border-slate-300 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-slate-700">AQA · A-Level Further Maths</h4>
-    {Object.values(matrixHubs).flat().map(hub => {
+    {furtherHubs.map(hub => {
       const { rows } = chapterMatrix([hub]);
       const available = rows.filter(row => readerTopics.has(row.id.slice(5)));
       return <Collapsible key={hub} label={hubTitles[hub]} title={hubTitles[hub]} defaultOpen={available.length > 0}
@@ -1098,6 +1100,15 @@ function KnowledgeMenu({ read }: { read: (topic: string) => void }) {
         })}</ul>
       </Collapsible>;
     })}
+    <h4 className="border-b border-slate-300 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-slate-700">AQA · A-Level Maths · 7357</h4>
+    {course.map(strand => <Collapsible key={strand.id} label={strand.name} title={strand.name}
+      action={<span className="pr-1 text-xs text-slate-500">Specification only</span>}>
+      <ul className="divide-y divide-slate-200">{chaptersFor(strand).map(c => <li key={c.id}>
+        <a href={`/${strand.id}#${c.id}`} target="_blank" rel="noreferrer" className="flex min-h-11 items-center justify-between gap-2 px-1 text-sm font-medium text-teal-800 hover:bg-teal-50">
+          {c.id} · {c.name}<span className="text-xs">Spec ↗</span>
+        </a>
+      </li>)}</ul>
+    </Collapsible>)}
   </section>;
 }
 

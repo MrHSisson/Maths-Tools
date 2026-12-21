@@ -40,7 +40,7 @@ describe("shared project plan", () => {
   });
 
   it("keeps every dot out of the tree, and leaves the roadmap dot in the plan but off the screen", () => {
-    expect([...chapterDeliverableIds].filter(id => id.startsWith("spec:"))).toHaveLength(84);
+    expect([...chapterDeliverableIds].filter(id => id.startsWith("spec:"))).toHaveLength((12 + 19) * 7);
     expect(cardDots("spec:DD")?.cells.map(cell => cell.title)).toEqual(["Textbook", "Exam Questions", "Subtools", "Exam Question Generator", "Topic on a Page", "Flashcards"]);
     expect(cardDots("spec:DD")?.cells.every(cell => chapterDeliverableIds.has(cell.id))).toBe(true);
     expect(chapterDeliverableIds.has("spec:DD:roadmap")).toBe(true);
@@ -75,7 +75,7 @@ describe("shared project plan", () => {
     const initial = withCatalogue({ ...emptyPlan, nodes: [saved] });
     expect(isProjectPlan(initial)).toBe(true);
     expect(initial.nodes.find(node => node.id === tool.id)).toEqual({ ...saved, parent: "spec:MC" });
-    expect([...chapterDeliverableIds].filter(id => id.startsWith("spec:"))).toHaveLength(84);
+    expect([...chapterDeliverableIds].filter(id => id.startsWith("spec:"))).toHaveLength((12 + 19) * 7);
     for (const chapter of initial.nodes.filter(node => /^spec:[DM][A-G]$/.test(node.id))) {
       expect(initial.nodes.filter(node => node.parent === chapter.id && chapterDeliverableIds.has(node.id))
         .map(node => node.title)).toEqual(["Textbook", "Exam Questions", "Flashcards", "Topic on a Page", "Exam Question Generator", "Subtools", "Student Roadmap", "Desktop", "Mobile"]);
@@ -94,7 +94,7 @@ describe("shared project plan", () => {
   it("gives Decision Maths and Further Mechanics each their own chapter matrix, on their own playbook card", () => {
     const initial = withCatalogue(emptyPlan);
     const ids = new Set(initial.nodes.map(node => node.id));
-    expect(Object.keys(matrixHubs).sort()).toEqual(["further-discrete", "further-mechanics"]);
+    expect(Object.keys(matrixHubs).sort()).toEqual(["a-level-mechanics", "a-level-pure", "a-level-statistics", "further-discrete", "further-mechanics"]);
     expect(chapterMatrix(matrixHubs["further-discrete"]).rows).toHaveLength(7);
     expect(chapterMatrix(matrixHubs["further-mechanics"]).rows).toHaveLength(5);
     for (const hubs of Object.values(matrixHubs)) {
@@ -142,7 +142,7 @@ describe("shared project plan", () => {
   it("gives every playbook one card, starting empty, and keeps it stable", () => {
     const first = withCatalogue(emptyPlan);
     const cards = first.nodes.filter(node => node.id.startsWith("playbook:") && node.parent === null);
-    expect(cards).toHaveLength(23);
+    expect(cards).toHaveLength(27);
     expect(cards.map(card => card.id)).toContain("playbook:workbench");
     expect(cards.map(card => card.id)).not.toContain("playbook:ideas");
     expect(cards.map(card => card.id)).not.toContain("playbook:project-plan");
@@ -331,7 +331,7 @@ describe("Shared locations", () => {
     const initial = withCatalogue(emptyPlan);
     const books = initial.nodes.filter(n => n.id === "playbook:knowledge-base");
     expect(books).toHaveLength(1);
-    expect(books[0].sharedIn).toEqual(["playbook:a-level-further-maths"]);
+    expect(books[0].sharedIn).toEqual(["playbook:a-level-further-maths", "playbook:a-level-maths"]);
     const unlinked = { ...initial, nodes: initial.nodes.map(n => n === books[0] ? { ...n, sharedIn: [] } : n) };
     expect(withCatalogue(unlinked)).toEqual(unlinked);
     expect(isProjectPlan(initial)).toBe(true);
