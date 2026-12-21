@@ -3,7 +3,7 @@ import {
   type ToolConfig,
   type ToolMultiSelect,
   type DifficultyLevel,
-  type AnyQuestion,
+  type AnyQuestion, type WorkingStep,
   randInt, pick, step, tStep, mStep, fracStr, mStr, pickActive, fmt,
 } from "../../shared";
 import { applyAbout } from "../../shared";
@@ -150,6 +150,35 @@ const sideLatex = (xCoef: number, constant: number): string => {
 const flagOr = (vals: Record<string, boolean>, key: string, fallback: boolean): boolean =>
   key in vals ? vals[key] : fallback;
 
+
+// The working for  p·x + q = r·x + s  — the one way every tool explains a linear equation (docs/design/TECHNIQUES_GUIDE.md):
+// each step does one thing to BOTH sides and shows the equation that results; the last line reads  x = value.
+const solveWorking = (L: [number, number], R: [number, number], opening?: WorkingStep): WorkingStep[] => {
+  let [p, q] = L, [r, s] = R;
+  const side = (x: number, k: number) => (x === 0 ? `${k}` : sideLatex(x, k));
+  const eq = () => `${side(p, q)} = ${side(r, s)}`;
+  const steps: WorkingStep[] = opening ? [opening] : [];
+  if (p !== 0 && r !== 0) {
+    // take away the smaller x term, so the x term that is left has the larger coefficient
+    const gone = p > r ? r : p;
+    const term = `${coefStr(Math.abs(gone))}x`;
+    steps.push(mStep(gone > 0 ? `Subtract ${term} from both sides` : `Add ${term} to both sides`, (p -= gone, r -= gone, eq())));
+  }
+  const xLeft = p !== 0;
+  const k = xLeft ? q : s;
+  if (k !== 0) {
+    if (xLeft) { q = 0; s -= k; } else { s = 0; q -= k; }
+    steps.push(mStep(k > 0 ? `Subtract ${k} from both sides` : `Add ${-k} to both sides`, eq()));
+  }
+  const coef = xLeft ? p : r, m = xLeft ? s : q, value = fmt(m / coef);
+  if (coef !== 1) {
+    steps.push(mStep(`Divide both sides by ${coef}`, [`x = \\dfrac{${m}}{${coef}}`, ...(`${m}` === value ? [] : [`= ${value}`])]));
+  } else if (!xLeft) {
+    steps.push(mStep("Write x on the left", `x = ${m}`));
+  }
+  return steps;
+};
+
 // ── 6. Question generators ────────────────────────────────────────────────────
 
 // Attempt to generate a Level 1 question satisfying constraints.
@@ -198,11 +227,7 @@ const tryLevel1 = (
     const lhsLatex = swap ? sideLatex(c, d) : sideLatex(a, b);
     const rhsLatex = swap ? sideLatex(a, b) : sideLatex(c, d);
 
-    const working = [
-      mStep("Reduce x's:", `${lhsLatex} = ${rhsLatex} \\rightarrow ${coefStr(xCoef)}x = ${rhs}`),
-      mStep("Isolate constant:", `${coefStr(xCoef)}x = ${rhs}`),
-      mStep("Divide:", `x = \\frac{${rhs}}{${xCoef}} = ${xStr}`),
-    ];
+    const working = swap ? solveWorking([c, d], [a, b]) : solveWorking([a, b], [c, d]);
 
     return {
       kind: "simple",
@@ -291,12 +316,8 @@ const tryLevel2 = (
         display: `${leftLatex2} = ${rightLatex2}`,
         displayLatex: `${leftLatex2} = ${rightLatex2}`,
         answer: `x = ${xStr2}`, answerLatex: `x = ${xStr2}`,
-        working: [
-          mStep("Expand brackets:", `${leftLatex2} = ${rightLatex2} \\rightarrow ${leftLatex2} = ${expandedRight2}`),
-          mStep("Reduce x's:", `${leftLatex2} = ${expandedRight2} \\rightarrow ${coefStr(xCoef2)}x = ${rhs2}`),
-          mStep("Isolate constant:", `${coefStr(xCoef2)}x = ${rhs2}`),
-          mStep("Divide:", `x = \\frac{${rhs2}}{${xCoef2}} = ${xStr2}`),
-        ],
+        working: solveWorking([leftC, leftD], [expandedXR, expandedBR],
+          mStep("Expand the brackets", [`${leftLatex2} = ${rightLatex2}`, `\\rightarrow ${leftLatex2} = ${expandedRight2}`])),
         key: `l2r-${leftC}-${leftD}-${rightM}-${rightA}-${rightP}-${id2}`, difficulty: "level2",
       };
     } else {
@@ -329,12 +350,8 @@ const tryLevel2 = (
     const expandedLeft = sideLatex(expandedXL, expandedBL);
     const expandedRight = sideLatex(c, d);
 
-    const working = [
-      mStep("Expand brackets:", `${leftLatex} = ${rightLatex} \\rightarrow ${expandedLeft} = ${expandedRight}`),
-      mStep("Reduce x's:", `${expandedLeft} = ${expandedRight} \\rightarrow ${coefStr(xCoef)}x = ${rhs}`),
-      mStep("Isolate constant:", `${coefStr(xCoef)}x = ${rhs}`),
-      mStep("Divide:", `x = \\frac{${rhs}}{${xCoef}} = ${xStr}`),
-    ];
+    const working = solveWorking([expandedXL, expandedBL], [c, d],
+      mStep("Expand the brackets", [`${leftLatex} = ${rightLatex}`, `\\rightarrow ${expandedLeft} = ${expandedRight}`]));
 
     return {
       kind: "simple",
@@ -381,11 +398,7 @@ const tryLevel3 = (
       const id = Math.floor(Math.random() * 1_000_000);
       const leftDisplay = `${b} - ${a === 1 ? "" : a}x`;
       const rightDisplay = sideLatex(c, d);
-      const working = [
-        mStep("Reduce x's:", `${leftDisplay} = ${rightDisplay} \\rightarrow ${b} ${d >= 0 ? `- ${d}` : `+ ${Math.abs(d)}`} = ${c === 1 ? "" : c}x + ${a === 1 ? "" : a}x`),
-        mStep("Isolate constant:", `${rhs} = ${xCoef === 1 ? "" : xCoef}x`),
-        mStep("Divide:", `x = \\frac{${rhs}}{${xCoef}} = ${xStr}`),
-      ];
+      const working = solveWorking([-a, b], [c, d]);
       return {
         kind: "simple", display: `${leftDisplay} = ${rightDisplay}`, displayLatex: `${leftDisplay} = ${rightDisplay}`,
         answer: `x = ${xStr}`, answerLatex: `x = ${xStr}`,
@@ -416,11 +429,7 @@ const tryLevel3 = (
       const id = Math.floor(Math.random() * 1_000_000);
       const leftDisplay = `${b} - ${a === 1 ? "" : a}x`;
       const rightDisplay = `${d} - ${c === 1 ? "" : c}x`;
-      const working = [
-        mStep("Reduce x's:", `${leftDisplay} = ${rightDisplay} \\rightarrow ${b - d} = ${a === 1 ? "" : a}x - ${c === 1 ? "" : c}x`),
-        mStep("Isolate constant:", `${b - d} = ${xCoef === 1 ? "" : xCoef === -1 ? "-" : xCoef}x`),
-        mStep("Divide:", `x = \\frac{${b - d}}{${xCoef}} = ${xStr}`),
-      ];
+      const working = solveWorking([-a, b], [-c, d]);
       return {
         kind: "simple", display: `${leftDisplay} = ${rightDisplay}`, displayLatex: `${leftDisplay} = ${rightDisplay}`,
         answer: `x = ${xStr}`, answerLatex: `x = ${xStr}`,
@@ -454,7 +463,7 @@ const generateQuestion = (
     return tryLevel1(constants, allowInteger, allowDecimal, allowPositive, allowNegative, xSide) ?? {
       kind: "simple", display: "3x + 4 = x + 10", displayLatex: "3x + 4 = x + 10",
       answer: "x = 3", answerLatex: "x = 3",
-      working: [mStep("Reduce x's:", "3x + 4 = x + 10 \\rightarrow 2x + 4 = 10"), mStep("Isolate constant:", "2x = 6"), mStep("Divide:", "x = 3")],
+      working: solveWorking([3, 4], [1, 10]),
       key: `l1-fallback-${id}`, difficulty: "level1",
     };
   }
@@ -466,7 +475,7 @@ const generateQuestion = (
     return tryLevel2(bracketSide, allowInteger, allowDecimal, allowPositive, allowNegative, allowPosConst, allowNegConst) ?? {
       kind: "simple", display: "2(x + 3) = 3x + 1", displayLatex: "2(x + 3) = 3x + 1",
       answer: "x = 5", answerLatex: "x = 5",
-      working: [mStep("Expand brackets:", "2(x + 3) = 3x + 1 \\rightarrow 2x + 6 = 3x + 1"), mStep("Reduce x's:", "2x + 6 = 3x + 1 \\rightarrow 6 - 1 = 3x - 2x"), mStep("Isolate constant:", "5 = x"), mStep("Divide:", "x = 5")],
+      working: solveWorking([2, 6], [3, 1], mStep("Expand the brackets", ["2(x + 3) = 3x + 1", "\\rightarrow 2x + 6 = 3x + 1"])),
       key: `l2-fallback-${id}`, difficulty: "level2",
     };
   }
@@ -476,7 +485,7 @@ const generateQuestion = (
   return tryLevel3(negCount, allowInteger, allowDecimal, allowPositive, allowNegative) ?? {
     kind: "simple", display: "10 - 2x = 8 - x", displayLatex: "10 - 2x = 8 - x",
     answer: "x = 2", answerLatex: "x = 2",
-    working: [mStep("Reduce x's:", "10 - 2x = 8 - x \\rightarrow 10 - 8 = 2x - x"), mStep("Isolate constant:", "2 = x"), mStep("Divide:", "x = 2")],
+    working: solveWorking([-2, 10], [-1, 8]),
     key: `l3-fallback-${id}`, difficulty: "level3",
   };
 };

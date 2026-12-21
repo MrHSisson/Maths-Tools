@@ -11,7 +11,6 @@ import { PinButton } from "./PinButton";
 import { QuestionDisplay, AnswerDisplay } from "./QuestionDisplay";
 import { InlineQOPanel } from "./QOPopovers";
 import { DepthMode } from "./DepthMode";
-import { SkillOverlay } from "../skills";
 
 interface NarrowShellProps {
   config: ToolConfig;
@@ -38,8 +37,6 @@ interface NarrowShellProps {
     narrowDrawerOpen: boolean;
     setNarrowDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
     infoModal: React.JSX.Element | null;
-    openSkillId: string | null;
-    setOpenSkillId: React.Dispatch<React.SetStateAction<string | null>>;
     levelInfoDialog: React.JSX.Element | null;
   };
   levels: {
@@ -86,7 +83,7 @@ interface NarrowShellProps {
 
 export function NarrowShell(props: NarrowShellProps) {
   const { config, toolKeys, currentTool, questionRenderer, answerRenderer, qBg, renderNavBar, renderWorkedExample, getToolSettings, getInstruction, getQOSnapshot, keeperOn } = props;
-  const { mode, setMode, narrowStarted, setNarrowStarted, launchStep, setLaunchStep, narrowDrawerOpen, setNarrowDrawerOpen, infoModal, openSkillId, setOpenSkillId, levelInfoDialog } = props.nav;
+  const { mode, setMode, narrowStarted, setNarrowStarted, launchStep, setLaunchStep, narrowDrawerOpen, setNarrowDrawerOpen, infoModal, levelInfoDialog } = props.nav;
   const { difficulty, toolLevels, showLevelToggle, levelInfoBtn, setDifficultyGuarded, selectTool } = props.levels;
   const { toolMultiSelect, getDropdownValue, setDropdownValue, getVariableValues, setVariableValue, setMultiSelectValue } = props.options;
   const { showDepth, toolDepthItems, depthItemId, setDepthItemId, depthOptionInfo, depthActiveOptions } = props.depth;
@@ -149,7 +146,6 @@ export function NarrowShell(props: NarrowShellProps) {
     <div>
       {renderNavBar(true, config.pageTitle, crumbs)}
       {infoModal}{levelInfoDialog}
-      {openSkillId && <SkillOverlay skillId={openSkillId} onClose={() => setOpenSkillId(null)} />}
 
       <div className="min-h-screen px-3 pt-3 pb-24" style={{ backgroundColor: PAGE_BG }}>
         <div className={`max-w-md mx-auto`}>

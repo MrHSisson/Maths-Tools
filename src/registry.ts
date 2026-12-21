@@ -213,6 +213,32 @@ export const CATEGORIES: CategoryMeta[] = [
     name: 'Workshop',
     subject: 'Classroom',
     tools: [
+      { id: 'studio-layouts', path: '/studio-layouts', name: 'Layout Guide', description: 'The standard for how a Decision or Mechanics tool shows its working: none, one or two pictures, steps or canvas, laptop and phone, on real Studio pages', enabled: false, load: () => import('./tools/TeacherTools/StudioLayouts') },
+      { id: 'workbench', path: '/workbench', name: 'Workbench', description: 'The design spaces in one place: every lab, library and design page in one place', enabled: false, load: () => import('./tools/TeacherTools/Workbench') },
+      { id: 'toolshell-lab', path: '/toolshell-lab', name: 'ToolShell Lab', description: 'Any tool in its three modes at the phone size and the laptop size, side by side, each a real running copy', enabled: false, load: () => import('./tools/TeacherTools/ToolShellLab') },
+      { id: 'print-elements', path: '/print-elements', name: 'Print Elements', description: 'Every kind of element a printed question holds (text, statement, table, diagram, tableau, graph) on a real question, with left or centre for each', enabled: false, load: () => import('./tools/TeacherTools/PrintElements') },
+      { id: 'studio-lab', path: '/studio-lab', name: 'Exam Question Lab', description: 'The exam question template, designed on its own outside the Decision shell, running on real Linear Programming exam questions', enabled: false, load: () => import('./tools/TeacherTools/StudioLab') },
+      { id: 'tool-shell', path: '/tool-shell', name: 'Tool Shell', description: 'A tool shell for developing new tools', enabled: false, load: () => import('./tools/TeacherTools/ToolShell') },
+    ],
+  },
+];
+
+export const ALL_TOOLS: ToolMeta[] = CATEGORIES.flatMap((c) => c.tools);
+
+/** Decision and Mechanics tools that have a Studio page: the tool's id and the Studio page's path. The Studio page is the New design of the tool (see `newLoad`). */
+export const STUDIO_PAGE: Record<string, string> = { "lp-formulate": "/studio-formulating", "lp-graphical": "/studio-graphical", "lp-simplex": "/studio-simplex", "lp-exam": "/studio-lab", "game-payoffs": "/studio-game-payoffs", "game-playsafe": "/studio-game-playsafe", "game-dominance": "/studio-game-dominance", "game-mixed": "/studio-game-mixed", "game-lp": "/studio-game-lp", "network-fundamentals": "/studio-network-fundamentals", "network-modelling": "/studio-network-modelling", "minimum-spanning-tree": "/studio-minimum-spanning-tree", "travelling-salesperson": "/studio-travelling-salesperson", "route-inspection": "/studio-route-inspection", "cpa-networks": "/studio-cpa-networks", "cpa-times": "/studio-cpa-times", "cpa-changes": "/studio-cpa-changes", "cpa-charts": "/studio-cpa-charts", "cpa-exam": "/studio-cpa-exam", "work-done": "/studio-work-done", energy: "/studio-energy", power: "/studio-power", "elastic-strings": "/studio-elastic", "dimensional-analysis": "/studio-dimensional-analysis" };
+
+/** The Studio page of each tool as its original route opens it when Design is New. Network Flows is the one tool split across several Studio pages: the first sends the visitor on to the right one. */
+const NEW_PAGE: Record<string, string> = { ...STUDIO_PAGE, "network-flows": "/studio-network-flows" };
+
+/** A Studio page's path, and the route of the tool it is the New design of (a link to the page opens the Classic one when the switch is turned to Classic). */
+export const CLASSIC_ROUTE: Record<string, string> = {
+  ...Object.fromEntries(Object.entries(NEW_PAGE).map(([id, studio]) => [studio, ALL_TOOLS.find((t) => t.id === id)?.path ?? ""])),
+  ...Object.fromEntries(["/studio-flows", "/studio-flow-cuts", "/studio-flow-max", "/studio-flow-augment", "/studio-flow-refine", "/studio-flow-exam"].map((p) => [p, "/network-flows"])),
+};
+
+/** Routes that are not tools: the Studio pages (the New design of each Decision and Mechanics tool), the old dashboard address (it opens the Project plan) and the technique previews. Never on the landing page; reachable by address. */
+export const PAGES: ToolMeta[] = [
       { id: 'studio-formulating', path: '/studio-formulating', name: 'Studio Formulating', description: 'Formulating Linear Programmes shown in the Studio design: the same generator, working and Question Options, on the new page', enabled: false, load: () => import('./tools/TeacherTools/StudioFormulating') },
       { id: 'studio-graphical', path: '/studio-graphical', name: 'Studio Graphical LP', description: 'Graphical Linear Programming shown in the Studio design: the same generator, working and Question Options, on the new page', enabled: false, load: () => import('./tools/TeacherTools/StudioGraphical') },
       { id: 'studio-simplex', path: '/studio-simplex', name: 'Studio Simplex', description: 'The Simplex Algorithm shown in the Studio design: the same generator, working and Question Options, on the new page', enabled: false, load: () => import('./tools/TeacherTools/StudioSimplex') },
@@ -243,50 +269,12 @@ export const CATEGORIES: CategoryMeta[] = [
       { id: 'studio-energy', path: '/studio-energy', name: 'Studio Energy', description: 'Energy shown in the Studio design: the same generator, working and Question Options, on the new page', enabled: false, load: () => import('./tools/TeacherTools/StudioEnergy') },
       { id: 'studio-power', path: '/studio-power', name: 'Studio Power', description: 'Power shown in the Studio design: the same generator, working and Question Options, on the new page', enabled: false, load: () => import('./tools/TeacherTools/StudioPower') },
       { id: 'studio-elastic', path: '/studio-elastic', name: 'Studio Elastic Strings', description: 'Elastic Strings and Springs shown in the Studio design: the same generator, working and Question Options, on the new page', enabled: false, load: () => import('./tools/TeacherTools/StudioElastic') },
-      { id: 'studio-layouts', path: '/studio-layouts', name: 'Studio layout guide', description: 'The standard for how a Decision or Mechanics tool shows its working: none, one or two pictures, steps or canvas, laptop and phone, on real Studio pages', enabled: false, load: () => import('./tools/TeacherTools/StudioLayouts') },
-      { id: 'workbench', path: '/workbench', name: 'Workbench', description: 'The design spaces in one place: the labs (ToolShell, Studio, Print Elements, Grapher) and every Studio page', enabled: false, load: () => import('./tools/TeacherTools/Workbench') },
-      { id: 'toolshell-lab', path: '/toolshell-lab', name: 'ToolShell Lab', description: 'Any tool in its three modes at the phone size and the laptop size, side by side, each a real running copy', enabled: false, load: () => import('./tools/TeacherTools/ToolShellLab') },
-      { id: 'print-elements', path: '/print-elements', name: 'Print Elements', description: 'Every kind of element a printed question holds (text, statement, table, diagram, tableau, graph) on a real question, with left or centre for each', enabled: false, load: () => import('./tools/TeacherTools/PrintElements') },
-      { id: 'studio-lab', path: '/studio-lab', name: 'Studio Lab', description: 'The exam question template, designed on its own outside the Decision shell, running on real Linear Programming exam questions', enabled: false, load: () => import('./tools/TeacherTools/StudioLab') },
-      { id: 'tool-shell', path: '/tool-shell', name: 'Tool Shell', description: 'A tool shell for developing new tools', enabled: false, load: () => import('./tools/TeacherTools/ToolShell') },
-      { id: 'skills', path: '/skills', name: 'Skill Library', description: 'Browse every core skill taught through short slide sequences — the drill-downs linked from worked-example steps', enabled: false, load: () => import('./tools/TeacherTools/SkillLibrary') },
-      { id: 'techniques', path: '/techniques', name: 'Technique Library', description: 'Browse the reusable pedagogical working-step blocks (the engine behind natural worked examples), rendered on sample inputs', enabled: false, load: () => import('./tools/TeacherTools/TechniqueLibrary') },
-    ],
-  },
-];
-
-export const ALL_TOOLS: ToolMeta[] = CATEGORIES.flatMap((c) => c.tools);
-
-/** Decision and Mechanics tools that have a Studio page: the tool's id and the Studio page's path. The Studio page is the New design of the tool (see `newLoad`). */
-export const STUDIO_PAGE: Record<string, string> = { "lp-formulate": "/studio-formulating", "lp-graphical": "/studio-graphical", "lp-simplex": "/studio-simplex", "lp-exam": "/studio-lab", "game-payoffs": "/studio-game-payoffs", "game-playsafe": "/studio-game-playsafe", "game-dominance": "/studio-game-dominance", "game-mixed": "/studio-game-mixed", "game-lp": "/studio-game-lp", "network-fundamentals": "/studio-network-fundamentals", "network-modelling": "/studio-network-modelling", "minimum-spanning-tree": "/studio-minimum-spanning-tree", "travelling-salesperson": "/studio-travelling-salesperson", "route-inspection": "/studio-route-inspection", "cpa-networks": "/studio-cpa-networks", "cpa-times": "/studio-cpa-times", "cpa-changes": "/studio-cpa-changes", "cpa-charts": "/studio-cpa-charts", "cpa-exam": "/studio-cpa-exam", "work-done": "/studio-work-done", energy: "/studio-energy", power: "/studio-power", "elastic-strings": "/studio-elastic", "dimensional-analysis": "/studio-dimensional-analysis" };
-
-/** The Studio page of each tool as its original route opens it when Design is New. Network Flows is the one tool split across several Studio pages: the first sends the visitor on to the right one. */
-const NEW_PAGE: Record<string, string> = { ...STUDIO_PAGE, "network-flows": "/studio-network-flows" };
-for (const [id, studio] of Object.entries(NEW_PAGE)) {
-  const tool = ALL_TOOLS.find((t) => t.id === id), page = ALL_TOOLS.find((t) => t.path === studio);
-  if (tool && page) tool.newLoad = page.load;
-}
-
-/** A Studio page's path, and the route of the tool it is the New design of (a link to the page opens the Classic one when the switch is turned to Classic). */
-export const CLASSIC_ROUTE: Record<string, string> = {
-  ...Object.fromEntries(Object.entries(NEW_PAGE).map(([id, studio]) => [studio, ALL_TOOLS.find((t) => t.id === id)?.path ?? ""])),
-  ...Object.fromEntries(["/studio-flows", "/studio-flow-cuts", "/studio-flow-max", "/studio-flow-augment", "/studio-flow-refine", "/studio-flow-exam"].map((p) => [p, "/network-flows"])),
-};
-
-/** Routes that are not tools: the old dashboard address (it opens the Project plan) and the technique previews. Never on the landing page; reachable by address. */
-export const PAGES: ToolMeta[] = [
   { id: 'printables', path: '/printables', name: 'Printables', description: 'Ready-made A4 sheets to print and cut out or fill in: number lines for pupils and for the whiteboard, blank tables and grids.', load: () => import('./tools/TeacherTools/Printables') },
   { id: 'admin', path: '/admin', name: 'Tools dashboard (moved)', description: 'The old address of the dashboard, now the full-screen Project plan: opens the plan', load: () => import('./projectPlan/OldDashboard') },
-  { id: 'technique-preview-quadratic-formula', path: '/techniques/quadratic-formula', name: 'Technique Preview — Quadratic Formula', description: 'A real tool page built around the quadraticFormulaSteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/QuadraticFormulaPreview') },
-  { id: 'technique-preview-solving-a-linear-equation', path: '/techniques/solving-a-linear-equation', name: 'Technique Preview — Solving a Linear Equation', description: 'A real tool page built around the solveLinearEquationSteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/SolveLinearEquationPreview') },
-  { id: 'technique-preview-reading-roots-from-factors', path: '/techniques/reading-roots-from-factors', name: 'Technique Preview — Reading Roots from Factors', description: 'A real tool page built around the solveFactorsSteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/SolveFactorsPreview') },
-  { id: 'technique-preview-substituting-back', path: '/techniques/substituting-back', name: 'Technique Preview — Substituting Back', description: 'A real tool page built around the substituteBackSteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/SubstituteBackPreview') },
-  { id: 'technique-preview-making-the-subject', path: '/techniques/making-the-subject', name: 'Technique Preview — Making the Subject', description: 'A real tool page built around the makeSubjectSteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/MakeSubjectPreview') },
-  { id: 'technique-preview-solving-a-linear-chain', path: '/techniques/solving-a-linear-chain', name: 'Technique Preview — Solving a Linear Chain', description: 'A real tool page built around the solveLinearlySteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/SolveLinearlyPreview') },
-  { id: 'technique-preview-full-worked-example', path: '/techniques/full-worked-example', name: 'Technique Preview — Full Worked Example', description: 'A real tool page composing several technique blocks into one full solution — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/FullExamplePreview') },
-  { id: 'technique-preview-simplifying-a-surd', path: '/techniques/simplifying-a-surd', name: 'Technique Preview — Simplify a Surd', description: 'A real tool page built around the simplifySurdSteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/SimplifySurdPreview') },
-  { id: 'technique-preview-collecting-like-surds', path: '/techniques/collecting-like-surds', name: 'Technique Preview — Collect Like Surds', description: 'A real tool page built around the collectLikeSurdsSteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/CollectLikeSurdsPreview') },
-  { id: 'technique-preview-expanding-surd-brackets', path: '/techniques/expanding-surd-brackets', name: 'Technique Preview — Expand Surd Brackets', description: 'A real tool page built around the expandSurdBracketsSteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/ExpandSurdBracketsPreview') },
-  { id: 'technique-preview-rationalising-the-denominator', path: '/techniques/rationalising-the-denominator', name: 'Technique Preview — Rationalise the Denominator', description: 'A real tool page built around the rationaliseDenominatorSteps technique — an accurate, non-popup preview', load: () => import('./tools/TeacherTools/RationaliseDenominatorPreview') },
 ];
+
+for (const [id, studio] of Object.entries(NEW_PAGE)) {
+  const tool = ALL_TOOLS.find((t) => t.id === id), page = [...ALL_TOOLS, ...PAGES].find((t) => t.path === studio);
+  if (tool && page) tool.newLoad = page.load;
+}
 

@@ -2,7 +2,7 @@ import {
   ToolShell,
   type ToolConfig, type ToolVariable, type DifficultyLevel, type AnyQuestion, type WorkingStep,
   type ToolMultiSelect,
-  mStep, randInt, pickActive,
+  randInt, pickActive,
   UNIT_PLURAL as PLURAL, UNIT_FACTORS as FACTORS, unitName, fmtT, buildHops, hopStep, UnitLadder,
   extras,
 } from "../../shared";
@@ -132,7 +132,7 @@ const buildQuestion = (tool: Tool, level: DifficultyLevel, dir: Dir, decimal: bo
     : [`A file is ${start} ${startUnit} in size.`, `How many ${PLURAL[b]} is this?`];
 
   const answerLatex = fmtT(ansT, "{,}");
-  const working: WorkingStep[] = [...hops.map(hopStep), mStep("Answer:", answerLatex, ansUnit)];
+  const working: WorkingStep[] = hops.map((h, i) => hopStep(h, i === hops.length - 1 ? ansUnit : undefined));
 
   return {
     kind: "worded",

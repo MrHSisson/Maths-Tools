@@ -2,15 +2,10 @@
 // SURDS — five interlocking skills: simplify, add/subtract, multiply/divide,
 // expand brackets, rationalise the denominator.
 //
-// The working-step engine — pure computation (src/shared/surds.ts) and the
-// four grain-aware WorkingStep builders (src/shared/techniques/index.ts:
-// simplifySurdSteps, collectLikeSurdsSteps, expandSurdBracketsSteps,
-// rationaliseDenominatorSteps) — was promoted out of this tool into the
-// shared techniques library; this file now pulls it back through
-// "../../shared" like any other tool would, rather than owning it locally.
+// The working-step builders live in ./surdWorking.ts; pure maths is in src/shared/surds.ts.
 // ═══════════════════════════════════════════════════════════════════════════════
 
-import {
+import { withoutRepeatedAnswer,
   ToolShell,
   type ToolConfig,
   type DifficultyLevel,
@@ -18,7 +13,6 @@ import {
   type ToolMultiSelect,
   type SurdTerm,
   type WorkingStep,
-  type Grain,
   randInt, pick, step, mStep, pickActive, bandFromTable, largestNumber,
   simplifySurd,
   collectLikeSurds,
@@ -32,12 +26,9 @@ import {
   bracketedLatex,
   rawFractionToLatex,
   fractionToLatex,
-  simplifySurdSteps,
-  collectLikeSurdsSteps,
-  expandSurdBracketsSteps,
-  rationaliseDenominatorSteps,
 } from "../../shared";
 import { applyAbout } from "../../shared";
+import { simplifySurdSteps, collectLikeSurdsSteps, expandSurdBracketsSteps, rationaliseDenominatorSteps, type Grain } from "./surdWorking";
 import { ABOUT } from "./Surds.about";
 import { BANDS } from "./Surds.calibration";
 import { gcd } from "../../shared";
@@ -1126,13 +1117,14 @@ const generateQuestion = (
 // Exposes internals to the generator smoke-test suite (src/tests/generators.test.ts).
 applyAbout(TOOL_CONFIG, ABOUT);
 
-export const __test = { TOOL_CONFIG, generateQuestion };
+const generateClean = withoutRepeatedAnswer(generateQuestion);
+export const __test = { TOOL_CONFIG, generateQuestion: generateClean };
 
 export default function App() {
   return (
     <ToolShell
       config={TOOL_CONFIG}
-      generateQuestion={generateQuestion}
+      generateQuestion={generateClean}
       // hideAnswerStep: every sub-tool's last working step already states the
       // exact final answer (verified across 300 draws per sub-tool/level in a
       // scratch stress test — see the commit that added this flag), so the

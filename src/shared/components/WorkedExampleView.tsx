@@ -19,9 +19,6 @@ interface WorkedExampleViewProps {
   stepVisualPlacement: "side" | "top" | undefined;
   workingScaffold: { label: string; placement?: "workingBox" | "workingCorner" | "question"; cornerWidth?: number; render: (q: AnyQuestion, showAnswer: boolean, qo?: QOSnapshot) => JSX.Element | null; } | undefined;
   compact: boolean | undefined;
-  /** The drill-down links in step labels open the skill overlay (not live: Developing-tools mode only). */
-  skillLinks: boolean;
-  setOpenSkillId: React.Dispatch<React.SetStateAction<string | null>>;
   hideAnswerStep: boolean;
   workedExampleLayout: "single" | "stacked";
   workedResetNonce: number;
@@ -65,7 +62,7 @@ interface WorkedExampleViewProps {
 
 export function WorkedExampleView(props: WorkedExampleViewProps) {
   const restyle = useRestyle();
-  const { answerRenderer, questionRenderer, stepRenderer, stepVisualRenderer, stepVisualKeepsWorking, stepVisualPlacement, workingScaffold, compact, skillLinks, setOpenSkillId, hideAnswerStep, workedExampleLayout, workedResetNonce } = props;
+  const { answerRenderer, questionRenderer, stepRenderer, stepVisualRenderer, stepVisualKeepsWorking, stepVisualPlacement, workingScaffold, compact, hideAnswerStep, workedExampleLayout, workedResetNonce } = props;
   const { difficulty, toolLevels, showLevelToggle, levelInfoBtn, setDifficultyGuarded } = props.levels;
   const { currentQuestion, showAnswer, setShowAnswer, stagedBtn, getQOSnapshot, handleNewQuestion, getInstruction, qoEl, keeperOn } = props.question;
   const { displayFontSize, setDisplayFontSize, displayFontSizes, canDisplayIncrease, canDisplayDecrease, hideFontControls } = props.font;
@@ -91,7 +88,6 @@ export function WorkedExampleView(props: WorkedExampleViewProps) {
       visualPlacement={stepVisualPlacement}
       qoSnapshot={getQOSnapshot()}
       stepThroughEnabled
-      onOpenSkill={skillLinks ? setOpenSkillId : undefined}
       resetKey={workedResetNonce}
       layout={workedExampleLayout}
       hideAnswerStep={hideAnswerStep}

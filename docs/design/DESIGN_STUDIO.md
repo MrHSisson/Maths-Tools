@@ -65,7 +65,6 @@ Then ask the one routing question and follow that branch.
 |---|---|---|---|---|
 | **Maths tool** — a question generator (Whiteboard / Worked Example / Worksheet, Levels 1–3) | `docs/design/templates/TOOL_SPEC_TEMPLATE.md` | `CLAUDE.md` "How to create a new tool"; `options-and-calibration.md` "TOOL_CONFIG format"; `questions-and-working.md` "Question kinds" | `specs/collecting-like-terms.md`; `src/tools/Algebra/CompletingTheSquare.tsx` | `specs/<tool-id>.md` |
 | **CS tool** — an OCR J277 revision topic (Learn / Study / Cards / Quiz / Fill / Exam) | `docs/design/templates/CS_TOPIC_SPEC_TEMPLATE.md` | "Two subjects — repository map"; then `docs/architecture/CS_SHELL_PLAN.md` (CS) | `src/tools/ComputerScience/CpuArchitecture.tsx` (the 1.1.1 pilot) | `specs/cs/<topic-id>.md` |
-| **Technique** — a reusable working-step block for one recurring move, at three grains | `docs/design/templates/TECHNIQUE_SPEC_TEMPLATE.md` | `questions-and-working.md` "Working step rendering", "fragments"; GLOSSARY §4 | `src/shared/techniques/index.ts` (`quadraticFormulaSteps`) | `specs/techniques/<technique-id>.md` |
 | **Depth bank** — a tool's fixed diagnose / explain / extend questions | `docs/design/templates/DEPTH_SPEC_TEMPLATE.md` | `depth-teach-lessons.md` "Depth — a bank of curated questions"; GLOSSARY §5b | `src/tools/Number/OrderOfOperationsDepth.ts` | `specs/depth/<tool-id>.md` |
 
 Each template is **self-teaching**: its inline comments carry the full authoring

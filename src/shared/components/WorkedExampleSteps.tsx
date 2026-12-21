@@ -6,7 +6,6 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { WorkingStep, QOSnapshot } from "../types";
 import { getStepBg } from "../colors";
 import { MathRenderer } from "./MathRenderer";
-import { SkillLabel } from "../skills";
 import { ScaleToFit } from "./ScaleToFit";
 
 // Shrinks a maths line that's wider than its card instead of letting it clip
@@ -125,7 +124,6 @@ export interface WorkedExampleStepsProps {
   /** Gates whether Step-by-Step (one beat at a time) is reachable at all.
    *  ToolShell and the preview surfaces pass true; false leaves Show All only. */
   stepThroughEnabled: boolean;
-  onOpenSkill?: (id: string) => void;
   /** Changing this resets step/fragment position back to the start (Step-by-Step
    *  vs Show All is left alone). Pass something that changes whenever `working`
    *  represents a genuinely new example — a question's key, a technique+grain
@@ -171,7 +169,7 @@ export interface WorkedExampleStepsProps {
 
 export const WorkedExampleSteps = ({
   working, renderAnswer, stepRenderer, stepVisualRenderer, keepWorking = false, visualPlacement = "side", qoSnapshot,
-  stepThroughEnabled, onOpenSkill, resetKey, layout = "single", hideAnswerStep = false, compact = false, fullscreen = false,
+  stepThroughEnabled, resetKey, layout = "single", hideAnswerStep = false, compact = false, fullscreen = false,
 }: WorkedExampleStepsProps) => {
   const swapSides = useSwapSides();   // picture on the left, steps on the right
   const restyle = useRestyle();   // the restyle: every step a flat row on a numbered line, and the phone's own Back / Next controls
@@ -445,10 +443,10 @@ export const WorkedExampleSteps = ({
         >{i + 1}</span>
         <div className="min-w-0 flex-1 pt-0.5" style={{ color: "#0f172a" }}>
           {custom ?? (s.type === "tStep"
-            ? <p className={text} style={{ fontWeight: on ? 600 : 400 }}><SkillLabel text={s.plain} onOpenSkill={onOpenSkill} /></p>
+            ? <p className={text} style={{ fontWeight: on ? 600 : 400 }}>{s.plain}</p>
             : s.type === "mStep"
               ? <div className="flex flex-col gap-1">
-                  <span className={`text-left ${text}`} style={{ fontWeight: on ? 600 : 400 }}><SkillLabel text={s.label ?? ""} onOpenSkill={onOpenSkill} /></span>
+                  <span className={`text-left ${text}`} style={{ fontWeight: on ? 600 : 400 }}>{s.label ?? ""}</span>
                   <div className={`text-center ${isAnswer ? `font-bold ${maths}` : maths}`} style={isAnswer ? { color: "#166534" } : undefined}><FitWidth>{stepMaths(s, reveal)}</FitWidth></div>
                 </div>
               : <div className={`text-center ${isAnswer ? `font-bold ${maths}` : maths}`} style={isAnswer ? { color: "#166534" } : undefined}><FitWidth>{stepMaths(s, reveal)}</FitWidth></div>
@@ -483,10 +481,10 @@ export const WorkedExampleSteps = ({
         <h4 className="text-xl font-bold mb-2" style={{ color: "#000", ...headerStyle }}>Step {i + 1}</h4>
         <div className="text-2xl" style={{ color: "#000", ...bodyStyle }}>
           {custom ?? (s.type === "tStep"
-            ? <span><SkillLabel text={s.plain} onOpenSkill={onOpenSkill} /></span>
+            ? <span>{s.plain}</span>
             : s.type === "mStep"
               ? <div className="flex flex-col gap-1">
-                  <span className="text-left"><SkillLabel text={s.label ?? ""} onOpenSkill={onOpenSkill} /></span>
+                  <span className="text-left">{s.label ?? ""}</span>
                   <div className="text-center"><FitWidth>{stepMaths(s, reveal)}</FitWidth></div>
                 </div>
               : <div className="text-center"><FitWidth>{stepMaths(s, reveal)}</FitWidth></div>

@@ -110,7 +110,7 @@ const multiplySteps = (aN: number, aD: number, bN: number, bD: number): { steps:
     mStep("Multiply the numerators and denominators:",
       `${fracL(aN, aD)} \\times ${fracL(bN, bD)} = \\dfrac{${aN} \\times ${bN}}{${aD} \\times ${bD}} = ${fracL(rawN, rawD)}`),
   ];
-  if (g > 1) steps.push(mStep(`Simplify (÷${g}):`, `${fracL(rawN, rawD)} = ${fracL(sn, sd)}`));
+  if (g > 1) steps.push(mStep(`Divide top and bottom by ${g}:`, `${fracL(rawN, rawD)} = ${fracL(sn, sd)}`));
   return { steps, sn, sd };
 };
 

@@ -35,7 +35,7 @@ describe("rStepSolve", () => {
   });
   it("explains the middle row when start and end are not a whole-number step apart (18 → 9 → 63)", () => {
     const st = rStepSolve("Scale to find the time:", ["miles", "Minutes"], [[18, 60], [9, 30], [63, 210]], ["\\div 2", "\\times 7"], 0);
-    expect(st[1].plain).toBe("18 doesn't scale to 63 by a whole number. 9 is a common factor of 18 and 63 (18 ÷ 2 = 9, 9 × 7 = 63), so use 9 as a stepping stone");
+    expect(st[1].plain).toBe("18 to 63 is not a whole-number step, so go via 9: ÷ 2, then × 7");
     expect(st.length).toBe(1 + 1 + 3 * 2);
     expect(st[2].plain).toBe("How do we get from 18 to 9? Divide by 2");
   });

@@ -5,7 +5,8 @@ import {
 } from "../../shared";
 import { applyAbout } from "../../shared";
 import { ABOUT } from "./FractionsOfAmounts.about";
-import { gcd } from "../../shared";
+import { gcd, type BarModelData } from "../../shared";
+import { RowBars } from "../../shared/representations/RowBars";
 
 // ── 1. Types ──────────────────────────────────────────────────────────────────
 
@@ -161,6 +162,29 @@ const L2_CONTEXT_TEMPLATES: Record<string, { templates: string[] }> = {
   pound: { templates: ["{name} spends {frac} of a pound{hint} on a sticker. How many pence does {name} spend?","A pencil costs {frac} of a pound{hint}. How many pence does it cost?"] },
 };
 
+// ── Bar model picture ─────────────────────────────────────────────────────────
+// "Find n/d of an amount": the whole bar is cut into d equal boxes (divide by the denominator), then n of them
+// are shaded (multiply by the numerator). Each step carries the bar as it stands at that point.
+const fractionBar = (amount: number, rn: number, rd: number, k: number, shaded: boolean): BarModelData => ({
+  parts: !shaded ? [{ units: rd, tone: 0 }] : [{ units: rn, tone: 0 }, { units: rd - rn, tone: 5 }],
+  unitLabel: `${k}`,
+  braces: [
+    { from: 0, to: rd, label: `${amount}` },
+    ...(shaded ? [{ from: 0, to: rn, label: `${rn * k}`, below: true }] : []),
+  ],
+});
+const withBar = (step: WorkingStep, bar: BarModelData): WorkingStep => ({ ...step, extra: { bar } });
+/** The two working steps of "find n/d of an amount", each with its bar. */
+const fractionOfAmountSteps = (amount: number, rn: number, rd: number, k: number): WorkingStep[] => {
+  const steps = [withBar(mStep("Divide by the denominator:", [`${amount} \\div ${rd}`, `= ${k}`]), fractionBar(amount, rn, rd, k, false))];
+  if (rn > 1) steps.push(withBar(mStep("Multiply by the numerator:", [`${k} \\times ${rn}`, `= ${rn * k}`]), fractionBar(amount, rn, rd, k, true)));
+  return steps;
+};
+const barStepVisual = (step: WorkingStep): JSX.Element | null => {
+  const bar = (step.extra as { bar?: BarModelData } | undefined)?.bar;
+  return bar ? <RowBars profile="tool" model={bar} /> : null;
+};
+
 // ── 6. Finding Amounts (findFraction) ─────────────────────────────────────────
 
 const genFrac = (level: DifficultyLevel, denomRange: string): AnyQuestion => {
@@ -174,7 +198,7 @@ const genFrac = (level: DifficultyLevel, denomRange: string): AnyQuestion => {
       kind: "worded",
       lines: [`Find ${fracStr(1, d)} of ${amount}`],
       answer: `${k}`, answerLatex: `${k}`,
-      working: [mStep("Divide by the denominator:", [`${amount} \\div ${d}`, `= ${k}`])],
+      working: fractionOfAmountSteps(amount, 1, d, k),
       key: `findFraction-level1-${d}-${amount}`, difficulty: level,
     } as AnyQuestion;
   }
@@ -196,10 +220,7 @@ const genFrac = (level: DifficultyLevel, denomRange: string): AnyQuestion => {
       kind: "worded",
       lines: [`Find ${fracStr(rn, rd)} of ${amount}`],
       answer: `${answerN}`, answerLatex: `${answerN}`,
-      working: [
-        mStep("Find the value of one part:", [`${amount} \\div ${rd}`, `= ${k}`]),
-        mStep("Multiply by the numerator:", [`${k} \\times ${rn}`, `= ${answerN}`]),
-      ],
+      working: fractionOfAmountSteps(amount, rn, rd, k),
       key: `findFraction-level2-${rn}-${rd}-${amount}`, difficulty: level,
     } as AnyQuestion;
   }
@@ -238,7 +259,7 @@ const genFrac = (level: DifficultyLevel, denomRange: string): AnyQuestion => {
       lines: [`Find ${fracStr(rn, rd)} of ${amount}`],
       answer: partPlain(ansRN, ansRD), answerLatex: ansLatex,
       working: [
-        mStep("Find the value of one part:", [`${amount} \\div ${rd}`, `= ${partLatex}`]),
+        mStep("Divide by the denominator:", [`${amount} \\div ${rd}`, `= ${partLatex}`]),
         mStep("Multiply by the numerator:", [`${partLatex} \\times ${rn}`, `= ${ansLatex}`]),
       ],
       key: `findFraction-level3-${rn}-${rd}-${amount}`, difficulty: level,
@@ -251,7 +272,7 @@ const genFrac = (level: DifficultyLevel, denomRange: string): AnyQuestion => {
     lines: [`Find ${fracStr(rn, rd)} of ${amount}`],
     answer: `${answerN}`, answerLatex: `${answerN}`,
     working: [
-      mStep("Find the value of one part:", [`${amount} \\div ${rd}`, `= ${k}`]),
+      mStep("Divide by the denominator:", [`${amount} \\div ${rd}`, `= ${k}`]),
       mStep("Multiply by the numerator:", [`${k} \\times ${rn}`, `= ${answerN}`]),
     ],
     key: `findFraction-level3-fallback-${amount}`, difficulty: level,
@@ -274,11 +295,11 @@ const genWordedL1 = (questionType: string): AnyQuestion => {
     : [`${name} has ${total} ${ctx.item}.`, `${fracStr(rn, rd)} of the ${ctx.item} are ${ctx.colour1}.`, `The rest are ${ctx.colour2}.`, `How many ${ctx.item} are ${ctx.colour2}?`];
   const working = isDirect
     ? [
-        mStep("Find the value of one part:", [`${total} \\div ${rd}`, `= ${k}`]),
+        mStep("Divide by the denominator:", [`${total} \\div ${rd}`, `= ${k}`]),
         mStep("Multiply by the numerator:", [`${k} \\times ${rn}`, `= ${fracAmount}`]),
       ]
     : [
-        mStep("Find the value of one part:", [`${total} \\div ${rd}`, `= ${k}`]),
+        mStep("Divide by the denominator:", [`${total} \\div ${rd}`, `= ${k}`]),
         mStep(`${ctx.colour1}:`, [`${k} \\times ${rn}`, `= ${fracAmount}`]),
         mStep(`${ctx.colour2}:`, [`${total} - ${fracAmount}`, `= ${remainder}`]),
       ];
@@ -315,7 +336,7 @@ const genWordedL2 = (showHint: boolean): AnyQuestion => {
   if (qty > 1) working.push(mStep("Work out the total:", [`${qty} \\times ${conv.factor}`, `= ${total}`], conv.convertedUnit));
   else working.push(tStep(`1 ${conv.unit} = ${conv.factor} ${conv.convertedUnit}`));
   working.push(
-    mStep("Find the value of one part:", [`${total} \\div ${rd}`, `= ${part}`]),
+    mStep("Divide by the denominator:", [`${total} \\div ${rd}`, `= ${part}`]),
     mStep("Multiply by the numerator:", [`${part} \\times ${rn}`, `= ${answer}`]),
   );
   return {
@@ -365,7 +386,7 @@ const genWordedL3 = (asFracOfOriginal: boolean, l3Mode: string): AnyQuestion => 
         ? [`${name} has £${total}.`, s1, s2, finalQ]
         : [`${name} has ${total} ${ctx!.item}.`, s1, s2, finalQ];
       const working = [
-        mStep("Find one part:", [`${aL(total, useMoney)} \\div ${rd1}`, `= ${aL(part1, useMoney)}`]),
+        mStep("Divide by the denominator:", [`${aL(total, useMoney)} \\div ${rd1}`, `= ${aL(part1, useMoney)}`]),
         mStep(keep1 ? "Amount kept:" : "Amount given away:", [`${aL(part1, useMoney)} \\times ${rn1}`, `= ${aL(fracPart1, useMoney)}`]),
         keep1
           ? tStep(`They now have ${aP(fracPart1, useMoney)}.`)
@@ -403,7 +424,7 @@ const genWordedL3 = (asFracOfOriginal: boolean, l3Mode: string): AnyQuestion => 
         : [`${name} has ${total} ${ctx!.item}.`, `They ${ctx!.verb1} ${fixedSpend}.`, fs, finalQ];
       const working = [
         mStep("After spending:", [`${aL(total, useMoney)} - ${aL(fixedSpend, useMoney)}`, `= ${aL(remaining1, useMoney)}`]),
-        mStep("Find one part:", [`${aL(remaining1, useMoney)} \\div ${rd1}`, `= ${aL(part1, useMoney)}`]),
+        mStep("Divide by the denominator:", [`${aL(remaining1, useMoney)} \\div ${rd1}`, `= ${aL(part1, useMoney)}`]),
         mStep(keepFrac ? "Amount kept:" : "Amount given away:", [`${aL(part1, useMoney)} \\times ${rn1}`, `= ${aL(fracPart, useMoney)}`]),
         keepFrac
           ? tStep(`They have ${aP(fracPart, useMoney)} left.`)
@@ -425,7 +446,7 @@ const genWordedL3 = (asFracOfOriginal: boolean, l3Mode: string): AnyQuestion => 
         ? [`${name} has £${total}.`, fs, `They then spend £${fixedSpend}.`, finalQ]
         : [`${name} has ${total} ${ctx!.item}.`, fs, `They then ${ctx!.verb1} ${fixedSpend}.`, finalQ];
       const working = [
-        mStep("Find one part:", [`${aL(total, useMoney)} \\div ${rd1}`, `= ${aL(part1, useMoney)}`]),
+        mStep("Divide by the denominator:", [`${aL(total, useMoney)} \\div ${rd1}`, `= ${aL(part1, useMoney)}`]),
         mStep(keepFrac ? "Amount kept:" : "Amount given away:", [`${aL(part1, useMoney)} \\times ${rn1}`, `= ${aL(fracPart, useMoney)}`]),
         keepFrac
           ? tStep(`They now have ${aP(fracPart, useMoney)}.`)
@@ -445,7 +466,7 @@ const genWordedL3 = (asFracOfOriginal: boolean, l3Mode: string): AnyQuestion => 
     lines: ["James has 40 sweets.", `${fracStr(3, 4)} of the sweets are red.`, "How many sweets are red?"],
     answer: "30 sweets", answerLatex: "30", answerSuffix: "sweets",
     working: [
-      mStep("Find the value of one part:", [`40 \\div 4`, `= 10`]),
+      mStep("Divide by the denominator:", [`40 \\div 4`, `= 10`]),
       mStep("Multiply by the numerator:", [`10 \\times 3`, `= 30`]),
     ],
     key: `worded-level3-fallback-${randInt(0, 1_000_000)}`, difficulty: "level3",
@@ -621,7 +642,7 @@ const genAsFracL3 = (steps: string): AnyQuestion => {
       lines = [`${name} has ${total} ${c.item}.`, fs, `They then ${c.verb1} ${fixedSpend} more.`, `Write the number left as a fraction of the original.`, `Give your answer in its simplest form.`];
     }
     const working = [
-      mStep("Find one part:", [`${aL(total, useMoney)} \\div ${rd}`, `= ${aL(part1val, useMoney)}`]),
+      mStep("Divide by the denominator:", [`${aL(total, useMoney)} \\div ${rd}`, `= ${aL(part1val, useMoney)}`]),
       mStep(keepFrac ? "Amount kept:" : "Amount given away:", [`${aL(part1val, useMoney)} \\times ${rn}`, `= ${aL(fracPart, useMoney)}`]),
       keepFrac
         ? tStep(`After keeping: ${aP(fracPart, useMoney)}.`)
@@ -680,6 +701,8 @@ export default function App() {
     <ToolShell
       config={TOOL_CONFIG}
       generateQuestion={generateQuestion}
+      stepVisualRenderer={barStepVisual}
+      stepVisualKeepsWorking
     />
   );
 }

@@ -135,7 +135,7 @@ function sourceFacts(src, tool, specs, testImports, decks) {
     about: existsSync(join(ROOT, tool.file.replace(/\.tsx$/, ".about.ts"))) || has(/\bpurpose:\s*(["'`]|home\.purpose)/),
     // the lesson decks built for this tool
     decks: decks.filter(d => d.tool === tool.id).map(d => d.id),
-    skillLinks: has(/\[\[[a-z0-9-]+\|/),
+
     representations,
     spec: specs.has(tool.id) || specs.has(tool.path.replace(/^\//, "")),
   };

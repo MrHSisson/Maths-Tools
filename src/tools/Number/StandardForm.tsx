@@ -1,4 +1,4 @@
-import {
+import { withoutRepeatedAnswer,
   ToolShell,
   type ToolConfig, type DifficultyLevel, type AnyQuestion, type WorkingStep, type ToolMultiSelect,
   randInt, shuffle, pickActive, mStep, extras,
@@ -296,7 +296,8 @@ const generateQuestion = (
 
 applyAbout(TOOL_CONFIG, ABOUT);
 
-export const __test = { TOOL_CONFIG, generateQuestion };
+const generateClean = withoutRepeatedAnswer(generateQuestion);
+export const __test = { TOOL_CONFIG, generateQuestion: generateClean };
 
 // The Converting tab's developing picture: the place value grid with one row of digits that slides, and a Power cell that rolls. On the whiteboard it starts empty in the
 // working box and fills when the answer is shown; in the worked example each step is a snapshot of it (`pvStep`). Questions from the
@@ -314,7 +315,7 @@ export default function App() {
   return (
     <ToolShell
       config={TOOL_CONFIG}
-      generateQuestion={generateQuestion}
+      generateQuestion={generateClean}
       stepRenderer={placeValueShiftStepRenderer}
       stepVisualRenderer={placeValueShiftStepVisual}
       workingScaffold={workingScaffold}

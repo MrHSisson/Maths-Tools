@@ -334,7 +334,7 @@ function numskills(): RawWord[] {
 // ── Algebra: collecting like terms and the language of an expression ────────
 
 /** [expression as LaTeX, simplified answer in plain text] */
-export const COLLECT: [string, string][] = [
+const COLLECT: [string, string][] = [
   ["3x + 5x", "8x"], ["7y - 2y", "5y"], ["4a + a", "5a"], ["9p - 4p + p", "6p"], ["6m - m", "5m"], ["2x + 3x + 4x", "9x"],
   ["8b - 3b - b", "4b"], ["5c + c - 2c", "4c"], ["x + x", "2x"], ["x + x + x", "3x"], ["10t - 4t", "6t"],
   ["3a + 2b + 4a", "7a + 2b"], ["5x + 2y - 3x", "2x + 2y"], ["4p + 3q - p + q", "3p + 4q"], ["2a + 5 - a + 3", "a + 8"],

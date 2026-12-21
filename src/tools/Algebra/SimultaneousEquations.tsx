@@ -571,7 +571,7 @@ const buildSimeqWorking = (q: SimEqQuestion): WorkingStep[] => {
   if (isLCM && q.scaledEq3Latex && q.scaledEq4Latex) {
     if (getDevMode()) {
       const mag1 = Math.abs(q.a1), mag2 = Math.abs(q.a2);
-      out.push(mStep(`Find the [[lcm|LCM]] of ${mag1} and ${mag2} to scale both equations to the same coefficient:`, `${lcm(mag1, mag2)}`));
+      out.push(mStep(`Find the LCM of ${mag1} and ${mag2} to scale both equations to the same coefficient:`, `${lcm(mag1, mag2)}`));
     }
     out.push(mStep(`Multiply equation (1) by ${q.scaleFactor1}:`, `(3)\\;\\; ${q.scaledEq3Latex}`));
     out.push(mStep(`Multiply equation (2) by ${q.scaleFactor2}:`, `(4)\\;\\; ${q.scaledEq4Latex}`));
@@ -585,9 +585,11 @@ const buildSimeqWorking = (q: SimEqQuestion): WorkingStep[] => {
       : `The ${v1}-coefficients are both negative — subtract ${q.operationDesc} to eliminate ${v1}.`;
   out.push(tStep(opExplain));
   out.push(mStep(`Eliminate ${v1} using ${q.operationDesc}:`, q.afterElimLatex));
-  q.solveVarSteps.forEach((s, i) => out.push(i === 0 ? mStep(`Solve for ${v2}:`, s) : step(s)));
+  // The elimination line already reads "v = n" when the coefficient is 1, so only divide when there is something to divide by.
+  const divBy = q.solveVarSteps.length > 1 ? q.solveVarSteps[0].match(/\\div (-?\d+)/)?.[1] : undefined;
+  if (divBy) out.push(mStep(`Divide both sides by ${divBy}:`, q.solveVarSteps));
   out.push(mStep(`Substitute ${v2} = ${q.v2Val} into equation (1):`, q.subBackSteps[0]));
-  q.subBackSteps.slice(1).forEach(s => out.push(step(s)));
+  if (q.subBackSteps.length > 1) out.push(mStep(`Solve for ${v1}:`, q.subBackSteps.slice(1)));
   return out;
 };
 
@@ -628,15 +630,15 @@ const buildWordedWorking = (q: WordedQuestion): WorkingStep[] => {
   const m1 = Math.abs(a2) / g, m2 = Math.abs(a1) / g;
   const sa1 = a1 * m1, sb1 = b1 * m1, sc1 = c1 * m1;
   const sa2 = a2 * m2, sb2 = b2 * m2, sc2 = c2 * m2;
-  const elim: { latex: string; label?: string }[] = [];
+  const elim: { latex: string | string[]; label?: string; head?: string }[] = [];
   if (m1 === 1 && m2 === 1) { /* already matched */ }
   else if (m1 > 1 && m2 > 1) {
-    elim.push({ label: "(3)", latex: `(1) \\times ${m1}: \\quad ${cStr(sa1,v1)} ${sa1>=0&&sb1>=0?"+":""} ${cStr(sb1,v2)} = ${sc1}` });
-    elim.push({ label: "(4)", latex: `(2) \\times ${m2}: \\quad ${cStr(sa2,v1)} ${sa2>=0&&sb2>=0?"+":""} ${cStr(sb2,v2)} = ${sc2}` });
+    elim.push({ head: `Multiply equation (1) by ${m1}:`, label: "(3)", latex: `${cStr(sa1,v1)} ${sa1>=0&&sb1>=0?"+":""} ${cStr(sb1,v2)} = ${sc1}` });
+    elim.push({ head: `Multiply equation (2) by ${m2}:`, label: "(4)", latex: `${cStr(sa2,v1)} ${sa2>=0&&sb2>=0?"+":""} ${cStr(sb2,v2)} = ${sc2}` });
   } else if (m1 > 1) {
-    elim.push({ label: "(3)", latex: `(1) \\times ${m1}: \\quad ${cStr(sa1,v1)} ${sa1>=0&&sb1>=0?"+":""} ${cStr(sb1,v2)} = ${sc1}` });
+    elim.push({ head: `Multiply equation (1) by ${m1}:`, label: "(3)", latex: `${cStr(sa1,v1)} ${sa1>=0&&sb1>=0?"+":""} ${cStr(sb1,v2)} = ${sc1}` });
   } else {
-    elim.push({ label: "(3)", latex: `(2) \\times ${m2}: \\quad ${cStr(sa2,v1)} ${sa2>=0&&sb2>=0?"+":""} ${cStr(sb2,v2)} = ${sc2}` });
+    elim.push({ head: `Multiply equation (2) by ${m2}:`, label: "(3)", latex: `${cStr(sa2,v1)} ${sa2>=0&&sb2>=0?"+":""} ${cStr(sb2,v2)} = ${sc2}` });
   }
   const sameSign = (sa1 > 0 && sa2 > 0) || (sa1 < 0 && sa2 < 0);
   const remB = sameSign ? sb1 - sb2 : sb1 + sb2;
@@ -647,18 +649,12 @@ const buildWordedWorking = (q: WordedQuestion): WorkingStep[] => {
   else if (m1 > 1 && m2 > 1) { lhsLabel = "(3)"; rhsLabel = "(4)"; }
   else if (m1 > 1) { lhsLabel = "(3)"; rhsLabel = "(2)"; }
   else { lhsLabel = "(1)"; rhsLabel = "(3)"; }
-  elim.push({ latex: `${lhsLabel} ${op} ${rhsLabel}: \\quad ${cStr(remB,v2)} = ${remC}` });
-  if (Math.abs(remB) !== 1) elim.push({ latex: `${v2} = ${remC} \\div ${remB}` });
-  elim.push({ latex: `${v2} = ${v2Val}` });
-  elim.forEach((l, i) => {
-    const ltx = l.label ? `${l.label}\\;\\; ${l.latex}` : l.latex;
-    out.push(i === 0 ? mStep("Solve by elimination:", ltx) : step(ltx));
-  });
-  out.push(tStep(`Substitute ${v2} = ${v2Val} into (1):`));
-  out.push(step(`${cStr(a1,v1)} ${b1>=0?"+":"-"} ${Math.abs(b1)}(${v2Val}) = ${c1}`));
+  elim.push({ head: `Eliminate ${v1} using ${lhsLabel} ${op === "-" ? "−" : "+"} ${rhsLabel}:`, latex: `${cStr(remB,v2)} = ${remC}` });
+  if (remB !== 1) elim.push({ head: `Divide both sides by ${remB}:`, latex: [`${v2} = ${remC} \\div ${remB}`, `${v2} = ${v2Val}`] });
+  elim.forEach(l => out.push(mStep(l.head ?? "", l.label ? `${l.label}\\;\\; ${l.latex}` : l.latex)));
+  out.push(mStep(`Substitute ${v2} = ${v2Val} into equation (1):`, `${cStr(a1,v1)} ${b1>=0?"+":"-"} ${Math.abs(b1)}(${v2Val}) = ${c1}`));
   const rem1 = c1 - b1 * v2Val;
-  if (Math.abs(a1) === 1) out.push(step(`${v1} = ${rem1}`));
-  else { out.push(step(`${cStr(a1,v1)} = ${rem1}`)); out.push(step(`${v1} = ${Math.round(rem1/a1)}`)); }
+  out.push(mStep(`Solve for ${v1}:`, Math.abs(a1) === 1 ? [`${v1} = ${rem1}`] : [`${cStr(a1,v1)} = ${rem1}`, `${v1} = ${Math.round(rem1/a1)}`]));
   return out;
 };
 

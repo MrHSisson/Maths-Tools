@@ -1,4 +1,210 @@
 {
+ "techniques": [
+  {
+   "title": "Algebra",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "head": [
+      "Move",
+      "Steps (label → what is written)"
+     ],
+     "rows": [
+      [
+       "Solve a linear equation",
+       "*Expand the brackets* (if any) → *Subtract / Add … from both sides* (the smaller x term first, then the constant) → *Divide both sides by …* (skipped when the coefficient is 1). Each step shows the equation that results; the last line reads x = …"
+      ],
+      [
+       "Expand a bracket",
+       "*Multiply each term in the bracket by the term outside* → *Collect like terms* (if any)"
+      ],
+      [
+       "Expand double brackets",
+       "*Multiply each term in the first bracket by each term in the second* (four products on one line) → *Collect like terms*"
+      ],
+      [
+       "Collect like terms",
+       "*Group the like terms* → *Collect like terms*"
+      ],
+      [
+       "Factorise: common factor",
+       "*Find the highest common factor* → *Take it out of each term*"
+      ],
+      [
+       "Factorise: x² + bx + c",
+       "*Find two numbers that multiply to c and add to b* → *Write the brackets*"
+      ],
+      [
+       "Factorise: ax² + bx + c",
+       "*Find two numbers that multiply to ac and add to b* → *Split the middle term* → *Factorise in pairs* → *Take out the common bracket*"
+      ],
+      [
+       "Difference of two squares",
+       "*Write as a difference of two squares* → *Write as (a − b)(a + b)*"
+      ],
+      [
+       "Solve by factorising",
+       "*Factorise* → *Set each factor equal to zero and solve*"
+      ],
+      [
+       "Quadratic formula",
+       "*Write down a, b and c* → *Substitute into the quadratic formula* → *Simplify under the root* → *Take + and − in turn*"
+      ],
+      [
+       "Complete the square",
+       "*Factor out a* (if a ≠ 1) → *Halve the coefficient of x* → *Write (x + h)² − h²* → *Multiply the bracket by a* (if a ≠ 1) → *Add the constants*"
+      ],
+      [
+       "Simultaneous equations: elimination",
+       "*Label the equations* → *Multiply equation (1) by …* (until a coefficient matches) → *Eliminate x using (1) − (2)* (or +) → *Solve for y* → *Substitute y = … into equation (1)* → *Solve for x*"
+      ],
+      [
+       "Simultaneous equations: substitution",
+       "*Rearrange equation (2) to make y the subject* → *Substitute into equation (1)* → *Solve for x* → *Substitute x = … into y = …*"
+      ],
+      [
+       "Make the subject",
+       "*Undo … on both sides*, one operation per step, in reverse order of operations"
+      ],
+      [
+       "Gradient of a line",
+       "*Find the change in y* → *Find the change in x* → *Divide the change in y by the change in x*"
+      ],
+      [
+       "Equation of a line",
+       "*Write y = mx + c* → *Substitute the gradient* → *Substitute a point to find c* → *Write the equation*"
+      ],
+      [
+       "Simplify a surd",
+       "*Find the largest square factor* → *Split the root* → *Take the square root of the square factor*"
+      ],
+      [
+       "Rationalise a denominator",
+       "*Multiply top and bottom by …* → *Simplify*"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Number",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "head": [
+      "Move",
+      "Steps"
+     ],
+     "rows": [
+      [
+       "Simplify a fraction",
+       "*Divide top and bottom by the HCF*"
+      ],
+      [
+       "Add / subtract fractions",
+       "*Write over a common denominator* (LCM shown) → *Add / Subtract the numerators* → *Simplify*"
+      ],
+      [
+       "Multiply fractions",
+       "*Convert to improper fractions* (if mixed) → *Multiply the numerators and denominators* → *Simplify* → *Convert back to a mixed number* (if asked)"
+      ],
+      [
+       "Divide fractions",
+       "*Keep, flip, change* → then as multiply"
+      ],
+      [
+       "Percentage of an amount",
+       "*Convert to a decimal* → *Multiply by the amount*"
+      ],
+      [
+       "Percentage change",
+       "*Find the multiplier* (100% ± n% as a decimal) → *Multiply by the amount*"
+      ],
+      [
+       "Round",
+       "*Find the rounding digit* → *Look at the digit after it* → *Round up / Round down*"
+      ],
+      [
+       "Standard form",
+       "*Move the decimal point to make a number between 1 and 10* → *Count the places moved: that is the power of 10*"
+      ],
+      [
+       "Index laws",
+       "*Same base: add / subtract the indices* · *Power of a power: multiply the indices* — one law per step, named"
+      ],
+      [
+       "Order of operations",
+       "One operation per step; the label names it: *Brackets* · *Indices* · *Multiply / Divide* · *Add / Subtract*"
+      ],
+      [
+       "Estimate",
+       "*Round each number to 1 significant figure* → *Calculate with the rounded numbers*"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ratio and proportion",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "head": [
+      "Move",
+      "Steps"
+     ],
+     "rows": [
+      [
+       "Fraction of an amount",
+       "*Divide by the denominator* → *Multiply by the numerator*"
+      ],
+      [
+       "Share in a ratio",
+       "*Add the parts to find the total number of parts* → *Find the value of 1 part* → *Multiply by each part*"
+      ],
+      [
+       "Scale (unitary method)",
+       "*Find the value of 1* → *Multiply by …*"
+      ],
+      [
+       "Best buy",
+       "*Find the price of 1 unit for each* → *Compare*"
+      ],
+      [
+       "Speed, distance, time",
+       "*Write the formula* → *Substitute* → *Calculate, with units*"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Geometry",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "head": [
+      "Move",
+      "Steps"
+     ],
+     "rows": [
+      [
+       "Angle fact",
+       "One step per fact: the rule as the label, then the sum, e.g. *Angles on a straight line add up to 180°:* `x = 180° − 69° = 111°`"
+      ],
+      [
+       "Perimeter / area",
+       "*Write the formula* → *Substitute* → *Calculate, with units*"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
  "guide": [
   {
    "title": "The big picture",
@@ -799,22 +1005,12 @@
    ]
   },
   {
-   "title": "Techniques engine",
+   "title": "Techniques guide",
    "level": 3,
    "blocks": [
     {
      "t": "p",
-     "s": "**For:** reusable blocks of worked-example steps (solving a linear equation, substituting back) so many tools explain the same move the same way. **Status:** built and used by a few tools; a Technique Library page shows them in Developing-tools mode."
-    }
-   ]
-  },
-  {
-   "title": "Skill links",
-   "level": 3,
-   "blocks": [
-    {
-     "t": "p",
-     "s": "**For:** a dotted-underline word in the working (for example \"LCM\") that would open a short slide lesson on that skill. **Status:** Developing-tools mode only: the markers are in three tools and show as plain text otherwise."
+     "s": "**For:** reusable blocks of worked-example steps (solving a linear equation, substituting back) so many tools explain the same move the same way. **Status:** the wording of each move is in the Techniques guide (Project plan); tools are being brought into line with it one at a time."
     }
    ]
   },
@@ -2594,7 +2790,8 @@
        "items": [
         "Each step should show a move a teacher would write.",
         "Finish with the answer.",
-        "Share repeated methods across tools and offer brief, standard and full working."
+        "Each move is explained the same way everywhere: the wording is in `docs/design/TECHNIQUES_GUIDE.md`. Tools write their own steps in that shape; there is no shared builder to wire up.",
+        "A developing picture is chosen at the same time as the working is rewritten, for the same tool."
        ]
       }
      ]
@@ -2606,9 +2803,9 @@
       {
        "t": "ul",
        "items": [
-        "Find a similar technique and adapt its structure.",
-        "Preview the steps and any accompanying diagram.",
-        "Check that the technique works in its target tool and ends on the correct answer."
+        "Find the move in the guide. If it is missing and a second tool needs it, add it there first.",
+        "Rewrite the tool's steps to match, and add or fix the picture in the same pass.",
+        "Check the steps end on the correct answer, on phone and laptop."
        ]
       }
      ]
@@ -2620,8 +2817,7 @@
       {
        "t": "ul",
        "items": [
-        "`specs/techniques/README.md`",
-        "`src/shared/techniques/`",
+        "`docs/design/TECHNIQUES_GUIDE.md`",
         "`docs/playbooks/pictures.md`",
         "`docs/reference/toolshell.md`"
        ]
@@ -2634,7 +2830,122 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Preview techniques at /techniques/<slug>. Keep repeated methods in the shared library."
+       "s": "Follow `docs/design/TECHNIQUES_GUIDE.md` for working wording. The old shared builders are gone; each tool writes its own working to the guide."
+      }
+     ]
+    },
+    {
+     "title": "Rollout (working and picture, one tool at a time)",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Picture: the core representation from `docs/reference/pictures.md`; \"has\" = already there. Order: tools whose moves are most inconsistent first."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Tool",
+        "Moves to align",
+        "Picture"
+       ],
+       "rows": [
+        [
+         "solving-linear-equations",
+         "**working done 2026-12-21**",
+         "algebra tiles or balance (to do)"
+        ],
+        [
+         "simultaneous-equations-elimination / -substitution",
+         "both simultaneous rows",
+         "none needed; substitution has graph"
+        ],
+        [
+         "expanding-brackets",
+         "labels done 2026-12-21; has FOIL and grid diagrams",
+         "none more"
+        ],
+        [
+         "completing-the-square",
+         "**working done 2026-12-21**",
+         "area model (to do)"
+        ],
+        [
+         "collecting-like-terms",
+         "collect",
+         "algebra tiles"
+        ],
+        [
+         "equations-of-lines",
+         "gradient, equation of a line",
+         "has graph"
+        ],
+        [
+         "surds",
+         "simplify, rationalise (standard fold hides products)",
+         "none"
+        ],
+        [
+         "iterations",
+         "substitute",
+         "none"
+        ],
+        [
+         "add-subtract-fractions",
+         "common denominator, simplify",
+         "bar model"
+        ],
+        [
+         "multiply-divide-fractions",
+         "multiply, divide, simplify",
+         "area model"
+        ],
+        [
+         "fractions-of-amounts",
+         "labels done 2026-12-21",
+         "bar model on Finding Amounts L1–2 done 2026-12-21"
+        ],
+        [
+         "percentages",
+         "percentage of, change",
+         "bar model / double number line"
+        ],
+        [
+         "ratio-sharing",
+         "share in a ratio",
+         "has bar model"
+        ],
+        [
+         "ratio-manipulation, speed-distance-time",
+         "scale",
+         "has ratio table"
+        ],
+        [
+         "recipes, best-buys",
+         "scale, best buy",
+         "ratio table"
+        ],
+        [
+         "indices, estimation",
+         "index laws, estimate",
+         "none"
+        ],
+        [
+         "rounding, standard-form, decimals, integers",
+         "round, standard form",
+         "has number line / place value / counters"
+        ],
+        [
+         "angle tools, bearings",
+         "angle fact",
+         "has diagrams"
+        ],
+        [
+         "perimeter-and-area",
+         "perimeter / area",
+         "has shapes"
+        ]
+       ]
       }
      ]
     }
@@ -5486,6 +5797,91 @@
     }
    ]
   },
+  "workbench": {
+   "changes": [
+    {
+     "date": "2026-12-21",
+     "title": "Workbench rebuilt, Studio pages and tags removed from the Workshop"
+    },
+    {
+     "date": "2026-12-18",
+     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
+    }
+   ]
+  },
+  "toolshell-lab": {
+   "changes": [
+    {
+     "date": "2026-12-18",
+     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
+    }
+   ]
+  },
+  "print-elements": {
+   "changes": [
+    {
+     "date": "2026-12-18",
+     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
+    }
+   ]
+  },
+  "studio-lab": {
+   "changes": [
+    {
+     "date": "2026-12-13",
+     "title": "Studio Lab: a fresh template for exam questions, outside the Decision shell"
+    }
+   ]
+  },
+  "tool-shell": {
+   "purpose": "TODO: what this tool is for, in one or two plain sentences.",
+   "subTools": [
+    {
+     "key": "tool1",
+     "name": "Sub-Tool 1",
+     "purpose": "TODO: what Sub-Tool 1 is for.",
+     "levels": [
+      "TODO: Level 1",
+      "TODO: Level 2",
+      "TODO: Level 3"
+     ]
+    },
+    {
+     "key": "tool2",
+     "name": "Sub-Tool 2",
+     "purpose": "TODO: what Sub-Tool 2 is for.",
+     "levels": [
+      "TODO: Level 1",
+      "TODO: Level 2",
+      "TODO: Level 3"
+     ]
+    },
+    {
+     "key": "tool3",
+     "name": "Sub-Tool 3",
+     "purpose": "TODO: what Sub-Tool 3 is for.",
+     "levels": [
+      "TODO: Level 1",
+      "TODO: Level 2",
+      "TODO: Level 3"
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "date": "2026-12-18",
+     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
+    },
+    {
+     "date": "2026-10-25",
+     "title": "Admin tidy, the level (i) on every tool, options keep your question"
+    },
+    {
+     "date": "2026-10-17",
+     "title": "Decision shell toolbar: level buttons always shown, Question Options fixed in place; cascade chart reads bottom to top"
+    }
+   ]
+  },
   "studio-formulating": {
    "changes": [
     {
@@ -5563,95 +5959,6 @@
     {
      "date": "2026-12-14",
      "title": "Studio phone working: an open page, not folded lines"
-    }
-   ]
-  },
-  "studio-layouts": {
-   "changes": [
-    {
-     "date": "2026-12-16",
-     "title": "Studio layout guide"
-    }
-   ]
-  },
-  "workbench": {
-   "changes": [
-    {
-     "date": "2026-12-18",
-     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
-    }
-   ]
-  },
-  "toolshell-lab": {
-   "changes": [
-    {
-     "date": "2026-12-18",
-     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
-    }
-   ]
-  },
-  "print-elements": {
-   "changes": [
-    {
-     "date": "2026-12-18",
-     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
-    }
-   ]
-  },
-  "studio-lab": {
-   "changes": [
-    {
-     "date": "2026-12-13",
-     "title": "Studio Lab: a fresh template for exam questions, outside the Decision shell"
-    }
-   ]
-  },
-  "tool-shell": {
-   "purpose": "TODO: what this tool is for, in one or two plain sentences.",
-   "subTools": [
-    {
-     "key": "tool1",
-     "name": "Sub-Tool 1",
-     "purpose": "TODO: what Sub-Tool 1 is for.",
-     "levels": [
-      "TODO: Level 1",
-      "TODO: Level 2",
-      "TODO: Level 3"
-     ]
-    },
-    {
-     "key": "tool2",
-     "name": "Sub-Tool 2",
-     "purpose": "TODO: what Sub-Tool 2 is for.",
-     "levels": [
-      "TODO: Level 1",
-      "TODO: Level 2",
-      "TODO: Level 3"
-     ]
-    },
-    {
-     "key": "tool3",
-     "name": "Sub-Tool 3",
-     "purpose": "TODO: what Sub-Tool 3 is for.",
-     "levels": [
-      "TODO: Level 1",
-      "TODO: Level 2",
-      "TODO: Level 3"
-     ]
-    }
-   ],
-   "changes": [
-    {
-     "date": "2026-12-18",
-     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
-    },
-    {
-     "date": "2026-10-25",
-     "title": "Admin tidy, the level (i) on every tool, options keep your question"
-    },
-    {
-     "date": "2026-10-17",
-     "title": "Decision shell toolbar: level buttons always shown, Question Options fixed in place; cascade chart reads bottom to top"
     }
    ]
   },

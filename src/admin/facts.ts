@@ -18,7 +18,7 @@ export interface ToolFacts {
   subTools: number | null; levels: number | null; lines: number;
   depth: boolean; lessons: boolean; workedSplit: boolean; calibrated: boolean;
   scaffold: boolean; reformat: boolean; customPrint: boolean; printables: boolean; printBasket: boolean; tests: boolean;
-  skillLinks: boolean; spec: boolean; about: boolean; decks: string[]; representations: string[];
+  spec: boolean; about: boolean; decks: string[]; representations: string[];
 }
 
 export const TOOLS: ToolFacts[] = (raw as { tools: ToolFacts[] }).tools;

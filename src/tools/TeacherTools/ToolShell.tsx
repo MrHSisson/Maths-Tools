@@ -274,8 +274,7 @@ const generateQuestion = (
       answerSuffix: "kg",
       working: [
         mStep("Divide by the denominator:", `${amount} \\div ${d} = ${amount / d}`),
-        mStep("Multiply by the numerator:", `${amount / d} \\times ${numer} = ${answerVal}`),
-        mStep("Answer:", `${answerVal}`, "kg"),
+        mStep("Multiply by the numerator:", `${amount / d} \\times ${numer} = ${answerVal}`, "kg"),
       ],
       key: `t2-${level}-${d}-${k}-${numer}-${id}`,
       difficulty: level,

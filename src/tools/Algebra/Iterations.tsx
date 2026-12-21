@@ -150,7 +150,7 @@ const genNumerical = (level: DifficultyLevel, calcSteps: boolean, formulaType: F
     ? `x1=${fmtD(iterations[0], 3)}, x2=${fmtD(iterations[1], 3)}, x3=${fmtD(iterations[2], 3)}`
     : level === "level2" ? `x5=${fmtD(iterations[4], 4)}` : `x=${fmtD(convergedValue!, targetDP)}`;
 
-  const working: WorkingStep[] = [step(`${xSub(0)} = ${x0}`)];
+  const working: WorkingStep[] = [mStep("Start with the first value:", `${xSub(0)} = ${x0}`)];
   for (let i = 0; i < numShow; i++) {
     const prev = i === 0 ? x0 : iterations[i - 1];
     const latex = selected === "quadratic" ? sqrtStep(i + 1, prev, a, b, iterations[i])
@@ -196,26 +196,26 @@ const genRearranging = (level: DifficultyLevel, showTarget: boolean, answerType:
     eqLatex = `x^2 - ${a}x - ${b} = 0`;
     targetLatex = sqrtFormula(a, b);
     iterFn = x => Math.sqrt(a * x + b);
-    working.push(mStep("Start with:", eqLatex));
-    working.push(step(`x^2 = ${a}x + ${b}`));
-    working.push(step(`${xNext} = \\sqrt{${a}x + ${b}}`));
+    working.push(mStep("Write the equation:", eqLatex));
+    working.push(mStep("Rearrange to make x² the subject:", `x^2 = ${a}x + ${b}`));
+    working.push(mStep("Write the iteration formula:", `${xNext} = \\sqrt{${a}x + ${b}}`));
   } else if (level === "level2") {
     a = randInt(2, 5); b = randInt(1, 6); x0 = randInt(1, 2);
     eqLatex = `x^3 - ${a}x - ${b} = 0`;
     targetLatex = cbrtFormula(a, b);
     iterFn = x => Math.cbrt(a * x + b);
-    working.push(mStep("Start with:", eqLatex));
-    working.push(step(`x^3 = ${a}x + ${b}`));
-    working.push(step(`${xNext} = \\sqrt[3]{${a}x + ${b}}`));
+    working.push(mStep("Write the equation:", eqLatex));
+    working.push(mStep("Rearrange to make x³ the subject:", `x^3 = ${a}x + ${b}`));
+    working.push(mStep("Write the iteration formula:", `${xNext} = \\sqrt[3]{${a}x + ${b}}`));
   } else {
     a = randInt(2, 7); b = randInt(1, 3); x0 = randInt(2, 3);
     eqLatex = `x^2 - ${b}x - ${a} = 0`;
     targetLatex = fracFormula(a, b);
     iterFn = x => a / x + b;
-    working.push(mStep("Start with:", eqLatex));
-    working.push(step(`x^2 = ${b}x + ${a}`));
-    working.push(step(`x = ${b} + \\dfrac{${a}}{x}`));
-    working.push(step(`${xNext} = \\dfrac{${a}}{${xn}} + ${b}`));
+    working.push(mStep("Write the equation:", eqLatex));
+    working.push(mStep("Rearrange to make x² the subject:", `x^2 = ${b}x + ${a}`));
+    working.push(mStep("Divide both sides by x:", `x = ${b} + \\dfrac{${a}}{x}`));
+    working.push(mStep("Write the iteration formula:", `${xNext} = \\dfrac{${a}}{${xn}} + ${b}`));
   }
 
   const iterations: number[] = [];
@@ -233,7 +233,7 @@ const genRearranging = (level: DifficultyLevel, showTarget: boolean, answerType:
   const root = roundTo(iterations[iterations.length - 1], 2);
   const numShow = answerType === "first3" ? 3 : iterations.length;
 
-  working.push(step(`${xSub(0)} = ${x0}`));
+  working.push(mStep("Start with the first value:", `${xSub(0)} = ${x0}`));
   for (let i = 0; i < numShow; i++) {
     const prev = i === 0 ? x0 : iterations[i - 1];
     const latex = level === "level1" ? sqrtStep(i + 1, prev, a, b, iterations[i])
