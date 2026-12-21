@@ -859,7 +859,7 @@
    "blocks": [
     {
      "t": "p",
-     "s": "Choose Knowledge Base in the Project plan or open the reader from the Knowledge Base or MC card. Back returns to the plan. Choose a section to read the existing mathematics, tables and evidence. Expand the review panel to see limitations and reach the private source index."
+     "s": "Open the Knowledge Base tab in the Project plan. Expand an option and choose an available chapter. Back returns to the topic list or the card you opened it from. Choose a section to read the existing mathematics, tables and evidence. Expand the review panel to see limitations and reach the private source index."
     }
    ]
   }
@@ -1811,7 +1811,7 @@
       {
        "t": "ul",
        "items": [
-        "The MC reader opens inside Project plan from Knowledge Base or the MC card. Direct links to `/knowledge` also work. One Layer 2 record supplies both the structured and teacher-facing views.",
+        "In Project plan, choose Knowledge Base, expand Further Mechanics and open MC. Only registered topics open in the reader. Direct links to `/knowledge` also work. One Layer 2 record supplies both the structured and teacher-facing views.",
         "Keep private sources behind their existing permissions. Never embed extracted material in the public website bundle."
        ]
       }

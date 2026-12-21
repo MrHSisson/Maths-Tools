@@ -25,3 +25,14 @@ it("serves each reader section from the repository with scoped review limits", a
     expect((await result.json()).markdown).toMatch(/^#/);
   }
 });
+
+it("only opens registered topics, with or without a section", async () => {
+  vi.stubEnv("DEVELOPING_TOOLS_PASSWORD", "test-only");
+  const get = (query: string) => GET(new Request("https://example.org/api/knowledge?" + query, {
+    headers: { cookie: devCookie("test-only") },
+  }));
+  expect(await (await get("topic=MC")).json()).toMatchObject({ topic: "MC", id: "mathematics" });
+  expect(await (await get("topic=MC&section=reports")).json()).toMatchObject({ topic: "MC", id: "reports" });
+  for (const topic of ["MA", "constructor", "../MC", ""])
+    expect((await get("topic=" + topic)).status).toBe(404);
+});

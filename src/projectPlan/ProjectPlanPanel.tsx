@@ -4,6 +4,7 @@ import { ArrowLeft, BookOpen, ArrowRight, Check, ChevronDown, ChevronRight, Home
 import { Link, useLocation } from "react-router-dom";
 import { structureSections, cardDotRows, chapterDeliverableIds, hubTitles, knowledgeParts, playbookParents, studioRows, chapterMatrix, matrixHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan, type TaskList } from "../../api/_projectPlan";
+import { readerTopics } from "../../api/_knowledgeTopics";
 import { useProjectPlan } from "./useProjectPlan";
 import { FEATURES, TOOLS } from "../admin/facts";
 import { ToolsSection } from "../admin/ToolsSection";
@@ -33,10 +34,11 @@ type Save = (plan: ProjectPlan) => Promise<boolean>;
 
 /** the views of the full-screen plan: the three lists that open a card beside them, and the two wide ones */
 type FsView = "site" | "developments" | "tasks" | "features" | "decks";
-const fsNav: { view: FsView; label: string; Icon: typeof MapIcon }[] = [
+const fsNav: { view: FsView | "knowledge"; label: string; Icon: typeof MapIcon }[] = [
   { view: "site", label: "Structure", Icon: MapIcon },
   { view: "tasks", label: "To-Do's", Icon: LayoutGrid },
   { view: "developments", label: "Playbooks", Icon: ListChecks },
+  { view: "knowledge", label: "Knowledge Base", Icon: BookOpen },
   { view: "features", label: "Features", Icon: Sparkles },
   { view: "decks", label: "Decks", Icon: Presentation },
 ];
@@ -930,11 +932,13 @@ function ListPart({ node, list, items, plan, save, index }: { node: PlanNode; li
   </Part>;
 }
 
-function NodeDetail({ node, index, plan, save, select, back, backLabel, expandedIds, toggle, close, readMC }: {
+function NodeDetail({ node, index, plan, save, select, back, backLabel, expandedIds, toggle, close, readTopic }: {
   node: PlanNode; index: PlanIndex; plan: ProjectPlan; save: Save; select: (id: string) => void;
   back: () => void; backLabel: string; expandedIds: ReadonlySet<string>; toggle: (id: string) => void;
-  close: () => void; readMC: () => void;
+  close: () => void; readTopic: (topic: string) => void;
 }) {
+  const topic = node.id === "playbook:knowledge-base" ? "MC" : node.id.startsWith("spec:") ? node.id.slice(5) : "";
+  const reader = readerTopics.get(topic);
   const [action, setAction] = useState<"edit" | "organise" | "add">();
   const editButton = useRef<HTMLButtonElement>(null);
   function closeEditor() {
@@ -1008,7 +1012,7 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
           <li key={id}><button className="min-h-11 break-words text-left text-teal-800 hover:underline" onClick={() => select(id)}>{index.byId.get(id)?.title}</button></li>
         ))}</ul>
       </div>}
-      {(playbook?.id === "knowledge-base" || node.id === "spec:MC") && <button type="button" onClick={readMC} className="flex min-h-11 w-full items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-left text-sm font-semibold text-teal-800 hover:bg-teal-50"><BookOpen size={17} />Read MC · Work, Energy and Power<ChevronRight className="ml-auto" size={16} /></button>}
+      {reader && <button type="button" onClick={() => readTopic(topic)} className="flex min-h-11 w-full items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-left text-sm font-semibold text-teal-800 hover:bg-teal-50"><BookOpen size={17} />Read {topic} · {reader.title}<ChevronRight className="ml-auto" size={16} /></button>}
       {playbook?.id === "knowledge-base" && <PlaybookParts parent={playbook.id} index={index} select={select} />}
       {playbook && <PlaybookBody book={playbook} />}
       {playbook?.id === "depth" && <DepthRollout index={index} select={select} />}
@@ -1072,8 +1076,38 @@ function PanelDivider({ width, min, max, onResize }: {
     }} />;
 }
 
+function KnowledgeMenu({ read }: { read: (topic: string) => void }) {
+  return <section aria-label="Knowledge Base topics" className="mx-auto w-full max-w-2xl overflow-y-auto overscroll-contain p-4">
+    <h3 className="border-b border-slate-200 py-2 text-sm font-semibold text-slate-900">Knowledge Base</h3>
+    <h4 className="border-b border-slate-300 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-slate-700">AQA · A-Level Further Maths</h4>
+    {Object.values(matrixHubs).flat().map(hub => {
+      const { rows } = chapterMatrix([hub]);
+      const available = rows.filter(row => readerTopics.has(row.id.slice(5)));
+      return <Collapsible key={hub} label={hubTitles[hub]} title={hubTitles[hub]} defaultOpen={available.length > 0}
+        action={<span className="pr-1 text-xs text-slate-500">{available.length} available</span>}>
+        <ul className="divide-y divide-slate-200">{rows.map(row => {
+          const code = row.id.slice(5);
+          const ready = readerTopics.has(code);
+          return <li key={row.id}>
+            <button type="button" disabled={!ready} onClick={() => read(code)}
+              className="flex min-h-11 w-full items-center justify-between gap-2 rounded-md px-1 py-2 text-left text-sm font-medium text-teal-800 enabled:hover:bg-teal-50 disabled:font-normal disabled:text-slate-500">
+              {row.chapter}
+              {ready ? <ChevronRight size={16} aria-hidden className="shrink-0" /> : <span className="shrink-0 text-xs">Not available</span>}
+            </button>
+          </li>;
+        })}</ul>
+      </Collapsible>;
+    })}
+  </section>;
+}
+
 export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen, canDock, minWidth, maxWidth, setFullscreen, onResize }: PanelProps) {
-  const [reading, setReading] = useState(false);
+  // Keep the underlying card mounted so returning from the reader preserves its position.
+  const [knowledge, setKnowledge] = useState<{ topic?: string; fromCard?: boolean } | null>(null);
+  const reading = knowledge !== null;
+  function leaveReader() {
+    setKnowledge(current => current?.topic && !current.fromCard ? {} : null);
+  }
   const { pathname, key: pageKey } = useLocation();
   const { search } = useLocation();
   const tool = contextualTools.find(item => item.path.toLowerCase() === pathname.replace(/\/$/, "").toLowerCase());
@@ -1161,7 +1195,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
     if (!open) return;
     function closeOnEscape(event: KeyboardEvent) {
       if (event.key === "Escape" && !event.defaultPrevented) {
-        if (reading) { setReading(false); return; }
+        if (reading) { leaveReader(); return; }
         if (fullscreen) {
           setFullscreen(false);
           return;
@@ -1173,10 +1207,6 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [open, setOpen, fullscreen, setFullscreen, reading]);
 
-  const readerButton = <button type="button" onClick={() => setReading(true)}
-    className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-left text-sm font-semibold text-teal-800 hover:bg-teal-50">
-    <BookOpen size={17} aria-hidden />Knowledge Base
-  </button>;
   const sideBody = (
       <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 [scrollbar-gutter:stable] sm:px-4" key={pathname}>
         {error && <div role="alert" className="mb-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm">
@@ -1192,7 +1222,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
           {trackerOpened && <section hidden={selectedId !== "feature-tracker"} className="space-y-2">
             <ToolsSection compact phone={panelWidth === 0} onOpen={select} />
           </section>}
-          {selected ? <NodeDetail key={selected.id} node={selected} index={index} plan={plan} save={save} select={select} back={() => select(returnView.current)} backLabel={backLabel} expandedIds={expandedIds} toggle={toggleBranch} close={() => setOpen(false)} readMC={() => setReading(true)} />
+          {selected ? <NodeDetail key={selected.id} node={selected} index={index} plan={plan} save={save} select={select} back={() => select(returnView.current)} backLabel={backLabel} expandedIds={expandedIds} toggle={toggleBranch} close={() => setOpen(false)} readTopic={topic => setKnowledge({ topic, fromCard: true })} />
             : selectedId === "feature-tracker" ? null
             : isPlanReference(selectedId) ? <>
               {(!features || (referenceFrom.current && index.byId.has(referenceFrom.current))) && <button className="min-h-11 text-sm text-teal-800 hover:underline" onClick={() => select(referenceFrom.current)}>Back</button>}
@@ -1204,17 +1234,22 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
       </div>
   );
   const openCard = (id: string) => { setFsView("site"); setTree("site"); select(id); };
-  const fullBody = (
-    <div className="flex min-h-0 flex-1">
+  const activeView = reading ? "knowledge" : fsView;
+  const fullNav = (
       <nav aria-label="Project plan sections" className="flex w-48 shrink-0 flex-col gap-1 border-r border-slate-200 bg-white p-3">
-        {fsNav.map(({ view, label, Icon }) => <button key={view} type="button" aria-current={fsView === view ? "page" : undefined} onClick={() => openFsView(view)}
-          className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold ${fsView === view ? "bg-slate-100 text-teal-900" : "text-slate-600 hover:bg-slate-50"}`}>
+        {fsNav.map(({ view, label, Icon }) => <button key={view} type="button" aria-current={activeView === view ? "page" : undefined} onClick={() => {
+          if (view === "knowledge") { setKnowledge({}); return; }
+          setKnowledge(null);
+          openFsView(view);
+        }}
+          className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold ${activeView === view ? "bg-slate-100 text-teal-900" : "text-slate-600 hover:bg-slate-50"}`}>
           <Icon size={18} aria-hidden />{label}
         </button>)}
-        {readerButton}
         {tool && hereId && <button type="button" className="mt-auto flex min-h-11 items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-teal-800 hover:bg-teal-50"
-          onClick={() => { setFsView("site"); setTree("site"); select(hereId); }}>{hereId === tool.id ? "This tool" : "This sub-tool"}</button>}
+          onClick={() => { setKnowledge(null); setFsView("site"); setTree("site"); select(hereId); }}>{hereId === tool.id ? "This tool" : "This sub-tool"}</button>}
       </nav>
+  );
+  const fullBody = (
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         {error && <div role="alert" className="m-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm">
           {error} <button className="ml-1 underline" onClick={reload}>Reload plan</button>
@@ -1229,7 +1264,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
             </div>
             <div className="min-h-0 min-w-0 flex-1 overflow-y-auto p-5 [scrollbar-gutter:stable]">
               {selected
-                ? <div className="mx-auto max-w-3xl"><NodeDetail key={selected.id} node={selected} index={index} plan={plan} save={save} select={select} back={() => select(null)} backLabel={backLabel} expandedIds={expandedIds} toggle={toggleBranch} close={() => setOpen(false)} readMC={() => setReading(true)} /></div>
+                ? <div className="mx-auto max-w-3xl"><NodeDetail key={selected.id} node={selected} index={index} plan={plan} save={save} select={select} back={() => select(null)} backLabel={backLabel} expandedIds={expandedIds} toggle={toggleBranch} close={() => setOpen(false)} readTopic={topic => setKnowledge({ topic, fromCard: true })} /></div>
                 : <p className="mt-16 text-center text-sm text-slate-500">Choose a card on the left to open it here.</p>}
             </div>
           </>}
@@ -1246,7 +1281,6 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
           {fsView === "decks" && <div className="min-h-0 min-w-0 flex-1 overflow-y-auto p-5 [scrollbar-gutter:stable]"><DecksSection /></div>}
         </fieldset>}
       </div>
-    </div>
   );
 
   return <div className="print:hidden">
@@ -1265,23 +1299,29 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
             setOpen(false);
               }}><X size={19} /></button>
         </div>
-        {!reading && !fullscreen && <nav aria-label="Project plan views" className="flex items-center gap-x-2 overflow-x-auto">
-          <button className={viewControl} aria-pressed={!selectedId && tree === "site"} onClick={() => selectTree("site")}>Structure</button>
-          <button className={viewControl} aria-pressed={selectedId === "all-tasks"} onClick={() => select("all-tasks")}>To-Do's</button>
-          <button className={viewControl} aria-pressed={!selectedId && tree === "developments"} onClick={() => selectTree("developments")}>Playbooks</button>
-          <button className={viewControl} aria-pressed={features} onClick={() => select("feature-tracker")}>Features</button>
-          {hereId && <button className={`${viewControl} ml-auto`} aria-pressed={selectedId === hereId} onClick={() => select(hereId)}>{hereId === tool?.id ? "This tool" : "This sub-tool"}</button>}
+        {!fullscreen && <nav aria-label="Project plan views" className={`-mx-2 flex flex-wrap items-center justify-between [container-type:inline-size] [&>button]:px-1 [&>button]:text-xs [@container(min-width:430px)]:[&>button]:text-sm ${hereId ? "[@container(max-width:459px)]:[&>button]:flex-1 [@container(max-width:459px)]:[&>button]:basis-[27%]" : "[@container(max-width:339px)]:[&>button]:flex-1 [@container(max-width:339px)]:[&>button]:basis-[30%]"}`}>
+          <button className={viewControl} aria-pressed={!reading && !selectedId && tree === "site"} onClick={() => { setKnowledge(null); selectTree("site"); }}>Structure</button>
+          <button className={viewControl} aria-pressed={!reading && selectedId === "all-tasks"} onClick={() => { setKnowledge(null); select("all-tasks"); }}>To-Do's</button>
+          <button className={viewControl} aria-pressed={!reading && !selectedId && tree === "developments"} onClick={() => { setKnowledge(null); selectTree("developments"); }}>Playbooks</button>
+          <button className={viewControl} aria-pressed={reading} onClick={() => setKnowledge({})}>Knowledge Base</button>
+          <button className={viewControl} aria-pressed={!reading && features} onClick={() => { setKnowledge(null); select("feature-tracker"); }}>Features</button>
+          {hereId && <button className={viewControl} aria-pressed={!reading && selectedId === hereId} onClick={() => { setKnowledge(null); select(hereId); }}>{hereId === tool?.id ? "This tool" : "This sub-tool"}</button>}
         </nav>}
       </header>
-      {reading && <>
-        <button className="flex min-h-11 items-center gap-2 border-b border-slate-200 bg-white px-4 text-sm font-semibold text-teal-800 hover:bg-teal-50" onClick={() => setReading(false)}>
-          <ArrowLeft size={16} aria-hidden />Back to {selected?.title ?? "project plan"}
-        </button>
-        <Suspense fallback={<p role="status" className="p-4 text-sm">Loading reader…</p>}><KnowledgeReader embedded /></Suspense>
-      </>}
-      <div className={reading ? "hidden" : "contents"}>
-        {!fullscreen && <div className="border-b border-slate-200 bg-white px-1">{readerButton}</div>}
-        {fullscreen ? fullBody : sideBody}
+      <div className="flex min-h-0 flex-1">
+        {fullscreen && fullNav}
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+          {knowledge && <div className={knowledge.topic ? "hidden" : "contents"}>
+            <KnowledgeMenu read={topic => setKnowledge({ topic })} />
+          </div>}
+          {knowledge?.topic && <>
+            <button className="flex min-h-11 items-center gap-2 border-b border-slate-200 bg-white px-4 text-sm font-semibold text-teal-800 hover:bg-teal-50" onClick={leaveReader}>
+              <ArrowLeft size={16} aria-hidden />Back to {knowledge.fromCard ? selected?.title ?? "project plan" : "topics"}
+            </button>
+            <Suspense fallback={<p role="status" className="p-4 text-sm">Loading reader…</p>}><KnowledgeReader key={knowledge.topic} topic={knowledge.topic} /></Suspense>
+          </>}
+          <div className={reading ? "hidden" : "contents"}>{fullscreen ? fullBody : sideBody}</div>
+        </div>
       </div>
       {panelWidth > 0 && <PanelDivider width={panelWidth} min={minWidth} max={maxWidth} onResize={onResize} />}
     </aside>}
