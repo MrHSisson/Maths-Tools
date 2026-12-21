@@ -1,4 +1,4 @@
-import Hub from "./Hub";
+import Hub from "../../shared/components/ALevelHub";
 import { course } from "./course";
 
 export default function Statistics() {

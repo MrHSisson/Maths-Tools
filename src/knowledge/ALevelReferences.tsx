@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
-import { ALL_TOOLS } from "../../registry";
-import { chapterByCode, practice, specification, type Chapter } from "./course";
-import { findPoints, locationLabel, readings } from "./navigation";
+import { ALL_TOOLS } from "../registry";
+import { chapterByCode, practice, specification, type Chapter } from "../tools/ALevel/course";
+import { findPoints, locationLabel, readings } from "../tools/ALevel/navigation";
 
 const link = "font-semibold text-indigo-700 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-900";
 const interactive: Record<string, string> = { E: "unit-circle", O: "p-value" };

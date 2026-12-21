@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import Hub from "../tools/ALevel/Hub";
-import { ChapterReferences } from "../tools/ALevel/References";
+import Hub from "../shared/components/ALevelHub";
+import { ChapterReferences } from "../knowledge/ALevelReferences";
 import { findPoints, locationLabel, readings } from "../tools/ALevel/navigation";
 import { expect, it } from "vitest";
 import { emptyPlan, isProjectPlan, makeNode } from "../../api/_projectPlan";

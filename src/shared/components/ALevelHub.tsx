@@ -1,6 +1,6 @@
 import { ALL_TOOLS } from "../../registry";
-import { SpecLanding, type SpecChapter } from "../../shared/components/SpecLanding";
-import { chaptersFor, generators, practice, type Chapter, type Strand } from "./course";
+import { SpecLanding, type SpecChapter } from "./SpecLanding";
+import { chaptersFor, generators, practice, type Chapter, type Strand } from "../../tools/ALevel/course";
 
 const skills: Record<string, { label: string; as: boolean }> = {
   "factor-theorem": { label: "Find factors and solve polynomials", as: true },

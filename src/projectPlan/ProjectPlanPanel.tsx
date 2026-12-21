@@ -1,4 +1,4 @@
-import { ReferenceSearch, ChapterReferences } from "../tools/ALevel/References";
+import { ReferenceSearch, ChapterReferences } from "../knowledge/ALevelReferences";
 import { course, chaptersFor } from "../tools/ALevel/course";
 import { FurtherMathsProgress, layerLabels, topicLayers } from "./FurtherMathsProgress";
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
