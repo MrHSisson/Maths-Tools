@@ -36,6 +36,11 @@ Keep the split even when a session only touches one.
 Agent: Claude Code
 Notes: The Studio pages are now simply the New design of each tool, so they no longer sit in the Workshop strand or on the Workbench (their routes still work, held in the registry's PAGES). The "Studio" tag is gone from the Decision and Mechanics landing cards. The Workbench is rebuilt as one consistent page: every Workshop page as a card, grouped into Labs, Libraries and Guides, one column on a phone and two on a laptop. Studio Lab is now Exam Question Lab and the Studio layout guide is the Layout Guide.
 
+## 2026-12-21 — Techniques guide
+
+Agent: Claude Code
+Notes: New `docs/design/TECHNIQUES_GUIDE.md`: one table of how each move (factorising, quadratic formula, solving, simplifying, sharing in a ratio and so on) is explained: same step labels, same order, every time. There is nothing to wire up. The worked-solutions playbook now points to it and carries a one-row-per-tool rollout list that pairs the working rewrite with the developing picture for that tool.
+
 ## 2026-12-21 — Every tool opens on a Topics page
 
 Agent: Claude Code
