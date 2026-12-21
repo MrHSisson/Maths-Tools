@@ -232,16 +232,6 @@ export default function LandingPage(): JSX.Element {
   const viewOverride = useViewOverride();
   const swapSides = useSwapSides();
   const { phone } = useLayoutMode();
-  const [subjectMenuOpen, setSubjectMenuOpen] = useState(false);
-  const subjectMenuRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!subjectMenuOpen) return;
-    const close = (e: Event) => { if (subjectMenuRef.current && !subjectMenuRef.current.contains(e.target as Node)) setSubjectMenuOpen(false); };
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setSubjectMenuOpen(false); };
-    document.addEventListener('pointerdown', close);
-    document.addEventListener('keydown', esc);
-    return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', esc); };
-  }, [subjectMenuOpen]);
   useEffect(() => {
     if (!menuOpen) return;
     const h = (e: MouseEvent) => { if (menuRef.current && !menuRef.current.contains(e.target as Node)) { setMenuOpen(false); setUnlockOpen(false); } };
@@ -253,6 +243,9 @@ export default function LandingPage(): JSX.Element {
   const [passwordError, setPasswordError] = useState("");
   // the tab you were on is still the tab when you come back from a tool (Home or the browser's Back)
   const [subjectFilter, setSubjectFilterState] = useState<string>(() => { try { const t = sessionStorage.getItem('mt-landing-tab'); return t && (SUBJECTS as readonly string[]).includes(t) ? t : 'GCSE Maths'; } catch { return 'GCSE Maths'; } });
+  // a phone has no Classroom tab: a remembered Classroom choice falls back to GCSE Maths
+  const subject = phone && subjectFilter === 'Classroom' ? 'GCSE Maths' : subjectFilter;
+  const subjects = phone ? SUBJECTS.filter((k) => k !== 'Classroom') : SUBJECTS;
   const setSubjectFilter = (tab: string) => { setSubjectFilterState(tab); try { sessionStorage.setItem('mt-landing-tab', tab); } catch { /* storage unavailable */ } };
   // the old /?tab=decks address now lands on the Decks page
   useEffect(() => { if (new URLSearchParams(window.location.search).get('tab') === 'decks') navigate('/deck-gallery', { replace: true }); }, [navigate]);
@@ -288,7 +281,7 @@ export default function LandingPage(): JSX.Element {
     return sections;
   };
 
-  const subjectCats = categories.filter(c => inBand(c, subjectFilter) && !(phone && c.hideOnMobile));
+  const subjectCats = categories.filter(c => inBand(c, subject) && !(phone && c.hideOnMobile));
   const totalShown = subjectCats
     .reduce((acc, c) => acc + visibleIn(c.tools).length, 0);
 
@@ -426,33 +419,21 @@ export default function LandingPage(): JSX.Element {
             </div>
           </div>
 
-          {/* Subject — a drop-down on a phone, quiet tabs elsewhere */}
+          {/* Subject — a two-part switch on a phone (GCSE Maths | A-Level; there is no Classroom tab there), quiet tabs elsewhere */}
           {phone ? (
-            <div ref={subjectMenuRef} className="relative mt-6">
-              <button onClick={() => setSubjectMenuOpen(o => !o)} aria-haspopup="listbox" aria-expanded={subjectMenuOpen}
-                className="flex h-12 w-full items-center justify-between rounded-2xl border border-slate-300 bg-white px-4 text-base font-semibold text-blue-900 shadow-card">
-                <span>{subjectFilter}</span>
-                <ChevronDown size={20} className={`text-slate-400 transition-transform ${subjectMenuOpen ? 'rotate-180' : ''}`} />
-              </button>
-              {subjectMenuOpen && (
-                <ul role="listbox" aria-label="Subject" className="absolute left-0 right-0 top-full z-40 mt-1.5 overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-lift">
-                  {SUBJECTS.map((k) => (
-                    <li key={k} role="option" aria-selected={subjectFilter === k}>
-                      <button onClick={() => { setSubjectFilter(k); setSubjectMenuOpen(false); }}
-                        className={`flex h-12 w-full items-center justify-between px-4 text-left text-base font-semibold ${subjectFilter === k ? 'bg-slate-50 text-blue-900' : 'text-slate-700 hover:bg-slate-50'}`}>
-                        {k}
-                        {subjectFilter === k && <span className="h-2 w-2 rounded-full bg-blue-900" aria-hidden="true" />}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
+            <div role="tablist" aria-label="Subject" className="mt-6 grid grid-cols-2 gap-1 rounded-2xl border border-slate-300 bg-slate-100 p-1">
+              {subjects.map((k) => (
+                <button key={k} role="tab" aria-selected={subject === k} onClick={() => setSubjectFilter(k)}
+                  className={`h-11 rounded-xl text-base font-semibold transition-colors ${subject === k ? 'bg-white text-blue-900 shadow-card' : 'text-slate-500 hover:text-slate-800'}`}>
+                  {k}
+                </button>
+              ))}
             </div>
           ) : (
             <div className="flex justify-center gap-8 mt-8 border-b border-slate-200">
-              {SUBJECTS.map((k) => (
+              {subjects.map((k) => (
                 <button key={k} onClick={() => setSubjectFilter(k)}
-                  className={`pb-3 -mb-px text-base font-semibold border-b-2 transition-colors ${subjectFilter === k ? 'border-blue-900 text-blue-900' : 'border-transparent text-slate-500 hover:text-slate-800'}`}>
+                  className={`pb-3 -mb-px text-base font-semibold border-b-2 transition-colors ${subject === k ? 'border-blue-900 text-blue-900' : 'border-transparent text-slate-500 hover:text-slate-800'}`}>
                   {k}
                 </button>
               ))}
@@ -467,7 +448,7 @@ export default function LandingPage(): JSX.Element {
         {q && totalShown === 0 && (
           <p className="text-center text-slate-500 py-12">No tools match “{query.trim()}”.</p>
         )}
-        {SUBJECTS.filter((s) => subjectFilter === s).map((s) => {
+        {SUBJECTS.filter((s) => subject === s).map((s) => {
           if (!subjectCats.length) return null;
           if (q && totalShown === 0) return null;
 

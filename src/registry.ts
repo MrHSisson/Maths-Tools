@@ -52,6 +52,7 @@ interface CategoryMeta {
 export const CATEGORIES: CategoryMeta[] = [
   {
     name: 'Generators',
+    hideOnMobile: true,
     tools: [
       { id: 'times-tables', path: '/times-tables', aliases: ['/timestables'], name: 'Times Tables', description: 'Generate PDFs designed to test and improve TimesTable fluency', load: () => import('./tools/Generators/TimesTablesGenerator'), classicLoad: () => import('./classic/TimesTablesGenerator') },
       { id: 'negative-operations', path: '/negative-operations', name: 'Negative Operations', description: 'Generate PDFs designed to test and improve operations with negative numbers', load: () => import('./tools/Generators/NegativeOperationsGenerator'), classicLoad: () => import('./classic/NegativeOperationsGenerator') },

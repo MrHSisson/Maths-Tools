@@ -31,6 +31,15 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-21 — Phone landing page: no Generators, no Classroom, a two-part subject switch
+
+On a phone (or View as: Mobile) the landing page no longer lists the Generators category (`hideOnMobile` in the registry), and the Classroom tab is gone. The subject drop-down is now a two-part switch, GCSE Maths | A-Level (`src/components/LandingPage.tsx`). A remembered Classroom tab falls back to GCSE Maths on a phone. Laptops and sideways tablets are unchanged: three tabs, Generators listed.
+
+Also brings in Codex's refreshed Maths Tools icon (branch `codex/maths-app-icon`, the upright calculator with the recessed display) so it ships with this branch.
+
+Agent: Claude Code
+Notes: Planner Handoff block "standalone Generators restyle".
+
 ## 2026-12-20 — Algebra Tiles and Negative Counters restyled; desktop only
 
 The two whiteboard sandboxes (`src/tools/Interactive/AlgebraTiles.tsx`, `NegativeCounters.tsx`) had the old dark-blue header bar with a white Home label and burger. They now share `src/shared/components/SandboxChrome.tsx`: a `PAGE_BG` header with a hairline under it, a round Home button, a `font-semibold` title and a round menu button (`SandboxHeader`). Chrome only: the tray, canvas, tools, hotbar and menu contents are unchanged.
@@ -83,6 +92,13 @@ Added a private visual extraction check for 381 pages. Revised exercise and exam
 
 Agent: Codex
 Notes: Build Log block "MC author review (Codex)". Branch codex/knowledge-mc.
+
+## 2026-12-20 — Maths Tools icon
+
+Refreshed the browser and home-screen icons with a blue gradient, a white calculator and an amber equals key. Versioned the icon URLs for cached installs.
+
+Agent: Codex
+Notes: Branch codex/maths-app-icon. Icon assets only. No MC changes.
 
 ## 2026-12-20 — Shared Project Plan records and Knowledge Base
 
