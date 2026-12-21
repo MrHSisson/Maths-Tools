@@ -68,6 +68,13 @@ On the four PDF generators the controls panel is no longer sticky or height-capp
 Agent: Claude Code
 Notes: Planner Handoff block "standalone Generators restyle".
 
+## 2026-12-21 — GCSE target tools laid out as provisional cards in the Project plan
+
+The Project plan has a new group in the site view, **GCSE target tools (provisional)**: 77 threads, 150 target tools (the 155 MathsLinks skills 1A–8P with four merged groups, plus two we created: Collecting Data and Money) and 478 Corbett Maths topics as provisional sub-tools. Each target says whether our live tools cover it (32 Covered, 13 Partial, 105 Gap) and which tool is paired to it. Nothing is built or on the live site: the cards have no route and no registry entry. New playbook **GCSE target tools** documents the decisions, the readable record is in `specs/target-tools/`, and the plan's node limit rose from 1500 to 3000. Tools that span more than one thread (Indices, Percentages, Expanding Brackets, Algebra Tiles) stay as one collective tool for now; the playbook records Harry's decision.
+
+Agent: Claude Code
+Notes: Planner Build Log block "GCSE target tools plan".
+
 ## 2026-12-21 — Admin log in replaces the Developing-tools switch; no first-visit pop-ups
 
 The landing page menu no longer has a "Developing tools" toggle: being signed in is all it ever meant, so it is now an **Admin log in** (password form) and, when signed in, a stylised **Project plan** button and a **Log out of admin** button. The session, the API and what admin unlocks are unchanged.
