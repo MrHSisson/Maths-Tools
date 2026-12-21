@@ -1,0 +1,24 @@
+{
+  "topic": "DF",
+  "qualification": "AQA Further Mathematics 7366 and 7367",
+  "scope": "Game theory. DF1–5 at AS. A-level adds DF6. 7366 PDF 23, 7367 PDF 29–30. 200 supplied page positions in 10 PDFs, 46 exam entries, 40 numbered reports. Exclude surrounding clauses, unrelated chapter content and unavailable material.",
+  "sources": "https://drive.google.com/file/d/18rb0PyTo16Pg69AWiVhfEGVSTX9a46eD/view",
+  "sourceRevision": "861e72124d21468be00ba5364edd52fae95b5d7838ee108fb1776ba6ab93fb4f",
+  "layer": "1b",
+  "step": "audit",
+  "extraction": null,
+  "abstraction": null,
+  "findings": [],
+  "limits": [
+    "Oxford chapter 14 overlaps the wider DD copy. The same pages are not independent corroboration.",
+    "Search text and exercise references are provisional. Confirm all symbols, tables and diagrams on images. No independent decision yet."
+  ],
+  "next": "Audit Layer 1b only. Compare every original with the extract and every extract with print, including question parts, scheme codes and reports. Return file and page ranges seen, unread ranges, stable findings and a scoped verdict. Stop before Layer 2 review.",
+  "dependsOn": [
+    "specs/knowledge/methodology.md",
+    "specs/knowledge/workflow.md",
+    "specs/knowledge/handoff.mjs",
+    "specs/knowledge/mechanics_extract_check.py",
+    "specs/knowledge/decision_extract_check.py"
+  ]
+}

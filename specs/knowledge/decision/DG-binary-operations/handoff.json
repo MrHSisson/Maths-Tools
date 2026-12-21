@@ -1,0 +1,24 @@
+{
+  "topic": "DG",
+  "qualification": "AQA Further Mathematics 7366 and 7367",
+  "scope": "Binary operations. DG1–6 at AS. A-level adds DG7–12. 7366 PDF 23–24, 7367 PDF 30–31. 131 supplied page positions in 9 PDFs, 26 exam entries, 17 numbered reports. Exclude surrounding clauses, unrelated chapter content and unavailable material.",
+  "sources": "https://drive.google.com/file/d/1cS0M2-fHr8tf4u6YPMt_MzWQ9plQTCM-/view",
+  "sourceRevision": "f5f19046f8f810a1b6cfe8f5e7da17a6e9250f2a27b136fefdb1bf4c06a04132",
+  "layer": "1b",
+  "step": "audit",
+  "extraction": null,
+  "abstraction": null,
+  "findings": [],
+  "limits": [
+    "No dedicated legacy question and scheme pair in this collection. Cm pp 24–25 has 0 and 19 in prose. Neither is a new report heading.",
+    "Search text and exercise references are provisional. Confirm all symbols, tables and diagrams on images. No independent decision yet."
+  ],
+  "next": "Audit Layer 1b only. Compare every original with the extract and every extract with print, including question parts, scheme codes and reports. Return file and page ranges seen, unread ranges, stable findings and a scoped verdict. Stop before Layer 2 review.",
+  "dependsOn": [
+    "specs/knowledge/methodology.md",
+    "specs/knowledge/workflow.md",
+    "specs/knowledge/handoff.mjs",
+    "specs/knowledge/mechanics_extract_check.py",
+    "specs/knowledge/decision_extract_check.py"
+  ]
+}

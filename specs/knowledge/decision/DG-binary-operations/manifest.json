@@ -1,0 +1,167 @@
+[
+  {
+    "file": "AS.pdf",
+    "bytes": 138589,
+    "sha256": "4bd8567965e7d25cb3c462ccb66899f912252e7bb6e108a47e366d0b5bb34133"
+  },
+  {
+    "file": "C.pdf",
+    "bytes": 326223,
+    "sha256": "e40d49f472599973c040b47abb7da47f2a88db8bfd104b8474e5fa2e46e45199"
+  },
+  {
+    "file": "C7.pdf",
+    "bytes": 3274463,
+    "sha256": "401739dfbb6aeff309d087ce8c6294b43da0ca012c547431e332985d3caeae65"
+  },
+  {
+    "file": "C8.pdf",
+    "bytes": 2791325,
+    "sha256": "46fb3bd3095123aa67c8469a44e90758884cb4c4abbd1573b42159fa7f1b3ae8"
+  },
+  {
+    "file": "Cm.pdf",
+    "bytes": 593247,
+    "sha256": "670b1ccfd02814af997168ed34733dd826662d95d54517e9ab2c402a8c173779"
+  },
+  {
+    "file": "DG AS pp 23–24.html",
+    "bytes": 248326,
+    "sha256": "501116cdd698593372c4c366e969cece4c5009d2e196a234ce8098fc9ba26cfa"
+  },
+  {
+    "file": "DG AS.md",
+    "bytes": 2362,
+    "sha256": "f5d1425242fb9ab178e8da108ef196f8b4ac868932ced826a79c99513608f33a"
+  },
+  {
+    "file": "DG C pp 01–17.html",
+    "bytes": 2251863,
+    "sha256": "4da0af615a5a164b3cdfa8606c9c78cd3b670275e22f6dc446686253b5df039b"
+  },
+  {
+    "file": "DG C.md",
+    "bytes": 30550,
+    "sha256": "3ed2c6f687e38217fa2d0ff058a29fdffed463c4bfbdcbe1e3a59fc0f7d0cdc1"
+  },
+  {
+    "file": "DG C7 pp 01–12.html",
+    "bytes": 3028889,
+    "sha256": "cd8d009f8a71c7f739aacd0f83b3bec7bffd24f9c7f485a0ba8bd67eded10d87"
+  },
+  {
+    "file": "DG C7.md",
+    "bytes": 23827,
+    "sha256": "1519c4a50198a9196861777732a90c02c3f7e39a317ade82237d40f94d527551"
+  },
+  {
+    "file": "DG C8 pp 01–16.html",
+    "bytes": 3702298,
+    "sha256": "b8c35a51502d2618b40d63b8dde3a048aedb6b82d7acc415d9360d6089ba6f18"
+  },
+  {
+    "file": "DG C8.md",
+    "bytes": 29232,
+    "sha256": "8387dd4a9d280f5c9c130beceba8ba737e8391317da4240dd7f95acdbd79108b"
+  },
+  {
+    "file": "DG Cm pp 01–28.html",
+    "bytes": 6569343,
+    "sha256": "a5bcc39158c0b6c3bef7623fe471fff88417552532e18a3b0e31541587f49195"
+  },
+  {
+    "file": "DG Cm.md",
+    "bytes": 66131,
+    "sha256": "33e4ae96fc1e44a732aaf456b9b4b5a82da0c9360f09242ac4a815bdbab8b0ff"
+  },
+  {
+    "file": "DG H7 pp 01–14.html",
+    "bytes": 9659938,
+    "sha256": "81f4f8ed2b1e6a7d663e65eaa3e3cff50c26de2b7a3de9068690926c718fdb68"
+  },
+  {
+    "file": "DG H7 pp 15–16.html",
+    "bytes": 1747436,
+    "sha256": "28076c760e04edb851bd28d209a782c5eaebfdc779cbcc1acec7200d33f1a979"
+  },
+  {
+    "file": "DG H7.md",
+    "bytes": 33347,
+    "sha256": "7d57b85f97f195be83e9eb9b2b97a6ce30be47868f7c8f80ecbf6b8427bc032c"
+  },
+  {
+    "file": "DG O15 pp 01–10.html",
+    "bytes": 9538424,
+    "sha256": "f3ad408cd6ab10bb56aa6ed7f3a96622a1519592712dcadb1d5e6b0102f486ff"
+  },
+  {
+    "file": "DG O15 pp 11–16.html",
+    "bytes": 4311963,
+    "sha256": "a26f6a20b6a1eaaa4a3ceff3b07d39e2ca6c6c381e31d299c6771753044adc9b"
+  },
+  {
+    "file": "DG O15.md",
+    "bytes": 25097,
+    "sha256": "af6356ec15cd9205b012bcc1c73eaa55e7858e181491fedb0fcbc7cab1da9675"
+  },
+  {
+    "file": "DG O31 pp 01–12.html",
+    "bytes": 9325070,
+    "sha256": "3c46f928788751078468f7523eb7ec0eb2a9eeabc87f401978a93ccb33de3de4"
+  },
+  {
+    "file": "DG O31 pp 13–22.html",
+    "bytes": 7832219,
+    "sha256": "eebabd8030e45ec833ff061d80d195992d9d3c7aacf0c93ce8673bfa94326b1e"
+  },
+  {
+    "file": "DG O31.md",
+    "bytes": 38921,
+    "sha256": "a675d9e79df60a354be3492e8a8dfa585e33653f710ce4ee43699c38969542c5"
+  },
+  {
+    "file": "DG exam inventory.md",
+    "bytes": 2132,
+    "sha256": "2fc42debe221fab21877e09ab64a2d944d7fbdb930bfc6a1cd196383c45e20da"
+  },
+  {
+    "file": "DG index.md",
+    "bytes": 4032,
+    "sha256": "3ec4694fe58e7e52454456d92fb3a39abd4118a03524841c9ae377edb61a6782"
+  },
+  {
+    "file": "DG spec pp 30–31.html",
+    "bytes": 251571,
+    "sha256": "d6255e6dc074295052d8522373d1a9d933f04857d26b1019c19b72156accbca8"
+  },
+  {
+    "file": "DG spec.md",
+    "bytes": 2317,
+    "sha256": "62922980545a370adbf4c7cdd6d5f2345555325e4d18eadaa5cbb1e9e7ac8849"
+  },
+  {
+    "file": "DG textbook inventory.md",
+    "bytes": 1993,
+    "sha256": "ae0eb294f4d639ef06fb7fb74953f7b645d2feb2c7da3ff41567269fd8b57a75"
+  },
+  {
+    "file": "H7.pdf",
+    "bytes": 9336585,
+    "sha256": "8b4e3465d304d21ba98ced56323179467b8ceb054892ac0749be2564f45c59cd"
+  },
+  {
+    "file": "O15.pdf",
+    "bytes": 2894217,
+    "sha256": "377ec5bce6b1871b6068b0f03e2a16c34f2308509f0002c5108d0992a07187e2"
+  },
+  {
+    "file": "O31.pdf",
+    "bytes": 4226984,
+    "sha256": "a24c3f015ebe8583eb12fdacb2bb7dd19509ddce300361b19bf93c1b535e1a16"
+  },
+  {
+    "file": "spec.pdf",
+    "bytes": 153934,
+    "sha256": "b4ca685765718306d595853d0f176b1d056275f861638e22e66227f7949807b5"
+  }
+]
