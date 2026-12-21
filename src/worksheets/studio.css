@@ -1,4 +1,4 @@
-.ws {background:#f4f4f3; min-height:100vh; color:#192840; font-size:14px}
+.ws {background:#f8f9fb; min-height:100vh; color:#192840; font-size:14px}
 .ws-bar,.ws aside {background:white; padding:8px 16px; position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:10px; flex-wrap:wrap; border-bottom:1px solid #d4ddea}
 .ws .ws-bar {background:#1e3a8a;border-bottom-color:#1e3a8a}
 .ws-bar .ws-name[title] {border:none;font-weight:650;max-width:min(28vw,340px);font-size:16px}

@@ -1,5 +1,6 @@
 import { Suspense, lazy, useState, useEffect, useRef, useMemo, type ReactNode } from "react";
 import { useDevMode } from "../devMode";
+import { useRestyle } from "./useRestyle";
 import { RefreshCw, Eye, Home, Menu, X, ChevronLeft, MoreHorizontal, ListOrdered, Info } from "lucide-react";
 import { homeTarget } from "./homeTarget";
 import type { DifficultyLevel, AnyQuestion, WorkingStep, ToolConfig, InfoSection, PrintMode, QOSnapshot, ToolShellDefaults } from "./types";
@@ -187,7 +188,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const [mode, setMode] = useState<"whiteboard" | "single" | "worksheet" | "depth">(urlInit.mode);
   // Lessons and the skill drill-downs are not live: they sit behind Developing-tools mode, like a tool that is not live.
   const devMode = useDevMode();
-  const restyle = devMode;   // the ToolShell restyle (and its own phone layout) is on while Developing-tools mode is on
+  const restyle = useRestyle();   // the ToolShell restyle (and its own phone layout) is on while the device's Design setting is New
   useEffect(() => {
     if (!restyle) return;
     document.documentElement.classList.add("restyle");

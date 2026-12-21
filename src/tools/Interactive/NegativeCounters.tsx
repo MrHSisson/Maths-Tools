@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { Undo2, Trash2, LayoutGrid, RefreshCw, X, Plus, Minus } from "lucide-react";
 import { CounterDot, pairBoxStyle, DrawHotbar, HotBtn, PEN_COLORS, eraseNear, strokePath, type Stroke, type CounterState } from "../../shared";
 import { SandboxHeader, DesktopOnly } from "../../shared/components/SandboxChrome";
+import { DesignSwitch } from "../../shared/components/DesignSwitch";
 
 // Negative Counters — an interactive sandbox, the directed-number sibling of Algebra Tiles. Yellow counters
 // are +1, red counters are −1, and one of each is a zero pair. Drag counters out of the tray, move them,
@@ -658,6 +659,7 @@ function BurgerMenu({ showReadout, setShowReadout, scale, setScale, onResetView,
   return (
     <div ref={ref} className="absolute right-0 mt-2 bg-white rounded-xl shadow-lift border border-gray-200 z-50 overflow-hidden" style={{ minWidth: 220 }}>
       <div className="py-1">
+        <div className="px-4 py-2.5 border-b border-gray-100"><DesignSwitch compact /></div>
         <div className="px-4 py-2.5 flex items-center justify-between">
           <span className="text-sm font-semibold text-gray-700">Zoom</span>
           <div className="flex items-center gap-2">

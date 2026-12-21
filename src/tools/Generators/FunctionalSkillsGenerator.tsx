@@ -1958,8 +1958,8 @@ export default function MathsSkillsGenerator() {
               )}
             </div>
 
-            {/* RIGHT — worksheet controls (sticky) */}
-            <div className="w-full md:w-80 flex-shrink-0 md:sticky md:top-6">
+            {/* RIGHT — worksheet controls (the page scrolls, not the panel) */}
+            <div className="w-full md:w-80 flex-shrink-0">
               <div className="bg-white rounded-2xl border border-slate-300 shadow-card p-5">
 
                 <div className="flex items-center justify-between mb-3">

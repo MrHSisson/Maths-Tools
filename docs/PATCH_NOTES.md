@@ -31,6 +31,29 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-21 — Phone landing page: no Generators, no Classroom, a two-part subject switch
+
+On a phone (or View as: Mobile) the landing page no longer lists the Generators category (`hideOnMobile` in the registry), and the Classroom tab is gone. The subject drop-down is now a two-part switch, GCSE Maths | A-Level (`src/components/LandingPage.tsx`). A remembered Classroom tab falls back to GCSE Maths on a phone. Laptops and sideways tablets are unchanged: three tabs, Generators listed.
+
+Also brings in Codex's refreshed Maths Tools icon (branch `codex/maths-app-icon`, the upright calculator with the recessed display) so it ships with this branch.
+
+Agent: Claude Code
+Notes: Planner Handoff block "standalone Generators restyle".
+
+## 2026-12-21 — One page colour everywhere
+
+Every page now sits on `PAGE_BG` (`#f8f9fb`, `src/shared/colors.ts`). Changed: the site-wide default in `src/index.css` (was the warm `#f5f3f0`, which Representations and any page without its own colour showed), the landing page and Decks gallery (were white), Worksheets home (was `stone-50`), the worksheet editor (`studio.css`, was `#f4f4f3`), the Representations library (`gallery.css`, was `#fafaf9`), and the install theme / background colour in `index.html` and `manifest.webmanifest`. The Visualiser's dark camera area is unchanged on purpose.
+
+Agent: Claude Code
+Notes: Planner Handoff block "standalone Generators restyle".
+
+## 2026-12-21 — Generators: the options panel no longer scrolls on its own
+
+On the four PDF generators the controls panel is no longer sticky or height-capped, so it never scrolls inside itself: the page scrolls instead (`GeneratorWorkspace` in `src/shared/components/GeneratorChrome.tsx`, and the Functional Skills panel). Classic pages are unchanged.
+
+Agent: Claude Code
+Notes: Planner Handoff block "standalone Generators restyle".
+
 ## 2026-12-20 — Algebra Tiles and Negative Counters restyled; desktop only
 
 The two whiteboard sandboxes (`src/tools/Interactive/AlgebraTiles.tsx`, `NegativeCounters.tsx`) had the old dark-blue header bar with a white Home label and burger. They now share `src/shared/components/SandboxChrome.tsx`: a `PAGE_BG` header with a hairline under it, a round Home button, a `font-semibold` title and a round menu button (`SandboxHeader`). Chrome only: the tray, canvas, tools, hotbar and menu contents are unchanged.
@@ -84,6 +107,13 @@ Added a private visual extraction check for 381 pages. Revised exercise and exam
 Agent: Codex
 Notes: Build Log block "MC author review (Codex)". Branch codex/knowledge-mc.
 
+## 2026-12-20 — Maths Tools icon
+
+Refreshed the browser and home-screen icons with a blue gradient, a white calculator and an amber equals key. Versioned the icon URLs for cached installs.
+
+Agent: Codex
+Notes: Branch codex/maths-app-icon. Icon assets only. No MC changes.
+
 ## 2026-12-20 — Shared Project Plan records and Knowledge Base
 
 Cards, tasks and playbooks can appear in several places. Edits stay together and unlinking keeps the original. The Knowledge Base opens from Further Maths or its own playbook. Each topic has separate extraction and abstraction reviews.
@@ -102,6 +132,38 @@ New layout (Multiplication Methods, Times Tables, Negative Operations): the page
 Functional Skills keeps its own two-column builder (topic tabs and skill tiles beside "Your worksheet"), restyled only.
 
 Not done: ToolShell tools (own restyle, `useRestyle`), Studio pages, the PDF/print HTML of these generators.
+
+Agent: Claude Code
+Notes: Planner Handoff block "standalone Generators restyle".
+
+## 2026-12-20 — New | Classic design switch; the new look is the default
+
+The ToolShell restyle no longer depends on Developing-tools mode. A per-device **Design** setting (`src/shared/designMode.ts`, localStorage `mt-design`, shared across tabs, like View as) is **New** by default, so every ToolShell tool now shows the restyle and its own phone layout; **Classic** brings back the original look. `useRestyle()` reads the setting, and `ToolShellCore` uses it in place of the Developing-tools flag. Lessons, skill links, deck tools and the other dev-only features still follow Developing-tools mode.
+
+The switch is `DesignSwitch` (`src/shared/components/DesignSwitch.tsx`), a New | Classic control in the landing page's menu (under View as) and in each ToolShell tool's own menu. `DEFAULT_DESIGN` in `designMode.ts` is the one place to change the default.
+
+Not yet: the Studio pages (Decision, Mechanics, Critical Path) are still separate dev-only routes, and the pages restyled in place (sandboxes, generators, 404, Visualiser) have no Classic version. Those are the next steps.
+
+Agent: Claude Code
+Notes: Planner Handoff block "standalone Generators restyle".
+
+## 2026-12-20 — Classic versions behind the Design switch: Decision and Mechanics, generators, sandboxes, Visualiser, 404
+
+The New | Classic switch now covers more than the ToolShell tools.
+
+- **Decision, Further Mechanics and Critical Path tools.** Each tool's own route (for example `/minimum-spanning-tree`) opens its Studio page when Design is New and the DecisionShell page when it is Classic. The registry carries this as `newLoad` on the tool, built from `STUDIO_PAGE` (now in `src/registry.ts`); `App.tsx` picks the page with `useDesign()`. Network Flows' route opens the first Studio flow page, which sends the visitor to the right one of the six. The `/studio-*` routes still work as before; turning to Classic on one goes to the tool's own route (`CLASSIC_ROUTE`). The two hub pages link to the Studio pages in New (they followed Developing-tools mode before).
+- **The four PDF generators.** Times Tables, Negative Operations, Multiplication Methods and Functional Skills keep their restyled page as the New design; their pre-restyle pages are in `src/classic/` and open when Design is Classic (registry `classicLoad`).
+- **Sandboxes, Visualiser and the 404 page.** These switch in place: Classic brings back the dark-blue bar (and the sandboxes' phone layout, with no "needs a larger screen" notice).
+- **Where the switch is.** `DesignSwitch` is in the landing menu, every ToolShell and Decision shell menu, the Studio pages' "…" menu and topic page, the sandboxes' menus and the Visualiser's information panel. The 404 page has no menu, so it follows the setting.
+
+Agent: Claude Code
+Notes: Planner Handoff block "standalone Generators restyle".
+
+## 2026-12-20 — 404 page and Visualiser restyled
+
+The 404 page (`NotFound` in `src/App.tsx`) now sits on `PAGE_BG` in a `rounded-2xl` card with a 1px `slate-300` border and `shadow-card`, a `font-semibold` title and a pill Home button, in place of the old `rounded-xl` / `shadow-md` / bold card.
+
+The Visualiser (`src/tools/TeacherTools/Visualiser.tsx`) had a dark-blue header bar. It now has the quiet header used by the sandboxes: `PAGE_BG` with a hairline, a round Home button, a `font-semibold` title and a round info button; the help panel is a light strip under it. Chrome only: the camera area stays dark, and the camera, capture and compare controls are unchanged.
 
 Agent: Claude Code
 Notes: Planner Handoff block "standalone Generators restyle".
