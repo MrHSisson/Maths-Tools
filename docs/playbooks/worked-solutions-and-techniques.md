@@ -30,17 +30,17 @@ Picture: the core representation from `docs/reference/pictures.md`; "has" = alre
 
 | Tool | Moves to align | Picture |
 |---|---|---|
-| solving-linear-equations | linear equation (now: Reduce x's / Isolate constant / Divide) | algebra tiles or balance |
+| solving-linear-equations | **working done 2026-12-21** | algebra tiles or balance (to do) |
 | simultaneous-equations-elimination / -substitution | both simultaneous rows | none needed; substitution has graph |
-| expanding-brackets | expand, double brackets (now one FOIL diagram + Answer) | area model (grid) |
-| completing-the-square | complete the square | area model |
+| expanding-brackets | labels done 2026-12-21; has FOIL and grid diagrams | none more |
+| completing-the-square | **working done 2026-12-21** | area model (to do) |
 | collecting-like-terms | collect | algebra tiles |
 | equations-of-lines | gradient, equation of a line | has graph |
 | surds | simplify, rationalise (standard fold hides products) | none |
 | iterations | substitute | none |
 | add-subtract-fractions | common denominator, simplify | bar model |
 | multiply-divide-fractions | multiply, divide, simplify | area model |
-| fractions-of-amounts | fraction of an amount | bar model |
+| fractions-of-amounts | labels done 2026-12-21 | bar model (to do) |
 | percentages | percentage of, change | bar model / double number line |
 | ratio-sharing | share in a ratio | has bar model |
 | ratio-manipulation, speed-distance-time | scale | has ratio table |
