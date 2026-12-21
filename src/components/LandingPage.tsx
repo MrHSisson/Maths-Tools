@@ -3,11 +3,10 @@ import { DesignSwitch } from "../shared/components/DesignSwitch";
 import { TeachingHeader } from "./TeachingNav";
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Calculator, ChevronDown, ChevronRight, Columns, FlaskConical, Info, Menu, Monitor, Search, Smartphone, X } from 'lucide-react';
+import { Calculator, ChevronDown, ChevronRight, Columns, Info, KeyRound, LogOut, Map as MapIcon, Menu, Monitor, Search, Smartphone, X } from 'lucide-react';
 import { CATEGORIES } from '../registry';
 import { useDevMode, lockDevMode, unlockDevMode } from '../devMode';
 import { setViewOverride, useViewOverride, setSwapSides, useSwapSides, useLayoutMode, type ViewOverride } from '../shared/layoutMode';
-import { resetAboutSeen } from '../shared/about';
 import { openProjectPlan } from '../projectPlan/openPlan';
 
 // Top-level tabs, in display order. Categories declare their subject in the
@@ -227,7 +226,6 @@ export default function LandingPage(): JSX.Element {
   const navigate = useNavigate();
   const devMode = useDevMode();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [tipsReset, setTipsReset] = useState(false);
   const [layoutOpen, setLayoutOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const viewOverride = useViewOverride();
@@ -291,7 +289,7 @@ export default function LandingPage(): JSX.Element {
       {/* Header Bar */}
       <TeachingHeader title="Maths Tools">
         <div className="flex items-center gap-1 sm:gap-2">
-            {/* Menu — developing tools (needs a server session) and "view as" (phone / tablet / laptop); room for more settings later */}
+            {/* Menu — admin log in (needs a server session) and "view as" (phone / tablet / laptop); room for more settings later */}
             <div className="relative" ref={menuRef}>
               <button
                 onClick={() => setMenuOpen((o) => !o)}
@@ -337,29 +335,23 @@ export default function LandingPage(): JSX.Element {
                     )}
                   </div>
                   <div className="border-t border-slate-200 pt-3">
-                    <button onClick={() => { resetAboutSeen(); setTipsReset(true); }} title="Bring back each tool's About this tool panel" className="w-full flex items-center justify-between gap-3 text-left">
-                      <span className="flex items-center gap-2 font-semibold text-slate-800 text-sm"><Info size={16} className="text-slate-500" /> Show tool tips again</span>
-                      {tipsReset && <span className="text-xs font-semibold text-emerald-700">Will show again</span>}
-                    </button>
-                    <p className="text-xs text-slate-500 mt-2 leading-snug">Each tool opens its "About this tool" panel the first time you use it on this device. This brings that back.</p>
-                  </div>
-                  <div className="border-t border-slate-200 pt-3">
-                    <button
-                      onClick={() => {
-                        if (devMode) { void lockDevMode(); return; }
-                        setUnlockOpen((o) => !o); setPassword(''); setPasswordError("");
-                      }}
-                      title="Reveal in-progress tools and the step-by-step Worked Example mode"
-                      className="w-full flex items-center justify-between gap-3 text-left"
-                    >
-                      <span className="flex items-center gap-2 font-semibold text-slate-800 text-sm"><FlaskConical size={16} className="text-slate-500" /> Developing tools</span>
-                      <span className={`relative inline-block w-9 h-5 rounded-full transition-colors ${devMode ? 'bg-amber-400' : 'bg-slate-300'}`}>
-                        <span className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform ${devMode ? 'translate-x-4' : ''}`} />
-                      </span>
-                    </button>
-                    {devMode && (<>
-                      <button type="button" onClick={() => { setMenuOpen(false); openProjectPlan(); }} className="mt-2 block w-full rounded-lg px-3 py-2 text-left text-sm font-semibold text-sky-800 hover:bg-sky-50">Project plan</button>
-                    </>)}
+                    {devMode ? (
+                      <div className="flex flex-col gap-2">
+                        <button type="button" onClick={() => { setMenuOpen(false); openProjectPlan(); }}
+                          className="flex w-full items-center gap-3 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-800 px-4 py-3 text-left text-white shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lift">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/15"><MapIcon size={20} /></span>
+                          <span className="min-w-0 flex-1"><span className="block text-base font-semibold leading-tight">Project plan</span><span className="block text-xs text-indigo-100">Tools, decks and what is next</span></span>
+                        </button>
+                        <button type="button" onClick={() => { void lockDevMode(); }} className="flex w-full items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100">
+                          <LogOut size={16} /> Log out of admin
+                        </button>
+                      </div>
+                    ) : (
+                      <button type="button" onClick={() => { setUnlockOpen((o) => !o); setPassword(''); setPasswordError(""); }}
+                        className="flex w-full items-center gap-2 rounded-lg px-1 py-1 text-left text-sm font-semibold text-slate-800 hover:text-blue-900">
+                        <KeyRound size={16} className="text-slate-500" /> Admin log in
+                      </button>
+                    )}
                     {unlockOpen && !devMode && (
                       <form
                         onSubmit={async (e) => {
@@ -370,7 +362,7 @@ export default function LandingPage(): JSX.Element {
                         }}
                         className="mt-3 flex flex-col gap-2"
                       >
-                        <label htmlFor="dev-password" className="text-sm font-semibold text-slate-800">Developing tools password</label>
+                        <label htmlFor="dev-password" className="text-sm font-semibold text-slate-800">Admin password</label>
                         <input
                           id="dev-password"
                           type="password"
@@ -383,7 +375,7 @@ export default function LandingPage(): JSX.Element {
                         {passwordError && <p className="text-sm text-red-600">{passwordError}</p>}
                         <div className="flex justify-end gap-2">
                           <button type="button" onClick={() => setUnlockOpen(false)} className="px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
-                          <button type="submit" className="px-3 py-1.5 rounded-lg text-sm font-semibold bg-blue-900 text-white hover:bg-blue-800">Unlock</button>
+                          <button type="submit" className="px-3 py-1.5 rounded-lg text-sm font-semibold bg-blue-900 text-white hover:bg-blue-800">Log in</button>
                         </div>
                       </form>
                     )}
