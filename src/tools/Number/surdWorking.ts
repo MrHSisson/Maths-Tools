@@ -250,7 +250,7 @@ function collectLikeSurdsStepsRaw(terms: SurdTerm[], grain: Grain = "standard"):
 function expandSurdBracketsStepsRaw(a: SurdTerm[], b: SurdTerm[], grain: Grain = "standard", writeFinalAnswer: boolean = true): WorkingStep[] {
   const bracketA = bracketedLatex(a);
   const bracketB = bracketedLatex(b);
-  const label = a.length === 1 ? "Distribute:" : "Expand using FOIL:";
+  const label = a.length === 1 ? "Multiply each term in the bracket by the term outside:" : "Multiply each term in the first bracket by each term in the second:";
   // Two bare terms (no bracket on either side) need an explicit "\times" —
   // juxtaposition only reads as multiplication once at least one side is
   // itself a bracket (a coefficient against a bracket, or bracket×bracket).
@@ -322,8 +322,13 @@ function expandSurdBracketsStepsRaw(a: SurdTerm[], b: SurdTerm[], grain: Grain =
   const neededCollect = collectLikeSurds(neededSimplify ? simplifiedCurrent : rawProducts).length < rawProducts.length;
   const isTerminal = !neededSimplify && !neededCollect;
 
+  // Show each product as a multiplication first, so the answer line is never a jump.
+  const absTerm = (t: SurdTerm) => surdTermToLatex({ coeff: Math.abs(t.coeff), radicand: t.radicand }, true);
+  const multiplications = a.flatMap((ta) => b.map((tb) => ({ neg: ta.coeff * tb.coeff < 0, text: `${absTerm(ta)} \\times ${absTerm(tb)}` })))
+    .map((m, i) => (i === 0 ? (m.neg ? `-${m.text}` : m.text) : `${m.neg ? " - " : " + "}${m.text}`)).join("");
   const steps: WorkingStep[] = [mStep(label, [
     joined,
+    `= ${multiplications}`,
     `= ${surdExpressionToLatex(isTerminal ? sortSurdTerms(rawProducts) : rawProducts)}`,
   ])];
 
