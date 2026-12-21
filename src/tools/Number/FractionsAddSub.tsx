@@ -321,7 +321,7 @@ const generateFractionCore = (level: DifficultyLevel, variables: Record<string, 
   // Fallback (should never be reached)
   return {
     displayLatex: `\\dfrac{1}{4} + \\dfrac{1}{4}`, displayPlain: "1/4 + 1/4",
-    core: [mStep("Same denominator — add the numerators:", `\\dfrac{1}{4} + \\dfrac{1}{4} = \\dfrac{2}{4}`)],
+    core: [mStep("add the numerators:", `\\dfrac{1}{4} + \\dfrac{1}{4} = \\dfrac{2}{4}`)],
     rawNum: 1, rawDen: 2, keyBase: `1-4-1-4-a`,
   };
 };

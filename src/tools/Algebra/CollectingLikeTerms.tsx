@@ -246,8 +246,8 @@ const underlineIntro = (groupCount: number, variableWords: boolean): string => {
 };
 
 // Shared worked-example builder for Sub-tools 2 & 3: underline step, then a
-// "Collect the ... terms" mStep for every group with ≥2 original terms, a
-// "cannot be collected" tStep for singletons, then the final Answer step.
+// "Collect the ... terms" mStep for every group with ≥2 original terms
+// (single terms need no step), then the final Answer step.
 const buildCollectWorkingSteps = (allTerms: Term[], varOrder: string[], variableWords: boolean): WorkingStep[] => {
   const groups = sortedGroups(allTerms, varOrder);
   const colorMap = new Map<string, number>();
@@ -261,10 +261,6 @@ const buildCollectWorkingSteps = (allTerms: Term[], varOrder: string[], variable
     const labelPlain = groupLabelPlain(g.vars);
     if (originals.length >= 2) {
       steps.push(mStep(`Collect the ${labelPlain} terms:`, `${exprLatex(originals)} = ${termSigned(g)}`));
-    } else if (g.vars.length === 0) {
-      steps.push(tStep(`The constant ${termPlain(originals[0])} cannot be collected — it has no variable.`));
-    } else {
-      steps.push(tStep(`The ${labelPlain} term cannot be collected — there is only one.`));
     }
   }
 

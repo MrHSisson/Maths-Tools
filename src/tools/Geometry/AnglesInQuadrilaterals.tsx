@@ -2,12 +2,38 @@ import {
   ToolShell, handleDiagramPrint,
   type ToolConfig, type DifficultyLevel, type AnyQuestion,
   type ToolMultiSelect, type ToolVariable,
-  tStep,
+  mStep, tStep, type WorkingStep,
   withDiagramSteps, diagramStepVisual, diagramSplitQuestion,
   extras,
 } from "../../shared";
 import { applyAbout } from "../../shared";
 import { ABOUT } from "./AnglesInQuadrilaterals.about";
+
+// Turn the plain-text working lines into labelled, phased steps: a rule sentence becomes the label of the
+// equations that follow it, a "Name = sum" line becomes its own step, and a run of equations reveals one line at a time.
+const degLatex = (t: string) => t.replace(/°/g, "^\\circ").replace(/−/g, "-").replace(/×/g, "\\times").replace(/÷/g, "\\div");
+const groupWorking = (lines: string[]): WorkingStep[] => {
+  const out: WorkingStep[] = [];
+  let labels: string[] = [];
+  let run: string[] = [];
+  let runCount = 0;
+  const flush = () => {
+    if (!run.length) return;
+    out.push(mStep(labels.length ? `${labels.join(". ")}:` : (runCount ? "Solve:" : "Write the equation:"), run));
+    labels = []; run = []; runCount++;
+  };
+  for (const t of lines) {
+    if (!t.includes("=")) { flush(); labels.push(t); continue; }
+    if (/[A-Za-z]{3,}/.test(t)) {
+      const m = t.match(/^([^=]*?)\s*=\s*(.*)$/);
+      if (m) { flush(); out.push(mStep(`${m[1]}:`, degLatex(m[2]))); continue; }
+    }
+    run.push(degLatex(t));
+  }
+  flush();
+  labels.forEach(l => out.push(tStep(l)));
+  return out;
+};
 
 // ─── TYPES ──────────────────────────────────────────────────────────────────
 interface Pt { x: number; y: number; }
@@ -849,7 +875,7 @@ function generateQuestion(
     kind: "simple",
     display: "Find x",
     answer: q.answer,
-    working: q.working.map(w => tStep(w.text)),
+    working: groupWorking(q.working.map(w => w.text)),
     key: q.key ?? `${q.tool}-${level}-${q.id}`,
     difficulty: level,
     _diagram: q,

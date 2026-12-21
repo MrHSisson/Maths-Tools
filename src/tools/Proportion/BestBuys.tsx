@@ -400,7 +400,7 @@ const generateSpecialOffersQuestion = (level: DifficultyLevel): WordedQuestion =
     ];
 
     working.push(tStep(`Shop A — items: ${Q1} ${product}`));
-    working.push(tStep(`Shop A — total price: ${formatPrice(P1full)} − ${discPct}% = ${formatPrice(P1full - P1disc)} off → ${formatPrice(P1disc)}`));
+    working.push(tStep(`Shop A — price after ${discPct}% off: ${formatPrice(P1full)} − ${formatPrice(P1full - P1disc)} = ${formatPrice(P1disc)}`));
     working.push(tStep(`Shop A — unit price: ${formatPrice(P1disc)} ÷ ${Q1} = ${formatPriceDecimal(upA, 2)} per ${singular}`));
     working.push(tStep(`Shop B — items: ${Q2} ${product}`));
     working.push(tStep(`Shop B — total price: ${formatPrice(P2)}`));
@@ -460,7 +460,7 @@ const generateSpecialOffersQuestion = (level: DifficultyLevel): WordedQuestion =
   working.push(tStep(`Shop A — total price: ${l3Deal.pay} × ${formatPrice(Psingle)} = ${formatPrice(totalCostA)}`));
   working.push(tStep(`Shop A — unit price: ${formatPrice(totalCostA)} ÷ ${l3Qtotal} = ${formatPriceDecimal(upA, 2)} per ${singular}`));
   working.push(tStep(`Shop B — items: ${QB} ${product}`));
-  working.push(tStep(`Shop B — total price: ${formatPrice(P2full)} − ${discPct}% = ${formatPriceDecimal(P2full - actualDisc, 0)} off → ${formatPrice(actualDisc)}`));
+  working.push(tStep(`Shop B — price after ${discPct}% off: ${formatPrice(P2full)} − ${formatPriceDecimal(P2full - actualDisc, 0)} = ${formatPrice(actualDisc)}`));
   working.push(tStep(`Shop B — unit price: ${formatPrice(actualDisc)} ÷ ${QB} = ${formatPriceDecimal(upB, 2)} per ${singular}`));
   working.push(tStep(`Compare: ${formatPriceDecimal(upA, 2)} ${upA < upB ? "<" : ">"} ${formatPriceDecimal(upB, 2)}`));
 

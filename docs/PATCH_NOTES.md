@@ -31,6 +31,11 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-21 — Working sweep, second pass
+
+Agent: Claude Code
+Notes: Simultaneous equations now label every move (eliminate, divide both sides, substitute, solve) and no longer print a "solve" step that repeats the elimination line; the worded form uses the same steps. Iterations labels each line (write the equation, rearrange, write the iteration formula, start with the first value). Collecting Like Terms drops the "cannot be collected" notes for single terms. Angles in Quadrilaterals groups its text into a rule label plus phased equation lines. Equations of Lines no longer writes "+ -3". Best Buys writes discounts as "price after 10% off". The ratio table says "18 to 63 is not a whole-number step, so go via 9" in one line. Fractions add/subtract drops the "Same denominator —" prefix.
+
 ## 2026-12-21 — Working sweep, first pass
 
 Agent: Claude Code

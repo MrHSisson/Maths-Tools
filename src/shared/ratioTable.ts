@@ -140,9 +140,7 @@ export const rStepSolve = (
   const [a, m, c] = [rows[0]?.[drive], rows[1]?.[drive], rows[2]?.[drive]];
   const whole = [a, m, c].every((v) => Number.isInteger(Number(v)));
   if (operations.length === 2 && first && second && !first.mul && second.mul && !(whole && Number(c) % Number(a) === 0)) {
-    push(whole
-      ? `${a} doesn't scale to ${c} by a whole number. ${m} is a common factor of ${a} and ${c} (${a} ÷ ${first.n} = ${m}, ${m} × ${second.n} = ${c}), so use ${m} as a stepping stone`
-      : `${a} doesn't scale to ${c} by a whole number, so go via ${m}: ÷ ${first.n}, then × ${second.n}`);
+    push(`${a} to ${c} is not a whole-number step, so go via ${m}: ÷ ${first.n}, then × ${second.n}`);
   }
   for (let k = 0; k < operations.length; k++) {
     const p = parseOp(operations[k]);
