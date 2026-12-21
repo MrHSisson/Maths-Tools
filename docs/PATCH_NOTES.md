@@ -31,6 +31,16 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-21 — Workbench rebuilt, Studio pages and tags removed from the Workshop
+
+Agent: Claude Code
+Notes: The Studio pages are now simply the New design of each tool, so they no longer sit in the Workshop strand or on the Workbench (their routes still work, held in the registry's PAGES). The "Studio" tag is gone from the Decision and Mechanics landing cards. The Workbench is rebuilt as one consistent page: every Workshop page as a card, grouped into Labs, Libraries and Guides, one column on a phone and two on a laptop. Studio Lab is now Exam Question Lab and the Studio layout guide is the Layout Guide.
+
+## 2026-12-21 — Every tool opens on a Topics page
+
+Agent: Claude Code
+Notes: On the laptop layout a tool with only one sub-tool now opens on the Topics page too (one card, with its (i)), and has the same "‹ Topics" way back as tools with several. Links that name a mode, tool or level still go straight in. The phone start screens are unchanged.
+
 ## 2026-12-21 — "View as" removed from the landing menu
 
 The landing page menu no longer has **View as** (Auto | Mobile | Desktop): the layout always follows the screen. The override in `src/shared/layoutMode.ts` is now always automatic, so a device that had saved a Mobile or Desktop choice goes back to automatic instead of being stuck with it. To check the other size, use a real viewport (headless browser or the browser's device mode). `CLAUDE.md`, `docs/FEATURES.md`, `docs/playbooks/viewports.md` and `docs/HOW_A_TOOL_IS_BUILT.md` are updated.

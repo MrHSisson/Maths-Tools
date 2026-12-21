@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 // iframe at a real laptop width (1366×768) or a real phone width (390×800), so what is judged here is exactly what is built and cannot drift from it.
 // Pages open with ?working=1&wstep=N (StudioSkill, WorkingPopup). Developing-tools mode only.
 
-// The Studio layout guide: the one standard for how a Decision or Mechanics tool shows its working. A layout is the number of pictures (none, one, two), the working form (steps or canvas)
+// The Layout guide: the one standard for how a Decision or Mechanics tool shows its working. A layout is the number of pictures (none, one, two), the working form (steps or canvas)
 // and, on a laptop, how the width is shared; all of it is the real Studio page at a real laptop or phone width, so it cannot drift from what is built. Developing-tools mode only.
 type Count = "none" | "one" | "two";
 const Q = "&level=1&seed=11";
@@ -72,7 +72,7 @@ export default function StudioLayouts() {
     <div className="min-h-screen bg-[#f8f9fb] p-4 text-slate-900 sm:p-8">
       <div className="mx-auto max-w-6xl">
         <a href="/" className="text-sm text-slate-500 hover:text-slate-800">← Home</a>
-        <h1 className="mt-2 text-3xl font-semibold">Studio layout guide</h1>
+        <h1 className="mt-2 text-3xl font-semibold">Layout guide</h1>
         <p className="mt-1 text-sm text-slate-500">How every Decision and Mechanics tool shows its working. The real Studio page, at a real laptop or phone width.</p>
         <LayoutGuide />
       </div>

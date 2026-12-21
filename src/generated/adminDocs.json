@@ -5403,6 +5403,91 @@
     }
    ]
   },
+  "workbench": {
+   "changes": [
+    {
+     "date": "2026-12-21",
+     "title": "Workbench rebuilt, Studio pages and tags removed from the Workshop"
+    },
+    {
+     "date": "2026-12-18",
+     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
+    }
+   ]
+  },
+  "toolshell-lab": {
+   "changes": [
+    {
+     "date": "2026-12-18",
+     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
+    }
+   ]
+  },
+  "print-elements": {
+   "changes": [
+    {
+     "date": "2026-12-18",
+     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
+    }
+   ]
+  },
+  "studio-lab": {
+   "changes": [
+    {
+     "date": "2026-12-13",
+     "title": "Studio Lab: a fresh template for exam questions, outside the Decision shell"
+    }
+   ]
+  },
+  "tool-shell": {
+   "purpose": "TODO: what this tool is for, in one or two plain sentences.",
+   "subTools": [
+    {
+     "key": "tool1",
+     "name": "Sub-Tool 1",
+     "purpose": "TODO: what Sub-Tool 1 is for.",
+     "levels": [
+      "TODO: Level 1",
+      "TODO: Level 2",
+      "TODO: Level 3"
+     ]
+    },
+    {
+     "key": "tool2",
+     "name": "Sub-Tool 2",
+     "purpose": "TODO: what Sub-Tool 2 is for.",
+     "levels": [
+      "TODO: Level 1",
+      "TODO: Level 2",
+      "TODO: Level 3"
+     ]
+    },
+    {
+     "key": "tool3",
+     "name": "Sub-Tool 3",
+     "purpose": "TODO: what Sub-Tool 3 is for.",
+     "levels": [
+      "TODO: Level 1",
+      "TODO: Level 2",
+      "TODO: Level 3"
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "date": "2026-12-18",
+     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
+    },
+    {
+     "date": "2026-10-25",
+     "title": "Admin tidy, the level (i) on every tool, options keep your question"
+    },
+    {
+     "date": "2026-10-17",
+     "title": "Decision shell toolbar: level buttons always shown, Question Options fixed in place; cascade chart reads bottom to top"
+    }
+   ]
+  },
   "studio-formulating": {
    "changes": [
     {
@@ -5480,95 +5565,6 @@
     {
      "date": "2026-12-14",
      "title": "Studio phone working: an open page, not folded lines"
-    }
-   ]
-  },
-  "studio-layouts": {
-   "changes": [
-    {
-     "date": "2026-12-16",
-     "title": "Studio layout guide"
-    }
-   ]
-  },
-  "workbench": {
-   "changes": [
-    {
-     "date": "2026-12-18",
-     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
-    }
-   ]
-  },
-  "toolshell-lab": {
-   "changes": [
-    {
-     "date": "2026-12-18",
-     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
-    }
-   ]
-  },
-  "print-elements": {
-   "changes": [
-    {
-     "date": "2026-12-18",
-     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
-    }
-   ]
-  },
-  "studio-lab": {
-   "changes": [
-    {
-     "date": "2026-12-13",
-     "title": "Studio Lab: a fresh template for exam questions, outside the Decision shell"
-    }
-   ]
-  },
-  "tool-shell": {
-   "purpose": "TODO: what this tool is for, in one or two plain sentences.",
-   "subTools": [
-    {
-     "key": "tool1",
-     "name": "Sub-Tool 1",
-     "purpose": "TODO: what Sub-Tool 1 is for.",
-     "levels": [
-      "TODO: Level 1",
-      "TODO: Level 2",
-      "TODO: Level 3"
-     ]
-    },
-    {
-     "key": "tool2",
-     "name": "Sub-Tool 2",
-     "purpose": "TODO: what Sub-Tool 2 is for.",
-     "levels": [
-      "TODO: Level 1",
-      "TODO: Level 2",
-      "TODO: Level 3"
-     ]
-    },
-    {
-     "key": "tool3",
-     "name": "Sub-Tool 3",
-     "purpose": "TODO: what Sub-Tool 3 is for.",
-     "levels": [
-      "TODO: Level 1",
-      "TODO: Level 2",
-      "TODO: Level 3"
-     ]
-    }
-   ],
-   "changes": [
-    {
-     "date": "2026-12-18",
-     "title": "Printed exam questions: Exampro's layout, and the mark scheme as a table"
-    },
-    {
-     "date": "2026-10-25",
-     "title": "Admin tidy, the level (i) on every tool, options keep your question"
-    },
-    {
-     "date": "2026-10-17",
-     "title": "Decision shell toolbar: level buttons always shown, Question Options fixed in place; cascade chart reads bottom to top"
     }
    ]
   },
