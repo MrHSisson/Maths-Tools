@@ -1,0 +1,23 @@
+{
+  "topic": "MB",
+  "qualification": "AQA Further Mathematics 7366 and 7367",
+  "scope": "Momentum and collisions. MB1–4 at AS and A-level. AS PDF and print 16–17. A-level PDF 20, print 21. 299 supplied page positions across 15 working PDFs, 111 exam entries and 100 numbered reports. Exclude surrounding clauses and unavailable material.",
+  "sources": "https://drive.google.com/file/d/17A1PKx_IsK5idDvaJCMj9CY-HFWmP1dX/view",
+  "sourceRevision": "af13ca478a6e01a56c211c2f659af3d356607360f1b8d09d57f0a080b4284ee0",
+  "layer": "1b",
+  "step": "audit",
+  "extraction": null,
+  "abstraction": null,
+  "findings": [],
+  "limits": [
+    "Oxford print 251 missing between O 16 and 17, including a break in 8.3A. Cm has no numbered reports for 19–24 or 30–34.",
+    "Use page images for notation. Search and OCR can omit content. No independent access or fidelity decision yet."
+  ],
+  "next": "Audit Layer 1b only. Compare every original with the extract and every extract with print, including question parts, scheme codes and reports. Return file and page ranges seen, unread ranges, stable findings and a scoped verdict. Stop before Layer 2 review.",
+  "dependsOn": [
+    "specs/knowledge/methodology.md",
+    "specs/knowledge/workflow.md",
+    "specs/knowledge/handoff.mjs",
+    "specs/knowledge/mechanics_extract_check.py"
+  ]
+}

@@ -1,0 +1,177 @@
+[
+  {
+    "file": "AS.pdf",
+    "bytes": 136087,
+    "sha256": "af83279dbefba81f3f6d2aec292dc770fd10bebf8c33828375886549d1b4edb0"
+  },
+  {
+    "file": "C.pdf",
+    "bytes": 177273,
+    "sha256": "045a62de9157177c5d6e5d9d1ca6f852a1bbfb04dfd67c48a140919392a5e678"
+  },
+  {
+    "file": "C6.pdf",
+    "bytes": 4176568,
+    "sha256": "b64ca9c00db2986865aba1b53cc19d5831433a6904e76d237d49cba13f627b73"
+  },
+  {
+    "file": "Cm.pdf",
+    "bytes": 453537,
+    "sha256": "4109dc1fa53bfb4dc68383fe3df8a4b7d6a115244e8ea4577ebe0200d3f586d6"
+  },
+  {
+    "file": "DF AS pp 23–23.html",
+    "bytes": 182099,
+    "sha256": "1c8bfc3a58458819b86305cb55b1cb9b63ea5d13e9ad6069dee6978cb4227afd"
+  },
+  {
+    "file": "DF AS.md",
+    "bytes": 1677,
+    "sha256": "ee9ec82ca8d5d28a761381422763aa66b108c87a0019478813a8c0129206cd32"
+  },
+  {
+    "file": "DF C pp 01–16.html",
+    "bytes": 2292082,
+    "sha256": "4cef792d7414a73b9b25cf8c3e200300e84df8504643380f8a8ad3daf10f21de"
+  },
+  {
+    "file": "DF C.md",
+    "bytes": 32735,
+    "sha256": "141d164562496fe6445f0c1284ec514ab55c5ce91f0771a110c3d29898a7a535"
+  },
+  {
+    "file": "DF C6 pp 01–29.html",
+    "bytes": 7055087,
+    "sha256": "5f57041110f460293dd1ec686f76a0cb2a6472c084348d53024f839726220e1a"
+  },
+  {
+    "file": "DF C6.md",
+    "bytes": 54911,
+    "sha256": "7ba2d5de623bbec1358d6688cfb595dc3ba894664e756ee175c5e2354dd51506"
+  },
+  {
+    "file": "DF Cm pp 01–24.html",
+    "bytes": 5774124,
+    "sha256": "cfc5bc681551aea95b9630aa0bcdc8f80b30889768de926200046fdcf5d144eb"
+  },
+  {
+    "file": "DF Cm.md",
+    "bytes": 59976,
+    "sha256": "0f9ab48a1e8bbacc1e8e24792af41753dc39db0da322ff0673777daa190f31d5"
+  },
+  {
+    "file": "DF H6 pp 01–14.html",
+    "bytes": 9484803,
+    "sha256": "a64f24fdd4a69d70d29ccafdee10ffa72869b73686aac58160a3498256612d30"
+  },
+  {
+    "file": "DF H6 pp 15–16.html",
+    "bytes": 1349667,
+    "sha256": "86e659d4237942046c4f9b0c005135d817f3cc293aa57d3b0265721a5cf410fd"
+  },
+  {
+    "file": "DF H6.md",
+    "bytes": 29621,
+    "sha256": "410a301d727e51878a42593906b93a7959e6eab0ce5c4c47f2a179c098f632a4"
+  },
+  {
+    "file": "DF L1 pp 01–18.html",
+    "bytes": 2799872,
+    "sha256": "f5560bf8e8fdb5788120dccad7b37610e6529e57b0a61bd454b8a7fc3652ff86"
+  },
+  {
+    "file": "DF L1.md",
+    "bytes": 48299,
+    "sha256": "880d33025780be3a0695e1e40bbc0155335e3a3d47c2eb7d5dfda5cc21f46680"
+  },
+  {
+    "file": "DF L1m pp 01–65.html",
+    "bytes": 8501015,
+    "sha256": "0d05a2114c3257501f153d8f78675201408ab612c869b8bcff4b21f6a60f7a34"
+  },
+  {
+    "file": "DF L1m.md",
+    "bytes": 110201,
+    "sha256": "ed96c5a1260a30a318fec7c3ea998c4027cc4b7108272a231d6ba3e197abda09"
+  },
+  {
+    "file": "DF O14 pp 01–14.html",
+    "bytes": 9751824,
+    "sha256": "f5e7da3bec74e65d21221a8dd5148342df3324a202844a4b0d9739db9103c36a"
+  },
+  {
+    "file": "DF O14 pp 15–18.html",
+    "bytes": 3350562,
+    "sha256": "19316b16ad89eb5ed95496d29a1428ee21a81aef4710779030f32c7b8c1e3886"
+  },
+  {
+    "file": "DF O14.md",
+    "bytes": 25973,
+    "sha256": "86053fde1999c688cbc4a96566f8340416d31f5848b06bff09aa213893c90972"
+  },
+  {
+    "file": "DF O30 pp 01–11.html",
+    "bytes": 7764407,
+    "sha256": "98e32964fa8d080ce9788ddbb554d071ac006f06e4bb49d986d55b29ee684b8b"
+  },
+  {
+    "file": "DF O30.md",
+    "bytes": 14758,
+    "sha256": "a3e9610c115f3ba2d4d23f1c767dc11a51a941c6c560510a05d83d1e43b4cec1"
+  },
+  {
+    "file": "DF exam inventory.md",
+    "bytes": 3761,
+    "sha256": "c905dad06bc7e989b83c4b62c84717c4365c8570af8d0623fe5245ce309892e7"
+  },
+  {
+    "file": "DF index.md",
+    "bytes": 4281,
+    "sha256": "eebd88a2c9a736282e7c9263bd1ba08e70d3ba0a614d1886af5372f9ad4271af"
+  },
+  {
+    "file": "DF spec pp 29–30.html",
+    "bytes": 390111,
+    "sha256": "5d2ca7e9facdc008a0bc249bf45f4146df59f0ec31909e3ad90db29294b6d691"
+  },
+  {
+    "file": "DF spec.md",
+    "bytes": 3693,
+    "sha256": "e9dc30196c82f35f02d92386512c548cb2fb98e3c009201ae01c4a233ec05b5d"
+  },
+  {
+    "file": "DF textbook inventory.md",
+    "bytes": 1408,
+    "sha256": "1d85f3d575479fdd4d0b710469713f4815fae64db9bec0e2aff608f2d4010bfd"
+  },
+  {
+    "file": "H6.pdf",
+    "bytes": 8285297,
+    "sha256": "728ae3c48e4acfd95564bb4ac26ae46e83dbc0677efb9af325a5f1cb8450b533"
+  },
+  {
+    "file": "L1.pdf",
+    "bytes": 177997,
+    "sha256": "91da60091024640598f680ff767e32e93d6b889299796dd830b895eca733d6ce"
+  },
+  {
+    "file": "L1m.pdf",
+    "bytes": 568798,
+    "sha256": "f2535a05b5285282329770c390ca18a10e8825d698c83987e8187ab316441dc9"
+  },
+  {
+    "file": "O14.pdf",
+    "bytes": 3249812,
+    "sha256": "6480179244c1aef1e60584514af05398cf253046ec6d533db69217b5ef963273"
+  },
+  {
+    "file": "O30.pdf",
+    "bytes": 1822392,
+    "sha256": "ee2781943573082bc8c6000f3924bde462032e3f963436ef4998dbfd7fce2d67"
+  },
+  {
+    "file": "spec.pdf",
+    "bytes": 157205,
+    "sha256": "2f7430979ee1b0ab448aa8286d8d493ca08c514b5e6efc2663d9bea22856c7c9"
+  }
+]

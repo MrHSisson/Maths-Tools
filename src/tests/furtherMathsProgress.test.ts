@@ -1,12 +1,12 @@
 import { existsSync } from "node:fs";
 import { expect, it } from "vitest";
-import { chapterMatrix, matrixHubs } from "../projectPlan/catalogue";
+import { chapterMatrix, furtherHubs } from "../projectPlan/catalogue";
 import { extractionRows, topicLayers } from "../projectPlan/FurtherMathsProgress";
 import inventory from "../../specs/further-maths-progress.json";
 import coverage from "../../specs/knowledge/coverage.md?raw";
 
 it("tracks each chapter once and links to existing records", () => {
-  const codes = chapterMatrix(Object.values(matrixHubs).flat()).rows.map(r => r.id.slice(5)).sort();
+  const codes = chapterMatrix(furtherHubs).rows.map(r => r.id.slice(5)).sort();
   expect(Object.keys(inventory.topics).sort()).toEqual(codes);
   expect([...extractionRows(coverage).keys()].sort()).toEqual(codes);
   for (const code of codes) {

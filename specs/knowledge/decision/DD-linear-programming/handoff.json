@@ -1,0 +1,24 @@
+{
+  "topic": "DD",
+  "qualification": "AQA Further Mathematics 7366 and 7367",
+  "scope": "Linear programming. DD1–2 at AS. A-level adds DD3–4. 7366 PDF 22, 7367 PDF 28. 434 supplied page positions in 12 PDFs, 117 exam entries, 96 numbered reports. Exclude surrounding clauses, unrelated chapter content and unavailable material.",
+  "sources": "https://drive.google.com/file/d/1lZa6chsnM38aG4yHnPMdWMnANcAGEZIJ/view",
+  "sourceRevision": "20e108cb7e3ba29596d66c8a33a06bb93e1316b1fef4ba7dfb590dac02099e75",
+  "layer": "1b",
+  "step": "audit",
+  "extraction": null,
+  "abstraction": null,
+  "findings": [],
+  "limits": [
+    "L1m PDF 79–80 includes [2] and [3] inside entry 41. The right-margin total is [11]. Oxford 14 also contains material shared with DF.",
+    "Search text and exercise references are provisional. Confirm all symbols, tables and diagrams on images. No independent decision yet."
+  ],
+  "next": "Audit Layer 1b only. Compare every original with the extract and every extract with print, including question parts, scheme codes and reports. Return file and page ranges seen, unread ranges, stable findings and a scoped verdict. Stop before Layer 2 review.",
+  "dependsOn": [
+    "specs/knowledge/methodology.md",
+    "specs/knowledge/workflow.md",
+    "specs/knowledge/handoff.mjs",
+    "specs/knowledge/mechanics_extract_check.py",
+    "specs/knowledge/decision_extract_check.py"
+  ]
+}

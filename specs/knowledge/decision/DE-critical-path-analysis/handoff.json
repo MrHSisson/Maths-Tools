@@ -1,0 +1,24 @@
+{
+  "topic": "DE",
+  "qualification": "AQA Further Mathematics 7366 and 7367",
+  "scope": "Critical path analysis. DE1–4 at AS. A-level adds DE5–6. 7366 PDF 22–23, 7367 PDF 29. 246 supplied page positions in 10 PDFs, 50 exam entries, 45 numbered reports. Exclude surrounding clauses, unrelated chapter content and unavailable material.",
+  "sources": "https://drive.google.com/file/d/1aNjagA85M8Kq0tJueQWcXuLNHCGySWZp/view",
+  "sourceRevision": "a44f467f93003b6882b61b2a9d05bcb6ee838ef27ba8a7e2384bca696dd1aad9",
+  "layer": "1b",
+  "step": "audit",
+  "extraction": null,
+  "abstraction": null,
+  "findings": [],
+  "limits": [
+    "Do not pair current 6 and 7 by position. Q6 (3) concerns the completed network, matching scheme 7 (4). Q7 (8) concerns the construction project, matching scheme 6 (8). Check the report numbering separately. Retain printed order.",
+    "Search text and exercise references are provisional. Confirm all symbols, tables and diagrams on images. No independent decision yet."
+  ],
+  "next": "Audit Layer 1b only. Compare every original with the extract and every extract with print, including question parts, scheme codes and reports. Return file and page ranges seen, unread ranges, stable findings and a scoped verdict. Stop before Layer 2 review.",
+  "dependsOn": [
+    "specs/knowledge/methodology.md",
+    "specs/knowledge/workflow.md",
+    "specs/knowledge/handoff.mjs",
+    "specs/knowledge/mechanics_extract_check.py",
+    "specs/knowledge/decision_extract_check.py"
+  ]
+}

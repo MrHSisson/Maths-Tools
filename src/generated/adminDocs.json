@@ -1033,6 +1033,21 @@
      "s": "**For:** a written brief in `specs/` that says what a tool should teach, with sample questions that define \"correct\". The Matrix shows which tools have one."
     }
    ]
+  },
+  {
+   "title": "Knowledge Base",
+   "level": 2,
+   "blocks": []
+  },
+  {
+   "title": "MC reader",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "Open the Knowledge Base tab in the Project plan. Expand an option and choose an available chapter. Back returns to the topic list or the card you opened it from. Choose a section to read the existing mathematics, tables and evidence. Expand the review panel to see limitations and reach the private source index."
+    }
+   ]
   }
  ],
  "tasks": [
@@ -1158,6 +1173,288 @@
       {
        "t": "p",
        "s": "For extraction and independent review, use Layers 1 and 2 only. Keep project proposals under specs/ideas. For exam builds use the shared parts library and recipes, show one part at a time and print selected questions before their mark scheme. Roadmaps store tool settings. Revision ticks and flashcard piles stay local."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-level-maths",
+   "title": "A-Level Maths",
+   "stage": "developing",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-21",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Organise AQA Mathematics 7357 by chapter and make the scope of each tool clear."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Pure A–I can appear on all three papers. Vectors J joins Mechanics P–S on Paper 2. Statistics K–O joins Pure A–I on Paper 3.",
+        "Use 7356 for AS boundaries and 7357 for the complete course.",
+        "Treat the specification as an index. Record textbook reading, assessment evidence and independent review separately.",
+        "Use the same chapter grid and Practise view as Further Maths. Keep source links, search and filters in Project plan → Knowledge Base. There, search by skill, AQA point or Cambridge reference such as Book 1 Ch 22. Reading suggestions remain provisional."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Workflow",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Open a strand and check the statement against the AQA PDF.",
+        "Use the shared Knowledge Base workflow for source records and independent checks.",
+        "Keep the Project plan aligned with the evidence and actual tool coverage."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "References",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`specs/knowledge/aqa-7357/README.md`",
+        "`docs/playbooks/knowledge-base.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Read the chapter index before changing a mapping. Preserve existing tool routes and chapter identifiers."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-level-mechanics",
+   "title": "A-Level Mechanics",
+   "stage": "developing",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-21",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Connect units, kinematics, forces and moments to the assumptions in each model."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Check dimensions, sign conventions, vector components and units. Keep P–S distinct from Further Mechanics MA–ME.",
+        "Keep missing textbook and assessment evidence open until checked."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Workflow",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Open the chapter in the 7357 hub and check its AQA references.",
+        "Compare AS and full A-level scope before mapping a skill.",
+        "Follow the shared Knowledge Base workflow before claiming independent approval."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "References",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`docs/playbooks/a-level-maths.md`",
+        "`specs/knowledge/aqa-7357/README.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Use the same chapter record in the hub and Project plan. Keep changes to teaching resources separate from evidence."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-level-pure",
+   "title": "A-Level Pure Mathematics",
+   "stage": "developing",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-21",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Connect proof, algebra, geometry and calculus to the skills students practise."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Keep vectors in one place under J. Link to J from Mechanics. The four existing generators address parts of B, D and E.",
+        "Keep missing textbook and assessment evidence open until checked."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Workflow",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Open the chapter in the 7357 hub and check its AQA references.",
+        "Compare AS and full A-level scope before mapping a skill.",
+        "Follow the shared Knowledge Base workflow before claiming independent approval."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "References",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`docs/playbooks/a-level-maths.md`",
+        "`specs/knowledge/aqa-7357/README.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Use the same chapter record in the hub and Project plan. Keep changes to teaching resources separate from evidence."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-level-statistics",
+   "title": "A-Level Statistics",
+   "stage": "developing",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-21",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Connect sampling, data, probability, distributions and inference to real investigations."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Check calculator expectations and section 3.21. Confirm the exam-year large data set separately. Keep interpretation distinct from calculations excluded by AQA.",
+        "Keep missing textbook and assessment evidence open until checked."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Workflow",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Open the chapter in the 7357 hub and check its AQA references.",
+        "Compare AS and full A-level scope before mapping a skill.",
+        "Follow the shared Knowledge Base workflow before claiming independent approval."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "References",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`docs/playbooks/a-level-maths.md`",
+        "`specs/knowledge/aqa-7357/README.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Use the same chapter record in the hub and Project plan. Keep changes to teaching resources separate from evidence."
       }
      ]
     }
@@ -2046,7 +2343,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-20",
+   "updated": "2026-12-21",
    "sections": [
     {
      "title": "Intention",
@@ -2065,7 +2362,7 @@
       {
        "t": "ul",
        "items": [
-        "This is a requirement for a future viewer. One Layer 2 record supplies both the structured and teacher-facing views.",
+        "In Project plan, choose Knowledge Base, expand Further Mechanics and open MC. Only registered topics open in the reader. Direct links to `/knowledge` also work. One Layer 2 record supplies both the structured and teacher-facing views.",
         "Keep private sources behind their existing permissions. Never embed extracted material in the public website bundle."
        ]
       }
@@ -2078,9 +2375,9 @@
       {
        "t": "ul",
        "items": [
-        "Present the course boundary, mathematics, task types, publisher differences, assessment evidence and reported errors in plain language.",
-        "For each claim expose its assumptions, evidence locator, verified range and known limitations. Allow a return to the original page.",
-        "Record a teacher challenge against the claim ID. Reopen the affected check and refresh both views from one correction."
+        "Sign in with Developing tools and choose a section. Read the course boundary, mathematics, task types, publisher differences, assessment evidence and reported errors in plain language.",
+        "Open the review panel for the recorded decisions, limits and private Drive index. For future work, for each claim expose its assumptions, evidence locator, verified range and known limitations. Allow a return to the original page.",
+        "Future work — record a teacher challenge against the claim ID. Reopen the affected check and refresh both views from one correction."
        ]
       }
      ]
@@ -2104,7 +2401,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Do not create an independent paraphrase store. The viewer requires a separate design decision and server-side access control."
+       "s": "Do not create an independent paraphrase store. Keep access server-side. See `docs/reference/knowledge-reader.md`."
       }
      ]
     }

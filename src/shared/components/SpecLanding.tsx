@@ -72,9 +72,9 @@ interface SpecLandingProps {
   /** the (i) on the landing page */
   about: string;
   chapters: SpecChapter[];
-  generalResources: SpecResource[];
-  papers: { heading: string; intro: string; cardText: string };
-  check: { date: string; method: string; findings: string[] };
+  generalResources?: SpecResource[];
+  papers?: { heading: string; intro: string; cardText: string };
+  check?: { date: string; method: string; findings: string[] };
   /** legacy content the current spec no longer asks for, so a teacher knows what to skip in the old papers */
   outOfSpec?: { heading: string; items: { name: string; legacy: string; note?: string }[] };
   /** open to everyone as the hub for these tools (the planning material stays in Developing-tools mode) */
@@ -259,8 +259,11 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
   // a chapter has an address of its own (#DB), so a link can open straight to it, and opening one is a step in the browser history, so Back returns to the hub's front page
   const viewOf = useCallback((hash: string): View => {
     const id = hash.replace(/^#/, "");
-    return id === "papers" ? { kind: "papers" } : id && p.chapters.some(c => c.id === id) ? { kind: "chapter", id } : { kind: "home" };
-  }, [p.chapters]);
+    // Existing point bookmarks open their chapter in the shared practice layout.
+    const owner = p.chapters.find(c => c.statements.some(s => s.ref === id));
+    if (owner) return { kind: "chapter", id: owner.id };
+    return id === "papers" && SHOW_OLDER_PAPERS && p.papers ? { kind: "papers" } : id && p.chapters.some(c => c.id === id) ? { kind: "chapter", id } : { kind: "home" };
+  }, [p.chapters, p.papers]);
   const [view, setViewState] = useState<View>(() => viewOf(typeof window === "undefined" ? "" : window.location.hash));
   const setView = (v: View) => {
     setViewState(v);
@@ -293,8 +296,8 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
     (section === null && new URLSearchParams(window.location.search).get("section") === "glance"));
 
   return (
-    <div className={`min-h-screen ${view.kind === "home" ? "lg:h-dvh lg:overflow-hidden" : ""}`} style={{ background: "linear-gradient(180deg, #eef2ff 0%, #f1f5f9 45%, #e8edf5 100%)" }}>
-      <div className={`mx-auto flex flex-col ${view.kind === "home" ? "max-w-6xl lg:h-full" : showGlance ? "max-w-7xl print:max-w-none print:p-0" : "max-w-3xl"} ${phone ? "px-4 py-4" : "px-8 py-6"}`}>
+    <div className="min-h-screen" style={{ background: "linear-gradient(180deg, #eef2ff 0%, #f1f5f9 45%, #e8edf5 100%)" }}>
+      <div className={`mx-auto flex flex-col ${view.kind === "home" ? "max-w-6xl" : showGlance ? "max-w-7xl print:max-w-none print:p-0" : "max-w-3xl"} ${phone ? "px-4 py-4" : "px-8 py-6"}`}>
         {view.kind === "home" ? (
           <button onClick={() => { window.location.href = "/"; }} className="mb-3 inline-flex items-center gap-1.5 rounded-xl py-1 pr-2 text-sm font-medium text-slate-500 hover:text-slate-800">
             <Home size={16} /> Home
@@ -319,7 +322,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
             </div>
             {aboutOpen && <p role="note" className="mt-3 rounded-xl bg-slate-900 p-3 text-sm leading-snug text-white">{p.about}</p>}
 
-            <div className="mt-5 grid content-start gap-4 sm:grid-cols-2 lg:auto-rows-[clamp(110px,calc((100dvh-15rem)/3),210px)] lg:grid-cols-3 lg:pb-2">
+            <div className="mt-5 grid content-start gap-4 sm:grid-cols-2 lg:auto-rows-[clamp(160px,calc((100dvh-15rem)/3),210px)] lg:grid-cols-3 lg:pb-2">
               {p.chapters.map((c, ci) => {
                 const open = shownTools(c.tools, planning).filter(t => !t.revision), ac = accentOf(ci);
                 return (
@@ -350,7 +353,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
               </div>
             )}
 
-            {planning && SHOW_OLDER_PAPERS && <button type="button" onClick={() => setView({ kind: "papers" })}
+            {planning && SHOW_OLDER_PAPERS && p.papers && <button type="button" onClick={() => setView({ kind: "papers" })}
               className={`${card} mt-6 flex w-full items-center justify-between p-4 text-left hover:shadow-lift`}>
               <span>
                 <span className="block font-semibold text-slate-900">{p.papers.heading}</span>
@@ -473,7 +476,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
           );
         })()}
 
-        {view.kind === "papers" && planning && SHOW_OLDER_PAPERS && (
+        {view.kind === "papers" && planning && SHOW_OLDER_PAPERS && p.papers && p.generalResources && p.check && (
           <>
             <h1 className="text-3xl font-semibold text-slate-900">{p.papers.heading}</h1>
             <p className="mt-1 text-slate-500">{p.papers.intro}</p>

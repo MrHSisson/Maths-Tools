@@ -9,14 +9,14 @@
     "DF": { "chapters": 4, "current": 1, "legacy": 1, "briefs": ["game-theory.md"] },
     "DG": { "chapters": 5, "current": 1, "legacy": 0, "gap": "No dedicated DG legacy pair in Drive. January 2006 MFP1 Q7(a)(ii) supports DG1 matrix multiplication only. See specs/sources.md." },
     "MA": { "chapters": 3, "current": 1, "legacy": 1, "briefs": ["dimensional-analysis.md"] },
-    "MB": { "chapters": 4, "current": 1, "legacy": 2 },
+    "MB": { "chapters": 4, "current": 1, "legacy": 2, "gap": "Oxford printed page 251 missing." },
     "MC": {
       "chapters": 5, "current": 1, "legacy": 2,
       "gap": "Legacy 2 Q24 answer checked. Official marking criteria unavailable. Exclude from credit rules.",
       "ideas": "ideas/mechanics/MC-work-energy-and-power/README.md",
       "briefs": ["further-mechanics-mc.md", "flashcards/further-mechanics-mc.md"]
     },
-    "MD": { "chapters": 6, "current": 1, "legacy": 2 },
-    "ME": { "chapters": 5, "current": 1, "legacy": 2 }
+    "MD": { "chapters": 6, "current": 1, "legacy": 2, "gap": "Current Q16 has conflicting printed totals." },
+    "ME": { "chapters": 5, "current": 1, "legacy": 2, "gap": "Oxford printed pages 800–801 missing." }
   }
 }

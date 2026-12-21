@@ -1,0 +1,24 @@
+{
+  "topic": "DB",
+  "qualification": "AQA Further Mathematics 7366 and 7367",
+  "scope": "Networks. DB1–5 at both levels. 7366 PDF 21–22, 7367 PDF 27. 404 supplied page positions in 12 PDFs, 141 exam entries, 122 numbered reports. Exclude surrounding clauses, unrelated chapter content and unavailable material.",
+  "sources": "https://drive.google.com/file/d/1t1NipoOQVYxrEOHr5XbzoiOOhYKweyRC/view",
+  "sourceRevision": "4cfd61ce955dab38f8fd386ee6682503a0caeca0a954c975861e4f5a85a6b5aa",
+  "layer": "1b",
+  "step": "audit",
+  "extraction": null,
+  "abstraction": null,
+  "findings": [],
+  "limits": [
+    "H2 continues across working files after original chapter PDF 18. DB L2m PDF 64 contains 107 in report prose. It is not a question number.",
+    "Search text and exercise references are provisional. Confirm all symbols, tables and diagrams on images. No independent decision yet."
+  ],
+  "next": "Audit Layer 1b only. Compare every original with the extract and every extract with print, including question parts, scheme codes and reports. Return file and page ranges seen, unread ranges, stable findings and a scoped verdict. Stop before Layer 2 review.",
+  "dependsOn": [
+    "specs/knowledge/methodology.md",
+    "specs/knowledge/workflow.md",
+    "specs/knowledge/handoff.mjs",
+    "specs/knowledge/mechanics_extract_check.py",
+    "specs/knowledge/decision_extract_check.py"
+  ]
+}

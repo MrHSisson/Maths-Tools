@@ -1,0 +1,23 @@
+{
+  "topic": "ME",
+  "qualification": "AQA Further Mathematics 7367",
+  "scope": "Centres of mass and moments. ME1–6 at A-level only. A-level PDF 21–22, print 22–23. 434 supplied page positions across 15 working PDFs, 108 exam entries and 101 numbered reports. Exclude surrounding clauses and unavailable material.",
+  "sources": "https://drive.google.com/file/d/1-uqcg-vmjkf49Y11iTkCD4rrAh5QMrhd/view",
+  "sourceRevision": "b7e66e3bb567084a2d42e0c31aa55cbc957c9e11af6c3b184524c00758505707",
+  "layer": "1b",
+  "step": "audit",
+  "extraction": null,
+  "abstraction": null,
+  "findings": [],
+  "limits": [
+    "Oxford print 800–801 missing between O25 21 and 22. Do not assume completeness for 25.5. No numbered report for C 10–13 or 15–16, or L2 2. H11 source pages 26 and 43 need the images because search text is empty or only a folio.",
+    "Use page images for notation. Search and OCR can omit content. No independent access or fidelity decision yet."
+  ],
+  "next": "Audit Layer 1b only. Compare every original with the extract and every extract with print, including question parts, scheme codes and reports. Return file and page ranges seen, unread ranges, stable findings and a scoped verdict. Stop before Layer 2 review.",
+  "dependsOn": [
+    "specs/knowledge/methodology.md",
+    "specs/knowledge/workflow.md",
+    "specs/knowledge/handoff.mjs",
+    "specs/knowledge/mechanics_extract_check.py"
+  ]
+}

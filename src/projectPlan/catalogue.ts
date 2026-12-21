@@ -1,3 +1,4 @@
+import { course, chaptersFor, generators } from "../tools/ALevel/course";
 import { CATEGORIES } from "../registry";
 import { DECISION_CHAPTERS, DECISION_EXAM, DECISION_GROUPS, DECISION_PAIRINGS } from "../tools/Decision/decisionSpec";
 import { CHAPTERS as MECHANICS_CHAPTERS, MECHANICS_EXAM, MECHANICS_GROUPS, MECHANICS_PAIRINGS, MECHANICS_TOOLS } from "../tools/FurtherMechanics/mechanicsSpec";
@@ -6,7 +7,7 @@ import { playbookSeeds } from "./playbookSeeds";
 import { TARGET_SECTION_ID, TARGET_SUBJECT, targetToolNodes } from "./targetTools";
 import { makeNode, type PlanNode, type PlanTree, type ProjectPlan } from "../../api/_projectPlan";
 
-const hubs = new Set(CATEGORIES.flatMap(category => category.tools.flatMap(tool => tool.hub ? [tool.hub] : [])));
+const hubs = new Set([...course.map(h => h.id), ...CATEGORIES.flatMap(category => category.tools.flatMap(tool => tool.hub ? [tool.hub] : []))]);
 
 const toolRoutes = CATEGORIES.flatMap(category => category.tools);
 const liveTools = new Set(toolRoutes.filter(tool => tool.enabled !== false).map(tool => tool.id));
@@ -14,6 +15,9 @@ export const contextualTools = toolRoutes.filter(tool => !hubs.has(tool.id));
 export const routesById = new Map(toolRoutes.map(tool => [tool.id, tool.path]));
 
 const specChapters = [
+  ...course.flatMap(strand => chaptersFor(strand).map(chapter => ({
+    chapter, hub: strand.id, tools: generators(chapter), pairings: undefined, exam: undefined,
+  }))),
   ...DECISION_CHAPTERS.map(chapter => ({
     chapter, hub: "decision-overview", tools: chapter.toolIds,
     pairings: DECISION_PAIRINGS, exam: DECISION_EXAM[chapter.id],
@@ -36,7 +40,7 @@ const chapterDeliverables = new Map<string, PlanNode[]>();
 const chapterNodes = specChapters.map(({ chapter, hub, tools, pairings, exam }) => {
   const id = `spec:${chapter.id}`;
   for (const tool of tools) chapterByTool.set(tool, { id, hub });
-  const subtoolsReady = chapter.statements.length > 0 && chapter.statements.every(
+  const subtoolsReady = pairings !== undefined && chapter.statements.length > 0 && chapter.statements.every(
     statement => pairings[statement.ref]?.some(ref => liveTools.has(ref.tool)),
   );
   const makeDeliverable = (key: string, title: string, done = false, overview = "") =>
@@ -79,16 +83,18 @@ export function chapterMatrix(hubs: string[]) {
   return { columns: shownDeliverables, rows };
 }
 /** Which hub's matrix a playbook card shows. */
-export const matrixHubs: Record<string, string[]> = { "further-discrete": ["decision-overview"], "further-mechanics": ["further-mechanics"] };
+export const regularHubs = course.map(h => h.id);
+export const furtherHubs = ["decision-overview", "further-mechanics"];
+export const matrixHubs: Record<string, string[]> = { ...Object.fromEntries(regularHubs.map(id => [id, [id]])), "further-discrete": ["decision-overview"], "further-mechanics": ["further-mechanics"] };
 /** A playbook that is a part of another: the Playbooks list shows it under its parent. */
 export const knowledgeParts = ["principles", "sources", "extraction", "abstraction", "verification", "handoff", "reading", "maintenance"].map(id => "knowledge-" + id);
-export const playbookParents: Record<string, string> = { ...Object.fromEntries(knowledgeParts.map(id => [id, "knowledge-base"])), "further-discrete": "a-level-further-maths", "further-mechanics": "a-level-further-maths" };
+export const playbookParents: Record<string, string> = { ...Object.fromEntries(regularHubs.map(id => [id, "a-level-maths"])), ...Object.fromEntries(knowledgeParts.map(id => [id, "knowledge-base"])), "further-discrete": "a-level-further-maths", "further-mechanics": "a-level-further-maths" };
 /** Playbooks folded into another; their cards and everything on them move to it (once). */
 const retiredPlaybooks: Record<string, string> = { "exam-style-questions": "a-level-further-maths", "student-revision": "a-level-further-maths" };
 
 /** Tools that are on the Studio rather than the old Shell (the `STUDIO_PAGE` maps in DecisionOverview.tsx and FurtherMechanics.tsx): keep it in step when a tool moves. */
 const onStudio = new Set(["lp-formulate", "lp-graphical", "lp-simplex", "lp-exam", "game-payoffs", "game-playsafe", "game-dominance", "game-mixed", "game-lp", "minimum-spanning-tree", "travelling-salesperson", "route-inspection", "cpa-networks", "cpa-times", "cpa-changes", "cpa-charts", "cpa-exam", "network-flows", "dimensional-analysis", "work-done", "energy", "power", "elastic-strings"]);
-export const hubTitles: Record<string, string> = { "decision-overview": "Decision Maths", "further-mechanics": "Further Mechanics" };
+export const hubTitles: Record<string, string> = { ...Object.fromEntries(course.map(h => [h.id, h.name])), "decision-overview": "Decision Maths", "further-mechanics": "Further Mechanics" };
 const toolNames = new Map(toolRoutes.map(tool => [tool.id, tool.name]));
 /** Every Decision and Mechanics tool, and whether it is on the Studio (a green dot) or still on the Shell. */
 export const studioRows = [
@@ -117,12 +123,12 @@ const deviceNodes = [...toolRoutes.map(tool => tool.id), ...specChapters.map(ite
 type DotRow = { title: string; note: string; cells: { id: string; title: string; short: string }[] };
 
 function deviceDots(id: string): DotRow | null {
-  if (!(routesById.has(id) && !id.startsWith("subtool:")) && !/^spec:[DM][A-G]$/.test(id)) return null;
+  if (!(routesById.has(id) && !id.startsWith("subtool:")) && !chapterDeliverables.has(id)) return null;
   return { title: "Devices", note: "Tap to set. Desktop includes a tablet held sideways; Mobile includes a tablet held upright.", cells: DEVICES.map(device => ({ ...device, id: deviceNodeId(id, device.key) })) };
 }
 
 function progressDots(id: string): DotRow | null {
-  if (!/^spec:[DM][A-G]$/.test(id)) return null;
+  if (!chapterDeliverables.has(id)) return null;
   return { title: "Progress", note: "Textbook and Exam Qs: read and written up in the repo (see specs/sources.md). The rest: built and live.", cells: shownDeliverables.map(column => ({ ...column, id: `${id}:${column.key}` })) };
 }
 
@@ -209,7 +215,7 @@ function playbookCard(book: typeof playbookBooks[number]): PlanNode[] {
   const id = playbookNodeId(book.id);
   const card: PlanNode = { ...makeNode(id, null, book.title, "branch", intentionOf(book)), tree: "developments" };
   // Seed once so unlinking a shared location survives catalogue refreshes.
-  if (book.id === "knowledge-base") card.sharedIn = [playbookNodeId("a-level-further-maths")];
+  if (book.id === "knowledge-base") card.sharedIn = [playbookNodeId("a-level-further-maths"), playbookNodeId("a-level-maths")];
   const seeded = (playbookSeeds[book.id] ?? []).map((title, i): PlanNode => ({ ...makeNode(`${id}:seed${i + 1}`, id, title, "task"), list: "progression" }));
   return [card, ...seeded];
 }
@@ -300,9 +306,16 @@ export function withCatalogue(plan: ProjectPlan): ProjectPlan {
       const parent = catalogueNodes.find(tool => tool.id === node.id)?.parent;
       if (parent) return { ...node, parent };
     }
+    // Link the existing Knowledge Base once when the 7357 book arrives. Respect later unlinking.
+    if (node.id === "playbook:knowledge-base" && !ids.has("playbook:a-level-maths")) {
+      return { ...node, sharedIn: [...(node.sharedIn ?? []), "playbook:a-level-maths"] };
+    }
     const title = titles.get(node.id);
     if (title && title !== node.title) return { ...node, title };
     const chapter = chapterByTool.get(node.id);
+    if (chapter?.hub === "a-level-pure" && node.parent === "section:Pure Mathematics" && !ids.has(chapter.id)) {
+      return { ...node, parent: chapter.id };
+    }
     // On first load, group existing tools that still sit directly under their hub.
     return chapter && node.parent === chapter.hub && !ids.has(chapter.id) ? { ...node, parent: chapter.id } : node;
   });
@@ -327,5 +340,8 @@ export function withCatalogue(plan: ProjectPlan): ProjectPlan {
     merged[i] = { ...node, sharedIn: [...new Set(links.filter(id => live.has(id) && id !== node.id && id !== node.parent))] };
   }
   const tidy = merged.map(node => node.needs.some(id => !live.has(id) && id in legacyPathways) ? { ...node, needs: node.needs.filter(id => !(id in legacyPathways)) } : node);
-  return { ...plan, nodes: tidy };
+  // Preserve the former Pure section when it holds notes or custom work.
+  const old = "section:Pure Mathematics";
+  const unused = !tidy.some(n => n.parent === old || n.sharedIn?.includes(old) || n.needs.includes(old));
+  return { ...plan, nodes: unused ? tidy.filter(n => n.id !== old || JSON.stringify(n) !== JSON.stringify(makeNode(old, null, "Pure Mathematics", "branch"))) : tidy };
 }

@@ -14,6 +14,7 @@ import { useDesign } from './shared/designMode';
 // Routes are generated from the registry. Each tool is lazy-loaded so it
 // builds as its own chunk — the landing page stays small and a tool's code
 // only downloads when it is opened.
+const KnowledgeReader = lazy(() => import("./knowledge/KnowledgeReader"));
 // A tool with a second page (`newLoad` / `classicLoad`, see the registry) opens whichever the device's Design setting picks.
 function designed(tool: (typeof ALL_TOOLS)[number]) {
   const Main = lazy(tool.load);
@@ -99,6 +100,7 @@ function App() {
             {TOOL_ROUTES.map(({ path, Component }) => (
               <Route key={path} path={path} element={<Component />} />
             ))}
+            <Route path="/knowledge" element={<KnowledgeReader />} />
             <Route path="/representations" element={<Representations />} />
             <Route path="/worksheets" element={<WorksheetStudio />} />
             <Route path="/deck-gallery" element={<DecksPage />} />

@@ -1,0 +1,1627 @@
+{
+  "A1": [
+    {
+      "skill": "Logical notation",
+      "book": 1,
+      "chapter": 1,
+      "section": 1,
+      "page": 9
+    },
+    {
+      "skill": "Counterexamples",
+      "book": 1,
+      "chapter": 1,
+      "section": 3,
+      "page": 16
+    },
+    {
+      "skill": "Deductive arguments",
+      "book": 1,
+      "chapter": 1,
+      "section": 4,
+      "page": 16
+    },
+    {
+      "skill": "Exhaustion",
+      "book": 1,
+      "chapter": 1,
+      "section": 5,
+      "page": 18
+    },
+    {
+      "skill": "Choosing a proof method",
+      "book": 2,
+      "chapter": 1,
+      "section": 1,
+      "page": 15
+    },
+    {
+      "skill": "Contradiction",
+      "book": 2,
+      "chapter": 1,
+      "section": 2,
+      "page": 18
+    },
+    {
+      "skill": "Evaluating an argument",
+      "book": 2,
+      "chapter": 1,
+      "section": 3,
+      "page": 22
+    }
+  ],
+  "B1": [
+    {
+      "skill": "Index laws",
+      "book": 1,
+      "chapter": 2,
+      "section": 1,
+      "page": 23
+    }
+  ],
+  "B2": [
+    {
+      "skill": "Surds",
+      "book": 1,
+      "chapter": 2,
+      "section": 2,
+      "page": 27
+    }
+  ],
+  "B3": [
+    {
+      "skill": "Quadratic roots",
+      "book": 1,
+      "chapter": 3,
+      "section": 1,
+      "page": 35
+    },
+    {
+      "skill": "Parabolas",
+      "book": 1,
+      "chapter": 3,
+      "section": 2,
+      "page": 37
+    },
+    {
+      "skill": "Completing the square",
+      "book": 1,
+      "chapter": 3,
+      "section": 3,
+      "page": 40
+    },
+    {
+      "skill": "The discriminant",
+      "book": 1,
+      "chapter": 3,
+      "section": 5,
+      "page": 50
+    },
+    {
+      "skill": "Substitutions leading to quadratics",
+      "book": 1,
+      "chapter": 3,
+      "section": 6,
+      "page": 54
+    },
+    {
+      "skill": "Discriminants and intersections",
+      "book": 1,
+      "chapter": 5,
+      "section": 2,
+      "page": 78
+    }
+  ],
+  "B4": [
+    {
+      "skill": "Graphical intersections",
+      "book": 1,
+      "chapter": 5,
+      "section": 1,
+      "page": 75
+    },
+    {
+      "skill": "Discriminants and intersections",
+      "book": 1,
+      "chapter": 5,
+      "section": 2,
+      "page": 78
+    }
+  ],
+  "B5": [
+    {
+      "skill": "Inequality symbols",
+      "book": 1,
+      "chapter": 1,
+      "section": 2,
+      "page": 14
+    },
+    {
+      "skill": "Quadratic inequalities",
+      "book": 1,
+      "chapter": 3,
+      "section": 4,
+      "page": 47
+    },
+    {
+      "skill": "Inequality regions",
+      "book": 1,
+      "chapter": 5,
+      "section": 6,
+      "page": 87
+    }
+  ],
+  "B6": [
+    {
+      "skill": "Polynomial algebra",
+      "book": 1,
+      "chapter": 4,
+      "section": 1,
+      "page": 60
+    },
+    {
+      "skill": "Polynomial division",
+      "book": 1,
+      "chapter": 4,
+      "section": 2,
+      "page": 62
+    },
+    {
+      "skill": "The factor theorem",
+      "book": 1,
+      "chapter": 4,
+      "section": 3,
+      "page": 64
+    },
+    {
+      "skill": "Factor theorem extensions",
+      "book": 2,
+      "chapter": 5,
+      "section": 1,
+      "page": 134
+    },
+    {
+      "skill": "Cancelling rational expressions",
+      "book": 2,
+      "chapter": 5,
+      "section": 2,
+      "page": 137
+    }
+  ],
+  "B7": [
+    {
+      "skill": "Polynomial sketches",
+      "book": 1,
+      "chapter": 4,
+      "section": 4,
+      "page": 67
+    },
+    {
+      "skill": "Graphical intersections",
+      "book": 1,
+      "chapter": 5,
+      "section": 1,
+      "page": 75
+    },
+    {
+      "skill": "Reciprocal curves",
+      "book": 1,
+      "chapter": 5,
+      "section": 4,
+      "page": 84
+    },
+    {
+      "skill": "Direct and inverse proportion",
+      "book": 1,
+      "chapter": 5,
+      "section": 5,
+      "page": 85
+    },
+    {
+      "skill": "Modulus graphs",
+      "book": 2,
+      "chapter": 3,
+      "section": 2,
+      "page": 82
+    },
+    {
+      "skill": "Modulus equations and inequalities",
+      "book": 2,
+      "chapter": 3,
+      "section": 3,
+      "page": 89
+    }
+  ],
+  "B8": [
+    {
+      "skill": "Mappings",
+      "book": 2,
+      "chapter": 2,
+      "section": 1,
+      "page": 31
+    },
+    {
+      "skill": "Domains and ranges",
+      "book": 2,
+      "chapter": 2,
+      "section": 2,
+      "page": 40
+    },
+    {
+      "skill": "Composite functions",
+      "book": 2,
+      "chapter": 2,
+      "section": 3,
+      "page": 47
+    },
+    {
+      "skill": "Inverse functions",
+      "book": 2,
+      "chapter": 2,
+      "section": 4,
+      "page": 53
+    }
+  ],
+  "B9": [
+    {
+      "skill": "Graph transformations",
+      "book": 1,
+      "chapter": 5,
+      "section": 3,
+      "page": 80
+    },
+    {
+      "skill": "Combining transformations",
+      "book": 2,
+      "chapter": 3,
+      "section": 1,
+      "page": 72
+    }
+  ],
+  "B10": [
+    {
+      "skill": "Distinct linear factors",
+      "book": 2,
+      "chapter": 5,
+      "section": 3,
+      "page": 141
+    },
+    {
+      "skill": "Repeated linear factors",
+      "book": 2,
+      "chapter": 5,
+      "section": 4,
+      "page": 145
+    }
+  ],
+  "B11": [
+    {
+      "skill": "Periodic models",
+      "book": 2,
+      "chapter": 7,
+      "section": 3,
+      "page": 189
+    }
+  ],
+  "C1": [
+    {
+      "skill": "Lengths and midpoints",
+      "book": 1,
+      "chapter": 6,
+      "section": 1,
+      "page": 93
+    },
+    {
+      "skill": "Line equations",
+      "book": 1,
+      "chapter": 6,
+      "section": 2,
+      "page": 96
+    },
+    {
+      "skill": "Parallel and perpendicular lines",
+      "book": 1,
+      "chapter": 6,
+      "section": 3,
+      "page": 100
+    }
+  ],
+  "C2": [
+    {
+      "skill": "Circle equations",
+      "book": 1,
+      "chapter": 6,
+      "section": 4,
+      "page": 104
+    },
+    {
+      "skill": "Line and circle intersections",
+      "book": 1,
+      "chapter": 6,
+      "section": 5,
+      "page": 107
+    }
+  ],
+  "C3": [
+    {
+      "skill": "Parametric curves",
+      "book": 2,
+      "chapter": 12,
+      "section": 2,
+      "page": 333
+    }
+  ],
+  "C4": [
+    {
+      "skill": "Projectile trajectories",
+      "book": 2,
+      "chapter": 17,
+      "section": 2,
+      "page": 512
+    }
+  ],
+  "D1": [
+    {
+      "skill": "Positive integer powers",
+      "book": 1,
+      "chapter": 9,
+      "section": 1,
+      "page": 154
+    },
+    {
+      "skill": "Binomial coefficients",
+      "book": 1,
+      "chapter": 9,
+      "section": 2,
+      "page": 158
+    },
+    {
+      "skill": "Applications of expansions",
+      "book": 1,
+      "chapter": 9,
+      "section": 3,
+      "page": 161
+    },
+    {
+      "skill": "General binomial expansions",
+      "book": 2,
+      "chapter": 6,
+      "section": 1,
+      "page": 152
+    },
+    {
+      "skill": "Combining expansions",
+      "book": 2,
+      "chapter": 6,
+      "section": 2,
+      "page": 156
+    }
+  ],
+  "D2": [
+    {
+      "skill": "Recurrences and explicit terms",
+      "book": 2,
+      "chapter": 4,
+      "section": 1,
+      "page": 100
+    }
+  ],
+  "D3": [
+    {
+      "skill": "Sigma notation",
+      "book": 2,
+      "chapter": 4,
+      "section": 2,
+      "page": 105
+    }
+  ],
+  "D4": [
+    {
+      "skill": "Arithmetic sequences",
+      "book": 2,
+      "chapter": 4,
+      "section": 3,
+      "page": 108
+    },
+    {
+      "skill": "Arithmetic sums",
+      "book": 2,
+      "chapter": 4,
+      "section": 4,
+      "page": 111
+    },
+    {
+      "skill": "Comparing sequence types",
+      "book": 2,
+      "chapter": 4,
+      "section": 8,
+      "page": 125
+    }
+  ],
+  "D5": [
+    {
+      "skill": "Geometric sequences",
+      "book": 2,
+      "chapter": 4,
+      "section": 5,
+      "page": 114
+    },
+    {
+      "skill": "Geometric sums",
+      "book": 2,
+      "chapter": 4,
+      "section": 6,
+      "page": 118
+    },
+    {
+      "skill": "Convergence and sums to infinity",
+      "book": 2,
+      "chapter": 4,
+      "section": 7,
+      "page": 121
+    },
+    {
+      "skill": "Comparing sequence types",
+      "book": 2,
+      "chapter": 4,
+      "section": 8,
+      "page": 125
+    }
+  ],
+  "D6": [
+    {
+      "skill": "Compound interest",
+      "book": 2,
+      "chapter": 4,
+      "section": "Exercise 4H",
+      "page": 126
+    }
+  ],
+  "E1": [
+    {
+      "skill": "Sine and cosine graphs",
+      "book": 1,
+      "chapter": 10,
+      "section": 1,
+      "page": 173
+    },
+    {
+      "skill": "Tangent graphs",
+      "book": 1,
+      "chapter": 10,
+      "section": 2,
+      "page": 178
+    },
+    {
+      "skill": "Sine rule",
+      "book": 1,
+      "chapter": 11,
+      "section": 1,
+      "page": 203
+    },
+    {
+      "skill": "Cosine rule",
+      "book": 1,
+      "chapter": 11,
+      "section": 2,
+      "page": 208
+    },
+    {
+      "skill": "Triangle areas",
+      "book": 1,
+      "chapter": 11,
+      "section": 3,
+      "page": 213
+    },
+    {
+      "skill": "Radians",
+      "book": 2,
+      "chapter": 7,
+      "section": 1,
+      "page": 174
+    },
+    {
+      "skill": "Arcs and sectors",
+      "book": 2,
+      "chapter": 7,
+      "section": 4,
+      "page": 197
+    },
+    {
+      "skill": "Circle and triangle problems",
+      "book": 2,
+      "chapter": 7,
+      "section": 5,
+      "page": 203
+    }
+  ],
+  "E2": [
+    {
+      "skill": "Small-angle approximations",
+      "book": 2,
+      "chapter": 7,
+      "section": 6,
+      "page": 207
+    }
+  ],
+  "E3": [
+    {
+      "skill": "Sine and cosine graphs",
+      "book": 1,
+      "chapter": 10,
+      "section": 1,
+      "page": 173
+    },
+    {
+      "skill": "Tangent graphs",
+      "book": 1,
+      "chapter": 10,
+      "section": 2,
+      "page": 178
+    },
+    {
+      "skill": "Transforming trig graphs",
+      "book": 1,
+      "chapter": 10,
+      "section": 5,
+      "page": 187
+    }
+  ],
+  "E4": [
+    {
+      "skill": "Inverse trig functions",
+      "book": 2,
+      "chapter": 7,
+      "section": 2,
+      "page": 182
+    },
+    {
+      "skill": "Reciprocal trig functions",
+      "book": 2,
+      "chapter": 8,
+      "section": 4,
+      "page": 233
+    }
+  ],
+  "E5": [
+    {
+      "skill": "Basic identities",
+      "book": 1,
+      "chapter": 10,
+      "section": 3,
+      "page": 180
+    },
+    {
+      "skill": "Reciprocal trig functions",
+      "book": 2,
+      "chapter": 8,
+      "section": 4,
+      "page": 233
+    }
+  ],
+  "E6": [
+    {
+      "skill": "Compound angles",
+      "book": 2,
+      "chapter": 8,
+      "section": 1,
+      "page": 218
+    },
+    {
+      "skill": "Double angles",
+      "book": 2,
+      "chapter": 8,
+      "section": 2,
+      "page": 223
+    },
+    {
+      "skill": "Harmonic form",
+      "book": 2,
+      "chapter": 8,
+      "section": 3,
+      "page": 229
+    }
+  ],
+  "E7": [
+    {
+      "skill": "Trigonometric equations",
+      "book": 1,
+      "chapter": 10,
+      "section": 4,
+      "page": 182
+    },
+    {
+      "skill": "Multi-step equations",
+      "book": 1,
+      "chapter": 10,
+      "section": 6,
+      "page": 192
+    }
+  ],
+  "E8": [
+    {
+      "skill": "Compound angles",
+      "book": 2,
+      "chapter": 8,
+      "section": 1,
+      "page": 218
+    },
+    {
+      "skill": "Double angles",
+      "book": 2,
+      "chapter": 8,
+      "section": 2,
+      "page": 223
+    }
+  ],
+  "E9": [
+    {
+      "skill": "Periodic models",
+      "book": 2,
+      "chapter": 7,
+      "section": 3,
+      "page": 189
+    }
+  ],
+  "F1": [
+    {
+      "skill": "Exponential graphs",
+      "book": 1,
+      "chapter": 8,
+      "section": 1,
+      "page": 132
+    }
+  ],
+  "F2": [
+    {
+      "skill": "The exponential rate of change",
+      "book": 1,
+      "chapter": 8,
+      "section": 3,
+      "page": 139
+    }
+  ],
+  "F3": [
+    {
+      "skill": "Logarithms as inverses",
+      "book": 1,
+      "chapter": 7,
+      "section": 1,
+      "page": 118
+    },
+    {
+      "skill": "Log graphs",
+      "book": 1,
+      "chapter": 8,
+      "section": 2,
+      "page": 138
+    }
+  ],
+  "F4": [
+    {
+      "skill": "Log laws",
+      "book": 1,
+      "chapter": 7,
+      "section": 2,
+      "page": 122
+    }
+  ],
+  "F5": [
+    {
+      "skill": "Exponential equations",
+      "book": 1,
+      "chapter": 7,
+      "section": 3,
+      "page": 126
+    }
+  ],
+  "F6": [
+    {
+      "skill": "Fitting exponential and power models",
+      "book": 1,
+      "chapter": 8,
+      "section": 4,
+      "page": 144
+    }
+  ],
+  "F7": [
+    {
+      "skill": "Fitting exponential and power models",
+      "book": 1,
+      "chapter": 8,
+      "section": 4,
+      "page": 144
+    }
+  ],
+  "G1": [
+    {
+      "skill": "Gradient functions",
+      "book": 1,
+      "chapter": 12,
+      "section": 1,
+      "page": 220
+    },
+    {
+      "skill": "First principles",
+      "book": 1,
+      "chapter": 12,
+      "section": 2,
+      "page": 224
+    },
+    {
+      "skill": "Second derivatives",
+      "book": 1,
+      "chapter": 12,
+      "section": 5,
+      "page": 232
+    },
+    {
+      "skill": "Curve behaviour",
+      "book": 2,
+      "chapter": 12,
+      "section": 1,
+      "page": 325
+    }
+  ],
+  "G2": [
+    {
+      "skill": "Power rule",
+      "book": 1,
+      "chapter": 12,
+      "section": 3,
+      "page": 227
+    },
+    {
+      "skill": "Rewriting before differentiation",
+      "book": 1,
+      "chapter": 12,
+      "section": 4,
+      "page": 230
+    },
+    {
+      "skill": "Exponential and trig derivatives",
+      "book": 2,
+      "chapter": 9,
+      "section": 1,
+      "page": 243
+    }
+  ],
+  "G3": [
+    {
+      "skill": "Tangents and normals",
+      "book": 1,
+      "chapter": 13,
+      "section": 1,
+      "page": 241
+    },
+    {
+      "skill": "Stationary points",
+      "book": 1,
+      "chapter": 13,
+      "section": 2,
+      "page": 245
+    },
+    {
+      "skill": "Optimisation",
+      "book": 1,
+      "chapter": 13,
+      "section": 3,
+      "page": 249
+    },
+    {
+      "skill": "Curve behaviour",
+      "book": 2,
+      "chapter": 12,
+      "section": 1,
+      "page": 325
+    }
+  ],
+  "G4": [
+    {
+      "skill": "Chain rule",
+      "book": 2,
+      "chapter": 10,
+      "section": 1,
+      "page": 261
+    },
+    {
+      "skill": "Product rule",
+      "book": 2,
+      "chapter": 10,
+      "section": 2,
+      "page": 267
+    },
+    {
+      "skill": "Quotient rule",
+      "book": 2,
+      "chapter": 10,
+      "section": 3,
+      "page": 270
+    },
+    {
+      "skill": "Inverse functions and derivatives",
+      "book": 2,
+      "chapter": 10,
+      "section": 5,
+      "page": 279
+    },
+    {
+      "skill": "Related rates",
+      "book": 2,
+      "chapter": 12,
+      "section": 3,
+      "page": 347
+    }
+  ],
+  "G5": [
+    {
+      "skill": "Implicit derivatives",
+      "book": 2,
+      "chapter": 10,
+      "section": 4,
+      "page": 274
+    },
+    {
+      "skill": "Parametric curves",
+      "book": 2,
+      "chapter": 12,
+      "section": 2,
+      "page": 333
+    }
+  ],
+  "G6": [
+    {
+      "skill": "Forming differential equations",
+      "book": 2,
+      "chapter": 13,
+      "section": 1,
+      "page": 372
+    },
+    {
+      "skill": "Modelling with differential equations",
+      "book": 2,
+      "chapter": 13,
+      "section": 3,
+      "page": 381
+    }
+  ],
+  "H1": [
+    {
+      "skill": "Antiderivatives",
+      "book": 1,
+      "chapter": 14,
+      "section": 1,
+      "page": 261
+    },
+    {
+      "skill": "Recovering a curve",
+      "book": 1,
+      "chapter": 14,
+      "section": 3,
+      "page": 267
+    }
+  ],
+  "H2": [
+    {
+      "skill": "Antiderivatives",
+      "book": 1,
+      "chapter": 14,
+      "section": 1,
+      "page": 261
+    },
+    {
+      "skill": "Rewriting integrands",
+      "book": 1,
+      "chapter": 14,
+      "section": 2,
+      "page": 264
+    },
+    {
+      "skill": "Exponential and trig integrals",
+      "book": 2,
+      "chapter": 9,
+      "section": 2,
+      "page": 249
+    },
+    {
+      "skill": "Trig identities in integrals",
+      "book": 2,
+      "chapter": 11,
+      "section": 4,
+      "page": 307
+    }
+  ],
+  "H3": [
+    {
+      "skill": "Definite integrals",
+      "book": 1,
+      "chapter": 14,
+      "section": 4,
+      "page": 270
+    },
+    {
+      "skill": "Areas under curves",
+      "book": 1,
+      "chapter": 14,
+      "section": 5,
+      "page": 273
+    },
+    {
+      "skill": "Areas between curves",
+      "book": 2,
+      "chapter": 12,
+      "section": 4,
+      "page": 351
+    }
+  ],
+  "H4": [
+    {
+      "skill": "Limits of sums",
+      "book": 2,
+      "chapter": 15,
+      "section": 1,
+      "page": 431
+    }
+  ],
+  "H5": [
+    {
+      "skill": "Reverse chain rule",
+      "book": 2,
+      "chapter": 11,
+      "section": 1,
+      "page": 287
+    },
+    {
+      "skill": "Substitution",
+      "book": 2,
+      "chapter": 11,
+      "section": 2,
+      "page": 292
+    },
+    {
+      "skill": "Integration by parts",
+      "book": 2,
+      "chapter": 11,
+      "section": 3,
+      "page": 301
+    },
+    {
+      "skill": "Trig identities in integrals",
+      "book": 2,
+      "chapter": 11,
+      "section": 4,
+      "page": 307
+    }
+  ],
+  "H6": [
+    {
+      "skill": "Rational integrals",
+      "book": 2,
+      "chapter": 11,
+      "section": 5,
+      "page": 314
+    }
+  ],
+  "H7": [
+    {
+      "skill": "Separating variables",
+      "book": 2,
+      "chapter": 13,
+      "section": 2,
+      "page": 375
+    }
+  ],
+  "H8": [
+    {
+      "skill": "Modelling with differential equations",
+      "book": 2,
+      "chapter": 13,
+      "section": 3,
+      "page": 381
+    }
+  ],
+  "I1": [
+    {
+      "skill": "Bracketing roots",
+      "book": 2,
+      "chapter": 14,
+      "section": 1,
+      "page": 394
+    }
+  ],
+  "I2": [
+    {
+      "skill": "Newton–Raphson iteration",
+      "book": 2,
+      "chapter": 14,
+      "section": 2,
+      "page": 400
+    },
+    {
+      "skill": "Failure of Newton–Raphson",
+      "book": 2,
+      "chapter": 14,
+      "section": 3,
+      "page": 404
+    },
+    {
+      "skill": "Fixed-point iteration",
+      "book": 2,
+      "chapter": 14,
+      "section": 4,
+      "page": 409
+    },
+    {
+      "skill": "Convergence and divergence",
+      "book": 2,
+      "chapter": 14,
+      "section": 5,
+      "page": 415
+    }
+  ],
+  "I3": [
+    {
+      "skill": "Trapezium rule",
+      "book": 2,
+      "chapter": 15,
+      "section": 2,
+      "page": 439
+    }
+  ],
+  "I4": [
+    {
+      "skill": "Numerical solutions in context",
+      "book": 2,
+      "chapter": 14,
+      "section": "Mixed practice",
+      "page": 425
+    }
+  ],
+  "J1": [
+    {
+      "skill": "Vector components and direction",
+      "book": 1,
+      "chapter": 15,
+      "section": 1,
+      "page": 295
+    },
+    {
+      "skill": "Three-dimensional vectors",
+      "book": 2,
+      "chapter": 16,
+      "section": 4,
+      "page": 473
+    }
+  ],
+  "J2": [
+    {
+      "skill": "Vector components and direction",
+      "book": 1,
+      "chapter": 15,
+      "section": 1,
+      "page": 295
+    },
+    {
+      "skill": "Three-dimensional vectors",
+      "book": 2,
+      "chapter": 16,
+      "section": 4,
+      "page": 473
+    }
+  ],
+  "J3": [
+    {
+      "skill": "Vector arithmetic",
+      "book": 1,
+      "chapter": 15,
+      "section": 2,
+      "page": 300
+    },
+    {
+      "skill": "Three-dimensional vectors",
+      "book": 2,
+      "chapter": 16,
+      "section": 4,
+      "page": 473
+    }
+  ],
+  "J4": [
+    {
+      "skill": "Position and displacement",
+      "book": 1,
+      "chapter": 15,
+      "section": 3,
+      "page": 306
+    },
+    {
+      "skill": "Three-dimensional vectors",
+      "book": 2,
+      "chapter": 16,
+      "section": 4,
+      "page": 473
+    }
+  ],
+  "J5": [
+    {
+      "skill": "Vector geometry",
+      "book": 1,
+      "chapter": 15,
+      "section": 4,
+      "page": 312
+    },
+    {
+      "skill": "Planar motion",
+      "book": 2,
+      "chapter": 16,
+      "section": 1,
+      "page": 453
+    },
+    {
+      "skill": "Spatial geometry",
+      "book": 2,
+      "chapter": 16,
+      "section": 5,
+      "page": 478
+    }
+  ],
+  "K1": [
+    {
+      "skill": "Populations and sampling",
+      "book": 1,
+      "chapter": 22,
+      "section": 1,
+      "page": 496
+    }
+  ],
+  "L1": [
+    {
+      "skill": "Statistical diagrams",
+      "book": 1,
+      "chapter": 20,
+      "section": 1,
+      "page": 442
+    }
+  ],
+  "L2": [
+    {
+      "skill": "Scatter plots and correlation",
+      "book": 1,
+      "chapter": 20,
+      "section": 4,
+      "page": 459
+    }
+  ],
+  "L3": [
+    {
+      "skill": "Standard deviation",
+      "book": 1,
+      "chapter": 20,
+      "section": 2,
+      "page": 450
+    },
+    {
+      "skill": "Frequency tables",
+      "book": 1,
+      "chapter": 20,
+      "section": 3,
+      "page": 453
+    }
+  ],
+  "L4": [
+    {
+      "skill": "Outliers and data cleaning",
+      "book": 1,
+      "chapter": 20,
+      "section": 5,
+      "page": 464
+    }
+  ],
+  "M1": [
+    {
+      "skill": "Combining events",
+      "book": 1,
+      "chapter": 21,
+      "section": 1,
+      "page": 475
+    },
+    {
+      "skill": "Venn diagrams",
+      "book": 2,
+      "chapter": 20,
+      "section": 1,
+      "page": 595
+    }
+  ],
+  "M2": [
+    {
+      "skill": "Venn diagrams",
+      "book": 2,
+      "chapter": 20,
+      "section": 1,
+      "page": 595
+    },
+    {
+      "skill": "Two-way tables",
+      "book": 2,
+      "chapter": 20,
+      "section": 2,
+      "page": 603
+    },
+    {
+      "skill": "Tree diagrams",
+      "book": 2,
+      "chapter": 20,
+      "section": 3,
+      "page": 607
+    }
+  ],
+  "M3": [
+    {
+      "skill": "Normal model assumptions",
+      "book": 2,
+      "chapter": 21,
+      "section": 4,
+      "page": 637
+    }
+  ],
+  "N1": [
+    {
+      "skill": "Discrete distributions",
+      "book": 1,
+      "chapter": 21,
+      "section": 2,
+      "page": 480
+    },
+    {
+      "skill": "Binomial probabilities",
+      "book": 1,
+      "chapter": 21,
+      "section": 3,
+      "page": 484
+    }
+  ],
+  "N2": [
+    {
+      "skill": "Normal probabilities",
+      "book": 2,
+      "chapter": 21,
+      "section": 1,
+      "page": 620
+    },
+    {
+      "skill": "Inverse Normal calculations",
+      "book": 2,
+      "chapter": 21,
+      "section": 2,
+      "page": 629
+    },
+    {
+      "skill": "Unknown parameters",
+      "book": 2,
+      "chapter": 21,
+      "section": 3,
+      "page": 633
+    }
+  ],
+  "N3": [
+    {
+      "skill": "Normal model assumptions",
+      "book": 2,
+      "chapter": 21,
+      "section": 4,
+      "page": 637
+    }
+  ],
+  "O1": [
+    {
+      "skill": "Binomial hypothesis tests",
+      "book": 1,
+      "chapter": 22,
+      "section": 2,
+      "page": 506
+    },
+    {
+      "skill": "Critical regions",
+      "book": 1,
+      "chapter": 22,
+      "section": 3,
+      "page": 514
+    },
+    {
+      "skill": "Correlation tests",
+      "book": 2,
+      "chapter": 22,
+      "section": 3,
+      "page": 664
+    }
+  ],
+  "O2": [
+    {
+      "skill": "Binomial hypothesis tests",
+      "book": 1,
+      "chapter": 22,
+      "section": 2,
+      "page": 506
+    },
+    {
+      "skill": "Critical regions",
+      "book": 1,
+      "chapter": 22,
+      "section": 3,
+      "page": 514
+    }
+  ],
+  "O3": [
+    {
+      "skill": "Sampling distribution of the mean",
+      "book": 2,
+      "chapter": 22,
+      "section": 1,
+      "page": 651
+    },
+    {
+      "skill": "Normal mean tests",
+      "book": 2,
+      "chapter": 22,
+      "section": 2,
+      "page": 655
+    }
+  ],
+  "P1": [
+    {
+      "skill": "Mechanics modelling",
+      "book": 1,
+      "chapter": 16,
+      "section": 1,
+      "page": 323
+    }
+  ],
+  "Q1": [
+    {
+      "skill": "Motion quantities",
+      "book": 1,
+      "chapter": 16,
+      "section": 2,
+      "page": 325
+    },
+    {
+      "skill": "Interpreting motion",
+      "book": 1,
+      "chapter": 16,
+      "section": 5,
+      "page": 345
+    },
+    {
+      "skill": "Planar motion",
+      "book": 2,
+      "chapter": 16,
+      "section": 1,
+      "page": 453
+    }
+  ],
+  "Q2": [
+    {
+      "skill": "Travel graphs",
+      "book": 1,
+      "chapter": 16,
+      "section": 4,
+      "page": 335
+    }
+  ],
+  "Q3": [
+    {
+      "skill": "Deriving constant acceleration equations",
+      "book": 1,
+      "chapter": 17,
+      "section": 1,
+      "page": 356
+    },
+    {
+      "skill": "Choosing a SUVAT equation",
+      "book": 1,
+      "chapter": 17,
+      "section": 2,
+      "page": 359
+    },
+    {
+      "skill": "Vertical motion",
+      "book": 1,
+      "chapter": 17,
+      "section": 3,
+      "page": 362
+    },
+    {
+      "skill": "Multi-stage journeys",
+      "book": 1,
+      "chapter": 17,
+      "section": 4,
+      "page": 370
+    },
+    {
+      "skill": "Two-dimensional acceleration",
+      "book": 2,
+      "chapter": 16,
+      "section": 2,
+      "page": 461
+    }
+  ],
+  "Q4": [
+    {
+      "skill": "Differentiating and integrating motion",
+      "book": 1,
+      "chapter": 16,
+      "section": 3,
+      "page": 329
+    },
+    {
+      "skill": "Interpreting motion",
+      "book": 1,
+      "chapter": 16,
+      "section": 5,
+      "page": 345
+    },
+    {
+      "skill": "Vector calculus in motion",
+      "book": 2,
+      "chapter": 16,
+      "section": 3,
+      "page": 467
+    }
+  ],
+  "Q5": [
+    {
+      "skill": "Projectile models",
+      "book": 2,
+      "chapter": 17,
+      "section": 1,
+      "page": 503
+    },
+    {
+      "skill": "Projectile trajectories",
+      "book": 2,
+      "chapter": 17,
+      "section": 2,
+      "page": 512
+    }
+  ],
+  "R1": [
+    {
+      "skill": "Newton’s laws",
+      "book": 1,
+      "chapter": 18,
+      "section": 1,
+      "page": 379
+    }
+  ],
+  "R2": [
+    {
+      "skill": "Newton’s laws",
+      "book": 1,
+      "chapter": 18,
+      "section": 1,
+      "page": 379
+    },
+    {
+      "skill": "Types of force",
+      "book": 1,
+      "chapter": 18,
+      "section": 3,
+      "page": 390
+    },
+    {
+      "skill": "Resolving forces",
+      "book": 2,
+      "chapter": 18,
+      "section": 1,
+      "page": 524
+    }
+  ],
+  "R3": [
+    {
+      "skill": "Weight and gravity",
+      "book": 1,
+      "chapter": 18,
+      "section": 4,
+      "page": 395
+    }
+  ],
+  "R4": [
+    {
+      "skill": "Equilibrium",
+      "book": 1,
+      "chapter": 18,
+      "section": 5,
+      "page": 399
+    },
+    {
+      "skill": "Action and reaction",
+      "book": 1,
+      "chapter": 19,
+      "section": 1,
+      "page": 408
+    },
+    {
+      "skill": "Normal contact forces",
+      "book": 1,
+      "chapter": 19,
+      "section": 2,
+      "page": 410
+    },
+    {
+      "skill": "Equilibrium with contact",
+      "book": 1,
+      "chapter": 19,
+      "section": 3,
+      "page": 417
+    },
+    {
+      "skill": "Connected particles",
+      "book": 1,
+      "chapter": 19,
+      "section": 4,
+      "page": 421
+    },
+    {
+      "skill": "Pulleys",
+      "book": 1,
+      "chapter": 19,
+      "section": 5,
+      "page": 424
+    },
+    {
+      "skill": "Inclined planes",
+      "book": 2,
+      "chapter": 18,
+      "section": 3,
+      "page": 540
+    }
+  ],
+  "R5": [
+    {
+      "skill": "Combining forces",
+      "book": 1,
+      "chapter": 18,
+      "section": 2,
+      "page": 384
+    },
+    {
+      "skill": "Resolving forces",
+      "book": 2,
+      "chapter": 18,
+      "section": 1,
+      "page": 524
+    }
+  ],
+  "R6": [
+    {
+      "skill": "Coefficient of friction",
+      "book": 2,
+      "chapter": 18,
+      "section": 2,
+      "page": 531
+    },
+    {
+      "skill": "Inclined planes",
+      "book": 2,
+      "chapter": 18,
+      "section": 3,
+      "page": 540
+    }
+  ],
+  "S1": [
+    {
+      "skill": "Turning effects",
+      "book": 2,
+      "chapter": 19,
+      "section": 1,
+      "page": 557
+    },
+    {
+      "skill": "Equilibrium using moments",
+      "book": 2,
+      "chapter": 19,
+      "section": 2,
+      "page": 568
+    }
+  ]
+}

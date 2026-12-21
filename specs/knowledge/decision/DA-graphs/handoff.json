@@ -1,0 +1,24 @@
+{
+  "topic": "DA",
+  "qualification": "AQA Further Mathematics 7366 and 7367",
+  "scope": "Graphs. DA1–3 and DA5–6 at AS. A-level adds DA4 and DA7. 7366 PDF 21, 7367 PDF 26–27. 214 supplied page positions in 10 PDFs, 90 exam entries, 73 numbered reports. Exclude surrounding clauses, unrelated chapter content and unavailable material.",
+  "sources": "https://drive.google.com/file/d/1WCJcX0SXDiZESndWUPG3Yl3FkJXqLKrg/view",
+  "sourceRevision": "b9fd58ddb82d1cbb8967af68225fdf972840fc387c4d301b238c5eb4a6234fce",
+  "layer": "1b",
+  "step": "audit",
+  "extraction": null,
+  "abstraction": null,
+  "findings": [],
+  "limits": [
+    "Check graph drawings directly, especially intersections, loops and edge multiplicity.",
+    "Search text and exercise references are provisional. Confirm all symbols, tables and diagrams on images. No independent decision yet."
+  ],
+  "next": "Audit Layer 1b only. Compare every original with the extract and every extract with print, including question parts, scheme codes and reports. Return file and page ranges seen, unread ranges, stable findings and a scoped verdict. Stop before Layer 2 review.",
+  "dependsOn": [
+    "specs/knowledge/methodology.md",
+    "specs/knowledge/workflow.md",
+    "specs/knowledge/handoff.mjs",
+    "specs/knowledge/mechanics_extract_check.py",
+    "specs/knowledge/decision_extract_check.py"
+  ]
+}

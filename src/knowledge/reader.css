@@ -1,0 +1,49 @@
+.kb { container-type:inline-size; min-height:100vh; background:#f8f9fb; color:#334155; font-size:15px; line-height:1.7 }
+.kb-panel { min-height:0; flex:1; overflow:auto; overscroll-behavior:contain }
+.kb header { display:flex; align-items:center; gap:8px; padding:14px 4%; background:white; border-bottom:1px solid #e2e8f0; font-size:14px; font-weight:600 }
+.kb a { color:#0f766e; text-decoration:underline; text-underline-offset:3px }
+.kb header a { text-decoration:none }
+.kb header a:last-child { margin-left:auto }
+.kb-layout { display:grid; grid-template-columns:220px minmax(0,1fr); gap:20px; max-width:1160px; padding:24px; margin:auto }
+.kb nav,.kb article,.kb form { min-width:0; background:white; border:1px solid #e2e8f0; border-radius:16px; box-shadow:0 1px 2px #0f172a06 }
+.kb nav { align-self:start; position:sticky; top:16px; max-height:calc(100dvh - 140px); overflow:auto; font-size:14px; padding:8px }
+.kb nav strong,.kb small { display:flex; align-items:center; gap:8px; font-weight:600 }
+.kb small { color:#64748b; font-size:12px }
+.kb small span { color:#115e59; background:#ccfbf1; border-radius:6px; padding:2px 7px }
+.kb nav strong { padding:10px; color:#0f172a }
+.kb nav a { display:block; padding:8px 10px; text-decoration:none; border-radius:10px; color:#475569 }
+.kb nav a:hover { background:#f8fafc }
+.kb nav [aria-current] { background:#f1f5f9; color:#134e4a; font-weight:600 }
+.kb select { display:none }
+.kb article { overflow-wrap:anywhere; padding:24px 30px }
+.kb h1,.kb h2,.kb h3,.kb h4 { color:#0f172a; font-weight:600; line-height:1.35; margin:1.5em 0 .6em; letter-spacing:-.015em }
+.kb h1 { font-size:24px; margin-top:8px }
+.kb h2 { font-size:17px; padding-top:18px; border-top:1px solid #e2e8f0 }
+.kb h2.kb-title { font-size:20px; border:none; padding:0; margin-top:1.2em }
+.kb h3 { font-size:16px }
+.kb p,.kb ul,.kb ol { margin:.85em 0; max-width:78ch }
+.kb ul,.kb ol { list-style:revert; padding-left:1.4em }
+.kb details { background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:0 12px; font-size:14px }
+.kb details[open] { padding-bottom:12px }
+.kb summary { display:flex; align-items:center; gap:8px; min-height:44px; cursor:pointer; font-weight:600; color:#115e59 }
+.kb summary::-webkit-details-marker { display:none }
+.kb summary svg { flex:none }
+.kb summary svg:last-child { margin-left:auto }
+.kb details[open] summary svg:last-child { transform:rotate(90deg) }
+.kb pre,.kb-table,.kb .katex-display { overflow:auto }
+.kb-table { border:1px solid #e2e8f0; border-radius:10px; margin:18px 0 }
+.kb table { width:100%; font-size:14px; line-height:1.5; text-align:left; background:white; overflow-wrap:normal }
+.kb th,.kb td { vertical-align:top; padding:10px 12px; min-width:8ch; border-bottom:1px solid #e2e8f0 }
+.kb th,.kb tr:nth-child(even) { background:#f8fafc }
+.kb form,.kb > p { max-width:420px; margin:10vh auto; padding:24px }
+.kb input,.kb select { width:100%; border:1px solid #cbd5e1; padding:10px; border-radius:8px; background:white; min-height:44px }
+.kb button { margin-top:16px; padding:9px 18px; color:white; background:#115e59; border-radius:8px }
+@container (max-width:800px) {
+  .kb-layout { display:block; padding:12px }
+  .kb nav { position:static; overflow:visible; border-radius:0; margin-bottom:12px; padding:0; background:none; border:none; box-shadow:none }
+  .kb nav a,.kb nav strong { display:none }
+  .kb select { display:block; font-size:16px }
+  .kb header,.kb summary { font-size:12px; gap:6px }
+  .kb article { font-size:14px; padding:16px }
+  .kb h1 { font-size:20px }
+}

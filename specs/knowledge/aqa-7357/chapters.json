@@ -1,0 +1,629 @@
+[
+  {
+    "id": "A",
+    "name": "Proof",
+    "statements": [
+      {
+        "ref": "A1",
+        "page": 12,
+        "text": "Build logical arguments from assumptions using deduction or exhaustion. Disprove claims with a counterexample.",
+        "asPage": 12,
+        "a2Adds": "Use contradiction, including the irrationality of √2, infinitely many primes and unfamiliar proofs."
+      }
+    ]
+  },
+  {
+    "id": "B",
+    "name": "Algebra and functions",
+    "statements": [
+      {
+        "ref": "B1",
+        "page": 13,
+        "text": "Apply index laws with rational powers.",
+        "asPage": 12
+      },
+      {
+        "ref": "B2",
+        "page": 13,
+        "text": "Simplify surds and rationalise denominators.",
+        "asPage": 13
+      },
+      {
+        "ref": "B3",
+        "page": 13,
+        "text": "Solve and graph quadratics, complete the square and use the discriminant for real or repeated roots. Include quadratics in a function of the unknown.",
+        "asPage": 13
+      },
+      {
+        "ref": "B4",
+        "page": 13,
+        "text": "Solve simultaneous equations by elimination and substitution, including a linear and a quadratic equation.",
+        "asPage": 13
+      },
+      {
+        "ref": "B5",
+        "page": 13,
+        "text": "Solve linear and quadratic inequalities with brackets or fractions. Express solution sets using logic or set notation and show inequalities graphically.",
+        "asPage": 13
+      },
+      {
+        "ref": "B6",
+        "page": 13,
+        "text": "Expand, collect, factorise and divide polynomials. Apply the factor theorem.",
+        "asPage": 13,
+        "a2Adds": "Simplify rational expressions by cancellation and division by linear expressions."
+      },
+      {
+        "ref": "B7",
+        "page": 13,
+        "text": "Sketch polynomials and reciprocal curves, identify asymptotes and use intersections to solve equations. Interpret proportional relationships.",
+        "asPage": 13,
+        "a2Adds": "Sketch the modulus of a linear function."
+      },
+      {
+        "ref": "B8",
+        "page": 14,
+        "text": "Work with composite and inverse functions and their graphs."
+      },
+      {
+        "ref": "B9",
+        "page": 14,
+        "text": "Translate and stretch graphs by changing the function value or its input.",
+        "asPage": 13,
+        "a2Adds": "Combine these transformations."
+      },
+      {
+        "ref": "B10",
+        "page": 14,
+        "text": "Decompose rational functions into at most three partial fractions with constant or linear numerators and linear factors up to multiplicity two."
+      },
+      {
+        "ref": "B11",
+        "page": 14,
+        "text": "Model with functions, identify limitations and refine the model."
+      }
+    ]
+  },
+  {
+    "id": "C",
+    "name": "Coordinate geometry",
+    "statements": [
+      {
+        "ref": "C1",
+        "page": 14,
+        "text": "Use straight-line equations, parallel and perpendicular gradients and linear models.",
+        "asPage": 14
+      },
+      {
+        "ref": "C2",
+        "page": 14,
+        "text": "Complete the square to find a circle’s centre and radius. Use the angle in a semicircle, chord bisection by a perpendicular from the centre and radius–tangent perpendicularity.",
+        "asPage": 14
+      },
+      {
+        "ref": "C3",
+        "page": 14,
+        "text": "Convert between Cartesian and parametric representations of curves."
+      },
+      {
+        "ref": "C4",
+        "page": 15,
+        "text": "Apply parametric equations in models."
+      }
+    ]
+  },
+  {
+    "id": "D",
+    "name": "Sequences and series",
+    "statements": [
+      {
+        "ref": "D1",
+        "page": 15,
+        "text": "Expand (a + bx)ⁿ for positive integer n. Use factorials and combinations and connect coefficients to binomial probabilities.",
+        "asPage": 14,
+        "a2Adds": "Extend to rational powers and approximations. Check |bx/a| < 1 for the infinite expansion."
+      },
+      {
+        "ref": "D2",
+        "page": 15,
+        "text": "Generate sequences from explicit terms and recurrence relations. Identify increasing, decreasing and periodic behaviour."
+      },
+      {
+        "ref": "D3",
+        "page": 15,
+        "text": "Read and write sums using sigma notation."
+      },
+      {
+        "ref": "D4",
+        "page": 15,
+        "text": "Calculate terms and finite sums of arithmetic progressions."
+      },
+      {
+        "ref": "D5",
+        "page": 15,
+        "text": "Find terms and finite sums of geometric progressions. Use the sum to infinity when the common ratio has magnitude less than one."
+      },
+      {
+        "ref": "D6",
+        "page": 15,
+        "text": "Model situations with sequences and series."
+      }
+    ]
+  },
+  {
+    "id": "E",
+    "name": "Trigonometry",
+    "statements": [
+      {
+        "ref": "E1",
+        "page": 16,
+        "text": "Use sine, cosine and tangent for general angles, the sine and cosine rules and the trigonometric area formula.",
+        "asPage": 14,
+        "a2Adds": "Use radians, arc lengths and sector areas."
+      },
+      {
+        "ref": "E2",
+        "page": 16,
+        "text": "Apply small-angle approximations for sine, cosine and tangent in radians."
+      },
+      {
+        "ref": "E3",
+        "page": 16,
+        "text": "Work with the graphs, symmetry and periods of sine, cosine and tangent.",
+        "asPage": 14,
+        "a2Adds": "Use exact values for standard angles and their multiples where defined."
+      },
+      {
+        "ref": "E4",
+        "page": 16,
+        "text": "Use reciprocal and inverse trigonometric functions, their graphs, domains, ranges and connections to sine, cosine and tangent."
+      },
+      {
+        "ref": "E5",
+        "page": 16,
+        "text": "Express tangent as sine divided by cosine and use sin²θ + cos²θ = 1.",
+        "asPage": 15,
+        "a2Adds": "Use the corresponding identities for secant and cosecant."
+      },
+      {
+        "ref": "E6",
+        "page": 16,
+        "text": "Apply double-angle and compound-angle formulae, understand their geometric proofs and express a combination of sine and cosine as a single sinusoid."
+      },
+      {
+        "ref": "E7",
+        "page": 17,
+        "text": "Solve trigonometric equations over an interval, including quadratics and multiple angles.",
+        "asPage": 15
+      },
+      {
+        "ref": "E8",
+        "page": 17,
+        "text": "Prove trigonometric identities and related results."
+      },
+      {
+        "ref": "E9",
+        "page": 17,
+        "text": "Apply trigonometry in context, including vectors, motion and forces."
+      }
+    ]
+  },
+  {
+    "id": "F",
+    "name": "Exponentials and logarithms",
+    "statements": [
+      {
+        "ref": "F1",
+        "page": 17,
+        "text": "Use and graph exponential functions with positive bases, including e.",
+        "asPage": 15
+      },
+      {
+        "ref": "F2",
+        "page": 17,
+        "text": "Relate the gradient of exp(kx) to its value and explain the usefulness of exponential models.",
+        "asPage": 15
+      },
+      {
+        "ref": "F3",
+        "page": 17,
+        "text": "Interpret logarithms as inverse functions of exponentials, including natural logarithms and their graphs.",
+        "asPage": 15
+      },
+      {
+        "ref": "F4",
+        "page": 17,
+        "text": "Use the product, quotient and power laws for logarithms.",
+        "asPage": 15
+      },
+      {
+        "ref": "F5",
+        "page": 17,
+        "text": "Use logarithms to solve exponential equations.",
+        "asPage": 15
+      },
+      {
+        "ref": "F6",
+        "page": 18,
+        "text": "Estimate parameters of power and exponential relationships using logarithmic plots.",
+        "asPage": 16
+      },
+      {
+        "ref": "F7",
+        "page": 18,
+        "text": "Model growth and decay, evaluate limitations and refine exponential models.",
+        "asPage": 16
+      }
+    ]
+  },
+  {
+    "id": "G",
+    "name": "Differentiation",
+    "statements": [
+      {
+        "ref": "G1",
+        "page": 18,
+        "text": "Interpret derivatives through limiting gradients and rates of change. Sketch gradient functions, use second derivatives and differentiate small positive integer powers from first principles.",
+        "asPage": 16,
+        "a2Adds": "Differentiate sine and cosine from first principles and relate second derivatives to convexity, concavity and points of inflection."
+      },
+      {
+        "ref": "G2",
+        "page": 18,
+        "text": "Differentiate rational powers, sums, differences and constant multiples.",
+        "asPage": 16,
+        "a2Adds": "Differentiate exponential, sine, cosine, tangent and natural logarithm functions."
+      },
+      {
+        "ref": "G3",
+        "page": 18,
+        "text": "Find gradients, tangents, normals, stationary points and extrema. Identify increasing and decreasing intervals.",
+        "asPage": 16,
+        "a2Adds": "Identify points of inflection."
+      },
+      {
+        "ref": "G4",
+        "page": 18,
+        "text": "Apply product, quotient and chain rules, including connected rates and inverse functions."
+      },
+      {
+        "ref": "G5",
+        "page": 19,
+        "text": "Find first derivatives of simple implicit and parametric relations."
+      },
+      {
+        "ref": "G6",
+        "page": 19,
+        "text": "Form differential equations from mathematical or contextual relationships."
+      }
+    ]
+  },
+  {
+    "id": "H",
+    "name": "Integration",
+    "statements": [
+      {
+        "ref": "H1",
+        "page": 19,
+        "text": "Apply the fundamental theorem of calculus.",
+        "asPage": 16
+      },
+      {
+        "ref": "H2",
+        "page": 19,
+        "text": "Integrate powers other than −1 and their linear combinations.",
+        "asPage": 16,
+        "a2Adds": "Integrate exponentials, 1/x, sine and cosine and related linear combinations."
+      },
+      {
+        "ref": "H3",
+        "page": 19,
+        "text": "Evaluate definite integrals and areas under curves.",
+        "asPage": 17,
+        "a2Adds": "Find areas between curves."
+      },
+      {
+        "ref": "H4",
+        "page": 19,
+        "text": "Interpret integration as the limit of a sum."
+      },
+      {
+        "ref": "H5",
+        "page": 19,
+        "text": "Reverse the chain and product rules through substitution and integration by parts. Choose a single suitable substitution or repeat integration by parts. Reduction formulae are excluded."
+      },
+      {
+        "ref": "H6",
+        "page": 19,
+        "text": "Integrate partial fractions with linear denominators."
+      },
+      {
+        "ref": "H7",
+        "page": 20,
+        "text": "Separate variables in simple first-order differential equations and find general and particular solutions, factoring where needed."
+      },
+      {
+        "ref": "H8",
+        "page": 20,
+        "text": "Interpret solutions of differential equations and their limitations, including in kinematics."
+      }
+    ]
+  },
+  {
+    "id": "I",
+    "name": "Numerical methods",
+    "statements": [
+      {
+        "ref": "I1",
+        "page": 20,
+        "text": "Locate roots using changes of sign and explain when the method can fail."
+      },
+      {
+        "ref": "I2",
+        "page": 20,
+        "text": "Apply recurrence relations and Newton–Raphson iteration. Draw staircase and cobweb diagrams and recognise failure of convergence."
+      },
+      {
+        "ref": "I3",
+        "page": 20,
+        "text": "Estimate integrals using the trapezium rule and identify bounds for the area."
+      },
+      {
+        "ref": "I4",
+        "page": 20,
+        "text": "Apply numerical methods in context."
+      }
+    ]
+  },
+  {
+    "id": "J",
+    "name": "Vectors",
+    "statements": [
+      {
+        "ref": "J1",
+        "page": 20,
+        "text": "Work with two-dimensional vectors.",
+        "asPage": 17,
+        "a2Adds": "Extend to three dimensions."
+      },
+      {
+        "ref": "J2",
+        "page": 21,
+        "text": "Convert between components and magnitude with direction.",
+        "asPage": 17
+      },
+      {
+        "ref": "J3",
+        "page": 21,
+        "text": "Add vectors geometrically and algebraically. Interpret scalar multiplication.",
+        "asPage": 17
+      },
+      {
+        "ref": "J4",
+        "page": 21,
+        "text": "Use position vectors and find distances between points.",
+        "asPage": 17
+      },
+      {
+        "ref": "J5",
+        "page": 21,
+        "text": "Solve problems with vectors in pure mathematics and forces.",
+        "asPage": 17,
+        "a2Adds": "Apply vectors in kinematics."
+      }
+    ]
+  },
+  {
+    "id": "K",
+    "name": "Statistical sampling",
+    "statements": [
+      {
+        "ref": "K1",
+        "page": 21,
+        "text": "Distinguish samples from populations and draw informal inferences. Select and critique methods including simple random and opportunity sampling.",
+        "asPage": 17
+      }
+    ]
+  },
+  {
+    "id": "L",
+    "name": "Data presentation and interpretation",
+    "statements": [
+      {
+        "ref": "L1",
+        "page": 21,
+        "text": "Interpret single-variable diagrams. Relate histogram area to frequency and connect histograms with probability distributions.",
+        "asPage": 18
+      },
+      {
+        "ref": "L2",
+        "page": 22,
+        "text": "Interpret scatter plots, subgroups and regression lines without calculating regression lines. Distinguish correlation from causation.",
+        "asPage": 18
+      },
+      {
+        "ref": "L3",
+        "page": 22,
+        "text": "Interpret centre and spread. Calculate standard deviation from data or summary statistics.",
+        "asPage": 18
+      },
+      {
+        "ref": "L4",
+        "page": 22,
+        "text": "Identify possible outliers, critique presentations and clean missing, erroneous or unusual data.",
+        "asPage": 18
+      }
+    ]
+  },
+  {
+    "id": "M",
+    "name": "Probability",
+    "statements": [
+      {
+        "ref": "M1",
+        "page": 22,
+        "text": "Distinguish independent and mutually exclusive events in calculations and link probability to discrete and continuous distributions.",
+        "asPage": 18
+      },
+      {
+        "ref": "M2",
+        "page": 22,
+        "text": "Calculate conditional probabilities using intersections, tree diagrams, Venn diagrams and two-way tables."
+      },
+      {
+        "ref": "M3",
+        "page": 22,
+        "text": "Critique assumptions in probability models and explain how changing them could affect conclusions."
+      }
+    ]
+  },
+  {
+    "id": "N",
+    "name": "Statistical distributions",
+    "statements": [
+      {
+        "ref": "N1",
+        "page": 23,
+        "text": "Use simple discrete distributions and calculate binomial probabilities. Calculating the mean and variance of discrete random variables is excluded.",
+        "asPage": 18
+      },
+      {
+        "ref": "N2",
+        "page": 23,
+        "text": "Calculate Normal probabilities and relate the model to histograms, mean, standard deviation, inflection points and the binomial distribution."
+      },
+      {
+        "ref": "N3",
+        "page": 23,
+        "text": "Choose and justify a distribution for a context, including when binomial or Normal assumptions fail."
+      }
+    ]
+  },
+  {
+    "id": "O",
+    "name": "Statistical hypothesis testing",
+    "statements": [
+      {
+        "ref": "O1",
+        "page": 23,
+        "text": "Use binomial tests to explain hypotheses, test statistics, significance levels, one- and two-tailed tests, critical values, rejection and acceptance regions and p-values.",
+        "asPage": 19,
+        "a2Adds": "Interpret a supplied correlation coefficient using a supplied p-value or critical value. Calculating the coefficient is excluded."
+      },
+      {
+        "ref": "O2",
+        "page": 23,
+        "text": "Test a binomial proportion, interpret the inference in context and explain the risk of rejecting a true null hypothesis.",
+        "asPage": 19
+      },
+      {
+        "ref": "O3",
+        "page": 23,
+        "text": "Test a Normal population mean with known, given or assumed variance and interpret the result in context."
+      }
+    ]
+  },
+  {
+    "id": "P",
+    "name": "Quantities and units in mechanics",
+    "statements": [
+      {
+        "ref": "P1",
+        "page": 24,
+        "text": "Use SI units for length, time and mass and derive units for velocity, acceleration, force and weight.",
+        "asPage": 19,
+        "a2Adds": "Use derived units for moments."
+      }
+    ]
+  },
+  {
+    "id": "Q",
+    "name": "Kinematics",
+    "statements": [
+      {
+        "ref": "Q1",
+        "page": 24,
+        "text": "Distinguish position, displacement, distance travelled, velocity, speed and acceleration.",
+        "asPage": 19
+      },
+      {
+        "ref": "Q2",
+        "page": 24,
+        "text": "Interpret gradients of displacement–time and velocity–time graphs and areas under velocity–time graphs for straight-line motion.",
+        "asPage": 19
+      },
+      {
+        "ref": "Q3",
+        "page": 24,
+        "text": "Derive and use constant-acceleration equations in one dimension.",
+        "asPage": 19,
+        "a2Adds": "Apply the equations in two dimensions using vectors."
+      },
+      {
+        "ref": "Q4",
+        "page": 24,
+        "text": "Connect displacement, velocity and acceleration using differentiation and integration for straight-line motion.",
+        "asPage": 20,
+        "a2Adds": "Extend the calculus to two-dimensional vector motion."
+      },
+      {
+        "ref": "Q5",
+        "page": 24,
+        "text": "Model projectiles moving under gravity in a vertical plane using vectors."
+      }
+    ]
+  },
+  {
+    "id": "R",
+    "name": "Forces and Newton’s laws",
+    "statements": [
+      {
+        "ref": "R1",
+        "page": 24,
+        "text": "Interpret forces and use Newton’s first law.",
+        "asPage": 20
+      },
+      {
+        "ref": "R2",
+        "page": 25,
+        "text": "Apply Newton’s second law in straight-line motion with perpendicular forces or simple two-dimensional vectors.",
+        "asPage": 20,
+        "a2Adds": "Resolve forces in two dimensions."
+      },
+      {
+        "ref": "R3",
+        "page": 25,
+        "text": "Use weight and acceleration under gravity in straight-line motion. Choose appropriate precision for g and recognise that its value varies with location. The inverse-square law is excluded.",
+        "asPage": 20
+      },
+      {
+        "ref": "R4",
+        "page": 25,
+        "text": "Use Newton’s third law, particle equilibrium and straight-line motion with perpendicular forces or simple vectors, including connected particles and smooth pulleys.",
+        "asPage": 20,
+        "a2Adds": "Resolve coplanar forces and analyse equilibrium in two dimensions."
+      },
+      {
+        "ref": "R5",
+        "page": 25,
+        "text": "Add forces, calculate resultants and model dynamics in a plane."
+      },
+      {
+        "ref": "R6",
+        "page": 25,
+        "text": "Use the friction model F ≤ μR, including limiting friction, equilibrium and motion on rough surfaces."
+      }
+    ]
+  },
+  {
+    "id": "S",
+    "name": "Moments",
+    "statements": [
+      {
+        "ref": "S1",
+        "page": 25,
+        "text": "Apply moments in simple static situations."
+      }
+    ]
+  }
+]

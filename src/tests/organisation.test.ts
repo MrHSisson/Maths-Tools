@@ -53,6 +53,9 @@ const MIGRATION_BACKLOG: string[] = [];
 // ToolShell's whiteboard/worked-example/worksheet model. These never migrate to
 // ToolShell and never need __test.
 const STANDALONE_BY_DESIGN = [
+  "ALevel/Pure",
+  "ALevel/Statistics",
+  "ALevel/Mechanics",
   "Binary/BinaryCounting",
   "Decision/CpaChanges",
   "Decision/CpaCharts",

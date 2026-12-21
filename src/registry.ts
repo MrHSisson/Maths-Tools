@@ -135,10 +135,25 @@ export const CATEGORIES: CategoryMeta[] = [
     name: 'Pure Mathematics',
     subject: 'A-Level',
     tools: [
-      { id: 'factor-theorem', path: '/factor-theorem', name: 'Factor Theorem', description: 'Factorise and solve polynomials using the factor theorem — Year 12 (x − c) and Year 13 (ax − b)', load: () => import('./tools/Algebra/FactorTheorem') },
-      { id: 'solving-trig-equations', path: '/solving-trig-equations', name: 'Solving Trig Equations', description: 'Solve sin, cos and tan equations in a given range, in degrees or radians, with a graph that builds up the solutions step by step', load: () => import('./tools/Algebra/SolvingTrigEquations') },
-      { id: 'partial-fractions', path: '/partial-fractions', name: 'Partial Fractions', description: 'Split a fraction p(x)/q(x) into two or three partial fractions, including repeated factors and dividing first when the numerator is too big', load: () => import('./tools/Algebra/PartialFractions') },
-      { id: 'binomial-expansion', path: '/binomial-expansion', name: 'Binomial Expansion', description: 'Expand (a + bx)ⁿ for negative and fractional n, expand fractions (with and without partial fractions), state and overlap ranges of validity, find unknown constants and approximate', load: () => import('./tools/Algebra/BinomialExpansion') },
+      { id: 'a-level-pure', path: '/a-level-pure', name: 'Pure Mathematics', description: 'Proof, algebra, geometry, calculus and vectors. Chapters A–J.', load: () => import('./tools/ALevel/Pure') },
+      { hub: 'a-level-pure', id: 'factor-theorem', path: '/factor-theorem', name: 'Factor Theorem', description: 'Factorise and solve polynomials using the factor theorem — Year 12 (x − c) and Year 13 (ax − b)', load: () => import('./tools/Algebra/FactorTheorem') },
+      { hub: 'a-level-pure', id: 'solving-trig-equations', path: '/solving-trig-equations', name: 'Solving Trig Equations', description: 'Solve sin, cos and tan equations in a given range, in degrees or radians, with a graph that builds up the solutions step by step', load: () => import('./tools/Algebra/SolvingTrigEquations') },
+      { hub: 'a-level-pure', id: 'partial-fractions', path: '/partial-fractions', name: 'Partial Fractions', description: 'Split a fraction p(x)/q(x) into two or three partial fractions, including repeated factors and dividing first when the numerator is too big', load: () => import('./tools/Algebra/PartialFractions') },
+      { hub: 'a-level-pure', id: 'binomial-expansion', path: '/binomial-expansion', name: 'Binomial Expansion', description: 'Expand (a + bx)ⁿ for negative and fractional n, expand fractions (with and without partial fractions), state and overlap ranges of validity, find unknown constants and approximate', load: () => import('./tools/Algebra/BinomialExpansion') },
+    ],
+  },
+  {
+    name: 'A-Level Statistics',
+    subject: 'A-Level',
+    tools: [
+      { id: 'a-level-statistics', path: '/a-level-statistics', name: 'Statistics', description: 'Sampling, data, probability, distributions and hypothesis testing. Chapters K–O.', load: () => import('./tools/ALevel/Statistics') },
+    ],
+  },
+  {
+    name: 'A-Level Mechanics',
+    subject: 'A-Level',
+    tools: [
+      { id: 'a-level-mechanics', path: '/a-level-mechanics', name: 'Mechanics', description: 'Units, motion, forces and moments. Chapters P–S.', load: () => import('./tools/ALevel/Mechanics') },
     ],
   },
   {

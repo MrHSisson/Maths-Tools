@@ -1,3 +1,4 @@
+import { course } from "../tools/ALevel/course";
 import { PAGE_BG } from '../shared/colors';
 import { DesignSwitch } from "../shared/components/DesignSwitch";
 import { TeachingHeader } from "./TeachingNav";
@@ -192,23 +193,25 @@ const categories = CATEGORIES.map((category) => ({
 }));
 
 // A hub (Decision Maths, Further Mechanics) is a tool that other tools name as their `hub`. Its card is double width (half of the four columns on a wide screen) and coloured.
-const HUB_IDS = new Set(CATEGORIES.flatMap(c => c.tools).flatMap(t => (t.hub ? [t.hub] : [])));
+const HUB_IDS = new Set([...course.map(h => h.id), ...CATEGORIES.flatMap(c => c.tools).flatMap(t => (t.hub ? [t.hub] : []))]);
 const HUB_COLOURS: Record<string, string> = {
+  'a-level-pure': 'from-blue-800 to-indigo-700',
+  'a-level-statistics': 'from-teal-800 to-cyan-700',
+  'a-level-mechanics': 'from-violet-800 to-purple-700',
   'decision-overview': 'from-emerald-700 to-teal-600',
   'further-mechanics': 'from-indigo-800 to-blue-700',
 };
 
-// The A-Level tab shows Decision Maths and Further Mechanics (each is one hub card) side by side under one "Further Maths" heading.
-const FURTHER_MATHS = ['Decision Mathematics', 'Further Mechanics'];
-{
-  const parts = categories.filter(c => FURTHER_MATHS.includes(c.name));
-  if (parts.length > 0) {
-    const first = categories.indexOf(parts[0]);
-    const merged = { ...parts[0], name: 'Further Maths', tools: FURTHER_MATHS.flatMap(n => categories.find(c => c.name === n)?.tools ?? []) };
-    categories.splice(first, 1, merged);
-    for (const c of parts.slice(1)) categories.splice(categories.indexOf(c), 1);
-  }
+// Group the hubs without relying on adjacent registry entries.
+function groupHubs(name: string, names: string[]) {
+  const parts = categories.filter(c => names.includes(c.name));
+  if (!parts.length) return;
+  const tools = names.flatMap(n => parts.find(c => c.name === n)?.tools ?? []);
+  categories.splice(categories.indexOf(parts[0]), 1, { ...parts[0], name, tools });
+  for (const c of parts.slice(1)) categories.splice(categories.indexOf(c), 1);
 }
+groupHubs('A-Level Maths', ['Pure Mathematics', 'A-Level Statistics', 'A-Level Mechanics']);
+groupHubs('Further Maths', ['Decision Mathematics', 'Further Mechanics']);
 
 export default function LandingPage(): JSX.Element {
   // The (i) on a card opens its description; one at a time, closed by tapping anywhere else.
@@ -458,7 +461,7 @@ export default function LandingPage(): JSX.Element {
                       <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-400">{sec.name}</h3>
                     </div>
                   )}
-                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4">
+                <div className={category.name === 'A-Level Maths' && !qRe ? "grid grid-cols-1 gap-3 lg:grid-cols-3" : "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4"}>
                   {sec.tools.map((tool, ti) => {
                     // enabled:false tools only appear in developing mode, where
                     // they're clickable for testing and flagged with a DEV badge.
@@ -467,7 +470,7 @@ export default function LandingPage(): JSX.Element {
                     if (HUB_IDS.has(tool.id)) {
                       return (
                         <button key={tool.id} onClick={() => openTool(tool.id, tool.path)}
-                          className={`group col-span-2 flex min-h-[96px] items-center justify-between gap-4 rounded-2xl bg-gradient-to-br ${HUB_COLOURS[tool.id] ?? 'from-blue-900 to-blue-700'} px-5 py-4 text-left text-white shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift sm:min-h-[112px] sm:px-6 md:col-span-3 xl:col-span-2`}>
+                          className={`group ${category.name === 'A-Level Maths' && !qRe ? "" : "col-span-2 md:col-span-3 xl:col-span-2"} flex min-h-[96px] items-center justify-between gap-4 rounded-2xl bg-gradient-to-br ${HUB_COLOURS[tool.id] ?? 'from-blue-900 to-blue-700'} px-5 py-4 text-left text-white shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift sm:min-h-[112px] sm:px-6`}>
                           <span className="min-w-0">
                             <span className="flex items-center gap-2">
                               <span className="text-xl font-semibold leading-tight sm:text-2xl">{tool.name}</span>

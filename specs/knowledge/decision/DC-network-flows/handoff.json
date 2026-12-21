@@ -1,0 +1,24 @@
+{
+  "topic": "DC",
+  "qualification": "AQA Further Mathematics 7366 and 7367",
+  "scope": "Network flows. DC1–4 at AS. A-level adds DC5–7. 7366 PDF 22, 7367 PDF 28. 234 supplied page positions in 10 PDFs, 53 exam entries, 43 numbered reports. Exclude surrounding clauses, unrelated chapter content and unavailable material.",
+  "sources": "https://drive.google.com/file/d/1Fk2VwQBTgftV8kdhesBt8b_NT-gN88Dz/view",
+  "sourceRevision": "ccf29128a88eb294a26f2951768f8774ca8fe3aa8094fa852b16e2f060cd3878",
+  "layer": "1b",
+  "step": "audit",
+  "extraction": null,
+  "abstraction": null,
+  "findings": [],
+  "limits": [
+    "Current 17 Q pp 19–21 shows part marks adding to 9 and a total of 11. Scheme pp 13–15 also prints 11. No numbered report for this entry. Keep the discrepancy open.",
+    "Search text and exercise references are provisional. Confirm all symbols, tables and diagrams on images. No independent decision yet."
+  ],
+  "next": "Audit Layer 1b only. Compare every original with the extract and every extract with print, including question parts, scheme codes and reports. Return file and page ranges seen, unread ranges, stable findings and a scoped verdict. Stop before Layer 2 review.",
+  "dependsOn": [
+    "specs/knowledge/methodology.md",
+    "specs/knowledge/workflow.md",
+    "specs/knowledge/handoff.mjs",
+    "specs/knowledge/mechanics_extract_check.py",
+    "specs/knowledge/decision_extract_check.py"
+  ]
+}

@@ -99,6 +99,27 @@ Every page now sits on `PAGE_BG` (`#f8f9fb`, `src/shared/colors.ts`). Changed: t
 Agent: Claude Code
 Notes: Planner Handoff block "standalone Generators restyle".
 
+## 2026-12-21 — Further Mechanics source review
+
+MA, MB, MD and ME now have private page records, inventories, manifests and separate requests for Claude to check Layer 1b. The Project plan shows the pending reviews. Oxford print 251 and 800–801 are absent from the supplied copies. MD current question 16 has conflicting totals.
+
+Branch `codex/kb-teacher-review` updates the Mechanics records, extraction checker and coverage tracker. Harry requested a provisional Layer 2 pass before review for this batch. The drafts include exam lookups and paper comparisons. Neither layer has independent approval for these topics. MC and the reader are unchanged by this pass. No source scans or transcriptions entered the repository.
+
+Still to do / next
+- Claude checks the supplied extraction in both directions and records gaps. Reconcile drafts with those decisions before any separate Layer 2 review.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, “Mechanics extraction (Codex)”.
+
+## 2026-12-21 — Read MC in the Knowledge Base
+
+Choose the Knowledge Base tab between Playbooks and Features. Expand Further Mechanics and choose MC. Chapters without a reader are marked unavailable. The MC and Knowledge Base cards still link directly to the record. The reader stays inside the panel, with the same controls and a way back to the open card. The reader displays the existing records with typeset mathematics, tables, cross-references and review limits. Developing tools sign-in is required. Original materials remain in Drive.
+
+Branch `codex/kb-teacher-review` adds the reader, its API, tests and Project plan links. No knowledge, approvals or other topics changed. Editing and challenges remain outside this reader.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, “MC reader (Codex)”.
+
 ## 2026-12-21 — Maths Tools home-screen icon: calculator smaller inside its circle
 
 On Android the home screen crops the installable icon to a circle, and the calculator filled it more than the other app icons. The maskable icon (`public/icon-maskable-512.png`) is redrawn from `public/favicon.svg` with the calculator at 80% of its size on the full-bleed blue (about the same height and width as the football-pitch icon). The browser, standard and Apple icons are unchanged. Icon URLs in the manifest and `index.html` are now `?v=6` so installs refresh; an already-installed home-screen icon may need removing and adding again.
@@ -120,6 +141,18 @@ The Project plan has a new group in the site view, **GCSE target tools (provisio
 Agent: Claude Code
 Notes: Planner Build Log block "GCSE target tools plan".
 
+## 2026-12-21 — Decision source review
+
+DA to DG now have private page records for the supplied Decision material. Project plan tracks each review separately. DC current 17 has inconsistent marks. DE current 6 and 7 need checking by content because the scheme order differs. DG has no dedicated legacy pair.
+
+Branch `codex/kb-teacher-review` adds the source manifests, consistency checks and provisional Layer 2 notes requested for this batch. The earlier Mechanics records and viewer are unchanged. Source images and search copies stay in private Drive.
+
+Still to do / next
+- Claude checks Layer 1b in both directions for each topic. Harry decides progression. Reconcile draft claims with accepted evidence before a separate Layer 2 review.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, “Decision extraction (Codex)”.
+
 ## 2026-12-21 — Admin log in replaces the Developing-tools switch; no first-visit pop-ups
 
 The landing page menu no longer has a "Developing tools" toggle: being signed in is all it ever meant, so it is now an **Admin log in** (password form) and, when signed in, a stylised **Project plan** button and a **Log out of admin** button. The session, the API and what admin unlocks are unchanged.
@@ -128,6 +161,33 @@ The landing page menu no longer has a "Developing tools" toggle: being signed in
 
 Agent: Claude Code
 Notes: Planner Handoff block "standalone Generators restyle".
+
+## 2026-12-21 — A-level skill search and Cambridge references
+
+Search Pure, Statistics and Mechanics by skill, AQA code or Cambridge chapter. Open individual points, compare AS with additional A-level content and find provisional textbook starting pages.
+
+Branch `codex/kb-teacher-review` keeps the specification as the chapter structure. Textbook files stay private.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, “A-level skill navigation (Codex)”.
+
+## 2026-12-21 — Shared A-level hub layout
+
+Pure, Statistics and Mechanics now use the same chapter cards and Practise view as Further Maths. Open Project plan → Knowledge Base for specification links, AS filters and Cambridge references.
+
+Branch `codex/kb-teacher-review` keeps the ten Pure chapters reachable by scrolling.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, “Shared A-level hub layout (Codex)”.
+
+## 2026-12-21 — AQA A-Level Maths hubs
+
+Open A-Level for Pure Mathematics, Statistics and Mechanics. Browse all 19 chapters, compare AS and A-level scope and follow references to AQA’s PDFs. The existing Pure generators retain their addresses. Vectors are linked from Mechanics.
+
+Branch `codex/kb-teacher-review` adds the 7357 chapter index, three public hubs and Project plan records. The Knowledge Base menu links to specification summaries. Textbooks and exam evidence remain unindexed for these chapters.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, “A-Level Maths hubs (Codex)”.
 
 ## 2026-12-20 — Algebra Tiles and Negative Counters restyled; desktop only
 

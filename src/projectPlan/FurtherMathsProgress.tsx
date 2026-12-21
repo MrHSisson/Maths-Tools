@@ -1,3 +1,4 @@
+import { chapterByCode, specification } from "../tools/ALevel/course";
 import inventory from "../../specs/further-maths-progress.json";
 import coverage from "../../specs/knowledge/coverage.md?raw";
 import { Dot } from "../admin/ui";
@@ -29,6 +30,9 @@ export function extractionRows(source: string) {
 
 const extraction = extractionRows(coverage);
 export function topicLayers(code: string) {
+  if (chapterByCode.has(code)) {
+    return layerLabels.map((_, i) => ({ on: false, paths: i === 0 ? ["knowledge/aqa-7357/README.md"] : [] }));
+  }
   const t = topics[code];
   if (!t) return [];
   const row = extraction.get(code);
@@ -66,8 +70,9 @@ export function FurtherMathsProgress({ id }: { id: string }) {
       <summary className="cursor-pointer py-1">Records and checks</summary>
       <RecordLink path="knowledge/workflow.md" />
       {extraction.get(code)?.path && <p>Resume with <code>node specs/knowledge/handoff.mjs {code}</code></p>}
-      <p>{t.chapters} textbook PDFs · {t.current} current and {t.legacy} legacy pairs · {inventory.inventoryDate}</p>
-      {t.gap && <p>{t.gap}</p>}
+      {chapterByCode.has(code) && <p>Specification indexed · <a className="text-teal-800 underline" href={specification(chapterByCode.get(code)!.statements[0].page)} target="_blank" rel="noreferrer">AQA 7357</a>. Textbooks and exam evidence have not been indexed for this chapter.</p>}
+      {t && <p>{t.chapters} textbook PDFs · {t.current} current and {t.legacy} legacy pairs · {inventory.inventoryDate}</p>}
+      {t?.gap && <p>{t.gap}</p>}
       {extraction.get(code)?.review === "pending" && <p>Independent review pending.</p>}
       <div className="flex flex-wrap gap-x-3">{cells.flatMap(cell => cell.paths).map(path => <RecordLink key={path} path={path} />)}</div>
     </details>
