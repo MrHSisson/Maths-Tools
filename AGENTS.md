@@ -1,6 +1,6 @@
 # Maths Tools — instructions for coding agents (Codex, Claude Code)
 
-Knowledge Base work follows [the handoff workflow](specs/knowledge/workflow.md). Run `node specs/knowledge/handoff.mjs MC` with the requested topic code. Stop at the assigned gate. Knowledge Base extractions and audits are exempt from usage and token economy: cover everything, never sample (see "Audit depth" in that workflow).
+Knowledge Base work follows [the handoff workflow](specs/knowledge/workflow.md). Run `node specs/knowledge/handoff.mjs MC` with the requested topic code. Stop at the assigned gate. Knowledge Base extractions and audits are exempt from usage and token economy: cover everything, never sample (see `specs/knowledge/audit-depth.md`).
 
 This file is read automatically by Codex. **`CLAUDE.md` is the rulebook for everyone** (conventions, the Rules checklist, how to build a tool, the index to `docs/reference/`): read it before you change anything and follow it exactly as you would if you were Claude Code. **This file is the workflow**: how two agents share the repo, and how a session starts and ends (the Handoff note, the record in the repo, the dashboard and the planner, the dashboard notes API, kickoffs). Both agents read both files.
 

@@ -62,7 +62,3 @@ Copy once per layer and revision. Use “none” or “unread” explicitly.
 - GO / NO-GO / BLOCKED, precise scope, prior evidence carried forward, limits and next actor
 
 Codex appends the report reference, response per ID, changed files, correction commit and independent closure reference. Record Harry's decisions separately. Never infer approval from a green dot, fingerprint, clean test run or generated brief.
-
-## Audit depth
-
-Knowledge Base work is exempt from usage and token economy. A 1b or Layer 2 audit covers, for the whole scope and not a sample: every original page against the extraction (omissions) and every extracted record against print (fidelity); every textbook exercise question the draft's tables or K-step claims rely on, read in the actual file; every figure, graph, diagram, notation, mark code and report, viewed at readable size with small items zoomed; and the mathematics recomputed independently from the question data and compared with the printed scheme. A check that was skipped is a stated limit, never a silent gap, and the verdict covers only what was read. Printed errors in source papers are recorded as notes and never silently corrected. Running low on usage is a reason to stop at a clean boundary and log the unread ranges, not to thin the check.
