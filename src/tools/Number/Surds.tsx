@@ -10,7 +10,7 @@
 // "../../shared" like any other tool would, rather than owning it locally.
 // ═══════════════════════════════════════════════════════════════════════════════
 
-import {
+import { withoutRepeatedAnswer,
   ToolShell,
   type ToolConfig,
   type DifficultyLevel,
@@ -1126,13 +1126,14 @@ const generateQuestion = (
 // Exposes internals to the generator smoke-test suite (src/tests/generators.test.ts).
 applyAbout(TOOL_CONFIG, ABOUT);
 
-export const __test = { TOOL_CONFIG, generateQuestion };
+const generateClean = withoutRepeatedAnswer(generateQuestion);
+export const __test = { TOOL_CONFIG, generateQuestion: generateClean };
 
 export default function App() {
   return (
     <ToolShell
       config={TOOL_CONFIG}
-      generateQuestion={generateQuestion}
+      generateQuestion={generateClean}
       // hideAnswerStep: every sub-tool's last working step already states the
       // exact final answer (verified across 300 draws per sub-tool/level in a
       // scratch stress test — see the commit that added this flag), so the

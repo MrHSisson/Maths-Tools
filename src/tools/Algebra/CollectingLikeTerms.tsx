@@ -1,4 +1,4 @@
-import {
+import { withoutRepeatedAnswer,
   ToolShell,
   type ToolConfig,
   type DifficultyLevel,
@@ -1087,13 +1087,14 @@ const generateQuestion = (
 
 applyAbout(TOOL_CONFIG, ABOUT);
 
-export const __test = { TOOL_CONFIG, generateQuestion };
+const generateClean = withoutRepeatedAnswer(generateQuestion);
+export const __test = { TOOL_CONFIG, generateQuestion: generateClean };
 
 export default function App() {
   return (
     <ToolShell
       config={TOOL_CONFIG}
-      generateQuestion={generateQuestion}
+      generateQuestion={generateClean}
       questionRenderer={questionRenderer}
       stepRenderer={stepRenderer}
     />

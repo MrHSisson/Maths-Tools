@@ -1,4 +1,4 @@
-import {
+import { withoutRepeatedAnswer,
   ToolShell,
   type ToolConfig, type ToolMultiSelect, type ToolVariable, type DifficultyLevel, type AnyQuestion,
   pickActive, randInt, pick, applyAbout, graphStepVisual,
@@ -121,13 +121,14 @@ const generateQuestion = (tool: string, level: DifficultyLevel, variables: Recor
 // Exposed for the generator smoke-test suite (src/tests/generators.test.ts).
 applyAbout(TOOL_CONFIG, ABOUT);
 
-export const __test = { TOOL_CONFIG, generateQuestion };
+const generateClean = withoutRepeatedAnswer(generateQuestion);
+export const __test = { TOOL_CONFIG, generateQuestion: generateClean };
 
 export default function App() {
   return (
     <ToolShell
       config={TOOL_CONFIG}
-      generateQuestion={generateQuestion}
+      generateQuestion={generateClean}
       stepVisualRenderer={graphStepVisual}
       stepVisualKeepsWorking
       defaults={{ numQuestions: 10, numColumns: 2, hideAnswerStep: true }}

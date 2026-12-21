@@ -20,7 +20,7 @@
 // prerequisite in slides; techniques narrate a move in working steps.
 // ═══════════════════════════════════════════════════════════════════════════════
 
-import { step, mStep, tStep } from "../helpers";
+import { step, mStep, tStep, dropRepeatedAnswer } from "../helpers";
 import type { WorkingStep } from "../types";
 import {
   type SurdTerm,
@@ -195,7 +195,7 @@ export const solveLinearlySteps = (v: string, chain: string[]): WorkingStep[] =>
 // which already ends its own outer chain with the real final answer) — two
 // "Write the final answer:" lines back to back, one for an intermediate
 // value, reads as genuinely confusing rather than merely repetitive.
-export function simplifySurdSteps(radicand: number, coeff: number = 1, grain: Grain = "standard", writeFinalAnswer: boolean = true): WorkingStep[] {
+function simplifySurdStepsRaw(radicand: number, coeff: number = 1, grain: Grain = "standard", writeFinalAnswer: boolean = true): WorkingStep[] {
   const s = simplifySurd(radicand);
   const finalLatex = surdTermToLatex({ coeff: coeff * s.coeff, radicand: s.radicand }, true);
   const writeAnswer: WorkingStep[] = writeFinalAnswer ? [mStep("Write the final answer:", finalLatex)] : [];
@@ -355,7 +355,7 @@ function collectGroupSteps(terms: SurdTerm[]): WorkingStep[] {
 //              "Add the coefficients"/"Add the numbers" step per radicand
 //              group that has more than one term, ending with an explicit
 //              "Write the collected expression" statement.
-export function collectLikeSurdsSteps(terms: SurdTerm[], grain: Grain = "standard"): WorkingStep[] {
+function collectLikeSurdsStepsRaw(terms: SurdTerm[], grain: Grain = "standard"): WorkingStep[] {
   const simplified = terms.map((t) => {
     const s = simplifySurd(t.radicand);
     return { coeff: t.coeff * s.coeff, radicand: s.radicand };
@@ -423,7 +423,7 @@ export function collectLikeSurdsSteps(terms: SurdTerm[], grain: Grain = "standar
 // sub-step inside a larger chain (rationaliseDenominatorSteps passes false at
 // both its call sites) so its own inner "Write the final answer:" doesn't
 // collide with the outer chain's real one.
-export function expandSurdBracketsSteps(a: SurdTerm[], b: SurdTerm[], grain: Grain = "standard", writeFinalAnswer: boolean = true): WorkingStep[] {
+function expandSurdBracketsStepsRaw(a: SurdTerm[], b: SurdTerm[], grain: Grain = "standard", writeFinalAnswer: boolean = true): WorkingStep[] {
   const bracketA = bracketedLatex(a);
   const bracketB = bracketedLatex(b);
   const label = a.length === 1 ? "Distribute:" : "Expand using FOIL:";
@@ -551,7 +551,7 @@ export function expandSurdBracketsSteps(a: SurdTerm[], b: SurdTerm[], grain: Gra
 //              numerator-multiply steps are each expanded via
 //              expandSurdBracketsSteps("full") instead of folded into one
 //              step — see that technique's own full-grain behaviour.
-export function rationaliseDenominatorSteps(numerator: SurdTerm[], denominator: SurdTerm[], grain: Grain = "standard"): WorkingStep[] {
+function rationaliseDenominatorStepsRaw(numerator: SurdTerm[], denominator: SurdTerm[], grain: Grain = "standard"): WorkingStep[] {
   let denom = denominator;
   const steps: WorkingStep[] = [];
 
@@ -652,3 +652,9 @@ export function rationaliseDenominatorSteps(numerator: SurdTerm[], denominator: 
   steps.push(mStep("Write the final answer:", finalLatex));
   return steps;
 }
+
+// Closing "Write the …" steps are dropped when the step before them already reached that value (the shell shows the answer).
+export const simplifySurdSteps = (...a: Parameters<typeof simplifySurdStepsRaw>) => dropRepeatedAnswer(simplifySurdStepsRaw(...a));
+export const collectLikeSurdsSteps = (...a: Parameters<typeof collectLikeSurdsStepsRaw>) => dropRepeatedAnswer(collectLikeSurdsStepsRaw(...a));
+export const rationaliseDenominatorSteps = (...a: Parameters<typeof rationaliseDenominatorStepsRaw>) => dropRepeatedAnswer(rationaliseDenominatorStepsRaw(...a));
+export const expandSurdBracketsSteps = (...a: Parameters<typeof expandSurdBracketsStepsRaw>) => dropRepeatedAnswer(expandSurdBracketsStepsRaw(...a));

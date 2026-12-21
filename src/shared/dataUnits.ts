@@ -48,11 +48,11 @@ export const buildHops = (a: number, b: number, startT: bigint): Hop[] => {
 };
 
 /** One working line for a hop: label "bytes → KB: divide by 1000 (÷ 1024):" and the sum, revealed in three parts. */
-export const hopStep = (h: Hop): WorkingStep => {
+export const hopStep = (h: Hop, unit?: string): WorkingStep => {
   const f = h.factor;
   const op = h.up ? "÷" : "×";
   const bracket = f === 1000 ? ` (${op} 1024)` : "";
   const label = `${UNIT_PLURAL[h.from]} → ${UNIT_PLURAL[h.to]}: ${h.up ? "divide" : "multiply"} by ${f === 1000 ? "1000" : f}${bracket}:`;
   const tex = h.up ? "\\div" : "\\times";
-  return mStep(label, [fmtT(h.before, "{,}"), `${tex} ${f}`, `= ${fmtT(h.after, "{,}")}`]);
+  return mStep(label, [fmtT(h.before, "{,}"), `${tex} ${f}`, `= ${fmtT(h.after, "{,}")}`], unit);
 };

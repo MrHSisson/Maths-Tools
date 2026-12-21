@@ -12,7 +12,7 @@
 
 import { describe, it, expect } from "vitest";
 import katex from "katex";
-import { makeUniqueQ, normalizeMultiSelect } from "../shared/helpers";
+import { makeUniqueQ, normalizeMultiSelect, dropRepeatedAnswer } from "../shared/helpers";
 import type { AnyQuestion, DifficultyLevel, ToolConfig, ToolEntry } from "../shared/types";
 
 interface ToolTestExport {
@@ -126,6 +126,8 @@ for (const [path, { TOOL_CONFIG, generateQuestion, levels }] of optedIn) {
             expect(q.working, `${ctx}: working steps must exist`).toBeInstanceOf(Array);
             for (const [label, latex] of latexOf(q)) renderOk(label, latex, ctx);
             if (!TEXT_ALLOWED.some(n => path.includes(n))) checkNoText(q, ctx);
+            // a last step that only restates the result the step before it reached prints the answer twice (the shell shows the answer)
+            expect(dropRepeatedAnswer(q.working).length, `${ctx}: the closing step "${q.working[q.working.length - 1]?.label}" repeats the answer already reached`).toBe(q.working.length);
           }
           expect(new Set(qs.map(q => q.key)).size, "keys must be unique across the batch").toBe(QUESTIONS_PER_CASE);
         });

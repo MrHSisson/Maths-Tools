@@ -53,7 +53,7 @@ export type { PrintContext } from "./printDiagram";
 export { LV_COLORS, LV_LABELS, LV_HEADER_COLORS, getQuestionBg, getStepBg } from "./colors";
 
 export { gcd, lcm, gcdAll, shuffle, formatNumber, texNumber } from "./math";
-export { randInt, pick, fracStr, mStr, pickActive, normalizeMultiSelect, resolveMultiSelectValues, unmetRequires, maskUnmetOptions, step, tStep, mStep, fmt, ansEq, makeUniqueQ, splitAnswerStep, sortByDifficulty, spreadByBand, buildQuotaOverrides } from "./helpers";
+export { dropRepeatedAnswer, withoutRepeatedAnswer, randInt, pick, fracStr, mStr, pickActive, normalizeMultiSelect, resolveMultiSelectValues, unmetRequires, maskUnmetOptions, step, tStep, mStep, fmt, ansEq, makeUniqueQ, splitAnswerStep, sortByDifficulty, spreadByBand, buildQuotaOverrides } from "./helpers";
 
 // Ratio table — core representation for proportional scaling (speed/distance/
 // time, currency conversion, recipe scaling…). See src/shared/ratioTable.ts.

@@ -259,6 +259,28 @@ export const makeUniqueQ = <Q extends { key: string }, L extends string = string
  * of its own, the answer — labelled "Answer:" — (`x = 34°`), built from the chain's own left-hand side. In the worked example the answer
  * step is the green, prominent one. Anything that doesn't fit that shape is returned unchanged.
  */
+// The last thing a step states: its text after the final "=" (or ⇒ / ≈), with spacing, brackets and sizing commands ignored.
+const lastValue = (latex: string | undefined): string =>
+  (latex ?? "").replace(/\\(left|right|,|;|!|quad|qquad)/g, "").replace(/\\[dt]frac/g, "\\frac").replace(/\^\{?\\circ\}?/g, "").replace(/\{,\}/g, "")
+    .replace(/[\s{}$]/g, "").split(/=|\\Rightarrow|\\rightarrow|\\approx/).pop() ?? "";
+
+/**
+ * Never print an answer twice. A closing step that only restates the result the step before it already reached
+ * ("Answer:", "Write the final answer:", "The solutions are:") is dropped; the shell shows the answer itself.
+ * Steps that add something (a unit, a rounding, a conclusion in words) are kept: only an identical final value is dropped.
+ */
+export const dropRepeatedAnswer = (steps: WorkingStep[]): WorkingStep[] => {
+  const n = steps.length, last = steps[n - 1], prev = steps[n - 2];
+  if (n < 2 || !/^(answer|write the (final answer|collected expression)|the solutions are)\b/i.test(last.label ?? "")) return steps;
+  const a = lastValue(prev.latex), b = lastValue(last.latex);
+  return a && a === b ? steps.slice(0, -1) : steps;
+};
+
+/** Wrap a tool's `generateQuestion` so no question closes by printing its answer twice (see `dropRepeatedAnswer`). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const withoutRepeatedAnswer = <F extends (...a: any[]) => any>(gen: F): F =>
+  ((...a: Parameters<F>) => { const q = gen(...a); return q?.working ? { ...q, working: dropRepeatedAnswer(q.working) } : q; }) as F;
+
 export const splitAnswerStep = (steps: WorkingStep[]): WorkingStep[] => {
   const last = steps[steps.length - 1];
   const f = last?.frags;
