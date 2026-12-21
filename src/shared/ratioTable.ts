@@ -12,7 +12,6 @@
 // rendering, exactly like a diagram tool's questionRenderer returning null.
 
 import type { RatioTableData, WorkingStep } from "./types";
-import { stripSkillMarkers } from "./helpers";
 
 export const rStep = (
   label: string,
@@ -29,7 +28,7 @@ export const rStep = (
   return {
     type: "ratioTable",
     latex: "",
-    plain: `${stripSkillMarkers(label)} ${parts.join(" ")}`,
+    plain: `${label} ${parts.join(" ")}`,
     label,
     extra: data,
   };
@@ -79,7 +78,7 @@ export const rStepBuild = (
   const endRow = (i: number) => opts.spans?.[i]?.[1] ?? i + 1;
   return strRows.map((_, k) => {
     const n = operations.filter((_, i) => endRow(i) <= k).length;
-    const caption = opts.captions?.[k] ?? (k === 0 ? stripSkillMarkers(label).replace(/:\s*$/, "") : opCaption(operations[k - 1] ?? "", headers.length));
+    const caption = opts.captions?.[k] ?? (k === 0 ? label.replace(/:\s*$/, "") : opCaption(operations[k - 1] ?? "", headers.length));
     const data: RatioTableData = { headers, rows: strRows.slice(0, k + 1), operations: operations.slice(0, n), grow: true };
     if (opts.spans) data.spans = opts.spans.slice(0, n);
     if (opts.sides) data.opSides = opts.sides.slice(0, n);
@@ -134,7 +133,7 @@ export const rStepSolve = (
     out.push({ type: "ratioTable", latex: "", plain: caption, label: caption, extra: data });
   };
 
-  push(stripSkillMarkers(label).replace(/:\s*$/, "") + ": write what we know");
+  push(label.replace(/:\s*$/, "") + ": write what we know");
   // A ÷ then × chain goes through a middle ("unit") row. Say WHY that row exists: the start and end values are not
   // a whole-number step apart, but a common factor of both is — so the table is not just imagined into three parts.
   const [first, second] = [parseOp(operations[0] ?? ""), parseOp(operations[1] ?? "")];

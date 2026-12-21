@@ -105,7 +105,6 @@ const STANDALONE_BY_DESIGN = [
   "TeacherTools/QuadraticFormulaPreview",
   "TeacherTools/RationaliseDenominatorPreview",
   "TeacherTools/SimplifySurdPreview",
-  "TeacherTools/SkillLibrary",
   "TeacherTools/StudioLab",
   "TeacherTools/PrintElements",
   "TeacherTools/ToolShellLab",

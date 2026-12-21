@@ -48,6 +48,11 @@ The landing page menu no longer has **View as** (Auto | Mobile | Desktop): the l
 Agent: Claude Code
 Notes: Planner Handoff block "standalone Generators restyle".
 
+## 2026-12-21 — Skill Library removed
+
+Agent: Claude Code
+Notes: The Skill Library (`/skills`, the `src/shared/skills` folder, the drill-down overlay, the `[[skill-id|term]]` markers and their tests) is deleted. It was not going to be built in that form. The three tools that carried an LCM marker (Fractions Add and Subtract, Simultaneous Equations, Ratio Manipulation) now show the plain word. The docs that described it (CLAUDE.md, back bench, reference files) are updated.
+
 ## 2026-12-21 — Phone landing page: no Generators, no Classroom, a two-part subject switch
 
 On a phone (or View as: Mobile) the landing page no longer lists the Generators category (`hideOnMobile` in the registry), and the Classroom tab is gone. The subject drop-down is now a two-part switch, GCSE Maths | A-Level (`src/components/LandingPage.tsx`). A remembered Classroom tab falls back to GCSE Maths on a phone. Laptops and sideways tablets are unchanged: three tabs, Generators listed.

@@ -10,7 +10,6 @@
 // `param`: coefficient i carries a^i (homogeneous in x and a), as in the Factor Theorem tool.
 
 import type { WorkingStep } from "./types";
-import { stripSkillMarkers } from "./helpers";
 
 export interface LongDivisionData {
   /** Divisor as KaTeX, e.g. `2x+1`. */
@@ -83,7 +82,7 @@ export const longDivisionData = (dividend: number[], p: number, q: number, divis
 export const ldStep = (label: string, dividend: number[], p: number, q: number, divisor: string, identity: string, param = false): WorkingStep => ({
   type: "longDivision",
   latex: identity,
-  plain: stripSkillMarkers(label),
+  plain: label,
   label,
   extra: longDivisionData(dividend, p, q, divisor, param),
 });

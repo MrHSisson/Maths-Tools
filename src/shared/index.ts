@@ -41,8 +41,6 @@ export { sigSeq, roundSeq, sceneMaxStep } from "./TeachingDeck";
 export { classifySf, sfCounts, roundToSf, type SfKind, type SfCell } from "./sigFigs";
 export { SfBoxRow, sfDecorFor, SF_UNDERLINE, type SfDecor, type SfTone } from "./components/SfBoxRow";
 
-export { SKILLS, getSkill, SkillLabel, SkillOverlay } from "./skills";
-export type { SkillDef } from "./skills";
 
 export { WorksheetBuilder } from "./WorksheetBuilder";
 export type { WorksheetBuilderProps } from "./WorksheetBuilder";
@@ -55,7 +53,7 @@ export type { PrintContext } from "./printDiagram";
 export { LV_COLORS, LV_LABELS, LV_HEADER_COLORS, getQuestionBg, getStepBg } from "./colors";
 
 export { gcd, lcm, gcdAll, shuffle, formatNumber, texNumber } from "./math";
-export { randInt, pick, fracStr, mStr, pickActive, normalizeMultiSelect, resolveMultiSelectValues, unmetRequires, maskUnmetOptions, step, tStep, mStep, fmt, ansEq, makeUniqueQ, stripSkillMarkers, SKILL_MARKER_RE, splitAnswerStep, sortByDifficulty, spreadByBand, buildQuotaOverrides } from "./helpers";
+export { randInt, pick, fracStr, mStr, pickActive, normalizeMultiSelect, resolveMultiSelectValues, unmetRequires, maskUnmetOptions, step, tStep, mStep, fmt, ansEq, makeUniqueQ, splitAnswerStep, sortByDifficulty, spreadByBand, buildQuotaOverrides } from "./helpers";
 
 // Ratio table — core representation for proportional scaling (speed/distance/
 // time, currency conversion, recipe scaling…). See src/shared/ratioTable.ts.

@@ -109,7 +109,7 @@ const convertToCommonDenominator = (f1: { num: number; den: number }, f2: { num:
     newNum1: f1.num * m1, newNum2: f2.num * m2, lcd,
     steps: [
       mStep(
-        getDevMode() ? `Find the [[lcm|LCM]] of ${f1.den} and ${f2.den}:` : "LCD:",
+        getDevMode() ? `Find the LCM of ${f1.den} and ${f2.den}:` : "LCD:",
         `${f1.den} \\text{ and } ${f2.den} \\Rightarrow ${lcd}`,
       ),
       step(`${frac(f1.num, f1.den)} = ${frac(f1.num * m1, lcd)}`),

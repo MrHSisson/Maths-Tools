@@ -1,6 +1,6 @@
 # Questions, working steps and KaTeX
 
-**Read when:** Writing a generator: the question types and their fields, the helpers, working steps and fragments, skill links, KaTeX rules.
+**Read when:** Writing a generator: the question types and their fields, the helpers, working steps and fragments, KaTeX rules.
 
 Moved out of `CLAUDE.md` unchanged, so every session need not load it. Every rule stated here is listed, one line each, in the **Rules checklist** in `CLAUDE.md`: a rule line carries its id in a comment (for example `R12`), and `src/tests/claudeDocs.test.ts` checks the two stay in step.
 
@@ -13,8 +13,8 @@ Moved out of `CLAUDE.md` unchanged, so every session need not load it. Every rul
 interface WorkingStep {
   type: string;       // "step" | "mStep" | "tStep"
   latex: string;      // KaTeX string — always present (joined from frags when authored in parts)
-  plain: string;      // plain-text fallback (skill markers stripped)
-  label?: string;     // mStep only — left-aligned prose label; may contain [[skill-id|term]] markers
+  plain: string;      // plain-text fallback
+  label?: string;     // mStep only — left-aligned prose label
   unit?: string;      // mStep only — plain-text unit appended after KaTeX
   frags?: string[];   // set automatically when step()/mStep() get a string[] — see "fragments"
   extra?: unknown;    // arbitrary payload for tool-specific use
@@ -89,7 +89,6 @@ type AnyQuestion = SimpleQuestion | WordedQuestion;
 | `step(latex, plain?)` | `(latex: string \| string[], plain?: string) => WorkingStep` | Pure KaTeX working step; array = reveal-in-parts fragments |
 | `mStep(label, latex, unit?)` | `(label: string, latex: string \| string[], unit?: string) => WorkingStep` | Prose label + KaTeX; array = fragments; label may carry `[[skill-id\|term]]` |
 | `tStep(text)` | `(text: string) => WorkingStep` | Plain-text only step |
-| `stripSkillMarkers(s)` | `(s: string) => string` | Replaces every `[[skill-id\|term]]` marker with its bare term |
 | `formatNumber(n)` / `texNumber(n)` | `(n: number \| string) => string` | Thousands commas from 1,000 up (`1,234`); `texNumber` uses `{,}` for KaTeX. Never rounds | <!-- ref -->
 | `fracStr(n, d)` | `(n: number \| string, d: number \| string) => string` | `"$\\frac{n}{d}$"` for InlineMath |
 | `mStr(x)` | `(x: number \| string) => string` | `"$x$"` — wraps value for InlineMath |
@@ -132,17 +131,6 @@ mStep("Convert the first fraction:", ["\\dfrac{1}{11}", "= \\dfrac{1 \\times 13}
 
 Each fragment must be valid KaTeX **on its own** (the smoke tests render them individually). <!-- R8 -->
 
-### Skill links — `[[skill-id|term]]` drill-downs
-
-A prose label (`mStep` label or `tStep` text) may mark a term as a drill-down into the **skill library**:
-
-```ts
-mStep(`Find the common denominator — the [[lcm|LCM]] of ${d1} and ${d2}:`, `${cl}`)
-```
-
-The dotted-underline, clickable rendering only appears when Developing-tools mode is on (`skillLinks` on the Worked Example view; `onOpenSkill` is `undefined` otherwise) — clicking it plays the skill's slides in an overlay, then returns to the same step. With Developing-tools mode off (the ordinary case), the step-by-step Worked Example still works, but every marker renders as bare term text, same as classic mode — `SkillLabel` degrades silently with no `onOpenSkill` (see `src/shared/skills/index.tsx`). In classic mode (and in `plain`/print) only the bare term shows too — the helpers strip markers from `plain` automatically. The smoke tests fail on any marker whose id isn't in the skill registry, so a dangling link can't ship.
-
-**When to link:** whenever a step's label names a prerequisite skill the tool *uses* but doesn't *teach* (LCM, equivalent fractions, factor pairs…). If the skill doesn't exist yet, create it (see "Skill library" below) in the same commit.
 
 ---
 

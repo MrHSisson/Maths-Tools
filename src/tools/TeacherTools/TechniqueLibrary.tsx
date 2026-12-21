@@ -10,7 +10,7 @@ import {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // TECHNIQUE LIBRARY — browse every technique in src/shared/techniques. The
-// working-step sibling of the Skill Library, and structured to match it: an
+// working-step library: an
 // index of cards, click one to go to its own real tool page — an accurate
 // preview rendered through the SAME WorkedExampleSteps component every real
 // tool uses (see TechniquePreviewPage). (Two earlier shapes: a flat dump of

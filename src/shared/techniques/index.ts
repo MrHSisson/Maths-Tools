@@ -16,7 +16,7 @@
 // The TOOL chooses the grain per call (a prerequisite move → brief; the move being
 // taught → full). A runtime "detailed working" toggle can drive it later.
 //
-// Sibling of the slide-based skill library (src/shared/skills): skills teach a
+// Sibling of the slide decks: those teach a
 // prerequisite in slides; techniques narrate a move in working steps.
 // ═══════════════════════════════════════════════════════════════════════════════
 

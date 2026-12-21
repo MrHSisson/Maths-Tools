@@ -571,7 +571,7 @@ const buildSimeqWorking = (q: SimEqQuestion): WorkingStep[] => {
   if (isLCM && q.scaledEq3Latex && q.scaledEq4Latex) {
     if (getDevMode()) {
       const mag1 = Math.abs(q.a1), mag2 = Math.abs(q.a2);
-      out.push(mStep(`Find the [[lcm|LCM]] of ${mag1} and ${mag2} to scale both equations to the same coefficient:`, `${lcm(mag1, mag2)}`));
+      out.push(mStep(`Find the LCM of ${mag1} and ${mag2} to scale both equations to the same coefficient:`, `${lcm(mag1, mag2)}`));
     }
     out.push(mStep(`Multiply equation (1) by ${q.scaleFactor1}:`, `(3)\\;\\; ${q.scaledEq3Latex}`));
     out.push(mStep(`Multiply equation (2) by ${q.scaleFactor2}:`, `(4)\\;\\; ${q.scaledEq4Latex}`));

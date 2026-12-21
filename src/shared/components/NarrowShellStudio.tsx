@@ -14,7 +14,6 @@ import { QuestionDisplay, AnswerDisplay } from "./QuestionDisplay";
 import { InlineMath } from "./MathRenderer";
 import { InlineQOPanel } from "./QOPopovers";
 import { ChevronLeft, ChevronDown, Info } from "lucide-react";
-import { SkillOverlay } from "../skills";
 
 interface NarrowShellStudioProps {
   config: ToolConfig;
@@ -44,8 +43,6 @@ interface NarrowShellStudioProps {
     narrowDrawerOpen: boolean;
     setNarrowDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
     infoModal: React.JSX.Element | null;
-    openSkillId: string | null;
-    setOpenSkillId: React.Dispatch<React.SetStateAction<string | null>>;
     levelInfoDialog: React.JSX.Element | null;
   };
   levels: {
@@ -92,7 +89,7 @@ interface NarrowShellStudioProps {
 
 export function NarrowShellStudio(props: NarrowShellStudioProps) {
   const { config, toolKeys, currentTool, questionRenderer, answerRenderer, layout, qBg, renderMenu, currentQuestion, onOpenAbout, renderWorkedExample, getToolSettings, getInstruction, getQOSnapshot, keeperOn } = props;
-  const { mode, setMode, narrowStarted, setNarrowStarted, setLaunchStep, narrowDrawerOpen, setNarrowDrawerOpen, infoModal, openSkillId, setOpenSkillId, levelInfoDialog } = props.nav;
+  const { mode, setMode, narrowStarted, setNarrowStarted, setLaunchStep, narrowDrawerOpen, setNarrowDrawerOpen, infoModal, levelInfoDialog } = props.nav;
   const { difficulty, toolLevels, showLevelToggle, levelInfoBtn, setDifficultyGuarded, selectTool } = props.levels;
   const { toolMultiSelect, getDropdownValue, setDropdownValue, getVariableValues, setVariableValue, setMultiSelectValue } = props.options;
   const { showAnswer, setShowAnswer, handleNewQuestion } = props.question;
@@ -169,7 +166,6 @@ export function NarrowShellStudio(props: NarrowShellStudioProps) {
   return (
     <div>
       {infoModal}{levelInfoDialog}
-      {openSkillId && <SkillOverlay skillId={openSkillId} onClose={() => setOpenSkillId(null)} />}
 
       <div className="min-h-screen px-3 pt-3 pb-24" style={{ background: "linear-gradient(to bottom, #f1f5f9, #e2e8f0)" }}>
         <div className={`max-w-md mx-auto`}>

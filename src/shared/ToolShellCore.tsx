@@ -30,7 +30,6 @@ import { LESSON_CHROME_REM } from "./slideSize";
 import { SlideDeck } from "./TeachingDeck";
 import { DepthMode } from "./components/DepthMode";
 import { depthOnTool, type DepthItem, type DepthOptionInfo } from "./depth";
-import { SkillOverlay } from "./skills";
 import { useQuestionKeeper } from "./questionKeeper";
 import { useRecentQuestions, questionFingerprint } from "./recentQuestions";
 import { FitBox } from "./components/FitBox";
@@ -355,8 +354,6 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   // (new question, or a reformat) — tells WorkedExampleSteps to reset position
   // back to the start. Step-by-Step/Show All itself lives inside that component.
   const [workedResetNonce, setWorkedResetNonce] = useState(0);
-  // Skill drill-down overlay, opened from a [[skill-id|term]] marker in a step label.
-  const [openSkillId, setOpenSkillId] = useState<string | null>(null);
   const [numQuestions, setNumQuestions] = useState(urlInit.n ?? defaults.numQuestions ?? 15);
   const [numColumns, setNumColumns] = useState(urlInit.cols ?? defaults.numColumns ?? 3);
   const [worksheet, setWorksheet] = useState<AnyQuestion[]>([]);
@@ -864,7 +861,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   // the desktop call site (renderWorkedExample()) is unaffected.
   const renderWorkedExample = (compact?: boolean) => (
     screen("Worked Example", <WorkedExampleView
-      answerRenderer={answerRenderer} questionRenderer={questionRenderer} stepRenderer={stepRenderer} stepVisualRenderer={stepVisualRenderer} stepVisualKeepsWorking={stepVisualKeepsWorking} stepVisualPlacement={stepVisualPlacement} workingScaffold={workingScaffold} compact={compact} skillLinks={devMode} setOpenSkillId={setOpenSkillId} hideAnswerStep={hideAnswerStep} workedExampleLayout={workedExampleLayout} workedResetNonce={workedResetNonce}
+      answerRenderer={answerRenderer} questionRenderer={questionRenderer} stepRenderer={stepRenderer} stepVisualRenderer={stepVisualRenderer} stepVisualKeepsWorking={stepVisualKeepsWorking} stepVisualPlacement={stepVisualPlacement} workingScaffold={workingScaffold} compact={compact} hideAnswerStep={hideAnswerStep} workedExampleLayout={workedExampleLayout} workedResetNonce={workedResetNonce}
       levels={{ difficulty, toolLevels, showLevelToggle, levelInfoBtn, setDifficultyGuarded }}
       question={{ currentQuestion, showAnswer, setShowAnswer, stagedBtn, getQOSnapshot, handleNewQuestion, getInstruction, qoEl, keeperOn }}
       font={{ displayFontSize, setDisplayFontSize, displayFontSizes, canDisplayIncrease, canDisplayDecrease, hideFontControls }}
@@ -946,7 +943,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const renderNarrowShell = () => (
     screen("Phone layout", <Narrow
       config={config} infoSections={infoSections} toolKeys={toolKeys} currentTool={currentTool} questionRenderer={questionRenderer} answerRenderer={answerRenderer} layout={layout} qBg={qBg} renderNavBar={renderNavBar} renderMenu={renderMenu} onOpenAbout={(sub) => { setAboutAt(sub); setIsInfoOpen(true); }} currentQuestion={currentQuestion} renderWorkedExample={renderWorkedExample} getToolSettings={getToolSettings} getInstruction={getInstruction} getQOSnapshot={getQOSnapshot} keeperOn={keeperOn}
-      nav={{ mode, setMode, narrowStarted, setNarrowStarted, launchStep, setLaunchStep, narrowDrawerOpen, setNarrowDrawerOpen, infoModal, openSkillId, setOpenSkillId, levelInfoDialog }}
+      nav={{ mode, setMode, narrowStarted, setNarrowStarted, launchStep, setLaunchStep, narrowDrawerOpen, setNarrowDrawerOpen, infoModal, levelInfoDialog }}
       levels={{ difficulty, toolLevels, showLevelToggle, levelInfoBtn, setDifficultyGuarded, selectTool }}
       options={{ toolMultiSelect, getDropdownValue, setDropdownValue, getVariableValues, setVariableValue, setMultiSelectValue }}
       depth={{ showDepth, toolDepthItems, depthItemId, setDepthItemId, depthOptionInfo, depthActiveOptions }}
@@ -1039,7 +1036,6 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
       {faultNote}
       {inLessonDeck && renderNavBar(false)}
       {infoModal}{levelInfoDialog}
-      {openSkillId && <SkillOverlay skillId={openSkillId} onClose={() => setOpenSkillId(null)} />}
       <div className={`${inLessonDeck ? "min-h-screen px-8 pt-3 pb-4" : "min-h-screen px-8 pt-6 pb-24"} bg-gradient-to-b from-slate-100 to-slate-200`}>
         <div className={inLessonDeck ? "mx-auto" : "max-w-[1500px] mx-auto"}>
           {!inLessonDeck && <div className="mb-4">{topRow}</div>}
@@ -1102,7 +1098,6 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
       {faultNote}
       {renderNavBar(false)}
       {infoModal}{levelInfoDialog}
-      {openSkillId && <SkillOverlay skillId={openSkillId} onClose={() => setOpenSkillId(null)} />}
       <div className={inLessonDeck ? "min-h-screen px-8 pt-3 pb-4" : "min-h-screen p-8"} style={{ backgroundColor: PAGE_BG }}>
         <div className={inLessonDeck ? "mx-auto" : "max-w-6xl mx-auto"}>
           {!inLessonDeck && <div>

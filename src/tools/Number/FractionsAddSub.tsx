@@ -305,8 +305,7 @@ const generateFractionCore = (level: DifficultyLevel, variables: Record<string, 
     if (ansLT1 && raw >= cl) continue;
     const [sn, sd] = simplify(raw, cl);
     const core: WorkingStep[] = [
-      // The [[lcm|LCM]] marker links the skill-library drill-down (dev-gated).
-      mStep(`Find the common denominator — the [[lcm|LCM]] of ${den1} and ${den2}:`, `${cl}`),
+      mStep(`Find the common denominator — the LCM of ${den1} and ${den2}:`, `${cl}`),
       rewriteStep("Rewrite the first fraction:", num1, den1, cl),
       rewriteStep("Rewrite the second fraction:", num2, den2, cl),
       mStep(addOrSubLabel(isAdd), [`\\dfrac{${sc1}}{${cl}} ${opL} \\dfrac{${sc2}}{${cl}}`, `= \\dfrac{${raw}}{${cl}}`]),

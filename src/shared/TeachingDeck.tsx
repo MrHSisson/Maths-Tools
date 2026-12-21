@@ -897,7 +897,7 @@ export const slideMaxStep = (s: TeachingSlide) => (s.kind === "anim" ? sceneMaxS
 
 // ── SlideDeck — plays a flat slide array, one beat per press ──────────────────
 // The reusable core of the Teach deck: TeachingDeck uses it after a category is
-// chosen, and the skill-library overlay (src/shared/skills) plays a skill's
+// chosen, and a host may play a deck
 // slides through it directly. Owns its own slide/beat state and keyboard
 // handling (→/space/Enter advance, ← back, Esc → onEscape).
 export function SlideDeck({ slides, color, onEscape, onDone, doneLabel, fill, chromeRem = SLIDE_CHROME_REM }: {

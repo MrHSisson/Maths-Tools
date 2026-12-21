@@ -1,5 +1,4 @@
 import type { DepthItem } from "../shared/depth";
-import { stripSkillMarkers } from "../shared/helpers";
 import type { AnyQuestion } from "../shared";
 import { pictureLine } from "./WorkedPicture";
 import { MISCONCEPTIONS, misconceptionLabel } from "../shared/misconceptions";
@@ -27,8 +26,8 @@ export function fromWorked(q: AnyQuestion, meta: { id: string; tool: string; lev
   const lines = q.kind === "worded" ? [...q.lines] : [q.displayLatex ? `$${q.displayLatex}$` : q.display ?? ""];
   const line = (w: AnyQuestion["working"][number]) => w.type === "ratioTable" ? pictureLine(w.plain ?? "", "ratioTable", w.extra)
     : w.type === "fracBar" ? pictureLine(w.plain ?? "", "bar", w.extra)
-    : w.type === "tStep" ? stripSkillMarkers(w.plain ?? "")
-    : w.type === "mStep" ? `${stripSkillMarkers(w.label ?? "")} $${w.latex}$`.trim()
+    : w.type === "tStep" ? w.plain ?? ""
+    : w.type === "mStep" ? `${w.label ?? ""} $${w.latex}$`.trim()
     : `$${w.latex}$`;
   return { ...newQuestion(meta.tool), id: meta.id, title: lines.join(" ").replace(/\$/g, "").slice(0, 100), level: meta.level, purpose: "practice", format: "open", status: "ready",
     question: lines, answer: [`$${q.answerLatex ?? q.answer}$`], explanation: q.working.map(line) };
