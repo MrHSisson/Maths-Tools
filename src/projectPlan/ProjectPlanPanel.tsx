@@ -1,3 +1,4 @@
+import { ReferenceSearch, ChapterReferences } from "../tools/ALevel/References";
 import { course, chaptersFor } from "../tools/ALevel/course";
 import { FurtherMathsProgress, layerLabels, topicLayers } from "./FurtherMathsProgress";
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
@@ -1101,12 +1102,14 @@ function KnowledgeMenu({ read }: { read: (topic: string) => void }) {
       </Collapsible>;
     })}
     <h4 className="border-b border-slate-300 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-slate-700">AQA · A-Level Maths · 7357</h4>
+    <ReferenceSearch />
     {course.map(strand => <Collapsible key={strand.id} label={strand.name} title={strand.name}
-      action={<span className="pr-1 text-xs text-slate-500">Specification only</span>}>
+      action={<span className="pr-1 text-xs text-slate-500">Source index</span>}>
       <ul className="divide-y divide-slate-200">{chaptersFor(strand).map(c => <li key={c.id}>
-        <a href={`/${strand.id}#${c.id}`} target="_blank" rel="noreferrer" className="flex min-h-11 items-center justify-between gap-2 px-1 text-sm font-medium text-teal-800 hover:bg-teal-50">
-          {c.id} · {c.name}<span className="text-xs">Spec ↗</span>
-        </a>
+        <details>
+          <summary className="cursor-pointer px-1 py-3 text-sm font-medium text-teal-800 hover:bg-teal-50">{c.id} · {c.name}</summary>
+          <ChapterReferences chapter={c} />
+        </details>
       </li>)}</ul>
     </Collapsible>)}
   </section>;

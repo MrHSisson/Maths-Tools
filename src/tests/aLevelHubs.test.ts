@@ -1,4 +1,8 @@
-import { findPoints, locationLabel, preview, readings } from "../tools/ALevel/navigation";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import Hub from "../tools/ALevel/Hub";
+import { ChapterReferences } from "../tools/ALevel/References";
+import { findPoints, locationLabel, readings } from "../tools/ALevel/navigation";
 import { expect, it } from "vitest";
 import { emptyPlan, isProjectPlan, makeNode } from "../../api/_projectPlan";
 import { ALL_TOOLS } from "../registry";
@@ -59,9 +63,8 @@ it("maps every point to a provisional locator across all 44 chapters", () => {
   const chapters = new Set<string>();
   const sections = new Set<string>();
   for (const c of course.flatMap(chaptersFor)) {
-    expect(preview(c)).toBeTruthy();
     for (const s of c.statements) {
-      expect(findPoints(s.ref)[0]?.href).toMatch(new RegExp("#" + s.ref + "$"));
+      expect(findPoints(s.ref)[0]?.ref).toBe(s.ref);
       expect(readings(s.ref).length).toBeGreaterThan(0);
       for (const p of readings(s.ref)) {
         expect(p.page).toBeGreaterThan(0);
@@ -76,9 +79,23 @@ it("maps every point to a provisional locator across all 44 chapters", () => {
 });
 
 it("finds skills and exact book chapters across strands", () => {
-  expect(findPoints("pulleys")[0].href).toBe("/a-level-mechanics#R4");
+  expect(findPoints("pulleys")[0].ref).toBe("R4");
   expect(findPoints("correlation tests")[0].ref).toBe("O1");
   expect(findPoints("Book 1 Ch 2").map(m => m.ref)).toEqual(["B1", "B2"]);
   expect(findPoints("Book 2 Ch 17").map(m => m.ref)).toContain("C4");
   expect(findPoints(" ")).toEqual([]);
+});
+
+it("keeps teacher links and search off every hub grid and the reading list in the Knowledge Base", () => {
+  for (const strand of course) {
+    const home = renderToStaticMarkup(createElement(Hub, { strand }));
+    expect(home.match(/<h2/g)).toHaveLength(strand.codes.length);
+    expect(home).toContain("Coming Soon");
+    expect(home).not.toMatch(/<a |<input|Cambridge|Overarching themes/);
+    for (const chapter of chaptersFor(strand)) {
+      const refs = renderToStaticMarkup(createElement(ChapterReferences, { chapter }));
+      expect(refs).toContain("AQA-7357-SP-2017.PDF");
+      expect(refs).toContain("Cambridge");
+    }
+  }
 });

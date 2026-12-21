@@ -8,7 +8,7 @@ Both PDFs are version 1.3, 31 January 2018. The 88 statement summaries use AQA r
 |---|---|---|---|
 | Pure Mathematics | A–J | 12–21 | A–I on all three papers. J on Paper 2. |
 | Statistics | K–O | 21–23 | Paper 3 |
-| Mechanics | P–S | 24–25 | Paper 2, with a link to J |
+| Mechanics | P–S | 24–25 | Paper 2, alongside J |
 
 The hub grouping is for navigation. See 7357 pp 7–9 for paper boundaries. Use the overarching themes on pp 11–12 across all three strands. For statistics include calculator use on p 21 and real data investigation with technology in section 3.21 on p 26. Check AQA’s material for the relevant exam year before selecting a large data set.
 
@@ -16,7 +16,7 @@ The hub grouping is for navigation. See 7357 pp 7–9 for paper boundaries. Use 
 
 Specification indexed. Cambridge section starts are indexed separately below. Exam pairs remain unindexed. No Layer 1b decision or Layer 2 approval. Existing tools demonstrate selected skills only. The A-level chapter records are separate from 7367 Further Mathematics, including where names overlap.
 
-The public hubs and Project plan read the same chapter data. Keep future private working materials outside Git. Follow the [workflow](../workflow.md) and [methodology](../methodology.md) when source material arrives. Test binary access with the independent reviewer before extending extraction.
+The public hubs and Project plan read the same chapter data. The shared Practise view lists tools and summaries. Search, filters and source references live in Project plan → Knowledge Base. Existing point bookmarks open the owning chapter. Keep future private working materials outside Git. Follow the [workflow](../workflow.md) and [methodology](../methodology.md) when source material arrives. Test binary access with the independent reviewer before extending extraction.
 
 ## Cambridge navigation
 

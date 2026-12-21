@@ -54,8 +54,6 @@ interface SpecTool { name: string; path: string; live: boolean; revision?: boole
 
 export interface SpecChapter {
   glance?: React.ReactNode;
-  specification?: React.ReactNode;
-  preview?: string;
   id: string;
   name: string;
   statements: SpecStatement[];
@@ -74,7 +72,6 @@ interface SpecLandingProps {
   /** the (i) on the landing page */
   about: string;
   chapters: SpecChapter[];
-  introduction?: React.ReactNode;
   generalResources?: SpecResource[];
   papers?: { heading: string; intro: string; cardText: string };
   check?: { date: string; method: string; findings: string[] };
@@ -242,16 +239,16 @@ const SECTIONS: { key: SectionKey; label: string; short: string; hint: string }[
   { key: "exam", label: "Exam Questions", short: "Exam", hint: "Exam-style questions" },
 ];
 
-function SectionTabs({ current, has, onPick, specification }: { specification: boolean; current: SectionKey; has: Record<SectionKey, boolean>; onPick: (k: SectionKey) => void }) {
+function SectionTabs({ current, has, onPick }: { current: SectionKey; has: Record<SectionKey, boolean>; onPick: (k: SectionKey) => void }) {
   return (
     <div role="tablist" aria-label="Sections of this chapter" className="mt-5 flex border-b border-slate-300 sm:gap-1">   {/* never scrolls: the four tabs share the width evenly on every screen (the last label is shortened on a phone) */}
       {SECTIONS.map(s => {
         const on = has[s.key], sel = s.key === current && on;
         return (
           <button key={s.key} role="tab" aria-selected={sel} aria-disabled={!on} disabled={!on} onClick={() => onPick(s.key)}
-            title={specification && s.key === "glance" ? "Specification summary" : on ? s.hint : `${s.hint}: coming soon`}
+            title={on ? s.hint : `${s.hint}: coming soon`}
             className={`-mb-px flex min-h-[44px] min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap border-b-2 px-1 text-[13px] font-semibold transition-colors sm:px-4 sm:text-sm ${sel ? "border-indigo-700 text-indigo-800" : on ? "border-transparent text-slate-700 hover:text-slate-900" : "cursor-not-allowed border-transparent text-slate-400"}`}>
-            <span className="sm:hidden">{specification && s.key === "glance" ? "Spec" : s.short}</span><span className="hidden sm:inline">{specification && s.key === "glance" ? "Specification" : s.label}</span>{!on && <span className="hidden rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400 sm:inline">Soon</span>}
+            <span className="sm:hidden">{s.short}</span><span className="hidden sm:inline">{s.label}</span>{!on && <span className="hidden rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400 sm:inline">Soon</span>}
           </button>
         );
       })}
@@ -265,7 +262,8 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
   // a chapter has an address of its own (#DB), so a link can open straight to it, and opening one is a step in the browser history, so Back returns to the hub's front page
   const viewOf = useCallback((hash: string): View => {
     const id = hash.replace(/^#/, "");
-    const owner = p.chapters.find(c => c.specification && c.statements.some(s => s.ref === id));
+    // Existing point bookmarks open their chapter in the shared practice layout.
+    const owner = p.chapters.find(c => c.statements.some(s => s.ref === id));
     if (owner) return { kind: "chapter", id: owner.id };
     return id === "papers" && SHOW_OLDER_PAPERS && p.papers ? { kind: "papers" } : id && p.chapters.some(c => c.id === id) ? { kind: "chapter", id } : { kind: "home" };
   }, [p.chapters, p.papers]);
@@ -297,12 +295,12 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
   const back = () => setView({ kind: "home" });
   const chapter = view.kind === "chapter" ? p.chapters.find(c => c.id === view.id) : undefined;
 
-  const showGlance = chapter?.specification ? section === null || section === "glance" : !!chapter?.glance && (section === "glance" ||
+  const showGlance = !!chapter?.glance && (section === "glance" ||
     (section === null && new URLSearchParams(window.location.search).get("section") === "glance"));
 
   return (
-    <div className={`min-h-screen ${view.kind === "home" && !p.introduction ? "lg:h-dvh lg:overflow-hidden" : ""}`} style={{ background: "linear-gradient(180deg, #eef2ff 0%, #f1f5f9 45%, #e8edf5 100%)" }}>
-      <div className={`mx-auto flex flex-col ${view.kind === "home" ? "max-w-6xl lg:h-full" : showGlance ? "max-w-7xl print:max-w-none print:p-0" : "max-w-3xl"} ${phone ? "px-4 py-4" : "px-8 py-6"}`}>
+    <div className="min-h-screen" style={{ background: "linear-gradient(180deg, #eef2ff 0%, #f1f5f9 45%, #e8edf5 100%)" }}>
+      <div className={`mx-auto flex flex-col ${view.kind === "home" ? "max-w-6xl" : showGlance ? "max-w-7xl print:max-w-none print:p-0" : "max-w-3xl"} ${phone ? "px-4 py-4" : "px-8 py-6"}`}>
         {view.kind === "home" ? (
           <button onClick={() => { window.location.href = "/"; }} className="mb-3 inline-flex items-center gap-1.5 rounded-xl py-1 pr-2 text-sm font-medium text-slate-500 hover:text-slate-800">
             <Home size={16} /> Home
@@ -327,13 +325,12 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
             </div>
             {aboutOpen && <p role="note" className="mt-3 rounded-xl bg-slate-900 p-3 text-sm leading-snug text-white">{p.about}</p>}
 
-            {p.introduction}
-            <div className={`mt-5 grid content-start gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:pb-2 ${p.introduction ? "auto-rows-fr" : "lg:auto-rows-[clamp(110px,calc((100dvh-15rem)/3),210px)]"}`}>
+            <div className="mt-5 grid content-start gap-4 sm:grid-cols-2 lg:auto-rows-[clamp(160px,calc((100dvh-15rem)/3),210px)] lg:grid-cols-3 lg:pb-2">
               {p.chapters.map((c, ci) => {
                 const open = shownTools(c.tools, planning).filter(t => !t.revision), ac = accentOf(ci);
                 return (
                   <button key={c.id} onClick={() => setView({ kind: "chapter", id: c.id })}
-                    className={`${card} group relative flex min-h-[110px] min-w-0 flex-col justify-between gap-3 overflow-hidden p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-lift ${open.length === 0 && !c.specification ? "opacity-80" : ""}`}>
+                    className={`${card} group relative flex min-h-[110px] min-w-0 flex-col justify-between gap-3 overflow-hidden p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-lift ${open.length === 0 ? "opacity-80" : ""}`}>
                     <span className={`absolute inset-y-0 left-0 w-1.5 ${ac.band}`} aria-hidden />
                     <div className="flex items-start justify-between gap-2 pl-1">
                       <div className="min-w-0">
@@ -342,9 +339,8 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                       </div>
                       <ChevronRight size={22} className={`mt-1 shrink-0 text-slate-400 group-hover:text-slate-700`} />
                     </div>
-                    {c.preview && <p className="flex-1 pl-1 text-sm leading-5 text-slate-600">{c.preview}</p>}
                     <p className={`pl-1 text-sm font-medium ${open.length ? ac.text : "text-slate-500"}`}>
-                      {c.specification ? `${c.statements.length} statement${c.statements.length === 1 ? "" : "s"}${open.length ? " · " + open.length + " generator" + (open.length === 1 ? "" : "s") : ""}` : open.length ? `${open.length} Generator${open.length === 1 ? "" : "s"} Available` : planning ? toolState(c, planning) : "Coming Soon"}
+                      {open.length ? `${open.length} Generator${open.length === 1 ? "" : "s"} Available` : planning ? toolState(c, planning) : "Coming Soon"}
                     </p>
                   </button>
                 );
@@ -379,21 +375,21 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
           const examShown = !!chapter.exam && (planning || chapter.exam.link.live);
           const hasLegacy = planning && chapter.statements.some(x => x.legacy.length > 0 || x.note);
           const hasBanks = planning && SHOW_OLDER_PAPERS && chapter.resources.length > 0;
-          const has: Record<SectionKey, boolean> = { glance: !!(chapter.glance || chapter.specification), practise: practiseCards.length > 0 || (!chapter.specification && uncovered.length > 0), flashcards: revisionCards.length > 0, exam: examShown || hasLegacy || hasBanks };
+          const has: Record<SectionKey, boolean> = { glance: !!chapter.glance, practise: practiseCards.length > 0 || uncovered.length > 0, flashcards: revisionCards.length > 0, exam: examShown || hasLegacy || hasBanks };
           const current: SectionKey = showGlance ? "glance" : section && has[section] ? section : (["practise", "flashcards", "exam"] as const).find(k => has[k]) ?? "practise";
           return (
             <div>
               <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{titleCase(chapter.name)}</h1>
 
-              <SectionTabs specification={!!chapter.specification} current={current} has={has} onPick={setSection} />
+              <SectionTabs current={current} has={has} onPick={setSection} />
 
-              {current === "glance" && (chapter.specification ? <div key={window.location.hash}>{chapter.specification}</div> : chapter.glance)}
+              {current === "glance" && chapter.glance}
               <div className="mt-5 flex flex-col gap-4 pb-6">
                 {(current === "practise" ? practiseCards : current === "flashcards" ? revisionCards : []).map(t => (
                   <section key={t.name} className={`${card} overflow-hidden`}>
                     <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-l-4 border-indigo-600 bg-indigo-50/60 px-4 pb-3 pt-3 sm:px-5">
                       <h2 className="text-lg font-semibold text-slate-900">{titleCase(t.name)}</h2>
-                      {t.revision ? <span className="text-sm text-slate-500">Revision</span> : t.skills.length > 0 && <span className="text-sm text-slate-500">{t.skills.length} skill{t.skills.length === 1 ? "" : "s"}</span>}
+                      {t.revision ? <span className="text-sm text-slate-500">Revision</span> : <span className="text-sm text-slate-500">{t.skills.length} skill{t.skills.length === 1 ? "" : "s"}</span>}
                       {planning && !t.live && <span className={`${tag} bg-amber-50 text-amber-800`}>Dev</span>}
                       {planning && t.studio && <StudioTag />}
                       {t.path && t.skills.length === 0 && (   // a card with skill rows goes straight to the skills: no middle page
@@ -416,7 +412,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                   </section>
                 ))}
 
-                {current === "practise" && !chapter.specification && uncovered.length > 0 && (
+                {current === "practise" && uncovered.length > 0 && (
                   <section className={`${card} overflow-hidden`}>
                     <header className="px-4 pb-1 pt-4 sm:px-5">
                       <h2 className="text-lg font-semibold text-slate-900">{cards.length ? "Not built yet" : "What the specification asks"}</h2>
@@ -457,7 +453,7 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                   );
                 })()}
               </div>
-              {current === "practise" && !chapter.specification && showsA2 && <p className="mt-3 px-1 text-sm text-slate-500"><span className={a2Tag}>A2</span> marks anything beyond the AS course.</p>}
+              {current === "practise" && showsA2 && <p className="mt-3 px-1 text-sm text-slate-500"><span className={a2Tag}>A2</span> marks anything beyond the AS course.</p>}
 
             {current === "exam" && hasLegacy && (
               <details className={`${card} mt-4 px-4 py-3`}>
