@@ -39,7 +39,7 @@ Picture: the core representation from `docs/reference/pictures.md`; "has" = alre
 | iterations | substitute | none |
 | add-subtract-fractions | common denominator, simplify | bar model |
 | multiply-divide-fractions | multiply, divide, simplify | area model |
-| fractions-of-amounts | labels done 2026-12-21 | bar model (to do) |
+| fractions-of-amounts | labels done 2026-12-21 | bar model on Finding Amounts L1–2 done 2026-12-21 |
 | percentages | percentage of, change | bar model / double number line |
 | ratio-sharing | share in a ratio | has bar model |
 | ratio-manipulation, speed-distance-time | scale | has ratio table |

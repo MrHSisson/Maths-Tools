@@ -5,7 +5,8 @@ import {
 } from "../../shared";
 import { applyAbout } from "../../shared";
 import { ABOUT } from "./FractionsOfAmounts.about";
-import { gcd } from "../../shared";
+import { gcd, type BarModelData } from "../../shared";
+import { RowBars } from "../../shared/representations/RowBars";
 
 // ── 1. Types ──────────────────────────────────────────────────────────────────
 
@@ -161,6 +162,29 @@ const L2_CONTEXT_TEMPLATES: Record<string, { templates: string[] }> = {
   pound: { templates: ["{name} spends {frac} of a pound{hint} on a sticker. How many pence does {name} spend?","A pencil costs {frac} of a pound{hint}. How many pence does it cost?"] },
 };
 
+// ── Bar model picture ─────────────────────────────────────────────────────────
+// "Find n/d of an amount": the whole bar is cut into d equal boxes (divide by the denominator), then n of them
+// are shaded (multiply by the numerator). Each step carries the bar as it stands at that point.
+const fractionBar = (amount: number, rn: number, rd: number, k: number, shaded: boolean): BarModelData => ({
+  parts: !shaded ? [{ units: rd, tone: 0 }] : [{ units: rn, tone: 0 }, { units: rd - rn, tone: 5 }],
+  unitLabel: `${k}`,
+  braces: [
+    { from: 0, to: rd, label: `${amount}` },
+    ...(shaded ? [{ from: 0, to: rn, label: `${rn * k}`, below: true }] : []),
+  ],
+});
+const withBar = (step: WorkingStep, bar: BarModelData): WorkingStep => ({ ...step, extra: { bar } });
+/** The two working steps of "find n/d of an amount", each with its bar. */
+const fractionOfAmountSteps = (amount: number, rn: number, rd: number, k: number): WorkingStep[] => {
+  const steps = [withBar(mStep("Divide by the denominator:", [`${amount} \\div ${rd}`, `= ${k}`]), fractionBar(amount, rn, rd, k, false))];
+  if (rn > 1) steps.push(withBar(mStep("Multiply by the numerator:", [`${k} \\times ${rn}`, `= ${rn * k}`]), fractionBar(amount, rn, rd, k, true)));
+  return steps;
+};
+const barStepVisual = (step: WorkingStep): JSX.Element | null => {
+  const bar = (step.extra as { bar?: BarModelData } | undefined)?.bar;
+  return bar ? <RowBars profile="tool" model={bar} /> : null;
+};
+
 // ── 6. Finding Amounts (findFraction) ─────────────────────────────────────────
 
 const genFrac = (level: DifficultyLevel, denomRange: string): AnyQuestion => {
@@ -174,7 +198,7 @@ const genFrac = (level: DifficultyLevel, denomRange: string): AnyQuestion => {
       kind: "worded",
       lines: [`Find ${fracStr(1, d)} of ${amount}`],
       answer: `${k}`, answerLatex: `${k}`,
-      working: [mStep("Divide by the denominator:", [`${amount} \\div ${d}`, `= ${k}`])],
+      working: fractionOfAmountSteps(amount, 1, d, k),
       key: `findFraction-level1-${d}-${amount}`, difficulty: level,
     } as AnyQuestion;
   }
@@ -196,10 +220,7 @@ const genFrac = (level: DifficultyLevel, denomRange: string): AnyQuestion => {
       kind: "worded",
       lines: [`Find ${fracStr(rn, rd)} of ${amount}`],
       answer: `${answerN}`, answerLatex: `${answerN}`,
-      working: [
-        mStep("Divide by the denominator:", [`${amount} \\div ${rd}`, `= ${k}`]),
-        mStep("Multiply by the numerator:", [`${k} \\times ${rn}`, `= ${answerN}`]),
-      ],
+      working: fractionOfAmountSteps(amount, rn, rd, k),
       key: `findFraction-level2-${rn}-${rd}-${amount}`, difficulty: level,
     } as AnyQuestion;
   }
@@ -680,6 +701,8 @@ export default function App() {
     <ToolShell
       config={TOOL_CONFIG}
       generateQuestion={generateQuestion}
+      stepVisualRenderer={barStepVisual}
+      stepVisualKeepsWorking
     />
   );
 }

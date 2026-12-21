@@ -794,10 +794,10 @@
    "shell": "ToolShell",
    "subTools": 3,
    "levels": null,
-   "lines": 687,
+   "lines": 710,
    "depth": false,
    "lessons": false,
-   "workedSplit": false,
+   "workedSplit": true,
    "calibrated": false,
    "scaffold": false,
    "reformat": false,
@@ -807,7 +807,9 @@
    "tests": true,
    "about": true,
    "decks": [],
-   "representations": [],
+   "representations": [
+    "Bar model"
+   ],
    "spec": false
   },
   {
