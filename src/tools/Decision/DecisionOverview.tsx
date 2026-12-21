@@ -1,8 +1,8 @@
 import NetworksGlance from "../../shared/revision/NetworksGlance";
 import { SpecLanding, type SpecChapter, type SpecLink } from "../../shared/components/SpecLanding";
 import { useMemo } from "react";
-import { ALL_TOOLS } from "../../registry";
-import { useDevMode } from "../../devMode";
+import { ALL_TOOLS, STUDIO_PAGE } from "../../registry";
+import { useRestyle } from "../../shared/useRestyle";
 import { FLOW_SCOPES, FLOW_MERGED } from "./flowScopes";
 import { DECISION_CHAPTERS, DECISION_GENERAL_RESOURCES, DECISION_OUT_OF_SPEC, DECISION_CHECK_NOTES, DECISION_PAIRINGS, DECISION_GROUPS, DECISION_EXAM, type SubToolRef } from "./decisionSpec";
 
@@ -13,7 +13,6 @@ import { DECISION_CHAPTERS, DECISION_GENERAL_RESOURCES, DECISION_OUT_OF_SPEC, DE
 
 /** a sub-tool as a link that opens its tool on that sub-tool, with the course and kind of practice that show it */
 /** the tools already moved onto the Studio design: in Developing-tools mode the hub opens these pages instead of the classic ones (the classic routes stay until the cut-over) */
-const STUDIO_PAGE: Record<string, string> = { "lp-formulate": "/studio-formulating", "lp-graphical": "/studio-graphical", "lp-simplex": "/studio-simplex", "lp-exam": "/studio-lab", "game-payoffs": "/studio-game-payoffs", "game-playsafe": "/studio-game-playsafe", "game-dominance": "/studio-game-dominance", "game-mixed": "/studio-game-mixed", "game-lp": "/studio-game-lp", "network-fundamentals": "/studio-network-fundamentals", "network-modelling": "/studio-network-modelling", "minimum-spanning-tree": "/studio-minimum-spanning-tree", "travelling-salesperson": "/studio-travelling-salesperson", "route-inspection": "/studio-route-inspection", "cpa-networks": "/studio-cpa-networks", "cpa-times": "/studio-cpa-times", "cpa-changes": "/studio-cpa-changes", "cpa-charts": "/studio-cpa-charts", "cpa-exam": "/studio-cpa-exam" };
 
 const linkOf = (studio: boolean) => (r0: SubToolRef): SpecLink[] => {
   // on the Studio the AS and A-level versions of a flows topic are one topic: the AS link stands for both
@@ -39,13 +38,13 @@ const buildChapters = (studio: boolean): SpecChapter[] => DECISION_CHAPTERS.map(
   exam: DECISION_EXAM[c.id] ? (l => l[0] ? { text: DECISION_EXAM[c.id].text, link: l[0], links: [...l, ...(DECISION_EXAM[c.id].more ?? []).flatMap(linkOf(studio))] } : undefined)(linkOf(studio)(DECISION_EXAM[c.id].ref)) : undefined,
   tools: toolIds.flatMap(id => {
     const t = ALL_TOOLS.find(x => x.id === id);
-    if (studio && id === "network-flows") return FLOW_SCOPES.map(sc => ({ name: sc.title, path: sc.path, live: false, studio: true }));
+    if (studio && id === "network-flows") return FLOW_SCOPES.map(sc => ({ name: sc.title, path: sc.path, live: t?.enabled !== false, studio: true }));
     return t ? [{ name: t.name, path: studio && STUDIO_PAGE[id] ? STUDIO_PAGE[id] : t.path, live: t.enabled !== false, studio: !!(studio && STUDIO_PAGE[id]) }] : [];
   }),
 }));
 
 export default function DecisionOverview() {
-  const studio = useDevMode();
+  const studio = useRestyle();   // New design: links open the Studio pages
   const chapters = useMemo(() => buildChapters(studio), [studio]);
   return (
     <SpecLanding

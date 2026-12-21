@@ -7,6 +7,7 @@ import { ProjectButton, ProjectCard } from "./ProjectCard";
 import QuestionText from "../decision/QuestionText";
 import WorkingPopup from "./WorkingPopup";
 import PanelStrip from "./PanelStrip";
+import { DesignSwitch } from "../components/DesignSwitch";
 
 // ═════════════════════════════════════════════════════════════════════
 // ExamStudio — a template for an exam-style question, designed on its own (not inside DecisionShell).
@@ -67,6 +68,7 @@ export function StudioMenu({ eyebrow, title, topics, levels, level, onLevel, onS
             </section>
           );
         })}
+        <div className="mt-10 max-w-[12rem]"><DesignSwitch compact /></div>
       </main>
     </div>
   );
@@ -85,6 +87,7 @@ export function MoreMenu({ onShare, onPrint, children }: { onShare?: () => void;
           <span className="fixed inset-0 z-30" onClick={() => setOpen(false)} aria-hidden />
           <span className="absolute right-0 top-9 z-40 flex w-52 flex-col overflow-hidden rounded-xl bg-white py-1 shadow-lg ring-1 ring-slate-200">
             <span className="contents" onClick={() => setOpen(false)}>{children}</span>
+            <span className="mb-1 border-b border-slate-100 px-3 pb-2 pt-1"><DesignSwitch compact /></span>
             {onShare && <button onClick={() => { onShare(); setCopied(true); window.setTimeout(() => { setCopied(false); setOpen(false); }, 900); }} className={item}>{copied ? "Link copied" : "Copy link"}</button>}
             {onPrint && (
               <>

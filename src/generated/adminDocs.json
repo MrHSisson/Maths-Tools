@@ -4296,6 +4296,10 @@
    ],
    "changes": [
     {
+     "date": "2026-12-20",
+     "title": "Classic versions behind the Design switch: Decision and Mechanics, generators, sandboxes, Visualiser, 404"
+    },
+    {
      "date": "2026-11-13",
      "title": "Decision shell: a problem no longer needs a network"
     }
@@ -5339,6 +5343,10 @@
   },
   "visualiser": {
    "changes": [
+    {
+     "date": "2026-12-20",
+     "title": "Classic versions behind the Design switch: Decision and Mechanics, generators, sandboxes, Visualiser, 404"
+    },
     {
      "date": "2026-12-20",
      "title": "404 page and Visualiser restyled"
