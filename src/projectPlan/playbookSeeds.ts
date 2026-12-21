@@ -11,5 +11,6 @@ export const playbookSeeds: Record<string, string[]> = {
   "pictures": [],
   "question-options-selector": [],
   "saved-questions-and-printing": [],
-  "worked-solutions-and-techniques": []
+  "worked-solutions-and-techniques": [],
+  "gcse-target-tools": [],
 };
