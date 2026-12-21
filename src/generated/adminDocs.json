@@ -150,7 +150,7 @@
       ],
       [
        "`src/shared/layoutMode.ts`",
-       "Decides phone, tablet or laptop layout, including the \"View as\" override",
+       "Decides phone, tablet or laptop layout, from the screen",
        "Never read `matchMedia` yourself; use `useLayoutMode()`"
       ],
       [
@@ -456,7 +456,7 @@
    "blocks": [
     {
      "t": "p",
-     "s": "**For:** telling the teacher in plain words what the tool is for. **How it works:** opened from the burger menu (\"About this tool\"); it says what the whole tool is for, then lists each sub-tool with its purpose; a sub-tool opens to show what each of its levels means and what its Question Options do (each one explained in a sentence, such as what 'Extended Range' extends; the same note appears when you hover an option's ⓘ). The level text is the same as in the level (i), which gives the quick version for the tab you are on. It does not explain the modes. It opens by itself the first time a live tool is used on a device (never from a shared link or a lesson step) and then stays out of the way; \"Show tool tips again\" on the landing page menu brings that back. On a phone it is a full-screen sheet. **Where:** every ToolShell and Decision tool, the word games, the Visualiser and the Parallel Lines Explorer (these last ones keep hand-written notes). Each ToolShell tool also has a level (i) beside the level buttons: it says what Level 1, 2 and 3 mean, and tapping a level opens a fuller pop-up with what can be chosen at that level and a button to switch to it."
+     "s": "**For:** telling the teacher in plain words what the tool is for. **How it works:** opened from the burger menu (\"About this tool\"); it says what the whole tool is for, then lists each sub-tool with its purpose; a sub-tool opens to show what each of its levels means and what its Question Options do (each one explained in a sentence, such as what 'Extended Range' extends; the same note appears when you hover an option's ⓘ). The level text is the same as in the level (i), which gives the quick version for the tab you are on. It does not explain the modes. It never opens by itself: the (i) on each topics page and the burger menu item open it. On a phone it is a full-screen sheet. **Where:** every ToolShell and Decision tool, the word games, the Visualiser and the Parallel Lines Explorer (these last ones keep hand-written notes). Each ToolShell tool also has a level (i) beside the level buttons: it says what Level 1, 2 and 3 mean, and tapping a level opens a fuller pop-up with what can be chosen at that level and a button to switch to it."
     }
    ]
   },
@@ -591,16 +591,6 @@
     {
      "t": "p",
      "s": "**For:** learning the key formulas, definitions, what a situation implies, and the common mistakes of a Further Maths topic, and a quick check of what a student remembers. **How it works:** choose a topic (the statements, AS or AS and A2), then one of four decks: **Formulas**, **Definitions**, **Implications** (what a situation tells you: maximum speed implies zero acceleration and zero resultant force) or **Common mistakes**, or a mix. Each deck shows its size and a coloured bar of where the student stands. The card turns over; the student says Not yet or Got it. Every card is in one of three piles (learning, getting there, secure): Not yet sends it back to the first, Got it moves it up, and a secure card comes back after a week. Fronts are always a clear prompt (\"State…\", \"Define…\", \"What does this imply?\"). Formula and definition cards can also be asked back to front, and some cards carry a mechanics diagram. The piles are kept on the student's own device and nowhere else. **Where:** Further Mechanics hub, under Revision; Work, Energy and Power (MC1 to MC7) so far. **Plan:** `specs/flashcards/further-mechanics-mc.md`."
-    }
-   ]
-  },
-  {
-   "title": "View as (Auto · Mobile · Tablet · Desktop)",
-   "level": 3,
-   "blocks": [
-    {
-     "t": "p",
-     "s": "**For:** previewing the phone or tablet layout, or fixing a device that guesses wrong. **How it works:** a landing-page menu setting, stored per device, that every shell obeys. **Where:** landing page burger menu."
     }
    ]
   },
@@ -1638,6 +1628,89 @@
       {
        "t": "p",
        "s": "Use src/tools/FurtherMechanics/mechanicsSpec.ts for the chapter map. Keep unfinished chapters in Developing tools."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gcse-target-tools",
+   "title": "GCSE target tools",
+   "stage": "conceptual",
+   "status": "",
+   "measure": "",
+   "updated": "2026-12-21",
+   "sections": [
+    {
+     "title": "Intention",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "Give the site one tool for every GCSE skill from grade 1 to 9, laid out as provisional cards so we can build towards it slowly."
+      }
+     ]
+    },
+    {
+     "title": "Decisions and rules",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "The end goal is a tool for each skill. Nothing here is on the live site: the cards are provisional, in the Project plan only, with no route and no registry entry.",
+        "The structure follows the MathsLinks skill list (155 skills, codes 1A–8P, I and O unused). Four groups are merged as Maths Genie merges them: 1A+1B, 1C+1D, 3S–3W and 4E+4F. That gives 148 targets.",
+        "Two targets were created by us because their Corbett topics fit no skill and are real gaps: **NEW-A Collecting Data** and **NEW-B Money**. They have no code or grade yet. Binary and Dimensional Analysis were left out as not GCSE Maths.",
+        "The sub-tools are the Corbett Maths topic names, verbatim, each placed under one best-fit tool (478 of 480 topics). They are provisional; a built tool may group them differently.",
+        "Targets are grouped into 77 threads: a run of targets on one idea that climbs through the grades. A thread holds one idea (Pythagoras is on its own, right-angled trigonometry is on its own, the sine and cosine rules are together). Thread boundaries are a first grouping and are to be revisited later.",
+        "Each target is marked Covered, Partial or Gap against our live tools: 32 Covered, 13 Partial, 105 Gap (counts as of 2026-12-21; the cards hold the live picture).",
+        "Our existing tools are paired to targets, not changed. Several span more than one target or thread.",
+        "**No splits for now (Harry, 2026-12-21).** Several of our tools cover more than one thread: Indices (powers and roots, index laws), Percentages (percentages of amounts, percentage change and reverse), Expanding Brackets (expanding, quadratic expressions) and Algebra Tiles (simplifying, expanding). They stay as one collective tool. When the level structure rolls out, a target links to the sub-tools, or the collection of sub-tools, that serve it. Nothing is split to match the target cards."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Workflow",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Open the GCSE target tools group in the site view of the Project plan. Pick a thread, then a target.",
+        "When Harry chooses a target to build, check its status and the tool paired to it.",
+        "Build it as a normal tool from a brief (`docs/reference/building-a-tool.md`), behind `enabled: false`, with the provisional sub-tools as the starting point for its sub-tools.",
+        "When it is built, move its card's state in the plan and re-pair the target to the new tool. Do not delete provisional cards."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "References",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "`src/projectPlan/targetTools.json`",
+        "`src/projectPlan/targetTools.ts`",
+        "`specs/target-tools/`",
+        "`docs/playbooks/building-a-tool.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For agents",
+     "level": 2,
+     "blocks": [
+      {
+       "t": "p",
+       "s": "The provisional cards are generated from `src/projectPlan/targetTools.json` by `src/projectPlan/targetTools.ts` and added through `withCatalogue` (once, when their id is not already in the stored plan). They sit in the site tree as their own group, \"GCSE target tools (provisional)\": section card, thread cards, target cards (`target:<code>`) and provisional sub-tool cards (`target:<code>:<corbett video>`). Targets are plain cards; the state (Covered, Partial, Gap) and the paired tool are in each card's overview. The plan holds up to 3000 nodes (it was 1500; the provisional cards added about 700)."
+      },
+      {
+       "t": "p",
+       "s": "The readable record is in `specs/target-tools/`: threads, targets with every Corbett topic, the Corbett to MathsLinks pairing, and the three-way table with Maths Genie. Matches between a skill and a Corbett topic are either by link (MathsLinks links a file that is on that topic's row) or by name (my judgement); the pairing file says which. Do not add routes, registry entries or tools from these cards without Harry's decision."
       }
      ]
     }
@@ -2701,7 +2774,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Use the shared View as controls. Follow the current sizing rules in CLAUDE.md. Use screenshots for visual judgement when needed."
+       "s": "Check each size with a real viewport (headless Chromium); the layout follows the screen, there is no \"View as\" setting. Follow the current sizing rules in CLAUDE.md. Use screenshots for visual judgement when needed."
       },
       {
        "t": "ul",
@@ -4593,6 +4666,10 @@
    ],
    "changes": [
     {
+     "date": "2026-12-20",
+     "title": "Classic versions behind the Design switch: Decision and Mechanics, generators, sandboxes, Visualiser, 404"
+    },
+    {
      "date": "2026-11-13",
      "title": "Decision shell: a problem no longer needs a network"
     }
@@ -5636,6 +5713,14 @@
   },
   "visualiser": {
    "changes": [
+    {
+     "date": "2026-12-20",
+     "title": "Classic versions behind the Design switch: Decision and Mechanics, generators, sandboxes, Visualiser, 404"
+    },
+    {
+     "date": "2026-12-20",
+     "title": "404 page and Visualiser restyled"
+    },
     {
      "date": "2026-12-19",
      "title": "Visualiser and worksheet library"

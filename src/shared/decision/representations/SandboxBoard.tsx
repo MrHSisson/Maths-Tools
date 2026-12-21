@@ -51,7 +51,7 @@ export default function SandboxBoard({ problem, step, steps, idx = -1, onStep, r
   const [grid, setGrid] = useState(true);
   const hasMatrix = !isFlow && (problem.matrixMode === "question" || (problem.matrixMode === "working" && !!step));
   const [matrix, setMatrix] = useState(hasMatrix && problem.matrixMode === "question");
-  const narrow = useLayoutMode().phone;   // honours the landing page's "view as" setting
+  const narrow = useLayoutMode().phone;
   // a different drawing (the standalone page loading another graph, a new question) starts from its own layout; a changed weight does not move anything
   const drawingKey = original.map((n) => `${n.id}:${n.x},${n.y}`).join("|");
   useEffect(() => { setPos({}); }, [drawingKey]);

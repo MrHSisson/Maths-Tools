@@ -54,7 +54,7 @@
 @media(max-width:700px){.rep .rep-row button,.rep .rep-actions button,.rep aside select{min-height:40px}.rep-save{min-width:0}}
 
 /* Keep library styling separate from the embedded picker. */
-.rep-library {min-height:100vh;background:#fafaf9}
+.rep-library {min-height:100vh;background:#f8f9fb}
 .rep-library .rep {max-width:1152px;padding:40px 16px 80px;color:#0f172a}
 .rep-library .rep>header label {width:min(100%,320px);flex-wrap:nowrap;color:#64748b;height:44px;padding:0 12px;border-color:#e2e8f0;border-radius:12px}
 .rep-library .rep>header input {width:auto;flex:1;color:#0f172a}

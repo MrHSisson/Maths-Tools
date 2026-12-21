@@ -4,6 +4,7 @@ import { DECISION_CHAPTERS, DECISION_EXAM, DECISION_GROUPS, DECISION_PAIRINGS } 
 import { CHAPTERS as MECHANICS_CHAPTERS, MECHANICS_EXAM, MECHANICS_GROUPS, MECHANICS_PAIRINGS, MECHANICS_TOOLS } from "../tools/FurtherMechanics/mechanicsSpec";
 import docs from "../generated/adminDocs.json";
 import { playbookSeeds } from "./playbookSeeds";
+import { TARGET_SECTION_ID, TARGET_SUBJECT, targetToolNodes } from "./targetTools";
 import { makeNode, type PlanNode, type PlanTree, type ProjectPlan } from "../../api/_projectPlan";
 
 const hubs = new Set([...course.map(h => h.id), ...CATEGORIES.flatMap(category => category.tools.flatMap(tool => tool.hub ? [tool.hub] : []))]);
@@ -271,7 +272,9 @@ function rollLegacyPathways(nodes: PlanNode[]): PlanNode[] {
   return [...moved, ...extras];
 }
 
-const siteIds = new Set(catalogueNodes.map(node => node.id));
+// The provisional GCSE target tools (src/projectPlan/targetTools.ts) are a group of the site tree of their own; none of them is a registry tool or on the live site.
+subjectByRoot.set(TARGET_SECTION_ID, TARGET_SUBJECT);
+const siteIds = new Set([...catalogueNodes.map(node => node.id), TARGET_SECTION_ID]);
 
 export type VisiblePlanTree = Exclude<PlanTree, "resources">;
 
@@ -288,6 +291,7 @@ const initialNodes = [
   ...chapterNodes,
   ...deliverableNodes,
   ...deviceNodes,
+  ...targetToolNodes,
   makeNode("mechanics-exam-questions", "further-mechanics", "Exam-style questions", "branch", "Build linked question parts from past-paper examples."),
   makeNode("mechanics-print-check", "further-mechanics", "Print a sample worksheet from the live tools", "task"),
 ];

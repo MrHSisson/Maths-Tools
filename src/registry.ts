@@ -32,7 +32,12 @@ interface ToolMeta {
   /** The id of a hub page this tool is opened from (Decision Maths' spec-code page). The landing page leaves the tool's own card out and shows the hub's;
    *  the tool is still found by the search box, and its route is unchanged. */
   hub?: string;
+  /** The page `load` opens. Under the device's Design setting (`src/shared/designMode.ts`) a tool can have a second page:
+   *  `newLoad` opens in place of `load` when Design is New (`load` is then the Classic page), and `classicLoad` opens in place of `load` when Design is Classic
+   *  (`load` is then the new page). A tool with neither has one page for both. */
   load: () => Promise<{ default: ComponentType }>;
+  newLoad?: () => Promise<{ default: ComponentType }>;
+  classicLoad?: () => Promise<{ default: ComponentType }>;
 }
 
 interface CategoryMeta {
@@ -47,11 +52,12 @@ interface CategoryMeta {
 export const CATEGORIES: CategoryMeta[] = [
   {
     name: 'Generators',
+    hideOnMobile: true,
     tools: [
-      { id: 'times-tables', path: '/times-tables', aliases: ['/timestables'], name: 'Times Tables', description: 'Generate PDFs designed to test and improve TimesTable fluency', load: () => import('./tools/Generators/TimesTablesGenerator') },
-      { id: 'negative-operations', path: '/negative-operations', name: 'Negative Operations', description: 'Generate PDFs designed to test and improve operations with negative numbers', load: () => import('./tools/Generators/NegativeOperationsGenerator') },
-      { id: 'multiplication-methods', path: '/multiplication-methods', name: 'Multiplication Methods', description: 'Generate PDFs designed to test and improve use of multiplication methods', load: () => import('./tools/Generators/MultiplicationGenerator') },
-      { id: 'functional-skills', path: '/functional-skills', name: 'Functional Skills', description: 'Generate PDFs designed to test functional skills such as number bonds, addition, subtraction and more', load: () => import('./tools/Generators/FunctionalSkillsGenerator') },
+      { id: 'times-tables', path: '/times-tables', aliases: ['/timestables'], name: 'Times Tables', description: 'Generate PDFs designed to test and improve TimesTable fluency', load: () => import('./tools/Generators/TimesTablesGenerator'), classicLoad: () => import('./classic/TimesTablesGenerator') },
+      { id: 'negative-operations', path: '/negative-operations', name: 'Negative Operations', description: 'Generate PDFs designed to test and improve operations with negative numbers', load: () => import('./tools/Generators/NegativeOperationsGenerator'), classicLoad: () => import('./classic/NegativeOperationsGenerator') },
+      { id: 'multiplication-methods', path: '/multiplication-methods', name: 'Multiplication Methods', description: 'Generate PDFs designed to test and improve use of multiplication methods', load: () => import('./tools/Generators/MultiplicationGenerator'), classicLoad: () => import('./classic/MultiplicationGenerator') },
+      { id: 'functional-skills', path: '/functional-skills', name: 'Functional Skills', description: 'Generate PDFs designed to test functional skills such as number bonds, addition, subtraction and more', load: () => import('./tools/Generators/FunctionalSkillsGenerator'), classicLoad: () => import('./classic/FunctionalSkillsGenerator') },
     ],
   },
   {
@@ -265,6 +271,22 @@ export const CATEGORIES: CategoryMeta[] = [
 ];
 
 export const ALL_TOOLS: ToolMeta[] = CATEGORIES.flatMap((c) => c.tools);
+
+/** Decision and Mechanics tools that have a Studio page: the tool's id and the Studio page's path. The Studio page is the New design of the tool (see `newLoad`). */
+export const STUDIO_PAGE: Record<string, string> = { "lp-formulate": "/studio-formulating", "lp-graphical": "/studio-graphical", "lp-simplex": "/studio-simplex", "lp-exam": "/studio-lab", "game-payoffs": "/studio-game-payoffs", "game-playsafe": "/studio-game-playsafe", "game-dominance": "/studio-game-dominance", "game-mixed": "/studio-game-mixed", "game-lp": "/studio-game-lp", "network-fundamentals": "/studio-network-fundamentals", "network-modelling": "/studio-network-modelling", "minimum-spanning-tree": "/studio-minimum-spanning-tree", "travelling-salesperson": "/studio-travelling-salesperson", "route-inspection": "/studio-route-inspection", "cpa-networks": "/studio-cpa-networks", "cpa-times": "/studio-cpa-times", "cpa-changes": "/studio-cpa-changes", "cpa-charts": "/studio-cpa-charts", "cpa-exam": "/studio-cpa-exam", "work-done": "/studio-work-done", energy: "/studio-energy", power: "/studio-power", "elastic-strings": "/studio-elastic", "dimensional-analysis": "/studio-dimensional-analysis" };
+
+/** The Studio page of each tool as its original route opens it when Design is New. Network Flows is the one tool split across several Studio pages: the first sends the visitor on to the right one. */
+const NEW_PAGE: Record<string, string> = { ...STUDIO_PAGE, "network-flows": "/studio-network-flows" };
+for (const [id, studio] of Object.entries(NEW_PAGE)) {
+  const tool = ALL_TOOLS.find((t) => t.id === id), page = ALL_TOOLS.find((t) => t.path === studio);
+  if (tool && page) tool.newLoad = page.load;
+}
+
+/** A Studio page's path, and the route of the tool it is the New design of (a link to the page opens the Classic one when the switch is turned to Classic). */
+export const CLASSIC_ROUTE: Record<string, string> = {
+  ...Object.fromEntries(Object.entries(NEW_PAGE).map(([id, studio]) => [studio, ALL_TOOLS.find((t) => t.id === id)?.path ?? ""])),
+  ...Object.fromEntries(["/studio-flows", "/studio-flow-cuts", "/studio-flow-max", "/studio-flow-augment", "/studio-flow-refine", "/studio-flow-exam"].map((p) => [p, "/network-flows"])),
+};
 
 /** Routes that are not tools: the old dashboard address (it opens the Project plan) and the technique previews. Never on the landing page; reachable by address. */
 export const PAGES: ToolMeta[] = [

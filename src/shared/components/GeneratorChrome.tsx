@@ -128,7 +128,7 @@ function GeneratorError({ children }: { children: React.ReactNode }) {
 
 /**
  * The working layout for a PDF generator: the worksheet is the page, the options sit beside it.
- * A sticky options panel on the left, the live worksheet on the right with Shuffle and Download in
+ * An options panel on the left (it does not scroll on its own: the page does), the live worksheet on the right with Shuffle and Download in
  * its toolbar. Desktop and sideways tablet only: the generators are not offered on a phone. The
  * caller keeps the preview current as options change.
  */
@@ -166,7 +166,7 @@ export function GeneratorWorkspace({ title, subtitle, menu, controls, previewLab
           {menu}
         </div>
         <div className="grid grid-cols-[19rem_minmax(0,1fr)] items-start gap-6">
-          <aside className="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto rounded-2xl border border-slate-300 bg-white p-5 shadow-card">{controls}</aside>
+          <aside className="rounded-2xl border border-slate-300 bg-white p-5 shadow-card">{controls}</aside>
           <main>
             <div className="mb-3 flex items-center gap-3">
               <span className="mr-auto text-xs font-semibold uppercase tracking-wider text-slate-400">{previewLabel}</span>

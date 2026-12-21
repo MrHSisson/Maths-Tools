@@ -5,18 +5,26 @@ import { ToolErrorBoundary } from './components/ToolErrorBoundary';
 import { useDevMode } from './devMode';
 import ProjectWorkspace from './projectPlan/ProjectWorkspace';
 import { ALL_TOOLS, PAGES } from './registry';
-import { setLivePaths } from './shared/about';
 import { InkOverlay } from './shared/components/InkOverlay';
 import { usePhoneDevice, useLayoutMode, useTabletViewport } from './shared/layoutMode';
 import { cpaRedirect } from './shared/decision/cpaHomes';
+import { PAGE_BG } from './shared/colors';
+import { useDesign } from './shared/designMode';
 
 // Routes are generated from the registry. Each tool is lazy-loaded so it
 // builds as its own chunk — the landing page stays small and a tool's code
 // only downloads when it is opened.
 const KnowledgeReader = lazy(() => import("./knowledge/KnowledgeReader"));
+// A tool with a second page (`newLoad` / `classicLoad`, see the registry) opens whichever the device's Design setting picks.
+function designed(tool: (typeof ALL_TOOLS)[number]) {
+  const Main = lazy(tool.load);
+  if (!tool.newLoad && !tool.classicLoad) return Main;
+  const New = tool.newLoad ? lazy(tool.newLoad) : Main, Classic = tool.classicLoad ? lazy(tool.classicLoad) : Main;
+  return function Designed() { return useDesign() === 'new' ? <New /> : <Classic />; };
+}
 const TOOL_ROUTES = [...ALL_TOOLS, ...PAGES].map((tool) => ({
   path: tool.path,
-  Component: lazy(tool.load),
+  Component: designed(tool),
 }));
 
 const Representations = lazy(() => import("./representations/Gallery"));
@@ -33,14 +41,15 @@ function LoadingFallback() {
 }
 
 function NotFound() {
+  const classic = useDesign() === 'classic';
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 px-6">
-      <div className="bg-white rounded-xl border border-slate-200 shadow-md p-8 max-w-lg text-center">
-        <h1 className="text-xl font-bold text-slate-800 mb-2">Page not found</h1>
-        <p className="text-slate-500 text-sm mb-6">There's no tool at this address.</p>
+    <div className={`min-h-screen flex items-center justify-center px-6 ${classic ? 'bg-slate-50' : ''}`} style={classic ? undefined : { backgroundColor: PAGE_BG }}>
+      <div className={classic ? 'bg-white rounded-xl border border-slate-200 shadow-md p-8 max-w-lg text-center' : 'bg-white rounded-2xl border border-slate-300 shadow-card p-8 max-w-lg text-center'}>
+        <h1 className={classic ? 'text-xl font-bold text-slate-800 mb-2' : 'text-xl font-semibold text-slate-900 mb-2'}>Page not found</h1>
+        <p className={classic ? 'text-slate-500 text-sm mb-6' : 'text-slate-600 text-sm mb-6'}>There's no tool at this address.</p>
         <button
           onClick={() => { window.location.href = '/'; }}
-          className="px-5 py-2.5 rounded-lg bg-blue-900 text-white font-semibold text-sm hover:bg-blue-800 transition-colors"
+          className={classic ? 'px-5 py-2.5 rounded-lg bg-blue-900 text-white font-semibold text-sm hover:bg-blue-800 transition-colors' : 'inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors'}
         >
           Back to home
         </button>
@@ -52,7 +61,6 @@ function NotFound() {
 // The ink overlay (write anywhere on a tool page) is live on every tool page — not the landing page, and not the two
 // sandboxes (they have their own board and hotbar). It is keyed by route so ink never carries from one tool to another.
 const NO_INK = new Set(['/', '/algebra-tiles', '/negative-counters', '/admin', '/printables', '/visualiser']);
-setLivePaths(ALL_TOOLS.filter((t) => t.enabled !== false).map((t) => t.path));   // only live tools open "About this tool" by themselves
 const TOOL_PATHS = new Set([...ALL_TOOLS, ...PAGES].map((t) => t.path));
 function InkLayer() {
   const { pathname, search } = useLocation();

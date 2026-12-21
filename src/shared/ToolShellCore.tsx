@@ -1,5 +1,6 @@
 import { Suspense, lazy, useState, useEffect, useRef, useMemo, type ReactNode } from "react";
 import { useDevMode } from "../devMode";
+import { useRestyle } from "./useRestyle";
 import { RefreshCw, Eye, Home, Menu, X, ChevronLeft, MoreHorizontal, ListOrdered, Info } from "lucide-react";
 import { homeTarget } from "./homeTarget";
 import type { DifficultyLevel, AnyQuestion, WorkingStep, ToolConfig, InfoSection, PrintMode, QOSnapshot, ToolShellDefaults } from "./types";
@@ -19,7 +20,6 @@ import {
   
 } from "./components/QOPopovers";
 import { InfoModal } from "./components/InfoModal";
-import { shouldAutoOpenAbout, markAboutSeen } from "./about";
 import { MenuDropdown } from "./components/MenuDropdown";
 import { decksForPath } from "../decks/store";
 import { useSyncedDecks } from "../decks/useSyncedDecks";
@@ -187,7 +187,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const [mode, setMode] = useState<"whiteboard" | "single" | "worksheet" | "depth">(urlInit.mode);
   // Lessons and the skill drill-downs are not live: they sit behind Developing-tools mode, like a tool that is not live.
   const devMode = useDevMode();
-  const restyle = devMode;   // the ToolShell restyle (and its own phone layout) is on while Developing-tools mode is on
+  const restyle = useRestyle();   // the ToolShell restyle (and its own phone layout) is on while the device's Design setting is New
   useEffect(() => {
     if (!restyle) return;
     document.documentElement.classList.add("restyle");
@@ -372,14 +372,6 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   useSyncedDecks(devMode && isMenuOpen);   // decks are not bundled: the menu asks the shared copy when it opens, and re-renders with the result
   const [isInfoOpen, setIsInfoOpen] = useState(false);
   const [aboutAt, setAboutAt] = useState<string | undefined>(undefined);   // restyle, phone: a sub-tool tile opens About straight on that sub-tool
-  // "About this tool" opens by itself the first time a live tool is opened on this device from a plain address (never from a shared link,
-  // a lesson step or a set-up worksheet), then stays out of the way. The address is read at arrival, before the shell writes its own state to it.
-  const narrowRef = useRef(false);   // restyle: the phone's sub-tool menu says what the tool is for, so About does not also pop up there (set where isNarrow is known)
-  const arrivalSearch = useRef(typeof window === "undefined" ? "" : window.location.search);
-  useEffect(() => {
-    const path = window.location.pathname;
-    if (shouldAutoOpenAbout(path, arrivalSearch.current) && !(restyle && Object.keys(config.tools).length > 1 && (narrowRef.current || !/[?&](mode|tool|level)=/.test(arrivalSearch.current)))) { markAboutSeen(path); setIsInfoOpen(true); }
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- deliberate: About opens once, on arrival, so the mode and tool count are read as they were then
   const infoModal = isInfoOpen ? <InfoModal infoSections={infoSections ?? []} title={config.pageTitle} config={config} current={currentTool} openAt={aboutAt} onClose={() => { setIsInfoOpen(false); setAboutAt(undefined); }} /> : null;
   const [lessonsOpen, setLessonsOpen] = useState(false);
   const phoneDevice = usePhoneDevice();   // a phone only previews decks: no sending questions into one
@@ -397,7 +389,6 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const layout = useLayoutMode();
   const isPhone = layout.phone;
   const isNarrow = !layout.laptop;
-  narrowRef.current = isNarrow;
   // Whiteboard has no narrow layout — coerce a stale mode=whiteboard
   // link (or a desktop session shrunk mid-Whiteboard) back to Worked Example.
   useEffect(() => { if (isPhone && (mode === "whiteboard")) setMode("single"); }, [isPhone, mode]);

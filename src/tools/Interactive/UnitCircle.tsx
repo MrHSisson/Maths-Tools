@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef, useCallback, useMemo, type ReactNode, type CSSProperties } from "react";
 import { Home, Menu, X, Play, Pause, SkipBack, SkipForward, RotateCcw, ChevronDown, Eye, EyeOff } from "lucide-react";
 import { InfoModal, type InfoSection } from "../../shared";
-import { shouldAutoOpenAbout, markAboutSeen } from "../../shared/about";
 import { useLayoutMode } from "../../shared/layoutMode";
 import { PAGE_BG } from "../../shared/colors";
 import { printPrintable, trigGraphSheet } from "../../shared/printables";
@@ -203,11 +202,6 @@ export default function UnitCircle() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
-  const arrivalSearch = useRef(typeof window === "undefined" ? "" : window.location.search);
-  useEffect(() => {   // "About this tool" opens once per device, the first time, from a plain address only
-    const path = window.location.pathname;
-    if (shouldAutoOpenAbout(path, arrivalSearch.current)) { markAboutSeen(path); setInfoOpen(true); }
-  }, []);
 
   const [angle, setAngle] = useState(30);
   const [playing, setPlaying] = useState(false);

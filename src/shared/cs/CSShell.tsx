@@ -14,7 +14,6 @@
 import { useState, useEffect, useRef } from "react";
 import { PAGE_BG } from "../colors";
 import { InfoModal } from "../components/InfoModal";
-import { shouldAutoOpenAbout, markAboutSeen } from "../about";
 import {
   Home, Menu, X,
   BookOpen, Layers, CheckSquare, PenLine, FileText, Info, GraduationCap,
@@ -111,11 +110,6 @@ export const CSShell = ({ topic }: { topic: CSTopic }) => {
   const [showBeyond, setShowBeyond] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
-  const arrivalSearch = useRef(typeof window === "undefined" ? "" : window.location.search);
-  useEffect(() => {   // "About this tool" opens once per live topic per device, from a plain address only
-    const path = window.location.pathname;
-    if (shouldAutoOpenAbout(path, arrivalSearch.current)) { markAboutSeen(path); setInfoOpen(true); }
-  }, []);
   const [tip, setTip] = useState<CSTooltip | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 

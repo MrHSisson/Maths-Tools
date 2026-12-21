@@ -37,7 +37,7 @@ function SignIn() {
     setError(await unlockDevMode(password) ?? "");
   }}>
     <h1>Knowledge Base</h1>
-    <label>Developing tools password<input name="password" type="password" autoComplete="current-password" required /></label>
+    <label>Admin password<input name="password" type="password" autoComplete="current-password" required /></label>
     <button>Open reader</button>
     {error && <p role="alert">{error}</p>}
   </form>;

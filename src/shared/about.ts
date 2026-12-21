@@ -140,28 +140,3 @@ export function applyAbout(config: ToolConfig, about: ToolAbout): ToolConfig {
   if (unknown.length) throw new Error(`about copy names options that do not exist: ${unknown.join(", ")}`);
   return config;
 }
-
-// ── first visit: open the panel once per tool per device ─────────────────────────────────────────────────────────────────
-const SEEN_KEY = "mt-about-seen";
-let livePaths: Set<string> | null = null;
-/** Called once by App with the routes of the live tools: only they open the panel by themselves. */
-export const setLivePaths = (paths: string[]): void => { livePaths = new Set(paths); };
-
-const readSeen = (): string[] | null => {
-  try { const v = JSON.parse(window.localStorage.getItem(SEEN_KEY) ?? "[]"); return Array.isArray(v) ? v : []; } catch { return null; }
-};
-/** Storage can be blocked (private window): then nothing is remembered, so we never auto-open. */
-const writeSeen = (list: string[]): boolean => {
-  try { window.localStorage.setItem(SEEN_KEY, JSON.stringify(list)); return true; } catch { return false; }
-};
-export const markAboutSeen = (path: string): void => { const l = readSeen(); if (l && !l.includes(path)) writeSeen([...l, path]); };
-export const resetAboutSeen = (): void => { try { window.localStorage.removeItem(SEEN_KEY); } catch { /* nothing stored */ } };
-
-/** True the first time a live tool is opened on this device from a plain address (no shared link, lesson step or set-up worksheet). */
-export function shouldAutoOpenAbout(path: string, search: string): boolean {
-  if (!livePaths || !livePaths.has(path)) return false;
-  if (search.replace(/^\?/, "") !== "") return false;
-  const seen = readSeen();
-  if (!seen || seen.includes(path)) return false;
-  return writeSeen([...seen]);   // proves storage works before we promise to remember
-}

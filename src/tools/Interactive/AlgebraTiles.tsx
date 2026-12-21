@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { DrawHotbar, PEN_COLORS, eraseNear, strokePath, type Stroke } from "../../shared";
 import { SandboxHeader, DesktopOnly } from "../../shared/components/SandboxChrome";
+import { DesignSwitch } from "../../shared/components/DesignSwitch";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -1957,6 +1958,7 @@ function BurgerMenu({ scale, setScale, showBuilder, setShowBuilder, showExprBar,
   return (
     <div ref={ref} className="absolute right-0 mt-2 bg-white rounded-xl shadow-lift border border-gray-200 z-50 overflow-hidden" style={{ minWidth: 220 }}>
       <div className="py-1">
+        <div className="px-4 py-2.5 border-b border-gray-100"><DesignSwitch compact /></div>
         {/* Zoom */}
         <div className="px-4 py-2.5 flex items-center justify-between">
           <span className="text-sm font-semibold text-gray-700">Zoom</span>

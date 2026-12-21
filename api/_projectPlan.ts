@@ -125,7 +125,7 @@ export function isProjectPlan(value: unknown): value is ProjectPlan {
   if (!value || typeof value !== "object") return false;
   const plan = value as ProjectPlan;
   if (!Number.isSafeInteger(plan.revision) || plan.revision < 0 || !Array.isArray(plan.nodes)
-    || plan.nodes.length > 1500 || !plan.nodes.every(isNode)) return false;
+    || plan.nodes.length > 3000 || !plan.nodes.every(isNode)) return false;
   const ids = new Set(plan.nodes.map(node => node.id));
   if (ids.size !== plan.nodes.length) return false;
   const cards = new Set(plan.nodes.filter(n => n.kind === "branch").map(n => n.id));

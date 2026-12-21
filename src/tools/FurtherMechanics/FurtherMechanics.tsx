@@ -1,7 +1,7 @@
 import { SpecLanding, type SpecChapter, type SpecLink } from "../../shared/components/SpecLanding";
-import { ALL_TOOLS } from "../../registry";
+import { ALL_TOOLS, STUDIO_PAGE } from "../../registry";
 import { useMemo } from "react";
-import { useDevMode } from "../../devMode";
+import { useRestyle } from "../../shared/useRestyle";
 import { CHAPTERS, GENERAL_RESOURCES, CHECK_NOTES, MECHANICS_TOOLS, MECHANICS_PAIRINGS, MECHANICS_PLANNED, MECHANICS_GROUPS, MECHANICS_EXAM, type MechSubRef } from "./mechanicsSpec";
 
 // Further Mechanics: the landing page for the AQA 7367 mechanics option (MA–ME). The look and behaviour are the shared
@@ -10,7 +10,6 @@ import { CHAPTERS, GENERAL_RESOURCES, CHECK_NOTES, MECHANICS_TOOLS, MECHANICS_PA
 // material (legacy papers, notes, tools still in development) stays in Developing-tools mode.
 
 /** the tools already moved onto the Studio design: in Developing-tools mode the hub opens these pages instead of the classic ones (the classic routes stay until the cut-over) */
-const STUDIO_PAGE: Record<string, string> = { "work-done": "/studio-work-done", energy: "/studio-energy", power: "/studio-power", "elastic-strings": "/studio-elastic", "dimensional-analysis": "/studio-dimensional-analysis" };
 
 /** a sub-tool as a link that opens its tool on that sub-tool (and kind of practice, for a tool that has the switch) */
 const linkOf = (studio: boolean) => (r: MechSubRef): SpecLink[] => {
@@ -47,7 +46,7 @@ const buildChapters = (studio: boolean): SpecChapter[] => CHAPTERS.map((c) => ({
 
 
 export default function FurtherMechanics() {
-  const studio = useDevMode();
+  const studio = useRestyle();   // New design: links open the Studio pages
   const chapters = useMemo(() => buildChapters(studio), [studio]);
   return (
     <SpecLanding
