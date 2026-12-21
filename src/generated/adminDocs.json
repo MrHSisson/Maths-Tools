@@ -2735,7 +2735,6 @@
        "t": "ul",
        "items": [
         "`docs/design/TECHNIQUES_GUIDE.md`",
-        "`src/shared/techniques/` (old builders, being retired)",
         "`docs/playbooks/pictures.md`",
         "`docs/reference/toolshell.md`"
        ]
@@ -2748,7 +2747,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Follow `docs/design/TECHNIQUES_GUIDE.md` for working wording. The old shared builders in `src/shared/techniques/` are being retired tool by tool."
+       "s": "Follow `docs/design/TECHNIQUES_GUIDE.md` for working wording. The old shared builders are gone; each tool writes its own working to the guide."
       }
      ]
     },
@@ -2770,8 +2769,8 @@
        "rows": [
         [
          "solving-linear-equations",
-         "linear equation (now: Reduce x's / Isolate constant / Divide)",
-         "algebra tiles or balance"
+         "**working done 2026-12-21**",
+         "algebra tiles or balance (to do)"
         ],
         [
          "simultaneous-equations-elimination / -substitution",
@@ -2780,13 +2779,13 @@
         ],
         [
          "expanding-brackets",
-         "expand, double brackets (now one FOIL diagram + Answer)",
-         "area model (grid)"
+         "labels done 2026-12-21; has FOIL and grid diagrams",
+         "none more"
         ],
         [
          "completing-the-square",
-         "complete the square",
-         "area model"
+         "**working done 2026-12-21**",
+         "area model (to do)"
         ],
         [
          "collecting-like-terms",
@@ -2820,8 +2819,8 @@
         ],
         [
          "fractions-of-amounts",
-         "fraction of an amount",
-         "bar model"
+         "labels done 2026-12-21",
+         "bar model (to do)"
         ],
         [
          "percentages",

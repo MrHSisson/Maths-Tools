@@ -2,12 +2,7 @@
 // SURDS — five interlocking skills: simplify, add/subtract, multiply/divide,
 // expand brackets, rationalise the denominator.
 //
-// The working-step engine — pure computation (src/shared/surds.ts) and the
-// four grain-aware WorkingStep builders (src/shared/techniques/index.ts:
-// simplifySurdSteps, collectLikeSurdsSteps, expandSurdBracketsSteps,
-// rationaliseDenominatorSteps) — was promoted out of this tool into the
-// shared techniques library; this file now pulls it back through
-// "../../shared" like any other tool would, rather than owning it locally.
+// The working-step builders live in ./surdWorking.ts; pure maths is in src/shared/surds.ts.
 // ═══════════════════════════════════════════════════════════════════════════════
 
 import { withoutRepeatedAnswer,
@@ -18,7 +13,6 @@ import { withoutRepeatedAnswer,
   type ToolMultiSelect,
   type SurdTerm,
   type WorkingStep,
-  type Grain,
   randInt, pick, step, mStep, pickActive, bandFromTable, largestNumber,
   simplifySurd,
   collectLikeSurds,
@@ -32,12 +26,9 @@ import { withoutRepeatedAnswer,
   bracketedLatex,
   rawFractionToLatex,
   fractionToLatex,
-  simplifySurdSteps,
-  collectLikeSurdsSteps,
-  expandSurdBracketsSteps,
-  rationaliseDenominatorSteps,
 } from "../../shared";
 import { applyAbout } from "../../shared";
+import { simplifySurdSteps, collectLikeSurdsSteps, expandSurdBracketsSteps, rationaliseDenominatorSteps, type Grain } from "./surdWorking";
 import { ABOUT } from "./Surds.about";
 import { BANDS } from "./Surds.calibration";
 import { gcd } from "../../shared";

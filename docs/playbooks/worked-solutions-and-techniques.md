@@ -18,12 +18,11 @@ Show a worked example one meaningful step at a time, with a diagram where it hel
 
 ## References
 - `docs/design/TECHNIQUES_GUIDE.md`
-- `src/shared/techniques/` (old builders, being retired)
 - `docs/playbooks/pictures.md`
 - `docs/reference/toolshell.md`
 
 ## For agents
-Follow `docs/design/TECHNIQUES_GUIDE.md` for working wording. The old shared builders in `src/shared/techniques/` are being retired tool by tool.
+Follow `docs/design/TECHNIQUES_GUIDE.md` for working wording. The old shared builders are gone; each tool writes its own working to the guide.
 
 ## Rollout (working and picture, one tool at a time)
 Picture: the core representation from `docs/reference/pictures.md`; "has" = already there. Order: tools whose moves are most inconsistent first.

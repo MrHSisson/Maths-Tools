@@ -56,6 +56,11 @@ Notes: New `docs/design/TECHNIQUES_GUIDE.md`: one table of how each move (factor
 Agent: Claude Code
 Notes: On the laptop layout a tool with only one sub-tool now opens on the Topics page too (one card, with its (i)), and has the same "‹ Topics" way back as tools with several. Links that name a mode, tool or level still go straight in. The phone start screens are unchanged.
 
+## 2026-12-21 — Shared technique builders retired
+
+Agent: Claude Code
+Notes: NonLinearSimEq, AnglesInTriangles and Surds now write their own working to the Techniques guide (nonLinearWorking.ts, a local solve helper, surdWorking.ts). `src/shared/techniques/` is deleted. NonLinearSimEq always uses the new chain (no dev-mode gate).
+
 ## 2026-12-21 — "View as" removed from the landing menu
 
 The landing page menu no longer has **View as** (Auto | Mobile | Desktop): the layout always follows the screen. The override in `src/shared/layoutMode.ts` is now always automatic, so a device that had saved a Mobile or Desktop choice goes back to automatic instead of being stuck with it. To check the other size, use a real viewport (headless browser or the browser's device mode). `CLAUDE.md`, `docs/FEATURES.md`, `docs/playbooks/viewports.md` and `docs/HOW_A_TOOL_IS_BUILT.md` are updated.

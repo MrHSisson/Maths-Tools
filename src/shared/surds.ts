@@ -2,8 +2,8 @@ import { gcd } from "./math.ts";
 // ═══════════════════════════════════════════════════════════════════════════════
 // SURDS — pure computation.
 //
-// Promoted from the Surds tool (src/tools/Number/Surds.tsx) once its
-// surd-manipulation techniques were shared into src/shared/techniques/index.ts —
+// Promoted from the Surds tool (src/tools/Number/Surds.tsx); its working steps now
+// live in src/tools/Number/surdWorking.ts —
 // this is the pure-maths layer those techniques (and the Surds tool's own
 // generators) are built on. Every quantity ever displayed (a question, its
 // answer, a mid-working intermediate) is derived from these functions — never

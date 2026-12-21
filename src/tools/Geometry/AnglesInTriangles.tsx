@@ -2,8 +2,8 @@ import {TriangleDiagram} from "../../shared/geometry/TriangleDiagram";
 import {placeTriangle,interiorAngleDeg,labelPos,type Pt,type AngleLabel,type AngleDrawing} from "../../shared/geometry/angles";
 import {
   ToolShell, handleDiagramPrint,
-  type ToolConfig, type DifficultyLevel, type AnyQuestion, type WorkingStep, type Grain,
-  mStep, tStep, solveLinearEquationSteps,
+  type ToolConfig, type DifficultyLevel, type AnyQuestion, type WorkingStep,
+  mStep, tStep,
   withDiagramSteps, diagramStepVisual, diagramSplitQuestion,
   extras,
 } from "../../shared";
@@ -73,10 +73,14 @@ function rnd(a: number, b: number) { return Math.floor(Math.random() * (b - a + 
 // with the angles it is about (`focus`, indices into `angles`) and an optional `id` other things can point at
 // (a derived angle appears at the entry that finds it). `expandWorking` turns entries into WorkingSteps.
 const DEG = "^\\circ";
-/** How much of each solving move to show. The techniques engine decides what "full" means ("Subtract 74° from both
- *  sides", "Divide both sides by 2"); a runtime detailed-working toggle can drive this later. */
-const GRAIN: Grain = "full";
-const solve = (a: number, b: number, c: number, v = "x"): WorkingStep[] => solveLinearEquationSteps(a, b, c, v, GRAIN, DEG);
+/** Solve a·v + b = c in degrees: subtract / add on both sides, then divide both sides (the Techniques guide's linear equation). */
+const solve = (a: number, b: number, c: number, v = "x"): WorkingStep[] => {
+  const rhs = c - b, co = a === 1 ? "" : a === -1 ? "-" : `${a}`;
+  const steps: WorkingStep[] = [];
+  if (b !== 0) steps.push(mStep(b < 0 ? `Add ${-b}° to both sides` : `Subtract ${b}° from both sides`, [`${co}${v} = ${c}${DEG} ${b < 0 ? "+" : "-"} ${Math.abs(b)}${DEG}`, `= ${rhs}${DEG}`]));
+  if (a !== 1) steps.push(mStep(`Divide both sides by ${a}`, [`${v} = \\dfrac{${rhs}${DEG}}{${a}}`, `= ${rhs / a}${DEG}`]));
+  return steps;
+};
 type WorkEntry =
   | { label: string; math?: string | string[]; focus?: number[]; id?: string }
   | { steps: WorkingStep[]; focus?: number[]; id?: string };

@@ -94,13 +94,6 @@ export {
 } from "./surds";
 export type { SurdTerm, SurdFraction } from "./surds";
 
-// Techniques — reusable pedagogical working-step sequences (see src/shared/techniques).
-export {
-  workings, quadraticFormulaSteps, solveLinearEquationSteps, solveFactorsSteps,
-  substituteBackSteps, makeSubjectSteps, solveLinearlySteps,
-  simplifySurdSteps, collectLikeSurdsSteps, expandSurdBracketsSteps, rationaliseDenominatorSteps,
-} from "./techniques";
-export type { Workings, Grain } from "./techniques";
 
 
 export { MathRenderer, InlineMath } from "./components/MathRenderer";
