@@ -47,7 +47,7 @@ Whiteboard, Worked Example (step by step, with the line building up one mark at 
 | `src/shared/math.ts` | Shared number maths: `gcd`, `lcm`, `gcdAll`, `shuffle` | `gcd` is never negative; `lcm` is 0 if either number is 0; `shuffle` is fair and returns a new list. Use these, do not write local copies. More helpers are listed as decisions |
 | `src/shared/prompts.ts` | Says a shared prompt ("Simplify:") once on a worksheet | A question shaped as a maths-free line then a maths-only line gets this for free |
 | `src/shared/print.ts`, `printDiagram.ts`, `worksheetLayout.ts` | Printing: text sheets, picture sheets, and the page-fill engine both share | Picture tools pass `handleDiagramPrint` and never hand-roll a print grid |
-| `src/shared/layoutMode.ts` | Decides phone, tablet or laptop layout, including the "View as" override | Never read `matchMedia` yourself; use `useLayoutMode()` |
+| `src/shared/layoutMode.ts` | Decides phone, tablet or laptop layout, from the screen | Never read `matchMedia` yourself; use `useLayoutMode()` |
 | `src/shared/placeValue.ts`, `ratioTable.ts`, `counters.ts`, `sigFigs.ts`, `carry.ts`, `longDivision.ts` | The pictures (representations) and their data | Pick one of the eight core pictures before inventing a new one |
 | `src/shared/components/` | The shared screens and widgets (question display, popovers, tables, Depth stage, ink pen) | Tools use these through the barrel |
 | `src/shared/depth.ts`, `lessons.ts`, `TeachingDeck.tsx` | Depth questions, lessons, and the slide player (skills, Depth) | Optional extras a tool opts into |

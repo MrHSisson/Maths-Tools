@@ -24,7 +24,7 @@ export const parseCloze = (text: string): { type: "text" | "slot"; value: string
       : { type: "text" as const, value: p });
 };
 
-// Mobile detection: the shared layout hook (≤767px wide, or "View as" phone).
+// Mobile detection: the shared layout hook (≤767px wide).
 export const useIsMobile = (): boolean => useLayoutMode().narrow;
 
 // Renders **bold** and *italic* markers in teaching text.

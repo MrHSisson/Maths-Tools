@@ -150,7 +150,7 @@
       ],
       [
        "`src/shared/layoutMode.ts`",
-       "Decides phone, tablet or laptop layout, including the \"View as\" override",
+       "Decides phone, tablet or laptop layout, from the screen",
        "Never read `matchMedia` yourself; use `useLayoutMode()`"
       ],
       [
@@ -591,16 +591,6 @@
     {
      "t": "p",
      "s": "**For:** learning the key formulas, definitions, what a situation implies, and the common mistakes of a Further Maths topic, and a quick check of what a student remembers. **How it works:** choose a topic (the statements, AS or AS and A2), then one of four decks: **Formulas**, **Definitions**, **Implications** (what a situation tells you: maximum speed implies zero acceleration and zero resultant force) or **Common mistakes**, or a mix. Each deck shows its size and a coloured bar of where the student stands. The card turns over; the student says Not yet or Got it. Every card is in one of three piles (learning, getting there, secure): Not yet sends it back to the first, Got it moves it up, and a secure card comes back after a week. Fronts are always a clear prompt (\"State…\", \"Define…\", \"What does this imply?\"). Formula and definition cards can also be asked back to front, and some cards carry a mechanics diagram. The piles are kept on the student's own device and nowhere else. **Where:** Further Mechanics hub, under Revision; Work, Energy and Power (MC1 to MC7) so far. **Plan:** `specs/flashcards/further-mechanics-mc.md`."
-    }
-   ]
-  },
-  {
-   "title": "View as (Auto · Mobile · Tablet · Desktop)",
-   "level": 3,
-   "blocks": [
-    {
-     "t": "p",
-     "s": "**For:** previewing the phone or tablet layout, or fixing a device that guesses wrong. **How it works:** a landing-page menu setting, stored per device, that every shell obeys. **Where:** landing page burger menu."
     }
    ]
   },
@@ -2404,7 +2394,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Use the shared View as controls. Follow the current sizing rules in CLAUDE.md. Use screenshots for visual judgement when needed."
+       "s": "Check each size with a real viewport (headless Chromium); the layout follows the screen, there is no \"View as\" setting. Follow the current sizing rules in CLAUDE.md. Use screenshots for visual judgement when needed."
       },
       {
        "t": "ul",

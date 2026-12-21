@@ -31,23 +31,11 @@ export function tabletViewportOf(o: { coarse: boolean; shortSide: number; portra
 // ── "View as": the landing-page menu lets a teacher treat this device as a phone or a laptop (to preview, or when a device guesses wrong).
 // Kept per device (localStorage), shared across tabs, and applied by every shell through useLayoutMode(). It changes the layout logic, not the
 // browser's own width, so the CSS that depends on the real width (e.g. Tailwind's lg:) still follows the actual window.
-const VIEW_KEY = "mt-view-mode";
-const VIEW_EVT = "mt-view-mode-change";
-export type ViewOverride = LayoutMode | null; // null = automatic
+type ViewOverride = LayoutMode | null; // null = automatic
 
-const getViewOverride = (): ViewOverride => {
-  try { const v = localStorage.getItem(VIEW_KEY); return v === "phone" || v === "laptop" ? v : null; } catch { return null; }   // an old "tablet" choice is automatic now
-};
-export const setViewOverride = (v: ViewOverride): void => {
-  try { if (v) localStorage.setItem(VIEW_KEY, v); else localStorage.removeItem(VIEW_KEY); } catch { /* private mode etc. */ }
-  window.dispatchEvent(new Event(VIEW_EVT));
-};
-const subscribeView = (cb: () => void): (() => void) => {
-  window.addEventListener(VIEW_EVT, cb);
-  window.addEventListener("storage", cb);
-  return () => { window.removeEventListener(VIEW_EVT, cb); window.removeEventListener("storage", cb); };
-};
-export const useViewOverride = (): ViewOverride => useSyncExternalStore(subscribeView, getViewOverride, () => null);
+// "View as" (a menu setting that made a device a phone or a laptop whatever its screen) is gone: the layout always follows the screen.
+// The override stays in the signatures below, always automatic, so a device that had saved a choice is not stuck with it.
+const useViewOverride = (): ViewOverride => null;
 
 // ── Is this a phone? `useLayoutMode()` calls a phone held sideways a laptop (it is more than 640px wide), but some things belong to the device,
 // not the window: a phone keeps the lightweight deck organiser, whichever way it is held. So a phone is a touch-first screen whose shorter side is at most 600px
