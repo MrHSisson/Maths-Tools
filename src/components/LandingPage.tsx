@@ -1,3 +1,4 @@
+import { PAGE_BG } from '../shared/colors';
 import { DesignSwitch } from "../shared/components/DesignSwitch";
 import { TeachingHeader } from "./TeachingNav";
 import { useEffect, useRef, useState } from 'react';
@@ -286,7 +287,7 @@ export default function LandingPage(): JSX.Element {
     .reduce((acc, c) => acc + visibleIn(c.tools).length, 0);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen" style={{ backgroundColor: PAGE_BG }}>
       {/* Header Bar */}
       <TeachingHeader title="Maths Tools">
         <div className="flex items-center gap-1 sm:gap-2">

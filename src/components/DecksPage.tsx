@@ -2,13 +2,14 @@ import { TeachingHeader } from "./TeachingNav";
 import { useState } from 'react';
 import { lockDevMode, unlockDevMode, useDevMode } from '../devMode';
 import DecksTab from './DecksTab';
+import { PAGE_BG } from '../shared/colors';
 
 /** The one Decks page (/deck-gallery): decks are whole lessons, not tools, so they are not a tab of the landing page. Signed out it shows
  *  the published decks; signed in it also lists every other deck and the editing controls. The sign-in is the Developing tools password
  *  and switch, so one sign-in opens everything. Signed-in phones get their own organiser for working copies. */
 export default function DecksPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen" style={{ backgroundColor: PAGE_BG }}>
       <TeachingHeader title="Decks">
         <SignIn />
       </TeachingHeader>

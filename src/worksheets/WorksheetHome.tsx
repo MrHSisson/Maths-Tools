@@ -1,6 +1,7 @@
 import {useState} from "react";
 import {ArrowUpRight, Cloud, FileText, Plus, Search, Upload} from "lucide-react";
 import { TeachingHeader } from "../components/TeachingNav";
+import { PAGE_BG } from "../shared/colors";
 import { PrintableLibrary } from "../tools/TeacherTools/Printables";
 import type {Sheet} from "./model";
 
@@ -14,7 +15,7 @@ export default function WorksheetHome({area, setArea, library, templates, open, 
   const matches = (s:Sheet) => (s.title || "Untitled").toLowerCase().includes(query.trim().toLowerCase());
   const recent = [...library].filter(([,s])=>matches(s));
   const examples = templates.filter(matches);
-  return <div className="min-h-screen bg-stone-50 text-slate-900">
+  return <div className="min-h-screen text-slate-900" style={{ backgroundColor: PAGE_BG }}>
     <TeachingHeader title="Worksheets">
         <button className="ml-auto flex h-11 items-center gap-2 text-sm font-semibold text-white" onClick={upload} title="Import JSON" aria-label="Import JSON">
           <Upload size={17}/><span className="hidden sm:inline">Import</span>
