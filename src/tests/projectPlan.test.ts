@@ -371,10 +371,9 @@ describe("GCSE target tools (provisional cards)", () => {
     expect(routesById.has(TARGET_SECTION_ID) || nodes.some(node => routesById.has(node.id))).toBe(false);
   });
 
-  it("keeps the suggested splits as seeded progressions on its playbook card, not as changes to the tools", () => {
+  it("starts its playbook card empty: no tool is split to match the target cards", () => {
     const seeded = withCatalogue({ ...emptyPlan });
-    const tasks = seeded.nodes.filter(node => node.parent === "playbook:gcse-target-tools");
-    expect(tasks.map(task => task.title).join(" ")).toMatch(/Indices.*Percentages.*Expanding Brackets.*Algebra Tiles/);
-    expect(tasks.every(task => task.kind === "task" && task.list === "progression")).toBe(true);
+    expect(seeded.nodes.some(node => node.id === "playbook:gcse-target-tools")).toBe(true);
+    expect(seeded.nodes.filter(node => node.parent === "playbook:gcse-target-tools")).toHaveLength(0);
   });
 });

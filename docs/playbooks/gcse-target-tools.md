@@ -12,8 +12,8 @@ Give the site one tool for every GCSE skill from grade 1 to 9, laid out as provi
 - The sub-tools are the Corbett Maths topic names, verbatim, each placed under one best-fit tool (478 of 480 topics). They are provisional; a built tool may group them differently.
 - Targets are grouped into 77 threads: a run of targets on one idea that climbs through the grades. A thread holds one idea (Pythagoras is on its own, right-angled trigonometry is on its own, the sine and cosine rules are together). Thread boundaries are a first grouping and are to be revisited later.
 - Each target is marked Covered, Partial or Gap against our live tools: 32 Covered, 13 Partial, 105 Gap (counts as of 2026-12-21; the cards hold the live picture).
-- Our existing tools are paired to targets, not changed. Several span more than one target.
-- **Suggested splits, documented and not done.** These tools each cover more than one thread. Do not split them until Harry decides: Indices (powers and roots, index laws), Percentages (percentages of amounts, percentage change and reverse), Expanding Brackets (expanding, quadratic expressions) and Algebra Tiles (simplifying, expanding). Tools that span several targets inside one thread (Ratio Manipulation, Equations of Lines, Circle Properties, Perimeter & Area, Completing the Square, Simultaneous: Substitution) are fine as they are.
+- Our existing tools are paired to targets, not changed. Several span more than one target or thread.
+- **No splits for now (Harry, 2026-12-21).** Several of our tools cover more than one thread: Indices (powers and roots, index laws), Percentages (percentages of amounts, percentage change and reverse), Expanding Brackets (expanding, quadratic expressions) and Algebra Tiles (simplifying, expanding). They stay as one collective tool. When the level structure rolls out, a target links to the sub-tools, or the collection of sub-tools, that serve it. Nothing is split to match the target cards.
 
 ## Workflow
 1. Open the GCSE target tools group in the site view of the Project plan. Pick a thread, then a target.

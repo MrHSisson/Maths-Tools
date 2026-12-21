@@ -12,11 +12,5 @@ export const playbookSeeds: Record<string, string[]> = {
   "question-options-selector": [],
   "saved-questions-and-printing": [],
   "worked-solutions-and-techniques": [],
-  // Documented, not done: tools that span more than one thread. Decide later whether to split each.
-  "gcse-target-tools": [
-    "Decide whether to split Indices by thread (powers and roots; index laws)",
-    "Decide whether to split Percentages by thread (percentages of amounts; percentage change and reverse)",
-    "Decide whether to split Expanding Brackets by thread (expanding; quadratic expressions)",
-    "Decide whether to split Algebra Tiles by thread (simplifying; expanding)",
-  ],
+  "gcse-target-tools": [],
 };
