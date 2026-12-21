@@ -1,0 +1,23 @@
+{
+  "topic": "MA",
+  "qualification": "AQA Further Mathematics 7366 and 7367",
+  "scope": "Dimensional analysis. MA1–2 at AS and A-level. AS PDF and print 16. A-level PDF 19, print 20. 82 supplied page positions across 9 working PDFs, 33 exam entries and 26 numbered reports. Exclude surrounding clauses and unavailable material.",
+  "sources": "https://drive.google.com/file/d/1GrDy2LC5QeSA8s_7HeRRtoU7VOnl-EVM/view",
+  "sourceRevision": "25c2cb66502703cf66708f6054bc8c7fc58b84384117e3cde17dbbe61ecb7b08",
+  "layer": "1b",
+  "step": "audit",
+  "extraction": null,
+  "abstraction": null,
+  "findings": [],
+  "limits": [
+    "Cm has no numbered reports for 11–15 or 19–20. Oxford covers the supplied section 7.3 only.",
+    "Use page images for notation. Search and OCR can omit content. No independent access or fidelity decision yet."
+  ],
+  "next": "Audit Layer 1b only. Compare every original with the extract and every extract with print, including question parts, scheme codes and reports. Return file and page ranges seen, unread ranges, stable findings and a scoped verdict. Stop before Layer 2 review.",
+  "dependsOn": [
+    "specs/knowledge/methodology.md",
+    "specs/knowledge/workflow.md",
+    "specs/knowledge/handoff.mjs",
+    "specs/knowledge/mechanics_extract_check.py"
+  ]
+}

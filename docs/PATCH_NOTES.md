@@ -31,6 +31,18 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-21 — Further Mechanics source review
+
+MA, MB, MD and ME now have private page records, inventories, manifests and separate requests for Claude to check Layer 1b. The Project plan shows the pending reviews. Oxford print 251 and 800–801 are absent from the supplied copies. MD current question 16 has conflicting totals.
+
+Branch `codex/kb-teacher-review` updates the Mechanics records, extraction checker and coverage tracker. Harry requested a provisional Layer 2 pass before review for this batch. The drafts include exam lookups and paper comparisons. Neither layer has independent approval for these topics. MC and the reader are unchanged by this pass. No source scans or transcriptions entered the repository.
+
+Still to do / next
+- Claude checks the supplied extraction in both directions and records gaps. Reconcile drafts with those decisions before any separate Layer 2 review.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, “Mechanics extraction (Codex)”.
+
 ## 2026-12-21 — Read MC in the Knowledge Base
 
 Choose the Knowledge Base tab between Playbooks and Features. Expand Further Mechanics and choose MC. Chapters without a reader are marked unavailable. The MC and Knowledge Base cards still link directly to the record. The reader stays inside the panel, with the same controls and a way back to the open card. The reader displays the existing records with typeset mathematics, tables, cross-references and review limits. Developing tools sign-in is required. Original materials remain in Drive.

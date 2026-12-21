@@ -1,0 +1,257 @@
+[
+  {
+    "file": "AS.pdf",
+    "bytes": 185577,
+    "sha256": "8063a8de2d772b3ab578d90b725947b2ab5000dd7c394153e761582c24b893fd"
+  },
+  {
+    "file": "C.pdf",
+    "bytes": 471384,
+    "sha256": "c5d1f721ea3dd53327b8b562791e3cb763769c7ff4d1829a057999a651bbff9a"
+  },
+  {
+    "file": "C4.pdf",
+    "bytes": 7625380,
+    "sha256": "6b7dbf956f0187d15b6a66005f86822ee2819d438fe1ce9a5092c2bc3cd5c4de"
+  },
+  {
+    "file": "C7.pdf",
+    "bytes": 6790362,
+    "sha256": "d8013e3f77a4133940f1cf078edd15cc92b9a86dafbae0fe85da6e2cb44d424f"
+  },
+  {
+    "file": "Cm.pdf",
+    "bytes": 619132,
+    "sha256": "50d5e4851d7c5961b315cfc53fb8554587396064406914db82e513d2b505cb4d"
+  },
+  {
+    "file": "H12.pdf",
+    "bytes": 8455336,
+    "sha256": "cedcb849d2090edde627d8576479d98db61e2173784810248858ce191f423128"
+  },
+  {
+    "file": "H7a.pdf",
+    "bytes": 8850444,
+    "sha256": "09ceabe39f5271259670d2d1489e9ceaff94ae4bc02791a187495b84940313ed"
+  },
+  {
+    "file": "H7b.pdf",
+    "bytes": 1528239,
+    "sha256": "834ede252a0e7c81f1d59b3cb7f24dc9c80d51dbfa3c17dc46a9620f866cc235"
+  },
+  {
+    "file": "L1.pdf",
+    "bytes": 246386,
+    "sha256": "b9c68ed4a3cd250099f572f881290722c0a03f78027cc3074f67653fa0b38994"
+  },
+  {
+    "file": "L1m.pdf",
+    "bytes": 612651,
+    "sha256": "cd7f88ae60a55f794a2ace97e01be773fe3cf59ac5346d522852c33a9e2ec950"
+  },
+  {
+    "file": "L2.pdf",
+    "bytes": 246614,
+    "sha256": "ea2d52eb39622bdd84d9f38cb1ef3e8394254cbb5d07628669051a40447d8a43"
+  },
+  {
+    "file": "L2m.pdf",
+    "bytes": 398633,
+    "sha256": "e558e6cedf4e0448802080d732d67dbb14ac55961224b2d4c53bc8b3c8b529f8"
+  },
+  {
+    "file": "MD AS pp 18–18.html",
+    "bytes": 188657,
+    "sha256": "aa2c7a74ed05705421d8d6e05cdcbf7b0324140c7e4a6a924d914c6d79e82d1f"
+  },
+  {
+    "file": "MD AS.md",
+    "bytes": 2251,
+    "sha256": "391478ef8a57e84b17a358af0a4803dd83d3c38dfd7543437d5b8d8044dc0fd5"
+  },
+  {
+    "file": "MD C pp 01–16.html",
+    "bytes": 2817055,
+    "sha256": "5f2707a64d706395a446ae7fb3052a5141f2251c230d6d30c5348e682060baf4"
+  },
+  {
+    "file": "MD C.md",
+    "bytes": 29426,
+    "sha256": "45be9cc03b74723eb50a8012f89aa2081c6a905b5dbb1480277ac53c622a044d"
+  },
+  {
+    "file": "MD C4 pp 01–28.html",
+    "bytes": 6552032,
+    "sha256": "f673cf8378361787060b1eff7601ea5796606195003c3898460ee241703f1d06"
+  },
+  {
+    "file": "MD C4.md",
+    "bytes": 53507,
+    "sha256": "7307e52e5198003054124be3b998b509726f53669eb4f67e36aff9857d70e51e"
+  },
+  {
+    "file": "MD C7 pp 01–29.html",
+    "bytes": 6947386,
+    "sha256": "3b93bb1d382dc07ae93bd03d149ffe77fbd92139ce7e2a0aa9ce284c1dc26861"
+  },
+  {
+    "file": "MD C7.md",
+    "bytes": 60782,
+    "sha256": "e491e810f9324ec4a2ecb8bf694db9708b4fe16c3b709ecb8bef3c86335b78bd"
+  },
+  {
+    "file": "MD Cm pp 01–24.html",
+    "bytes": 6158009,
+    "sha256": "b7633336ac704f6396ca010cf39e6a1b73ad5bdd980a0e225c2af1abca04c846"
+  },
+  {
+    "file": "MD Cm.md",
+    "bytes": 52505,
+    "sha256": "438e8d5a9cf215172afd849d36ac814ea81d12d9b17caa04bcae978e21c56b77"
+  },
+  {
+    "file": "MD H12 pp 01–15.html",
+    "bytes": 9866641,
+    "sha256": "9e70a055e8351bde963120126b6b257dbc4358e531aaafba8ebea924f6b3018b"
+  },
+  {
+    "file": "MD H12 pp 16–19.html",
+    "bytes": 2496677,
+    "sha256": "396e168582e6675b9e6e7c1a2aa30089d585b0f48dc2bba8fdaf8d9b738ceaf8"
+  },
+  {
+    "file": "MD H12.md",
+    "bytes": 29809,
+    "sha256": "b971b1853e0e1deadfaa9829fc0f1968c9cadb9443b25c30842f12d8a62b96cc"
+  },
+  {
+    "file": "MD H7 pp 01–12.html",
+    "bytes": 9284262,
+    "sha256": "ee6e6c7d08e670af353c2034a750d6aded9331ac52012b16b681edf7263ae4b2"
+  },
+  {
+    "file": "MD H7 pp 13–20.html",
+    "bytes": 5484676,
+    "sha256": "01077fd6e77c0451d6bcde57ea919e5723a7f53446846dea3251638147e14f55"
+  },
+  {
+    "file": "MD H7.md",
+    "bytes": 38362,
+    "sha256": "458a37070aef71028f5db8ad0c57e4a6c431fff3e9fe30e38d71e0c3a4981bfb"
+  },
+  {
+    "file": "MD L1 pp 01–21.html",
+    "bytes": 3341756,
+    "sha256": "80a4667496ad56ae5ae1a91ed378b931c097b764a5cf1adcf97a463fd625be11"
+  },
+  {
+    "file": "MD L1.md",
+    "bytes": 38309,
+    "sha256": "2e9027e804f293f58a09388489b933f3308d5f5b42c5fa7321f1b9061ab35591"
+  },
+  {
+    "file": "MD L1m pp 01–43.html",
+    "bytes": 5518537,
+    "sha256": "be56e6c035376afe5720c3f2b59669a6808de571a5743e946c0b923a576e22e3"
+  },
+  {
+    "file": "MD L1m.md",
+    "bytes": 73349,
+    "sha256": "c7b4933df03650f5681f7a40e1b6ebfb449627c09409a2f9305a4ea0e838f093"
+  },
+  {
+    "file": "MD L2 pp 01–22.html",
+    "bytes": 3601875,
+    "sha256": "005b04e97fd74e923720523865f979ec7d2bde08ca5f8b4e505ab4f719cc1182"
+  },
+  {
+    "file": "MD L2.md",
+    "bytes": 43336,
+    "sha256": "375f935daed4a13064bb696b46520e7ae29eddfbd8700cafd5d95b0a41070cf0"
+  },
+  {
+    "file": "MD L2m pp 01–49.html",
+    "bytes": 5828663,
+    "sha256": "86a8c914de3da7bfdeab1acaf216ff22ff68707b86080f34aad6116185cc0ca4"
+  },
+  {
+    "file": "MD L2m.md",
+    "bytes": 83280,
+    "sha256": "7219924bed5f06baed46b54542a810d86334da7433d77d21ef049ab807304a9b"
+  },
+  {
+    "file": "MD O24 pp 01–10.html",
+    "bytes": 9636454,
+    "sha256": "f3d851877c91b45f08f6ce90a8bdfeb72a8c1d6e9436f12472ab25a3c5fd3943"
+  },
+  {
+    "file": "MD O24 pp 11–21.html",
+    "bytes": 8933347,
+    "sha256": "d3da333ab49dda7657fbf4cb7b0cd4c81a55bed80fc27162b15ceca5c540aef9"
+  },
+  {
+    "file": "MD O24 pp 22–26.html",
+    "bytes": 6414569,
+    "sha256": "e974c258b3c21e4ee455b83945b5e03867a26d29aacaa4d9abe032d619657383"
+  },
+  {
+    "file": "MD O24.md",
+    "bytes": 57677,
+    "sha256": "72c925e271f44dc4293d01de8ea36c2499e1f3b812ae713c861d7e06a4b46363"
+  },
+  {
+    "file": "MD O9 pp 01–09.html",
+    "bytes": 9809674,
+    "sha256": "d5a7ecddf8fe877e1554864632e250106a1cbbd3bfb67e7eae9166dd07ecc302"
+  },
+  {
+    "file": "MD O9 pp 10–14.html",
+    "bytes": 6786067,
+    "sha256": "94718fecbf13055f7cfad290c0a26bce53160644db1f74367c7b661bc8bef405"
+  },
+  {
+    "file": "MD O9.md",
+    "bytes": 32296,
+    "sha256": "cf46eca467817b7cd095ce08b8c4db14a0c9180f79df5ae1110a9f22811d60cc"
+  },
+  {
+    "file": "MD exam inventory.md",
+    "bytes": 6100,
+    "sha256": "73a8dce406da72218823fe8fa3c3e5625e0113b9a11c5296d294887e345ff56f"
+  },
+  {
+    "file": "MD index.md",
+    "bytes": 7277,
+    "sha256": "083313f36985eb2c588b2dd65e5f8be32f3094593078d3e21411d6c0a4b7a957"
+  },
+  {
+    "file": "MD spec pp 21–21.html",
+    "bytes": 179885,
+    "sha256": "9998977aa057df3a810f5206d4e9e335d866c17193714b8d02677bb046fc9958"
+  },
+  {
+    "file": "MD spec.md",
+    "bytes": 2113,
+    "sha256": "0116dfc817ff41ea6eeb09195481e8abba20c8a7a9cd2a3f87b8850f2c7df9b9"
+  },
+  {
+    "file": "MD textbook inventory.md",
+    "bytes": 1201,
+    "sha256": "5bd6323fc6f89c1f810baab8675b4f2448c5ad31b308d33ae437a3bf3fc4e132"
+  },
+  {
+    "file": "O24.pdf",
+    "bytes": 5978466,
+    "sha256": "c4f63ec4b8fe5857b51aeb553b87ae23d089eeec7d4a0e3569e7400a928daf2c"
+  },
+  {
+    "file": "O9.pdf",
+    "bytes": 3269892,
+    "sha256": "a9fec457a52b2580414d367e24099bb91351769c938e25f934af8cf6f0ba5fb7"
+  },
+  {
+    "file": "spec.pdf",
+    "bytes": 198717,
+    "sha256": "a983a3960490a24279fc49d625b220a8946c07dc0f4d14abfa1930e52cc0403c"
+  }
+]
