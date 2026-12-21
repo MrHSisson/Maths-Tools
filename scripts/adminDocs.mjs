@@ -1,6 +1,7 @@
 // Reads the written project docs and turns the parts the Tools dashboard shows into src/generated/adminDocs.json,
 // so the dashboard never holds a second copy of them:
 //   guide — docs/HOW_A_TOOL_IS_BUILT.md (every "## " section)
+//   techniques — docs/design/TECHNIQUES_GUIDE.md (every "## " table)
 //   features — docs/FEATURES.md (every "## " group and "### " feature)
 //   tasks — docs/TASKS.md (every "### " task under its "## " status heading)
 //   playbooks — docs/playbooks/*.md (updated, and the "## " sections of each playbook; an older file also has status and measure)
@@ -173,7 +174,9 @@ function computeAdminDocs() {
   const featIntro = [];
   for (const l of featSrc.slice(1)) { if (l.startsWith("## ")) break; featIntro.push(l); }
   const features = [{ title: "About this page", level: 1, blocks: toBlocks(featIntro) }, ...sections(featSrc, ["## ", "### "])];
-  return { guide: tidyGuide(guide), features: tidyFeatures(features), tasks: readTasks(), playbooks: readPlaybooks(), tools: readToolInfo() };
+  const techSrc = readFileSync(join(ROOT, "docs/design/TECHNIQUES_GUIDE.md"), "utf8").split("\n");
+  const techniques = sections(techSrc, ["## "]).filter(s => s.blocks.length && !/^Adding or changing/.test(s.title));
+  return { techniques, guide: tidyGuide(guide), features: tidyFeatures(features), tasks: readTasks(), playbooks: readPlaybooks(), tools: readToolInfo() };
 }
 
 /** The dashboard shows content only: no process notes, build instructions or how-to-use-this-page paragraphs. */

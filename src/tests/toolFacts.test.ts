@@ -16,7 +16,6 @@ describe("tool facts", () => {
   });
   it("classifies every entry so techniques, games and sandboxes never count as whole tools", () => {
     TOOLS.forEach(t => expect(["tool", "sandbox", "game", "generator", "workshop"], t.id).toContain(t.kind));
-    TOOLS.filter(t => t.id.startsWith("technique-preview-")).forEach(t => expect(t.kind, t.id).toBe("workshop"));
     expect(TOOLS.find(t => t.id === "indices")?.kind).toBe("tool");
     expect(TOOLS.find(t => t.id === "algebra-tiles")?.kind).toBe("sandbox");
     expect(TOOLS.find(t => t.id === "maths-words-bingo")?.kind).toBe("game");

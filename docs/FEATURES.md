@@ -184,11 +184,8 @@ Ink gestures that start on controls pass through without dots, even beside recen
 ### Representations (the eight pictures)
 **For:** the same picture meaning the same thing wherever a student meets it. **How it works:** bar model, number line, area model, algebra tiles, negative counters, prime factor tiles, place value table and ratio table are the site's visual vocabulary; new pictures must start from one of them. The Matrix shows which tool uses which.
 
-### Techniques engine
-**For:** reusable blocks of worked-example steps (solving a linear equation, substituting back) so many tools explain the same move the same way. **Status:** built and used by a few tools; a Technique Library page shows them in Developing-tools mode.
-
-### Skill links
-**For:** a dotted-underline word in the working (for example "LCM") that would open a short slide lesson on that skill. **Status:** Developing-tools mode only: the markers are in three tools and show as plain text otherwise.
+### Techniques guide
+**For:** reusable blocks of worked-example steps (solving a linear equation, substituting back) so many tools explain the same move the same way. **Status:** the wording of each move is in the Techniques guide (Project plan); tools are being brought into line with it one at a time.
 
 ### Smoke tests
 **For:** catching a broken question before a teacher meets it. **How it works:** every tool is run through 40 questions per tab and level; the tests fail on a crash, a repeated question key or any maths that will not draw. The Matrix shows which tools are covered.

@@ -37,7 +37,7 @@ this table first; it tells you where to look and where to write.
 | **`docs/design/CAST.md`** | The Depth cast (eight named characters + Feathers the owl): names, rules, how to add a member. | Writing Depth speakers or touching `DepthArt.tsx`. |
 | **`docs/design/LESSON_STYLE.md`** · **`docs/design/SLIDE_FEATURES.md`** · **`docs/design/templates/LESSON_PLAN_TEMPLATE.md`** | How Harry's whole-lesson decks are shaped, what can go on a slide, and the short plan he can send. | When the short routine needs more detail. |
 | **`docs/design/DESIGN_STUDIO.md`** | The one entry point for designing a new build *with Claude in chat* (repo linked): routes to the right template for a maths tool / CS tool / technique / Depth bank. | Understanding where a brief in `specs/` came from, or how new ones are produced. |
-| **`docs/design/templates/TOOL_SPEC_TEMPLATE.md`** · **`docs/design/templates/CS_TOPIC_SPEC_TEMPLATE.md`** · **`docs/design/templates/TECHNIQUE_SPEC_TEMPLATE.md`** · **`docs/design/templates/DEPTH_SPEC_TEMPLATE.md`** · **`docs/design/TOOL_DESIGNER_PROMPT.md`** · **`specs/`** | The spec pipeline — one fill-in template per build type, the deep maths-tool designer prompt, and the completed briefs. | Designing or implementing any build from a brief. |
+| **`docs/design/templates/TOOL_SPEC_TEMPLATE.md`** · **`docs/design/templates/CS_TOPIC_SPEC_TEMPLATE.md`** · **`docs/design/templates/DEPTH_SPEC_TEMPLATE.md`** · **`docs/design/TOOL_DESIGNER_PROMPT.md`** · **`specs/`** | The spec pipeline — one fill-in template per build type, the deep maths-tool designer prompt, and the completed briefs. | Designing or implementing any build from a brief. |
 
 ## Visual direction — clean, subtle, modern
 
@@ -63,7 +63,7 @@ Spacing and sizes are chosen for these two designs; do not add a third special c
 
 **Landing page menu.** The burger menu at the top right of the landing page holds the **Design** switch (New | Classic, `src/shared/designMode.ts`), **Two-sided layouts**, and the password-protected **Admin log in**. There is no "View as": layout always follows the screen (`useLayoutMode()`); check the other size with a real viewport. CSS keyed to the real window width (Tailwind `lg:` etc.) follows the actual window. New device-wide settings go in this menu. Never read `window.matchMedia("(max-width: 640px)")` directly in a tool or shell: use `useLayoutMode()`.
 
-**In-development work** — what's unfinished, whether behind Developing-tools mode (`enabled: false` tools, lessons, the Technique Library, Grapher Lab) — is tracked on a card in the Project plan (a fix or a progression), in a playbook in `docs/playbooks/` (decisions, rules and routines for a chunk of the site) or as a task in `docs/TASKS.md` (smaller jobs). Read the relevant one when picking up feature work; keep its status and progress current as work lands.
+**In-development work** — what's unfinished, whether behind Developing-tools mode (`enabled: false` tools, lessons, Grapher Lab) — is tracked on a card in the Project plan (a fix or a progression), in a playbook in `docs/playbooks/` (decisions, rules and routines for a chunk of the site) or as a task in `docs/TASKS.md` (smaller jobs). Read the relevant one when picking up feature work; keep its status and progress current as work lands.
 
 **Terminology** — the canonical name for every element (tool, sub-tool, strand, grain, technique, step, skill, deck, QO, …) is in `docs/GLOSSARY.md`. Use those names when discussing or documenting changes.
 

@@ -36,6 +36,11 @@ Keep the split even when a session only touches one.
 Agent: Claude Code
 Notes: The Studio pages are now simply the New design of each tool, so they no longer sit in the Workshop strand or on the Workbench (their routes still work, held in the registry's PAGES). The "Studio" tag is gone from the Decision and Mechanics landing cards. The Workbench is rebuilt as one consistent page: every Workshop page as a card, grouped into Labs, Libraries and Guides, one column on a phone and two on a laptop. Studio Lab is now Exam Question Lab and the Studio layout guide is the Layout Guide.
 
+## 2026-12-21 — Technique Library stripped, answers never printed twice
+
+Agent: Claude Code
+Notes: The Technique Library page, its eleven preview pages and the technique spec template are removed. The Techniques guide (`docs/design/TECHNIQUES_GUIDE.md`) is now the one place a move's wording lives, and it can be read in the Project plan under Techniques. Separately, a closing step that only restates the result the step before it reached ("Answer:", "Write the final answer:", "The solutions are:") is dropped: Data Units, File Sizes, Standard Form (multiply and divide, add and subtract), Surds, Collecting Like Terms, Circle Properties, Solving Trig Equations and Factor Theorem were doing it. A new check in the generator tests fails any tool that does it again.
+
 ## 2026-12-21 — Techniques guide
 
 Agent: Claude Code

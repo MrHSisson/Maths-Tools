@@ -18,8 +18,7 @@ Show a worked example one meaningful step at a time, with a diagram where it hel
 
 ## References
 - `docs/design/TECHNIQUES_GUIDE.md`
-- `specs/techniques/README.md`
-- `src/shared/techniques/`
+- `src/shared/techniques/` (old builders, being retired)
 - `docs/playbooks/pictures.md`
 - `docs/reference/toolshell.md`
 

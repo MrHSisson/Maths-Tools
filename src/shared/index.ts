@@ -102,9 +102,6 @@ export {
 } from "./techniques";
 export type { Workings, Grain } from "./techniques";
 
-// Technique preview pages — a lean, purpose-built page (not the full ToolShell
-// chrome) around the real WorkedExampleSteps viewer.
-export { TechniquePreviewPage, type TechniquePreviewPageDef } from "./components/TechniquePreviewPage";
 
 export { MathRenderer, InlineMath } from "./components/MathRenderer";
 export { QuestionDisplay, AnswerDisplay } from "./components/QuestionDisplay";
