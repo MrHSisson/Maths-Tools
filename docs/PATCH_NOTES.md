@@ -31,6 +31,15 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-21 — Read MC in the Knowledge Base
+
+Open Work, Energy and Power from the Knowledge Base or MC card. The reader displays the existing records with typeset mathematics, tables, cross-references and review limits. Developing tools sign-in is required. Original materials remain in Drive.
+
+Branch `codex/kb-teacher-review` adds the reader, its API, tests and Project plan links. No knowledge, approvals or other topics changed. Editing and challenges remain outside this reader.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, “MC reader (Codex)”.
+
 ## 2026-12-20 — Algebra Tiles and Negative Counters restyled; desktop only
 
 The two whiteboard sandboxes (`src/tools/Interactive/AlgebraTiles.tsx`, `NegativeCounters.tsx`) had the old dark-blue header bar with a white Home label and burger. They now share `src/shared/components/SandboxChrome.tsx`: a `PAGE_BG` header with a hairline under it, a round Home button, a `font-semibold` title and a round menu button (`SandboxHeader`). Chrome only: the tray, canvas, tools, hotbar and menu contents are unchanged.

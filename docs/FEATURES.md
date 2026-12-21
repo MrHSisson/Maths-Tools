@@ -213,3 +213,8 @@ Ink gestures that start on controls pass through without dots, even beside recen
 
 
 Deck authoring includes **Lesson thread**: every slide in order with one optional **slide brief** (what its questions test, or the key skill), and Copy briefs for chat. Only question slides usually need one. Classroom question slides keep working and navigation primary: Show all sits between the step arrows, and there are no extra menus or teacher-guidance buttons.
+
+## Knowledge Base
+
+### MC reader
+Open the private reader from the Project plan’s Knowledge Base or MC card. Choose a section to read the existing mathematics, tables and evidence. Expand the review panel to see limitations and reach the private source index.

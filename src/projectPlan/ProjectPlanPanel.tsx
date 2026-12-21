@@ -1007,6 +1007,7 @@ function NodeDetail({ node, index, plan, save, select, back, backLabel, expanded
           <li key={id}><button className="min-h-11 break-words text-left text-teal-800 hover:underline" onClick={() => select(id)}>{index.byId.get(id)?.title}</button></li>
         ))}</ul>
       </div>}
+      {(playbook?.id === "knowledge-base" || node.id === "spec:MC") && <a href="/knowledge" className="inline-block rounded-lg bg-teal-800 px-4 py-2 text-sm font-semibold text-white">Read MC · Work, Energy and Power →</a>}
       {playbook?.id === "knowledge-base" && <PlaybookParts parent={playbook.id} index={index} select={select} />}
       {playbook && <PlaybookBody book={playbook} />}
       {playbook?.id === "depth" && <DepthRollout index={index} select={select} />}

@@ -847,6 +847,21 @@
      "s": "**For:** a written brief in `specs/` that says what a tool should teach, with sample questions that define \"correct\". The Matrix shows which tools have one."
     }
    ]
+  },
+  {
+   "title": "Knowledge Base",
+   "level": 2,
+   "blocks": []
+  },
+  {
+   "title": "MC reader",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "Open the private reader from the Project plan’s Knowledge Base or MC card. Choose a section to read the existing mathematics, tables and evidence. Expand the review panel to see limitations and reach the private source index."
+    }
+   ]
   }
  ],
  "tasks": [
@@ -1777,7 +1792,7 @@
    "stage": "developing",
    "status": "",
    "measure": "",
-   "updated": "2026-12-20",
+   "updated": "2026-12-21",
    "sections": [
     {
      "title": "Intention",
@@ -1796,7 +1811,7 @@
       {
        "t": "ul",
        "items": [
-        "This is a requirement for a future viewer. One Layer 2 record supplies both the structured and teacher-facing views.",
+        "The private MC reader is available at `/knowledge` through the Knowledge Base and MC cards. One Layer 2 record supplies both the structured and teacher-facing views.",
         "Keep private sources behind their existing permissions. Never embed extracted material in the public website bundle."
        ]
       }
@@ -1809,9 +1824,9 @@
       {
        "t": "ul",
        "items": [
-        "Present the course boundary, mathematics, task types, publisher differences, assessment evidence and reported errors in plain language.",
-        "For each claim expose its assumptions, evidence locator, verified range and known limitations. Allow a return to the original page.",
-        "Record a teacher challenge against the claim ID. Reopen the affected check and refresh both views from one correction."
+        "Sign in with Developing tools and choose a section. Read the course boundary, mathematics, task types, publisher differences, assessment evidence and reported errors in plain language.",
+        "Open the review panel for the recorded decisions, limits and private Drive index. For future work, for each claim expose its assumptions, evidence locator, verified range and known limitations. Allow a return to the original page.",
+        "Future work — record a teacher challenge against the claim ID. Reopen the affected check and refresh both views from one correction."
        ]
       }
      ]
@@ -1835,7 +1850,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Do not create an independent paraphrase store. The viewer requires a separate design decision and server-side access control."
+       "s": "Do not create an independent paraphrase store. Keep access server-side. See `docs/reference/knowledge-reader.md`."
       }
      ]
     }
