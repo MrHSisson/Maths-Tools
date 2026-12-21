@@ -13,11 +13,11 @@
      "rows": [
       [
        "Solve a linear equation",
-       "*Expand the brackets* (if any) → *Subtract / Add … from both sides* (x terms first, then constants) → *Divide both sides by …*"
+       "*Expand the brackets* (if any) → *Subtract / Add … from both sides* (the smaller x term first, then the constant) → *Divide both sides by …* (skipped when the coefficient is 1). Each step shows the equation that results; the last line reads x = …"
       ],
       [
        "Expand a bracket",
-       "*Multiply each term in the bracket by …* → *Collect like terms* (if any)"
+       "*Multiply each term in the bracket by the term outside* → *Collect like terms* (if any)"
       ],
       [
        "Expand double brackets",
@@ -53,11 +53,11 @@
       ],
       [
        "Complete the square",
-       "*Halve the coefficient of x* → *Write (x + h)² − h²* → *Add the constant*"
+       "*Factor out a* (if a ≠ 1) → *Halve the coefficient of x* → *Write (x + h)² − h²* → *Multiply the bracket by a* (if a ≠ 1) → *Add the constants*"
       ],
       [
        "Simultaneous equations: elimination",
-       "*Label the equations* → *Make the coefficients of x the same* (multiply) → *Add / Subtract to eliminate x* → *Solve for y* → *Substitute y = … into equation (1)* → *Solve for x*"
+       "*Label the equations* → *Multiply equation (1) by …* (until a coefficient matches) → *Eliminate x using (1) − (2)* (or +) → *Solve for y* → *Substitute y = … into equation (1)* → *Solve for x*"
       ],
       [
        "Simultaneous equations: substitution",

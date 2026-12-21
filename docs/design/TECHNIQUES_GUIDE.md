@@ -8,8 +8,8 @@
 
 | Move | Steps (label → what is written) |
 |---|---|
-| Solve a linear equation | *Expand the brackets* (if any) → *Subtract / Add … from both sides* (x terms first, then constants) → *Divide both sides by …* |
-| Expand a bracket | *Multiply each term in the bracket by …* → *Collect like terms* (if any) |
+| Solve a linear equation | *Expand the brackets* (if any) → *Subtract / Add … from both sides* (the smaller x term first, then the constant) → *Divide both sides by …* (skipped when the coefficient is 1). Each step shows the equation that results; the last line reads x = … |
+| Expand a bracket | *Multiply each term in the bracket by the term outside* → *Collect like terms* (if any) |
 | Expand double brackets | *Multiply each term in the first bracket by each term in the second* (four products on one line) → *Collect like terms* |
 | Collect like terms | *Group the like terms* → *Collect like terms* |
 | Factorise: common factor | *Find the highest common factor* → *Take it out of each term* |
@@ -18,8 +18,8 @@
 | Difference of two squares | *Write as a difference of two squares* → *Write as (a − b)(a + b)* |
 | Solve by factorising | *Factorise* → *Set each factor equal to zero and solve* |
 | Quadratic formula | *Write down a, b and c* → *Substitute into the quadratic formula* → *Simplify under the root* → *Take + and − in turn* |
-| Complete the square | *Halve the coefficient of x* → *Write (x + h)² − h²* → *Add the constant* |
-| Simultaneous equations: elimination | *Label the equations* → *Make the coefficients of x the same* (multiply) → *Add / Subtract to eliminate x* → *Solve for y* → *Substitute y = … into equation (1)* → *Solve for x* |
+| Complete the square | *Factor out a* (if a ≠ 1) → *Halve the coefficient of x* → *Write (x + h)² − h²* → *Multiply the bracket by a* (if a ≠ 1) → *Add the constants* |
+| Simultaneous equations: elimination | *Label the equations* → *Multiply equation (1) by …* (until a coefficient matches) → *Eliminate x using (1) − (2)* (or +) → *Solve for y* → *Substitute y = … into equation (1)* → *Solve for x* |
 | Simultaneous equations: substitution | *Rearrange equation (2) to make y the subject* → *Substitute into equation (1)* → *Solve for x* → *Substitute x = … into y = …* |
 | Make the subject | *Undo … on both sides*, one operation per step, in reverse order of operations |
 | Gradient of a line | *Find the change in y* → *Find the change in x* → *Divide the change in y by the change in x* |

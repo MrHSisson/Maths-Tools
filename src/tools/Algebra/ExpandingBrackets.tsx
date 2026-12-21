@@ -448,9 +448,9 @@ const buildExpandWorking = (fd: FoilData, method: string): WorkingStep[] => {
   const steps: WorkingStep[] = [];
   const dispLx = foilDisplayLatex(fd);
   if (method === "foil" || method === "both")
-    steps.push(diagramStep("FOIL", dispLx, { diagramType: "singleFoil", foilData: fd }));
+    steps.push(diagramStep("Multiply each term in the bracket by the term outside (arrows):", dispLx, { diagramType: "singleFoil", foilData: fd }));
   if (method === "grid" || method === "both")
-    steps.push(diagramStep("Grid", dispLx, { diagramType: "singleGrid", foilData: fd }));
+    steps.push(diagramStep("Multiply each term in the bracket by the term outside (grid):", dispLx, { diagramType: "singleGrid", foilData: fd }));
   steps.push(mStep("Answer:", foilAnswerLatex(fd)));
   return steps;
 };
@@ -459,12 +459,12 @@ const buildSimplifyWorking = (fd1: FoilData, fd2: FoilData, op: string, method: 
   const steps: WorkingStep[] = [];
   const d1 = foilDisplayLatex(fd1), d2 = foilDisplayLatex(fd2);
   if (method === "foil" || method === "both") {
-    steps.push(diagramStep(`Expand: ${d1}`, d1, { diagramType: "singleFoil", foilData: fd1, label: `Expand: ${d1}` }));
-    steps.push(diagramStep(`Expand: ${d2}`, d2, { diagramType: "singleFoil", foilData: fd2, label: `Expand: ${d2}` }));
+    steps.push(diagramStep(`Multiply out ${d1}:`, d1, { diagramType: "singleFoil", foilData: fd1, label: `Multiply out ${d1}:` }));
+    steps.push(diagramStep(`Multiply out ${d2}:`, d2, { diagramType: "singleFoil", foilData: fd2, label: `Multiply out ${d2}:` }));
   }
   if (method === "grid" || method === "both") {
-    steps.push(diagramStep(`Expand: ${d1}`, d1, { diagramType: "singleGrid", foilData: fd1, label: `Expand: ${d1}` }));
-    steps.push(diagramStep(`Expand: ${d2}`, d2, { diagramType: "singleGrid", foilData: fd2, label: `Expand: ${d2}` }));
+    steps.push(diagramStep(`Multiply out ${d1}:`, d1, { diagramType: "singleGrid", foilData: fd1, label: `Multiply out ${d1}:` }));
+    steps.push(diagramStep(`Multiply out ${d2}:`, d2, { diagramType: "singleGrid", foilData: fd2, label: `Multiply out ${d2}:` }));
   }
   const a1 = foilAnswerLatex(fd1), a2 = foilAnswerLatex(fd2);
   steps.push(mStep("Combine:", `(${a1}) ${op} (${a2})`));
@@ -489,9 +489,9 @@ const buildDoubleWorking = (raw: DoubleRaw, method: string): WorkingStep[] => {
   const steps: WorkingStep[] = [];
   const dispLx = doubleDisplayLatex(a, b, c, d);
   if (method === "foil" || method === "both")
-    steps.push(diagramStep("FOIL Method", dispLx, { diagramType: "doubleFoil", doubleData: raw }));
+    steps.push(diagramStep("Multiply each term in the first bracket by each term in the second (arrows):", dispLx, { diagramType: "doubleFoil", doubleData: raw }));
   if (method === "grid" || method === "both")
-    steps.push(diagramStep("Grid Method", dispLx, { diagramType: "doubleGrid", doubleData: raw }));
+    steps.push(diagramStep("Multiply each term in the first bracket by each term in the second (grid):", dispLx, { diagramType: "doubleGrid", doubleData: raw }));
 
   const outer = a * d, inner = b * c, xCoeff = outer + inner;
   if (outer !== 0 && inner !== 0 && xCoeff !== outer && xCoeff !== inner) {

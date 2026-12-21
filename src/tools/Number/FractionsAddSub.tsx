@@ -130,7 +130,7 @@ const addOrSubLabel = (isAdd: boolean) => `${isAdd ? "Add" : "Subtract"} the num
 
 // A simplify working step, or nothing when the fraction is already in lowest terms.
 const simplifyStep = (raw: number, den: number, sn: number, sd: number): WorkingStep[] =>
-  sd !== den && raw !== 0 ? [mStep(`Simplify (÷${gcd(raw, den)}):`, [`\\dfrac{${raw}}{${den}}`, `= ${fracL(sn, sd)}`])] : [];
+  sd !== den && raw !== 0 ? [mStep(`Divide top and bottom by ${gcd(raw, den)}:`, [`\\dfrac{${raw}}{${den}}`, `= ${fracL(sn, sd)}`])] : [];
 
 // An equivalent-fraction step showing the ×m applied to top and bottom.
 const rewriteStep = (label: string, n: number, d: number, target: number): WorkingStep => {
@@ -216,7 +216,7 @@ const separatePartsWorking = (
     // the regroup step already showed (and simplified) the carried whole and fraction
     core.push(mStep("Combine:", `${Wraw} + ${carryLatex} = ${ansLatex}`));
   } else {
-    if (fracN !== 0 && fsd !== commonD) core.push(mStep(`Simplify (÷${gcd(fracN, commonD)}):`, `\\dfrac{${fracN}}{${commonD}} = ${fracL(fsn, fsd)}`));
+    if (fracN !== 0 && fsd !== commonD) core.push(mStep(`Divide top and bottom by ${gcd(fracN, commonD)}:`, `\\dfrac{${fracN}}{${commonD}} = ${fracL(fsn, fsd)}`));
     if (fsn === 0) core.push(mStep("The fractional parts cancel, so the answer is:", `${finalW}`));
     else if (finalW === 0) core.push(mStep("The whole part is 0, so the answer is:", ansLatex));
     else core.push(mStep("Combine the whole and fractional parts:", `${finalW} + ${fracL(fsn, fsd)} = ${ansLatex}`));
