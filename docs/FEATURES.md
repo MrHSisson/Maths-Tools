@@ -217,4 +217,4 @@ Deck authoring includes **Lesson thread**: every slide in order with one optiona
 ## Knowledge Base
 
 ### MC reader
-Open the private reader from the Project plan’s Knowledge Base or MC card. Choose a section to read the existing mathematics, tables and evidence. Expand the review panel to see limitations and reach the private source index.
+Choose Knowledge Base in the Project plan or open the reader from the Knowledge Base or MC card. Back returns to the plan. Choose a section to read the existing mathematics, tables and evidence. Expand the review panel to see limitations and reach the private source index.

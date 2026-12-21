@@ -6,7 +6,7 @@
 Let a teacher inspect the same evidence and challenge individual claims.
 
 ## Decisions and rules
-- The private MC reader is available at `/knowledge` through the Knowledge Base and MC cards. One Layer 2 record supplies both the structured and teacher-facing views.
+- The MC reader opens inside Project plan from Knowledge Base or the MC card. Direct links to `/knowledge` also work. One Layer 2 record supplies both the structured and teacher-facing views.
 - Keep private sources behind their existing permissions. Never embed extracted material in the public website bundle.
 
 ## Workflow

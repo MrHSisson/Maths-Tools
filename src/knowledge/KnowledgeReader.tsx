@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
+import { BookOpen, ChevronRight, ShieldCheck } from "lucide-react";
 import Markdown from "react-markdown";
 import gfm from "remark-gfm";
 import math from "remark-math";
@@ -42,32 +43,45 @@ function SignIn() {
   </form>;
 }
 
-function Article({ page }: { page: Page }) {
+type Navigation = { hash: string; openSection?: (url: string) => void };
+
+function Article({ page, hash, openSection }: { page: Page } & Navigation) {
   const [, select] = useSearchParams();
-  const { hash } = useLocation();
+  const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!hash) { window.scrollTo(0, 0); return; }
-    const target = document.getElementById(hash.slice(1));
+    if (!hash) {
+      if (openSection) root.current?.parentElement?.scrollTo(0, 0);
+      else window.scrollTo(0, 0);
+      return;
+    }
+    const target = root.current?.querySelector("#" + CSS.escape(hash.slice(1)));
     if (target instanceof HTMLDetailsElement) target.open = true;
     target?.scrollIntoView();
-  }, [hash]);
-  return <div className="kb-layout">
+  }, [hash, openSection]);
+  function recordLink(url: string, children: React.ReactNode, current?: boolean) {
+    return <Link key={url} to={url} aria-current={current ? "page" : undefined} onClick={event => {
+      if (!openSection || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openSection(url);
+    }}>{children}</Link>;
+  }
+  return <div ref={root} className="kb-layout">
     <nav aria-label="MC sections">
-      <strong>MC · Mechanics</strong>
-      <select aria-label="Section" value={page.id} onChange={event => select({ section: event.target.value })}>
+      <strong><BookOpen size={16} /> Knowledge Base</strong>
+      <select aria-label="Section" value={page.id} onChange={event => openSection ? openSection(address(event.target.value)) : select({ section: event.target.value })}>
         {page.sections.map(([id, title]) => <option key={id} value={id}>{title}</option>)}
       </select>
       {page.sections.map(([id, title]) =>
-        <Link key={id} to={address(id)} aria-current={page.id === id ? "page" : undefined}>{title}</Link>)}
+        recordLink(address(id), title, page.id === id))}
     </nav>
     <article>
-      <small>{page.qualification}</small>
+      <small><span>MC</span> {page.qualification}</small>
       <h1>Work, Energy and Power</h1>
       <details id="verification">
-        <summary>Layer 2 · {page.reviews[1]?.verdict ?? "Pending"} · Review scope and limitations</summary>
+        <summary><ShieldCheck size={17} />Layer 2 · {page.reviews[1]?.verdict ?? "Pending"} · Scope and limits<ChevronRight size={16} /></summary>
         <p>{page.scope}</p>
         {page.reviews.map((r, i) => <p key={i}><b>Layer {i ? "2" : "1b"} · </b>
-          {r ? <><Link to={reference(r.report, page) ?? address("review")}>{r.by} · {r.verdict} · {r.date} · {r.commit.slice(0, 8)}</Link> — {r.scope}</> : "Pending"}</p>)}
+          {r ? <>{recordLink(reference(r.report, page) ?? address("review"), [r.by, r.verdict, r.date, r.commit.slice(0, 8)].join(" · "))} — {r.scope}</> : "Pending"}</p>)}
         <ul>{page.limits.map(limit => <li key={limit}>{limit}</li>)}</ul>
         <a href={page.sources} target="_blank" rel="noreferrer">Private source index</a>
       </details>
@@ -76,7 +90,8 @@ function Article({ page }: { page: Page }) {
         a: ({href, children}) => {
           const url = reference(href ?? "", page);
           if (!url) return <>{children}</>;
-          if (url.startsWith("/knowledge")) return <Link to={url}>{children}</Link>;
+          if (url.startsWith("#")) return recordLink(address(page.id) + url, children);
+          if (url.startsWith("/knowledge")) return recordLink(url, children);
           return <a href={url} target={url.startsWith("https:") ? "_blank" : undefined} rel="noreferrer">{children}</a>;
         },
         table: ({children}) => <div className="kb-table" tabIndex={0}><table>{children}</table></div>,
@@ -85,7 +100,7 @@ function Article({ page }: { page: Page }) {
   </div>;
 }
 
-function RecordPage({ search }: { search: string }) {
+function RecordPage({ search, ...navigation }: { search: string } & Navigation) {
   const [page, setPage] = useState<Page>();
   const [error, setError] = useState("");
   useEffect(() => {
@@ -100,14 +115,18 @@ function RecordPage({ search }: { search: string }) {
     return () => controller.abort();
   }, [search]);
   if (error) return <p role="alert">{error} <a href="/knowledge">Open mathematics</a></p>;
-  return page ? <Article page={page} /> : <p role="status">Loading record…</p>;
+  return page ? <Article page={page} {...navigation} /> : <p role="status">Loading record…</p>;
 }
 
-export default function KnowledgeReader() {
+export default function KnowledgeReader({ embedded = false }: { embedded?: boolean }) {
   const active = useDevMode();
-  const { search } = useLocation();
+  const location = useLocation();
+  const [record, setRecord] = useState("/knowledge");
+  const { search, hash } = embedded ? new URL(record, window.location.origin) : location;
+  const content = active ? <RecordPage key={search} search={search} hash={hash} openSection={embedded ? setRecord : undefined} /> : <SignIn />;
+  if (embedded) return <section aria-label="Knowledge Base" className="kb kb-panel">{content}</section>;
   return <main className="kb">
-    <header><a href="/">Maths Tools</a> / Knowledge Base <a href="/?plan">Project plan</a></header>
-    {active ? <RecordPage key={search} search={search} /> : <SignIn />}
+    <header><a href="/">Maths Tools</a><ChevronRight size={14} />Knowledge Base <a href="/?plan">Project plan</a></header>
+    {content}
   </main>;
 }
