@@ -4,6 +4,7 @@ import { GET, POST } from "../../api/project-plan";
 import { deletePlanTask, emptyPlan, isProjectPlan, makeNode, withoutReviews } from "../../api/_projectPlan";
 import { planRequestedByUrl } from "../projectPlan/openPlan";
 import { mergeEdit } from "../projectPlan/mergePlan";
+import { targetToolNodes, TARGET_SECTION_ID } from "../projectPlan/targetTools";
 import { structureSections, treeForRoot, chapterDeliverableIds, cardDots, cardDotRows, chapterMatrix, studioRows, matrixHubs, routesById, withCatalogue } from "../projectPlan/catalogue";
 
 vi.mock("@vercel/blob", async importOriginal => ({
@@ -142,7 +143,7 @@ describe("shared project plan", () => {
   it("gives every playbook one card, starting empty, and keeps it stable", () => {
     const first = withCatalogue(emptyPlan);
     const cards = first.nodes.filter(node => node.id.startsWith("playbook:") && node.parent === null);
-    expect(cards).toHaveLength(23);
+    expect(cards).toHaveLength(24);
     expect(cards.map(card => card.id)).toContain("playbook:workbench");
     expect(cards.map(card => card.id)).not.toContain("playbook:ideas");
     expect(cards.map(card => card.id)).not.toContain("playbook:project-plan");
@@ -281,9 +282,9 @@ it("groups Structure by subject, keeping hubs and custom areas visible once", ()
   const roots = withCatalogue(emptyPlan).nodes.filter(n => n.parent === null && treeForRoot(n) === "site");
   const custom = makeNode("custom", null, "My area", "branch");
   const sections = structureSections([custom, ...roots]);
-  expect(sections.map(([name]) => name)).toEqual(["GCSE Maths", "A-Level", "Classroom", "Other areas"]);
+  expect(sections.map(([name]) => name)).toEqual(["GCSE Maths", "A-Level", "Classroom", "GCSE target tools (provisional)", "Other areas"]);
   expect(sections[1][1].map(n => n.id)).toEqual(expect.arrayContaining(["decision-overview", "further-mechanics"]));
-  expect(sections[3][1]).toEqual([custom]);
+  expect(sections[4][1]).toEqual([custom]);
   expect(sections.flatMap(([, nodes]) => nodes.map(n => n.id)).sort()).toEqual([custom, ...roots].map(n => n.id).sort());
 });
 
@@ -335,5 +336,45 @@ describe("Shared locations", () => {
     const unlinked = { ...initial, nodes: initial.nodes.map(n => n === books[0] ? { ...n, sharedIn: [] } : n) };
     expect(withCatalogue(unlinked)).toEqual(unlinked);
     expect(isProjectPlan(initial)).toBe(true);
+  });
+});
+
+describe("GCSE target tools (provisional cards)", () => {
+  const nodes = targetToolNodes;
+  const byId = new Map(nodes.map(node => [node.id, node]));
+
+  it("is one valid group of cards with unique ids, none of them a task", () => {
+    expect(byId.size).toBe(nodes.length);
+    expect(nodes.every(node => node.kind === "branch")).toBe(true);
+    expect(nodes.every(node => node.id.length <= 100 && node.title.length <= 120 && node.overview.length <= 500)).toBe(true);
+    expect(isProjectPlan({ ...emptyPlan, nodes })).toBe(true);
+  });
+
+  it("puts every target in exactly one thread and every sub-tool under one target", () => {
+    const targets = nodes.filter(node => node.id.startsWith("target:") && node.classification === undefined);
+    const threads = nodes.filter(node => node.id.startsWith("thread:"));
+    expect(threads.every(node => node.parent === TARGET_SECTION_ID)).toBe(true);
+    expect(targets).toHaveLength(150);
+    expect(targets.every(node => byId.get(node.parent!)?.id.startsWith("thread:"))).toBe(true);
+    const subtools = nodes.filter(node => node.classification === "subtool");
+    expect(subtools).toHaveLength(478);
+    expect(subtools.every(node => byId.get(node.parent!)?.id.startsWith("target:"))).toBe(true);
+  });
+
+  it("is added to the plan in its own group of the site tree, and never to the live registry", () => {
+    const seeded = withCatalogue({ ...emptyPlan });
+    expect(isProjectPlan(seeded)).toBe(true);
+    expect(seeded.nodes.filter(node => byId.has(node.id))).toHaveLength(nodes.length);
+    const section = seeded.nodes.find(node => node.id === TARGET_SECTION_ID)!;
+    expect(treeForRoot(section)).toBe("site");
+    expect(structureSections([section]).map(([subject]) => subject)).toEqual(["GCSE target tools (provisional)"]);
+    expect(routesById.has(TARGET_SECTION_ID) || nodes.some(node => routesById.has(node.id))).toBe(false);
+  });
+
+  it("keeps the suggested splits as seeded progressions on its playbook card, not as changes to the tools", () => {
+    const seeded = withCatalogue({ ...emptyPlan });
+    const tasks = seeded.nodes.filter(node => node.parent === "playbook:gcse-target-tools");
+    expect(tasks.map(task => task.title).join(" ")).toMatch(/Indices.*Percentages.*Expanding Brackets.*Algebra Tiles/);
+    expect(tasks.every(task => task.kind === "task" && task.list === "progression")).toBe(true);
   });
 });
