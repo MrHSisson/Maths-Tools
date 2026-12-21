@@ -40,6 +40,13 @@ Also brings in Codex's refreshed Maths Tools icon (branch `codex/maths-app-icon`
 Agent: Claude Code
 Notes: Planner Handoff block "standalone Generators restyle".
 
+## 2026-12-21 — Generators: the options panel no longer scrolls on its own
+
+On the four PDF generators the controls panel is no longer sticky or height-capped, so it never scrolls inside itself: the page scrolls instead (`GeneratorWorkspace` in `src/shared/components/GeneratorChrome.tsx`, and the Functional Skills panel). Classic pages are unchanged.
+
+Agent: Claude Code
+Notes: Planner Handoff block "standalone Generators restyle".
+
 ## 2026-12-20 — Algebra Tiles and Negative Counters restyled; desktop only
 
 The two whiteboard sandboxes (`src/tools/Interactive/AlgebraTiles.tsx`, `NegativeCounters.tsx`) had the old dark-blue header bar with a white Home label and burger. They now share `src/shared/components/SandboxChrome.tsx`: a `PAGE_BG` header with a hairline under it, a round Home button, a `font-semibold` title and a round menu button (`SandboxHeader`). Chrome only: the tray, canvas, tools, hotbar and menu contents are unchanged.
