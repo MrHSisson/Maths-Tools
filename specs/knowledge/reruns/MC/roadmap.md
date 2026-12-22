@@ -37,7 +37,7 @@ The books differ in order (catalogues §1). This is the order that all five sour
 - Where students go wrong: adding or subtracting the wrong way round (E38); using the wrong kinetic energy at the start of a stage (E78, 560 J rather than 630 J); showing too little in a "show that" (E10, E24).
 
 ### Stage 4. Potential energy and conservation of mechanical energy
-- GPE = mgh with h the vertical height change, however long the path (C1 section 3; H5 printed p100, "2 Gravitational potential energy"; FM6). When only gravity (and elastic forces) do work, the sum of the energies is conserved. For a journey from rest to rest the kinetic terms cancel (C1 WE 1.13).
+- GPE = mgh, for constant g near the surface, with h the vertical height change, however long the path (C1 section 3; H5 printed p100, "2 Gravitational potential energy"; FM6). Where gravity varies with distance, Hodder 5 alone gives GPE = −GMm/r (printed pp115–116, Example 5.18; no exam entry), which is beyond the other two series. When only gravity (and elastic forces) do work, the sum of the energies is conserved. For a journey from rest to rest the kinetic terms cancel (C1 WE 1.13).
 - Exam: the largest family. Gravity-only energy chains (F2: 19 entries, tied with F8 at 19) have 11 of the 19 in Legacy 1; with drive or resistance they join Stage 3.
 - Where students go wrong: the wrong height (E20 and E34: 1.2cos20° for 1.2(1 − cos20°); E49: 5cos20° for 5cos70°); one of two energies used (E6); constant-acceleration equations where energy was required (E10, E29, E73).
 
@@ -48,8 +48,8 @@ The books differ in order (catalogues §1). This is the order that all five sour
 - Where students go wrong: confusing work and power (E23, E27); using the wrong force in P = Fv (E3); multiplying by a speed instead of dividing by 60 s (E50); leaving the answer in W when kW was asked (E39, E25).
 
 ### Stage 6. Vehicles: drive, resistance and constant power
-- The driving force of an engine of power P at speed v is P/v (FM8). Newton's second law then gives D − R (∓ mg sinθ) = ma (FM9). At steady or maximum speed D = R plus the weight component up a slope.
-- Resistance laws printed: constant, kv (the form in C-10, C-38, C-41, C-50, L2-3, L2-5 and L2-34), kv² in a differential-equation item, k v^(3/2) in one Cambridge exercise (FM10).
+- The driving force of an engine of power P at speed v is P/v (FM8). Newton's second law then gives D − R (∓ mg sinθ) = ma (FM9). At steady or maximum speed D = R, plus the weight component up a slope and minus it down one (C-52 and L1-28(c) are downhill).
+- Resistance laws printed: constant, kv (the form in C-10, C-38, C-41, C-50, L2-3, L2-5 and L2-34), kv² in a differential-equation item (L1-40) and with P = Fv (Oxford 7.1B Q16, Q17, printed p215), a resistance 600 + v² with engine power proportional to speed (Oxford 7.1B Q15, printed p214), and k v^(3/2) in one Cambridge exercise (FM10). Power is not always a fixed value.
 - Exam: 18 level-road entries and 6 slope entries (F11, F12). The chain read from the members listed in catalogues §5.1 (C-10, C-15, C-38, C-41, C-50, L1-10, L1-28) is: at maximum speed set the drive equal to the resistance to get the constant k or the power, then find the drive at a different speed and hence the acceleration, and sometimes critique the model (catalogues §5.1).
 - Where students go wrong: the same driving force at two speeds (E18); the driving force confused with the resultant (E18, E41, E44); not stating that the drive equals the resistance when "fully justify" is asked (E12); the weight component added or subtracted wrongly (E39, E56, E60, E65); speeds not converted from km h⁻¹ (E25).
 

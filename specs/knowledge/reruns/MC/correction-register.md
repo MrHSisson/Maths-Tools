@@ -135,3 +135,12 @@ Codex's second review returned the rerun for correction (17 criteria fail, one c
 | Correction register: individual keys for earlier findings (area-proof distinction, E10, graph detail) | C | This section lists each second-audit finding on its own row; the earlier grouped rows in A–E are kept for history | — | Partly fixed |
 
 Open items after this pass: the rows marked Open or Partly fixed above. None changes a formula or a worked answer. The audit's own limits stand (it did not re-solve the 267 exercises or the 109 S classifications).
+
+## I. Agent audit, Sonnet round (22 Dec 2026)
+
+Three fresh-context agents audited MC against the sources with the blocker / discrepancy rule. Their reports are in [agent-audit/](agent-audit/). This is an agent audit, not independent approval. Opus round: pending (to be run only once this round has no blockers; if the launch is refused it waits for Harry).
+
+**Formulas agent** (`agent-audit/formulas.md`): 2 blockers, 15 discrepancies. Both blockers fixed: B1 the list of resistance laws (Oxford 7.1B Q15–Q17 on printed pp214–215, which I re-viewed myself; the agent had put Q16 on p214, it is p215) and B2 the missing condition on mgh (Hodder 5 Example 5.18, GPE = −GMm/r). Discrepancies fixed: kv entry list, C-15 reversed order, downhill steady speed, "light" in FM12, FM3 and FM7 conditions, FM13 and FM16 anchors, H8 Ex 8.2 rules, FM15 lists, C-39 in FM5, C1 WE 1.16 wording. Not changed: by/against remark placement (body text, trivial); H5 p104 and p108 citation for FM2 and FM8 (added to §1 sequence earlier).
+
+The agent did not view most Hodder pages, Oxford pages 1, 4–10 and 13–18, or build a case table from every worked example, so the formulas layer is audited at the points it names and not exhaustively. The Opus round and the structure agent cover part of that.
+
