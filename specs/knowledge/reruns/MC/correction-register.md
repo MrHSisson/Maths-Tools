@@ -98,7 +98,7 @@ None. I did not find an audit finding that I could show was wrong. Where an audi
 
 ## H. Second audit (Codex, commit `c98264c8`, `audit-findings.md`), one row per finding
 
-Codex's second review returned the rerun for correction (17 criteria fail, one cannot be told). It fails a criterion on any defect, with no severity levels, so the verdict is wider than the damage. I graded each finding by whether a reader building from this folder could be taught something false or misled about what the sources say (**A**), could misread what a book or report says (**B**), or finds a tidy-up (**C**). "Verified" means I re-read the page or scheme image or recomputed on 22 Dec 2026. Nothing here is independent approval.
+Codex's second review returned the rerun for correction (17 criteria fail, one cannot be told). It fails a criterion on any defect, with no severity levels, so the verdict is wider than the damage. I graded each finding by its effect on deployment (the rule in [audit-criteria.md](../audit-criteria.md), addendum): a **blocker** would change what is built or what a question may ask; a **discrepancy** would not. In the table, grade A is a blocker. Grades B and C are discrepancies: B is a misreading of what a book or report says, C a tidy-up. Under that rule the remaining open rows are all discrepancies, none is a blocker. "Verified" means I re-read the page or scheme image or recomputed on 22 Dec 2026. Nothing here is independent approval.
 
 | Audit finding | Grade | Action | Verification | Status |
 |---|---|---|---|---|
