@@ -2,7 +2,7 @@
 
 A readable route through the topic as the three textbook series and the exam papers present it. Every statement points to an entry in [catalogues.md](catalogues.md) (P = statement of the method, E = error, F = exam chain family, X = conflict, § = section), to a row in [cases.md](cases.md), or to a page, or is marked (J) as my judgement.
 
-**Status.** Built by Claude on 22 Dec 2026, overview first. Self-checked only. It is not an independent approval. It is a consolidation of what the books and papers contain, not a design for any tool.
+**Status.** Built by Claude on 22 Dec 2026, overview first. Self-checked, then audited by two fresh-context agents (22 Dec 2026). It is not an independent approval. It is a consolidation of what the books and papers contain, not a design for any tool.
 
 **Sources consolidated.** Cambridge 2 chapter 2, Hodder chapter 9 and Oxford 7.3 (87 numbered exercise questions); 33 exam entries, 138 marks: 20 current (C-1 to C-20) and 13 Legacy 1 (L1-1 to L1-13), with their schemes and the 26 numbered examiner reports.
 
@@ -27,7 +27,7 @@ The order below is one that all three books' content supports (J). The books' ow
 - Derivatives behave like quotients: d²x/dt² is LT⁻², not the square of dx/dt (C2 p15–16).
 - The common quantities and their dimensions are in catalogues §3.1.
 - Exam: one-mark "circle your answer" or "state" items (F1: power, impulse, force), and as the first part of a longer question (F5).
-- Where students go wrong: wrong recall of a quantity, most often g, force, power and density (E1 to E5).
+- Where students go wrong: wrong recall of a quantity: power, impulse, g, force, density, energy, angular speed and mass per unit length (E1 to E5).
 
 ### Stage 3. Dimensionless quantities
 - Numbers including π and e, angles, trigonometric ratios, and ratios of like quantities such as the coefficients of friction and restitution have no dimensions (P2).
@@ -44,17 +44,17 @@ The order below is one that all three books' content supports (J). The books' ow
 - Where students go wrong: units instead of M, L, T (E14); trying to derive the formula instead of checking it (E20); leaving a number in front of the dimensions (E18).
 
 ### Stage 5. Dimensions of an unknown constant
-- Make the constant the subject, or write the dimensional equation and solve for [constant] (cases T5).
+- Make the constant the subject, or write the dimensional equation and solve for [constant] (cases T5). The C-9 and C-16 reports also show setting [k] = MᵅLᵝTᵞ and solving for the powers.
 - The answer can then be interpreted: [k] = LT⁻² means k is an acceleration (C-7(b)).
 - The recurring example is G, with dimensions M⁻¹L³T⁻² (catalogues §5.1).
 - Exam: F3 (8 entries), and the first part of F5.
 
 ### Stage 6. Predicting a formula
 - Assume the quantity is a product of powers of the quantities it depends on, with a dimensionless constant; write the dimensions of both sides; equate the powers of M, L and T; solve; write the formula (P8; O p226).
-- A zero power means the quantity does not appear (the mass of a pendulum, the density of a draining liquid). When one quantity alone carries M and the left side has none, saying so earns a mark (P14).
-- With two unknown powers there are still three equations (WE 2.9(c), OB-4, C-19(b)).
+- A zero power means the quantity does not appear (the mass of a pendulum, the density of a draining liquid). When one quantity alone carries M and the left side has none, the schemes for C-19(a), L1-6 and L1-8(a) give a mark for showing its power is 0 (P14).
+- With two unknown powers there may be three equations (WE 2.9(c), OB-4) or only two, when M is absent or cancels (C-6(b), C-9(b), C-19(b)).
 - With more than three unknown powers the dimensions alone give only three equations (P9). The sources then use data, symmetry, a tie between powers or a power already given (catalogues §3.2, note under the table).
-- Exam: the largest share of marks. F4, F5, F6 and F7 together are 17 entries and 89 of the 138 marks; the power-finding parts alone are 65 marks (catalogues §6). Schemes reward a dimensional equation with most dimensions right, then three equations, then the values (Record).
+- Exam: the largest share of marks. F4, F5, F6 and F7 together are 17 entries and 89 of the 138 marks; the power-finding parts alone are 65 marks (catalogues §6). Marks usually go to a dimensional equation with most dimensions right and then to the values; some schemes also give a mark for the three equations (C-13(b), C-14(b), C-18(b), L1-3, L1-5, L1-7(b), L1-9(b)) (Record).
 - Where students go wrong: index laws and collecting terms (E8), simultaneous equations (E9), joining terms with + (E10).
 
 ### Stage 7. What the method can and cannot tell you, and using the result
@@ -81,12 +81,12 @@ The order below is one that all three books' content supports (J). The books' ow
 | Total | | 33 | 138 |
 
 - Stems often give a unit where a dimension is needed (kg m⁻² in C-6, N m² kg⁻² in C-10(b), N m⁻² in L1-9).
-- Whether units are accepted in place of dimensions varies from scheme to scheme (catalogues §7.3). Writing M, L, T is the form every scheme shown accepts (J).
+- Whether units are accepted in place of dimensions varies from scheme to scheme (catalogues §7.3). Writing M, L, T is the form every scheme shown accepts (J). The C-7 report states generally that dimensional analysis questions need dimensions, not units, and the C-17 report advises the standard notation.
 - A "show" or "fully justify" part expects each term's dimensions and a stated conclusion (C-12).
 
 ## 4. How students go wrong
 
-The full list with entries is catalogues §7. In order of how often the reports return to them (J):
+The full list with entries is catalogues §7. In groups (J):
 1. A wrong dimension for a known quantity (E1 to E7).
 2. Algebra with the powers: index laws, collecting, simultaneous equations (E8 to E10).
 3. Language for dimensionless quantities and number factors (E11 to E13).
@@ -96,5 +96,5 @@ The full list with entries is catalogues §7. In order of how often the reports 
 
 - The quantities belong to other topics; only their dimensions are needed here.
 - Only M, L, T are used in the exam entries. Temperature appears once in an Oxford question (catalogues §8, ambiguities).
-- Before reusing a textbook question, check the printed defects (catalogues §8.2) and the conflicts X1 to X4. In particular the Cambridge claim that a pendulum's period is shown to be independent of θ should not be repeated (X1).
+- Before reusing a textbook question, check the printed defects (catalogues §8.2) and the conflicts X1 to X4. In particular, do not present independence from θ (true for small angles) as something dimensional analysis shows (X1).
 - Exercise answers are my own: the supplied books print none (catalogues §9).

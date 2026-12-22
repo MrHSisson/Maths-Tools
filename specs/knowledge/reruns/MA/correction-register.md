@@ -28,5 +28,15 @@ What the overview-first rebuild of 22 Dec 2026 changed against the first version
 ## C. Checked and unchanged
 All 33 entries: the answers in [exam-record.md](exam-record.md) agree with the question and scheme pages viewed again. The totals by step (K1 9 parts / 10 marks, K2 4 / 15, K3 15 / 43, K4 17 / 65, K5 2 / 5) are unchanged.
 
-## D. Audit
-None yet for this rebuild.
+## D. Audit, Sonnet round (22 Dec 2026)
+Two fresh-context agents judged from page images. Reports: [agent-audit/sonnet-exam.md](agent-audit/sonnet-exam.md), [agent-audit/sonnet-books.md](agent-audit/sonnet-books.md).
+
+| Part | Blockers | Discrepancies |
+|---|---|---|
+| Exam and specification | 1 | 21 |
+| Textbooks | 0 | 10 |
+
+- **Blocker, fixed:** the roadmap said two unknown powers still give three equations. With M absent or cancelling there are only two (C-6(b), C-9(b), C-19(b)).
+- **Discrepancies:** fixed after checking against the page, except one not recorded: the low-resolution formula in the L1-8 report, which may read 1/g for l/g.
+- The exam auditor's re-solved answers agreed with all 33 entries; the textbook auditor's recomputed answers agreed with every textbook row of cases.md.
+- A second round on a different model is separate. This is not independent approval.

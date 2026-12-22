@@ -1,6 +1,6 @@
 # MA Dimensional analysis: entry page (rerun)
 
-Status: **rebuilt overview first, self-checked, not independently approved.** Rebuilt on 22 Dec 2026. No claim is made that any generator or tool can be built from this without further work, and nothing here designs a tool.
+Status: **rebuilt overview first, self-checked and agent-audited, not independently approved.** Rebuilt on 22 Dec 2026. No claim is made that any generator or tool can be built from this without further work, and nothing here designs a tool.
 
 What this topic folder holds:
 

@@ -2,7 +2,7 @@
 
 Topic: Further Mechanics, dimensional analysis (AQA 7366 / 7367, section 3.3.1). This is the lookup layer. The readable layer is [roadmap.md](roadmap.md); the row-by-row evidence is [cases.md](cases.md).
 
-**Status.** Built by Claude on 22 Dec 2026, overview first: every source page was read, the case tables were completed, and then the statements here were written. Self-checked only. It is not an independent approval, and it makes no claim that any generator or tool can be built from it without further work.
+**Status.** Built by Claude on 22 Dec 2026, overview first: every source page was read, the case tables were completed, and then the statements here were written. Self-checked, then audited by two fresh-context agents on 22 Dec 2026 ([agent-audit](agent-audit/)). It is not an independent approval, and it makes no claim that any generator or tool can be built from it without further work.
 
 **How every statement is marked.**
 - A page citation means the statement is printed there.
@@ -21,7 +21,7 @@ Sections: 1 starting points · 2 vocabulary · 3 dimensions and the statements o
 
 | Source | Starts with | Sequence |
 |---|---|---|
-| Cambridge 2 | "Before you start" checks (indices, rearranging, simultaneous equations, proportion, radians, units) and a short "What is dimensional analysis?" (p1–2); then section 1 "Defining and calculating dimensions" (p3) | §1 dimensions and notation, finding dimensions, dimensionless quantities (p3–6; WE 2.1–2.2, Exercise 2A) → §2 sums, differences and angles, including consistency and SI unit names (p8–13; WE 2.3–2.5, Exercise 2B, Work It Out 2.1) → §3 dimensions from units and derivatives, converting units, predicting formulae (p14–20; WE 2.6–2.10, Exercise 2C) → §4 summary table (Exercise 2D), checklist, Mixed practice 2 (p21–25) |
+| Cambridge 2 | "Before you start" checks (indices, rearranging, simultaneous equations, proportion, area and volume, radians, velocity, acceleration and force with units, kinetic and potential energy) and a short "What is dimensional analysis?" (p1–2); then section 1 "Defining and calculating dimensions" (p3) | §1 dimensions and notation, finding dimensions, dimensionless quantities (p3–6; WE 2.1–2.2, Exercise 2A) → §2 sums, differences and angles, including consistency and SI unit names (p8–13; WE 2.3–2.5, Exercise 2B, Work It Out 2.1) → §3 dimensions from units and derivatives, converting units, predicting formulae (p14–20; WE 2.6–2.10, Exercise 2C) → §4 summary table (Exercise 2D), checklist, Mixed practice 2 (p21–25) |
 | Hodder 9 | A rhyme mixing units as a discussion point (printed p201), then area as the first quantity: four area formulae share the form number × length × length (p202) | [Area] = L² → further quantities: speed, acceleration, force (p203) → Example 9.1 energy (p203–204) → dimensionless quantities (p204) → other unit systems, change of units (p204–205; Example 9.2) → Activity 9.1 table (p205–206) → dimensional consistency (p206–207; Examples 9.3, 9.4) → finding the form of a relationship, pendulum, Example 9.5 (p207–209) → limits of "the method of dimensions" (p209) → Exercise 9.1 (p210–213) → key points (p213) |
 | Oxford 7.3 | Two purposes of dimensional analysis: checking a formula and building one (printed p224) | dimensions and notation, Example 1 (p224) → Exercise 7.3A (p225) → strategy box and Example 2, pendulum (p226) → Exercise 7.3B (p226–227) |
 
@@ -48,7 +48,7 @@ Exercise sets: Cambridge 2A 11, 2B 10 (+ Work It Out 2.1), 2C 14, 2D table, Mixe
 | method of dimensions, dimensional analysis | finding the form of a formula | H p209 |
 | dimensional equation | the equation of powers | O p226 |
 
-Command words in the exam entries: state and circle (C-1, C-4, C-8, C-11), circle (C-20), state (C-6(a), C-10(a)), write down (L1-9(a)(i)), determine (C-5, C-13(a), C-18(b), L1-1, L1-2, L1-9(a)(ii)), find, show (C-9(a), C-12, C-14(a), C-15, C-18(a), L1-6, L1-8(a)), explain (C-2(a), C-19(a)), "state what can be deduced" (C-7(b)), "fully justify" (C-12).
+Command words in the exam entries: state and circle (C-1, C-4, C-8, C-11), circle (C-20), state (C-6(a), C-10(a)), write down (L1-9(a)(i)), determine (C-5, C-13(a), C-14(b), C-18(b), L1-1, L1-2, L1-9(a)(ii)), express in terms of (L1-8(b)), find, show (C-9(a), C-12, C-14(a), C-15, C-18(a), L1-6, L1-8(a)), explain (C-2(a), C-19(a)), "state what can be deduced" (C-7(b)), "fully justify" (C-12).
 
 Letters used for the unknown powers: a, b, c; α, β, γ; x, y, z. Letters used for the constant: k, p (C-13), A (C2 WE 2.10), C (L1-4, where it has dimensions).
 
@@ -79,6 +79,11 @@ Letters used for the unknown powers: a, b, c; α, β, γ; x, y, z. Letters used 
 | Young's modulus | ML⁻¹T⁻² | | asked (2B-9) |
 | gravitational constant G | M⁻¹L³T⁻² | N m² kg⁻² | printed Cm C-14 |
 | moment of inertia | ML² | kg m² | printed Cm C-18; asked 2D, OA-12 |
+| mass per unit length | ML⁻¹ | | printed L1m report on L1-3; asked MP-12 |
+| angular momentum (moment of momentum) | ML²T⁻¹ | | asked (2B-7) |
+| Planck constant | ML²T⁻¹ | | asked (2A-11) |
+| yank (rate of change of force) | MLT⁻³ | | asked (2C-4) |
+| sievert (J kg⁻¹) | L²T⁻² | J kg⁻¹ | asked (2C-2) |
 | angular velocity; angular acceleration | T⁻¹; T⁻² | rad s⁻¹; | printed C2 p10; asked 2B-5 |
 | frequency | T⁻¹ | Hz | printed C2 p14 |
 | volume rate of flow | L³T⁻¹ | m³ s⁻¹ | asked (H-7, OB-10); needed but not stated in L1-9(b) |
@@ -100,8 +105,8 @@ Letters used for the unknown powers: a, b, c; α, β, γ; x, y, z. Letters used 
 | P10 | The choice of quantities is a modelling assumption and may need review | | H p209 |
 | P11 | The method does not give the dimensionless constant | it needs data or mechanics (H Ex 9.5, H-3, H-4, H-5) | H p208 |
 | P12 | An angle cannot be detected by the method; its effect sits inside the constant | see the conflict in §8 | H p208 |
-| P13 | Units cannot always be recovered from dimensions | radians and hertz both sit on T⁻¹ | C2 p14 |
-| P14 | If one quantity is the only one carrying a base dimension and the left side has none of it, its power is 0 | schemes give a mark for saying so | Cm and L1m: C-19(a), L1-6, L1-8(a) |
+| P13 | Units cannot always be recovered from dimensions | radians per second and hertz both sit on T⁻¹ | C2 p14 |
+| P14 | If one quantity is the only one carrying a base dimension and the left side has none of it, its power is 0 | C-19(a), L1-6 and L1-8(a) give a mark for it; not every zero power earns one | Cm and L1m: C-19(a), L1-6, L1-8(a) |
 
 Arguments of sine and cosine are angles and so dimensionless: 2C-6 and MP-7 rely on this; the books do not print it as a separate rule (J).
 
@@ -171,7 +176,7 @@ By set: current paper F1 4, F2 2, F3 4, F4 2, F5 5, F6 2, F7 1 (20 entries, 64 m
 
 ### 5.2 Repeats and shared contexts
 - L1-5 is MP-13 (printed "© AQA 2009"); L1-6 is MP-16 ("© AQA 2008"). Identical questions.
-- Same context, different question (J): height reached by a ball (C-2 thrown up; L1-5 and H-5 bouncing); waves (L1-6, H-2, OB-9 speed; C-9 wavelength); leaking tank (C-19, OB-6, H-3); flow in a pipe (L1-9, H-7, OB-10); pendulum (L1-8, WE 2.10, H p207, O Ex 2); lifetime of a planet or star (C-14, L1-7, H-10).
+- Same context, different question (J): height reached by a ball (C-2 thrown up; L1-5 and H-5 bouncing); waves (L1-6, H-2, OB-9 speed; C-9 wavelength); leaking tank (C-19, L1-4, OB-6, H-3); flow in a pipe (L1-9, H-7, OB-10); pendulum (C-18(b), L1-8, WE 2.10, H p207, O Ex 2); path of a projectile (C-7, 2B-10, H-6); lifetime of a planet or star (C-14, L1-7, H-10).
 
 ## 6. Exam entries by working step
 
@@ -195,20 +200,20 @@ The K-steps are the labels used in the exam record (J). A part has one primary l
 | E1 | Wrong recall of a quantity: power as ML²T⁻¹ or ML²T⁻² | C-1 |
 | E2 | Impulse as MLT⁻² | C-4 |
 | E3 | g written as MLT⁻² (and T for a distance) | L1-2, L1-4, L1-5 |
-| E4 | Force written with the wrong power of T (MLT⁻¹), or as LT⁻² | L1-3, L1-7 |
+| E4 | Force written with the wrong power of T (MLT⁻¹), as LT⁻², or not as MLT⁻² | L1-3, L1-7, L1-10 |
 | E5 | Density, energy, angular speed or mass per unit length wrong | C-3, C-16, C-18, L1-3 |
 | E6 | x² given L; extension not seen as a length; force not known | L1-7, L1-12 |
 | E7 | gt² given LT⁻² or LT⁻¹ | C-9 |
-| E8 | Index laws: (ML⁻³)ᵝ written as MᵝL⁻³; terms not collected; index slips | L1-6, C-18, C-2, C-9, L1-3, L1-10 |
+| E8 | Index laws and algebra: (ML⁻³)ᵝ written as MᵝL⁻³; terms not collected; index slips; minor algebraic errors | C-2, C-5, C-9, C-10, C-18, L1-3, L1-4, L1-6, L1-10 |
 | E9 | Simultaneous equations formed or solved wrongly | C-3, C-10, C-17, C-18 |
 | E10 | Terms joined with + where they multiply | C-10 |
 | E11 | "k is a constant" or "k has no units" instead of dimensionless | C-2, C-5 (C-5: "a constant") |
 | E12 | Writing [k] = 0 to mean dimensionless | C-9 |
 | E13 | The dimensions of a number factor not dealt with (2π not mentioned; ½ not known to be dimensionless) | C-5, C-18 |
-| E14 | Units (kg, m, s) used in place of M, L, T | C-6, C-16, C-17, L1-1; C-7 report states no marks for units |
+| E14 | Units (kg, m, s) used in place of M, L, T (rare where the report says how often) | C-3, C-5, C-6, C-9, C-10, C-17, L1-1; the C-7 and C-16 reports state what such working scores |
 | E15 | Notation: confusion over using M inside the notation; square brackets rarely used; notation unfamiliar | C-3, L1-1, L1-4 |
 | E16 | Wrong results for [k] such as T⁻¹, T⁻², LT⁻¹ or "dimensionless" | C-7 |
-| E17 | Dimensions of a quantity or of k omitted | C-6 |
+| E17 | Wrong dimensions for a quantity, or those of k left out | C-6 |
 | E18 | Number left in front of the dimensions, as (5/2)MLT⁻² | L1-2 |
 | E19 | Circular argument: started from T = 2π√(l/g) and "showed" T = T | L1-8 |
 | E20 | Tried to derive the formula when asked to check it | L1-1 |
@@ -221,6 +226,8 @@ Reports exist for C-1 to C-10, C-16 to C-18 and L1-1 to L1-13. None for C-11 to 
 - Do not assume a lettered quantity is dimensionless unless told (C2 p14).
 - d²x/dt² is not (dx/dt)²: its dimensions are LT⁻², not L²T⁻² (C2 p15–16).
 - Putting a number in for g hides its dimensions (H p207).
+- Dimensions are not the same as units (O p224).
+- A consistent formula is not necessarily right; an inconsistent one is certainly wrong (H p207).
 - The limits of the method: P8 to P10 above (H p209).
 
 ### 7.3 How the schemes treat units in place of dimensions
@@ -235,14 +242,16 @@ The treatment is set question by question. It is not one rule.
 | C-16 | units condoned for the method mark only |
 | C-17 | units condoned; the report says the question did not ask for dimensional analysis |
 
-Other marking points printed: C-17 gives full marks for correct values with no working (NMS 3/3); C-5 has a separate mark for [2π] = 1; C-12 has a mark for explaining that ½ is dimensionless, and the concluding mark does not depend on it; "show" parts carry a reasoning mark for a complete argument (C-9(a), C-14(a), C-15, C-16, C-18(a)).
+Other marking points printed: C-17 gives full marks for correct values with no working (NMS 3/3); C-5 has a separate mark for [2π] = 1; C-12 has a mark for explaining that ½ is dimensionless, and the concluding mark does not depend on it; parts with a reasoning mark for a complete argument are C-9(a), C-14(a), C-15 and C-18(a) ("show") and C-16 ("find").
+
+Two reports give general advice. C-7: in dimensional analysis questions students must use dimensions and not units, and SI units in their place score nothing. C-17: units were accepted there because the question did not ask for dimensional analysis, but future questions may, so the standard notation is advised.
 
 ## 8. Conflicts, ambiguities and printed defects
 
 ### 8.1 Where sources differ or overreach
 | # | Matter |
 |---|---|
-| X1 | C2 WE 2.10(b) says the pendulum formula shows T is independent of θ. θ was not in the assumed form, and H p208 says an angle cannot feature in the argument and that the constant does vary with θ for larger swings. The Cambridge deduction about θ does not follow from dimensional analysis (J). |
+| X1 | C2 WE 2.10(b) says that for small angles the period is independent of θ, giving the absence of θ from the formula as the reason. θ was not in the assumed form, and H p208 says an angle cannot feature in the argument and that the constant varies with θ for larger swings. The small-angle statement agrees with H; deducing it from dimensions does not follow (J). |
 | X2 | 2C-12 gives the period of a piano wire as 2πF^α m^β l^γ, which leads to 2π√(ml/F). MP-12's Mersenne law f = (1/2l)√(F/μ) gives a period of 2√(ml/F). Dimensions cannot tell the two apart; the book does not connect them (J). |
 | X3 | MP-18 calls c only "a constant" yet needs it dimensionless, against the warning on C2 p14 (J). |
 | X4 | WIO 2.1 asks for "the correct formula". Consistency rules out two options; it cannot prove the third (P6) (J). |
@@ -265,6 +274,11 @@ Outside dimensional analysis, two printed models differ from standard physics by
 | OA-9 | masses named m₁, m₂; the formula uses m and M | |
 | OA-12 | weight W named and drawn; the formula uses mgL | |
 | OB-9 | g called "the gravitational constant" | it is the acceleration due to gravity |
+| OB-2 | the last term has M²y over (m + M)x; for a vertical fall over x and a stop over y it is M²x over (m + M)y, without the π (J) | the consistency verdict is unchanged; do not reuse the formula as true |
+| L1m L1-8(b) | the second line prints T⁻² where it should be T^(−2c) | the equation −2c = 1 that follows is right |
+| L1 L1-13 | the Sun's mass is printed mₗ (letter l); the formula uses m₁ | |
+| C2 2A-11 | λ = h/(mv) is called an "energy–frequency relationship" | it relates wavelength to momentum |
+| Cm report on C-9 | the paragraph on part (b) blames errors on gt², which is in part (a)'s formula | |
 
 Ambiguous: OB-1 calls λ "a coefficient of elasticity" (a modulus, with the dimensions of force, is the reading that gives sensible results, J). OB-9 says "There is a dimensionless quantity in the equation" without saying which. OA-1(g) asks whether temperature is dimensionless, which the M, L, T system does not settle.
 
@@ -272,6 +286,6 @@ Ambiguous: OB-1 calls λ "a coefficient of elasticity" (a modulus, with the dime
 - The supplied textbook files print no answers to the exercises; every exercise answer is my own.
 - Only the MA page of each specification PDF was read. No formulae booklet was examined.
 - Mark-scheme credit codes beyond what is printed are out of scope (Harry's decision).
-- The exam files are compilations without paper dates, apart from the two reprints marked 2008 and 2009.
+- The exam files carry no paper dates; the only dates are on the two textbook reprints (2008, 2009).
 - The family grouping (§5), the K-steps (§6) and the groupings marked (J) are mine.
-- Self-checked. No independent audit of this rebuild yet.
+- Self-checked and agent-audited ([correction-register.md](correction-register.md)). That is not independent approval.

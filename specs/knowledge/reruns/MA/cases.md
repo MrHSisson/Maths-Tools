@@ -2,7 +2,7 @@
 
 Topic: dimensional analysis (AQA 7366 / 7367, section 3.3.1). This is the evidence table the [roadmap](roadmap.md) and [catalogues](catalogues.md) are written from. It was built from the page images before the rules were written (the order in [brief.md](../brief.md), "Overview first").
 
-**Status.** Built by Claude on 22 Dec 2026. Self-checked only. It is not an independent approval.
+**Status.** Built by Claude on 22 Dec 2026. Self-checked, then audited by two fresh-context agents. It is not an independent approval.
 
 **Reading it.**
 - One row is one question, or one part of a question when the parts ask for different things. A question that asks for two things appears in two tables, with its part letter.
@@ -49,6 +49,7 @@ The quantity is named, defined, given by a formula or given by its unit. No unkn
 | MP-17(a, b) | C2 p25 | surface tension; density | MT⁻²; ML⁻³ | recall |
 | H Ex 9.1(i, ii) | H p203–204 | KE, GPE, work; comment | all ML²T⁻²; they are one quantity, energy | comment asked |
 | Activity 9.1 | H p205–206 | table: formula, dimensions, SI unit for 20 named quantities and blank lines | as catalogues §2 | recall table |
+| H discussion point | H p203 | find volume formulae and show each gives L³ | L³ | open task in the margin |
 | H-2(i) | H p210 | v, h, ρ, g | LT⁻¹; L; ML⁻³; LT⁻² | first part of a prediction |
 | O Ex 1(a) | O p224 | KE = ½mv² | ML²T⁻² | |
 | OA-2(a–c) | O p225 | velocity, acceleration; force then work; momentum | LT⁻¹, LT⁻²; MLT⁻², ML²T⁻²; MLT⁻¹ | |
@@ -63,6 +64,8 @@ The quantity is named, defined, given by a formula or given by its unit. No unkn
 | C-15 | current | v = rω, "show that the dimensions of angular speed are T⁻¹" | T⁻¹ | "show" wording for a named quantity |
 | L1-9(a)(i) | Legacy | viscosity, unit kg m⁻¹ s⁻¹ given | ML⁻¹T⁻¹ | from unit |
 | L1-9(a)(ii) | Legacy | excess pressure, unit N m⁻² given | ML⁻¹T⁻² | from unit |
+
+H p201 has a further discussion point with no dimensions to calculate: make up a statement that mixes units of different quantities, like the rhyme beside it.
 
 ## T2. Dimensionless quantities and numbers
 
@@ -117,7 +120,7 @@ Exposition: [u + v], Σmv and ∫v dt (C2 p8).
 | OA-5 | O p225 | show ut and ½at² have dimension L | yes | two terms |
 | OA-9 | O p225 | show the pulley-tension expression is a force | MLT⁻² | expression against a named quantity |
 | OA-13(a–f) | O p225 | which are inconsistent | a, b, c inconsistent; d, e, f consistent | six in a set |
-| OB-2 | O p226 | is the given resisting-force formula consistent? | yes (both parts MLT⁻²) | same setting as L1-2; consistency cannot test the factor π |
+| OB-2 | O p226 | is the given resisting-force formula consistent? | yes (both parts MLT⁻²) | same setting as L1-2; consistency cannot test the factor π, and x and y appear swapped (catalogues §8.2) |
 | C-12 | current | show s = ut − gt²/2 is consistent, fully justify | all L; 2 has none | 4 marks; R1 needs a conclusion |
 | C-20 | current | exactly one of four formulae is consistent | Fl = mv² | multiple choice |
 | L1-1 | Legacy | power may be measured in N m s⁻¹; determine whether P = … is consistent | all four terms ML²T⁻³, so consistent | 6 marks; trig factor; left side from a unit |
@@ -149,9 +152,9 @@ Exposition: [u + v], Σmv and ∫v dt (C2 p8).
 | OB-7 | O p227 | F = mgI − pA | I dimensionless | |
 | C-5 | current | t = 2π√(r³/(Gm)) | M⁻¹L³T⁻² | rearrange through a root; B1 for [2π] = 1 |
 | C-7(a, b) | current | y = x − kx²/u² | LT⁻²; so k is an acceleration | deduction asked |
-| C-9(a) | current | w = gt²/k, stated consistent: show k is dimensionless | [k] = LT⁻²T²/L = 1 | a property of the constant is asked, not an expression |
+| C-9(a) | current | w = gt²/k, stated consistent: show k is dimensionless | [k] = LT⁻²T²/L = 1 | a property of the constant is asked, not an expression; the report also shows solving for unknown powers of [k] |
 | C-14(a) | current | F = Gm₁m₂/d² | show M⁻¹L³T⁻² | answer given |
-| C-16 | current | E = kx²/2 | MT⁻² | |
+| C-16 | current | E = kx²/2 | MT⁻² | the report also shows solving for unknown powers of [k] |
 | C-18(a) | current | E = ½Iω² | show [I] = ML² | answer given |
 | L1-4 | Legacy | u = CVρg | M⁻¹T | |
 | L1-7(a) | Legacy | F = Gm₁m₂/x² | M⁻¹L³T⁻² | |
@@ -222,7 +225,7 @@ All use: write the dimensions of each side, equate the powers of M, L and T, sol
 
 | Item | Where | What is done with the formula | Answer |
 |---|---|---|---|
-| WE 2.10(b) | C2 p18 | deductions | independent of m; the book also says independent of θ (see catalogues §8) |
+| WE 2.10(b) | C2 p18 | deductions | independent of m; the book also says independent of θ for small angles (see catalogues §8) |
 | WE 2.10(c) | C2 p18 | find A from T = 2π/√5, l = 2, g = 10 | 2π |
 | 2C-9(b) | C2 p19 | decibels for 10⁵ times the threshold | 50 dB |
 | MP-11(c) | C2 p24 | find A from d = 5.4 mm, S = 0.073 N m⁻¹, water density (no g stated) | ≈ 1.98 with g = 9.8 |
@@ -240,7 +243,7 @@ All use: write the dimensions of each side, equate the powers of M, L and T, sol
 | OB-10(b) | O p227 | show k = 0.4 from data | 0.4 |
 | C-19(a) | current | which model to reject, with reasons | David's (depends on ρ) |
 
-No exam question in the three sets (current, Legacy 1) asks for a numerical value of the constant.
+No exam question in either set (current, Legacy 1) asks for a numerical value of the constant.
 
 ## T8. Change of units
 
