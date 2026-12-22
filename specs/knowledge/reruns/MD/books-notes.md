@@ -110,3 +110,43 @@ Needs chapter 1 energy, chapter 4 v = rω and v²/r, projectiles and resolving o
 | C7-10 | Mixed Q1, p24 | a "particle" of 750 kg on a rope | about 750 g (J) | unrealistic data |
 | C7-11 | WIO7.2 stem, p18 | "normal reaction force on the sphere on the particle" | of the sphere on the particle | wording |
 
+## Hodder chapter 7 "Circular motion 1"
+
+### Start and sequence
+Opener with discussion (H p155) → §1 introduction: radians, dot notation, ω = θ̇, v = rω, Example 7.1, Ex 7.1 (p156–159) → radial and tangential components of velocity and acceleration (p159) → §2 constant speed: a = rω² = v²/r, centripetal force, friction on a turntable, conical pendulum (experiment, model, Examples 7.4–7.6 including a table-supported particle and two strings) (p160–166) → banked tracks, labelled **extension, beyond the specification** (p167–170) → Ex 7.2 (p170–174) → key points and learning outcomes (p174). The chapter is uniform motion in horizontal circles only; vertical circles and variable speed are in chapter 12.
+
+### Vocabulary and notation
+θ̇ (dot notation, p156), angular velocity or angular speed (signed: anticlockwise positive, p157), ω, rpm; radial and tangential directions and components; angular acceleration θ̈; centripetal (centre-seeking) force (p161); conical pendulum, bob; banked track; lateral thrust (rail) (p169); α is the angle with the downward vertical (p163) or the horizontal (banking, two strings).
+
+### Formulae, definitions and key points
+| Ref | Content | Condition | Page |
+|---|---|---|---|
+| Text | s = rθ, ṡ = rθ̇ | θ in radians, r constant | H p156–157 |
+| Text | v = rω | radians per second | H p157 |
+| Text | velocity: radial 0, tangential rω; acceleration: radial −rω², tangential rθ̈ | any circular motion; derivation deferred to a mathematical note p315 (not in the file) | H p159 |
+| Text | a = rω² = v²/r towards the centre | uniform speed | H p160 |
+| Text | a resultant force towards the centre is needed (centripetal) | — | H p161 |
+| Text | coin on turntable: F = mrω² ≤ μR | gradual increase | H p161–162 |
+| Model | conical pendulum T = mlω², l cos α = g/ω²; mass has no effect; α < 90° | light inextensible string | H p163 |
+| Text | banked, no sideways friction: v² = rg tan α; friction up the slope when slow, down when fast | extension | H p168–170 |
+| Key points 1–2 | position (r cos θ, r sin θ); components; F = ma radially ±mv²/r = ±mrω² and tangentially mrθ̈ | — | H p174 |
+
+### Printed warnings and notes
+Give ω in multiples of π (note, p157); θ must be in radians (p157); match final accuracy to the given data including g (p163, p166); notation and order of terms in F = ma (margin, p164); keep clear when doing the coin activity (p167).
+
+### Level labels
+No AS/A-level labels. Banked tracks section is "extension, stretching beyond the specification" (p167). Exercise bars colour-graded green, yellow, red for difficulty (7.1: Q1–6, then Q7–11; 7.2: Q1–4, Q5–13, Q14–15).
+
+### Representations
+Circle with arc and angle; rotating disc; radial and tangential component sketches; side view of turntable with forces and acceleration arrow; conical pendulum drawn as a cone; fairground ride and its schematic; two-string triangles with lengths; banked-road and rail cross-sections.
+
+### Where the chapter starts for a learner (J)
+From radians (appendix) and differentiation in dot notation; assumes F = ma, friction F ≤ μR and resolving.
+
+### Printed defects
+| ID | Where | Printed | Should be | Effect |
+|---|---|---|---|---|
+| H7-1 | Example 7.4, p163–164 | a = 100/40 = 2.5 with r in cm and v in cm/s used as m/s²; N = 23.8 N; lift speed "22.9 cm s⁻¹" | a = 0.025 m/s², N = 29.3 N; lift speed 2.29 m/s | both worked answers wrong (unit mixing) |
+| H7-2 | Ex 7.2 Q14, p173 | "C moves with constant angular speed" for particle P | P | wrong letter |
+| H7-3 | Ex 7.1 Q6, p158 | CD read at 12 m/s | about 1.2 m/s (J) | unrealistic data |
+

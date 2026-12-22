@@ -2,7 +2,7 @@
 
 Status: built by Claude (agent `md-books`, Sonnet 5.6) on 22 Dec 2026 from page images of the three textbook series. Self-checked only; **not an independent approval**. Book notes, statements, warnings, defects, coverage and counts: [books-notes.md](books-notes.md). Exam papers are not covered here.
 
-Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7.
+Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7.
 
 ## Reading it
 
@@ -40,6 +40,22 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7.
 | C4 4A-7a | C4 p6 | moon: orbit about 7 h, mean distance 128 000 km | modelling assumptions | circular orbit, constant speed, moon a particle, distance = radius | — | modelling words |
 | C4 4A-7b(i, ii) | C4 p6 | same | ω in rev/min and rad/s; v in km/s | 0.00238 rev/min = 2.49×10⁻⁴ rad/s; 31.9 km/s | — | large-scale units |
 | C4 MP4-1 | C4 p23 | r = 30 cm, v = 3 m/s (four options) | ω | 10 rad/s (C) | — | multiple choice |
+| H7 Eg7.1 | H p157 | police car 40 mph on r = 16 m; second car same ω on r = 12 m (1 mile = 8/5 km) | is the second car over 30 mph | exactly 30 mph, on the limit | same ω | speeds proportional to radius; unit conversion |
+| H7 7.1-1(i–iii) | H p158 | records at 78, 45, 33⅓ rpm | ω to 1 d.p. | 8.2, 4.7, 3.5 rad/s | — | rpm conversion |
+| H7 7.1-2 | H p158 | flywheel 300 rad/s | rpm | 2865 | — | reverse conversion |
+| H7 7.1-3(i a, b) | H p158 | London Eye, diameter 135 m, one turn in 30 min | ω in rpm and rad/s | 1/30 rpm; 3.49×10⁻³ rad/s | — | |
+| H7 7.1-3(ii) | H p158 | same | speed of the boarding point | 0.236 m/s | — | diameter given |
+| H7 7.1-4 | H p158 | rope pulled at 1.3 m/s off a cylinder of radius 4 cm | ω | 32.5 rad/s | — | rope speed is rim speed |
+| H7 7.1-5(i, ii) | H p158 | car wheels radius 20 cm, car at 10 and 30 m/s | ω of wheel | 50.0; 150.0 rad/s | rolling | |
+| H7 7.1-6(i, ii) | H p158 | CD read at constant 12 m/s at 30 mm and 55 mm | ω in rpm | 3820; 2083 rpm | — | ω varies to keep v fixed (data: 12 m/s is far above a real CD, J) |
+| H7 7.1-7(i, ii) | H p158 | Earth round the Sun; about its axis | average ω | 1.99×10⁻⁷; 7.27×10⁻⁵ rad/s | periods recalled | real data |
+| H7 7.1-7(iii, iv) | H p158 | Earth radius 6400 km | speed at the equator; your own speed | 465 m/s; 465 cos(latitude) | — | radius of the circle depends on latitude |
+| H7 7.1-8 | H p158 | tractor wheels 70 cm and 1.6 m diameter | ratio of angular speeds | 16 : 7 (front : back) | same road speed | ratio |
+| H7 7.1-9(i) | H p158 | 50 kg rider, r = 5 m, 3 rpm | kinetic energy | 61.7 J | particle | links to energy |
+| H7 7.1-10(i) | H p158 | minute hand 1.2 m, hour hand 0.8 m | tip speeds | 2.09×10⁻³ and 1.16×10⁻⁴ m/s | — | periods 1 h and 12 h |
+| H7 7.1-10(ii) | H p158 | same | ratio of speeds; why not the ratio of ω | 18 : 1; ω ratio 12 : 1, radii also differ | — | explanation |
+| H7 7.1-11(i, ii) | H p158–159 | chairoplane: 3 m arm, 2 m chain at 72.5° to vertical (diagram), one turn in 2.5 s | radius; speed | 3 + 2 sin 72.5° = 4.91 m; 12.3 m/s | — | radius includes the arm; data consistent with the angle |
+| H7 7.2-1(i, ii) | H p170 | cars at 18 m/s (r 24) and 15 m/s (r 20) round an island (plan diagram) | which has greater ω; is one overtaking | equal, 0.75 rad/s; neither | — | reasons asked |
 
 ## T2. Radial acceleration and the force to the centre (one horizontal force or a force not analysed)
 
@@ -58,6 +74,14 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7.
 | C4 MP4-2 | C4 p23 | 300 g, r = 340 mm, 20 rev/min (four options) | force | 0.447 N (A) | — | multiple choice, units |
 | C4 MP4-4a, b, c | C4 p23 | 200 g, r = 5 m, v = 8 | ω; period; force | 1.6 rad/s; 3.93 s; 2.56 N | — | chain v → ω → T → F |
 | C4 MP4-6a, b | C4 p23–24 | 0.5 kg, string 350 cm, smooth table, ω = 1.96 | acceleration; tension | 13.4 m/s²; 6.72 N | — | cm to m |
+| H7 Eg7.2(i–iii) | H p160 | fly 8 cm from the centre of a 45 rpm turntable | ω; v; acceleration | 3π/2 rad/s; 0.377 m/s; 1.78 m/s² to the centre | — | rpm → ω → v → a |
+| H7 7.2-1(iii, iv) | H p170 | same | accelerations; direction of resultant force | 13.5, 11.25 m/s²; to the centre | — | |
+| H7 7.2-4(i–iii) | H p171 | ride seats at 3 m and 4.5 m | true or false: same ω; same speed; same acceleration | true; false; false | — | |
+| H7 7.2-7(i, ii) | H p171 | satellite, F = GMm/r², G and M given | v and period in r; show T² ∝ r³ | v = √(GM/r); T = 2π√(r³/GM) | gravitation law given | beyond mechanics paper content (J) |
+| H7 7.2-7(iii) | H p172 | geostationary | orbit radius | 4.22×10⁷ m | T = 1 day | |
+| H7 7.2-8(i) | H p172 | 30 g on 20 cm string at 2000 rpm | tension | 263 N | string horizontal | |
+| H7 7.2-8(iii) | H p172 | T = 80 N | speed | 23.1 m/s | — | |
+| H7 7.2-9(i, ii) | H p172 | Earth orbit r = 1.44×10¹¹ m (given), gravitation law | acceleration; mass of Sun | 5.71×10⁻³ m/s²; 1.78×10³⁰ kg | 1-year period recalled | |
 
 ## T3. Friction supplies the central force: flat bends, turntables, rotating surfaces
 
@@ -73,6 +97,12 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7.
 | C4 MP4-5b | C4 p23 | r = 30 cm | speed | 1.33 m/s | A | μg r |
 | C4 MP4-7 | C4 p24 | 1.2 t car, v = 5.2, r = 25 m | friction needed | 1300 N | flat road implied | tonnes |
 | C4 MP4-18 (AQA 2012) | C4 p26 | parcel on rough van floor, μ = 0.85, bend radius 34 m (plan diagram) | greatest speed without sliding | √(0.85 × 9.8 × 34) = 16.8 m/s | friction only | context: object inside vehicle |
+| H7 Eg7.3(i) | H p161–162 | coin 5 cm from centre, μ = 0.5, speed raised gradually | ω at which it slides | √98 = 9.9 rad/s, whatever the mass | g = 9.8; no tangential effect because gradual | F ≤ μR inequality |
+| H7 Eg7.3(ii) | H p162 | same | what happens next | slips outwards, leaves the edge along a tangent | — | words |
+| H7 7.2-2(i a–c) | H p170 | coins 15 g at 5 cm and 10 g at 7.5 cm, μ = 0.4; 6, 8, 10 rad/s | what happens | critical ω 8.85 and 7.23: both stay; outer slides; both slide | g = 9.8 | mass irrelevant |
+| H7 7.2-2(ii) | H p170 | coins swapped | what changes | still the outer coin first: the limit depends on r only | — | |
+| H7 7.2-3(ii, iii) | H p171 | r = 20 m, 800 kg | acceleration; sideways force per wheel | 11.25 m/s²; 2250 N | equal share assumed | |
+| H7 7.2-10(i) | H p172 | level slip road r = 50 m, μ = 0.8 | greatest safe speed | 19.8 m/s | g = 9.8 | |
 
 ## T4. Connected particles in a horizontal plane: hole in a table, two particles on one rod or string
 
@@ -82,12 +112,14 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7.
 | C4 MP4-8 | C4 p24 | light rod AB length l, masses m (A) and 3m (B), pivot C, equal tensions | show AC = 3l/4 | m·AC = 3m(l − AC) | horizontal circle | two particles one rod, proof |
 | C4 MP4-9 | C4 p24 | P (m) on smooth table r = 0.25, Q (4m) hanging below hole (diagram) | ω of P | √(16g) = 12.5 rad/s | smooth table and hole | standard hole problem |
 | C4 MP4-19a, b, c (AQA 2012) | C4 p26 | A 1.4 kg on smooth table r = 0.3, B 2.1 kg hanging (diagram) | ω; speed; period | 7.00 rad/s; 2.10 m/s; 0.897 s | g = 9.81; smooth hole | standard hole chain |
+| H7 7.2-11(i, ii) | H p172 | string 0.8 m through a smooth ring; A (m) at rest 0.3 m below; B (M) circles about A (diagram) | M in m; ω | M = 0.6m; √(g/0.3) = 5.72 rad/s | smooth ring | two particles, one string, not on a table |
 
 ## T5. Elastic strings and springs in circular motion
 
 | Item | Where | Given | Asked | Answer | Conditions | What differs |
 |---|---|---|---|---|---|---|
 | C4 MP4-20 (AQA 2010) | C4 p26–27 | 8 kg, elastic string l = 1.2 m, λ = 192 N, v = 3, smooth horizontal (diagram) | radius | 160(r − 1.2) = 72/r: r = 1.5 m | needs elastic strings (flagged "Chapter 5") | Hooke's law as centripetal force |
+| H7 Eg7.4(i) | H p163–164 | 3 kg, 50 cm string from a point 30 cm above a smooth table, 10 cm/s | normal reaction | T = m v²/(r cos α) = 0.094 N, N = 29.3 N | g = 9.8 | book mixes cm and m and gets 23.8 N (H7-1) |
 
 ## T6. Conical pendulum: one string or rod at an angle
 
@@ -105,6 +137,7 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7.
 | C4 4C-8 | C4 p21 | conical pendulum, l = 2 m, 3 kg, v = 3 m/s | tension; radius | cos θ = 0.796: T = 36.9 N, r = 1.21 m | A | v given instead of ω: quadratic in cos θ |
 | C4 MP4-3 | C4 p23 | ω = 3.4, l = 2 m (four options) | angle | 64.9° (D) | A | multiple choice |
 | C4 MP4-22a, b (AQA 2006) | C4 p27–28 | 2 kg, 30° to vertical, r = 0.6 m | show T = 22.6 N; speed | 2g/cos 30° = 22.6; v = 1.84 m/s | A | r given, not l |
+| H7 Eg7.5 | H p164–165 | fairground chair: 3 m arm, 2 m chain, 1.1 rad/s (diagram) | angle of the chain | 9.8 tan α = 3.63 + 2.42 sin α, α = 25.5° | numerical solution | radius depends on the angle; mass cancels |
 
 ## T7. Two strings or rods, beads and rings threaded on strings
 
@@ -123,6 +156,12 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7.
 | C4 MP4-10c | C4 p24 | same | use of "smooth" | tension the same in both parts | A | assumption question |
 | C4 MP4-21a (AQA 2009) | C4 p27 | 6 kg on strings to B and C, C above B, centre 0.6 m below B, angles 40° and 60°, tensions equal | show T = 46.4 N | T(cos 40° + cos 60°) = 6g | A | equal tensions given |
 | C4 MP4-21b (AQA 2009) | C4 p27 | same | speed | 3.48 m/s | A | r = 0.6 tan 60° |
+| H7 Eg7.6 | H p166 | 0.925 kg on two strings to A and B on the axis; r = 0.24, OB 0.18, AB 0.27, ω = 5 | both tensions | 9.3 N (AC), 1.5 N (BC) | g = 9.8 (2 s.f.) | Pythagoras then two resolutions |
+| H7 7.2-5 | H p171 | 3.2 kg, ω = 8, AC 50 cm, AB 30, BO 10 (diagram) | both tensions | r = 0.3 m: T_AC = 18.1 N, T_BC = 53.3 N | g = 9.8 | both strings from above |
+| H7 7.2-13(i, ii) | H p173 | 0.25 kg, strings 0.2 and 0.15 m, r = 0.12, ω = 10 (diagram) | show 8T1 + 6T2 = 2.5g; tensions | T1 = 0.571 N, T2 = 3.32 N | g = 9.8 | guided two-string |
+| H7 7.2-14(i) | H p173 | strings at α, β to the horizontal | show T1 formula; find T2 | T2 = m(ω²r sin α − g cos α)/sin(α − β) | — | general algebra |
+| H7 7.2-14(ii) | H p173 | same | meaning of T2 = 0 | lower string slack: conical pendulum, ω² = g/(r tan α) | — | interpretation; stem says "C moves" for P (H7-2) |
+| H7 7.2-15 | H p174 | 2 kg, ω = 4, AO 0.9, OB 0.4, angle ACB 90° (diagram) | both tensions | r = 0.6: 27.3 N (upper), 4.88 N (lower) | g = 10 | radius from the right angle |
 
 ## T8. Horizontal circles on smooth or rough curved and conical surfaces
 
@@ -134,6 +173,8 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7.
 | C4 MP4-14c | C4 p25 | same | show motion needs v² > gl sin θ | T > 0 | A | condition for a taut string; "sting" typo (C4-8) |
 | C4 MP4-15a | C4 p25 | string from A, 4L above smooth table; circle radius 3L on table, v² = 2gL | table reaction | T = 10mg/9, R = mg/9 | A; 3-4-5 | contact plus string |
 | C4 MP4-15b, c | C4 p25 | table now rough μ = 0.4, about to slip towards the centre (same speed taken, J) | is R changed; new tension | friction outward: T = 80mg/69, R = 5mg/69 (changed) | A | friction direction from the wording; speed not restated |
+| H7 Eg7.4(ii) | H p163–164 | same | speed when about to lift | v² = g r/tan α: v = 2.29 m/s | N = 0 | book gets 22.9 cm/s (H7-1) |
+| H7 7.2-12(i–iii) | H p173 | 0.2 kg inside smooth hollow sphere r = 0.75, circle 0.45 m below centre (diagram) | show force g/3; speed; period | N = g/3; 2.8 m/s; 1.35 s | — | normal through the sphere centre |
 
 ## T9. Banked tracks, banked vehicles and banking aircraft
 
@@ -141,6 +182,9 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7.
 |---|---|---|---|---|---|---|
 | C4 MP4-13a | C4 p25 | car, track banked at 22°, r = 10 m, no sideways friction | speed in km/h | √(rg tan 22°) = 6.36 m/s = 22.9 km/h | A; g = 10 | banked, design speed |
 | C4 MP4-13b(i, ii) | C4 p25 | μ = 0.25 | speed about to slip down; up | 3.74 m/s = 13.5 km/h; 8.53 m/s = 30.7 km/h | A; g = 10 | friction direction reverses |
+| H7 Eg7.7 | H p168 | bend r = 100 m banked 10° | speed with no tendency to slip | v² = rg tan 10°, 13.1 m/s | extension | R only horizontal force; mass cancels |
+| H7 Eg7.8 | H p169–170 | rail bend r = 500 m, 60 mph, rails 1.43 m apart | height of outer rail | tan α = v²/(rg) = 0.147, α ≈ 8.4°, 21 cm | extension | no lateral thrust; angle to length |
+| H7 7.2-10(ii) | H p172 | banked 5° | how much faster | 21.6 m/s, about 1.8 m/s more | friction down the slope | banking with friction (extension content) |
 
 ## T10. Circular motion with position, velocity and acceleration vectors
 
@@ -257,3 +301,13 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7.
 | C7 WIO7.1 | C7 p11 | string particle from rest position; three statements about completing circles | which is right | statement 3 (string taut at the top) | — | 1 is the rod condition; 2 gives √(2gr); stem calls the lowest position O (C7-3) |
 | C7 WIO7.2 | C7 p18–19 | particle slides from rest at top of smooth hemisphere; three solutions for R | which is right | R = mg(3 cos θ − 2) (solution 2) | — | errors: sign of R; 1 + cos θ in energy |
 | C7 MP7-16c (AQA 2008) | C7 p28 | same | one modelling assumption | no air resistance / light inextensible string / particle | — | words |
+| H7 opener | H p155–156 | photographs: Moon, hammer thrower, looping planes | discuss what makes circular motion | answered on p156: a force towards the centre; released hammer flies off at a tangent; weight helps at the top of a loop | — | motivation |
+| H7 7.1-9(ii) | H p158 | same | why the particle model is needed | a body has different speeds at different radii; one speed needs a point | — | modelling |
+| H7 Experiment (conical pendulum), items 1–5 | H p162 | two conical pendulums with circles of equal size | diagram; predict and test effect of length, mass, speed; can the string be horizontal | ω depends on depth l cos α only, not on mass; faster gives a wider angle; never horizontal | — | practical; answered p163 |
+| H7 Activity 7.1 | H p167 | coin on a card swung round, level then tilted | observe | tilting helps keep the coin on | extension (p167) | practical |
+| H7 Discussion point (banking) | H p167 | friction direction on a banked bend | when is it up or down the slope | slow: up; fast: down | extension | |
+| H7 7.2-3(i) | H p171 | car at steady 15 m/s on a roundabout | criticise "no acceleration" | velocity changes direction | — | misconception |
+| H7 7.2-3(iv) | H p171 | same | is equal sharing realistic | no: load moves to the outer wheels | — | modelling |
+| H7 7.2-6 | H p171 | spin driers: 600 rpm drum 60 cm; 800 rpm drum 40 cm | which is more effective, with reasons | B: rω² ≈ 1400 against 1180 m/s² | — | comparison by acceleration |
+| H7 7.2-8(ii) | H p172 | same | why horizontal is reasonable | weight 0.29 N is negligible | — | modelling |
+| H7 7.2-9(iii) | H p172 | same | why Earth's mass cannot be found | it cancels | — | |
