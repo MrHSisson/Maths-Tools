@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { Camera, CameraOff, Check, Download, Eraser, FlipHorizontal, FlipVertical, Hand, Image as Images, Maximize2, Minimize2, Pause, Pencil, Play, RotateCw, Scan, SplitSquareHorizontal, Trash2, Undo2, Video, X, ZoomIn, ZoomOut, type LucideIcon } from "lucide-react";
+import { Camera, CameraOff, Check, Download, MoreHorizontal, Eraser, FlipHorizontal, FlipVertical, Hand, Image as Images, Maximize2, Minimize2, Pause, Pencil, Play, RotateCcw, RotateCw, Scan, SplitSquareHorizontal, Trash2, Undo2, Video, X, ZoomIn, ZoomOut, type LucideIcon } from "lucide-react";
 import { eraseNear, PEN_COLORS, strokePath } from "./BoardTools";
 import { frameLayout, initialView, type CameraShot, type VisualiserSession } from "../useVisualiser";
 import "./cameraBoard.css";
@@ -36,7 +36,7 @@ export function CameraBoard({ camera: c, fullscreen, toggleFullscreen }: {
   const [ready, setReady] = useState(false);
   const [tool, setTool] = useState<"pan" | "pen" | "erase">("pan");
   const [colour, setColour] = useState(PEN_COLORS[1]);
-  const [panel, setPanel] = useState<"camera" | "shots" | null>(null);
+  const [panel, setPanel] = useState<"camera" | "shots" | "more" | null>(null);
   const [message, notify] = useState("");
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
   const layout = useRef<ReturnType<typeof frameLayout>>();
@@ -220,18 +220,26 @@ export function CameraBoard({ camera: c, fullscreen, toggleFullscreen }: {
         {control(Trash2,"Clear ink",()=>c.setInk([]),false,!ink.length)}
         {control(Hand,"Pan",()=>setTool("pan"))}
       </div>}
-      <div className="camera-tools" aria-label="Visualiser controls">
+      {panel === "more" && <div className="camera-panel camera-more" aria-label="More visualiser controls">
+        {control(RotateCw,"Rotate",()=>patch({angle:(view.angle+90)%360,x:0,y:0}))}
+        {control(Scan,view.fill?"Fit":"Fill",()=>patch({fill:!view.fill,x:0,y:0}))}
+        {control(FlipHorizontal,"Flip horizontally",()=>patch({flipX:!view.flipX}),view.flipX)}
+        {control(FlipVertical,"Flip vertically",()=>patch({flipY:!view.flipY}),view.flipY)}
+        {control(RotateCcw,"Reset view",()=>setView(initialView))}
+        {control(Images,`Captures (${shots.length})`,()=>setPanel("shots"))}
+        {control(SplitSquareHorizontal,reference?"End split":"Compare",()=>{setPanel(null);compare();},!!reference,!available&&!reference&&!shots.length)}
+        {control(CameraOff,"Privacy",()=>{setPanel(null);c.setPrivacy(true);})}
+      </div>}
+      <div className="camera-tools camera-bar" aria-label="Visualiser controls">
         {control(Video,"Camera",()=>setPanel(panel==="camera"?null:"camera"),panel==="camera")}
         {frozen ? control(Play,"Live",resume,true) : control(Pause,"Freeze",freeze,false,!available)}
         {control(ZoomOut,"Zoom out",()=>patch({zoom:view.zoom-0.5,x:view.zoom===1.5?0:view.x,y:view.zoom===1.5?0:view.y}),false,view.zoom<=1)}
+        <span className="camera-zoom" aria-live="polite">{view.zoom}×</span>
         {control(ZoomIn,"Zoom in",()=>patch({zoom:view.zoom+0.5}),false,view.zoom>=5)}
-        {control(RotateCw,"Rotate",()=>patch({angle:(view.angle+90)%360,x:0,y:0}))}
         {control(Pencil,"Annotate",()=>{if(freeze()){setPanel(null);setTool(tool==="pan"?"pen":"pan");}},tool!=="pan",!available)}
         {control(Camera,"Capture",()=>shots.length>=6 ? setPanel("shots") : capture(),false,!available)}
-        {control(Images,`Captures (${shots.length})`,()=>setPanel(panel==="shots"?null:"shots"),panel==="shots")}
-        {control(SplitSquareHorizontal,reference?"End split":"Compare",compare,!!reference,!available&&!reference&&!shots.length)}
-        {control(CameraOff,"Privacy",()=>{setPanel(null);c.setPrivacy(true);})}
         {toggleFullscreen && control(fullscreen?Minimize2:Maximize2,fullscreen?"Exit fullscreen":"Fullscreen",toggleFullscreen)}
+        {control(MoreHorizontal,"More",()=>setPanel(panel==="more"?null:"more"),panel==="more")}
       </div>
     </>}
   </div>;
