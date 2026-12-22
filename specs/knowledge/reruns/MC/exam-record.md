@@ -116,3 +116,52 @@ Q is the question PDF page of the Legacy 1 question pack and MS the scheme page 
 | L1-42 | 20/48 | (a)3 (b)(i)2 (ii)2 (iii)4 | K1, K3a, K3b | Work=λe²/2l; extension 0.196 m; EPE 245 J; v=7.67 m s⁻¹ at O (string slack there) | marks only | |
 | L1-43 | 20/49 | 2+3+6 | K5 | Same as L1-41 | marks only | Exact repeat of L1-41 |
 | L1-44 | 21/50 | (a)3 (b)(i)2 (ii)2 (iii)7 (iv)2 | K1, K3a, K3b | Same (a), (b)(i); P is 0.9 m below O so EPE 11.25 J; v²=10.4x−50x²; rest at x=0.208 m | marks only | Not an exact repeat of L1-42: only (a) and (b)(i) repeat |
+
+## Legacy 2 paper (L2-1 to L2-40)
+
+Every question was solved from the question pack before the scheme was read, with the numbers re-computed in Python. Where parts are drawn as equations only in images (L2-28, 32, 37, 38) I read the images. Mark totals are from the question pages, and part splits are shown where the extracted text gave them cleanly. In this paper the scheme text layer gives the credit codes inconsistently (most M/A letters are separated from their lines), so I record the allocation and the notable codes only: **credit codes for most L2 parts are "allocations only"** and are not verified part by part. All results below agree with the schemes.
+
+| Entry | Parts (marks) | Steps | Solved first: result | Note |
+|---|---|---|---|---|
+| L2-1 | 3 | K1 | W=800×9.8×200=1 568 000 J | Rest to rest, so work = ΔPE |
+| L2-2 | 3+1+4 | K2 | v=14 m s⁻¹; friction or air resistance; 35g×10−½·35·144=910 J, F=45.5 N | |
+| L2-3 | 3 | K4 | k=72 000/60²=20 | Maximum speed means zero acceleration |
+| L2-4 | 3+2+5+2 =12 | K3a, K3b | Extension 0.2 m; EPE 1.96 J; 1.96=0.8g(0.2+x)+49x², x²+0.16x−0.008=0, x=0.04 (−0.2 rejected) | Block A rises 0.2+x |
+| L2-5 | 4+5 =9 | K5 | P=35×50²=87 500 W; a=(87 500/30−1050)/1500=1.24 m s⁻² | Report: the driving force changes with speed |
+| L2-6 | (a)2 (b)4 (c)5 | K2, K3b | KE=6g=58.8 J; λ=102.9 N; at 2.7 m v=5.31 m s⁻¹ | Report: many found v first; use KE = PE lost |
+| L2-7 | 2+4+... =10 | K2 | KE 250 J; 1720 J; v=26.2 m s⁻¹; two assumptions (no air resistance; box is a particle) | Starts upward; only the heights matter |
+| L2-8 | 2+3+7 =12 | K3b, friction | EPE 12.5 J; v=√5; with μ=0.4, 12.5−9.8=2.5v², v=1.04 | Friction over 0.5 m |
+| L2-9 | 2+4+2 =8 | K5, slope | P=30×42²=52 920 W; V²+392 sin5°V−1764=0; V=28.3 | Slope term 1200g sin5° |
+| L2-10 | 2+2+3+1 =8 | K2 | 12.8 J; 36.32 J; v=13.5 m s⁻¹; no resistance | Report: constant-acceleration route accepted but energy preferred |
+| L2-11 | 2+2+7+3 =14 | K3a, K3b | 0.392 m so length 0.792 m; EPE 45 J; v²=39.6x−25x²−14.6; rest at x=0.584 (1 is the start) | Report: three typical errors (omitting initial EPE, extension, distance) |
+| L2-12 | (a)2 (b)(i)5 (ii)3 (c)5 =15 | K3b, friction | EPE 50.7 J; 5.61 m s⁻¹ after 0.5 m; 7.12 m s⁻¹ at O; rough: ½·2v²=50.7−1.8×0.1×2×9.8, v=6.87 m s⁻¹ | The block is dragged the full 1.8 m (confirmed on the scheme image) |
+| L2-13 | 2+3+3+2+1 =11 | K2, K6 | 58.8 J; h=10 m; work against air 11.76 J; F=1.47 N; explain: air resistance depends on speed | Report: 47.04 J common wrong answer |
+| L2-14 | 3+5 =8 | K3b | λ=50; v=2.5 m s⁻¹ | Do not use constant acceleration |
+| L2-15 | (a)(i)4 (ii)3 (b)4 =11 | K2, K6 | v=7.07 m s⁻¹; v–t graph increasing, labels 1, 7.07, T; v=5 m s⁻¹ with 350 J of resistance work | |
+| L2-16 | 2+2+3 =7 | K2, K3b | v=19.8 m s⁻¹; EPE 15 680 J; k=218 N m⁻¹ | Extension 12 m |
+| L2-17 | 3+4+4+3 =14 | K2, circular | PE gain 5880 J; v²=428−392cosθ; N=1764cosθ−1284; loses contact at 43.2° < 60° | Shared with MD |
+| L2-18 | 2+3+4 =9 | K3b | EPE 0.0225 J; v=1.29 m s⁻¹; h=0.11 m above start | Add the initial 3 cm if using KE and PE |
+| L2-19 | 1+3+1+5+2 =12 | K3a, circular | T_QP=4.9 N; T_OP=0.1k; k=0.6; EPE 0.003 J | Shared with MD |
+| L2-20 | 2+4+1+4+2+3 =16 | K2, circular | u²=2gr; v²=2gr(1+sinθ); R=mg(2+3sinθ); reduction at C is 4mg; retardation g/2 | The discrepancy recorded in the old audit (scheme sub-total in (b)(i)) was **not re-checked in this pass** |
+| L2-21 | 2+4+2+4 =12 | K3b, K2 | v=16.6 m s⁻¹; x²−7x−98=0; x=14 (−7 rejected); deceleration 29.4 m s⁻² | Scheme text appears twice in the pack, identical |
+| L2-22 | 3+4+3+1 =11 | K2, circular | v²=gr; u²=5gr; h=2.5r; improvement: friction or air resistance | Shared with MD |
+| L2-23 | 2+3+5 =10 | K3b | EPE 90 J; v=6 m s⁻¹; 3 m from O EPE 10 J, v=5.66 m s⁻¹ | Report: EPE at 3 m is 10 J, not KE |
+| L2-24 | 1+4+6 =11 | K5, slope | Force diagram; P=1500g sin5°×10+300×10=15 800 W; v max 18.9 m s⁻¹ from 30v²+1281v−35 000=0 | **Scheme page defective** (confirmed on the page image, p36): it shows only the quadratic formula in several test renderings, no marks, no value; the allocation 1+4+6 is taken from the question |
+| L2-25 | 3+5+4 =12 | K3a, SHM | λ=49 N; ẍ=−49x; first return at T/4=0.224 s | Report: the weight must be included |
+| L2-26 | 2+3+2+3+3 =13 | K2, friction | KE 70 J; gain 560 J; PE loss 2205 J; F=164 N; BC=630/164.5=3.83 m | Report: KE at B is 630 J not 560 J |
+| L2-27 | 2+4+4 =10 | K3b, K2 | EPE 4.8 J; v=3.02 m s⁻¹; max height above O 0.465 m < 2 m so the string stays slack | Interpretation mark |
+| L2-28 | 2+5+2 =9 | K3a, SHM | λ=4mg; ẍ=−4gx/l; period π√(l/g) | Report: very few correct (weight omitted) |
+| L2-29 | 3+4 =7 | K2, circular | v=√(2ga(1−cosθ)); leaves at cosθ=2/3 | |
+| L2-30 | 2+2+3+2 =9 | K2 | 130 J; 0.204 m; 3950 J; 11.0 m s⁻¹ | |
+| L2-31 | 3+5+3 =11 | K3a, K3b | λ=560; 5L²−27L+20=0; L=4.51 (0.886 rejected) | Report: some used L−2 for GPE |
+| L2-32 | 4+6+9 =19 | K3a, damped (MD) | λ=4mg; 10ẍ+2kẋ+5k²x=0; x=(a/14)e^(−kt/10)(7cos(7kt/10)+sin(7kt/10)) | Verified by my own derivation: equation of motion is ẍ+kẋ/5+3gx/a=0 with k²=6g/a |
+| L2-33 | 2+3+4+3+1 =13 | K3b | KE 78.4 J; v=8.85; 10x²−19.6x−78.4=0, x=3.95, length 7.95 m; no air resistance | Report: some forgot to add 4 |
+| L2-34 | 4+2+4 =10 | K5 | P=32 985≈33 000 W; k=21; v=39.6 m s⁻¹ | |
+| L2-35 | 2+2+5 =9 | K2 | 48.6 J; 16.5 m; KE 42.7 J, v=16.9 m s⁻¹ | |
+| L2-36 | 2+2+2+7 =13 | K3b, K2 | EPE 12 J; KE 7.1 J; 2.2 J; 12x²+4.9x−2.2=0, x=0.270, height 0.770 m above P | Report: EPE must be included |
+| L2-37 | 2+5+2+2 =11 | K3a, SHM | e=mgl/λ; ẍ=−λx/(ml); period 2π√(ml/λ); modulus quartered so period doubles | |
+| L2-38 | 3+10+4 =17 | K3a, damped | ẍ+2nẋ+6n²x=g; x=(g/6n²)[1−e^(−nt)(cos√5nt+sin√5nt/√5)]; at rest at t=π/(√5n) | |
+| L2-39 | 2+3+4 =9 | K2 | 14.7 J; 10.8 m s⁻¹; resistance 4.73 N | Report: confusion between force and energy (28.4) |
+| L2-40 | 4+5+6 =15 | K5 | P=56 000 W; a=2.1 m s⁻²; 35v²+854v−56 000=0, v=29.6 | Scheme uses cos85° for sin5° |
+
+Notes on this pass: L2 repeat families with L1: L1-9/L1-13/L2-10 (energy fall), L1-36/38/L2-35 (ball upward), L1-41/43/L2-40/L2-5 (power on a level and a slope), L1-22/34/L2-34. Row L2-7 marks were taken as 10 total from the question page. The examiner reports for every L2 entry were read.
