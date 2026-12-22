@@ -25,6 +25,8 @@ function parseRegistry(text) {
     const imp = line.match(/load: \(\) => import\('\.\/(tools\/[^']+)'\)/);
     if (!imp) continue;
     const field = re => { const f = line.match(re); return f ? unesc(f[1] ?? f[2]) : undefined; };
+    // A Studio page is the New design of a tool that is already listed, not a second tool: it is not counted again.
+    if (inPages && /^studio-/.test(field(new RegExp(`\\bid: ${str}`)) ?? "")) continue;
     tools.push({
       id: field(new RegExp(`\\bid: ${str}`)),
       path: field(new RegExp(`\\bpath: ${str}`)),
