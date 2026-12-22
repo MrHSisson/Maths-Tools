@@ -1,6 +1,6 @@
 # Further Maths Knowledge Base reruns
 
-Working under [the reruns brief](../../../docs/reference/claude-kb-reruns.md). Claude researches, writes and self-checks each topic. These are self-checks, not independent approvals. Historical records in each topic folder are kept as history; the guide named under "Current guide" here is the one to use.
+Working under [the reruns brief](brief.md). Claude researches, writes and self-checks each topic. These are self-checks, not independent approvals. Historical records in each topic folder are kept as history; the guide named under "Current guide" here is the one to use.
 
 Branch: `claude/lucid-newton-iazkac`. Base: main d32ec1aa plus the corrected Mechanics records from `codex/mechanics-1b-corrections` (cbd7216f). Private sources stay in Drive and outside Git.
 
