@@ -11,6 +11,8 @@ import NetworkView, { EDGE_STYLE, NODE_ROLE_STYLE } from "./representations/Netw
 import MatrixView from "./representations/MatrixView";
 import { SandboxOverlay } from "./representations/SandboxBoard";
 import ExamPaper from "./ExamPaper";
+import ClassicDecisionShell from "./ClassicDecisionShell";
+import { useDesign } from "../designMode";
 import ExamPhone from "./ExamPhone";
 import { useQuestionKeeper } from "../questionKeeper";
 import { useRecentQuestions, questionFingerprint } from "../recentQuestions";
@@ -117,6 +119,8 @@ function GeneratingBadge() {
 }
 
 export default function DecisionShell(props: DecisionShellProps) {
+  // Design Classic: the shell as it was before the Studio-era layout tweaks. Everything it shows is the same shared question, working and picture code.
+  if (useDesign() === "classic") return <ClassicDecisionShell {...props} />;
   return (
     <>
       <DecisionShellInner {...props} />
