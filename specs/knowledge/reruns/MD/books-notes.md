@@ -235,3 +235,84 @@ Equations of motion and F = ma; no friction before Example 9.2-1.
 | O9-4 | Ex 9.2B Q4, p269 | asks why rim tension does not affect spoke tension | a tensioned rim would pull the masses inward; answer needs the rim to carry no tension (J) | premise not justified |
 | O9-5 | Ex 9.1A Q3, p263 | hand lengths given without saying which hand | state hour 2.7 m, minute 4.2 m | needs an assumption |
 
+## Oxford chapter 24 "Circular motion 2"
+
+### Start and sequence
+Opener (velodrome, road and rail) and orientation box: needs ch 9 (O p753) → §24.1 "Kinematics of circular motion 2": recap key point, position/velocity/acceleration vectors and a = −ω²r, Example 1, Ex 24.1A (p754–756) → horizontal-circle strategy, banked bends smooth and with friction, Examples 2–3, Ex 24.1B (p756–759) → §24.2 conical pendulum, Example 1, Ex 24.2A, two strings/rods, Examples 2–3, Ex 24.2B (p760–763) → §24.3 vertical circles: components, energy plus radial equation, Example 1, Ex 24.3A, breakdown cases, rod and string completion, leaving a sphere, projectile after, Ex 24.3B (p764–771) → summary, review, exploration, assessment (p772–778).
+
+### Vocabulary and notation
+Position vector r, i and j; centripetal force; time period; conical pendulum, bob, "hollow vertical cone"; banked at an angle, side-slip, side-thrust, flanges; lean angle of a motorcycle; semi-vertical angle; governor; radial and tangential components, θ̇ and θ̈ as shorthand; energy equation; "complete circle", "string goes slack", "leaves the sphere".
+
+### Formulae, definitions and key points
+| Ref | Content | Condition | Page |
+|---|---|---|---|
+| Key point | v = rω, a = rω² = v²/r, F = mrω² = mv²/r, T = 2π/ω | constant ω | O p754 |
+| Text | r = r cos ωt i + r sin ωt j; a = −ω²r; F = −mω²r | constant ω | O p754–755 |
+| Strategy | draw forces; equation of motion to the centre; other equations | horizontal circle | O p756, p761 |
+| Eg 24.1-2 | smooth banked bend: tan θ = v²/(rg); faster skids up, slower down | no friction | O p757 |
+| Eg 24.1-3 | with friction: resolve along and perpendicular to the slope; F ≤ μR | — | O p757–758 |
+| Margin | smooth ring on a string: the two tensions are equal and the ring finds its own position | — | O p761 |
+| Key point | vertical circle: radial component rω² = rθ̇² = v²/r; use F = ma radially and energy | — | O p764 |
+| Text | tangential component dv/dt = rθ̈ exists but "on this course" is not needed | — | O p764 |
+| Text | rod: oscillates or goes round; string: falls inside when T = 0; surface: leaves when R = 0 | — | O p766 |
+| Eg 24.3-2/3 | rod: u² ≥ 4gr; string: u² ≥ 5gr (equality allowed) | from the lowest point | O p767 |
+| Strategy | diagram; state the condition for completing or breaking; energy and N2L | vertical circle | O p766 |
+| Summary | constant and variable speed relations; conical pendulum; energy either as total or gains and losses | — | O p772 |
+
+### Printed warnings and tips
+Finding a height as r(1 − cos θ) is common (O p765 margin); energy is conserved as there is no friction or other external force doing work (p765); state the correct condition for completing a circle or breaking away (p769).
+
+### Level labels
+No "Full A Level" or AS labels seen on p753–778. Exercises split "Fluency and skills" and "Reasoning and problem-solving"; assessment carries marks.
+
+### Representations
+Unit-vector axes; banked car with R, mg and acceleration arrow; leaning motorcycle with moments; conical pendulum with elliptical path; two-string and rod linkage diagrams; vertical circle with energy changes marked round it; six path diagrams for classification (p769); bridge, loop, pin-and-string and two-particles-on-cylinder figures.
+
+### Where the chapter starts (J)
+Needs ch 9, conservation of energy, projectiles (assessment and Ex 24.3B), friction, elastic strings and impulse (24.3B Q13).
+
+### Printed defects
+| ID | Where | Printed | Should be | Effect |
+|---|---|---|---|---|
+| O24-1 | Eg 24.1-2, p757 | safe speed 10.1 m/s = 36.6 km/h | 10.18 m/s → 10.2 m/s = 36.7 km/h | rounding |
+| O24-2 | Eg 24.3-5, p769 | BD = 2.20 m | 2.19 m (intermediate rounding) | rounding |
+| O24-3 | p764 against Assessment Q17, p777 | tangential component "not needed" on this course | Q17 asks for the resultant acceleration, which needs it | internal conflict |
+| O24-4 | Eg 24.3-2/3 and Assessment Q6, p767, p775 | equality allowed at the threshold for a complete circle | at u² = 4gr a rod particle stops at the top; strict inequality for going round (J) | conflicts with Cambridge |
+| O24-5 | Ex 24.3B Q1 d and e, p769–770 | two descriptions "topmost point of a solid, smooth sphere" and "of a smooth sphere" | say inside or outside | matching not determined |
+| O24-6 | Ex 24.1A Q6, p756 | velocity (a sin ωt, b cos ωt) in a circular-motion exercise | the path is an ellipse unless a = b (J) | not circular as stated |
+
+## Conflicts and differences between the books
+
+| # | Matter | Cambridge | Hodder | Oxford |
+|---|---|---|---|---|
+| 1 | Banked tracks | one A-level mixed question (C4 MP4-13, p25) | taught, labelled "extension, beyond the specification" (H p167) | taught and examined with no level label (O p757–759, p775–776) |
+| 2 | Tangential acceleration | mentioned, "not included" (C7 p6) | taught, with constant angular acceleration equations (H p290–293) | said not needed (O p764), yet one question needs it (O p777) |
+| 3 | Condition to go right round | strict: T > 0 (string), speed > 0 (rod) (C7 p9, p11) | ω² ≥ g/r stated for staying on the circle (H p299, H12-2) | ≥ at the threshold (O p767) |
+| 4 | μ and friction | assumed from A-level mathematics (C4 p11) | used freely (H p161) | flagged "Full A Level" in ch 9 (O p267) |
+| 5 | Vector treatment | A level only (C4 p7) | components only, derivation in an appendix not supplied (H p159) | ch 24 section and exercises (O p754–756) |
+| 6 | Acceleration notation | vω, rω², v²/r | rω², v²/r, rθ̇² and rθ̈ | rω², v²/r |
+| 7 | g | 9.8, 10 in places | 9.8, 10 in Ex 7.2 Q15 | 9.8, 9.81 in Eg 24.2-2 |
+| 8 | Elastic strings in circular motion | one mixed question flagged to another chapter (C4 MP4-20) | none seen | used freely in ch 9 and ch 24 |
+
+For the main author (J): the AQA MD list in the supplied spec extract (p22) names constant speed, angular speed, the three acceleration formulae, vectors, conical pendulum with one or two strings and vertical circles. It does not name banked tracks, friction, tangential or angular acceleration, or elastic strings. Whether each is in scope for MD (or arrives through other topics) needs the paper record.
+
+## Coverage
+
+| File | Printed pages | Pages viewed | Worked examples | Exercise and assessment questions | Case rows |
+|---|---|---|---|---|---|
+| C4.pdf | chapter pages 1–28 | 28 of 28 (p28 is only a tag) | 9, plus 1 Work it out | 47 (4A 7, 4B 10, 4C 8, Mixed 22) | 86 |
+| C7.pdf | chapter pages 1–29 | 29 of 29 | 7, plus 2 Work it out | 38 (7A 10, 7B 11, Mixed 17) | 80 |
+| H7a.pdf + H7b.pdf | 155–174 | 20 of 20 | 8 | 26 (7.1 11, 7.2 15) | 54 |
+| H12.pdf | 289–307 | 19 of 19 | 5 | 14 (12.1 5, 12.2 9) | 52 |
+| O9.pdf | 261–274 | 14 of 14 | 4 | 65 (9.1A 8, 9.1B 8, 9.2A 7, 9.2B 11, Review 16, Assessment 15) | 79 |
+| O24.pdf | 753–778 | 26 of 26 | 11 | 100 (24.1A 6, 24.1B 14, 24.2A 6, 24.2B 12, 24.3A 5, 24.3B 13, Review 15, Assessment 29) | 145 |
+
+Totals: 136 of 136 pages viewed; 44 worked examples and 3 Work it outs; 290 numbered questions; 496 case rows (rows include parts, activities, openers, discussion points, theory and investigation entries). Question numbers in the tables were checked by script for gaps in every exercise.
+
+## Not verified
+
+- No publisher answers were supplied; every answer in [cases.md](cases.md) is this agent's own and has had no second check. Numerical answers were checked with scripts; proofs and "explain" answers were checked by hand only.
+- The AQA year tags printed in the Cambridge mixed practice were not matched to papers.
+- The Hodder derivation note referred to on p159 (p315) is not in the files; the Cambridge "Focus on" pages are not in the files.
+- Given data that is unrealistic or ambiguous is noted in the defect tables only where seen; no systematic realism check was made.
+- Earlier records in `specs/knowledge/mechanics/` were not used or changed.

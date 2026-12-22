@@ -2,7 +2,7 @@
 
 Status: built by Claude (agent `md-books`, Sonnet 5.6) on 22 Dec 2026 from page images of the three textbook series. Self-checked only; **not an independent approval**. Book notes, statements, warnings, defects, coverage and counts: [books-notes.md](books-notes.md). Exam papers are not covered here.
 
-Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Hodder ch. 12, Oxford ch. 9.
+Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Hodder ch. 12, Oxford ch. 9, Oxford ch. 24.
 
 ## Reading it
 
@@ -20,6 +20,7 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | C4 BYS-2 to 5 | C4 p1 | translation (2,3) to (−3,10); point (3,4) on circle radius 5; constant a = 3, u = 2, s0 = 3; 150° | vector; angle; v(t), s(t); radians | (−5, 7); 53.1°; v = 3t + 2, s = 1.5t² + 2t + 3; 5π/6 | — | readiness: vectors, trigonometry, calculus, radians |
 | C7 BYS-1 to 4 | C7 p1 | cyclist at 4 m/s meeting a 5° slope; r = 3, ω = 0.4; ball hit at 30°, 5 m/s from 1 m; 2 kg on a 30° slope about to slide (diagram) | distance; v; greatest height; normal reaction | 9.37 m; 1.2 m/s; 1.32 m; 17.0 N | all of ch. 7 is A | readiness: energy, v = rω, projectiles, resolving |
 | O9 opener | O p261 | medical centrifuges, theme parks, sport; orientation: needs equations of motion, leads to ch 24 | none | — | — | context |
+| O24 opener | O p753 | velodrome banking to 45°, road and rail design; orientation: needs ch 9, leads to engineering careers | none | — | — | context |
 
 ## T1. Turning: angle, angular speed, linear speed, period and frequency
 
@@ -120,6 +121,7 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | O9 As-1 [2] | O p273 | 2 kg, 1.2 m, 2.5 m/s, smooth table | tension | 10.4 N | — | |
 | O9 As-2 [4] | O p273 | 80 cm string supports 40 kg at most; 2 kg on smooth table | max rpm | 149 rpm | T = 392 N | |
 | O9 As-7 [4] | O p273 | Moon orbit data, G | estimate Earth mass | 6.02×10²⁴ kg | Earth fixed | |
+| O24 Exploration: planets | O p774 | research gravitational attraction | open | — | — | beyond mechanics spec (J) |
 
 ## T3. Friction supplies the central force: flat bends, turntables, rotating surfaces
 
@@ -159,6 +161,7 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | O9 As-11(a) [2] | O p274 | 3 kg at 0.8 m, μ 0.4, tied by string 0.8; ω raised until T = 50 N | ω | (50 + 11.76)/(3×0.8): 5.07 rad/s | friction limiting inward | string plus friction; Full A Level |
 | O9 As-13 [3] | O p274 | particle on turntable at r | ω in μ, r, g | √(μg/r) | Full A Level | |
 | O9 As-14 [3] | O p274 | disc 2 rev/s | max distance in μ | μg/(16π²) = 0.0621μ m | Full A Level | same as 9.2B-10 |
+| O24 24.1B-6(a) | O p758 | r = 120, μ = 0.4 level | max speed | 21.7 m/s | — | |
 
 ## T4. Connected particles in a horizontal plane: hole in a table, two particles on one rod or string
 
@@ -177,13 +180,14 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | O9 As-4 [5] | O p273 | A 0.5 kg on table, B 0.2 kg hanging 20 cm below, ω 2.8 | string length | 0.7 m | smooth hole | |
 | O9 As-9 [8] | O p274 | two masses m, string 4a through hole | energy difference between r = a and r = 3a | 3mga (greater at 3a) | B at rest | PE and KE of a connected system |
 | O9 As-15 [5] | O p274 | two equal particles joined through hole in rough turntable; one hangs | show ω max/min = √((1+μ)/(1−μ)) | friction either way | hanging particle at rest; Full A Level | friction reverses between limits |
+| O24 24.1B-12 | O p759 | four 3 kg masses joined in a square of side 10 cm, on turntable at 1.5 rad/s | tension in each string | T√2 = m r ω², T = 0.338 N | smooth turntable | four connected particles |
+| O24 As-28 [5] | O p778 | bob 1.2 kg below hole conical, Q 5.2 kg on rough table μ 0.25, OP 0.7 | max ω without Q slipping | 3.89 rad/s | T ≤ μR | friction links to pendulum |
 
 ## T5. Elastic strings and springs in circular motion
 
 | Item | Where | Given | Asked | Answer | Conditions | What differs |
 |---|---|---|---|---|---|---|
 | C4 MP4-20 (AQA 2010) | C4 p26–27 | 8 kg, elastic string l = 1.2 m, λ = 192 N, v = 3, smooth horizontal (diagram) | radius | 160(r − 1.2) = 72/r: r = 1.5 m | needs elastic strings (flagged "Chapter 5") | Hooke's law as centripetal force |
-| H7 Eg7.4(i) | H p163–164 | 3 kg, 50 cm string from a point 30 cm above a smooth table, 10 cm/s | normal reaction | T = m v²/(r cos α) = 0.094 N, N = 29.3 N | g = 9.8 | book mixes cm and m and gets 23.8 N (H7-1) |
 | O9 Eg9.2-2 | O p268 | elastic string l = 0.3, λ = mg, 20 rpm on smooth table (diagram) | extension | 4.7 cm | g = 9.8 | radius = l + x; Hooke plus F = ma |
 | O9 9.2B-1 | O p268 | elastic string l 0.6, λ 120, 2 kg, 40 rpm | extension | 12.8 cm | smooth table | |
 | O9 9.2B-2 | O p268 | spring balance natural 50 cm, 5 kg, 8 rpm, reads 4 N | modulus | r = 1.14 m: λ = 3.13 N | — | find λ from reading |
@@ -193,6 +197,9 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | O9 As-3 [5] | O p273 | 2 kg, elastic l 50 cm, λ 200, speed 2√3 | radius | r² − 0.5r − 0.06 = 0: r = 0.6 m | — | quadratic in radius |
 | O9 As-8(a, b) [8] | O p273 | 2 kg, elastic l 1, λ 300, total energy 42 J | radius; speed | 1.2 m; 6 m/s | smooth | energy gives a quadratic |
 | O9 As-11(b) [3] | O p274 | elastic string l 0.8, λ 200, ω raised to 4 | string length | 0.932 m | friction limiting inward | elastic plus friction |
+| O24 24.2B-7(a)(i, ii) | O p763 | elastic string l, λ = 2mg, extension 3l/5 | show ω² = 3g/(4l); angle | cos θ = 5/6 | — | elastic conical pendulum |
+| O24 24.2B-12 | O p763 | elastic string: hangs with extension e, then conical pendulum | cos θ in l, e, ω, g | (g − ω²e)/(ω²l) | g > ω²e | parameter carried from equilibrium |
+| O24 Rev-9 | O p773 | elastic l 0.8, λ 100, 2 kg as conical pendulum, 4 rad/s | extension | 0.275 m | — | same as horizontal-table case |
 
 ## T6. Conical pendulum: one string or rod at an angle
 
@@ -210,8 +217,27 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | C4 4C-8 | C4 p21 | conical pendulum, l = 2 m, 3 kg, v = 3 m/s | tension; radius | cos θ = 0.796: T = 36.9 N, r = 1.21 m | A | v given instead of ω: quadratic in cos θ |
 | C4 MP4-3 | C4 p23 | ω = 3.4, l = 2 m (four options) | angle | 64.9° (D) | A | multiple choice |
 | C4 MP4-22a, b (AQA 2006) | C4 p27–28 | 2 kg, 30° to vertical, r = 0.6 m | show T = 22.6 N; speed | 2g/cos 30° = 22.6; v = 1.84 m/s | A | r given, not l |
+| H7 Eg7.4(i) | H p163–164 | 3 kg, 50 cm string from a point 30 cm above a smooth table, 10 cm/s | normal reaction | T = m v²/(r cos α) = 0.094 N, N = 29.3 N | g = 9.8 | book mixes cm and m and gets 23.8 N (H7-1) |
+| H7 Eg7.4(ii) | H p163–164 | same | speed when about to lift | v² = g r/tan α: v = 2.29 m/s | N = 0 | book gets 22.9 cm/s (H7-1) |
 | H7 Eg7.5 | H p164–165 | fairground chair: 3 m arm, 2 m chain, 1.1 rad/s (diagram) | angle of the chain | 9.8 tan α = 3.63 + 2.42 sin α, α = 25.5° | numerical solution | radius depends on the angle; mass cancels |
 | O9 Exploration: chair ride | O p272 | chairs on chains; model as particle and string | does mass or chain length matter; how far out | mass cancels; angle depends on ω, chain length and arm radius: tan θ = ω²(d + l sin θ)/g | — | open investigation |
+| O24 Eg24.2-1 | O p760 | 2 kg, string 2 m, radius 1.2 (diagram) | T, ω, period | 24.5 N; 2.47 rad/s; 2.5 s | g = 9.8 | θ measured from the radius |
+| O24 24.2A-1 | O p760 | 2 kg, 0.5 m, 60° to vertical | tension, period | 39.2 N; 1.00 s | — | |
+| O24 24.2A-2 | O p760 | 80 rpm, l = 0.25 | show angle ≈ 56° | cos θ = g/(lω²), 56.0° | — | |
+| O24 24.2A-3 | O p760 | l = 0.8, 60° | show about 8 revs in 10 s | 7.9 | — | |
+| O24 24.2A-4 | O p761 | 0.5 kg, 1.5 m, 60 rpm | radius, tension | 1.48 m; 29.6 N | — | |
+| O24 24.2A-5 | O p761 | 1.2 kg, 1 rev/s, l = 0.5 | tension, angle | 23.7 N; 60.2° | — | |
+| O24 24.2A-6 | O p761 | string l, ω | prove depth independent of l | depth = g/ω² | — | proof |
+| O24 24.2B-2 | O p762 | 2 kg hangs; 1 kg conical pendulum through ceiling ring, 7 m/s | radius | 60°, r = 2.89 m | smooth ring | pendulum held by a counterweight |
+| O24 24.2B-5 | O p762–763 | mass on smooth table, 0.4 m string from a point above, radius 0.2 | reaction; show max ω = 5.3 | R = m(g − 0.2√3 ω²); 5.32 rad/s | R ≥ 0 | table contact with conical string |
+| O24 Rev-8 | O p773 | 2 kg, period 2 s, l 1.5 | tension, angle | 29.6 N; 48.6° | — | |
+| O24 Rev-10 | O p773 | 2 kg on table, 3 m string from 1 m above | show max speed √(8g) | R = 0 case | — | |
+| O24 As-2 [6] | O p775 | string 40 cm at 30° to horizontal | ω | 7 rad/s | — | angle from horizontal |
+| O24 As-9(a) [4] | O p776 | 3 kg, 0.5 m, 5 rad/s | depth below A | 0.392 m | — | mass irrelevant |
+| O24 As-10 [6] | O p776 | 0.5 kg, 1.5 m, 30 rpm | radius, tension | 1.12 m; 7.40 N | — | |
+| O24 As-11(a) [5] | O p776 | conical pendulum ω | show AO = g/ω² | proof | — | |
+| O24 As-14(a, b) [4, 4] | O p776 | 1 kg on table, 1 m string, radius 0.5 | reaction at 1.5 m/s; max speed | 2.01 N; 1.68 m/s | — | |
+| O24 As-20 [4] | O p777 | B 2 kg conical, A 4 kg hangs via ring, 7 m/s (diagram) | BO | 3.33 m | — | |
 
 ## T7. Two strings or rods, beads and rings threaded on strings
 
@@ -236,6 +262,21 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | H7 7.2-14(i) | H p173 | strings at α, β to the horizontal | show T1 formula; find T2 | T2 = m(ω²r sin α − g cos α)/sin(α − β) | — | general algebra |
 | H7 7.2-14(ii) | H p173 | same | meaning of T2 = 0 | lower string slack: conical pendulum, ω² = g/(r tan α) | — | interpretation; stem says "C moves" for P (H7-2) |
 | H7 7.2-15 | H p174 | 2 kg, ω = 4, AO 0.9, OB 0.4, angle ACB 90° (diagram) | both tensions | r = 0.6: 27.3 N (upper), 4.88 N (lower) | g = 10 | radius from the right angle |
+| O24 Eg24.2-2 | O p761 | 0.5 kg at midpoint of 2 m string, X √3 above Y | least ω (both parts taut) | lower tension ≥ 0: ω = 3.37 rad/s | g = 9.81 | two strings; minimum |
+| O24 Eg24.2-3 | O p762 | rods XY, YZ, ring Z on vertical rod, masses m at Y and Z (diagram) | show cos θ = 3g/(lω²) | proof | smooth vertical rod | governor-type linkage |
+| O24 24.2B-1(a) | O p762 | 2 kg fixed at midpoint of 10 m string, X 6 m above Y | minimum ω for both taut | √(g/3) = 1.81 rad/s | — | |
+| O24 24.2B-1(b) | O p762 | mass replaced by smooth 2 kg ring; RY = 3.2 horizontal | ω | 2.26 rad/s | equal tensions | ring on one string |
+| O24 24.2B-3 | O p762 | rod BC held horizontal by string from A, h above C; mass at B | force from the rod on the mass | ml(ω² − g/h) towards C (tension if positive) | rod can push or pull | rod plus string |
+| O24 24.2B-6 | O p763 | 3 kg smooth ring on string A above B, radius 0.7, angles 28° and 144° | ω | 2.96 rad/s | equal tensions | geometry from angles |
+| O24 24.2B-9(a, b) | O p763 | beads A (m), B (M) on rotating vertical hoop r, joined by rod r, B below A | show R on A = mrω²; ω for m 2, M 4, r 1.5 | proof; ω² = 2g(M+m)/(r(M − m)), ω = 6.26 | M > m | two beads and a rod |
+| O24 24.2B-11(a) | O p763 | governor: rhombus of four rods, balls M, collar m | WY in M, m, ω | 2g(M + m)/(Mω²) | light rods, smooth collar | mechanical linkage |
+| O24 Rev-12(a) | O p773 | 3 kg at midpoint of 2.6 m string, ends 2.4 m apart; vertical circles | min speed for taut complete circles | radius 0.5: √(5g×0.5) = 4.95 m/s | tension ≥ 0 at top | two strings, vertical circle |
+| O24 Rev-12(b) | O p773 | same | max tension | 229 N | at bottom | resolve both strings |
+| O24 Rev-15(a) | O p773 | bead on smooth 3 m string QR (Q 2 m above R), PQ = 2 | ω | √(2.4g) = 4.85 rad/s | equal tensions | bead; P is 0.25 m above R |
+| O24 Rev-15(b) | O p773 | bead tied at P | least ω with both taut | √(4g/7) = 2.37 rad/s | lower tension ≥ 0 | tied vs threaded |
+| O24 As-21(a) [6] | O p777 | ring on 27 m rope, A, B 9 m apart on a pole, tan θ = 8/15 (diagram) | speed, tension | AS 17, BS 10; 8.20 m/s; 0.675mg | equal tensions | geometry solve first |
+| O24 As-21(b) [5] | O p777 | tan θ = 4/3 | speed, tension | AS 15, BS 12 level with B; 18.8 m/s; 5mg/3 | — | |
+| O24 As-26 [10] | O p778 | 5 kg ring on 10 m rope, ends 6 m apart level, just completes | max tension; assumptions | radius 4: T = 18.75g = 184 N; smooth ring, light inextensible | tension ≥ 0 at top | two-sided rope, vertical circle |
 
 ## T8. Horizontal circles on smooth or rough curved and conical surfaces
 
@@ -247,11 +288,19 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | C4 MP4-14c | C4 p25 | same | show motion needs v² > gl sin θ | T > 0 | A | condition for a taut string; "sting" typo (C4-8) |
 | C4 MP4-15a | C4 p25 | string from A, 4L above smooth table; circle radius 3L on table, v² = 2gL | table reaction | T = 10mg/9, R = mg/9 | A; 3-4-5 | contact plus string |
 | C4 MP4-15b, c | C4 p25 | table now rough μ = 0.4, about to slip towards the centre (same speed taken, J) | is R changed; new tension | friction outward: T = 80mg/69, R = 5mg/69 (changed) | A | friction direction from the wording; speed not restated |
-| H7 Eg7.4(ii) | H p163–164 | same | speed when about to lift | v² = g r/tan α: v = 2.29 m/s | N = 0 | book gets 22.9 cm/s (H7-1) |
 | H7 7.2-12(i–iii) | H p173 | 0.2 kg inside smooth hollow sphere r = 0.75, circle 0.45 m below centre (diagram) | show force g/3; speed; period | N = g/3; 2.8 m/s; 1.35 s | — | normal through the sphere centre |
 | O9 Rev-13 | O p271 | bead on fixed horizontal hoop, radius r, ω | total reaction | m√(g² + r²ω⁴) at arctan(g/rω²) above horizontal, towards centre | smooth | two components of one contact |
 | O9 As-6 [7] | O p273 | 5 g bead, horizontal hoop r 0.2, 1 m/s | reaction size and direction | 0.0550 N at 63.0° above horizontal, towards centre | smooth | |
 | O9 As-12 [4] | O p274 | rotor cylinder r 3, μ 1/3, floor lowered | least ω | √9.8 = 3.13 rad/s | friction vertical, normal horizontal | wall of death style; Full A Level |
+| O24 24.1B-11 | O p759 | smooth inner surface of inverted cone, circle height h above vertex | prove v = √(hg) | cot of semi-angle cancels r | smooth | cone |
+| O24 24.1B-13 | O p759 | smooth bowl, sphere radius 2x, depth x, rotating | ω for particle at rest just inside rim | √(g/x) | — | rotating surface |
+| O24 24.2B-4 | O p762 | circle radius r inside smooth hemispherical bowl radius R | period | 2π√(√(R² − r²)/g) | smooth | bowl |
+| O24 24.2B-8 | O p763 | two masses joined through vertex of smooth cone (semi-angle 30°); one hangs inside, other circles outside 0.5 m from V | show ω = 3.24 | normal mg(1 − cos 30°)/sin 30°, ω = 3.24 | smooth | string plus surface plus counterweight |
+| O24 24.2B-10 | O p763 | bowl radius 13 cm, circle radius 12 cm, string through a hole at the bottom to an equal hanging mass | ω of P | 19.3 rad/s | smooth | surface plus string plus counterweight |
+| O24 Rev-14 | O p773 | cone 45°, two 2 kg masses, string 2 m, same level | show ω = √(g/2) | s = 1.17 m, proof | smooth | cone plus counterweight |
+| O24 As-16 [5] | O p777 | cone vertex down, semi-angle θ (diagram) | show h = g/(ω² tan²θ) | proof | smooth | |
+| O24 As-19 [8] | O p777 | bowl r 13 cm, speed 1.68 | height of circle above bottom | 8 cm | smooth | quadratic in depth |
+| O24 As-22 [6] | O p777 | 5 g bead, horizontal hoop 0.2, 1 m/s | reaction | 0.0550 N at 63.0° above horizontal | smooth | repeats O9 As-6 |
 
 ## T9. Banked tracks, banked vehicles and banking aircraft
 
@@ -262,6 +311,26 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | H7 Eg7.7 | H p168 | bend r = 100 m banked 10° | speed with no tendency to slip | v² = rg tan 10°, 13.1 m/s | extension | R only horizontal force; mass cancels |
 | H7 Eg7.8 | H p169–170 | rail bend r = 500 m, 60 mph, rails 1.43 m apart | height of outer rail | tan α = v²/(rg) = 0.147, α ≈ 8.4°, 21 cm | extension | no lateral thrust; angle to length |
 | H7 7.2-10(ii) | H p172 | banked 5° | how much faster | 21.6 m/s, about 1.8 m/s more | friction down the slope | banking with friction (extension content) |
+| O24 Eg24.1-2(a) | O p757 | smooth bend r = 60 banked 10° | only safe speed km/h | 10.2 m/s = 36.7 km/h | smooth | book 10.1, 36.6 (O24-1) |
+| O24 Eg24.1-3 | O p757–758 | same bend, friction μ, 26 m/s | least μ not to slip up | 0.81 | friction down slope | resolve along and perpendicular to slope |
+| O24 24.1B-1 | O p758 | r = 80 banked 15°, no sideways movement | speed | 14.5 m/s | smooth | |
+| O24 24.1B-2 | O p758 | r = 100, 12° | speed with no tyre side force | 14.4 m/s | smooth | |
+| O24 24.1B-3 | O p758 | 20 m/s, r = 120 | banking angle | 18.8° | smooth | inverse |
+| O24 24.1B-4(a) | O p758 | r = 180, 45°, μ = 0.5 | no-friction speed | 42.0 m/s | — | |
+| O24 24.1B-4(b) | O p758 | same | max and min speeds | 72.7 and 24.2 m/s | limiting both ways | friction direction flips |
+| O24 24.1B-5(a) | O p758 | level: skid limit 54 km/h, r = 30 | banking for 108 km/h | 34.5° | same μ (0.765) | μ found on the flat, then banked |
+| O24 24.1B-6(b) | O p758 | banked 10° | max speed | 27.0 m/s | friction down slope | |
+| O24 24.1B-7(a, b) | O p758 | r = 80, 14°, about to slide up at 25 m/s; then μ = 0.1 | μ; max speed | 0.457; 16.8 m/s | — | |
+| O24 24.1B-8 | O p759 | rail r = 250, no flange thrust at 50 km/h | banking angle | 4.50° | — | rail |
+| O24 24.1B-9(a, b) | O p759 | rail r = 60, designed for 15 m/s; 50 t engine at rest; at 30 m/s | sideways force | 175 kN; 525 kN (opposite directions) | — | force from rails when not at design speed |
+| O24 24.1B-10(a) | O p759 | motorcyclist r = 12, 5 m/s on level road (diagram) | lean angle and least μ, using moments about G | 12.0°; 0.213 | level | leaning body, not a particle |
+| O24 24.1B-10(b) | O p759 | r = 30, μ = 0.4 | greatest speed | 39.0 km/h | level | |
+| O24 24.1B-14 | O p759 | banked θ, μ = tan λ | prove speed range θ − λ < arctan(v²/rg) < θ + λ | both limiting cases | — | general proof |
+| O24 Rev-5 | O p773 | 900 kg, r 40, 54 km/h, bank 10° | least μ not to slip up | 0.361 | — | |
+| O24 Rev-6 | O p773 | motorcycle r 20, 27 km/h level | lean angle, least μ | 16.0°; 0.287 | — | |
+| O24 As-4(a–c) [5, 6, 5] | O p775 | r 150, 25°, μ 0.4 | frictionless speed; max; min | 26.2; 39.6; 9.06 m/s | — | |
+| O24 As-8(a) [4] | O p776 | 60 t engine, rails 1.5 m, r 1500, 50 km/h | height h | 0.0197 m | — | small angle |
+| O24 As-8(b) [5] | O p776 | max sideways force 100 kN | max speed | 51.9 m/s (187 km/h) | — | friction-like limit |
 
 ## T10. Circular motion with position, velocity and acceleration vectors
 
@@ -274,6 +343,22 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | C4 MP4-12a, b, c | C4 p24 | r(t) = (1 + 3 cos 2t, 2 + 3 sin 2t) | centre and radius; speed; acceleration vector | (1, 2), 3; 6 m/s; (−12 cos 2t, −12 sin 2t) | A; 0 < t < π | offset centre |
 | C4 MP4-16a, b, c | C4 p25–26 | 2.2 kg, r(t) = (6 cos πt − 1, 3 + 6 sin πt) | centre, radius; v, a; show perpendicular | (−1, 3), 6; (−6π sin πt, 6π cos πt), (−6π² cos πt, −6π² sin πt); v·a = 0 | A | mass given but unused |
 | C4 MP4-17 | C4 p26 | centre (−2, 1), v = (−2π cos πt, 2π sin πt) | position vector; sense of motion | (−2 − 2 sin πt, 1 − 2 cos πt); clockwise | A | integrate with constants from the centre |
+| O24 §24.1 vector derivation | O p754–755 | r = r cos ωt i + r sin ωt j | v, a, F | v tangential; a = −ω²r; F = −mω²r | constant ω | theory |
+| O24 Eg24.1-1(a) | O p755 | 5 kg, r = 8 sin(t/2) i + 8 cos(t/2) j | force size at π/3 | 10 N | — | differentiate twice |
+| O24 Eg24.1-1(b) | O p755 | same | show F parallel to r | F = −1.25r | — | opposite directions |
+| O24 24.1A-1(a, b) | O p756 | 10 kg, r = 2 sin 4t i + 2 cos 4t j | a and F as vectors | a = −32(sin 4t i + cos 4t j); F = 10a | — | |
+| O24 24.1A-2(a) | O p756 | 2 kg, v = 6 cos 2t i − 6 sin 2t j, r(0) = 2i + 4j | r(t) | (2 + 3 sin 2t)i + (1 + 3 cos 2t)j | — | integrate with initial position |
+| O24 24.1A-2(b) | O p756 | same | show circular, equation | (x − 2)² + (y − 1)² = 9 | — | centre not at origin |
+| O24 24.1A-3(a–c) | O p756 | 3 kg on x² + y² = 16, ω = 0.5 from x-axis | r, a, period, force | r = 4(cos 0.5t i + sin 0.5t j); a = −(cos 0.5t i + sin 0.5t j); 4π = 12.6 s; 3 N | — | from equation to vector |
+| O24 24.1A-4(a, b) | O p756 | r = 2 sin 3t i + 2 cos 3t j | v, a; a ∥ r and ⊥ v | a = −9r; a·v = 0 | — | proof |
+| O24 24.1A-5(a, b) | O p756 | 4 kg, v = 4 cos 2t i + 4 sin 2t j; r(0) = 3i − 10j | F, size at π; r(t); describe | F = −32 sin 2t i + 32 cos 2t j, 32 N; circle centre (3, −8) radius 2 | — | |
+| O24 24.1A-6 | O p756 | force through origin, v = a sin ωt i + b cos ωt j | prove F = kr, find k | k = −mω² | path through origin-centred | general path is an ellipse unless a = b (J) |
+| O24 Rev-1(a, b) | O p772 | 2 kg, r = 3 sin 2t i + 3 cos 2t j | force size; circle equation | 24 N; x² + y² = 9 | — | |
+| O24 Rev-2(a, b) | O p772 | r = (2 cos 3t + 5)i + (2 sin 3t − 1)j | speed; radius and centre | 6 m/s; 2, (5, −1) | — | |
+| O24 Rev-3 | O p772 | 2 kg on x² + y² = 9, ω 2 | r and F at π/4 | r = 3(cos 2t i + sin 2t j); F = −24j N | — | |
+| O24 Rev-4 | O p772 | 4 kg, v = 5 sin(t/2)i + 5 cos(t/2)j, start (−2, 1) | r and F at π/2 | (8 − 10 cos(t/2))i + (1 + 10 sin(t/2))j; 5√2 i − 5√2 j (10 N) | — | |
+| O24 As-1(a–c) [3, 4, 4] | O p775 | 2 kg, r = 0.3 cos 10t i + 0.3 sin 10t j | show circle; constant speed; force | radius 0.3; 3 m/s; 60 N towards centre | — | |
+| O24 As-3(a, b) [3, 3] | O p775 | roundabout r 10, 6 m/s anticlockwise from 10i | r(t), a(t), why towards origin | r = 10(cos 0.6t i + sin 0.6t j); a = −0.36r | — | build vector from context |
 
 ## T11. Vertical circle: speed from energy
 
@@ -314,6 +399,16 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | H12 12.2-4(i) | H p305 | bead on wire radius a, max height a/2 above O | show u² = 3ga | from energy | at rest at highest point | |
 | H12 12.2-6(i) | H p305 | 0.5 kg on string r = 0.8, 3 m/s at top | PE lost; speed at bottom | 7.84 J; 6.35 m/s | g = 9.8 | |
 | H12 12.2-6(ii) | H p305 | θ from upward vertical | speed expression | v² = 24.7 − 15.7 cos θ | — | |
+| O24 §24.3 theory | O p764 | variable speed in a vertical circle | radial and tangential components; energy + radial F = ma | course does not need tangential component | smooth, own weight | theory (O24-3) |
+| O24 Eg24.3-1(a) | O p765 | 2 kg on string 1.2 m, 4 m/s at bottom, angle 60° (diagram) | speed | 2.06 m/s | h = r(1 − cos θ) | |
+| O24 24.3A-3(b) | O p766 | 7 m/s | greatest angle AOB | 104.5° | — | oscillation |
+| O24 24.3A-4(b) | O p766 | same | reaches level of O? | yes: u² > 2gr and R still positive | — | |
+| O24 24.3B theory | O p766 | rod, string, surface: what happens when energy is short | describe three behaviours | rod oscillates; string slack; surface R = 0 | — | classification |
+| O24 Eg24.3-2 | O p767 | particle on rod r = 1.5 from bottom | least u for complete circle | u² ≥ 4gr, 7.67 m/s | rod | book allows equality (O24-4) |
+| O24 24.3B-2(b) | O p770 | same | radial acceleration at horizontal | 29.4 m/s² | — | |
+| O24 24.3B-8(b) | O p770 | 8 m/s at the top; 60° from top | radial acceleration | 41.8 m/s² | — | measured from top |
+| O24 Rev-13(a, b) | O p773 | 2 kg on rod 1 m, u = 3, 5 | angle at highest point reached | 57.3°; 106.0° | — | |
+| O24 As-6(a) [4] | O p775 | pendulum length a, speed U | condition with rod | U² > 4ga | — | |
 
 ## T12. Vertical circle: tension or reaction, and conditions for going right round
 
@@ -368,6 +463,26 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | H12 12.2-7(i) | H p305 | swung bucket: arm 55 cm, bucket 35 cm, water depth 5, 10 or 15 cm, water as a solid block | which depth needs greatest ω | 15 cm (smallest radius) | — | radius to the water's centre |
 | H12 12.2-7(ii) | H p305 | 15 cm | least ω at top | 3.45 rad/s (centre of mass, r = 0.825); 3.61 if inner surface (r = 0.75) | — | which radius is a modelling choice |
 | H12 12.2-8(ii) | H p306 | same | least start height | 20 m | v² ≥ gr at top | |
+| O24 Eg24.3-1(b) | O p765 | same | tension | 16.9 N | — | |
+| O24 24.3A-1(a, b) | O p765 | 5 kg, string 1.5 m, 10 m/s; 60° and horizontal | speed and tension | 9.24 m/s, 309 N; 8.40 m/s, 235 N | — | |
+| O24 24.3A-2(a, b) | O p765 | 10 kg on rod 2 m, 8 m/s; 60° and 120° | speed; force, tension or thrust | 6.66 m/s, 271 N tension; 2.28 m/s, 23 N thrust | — | rod sign |
+| O24 24.3A-3(a) | O p766 | 0.25 kg bead on hoop r 2, 10 m/s | complete circles? why | yes: u² = 100 > 4gr = 78.4 | cannot leave | |
+| O24 24.3A-4(a)(i, ii) | O p766 | 0.5 kg inside smooth surface r 1.4, 6 m/s; 45° | speed, reaction | 5.29 m/s; 13.5 N | — | |
+| O24 24.3A-5(a i) | O p766 | 5 kg, string 1.5, 8 m/s; 30° | v, T | 7.75 m/s; 243 N | — | |
+| O24 24.3A-5(b i, ii) | O p766 | rod instead | still valid? speed and force at 150° | yes; 3.02 m/s, 12.0 N thrust | — | |
+| O24 Eg24.3-3 | O p767 | string instead | least u | u² ≥ 5gr, 8.57 m/s | T ≥ 0 at top | string |
+| O24 24.3B-2(a) | O p770 | 3 kg, string 2 m | least speed for circle | 9.90 m/s | — | |
+| O24 24.3B-3(a, b) | O p770 | 2 kg inside cylinder r 1.5 | u to reach level of O; to complete | 5.42; 8.57 m/s | — | two thresholds |
+| O24 24.3B-6 | O p770 | inside cylinder, swinging 180° total | show reaction 3mv²/(2r) | proof | amplitude 90° | general position |
+| O24 24.3B-8(a)(i, ii) | O p770 | 0.25 kg bead on hoop r 2, 8 m/s at bottom; 45° | reaction; radial acceleration | 8.30 N; 26.3 m/s² | — | |
+| O24 24.3B-9(a, b) | O p771 | 0.5 kg in tube r 2 from rest at top | R at 30°, 120°; angle where R = 0 | 2.93 N outwards; 17.2 N inwards; 48.2° | — | force changes side |
+| O24 As-5(a, b) [5, 5] | O p775 | 2 kg on light rod 1 m, 6.5 m/s; 30° and 150° | speed; force in rod | 6.29, 2.38 m/s; 96.2 N tension, 5.62 N thrust | — | |
+| O24 As-6(b) [4] | O p775 | string | condition | U² ≥ 5ga | — | |
+| O24 As-12(a) [6] | O p776 | 0.1 kg, string 1.5 | least speed at bottom | 8.57 m/s | — | |
+| O24 As-12(b) [5] | O p776 | same, 75 cm above bottom | tension | 4.41 N | — | height given instead of angle |
+| O24 As-15 [6] | O p777 | 0.5 kg, 1 m, complete circles | show max tension at least 29.4 N | 6mg | u² ≥ 5gl | strength bound |
+| O24 As-23 [6] | O p777 | string a, max tension = 3 × min | speed at bottom | √(8ga) | complete circles | tension relation |
+| O24 As-29 [6] | O p778 | loop entry 80 km/h max (diagram) | greatest radius without leaving | 10.1 m | u² ≥ 5gr | design |
 
 ## T13. Leaving the circle: slack string or lost contact, and the motion afterwards
 
@@ -398,6 +513,16 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | H12 12.2-8(iii) | H p306 | start below C | what happens; greatest safe height | swings back and forth without leaving; 8 m | T/R ≥ 0 below centre | oscillation case |
 | H12 12.2-9(i) | H p306 | humpback bridge, arc radius 15 m (diagram) | greatest speed without leaving road, m/s and mph | 12.1 m/s = 27.1 mph (at the top; arc angle not given) | particle | vehicle over a crest |
 | O9 As-5 [4] | O p273 | car over hump bridge r 25 | greatest top speed | √245 = 15.7 m/s | stays on road at top | vertical circle condition inside horizontal chapter |
+| O24 24.3A-5(a ii) | O p766 | same | why the method may fail past 90° | string slack at 141.7° (u² < 5gr) | — | condition on domain |
+| O24 Eg24.3-4 | O p768 | inside smooth sphere r 1.2, 6 m/s | angle AOP at loss of contact | 111° | R = 0 | |
+| O24 24.3B-1(a–f) | O p769–770 | six path diagrams; bead on hoop, string, rod, from top of solid sphere, from top of sphere, inside circle | match | a: U, W, X; b: U, V, X; c: U, W, X; d: Z (Y as contact part); e: unclear; f: U, V, X | — | qualitative classification (O24-5) |
+| O24 24.3B-4 | O p770 | top of smooth sphere | leaving angle; effect of air resistance | 48.2°; leaves later (J) | — | refinement |
+| O24 24.3B-5 | O p770 | 0.5 kg, string 2 m, 8 m/s | angle turned when slack | 114.9° | T = 0 | |
+| O24 24.3B-7 | O p770 | hump bridge r 20 (diagram) | greatest speed at top km/h; assumption | 50.4 km/h; particle | — | |
+| O24 Rev-11 | O p773 | slides from top of smooth hemisphere r 2 | distance along surface | 2 arccos(2/3) = 1.68 m | — | arc length |
+| O24 As-7 [6] | O p776 | speed √(3ga) | angle to upward vertical at slack | arccos(1/3) = 70.5° | — | |
+| O24 As-13 [5] | O p776 | 0.01 kg from top of sphere r 0.5 | angle AOB | 48.2° | — | |
+| O24 As-18 [6] | O p777 | projected at top of sphere, leaves at 30° | v | √(ga(3√3/2 − 2)) = 0.773√(ga) | — | reverse |
 
 ## T14. Vertical circle joined to other content (collisions, projectiles, elastic strings)
 
@@ -409,6 +534,15 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | C7 7B-6a, b, c | C7 p21–22 | arc r = 0.3, 90°, 2 m | same | 2.42 m/s; 0.639 s; 1.55 m | — | horizontal departure |
 | C7 7B-9c | C7 p22 | same | speed and direction on leaving | 5.36 m/s at 30° above horizontal | — | release into flight |
 | C7 7B-11b | C7 p22–23 | container 2 m below C | speed reaching it | 10.4 m/s | energy holds whether or not contact is lost | |
+| O24 Eg24.3-5 | O p768–769 | 4 kg slides from top of sphere r 1.5 on a plane | distance BD | 2.19 m | leaves at cos θ = 2/3 then projectile | book 2.20 (O24-2) |
+| O24 24.3B-10 | O p771 | sphere r 2 on a plane, 3 kg from top | distance from B where it lands | 2.92 m | — | circle then projectile |
+| O24 24.3B-11(a) | O p771 | string 2 m from horizontal, peg x below O | x for just completing about the peg | 1.2 m | u² = 4g ≥ 5g(2 − x) | peg changes radius |
+| O24 24.3B-11(b) | O p771 | same | tension ratio before and after peg | 3mg : 6mg = 1 : 2 | — | jump in tension |
+| O24 24.3B-12 | O p771 | string a, u² = 7ag/2 | show slack then projectile returns to A | slack at 60° past top side; returns | — | full chain |
+| O24 24.3B-13 | O p771 | 10 kg, string 2 m, impulse 50 N s, breaks at 60°, O 3 m above A | distance AB | 2.75 m | — | impulse, circle, projectile |
+| O24 As-24 [8] | O p778 | 2 kg, 1 m from horizontal, pin x below O (diagram) | x to just complete about pin | 0.6 m | u² = 2g ≥ 5g(1 − x) | |
+| O24 As-25 [8] | O p778 | bob at √(7gr/2), peg P level with O | closest P to O | r/2 | v² = 3gr/2 at O level | peg at side |
+| O24 As-27 [9] | O p778 | masses m, 2m joined (length πa) on smooth cylinder r 3a (diagram) | reactions when A at top | 0.601mg; 0.203mg | v² = (3√3 − 4)ga | connected particles on a surface |
 
 ## T15. Non-uniform motion in a circle: tangential acceleration, angular acceleration
 
@@ -424,6 +558,8 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | H12 12.1-5(ii) | H p293 | same | angle and distance | 27π = 84.8 rad; 254 m | — | |
 | H12 12.1-5(iv) | H p293 | rider at X (level with centre, rising), half way through speeding up | describe acceleration | 0.296 m/s² to centre and 0.094 upwards: 0.311 at 18° above horizontal | — | both components |
 | H12 12.2-7(iii) | H p306 | at rest at lowest point | average angular acceleration | ω²/2π = 1.89 rad/s² | half a turn, constant α | |
+| O24 Rev-7 | O p773 | P (m1) set moving about Q (m2), both rough | greatest angle PQ turns | μ2m2/(2μ1m1) | Q must not move at the start | tangential friction slows P; non-uniform |
+| O24 As-17 [9] | O p777 | bead on hoop from rest at top, dropped 3a/4 | resultant acceleration | g√(2.25 + 15/16) = 1.79g | smooth | needs tangential component (O24-3) |
 
 ## T16. Proofs, modelling, investigation and discussion
 
@@ -447,3 +583,12 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | H12 12.2-7(iv) | H p306 | bucket hit her head too | how to model | arm as a string (can only pull), not a rod | — | modelling |
 | H12 12.2-9(ii, iii) | H p306 | same | comment on age; improve design | built for slow traffic; flatten (larger radius) | — | modelling |
 | O9 Exploration: gradians | O p272 | note on gradians | none | — | — | context, not MD |
+| O24 Eg24.1-2(b) | O p757 | same | unrealistic assumption | no friction; exact speed impossible | — | modelling |
+| O24 24.1B-5(b) | O p758 | same | assumption | same μ, car as particle | — | |
+| O24 24.2B-1(c) | O p762 | same | two assumptions | light inextensible string; particle; no resistance | — | |
+| O24 24.2B-7(b) | O p763 | same | two assumptions | light string, particle, no air resistance | — | |
+| O24 24.2B-11(b) | O p763 | same | three refinements | rod mass, collar friction, ball size, air | — | |
+| O24 Exploration: Foucault | O p774 | history note | none | — | — | not MD |
+| O24 Exploration: Wall of Death | O p774 | research and model a motorcycle on a vertical wall | open | friction vertical; lean | — | investigation |
+| O24 As-9(b) [2] | O p776 | same | assumptions | particle, light inextensible string, no resistance | — | |
+| O24 As-11(b) [2] | O p776 | same | why string cannot be horizontal | no vertical component to balance weight | — | |
