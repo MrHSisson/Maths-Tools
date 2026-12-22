@@ -59,3 +59,54 @@ Arc length s = rθ and radians, F = ma and resolving, kinematics by differentiat
 | C4-12 | WE4.4a, p8 | general circle (x − a)² + (y + b)² = r² | (x − a)² + (y − b)² = r² (or name the centre (a, −b)) | sign confusion (J) |
 | C4-13 | Ex 4B Q9d, p12 | "more expensive that asphalt" | than | typo |
 
+## Cambridge chapter 7 "Circular motion 2"
+
+### Start and sequence
+Aims (the whole chapter is A level only) and four prerequisite questions (p1) → variable speed: the vertical circle (p2) → §1 conservation of mechanical energy, then F = ma radially; string, rod, bead and bowl (p3–13, Ex 7A p11–13) → §2 leaving a circular path: hemisphere, slack string, projectile after (p14–22, Ex 7B p19–22) → checklist (p23) → Mixed practice 7 (p24–29).
+
+### Vocabulary and notation
+variable speed; vertical circle; "radial acceleration", "radial direction", "tangential direction"; zero level for gravitational potential energy; "complete (full) circle"; "string goes slack / stays taut"; "loses contact"; "leaves the surface"; projectile; "smooth bead threaded on a wire"; θ from the downward vertical for strings, from the upward vertical for hemispheres and the rod example.
+
+### Formulae, definitions and key points
+| Ref | Content | Condition | Page |
+|---|---|---|---|
+| KP7.1 | conservation of mechanical energy gives the speed at any point of a vertical circular orbit | — | C7 p3 |
+| Text | radial acceleration v²/r towards the centre; find speed by energy, then F = ma | — | C7 p6 |
+| Text | there is also a tangential component of acceleration, "not included here" (also p8 diagram note) | — | C7 p6, p8–9 |
+| KP7.2 | resultant radial force and Newton's second law at a known speed | — | C7 p8 |
+| KP7.3 | string: complete circles need tension greater than zero at the highest point | light inextensible string | C7 p9 |
+| KP7.4 | rod: complete circles need speed greater than zero at the highest point | light rod | C7 p11 |
+| Tip | the rod condition also holds for a bead on a smooth wire | — | C7 p11 |
+| KP7.5 | a particle leaves a surface when the normal reaction is zero | — | C7 p16 |
+| Tip | afterwards model it as a projectile under gravity | — | C7 p16 |
+| Checklist | energy applies when only weight and a central force act; string: T > 0 throughout; rod: speed > 0 throughout; contact lost when R = 0 | — | C7 p23 |
+
+The boundary results u² ≥ 5gr (string) and u² > 4gr (rod) are **not** printed as formulae; each is derived in the worked examples (p9, p11). The book writes strict inequalities (T > 0 at the top, p9).
+
+### Printed warnings and tips
+State the zero level of potential energy (p3–5). Only the positive root is wanted for a speed (p4). Another zero level can be used (tip, p6). Choose accuracy to match the data (p8). Unlike a string, a rod cannot go slack (margin, p10).
+
+### Level labels
+Whole chapter A level (p1). AQA year tags in Mixed practice: Q11 2009, Q12 2012, Q13 2012, Q14 2006, Q15 2010, Q16 2008, Q17 2011 (p26–29; the book's claim).
+
+### Representations
+Vertical circle with initial and final positions and a height arrow (p2); radial arrows v²/r (p6); force diagrams with T, mg and θ; hemisphere and cylinder cross-sections; bent wire profile; track arcs ending above the ground (Ex 7B Q3–6); two-arc chute.
+
+### Where the chapter starts for a learner (J)
+Needs chapter 1 energy, chapter 4 v = rω and v²/r, projectiles and resolving on a slope (p1).
+
+### Printed defects
+| ID | Where | Printed | Should be | Effect |
+|---|---|---|---|---|
+| C7-1 | WE7.4a, p9 | energy at P "1.2(1 − cos θ) + 0.1u²" | 0.12g(1 − cos θ) + 0.1u² (≈ 1.18) | g dropped in one line; the next line is right |
+| C7-2 | WE7.5b margin, p10–11 | highest point is where the angle with the **downward** vertical is 0° | upward vertical | contradicts the example's own θ |
+| C7-3 | WIO7.1, p11 | string hangs taut "at position O" | position A (O is the fixed point) | confusing stem |
+| C7-4 | Ex 7A Q1a(ii), p11 | speed asked at AOP = 110° with r = 3, u = 9 | string goes slack at 104.6° | impossible case |
+| C7-5 | WE7.6a gloss, p15 | "8mg(1 − cos θ) is the speed squared" | 8g(1 − cos θ) | wrong gloss |
+| C7-6 | WE7.6d, p16 | s = u cos θ + t | u cos θ × t | misprint |
+| C7-7 | WE7.7b, p17 | vertical speed √(2gl(1 − cos θ)) sin θ | √(2gl(1 + cos θ)) sin θ | wrong formula (the numbers after it are right) |
+| C7-8 | WE7.7b, p18 | 5l/3 + 5l/27 = 49l/27 | 50l/27 | wrong final answer |
+| C7-9 | Ex 7B Q1a(ii), p19 | speed on the surface at 22° with u = 5, r = 1.3 | u² = 25 > gr = 12.7, the particle leaves at the top | impossible case |
+| C7-10 | Mixed Q1, p24 | a "particle" of 750 kg on a rope | about 750 g (J) | unrealistic data |
+| C7-11 | WIO7.2 stem, p18 | "normal reaction force on the sphere on the particle" | of the sphere on the particle | wording |
+

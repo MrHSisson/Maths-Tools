@@ -2,7 +2,7 @@
 
 Status: built by Claude (agent `md-books`, Sonnet 5.6) on 22 Dec 2026 from page images of the three textbook series. Self-checked only; **not an independent approval**. Book notes, statements, warnings, defects, coverage and counts: [books-notes.md](books-notes.md). Exam papers are not covered here.
 
-Books in these tables so far: Cambridge ch. 4.
+Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7.
 
 ## Reading it
 
@@ -18,6 +18,7 @@ Books in these tables so far: Cambridge ch. 4.
 |---|---|---|---|---|---|---|
 | C4 BYS-1 | C4 p1 | 3 m/s; 3 s covers 1/12 of a circular track | track length | 108 m | constant speed | arc proportion |
 | C4 BYS-2 to 5 | C4 p1 | translation (2,3) to (−3,10); point (3,4) on circle radius 5; constant a = 3, u = 2, s0 = 3; 150° | vector; angle; v(t), s(t); radians | (−5, 7); 53.1°; v = 3t + 2, s = 1.5t² + 2t + 3; 5π/6 | — | readiness: vectors, trigonometry, calculus, radians |
+| C7 BYS-1 to 4 | C7 p1 | cyclist at 4 m/s meeting a 5° slope; r = 3, ω = 0.4; ball hit at 30°, 5 m/s from 1 m; 2 kg on a 30° slope about to slide (diagram) | distance; v; greatest height; normal reaction | 9.37 m; 1.2 m/s; 1.32 m; 17.0 N | all of ch. 7 is A | readiness: energy, v = rω, projectiles, resolving |
 
 ## T1. Turning: angle, angular speed, linear speed, period and frequency
 
@@ -152,3 +153,107 @@ Books in these tables so far: Cambridge ch. 4.
 | C4 MP4-12a, b, c | C4 p24 | r(t) = (1 + 3 cos 2t, 2 + 3 sin 2t) | centre and radius; speed; acceleration vector | (1, 2), 3; 6 m/s; (−12 cos 2t, −12 sin 2t) | A; 0 < t < π | offset centre |
 | C4 MP4-16a, b, c | C4 p25–26 | 2.2 kg, r(t) = (6 cos πt − 1, 3 + 6 sin πt) | centre, radius; v, a; show perpendicular | (−1, 3), 6; (−6π sin πt, 6π cos πt), (−6π² cos πt, −6π² sin πt); v·a = 0 | A | mass given but unused |
 | C4 MP4-17 | C4 p26 | centre (−2, 1), v = (−2π cos πt, 2π sin πt) | position vector; sense of motion | (−2 − 2 sin πt, 1 − 2 cos πt); clockwise | A | integrate with constants from the centre |
+
+## T11. Vertical circle: speed from energy
+
+| Item | Where | Given | Asked | Answer | Conditions | What differs |
+|---|---|---|---|---|---|---|
+| C7 WE7.1 | C7 p3 | 50 g bead on smooth vertical wire r = 2 m, 12 m/s at the lowest point (diagram) | speed at the top | √65.6 = 8.10 m/s | g = 9.8 | energy only; zero level stated |
+| C7 WE7.2a(i, ii) | C7 p4–5 | bead on a bent smooth wire (not circular): O 70 cm, X 60 cm, Y 2 m above the lowest point L; 3 m/s at O (diagram) | speed at L and at X | 4.77; 3.31 m/s | g = 9.8 | energy on a general path |
+| C7 WE7.2b | C7 p4–5 | same | does it reach Y | no (needs u² ≥ 25.5, has 9) | — | negative v² read as unreachable |
+| C7 WE7.2c | C7 p5–6 | same | height above O where it first stops | 0.46 m above O | — | book then restates it as 1.2 m above L, not what was asked |
+| C7 7A-1a(i, ii) | C7 p11 | string: (r, u) = (1, 3) at 20°; (3, 9) at 110° | speed | 2.80 m/s; (ii) formula gives 1.45 but the string is slack beyond 104.6° (C7-4) | g = 9.8 | one case impossible |
+| C7 7A-1d(i, ii) | C7 p12 | (1.5, 4), v = 2; (0.75, 3.2), v = 0.8 | angle with the downward (i) or upward (ii) vertical | 53.7°; 110.3° | — | reverse: angle from speed; reference line switches |
+| C7 7A-2a | C7 p12 | smooth bead on wire, u² = 7gr (diagram) | speed at θ | √(gr(5 + 2 cos θ)) | — | algebraic |
+| C7 7A-2b, c, d | C7 p12 | u² = 2gr; 5gr; 9gr | greatest height; speed level with O; speed at top | r; √(3gr); √(5gr) | — | special cases |
+| C7 7A-4a | C7 p12–13 | 0.5 kg on light rod 0.4 m, released from horizontal | speed at lowest point | 2.8 m/s | — | released from rest |
+| C7 7A-5 | C7 p13 | 0.5 kg, 0.4 m string, speed u at bottom, stays taut | speed at θ | √(u² − 0.8g(1 − cos θ)) | — | expression |
+| C7 7A-9a | C7 p13 | 0.5 kg, 2 m string, released from horizontal | greatest speed and where | √(4g) = 6.26 m/s at the lowest point | "inelastic" string | — |
+| C7 7A-10a | C7 p13 | marble 25 g in smooth hemispherical bowl r = 15 cm, released at 60° | speed at bottom | √1.5 = 1.22 m/s | g = 10 | surface instead of string |
+| C7 7B-1a(i, ii) | C7 p19–20 | projected horizontally at u from the top of a smooth hemisphere: (u 2, r 1) at 10°; (5, 1.3) at 22° | speed | 2.07 m/s; (ii) u² > gr so it leaves at once: no motion on the surface at 22° (C7-9) | g = 9.8 | one case impossible |
+| C7 7B-2a | C7 p20 | 500 g released at top of smooth quarter circle r = 50 cm, then 2 m drop (diagram) | speed leaving the track | √10 = 3.16 m/s | g = 10 | |
+| C7 7B-9a | C7 p22 | acrobat 65 kg on 4 m rope, seat 4 m and pivot 6 m above ground, swings through 90° from the start | angle after the swing | 30° past the vertical | start angle 60° from geometry | angle deduced from heights |
+| C7 7B-10a | C7 p22 | marble 30 g, 60 cm string, 3 m/s at bottom, stays taut | speed at θ | v² = 11.76 cos θ − 2.76 | g = 9.8 | |
+| C7 7B-11a | C7 p22–23 | chute of two arcs (r 3, 60°; r 7, 45°), released at A (diagram) | speed entering the second arc | √29.4 = 5.42 m/s | g = 9.8 | two circles |
+| C7 MP7-1 | C7 p24 | 750 kg on 0.8 m rope, 4 m/s from bottom (four options) | greatest height above A | 82 cm (C) (slack just past horizontal; then negligible extra) | g = 9.8 | multiple choice; unrealistic mass (C7-10) |
+| C7 MP7-3 | C7 p24 | projected at 3 m/s from top of hemisphere r = 115 cm (four options) | speed where OP is 83° to horizontal | 3.0 m/s (D) | — | multiple choice, angle to horizontal |
+| C7 MP7-4 | C7 p24 | 0.4 kg on 2 m rod, 7 m/s at bottom | speed at 60° | √29 = 5.39 m/s | g = 10; energy named | |
+| C7 MP7-6a | C7 p25 | inside smooth horizontal cylinder r = 1.05, 0.6 kg, 5 m/s at bottom (diagram) | v² in θ and g | 25 − 2.1g(1 − cos θ) | — | |
+| C7 MP7-12a (AQA 2012) | C7 p26–27 | bead on string, speed u at B, stays taut (diagram) | show v² = u² − 4ag at the top | energy | — | |
+| C7 MP7-13a (AQA 2012) | C7 p27 | child 22 kg on 2.4 m swing, 18° each side (diagram) | greatest speed | 1.52 m/s | g = 9.8 | |
+| C7 MP7-14a (AQA 2006) | C7 p27 | hemisphere r = 3, speed 2 at the top (diagram) | show v² = 4 + 6g(1 − cos θ) | energy | — | |
+| C7 MP7-15a (AQA 2010) | C7 p27–28 | 3 m string, rest at 15° (diagram) | speed at bottom | 1.42 m/s | — | pendulum swing |
+| C7 MP7-17a (AQA 2011) | C7 p28–29 | speed 5v at bottom, 3v at top (diagram) | v in a, g | √(ag)/2 | — | |
+
+## T12. Vertical circle: tension or reaction, and conditions for going right round
+
+| Item | Where | Given | Asked | Answer | Conditions | What differs |
+|---|---|---|---|---|---|---|
+| C7 WE7.3 | C7 p6–8 | same bead and wire, 12 m/s at the bottom | reaction level with the centre | v² = 104.8, R = 2.62 N | g = 9.81 | energy then F = ma with R as the only radial force |
+| C7 WE7.4a | C7 p8–9 | 0.2 kg on 0.6 m string, speed u at the bottom (diagram) | tension at angle θ to the downward vertical | u²/3 − 0.4g + 0.6g cos θ | g = 9.8 | radial F = ma with weight component; a working line drops g (C7-1) |
+| C7 WE7.4b | C7 p9 | same | u for complete circles | u > √(3g) = 5.4 m/s (book uses T > 0 at the top) | string | condition on tension, u² ≥ 5gr |
+| C7 WE7.5a, b | C7 p9–11 | 0.1 kg on a light rod 0.4 m, speed u at bottom; θ to the upward vertical (diagram) | speed at θ; u for complete circles | v² = u² − 0.8g(1 + cos θ); u > √(1.6g) = 4.0 m/s | g = 9.81 | rod: speed condition at the top (C7-2 margin) |
+| C7 7A-1b(i, ii) | C7 p12 | (2.3, 3.2, 35°), (0.75, 5.3, 70°) | radial acceleration | 0.908; 24.6 m/s² | — | v²/r after energy |
+| C7 7A-1c(i, ii) | C7 p12 | (r 2, u 4, m 2, 30°), (0.9, 6, 1.2, 130°) | tension | 27.7 N; 1.80 N | — | beyond the horizontal at 130° |
+| C7 7A-3a, b, c | C7 p12 | bead, radius a, u² = ga; 2ga/3; 4ga | full circle? else greatest height | no, a/2; no, a/3; reaches only zero speed at the top (2a), so no complete circle | — | borderline case in c |
+| C7 7A-4b | C7 p13 | same | tension at lowest point | 14.7 N | — | T − mg = mv²/r |
+| C7 7A-6a, b, c | C7 p13 | 400 g, 30 cm string, impulse gives u² = 2g, g, 0.5g | describe the motion from the tension | a: complete circles (T at top 6.53 N); b: slack at cos θ = −4/9 (116° from down), then projectile; c: swings ±80.4° | — | classify three regimes (needs numbers: 2gr, 5gr) |
+| C7 7A-7 | C7 p13 | 1.2 kg on light rod 1.5 m | least u (in g) for a full circle | √(6g) | rod | u² = 4gr |
+| C7 7A-8 | C7 p13 | string circles; bottom speed twice the top speed | top tension in m, g | mg/3 | string | ratio condition |
+| C7 7A-9b | C7 p13 | projected down from horizontal at √(2g) | T at angle θ to the horizontal | g(1 + 3 sin θ)/2 | — | angle measured from the horizontal |
+| C7 7A-9c | C7 p13 | string breaks at T = g N | angle at breaking | sin θ = 1/3, 19.5° below horizontal | — | breaking-tension condition |
+| C7 7A-10b | C7 p13 | same | reaction at bottom | 0.5 N | g = 10 | R − mg = mv²/r |
+| C7 7B-1b(i, ii) | C7 p20 | (2, 2.3, m 3) at 17°; (5, 4.7, m 2.4) at 30° | reaction | 20.3 N; 1.30 N | — | mg cos θ − mv²/r |
+| C7 7B-9b | C7 p22 | same | tension at lowest point | 1270 N | — | |
+| C7 7B-10b, c | C7 p22 | same | tension in θ; show no full circle | 0.882 cos θ − 0.138; v = 0 at θ = 76.4° | — | comes to rest below the centre |
+| C7 MP7-2 | C7 p24 | 200 g, 130 cm string, 6 m/s (four options) | tension level with O | 1.6 N (D) | — | multiple choice |
+| C7 MP7-5 | C7 p24–25 | 700 g, 1 m rope, 5 m/s at bottom | tension at 30° | 21.6 N | g = 9.8 | |
+| C7 MP7-7 | C7 p25 | 400 g, 3 m string, speed 7 at the top | tension at the lowest point | 26.2 N | g = 9.81 | works from top to bottom |
+| C7 MP7-8 | C7 p25 | light rod a, projected from bottom | u for complete circles | u > 2√(ga) | rod "freely hinged" | |
+| C7 MP7-10a, b, c | C7 p25 | light rod r, greatest force along rod 10mg | where; speed there; force when v = √(6rg) | lowest point; 3√(gr); 11mg/2 (tension) | rod | max-force condition |
+| C7 MP7-11a (AQA 2009) | C7 p26 | golf ball inside smooth cylinder, θ to the horizontal, speed u at bottom (diagram) | show R = mu²/a − 3mg sin θ − 2mg | energy then radial equation | — | angle measured from horizontal |
+| C7 MP7-12b(i, ii) (AQA 2012) | C7 p26–27 | tensions at top and bottom 2 : 5 | u; u : v | 3√(ag); 3 : √5 | — | tension ratio |
+| C7 MP7-13b (AQA 2012) | C7 p27 | same | tension at greatest speed | 237 N | — | |
+| C7 MP7-15b (AQA 2010) | C7 p27–28 | tension 22 N at the rest point | mass | 2.32 kg | — | at rest: T = mg cos θ |
+| C7 MP7-16a, b (AQA 2008) | C7 p28 | bead on string, speed u at bottom (diagram) | show least u = √(5ag); tension level with O at that u | top: v² ≥ ag; T = 3mg | — | standard complete-circle proof |
+| C7 MP7-17b (AQA 2011) | C7 p28–29 | same | ratio greatest : least tension | 29 : 5 | — | |
+
+## T13. Leaving the circle: slack string or lost contact, and the motion afterwards
+
+| Item | Where | Given | Asked | Answer | Conditions | What differs |
+|---|---|---|---|---|---|---|
+| C7 WE7.6a | C7 p14–15 | 5 kg released from rest at top of smooth hemisphere r = 4 m (diagram) | reaction at angle θ to the upward vertical | 3mg cos θ − 2mg | — | outside of a surface; R points outward |
+| C7 WE7.6b | C7 p15 | same | angle of leaving | cos θ = 2/3, 48.2° | — | R = 0 |
+| C7 WE7.6c | C7 p15 | same | how to model the rest | projectile under gravity | — | modelling in words |
+| C7 WE7.6d | C7 p15–16 | same | distance from centre where it hits the table | 4.50 m | g = 9.8 | circle then projectile; gloss and s = u cos θ + t misprinted (C7-5, C7-6) |
+| C7 WE7.7a | C7 p16–17 | m on string l, speed 2√(gl) at bottom | height when string first goes slack | cos θ = −2/3; 5l/3 | — | T = 0 inside a string circle |
+| C7 WE7.7b | C7 p16–18 | released from the string at that instant | greatest height | 5l/3 + 5l/27 = 50l/27 | — | book prints 49l/27 and a wrong vertical-speed expression (C7-7, C7-8) |
+| C7 7B-1c(i, ii) | C7 p20 | (2, 1.75); (5, 3) | angle of leaving | 41.9° from vertical; 71.8° to the horizontal | — | non-zero start speed; answer asked against either line |
+| C7 7B-1d(i, ii) | C7 p20 | same | speed on leaving | 3.57; 5.29 m/s | — | v² = gr cos θ |
+| C7 7B-2b | C7 p20 | same | total horizontal distance to the ground | 0.5 + 2.00 = 2.50 m | g = 10 | includes the arc |
+| C7 7B-7 | C7 p22 | released on smooth hemisphere r = 2 at 5° from vertical | angle where it leaves | cos θ = (2/3) cos 5°, 48.4° | — | release not at the top |
+| C7 7B-8 | C7 p22 | smooth sphere r = 90 cm, released at 25° | speed on leaving | 2.31 m/s | 2 kg unused | |
+| C7 7B-11c | C7 p22–23 | 3 kg bag | does it lose contact before C | yes: cos φ = 0.810, φ = 36° < 45° | convex second arc | R = 0 test on part of an arc |
+| C7 MP7-6b | C7 p25 | same | θ at leaving | cos θ = (2.1g − 25)/(3.15g), 98.2° | — | inside surface: R = 0 above the centre |
+| C7 MP7-9a, b | C7 p25 | smooth sphere, projected at u from the top | cos θ at leaving; least u to leave at once | (u² + 2gr)/(3gr); √(gr) | — | general u |
+| C7 MP7-11b (AQA 2009) | C7 p26 | u = √(3ag) | angle of leaving | sin θ = 1/3, 19.5° above horizontal | — | |
+| C7 MP7-14b (AQA 2006) | C7 p27 | same | θ at leaving | cos θ = (4 + 6g)/(9g), 44.6° | — | |
+
+## T14. Vertical circle joined to other content (collisions, projectiles, elastic strings)
+
+| Item | Where | Given | Asked | Answer | Conditions | What differs |
+|---|---|---|---|---|---|---|
+| C7 7B-3a, b, c | C7 p20–21 | smooth arc r = 2, 30° from horizontal, then 5 m above ground (diagram) | speed at Y; flight time; horizontal distance | 4.43 m/s; 0.692 s; 1.53 m | g = 9.8 | leaves track with velocity 60° below horizontal |
+| C7 7B-4a, b, c | C7 p21 | arc r = 3, 60°, 2 m drop | same | 7.14 m/s; 0.371 s; 2.29 m | — | 30° below horizontal |
+| C7 7B-5a, b, c | C7 p21 | arc r = 0.5, 120°, 4 m | same | 2.91 m/s; 1.06 s; 2.69 m | — | leaves going upward at 30° |
+| C7 7B-6a, b, c | C7 p21–22 | arc r = 0.3, 90°, 2 m | same | 2.42 m/s; 0.639 s; 1.55 m | — | horizontal departure |
+| C7 7B-9c | C7 p22 | same | speed and direction on leaving | 5.36 m/s at 30° above horizontal | — | release into flight |
+| C7 7B-11b | C7 p22–23 | container 2 m below C | speed reaching it | 10.4 m/s | energy holds whether or not contact is lost | |
+
+## T16. Proofs, modelling, investigation and discussion
+
+| Item | Where | Given | Asked | Answer | Conditions | What differs |
+|---|---|---|---|---|---|---|
+| C7 WIO7.1 | C7 p11 | string particle from rest position; three statements about completing circles | which is right | statement 3 (string taut at the top) | — | 1 is the rod condition; 2 gives √(2gr); stem calls the lowest position O (C7-3) |
+| C7 WIO7.2 | C7 p18–19 | particle slides from rest at top of smooth hemisphere; three solutions for R | which is right | R = mg(3 cos θ − 2) (solution 2) | — | errors: sign of R; 1 + cos θ in energy |
+| C7 MP7-16c (AQA 2008) | C7 p28 | same | one modelling assumption | no air resistance / light inextensible string / particle | — | words |
