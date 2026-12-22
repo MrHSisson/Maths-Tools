@@ -65,7 +65,9 @@ export function ToolsSection({ phone, onOpen, compact = false }: {
   const [feat, setFeat] = useState<Partial<Record<FeatureKey, Tri>>>({});
 
   const featureOptions = FEATURES;
-  const scoped = useMemo(() => TOOLS.filter(t => t.kind === kind), [kind]);
+  // The Project plan's feature tracker lists only the standard ToolShell tools: Depth, representations,
+  // calibration and the rest do not exist for Decision, Studio pages, sandboxes or workshop pages.
+  const scoped = useMemo(() => TOOLS.filter(t => t.kind === kind && (!compact || t.shell === "ToolShell")), [kind, compact]);
   const strands = useMemo(() => [...new Set(scoped.map(t => t.category))], [scoped]);
   const shells = useMemo(() => [...new Set(scoped.map(t => t.shell))], [scoped]);
   const kindCounts = useMemo(() => Object.fromEntries(KINDS.map(k => [k.key, TOOLS.filter(t => t.kind === k.key).length])) as Record<Kind, number>, []);
@@ -123,10 +125,10 @@ export function ToolsSection({ phone, onOpen, compact = false }: {
             <Search size={16} className="text-slate-400" />
             <input value={query} onChange={e => setQuery(e.target.value)} placeholder={`Search ${kindInfo.label.toLowerCase()}`} className="min-w-0 w-full bg-transparent text-sm outline-none" />
           </label>
-          <select value={kind} onChange={e => pickKind(e.target.value as Kind)} title={kindInfo.hint} aria-label="What to show"
+          {!compact && <select value={kind} onChange={e => pickKind(e.target.value as Kind)} title={kindInfo.hint} aria-label="What to show"
             className={`order-2 min-w-0 flex-1 font-semibold text-slate-800 sm:flex-none ${sel}`}>
             {KINDS.map(k => <option key={k.key} value={k.key}>{k.label} ({kindCounts[k.key]})</option>)}
-          </select>
+          </select>}
           <button onClick={() => setShowFilters(v => !v)} aria-expanded={showFilters}
             className={`order-3 flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold ${showFilters || filterCount ? "border-sky-500 bg-sky-50 text-sky-900" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}`}>
             <SlidersHorizontal size={16} />Filters{filterCount > 0 && <span className="min-w-[1.25rem] rounded-full bg-sky-700 px-1.5 text-center text-xs text-white">{filterCount}</span>}
