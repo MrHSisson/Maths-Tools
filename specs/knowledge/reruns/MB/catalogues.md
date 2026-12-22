@@ -121,7 +121,7 @@ Case rows by group (my grouping, J; counted from [cases.md](cases.md); T0 is pre
 
 Worked examples: Cambridge 22 (ch. 3) and 7 (ch. 6), Hodder 15, Oxford 12 visible (books-notes counts).
 
-**Where the books put each exercise set.** C3: 3A p10–11, 3B p19–20, 3C p31–33, mixed p34–37. C6: 6A p3–5, 6B p12–13, mixed p15–18. H: 6.1 p123–125, 6.2 p130–131, 6.3 p135–138, 6.4 p145–147, 6.5 p151–153. O: 8.1A p238–239, 8.1B p240–241, 8.2A p244, 8.2B p246–247, 8.3A p249–250, 8.3B p252–253, review p254–255, assessment p257–260.
+**Where the books put each exercise set.** C3: 3A p10–11 (heading at the foot of p9), 3B p19–20 (heading at the foot of p18), 3C p31–33, mixed p34–37. C6: 6A p3–5, 6B p12–13, mixed p15–18. H: 6.1 p123–125, 6.2 p130–131, 6.3 p135–138, 6.4 p145–147, 6.5 p151–153. O: 8.1A p238–239, 8.1B p240–241, 8.2A p244, 8.2B p246–247, 8.3A p249–250, 8.3B p252–253, review p254–255, assessment p257–260.
 
 **Recurring question styles, with where they occur.**
 

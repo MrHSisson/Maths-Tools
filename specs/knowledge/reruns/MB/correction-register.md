@@ -1,0 +1,49 @@
+# MB correction register
+
+How the earlier findings are handled in this rebuild, and what else was found wrong. Built by Claude on 22 Dec 2026. Self-checked; not an audit. Closing a finding here means the rebuilt text was checked against it, not that an auditor has passed the rebuild. The older records in `specs/knowledge/mechanics/` were not edited.
+
+## A. Earlier audit findings
+
+| Finding | What it said | Handled in the rebuild | Checked here |
+|---|---|---|---|
+| F-MB-1 | Cambridge 6B questions are pp12–13; p14 is the checklist | catalogues §5 | p14 re-opened |
+| F-MB-2 | Oxford p242 introduces e for direct impacts; plane components first on p243 | catalogues §4 cites p242 for P7 and p243 for P10 | pp242–243 re-opened |
+| F-MB-3 | Print p251 is missing between Example 4 and 8.3B, not inside 8.3A | books-notes, coverage §1 | pp249, 250, 252 re-opened |
+| F-MB-4 | Exercise 8.3A has six questions, Q1–6 | books-notes counts; coverage §1 | p249–250 re-opened: six, complete |
+| F-MB-5 | L2-37(b) prints 20/11 = 0.82; correct 1.82 | legacy record row and defects; catalogues §10 | scheme page viewed |
+| F-MB-6 | C3 3A Q17–18 and mixed 3 Q2 are variable-force items | cases group T3 | row groups checked by script |
+| F-MB-7 | C6 6A Q3 is vector impulse, Q4, 5, 7 vector collisions; 6B Q7–9 are impulse-triangle items; mixed Q1, 2, 4(b), 5, 8 mostly variable force or vector impulse (left unverified at recheck) | cases groups T2, T3, T7, T12 | 6B Q7–9 and mixed rows checked by script; the rows agree |
+| F-MB-8 | Hodder §5 (oblique spheres) is labelled extension (left unverified) | roadmap stage 8; catalogues S7 | p147 re-opened: confirmed |
+| F-MB-9 | Oxford 8.3 is "Impulses", mixing constant and variable force with plane items (8.2 Example 2, 8.2A Q6–7, 8.3B Q2, 3, 5, Example 4) | cases groups T3, T4, T11, T13 | p252 re-opened: **8.3B Q5 is a two-sphere item, not a plane impact** (Q2 and Q3 are the planes). The rebuild files it under spheres |
+| F-MB-10 | Cambridge pp25–28 hold the fixed-surface theory | catalogues P9; roadmap stage 3 | p26, p27 re-opened |
+| F-MB-11 | Oxford "Full A Level": 8.1B Q18–19, 8.2B Q12–13, 8.3B Q19–20 (left unverified) | catalogues §5 | pp241, 247, 253 re-opened: confirmed; review Q13–15 are also flagged (books-notes) |
+| note (F-MB-12) | An inventory narrowed the page ranges of C3 3A and 3B; their headings print at the foot of pp9 and 18 | catalogues §5 records both | pp9–10, 18–19 re-opened |
+
+Earlier calculation gaps named for this topic:
+
+| Item | Result now | Where |
+|---|---|---|
+| L2-20(b) | 11u/4, agreeing under momentum and restitution | legacy record |
+| L2-21(iii) | 60° + 41.4° = 101.4° | legacy record L2-21(a)(iii) |
+| C-7(c) | 5/9 < e ≤ 1 | current record |
+| C-9(b) | normal component unchanged, friction adds an along-wall component, impulse magnitude increases | current record |
+
+## B. Errors found while rebuilding, and fixed
+
+| # | Where | Was | Now | Checked against |
+|---|---|---|---|---|
+| R1 | cases.md, O 8.3A-1a,b | rebound speeds listed as +8 and +10 | −8 and −10 (answers unchanged) | O p249 |
+| R2 | books-notes, O-6 | unit slip recorded for 8.2B Q1 only | also 8.2B Q13 (g = 10 m s⁻¹) | O p247 |
+| R3 | books-notes, p251 note | said p251 might finish Example 4's section | Example 4 is complete on p250 | O pp250, 252 |
+| R4 | exam-record-legacy, report column: L2-4(a)(i), L2-12, L2-13(a), L2-19(a), L2-23(a), L2-31(a) | left out errors the report names (algebra or arithmetic slips; not finding Q; not knowing the method; weight for mass) | added | L2 report text |
+| R5 | private textbook inventory (not edited) | 8.3A "1–5 visible before the gap, end unknown" | six questions, complete | O pp249–250 |
+| R6 | older draft.md (not edited) | lists O 8.3B Q5 among plane-impact items | two-sphere item | O p252 |
+
+## C. Points raised by the record builders, as settled
+
+| Point | Decision | Basis |
+|---|---|---|
+| Oblique sphere-to-sphere restitution | **Treated as outside the specification's stated content (J)**, shown as extension. Not proven absent from AQA examinations | MB2 wording names direct collisions and fixed smooth surfaces; none of the 34 current entries applies e to two bodies meeting obliquely; Hodder p147 labels it extension; Oxford sets it and L1-18 (older specification) sets it |
+| L2-25 impossible data | Kept as printed, flagged; not to be reused | recomputed in the legacy record (e = −1/11) |
+| Oxford p251 | Missing; nothing rests on it | as F-MB-3 |
+| Exercise 8.3A length | Six | as F-MB-4 |
