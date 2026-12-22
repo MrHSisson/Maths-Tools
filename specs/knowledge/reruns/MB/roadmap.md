@@ -4,7 +4,7 @@ The readable route through the topic (AQA Further Mechanics, section 3.3.2). Loo
 
 **Citations.** P-, S-, E-, M-, D- and F-numbers are rows in the catalogues. C-n, L1-n and L2-n are exam entries (current pack and two legacy packs). C3 and C6 are Cambridge chapter page numbers (PDF of the chapter), H and O are Hodder and Oxford printed pages. "(J)" is my judgement.
 
-**Status.** Built by Claude on 22 Dec 2026 from the completed evidence records. Self-checked and audited by Sonnet agents; not independently approved. No generator or tool design is included.
+**Status.** Built by Claude on 22 Dec 2026 from the completed evidence records. Self-checked and audited by Sonnet and Opus agents; not independently approved. No generator or tool design is included.
 
 **Sources consolidated.** Cambridge chapters 3 and 6, Hodder chapter 6, Oxford chapter 8 (printed p251 missing): 390 case rows. Exam evidence: 111 entries, 269 parts, 827 marks (current 34 / 84 / 216; legacy 77 / 185 / 611). The specification pages.
 
@@ -53,7 +53,7 @@ Students go wrong: signs (E1), impulse formula reversed or times for divides (E9
 - Bodies that stick: one combined mass (P6). Separation from rest, recoil and explosions are the same equation run the other way (C3 WE3.13; H Eg6.7).
 - Unknown direction after impact gives two cases (C3 3B-11; L1-1, L1-26(b)).
 - Several collisions: take them one at a time (C3 p15; L2-17, L2-31, L2-32, L2-37).
-- A string becoming taut: the connected bodies then share the velocity along the string and their total momentum is conserved when neither end is held and no external impulse acts along the string (P14; O 8.3; L2-18, L2-36). Not in the current pack (S10).
+- A light **inextensible** string becoming taut: the connected bodies then share the velocity along the string and their total momentum is conserved when neither end is held and no external impulse acts along the string (P14; O 8.1B Q10, Q13; 8.2B Q7, Q11; 8.3B Q14, Q20; A-11, A-15; L2-18, L2-36). Not in the current pack (S10).
 
 Exams: momentum-only work is the main method of 48 of the 111 entries (families F1 31, F2 13, F8 2, F10 2), and of 7 of the 34 current ones: five coalescence or vector items (C-1, C-5, C-14, C-22, C-27) and two long oblique two-body items (C-13, C-18).
 Students go wrong: speeds used as velocities (C-1 scored zero for it), mass left out or the combined mass not used (E3; C-14 and C-27's commonest wrong answers), weight for mass (E4).
@@ -101,13 +101,13 @@ Students go wrong: force treated as constant, I = Ft or constant acceleration (E
 ### Stage 7. Oblique impact with a fixed surface (A level)
 
 - Smooth surface: component along it unchanged; component normal to it reversed and multiplied by e (P10). With angles to the surface: v cos β = u cos α, v sin β = eu sin α, so tan β = e tan α; impulse (1 + e)mu sin α, normal to the surface; kinetic energy lost ½m(1 − e²)u² sin² α (C6 p6–9; H p142–143; O p243).
-- Deflection is the sum of the angles before and after (L2-34(a)).
+- Deflection is the sum of the angles before and after, both measured to the surface (L2-21(a)(iii), L2-29(a), L2-34(a)).
 - Wall along **i** or **j**: work in components (C6 p6).
 - Impulse not normal to the surface (rough wall, kick): m**u** + **I** = m**v**, triangle (P12; C6 p7–8).
 - Is the wall smooth? Compare the two components along the wall and quote both values (C-26(b); M6). If there is friction, say what happens to each component (C-9(b)).
 
 Exams: main method of 10 entries (F7: 3 current, including C-24 with its variable force; 3 in Legacy 1 and 4 in Legacy 2).
-Students go wrong: wrong trig function or unresolved velocity (E12), the along-wall component changed, angle not completed (E13), vague smoothness arguments (E14).
+Students go wrong: wrong trig function or unresolved velocity (E12), the unchanged along-plane component not used (L2-2(c)), the unchanged component altered for two spheres (L1-18(b)), angle not completed (E13), vague smoothness arguments (E14).
 
 ### Stage 8. Extension: two spheres meeting obliquely
 
@@ -130,7 +130,7 @@ Counts are entries by main method, my classification (catalogues §6; each entry
 | F5 impulse and momentum change on one body | 2 | 1 | 5 |
 | F6 variable force | 9 | 12 | 40 |
 | F7 oblique wall | 3 | 7 | 29 |
-| F8 oblique two-body, momentum only | 2 | 0 | 24 |
+| F8 two-body from speeds and angles (resolving), momentum only | 2 | 0 | 24 |
 | F9 oblique spheres with e | 0 | 1 | 0 |
 | F10 strings jerking taut | 0 | 2 | 0 |
 | Total | 34 | 77 | 216 |

@@ -2,7 +2,7 @@
 
 Topic: Further Mechanics, momentum and collisions (AQA 7366 / 7367, section 3.3.2). This is the lookup layer. The readable layer is [roadmap.md](roadmap.md); the row-by-row evidence is [cases.md](cases.md) (textbooks), [exam-record-current.md](exam-record-current.md) and [exam-record-legacy.md](exam-record-legacy.md), with book statements and defects in [books-notes.md](books-notes.md).
 
-**Status.** Built by Claude on 22 Dec 2026, overview first: the evidence tables were completed, then the statements here were written from them. Self-checked and audited by Sonnet agents; not independently approved. It makes no claim that any generator or tool can be built from it without further work.
+**Status.** Built by Claude on 22 Dec 2026, overview first: the evidence tables were completed, then the statements here were written from them. Self-checked and audited by Sonnet and Opus agents; not independently approved. It makes no claim that any generator or tool can be built from it without further work.
 
 **How every statement is marked.**
 - A page citation means the statement is printed there.
@@ -44,7 +44,7 @@ Scope readings. Each is judged on the wording above and on what the 34 current e
 | S3 | Normal (head-on) impact with a fixed smooth surface | AS and A-level | MB2 | C-3(b), C-4, C-21, C-33 (also C-29 and C-32 as variable force) |
 | S4 | Oblique impact with a fixed smooth surface from speed and angle | A-level only | needs resolving (MB2) | C-9, C-24, C-26 (the wall is tested and found not smooth) |
 | S5 | Vector-form rebound from a wall parallel to i or j | compatible with the AS wording, since no resolving is needed; no exam evidence | MB2 names smooth surfaces | no current or legacy entry; textbooks only (C6 WE6.2, 6B Q1–2; O 8.2 Eg2, 8.2A Q6–7, 8.2B Q4–5, 8.3 Eg4, 8.3B Q2–3, R-8, A-14) |
-| S6 | Oblique collision of two bodies using momentum only | A-level (needs resolving) | MB1 | C-13 (coalescing), C-18 (two snooker balls) |
+| S6 | Two-body collision from speeds and angles, momentum only (the same collision with velocities given as vectors is S2, C-5) | A-level only (needs resolving) | MB1 | C-13 (coalescing), C-18 (two snooker balls) |
 | S7 | Oblique collision of two spheres using restitution along the line of centres | **not named by the specification; treat as outside the current content** | MB2 names "direct collisions and impacts with a fixed smooth surface" only. The sentence "Problems which require resolving" follows it and does not add two-body oblique restitution | **no current entry applies e to two bodies meeting obliquely.** Legacy L1-18 does (old specification). Hodder labels it extension (H p147). Oxford sets it, mostly without a level flag (O 8.3B Q4–5, Q16–18, A-8; 8.1B Q19 flagged) |
 | S8 | Impulse from a rough surface, or from a blow not normal to a surface, found as a change of momentum | within MB3 (J); restitution at a rough surface is not named | MB3 | current papers ask the effect of roughness only qualitatively (C-9(b), C-26(b)), but C-26(a) applies e to the normal components at a wall that C-26(b) shows is not smooth (only the along-wall component then changes); Cambridge computes a rough-wall impulse (WE6.5) and other non-normal impulses (6B Q7–9) |
 | S9 | Variable force in two or three dimensions | outside | MB4 "one dimension only" | no entry |
@@ -150,13 +150,13 @@ Each entry is in exactly one family, by its main method (my classification, J). 
 | Family | Shape | Entries: current / L1 / L2 | Parts | Marks: current / L1 / L2 |
 |---|---|---|---|---|
 | F1 | momentum only, at least one part where bodies combine | 4 / 18 / 9 = 31 | 55 | 8 / 88 / 66 = 162 |
-| F2 | momentum only, bodies stay separate | 1 / 5 / 7 = 13 | 29 | 8 / 34 / 47 = 89 |
+| F2 | momentum only, bodies stay separate, including vector (**i**, **j**) collisions | 1 / 5 / 7 = 13 | 29 | 8 / 34 / 47 = 89 |
 | F3 | direct impact using restitution (with any wall, second impact or impulse parts) | 11 / 5 / 9 = 25 | 81 | 95 / 61 / 113 = 269 |
 | F4 | one body against a fixed surface, normal impact | 2 / 1 / 0 = 3 | 8 | 7 / 12 / 0 = 19 |
 | F5 | impulse and momentum change on one body (given impulse, change of velocity, or constant or average force) | 2 / 0 / 1 = 3 | 5 | 5 / 0 / 6 = 11 |
 | F6 | variable force: integral or graph | 9 / 7 / 5 = 21 | 45 | 40 / 51 / 32 = 123 |
 | F7 | oblique impact with a fixed surface | 3 / 3 / 4 = 10 | 31 | 29 / 32 / 48 = 109 |
-| F8 | oblique two-body collision, momentum only | 2 / 0 / 0 = 2 | 9 | 24 / 0 / 0 = 24 |
+| F8 | two-body collision from speeds and angles (resolving), momentum only | 2 / 0 / 0 = 2 | 9 | 24 / 0 / 0 = 24 |
 | F9 | two spheres obliquely with restitution | 0 / 1 / 0 = 1 | 2 | 0 / 7 / 0 = 7 |
 | F10 | strings becoming taut | 0 / 0 / 2 = 2 | 4 | 0 / 0 / 14 = 14 |
 | Total | | 34 / 40 / 37 = 111 | 269 | 216 / 285 / 326 = 827 |

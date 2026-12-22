@@ -84,3 +84,24 @@ Three fresh-context Sonnet agents audited the rebuild on 22 Dec 2026 against `..
 | Books D20 (rows for three Hodder discussion points) | no rows added; cases.md now says which discussion points have rows |
 
 No finding was rejected as wrong.
+
+## E. Audit, Opus round (22 Dec 2026)
+
+Three fresh-context Opus agents audited the folder after the Sonnet fixes, with the same brief (reports `agent-audit/opus-*.md`). This is not independent approval.
+
+| Part | Blockers: Sonnet / Opus | Discrepancies: Sonnet / Opus |
+|---|---|---|
+| Current papers and specification | 0 / 0 | 16 / 13 |
+| Legacy papers | 1 / 0 | 9 / 13 |
+| Textbooks | 0 / 0 | 20 / 15 |
+
+**Fixed** (the ones that affect what is read from the roadmap or lookup tables):
+
+| Finding | Change |
+|---|---|
+| books X1 | the string-becoming-taut rule now says the string is inextensible; fuller locators |
+| current D3, legacy D5 | S6 and F8 say "from speeds and angles (resolving)"; vector-data collisions are S2 and F2, at AS as well |
+| legacy D4 | the deflection rule says both angles are measured to the surface |
+| legacy D3 | the uncited "along-wall component changed" error replaced by the two the reports name |
+
+**Logged, not applied** (36 findings that would not change anything built; details in the reports): current D1, D2, D4 to D13; legacy D1, D2, D6 to D13; books X2 to X15.
