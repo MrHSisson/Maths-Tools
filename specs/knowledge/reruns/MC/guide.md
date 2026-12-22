@@ -162,6 +162,24 @@ Each step has the same eight headings. Locators: C1, C5 (Cambridge 1, 5), H5, H8
 
 **Connections.** Every other step: K6 closes most multi-part questions.
 
+
+## Part 2b. Generator families (parameters and answer checks)
+
+Each family states the relation to implement, the constraint that keeps the question valid, and a check against a source entry. Parameters are chosen so that intermediate values are not required to be integers; the final values follow the exam convention (g = 9.8, answers to 2–3 s.f.).
+
+| Family | Relation | Constraint | Check |
+|---|---|---|---|
+| Angled work | W = F d cosθ; with friction μR where R = mg − F sinθ (pull) or mg + F sinθ (push) | 0 ≤ θ < 90°, R > 0 | L1-25: 40 × 5 × cos30° = 173 J |
+| Level engine, resistance kv | D = P/v; a = (P/v − kv)/m; v_max = √(P/k) | a > 0 needs v < v_max | C-50: P = 48 000, k = 30, m = 1200, v = 25 gives a = 0.975; v_max = 40 |
+| Engine on a slope | steady speed: k v² + mg sinθ·v − P = 0 (uphill) or k v² − mg sinθ·v − P = 0 (downhill); take the positive root | P > 0 | C-52 (downhill, so the sign is −): k = 36, P = 90 000, m = 1200, θ = 5.2° gives v = 66.9; the same data uphill gives 37.3 |
+| Smooth horizontal release | ½ m v² = λ x²/(2l) | x > 0 | C-3: EPE 15 J, v = 2.74 |
+| Rough horizontal release | distance beyond slack d = (EPE − ½ m v²)/F, or friction F over total path | EPE ≥ F·(path) | C-3(c), L2-12(c) |
+| Vertical string from the support | m g (l + x) = λ x²/(2l), so x = [m g l + √((m g l)² + 2 λ m g l²)]/λ | take the positive root only | derived and checked numerically (energy balance holds to 10⁻⁶) |
+| Rest to rest on a slope with resistance | mg h = F_res × path | path ≥ h/sin θ | C-9, C-42 pattern |
+| Maximum speed with a spring | equilibrium extension e = (forces along the line)/k, then energy | the string must be taut at e | C-7(b), L1-26(d) |
+
+Interpretation questions (does it reach, does it stay at rest) use the comparison of energy available against energy needed, or tension against limiting friction, never the sign of a computed speed alone.
+
 ## Part 3. Publishers and representations
 
 ### Where the three books and AQA differ
@@ -237,10 +255,12 @@ All 138 exam entries solved before reading the scheme, with every difference not
 
 - The 109 S definitions are mapped to the working steps in [s-register.md](s-register.md) (all 109 read). The rule-by-rule K1–K5 text of the old records was not re-read; use this guide in its place.
 - Credit codes: the 54 current credit strings were matched to the printed scheme earlier in this rerun (progress record in the README); several L1 entries record marks only and L2 records allocations only.
-- L2-20(b)(i) printed subtotal (3 against 4), noted in the earlier audit, was not re-read here.
-- AQA specification pages were not re-opened in this pass.
+- L2-20(b)(i): the printed "3" is a partial subtotal after M1 A1 A1; the printed-answer A1 follows, so the part is worth 4 as the question states (checked on the scheme image).
+- AQA specification: the clause wording MC1–MC7 was compared with the repository transcription in specs/exam/spec/aqa-mechanics.md and agrees with how the guide uses it; the AQA PDFs themselves (7366 pp 17–18, 7367 pp 21–22) were not re-opened.
+- Not yet reconciled: MC-Q1–29 one by one, the 52 report observations one by one, the 22 previously unmatched manifest files, and the 381 page positions.
+- Repository checks run: git diff --check (clean), node specs/knowledge/check.mjs (passes: 138 entries, 27 shared, 52 report locators, 267 exercises), handoff.mjs --verify (diagnostic only; reports the MA/MB/MD/ME Layer 2 as pending and MC as a receipt checked), vitest knowledgeReader and furtherMathsProgress (5 tests pass), relative links checked. The extraction checker needs private files and was not run.
 - The usability trial and the repository checks are logged in the progress index.
 
 ### Outcome label
 
-**Partial.** Safe uses: writing revision explanations and worked solutions for K1–K6 decisions; building generators for the repeat families in Part 4 (parameters and answer checks in Part 2); producing exam-style questions in the style of the 138 entries; writing flash cards from the Facts, Method and Errors sections. Unsafe until closed: asserting complete credit codes for L1-9 to L1-44 and L2; claiming the old S-definition register is reconciled; quoting the old L2-20 subtotal discrepancy.
+**Partial.** Safe uses: writing revision explanations and worked solutions for K1–K6 decisions; building generators for the families in Part 2b; producing exam-style questions in the style of the 138 entries; writing flash cards from the Facts, Method and Errors sections. Unsafe until closed: asserting complete credit codes for L1-9 to L1-44 and L2; claiming the old S-definition register is reconciled; quoting the old L2-20 subtotal discrepancy.

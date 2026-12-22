@@ -142,7 +142,7 @@ Every question was solved from the question pack before the scheme was read, wit
 | L2-17 | 3+4+4+3 =14 | K2, circular | PE gain 5880 J; v²=428−392cosθ; N=1764cosθ−1284; loses contact at 43.2° < 60° | Shared with MD |
 | L2-18 | 2+3+4 =9 | K3b | EPE 0.0225 J; v=1.29 m s⁻¹; h=0.11 m above start | Add the initial 3 cm if using KE and PE |
 | L2-19 | 1+3+1+5+2 =12 | K3a, circular | T_QP=4.9 N; T_OP=0.1k; k=0.6; EPE 0.003 J | Shared with MD |
-| L2-20 | 2+4+1+4+2+3 =16 | K2, circular | u²=2gr; v²=2gr(1+sinθ); R=mg(2+3sinθ); reduction at C is 4mg; retardation g/2 | The discrepancy recorded in the old audit (scheme sub-total in (b)(i)) was **not re-checked in this pass** |
+| L2-20 | 2+4+1+4+2+3 =16 | K2, circular | u²=2gr; v²=2gr(1+sinθ); R=mg(2+3sinθ); reduction at C is 4mg; retardation g/2 | Scheme page 26 of the pack re-read on the image: a stray subtotal "3" is printed after M1 A1 A1 for the energy equation, with the printed-answer A1 below it, so (b)(i) is M1 A1 A1 A1 = 4, matching the question's allocation. The printed 3 is a partial subtotal, not a different total |
 | L2-21 | 2+4+2+4 =12 | K3b, K2 | v=16.6 m s⁻¹; x²−7x−98=0; x=14 (−7 rejected); deceleration 29.4 m s⁻² | Scheme text appears twice in the pack, identical |
 | L2-22 | 3+4+3+1 =11 | K2, circular | v²=gr; u²=5gr; h=2.5r; improvement: friction or air resistance | Shared with MD |
 | L2-23 | 2+3+5 =10 | K3b | EPE 90 J; v=6 m s⁻¹; 3 m from O EPE 10 J, v=5.66 m s⁻¹ | Report: EPE at 3 m is 10 J, not KE |
