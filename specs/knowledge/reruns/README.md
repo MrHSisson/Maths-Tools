@@ -8,7 +8,7 @@ Branch: `claude/lucid-newton-iazkac`. Base: main d32ec1aa plus the corrected Mec
 
 | Topic | Current guide | Status | Last saved unit | Next |
 |---|---|---|---|---|
-| MC | [MC/guide.md](MC/guide.md) (draft; label Partial) | In progress | Guide Parts 1–5 written. Exam record for all 138 entries ([exam-record.md](MC/exam-record.md)). All 267 exercises reconciled ([coverage.md](MC/coverage.md)) | Close the limits listed at the end of the guide: S definitions, MC-Q1–29, the 52 report observations, spec wording, the 22 manifest files, L1/L2 credit codes, L2-20(b)(i); then usability trial and repository checks |
+| MC | [MC/guide.md](MC/guide.md) (label: ready for stated uses, with named exclusions; self-checked) | MC complete for stated uses | Guide complete (Parts 1–5 with generator and extension sections), exam record for 138 entries, 267 exercises, 109 S definitions ([s-register.md](MC/s-register.md)), 52 report observations verified | Next topic: MA. Open items for MC: the four spec pages and mark-by-mark credit for legacy entries |
 | MA, MB, MD, ME | history only | Not started | none | after MC |
 | DA to DG | history only | Not started | none | after Mechanics |
 
