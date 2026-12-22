@@ -1,3 +1,4 @@
+import { dist, flowLetters, layoutNetwork } from "../shared/decision/flowGeometry";
 // ─────────────────────────────────────────────────────────────────────────────
 // Network Flows — solver reference numbers (specs/flow-networks.md §5) and
 // property tests over every template × level × sub-tool × mode.
@@ -7,7 +8,7 @@ import {
   allAugmentingPaths, augment, buildFlowByPaths, cutCapacity, findAugmentingPath, flowValue, isAcyclic, isFeasibleFlow, maxFlow,
   minCutBruteForce, pathNodes, potentials, type Flow, type FlowNet,
 } from "../shared/decision/flow";
-import { EXAM_SUPER_TEMPLATES, EXAM_TEMPLATES, FLOW_TEMPLATES } from "../shared/decision/flowTemplates";
+import { EXAM_SUPER_TEMPLATES, EXAM_TEMPLATES, FLOW_TEMPLATES, SUPER_TEMPLATES } from "../shared/decision/flowTemplates";
 import { generateFlowProblem } from "../shared/decision/flowGenerate";
 import { solveFlowProblem, questionView } from "../shared/decision/flowSolve";
 import { allCuts, cutCapacity as cutCap, decomposeFlow, flowOfValue, peelMissing } from "../shared/decision/flow";
@@ -601,4 +602,23 @@ describe("AS: Cut values — only arcs from the S side to the T side are counted
         expect(steps[steps.length - 1].caption).toContain(String(r.capacity));
       }
     });
+});
+
+it("keeps italic junction letters off directed arcs and their labels across flow templates", () => {
+  for (const template of [...FLOW_TEMPLATES, ...SUPER_TEMPLATES, ...EXAM_TEMPLATES, ...EXAM_SUPER_TEMPLATES]) {
+    const net = { nodes: template.nodes, arcs: template.arcs.map(a => ({ ...a, lo: 1, hi: 12 })) };
+    const layout = layoutNetwork(net, Object.fromEntries(net.arcs.map(a => [a.id, a])), "minmax");
+    const letters = flowLetters(net, layout);
+    for (const n of net.nodes) {
+      const letter = letters.get(n.id)!;
+      const offset = Math.hypot(letter.c.x - n.x, letter.c.y - n.y);
+      expect(Math.round(offset)).toBeGreaterThanOrEqual(20);
+      expect(Math.round(offset)).toBeLessThanOrEqual(32);
+      for (const g of layout.values()) {
+        const line = { k: "seg" as const, a: g.at(0), b: g.at(1), w: 1.8 };
+        const gap = Math.min(...[line, ...g.shapes].map(s => dist(letter, s)));
+        expect(gap, template.id + " " + n.id).toBeGreaterThan(0);
+      }
+    }
+  }
 });

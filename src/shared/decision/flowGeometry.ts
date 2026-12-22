@@ -270,3 +270,32 @@ export function layoutNetwork(net: FlowNet, labelPos: Record<string, ArcLabelPos
   }
   return geo;
 }
+
+// As in networkDrawing, try 24 bearings around each junction. Flow diagrams also
+// have arrowheads, circled values, potential arrows, cut lines and vertex tags.
+export function flowLetters(net: FlowNet, layout: ReturnType<typeof layoutNetwork>, extra: Shape[] = []) {
+  const obstacles: Shape[] = [...extra];
+  for (const g of layout.values()) {
+    obstacles.push({ k: "seg", a: g.at(0), b: g.at(1), w: 3 },
+      { k: "circle", c: g.at(1 - (NODE_R + 8) / g.len), r: 6 }, ...g.shapes);
+  }
+  const letters = new Map<string, { k: "circle"; c: Pt; r: number }>();
+  for (const n of net.nodes) {
+    const r = (n.label ?? n.id).length > 1 ? 14 : 10;
+    let best = -Infinity;
+    for (const offset of [24, 20, 28, 32]) {
+      if (best >= 4) break;
+      for (let i = 0; i < 24; i++) {
+        const angle = i * Math.PI / 12;
+        const c = { x: n.x + offset * Math.cos(angle), y: n.y + offset * Math.sin(angle) };
+        const letter = { k: "circle" as const, c, r };
+        let gap = Infinity;
+        for (const s of obstacles) gap = Math.min(gap, dist(letter, s));
+        const score = gap + (i % 6 === 0 ? 0.5 : 0) - Math.abs(offset - 24) * 0.1;
+        if (score > best) { letters.set(n.id, letter); best = score; }
+      }
+    }
+    obstacles.push(letters.get(n.id)!);
+  }
+  return letters;
+}

@@ -1,7 +1,7 @@
 import { useId, useMemo } from "react";
 import type { FlowArc, FlowMode, FlowNet, FlowProblemData, FlowViewState } from "../flow";
 import { cutGeometry, flowBox, type Box } from "../cutCurve";
-import { NODE_R, PILL_H, dist, layoutNetwork, type LabelUse, type Shape } from "../flowGeometry";
+import { NODE_R, flowLetters, dist, layoutNetwork, type LabelUse, type Shape } from "../flowGeometry";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // FlowView — a PURE renderer of a flow network. Draws each arc with its bounds
@@ -12,7 +12,7 @@ import { NODE_R, PILL_H, dist, layoutNetwork, type LabelUse, type Shape } from "
 // Static framed picture; `qIndex` stamps data-q-index for the print path.
 // ═══════════════════════════════════════════════════════════════════════════
 
-const NAVY = "#1e3a8a";
+const NAVY = "#172033";
 const FWD = "#2563eb"; // circled flow
 const POT = "#0891b2"; // potentials — both arrows the same colour, as in the textbook (direction tells them apart)
 const GREEN = "#16a34a";
@@ -70,6 +70,21 @@ export default function FlowView({ net, mode, view, labelPos, qIndex, background
     for (let i = 2; i + 1 < pts.length; i += 2) out.push({ k: "seg", a: { x: pts[i - 2], y: pts[i - 1] }, b: { x: pts[i], y: pts[i + 1] }, w: 3.5 });
     return out;
   });
+  const tags = new Map<string, { text: string; y: number; w: number }>();
+  const obstacles = [...cutSegs];
+  for (const n of net.nodes) {
+    const cap = view.nodeCaps?.[n.id];
+    const text = cap === undefined ? view.nodeTags?.[n.id] : `max ${cap}`;
+    if (!text) continue;
+    const neighbours = net.arcs.filter(a => a.from === n.id || a.to === n.id)
+      .map(a => net.nodes.find(m => m.id === (a.from === n.id ? a.to : a.from))!);
+    const above = neighbours.reduce((t, m) => t + m.y - n.y, 0) > 0;
+    const y = n.y + (above ? -42 : 42);
+    const w = text.length * 8.2 + 16;
+    tags.set(n.id, { text, y, w });
+    obstacles.push({ k: "rect", x0: n.x - w / 2, x1: n.x + w / 2, y0: y - 11, y1: y + 11 });
+  }
+  const letters = flowLetters(net, layout, obstacles);
   const placedCutLabels: Shape[] = []; // cut labels already positioned this render, so they keep clear of each other
   const arcEl = (a: FlowArc) => {
     const g = layout.get(a.id)!;
@@ -77,15 +92,15 @@ export default function FlowView({ net, mode, view, labelPos, qIndex, background
     const at = g.at;
     const dir = pathIdx.get(a.id);
     const crossing = view.cutArcs?.[a.id];
-    const stroke = dir ? GREEN : focus.has(a.id) ? "#d97706" : "#64748b";
-    const width = dir ? 5 : focus.has(a.id) ? 4 : 2.75;
-    const { x: x1, y: y1 } = g.line.a;
-    const { x: x2, y: y2 } = g.line.b;
+    const stroke = dir ? GREEN : focus.has(a.id) ? "#d97706" : "#475569";
+    const width = dir ? 4 : focus.has(a.id) ? 3 : 1.8;
+    const { x: x1, y: y1 } = g.at(0);
+    const { x: x2, y: y2 } = g.at(1);
     const bounds = g.boundsText;
     const lab = g.pill.c;
     const replaced = !!view.replaceWithPotentials && view.potentials?.[a.id] !== undefined; // the potentials stand in for flow + bounds
     const showBounds = !view.hideBounds && !replaced;
-    const w = g.pill.w;
+
     const isUnknown = !!view.unknown?.includes(a.id);
     const isSolved = !!view.solved?.includes(a.id);
     const fl = replaced || isUnknown ? undefined : view.flow?.[a.id];
@@ -107,6 +122,7 @@ export default function FlowView({ net, mode, view, labelPos, qIndex, background
       const txt = crossing === "fwd" ? `+${a.hi}` : mode === "cap" ? "back" : `−${a.lo}`;
       const hw = 5.4 * txt.length + 4, hh = 11;
       const obstacles: Shape[] = [
+        ...letters.values(),
         ...net.nodes.map((n): Shape => ({ k: "circle", c: { x: n.x, y: n.y }, r: NODE_R })),
         ...net.arcs.flatMap((x) => layout.get(x.id)!.shapes),
         ...net.arcs.filter((x) => x.id !== a.id).map((x): Shape => { const l = layout.get(x.id)!.line; return { k: "seg", a: l.a, b: l.b, w: 3 }; }),
@@ -128,16 +144,15 @@ export default function FlowView({ net, mode, view, labelPos, qIndex, background
     const bwdPot = view.potentials?.[a.id]?.bwd;
     return (
       <g key={a.id}>
-        <line
-          x1={x1} y1={y1} x2={x2} y2={y2} stroke={stroke} strokeWidth={width} strokeLinecap="round"
+        {/* Inset the arrowhead so converging arcs stay distinct at the junction. */}
+        <polyline
+          points={`${x1},${y1} ${g.line.b.x},${g.line.b.y} ${x2},${y2}`} fill="none" stroke={stroke} strokeWidth={width} strokeLinecap="round"
           strokeDasharray={dir === "back" ? "9 6" : undefined}
-          markerEnd={dir ? `url(#${uid}-arrow-g)` : `url(#${uid}-arrow)`}
+          markerMid={dir ? `url(#${uid}-arrow-g)` : `url(#${uid}-arrow)`}
         />
         {/* bounds label */}
-        {showBounds && <g>
-          <rect x={lab.x - w / 2} y={lab.y - PILL_H / 2} width={w} height={PILL_H} rx={5} fill="#ffffff" stroke="#e2e8f0" />
-          <text x={lab.x} y={lab.y} textAnchor="middle" dominantBaseline="central" fontSize={17} fontWeight={700} fill="#0f172a">{bounds}</text>
-        </g>}
+        {showBounds && <text x={lab.x} y={lab.y} textAnchor="middle" dominantBaseline="central"
+          fontSize={18} fontWeight={500} fill="#0f172a" stroke="white" strokeWidth={3} paintOrder="stroke">{bounds}</text>}
         {/* circled flow ("?" while missing, green when just found) */}
         {(fl !== undefined || isUnknown) && (
           <g>
@@ -184,50 +199,34 @@ export default function FlowView({ net, mode, view, labelPos, qIndex, background
         {...(qIndex !== undefined ? { "data-q-index": qIndex } : {})}
       >
         <defs>
-          <marker id={`${uid}-arrow`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <marker id={`${uid}-arrow`} viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="11" orient="auto">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
           </marker>
           <marker id={`${uid}-arrow-p`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
             <path d="M 0 0 L 10 5 L 0 10 z" fill={POT} />
           </marker>
-          <marker id={`${uid}-arrow-g`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <marker id={`${uid}-arrow-g`} viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="13" orient="auto">
             <path d="M 0 0 L 10 5 L 0 10 z" fill={GREEN} />
           </marker>
         </defs>
         {net.arcs.map(arcEl)}
         {cut?.paths.map((d, i) => <path key={i} d={d} fill="none" stroke={RED} strokeWidth={3.5} strokeDasharray="13 8" strokeLinecap="butt" strokeLinejoin="round" />)}
         {net.nodes.map((n) => {
+          const letter = letters.get(n.id)!.c;
+          const tag = tags.get(n.id);
           const fill = sSide.has(n.id) ? "#dbeafe" : labelled.has(n.id) ? "#dcfce7" : "#ffffff";
           return (
             <g key={n.id} onPointerDown={onNodeDown ? (ev) => onNodeDown(n.id, ev) : undefined} style={onNodeDown ? { cursor: "move", touchAction: "none" } : undefined}>
-              {view.nodeCaps?.[n.id] !== undefined && (() => {
-                // the tag goes on the side the vertex's arcs leave away from, so it never sits on an arc
-                const by = net.arcs.filter((a) => a.from === n.id || a.to === n.id).map((a) => net.nodes.find((m) => m.id === (a.from === n.id ? a.to : a.from))!.y - n.y);
-                const above = by.reduce((t, d) => t + d, 0) > 0;
-                const ty = above ? n.y - NODE_R - 20 : n.y + NODE_R + 20;
-                return (
-                  <g>
-                    <circle cx={n.x} cy={n.y} r={NODE_R + 6} fill="none" stroke="#d97706" strokeWidth={2.5} />
-                    <rect x={n.x - 30} y={ty - 11} width={60} height={22} rx={6} fill="#fffbeb" stroke="#d97706" strokeWidth={1.75} />
-                    <text x={n.x} y={ty} textAnchor="middle" dominantBaseline="central" fontSize={14} fontWeight={800} fill="#b45309">max {view.nodeCaps![n.id]}</text>
-                  </g>
-                );
-              })()}
-              {view.nodeTags?.[n.id] !== undefined && (() => {
-                const by = net.arcs.filter((a) => a.from === n.id || a.to === n.id).map((a) => net.nodes.find((m) => m.id === (a.from === n.id ? a.to : a.from))!.y - n.y);
-                const above = by.reduce((t, d) => t + d, 0) > 0;
-                const ty = above ? n.y - NODE_R - 20 : n.y + NODE_R + 20;
-                const text = view.nodeTags![n.id];
-                const w = text.length * 8.2 + 16;
-                return (
-                  <g>
-                    <rect x={n.x - w / 2} y={ty - 11} width={w} height={22} rx={6} fill="#fffbeb" stroke="#d97706" strokeWidth={1.75} />
-                    <text x={n.x} y={ty} textAnchor="middle" dominantBaseline="central" fontSize={14} fontWeight={800} fill="#b45309">{text}</text>
-                  </g>
-                );
-              })()}
-              <circle cx={n.x} cy={n.y} r={NODE_R} fill={fill} stroke={NAVY} strokeWidth={2.75} />
-              <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize={18} fontWeight={800} fill={NAVY} style={{ userSelect: "none" }}>
+              {onNodeDown && <circle cx={n.x} cy={n.y} r={NODE_R} fill="transparent" />}
+              {fill !== "#ffffff" && <circle cx={n.x} cy={n.y} r={10} fill={fill} stroke={sSide.has(n.id) ? FWD : GREEN} strokeWidth={2} />}
+              {view.nodeCaps?.[n.id] !== undefined && <circle cx={n.x} cy={n.y} r={12} fill="none" stroke="#d97706" strokeWidth={2.5} />}
+              {tag && <g>
+                <rect x={n.x - tag.w / 2} y={tag.y - 11} width={tag.w} height={22} rx={6} fill="#fffbeb" stroke="#d97706" strokeWidth={1.75} />
+                <text x={n.x} y={tag.y} textAnchor="middle" dominantBaseline="central" fontSize={14} fontWeight={800} fill="#b45309">{tag.text}</text>
+              </g>}
+              <circle data-junction={n.id} cx={n.x} cy={n.y} r={5.5} fill={NAVY} />
+              <text x={letter.x} y={letter.y} textAnchor="middle" dominantBaseline="central" fontSize={20} fontStyle="italic"
+                fontWeight={600} stroke="white" strokeWidth={3} paintOrder="stroke" fill={NAVY} style={{ userSelect: "none" }}>
                 {n.label ?? n.id}
               </text>
             </g>
