@@ -109,10 +109,10 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 | C6 6A-9b | C6 p5 | same | speed at 4 s | 4 m/s | — | net zero impulse |
 | C6 6A-10 | C6 p5 | 4 kg at 4, F = 4t−6, v=6 at T | T | 4 s (reject −1) | along motion | quadratic; force negative early |
 | C6 MP6-1 | C6 p15 | graph 0→4 by t=1, flat to 5, 0 at 6; 2 kg at rest | speed (multiple choice) | 10 m/s | — | graph MCQ |
-| C6 MP6-4a | C6 p16 | 0.2 kg, 18 m/s in, 32 m/s back | impulse | 10 N s | — | reversal |
+| C6 MP6-4a | C6 p16 | 0.2 kg, 18 m/s in, 32 m/s back | impulse | 10 N s | — | AQA 2011 tag; reversal |
 | C6 MP6-4b | C6 p16 | F = k(0.9t−10t²), 0 ≤ t ≤ 0.09 | k | ≈ 8230 | — | constant from impulse |
-| C6 MP6-5 | C6 p16 | 2 kg, F = 3t+1, u=1, v=5 at T | T | 2 s | along motion | quadratic |
-| C6 MP6-8a | C6 p17 | 60 kg player, contact 0.5 s, F = 4×10⁴t²(1−2t) | impulse | 1250/3 ≈ 417 N s | — | integral |
+| C6 MP6-5 | C6 p16 | 2 kg, F = 3t+1, u=1, v=5 at T | T | 2 s | along motion | AQA 2013 tag; quadratic |
+| C6 MP6-8a | C6 p17 | 60 kg player, contact 0.5 s, F = 4×10⁴t²(1−2t) | impulse | 1250/3 ≈ 417 N s | — | AQA 2012 tag; integral |
 | C6 MP6-8b | C6 p17 | into wall at 5 m/s | speed after | 1.94 m/s back | — | reversal |
 | H6 6.1-9(i–iii) | H6 p123–125 | 10 t truck 3 m/s, rebounds 1.5 m/s | momentum before, after, impulse | 30 000; −15 000; 45 000 N s | — | buffer |
 | H6 6.1-9(iv),(v) | H6 p123–125 | triangular force over 0.2 s | meaning of area; max force | impulse; 450 000 N | — | graph with unknown peak |
@@ -130,7 +130,7 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 | O 8.3B-11 | O p252–253 | 400 kg at 5 m/s; graph 0→80 (2 s), flat to 3, 0 at 5 | impulse, v | 240 N s; 5.6 m/s | direction of force not stated | graph |
 | O 8.3B-12a–c | O p252–253 | 20 kg box from rest; triangle to 12 N at 4 s, 0 at 8 s | impulse; v; t for v=0.6 | 48 N s; 2.4 m/s; √8 ≈ 2.83 s | — | inverse on a graph |
 | O R-10 | O p254–255 | 2 kg at 9, F = 3t²−6t+2, 3 s | impulse, v | 6 N s; 12 m/s | along velocity | — |
-| O R-15 | O p254–255 | 0.5 kg at rest, F = 2t+4, 4 s | impulse; v; t at half v | 32 N s; 64 m/s; 2.47 s | — | inverse |
+| O R-15 | O p254–255 | 0.5 kg at rest, F = 2t+4, 4 s | impulse; v; t at half v | 32 N s; 64 m/s; 2.47 s | **FAL** | inverse |
 | O A-9c (b in print) [3] | O p258 | resistive R = k(1+2t) stops hammer+post in 0.02 s | k | ≈ 5880 | weight ignored (J) | variable resistance |
 | O A-14b [4] | O p259 | 0.16 kg ball, cushion force kt²(3−8t), 0.1 s | k | 2380 | needs A-14a impulse 1.904 N s | impulse from T11 |
 | O A-26a,b [2+2] | O p260 | 8 kg at 2, F = 3t²+1, 4 s | impulse; v | 68 N s; 10.5 m/s | along motion | — |
@@ -442,7 +442,7 @@ Energy questions are placed with the impact they belong to; kinetic-energy proof
 | C6 6B-7 | C6 p13 | 2 kg 4i, impulse −6j | velocity | 4i−3j: 5 at 36.9° | **A** | — |
 | C6 6B-8 | C6 p13 | 6 kg 8i, impulse 10 j | KE change | gain 8.33 J | **A** | energy from |I|²/2m |
 | C6 6B-9 | C6 p13 | 400 g 20 → 25 at 30° to original path | impulse | 5.04 N s | **A** | — |
-| C6 MP6-9a,b | C6 p17–18 | disc 3 m/s; perpendicular impulse; after 5 m/s; then wall, leaves at 3√2 | impulse; e | 2 N s; 3/4 | **A** | AQA 2015 tag; two stages |
+| C6 MP6-9a,b | C6 p17–18 | disc 3 m/s; perpendicular impulse; after 5 m/s; then wall, leaves at 3√2 | impulse; e | 2 N s; 3/4 | no A badge | AQA 2015 tag; two stages, uses perpendicular impulse then wall |
 | H6 Eg6.10 | H6 p140–141 | 0.2 kg cue ball 0.8 → 0.6, turned 30° | impulse | 0.082 N s at 133° | — | vector diagram |
 | H6 Eg6.11 | H6 p141–142 | 0.15 kg at 4, impulse 4 N s at 120° | velocity | 24.9 at 112° | — | — |
 | H6 6.4-2(i–iii) | H6 p145 | 0.15 kg 12i−8j; impulses; a 3-D final velocity | velocities; impulses; who gives more | −20i; lossless redirect; J = 5.1i+0.6j+0.45k; second player (5.15 > 4.95) | i, j along/across pitch, k up | three dimensions |
