@@ -4,7 +4,7 @@ A readable route through the topic as the three textbook series and the exam pap
 
 **Status.** Built by Claude on 22 Dec 2026, overview first, and self-checked. **Not yet audited; not independently approved.** It consolidates what the books and papers contain; it is not a design for any tool.
 
-**Sources consolidated.** Cambridge chapters 4 and 7, Hodder chapters 7 and 12, Oxford chapters 9 and 24 (496 textbook rows in [cases.md](cases.md)); 90 exam entries, 243 part rows, 714 marks: 28 current (148 marks), 32 Legacy 1 (268 marks), 30 Legacy 2 (298 marks), with their schemes and examiner reports.
+**Sources consolidated.** Cambridge chapters 4 and 7, Hodder chapters 7 and 12, Oxford chapters 9 and 24 (496 textbook rows in [cases.md](cases.md)); 90 exam entries, 243 part rows, 714 marks: 28 current (148 marks), 32 Legacy 1 (268 marks), 30 Legacy 2 (298 marks), with their schemes and examiner reports. Twelve of the Legacy 1 entries are also printed in Cambridge's mixed practice with AQA years 2006–2012 (catalogues §6.1).
 
 ---
 

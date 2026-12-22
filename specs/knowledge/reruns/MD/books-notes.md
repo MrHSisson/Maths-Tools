@@ -34,7 +34,7 @@ Not stated in this chapter: T = 2π/ω as a formula (worked from first principle
 Draw a diagram first (C4 p2). Keep units consistent: angular speed, linear speed, distance and time (C4 p4); mass in kg (C4 p14). The force in F = ma is the resultant horizontal force towards the centre (C4 p12). A rod whose calculated tension is negative is in compression (C4 p17).
 
 ### Level labels
-"A" badge and side bar mark A-level-only material: the position-vector work (p7–9), Ex 4B Q6–10, all of §3 and Ex 4C, and Mixed practice Q3, Q5, Q10–17, Q21, Q22. The opener says AS covers horizontal circles at constant speed, linear and angular speed, acceleration and forces; A level adds vector velocity and 3D problems (p1). Past AQA questions in Mixed practice carry year tags: Q18 2012, Q19 2012, Q20 2010, Q21 2009, Q22 2006 (p26–28; the book's claim, not matched to papers here).
+"A" badge and side bar mark A-level-only material: the position-vector work (p7–9), Ex 4B Q6–10, all of §3 and Ex 4C, and Mixed practice Q3, Q5, Q10–17, Q21, Q22. The opener says AS covers horizontal circles at constant speed, linear and angular speed, acceleration and forces; A level adds vector velocity and 3D problems (p1). Past AQA questions in Mixed practice carry year tags: Q18 2012, Q19 2012, Q20 2010, Q21 2009, Q22 2006 (p26–28; the book's claim; the questions match Legacy 1 entries (catalogues §6.1), original papers not checked).
 
 ### Representations
 Plan view of a circle with radius, angle, v (tangent) and a (to centre); side view of a conical pendulum with an elliptical path; two-rod and string triangles with lengths or angles; table-with-hole perspective drawing; running track with dimensions; cone with apex down; bend drawn in plan; position vectors in column form.
@@ -218,7 +218,7 @@ Point mass P, linear velocity, angular velocity or angular speed ω, radians per
 Radius in metres; each revolution is 2π radians (O p263 margin); vertical forces do not contribute to the centripetal force (O p264, p266, p268).
 
 ### Level labels
-"Full A Level" on friction with μ (Example 1b and its margin notes, p266–267), Ex 9.2B Q3, Q7–11 (Q11 is gravitation), Review Q15–16 and Assessment Q10–15. Elastic-string work (Example 9.2-2, Ex 9.2B Q1, 2, 5; Review 11–12; Assessment 3, 8) carries no A-level label; elastic energy and Hooke's law belong to MC6 in the AQA list, which the spec file shows under MC, not MD (J). Sections split "Fluency and skills" and "Reasoning and problem-solving". Exploration page headed "Going beyond the exams".
+"Full A Level" on friction with μ (Example 1b and its margin notes, p266–267), Ex 9.2B Q3, Q7–11 (Q11 is gravitation), Review Q15–16 and Assessment Q10–15. Elastic-string work (Example 9.2-2, Ex 9.2B Q1, 2, 5; Review 11–12; Assessment 3, 8) carries no A-level label; in the AQA list Hooke's law is MC4 and elastic energy MC6, both under MC, not MD (J). Sections split "Fluency and skills" and "Reasoning and problem-solving". Exploration page headed "Going beyond the exams".
 
 ### Representations
 Circle with P, v and θ; small-angle vector sketch; bike wheel; table-top side view with R, T, weight; car cross-section with R, F and a = v²/r; bead-hole diagram.
@@ -311,7 +311,7 @@ Totals: 136 of 136 pages viewed; 44 worked examples and 3 Work it outs; 290 numb
 ## Not verified
 
 - No publisher answers were supplied; every answer in [cases.md](cases.md) is this agent's own and has had no second check. Numerical answers were checked with scripts; proofs and "explain" answers were checked by hand only.
-- The AQA year tags printed in the Cambridge mixed practice were not matched to papers.
+- The AQA year tags printed in the Cambridge mixed practice were not checked against original papers; the matching Legacy 1 entries are listed in catalogues §6.1.
 - The Hodder derivation note referred to on p159 (p315) is not in the files; the Cambridge "Focus on" pages are not in the files.
 - Given data that is unrealistic or ambiguous is noted in the defect tables only where seen; no systematic realism check was made.
 - Earlier records in `specs/knowledge/mechanics/` were not used or changed.

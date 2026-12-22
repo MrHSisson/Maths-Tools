@@ -234,6 +234,12 @@ Repeats and near-repeats (J): L2-1 is L2-3(a)(b) with the same stem; L2-22(a)–
 | Explanation or modelling comment inadequate (includes not stating equilibrium, not considering the forces at the point, not understanding "refine", repeating stem information) | L1-30(a), L2-6(b), L2-9(c), L2-19(a)(d) |
 | Stopped early, did not solve or did not substitute | L1-1(c), L1-8(b), L1-11(a)(b), L1-13(b)(ii), L1-14(b), L2-15(c)(ii), L2-22(c), L2-23(c) |
 | Value quoted from memory with no method | L2-19(c), L2-29(a)(ii) (quoting T = mlω²) |
+| Algebra in a friction-free energy and reaction argument (mu²/a simplified wrongly with a surd) | L1-21(b) |
+| A speed needed for the next step not found, or the wrong speed substituted | L1-26(b), L2-3(c), L2-21(a), L2-21(b) |
+| Linking the energy and radial equations, or heights to angles; quoting r(1 − cos θ) and failing to apply it | L2-5(b), L2-7(a) |
+| Force left out or unresolved: weight taken as the only force; a normal reaction used without resolving | L2-20(b), L2-25(a)(ii) |
+| Comment without both the assumption and its effect | L2-12(c) |
+| Arithmetic errors | L2-30(b) |
 
 ## Printed defects
 

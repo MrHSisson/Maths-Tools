@@ -42,7 +42,7 @@ A-level 7367 §3.3.4 "MD: Circular motion" (spec p22); AS 7366 §3.3.4 (AS p18) 
 | MD-S7 | Conditions to complete a vertical circle | Named in MD6 | No current-pack entry asks it; legacy entries do: L1-13(a), L1-26(a), L2-19, L2-26(b); L2-5(a) asks the least speed to reach the top | All three | In scope. The current pack's silence is a sampling fact, not a scope limit |
 | MD-S8 | Modelling assumptions and comments | Not named in MD | Asked often: C-5(c), C-9(b), C-12(b)(d), C-13(d), C-15(b), C-21(c), C-23(c), C-25(b), C-27(c), C-28(c)(d), L1-26(c), L2-6(b), L2-8(d), L2-9(c), L2-12(c), L2-14(c), L2-19(d) | Occasional | Examined |
 
-No entry names its year or level, so no paper identity or AS/A-level setting is claimed for any entry.
+The packs name no year or level, so no AS/A-level setting is claimed for any entry. Cambridge attributes some of the same questions to AQA years (§6.1).
 
 ## 3. Vocabulary and notation
 
@@ -121,6 +121,21 @@ Counts are case rows of [cases.md](cases.md) (a row can be a part, a question or
 | T15 | Tangential and angular acceleration (outside named content) | 0 | 0 | 0 | 10 | 0 | 2 | 12 | H12 Eg12.1 |
 | T16 | Proofs, modelling, investigation, discussion | 0 | 3 | 10 | 4 | 1 | 9 | 27 | C7 WIO7, H7 conical-pendulum experiment |
 | **Total** | | **86** | **80** | **54** | **52** | **79** | **145** | **496** | |
+
+### 6.1 Exam questions reproduced in the books
+
+Twelve Legacy 1 entries are printed again in the Cambridge mixed practice, each tagged "© AQA" with a year (pages viewed; matched on wording and data; the years are the book's attribution and were not checked against original papers).
+
+| Legacy 1 | Cambridge | Printed tag |
+|---|---|---|
+| L1-5, L1-8, L1-17 | C4 mixed Q18, Q19, Q20 (p26) | AQA 2012, 2012, 2010 |
+| L1-20, L1-31 | C4 mixed Q21, Q22 (p27) | AQA 2009, 2006 |
+| L1-21, L1-6 | C7 mixed Q11, Q12 (p26) | AQA 2009, 2012 |
+| L1-9, L1-32 | C7 mixed Q13, Q14 (p27) | AQA 2012, 2006 |
+| L1-16, L1-26 | C7 mixed Q15, Q16 (pp27–28) | AQA 2010, 2008 |
+| L1-11 | C7 mixed Q17 (p28) | AQA 2011 |
+
+So the textbook rows and the exam entries are not independent for these twelve, and the C4 copy of L1-8 changes g to 9.81. No check was made for copies in the Hodder or Oxford books, or of the other 78 entries elsewhere in them.
 
 Books carry many styles the 90 entries do not: banked tracks (T9), rods linked to two bodies and beads in bowls (T7, T8), gravitation-law orbits, vertical circle joined to a collision, and some non-uniform motion (T15). The exam styles missing or rare in the books were not separately checked (J).
 

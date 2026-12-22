@@ -1,0 +1,50 @@
+# MD correction register
+
+Self-checked; not an audit. Earlier findings are those in the old [review](../../mechanics/MD-circular-motion/review.md) and in the MD bullet of [brief.md](../brief.md). The old files were not edited.
+
+## A. Earlier findings F-MD-1 to F-MD-15
+
+| Finding | How it is handled now |
+|---|---|
+| F-MD-1 (C-12 and C-28 whole chains) | The current record has all parts of both (C-12 (a)–(d), 12 marks; C-28 (a)–(d), 8 marks); each sits whole in one family (F9a, F11c) |
+| F-MD-2 (printed totals against code counts) | L2-13(b) four codes for 3 marks, L2-29(a)(ii) five for 4, L2-16(b)(i) 3 shown for 4 and parts 15 against [16], C-16 total 6 against 9: kept in the records and catalogues §11. L2-16, L2-26, L2-27, C-16 and C-18 scheme pages viewed again |
+| F-MD-3 (reports 22 and 23 repeat) | Recorded in the legacy record; catalogues §9.1 states there is no report evidence for L2-23(d) |
+| F-MD-4 (O24 worked examples, section start, exercises) | Cases use separate IDs for worked examples (Eg), exercise questions and assessment questions, with printed pages |
+| F-MD-5 (L2-28(b)(i)) | 11mg/15 upward; scheme page viewed again and re-derived; catalogues §11 |
+| F-MD-6 (L2-16(b)(i) missing ½) | Confirmed on the page (L2m p25); catalogues §11 |
+| F-MD-7 (L2-27(b) √300/20) | Confirmed on the page (L2m p38); catalogues §11 |
+| F-MD-8 to F-MD-15 | The old review gives them only as one grouped line, so they cannot be traced one by one. The five matters it names are handled as: theory and figure spans (books-notes and cases page locators); angular acceleration split from constraint work (T15 and MD-S4 against T12 and T13); banking isolated (T9, MD-S3, MD-F10); orbit questions excluded from MD content (MD-S6); L1-6, L1-7 and L1-11 recomputed (the legacy record solves every entry from the question; these three were also rechecked while writing: u = 3√(ag) and u:v = 3:√5; k = −9; v = ½√(ag) and 29:5) |
+
+## B. Items in the brief
+
+| Item | Handling |
+|---|---|
+| H12 12.1 angular acceleration against constraints | Exercise 12.1 rows are in T15 (outside the named content, MD-S4); tension, reaction and completion rows are in T12 and T13. H12 12.1-5(iii), a force at the top of a wheel, is in T12 |
+| O24 24.1B banking against vector description | 24.1B banking rows are in T9 and vector rows (24.1A) in T10; other 24.1B questions are in T3, T4, T8 and T16 |
+| Level labels | Only Cambridge (A badge, chapter openers) and Oxford ("Full A Level") print levels; Hodder prints none (books-notes). Exam packs print none |
+| Orbital exclusions | MD-S6 |
+| C7 Q11 continuation | Cambridge 7B-11 runs over pp22–23 (parts in T11, T13, T14). Mixed Q11 (p26) is L1-21 |
+| Projectile transitions | MD-C6; only L2-12(b) has free flight, after a deliberate release |
+| C-16 total; L2-13, 16, 27, 28, 29; reports 22–23 | As F-MD-2, 3, 5, 6, 7 |
+| L2-28(b)(i) top reaction | Re-derived: 11mg/15, upward |
+| L1-6, 7, 11 | As F-MD-8 to 15 |
+
+## C. Changes made to this rerun's evidence records while writing
+
+| Record | Was | Now | Checked against |
+|---|---|---|---|
+| books-notes (level labels) | "elastic energy and Hooke's law belong to MC6" | Hooke's law is MC4, elastic energy MC6 | MC catalogues §3 |
+| books-notes (AQA tags) | "not matched to papers" | the tagged Cambridge questions match Legacy 1 entries (catalogues §6.1); original papers still unchecked | C4 pp26–27, C7 pp26–28 |
+| exam-record-legacy (errors by kind) | some report statements were not in the grouped table (L1-21(b), L1-26(b), L2-3(c), L2-5(b), L2-7(a), L2-12(c), L2-20(b), L2-21, L2-25(a)(ii), L2-30(b)) | six rows added | the record's own Report column |
+
+## D. Points settled in this rewrite (judgements, marked in the catalogues)
+
+- Banked tracks, friction, tangential and angular acceleration and elastic strings: MD-S1 to S4.
+- The complete-circle condition is named in MD6, is not asked in the current pack and is asked in the legacy packs: MD-S7.
+- Strict inequality against equality at the threshold: stated per object, MD-C1 and MD-C2.
+- Hodder's "ω² ≥ g/r throughout" applies to complete circles only (H12-2).
+
+## E. Open
+
+- No independent audit of the overview files or of the textbook case tables.
+- The AS/A-level reading of the exam entries rests on content only.
