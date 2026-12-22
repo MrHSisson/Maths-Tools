@@ -169,7 +169,7 @@ No formula is given in the chapter for the line of action of a single equivalent
 
 A Level only for the whole chapter (p1). Question numbers are colour-coded as in chapter 8; no key supplied. AQA-tagged questions: Mixed Q6 (2011), Q9 (2010), Q10 (2013), Q12 (2012), Q14 (2012), Q15 (2013).
 
-Against the AQA 7367 Mechanics content as this topic is scoped, couples and vector (r × F) moments look like material that belongs to further moments work outside the centres of mass section (J). This note does not decide scope; the specification record does.
+Scope (corrected at synthesis): AQA 7367 ME6 reads "Determine the forces acting on a rigid body in equilibrium. Use of moments and couples.", so couples are named. Vectors are not named, but current-paper entry C-2 asks a 3D r × F moment.
 
 ### 2.6 Representations and diagrams
 

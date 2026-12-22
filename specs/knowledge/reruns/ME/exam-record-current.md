@@ -17,7 +17,7 @@ Source: A-level Further Mathematics 7367, version 1.1 (19 October 2017), section
 | ME5 | 23 | "Conditions for sliding and toppling. Problems including suspension and on an inclined plane." |
 | ME6 | 23 | "Determine the forces acting on a rigid body in equilibrium. Use of moments and couples." |
 
-**AS.** No AS specification pages (AS.pdf) were supplied. The two supplied pages are A-level only and contain no AS statement about ME. I therefore cannot state from these sources what AS asks. The older topic folder's index records "ME1–6 at A-level only"; that is a lead I did not verify against an AS document.
+**AS.** The two ME specification pages supplied are A-level only. At synthesis the AS Further Mathematics (7366) mechanics pages supplied with other topics were viewed (version 1.2, printed pp 16–18): AS section 3.3 lists 3.3.1 MA, 3.3.2 MB, 3.3.3 MC and 3.3.4 MD, then goes on to the statistics option. It has no centres of mass or moments section. **ME is therefore A-level only.**
 
 What the six clauses do not mention (read on the two pages): uniform density, a stated-assumption demand, vector-product moments in three dimensions, rotation about the y-axis. All but the last are nevertheless assessed in C (C-4(b), C-13, C-14(a); C-2).
 
@@ -173,6 +173,6 @@ C-2, C-3, C-4, C-5, C-8 and C-16 have no figure. The schemes add two force diagr
 ## 7. Limits
 
 - Read: spec.pdf pp 1–2, C.pdf pp 1–9, Cm.pdf pp 1–15, all as images, with higher-resolution crops of the C-9 and C-10 figures and of the doubtful print in Cm. The OCR files were not used.
-- No AS specification was supplied. The formulae booklet that the reports mention was not supplied, so its contents are reported only as the reports describe them.
-- Paper sitting (year, AS or A-level) is not printed on C or Cm, so no entry is dated or assigned to a level here. Which entries are AS questions cannot be told from these files.
+- The ME folder has no AS specification page (the AS absence of ME was confirmed at synthesis from AS pages in other topic folders, §1). The formulae booklet that the reports mention was not supplied, so its contents are reported only as the reports describe them.
+- Paper sitting (year) is not printed on C or Cm, so no entry is dated here. Since AS has no ME section (§1), the entries are read as A-level questions (J).
 - Not compared with L1, L2 or the textbooks for repeats.

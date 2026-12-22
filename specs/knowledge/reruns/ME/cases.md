@@ -597,7 +597,7 @@ Region rotated about an axis. (J)
 
 ## NU. Non-uniform bodies (variable or different densities)
 
-Density given as a function or differs between parts. (J)
+Density or thickness differs between parts (each part uniform; no row has a density that varies with position). (J)
 
 | Item | Where | Given | Asked | Answer | Conditions | What differs |
 |---|---|---|---|---|---|---|
