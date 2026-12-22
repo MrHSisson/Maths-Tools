@@ -78,7 +78,7 @@ Each step has the same eight headings. Locators: C1, C5 (Cambridge 1, 5), H5, H8
 
 **Assessment.** The largest family in the corpus (65 of the 138 entries use K2). Typical credit: M1 for the energy equation, A1 for correct terms, A1 for the result, E1 for an interpretation or assumption (exact codes per entry are in the exam record). Reports repeatedly require the working to be shown in "show that" (C-9 needs h = 5.102… before 5.1).
 
-**Errors.** Adding rather than subtracting energies (L1-1 report), or using only one of two energies (C-6 report). Using the wrong kinetic energy at the start of a stage (L2-26 report: KE at B is 630 J, not 560 J). Wrong height: using 1.2 cos20° instead of 1.2(1 − cos20°) in the swing (C-44 report), or the vertical projection of a string. Using constant-acceleration equations when the question says an energy method (not credited: C-9, C-11, C-25 reports). Writing "no resistance" where the question stem already says smooth (reports L1-33, C-22).
+**Errors.** Adding rather than subtracting energies (L1-1 report), or using only one of two energies (C-6 report). Using the wrong kinetic energy at the start of a stage (L2-26 report: KE at B is 630 J, not 560 J). Wrong height: using 1.2 cos20° instead of 1.2(1 − cos20°) in the swing (C-44 report), or the vertical projection of a string. Using constant-acceleration equations when the question says an energy method (not credited when an energy method is requested: C-9, C-25 and L1-31 reports; the L2-10 report accepts it for a falling stone but prefers energy because constant acceleration fails in other contexts). Writing "no resistance" where the question stem already says smooth (reports L1-33, C-22).
 
 **Connections.** K1 and K3b supply terms. K4 and K5 add driving work. MD (circular), MB (collisions, restitution), the oscillation topics (SHM energy).
 
@@ -110,7 +110,7 @@ Each step has the same eight headings. Locators: C1, C5 (Cambridge 1, 5), H5, H8
 
 **Assessment.** Calculation items of 2–7 marks and the "lead item" in the paper (C-46, 11 marks; C-48, 9 marks). Reports list the stable error pattern: a missing term (elastic energy at the final state, work by friction), wrong extension, wrong distance, and an unselected root.
 
-**Errors.** Using the extension as the distance moved. Forgetting that the string is still stretched at the new rest position (L1-20, L1-6, L1-12 reports). Mixing states (L2-21 report). Using ½λx/l for EPE. Rounding the quadratic root early (L1-32 report: the 3 s.f. root only supports a 2 s.f. answer).
+**Errors.** Using the extension as the distance moved. Forgetting that the string is still stretched at the new rest position (L1-20, L1-6, L1-12 reports). Mixing states (L2-21 report). Using ½λx/l for EPE. Applying v² = u² + 2as to an elastic string, where the force is not constant (L1-6 report, L2-14 report). Rounding the quadratic root early (L1-32 report: the 3 s.f. root only supports a 2 s.f. answer).
 
 **Connections.** K2 (energy structure), K1 (work against a spring), MB for two free masses connected by a string (MC-Q3, O 7.2B Q6 and Q11), SHM when the question asks for the period.
 
@@ -245,7 +245,7 @@ M1 method, A1 accuracy (depends on the method), B1 independent, E1 explanation, 
 - AQA clauses MC1–MC7 (AS 7366 pp 17–18; A-level 7367 pp 21–22; wording per the existing [specification record](../../mechanics/MC-work-energy-and-power/specification.md), not re-read from the AQA PDFs in this pass) map to the working steps as follows: MC1 → K1, MC2 and MC3 → K2, MC4 → K3a, MC5 → K1 (variable force), MC6 → K3b, MC7 → K4 and K5. The spec rows look consistent with the decisions D1–D10 but were not compared clause by clause.
 - Earlier K1 to K5 are unchanged in algebra. K3 is split into K3a and K3b; K6 is added. D11 sits outside MC.
 - MC-Q1–Q29: the earlier record lists 29 variation entries. Not yet reconciled one by one. The physics of MC-Q2, Q4, Q5, Q13 and Q16 was checked by derivation in this pass while writing the K-steps (the thin cases are stated in K3a and K5); the rest are unchecked leads.
-- Examiner observations: all L1, L2 and supplied current-paper reports were read in full and are used in the Errors sections. The 52 observations in the earlier reports record were not compared one by one. The current-paper report pack (Cm pp 40–48) holds reports for C-1–25 and C-40–48 only, matching the earlier record; no report exists for C-26–39 or C-49–54.
+- Examiner observations: all L1, L2 and supplied current-paper reports were read in full and used in the Errors sections. The 52 observations in the earlier reports record were each compared with the report text and agree (current-paper rows C-1–25, C-40–48; L1-1, 10, 12, 20, 24, 26, 28, 35, 43, 44; L2-2, 11, 18, 21, 23, 24, 25, 31, 36, 39, 40). One caution: the earlier record's wording for L2-11 says omissions "included the initial store"; the report says the elastic energy when released was omitted in (c)(i). The current-paper report pack (Cm pp 40–48) holds reports for C-1–25 and C-40–48 only, matching the earlier record; no report exists for C-26–39 or C-49–54.
 
 ### What I verified this pass
 
@@ -257,7 +257,7 @@ All 138 exam entries solved before reading the scheme, with every difference not
 - Credit codes: the 54 current credit strings were matched to the printed scheme earlier in this rerun (progress record in the README); several L1 entries record marks only and L2 records allocations only.
 - L2-20(b)(i): the printed "3" is a partial subtotal after M1 A1 A1; the printed-answer A1 follows, so the part is worth 4 as the question states (checked on the scheme image).
 - AQA specification: the clause wording MC1–MC7 was compared with the repository transcription in specs/exam/spec/aqa-mechanics.md and agrees with how the guide uses it; the AQA PDFs themselves (7366 pp 17–18, 7367 pp 21–22) were not re-opened.
-- Not yet reconciled: MC-Q1–29 one by one, the 52 report observations one by one, the 22 previously unmatched manifest files, and the 381 page positions.
+- Not yet reconciled: MC-Q1–29 one by one, the 22 previously unmatched manifest files, and the 381 page positions.
 - Repository checks run: git diff --check (clean), node specs/knowledge/check.mjs (passes: 138 entries, 27 shared, 52 report locators, 267 exercises), handoff.mjs --verify (diagnostic only; reports the MA/MB/MD/ME Layer 2 as pending and MC as a receipt checked), vitest knowledgeReader and furtherMathsProgress (5 tests pass), relative links checked. The extraction checker needs private files and was not run.
 - The usability trial and the repository checks are logged in the progress index.
 
