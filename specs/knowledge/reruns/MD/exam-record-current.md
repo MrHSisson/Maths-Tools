@@ -149,3 +149,111 @@ Codes are copied as printed; AO numbers follow each code. AG = answer given in t
 | C-28(c) (2) | Air resistance now included → how is θ affected? | Speed at each angle is lower, so contact is lost later: θ larger | — | Qualitative refinement | E1 3.5a air resistance decreases the speed; R1 2.2a θ increases | — |
 | C-28(d) (1) | Rough slide, same μ throughout → explain why friction is not constant | F = μR and R changes with position and speed | Sliding friction | Friction depends on a varying reaction | E1 2.4 normal reaction changes as the child moves and friction is proportional to it | — |
 
+## 7. Totals (recounted from sections 3 to 6)
+
+- 28 entries, 62 part rows, 148 marks. The part marks of each entry add to the question-page total.
+- The scheme's totals agree with the question pages for 27 entries. C-16 is the exception (section 9).
+- Numbered examiner reports: 20 entries (C-1 to C-14 and C-20 to C-25). None for 8 entries (C-15, C-16, C-17, C-18, C-19, C-26, C-27, C-28).
+- Q, scheme and report-start pages in "MD exam inventory.md" for C agree with the page images.
+
+| Group (J) | Entries | Part rows | Marks |
+|---|---:|---:|---:|
+| MD1–MD3 content, within AS clauses (C-1, 2, 4, 5, 8, 10, 11, 13, 15, 18, 20, 21, 22, 25, 26) | 15 | 28 | 54 |
+| MD4 vectors (C-6, 14, 19) | 3 | 8 | 17 |
+| MD5 conical pendulum (C-3, 7, 17, 24, 27) | 5 | 10 | 32 |
+| MD6 vertical circles (C-9, 12, 16, 23, 28) | 5 | 16 | 45 |
+| **Total** | **28** | **62** | **148** |
+
+C-13 sits in the first group for its circular-motion content, but it also needs Hooke's law (MC).
+
+## 8. Errors named by the examiner reports
+
+One row per error the reports name, in my wording. Frequencies are the report's own; no others are implied.
+
+| No. | Entry | Error | Frequency as reported |
+|---:|---|---|---|
+| 1 | C-1 | Acceleration taken as ω²/r | most popular wrong option |
+| 2 | C-2 | Angular speed found wrongly, e.g. 1/40 | "more students than expected"; 1/40 a common wrong value |
+| 3 | C-3(b) | Tension not resolved | a main error |
+| 4 | C-3(b) | Tension resolved incorrectly | a main error |
+| 5 | C-3(b) | Weight, or a component of it, put into the horizontal equation | a main error |
+| 6 | C-4 | ω = 2.5 rad s⁻¹ | most frequent wrong response |
+| 7 | C-5(a) | Two horizontal forces drawn, often friction plus "centripetal force" | many |
+| 8 | C-5(a) | A "centrifugal force" included | some responses |
+| 9 | C-5(a) | No horizontal force | a few |
+| 10 | C-5(b) | Trouble converting the two quantities' units | some |
+| 11 | C-5(c) | Answer not focused on the context | many |
+| 12 | C-6 | Velocity given as 8j | most frequent wrong response |
+| 13 | C-7 | T cos θ = mrω² | most frequent wrong response |
+| 14 | C-8(a) | Incorrect formulae | a few |
+| 15 | C-8(b) | Weight included, or weight given as the tension | some |
+| 16 | C-8(c) | Final answer not rounded to 48 rpm, e.g. left as 47.7 | some |
+| 17 | C-8(c) | Argument stopped at 5 rad s⁻¹ or 300 rad min⁻¹ | some |
+| 18 | C-9(a) | Forces at C not considered; energy only, with speed at C taken as zero | the single dominant issue |
+| 19 | C-9(b) | Inequality reversed, U² less than the value, claiming air resistance lowers the required speed | a significant number of those who identified air resistance |
+| 20 | C-10(a) | Worked in degrees | 80% correct; errors arose here |
+| 21 | C-10(b)(i) | Formula misquoted | most of the errors |
+| 22 | C-10(b)(ii) | Force drawn tangentially, horizontally away from the circle, around the circle, or from the centre | 30% not correct |
+| 23 | C-11 | Acceleration found but not the force | a small number |
+| 24 | C-12(a) | Wrong change in height for GPE | often, among those in difficulty |
+| 25 | C-12(a) | Constant-acceleration equations used | a small number |
+| 26 | C-12(c) | No energy equation; tension left in terms of v and θ | one of the main issues |
+| 27 | C-12(c) | Wrong change in height in the GPE term | some |
+| 28 | C-12(c) | Explanation began by assuming the sphere was below O | often |
+| 29 | C-12(d) | Said only that the values are close, not why the measured one should be lower | many |
+| 30 | C-13(a) | T = kx quoted with k = 200, without showing k = λ/l | some |
+| 31 | C-13(b) | Wrong radius, often x | marks lost; no proportion |
+| 32 | C-13(b) | v not squared | marks lost; no proportion |
+| 33 | C-13(b) | Weight used instead of mass | marks lost; no proportion |
+| 34 | C-13(c) | Radius 1.2 m not stated after finding x = 0.2 | often |
+| 35 | C-13(d) | Left blank | some |
+| 36 | C-13(d) | "Limitation" repeats a stem condition (smooth table, perfect circle) | not given |
+| 37 | C-14(a) | Integrated instead of differentiating | a few |
+| 38 | C-14(a) | No attempt to show perpendicularity | some |
+| 39 | C-14(b) | Working not all shown | a few |
+| 40 | C-20 | 5π/9, taking a revolution as π radians | most chosen wrong answer (about 88% correct) |
+| 41 | C-21(a) | Relationship between friction and weight not understood; diagram wrong or missing | often |
+| 42 | C-21(a) | Friction 490 N justified as half of 980 N | common misconception |
+| 43 | C-21(b) | 490 N used as the normal reaction | some |
+| 44 | C-21(b) | Wrong rearrangement for ω | some |
+| 45 | C-21(c) | Assumption stated with no suitable explanation of its effect | many; both marks rare |
+| 46 | C-22 | 6π/5 | most common wrong response |
+| 47 | C-23(a) | Height 1.2 cos 20° instead of 1.2(1 − cos 20°) | the main error, "often" |
+| 48 | C-23(b) | Acceleration omitted; tension equated to weight or a component | the main issue |
+| 49 | C-23(c) | Not realising energy is lost to air resistance | many |
+| 50 | C-24 | Elastic string not seen to be horizontal | common |
+| 51 | C-24 | Energy approach attempted | a few |
+| 52 | C-24 | Algebra slips; g omitted or wrongly included | quite a number of minor errors |
+| 53 | C-24 | Numerical g used, so λ not in terms of g | sometimes |
+| 54 | C-25(a) | 9200 N or the average of the two values used | marks lost; no proportion |
+| 55 | C-25(a) | Wrong conversion from m s⁻¹ (report cites 40000 mph or 0.5 mph as clearly invalid) | marks lost; no proportion |
+
+## 9. Printed defects and points where I differ
+
+Printed defects (checked on the page images):
+
+| Location | Printed | Should be | Effect |
+|---|---|---|---|
+| Cm p 11, C-16 total | "Total 6 marks" after part (c) | 9 (2 + 1 + 6, as on C p 10) | 6 is part (c) alone; use 9 |
+| Cm p 12, C-18 B1 | circumference 7.84 × 10⁸π m | 7.68 × 10⁸π m (2π × 3.84 × 10⁸) | Printed value would give about 1044 m s⁻¹, outside AWRT 1020; the final answer printed is right |
+| Cm p 18, C-27(b) typical solution | "T = sin 30° = 0.4 × rω²" | T sin 30° = 0.4 × rω² | Typographical; the next line is right |
+| Cm p 19, C-28(b) AO | "AO1.b" | AO1.1b (J) | Code label only |
+| Cm p 5, C-9(a) | "point C.." | one full stop | None |
+| Cm p 24, C-25 report | "clearly stated than" | clearly stated that | None |
+
+Scheme points to treat with care (J):
+
+- **C-12(a), C-23(a), C-23(b): 1 significant figure.** The schemes require 2, 1 and 6 (to 1 s.f., following g = 10), but the questions do not ask for 1 s.f. C-23 condones AWRT 1.2 and 5.6; C-12(a) prints no such allowance, so 2.3 m s⁻¹ is at risk under its wording. I regard 2.3 m s⁻¹ as a correct value.
+- **C-16(c) typical solution** writes cos α = 0.45/1.5, where 0.45 m is the height of release above the bar. The release point is 1.5 cos α below O and the bar 0.9 m below O, so the step is cos α = (0.9 − 0.45)/1.5. The two agree only because 0.9 − 0.45 = 0.45. The answer 73° is right.
+- **C-16(b) sketch** in the scheme is not to scale: its release point is barely above the slack point and α looks near 60°, not 73° (measured from the image).
+- **C-25(a) "AWRT 40"** sits beside a typical value of 42 mph. The accepted range is not clear from the print. My value is 42.3 mph, rounded down to a 40 mph limit.
+- **C-11** scheme calls the resultant force "friction"; the value is unaffected.
+- **C-23(c)** the question does not say whether to ignore air resistance. In the ideal model the sphere returns exactly to the chin; the scheme credits only the real-world answer with air resistance.
+
+## 10. Limits of this record
+
+- Read: every page of spec.pdf, AS.pdf, C.pdf and Cm.pdf as images. Nothing in my range is unread.
+- Not covered: L1, L2, their schemes and reports, and the textbooks. No repeats between this pack and the legacy packs have been checked.
+- Paper identity (year, series, AS or A-level paper) is not printed and is unconfirmed.
+- The specification pages supplied are single pages; clauses outside §3.3.4 (e.g. MC on Hooke's law) were not checked.
+- Self-checked only.
