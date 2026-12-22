@@ -22,4 +22,10 @@ export const readerTopics = new Map<string, Topic>([
     status: "Audited by Codex, Sonnet and Opus; serious findings fixed, some minor ones open. Not independently approved.",
     sections: [...start, ["exam-record", "Exam questions"], ["s-register", "Skill register"], ...end],
   }],
+  ["MD", {
+    title: "Circular Motion", handoff: "MD-circular-motion",
+    status: "Audited by Sonnet agents; serious findings fixed. Not independently approved.",
+    sections: [...start, ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
+      ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
+  }],
 ]);

@@ -1,6 +1,6 @@
 # MD correction register
 
-Self-checked; not an audit. Earlier findings are those in the old [review](../../mechanics/MD-circular-motion/review.md) and in the MD bullet of [brief.md](../brief.md). The old files were not edited.
+Self-checked and audited by Sonnet agents (§F); not independently approved. Earlier findings are those in the old [review](../../mechanics/MD-circular-motion/review.md) and in the MD bullet of [brief.md](../brief.md). The old files were not edited.
 
 ## A. Earlier findings F-MD-1 to F-MD-15
 
@@ -46,5 +46,30 @@ Self-checked; not an audit. Earlier findings are those in the old [review](../..
 
 ## E. Open
 
-- No independent audit of the overview files or of the textbook case tables.
+- The overview files and textbook case tables have had a Sonnet-agent audit (§F), not an independent approval.
 - The AS/A-level reading of the exam entries rests on content only.
+
+## F. Audit, Sonnet round
+
+Three fresh-context Sonnet agents audited the rebuild on 22 Dec 2026 against `../audit-criteria.md` (reports in `agent-audit/`). Findings were checked against the source page or recomputed before the files were changed. This is an agent audit and its fixes, not an independent approval.
+
+| Part | Blockers | Discrepancies |
+|---|---|---|
+| Current papers and specification (`sonnet-current.md`) | 1 | 7 |
+| Legacy papers (`sonnet-legacy.md`) | 0 | 14 |
+| Textbooks (`sonnet-books.md`) | 1 (the same point) | 2 |
+| Total, counting the shared blocker once | 1 | 23 |
+
+**Blocker: the level of numerical friction.** The folder said Cambridge used μ freely and that one book marked it A level. Cambridge marks it too (the badged coefficient-of-friction box and Ex 4B Q6–9, C4 pp11–12; Mixed Q5, p23), though its reprinted past question Mixed Q18 (p26) is unbadged; Oxford states that μ is an A level topic (O p267); Hodder prints no level (H p161). The specification clauses read name neither friction nor μ, so the reading that F = μR is A level and that an AS question gives friction as a force is a judgement (J). **Fixed** in catalogues (MD-S1, MD-F9, §7.2 totals, §11), roadmap (Stage 3, §3 and §7) and books-notes (chapter 4 note, level labels, conflicts row 4). The AS-content group of 26 entries and 130 marks now says that six of them use μ (42 marks), leaving 20 entries and 88 marks. The case rows already carried the books' level marks; the exam records, coverage and guide made no level claim about μ.
+
+**Main discrepancies fixed.**
+
+| Area | Fix |
+|---|---|
+| Error table (catalogues §9.1) | rows that did not show a kind of error removed from E7 and moved to the kinds they do show; missing entries added to E1, E2, E4, E5, E11, E13 and E14; L1-5, L1-31(b) and the radius-direction wording removed; C#13 moved from E4 to E1; the legacy record's summary row for taut and contact conditions reworded |
+| Marking and figures | the L2-14(a) conflict wording, the force-diagram row, the 1 s.f. point for C-23, L1-9 added to the figure table, L2-14(b)(iii) added to MD-S7 |
+| Roadmap | angular acceleration added to "Not MD here"; elastic energy only in L2-13(e); C-21 no longer cited for a μ inequality; a paraphrase no longer quoted as report wording; L1-20(b) |
+| Books | C7-1 is a rounded 0.12g, not a dropped g; friction as a given force appears in Oxford before Example 9.2-1 |
+| Exam records | scheme and report page locators; C-28(d) in the friction list; the C-13 report's opening remark; L2-19 and the conical pendulum list in the repeats paragraph |
+
+**Not applied.** Legacy D4 named only L1-16(b), L1-26(a) and L2-19(a) as the legacy entries to keep in E7. L1-13(a) is kept there as well: its report says candidates equated the energies at the lowest and highest points, which takes the speed at the top as zero, and the finding did not list it among the rows that fail to show the error.

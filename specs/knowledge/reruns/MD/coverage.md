@@ -1,6 +1,6 @@
-# MD coverage (self-checked)
+# MD coverage
 
-Status: self-checked; not audited; not independently approved. Older records in [mechanics/MD-circular-motion](../../mechanics/MD-circular-motion/) were read as leads only and not changed.
+Status: self-checked and audited by Sonnet agents; not independently approved. Older records in [mechanics/MD-circular-motion](../../mechanics/MD-circular-motion/) were read as leads only and not changed.
 
 ## 1. Sources read by the record builders
 

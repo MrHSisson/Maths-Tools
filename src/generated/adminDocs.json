@@ -5957,10 +5957,6 @@
    ],
    "changes": [
     {
-     "date": "2026-12-22",
-     "title": "Knowledge Base tab shows the rebuilt Mechanics records"
-    },
-    {
      "date": "2026-11-22",
      "title": "Further Mechanics: energy bars and the remaining gaps"
     },
@@ -5975,6 +5971,10 @@
     {
      "date": "2026-11-05",
      "title": "Deck editor: PowerPoint-style ribbon, right panel emptied of settings"
+    },
+    {
+     "date": "2026-10-01",
+     "title": "Place value table unification (shared columns, headings toggle) — Powers of 10 moved onto it"
     }
    ]
   },

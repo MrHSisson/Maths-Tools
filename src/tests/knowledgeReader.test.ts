@@ -34,7 +34,7 @@ it("only opens registered topics, with or without a section", async () => {
   const cookie = devCookie("test-only");
   expect(await (await get("topic=MC", cookie)).json()).toMatchObject({ topic: "MC", id: "roadmap" });
   expect(await (await get("topic=MB&section=catalogues", cookie)).json()).toMatchObject({ topic: "MB", id: "catalogues" });
-  for (const topic of ["MD", "constructor", "../MC", ""])
+  for (const topic of ["ME", "constructor", "../MC", ""])
     expect((await get("topic=" + topic, cookie)).status).toBe(404);
 });
 

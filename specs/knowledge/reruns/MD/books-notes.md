@@ -28,13 +28,13 @@ angular speed ω (also θ̇), rad s⁻¹; linear speed = tangential speed v; "ve
 | KP4.3 | resolve parallel and perpendicular to the plane of the circle; perpendicular forces sum to zero; resultant to the centre = mrω² | horizontal circle; A level | C4 p14 |
 | Checklist | v = rω; a = vω, rω², v²/r to the centre; (A) the KP4.3 method | — | C4 p21–22 |
 
-Not stated in this chapter: T = 2π/ω as a formula (worked from first principles, C4 p4), friction law (assumed from A-level mathematics, rewind p11), Hooke's law (MP4-20 is flagged to chapter 5, p27).
+Not stated in this chapter: T = 2π/ω as a formula (worked from first principles, C4 p4), friction law (assumed from A-level mathematics; the p11 Rewind box carries the "A" badge), Hooke's law (MP4-20 is flagged to chapter 5, p27).
 
 ### Printed warnings and tips
 Draw a diagram first (C4 p2). Keep units consistent: angular speed, linear speed, distance and time (C4 p4); mass in kg (C4 p14). The force in F = ma is the resultant horizontal force towards the centre (C4 p12). A rod whose calculated tension is negative is in compression (C4 p17).
 
 ### Level labels
-"A" badge and side bar mark A-level-only material: the position-vector work (p7–9), Ex 4B Q6–10, all of §3 and Ex 4C, and Mixed practice Q3, Q5, Q10–17, Q21, Q22. The opener says AS covers horizontal circles at constant speed, linear and angular speed, acceleration and forces; A level adds vector velocity and 3D problems (p1). Past AQA questions in Mixed practice carry year tags: Q18 2012, Q19 2012, Q20 2010, Q21 2009, Q22 2006 (p26–28; the book's claim; the questions match Legacy 1 entries (catalogues §6.1), original papers not checked).
+"A" badge and side bar mark A-level-only material: the coefficient-of-friction Rewind box (p11), the position-vector work (p7–9), Ex 4B Q6–10 (Q6–9 use μ), all of §3 and Ex 4C, and Mixed practice Q3, Q5, Q10–17, Q21, Q22. The opener says AS covers horizontal circles at constant speed, linear and angular speed, acceleration and forces; A level adds vector velocity and 3D problems (p1). Past AQA questions in Mixed practice carry year tags: Q18 2012, Q19 2012, Q20 2010, Q21 2009, Q22 2006 (p26–28; the book's claim; the questions match Legacy 1 entries (catalogues §6.1), original papers not checked).
 
 ### Representations
 Plan view of a circle with radius, angle, v (tangent) and a (to centre); side view of a conical pendulum with an elliptical path; two-rod and string triangles with lengths or angles; table-with-hole perspective drawing; running track with dimensions; cone with apex down; bend drawn in plan; position vectors in column form.
@@ -98,7 +98,7 @@ Needs chapter 1 energy, chapter 4 v = rω and v²/r, projectiles and resolving o
 ### Printed defects
 | ID | Where | Printed | Should be | Effect |
 |---|---|---|---|---|
-| C7-1 | WE7.4a, p9 | energy at P "1.2(1 − cos θ) + 0.1u²" | 0.12g(1 − cos θ) + 0.1u² (≈ 1.18) | g dropped in one line; the next line is right |
+| C7-1 | WE7.4a, p9 | energy at P "1.2(1 − cos θ) + 0.1u²" | 0.12g(1 − cos θ) + 0.1u² (≈ 1.18) | 0.12g evaluated and rounded to 1.2 in one line; the next line is back in g |
 | C7-2 | WE7.5b margin, p10–11 | highest point is where the angle with the **downward** vertical is 0° | upward vertical | contradicts the example's own θ |
 | C7-3 | WIO7.1, p11 | string hangs taut "at position O" | position A (O is the fixed point) | confusing stem |
 | C7-4 | Ex 7A Q1a(ii), p11 | speed asked at AOP = 110° with r = 3, u = 9 | string goes slack at 104.6° | impossible case |
@@ -224,7 +224,7 @@ Radius in metres; each revolution is 2π radians (O p263 margin); vertical force
 Circle with P, v and θ; small-angle vector sketch; bike wheel; table-top side view with R, T, weight; car cross-section with R, F and a = v²/r; bead-hole diagram.
 
 ### Where the chapter starts (J)
-Equations of motion and F = ma; no friction before Example 9.2-1.
+Equations of motion and F = ma; friction as a given force appears from §9.1 (p264; Ex 9.1B Q5–6, p265); the coefficient of friction first appears in Example 9.2-1(b) (p267).
 
 ### Printed defects
 | ID | Where | Printed | Should be | Effect |
@@ -287,7 +287,7 @@ Needs ch 9, conservation of energy, projectiles (assessment and Ex 24.3B), frict
 | 1 | Banked tracks | one A-level mixed question (C4 MP4-13, p25) | taught, labelled "extension, beyond the specification" (H p167) | taught and examined with no level label (O p757–759, p775–776) |
 | 2 | Tangential acceleration | mentioned, "not included" (C7 p6) | taught, with constant angular acceleration equations (H p290–293) | said not needed (O p764), yet one question needs it (O p777) |
 | 3 | Condition to go right round | strict: T > 0 (string), speed > 0 (rod) (C7 p9, p11) | ω² ≥ g/r stated for staying on the circle (H p299, H12-2) | ≥ at the threshold (O p767) |
-| 4 | μ and friction | assumed from A-level mathematics (C4 p11) | used freely (H p161) | flagged "Full A Level" in ch 9 (O p267) |
+| 4 | Level of μ friction | marked A level (badge on the p11 box; Ex 4B Q6–9; Mixed Q5, p23); the reprinted past question Mixed Q18 (p26) is unbadged | used with no level label (H p161) | stated to be an A level topic (O p267) |
 | 5 | Vector treatment | A level only (C4 p7) | components only, derivation in an appendix not supplied (H p159) | ch 24 section and exercises (O p754–756) |
 | 6 | Acceleration notation | vω, rω², v²/r | rω², v²/r, rθ̇² and rθ̈ | rω², v²/r |
 | 7 | g | 9.8, 10 in places | 9.8, 10 in Ex 7.2 Q15 | 9.8, 9.81 in Eg 24.2-2 |

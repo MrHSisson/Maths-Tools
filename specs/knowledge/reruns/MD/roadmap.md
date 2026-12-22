@@ -2,7 +2,7 @@
 
 A readable route through the topic as the three textbook series and the exam papers present it. Every statement points to [catalogues.md](catalogues.md) (§, MD-S = scope reading, MD-F = formula, MD-C = vertical-circle condition, E = error, F = exam family), to an exam entry (C-n, L1-n, L2-n), to a textbook page (`C4 p`, `C7 p`, `H p`, `O p`), or is marked (J) as my judgement.
 
-**Status.** Built by Claude on 22 Dec 2026, overview first, and self-checked. **Not yet audited; not independently approved.** It consolidates what the books and papers contain; it is not a design for any tool.
+**Status.** Built by Claude on 22 Dec 2026, overview first; self-checked and audited by Sonnet agents; **not independently approved.** It consolidates what the books and papers contain; it is not a design for any tool.
 
 **Sources consolidated.** Cambridge chapters 4 and 7, Hodder chapters 7 and 12, Oxford chapters 9 and 24 (496 textbook rows in [cases.md](cases.md)); 90 exam entries, 243 part rows, 714 marks: 28 current (148 marks), 32 Legacy 1 (268 marks), 30 Legacy 2 (298 marks), with their schemes and examiner reports. Twelve of the Legacy 1 entries are also printed in Cambridge's mixed practice with AQA years 2006–2012 (catalogues §6.1).
 
@@ -32,8 +32,8 @@ The order below fits all three series (J); the books' own orders are in catalogu
 
 ### Stage 3. What can provide the force
 - **A string on a table, a wall, a rim or a hanging weight:** name the single horizontal force (L1-8 takes the tension from a hanging particle).
-- **Friction** on a flat bend or turntable: friction is only as large as needed, up to its maximum. At the limit F = F_max (given as a force) or F = μR. On a flat surface this gives v² ≤ μgr or ω² ≤ μg/r (MD-F9; C4 p11, H pp161–162, O p267).
-- **A vertical wall:** the normal reaction turns the rider and friction holds the weight, so μ ≥ g/(rω²) (C-21, L2-9).
+- **Friction** on a flat bend or turntable: friction is only as large as needed, up to its maximum. At the limit F = F_max (given as a force) or, at A level, F = μR: on a flat surface v² ≤ μgr or ω² ≤ μg/r. Cambridge and Oxford mark μ as A level and Hodder prints no level, so an AS question gives friction as a force (J) (MD-S1, MD-F9; C4 p11, H pp161–162, O p267).
+- **A vertical wall:** the normal reaction turns the rider and friction holds the weight (C-21: friction = mg and N = mrω², no μ). With μ (A level, MD-S1) this gives μ ≥ g/(rω²) (L2-9).
 - **An elastic string:** Hooke's law gives T = λx/l, and the radius is l + x, so the circle equation is usually a quadratic in x (MD-F8; C-13, L1-17).
 - Exam: F3 (11 entries) and F4 (2 entries). Reports: wrong radius (often x), the wrong end of a friction range, friction drawn the wrong way or a second horizontal force (C-5(a), C-13(b), C-25(a), L2-9(a)).
 
@@ -48,7 +48,7 @@ The order below fits all three series (J); the books' own orders are in catalogu
 - **Two strings** (MD5): the vertical equation includes every vertical component, with a lower string's downward part on the weight side; every string must be taut (T ≥ 0), which limits ω. A smooth ring or bead on one string has the same tension on both sides (MD-F7; L1-30, O p761).
 - **Cones and bowls:** the reaction is perpendicular to the surface; with semi-vertical angle α, v² = rg/tan α (MD-F11; L2-22, L2-23, L2-25). Read which angle is given.
 - Exam: F5 (14 entries), F6 (6), F7 (3).
-- Reports: wrong component (E1 in many parts, for example C-3(b), C-7, L2-29(a)(i)); only one string's component used (L1-12(a), L1-20(a)); radius not substituted (L2-29(b)).
+- Reports: wrong component (E1 in many parts, for example C-3(b), C-7, L2-29(a)(i)); only one string's component used (L1-12(a), L1-20(b)); radius not substituted (L2-29(b)).
 
 ### Stage 6. Vertical circles: the speed (A level)
 - The speed changes, so **use energy**, not constant-acceleration formulae: v² = u² − 2gr(1 − cos θ) with θ from the downward vertical and only the weight doing work (MD-F12; C7 p3, H p294).
@@ -74,7 +74,7 @@ State which object and which surface (catalogues §5):
 
 - Exam: F10 (6 entries, conditions to go round) and F11 (10 entries, slack or leaving).
 - Books differ on whether equality is allowed at the threshold (MD-C1, MD-C2). The exam's L1-13(a) wants a strict inequality for a wire with v > 0 stated; L2-26(b) gives u ≥ √(5ag) for a track.
-- Reports: kinetic energy taken as zero at the top, the need to stay taut ignored (L1-26(a)); forces at the slack point not considered (C-9(a), "the single dominant issue").
+- Reports: kinetic energy taken as zero at the top, the need to stay taut ignored (L1-26(a)); forces at the slack point not considered (C-9(a): the report says a single issue dominated attempts).
 
 ### Stage 9. Beyond the named content (books)
 Banked tracks (extension, H p167), gravitation-law orbits, constant angular acceleration (H pp290–293; L2-17 is the one exam entry that uses it), rods linking two bodies, and vertical circles after a collision appear in the books (catalogues §6, MD-S3, S4, S6).
@@ -85,7 +85,7 @@ Banked tracks (extension, H p167), gravitation-law orbits, constant angular acce
 |---|---|
 | a period, rev per minute or ω | convert to rad s⁻¹; v = rω |
 | horizontal circle, one horizontal force | that force = mv²/r or mrω² |
-| "about to slip" or "greatest speed without skidding" | friction at its maximum: given force or μR |
+| "about to slip" or "greatest speed without skidding" | friction at its maximum: given force, or μR at A level |
 | string at an angle, particle in a horizontal circle | vertical balance, then horizontal to the centre; radius from the triangle |
 | two strings | vertical with both, horizontal with both; check each is taut |
 | elastic string | T = λx/l and radius l + x, solve for x |
@@ -131,20 +131,20 @@ The reports' points, grouped in catalogues §9 (E1–E14); no proportions except
 
 ## 6. Boundaries with other topics
 
-- **MC (work, energy, power).** Energy conservation is used in every energy-from-height step; Hooke's law (MC4) and elastic energy (MC6) appear in C-13, C-17, C-24, L1-17 and L2-13. 17 MD entries are also recorded in the MC folder (catalogues §7); count each only once within a topic.
+- **MC (work, energy, power).** Energy conservation is used in every energy-from-height step; Hooke's law (MC4) appears in C-13, C-17, C-24, L1-17 and L2-13; elastic energy (MC6) only in L2-13(e). 17 MD entries are also recorded in the MC folder (catalogues §7); count each only once within a topic.
 - **MB (momentum and collisions).** C-9 starts from an impulse; some textbook problems (T14) join a collision to a vertical circle.
 - **Mechanics basics.** Friction and F ≤ μR, resolving, projectiles (L2-12 continues into free flight) and, for L2-16, motion on a rough horizontal section.
-- **Not MD here:** banked tracks, gravitation laws and orbits beyond v = rω, and variable angular acceleration (MD-S3, S4, S6).
+- **Not MD here:** banked tracks, gravitation laws and orbits beyond v = rω, and tangential or angular acceleration, constant or variable (L2-17(b) is the one entry that asks it) (MD-S3, S4, S6).
 
 ## 7. AS against A level
 
 | | AS | A level only |
 |---|---|---|
 | Specification | MD1–MD3 | MD4, MD5, MD6 |
-| Content | constant speed, horizontal circle, one force or friction or an elastic string | vectors, conical pendulum, two strings, vertical circles, cones (J) |
+| Content | constant speed, horizontal circle, one force, friction given as a force or found by equilibrium, or an elastic string | numerical μ (MD-S1), vectors, conical pendulum, two strings, vertical circles, cones (J) |
 | Exam families (J) | F1–F4: 26 entries, 130 marks (L2-17(b) angular acceleration excepted) | F5–F11: 64 entries, 584 marks |
 
-The papers print no level labels, so the AS/A-level reading above is about content, not about which paper set a question. The current record puts 15 of its 28 entries (54 marks) in the AS-content group.
+Six of the F1–F4 entries use numerical μ in at least one part (L1-3, L1-5, L1-10, L2-2, L2-9, L2-11; 42 marks); without them the AS-content group is 20 entries, 88 marks (J). The papers print no level labels, so the AS/A-level reading above is about content, not about which paper set a question. The current record puts 15 of its 28 entries (54 marks) in the AS-content group.
 
 ## 8. Where to look next
 

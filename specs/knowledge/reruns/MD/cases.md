@@ -415,7 +415,7 @@ Books in these tables: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Hodder ch
 | Item | Where | Given | Asked | Answer | Conditions | What differs |
 |---|---|---|---|---|---|---|
 | C7 WE7.3 | C7 p6–8 | same bead and wire, 12 m/s at the bottom | reaction level with the centre | v² = 104.8, R = 2.62 N | g = 9.81 | energy then F = ma with R as the only radial force |
-| C7 WE7.4a | C7 p8–9 | 0.2 kg on 0.6 m string, speed u at the bottom (diagram) | tension at angle θ to the downward vertical | u²/3 − 0.4g + 0.6g cos θ | g = 9.8 | radial F = ma with weight component; a working line drops g (C7-1) |
+| C7 WE7.4a | C7 p8–9 | 0.2 kg on 0.6 m string, speed u at the bottom (diagram) | tension at angle θ to the downward vertical | u²/3 − 0.4g + 0.6g cos θ | g = 9.8 | radial F = ma with weight component; a working line rounds 0.12g to 1.2 (C7-1) |
 | C7 WE7.4b | C7 p9 | same | u for complete circles | u > √(3g) = 5.4 m/s (book uses T > 0 at the top) | string | condition on tension, u² ≥ 5gr |
 | C7 WE7.5a, b | C7 p9–11 | 0.1 kg on a light rod 0.4 m, speed u at bottom; θ to the upward vertical (diagram) | speed at θ; u for complete circles | v² = u² − 0.8g(1 + cos θ); u > √(1.6g) = 4.0 m/s | g = 9.81 | rod: speed condition at the top (C7-2 margin) |
 | C7 7A-1b(i, ii) | C7 p12 | (2.3, 3.2, 35°), (0.75, 5.3, 70°) | radial acceleration | 0.908; 24.6 m/s² | — | v²/r after energy |
