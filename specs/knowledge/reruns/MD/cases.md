@@ -2,7 +2,7 @@
 
 Status: built by Claude (agent `md-books`, Sonnet 5.6) on 22 Dec 2026 from page images of the three textbook series. Self-checked only; **not an independent approval**. Book notes, statements, warnings, defects, coverage and counts: [books-notes.md](books-notes.md). Exam papers are not covered here.
 
-Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Hodder ch. 12, Oxford ch. 9, Oxford ch. 24.
+Books in these tables: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Hodder ch. 12, Oxford ch. 9, Oxford ch. 24.
 
 ## Reading it
 

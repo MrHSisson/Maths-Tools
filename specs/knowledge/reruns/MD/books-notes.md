@@ -277,9 +277,8 @@ Needs ch 9, conservation of energy, projectiles (assessment and Ex 24.3B), frict
 | O24-1 | Eg 24.1-2, p757 | safe speed 10.1 m/s = 36.6 km/h | 10.18 m/s → 10.2 m/s = 36.7 km/h | rounding |
 | O24-2 | Eg 24.3-5, p769 | BD = 2.20 m | 2.19 m (intermediate rounding) | rounding |
 | O24-3 | p764 against Assessment Q17, p777 | tangential component "not needed" on this course | Q17 asks for the resultant acceleration, which needs it | internal conflict |
-| O24-4 | Eg 24.3-2/3 and Assessment Q6, p767, p775 | equality allowed at the threshold for a complete circle | at u² = 4gr a rod particle stops at the top; strict inequality for going round (J) | conflicts with Cambridge |
+| O24-4 | Eg 24.3-2/3, p767 | equality allowed at the threshold for a complete circle (rod: v ≥ 0, u² ≥ 4gr) | at u² = 4gr a rod particle stops at the top; strict inequality for going round (J) | differs from Cambridge |
 | O24-5 | Ex 24.3B Q1 d and e, p769–770 | two descriptions "topmost point of a solid, smooth sphere" and "of a smooth sphere" | say inside or outside | matching not determined |
-| O24-6 | Ex 24.1A Q6, p756 | velocity (a sin ωt, b cos ωt) in a circular-motion exercise | the path is an ellipse unless a = b (J) | not circular as stated |
 
 ## Conflicts and differences between the books
 
