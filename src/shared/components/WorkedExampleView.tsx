@@ -178,7 +178,7 @@ export function WorkedExampleView(props: WorkedExampleViewProps) {
           {weScaffold}
         </div>
         {split
-          ? <div className="ts-work relative min-h-0 min-w-0 flex-1 overflow-y-auto p-4">
+          ? <div className="relative min-h-0 min-w-0 flex-1 overflow-y-auto rounded-2xl bg-white p-4 shadow-[0_0_0_1px_#e2e8f0]">
               {showAnswer ? stepsEl(false) : <p className="mt-16 text-center text-sm text-slate-500">The working appears here. Press Show the working to step through it.</p>}
             </div>
           : showAnswer && <div className={compact ? "flex-1 min-h-0" : undefined}>{stepsEl(false)}</div>}

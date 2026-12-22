@@ -364,7 +364,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const [worksheetMode, setWorksheetMode] = useState<"standard" | "advanced">(
     urlInit.builderRequested ? "advanced" : (wbInit?.worksheetMode ?? "standard"),
   );
-  const [displayFontSize, setDisplayFontSize] = useState(defaults.displayFontSize ?? (narrowInit ? 0 : 2));
+  const [displayFontSize, setDisplayFontSize] = useState(defaults.displayFontSize ?? (narrowInit ? 0 : 3));
   const [worksheetFontSize, setWorksheetFontSize] = useState(defaults.worksheetFontSize ?? 1);
   const colorScheme = "default";   // the colour picker was removed (a future accessibility update); renderers still receive the value
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -828,7 +828,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
             {workingOpen && mode === "whiteboard" && currentQuestion.working?.length ? <WorkingPopup question={currentQuestion} qo={getQOSnapshot()} resetKey={`${currentQuestion.key}:${workedResetNonce}`}
               answerRenderer={answerRenderer} stepRenderer={stepRenderer} stepVisualRenderer={stepVisualRenderer} keepWorking={stepVisualKeepsWorking} visualPlacement={stepVisualPlacement}
               hideAnswerStep={hideAnswerStep} layout={workedExampleLayout} onClose={() => setWorkingOpen(false)}
-              questionPreview={questionRenderer ? questionRenderer(currentQuestion, false, false, undefined, getQOSnapshot(), "text-xl") : <QuestionDisplay q={currentQuestion} cls="text-xl" />} /> : null}
+              questionPreview={<>{getInstruction() && <div className="mb-1 text-2xl font-semibold text-black">{getInstruction()}</div>}{questionRenderer ? questionRenderer(currentQuestion, false, false, undefined, getQOSnapshot(), "text-3xl") : <QuestionDisplay q={currentQuestion} cls="text-3xl" />}</>} /> : null}
           </div>
           <div className="fixed bottom-4 right-4 z-20 [&_button]:whitespace-nowrap">
             <button onClick={handleNewQuestion} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-xl shadow-indigo-300/60 transition hover:bg-indigo-700"><RefreshCw size={16} /> New question</button>
@@ -1008,21 +1008,21 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
       <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{config.pageTitle}</h1>
     </div>
   ) : (
-    <div className="flex items-center gap-x-7 rounded-2xl border border-slate-300 bg-white px-7 py-4 shadow-card [&_.qo-pill]:h-10 [&_.qo-pill]:py-0 [&_[data-saved-split]>button]:h-10 [&_button]:whitespace-nowrap">
+    <div className="flex items-center gap-x-8 rounded-2xl border border-slate-300 bg-white px-8 py-5 shadow-card [&_.qo-pill]:h-10 [&_.qo-pill]:py-0 [&_[data-saved-split]>button]:h-10 [&_button]:whitespace-nowrap">
       {!onTopics
         ? <button onClick={() => setTopicsOpen(true)} className="shrink-0 text-sm font-medium text-slate-500 hover:text-slate-800">‹ Topics</button>
         : homeBtn}
-      <div className="min-w-0 shrink">
-        {hasSubs && !onTopics && <div className="truncate text-[11px] font-semibold uppercase tracking-wider text-slate-400">{config.pageTitle}</div>}
-        <h1 className="truncate text-lg font-semibold tracking-tight text-slate-900">{hasSubs && !onTopics ? config.tools[currentTool].name : config.pageTitle}</h1>
+      <div className="min-w-0 shrink-0">
+        {hasSubs && !onTopics && <div className="truncate text-xs font-semibold uppercase tracking-wider text-slate-400">{config.pageTitle}</div>}
+        <h1 className="truncate text-2xl font-semibold tracking-tight text-slate-900">{hasSubs && !onTopics ? config.tools[currentTool].name : config.pageTitle}</h1>
       </div>
       {barLevels && (
-        <div className="flex min-w-0 items-center gap-5">
+        <div className="flex min-w-0 flex-1 items-center justify-center gap-8">
           {showLevelToggle && <div className="flex items-center gap-1.5"><DifficultyToggle compact value={difficulty} onChange={v => setDifficultyGuarded(v as DifficultyLevel)} levels={toolLevels} />{levelInfoBtn}</div>}
           {(mode !== "depth" || Object.keys(depthOptionInfo).length > 0) && qoEl()}
         </div>
       )}
-      <div className="ml-auto flex shrink-0 items-center gap-5">
+      <div className="flex shrink-0 items-center gap-6">
         {!onTopics && modeMenu}
         {showQuestionControls && <PinButton keeper={keeperOn} studio />}
         {renderMenu(false, true)}

@@ -36,7 +36,7 @@ export function WorkingPopup(props: {
           <button type="button" aria-label="Close the working" onClick={props.onClose} className="grid h-9 w-9 place-items-center rounded-full text-slate-500 hover:bg-slate-100"><X size={18} /></button>
         </div>
         {peek && <div className="max-h-[35%] overflow-y-auto border-b border-slate-200 bg-slate-50 px-5 py-3 text-center">{props.questionPreview}</div>}
-        <div className="ts-work min-h-0 flex-1 overflow-y-auto p-4">
+        <div className="min-h-0 flex-1 overflow-y-auto bg-white p-4">
           <WorkedExampleSteps
             working={q.working}
             renderAnswer={() => props.answerRenderer ? props.answerRenderer(q, props.qo) : <AnswerDisplay q={q} matchSteps />}

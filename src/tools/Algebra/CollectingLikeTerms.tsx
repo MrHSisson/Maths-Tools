@@ -1053,7 +1053,6 @@ const questionRenderer = (
   const ansLatex = (q as unknown as { answerLatex?: string }).answerLatex;
   return (
     <div className="w-full flex flex-col gap-3 items-center text-center">
-      {compact !== true && <div className={`${cls} font-semibold`} style={{ color: "#000" }}>Simplify:</div>}
       <QuestionDisplay q={q} cls={cls} />
       {showAnswer && ansLatex && (
         <div className={`${cls} font-bold`} style={{ color: "#166534" }}>
