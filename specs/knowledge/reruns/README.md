@@ -8,12 +8,14 @@ Branch: `claude/lucid-newton-iazkac`. Base: main d32ec1aa plus the corrected Mec
 
 | Topic | Current guide | Status | Last saved unit | Next |
 |---|---|---|---|---|
-| MC | [MC/guide.md](MC/guide.md) (label: ready for stated uses, with named exclusions; self-checked) | MC complete for stated uses | Guide complete (Parts 1–5 with generator and extension sections), exam record for 138 entries, 267 exercises, 109 S definitions ([s-register.md](MC/s-register.md)), 52 report observations verified | Next topic: MB. Open items for MC: the four spec pages and mark-by-mark credit for legacy entries |
-| MA | [MA/guide.md](MA/guide.md) (label: ready for stated uses, with named exclusions; self-checked) | MA complete for stated uses | Guide (decisions, K1–K6, generator families, trial), exam record for 33 entries (47 parts, 138 marks, 26 reports), coverage for 82 page positions and 87 textbook questions ([coverage.md](MA/coverage.md)) | Next topic: MB. MA open items: textbook answers not in supplied pages (own derivations); no second-model audit |
+| MC | [MC/guide.md](MC/guide.md) → [roadmap](MC/roadmap.md) and [catalogues](MC/catalogues.md) (self-checked, corrected after audit; no independent approval, no generator-readiness claim) | Corrected after Codex audit (58f2ac82). Rebuilt as roadmap and catalogues | Roadmap, catalogues (starting points, vocabulary, formulas, question styles, 138 exam entries in 16 chain families, 84 error rows from the reports, printed defects), exam record with regenerated page locators, correction register ([correction-register.md](MC/correction-register.md)) | MA sweep and rebuild in the same shape, then MB. Open: 123 entries and the exercises not independently re-solved; legacy credit codes incomplete |
+| MA | [MA/guide.md](MA/guide.md) (self-checked; **returned for the same claim sweep as MC**: it still carries a generator-families table and rule-style claims. Use its exam record and coverage, not its generator rows) | MA extracted; interpretive layer to be redone | Exam record for 33 entries (47 parts, 138 marks, 26 reports), coverage for 82 page positions and 87 textbook questions ([coverage.md](MA/coverage.md)) | Next: rebuild MA as roadmap and catalogues with every claim cited or marked as judgement, then MB. MA open items: textbook answers not in supplied pages (own derivations); no second-model audit |
 | MB, MD, ME | history only | Not started | none | after MA |
 | DA to DG | history only | Not started | none | after Mechanics |
 
 ## MC progress record
+
+This section is the log of the first MC version. Codex's audit then returned that version for correction; the current state and every correction are in [MC/correction-register.md](MC/correction-register.md). Where the two differ, use the register.
 
 Checked in this run (done against original print, 22 Dec 2026):
 

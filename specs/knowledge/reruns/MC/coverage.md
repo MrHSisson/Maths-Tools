@@ -27,6 +27,8 @@ Source labels to follow: Hodder 5.2 Q9–10 and Hodder 5.3 Q12–13 are printed 
 - Legacy 1 L1-34: the scheme prints 8330 kW for 347 000×24 = 8 328 000 W (8330 kW to 3 s.f.): consistent, not an error.
 - L2-20 (b)(i) subtotal: the earlier audit recorded a printed 3 against 4. Not re-read here.
 
-## Still to do under the MC completion test
+## Status after the audit
 
-The 109 S definitions, MC-Q1–29, the 52 report observations and K1–5 are reconciled in the guide itself (see its Evidence section), and not in this file.
+Codex audited the first version of this rerun and confirmed the exercise counts above (51 of 51 Cambridge page images, 39 worked examples, 124 Cambridge questions). The corrections it required, and what I did with each, are in [correction-register.md](correction-register.md). The Cambridge printed errors it found (C1 WE 1.15, C5 WE 5.11(b), C5 WE 5.17(b), C5 5A Q7) are added to the defects above and are re-viewed on the page images; they are stated in catalogues §8.2. The L2-20 (b)(i) subtotal was re-read on the scheme image: a stray printed 3 follows M1 A1 A1 and the printed-answer A1 follows it, so the part is worth 4.
+
+The 109 S definitions, the 52 report observations and the working steps are covered in [s-register.md](s-register.md), [catalogues.md](catalogues.md) §7 and §6.

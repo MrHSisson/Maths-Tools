@@ -1,0 +1,365 @@
+# MC catalogues: where the sources start, what they define, what they ask, how it is examined, where students go wrong
+
+Topic: Further Mechanics, work, energy and power. This is the lookup layer. The readable layer is [roadmap.md](roadmap.md).
+
+**Status.** Self-checked by Claude, rewritten on 22 Dec 2026 after the independent audit by Codex ([correction-register.md](correction-register.md)). It is not an independent approval, and it makes no claim that any generator or tool can be built from it without further work.
+
+**How every statement is marked.**
+- A page citation (book and page, or scheme / report page) means the statement is printed there.
+- "Record" means the entry's row in [exam-record.md](exam-record.md), where I solved the question from print before reading its scheme.
+- "(J)" means my own judgement or grouping. It is not printed anywhere. Counts that depend on a judgement say so.
+- "Codex image audit" marks a content point I took from the audit's image check and did not re-view myself.
+- Textbook locators are PDF pages of the private chapter files, with printed page numbers where I saw them.
+- Exam entries are C-n (current paper), L1-n (Legacy 1) and L2-n (Legacy 2). Cm, L1m and L2m are the scheme-and-report packs.
+- Nothing here is a rule for building a tool. Where a book or a paper shows a convention, I say which one.
+
+Sections: 1 starting points · 2 vocabulary · 3 formulas and variants · 4 question styles in worked examples and exercises · 5 exam chains · 6 exam entries by working step · 7 errors and pitfalls · 8 maths being asked, and where print is wrong · 9 limits.
+
+---
+
+## 1. Where each source starts, and its sequence
+
+| Source | Starts with | Sequence of sections (PDF page where each begins) |
+|---|---|---|
+| Cambridge 1 (C1) | Section 1, "The work done by a force" (p3) | 1 Work done by a force (p3; Key points 1.1–1.2, WE 1.1–1.5) → 2 Kinetic energy and the work–energy principle (p6; KP 1.3–1.4, WE 1.6–1.10) → 3 Potential energy, mechanical energy and conservation (p10; KP 1.5–1.6, WE 1.11–1.13) → 4 Power (p15; KP 1.7–1.8, WE 1.14–1.19) → Exercises 1A–1D, then Mixed practice 1 (p21) |
+| Cambridge 5 (C5) | Section 1, "Work done by a variable force" (p3; KP 5.1, WE 5.1–5.3) | 1 Variable force → 2 Hooke's law, work done against elasticity and elastic potential energy (p6; KP 5.2–5.5, WE 5.4–5.11, Focus on and Work it out 5.1 on p12) → 3 Work done by a force at an angle to the direction of motion (p15; KP 5.6, WE 5.12–5.15) → 4 Problem solving involving work, energy and power (p18; WE 5.16–5.20) → Exercises 5A–5D, Mixed practice 5 (p24) |
+| Hodder 5 (H5) | "1 Energy and momentum" (printed p92): defines kinetic energy ½mv² and momentum mv, then "Work and energy", "Mechanical energy and work": work by a constant force = force × distance moved in the direction of the force; Example 5.1 | Work and the work–energy principle (printed pp92–93, Examples 5.1–5.3) → potential energy and conservation (Examples 5.8–5.10, PDF 10–12) → power (Examples 5.12–5.14) → work in two dimensions (WE 5.11, PDF 13–15) → variable force (Examples 5.16–5.17, printed pp111–114, PDF 21–24) → inverse-square force (derivation from PDF 25, Example 5.18 on PDF 26). Exercises 5.1 (Q1–9), 5.2 (Q1–13), 5.3 (Q1–15). The section order is read from the locators in my page-by-page pass; I did not re-view every section opener. |
+| Hodder 8 (H8) | Vocabulary of elastic strings and springs (printed p176): "string" is used for something that can be in tension but not compression; a spring can be compressed as well as stretched; natural length, extension, negative extension or compression, tension, thrust; then an experiment on Hooke's law (printed p177) | 1 Strings and springs → Hooke's law and equilibrium (Exercises 8.1–8.3) → elastic energy and motion (Exercise 8.3–8.4, printed pp188–199, PDF 14–25). Exercises 8.1 (Q1–8), 8.2 (Q1–10), 8.3 (Q1–9), 8.4 (Q1–12). |
+| Oxford 7 (O) | Chapter 7 "Forces and energy" opens (printed p205) with an Orientation box: needs Maths Ch7 equations of motion, Ch8 systems of forces and Ch4 integration; leads to Mechanics Ch5 simple harmonic motion. 7.1 "Work, energy and power" (p206) begins with work done by a constant force = F×x | 7.1A (work, variable force, power) → 7.1B (energy, power on vehicles, pumps, harder items) → 7.2A and 7.2B (strings and springs: Hooke's law, elastic energy). "Full A Level" panels mark 7.1A Q13–15, 7.1B Q20–28 and 7.2B Q12–14 (Record in [coverage.md](coverage.md)). |
+
+What the sequences show (all from the rows above):
+- Cambridge 1, Hodder 5 and Oxford 7.1 all begin with work done by a constant force along the line of motion.
+- Cambridge 5 does not start there: it begins with a variable force, and meets the angled force in its third section. Oxford prints the angled-force result in a "Full A Level" panel (printed p206).
+- Hodder 8 is a separate chapter that starts with the vocabulary of strings and springs. Oxford puts strings and springs in 7.2, after work, energy and power. Cambridge 5 puts Hooke's law inside section 2, after variable force and before the angled force.
+- Cambridge spreads the topic across two books (1 and 5), Hodder across two chapters (5 and 8), Oxford keeps it in one chapter with two sections.
+
+Exercise sets and question counts (Record: [coverage.md](coverage.md), printed counts agree with the 267 rows of the historical lookup in both directions):
+
+| Source | Sets | Questions |
+|---|---|---|
+| C1 | 1A 8 · 1B 10 · 1C 11 · 1D 14 · MP1 17 | 60 |
+| C5 | 5A 7 · 5B 18 · 5C 10 · 5D 10 · MP5 19 | 64 |
+| H5 | 5.1 9 · 5.2 13 · 5.3 15 | 37 |
+| H8 | 8.1 8 · 8.2 10 · 8.3 9 · 8.4 12 | 39 |
+| O | 7.1A 15 · 7.1B 28 · 7.2A 10 · 7.2B 14 | 67 |
+| Total | | 267 |
+
+---
+
+## 2. Vocabulary
+
+The full list of the 109 question styles in the existing corpus is in [s-register.md](s-register.md) (my mapping of each style to a working step; not independently recounted). The terms below are the ones the sources define or use in questions.
+
+| Term | Meaning as printed | Where |
+|---|---|---|
+| work done by a constant force | force × distance moved in the direction of the force; unit the joule, the same as N m | H5 p92; O p206 |
+| work done by / against | "Use the word *by* when the force does work and the word *against* when work is done against a resisting force such as friction" | O p207 (margin) |
+| force perpendicular to the motion | does no work (weight and reaction on a horizontal floor; F sinθ in the angled case) | O pp206–207 |
+| tractive force, driving force | the pulling force of an engine, written T or P | O p207 (margin) |
+| kinetic energy, potential energy | the energy a body has because of its motion, or because of its position | H5 p92 |
+| work–energy principle | the total work done by the forces on a body equals the increase in its kinetic energy | H5 p93 |
+| power | the rate of doing work; average power = total work done ÷ time taken; unit the watt, 1 W = 1 J s⁻¹ | C1 p15 (KP 1.7); O p207 |
+| string, spring | a string can be in tension but not compression; a spring can be compressed as well as stretched | H8 p176 |
+| inextensible, elastic | an inextensible string does not stretch under tension; an elastic one does | H8 p176 |
+| natural length, extension, compression | the length with no force; the increase in length; a negative extension | H8 p176 |
+| tension, thrust | the inward force of a stretched string or spring; the outward force of a compressed spring | H8 p176 |
+| perfectly elastic | tension linear in extension (Hooke's law) | H8 p177 |
+| elastic limit | the load beyond which the graph is no longer a straight line | H8 p177 |
+| stiffness k, modulus of elasticity λ | T = kx and T = λx/l, so k = λ/l; both forms of elastic potential energy, ½kx² and λx²/2l, "have to be known" | C5 KP 5.2 (p7) and KP 5.3 (p9); Cm40 (C-3 report) |
+| light, smooth, particle, no air resistance | modelling words in stems and in the assumptions students are asked to state | C-3, C-6, C-9, L1-27, L1-33; reports Cm41, Cm45, L1m67–68 |
+| show that | the working must reach the printed value with at least one further step shown | Cm40, Cm41, Cm44, L1m68 |
+
+---
+
+## 3. Formulas and variants
+
+"Variants" are the forms in which the exam or the books present the same formula. Exam entries named are those whose Record row uses it.
+
+| ID | Formula | Printed in | Variants and where they occur |
+|---|---|---|---|
+| FM1 | W = F s (force along the motion) | H5 p92; O p206; C1 §1 | Distractor data: C-19 gives a time that is not needed (50 J). Unit conversion first: S02 (kN, km). Rest to rest: L2-1 |
+| FM2 | W = F s cosθ | C5 KP 5.6 (p15); O p206 ("Full A Level") | Angle to the vertical rather than horizontal: L1-33 ("inclined at 30° to the vertical", report L1m68). Used with friction μR where R changes with the pull: C-18(a), C-25, C-39. Pure work: L1-25 (40 N, 30°, 5 m, 173 J) |
+| FM3 | W = ∫F dx; signed area under a force–distance graph | C5 KP 5.1 (p3); O p206 | One-mark: C-13, C-34. Longer: C-24, C-31. Graphs: C-5, C-40. Resistance that varies with distance: C5 5A Q4–6; C5 5A Q7 is a derive-and-solve item (see section 8) |
+| FM4 | KE = ½mv² | H5 p92 | Vector velocities: speed² by Pythagoras (C1 WE 1.8). One-mark: C-14 |
+| FM5 | Work–energy: net work = change in KE; with driving and resisting forces, work by drive − work against resistance = ΔKE | H5 p93; C1 KP 1.3–1.4 | Energy method required: C-9, C-25, L1-31 (reports: constant-acceleration routes not credited). Resistance from the energy change: C-42, L2-2, L2-26 |
+| FM6 | GPE = mgh with h the vertical height change; conservation of mechanical energy when only gravity and elastic forces do work | C1 KP 1.5–1.6 (p10); H5 p92 | Height from geometry: C-44 (1.2(1 − cos20°)), L1-33 (20cos30°), L1-17 (5cos70°). Rest to rest: kinetic terms cancel (C1 WE 1.13) |
+| FM7 | Average power = work ÷ time | C1 KP 1.7 (p15); O p207 | Total work over a minute: L1-18. Brakes at a rated power: C1 WE 1.15 (the printed worked example contains an error, section 8) |
+| FM8 | P = F v (F the driving force at that speed); if F or v varies, the power at that instant | C1 KP 1.8 (p16); O p207 | Force from power: C-4, C-23, C-47. Power from force: C-2(a)(ii), L1-10(a) |
+| FM9 | Newton's second law with drive: D − R (∓ mg sinθ) = ma | C1 WE 1.17–1.19 | Steady speed: D = R (+ mg sinθ uphill). Acceleration at a given speed uses D = P/v at that speed: C-15, C-38, C-41, C-50, L1-10, L1-28, L1-41, L1-43, L2-5, L2-40 |
+| FM10 | Resistance laws: constant R; R = kv; R = kv² (L1-40, differential equation); R = k v^(3/2) (C1 1D Q13, Codex image audit) | the entries named | R = kv with k found from a maximum speed: C-10, C-38, C-41, C-50; k given: L2-5; found from power: L2-3, L2-34 |
+| FM11 | Pump power = (potential energy gained + kinetic energy gained) per second | C1 WE 1.16 (p15–16) | C-28 (water to a height, speed of outflow), L1-18; O 7.1B Q13–14 (mass rate = density × area × speed, per the Codex ledger) |
+| FM12 | Hooke's law T = λx/l = kx; k = λ/l; equilibrium T = mg | C5 KP 5.2 (p7); H8 p176 | One-mark: C-26 (compression 0.2 m, not the length), C-33. Several strings: C5 WE 5.16 (two oblique tensions), H8 Ex 8.2 (cut, series, parallel, strap per Codex ledger: Q4 a strap, Q5 series and parallel) |
+| FM13 | EPE = λx²/2l = ½kx²; change between extensions x₁ and x₂ = λ(x₂² − x₁²)/2l | C5 KP 5.3–5.5 (pp9–10); Cm40 | One-mark stored energy: C-8, C-29, C-37, C-43. A slack string stores nothing: C-3 (EPE at the 0.5 m extension, no energy beyond the natural length) |
+| FM14 | Work done stretching a string from natural length to extension e = λe²/2l, proved by integration | C5 Proof 1 (pp8–9); L1-3(a), L1-20(a), L1-42(a), L1-44(a) | The reports require an integral with limits (L1m63, L1m66, L1m69–70) |
+| FM15 | Energy equation with an elastic string: EPE₁ + KE₁ + GPE₁ = EPE₂ + KE₂ + GPE₂ + work against friction | C5 WE 5.8–5.11; H8 Ex 8.4 | Horizontal: C-3, L2-8, L2-12, L2-14, L2-23, L1-35 (smooth coasting after slack), L1-37. Vertical release: C-16, C-48, L1-26, L1-32, L2-21, L2-31, L2-33. Slope: C-7, C-27, C-54 |
+| FM16 | Maximum speed along a line: zero resultant force (equilibrium extension), then energy | C5 WE 5.10–5.11; C-7(b), C-51 | C-7: 75e = 19.6(sin30° + 0.3cos30°) (Codex §3) before the energy equation; L1-20(b)(iii) and L1-26(d) use T = mg |
+| FM17 | Energy of two bodies joined by a string: momentum is equal and opposite when the string first goes slack | O 7.2B Q6, Q11 (pp19–20, Codex ledger) | — |
+| FM18 | Friction F = μR with R from resolving; work against friction = F × path length (not the extension) | C-3(c), C-18, L2-12(c), L1-35(c) | Distances: L1m66 (L1-24(c)), L1m68 (L1-35(c)), L2m61 (L2-8(c)) |
+
+Which of these an AS-level question can use is set by the AQA wording: AS MC1 has no W = F d cosθ and A-level adds it; AS MC7 says resolving will not be required and the A-level MC7 omits that; MC3 (kinetic energy) is its own clause; MC4 gives T = kx or λx/l; MC6 gives both EPE forms; MC5 is W = ∫F dx with conservation of energy (read from the AQA specification pages on 22 Dec 2026: AS 7366 PDF pp17–18; A-level 7367 PDF pp20–21).
+
+---
+
+## 4. Question styles in worked examples and exercises
+
+### 4.1 Worked examples (what each book shows)
+
+| Source | Examples and what they ask |
+|---|---|
+| H5 (viewed) | Example 5.1: a brick raised 5 m by a 40 N force, work 200 J (p92). Example 5.2: a train with a 250 kN resistive force over 5 km, kinetic energy lost (p93). Example 5.3: a car, driving force F, show that the change in kinetic energy equals the work done by the driving force, derived from F = ma and v² = u² + 2as (p93) |
+| O (viewed) | Example 1 (p206): a trolley pulled 4 m by (a) a constant 10 N, work 40 J, (b) F = (10 − 2x) N, ∫ from 0 to 4 = 24 J, (c) 10 N at 60° to the horizontal, 10 × 4 × cos60° = 20 J, the last two flagged "Full A Level" |
+| C1 (viewed p15; others from Codex image audit) | WE 1.14 crane lifting 2.5 tonnes 35 m in 25 s (34 kW, p15). WE 1.15 brake work from power × time. WE 1.16 pump with water raised 8 m per minute and ejected at 7.5 m s⁻¹, asking separately for the potential-energy gain per second, the kinetic-energy gain per second and the pump power. WE 1.1–1.5: work in stages (gravity over 12 m, with resistance over 10 m of air and 2 m of water in WE 1.4); WE 1.6–1.10: kinetic energy and the work–energy principle, including vector velocities (WE 1.8); WE 1.11–1.13: potential energy and conservation, including a valley profile and a rest-to-rest journey; WE 1.17–1.19: vehicle at constant power, force, acceleration, and an engine on a slope |
+| C5 (viewed pp5, 12, 19; others from Codex image audit) | WE 5.1–5.3: variable force integrals; WE 5.4–5.7: Hooke's law statics (compression 0.847 m, a hanging string, a particle between strings, common length 1.2 m); WE 5.8–5.11: energy with a spring or string. WE 5.11 (p12): a light spring of natural length 20 cm carries a 0.80 kg sphere in equilibrium at 12 cm; (a) show the modulus is 2g N; (b) compress a further 3.0 cm, find the maximum speed, by completing the square in the energy equation (Focus on … points to alternative methods; Work it out 5.1 follows with three student options, the format "decide which solution is correct"). WE 5.12–5.15: angled forces. WE 5.16: two oblique tensions (triangle AB = 2, AP = 1.5). WE 5.17 (p19): a particle released on a rough 30° plane from the string's fixed end; (a) distance AB by the work–energy principle with friction F(0.8 + x), (b) does it remain at rest or travel back up. WE 5.18–5.20: smooth plane, level and sloping vehicle at constant power, energy and time |
+| H8 | Strings and springs introduced with an experiment (p177) before any numerical example |
+
+Presentation conventions seen on the pages I viewed: Cambridge sets out two columns, working on the left and a statement of each step on the right (C1 p15, C5 pp12, 19). Hodder uses numbered Examples with a "Solution" box and side notes (H5 pp92–93). Oxford uses boxed Key points, with A-level material marked in panels (O pp206–207).
+
+### 4.2 Textbook exercises
+
+Printed counts by set are in section 1. The first-listed working step of each question, as given by the historical lookup and my S-to-step mapping (a navigation aid: the lookup's per-question labels were checked only in samples, and "extension" counts the questions the lookup tags with an MC-Q variation instead of a style):
+
+| Set | First-listed step counts (K1 work, K2 energy, K3a Hooke force, K3b elastic energy, K4 power, K5 drive) |
+|---|---|
+| C1 1A | K1 8 |
+| C1 1B | K2 10 |
+| C1 1C | K2 10, K1 1 |
+| C1 1D | K4 8, K5 6 |
+| C1 MP1 | K2 8, K5 4, K4 5 |
+| C5 5A | K1 7 |
+| C5 5B | K3a 10, K3b 8 |
+| C5 5C | K1 7, K2 3 |
+| C5 5D | K1 2, K2 3, K5 3, K3a 2 |
+| C5 MP5 | K1 3, K2 2, K3a 2, K3b 7, K5 5 |
+| H5 5.1 | K2 5, K4 1, K1+K2 1, extension 2 |
+| H5 5.2 | K2 10, K1 2, extension 1 |
+| H5 5.3 | K5 8, K4 4, extension 3 |
+| H8 8.1 | K3a 7, extension 1 |
+| H8 8.2 | K3a 2, extension 8 |
+| H8 8.3 | K3b 3, K3a 1, K3 (unspecified) 2, extension 3 |
+| H8 8.4 | K3b 2, K3a 2, extension 8 |
+| O 7.1A | K1 6, K4 5, K1+K4 1, extension 3 |
+| O 7.1B | K5 7, K2 6, K1 3, K4 3, extension 9 |
+| O 7.2A | K3a 2, K3b 2, K3 (unspecified) 2, extension 4 |
+| O 7.2B | K3b 6, K3a 1, extension 7 |
+
+Examples of printed styles, read from the page images:
+- C5 5A (p5, viewed): Q1 four work integrals in a table (2√x from 5 to 7.5; 5cos x from 0 to π/2; 10sin²x from π to 2π; 200 − 10x from 5 to 10); Q2 find k in kx² from the work 210 J; Q3 find an exact limit a from a work of ln 4 J with force 1/(2x); Q4 a vehicle of mass 850 kg, driving force 500 N, resistance 2x N from rest, speed at 100 m; Q5 a particle with driving force 50 N and resistance √x; Q6 a 30 tonne truck braking against 2500x N; Q7 derive an expression for work done with driving force 5 + 2x² and resistive force 8x, then use a numerical method to find X at 25 m s⁻¹.
+- C1 1D (Codex image audit): Q13 resistance k v^(3/2); MP1 Q17 a force–distance graph with vertices (0,0), (30,15), (150,15), (175,0) and a resistance of 225 N.
+- C5 MP5 (Codex image audit): Q10 with 5v² = 306x − 4x² − 2704 for x ≥ 26; Q13 v² = 10.4x − 50x²; Q17 with sinθ = 1/40.
+- H5 5.2 Q9(iii) (Codex ledger): a student's flawed working "(900g + 100) × 200" is to be diagnosed, using the full weight instead of its component.
+- H5 5.3 Q15 (Codex ledger): inverse-square force; 5.3 Q12–13 and 5.2 Q9–10 are printed as needing A-level content (coverage.md).
+- H8 8.4 Q9: a printed bound that is wrong (section 8).
+
+---
+
+## 5. Exam chains
+
+A chain is the sequence of tasks one question asks in order. "Family" below is my classification of each of the 138 entries into exactly one chain family by its Record row (J). The counts are counts of that classification, not printed facts. Every entry appears once. Where an entry's chain mixes two families I chose the family of its first heavy stage, and the second is visible in its Record row.
+
+| ID | Chain family (my classification) | Entries | C / L1 / L2 | Members |
+|---|---|---|---|---|
+| F1 | One-mark item | 15 | 15 / 0 / 0 | C-4, C-5, C-8, C-13, C-14, C-19, C-23, C-26, C-29, C-33, C-34, C-37, C-40, C-43, C-47 |
+| F2 | Gravity-only energy: initial energy and height change give speed or height | 19 | 4 / 11 / 4 | C-6, C-20, C-30, C-49, L1-1, L1-4, L1-9, L1-13, L1-17, L1-21, L1-27, L1-30, L1-33, L1-36, L1-38, L2-7, L2-10, L2-30, L2-35 |
+| F3 | Resisted motion: energy change gives a resistance force, a distance or work against resistance | 7 | 2 / 0 / 5 | C-9, C-42, L2-2, L2-13, L2-15, L2-26, L2-39 |
+| F4 | Angled pull on a rough surface: reaction, friction, net work, then speed or distance | 3 | 3 / 0 / 0 | C-18, C-25, C-39 |
+| F5 | Variable force by integration (or graph) feeding work or an energy balance | 2 | 2 / 0 / 0 | C-24, C-31 |
+| F6 | Static Hooke equilibrium (force balance, no energy) | 1 | 1 / 0 / 0 | C-1 |
+| F7 | Elastic release on a horizontal surface or slack-point release (smooth or rough) | 12 | 1 / 7 / 4 | C-3, L1-6, L1-12, L1-15, L1-24, L1-35, L1-37, L1-39, L2-8, L2-12, L2-14, L2-23 |
+| F8 | Elastic energy with vertical or inclined motion: energy balance, often a quadratic in the extension | 19 | 7 / 2 / 10 | C-11, C-16, C-27, C-36, C-46, C-48, C-54, L1-26, L1-32, L2-4, L2-6, L2-11, L2-16, L2-18, L2-21, L2-27, L2-31, L2-33, L2-36 |
+| F9 | Elastic maximum speed: force balance for the equilibrium extension, then energy | 2 | 2 / 0 / 0 | C-7, C-51 |
+| F10 | Proof of the elastic work formula, with later parts on the same string | 4 | 0 / 4 / 0 | L1-3, L1-20, L1-42, L1-44 |
+| F11 | Vehicle power on a level road: P=Fv, steady speed, resistance kv, acceleration at another speed | 18 | 8 / 7 / 3 | C-2, C-10, C-15, C-21, C-35, C-38, C-41, C-50, L1-5, L1-10, L1-22, L1-28, L1-31, L1-41, L1-43, L2-3, L2-5, L2-34 |
+| F12 | Vehicle power on a slope | 6 | 1 / 2 / 3 | C-52, L1-2, L1-34, L2-9, L2-24, L2-40 |
+| F13 | Pump or work over a time | 2 | 1 / 1 / 0 | C-28, L1-18 |
+| F14 | Circular or conical motion that uses energy or Hooke's law (shared with MD) | 17 | 7 / 5 / 5 | C-12, C-17, C-22, C-32, C-44, C-45, C-53, L1-11, L1-14, L1-19, L1-23, L1-29, L2-17, L2-19, L2-20, L2-22, L2-29 |
+| F15 | Oscillation or damped motion on an elastic string (owned by other topics) | 9 | 0 / 4 / 5 | L1-7, L1-8, L1-16, L1-40, L2-25, L2-28, L2-32, L2-37, L2-38 |
+| F16 | Direct work by a force: one formula, no energy balance (L1-25 angled pull, L2-1 lift) | 2 | 0 / 1 / 1 | L1-25, L2-1 |
+
+### 5.1 The typical sequence in each family
+
+The sequence is read from the Record rows of the members, so a family's order can be checked against any member named.
+
+| Family | Typical order of tasks | Example entries |
+|---|---|---|
+| F1 | A single formula or one area or integral, chosen from four printed options | C-5 (area 30 J), C-13 (18 J), C-40 (3200 J) |
+| F2 | initial KE → energy change from height → final KE → speed; or the reverse, height from KE. Often with a final "state two assumptions" | L1-1 (KE 9.68 J, PE 7.84 J, speed 4.80 m s⁻¹), L1-9, L1-13, L1-33 (smooth slide, KE then speed), L2-7 |
+| F3 | initial energy → energy at the end state → difference = work against resistance → force; or the energy needed compared with the energy available to decide whether a body reaches a point | C-9, C-42, L2-26 |
+| F4 | resolve for the normal reaction → friction → net work or net force → speed or distance → a changed reaction when the pull stops → a statement about what was ignored | C-25, C-39, C-18 |
+| F16 | one work calculation from a formula (an angled pull resolved, or a lift) | L1-25, L2-1 |
+| F5 | integrate the law between limits → equate to the energy change → solve for the constant or the speed → judge a model | C-24, C-31 |
+| F6 | write T = λx/l → substitute | C-1 |
+| F7 | stored energy → speed at the natural length → friction work to find a force or distance → say how air resistance would change the answer | C-3, L2-8, L2-12, L1-35 |
+| F8 | energy at a start → energy at the end with the extension unknown → quadratic → choose the root that fits the stage → a further question on speed, force or what the model ignores | C-16, C-48, L1-26, L2-21, L2-31, L2-33 |
+| F9 | force balance to find the equilibrium extension → energy equation to the speed there → say how drag changes it | C-7, C-51 |
+| F10 | prove work = λe²/2l by integration → extension from a force balance → stored energy → speed or maximum speed | L1-3, L1-20, L1-42, L1-44 |
+| F11 | at maximum speed set drive = resistance (and justify it) → get power or the constant k → drive at another speed → acceleration → critique the model | C-10, C-15, C-38, C-41, C-50, L1-10, L1-28 |
+| F12 | steady-speed balance with the weight component → power or speed (a quadratic when R depends on v) | C-52, L1-34, L2-9, L2-24, L2-40 |
+| F13 | work or potential-energy gain → power by dividing by the time | C-28, L1-18 |
+| F14 | energy gives the speed → radial equation gives a force or the point of leaving the surface (the radial dynamics are shared with the circular-motion topic, MD) | C-17, C-44, C-53, L1-19, L2-17, L2-22 |
+| F15 | Hooke's law for the force → a differential equation or SHM or damped motion (owned by other topics) | L1-7, L1-16, L2-25, L2-28, L2-32, L2-37, L2-38 |
+
+Printed codes where relevant: the credit patterns for the current paper are in the Record rows (for example C-10 B1 M1 E1 A1; C-21 E1 B1 M1 M1 A1). Legacy 1 records codes where I read them in full and "marks only" otherwise; Legacy 2 records allocations only. Do not quote mark-by-mark credit for those.
+
+### 5.2 Repeats and near repeats
+
+Entries that repeat another's task, compared by Record row (not by full mark scheme):
+- Exact repeat of a full question: L1-41 and L1-43 (2+3+6) (Codex ledger). L1-36 and L1-38 share (a)–(c) and L1-38 adds (d). L1-42 and L1-44 share (a)–(b)(i), then use a different point (2 m versus 0.9 m), which changes the stored energy and the later tasks.
+- Same task with a different context: the family lists in section 5, in particular F7 (horizontal elastic release), F8 (vertical release with a quadratic) and F10 (proof family). In F2 the literal "ground" is not always the second level (L1-1 is a tree 5 m above the start, L1-13 point B, L1-27 the sea; Codex ledger): the common step is energy to speed at a second level.
+- C-9 (an object projected upward: energy gives the ideal height, then the work against resistance) sits with L2-13 (a ball projected upward, drag inferred from the observed height) more than with the sliding-slide questions (Codex ledger).
+Similarity of task does not establish how often a task appears across series.
+
+---
+
+## 6. Exam entries by working step
+
+Tags are my classification (J). One entry can carry several, and a tag marks the entry, not each part. 53 of the 138 entries carry more than one tag (recounted from the Steps column of the Record). K6 is a part-level layer in this classification: it marks the entries where a part asks for an assumption, a justification, a "show that" or a conclusion in context.
+
+| Working step (my grouping) | Entries tagged | Members |
+|---|---|---|
+| K1 Work by a force | 16 | C-5, C-13, C-18, C-19, C-24, C-25, C-31, C-34, C-39, C-40, L1-3, L1-20, L1-25, L1-42, L1-44, L2-1 |
+| K2 Work–energy and conservation | 65 | C-3, C-6, C-7, C-9, C-11, C-12, C-14, C-16, C-17, C-20, C-24, C-25, C-27, C-30, C-31, C-36, C-39, C-42, C-44, C-46, C-48, C-49, C-51, C-53, C-54, L1-1, L1-3, L1-4, L1-6, L1-9, L1-11, L1-13, L1-14, L1-15, L1-17, L1-19, L1-21, L1-23, L1-24, L1-26, L1-27, L1-30, L1-31, L1-33, L1-36, L1-38, L1-39, L2-2, L2-6, L2-7, L2-10, L2-13, L2-15, L2-16, L2-17, L2-20, L2-21, L2-22, L2-26, L2-27, L2-29, L2-30, L2-35, L2-36, L2-39 |
+| K3a Hooke force and equilibrium | 29 | C-1, C-7, C-11, C-18, C-22, C-26, C-32, C-33, C-45, C-51, C-54, L1-3, L1-6, L1-7, L1-16, L1-20, L1-29, L1-32, L1-42, L1-44, L2-4, L2-11, L2-19, L2-25, L2-28, L2-31, L2-32, L2-37, L2-38 |
+| K3b Elastic energy and motion | 42 | C-3, C-7, C-8, C-11, C-16, C-18, C-27, C-29, C-36, C-37, C-43, C-46, C-48, C-51, C-54, L1-3, L1-6, L1-12, L1-15, L1-20, L1-24, L1-26, L1-32, L1-35, L1-37, L1-39, L1-42, L1-44, L2-4, L2-6, L2-8, L2-11, L2-12, L2-14, L2-16, L2-18, L2-21, L2-23, L2-27, L2-31, L2-33, L2-36 |
+| K4 Power (rate of work) | 5 | C-2, C-28, L1-18, L1-40, L2-3 |
+| K5 Drive, resistance and constant power | 27 | C-2, C-4, C-10, C-15, C-21, C-23, C-35, C-38, C-41, C-47, C-50, C-52, L1-2, L1-5, L1-8, L1-10, L1-22, L1-28, L1-31, L1-34, L1-41, L1-43, L2-5, L2-9, L2-24, L2-34, L2-40 |
+| K6 Modelling and justification (part-level) | 30 | C-3, C-6, C-7, C-9, C-10, C-15, C-16, C-17, C-18, C-20, C-21, C-22, C-25, C-27, C-31, C-35, C-36, C-38, C-39, C-41, C-42, C-44, C-46, C-48, C-49, C-53, L1-38, L1-39, L2-13, L2-15 |
+
+Reading the counts: the largest group is K2; K4 is small because a power question usually also carries K5, K2 or K1 (C-28 includes the potential-energy gain; L2-3 needs the drive balanced). Classification notes (K3a and K3b may both apply in one part; K1 projection versus accumulation; K4 average versus instantaneous power; K5 only when drive or resistance must be inferred or balanced) are in [correction-register.md](correction-register.md).
+
+---
+
+## 7. Errors and pitfalls
+
+Every row is in print: the page of the examiner report, or the book's own warning. "Report" refers to the report paragraph for that question number. The wording is mine; the substance is the report's. Percentages are quoted only where the report prints them.
+
+### 7.1 Examiner reports
+
+| ID | Error or pitfall | Entry and page |
+|---|---|---|
+| E1 | Subtracting the found extension from the natural length; using the wrong tension | C-1, Cm40 |
+| E2 | "Show that" with the three-term equation set up then the printed value written with no further step; units not stated | C-2(a)(i), Cm40 |
+| E3 | Using 540 for the driving force instead of 1040 (also 1040 or 540 instead of 500 for the maximum power); not giving kW | C-2, Cm40 |
+| E4 | Using the wrong formula for elastic energy, equating k to λ | C-3(a), Cm40 |
+| E5 | Not realising how to use work done to get a force; commenting on other things instead of how F would change | C-3(c)(d), Cm40 |
+| E6 | Using only one of the two energies from earlier parts (most often the gravitational energy) rather than their difference | C-6(b)(ii), Cm41 |
+| E7 | General "resistance forces" instead of air resistance; saying the forces were constant | C-6(b)(iii), Cm41 |
+| E8 | Not realising maximum speed is at zero resultant force; omitting one force (usually friction) or one energy term (the elastic energy at equilibrium, or the work against friction); thinking maximum speed is when the string goes slack; using constant acceleration equations | C-7(b), Cm41 |
+| E9 | Arguing the resultant force is smaller so the block travels farther before maximum speed (better answers note the tension is larger at maximum speed) | C-7(c), Cm41 |
+| E10 | A "show that" without a rearrangement or a three-figure value (h = 5.102… = 5.1 was needed to gain full marks); constant acceleration equations not credited where energy was stipulated; unfamiliarity with the meaning of "work done" | C-9, Cm41 |
+| E11 | "Resistance forces are not constant and so not valid" is too vague; good answers link the resistance to the speed | C-9(c)(iii), Cm41 |
+| E12 | Not explaining that acceleration is zero or the forces balance at maximum speed (loses the E1) | C-10, Cm42; C-21, Cm44; C-41, Cm46 |
+| E13 | Using incorrect formulae for elastic energy such as ke (modulus given, not stiffness); using the part (a) energy in part (b) | C-11(a)(b), Cm42 |
+| E14 | Giving an answer to the wrong accuracy for the g used (2 s.f. with g = 9.8); omitting units | C-11(c), Cm42; C-48(a), Cm47 |
+| E15 | Using energy methods to find a speed at C instead of considering the forces at C | C-11(d), Cm42; C-12, Cm42 |
+| E16 | Arguing air resistance would decrease the required initial speed | C-12(b), Cm42 |
+| E17 | Multiplying force and distance at x = 2 instead of integrating (the common wrong option) | C-13, Cm42 |
+| E18 | Repeating the same driving force at the new speed; confusing driving force with resultant in the equation of motion; an idea repeated from earlier in the question offered as a refinement; comments about the resistances rather than about the reasonableness of the speeds | C-15(b)(ii)(c)(d), Cm43; C-41, Cm46 |
+| E19 | Misusing Hooke's law; confusing the two elastic energy formulae; difficulty writing the extension in terms of L; giving the extension rather than L; thinking the cord would be longer; invalid air-resistance comments instead of the jumper's height | C-16, Cm43 |
+| E20 | Wrong change in height for gravitational energy; working from a radial equation without considering energy | C-17(a)(c), Cm43 |
+| E21 | Explaining by assuming the sphere is directly below rather than deriving it from the tension expression; "my value is very close to the student's" instead of explaining why a lower value is reasonable | C-17(c)(d), Cm43–44 |
+| E22 | Using energy instead of force in (a); the wrong normal reaction; omitting one energy term, most often the work done by the 100 N force; taking the distance moved and the extension to be the same; few considered the size of the block | C-18, Cm44 |
+| E23 | Dividing 50 J by the 2 s given (25 J), which the report reads as confusion between work and rate of doing work | C-19, Cm44 |
+| E24 | Forgetting to square the speed; writing mgh = 54 then h = 7.3 (only the first method mark); not referring to both Jeff and Gurjas | C-20, Cm44 |
+| E25 | Not converting km h⁻¹ to m s⁻¹; omitting units on the final answer | C-21, Cm44 |
+| E26 | Quoting T = kx and stating k = 200 without showing the use of Hooke's law; wrong radius (thinking it was x); not squaring v; using weight for mass; not stating the radius 1.2 m; a "limitation" that is in the stem (a smooth table or a perfect circle) | C-22, Cm45 |
+| E27 | The common wrong option 21 600 W, the product of the mass and the speed | C-23, Cm45 |
+| E28 | Multiplying the force by x and substituting 0.2 instead of integrating; equating the work to zero; momentum instead of energy | C-24, Cm45 |
+| E29 | The wrong normal reaction (60g); trigonometric errors; Newton's second law then constant acceleration when an energy method was requested; using the part (a) reaction after the rope is released; not commenting on the validity of the claim | C-25, Cm46 |
+| E30 | 4000 J for a graph area whose triangle was forgotten (200 × 20) | C-40, Cm46 |
+| E31 | Adding the three energies, forgetting to subtract 500 J, using the wrong height or distance | C-42(a), Cm46 |
+| E32 | The final mark needs a reference to Martin being modelled as a particle (or to his size); "Determine" usually requires a reflection on the assumptions. The report labels the part (c); the question and scheme label it (b)(ii) | C-42, Cm46 |
+| E33 | The most common wrong option 0.88 J | C-43, Cm46 |
+| E34 | Using 1.2cos20° instead of 1.2(1 − cos20°); omitting the acceleration so tension equals weight or a component of it; not saying air resistance removes energy | C-44, Cm47 |
+| E35 | Not realising the elastic string was horizontal; omitting g so the answer was not in terms of g | C-45, Cm47 |
+| E36 | Errors with the lengths of the strings or the conservation of energy; working with forces rather than energy; no one noted that Hannah's speed is very low when the ropes first go slack | C-46, Cm47 |
+| E37 | Not giving the answer to the stated accuracy; using the height of the bridge instead of 25 m; unlabelled diagrams producing an x that changes from length to extension; any reference to air resistance in (c) scores zero (the point is the person's height) | C-48, Cm47–48 |
+| E38 | Combining two energies the wrong way: adding where the difference was needed (L1-1(c)(i), L1m63); subtracting where the sum was needed (L1-13(c)(i), L1m65; L1-9(c)(i), L1m64; L1-27(c)(i), L1m67) | as listed |
+| E39 | Subtracting mg sinθ from 8000; using a rounded angle; the answer left as 189 000 W | L1-2, L1m63 |
+| E40 | No integration with limits (an integral in de or dx without limits; the area under a line instead of integrating; EPE with x = e; "maximum force × half the distance" without justification); missing elastic energy at the start or the end; the same variable for the height moved and the extension | L1-3(a)(b)(iii), L1m63; L1-20(a), L1m66; L1-42(a), L1m69; L1-44(a), L1m70 |
+| E41 | Specific formulas applied without the theory, omitting minus signs; the safest route is drive minus resistance | L1-5, L1m63 |
+| E42 | Initial elastic energy in the string instead of the initial tension; a forgotten square in the energy term; ignoring the non-zero elastic energy at B; the work by friction missing; using v² = u² + 2as with an elastic string | L1-6, L1m63 |
+| E43 | The tension taken as λx/l when the string was already stretched; ± x forms; mass omitted from ω; wrong amplitude values | L1-7, L1m64 |
+| E44 | Not finding the accelerating force as the maximum engine force (2940 N) minus the resistance (375 N) | L1-10(b), L1m64 |
+| E45 | Using v² = u² + 2as; not stating which point is A or B; T = mg ignoring the circular motion; TA = 2, TB = 5 not accepted (TA = 2T, TB = 5T valid); ratio given as 9:5 instead of 3:√5 | L1-11, L1m64 |
+| E46 | At B the string has elastic energy, so concluding it must move; only better candidates compared tension with the friction found in (b) | L1-12(c), L1m65 |
+| E47 | A wrong or truncated change in height, which lost accuracy in the maximum speed | L1-14(a), L1m65 |
+| E48 | Forgetting to add the initial KE; not multiplying the friction by 5.5; v² = u² + 2as with an elastic string; forgetting to square the half when the speed halves; forgetting the elastic energy at B | L1-15, L1m65 |
+| E49 | 4 × g × 5cos20 instead of 4 × g × 5cos70 | L1-17, L1m65 |
+| E50 | Power = force × velocity multiplied by 2 instead of dividing by 60 | L1-18(c), L1m65 |
+| E51 | Equating the energies to get u = 2√(ag) then writing u > ...; not accepted | L1-23(a), L1m66 |
+| E52 | An incorrect height in the conservation of energy equation and an incorrect sin θ term in the resolving equation; few obtained the correct R | L1-23(b)(i), L1m66 |
+| E52a | Sign errors when resolving for the maximum and minimum tension; not substituting the speed found in (a); some could not solve 8v² = 2ag | L1-19, L1m65 |
+| E53 | The extension treated as equal to the distance the work acts over | L1-24(c), L1m66 |
+| E54 | Fs or Fs sinθ in place of Fs cosθ | L1-25, L1m66 |
+| E55 | The extension in the cord is not equal to the height dropped; explaining why x had to be greater than 22 and taking the larger root | L1-26, L1m67 |
+| E56 | Treating the car as accelerating when it is at its maximum constant speed (acceleration zero); using the gravitational force as another resistance when it is travelling down the slope | L1-28(c), L1m67 |
+| E57 | Not reading that an energy method was required (only Fs = change in KE was acceptable) | L1-31(b), L1m67 |
+| E58 | Rarely using zero acceleration when the tension equals the weight in (a); the wrong difference in height; 'creative' algebra to reach the printed equation; a 3 s.f. root giving a 2 s.f. answer (not penalised) | L1-32, L1m68 |
+| E59 | "30° to the vertical" read as 30° to the horizontal; only the kinetic energy or only the speed given; an assumption quoted from the question (smooth) rather than a new one (a particle) | L1-33, L1m68 |
+| E60 | Using a rounded numerical angle rather than the given sin θ; the weight component added to or subtracted from the 200 000 N resistance apparently at random | L1-34, L1m68 |
+| E61 | Finding the work by a complicated route through speed, giving a value close to the exact 48 J; few used friction 5gμ multiplied by the 2 m distance moved | L1-35(c), L1m68 |
+| E62 | Only the speed found when the kinetic energy was also requested | L1-38, L1m68 |
+| E63 | A final speed written without showing the intermediate steps in a "show that" | L1-39(b), L1m68 |
+| E64 | Not stating the force exerted by the engine; the +c omitted; a wrong integral value when limits were used | L1-40, L1m69 |
+| E65 | A factor concocted to reach the printed 80 000; the engine force assumed to be still 2000 N (the drive at 25 m s⁻¹ is 100 000 ÷ 25 = 4000 N, against a resistance of 1000 N); mg cos6° instead of mg sin6°; 60° for 6° (L1-43) | L1-41 and L1-43, L1m69 |
+| E66 | The wrong signs of the three energy terms; a wrong formula for the elastic energy (the report's formulas are lost in the text layer); not explicitly excluding x = 0 (the report calls this part (c); the printed question has it as (b)(iv)) | L1-42(b)(iii), L1m69; L1-44, L1m70 |
+| E67 | Elastic energy terms omitted from the energy equation at release; wrong extension in EPE; wrong distance in GPE; not showing both roots before selecting one | L2-11(c), L2m62 |
+| E68 | The wrong extensions in the EPE; friction found correctly but not placed correctly in an energy equation | L2-12, L2m62 |
+| E69 | 47.04 J (the common wrong answer) instead of the work against air resistance | L2-13(c), L2m62 |
+| E70 | Assuming a constant force and applying Newton's second law with constant-acceleration equations | L2-14(b), L2m62 |
+| E71 | The initial 3 cm omitted when the kinetic and potential route was used | L2-18(c), L2m63 |
+| E72 | Equal tensions and a normal reaction at P in the force diagram; wrong equations of motion for the circle; mrω² directed along QP or outwards | L2-19, L2m63 |
+| E73 | v² − u² = 2as used when the question required energy, scoring nothing | L2-20(b)(i), L2m63; L2-17(b)(i), L2m63 |
+| E74 | Mixing energy terms from different points; failing to rule out −7; mg − T = ma missing | L2-21, L2m64; L2-22(b)(c), L2m64 |
+| E75 | The kinetic energy assumed to be 10 J, or gravitational energy included | L2-23(c), L2m64 |
+| E76 | The drive force omitted from the diagram, or an arrow labelled v | L2-24(a), L2m64 |
+| E77 | The weight of the sphere ignored; the period found but not the quarter period | L2-25, L2m64 |
+| E78 | F taken as 35g sin40°; the kinetic energy at B taken as 560 J instead of 630 J; the result of an energy equation not interpreted | L2-26(c)(d), L2m65; L2-27(b)(ii), L2m65 |
+| E79 | The gravitational energy omitted, or L − 2 used for GPE | L2-31(b), L2m65 |
+| E80 | The natural length not added to the extension to give the maximum length; assumptions given in the stem repeated | L2-33, L2m66 |
+| E81 | A factor 1/2 omitted from EPE; the elastic energy omitted from the equation | L2-36(a)(b)(iii), L2m66 |
+| E82 | 28.4 N (confusion between force and energy); 14.7 used instead of 29.4 | L2-39, L2m67 |
+| E83 | 700 N divided by 1000 to give 0.7, or 2800 divided to give 2.8; sign errors | L2-40(b), L2m67 |
+
+### 7.2 Warnings printed in the books
+
+- "Use the word *by* when the force does work and the word *against* when work is done against a resisting force such as friction" (O p207, margin).
+- A string "can be in tension but not in compression"; a spring can be both (H8 p176).
+- "Work and energy have the same units" (H5 p93, margin note).
+- Cambridge 5 Work it out 5.1 (p12–13) presents three student solutions and asks which is correct; WE 5.11 points to alternative maximum-speed methods (C5 p12).
+
+---
+
+## 8. The maths being asked, and where print is wrong
+
+### 8.1 Where the exam solutions are recorded
+Every one of the 138 entries was solved from print before the scheme was opened, with each result and each difference recorded in [exam-record.md](exam-record.md). The audit independently re-solved 15 entries (37 parts); every numerical endpoint it could compare agreed, and it found the Record incomplete or mislocated in the places listed in the correction register. The other 123 entries were checked only by my own solution against the scheme. The Q / MS page locators in the Record were regenerated from the text layer of each pack on 22 Dec 2026.
+
+### 8.2 Printed defects, confirmed on the page images
+- **C1 WE 1.15 (p15):** the example prints a 25 kW rating over 5.0 s and then uses 250 000 W; the work is 125 000 J = 125 kJ, not 1250 kJ. The relation (work = power × time) is correct.
+- **C5 WE 5.11(b) (p12):** the printed working has 8.8g in one substitution (the mass is 0.8 kg) and a completed square 0.110 − (x + 0.08)². From the printed quadratic the completed square is v² = 0.11025 − 122.5(x − 0.08)², with the maximum at the equilibrium compression of 8 cm. The printed maximum speed (about 0.33 m s⁻¹) stands.
+- **C5 WE 5.17(b) (p19):** the penultimate force expression omits friction although the printed number subtracts it. For impending motion up the slope use T − 2.1g sin30° − F. The conclusion that the particle starts back up the plane stands (29 N − 6.2 N > 0).
+- **C5 5A Q7 (p5):** the net work 5X − 4X² + 2X³/3 becomes negative after its first positive zero at X = 3 − √1.5, so a vehicle starting from rest cannot reach 25 m s⁻¹. Treat it as a formal root-finding exercise only (Codex image audit).
+- **C-54(b) scheme:** prints 2 × 9.8 sin30° = 9.6; the value is 9.8 N. The conclusion is unchanged (confirmed on the image at 130 dpi).
+- **L2-24 scheme page** (scheme pack p36): holds renderings of one quadratic and no marks or answer; the answer 18.9 m s⁻¹ is from my own solution of 30v² + 1281v − 35 000 = 0.
+- **L2-40 scheme** writes cos 85° for sin 5° (equal) and its first line drops a v from 35v; the next line and the quadratic restore it (Codex ledger).
+- **H8 Ex 8.4 Q9:** the book asks to show the tension is at most 8mg/3. With maximum extension at most 3l and the energy equation mg(l + e) = λe²/2l, the tension is 2mg(1 + l/e), which decreases as e grows, so the bound is a lower limit (8mg/3 at e = 3l). Keep out of student tasks.
+
+### 8.3 Interpretive notes the audit corrected (stated here so they are not repeated)
+- Elastic energy: extension is max(0, current length − natural length) at each stage; a string stores nothing when slack, and its tension is zero. A spring can be compressed and stores energy for compression.
+- Rough surface: friction acts over the path moved, not over the extension. The total travel s from release gives F s = EPE₀ − (remaining EPE); beyond the slack point the distance is s − x₀ (C-3(c): F = 7.5 N, s = 2 m, 1.5 m beyond slack; L2-12(c): F = 1.96 N, s = 1.8 m, 0.5 m beyond slack, v = 6.87 m s⁻¹).
+- Work by tension: positive work is done against the restoring tension by a stretching force; by the string on the body it is negative as the extension grows. The perpendicular case is zero work.
+- Tension does no work on a circular path, but it can do work in other motion (C1 WE 1.12, per the audit).
+- A normal force can redirect motion without doing work, but zero work by the normal reaction does not by itself make the other forces' net work zero.
+- C-9 starts upward at 10 m s⁻¹ and C-42 starts with an initial kinetic energy of 20 J; neither is a rest-to-rest slide.
+
+---
+
+## 9. Limits
+
+- 15 of the 138 entries were independently re-solved by Codex; the other 123 rest on my own solution compared with the scheme.
+- The textbook exercise questions were counted both ways (printed against lookup). They were not all re-solved: the books' answers are not in the chapter files supplied. Hodder and Oxford were checked at targeted points by Codex.
+- Credit codes: 54 current-paper entries carry codes read from the scheme; Legacy 1 carries codes only where I read them in full; Legacy 2 carries allocations only.
+- 10 of the 52 report observations were independently compared by Codex with the report page images. All 24 report pages (Cm40–48, L1m63–70, L2m61–67) were re-read in full for section 7 on 22 Dec 2026.
+- The S-to-step mapping in [s-register.md](s-register.md), the step tags in section 6 and the families in section 5 are my classifications; they were not independently recounted.
+- Page locators in the Record come from the text layer; where a page image was not viewed, a locator is a page where the question number prints, not a verified end of the question.
