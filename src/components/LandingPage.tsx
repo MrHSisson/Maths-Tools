@@ -441,6 +441,8 @@ export default function LandingPage(): JSX.Element {
           if (q && visibleTools.length === 0) return null;
           // Within the Classroom tab, a strand with nothing to show (Workshop outside Developing-tools mode) is left out rather than saying "Coming soon".
           if (category.subject === 'Classroom' && visibleTools.length === 0) return null;
+          // The Workshop pages are development spaces, reached from the Project dashboard (Workbench), never listed beside the classroom tools.
+          if (category.name === 'Workshop') return null;
 
           return (
             <section key={category.name} className="mb-10 sm:mb-12">

@@ -2,7 +2,7 @@ import { ReferenceSearch, ChapterReferences } from "../knowledge/ALevelReference
 import { course, chaptersFor } from "../tools/ALevel/course";
 import { FurtherMathsProgress, layerLabels, topicLayers } from "./FurtherMathsProgress";
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowLeft, BookOpen, ArrowRight, Check, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Search, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, X } from "lucide-react";
+import { ArrowLeft, BookOpen, ArrowRight, Check, ChevronDown, ChevronRight, Home, LayoutGrid, ListChecks, Map as MapIcon, Maximize2, Presentation, Search, Sparkles, Minimize2, MoreHorizontal, Pin, Plus, Wrench, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { structureSections, cardDotRows, chapterDeliverableIds, hubTitles, knowledgeParts, playbookParents, studioRows, chapterMatrix, matrixHubs, regularHubs, furtherHubs, READ_COLUMNS, isPlaybookNode, playbookNodeId, routesById, contextualTools, treeForRoot, type VisiblePlanTree } from "./catalogue";
 import { branchClassifications, deletePlanTask, descendants, makeNode, type BranchClassification, type PlanNode, type ProjectPlan, type TaskList } from "../../api/_projectPlan";
@@ -1289,6 +1289,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
           className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold ${activeView === view ? "bg-slate-100 text-teal-900" : "text-slate-600 hover:bg-slate-50"}`}>
           <Icon size={18} aria-hidden />{label}
         </button>)}
+        <a href="/workbench" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-slate-600 hover:bg-slate-50"><Wrench size={18} aria-hidden />Workbench</a>
         {tool && hereId && <button type="button" className="mt-auto flex min-h-11 items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-teal-800 hover:bg-teal-50"
           onClick={() => { setKnowledge(null); setFsView("site"); setTree("site"); select(hereId); }}>{hereId === tool.id ? "This tool" : "This sub-tool"}</button>}
       </nav>
