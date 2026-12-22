@@ -127,7 +127,7 @@ export default function KnowledgeReader({ topic }: { topic?: string }) {
   const content = active ? <RecordPage key={search} search={search} hash={hash} openSection={embedded ? setRecord : undefined} /> : <SignIn />;
   if (embedded) return <section aria-label="Knowledge Base" className="kb kb-panel">{content}</section>;
   return <main className="kb">
-    <header><a href="/">Maths Tools</a><ChevronRight size={14} />Knowledge Base <a href="/?plan">Project plan</a></header>
+    <header><a href="/">Maths Tools</a><ChevronRight size={14} />Knowledge Base <a href="/?plan">Project dashboard</a></header>
     {content}
   </main>;
 }

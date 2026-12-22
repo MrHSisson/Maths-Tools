@@ -179,7 +179,7 @@ export const MenuDropdown = ({
           className="w-full flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
         >
           <GitFork size={16} className="text-gray-400 flex-shrink-0" />
-          Project plan
+          Project dashboard
         </button>}
         {!isPhone && <button
           onClick={() => { onOpenInfo(); onClose(); }}

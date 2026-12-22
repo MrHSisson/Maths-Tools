@@ -485,7 +485,7 @@ function ProjectMap({ plan, index, select, save, expandedIds, toggle, tree }: {
   plan: ProjectPlan; index: PlanIndex; select: (id: string) => void; save: Save;
   expandedIds: ReadonlySet<string>; toggle: (id: string) => void; tree: VisiblePlanTree;
 }) {
-  const roots = (index.children.get(null) ?? []).filter(node => node.kind === "branch" && treeForRoot(node) === tree);
+  const roots = (index.children.get(null) ?? []).filter(node => node.kind === "branch" && node.id !== INBOX_ID && treeForRoot(node) === tree);
   const heading = treeLabels[tree];
   const visible = plan.nodes.filter(node => node.kind === "branch" && !index.deckItems.has(node.id));
   const pinned = visible.filter(node => node.pinned);
@@ -563,6 +563,34 @@ function AddTaskToCard({ plan, index, save }: { plan: ProjectPlan; index: PlanIn
   </div>;
 }
 
+const INBOX_ID = "inbox";
+
+/** Quick capture: type a line and move on, with no card to pick. Items sit on a hidden Inbox card until Harry asks for them to be sorted onto real cards. */
+function QuickCapture({ plan, index, save }: { plan: ProjectPlan; index: PlanIndex; save: Save }) {
+  const [text, setText] = useState("");
+  const items = (index.children.get(INBOX_ID) ?? []).filter(node => node.kind === "task");
+  async function add(event: FormEvent) {
+    event.preventDefault();
+    const title = text.trim();
+    if (!title) return;
+    const base = plan.nodes.some(node => node.id === INBOX_ID) ? plan
+      : { ...plan, nodes: [...plan.nodes, { ...makeNode(INBOX_ID, null, "Inbox", "branch", "Quick to-dos, not yet filed on a card."), tree: "developments" as const }] };
+    const id = `task:inbox-${Date.now().toString(36)}`;
+    const task: PlanNode = { ...makeNode(id, INBOX_ID, title, "task"), list: "progression" };
+    if (await save({ ...base, nodes: [...base.nodes, task] })) setText("");
+  }
+  return <div className="space-y-1" aria-label="Quick to-dos">
+    <form className="flex gap-2" onSubmit={add}>
+      <input className={`${input} min-w-0 flex-1`} aria-label="Quick to-do" placeholder="Jot a to-do (no card needed)" value={text} onChange={event => setText(event.target.value)} />
+      <button type="submit" className={control} disabled={!text.trim()}>Add</button>
+    </form>
+    {items.length > 0 && <>
+      <p className="text-xs text-slate-600">Unsorted ({items.filter(task => !task.done).length} open). Ask Claude to file these on the right cards.</p>
+      <Checklist children={items} plan={plan} save={save} index={index} />
+    </>}
+  </div>;
+}
+
 type TaskFilter = "all" | "fix" | "progression";
 const taskFilters: { key: TaskFilter; label: string }[] = [
   { key: "all", label: "All" }, { key: "fix", label: "Fixes" }, { key: "progression", label: "Progressions" },
@@ -581,7 +609,7 @@ function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIn
   };
   const passes = (node: PlanNode) => filter === "all" || listOf(node) === filter;
   const own = (id: string) => cardTasks(index, id).filter(task => matches(task) && passes(task));
-  const siteRoots = (index.children.get(null) ?? []).filter(node => node.kind === "branch" && treeForRoot(node) === "site");
+  const siteRoots = (index.children.get(null) ?? []).filter(node => node.kind === "branch" && node.id !== INBOX_ID && treeForRoot(node) === "site");
   const playbookCards = (index.children.get(null) ?? []).filter(node => node.kind === "branch" && isPlaybookNode(node));
   const partOf = (node: PlanNode) => playbookParents[node.id.replace(/^playbook:/, "")];
   const playbookRoots = playbookCards.filter(node => !partOf(node));
@@ -621,6 +649,7 @@ function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIn
       <h3 className="text-sm font-semibold">To-Do's</h3>
       <AddTaskToCard plan={plan} index={index} save={save} />
     </div>
+    <QuickCapture plan={plan} index={index} save={save} />
     <div className="flex rounded-lg bg-slate-100 p-0.5" role="group" aria-label="Scope">
       {(["tasks", "playbooks"] as const).map(item => <button key={item} type="button" className={`min-h-9 flex-1 rounded-md px-3 text-sm ${scope === item ? "bg-white font-semibold text-slate-900 shadow-card" : "text-slate-600 hover:text-slate-900"}`}
         aria-pressed={scope === item} onClick={() => setScope(item)}>{item === "tasks" ? "Tasks" : "Playbooks"}</button>)}
@@ -1056,8 +1085,8 @@ function PanelDivider({ width, min, max, onResize }: {
   width: number; min: number; max: number; onResize: (width: number) => void;
 }) {
   const drag = useRef<{ id: number; offset: number }>();
-  return <div role="separator" tabIndex={0} title="Drag to resize the Project Plan"
-    aria-label="Resize Project Plan" aria-orientation="vertical" aria-controls="project-plan-panel"
+  return <div role="separator" tabIndex={0} title="Drag to resize the Project dashboard"
+    aria-label="Resize Project dashboard" aria-orientation="vertical" aria-controls="project-plan-panel"
     aria-valuemin={min} aria-valuemax={max} aria-valuenow={width} aria-valuetext={`${width} pixels`}
     className="absolute inset-y-0 left-full z-20 w-3 touch-none cursor-col-resize select-none outline-none after:absolute after:inset-y-0 after:left-0 after:w-px after:bg-slate-400 hover:after:bg-slate-600 focus-visible:after:bg-teal-700"
     onPointerDown={event => {
@@ -1141,7 +1170,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
   const [trackerOpened, setTrackerOpened] = useState(false);
   const returnView = useRef<string | null>(null);
   const backTo = returnView.current;
-  const backLabel = backTo === "all-tasks" ? "To-Do's" : backTo ? index.byId.get(backTo)?.title ?? "Project plan" : tree === "developments" ? "Playbooks" : "Project plan";
+  const backLabel = backTo === "all-tasks" ? "To-Do's" : backTo ? index.byId.get(backTo)?.title ?? "Project dashboard" : tree === "developments" ? "Playbooks" : "Project dashboard";
   const referenceFrom = useRef<string | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const positions = useRef(new Map<string, number>());
@@ -1251,7 +1280,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
   const openCard = (id: string) => { setFsView("site"); setTree("site"); select(id); };
   const activeView = reading ? "knowledge" : fsView;
   const fullNav = (
-      <nav aria-label="Project plan sections" className="flex w-48 shrink-0 flex-col gap-1 border-r border-slate-200 bg-white p-3">
+      <nav aria-label="Project dashboard sections" className="flex w-48 shrink-0 flex-col gap-1 border-r border-slate-200 bg-white p-3">
         {fsNav.map(({ view, label, Icon }) => <button key={view} type="button" aria-current={activeView === view ? "page" : undefined} onClick={() => {
           if (view === "knowledge") { setKnowledge({}); return; }
           setKnowledge(null);
@@ -1299,22 +1328,22 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
   );
 
   return <div className="print:hidden">
-    {open && <aside id="project-plan-panel" aria-label="Project plan"
+    {open && <aside id="project-plan-panel" aria-label="Project dashboard"
       className={`fixed inset-y-0 left-0 z-[2010] flex w-full flex-col ${panelWidth || fullscreen ? "" : "bg-slate-50 shadow-lift"}`}
       style={panelWidth ? { width: panelWidth, backgroundColor: PAGE_BG } : fullscreen ? { backgroundColor: PAGE_BG } : undefined}>
       <header className="border-b border-slate-200 bg-white px-3 sm:px-4">
         <div className="flex items-center gap-1 pt-1">
-          <h2 className="mr-auto text-lg font-semibold">Project plan</h2>
+          <h2 className="mr-auto text-lg font-semibold">Project dashboard</h2>
           {pathname !== "/" && <Link to="/" className={iconButton} aria-label="Site home"><Home size={17} /></Link>}
           {canDock && <button type="button" className={iconButton}
-            aria-label={fullscreen ? "Return to side panel" : "Expand Project Plan to full screen"}
+            aria-label={fullscreen ? "Return to side panel" : "Expand Project dashboard to full screen"}
             title={fullscreen ? "Return to side panel" : "Full screen"}
             onClick={() => setFullscreen(!fullscreen)}>{fullscreen ? <Minimize2 size={17} /> : <Maximize2 size={17} />}</button>}
           <button ref={closeButton} className={iconButton} aria-label="Close project plan" onClick={() => {
             setOpen(false);
               }}><X size={19} /></button>
         </div>
-        {!fullscreen && <nav aria-label="Project plan views" className={`-mx-2 flex flex-wrap items-center justify-between [container-type:inline-size] [&>button]:px-1 [&>button]:text-xs [@container(min-width:430px)]:[&>button]:text-sm ${hereId ? "[@container(max-width:459px)]:[&>button]:flex-1 [@container(max-width:459px)]:[&>button]:basis-[27%]" : "[@container(max-width:339px)]:[&>button]:flex-1 [@container(max-width:339px)]:[&>button]:basis-[30%]"}`}>
+        {!fullscreen && <nav aria-label="Project dashboard views" className={`-mx-2 flex flex-wrap items-center justify-between [container-type:inline-size] [&>button]:px-1 [&>button]:text-xs [@container(min-width:430px)]:[&>button]:text-sm ${hereId ? "[@container(max-width:459px)]:[&>button]:flex-1 [@container(max-width:459px)]:[&>button]:basis-[27%]" : "[@container(max-width:339px)]:[&>button]:flex-1 [@container(max-width:339px)]:[&>button]:basis-[30%]"}`}>
           <button className={viewControl} aria-pressed={!reading && !selectedId && tree === "site"} onClick={() => { setKnowledge(null); selectTree("site"); }}>Structure</button>
           <button className={viewControl} aria-pressed={!reading && selectedId === "all-tasks"} onClick={() => { setKnowledge(null); select("all-tasks"); }}>To-Do's</button>
           <button className={viewControl} aria-pressed={!reading && !selectedId && tree === "developments"} onClick={() => { setKnowledge(null); selectTree("developments"); }}>Playbooks</button>
