@@ -409,7 +409,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
         </div>
       </main>
 
-      {projected && <ProjectCard actions={<>{!working && workingBtn}{answerBtn}</>} label={tool.label} wide={!!qs?.studio?.wide?.(problem)} prompt={problem.prompt} onClose={() => setProjected(false)}
+      {projected && <ProjectCard actions={<>{!working && <span onClickCapture={() => setProjected(false)} className="contents">{workingBtn}</span>}{answerBtn && <span onClickCapture={() => setProjected(false)} className="contents">{answerBtn}</span>}</>} label={tool.label} wide={!!qs?.studio?.wide?.(problem)} prompt={problem.prompt} onClose={() => setProjected(false)}
         figure={showFigure ? (qs?.studio ? qs.studio.figure?.(problem, true) : stageFig && qs?.figure ? qs.figure(problem) : canvasFigure) : undefined} extra={studioExtra} />}
 
       {sheet}

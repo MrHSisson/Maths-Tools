@@ -32,7 +32,6 @@ import { DepthMode } from "./components/DepthMode";
 import { depthOnTool, type DepthItem, type DepthOptionInfo } from "./depth";
 import { useQuestionKeeper } from "./questionKeeper";
 import { useRecentQuestions, questionFingerprint } from "./recentQuestions";
-import { FitBox } from "./components/FitBox";
 import { PinButton } from "./components/PinButton";
 import { useLayoutMode, usePhoneDevice } from "./layoutMode";
 import { LessonsPage } from "./components/LessonsPage";
@@ -1061,9 +1060,8 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
                     {showLevelToggle && <button onClick={toggleDiffMode} disabled={availableLevels.length < 2} aria-pressed={diffToggle} className={`h-10 rounded-full px-4 text-sm font-semibold ring-1 transition-colors disabled:opacity-40 ${diffToggle ? "bg-indigo-600 text-white ring-indigo-600" : "bg-white text-slate-700 ring-slate-300 hover:bg-slate-50"}`}>Differentiated</button>}
                     <div className="ml-auto">{screen("Worksheet settings", <WorksheetControls {...wsControlProps} part="settings" />)}</div>
                   </div>
-                  <div className="flex flex-col" style={{ height: "max(420px, calc(100dvh - 19.5rem))" }}>
-                    <FitBox anchor="top"><div ref={worksheetWrapRef}>{renderWorksheet()}</div></FitBox>
-                  </div>
+                  {/* the sheet keeps its text size and the page scrolls (it is never shrunk to fit one screen: twenty questions would become unreadable); "fullscreen" is the one-screen view */}
+                  <div ref={worksheetWrapRef}>{renderWorksheet()}</div>
                 </>
           )}
           {mode === "depth" && lessonDepthItem && lessonControls?.active && (

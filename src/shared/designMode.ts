@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { useLayoutMode } from "./layoutMode";
 
 /**
  * "Design": the new look (the ToolShell restyle, the quiet page chrome) or the Classic one it replaces.
@@ -23,4 +24,9 @@ const subscribe = (cb: () => void): (() => void) => {
   window.addEventListener("storage", cb);
   return () => { window.removeEventListener(EVT, cb); window.removeEventListener("storage", cb); };
 };
-export const useDesign = (): Design => useSyncExternalStore(subscribe, getDesign, () => DEFAULT_DESIGN);
+const useStoredDesign = (): Design => useSyncExternalStore(subscribe, getDesign, () => DEFAULT_DESIGN);
+/** The design in force: the device's choice on a laptop. A phone (or a tablet held upright) is always New: the Studio design is the phone layout, and Classic is a laptop alternative. */
+export const useDesign = (): Design => {
+  const stored = useStoredDesign();
+  return useLayoutMode().phone ? "new" : stored;
+};
