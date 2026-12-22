@@ -20,14 +20,14 @@ The books differ in order (catalogues §1). This is the order that all five sour
 
 ### Stage 1. Work done by a constant force
 - A force does work when its point of application moves; the work is force × distance in the direction of the force, in joules (H5 p92; O p206; FM1).
-- A force at an angle: only the component along the motion counts, F cosθ (C5 section 3, p15; O pp206–207 Example 1(c), the only part of that example in the "Full A Level" panel; FM2). Perpendicular forces do no work (O p207).
+- A force at an angle: only the component along the motion counts, F cosθ (C5 section 3, p15; O p206, where the angled-force paragraph, its key point and Example 1(c) are flagged "Full A Level"; FM2). Perpendicular forces do no work (O p207).
 - "By" and "against" (O p207): the book says to use "by" when the force does work and "against" when work is done against a resisting force such as friction; the work by the dragging force T over distance x is T × x and the work against friction F is F × x. The weight and the normal reaction do no work because they act at right angles to the motion.
 - Exam: one-mark items (F1, e.g. C-19), a direct work calculation (F16: L1-25, L2-1), and as the opening of a chain with friction on a rough surface where the pull changes the reaction (F4: C-18, C-25, C-39).
 - Where students go wrong: using F s or F s sinθ (E54, L1-25); the wrong normal reaction when the pull has a vertical component (E22, E29); dividing work by a time that was only a distractor (E23); reading "30° to the vertical" as 30° to the horizontal (E59).
 
 ### Stage 2. Work done by a variable force
 - W = ∫F dx between limits; the signed area under a force–distance graph (C5 p3; O p206; FM3).
-- Cambridge 5 starts here (catalogues §1). Oxford writes the variable-force integral next to the constant-force result in Example 1(b) on printed pp206–207, outside the "Full A Level" panel.
+- Cambridge 5 starts here (catalogues §1). Oxford writes the variable-force integral next to the constant-force result in the key point and in Example 1(b) on printed p206, which are not flagged "Full A Level".
 - Exam: one-mark integrals and graph areas (F1: C-5, C-13, C-34, C-40) and longer items where the work feeds an energy equation (F5: C-24, C-31).
 - Where students go wrong: multiplying the force by x rather than integrating (E28); the wrong option chosen in a one-mark integral (E17); forgetting the triangle in a graph area (E30).
 
