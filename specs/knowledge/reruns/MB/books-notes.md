@@ -13,7 +13,7 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 | Hodder ch. 6 "Impulse and momentum" | H6a.pdf (17), H6b.pdf (17), H6c.pdf (1) | 35 of 35 (printed p120–154) | none |
 | Oxford ch. 8 "Momentum" | O.pdf (25) | 25 of 25 (printed p235–250 and 252–260) | **printed p251 is not in the file** |
 
-**Oxford p251 (confirmed missing).** PDF page 16 is printed p250 and ends with Example 4; PDF page 17 is printed p252 and opens Exercise 8.3B. What p251 holds is unknown (possibly the end of Example 4's section or further teaching); nothing here rests on it.
+**Oxford p251 (confirmed missing).** PDF page 16 is printed p250 and ends with Example 4; PDF page 17 is printed p252 and opens Exercise 8.3B. What p251 holds is unknown (Example 4 is complete on p250 and Exercise 8.3B opens on p252); nothing here rests on it.
 
 The whole set is 115 pages. Some pages were first viewed at low resolution; tables, figures and suspected misprints used below were re-rendered larger where the reading depended on them.
 
@@ -192,7 +192,7 @@ Before / during / after ball diagrams with impulse arrow; collision strips with 
 | O-3 | 8.2 Example 4, p246 | no further collisions for 0 < e < 4/11 | 0 ≤ e ≤ 4/11 | e = 0 and 4/11 also give none (J) |
 | O-4 | 8.3 Example 4 diagram, p250 | vertical component labelled 4i | 4j | diagram error |
 | O-5 | 8.3A Q6, p250 | force given in N s | N | unit error |
-| O-6 | 8.2B Q1, p246 | g = 9.8 m s⁻¹ | m s⁻² | unit error |
+| O-6 | 8.2B Q1, p246; Q13, p247 | g = 9.8 (Q13: g = 10) m s⁻¹ | m s⁻² | unit error |
 | O-7 | 8.3B Q19, p253 | impulse written x(cos θ i + x sin θ j), velocity v(cos φ i + v sin φ j); show tan φ = ((m+M)/M) tan θ | x(cos θ i + sin θ j), v(…); tan φ = ((m+M)/m) tan θ | the "show that" is false as printed |
 | O-8 | 8.3B Q17 and Q18, p253 | line of centres (Q17) and senses of motion (Q18) not fixed | state the line of centres and senses | two readings; Q18's impulse differs between them (J) |
 | O-9 | assessment Q15(c), p259 | A must be hit or passed by B before the string can tighten again, with no e for A–B | give e for A–B or change the data | incomplete; final speeds still follow from momentum (J) |

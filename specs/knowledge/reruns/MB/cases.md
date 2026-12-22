@@ -60,7 +60,7 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 | H6 6.1-3(i–v) | H6 p123–125 | 1.5 kg stone dropped, g = 10; t = 2 | force; s; v; Fs and why it equals KE; Ft and why it equals momentum | 15 N; 20 m; 20 m/s; 300 J = KE gain; 30 N s = momentum gain | free fall, no air resistance | contrasts work–energy with impulse–momentum |
 | H6 6.1-4(i–iii) | H6 p123–125 | 200 g at 5 m/s, 20 N for 0.1 s along motion | final speed by impulse, by Newton 2; compare | 15 m/s both ways; Newton 2 route needs constant force | constant F | two methods |
 | H6 6.1-5(i–iv) | H6 p123–125 | 0.06 kg thrown straight up at 20 m/s, g = 10 | initial momentum; time to top; momentum at top; impulse from throw to top | 1.2 N s up; 2 s; 0; 1.2 N s downwards | gravity only | gravity impulse mg t |
-| O 8.3A-1a,b | O p249–250 | mass m hits floor at u, rebounds at v: (2,12,8), (6,25,10) | impulse | 40 N s; 210 N s upward | vertical | reversal |
+| O 8.3A-1a,b | O p249–250 | mass m hits floor at u, rebounds at v: (2,12,−8), (6,25,−10) | impulse | 40 N s; 210 N s upward | vertical | reversal |
 | O 8.3A-3a | O p249–250 | 50 g ball at rest, impulse 48 N s | speed | 960 m/s | — | value unrealistic for a ball |
 | O 8.3A-3b | O p249–250 | 0.15 kg ball at 8 m/s, impulse 36 N s back | speed | 232 m/s | — | value unrealistic |
 | O 8.3-Eg1 | O p248 | 0.2 kg ball, −8 to +12 m/s | impulse on ball and on bat | 4 N s; 4 N s opposite | — | Newton 3 pair |

@@ -141,7 +141,7 @@ Scheme pages (L2m): L2-1 pp2–3; 2 pp3–4; 3 p5; 4 pp6–7; 5 p7; 6 pp8–9; 7
 | L2-3 | (a) | 4 | A 0.1 kg (8, 12), B 0.2 kg V before; after (−2, 6), (6, 0) → V | V = (1, −3) | Particles | Unknown initial velocity in 2D | M1A1; A1F; A1F (intermediate vector printed wrong, see Defects) | Many accurate |
 | L2-3 | (b)(i) | 2 | Collision at O, constant velocities after → positions at 2 s | A (−4, 12), B (12, 0) | — | Kinematics after impact | B1B1 | Successful; some used wrong velocities (comment covers (b)) |
 | L2-3 | (b)(ii) | 3 | Distance apart at 2 s | 20 m | — | — | M1 subtract; M1A1F | (as above) |
-| L2-4 | (a)(i) | 7 | P (2m) and Q (m) head-on, both speed u; after, Q moves the same way as P; e → show P's speed u(1 − 2e)/3, find Q's | P u(1 − 2e)/3, Q u(1 + 4e)/3 | — | Head-on symbolic impact | M1A1 momentum; M1A1 restitution; M1; A1; B1ft v_Q | Some took Q's initial momentum positive (3mu); some omitted Q's speed |
+| L2-4 | (a)(i) | 7 | P (2m) and Q (m) head-on, both speed u; after, Q moves the same way as P; e → show P's speed u(1 − 2e)/3, find Q's | P u(1 − 2e)/3, Q u(1 + 4e)/3 | — | Head-on symbolic impact | M1A1 momentum; M1A1 restitution; M1; A1; B1ft v_Q | Some took Q's initial momentum positive (3mu); some omitted Q's speed; some did not find Q; algebra slips |
 | L2-4 | (a)(ii) | 2 | Deduce e < 1/2 | P still moving forward ⇒ 1 − 2e > 0 | Reads "same direction" as both moving forward after (J) | Inequality from direction | M1 > 0 or = 0; A1 must be convincing about "<" | Poorly attempted |
 | L2-4 | (b)(i) | 3 | Impulse on P is I → show I = (4mu/3)(1 + e) | 2m(u − P speed) = 4mu(1 + e)/3 | — | Impulse as show-that | M1 mv − mu; A1 (uses Q's change); A1 AG | Last mark often lost for unexplained sign (P rather than Q considered) |
 | L2-4 | (b)(ii) | 2 | Show 4mu/3 ≤ I < 2mu | 0 ≤ e < 1/2 substituted | Needs (a)(ii) | Bounds from range of e | M1; A1 AG | Puzzled many |
@@ -169,8 +169,8 @@ Scheme pages (L2m): L2-1 pp2–3; 2 pp3–4; 3 p5; 4 pp6–7; 5 p7; 6 pp8–9; 7
 |---|---|---|---|---|---|---|---|---|
 | L2-11 | (a) | 3 | A 3m at v and B m at 2, same direction, coalesce at 1.5 → v | v = 4/3 (B catches A; J) | Direct | Unknown initial speed in coalescence | M1A1; A1 | Careless sign errors |
 | L2-11 | (b) | 3 | Rough surface after: C stops in 3 m → retardation | 0.375 m s⁻² | Constant retardation | Impact then constant deceleration | M1A1; A1 magnitude | More discriminating; sign errors |
-| L2-12 | — | 4 | 2m at 2, m at 6 head-on; after, apart at 3V and V → V | V = 0.4 | A reverses, B reverses | Both reverse, ratio of speeds | M1A1A1; A1F (ft one or two errors) | Not easy: direction and sign errors; some gave m a value |
-| L2-13 | (a) | 7 | Car 1200 kg at 43.2 km/h hits 1500 kg at rest, e = 1/4 → show B 24 km/h, find A | B 24 km/h, A 13.2 km/h | Particles; consistent units | km/h retained | M1A1; M1A1 (M0 if e on wrong side); M1; A1; B1f.t. | Usually set up well; using the given answer to find A penalised |
+| L2-12 | — | 4 | 2m at 2, m at 6 head-on; after, apart at 3V and V → V | V = 0.4 | A reverses, B reverses | Both reverse, ratio of speeds | M1A1A1; A1F (ft one or two errors) | Not easy: direction and sign errors; some gave m a value; some poor algebra |
+| L2-13 | (a) | 7 | Car 1200 kg at 43.2 km/h hits 1500 kg at rest, e = 1/4 → show B 24 km/h, find A | B 24 km/h, A 13.2 km/h | Particles; consistent units | km/h retained | M1A1; M1A1 (M0 if e on wrong side); M1; A1; B1f.t. | Usually set up well; using the given answer to find A penalised; numerical slips |
 | L2-13 | (b) | 3 | Show impulse of A on B is 10 000 N s | 1500 × 24/3.6 = 10000 | Convert to m/s | Unit conversion needed | B1 conversion; M1; A1 AG | Unit unfamiliarity; using B on A needs "equal and opposite" stated |
 | L2-13 | (c)(i) | 2 | Force rises uniformly to a maximum then falls uniformly: sketch | Triangle | Modelled | Sketch a piecewise-linear force | B(2,1,0) | A few thought it had to be curved |
 | L2-13 | (c)(ii) | 3 | Contact 0.01 s → maximum F | ½(0.01)F = 10000 ⇒ 2×10⁶ N | — | Peak force from area | M1A1; A1f.t. | A test of triangle area |
@@ -187,7 +187,7 @@ Scheme pages (L2m): L2-1 pp2–3; 2 pp3–4; 3 p5; 4 pp6–7; 5 p7; 6 pp8–9; 7
 | L2-17 | (b) | 4 | Number of arrows for block speed 7u | n = 10 (63n = 7(80 + n)) | Arrows all same direction | Unknown number of bodies | M1A1; M1; A1 (needs unknown on both sides) | Unknown on one side only; some found it by trying 1, 2, … 10 |
 | L2-18 | (a) | 3 | P m and Q 4m joined by slack string; Q set moving at 2u → speed once taut | 8u/5 | Light inextensible string | String jerk | M1 A1; A1 | Majority successful |
 | L2-18 | (b) | 2 | Impulse in string | 8mu/5 | — | — | M1 (particle P); A1 | (as above) |
-| L2-19 | (a) | 3 | 3 kg and 2 kg head-on at 5; coalesce → speed | 1 | — | Head-on coalescence | M1; A1; A1 | Main error: omitted negative velocity |
+| L2-19 | (a) | 3 | 3 kg and 2 kg head-on at 5; coalesce → speed | 1 | — | Head-on coalescence | M1; A1; A1 | Main error: omitted negative velocity; a few arithmetic or algebra errors |
 | L2-19 | (b) | 4 | A reduced to 0.5, same direction → speed of B | 1.75 | B reverses (needed to be ahead of A) | One final speed given | M1; A1; m1; A1 | (same comment) |
 | L2-20 | (a) | 6 | P 6m at 3u, Q 2m at u opposite, e = 1/4 → show P's speed 7u/4 | P 7u/4, direction unchanged | — | Numerical e, symbolic speeds | M1 A1; M1A1; M1; A1 | Sign errors; few drew before/after diagrams |
 | L2-20 | (b) | 2 | Speed of Q | 11u/4 (restitution and momentum both check) | — | — | M1 V = u + 7u/4; A1 | (same comment) |
@@ -202,7 +202,7 @@ Scheme pages (L2m): L2-1 pp2–3; 2 pp3–4; 3 p5; 4 pp6–7; 5 p7; 6 pp8–9; 7
 | L2-21 | (b) | 3 | Impulse on sphere | m(3u sin 60 + 2u sin θ) = 3.92mu, normal to wall, away from it | — | Impulse from oblique speeds | M1; M1 needs "+"; A1 | Errors from subtracting perpendicular momenta |
 | L2-22 | (a) | 3 | Force 3t² + 7e^(−t), 0 to 5 s → impulse | 132 − 7e^(−5) ≈ 132 N s | — | Exponential force | M1; A1; A1 (integrand printed with e^(−1), see Defects) | Many did not use ∫F dt; sign slip in the constant |
 | L2-22 | (b) | 2 | 4 kg at 6 at t = 0 → velocity at 5 | 39 − (7/4)e^(−5) = 38.99 | Force along the motion | Non-zero initial velocity | M1; A1 (38.988 accepted) | Answered well |
-| L2-23 | (a) | 3 | 0.1 kg at 5 and 0.4 kg at 3 coalesce → velocity | 3.4 | Same direction | Coalescence | M1 A1; A1 | Very well done |
+| L2-23 | (a) | 3 | 0.1 kg at 5 and 0.4 kg at 3 coalesce → velocity | 3.4 | Same direction | Coalescence | M1 A1; A1 | Very well done; a very small number did not know the method; a few arithmetic errors |
 | L2-23 | (b) | 4 | Not coalescing; B to 3.5 → A | 3 | Implied e = 0.25 | One final speed given | M1 A1; m1 A1 | (same) |
 | L2-24 | (a) | 4 | 40 g squash ball at 12 into wall, back at 8 → impulse | 0.8 N s, away from wall | Direct | Grams; reversal | B1 kg; M1; B1 signs; A1; "−0.8 B2 M1" | Grams converted well; some used 12 − 8 |
 | L2-24 | (b) | 2 | Contact 0.05 s → average force | 16 N | — | Average force | M1; A1ft | Usually correct |
@@ -227,7 +227,7 @@ Scheme pages (L2m): L2-1 pp2–3; 2 pp3–4; 3 p5; 4 pp6–7; 5 p7; 6 pp8–9; 7
 
 | Entry | Part | Marks | Given → asked | Answer (solved first) | Conditions | Differs | Scheme (as printed) | Report |
 |---|---|---|---|---|---|---|---|---|
-| L2-31 | (a) | 2 | Child 25 kg in trolley 13 kg at rest catches 2 kg ball at 5 → speed | 0.25 | No resistance | Catch = coalescence | M1; A1 | Very well done; total-mass errors |
+| L2-31 | (a) | 2 | Child 25 kg in trolley 13 kg at rest catches 2 kg ball at 5 → speed | 0.25 | No resistance | Catch = coalescence | M1; A1 | Very well done; total-mass errors; a very few used weight for mass |
 | L2-31 | (b) | 3 | Ball placed in trolley; second 2 kg at 6 caught → speed | 22/42 = 11/21 = 0.524 | Same direction | Successive catches | M1; A1; A1 | (same) |
 | L2-32 | (a) | 2 | A 3 kg at 3 and B 2 kg at 2 join → show 2.6 | 13/5 | — | Chain of coalescences | M1; A1 | Almost all correct |
 | L2-32 | (b) | 3 | Then meets C 5 kg at 1 opposite → velocity | 0.8 in A's direction | — | Opposite directions | M1; A1 (one code short of 3, see Defects) | Omitted negative for C |
