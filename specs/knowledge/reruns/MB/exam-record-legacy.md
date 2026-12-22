@@ -119,3 +119,230 @@ Scheme pages (L1m): L1-1 p2; 2 pp2–3; 3 p3; 4 pp4–5; 5 p5; 6 pp5–6; 7 p6; 
 | L1-40 | (b) | 3 | V | V = 0.2 | — | — | M1; A1; A1 | (same comment) |
 
 L1 agreement: all my answers agree with the scheme values. Disagreements are about wording or codes only (Defects).
+
+## L2: Legacy Spec 2
+
+Question pages: p1 = L2-1, 2(a),(b); p2 = L2-2(c),(d), 3, 4(a)(i); p3 = L2-4(a)(ii), (b), 5, 6 (stem); p4 = L2-6; p5 = L2-7, 8(a); p6 = L2-8(b)–(d), 9(a)(i); p7 = L2-9(a)(ii), (b), 10, 11; p8 = L2-12, 13, 14(a); p9 = L2-14(b),(c), 15, 16; p10 = L2-17..19, 20(a); p11 = L2-20(b), 21, 22; p12 = L2-23..26; p13 = L2-27, 28(a),(b); p14 = L2-28(c), 29; p15 = L2-30, 31, 32(a); p16 = L2-32(b),(c), 33, 34; p17 = L2-35, 36(a); p18 = L2-36(b), 37.
+
+Scheme pages (L2m): L2-1 pp2–3; 2 pp3–4; 3 p5; 4 pp6–7; 5 p7; 6 pp8–9; 7 p9; 8 pp10–12; 9 pp12–13; 10 pp13–14; 11 p14; 12 p15; 13 pp15–17; 14 pp17–19; 15 p20; 16 p21; 17 pp21–22; 18 p22; 19 p23; 20 pp23–24; 21 pp24–25; 22 p26; 23 pp26–27; 24 p27; 25 p28; 26 p29; 27 pp29–30; 28 pp30–31; 29 pp32–33; 30 p33; 31 p34; 32 pp34–35; 33 pp35–36; 34 pp36–37; 35 pp38–39; 36 pp40–41; 37 p42. Reports: p43 = 1–6; p44 = 7–12; p45 = 13–20; p46 = 21–30; p47 = 31–37. Every L2 entry has a report comment.
+
+### L2-1 to L2-10
+
+| Entry | Part | Marks | Given → asked | Answer (solved first) | Conditions | Differs | Scheme (as printed) | Report |
+|---|---|---|---|---|---|---|---|---|
+| L2-1 | (a) | 5 | A (4m, u) hits B (2m, rest), e; C beyond → velocities | A u(2 − e)/3, B 2u(1 + e)/3 | Smooth, equal radii, collinear | Symbolic direct impact | M1; M1A1; m1; A1F | Many correct; some restitution sign errors |
+| L2-1 | (b) | 3 | Impulse on B is 12mu/5 → show e = 4/5 | 4mu(1 + e)/3 = 12mu/5 ⇒ e = 4/5 | — | e from a given impulse | M1A1F; A1 AG | Most used sphere B efficiently |
+| L2-1 | (c) | 4 | B (now 1.2u) hits C (m, rest), e = 4/5 → velocity of B | 12u/25 (C 36u/25) | — | Second collision in a chain | M1; M1; m1; A1F | Long algebra led to mistakes |
+| L2-1 | (d) | 2 | Will A and B collide again? Reason | No: A at 2u/5 < B at 12u/25, same direction | — | Compare speeds after two impacts | M1 A's velocity; E1F "will not collide" | No marks without substituting e = 4/5 for A's velocity |
+| L2-2 | (a) | 2 | Ball falls vertically at u onto smooth plane at θ, leaves horizontally at v → why parallel component unchanged | Ball and plane smooth ⇒ impulse normal to plane ⇒ no parallel change in momentum | Smooth | Explain | E2,1, one per implication | Very few correct |
+| L2-2 | (b) | 2 | e = 3/4 → show 3u cos θ = 4v sin θ | v sin θ = (3/4)u cos θ | — | Restitution normal to an inclined plane | M1; A1 AG | Almost all correct |
+| L2-2 | (c) | 4 | Hence show θ ≈ 40.9° | u sin θ = v cos θ ⇒ tan²θ = 3/4, θ = 40.89° | — | Unknown plane angle from horizontal rebound | M1; m1; M1; A1 AG | Many did not use the unchanged parallel component |
+| L2-2 | (d) | 5 | Show impulse ≈ 1.32mu | m(u cos θ + v sin θ) = mu/cos θ = 1.323mu | Impulse normal to plane | Oblique impulse on a slope | M1A1; m1; A1F (mu/cos θ); A1 AG | Some could not eliminate v |
+| L2-3 | (a) | 4 | A 0.1 kg (8, 12), B 0.2 kg V before; after (−2, 6), (6, 0) → V | V = (1, −3) | Particles | Unknown initial velocity in 2D | M1A1; A1F; A1F (intermediate vector printed wrong, see Defects) | Many accurate |
+| L2-3 | (b)(i) | 2 | Collision at O, constant velocities after → positions at 2 s | A (−4, 12), B (12, 0) | — | Kinematics after impact | B1B1 | Successful; some used wrong velocities (comment covers (b)) |
+| L2-3 | (b)(ii) | 3 | Distance apart at 2 s | 20 m | — | — | M1 subtract; M1A1F | (as above) |
+| L2-4 | (a)(i) | 7 | P (2m) and Q (m) head-on, both speed u; after, Q moves the same way as P; e → show P's speed u(1 − 2e)/3, find Q's | P u(1 − 2e)/3, Q u(1 + 4e)/3 | — | Head-on symbolic impact | M1A1 momentum; M1A1 restitution; M1; A1; B1ft v_Q | Some took Q's initial momentum positive (3mu); some omitted Q's speed |
+| L2-4 | (a)(ii) | 2 | Deduce e < 1/2 | P still moving forward ⇒ 1 − 2e > 0 | Reads "same direction" as both moving forward after (J) | Inequality from direction | M1 > 0 or = 0; A1 must be convincing about "<" | Poorly attempted |
+| L2-4 | (b)(i) | 3 | Impulse on P is I → show I = (4mu/3)(1 + e) | 2m(u − P speed) = 4mu(1 + e)/3 | — | Impulse as show-that | M1 mv − mu; A1 (uses Q's change); A1 AG | Last mark often lost for unexplained sign (P rather than Q considered) |
+| L2-4 | (b)(ii) | 2 | Show 4mu/3 ≤ I < 2mu | 0 ≤ e < 1/2 substituted | Needs (a)(ii) | Bounds from range of e | M1; A1 AG | Puzzled many |
+| L2-5 | — | 3 | A 3m at 4 hits B m at rest; after v and 3v same direction → v | v = 2 (implies e = 1; J) | Printed speed unit "4m s" | Speeds in a given ratio | M1A1; A1F (one slip accepted) | Good opening question; occasional algebra errors |
+| L2-6 | (a) | 3 | 240 kg dodgem 2 m/s into wall, rebounds at 1 → magnitude of impulse | 720 N s | Particle | Impulse with reversal | M1; A1 signs; A1ft must have units (ft only for 240 N s) | Some got 240 N s by not signing |
+| L2-6 | (b)(i) | 1 | F = 500t(6 − 5t), 0 ≤ t ≤ 1.2: zeros | t = 0, 1.2 | — | Force model read-off | B1 | (comment covers (b)) failing to see symmetry; axes unlabelled or 1.2 missing |
+| L2-6 | (b)(ii) | 2 | Sketch F against t | Inverted parabola, zeros 0 and 1.2 | — | Sketch a force–time graph | B1 shape; B1 symmetry/axes/labels | (as above) |
+| L2-6 | (b)(iii) | 3 | Show maximum 900 N | F(0.6) = 900 | — | Maximum of force | B1 t = 0.6; M1; A1 AG | Calculus or symmetry both worked (printed as "part (c)", see Defects) |
+| L2-6 | (b)(iv) | 1 | Relate (a) to the graph | Area under graph = impulse = 720 (integral checks) | — | Area interpretation | E1 | Some did not see area = impulse |
+| L2-7 | (a) | 3 | Braking force graph: 2000 N for 5 s then linear to 0 at 10 s → show impulse 15 000 N s | 10000 + 5000 | No other resistance | Area of a force–time graph | M1 area; M1 shape area; A1 AG | Almost all full marks |
+| L2-7 | (b) | 2 | 1000 kg → speed when braking began | 15 | Comes to rest | — | M1; A1 units required | Some used F = ma |
+| L2-8 | (a) | 6 | Identical spheres m: A at u hits B at rest, e → show B speed u(1 + e)/2; A's speed | B u(1 + e)/2, A u(1 − e)/2 | Smooth floor | Equal masses | M1; M1; A1; M1; A1; A1; B1f.t. (7 codes for 6, and printed errors: see Defects) | Very successful; some swapped speeds |
+| L2-8 | (b) | 1 | B hits wall, e = 2/3 → speed | u(1 + e)/3 | Wall perpendicular | — | B1 | (no specific comment) |
+| L2-8 | (c)(i) | 2 | Then A and B approach with equal speeds → show e = 1/5 | u(1 − e)/2 = u(1 + e)/3 | — | Condition from speeds | M1; A1 | Some reapplied restitution to no effect |
+| L2-8 | (c)(ii) | 1 | That speed | 2u/5 | — | — | B1 | (as above) |
+| L2-8 | (d) | 6 | First collision at d from wall → distance of second | d/6 | Spheres as particles; A still moving towards the wall | Kinematics between collisions | M1A1f.t.; M1A1f.t.; M1; A1; special case 5d/6 → 5 marks. Alternative by ratios | Many methods; marks bunched at 0, 2, 5, 6 |
+| L2-9 | (a)(i) | 2 | Q dropped from Y 7.5 m above O, P projected up; P risen 5 m at t = 5/7 → distance Q fallen | 2.5 m | g = 9.8 | Vertical kinematics before impact | M1; A1 (square missing in printed line, see Defects) | Some lost accuracy using a decimal time |
+| L2-9 | (a)(ii) | 1 | Verify they collide | 5 + 2.5 = 7.5 | — | Verify | A1 | (as above; question line clipped) |
+| L2-9 | (b) | 6 | P 0.2 kg at 3.5 up, Q 0.3 kg; coalesce → speed and direction | Q at 7 down; 2.8 m/s downward | Vertical momentum, impact instantaneous | Coalescence in a vertical line | M1; A1; M1A1F; A1F; A1 direction; SC B1 v = −2.8 | Q's speed often taken 0 or 9.8; direction errors |
+| L2-10 | — | 7 | Cars 800 kg at 12, 1000 kg at 8, e = 1/8 → show B at 10, find A | B 10, A 9.5 | Particles, same direction | Numerical direct impact | M1A1; M1 A1; M1; A1; B1 AG | Excellent; some used the answer without both equations (3 or 5 marks); some wrote v + w = e(12 + 8) |
+
+### L2-11 to L2-20
+
+| Entry | Part | Marks | Given → asked | Answer (solved first) | Conditions | Differs | Scheme (as printed) | Report |
+|---|---|---|---|---|---|---|---|---|
+| L2-11 | (a) | 3 | A 3m at v and B m at 2, same direction, coalesce at 1.5 → v | v = 4/3 (B catches A; J) | Direct | Unknown initial speed in coalescence | M1A1; A1 | Careless sign errors |
+| L2-11 | (b) | 3 | Rough surface after: C stops in 3 m → retardation | 0.375 m s⁻² | Constant retardation | Impact then constant deceleration | M1A1; A1 magnitude | More discriminating; sign errors |
+| L2-12 | — | 4 | 2m at 2, m at 6 head-on; after, apart at 3V and V → V | V = 0.4 | A reverses, B reverses | Both reverse, ratio of speeds | M1A1A1; A1F (ft one or two errors) | Not easy: direction and sign errors; some gave m a value |
+| L2-13 | (a) | 7 | Car 1200 kg at 43.2 km/h hits 1500 kg at rest, e = 1/4 → show B 24 km/h, find A | B 24 km/h, A 13.2 km/h | Particles; consistent units | km/h retained | M1A1; M1A1 (M0 if e on wrong side); M1; A1; B1f.t. | Usually set up well; using the given answer to find A penalised |
+| L2-13 | (b) | 3 | Show impulse of A on B is 10 000 N s | 1500 × 24/3.6 = 10000 | Convert to m/s | Unit conversion needed | B1 conversion; M1; A1 AG | Unit unfamiliarity; using B on A needs "equal and opposite" stated |
+| L2-13 | (c)(i) | 2 | Force rises uniformly to a maximum then falls uniformly: sketch | Triangle | Modelled | Sketch a piecewise-linear force | B(2,1,0) | A few thought it had to be curved |
+| L2-13 | (c)(ii) | 3 | Contact 0.01 s → maximum F | ½(0.01)F = 10000 ⇒ 2×10⁶ N | — | Peak force from area | M1A1; A1f.t. | A test of triangle area |
+| L2-13 | (c)(iii) | 1 | One criticism | Force would not change linearly or abruptly | — | Model criticism | E1 | Improved answers |
+| L2-14 | (a) | 3 | P at (−1, 2) at t = 0, (2, 8) at t = 3 → show velocity (1, 2) | (3, 6)/3 | Constant velocity | Vector kinematics first | M1; m1; A1 CAO. Alternative integration (printed "(1 − 1)i", see Defects) | Sparse working lost marks |
+| L2-14 | (b) | 4 | P 0.2 kg meets Q 0.1 kg (−5, 5), coalesce → velocity of R | (−1, 3) | Particles | Coalescence in columns | M1; A1F; A1F (one code short of 4, see Defects); M0 A0 if g used | Done well |
+| L2-14 | (c) | 4 | Position of R 3 s later | (−1, 17) | Starts at (2, 8) | Uses earlier position | M1; A1F; m1; A1F | Few used the position at the collision |
+| L2-15 | (a)(i) | 3 | P 0.25 kg (3, 6) → (−1, 4) → momentum lost, with units | (1, 0.5) kg m s⁻¹ | — | Vector momentum change | M1; A1; A1 units | Subtraction reversed; wrong units |
+| L2-15 | (a)(ii) | 1 | Momentum gained by Q | (1, 0.5) | Momentum conserved | Newton's third law | B1F | Well understood |
+| L2-15 | (b) | 3 | Q 0.1 kg after (5, 2) → velocity before | (−5, −3) | — | Inverse | M1A1; A1F | Popular and successful |
+| L2-16 | (a) | 4 | 8 kg and 4 kg head-on at 5 each; A stops → speed of B | 5 | — | One stops | M1; A1; A1; A1 (±5 accepted) | Negative sign omitted |
+| L2-16 | (b) | 4 | B twice A's speed, same direction → speed of B | 2.5 (A 1.25) | — | Ratio of speeds | M1; A1; A1; A1 | Some gave A's speed |
+| L2-17 | (a) | 3 | Arrow m at 63u embeds in 80m block at rest → speed | 7u/9 | Smooth | Embedding | M1A1; A1 | Well answered |
+| L2-17 | (b) | 4 | Number of arrows for block speed 7u | n = 10 (63n = 7(80 + n)) | Arrows all same direction | Unknown number of bodies | M1A1; M1; A1 (needs unknown on both sides) | Unknown on one side only; some found it by trying 1, 2, … 10 |
+| L2-18 | (a) | 3 | P m and Q 4m joined by slack string; Q set moving at 2u → speed once taut | 8u/5 | Light inextensible string | String jerk | M1 A1; A1 | Majority successful |
+| L2-18 | (b) | 2 | Impulse in string | 8mu/5 | — | — | M1 (particle P); A1 | (as above) |
+| L2-19 | (a) | 3 | 3 kg and 2 kg head-on at 5; coalesce → speed | 1 | — | Head-on coalescence | M1; A1; A1 | Main error: omitted negative velocity |
+| L2-19 | (b) | 4 | A reduced to 0.5, same direction → speed of B | 1.75 | B reverses (needed to be ahead of A) | One final speed given | M1; A1; m1; A1 | (same comment) |
+| L2-20 | (a) | 6 | P 6m at 3u, Q 2m at u opposite, e = 1/4 → show P's speed 7u/4 | P 7u/4, direction unchanged | — | Numerical e, symbolic speeds | M1 A1; M1A1; M1; A1 | Sign errors; few drew before/after diagrams |
+| L2-20 | (b) | 2 | Speed of Q | 11u/4 (restitution and momentum both check) | — | — | M1 V = u + 7u/4; A1 | (same comment) |
+
+### L2-21 to L2-30
+
+| Entry | Part | Marks | Given → asked | Answer (solved first) | Conditions | Differs | Scheme (as printed) | Report |
+|---|---|---|---|---|---|---|---|---|
+| L2-21 | (a)(i) | 3 | Sphere m hits smooth wall at 60° at 3u, leaves at θ at 2u → show cos θ = 3/4 | 2u cos θ = 3u cos 60 | Smooth wall | Speeds given, angle wanted | M1; A1; A1 | Well done |
+| L2-21 | (a)(ii) | 3 | e | 2 sin θ/(3 sin 60) = √7/(3√3) = 0.509 | — | e from angle | M1A1; A1 0.509 | Many gave exact values |
+| L2-21 | (a)(iii) | 2 | Angle the direction turns through | 60° + 41.4° = 101.4° | Approach and departure both measured to wall | Deflection | M1; A1 | Often wrong, though usually involving 41.4° |
+| L2-21 | (b) | 3 | Impulse on sphere | m(3u sin 60 + 2u sin θ) = 3.92mu, normal to wall, away from it | — | Impulse from oblique speeds | M1; M1 needs "+"; A1 | Errors from subtracting perpendicular momenta |
+| L2-22 | (a) | 3 | Force 3t² + 7e^(−t), 0 to 5 s → impulse | 132 − 7e^(−5) ≈ 132 N s | — | Exponential force | M1; A1; A1 (integrand printed with e^(−1), see Defects) | Many did not use ∫F dt; sign slip in the constant |
+| L2-22 | (b) | 2 | 4 kg at 6 at t = 0 → velocity at 5 | 39 − (7/4)e^(−5) = 38.99 | Force along the motion | Non-zero initial velocity | M1; A1 (38.988 accepted) | Answered well |
+| L2-23 | (a) | 3 | 0.1 kg at 5 and 0.4 kg at 3 coalesce → velocity | 3.4 | Same direction | Coalescence | M1 A1; A1 | Very well done |
+| L2-23 | (b) | 4 | Not coalescing; B to 3.5 → A | 3 | Implied e = 0.25 | One final speed given | M1 A1; m1 A1 | (same) |
+| L2-24 | (a) | 4 | 40 g squash ball at 12 into wall, back at 8 → impulse | 0.8 N s, away from wall | Direct | Grams; reversal | B1 kg; M1; B1 signs; A1; "−0.8 B2 M1" | Grams converted well; some used 12 − 8 |
+| L2-24 | (b) | 2 | Contact 0.05 s → average force | 16 N | — | Average force | M1; A1ft | Usually correct |
+| L2-25 | (a) | 4 | A 3m (7, −8), B m (2, 5) smooth spheres; B after (5, −4) → A after | (6, −5) from momentum | **Data impossible**: implied e = −1/11 (see Defects) | 2D momentum with spheres | M1; A1; M1; A1 | Few slips, mostly a dropped minus |
+| L2-25 | (b) | 2 | Change in momentum of B | (3m, −9m) | Same defect | Vector impulse | M1 (accepts −3mi + 9mj); A1; SC1 for 3i − 9j | Significant proportion did not see line of centres = direction of momentum change (this asks nothing about line of centres: see Defects) |
+| L2-26 | — | 4 | Force 6e^(−2t) on particle from rest → momentum at t = 4 | 3 − 3e^(−8) ≈ 3.00 N s | — | Exponential force, momentum asked | M1; A1 M1 (limits or +c); A1 | ∫F dt gives it quickly |
+| L2-27 | (a) | 3 | A 2 kg at 4 hits B 4 kg; A continues at 1 → B | 1.5 | Smooth | One final speed given | M1; A1; A1; mg −1 | Very good for (a),(b); some used weight |
+| L2-27 | (b) | 3 | B hits C (m kg), C moves at 2 → B after, in m | (3 − m)/2 | Restitution (0 ≤ e ≤ 1) limits m ≤ 2, unstated (J) | Unknown mass, symbolic answer | M1; A1ft; A1ft | (as above) |
+| L2-27 | (c) | 4 | If A hits B again, show m > 1 | (3 − m)/2 < 1 ⇒ m > 1 | With e ≤ 1: 1 < m ≤ 2 (J) | Condition for further collision | M1; A1ft; m1; A1 AG | Far fewer good; many used momentum again instead of an inequality |
+| L2-28 | (a) | 2 | P m at 2u towards Q 3m at rest (R 5m beyond); Q struck to move at 2u → impulse of blow | 6mu | — | Blow on a particle | M1; A1 | Badly answered: not multiplying 2u by 3m |
+| L2-28 | (b)(i) | 3 | Q hits R and stops → R | 6u/5 | — | One stops | M1A1; A1 | (b) usually correct |
+| L2-28 | (b)(ii) | 2 | Show e = 3/5 | R's 6u/5 over 2u | — | e from speeds | M1A1; A1 (3 codes for 2 marks, see Defects) | (as above) |
+| L2-28 | (b)(iii) | 2 | When P then hits Q, in a, u | a/(2u): P and Q kept distance a apart while both at 2u | — | Kinematics to a later collision | M1; A1 | (as above) |
+| L2-28 | (c) | 3 | New pair: A m at u hits B M at rest, A stops → prove M ≥ m | e = m/M ≤ 1 | 0 ≤ e ≤ 1 | General proof | B1; M1 uses e ≤ 1; A1 | Challenging; many asserted it; justify by e ≤ 1 or no KE gain |
+| L2-29 | (a) | 5 | Tennis ball at 30° to smooth wall, direction turned 45° → show e ≈ 0.464 | Leaves at 15°; e = tan 15/tan 30 = 2√3 − 3 = 0.464 | Particle, smooth | Turn angle given | B1 15°; M1A1; M1; A1 | Many did not find 15° |
+| L2-29 | (b) | 3 | Percentage of KE lost | 1 − (cos 30/cos 15)² = 19.6% | — | Energy lost at an oblique wall impact | B1; M1; A1 (19.5 or 19.7 accepted) | Badly done: only perpendicular motion considered |
+| L2-29 | (c) | 3 | Impulse on ball | (√3 − 1)mu = 0.732mu, normal to wall | — | — | M1; m1 "+"; A1 (½(1+e)mu) | Components missed or not added |
+| L2-30 | (a) | 4 | Force 30t(0.2 − t) for 0.2 s → impulse | 0.04 N s | — | Quadratic force | M1; M1A1; A1 | A few did not use ∫F dt or differentiated |
+| L2-30 | (b) | 4 | 5 g ball at 6 → rebound speed | 2 | Direct | Grams; reversal | M1 A1ft; B1 0.005; A1ft (dep. on M marks in (a)) | Sign problems; 5 g not converted |
+
+### L2-31 to L2-37
+
+| Entry | Part | Marks | Given → asked | Answer (solved first) | Conditions | Differs | Scheme (as printed) | Report |
+|---|---|---|---|---|---|---|---|---|
+| L2-31 | (a) | 2 | Child 25 kg in trolley 13 kg at rest catches 2 kg ball at 5 → speed | 0.25 | No resistance | Catch = coalescence | M1; A1 | Very well done; total-mass errors |
+| L2-31 | (b) | 3 | Ball placed in trolley; second 2 kg at 6 caught → speed | 22/42 = 11/21 = 0.524 | Same direction | Successive catches | M1; A1; A1 | (same) |
+| L2-32 | (a) | 2 | A 3 kg at 3 and B 2 kg at 2 join → show 2.6 | 13/5 | — | Chain of coalescences | M1; A1 | Almost all correct |
+| L2-32 | (b) | 3 | Then meets C 5 kg at 1 opposite → velocity | 0.8 in A's direction | — | Opposite directions | M1; A1 (one code short of 3, see Defects) | Omitted negative for C |
+| L2-32 | (c) | 3 | Force for 0.2 s stops the 10 kg → magnitude | 40 N | — | Impulse or F = ma to stop | M1; A1 ft; A1 ft (scheme uses v = u + at) | Done well; some used weight (comment covers whole question) |
+| L2-33 | (a) | 4 | A 4m at u hits B m at rest; same direction, B twice A → show A 2u/3 | 4mu = 6mv | — | Speed ratio | M1A1; M1; A1 | Many used momentum correctly |
+| L2-33 | (b) | 5 | Coefficient of restitution | e = 2/3 | — | e from speeds | M1A1; B1; M1; A1 | Without a diagram, signs adjusted to force positive e |
+| L2-34 | (a) | 6 | Sphere at 60° to smooth wall, e = 3/4 → angle turned through | tan β = 3√3/4, β = 52.4°; total 112.4° | Particle | Deflection | M1; A1; M1A1; A1 52.4; A1 112.4 | Many stopped at 52.4 |
+| L2-34 | (b) | 7 | m = 0.3, u = 5, contact 0.05 s → average force | 0.3(5) sin 60(1.75)/0.05 = 45.5 N | Impulse normal to wall | Average force from oblique impulse | M1; M1; A1; A1; M1; A1; A1 (printed formula errors, see Defects) | Perpendicular component often not used; ×20 usually right |
+| L2-35 | (a) | 2 | A 2m, B m, at rest before a wall; blow J gives A speed 3u → J | 6mu | — | Blow | M1; A1 (3μ printed) | Surprisingly often 3mu |
+| L2-35 | (b) | 6 | e = 3/5 → speeds after A hits B | A 7u/5, B 16u/5 | — | Numerical direct impact | M1; A1; M1; A1; A1; A1 | No diagram led to sign errors |
+| L2-35 | (c) | 2 | B hits wall, e = 1/2 → speed | 8u/5 | — | Wall | M1; A1ft | Little difficulty for those with correct signs |
+| L2-35 | (d) | 7 | First collision 4a from wall → distance from wall of next collision | 6a/5 | Particles; A keeps moving towards wall | Kinematics between collisions | B1; B1ft; A1; M1; A1 (only 5 codes for 7, printed errors: see Defects) | Ratio of final speeds gave a short method |
+| L2-36 | (a) | 3 | A m, B 3m, C km; B tied to A and C by slack strings; A projected away from B at u → common velocity after both jerks | u/(4 + k) | Light inextensible strings; AB taut first | Two string jerks | M1; M1; A1. Alternative B1 (u/4); M1; A1 | Momentum over the whole system worked for most |
+| L2-36 | (b) | 6 | Impulse in each string as C starts; show ratio independent of k | AB: mku/(4(4 + k)); BC: mku/(4 + k); ratio 1 : 4 | B receives both impulses | Impulses in two strings | B1; M1; M1; A1; A1ft; A1; sc 5 for impulses on A, B, C | Major problems: impulse in a string confused with net impulse on a sphere |
+| L2-37 | (a) | 2 | Trolley 10 kg at rest; 0.5 kg pellets at 20 stick → show first gives 20/21 | 10/10.5 | No resistance | Repeated embedding | M1; A1 | Straightforward |
+| L2-37 | (b) | 4 | After second pellet | 20/11 = 1.82 (scheme prints 0.82, see Defects) | — | — | M1; A1/M1/A1 | A few omitted one pellet's mass |
+
+L2 agreement: my answers agree with every scheme value except L2-37(b) (printed 0.82; the fraction 20/11 printed beside it is right).
+
+## Totals (recounted from the rows by script)
+
+Counts are of question parts as tabulated (a question with no parts is one part). The part marks of every entry were checked by script against the split printed in the exam inventory: no mismatch.
+
+| Paper | Entries | Parts | Marks |
+|---|---:|---:|---:|
+| L1 | 40 | 86 | 285 |
+| L2 | 37 | 99 | 326 |
+| Both | 77 | 185 | 611 |
+
+## Examiner-reported errors and difficulties, by type
+
+Grouping is mine (J); each item is stated in the report for the entries listed. No frequency is implied beyond what the report says.
+
+| Reported problem | Entries |
+|---|---|
+| Opposite or reversed directions not signed (in momentum or impulse) | L1-1, L1-12(a), L1-30, L1-33(a), L1-37(b), L2-4(a)(i), L2-6(a), L2-12, L2-16(a), L2-19, L2-24(a), L2-32(b) |
+| Other sign errors (restitution, impulse, components) | L1-8(b), L1-9(b), L1-11, L1-23(c), L1-26(a), L1-28(c), L1-34(b), L1-36(a), L1-38, L2-1(a), L2-11, L2-20, L2-30(b), L2-33(b), L2-34, L2-35(b) |
+| Combined or total mass wrong or omitted; mass left out of terms | L1-2 (an extra 200), L1-5, L1-10, L1-21(a), L1-24, L1-25, L1-30, L1-31(a), L1-35, L1-40(a), L2-28(a), L2-31, L2-37(b) |
+| Velocities and masses mixed up | L1-39 |
+| Arithmetic or algebra slips | L1-5, L1-11, L1-19, L1-20, L1-21(a), L1-30, L1-31, L1-38, L2-1(c), L2-4(a)(i), L2-5, L2-11, L2-12, L2-13(a), L2-19, L2-23, L2-25 |
+| Could not replace tan(90° − α) by 1/tan α to finish | L1-29(a) |
+| No before-and-after diagram, leading to sign errors | L2-20, L2-33(b), L2-35(b) |
+| Working too sparse, or answer used without both equations | L2-10, L2-13(a), L2-14(a) |
+| Weight used instead of mass, or g included | L1-35, L1-38, L2-27, L2-31, L2-32 |
+| Units: grams not converted, or wrong or unfamiliar units | L1-2, L2-13(b), L2-15(a)(i), L2-30(b) |
+| Variable force treated as constant, not integrated, or constant acceleration used | L1-3 (small minority), L1-12(b), L1-22(a),(c), L1-27, L1-32(a),(c), L1-37(a), L2-22(a), L2-30(a) |
+| Impulse as area under a force–time graph not recognised | L2-6(b)(iv) |
+| F = ma used where impulse–momentum was wanted | L2-7(b) |
+| Components: parallel and perpendicular confused, trig ratios swapped, perpendicular change not isolated | L1-17, L1-29(a),(c), L1-9(b), L2-29(b),(c), L2-34(b), L2-21(b) |
+| Smoothness or unchanged component not explained or not used | L1-9(d), L1-18(a),(b), L2-2(a),(c),(d) |
+| Restitution written the wrong way round or applied to velocities | L1-18(b), L2-10 |
+| Condition for a further collision not set up as an inequality | L1-16(c), L1-23(b),(c), L2-4(a)(ii), L2-27(c) |
+| A second value or case missed | L1-26(b) |
+| Speed and velocity confused (vector given for speed or the reverse) | L1-25(b), L1-31(b) |
+| Vector and scalar mixed; component equations not extracted | L1-11, L1-15 |
+| Required quantity not found (stopped early) | L1-16(b), L2-4(a)(i), L2-34(a) |
+| Rounding below the required accuracy | L1-27 |
+| Proof or bound asserted without use of 0 ≤ e ≤ 1 | L1-4(b), L2-28(c), L2-4(b)(ii) |
+| Impulses in strings confused with net impulses on particles | L2-36(b) |
+| Impulse on a particle computed with another particle's mass or change | L1-4(c), L2-4(b)(i) |
+
+Reports that name no error: L1-14, L2-18, L2-26.
+
+## Printed defects
+
+Severity is by what a builder reusing the item would get wrong. **Data** defects make the question itself unsound; **scheme** defects would mislead marking; **cosmetic** items are glyph or layout faults.
+
+| Where | Printed | Should be | Effect |
+|---|---|---|---|
+| L2-25 data (question p12, scheme p28) | A 3m (7, −8), B m (2, 5), B after (5, −4), smooth spheres of equal radius | No consistent correction is implied. Momentum gives A (6, −5); along the line of centres (the direction of B's momentum change, (1, −3)) A is still moving into B at 21/√10 against 17/√10, so e = −1/11 | **Data**: the collision cannot happen as described. Do not reuse the numbers. Scheme and report do not notice |
+| L2-37(b) scheme p42 | 20/11 = 0.82 m s⁻¹ | 20/11 = 1.82 | **Scheme**: wrong decimal |
+| L2-8(a) scheme p10 | "v₁ + v₂ = eu (2)" and "v₁ = (u/2)(1 − e)" AG | v₁ + v₂ = u; v₁ = (u/2)(1 + e) | **Scheme**: two wrong lines; answer in question is right |
+| L2-8(a) scheme p10 | 7 codes (M1 M1 A1 M1 A1 A1 B1) with a subtotal of 6 | 6 marks | **Scheme**: allocation unclear |
+| L2-35(d) scheme p39 | "9/(4a) apart"; "8/15 × 8/4 a"; only 5 codes | 9a/4; 8/15 × 9a/4 = 6a/5; 7 marks | **Scheme**: wrong lines and 2 marks unaccounted |
+| L2-35(a),(b) scheme p38 | "J = 2m × 3μ"; "3u × 3/5 = v_a − v_a" | 3u; v_b − v_a | **Scheme** typos |
+| L2-3(a) scheme p5 | 0.2V = (0.2, 0.6) | (0.2, −0.6) | **Scheme**: sign lost; final V is right |
+| L2-9(a)(i) scheme p12 | s = ½ × 9.8 × 5/7 = 2.5 | (5/7)² | **Scheme**: square missing |
+| L2-14(a) scheme p18 | r = (1 − 1)i + (2t + 2)j | (t − 1)i | **Scheme** typo in the alternative |
+| L2-14(b) scheme p18 | 3 codes for 4 marks | one method code missing | **Scheme**: allocation incomplete |
+| L2-22(a) scheme p26 | integrand and integral with e^(−1) | e^(−t) | **Scheme**: exponent wrong; values right |
+| L2-22(b) scheme p26 | "4u − 4.6" | 4u − 4 × 6 | **Scheme** typo |
+| L2-28(b)(ii) scheme p31 | M1A1 then A1 for a 2-mark part | 2 marks | **Scheme**: allocation |
+| L2-32(b) scheme p34 | M1, A1 for a 3-mark part | one code missing | **Scheme**: allocation incomplete |
+| L2-34(b) scheme p37 | "Time × Impulse = change in momentum"; "Impulse = 20 × 21√3/16" | Force × time; Force = | **Scheme**: wrong wording and label; 45.5 N right |
+| L2-2(d) scheme p4 | I = mu cos θ − (mv sin θ) | plus (speeds) | **Scheme**: sign convention unexplained |
+| L2-1(a),(c),(d), L2-20(a) schemes pp2–3, 23–24 | velocity subscripts lost ("2mv = 2mv + mv", "v > v", "V − V") | v₁..v₄ / two distinct V | **Cosmetic**, but the lines cannot be read alone |
+| L1-28(b) scheme p28 | main method shows only M1 for 3 marks | two further codes (the alternative shows M1 A1 A1F) | **Scheme**: allocation incomplete |
+| L1-5 scheme p5 | 7(3i + 8j) + 3(6i + 5j) = 10v | 6i − 5j | **Scheme**: sign slip; answer 3.9i + 4.1j is right |
+| L1-30 scheme pp31–32 | "3 × 4 × 2 × (−4)"; subtotal "s3" | 3 × 4 + 2 × (−4); 3 | **Scheme** typos |
+| L1-13(c) scheme p13 | "2.5 + 2(2.5e⁴ + 2(2.5e²)" | 2.5 + 2(2.5e⁴) + 2(2.5e²) | **Cosmetic** bracket |
+| L1-13(d) scheme p13 | "No energy loss" accepted as an assumption | contradicts e < 1 (J) | **Scheme**: questionable credit; do not teach it |
+| L1-26(a) scheme p27 | "vis 1.5m = 4.5" | via | **Cosmetic**. Note: the wrong equation 2m − 6 = 0.5m − 1.5 also gives m = 3, which the scheme marks M1A0A0 |
+| L1-19, L1-20 report p44 | both say errors came "from taking the velocities as positive" | all velocities in both are positive or zero | **Report**: comment does not fit (likely shared or misplaced text; J) |
+| L1-28 report p45 | impulse comment headed "part (b)" | part (c) | **Report** label |
+| L1-37(c) report p46 | "e ^ 1" | e ≠ 1 | **Cosmetic** |
+| L2-6 report p43 | "In part (c)" about the maximum force | part (b)(iii) | **Report** label |
+| L2-22 report p46 | "125 − 7e⁵ + 7" | 125 − 7e^(−5) + 7 | **Report** typo |
+| L2-25 report p46 | comments on the direction of the line of centres | no part asks it | **Report**: probably refers to another version of the item (J) |
+| L2-4(a)(ii) question p3; L2-9(a)(ii) question p7 | top of the line clipped; the numerators of 1/2 and 5/7 are missing | e < 1/2; t = 5/7 | **Cosmetic** but the printed fraction is unreadable |
+| L2-5 question p3 | "speed 4m s" | 4 m s⁻¹ (diagram is right) | **Cosmetic** unit |
+| L2-6(b) question p4 | 0 ≤ t ≤ "l.2" | 1.2 | **Cosmetic** |
+| L2-3 question p2 | the line "is V m s⁻¹." overlaps the next line | — | **Cosmetic** layout |
+| L2-8(b) question p6 | "B constantly collides with a vertical wall" | "subsequently" (J) | **Cosmetic** wording |
+| L2-31 question p15 | "ravelling" | travelling | **Cosmetic** |
+
+## Mathematical notes for the synthesis (my own, J)
+
+- **Admissibility conditions the questions rely on but do not state:** L1-26(a) "opposite directions" can only mean A back and B forward; L2-4(a)(ii) needs P still moving forward; L2-27(b),(c) restitution limits C's mass to m ≤ 2, so the full condition for a second A–B collision is 1 < m ≤ 2; L1-34(b) and L2-5 are perfectly elastic (e = 1) without saying so.
+- **Coalescence with an unknown direction** (L1-26(b)) and **rebound with an unstated direction** (L1-1) are the two legacy items here that need two cases.
+- **Repeats within L1:** L1-6 = L1-7 (identical); L1-24 and L1-25(a) share a stem and numbers, L1-25 adds a speed part. Count each pair as one distinct task for frequency purposes.
+- **Scope:** strings becoming taut (L2-18, L2-36), vector kinematics after impact (L2-3(b), L2-14(a),(c)), free-fall set-ups (L1-13, L2-9) and constant-deceleration follow-ons (L2-11(b)) appear alongside momentum in these packs; this record does not judge current-specification scope.
+
+## Coverage and limits
+
+- Viewed as images: L1 pp 1–15, L1m pp 1–47, L2 pp 1–18, L2m pp 1–47 (all pages). Selected lines were re-rendered at higher resolution and checked against the text layer where a sign, exponent or code was in doubt.
+- All 77 entries and 185 parts were solved from the question pages before the schemes were read.
+- Not done here: current paper (C/Cm), textbooks, specification, K-step or family tagging. Comparison with the historical MB records was not made except for the brief's named legacy checks (L2-37(b) confirmed; L2-20(b) and L2-21(iii) now computed: 11u/4 and 101.4°).
+- Self-checked only; not independently approved.
