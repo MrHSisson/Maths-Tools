@@ -196,3 +196,83 @@ Question pages and scheme pages are given per entry as `q p.. / s p.. / r p..`.
 | L2-29 (b) (6) | ω doubled: new angle | T = mlω², cos θ = g/(lω²) = 9.8/(0.6 × 8.68²) → θ = 77° | ω = 8.69; θ changes with ω | Doubling ω, angle unknown | B1 T = 3g/cos θ, M1, A1 A1, m1, A1 77° cao | More demanding, only better candidates finished; most common error: not substituting the radius correctly, so finding tan θ rather than cos θ |
 | **L2-30 (a) (3)** q p22 / s p43 / r p49 | String a, projected downwards at u from horizontal; slack at 60° above horizontal. Show speed² there = (√3/2)ag | T = 0: mg cos 30° = mv²/a | T = 0 at slack | Slack in upper half, angle from horizontal | M1 A1, A1 | Answered well by those who resolved forces at the instant of slack |
 | L2-30 (b) (4) | Find u | ½u² = ½v² + ag sin 60° → u² = (3√3/2)ag | — | "Hence" from (a) | M1 A1, M1, A1 u = √(3√3ag/2) | From energy; a few arithmetic errors |
+
+## Counts (recounted from the rows above)
+
+| Set | Entries | Rows (printed parts) | Marks |
+|---|---|---|---|
+| L1 | 32 | 80 | 268 |
+| L2 | 30 | 101 | 298 |
+| Legacy total | 62 | 181 | 566 |
+
+Each entry's row marks add up to its printed question total (checked by script against the locator inventory). Scheme totals disagree with this only in L2-16, whose printed scheme part totals add to 15 against [16]. Entries with no examiner report: **L2-4 only** (L1m has 32 numbered reports; L2m has 1–3 and 5–30).
+
+Repeats and near-repeats (J): L2-1 is L2-3(a)(b) with the same stem; L2-22(a)–(c) repeats as L2-23(a)–(c), and reports 22 and 23 are the same text. Families sharing a setup: particle on a hemisphere (L1-15, L1-32, L2-7, L2-24); ball or bead looping inside a vertical track with reaction as a function of angle (L1-21, L2-26, L2-19); ring with a speed ratio between top and bottom (L1-29, L2-21, L2-28, and L1-4); conical pendulum (L1-1, L1-14, L1-18, L1-28, L1-31, L2-15, L2-29); two strings (L1-12, L1-20, L1-22, L2-13, L2-27).
+
+## Errors the examiner reports name, by kind (grouping mine; every item is a report statement)
+
+| Kind of error | Entries |
+|---|---|
+| Height difference or potential energy change found wrongly or truncated | L1-2(a), L1-4(b), L1-9(a), L1-13(b)(i), L1-15(a), L1-21(a), L2-12(a)(i) |
+| Energy equation built wrongly: a KE term missing, KE taken as zero at the top, terms from different points mixed or double-counted, signs wrong, PE change added to the KE at the start | L1-2(a), L1-19(a), L1-26(a), L2-1(a), L2-3(a), L2-10(b)(i), L2-19(b)(c) |
+| Constant-acceleration formula used on a curved path | L1-6(a), L1-32(a), L2-10(b)(i), L2-14(b)(i), L2-16(b)(i) |
+| Energy not used, or only one of energy and force equations attempted | L1-4(b), L1-29(a) |
+| Speed terms mishandled algebraically (missing brackets, surd squared wrongly, mix of numbers and multiples of g, wrong simplification) | L1-4(a), L1-23(a), L1-29(a), L2-1(a)(b), L2-3(a)(b) |
+| Wrong trig function or wrong component resolved | L1-1(a)(b), L1-2(b), L1-4(b), L1-13(b)(i), L2-1(b), L2-3(b), L2-7(b), L2-12(a)(ii), L2-29(a)(i) |
+| Term missing from the radial (or resolving) equation, or the situation treated as static | L1-6(b)(i), L1-12(a), L1-16(b), L1-19(b), L1-20(b), L1-22(c), L1-27(b), L2-1(b), L2-3(b), L2-10(b)(ii) |
+| Extra or wrongly directed force drawn or used | L1-30(b)(c), L2-6(a)(ii), L2-9(a), L2-11(a), L2-13(a), L2-22(a), L2-23(a), L2-27(b)(c) |
+| Sign or direction errors in the radial equation | L1-11(b), L1-23(b), L1-24(b), L1-27(b), L1-29(b), L2-7(b), L2-12(a)(ii), L2-13(d), L2-20(c), L2-21(b), L2-28(b) |
+| No clear force diagram | L1-19(b), L1-22(c), L1-23(b), L2-24(b) |
+| Formula or quantity confused (v with ω, m omitted or the wrong mass, mass put into an acceleration, force for acceleration, ω from angle and time) | L1-8(a), L1-18(c), L1-25(d), L1-28(b), L2-8(a)(b), L2-20(a), L2-27(a) |
+| Radius or angle geometry wrong | L1-17, L2-8(c)(ii), L2-29(b) |
+| Friction: worry that mass is not given; R = mg not seen; extra mg cos θ; inequality not kept; friction thought to change with radius | L1-3, L1-5, L1-10(a), L2-2(b), L2-6(c) |
+| Taut or contact condition ignored or set up wrongly | L1-15(b), L1-26(a), L1-32(b), L2-7(c) |
+| Printed answer forced, faked or insufficiently justified | L1-13(a), L1-21(a), L1-26(a), L1-29(a), L1-31(a), L1-32(a), L2-13(b), L2-15(b), L2-22(b), L2-23(b), L2-24(a), L2-25(a)(i), L2-26(a) |
+| Accuracy: premature rounding, too few figures, π = 3.14 | L1-9(a), L1-16(a), L1-18(c), L1-19(a), L2-18(a) |
+| Ratio misused | L1-6(b) |
+| Vector work: proof at particular times only, i and j dropped, vectors divided, compass directions, differentiation errors, magnitude squared wrongly | L1-7(a)(b)(c)(d)(e), L1-25(a)(b)(c)(d) |
+| Explanation or modelling comment inadequate (includes not stating equilibrium, not considering the forces at the point, not understanding "refine", repeating stem information) | L1-30(a), L2-6(b), L2-9(c), L2-19(a)(d) |
+| Stopped early, did not solve or did not substitute | L1-1(c), L1-8(b), L1-11(a)(b), L1-13(b)(ii), L1-14(b), L2-15(c)(ii), L2-22(c), L2-23(c) |
+| Value quoted from memory with no method | L2-19(c), L2-29(a)(ii) (quoting T = mlω²) |
+
+## Printed defects
+
+| Where | Printed | Should be | Effect |
+|---|---|---|---|
+| L1m p38, report 4 | ½m(2m)²; ½m2m²; one paragraph and the equation block printed twice; "0 ± R ± =" | ½m(2u)²; ½m2u²; once; a readable radial equation | Report only |
+| L1m p39, report 6 | "T_A = 5/2"; "part (c)" | (presumably) T_A = (5/2)T_B; (b)(ii) | Report only |
+| L1m p12, L1-10(b)(ii) | Two "A1" codes beside a note asking for "M1A1 either side correct", part worth 4 | Four codes | Split of the 4 marks not fully recoverable |
+| L1m p39, report 10 | "Part (c)" | (b)(ii) | Report only |
+| L1m p39, report 11 | maximum tension "m(5v)²/a = mg" | "+ mg" (or the error meant) | Report only |
+| L1m p15, L1-13(a) | Equation image overlaps the M1 note | — | Legibility |
+| L1m p22, L1-19(a) | "− mg²" | − mg × 2 | Scheme line wrong; answer right |
+| L1m p25, L1-21(a) | "QP makes an angle θ with upward vertical" | OP, with the horizontal | Scheme preamble contradicts the question; equations right |
+| L1m p25, L1-21(b) | "θ = 0.340°" | 0.340 rad | Accepted-answer note |
+| L1m p42, report 23 | "often gave T − mg = mv²/a, or led to an incorrect sign in T − mg = mv²/a" | The first form should be the wrong one | The named error is unreadable |
+| L1m p42, report 25 | "v = ω²/r", "a = ω²/r"; "cos ¼" without t | a = v²/r; cos t/4 | Report only |
+| L2 p1, L2-1(b) | "in terms of g, 1, m and U" | g, l, m and U | Question typo |
+| L2m p45, report 1 | Closing remark about substituting v from (a) instead of U | Belongs to question 3(c) | Not evidence about L2-1 |
+| L2m p3, L2-2 | Stray "μ ≤ 0.4" after the scheme | μ ≥ 0.4 | Contradicts the question |
+| L2m p45, report 2 | "F < juR" | F < μR | Report only |
+| L2m p46, report 7 | "r(1cos − θ)" | r(1 − cos θ) | Report only |
+| L2m p10, L2-8(b)(i) | 0.6(4π/3)³ | squared | Answer printed right |
+| L2m p46, report 8 | Ends "often only lost" | (cut off) | Sentence incomplete |
+| L2m p12, L2-9(b)(ii) | μ ≥ 784/392 = 0.5 | 392/784 | Fraction inverted; answer right |
+| L2m p16–18, L2-12 | "PE = 70g cos 30°"; "KE = (70)v²"; "v² − u² = 2 as"; "(9.21 sin 30°/(2 × 9.8)) = 5"; "length if rope" | 70g × 5 cos 30°; ½(70)v²; = 2as; (9.21 sin 30°)²/(2 × 9.8) ≈ 1.08; "of rope" | Scheme lines wrong; final answers right |
+| L2m p19, L2-13(b) | Four codes (M1 A1 M1 A1) for 3 marks | — | Credit split unreliable |
+| L2m p21, L2-14(b)(i) | Energy line with no "=" | — | Legibility |
+| L2m p25–27, L2-16 | (b)(i) first line "mu² + mgr sin θ = ½mv²"; part total 3 for a 4-mark part; parts add to 15 against [16] | ½mu² + …; 4 | Credit for (b)(i) uncertain by 1 mark |
+| L2m p28, L2-19(a) | note "must state value of θ + c" | (garbled) | Note unusable |
+| L2m p36, L2-25(a)(ii) | "Resolving vertically" for the horizontal equation | horizontally | Label only |
+| L2m p49, report 25 | Speed comments headed "part (b)" | (a)(ii) | Part alignment uncertain |
+| L2m p38, L2-26(b) | One code (A1) for 2 marks; scheme calls the point S in (a) | two codes; P | Method mark not shown |
+| L2m p38, L2-27(b) | cos θ = √30/20 = √3/2; "Resolving horizontally" | √300/20; vertically | Scheme line wrong; answer right |
+| L2m p40, L2-28(b)(i) | Reaction "11/5 mg" | 11mg/15 (upward) | **Printed answer wrong** |
+| L2m p42, L2-29(a)(ii) | Five codes (B1 m1 m1 m1 A1) for 4 marks | four | Credit split unreliable |
+| L2m p49, reports 22 and 23 | Identical text; nothing on 23(d) | — | No report evidence for L2-23(d) |
+
+Wording matters that are not misprints (J): L1-2 says the ball "moves in a vertical circle", but at 4 m s⁻¹ it only swings on an arc (about 71° each side); L2-24 gives no initial speed ("at rest … set in motion"), and the printed result needs it to be zero; L2-5(a) at U² = 2ga exactly the bead only approaches Q, so "least U" is a limiting value.
+
+## Coverage
+
+Read as page images: L1.pdf pp 1–21, L1m.pdf pp 1–43 (p1 blank), L2.pdf pp 1–22, L2m.pdf pp 1–49 (p1 blank). Doubtful print was re-rendered at 150–300 dpi. No page was skipped. No locator in the exam inventory was found to be wrong. The paper identities, sittings and dates behind the two legacy collections were not established (no paper headers are printed). Self-checked; not independently reviewed.
