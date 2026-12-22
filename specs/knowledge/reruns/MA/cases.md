@@ -21,7 +21,7 @@ The quantity is named, defined, given by a formula or given by its unit. No unkn
 |---|---|---|---|---|
 | WE 2.1(a–c) | C2 p4 | s/t and ds/dt; dv/dt; F = ma | LT⁻¹; LT⁻²; MLT⁻² | derivative treated like a quotient |
 | WE 2.2(a, b) | C2 p4–5 | name; ½mv² | L²; ML²T⁻² | ½ has no dimensions |
-| 2A-1(a–e, g–j) | C2 p6 | names, several with a defining formula | a, g: LT⁻²; force, weight: MLT⁻²; momentum: MLT⁻¹; volume L³; density ML⁻³; moment ML²T⁻²; pressure ML⁻¹T⁻² | f (π) is in T2 |
+| 2A-1(a–e, g–j) | C2 p6 | names, several with a defining formula | a, b: LT⁻²; c, d: MLT⁻²; e: MLT⁻¹; g: L³; h: ML⁻³; i: ML²T⁻²; j: ML⁻¹T⁻² | f (π) is in T2 |
 | 2A-4(a, b) | C2 p6 | mgh; compare with KE | ML²T⁻²; same | comparison asked |
 | 2A-5(a, b) | C2 p6 | force × distance; compare | ML²T⁻²; same | comparison asked |
 | 2A-8 | C2 p6 | dF/dt | MLT⁻³ | derivative |
@@ -40,7 +40,7 @@ The quantity is named, defined, given by a formula or given by its unit. No unkn
 | 2C-4 | C2 p18 | yank = rate of change of force | MLT⁻³ | from definition |
 | 2C-6(b) | C2 p19 | x = a sin ωt | [ω] = T⁻¹ | argument of sine dimensionless |
 | 2C-7(a), 2C-10(a), 2C-11(a), 2C-12(a) | C2 p19 | force; acceleration; force; tension | MLT⁻²; LT⁻²; MLT⁻²; MLT⁻² | first part of a longer question |
-| 2D | C2 p21 | table of 24 quantities, dimensions and SI units | as catalogues §2 | recall table; Acceleration is pre-filled |
+| 2D | C2 p21 | table of 24 quantities, dimensions and SI units | as catalogues §3.1 | recall table; Acceleration is pre-filled |
 | MP-3(a, b) | C2 p23 | 2π√(l/g); d²v/dt² | T; LT⁻³ | an expression, not a named quantity |
 | MP-5(a), MP-6(a), MP-9(a), MP-10(a), MP-12(a) | C2 p23–24 | tension; potential energy; force; angular acceleration; tension | MLT⁻²; ML²T⁻²; MLT⁻²; T⁻²; MLT⁻² | recall |
 | MP-2 | C2 p23 | [density] = MᵅLᵝTᵞ, pick β | −3 | multiple choice |
@@ -48,7 +48,7 @@ The quantity is named, defined, given by a formula or given by its unit. No unkn
 | MP-14(a, b) | C2 p24 | pressure; viscosity in Pa s | ML⁻¹T⁻²; ML⁻¹T⁻¹ | from definition, then unit |
 | MP-17(a, b) | C2 p25 | surface tension; density | MT⁻²; ML⁻³ | recall |
 | H Ex 9.1(i, ii) | H p203–204 | KE, GPE, work; comment | all ML²T⁻²; they are one quantity, energy | comment asked |
-| Activity 9.1 | H p205–206 | table: formula, dimensions, SI unit for 20 named quantities and blank lines | as catalogues §2 | recall table |
+| Activity 9.1 | H p205–206 | table: formula, dimensions, SI unit for 20 named quantities and blank lines | as catalogues §3.1 | recall table |
 | H discussion point | H p203 | find volume formulae and show each gives L³ | L³ | open task in the margin |
 | H-2(i) | H p210 | v, h, ρ, g | LT⁻¹; L; ML⁻³; LT⁻² | first part of a prediction |
 | O Ex 1(a) | O p224 | KE = ½mv² | ML²T⁻² | |
@@ -95,7 +95,7 @@ Stated in exposition: numbers including π and e, angles, all trigonometric rati
 | 2B-2(a–d) | C2 p11 | m₁v₁ + m₂v₂; difference of two KE; Σmx²; ∫v dt | MLT⁻¹; ML²T⁻²; ML²; L | sum and integral notation |
 | 2B-3 | C2 p11 | Σmx / Σm | L | |
 
-Exposition: [u + v], Σmv and ∫v dt (C2 p8).
+Exposition: [u + v], Σmv and ∫v dt (C2 p8); ∫y dx has dimensions L² (H p202, margin note).
 
 ## T4. Is a given equation dimensionally consistent?
 
@@ -137,7 +137,7 @@ Exposition: [u + v], Σmv and ∫v dt (C2 p8).
 | 2C-8 | C2 p19 | a/sin A = 2R^α | α = 1 | an unknown power, one dimension |
 | 2C-10(b)(i, ii) | C2 p19 | d²x/dt² + A dx/dt = −Bx | [A] = T⁻¹, [B] = T⁻² | two constants in a differential equation |
 | 2C-13(a) | C2 p19 | see T6 | | |
-| MP-7(a, b) | C2 p23 | x = A cos(√(k/m) t) | [A] = L, [k] = MT⁻² | the whole argument is dimensionless |
+| MP-7(a, b) | C2 p23–24 | x = A cos(√(k/m) t) | [A] = L, [k] = MT⁻² | the whole argument is dimensionless |
 | MP-10(b) | C2 p24 | θ̈ + Aθ̇ = −Bθ | [A] = T⁻¹ | angle version of 2C-10 |
 | H-9(ii) | H p212 | F = Gm₁m₂/r² | M⁻¹L³T⁻² | |
 | H-10(i) | H p212 | F = Gm₁m₂/d² | M⁻¹L³T⁻² | |
@@ -262,4 +262,5 @@ No exam entry asks for a conversion (33 entries). The specification wording does
 ## Counts (from the rows)
 
 - Textbook numbered questions: Cambridge 53 (2A 11, 2B 10, 2C 14, MP 18), Hodder 11, Oxford 23 (13 + 10): 87. All appear above. 2D, Activity 9.1 and Work It Out 2.1 are additional.
+- Cambridge's "Before you start" questions (C2 p1–2) are prerequisite checks and are not rows here or in the count.
 - Exam: 33 entries, 47 parts; every part appears above.

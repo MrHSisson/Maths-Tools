@@ -37,6 +37,25 @@ Two fresh-context agents judged from page images. Reports: [agent-audit/sonnet-e
 | Textbooks | 0 | 10 |
 
 - **Blocker, fixed:** the roadmap said two unknown powers still give three equations. With M absent or cancelling there are only two (C-6(b), C-9(b), C-19(b)).
-- **Discrepancies:** fixed after checking against the page, except one not recorded: the low-resolution formula in the L1-8 report, which may read 1/g for l/g.
+- **Discrepancies:** fixed, except one not recorded: the low-resolution formula in the L1-8 report, which may read 1/g for l/g.
 - The exam auditor's re-solved answers agreed with all 33 entries; the textbook auditor's recomputed answers agreed with every textbook row of cases.md.
-- A second round on a different model is separate. This is not independent approval.
+- This is not independent approval.
+
+## E. Audit, Opus round (22 Dec 2026)
+Run on the files as they stood before the Sonnet fixes (commit 3f8cd34a), with the same brief, so that only the model differed. Reports: [agent-audit/opus-exam.md](agent-audit/opus-exam.md), [agent-audit/opus-books.md](agent-audit/opus-books.md).
+
+| Part | Blockers: Sonnet / Opus | Discrepancies: Sonnet / Opus |
+|---|---|---|
+| Exam and specification | 1 / 0 | 21 / 23 |
+| Textbooks | 0 / 0 | 10 / 14 |
+
+The Sonnet blocker (two unknown powers) was also found by the Opus textbook auditor, which graded it a discrepancy. Opus raised no blocker that Sonnet had missed.
+
+Fixed from the Opus reports after the Sonnet fixes, having been checked against the page:
+- the C-5 scheme condones "no units" for 2π; the C-16 method mark needs M, L and T;
+- the units rule stated as general (C-7 report), with partial credit as what varies;
+- "dimensional equation" was defined as the equation of powers; it is the formula rewritten in dimensions;
+- a conflict between the books on finding units from dimensions (now X6);
+- the condition of consistent units when using data (H p208);
+- numerical and physical constants; "an angle has units but is dimensionless";
+- the letters and mark labels in L1-8, volume flow rate being printed in L1m L1-9(b), cross-references, part letters in 2A-1, and further printed slips.

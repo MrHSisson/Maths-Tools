@@ -58,13 +58,13 @@ The order below is one that all three books' content supports (J). The books' ow
 - Where students go wrong: index laws and collecting terms (E8), simultaneous equations (E9), joining terms with + (E10).
 
 ### Stage 7. What the method can and cannot tell you, and using the result
-- It gives the form, not the constant (P11). The constant comes from an observation (H Ex 9.5, H-3, H-4, WE 2.10(c)) or from mechanics (H-5).
+- It gives the form, not the constant (P11). The constant comes from an observation (H Ex 9.5, H-3, H-4, WE 2.10(c)) or from mechanics (H-5). With data, keep one consistent set of units (H p208).
 - It cannot see an angle (P12; X1), cannot predict a sum of terms (P8), and depends on the chosen quantities (P10).
 - With the constant found, the formula predicts new cases (H Ex 9.5, H-3, H-7) or compares two (H-8).
 - Exam: no entry asks for the value of a constant. Entries use the result only to reject a model (C-19), show a quantity does not matter (L1-8(a)) or say what a constant is (C-7(b)).
 
 ### Stage 8. Units (textbooks only)
-- Dimensions give the SI unit of most quantities (H p202–203), but not always: radians per second and hertz share T⁻¹ (P13).
+- Dimensions give the SI unit of most quantities (H p202–203), but not always: radians per second and hertz share T⁻¹ (P13). The books disagree on how firmly to say this (X6).
 - To convert, apply each base unit's factor raised to the power of its dimension (C2 p16; WE 2.8; H Ex 9.2).
 
 ## 3. How it is examined
@@ -81,7 +81,7 @@ The order below is one that all three books' content supports (J). The books' ow
 | Total | | 33 | 138 |
 
 - Stems often give a unit where a dimension is needed (kg m⁻² in C-6, N m² kg⁻² in C-10(b), N m⁻² in L1-9).
-- Whether units are accepted in place of dimensions varies from scheme to scheme (catalogues §7.3). Writing M, L, T is the form every scheme shown accepts (J). The C-7 report states generally that dimensional analysis questions need dimensions, not units, and the C-17 report advises the standard notation.
+- The C-7 report states that dimensional analysis questions need dimensions, not units. What varies between schemes is whether a unit can still earn a method mark (catalogues §7.3). The C-17 report advises the standard notation.
 - A "show" or "fully justify" part expects each term's dimensions and a stated conclusion (C-12).
 
 ## 4. How students go wrong
@@ -96,5 +96,5 @@ The full list with entries is catalogues §7. In groups (J):
 
 - The quantities belong to other topics; only their dimensions are needed here.
 - Only M, L, T are used in the exam entries. Temperature appears once in an Oxford question (catalogues §8, ambiguities).
-- Before reusing a textbook question, check the printed defects (catalogues §8.2) and the conflicts X1 to X4. In particular, do not present independence from θ (true for small angles) as something dimensional analysis shows (X1).
+- Before reusing a textbook question, check the printed defects (catalogues §8.2) and the conflicts X1 to X4 and X6. In particular, do not present independence from θ (true for small angles) as something dimensional analysis shows (X1).
 - Exercise answers are my own: the supplied books print none (catalogues §9).

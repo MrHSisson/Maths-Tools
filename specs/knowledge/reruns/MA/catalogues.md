@@ -46,7 +46,9 @@ Exercise sets: Cambridge 2A 11, 2B 10 (+ Work It Out 2.1), 2C 14, 2D table, Mixe
 | dimensionally consistent | all terms have the same dimensions | H p206 |
 | error check | the name for testing consistency | C2 p8 |
 | method of dimensions, dimensional analysis | finding the form of a formula | H p209 |
-| dimensional equation | the equation of powers | O p226 |
+| dimensional equation | the formula rewritten with each quantity replaced by its dimensions | C2 p17; O p226 |
+| numerical constant, physical constant | a numerical constant has no dimensions; a physical constant (λ, surface tension, G) has them | C2 p5, p14 |
+| units without dimensions | "An angle has units but is dimensionless" | C2 p10, p22 |
 
 Command words in the exam entries: state and circle (C-1, C-4, C-8, C-11), circle (C-20), state (C-6(a), C-10(a)), write down (L1-9(a)(i)), determine (C-5, C-13(a), C-14(b), C-18(b), L1-1, L1-2, L1-9(a)(ii)), express in terms of (L1-8(b)), find, show (C-9(a), C-12, C-14(a), C-15, C-18(a), L1-6, L1-8(a)), explain (C-2(a), C-19(a)), "state what can be deduced" (C-7(b)), "fully justify" (C-12).
 
@@ -77,7 +79,7 @@ Letters used for the unknown powers: a, b, c; α, β, γ; x, y, z. Letters used 
 | dynamic viscosity | ML⁻¹T⁻¹ | Pa s = kg m⁻¹ s⁻¹ | printed C2 p14, H p208 |
 | modulus of elasticity λ | MLT⁻² | N | printed C2 p15 |
 | Young's modulus | ML⁻¹T⁻² | | asked (2B-9) |
-| gravitational constant G | M⁻¹L³T⁻² | N m² kg⁻² | printed Cm C-14 |
+| gravitational constant G | M⁻¹L³T⁻² | N m² kg⁻² | printed Cm C-14, C2 p24 |
 | moment of inertia | ML² | kg m² | printed Cm C-18; asked 2D, OA-12 |
 | mass per unit length | ML⁻¹ | | printed L1m report on L1-3; asked MP-12 |
 | angular momentum (moment of momentum) | ML²T⁻¹ | | asked (2B-7) |
@@ -86,7 +88,7 @@ Letters used for the unknown powers: a, b, c; α, β, γ; x, y, z. Letters used 
 | sievert (J kg⁻¹) | L²T⁻² | J kg⁻¹ | asked (2C-2) |
 | angular velocity; angular acceleration | T⁻¹; T⁻² | rad s⁻¹; | printed C2 p10; asked 2B-5 |
 | frequency | T⁻¹ | Hz | printed C2 p14 |
-| volume rate of flow | L³T⁻¹ | m³ s⁻¹ | asked (H-7, OB-10); needed but not stated in L1-9(b) |
+| volume rate of flow | L³T⁻¹ | m³ s⁻¹ | printed L1m L1-9(b), not stated in the question; asked H-7, OB-10 |
 | angle, sin, cos, tan, ratios, μ, e | dimensionless | rad | printed C2 p5, p9–10, H p204 |
 
 ### 3.2 Statements of the method, with their conditions
@@ -103,7 +105,7 @@ Letters used for the unknown powers: a, b, c; α, β, γ; x, y, z. Letters used 
 | P8 | A formula may be predicted as a product of powers with a dimensionless constant, by equating the powers of M, L and T | only when the quantity is a product of powers; a sum such as ut + ½at² cannot be predicted | C2 p16; H p207–209; O p226 |
 | P9 | The right-hand side can involve no more than three independent quantities | with four or more unknown powers there are only three equations | H p209 |
 | P10 | The choice of quantities is a modelling assumption and may need review | | H p209 |
-| P11 | The method does not give the dimensionless constant | it needs data or mechanics (H Ex 9.5, H-3, H-4, H-5) | H p208 |
+| P11 | The method does not give the dimensionless constant | it needs data or mechanics (H Ex 9.5, H-3, H-4, H-5); with data, keep one consistent set of units | H p208 |
 | P12 | An angle cannot be detected by the method; its effect sits inside the constant | see the conflict in §8 | H p208 |
 | P13 | Units cannot always be recovered from dimensions | radians per second and hertz both sit on T⁻¹ | C2 p14 |
 | P14 | If one quantity is the only one carrying a base dimension and the left side has none of it, its power is 0 | C-19(a), L1-6 and L1-8(a) give a mark for it; not every zero power earns one | Cm and L1m: C-19(a), L1-6, L1-8(a) |
@@ -128,7 +130,7 @@ Every item is a row in [cases.md](cases.md); the table below is the index.
 | Change units | T8 | Cambridge, Hodder, one Oxford unit question; not in the exam entries |
 
 Variations inside styles that are easy to miss (each is a case row):
-- the form is not written for the student (H-3, H-8, H-10, OB-8, OB-9, MP-10(c), L1-8);
+- the form is not written for the student (H Ex 9.5(i), H-3, H-8, H-10, O Ex 2, OB-8, OB-9, MP-10(c), L1-8);
 - the left side is dimensionless (2C-13, 2C-14);
 - the answer is a family in terms of one power (2C-13(a));
 - the equation is a quotient to rearrange (MP-18);
@@ -207,11 +209,11 @@ The K-steps are the labels used in the exam record (J). A part has one primary l
 | E8 | Index laws and algebra: (ML⁻³)ᵝ written as MᵝL⁻³; terms not collected; index slips; minor algebraic errors | C-2, C-5, C-9, C-10, C-18, L1-3, L1-4, L1-6, L1-10 |
 | E9 | Simultaneous equations formed or solved wrongly | C-3, C-10, C-17, C-18 |
 | E10 | Terms joined with + where they multiply | C-10 |
-| E11 | "k is a constant" or "k has no units" instead of dimensionless | C-2, C-5 (C-5: "a constant") |
+| E11 | "k is a constant" or "k has no units" instead of dimensionless (the C-5 scheme does condone "no units" for 2π) | C-2, C-5 (C-5: "a constant") |
 | E12 | Writing [k] = 0 to mean dimensionless | C-9 |
 | E13 | The dimensions of a number factor not dealt with (2π not mentioned; ½ not known to be dimensionless) | C-5, C-18 |
 | E14 | Units (kg, m, s) used in place of M, L, T (rare where the report says how often) | C-3, C-5, C-6, C-9, C-10, C-17, L1-1; the C-7 and C-16 reports state what such working scores |
-| E15 | Notation: confusion over using M inside the notation; square brackets rarely used; notation unfamiliar | C-3, L1-1, L1-4 |
+| E15 | Notation or method unfamiliar: confusion over using M inside the notation; square brackets rarely used; a small minority unfamiliar with dimensional analysis | C-3, L1-1, L1-4, L1-7, L1-9 |
 | E16 | Wrong results for [k] such as T⁻¹, T⁻², LT⁻¹ or "dimensionless" | C-7 |
 | E17 | Wrong dimensions for a quantity, or those of k left out | C-6 |
 | E18 | Number left in front of the dimensions, as (5/2)MLT⁻² | L1-2 |
@@ -231,20 +233,18 @@ Reports exist for C-1 to C-10, C-16 to C-18 and L1-1 to L1-13. None for C-11 to 
 - The limits of the method: P8 to P10 above (H p209).
 
 ### 7.3 How the schemes treat units in place of dimensions
-The treatment is set question by question. It is not one rule.
+The general rule is printed in the C-7 report: in dimensional analysis questions students must use dimensions and not units, and SI units in their place score nothing. What varies from question to question is whether a unit can still earn a method mark. The C-17 report says units were accepted there because the question did not ask for dimensional analysis, that future questions may, and that the standard notation is advised.
 
 | Entry | Printed instruction |
 |---|---|
-| C-5 | first method mark "must use dimensions not units"; the next condones units |
+| C-5 | the mark for [2π] condones "no units"; the first method mark "must use dimensions not units"; the next condones units |
 | C-6(b) | first method mark "must not use units"; the next condones them |
 | C-7(a) | "use of units scores A0"; the report says no marks can be scored with SI units |
-| C-9(a), (b) | "do not condone use of units" |
-| C-16 | units condoned for the method mark only |
+| C-9(a), (b) | "do not condone use of units"; the report says standard units scored zero marks |
+| C-16 | units condoned for the method mark only; the expression must contain M, L and T |
 | C-17 | units condoned; the report says the question did not ask for dimensional analysis |
 
-Other marking points printed: C-17 gives full marks for correct values with no working (NMS 3/3); C-5 has a separate mark for [2π] = 1; C-12 has a mark for explaining that ½ is dimensionless, and the concluding mark does not depend on it; parts with a reasoning mark for a complete argument are C-9(a), C-14(a), C-15 and C-18(a) ("show") and C-16 ("find").
-
-Two reports give general advice. C-7: in dimensional analysis questions students must use dimensions and not units, and SI units in their place score nothing. C-17: units were accepted there because the question did not ask for dimensional analysis, but future questions may, so the standard notation is advised.
+Other marking points printed: C-17 gives full marks for correct values with no working (NMS 3/3); C-5 has a separate mark for [2π] = 1; C-12 has a mark for explaining that ½ is dimensionless, and the concluding mark does not depend on it; parts with a reasoning mark for a complete argument are C-6(b), C-9(a), C-12, C-14(a), C-15, C-16 and C-18(a).
 
 ## 8. Conflicts, ambiguities and printed defects
 
@@ -256,6 +256,7 @@ Two reports give general advice. C-7: in dimensional analysis questions students
 | X3 | MP-18 calls c only "a constant" yet needs it dimensionless, against the warning on C2 p14 (J). |
 | X4 | WIO 2.1 asks for "the correct formula". Consistency rules out two options; it cannot prove the third (P6) (J). |
 | X5 | 2B-10 and H-6 are the same trajectory, faulty in one (on purpose) and correct in the other. Not an error. |
+| X6 | Hodder says units are derived directly from dimensions (H p202, p213). Cambridge says it is not always possible, and in its checklist that you cannot predict units from dimensions, because some dimensionless quantities have units (C2 p14, p22). |
 
 Outside dimensional analysis, two printed models differ from standard physics by a number the method cannot see (J): the soap bubble P = 2S/R (two surfaces give 4S/R) and the factor 2π in X2. H-8 ignores buoyancy; MP-14(c) includes it.
 
@@ -279,11 +280,16 @@ Outside dimensional analysis, two printed models differ from standard physics by
 | L1 L1-13 | the Sun's mass is printed mₗ (letter l); the formula uses m₁ | |
 | C2 2A-11 | λ = h/(mv) is called an "energy–frequency relationship" | it relates wavelength to momentum |
 | Cm report on C-9 | the paragraph on part (b) blames errors on gt², which is in part (a)'s formula | |
+| Cm report on C-10 | the example of a wrong equation also has MT⁻² on the left, where v is LT⁻¹ | do not reuse it as an example with one error |
+| L1m L1-10(a) | writes mM/r² where the question has m₁m₂/r² | wording only |
+| C2 WE 2.10(a) | side note says "state a formula for A"; the formula is for T | wording only |
+| C2 p14, 2B-7(c), MP-14(c) | "PI" for the poiseuille symbol Pl; "sometimes call"; "though a medium" | typing slips |
 
-Ambiguous: OB-1 calls λ "a coefficient of elasticity" (a modulus, with the dimensions of force, is the reading that gives sensible results, J). OB-9 says "There is a dimensionless quantity in the equation" without saying which. OA-1(g) asks whether temperature is dimensionless, which the M, L, T system does not settle.
+Ambiguous: OB-1 calls λ "a coefficient of elasticity" (a modulus, with the dimensions of force, is the reading that gives sensible results, J). OB-9 says "There is a dimensionless quantity in the equation" without saying which. 2C-13 calls h "a relative depth", which could be read as a ratio; the question needs it to be a length (J). OA-1(g) asks whether temperature is dimensionless, which the M, L, T system does not settle.
 
 ## 9. Limits of this catalogue
 - The supplied textbook files print no answers to the exercises; every exercise answer is my own.
+- Cambridge's "Before you start" questions are prerequisite checks and have no rows in cases.md.
 - Only the MA page of each specification PDF was read. No formulae booklet was examined.
 - Mark-scheme credit codes beyond what is printed are out of scope (Harry's decision).
 - The exam files carry no paper dates; the only dates are on the two textbook reprints (2008, 2009).

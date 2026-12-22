@@ -8,7 +8,7 @@ Everything below was read as an image or from a clean text layer in this rerun, 
 |---|---|---|
 | AQA specification AS (7366) | 1 page (section 3.3.1) | MA1, MA2 |
 | AQA specification A-level (7367) | 1 page (section 3.3.1) | MA1, MA2: identical wording to AS |
-| Cambridge 2 (C2) chapter 2 | 25 | 2A pp 5–6, 2B pp 11–12, 2C pp 18–20, 2D pp 21–22, Mixed practice 2 pp 23–25, plus teaching pages and worked examples |
+| Cambridge 2 (C2) chapter 2 | 25 | 2A pp 5–6, 2B pp 11–12, 2C pp 18–20, 2D p21, Mixed practice 2 pp 23–25, plus teaching pages and worked examples |
 | Hodder 9 (H9) | 13 (printed 201–213) | Examples 9.1–9.5, Activity 9.1, Exercise 9.1 (pp 210–213), summary |
 | Oxford 7.3 (O7) | 4 (printed 224–227) | Examples 1–2, Exercise 7.3A, Exercise 7.3B |
 | Current paper C, scheme pack Cm | 7 + 14 pages | 20 questions, 20 schemes, 13 reports |
@@ -46,7 +46,7 @@ K1 dimensions of a quantity · K2 test consistency · K3 dimensions of an unknow
 | 2A 9 | (a) energy; (b) [λ] from E = λx²/2l | K1, K3 |
 | 2A 10, 11 | [G]; [h] from λ = h/(mv) | K3 |
 | 2B 1(a–c) | sums and differences of lengths | K1 |
-| 2B 2(a–d), 3 | dimensions of Σmv, KE difference, Σmx², ∫v dt, centre-of-mass expression | K1, K2 |
+| 2B 2(a–d), 3 | dimensions of Σmv, KE difference, Σmx², ∫v dt, centre-of-mass expression | K1 |
 | 2B 4(a–e) | v² = u² + 2as consistent; s = ut + ½at inconsistent; ½mv² − ½mu² = mgh consistent; impulse = Δ momentum consistent; T = 2π√(l²/g) inconsistent | K2 |
 | 2B 5 | angular acceleration; θ̈ = −(g/l)θ consistent | K1, K2 |
 | 2B 6 | SHM force law, [k] = MT⁻² | K3 |
@@ -67,6 +67,7 @@ K1 dimensions of a quantity · K2 test consistency · K3 dimensions of an unknow
 | 2C 13 | Froude number dimensionless: β = γ = −α/2; with α = 1 Fr = v/√(gh) | K4 |
 | 2C 14 | tan θ = vᵅrᵝg⁻¹: α = 2, β = −1 | K4 |
 | 2D | summary table of quantity, unit, dimensions | K1 |
+| WE 2.1–2.10 | worked examples: rows in [cases.md](cases.md) T1, T3 to T8 | K1 to K6 |
 | Mixed 1 | choose the formula that is a volume (C: hl(a+b)/2) | K2 |
 | Mixed 2 | density ML⁻³ so β = −3 | K1 |
 | Mixed 3 | [2π√(l/g)] = T; [d²v/dt²] = LT⁻³ | K1 |
@@ -81,7 +82,7 @@ K1 dimensions of a quantity · K2 test consistency · K3 dimensions of an unknow
 | Mixed 12 | tension; Mersenne's law f = (1/2l)√(F/μ) | K1, K4 |
 | Mixed 13 | ball bounce height (AQA 2009): α = 0, β = 2, γ = −1 | K4 |
 | Mixed 14 | pascal and poiseuille dimensions; Stokes v_T = A r²g(ρ − ρ₁)/μ | K1, K4 |
-| Mixed 15 | lift F = kρvᵝ…: α = 1, β = 2, γ = 1 | K4 |
+| Mixed 15 | lift F = kρ^α v^β A^γ: α = 1, β = 2, γ = 1 | K4 |
 | Mixed 16 | wave speed (AQA 2008): β = 0, α = γ = ½ | K4, K5 |
 | Mixed 17 | capillary rise h = AS/(ρrg); h ≈ 98 mm for the data given | K1, K4, K5 |
 | Mixed 18 | F/(dᵅuᵝρᵞ) = c: α = 2, β = 2, γ = 1 | K4 |
