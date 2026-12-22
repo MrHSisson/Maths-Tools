@@ -335,7 +335,20 @@ Full lists: [exam-record-current §5](exam-record-current.md), legacy records "P
 | H p239–240, E10.7 | μ is 0.9 in the text and 0.4 in the figure; 29.5 N for 24.5 N |
 | O p804, Example 5 | Moment printed −27i + 17j + 24k; correct −27i − j (27.0 N m) |
 
-**Repeats.** C8 8E Q16 and C9 Mixed Q15 are word for word the same: count once. Near-repeats within Oxford: books-notes §6. No two books disagree on a standard result they both print (books-notes §6, J).
+**Repeats.** C8 8E Q16 and C9 Mixed Q15 are word for word the same: count once.
+
+**Book reprints of legacy-pack entries** (matched on data; the books' own year tags agree that they are AQA reprints). They are not independent evidence that a chain is common.
+
+| Book item | Entry | Book item | Entry |
+|---|---|---|---|
+| C8 8E Q16; C9 Mixed Q15 | L1-5 | C8 Mixed Q14 | L1-44 |
+| C8 Mixed Q6 | L1-15 | C9 Mixed Q6 | L1-14 |
+| C8 Mixed Q10 | L1-21 | C9 Mixed Q9 | L1-19 |
+| C8 Mixed Q11 | L1-39 | C9 Mixed Q10 | L1-4 |
+| C8 Mixed Q12 | L1-33 | C9 Mixed Q12 | L1-9 |
+| C8 Mixed Q13 | L1-11 | C9 Mixed Q14 | L1-7 |
+
+C8 Mixed Q9 (tagged 2015) has no counterpart among the 108 entries. Other repeats between the exam packs and the books were not searched for systematically. Near-repeats within Oxford: books-notes §6. No two books disagree on a standard result they both print (books-notes §6, J).
 
 ## 9. Limits
 
