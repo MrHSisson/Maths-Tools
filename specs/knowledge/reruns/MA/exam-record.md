@@ -4,7 +4,7 @@ Every entry below was solved from the question page before its scheme was opened
 
 Source sets (private, kept outside Git): **C** = current paper, 20 questions, scheme pack **Cm** (14 pp: schemes pp 2–11, reports pp 12–14); **L1** = Legacy 1 paper, 13 questions, scheme pack **L1m** (13 pp: schemes pp 2–11, reports pp 12–13). Mark totals check: C = 64 marks over 29 parts; L1 = 74 marks over 18 parts.
 
-Tags are the MA K-steps defined in [guide.md](guide.md): K1 dimensions of a quantity; K2 test consistency; K3 dimensions of an unknown; K4 predict a formula (powers); K5 interpret and use the result; K6 convert units (textbook only). AO codes are those printed on Cm (L1m prints none). Mark-type codes: B, M, A, E, R as printed. Credit-code detail beyond what is printed is out of scope by Harry's decision.
+Tags are the MA K-steps (a navigation index of my own; [catalogues.md](catalogues.md) §6): K1 dimensions of a quantity; K2 test consistency; K3 dimensions of an unknown; K4 predict a formula (powers); K5 interpret and use the result; K6 convert units (textbook only). AO codes are those printed on Cm (L1m prints none). Mark-type codes: B, M, A, E, R as printed. Credit-code detail beyond what is printed is out of scope by Harry's decision.
 
 ## Current paper (C)
 
@@ -82,6 +82,7 @@ The 58 earlier findings were used as a checklist, not as evidence. Checked this 
 - **C-12 (F-MA-1..4): confirmed.** The question is a consistency check on s = ut − gt²/2 (displacement, not position), with ½ treated as a dimensionless number, with the R1 independent of E1.
 - **C-18: confirmed.** Part (a) gives [I] = ML² from the energy formula; part (b) needs (a) before the powers can be found. The weight W has dimensions of force, MLT⁻².
 - **C-9(b):** α = ½, β = 1, both found from the typical solution. The mark wording "α or β" on the A1 is a printed loose phrase; the typical solution gives both values.
-- **C-9, C-2(a), C-5:** the examiner reports show that "constant", "no units" and "[k] = 0" are not the same as "dimensionless". This distinction is a first-rank assessment error and goes into the guide's error list.
-- **Repeats.** L1-5 is word-for-word the same question as Cambridge 2 Mixed practice Q13 ("© AQA 2009"); L1-6 is the same question as Cambridge 2 Mixed practice Q16 ("© AQA 2008"). So the Legacy 1 paper and textbook mixed exercises overlap. See the repeat families in [guide.md](guide.md).
+- **C-9, C-2(a), C-5:** the examiner reports show that "constant", "no units" and "[k] = 0" are not the same as "dimensionless". These are in the error list ([catalogues.md](catalogues.md) §7.1).
+- **C-19(a) scheme slip (found 22 Dec 2026).** The scheme's dimensional equation writes density as MT⁻³; it is ML⁻³. c = 0 still follows from the mass dimension.
+- **Repeats.** L1-5 is word-for-word the same question as Cambridge 2 Mixed practice Q13 ("© AQA 2009"); L1-6 is the same question as Cambridge 2 Mixed practice Q16 ("© AQA 2008"). So the Legacy 1 paper and textbook mixed exercises overlap. See [catalogues.md](catalogues.md) §5.2.
 - **Examiner-report coverage.** Reports exist for C-1..10 and C-16..18 (13 entries, with C-9 and C-10 written up in part) and for all 13 L1 entries: 26 numbered reports in all. C-11..15, C-19 and C-20 have none.

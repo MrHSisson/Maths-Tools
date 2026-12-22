@@ -1,6 +1,6 @@
 # MA coverage reconciliation (self-checked)
 
-Everything below was read as an image or from a clean text layer in this rerun. K-tags are defined in [guide.md](guide.md). Historical records ([draft.md](../../mechanics/MA-dimensional-analysis/draft.md), [exam-lookup.md](../../mechanics/MA-dimensional-analysis/exam-lookup.md), [review.md](../../mechanics/MA-dimensional-analysis/review.md)) were used as read-only leads.
+Everything below was read as an image or from a clean text layer in this rerun, and every page was viewed again as an image for the overview-first rebuild on 22 Dec 2026. K-tags: K1 to K6 as listed below; they are a navigation index of my own. Historical records ([draft.md](../../mechanics/MA-dimensional-analysis/draft.md), [exam-lookup.md](../../mechanics/MA-dimensional-analysis/exam-lookup.md), [review.md](../../mechanics/MA-dimensional-analysis/review.md)) were used as read-only leads.
 
 ## Source pages, both directions
 
@@ -139,6 +139,7 @@ K1 dimensions of a quantity · K2 test consistency · K3 dimensions of an unknow
 - **Cm C-10(b):** the T-equation line prints "1 = −2a" where −1 = −2a is correct (a = ½ printed correctly).
 - **L1m L1-11:** the first line prints "LT²" for the dimensions of a and g; the correct LT⁻² is used in the working.
 - **Cm C-9(b):** the A1 descriptor reads "correct values for α or β" while the typical solution gives both; a loose phrase, not a maths error.
+- **Further defects found on 22 Dec 2026** (Cm C-19(a), Cambridge 2B Q5, WE 2.10(c), 2C Q11(b), Hodder Q8(iv) and Example 9.5(ii), Oxford 7.3A Q9 and Q12, 7.3B Q9): listed with the rest in [catalogues.md](catalogues.md) §8.2.
 - **Hodder 9 Q4(iii)** and similar data items: the printed answers were not on the pages supplied. Values quoted in this coverage file for H9 and C2 numerical parts (k = 150, 36.7 s, 7.70, 0.2126 m³ s⁻¹, 0.113 cm, Kepler K, G in Earth units, A ≈ 1.98, h ≈ 98 mm, 52 J) are my own computation.
 - **Oxford 7.3A Q1(g):** "Temperature" is listed among the quantities; it is outside the M, L, T system and is neither dimensionless nor expressible in M, L, T. The book's answer was not on the pages supplied, so how the book intends it is unknown. Do not use it in a generated question without an explicit decision.
 - **Cambridge 2 2B Q10 vs Hodder 9 Q6:** the same projectile equation is inconsistent in the first (gx sec²θ/(2v²), a deliberate fault) and consistent in the second (gx²…). Not an error, a deliberate pair.

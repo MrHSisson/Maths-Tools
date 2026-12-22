@@ -69,6 +69,17 @@ Keep one retrievable record per question, with part-level detail wherever the ta
 5. Compare current and legacy wording, scope and assessment conventions. Keep legacy material usable for mathematical variation, clearly marked where outside current scope. Where only allocations can be established, mark “allocations only” and prohibit marking-level reuse. When the scheme is defective, preserve the question, state the defect and restrict reuse.
 6. Connect repeats and reprints across books, packs and topics. Keep every locator. Report source appearances separately from distinct tasks. Never use duplicates to imply frequency. A question match alone does not establish matching scheme or report provenance.
 
+### Overview first: the order of work (agreed by Harry, 22 Dec 2026)
+
+Do not write a topic chronologically, page by page, turning each example into a rule as it appears. For each topic:
+
+1. Read every source page first: textbooks, then exam questions, schemes and reports.
+2. For each idea, build a **case table** from all the worked examples, exercise questions and exam parts that use it: what is given, what is asked, which conditions or assumptions apply, what differs from the other cases, and the locator.
+3. Write a rule, condition or frequency statement only from a completed case table, so that it holds for every row, or names the rows it does not hold for.
+4. Keep the case tables in the topic folder (`cases.md`), so an auditor can test each rule against its rows.
+
+For MA and later topics the maintained form is `roadmap.md` (readable route through the topic) and `catalogues.md` (lookup layer), as described in [audit-criteria.md](audit-criteria.md), not a single guide with generator families.
+
 ### C. Consolidated topic guide
 
 Start with a short map of what the topic covers, how the ideas connect, and how to choose a method from the information given. Organise the main text by mathematical decision, not publisher or source order. Preserve useful IDs, split mixed families and cross-reference neighbouring topics. For each K-step include the following in a coherent explanation.
