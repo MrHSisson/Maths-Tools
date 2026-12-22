@@ -8,8 +8,9 @@ Branch: `claude/lucid-newton-iazkac`. Base: main d32ec1aa plus the corrected Mec
 
 | Topic | Current guide | Status | Last saved unit | Next |
 |---|---|---|---|---|
-| MC | [MC/guide.md](MC/guide.md) (label: ready for stated uses, with named exclusions; self-checked) | MC complete for stated uses | Guide complete (Parts 1–5 with generator and extension sections), exam record for 138 entries, 267 exercises, 109 S definitions ([s-register.md](MC/s-register.md)), 52 report observations verified | Next topic: MA. Open items for MC: the four spec pages and mark-by-mark credit for legacy entries |
-| MA, MB, MD, ME | history only | Not started | none | after MC |
+| MC | [MC/guide.md](MC/guide.md) (label: ready for stated uses, with named exclusions; self-checked) | MC complete for stated uses | Guide complete (Parts 1–5 with generator and extension sections), exam record for 138 entries, 267 exercises, 109 S definitions ([s-register.md](MC/s-register.md)), 52 report observations verified | Next topic: MB. Open items for MC: the four spec pages and mark-by-mark credit for legacy entries |
+| MA | [MA/guide.md](MA/guide.md) (label: ready for stated uses, with named exclusions; self-checked) | MA complete for stated uses | Guide (decisions, K1–K6, generator families, trial), exam record for 33 entries (47 parts, 138 marks, 26 reports), coverage for 82 page positions and 87 textbook questions ([coverage.md](MA/coverage.md)) | Next topic: MB. MA open items: textbook answers not in supplied pages (own derivations); no second-model audit |
+| MB, MD, ME | history only | Not started | none | after MA |
 | DA to DG | history only | Not started | none | after Mechanics |
 
 ## MC progress record
