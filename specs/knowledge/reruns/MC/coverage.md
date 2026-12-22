@@ -13,7 +13,7 @@ Read in this rerun against the originals. Counts compare the printed exercise wi
 | Oxford 7 | 7.1A / 7.1B / 7.2A / 7.2B | 15 / 28 / 10 / 14 = 67 | 67 | yes |
 | **Total** | | **267** | **267** | yes |
 
-Source labels to follow: Hodder 5.2 Q9–10 and Hodder 5.3 Q12–13 are printed as needing A-level content (seen on the pages). Hodder 8.4 carries no such flag on its pages. Oxford 7.1A Q13–15 and 7.1B Q20–28 sit in "Full A Level" panels, and 7.2B Q12–14 likewise. Cambridge 5 contains Proof 1 and 5B Q18 as proofs.
+Source labels to follow: Hodder 5.2 Q9–10 and Hodder 5.3 Q12–13 are printed as needing A-level content (seen on the pages). Hodder 8.4 carries no such flag on its pages. Oxford 7.1A Q13–15 and 7.1B Q20–28 sit in "Full A Level" panels, and 7.2B Q12–14 likewise. Cambridge 5 contains Proof 1 and 5B Q18 as proofs. Hodder 5 also prints page-level A-level panels on p104 (work with a force resolved, Example 5.11) and p111 (power with a force resolved, Example 5.15); the book's own flags are not complete (see catalogues §4.1a), so level tags rest on the AQA wording. The 18 Hodder 5, 8 Hodder 8 (7 examples and Activity 8.1) and 11 Oxford worked-example rows are in catalogues §4.1a.
 
 ## Exam entries
 
