@@ -1,6 +1,6 @@
 # MA · Dimensional analysis
 
-**Layer 1b awaits Claude.** [Private index](https://drive.google.com/file/d/1GrDy2LC5QeSA8s_7HeRRtoU7VOnl-EVM/view) · [Scope and gaps](review.md) · [Machine handoff](handoff.json)
+**Layer 1b corrections await Claude’s recheck.** [Private index](https://drive.google.com/file/d/1GrDy2LC5QeSA8s_7HeRRtoU7VOnl-EVM/view) · [Scope and gaps](review.md) · [Machine handoff](handoff.json)
 
 Dimensional analysis. MA1–2 at AS and A-level. AS PDF and print 16. A-level PDF 19, print 20. 82 supplied page positions across 9 working PDFs, 33 exam entries and 26 numbered reports. Exclude surrounding clauses and unavailable material.
 

@@ -6,6 +6,8 @@ Q gives question PDF pages. Scheme and report use the matching m file. Report is
 
 [Paper comparisons and possible repeats](provenance.md)
 
+Use the fraction in L2-37(b) when checking the decimal speed. See the [audit notes](review.md) before reuse.
+
 ## Current
 
 | Entry | Reasoning | Main demand | Q | Scheme | Allocation | Report |

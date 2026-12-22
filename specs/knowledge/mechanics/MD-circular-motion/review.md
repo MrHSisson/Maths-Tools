@@ -1,8 +1,22 @@
 # MD review
+## 2026-12-22 · Layer 1b corrections for recheck
+
+Claude’s independent audit of 84d00f196171b3842f833a8e1d4825c1a688ea89 on 21–22 December passed the exam extraction and provenance within the reported scope. The comparison table required changes. Claude viewed the exam figures and read the named exercise sets. Textbook answers were outside the recomputation. The notes below distinguish print from recomputation.
+
+- F-MD-1. C-12 and C-28 now include the earlier, higher-mark demands.
+- F-MD-2. Keep printed totals separate from code counts. L2-13(b) has four codes for three marks and L2-29(a)(ii) five for four. L2-16(b)(i) has a bracketed A1, printed three against four allocated, so part totals sum to 15 against 16. C-16 prints six in the scheme against nine in the question.
+- F-MD-3. L2m reports 22 and 23 repeat each other. There is no report evidence for L2-23(d).
+- F-MD-4. Distinguished O24 worked examples, section start and exercise questions.
+- F-MD-5. L2-28(b)(i) prints 11mg/5. Taking inward as positive gives R = 4mg/15 − mg = −11mg/15. The reaction is upward, magnitude 11mg/15. Part (ii) agrees at 23mg/30.
+- F-MD-6. L2-16(b)(i) omits the half in the first method’s initial kinetic energy. Use ½mu² + mgr sin θ = ½mv². The alternative method is correct.
+- F-MD-7. L2-27(b) needs √300/20 in place of √30/20. The final √3/2 and tension 22.6 N stand.
+- F-MD-8–15. Updated theory and figure spans, split angular acceleration from constraint work, isolated banking and excluded orbit questions. Claude viewed but did not recompute L1-6, L1-7 and L1-11.
+
+Codex corrected the private textbook locator, checked the downloaded revision and updated the manifest. The PDF and page-image records, exam allocations, totals and report starts are unchanged. Recheck the revised locator against print and the related draft references before closing these findings. No Layer 2 approval is implied.
 
 ## 2026-12-21 · Codex author check
 
-Pending independent two-way Layer 1b audit. No receipt. Harry requested early drafts in this batch. Keep drafts outside the audit decision and recheck them against approved inputs before use.
+At the author check, the independent audit was pending. Harry requested early drafts in this batch. Keep drafts outside the audit decision and recheck them against approved inputs before use.
 
 MD1–3 at AS, MD1–6 at A-level. AS PDF and print 18. A-level PDF 21, print 22. Cambridge 4 and 7, Hodder 7 and 12, Oxford 9 and 24. Hodder print 155–174 and 289–307, Oxford 261–274 and 753–778. Hodder 7 joins at 17/18. C4 PDF 22 has an empty search block. Use chapter PDF positions for Cambridge. No reliable printed folios assigned.
 

@@ -27,3 +27,7 @@ Screened legacy entries against the 306 PDF pages of [M1](https://pmt.physicsand
 | L1-30 | P6214/Jun08/MM2B Q3 | M2 p 30 |
 | L1-35 | P92070/Jan07/MM2B Q4 | M2 p 13 |
 | L1-36 | P94380/Jun07/MM2B Q2 | M2 p 19 |
+
+## Textbook extract
+
+C9 PDF p 10 is blank in the supplied extract. It stays in the page sequence and represents no missing content.

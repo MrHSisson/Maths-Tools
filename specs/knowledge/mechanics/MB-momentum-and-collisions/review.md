@@ -1,14 +1,24 @@
 # MB review
+## 2026-12-22 · Layer 1b corrections for recheck
+
+Claude’s independent audit of 84d00f196171b3842f833a8e1d4825c1a688ea89 on 21–22 December passed the exam extraction and provenance within the reported scope. The comparison table required changes. Claude viewed the exam figures and read the named exercise sets. Textbook answers were outside the recomputation. The notes below distinguish print from recomputation.
+
+- F-MB-1–4. C6 6B ends on p 13. Oxford introduces components on p 9. Exercise 8.3A Q1–6 is complete before the gap.
+- F-MB-5. L2-37(b) prints 0.82 m/s. The printed fraction 20/11 gives approximately 1.82 m/s.
+- F-MB-6–11. Distinguished variable forces, vector impulse, collisions and plane impacts. Recorded publisher level and extension labels.
+- Exceptions to recomputation include L2-20(b), L2-21(iii) and explanations in C-9(b) and C-7(c). Intermediate scheme lines were not exhaustively checked.
+
+Codex corrected the private textbook locator, checked the downloaded revision and updated the manifest. The PDF and page-image records, exam allocations, totals and report starts are unchanged. Recheck the revised locator against print and the related draft references before closing these findings. No Layer 2 approval is implied.
 
 ## 2026-12-21 · Codex author check
 
-Pending independent two-way Layer 1b audit. No receipt. Harry requested early drafts in this batch. Keep drafts outside the audit decision and recheck them against approved inputs before use.
+At the author check, the independent audit was pending. Harry requested early drafts in this batch. Keep drafts outside the audit decision and recheck them against approved inputs before use.
 
 MB1–4 at AS and A-level. AS PDF and print 16–17. A-level PDF 20, print 21. Cambridge 3 and 6, Hodder 6, Oxford 8. Hodder print 120–154, Oxford 235–250 and 252–260. Cambridge 3 joins at 31/32. Hodder joins at 17/18 and 34/35. The full-book working files also skip Oxford 251. Use chapter PDF positions for Cambridge. No reliable printed folios assigned.
 
 C 34, L1 40 and L2 37. Cm schemes 2–29, reports 30–36. L1m schemes 2–41, reports 42–47. L2m schemes 2–42, reports 43–47. The first page of each scheme file is retained. 111 position pairs, 100 numbered report headings. Printed question totals sum to 827, printed scheme totals to 827. Part allocations were checked against question totals where present. This does not establish semantic alignment, token coverage or the number of distinct sittings.
 
-**Limits.** Oxford print 251 missing between O 16 and 17, including a break in 8.3A. Cm has no numbered reports for 19–24 or 30–34.
+**Limits.** Oxford print 251 missing between O 16 and 17, after worked Example 4 and before 8.3B. Exercise 8.3A Q1–6 is complete. Cm has no numbered reports for 19–24 or 30–34.
 
 ## Image and access ledger
 

@@ -6,6 +6,8 @@ Q gives question PDF pages. Scheme and report use the matching m file. Report is
 
 [Paper comparisons and possible repeats](provenance.md)
 
+Check the sign and magnitude of the reaction in L2-28(b)(i) and the scheme discrepancies for C-16, L2-13, L2-16, L2-27 and L2-29. See the [audit notes](review.md) before reuse.
+
 ## Current
 
 | Entry | Reasoning | Main demand | Q | Scheme | Allocation | Report |
@@ -21,7 +23,7 @@ Q gives question PDF pages. Scheme and report use the matching m file. Report is
 | C-9 | MD-K4 | Qualify the equality from the idealised swing using an inequality | 5 | 5 | 6+2 | 21 |
 | C-10 | MD-K3 | Show the inward horizontal resultant | 6 | 6 | 1+2+1 | 21 |
 | C-11 | MD-K3 | Compute the resultant for a horizontal bend | 6 | 6 | 2 | 21 |
-| C-12 | MD-K4 | Check measured tension against the model at the lowest point | 6–7 | 6–7 | 3+1+6+2 | 21 |
+| C-12 | MD-K4 | Find the speed, state a modelling assumption and find maximum tension, then check the measured tension at the lowest point | 6–7 | 6–7 | 3+1+6+2 | 21 |
 | C-13 | MD-K3 | Combine extension and radial balance to select a radius | 7–8 | 7–8 | 1+4+2+1 | 22 |
 | C-14 | MD-K2 | Prove constant resultant magnitude from vector motion | 8 | 9 | 4+3 | 22 |
 | C-15 | MD-K3 | Bound speed on a bend and critique the road model | 8 | 10 | 4+1 | — |
@@ -37,7 +39,7 @@ Q gives question PDF pages. Scheme and report use the matching m file. Report is
 | C-25 | MD-K3 | Derive a safe speed then critique a wet-road friction range | 14 | 17 | 4+2 | 24 |
 | C-26 | MD-K3 | Recognise the resultant on a moving child | 14 | 17 | 1 | — |
 | C-27 | MD-K3 | Solve for a conical pendulum and identify assumptions about the string | 15 | 18 | 2+3+1 | — |
-| C-28 | MD-K4 | Relate a varying contact force to friction along a curved slide | 15–16 | 19 | 3+2+2+1 | — |
+| C-28 | MD-K4 | Find speed at D and the loss-of-contact angle, assess air resistance and relate contact force to friction | 15–16 | 19 | 3+2+2+1 | — |
 
 ## Legacy 1
 

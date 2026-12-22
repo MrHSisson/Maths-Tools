@@ -3,17 +3,30 @@
   "qualification": "AQA Further Mathematics 7366 and 7367",
   "scope": "Dimensional analysis. MA1–2 at AS and A-level. AS PDF and print 16. A-level PDF 19, print 20. 82 supplied page positions across 9 working PDFs, 33 exam entries and 26 numbered reports. Exclude surrounding clauses and unavailable material.",
   "sources": "https://drive.google.com/file/d/1GrDy2LC5QeSA8s_7HeRRtoU7VOnl-EVM/view",
-  "sourceRevision": "25c2cb66502703cf66708f6054bc8c7fc58b84384117e3cde17dbbe61ecb7b08",
+  "sourceRevision": "e82532cfb12184de37fbabceded1777fbbe7d566236231fa3bcf247b9d1d6518",
   "layer": "1b",
-  "step": "audit",
+  "step": "recheck",
   "extraction": null,
   "abstraction": null,
-  "findings": [],
+  "findings": [
+    "F-MA-1",
+    "F-MA-2",
+    "F-MA-3",
+    "F-MA-4",
+    "F-MA-5",
+    "F-MA-6",
+    "F-MA-7",
+    "F-MA-8",
+    "F-MA-9",
+    "F-MA-10",
+    "F-MA-11",
+    "F-MA-12"
+  ],
   "limits": [
     "Cm has no numbered reports for 11–15 or 19–20. Oxford covers the supplied section 7.3 only.",
-    "Use page images for notation. Search and OCR can omit content. No independent access or fidelity decision yet."
+    "Use page images for notation. Search and OCR can omit content. The revised inventory needs independent recheck."
   ],
-  "next": "Audit Layer 1b only. Compare every original with the extract and every extract with print, including question parts, scheme codes and reports. Return file and page ranges seen, unread ranges, stable findings and a scoped verdict. Stop before Layer 2 review.",
+  "next": "Recheck the corrected textbook inventory against print, the affected references and adjacent cases. Reconcile each finding with review.md and return a scoped Layer 1b decision. Keep the provisional Layer 2 draft separate.",
   "dependsOn": [
     "specs/knowledge/methodology.md",
     "specs/knowledge/workflow.md",

@@ -6,6 +6,8 @@ Q gives question PDF pages. Scheme and report use the matching m file. Report is
 
 [Paper comparisons and possible repeats](provenance.md)
 
+Check the printed exponents in C-10(b) and L1-11. See the [audit notes](review.md) before reuse.
+
 ## Current
 
 | Entry | Reasoning | Main demand | Q | Scheme | Allocation | Report |
@@ -21,7 +23,7 @@ Q gives question PDF pages. Scheme and report use the matching m file. Report is
 | C-9 | MA-K4 | Establish a dimensionless factor before predicting shallow-water wavelength | 3 | 5 | 2+3 | 13 |
 | C-10 | MA-K4 | Convert the given gravitational units before matching powers for orbital speed | 3–4 | 5–6 | 1+4 | 13 |
 | C-11 | MA-K1 | Recognise force dimensions | 4 | 6 | 1 | — |
-| C-12 | MA-K2 | Justify consistency of a height expression | 4 | 7 | 4 | — |
+| C-12 | MA-K2 | Justify dimensional consistency of a displacement expression | 4 | 7 | 4 | — |
 | C-13 | MA-K4 | Determine stiffness dimensions before matching the model powers | 4–5 | 7 | 1+3 | — |
 | C-14 | MA-K4 | Derive gravitational dimensions and reuse them for a time law | 5 | 8 | 2+3 | — |
 | C-15 | MA-K1 | Deduce angular speed dimensions | 5 | 8 | 2 | — |

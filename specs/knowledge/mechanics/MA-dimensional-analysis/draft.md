@@ -1,6 +1,6 @@
 # MA · Layer 2 working draft
 
-**Unverified.** Harry requested an early draft on 21 December 2026. [Layer 1b](README.md) awaits independent review. Reconcile every claim after that decision. No approved mapping or teaching decision follows from this file.
+**Unverified.** Harry requested an early draft on 21 December 2026. [Layer 1b](README.md) awaits independent recheck of the corrections. Reconcile every claim after that decision. No approved mapping or teaching decision follows from this file.
 
 [Exam lookup](exam-lookup.md) gives provisional principal demands and locators for each collection.
 
@@ -12,14 +12,14 @@ MA1 covers deriving dimensions and testing consistency. MA2 covers prediction an
 
 ## Reasoning and boundaries
 
-- **MA-K1 · Derive.** In mechanics represent a dimension by the exponents of mass, length and time. Multiplication adds these triples and raising to a power scales them. From speed as length per time and acceleration as change in velocity per time, force has dimensions $MLT^{-2}$. Work done along a displacement has dimensions $ML^2T^{-2}$, hence power has $ML^2T^{-3}$. A change of units can change the numerical value without changing these exponents. Cambridge C2 pp 4–5, 14–16 and 21–22, Oxford O7 p 2 and C-1.
-- **MA-K2 · Check.** Terms being added must share dimensions. Compare each term with the other side. One mismatch disproves consistency. Agreement cannot certify a physical law because multiplication by any dimensionless number preserves dimensions. Hodder H9 pp 6–8 and Oxford O7 pp 1–2.
+- **MA-K1 · Derive.** In mechanics represent a dimension by the exponents of mass, length and time. Multiplication adds these triples and raising to a power scales them. From speed as length per time and acceleration as change in velocity per time, force has dimensions $MLT^{-2}$. Work done along a displacement has dimensions $ML^2T^{-2}$, hence power has $ML^2T^{-3}$. A change of units can change the numerical value without changing these exponents. For each base unit, raise the ratio of old unit size to new unit size to its dimensional exponent. Multiply the old numerical value by the product of these factors. Cambridge C2 pp 4–5, 14–16 and 21, H9 pp 2–6, Oxford O7 p 2 and C-1.
+- **MA-K2 · Check.** Terms being added must share dimensions. Compare each term with the other side. One mismatch disproves consistency. Agreement cannot certify a physical law because multiplication by any dimensionless number preserves dimensions. Hodder H9 pp 6–9 and Oxford O7 pp 1–2.
 - **MA-K3 · Infer a coefficient.** Isolate the unknown dimension by dividing the target dimension by the product of known factors. Constancy alone imposes no zero-exponent condition. The notation $[k]=1$ fixes the dimension, leaving the numerical value free. C2 pp 14–17, C-2(a) and C-5.
-- **MA-K4 · Predict.** For a proposed product of powers with dimensionless prefactor, equate each base exponent separately. A zero power removes that factor from the product. If two exponent vectors are dependent, their individual powers may be indeterminate. Indeed adding a multiple of any zero-sum combination to one solution preserves the target. Even a unique solution leaves the prefactor undetermined. Deductions from MA-K1 and C2 p 17, H9 p 8, O7 p 3. The linear-dependence observation is a mathematical limit on the method, beyond the explicit wording of MA2.
+- **MA-K4 · Predict.** For a proposed product of powers with dimensionless prefactor, equate each base exponent separately. A zero power removes that factor from the product. If two exponent vectors are dependent, their individual powers may be indeterminate. Multiplying one solution by any power of a dimensionless combination of the quantities preserves the target dimensions. Even a unique solution leaves the prefactor undetermined. Deductions from MA-K1 and C2 p 17, H9 pp 8–9, O7 7.3B Q6 and Q9. The linear-dependence observation is a mathematical limit on the method, beyond the explicit wording of MA2.
 
 ## Variations and publisher comparison
 
-C2 separates deriving dimensions, checking formulae and changing units before prediction. Its 2D table on pp 21–22 is a reference-completion task. H9 pp 7–8 draws attention to the limits of a successful check and an angle that dimensional matching cannot determine. O7 pp 1–4 juxtaposes checking with prediction. The pendulum discussions in C2 p 17 and O7 p 3 share the same reasoning. Changing the physical object alone need not introduce a new type. Finding the dimensions of a free coefficient and solving for powers under a dimensionless-coefficient assumption do require different arguments.
+C2 separates deriving dimensions, checking formulae and changing units before prediction. Its 2D table on p 21 is a reference-completion task. H9 pp 7–8 draws attention to the limits of a successful check and an angle that dimensional matching cannot determine. O7 pp 1–4 juxtaposes checking with prediction. The pendulum discussions in C2 p 17 and O7 p 3 share the same reasoning. Changing the physical object alone need not introduce a new type. Finding the dimensions of a free coefficient and solving for powers under a dimensionless-coefficient assumption do require different arguments.
 
 ## Exercise sets to compare
 
@@ -27,9 +27,14 @@ These are provisional starting points by reasoning step. A set can include other
 
 | Step | Sets and chapter PDF pages | Distinction to check |
 |---|---|---|
-| K1 | C2 2A pp 5–6 and 2D pp 21–22, O7 7.3A p 2 | Distinguish deriving from definitions, recognising a dimensionless quantity and completing a table of dimensions and units. |
-| K2–K4 | C2 2B pp 11–12 and 2C pp 18–20, H9 9.1 pp 10–13, O7 7.3B pp 3–4 | Identify what is given. A supplied equality can be tested term by term. An unknown coefficient or unknown powers reverse the direction of the calculation. |
-| Mixed | C2 pp 23–25 | Decide first whether the claim concerns dimensions or numerical units. |
+| K1 | C2 2A pp 5–6, 2C Q1–4 pp 18–20, 2D p 21, H9 pp 2–6, O7 7.3A Q1–3 p 2 | Derive from definitions and identify dimensionless quantities. Compare Activity 9.1 on p 5 and the H9 table on p 6 with 2D. C2 p 22 ends the checklist. |
+| K1 | C2 Example 2.8 p 16, 2C Q7(b), Mixed Q6(b), H9 Example 9.2 p 5 | Convert units by applying each base-unit scale factor to its own power. |
+| K2 | C2 2B pp 11–12, 2C Q5, Q6(a), Q10, O7 7.3A Q4–5 and Q13 | Test equal dimensions term by term. |
+| K3 | O7 7.3A Q6–12 | Find the dimensions of an unknown in a supplied relation. |
+| K2–K4 | C2 2C pp 18–20, H9 9.1 pp 10–13, O7 7.3B pp 3–4 | Compare choosing between models (7.3B Q6) with indeterminate powers (Q9). H9 p 9 limits the method to the assumed power model and at most three independent dimensions. |
+| Mixed | C2 pp 23–25 | Q1–2 are single-answer multiple choice. Q13 and Q16 reprint AQA 2009 and 2008 respectively. Distinguish unit conversion from fitting a constant. |
+
+After the powers are known, divide an observed value by the predicted product to estimate the numerical prefactor. This requires data beyond K3–K4. See C2 Example 2.10(c), Mixed Q11(c), Q17(d), O7 7.3B Q10(b) and H9 Q2(iii), Q3(iii–iv), Q4(iii), Q7(iii–iv), Q8(iv), Q9(iii) and Q11. Q9(iii) builds units from Earth data and Q11 uses Kepler’s law.
 
 ## Assessment evidence
 

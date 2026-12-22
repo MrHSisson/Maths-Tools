@@ -6,6 +6,8 @@ Q gives question PDF pages. Scheme and report use the matching m file. Report is
 
 [Paper comparisons and possible repeats](provenance.md)
 
+Do not reuse L2-19 as a worked example until the question and scheme forces are reconciled. Check the C-8 report, C-12 allowance and L2-28 force sign. See the [audit notes](review.md) before reuse.
+
 ## Current
 
 | Entry | Reasoning | Main demand | Q | Scheme | Allocation | Report |
@@ -13,7 +15,7 @@ Q gives question PDF pages. Scheme and report use the matching m file. Report is
 | C-1 | ME-K1 | Compare the centre coordinates of equal square components | 1 | 2 | 1 | 14 |
 | C-2 | ME-K4 | Derive the exact magnitude of a moment from vectors | 1 | 2 | 3 | 14 |
 | C-3 | ME-K2 | Integrate a semicircle and use its centre in suspension | 1 | 2–3 | 5+3 | 14 |
-| C-4 | ME-K3 | Derive a range for sliding before toppling of a rotated region | 2 | 3–4 | 4+1+1+4 | 14 |
+| C-4 | ME-K3 | Integrate to locate the centre of mass of the solid of revolution, then derive the range for sliding before toppling | 2 | 3–4 | 4+1+1+4 | 14 |
 | C-5 | ME-K4 | Recognise a planar moment magnitude | 2 | 4 | 1 | 14 |
 | C-6 | ME-K1 | Measure the centre of a disc and rectangle from a specified side | 3 | 4 | 1 | 14 |
 | C-7 | ME-K2 | Use a rotated region to determine an orientation | 3–4 | 5 | 5+2 | 14 |
@@ -21,7 +23,7 @@ Q gives question PDF pages. Scheme and report use the matching m file. Report is
 | C-9 | ME-K3 | Combine two blocks and check both friction and stability | 4–6 | 6–7 | 2+1+3+6 | 15 |
 | C-10 | ME-K4 | Recognise a couple magnitude with unit conversion | 6 | 7 | 1 | — |
 | C-11 | ME-K2 | Determine a lamina centre before finding orientation | 6–7 | 8 | 4+3 | — |
-| C-12 | ME-K1 | Include the rod mass and measure from the specified end | 7 | 8 | 1 | — |
+| C-12 | ME-K1 | Measure from the specified end including rod mass (2.4 m intended, 2.5 m accepted without incorrect working) | 7 | 8 | 1 | — |
 | C-13 | ME-K4 | Justify ladder equilibrium under stated assumptions | 8 | 9 | 8 | — |
 | C-14 | ME-K3 | Combine cone geometry with a range of friction coefficients | 8–9 | 10–11 | 1+5+2+3 | 15 |
 | C-15 | ME-K4 | Use mass distribution to find reactions at two supports | 9 | 12 | 2+4 | — |
@@ -99,19 +101,19 @@ Q gives question PDF pages. Scheme and report use the matching m file. Report is
 | L2-1 | ME-K4 | Determine couple magnitude and sense | 1 | 2 | 4+4+2 | 42 |
 | L2-2 | ME-K1 | Combine the component masses of a spade | 1 | 3 | 4 | — |
 | L2-3 | ME-K4 | Infer the equilibrium inclination of a pole at smooth contacts | 2 | 3–4 | 1+8 | 42 |
-| L2-4 | ME-K3 | Derive a toppling angle for a composite body | 2–3 | 4–5 | 6+3 | 42 |
+| L2-4 | ME-K3 | Find the composite centre of mass and then the toppling angle | 2–3 | 4–5 | 6+3 | 42 |
 | L2-5 | ME-K3 | Use a lamina centre to find a suspension angle | 3 | 6–7 | 1+4+4 | 42 |
 | L2-6 | ME-K4 | Recover a distance from a ladder support force | 4 | 8–9 | 2+4+5 | 42 |
 | L2-7 | ME-K4 | Find a couple and its sense for a hexagonal arrangement | 4–5 | 9–10 | 5+3+1 | 42 |
 | L2-8 | ME-K3 | Decide whether a cone slides or topples first | 5 | 10–12 | 2+3+6 | 42 |
 | L2-9 | ME-K4 | Analyse a rod supported by vertical ropes | 6 | 12–13 | 4+5 | 42 |
 | L2-10 | ME-K2 | Link the centre of a rotated solid to its orientation | 6 | 13–14 | 3+4+4 | 43 |
-| L2-11 | ME-K3 | Bound inclination for toppling before sliding | 7 | 15–16 | 6+3+5 | 43 |
+| L2-11 | ME-K3 | Bound the tangent of the applied force angle for toppling before sliding on a horizontal floor | 7 | 15–16 | 6+3+5 | 43 |
 | L2-12 | ME-K4 | Find a force, its magnitude and the resulting couple | 7–8 | 16–17 | 2+2+5 | 43 |
 | L2-13 | ME-K3 | Use a lamina centre to find a suspension angle | 8 | 17–18 | 4+3+3 | 43 |
-| L2-14 | ME-K3 | Infer the limiting geometry of a cone without slip | 8–9 | 18–19 | 5+5 | 43 |
+| L2-14 | ME-K3 | Integrate for the centre of mass and find the angle at which the cone starts to topple without slipping | 8–9 | 18–19 | 5+5 | 43 |
 | L2-15 | ME-K4 | Derive relations between three horizontal forces | 9 | 20 | 7 | 43 |
-| L2-16 | ME-K3 | Derive the maximum height compatible with stability | 10 | 21–22 | 6+5 | 43 |
+| L2-16 | ME-K3 | Find the composite centre of mass, then the maximum height compatible with stability | 10 | 21–22 | 6+5 | 43 |
 | L2-17 | ME-K4 | Infer the moment about a specified point | 10–11 | 22–23 | 2+2+4+2 | 44 |
 | L2-18 | ME-K2 | Integrate for a lamina coordinate | 11 | 23–24 | 2+4+4 | 44 |
 | L2-19 | ME-K4 | Verify a point on a resultant line of action | 11 | 25 | 4+5 | 44 |

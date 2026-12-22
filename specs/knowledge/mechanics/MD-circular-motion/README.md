@@ -1,6 +1,6 @@
 # MD · Circular motion
 
-**Layer 1b awaits Claude.** [Private index](https://drive.google.com/file/d/1L-o-a7i5QqhRSc621fFgyo-hA38j-uQJ/view) · [Scope and gaps](review.md) · [Machine handoff](handoff.json)
+**Layer 1b corrections await Claude’s recheck.** [Private index](https://drive.google.com/file/d/1L-o-a7i5QqhRSc621fFgyo-hA38j-uQJ/view) · [Scope and gaps](review.md) · [Machine handoff](handoff.json)
 
 Circular motion. MD1–3 at AS, MD1–6 at A-level. AS PDF and print 18. A-level PDF 21, print 22. 313 supplied page positions across 15 working PDFs, 90 exam entries and 81 numbered reports. Exclude surrounding clauses and unavailable material.
 

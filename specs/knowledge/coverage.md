@@ -11,9 +11,9 @@ This tracks consolidation here. Existing tool and source progress lives in [sour
 | [DE](decision/DE-critical-path-analysis/README.md) | I | I | I | I | I | I | [1b · 246 pages, 50 entries](decision/DE-critical-path-analysis/review.md) Check current 6 and 7 by content. | pending |
 | [DF](decision/DF-game-theory/README.md) | I | I | I | I | I | I | [1b · 200 pages, 46 entries](decision/DF-game-theory/review.md) | pending |
 | [DG](decision/DG-binary-operations/README.md) | I | I | I | I | I | — | [1b · 131 pages, 26 entries](decision/DG-binary-operations/review.md) No dedicated legacy pair. | pending |
-| [MA](mechanics/MA-dimensional-analysis/README.md) | I | I | I | I | I | I | [1b · 82 pages, 33 entries](mechanics/MA-dimensional-analysis/review.md) | pending |
-| [MB](mechanics/MB-momentum-and-collisions/README.md) | I | I | I | I | I | I | [1b · 299 pages, 111 entries](mechanics/MB-momentum-and-collisions/review.md) Oxford printed page 251 missing. | pending |
+| [MA](mechanics/MA-dimensional-analysis/README.md) | I | I | I | I | I | I | [1b · 82 pages, 33 entries](mechanics/MA-dimensional-analysis/review.md) Corrections awaiting recheck. | changes |
+| [MB](mechanics/MB-momentum-and-collisions/README.md) | I | I | I | I | I | I | [1b · 299 pages, 111 entries](mechanics/MB-momentum-and-collisions/review.md) Oxford printed page 251 missing. Corrections awaiting recheck. | changes |
 | [MC](mechanics/MC-work-energy-and-power/README.md) | S | M | M | M | M | M | [267 exercises](mechanics/MC-work-energy-and-power/exercises.md), [138 mappings](mechanics/MC-work-energy-and-power/chains.md), one damaged scheme. [Scoped 1b and 2 review at 667567b6, later revisions pending](mechanics/MC-work-energy-and-power/review.md) | reviewed |
-| [MD](mechanics/MD-circular-motion/README.md) | I | I | I | I | I | I | [1b · 313 pages, 90 entries](mechanics/MD-circular-motion/review.md) Current Q16 has conflicting printed totals. | pending |
-| [ME](mechanics/ME-centres-of-mass-and-moments/README.md) | I | I | I | I | I | I | [1b · 434 pages, 108 entries](mechanics/ME-centres-of-mass-and-moments/review.md) Oxford printed pages 800–801 missing. | pending |
+| [MD](mechanics/MD-circular-motion/README.md) | I | I | I | I | I | I | [1b · 313 pages, 90 entries](mechanics/MD-circular-motion/review.md) Current Q16 has conflicting printed totals. Corrections awaiting recheck. | changes |
+| [ME](mechanics/ME-centres-of-mass-and-moments/README.md) | I | I | I | I | I | I | [1b · 434 pages, 108 entries](mechanics/ME-centres-of-mass-and-moments/review.md) Oxford printed pages 800–801 missing. Corrections awaiting recheck. | changes |
 | Pure (clause inventory pending) | — | — | — | — | — | — | — | — |

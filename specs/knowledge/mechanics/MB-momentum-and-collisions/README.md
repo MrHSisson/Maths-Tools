@@ -1,6 +1,6 @@
 # MB · Momentum and collisions
 
-**Layer 1b awaits Claude.** [Private index](https://drive.google.com/file/d/17A1PKx_IsK5idDvaJCMj9CY-HFWmP1dX/view) · [Scope and gaps](review.md) · [Machine handoff](handoff.json)
+**Layer 1b corrections await Claude’s recheck.** [Private index](https://drive.google.com/file/d/17A1PKx_IsK5idDvaJCMj9CY-HFWmP1dX/view) · [Scope and gaps](review.md) · [Machine handoff](handoff.json)
 
 Momentum and collisions. MB1–4 at AS and A-level. AS PDF and print 16–17. A-level PDF 20, print 21. 299 supplied page positions across 15 working PDFs, 111 exam entries and 100 numbered reports. Exclude surrounding clauses and unavailable material.
 
