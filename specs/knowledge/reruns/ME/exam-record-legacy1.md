@@ -217,3 +217,145 @@ Running counts and the error and defect lists are at the end.
 | L1-60(b) | 3 | → θ with the downward vertical | 2W·2a cos θ = W·a sin θ, tan θ = 4, θ = 76.0° | | M1A1 moments about A; A1 (p99) | Weaker candidates found the direction of the hinge force instead of the rod's angle (p108) |
 | L1-60(c) | 2 | → one point other than A on the line of action of P, with diagram | Intersection of the vertical through the midpoint and the horizontal through B | Three-force concurrence | B1 lines of W and 2W shown; B1 P through their intersection (p100) | — |
 
+## Counts (recounted by script from the rows above)
+
+- Entries: **60** (L1-1 to L1-60, none missing). Part rows: **181**. Marks: **579**.
+- Every entry's row marks match the part allocations and totals in the private exam inventory.
+- By block: L1-1–10: 91; L1-11–20: 100; L1-21–30: 94; L1-31–40: 109; L1-41–50: 96; L1-51–60: 89.
+- Judged outside current ME because they need 3D vector moments (J): L1-6, 9, 14, 22, 25, 32, 37, 42 (8 entries, 76 marks). The other 52 entries carry 503 marks.
+
+## Examiner-reported errors, grouped, with entries
+
+Each error is described in the report column of its entry. This index groups them; the grouping is mine (J).
+
+- **Reason or explanation missing or wrong:** symmetry not stated (L1-1a); smoothness not given as the reason (L1-2a, 2b); "mass at the centre of mass" instead of the centre of the lamina (L1-12e); uniformity discussed instead of symmetry (L1-18a); could not explain the use of uniformity (L1-23d); "symmetrical" or equal areas thought enough (L1-36a); a moment equation offered as the explanation (L1-40a); no reason why the angle must be larger (L1-53b); no clear reason for the inequality (L1-5).
+- **Wrong angle:** angle to the vertical instead of the horizontal (L1-1c, 12c); direction of the hinge force instead of the rod's angle (L1-60b); not rounded to the nearest degree (L1-1c, 36c).
+- **Wrong distance:** distance from the top edge not found (L1-1c); distance to a point, often via angles (L1-8b); 6 cm for 8 cm (L1-18b); cone centre 3.5r for 2.5r (L1-33b(i)); X and G not placed (L1-35c); 5 cm for 35 cm (L1-36b); not subtracting from 10 (L1-40c).
+- **Mass model:** areas used for masses or centroid misused (L1-12a, 12b); areas for masses, condoned (L1-18b); masses taken from areas under an equal-density assumption not asked for (L1-23a); masses taken proportional to area (L1-47a); double thickness ignored (L1-49a(ii), (iii)); lamina ignored (L1-17); masses halved or a lamina treated (L1-30); wrong centre for combined rods, or the rectangle's area used (L1-48b); circle-area formula wrong, moments added for a hole, 5π used as the remainder (L1-52); Σmx = (Σm)x̄ not understood (L1-55b); other methods than Σmx less successful (L1-59); X̄ and Ȳ swapped (L1-30).
+- **g:** moments with 0.4 instead of 0.4g (L1-5); g forgotten (L1-8b).
+- **Force diagrams:** friction drawn the wrong way (L1-7a, 29a); no friction at C, or friction at A (L1-19a); forces not through one point (L1-2b, 15b(i), 45a); a foot force omitted, or reactions drawn perpendicular to the ladder (L1-46a); hinge reaction direction (L1-53a); block drawn rotated 45° for "toppling" (L1-58); ladder's weight omitted (L1-56).
+- **Moment equations:** distance or angle left out (L1-7b(i), 19b, 24b, 29c); a force omitted when moments were taken away from the foot (L1-34b(i)); sin θ for the wrong factor (L1-21a); trigonometry or later slips (L1-46c, 47b); non-perpendicular distance paired with a component (L1-4a); sign errors or "+d / −d" not seen as equivalent (L1-4a); moment point choice creating three moments (L1-31b); sign errors (L1-31a); weak candidates with moments (L1-54b(i)).
+- **Vector moments:** F × r or r × F order reversed (L1-4a, 6b, 9a, 10b(ii), 14b, 22a, 25b(i), 32b, 42b, 43a(ii)); determinant, sign or arithmetic slips (L1-9a, 14b, 25b(i), 32b, 42b); not all determinants needed were used (L1-37b); vector and scalar products mixed, wrong vectors (L1-32d); magnitudes used or given instead of vectors (L1-4b, 6c); signs not reversed for equilibrium (L1-6c); x = z = 0 on the y-axis not seen (L1-6c); vector forces not identified as vectors (L1-6c).
+- **Equivalent systems and couples:** clockwise and anticlockwise mixed, sum not set equal to −24 (L1-10b(ii)); couple not understood (L1-10c, 49b); zero resultant and moment not both cited (L1-14c); inconsistent directions, couple mishandled, resultant's magnitude used for its x-component (L1-27b(i)); vector equation of the line not attempted or half given (L1-27b(ii)); given forces added and offered as F (L1-37a(i)); total resultant used instead of the x-component (L1-43a(ii)); magnitude not stated (L1-54b(i)); no sketch of the force at (0, d) (L1-54c); resolving and moments not attempted (L1-57).
+- **Inequalities and critical values:** reversed (L1-5, 21c); weak handling (L1-34b(ii), 53b); "=" or ">" used, sign lost (L1-39b, 39c); no explicit comparison (L1-15c); inverted or wrong ratio (L1-15b(ii), 41c, 45b).
+- **Trigonometry and data:** sine or cosine for tangent, wrong distances (L1-41c); wrong triangle, only tangent needed, wrong cancelling (L1-55c); compound angle avoided by not splitting P (L1-11b(i)); sin θ and cos θ computed when tan θ sufficed (L1-51); calculator angle instead of the 5-12-13 triangle (L1-56); algebra could not reach the printed form (L1-2c).
+- **Integration and formulae:** 3D or 2D formula in the wrong setting (L1-3a, 33a); volume recalculated although given, π kept in the answer (L1-11a); state formulae before cancelling π (L1-15a); integral quoted but not evaluated (L1-20a); ½ lost, first-principles errors (L1-20c(i)); first principles, integration not finished, limit errors (L1-26a); π lost (L1-38b); integration beyond many, strip method rarely seen (L1-44a); semicircle area π/2 or π/4 (L1-44b(iii)).
+- **Show that and presentation:** full working needed for a printed result (L1-3a, 27a, 32c); √90 must be seen (L1-37a(ii)); (b) answered inside (c) (L1-45); superimposed diagrams and unrequired working (L1-50).
+- **Other:** quadratic or squaring errors (L1-9c); a left in the answer (L1-16b(i)); "8d" error, sketch advised (L1-16b(ii)); negative magnitude left, comment on cancelling needed (L1-16a).
+
+## Printed defects
+
+### Question pages (L1)
+
+| Id | Where | Printed | Should be | Effect |
+|---|---|---|---|---|
+| D1 (major) | L1-6, p3 | force at C is j + 2k | −j + 2k (scheme p10 uses (0, −1, 2)) | As printed the answers are 4i + 2j + 4k and −2k, and (c) has no solution. With the minus: 4i + 4k, 2i − 2k, (0, ½, 0). (a)–(c) cannot be used as printed |
+| D2 | L1-15, p10 | stray "=" after y = x/8 | no "=" | Cosmetic |
+| D3 | L1-15(c), p11 | figure labels the plane angle θ | α, as in the text | Mislabels the variable |
+| D4 | L1-21(b), p15 | the formula overprints the sentence | separate lines | Hard to read |
+| D5 | L1-48, p33 | "a figure □" (missing glyph) | a character or name for the shape (which one is not shown) | The figure itself still defines the shape |
+| D6 | L1-56, p39 | "angle θ tan⁻¹(12/5)" | θ = tan⁻¹(12/5) | Missing "=" |
+
+Ambiguities, not misprints (J): L1-21(c) gives no range for θ (the inequality μ < cos θ/(cos θ − sin θ) needs θ < 45°); L1-49(b) states no unit for K although the scheme insists on 0.088 (8.8, the value in N cm, loses the mark).
+
+### Schemes (L1m)
+
+| Where | Printed | Should be |
+|---|---|---|
+| L1-1(b), p2 | "total marks" | total mass |
+| L1-11(b)(ii), p19 | "Max P value" | minimum |
+| L1-15(a), p24 | x(x²/8) | x(x/8)² |
+| L1-16(b)(ii), p27 | 10 = 5d, then d = −2 | −10 = 5d |
+| L1-20(c)(i), p32 | 64k/7 | 64k²/7 |
+| L1-21, p34 | refers to "(a)(ii)" | no such part |
+| L1-24, p38 | stray "287×381" on the diagram | delete |
+| L1-28(a), p48 | "lamina" | the pair of rods |
+| L1-32, p55 | moment unit "N" | N m |
+| L1-33(b), p58 | cone mass (πr³/3)(2r)kρ | (πr²/3)(2r)kρ |
+| L1-34(b)(ii), p60 | "u ≥" | μ ≥ |
+| L1-44(a)(i), p76 | x̄ = 21; dy | 2 × integral; dx |
+| L1-44(c), p78 | "tan q" | tan θ |
+| L1-45(b), p79 | two mark codes for three marks | one code is missing |
+| L1-48(c), p84 | 8/27 "or 0.0296"; diagram 0.027 | 0.296; 0.27 |
+| L1-49(a)(iii), p85 | one A1 for two marks | one code is missing |
+| L1-51(b)–(d), pp87–88 | W for W₁ and W₂; inequality right side (W + W) | subscripts, and the factor 3/10 |
+| L1-52, p89 | table: small circle at distance 2, large at 3 | small 3, large 2 (the equation below is right) |
+| L1-54(b)(i), p91 | 6 × 3 − 4 × 2 − 3 × 2 − 4 × 4 = 12 | = −12 |
+| L1-56(a), p93 | (11/40) × 5W = 5W/4 | (1/4) × 5W |
+| L1-57(b)(ii), p96 | "Gradient line of action + Y/X" | "=" |
+| L1-58(c), p98 | "If μ = 0.667, topples when…" | the toppling value does not depend on μ |
+| L1-59, p98 | "Σmx Σm x̄" without "="; (b) uses x for the y sum | Σmx = Σm x̄; Σmy = Σm ȳ |
+
+### Examiner reports (L1m)
+
+| Where | Printed | Should be |
+|---|---|---|
+| L1-6, p102 | "force of moment" | force or moment (J) |
+| L1-7, p102 | part "(c)" | (b)(ii) |
+| L1-9, p102 | "with the determinant of the use of F × r" | garbled |
+| L1-34, p105 | part "(c)"; stray ".foot." | (b)(ii) |
+| L1-52, p107 | "5p" | 5π |
+
+## Disagreements with the schemes
+
+My answers, solved before opening each scheme, agree with the scheme answers for all 60 entries, with these qualifications:
+
+1. L1-6 as printed (D1): the scheme answers belong to the corrected force.
+2. L1-21(c): the scheme's inequality holds only for θ < 45° (J).
+3. L1-49(b): the scheme penalises 8.8 although no unit is specified (J).
+4. L1-54(b)(i), L1-56(a): right final answers, wrong printed line (see defects).
+5. L1-58(b)(ii): "on the point of toppling" asks for P = 2W/3; the scheme leads with P ≥ 2W/3 and allows "=".
+
+## Figures: what each shows
+
+Q page in brackets. Entries with no figure: L1-4, 6 and 10 (tables only), 9, 14, 16, 22, 25, 32, 37, 42, 43, 50, 54, 59.
+
+- L1-1 (p1): U-shaped lamina, AH = 30 cm, AX = XY = 10 cm; square XYEF with XF, YE dashed.
+- L1-2 (p2): hemispherical bowl section, centre O, rod from A inside over rim point C to B; θ at A and between OC and the rod.
+- L1-3 (p2): shaded region under y = k√x from O to x = 1.
+- L1-5 (p3): box section ABCD, 0.2 m by 0.28 m, on a plane; P horizontal at top-left A.
+- L1-7 (p4): ladder PQ against a wall, 69° at P, man as a dot at C, PC = 6 m.
+- L1-8 (p5): 12 cm × 8 cm rectangle with a circle centred on corner C.
+- L1-11 (pp6–7): region under y = x + 3r to x = 2r (heights 3r, 5r); frustum section ABCD on the ground, radii 3r (base) and 5r (top), height 2r, P at B at θ below horizontal.
+- L1-12 (p8): 60 cm × 30 cm rectangle with side midpoints P, Q, R, S and the line SR.
+- L1-13 (p9): four labelled points on x–y axes.
+- L1-15 (pp10–11): cone about the x-axis to x = 8h; cone base-down on an inclined plane, drawn twice (both labelled θ).
+- L1-17 (p12): rectangle on axes with points A, B, C inside.
+- L1-18 (p13): circle radius 4 cm with diameter AB, small circle radius 2 cm centred at A.
+- L1-19 (p13): rod AB at 20° to ground resting on a small peg at C.
+- L1-20 (p14): shaded region under y = kx³ to x = 2.
+- L1-21 (p15): cube section ABCD side 2a; P at the midpoint of BC at θ, height a.
+- L1-23 (p16): 20 cm × 10 cm rectangle with a circle of radius 5 cm near BC; P the midpoint of AB.
+- L1-24 (p17): ladder AB against a wall, θ at A, man as a dot at C, AC = 5 m.
+- L1-26 (p18): shaded parabola y = 4 − x² from −2 to 2; the same section on a plane at α, base length 4.
+- L1-27 (p19): rectangle OPQR 8 by 6 on axes with five labelled force arrows.
+- L1-28 (p20): T of two rods, AB = BC = 20 cm, BD = 40 cm.
+- L1-29 (p20): ladder at 60° with a stick figure at C.
+- L1-30 (p21): rectangle OABC with crosses at P, Q, R.
+- L1-31 (p22): vertical rod AB with C near A; P at right angles at A, 2√3 at 60° at C, Q at 30° at B.
+- L1-33 (pp23–24): region under y = x/2 to x = 2r; rocket (cone of height 2r on a cylinder of height 2r, radius r); rocket on an inclined plane.
+- L1-34 (pp24–25): sign of a 1 m × 0.8 m rectangle and a 2 m × 0.2 m bar (0.3, 0.2, 0.3 m); edge-on view leaning at 25° to the wall, AB top, EF bottom, M at 1 m from AB and 2 m from EF.
+- L1-35 (pp25–26): T lamina, 10 cm and 60 cm heights, 15, 10, 15 cm widths; second figure with X 7 cm from A.
+- L1-36 (p26): 20 cm × 30 cm rectangle with a 10 cm square on side CD; P, Q midpoints.
+- L1-38 (p27): quarter circle of radius 2.
+- L1-39 (p28): block side view, 4a by 8a, rope at M pulling at θ above horizontal.
+- L1-40 (p28): notched lamina ABCDEFGH: 15, 20, 15 cm along the top, notch 5 cm deep, ends 10 cm, base 50 cm.
+- L1-41 (p29): rectangle framework ABCD with the four masses, 90 cm by 60 cm.
+- L1-44 (pp30–31): semicircle to the right of the y-axis with (x̄, 0) and (r, 0); ice-cream shape, semicircle of diameter 1 m on a triangle with apex C 1.2 m from AB.
+- L1-45 (p31): cylinder section (d by 3d) on a plane at α.
+- L1-46 (p32): ladder at 60° with a drawn man at C.
+- L1-47 (pp32–33): pass (4d × 3d) and wallet (6d × 4d); pass in the wallet with d margins at the sides.
+- L1-48 (p33): wire shape: rectangle ABCD (0.2 m wide, 0.3 m tall), DE 0.3 m down, EF 0.2 m left.
+- L1-49 (p34): 6 cm × 10 cm rectangle (BC horizontal) with fold line DE, C′ on AD, folded corner dashed.
+- L1-51 (p35): ladder AB of length 2a with a drawn man a distance x from the bottom, θ at B.
+- L1-52 (p36): circle radius 2 cm with a touching circle radius 1 cm removed; N, O, Q, P on the diameter.
+- L1-53 (p36): beam AB hinged at a wall, rope from D to C at θ, 40 kg at B.
+- L1-55 (pp37–38): 10 cm × 6 cm plate with particles at Q and R; the plate hanging from P.
+- L1-56 (p39): ladder with one man at C and another pushing at D, θ at B.
+- L1-57 (p39): rectangle OABC, 4 by 3, with diagonal OB.
+- L1-58 (p40): square section ABCD side 4a; P pulling outwards at X, 3a up face AD.
+- L1-60 (p41): rod AB hanging from A at θ to the downward vertical, 2W horizontal at B, P up and back at A (not to scale: the true θ is 76°).
+
+## Coverage and limits
+
+All 41 question pages and scheme and report pages 2–108 of L1m were viewed as page images; higher-resolution crops were used where print was doubtful. L1m p1 (footer only) carries nothing. L2 and the other papers are not covered here. Nothing is transcribed; descriptions are in my own words apart from short quoted phrases.
