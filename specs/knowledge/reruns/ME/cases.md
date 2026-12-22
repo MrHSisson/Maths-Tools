@@ -16,11 +16,11 @@ Topic: centres of mass and moments (AQA Further Mechanics). This file holds the 
 
 | Code | Idea | Cambridge ch 8 | Cambridge ch 9 | Hodder ch 10 | Hodder ch 11 | Oxford ch 25 | All |
 |---|---|---|---|---|---|---|---|
-| MO | Moment of a force; resultant moment | 0 | 8 | 0 | 0 | 0 | 8 |
-| ME | Parallel forces: equilibrium of rods, beams and similar (supports, ties, tilting) | 0 | 2 | 0 | 0 | 0 | 2 |
-| NE | Equilibrium with non-parallel forces: hinges, ladders, strings, limiting friction | 0 | 22 | 0 | 0 | 0 | 22 |
-| CP | Couples | 0 | 20 | 0 | 0 | 0 | 20 |
-| FS | Systems of forces in a plane: resultant, line of action, reduction | 0 | 18 | 0 | 0 | 0 | 18 |
+| MO | Moment of a force; resultant moment | 0 | 8 | 6 | 0 | 0 | 14 |
+| ME | Parallel forces: equilibrium of rods, beams and similar (supports, ties, tilting) | 0 | 2 | 13 | 0 | 0 | 15 |
+| NE | Equilibrium with non-parallel forces: hinges, ladders, strings, limiting friction | 0 | 22 | 10 | 0 | 0 | 32 |
+| CP | Couples | 0 | 20 | 1 | 0 | 0 | 21 |
+| FS | Systems of forces in a plane: resultant, line of action, reduction | 0 | 18 | 3 | 0 | 0 | 21 |
 | PL | Centre of mass of particles on a line | 6 | 0 | 0 | 0 | 0 | 6 |
 | PP | Centre of mass of particles in a plane or in space | 6 | 0 | 0 | 0 | 0 | 6 |
 | ST | Standard shapes used directly (rod, rectangle, triangle, sector, arc, standard solids) | 15 | 0 | 0 | 0 | 0 | 15 |
@@ -35,10 +35,10 @@ Topic: centres of mass and moments (AQA Further Mechanics). This file holds the 
 | SU | Freely suspended bodies: angle of hang | 17 | 0 | 0 | 0 | 0 | 17 |
 | SF | Suspended or pivoted bodies held by an added mass or force | 5 | 0 | 0 | 0 | 0 | 5 |
 | TI | Toppling on an inclined plane (no sliding) | 8 | 0 | 0 | 0 | 0 | 8 |
-| TS | Sliding or toppling on an inclined plane | 2 | 0 | 0 | 0 | 0 | 2 |
-| TF | Sliding or toppling under an applied force | 9 | 1 | 0 | 0 | 0 | 10 |
-| MM | Modelling assumptions, explanations and stand-alone proofs | 0 | 1 | 0 | 0 | 0 | 1 |
-| | **All rows** | 132 | 72 | 0 | 0 | 0 | 204 |
+| TS | Sliding or toppling on an inclined plane | 2 | 0 | 3 | 0 | 0 | 5 |
+| TF | Sliding or toppling under an applied force | 9 | 1 | 8 | 0 | 0 | 18 |
+| MM | Modelling assumptions, explanations and stand-alone proofs | 0 | 1 | 12 | 0 | 0 | 13 |
+| | **All rows** | 132 | 72 | 56 | 0 | 0 | 260 |
 
 ## MO. Moment of a force; resultant moment
 
@@ -54,6 +54,12 @@ Force, distance or geometry given; a moment about a named point is asked. (J)
 | C 9A-3(a, b) | C9 p7–8 | 4 m uniform rod of weight 50 N with one or two applied forces | net moment about P | a i 72.1 N m cw; a ii 20 N m cw; b i 68.8 N m cw; b ii 3.97 N m cw | weight not drawn: must be added | several forces, weight implicit |
 | C 9A-4(a, b) | C9 p8–9 | 4 × 6 lamina, weight 150 N, one force at a corner, tilted | net moment about P | a i 219 N m acw; a ii 83.8 N m cw; b i 98.2 N m acw; b ii 168 N m cw | lamina in vertical plane | which side is 4 m is read from the drawing |
 | C 9A-9 | C9 p9 | force at angle θ at distance d along a light rod | justify that component and perpendicular-distance methods agree | (F sin θ)d = F(d sin θ) | – | explanation |
+| H E10.4 | H10 p231–232 | 40 N at 50° to a 1.5 m rod | moment about the end O | 46.0 N m (anticlockwise) | two methods shown | perpendicular distance or components |
+| H 10.1-1(i–iv) | H10 p226 | force perpendicular to a given arm, four orientations | moment with sign | −10, +25.2, −0.945, −11.73 N m | anticlockwise positive | sense from the picture |
+| H 10.1-2(i–iv) | H10 p227 | two to four forces each perpendicular to its arm | total moment | 0.48, 2.88, 6.2 N m anticlockwise; 0 | – | sum with signs |
+| H 10.2-1(i–vi) | H10 p234 | force at a given angle to OP | moment about O | 6 acw; 10.7 cw; 23.0 acw; 0; 4.24 cw; 4.24 acw (N m) | – | includes a force along OP |
+| H 10.2-2 | H10 p234 | three pushes on a roundabout at given angles | who wins | Hannah and David (112.08r against 112.05r): practically balanced | same radius | almost cancelling moments |
+| H 10.2-3(i, ii) | H10 p234 | crane safe load 5000 kg at 25°; limit is pivot moment | load at 40° and at θ | 5920 kg; 5000 cos 25°/cos θ kg | jib moment arm ∝ cos θ | proportional reasoning |
 
 ## ME. Parallel forces: equilibrium of rods, beams and similar (supports, ties, tilting)
 
@@ -63,6 +69,19 @@ Forces at points on a light or weighted rod or beam in equilibrium. (J)
 |---|---|---|---|---|---|---|
 | C 9D-4 | C9 p26 | crane with counterweight 15 000 N at 4 m, loads 1000, 4000, 6000 N | how far out each load may go | 1000 N: up to 60 m (anywhere on the jib); 4000 N: 15 m; 6000 N: 10 m | jib weight ignored (J) | balance limit |
 | C 9D-5 | C9 p26 | light framework, load at midpoint between supports | support forces by moments | 375 N each | symmetry | framework treated as one body |
+| H E10.1 | H10 p221–222 | uniform hinged rod 3 m, 10 kg, vertical cable at B, 15 kg block at 2 m | tension; hinge force | 147 N; 98 N upwards | equilibrium | hinge force found by resolving |
+| H E10.2 | H10 p223 | uniform 1.2 m, 5 kg plank on supports at A and 0.2 m from B, two particles | both reactions | 29.4 N and 49 N | moments about one support | two supports |
+| H Lever | H10 p224 | load and applied force on a lever, fulcrum inside or at one end | F in terms of W, a, l | W a/(l − a); W a/l | equilibrium | general formulae |
+| H 10.1-3(i) | H10 p227 | uniform 50 N, 4 m beam, strings at 1 m and at the far end | both tensions | 33.3 N, 16.7 N | equilibrium | support positions |
+| H 10.1-3(ii) | H10 p227 | same beam, strings at both ends, 40 N at 3 m | tensions | 35 N, 55 N | – | added load |
+| H 10.1-3(iii) | H10 p227 | same beam, strings 1 m from each end, 20 N and 40 N at the ends | tensions | 35 N, 75 N | – | loads outside the supports |
+| H 10.1-4 | H10 p228 | uniform 6 m, 40 kg plank with 1.5 m over a bank; man 70 kg | how far he can walk | 0.857 m past the edge (5.36 m from the land end) | on the point of tipping about the edge | tipping limit |
+| H 10.1-5 | H10 p228 | children 30 and 35 kg 2.5 m each side; father 75 kg | where he sits | 1/6 m from the fulcrum on the 30 kg child's side | balance | unknown position |
+| H 10.1-6 | H10 p228 | light 2 m rod on end strings, 80 N limit, 10 kg mass | safe range of positions | from 0.367 m to 1.633 m from one end | both tensions ≤ 80 N | inequality from two limits |
+| H 10.1-7(i, ii) | H10 p228 | uniform sign 50 N hung by two vertical chains, one not at an end | force diagram; tensions | 16.7 N at A, 33.3 N at B | vertical plane | lamina treated as a beam |
+| H 10.1-8(i) | H10 p228 | uniform 9 m, 80 kg plank on strings at 1 m and 8 m | end mass making one tension vanish | 280 kg | tipping about the nearer string | limit case |
+| H 10.1-8(ii) | H10 p228 | same | end mass making one tension double the other | 28 kg | the nearer tension is the larger | choose which is double |
+| H 10.1-11(i, ii) | H10 p229 | non-uniform 10 kg rod on two strings, particles at both ends; each string can just bear the rod's weight | show a tension formula, find the other; m₁, m₂ when both about to break | g(25 + 5m₁ − m₂)/4; m₁ = 25/6, m₂ = 35/6 | both strings at 10g | algebraic tensions |
 
 ## NE. Equilibrium with non-parallel forces: hinges, ladders, strings, limiting friction
 
@@ -92,6 +111,16 @@ Resolve in two directions and take moments. (J)
 | C MP9-9(a–d) | C9 p31 | uniform rod, smooth ground, rough peg, 20°, about to slip | diagram; ground reaction; peg reaction and friction; μ | R = 19.6 N; N = 36.8 N; F = 13.4 N; μ = tan 20° = 0.364 | limiting at peg only | AQA 2010 reprint |
 | C MP9-11 | C9 p31 | cylinder in a V of 15° planes, μ 0.55, couple 200 N m about to move it | radius r | 12.1 m from a full analysis (it rolls up one plane first); the book's WE 9.16 method gives 1.48 m | see defects | couple in V-groove; assumption fails |
 | C MP9-14(a, b i–ii) | C9 p31–32 | ladder with man at 6 m, 69° to floor | diagram; show wall reaction 256 N; μ | 256 N; 0.261 | smooth wall; man a particle | AQA 2012 reprint |
+| H E10.5 | H10 p232–233 | sign on a light hinged rod, string at 25°, 10 kg | tension; hinge force | 116 N; 116 N at 25° above horizontal | light rod, freely hinged | resolve after moments |
+| H E10.6 | H10 p233 | uniform 4 m, 15 kg ladder at 60°, smooth wall | wall reaction, ground normal and friction | 42.4 N; 147 N; 42.4 N | equilibrium | three unknowns |
+| H 10.2-4(i–iii) | H10 p235 | uniform 5 kg beam hinged at A, force T at the end, three set-ups | T | 42.4 N; 27.7 N; 30.1 N | equilibrium | angle of rod and of force vary |
+| H 10.2-5(i–vii) | H10 p235 | uniform 3 × 2 sign, 20 N, hinge at A, string from C at 30° | components; show moment expression and T = 9.28; hinge components; check by perpendicular distance | H = 8.04 N, V = 15.4 N; angle ACD 33.7°, d = 3.23 m | lamina hinged at a corner | two methods for one moment |
+| H 10.2-6(i–iv) | H10 p236 | crane jib, 50 kg at A, tie at 55°, jib at 70° to the vertical | T; pivot reaction components; check moments about A; what if a rope snaps | T = 1405 N; 638 N along the jib and 1611 N across it | jib weight ignored | reaction in jib axes |
+| H 10.2-7(i–v) | H10 p236 | uniform 50 kg, 6 m plank at 60° on smooth wall | diagram; moments about A; wall reaction; friction and what it says about μ; moments about B | S = F = 141 N; μ ≥ 0.289 | equilibrium, not stated limiting | inequality on μ |
+| H 10.2-8(i–iii) | H10 p236 | uniform 20 kg ladder, angle 60° or 45° | S, F, R; least μ | (a) 56.6, 56.6, 196 N, μ ≥ 0.289; (b) 98, 98, 196 N, μ ≥ 0.5 | smooth wall | two angles |
+| H 10.2-9(i–iii) | H10 p237 | handbrake lever, pivot, cable force T | diagram; F for T = 1000 N; T for F = 10 N | F = 162 N; T = 61.7 N | light lever, free pivot | two-arm lever with angles |
+| H 10.2-10(i–iv) | H10 p237 | window cleaner's ladder on a smooth sill edge at 60° | show sill reaction 3g; foot forces; least safe μ; how high with μ = 0.9 | 25.5 N friction and 103 N normal; μ ≥ 0.511; with 0.9 it never slips (see defects) | reaction perpendicular to ladder | edge support, climbing person |
+| H 10.2-11(i, ii) | H10 p237 | 8 m, 180 N ladder, woman 720 N at x m, 20° to vertical | show F = 90(1 + x) tan 20°; μ for her to stand anywhere | μ ≥ 0.328 | worst case x = 8 | monotonic condition |
 
 ## CP. Couples
 
@@ -119,6 +148,7 @@ A pair (or system) of forces with zero resultant. (J)
 | C MP9-2 | C9 p29 | light rod, forces form a couple | moment (multiple choice) | B (150 N m) | resultant zero | multiple choice |
 | C MP9-6(a–c) | C9 p30 | three 3D forces | resultant; moment about origin; explain couple | 0; (−4, 12, 2) N m; zero resultant, non-zero moment | – | AQA 2011 reprint |
 | C MP9-7(a, b) | C9 p30 | four 3D forces with a, b, c; reduces to couple | a, b, c; magnitude | 1, −1, −3; √3 N m | resultant zero | inverse |
+| H E-couple | H10 p220–221 | two equal opposite forces d apart | show moment is Fd about any point | Fd about O, A and B | anticlockwise positive | text demonstration |
 
 ## FS. Systems of forces in a plane: resultant, line of action, reduction
 
@@ -144,6 +174,9 @@ Resultant and position of its line of action. (J)
 | C MP9-10(a, b) | C9 p31 | three 2D forces equivalent to force at O plus couple 24 N m | two values of a; F for each | a = 3 or −21; (7, 0) or (7, −24) | sense of couple not given | AQA 2013 reprint |
 | C MP9-12(a–c) | C9 p31 | light rod ends, force at midpoint in terms of a | show vector PM; moment about P; a from magnitude 5√2 | (−3, a + 6, 3 − a); a = −1 or −2 | – | AQA 2012 reprint |
 | C MP9-13 | C9 p31 | equal moments about A and B | show line of action parallel to AB | (AB) × F = 0 | F non-zero | proof |
+| H E10.3 | H10 p225 | like and unlike parallel forces P, Q at a and a + b from O | single equivalent force and its line | (i) P + Q at (Pa + Q(a+b))/(P+Q); (ii) P − Q at (Pa − Q(a+b))/(P−Q) | P ≠ Q in (ii) | general resultant |
+| H 10.1-9 | H10 p229 | resultant of X at P and 4 N at Q lies 2 m from P, 4 m from Q | X and resultant Y | X = 8, Y = 12 | parallel forces | inverse (figure mislabels Y) |
+| H 10.1-10 | H10 p229 | four parallel forces on a bar | resultant size, direction, line | 2 N downward, 7.5 m from A (beyond B) | – | line of action off the bar |
 
 ## PL. Centre of mass of particles on a line
 
@@ -372,6 +405,9 @@ Compare the friction condition with the toppling condition. (J)
 |---|---|---|---|---|---|---|
 | C WE8.31(a,b) | C8 p42–43 | cylinder d 0.6, h 1.8 on incline; μ = 2/9 | max angle without sliding; show slides first | 18.4°; slides at 12.5° | compare tan⁻¹μ with topple angle | baseline slide/topple on incline |
 | C MP8-6(c) | C8 p51 | same cone, μ = 6/13 | topple or slide first | slides first (24.8° < 26.6°) | – | compare μ with r/h̄ |
+| H E10.8 | H10 p240–241 | 3 kg block 0.4 × 0.8 m on a tilting slope, μ 0.6 | what happens | topples at 26.6° before sliding (31.0°) | angle slowly increased | compare angles |
+| H 10.3-3(i–iii) | H10 p242 | block 30 cm high, 10 cm along slope, μ 0.25 | sliding angle, toppling angle, which first | 14.0°; 18.4°; slides | – | three-step routine |
+| H 10.3-6(i–iii) | H10 p242 | 10 × 20 × 50 cm cuboid on a slope | which face for least/most likely to topple; effect on sliding; μ ranges for any orientation | 50 cm along slope with 10 cm height; 10 cm along slope with 50 cm height; sliding unaffected; μ < 0.2 slides, μ > 5 topples | edge parallel to line of slope | orientation as variable |
 
 ## TF. Sliding or toppling under an applied force
 
@@ -389,6 +425,14 @@ Force applied to a body resting on a plane. (J)
 | C MP8-11(a–c) | C8 p53–54 | block base 4a, height 8a, rope at top edge midpoint at θ | P topple; show P slide; inequality when tanθ = 1 | W/(4cosθ); shown; μ < 1/3 | – | AQA 2007 reprint |
 | C MP8-13(b i–iii) | C8 p55–56 | inverted frustum standing on small face, force at top rim at θ below horizontal, about to topple | show P; minimum P; θ for minimum | 3W/(2(cosθ + sinθ)); 3W/(2√2); 45° | no sliding | AQA 2012 reprint; optimise P |
 | C MP9-15 | C9 p32 | cereal box, horizontal force at top | k for slide before topple | 5/14 | identical to C 8E-16; counted once as a task | reprint (AQA 2013) |
+| H E10.7 | H10 p239–240 | 2 kg block 0.5 × 0.2 m, horizontal P at top, μ printed both 0.9 and 0.4 | slide or topple | slides (7.84 N with μ = 0.4; topple needs 24.5 N) | compare critical forces | defective example |
+| H 10.3-1(i–iii) | H10 p241 | 4 kg block 70 × 40 cm, P at top, μ 0.7 | P to slide, P to topple, which | 27.4 N; 34.3 N; slides | – | three-step routine |
+| H 10.3-2(i–iv) | H10 p241 | 2 kg cuboid 6 × 10 cm, P at top | P(μ) to slide; P to topple; ranges of μ | 19.6μ N; 5.88 N; slides first if μ < 0.3; topples first if μ > 0.3 | – | condition on μ |
+| H 10.3-4 | H10 p242 | horizontal push at mid-face of a 50 cm cube, μ 0.4 | what happens | slides (P = 0.4W against W to topple) | no weight given | algebraic |
+| H 10.3-5(a, b; i–iii) | H10 p242 | 4 cm, 60 N cube, μ 0.9, P at top edge at θ to vertical | slide force, topple force, which; θ where equal and P | 60°: 41.0 and 22.0 N, topples; 80°: 47.3 and 25.9 N, topples; equal at θ = 131.6°, P = 361 N | the equal case needs P to push downwards | parametric angle (J) |
+| H 10.3-7(i–v) | H10 p243 | uniform 3 m, 150 N plank pulled up and along at one end | R; show P for sliding; line of R when turning; show P = 75/cos θ; μ–θ condition | μ < tan θ | turning about the far end | slide versus rotate about an end |
+| H 10.3-8(i, ii) | H10 p243 | 4 cm, 100 g cube, P at top edge at θ to the face, μ 0.3 | what happens for two (θ, P) | (i) stays at rest; (ii) topples | check both limits | given force, classify |
+| H 10.3-9 | H10 p243–244 | cube side l, weight W, force T at top edge, tan θ = 3/4 below horizontal | show T = 2.5W at tipping | shown | no slip | proof |
 
 ## MM. Modelling assumptions, explanations and stand-alone proofs
 
@@ -397,3 +441,15 @@ Words or a proof asked rather than a number. (J)
 | Item | Where | Given | Asked | Answer | Conditions | What differs |
 |---|---|---|---|---|---|---|
 | C WE9.13(b) | C9 p22 | same crane | a modelling assumption about the jib | jib light (weight neglected) | – | model statement |
+| H D217 | H10 p217 | photograph of a tower crane with fixed counterweight and movable load | why the counterweight is needed | to give a moment opposing the load's about the tower, so the net moment the tower carries stays small | – | discussion point |
+| H D218 | H10 p218 | see-saw with weights written as multiples of g | does the value of g matter; would it balance on the Moon | g cancels; yes | both sides use the same g | discussion point |
+| H D220 | H10 p220 | pliers and adjustable spanner | compare as tools for tightening nuts | longer handle gives a larger moment for the same force (J) | – | discussion point |
+| H D226 | H10 p226 | sailing boat stays | why are they needed | they supply moments that hold the mast against wind (J) | – | discussion point |
+| H Exp10.1 | H10 p229–230 | metre rule on a smooth central pivot with hung masses, then a pulley | record moments; what happens if tilted; effect of an inclined string | moments balance using perpendicular distances; with the pivot at the centre it stays where released (J) | uniform rule pivoted at centre | practical activity |
+| H D232 | H10 p232 | hinge force drawn with an upward vertical component | why upwards | the value found is positive; T's vertical part is less than the weight | – | discussion point |
+| H D233 | H10 p233 | sign example result R = T at the same angle | is it chance | no: symmetry of the three forces, the weight acting midway | uniform, symmetric | discussion point |
+| H D238-bus | H10 p238 | bus on a tilting ramp | what happens; does loading matter | tips when the vertical through its centre of mass leaves the wheels; load position changes the angle (J) | – | discussion point |
+| H Exp10.2 | H10 p238 | cereal packet pushed high or low, broad or narrow side | which is likeliest to topple or slide; investigate | high push on a narrow base topples; low push slides | – | practical activity |
+| H D238-slope | H10 p238 | cereal packet on a tilting slope; comparison with bus | topple or slide first | depends on μ against b/h | – | discussion point |
+| H D239 | H10 p239 | block toppling in figure 10.57 | why it topples | weight's line passes outside the pivot edge, so there is a resultant moment | – | discussion point |
+| H D241 | H10 p241 | slope example | can sliding and toppling happen at the same angle | yes, when μ = b/h | – | discussion point |

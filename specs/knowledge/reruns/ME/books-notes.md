@@ -201,3 +201,76 @@ Against the AQA 7367 Mechanics content as this topic is scoped, couples and vect
 ### 2.8 Coverage and exercise counts
 
 All 32 pages viewed (p10 is blank). Worked examples 9.1–9.16 (16), Work It Out 9.1. Exercises: 9A 9, 9B 7, 9C 13, 9D 10, Mixed practice 15: **54 numbered questions**, every one with at least one row in cases.md. No answers section supplied. Mixed Q15 reprints C8 8E Q16 word for word (both tagged AQA 2013).
+
+## 3. Hodder chapter 10, "Moments of forces" (H10a, H10b; print pp 217–244)
+
+H10a.pdf holds print pp 217–237, H10b.pdf pp 238–244. Locators are print pages.
+
+### 3.1 Where it starts and its sequence
+
+It starts from a see-saw (p218) and introduces the rigid body model as the reason the particle model is no longer enough (p219). Equilibrium with zero resultant force is recalled from the book's chapter 3 (p221).
+
+| Order | Section | Pages | Examples | Exercise |
+|---|---|---|---|---|
+| 1 | Introduction to moments: rigid bodies, sense, couples, equilibrium, levers, single equivalent parallel force | 217–229 | 10.1–10.3 | 10.1, Q1–11 |
+| – | Experiment with a balancing rule and pulley | 229–230 | – | – |
+| 2 | The moment of a force which acts at an angle: hinges, ladders | 230–237 | 10.4–10.6 | 10.2, Q1–11 |
+| 3 | Sliding and toppling | 238–244 | 10.7, 10.8 | 10.3, Q1–9 |
+| – | Key points and learning outcomes | 244 | – | – |
+
+There is no mixed or review exercise in the supplied pages.
+
+### 3.2 Vocabulary and notation
+
+Moment ("turning effect"), fulcrum, pivot, pivot edge, rigid body / body, rigid body model, particle model, line of action, sense (positive anticlockwise, negative clockwise), couple, resultant, equivalent force, class 1 and class 2 lever, freely hinged, light inextensible string, on the point of sliding / toppling / tipping / turning. G for centre of mass; F, R friction and normal reaction; R_H, R_V hinge components; S wall reaction; μ.
+
+### 3.3 Formulae, definitions and key points, with conditions
+
+| Ref | Content | Conditions | Page |
+|---|---|---|---|
+| Definition | Moment of F about O = Fd, d the perpendicular distance from O to the line of action; unit N m; always name the point; zero if the line passes through it | 2D | 220, 244 |
+| Convention | Anticlockwise positive, clockwise negative ("usually") | 2D | 220, 244 |
+| Text | Two equal opposite forces on different lines have moment Fd about every point; any system with zero resultant force and non-zero total moment is a couple and rotates a rigid body | rigid body | 220–221 |
+| Text | Equilibrium: resultant force zero and total moment zero (checking one point is enough) | – | 221, 244 |
+| Note | A freely hinged joint can exert a force in any direction but no moment | negligible friction in the hinge | 222 |
+| Text | The single force equivalent to two parallel forces has their sum and a line found by equating moments; with unlike forces it may lie outside them or reverse | forces not forming a couple (the P = Q case is not discussed here) | 224–225 |
+| Text | Moment of an angled force = Fd sin α, or the moment of the perpendicular component alone | the parallel component passes through O | 230–232, 244 |
+| Text | A surface's resultant contact force must act through a point on both surfaces | – | 238 |
+| Text | Sliding limit: F = μR. Toppling limit: pivot at the lowest contact point E; centre of mass directly above E and the resultant reaction acts vertically through E | the second holds when gravity and the contact are the only forces | 238–239 |
+| Text | Three non-parallel forces in equilibrium are concurrent | three forces | 239 |
+| Text | Under an applied force the normal reaction acts somewhere in the contact area and, at toppling, through the edge turned about | – | 239 |
+
+### 3.4 Printed warnings, tips and method notes
+
+- Hint (p220): the force and its perpendicular make a "T" (for turning).
+- Note (p221): for a couple the moment is the same about any corner or point.
+- Notes (p223): choose the point to minimise unknowns; a uniform plank's weight acts at its centre; a force through the point has no moment.
+- Notes (p233): take moments about the foot of a ladder to remove two unknowns.
+- Discussion points ask about the value of g (p218) and about why an assumed upward hinge component is justified (p232).
+- No boxed "common error" warning appears in this chapter.
+
+### 3.5 Level labels
+
+None printed (no AS / A-level / extension marks in the supplied pages). Exercise questions carry coloured bars (green, amber, red) down the margin; no key is supplied. One question is tagged [MEI] (10.3 Q7, p243).
+
+### 3.6 Representations and diagrams
+
+Right-angle marks between a force and its moment arm; force diagrams redrawn beside the situation figure; before/after pairs for replacing two forces by one; component triangles; block-on-slope three-state strip (in equilibrium, about to topple, toppling, p238); rig drawings for the experiments; photographs for discussion.
+
+### 3.7 Printed defects and oddities
+
+| Where | Printed | Should be | Effect |
+|---|---|---|---|
+| p221, centre of the page | the letter a is missing: "P × /2 + P × /2 = P" | Pa/2 + Pa/2 = Pa | in the supplied image; unreadable without the margin note |
+| p224, lever cases 1 and 2 | the letter a is missing from both moment equations | F(l − a) − Wa = 0, F = Wa/(l − a); Fl − Wa = 0, F = Wa/l | formulae unreadable as supplied (may be a fault of this copy) |
+| p225, Figure 10.22 | the distance is labelled x | the margin box calls it y | naming only |
+| p229, Figure 10.29 (10.1 Q9) | the resultant arrow is labelled X N | Y N | the question cannot be read from the figure alone |
+| p237, 10.2 Q10(iv) | μ = 0.9, "how far up before it begins to slip" | the least μ needed at the top is 0.511, so it never slips | the question's premise is wrong or the value is (J) |
+| p239–240, Example 10.7 | question gives μ = 0.9; figure box and solution use 0.4 | one value | with 0.9 the sliding force is 17.6 N; the conclusion (slides) is unchanged |
+| p240, Example 10.7 | toppling "needs to exceed 29.5 N" | 24.5 N, as the line above finds | wrong figure in the conclusion |
+| p241, 10.3 Q2 | "A force is P is applied" | a force P is applied | none |
+| p242, 10.3 Q5 | the θ at which sliding and toppling coincide lies outside the drawn range (≈ 131.6°, a downward force) | – | answer is surprising; worth knowing (J) |
+
+### 3.8 Coverage and exercise counts
+
+All 28 pages viewed (21 + 7). Examples 10.1–10.8 (8). Exercises 10.1 11, 10.2 11, 10.3 9: **31 numbered questions**, matching the inventory's Q1–11, Q1–11, Q1–9, each with at least one row. Two experiments and ten discussion points also have rows. No answers section supplied.
