@@ -36,7 +36,7 @@ const menuAction = "flex min-h-11 w-full items-center gap-2 rounded-md px-2 text
 type Save = (plan: ProjectPlan) => Promise<boolean>;
 
 /** the views of the full-screen plan: the three lists that open a card beside them, and the two wide ones */
-type FsView = "site" | "developments" | "tasks" | "features" | "decks";
+type FsView = "site" | "developments" | "tasks" | "features" | "decks" | "workbench";
 const fsNav: { view: FsView | "knowledge"; label: string; Icon: typeof MapIcon }[] = [
   { view: "site", label: "Structure", Icon: MapIcon },
   { view: "tasks", label: "To-Do's", Icon: LayoutGrid },
@@ -44,7 +44,9 @@ const fsNav: { view: FsView | "knowledge"; label: string; Icon: typeof MapIcon }
   { view: "knowledge", label: "Knowledge Base", Icon: BookOpen },
   { view: "features", label: "Features", Icon: Sparkles },
   { view: "decks", label: "Decks", Icon: Presentation },
+  { view: "workbench", label: "Workbench", Icon: Wrench },
 ];
+const WorkbenchBody = lazy(() => import("../tools/TeacherTools/Workbench").then(m => ({ default: m.WorkbenchBody })));
 
 function indexPlan(nodes: PlanNode[]) {
   const deckItems = descendants(nodes, "project:decks");
@@ -1289,7 +1291,6 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
           className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold ${activeView === view ? "bg-slate-100 text-teal-900" : "text-slate-600 hover:bg-slate-50"}`}>
           <Icon size={18} aria-hidden />{label}
         </button>)}
-        <a href="/workbench" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-slate-600 hover:bg-slate-50"><Wrench size={18} aria-hidden />Workbench</a>
         {tool && hereId && <button type="button" className="mt-auto flex min-h-11 items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-teal-800 hover:bg-teal-50"
           onClick={() => { setKnowledge(null); setFsView("site"); setTree("site"); select(hereId); }}>{hereId === tool.id ? "This tool" : "This sub-tool"}</button>}
       </nav>
@@ -1324,6 +1325,12 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
             {isPlanReference(selectedId) && <PlanReference key={selectedId} view={selectedId} />}
           </div>}
           {fsView === "decks" && <div className="min-h-0 min-w-0 flex-1 overflow-y-auto p-5 [scrollbar-gutter:stable]"><DecksSection /></div>}
+          {fsView === "workbench" && <div className="min-h-0 min-w-0 flex-1 overflow-y-auto p-5 [scrollbar-gutter:stable]">
+            <div className="mx-auto max-w-4xl">
+              <p className="text-sm text-slate-500">Internal pages for building the site. Not shown to teachers.</p>
+              <Suspense fallback={<p role="status" className="mt-4 text-sm text-slate-600">Loading…</p>}><WorkbenchBody /></Suspense>
+            </div>
+          </div>}
         </fieldset>}
       </div>
   );
