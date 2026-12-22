@@ -1,6 +1,6 @@
 {
   "functions": {
-    "api/knowledge.ts": { "includeFiles": "specs/{knowledge/mechanics/MC-work-energy-and-power/{*.md,handoff.json},corpus/mechanics-mc-question-styles.md,knowledge/{workflow,methodology}.md}" },
+    "api/knowledge.ts": { "includeFiles": "specs/knowledge/{reruns/{MA,MB,MC}/*.md,mechanics/{MA-dimensional-analysis,MB-momentum-and-collisions,MC-work-energy-and-power}/handoff.json}" },
     "api/migrate-decks.ts": { "maxDuration": 60 }
   },
   "rewrites": [
