@@ -33,6 +33,8 @@ import { depthOnTool, type DepthItem, type DepthOptionInfo } from "./depth";
 import { useQuestionKeeper } from "./questionKeeper";
 import { useRecentQuestions, questionFingerprint } from "./recentQuestions";
 import { PinButton } from "./components/PinButton";
+import { WorkingPopup } from "./components/WorkingPopup";
+import { QuestionDisplay } from "./components/QuestionDisplay";
 import { useLayoutMode, usePhoneDevice } from "./layoutMode";
 import { LessonsPage } from "./components/LessonsPage";
 import { useFullscreenFlag } from "./fullscreenFlag";
@@ -353,6 +355,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   // (new question, or a reformat) — tells WorkedExampleSteps to reset position
   // back to the start. Step-by-Step/Show All itself lives inside that component.
   const [workedResetNonce, setWorkedResetNonce] = useState(0);
+  const [workingOpen, setWorkingOpen] = useState(false);   // the GCSE Whiteboard's Working pop-up (New design)
   const [numQuestions, setNumQuestions] = useState(urlInit.n ?? defaults.numQuestions ?? 15);
   const [numColumns, setNumColumns] = useState(urlInit.cols ?? defaults.numColumns ?? 3);
   const [worksheet, setWorksheet] = useState<AnyQuestion[]>([]);
@@ -816,7 +819,16 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
       return (
         <>
           <div className="fixed bottom-4 left-4 z-20 [&_button]:whitespace-nowrap">
-            <button onClick={toggleAnswer} aria-pressed={answerOn} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-lg shadow-indigo-200 hover:bg-indigo-700"><ListOrdered size={16} /> {answerOn ? "Hide the working" : "Show the working"}</button>
+            {mode === "whiteboard" && currentQuestion.working?.length
+              ? <div className="flex items-center gap-2">
+                  <button onClick={() => setWorkingOpen(true)} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-lg shadow-indigo-200 hover:bg-indigo-700"><ListOrdered size={16} /> Show the working</button>
+                  <button onClick={toggleAnswer} aria-pressed={answerOn} className="inline-flex h-10 items-center gap-2 rounded-full border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 shadow-card hover:bg-slate-50"><Eye size={16} /> {answerOn ? "Hide answer" : "Reveal answer"}</button>
+                </div>
+              : <button onClick={toggleAnswer} aria-pressed={answerOn} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-lg shadow-indigo-200 hover:bg-indigo-700"><ListOrdered size={16} /> {answerOn ? "Hide the working" : "Show the working"}</button>}
+            {workingOpen && mode === "whiteboard" && currentQuestion.working?.length ? <WorkingPopup question={currentQuestion} qo={getQOSnapshot()} resetKey={`${currentQuestion.key}:${workedResetNonce}`}
+              answerRenderer={answerRenderer} stepRenderer={stepRenderer} stepVisualRenderer={stepVisualRenderer} keepWorking={stepVisualKeepsWorking} visualPlacement={stepVisualPlacement}
+              hideAnswerStep={hideAnswerStep} layout={workedExampleLayout} onClose={() => setWorkingOpen(false)}
+              questionPreview={questionRenderer ? questionRenderer(currentQuestion, false, false, undefined, getQOSnapshot(), "text-xl") : <QuestionDisplay q={currentQuestion} cls="text-xl" />} /> : null}
           </div>
           <div className="fixed bottom-4 right-4 z-20 [&_button]:whitespace-nowrap">
             <button onClick={handleNewQuestion} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-xl shadow-indigo-300/60 transition hover:bg-indigo-700"><RefreshCw size={16} /> New question</button>
