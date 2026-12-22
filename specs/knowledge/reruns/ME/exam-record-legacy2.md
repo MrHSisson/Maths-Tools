@@ -87,7 +87,7 @@ Running counts, reported errors, printed defects and figures are listed at the e
 | L2-26(a) | 2 | Uniform triangle A(0,0), B(9,0), C(9,6) (Q p15) → equation of AC | y = 2x/3 | Lamina given by coordinates, no diagram | M1; A1 (p31) | [Q] Some good responses. Virtually all found the line; a good number got x̄ = 6 by a correct method, but (b)(ii) was harder: several used a wrong formula, such as one for a volume of revolution; some were out by a factor of 2, often by omitting the ½ in the integral; a few used the wrong limits (the maximum y instead of x); some made various minor integration errors. (c) generally done very well (p45) |
 | L2-26(b)(i) | 4 | → use integration to show x̄ = 6 | ∫(2/3)x² dx on 0..9 = 162; area 27; 162/27 = 6 | "Use integration" although G of a triangle is known | M1 (ft y = 3x/2); A1 correct expression; m1 evaluate; A1 (p32) | see (a) |
 | L2-26(b)(ii) | 4 | → use integration to find ȳ | ∫½(2x/3)² dx = 54; 54/27 = 2 | — | M1; A1; m1; A1 2 (p32) | see (a) |
-| L2-26(c) | 3 | Suspended from A → angle of AB with the vertical | tan⁻¹(6/2) measured from AB: AG makes tan⁻¹(2/6) = 18.4° with AB, and AG is vertical, so 18.4° | — | M1 tan; A1 2/6; A1 18.4° (p33) | see (a) |
+| L2-26(c) | 3 | Suspended from A → angle of AB with the vertical | AG, which is vertical, makes tan⁻¹(2/6) = 18.4° with AB | — | M1 tan; A1 2/6; A1 18.4° (p33) | see (a) |
 | L2-27 | 7 | Forces 5i at (2,2), −6j at (5,−1), ai − j at (−7,5), 2i − j at (b,0); equivalent to a single force along x = −1 (Q p15) → a and b | Resultant (7 + a)i − 8j must be parallel to the line, so a = −7; total moment about O = 2 − b must equal the moment of −8j on x = −1, which is 8; b = −6 | Coplanar. Inverse: line of action given, two unknowns | M1 a + 5 + 2 = 0 ("no marks for resultant (7 + a)i − 8j"); A1 a = −7; M1 moments about (−1,0); A1 (three terms correct) 5×2 + (1 + b)×1 + 6×6 + a×5 − 1×6 = 0; A1 41 + b + 5a = 0; M1; A1 b = −6. Note "About (0,0) M1 33 + b + 5a A2", which must equal −8, not 0 (pp33–34; D10) | [Q] Most obtained (7 + a)i − 8j but most did not see that the i component had to be zero for the line x = −1, so after moments about (−1,0) or (0,0) they had one equation in two unknowns (p45) |
 | L2-28(a)(i) | 2 | Forces 3i + 6j − 2k at (4,−2,1) and 2i − 2j − k at (5,3,−4); resultant plus F through O form a couple (Q p15) → F | F = −5i − 4j + 3k | Outside current ME (J): 3D. Same template as L2-12 | M1 negated sum (SC1 if the minus sign is lost); A1 printed −5i − 4j − 3k (p34; D11) | [Q] (a) a significant proportion gave the resultant of the two forces instead of the force needed to form a couple. (b) well answered. "In part (c)" a number used F × r instead of r × F; there is no part (c), so this appears to refer to the moment in (b) (J) (p45) |
 | L2-28(a)(ii) | 2 | → magnitude of F | √50 = 5√2 | Unaffected by the sign defect | M1; A1ft 5√2 oe (p34) | see (a)(i) |
@@ -105,3 +105,180 @@ Running counts, reported errors, printed defects and figures are listed at the e
 | L2-32(b) | 3 | → distance from AB | (16×2 + 8×1)/24 = 5/3 cm | — | M1; "A1/A1" (p41) | see (a) |
 | L2-32(c) | 4 | Suspended from corner A → angle of AB with the vertical | tan α = (5/3)/(10/3), α = 26.6° | — | "M1/A1" tan using both distances; "M1/A1" 26.6° (p41) | see (a) |
 
+## Counts (recount from the rows above)
+
+32 entries (L2-1 to L2-32), 79 part rows, 305 marks. Part marks add to the printed question total in all 32 entries.
+
+| Block | Rows | Marks |
+|---|---|---|
+| L2-1 to L2-8 | 20 | 72 |
+| L2-9 to L2-16 | 19 | 81 |
+| L2-17 to L2-24 | 17 | 66 |
+| L2-25 to L2-32 | 23 | 86 |
+
+Report pages: pp42–46 carry numbered comments for 31 entries (all except L2-2). Entries with one row: L2-2, L2-15, L2-23, L2-24, L2-27.
+
+Entries by main demand, each counted once (J):
+
+| Group | Entries | Count | Marks |
+|---|---|---|---|
+| Systems of coplanar forces: resultant, line of action, couples | L2-1, 7, 15, 19, 27, 30 | 6 | 52 |
+| 3D vector forces and moments (outside current ME, J) | L2-12, 17, 22, 24, 28 | 5 | 38 |
+| Rigid body in equilibrium (supports, pole, ladder, ropes) | L2-3, 6, 9 | 3 | 29 |
+| Centre of mass of particles, rods and laminas, then symmetry or suspension | L2-2, 5, 13, 21, 25, 32 | 6 | 49 |
+| Integration for a lamina | L2-18, 26, 29 | 3 | 37 |
+| Solids: composite or revolution, then suspension or toppling | L2-4, 8, 10, 14, 16, 23 | 6 | 61 |
+| Block: sliding against toppling | L2-11, 20, 31 | 3 | 39 |
+
+Totals: 32 entries, 305 marks.
+
+## Errors named by the examiner reports
+
+Each row is one error or difficulty the report names; wording is mine. Page = L2m page.
+
+| No. | Entry | Error or difficulty | Page |
+|---|---|---|---|
+| E1 | L2-1 | Moments calculation in (b) harder than the resultant | 42 |
+| E2 | L2-1 | No second diagram for the equivalent system (would have helped) | 42 |
+| E3 | L2-1 | Unrequired extras (direction or equation of the line of action): no credit, time wasted | 42 |
+| E4 | L2-3 | Initial difficulty with force directions at smooth contacts ("Most candidates") | 42 |
+| E5 | L2-4 | Difficulty forming the moments equation when a cone is subtracted from a cylinder | 42 |
+| E6 | L2-5(a) | Commenting on equal areas instead of symmetry | 42 |
+| E7 | L2-5(b) | Not using areas in Σ(mx) = (Σm)x̄ | 42 |
+| E8 | L2-5(c) | Wrong right-angled triangle, or slips in basic trigonometry | 42 |
+| E9 | L2-7(b) | Basic geometry of the hexagon (and, by contrast with successful answers, unclear sign convention) | 42 |
+| E10 | L2-8(a) | Concurrence of the three forces not shown ("Many") | 42 |
+| E11 | L2-8(a) | Weight drawn from the centre of the base, not the centre of gravity | 42 |
+| E12 | L2-8(b),(c) | Clear logical argument hard for weaker candidates | 42 |
+| E13 | L2-9(b) | Not attempted, or stopping at T₁ + T₂ = 392 | 42 |
+| E14 | L2-9(b) | Much incorrect working | 42 |
+| E15 | L2-9(b) | Unknown tension not multiplied by a distance | 42 |
+| E16 | L2-9(b) | Not using the result of (a); each particle treated separately (quite a few) | 42 |
+| E17 | L2-9(b) | g omitted ("common") | 42 |
+| E18 | L2-10 | Wrong method, such as the lamina method for a solid | 43 |
+| E19 | L2-10 | Squaring the equation of the curve | 43 |
+| E20 | L2-10(c) | Not seeing the curve meets the y-axis at √2 | 43 |
+| E21 | L2-11(a) | "Creative algebra" to reach the printed answer (small number) | 43 |
+| E22 | L2-11(c) | Incorrect inequalities (a few) | 43 |
+| E23 | L2-11(c) | Manipulation to tan θ < 2 (significant numbers) | 43 |
+| E24 | L2-11(c) | Simplifying to 7 cos θ < 5 cos θ + sin θ | 43 |
+| E25 | L2-12(a)(i) | Sign errors (few) | 43 |
+| E26 | L2-12(b) | Arithmetic errors (few) | 43 |
+| E27 | L2-13 | Very little progress (a number) | 43 |
+| E28 | L2-13(c) | Distance of the centre of mass taken from the wrong side | 43 |
+| E29 | L2-13(c) | Wrong distances from (a)/(b) carried into further problems | 43 |
+| E30 | L2-13(c) | Inappropriate trig function (few) | 43 |
+| E31 | L2-14(a) | x̄ = ∫xy dx / ∫y dx used for a solid | 43 |
+| E32 | L2-14(a) | Integration errors | 43 |
+| E33 | L2-14(a) | (0.4x)² written as 0.4x² | 43 |
+| E34 | L2-14(b) | Radius of the cone not found | 43 |
+| E35 | L2-14(b) | Distance of the centre of mass from the base not found | 43 |
+| E36 | L2-15 | Given R substituted into one equation to find Q (few) | 43 |
+| E37 | L2-16(a) | Factor 1/3 omitted or wrong in the cone volume | 43 |
+| E38 | L2-16(a) | Density 3ρ not used for the cone mass | 43 |
+| E39 | L2-16(a) | Position of the cone's centre of mass | 43 |
+| E40 | L2-17(b) | Displacement from (3,8,7) to the line of action not found (many) | 44 |
+| E41 | L2-17(b) | Sign errors in the moment (common) | 44 |
+| E42 | L2-18 | Very little progress by some on (b),(c) | 44 |
+| E43 | L2-18 | Techniques not correct for a lamina (few) | 44 |
+| E44 | L2-18 | Algebraic errors (few) | 44 |
+| E45 | L2-19(a) | Magnitude not found (minority) | 44 |
+| E46 | L2-20 | Cuboid redrawn on a horizontal plane (significant proportion) | 44 |
+| E47 | L2-20(a) | Weight taken to act through A, ignoring P | 44 |
+| E48 | L2-20(a) | Moment of the weight incorrect (often) | 44 |
+| E49 | L2-20(b) | Full equations rarely written (methods implied, answer usually right; not a mark-losing error as reported) | 44 |
+| E50 | L2-21(a) | Virtually no working from those who did not know how to proceed | 44 |
+| E51 | L2-21(b) | tan and 0.4 used but not put together correctly (many) | 44 |
+| E52 | L2-21(b) | Angle with the horizontal instead of the vertical | 44 |
+| E53 | L2-22(a) | Sum of the two forces given instead of its negative (few) | 44 |
+| E54 | L2-23 | Densities not used to find the two masses (a number) | 44 |
+| E55 | L2-24 | Sign errors (many) | 45 |
+| E56 | L2-24 | Numerical errors | 45 |
+| E57 | L2-24 | PR × F rarely attempted | 45 |
+| E58 | L2-25(a) | 8 kg particle omitted ("the common error") | 45 |
+| E59 | L2-25(a) | Arithmetic errors | 45 |
+| E60 | L2-25(b) | Symmetry of the square stated, not symmetry of the masses | 45 |
+| E61 | L2-25(b) | Calculation instead of explanation (few; the scheme accepts a calculation) | 45 |
+| E62 | L2-26(b)(ii) | Wrong formula, such as a volume-of-revolution one (several) | 45 |
+| E63 | L2-26(b)(ii) | Factor of 2 out, often the ½ omitted | 45 |
+| E64 | L2-26(b)(ii) | Wrong limits (maximum y used for x) (few) | 45 |
+| E65 | L2-26(b)(ii) | Minor integration errors (the sentence may cover more of (b)) | 45 |
+| E66 | L2-27 | i component of the resultant not set to zero (most), leaving one equation in two unknowns | 45 |
+| E67 | L2-28(a) | Resultant given instead of the force completing the couple (significant proportion) | 45 |
+| E68 | L2-28 (report "(c)") | F × r used for r × F (a number) | 45 |
+| E69 | L2-29(c) | Forming the correct integral | 45 |
+| E70 | L2-30(a) | (6 + a)i + (b − 4)j not equated to ci + cj, leaving one equation in three unknowns (many) | 45 |
+| E71 | L2-30(a) | Sign errors in moments about O (many) | 45 |
+| E72 | L2-30(a) | No clear diagram | 45 |
+| E73 | L2-31(b) | Pivoting the cuboid, bringing in extra angles (few) | 46 |
+| E74 | L2-31(c) | Inequality the wrong way round | 46 |
+| E75 | L2-31(c) | A fraction with a two-term denominator split into two fractions | 46 |
+| E76 | L2-31(c) | Two-significant-figure decimal for 7/34 not accepted (0.206 accepted) | 46 |
+| E77 | L2-32 | No strategy for finding a centre of mass | 46 |
+
+77 rows. L2-2 has no comment; the L2-6 comment reports no difficulty for the majority.
+
+## Printed defects
+
+| No. | Where | Printed | Should be / effect |
+|---|---|---|---|
+| D1 | L2-14(b), L2-20, L2-31(c) question text; L2-11 and L2-16 reports | α printed as "a" (L2-14(b), L2-20); θ printed as "q" (L2-31(c)); report "tanvθ" (p43) and density "3p" (p43) | α, θ, tan θ, 3ρ. In L2-20 "a" could be read as a length |
+| D2 | L2-5 scheme (p6) | Column headed distance "from CD"; equation "160(4) + 96(14) = 256" | From AB; = 256x̄. Result 7.75 is right |
+| D3 | L2-7 scheme diagram (p9) | 1 N force on the bottom side arrowed F to A | A to F, as in the question; the scheme's own +1 agrees with the question |
+| D4 | L2-12(b) (p17), L2-28(b) (p35), L2-29(c) (p36) | Four codes for 5 marks, four for 5, three for 4 | One code missing each; allocations and totals are as printed (9, 9, 14) |
+| D5 | L2-17(b) question (p11) | "The resultant of the two forces … and … about the point (3, 8, 7)." has no verb | Intended statement is evidently that they act through (3,8,7) (J; the scheme p23 and report say so). (b)(i) is still answerable |
+| D6 | L2-17 scheme (p23), (b)(i) and (ii) | "-–36i" (doubled minus) | −36i; the SC note treats +36i as wrong |
+| D7 | L2-19 question (p11) | Force −i + 4j at (4,1) | −3i + 4j (J, from the scheme and report). As printed, F = 7i + 12j, magnitude √193 and x-intercept 26/3, so (b)'s "show that" is false. Do not reuse as printed |
+| D8 | L2-23 scheme (pp28, 29) | Cylinder arm "(1/2 + r)"; in the first method each of the two halves of one equation is set "= 0" | (l/2 + r); the two halves sum to zero together |
+| D9 | L2-23 scheme alternative (p29) | Last line πl² − 6πrl + 168r² = 0 | − 168r², as the question states |
+| D10 | L2-27 scheme note (p34) | About (0,0): "33 + b + 5a" with no right-hand side | 33 + 5a + b = −8 (the resultant's moment about O is not zero) |
+| D11 | L2-28(a)(i) scheme (p34) | F = −5i − 4j − 3k | −5i − 4j + 3k. Magnitude and (b) unaffected |
+| D12 | L2-28(b) scheme (p35) | "−2i − 11j + 30k + −1li − 3j − 16k" | −2i + 11j + 30k and −11i − 3j − 16k; the total −13i + 8j + 14k is right |
+| D13 | L2-4(b) scheme (p5) | "tan⁻¹ r" written as a numerator over 43r/32; answer left as > 36.7° | tan⁻¹ of the whole fraction; the question asks for the nearest degree, 37° |
+| D14 | L2-6(b)(ii) scheme (p9) | "≈ 3.71 (3.5051)" | 3.71; the bracketed value is unexplained |
+| D15 | L2-6(b)(i) question (p4) | "the force in the ladder at A" | The wall's reaction on the ladder at A |
+| D16 | L2-16(b) scheme note (p21) | "for r/5 or 5r = result in (a)" | 5r follows from tan θ = r/x̄; r/5 does not |
+| D17 | L2-28 report (p45) | "In part (c)" | No part (c) exists |
+| D18 | L2-20 and L2-26 question text (pp12, 15) | Second sentence of L2-20 starts "cuboid has" (no "The"); L2-26 gives C as "(9. 6)" | "The cuboid"; C (9, 6) |
+
+## What each figure shows
+
+| Entry | Figure (question pages unless stated) |
+|---|---|
+| L2-2 | Spade: horizontal rod AB (0.8 m) with rectangle CDEF on its right end; B is the midpoint of the left side CF; CD = 0.3 m, DE = 0.2 m |
+| L2-3 | Vertical section of the skip (width 2 m dimensioned): pole rising left to right, lower end A against the inside of the left wall below its top, pole resting on the top of the right wall at B; 5 m dimension along the pole. Scheme p3: forces P (horizontal at A), R (perpendicular to pole at B), 500 (beyond B) |
+| L2-4 | Axial section: 3r long, radius r, conical recess of depth r in the right end, O at the centre of the left face. Second figure: body standing on its plane face on a slope α, recess uppermost. Scheme p5 adds the vertical through the lower edge |
+| L2-5 | L-shaped lamina with AB = 20, BC = 8, CP = 12, DR = 12, QR = 8, AR = 20 (cm), dotted line PD. Scheme p7: lamina hanging from B with the triangle c, d, θ |
+| L2-6 | Ladder against a hatched wall, floor hatched, man drawn at C, x measured along the ladder from B, 60° at B. Scheme p8: two force diagrams (separate R and F, or one resultant at B) |
+| L2-7 | Regular hexagon, C and D top, B and E at the sides, A and F bottom, with arrowed magnitudes on all six sides |
+| L2-8 | Cone base-down on a slope θ, height 6a and base radius a marked. Scheme pp10–11: R, F, W concurrent; right triangle with a and 3a/2 |
+| L2-9 | Table of the three particle masses and distances |
+| L2-10 | Shaded region under y = √(2 − x) in the first quadrant, 2 marked on the x-axis |
+| L2-11 | Section: D (left) and A (right) on the floor, C and B above; P at B at θ above the horizontal, away from the block; 2l and 7l |
+| L2-13 | Hexagonal L-shape, A top left, F bottom left, E bottom right, right angles marked; AB = 4, AF = 4, CD = 4, DE = 1 |
+| L2-14 | Cone drawn along the x-axis with y = 0.4x and x = 5; second figure the cone base-down on a slope α |
+| L2-15 | Rod A, B, C: R at A drawn 30° above the rod with arrow towards A; P at B pointing up into the rod; Q at C drawn 45° above the rod with arrow towards C |
+| L2-16 | Toy side view: square-looking cylinder (2r high, r marked from centre to edge) with cone H on top; second figure the same on a slope tan⁻¹(1/5) |
+| L2-20 | Cuboid on a slope rising to the right: A lower base corner (downhill), B upper, C top uphill, D top downhill; P horizontal at D pointing left; 2l, 4l, α |
+| L2-21 | Pole AB with disc centre O on its right end, C top and D bottom of the disc; 2 m, 0.4 m, 0.4 m dimensions |
+| L2-23 | Pictorial view of cylinder on a square block (front face shaded), l, r, 2r; then side view on a slope α |
+| L2-25 | Square ABCD (A bottom left, B top left, C top right, D bottom right) with the five masses labelled |
+| L2-27 | Scheme only (p33): sketch of the four forces at their points and the line x = −1 |
+| L2-29 | Shaded region under y = x³ to x = 4, 64 marked on the y-axis (axes not to the same scale) |
+| L2-31 | Section: B (left) and A (right) on the floor, C and D above; P at D at θ above the horizontal, away from the block; 2l and 5l |
+| L2-32 | Three 2 × 4 rectangles: two along the bottom (AB), one on the upper left; A bottom left, F top left |
+
+No question figure: L2-1, 12, 17, 18, 19, 22, 24, 26, 27, 28 and 30 (L2-30 has a table only).
+
+## Links within this pack (J)
+
+- Same template with changed data: L2-12 and L2-28 (force completing a couple, its magnitude, the couple's moment); L2-22 is the first two parts alone.
+- L2-11 and L2-31: block pulled at a top edge; L2-11(c) bounds tan θ for toppling first, L2-31(c) bounds μ for sliding first. L2-20 is the inclined-plane, horizontal-force version.
+- L2-13 and L2-32: two-rectangle laminas with the same three-part chain.
+
+## Not done or not verified
+
+- All 18 question pages and all 46 scheme and report pages were viewed; no page was unread. Small details (arrow directions in L2-15, the force list in L2-19, the fraction in D8, the vectors in D11 and D12) were checked on enlarged crops, the embedded images or the text layer.
+- The original paper for L2-19 was not available, so D7's intended force rests on the scheme and report. Paper dates and sittings are not printed in the pack.
+- Repeats between this pack and L1, C or the textbooks were not checked (outside this part).
+- The pack prints no AO codes. The specification judgement "outside current ME" for the 3D entries rests on the ME1–ME6 wording only; I did not check where else in the A-level course 3D vector moments might sit.
