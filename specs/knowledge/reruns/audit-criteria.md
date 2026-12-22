@@ -68,3 +68,15 @@ Report which of the five can be answered, which only partly, and what is missing
 ## 4. Output
 
 For each criterion: pass, fail or cannot tell, with the evidence. A findings table: location | finding | severity (wrong / unsupported / missing / minor) | suggested action. A final verdict: **accept**, **accept with listed corrections**, or **return for correction**. List the entries solved, the pages viewed and what was left unchecked.
+
+## Addendum, 22 Dec 2026: authority and severity
+
+**Authority.** The standard is the AQA specification, the exam papers, mark schemes and reports, and the three textbook series, at A-level Further Maths. A statement is right if those sources say it that way or it follows from what they say. A stricter physical or university-level condition that none of the sources states is, at most, a note. It is never a failure.
+
+**Severity.** Grade every finding, and decide each criterion on the worst grade in it:
+- **A (blocking):** a reader building from the folder could be taught something false about the A-level content, or could copy a wrong answer or condition (a wrong worked value, a rule that fails on a question in the sources).
+- **B (misreading):** the folder misdescribes what a book, paper or report says, but the maths is unaffected (a wrong page range, chapter order, report attribution, chain description).
+- **C (tidy-up):** locators, wording, counts qualifiers, labels, anchors. Never decides a verdict on its own.
+
+A folder with no A findings is "usable with corrections", whatever the number of B and C rows. List A findings first.
+

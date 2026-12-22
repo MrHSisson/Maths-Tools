@@ -20,25 +20,25 @@ The books differ in order (catalogues §1). This is the order that all five sour
 
 ### Stage 1. Work done by a constant force
 - A force does work when its point of application moves; the work is force × distance in the direction of the force, in joules (H5 p92; O p206; FM1).
-- A force at an angle: only the component along the motion counts, F cosθ (C5 section 3, p15; O p206 in an A-level panel; FM2). Perpendicular forces do no work (O pp206–207).
-- "By" and "against" (O p207): positive work for a force that helps, negative for one that opposes. Net work is the sum of the signed works.
+- A force at an angle: only the component along the motion counts, F cosθ (C5 section 3, p15; O pp206–207 Example 1(c), the only part of that example in the "Full A Level" panel; FM2). Perpendicular forces do no work (O p207).
+- "By" and "against" (O p207): the book says to use "by" when the force does work and "against" when work is done against a resisting force such as friction; the work by the dragging force T over distance x is T × x and the work against friction F is F × x. The weight and the normal reaction do no work because they act at right angles to the motion.
 - Exam: one-mark items (F1, e.g. C-19), a direct work calculation (F16: L1-25, L2-1), and as the opening of a chain with friction on a rough surface where the pull changes the reaction (F4: C-18, C-25, C-39).
 - Where students go wrong: using F s or F s sinθ (E54, L1-25); the wrong normal reaction when the pull has a vertical component (E22, E29); dividing work by a time that was only a distractor (E23); reading "30° to the vertical" as 30° to the horizontal (E59).
 
 ### Stage 2. Work done by a variable force
 - W = ∫F dx between limits; the signed area under a force–distance graph (C5 p3; O p206; FM3).
-- Cambridge 5 starts here (catalogues §1). Oxford writes the integral next to the constant-force result.
+- Cambridge 5 starts here (catalogues §1). Oxford writes the variable-force integral next to the constant-force result in Example 1(b) on printed pp206–207, outside the "Full A Level" panel.
 - Exam: one-mark integrals and graph areas (F1: C-5, C-13, C-34, C-40) and longer items where the work feeds an energy equation (F5: C-24, C-31).
-- Where students go wrong: multiplying the force by x rather than integrating (E28); the common wrong option for a one-mark integral (E17); forgetting the triangle in a graph area (E30).
+- Where students go wrong: multiplying the force by x rather than integrating (E28); the wrong option chosen in a one-mark integral (E17); forgetting the triangle in a graph area (E30).
 
 ### Stage 3. Kinetic energy and the work–energy principle
 - KE = ½mv². The total work done by the forces equals the increase in kinetic energy (H5 pp92–93; C1 section 2; FM4, FM5).
-- Exam: the energy method is often stipulated, and constant-acceleration routes then score no marks (E10, E29, E57, E73). With a resistance, the energy change gives the resisting force or distance (F3: C-9, C-42, L2-26).
+- Exam: several entries stipulate the energy method, and constant-acceleration routes then score no marks (E10, E29, E57, E73). With a resistance, the energy change gives the resisting force or distance (F3: C-9, C-42, L2-26).
 - Where students go wrong: adding or subtracting the wrong way round (E38); using the wrong kinetic energy at the start of a stage (E78, 560 J rather than 630 J); showing too little in a "show that" (E10, E24).
 
 ### Stage 4. Potential energy and conservation of mechanical energy
-- GPE = mgh with h the vertical height change, however long the path (C1 section 3; FM6). When only gravity (and elastic forces) do work, the sum of the energies is conserved. For a journey from rest to rest the kinetic terms cancel (C1 WE 1.13).
-- Exam: the largest family. Gravity-only energy chains (F2: 19 entries) are common in Legacy 1 (11 of the 19); with drive or resistance they join Stage 3.
+- GPE = mgh with h the vertical height change, however long the path (C1 section 3; H5 printed p100, "2 Gravitational potential energy"; FM6). When only gravity (and elastic forces) do work, the sum of the energies is conserved. For a journey from rest to rest the kinetic terms cancel (C1 WE 1.13).
+- Exam: the largest family. Gravity-only energy chains (F2: 19 entries, tied with F8 at 19) have 11 of the 19 in Legacy 1; with drive or resistance they join Stage 3.
 - Where students go wrong: the wrong height (E20 and E34: 1.2cos20° for 1.2(1 − cos20°); E49: 5cos20° for 5cos70°); one of two energies used (E6); constant-acceleration equations where energy was required (E10, E29, E73).
 
 ### Stage 5. Power
@@ -49,25 +49,25 @@ The books differ in order (catalogues §1). This is the order that all five sour
 
 ### Stage 6. Vehicles: drive, resistance and constant power
 - The driving force of an engine of power P at speed v is P/v (FM8). Newton's second law then gives D − R (∓ mg sinθ) = ma (FM9). At steady or maximum speed D = R plus the weight component up a slope.
-- Resistance laws printed: constant, kv (the usual exam form), kv² in a differential-equation item, k v^(3/2) in one Cambridge exercise (FM10).
-- Exam: 18 level-road entries and 6 slope entries (F11, F12). The typical chain is: at maximum speed set the drive equal to the resistance to get the constant k or the power, then find the drive at a different speed and hence the acceleration, and sometimes critique the model (catalogues §5.1).
+- Resistance laws printed: constant, kv (the form in C-10, C-38, C-41, C-50, L2-3, L2-5 and L2-34), kv² in a differential-equation item, k v^(3/2) in one Cambridge exercise (FM10).
+- Exam: 18 level-road entries and 6 slope entries (F11, F12). The chain read from the members listed in catalogues §5.1 (C-10, C-15, C-38, C-41, C-50, L1-10, L1-28) is: at maximum speed set the drive equal to the resistance to get the constant k or the power, then find the drive at a different speed and hence the acceleration, and sometimes critique the model (catalogues §5.1).
 - Where students go wrong: the same driving force at two speeds (E18); the driving force confused with the resultant (E18, E41, E44); not stating that the drive equals the resistance when "fully justify" is asked (E12); the weight component added or subtracted wrongly (E39, E56, E60, E65); speeds not converted from km h⁻¹ (E25).
 
 ### Stage 7. Hooke's law and equilibrium
 - T = kx = λx/l, with x the extension and k = λ/l (C5 p7; H8 pp176–177; FM12). A string cannot be compressed; a spring can, and then exerts a thrust (H8 p176).
-- Exam: a force balance on its own is rare (F6: C-1; one-mark C-26, C-33); more often a balance decides the next energy step, for example the equilibrium extension where the speed is greatest (F9: C-7, C-51) or the force at a point to settle a question energy cannot (C-11(d), C-12).
+- Exam: a force balance on its own is the whole question only in C-1 (F6) and the one-mark C-26 and C-33; in other entries a balance decides the next energy step, for example the equilibrium extension where the speed is greatest (F9: C-7, C-51) or the force at a point to settle a question energy cannot (C-11(d), C-12).
 - Where students go wrong: subtracting the extension from the natural length (E1); using stiffness where modulus is given, or the reverse (E4, E13); omitting a force from the balance (E8); trying energy at a point where the question needs forces (E15).
 
 ### Stage 8. Elastic energy and motion with an elastic string or spring
 - EPE = λx²/2l = ½kx² (C5 pp9–10; both forms are required, Cm40; FM13). A slack string stores no energy. Between two extensions the change is λ(x₂² − x₁²)/2l.
-- The work done stretching a string from its natural length to extension e is λe²/2l, proved by integration (C5 proof exercise; FM14).
+- The work done stretching a string from its natural length to extension e is λe²/2l, proved by integration (C5 Proof 1; FM14). The exam proofs ask for an integral with limits in L1-3 and L1-20; L1-42 and L1-44 also credit a justified area under the straight line (average force × distance).
 - The energy equation with friction and gravity (FM15). Friction acts over the distance moved, not the extension (FM18).
 - Exam: the biggest block after gravity-only energy: horizontal release (F7: 12 entries), vertical or inclined release with a quadratic in the extension (F8: 19 entries), a maximum-speed force balance followed by energy (F9), and the proof (F10: L1-3, L1-20, L1-42, L1-44).
 - Where students go wrong: the wrong or missing elastic term (E4, E19, E42, E67, E81); the extension treated as the distance moved (E22, E53, E61, E68); forgetting the string is still stretched where the body next rests (E46, E48); mixing terms from different points (E74); choosing the wrong root of the quadratic (E55, E67, E74, E80).
 
 ### Stage 9. Modelling and interpretation
-- Many entries end with an assumption, a limitation, a "show that", or a verdict in context: C-6(b)(iii), C-9(c)(iii), C-20, C-42, C-48(c), L1-27(d), L1-33(c), L2-7(d), and others (catalogues §6, K6).
-- The reports print specifics: assumptions repeated from the stem score nothing (E26, E59, E80); a vague "resistance forces" is not air resistance (E7, E11); the direction of an effect has to be right (E16); "Determine" usually needs a reflection on the assumptions (E32); air resistance scores zero where the point is the person's height (E37).
+- Several entries end with an assumption, a limitation, a "show that", or a verdict in context: C-6(b)(iii), C-9(c)(iii), C-20, C-42, C-48(c), L1-27(d), L1-33(c), L2-7(d), and others (catalogues §6, K6).
+- The reports print specifics: assumptions repeated from the stem score nothing (E26, E59, E80); a vague "resistance forces" is not air resistance (E7, E11); the direction of an effect has to be right (E16); one report says "Determine" needs a reflection on the assumptions (E32); air resistance scores zero where the point is the person's height (E37).
 
 ## 3. How the topic is examined (all 138 entries)
 

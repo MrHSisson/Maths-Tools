@@ -25,7 +25,8 @@ Source labels to follow: Hodder 5.2 Q9–10 and Hodder 5.3 Q12–13 are printed 
 - Current paper C-54(b): the scheme prints 2×9.8 sin30° = 9.6; the value is 9.8. The conclusion is unchanged.
 - Legacy 2 L2-24: the scheme page (p36 of the scheme pack) holds only renderings of one quadratic and test text, no marks and no answer. Answer 18.9 m s⁻¹ from my own solution of 30v²+1281v−35 000=0.
 - Legacy 1 L1-34: the scheme prints 8330 kW for 347 000×24 = 8 328 000 W (8330 kW to 3 s.f.): consistent, not an error.
-- L2-20 (b)(i) subtotal: the earlier audit recorded a printed 3 against 4. Not re-read here.
+- L2-20 (b)(i) scheme: a stray printed subtotal 3 follows M1 A1 A1 and the printed-answer A1 follows it, so the part is worth 4 (re-read on the scheme image 22 Dec 2026). The same line prints mu² + mgr sinθ = ½mv², missing the ½ on mu².
+- C-9(c)(ii) scheme (Cm p6) prints R = 43/55 = 3.44; 43/55 ≈ 0.782 and R = 3.44/4.4, so "= 3.44" is a slip and the answer 0.78 stands. C-50(a) scheme (Cm p35) prints 30 × 40 = 120; it is 1200 N, and the power 48 000 W is correct. Both confirmed on the page images 22 Dec 2026.
 
 ## Status after the audit
 

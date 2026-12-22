@@ -95,3 +95,43 @@ None. I did not find an audit finding that I could show was wrong. Where an audi
 - Legacy 1 and Legacy 2 credit codes are incomplete (marks only or allocations only).
 - The regenerated Q / MS locators come from the text layer, not from page images.
 - The per-question first-listed step counts in catalogues §4.2 come from the historical lookup, whose per-question labels were checked only in samples.
+
+## H. Second audit (Codex, commit `c98264c8`, `audit-findings.md`), one row per finding
+
+Codex's second review returned the rerun for correction (17 criteria fail, one cannot be told). It fails a criterion on any defect, with no severity levels, so the verdict is wider than the damage. I graded each finding by whether a reader building from this folder could be taught something false or misled about what the sources say (**A**), could misread what a book or report says (**B**), or finds a tidy-up (**C**). "Verified" means I re-read the page or scheme image or recomputed on 22 Dec 2026. Nothing here is independent approval.
+
+| Audit finding | Grade | Action | Verification | Status |
+|---|---|---|---|---|
+| Record L2-18: part marks 2+4+3, not 2+3+4 | A | Corrected in exam-record | Question page text layer: (a)2 (b)4 (c)3 | Fixed |
+| Record L1-33(b): "PE gained" | A | Reworded: PE is lost on the descent and becomes kinetic energy; 247.5 + 9335.7 ≈ 9580 J | Scheme text layer L1m48 | Fixed |
+| Record C-17(c), C-18(a), C-30 credit sequences | C | C-18(a) corrected to B1 B1 M1 R1 (verified on the scheme text). C-17(c) and C-30 sequences not changed: credit codes are outside this pass (Harry, 22 Dec: nothing can be done about the credit codes) | C-18 scheme text | C-18 fixed; others deferred |
+| Record C-16, C-17(a), C-31, C-50 working versus final precision | C | Not changed | — | Open (minor) |
+| Written responses missing: C-12(b), C-18(b), C-22(d), C-27(c), C-42(b)(ii) | A/B | Added to each Record row | Scheme and report text read for C-12, C-18, C-22, C-27, C-42 | Fixed |
+| L2-15(a)(ii) graph shape and axes; L2-19(a), L2-20(b)(ii), L2-24(a) force diagrams | B | Not yet added | — | Open |
+| §8.2: printed 43/55 = 3.44 (C-9(c)(ii)), 30 × 40 = 120 (C-50(a)) | C | Added as printed defects | Page image Cm p6; Cm text layer for C-50 | Fixed |
+| §8.2: C-51 √3.6 significant figures | C | Not changed (marking instruction kept as printed) | — | Open (minor) |
+| §8.2: L2-20(b)(i) loses the ½ on mu² | A | Added to §8.2 and the Record row | Scheme image L2m p26 | Fixed |
+| FM15 / §8.3: friction loss ignored kinetic energy where the body is still moving (L2-12(c)) | A | §8.3 note replaced by the full energy equation, with the at-rest case as a special case; FM15 row states KE stays on both sides | Recomputed L2-12(c): 50.7 − 3.528 = 47.172 J, v = 6.87 | Fixed |
+| FM17: momentum for O 7.2B Q6 and Q11 | A | Rewritten: total momentum conserved; equal and opposite only from rest (Q6); Q11 has total momentum m₁u and equal velocities at maximum extension | O pp222–223 page images | Fixed |
+| FM12, FM13, C-3: Hooke's law and T = mg conditions | A | Conditions added (extension, slack string, spring compression, T = mg only for a body hanging at rest) | O/H8 vocabulary page p176 | Fixed |
+| FM16: C5 WE 5.10 is not a maximum-speed example | B | Reference changed to WE 5.11(b) | C5 PDF11 text | Fixed |
+| FM18: static friction at most μR (C-54) | A | FM18 row rewritten | Record C-54: 4.8 N needed, 10.184 N limit | Fixed |
+| FM1–3, FM6–9: conditions on work, h from a datum, H5 p92 does not give mgh | A/B | FM2 states the component along the displacement; FM6 now cites H5 printed p100 (page image) and notes p92 gives kinetic energy and momentum; FM8 variants reassigned (C-4 force from power; C-23 power; C-47 speed) | H5 PDF10, O p207 images; Record rows | Fixed |
+| FM8, FM10, FM11: unknown reassigned, k source corrected | B | FM8 and FM10 variants rewritten (C-38, L2-34: k from a resistance at a speed; C-50, L2-5: k supplied) | Question text for C-38, C-50, L2-3, L2-34 | Fixed |
+| FM11 pump references (C1 WE 1.16 "8 m per minute"; O p214 Q13–14) | B | Not yet changed | — | Open |
+| FM14, E40, roadmap proof advice | B | Rewritten: integral with limits for L1-3, L1-20; L1-42, L1-44 also credit a justified area; O Q7 asks the same result | Scheme text L1m58, L1m61 and the reports | Fixed |
+| §1 H5 sequence and page ranges | B | Rewritten: potential energy at printed p100, two-dimensional work at p104, power at p108, variable force from p111 | H5 PDF10–21 page images | Fixed |
+| §1 H8 sequence (multiple springs p182, elastic energy p188, vertical motion pp193–194, calculus p195) | B | Rewritten; p182, p188, p194 header viewed. The start of the calculus section (p195) is stated as the audit's and not re-viewed | H8 PDF8, 14, 17, b-3 images | Fixed (p195 unconfirmed) |
+| §4.1 O: Full A Level boundary, AS variable work, "by/against" paraphrase | B | Boundary now Example 1(c) only; the book's own by/against wording quoted | O pp206–207 images | Fixed |
+| §4.1 C1 WE 1.16 throughput and head | B | Not yet changed | — | Open |
+| §4, §7 individual coverage of H5, H8, O worked examples; C5 PDF10 warning | B | Not yet added | — | Open |
+| Report rows E10, E15, E18, E24, E40/43, E55, E65, E67/74/79, E73 and the cross references (E80, E68, E27, E20) | B | Not yet changed | — | Open |
+| Five historical observations not represented (C-4, C-5, C-8, C-47, L2-2); E-row from L2m61 | B | Not yet mapped | — | Open |
+| Roadmap and catalogue anchors, (J) labels, frequency words | C | Frequency words in the roadmap replaced with entries or removed; the K-tags paragraph states they are not a count of every operation. Anchors and (J) labels on the remaining synthesis sentences not yet added | — | Partly fixed |
+| Legend "did not re-view" and coverage on L2-20 contradict | C | Coverage L2-20 bullet rewritten (re-read on the image). Catalogue legend rewritten to separate who first found a point from who later re-viewed it | L2m image p26 | Fixed |
+| F2 (two assumptions), F4 (C-25 only), F8 (C-11, C-36), F11–12 (slopes), F14 (not one sequence), F15 (L1-40 separate) | B | Descriptions rewritten; counts unchanged | Record rows | Fixed |
+| K-tag conventions (K3a/K3b, K6 part-level, dominant step or every operation) | C | Stated in catalogues §6 that tags are my judgement, not a count; no recount | — | Fixed (wording) |
+| §4.2 first-listed step precedence; S descriptions cut to prefixes; obsolete S references | C | Not yet changed | — | Open |
+| Correction register: individual keys for earlier findings (area-proof distinction, E10, graph detail) | C | This section lists each second-audit finding on its own row; the earlier grouped rows in A–E are kept for history | — | Partly fixed |
+
+Open items after this pass: the rows marked Open or Partly fixed above. None changes a formula or a worked answer. The audit's own limits stand (it did not re-solve the 267 exercises or the 109 S classifications).
