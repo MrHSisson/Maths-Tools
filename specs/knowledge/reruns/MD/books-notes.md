@@ -150,3 +150,46 @@ From radians (appendix) and differentiation in dot notation; assumes F = ma, fri
 | H7-2 | Ex 7.2 Q14, p173 | "C moves with constant angular speed" for particle P | P | wrong letter |
 | H7-3 | Ex 7.1 Q6, p158 | CD read at 12 m/s | about 1.2 m/s (J) | unrealistic data |
 
+## Hodder chapter 12 "Circular motion 2"
+
+### Start and sequence
+Opener with London Eye discussion (H p289) → §1 variable speed: tangential rθ̈ and radial −rθ̇² (p290) → constant angular acceleration with the straight-line analogy, Example 12.1, Ex 12.1 (p290–293) → vertical circles: radial and tangential equations, energy, rod and bead examples (p293–298) → breakdown of circular motion, Activity 12.1, four motion types (p298–299) → §2 string, inside and outside conditions, Examples 12.4–12.5 (p299–303) → Ex 12.2 (p303–306) → key points and learning outcomes (p307).
+
+### Vocabulary and notation
+Tangential and radial components; angular acceleration θ̈ = ω̇ = α (rad s⁻²); ω0; free (unforced) vertical circle; stress in a rod: tension or thrust; slack; "just reaches the top"; complete revolutions; θ from the downward vertical (p294) and α, β from the upward vertical (p299–300).
+
+### Formulae, definitions and key points
+| Ref | Content | Condition | Page |
+|---|---|---|---|
+| Text | tangential rθ̈ (= rω̇), radial −rθ̇² (= −rω²) | circular motion, any speed | H p290 |
+| Text | ω = ω0 + αt, θ = ω0t + ½αt², θ = ½(ω0 + ω)t, θ = ωt − ½αt², ω² = ω0² + 2αθ | constant α | H p290–291, KP2 p307 |
+| Text | F − mg cos θ = mrθ̇²; −mg sin θ = mrθ̈ | free vertical circle | H p293 |
+| Text | d²θ/dt² = −(g/r) sin θ (not solved here) | free vertical circle | H p294, KP3 |
+| Text | rθ̇² = u²/r − 2g(1 − cos θ) | energy, from lowest point | H p294 |
+| Text | T + mg cos α = mrω²; leaves when T = 0, cos α = rω²/g | string; α from upward vertical | H p299 |
+| Text | R in place of T inside a smooth circle | R = 0 leaves | H p300 |
+| Text | mg cos β − R = mrω²; leaves when cos β = rω²/g | outside | H p300 |
+| Text | ½mr²ω² + mgr(1 + cos α) = ½mu² | u at lowest point | H p300 |
+| Text | rod or bead on ring: reaction can act either way, motion possible at any speed in a position | — | H p302 |
+| KP4 | string, inside, outside: each can break down | — | H p307 |
+
+### Printed warnings and tips
+A threaded bead cannot fall off (hint, p297); keep clear during the string activity (p298); accuracy should suit the data (discussion, p295).
+
+### Level labels
+No AS/A-level labels. Exercise bars graded green, yellow, red (12.1: Q1–2, Q3–4, Q5; 12.2: Q1–2, Q3–6, Q7–9). The chapter includes constant angular acceleration (α), which the AQA MD list (spec p22) does not name (J).
+
+### Representations
+Force and acceleration sketches with a "cloud" for acceleration; energy zero level through the centre; four-panel picture of motion types (complete, oscillating, leaving, string breaking); ω–t graph asked for; loop-the-loop track; humpback bridge and skier hump cross-sections.
+
+### Where the chapter starts (J)
+Uses chapter 7 components, constant-acceleration equations, conservation of energy and F = ma.
+
+### Printed defects
+| ID | Where | Printed | Should be | Effect |
+|---|---|---|---|---|
+| H12-1 | Discussion, p302 | "Example 12.5 … angular speed is 3 m s⁻¹" | Example 12.4; 3 rad s⁻¹ | wrong reference and unit |
+| H12-2 | p299 | condition to stay in circular motion "ω² ≥ g/r throughout" | condition for complete circles (needed at the top); an oscillating particle stays on the circle with smaller ω | overstated condition |
+| H12-3 | p294 | energy applies as there is "no force in the tangential direction" | the weight has a tangential component; the radial force does no work | wrong justification (contradicts p293) |
+| H12-4 | p289 vs p158 | London Eye diameter 120 m / 135 m | one value | inconsistency only |
+

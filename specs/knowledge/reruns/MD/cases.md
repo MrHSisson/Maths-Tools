@@ -2,7 +2,7 @@
 
 Status: built by Claude (agent `md-books`, Sonnet 5.6) on 22 Dec 2026 from page images of the three textbook series. Self-checked only; **not an independent approval**. Book notes, statements, warnings, defects, coverage and counts: [books-notes.md](books-notes.md). Exam papers are not covered here.
 
-Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7.
+Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Hodder ch. 12.
 
 ## Reading it
 
@@ -228,6 +228,15 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7.
 | C7 MP7-14a (AQA 2006) | C7 p27 | hemisphere r = 3, speed 2 at the top (diagram) | show v² = 4 + 6g(1 − cos θ) | energy | — | |
 | C7 MP7-15a (AQA 2010) | C7 p27–28 | 3 m string, rest at 15° (diagram) | speed at bottom | 1.42 m/s | — | pendulum swing |
 | C7 MP7-17a (AQA 2011) | C7 p28–29 | speed 5v at bottom, 3v at top (diagram) | v in a, g | √(ag)/2 | — | |
+| H12 Eg12.2(i–iii) | H p295 | 0.03 kg on light rod 0.5 m, 2 m/s at bottom | KE; PE at θ; θ where first at rest | 0.06 J; 0.015g(1 − cos θ); 53.7° | g = 9.8 | rod, below horizontal |
+| H12 Eg12.2(v) | H p295–296 | 4 m/s instead | repeat | 0.24 J; θ = 129°; 0.19 N thrust | rod | at rest above centre: thrust |
+| H12 Eg12.3(i) | H p297 | 0.01 kg bead on smooth wire r = 0.6, just reaches the top | u | √(2.4g) = 4.85 m/s | speed zero at top allowed | bead, not string |
+| H12 12.2-2(i) | H p304 | (A) r 1, 8 m/s at bottom; (B) r 2, 6 m/s moving down at level of centre; (C) r 0.5, 1 m/s at π/6 past top | total energy, zero at centre | 22.2m; 18m; 4.74m J | — | three starting positions |
+| H12 12.2-2(ii) | H p304 | same | complete circles? speed at top or rest height | A: yes, 4.98 m/s; B: no, 1.84 m above centre; C: no, 0.48 m | "constrained to move in a circle" | |
+| H12 12.2-3(i) | H p304–305 | smooth bowl r, projected down at √(gr) from height r/2 (diagram) | show it just reaches the rim | rise ends at height r | — | show that |
+| H12 12.2-4(i) | H p305 | bead on wire radius a, max height a/2 above O | show u² = 3ga | from energy | at rest at highest point | |
+| H12 12.2-6(i) | H p305 | 0.5 kg on string r = 0.8, 3 m/s at top | PE lost; speed at bottom | 7.84 J; 6.35 m/s | g = 9.8 | |
+| H12 12.2-6(ii) | H p305 | θ from upward vertical | speed expression | v² = 24.7 − 15.7 cos θ | — | |
 
 ## T12. Vertical circle: tension or reaction, and conditions for going right round
 
@@ -261,6 +270,27 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7.
 | C7 MP7-15b (AQA 2010) | C7 p27–28 | tension 22 N at the rest point | mass | 2.32 kg | — | at rest: T = mg cos θ |
 | C7 MP7-16a, b (AQA 2008) | C7 p28 | bead on string, speed u at bottom (diagram) | show least u = √(5ag); tension level with O at that u | top: v² ≥ ag; T = 3mg | — | standard complete-circle proof |
 | C7 MP7-17b (AQA 2011) | C7 p28–29 | same | ratio greatest : least tension | 29 : 5 | — | |
+| H12 opener discussion | H p289 | London Eye, diameter 120 m, about 30 min a turn, standing in a pod | % difference in contact force top vs boarding; size half way up | about 0.015% (2rω²/g); half way about equal to the weight | boarding at the bottom; g = 9.8 | estimate (p158 gives 135 m, H12-4) |
+| H12 12.1-5(iii) | H p293 | 20 kg rider at top, full speed | acceleration; force diagram | 1.18 m/s² down; weight 196 N, seat force 172 N up | top of wheel | driven vertical circle |
+| H12 Note/model | H p293–294 | particle on free vertical circle | radial and tangential equations; θ̈ = −(g/r) sin θ | stated; solving for θ(t) beyond the book | no other tangential force | theory |
+| H12 Eg12.2(iv) | H p295–296 | at that point | force in rod, tension or thrust | 0.174 N tension | ω = 0 so radial sum zero | sign test |
+| H12 Eg12.2(vi) | H p295, p297 | — | why a string works for 2 m/s but not 4 m/s | string cannot push; it leaves the circle | — | string vs rod |
+| H12 Eg12.3(ii) | H p297–298 | same | direction of the reaction at top | outwards (upwards), 0.098 N | — | |
+| H12 Discussion (string) | H p298 | same | possible with a string? | no: tension cannot support it | — | |
+| H12 §2 theory (string, inside) | H p299–300 | particle on string or inside smooth circle, angle α from upward vertical | when does it leave | cos α = rω²/g with T or R = 0; energy equation | T > 0 while circular | theory (see H12-2) |
+| H12 Eg12.4(ii–iv) | H p301–302 | same: inside surface; on string; on smooth ring | possible? | yes (R = 3.1m); yes; yes, any speed (rod too) | — | constraint type |
+| H12 Discussion (speed 3) | H p302 | the same four with ω = 3 (printed as "Example 12.5", m/s: H12-1) | which are possible | outside yes (R = 0.4m) and ring; inside and string no | — | reversal of the answers |
+| H12 12.2-1(i) | H p303–304 | two particles: A at top, r = 1, ω = 2; B at π/3, r = 10, ω = 2 (diagrams) | acceleration along PO | 4; 40 m/s² | — | |
+| H12 12.2-1(ii a–d) | H p304 | each on: outside surface, inside, string, ring | possible? | A: yes, no, no, yes. B: no, yes, yes, yes | — | 4 constraints × 2 positions |
+| H12 12.2-2(iii a, b) | H p304 | same | radial force initially and at top/rest | A 73.8m in, 15.0m in; B 18m in, 9.0m out; C 6.49m out, 9.49m out | — | direction matters; B and C need rod or wire |
+| H12 12.2-3(ii) | H p305 | same | reaction at height r/3 | 2mg | v² = 4gr/3, cos θ = 2/3 | inside sphere |
+| H12 12.2-4(ii) | H p305 | same | prove R = mg(1 + 3 cos θ) | proof | θ from downward vertical | general angle |
+| H12 12.2-5(ii) | H p305 | same | T at 60° to downward vertical | 3mg | — | |
+| H12 12.2-6(iii a, b) | H p305 | same | tension at top and bottom | 0.725 N; 30.1 N | — | |
+| H12 12.2-6(iv) | H p305 | same | force diagram; T and tangential acceleration at θ | T = 15.4 − 14.7 cos θ; g sin θ | — | both components |
+| H12 12.2-7(i) | H p305 | swung bucket: arm 55 cm, bucket 35 cm, water depth 5, 10 or 15 cm, water as a solid block | which depth needs greatest ω | 15 cm (smallest radius) | — | radius to the water's centre |
+| H12 12.2-7(ii) | H p305 | 15 cm | least ω at top | 3.45 rad/s (centre of mass, r = 0.825); 3.61 if inner surface (r = 0.75) | — | which radius is a modelling choice |
+| H12 12.2-8(ii) | H p306 | same | least start height | 20 m | v² ≥ gr at top | |
 
 ## T13. Leaving the circle: slack string or lost contact, and the motion afterwards
 
@@ -282,6 +312,14 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7.
 | C7 MP7-9a, b | C7 p25 | smooth sphere, projected at u from the top | cos θ at leaving; least u to leave at once | (u² + 2gr)/(3gr); √(gr) | — | general u |
 | C7 MP7-11b (AQA 2009) | C7 p26 | u = √(3ag) | angle of leaving | sin θ = 1/3, 19.5° above horizontal | — | |
 | C7 MP7-14b (AQA 2006) | C7 p27 | same | θ at leaving | cos θ = (4 + 6g)/(9g), 44.6° | — | |
+| H12 Activity 12.1 | H p298–299 | object on thread round a needle | show complete circles, swinging, leaving the circle; what if string breaks or is a rod | answered p299: inward fall vs tangent | — | practical; four motion types |
+| H12 §2 theory (outside) | H p300 | particle outside a circle | when does it leave | cos β = rω²/g with R = 0 | R ≥ 0 | theory |
+| H12 Eg12.4(i) | H p301 | mass m, r = 0.5, ω = 4, 60° from upward vertical (diagram): outside smooth surface | possible? | no: R = −3.1m | — | feasibility by sign |
+| H12 Eg12.5 | H p302–303 | skier over hump r = 8, arc from 20° before the top to 40° after, 7 m/s at A (diagram) | leaves before B? | cos β = 0.835, β = 33.4° < 40°: yes | smooth | energy + R = 0 |
+| H12 12.2-5(i) | H p305 | string length a, u² = 7ga/2 | show slack at 60° to upward vertical | cos φ = ½ | T = 0 | show that |
+| H12 12.2-8(i) | H p306 | loop r = 8 after a slope, from rest (diagram) | why a start just above 16 m fails | speed near zero at top is below √(gr); car leaves track | smooth, no resistance | |
+| H12 12.2-8(iii) | H p306 | start below C | what happens; greatest safe height | swings back and forth without leaving; 8 m | T/R ≥ 0 below centre | oscillation case |
+| H12 12.2-9(i) | H p306 | humpback bridge, arc radius 15 m (diagram) | greatest speed without leaving road, m/s and mph | 12.1 m/s = 27.1 mph (at the top; arc angle not given) | particle | vehicle over a crest |
 
 ## T14. Vertical circle joined to other content (collisions, projectiles, elastic strings)
 
@@ -293,6 +331,21 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7.
 | C7 7B-6a, b, c | C7 p21–22 | arc r = 0.3, 90°, 2 m | same | 2.42 m/s; 0.639 s; 1.55 m | — | horizontal departure |
 | C7 7B-9c | C7 p22 | same | speed and direction on leaving | 5.36 m/s at 30° above horizontal | — | release into flight |
 | C7 7B-11b | C7 p22–23 | container 2 m below C | speed reaching it | 10.4 m/s | energy holds whether or not contact is lost | |
+
+## T15. Non-uniform motion in a circle: tangential acceleration, angular acceleration
+
+| Item | Where | Given | Asked | Answer | Conditions | What differs |
+|---|---|---|---|---|---|---|
+| H12 Eg12.1(i) | H p291 | child 2 m from roundabout centre; ω from 0.3 to 1.5 rad/s in 2 s, constant α | angular acceleration | 0.6 rad/s² | constant α | constant-α equations |
+| H12 Eg12.1(ii) | H p291–292 | 40 kg child, just before pushing stops | resultant horizontal force, size and direction | 186 N at 75° to the tangent | radial rω² = 4.5, tangential rα = 1.2 | two components combined |
+| H12 12.1-1(i, ii) | H p292 | flywheel 6 rad/s to rest in 5 min | deceleration; total angle | 0.02 rad/s²; 900 rad | constant | |
+| H12 12.1-2(i, ii) | H p292 | skater 1 to 3 rev/s in 2 s | α; whole revolutions | 2π = 6.28 rad/s²; 4 | constant | rev/s units |
+| H12 12.1-3(i–iv) | H p292 | stone on horizontal track r = 2, 8 m/s, tangential deceleration 0.001 m/s² | ω0; α; total angle; distance | 4 rad/s; 5×10⁻⁴ rad/s²; 16 000 rad; 32 km | — | tangential a to angular α |
+| H12 12.1-4 | H p292 | discus, r = 0.75, from rest, 1.5 rev in 1.5 s | release speed | 3π = 9.42 m/s | constant α | |
+| H12 12.1-5(i) | H p293 | big wheel r = 3 (diagram): accelerate 20 s, steady 120 s, stop in 10 s, 1 rev per 10 s | ω–t graph; meaning of area | trapezium to 0.2π rad/s; area = angle turned | — | graph |
+| H12 12.1-5(ii) | H p293 | same | angle and distance | 27π = 84.8 rad; 254 m | — | |
+| H12 12.1-5(iv) | H p293 | rider at X (level with centre, rising), half way through speeding up | describe acceleration | 0.296 m/s² to centre and 0.094 upwards: 0.311 at 18° above horizontal | — | both components |
+| H12 12.2-7(iii) | H p306 | at rest at lowest point | average angular acceleration | ω²/2π = 1.89 rad/s² | half a turn, constant α | |
 
 ## T16. Proofs, modelling, investigation and discussion
 
@@ -311,3 +364,7 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7.
 | H7 7.2-6 | H p171 | spin driers: 600 rpm drum 60 cm; 800 rpm drum 40 cm | which is more effective, with reasons | B: rω² ≈ 1400 against 1180 m/s² | — | comparison by acceleration |
 | H7 7.2-8(ii) | H p172 | same | why horizontal is reasonable | weight 0.29 N is negligible | — | modelling |
 | H7 7.2-9(iii) | H p172 | same | why Earth's mass cannot be found | it cancels | — | |
+| H12 Discussion (accuracy) | H p295 | — | appropriate accuracy | 2 s.f. given the data and g | — | |
+| H12 Discussion (T > 0, R > 0) | H p300 | — | why string needs fast, outside needs slow | inequalities ω²r ≥ g cos α vs ω²r ≤ g cos β | — | |
+| H12 12.2-7(iv) | H p306 | bucket hit her head too | how to model | arm as a string (can only pull), not a rod | — | modelling |
+| H12 12.2-9(ii, iii) | H p306 | same | comment on age; improve design | built for slow traffic; flatten (larger radius) | — | modelling |
