@@ -16,6 +16,11 @@ Topic: centres of mass and moments (AQA Further Mechanics). This file holds the 
 
 | Code | Idea | Cambridge ch 8 | Cambridge ch 9 | Hodder ch 10 | Hodder ch 11 | Oxford ch 25 | All |
 |---|---|---|---|---|---|---|---|
+| MO | Moment of a force; resultant moment | 0 | 8 | 0 | 0 | 0 | 8 |
+| ME | Parallel forces: equilibrium of rods, beams and similar (supports, ties, tilting) | 0 | 2 | 0 | 0 | 0 | 2 |
+| NE | Equilibrium with non-parallel forces: hinges, ladders, strings, limiting friction | 0 | 22 | 0 | 0 | 0 | 22 |
+| CP | Couples | 0 | 20 | 0 | 0 | 0 | 20 |
+| FS | Systems of forces in a plane: resultant, line of action, reduction | 0 | 18 | 0 | 0 | 0 | 18 |
 | PL | Centre of mass of particles on a line | 6 | 0 | 0 | 0 | 0 | 6 |
 | PP | Centre of mass of particles in a plane or in space | 6 | 0 | 0 | 0 | 0 | 6 |
 | ST | Standard shapes used directly (rod, rectangle, triangle, sector, arc, standard solids) | 15 | 0 | 0 | 0 | 0 | 15 |
@@ -31,8 +36,114 @@ Topic: centres of mass and moments (AQA Further Mechanics). This file holds the 
 | SF | Suspended or pivoted bodies held by an added mass or force | 5 | 0 | 0 | 0 | 0 | 5 |
 | TI | Toppling on an inclined plane (no sliding) | 8 | 0 | 0 | 0 | 0 | 8 |
 | TS | Sliding or toppling on an inclined plane | 2 | 0 | 0 | 0 | 0 | 2 |
-| TF | Sliding or toppling under an applied force | 9 | 0 | 0 | 0 | 0 | 9 |
-| | **All rows** | 132 | 0 | 0 | 0 | 0 | 132 |
+| TF | Sliding or toppling under an applied force | 9 | 1 | 0 | 0 | 0 | 10 |
+| MM | Modelling assumptions, explanations and stand-alone proofs | 0 | 1 | 0 | 0 | 0 | 1 |
+| | **All rows** | 132 | 72 | 0 | 0 | 0 | 204 |
+
+## MO. Moment of a force; resultant moment
+
+Force, distance or geometry given; a moment about a named point is asked. (J)
+
+| Item | Where | Given | Asked | Answer | Conditions | What differs |
+|---|---|---|---|---|---|---|
+| C WE9.1 | C9 p2–3 | force 15 N, 10 m from A, 30° between force and the line to A | moment about A | 75 N m | – | perpendicular distance d sin θ |
+| C WE9.2 | C9 p3 | force 4 N at 10 m, obtuse angle 120° marked | moment about A | 20√3 ≈ 35 N m | – | choose the acute angle; redraw |
+| C WIO9.1 | C9 p5–6 | two forces each at an angle, either side of A | choose and correct one of three solutions | 4 N m clockwise (Solution 1 has the size but no sense) | – | error spotting; printed Solution 3 is arithmetically wrong |
+| C 9A-1(a–c) | C9 p6–7 | six uniform rods, weight, inclination and position of P drawn | moment of weight about P | a i 5.20 N m cw; a ii 9.06 N m cw; b i 17.7 N m acw; b ii 2.17 N m acw; c i 0; c ii 0 | weight at midpoint | P at an end, inside the rod, or at the midpoint |
+| C 9A-2(a, b) | C9 p7 | four tilted uniform laminas, weight and dimensions | moment of weight about P | a i 42.0 N m cw; a ii 4.24 N m cw; b i 0.92 N m cw (from the labels; see defects); b ii 28 N m acw | weight at centre | need the horizontal offset of the centre of a tilted rectangle |
+| C 9A-3(a, b) | C9 p7–8 | 4 m uniform rod of weight 50 N with one or two applied forces | net moment about P | a i 72.1 N m cw; a ii 20 N m cw; b i 68.8 N m cw; b ii 3.97 N m cw | weight not drawn: must be added | several forces, weight implicit |
+| C 9A-4(a, b) | C9 p8–9 | 4 × 6 lamina, weight 150 N, one force at a corner, tilted | net moment about P | a i 219 N m acw; a ii 83.8 N m cw; b i 98.2 N m acw; b ii 168 N m cw | lamina in vertical plane | which side is 4 m is read from the drawing |
+| C 9A-9 | C9 p9 | force at angle θ at distance d along a light rod | justify that component and perpendicular-distance methods agree | (F sin θ)d = F(d sin θ) | – | explanation |
+
+## ME. Parallel forces: equilibrium of rods, beams and similar (supports, ties, tilting)
+
+Forces at points on a light or weighted rod or beam in equilibrium. (J)
+
+| Item | Where | Given | Asked | Answer | Conditions | What differs |
+|---|---|---|---|---|---|---|
+| C 9D-4 | C9 p26 | crane with counterweight 15 000 N at 4 m, loads 1000, 4000, 6000 N | how far out each load may go | 1000 N: up to 60 m (anywhere on the jib); 4000 N: 15 m; 6000 N: 10 m | jib weight ignored (J) | balance limit |
+| C 9D-5 | C9 p26 | light framework, load at midpoint between supports | support forces by moments | 375 N each | symmetry | framework treated as one body |
+
+## NE. Equilibrium with non-parallel forces: hinges, ladders, strings, limiting friction
+
+Resolve in two directions and take moments. (J)
+
+| Item | Where | Given | Asked | Answer | Conditions | What differs |
+|---|---|---|---|---|---|---|
+| C WE9.3 | C9 p3–4 | uniform rod pivoted at A, 60° to vertical, force at B perpendicular to rod | the force | 13 N (2 s.f.) | length not given; take moments about pivot | unknown length cancels |
+| C WE9.4 | C9 p4–5 | rectangle 30 × 40 cm, 15 kg, tilted 35°, corner on ground, horizontal force at far corner | force | 24 N | moments about the ground corner | resolve both forces into the lamina's directions |
+| C 9A-5 | C9 p9 | hinged uniform rod, 1 N force, force at 30° at end | F | 48.5 N | equilibrium, horizontal | moments about hinge |
+| C 9A-6 | C9 p9 | pendulum held by force perpendicular to string | F | 2.94 N (0.3g) | moments about the fixed end | particle on a string |
+| C 9A-7 | C9 p9 | non-uniform rod, forces at 30° and 60° at the ends plus a horizontal force (no diagram) | mass and CoM position | 1.14 kg; 7.76 m from A | assumes both inclined forces act upwards (J) | non-uniform: CoM unknown |
+| C 9A-8 | C9 p9 | beam on rough floor at 45°, string at 60° to beam | tension | mg/√6 | moments about floor end | no diagram |
+| C WE9.12 | C9 p21 | uniform ladder 12.5 m, smooth wall, foot 3.5 m out, about to slip | μ | 7/48 ≈ 0.15 | limiting friction at ground | baseline ladder |
+| C WE9.13(a) | C9 p21–22 | model crane jib, 40 kg load, tie at 50°, jib at 60° to the vertical cable | tension | 1.77 kN (book prints 100 N; see defects) | moments about pivot | pivot reaction avoided |
+| C WE9.16 | C9 p24–25 | cylinder in a V of two rough 20° planes with an applied couple of 500 N m | μ | no value exists: the largest couple for these data is about 3.4 N m (see defects) | limiting equilibrium | couple with contact forces; defective example |
+| C 9D-2(a–c) | C9 p26 | uniform ladder length L, foot D from smooth wall, about to slip | μ for six (L, D) pairs | 0.157; 0.129; 0.138; 0.177; 0.110; 0.143 | μ = D/(2√(L² − D²)) | routine set |
+| C 9D-3 | C9 p26 | ladder with a person at 7 m, 30° to vertical, about to slip | μ | 0.385 | smooth wall | added load |
+| C 9D-6 | C9 p26 | roller about to go up a ledge, horizontal force at centre | force | 1.68 kN | moments about ledge edge; ground reaction zero | tipping over a step |
+| C 9D-7 | C9 p26 | hinged hanging rod pulled by horizontal force to 60° | F in m, g | (√3/2)mg | moments about hinge | – |
+| C 9D-9(a, b) | C9 p27 | climber with feet on wall, rope at CoM perpendicular to body at 60° | tension; wall reaction | 636 N; 368 N at 30° above horizontal | three forces | reaction size and direction |
+| C 9D-10(a, b) | C9 p27 | hinged horizontal girder, load at D, cable to wall | two modelling assumptions; tension | e.g. uniform rod, light inextensible cable, smooth hinge; 615 N | equilibrium | modelling asked |
+| C MP9-1 | C9 p29 | hinged shelf held by chain at 45°, tension given | shelf length (multiple choice) | D (36 cm) | uniform | inverse: length |
+| C MP9-4 | C9 p29–30 | uniform ladder 10 m, foot 2 m out, about to slip | μ (multiple choice) | B (0.102) | smooth wall | multiple choice |
+| C MP9-5 | C9 p30 | roller about to go up ledge, force 2 kN | weight W | 8/3 kN | moments about ledge | inverse of 9D-6 |
+| C MP9-8 | C9 p30 | roller, general r, h | show F = W tan(arccos((r − h)/r)) | shown | – | general proof |
+| C MP9-9(a–d) | C9 p31 | uniform rod, smooth ground, rough peg, 20°, about to slip | diagram; ground reaction; peg reaction and friction; μ | R = 19.6 N; N = 36.8 N; F = 13.4 N; μ = tan 20° = 0.364 | limiting at peg only | AQA 2010 reprint |
+| C MP9-11 | C9 p31 | cylinder in a V of 15° planes, μ 0.55, couple 200 N m about to move it | radius r | 12.1 m from a full analysis (it rolls up one plane first); the book's WE 9.16 method gives 1.48 m | see defects | couple in V-groove; assumption fails |
+| C MP9-14(a, b i–ii) | C9 p31–32 | ladder with man at 6 m, 69° to floor | diagram; show wall reaction 256 N; μ | 256 N; 0.261 | smooth wall; man a particle | AQA 2012 reprint |
+
+## CP. Couples
+
+A pair (or system) of forces with zero resultant. (J)
+
+| Item | Where | Given | Asked | Answer | Conditions | What differs |
+|---|---|---|---|---|---|---|
+| C WE9.5(a, b) | C9 p11 | equal opposite 10 N at ends of 4 m rod | sum of moments about centre; describe motion | 40 N m cw; rotates about centre | – | definition example |
+| C WE9.6 | C9 p11–12 | four parallel forces on a bar | show a couple; moment | 44 N m | resultant zero | more than two forces |
+| C 9B-1(a–c) | C9 p12–13 | six parallel-force diagrams | couple or not; moment and sense | a i 40 N m cw; a ii no (same line); b i 10 N m acw; b ii no (resultant 22 N); c i 19 N m cw; c ii 17 N m acw | – | includes non-couples |
+| C 9B-2(a, b) | C9 p13–14 | four force sets along the edges of rectangles | couple or not; moment and sense | a i no; a ii 18 N m acw; b i no; b ii 12 N m cw | resultant must vanish | two directions |
+| C 9B-3(a–c) | C9 p14 | rectangle sides, force size F, required couple M | draw lines of action | forces on the pair of sides separated by M/F (3, 4, 2, 2, 4 m; sense from sign); M = 0 needs one common line | – | inverse: design a couple (six cases) |
+| C 9B-4 | C9 p14 | four parallel forces | show a couple; moment | 6 N m cw | resultant zero | – |
+| C 9B-5 | C9 p14–15 | forces on a 40 × 20 cm lamina with unknowns X, Y; lamina rotates about centre | X, Y; show a couple at centre | X = 6 N, Y = 1 N; 3 N m cw | no translation | unknown forces from zero resultant |
+| C 9B-6 | C9 p15 | couple M on a rod of length X held by end clamps | clamp force | M/X each | forces perpendicular to rod | algebraic |
+| C 9B-7 | C9 p15 | forces on the four wheels of a car | single force at centre and couple | 3550 N; 280 N m (anticlockwise as drawn) | – | force plus couple |
+| C WE9.8 | C9 p16–17 | two forces at points (vector form) | show a couple; moment and sense | 10 N m cw | 2D | vectors |
+| C WE9.11(a–c) | C9 p19 | three 3D forces and points | show a couple; moment about O and about P | √141 ≈ 12 N m both | resultant zero | shows independence of point |
+| C 9C-3 | C9 p20 | two forces (2D vectors) | show a couple; moment | 7 N m cw | – | – |
+| C 9C-4 | C9 p20 | two forces | show a couple; moment | 10 N m cw | – | – |
+| C 9C-5 | C9 p20 | three forces | show a couple; magnitude | 15 N m | – | three forces |
+| C 9C-8 | C9 p20 | two forces with unknown components form a couple | a, b, magnitude | a = −6, b = 4; 26 N m | resultant zero | inverse |
+| C 9C-9 | C9 p20 | three forces with one unknown vector | x, y, magnitude | x = 0, y = 4; 13 N m | resultant zero | inverse |
+| C 9C-13 | C9 p20–21 | couple in general | prove moment independent of reference point | Σ(rᵢ − a) × Fᵢ = Σrᵢ × Fᵢ since ΣFᵢ = 0 | – | proof |
+| C MP9-2 | C9 p29 | light rod, forces form a couple | moment (multiple choice) | B (150 N m) | resultant zero | multiple choice |
+| C MP9-6(a–c) | C9 p30 | three 3D forces | resultant; moment about origin; explain couple | 0; (−4, 12, 2) N m; zero resultant, non-zero moment | – | AQA 2011 reprint |
+| C MP9-7(a, b) | C9 p30 | four 3D forces with a, b, c; reduces to couple | a, b, c; magnitude | 1, −1, −3; √3 N m | resultant zero | inverse |
+
+## FS. Systems of forces in a plane: resultant, line of action, reduction
+
+Resultant and position of its line of action. (J)
+
+| Item | Where | Given | Asked | Answer | Conditions | What differs |
+|---|---|---|---|---|---|---|
+| C WE9.7 | C9 p16 | two forces at points (vectors), moments about P | net moment | 15 N m acw (book prints 8; see defects) | 2D | moment about a general point |
+| C WE9.9 | C9 p17–18 | 3D force through a point | moment about origin | (−17, 14, 5) N m | r × F | vector product |
+| C WE9.10 | C9 p18–19 | three 3D forces at points | magnitude of resultant moment about P | √155 ≈ 12 N m (book prints 24; see defects) | r measured from P | 3D about a general point |
+| C 9C-1(a–c) | C9 p20 | one to three 2D forces at points | moment about origin | a i 9, a ii −11; b i 7, b ii 7; c i 1, c ii 13 N m (acw positive) | x F_y − y F_x | routine set |
+| C 9C-2 | C9 p20 | same as Q1 | repeat by cross product | same values along k | – | method comparison |
+| C 9C-6 | C9 p20 | three 3D forces at points | magnitude of resultant moment about origin | 9√2 ≈ 12.7 N m | – | 3D |
+| C 9C-7 | C9 p20 | three 3D forces; point P | magnitude about P | √5361 ≈ 73.2 N m | – | shift of origin |
+| C 9C-10 | C9 p20 | four forces; a couple and a force added give equilibrium | couple M, force components a, b | a = −4, b = −3; M = 14 N m acw | equilibrium | inverse |
+| C 9C-11 | C9 p20 | three 3D forces with unknowns a, b; zero resultant | a, b; prove equilibrium | a = 3, b = −2; moment also zero | equilibrium needs both | proof |
+| C 9C-12 | C9 p20 | moment r × F | prove independent of the point chosen on the line of action | (r + λF) × F = r × F | – | proof |
+| C WE9.14(a, b) | C9 p22–23 | forces along the sides of a 6 × 3 rectangle | single equivalent force; where its line cuts AB | √10 ≈ 3 N at 71.6°; AP = 7 m (beyond A) | equate force and moment | reduction to one force |
+| C WE9.15(a–c) | C9 p23–24 | two forces on a light rod at angles; add P to make a couple | P; largest couple; sense | 2√2 N perpendicular to rod; 6√2 N m; acw | P applied anywhere on rod | optimise position |
+| C 9D-1(a–c) | C9 p25 | forces along sides of three rectangles | resultant magnitude; AP | √17 N, 12 m; √13 N, 14/3 m; √149 N, 10.2 m | P on the line AB produced where needed | routine set |
+| C 9D-8(a, b) | C9 p27 | two forces on a crate; force and couple at centre | their sizes; where a third 400 N force goes to leave a single force at O | 600 N and 300 N m cw; 1.75 m from A if upward (0.25 m if downward) | direction of third force not stated | inverse: cancel a couple |
+| C MP9-3 | C9 p29 | two 3D forces; point P | magnitude about P (multiple choice) | C (6√11) | – | multiple choice |
+| C MP9-10(a, b) | C9 p31 | three 2D forces equivalent to force at O plus couple 24 N m | two values of a; F for each | a = 3 or −21; (7, 0) or (7, −24) | sense of couple not given | AQA 2013 reprint |
+| C MP9-12(a–c) | C9 p31 | light rod ends, force at midpoint in terms of a | show vector PM; moment about P; a from magnitude 5√2 | (−3, a + 6, 3 − a); a = −1 or −2 | – | AQA 2012 reprint |
+| C MP9-13 | C9 p31 | equal moments about A and B | show line of action parallel to AB | (AB) × F = 0 | F non-zero | proof |
 
 ## PL. Centre of mass of particles on a line
 
@@ -277,3 +388,12 @@ Force applied to a body resting on a plane. (J)
 | C MP8-10(a–d) | C8 p53 | cube side 2a, force at mid-face at θ | P to topple; show P to slide; inequality; effect of doubling mass | mg/cosθ; as shown; μ < cosθ/(cosθ − sinθ) (θ < 45°; all μ if θ ≥ 45°); unchanged, m cancels | θ not restricted in question | AQA 2010 reprint; explain part |
 | C MP8-11(a–c) | C8 p53–54 | block base 4a, height 8a, rope at top edge midpoint at θ | P topple; show P slide; inequality when tanθ = 1 | W/(4cosθ); shown; μ < 1/3 | – | AQA 2007 reprint |
 | C MP8-13(b i–iii) | C8 p55–56 | inverted frustum standing on small face, force at top rim at θ below horizontal, about to topple | show P; minimum P; θ for minimum | 3W/(2(cosθ + sinθ)); 3W/(2√2); 45° | no sliding | AQA 2012 reprint; optimise P |
+| C MP9-15 | C9 p32 | cereal box, horizontal force at top | k for slide before topple | 5/14 | identical to C 8E-16; counted once as a task | reprint (AQA 2013) |
+
+## MM. Modelling assumptions, explanations and stand-alone proofs
+
+Words or a proof asked rather than a number. (J)
+
+| Item | Where | Given | Asked | Answer | Conditions | What differs |
+|---|---|---|---|---|---|---|
+| C WE9.13(b) | C9 p22 | same crane | a modelling assumption about the jib | jib light (weight neglected) | – | model statement |

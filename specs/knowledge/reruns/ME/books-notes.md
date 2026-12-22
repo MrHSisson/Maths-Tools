@@ -110,3 +110,94 @@ A Level only, stated for the whole chapter (p1). No section is separately marked
 ### 1.8 Coverage and exercise counts
 
 All 57 pages viewed. Worked examples 8.1–8.33 (33), Work It Out 8.1. Exercises: 8A 9, 8B 9, 8C 14, 8D 10, 8E 16, Mixed practice 15: **73 numbered questions**, every one with at least one row in cases.md. No answers section is supplied. The "Focus on … Proof 2" page referred to on p8 (triangle centre of mass proof) is not supplied.
+
+## 2. Cambridge chapter 9, "Moments and couples" (C9 pp 1–32)
+
+File `C9.pdf`; no print page numbers.
+
+### 2.1 Where it starts and its sequence
+
+- A Level only (C9 p1). Aims: calculate moments; use couples; use vector methods for moments; model situations solved with moments.
+- "Before you start" (p1): resolving forces (A Level Mathematics Book 2, ch 18); moments of perpendicular forces (ch 19); centre of mass of a uniform rod or lamina (chapter 8 of this book); the cross product (Further Mathematics Book 2).
+- It starts from the Mathematics idea of turning effect and moves to forces that are not perpendicular to the line to the pivot.
+
+| Order | Section | Pages | Worked examples | Exercise |
+|---|---|---|---|---|
+| 1 | Moments (F d sin θ, resultant moment, components on rods and laminas) | 2–9 (p10 blank) | 9.1–9.4, Work It Out 9.1 | 9A, Q1–9 |
+| 2 | Introduction to couples | 11–15 | 9.5, 9.6 | 9B, Q1–7 |
+| 3 | Vector methods (2D, then r × F in 3D) | 16–21 | 9.7–9.11 | 9C, Q1–13 |
+| 4 | Problem solving (ladders, crane, single equivalent force, couple with a force, rolling friction couple) | 21–27 | 9.12–9.16 | 9D, Q1–10 |
+| – | Checklist | 27–28 | – | – |
+| – | Mixed practice 9 | 29–32 | – | Q1–15 |
+
+### 2.2 Vocabulary and notation
+
+- Moment ("turning effect"), pivot, line of action, clockwise / anticlockwise, resultant moment, newton metres (p1–3).
+- Uniform lamina, uniform rod, non-uniform rod (p2).
+- **Like forces** (parallel, same direction), **unlike forces** (parallel, opposite), **couple**, torque, sense of a couple (p11–12).
+- Vector cross product, M = r × F; position vector, displacement vector (p17–18).
+- "Single force that could replace the system" and "equivalent" (p22, p27); the word *resultant* is used for moments and for forces.
+- Notation: bold i, j, k and column vectors; square-bracket column vectors in one AQA reprint (p31); R, R_x, R_y, R_H, R_v for reactions; F for friction or an applied force.
+
+### 2.3 Formulae, definitions and key points, with conditions
+
+| Ref | Content | Conditions printed | Page |
+|---|---|---|---|
+| KP 9.1 | Moment of F about P = F d sin θ, where d is any distance from P to the line of action along a segment making angle θ with it. Units N m | d and θ as in the figure | 2 |
+| KP 9.2 | Resultant moment = difference of the clockwise and anticlockwise sums, in the sense of the larger | – | 3 |
+| Tip | In equilibrium: zero resultant force and zero resultant moment about any point | equilibrium | 3 |
+| KP 9.3 | On a rod, use the components perpendicular to the rod; parallel components pass through the point | point on the rod | 4 |
+| Text | Couple: two unlike forces of equal magnitude not acting along the same line. Three or more parallel forces can also form a couple | – | 11 |
+| KP 9.4 | A couple has a turning effect but no translation; it makes a rigid body rotate; its moment is the same about every point | rigid body | 11 |
+| Text | M = r × F, r from the point of reference to any point on the line of action | – | 17 |
+| KP 9.5 | Resultant moment ΣMᵢ = Σ(rᵢ × Fᵢ) about an arbitrary centre O | – | 17 |
+| Text | The resultant moment generally depends on the point chosen; for a couple it does not | – | 19 |
+
+No formula is given in the chapter for the line of action of a single equivalent force: the method (equate force components and moments of the two systems) is shown only in WE 9.14 (p22–23).
+
+### 2.4 Printed warnings, tips and method notes
+
+- WE 9.2 (p3): redraw the diagram when it is unclear which angle is needed; round to an accuracy that suits the data.
+- WE 9.3 (p4): introduce a length (2x) when none is given; take moments about the pivot to remove unknown reactions; convert grams to kilograms; with g = 9.8, give 2 s.f.
+- WE 9.4 (p5), 9.13 (p22), 9.16 (p24): take moments about the point where unknown forces act.
+- WE 9.6 (p12): to prove a couple, show the resultant force is zero and the moment is not.
+- WE 9.12 (p21): too many unknowns, so take moments to remove a reaction; use the 7-24-25 triple.
+- Tip (p20): equilibrium means zero resultant force and zero moment.
+- The book prints no "Common error" box in this chapter.
+
+### 2.5 Level labels
+
+A Level only for the whole chapter (p1). Question numbers are colour-coded as in chapter 8; no key supplied. AQA-tagged questions: Mixed Q6 (2011), Q9 (2010), Q10 (2013), Q12 (2012), Q14 (2012), Q15 (2013).
+
+Against the AQA 7367 Mechanics content as this topic is scoped, couples and vector (r × F) moments look like material that belongs to further moments work outside the centres of mass section (J). This note does not decide scope; the specification record does.
+
+### 2.6 Representations and diagrams
+
+- Force arrows with a marked angle and a distance along a dashed segment (p2–3).
+- Rods and laminas drawn tilted with only some forces shown; the weight often has to be added (p7–9).
+- Parallel-force "comb" diagrams on a horizontal bar for couples (p11–13); forces along the edges of rectangles (p13–14, p25).
+- i–j axis sketches for vector examples (p16).
+- Ladder, crane, cylinder-in-groove, roller-and-ledge, hinged girder and shelf figures; a plan view of a car (p15).
+
+### 2.7 Printed defects and oddities
+
+| Where | Printed | Should be | Effect |
+|---|---|---|---|
+| p4, WE 9.3 | 3g × cos 30° − F × 2x = 0 | 3g x cos 30° − 2xF = 0 (the x is missing) | none on the answer |
+| p5–6, Work It Out 9.1, Solution 3 | 6 × 2 sin 60° − 4 × 3 sin 30° = −4 | the expression equals +4.4; the sines are also attached to the wrong forces | error-spotting item; no solution given as fully correct (Solution 1 has no sense) |
+| p6–8, 9A Q1–3 diagrams | several are not to scale (for example Q1(b) positions, Q3(a)(ii) angle labelled 60° drawn near 30°) | work from the labels | picture can mislead |
+| p7, 9A Q2(b)(i) | side labelled 25° below horizontal but drawn near 36° | with the labels the weight is 0.06 m right of P (clockwise); as drawn it is left of P | the sense of the answer depends on which is trusted |
+| p16, WE 9.7 | net moment 8 N m anticlockwise from 2×2 − 1×1 + 1×3 + 2×1 | 15 N m anticlockwise about (1, 3) | wrong answer and wrong working |
+| p17, text after WE 9.8 | "more than once force" | more than one force | none |
+| p16, WE 9.8 question | "find the moment of the sense of the couple" | find the moment and sense | none |
+| p18–19, WE 9.10 | third force given as −2i + 3j − 2k but worked as 2i + 3j − 2k; answer 24 N m | \|(3, 5, 11)\| = √155 ≈ 12 N m | wrong answer |
+| p19, WE 9.11(c) text | the displacement lines name the forces of WE 9.10 | the forces of WE 9.11 | labels only; the arithmetic is right |
+| p21–22, WE 9.13(a) | T sin 50° × 1 = 40 cos 60° × 4; T ≈ 100 N | the load is 40g N and its moment arm about C is 4 sin 60°: T = 160g sin 60°/sin 50° ≈ 1.77 kN | answer wrong by a factor of about 17 |
+| p24–25, WE 9.16 | couple 500 N m; vertical equation uses R sin 20° for each normal and takes the two reactions equal; μ = 0.7 | a normal to a 20° plane has vertical part R cos 20°; with friction opposing the couple the two reactions are unequal; the largest couple these data allow is r W sin 20° ≈ 3.4 N m. The printed equation gives μ = 17, not 0.7 (0.7 would fit a couple of 20 N m) | unusable as an example |
+| p31, Mixed Q11 | same groove model with 200 N m, find r | for μ = 0.55 > tan 15° the cylinder rolls up a plane when the couple reaches W r sin 15°, giving r ≈ 12 m; copying WE 9.16 gives 1.48 m | unreliable question |
+| p9, 9A Q7 | no directions for the 30° and 60° forces | both upward must be assumed | under-specified |
+| p27, 9D Q8(b) | "create"; third force direction not stated | "crate"; up gives 1.75 m, down 0.25 m from A | two answers |
+
+### 2.8 Coverage and exercise counts
+
+All 32 pages viewed (p10 is blank). Worked examples 9.1–9.16 (16), Work It Out 9.1. Exercises: 9A 9, 9B 7, 9C 13, 9D 10, Mixed practice 15: **54 numbered questions**, every one with at least one row in cases.md. No answers section supplied. Mixed Q15 reprints C8 8E Q16 word for word (both tagged AQA 2013).
