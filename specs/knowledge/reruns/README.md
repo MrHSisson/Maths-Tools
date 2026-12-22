@@ -8,7 +8,7 @@ Branch: `claude/lucid-newton-iazkac`. Base: main d32ec1aa plus the corrected Mec
 
 | Topic | Current guide | Status | Last saved unit | Next |
 |---|---|---|---|---|
-| MC | not yet written (history: [MC folder](../mechanics/MC-work-energy-and-power/README.md)) | In progress | Unit 0: base branch, access, structure and maths checks (below) | Unit 1: rebuild the K-set from the sources, not from MC-K1 to K5. Read the AQA clauses MC1–7, then Cambridge 1 and 5, Hodder 5 and 8 and Oxford 7.1 and 7.2 by section, and list each distinct decision. Compare with MC-K1 to K5, then keep, split, merge or add steps. Record the result at the top of [MC/guide.md](MC/guide.md). Then write the sections in order |
+| MC | [MC/guide.md](MC/guide.md) (draft; label Partial) | In progress | Guide Parts 1–5 written. Exam record for all 138 entries ([exam-record.md](MC/exam-record.md)). All 267 exercises reconciled ([coverage.md](MC/coverage.md)) | Close the limits listed at the end of the guide: S definitions, MC-Q1–29, the 52 report observations, spec wording, the 22 manifest files, L1/L2 credit codes, L2-20(b)(i); then usability trial and repository checks |
 | MA, MB, MD, ME | history only | Not started | none | after MC |
 | DA to DG | history only | Not started | none | after Mechanics |
 

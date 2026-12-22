@@ -47,13 +47,13 @@ Each step has the same eight headings. Locators: C1, C5 (Cambridge 1, 5), H5, H8
 
 **Recognition.** The question says "work done by/against", gives a force and a distance or a displacement, gives a force–distance graph or law, or asks for work as a means to an energy change. A force at an angle, or one that changes with position, flags the sub-cases below.
 
-**Facts and definitions.** Work done by a constant force F over a displacement s is F s cosθ, in joules, where θ is the angle between force and displacement (F s when parallel). It is a scalar and carries a sign: positive when the force has a component along the motion, negative when it opposes it. A force perpendicular to the displacement does no work. This covers the normal reaction on a surface, the weight on a horizontal path, and the tension of a string of fixed length on a circular path (H5 5.2 Q8(iv); C-44 on the swing). Holding a load stationary does no work however long (H5 5.1 Q2(iv)). "Work done against" a force is the negative of the work it does. The net work on a body is the sum of the signed works of every force, which for constant forces is the resultant force times the distance. For a variable force the work is ∫F dx, and on a force–distance graph it is the signed area. Work by a stretching Hooke tension is ∫(λx/l)dx = λe²/2l (proved in L1-3(a), L1-20(a), L1-42(a) and L1-44(a), and C5 Proof 1). Inverse-square gravitation gives work ∫ GMm/r² dr (H5 Example 5.18, Ex 5.3 Q15): it belongs to A-level lists only where a book prints it so.
+**Facts and definitions.** Work done by a constant force F over a displacement s is F s cosθ, in joules, where θ is the angle between force and displacement (F s when parallel). It is a scalar and carries a sign: positive when the force has a component along the motion, negative when it opposes it. A force perpendicular to the displacement does no work. This covers the normal reaction on a surface, the weight on a horizontal path, and the tension of a string of fixed length on a circular path (H5 5.2 Q8(iv); C-44 on the swing). Holding a load stationary does no work however long (H5 5.1 Q2(iv)). "Work done against" a force is the negative of the work it does. The net work on a body is the sum of the signed works of every force, which for constant forces is the resultant force times the distance. For a variable force the work is ∫F dx, and on a force–distance graph it is the signed area. Work by a stretching Hooke tension is ∫(λx/l)dx = λe²/2l (proved in L1-3(a), L1-20(a), L1-42(a) and L1-44(a), and in the Cambridge 5 proof exercise). Inverse-square gravitation gives work ∫ GMm/r² dr (H5 Example 5.18, Ex 5.3 Q15): it belongs to A-level lists only where a book prints it so.
 
 **Method.** (1) Fix the displacement and its direction. (2) For each force, find the component along the displacement, with its sign. (3) Multiply, or integrate between the stated limits, or take the signed area (split at a change of formula or of gradient). (4) Add the signs correctly for net work, or keep one named force if one is asked for. (5) State units, converting kN, km, grams and tonnes first.
 
-**Variation.** Pure units (O 7.1A Q1; C1 1A). Force at an angle: C-18(a), C-25(a), C-39(a), L1-25 (40 N at 30° over 5 m gives 173 J), O 7.1A Q13–15 and O 7.1B Q19 and Q27. Force from a graph: C-5 (trapezium 30 J), C-40 (3200 J, rectangle plus triangle), O 7.1A Q12, H5 Ex 5.1 Q9 (speed–time graph). Polynomial or algebraic law: C-13 (18 J), C-34 (14 J), C-24, C-31, O 7.1A Q11, O 7.1B Q19. Distractor values (a time given but not needed in C-19: the work is 50 J, not the 25 J obtained by dividing by 2 s; the report ties 25 J to confusing work with power). Proof of the elastic work formula (L1-3, L1-20, L1-42, L1-44). Work by one force against the net (H5 Ex 5.2 Q9: work by the car against gravity, work against resistance, and a student's flawed "(900g + 100) × 200").
+**Variation.** Force at an angle: C-18(a), C-25(a), C-39(a), L1-25 (40 N at 30° over 5 m gives 173 J), O 7.1A Q13–15 and O 7.1B Q19 and Q27. Force from a graph: C-5 (trapezium 30 J), C-40 (3200 J, rectangle plus triangle), O 7.1A Q12, H5 Ex 5.1 Q9 (speed–time graph). Polynomial or algebraic law: C-13 (18 J), C-34 (14 J), C-24, C-31, O 7.1A Q11, O 7.1B Q19. Distractor values (a time given but not needed in C-19: the work is 50 J, not the 25 J obtained by dividing by 2 s; the report ties 25 J to confusing work with power). Proof of the elastic work formula (L1-3, L1-20, L1-42, L1-44). Work by one force against the net (H5 Ex 5.2 Q9(iii) shows a student's flawed "(900g + 100) × 200" to be diagnosed).
 
-**Assessment.** Short items worth one mark (C-5, C-13, C-19, C-34, C-40, L1-25 worth 3). Multi-part items where K1 supplies one term in an energy balance (C-24, C-31, C-39). Proof items worth three marks, expecting an integral with limits shown (the L1 reports penalised using x for e, or "maximum force × half the distance" without justification). The marks follow M1 for the product or integral and A1 for the result.
+**Assessment.** One-mark items (C-5, C-13, C-19, C-34, C-40) and L1-25 (3 marks). Multi-part items where K1 supplies one term in an energy balance (C-24, C-31, C-39). Proof items worth three marks, expecting an integral with limits shown (the L1-42 and L1-44 reports note that "maximum force × half the distance" without justification, and EPE taken as the work with x = e, were not credited). The marks follow M1 for the product or integral and A1 for the result.
 
 **Errors.** Using the wrong normal reaction in the angled-force case (60g rather than 60g less or plus the vertical component of the pull): the reports for C-25 and L1 list it. Using F s sinθ or F s (L1-25 report). Multiplying the force by the final value instead of integrating (C-24 report). Treating a graph area as one rectangle (C-40 report, 4000 J). Taking work as force × time. Using extension as the distance moved when the string is not the only thing moving (L1-24 report).
 
@@ -67,18 +67,18 @@ Each step has the same eight headings. Locators: C1, C5 (Cambridge 1, 5), H5, H8
 
 **Method.** (1) Choose two states, and name them. (2) List every energy at each state and every non-conservative work between them, with signs. (3) Write the equation once, then substitute. (4) Solve for the unknown. (5) Check the answer is physically allowed (a speed squared cannot be negative; a distance cannot exceed the available path; a root must lie where the model applies).
 
-**Variation.** Single fall or throw (L1-1, L1-9, L1-13, L1-27, L1-30, L2-7, L2-10, L2-30, L2-35, L2-39, C-14, C-49: speed at the ground does not depend on the mass or on the angle of throw). Slides and slopes with resistance (C-9, C-42, L2-2, L2-26, L1-33: "30° to the vertical" is cosine, a misreading seen in the L1-33 report). Rest to rest, so the kinetic terms cancel (C1 Worked Example 1.13). Vertical circles and swings (C-17, C-44, C-53, L1-11, L1-14, L1-19, L1-23, L2-17, L2-20, L2-22, L2-29): energy gives the speed, a radial equation gives the force; MD owns the radial dynamics. Elastic terms (K3b). Interpretation decisions: does it reach the point? (C-42: kinetic energy at B is 500 J but 540 J is needed to the end, so it stops 1.85 m along; L1-39(c): the kinetic energy at A would be negative, so it never gets there; L2-27(b)(ii): the maximum height above O is 0.465 m and O is 2 m from the taut position, so the string never becomes taut.)
+**Variation.** Fall or throw (see the repeat table; C-49: the speed at the ground does not depend on the mass, because ½v² = ½u² + gh). Slides and slopes with resistance (C-9, C-42, L2-26, L1-33: "30° to the vertical" is cosine, a misreading seen in the L1-33 report). Rest to rest, so the kinetic terms cancel. Vertical circles and swings (C-17, C-44, C-53, L1-11, L1-14, L1-19, L1-23, L2-17, L2-20, L2-22, L2-29): energy gives the speed, a radial equation gives the force; MD owns the radial dynamics. Elastic terms (K3b). Interpretation decisions: does it reach the point? (C-42: kinetic energy at B is 500 J but 540 J is needed to the end, so it stops about 1.85 m along; L1-39(c): it stops short of A; L2-27(b)(ii): the greatest height above O is 0.465 m, less than the 2 m needed, so the string stays slack.)
 
 **Work against energy: the depth cases.** These are the choices students get wrong and a builder must keep.
 - The *component* along the displacement is what counts: a 100 N force at 30° does 100 cos30° per metre, not 100 (C-18, C-25, L1-25).
 - Work is a signed area: reverse the direction and the sign changes; only net area compares with the change in kinetic energy.
-- Gravity depends on the *vertical* height only, but resistance work depends on the *path length*: a ramp of length 20 m at 30° to the vertical gives a 17.3 m drop (L1-33), and work against friction uses 20 m.
+- Gravity depends on the *vertical* height only, but resistance work depends on the *path length*: in L1-33 the drop is 20cos30° because the slope is 30° to the vertical, while any work against friction would use the 20 m path.
 - A force with a vertical component changes the normal reaction and therefore the friction: R = mg − P sinθ when pulling up at an angle (C-18 R = 98 − 100 sin30°, C-25, C-39). After the pull stops (C-25) R returns to mg.
 - A calculated final kinetic energy that comes out positive does not prove the object reaches that point if the energy argument stopped it earlier or the chosen state is not on its path (C-42; L1-39).
 
-**Assessment.** The largest family in the corpus (65 of the 138 entries use K2). Typical credit: M1 for a three-term equation with correct terms, A1 for each correct side, A1 for the result, E1 for an interpretation or assumption. Reports repeatedly require the working to be shown in "show that" (C-9 needs h = 5.102… before 5.1).
+**Assessment.** The largest family in the corpus (65 of the 138 entries use K2). Typical credit: M1 for the energy equation, A1 for correct terms, A1 for the result, E1 for an interpretation or assumption (exact codes per entry are in the exam record). Reports repeatedly require the working to be shown in "show that" (C-9 needs h = 5.102… before 5.1).
 
-**Errors.** Adding rather than subtracting energies (L1-1 report), or using only one of two energies (C-6). Forgetting the initial kinetic energy (L2-26: 560 J used where 630 J is needed at B). Wrong height: using 1.2 cos20° instead of 1.2(1 − cos20°) in the swing (C-44 report), or the vertical projection of a string. Using constant-acceleration equations when the question says an energy method (credited zero in several: C-9, L2-17). Writing "no resistance" where the question stem already says smooth (reports L1-33, C-22).
+**Errors.** Adding rather than subtracting energies (L1-1 report), or using only one of two energies (C-6 report). Using the wrong kinetic energy at the start of a stage (L2-26 report: KE at B is 630 J, not 560 J). Wrong height: using 1.2 cos20° instead of 1.2(1 − cos20°) in the swing (C-44 report), or the vertical projection of a string. Using constant-acceleration equations when the question says an energy method (not credited: C-9, C-11, C-25 reports). Writing "no resistance" where the question stem already says smooth (reports L1-33, C-22).
 
 **Connections.** K1 and K3b supply terms. K4 and K5 add driving work. MD (circular), MB (collisions, restitution), the oscillation topics (SHM energy).
 
@@ -86,15 +86,15 @@ Each step has the same eight headings. Locators: C1, C5 (Cambridge 1, 5), H5, H8
 
 **Recognition.** String, spring or rope with a given natural length and either stiffness or modulus; "equilibrium"; "find the extension/stiffness/modulus"; several strings; a particle between two strings.
 
-**Facts and definitions.** Tension T = kx = λx/l, where x is the extension (not the length). Stiffness k = λ/l in N m⁻¹ (modulus λ in N). An elastic string cannot be compressed: it goes slack at its natural length with tension zero. A spring can be compressed and then exerts a thrust of magnitude k |x|. Equilibrium: resultant force zero. For a vertical string at rest T = mg. Springs in series have 1/k = 1/k₁ + 1/k₂; in parallel k = k₁ + k₂ (proved in H8 Ex 8.2 Q5). Cutting one uniform spring of stiffness k into two equal parts gives parts of stiffness 2k each (H8 Ex 8.2 Q3: 5000 N m⁻¹ gives 10 000). A string passing round a smooth pulley carries the same tension on both sides.
+**Facts and definitions.** Tension T = kx = λx/l, where x is the extension (not the length). Stiffness k = λ/l in N m⁻¹ (modulus λ in N). An elastic string cannot be compressed: it goes slack at its natural length with tension zero. A spring can be compressed and then exerts a thrust of magnitude k |x|. Equilibrium: resultant force zero. For a vertical string at rest T = mg. Springs in series have 1/k = 1/k₁ + 1/k₂; in parallel k = k₁ + k₂ (H8 Ex 8.2 Q3–5 cover cutting, series and parallel). Cutting one uniform spring of stiffness k into two equal parts gives parts of stiffness 2k each (MC-Q2). A string passing round a smooth pulley carries the same tension on both sides.
 
 **Method.** Draw the forces. Express every extension in terms of the geometry (natural length plus extension equals current length). Write one Hooke equation per string; resolve the forces; solve. Check that every string you gave a positive tension has a positive extension.
 
-**Variation.** One string, direct (C-1, C-26, C-33, L2-4). Equilibrium of a hanging mass (L2-11, L2-25, L2-28, L2-31). Two strings or springs on a line (H8 Ex 8.2 Q6–7 and Example 8.3, O 7.2A Q7–9: extensions from the fixed separation). Two strings at an angle (geometry first, then resolving: C-32, C-45, L2-19, H8 8.2 Q4, O 7.2B Q13–14). Friction on an incline (H8 8.2 Q8, the equilibrium condition |mg sinθ − T| ≤ μ mg cosθ; MC-Q13). String over a pulley (H8 8.2 Q10). Restraining strap (H8 8.2 Q4; MC-Q5). A spring compressed under a load (H8 8.1 Q7: thrust 90 N from λ = 180 N at 50 cm of 60 cm).
+**Variation.** One string, direct (C-1, C-26, C-33, L2-4). Equilibrium of a hanging mass (L2-11, L2-25, L2-28, L2-31). Two strings or springs on a line (H8 Ex 8.2 Q6–7 and Example 8.3, O 7.2A Q7–9: extensions from the fixed separation). Two strings at an angle (geometry first, then resolving: C-32, C-45, L2-19, H8 8.2 Q4, O 7.2B Q13–14). Friction on an incline (H8 8.2 Q8, the equilibrium condition |mg sinθ − T| ≤ μ mg cosθ; MC-Q13). String over a pulley (H8 8.2 Q10). Restraining strap (H8 8.2 Q4; MC-Q5).
 
 **Assessment.** One-mark multiple choice (C-1, C-26, C-33). Longer items where a force balance decides the next energy step: C-7 (maximum speed is where the resultant force is zero), C-11(d) and C-12 (force at a point decides an argument that energy cannot), C-54(b) (does it stay at rest: tension against limiting friction).
 
-**Errors.** Subtracting the extension from the natural length (C-1 report). Treating stiffness and modulus as interchangeable (C-3 report, C-11 report). Using the weight as the tension in a case with acceleration. Omitting friction in an equilibrium (C-7 report). Reusing the string's length where its extension is needed (L1-24, L1-26, L2-31 reports).
+**Errors.** Subtracting the extension from the natural length (C-1 report). Treating stiffness and modulus as interchangeable (C-3 and C-11 reports). Omitting friction in an equilibrium (C-7 report). Reusing the string's length where its extension is needed (L1-24, L1-26, L2-31 reports).
 
 **Connections.** K3b for the energy and for the "where is the speed greatest" question (zero acceleration at the equilibrium extension). SHM and damped motion topics (L1-7, L1-16, L2-25, L2-28, L2-37 for SHM; L1-8, L2-32, L2-38 for damping; flagged X in the specification).
 
@@ -106,11 +106,11 @@ Each step has the same eight headings. Locators: C1, C5 (Cambridge 1, 5), H5, H8
 
 **Method.** (1) For each stage, decide taut or slack from the natural length. (2) Write the energy equation between two named states including KE, GPE, EPE at both, and the work against friction. (3) The unknown is often the extension, giving a quadratic; take both roots and select the one that fits the stage. (4) For maximum speed set the resultant force to zero (an extension where T equals the other forces) and then use energy to get the speed. (5) For "will it return" compare the tension at the rest position with friction.
 
-**Variation.** Smooth horizontal release to the slack point: speed from EPE = ½mv² (C-3(b), L2-8, L2-12, L2-14, L2-23, L1-35). Rough surface: subtract friction × the *distance moved*, not the extension (C-3(c), L2-8(c), L1-24(c), L1-35(c), L2-12(c)). Vertical release at the natural length: gravity gives the first stage and the rest follows (L1-26, L2-21, L2-31, L2-33, C-16, C-46, C-48, H8 8.4 Q1–2). Particle at the end of a string pulled and released: three-term equation with GPE (L2-11, L2-36, L1-44(iii)). Slope with rough surface (C-7, C-27, C-54, L2-39). Maximum speed (C-7: where resultant is zero; L1-20(iii), L1-26(d)). A cord with geometry (C-46: lengths from Pythagoras, two ropes; MC-Q10). Motion on a slope with a string of given geometry. Stopping and restarting (L1-12(c): tension 48 N > friction 13.6 N so it moves again; L1-6(c)).
+**Variation.** Smooth horizontal release to the slack point: speed from EPE = ½mv² (C-3(b), C-8, C-43, L2-8, L2-12, L2-14, L2-23, L1-35). Rough surface: subtract friction × the *distance moved*, not the extension (C-3(c), L1-35(c), L2-12(c): friction acts over the full distance moved, 1.8 m in L2-12). Vertical release from above the natural length (L1-26, L2-21, L2-31, L2-33, C-16, C-48). Release from a stretched position with GPE and EPE (L2-11, L2-36, L1-44(b)(iii)). Slope with rough surface (C-7, C-27, C-54). Maximum speed (C-7: where resultant is zero; L1-20(iii), L1-26(d)). Two ropes with geometry (C-46: lengths from Pythagoras; MC-Q10). Stopping and restarting (L1-12(c): tension 48 N > friction 13.6 N so it moves again; L1-6(c)).
 
 **Assessment.** Calculation items of 2–7 marks and the "lead item" in the paper (C-46, 11 marks; C-48, 9 marks). Reports list the stable error pattern: a missing term (elastic energy at the final state, work by friction), wrong extension, wrong distance, and an unselected root.
 
-**Errors.** Using the extension as the distance moved. Forgetting that the string is still stretched at the new rest position (L1-20, L1-6, L1-12 reports). Equating tension and friction without checking limiting friction. Mixing states (L2-21 report). Using ½λx/l for EPE. Rounding the quadratic root early (L1-32 report: the 3 s.f. root gives only 2 s.f. for the final answer).
+**Errors.** Using the extension as the distance moved. Forgetting that the string is still stretched at the new rest position (L1-20, L1-6, L1-12 reports). Mixing states (L2-21 report). Using ½λx/l for EPE. Rounding the quadratic root early (L1-32 report: the 3 s.f. root only supports a 2 s.f. answer).
 
 **Connections.** K2 (energy structure), K1 (work against a spring), MB for two free masses connected by a string (MC-Q3, O 7.2B Q6 and Q11), SHM when the question asks for the period.
 
@@ -120,13 +120,13 @@ Each step has the same eight headings. Locators: C1, C5 (Cambridge 1, 5), H5, H8
 
 **Facts and definitions.** Average power = work done ÷ time taken, in watts (1 W = 1 J s⁻¹). Instantaneous power of a force = force × speed in its direction (P = F v). The power an engine produces is that of its driving force, not of the resultant force. For a pump lifting water, power = (potential energy gained + kinetic energy gained) per second.
 
-**Method.** Decide whether the answer is an average or an instantaneous value, then compute the work or the force. For a pump or flow, convert the flow rate to kg s⁻¹ first (C1 WE 1.16; H5 5.1 Q13; O 7.1B Q13–14).
+**Method.** Decide whether the answer is an average or an instantaneous value, then compute the work or the force. For a pump or flow, convert the flow rate to kg s⁻¹ first (O 7.1B Q13–14, MC-Q11).
 
-**Variation.** Work over time (C-19: 50 J over 2 s is 25 W, but the multiple-choice question asked for work; C-28; L1-18: 32 160 J per minute gives 536 W). Engine and speed (C-2(a)(ii), C-4, C-47). Pump (O 7.1B Q13: 3000 litres per minute raised 4 m and ejected at 8 m s⁻¹ requires 3560 W; Q14: nozzle of radius 4 cm, 6 m s⁻¹, raised 2 m requires 1134 W; MC-Q11). Climbers and weightlifters (H5 5.3 Q1–2, C1 WE 1.14–1.15). Varying force: use the local drive force times the local speed (MC-Q12; O 7.1B Q28(b)).
+**Variation.** Work over time (C-28; L1-18: 32 160 J per minute gives 536 W). Engine force and speed (C-2(a)(ii), C-4, C-47). Pump and flow (O 7.1B Q13–14, MC-Q11: mass rate = density × area × speed; double the radius at fixed speed and the ideal power quadruples). Varying force: use the local drive force times the local speed (MC-Q12; O 7.1B Q28(b)).
 
-**Assessment.** Almost all 1-mark items in the current paper (C-4, C-19, C-23, C-47); the longer vehicle questions are filed under K5.
+**Assessment.** K4 stands alone only in short items (C-28, L1-18, L2-3); power in vehicle questions is filed under K5.
 
-**Errors.** Confusing work and power: C-19 report (25 J), C-23 report (21 600 W is mass × speed). Using resultant instead of drive (C-2 report). Leaving kW answers in W or the reverse (L1-2, L1-22 reports).
+**Errors.** Confusing work and power: C-19 report (25 J), C-23 report (21 600 W is mass × speed). Using resultant instead of drive (C-2 report). Leaving power in W where kW was asked (L1-22 report).
 
 **Connections.** K5 for vehicles; K1 for work; MA for flow-rate modelling.
 
@@ -134,15 +134,15 @@ Each step has the same eight headings. Locators: C1, C5 (Cambridge 1, 5), H5, H8
 
 **Recognition.** A car, van, train, lorry, motorcycle or cyclist with an engine power, a resistance or a maximum speed; "at a constant speed", "maximum speed", "acceleration at speed v".
 
-**Facts and definitions.** At a speed v the driving force of an engine of power P is D = P/v. At steady speed the resultant force is zero: D = resistance (plus the weight component up a slope). At a given speed the acceleration comes from Newton's second law with the *driving force at that speed*, not at some earlier speed: m a = P/v − R − mg sinθ. The maximum speed is the steady speed at maximum power. Up a slope the extra term is + mg sinθ, down a slope − mg sinθ. For resistance kv, the maximum speed on a level road satisfies P = k v². Ask for sin θ exactly when it is given as a fraction (L1-34: using a rounded angle cost accuracy).
+**Facts and definitions.** At a speed v the driving force of an engine of power P is D = P/v. At steady speed the resultant force is zero: D = resistance (plus the weight component up a slope). At a given speed the acceleration comes from Newton's second law with the *driving force at that speed*, not at some earlier speed: m a = P/v − R − mg sinθ. The maximum speed is the steady speed at maximum power. Up a slope the extra term is + mg sinθ, down a slope − mg sinθ. For resistance kv, the maximum speed on a level road satisfies P = k v². Use sin θ exactly when it is given as a fraction (L1-34 report: a rounded angle lost accuracy).
 
 **Method.** (1) Name the situation: level or slope, steady or accelerating. (2) Write the force equation, using D = P/v. (3) For a maximum speed set a = 0 and write the force balance; if the question says "fully justify", state that the driving force equals the resistance (E1 in C-10, C-21, C-41). (4) For a slope the speed solves a quadratic: take the positive root (L1-28(c) 30v² − 615.47v − 69 120 = 0, v = 59.3; L1-41 40v² + 1536.6v − 100 000 = 0, v = 34.4; L2-40(c) v = 29.6; C-52).
 
-**Variation.** Constant resistance with a unit change (C-21: 72 km h⁻¹ is 20 m s⁻¹; C-35). Resistance kv and the value of k (C-10, C-38, C-41, L2-3, L2-5, L2-34). Acceleration at a lower speed (C-15(b)(ii), C-38(c), C-41, C-50(b), L1-10, L1-28, L1-41, L2-5, L2-40): the force at the lower speed is larger and the resistance smaller. Train with several resistances (L1-22: 3000 + 5 × 400). Up or down a slope (C-52, L1-2, L1-28(c), L1-34, L1-41(c), L2-9, L2-24, L2-40, L2-34). A changed power at constant resistance (C-15, C-38). Models and refinement (C-15(c)(d) in the model discussion).
+**Variation.** Constant resistance with a unit change (C-21: 72 km h⁻¹ is 20 m s⁻¹; C-35). Resistance kv and the value of k (C-10, C-38, C-41, L2-3, L2-5, L2-34). Acceleration at a lower speed (C-15(b)(ii), C-38(c), C-41, C-50(b), L1-10, L1-28, L1-41, L2-5, L2-40): the force at the lower speed is larger and the resistance smaller. Resistance made of parts (L1-22: 3000 + 5 × 400 = 5000 N). Slopes (C-52, L1-2, L1-28(c), L1-34, L1-41(c), L2-9, L2-24, L2-34, L2-40). A changed power at constant resistance (C-15, C-38). Model comparison and refinement (C-15(c)(d)).
 
 **Assessment.** Short items of 1–2 marks (C-4, C-23, C-47); full vehicle items of 5–7 marks (C-21, C-35, C-41, C-52). Common credit pattern: B1 for force from P/v, M1 for the equation, E1 for the maximum-speed justification, A1 for the result. Units must be given, and the E1 for the maximum-speed statement is the most commonly lost mark (reports C-10, C-21, C-41).
 
-**Errors.** Using the same driving force at two speeds (reports C-15, C-41, L1-41/43). Treating a downhill weight component as a resistance (L1-28 report). cos in place of sin (L1-34, L1-43 and L2-40 appears with cos85°, which equals sin5° and is acceptable). A misread slope: 6° taken as 60° (L1-43 report). Leaving power as 125 000 W when kW was asked.
+**Errors.** Using the same driving force at two speeds (reports C-15, C-41, L1-41, L1-43). Treating a downhill weight component as a resistance (L1-28 report). cos in place of sin (L1-43 report); the L2-40 scheme writes cos85°, which equals sin5°. A misread slope: 6° taken as 60° (L1-43 report). Leaving power as 125 000 W when kW was asked (L1-22 report).
 
 **Connections.** K1, K2 (a time-based energy approach), K4, MA (differential equations for speed against time with kv²: L1-40).
 
@@ -154,9 +154,9 @@ Each step has the same eight headings. Locators: C1, C5 (Cambridge 1, 5), H5, H8
 
 **Method.** (1) Write the physical reason, in a sentence naming the force or object (air resistance, not "resistance forces"). (2) State the direction of the effect (air resistance would reduce the speed; the string's mass would add inertia). (3) For a "show that", write h = 54/(0.75 × 9.8) = 7.34… before 7.3. (4) For an interpretation, say what a quadratic root means (L1-26: the root below 22 is rejected because x must exceed 22; L2-4: the compression is 0.04 m; L2-11: show both roots before selecting). (5) For a verdict ("Jeff or Gurjas", C-20; "does Dominic get wet", C-48; "will Martin reach the end", C-42) finish with the real-world statement, including the body's height or size.
 
-**Variation.** Particle and air resistance (L1-27, L1-30, L2-7, L2-10, C-6, C-49). Constant resistance versus varying resistance (L2-13(d): resistance depends on speed; C-9(c)(iii)). Verdicts on a student's claim (C-20, C-25(c), C-42(c), C-48(c), C-22(d)). Refine the model (L2-22(d), C-15(d), C-17(d)). "Fully justify" (C-10, C-41).
+**Variation.** Particle and air resistance (L1-27(d), L1-30(b)(iii), C-6(b)(iii), C-49). Resistance that varies with speed (C-9(c)(iii)). Verdicts and limitations (C-20, C-25(c), C-42(c), C-48(c), C-22(d)). Refinement and explanation (C-15(d), C-17(d)). "Fully justify" (C-10, C-41).
 
-**Assessment.** Worth one mark each (E1, R1). Reports: "Resistance forces are not constant and so not valid" is too vague (C-9). Restating the stem scores nothing (C-22(d), L1-33(c)). "Air resistance" in C-48(c), where the intended point was the height of the person, scored zero.
+**Assessment.** Usually one mark each (E1). Reports: "Resistance forces are not constant and so not valid" is too vague (C-9). Repeating an assumption already in the stem scores nothing (C-22(d) and L1-33(c) reports). "Air resistance" in C-48(c), where the intended point was the height of the person, scored zero.
 
 **Errors.** Assumptions already in the stem. Reversed direction of effect (C-12: some argued air resistance lowers the required speed). Vague wording.
 
@@ -166,14 +166,15 @@ Each step has the same eight headings. Locators: C1, C5 (Cambridge 1, 5), H5, H8
 
 ### Where the three books and AQA differ
 
-| Topic | Cambridge | Hodder | Oxford | AQA assessment |
-|---|---|---|---|---|
-| Work and angled force | Exercises 1A–1B for the signed work; 5C for angled forces at A-level | 5.1 plus the vector-work section; Q2 starts/finishes at rest | 7.1A with full A-level label for Q13–15 | MC1: parallel or opposed at AS; the angle at A-level |
-| Variable force | 5A integration; 5B graphs | H5 variable-force section includes v dv/dx and gravitation | 7.1A Q11–12 and 7.1B Q19, Q27–28 | MC5 |
-| Elastic | 5B | H8 8.1–8.4 (springs in series/parallel, cutting, vertical motion) | 7.2A–B | MC4, MC6 |
-| Power | 1D | 5.3 (includes a train, differential equation, and a gravitation question) | 7.1B Q5–18 | MC7 |
+| Source | Verified from the printed pages (see [coverage.md](coverage.md)) |
+|---|---|
+| Cambridge 1 | 60 exercise questions across five exercise sets (8/10/11/14/17) |
+| Cambridge 5 | 64 questions (7/18/10/10/19); a proof exercise and 5B Q18 are proofs |
+| Hodder 5 | 37 questions in 5.1–5.3; 5.1 Q2(iv) and Q4(i) test the concept of work; 5.2 Q8 (tension does no work), Q9–10 A-level; 5.3 Q9 (force against time), Q12–13 A-level, Q15 inverse-square force |
+| Hodder 8 | 39 questions in 8.1–8.4; 8.2 Q3–5 cutting, series, parallel; 8.3 Q5 buffer; 8.4 Q8 catapult with resistance; Q9 carries a defect |
+| Oxford 7.1–7.2 | 67 questions; "Full A Level" labels on 7.1A Q13–15, 7.1B Q20–28 and 7.2B Q12–14 |
 
-Where the books have differences, the AQA paper records are the target. The Hodder 5 and 8 questions marked as needing A-level content are 5.2 Q9–10 and 5.3 Q12–13. Oxford labels 7.1A Q13–15, 7.1B Q20–28 and 7.2B Q12–14 "Full A Level". Cambridge 5 marks Proof 1 and 5B Q18 as proofs. The earlier record gave 7.1B Q22–28 for the Oxford label: the printed page shows the "Full A Level" panel beginning at Q20 (see [coverage.md](coverage.md)).
+I did not build a row-by-row comparison of the four sources against each AQA clause beyond this table and the step lists above; a builder who needs a source for a given step should use the exercise lookup in the earlier record and the exam entries listed under that step. Where the books differ, the AQA paper entries are the target. The earlier record gave Oxford 7.1B Q22–28 for the A-level label, whereas the printed panel was seen to begin at Q20 (coverage.md); the specification record still says Q22–28 and has not been edited.
 
 ### Representations that carry meaning
 
@@ -199,7 +200,9 @@ Where the books have differences, the AQA paper records are the target. The Hodd
 
 (The counts add to more than 138 because most entries use two or more steps. L1-8, L1-40 and several oscillation entries only touch MC through K3a/K5 and are owned elsewhere.)
 
-### Repeat families (identical or near-identical tasks across papers)
+### Repeat families (leads)
+
+Grouped from the exam record by shared steps and task wording. Only the exact repeats (last row) and the proof family were compared part by part; treat the other rows as candidates to confirm before relying on them.
 
 | Family | Entries |
 |---|---|
@@ -215,16 +218,16 @@ Where the books have differences, the AQA paper records are the target. The Hodd
 
 ### Credit-code summary (as printed in the schemes)
 
-M1 method, A1 accuracy (depends on the method), B1 independent, E1 explanation, R1 reasoned, m1 or dM1 dependent method, A1F or B1F follow-through, SC special case. A "show that" earns M1 and A1 only if the working would give the printed result (C-9, L2-4). Typical energy equation: M1 for three terms with two correct, A1 for all correct (L1-3(iii), L1-12, L2-11). Full codes are in the exam record for the 54 current entries and the key L1 and L2 entries; for the L2 paper most part-level codes are recorded as "allocations only".
+M1 method, A1 accuracy (depends on the method), B1 independent, E1 explanation, R1 reasoned, m1 or dM1 dependent method, A1F or B1F follow-through, SC special case. A "show that" needs enough working to reach the printed value (C-9, C-20, L1-39 reports). Per-entry codes are in the exam record (current entries have codes; several L1 entries are marks only; L2 is allocations only).
 
 ## Part 5. Evidence, checks and limits
 
 ### Reconciliation with the earlier K1 to K5 and the specification
 
-- AQA clauses MC1–MC7 (AS 7366 pp 17–18; A-level 7367 pp 21–22; wording per the existing [specification record](../../mechanics/MC-work-energy-and-power/specification.md), not re-read from the AQA PDFs in this pass) map to the working steps as follows: MC1 → K1, MC2 and MC3 → K2, MC4 → K3a, MC5 → K1 (variable force), MC6 → K3b, MC7 → K4 and K5. The spec rows are consistent with the source-derived decisions D1–D10.
+- AQA clauses MC1–MC7 (AS 7366 pp 17–18; A-level 7367 pp 21–22; wording per the existing [specification record](../../mechanics/MC-work-energy-and-power/specification.md), not re-read from the AQA PDFs in this pass) map to the working steps as follows: MC1 → K1, MC2 and MC3 → K2, MC4 → K3a, MC5 → K1 (variable force), MC6 → K3b, MC7 → K4 and K5. The spec rows look consistent with the decisions D1–D10 but were not compared clause by clause.
 - Earlier K1 to K5 are unchanged in algebra. K3 is split into K3a and K3b; K6 is added. D11 sits outside MC.
-- MC-Q1–Q29: the history lists 29 variation entries. This pass re-derived the physics of MC-Q2 (cutting), MC-Q4 (series, parallel), MC-Q5 (strap, 2T sinθ), MC-Q13 (incline equilibrium), MC-Q15, MC-Q16 (steady speed solves av + bv³ = P), MC-Q10, MC-Q11 and MC-Q12 against the sources, and found no error. MC-Q6 to MC-Q9 are consistent with H5 Ex 5.1 Q9, 5.2 Q8, 5.3 Q9 and Q14. The remaining entries were not re-derived.
-- Examiner observations: the 52 history observations in [reports.md](../../mechanics/MC-work-energy-and-power/reports.md) were checked against the report text, with the extra correction that current-paper reports exist for C-25 (Cm p 46) even where the old summary said C-26 to C-39 had none: the text under 25 is C-25's, and no reports exist for C-26 to C-39 or C-49 to C-54.
+- MC-Q1–Q29: the earlier record lists 29 variation entries. Not yet reconciled one by one. The physics of MC-Q2, Q4, Q5, Q13 and Q16 was checked by derivation in this pass while writing the K-steps (the thin cases are stated in K3a and K5); the rest are unchecked leads.
+- Examiner observations: all L1, L2 and supplied current-paper reports were read in full and are used in the Errors sections. The 52 observations in the earlier reports record were not compared one by one. The current-paper report pack (Cm pp 40–48) holds reports for C-1–25 and C-40–48 only, matching the earlier record; no report exists for C-26–39 or C-49–54.
 
 ### What I verified this pass
 
@@ -233,7 +236,7 @@ All 138 exam entries solved before reading the scheme, with every difference not
 ### Limits (read before using this guide)
 
 - The 109 S definitions and the rule-by-rule K1–K5 text of the old records were not re-read here. Use them only through the old register, and cross-check against this guide.
-- Credit codes: complete for the current paper (54 entries) and for L1-1 to L1-8; for L1-9 onwards and the whole of L2 the guide records allocations and notable codes only.
+- Credit codes: the 54 current credit strings were matched to the printed scheme earlier in this rerun (progress record in the README); several L1 entries record marks only and L2 records allocations only.
 - L2-20(b)(i) printed subtotal (3 against 4), noted in the earlier audit, was not re-read here.
 - AQA specification pages were not re-opened in this pass.
 - The usability trial and the repository checks are logged in the progress index.
