@@ -17,28 +17,30 @@ Topic: centres of mass and moments (AQA Further Mechanics). This file holds the 
 | Code | Idea | Cambridge ch 8 | Cambridge ch 9 | Hodder ch 10 | Hodder ch 11 | Oxford ch 25 | All |
 |---|---|---|---|---|---|---|---|
 | MO | Moment of a force; resultant moment | 0 | 8 | 6 | 0 | 0 | 14 |
-| ME | Parallel forces: equilibrium of rods, beams and similar (supports, ties, tilting) | 0 | 2 | 13 | 0 | 0 | 15 |
+| ME | Parallel forces: equilibrium of rods, beams and similar (supports, ties, tilting) | 0 | 2 | 13 | 2 | 0 | 17 |
 | NE | Equilibrium with non-parallel forces: hinges, ladders, strings, limiting friction | 0 | 22 | 10 | 0 | 0 | 32 |
 | CP | Couples | 0 | 20 | 1 | 0 | 0 | 21 |
 | FS | Systems of forces in a plane: resultant, line of action, reduction | 0 | 18 | 3 | 0 | 0 | 21 |
-| PL | Centre of mass of particles on a line | 6 | 0 | 0 | 0 | 0 | 6 |
-| PP | Centre of mass of particles in a plane or in space | 6 | 0 | 0 | 0 | 0 | 6 |
-| ST | Standard shapes used directly (rod, rectangle, triangle, sector, arc, standard solids) | 15 | 0 | 0 | 0 | 0 | 15 |
-| AD | Composite of particles with rods, laminas or solids | 10 | 0 | 0 | 0 | 0 | 10 |
-| CL | Composite laminas built by adding shapes | 12 | 0 | 0 | 0 | 0 | 12 |
-| RM | Laminas with parts removed | 8 | 0 | 0 | 0 | 0 | 8 |
+| PL | Centre of mass of particles on a line | 6 | 0 | 0 | 11 | 0 | 17 |
+| PP | Centre of mass of particles in a plane or in space | 6 | 0 | 0 | 9 | 0 | 15 |
+| ST | Standard shapes used directly (rod, rectangle, triangle, sector, arc, standard solids) | 15 | 0 | 0 | 2 | 0 | 17 |
+| AD | Composite of particles with rods, laminas or solids | 10 | 0 | 0 | 10 | 0 | 20 |
+| CL | Composite laminas built by adding shapes | 12 | 0 | 0 | 8 | 0 | 20 |
+| RM | Laminas with parts removed | 8 | 0 | 0 | 6 | 0 | 14 |
 | WF | Wires and rod frameworks | 4 | 0 | 0 | 0 | 0 | 4 |
 | WO | Mixed wire and lamina composites | 1 | 0 | 0 | 0 | 0 | 1 |
-| 3D | Composite solids and shells | 6 | 0 | 0 | 0 | 0 | 6 |
-| IL | Integration: uniform laminas | 12 | 0 | 0 | 0 | 0 | 12 |
-| IR | Integration: uniform solids of revolution | 11 | 0 | 0 | 0 | 0 | 11 |
-| SU | Freely suspended bodies: angle of hang | 17 | 0 | 0 | 0 | 0 | 17 |
-| SF | Suspended or pivoted bodies held by an added mass or force | 5 | 0 | 0 | 0 | 0 | 5 |
-| TI | Toppling on an inclined plane (no sliding) | 8 | 0 | 0 | 0 | 0 | 8 |
-| TS | Sliding or toppling on an inclined plane | 2 | 0 | 3 | 0 | 0 | 5 |
+| 3D | Composite solids and shells | 6 | 0 | 0 | 5 | 0 | 11 |
+| VR | Volumes of revolution (prerequisite; no centre of mass asked) | 0 | 0 | 0 | 19 | 0 | 19 |
+| IL | Integration: uniform laminas | 12 | 0 | 0 | 16 | 0 | 28 |
+| IR | Integration: uniform solids of revolution | 11 | 0 | 0 | 18 | 0 | 29 |
+| NU | Non-uniform bodies (variable or different densities) | 0 | 0 | 0 | 2 | 0 | 2 |
+| SU | Freely suspended bodies: angle of hang | 17 | 0 | 0 | 8 | 0 | 25 |
+| SF | Suspended or pivoted bodies held by an added mass or force | 5 | 0 | 0 | 1 | 0 | 6 |
+| TI | Toppling on an inclined plane (no sliding) | 8 | 0 | 0 | 7 | 0 | 15 |
+| TS | Sliding or toppling on an inclined plane | 2 | 0 | 3 | 2 | 0 | 7 |
 | TF | Sliding or toppling under an applied force | 9 | 1 | 8 | 0 | 0 | 18 |
-| MM | Modelling assumptions, explanations and stand-alone proofs | 0 | 1 | 12 | 0 | 0 | 13 |
-| | **All rows** | 132 | 72 | 56 | 0 | 0 | 260 |
+| MM | Modelling assumptions, explanations and stand-alone proofs | 0 | 1 | 12 | 6 | 0 | 19 |
+| | **All rows** | 132 | 72 | 56 | 132 | 0 | 392 |
 
 ## MO. Moment of a force; resultant moment
 
@@ -82,6 +84,8 @@ Forces at points on a light or weighted rod or beam in equilibrium. (J)
 | H 10.1-8(i) | H10 p228 | uniform 9 m, 80 kg plank on strings at 1 m and 8 m | end mass making one tension vanish | 280 kg | tipping about the nearer string | limit case |
 | H 10.1-8(ii) | H10 p228 | same | end mass making one tension double the other | 28 kg | the nearer tension is the larger | choose which is double |
 | H 10.1-11(i, ii) | H10 p229 | non-uniform 10 kg rod on two strings, particles at both ends; each string can just bear the rod's weight | show a tension formula, find the other; m₁, m₂ when both about to break | g(25 + 5m₁ − m₂)/4; m₁ = 25/6, m₂ = 35/6 | both strings at 10g | algebraic tensions |
+| H 11.1-2 | H11 p249 | uniform see-saw 4 m, 10 kg; children 20 kg and 25 kg at the ends | position of pivot for balance | 24/11 = 2.18 m from the 20 kg end | uniform | pivot at centre of mass |
+| H 11.1-3 | H11 p249 | bar 1 m, 10 kg; 50 kg and 60 kg at the ends | how far from the middle to grip to balance | 1/24 m (4.2 cm) towards the 60 kg | uniform bar | weightlifting context |
 
 ## NE. Equilibrium with non-parallel forces: hinges, ladders, strings, limiting friction
 
@@ -190,6 +194,17 @@ Masses at positions on a line or light rod. (J)
 | C 8A-2 | C8 p5 | light rod, one unknown mass 30 cm from the far end, CoM at middle | mass | 3 kg | light | inverse; position measured from the other end |
 | C 8A-3 | C8 p5 | light rod, masses at both ends, CoM distance from one | rod length | 72 cm | light | inverse: unknown length |
 | C 8A-4 | C8 p5 | masses m, 2m, 3m at distances 2x, 3x, 4x; CoM given | x | 7.5 | light | algebraic masses and positions; m cancels |
+| H E11.1 | H11 p246 | light rod with 8 kg at O, 5 kg at 1.2 m, 4 kg at 1.8 m | centre of mass | 13.2/17 = 0.78 m from O | light rod | g cancels |
+| H 11.1-1(i) | H11 p249 | light rod: 5 kg at O, 1 kg at 1.2 m right | centre of mass from O | 0.2 m right | signed positions | diagram read |
+| H 11.1-1(ii) | H11 p249 | 2 kg at 1.2 m left, 2 kg at 0.6 m left, 4 kg at O, 6 kg at 0.6 m right | centre of mass | at O | signed positions | answer zero |
+| H 11.1-1(iii) | H11 p249 | 3 kg at 2.4 m left, 7 kg at O | centre of mass | 0.72 m left of O | signed positions | negative coordinate |
+| H 11.1-1(iv) | H11 p249 | 3 kg at O, 2 kg at 1.2 m, 5 kg at 1.9 m | centre of mass | 1.19 m right of O | – | three masses |
+| H 11.1-1(v) | H11 p249 | 1 kg at 0.8 m left, 2 kg at O, 5 kg at 0.6 m right | centre of mass | 0.275 m right of O | signed positions | origin inside |
+| H 11.1-1(vi) | H11 p249 | O at left end; 7, 6, 5, 4, 3 kg at 20, 30, 40, 50, 60 cm | centre of mass | 36 cm from O | – | five masses |
+| H 11.1-1(vii) | H11 p249 | O at right end with 5 kg; 3 kg at 2.2 m, 2 kg at 1.2 m, 3 kg at 1.0 m left | centre of mass | 12/13 = 0.92 m left of O | all to one side | origin at end |
+| H 11.1-1(viii) | H11 p249 | 8 kg at 0.6 m left, 4 kg at O, 3 kg at 1.3, 1.6, 2.0 m right | centre of mass | 33/70 = 0.47 m right of O | signed positions | five masses |
+| H 11.1-4 | H11 p249 | Earth 5.98e24 kg, Moon 7.38e22 kg, separation 3.84e5 km | centre of mass from Earth's centre | about 4.68e3 km | bodies as points | standard-form data |
+| H 11.1-10 | H11 p250 | masses m1 and m2 at the ends of a light rod length l | show centre of mass divides the rod; distance from m1 | m2 l/(m1 + m2) | light rod | algebraic proof |
 
 ## PP. Centre of mass of particles in a plane or in space
 
@@ -203,6 +218,15 @@ Masses at coordinates. (J)
 | C 8A-7 | C8 p5–6 | 4 particles incl. m/2, grid | CoM | (44/9, 47/9) | – | fractional mass |
 | C 8A-8 | C8 p6 | 3 particles, position vectors, one negative entry | position vector of CoM | (−1.25, 2.25) cm | – | negative coordinates |
 | C 8A-9 | C8 p6 | 3 particles, one position (x, y) unknown, CoM given | x, y | (5, 3) | – | inverse: unknown position |
+| H E11.6 | H11 p252–253 | square plate side 2 m, 3 kg, with 1, 2, 4, 5 kg at corners | centre of mass | (1, 1.4) | uniform plate | column-vector layout |
+| H 11.2-1(i) | H11 p257 | 2m (1,1), 3m (3,0), 4m (2,−2), m (4,3) | centre of mass | (2.3, −0.3) | – | negative coordinate |
+| H 11.2-1(ii) | H11 p257 | seven masses symmetric about the y-axis | centre of mass | (0, 1.75) | symmetry | symmetry removes one coordinate |
+| H 11.2-1(iii) | H11 p257 | eight masses on the two axes | centre of mass | (1/24, 1/6) | – | masses on axes |
+| H 11.2-1(iv) | H11 p257 | 2m (1,1), 3m (−4,−1), 2m (−5,−2), 2m (−1,−3), m (−5,−4) | centre of mass | (−2.7, −1.5) | – | mostly negative coordinates |
+| H 11.2-3(i) | H11 p258 | letter C of 9 bulbs 200 g on light wire, spacing 30 cm | centre of mass from bottom left | (20, 60) cm | light frame | equal masses |
+| H 11.2-3(ii) | H11 p258 | letter A of 12 bulbs | centre of mass | (30, 65) cm | light frame | symmetry in x |
+| H 11.2-3(iii) | H11 p258 | letter S of 11 bulbs | centre of mass | (30, 60) cm | light frame | rotational symmetry |
+| H 11.2-4 | H11 p258 | fairground ride: 60 and 62 kg at 4 m, 65 and 75 kg at 6 m on light arms | radius of circle described by the centre of mass | 0.231 m | light arms | distance, not coordinates |
 
 ## ST. Standard shapes used directly (rod, rectangle, triangle, sector, arc, standard solids)
 
@@ -225,6 +249,8 @@ A single uniform body; quote its centre of mass. (J)
 | C 8B-7 | C8 p12 | arc radius 10, angle π/4 | distance from centre | 9.74 cm | uniform wire | arc formula, α = π/8 |
 | C 8B-8 | C8 p12 | arc length 5, angle π/6 | distance from centre | 9.44 cm | uniform wire | radius must be found from arc length |
 | C 8B-9 | C8 p12–13 | arc CoM at 0.9r from centre | angle at centre, by numerical method, 2 d.p. | 1.57 rad (α = 0.787) | sin α = 0.9α | inverse; transcendental equation |
+| H 11.2-5(i) | H11 p258 | uniform triangle (1,1), (7,1), (1,4) | centre of mass | (3, 2) | uniform | centroid as mean of vertices |
+| H 11.5-7(i) | H11 p285 | triangle (0,0), (a,0), (0,b) | centre of mass | (a/3, b/3) | uniform | quote |
 
 ## AD. Composite of particles with rods, laminas or solids
 
@@ -242,6 +268,16 @@ A body of known mass with particles attached. (J)
 | C MP8-1 | C8 p49 | uniform rod with mass, end masses, 5 kg at C, CoM given | AC | 1.9 m | – | as WE8.10 |
 | C MP8-2 | C8 p49 | light rectangular lamina, 3 particles | CoM | (74/7, 54/7) | lamina light: ignored | light versus uniform body |
 | C MP8-3 | C8 p49–50 | uniform board (mass, centre) + 4 particles | CoM | (20/3, 58/15) | board modelled as lamina, tools as particles | modelling stated |
+| H E11.2 | H11 p247 | uniform rod 2 m, 5 kg; 4 kg and 6 kg at its ends | centre of mass of the whole system | 17/15 = 1.13 m from the 4 kg end | uniform rod | rod has its own mass (book words it as the rod's centre of mass) |
+| H D247 | H11 p247 | same system | check balance at 1 2/15 m from A | moments balance | – | discussion point |
+| H E11.3 | H11 p247–248 | rod 1.1 kg, 1.2 m, centre of mass 0.48 m from A | mass at B to move centre of mass to midpoint | 0.22 kg | non-uniform rod with known centre of mass | unknown mass; two choices of origin |
+| H E11.4 | H11 p248–249 | squash racquet as 150 g at 20 cm and 50 g at 55 cm | centre of mass | 28.75 cm (about 29 cm) | model as two point masses | parts replaced by their centres of mass; printed working mixes m and cm |
+| H 11.1-5 | H11 p249 | uniform rod 1.5 m, 1 kg; disc radius 0.25 m, 0.2 kg at one end | centre of mass from the free end | 11/12 = 0.92 m | disc touches rod end so its centre is 1.75 m along | part's own centre of mass needed |
+| H 11.1-6 | H11 p250 | rod 2 m, 3 kg whose centre of mass is off centre, corrected by a 200 g mass placed 5 cm from the middle | where is the rod's own centre of mass | 1/300 m = 3.3 mm from the middle, on the side away from the added mass | combined centre of mass at the middle | inverse: unknown centre of mass of the body |
+| H 11.1-7 | H11 p250 | four uniform coaxial discs, thickness 2 cm, radii 6, 5, 4, 3 cm, stacked | height of centre of mass | 127/43 = 2.95 cm above the base | same material; mass proportional to r² | stack; heights 1, 3, 5, 7 cm |
+| H 11.1-8 | H11 p250 | lamp: base 4 cm thick, rod 1.75 m and 0.25 kg standing on it; centre of mass to be no higher than 12 cm | least mass of base | 1.99 kg (1.9875) | rod stands on top of base (J); uniform parts | inequality |
+| H 11.1-9 | H11 p250 | uniform pole 5 m with 1 kg brackets at 0, 0.5, 1, 1.5, 2, 3, 4, 5 m; centre of mass 2.44 m from the first | mass of pole | 42 kg | brackets as point masses | unknown mass of the body itself |
+| H 11.2-2 | H11 p257 | square card 10 cm, 5 g, with 1, 2, 3, 4 g at A, B, C, D | centre of mass from axes AB and AD | 5 cm along AB, 19/3 = 6.33 cm along AD | uniform card | card as a mass at its centre |
 
 ## CL. Composite laminas built by adding shapes
 
@@ -261,6 +297,14 @@ Uniform parts (or parts of stated mass) combined. (J)
 | C MP8-4(a) | C8 p50 | two rectangles side by side, different heights | position from AB, AF | 2.875 cm; 5.125 cm | uniform | first part of suspension |
 | C MP8-5(a,b) | C8 p50 | rectangular lamina (mass) with square lamina (mass) stuck on it | explain 4 cm from AB; distance from AD | symmetry; 6.26 cm | two masses given; overlap is intended (square attached on top) | explanation by symmetry |
 | C MP8-14(b i–iii) | C8 p56–57 | semicircle + isosceles triangle ("ice cream" sign) | distances from C | 0.8 m; show ≈1.41 m; 1.04 m | uniform | state / show / find |
+| H E11.9 | H11 p256–257 | square side 2a with semicircles radius a on the top and right edges | centre of mass | (28 + 9π)a/(6(4 + π)) = 1.31a in each coordinate | uniform; symmetry about y = x | curved parts; one coordinate only |
+| H 11.2-5(ii) | H11 p258 | staircase of six unit squares | centre of mass | (7/6, 7/6) | uniform | squares summed |
+| H 11.2-5(iii) | H11 p258 | hexagon (0,0), (2,0), (5,1), (2,2), (1,5), (0,2) | centre of mass | (1.6, 1.6) | uniform; symmetric about y = x | needs splitting into triangles |
+| H 11.2-6(i) | H11 p259 | T shape: 3 × 1 cm bar on 1 × 3 cm stem | centre of mass relative to top-left corner | 1.5 cm across, 1.5 cm down | uniform card | y measured downwards |
+| H 11.5-6(i) | H11 p284 | 8-vertex lamina on a grid | centre of mass | (2, 29/12) | uniform; symmetry | area 8 |
+| H 11.5-6(ii) | H11 p284 | 8-vertex lamina on a grid | centre of mass | (3, 8/3) | uniform; symmetry | area 8 |
+| H 11.5-6(iii) | H11 p284 | 12-vertex lamina on a grid | centre of mass | (2, 55/24) | uniform; symmetry | area 8 |
+| H 11.5-6(iv) | H11 p284 | 12-vertex lamina on a grid | centre of mass | (3, 21/8) | uniform; symmetry | area 8 |
 
 ## RM. Laminas with parts removed
 
@@ -276,6 +320,12 @@ A hole or cut-out treated as negative mass. (J)
 | C 8C-1(h) | C8 p22 | semicircle + triangle with square hole, grid | CoM | (4.18, 4.57) | uniform | three components, one negative |
 | C 8E-7(a) | C8 p45 | equilateral lamina side 25 with corner triangle side 10 removed | distance from AB | 5.57 cm | areas ∝ side² | similar-shape removal |
 | C 8E-8(a) | C8 p45–46 | rectangle with quarter disc removed from a corner | distances from AB and DE | 4.09 cm; 8.64 cm | negative mass | sector formula inside removal |
+| H E11.7 | H11 p253–254 | disc radius 15 cm with hole radius 5 cm centred 20 cm from the left edge | centre of mass | 14.375 cm from the left edge (0.6 cm left of centre) | uniform | uncut = remaining + removed |
+| H 11.2-6(ii) | H11 p259 | 3 × 4 cm rectangle with a 1 cm square hole 1 cm from top and left | centre of mass relative to top-left corner | 1.5 cm across, 2.05 cm down (45/22) | uniform card | hole |
+| H 11.2-10 | H11 p260 | solid cylinder height 25, radius 10 with a cylinder height 22, radius 9 removed (vase) | centre of mass | 8.78 cm above the base on the axis | open end upward (from picture) | 3D hollow by subtraction |
+| H 11.2-13 | H11 p260 | semicircle radius 4 with a radius-2 semicircle removed on the right and one added below on the left | centre of mass | (−1, 4/π) | uniform | add and remove curved parts |
+| H 11.5-8(iii) | H11 p285 | quarter disc with the region under the parabola removed | centre of mass to 3 d.p. | (0.447, 0.516) | uniform | removal of an integrated region |
+| H 11.5-10(iii) | H11 p286 | region A removed from region B (pendant) | centre of mass | (9/8, 0) | uniform | removal |
 
 ## WF. Wires and rod frameworks
 
@@ -308,6 +358,37 @@ Volumes or surface areas (or given masses) weight the parts. (J)
 | C 8C-12 | C8 p23 | frustum = cone 50 cm minus top cone 30 cm | distance from base | 8.37 cm | volumes ∝ height³ | solid removal |
 | C 8C-13 | C8 p23–24 | hat: conical shell + annular brim, same fabric | height of CoM above brim | 7.83 cm | slant height given; find height | shell + annulus |
 | C 8C-14 | C8 p24 | hemisphere + cone with CoM in the join plane | show h = √3 r | h = √3 r | same density | inverse show-that |
+| H E11.14(i) | H11 p272–273 | hemispherical bowl 1 cm thick, inside radius 9 cm | centre of mass | 3(10⁴ − 9⁴)/(8(10³ − 9³)) = 4.76 cm | uniform; bowl = solid minus solid | thick shell; negative mass alternative |
+| H 11.4-7(i–iii) | H11 p277 | clown: solid cone radius r height h on solid hemisphere radius r | table; equation for ȳ; h : r when centre of mass is at O | ȳ = (h² − 3r²)/(4(h + 2r)); h : r = √3 : 1 | same density | structured table |
+| H 11.4-9(i–ii) | H11 p278 | closed thin container: disc base, cylinder radius 3 height 18, cone height 4 | table; height of centre of mass | ȳ = 9.56 cm (631/66) | thin uniform material; areas weight parts | shell composite |
+| H 11.4-12(iii) | H11 p279 | glass bowl as solid depth 9 cm minus one of depth 8.8 cm | show centre of mass 4.45 cm below rim | 4.45 cm | needs the same k (volumes as h²); the word 'similar' would give 3.96 | removed solid |
+| H 11.4-12(iv) | H11 p279 | base radius 3, stem 8 cm, bowl depth 9, masses 1 : 1 : 2 | distance of centre of mass from base | 7.28 cm | base of negligible thickness | given masses |
+
+## VR. Volumes of revolution (prerequisite; no centre of mass asked)
+
+A region rotated about an axis; its volume is asked. (J)
+
+| Item | Where | Given | Asked | Answer | Conditions | What differs |
+|---|---|---|---|---|---|---|
+| H E11.10 | H11 p263 | region under y = x² + 2 from x = 1 to 3 about the x-axis | volume | 1366π/15 = 286 | – | volume only |
+| H E11.11 | H11 p263–264 | sphere radius 2 cm from x² + y² = 4 | volume | 32π/3 = 33.5 cm³ | – | volume only |
+| H 11.3-1(i) | H11 p265 | y = 2x, x = 1 to 3, about x-axis | sketch; volume | 104π/3 | – | linear |
+| H 11.3-1(ii) | H11 p265 | y = √x to x = 4 | sketch; volume | 8π | – | root |
+| H 11.3-1(iii) | H11 p265 | y = 2x + 1, x = 1 to 5 | sketch; volume | 652π/3 | – | linear with intercept |
+| H 11.3-1(iv) | H11 p265 | y = 1/x, x = 1 to 3 | sketch; volume | 2π/3 | – | reciprocal |
+| H 11.3-1(v) | H11 p265 | y = 3eˣ, x = 0 to 1.5 | sketch; volume | 9π(e³ − 1)/2 = 270 | – | exponential |
+| H 11.3-1(vi) | H11 p265 | y = cos x, x = 0 to π/2 | sketch; volume | π²/4 | hint gives cos² identity | trigonometric |
+| H 11.3-2(i) | H11 p266 | y = x³, y-axis, y = 8 about y-axis | sketch; volume | 96π/5 | – | x in terms of y |
+| H 11.3-2(ii) | H11 p266 | y = 2x − 1, y-axis, y = 5 | sketch; volume | 18π | region from y = −1 | cone |
+| H 11.3-2(iii) | H11 p266 | x² + y² = 9, y = 1 to 3 | sketch; volume | 28π/3 | – | cap of a sphere |
+| H 11.3-3 | H11 p266 | triangle with vertices O, (h, 0), (h, r) rotated about x-axis | line OB; show cone volume | y = rx/h; πr²h/3 | – | proof |
+| H 11.3-4 | H11 p266 | region between y = x² − 4 and the x-axis | volume about x-axis | 512π/15 | – | region below axis |
+| H 11.3-5 | H11 p266 | hemispherical bowl radius 6 cm, water 4 cm deep | volume in litres | 224π/3 cm³ = 0.235 litres | – | spherical cap context |
+| H 11.3-6 | H11 p266 | ellipse x²/a² + y²/b² = 1 about x-axis; egg = half ellipsoid + hemisphere | diagram; show 4πab²/3; egg volume | 2πb²(a + b)/3 | a > b | text cites Figure 11.43 for Figure 11.40 |
+| H 11.3-7 | H11 p266 | ellipse about y-axis; photograph of galaxy with diameter 10000 light years | diagram; estimate volume in m³ | depends on measurements from the photo (about 4e59 m³ if near round) (J) | measure from a blurred photograph | estimation |
+| H 11.3-8 | H11 p267 | region bounded by y² = 8x, x = 0, y = 4 | show volume about y-axis 16π/5; volume about x-axis | 16π | – | same region, two axes |
+| H 11.3-9 | H11 p267 | region between y = 2x − x² and y = x/2 | volume about x-axis | 27π/40 | meet at x = 1.5 | difference of squares |
+| H 11.3-10(i–iii) | H11 p267 | circle x² + (y + 1)² = 5; minor arc above x-axis rotated (rugby ball) | A, B and y²; volume; volume of similar ball 30 cm long | (±2, 0); 11.3; 4.76e3 cm³ | integral of √(5 − x²) needs substitution | scale factor cubed |
 
 ## IL. Integration: uniform laminas
 
@@ -327,6 +408,22 @@ Region under a curve or between curves. (J)
 | C MP8-9(a i,ii) | C8 p52 | triangle under y = a − x | explain CoM on y = x; CoM by integration | (a/3, a/3) | uniform | explanation plus integration |
 | C MP8-14(a i,ii) | C8 p56 | semicircle radius r | set up the given integral; prove 4r/3π | proof | strips of height 2√(r² − x²) | proof of standard result |
 | C MP8-15(a–c) | C8 p57 | quarter ellipse | area by parametric integration; curve form; x̄ | πab/4; y² = b²(a² − x²)/a²; 4a/3π | uniform | parametric area then Cartesian moment |
+| H E11.17 | H11 p281 | semicircular lamina radius r | centre of mass by integration | 4r/(3π) = 0.424r from centre | uniform | standard result derived |
+| H E11.18 | H11 p282 | region under y = 4 − x² in the first quadrant | centroid | (0.75, 1.6) | uniform | both coordinates |
+| H 11.5-1(a) | H11 p283 | region between y = 4 − x² and x-axis | sketch, strip, centroid | (0, 1.6) | symmetry | guided |
+| H 11.5-1(b) | H11 p283 | between y = eˣ and y = −eˣ, x = 0 to 1 | centroid | (1/(e − 1), 0) | symmetry | strip height is 2y |
+| H 11.5-1(c) | H11 p283 | y² = 4x up to x = 4 | centroid | (2.4, 0) | symmetry | strip length is 2y |
+| H 11.5-1(d) | H11 p283 | y = sin x, 0 to π | centroid | (π/2, π/8) | symmetry | trigonometric square |
+| H 11.5-2 | H11 p283–284 | right triangle OA = 6, OB = 12 cm | area; line AB; centre of mass by integration; verify thirds | 36; y = 12 − 2x; (2, 4) | uniform | verification of triangle result |
+| H 11.5-3 | H11 p284 | under y = 1/x from x = 0.5 to 2 | centroid | (1.5/ln 4, 0.75/ln 4) = (1.08, 0.541) | uniform | logarithm |
+| H 11.5-4 | H11 p284 | region between y = x²(3 − x) and x-axis | sketch; centroid | (1.8, 54/35) | not symmetrical | both integrals |
+| H 11.5-5(i–iii) | H11 p284 | region between y² = 4x and x = 4 | strips parallel to x-axis; centre of mass by dy | (2.4, 0) | strip runs from curve to x = 4, so the p283 formula must be adapted | dy integration |
+| H 11.5-8(i) | H11 p285 | quarter disc radius 1 centred (1,0) | ȳ and hence centre of mass | ((3π − 4)/(3π), 4/(3π)) | uniform | uses 4r/(3π) |
+| H 11.5-8(ii) | H11 p285 | region under y = x², 0 to 1 | centre of mass | (3/4, 3/10) | uniform | integration |
+| H 11.5-10(i–ii) | H11 p286 | regions between y = ±(1 − x²) and y = ±(1 − x²/4) | centres of mass | (3/8, 0); (3/4, 0) | uniform | two regions |
+| H 11.5-11 | H11 p286 | area between y = x^(3/2) and y = 2x | centre of mass | (40/21, 10/3) | uniform | two boundaries |
+| H 11.5-12 | H11 p286 | region between y = 4 − x², y = x² and the y-axis | centre of mass | (3√2/8, 2) | x ≥ 0 side taken (J) | two curves; midpoint of strip |
+| H 11.5-13 | H11 p286 | region under y = 4 − x² above y = ±2x − x² | centre of mass | (0, 2) | uniform; symmetry | three boundaries |
 
 ## IR. Integration: uniform solids of revolution
 
@@ -345,6 +442,33 @@ Region rotated about an axis. (J)
 | C MP8-6(a) | C8 p51 | cone y = x/8 to x = 8h | show CoM 6h from origin | 6h | integration | first part of chain |
 | C MP8-12(a) | C8 p54 | cone y = x/2 to x = 2r | show 3r/2 from origin | 3r/2 | integration | first part of chain |
 | C MP8-13(a) | C8 p55 | frustum y = x + 3r, 0 to 2r, volume given | distance of CoM from O by integration | 57r/49 | uniform | volume supplied |
+| H E11.12 | H11 p269 | solid hemisphere radius r | centre of mass by integration | 3r/8 from the centre of the base | uniform | standard result derived |
+| H E11.13 | H11 p269–271 | region under y = 2eˣ, x = 0 to 2, about x-axis | centre of mass | (3e⁴ + 1)/(2(e⁴ − 1)) = 1.54 | uniform | integration by parts |
+| H 11.4-1(i) | H11 p276 | y = 2x, x = 1 to 3; V given | diagram with a disc; centre of mass | x̄ = 30/13 | V given | printed 'x = 1 and = 3' |
+| H 11.4-1(ii) | H11 p276 | y = √x to x = 4; V = 8π | centre of mass | x̄ = 8/3 | V given | root |
+| H 11.4-1(iii) | H11 p276 | y = 2x + 1, x = 1 to 5 | centre of mass | x̄ = 601/163 = 3.69 | V given | frustum |
+| H 11.4-1(iv) | H11 p276 | y = 1/x, x = 1 to 3 | centre of mass | x̄ = 1.5 ln 3 = 1.65 | V given | logarithm |
+| H 11.4-1(v) | H11 p276 | y = 3eˣ, x = 0 to 1.5 | centre of mass | x̄ = 1.08 | V given | by parts |
+| H 11.4-1(vi) | H11 p276 | y = cos x, 0 to π/2 | centre of mass | x̄ = (π²/16 − 1/4)/(π/4) = 0.467 | V given | by parts with identity |
+| H 11.4-2(i) | H11 p276 | y = x³, y-axis, y = 8 about y-axis | centre of mass | ȳ = 5 | V given | y-axis |
+| H 11.4-2(ii) | H11 p276 | y = 2x − 1, y-axis, y = 5 | centre of mass | ȳ = 3.5 | V given | cone, checks standard result |
+| H 11.4-2(iii) | H11 p276 | x² + y² = 9, y = 1 to 3 | centre of mass | ȳ = 12/7 | V given | spherical cap |
+| H 11.4-3(i–iii) | H11 p276 | region between y = x²(2 − x) and x-axis | sketch; volume; centre of mass | 128π/105; x̄ = 5/4 | uniform | limits from roots |
+| H 11.4-4(i–iii) | H11 p276 | y² = 4x from x = 1 to 4; rotate about x-axis and about y-axis | sketch; volume and centre of mass for each | 30π, x̄ = 2.8; y from 2 to 4, 62π/5, ȳ = 105/31 | uniform | same curve, two axes |
+| H 11.4-5 | H11 p277 | water 6 cm deep in a light hemispherical bowl radius 12 cm | height of centre of mass above the bottom | 3.9 cm | light bowl | cap of sphere |
+| H 11.4-6(i–ii) | H11 p277 | quarter of ellipse x²/9 + y²/4 = 1 about x-axis | volume and centre of mass | 8π; x̄ = 9/8 | uniform | ellipse |
+| H 11.4-8(i–ii) | H11 p277 | line (0,2) to (4,1) about x-axis (frustum) | describe; volume; show x̄ | 28π/3; 11/7 | uniform | frustum |
+| H 11.4-10(i–ii) | H11 p278 | region under y = (4 − x)√x rotated about x-axis | volume; centre of mass | 64π/3; x̄ = 1.6 | uniform; cm | [MEI] |
+| H 11.4-12(i–ii) | H11 p279 | y = kx² up to y = h about y-axis | volume; show ȳ = 2h/3; distance below top | πh²/(2k); h/3 | uniform | general parabola |
+
+## NU. Non-uniform bodies (variable or different densities)
+
+Density given as a function or differs between parts. (J)
+
+| Item | Where | Given | Asked | Answer | Conditions | What differs |
+|---|---|---|---|---|---|---|
+| H 11.2-12 | H11 p260 | hemisphere radius R joined to cone radius R height H; hemisphere twice as dense | show distance from common face | (H² − 6R²)/(4(H + 4R)) towards the cone | uniform parts | density ratio; algebraic |
+| H 11.4-11(i) | H11 p279 | cone length 10 density ρ on hemisphere radius 4 density 8; centre of mass 11 from tip | ρ | 32/35 | uniform parts | inverse density |
 
 ## SU. Freely suspended bodies: angle of hang
 
@@ -369,6 +493,14 @@ The centre of mass is vertically below the point of suspension. (J)
 | C MP8-5(c) | C8 p50 | composite hung from D | angle DC to vertical | 32.6° | – | chain |
 | C MP8-14(c) | C8 p56 | semicircle+triangle hung from A | angle AB to vertical, nearest degree | 18° | – | chain |
 | C MP8-15(d) | C8 p57 | quarter ellipse hung from origin | point on curve vertically below O | (a/√2, b/√2) | G below O (ȳ given in tip) | reverse: find boundary point on the vertical |
+| H E11.5 | H11 p251–252 | letter J pendant of three rectangles (5 × 1, 1 × 2.5, 3 × 1 cm) | centre of mass; angle when hung from corner M; ring position to hang level | (2.2, 2.6); 8.5° unrounded (book prints 9°); 2.2 cm from A | uniform; hangs freely | premature rounding changes the angle |
+| H E11.8 | H11 p255 | uniform triangle (4,4), (1,1), (5,1) hung from (4,4) | angle of the base to the horizontal | G = (10/3, 2); 18.4° | freely suspended | centroid from medians |
+| H 11.2-7(i–ii) | H11 p259 | pendant disc 4m radius 2 cm with edging m whose centre of mass is 1 cm below centre; ring misplaced at 10° round | centre of mass; angle of diameter to vertical when hung from the ring | 0.2 cm below O; 9.1° | symmetry about diameter | suspension point off the axis |
+| H 11.2-8 | H11 p259 | 5 × 8 cm rectangle with triangle ABE removed (E midpoint of BC), hung from A | angle of AD to vertical | G = (20/9, 44/9); 24.4° | uniform plate | removal then suspension |
+| H 11.2-9(i–iii) | H11 p259 | rectangle a × 2a, mass 10m, with m, 2m, 3m, 4m at corners | centre of mass; angle of diagonal AC when hung from A; mass at D that makes AC vertical | (a/2, 6a/5); 3.9°; 2m | [MEI] | inverse: unknown mass |
+| H E11.14(ii) | H11 p272–273 | light handle 18 cm from a rim point, along a diameter; hung from its end | angle of handle to vertical | 9.65° (about 10°), with OB = 28 cm | handle light; rim point taken at outer radius (not stated) | light part changes nothing but the pivot |
+| H 11.5-9(i–iii) | H11 p286 | letter P: 1 × 6 rectangle with half ring radii 2 and 1 | areas and centres; centre of mass; angle of AO when hung from A | (1.156, 3.440); 24.3° | uniform; [MEI] | semicircles |
+| H 11.5-10(iv) | H11 p286 | pendant hung from (0,1) | angle of OY to vertical | 48.4° | freely suspended | follows part iii |
 
 ## SF. Suspended or pivoted bodies held by an added mass or force
 
@@ -381,6 +513,7 @@ Moments about the point of suspension or pivot. (J)
 | C 8E-13(b) | C8 p46 | wire hung from A held with AB vertical by upward tangential force at arc midpoint, mass 200 g | force | 1.29 N | moments about A; tangent at midpoint parallel to AB | applied force keeps orientation |
 | C MP8-7 | C8 p51–52 | right triangle lamina hinged at P, side PR horizontal, string at R at 50° | tension | 21.3 N | moments about hinge | hinge + string |
 | C MP8-8 | C8 p52 | semicircular wire pivoted at A, AB vertical, horizontal force at B | X | 1.25 N | moments about pivot; wire CoM 2r/π | pivot + force on wire |
+| H 11.4-10(iii) | H11 p278 | solid hung with axis horizontal by strings at x = 0.5 (45°) and x = 2 | angle of second string | 74.6° | three forces concurrent | equilibrium after integration |
 
 ## TI. Toppling on an inclined plane (no sliding)
 
@@ -396,6 +529,13 @@ Vertical through the centre of mass meets the edge of the base. (J)
 | C 8E-12 | C8 p46 | cone radius 50 cm, height h m, topples at 30° | exact h | 2√3 m | no sliding | inverse; mixed cm and m |
 | C MP8-6(b i,ii) | C8 p51 | cone from (a) on rough incline | draw forces; maximum angle | weight, normal, friction; 26.6° | no sliding | force diagram asked |
 | C MP8-12(b i,ii) | C8 p54–55 | rocket: cylinder (ρ) + cone (kρ); on plane tanθ = 2/3 about to topple | show CoM (6+5k)r/(6+2k); find k | k = 3/2 | no sliding | two densities; inverse from toppling |
+| H 11.2-11(i) | H11 p260 | bricks 20 × 5 cm glued, each 5 cm to the right of the one below | centre of mass for 1 to 5 bricks | (10, 2.5), (12.5, 5), (15, 7.5), (17.5, 10), (20, 12.5) | uniform; glued | pattern in n |
+| H 11.2-11(ii) | H11 p260 | same | greatest number without tipping | 5 (with 5 the centre of mass is exactly over the edge) | support is the bottom brick's base | limiting case |
+| H 11.2-11(iii) | H11 p260 | offset 2 cm | centre of mass for n bricks; greatest number | (n + 9, 2.5n); 11 (limiting) | same | general term |
+| H 11.2-11(iv) | H11 p260 | offset 0.5 cm | greatest height of the centre of mass | 102.5 cm (41 bricks, limiting) | same | height asked |
+| H E11.15 | H11 p274 | hollow cone 45 cm on a disc radius 20, height 5 cm, disc twice the cone's mass | centre of mass; steepest slope without toppling | 25/3 cm; 67.4° | no sliding assumed, not stated | shell plus solid cylinder |
+| H 11.4-9(iii–iv) | H11 p278 | container on a tipping boat deck, not slipping; then filled to top of cylinder | toppling angle; effect of liquid | 17.4°; less likely (centre of mass falls) | no slipping | comment part |
+| H 11.4-12(v) | H11 p279 | glass on a tilting tray, no sliding | greatest angle | 22.4° | no sliding | follows part iv |
 
 ## TS. Sliding or toppling on an inclined plane
 
@@ -408,6 +548,8 @@ Compare the friction condition with the toppling condition. (J)
 | H E10.8 | H10 p240–241 | 3 kg block 0.4 × 0.8 m on a tilting slope, μ 0.6 | what happens | topples at 26.6° before sliding (31.0°) | angle slowly increased | compare angles |
 | H 10.3-3(i–iii) | H10 p242 | block 30 cm high, 10 cm along slope, μ 0.25 | sliding angle, toppling angle, which first | 14.0°; 18.4°; slides | – | three-step routine |
 | H 10.3-6(i–iii) | H10 p242 | 10 × 20 × 50 cm cuboid on a slope | which face for least/most likely to topple; effect on sliding; μ ranges for any orientation | 50 cm along slope with 10 cm height; 10 cm along slope with 50 cm height; sliding unaffected; μ < 0.2 slides, μ > 5 topples | edge parallel to line of slope | orientation as variable |
+| H E11.16 | H11 p275 | solid cone height h radius r on a tilting rough plane, topples before sliding | possible values of μ | μ > 4r/h (book writes ≥) | angle slowly increased | algebraic condition |
+| H 11.4-8(iii–iv) | H11 p277 | frustum placed on a rough slope on either end; μ = 0.6 | limiting angle without sliding for each end; comment on no-sliding assumption | large end 51.8°, small end 22.4°; large end slides first at 31.0°, small end topples first | wording says minimum where maximum is meant | compare with friction |
 
 ## TF. Sliding or toppling under an applied force
 
@@ -453,3 +595,9 @@ Words or a proof asked rather than a number. (J)
 | H D238-slope | H10 p238 | cereal packet on a tilting slope; comparison with bus | topple or slide first | depends on μ against b/h | – | discussion point |
 | H D239 | H10 p239 | block toppling in figure 10.57 | why it topples | weight's line passes outside the pivot edge, so there is a resultant moment | – | discussion point |
 | H D241 | H10 p241 | slope example | can sliding and toppling happen at the same angle | yes, when μ = b/h | – | discussion point |
+| H D245 | H11 p245 | mobile drawn to scale; uniform card shapes; light rods and strings | does it balance; where is its centre of mass | yes if each rod balances about its string; vertically below the point of suspension P (J) | light rods | discussion point |
+| H D275 | H11 p275 | same cone as a shell | how the result changes | centre of mass h/3 up, so μ > 3r/h | – | discussion point |
+| H 11.4-7(iv) | H11 p277 | h/r smaller than √3 | position taken when placed on the hemisphere | rights itself to stand upright | – | stability argument |
+| H 11.4-11(ii) | H11 p279 | same solid on a horizontal plane, on the hemisphere or on the cone's side | whether it tips | neither: rights itself on the hemisphere; rests on the cone side (foot 10.2 along a slant of 10.8) | initial placing as described | discussion of stability |
+| H Act11.1 | H11 p279 | semicircular protractor hung from a corner | find centre of mass; ratio on axis of symmetry | about 0.42 : 0.58 of the radius | uniform | practical |
+| H 11.5-7(ii–iii) | H11 p285 | triangle PQR cut into strips parallel to QR; foot D of perpendicular | explain why G is on the median; show PG : GP' = 2 : 1 | each strip's midpoint lies on the median; combine the two right triangles | uniform | proof |

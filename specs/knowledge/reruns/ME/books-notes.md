@@ -274,3 +274,81 @@ Right-angle marks between a force and its moment arm; force diagrams redrawn bes
 ### 3.8 Coverage and exercise counts
 
 All 28 pages viewed (21 + 7). Examples 10.1–10.8 (8). Exercises 10.1 11, 10.2 11, 10.3 9: **31 numbered questions**, matching the inventory's Q1–11, Q1–11, Q1–9, each with at least one row. Two experiments and ten discussion points also have rows. No answers section supplied.
+
+## 4. Hodder chapter 11, "Centre of mass" (H11a, H11b; print pp 245–288)
+
+### 4.1 Where it starts and its sequence
+
+Starts p245 with a mobile as a discussion point. Page numbers below are printed pages.
+
+| Pages | Section | Exercise |
+|---|---|---|
+| 246–250 | 1 The centre of mass: one dimension, composite bodies | 11.1 (pp 249–250), Q1–10 |
+| 250–260 | 2 Two- and three-dimensional bodies: points, composites, removal, triangle, table of standard shapes | 11.2 (pp 257–260), Q1–13 |
+| 261–267 | 3 Calculating volumes of revolution (no centres of mass) | 11.3 (pp 265–267), Q1–10 |
+| 267–279 | 4 Centres of mass of solids of revolution by integration; standard solids and shells; hanging, toppling, sliding or toppling | 11.4 (pp 276–279), Q1–12 |
+| 279–286 | 5 Centres of mass of plane regions: lamina integrals, strips both ways | 11.5 (pp 283–286), Q1–13 |
+| 287–288 | Key points 1–7; learning outcomes | – |
+
+The inventory's set for 11.1 ("Q1–5") is incomplete: the exercise runs to Q10, over pp 249–250 (PDF pages 5–6 of H11a), so the brief's instruction to check Q1–10 was right.
+
+### 4.2 Vocabulary and notation
+
+"Centre of mass"; particle model and rigid body model (p246); "composite body" (p248); "lamina" (plural "laminae"), "uniform", area density σ, "centroid" (the centre of mass of a lamina of the same shape and negligible thickness, p279); "median" (p254); "solid of revolution", "rotational symmetry" (p261); "elementary discs" and "elementary strips" (p261); density ρ (p268); "shells (hollow bodies with negligible wall thickness)" (p271). Position written as (x̄, ȳ), as column vectors (pp 252–253, 280) and as **r̄** in the key points. "c.o.m." in table headings.
+
+### 4.3 Formulae, definitions and key points
+
+| Page | Content | Condition as printed or needed |
+|---|---|---|
+| 247, 250–251, 287 | M x̄ = Σ mᵢxᵢ, and the same for y and z; M r̄ = Σ mᵢrᵢ, M = Σ mᵢ | particles, or parts replaced by their centres of mass |
+| 248 | The centre of mass of a symmetrical body lies on the axis of symmetry | uniform body assumed |
+| 253–254 | A removed part is handled as uncut = remaining + removed | uniform |
+| 254 | Triangle: centroid on each median, two thirds of the way from the vertex | uniform lamina |
+| 256 | Solid cone or pyramid h/4 from base; hollow cone or pyramid h/3; solid hemisphere 3r/8; hollow hemisphere r/2; semicircular lamina 4r/(3π) | uniform; "lies on its line of symmetry"; hollow means open, without a base (J) |
+| 262, 265, 287 | V = ∫ π y² dx about the x-axis; V = ∫ π x² dy about the y-axis | the other variable written in terms of the variable of integration |
+| 268, 287 | (∫ y² dx) x̄ = ∫ x y² dx; V x̄ = ∫ π x y² dx; about y: (∫ π x² dy) ȳ = ∫ π y x² dy | "uniform density", solid of revolution about that axis |
+| 271 | Table: solid sphere (4πr³/3, height r above the lowest point), solid hemisphere (2πr³/3, 3r/8), solid cone (πr²h/3, h/4) | uniform |
+| 272 | Shells: hemisphere area 2πr², r/2; cone area πrl with l = √(r² + h²), h/3 | curved surface only, negligible thickness |
+| 273 | A hollow can be treated as a solid of negative mass | same density |
+| 274–275 | On the point of toppling the centre of mass is vertically above the lowest point of contact; no sliding needs μ ≥ tan α | no sliding, or compare the two |
+| 280, 288 | A = ∫ y dx; A x̄ = ∫ x y dx; A ȳ = ∫ y²/2 dx | region between the curve and the x-axis, σ constant |
+| 283, 288 | A = ∫ x dy; A x̄ = ∫ x²/2 dy; A ȳ = ∫ y x dy | region between the curve and the y-axis |
+
+Key point 1 (p287) states the defining property: the moment about any point of the whole mass at the centre of mass equals the sum of the moments of the parts.
+
+### 4.4 Printed warnings, tips and method notes
+
+- "Always start by drawing diagrams" for areas and volumes (p262).
+- Leave π in unless a decimal is asked (p263); substitute constants late (p271); check the answer against the diagram (p271).
+- Hint: cos²x identity (p265). Hint: rotate the page instead of redrawing the hanging diagram (p273).
+- Find the area first (p282); choose the strip direction that gives the easier integral, writing x in terms of y for horizontal strips (p283).
+- A trap the text does not flag (J): for a region symmetric about the x-axis the strip height is 2y, and for a strip that does not start at the axis the p283 and p288 formulae must be adapted (11.5 Q1(b), (c), Q5).
+
+### 4.5 Level labels
+
+None printed (no AS / A-level / extension marks in the supplied pages). Exercises carry green, amber and red bars with no key supplied. [MEI] tags: 11.2 Q9, 11.4 Q10, 11.5 Q9.
+
+### 4.6 Representations and diagrams
+
+Masses on a light rod with signed distances; point masses on axes; shapes on squared grids; shaded composite shapes with dimensions; tables of "mass / distance of centre of mass" per part (pp 272, 274, 277, 278); solids of revolution with one elementary disc; regions with one elementary strip and a dot at its centre; hanging-body diagram drawn twice (level and as it hangs, p273); tilted body with the vertical through the centre of mass and the angle α marked at both G and the plane (pp 274–275).
+
+### 4.7 Printed defects and oddities
+
+| Where | Printed | Should be | Effect |
+|---|---|---|---|
+| p249, Example 11.4 | (0.15 + 0.05) x̄ … ⇒ x̄ = 28.75 with masses in kg and distances mixed between m and cm | one unit throughout | units only |
+| p250, text | "as in Figure 11.13" for the point-mass plot | Figure 11.12 | wrong cross-reference |
+| p252, Example 11.5 | angle 9° from rounded coordinates | 8.5° | premature rounding |
+| p266, 11.3 Q6 | "Figure 11.43 shows the ellipse" | Figure 11.40 | wrong cross-reference |
+| p275, Example 11.16 | "a rough plan"; μ ≥ 4r/h | plane; "topples before it slides" needs μ > 4r/h (J) | typo; boundary case |
+| p274, Example 11.15 | no statement about sliding | "assuming it does not slide" (J) | 67.4° needs μ above 2.4 |
+| p272–273, Example 11.14 | OB = 28 cm assumes the handle starts at the outer radius | say which rim point (J) | 27 cm would give 10.0° |
+| p276, 11.4 Q1(i) | "the lines x = 1 and = 3" | x = 3 | missing letter |
+| p277, 11.4 Q8(iii) | "the minimum value of α for which S does not topple" | maximum | as printed the answer would be 0 |
+| p279, 11.4 Q12(iii) | the scooped-out block is "similar" | the same curve y = kx² cut at a smaller depth (J) | geometric similarity gives 3.96 cm, not the printed 4.45 cm |
+| p282 Figure 11.57, p288 Figures 11.71–11.72 | the strip position on the axis is labelled δ | the general value of x or y | labelling only |
+| p286, margin note on the salinon | refers to "the circle with AB as diameter" and "this figure" | no such figure or points are on the page (J: note misplaced) | none for the mathematics |
+
+### 4.8 Coverage and exercise counts
+
+All 44 pages viewed (22 + 22). Examples 11.1–11.18 (18), Activity 11.1 (1), three discussion points. Exercises 11.1 10, 11.2 13, 11.3 10, 11.4 12, 11.5 13: **58 numbered questions**, each with at least one row. Exercise 11.3 and Examples 11.10–11.11 ask only for volumes (rows under VR). No answers section supplied.
