@@ -32,8 +32,10 @@ AS 7366 (AS pdf p 1, printed 18), same heading: MD1, MD2 and MD3 only, with the 
 
 Points on scope (J):
 - MD4, MD5 and MD6 content is A-level only.
-- Neither level's clauses name friction, banking, elastic strings, resultant force or modelling assumptions, although the current pack asks about friction (C-5, C-15, C-25), an elastic string (C-13, C-17, C-24; Hooke's law belongs to MC) and assumptions or limitations (C-5(c), C-9(b), C-12(b)(d), C-13(d), C-15(b), C-21(c), C-23(c), C-25(b), C-27(c), C-28(c)(d)).
+- Neither level's clauses name friction, banking, elastic strings, resultant force or modelling assumptions, although the current pack asks about friction (C-5, C-15, C-21, C-25), an elastic string (C-13, C-17, C-24; Hooke's law belongs to MC) and assumptions or limitations (C-5(c), C-9(b), C-12(b)(d), C-13(d), C-15(b), C-21(c), C-23(c), C-25(b), C-27(c), C-28(c)(d)).
 - No current-pack entry asks about banked tracks, gravitation laws or non-circular orbits.
+- No current-pack entry asks for the condition to complete a vertical circle, which MD6 names. The five MD6 entries are a string going slack (C-9, C-16), a swing from rest (C-12, C-23) and leaving a surface (C-28). Check the legacy packs for completion conditions.
+- MD5 names one or two strings; C-24 is the only two-string entry in this pack.
 
 ## 3. Locator and classification table
 
