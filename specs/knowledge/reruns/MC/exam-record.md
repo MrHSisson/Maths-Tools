@@ -65,3 +65,54 @@ One row per question entry. Q and MS are PDF pages of the current pack (question
 
 - All 54 entries: question solved before the scheme, results agree with the scheme. The only differences were my own slips (a wrong first intuition for C-16(b), a code slip for C-44(b)), corrected here.
 - One printed defect found and confirmed at 130 dpi: the C-54(b) scheme prints "2×9.8 sin30° = 9.6". The correct value is 9.8 N. The conclusion is unaffected. Do not copy 9.6.
+
+## Legacy 1 paper (L1-1 to L1-44)
+
+Q is the question PDF page of the Legacy 1 question pack and MS the scheme page in the Legacy 1 scheme pack. Each question was solved first from the question text and page images, then compared with the scheme. The legacy schemes carry mark codes in the text layer. Codes below are as printed where I could read them in full. For the entries marked "marks only", the scheme text shows the allocation but I did not transcribe every code. All results agree with the schemes (my own arithmetic slips, such as 76×9.8×31 in L1-13(b), were corrected against the printed value).
+
+| Entry | Q/MS | Parts (marks) | Steps | Solved first: result | Codes | Note |
+|---|---|---|---|---|---|---|
+| L1-1 | 1/2 | 2+2+2+2 | K2 | KE 9.68 J; PE 7.84 J; KE at tree 1.84 J; v=4.80 m s⁻¹ | M1A1 ×4 | Report: some added the energies in (c)(i) |
+| L1-2 | 1/3 | 5 | K5 (slope) | D=8000+1500g/25=8588 N; P=8588×22=189 kW | M1A1 M1dep A1 A1 | Answer must be in kW |
+| L1-3 | 1/3–5 | (a)3 (b)(i)2 (ii)3 (iii)5 | K1 integration, K3a, K3b, K2 | Work=λe²/2l; extension 0.2 m; EPE 44.1 J; distance up 0.0167 m for first speed 0.8 m s⁻¹ (other root 0.7833) | (a) M1A1A1; (b)(i) M1A1; (ii) B1M1A1; (iii) M1A1 A1F A1 E1 | Same variable for height and extension was the common error |
+| L1-4 | 2/6 | 2+3+3 | K2 | KE 1270 J; KE at net 5350 J; v=14.3 m s⁻¹ | M1A1; M1A1A1; M1A1A1 | Repeat family of C-6 style energy items |
+| L1-5 | 2/6 | 6 | K5 | D=12000 N; net 7000 N; a=0.318 m s⁻² | M1A1 A1 B1 M1 A1 | |
+| L1-6 | 2/6–8 | (a)(i)3 (ii)2 (b)2 (c)7 | K3a, K3b, K2, friction | T=50 N, friction on A 31.36 N, so A moves; B weight 29.4 N <50 N so B moves up; EPE 62.5 J; A stops after 0.46 m, B rises 1.56 m | (a)(i) B1B1B1; (ii) B1B1; (b) M1A1; (c) M1A1 B1 M1A1 A1 A1 | Friction acts only on A. B at rest still has elastic energy |
+| L1-7 | 3/8–10 | (a)4 (b)2 (c)2 (d)4 (e)2 | K3a with SHM (I10) | Resultant −225x; ω=5; period 2π/5=1.26 s; v=0.433 m s⁻¹; x=0.1cos5t | (a) M1A1A1A1; (b) M1A1; (c) M1A1; (d) B1M1A1A1; (e) B1F B1F | Springs already stretched. Report: tension is not just λx/l |
+| L1-8 | 3–4/10–12 | (a)4 (b)10 (c)5 | K5/damped oscillation (I8, I11) | 10x''+2x'+5x=100; x=20+e^(−0.1t)(15sin0.7t−20cos0.7t); first rest at tan0.7t=−1, t=3.37 s | (a) M1A1A1A1; (b) nine codes read (M1 M1 A1 B1 dM1 A1 dM1 dM1 A1), printed total 10, one code not captured in the text layer; (c) M1A1 dM1 A1 A1 | Not an MC energy item. The MC step is the rope force law |
+| L1-9 | 4/13 | 2+2+2+2 | K2 | KE 45 000 J; PE 8330 J; KE 53 330 J; v=65.3 m s⁻¹ | M1A1 ×4 | Report: some subtracted PE |
+| L1-10 | 4/14 | 2+4 | K5 | P=25×42²=44 100 W; D=2940 N, R=375 N, a=1.71 m s⁻² | (a) M1A1; (b) B1M1m1A1 | |
+| L1-11 | 5/15 | (a)2 (b)(i)7 (ii)2 | K2 with vertical circle (MD) | v²=u²−4ag; T_A=m(u²−5ag)/a, T_B=m(u²+ag)/a, ratio 2:5 gives u²=9ag; u:v=3:√5 | (a) M1A1; (b)(i) seven marks: M1A1 per tension, B1 for the ratio, then m1 A1; (ii) B1B1 | Shared with MD |
+| L1-12 | 6/17 | 3+6+2+2+1 | K3b, friction | EPE 96.8 J; 96.8=5F+28.8, F=13.6 N; tension 48 N >13.6 so it moves; BC=2.12 m; total 7.12 m | (a) M1B1A1; (b) M1A1 M1A1 B1 A1; (c) B1E1; (d) M1A1; (e) B1 | B at rest still stores 28.8 J |
+| L1-13 | 6/18 | 2+2+2+2 | K2 | KE 29 792 J; PE 76×9.8×31=23 088.8 J; KE 52 881 J; v=37.3 m s⁻¹ | M1A1 ×4 | Report: some subtracted |
+| L1-14 | 7/19 | 4+3 | K2, vertical circle | v²=4.8g(1−cos18°)=2.302, v=1.52 m s⁻¹; T=mg+mv²/l=237 N | (a) M1 m1A1 A1; (b) M1A1A1 | Shared with MD |
+| L1-15 | 8/21 | (a)4 (b)(i)6 (ii)6 | K3b, K2, friction | EPE at B 3 J; v=9.80 m s⁻¹ smooth; v²=96−11μg; μ=0.0668 | (a) M1A1M1A1; (b)(i) M1A1m1M1A1A1; (ii) B1ft M1A1A1A1A1 | Rebound speed is half, so KE is quarter |
+| L1-16 | 8/22 | 3+4+1+2+2 | K3a, SHM (I10) | k=19.6 N m⁻¹; ẍ=−49x; period 2π/7=0.898 s; vmax=0.7 m s⁻¹ | (a) M1A1A1F; (b)(i) B1M1A1FA1F; (ii) B1F; (iii) M1A1; (iv) M1A1F | |
+| L1-17 | 9/23 | 2+1+2 | K2 | PE 67.0 J; v=5.79 m s⁻¹ | M1A1; B1; M1A1 | |
+| L1-18 | 9/24 | 1+1+2 | K4 | PE 31 360 J; KE 800 J; (32 160)/60=536 W | B1; B1; M1A1 | Per minute |
+| L1-19 | 10/25 | 4+5 | K2, vertical circle | 8v²=2ag, v=√(ag)/2; T_max=29mg/4, T_min=5mg/4, ratio 29:5 | (a) M1A1A1A1; (b) M1A1ft M1A1ft A1 | Shared with MD |
+| L1-20 | 11/28 | (a)3 (b)(i)3 (ii)6 (iii)3 | K1 integration, K3a, K3b | Work=λe²/2l; extension 0.7 m; 100x²−80x+7=0, x=0.1 m (0.7 is the start); maximum speed at extension 0.4 m | (a) M1A1A1; (b)(i) M1A1A1; (ii) M1A1A1 m1A1A1; (iii) M1A1A1 | Last A1 needs 0.1 only |
+| L1-21 | 11/30 | 2+5 | K2 | KE 116 J; falls 7 m, v=11.9 m s⁻¹ | (a) M1A1; (b) M1A1M1dM1A1 | Initial 1 m above platform |
+| L1-22 | 11/31 | 1+3 | K5 | 90 km h⁻¹=25 m s⁻¹; R=3000+5×400=5000 N; P=125 kW | (a) B1; (b) B1M1A1 | |
+| L1-23 | 12/32 | (a)3 (b)(i)5 (ii)2 | K2, bead on wire (MD) | u²>4ag; R=0.3g(2.5−3sinθ)... equal to the scheme's form; R=0 at sinθ=5/6, θ=56.4° | (a) M1A1A1; (b)(i) M1A1 M1A1 A1; (ii) M1A1 | On a wire the bead needs only v>0 at the top. Shared with MD |
+| L1-24 | 12/33–34 | (a)3 (b)3 (c)8 | K3b, K2, friction | EPE 2400 J; 150x²=6400, 12.5 m from O; with 800 N, 3x²+16x−32=0, x=1.55, 7.55 m from O | (a) B1M1A1; (b) M1A1A1; (c) B1M1A1A1A1dM1A1A1 | |
+| L1-25 | 13/34 | 3 | K1 | 40×5×cos30°=173 J | marks only | |
+| L1-26 | 13/35 | (a)6 (b)1 (c)4 (d)(i)3 (ii)2 | K3b, K2 | 5v²=318x−5x²−2420; x>22 so the cord is taut; maximum x=54.8 (reject 8.84); speed maximum at x=31.8, v=23.0 m s⁻¹ | (a) M1A1A1 and B marks; (c) includes E1 for rejecting 8.84 | The root below 22 must be rejected by the reason that x>22 |
+| L1-27 | 13/36 | 2+2+4+1 | K2 | KE 24 J; PE 1499 J; KE 1523 J; v=31.9 m s⁻¹; no air resistance | marks only; (d) E1 | Horizontal projection: do not treat the initial speed as vertical |
+| L1-28 | 14/37 | (a)2 (b)4 (c)7 | K5 | P=30·48²=69 120 W; a=(1728−1200)/1200=0.44 m s⁻²; 30v²−615.47v−69 120=0, v=59.3 m s⁻¹ | (c) A1A1 for correct terms | Use sin3°, not cos |
+| L1-29 | 14/38 | 8 | K3a, circular dynamics | 160(r−1.2)=72/r, 20r²−24r−9=0, r=1.5 m | marks only | Shared with MD |
+| L1-30 | 15/38–39 | 2+2+3+2 | K2 | KE 432 J; KE 667 J; v=14.9 m s⁻¹; particle and no air resistance | marks only | |
+| L1-31 | 15/39 | 3+4 | K5, K2 | F=800 000/40=20 000 N; 20 000s=½·60 000(1600−1296), s=456 m | (b) M1 A1 A1 + A1 | |
+| L1-32 | 15/40 | (a)3 (b)(i)4 (ii)4 | K3a, K3b | Zero acceleration at extension 16 m, length 32 m; x²−32x−512=0, x=43.7 m; 5.29 m above ground | marks only | |
+| L1-33 | 16/40 | 2+6+1 | K2 | KE 247.5 J; drop 20cos30°; PE 9335.7 J; v=18.7 m s⁻¹ | (c) E1 | Slope is 30° to the vertical |
+| L1-34 | 16/41 | 6 | K5 | D=200 000+600 000g/40=347 000 N; P=8.33 MW (8328 kW; the scheme prints 8330 kW) | marks only | |
+| L1-35 | 17/42 | 2+3+7 | K3b, friction | EPE 48 J; v=4.38 m s⁻¹; 10μg=48, μ=0.490 | (c) m1 A1 m1 | |
+| L1-36 | 17/43 | 2+3+4 | K2 | KE 67.5 J; h=11.5 m; at 3 m KE 49.86 J, v=12.9 m s⁻¹ | marks only | L1-38 repeats this with an assumption part |
+| L1-37 | 18/44 | 2+6 | K3b, friction | EPE 100 J; slack after 2 m; v=6.18 m s⁻¹ | (b) A1A1 and others | |
+| L1-38 | 18/45 | 2+3+4+1 | K2, K6 | As L1-36; (d) particle and no air resistance | (d) E1 | Repeat of L1-36 plus (d) |
+| L1-39 | 18–19/45–46 | 2+5+3 | K3b, K2, K6 | EPE 84.4 J; slack after 1.5 m, v=3.66 m s⁻¹; reaches 1.37 m further and stops short of A | (c) E1 | |
+| L1-40 | 19/46 | (a)4 (b)(i)1 (b)(ii)5 | K4 with differential equation (I3) | 600 dv/dt=8000/v−kv²; coasting 600 dv/dt=−kv²; t=30/k | marks only | Not an energy item |
+| L1-41 | 19/47 | 2+3+6 | K5 | P=100 000 W; a=2 m s⁻²; 40v²+1536.6v−100 000=0, v=34.4 m s⁻¹ | marks only | Repeated in L1-43 |
+| L1-42 | 20/48 | (a)3 (b)(i)2 (ii)2 (iii)4 | K1, K3a, K3b | Work=λe²/2l; extension 0.196 m; EPE 245 J; v=7.67 m s⁻¹ at O (string slack there) | marks only | |
+| L1-43 | 20/49 | 2+3+6 | K5 | Same as L1-41 | marks only | Exact repeat of L1-41 |
+| L1-44 | 21/50 | (a)3 (b)(i)2 (ii)2 (iii)7 (iv)2 | K1, K3a, K3b | Same (a), (b)(i); P is 0.9 m below O so EPE 11.25 J; v²=10.4x−50x²; rest at x=0.208 m | marks only | Not an exact repeat of L1-42: only (a) and (b)(i) repeat |
