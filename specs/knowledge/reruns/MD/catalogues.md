@@ -40,7 +40,7 @@ A-level 7367 §3.3.4 "MD: Circular motion" (spec p22); AS 7366 §3.3.4 (AS p18) 
 | MD-S5 | Smooth cones, bowls and hemispheres in horizontal circles | Not named (MD5 names conical pendulums) | Smooth cone: L2-22, L2-23, L2-25 only | All three use cones, bowls or spheres | A-level (resolving a force at an angle, as in MD5), legacy evidence only |
 | MD-S6 | Orbits | Not named | C-18 and L2-18 use only v = rω (no gravitation law) | Several book questions use a gravitation law (for example H pp171–172, O p269 Q11, O p271 Q14) | Orbit speed from a period is in scope; a gravitation law is not MD content |
 | MD-S7 | Conditions to complete a vertical circle | Named in MD6 | No current-pack entry asks it; legacy entries do: L1-13(a), L1-26(a), L2-19, L2-26(b); L2-5(a) asks the least speed to reach the top | All three | In scope. The current pack's silence is a sampling fact, not a scope limit |
-| MD-S8 | Modelling assumptions and comments | Not named in MD | Asked often: C-5(c), C-9(b), C-12(b)(d), C-13(d), C-15(b), C-21(c), C-23(c), C-25(b), C-27(c), C-28(c)(d), L1-26(c), L2-6(b), L2-8(d), L2-9(c), L2-12(c), L2-14(c), L2-19(d) | Occasional | Examined |
+| MD-S8 | Modelling assumptions and comments | Not named in MD | Asked in 17 entries: C-5(c), C-9(b), C-12(b)(d), C-13(d), C-15(b), C-21(c), C-23(c), C-25(b), C-27(c), C-28(c)(d), L1-26(c), L2-6(b), L2-8(d), L2-9(c), L2-12(c), L2-14(c), L2-19(d) | Occasional | Examined |
 
 The packs name no year or level, so no AS/A-level setting is claimed for any entry. Cambridge attributes some of the same questions to AQA years (§6.1).
 
@@ -51,7 +51,7 @@ The packs name no year or level, so no AS/A-level setting is claimed for any ent
 | angular speed ω | rate of turning, rad s⁻¹ (also rev per minute) | specification MD2; C-4, C-20; C4 p2; H p157 (signed, "angular velocity"); O p262 |
 | angular acceleration θ̈ = ω̇ (α) | rate of change of ω | L2-17; H pp290–291 |
 | radial and tangential components | towards the centre, and along the circle | H p159, p290; C7 p6; O p764 |
-| centripetal force | the resultant force towards the centre, not an extra force | C4 p9; H p161; O p264; rejected as an extra force in reports on C-5(a), L2-21(b) |
+| centripetal force | the resultant force towards the centre, not an extra force | C4 p9; H p161; O p264; reports name it, or "centrifugal force", as a wrongly added force (C-5(a); L2-21(b) names "centrifugal force") |
 | conical pendulum | particle on a string moving in a horizontal circle below a fixed point | MD5; C-3, C-7, C-17, C-27, L2-29; C4 p14; H p163; O p760 |
 | horizontal circle, vertical circle | planes of the path | exam stems throughout |
 | light, inextensible, elastic, natural length, modulus of elasticity | string properties | C-3, C-13, C-17, C-24; O pp268–269 |
