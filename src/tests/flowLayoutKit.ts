@@ -55,7 +55,6 @@ function layoutViolations(_tpl: (typeof FLOW_TEMPLATES)[number], mode: FlowMode,
     const L = labels[i];
     for (const n of nodes) if (tooClose(L, n)) out.push(`${L.arc}.${L.kind} on ${n.kind}`);
     for (const ln of lines) {
-      if (ln.arc === L.arc && L.kind === "pill") continue; // the pill is meant to sit ON its own arc
       if (tooClose(L, ln)) out.push(`${L.arc}.${L.kind} on arc ${ln.arc}`);
     }
     for (let j = i + 1; j < labels.length; j++) {
