@@ -13,7 +13,7 @@ Read in this rerun against the originals. Counts compare the printed exercise wi
 | Oxford 7 | 7.1A / 7.1B / 7.2A / 7.2B | 15 / 28 / 10 / 14 = 67 | 67 | yes |
 | **Total** | | **267** | **267** | yes |
 
-Source labels to follow: Hodder 5.2 Q9–10 and 5.3 Q12–13 and Q8.4 Q12–13 are printed as needing A-level content (the Hodder 8.4 count is 12 questions, so the printed A-level note for 8.4 was not found in this pass: Hodder 8 8.4 has no A-level flag on its first page). Oxford 7.1A Q13–15 and 7.1B Q20–28 sit in "Full A Level" panels, and 7.2B Q12–14 likewise. Cambridge 5 contains Proof 1 and 5B Q18 as proofs.
+Source labels to follow: Hodder 5.2 Q9–10 and Hodder 5.3 Q12–13 are printed as needing A-level content (seen on the pages). Hodder 8.4 carries no such flag on its pages. Oxford 7.1A Q13–15 and 7.1B Q20–28 sit in "Full A Level" panels, and 7.2B Q12–14 likewise. Cambridge 5 contains Proof 1 and 5B Q18 as proofs.
 
 ## Exam entries
 
