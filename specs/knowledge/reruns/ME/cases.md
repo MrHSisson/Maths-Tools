@@ -2,7 +2,7 @@
 
 Topic: centres of mass and moments (AQA Further Mechanics). This file holds the **textbook** rows: Cambridge chapters 8 and 9, Hodder chapters 10 and 11, Oxford chapter 25. Notes on each book are in [books-notes.md](books-notes.md). Exam questions are recorded separately and are not in this file.
 
-**Status.** Built by Claude from the page images. Self-checked only; not independently approved.
+**Status.** Built by Claude from the page images. Self-checked only; not independently approved. Oxford print pp 800–801 are missing from the supplied file, so there are no rows for them (including any Exercise 25.5A).
 
 **Reading it.**
 - One row is one worked example, activity, question or part. Parts that use the same method are sometimes joined in one row, with every answer listed.
@@ -16,31 +16,31 @@ Topic: centres of mass and moments (AQA Further Mechanics). This file holds the 
 
 | Code | Idea | Cambridge ch 8 | Cambridge ch 9 | Hodder ch 10 | Hodder ch 11 | Oxford ch 25 | All |
 |---|---|---|---|---|---|---|---|
-| MO | Moment of a force; resultant moment | 0 | 8 | 6 | 0 | 0 | 14 |
+| MO | Moment of a force; resultant moment | 0 | 8 | 6 | 0 | 21 | 35 |
 | ME | Parallel forces: equilibrium of rods, beams and similar (supports, ties, tilting) | 0 | 2 | 13 | 2 | 0 | 17 |
-| NE | Equilibrium with non-parallel forces: hinges, ladders, strings, limiting friction | 0 | 22 | 10 | 0 | 0 | 32 |
-| CP | Couples | 0 | 20 | 1 | 0 | 0 | 21 |
-| FS | Systems of forces in a plane: resultant, line of action, reduction | 0 | 18 | 3 | 0 | 0 | 21 |
-| PL | Centre of mass of particles on a line | 6 | 0 | 0 | 11 | 0 | 17 |
-| PP | Centre of mass of particles in a plane or in space | 6 | 0 | 0 | 9 | 0 | 15 |
-| ST | Standard shapes used directly (rod, rectangle, triangle, sector, arc, standard solids) | 15 | 0 | 0 | 2 | 0 | 17 |
-| AD | Composite of particles with rods, laminas or solids | 10 | 0 | 0 | 10 | 0 | 20 |
-| CL | Composite laminas built by adding shapes | 12 | 0 | 0 | 8 | 0 | 20 |
-| RM | Laminas with parts removed | 8 | 0 | 0 | 6 | 0 | 14 |
-| WF | Wires and rod frameworks | 4 | 0 | 0 | 0 | 0 | 4 |
-| WO | Mixed wire and lamina composites | 1 | 0 | 0 | 0 | 0 | 1 |
-| 3D | Composite solids and shells | 6 | 0 | 0 | 5 | 0 | 11 |
+| NE | Equilibrium with non-parallel forces: hinges, ladders, strings, limiting friction | 0 | 22 | 10 | 0 | 21 | 53 |
+| CP | Couples | 0 | 20 | 1 | 0 | 15 | 36 |
+| FS | Systems of forces in a plane: resultant, line of action, reduction | 0 | 18 | 3 | 0 | 5 | 26 |
+| PL | Centre of mass of particles on a line | 6 | 0 | 0 | 11 | 3 | 20 |
+| PP | Centre of mass of particles in a plane or in space | 6 | 0 | 0 | 9 | 12 | 27 |
+| ST | Standard shapes used directly (rod, rectangle, triangle, sector, arc, standard solids) | 15 | 0 | 0 | 2 | 8 | 25 |
+| AD | Composite of particles with rods, laminas or solids | 10 | 0 | 0 | 10 | 1 | 21 |
+| CL | Composite laminas built by adding shapes | 12 | 0 | 0 | 8 | 8 | 28 |
+| RM | Laminas with parts removed | 8 | 0 | 0 | 6 | 10 | 24 |
+| WF | Wires and rod frameworks | 4 | 0 | 0 | 0 | 7 | 11 |
+| WO | Mixed wire and lamina composites | 1 | 0 | 0 | 0 | 1 | 2 |
+| 3D | Composite solids and shells | 6 | 0 | 0 | 5 | 4 | 15 |
 | VR | Volumes of revolution (prerequisite; no centre of mass asked) | 0 | 0 | 0 | 19 | 0 | 19 |
-| IL | Integration: uniform laminas | 12 | 0 | 0 | 16 | 0 | 28 |
-| IR | Integration: uniform solids of revolution | 11 | 0 | 0 | 18 | 0 | 29 |
-| NU | Non-uniform bodies (variable or different densities) | 0 | 0 | 0 | 2 | 0 | 2 |
-| SU | Freely suspended bodies: angle of hang | 17 | 0 | 0 | 8 | 0 | 25 |
-| SF | Suspended or pivoted bodies held by an added mass or force | 5 | 0 | 0 | 1 | 0 | 6 |
-| TI | Toppling on an inclined plane (no sliding) | 8 | 0 | 0 | 7 | 0 | 15 |
-| TS | Sliding or toppling on an inclined plane | 2 | 0 | 3 | 2 | 0 | 7 |
+| IL | Integration: uniform laminas | 12 | 0 | 0 | 16 | 7 | 35 |
+| IR | Integration: uniform solids of revolution | 11 | 0 | 0 | 18 | 11 | 40 |
+| NU | Non-uniform bodies (variable or different densities) | 0 | 0 | 0 | 2 | 5 | 7 |
+| SU | Freely suspended bodies: angle of hang | 17 | 0 | 0 | 8 | 16 | 41 |
+| SF | Suspended or pivoted bodies held by an added mass or force | 5 | 0 | 0 | 1 | 3 | 9 |
+| TI | Toppling on an inclined plane (no sliding) | 8 | 0 | 0 | 7 | 10 | 25 |
+| TS | Sliding or toppling on an inclined plane | 2 | 0 | 3 | 2 | 2 | 9 |
 | TF | Sliding or toppling under an applied force | 9 | 1 | 8 | 0 | 0 | 18 |
-| MM | Modelling assumptions, explanations and stand-alone proofs | 0 | 1 | 12 | 6 | 0 | 19 |
-| | **All rows** | 132 | 72 | 56 | 132 | 0 | 392 |
+| MM | Modelling assumptions, explanations and stand-alone proofs | 0 | 1 | 12 | 6 | 8 | 27 |
+| | **All rows** | 132 | 72 | 56 | 132 | 178 | 570 |
 
 ## MO. Moment of a force; resultant moment
 
@@ -62,6 +62,27 @@ Force, distance or geometry given; a moment about a named point is asked. (J)
 | H 10.2-1(i–vi) | H10 p234 | force at a given angle to OP | moment about O | 6 acw; 10.7 cw; 23.0 acw; 0; 4.24 cw; 4.24 acw (N m) | – | includes a force along OP |
 | H 10.2-2 | H10 p234 | three pushes on a roundabout at given angles | who wins | Hannah and David (112.08r against 112.05r): practically balanced | same radius | almost cancelling moments |
 | H 10.2-3(i, ii) | H10 p234 | crane safe load 5000 kg at 25°; limit is pivot moment | load at 40° and at θ | 5920 kg; 5000 cos 25°/cos θ kg | jib moment arm ∝ cos θ | proportional reasoning |
+| O E25.1-1 | O25 p780 | light lamina pivoted at A; 6 N up at 5 m, 7 N through A, 8 N left 3 m below A (from the figure) | resultant moment about A | 6 N m anticlockwise | light lamina | force through the pivot has no moment |
+| O 25.1A-1(a) | O25 p781 | 5 N and 4 N, each at right angles to an arm from P (3 m, 2 m; figure) | total moment about P | 23 N m anticlockwise | – | forces perpendicular to the arms |
+| O 25.1A-1(b) | O25 p781 | 8 N and 10 N at right angles to arms 4 m and 3 m from P | total moment about P | 2 N m clockwise | – | opposite senses |
+| O 25.1A-1(c) | O25 p781 | 3 m by 2 m rectangle from P; 8 N up the far side, 5 N along the top | total moment about P | 14 N m anticlockwise | – | forces along edges |
+| O 25.1A-2(a) | O25 p781 | F = 2i + 3j N at (4, 3) | moment about (2, 1) | 2 N m anticlockwise | – | vector force and position; point not the origin |
+| O 25.1A-2(b) | O25 p781 | F = 5i − 2j N at (2, 2) | moment about (1, 4) | 8 N m anticlockwise | – | negative component of position |
+| O 25.1A-3 | O25 p781 | 6 m by 4 m light rectangle, forces 2, 3, 4, 5 N along the sides | resultant moment about (a) a vertex Q, (b) the centre | (a) 14 N m anticlockwise; (b) 12 N m anticlockwise | light lamina | same system, two points |
+| O 25.1A-5 | O25 p781 | square side 2 m, 10 N along AB and CD, 6 N along CB and AD (figure) | total moment about A | 8 N m anticlockwise | – | two pairs of opposite forces |
+| O E25.1-3 | O25 p782 | 10 N at 30° to a light rod of length 3 m, at its end | moment about A, by components and by perpendicular distance | 15 N m | light rod | two methods |
+| O E25.1-4 | O25 p782–783 | light square 10 cm pivoted at A; 8√2 N diagonal at B, 2 N down at C, F at midpoint of AD | F for equilibrium | 12 N | light lamina; pivot | unknown force; reaction at the pivot not needed |
+| O 25.1B-1(a) | O25 p783 | light rod; 8 N at 60° at 3 m, 4 N at 30° at 7 m | resultant moment about A | 34.8 N m anticlockwise | – | two inclined forces |
+| O 25.1B-1(b) | O25 p783 | rod 10 m; 10 N at 45° at the end, 5 N at 60° below at 6 m | resultant moment about A | 44.7 N m anticlockwise | – | forces on both sides of the rod |
+| O 25.1B-1(c) | O25 p783 | rod 2 m; 10 N at 30° at B, 5 N down at the midpoint | resultant moment about A | 5 N m anticlockwise | – | one perpendicular, one inclined force |
+| O 25.1B-2(a,b) | O25 p783 | equilateral light lamina side 4 m, forces 6, 8, 7 N along the sides | moment about B and about the midpoint of AB | B 12√3 = 20.8 N m anticlockwise; midpoint 13√3 = 22.5 N m anticlockwise | light lamina | forces along sides of a triangle |
+| O 25.1B-2(c,d) | O25 p783 | right-angled light lamina 3 m, 4 m; forces 6, 5, 4 N along the sides | moment about Q and about the midpoint of the hypotenuse | Q 9.6 N m anticlockwise; midpoint 4.5 N m clockwise | light lamina | right-angled version |
+| O 25.1B-3 | O25 p783 | uniform cantilever 2 m, 10 N; string tension 45 N at 30° to the rod | resultant moment about A | 35 N m anticlockwise (string pulling upwards, J) | the wall action is not included (J) | string force |
+| O 25.1B-4 | O25 p783 | uniform beam 8 m, 10 N; strings at each end at 46°, tensions 7 N | total moment about A and about a point 2 m from A | 0.28 N m and 0.14 N m, both anticlockwise (strings upwards, J) | – | same system, two points |
+| O 25.1B-6 | O25 p783 | uniform cantilever 8 m, 30 N; light rods to wall points 5 m above and below, tension 10 N and thrust 12 N | resultant moment about the wall end | 37.9 N m clockwise | light rods | tension and thrust together |
+| O 25.5B-24 | O25 p807 | F = 3i − j + 2k at a point | magnitude of moment about O and about P | 17.7 N m; 20.5 N m | – | 3D vector product |
+| O 25.5B-25(b) | O25 p807 | one of those forces, n = 2 | magnitude of moment about B | √89 = 9.43 N m | – | 3D |
+| O 25.5B-30 | O25 p807 | force at the midpoint of a light rod in 3D | AM, moment about A, angle between force and rod by two products | (4, −6, 2); (−30, −18, 6), 6√35 N m; 68.5° | light rod | vector and scalar product |
 
 ## ME. Parallel forces: equilibrium of rods, beams and similar (supports, ties, tilting)
 
@@ -125,6 +146,27 @@ Resolve in two directions and take moments. (J)
 | H 10.2-9(i–iii) | H10 p237 | handbrake lever, pivot, cable force T | diagram; F for T = 1000 N; T for F = 10 N | F = 162 N; T = 61.7 N | light lever, free pivot | two-arm lever with angles |
 | H 10.2-10(i–iv) | H10 p237 | window cleaner's ladder on a smooth sill edge at 60° | show sill reaction 3g; foot forces; least safe μ; how high with μ = 0.9 | 25.5 N friction and 103 N normal; μ ≥ 0.511; with 0.9 it never slips (see defects) | reaction perpendicular to ladder | edge support, climbing person |
 | H 10.2-11(i, ii) | H10 p237 | 8 m, 180 N ladder, woman 720 N at x m, 20° to vertical | show F = 90(1 + x) tan 20°; μ for her to stand anywhere | μ ≥ 0.328 | worst case x = 8 | monotonic condition |
+| O 25.1B-5 | O25 p783 | uniform trapdoor 40 N, centre 2 m horizontally from hinge; vertical 30 N at 4 m; rust couple M | X, Y and M | X = 0; Y = 10 N up; M = 40 N m clockwise | equilibrium; rusty hinge | hinge force plus resisting couple |
+| O E25.5-1 | O25 p799 (continues on missing p800) | uniform ladder 120 N, smooth floor and wall, string to wall foot, 80 N three-quarters up | string tension and floor reaction | S = 200 N (printed); T = 80 N (my working; the book's line is on the missing page) | smooth contacts | extra load and a tie string |
+| O E25.5-3 | O25 p802 | plank 90 cm on a fixed smooth roller radius 63 cm, string 105 cm to the axis | tension in terms of W | 0.18W | smooth contacts | geometry from tangency |
+| O E25.5-4 | O25 p802–803 | uniform rod hinged, string at its lower end, both at 30° | tension and hinge force | T = 5 N; 5√3 N | smooth hinge | two ways of taking moments |
+| O 25.5B-6(b) | O25 p805 | same, with a 45° string carrying its 100 N maximum | force and couple at the clamp | 127 N at 56.2° above horizontal, away from wall; 133 N m | breaking tension | string added to clamp |
+| O 25.5B-8 | O25 p805 | ladder on smooth floor and wall with a load, held by a couple | prove M = (Wa + wx) cos α | proof (wall reaction is zero) | smooth contacts | couple replaces friction |
+| O 25.5B-9 | O25 p805 | hinged rod 10 kg at 30° with a horizontal string, end higher or lower | tension in each case | 84.9 N both | hinge | two positions |
+| O 25.5B-10 | O25 p805 | rod on rough ground and a smooth peg 2 m high | total reaction at A; least μ | 51.9 N; √3/5 = 0.346 | rough ground, smooth peg | peg reaction normal to rod |
+| O 25.5B-13 | O25 p805 | beam 50 N hinged at wall, horizontal rope at lower end, 20° down | tension; hinge force and direction | 68.7 N; 85.0 N at 36.1° above horizontal | hinge | horizontal rope |
+| O 25.5B-14 | O25 p805 | light rod on two inclined strings, 10 N at x m | both tensions and x | 7.32 N, 5.18 N; x = 2.20 m | light rod | unknown load position |
+| O 25.5B-15 | O25 p806 | rod on rough ground and smooth fixed cylinder at 60° | exact μ when about to slide | √3/7 (rod taken as tangent at B, J) | smooth cylinder, rough ground | tangency needed |
+| O 25.5B-16 | O25 p806 | ladder at 60° with μ = 0.8 at both ends; person at the top | greatest weight that can reach the top | 0.524W if 60° is measured from the wall; no limit if from the floor (J: wording open) | limiting friction at both ends | friction at both ends |
+| O 25.5B-17 | O25 p806 | horizontal beam against rough wall, string 72 cm above, 100 kg at end | tension, thrust, μ | 2160 N; 1680 N; 0.218 (12/55) | limiting | wall friction |
+| O 25.5B-18 | O25 p806 | square lamina touching a rough wall at one corner, horizontal force W at a far corner | show μ ≥ 1; find θ | F/N = 1; θ = 18.4° | rough wall | lamina rather than rod |
+| O R-8 | O25 p809 | ladder 8 m, 24 kg, μ = 0.3, smooth wall, tan θ = 2; 24 kg object | how far up it can go | 5.6 m | limiting friction | load position |
+| O R-9 | O25 p809 | rod at 60° on rough floor and a smooth movable peg at 2 + x m | x when about to move | √3 − 3/2 = 0.232 | μ = 0.5 | peg position unknown |
+| O R-10 | O25 p809 | rod resting on a fixed semicircular prism, rough at both contacts | prove sin² θ = μ/(μ² + 1) | proof | same μ at both | two rough contacts |
+| O A-8 | O25 p811 | ladder 20 kg, smooth wall and ground, 1 m string; 80 kg man | tension; how far up with 250 N limit | 34.6 N; 2.33 m | smooth contacts | breaking tension |
+| O A-17 | O25 p812 | hinged rod 4 kg at 50° to the wall, horizontal force at B | T; hinge force | 23.4 N; 45.6 N at 59.2° above horizontal | hinge | 3 + 7 marks |
+| O A-18 | O25 p812–813 | ladder 8 m, 20 kg, μ = 0.3 both, 65°; woman 50 kg; daughter at foot | how far she climbs; least daughter mass | 5.94 m; 19.2 kg | limiting at both | counter-load at the foot |
+| O A-24 | O25 p814 | ladder, smooth wall, child W just reaches top; man 4W | how far the man can climb | 13a/8 along the ladder | limiting friction | μ found first |
 
 ## CP. Couples
 
@@ -153,6 +195,21 @@ A pair (or system) of forces with zero resultant. (J)
 | C MP9-6(a–c) | C9 p30 | three 3D forces | resultant; moment about origin; explain couple | 0; (−4, 12, 2) N m; zero resultant, non-zero moment | – | AQA 2011 reprint |
 | C MP9-7(a, b) | C9 p30 | four 3D forces with a, b, c; reduces to couple | a, b, c; magnitude | 1, −1, −3; √3 N m | resultant zero | inverse |
 | H E-couple | H10 p220–221 | two equal opposite forces d apart | show moment is Fd about any point | Fd about O, A and B | anticlockwise positive | text demonstration |
+| O E25.1-2 | O25 p781 | uniform cantilever 4 m, 20 N, 15 N at free end | force and couple at the clamp | 35 N up; 100 N m anticlockwise | clamped; uniform | couple as an unknown support action |
+| O 25.1A-4 | O25 p781 | uniform cantilever 6 m, 20 kg, 10 kg at the midpoint | force and couple at the clamp | 294 N up; 882 N m anticlockwise | clamped | masses, so g needed |
+| O 25.1A-6 | O25 p781 | two opposite forces F, lines d apart, A at distance x from the nearer | moment about A; show it does not depend on A | Fd clockwise | – | general proof |
+| O E25.5-5 | O25 p803–804 | two 3D forces at given points form a couple with a third force at O | third force, couple moment, magnitudes | F3 = −5i − j + 3k, √35 N; M = −27i − j, 27.0 N m (book prints another value, see defects) | – | vector product |
+| O 25.5B-6(a) | O25 p805 | cantilever 8 kg, 2 m, 10 kg at the end | force and couple at the clamp | 176 N up; 274 N m opposing the weights | clamped | couple |
+| O 25.5B-20 | O25 p806 | footbridge fixed at A, hinged at B, with a person; force at B three times that at A | couple at A | 400 N m in the same sense as the loads about A | fixed end | couple with two supports |
+| O 25.5B-21 | O25 p806 | rod with forces at 45° and 60° and its weight forming a couple, U = √2 N | weight and couple | 1 + √3 N; 2√3 − 2 = 1.46 N m anticlockwise | – | resultant zero condition |
+| O 25.5B-23 | O25 p806 | drum in a rough V of two 20° planes, couple applied | greatest couple for equilibrium | 68.4 N m (drum climbs one plane before both slip; 85.1 N m if both contacts are assumed limiting) | μ = 0.5 | loss of contact decides |
+| O 25.5B-26 | O25 p807 | two 3D forces and a third at O forming a couple | resultant, third force, couple magnitude | 3i − j − 3k; √19 N; √146 = 12.1 N m | – | 3D couple |
+| O 25.5B-27 | O25 p807 | three plane forces with constants m, n forming a couple | m, n, couple and magnitude | m = −1.5, n = −1; 81 N m clockwise | – | zero resultant finds constants |
+| O 25.5B-28 | O25 p807 | two 3D forces and H at O forming a couple | H, couple, magnitudes | H = −3i − 4j + 3k, √34 N; M = −11i + 9j + 13k, √371 N m | – | 3D couple |
+| O R-11 | O25 p809 | cantilever 20 kg, 10 m, with a 30 N support at the end | force and couple at A | 166 N up; 680 N m anticlockwise (beam to the right) | fixed end | support plus clamp |
+| O R-13 | O25 p809 | three forces on a rod reducing to a couple | a, b, c and the couple | a = 2, b = 2√3/3, c = 8√3/3; 4√3/3 N m anticlockwise (angles taken above the rod, J) | light rod | unknown components |
+| O A-19 | O25 p813 | hinged horizontal rod, string to 1.2 m above, breaking at 40 N, couple P at hinge | range of P; hinge force in each case | P from 8.64 to 47.0 N m; 58.8 N vertical and 47.3 N at 47.4° | g = 9.8 given | couple and string together |
+| O A-29 | O25 p814 | two 3D forces and a third at O forming a couple | force, couple, magnitudes | F3 = −5i − j + 3k, √35 N; M = −13i + 4j − 2k, √189 N m | – | 4 marks |
 
 ## FS. Systems of forces in a plane: resultant, line of action, reduction
 
@@ -181,6 +238,11 @@ Resultant and position of its line of action. (J)
 | H E10.3 | H10 p225 | like and unlike parallel forces P, Q at a and a + b from O | single equivalent force and its line | (i) P + Q at (Pa + Q(a+b))/(P+Q); (ii) P − Q at (Pa − Q(a+b))/(P−Q) | P ≠ Q in (ii) | general resultant |
 | H 10.1-9 | H10 p229 | resultant of X at P and 4 N at Q lies 2 m from P, 4 m from Q | X and resultant Y | X = 8, Y = 12 | parallel forces | inverse (figure mislabels Y) |
 | H 10.1-10 | H10 p229 | four parallel forces on a bar | resultant size, direction, line | 2 N downward, 7.5 m from A (beyond B) | – | line of action off the bar |
+| O 25.5B-7 | O25 p805 | light 3, 4, 5 cm triangle with 15, 20, 25 N along its sides | force and couple needed at A | no force; 0.6 N m couple | light lamina | forces proportional to sides give a pure couple |
+| O 25.5B-22 | O25 p806 | three forces at points on a light rectangle | show equivalent to a force on a given line; to a force at O and a couple | 13 N on 12y − 5x = 31; 13 N and 31 N m clockwise | light lamina | reduction both ways |
+| O 25.5B-25(a) | O25 p807 | three forces with parameter n at three points | show total moment about O is independent of n | M = 8i + j | light object | parameter cancels |
+| O 25.5B-29 | O25 p807 | three plane forces equivalent to force at O plus 96 N m couple | two values of n; Z in each | n = 6, Z = 14i; n = −42, Z = 14i − 48j | – | two senses of the couple |
+| O R-12 | O25 p809 | forces 6, 10, 8 N round an equilateral lamina | line of action of the resultant; force at O and couple | x + √3 y = 25; couple 25√3 = 43.3 N m anticlockwise | light lamina | line of action |
 
 ## PL. Centre of mass of particles on a line
 
@@ -205,6 +267,9 @@ Masses at positions on a line or light rod. (J)
 | H 11.1-1(viii) | H11 p249 | 8 kg at 0.6 m left, 4 kg at O, 3 kg at 1.3, 1.6, 2.0 m right | centre of mass | 33/70 = 0.47 m right of O | signed positions | five masses |
 | H 11.1-4 | H11 p249 | Earth 5.98e24 kg, Moon 7.38e22 kg, separation 3.84e5 km | centre of mass from Earth's centre | about 4.68e3 km | bodies as points | standard-form data |
 | H 11.1-10 | H11 p250 | masses m1 and m2 at the ends of a light rod length l | show centre of mass divides the rod; distance from m1 | m2 l/(m1 + m2) | light rod | algebraic proof |
+| O 25.2A-1(a–c) | O25 p785 | three or four masses on one axis | coordinates of the centre of mass | (a) (6.6, 0); (b) (4.1, 0); (c) (0, 3.9) | particles | x-axis and y-axis versions |
+| O 25.2A-3 | O25 p785 | 2 kg and 3 kg on the x-axis; 4 kg to be placed | position of the 4 kg so the centre is at (4, 0) | (4.5, 0) | particles | unknown position |
+| O A-1(a) | O25 p811 | 1, 2, 3, 4 kg on a light rod | distance of G from A | 0.9 m | light rod | 3 marks |
 
 ## PP. Centre of mass of particles in a plane or in space
 
@@ -227,6 +292,18 @@ Masses at coordinates. (J)
 | H 11.2-3(ii) | H11 p258 | letter A of 12 bulbs | centre of mass | (30, 65) cm | light frame | symmetry in x |
 | H 11.2-3(iii) | H11 p258 | letter S of 11 bulbs | centre of mass | (30, 60) cm | light frame | rotational symmetry |
 | H 11.2-4 | H11 p258 | fairground ride: 60 and 62 kg at 4 m, 65 and 75 kg at 6 m on light arms | radius of circle described by the centre of mass | 0.231 m | light arms | distance, not coordinates |
+| O E25.2-1 | O25 p785 | 3, 2, 4, 1 kg at four points | centre of mass | (5.7, 3.3) | particles | plane coordinates |
+| O 25.2A-1(d) | O25 p785 | 6, 12, 15 kg at three points with negative coordinates | centre of mass | (48/11, −29/11) | particles | negative coordinates |
+| O 25.2A-2 | O25 p785 | 7, 8, 5 kg with position vectors | position vector of centre of mass | 4.15i + 1.55j | particles | vector notation |
+| O 25.2A-4 | O25 p785 | 6, 4, 10 kg, the third at (a, b); centre given | a and b | a = 4, b = 2 | particles | unknown coordinates |
+| O 25.2A-5 | O25 p785 | 0.5, 1.5, 1, 2 kg, the last at ai + bj; centre given | a and b | a = 6, b = 7 | particles | unknown coordinates in vector form |
+| O 25.2A-6 | O25 p785 | four masses, centre at (0, −1); three positions given | position of the fourth (5 kg) | (−13.6, −8.4) | particles | reverse problem with negative answers |
+| O 25.2B-1 | O25 p787 | 2, 4, 6, 9 kg at the vertices of a light 5 m by 3 m rectangle | distances from AB and from AD | 2.14 m; 2.38 m | light framework | answer as distances from sides |
+| O 25.2B-2 | O25 p787 | masses at two vertices and the centre of a 10 by 5 rectangle | centre of mass | (130/17, 40/17) = (7.65, 2.35) | light | includes a central mass |
+| O 25.2B-5 | O25 p787 | 5, 4, 2, 3 kg at vertices of 4 m by 3 m rectangle; m on CD puts G at the centre | m and position of E | m = 4; 1 m from C (3 m from D) | light framework | same data as assessment Q10 |
+| O R-1 | O25 p809 | 2, 4, 6, 8 kg at vertices of 5 m by 3 m rectangle | distances from AB and AD | 2.1 m; 2.5 m | light framework | as 25.2B Q1 with one mass changed |
+| O A-10 | O25 p812 | 5, 4, 2, 3 kg at vertices, m on CD so G is the centre | m and E | m = 4; 1 m from C | light framework | repeats 25.2B Q5; 7 marks |
+| O A-13 | O25 p812 | 3, 5, m1, m2 kg at four points; G given | m1 and m2 | 1; 2 | particles | two unknown masses |
 
 ## ST. Standard shapes used directly (rod, rectangle, triangle, sector, arc, standard solids)
 
@@ -251,6 +328,14 @@ A single uniform body; quote its centre of mass. (J)
 | C 8B-9 | C8 p12–13 | arc CoM at 0.9r from centre | angle at centre, by numerical method, 2 d.p. | 1.57 rad (α = 0.787) | sin α = 0.9α | inverse; transcendental equation |
 | H 11.2-5(i) | H11 p258 | uniform triangle (1,1), (7,1), (1,4) | centre of mass | (3, 2) | uniform | centroid as mean of vertices |
 | H 11.5-7(i) | H11 p285 | triangle (0,0), (a,0), (0,b) | centre of mass | (a/3, b/3) | uniform | quote |
+| O E25.3-1 | O25 p789 | wire 2.1 m bent into an arc of radius 1.4 m | position of centre of mass | 1.27 m from the centre on the symmetry line | uniform wire | arc; angle from arc length |
+| O 25.3A-1 | O25 p789 | arcs: radius and length; radius and angle in degrees; semicircle by diameter | centre of mass of each | (a) 2.18 m; (b) 3.92 m; (c) 1.15 m from the centre | uniform wire | three ways of giving the angle |
+| O 25.3A-2 | O25 p789 | sectors: radius and angle; radius and area; area and angle | centre of mass of each | (a) 1.25 m; (b) 2.24 m; (c) 1.79 m | uniform | sector data given indirectly |
+| O 25.3A-3 | O25 p789 | semicircle of diameter 1.6 m; quadrant radius 1.4 m | centre of mass | 0.340 m from the diameter; 0.840 m from the centre on the bisector | uniform lamina | standard lamina results |
+| O 25.3A-4 | O25 p789 | triangle vertices (three cases) | coordinates of centre of mass | (7, 3); (3, 2); (6, 4) | uniform lamina | mean of vertices |
+| O 25.3A-5 | O25 p789 | isosceles triangle 13, 13, 10 cm; equilateral side 10 cm | position of centre of mass | 4 cm from BC on the axis; 2.89 cm from a side | uniform | triangle from side lengths |
+| O 25.3A-6 | O25 p789 | right triangle (0,0), (a,0), (0,b) with G at (5, 4) | a and b | a = 15, b = 12 | uniform | reverse |
+| O A-6 | O25 p811 | minor segment, radius 60 cm, chord 60 cm | distance of G from circle centre | 55.2 cm | uniform lamina | sector minus triangle, 8 marks |
 
 ## AD. Composite of particles with rods, laminas or solids
 
@@ -278,6 +363,7 @@ A body of known mass with particles attached. (J)
 | H 11.1-8 | H11 p250 | lamp: base 4 cm thick, rod 1.75 m and 0.25 kg standing on it; centre of mass to be no higher than 12 cm | least mass of base | 1.99 kg (1.9875) | rod stands on top of base (J); uniform parts | inequality |
 | H 11.1-9 | H11 p250 | uniform pole 5 m with 1 kg brackets at 0, 0.5, 1, 1.5, 2, 3, 4, 5 m; centre of mass 2.44 m from the first | mass of pole | 42 kg | brackets as point masses | unknown mass of the body itself |
 | H 11.2-2 | H11 p257 | square card 10 cm, 5 g, with 1, 2, 3, 4 g at A, B, C, D | centre of mass from axes AB and AD | 5 cm along AB, 19/3 = 6.33 cm along AD | uniform card | card as a mass at its centre |
+| O A-1(b) | O25 p811 | rod now uniform, mass m; G at 0.85 m | m | 5 | uniform rod | unknown rod mass |
 
 ## CL. Composite laminas built by adding shapes
 
@@ -305,6 +391,14 @@ Uniform parts (or parts of stated mass) combined. (J)
 | H 11.5-6(ii) | H11 p284 | 8-vertex lamina on a grid | centre of mass | (3, 8/3) | uniform; symmetry | area 8 |
 | H 11.5-6(iii) | H11 p284 | 12-vertex lamina on a grid | centre of mass | (2, 55/24) | uniform; symmetry | area 8 |
 | H 11.5-6(iv) | H11 p284 | 12-vertex lamina on a grid | centre of mass | (3, 21/8) | uniform; symmetry | area 8 |
+| O 25.2B-4 | O25 p787 | light lamina made of a square with two rectangles, point masses 8, 12, 12 kg at the part centres | show G lies on a given line; distances from two edges | on AD by symmetry; 4.625 cm from each | light lamina (J: masses given, not areas) | symmetry argument asked |
+| O 25.3B-1(a) | O25 p792 | L-shape from six vertices | coordinates of G | (5.3, 6.4) | uniform | coordinates |
+| O 25.3B-1(b) | O25 p792 | trapezium from four vertices | coordinates of G | (58/11, 42/11) | uniform | split into rectangle and triangle |
+| O 25.3B-1(c)(i) | O25 p792 | rectangle with a semicircle on one side | coordinates of G | (5, 5.12) | uniform | adds semicircle |
+| O 25.3B-2(a) | O25 p793 | rectangle 5 m by 2 m with a triangle 3 m on the end | G from O | (43/13, 1) | uniform | arrow shape |
+| O 25.3B-2(b) | O25 p793 | three rectangles forming a notched shape (figure) | G from O | (4.625, 3.375) | uniform | dimensions read from figure |
+| O 25.4B-8(a) | O25 p798 | semicircle radius r plus isosceles triangle height h with G at O | show h = r√2 | proof by equal moments | uniform | condition on G |
+| O A-7 | O25 p811 | polygon lamina with two triangles on a rectangle (figure) | coordinates of G | (1.54, 0.641) | uniform | 6 marks |
 
 ## RM. Laminas with parts removed
 
@@ -326,6 +420,16 @@ A hole or cut-out treated as negative mass. (J)
 | H 11.2-13 | H11 p260 | semicircle radius 4 with a radius-2 semicircle removed on the right and one added below on the left | centre of mass | (−1, 4/π) | uniform | add and remove curved parts |
 | H 11.5-8(iii) | H11 p285 | quarter disc with the region under the parabola removed | centre of mass to 3 d.p. | (0.447, 0.516) | uniform | removal of an integrated region |
 | H 11.5-10(iii) | H11 p286 | region A removed from region B (pendant) | centre of mass | (9/8, 0) | uniform | removal |
+| O E25.3-3 | O25 p791 | 6 m by 4 m rectangle with a 2 m by 1 m hole at the centre | distances of G from A | (2.91, 2.05) m | uniform | moment of whole = hole + remainder |
+| O 25.3B-1(c)(ii) | O25 p792 | rectangle with a circular hole | coordinates of G | (5, 3.27) with the hole alone; (5, 5.39) if the semicircle stays (J: wording open) | uniform | circle removed |
+| O 25.3B-5 | O25 p793 | disc radius 9 cm, hole radius 3 cm; G moved 0.5 cm | position of hole centre | 4 cm from the disc centre, opposite side to G | uniform | reverse |
+| O 25.3B-6(a) | O25 p793 | 5 m square with 2 m corner square removed | distance of G from that corner | 3.94 m | uniform | diagonal distance |
+| O 25.3B-6(b) | O25 p793 | semicircle diameter 24 cm with a circular hole diameter 6 cm at 4 cm | exact position of G | (128 − 4π)/(7π) = 5.25 cm from the straight edge | uniform | exact form |
+| O 25.3B-7 | O25 p793 | 10 cm by 5 cm rectangle, semicircle diameter 6 cm removed from base (prism) | height of G above AB | 2.98 cm | uniform prism | cross-section |
+| O 25.5B-5(a) | O25 p804 | L-shaped lamina: square side 4 with a corner square side 2 removed (printed units mixed) | distances of G from two sides | 5/3 from AB and AF | uniform | see defects (cm and m) |
+| O R-3 | O25 p809 | disc radius 12 cm with a triangular hole between the centre and two half-radii at 120° | position of G | 0.0714 cm from O, away from the hole | uniform | triangle removed from circle |
+| O A-5 | O25 p811 | 36 cm by 28 cm rectangle with a semicircular arch radius 10 cm (prism) | height of G above base | 15.8 cm | uniform prism | 5 marks |
+| O A-23(b,c) | O25 p813 | hole radius r | FG for r = 0.2; r for FG = 1 m | 0.802 m; 0.391 m | uniform | reverse with radius |
 
 ## WF. Wires and rod frameworks
 
@@ -337,6 +441,13 @@ Mass proportional to length. (J)
 | C WE8.15 | C8 p17 | semicircular arc plus diameter | distance from diameter | 1.17 cm | mass ∝ length | arc formula in a frame |
 | C 8C-6 | C8 p22 | wire as three sides of rectangle | distance from AD | 6.43 cm | uniform | routine |
 | C 8C-7 | C8 p22 | triangular framework of rods 5, 12, 13 | distance from AB and AC | 1.5 cm; 5 cm | equal density per length | frame differs from triangular lamina |
+| O 25.2B-6 | O25 p787 | square framework side 2 m, four rods with different line densities | distances of G from two sides | 1.03 m from OY; 1.11 m from OX | rods | non-equal densities |
+| O 25.2B-7 | O25 p787 | wire right-angled triangle 24, 10, 26 cm at 10 g per cm | distances of G from the legs | 10 cm from OY; 3 cm from OX | uniform wire | line density |
+| O 25.2B-8 | O25 p787 | rectangle made of two bent uniform rods, one twice as heavy | distance of G from O | (0.68, 0.32); 0.752 m | uniform rods | two rods of different density |
+| O 25.3B-3(a) | O25 p793 | 3 m wire bent into a triangle 0.5, 1.2, 1.3 m | distances from AB and AC | 0.5 m from AB; 0.15 m from AC | uniform wire | side lengths weight the midpoints |
+| O 25.3B-3(b) | O25 p793 | same wire as the perimeter of a sector of radius 1 m | distance from circle centre | 0.612 m | uniform wire | two radii and an arc |
+| O A-2 | O25 p811 | triangle of three rods with stated masses, sides 3, 4, 5 m | distances from AB and AC | 0.9 m; 1.6 m | uniform rods | masses not proportional to lengths |
+| O A-15(a) | O25 p812 | 3 m rod bent into a 1.2, 0.5, 1.3 m triangle | coordinates of G | (0.5, 0.15) | uniform | same data as 25.3B Q3(a) |
 
 ## WO. Mixed wire and lamina composites
 
@@ -345,6 +456,7 @@ Different formulae for different parts. (J)
 | Item | Where | Given | Asked | Answer | Conditions | What differs |
 |---|---|---|---|---|---|---|
 | C WIO8.1 | C8 p19–20 | sector lamina (200 g) with arc of wire (300 g) on rim, angle π/3 | choose the correct equation from four | Solution 4 | α = π/6; lamina and arc formulae differ | multiple choice, find the errors |
+| O A-21 | O25 p813 | 60° sector lamina with a rod along its arc; lamina twice the rod's mass | show G is 14/π cm from O | proof | uniform | sector and arc results together |
 
 ## 3D. Composite solids and shells
 
@@ -363,6 +475,10 @@ Volumes or surface areas (or given masses) weight the parts. (J)
 | H 11.4-9(i–ii) | H11 p278 | closed thin container: disc base, cylinder radius 3 height 18, cone height 4 | table; height of centre of mass | ȳ = 9.56 cm (631/66) | thin uniform material; areas weight parts | shell composite |
 | H 11.4-12(iii) | H11 p279 | glass bowl as solid depth 9 cm minus one of depth 8.8 cm | show centre of mass 4.45 cm below rim | 4.45 cm | needs the same k (volumes as h²); the word 'similar' would give 3.96 | removed solid |
 | H 11.4-12(iv) | H11 p279 | base radius 3, stem 8 cm, bowl depth 9, masses 1 : 1 : 2 | distance of centre of mass from base | 7.28 cm | base of negligible thickness | given masses |
+| O E25.3-4 | O25 p792 | hemispherical shell and conical shell, radius 5, height 12 cm | distance of G from the common face centre | 1.2 cm inside the cone (1.17) | shells, same material | two choices of origin; negative distance |
+| O 25.3B-4 | O25 p793 | example 4 toy made solid | new position of G | 0.784 cm from the face, in the cone | uniform solids | solid instead of shell |
+| O 25.3B-10 | O25 p793 | cone height 6a, radius 2a, top removed to leave radius a | distance of frustum G from base centre | 33a/28 | solid | removal of a similar cone |
+| O 25.5B-19(a) | O25 p806 | solid hemisphere and solid cone joined | show x = (h² − 3r²)/(8r + 4h) | proof | same density | show-that |
 
 ## VR. Volumes of revolution (prerequisite; no centre of mass asked)
 
@@ -424,6 +540,13 @@ Region under a curve or between curves. (J)
 | H 11.5-11 | H11 p286 | area between y = x^(3/2) and y = 2x | centre of mass | (40/21, 10/3) | uniform | two boundaries |
 | H 11.5-12 | H11 p286 | region between y = 4 − x², y = x² and the y-axis | centre of mass | (3√2/8, 2) | x ≥ 0 side taken (J) | two curves; midpoint of strip |
 | H 11.5-13 | H11 p286 | region under y = 4 − x² above y = ±2x − x² | centre of mass | (0, 2) | uniform; symmetry | three boundaries |
+| O E25.4-1 | O25 p795 | region under y = 12/x, 2 ≤ x ≤ 6 | G of lamina | (3.64, 1.82) | uniform; x-axis boundary | two moment integrals |
+| O 25.4A-1 | O25 p796 | four curves with x-axis boundary | G of each lamina | (a) (2/ln 3, 3/ln 3); (b) (1.5, 1.2); (c) (9/16, 7/10); (d) (1/2, 1/10) | uniform | x-axis boundary |
+| O 25.4A-2 | O25 p796 | y² = x with x = 4; y = 9 − x² above axis; y² = x³ with x = 4 | G of each lamina | (a) (12/5, 0); (b) (0, 18/5); (c) (20/7, 0) | uniform | region symmetric about an axis; strips of length 2y |
+| O 25.4A-4 | O25 p796 | semicircle x² + y² = 4 (then r²), x ≥ 0 | G of lamina | (8/(3π), 0); (4r/(3π), 0) | uniform | circle equation |
+| O A-4(a) | O25 p811 | y = √x, 1 ≤ x ≤ 4 | G of lamina | (93/35, 45/56) | uniform | 8 marks |
+| O A-16(a) | O25 p812 | region under y = eˣ, 0 to 2 | exact G of lamina | ((e² + 1)/(e² − 1), (e² + 1)/4) | uniform | exponential |
+| O A-26(a) | O25 p814 | quarter ellipse | coordinates of G | (4a/(3π), 4b/(3π)) | uniform | parametric or substitution |
 
 ## IR. Integration: uniform solids of revolution
 
@@ -460,6 +583,17 @@ Region rotated about an axis. (J)
 | H 11.4-8(i–ii) | H11 p277 | line (0,2) to (4,1) about x-axis (frustum) | describe; volume; show x̄ | 28π/3; 11/7 | uniform | frustum |
 | H 11.4-10(i–ii) | H11 p278 | region under y = (4 − x)√x rotated about x-axis | volume; centre of mass | 64π/3; x̄ = 1.6 | uniform; cm | [MEI] |
 | H 11.4-12(i–ii) | H11 p279 | y = kx² up to y = h about y-axis | volume; show ȳ = 2h/3; distance below top | πh²/(2k); h/3 | uniform | general parabola |
+| O E25.4-2 | O25 p796 | same region rotated about the x-axis | exact G | (3 ln 3, 0) | uniform solid | y² integrals |
+| O 25.4A-3 | O25 p796 | four regions rotated about the x-axis | G of each solid | (a) x = 3; (b) x = 1.5 ln 3; (c) x = 5/3; (d) x = 8/3 | uniform | solids |
+| O 25.4A-5 | O25 p797 | semicircle rotated 180° about the x-axis to a hemisphere | coordinates of G | x = 3/8; 3r/8 | uniform solid | half-turn gives the whole hemisphere |
+| O 25.4A-6 | O25 p797 | y = mx, 0 ≤ x ≤ h, rotated | G of the cone | 3h/4 from the vertex | uniform solid | general cone |
+| O 25.5B-11(a) | O25 p805 | y = x²/2 and y = √x, 0 to 2, rotated | exact G | x = 5/3; x = 4/3 | uniform | integration |
+| O 25.5B-12(a) | O25 p805 | y = 12/x, 4 to 6, rotated | exact G | x = 12 ln 1.5 = 4.87 | uniform | integration |
+| O R-6(a) | O25 p809 | piecewise curve y = x² then y = 1, rotated | G of the solid | x = 125/66 = 1.89 | uniform | two pieces |
+| O A-4(b) | O25 p811 | same region rotated | G of solid | (14/5, 0) | uniform | 5 marks |
+| O A-12 | O25 p812 | triangle rotated to a cone | show by integration G is at 0.75h | proof | uniform | 6 marks |
+| O A-16(b) | O25 p812 | same region rotated | exact G of solid | x = (3e⁴ + 1)/(2(e⁴ − 1)) | uniform | exponential |
+| O A-26(b) | O25 p814 | that region rotated | G of solid | (3a/8, 0) | uniform | half ellipsoid |
 
 ## NU. Non-uniform bodies (variable or different densities)
 
@@ -469,6 +603,11 @@ Density given as a function or differs between parts. (J)
 |---|---|---|---|---|---|---|
 | H 11.2-12 | H11 p260 | hemisphere radius R joined to cone radius R height H; hemisphere twice as dense | show distance from common face | (H² − 6R²)/(4(H + 4R)) towards the cone | uniform parts | density ratio; algebraic |
 | H 11.4-11(i) | H11 p279 | cone length 10 density ρ on hemisphere radius 4 density 8; centre of mass 11 from tip | ρ | 32/35 | uniform parts | inverse density |
+| O E25.3-2 | O25 p790–791 | rectangle, semicircle and triangle; then rectangle twice as dense | G for both | (3.49, 2.51); (3.33, 2.17) | uniform parts | density change |
+| O 25.3B-8 | O25 p793 | square 6 cm plus triangle height 4.5 cm of twice the thickness | distance of G from PQ | 4.93 cm | uniform parts | thickness as density |
+| O 25.3B-9 | O25 p793 | solid cone and cylinder, radius 5, height 9 cm; cylinder twice as dense | distance of G from the vertex | 12.5 cm | solids | density ratio |
+| O A-11 | O25 p812 | handle and blade rectangles of different densities | m so G is on a given edge; distance from base | 4.5; 0.1125 m | area densities | unknown density |
+| O A-20(a) | O25 p813 | cone density 1 joined to hemisphere density ρ | G in terms of ρ | (0.03 − 0.0324ρ)/(0.12 + 0.144ρ) m from O towards the cone | solids | density parameter |
 
 ## SU. Freely suspended bodies: angle of hang
 
@@ -501,6 +640,22 @@ The centre of mass is vertically below the point of suspension. (J)
 | H E11.14(ii) | H11 p272–273 | light handle 18 cm from a rim point, along a diameter; hung from its end | angle of handle to vertical | 9.65° (about 10°), with OB = 28 cm | handle light; rim point taken at outer radius (not stated) | light part changes nothing but the pivot |
 | H 11.5-9(i–iii) | H11 p286 | letter P: 1 × 6 rectangle with half ring radii 2 and 1 | areas and centres; centre of mass; angle of AO when hung from A | (1.156, 3.440); 24.3° | uniform; [MEI] | semicircles |
 | H 11.5-10(iv) | H11 p286 | pendant hung from (0,1) | angle of OY to vertical | 48.4° | freely suspended | follows part iii |
+| O E25.2-2 | O25 p786–787 | light rectangle 3 m by 2 m, masses at two vertices and two midpoints, hung from O | centre of mass; angle of one side with the vertical | G (1.73, 1.31); 37.1° | light framework; freely suspended | particles, then suspension |
+| O 25.2B-3 | O25 p787 | square side 2.4 m, masses at corners and centre; hung from A | distances from AD and AB; angle of AB with vertical | 1.2 m; 1.44 m; 50.2° | light | symmetry gives one coordinate |
+| O E25.4-3 | O25 p797–798 | semicircular lamina diameter 2a hung from P | angle of PQ with the vertical | 23.0° | freely suspended | standard sector result |
+| O 25.4B-1 | O25 p798 | solid hemisphere, solid cone, hemispherical shell, conical shell hung from the rim | angle of the radius OP with the vertical | (a) 20.6°; (b) 33.7°; (c) 26.6°; (d) 41.6° | freely suspended | solid against shell |
+| O 25.4B-2 | O25 p798 | isosceles triangle 13, 13, 10 cm hung from L | angle of LM with the vertical | 38.7° | freely suspended | triangle |
+| O 25.4B-3 | O25 p798 | quarter-circle sector hung from P | angle of OP with the vertical | 36.4° | freely suspended | sector |
+| O 25.4B-4 | O25 p798 | solid cylinder joined to solid cone, same r, h; hung from the far rim | angle between string and axis | arctan(16r/(11h)) | same material | algebraic |
+| O 25.4B-5 | O25 p798 | semicircle plus equilateral triangle on its diameter | (a) exact distance of G from O; (b) angle of OP with vertical when hung from P | (a) 2a/(3(2√3 + π)); (b) 5.76° | uniform lamina | exact form |
+| O 25.4B-7 | O25 p798 | two semicircular laminas of masses m and 2m forming a circle | OG; show hang angle is arctan(4/(9π)) | OG = 4r/(9π) | uniform halves | different masses; show-that |
+| O 25.4B-8(b) | O25 p798 | same design, 2r = h = 15 cm, hole radius 5 cm centred on AB 5 cm from O; hung from the apex | angle of AZ with the vertical | 12.4° formally (hole on side OB); the printed hole does not fit inside the shape (see defects) | as printed | composite with hole, then suspension |
+| O R-2 | O25 p809 | rectangle 12 by 8 cm with a quarter-rectangle removed; hung from A | G; angle of AB with vertical | (5, 10/3) from A; 33.7° | uniform | removal then suspension |
+| O R-4 | O25 p809 | region between y² = x and x = 4, hung from (4, 2) | angle between thread and x-axis | 51.3° | uniform | integration then suspension |
+| O A-3 | O25 p811 | 2, 4, 6, 9 kg at vertices of a rectangle, hung from A (printed units mixed) | angle of AB with vertical | 42.0° if AB = 5 m; 89.4° as printed | light framework | 6 marks; see defects |
+| O A-9 | O25 p812 | semicircular wire hung from one end | angle of diameter with vertical | 32.5° | uniform wire | arc result |
+| O A-14 | O25 p812 | 60 by 30 cm rectangle with triangle BCE removed, hung from E | angle of AD with vertical | 21.8° | uniform | removal then suspension |
+| O A-15(b) | O25 p812 | that framework hung from B | angle of AB with vertical | 12.1° | freely suspended | suspension added |
 
 ## SF. Suspended or pivoted bodies held by an added mass or force
 
@@ -514,6 +669,9 @@ Moments about the point of suspension or pivot. (J)
 | C MP8-7 | C8 p51–52 | right triangle lamina hinged at P, side PR horizontal, string at R at 50° | tension | 21.3 N | moments about hinge | hinge + string |
 | C MP8-8 | C8 p52 | semicircular wire pivoted at A, AB vertical, horizontal force at B | X | 1.25 N | moments about pivot; wire CoM 2r/π | pivot + force on wire |
 | H 11.4-10(iii) | H11 p278 | solid hung with axis horizontal by strings at x = 0.5 (45°) and x = 2 | angle of second string | 74.6° | three forces concurrent | equilibrium after integration |
+| O 25.4B-6 | O25 p798 | 2 kg board 1 m by 0.5 m with three particle boxes; hung from midpoint of top edge | G; angle of BC with horizontal | (0.45, 0.35); 18.4° (board weight included, J) | particles on a lamina | board mass as well as boxes |
+| O A-22 | O25 p813 | sign: square plus triangle 6 kg, hinged, horizontal string | tension; hinge force | 71.9 N; 92.9 N at 39.3° above horizontal | uniform lamina | G of lamina then moments |
+| O A-28 | O25 p814 | 1 m, 1 kg rod bent into three sides; particle at D; hung from A with C below | m | 0.7 | uniform rod | mass chosen to set the hang |
 
 ## TI. Toppling on an inclined plane (no sliding)
 
@@ -536,6 +694,16 @@ Vertical through the centre of mass meets the edge of the base. (J)
 | H E11.15 | H11 p274 | hollow cone 45 cm on a disc radius 20, height 5 cm, disc twice the cone's mass | centre of mass; steepest slope without toppling | 25/3 cm; 67.4° | no sliding assumed, not stated | shell plus solid cylinder |
 | H 11.4-9(iii–iv) | H11 p278 | container on a tipping boat deck, not slipping; then filled to top of cylinder | toppling angle; effect of liquid | 17.4°; less likely (centre of mass falls) | no slipping | comment part |
 | H 11.4-12(v) | H11 p279 | glass on a tilting tray, no sliding | greatest angle | 22.4° | no sliding | follows part iv |
+| O 25.5B-1 | O25 p804 | rectangle 5 cm base, 10 cm high on a rough plane | angle at which it topples | 26.6° | does not slide | rectangle |
+| O 25.5B-2 | O25 p804 | isosceles triangle 12, 12, 6 cm standing on its short side | greatest angle without toppling | 37.8° | does not slide | triangle |
+| O 25.5B-5(b) | O25 p805 | that lamina on a slope in two orientations (figures) | greatest slope angle for each | 45°; 54.5° | does not slide | which corner is downhill changes the answer |
+| O 25.5B-11(b) | O25 p805 | each solid on its flat face on a slope | exact angle of toppling | arctan 6; arctan(3√2/2) | does not slide | distance measured from the flat face |
+| O 25.5B-12(b) | O25 p805 | that solid on its smaller face | angle at which it topples | 60.4° | does not slide | smaller end down |
+| O R-5 | O25 p809 | solid hemisphere radius 24 cm, flat face on a slope | greatest angle without toppling | 69.4° | does not slide | solid hemisphere |
+| O R-6(b) | O25 p809 | that solid on its flat face | greatest angle without toppling | 42.1° | does not slide | composite from integration |
+| O R-7 | O25 p809 | frustum (half the cone removed by height) lying on its curved face | prove it does not topple if cos θ ≥ √(28/45) | proof: G at 45h/56 from the vertex | horizontal plane | slant surface contact |
+| O A-25 | O25 p814 | rectangle 50 by 30 cm with a corner triangle removed (prism) | least base length x to stand | 25(√3 − 1) = 18.3 cm | horizontal surface | toppling on level ground |
+| O A-27 | O25 p814 | trapezium prism, 4 cm face on the slope (figure), height 6, top 10 cm | angle of toppling | 30.3° | does not slip | narrow face down |
 
 ## TS. Sliding or toppling on an inclined plane
 
@@ -550,6 +718,8 @@ Compare the friction condition with the toppling condition. (J)
 | H 10.3-6(i–iii) | H10 p242 | 10 × 20 × 50 cm cuboid on a slope | which face for least/most likely to topple; effect on sliding; μ ranges for any orientation | 50 cm along slope with 10 cm height; 10 cm along slope with 50 cm height; sliding unaffected; μ < 0.2 slides, μ > 5 topples | edge parallel to line of slope | orientation as variable |
 | H E11.16 | H11 p275 | solid cone height h radius r on a tilting rough plane, topples before sliding | possible values of μ | μ > 4r/h (book writes ≥) | angle slowly increased | algebraic condition |
 | H 11.4-8(iii–iv) | H11 p277 | frustum placed on a rough slope on either end; μ = 0.6 | limiting angle without sliding for each end; comment on no-sliding assumption | large end 51.8°, small end 22.4°; large end slides first at 31.0°, small end topples first | wording says minimum where maximum is meant | compare with friction |
+| O 25.5B-3 | O25 p804 | right-angled triangle, 6 cm side on the slope, 12 cm side upright at the lower end | angle to topple; least μ not to slide then | 26.6°; μ = 0.5 | rough | adds friction condition |
+| O 25.5B-4 | O25 p804 | cone, solid then hollow, on a rough slope | greatest angle before toppling; least μ for the hollow cone to topple first | tan θ = 4r/h; 3r/h; μ ≥ 3r/h | rough | solid against shell |
 
 ## TF. Sliding or toppling under an applied force
 
@@ -601,3 +771,11 @@ Words or a proof asked rather than a number. (J)
 | H 11.4-11(ii) | H11 p279 | same solid on a horizontal plane, on the hemisphere or on the cone's side | whether it tips | neither: rights itself on the hemisphere; rests on the cone side (foot 10.2 along a slant of 10.8) | initial placing as described | discussion of stability |
 | H Act11.1 | H11 p279 | semicircular protractor hung from a corner | find centre of mass; ratio on axis of symmetry | about 0.42 : 0.58 of the radius | uniform | practical |
 | H 11.5-7(ii–iii) | H11 p285 | triangle PQR cut into strips parallel to QR; foot D of perpendicular | explain why G is on the median; show PG : GP' = 2 : 1 | each strip's midpoint lies on the median; combine the two right triangles | uniform | proof |
+| O 25.3A-7 | O25 p789 | parallelogram lamina | prove G is where the two midlines cross | by symmetry of strips, or two triangles | uniform | proof |
+| O 25.3B-11 | O25 p793 | isosceles trapezium, parallel sides a and b | prove distance from AB is h(a + 2b)/(3(a + b)); why it holds for any trapezium | proof; horizontal shearing leaves each strip's height and mass | uniform | general result |
+| O 25.5-intro | O25 p799 | coplanar forces and couples | conditions for equilibrium | forces sum to zero in two directions; total moment zero | coplanar | statement, no question |
+| O 25.5B-19(b) | O25 p806 | toy on its hemisphere, tilted | explain what happens for G in hemisphere, in cone, at O | returns upright; tips further; stays | rough level surface | stability |
+| O Expl-1 | O25 p810 | drawbridge model (figure) | investigate tension as the bridge is raised and as a load crosses | open task | modelling | investigation |
+| O A-20(b) | O25 p813 | solid rests at any tilt on the hemisphere | ρ | 25/27 | neutral equilibrium | G at O |
+| O A-23(a) | O25 p813 | rectangle plus triangle with a circular hole on the axis | explain why G is on CF | symmetry | uniform | 1 mark |
+| O A-23(d) | O25 p813 | same | why FG cannot be 1.1 m | would need r = 0.431 m, but r cannot exceed 0.4 m | uniform | limit from geometry |

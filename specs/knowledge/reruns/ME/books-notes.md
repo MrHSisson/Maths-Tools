@@ -352,3 +352,109 @@ Masses on a light rod with signed distances; point masses on axes; shapes on squ
 ### 4.8 Coverage and exercise counts
 
 All 44 pages viewed (22 + 22). Examples 11.1–11.18 (18), Activity 11.1 (1), three discussion points. Exercises 11.1 10, 11.2 13, 11.3 10, 11.4 12, 11.5 13: **58 numbered questions**, each with at least one row. Exercise 11.3 and Examples 11.10–11.11 ask only for volumes (rows under VR). No answers section supplied.
+
+## 5. Oxford chapter 25, "Centres of mass and stability" (O25; print pp 779–814)
+
+`O25.pdf` has 34 pages: print pp 779–799, then 802–814. **Print pp 800–801 are missing** (between PDF pages 21 and 22). Locators are print pages.
+
+### 5.1 Where it starts and its sequence
+
+It starts from moments as already met in Mathematics (the chapter opener, p779, points back to the moments chapter there) and adds couples before any centre of mass.
+
+| Pages | Section | Examples | Exercises |
+|---|---|---|---|
+| 779 | Chapter opener: aims, prior knowledge, careers | – | – |
+| 780–783 | 25.1 Moments and couples | 1–4 | 25.1A Q1–6; 25.1B Q1–6 |
+| 784–787 | 25.2 Centre of mass for point masses and laminas | 1–2 | 25.2A Q1–6; 25.2B Q1–8 |
+| 788–793 | 25.3 Centres of mass for laminas and solids: standard results, composites, removal | 1–4 | 25.3A Q1–7; 25.3B Q1–11 |
+| 794–798 | 25.4 Further topics: integration for laminas and solids of revolution, suspension | 1–3 | 25.4A Q1–6; 25.4B Q1–8 |
+| 799–807 | 25.5 Equilibrium: coplanar systems, ladders, hinges, the vector product | 1, 3, 4, 5 seen (2 is on the missing pages) | 25.5A not seen; 25.5B Q1–30 (pp 804–807) |
+| 808–809 | Chapter summary, skills checklist, review | – | Review Q1–13 |
+| 810 | Exploration ("Going beyond the exams") | investigation | – |
+| 811–814 | Assessment with mark tariffs | – | Q1–29 |
+
+Toppling and sliding have no section of their own: they appear in 25.5B, the review, the assessment and the summary (p808). Suspension is taught at p787 (Example 2) and p797. So stability questions sit inside mixed sets.
+
+### 5.2 Vocabulary and notation
+
+Moment, torque, pivot, resultant moment, couple, cantilever, "clamped", "coplanar", framework, lamina, "light", "uniform", frustum, "freely suspended", "topple". "Breaking strain" is used for the greatest tension in a string (pp 811, 813). Positive anticlockwise, negative clockwise; units written N m or Nm. Centre of mass G(x̄, ȳ); total mass M; area or volume density ρ; semi-angle α of an arc or sector; **r** × **F** for the vector moment with **r** = **QP** (from the point Q about which moments are taken to the point P of application). The term "centre of gravity" was not seen.
+
+### 5.3 Formulae, definitions and key points
+
+| Page | Content | Condition as printed or needed |
+|---|---|---|
+| 780, 808 | Moment = F × d, d the perpendicular distance; anticlockwise positive; resultant is the signed sum | about a named point |
+| 780, 808 | Couple: two equal and opposite forces not in the same line; moment F × d about any point | – |
+| 782 | Angled force: components, or perpendicular distance; both give F l sin θ | θ between force and rod |
+| 784, 808 | M = Σ mᵢ; M x̄ = Σ mᵢxᵢ; M ȳ = Σ mᵢyᵢ | point masses |
+| 788 | Symmetry; triangle: medians, two thirds from the vertex; arc: r sin α / α; sector: 2r sin α / (3α) | uniform; α in radians, half the angle; "listed in your formula booklet" |
+| 790 | mass = area × area density; density may differ between parts | laminas |
+| 792 | Conical shell h/3 from the base, hemispherical shell r/2; formula booklet gives 3D results, usable without proof | shells; same axis |
+| 794, 808 | M = ρ∫y dx; M x̄ = ρ∫xy dx; M ȳ = ρ∫½y² dx | uniform; curve, x-axis, x = a, x = b; y ≥ 0 is needed but not stated (J) |
+| 795 | For a region symmetric about the x-axis the strip length is 2y and ȳ = 0 | symmetry |
+| 796, 808 | x̄ = ∫xy² dx / ∫y² dx; ȳ = 0 | uniform solid, rotation through 360° about the x-axis |
+| 797, 808 | Freely suspended: G vertically below the point of suspension (or the axis) | equilibrium |
+| 799, 808 | Coplanar equilibrium: components zero in two different directions and total moment of forces and couples zero; "equivalent conditions" such as one direction and moments about two points | the line joining the two points must not be perpendicular to the resolving direction; this is **not printed** (J) |
+| 803, 808 | Moment of F at P about Q is **r** × **F** | vectors |
+| 808 | No toppling on a plane if the line of action of the weight falls within the side in contact | the summary states no friction condition; sliding is separate |
+
+### 5.4 Printed warnings, strategies and method notes
+
+- Strategy boxes: draw a clear diagram and take account of direction (p782); summarise data in a table (p786, p790); take distances from the correct axes (p786); use symmetry and standard results (p790); work from first principles, or quote a formula if you can recall it accurately (p797).
+- Reaction at the pivot does not appear when moments are taken there, but it exists (p783).
+- Area density may vary across a shape (p790). Distances measured from a chosen origin can be negative (p792).
+- Choose resolving directions and the moment point to keep the algebra simple (p799); margin notes "avoid S and T in this equation" (p802).
+- Moment about a point is really about an axis through it perpendicular to the plane (p803).
+- No box headed as a common error was seen.
+
+Points a solver can trip on that the book does not flag (J):
+- 25.5B Q23 (p806, drum in a V): with μ = 0.5 > tan 20°, the drum leaves one plane before both contacts can slip. The greatest couple is 68.4 N m; assuming both contacts limiting gives 85.1 N m.
+- 25.5B Q16 (p806): "at an angle of 60° against a wall". Measured from the wall the answer is 0.524W; measured from the floor the ladder never slips.
+- 25.5B Q15 (p806): the geometry is fixed only if the rod is a tangent at B.
+- 25.5B Q5(b) (p805): the two pictured orientations put different corners downhill (45° and 54.5°).
+- 25.3B Q1(c) (p792): it is not clear whether (ii) keeps the semicircle of (i).
+- Review Q13 (p809): the sides of the rod on which the angled forces lie are not given.
+
+### 5.5 Level labels
+
+No AS, A-level or extension mark was seen. The exploration page is headed "Going beyond the exams" (p810). Each section splits into "Fluency and skills" (A exercises) and "Reasoning and problem-solving" (B exercises). Assessment questions carry mark tariffs.
+
+### 5.6 Representations and diagrams
+
+Force arrows on arms with right-angle marks; force resolved on a rod and the perpendicular to an extended line of action (p782); point-mass grids; data tables per part (mass, x, y); composite laminas with G₁, G₂ and dashed joins; thin-strip and thin-disc diagrams (pp 794–796); tension/weight and reaction/weight pairs for a hanging body (p797); ladder, roller, hinge and wall figures; a vector **r**, **F** figure with the perpendicular x (p803); L-shape drawn tilted on a slope in two orientations (p805); trapezium prism on a wedge (p814).
+
+### 5.7 Printed defects and oddities
+
+| Where | Printed | Should be | Effect |
+|---|---|---|---|
+| p790, Example 2 | lamina named OABCD; A is not marked on the figure | label A at the foot of the triangle's upright | naming only |
+| p785, 25.2A Q5 | masses "placed on coordinates axes" at points that are not on the axes | "in the coordinate plane" | none on the answer |
+| p798, 25.4B Q8(b) | hole of radius 5 cm centred on AB, 5 cm from O, in a pendant of half-width 7.5 cm | a hole that fits | the hole crosses the edge; the formal answer 12.4° describes no real object |
+| p802, Example 3 | cos 73.8° | 73.7° (2θ from unrounded θ) | rounding only |
+| p804, Example 5 | **M** = −27**i** + 17**j** + 24**k**, magnitude 39.9 N m | **M** = −27**i** − **j**, magnitude 27.0 N m (checked by script) | **wrong worked answer** |
+| p804, 25.5B Q5(a) | square removed of side 2 cm from a square with AB = 4 m | one unit throughout | as printed there is effectively no change to the square |
+| p811, Assessment Q3 | AB = 5 cm and BC = 3 m | AB = 5 m (J) | 42.0° becomes 89.4° as printed |
+| p813, Assessment Q23 | hole radius "r cm" with every length and the values of r used in metres | r m | unit clash |
+
+### 5.8 Coverage and exercise counts
+
+All 34 supplied pages viewed. Examples seen: 25.1 four, 25.2 two, 25.3 four, 25.4 three, 25.5 four (**17**), plus one exploration investigation. Exercise questions: 25.1A 6, 25.1B 6, 25.2A 6, 25.2B 8, 25.3A 7, 25.3B 11, 25.4A 6, 25.4B 8, 25.5B 30 (**88**), Review 13, Assessment 29: **130 numbered questions**, each with at least one row in cases.md. **Not read:** print pp 800–801 (end of Example 1, Example 2 if it is there, and any Exercise 25.5A), so no comparison of 25.5A with the other exercises is possible. No answers section supplied.
+
+## 6. Differences and conflicts between the books
+
+No two books were found to disagree on a standard centre of mass result they both print. The differences are in scope, order and conditions. All judgements here are mine (J).
+
+| Point | Cambridge (C8, C9) | Hodder (H10, H11) | Oxford (O25) |
+|---|---|---|---|
+| Order | centres of mass (ch 8) before further moments (ch 9) | moments (ch 10) before centres of mass (ch 11) | moments and couples, then centres of mass, then equilibrium |
+| Arc and sector results | given (KP 8.7, 8.8) and drilled | not found in ch 11; semicircular lamina only | given (p788) |
+| Source of standard results | "formula book" | table p256, shells p272 | "formula booklet" |
+| Lamina integrals | region bounded by y = f(x), x = 0, x = a, y = 0; checklist omits ȳ | strips in both directions (dx and dy) | x-axis boundary, a to b; symmetric regions with strips 2y |
+| Volumes of revolution | inside the centre of mass integrals | a full section of its own (11.3) before the centres | inside the centre of mass integrals |
+| Toppling | section on stability; "sufficient friction to prevent sliding" | ch 10 compares sliding and toppling under forces; ch 11 on slopes | no teaching section; summary statement only (p808), practice in mixed sets |
+| Vector moments r × F | ch 9, 2D and 3D | not in ch 10 | p803 and 25.5B, mainly 3D |
+| Couples | ch 9 section; rolling friction couple (WE 9.16) | brief (pp 220–221) | full treatment, including clamped cantilevers |
+
+Reprints and near-repeats (count once where the brief asks): C8 8E Q16 and C9 Mixed Q15 are word for word the same. Within Oxford, 25.2B Q5 and Assessment Q10 use the same data; 25.3B Q3(a) and Assessment Q15(a) are the same triangle with the two legs relabelled; Review Q1 is 25.2B Q1 with one mass changed.
+
+One solving difference to watch: the groove-cylinder couple model in C9 (WE 9.16, Mixed Q11) and Oxford 25.5B Q23 are the same situation. In each, when μ exceeds tan of the plane angle, the body leaves one plane before both contacts slip (section 2.7).
