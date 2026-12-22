@@ -14,7 +14,7 @@ export const NODE_R = 22;
 const FLOW_R = 16; // radius of the circled flow (two digits or fewer)
 /** the circle grows to hold three- and four-digit flows (a flow never exceeds its arc's maximum) */
 export const flowRadius = (maxDigits: number) => Math.max(FLOW_R, 4.8 * maxDigits + 4);
-export const PILL_H = 24; // height of the "min, max" pill
+export const PILL_H = 21; // height of the "min, max" pill
 const SIDE_OFF = 20; // how far beside the arc the circled flow and the potential arrows sit
 const ARROW_BACK = 9; // a potential arrow runs from (centre − ARROW_BACK) to (centre + ARROW_FWD) along its direction
 const ARROW_FWD = 12;
@@ -129,31 +129,33 @@ function arcGeometry(net: FlowNet, arc: FlowArc, lp: ArcLabelPos, mode: FlowMode
     return { a: { x: f.x + vx * NODE_R, y: f.y + vy * NODE_R }, b: { x: t2.x - vx * (NODE_R + 2), y: t2.y - vy * (NODE_R + 2) } };
   });
   const otherSegs: Shape[] = otherLines.map((l) => ({ k: "seg", a: l.a, b: l.b, w: 3 }));
-  const pillW = pillWidth(boundsText);
-  const pillAt = (t: number) => {
-    const c = at(t);
-    const shape: Shape = { k: "rect", x0: c.x - pillW / 2, y0: c.y - PILL_H / 2, x1: c.x + pillW / 2, y1: c.y + PILL_H / 2 };
-    return { c, shape, gap: Math.min(...[...nodeShapes, ...obstacles, ...otherSegs].map((n) => dist(shape, n))) };
+  const lineA = { a: { x: p.x + ux * NODE_R, y: p.y + uy * NODE_R }, b: { x: q.x - ux * (NODE_R + 2), y: q.y - uy * (NODE_R + 2) } };
+  /** how much nearer the point is to this arc than to the nearest other arc (a label must clearly belong to its own arc) */
+  const ownership = (pt: Pt) => Math.min(Infinity, ...otherLines.map((l) => pointSeg(pt, l.a, l.b))) - pointSeg(pt, lineA.a, lineA.b);
+  const OWN = 8, CLEARANCE = 3;
+  // Project the horizontal label box onto the arc normal. Prefer the side
+  // opposite the circled flow, but allow either side on crowded networks.
+  const pillW = 11 * (boundsText.length - (mode === "minmax" ? 1 : 0)) + 4;
+  const offset = (Math.abs(nx) * pillW + Math.abs(ny) * PILL_H) / 2 + 4;
+  const blockers = [...nodeShapes, ...obstacles, ...otherSegs];
+  const pillAt = (t: number, side: number) => {
+    const c = at(t, offset * side);
+    const shape = pillShape0({ c, w: pillW, h: PILL_H });
+    const gap = Math.min(ownership(c) - 5, ...blockers.map(n => dist(shape, n)));
+    return { c, shape, gap };
   };
-  // a wide "min, max" pill slides along its arc until it clears the vertices at both ends
-  let pillBest = pillAt(lp.label);
-  // with no potentials in this view there is room to spare: move to a clearer spot on the arc if one is clearly roomier
-  if (use.pill && !use.pot && pillBest.gap < CAP_ROOM) {
-    let alt = pillBest;
-    for (let t = 0.2; t <= 0.8001; t += 0.05) {
-      const cand = pillAt(t);
-      if (Math.min(cand.gap, CAP_ROOM) > Math.min(alt.gap, CAP_ROOM)) alt = cand;
-    }
-    if (Math.min(alt.gap, CAP_ROOM) > Math.min(pillBest.gap, CAP_ROOM) + ROOM_GAIN) pillBest = alt;
-  }
-  if (pillBest.gap < 3) {
-    for (let k = 1; k <= 40 && pillBest.gap < 3; k++)
-      for (const sgn of [1, -1]) {
-        const t = lp.label + sgn * k * 0.012;
-        if (t < 0.12 || t > 0.88) continue;
-        const cand = pillAt(t);
-        if (cand.gap > pillBest.gap) pillBest = cand;
+  const preferred = -lp.flow[1];
+  let pillBest = pillAt(lp.label, preferred);
+  if (use.pill && pillBest.gap < 3) {
+    for (let k = 0; k <= 32 && pillBest.gap < 3; k++) {
+      for (const t of k ? [lp.label + k * .02, lp.label - k * .02] : [lp.label]) {
+        if (t < .12 || t > .88) continue;
+        for (const side of [preferred, -preferred]) {
+          const cand = pillAt(t, side);
+          if (cand.gap > pillBest.gap) pillBest = cand;
+        }
       }
+    }
   }
   const flowR = flowRadius(hiDigits);
   const size = { inc: hiDigits, dec: hiDigits }; // the widest a potential can be is the bound itself
@@ -162,10 +164,6 @@ function arcGeometry(net: FlowNet, arc: FlowArc, lp: ArcLabelPos, mode: FlowMode
   const pillShape: Shape = pb.shape;
   // The two potential arrows sit beside the arc at lp.pot; slide them along the arc (towards whichever way clears) until
   // neither the arrows nor their numbers touch this arc's bounds pill or any vertex.
-  const lineA = { a: { x: p.x + ux * NODE_R, y: p.y + uy * NODE_R }, b: { x: q.x - ux * (NODE_R + 2), y: q.y - uy * (NODE_R + 2) } };
-  /** how much nearer the point is to this arc than to the nearest other arc (a label must clearly belong to its own arc) */
-  const ownership = (pt: Pt) => Math.min(Infinity, ...otherLines.map((l) => pointSeg(pt, l.a, l.b))) - pointSeg(pt, lineA.a, lineA.b);
-  const OWN = 8, CLEARANCE = 3;
   const shapesAt = (t: number) => {
     const inc = arrowAt(t, sideOff, 1), dec = arrowAt(t, -sideOff, -1);
     const sh: Shape[] = [
@@ -222,10 +220,12 @@ function arcGeometry(net: FlowNet, arc: FlowArc, lp: ArcLabelPos, mode: FlowMode
     for (const sgn of [1, -1]) {
       const t = lp.label + sgn * k * 0.04;
       if (t < 0.15 || t > 0.85) continue;
-      const cand = pillAt(t);
-      if (cand.gap < 3) continue;
-      const trial = layoutWith(cand);
-      if (trial.score > chosen.score) chosen = trial;
+      for (const side of [preferred, -preferred]) {
+        const cand = pillAt(t, side);
+        if (cand.gap < 3) continue;
+        const trial = layoutWith(cand);
+        if (trial.score > chosen.score) chosen = trial;
+      }
     }
   const { pill, best, flowBest } = chosen;
   return {
