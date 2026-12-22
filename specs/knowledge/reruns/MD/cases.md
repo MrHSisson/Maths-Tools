@@ -2,7 +2,7 @@
 
 Status: built by Claude (agent `md-books`, Sonnet 5.6) on 22 Dec 2026 from page images of the three textbook series. Self-checked only; **not an independent approval**. Book notes, statements, warnings, defects, coverage and counts: [books-notes.md](books-notes.md). Exam papers are not covered here.
 
-Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Hodder ch. 12.
+Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Hodder ch. 12, Oxford ch. 9.
 
 ## Reading it
 
@@ -19,6 +19,7 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | C4 BYS-1 | C4 p1 | 3 m/s; 3 s covers 1/12 of a circular track | track length | 108 m | constant speed | arc proportion |
 | C4 BYS-2 to 5 | C4 p1 | translation (2,3) to (−3,10); point (3,4) on circle radius 5; constant a = 3, u = 2, s0 = 3; 150° | vector; angle; v(t), s(t); radians | (−5, 7); 53.1°; v = 3t + 2, s = 1.5t² + 2t + 3; 5π/6 | — | readiness: vectors, trigonometry, calculus, radians |
 | C7 BYS-1 to 4 | C7 p1 | cyclist at 4 m/s meeting a 5° slope; r = 3, ω = 0.4; ball hit at 30°, 5 m/s from 1 m; 2 kg on a 30° slope about to slide (diagram) | distance; v; greatest height; normal reaction | 9.37 m; 1.2 m/s; 1.32 m; 17.0 N | all of ch. 7 is A | readiness: energy, v = rω, projectiles, resolving |
+| O9 opener | O p261 | medical centrifuges, theme parks, sport; orientation: needs equations of motion, leads to ch 24 | none | — | — | context |
 
 ## T1. Turning: angle, angular speed, linear speed, period and frequency
 
@@ -56,6 +57,16 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | H7 7.1-10(ii) | H p158 | same | ratio of speeds; why not the ratio of ω | 18 : 1; ω ratio 12 : 1, radii also differ | — | explanation |
 | H7 7.1-11(i, ii) | H p158–159 | chairoplane: 3 m arm, 2 m chain at 72.5° to vertical (diagram), one turn in 2.5 s | radius; speed | 3 + 2 sin 72.5° = 4.91 m; 12.3 m/s | — | radius includes the arm; data consistent with the angle |
 | H7 7.2-1(i, ii) | H p170 | cars at 18 m/s (r 24) and 15 m/s (r 20) round an island (plan diagram) | which has greater ω; is one overtaking | equal, 0.75 rad/s; neither | — | reasons asked |
+| O9 Eg9.1-1(a–c) | O p263 | grit on a bike wheel, 200 rpm, tyre diameter 60 cm (diagram) | ω; v; acceleration | 20.9 rad/s; 6.3 m/s; 130 m/s² | radius in metres | rpm → ω → v → a |
+| O9 9.1A-1(a–d) | O p263 | table: record 33 rpm, roundabout 9 rpm, turbine 10 rad/s, engine 260 rad/s | fill rpm, rad/min, rad/s | 207, 3.46; 56.5, 0.942; 95.5 rpm, 600; 2483 rpm, 15 600 | — | unit conversion both ways |
+| O9 9.1A-2 | O p263 | London Eye d = 120 m, 27 min | ω; speed | 3.88×10⁻³ rad/s; 0.233 m/s | — | |
+| O9 9.1A-3 | O p263 | Big Ben hands 2.7 m and 4.2 m | ω and tip speed of each | hour (2.7, assumed) 1.45×10⁻⁴, 3.93×10⁻⁴ m/s; minute 1.75×10⁻³, 7.33×10⁻³ m/s | which length is which hand not stated | periods known |
+| O9 9.1A-4 | O p263 | Earth radius 6371 km | ω; equator speed km/h | 7.27×10⁻⁵ rad/s; 1668 km/h | 24 h day | |
+| O9 Rev-1 | O p270 | washing machine 800 and 1200 rpm | rad/s | 83.8; 126 | — | |
+| O9 Rev-2 | O p270 | satellite 20 orbits a day | ω | 1.45×10⁻³ rad/s | — | |
+| O9 Rev-3 | O p270 | model train r 0.8, 0.6 m/s | ω; acceleration | 0.75 rad/s; 0.45 m/s² | — | |
+| O9 Rev-4 | O p270 | car 36 km/h, bend r 300 turning 60° | ω; time | 0.0333 rad/s; 31.4 s | — | angle in degrees |
+| O9 Rev-5 | O p270 | 10 pods of 600 kg on 5 m wheel, 12 rpm | total KE | 118 kJ | empty pods | |
 
 ## T2. Radial acceleration and the force to the centre (one horizontal force or a force not analysed)
 
@@ -82,6 +93,33 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | H7 7.2-8(i) | H p172 | 30 g on 20 cm string at 2000 rpm | tension | 263 N | string horizontal | |
 | H7 7.2-8(iii) | H p172 | T = 80 N | speed | 23.1 m/s | — | |
 | H7 7.2-9(i, ii) | H p172 | Earth orbit r = 1.44×10¹¹ m (given), gravitation law | acceleration; mass of Sun | 5.71×10⁻³ m/s²; 1.78×10³⁰ kg | 1-year period recalled | |
+| O9 9.1A-5 | O p263 | mass on 1.5 m string on smooth horizontal plane, 6 m/s | ω; acceleration to P | 4 rad/s; 24 m/s² | string taut | |
+| O9 9.1A-6 | O p263 | carousel 10 rpm, child 3 m out | speed; acceleration | π = 3.14 m/s; 3.29 m/s² | — | |
+| O9 9.1A-7 | O p264 | crankshaft radius 3 cm, 2000 rpm | speed; acceleration | 6.28 m/s; 1316 m/s² | — | |
+| O9 9.1A-8 | O p264 | spin dryer 1200 rpm, drum d = 48 cm | speed and acceleration of a sock | 30.2 m/s; 3790 m/s² | — | |
+| O9 Eg9.1-2 | O p264–265 | 3 kg on 2 m string on smooth table; breaks above 530 N | greatest ω in rpm | ω² = 530/6, 9.4 rad/s, 90 rpm | string limit | first F = mrω² use; vertical forces do not contribute |
+| O9 9.1B-1 | O p265 | 2 kg, 1.5 m string, smooth table, 3 m/s | tension | 12 N | — | |
+| O9 9.1B-2 | O p265 | 0.5 kg, 1.5 m, 90 rpm | tension | 66.6 N | — | |
+| O9 9.1B-3(a) | O p265 | toy engine 0.8 kg on circular track r = 1.2 | what provides the force | sideways force of the rails on the wheel flanges | — | source of force |
+| O9 9.1B-3(b) | O p265 | 10 rpm | force to centre | 1.05 N | — | |
+| O9 9.1B-4 | O p265 | spring balance holding 5 kg circling at r = 20 cm, 50 rpm | reading | 27.4 N | smooth; radius given | balance reads tension |
+| O9 9.1B-7 | O p265 | 50 t engine, 18 km/h, r = 0.3 km | sideways force on wheels | 4170 N | — | |
+| O9 9.2A-1 | O p267 | 4 kg, 0.6 m string, 1 rev/s | tension | 94.7 N | smooth table | |
+| O9 9.2A-2 | O p267 | 200 g, 80 cm, T = 0.5 N | speed | √2 = 1.41 m/s | — | |
+| O9 9.2A-3 | O p267 | 0.6 m string holds 10 kg at most; 2 kg circling | greatest whole revs per minute | 86 | string limit = 98 N | breaking tension from hanging mass |
+| O9 9.2A-4 | O p267 | smooth table r = 80 cm with rim, 40 g ball at 3 m/s | force from rim | 0.45 N | contact with rim | normal from a wall |
+| O9 9.2B-4 | O p269 | 10 light spokes 40 cm with 800 g masses, 100 rpm horizontal | spoke tension; total KE; why rim tension irrelevant | 35.1 N; 70.2 J; needs rim carrying no tension (J, O9-4) | — | many particles |
+| O9 9.2B-11(a) | O p269 | satellite, weight mg at surface, inverse square | constant of proportionality | mgR² | Full A Level | beyond mechanics spec (J) |
+| O9 9.2B-11(b) | O p269 | 90-minute orbit, R = 6370 km | ω; height | 1.16×10⁻³ rad/s; 277 km | — | |
+| O9 9.2B-11(c) | O p269 | geostationary | height | 35 800 km | 24 h | |
+| O9 Rev-6 | O p271 | spin dryer 1000 rpm r 15 cm, 0.5 kg item | drum reaction | 822 N | "spinning horizontally" | |
+| O9 Rev-7 | O p271 | Earth 1.5×10⁸ km from Sun, mass 6×10²⁴ | ω; centripetal force | 1.99×10⁻⁷ rad/s; 3.57×10²² N | year period | |
+| O9 Rev-8 | O p271 | 5 kg, 2 m, 3 m/s, smooth table | tension | 22.5 N | — | |
+| O9 Rev-9 | O p271 | 50 t engine r 400, lateral limit 10⁵ N | max speed | 28.3 m/s | — | |
+| O9 Rev-14 | O p271 | gravity law with data, height 250 km | orbital period | 5360 s (89.3 min) | — | |
+| O9 As-1 [2] | O p273 | 2 kg, 1.2 m, 2.5 m/s, smooth table | tension | 10.4 N | — | |
+| O9 As-2 [4] | O p273 | 80 cm string supports 40 kg at most; 2 kg on smooth table | max rpm | 149 rpm | T = 392 N | |
+| O9 As-7 [4] | O p273 | Moon orbit data, G | estimate Earth mass | 6.02×10²⁴ kg | Earth fixed | |
 
 ## T3. Friction supplies the central force: flat bends, turntables, rotating surfaces
 
@@ -103,6 +141,24 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | H7 7.2-2(ii) | H p170 | coins swapped | what changes | still the outer coin first: the limit depends on r only | — | |
 | H7 7.2-3(ii, iii) | H p171 | r = 20 m, 800 kg | acceleration; sideways force per wheel | 11.25 m/s²; 2250 N | equal share assumed | |
 | H7 7.2-10(i) | H p172 | level slip road r = 50 m, μ = 0.8 | greatest safe speed | 19.8 m/s | g = 9.8 | |
+| O9 9.1B-5 | O p265 | 900 kg car, icy bend r = 20, friction at most 250 N | greatest ω; speedometer km/h | 0.118 rad/s; 8.49 km/h | friction limit as force | |
+| O9 9.1B-6 | O p265 | 100 g on turntable 20 cm out; slips when friction 0.5 N | max rpm | 47.7 rpm | friction limit as force | |
+| O9 Eg9.2-1(a) | O p266 | 900 kg, bend r = 60, max friction 1440 N | max speed km/h | √96 m/s = 35.3 km/h | level road | friction as given force |
+| O9 Eg9.2-1(b) | O p266–267 | μ = 0.5 | max speed | √(30g) = 17.1 m/s = 61.7 km/h | F ≤ μR; Full A Level | mass cancels |
+| O9 9.2A-7 | O p267 | on point of moving at r with ω; moved to 2r | new limiting ω | ω/√2 | rough turntable | μ eliminated |
+| O9 9.2B-7 | O p269 | bend r 60, μ 0.4 | max speed; depends on mass? | 15.3 m/s; no | level; Full A Level | |
+| O9 9.2B-8 | O p269 | 800 kg, 36 km/h, r 250 | least μ | 0.0408 | Full A Level | find μ |
+| O9 9.2B-9 | O p269 | turntable r = 12 cm, 33 rpm | least μ for mass anywhere | 0.146 | worst case at the rim; Full A Level | "wherever placed" |
+| O9 9.2B-10 | O p269 | rough disc, 2 rev/s | prove greatest distance 6.2μ cm | μg/(16π²) m = 6.2μ cm | g = 9.8; Full A Level | |
+| O9 Rev-10 | O p271 | car 1500 kg, quarter circle r 15, friction ≤ 200 N | shortest time | 16.7 s | — | force limit then arc length |
+| O9 Rev-15 | O p271 | turntable 45 rpm, particle 15 cm on point of slipping | μ | 0.340 | Full A Level | |
+| O9 Rev-16 | O p271 | 900 kg, 54 km/h, r 40 | least μ | 0.574 | Full A Level | |
+| O9 Exploration: coins | O p272 | identical coins at different radii, speed raised | which slips first; effect of mass | furthest first; mass irrelevant | — | open investigation |
+| O9 As-10(a) [2] | O p274 | car m, bend r 50, μ 0.9, 45 km/h | friction force in m | 3.125m N | friction not limiting | F = ma not μR; Full A Level |
+| O9 As-10(b) [4] | O p274 | same | max speed | 21.0 m/s (75.6 km/h) | limiting | Full A Level |
+| O9 As-11(a) [2] | O p274 | 3 kg at 0.8 m, μ 0.4, tied by string 0.8; ω raised until T = 50 N | ω | (50 + 11.76)/(3×0.8): 5.07 rad/s | friction limiting inward | string plus friction; Full A Level |
+| O9 As-13 [3] | O p274 | particle on turntable at r | ω in μ, r, g | √(μg/r) | Full A Level | |
+| O9 As-14 [3] | O p274 | disc 2 rev/s | max distance in μ | μg/(16π²) = 0.0621μ m | Full A Level | same as 9.2B-10 |
 
 ## T4. Connected particles in a horizontal plane: hole in a table, two particles on one rod or string
 
@@ -113,6 +169,14 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | C4 MP4-9 | C4 p24 | P (m) on smooth table r = 0.25, Q (4m) hanging below hole (diagram) | ω of P | √(16g) = 12.5 rad/s | smooth table and hole | standard hole problem |
 | C4 MP4-19a, b, c (AQA 2012) | C4 p26 | A 1.4 kg on smooth table r = 0.3, B 2.1 kg hanging (diagram) | ω; speed; period | 7.00 rad/s; 2.10 m/s; 0.897 s | g = 9.81; smooth hole | standard hole chain |
 | H7 7.2-11(i, ii) | H p172 | string 0.8 m through a smooth ring; A (m) at rest 0.3 m below; B (M) circles about A (diagram) | M in m; ω | M = 0.6m; √(g/0.3) = 5.72 rad/s | smooth ring | two particles, one string, not on a table |
+| O9 9.1B-8 | O p265 | mass m on smooth table, string through hole to equal hanging mass (diagram) | show speed √(rg) | mv²/r = mg | hanging mass at rest | two particles |
+| O9 9.2A-5 | O p267 | rod OMA length 2a, masses m at M and A, on smooth table | tensions in the two halves | MA: 2maω²; OM: 3maω² | rod | two particles on one rod |
+| O9 9.2A-6 | O p267 | three equal masses at thirds of a rod | prove stresses in ratio 3:5:6 | QR:PQ:OP = 3:5:6 | — | order reversed from listing (O9-3) |
+| O9 9.2B-3 | O p269 | m1 at x and m2 at 2x on a rough disc, joined by string length x | show both slip at given ω | adding the two limiting equations | friction on both inward | connected particles with friction; Full A Level |
+| O9 9.2B-6 | O p269 | light rod sliding through a smooth pivot ring, 10 kg and 25 kg at ends, 80 cm, 15 rev/s | distance of rod centre from O | 17.1 cm | net radial force on rod zero | balance, independent of ω |
+| O9 As-4 [5] | O p273 | A 0.5 kg on table, B 0.2 kg hanging 20 cm below, ω 2.8 | string length | 0.7 m | smooth hole | |
+| O9 As-9 [8] | O p274 | two masses m, string 4a through hole | energy difference between r = a and r = 3a | 3mga (greater at 3a) | B at rest | PE and KE of a connected system |
+| O9 As-15 [5] | O p274 | two equal particles joined through hole in rough turntable; one hangs | show ω max/min = √((1+μ)/(1−μ)) | friction either way | hanging particle at rest; Full A Level | friction reverses between limits |
 
 ## T5. Elastic strings and springs in circular motion
 
@@ -120,6 +184,15 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 |---|---|---|---|---|---|---|
 | C4 MP4-20 (AQA 2010) | C4 p26–27 | 8 kg, elastic string l = 1.2 m, λ = 192 N, v = 3, smooth horizontal (diagram) | radius | 160(r − 1.2) = 72/r: r = 1.5 m | needs elastic strings (flagged "Chapter 5") | Hooke's law as centripetal force |
 | H7 Eg7.4(i) | H p163–164 | 3 kg, 50 cm string from a point 30 cm above a smooth table, 10 cm/s | normal reaction | T = m v²/(r cos α) = 0.094 N, N = 29.3 N | g = 9.8 | book mixes cm and m and gets 23.8 N (H7-1) |
+| O9 Eg9.2-2 | O p268 | elastic string l = 0.3, λ = mg, 20 rpm on smooth table (diagram) | extension | 4.7 cm | g = 9.8 | radius = l + x; Hooke plus F = ma |
+| O9 9.2B-1 | O p268 | elastic string l 0.6, λ 120, 2 kg, 40 rpm | extension | 12.8 cm | smooth table | |
+| O9 9.2B-2 | O p268 | spring balance natural 50 cm, 5 kg, 8 rpm, reads 4 N | modulus | r = 1.14 m: λ = 3.13 N | — | find λ from reading |
+| O9 9.2B-5 | O p269 | elastic l 1, λ 80, 3 kg, r = 1.2 | speed; kinetic plus elastic energy | 2.53 m/s; 11.2 J | smooth | energy of elastic motion |
+| O9 Rev-11 | O p271 | spring l 40 cm, λ 80, 0.5 kg, extension 5 cm | speed | 3 m/s | smooth | |
+| O9 Rev-12 | O p271 | elastic l 0.8, λ 100, 2 kg, 4 rad/s | extension; total KE + elastic | 27.5 cm; 23.2 J | — | |
+| O9 As-3 [5] | O p273 | 2 kg, elastic l 50 cm, λ 200, speed 2√3 | radius | r² − 0.5r − 0.06 = 0: r = 0.6 m | — | quadratic in radius |
+| O9 As-8(a, b) [8] | O p273 | 2 kg, elastic l 1, λ 300, total energy 42 J | radius; speed | 1.2 m; 6 m/s | smooth | energy gives a quadratic |
+| O9 As-11(b) [3] | O p274 | elastic string l 0.8, λ 200, ω raised to 4 | string length | 0.932 m | friction limiting inward | elastic plus friction |
 
 ## T6. Conical pendulum: one string or rod at an angle
 
@@ -138,6 +211,7 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | C4 MP4-3 | C4 p23 | ω = 3.4, l = 2 m (four options) | angle | 64.9° (D) | A | multiple choice |
 | C4 MP4-22a, b (AQA 2006) | C4 p27–28 | 2 kg, 30° to vertical, r = 0.6 m | show T = 22.6 N; speed | 2g/cos 30° = 22.6; v = 1.84 m/s | A | r given, not l |
 | H7 Eg7.5 | H p164–165 | fairground chair: 3 m arm, 2 m chain, 1.1 rad/s (diagram) | angle of the chain | 9.8 tan α = 3.63 + 2.42 sin α, α = 25.5° | numerical solution | radius depends on the angle; mass cancels |
+| O9 Exploration: chair ride | O p272 | chairs on chains; model as particle and string | does mass or chain length matter; how far out | mass cancels; angle depends on ω, chain length and arm radius: tan θ = ω²(d + l sin θ)/g | — | open investigation |
 
 ## T7. Two strings or rods, beads and rings threaded on strings
 
@@ -175,6 +249,9 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | C4 MP4-15b, c | C4 p25 | table now rough μ = 0.4, about to slip towards the centre (same speed taken, J) | is R changed; new tension | friction outward: T = 80mg/69, R = 5mg/69 (changed) | A | friction direction from the wording; speed not restated |
 | H7 Eg7.4(ii) | H p163–164 | same | speed when about to lift | v² = g r/tan α: v = 2.29 m/s | N = 0 | book gets 22.9 cm/s (H7-1) |
 | H7 7.2-12(i–iii) | H p173 | 0.2 kg inside smooth hollow sphere r = 0.75, circle 0.45 m below centre (diagram) | show force g/3; speed; period | N = g/3; 2.8 m/s; 1.35 s | — | normal through the sphere centre |
+| O9 Rev-13 | O p271 | bead on fixed horizontal hoop, radius r, ω | total reaction | m√(g² + r²ω⁴) at arctan(g/rω²) above horizontal, towards centre | smooth | two components of one contact |
+| O9 As-6 [7] | O p273 | 5 g bead, horizontal hoop r 0.2, 1 m/s | reaction size and direction | 0.0550 N at 63.0° above horizontal, towards centre | smooth | |
+| O9 As-12 [4] | O p274 | rotor cylinder r 3, μ 1/3, floor lowered | least ω | √9.8 = 3.13 rad/s | friction vertical, normal horizontal | wall of death style; Full A Level |
 
 ## T9. Banked tracks, banked vehicles and banking aircraft
 
@@ -320,6 +397,7 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | H12 12.2-8(i) | H p306 | loop r = 8 after a slope, from rest (diagram) | why a start just above 16 m fails | speed near zero at top is below √(gr); car leaves track | smooth, no resistance | |
 | H12 12.2-8(iii) | H p306 | start below C | what happens; greatest safe height | swings back and forth without leaving; 8 m | T/R ≥ 0 below centre | oscillation case |
 | H12 12.2-9(i) | H p306 | humpback bridge, arc radius 15 m (diagram) | greatest speed without leaving road, m/s and mph | 12.1 m/s = 27.1 mph (at the top; arc angle not given) | particle | vehicle over a crest |
+| O9 As-5 [4] | O p273 | car over hump bridge r 25 | greatest top speed | √245 = 15.7 m/s | stays on road at top | vertical circle condition inside horizontal chapter |
 
 ## T14. Vertical circle joined to other content (collisions, projectiles, elastic strings)
 
@@ -368,3 +446,4 @@ Books in these tables so far: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Ho
 | H12 Discussion (T > 0, R > 0) | H p300 | — | why string needs fast, outside needs slow | inequalities ω²r ≥ g cos α vs ω²r ≤ g cos β | — | |
 | H12 12.2-7(iv) | H p306 | bucket hit her head too | how to model | arm as a string (can only pull), not a rod | — | modelling |
 | H12 12.2-9(ii, iii) | H p306 | same | comment on age; improve design | built for slow traffic; flatten (larger radius) | — | modelling |
+| O9 Exploration: gradians | O p272 | note on gradians | none | — | — | context, not MD |

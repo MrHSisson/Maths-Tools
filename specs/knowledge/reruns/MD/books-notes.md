@@ -193,3 +193,45 @@ Uses chapter 7 components, constant-acceleration equations, conservation of ener
 | H12-3 | p294 | energy applies as there is "no force in the tangential direction" | the weight has a tangential component; the radial force does no work | wrong justification (contradicts p293) |
 | H12-4 | p289 vs p158 | London Eye diameter 120 m / 135 m | one value | inconsistency only |
 
+## Oxford chapter 9 "Circular motion 1"
+
+### Start and sequence
+Opener with orientation box (O p261): needs equations of motion (Maths ch 7), teaches circular-motion equations and horizontal motion, leads to ch 24. §9.1 Kinematics: Fluency (arc, ω, v, T, derivation of a, Example 1, Ex 9.1A), Reasoning (centripetal force, strategy, Example 2, Ex 9.1B) p262–265 → §9.2 Horizontal circular motion: Fluency (friction on a bend, Example 1, Ex 9.2A), Reasoning (strategy, elastic string Example 2, Ex 9.2B) p266–269 → summary and review, exploration, assessment p270–274.
+
+### Vocabulary and notation
+Point mass P, linear velocity, angular velocity or angular speed ω, radians per second, rpm, time period T, angular displacement, centripetal force, "on the point of moving", "total reaction" (bead on hoop), stresses in a rod, modulus of elasticity λ.
+
+### Formulae, definitions and key points
+| Ref | Content | Condition | Page |
+|---|---|---|---|
+| Text | s = rθ; ω = dθ/dt; v = rω; T = 2π/ω | θ in radians, constant speed | O p262 (Key point) |
+| Text | derivation: change of velocity along PO ≈ vδθ, a = v dθ/dt = v²/r = rω² | small angle | O p262 |
+| Key point | speed rω along tangent, acceleration rω² = v²/r towards centre | constant ω | O p263 |
+| Key point | centripetal force = mrω² = mv²/r | towards centre | O p264 |
+| Strategy | draw all forces; equation of motion towards centre | — | O p264 |
+| Text | weight does not contribute to horizontal centripetal force | horizontal plane | O p266 |
+| Example 1(b) | F ≤ μR gives v² ≤ μrg | μ flagged as A level topic | O p267 |
+| Strategy | also write other equations and solve simultaneously | — | O p268 |
+| Summary | s = rθ, v = rω, T = 2π/ω, units, no tangential or angular acceleration at constant v, a = rω² = v²/r, centripetal force | constant speed | O p270 |
+
+### Printed warnings and tips
+Radius in metres; each revolution is 2π radians (O p263 margin); vertical forces do not contribute to the centripetal force (O p264, p266, p268).
+
+### Level labels
+"Full A Level" on friction with μ (Example 1b and its margin notes, p266–267), Ex 9.2B Q3, Q7–11 (Q11 is gravitation), Review Q15–16 and Assessment Q10–15. Elastic-string work (Example 9.2-2, Ex 9.2B Q1, 2, 5; Review 11–12; Assessment 3, 8) carries no A-level label; elastic energy and Hooke's law belong to MC6 in the AQA list, which the spec file shows under MC, not MD (J). Sections split "Fluency and skills" and "Reasoning and problem-solving". Exploration page headed "Going beyond the exams".
+
+### Representations
+Circle with P, v and θ; small-angle vector sketch; bike wheel; table-top side view with R, T, weight; car cross-section with R, F and a = v²/r; bead-hole diagram.
+
+### Where the chapter starts (J)
+Equations of motion and F = ma; no friction before Example 9.2-1.
+
+### Printed defects
+| ID | Where | Printed | Should be | Effect |
+|---|---|---|---|---|
+| O9-1 | Ex 9.2A Q3, p267 | g = 9.8 m s⁻¹ | m s⁻² | wrong unit |
+| O9-2 | margin, p262 | sin δθ = δθ | ≈ | equality for an approximation |
+| O9-3 | Ex 9.2A Q6, p267 | stresses in the three parts "3:5:6" | with OP, PQ, QR listed in that order the ratio is 6:5:3 | order ambiguous |
+| O9-4 | Ex 9.2B Q4, p269 | asks why rim tension does not affect spoke tension | a tensioned rim would pull the masses inward; answer needs the rim to carry no tension (J) | premise not justified |
+| O9-5 | Ex 9.1A Q3, p263 | hand lengths given without saying which hand | state hour 2.7 m, minute 4.2 m | needs an assumption |
+
