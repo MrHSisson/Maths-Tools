@@ -128,7 +128,7 @@ Codes are as printed. The scheme prints assessment objectives as "1.1a" for C-1 
 | C-18 | (b) (4) | Show θ = 17.0° (1 d.p.) | v sin θ = 0.4, v cos θ = 2 − 0.8 cos 30° = 1.3072; θ = 17.01° | Momentum conserved in both directions | | M1 3.3 both component equations; A1 3.4 correct; M1 1.1a tan θ; A1 2.1 θ (needs 17.01 or better; "accept 17") | Often good; commonest error a sign: not seeing the across components are opposite |
 | C-18 | (c) (2) | Find v | 1.37 m s⁻¹ | | | M1 1.1a momentum equation or Pythagoras; A1 1.1b AWRT 1.4 | As (b) |
 | C-18 | (d) (2) | Which ball travels further before its side; justify | Red: same time, greater speed (1.37 > 0.8) | Needs (a) | Comparison argument; several routes (speed, along components, sin of angles) | M1 3.1b two comparable quantities; R1 2.2a red further | Many compared suitable quantities but the argument was not always strong enough |
-| C-18 | (e) (1) | One refinement to the model | Include air resistance, table friction, or the balls' size and spin | Must be a refinement | Modelling | B1 3.5c air resistance or rotation; must be a refinement, not a criticism | Criticisms offered instead: "air resistance not taken into account" is a criticism, "include air resistance" a refinement |
+| C-18 | (e) (1) | One refinement to the model | Include air resistance, or the balls' rotation | Must be a refinement | Modelling | B1 3.5c air resistance or rotation; must be a refinement, not a criticism | Criticisms offered instead: "air resistance not taken into account" is a criticism, "include air resistance" a refinement |
 
 ### C-19 to C-24
 
@@ -208,7 +208,7 @@ Only what a report in Cm says. Proportions are the report's own words.
 | ID | Error or weakness | Entries (part) |
 |---|---|---|
 | ER-1 | Speeds used where velocities (with direction) are needed | C-1; C-5(b) ("most common incorrect approach"); C-11(b) ("many"); C-28(b) ("most common error") |
-| ER-2 | Sign or direction errors in momentum or impulse | C-5(b); C-9(a)(iii); C-15(b); C-16(a); C-18(b,c) ("most common"); C-28(a,d); C-29(a) ("most common issue") |
+| ER-2 | Sign or direction errors in momentum or impulse | C-5(b); C-5(c) (sign from (b) not reversed); C-9(a)(iii); C-15(b); C-16(a); C-18(b,c) ("most common"); C-28(a,d); C-29(a) ("most common issue") |
 | ER-3 | Combined mass not added or not divided by | C-1 ("small number"); C-14 (commonest wrong option); C-27 (commonest wrong option) |
 | ER-4 | Masses omitted or mismatched with velocities | C-5(a) ("small number"); C-25(c)(i) ("some") |
 | ER-5 | Impulse–momentum relation not recognised or misused | C-2(b); C-5(b) (mu − mv, "a few"); C-6(a) ("a few") |
@@ -217,13 +217,13 @@ Only what a report in Cm says. Proportions are the report's own words.
 | ER-8 | Inadmissible root not rejected | C-2(a)(ii) ("very small number"); C-15(b) |
 | ER-9 | Change in kinetic energy equated to impulse | C-15(b) |
 | ER-10 | Force from impulse: multiplied by the time instead of divided | C-5(c) |
-| ER-11 | Restitution equation wrong (missing factor or sign) | C-16(b)(i) ("unusually"); C-25(a) ("very few") |
+| ER-11 | Restitution equation wrong (missing factor or sign, or inverted) | C-4(b) (u/7 = 5/8, giving 4.38); C-16(b)(i) ("unusually"); C-25(a) ("very few") |
 | ER-12 | Inequality solved the wrong way round or signs mixed | C-3(b); C-7(c) ("several") |
 | ER-13 | Direction condition: not knowing how to use the velocity, or not justifying a direction with 0 ≤ e ≤ 1 | C-7(c) ("many"); C-12(a)(i); C-28(c) ("many") |
 | ER-14 | Speed left negative, or velocity given when speed asked (and speeds not both stated) | C-3(a) ("many"); C-11(b) ("small number"); C-13(b) (negative magnitude, "some") |
 | ER-15 | Wrong trig function, or velocity not resolved | C-9(a); C-26(a) ("some", giving 0.84) |
 | ER-16 | Angle: 7° for 83°; velocity vector used for an impulse angle | C-13(c) ("some") |
-| ER-17 | Explanations imprecise: components not mentioned | C-9(b) ("rarely mentioned"); C-13(d); C-18(a) ("many"); C-26(b) |
+| ER-17 | Explanations imprecise: components not mentioned, or the wrong comparison | C-9(b) ("rarely mentioned"); C-13(d) (velocity or momentum of A and B compared instead of B's motion after); C-18(a) ("many"); C-26(b) |
 | ER-18 | Smoothness judged from e ≠ 1 or from energy | C-26(b) |
 | ER-19 | Third-law pair misunderstood (forces instead of impulse; zero or unequal impulse) | C-25(c)(ii) ("significant number"); C-13(b) (reason missing, "often") |
 | ER-20 | Model criticism offered instead of a refinement | C-18(e) ("some cases") |
@@ -232,6 +232,7 @@ Only what a report in Cm says. Proportions are the report's own words.
 | ER-23 | Units of the final mass omitted | C-12(b) |
 | ER-24 | No attempt | C-28(d) ("significant number"); C-29(b)(ii) ("many") |
 | ER-25 | Momentum equation not correctly applied after finding components | C-13(a) ("many") |
+| ER-26 | Algebra or arithmetic slips | C-1; C-12(b); C-15(b) (quadratic); C-25(a)(ii); C-26(a) (evaluation) |
 
 Also reported: clear labelled diagrams went with the best work (C-28); improvement over earlier sessions is noted for C-2(a), C-3, C-12, C-15, C-16 and C-25.
 
@@ -263,6 +264,7 @@ Also reported: clear labelled diagrams went with the best work (C-28); improveme
 | PD-13 | Cm p 31, report 9 | Comments on "part (c)" and "part (d)" | (a)(iii) and (b) | Map before use |
 | PD-14 | Cm p 36, report 29 | "Part (c)"; "Part (b) was the most successfully answered" | (b)(ii); (b)(i) | Map before use |
 | PD-15 | Cm pp 30, 32, reports 2 and 13 | Wording slips ("This show that", "there working", "lMany") | — | None |
+| PD-16 | Cm p 19, C-23(c) | "4u + 10e + 6u = 19u" | 4u + 10ue + 6u = 19u | e = 9/10 is right |
 
 ## 9. Limits
 

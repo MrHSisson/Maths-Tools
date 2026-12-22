@@ -1,6 +1,6 @@
 # MB Momentum and collisions: entry page (rerun)
 
-Status: **built overview first and self-checked; not yet audited; not independently approved.** Built on 22 Dec 2026. No claim is made that any generator or tool can be built from this without further work, and nothing here designs a tool.
+Status: **built overview first, self-checked and audited by Sonnet agents; not independently approved.** Built on 22 Dec 2026. No claim is made that any generator or tool can be built from this without further work, and nothing here designs a tool.
 
 What this topic folder holds:
 
@@ -8,12 +8,12 @@ What this topic folder holds:
 |---|---|
 | [roadmap.md](roadmap.md) | The readable layer: the ideas in the order students meet them, choosing a method, how the topic is examined, how students go wrong, AS against A level |
 | [catalogues.md](catalogues.md) | The lookup layer: where each book starts, specification and scope, vocabulary, formulas with their conditions, question styles, exam chains counted over all 111 entries, errors, marking, conflicts and printed defects |
-| [cases.md](cases.md) | The textbook evidence table: 389 rows from worked examples and exercises, grouped by what is asked |
+| [cases.md](cases.md) | The textbook evidence table: 390 rows from worked examples and exercises, grouped by what is asked |
 | [books-notes.md](books-notes.md) | What the textbooks define and warn, their sequences, level labels and printed defects |
 | [exam-record-current.md](exam-record-current.md) | The 34 current-pack entries (84 parts, 216 marks), each solved from print before the scheme, with the specification wording |
 | [exam-record-legacy.md](exam-record-legacy.md) | The 77 legacy entries (185 parts, 611 marks), the same way |
 | [coverage.md](coverage.md) | What was read, page by page, and what was not |
-| [correction-register.md](correction-register.md) | How the earlier audit findings are handled, and errors found while rebuilding |
+| [correction-register.md](correction-register.md) | How the earlier audit findings are handled, errors found while rebuilding, and the Sonnet audit round |
 
 Read before use:
 - **Scope:** restitution between two spheres meeting obliquely is treated here as outside the specification's stated content. That is a judgement from the wording and the supplied papers, not a confirmed board ruling (catalogues S7).

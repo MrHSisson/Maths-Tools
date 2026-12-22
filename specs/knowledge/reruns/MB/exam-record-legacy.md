@@ -231,7 +231,7 @@ Scheme pages (L2m): L2-1 pp2–3; 2 pp3–4; 3 p5; 4 pp6–7; 5 p7; 6 pp8–9; 7
 | L2-31 | (b) | 3 | Ball placed in trolley; second 2 kg at 6 caught → speed | 22/42 = 11/21 = 0.524 | Same direction | Successive catches | M1; A1; A1 | (same) |
 | L2-32 | (a) | 2 | A 3 kg at 3 and B 2 kg at 2 join → show 2.6 | 13/5 | — | Chain of coalescences | M1; A1 | Almost all correct |
 | L2-32 | (b) | 3 | Then meets C 5 kg at 1 opposite → velocity | 0.8 in A's direction | — | Opposite directions | M1; A1 (one code short of 3, see Defects) | Omitted negative for C |
-| L2-32 | (c) | 3 | Force for 0.2 s stops the 10 kg → magnitude | 40 N | — | Impulse or F = ma to stop | M1; A1 ft; A1 ft (scheme uses v = u + at) | Done well; some used weight (comment covers whole question) |
+| L2-32 | (c) | 3 | Force for 0.2 s stops the 10 kg → magnitude | 40 N | — | Impulse or F = ma to stop | M1; A1 ft; A1 ft (scheme uses v = u + at) | Done well; some used weight (comment covers whole question); a few did not know how to approach (c), making no attempt or giving confused working |
 | L2-33 | (a) | 4 | A 4m at u hits B m at rest; same direction, B twice A → show A 2u/3 | 4mu = 6mv | — | Speed ratio | M1A1; M1; A1 | Many used momentum correctly |
 | L2-33 | (b) | 5 | Coefficient of restitution | e = 2/3 | — | e from speeds | M1A1; B1; M1; A1 | Without a diagram, signs adjusted to force positive e |
 | L2-34 | (a) | 6 | Sphere at 60° to smooth wall, e = 3/4 → angle turned through | tan β = 3√3/4, β = 52.4°; total 112.4° | Particle | Deflection | M1; A1; M1A1; A1 52.4; A1 112.4 | Many stopped at 52.4 |
@@ -263,8 +263,8 @@ Grouping is mine (J); each item is stated in the report for the entries listed. 
 
 | Reported problem | Entries |
 |---|---|
-| Opposite or reversed directions not signed (in momentum or impulse) | L1-1, L1-12(a), L1-30, L1-33(a), L1-37(b), L2-4(a)(i), L2-6(a), L2-12, L2-16(a), L2-19, L2-24(a), L2-32(b) |
-| Other sign errors (restitution, impulse, components) | L1-8(b), L1-9(b), L1-11, L1-23(c), L1-26(a), L1-28(c), L1-34(b), L1-36(a), L1-38, L2-1(a), L2-11, L2-20, L2-30(b), L2-33(b), L2-34, L2-35(b) |
+| Opposite or reversed directions not signed (in momentum or impulse) | L1-1, L1-12(a), L1-30, L1-33(a), L1-37(b), L2-4(a)(i), L2-6(a), L2-12, L2-9(b), L2-16(a), L2-19, L2-21(b), L2-24(a), L2-29(c), L2-32(b) |
+| Other sign errors (restitution, impulse, components) | L1-8(b), L1-9(b), L1-11, L1-23(c), L1-26(a), L1-28(c), L1-34(b), L1-36(a), L1-38, L2-1(a), L2-11, L2-15(a)(i), L2-20, L2-22(a), L2-30(b), L2-33(b), L2-34, L2-35(b) |
 | Combined or total mass wrong or omitted; mass left out of terms | L1-2 (an extra 200), L1-5, L1-10, L1-21(a), L1-24, L1-25, L1-30, L1-31(a), L1-35, L1-40(a), L2-28(a), L2-31, L2-37(b) |
 | Velocities and masses mixed up | L1-39 |
 | Arithmetic or algebra slips | L1-5, L1-11, L1-19, L1-20, L1-21(a), L1-30, L1-31, L1-38, L2-1(c), L2-4(a)(i), L2-5, L2-11, L2-12, L2-13(a), L2-19, L2-23, L2-25 |
@@ -283,7 +283,11 @@ Grouping is mine (J); each item is stated in the report for the entries listed. 
 | A second value or case missed | L1-26(b) |
 | Speed and velocity confused (vector given for speed or the reverse) | L1-25(b), L1-31(b) |
 | Vector and scalar mixed; component equations not extracted | L1-11, L1-15 |
-| Required quantity not found (stopped early) | L1-16(b), L2-4(a)(i), L2-34(a) |
+| Required quantity not found (stopped early) | L1-16(b), L2-4(a)(i), L2-9(b), L2-34(a) |
+| Particles wrongly assumed to coalesce | L1-1, L1-26(a) |
+| Wrong quantity or data used in a later part | L2-3(b), L2-14(c), L2-16(b) |
+| Expressions left unsimplified | L1-4(a) |
+| Graph sketch: symmetry, labels or end value missing | L2-6(b)(ii) |
 | Rounding below the required accuracy | L1-27 |
 | Proof or bound asserted without use of 0 ≤ e ≤ 1 | L1-4(b), L2-28(c), L2-4(b)(ii) |
 | Impulses in strings confused with net impulses on particles | L2-36(b) |

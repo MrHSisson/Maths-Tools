@@ -23,7 +23,7 @@ The whole set is 115 pages. Some pages were first viewed at low resolution; tabl
 |---|---|---|---|---|---|
 | Worked examples | 22 | 7 | 15 | 12 visible | 56 |
 | Exercise, mixed, review and assessment questions | 61 (3A 18, 3B 12, 3C 17, mixed 14) | 30 (6A 10, 6B 11, mixed 9) | 57 (6.1 10, 6.2 10, 6.3 13, 6.4 13, 6.5 11) | 117 (8.1A 11, 8.1B 19, 8.2A 7, 8.2B 13, 8.3A 6, 8.3B 20, review 15, assessment 26) | 265 |
-| Rows in cases.md (parts, prerequisite checks and activities included) | 99 | 52 | 91 | 147 | 389 |
+| Rows in cases.md (parts, prerequisite checks and activities included) | 99 | 52 | 91 | 148 | 390 |
 
 Also: Cambridge "Work it out" 3.1 (one activity); prerequisite checks C3 5 and C6 6 (in T0, not MB cases). Every question number in every exercise above has at least one row (checked by script on the row IDs; the script does not check that every *part* has its own mention).
 
@@ -47,8 +47,8 @@ momentum; impulse `I`; `u`, `v`, `m1`, `m2`; "principle of conservation of linea
 | KP3.3 | I = ∫ from t1 to t2 of F dt | variable force, t1 ≤ t ≤ t2 | C3 p8 |
 | KP3.4 | m1u1 + m2u2 = m1v1 + m2v2 | no external forces (free to move) | C3 p12 |
 | KP3.5 | (v2 − v1)/(u1 − u2) = e, 0 ≤ e ≤ 1 | direct impact | C3 p21–22 |
-| Text | e = 1 keeps total KE; coalescing gives e = 0; otherwise KE falls | — | C3 p22–23 |
-| KP3.6 | v = −eu for a fixed object struck at right angles | momentum not conserved | C3 p26 |
+| Text | e = 1 keeps total KE; coalescing gives e = 0; otherwise KE falls | — | C3 p21–22 |
+| KP3.6 | v = −eu for a fixed object struck at right angles | momentum not conserved | C3 p25–26 |
 | Text | impulse on the particle from the wall has size mu(1 + e) | direct wall impact | C3 p26 |
 | KP6.1 | wall parallel to i: ai + bj becomes ai − eb j | smooth flat surface | C6 p6 |
 | Text | impulse–momentum triangle: mu + I = mv | any impulse | C6 p7–8 |
@@ -56,7 +56,7 @@ momentum; impulse `I`; `u`, `v`, `m1`, `m2`; "principle of conservation of linea
 | Checklist | impulse normal to surface; parallel velocity unchanged; normal component × (−e) | smooth flat surface | C6 p14 |
 
 ### Printed warnings and tips
-Draw a diagram and state the positive direction; convert to kg, m, s (C3 p4). Velocity and impulse are vectors: show direction by sign (C3 p5–6). When reading a second time interval from a graph it is safer to restart from the beginning (C3 p8–9). Modelling: spheres smooth, not spinning, impulse along the line of centres unless told otherwise (C3 p18). Learn Newton's law and watch order and signs (C3 p22). Momentum is not conserved against a fixed wall (C3 p26–27). A second collision needs the bodies approaching or the rear one faster (C3 p29–30). Usually best to take "away from the wall" as positive (C6 p8).
+Draw a diagram and state the positive direction; convert to kg, m, s (C3 p4). Velocity and impulse are vectors: show direction by sign (C3 p5–6). When reading a second time interval from a graph it is safer to restart from the beginning (C3 p8–9). Modelling: spheres smooth, not spinning, impulse along the line of centres unless told otherwise (C3 p18). Learn Newton's law and watch order and signs (C3 p23). Momentum is not conserved against a fixed wall (C3 p25, repeated in the margin on p27). A second collision needs the bodies approaching or the rear one faster (C3 p29–30). Usually best to take "away from the wall" as positive (C6 p9).
 
 ### Level labels
 An **A** badge marks A-Level-only material. In ch. 6 it starts at speed-and-angle wall impacts (WE6.3, p6) and covers WE6.3–6.7, Ex 6B Q3–11 and mixed Q3 and Q7. Wall-parallel-to-i impacts in vector form (WE6.2, 6B Q1–2) carry **no** badge. Mixed Q9 (a perpendicular impulse then a wall) has no badge. No badge was seen in ch. 3. Mixed-practice questions carry AQA year tags: ch. 3 Q3 2013, Q4 2011, Q5 2012, Q6 2010, Q7 2014, Q8 2013, Q9 2015, Q10 2013, Q11 2010, Q12 2014; ch. 6 Q3 2010, Q4 2011, Q5 2013, Q6 2011, Q7 2012, Q8 2012, Q9 2015. These tags are the book's claim; they were not matched to papers here.
@@ -71,7 +71,7 @@ Ch. 3 assumes F = ma, suvat, KE and simultaneous equations; ch. 6 assumes ch. 3,
 
 ### Start and sequence
 Opener and discussion (p120) → §1 impulse (p121–125, Ex 6.1) → §2 conservation of momentum, collisions and explosions (p125–131, Ex 6.2) → §3 Newton's law of impact, with a drop experiment, fixed surfaces and direct collisions (p131–138, Ex 6.3) → impulse of a variable force (p139) → §4 impulse and momentum in more than one dimension, including oblique impact on a plane (p139–147, Ex 6.4) → §5 oblique impact of smooth spheres (p147–153, Ex 6.5) → key points (p153–154) and learning outcomes (p154).
-Note that variable force sits **after** restitution in Hodder, unlike Cambridge and Oxford.
+Note that variable force sits **after** restitution in Hodder, as in Oxford and unlike Cambridge.
 
 ### Vocabulary and notation
 impulse `J`; momentum; "impulse–momentum equation"; "average force"; "explosions"; "Newton's law of impact"; speed of approach / separation; `v_a`, `v_s`; "perfectly elastic", "perfectly inelastic", "coalesce"; line of centres; components of velocity; `α`, `β` angles to the plane.
@@ -115,7 +115,7 @@ momentum; impulse `I`; "direct collision" (along the common line), "linear" moti
 | Key point | momentum = mv; impulse = Ft; Ft = mv − mu; unit N s | constant force | O p236 |
 | Key point | total momentum unchanged by collisions | no external forces | O p236 |
 | Key point | e = speed of separation / speed of approach = (v2 − v1)/(u1 − u2), 0 ≤ e ≤ 1 | along the line of impact | O p242 |
-| Text | smooth fixed plane: u_x = v_x, e = v_y/u_y; momentum not conserved normal to the plane | smooth plane | O p243 |
+| Text | smooth fixed plane: u_x = v_x, e = −v_y/u_y for signed components (printed without the minus, defect O-11); momentum not conserved normal to the plane | smooth plane | O p243 |
 | Key point | I = ∫0..t F dt = mv − mu, vector | variable force | O p248 |
 | Method | water jet: mass per second × speed gives the force | no rebound | O p249 |
 | Summary | momentum, conservation, restitution, impulse; "in general 0 < e < 1" | — | O p254 |
@@ -135,16 +135,16 @@ Before / during / after ball diagrams with impulse arrow; collision strips with 
 | Point | Cambridge | Hodder | Oxford |
 |---|---|---|---|
 | Restitution statement | signed velocities (v2 − v1)/(u1 − u2) (C3 p21) | separation = e × approach, in speeds (p132) | both (p242) |
-| e = 0 name | "perfectly inelastic" (C3 p22) | "perfectly inelastic" (p132) | "inelastic" (p242, p254) |
+| e = 0 name | "perfectly inelastic" (C3 p21) | "perfectly inelastic" (p132) | "inelastic" (p242, p254) |
 | e range wording | 0 ≤ e ≤ 1, then "other" collisions have 0 < e < 1 | constant between 0 and 1 | "in general" 0 < e < 1 (p254) |
 | Impulse symbol | I | J | I |
 | Momentum unit | kg m s⁻¹ (N s equivalent) | N s | N s |
 | Variable force integral | limits t1 to t2 (C3 p8) | first written with δt, then 0 to T (p139) | 0 to t (p248) |
-| Order of teaching | impulse, variable force, conservation, restitution; oblique later | impulse, conservation, restitution, variable force, 2D, spheres | conservation, restitution, impulse (incl. variable) |
+| Order of teaching | impulse, variable force, conservation, restitution; oblique later | impulse, conservation, restitution, variable force, 2D, spheres | momentum with constant-force impulse and conservation (8.1), restitution (8.2), impulse including variable force (8.3) |
 | Oblique wall impacts | A badge for speed-and-angle form only | all "A level only" (p142) | i, j form unflagged; inclined-plane items flagged |
-| Oblique sphere–sphere | not taught | extension beyond specification (p147) | taught and set, mostly unflagged |
+| Oblique sphere–sphere | not taught | extension beyond specification (p147) | set, not taught on the supplied pages (p251 missing); mostly unflagged |
 
-**Scope note (J).** The AQA extract for MB (spec p20) names vectors in one or two dimensions (MB1), direct collisions and impacts with a fixed smooth surface (MB2), Ft = mv − mu with resolving (MB3) and one-dimensional variable force (MB4). Restitution between two spheres meeting obliquely is not named, which agrees with Hodder's extension label and cuts against Oxford's unflagged sphere items (T13). The main session should settle this from the specification record, not from these books.
+**Scope note (J).** The AQA extract for MB (spec p21) names vectors in one or two dimensions (MB1), direct collisions and impacts with a fixed smooth surface (MB2), Ft = mv − mu with resolving (MB3) and one-dimensional variable force (MB4). Restitution between two spheres meeting obliquely is not named, which agrees with Hodder's extension label and cuts against Oxford's unflagged sphere items (T13). The main session should settle this from the specification record, not from these books.
 
 ## Checks requested by the rerun brief
 - **C3 3A Q17–18**: both are variable-force questions (integrate F, one with an unknown constant), so MB4 content sits inside the AS chapter. Neither states the force's direction; it must be taken as along the motion.
@@ -180,7 +180,7 @@ Before / during / after ball diagrams with impulse arrow; collision strips with 
 | H6-4 | 6.4 Q3(iii), p145–147 | speed unit printed "m s¹" | m s⁻¹ | typo |
 | H6-5 | p148 and p150 | mass or speed subscript A omitted in the sphere equations (V for V_A) | V_A / m_A | symbol confusion |
 | H6-6 | key point 8, p153 | v sin β = −eu sin α with β drawn above the surface | +eu sin α for the angle as drawn | sign error in the summary |
-| H6-7 | key point 6, p153 | conservation applies to the "magnitude" of momentum in any direction | the component in any direction | misleading wording (J) |
+| H6-7 | body text p126 and key point 6, p153 | conservation applies to the "magnitude" of momentum in any direction | the component in any direction | misleading wording (J) |
 | H6-8 | 6.4 Q12, p145–147 | asks the total time the ball is "moving" | only the bouncing ends; on smooth ground it slides on | ill-posed reading (J) |
 | H6-9 | 6.1 Q2(ii), p123 | golf ball of mass 1.5 g | about 45 g (J) | unrealistic data |
 
@@ -197,6 +197,7 @@ Before / during / after ball diagrams with impulse arrow; collision strips with 
 | O-8 | 8.3B Q17 and Q18, p253 | line of centres (Q17) and senses of motion (Q18) not fixed | state the line of centres and senses | two readings; Q18's impulse differs between them (J) |
 | O-9 | assessment Q15(c), p259 | A must be hit or passed by B before the string can tighten again, with no e for A–B | give e for A–B or change the data | incomplete; final speeds still follow from momentum (J) |
 | O-10 | 8.1B Q17, p241; 8.3B Q20, p253 | "coalese"; doubled "the" in 8.1B Q19; equal masses given no symbol but an impulse asked | coalesce; name the mass | typos; answer needs an undeclared m |
+| O-11 | §8.2 text, p243 | e = v_y/u_y, with u and v signed column vectors and u pointing into the plane | e = −v_y/u_y (or a ratio of magnitudes) | the signed formula gives a negative e; Example 2 uses the magnitude of u_y |
 
 Unrealistic data (not logic errors, J): 8.3A Q3 gives a 50 g golf ball 960 m/s and a 0.15 kg cricket ball 232 m/s.
 

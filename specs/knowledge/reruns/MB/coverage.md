@@ -17,7 +17,7 @@ Read page by page as images by the textbook reader (see [books-notes.md](books-n
 |---|---|---|---|---|---|
 | Worked examples | 22 | 7 | 15 | 12 visible | 56 |
 | Exercise, mixed, review and assessment questions | 61 | 30 | 57 | 117 | 265 |
-| Rows in cases.md | 99 | 52 | 91 | 147 | 389 |
+| Rows in cases.md | 99 | 52 | 91 | 148 | 390 |
 
 Question numbers by set: C3 3A 18, 3B 12, 3C 17, mixed 14 · C6 6A 10, 6B 11, mixed 9 · H 6.1 10, 6.2 10, 6.3 13, 6.4 13, 6.5 11 · O 8.1A 11, 8.1B 19, 8.2A 7, 8.2B 13, 8.3A 6, 8.3B 20, review 15, assessment 26.
 
@@ -51,7 +51,7 @@ Question numbers by set: C3 3A 18, 3B 12, 3C 17, mixed 14 · C6 6A 10, 6B 11, mi
 | O 8.3A | 8 | T1 3, T3 2, T4 2, T5 1 |
 | O 8.3B | 22 | T3 7, T5 3, T6 5, T11 2, T13 5 |
 | O review | 15 | T3 2, T4 1, T5 2, T6 2, T7 2, T8 2, T9 1, T10 1, T11 2 |
-| O assessment | 35 | T1 2, T2 3, T3 3, T4 2, T5 5, T6 6, T7 2, T8 4, T10 6, T11 1, T13 1 |
+| O assessment | 36 | T1 2, T2 3, T3 3, T4 2, T5 6, T6 6, T7 2, T8 4, T10 6, T11 1, T13 1 |
 | O exploration | 1 | T0 1 |
 
 Every question number has at least one row; it was not checked by script that every part has its own mention.
@@ -86,4 +86,4 @@ Other statements (book sequences, most exercise-row contents, most printed defec
 - No textbook answer pages were supplied, so book answers were not compared. Every answer in cases.md is the reader's own working; a script re-checked only a subset (books-notes).
 - The packs were not compared with published AQA papers; paper year, series and level are unprinted and unconfirmed. Legacy reprints in Cambridge mixed practice were matched on data (catalogues §6).
 - Oxford printed p251.
-- No independent audit yet.
+- Sonnet-agent audit on 22 Dec 2026 (current papers, legacy papers, textbooks); its findings are handled in correction-register.md §D. No independent audit.

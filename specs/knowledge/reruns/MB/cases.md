@@ -4,7 +4,7 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 
 ## Reading it
 
-- One row per worked example, activity, exercise question or question part, and assessment question. Where one question has several independent parts, each part has its own row or its values are listed together in one row when the parts differ only in numbers (the part letters are then named).
+- One row per worked example, activity, exercise question or question part, and assessment question. Exception: of Hodder's discussion points only those on H p121 and p127 have rows; those on p131, p141 and p143 do not. Where one question has several independent parts, each part has its own row or its values are listed together in one row when the parts differ only in numbers (the part letters are then named).
 - **Answer** is this agent's own working, done from the question; the books' printed answers were not supplied. Where a printed worked solution differs, the row says so.
 - **Grouping** into T0–T13 is this agent's own judgement (J). A question whose parts span two ideas is placed with its main idea, or split with each part's ID.
 - **Locator**: `C3 p` = page of Cambridge chapter 3 PDF (p32–37 are `C3b.pdf` p1–6); `C6 p` = page of Cambridge chapter 6 PDF; `H6 p` = Hodder printed page (PDF page = printed − 119); `O p` = Oxford printed page. Hodder exercise rows give the exercise's page range, not the single page.
@@ -43,7 +43,7 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 | C3 3A-3 | C3 p10 | car 15 m/s, momentum 18 000 | mass | 1.2 t | — | reverse for m |
 | C3 3A-4 | C3 p10 | 6 N for 20 s | impulse | 120 N s | constant F | I = Ft |
 | C3 3A-5 | C3 p10 | 6 N for 2 min | impulse | 720 N s | constant F | time unit |
-| C3 3A-6 (rows) | C3 p10 | before/after velocities of mass m as diagrams (4→6 same way; 4→2; 4→6 reversed; 8 and 3 opposite, both orders) | impulse in terms of m | +2m; −2m; −10m; +5m; +11m (positive = the right in the diagrams) | — | sign from direction |
+| C3 3A-6 (rows) | C3 p10 | table of before/after velocities of mass m with direction arrows (4→6 same way; 4→2; 4→6 reversed; 8 → 3 both leftward; 3 leftward → 8 rightward) | impulse in terms of m | +2m; −2m; −10m; +5m; +11m (positive = to the right, as the table states) | — | sign from direction |
 | C3 3A-7 | C3 p10 | 600 kg boat at rest, 10 N, 5 min | speed | 5 m/s | — | Ft = mv |
 | C3 3A-8 | C3 p10 | 600 kg at 8 m/s, drag 10 N | time to halve speed | 240 s | constant drag | solve for t |
 | C3 3A-9 | C3 p10 | 1.2 kg bird at 15 m/s, 0.6 N tail wind 10 s | speed | 20 m/s | force along motion | add to u |
@@ -129,9 +129,9 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 | O 8.3B-10 | O p252–253 | 4 kg at 10, F = t²/2 (0–4), 12−t (4–12) | impulse, v | 128/3 N s; 20.7 m/s | along motion | piecewise |
 | O 8.3B-11 | O p252–253 | 400 kg at 5 m/s; graph 0→80 (2 s), flat to 3, 0 at 5 | impulse, v | 240 N s; 5.6 m/s | direction of force not stated | graph |
 | O 8.3B-12a–c | O p252–253 | 20 kg box from rest; triangle to 12 N at 4 s, 0 at 8 s | impulse; v; t for v=0.6 | 48 N s; 2.4 m/s; √8 ≈ 2.83 s | — | inverse on a graph |
-| O R-10 | O p254–255 | 2 kg at 9, F = 3t²−6t+2, 3 s | impulse, v | 6 N s; 12 m/s | along velocity | — |
-| O R-15 | O p254–255 | 0.5 kg at rest, F = 2t+4, 4 s | impulse; v; t at half v | 32 N s; 64 m/s; 2.47 s | **FAL** | inverse |
-| O A-9c (b in print) [3] | O p258 | resistive R = k(1+2t) stops hammer+post in 0.02 s | k | ≈ 5880 | weight ignored (J) | variable resistance |
+| O R-10 | O p255 | 2 kg at 9, F = 3t²−6t+2, 3 s | impulse, v | 6 N s; 12 m/s | along velocity | — |
+| O R-15 | O p255 | 0.5 kg at rest, F = 2t+4, 4 s | impulse; v; t at half v | 32 N s; 64 m/s; 2.47 s | **FAL** | inverse |
+| O A-9c [3] | O p258 | resistive R = k(1+2t) stops hammer+post in 0.02 s | k | ≈ 5880 | weight ignored (J) | variable resistance |
 | O A-14b [4] | O p259 | 0.16 kg ball, cushion force kt²(3−8t), 0.1 s | k | 2380 | needs A-14a impulse 1.904 N s | impulse from T11 |
 | O A-26a,b [2+2] | O p260 | 8 kg at 2, F = 3t²+1, 4 s | impulse; v | 68 N s; 10.5 m/s | along motion | — |
 
@@ -150,7 +150,7 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 | O 8.3-Eg2 | O p249 | pipe 0.02 m², water at 15 m/s into wall, 1000 kg/m³ | force | 4500 N | no rebound | mass per second |
 | O 8.3A-4a,b | O p249–250 | pipe radius (2 cm, 12 m/s), (15 mm, 20 m/s) | force | 181 N; 283 N | no rebound | area from radius |
 | O 8.3A-5 | O p249–250 | rain 1.2 cm in 2 h, strikes at 72 m/s | force per m² | 0.12 N | stops on impact | rate from depth |
-| O R-9 | O p254–255 | pipe 0.03 m², 25 m/s | force | 18 750 N | no rebound | — |
+| O R-9 | O p255 | pipe 0.03 m², 25 m/s | force | 18 750 N | no rebound | — |
 | O A-2 [3] | O p257 | 2 kg at 8, braking force 2t N | time to rest | 4 s | along line | ∫ braking |
 | O A-9b [2] | O p258 | hammer+post stopped in 0.02 s | constant resistance | 6000 N | weight ignored (J) | uses A-9a |
 
@@ -222,14 +222,14 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 | O 8.3B-1 | O p252–253 | 2 kg at 12, 3 kg at 6 same way, coalesce | impulse A on B | 7.2 N s | — | impulse after coalescing |
 | O 8.3B-13 | O p253 | bullet m at u embeds in disc M at v | impulse on disc | mM(u−v)/(m+M) | embed | symbolic |
 | O 8.3B-15a,b | O p253 | 1.25 kg shell at 380 from 50 kg gun; gun stopped over 1 m | impulse, recoil speed; force | 475 N s, 9.5 m/s; 2256 N | constant retarding force | energy follow-up |
-| O R-1 | O p254–255 | 2 kg at 10, 4 kg at 8 head-on; B stops | A's velocity | 6 m/s reversed | — | — |
-| O R-6 | O p254–255 | 10 t at 3 couples 5 t at rest | speed; impulse | 2 m/s; 10 000 N s | — | — |
+| O R-1 | O p254 | 2 kg at 10, 4 kg at 8 head-on; B stops | A's velocity | 6 m/s reversed | — | — |
+| O R-6 | O p255 | 10 t at 3 couples 5 t at rest | speed; impulse | 2 m/s; 10 000 N s | — | — |
 | O A-5a,b [2+2] | O p257 | 0.1 kg at 100 into 2 kg block: passes out at 40; embeds | block speed | 3 m/s; 4.76 m/s | free block | emerge vs embed |
 | O A-6a,b [2+2] | O p257 | 3m at 2v and 4m at v couple | speed, same/opposite | 10v/7; 2v/7 | — | symbolic |
 | O A-7a,b [3+4] | O p257 | 10 kg at 5, m opposite at 2; A leaves at 3 | v_B with m = 3; show m ≤ 4 | 14/3 m/s; as 8.1B-15 | — | same stem as 8.1B-15 |
 | O A-18a,b [2+2] | O p260 | 4 kg at 6 and m at 1 coalesce at 3 | m; if opposite | 6 kg; 1.8 m/s the 4 kg's way | — | — |
 | O A-20 [3] | O p260 | 500 kg gun, 5 kg shell at 200 | recoil | 2 m/s | free to move | — |
-
+| O A-9a [2] | O p258 | 6 kg sledgehammer at 20 m/s strikes a 2 kg post and stays in contact | common speed just after impact | 15 m/s | weight neglected during impact (J) | coalesce; used in A-9b, A-9c |
 
 ## T6. Strings and rods: impulsive tension or thrust
 
@@ -253,8 +253,8 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 | O A-15a [2] | O p259 | A 1, B 2 on slack string; C 2; B sent at 6 toward C | common speed | 4 m/s | — | — |
 | O A-15b [4] | O p259 | B then hits C, e = 0.5 | impulse on C | 6 N s | — | — |
 | O A-15c [4] | O p259 | after string tight again | show no more collisions | common 2 m/s, C at 3 | e between A and B not given | A must reach B first: missing data (defect O-9) |
-| O 8.2B-7a | O p246 | A 1 kg at rest, B 3 kg sent away (slack string) to wall e = ½, returns to hit A, e = ½ (all impacts) | velocities after A–B | A 9u/16, B 5u/16 (toward A's side) | — | wall then collision |
-| O 8.2B-7b | O p246 | string tightens again | common speed | 3u/8 | — | — |
+| O 8.2B-7a | O p247 | A 1 kg at rest, B 3 kg sent away (slack string) to wall e = ½, returns to hit A, e = ½ (all impacts) | velocities after A–B | A 9u/16, B 5u/16 (toward A's side) | — | wall then collision |
+| O 8.2B-7b | O p247 | string tightens again | common speed | 3u/8 | — | — |
 | O 8.2B-11a | O p247 | X 2, Y 4 on slack string, Z 4; Y sent toward Z at 6; taut first | common speed; after Y–Z, e = ½ | 4 m/s; Y 1, Z 3 | — | three stages |
 | O 8.2B-11b | O p247 | string tight again | speeds; no more collisions | X and Y 2 m/s, Z 3 | X catches Y (e = ½) before tightening; final 2 either way | geometry is implicit (J) |
 
@@ -284,7 +284,7 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 | O 8.1B-17b | O p241 | after at 45°, q = 3 | speed | 3√2 (p = 8/3) | — | — |
 | O 8.1B-18 | O p241 | 3 kg 4 along x, m 6 along y, coalesce at 45° | speed | 3.39 m/s (m = 2) | **FAL** | perpendicular approach |
 | O R-2 | O p254 | 2 kg 5i+3j, 4 kg 2i−3j coalesce | speed, angle | √10; −18.4° | — | — |
-| O R-3 | O p254 | 5 kg 4 along x, m 2 along y, coalesce at 45° | m, speed | 10 kg; 1.89 | — | — |
+| O R-3 | O p255 | 5 kg 4 along x, m 2 along y, coalesce at 45° | m, speed | 10 kg; 1.89 | — | — |
 | O A-10 [2] | O p258 | 3 kg 3i+2j, 2 kg i−j; first after 2i+j | second | 2.5i+0.5j | — | — |
 | O A-22 [3] | O p260 | 4 kg 5i+2j, 6 kg v; together 2i−4j | v | −8j | coalesce | work back |
 
@@ -321,8 +321,8 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 | O 8.2A-3 | O p244 | 125 and 150 kg cars at 0.6, 0.5 head-on, e = 0.3 | velocities | −0.18, +0.15 | — | zero momentum |
 | O 8.2A-4 | O p244 | 800 g at 15 into identical at rest, e = 0.6 | velocities | 3 and 12 | — | — |
 | O 8.2A-5 | O p244 | 0.24 kg at 8 catches 0.15 kg at 5 (cm/s); rear after 6 | front velocity; e | 8.2; 0.733 | — | cm/s |
-| O R-4 | O p254 | 2 kg at 20, 6 kg at 6 head-on, e = ½ | velocities | −9.25, 3.75 | — | — |
-| O R-7 | O p254 | 3 kg at 12 catches m at 2; after 2 reversed and 6 | m; e; impulse | 10.5 kg; 0.8; 42 N s | — | unknown mass |
+| O R-4 | O p255 | 2 kg at 20, 6 kg at 6 head-on, e = ½ | velocities | −9.25, 3.75 | — | — |
+| O R-7 | O p255 | 3 kg at 12 catches m at 2; after 2 reversed and 6 | m; e; impulse | 10.5 kg; 0.8; 42 N s | — | unknown mass |
 | O A-16 [3] | O p259 | m and 2m at u head-on; after one is twice the speed of the other | speeds | u/2 (m), u/4 (2m), both along 2m's first direction (e = 1/8) | — | case analysis |
 | O A-17 [5] | O p260 | m at 7 catches km at 1; v_B = twice speed of A; e = 0.75 | two k | 5/16 and 17/4 | — | sign of v_A gives two cases |
 | O A-23a,b [2+2] | O p260 | 3 kg at 10 catches 5 kg at 2; rear after 4 | front speed; e | 5.6; 0.2 | — | — |
@@ -333,10 +333,10 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 | Item | Where | Given | Asked | Answer | Conditions | What differs |
 |---|---|---|---|---|---|---|
 | C3 WE3.19a–c | C3 p26–27 | 450 g at 25 m/s into wall, e = 0.8 | rebound; impulse on wall; KE loss | 20 m/s; 20.25 N s; 50.625 J | wall fixed | v = eu |
-| C3 WE3.20a,b | C3 p27–28 | 400 g dropped 2 m, rebounds 1.5 m | impulse; e | ≈ 4.67 N s (g = 9.8); √3/2 | smooth floor stated | energy/suvat first; defect C3-4 |
+| C3 WE3.20a,b | C3 p27–28 | 400 g dropped 2 m, rebounds 1.5 m | impulse of the ball on the ground, in terms of g; e in surd form | 0.4(√(3g) + √(4g)) N s, vertically down, on the ground (≈ 4.67 for g = 9.8); e = √3/2 | smooth floor stated | energy/suvat first; defect C3-4 |
 | C3 3C-1a–c (rows i–v) | C3 p31 | table of m, u, e | rebound speed; impulse; KE loss | (1.2, 5.2m, 7.28m); (10, 20m, 0); (0, 60m, 1800m); (32, 72m, 288m); (6, 16m, 32m) | wall fixed | table practice |
 | C3 3C-4a–c | C3 p31 | 1.5 kg at rest, blow 24 N s, wall, rebounds at 12 | e; impulse; KE loss | 0.75; 42 N s; 84 J | — | impulse first |
-| C3 3C-5a–c | C3 p31–32 | m, impulse J, rebound v | e; impulse from wall; KE loss | mv/J; J+mv; J²/(2m) − ½mv² | — | symbolic |
+| C3 3C-5a–c | C3 p32 | m, impulse J, rebound v | e; impulse from wall; KE loss | mv/J; J+mv; J²/(2m) − ½mv² | — | symbolic |
 | C3 3C-9 | C3 p32 | dropped 2 m, e = 0.6 | bounce height | 0.72 m | vertical | h ∝ e² |
 | C3 3C-12 | C3 p32 | drop height h1, bounce h2 | ratio | h1 : h2 = 1 : e² | — | general |
 | C3 3C-16 | C3 p33 | 500 g dropped 2.5 m rebounds 2 m, g = 10 | impulse | ≈ 6.7 N s up | — | two heights |
@@ -349,8 +349,8 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 | H6 6.3-13(i–vi) | H6 p135–138 | ball dropped from h, e, repeated bounces | time and speed; heights; times; total time; total distance | √(2h/g), √(2gh); e²h, e²ⁿh; √(2h/g)(1+2e(1−eⁿ⁻¹)/(1−e)); √(2h/g)(1+e)/(1−e); h(1+e²)/(1−e²) | vertical | infinite series |
 | H6 6.4-12(i),(ii) | H6 p145–147 | ball leaves table height h at u; bounces, e | time moving; horizontal distance | bouncing ends after √(2h/g)(1+e)/(1−e); u times it | smooth floor | ball keeps sliding after bouncing stops (J) |
 | O 8.2B-1a,b | O p246 | dropped 4 m, rebounds 3 m | speeds; e | 8.85, 7.67; 0.866 | g = 9.8 printed with wrong unit | defect O-6 |
-| O 8.2B-10 | O p246–247 | dropped 5 m, e = 0.5, g = 10 | time to rest | 3 s | — | geometric series |
-| O R-5 | O p254 | dropped 9 m, rebounds 1 m, g = 10 | e; distance to third impact | 1/3; 101/9 ≈ 11.2 m | — | distance series |
+| O 8.2B-10 | O p247 | dropped 5 m, e = 0.5, g = 10 | time to rest | 3 s | — | geometric series |
+| O R-5 | O p255 | dropped 9 m, rebounds 1 m, g = 10 | e; distance to third impact | 1/3; 101/9 ≈ 11.2 m | — | distance series |
 
 ## T10. Successive collisions and conditions for further collisions
 
@@ -358,11 +358,11 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 |---|---|---|---|---|---|---|
 | C3 WE3.21a,b | C3 p29–30 | P 3m at u into Q 2m at rest (e = 0.4), Q to wall (e = 0.5) | velocities after wall; further collision? | v_P 0.44u, Q 0.84u then 0.42u back; yes (P toward wall, Q away) | grooved, smooth | printed "0.4" for 0.42u (defect C3-5) |
 | C3 WE3.22 | C3 p30–31 | P 2m at 6 into Q 4m, e = 0.8; wall e | range of e for second collision | v_P −1.2, v_Q 3.6; e > 1/3 | e ≤ 1 | inequality |
-| C3 3C-7 | C3 p31–32 | A 200 g at 10, wall e = 0.6, then B 400 g at rest; A stops | B speed; e of A–B | 3; 0.5 | — | wall first |
+| C3 3C-7 | C3 p32 | A 200 g at 10, wall e = 0.6, then B 400 g at rest; A stops | B speed; e of A–B | 3; 0.5 | — | wall first |
 | C3 MP3-9a(i),(ii) | C3 p35–36 | A m, B 2m, C 6m; e_AB = 2/3; A at u | show B = 5u/9; A's speed | A u/9 reversed | — | AQA 2015 tag |
 | C3 MP3-9b | C3 p36 | B then hits C with e | condition for B to hit A again | e > 3/5 | — | symbolic inequality |
 | C3 MP3-9c | C3 p36 | equal radii | explain why size need not be modelled / line of centres | equal radii keep centres on the line, so impacts are direct | — | explain (wording of model is J) |
-| C3 MP3-11a–d | C3 p36 | 1, 3, x kg; A at 3u; e = 1/3 | velocities; w; condition; impulse | A 0, B u; w = 4u/(3+x); x > 9; 5u/2 at x = 5 | — | AQA 2010 tag |
+| C3 MP3-11a–d | C3 p36 | 1, 3, x kg; A at 3u; e = 1/3 | velocities; w; condition; impulse | A 0, B u; w = 4u/(3+x); B after hitting C: u(9 − x)/(3(3 + x)) (modulus is the speed); x > 9; 5u/2 at x = 5 | — | AQA 2010 tag |
 | C3 MP3-12a,b | C3 p36–37 | spheres 2m, m; impulse J gives A speed 2u; e = 2/3 | J; velocities | 4mu; 8u/9, 20u/9 | — | AQA 2014 tag |
 | C3 MP3-12c | C3 p37 | B s from wall, radius r | show A's centre distance from wall when B hits | (3s+12r)/5 | finite radius | geometry of centres |
 | C3 MP3-12d | C3 p37 | wall e = 2/5 | where they meet again | B's centre at r + 3(s−r)/10 = (3s+7r)/10 from the wall | finite radius | relative motion |
@@ -373,9 +373,9 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 | O 8.2-Eg3 | O p245 | P 1 kg at 10 into Q 3 kg (e = 0.4), Q to wall e | e for second collision | −0.5, 3.5; e > 1/7 | — | inequality |
 | O 8.2-Eg4 | O p246 | 3, 2, 1 kg; first e = 1, second e | range for no more collisions | printed 0 < e < 4/11; correct range includes e = 0 | — | defect O-3 |
 | O 8.2B-2 | O p246 | P 2 kg at rest; Q 4 kg at 10 hits wall e = ½, couples with P | speed | 10/3 | — | wall then coalesce |
-| O 8.2B-3 | O p246 | Y 4 kg 2 m/s and Z m 4 m/s to opposite walls, e = ⅓; then both stop | m | 2 kg | — | both to rest implies e = 0 between them |
-| O 8.2B-6 | O p246 | R 2 kg at rest; S m at u to wall, returns, stops on hitting R; wall e = 0.75 | m | 1.5 kg | e_RS = 0.75 (all impacts) | — |
-| O 8.2B-8 | O p246 | B 2 kg between 30 kg A and wall, e = 0.6 | show B stops after second hit on A | v_B = 0, v_A = 0.12u | — | two ball impacts and one wall |
+| O 8.2B-3 | O p247 | Y 4 kg 2 m/s and Z m 4 m/s to opposite walls, e = ⅓; then both stop | m | 2 kg | — | both to rest implies e = 0 between them |
+| O 8.2B-6 | O p247 | R 2 kg at rest; S m at u to wall, returns, stops on hitting R; wall e = 0.75 | m | 1.5 kg | e_RS = 0.75 (all impacts) | — |
+| O 8.2B-8 | O p247 | B 2 kg between 30 kg A and wall, e = 0.6 | show B stops after second hit on A | v_B = 0, v_A = 0.12u | — | two ball impacts and one wall |
 | O 8.2B-9 | O p247 | 6, 4, 8 kg; P at 15; e = 3/5 | velocities and show no more | 1.33, 5.15, 7.68 after three impacts | — | three impacts |
 | O R-11 | O p255 | 1, 2, 4 kg; B and C head-on at 10, 8, e = 0.5 | show B then hits A; final | A 8, B 4 one way, C 1 the other | — | — |
 | O A-12a [4] | O p258 | A 2 kg at 10 catches B 1 kg at 5, e = 0.5 | velocities | 7.5, 10 | — | — |
@@ -402,8 +402,8 @@ Energy questions are placed with the impact they belong to; kinetic-energy proof
 | C6 6B-6a,b | C6 p13 | 800 g at 4, 45°, e = 0.6 | velocity; impulse | 3.30 at 31.0°; 3.62 N s | **A** | — |
 | C6 6B-10a,b | C6 p13 | 160 g at 5, 35°, e = 0.8 | velocity; KE loss | 4.69 at 29.3°; 0.237 J | **A** | cushion context |
 | C6 6B-11 | C6 p13–14 | cushion, then a perpendicular cushion, e = 0.8 both | speed and direction | 0.8u, reversed parallel to start (angle 90°−θ to second cushion) | **A** | two walls; wording of figure needed |
-| C6 MP6-3a,b | C6 p15–16 | 4 m/s at α, leaves at 40°, e = 2/3 | α; speed | 51.6°; 3.24 | **A** | AQA 2010 tag; reverse |
-| C6 MP6-7a,b | C6 p16–17 | table: ball from C into corner P, u at 60° | show e ≈ 0.813; impulse ≈ 0.236u | as stated | **A** | AQA 2012 tag; geometry then e |
+| C6 MP6-3a,b | C6 p15–16 | 4 m/s at α, leaves at 40°, e = 2/3 | show tan α = (3/2) tan 40°; speed | 51.5°; 3.25 | **A** | AQA 2010 tag; reverse |
+| C6 MP6-7a,b | C6 p16–17 | table: ball from C into corner P, u at 60° | find e; show impulse ≈ 0.236u | e ≈ 0.813; as stated | **A** | AQA 2012 tag; geometry then e |
 | C6 MP6-7c,d | C6 p17 | — | time; assumption | 2.4/u; smooth cushion keeps parallel component | **A** | — |
 | H6 Eg6.12(i–iii) | H6 p143–144 | 0.2 kg at 12, 75°, e = 0.5 | impulse on ball, on plane; KE loss | 3.48 N s; 3.48 down; 10.1 J | smooth plane | — |
 | H6 Eg6.13 | H6 p144 | 10 at 60°, e = ⅓ | velocity | 5.77 at 30° | — | — |
@@ -421,14 +421,14 @@ Energy questions are placed with the impact they belong to; kinetic-energy proof
 | O 8.2-Eg2 | O p243 | 20√3i − 20j, e = 0.8 | velocity; angle | 20√3i+16j; 24.8° | — | defect O-2 |
 | O 8.2A-6a–d | O p244 | u_x, u_y, e (four sets) | velocity; angle | 4i+3j, 36.9°; 3i+j, 18.4°; 2i+2j, 45°; 1.2i+7.2j, 80.5° | — | — |
 | O 8.2A-7 | O p244 | 3i−4j, e = 0.5 | velocity; change of direction | 3i+2j; 86.8° | — | deflection |
-| O 8.2B-4 | O p246 | 6i−4j → ai+2j | a, e | 6; 0.5 | — | reverse |
-| O 8.2B-5 | O p246 | 5i−3j, e = 0.8 | speed, angle | 5.55, 25.6° | — | — |
+| O 8.2B-4 | O p247 | 6i−4j → ai+2j | a, e | 6; 0.5 | — | reverse |
+| O 8.2B-5 | O p247 | 5i−3j, e = 0.8 | speed, angle | 5.55, 25.6° | — | — |
 | O 8.2B-12 | O p247 | ball falls at 10 onto 30° slope, leaves horizontally | e | 1/3 | **FAL** | inclined plane |
 | O 8.2B-13 | O p247 | falls 10 m onto 45° plane, e = 0.2, g = 10 | speed, direction | 10.2 at 33.7° below horizontal | **FAL** | — |
 | O 8.3-Eg4 | O p250 | 3i−4j, plane ∥ x, e = 0.5 | velocity; impulse | 3i+2j; 12j N s | — | diagram label defect O-4 |
 | O 8.3B-2 | O p252 | 5 kg 2i−3j, e = 0.2, plane along x | velocity; impulse | 2i+0.6j; 18j N s | — | — |
 | O 8.3B-3 | O p252 | 6 kg −4i+3j, e = 0.6, plane along y | velocity; impulse | 2.4i+3j; 38.4i N s | — | plane along y |
-| O R-8 | O p254 | 4 kg 5i−2j, wall along x, e = 0.5 | velocity; impulse | 5i+j; 12j N s | — | — |
+| O R-8 | O p255 | 4 kg 5i−2j, wall along x, e = 0.5 | velocity; impulse | 5i+j; 12j N s | — | — |
 | O R-13 | O p255 | 1 kg at 20, 30°, e = 0.4 | angle; impulse | 13.0°; 14 N s | **FAL** | — |
 | O A-14a(i–iii) [1+2+4] | O p259 | 0.16 kg 5i−7j, e = 0.7, smooth cushion along i | why x unchanged; y; change of direction | no impulse along cushion; 4.9; 98.9° | — | — |
 
@@ -437,7 +437,7 @@ Energy questions are placed with the impact they belong to; kinetic-energy proof
 | Item | Where | Given | Asked | Answer | Conditions | What differs |
 |---|---|---|---|---|---|---|
 | C6 WE6.5 | C6 p9–10 | 2 kg hits rough wall at 40°, 5 m/s; leaves at 30°, 4 m/s | impulse | 10.45 N s at 86° to the wall | **A**; rough | triangle |
-| C6 WE6.6 | C6 p10–11 | 160 g ball 30 m/s struck to 40 m/s at 40° to original path | impulse | 10.5 N s | **A** | 140° triangle |
+| C6 WE6.6 | C6 p10–11 | 160 g ball at 30 m/s sent back at 40 m/s, 40° to the line of approach (deflected 140°) | impulse | 10.5 N s | **A** | 140° triangle |
 | C6 WE6.7 | C6 p11 | 5 kg at 4i, blow 15 N s along j | velocity | 5 m/s at 36.9° | **A** | inset axes drawn swapped (defect C6-3) |
 | C6 6B-7 | C6 p13 | 2 kg 4i, impulse −6j | velocity | 4i−3j: 5 at 36.9° | **A** | — |
 | C6 6B-8 | C6 p13 | 6 kg 8i, impulse 10 j | KE change | gain 8.33 J | **A** | energy from |I|²/2m |

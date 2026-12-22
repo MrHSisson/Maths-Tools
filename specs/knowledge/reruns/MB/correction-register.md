@@ -47,3 +47,40 @@ Earlier calculation gaps named for this topic:
 | L2-25 impossible data | Kept as printed, flagged; not to be reused | recomputed in the legacy record (e = −1/11) |
 | Oxford p251 | Missing; nothing rests on it | as F-MB-3 |
 | Exercise 8.3A length | Six | as F-MB-4 |
+
+## D. Audit, Sonnet round
+
+Three fresh-context Sonnet agents audited the rebuild on 22 Dec 2026 against `../audit-criteria.md` (reports in `agent-audit/`). Each finding was then checked against the source page or recomputed before the file was changed. This is an agent audit and its fixes, not an independent approval.
+
+| Part | Blockers | Discrepancies |
+|---|---|---|
+| Current papers and specification (`sonnet-current.md`) | 0 | 16 |
+| Legacy papers (`sonnet-legacy.md`) | 1 | 9 |
+| Textbooks (`sonnet-books.md`) | 0 | 20 |
+| Total | 1 | 45 |
+
+**Blocker (legacy B1).** The bounds rule said to substitute e = 0 and e = 1. That is wrong when a direction or collision condition narrows e: in L2-4(b)(ii), 0 ≤ e < 1/2, so 4mu/3 ≤ I < 2mu, and e = 1 would give 8mu/3. **Fixed** in roadmap §3 Stage 4 (ends of the admissible range, with strictness) and in the F3 bounds row of catalogues §6.
+
+**Main discrepancies fixed.**
+
+| Area | Fix |
+|---|---|
+| Counts and labels | momentum-only work is 48 of 111 entries and 7 of 34 current (was 44 and 5); F3 is the largest family by marks and in the current pack, not by entries; F5 relabelled |
+| Chain shapes | every family member now appears in a shape row (F4, F5, F8, F9, F10, C-12 and L1-38 were missing) |
+| Lists in the roadmap | follow-on parts, explanation parts, further-collision parts, variable force outside F6, the "head on" wording, the string rule's condition |
+| Examiner reports | missing errors added to catalogues §8 (with new rows E23, E24), the current ER table and the legacy summary table |
+| Scope, diagrams, marking | S3–S5, S8, S11, P10, P14, M3, M7; which exam figures show what |
+| Printed defects | C-23(c) scheme line added (PD-16); Oxford signed e formula added (O-11); Hodder "magnitude" wording is on p126 as well as p153 |
+| Textbook rows and locators | C6 MP6-3 values (51.5°, 3.25); descriptions or asked values for C3 3A-6, WE3.20, MP3-11, C6 WE6.6, MP6-7; a row added for O A-9a (cases now 390, Oxford 148, T5 72); Oxford, Cambridge and specification page numbers; textbook order of teaching |
+
+**Also found while fixing, and fixed.** C3 3A-6 is a table, not a diagram (cases and catalogues §5). C3 3C-5 is on p32, like 3C-7. The books notes said Oxford teaches variable force before restitution; it teaches it after. Catalogues P14 cited O 8.3B Q19, a rod, as a string case. C-24(b) added to the explanation parts.
+
+**Not applied as suggested.**
+
+| Finding | What was done instead, and why |
+|---|---|
+| Legacy D4 and D7, L2-1(b) as "impulse on a sphere" | L2-1(b) gives the impulse and asks for e, so it stays under "e found from later data" and is not repeated in the new impulse row |
+| Books D13 | "set, not taught" is limited to the supplied pages, because printed p251 is missing |
+| Books D20 (rows for three Hodder discussion points) | no rows added; cases.md now says which discussion points have rows |
+
+No finding was rejected as wrong.
