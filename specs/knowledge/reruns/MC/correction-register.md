@@ -150,3 +150,13 @@ The agent did not view most Hodder pages, Oxford pages 1, 4–10 and 13–18, or
 
 **State after the Sonnet round:** blockers found 4 (formulas 2, structure 2, exam record 0), all fixed. Open items are discrepancies. Next: the Opus round, which is pending and runs only if the launch is accepted; MC is marked agent-audited (Sonnet) with no independent approval.
 
+
+### J. Opus round (22 Dec 2026, fresh agents that did not read the Sonnet reports)
+
+Reports: [opus-examrecord.md](agent-audit/opus-examrecord.md) and [opus-formulas.md](agent-audit/opus-formulas.md); the structure report (opus-structure) is still to come.
+
+- **Exam record:** 0 blockers, 15 discrepancies (credit codes C-30, C-17(c), L1-11(b)(i); 1 s.f. answers C-17(a), C-44; C-46(b) alternative conclusion; L2-15(a)(ii) graph shape; six printed scheme slips and the L2-28 question misprint; two step labels). All fixed in exam-record.md and catalogues §8.2; the notes on step tags (K2 on C-28, L1-18, L1-20, L1-42, L1-44) are left to the structure round.
+- **Formulas:** 4 blockers, all checked on the page images by me and fixed: B1 power of an angled force (P = Fv cosθ, A-level, H5 p111 and O 7.1A Q14–15) was missing from FM8 and Stage 5; B2 Cambridge WE 1.17–1.19 are all level road and WE 1.19 has resistance k v^(1/2), missing from FM10 and Stage 6, with the slope form anchored to C5 WE 5.19–5.20, H5 Example 5.15 and O Example 6; B3 C1 MP1 Q17 is a speed–time graph, not force–distance; B4 only O Example 1(c), not (b), is flagged "Full A Level". Printed defects from this round (C5 WE 5.10(b) 37 should be 27.4, and others) are in §8.2.
+- **Formulas, discrepancies still open:** D5–D12 and D15–D25 of the report (condition wording on FM1, FM2, FM7, FM12, FM13 and FM14; FM6 and FM11 anchors; section 1 and 4.1a locator and description slips; FM18 anchor). None would change what is built.
+
+Both rounds are agent audits, not independent approval.

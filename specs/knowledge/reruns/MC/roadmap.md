@@ -42,14 +42,14 @@ The books differ in order (catalogues §1). This is the order that all five sour
 - Where students go wrong: the wrong height (E20 and E34: 1.2cos20° for 1.2(1 − cos20°); E49: 5cos20° for 5cos70°); one of two energies used (E6); constant-acceleration equations where energy was required (E10, E29, E73).
 
 ### Stage 5. Power
-- Average power = work ÷ time, in watts (C1 p15; O p207; FM7). Power of a force moving at speed v: P = F v, the power at that instant if F or v varies (C1 p16; O p207; FM8).
+- Average power = work ÷ time, in watts (C1 p15; O p207; FM7). Power of a force moving at speed v: P = F v when F acts along the motion, the power at that instant if F or v varies (C1 p16; O p207; FM8). P = F v cosθ for a force at an angle is A-level only (H5 p111; O 7.1A Q14–15).
 - Pumps: power = potential plus kinetic energy gained per second (C1 WE 1.16; FM11).
 - Exam: short items (C-4, C-23, C-47), pump and work-over-time items (F13: C-28, L1-18).
 - Where students go wrong: confusing work and power (E23, E27); using the wrong force in P = Fv (E3); multiplying by a speed instead of dividing by 60 s (E50); leaving the answer in W when kW was asked (E39, E25).
 
 ### Stage 6. Vehicles: drive, resistance and constant power
 - The driving force of an engine of power P at speed v is P/v (FM8). Newton's second law then gives D − R (∓ mg sinθ) = ma (FM9). At steady or maximum speed D = R, plus the weight component up a slope and minus it down one (C-52 and L1-28(c) are downhill).
-- Resistance laws printed: constant, kv (the form in C-10, C-38, C-41, C-50, L2-3, L2-5 and L2-34), kv² in a differential-equation item (L1-40) and with P = Fv (Oxford 7.1B Q16, Q17, printed p215), a resistance 600 + v² with engine power proportional to speed (Oxford 7.1B Q15, printed p214), and k v^(3/2) in one Cambridge exercise (FM10). Power is not always a fixed value.
+- Resistance laws printed: constant, kv (the form in C-10, C-38, C-41, C-50, L2-3, L2-5 and L2-34), kv² in a differential-equation item (L1-40) and with P = Fv (Oxford 7.1B Q16, Q17, printed p215), a resistance 600 + v² with engine power proportional to speed (Oxford 7.1B Q15, printed p214), k v^(1/2) in Cambridge WE 1.19 (level road) and k v^(3/2) in one Cambridge exercise (FM10). Power is not always a fixed value.
 - Exam: 18 level-road entries and 6 slope entries (F11, F12). The chain read from the members listed in catalogues §5.1 (C-10, C-15, C-38, C-41, C-50, L1-10, L1-28) is: at maximum speed set the drive equal to the resistance to get the constant k or the power, then find the drive at a different speed and hence the acceleration, and sometimes critique the model (catalogues §5.1).
 - Where students go wrong: the same driving force at two speeds (E18); the driving force confused with the resultant (E18, E41, E44); not stating that the drive equals the resistance when "fully justify" is asked (E12); the weight component added or subtracted wrongly (E39, E56, E60, E65); speeds not converted from km h⁻¹ (E25).
 
