@@ -62,7 +62,7 @@ The books differ in order (catalogues §1). This is the order that all five sour
 - EPE = λx²/2l = ½kx² (C5 pp9–10; both forms are required, Cm40; FM13). A slack string stores no energy. Between two extensions the change is λ(x₂² − x₁²)/2l.
 - The work done stretching a string from its natural length to extension e is λe²/2l, proved by integration (C5 Proof 1; FM14). The exam proofs ask for an integral with limits in L1-3 and L1-20; L1-42 and L1-44 also credit a justified area under the straight line (average force × distance).
 - The energy equation with friction and gravity (FM15). Friction acts over the distance moved, not the extension (FM18).
-- Exam: the biggest block after gravity-only energy: horizontal release (F7: 12 entries), vertical or inclined release with a quadratic in the extension (F8: 19 entries), a maximum-speed force balance followed by energy (F9), and the proof (F10: L1-3, L1-20, L1-42, L1-44).
+- Exam: the biggest block after gravity-only energy: horizontal release (F7: 12 entries), vertical or inclined release (F8: 19 entries: 11 need a quadratic in the extension, 6 go from stored energy to a speed or a verdict, 2 find λ or k; four of the seven current-paper entries need no quadratic), a maximum-speed force balance followed by energy (F9), and the proof (F10: L1-3, L1-20, L1-42, L1-44).
 - Where students go wrong: the wrong or missing elastic term (E4, E19, E42, E67, E81); the extension treated as the distance moved (E22, E53, E61, E68); forgetting the string is still stretched where the body next rests (E46, E48); mixing terms from different points (E74); choosing the wrong root of the quadratic (E55, E67, E74, E80).
 
 ### Stage 9. Modelling and interpretation

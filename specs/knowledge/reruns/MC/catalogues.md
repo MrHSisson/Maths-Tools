@@ -227,7 +227,7 @@ A chain is the sequence of tasks one question asks in order. "Family" below is m
 | F5 | Variable force by integration (or graph) feeding work or an energy balance | 2 | 2 / 0 / 0 | C-24, C-31 |
 | F6 | Static Hooke equilibrium (force balance, no energy) | 1 | 1 / 0 / 0 | C-1 |
 | F7 | Elastic release on a horizontal surface or slack-point release (smooth or rough) | 12 | 1 / 7 / 4 | C-3, L1-6, L1-12, L1-15, L1-24, L1-35, L1-37, L1-39, L2-8, L2-12, L2-14, L2-23 |
-| F8 | Elastic energy with vertical or inclined motion: energy balance; a quadratic in the extension arises in many of the 19 but is not compulsory in all (C-11 and C-36 do not need one) | 19 | 7 / 2 / 10 | C-11, C-16, C-27, C-36, C-46, C-48, C-54, L1-26, L1-32, L2-4, L2-6, L2-11, L2-16, L2-18, L2-21, L2-27, L2-31, L2-33, L2-36 |
+| F8 | Elastic energy with vertical or inclined motion: energy balance; a quadratic in the extension arises in 11 of the 19 (F8a) but not in the other 8: six go from stored energy to a speed or a verdict (F8b) and two find λ or k (F8c), see §5.2 | 19 | 7 / 2 / 10 | C-11, C-16, C-27, C-36, C-46, C-48, C-54, L1-26, L1-32, L2-4, L2-6, L2-11, L2-16, L2-18, L2-21, L2-27, L2-31, L2-33, L2-36 |
 | F9 | Elastic maximum speed: force balance for the equilibrium extension, then energy | 2 | 2 / 0 / 0 | C-7, C-51 |
 | F10 | Proof of the elastic work formula, with later parts on the same string | 4 | 0 / 4 / 0 | L1-3, L1-20, L1-42, L1-44 |
 | F11 | Vehicle power, mainly on a level road: P=Fv, steady speed, resistance kv, acceleration at another speed (L1-28, L1-41, L1-43 and L2-34 include parts on a slope) | 18 | 8 / 7 / 3 | C-2, C-10, C-15, C-21, C-35, C-38, C-41, C-50, L1-5, L1-10, L1-22, L1-28, L1-31, L1-41, L1-43, L2-3, L2-5, L2-34 |
@@ -251,7 +251,9 @@ The sequence is read from the Record rows of the members, so a family's order ca
 | F5 | integrate the law between limits → equate to the energy change → solve for the constant or the speed → judge a model | C-24, C-31 |
 | F6 | write T = λx/l → substitute | C-1 |
 | F7 | stored energy → speed at the natural length → friction work to find a force or distance → say how air resistance would change the answer | C-3, L2-8, L2-12, L1-35 |
-| F8 | energy at a start → energy at the end with the extension unknown → quadratic → choose the root that fits the stage → a further question on speed, force or what the model ignores | C-16, C-48, L1-26, L2-21, L2-31, L2-33 |
+| F8a | energy at a start → energy at the end with the extension unknown → quadratic → choose the root that fits the stage → a further question on speed, force or what the model ignores (11 entries) | C-16, C-48, C-54, L1-26, L1-32, L2-4, L2-11, L2-21, L2-31, L2-33, L2-36 |
+| F8b | stored energy → speed at the natural length or slack point → free rise, or a verdict (does it reach the fixed point or the prize, does the string go taut again); no quadratic (6 entries; C-11's last part is a force comparison instead) | C-11, C-27, C-36, C-46, L2-18, L2-27 |
+| F8c | a rest position or a speed is given → find λ or k; no quadratic (2 entries) | L2-6, L2-16 |
 | F9 | force balance to find the equilibrium extension → energy equation to the speed there → say how drag changes it. The same maximum-speed step also occurs inside C-18(b) (F4), L1-20(b)(iii) (F10), L1-26(d) (F8) and L1-32 (F8), so F9's count of 2 understates how often it is asked | C-7, C-51 |
 | F10 | prove work = λe²/2l by integration → extension from a force balance → stored energy → speed or maximum speed | L1-3, L1-20, L1-42, L1-44 |
 | F11 | at maximum speed set drive = resistance (and justify it) → get power or the constant k → drive at another speed → acceleration → critique the model | C-10, C-15, C-38, C-41, C-50, L1-10, L1-28 |
@@ -266,7 +268,7 @@ Printed codes where relevant: the credit patterns for the current paper are in t
 
 Entries that repeat another's task, compared by Record row (not by full mark scheme):
 - Exact repeat of a full question: L1-41 and L1-43 (2+3+6) (Codex ledger). L1-36 and L1-38 share (a)–(c) and L1-38 adds (d). L1-42 and L1-44 share (a)–(b)(i), then use a different point (2 m versus 0.9 m), which changes the stored energy and the later tasks.
-- Same task with a different context: the family lists in section 5, in particular F7 (horizontal elastic release), F8 (vertical release with a quadratic) and F10 (proof family). In F2 the literal "ground" is not always the second level (L1-1 is a tree 5 m above the start, L1-13 point B, L1-27 the sea; Codex ledger): the common step is energy to speed at a second level.
+- Same task with a different context: the family lists in section 5, in particular F7 (horizontal elastic release), F8 (vertical or inclined release: a quadratic in 11 entries, otherwise stored energy to speed or a verdict, or finding λ or k) and F10 (proof family). In F2 the literal "ground" is not always the second level (L1-1 is a tree 5 m above the start, L1-13 point B, L1-27 the sea; Codex ledger): the common step is energy to speed at a second level.
 - C-9 (an object projected upward: energy gives the ideal height, then the work against resistance) sits with L2-13 (a ball projected upward, drag inferred from the observed height) more than with the sliding-slide questions (Codex ledger).
 Similarity of task does not establish how often a task appears across series.
 

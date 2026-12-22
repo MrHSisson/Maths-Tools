@@ -160,3 +160,6 @@ Reports: [opus-examrecord.md](agent-audit/opus-examrecord.md) and [opus-formulas
 - **Formulas, discrepancies still open:** D5–D12 and D15–D25 of the report (condition wording on FM1, FM2, FM7, FM12, FM13 and FM14; FM6 and FM11 anchors; section 1 and 4.1a locator and description slips; FM18 anchor). None would change what is built.
 
 Both rounds are agent audits, not independent approval.
+- **Structure (Opus, `agent-audit/opus-structure.md`):** 1 borderline blocker, fixed: F8 was written as a quadratic-in-the-extension chain, but 8 of its 19 entries need none (4 of the 7 current-paper ones); catalogues §5 now has F8a, F8b, F8c and the roadmap line says so. Open discrepancies (32): L1-39 is on a 30° slope and may belong in F8 (family sizes would change to F7 11, F8 20); L2-34 and L2-40 may swap between F11 and F12; step tags L1-8 (K3a), L1-40 and L2-3 (K5); six roadmap error citations (E25, E27, E41, E46, E68, E80) and "constant-acceleration equations score nothing" being too general; C5 5D Q7 has inconsistent data (do not copy it); Cambridge A-level badges not recorded; no error row from L2m p61; 53 of 109 S descriptions are cut off. None would change what is built beyond the F8 wording.
+
+MC state after the Sonnet and Opus rounds: all blockers fixed; agent-audited on Sonnet and Opus, no independent approval.
