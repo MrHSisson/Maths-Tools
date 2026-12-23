@@ -148,3 +148,15 @@ Also added: credited alternative methods for variable force, tan β = e tan α a
 | Paper level, and the years of the entries Cambridge does not reprint | not printed in the packs |
 | Whether AQA has set restitution between two spheres meeting obliquely since these packs | needs later papers; the scope reading stays (J) |
 | Independent audit | not done |
+
+## G. Final blocker audit: question style and method (23 Dec 2026)
+
+A blocker here is a general statement that is categorically wrong, so that questions would be built on a false picture or a wrong method taught. Marking was out of scope. This is a check by the building side, not an independent approval.
+
+**Coverage.** Every exam question page was viewed as an image: current 18 of 18, Legacy 1 15 of 15, Legacy 2 18 of 18, and all 111 entries were compared with their record rows (what is given, what is asked, marks). Scheme pages viewed for method: current pp3–29, Legacy 1 pp7–8, 13–18, 23–24, 29–30 and 33–34, Legacy 2 pp2–12, 21–24, 29–32 and 35–42. All examiner report pages of the three packs were read as text. Every general statement on question style and method in guide.md, roadmap.md and catalogues.md was tested against these: the choosing table, Stages 1 to 8, the families, the chain shapes, the scope table, representations and the feature counts. Family membership, parts and marks were recounted by script (111 entries, 269 parts, 827 marks; every entry in exactly one family and in at least one chain shape of that family).
+
+**Blockers: none found.**
+
+**Completed, not a blocker.** The roadmap's comparison of current with legacy (§4) named only multiple choice and strings. True, but too thin to build from; it now lists what appears in only one of them, with entries.
+
+**Not checked here.** The other scheme pages were not re-opened as images (current p2; Legacy 1 pp2–6, 9–12, 19–22, 25–28, 31–32, 35–41; Legacy 2 pp13–20, 25–28, 33–34); for those the method rests on the record rows and the pre-merge reading in §F. Marking statements (catalogues §9), textbook statements and the mathematics of the formulas were left to the other audits. Whether later AQA papers have set oblique sphere-to-sphere restitution is still open.

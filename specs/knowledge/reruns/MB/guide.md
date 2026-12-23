@@ -13,7 +13,7 @@ What this topic folder holds:
 | [exam-record-current.md](exam-record-current.md) | The 34 current-pack entries (84 parts, 216 marks), each solved from print before the scheme, with the specification wording |
 | [exam-record-legacy.md](exam-record-legacy.md) | The 77 legacy entries (185 parts, 611 marks), the same way |
 | [coverage.md](coverage.md) | What was read, page by page, and what was not |
-| [correction-register.md](correction-register.md) | How the earlier audit findings are handled, errors found while rebuilding, the Sonnet and Opus audit rounds, and the pre-merge pass (§F) |
+| [correction-register.md](correction-register.md) | How the earlier audit findings are handled, errors found while rebuilding, the Sonnet and Opus audit rounds, the pre-merge pass (§F) and the final blocker audit of question style and method (§G) |
 
 Read before use:
 - **Scope:** restitution between two spheres meeting obliquely is treated here as outside the specification's stated content. That is a judgement from the wording and the supplied papers, not a confirmed board ruling (catalogues S7).
