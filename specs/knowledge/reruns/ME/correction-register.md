@@ -210,3 +210,38 @@ A separate agent checked the counted pass against the source pages. This is an a
 **Points added.** P51 (sine or cosine instead of tangent) and P52 (a decimal where an exact form is asked). Wording of P21 and P44 widened to match what their rows record.
 
 **Not checked.** The remaining scheme pages as images; the context column of parts.csv (its other columns were read through once against the questions and reports, with no error found); the textbook question tables, family and demand-list counts, and most textbook page references, which earlier rounds covered; Oxford print pp 800–801 (not supplied).
+
+## Final blocker audit: exam side
+
+A third agent, which had not worked on the topic, tried to overturn every marking point and every general statement about the exams. This is an agent check and its fixes, not an approval by a person. A blocker here means a general statement that would make a teacher mark wrongly or build questions on a false picture.
+
+**Coverage.** Every page of the three packs viewed as an image: questions (C 9, L1 41, L2 18), schemes and reports (Cm 15, L1m 108, L2m 46). Every one of the 52 points was tested against those pages for a part where the opposite verdict is true and for missing parts. The family tables, the demand lists (catalogues §6), the ladder count and the exam statements in roadmap.md, catalogues.md and guide.md were compared with the question pages.
+
+**Blockers found and fixed.**
+
+| Where | Was | Now |
+|---|---|---|
+| Integrals evaluated with no antiderivative [P09], roadmap §2.7 | "Credited in 1 of 29", and C-4(a)(i) said to need the integration shown | 9 of 29, four current: the schemes' own solutions do it. C-4(a)(i) is one of them, since its constant comes outside |
+| Lamina integral for a solid [P10] | One part keeps the method mark, one loses all, eight do not say | 7 of 10 refuse the method mark: it is worded for the integral of xy² |
+| Complementary angle [P22] | 21 of 32 "do not say" | 32 of 32 lose at least one mark: one is always for the angle asked |
+| Accuracy when g = 9.8 is given, roadmap §4.1 | Only two-figure answers were counted, so three figures looked safe | C-15(b), the only current case, refuses three figures at the last mark [P53] |
+| No working [P47] | "0 refuse" | C-9(b)(iii) refuses the last mark |
+| Reversed inequality [P27] | 6 of 11 "do not say" | 11 of 11 lose at least the last mark |
+
+**Other changes.**
+
+| Point | Change |
+|---|---|
+| P21 | C-9(b)(iii) added; L1-36(c), L2-13(c), 26(c), 32(c) give the method mark (27 of 45) |
+| P23 | 16 parts whose method mark is for using tangent now give (25 of 31) |
+| P51 | Report comments on L2-5(c) and L2-13(c) noted; verdicts unchanged |
+| Added | P53 (figures with g), P54 (rounded value carried on), P55 (no reason given), P56 (wrong position vector). These four list only parts where a page shows the case |
+| Roadmap | "Do not say" is not permission; wrong contact forces in L1-19(c); leaving out g where the answer is a force; ≥ condoned in L1-19(d); unsimplified fraction in L1-13 |
+
+**Held up.** Every other verdict count, the family tables, the demand lists and the ladder count. Nothing in them needed changing.
+
+**Reading rule used (J).** "Use of tan" with a separate mark for the expression was read as giving the method mark to an inverted ratio. A final mark for a named angle or inequality was read as refusing the complement or the reversed inequality.
+
+**Minor, not changed.** L2-23's second method prints +168r² in its last line where the question and first method have −168r². In parts.csv, L2-15 is labelled "applied force at a limit" although nothing is about to slip.
+
+**Not checked.** Textbook claims, textbook page references and the maths of the conditions (a second auditor has those); the wording of each exam record row; Oxford print pp 800–801 (not supplied).
