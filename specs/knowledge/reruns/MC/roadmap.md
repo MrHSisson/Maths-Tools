@@ -38,7 +38,7 @@ The books differ in order (catalogues §1). This is the order that all five sour
 
 ### Stage 4. Potential energy and conservation of mechanical energy
 - GPE = mgh, for constant g near the surface, with h the vertical height change, however long the path (C1 section 3; H5 printed p100, "2 Gravitational potential energy"; FM6). Where gravity varies with distance, Hodder 5 alone gives GPE = −GMm/r (printed pp115–116, Example 5.18; no exam entry), which is beyond the other two series. When only gravity (and elastic forces) do work, the sum of the energies is conserved. For a journey from rest to rest the kinetic terms cancel (C1 WE 1.13).
-- Exam: a very common family. Gravity-only energy chains (F2: 19 entries, second to F8 at 20) have 11 of the 19 in Legacy 1; with drive or resistance they join Stage 3.
+- Exam: a very common family. Gravity-only energy chains (F2: 19 entries, joint second with F11 after F8 at 20) have 11 of the 19 in Legacy 1; with drive or resistance they join Stage 3.
 - Where students go wrong: the wrong height (E20 and E34: 1.2cos20° for 1.2(1 − cos20°); E49: 5cos20° for 5cos70°); one of two energies used (E6); constant-acceleration equations where energy was required (E10, E29) or the path is curved (E45, E73).
 
 ### Stage 5. Power
@@ -50,7 +50,7 @@ The books differ in order (catalogues §1). This is the order that all five sour
 ### Stage 6. Vehicles: drive, resistance and constant power
 - The driving force of an engine of power P at speed v is P/v (FM8). Newton's second law then gives D − R (∓ mg sinθ) = ma (FM9). At steady or maximum speed D = R, plus the weight component up a slope and minus it down one (C-52 and L1-28(c) are downhill).
 - Resistance laws printed: constant, kv (the form in C-10, C-38, C-41, C-50, L2-3, L2-5 and L2-34), kv² in a differential-equation item (L1-40) and with P = Fv (Oxford 7.1B Q16, Q17, printed p215), a resistance 600 + v² with engine power proportional to speed (Oxford 7.1B Q15, printed p214), k v^(1/2) in Cambridge WE 1.19 (level road) and k v^(3/2) in one Cambridge exercise (FM10). Power is not always a fixed value.
-- Exam: 18 entries that start on the level (F11; four of them end on a slope) and 6 that start on a slope (F12). A common chain, read from the members listed in catalogues §5.1 (C-10, C-15, C-38, C-41, C-50, L1-10, L1-28) is: at maximum speed set the drive equal to the resistance to get the constant k or the power, then find the drive at a different speed and hence the acceleration, and sometimes critique the model. Several entries are shorter or run in another order: power only, k only, or a resistance found from an acceleration first (catalogues §5.1).
+- Exam: 19 entries that start on the level (F11; five of them end on a slope) and 5 that start on a slope (F12). A common chain, read from the members listed in catalogues §5.1 (C-10, C-15, C-38, C-41, C-50, L1-10, L1-28) is: at maximum speed set the drive equal to the resistance to get the constant k or the power, then find the drive at a different speed and hence the acceleration, and sometimes critique the model. Several entries are shorter or run in another order: power only, k only, or a resistance found from an acceleration first (catalogues §5.1).
 - Where students go wrong: the same driving force at two speeds (E18); the driving force confused with the resultant (E18, E44); giving no reason for the maximum-speed equation when "fully justify" is asked, where either zero acceleration or drive = resistance is accepted (E12, catalogues §7.3); the weight component added or subtracted wrongly (E56, E60; wrong trigonometry E65); speeds not converted from km h⁻¹ (E25).
 
 ### Stage 7. Hooke's law and equilibrium
@@ -71,7 +71,7 @@ The books differ in order (catalogues §1). This is the order that all five sour
 
 ## 3. How the topic is examined (all 138 entries)
 
-- Distribution by chain family and by paper: catalogues §5 (for example F8 vertical or inclined elastic release 20 entries, F2 gravity-only energy 19, F11 level-road vehicle 18, F14 circular and conical 17, F7 horizontal elastic strings and springs 11, F1 one-mark items 15, all in the current paper).
+- Distribution by chain family and by paper: catalogues §5 (for example F8 vertical or inclined elastic release 20 entries, F2 gravity-only energy 19, F11 level-road vehicle 19, F14 circular and conical 17, F7 horizontal elastic strings and springs 11, F1 one-mark items 15, all in the current paper).
 - The 15 one-mark items are all in the current paper; Legacy 1 and 2 have none (catalogues §5).
 - Credit patterns, where read in full: C-10 B1 M1 E1 A1; C-21 E1 B1 M1 M1 A1; C-35 E1 B1 M1 B1 A1; C-41 M1 E1 A1 M1 M1 A1 A1 (Record). Legacy 1 codes are recorded only where read in full, Legacy 2 allocations only.
 - The step tags (K1–K6) are my grouping and are shown in catalogues §6. Seventy-four entries carry more than one.
