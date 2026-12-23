@@ -179,3 +179,34 @@ General statements about marking were replaced by counts of question parts. Ever
 - The size of a loss is in the notes, not in the counts.
 - Report comments printed for a whole Legacy 2 question were attached to the part they describe (J).
 - L1-6 and L2-19 are counted although they are unusable as printed.
+
+## Independent check of the counted evidence
+
+A separate agent checked the counted pass against the source pages. This is an agent check and its fixes, not an approval by a person.
+
+**Checked.** Every scheme and report page of the three packs read as text, with 76 of the 151 scheme pages (all 12 current ones, 42 Legacy 1, 22 Legacy 2, chosen where symbols, ticks or layout decide a verdict) also viewed as images; every question of the three packs read as text; every "gives" and "refuses" verdict and the "silent" lists of all points; every general statement in roadmap.md and catalogues.md §3 and §7.2 read for its maths; the specification wording; textbook page references for a sample of the conditions and warnings.
+
+**Blockers found and fixed.**
+
+| Where | Was | Now |
+|---|---|---|
+| Leaving out g [P29], roadmap §2.2 | "Loses a mark in 3 of 24" | L1-8(b) scores zero and L1-29(b) gives no mark at all without g: 4 of 24, with the size stated |
+| A right answer from wrong working [P47], roadmap §2.8 and §4.1 | Not mentioned beside the "no working" counts | L1-1(c) gives no marks for the right angle from wrong distances; C-9(b)(iii) needs correct working |
+
+**Verdicts changed.**
+
+| Point | Change |
+|---|---|
+| P02 | C-16(a) gives (25 of 25) |
+| P11 | L1-26(a) gives (2 of 7) |
+| P21 | L1-15(b)(ii) and L1-47(b) silent: the centre of mass is printed there and only a ratio or subtraction slip is followed through (22 of 44) |
+| P22 | C-3(b), L1-15(b)(ii), 35(c), 44(c), 45(b) refuse (11 of 32) |
+| P23 | L1-1(c), L1-44(c) give (9 of 31) |
+| P27 | C-14(c)(ii), L1-34(b)(ii) refuse (5 of 11) |
+| P32 | L1-60(c) added, refuses (4 of 9) |
+| P33 | L2-6(b)(ii) gives (16 of 39); the note is printed at the foot of the page before |
+| P39 | L1-25(b)(i) loses one mark, not two; roadmap §2.4 now lists which parts lose one |
+
+**Points added.** P51 (sine or cosine instead of tangent) and P52 (a decimal where an exact form is asked). Wording of P21 and P44 widened to match what their rows record.
+
+**Not checked.** The remaining scheme pages as images; the context column of parts.csv (its other columns were read through once against the questions and reports, with no error found); the textbook question tables, family and demand-list counts, and most textbook page references, which earlier rounds covered; Oxford print pp 800–801 (not supplied).

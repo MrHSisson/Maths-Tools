@@ -1,6 +1,6 @@
 # ME Centres of mass and moments: catalogues
 
-Lookup layer for the rerun. Status: built overview first; **self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved.** The readable route is in [roadmap.md](roadmap.md); marking points are counted in [counts.md](counts.md), built from [parts.csv](parts.csv) and [points.csv](points.csv) (that pass is not audited).
+Lookup layer for the rerun. Status: built overview first; **self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved.** The readable route is in [roadmap.md](roadmap.md); marking points are counted in [counts.md](counts.md), built from [parts.csv](parts.csv) and [points.csv](points.csv) (that pass was checked against the source pages by a separate agent; see the register).
 
 **Locators.** Textbook: **C8 p**, **C9 p** = chapter PDF page of Cambridge chapters 8 and 9 (no print numbers); **H p** = Hodder printed page (chapters 10, 11); **O p** = Oxford printed page (chapter 25). Item ids such as C 8E-14 or H 11.2-7 are rows of [cases.md](cases.md). Exams: **C-n** current pack, **L1-n** and **L2-n** legacy packs; part rows and page locators are in the three exam records. Grouping into ids, families and themes is judgement (J). Counts were recounted by script from the records.
 
@@ -287,13 +287,13 @@ E49 is in no theme: that part was generally done well and the report records no 
 
 The full table is [counts.md](counts.md): every point, the parts it could arise in, and the page each verdict was read on. The M ids are kept because other files use them; each line below only points to its counts.
 
-- **M1 Density and π.** Full marks without the density: 20 of 25 parts give them, 4 of 25 refuse, all four current [P01]. Method marks without it: 24 of 25 give them [P02]. π cancelled from the start: 5 of 10 accept, 1 of 10 refuses [P03].
+- **M1 Density and π.** Full marks without the density: 20 of 25 parts give them, 4 of 25 refuse, all four current [P01]. Method marks without it: 25 of 25 give them [P02]. π cancelled from the start: 5 of 10 accept, 1 of 10 refuses [P03].
 - **M2 Vector product order.** **F** × **r**: 10 of 13 parts refuse full marks [P39]; 10 of 13 still give some marks [P40]. Reaching the angle by the scalar product: 2 of 2 give the marks (C-2 needs an exact final answer) [P42].
 - **M3 Uniform.** 3 of 3 parts give the assumption mark for "uniform" [P19]; 1 of 3 says other wording is accepted, and its report prefers "uniform" [P20].
-- **M4 Follow-through.** From a wrong centre of mass: 24 of 44 later parts give marks, 20 of 44 do not say [P21]. From a wrong force or moment: 27 of 40 give marks, 13 of 40 do not say [P43].
+- **M4 Follow-through.** From a wrong centre of mass: 22 of 44 later parts give marks, 22 of 44 do not say [P21]. From a wrong force or moment: 27 of 40 give marks, 13 of 40 do not say [P43].
 - **M5 Printed answers.** A missing key line or argument loses a mark in 28 of 76 parts [P44]. Checking the printed value: 2 of 76 limit the marks, 1 of 76 allows it [P45]. Using it later after failing to show it: 2 of 34 say yes, 32 of 34 do not say [P46]. Calculator evaluation: 1 of 29 credits it [P09].
 - **M6 Slide or topple.** No closing comparison or statement: 9 of 13 parts refuse a mark [P28]. Equality in the final answer where the scheme is strict: 3 of 8 refuse, 5 of 8 do not say [P26]. Limiting equation used in the working: 12 of 15 accept [P25].
-- **M7 Accuracy.** More figures than asked: 4 of 15 parts refuse the last mark, 3 of 15 accept [P24]. Two figures where no accuracy is asked: 7 of 40 accept, 2 of 40 refuse [P48].
+- **M7 Accuracy.** More figures than asked: 4 of 15 parts refuse the last mark, 3 of 15 accept [P24]. Two figures where no accuracy is asked: 7 of 40 accept, 2 of 40 refuse [P48]. A decimal where an exact form is asked: 2 of 3 refuse the last mark [P52].
 - **M8 Units.** An answer in N cm where no unit is named is refused in 1 of 1 part (L1-49(b), the accuracy mark) [P50]. No other units instruction was noted in the schemes.
 - **M9 A defective question.** C-12 accepts 2.5 m without incorrect working (1 of 8 parts where a body could be left out) [P15].
 - **M10 Quoting.** A standard result to be proved: 1 of 9 refuses a quotation, 8 of 9 do not say [P04]. A standard area or volume inside the working: 7 of 16 accept [P06]. The general integral formulae as a start: 24 of 24 accept [P07].

@@ -1,8 +1,8 @@
 # ME Centres of mass and moments: roadmap
 
-The readable route through the topic. Look things up in [catalogues.md](catalogues.md) (S = formulae, F = exam families, D = cross-cutting demands, T = report error themes, W = book warnings); evidence is in [cases.md](cases.md) and the three exam records. **How marks are given is counted, not summarised:** [counts.md](counts.md) lists every marking point ([P01] to [P50]) with the question parts that give the mark, refuse it or say nothing. "Of" counts below are question parts; "do not say" means the scheme is silent; it is not a refusal.
+The readable route through the topic. Look things up in [catalogues.md](catalogues.md) (S = formulae, F = exam families, D = cross-cutting demands, T = report error themes, W = book warnings); evidence is in [cases.md](cases.md) and the three exam records. **How marks are given is counted, not summarised:** [counts.md](counts.md) lists every marking point ([P01] to [P52]) with the question parts that give the mark, refuse it or say nothing. "Of" counts below are question parts; "do not say" means the scheme is silent; it is not a refusal.
 
-Status: built overview first; **self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved.** The marking statements were then replaced by counts (see the register, "Counted evidence pass"); that pass has not been audited. (J) marks judgement.
+Status: built overview first; **self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved.** The marking statements were then replaced by counts (see the register, "Counted evidence pass"); a separate agent then checked that pass against the source pages (see the register, "Independent check of the counted evidence"). (J) marks judgement.
 
 **Sources consolidated:** AQA 7367 section 3.3.5 (ME1–ME6); 108 exam entries, 290 part rows, 969 marks (current pack 16 entries, two legacy packs 92); Cambridge chapters 8–9, Hodder chapters 10–11, Oxford chapter 25 (570 case rows from 346 numbered questions, plus 92 worked examples and the activities and discussion points). Gaps are listed in [coverage.md](coverage.md), the largest being Oxford print pp 800–801.
 
@@ -52,11 +52,11 @@ The books disagree on the order: Cambridge does centres of mass before further m
 ### 2.2 Equilibrium of a rigid body (ME6)
 
 - Two conditions together: resultant force zero **and** total moment zero (S5). Resolving once with two moment equations also works if the line joining the two points is not perpendicular to the resolving direction (S6, J: the condition is not printed).
-- Taking moments where unknown forces act removes them (W7). Another point is a valid choice too: 15 of 39 parts say so or print such an alternative, 24 of 39 do not mention it and 0 of 39 refuse it [P33].
+- Taking moments where unknown forces act removes them (W7). Another point is a valid choice too: 16 of 39 parts say so or print such an alternative, 23 of 39 do not mention it and 0 of 39 refuse it [P33].
 - Contact forces carry the modelling: at a **smooth** contact the force is along the normal; at a **rough** one there is friction as well; a **freely hinged** joint gives a force in any direction and no moment; a **clamped** end (cantilever) gives a force and a couple (O p781 Example 2; no exam entry seen, J) (S8). At a wall top or peg the **normal** reaction is perpendicular to the ladder or rod, with friction along it if the contact is rough (C-13, L1-19).
 - Three non-parallel forces in equilibrium are concurrent (S7).
-- Force diagrams: 12 of 13 parts take a mark off for a missing, extra or wrong force [P30]. Three forces that do not meet at a point lose a mark in 3 of 8 parts and the other schemes are silent [P32]. One combined contact force, or components, is accepted in 5 of 13 parts and refused in 0 of 13 [P31].
-- Leaving out g loses a mark in 3 of 24 parts and is let through in 2 of 24; 19 of 24 schemes do not say [P29].
+- Force diagrams: 12 of 13 parts take a mark off for a missing, extra or wrong force [P30]. Three forces that do not meet at a point lose a mark in 4 of 9 parts and the other schemes are silent [P32]. One combined contact force, or components, is accepted in 5 of 13 parts and refused in 0 of 13 [P31].
+- Leaving out g loses marks in 4 of 24 parts and is let through in 2 of 24; 18 of 24 schemes do not say [P29]. The loss can be the whole part: L1-8(b) and L1-29(b) give no marks at all without it.
 - Where students go wrong: friction drawn the wrong way (reports L1-7(a), 29(a)); a force left out or a reaction in the wrong direction (L1-46(a)); a distance or angle missing from a moment equation (L1-7(b)(i), 19(b), 29(c)); g left out (E17); the unknown not multiplied by a distance (E15) (T8–T10).
 - Exam family F-H: 16 entries, 151 marks. Books: C9 pp 21–27; H pp 221–237; O pp 799–807.
 
@@ -71,7 +71,7 @@ The books disagree on the order: Cambridge does centres of mass before further m
 ### 2.4 Vector moments
 
 - **M** = **r** × **F** with **r** from the point moments are taken about to any point on the line of action; resultant Σ**r** × **F** (S11).
-- **F** × **r** in place of **r** × **F** costs marks but not all of them: 10 of 13 parts refuse full marks [P39], and the same 10 of 13 still give some [P40]. The loss runs from one mark (C-2, L1-14(b), L1-42(b)) to two or more (L1-6(b), L1-22(a), L1-25(b)(i)). The other 3 of 13 do not say [P40].
+- **F** × **r** in place of **r** × **F** costs marks but not all of them: 10 of 13 parts refuse full marks [P39], and the same 10 of 13 still give some [P40]. The loss is one mark in eight of them (C-2, L1-9(b), 14(b), 25(b)(i), 32(b), 42(b), L2-17(b)(i), 24) and two or more in L1-6(b) and L1-22(a). The other 3 of 13 do not say [P40].
 - The scalar product may be used to reach an angle in 2 of 2 parts (C-2 if the final magnitude is exact, L1-32(d)) [P42].
 - Where students go wrong: **F** × **r** (C-2 report; E68; many L1 entries); the scalar product taken as the moment (C-2; using it to find the angle, then |**r**||**F**| sin θ, is valid for a magnitude); the wrong **r** (E40); sign and numerical slips (E41, E55, E56) (T12).
 - Exam family F-J: 14 entries, 117 marks; one current (C-2, 3 marks).
@@ -90,7 +90,7 @@ The books disagree on the order: Cambridge does centres of mass before further m
 
 - Conditions that matter: the standard results are for **uniform** bodies; the triangle result is for a lamina, **not** a triangular wire; for a sector or arc α is **half** the angle, in radians (W1, W2); shell results are for the curved surface only.
 - Where students go wrong: masses taken from areas when masses were given (L1-23(a)); double thickness ignored (L1-49(a)); density ratio dropped (E38, E54); a hole added rather than subtracted, wrong circle areas (L1-52); distance measured from the wrong reference (L1-36(b), 40(c)) (T1, T2).
-- How it is marked: with no masses given, areas or lengths with no density written are accepted in 14 of 20 parts and refused in 0 of 20 [P12]. With masses given, using areas instead is condoned in 1 of 12 parts (L1-18(b)) and loses marks in 1 of 12 (L1-47(a)); 10 of 12 do not say, and the reports call it an error in four of those [P13]. Symmetry earns the reason mark in 8 of 8 parts [P16]; another reason is refused in 3 of 8 and accepted in 1 of 8 (a calculation, L2-25(b)) [P17].
+- How it is marked: with no masses given, areas or lengths with no density written are accepted in 14 of 20 parts and refused in 0 of 20 [P12]. With masses given, using areas instead is condoned in 1 of 12 parts (L1-18(b)) and loses marks in 1 of 12 (L1-47(a)); 10 of 12 do not say, and the reports call it an error in four of those [P13]. Symmetry earns the reason mark in 8 of 8 parts [P16]; another reason is refused in 3 of 8 and accepted in 1 of 8 (a calculation, L2-25(b)) [P17]. "How did you use uniform?": the centre of mass of each lamina is at its middle, 3 of 3 [P18]. The two coordinates swapped still earn most of the marks in 4 of 6 parts [P14]. A distance found from the opposite edge or another point and left there earns part marks (L1-12(b) 2 of 3, L1-13 2 of 5).
 - Exam: F-A (11 entries, 38 marks) stops at the position; F-C (18, 167) goes on to hang or hold the body.
 - Books: C8 pp 3–24; H pp 246–260, 271–274; O pp 784–793.
 
@@ -108,10 +108,10 @@ The books disagree on the order: Cambridge does centres of mass before further m
 - **The standard result itself is asked for**, or integration is named: integrate. Integration is not named in C-3(a), whose method marks are for an integral. Quoting is refused in 1 of 9 parts (C-3(a)); in 8 of 9 the marks are all for integrals and quoting is not mentioned [P04]. Cambridge says the formula-book result cannot be quoted when a question says "show by integration" (C8 p30, W3). [books-notes](books-notes.md) records no such statement in Hodder; Oxford's strategy box allows first principles or a quoted formula (O p797).
 - **A region or solid given by a curve** that is not a standard shape: integrate.
 - Starting from the general integral formulae (S21, S25) is accepted in 24 of 24 parts [P07]. Building the integral from strips is also accepted in 4 of 24 and refused in 0 of 24 [P08]; the L1-20 and L1-26 reports say it led to errors or unfinished work. A standard area or volume may be quoted inside the working: 7 of 16 parts give it, 0 of 16 refuse it [P06].
-- **Density.** The method marks survive without it in 24 of 25 parts [P02]. Full marks survive without it in 20 of 25 (1 current, 19 legacy) and are refused in 4 of 25, all current "show" or "prove" parts: C-3(a), C-4(a)(i), C-7(a), C-14(b) [P01]. So on the current paper write the density in a show or prove argument.
+- **Density.** The method marks survive without it in 25 of 25 parts [P02]. Full marks survive without it in 20 of 25 (1 current, 19 legacy) and are refused in 4 of 25, all current "show" or "prove" parts: C-3(a), C-4(a)(i), C-7(a), C-14(b) [P01]. So on the current paper write the density in a show or prove argument.
 - **π.** Cancelling it from the start is accepted in 5 of 10 solids and refused in 1 of 10 (C-7(a)); 4 of 10 do not say [P03].
 - **Calculator.** Stating the integrals with limits and evaluating them on a calculator is credited in 1 of 29 parts (C-7(a), a current "show that"); the other 28 of 29 do not mention it [P09]. A symbolic integral (C-3(a), C-4(a)(i)) cannot be evaluated numerically, so show the integration (J).
-- A lamina integral used for a solid keeps the method mark in 1 of 10 parts (C-7(a)) and lost every mark in 1 of 10 (L1-33(a)) [P10]. Leaving the ½ out of the ȳ integral keeps the method mark in 1 of 7 parts (L1-3(b)) [P11].
+- A lamina integral used for a solid keeps the method mark in 1 of 10 parts (C-7(a)) and lost every mark in 1 of 10 (L1-33(a)) [P10]. Leaving the ½ out of the ȳ integral keeps the method mark in 2 of 7 parts (L1-3(b), L1-26(a)) [P11].
 - Where students go wrong: lamina integrals for a solid (R8, R17, E31, E18) or the reverse (E62); density left out (R16, R30); no concluding statement about independence of k (R10); ½ omitted (E63, L1-20(c)(i)); (0.4x)² written as 0.4x² (E33) (T4–T6).
 - Exam: F-B (2, 18), and integration is the first stage in much of F-D and F-E (D-INTL 9 entries, D-INTS 10).
 - Books: C8 pp 25–34; H pp 267–286; O pp 794–798.
@@ -121,7 +121,7 @@ The books disagree on the order: Cambridge does centres of mass before further m
 - A **freely** suspended body hangs with its centre of mass vertically below the point of suspension (S27). Draw the line from the pivot through G and call it vertical; the body need not be redrawn rotated (C8 p35–38).
 - Then use the right-angled triangle on the two distances of G **from the pivot**, and check which line the angle is asked against and whether it is the vertical or the horizontal. In D-SUS, 20 entries ask against the vertical and 4 against the horizontal; L1-49 and L1-55 ask for a couple or a mass.
 - If an added mass or force holds the body in a set position, take moments about the pivot (S28).
-- How it is marked: a wrong earlier centre of mass used correctly still earns marks in 24 of 44 later parts and is refused in 0 of 44 [P21], sometimes only the method mark or only if earlier method marks were earned. The complementary angle as the final answer loses marks in 6 of 32 parts; 26 of 32 do not say, and reports name it as an error in three of those [P22]. An upside-down tangent ratio still earns the method mark in 7 of 31 parts [P23]. Too many figures when a rounding is asked loses the last mark in 4 of 15 parts and is accepted in 3 of 15 [P24].
+- How it is marked: a wrong earlier centre of mass used correctly still earns marks in 22 of 44 later parts and is refused in 0 of 44 [P21], sometimes only the method mark or only if earlier method marks were earned. The complementary angle as the final answer loses marks in 11 of 32 parts; 21 of 32 do not say, and reports name it as an error in two of those [P22]. An upside-down tangent ratio still earns the method mark in 9 of 31 parts [P23]. Sine or cosine with the hypotenuse found is as good as tangent: 4 of 31 parts allow it and 0 of 31 refuse it [P51]. The right angle reached from the wrong distances earns nothing in L1-1(c). Too many figures when a rounding is asked loses the last mark in 4 of 15 parts and is accepted in 3 of 15 [P24].
 - Where students go wrong: horizontal for vertical or the complement (R7, R20, E52, L1-1(c), 12(c)); distances taken from the wrong side or edge (E28, L1-40(c)); wrong triangle (E8) (T2, T3).
 - Books: C8 pp 35–39; H pp 251–252, 255, 272–273; O pp 786–787, 797–798. Hodder and Oxford have no separately headed suspension section: Hodder teaches it through worked examples (Examples 11.5, 11.8 and 11.14(ii); H pp 251–252, 255, 272–273), and Oxford in Example 2 (O p786–787) and, with a key point and Example 3, inside 25.4 (O p797–798).
 
@@ -138,7 +138,7 @@ The books disagree on the order: Cambridge does centres of mass before further m
 2. Toppling: the reaction acts at the edge turned about (S32); take moments there.
 3. Compare the two values of the force. If toppling is impossible for some direction of the force, say so: an inequality such as μ < cos θ/(cos θ − sin θ) holds only for θ < 45° (J; L1-21(c)).
 
-- How it is marked: working with F = μR at the limit is accepted in 12 of 15 parts and refused in 0 of 15 [P25]. In the **final** answer, equality included where the scheme is strict loses a mark in 3 of 8 parts (C-14(c)(ii), L1-39(c), L2-11(c)); 5 of 8 do not say [P26]. A reversed inequality loses marks in 3 of 11 parts [P27]. Values with no closing comparison or statement lose a mark in 9 of 13 parts of this and other kinds [P28].
+- How it is marked: working with F = μR at the limit is accepted in 12 of 15 parts and refused in 0 of 15 [P25]. In the **final** answer, equality included where the scheme is strict loses a mark in 3 of 8 parts (C-14(c)(ii), L1-39(c), L2-11(c)); 5 of 8 do not say [P26]. Where the scheme's answer is itself ≥, L1-58(b)(ii) allows an equals sign. A reversed inequality loses marks in 5 of 11 parts [P27]. Values with no closing comparison or statement lose a mark in 9 of 13 parts of this and other kinds [P28].
 - Where students go wrong: distance of G or radius not found (E34, E35); wrong ratio for the angle (R13, L1-45(b)); weight drawn from the base centre (E11); forces not concurrent in a diagram (E10); body redrawn on level ground (E46); a force omitted in the toppling moment (R28, E47); inequality reversed or no explicit comparison (L1-5, 15(c), E74); μ ≥ for μ > (R36) (T3, T8, T9, T14).
 - Exam: F-E (8, 90), F-F (5, 50), F-G (8, 94). Toppling appears in 21 entries (D-TOPG 12, D-TOPF 9) and is compared with sliding in 12 (D-CMP).
 - Books: C8 pp 39–47; H pp 238–244 and 274–279; in the supplied pages Oxford has no teaching section for it, only a summary line (O p808) and questions in 25.5B, the review and the assessment.
@@ -184,11 +184,11 @@ Forms, command words, contexts, routes and report errors are counted part by par
 
 ### 4.1 Printed answers, working and accuracy
 
-- A printed answer reached without the line or argument the scheme asks for loses a mark in 28 of 76 parts (7 current, 21 legacy); 48 of 76 do not say [P44]. [counts.md](counts.md) lists the line each scheme wants.
+- A printed answer reached without the line, argument or correct working the scheme asks for loses a mark in 28 of 76 parts (7 current, 21 legacy); 48 of 76 do not say [P44]. [counts.md](counts.md) lists the line each scheme wants.
 - Checking the printed value instead of deriving it is limited in 2 of 76 parts (L1-22(b)(i), L2-15) and allowed in 1 of 76 (L2-19(b)) [P45].
 - A printed earlier result may be used after failing to show it: 2 of 34 parts say so and 0 of 34 refuse it [P46].
-- A correct final answer with no working is given full marks in 3 of 176 parts (C-14(c)(ii), L1-28(b), L2-1(a)); 173 of 176 do not say [P47].
-- Where no accuracy is asked, a two-figure answer is accepted in 7 of 40 parts and loses a mark in 2 of 40 (L1-8(b), L2-31(c)) [P48].
+- A correct final answer with no working is given full marks in 3 of 176 parts (C-14(c)(ii), L1-28(b), L2-1(a)); 173 of 176 do not say [P47]. That covers no working, not wrong working: L1-1(c) gives nothing for the right angle from wrong distances, and C-9(b)(iii) ties its last mark to correct working.
+- Where no accuracy is asked, a two-figure answer is accepted in 7 of 40 parts and loses a mark in 2 of 40 (L1-8(b), L2-31(c)) [P48]. Where an exact form is asked, a decimal loses the last mark in 2 of 3 parts (C-2, C-11(a)) [P52].
 - "Uniform" earns the assumption mark in 3 of 3 parts, all current [P19]; other wording for constant density is accepted in 1 of 3 (C-14(a)) and refused in 0 of 3 [P20].
 
 ## 5. How students go wrong: the short list

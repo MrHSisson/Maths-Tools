@@ -55,10 +55,11 @@ Could arise in 25 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark | 24 of 25 | 5 | 19 | C-3(a), C-4(a)(i), C-7(a), C-11(a), C-14(b), L1-3(a), L1-3(b), L1-11(a), L1-15(a), L1-20(b), L1-20(c)(i), L1-26(a), L1-33(a), L1-38(b), L1-44(a)(i), L1-44(a)(ii), L2-10(b), L2-14(a), L2-18(b), L2-18(c), L2-26(b)(i), L2-26(b)(ii), L2-29(b), L2-29(c) |
+| Gives the mark | 25 of 25 | 6 | 19 | C-3(a), C-4(a)(i), C-7(a), C-11(a), C-14(b), C-16(a), L1-3(a), L1-3(b), L1-11(a), L1-15(a), L1-20(b), L1-20(c)(i), L1-26(a), L1-33(a), L1-38(b), L1-44(a)(i), L1-44(a)(ii), L2-10(b), L2-14(a), L2-18(b), L2-18(c), L2-26(b)(i), L2-26(b)(ii), L2-29(b), L2-29(c) |
 | Refuses the mark | 0 of 25 | 0 | 0 | none |
-| Scheme doesn't say | 1 of 25 | 1 | 0 | C-16(a) |
+| Scheme doesn't say | 0 of 25 | 0 | 0 | none |
 
+- C-16(a) (p. 13): the second method mark is worded as an integral of x times y squared, with no density or π
 - L1-3(a) (p. 5): the scheme's own full solution has no density
 - L1-3(b) (p. 6): the scheme's own full solution has no density
 - L1-11(a) (p. 18): the scheme's own full solution has no density
@@ -91,6 +92,7 @@ Could arise in 10 parts.
 - C-4(a)(i) (p. 3;14): scheme names only the density; the report lists a missing π as an error
 - C-7(a) (p. 5): the last mark needs π as well as the density
 - C-14(b) (p. 10): condoned when a fraction is used from the outset
+- C-16(a) (p. 13): the second method mark is worded without π; the solution keeps it
 - L1-11(a) (p. 18): use of π must be consistent
 - L1-15(a) (p. 103): report advises writing the full formulae before cancelling
 - L1-33(a) (p. 57): consistent throughout, or cancelled at the start
@@ -242,6 +244,7 @@ Could arise in 10 parts.
 
 - C-4(a)(i) (p. 3;14): named as an error in the report
 - C-7(a) (p. 5): the method mark condones it; the later marks do not follow
+- C-16(a) (p. 13): the method mark is for x times y squared
 - L1-33(a) (p. 105): report: every mark was lost
 - L2-10(b) (p. 14;43): named as an error in the report; the method mark is for x times y squared
 - L2-14(a) (p. 18;43): named as an error in the report
@@ -252,12 +255,13 @@ Could arise in 7 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark | 1 of 7 | 0 | 1 | L1-3(b) |
+| Gives the mark | 2 of 7 | 0 | 2 | L1-3(b), L1-26(a) |
 | Refuses the mark | 0 of 7 | 0 | 0 | none |
-| Scheme doesn't say | 6 of 7 | 1 | 5 | C-11(a), L1-20(c)(i), L1-26(a), L2-18(c), L2-26(b)(ii), L2-29(c) |
+| Scheme doesn't say | 5 of 7 | 1 | 4 | C-11(a), L1-20(c)(i), L2-18(c), L2-26(b)(ii), L2-29(c) |
 
 - L1-3(b) (p. 6): the integration mark needs the correct integral
 - L1-20(c)(i) (p. 32;103): named as an error in the report
+- L1-26(a) (p. 42–44): the method mark is for trying to integrate y squared
 - L2-26(b)(ii) (p. 32;45): named as an error in the report
 
 ### Composite bodies and particles
@@ -438,19 +442,20 @@ Could arise in 13 parts.
 
 **[P32] Draws three forces in equilibrium that do not pass through one point**
 
-Could arise in 8 parts.
+Could arise in 9 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark | 0 of 8 | 0 | 0 | none |
-| Refuses the mark | 3 of 8 | 0 | 3 | L1-15(b)(i), L1-45(a), L2-8(a) |
-| Scheme doesn't say | 5 of 8 | 0 | 5 | L1-2(b), L1-19(a), L1-53(a), L1-58(b)(i), L2-3(a) |
+| Gives the mark | 0 of 9 | 0 | 0 | none |
+| Refuses the mark | 4 of 9 | 0 | 4 | L1-15(b)(i), L1-45(a), L2-8(a), L1-60(c) |
+| Scheme doesn't say | 5 of 9 | 0 | 5 | L1-2(b), L1-19(a), L1-53(a), L1-58(b)(i), L2-3(a) |
 
 - L1-2(b) (p. 3;101): the report names the reaction not passing through the centre
 - L1-15(b)(i) (p. 24;103): one mark is for the common point
 - L1-45(a) (p. 79;107): one mark is for the common point
 - L1-53(a) (p. 89;108): the report says the wall reaction's direction defeated most
 - L2-8(a) (p. 10;42): no mark if the weight starts from the centre of the base
+- L1-60(c) (p. 100): one of the 2 marks is for the hinge force passing through the point where the other two meet
 
 **[P33] Takes moments about a different point from the scheme's**
 
@@ -458,15 +463,16 @@ Could arise in 39 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark | 15 of 39 | 2 | 13 | C-9(b)(ii), C-13, L1-2(c), L1-12(d), L1-19(c), L1-24(b), L1-31(b), L1-37(b), L1-41(a), L1-56(b), L1-59(a), L1-59(b), L2-9(b), L2-19(b), L2-27 |
+| Gives the mark | 16 of 39 | 2 | 14 | C-9(b)(ii), C-13, L1-2(c), L1-12(d), L1-19(c), L1-24(b), L1-31(b), L1-37(b), L1-41(a), L1-56(b), L1-59(a), L1-59(b), L2-6(b)(ii), L2-9(b), L2-19(b), L2-27 |
 | Refuses the mark | 0 of 39 | 0 | 0 | none |
-| Scheme doesn't say | 24 of 39 | 2 | 22 | C-9(b)(iii), C-15(b), L1-5, L1-7(b)(i), L1-8(b), L1-11(b)(i), L1-13, L1-19(b), L1-21(a), L1-29(c), L1-34(b)(i), L1-39(a), L1-46(c), L1-49(b), L1-51(b), L1-53(b), L1-58(b)(ii), L1-60(b), L2-3(b), L2-6(b)(ii), L2-11(b), L2-20(a), L2-23, L2-31(b) |
+| Scheme doesn't say | 23 of 39 | 2 | 21 | C-9(b)(iii), C-15(b), L1-5, L1-7(b)(i), L1-8(b), L1-11(b)(i), L1-13, L1-19(b), L1-21(a), L1-29(c), L1-34(b)(i), L1-39(a), L1-46(c), L1-49(b), L1-51(b), L1-53(b), L1-58(b)(ii), L1-60(b), L2-3(b), L2-11(b), L2-20(a), L2-23, L2-31(b) |
 
 - C-9(b)(ii) (p. 6): any point on the rod
 - C-9(b)(iii) (p. 7): the scheme names the tipping edge
 - C-13 (p. 9): any point
 - L1-13 (p. 22): coordinates from a different origin earn a special case of 2 marks if not converted
 - L1-41(a) (p. 106): report: points outside the framework were used correctly
+- L2-6(b)(ii) (p. 8–9): any other point
 - L2-9(b) (p. 13): a second moment equation may replace resolving
 
 **[P34] Takes the other direction as positive for moments in a plane**
@@ -555,7 +561,7 @@ Could arise in 13 parts.
 - L1-9(b) (p. 15): 2 of the 3 marks
 - L1-14(b) (p. 23;102): loses only the last mark
 - L1-22(a) (p. 35): 3 of the 5 marks
-- L1-25(b)(i) (p. 40): 2 of the 4 marks
+- L1-25(b)(i) (p. 40): loses 1 of the 4 marks if the position vector is right
 - L1-32(b) (p. 55): 2 of the 3 marks
 - L1-42(b) (p. 73;106): loses 1 mark
 - L2-17(b)(i) (p. 23): the reversed vector earns 3 of the 4 marks
@@ -619,24 +625,24 @@ Could arise in 40 parts.
 
 ### Hanging and toppling angles
 
-**[P21] Uses a wrong earlier centre of mass correctly in a later part and still earns the marks there**
+**[P21] Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there**
 
 Could arise in 44 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark | 24 of 44 | 6 | 18 | C-4(a)(ii), C-4(c), C-11(b), C-14(c)(ii), C-15(b), C-16(b), L1-8(b), L1-15(b)(ii), L1-15(c), L1-20(c)(ii), L1-23(c), L1-26(b), L1-38(c), L1-41(c), L1-44(b)(iii), L1-44(c), L1-47(b), L1-48(c), L2-4(b), L2-5(c), L2-8(c), L2-10(c), L2-25(c), L2-29(d) |
+| Gives the mark | 22 of 44 | 6 | 16 | C-4(a)(ii), C-4(c), C-11(b), C-14(c)(ii), C-15(b), C-16(b), L1-8(b), L1-15(c), L1-20(c)(ii), L1-23(c), L1-26(b), L1-38(c), L1-41(c), L1-44(b)(iii), L1-44(c), L1-48(c), L2-4(b), L2-5(c), L2-8(c), L2-10(c), L2-25(c), L2-29(d) |
 | Refuses the mark | 0 of 44 | 0 | 0 | none |
-| Scheme doesn't say | 20 of 44 | 3 | 17 | C-3(b), C-7(b), C-14(c)(i), L1-1(c), L1-12(c), L1-12(d), L1-28(c), L1-33(b)(ii), L1-35(c), L1-36(c), L1-40(c), L1-49(b), L1-55(c), L2-9(b), L2-13(c), L2-14(b), L2-16(b), L2-21(b), L2-26(c), L2-32(c) |
+| Scheme doesn't say | 22 of 44 | 3 | 19 | C-3(b), C-7(b), C-14(c)(i), L1-1(c), L1-12(c), L1-12(d), L1-15(b)(ii), L1-28(c), L1-33(b)(ii), L1-35(c), L1-36(c), L1-40(c), L1-47(b), L1-49(b), L1-55(c), L2-9(b), L2-13(c), L2-14(b), L2-16(b), L2-21(b), L2-26(c), L2-32(c) |
 
 - C-4(c) (p. 4): method mark only
 - C-14(c)(ii) (p. 11): only the inverted value 1/2 is followed through
 - C-15(b) (p. 12): only if both method marks are earned
 - C-16(b) (p. 13): only if every method mark is earned
 - L1-8(b) (p. 14): method marks only
-- L1-15(b)(ii) (p. 25): final angle mark, for a wrong ratio
+- L1-15(b)(ii) (p. 25): the centre of mass is printed; only a wrong tangent ratio is followed through
 - L1-44(b)(iii) (p. 78): the final value must still be correct
-- L1-47(b) (p. 83): for a slip in the subtraction
+- L1-47(b) (p. 83): the centre of mass is printed; only a slip in the subtraction is followed through
 - L1-48(c) (p. 84): the ratio only; the final angle must be correct
 
 **[P22] Finds the angle to the other line (the complement) and gives it as the final answer**
@@ -646,16 +652,20 @@ Could arise in 32 parts.
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
 | Gives the mark | 0 of 32 | 0 | 0 | none |
-| Refuses the mark | 6 of 32 | 1 | 5 | C-14(c)(i), L1-1(c), L1-12(c), L1-28(c), L1-32(d), L1-47(b) |
-| Scheme doesn't say | 26 of 32 | 4 | 22 | C-3(b), C-7(b), C-11(b), C-16(b), L1-15(b)(ii), L1-20(c)(ii), L1-23(c), L1-26(b), L1-35(c), L1-36(c), L1-38(c), L1-40(c), L1-41(c), L1-44(c), L1-45(b), L1-48(c), L2-4(b), L2-5(c), L2-10(c), L2-13(c), L2-14(b), L2-21(b), L2-25(c), L2-26(c), L2-29(d), L2-32(c) |
+| Refuses the mark | 11 of 32 | 2 | 9 | C-3(b), C-14(c)(i), L1-1(c), L1-12(c), L1-15(b)(ii), L1-28(c), L1-32(d), L1-35(c), L1-44(c), L1-45(b), L1-47(b) |
+| Scheme doesn't say | 21 of 32 | 3 | 18 | C-7(b), C-11(b), C-16(b), L1-20(c)(ii), L1-23(c), L1-26(b), L1-36(c), L1-38(c), L1-40(c), L1-41(c), L1-48(c), L2-4(b), L2-5(c), L2-10(c), L2-13(c), L2-14(b), L2-21(b), L2-25(c), L2-26(c), L2-29(d), L2-32(c) |
 
-- C-3(b) (p. 3;14): named as an error in the report
+- C-3(b) (p. 3;14): the reciprocal ratio earns the first two marks; the last is for the angle asked; the report names 67° as an error
 - C-7(b) (p. 5;15): named as an error in the report
 - C-14(c)(i) (p. 11;15): the method mark is still earned
 - L1-1(c) (p. 2): probably 2 of the 4 marks
 - L1-12(c) (p. 20): 2 of the 4 marks
+- L1-15(b)(ii) (p. 25): loses the mark for the ratio only; the angle is followed through
 - L1-28(c) (p. 49): the last mark is for the other angle
 - L1-32(d) (p. 56): special case: 3 of the 4 marks
+- L1-35(c) (p. 61): the inverted ratio earns three of the 4 marks; the last is for the angle asked (its obtuse partner is accepted)
+- L1-44(c) (p. 78–79): loses the mark for the ratio only; the angle is followed through
+- L1-45(b) (p. 79): either ratio earns the method mark; the angle marks need the right one
 - L1-47(b) (p. 83): one of the two accuracy marks for the ratio is lost if it is inverted
 - L2-21(b) (p. 27;44): named as an error in the report
 
@@ -665,14 +675,16 @@ Could arise in 31 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark | 7 of 31 | 2 | 5 | C-3(b), C-14(c)(i), L1-12(c), L1-15(b)(ii), L1-35(c), L1-45(b), L1-47(b) |
+| Gives the mark | 9 of 31 | 2 | 7 | C-3(b), C-14(c)(i), L1-1(c), L1-12(c), L1-15(b)(ii), L1-35(c), L1-44(c), L1-45(b), L1-47(b) |
 | Refuses the mark | 0 of 31 | 0 | 0 | none |
-| Scheme doesn't say | 24 of 31 | 3 | 21 | C-7(b), C-11(b), C-16(b), L1-1(c), L1-20(c)(ii), L1-23(c), L1-26(b), L1-28(c), L1-36(c), L1-38(c), L1-40(c), L1-41(c), L1-44(c), L1-48(c), L2-4(b), L2-5(c), L2-10(c), L2-13(c), L2-14(b), L2-21(b), L2-25(c), L2-26(c), L2-29(d), L2-32(c) |
+| Scheme doesn't say | 22 of 31 | 3 | 19 | C-7(b), C-11(b), C-16(b), L1-20(c)(ii), L1-23(c), L1-26(b), L1-28(c), L1-36(c), L1-38(c), L1-40(c), L1-41(c), L1-48(c), L2-4(b), L2-5(c), L2-10(c), L2-13(c), L2-14(b), L2-21(b), L2-25(c), L2-26(c), L2-29(d), L2-32(c) |
 
 - C-3(b) (p. 3): the reciprocal is also accepted for the first accuracy mark
+- L1-1(c) (p. 2): the complement 48° probably keeps 2 of the 4 marks
 - L1-15(b)(ii) (p. 25): a wrong ratio is followed through to the angle
 - L1-35(c) (p. 61): also allowed for the accuracy mark
 - L1-41(c) (p. 72;106): named as an error in the report
+- L1-44(c) (p. 78–79): a ratio error is followed through to the angle
 - L1-47(b) (p. 82–83): one of the two accuracy marks for the ratio is lost
 
 **[P24] Gives the angle to more figures than the accuracy asked for**
@@ -694,9 +706,25 @@ Could arise in 15 parts.
 - L2-4(b) (p. 5): the scheme stops at one decimal place
 - L2-5(c) (p. 7): anything rounding to the answer
 
+**[P51] Finds the angle by sine or cosine with the length of the hypotenuse, instead of by tangent**
+
+Could arise in 31 parts.
+
+| | Count | Current | Legacy | Question parts |
+|---|---:|---:|---:|---|
+| Gives the mark | 4 of 31 | 3 | 1 | C-7(b), C-11(b), C-16(b), L2-21(b) |
+| Refuses the mark | 0 of 31 | 0 | 0 | none |
+| Scheme doesn't say | 27 of 31 | 2 | 25 | C-3(b), C-14(c)(i), L1-1(c), L1-12(c), L1-15(b)(ii), L1-20(c)(ii), L1-23(c), L1-26(b), L1-28(c), L1-35(c), L1-36(c), L1-38(c), L1-40(c), L1-41(c), L1-44(c), L1-45(b), L1-47(b), L1-48(c), L2-4(b), L2-5(c), L2-10(c), L2-13(c), L2-14(b), L2-25(c), L2-26(c), L2-29(d), L2-32(c) |
+
+- C-7(b) (p. 5): any trigonometric function; the length of the hypotenuse is one of the values listed
+- C-11(b) (p. 8): the mark is for a suitable trigonometric equation
+- C-16(b) (p. 13): the mark is for using trigonometry
+- L1-41(c) (p. 72;106): named as an error in the report, without saying whether the hypotenuse was found
+- L2-21(b) (p. 27): sine or cosine with the hypotenuse found
+
 ### Printed answers and presentation
 
-**[P44] Reaches a printed answer without the line the scheme says must be seen**
+**[P44] Reaches a printed answer without the line, or the correct working, that the scheme asks for**
 
 Could arise in 76 parts.
 
@@ -772,7 +800,9 @@ Could arise in 176 parts.
 | Refuses the mark | 0 of 176 | 0 | 0 | none |
 | Scheme doesn't say | 173 of 176 | 14 | 159 | C-3(b), C-4(a)(ii), C-4(c), C-7(b), C-9(a), C-9(b)(i), C-9(b)(iii), C-11(a), C-11(b), C-14(c)(i), C-15(a), C-15(b), C-16(a), C-16(b), L1-1(b), L1-1(c), L1-3(b), L1-3(c), L1-4(a), L1-4(b), L1-5, L1-6(a), L1-6(b), L1-6(c), L1-7(b)(ii), L1-8(a)(i), L1-8(a)(ii), L1-8(b), L1-9(b), L1-9(c), L1-10(a), L1-10(b)(i), L1-10(b)(ii), L1-10(c), L1-11(a), L1-11(b)(ii), L1-11(b)(iii), L1-12(a), L1-12(b), L1-12(c), L1-12(d), L1-13, L1-14(a), L1-14(b), L1-15(b)(ii), L1-15(c), L1-16(b)(i), L1-16(b)(ii), L1-17, L1-18(b), L1-19(b), L1-19(c), L1-19(d), L1-20(a), L1-20(b), L1-20(c)(i), L1-20(c)(ii), L1-21(a), L1-21(c), L1-22(b)(ii), L1-23(a), L1-23(b), L1-23(c), L1-24(b), L1-25(b)(i), L1-26(a), L1-26(b), L1-27(b)(i), L1-27(b)(ii), L1-28(c), L1-29(c), L1-30, L1-31(b), L1-31(c), L1-32(a), L1-32(b), L1-32(d), L1-33(b)(ii), L1-35(c), L1-36(b), L1-36(c), L1-37(a)(i), L1-37(b), L1-38(b), L1-38(c), L1-39(a), L1-39(c), L1-40(c), L1-41(b), L1-41(c), L1-42(a), L1-42(b), L1-43(a)(i), L1-43(b), L1-44(b)(i), L1-44(b)(iii), L1-44(c), L1-45(b), L1-45(c), L1-46(b), L1-47(b), L1-48(a), L1-48(b)(ii), L1-48(c), L1-49(a)(iii), L1-49(b), L1-50(b)(ii), L1-50(c), L1-51(b), L1-52, L1-54(a), L1-54(b)(i), L1-54(b)(ii), L1-54(c), L1-55(a), L1-55(c), L1-56(b), L1-57(b)(ii), L1-58(a), L1-58(b)(ii), L1-58(c), L1-59(b), L1-60(a), L1-60(b), L2-1(b), L2-1(c), L2-2, L2-4(b), L2-5(b), L2-5(c), L2-6(b)(ii), L2-7(b)(i), L2-7(b)(ii), L2-8(c), L2-9(b), L2-10(b), L2-10(c), L2-11(b), L2-11(c), L2-12(a)(i), L2-12(a)(ii), L2-12(b), L2-13(b), L2-13(c), L2-14(b), L2-17(a)(i), L2-17(b)(i), L2-18(a), L2-18(c), L2-19(a), L2-20(a), L2-20(b), L2-21(b), L2-22(a), L2-22(b), L2-24, L2-25(a), L2-25(c), L2-26(a), L2-26(b)(ii), L2-26(c), L2-27, L2-28(a)(i), L2-28(a)(ii), L2-28(b), L2-29(a), L2-29(c), L2-29(d), L2-30(b), L2-31(b), L2-31(c), L2-32(b), L2-32(c) |
 
+- C-9(b)(iii) (p. 7): the last mark needs correct working
 - C-14(c)(ii) (p. 11): all 3 marks
+- L1-1(c) (p. 2): the right angle from a wrong pair of distances scores nothing
 - L1-28(b) (p. 48): all 3 marks
 - L2-1(a) (p. 2): full credit once the two components and the answer are seen
 
@@ -816,6 +846,19 @@ Could arise in 1 part.
 | Scheme doesn't say | 0 of 1 | 0 | 0 | none |
 
 - L1-49(b) (p. 85): the method mark only
+
+**[P52] Gives a rounded decimal where an exact form is asked for**
+
+Could arise in 3 parts.
+
+| | Count | Current | Legacy | Question parts |
+|---|---:|---:|---:|---|
+| Gives the mark | 0 of 3 | 0 | 0 | none |
+| Refuses the mark | 2 of 3 | 2 | 0 | C-2, C-11(a) |
+| Scheme doesn't say | 1 of 3 | 0 | 1 | L2-15 |
+
+- C-2 (p. 14): report: most who used the scalar product had no exact final answer; only those who did gained full marks
+- C-11(a) (p. 8): the last mark is for exact values written as fractions
 
 ### Sliding, toppling and friction
 
@@ -862,11 +905,13 @@ Could arise in 11 parts.
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
 | Gives the mark | 0 of 11 | 0 | 0 | none |
-| Refuses the mark | 3 of 11 | 0 | 3 | L1-5, L1-39(c), L2-11(c) |
-| Scheme doesn't say | 8 of 11 | 2 | 6 | C-4(c), C-14(c)(ii), L1-21(c), L1-34(b)(ii), L1-51(c), L1-53(b), L1-58(a), L2-31(c) |
+| Refuses the mark | 5 of 11 | 1 | 4 | C-14(c)(ii), L1-5, L1-34(b)(ii), L1-39(c), L2-11(c) |
+| Scheme doesn't say | 6 of 11 | 1 | 5 | C-4(c), L1-21(c), L1-51(c), L1-53(b), L1-58(a), L2-31(c) |
 
+- C-14(c)(ii) (p. 11): an inequality with μ and 2 earns the first two marks; the last is for the correct inequality
 - L1-5 (p. 9): no method mark for the inequality
 - L1-21(c) (p. 34;103): named as an error in the report
+- L1-34(b)(ii) (p. 60): the last mark needs the inequality used correctly throughout
 - L1-39(c) (p. 106): report: a mark was sometimes lost
 - L2-11(c) (p. 16): loses two marks
 - L2-31(c) (p. 40;46): named as an error in the report
@@ -900,12 +945,12 @@ Could arise in 24 parts.
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
 | Gives the mark | 2 of 24 | 0 | 2 | L1-46(c), L1-47(a) |
-| Refuses the mark | 3 of 24 | 0 | 3 | L1-8(b), L1-46(b), L2-20(a) |
-| Scheme doesn't say | 19 of 24 | 5 | 14 | C-9(b)(i), C-9(b)(ii), C-9(b)(iii), C-13, C-15(b), L1-5, L1-7(b)(i), L1-7(b)(ii), L1-19(b), L1-19(c), L1-24(a), L1-24(b), L1-29(b), L1-29(c), L1-53(b), L2-6(b)(i), L2-6(b)(ii), L2-9(b), L2-20(b) |
+| Refuses the mark | 4 of 24 | 0 | 4 | L1-8(b), L1-29(b), L1-46(b), L2-20(a) |
+| Scheme doesn't say | 18 of 24 | 5 | 13 | C-9(b)(i), C-9(b)(ii), C-9(b)(iii), C-13, C-15(b), L1-5, L1-7(b)(i), L1-7(b)(ii), L1-19(b), L1-19(c), L1-24(a), L1-24(b), L1-29(c), L1-53(b), L2-6(b)(i), L2-6(b)(ii), L2-9(b), L2-20(b) |
 
 - L1-5 (p. 8;101): named as an error in the report
-- L1-8(b) (p. 14): the values without g score no accuracy mark
-- L1-29(b) (p. 50): the total weight has to be seen before any mark is given
+- L1-8(b) (p. 14): the answers without g (1.2 and 0.8) score zero
+- L1-29(b) (p. 50): the total weight with g has to be seen before any mark is given: all 3 marks
 - L1-46(b) (p. 81): loses one of the 3 marks
 - L1-46(c) (p. 81): a repeated error is condoned
 - L1-47(a) (p. 82): ratio methods for the weights are condoned
