@@ -2,7 +2,7 @@
 
 Topic: dimensional analysis (AQA 7366 / 7367, section 3.3.1). This is the evidence table the [roadmap](roadmap.md) and [catalogues](catalogues.md) are written from. It was built from the page images before the rules were written (the order in [brief.md](../brief.md), "Overview first").
 
-**Status.** Built by Claude on 22 Dec 2026. Self-checked, then audited by two fresh-context agents. It is not an independent approval.
+**Status.** Built by Claude on 22 Dec 2026. Self-checked, then audited by fresh-context agents (Sonnet and Opus rounds). It is not an independent approval.
 
 **Reading it.**
 - One row is one question, or one part of a question when the parts ask for different things. A question that asks for two things appears in two tables, with its part letter.
@@ -156,7 +156,7 @@ Exposition: [u + v], Σmv and ∫v dt (C2 p8); ∫y dx has dimensions L² (H p20
 | C-14(a) | current | F = Gm₁m₂/d² | show M⁻¹L³T⁻² | answer given |
 | C-16 | current | E = kx²/2 | MT⁻² | the report also shows solving for unknown powers of [k] |
 | C-18(a) | current | E = ½Iω² | show [I] = ML² | answer given |
-| L1-4 | Legacy | u = CVρg | M⁻¹T | |
+| L1-4 | Legacy | u = CVρg | M⁻¹T | the scheme solves for unknown powers of [C], and prints the direct route as an alternative |
 | L1-7(a) | Legacy | F = Gm₁m₂/x² | M⁻¹L³T⁻² | |
 | L1-10(a) | Legacy | force = Gm₁m₂/r² | M⁻¹L³T⁻² | |
 | L1-11 | Legacy | a = g − λv² | L⁻¹ | constant inside a difference |
@@ -165,7 +165,7 @@ Exposition: [u + v], Σmv and ∫v dt (C2 p8); ∫y dx has dimensions L² (H p20
 
 ## T6. Find the powers in a proposed formula
 
-All use: write the dimensions of each side, equate the powers of M, L and T, solve.
+All use: write the dimensions of each side, equate the powers of those of M, L and T that appear, solve. MP-9, H-7 and 2C-13 need something more, or leave a relation (see their rows).
 
 | Item | Where | Assumed form | Powers | What differs |
 |---|---|---|---|---|

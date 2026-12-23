@@ -2,7 +2,7 @@
 
 Topic: Further Mechanics, dimensional analysis (AQA 7366 / 7367, section 3.3.1). This is the lookup layer. The readable layer is [roadmap.md](roadmap.md); the row-by-row evidence is [cases.md](cases.md).
 
-**Status.** Built by Claude on 22 Dec 2026, overview first: every source page was read, the case tables were completed, and then the statements here were written. Self-checked, then audited by two fresh-context agents on 22 Dec 2026 ([agent-audit](agent-audit/)). It is not an independent approval, and it makes no claim that any generator or tool can be built from it without further work.
+**Status.** Built by Claude on 22 Dec 2026, overview first: every source page was read, the case tables were completed, and then the statements here were written. Self-checked, then audited by fresh-context agents on 22 Dec 2026 (Sonnet and Opus rounds, [agent-audit](agent-audit/)), then a pre-merge pass on the marking rules on 23 Dec 2026 ([correction-register.md](correction-register.md) §F). It is not an independent approval, and it makes no claim that any generator or tool can be built from it without further work.
 
 **How every statement is marked.**
 - A page citation means the statement is printed there.
@@ -52,7 +52,7 @@ Exercise sets: Cambridge 2A 11, 2B 10 (+ Work It Out 2.1), 2C 14, 2D table, Mixe
 
 Command words in the exam entries: state and circle (C-1, C-4, C-8, C-11), circle (C-20), state (C-6(a), C-10(a)), write down (L1-9(a)(i)), determine (C-5, C-13(a), C-14(b), C-18(b), L1-1, L1-2, L1-9(a)(ii)), express in terms of (L1-8(b)), find, show (C-9(a), C-12, C-14(a), C-15, C-18(a), L1-6, L1-8(a)), explain (C-2(a), C-19(a)), "state what can be deduced" (C-7(b)), "fully justify" (C-12).
 
-Letters used for the unknown powers: a, b, c; α, β, γ; x, y, z. Letters used for the constant: k, p (C-13), A (C2 WE 2.10), C (L1-4, where it has dimensions).
+Letters used for the unknown powers: a, b, c; α, β, γ; x, y, z; a fourth is δ (MP-9) or w (H-7). Letters used for the constant: k, p (C-13), A (C2 WE 2.10), C (L1-4, where it has dimensions).
 
 ## 3. Dimensions, units and the statements of the method
 
@@ -102,17 +102,17 @@ Letters used for the unknown powers: a, b, c; α, β, γ; x, y, z. Letters used 
 | P5 | Only quantities of the same dimensions can be added or subtracted, and the result has those dimensions | same dimensions need not mean same units | C2 p8 |
 | P6 | An equation is consistent when all its terms have the same dimensions | an inconsistent equation is certainly wrong; a consistent one is not necessarily right | H p206–207; L1m report on L1-1 |
 | P7 | Replacing a dimensional constant by its value hides its dimensions: h = 5t² no longer looks consistent | | H p207 |
-| P8 | A formula may be predicted as a product of powers with a dimensionless constant, by equating the powers of M, L and T | only when the quantity is a product of powers; a sum such as ut + ½at² cannot be predicted | C2 p16; H p207–209; O p226 |
+| P8 | A formula may be predicted as a product of powers with a dimensionless constant, by equating the powers of M, L and T | only when the quantity is a product of powers; a sum such as ut + ½at² cannot be predicted. Forms in the sources also have a constant with dimensions (C-6(b)), no constant (C-9(b), C-10(b), L1-10(b), MP-8, 2C-13) or ∝ (C-19, OB-6) | C2 p16; H p207–209; O p226 |
 | P9 | The right-hand side can involve no more than three independent quantities | with four or more unknown powers there are only three equations | H p209 |
 | P10 | The choice of quantities is a modelling assumption and may need review | | H p209 |
 | P11 | The method does not give the dimensionless constant | it needs data or mechanics (H Ex 9.5, H-3, H-4, H-5); with data, keep one consistent set of units | H p208 |
 | P12 | An angle cannot be detected by the method; its effect sits inside the constant | see the conflict in §8 | H p208 |
 | P13 | Units cannot always be recovered from dimensions | radians per second and hertz both sit on T⁻¹ | C2 p14 |
-| P14 | If one quantity is the only one carrying a base dimension and the left side has none of it, its power is 0 | C-19(a), L1-6 and L1-8(a) give a mark for it; not every zero power earns one | Cm and L1m: C-19(a), L1-6, L1-8(a) |
+| P14 | If one quantity is the only one carrying a base dimension and the left side has none of it, its power is 0 | C-19(a), L1-6 and L1-8(a) give a mark for showing it, and C-2(b) a separate mark for a = 0; L1-5 and C-13(b) have a zero power with no mark of its own | Cm and L1m: C-2(b), C-19(a), L1-6, L1-8(a) |
 
 Arguments of sine and cosine are angles and so dimensionless: 2C-6 and MP-7 rely on this; the books do not print it as a separate rule (J).
 
-How the sources go beyond P9 (J, grouping of cases): four powers are settled with data (H-7), with a symmetry argument (MP-9), with a form that ties two powers to one unknown (OB-10), or because one power is already written in (L1-9(b), MP-17(c)). Two quantities with the same dimensions (both lengths, in H-7) cannot be separated by dimensions alone (J). Two or three quantities can also be kept together as one (mg in H Ex 9.5, gd in C-9(b)).
+How the sources go beyond P9 (J, grouping of cases): four powers are settled with data (H-7), with a symmetry argument (MP-9), with a form that ties two powers to one unknown (OB-10), or because one power is already written in (L1-9(b), MP-17(c); two are in MP-14(c)). Two quantities with the same dimensions (both lengths, in H-7) cannot be separated by dimensions alone (J). Two or three quantities can also be kept together as one (mg in H Ex 9.5, gd in C-9(b)).
 
 ## 4. Question styles in worked examples and exercises
 
@@ -126,7 +126,7 @@ Every item is a row in [cases.md](cases.md); the table below is the index.
 | Check, show, or choose by consistency | T4 | all books; exam |
 | Find the dimensions of a constant from an equation | T5 | all books; exam |
 | Find the powers in a proposed formula | T6 | all books; exam |
-| Use the result: constant from data, prediction, interpretation, model choice | T7 | Cambridge, Hodder, Oxford; in exams only model choice (C-19(a)), independence of a quantity (L1-8(a)) and what a dimension means (C-7(b)) |
+| Use the result: constant from data, prediction, interpretation, model choice | T7 | Cambridge, Hodder, Oxford; in exams only model choice (C-19(a)), independence of a quantity (L1-6, L1-8(a)) and what a dimension means (C-7(b)) |
 | Change units | T8 | Cambridge, Hodder, one Oxford unit question; not in the exam entries |
 
 Variations inside styles that are easy to miss (each is a case row):
@@ -134,8 +134,10 @@ Variations inside styles that are easy to miss (each is a case row):
 - the left side is dimensionless (2C-13, 2C-14);
 - the answer is a family in terms of one power (2C-13(a));
 - the equation is a quotient to rearrange (MP-18);
+- the constant in the form has dimensions (C-6(b)), or no constant is printed (C-9(b), C-10(b), L1-10(b), MP-8);
+- the form has a negative sign (C-3);
 - a bracketed difference or product carries the power (2C-11, C-9(b));
-- the unknown power sits in a denominator (L1-10(b));
+- the unknown power sits in a denominator (L1-10(b), MP-18);
 - the left side must be worked out from words (L1-9(b));
 - repair an inconsistent term (2B-10);
 - choose among given formulae (WIO 2.1, MP-1, C-20);
@@ -162,9 +164,9 @@ All 33 entries, each counted once (J grouping). 138 marks.
 | Family | What the entry asks, in order | Entries | n | Marks |
 |---|---|---|---|---|
 | F1 | State one dimension by circling an option | C-1, C-4, C-8, C-11 | 4 | 4 |
-| F2 | Judge consistency (show, determine, or pick the consistent formula) | C-12, C-20, L1-1, L1-2 | 4 | 15 |
+| F2 | Judge consistency (show, determine, or pick the consistent formula). C-12, L1-1 and L1-2 are all consistent; inconsistent formulae appear only as options in C-20 | C-12, C-20, L1-1, L1-2 | 4 | 15 |
 | F3 | Find the dimensions of a constant or quantity, and stop (C-7 adds a deduction) | C-5, C-7, C-15, C-16, L1-4, L1-11, L1-12, L1-13 | 8 | 30 |
-| F4 | Find the powers in a form (given, or to be written) | C-3, C-17, L1-3, L1-5, L1-6, L1-8 | 6 | 29 |
+| F4 | Find the powers in a form (given, or to be written). L1-6 and L1-8 first ask for a power to be shown to be 0, or a quantity shown not to matter | C-3, C-17, L1-3, L1-5, L1-6, L1-8 | 6 | 29 |
 | F5 | A dimension first, then the powers | C-6, C-10, C-13, C-14, C-18, L1-7, L1-9, L1-10 | 8 | 47 |
 | F6 | A property of the constant first, then the powers | C-2, C-9 | 2 | 9 |
 | F7 | Reject one of two models, then find the powers | C-19 | 1 | 4 |
@@ -207,7 +209,7 @@ The K-steps are the labels used in the exam record (J). A part has one primary l
 | E6 | x² given L; extension not seen as a length; force not known | L1-7, L1-12 |
 | E7 | gt² given LT⁻² or LT⁻¹ | C-9 |
 | E8 | Index laws and algebra: (ML⁻³)ᵝ written as MᵝL⁻³; terms not collected; index slips; minor algebraic errors | C-2, C-5, C-9, C-10, C-18, L1-3, L1-4, L1-6, L1-10 |
-| E9 | Simultaneous equations formed or solved wrongly | C-3, C-10, C-17, C-18 |
+| E9 | Equations in the powers formed or solved wrongly | C-3, C-10, C-17, C-18, L1-6 |
 | E10 | Terms joined with + where they multiply | C-10 |
 | E11 | "k is a constant" or "k has no units" instead of dimensionless (the C-5 scheme does condone "no units" for 2π) | C-2, C-5 (C-5: "a constant") |
 | E12 | Writing [k] = 0 to mean dimensionless | C-9 |
@@ -233,18 +235,40 @@ Reports exist for C-1 to C-10, C-16 to C-18 and L1-1 to L1-13. None for C-11 to 
 - The limits of the method: P8 to P10 above (H p209).
 
 ### 7.3 How the schemes treat units in place of dimensions
-The general rule is printed in the C-7 report: in dimensional analysis questions students must use dimensions and not units, and SI units in their place score nothing. What varies from question to question is whether a unit can still earn a method mark. The C-17 report says units were accepted there because the question did not ask for dimensional analysis, that future questions may, and that the standard notation is advised.
+The general rule is printed in the C-7 report: in dimensional analysis questions students must use dimensions and not units, and no marks can be scored with SI units in their place. Other schemes and reports are softer, so the "no marks" part holds for C-7 and C-9 and not for every entry: the table gives what each prints. The C-17 report says units were accepted there because the question did not ask for dimensional analysis, that future questions may, and that the standard notation is advised.
 
 | Entry | Printed instruction |
 |---|---|
 | C-5 | the mark for [2π] condones "no units"; the first method mark "must use dimensions not units"; the next condones units |
-| C-6(b) | first method mark "must not use units"; the next condones them |
+| C-6(b) | first method mark "must not use units"; the next condones them; the report says such students scored that second mark only |
 | C-7(a) | "use of units scores A0"; the report says no marks can be scored with SI units |
 | C-9(a), (b) | "do not condone use of units"; the report says standard units scored zero marks |
-| C-16 | units condoned for the method mark only; the expression must contain M, L and T |
+| C-16 | units condoned for the method mark only; the expression must contain M, L and T; the report says at best 1 mark with standard units |
 | C-17 | units condoned; the report says the question did not ask for dimensional analysis |
 
-Other marking points printed: C-17 gives full marks for correct values with no working (NMS 3/3); C-5 has a separate mark for [2π] = 1; C-12 has a mark for explaining that ½ is dimensionless, and the concluding mark does not depend on it; parts with a reasoning mark for a complete argument are C-6(b), C-9(a), C-12, C-14(a), C-15, C-16 and C-18(a).
+No other scheme prints an instruction about units, including those whose questions do not say "dimensional analysis" (for example C-13(b), C-14(b), C-18(b)); do not read acceptance or refusal into them (J). The L1-1 report records some students using kg, m, s and encourages the proper notation, without stating a penalty.
+
+Notation: no scheme prints a mark for the square brackets themselves. C-7(a) condones k for [k], and the L1-4 and L1-11 schemes write C and λ without brackets. The L1-1 report says very few used brackets and encourages appropriate notation.
+
+What the schemes ask for in the 17 power-finding parts:
+
+| Point | Parts |
+|---|---|
+| Dimensional equation: a stated number of quantities right is enough | at least 2: C-3, C-13(b); at least 3 of 4, using [k] = 1: C-2(b); own [G] and at least 2 of the other 3: C-10(b) |
+| Dimensional equation: a correct expression asked for | C-9(b) (need not be simplified), C-14(b), C-18(b) |
+| Dimensional equation: no number stated | C-6(b), C-17, C-19(b), and the Legacy parts (in L1-7(b), L, M, T for G are needed) |
+| A mark for the equations in the powers | three equations: C-13(b), C-14(b), C-18(b), L1-3, L1-5, L1-7(b), L1-9(b); two: C-9(b); "equating corresponding indices": L1-6, L1-8(b) |
+| Those equations may be implied (PI) | C-9(b) by one correct value; C-13(b); C-14(b) by correct values. In C-17 the method mark is implied by two correct values |
+| A mark for one correct value | C-3, C-6(b), C-10(b), L1-9(b) (find at least one) |
+| Correct values only (CAO) | C-14(b), C-18(b), L1-10(b) |
+| Follow-through on the values | L1-3, L1-7(b), L1-8(b), L1-9(b) |
+| The constant needed in the final formula | L1-8(b) |
+
+Writing out the separate equations is therefore not always required, though the C-18 report says the most successful students always stated their three equations before solving.
+
+Finding the dimensions of a constant: more than one route is credited. The C-9(a) scheme accepts "any correct version" of the formula and its report shows three (compare the two sides; make k the subject; unknown powers of [k]); the C-16 report shows two; the L1-4 scheme prints two.
+
+Other marking points printed: C-17 gives full marks for correct values with no working (NMS 3/3), and no other scheme here prints that; C-5 has a separate mark for "states or clearly uses" [2π] = 1 or dimensionless; C-12 has a mark for explaining that ½ is dimensionless, and the concluding mark does not depend on it; parts with a reasoning mark for a complete argument are C-6(b), C-9(a), C-12, C-14(a), C-15, C-16 and C-18(a).
 
 ## 8. Conflicts, ambiguities and printed defects
 
@@ -282,6 +306,7 @@ Outside dimensional analysis, two printed models differ from standard physics by
 | Cm report on C-9 | the paragraph on part (b) blames errors on gt², which is in part (a)'s formula | |
 | Cm report on C-10 | the example of a wrong equation also has MT⁻² on the left, where v is LT⁻¹ | do not reuse it as an example with one error |
 | L1m L1-10(a) | writes mM/r² where the question has m₁m₂/r² | wording only |
+| L1m report on L1-8 | the period formula is printed as 2π√(1/g), with the digit 1 | it should be 2π√(l/g) |
 | C2 WE 2.10(a) | side note says "state a formula for A"; the formula is for T | wording only |
 | C2 p14, 2B-7(c), MP-14(c) | "PI" for the poiseuille symbol Pl; "sometimes call"; "though a medium" | typing slips |
 

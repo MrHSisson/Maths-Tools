@@ -37,7 +37,7 @@ Two fresh-context agents judged from page images. Reports: [agent-audit/sonnet-e
 | Textbooks | 0 | 10 |
 
 - **Blocker, fixed:** the roadmap said two unknown powers still give three equations. With M absent or cancelling there are only two (C-6(b), C-9(b), C-19(b)).
-- **Discrepancies:** fixed, except one not recorded: the low-resolution formula in the L1-8 report, which may read 1/g for l/g.
+- **Discrepancies:** fixed, except one not recorded: the low-resolution formula in the L1-8 report, which may read 1/g for l/g (settled in §F: it does).
 - The exam auditor's re-solved answers agreed with all 33 entries; the textbook auditor's recomputed answers agreed with every textbook row of cases.md.
 - This is not independent approval.
 
@@ -59,3 +59,34 @@ Fixed from the Opus reports after the Sonnet fixes, having been checked against 
 - the condition of consistent units when using data (H p208);
 - numerical and physical constants; "an angle has units but is dimensionless";
 - the letters and mark labels in L1-8, volume flow rate being printed in L1m L1-9(b), cross-references, part letters in 2A-1, and further printed slips.
+
+## F. Pre-merge pass (23 Dec 2026)
+A self-check by one agent, not an audit and not independent approval.
+
+**Checked.** Every marking, method, order, family and "all / only / usually" statement in the roadmap and catalogues, against all 33 questions, schemes and the 26 reports (page images of C, Cm, L1 and L1m). Textbook statements P1 to P14 and the §8.1 conflicts were checked against the C2, H and O pages they cite, by image for the main teaching pages and by the text layer for the rest. The textbook exercise answers were not recomputed again.
+
+| # | Was | Now | Checked against |
+|---|---|---|---|
+| M1 | Predicted form always has a dimensionless constant (roadmap Stage 6, P8) | C-6(b) has a constant with dimensions; C-9(b), C-10(b), L1-10(b) print none; C-19 uses ∝ | C pp2–4, 7; L1 p4 |
+| M2 | A zero power earns a mark only in C-19(a), L1-6, L1-8(a) (Stage 6, P14) | C-2(b) also has a separate mark, for a = 0 | Cm p2 |
+| M3 | Marks "usually" go to an equation with "most dimensions right" | the requirement differs (two, three, or a correct expression); table by part, with implied marks, in §7.3 | Cm pp2–10; L1m pp3–9 |
+| M4 | Any "show" part needs a stated conclusion, on the evidence of C-12 | true of judging consistency (C-12, L1-1, L1-2); "show the dimensions are …" parts need an argument that reaches them | Cm pp7, 8, 10; L1m pp2–3 |
+| M5 | Units in place of dimensions "score nothing", as a general rule | printed in the C-7 report, but C-5, C-6(b), C-16 allow one method mark and C-17 all; most schemes print nothing | Cm pp3–5, 9, 12–13 |
+| M6 | "No units" listed as an error without its exception in the roadmap | lost in C-2(a), condoned for 2π in C-5 | Cm pp3, 12 |
+| M7 | Solving for unknown powers of a constant credited to the C-9 and C-16 reports only | also the L1-4 scheme's main solution; no one route is insisted on | L1m p4; Cm pp5, 13 |
+| M8 | "Write the formula" as a standard last step | only L1-8(b) asks for it in the exam entries, and it needs k | C, L1; L1m p8 |
+| M9 | F3 skill said to open F5 generally | it opens C-14, C-18, L1-7, L1-10 and C-9 (F6) | C, L1 |
+| M10 | C-5 mark for "states" [2π] = 1 | "states or clearly uses" | Cm p3 |
+| M11 | Stems "often" give units | counted: 8 of 33 entries | C, L1 |
+| M12 | Smaller: ½ in C-16; L1-6 in E9 and as showing independence; C-9(b) and C-14(b) implied marks; report quantities in C-3, L1-3, L1-6, L1-7, L1-9, L1-11 | corrected or added | Cm, L1m reports |
+
+**Logged items settled.**
+- The L1-8 report formula (§D): enlarged to 400 dpi it prints a digit 1 over g. Now in catalogues §8.2.
+- The optional note in the Opus exam report that L1-6 and L1-8 open with a zero-power "show": added to F4.
+- The other findings in the four audit reports were compared with the files; no other one was found unapplied. One is not applied on purpose: MP-16 keeps its K5 tag in coverage.md, because it is the same question as L1-6, which has K4 and K5 (show β = 0).
+- The app comparison (specs/ideas/mechanics-ma-generator-comparison.md) reported nothing wrong here. It noted that a consistency question could have the answer "no"; the record now says that no exam entry does, apart from the wrong options in C-20.
+
+**Stays open.**
+- Textbook answers: the supplied files print none, so they remain my own.
+- How Oxford means "temperature" in 7.3A Q1(g): the book's answer was not supplied.
+- Only the MA page of each specification was supplied.
