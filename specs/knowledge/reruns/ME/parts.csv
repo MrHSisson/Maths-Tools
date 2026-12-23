@@ -1,0 +1,291 @@
+id,part,era,marks,family,form,command,given,asked,context,route,report_errors,scheme_page,report_page
+C-1,,current,1,F-A,multiple choice,Circle,dimensions,comparison of coordinates,rectangles joined or cut,moments of masses or areas,axes given equal coordinates,2,14
+C-2,,current,3,F-J,show a printed result,Show,forces as vectors at points,magnitude of a vector,forces in three dimensions,vector product r × F;Pythagoras for a magnitude,FxR;scalar product used for a moment;exact form lost,2,14
+C-3,(a),current,5,F-D,show a printed result,Show,printed answer;named shape,position of a centre of mass,semicircular lamina,integration,result quoted instead of integrated,2,14
+C-3,(b),current,3,F-D,find a value,Find,hung from a named point;earlier part's result,angle when hung,semicircular lamina,tangent in the triangle through the centre of mass,angle to the wrong line,3,14
+C-4,(a)(i),current,4,F-E,show a printed result,Use integration;Show,equation of the boundary,independence of a constant,solid cone,integration,lamina integral used for a solid;density left out;pi left out;closing statement missing,3,14
+C-4,(a)(ii),current,1,F-E,state or write down,State,earlier part's result,position of a centre of mass,solid cone,subtract from the height,earlier value repeated,3,14
+C-4,(b),current,1,F-E,state an assumption,State,,modelling assumption,solid cone,reason in words,,3,14
+C-4,(c),current,4,F-E,"find a range, limit or inequality",Find,coefficient of friction;on a slope,range or limit for a dimension,solid cone,compare the two limits;tangent in the triangle through the centre of mass;friction law,inverted ratio;wrong distance used,4,14
+C-5,,current,1,F-I,multiple choice,Calculate;Circle,forces as vectors at points,magnitude of a vector,coplanar forces on axes,force × distance moments,wrong distance used,4,14
+C-6,,current,1,F-A,multiple choice,Calculate;Circle,masses or weights,position of a centre of mass,rectangle with a disc,moments of masses or areas,,4,14
+C-7,(a),current,5,F-D,show a printed result,Show,printed answer;equation of the boundary,position of a centre of mass,other solid of revolution,integration,density left out;lamina integral used for a solid,5,14–15
+C-7,(b),current,2,F-D,find a value,Find,hung from a named point;earlier part's result,angle when hung,other solid of revolution,tangent in the triangle through the centre of mass,angle to the wrong line;wrong distance used,5,15
+C-8,,current,1,F-A,multiple choice,Find;Circle,masses or weights,position of a centre of mass,rod with particles,moments of masses or areas,distance from the wrong point,5,15
+C-9,(a),current,2,F-G,find a value,Find,masses or weights,position of a centre of mass,two blocks,moments of masses or areas,,6,15
+C-9,(b)(i),current,1,F-G,state or write down,Write down,masses or weights,reaction force,rod leaning on a block,resolve,,6,15
+C-9,(b)(ii),current,3,F-G,show a printed result,Show,printed answer;masses or weights,reaction force,rod leaning on a block,moments for equilibrium;resolve,closing statement missing;no moments taken,6,15
+C-9,(b)(iii),current,6,F-G,"find a range, limit or inequality",Find,coefficient of friction;earlier part's result,greatest mass,rod leaning on a block,compare the two limits;moments for equilibrium;friction law,wrong distance used;force left out,7,15
+C-10,,current,1,F-I,multiple choice,Find;Circle,forces on a figure,couple,rod on a smooth table,force × distance moments,,7,
+C-11,(a),current,4,F-D,find a value,Find,equation of the boundary,position of a centre of mass,lamina under a line or curve,integration,,8,
+C-11,(b),current,3,F-D,find a value,Find,hung from a named point;earlier part's result,angle when hung,lamina under a line or curve,tangent in the triangle through the centre of mass,,8,
+C-12,,current,1,F-A,multiple choice,Find;Circle,masses or weights,position of a centre of mass,rod with particles,moments of masses or areas,,8,
+C-13,,current,8,F-H,show a printed result,Show;State,printed answer;coefficient of friction;limiting case (about to slip or topple),equation in an angle,ladder,resolve;moments for equilibrium;friction law,,9,
+C-14,(a),current,1,F-E,state an assumption,State,,modelling assumption,solid cone,reason in words,,10,15
+C-14,(b),current,5,F-E,show a printed result,Use integration;Prove,printed answer;equation of the boundary,position of a centre of mass,solid cone,integration,density left out;integration error,10,15
+C-14,(c)(i),current,2,F-E,find a value,Find,on a slope;earlier part's result,toppling angle,solid cone,tangent in the triangle through the centre of mass,inverted ratio;not rounded as asked,11,15
+C-14,(c)(ii),current,3,F-E,"find a range, limit or inequality",Find,on a slope;earlier part's result,coefficient of friction,solid cone,friction law,rounded angle used;equality wrongly included,11,15
+C-15,(a),current,2,F-H,find a value,Find,masses or weights,position of a centre of mass,rod with particles,moments of masses or areas,,12,
+C-15,(b),current,4,F-H,find a value,Find,masses or weights;earlier part's result,reaction force,rod on supports or ropes,moments for equilibrium;resolve,,12,
+C-16,(a),current,5,F-E,find a value,Find,equation of the boundary,position of a centre of mass,other solid of revolution,integration,,13,
+C-16,(b),current,2,F-E,find a value,Find,on a slope;earlier part's result,toppling angle,other solid of revolution,tangent in the triangle through the centre of mass,,13,
+L1-1,(a),legacy,1,F-C,explain in words,Explain,dimensions,reason the centre of mass is on a line,rectangles joined or cut,reason in words,reason not given,2,101
+L1-1,(b),legacy,3,F-C,find a value,Find,dimensions,position of a centre of mass,rectangles joined or cut,moments of masses or areas,,2,101
+L1-1,(c),legacy,4,F-C,find a value,Find,hung from a named point;earlier part's result,angle when hung,rectangles joined or cut,tangent in the triangle through the centre of mass,angle to the wrong line;wrong distance used;not rounded as asked,2,101
+L1-2,(a),legacy,1,F-H,explain in words,Explain,smooth contact,reason for a force direction,rod or pole on smooth contacts,reason in words,reason not given,2,101
+L1-2,(b),legacy,2,F-H,draw a diagram,Draw,smooth contact,force diagram,rod or pole on smooth contacts,diagram,force in the wrong direction,3,101
+L1-2,(c),legacy,5,F-H,show a printed result,Show,printed answer;smooth contact,length,rod or pole on smooth contacts,resolve;moments for equilibrium,algebra error;wrong distance used,3–5,101
+L1-3,(a),legacy,3,F-B,show a printed result,Show,printed answer;equation of the boundary;area or volume,position of a centre of mass,lamina under a line or curve,integration,solid formula used for a lamina,5,101
+L1-3,(b),legacy,3,F-B,find a value,Find,equation of the boundary;area or volume,position of a centre of mass,lamina under a line or curve,integration,,6,
+L1-3,(c),legacy,2,F-B,find a value,Find,earlier part's result;line through the centre of mass,unknown constant,lamina under a line or curve,form and solve an equation,,6,
+L1-4,(a),legacy,6,F-I,find a value,Determine,forces as vectors at points;equivalent force or couple,unknown constant,coplanar forces on axes,force × distance moments;form and solve an equation,FxR;sign error,7,101
+L1-4,(b),legacy,2,F-I,state or write down,Write down,earlier part's result,resultant force,coplanar forces on axes,add vectors,magnitude given for a vector,7,101
+L1-5,,legacy,6,F-G,"find a range, limit or inequality",Find,masses or weights;limiting case (about to slip or topple),coefficient of friction,cuboid pulled by a force,compare the two limits;moments for equilibrium;friction law,inequality reversed or mishandled;closing statement missing;g left out,8–9,101
+L1-6,(a),legacy,1,F-J,find a value,Find,forces as vectors at points,resultant force,forces in three dimensions,add vectors,,9,102
+L1-6,(b),legacy,5,F-J,find a value,Find,forces as vectors at points,moment of forces,forces in three dimensions,vector product r × F,sign error;FxR,10,102
+L1-6,(c),legacy,6,F-J,find a value,Determine,forces as vectors at points;earlier part's result,point of action,forces in three dimensions,form and solve an equation;vector product r × F,sign error;magnitude given for a vector,11,102
+L1-7,(a),legacy,2,F-H,draw a diagram,Draw,masses or weights,force diagram,ladder,diagram,force in the wrong direction,12,102
+L1-7,(b)(i),legacy,4,F-H,show a printed result,Show,printed answer;masses or weights;limiting case (about to slip or topple),reaction force,ladder,moments for equilibrium,distance or angle left out of a moment,12,102
+L1-7,(b)(ii),legacy,4,F-H,find a value,Find,earlier part's result;limiting case (about to slip or topple),coefficient of friction,ladder,resolve;friction law,,13,102
+L1-8,(a)(i),legacy,3,F-C,find a value,Find,masses or weights,position of a centre of mass,rectangle with a disc,moments of masses or areas,,13,102
+L1-8,(a)(ii),legacy,3,F-C,find a value,Find,masses or weights,position of a centre of mass,rectangle with a disc,moments of masses or areas,,13,
+L1-8,(b),legacy,5,F-C,find a value,Find,earlier part's result,tensions,rectangle with a disc,moments for equilibrium;resolve,wrong distance used;g left out,14,102
+L1-9,(a),legacy,2,F-J,show a printed result,Show,printed answer;forces as vectors at points,position or displacement vector,force on a rod in three dimensions,add vectors,,14–15,102
+L1-9,(b),legacy,3,F-J,find a value,Find,forces as vectors at points,moment of forces,force on a rod in three dimensions,vector product r × F,FxR,15,102
+L1-9,(c),legacy,4,F-J,find a value,Find,earlier part's result,unknown constant,force on a rod in three dimensions,Pythagoras for a magnitude;form and solve an equation,algebra error,15–16,102
+L1-10,(a),legacy,1,F-I,state or write down,Write down,forces as vectors at points,resultant force,coplanar forces on axes,add vectors,,16,102
+L1-10,(b)(i),legacy,2,F-I,find a value,Find,forces as vectors at points;line of action,unknown constant,coplanar forces on axes,form and solve an equation,,16,
+L1-10,(b)(ii),legacy,6,F-I,find a value,Find,forces as vectors at points;line of action,unknown constant,coplanar forces on axes,force × distance moments,sign error;resultant or its component misused,16–17,102
+L1-10,(c),legacy,2,F-I,state or write down,Write down,earlier part's result,couple,coplanar forces on axes,force × distance moments,,17,102
+L1-11,(a),legacy,6,F-E,find a value,Use integration;Find,equation of the boundary;area or volume,position of a centre of mass,frustum of a cone,integration,pi left out,18,102
+L1-11,(b)(i),legacy,4,F-E,show a printed result,Show,printed answer;applied force;earlier part's result,applied force at a limit,frustum of a cone,moments for equilibrium,force not resolved correctly,19,102
+L1-11,(b)(ii),legacy,3,F-E,find a value,Find,earlier part's result,applied force at a limit,frustum of a cone,trigonometric identity or greatest value,,19,102
+L1-11,(b)(iii),legacy,1,F-E,state or write down,State,earlier part's result,angle for a least value,frustum of a cone,trigonometric identity or greatest value,,19,102
+L1-12,(a),legacy,3,F-C,find a value,Find,masses or weights,position of a centre of mass,rectangle with triangle,moments of masses or areas,wrong distance used;areas used for given masses,20,102
+L1-12,(b),legacy,3,F-C,find a value,Find,masses or weights,position of a centre of mass,rectangle with triangle,moments of masses or areas,wrong distance used;areas used for given masses,20,102
+L1-12,(c),legacy,4,F-C,find a value,Find,hung from a named point;earlier part's result,angle when hung,rectangle with triangle,tangent in the triangle through the centre of mass,angle to the wrong line,20,102
+L1-12,(d),legacy,3,F-C,find a value,Calculate,hung from a named point;earlier part's result,mass,rectangle with triangle,moments for equilibrium,,21,
+L1-12,(e),legacy,1,F-C,explain in words,Explain,,how uniformity was used,rectangle with triangle,reason in words,reason not given,21,102
+L1-13,,legacy,5,F-A,find a value,Find,masses or weights,position of a centre of mass,separate particles,moments of masses or areas,,22,102
+L1-14,(a),legacy,1,F-J,find a value,Find,forces as vectors at points,resultant force,forces in three dimensions,add vectors,,22,102
+L1-14,(b),legacy,6,F-J,find a value,Find,forces as vectors at points,moment of forces,forces in three dimensions,vector product r × F,sign error;FxR,23,102
+L1-14,(c),legacy,2,F-J,explain in words,Explain,earlier part's result,reason a system is a couple,forces in three dimensions,reason in words,reason not given,23,102
+L1-15,(a),legacy,5,F-E,show a printed result,Use integration;Show,printed answer;equation of the boundary,position of a centre of mass,solid cone,integration,pi left out,24,103
+L1-15,(b)(i),legacy,2,F-E,draw a diagram,Draw,on a slope,force diagram,solid cone,diagram,forces not through one point,24,103
+L1-15,(b)(ii),legacy,3,F-E,find a value,Find,on a slope;earlier part's result,toppling angle,solid cone,tangent in the triangle through the centre of mass,inverted ratio,25,103
+L1-15,(c),legacy,4,F-E,decide which happens first,Determine,coefficient of friction;on a slope;earlier part's result,slide or topple first,solid cone,compare the two limits;friction law,closing statement missing,25,103
+L1-16,(a),legacy,5,F-I,show a printed result,Find;Deduce,forces as vectors at points,couple;independence of a constant,coplanar forces on axes,force × distance moments,sign error;negative magnitude;closing statement missing,26–27,103
+L1-16,(b)(i),legacy,2,F-I,find a value,Find,forces as vectors at points;equivalent force or couple,resultant force,coplanar forces on axes,add vectors,unknown left in the answer,27,103
+L1-16,(b)(ii),legacy,2,F-I,find a value,Find,earlier part's result,line of action,coplanar forces on axes,force × distance moments,resultant or its component misused,27,103
+L1-17,,legacy,6,F-A,find a value,Find,masses or weights,position of a centre of mass,lamina or plate with particles,moments of masses or areas,body left out,28,103
+L1-18,(a),legacy,1,F-A,explain in words,Explain,dimensions,reason the centre of mass is on a line,discs joined or removed,reason in words,reason not given,28,103
+L1-18,(b),legacy,3,F-A,find a value,Find,masses or weights,position of a centre of mass,discs joined or removed,moments of masses or areas,wrong distance used;areas used for given masses,28,103
+L1-19,(a),legacy,2,F-H,draw a diagram,Draw,smooth contact,force diagram,rod on a peg,diagram,force left out;force in the wrong direction,29,103
+L1-19,(b),legacy,3,F-H,find a value,Find,masses or weights,reaction force,rod on a peg,moments for equilibrium,distance or angle left out of a moment,29,103
+L1-19,(c),legacy,5,F-H,find a value,Find,earlier part's result,reaction force;friction force,rod on a peg,moments for equilibrium;resolve,,29–30,
+L1-19,(d),legacy,2,F-H,find a value,Calculate,earlier part's result;limiting case (about to slip or topple),coefficient of friction,rod on a peg,friction law,,30,103
+L1-20,(a),legacy,2,F-D,find a value,Find,equation of the boundary,area or volume,lamina under a line or curve,integration,integral not evaluated,30,103
+L1-20,(b),legacy,4,F-D,find a value,Find,equation of the boundary;earlier part's result,position of a centre of mass,lamina under a line or curve,integration,,31,103
+L1-20,(c)(i),legacy,4,F-D,find a value,Determine,equation of the boundary;earlier part's result,unknown constant,lamina under a line or curve,integration;form and solve an equation,half left out of the y integral,32,103
+L1-20,(c)(ii),legacy,3,F-D,find a value,Find,hung from a named point;earlier part's result,angle when hung,lamina under a line or curve,tangent in the triangle through the centre of mass,,33,103
+L1-21,(a),legacy,3,F-G,find a value,Find,applied force;limiting case (about to slip or topple),applied force at a limit,cube pulled by a force,moments for equilibrium,force not resolved correctly,33,103
+L1-21,(b),legacy,4,F-G,show a printed result,Show,printed answer;applied force;limiting case (about to slip or topple),applied force at a limit,cube pulled by a force,resolve;friction law,,34,103
+L1-21,(c),legacy,3,F-G,"find a range, limit or inequality",Find,earlier part's result,coefficient of friction,cube pulled by a force,compare the two limits,inequality reversed or mishandled,34,103
+L1-21,(d),legacy,2,F-G,explain in words,Explain,earlier part's result,effect of changing the mass,cube pulled by a force,reason in words,,35,103
+L1-22,(a),legacy,5,F-J,show a printed result,Show,printed answer;forces as vectors at points,moment of forces,forces in three dimensions,vector product r × F,FxR,35,103
+L1-22,(b)(i),legacy,4,F-J,show a printed result,Show;Find,printed answer;earlier part's result,unknown constant,forces in three dimensions,Pythagoras for a magnitude;form and solve an equation,,36,103
+L1-22,(b)(ii),legacy,2,F-J,find a value,Find,earlier part's result,resultant force,forces in three dimensions,add vectors,,36,103
+L1-23,(a),legacy,3,F-C,find a value,Find,masses or weights,position of a centre of mass,rectangle with a disc,moments of masses or areas,areas used for given masses,37,104
+L1-23,(b),legacy,1,F-C,state or write down,Write down,dimensions,position of a centre of mass,rectangle with a disc,reason in words,,37,104
+L1-23,(c),legacy,4,F-C,find a value,Find,hung from a named point;earlier part's result,angle when hung,rectangle with a disc,tangent in the triangle through the centre of mass,,37,104
+L1-23,(d),legacy,1,F-C,explain in words,Explain,,how uniformity was used,rectangle with a disc,reason in words,reason not given,37,104
+L1-24,(a),legacy,4,F-H,show a printed result,Show,printed answer;masses or weights;coefficient of friction;limiting case (about to slip or topple),friction force,ladder,resolve;friction law,,38,104
+L1-24,(b),legacy,5,F-H,find a value,Find,earlier part's result,angle of a rod or ladder,ladder,moments for equilibrium,distance or angle left out of a moment,39,104
+L1-25,(a),legacy,3,F-J,show a printed result,Show,printed answer;forces as vectors at points,magnitude of a vector,forces in three dimensions,add vectors;Pythagoras for a magnitude,,39,104
+L1-25,(b)(i),legacy,4,F-J,find a value,Find,forces as vectors at points,moment of forces,forces in three dimensions,vector product r × F,FxR;wrong position vector;sign error,40,104
+L1-25,(b)(ii),legacy,2,F-J,explain in words,State;Explain,forces as vectors at points,moment of forces,forces in three dimensions,reason in words,,41,104
+L1-26,(a),legacy,5,F-E,find a value,Find,equation of the boundary;area or volume,position of a centre of mass,lamina under a line or curve,integration,integration error;wrong limits,42–44,104
+L1-26,(b),legacy,4,F-E,find a value,Find,on a slope;earlier part's result,toppling angle,prism on a slope,tangent in the triangle through the centre of mass,,45,104
+L1-27,(a),legacy,5,F-I,show a printed result,Show,printed answer;forces on a figure,magnitude of a vector,forces round a rectangle,add vectors;Pythagoras for a magnitude,,46–47,104
+L1-27,(b)(i),legacy,5,F-I,find a value,Find,couple;earlier part's result,line of action,forces round a rectangle,force × distance moments,sign error;resultant or its component misused,47,104
+L1-27,(b)(ii),legacy,3,F-I,find a value,Determine,earlier part's result,equation of a line,forces round a rectangle,form and solve an equation,equation left incomplete,48,104
+L1-28,(a),legacy,1,F-C,explain in words,Explain,dimensions,reason the centre of mass is on a line,rods forming a figure,reason in words,,48,104
+L1-28,(b),legacy,3,F-C,find a value,Find,dimensions,position of a centre of mass,rods forming a figure,moments of masses or areas,,48,
+L1-28,(c),legacy,3,F-C,find a value,Find,hung from a named point;earlier part's result,angle when hung,rods forming a figure,tangent in the triangle through the centre of mass,,49,
+L1-29,(a),legacy,2,F-H,draw a diagram,Draw,masses or weights,force diagram,ladder,diagram,force in the wrong direction,49,104
+L1-29,(b),legacy,3,F-H,show a printed result,Show,printed answer;masses or weights;coefficient of friction;limiting case (about to slip or topple),friction force,ladder,resolve;friction law,,50,104
+L1-29,(c),legacy,6,F-H,find a value,Find,earlier part's result,distance along a ladder,ladder,moments for equilibrium,distance or angle left out of a moment,50,104
+L1-30,,legacy,4,F-A,find a value,Find,masses or weights,position of a centre of mass,lamina or plate with particles,moments of masses or areas,coordinates swapped;divided by the wrong total,51,104
+L1-31,(a),legacy,5,F-I,show a printed result,Show;Find,printed answer;forces on a figure;system is a couple,applied force at a limit,rod on a smooth table,resolve,sign error,52,105
+L1-31,(b),legacy,3,F-I,find a value,Determine,earlier part's result,couple,rod on a smooth table,force × distance moments,,52–54,105
+L1-31,(c),legacy,1,F-I,state or write down,State,earlier part's result,sense of a moment,rod on a smooth table,reason in words,,54,
+L1-32,(a),legacy,1,F-J,find a value,Find,forces as vectors at points,position or displacement vector,force on a rod in three dimensions,add vectors,,54,105
+L1-32,(b),legacy,3,F-J,find a value,Find,forces as vectors at points,moment of forces,force on a rod in three dimensions,vector product r × F,FxR,55,105
+L1-32,(c),legacy,2,F-J,show a printed result,Show,printed answer;earlier part's result,magnitude of a vector,force on a rod in three dimensions,Pythagoras for a magnitude,closing statement missing,55,105
+L1-32,(d),legacy,4,F-J,find a value,Find,earlier part's result,angle between force and rod,force on a rod in three dimensions,angle from vector or scalar product,,55–56,105
+L1-33,(a),legacy,5,F-E,show a printed result,Use integration;Show,printed answer;equation of the boundary,position of a centre of mass,solid cone,integration,lamina integral used for a solid,57,105
+L1-33,(b)(i),legacy,5,F-E,show a printed result,Show,printed answer;two densities,position of a centre of mass,cylinder with a cone,moments of masses or areas,wrong distance used,58,105
+L1-33,(b)(ii),legacy,5,F-E,find a value,Find,on a slope;earlier part's result;limiting case (about to slip or topple),unknown constant,cylinder with a cone,tangent in the triangle through the centre of mass;form and solve an equation,,59,105
+L1-34,(a),legacy,4,F-H,show a printed result,Show,printed answer;dimensions,position of a centre of mass,composite sign against a wall,moments of masses or areas,closing statement missing,60,105
+L1-34,(b)(i),legacy,3,F-H,show a printed result,Show,printed answer;forces on a figure,reaction force,composite sign against a wall,moments for equilibrium,force left out,60,105
+L1-34,(b)(ii),legacy,4,F-H,show a printed result,Show,printed answer;earlier part's result,coefficient of friction,composite sign against a wall,resolve;friction law,inequality reversed or mishandled,60,105
+L1-35,(a),legacy,4,F-C,show a printed result,Show,printed answer;dimensions,position of a centre of mass,rectangles joined or cut,moments of masses or areas,,61,105
+L1-35,(b),legacy,1,F-C,explain in words,Explain,dimensions,reason the centre of mass is on a line,rectangles joined or cut,reason in words,,61,
+L1-35,(c),legacy,4,F-C,find a value,Find,hung from a named point;earlier part's result,angle when hung,rectangles joined or cut,tangent in the triangle through the centre of mass,,61,105
+L1-36,(a),legacy,1,F-C,explain in words,Explain,dimensions,reason the centre of mass is on a line,rectangles joined or cut,reason in words,equal areas given as the reason,61,105
+L1-36,(b),legacy,4,F-C,find a value,Find,dimensions,position of a centre of mass,rectangles joined or cut,moments of masses or areas,wrong distance used,62,105
+L1-36,(c),legacy,4,F-C,find a value,Find,hung from a named point;earlier part's result,angle when hung,rectangles joined or cut,tangent in the triangle through the centre of mass,not rounded as asked,62,105
+L1-37,(a)(i),legacy,3,F-J,find a value,Find,forces as vectors at points;system is a couple,force completing a couple,forces in three dimensions,add vectors,resultant given instead of the balancing force,62,105
+L1-37,(a)(ii),legacy,2,F-J,show a printed result,Show,printed answer;earlier part's result,magnitude of a vector,forces in three dimensions,Pythagoras for a magnitude,,63,105
+L1-37,(b),legacy,5,F-J,find a value,Find,forces as vectors at points;system is a couple,moment of forces,forces in three dimensions,vector product r × F,force left out,63–65,105
+L1-38,(a),legacy,3,F-D,show a printed result,Use integration;Show,printed answer;equation of the boundary,area or volume,other solid of revolution,integration,,66,105
+L1-38,(b),legacy,4,F-D,find a value,Use integration;Find,equation of the boundary;earlier part's result,position of a centre of mass,other solid of revolution,integration,pi left out,67,105
+L1-38,(c),legacy,3,F-D,find a value,Find,hung from a named point;earlier part's result,angle when hung,other solid of revolution,tangent in the triangle through the centre of mass,,68,105
+L1-39,(a),legacy,4,F-G,find a value,Find,applied force;limiting case (about to slip or topple),applied force at a limit,cuboid pulled by a force,moments for equilibrium,wrong distance used,68,106
+L1-39,(b),legacy,7,F-G,show a printed result,Show,printed answer;applied force;limiting case (about to slip or topple),applied force at a limit,cuboid pulled by a force,resolve;friction law,inequality reversed or mishandled,69,106
+L1-39,(c),legacy,5,F-G,"find a range, limit or inequality",Find,earlier part's result,coefficient of friction,cuboid pulled by a force,compare the two limits,inequality reversed or mishandled,70,106
+L1-40,(a),legacy,1,F-C,explain in words,Explain,dimensions,reason the centre of mass is on a line,rectangles joined or cut,reason in words,calculation given as the reason,70,106
+L1-40,(b),legacy,4,F-C,show a printed result,Show,printed answer;dimensions,position of a centre of mass,rectangles joined or cut,moments of masses or areas,,71,106
+L1-40,(c),legacy,4,F-C,find a value,Find,hung from a named point;earlier part's result,angle when hung,rectangles joined or cut,tangent in the triangle through the centre of mass,wrong distance used,71,106
+L1-40,(d),legacy,1,F-C,explain in words,Explain,,how uniformity was used,rectangles joined or cut,reason in words,,71,106
+L1-41,(a),legacy,3,F-C,show a printed result,Show,printed answer;masses or weights,position of a centre of mass,particles on a framework,moments of masses or areas,,72,106
+L1-41,(b),legacy,3,F-C,find a value,Find,masses or weights,position of a centre of mass,particles on a framework,moments of masses or areas,,72,
+L1-41,(c),legacy,3,F-C,find a value,Find,hung from a named point;earlier part's result,angle when hung,particles on a framework,tangent in the triangle through the centre of mass,wrong trigonometric ratio;wrong distance used;inverted ratio,72,106
+L1-42,(a),legacy,2,F-J,find a value,Find,forces as vectors at points;system is a couple,unknown constant,forces in three dimensions,form and solve an equation,,73,106
+L1-42,(b),legacy,4,F-J,find a value,Find,forces as vectors at points;system is a couple,moment of forces,forces in three dimensions,vector product r × F,FxR,73,106
+L1-43,(a)(i),legacy,3,F-I,find a value,Find,forces as vectors at points,magnitude of a vector,coplanar forces on axes,add vectors;Pythagoras for a magnitude,,74,106
+L1-43,(a)(ii),legacy,4,F-I,show a printed result,Show,printed answer;forces as vectors at points,line of action,coplanar forces on axes,force × distance moments,resultant or its component misused;sign error,74–75,106
+L1-43,(b),legacy,2,F-I,state or write down,Write down,earlier part's result,couple,coplanar forces on axes,force × distance moments,,75,
+L1-44,(a)(i),legacy,4,F-D,show a printed result,Show,printed answer;named shape,integral equation for the centre of mass,semicircular lamina,integration,,75–76,106
+L1-44,(a)(ii),legacy,3,F-D,show a printed result,Prove;Deduce,printed answer;earlier part's result,position of a centre of mass,semicircular lamina,integration,integration error,77,106
+L1-44,(b)(i),legacy,1,F-D,state or write down,State,dimensions,position of a centre of mass,semicircle with triangle,standard result,,77,106
+L1-44,(b)(ii),legacy,1,F-D,show a printed result,Show,printed answer;earlier part's result,position of a centre of mass,semicircle with triangle,standard result,,77,106
+L1-44,(b)(iii),legacy,4,F-D,find a value,Find,earlier part's result,position of a centre of mass,semicircle with triangle,moments of masses or areas,area formula wrong,78,106
+L1-44,(c),legacy,3,F-D,find a value,Find,hung from a named point;earlier part's result,angle when hung,semicircle with triangle,tangent in the triangle through the centre of mass,,78–79,106
+L1-45,(a),legacy,2,F-F,draw a diagram,Draw,on a slope,force diagram,solid cylinder,diagram,forces not through one point,79,107
+L1-45,(b),legacy,3,F-F,find a value,Find,on a slope,toppling angle,solid cylinder,tangent in the triangle through the centre of mass,inverted ratio,79,107
+L1-45,(c),legacy,5,F-F,decide which happens first,Show,coefficient of friction;on a slope;earlier part's result,slide or topple first,solid cylinder,compare the two limits;friction law,,80,107
+L1-46,(a),legacy,1,F-H,draw a diagram,Draw,masses or weights,force diagram,ladder,diagram,force left out;force in the wrong direction,81,107
+L1-46,(b),legacy,3,F-H,find a value,Find,masses or weights;coefficient of friction;limiting case (about to slip or topple),friction force,ladder,resolve;friction law,,81,107
+L1-46,(c),legacy,6,F-H,show a printed result,Show,printed answer;earlier part's result,distance along a ladder,ladder,moments for equilibrium,trigonometric error,81–82,107
+L1-47,(a),legacy,4,F-C,show a printed result,Show,printed answer;masses or weights,position of a centre of mass,rectangles joined or cut,moments of masses or areas,areas used for given masses,82,107
+L1-47,(b),legacy,4,F-C,find a value,Find,hung from a named point;earlier part's result,angle when hung,rectangles joined or cut,tangent in the triangle through the centre of mass,trigonometric error,82–83,107
+L1-48,(a),legacy,1,F-C,state or write down,State,masses or weights,mass,rods forming a figure,add vectors,,83,107
+L1-48,(b)(i),legacy,4,F-C,show a printed result,Show,printed answer;earlier part's result,position of a centre of mass,rods forming a figure,moments of masses or areas,wrong distance used;areas used for given masses,83,107
+L1-48,(b)(ii),legacy,3,F-C,find a value,Find,earlier part's result,position of a centre of mass,rods forming a figure,moments of masses or areas,,84,
+L1-48,(c),legacy,3,F-C,find a value,Determine,hung from a named point;earlier part's result,angle when hung,rods forming a figure,tangent in the triangle through the centre of mass,,84,107
+L1-49,(a)(i),legacy,2,F-C,show a printed result,Show,printed answer;dimensions,position of a centre of mass,folded lamina,standard result,,84,107
+L1-49,(a)(ii),legacy,2,F-C,show a printed result,Show,printed answer;earlier part's result,position of a centre of mass,folded lamina,moments of masses or areas,double thickness ignored,85,107
+L1-49,(a)(iii),legacy,2,F-C,find a value,Find,earlier part's result,position of a centre of mass,folded lamina,moments of masses or areas,double thickness ignored,85,107
+L1-49,(b),legacy,2,F-C,find a value,Find,hung from a named point;earlier part's result,couple,folded lamina,moments for equilibrium,,85,107
+L1-50,(a),legacy,1,F-I,show a printed result,Show,printed answer;forces as vectors at points,resultant force,coplanar forces on axes,add vectors,extra unrequested work,85,107
+L1-50,(b)(i),legacy,4,F-I,show a printed result,Show,printed answer;forces as vectors at points,moment of forces,coplanar forces on axes,force × distance moments,,86,
+L1-50,(b)(ii),legacy,1,F-I,state or write down,State,earlier part's result,sense of a moment,coplanar forces on axes,reason in words,,86,
+L1-50,(c),legacy,3,F-I,find a value,Find,earlier part's result,line of action,coplanar forces on axes,force × distance moments,,86,
+L1-51,(a),legacy,2,F-H,draw a diagram,Draw,smooth contact,force diagram,ladder,diagram,,87,107
+L1-51,(b),legacy,4,F-H,find a value,Find,dimensions,reaction force,ladder,moments for equilibrium,,87,107
+L1-51,(c),legacy,4,F-H,show a printed result,Show,printed answer;coefficient of friction;earlier part's result,distance along a ladder,ladder,resolve;friction law,,88,107
+L1-51,(d),legacy,3,F-H,show a printed result,Deduce,printed answer;earlier part's result,distance along a ladder,ladder,compare the two limits,,88,107
+L1-52,,legacy,5,F-A,find a value,Determine,dimensions,position of a centre of mass,discs joined or removed,moments of masses or areas,area formula wrong;added instead of subtracted,89,107
+L1-53,(a),legacy,2,F-H,draw a diagram,Draw,masses or weights,force diagram,hinged beam or rod,diagram,force in the wrong direction,89,108
+L1-53,(b),legacy,6,F-H,show a printed result,Show,printed answer;masses or weights,angle of a rod or ladder,hinged beam or rod,moments for equilibrium;compare the two limits,inequality reversed or mishandled;closing statement missing,90,108
+L1-54,(a),legacy,3,F-I,find a value,Find,forces as vectors at points;equivalent force or couple,unknown constant,coplanar forces on axes,form and solve an equation,,90,108
+L1-54,(b)(i),legacy,4,F-I,find a value,Find,forces as vectors at points,moment of forces,coplanar forces on axes,force × distance moments,negative magnitude,91,108
+L1-54,(b)(ii),legacy,1,F-I,state or write down,State,earlier part's result,sense of a moment,coplanar forces on axes,reason in words,,91,
+L1-54,(c),legacy,2,F-I,find a value,Find,earlier part's result,line of action,coplanar forces on axes,force × distance moments,,91,108
+L1-55,(a),legacy,1,F-C,state or write down,State,masses or weights,position of a centre of mass,lamina or plate with particles,reason in words,,91,108
+L1-55,(b),legacy,3,F-C,show a printed result,Show,printed answer;masses or weights,position of a centre of mass,lamina or plate with particles,moments of masses or areas,,92,108
+L1-55,(c),legacy,5,F-C,find a value,Find,hung from a named point;earlier part's result;angle of hang,mass,lamina or plate with particles,tangent in the triangle through the centre of mass;form and solve an equation,trigonometric error;algebra error,92,108
+L1-56,(a),legacy,3,F-H,show a printed result,Show,printed answer;coefficient of friction;limiting case (about to slip or topple),friction force,ladder,resolve;friction law,force left out,93,108
+L1-56,(b),legacy,6,F-H,find a value,Find,earlier part's result,applied force at a limit,ladder,moments for equilibrium,,93–94,108
+L1-57,(a),legacy,5,F-I,show a printed result,Show,printed answer;forces on a figure,magnitude of a vector,forces round a rectangle,add vectors;Pythagoras for a magnitude,,95,108
+L1-57,(b)(i),legacy,5,F-I,show a printed result,Show,printed answer;couple,line of action,forces round a rectangle,force × distance moments,,96,108
+L1-57,(b)(ii),legacy,3,F-I,find a value,Find,earlier part's result,equation of a line,forces round a rectangle,form and solve an equation,,96,108
+L1-58,(a),legacy,3,F-G,"find a range, limit or inequality",Determine,applied force,applied force at a limit,cube pulled by a force,resolve;friction law,,97,108
+L1-58,(b)(i),legacy,1,F-G,draw a diagram,Draw,applied force;limiting case (about to slip or topple),force diagram,cube pulled by a force,diagram,diagram redrawn tilted or level,97,108
+L1-58,(b)(ii),legacy,2,F-G,find a value,Determine,applied force;limiting case (about to slip or topple),applied force at a limit,cube pulled by a force,moments for equilibrium,,97,
+L1-58,(c),legacy,3,F-G,decide which happens first,Determine,coefficient of friction;earlier part's result,slide or topple first,cube pulled by a force,compare the two limits,,98,
+L1-59,(a),legacy,3,F-A,show a printed result,Show,printed answer;masses or weights;line through the centre of mass,mass,separate particles,moments of masses or areas;form and solve an equation,,98,108
+L1-59,(b),legacy,3,F-A,find a value,Determine,masses or weights;earlier part's result,position of a centre of mass,separate particles,moments of masses or areas,,98–99,
+L1-60,(a),legacy,2,F-H,state or write down,Write down,forces on a figure,reaction force,hinged beam or rod,resolve,,99,108
+L1-60,(b),legacy,3,F-H,find a value,Find,forces on a figure,angle of a rod or ladder,hinged beam or rod,moments for equilibrium,angle to the wrong line,99,108
+L1-60,(c),legacy,2,F-H,explain in words,Draw;Describe,earlier part's result,line of action,hinged beam or rod,diagram,,100,
+L2-1,(a),legacy,4,F-I,find a value,Find,forces as vectors at points,magnitude of a vector,coplanar forces on axes,add vectors;Pythagoras for a magnitude,extra unrequested work,2,42
+L2-1,(b),legacy,4,F-I,find a value,Find,forces as vectors at points,line of action,coplanar forces on axes,force × distance moments,,2,42
+L2-1,(c),legacy,2,F-I,state or write down,Write down,earlier part's result,couple,coplanar forces on axes,force × distance moments,,2,42
+L2-2,,legacy,4,F-A,find a value,Find,masses or weights,position of a centre of mass,rod with a lamina,moments of masses or areas,,3,
+L2-3,(a),legacy,1,F-H,draw a diagram,Draw,smooth contact,force diagram,rod or pole on smooth contacts,diagram,force in the wrong direction,3,42
+L2-3,(b),legacy,8,F-H,show a printed result,Show,printed answer;smooth contact,angle of a rod or ladder,rod or pole on smooth contacts,resolve;moments for equilibrium,,3–4,42
+L2-4,(a),legacy,6,F-F,show a printed result,Show,printed answer;dimensions,position of a centre of mass,cylinder with a cone,moments of masses or areas,added instead of subtracted,4–5,42
+L2-4,(b),legacy,3,F-F,find a value,Find,on a slope;earlier part's result,toppling angle,cylinder with a cone,tangent in the triangle through the centre of mass,,5,42
+L2-5,(a),legacy,1,F-C,explain in words,Explain,dimensions,reason the centre of mass is on a line,rectangles joined or cut,reason in words,equal areas given as the reason,6,42
+L2-5,(b),legacy,4,F-C,find a value,Find,dimensions,position of a centre of mass,rectangles joined or cut,moments of masses or areas,areas left out of the moments,6,42
+L2-5,(c),legacy,4,F-C,find a value,Find,hung from a named point;earlier part's result,angle when hung,rectangles joined or cut,tangent in the triangle through the centre of mass,wrong distance used,7,42
+L2-6,(a),legacy,2,F-H,draw a diagram,Draw,masses or weights,force diagram,ladder,diagram,,8,42
+L2-6,(b)(i),legacy,4,F-H,show a printed result,Show,printed answer;masses or weights;coefficient of friction;limiting case (about to slip or topple),reaction force,ladder,resolve;friction law,,8,42
+L2-6,(b)(ii),legacy,5,F-H,find a value,Find,earlier part's result,distance along a ladder,ladder,moments for equilibrium,,9,42
+L2-7,(a),legacy,5,F-I,show a printed result,Show,printed answer;forces on a figure,resultant force,forces round a hexagon,resolve,,9,42
+L2-7,(b)(i),legacy,3,F-I,find a value,Find,forces on a figure;system is a couple,couple,forces round a hexagon,force × distance moments,wrong distance used,10,42
+L2-7,(b)(ii),legacy,1,F-I,state or write down,State,earlier part's result,sense of a moment,forces round a hexagon,reason in words,,10,42
+L2-8,(a),legacy,2,F-F,draw a diagram,Draw,on a slope,force diagram,solid cone,diagram,forces not through one point,10,42
+L2-8,(b),legacy,3,F-F,show a printed result,Show,printed answer;on a slope,toppling angle,solid cone,tangent in the triangle through the centre of mass,,11,42
+L2-8,(c),legacy,6,F-F,decide which happens first,Determine,coefficient of friction;on a slope;earlier part's result,slide or topple first,solid cone,compare the two limits;friction law,,11–12,42
+L2-9,(a),legacy,4,F-H,show a printed result,Show,printed answer;masses or weights,position of a centre of mass,rod with particles,moments of masses or areas,,12,42
+L2-9,(b),legacy,5,F-H,find a value,Find,earlier part's result,tensions,rod on supports or ropes,moments for equilibrium;resolve,distance or angle left out of a moment;g left out,13,42
+L2-10,(a),legacy,3,F-D,show a printed result,Show,printed answer;equation of the boundary,area or volume,other solid of revolution,integration,algebra error,13,43
+L2-10,(b),legacy,4,F-D,find a value,Find,equation of the boundary;earlier part's result,position of a centre of mass,other solid of revolution,integration,lamina integral used for a solid,14,43
+L2-10,(c),legacy,4,F-D,find a value,Find,hung from a named point;earlier part's result,angle when hung,other solid of revolution,tangent in the triangle through the centre of mass,wrong distance used,14,43
+L2-11,(a),legacy,6,F-G,show a printed result,Show,printed answer;applied force;coefficient of friction;limiting case (about to slip or topple),applied force at a limit,cuboid pulled by a force,resolve;friction law,,15,43
+L2-11,(b),legacy,3,F-G,find a value,Find,applied force;limiting case (about to slip or topple),applied force at a limit,cuboid pulled by a force,moments for equilibrium,,15,43
+L2-11,(c),legacy,5,F-G,"find a range, limit or inequality",Find,earlier part's result,range for an angle,cuboid pulled by a force,compare the two limits,inequality reversed or mishandled;algebra error,16,43
+L2-12,(a)(i),legacy,2,F-J,find a value,Find,forces as vectors at points;system is a couple,force completing a couple,forces in three dimensions,add vectors,sign error,16,43
+L2-12,(a)(ii),legacy,2,F-J,find a value,Find,earlier part's result,magnitude of a vector,forces in three dimensions,Pythagoras for a magnitude,,16,43
+L2-12,(b),legacy,5,F-J,find a value,Find,forces as vectors at points;system is a couple,moment of forces,forces in three dimensions,vector product r × F,,17,43
+L2-13,(a),legacy,4,F-C,show a printed result,Show,printed answer;dimensions,position of a centre of mass,rectangles joined or cut,moments of masses or areas,,17,43
+L2-13,(b),legacy,3,F-C,find a value,Find,dimensions,position of a centre of mass,rectangles joined or cut,moments of masses or areas,,18,43
+L2-13,(c),legacy,3,F-C,find a value,Find,hung from a named point;earlier part's result,angle when hung,rectangles joined or cut,tangent in the triangle through the centre of mass,wrong distance used;wrong trigonometric ratio,18,43
+L2-14,(a),legacy,5,F-E,show a printed result,Use integration;Show,printed answer;equation of the boundary,position of a centre of mass,solid cone,integration,lamina integral used for a solid;algebra error;integration error,18–19,43
+L2-14,(b),legacy,5,F-E,find a value,Find,on a slope;earlier part's result,toppling angle,solid cone,tangent in the triangle through the centre of mass,wrong distance used,19,43
+L2-15,,legacy,7,F-I,show a printed result,Show;Find,printed answer;forces on a figure;system is a couple,applied force at a limit,rod on a smooth table,resolve,printed answer assumed,20,43
+L2-16,(a),legacy,6,F-F,show a printed result,Show,printed answer;two densities,position of a centre of mass,cylinder with a cone,moments of masses or areas,area formula wrong;density left out;wrong distance used,21,43
+L2-16,(b),legacy,5,F-F,show a printed result,Show,printed answer;on a slope;earlier part's result,range or limit for a dimension,cylinder with a cone,tangent in the triangle through the centre of mass;form and solve an equation,,21–22,43
+L2-17,(a)(i),legacy,2,F-J,find a value,Find,forces as vectors at points,resultant force,forces in three dimensions,add vectors,,22,44
+L2-17,(a)(ii),legacy,2,F-J,show a printed result,Show,printed answer;earlier part's result,magnitude of a vector,forces in three dimensions,Pythagoras for a magnitude,,22,44
+L2-17,(b)(i),legacy,4,F-J,find a value,Find,forces as vectors at points,moment of forces,forces in three dimensions,vector product r × F,wrong position vector;sign error,23,44
+L2-17,(b)(ii),legacy,2,F-J,explain in words,Write down;Explain,earlier part's result,moment of forces,forces in three dimensions,reason in words,,23,44
+L2-18,(a),legacy,2,F-B,find a value,Find,equation of the boundary,area or volume,lamina under a line or curve,integration,,23,44
+L2-18,(b),legacy,4,F-B,show a printed result,Use integration;Show,printed answer;equation of the boundary,position of a centre of mass,lamina under a line or curve,integration,solid formula used for a lamina;algebra error,24,44
+L2-18,(c),legacy,4,F-B,find a value,Use integration;Find,equation of the boundary,position of a centre of mass,lamina under a line or curve,integration,solid formula used for a lamina;algebra error,24,44
+L2-19,(a),legacy,4,F-I,find a value,Find,forces as vectors at points,magnitude of a vector,coplanar forces on axes,add vectors;Pythagoras for a magnitude,magnitude not found,25,44
+L2-19,(b),legacy,5,F-I,show a printed result,Show,printed answer;forces as vectors at points,line of action,coplanar forces on axes,force × distance moments,,25,44
+L2-20,(a),legacy,4,F-G,find a value,Find,applied force;on a slope;limiting case (about to slip or topple),applied force at a limit,cuboid pulled by a force,moments for equilibrium,diagram redrawn tilted or level;force left out;wrong distance used,26,44
+L2-20,(b),legacy,7,F-G,find a value,Find,applied force;on a slope;coefficient of friction;limiting case (about to slip or topple),applied force at a limit,cuboid pulled by a force,resolve;friction law,,26,44
+L2-21,(a),legacy,3,F-C,show a printed result,Show,printed answer;masses or weights,position of a centre of mass,rod with a lamina,moments of masses or areas,,27,44
+L2-21,(b),legacy,4,F-C,find a value,Find,hung from a named point;earlier part's result,angle when hung,rod with a lamina,tangent in the triangle through the centre of mass,angle to the wrong line;wrong trigonometric ratio,27,44
+L2-22,(a),legacy,3,F-J,find a value,Find,forces as vectors at points;system is a couple,force completing a couple,forces in three dimensions,add vectors,resultant given instead of the balancing force,27,44
+L2-22,(b),legacy,2,F-J,find a value,Find,earlier part's result,magnitude of a vector,forces in three dimensions,Pythagoras for a magnitude,,28,44
+L2-23,,legacy,9,F-F,show a printed result,Show,printed answer;two densities;on a slope;limiting case (about to slip or topple),equation linking dimensions,cylinder on a cuboid,moments for equilibrium;tangent in the triangle through the centre of mass,density left out,28–29,44
+L2-24,,legacy,5,F-J,find a value,Find,forces as vectors at points,moment of forces,force on a rod in three dimensions,vector product r × F,sign error,30,45
+L2-25,(a),legacy,3,F-C,find a value,Find,masses or weights,position of a centre of mass,lamina or plate with particles,moments of masses or areas,body left out,30,45
+L2-25,(b),legacy,1,F-C,explain in words,Explain,masses or weights,reason the centre of mass is on a line,lamina or plate with particles,reason in words,reason not given,30,45
+L2-25,(c),legacy,4,F-C,find a value,Find,hung from a named point;earlier part's result,angle when hung,lamina or plate with particles,tangent in the triangle through the centre of mass,,31,45
+L2-26,(a),legacy,2,F-D,find a value,Find,dimensions,equation of a line,lamina under a line or curve,form and solve an equation,,31,45
+L2-26,(b)(i),legacy,4,F-D,show a printed result,Use integration;Show,printed answer;equation of the boundary,position of a centre of mass,lamina under a line or curve,integration,,32,45
+L2-26,(b)(ii),legacy,4,F-D,find a value,Use integration;Find,equation of the boundary,position of a centre of mass,lamina under a line or curve,integration,solid formula used for a lamina;half left out of the y integral;wrong limits;integration error,32,45
+L2-26,(c),legacy,3,F-D,find a value,Find,hung from a named point;earlier part's result,angle when hung,lamina under a line or curve,tangent in the triangle through the centre of mass,,33,45
+L2-27,,legacy,7,F-I,find a value,Find,forces as vectors at points;line of action,unknown constant,coplanar forces on axes,force × distance moments;form and solve an equation,zero component not used,33–34,45
+L2-28,(a)(i),legacy,2,F-J,find a value,Find,forces as vectors at points;system is a couple,force completing a couple,forces in three dimensions,add vectors,resultant given instead of the balancing force,34,45
+L2-28,(a)(ii),legacy,2,F-J,find a value,Find,earlier part's result,magnitude of a vector,forces in three dimensions,Pythagoras for a magnitude,,34,45
+L2-28,(b),legacy,5,F-J,find a value,Find,forces as vectors at points;system is a couple,moment of forces,forces in three dimensions,vector product r × F,FxR,35,45
+L2-29,(a),legacy,2,F-D,find a value,Find,equation of the boundary,area or volume,lamina under a line or curve,integration,,35,45
+L2-29,(b),legacy,4,F-D,show a printed result,Use integration;Show,printed answer;equation of the boundary,position of a centre of mass,lamina under a line or curve,integration,,36,45
+L2-29,(c),legacy,4,F-D,find a value,Find,equation of the boundary;earlier part's result,position of a centre of mass,lamina under a line or curve,integration,integral set up wrongly,36,45
+L2-29,(d),legacy,4,F-D,find a value,Find,hung from a named point;earlier part's result,angle when hung,lamina under a line or curve,tangent in the triangle through the centre of mass,,37,45
+L2-30,(a),legacy,8,F-I,show a printed result,Show,printed answer;forces as vectors at points;equivalent force or couple,unknown constant,coplanar forces on axes,force × distance moments;form and solve an equation,zero component not used;sign error,37–38,45
+L2-30,(b),legacy,2,F-I,find a value,Find,earlier part's result,unknown constant,coplanar forces on axes,form and solve an equation,,38,45
+L2-31,(a),legacy,6,F-G,show a printed result,Show,printed answer;applied force;limiting case (about to slip or topple),applied force at a limit,cuboid pulled by a force,resolve;friction law,,39,46
+L2-31,(b),legacy,3,F-G,find a value,Find,applied force;limiting case (about to slip or topple),applied force at a limit,cuboid pulled by a force,moments for equilibrium,,39,46
+L2-31,(c),legacy,5,F-G,"find a range, limit or inequality",Find,earlier part's result,coefficient of friction,cuboid pulled by a force,compare the two limits,inequality reversed or mishandled;algebra error;too few figures,40,46
+L2-32,(a),legacy,4,F-C,show a printed result,Show,printed answer;dimensions,position of a centre of mass,rectangles joined or cut,moments of masses or areas,,40,46
+L2-32,(b),legacy,3,F-C,find a value,Find,dimensions,position of a centre of mass,rectangles joined or cut,moments of masses or areas,,41,46
+L2-32,(c),legacy,4,F-C,find a value,Find,hung from a named point;earlier part's result,angle when hung,rectangles joined or cut,tangent in the triangle through the centre of mass,,41,46
