@@ -2,64 +2,64 @@ point,group,statement,id,part,verdict,page,note
 P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",C-3,(a),refuses,2,method marks condone it; the last mark must include the density
 P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",C-4,(a)(i),refuses,3,method marks condone it; the last mark must include the density
 P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",C-7,(a),refuses,5;14–15,the last mark needs both the density and π
-P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",C-11,(a),gives,8,condoned in both method marks; the last mark is for the two values only
+P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",C-11,(a),gives-read,8,condoned in both method marks; the last mark is for the two values only
 P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",C-14,(b),refuses,10;15,method marks condone it; the last mark must include the density
 P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",C-16,(a),silent,13,the solution carries the density but no instruction asks for it
-P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-3,(a),gives,5,the scheme's own full solution has no density
-P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-3,(b),gives,6,the scheme's own full solution has no density
-P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-11,(a),gives,18,the scheme's own full solution has no density
-P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-15,(a),gives,24,the scheme's own full solution has no density
-P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-20,(b),gives,31,the scheme's own full solution has no density
-P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-20,(c)(i),gives,32,the scheme's own full solution has no density
-P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-26,(a),gives,42–44,the scheme's own full solution has no density
-P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-33,(a),gives,57,the scheme's own full solution has no density
-P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-38,(b),gives,67,the scheme's own full solution has no density
+P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-3,(a),gives-read,5,the scheme's own full solution has no density
+P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-3,(b),gives-read,6,the scheme's own full solution has no density
+P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-11,(a),gives-read,18,the scheme's own full solution has no density
+P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-15,(a),gives-read,24,the scheme's own full solution has no density
+P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-20,(b),gives-read,31,the scheme's own full solution has no density
+P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-20,(c)(i),gives-read,32,the scheme's own full solution has no density
+P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-26,(a),gives-read,42–44,the scheme's own full solution has no density
+P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-33,(a),gives-read,57,the scheme's own full solution has no density
+P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-38,(b),gives-read,67,the scheme's own full solution has no density
 P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-44,(a)(i),gives,75–76,taking density as 1 is allowed throughout
-P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-44,(a)(ii),gives,77,the scheme's own full solution has no density
-P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L2-10,(b),gives,14,the scheme's own full solution has no density
-P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L2-14,(a),gives,18–19,the scheme's own full solution has no density
-P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L2-18,(b),gives,24,the scheme's own full solution has no density
-P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L2-18,(c),gives,24,the scheme's own full solution has no density
-P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L2-26,(b)(i),gives,32,the scheme's own full solution has no density
-P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L2-26,(b)(ii),gives,32,the scheme's own full solution has no density
-P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L2-29,(b),gives,36,the scheme's own full solution has no density
-P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L2-29,(c),gives,36,the scheme's own full solution has no density
+P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L1-44,(a)(ii),gives-read,77,the scheme's own full solution has no density
+P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L2-10,(b),gives-read,14,the scheme's own full solution has no density
+P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L2-14,(a),gives-read,18–19,the scheme's own full solution has no density
+P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L2-18,(b),gives-read,24,the scheme's own full solution has no density
+P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L2-18,(c),gives-read,24,the scheme's own full solution has no density
+P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L2-26,(b)(i),gives-read,32,the scheme's own full solution has no density
+P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L2-26,(b)(ii),gives-read,32,the scheme's own full solution has no density
+P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L2-29,(b),gives-read,36,the scheme's own full solution has no density
+P01,Centre of mass by integration,"Leaves the density out from start to finish and still claims every mark, when the centre of mass is found by integration",L2-29,(c),gives-read,36,the scheme's own full solution has no density
 P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",C-3,(a),gives,2,
 P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",C-4,(a)(i),gives,3,
 P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",C-7,(a),gives,5,
 P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",C-11,(a),gives,8,
 P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",C-14,(b),gives,10,
-P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",C-16,(a),gives,13,"the second method mark is worded as an integral of x times y squared, with no density or π"
-P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-3,(a),gives,5,the scheme's own full solution has no density
-P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-3,(b),gives,6,the scheme's own full solution has no density
-P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-11,(a),gives,18,the scheme's own full solution has no density
-P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-15,(a),gives,24,the scheme's own full solution has no density
-P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-20,(b),gives,31,the scheme's own full solution has no density
-P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-20,(c)(i),gives,32,the scheme's own full solution has no density
-P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-26,(a),gives,42–44,the scheme's own full solution has no density
-P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-33,(a),gives,57,the scheme's own full solution has no density
-P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-38,(b),gives,67,the scheme's own full solution has no density
+P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",C-16,(a),gives-read,13,"the second method mark is worded as an integral of x times y squared, with no density or π"
+P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-3,(a),gives-read,5,the scheme's own full solution has no density
+P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-3,(b),gives-read,6,the scheme's own full solution has no density
+P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-11,(a),gives-read,18,the scheme's own full solution has no density
+P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-15,(a),gives-read,24,the scheme's own full solution has no density
+P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-20,(b),gives-read,31,the scheme's own full solution has no density
+P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-20,(c)(i),gives-read,32,the scheme's own full solution has no density
+P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-26,(a),gives-read,42–44,the scheme's own full solution has no density
+P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-33,(a),gives-read,57,the scheme's own full solution has no density
+P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-38,(b),gives-read,67,the scheme's own full solution has no density
 P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-44,(a)(i),gives,75–76,
-P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-44,(a)(ii),gives,77,the scheme's own full solution has no density
-P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L2-10,(b),gives,14,the scheme's own full solution has no density
-P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L2-14,(a),gives,18–19,the scheme's own full solution has no density
-P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L2-18,(b),gives,24,the scheme's own full solution has no density
-P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L2-18,(c),gives,24,the scheme's own full solution has no density
-P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L2-26,(b)(i),gives,32,the scheme's own full solution has no density
-P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L2-26,(b)(ii),gives,32,the scheme's own full solution has no density
-P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L2-29,(b),gives,36,the scheme's own full solution has no density
-P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L2-29,(c),gives,36,the scheme's own full solution has no density
+P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L1-44,(a)(ii),gives-read,77,the scheme's own full solution has no density
+P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L2-10,(b),gives-read,14,the scheme's own full solution has no density
+P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L2-14,(a),gives-read,18–19,the scheme's own full solution has no density
+P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L2-18,(b),gives-read,24,the scheme's own full solution has no density
+P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L2-18,(c),gives-read,24,the scheme's own full solution has no density
+P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L2-26,(b)(i),gives-read,32,the scheme's own full solution has no density
+P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L2-26,(b)(ii),gives-read,32,the scheme's own full solution has no density
+P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L2-29,(b),gives-read,36,the scheme's own full solution has no density
+P02,Centre of mass by integration,"Leaves the density out of the working lines and still earns the method marks, when the centre of mass is found by integration",L2-29,(c),gives-read,36,the scheme's own full solution has no density
 P03,Centre of mass by integration,"Cancels or leaves out π from both integrals from the start, when finding the centre of mass of a solid of revolution",C-4,(a)(i),silent,3;14,scheme names only the density; the report lists a missing π as an error
 P03,Centre of mass by integration,"Cancels or leaves out π from both integrals from the start, when finding the centre of mass of a solid of revolution",C-7,(a),refuses,5,the last mark needs π as well as the density
 P03,Centre of mass by integration,"Cancels or leaves out π from both integrals from the start, when finding the centre of mass of a solid of revolution",C-14,(b),gives,10,condoned when a fraction is used from the outset
 P03,Centre of mass by integration,"Cancels or leaves out π from both integrals from the start, when finding the centre of mass of a solid of revolution",C-16,(a),silent,13,the second method mark is worded without π; the solution keeps it
-P03,Centre of mass by integration,"Cancels or leaves out π from both integrals from the start, when finding the centre of mass of a solid of revolution",L1-11,(a),gives,18,use of π must be consistent
-P03,Centre of mass by integration,"Cancels or leaves out π from both integrals from the start, when finding the centre of mass of a solid of revolution",L1-15,(a),gives,103,report advises writing the full formulae before cancelling
+P03,Centre of mass by integration,"Cancels or leaves out π from both integrals from the start, when finding the centre of mass of a solid of revolution",L1-11,(a),gives-read,18,use of π must be consistent
+P03,Centre of mass by integration,"Cancels or leaves out π from both integrals from the start, when finding the centre of mass of a solid of revolution",L1-15,(a),gives-read,103,report advises writing the full formulae before cancelling
 P03,Centre of mass by integration,"Cancels or leaves out π from both integrals from the start, when finding the centre of mass of a solid of revolution",L1-33,(a),gives,57,"consistent throughout, or cancelled at the start"
 P03,Centre of mass by integration,"Cancels or leaves out π from both integrals from the start, when finding the centre of mass of a solid of revolution",L1-38,(b),silent,67;105,report: losing π from one integral gave a wrong answer
 P03,Centre of mass by integration,"Cancels or leaves out π from both integrals from the start, when finding the centre of mass of a solid of revolution",L2-10,(b),silent,14,
-P03,Centre of mass by integration,"Cancels or leaves out π from both integrals from the start, when finding the centre of mass of a solid of revolution",L2-14,(a),gives,18,the scheme's own full solution has no π
-P04,Centre of mass by integration,Quotes the standard centre of mass of the shape where the question wants it derived,C-3,(a),refuses,2;14,both method marks are for an integral; the report names use of the booklet result
+P03,Centre of mass by integration,"Cancels or leaves out π from both integrals from the start, when finding the centre of mass of a solid of revolution",L2-14,(a),gives-read,18,the scheme's own full solution has no π
+P04,Centre of mass by integration,Quotes the standard centre of mass of the shape where the question wants it derived,C-3,(a),refuses-read,2;14,both method marks are for an integral; the report names use of the booklet result
 P04,Centre of mass by integration,Quotes the standard centre of mass of the shape where the question wants it derived,C-4,(a)(i),silent,3,the marks are all for the integrals; quoting is not mentioned
 P04,Centre of mass by integration,Quotes the standard centre of mass of the shape where the question wants it derived,C-14,(b),silent,10,the marks are all for the integrals; quoting is not mentioned
 P04,Centre of mass by integration,Quotes the standard centre of mass of the shape where the question wants it derived,L1-15,(a),silent,24,the marks are all for the integrals; quoting is not mentioned
@@ -68,54 +68,54 @@ P04,Centre of mass by integration,Quotes the standard centre of mass of the shap
 P04,Centre of mass by integration,Quotes the standard centre of mass of the shape where the question wants it derived,L2-14,(a),silent,18–19,the marks are all for the integrals; quoting is not mentioned
 P04,Centre of mass by integration,Quotes the standard centre of mass of the shape where the question wants it derived,L2-18,(b),silent,24,the marks are all for the integrals; quoting is not mentioned
 P04,Centre of mass by integration,Quotes the standard centre of mass of the shape where the question wants it derived,L2-26,(b)(i),silent,32,the marks are all for the integrals; quoting is not mentioned
-P05,Centre of mass by integration,"Quotes the standard centre of mass of a cone, triangle or semicircle where only its position is needed",C-4,(a)(ii),gives,3;14,the mark is for the distance; the report notes some used the booklet height
-P05,Centre of mass by integration,"Quotes the standard centre of mass of a cone, triangle or semicircle where only its position is needed",L1-33,(b)(i),gives,58,the cone's distance is written straight down
-P05,Centre of mass by integration,"Quotes the standard centre of mass of a cone, triangle or semicircle where only its position is needed",L1-44,(b)(i),gives,77,
-P05,Centre of mass by integration,"Quotes the standard centre of mass of a cone, triangle or semicircle where only its position is needed",L1-44,(b)(ii),gives,77,uses the result proved in the part before
-P05,Centre of mass by integration,"Quotes the standard centre of mass of a cone, triangle or semicircle where only its position is needed",L1-49,(a)(i),gives,84,
-P05,Centre of mass by integration,"Quotes the standard centre of mass of a cone, triangle or semicircle where only its position is needed",L2-4,(a),gives,4,
-P05,Centre of mass by integration,"Quotes the standard centre of mass of a cone, triangle or semicircle where only its position is needed",L2-8,(b),gives,11,
-P05,Centre of mass by integration,"Quotes the standard centre of mass of a cone, triangle or semicircle where only its position is needed",L2-16,(a),gives,21,
+P05,Centre of mass by integration,"Quotes the standard centre of mass of a cone, triangle or semicircle where only its position is needed",C-4,(a)(ii),gives-read,3;14,the mark is for the distance; the report notes some used the booklet height
+P05,Centre of mass by integration,"Quotes the standard centre of mass of a cone, triangle or semicircle where only its position is needed",L1-33,(b)(i),gives-read,58,the cone's distance is written straight down
+P05,Centre of mass by integration,"Quotes the standard centre of mass of a cone, triangle or semicircle where only its position is needed",L1-44,(b)(i),gives-read,77,
+P05,Centre of mass by integration,"Quotes the standard centre of mass of a cone, triangle or semicircle where only its position is needed",L1-44,(b)(ii),gives-read,77,uses the result proved in the part before
+P05,Centre of mass by integration,"Quotes the standard centre of mass of a cone, triangle or semicircle where only its position is needed",L1-49,(a)(i),gives-read,84,
+P05,Centre of mass by integration,"Quotes the standard centre of mass of a cone, triangle or semicircle where only its position is needed",L2-4,(a),gives-read,4,
+P05,Centre of mass by integration,"Quotes the standard centre of mass of a cone, triangle or semicircle where only its position is needed",L2-8,(b),gives-read,11,
+P05,Centre of mass by integration,"Quotes the standard centre of mass of a cone, triangle or semicircle where only its position is needed",L2-16,(a),gives-read,21,
 P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",C-3,(a),gives,14,report: the circle area could have been used
 P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",C-4,(a)(i),silent,3,
 P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",C-7,(a),silent,5,
 P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",C-11,(a),silent,8,
 P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",C-14,(b),gives,15,report: the standard volume was acceptable
 P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",C-16,(a),silent,13,
-P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",L1-15,(a),gives,24,
-P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",L1-33,(a),gives,57,
+P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",L1-15,(a),gives-read,24,
+P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",L1-33,(a),gives,57,the cone volume formula is a printed alternative
 P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",L1-38,(b),silent,67,
-P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",L1-44,(a)(i),gives,75,
+P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",L1-44,(a)(i),gives-read,75,
 P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",L2-10,(b),silent,14,
 P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",L2-14,(a),silent,18–19,
 P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",L2-18,(b),silent,24,
-P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",L2-26,(b)(i),gives,32,
-P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",L2-26,(b)(ii),gives,32,
+P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",L2-26,(b)(i),gives-read,32,
+P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",L2-26,(b)(ii),gives-read,32,
 P06,Centre of mass by integration,"Quotes a standard area or volume instead of integrating for it, inside a centre of mass integration",L2-29,(b),silent,36,
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",C-3,(a),gives,2,the scheme's own solution starts this way
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",C-4,(a)(i),gives,3,the scheme's own solution starts this way
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",C-7,(a),gives,5,the scheme's own solution starts this way
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",C-11,(a),gives,8,the scheme's own solution starts this way
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",C-14,(b),gives,10,the scheme's own solution starts this way
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",C-16,(a),gives,13,the scheme's own solution starts this way
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",C-3,(a),gives-read,2,the scheme's own solution starts this way
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",C-4,(a)(i),gives-read,3,the scheme's own solution starts this way
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",C-7,(a),gives,5;15,report: stating the integrals and evaluating them would have earned full marks
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",C-11,(a),gives-read,8,the scheme's own solution starts this way
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",C-14,(b),gives-read,10,the scheme's own solution starts this way
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",C-16,(a),gives-read,13,the scheme's own solution starts this way
 P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L1-3,(a),gives,5;101,the report says it is the best start
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L1-3,(b),gives,6,the scheme's own solution starts this way
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L1-11,(a),gives,18,the scheme's own solution starts this way
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L1-15,(a),gives,24,the scheme's own solution starts this way
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L1-20,(b),gives,31,the scheme's own solution starts this way
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L1-20,(c)(i),gives,32,the scheme's own solution starts this way
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L1-26,(a),gives,42;104,the report points out the formulae are in the booklet
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L1-33,(a),gives,57,the scheme's own solution starts this way
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L1-38,(b),gives,67,the scheme's own solution starts this way
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L1-3,(b),gives,6,the method mark is for the formula integral or a full strips approach
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L1-11,(a),gives,18,a method mark is for using the general formula
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L1-15,(a),gives,24;103,a method mark is for the general formula; the report advises stating it in full
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L1-20,(b),gives-read,31,the scheme's own solution starts this way
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L1-20,(c)(i),gives-read,32,the scheme's own solution starts this way
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L1-26,(a),gives-read,42;104,the report points out the formulae are in the booklet
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L1-33,(a),gives,57,the first method mark is for using the formula
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L1-38,(b),gives-read,67,the scheme's own solution starts this way
 P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L1-44,(a)(i),gives,75;106,full credit is possible; the last mark is for explaining the factor of 2
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L2-10,(b),gives,14,the scheme's own solution starts this way
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L2-14,(a),gives,18–19,the scheme's own solution starts this way
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L2-18,(b),gives,24,the scheme's own solution starts this way
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L2-18,(c),gives,24,the scheme's own solution starts this way
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L2-26,(b)(i),gives,32,the scheme's own solution starts this way
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L2-26,(b)(ii),gives,32,the scheme's own solution starts this way
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L2-29,(b),gives,36,the scheme's own solution starts this way
-P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L2-29,(c),gives,36,the scheme's own solution starts this way
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L2-10,(b),gives-read,14,the scheme's own solution starts this way
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L2-14,(a),gives-read,18–19,the scheme's own solution starts this way
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L2-18,(b),gives-read,24,the scheme's own solution starts this way
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L2-18,(c),gives-read,24,the scheme's own solution starts this way
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L2-26,(b)(i),gives-read,32,the scheme's own solution starts this way
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L2-26,(b)(ii),gives-read,32,the scheme's own solution starts this way
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L2-29,(b),gives-read,36,the scheme's own solution starts this way
+P07,Centre of mass by integration,"Starts from the general formula for the centre of mass as a ratio of integrals, without building it from strips",L2-29,(c),gives-read,36,the scheme's own solution starts this way
 P08,Centre of mass by integration,Builds the integral from first principles with strips,C-3,(a),silent,2,
 P08,Centre of mass by integration,Builds the integral from first principles with strips,C-4,(a)(i),silent,3,
 P08,Centre of mass by integration,Builds the integral from first principles with strips,C-7,(a),silent,5,
@@ -128,7 +128,7 @@ P08,Centre of mass by integration,Builds the integral from first principles with
 P08,Centre of mass by integration,Builds the integral from first principles with strips,L1-15,(a),silent,24,
 P08,Centre of mass by integration,Builds the integral from first principles with strips,L1-20,(b),silent,31,
 P08,Centre of mass by integration,Builds the integral from first principles with strips,L1-20,(c)(i),silent,32;103,report: it led to several kinds of error
-P08,Centre of mass by integration,Builds the integral from first principles with strips,L1-26,(a),gives,43–44,strips the other way are a printed alternative; the report says many who started this way did not finish
+P08,Centre of mass by integration,Builds the integral from first principles with strips,L1-26,(a),gives,43–44;104,"strips the other way are a printed alternative; the report says a first-principles start scored but took much more work, and many did not finish"
 P08,Centre of mass by integration,Builds the integral from first principles with strips,L1-33,(a),silent,57,
 P08,Centre of mass by integration,Builds the integral from first principles with strips,L1-38,(b),silent,67,
 P08,Centre of mass by integration,Builds the integral from first principles with strips,L1-44,(a)(i),gives,76,printed alternative
@@ -141,10 +141,10 @@ P08,Centre of mass by integration,Builds the integral from first principles with
 P08,Centre of mass by integration,Builds the integral from first principles with strips,L2-29,(b),silent,36,
 P08,Centre of mass by integration,Builds the integral from first principles with strips,L2-29,(c),silent,36,
 P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),C-3,(a),silent,2,the scheme's solution shows the antiderivative; the limits are symbolic
-P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),C-4,(a)(i),gives,3,the scheme's own full solution goes straight from the integral to its value; the constant comes outside the integral
+P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),C-4,(a)(i),gives-read,3,the scheme's own full solution goes straight from the integral to its value; the constant comes outside the integral
 P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),C-7,(a),gives,15,report: this was the expected approach and would have earned full marks
-P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),C-11,(a),gives,8,the scheme's own full solution goes straight from the integral to its value
-P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),C-14,(b),gives,10,the scheme's own full solution goes straight from the integral to its value
+P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),C-11,(a),gives-read,8,the scheme's own full solution goes straight from the integral to its value
+P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),C-14,(b),gives-read,10,the scheme's own full solution goes straight from the integral to its value
 P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),C-16,(a),silent,13,the scheme's solution shows the antiderivative; nothing says it is needed
 P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),L1-3,(a),silent,5,has a separate mark for the integration
 P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),L1-3,(b),silent,6,has a separate mark for the integration
@@ -160,29 +160,29 @@ P09,Centre of mass by integration,States the integrals with their limits and giv
 P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),L1-44,(a)(ii),silent,77,has a separate mark for the integration
 P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),L2-10,(a),silent,13,the scheme's solution shows the antiderivative; nothing says it is needed
 P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),L2-10,(b),silent,14,the scheme's solution shows the antiderivative; nothing says it is needed
-P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),L2-14,(a),gives,18–19,the scheme's own full solution goes straight from the integral to its value
+P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),L2-14,(a),gives-read,18–19,the scheme's own full solution goes straight from the integral to its value
 P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),L2-18,(a),silent,23,the scheme's solution shows the antiderivative; nothing says it is needed
-P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),L2-18,(b),gives,24,the scheme's own full solution goes straight from the integral to its value
-P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),L2-18,(c),gives,24,the scheme's own full solution goes straight from the integral to its value
-P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),L2-26,(b)(i),gives,32,the scheme's own full solution goes straight from the integral to its value
-P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),L2-26,(b)(ii),gives,32,the scheme's own full solution goes straight from the integral to its value
+P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),L2-18,(b),gives-read,24,the scheme's own full solution goes straight from the integral to its value
+P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),L2-18,(c),gives-read,24,the scheme's own full solution goes straight from the integral to its value
+P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),L2-26,(b)(i),gives-read,32,the scheme's own full solution goes straight from the integral to its value
+P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),L2-26,(b)(ii),gives-read,32,the scheme's own full solution goes straight from the integral to its value
 P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),L2-29,(a),silent,35,the scheme's solution shows the antiderivative; nothing says it is needed
 P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),L2-29,(b),silent,36,a mark is worded for obtaining the antiderivative
 P09,Centre of mass by integration,States the integrals with their limits and gives their values with no antiderivative shown (for example from a calculator),L2-29,(c),silent,36,a mark is worded for obtaining the antiderivative
 P10,Centre of mass by integration,Uses the lamina integral (x times y) for a solid and still earns a method mark for the moment integral,C-4,(a)(i),silent,3;14,the method mark is for setting up an integral; the report names the error
 P10,Centre of mass by integration,Uses the lamina integral (x times y) for a solid and still earns a method mark for the moment integral,C-7,(a),gives,5,the method mark condones it; the later marks do not follow
 P10,Centre of mass by integration,Uses the lamina integral (x times y) for a solid and still earns a method mark for the moment integral,C-14,(b),silent,10,
-P10,Centre of mass by integration,Uses the lamina integral (x times y) for a solid and still earns a method mark for the moment integral,C-16,(a),refuses,13,the method mark is worded for the integral of x times y squared
-P10,Centre of mass by integration,Uses the lamina integral (x times y) for a solid and still earns a method mark for the moment integral,L1-11,(a),refuses,18,the method mark is worded for the integral of x times y squared
-P10,Centre of mass by integration,Uses the lamina integral (x times y) for a solid and still earns a method mark for the moment integral,L1-15,(a),refuses,24,the method mark is worded for the integral of x times y squared
+P10,Centre of mass by integration,Uses the lamina integral (x times y) for a solid and still earns a method mark for the moment integral,C-16,(a),refuses-read,13,the method mark is worded for the integral of x times y squared
+P10,Centre of mass by integration,Uses the lamina integral (x times y) for a solid and still earns a method mark for the moment integral,L1-11,(a),refuses-read,18,the method mark is worded for the integral of x times y squared
+P10,Centre of mass by integration,Uses the lamina integral (x times y) for a solid and still earns a method mark for the moment integral,L1-15,(a),refuses-read,24,the method mark is worded for the integral of x times y squared
 P10,Centre of mass by integration,Uses the lamina integral (x times y) for a solid and still earns a method mark for the moment integral,L1-33,(a),refuses,105,report: every mark was lost
-P10,Centre of mass by integration,Uses the lamina integral (x times y) for a solid and still earns a method mark for the moment integral,L1-38,(b),refuses,67,the method mark is worded for the integral of x times y squared
-P10,Centre of mass by integration,Uses the lamina integral (x times y) for a solid and still earns a method mark for the moment integral,L2-10,(b),refuses,14;43,the method mark is worded for the integral of x times y squared; the report names the error
-P10,Centre of mass by integration,Uses the lamina integral (x times y) for a solid and still earns a method mark for the moment integral,L2-14,(a),refuses,18;43,the method mark is for an appropriate expression; the report names the error and says most scored all or nothing
+P10,Centre of mass by integration,Uses the lamina integral (x times y) for a solid and still earns a method mark for the moment integral,L1-38,(b),refuses-read,67,the method mark is worded for the integral of x times y squared
+P10,Centre of mass by integration,Uses the lamina integral (x times y) for a solid and still earns a method mark for the moment integral,L2-10,(b),refuses-read,14;43,the method mark is worded for the integral of x times y squared; the report names the error
+P10,Centre of mass by integration,Uses the lamina integral (x times y) for a solid and still earns a method mark for the moment integral,L2-14,(a),refuses-read,18;43,the method mark is for an appropriate expression; the report names the error and says most scored all or nothing
 P11,Centre of mass by integration,Leaves the half out of the integral for the height of a lamina's centre of mass and still earns the method mark,C-11,(a),silent,8,
 P11,Centre of mass by integration,Leaves the half out of the integral for the height of a lamina's centre of mass and still earns the method mark,L1-3,(b),gives,6,the integration mark needs the correct integral
 P11,Centre of mass by integration,Leaves the half out of the integral for the height of a lamina's centre of mass and still earns the method mark,L1-20,(c)(i),silent,32;103,named as an error in the report
-P11,Centre of mass by integration,Leaves the half out of the integral for the height of a lamina's centre of mass and still earns the method mark,L1-26,(a),gives,42–44,the method mark is for trying to integrate y squared
+P11,Centre of mass by integration,Leaves the half out of the integral for the height of a lamina's centre of mass and still earns the method mark,L1-26,(a),gives-read,42–44,the method mark is for trying to integrate y squared
 P11,Centre of mass by integration,Leaves the half out of the integral for the height of a lamina's centre of mass and still earns the method mark,L2-18,(c),silent,24,
 P11,Centre of mass by integration,Leaves the half out of the integral for the height of a lamina's centre of mass and still earns the method mark,L2-26,(b)(ii),silent,32;45,named as an error in the report
 P11,Centre of mass by integration,Leaves the half out of the integral for the height of a lamina's centre of mass and still earns the method mark,L2-29,(c),silent,36,
@@ -193,19 +193,19 @@ P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weight
 P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L1-34,(a),silent,60,
 P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L1-35,(a),silent,61,
 P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L1-36,(b),gives,62,
-P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L1-40,(b),gives,71,the scheme's own solution uses areas only
-P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L1-44,(b)(iii),gives,78,the scheme's own solution uses areas only
+P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L1-40,(b),gives-read,71,the scheme's own solution uses areas only
+P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L1-44,(b)(iii),gives-read,78,the scheme's own solution uses areas only
 P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L1-49,(a)(ii),gives,85,no penalty
-P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L1-49,(a)(iii),gives,85,the note on the part before covers the same table
-P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L1-52,,gives,89,the scheme's own solution uses areas only
+P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L1-49,(a)(iii),gives-read,85,the note on the part before covers the same table
+P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L1-52,,gives-read,89,the scheme's own solution uses areas only
 P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L2-4,(a),silent,4–5,
-P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L2-5,(b),gives,6,the scheme's own solution uses areas only
-P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L2-13,(a),gives,17,the scheme's own solution uses areas only
-P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L2-13,(b),gives,18,the scheme's own solution uses areas only
+P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L2-5,(b),gives,6;42,"the marks are for areas paired with distances, and the report says areas were required"
+P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L2-13,(a),gives-read,17,the scheme's own solution uses areas only
+P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L2-13,(b),gives-read,18,the scheme's own solution uses areas only
 P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L2-16,(a),silent,21,"two different densities, so the ratio has to appear"
 P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L2-23,,gives,28,condoned as long as the ratio of the two densities is used
-P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L2-32,(a),gives,40,the scheme's own solution uses areas only
-P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L2-32,(b),gives,41,the scheme's own solution uses areas only
+P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L2-32,(a),gives-read,40,the scheme's own solution uses areas only
+P12,Composite bodies and particles,"Uses areas (or lengths or volumes) as weights with no density written, for a uniform body with no masses given",L2-32,(b),gives-read,41,the scheme's own solution uses areas only
 P13,Composite bodies and particles,Uses areas as the weights although the masses are given,C-6,,silent,4,
 P13,Composite bodies and particles,Uses areas as the weights although the masses are given,C-9,(a),silent,6,
 P13,Composite bodies and particles,Uses areas as the weights although the masses are given,L1-8,(a)(i),silent,13,
@@ -261,7 +261,7 @@ P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,C-4,(a)(ii),gives,3,
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,C-4,(c),gives,4,method mark only
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,C-7,(b),silent,5,
-P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,C-9,(b)(iii),gives,7,method mark only: the toppling equation needs just the moment of the horizontal force right
+P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,C-9,(b)(iii),gives-read,7,method mark only: the toppling equation needs just the moment of the horizontal force right
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,C-11,(b),gives,8,
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,C-14,(c)(i),silent,11,
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,C-14,(c)(ii),gives,11,only the inverted value 1/2 is followed through
@@ -279,12 +279,12 @@ P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L1-28,(c),silent,49,
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L1-33,(b)(ii),silent,59,
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L1-35,(c),silent,61,
-P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L1-36,(c),gives,62,method mark only: it is worded for using tangent
+P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L1-36,(c),gives-read,62,method mark only: it is worded for using tangent
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L1-38,(c),gives,68;105,
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L1-40,(c),silent,71,
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L1-41,(c),gives,72,
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L1-44,(b)(iii),gives,78,the final value must still be correct
-P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L1-44,(c),gives,79,
+P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L1-44,(c),gives-read,79,
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L1-47,(b),silent,83,the centre of mass is printed; only a slip in the subtraction is followed through
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L1-48,(c),gives,84,the ratio only; the final angle must be correct
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L1-49,(b),silent,85,
@@ -294,107 +294,107 @@ P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L2-8,(c),gives,12,
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L2-9,(b),silent,13,
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L2-10,(c),gives,14,
-P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L2-13,(c),gives,18,method mark only: it is worded for using tangent
+P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L2-13,(c),gives-read,18,method mark only: it is worded for using tangent
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L2-14,(b),silent,19,
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L2-16,(b),silent,21–22,
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L2-21,(b),silent,27,
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L2-25,(c),gives,31,
-P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L2-26,(c),gives,33,method mark only: it is worded for using tangent
+P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L2-26,(c),gives-read,33,method mark only: it is worded for using tangent
 P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L2-29,(d),gives,37,
-P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L2-32,(c),gives,41,method mark only: it is worded for using tangent
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,C-3,(b),refuses,3;14,the reciprocal ratio earns the first two marks; the last is for the angle asked; the report names 67° as an error
+P21,Hanging and toppling angles,Uses a wrong earlier centre of mass (or an angle found from it) correctly in a later part and still earns the marks there,L2-32,(c),gives-read,41,method mark only: it is worded for using tangent
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,C-3,(b),refuses-read,3;14,the reciprocal ratio earns the first two marks; the last is for the angle asked; the report names 67° as an error
 P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,C-7,(b),refuses,5;15,the last mark is for the angle asked; named as an error in the report
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,C-11,(b),refuses,8,"only the earlier centre of mass is followed through, not the choice of line"
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,C-11,(b),refuses-read,8,"only the earlier centre of mass is followed through, not the choice of line"
 P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,C-14,(c)(i),refuses,11;15,the method mark is still earned
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,C-16,(b),refuses,13,"only the earlier centre of mass is followed through, not the choice of line"
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,C-16,(b),refuses-read,13,"only the earlier centre of mass is followed through, not the choice of line"
 P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-1,(c),refuses,2,probably 2 of the 4 marks
 P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-12,(c),refuses,20,2 of the 4 marks
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-15,(b)(ii),refuses,25,loses the mark for the ratio only; the angle is followed through
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-20,(c)(ii),refuses,33,"only the earlier centre of mass is followed through, not the choice of line"
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-23,(c),refuses,37,"only the earlier centre of mass is followed through, not the choice of line"
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-26,(b),refuses,45,"only the earlier centre of mass is followed through, not the choice of line"
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-28,(c),refuses,49,the last mark is for the other angle
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-15,(b)(ii),refuses-read,25,loses the mark for the ratio only; the angle is followed through
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-20,(c)(ii),refuses-read,33,"only the earlier centre of mass is followed through, not the choice of line"
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-23,(c),refuses-read,37,"only the earlier centre of mass is followed through, not the choice of line"
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-26,(b),refuses-read,45,"only the earlier centre of mass is followed through, not the choice of line"
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-28,(c),refuses-read,49,the last mark is for the other angle
 P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-32,(d),refuses,56,special case: 3 of the 4 marks
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-35,(c),refuses,61,the inverted ratio earns three of the 4 marks; the last is for the angle asked (its obtuse partner is accepted)
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-36,(c),refuses,62,the last mark is for the angle asked
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-38,(c),refuses,68,"only the earlier centre of mass is followed through, not the choice of line"
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-40,(c),refuses,71,the last mark is for the angle asked
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-41,(c),refuses,72,"only the earlier centre of mass is followed through, not the choice of line"
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-44,(c),refuses,78–79,loses the mark for the ratio only; the angle is followed through
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-45,(b),refuses,79,either ratio earns the method mark; the angle marks need the right one
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-35,(c),refuses-read,61,the inverted ratio earns three of the 4 marks; the last is for the angle asked (its obtuse partner is accepted)
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-36,(c),refuses-read,62,the last mark is for the angle asked
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-38,(c),refuses-read,68,"only the earlier centre of mass is followed through, not the choice of line"
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-40,(c),refuses-read,71,the last mark is for the angle asked
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-41,(c),refuses-read,72,"only the earlier centre of mass is followed through, not the choice of line"
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-44,(c),refuses-read,78–79,loses the mark for the ratio only; the angle is followed through
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-45,(b),refuses-read,79,either ratio earns the method mark; the angle marks need the right one
 P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-47,(b),refuses,83,one of the two accuracy marks for the ratio is lost if it is inverted
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-48,(c),refuses,84,the last mark is for the angle asked
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-4,(b),refuses,5,"only the earlier centre of mass is followed through, not the choice of line"
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-5,(c),refuses,7,the last mark is for the angle asked
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-10,(c),refuses,14,"only the earlier centre of mass is followed through, not the choice of line"
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-13,(c),refuses,18,the last mark is for the angle asked
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-14,(b),refuses,19,the last mark is for the angle asked
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-21,(b),refuses,27;44,the last mark is for the angle asked; named as an error in the report
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-25,(c),refuses,31,"only the earlier centre of mass is followed through, not the choice of line"
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-26,(c),refuses,33,the last mark is for the angle asked
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-29,(d),refuses,37,"only the earlier centre of mass is followed through, not the choice of line"
-P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-32,(c),refuses,41,the last mark is for the angle asked
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L1-48,(c),refuses-read,84,the last mark is for the angle asked
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-4,(b),refuses-read,5,"only the earlier centre of mass is followed through, not the choice of line"
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-5,(c),refuses-read,7,the last mark is for the angle asked
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-10,(c),refuses-read,14,"only the earlier centre of mass is followed through, not the choice of line"
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-13,(c),refuses-read,18,the last mark is for the angle asked
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-14,(b),refuses-read,19,the last mark is for the angle asked
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-21,(b),refuses-read,27;44,the last mark is for the angle asked; named as an error in the report
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-25,(c),refuses-read,31,"only the earlier centre of mass is followed through, not the choice of line"
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-26,(c),refuses-read,33,the last mark is for the angle asked
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-29,(d),refuses-read,37,"only the earlier centre of mass is followed through, not the choice of line"
+P22,Hanging and toppling angles,Finds the angle to the other line (the complement) and gives it as the final answer,L2-32,(c),refuses-read,41,the last mark is for the angle asked
 P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,C-3,(b),gives,3,the reciprocal is also accepted for the first accuracy mark
-P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,C-7,(b),gives,5,the method mark is for any trigonometric function with two of the listed lengths
+P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,C-7,(b),gives-read,5,the method mark is for any trigonometric function with two of the listed lengths
 P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,C-11,(b),silent,8,
 P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,C-14,(c)(i),gives,11,
 P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,C-16,(b),silent,13,
 P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-1,(c),gives,2,the complement 48° probably keeps 2 of the 4 marks
 P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-12,(c),gives,20,
 P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-15,(b)(ii),gives,25,a wrong ratio is followed through to the angle
-P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-20,(c)(ii),gives,33,the method mark is for using tangent; the expression has its own mark
+P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-20,(c)(ii),gives-read,33,the method mark is for using tangent; the expression has its own mark
 P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-23,(c),silent,37,
-P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-26,(b),gives,45,the method mark is for using tangent; the expression has its own mark
+P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-26,(b),gives-read,45,the method mark is for using tangent; the expression has its own mark
 P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-28,(c),silent,49,
 P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-35,(c),gives,61,also allowed for the accuracy mark
-P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-36,(c),gives,62,the method mark is for using tangent; the expression has its own mark
-P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-38,(c),gives,68,the method mark is for using tangent; the expression has its own mark
-P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-40,(c),gives,71,the method mark is for using tangent; the expression has its own mark
-P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-41,(c),gives,72;106,the method mark is for using tangent; the expression has its own mark; named as an error in the report
+P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-36,(c),gives-read,62,the method mark is for using tangent; the expression has its own mark
+P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-38,(c),gives-read,68,the method mark is for using tangent; the expression has its own mark
+P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-40,(c),gives-read,71,the method mark is for using tangent; the expression has its own mark
+P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-41,(c),gives-read,72;106,the method mark is for using tangent; the expression has its own mark; named as an error in the report
 P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-44,(c),gives,78–79,a ratio error is followed through to the angle
-P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-45,(b),gives,79,
+P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-45,(b),gives,79,the ratio either way up is printed for the method mark
 P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-47,(b),gives,82–83,one of the two accuracy marks for the ratio is lost
 P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L1-48,(c),silent,84,
 P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L2-4,(b),silent,5,
-P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L2-5,(c),gives,7,the method mark is for intending to apply the principle; the two distances have their own marks
-P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L2-10,(c),gives,14,the method mark is for using tangent; the expression has its own mark
-P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L2-13,(c),gives,18,the method mark is for using tangent; the expression has its own mark
-P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L2-14,(b),gives,19,the method mark is for using tangent; the expression has its own mark
-P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L2-21,(b),gives,27,the method mark is for using tangent; the expression has its own mark
-P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L2-25,(c),gives,31,the method mark is for using tangent; the expression has its own mark
-P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L2-26,(c),gives,33,the method mark is for using tangent; the expression has its own mark
-P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L2-29,(d),gives,37,the method mark is for using tangent; the expression has its own mark
-P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L2-32,(c),gives,41,the method mark is for using tangent; the expression has its own mark
+P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L2-5,(c),gives-read,7,the method mark is for intending to apply the principle; the two distances have their own marks
+P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L2-10,(c),gives-read,14,the method mark is for using tangent; the expression has its own mark
+P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L2-13,(c),gives-read,18,the method mark is for using tangent; the expression has its own mark
+P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L2-14,(b),gives-read,19,the method mark is for using tangent; the expression has its own mark
+P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L2-21,(b),gives-read,27,the method mark is for using tangent; the expression has its own mark
+P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L2-25,(c),gives-read,31,the method mark is for using tangent; the expression has its own mark
+P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L2-26,(c),gives-read,33,the method mark is for using tangent; the expression has its own mark
+P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L2-29,(d),gives-read,37,the method mark is for using tangent; the expression has its own mark
+P23,Hanging and toppling angles,Writes the tangent ratio upside down and still earns a method mark,L2-32,(c),gives-read,41,the method mark is for using tangent; the expression has its own mark
 P24,Hanging and toppling angles,Gives the angle to more figures than the accuracy asked for,C-3,(b),gives,3,anything rounding to the answer
 P24,Hanging and toppling angles,Gives the angle to more figures than the accuracy asked for,C-7,(b),silent,5,
 P24,Hanging and toppling angles,Gives the angle to more figures than the accuracy asked for,C-11,(b),silent,8,
 P24,Hanging and toppling angles,Gives the angle to more figures than the accuracy asked for,C-14,(c)(i),refuses,15,report: the instruction had to be followed for the second mark
-P24,Hanging and toppling angles,Gives the angle to more figures than the accuracy asked for,C-16,(b),refuses,13,the mark is for the angle to the accuracy asked
-P24,Hanging and toppling angles,Gives the angle to more figures than the accuracy asked for,L1-1,(c),refuses,2;101,"the unrounded angle earns the third mark, the rounded one the fourth"
+P24,Hanging and toppling angles,Gives the angle to more figures than the accuracy asked for,C-16,(b),refuses-read,13,the mark is for the angle to the accuracy asked
+P24,Hanging and toppling angles,Gives the angle to more figures than the accuracy asked for,L1-1,(c),refuses-read,2;101,"the unrounded angle earns the third mark, the rounded one the fourth"
 P24,Hanging and toppling angles,Gives the angle to more figures than the accuracy asked for,L1-26,(b),silent,45,
 P24,Hanging and toppling angles,Gives the angle to more figures than the accuracy asked for,L1-28,(c),silent,49,anything rounding is accepted for the angle before the last step only
 P24,Hanging and toppling angles,Gives the angle to more figures than the accuracy asked for,L1-32,(d),silent,55–56,
 P24,Hanging and toppling angles,Gives the angle to more figures than the accuracy asked for,L1-35,(c),silent,61,
-P24,Hanging and toppling angles,Gives the angle to more figures than the accuracy asked for,L1-36,(c),refuses,62;105,the last mark is for the rounded angle
+P24,Hanging and toppling angles,Gives the angle to more figures than the accuracy asked for,L1-36,(c),refuses-read,62;105,the last mark is for the rounded angle
 P24,Hanging and toppling angles,Gives the angle to more figures than the accuracy asked for,L1-44,(c),silent,78–79,
 P24,Hanging and toppling angles,Gives the angle to more figures than the accuracy asked for,L1-48,(c),silent,84,
-P24,Hanging and toppling angles,Gives the angle to more figures than the accuracy asked for,L2-4,(b),gives,5,the scheme stops at one decimal place
+P24,Hanging and toppling angles,Gives the angle to more figures than the accuracy asked for,L2-4,(b),gives-read,5,the scheme stops at one decimal place
 P24,Hanging and toppling angles,Gives the angle to more figures than the accuracy asked for,L2-5,(c),gives,7,anything rounding to the answer
-P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,C-4,(c),gives,4,the scheme compares two limiting values
+P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,C-4,(c),gives-read,4,the scheme compares two limiting values
 P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,C-9,(b)(iii),gives,7,
 P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,C-14,(c)(ii),gives,11,
-P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,L1-5,,gives,8–9,
-P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,L1-15,(c),gives,25,limiting friction gives the sliding angle
-P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,L1-21,(c),gives,34,the scheme compares two limiting values
+P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,L1-5,,gives,8–9;101,the report says almost all did this; full marks also need the reason for the inequality
+P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,L1-15,(c),gives-read,25,limiting friction gives the sliding angle
+P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,L1-21,(c),gives-read,34,the scheme compares two limiting values
 P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,L1-34,(b)(ii),gives,60,equality condoned for the method mark; the last mark needs the inequality used correctly throughout
-P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,L1-39,(c),gives,70,the scheme compares two limiting values
+P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,L1-39,(c),gives-read,70,the scheme compares two limiting values
 P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,L1-45,(c),silent,80,the scheme works with the inequality
 P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,L1-51,(c),silent,88,the scheme works with the inequality
 P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,L1-53,(b),silent,90,the scheme works with the inequality
-P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,L1-58,(a),gives,97,
+P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,L1-58,(a),gives-read,97,
 P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,L2-8,(c),gives,12,printed alternative
-P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,L2-11,(c),gives,16,the scheme compares two limiting values
-P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,L2-31,(c),gives,40,the scheme compares two limiting values
+P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,L2-11,(c),gives-read,16,the scheme compares two limiting values
+P25,"Sliding, toppling and friction",Works with the limiting equation (friction equal to its greatest value) before forming an inequality,L2-31,(c),gives-read,40,the scheme compares two limiting values
 P26,"Sliding, toppling and friction","Ends with equality included, or with an equals sign, where the scheme's answer is a strict inequality",C-4,(c),silent,4,
 P26,"Sliding, toppling and friction","Ends with equality included, or with an equals sign, where the scheme's answer is a strict inequality",C-14,(c)(ii),refuses,11;15,report: this was an incorrect conclusion
 P26,"Sliding, toppling and friction","Ends with equality included, or with an equals sign, where the scheme's answer is a strict inequality",L1-5,,silent,8–9,
@@ -403,17 +403,17 @@ P26,"Sliding, toppling and friction","Ends with equality included, or with an eq
 P26,"Sliding, toppling and friction","Ends with equality included, or with an equals sign, where the scheme's answer is a strict inequality",L1-58,(a),silent,97,
 P26,"Sliding, toppling and friction","Ends with equality included, or with an equals sign, where the scheme's answer is a strict inequality",L2-11,(c),refuses,16,loses one mark
 P26,"Sliding, toppling and friction","Ends with equality included, or with an equals sign, where the scheme's answer is a strict inequality",L2-31,(c),silent,40,
-P27,"Sliding, toppling and friction",Writes the inequality the wrong way round,C-4,(c),refuses,4,the last mark is for the correct inequality
-P27,"Sliding, toppling and friction",Writes the inequality the wrong way round,C-14,(c)(ii),refuses,11,an inequality with μ and 2 earns the first two marks; the last is for the correct inequality
+P27,"Sliding, toppling and friction",Writes the inequality the wrong way round,C-4,(c),refuses-read,4,the last mark is for the correct inequality
+P27,"Sliding, toppling and friction",Writes the inequality the wrong way round,C-14,(c)(ii),refuses-read,11,an inequality with μ and 2 earns the first two marks; the last is for the correct inequality
 P27,"Sliding, toppling and friction",Writes the inequality the wrong way round,L1-5,,refuses,9,no method mark for the inequality
-P27,"Sliding, toppling and friction",Writes the inequality the wrong way round,L1-21,(c),refuses,34;103,the first mark needs the right order and the last the right answer; named as an error in the report
-P27,"Sliding, toppling and friction",Writes the inequality the wrong way round,L1-34,(b)(ii),refuses,60,the last mark needs the inequality used correctly throughout
+P27,"Sliding, toppling and friction",Writes the inequality the wrong way round,L1-21,(c),refuses-read,34;103,the first mark needs the right order and the last the right answer; named as an error in the report
+P27,"Sliding, toppling and friction",Writes the inequality the wrong way round,L1-34,(b)(ii),refuses-read,60,the last mark needs the inequality used correctly throughout
 P27,"Sliding, toppling and friction",Writes the inequality the wrong way round,L1-39,(c),refuses,106,report: a mark was sometimes lost
-P27,"Sliding, toppling and friction",Writes the inequality the wrong way round,L1-51,(c),refuses,88,"the last mark is for the correct inequality, which is printed"
-P27,"Sliding, toppling and friction",Writes the inequality the wrong way round,L1-53,(b),refuses,90,the last mark is for the correct inequality
-P27,"Sliding, toppling and friction",Writes the inequality the wrong way round,L1-58,(a),refuses,97,"the last mark is for the correct inequality, which is printed"
+P27,"Sliding, toppling and friction",Writes the inequality the wrong way round,L1-51,(c),refuses-read,88,"the last mark is for the correct inequality, which is printed"
+P27,"Sliding, toppling and friction",Writes the inequality the wrong way round,L1-53,(b),refuses-read,90,the last mark is for the correct inequality
+P27,"Sliding, toppling and friction",Writes the inequality the wrong way round,L1-58,(a),refuses-read,97,"the last mark is for the correct inequality, which is printed"
 P27,"Sliding, toppling and friction",Writes the inequality the wrong way round,L2-11,(c),refuses,16,loses two marks
-P27,"Sliding, toppling and friction",Writes the inequality the wrong way round,L2-31,(c),refuses,40;46,the last mark is for the correct inequality; named as an error in the report
+P27,"Sliding, toppling and friction",Writes the inequality the wrong way round,L2-31,(c),refuses-read,40;46,the last mark is for the correct inequality; named as an error in the report
 P28,"Sliding, toppling and friction",Finds the values but writes no closing statement or comparison,C-4,(a)(i),refuses,14,report: the last mark was lost with no statement of independence
 P28,"Sliding, toppling and friction",Finds the values but writes no closing statement or comparison,C-9,(b)(ii),silent,6;15,report: some did not say the wall force equals the reaction asked for; it does not say what they scored
 P28,"Sliding, toppling and friction",Finds the values but writes no closing statement or comparison,C-9,(b)(iii),silent,7,
@@ -421,12 +421,12 @@ P28,"Sliding, toppling and friction",Finds the values but writes no closing stat
 P28,"Sliding, toppling and friction",Finds the values but writes no closing statement or comparison,L1-15,(c),refuses,25;103,report: an explicit comparison was needed for full marks
 P28,"Sliding, toppling and friction",Finds the values but writes no closing statement or comparison,L1-16,(a),refuses,26;103,a comment that the constant cancels is needed
 P28,"Sliding, toppling and friction",Finds the values but writes no closing statement or comparison,L1-34,(a),refuses,60,the position on the line has to be mentioned
-P28,"Sliding, toppling and friction",Finds the values but writes no closing statement or comparison,L1-45,(c),refuses,80,the last mark is for the comparison and conclusion
+P28,"Sliding, toppling and friction",Finds the values but writes no closing statement or comparison,L1-45,(c),refuses-read,80,the last mark is for the comparison and conclusion
 P28,"Sliding, toppling and friction",Finds the values but writes no closing statement or comparison,L1-46,(c),silent,81–82,
 P28,"Sliding, toppling and friction",Finds the values but writes no closing statement or comparison,L1-53,(b),silent,90;108,report: most gave no reason for the direction of the inequality
 P28,"Sliding, toppling and friction",Finds the values but writes no closing statement or comparison,L1-54,(b)(i),refuses,91;108,the magnitude has to be stated
-P28,"Sliding, toppling and friction",Finds the values but writes no closing statement or comparison,L1-58,(c),refuses,98,one mark is for saying it slides first
-P28,"Sliding, toppling and friction",Finds the values but writes no closing statement or comparison,L2-8,(c),refuses,12,one mark is for saying which happens first
+P28,"Sliding, toppling and friction",Finds the values but writes no closing statement or comparison,L1-58,(c),refuses-read,98,one mark is for saying it slides first
+P28,"Sliding, toppling and friction",Finds the values but writes no closing statement or comparison,L2-8,(c),refuses-read,12,one mark is for saying which happens first
 P29,"Sliding, toppling and friction",Leaves g out of the weights,C-9,(b)(i),silent,6,
 P29,"Sliding, toppling and friction",Leaves g out of the weights,C-9,(b)(ii),silent,6,
 P29,"Sliding, toppling and friction",Leaves g out of the weights,C-9,(b)(iii),silent,7,
@@ -444,7 +444,7 @@ P29,"Sliding, toppling and friction",Leaves g out of the weights,L1-29,(b),refus
 P29,"Sliding, toppling and friction",Leaves g out of the weights,L1-29,(c),silent,50,
 P29,"Sliding, toppling and friction",Leaves g out of the weights,L1-46,(b),refuses,81,loses one of the 3 marks
 P29,"Sliding, toppling and friction",Leaves g out of the weights,L1-46,(c),gives,81,a repeated error is condoned
-P29,"Sliding, toppling and friction",Leaves g out of the weights,L1-47,(a),gives,82,ratio methods for the weights are condoned
+P29,"Sliding, toppling and friction",Leaves g out of the weights,L1-47,(a),gives-read,82,ratio methods for the weights are condoned
 P29,"Sliding, toppling and friction",Leaves g out of the weights,L1-53,(b),silent,90,
 P29,"Sliding, toppling and friction",Leaves g out of the weights,L2-6,(b)(i),silent,8,
 P29,"Sliding, toppling and friction",Leaves g out of the weights,L2-6,(b)(ii),silent,9,
@@ -453,17 +453,17 @@ P29,"Sliding, toppling and friction",Leaves g out of the weights,L2-20,(a),refus
 P29,"Sliding, toppling and friction",Leaves g out of the weights,L2-20,(b),silent,26,one penalty covers the whole question
 P30,Forces and moments,"Leaves a force out, adds one or draws one wrongly on a force diagram",L1-2,(b),refuses,3,one mark for two correct forces
 P30,Forces and moments,"Leaves a force out, adds one or draws one wrongly on a force diagram",L1-7,(a),refuses,12,one mark with any error
-P30,Forces and moments,"Leaves a force out, adds one or draws one wrongly on a force diagram",L1-15,(b)(i),refuses,24,one mark is for the three forces
-P30,Forces and moments,"Leaves a force out, adds one or draws one wrongly on a force diagram",L1-19,(a),refuses,29,one mark for each pair of forces
+P30,Forces and moments,"Leaves a force out, adds one or draws one wrongly on a force diagram",L1-15,(b)(i),refuses-read,24,one mark is for the three forces
+P30,Forces and moments,"Leaves a force out, adds one or draws one wrongly on a force diagram",L1-19,(a),refuses-read,29,one mark for each pair of forces
 P30,Forces and moments,"Leaves a force out, adds one or draws one wrongly on a force diagram",L1-29,(a),refuses,49,one mark for any four correct
-P30,Forces and moments,"Leaves a force out, adds one or draws one wrongly on a force diagram",L1-45,(a),refuses,79,one mark is for the three forces
+P30,Forces and moments,"Leaves a force out, adds one or draws one wrongly on a force diagram",L1-45,(a),refuses-read,79,one mark is for the three forces
 P30,Forces and moments,"Leaves a force out, adds one or draws one wrongly on a force diagram",L1-46,(a),refuses,81,"all forces, correct directions, no extras"
 P30,Forces and moments,"Leaves a force out, adds one or draws one wrongly on a force diagram",L1-51,(a),refuses,87,"one mark lost per error, including a vertical force at the smooth wall unless it is said to be zero"
 P30,Forces and moments,"Leaves a force out, adds one or draws one wrongly on a force diagram",L1-53,(a),refuses,89,one mark lost per error
 P30,Forces and moments,"Leaves a force out, adds one or draws one wrongly on a force diagram",L1-58,(b)(i),silent,97,
-P30,Forces and moments,"Leaves a force out, adds one or draws one wrongly on a force diagram",L2-3,(a),refuses,3,the only mark is for all three forces in the right directions
+P30,Forces and moments,"Leaves a force out, adds one or draws one wrongly on a force diagram",L2-3,(a),refuses-read,3,the only mark is for all three forces in the right directions
 P30,Forces and moments,"Leaves a force out, adds one or draws one wrongly on a force diagram",L2-6,(a),refuses,8,one mark lost per error
-P30,Forces and moments,"Leaves a force out, adds one or draws one wrongly on a force diagram",L2-8,(a),refuses,10,one mark is for the three forces
+P30,Forces and moments,"Leaves a force out, adds one or draws one wrongly on a force diagram",L2-8,(a),refuses-read,10,one mark is for the three forces
 P31,Forces and moments,"Draws the friction and normal reaction as one combined force, or a reaction as components",L1-2,(b),silent,3,
 P31,Forces and moments,"Draws the friction and normal reaction as one combined force, or a reaction as components",L1-7,(a),silent,12,
 P31,Forces and moments,"Draws the friction and normal reaction as one combined force, or a reaction as components",L1-15,(b)(i),silent,24,
@@ -478,14 +478,14 @@ P31,Forces and moments,"Draws the friction and normal reaction as one combined f
 P31,Forces and moments,"Draws the friction and normal reaction as one combined force, or a reaction as components",L2-6,(a),gives,8,if the direction is about right
 P31,Forces and moments,"Draws the friction and normal reaction as one combined force, or a reaction as components",L2-8,(a),silent,10,
 P32,Forces and moments,Draws three forces in equilibrium that do not pass through one point,L1-2,(b),silent,3;101,the report names the reaction not passing through the centre
-P32,Forces and moments,Draws three forces in equilibrium that do not pass through one point,L1-15,(b)(i),refuses,24;103,one mark is for the common point
+P32,Forces and moments,Draws three forces in equilibrium that do not pass through one point,L1-15,(b)(i),refuses-read,24;103,one mark is for the common point
 P32,Forces and moments,Draws three forces in equilibrium that do not pass through one point,L1-19,(a),silent,29,
 P32,Forces and moments,Draws three forces in equilibrium that do not pass through one point,L1-45,(a),refuses,79;107,one mark is for the common point
 P32,Forces and moments,Draws three forces in equilibrium that do not pass through one point,L1-53,(a),silent,89;108,the report says the wall reaction's direction defeated most
 P32,Forces and moments,Draws three forces in equilibrium that do not pass through one point,L1-58,(b)(i),silent,97,
 P32,Forces and moments,Draws three forces in equilibrium that do not pass through one point,L2-3,(a),silent,3,
 P32,Forces and moments,Draws three forces in equilibrium that do not pass through one point,L2-8,(a),refuses,10;42,no mark if the weight starts from the centre of the base
-P32,Forces and moments,Draws three forces in equilibrium that do not pass through one point,L1-60,(c),refuses,100,one of the 2 marks is for the hinge force passing through the point where the other two meet
+P32,Forces and moments,Draws three forces in equilibrium that do not pass through one point,L1-60,(c),refuses-read,100,one of the 2 marks is for the hinge force passing through the point where the other two meet
 P33,Forces and moments,Takes moments about a different point from the scheme's,C-9,(b)(ii),gives,6,any point on the rod
 P33,Forces and moments,Takes moments about a different point from the scheme's,C-9,(b)(iii),silent,7,the scheme names the tipping edge
 P33,Forces and moments,Takes moments about a different point from the scheme's,C-13,,gives,9,any point
@@ -552,11 +552,11 @@ P35,Forces and moments,Leaves a negative number as the magnitude of a moment or 
 P35,Forces and moments,Leaves a negative number as the magnitude of a moment or couple,L2-7,(b)(i),silent,10,the scheme turns the negative total into a positive magnitude
 P36,Forces and moments,Gives the sense of a couple in words where the question asks for it on a diagram,L1-10,(c),gives,17,
 P36,Forces and moments,Gives the sense of a couple in words where the question asks for it on a diagram,L1-43,(b),gives,75,
-P36,Forces and moments,Gives the sense of a couple in words where the question asks for it on a diagram,L2-1,(c),gives,2,
+P36,Forces and moments,Gives the sense of a couple in words where the question asks for it on a diagram,L2-1,(c),gives-read,2,
 P37,Forces and moments,"Uses the whole resultant, not the component at right angles, with the intercept to find a line of action",L1-10,(b)(ii),silent,16–17,
-P37,Forces and moments,"Uses the whole resultant, not the component at right angles, with the intercept to find a line of action",L1-16,(b)(ii),refuses,27;103,the equation has to use the component
+P37,Forces and moments,"Uses the whole resultant, not the component at right angles, with the intercept to find a line of action",L1-16,(b)(ii),refuses-read,27;103,the equation has to use the component
 P37,Forces and moments,"Uses the whole resultant, not the component at right angles, with the intercept to find a line of action",L1-27,(b)(i),refuses,47;104,the equation has to use the component
-P37,Forces and moments,"Uses the whole resultant, not the component at right angles, with the intercept to find a line of action",L1-43,(a)(ii),refuses,74;106,report: the commonest error
+P37,Forces and moments,"Uses the whole resultant, not the component at right angles, with the intercept to find a line of action",L1-43,(a)(ii),refuses-read,74;106,report: the commonest error
 P37,Forces and moments,"Uses the whole resultant, not the component at right angles, with the intercept to find a line of action",L1-50,(c),silent,86,
 P37,Forces and moments,"Uses the whole resultant, not the component at right angles, with the intercept to find a line of action",L1-54,(c),silent,91,
 P37,Forces and moments,"Uses the whole resultant, not the component at right angles, with the intercept to find a line of action",L1-57,(b)(i),silent,96,
@@ -649,13 +649,13 @@ P43,Forces and moments,Uses a wrong earlier force or moment correctly in a later
 P43,Forces and moments,Uses a wrong earlier force or moment correctly in a later part and still earns the marks there,L2-28,(a)(ii),gives,34,
 P43,Forces and moments,Uses a wrong earlier force or moment correctly in a later part and still earns the marks there,L2-30,(b),silent,38,
 P43,Forces and moments,Uses a wrong earlier force or moment correctly in a later part and still earns the marks there,L2-31,(c),silent,40,
-P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",C-2,,refuses,2,a reasoned argument is needed for the last mark
-P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",C-3,(a),refuses,2,a reasoned argument is needed for the last mark
-P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",C-4,(a)(i),refuses,3,a reasoned argument is needed for the last mark
-P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",C-7,(a),refuses,5,a reasoned argument is needed for the last mark
-P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",C-9,(b)(ii),refuses,6,a reasoned argument is needed for the last mark
-P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",C-13,,refuses,9,a complete argument is needed for the last mark
-P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",C-14,(b),refuses,10,a rigorous argument with correct notation is needed for the last mark
+P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",C-2,,refuses-read,2,a reasoned argument is needed for the last mark
+P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",C-3,(a),refuses,2,a reasoned argument that includes the density is needed for the last mark
+P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",C-4,(a)(i),refuses,3;14,"a reasoned argument that includes the density, and the conclusion, are needed for the last mark"
+P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",C-7,(a),refuses,5;14–15,a reasoned argument that includes the density and π is needed for the last mark
+P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",C-9,(b)(ii),refuses-read,6,a reasoned argument is needed for the last mark
+P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",C-13,,refuses-read,9,a complete argument is needed for the last mark
+P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",C-14,(b),refuses,10;15,a rigorous argument with correct notation and the density is needed for the last mark
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L1-2,(c),silent,3–5,
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L1-3,(a),refuses,5;101,fully correct justification
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L1-7,(b)(i),silent,12,
@@ -681,8 +681,8 @@ P44,Printed answers and presentation,"Reaches a printed answer without the line,
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L1-37,(a)(ii),refuses,105,the root before simplifying has to be seen for both marks
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L1-38,(a),silent,66,
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L1-39,(b),silent,69,
-P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L1-40,(b),refuses,71,the last mark is for the answer from correct working
-P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L1-41,(a),refuses,72,the last mark is for the answer from correct working
+P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L1-40,(b),refuses-read,71,the last mark is for the answer from correct working
+P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L1-41,(a),refuses-read,72,the last mark is for the answer from correct working
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L1-43,(a)(ii),silent,74–75,
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L1-44,(a)(i),silent,75–76,
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L1-44,(a)(ii),silent,77,
@@ -701,30 +701,30 @@ P44,Printed answers and presentation,"Reaches a printed answer without the line,
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L1-56,(a),silent,93,
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L1-57,(a),silent,95,
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L1-57,(b)(i),silent,96,
-P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L1-59,(a),refuses,98,the last mark is for the answer from correct working
+P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L1-59,(a),refuses-read,98,the last mark is for the answer from correct working
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-3,(b),silent,3–4,
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-4,(a),silent,4–5,
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-6,(b)(i),silent,8,
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-7,(a),silent,9,
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-8,(b),silent,11,
-P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-9,(a),refuses,12,the last mark is for the answer from correct working
-P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-10,(a),refuses,13,the last mark is for the answer from correct working
+P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-9,(a),refuses-read,12,the last mark is for the answer from correct working
+P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-10,(a),refuses-read,13,the last mark is for the answer from correct working
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-11,(a),silent,15,
-P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-13,(a),refuses,17,the last mark is for the answer from correct working
-P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-14,(a),refuses,18–19,the last mark is for the answer from correct working
+P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-13,(a),refuses-read,17,the last mark is for the answer from correct working
+P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-14,(a),refuses-read,18–19,the last mark is for the answer from correct working
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-15,,silent,20,
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-16,(a),silent,21,
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-16,(b),silent,21–22,
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-17,(a)(ii),silent,22,
-P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-18,(b),refuses,24,the last mark is for the answer from correct working
+P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-18,(b),refuses-read,24,the last mark is for the answer from correct working
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-19,(b),silent,25,
-P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-21,(a),refuses,27,the last mark is for the answer from correct working
+P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-21,(a),refuses-read,27,the last mark is for the answer from correct working
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-23,,silent,28–29,
-P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-26,(b)(i),refuses,32,the last mark is for the answer from correct working
-P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-29,(b),refuses,36,the last mark is for the answer from correct working
+P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-26,(b)(i),refuses-read,32,the last mark is for the answer from correct working
+P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-29,(b),refuses-read,36,the last mark is for the answer from correct working
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-30,(a),silent,37–38,
 P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-31,(a),silent,39,
-P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-32,(a),refuses,40,the last mark is for the answer from correct working
+P44,Printed answers and presentation,"Reaches a printed answer without the line, or the correct working, that the scheme asks for",L2-32,(a),refuses-read,40,the last mark is for the answer from correct working
 P45,Printed answers and presentation,"Puts the printed value in and checks it, instead of deriving it",C-2,,silent,2,
 P45,Printed answers and presentation,"Puts the printed value in and checks it, instead of deriving it",C-3,(a),silent,2,
 P45,Printed answers and presentation,"Puts the printed value in and checks it, instead of deriving it",C-4,(a)(i),silent,3,
@@ -841,7 +841,7 @@ P47,Printed answers and presentation,"Gives a correct final answer with no worki
 P47,Printed answers and presentation,"Gives a correct final answer with no working, where the answer is not printed and it is not multiple choice",C-7,(b),silent,5,
 P47,Printed answers and presentation,"Gives a correct final answer with no working, where the answer is not printed and it is not multiple choice",C-9,(a),silent,6,
 P47,Printed answers and presentation,"Gives a correct final answer with no working, where the answer is not printed and it is not multiple choice",C-9,(b)(i),silent,6,
-P47,Printed answers and presentation,"Gives a correct final answer with no working, where the answer is not printed and it is not multiple choice",C-9,(b)(iii),refuses,7,"the last mark needs correct working, and the question asks for full justification"
+P47,Printed answers and presentation,"Gives a correct final answer with no working, where the answer is not printed and it is not multiple choice",C-9,(b)(iii),refuses-read,7,"the last mark needs correct working, and the question asks for full justification"
 P47,Printed answers and presentation,"Gives a correct final answer with no working, where the answer is not printed and it is not multiple choice",C-11,(a),silent,8,
 P47,Printed answers and presentation,"Gives a correct final answer with no working, where the answer is not printed and it is not multiple choice",C-11,(b),silent,8,
 P47,Printed answers and presentation,"Gives a correct final answer with no working, where the answer is not printed and it is not multiple choice",C-14,(c)(i),silent,11,
@@ -961,7 +961,7 @@ P47,Printed answers and presentation,"Gives a correct final answer with no worki
 P47,Printed answers and presentation,"Gives a correct final answer with no working, where the answer is not printed and it is not multiple choice",L1-59,(b),silent,98–99,
 P47,Printed answers and presentation,"Gives a correct final answer with no working, where the answer is not printed and it is not multiple choice",L1-60,(a),silent,99,
 P47,Printed answers and presentation,"Gives a correct final answer with no working, where the answer is not printed and it is not multiple choice",L1-60,(b),silent,99,
-P47,Printed answers and presentation,"Gives a correct final answer with no working, where the answer is not printed and it is not multiple choice",L2-1,(a),gives,2,full credit once the two components and the answer are seen
+P47,Printed answers and presentation,"Gives a correct final answer with no working, where the answer is not printed and it is not multiple choice",L2-1,(a),gives-read,2,full credit once the two components and the answer are seen
 P47,Printed answers and presentation,"Gives a correct final answer with no working, where the answer is not printed and it is not multiple choice",L2-1,(b),silent,2,
 P47,Printed answers and presentation,"Gives a correct final answer with no working, where the answer is not printed and it is not multiple choice",L2-1,(c),silent,2,
 P47,Printed answers and presentation,"Gives a correct final answer with no working, where the answer is not printed and it is not multiple choice",L2-2,,silent,3,
@@ -1056,9 +1056,9 @@ P49,Printed answers and presentation,Works out something that was not asked (suc
 P50,Printed answers and presentation,Gives a moment in newton centimetres where the lengths are in centimetres and the question names no unit,L1-49,(b),refuses,85,the method mark only
 P51,Hanging and toppling angles,"Finds the angle by sine or cosine with the length of the hypotenuse, instead of by tangent",C-3,(b),silent,3,
 P51,Hanging and toppling angles,"Finds the angle by sine or cosine with the length of the hypotenuse, instead of by tangent",C-7,(b),gives,5,any trigonometric function; the length of the hypotenuse is one of the values listed
-P51,Hanging and toppling angles,"Finds the angle by sine or cosine with the length of the hypotenuse, instead of by tangent",C-11,(b),gives,8,the mark is for a suitable trigonometric equation
+P51,Hanging and toppling angles,"Finds the angle by sine or cosine with the length of the hypotenuse, instead of by tangent",C-11,(b),gives-read,8,the mark is for a suitable trigonometric equation
 P51,Hanging and toppling angles,"Finds the angle by sine or cosine with the length of the hypotenuse, instead of by tangent",C-14,(c)(i),silent,11,
-P51,Hanging and toppling angles,"Finds the angle by sine or cosine with the length of the hypotenuse, instead of by tangent",C-16,(b),gives,13,the mark is for using trigonometry
+P51,Hanging and toppling angles,"Finds the angle by sine or cosine with the length of the hypotenuse, instead of by tangent",C-16,(b),gives-read,13,the mark is for using trigonometry
 P51,Hanging and toppling angles,"Finds the angle by sine or cosine with the length of the hypotenuse, instead of by tangent",L1-1,(c),silent,2,
 P51,Hanging and toppling angles,"Finds the angle by sine or cosine with the length of the hypotenuse, instead of by tangent",L1-12,(c),silent,20,
 P51,Hanging and toppling angles,"Finds the angle by sine or cosine with the length of the hypotenuse, instead of by tangent",L1-15,(b)(ii),silent,25,
@@ -1086,25 +1086,25 @@ P51,Hanging and toppling angles,"Finds the angle by sine or cosine with the leng
 P51,Hanging and toppling angles,"Finds the angle by sine or cosine with the length of the hypotenuse, instead of by tangent",L2-29,(d),silent,37,
 P51,Hanging and toppling angles,"Finds the angle by sine or cosine with the length of the hypotenuse, instead of by tangent",L2-32,(c),silent,41,
 P52,Printed answers and presentation,Gives a rounded decimal where an exact form is asked for,C-2,,refuses,14,report: most who used the scalar product had no exact final answer; only those who did gained full marks
-P52,Printed answers and presentation,Gives a rounded decimal where an exact form is asked for,C-11,(a),refuses,8,the last mark is for exact values written as fractions
+P52,Printed answers and presentation,Gives a rounded decimal where an exact form is asked for,C-11,(a),refuses-read,8,the last mark is for exact values written as fractions
 P52,Printed answers and presentation,Gives a rounded decimal where an exact form is asked for,L2-15,,silent,20,
 P53,Printed answers and presentation,"Gives a final answer worked out with g = 9.8 to three or more significant figures, where no accuracy is asked",C-15,(b),refuses,12,"the last mark needs both forces to two figures, matching the g given; the mark before allows more"
-P53,Printed answers and presentation,"Gives a final answer worked out with g = 9.8 to three or more significant figures, where no accuracy is asked",L1-7,(b)(ii),gives,13,the scheme's own answer
-P53,Printed answers and presentation,"Gives a final answer worked out with g = 9.8 to three or more significant figures, where no accuracy is asked",L1-8,(b),gives,14,the scheme's own answer
-P53,Printed answers and presentation,"Gives a final answer worked out with g = 9.8 to three or more significant figures, where no accuracy is asked",L1-19,(b),gives,29,the scheme's own answer
-P53,Printed answers and presentation,"Gives a final answer worked out with g = 9.8 to three or more significant figures, where no accuracy is asked",L1-19,(c),gives,29–30,the scheme's own answer
-P53,Printed answers and presentation,"Gives a final answer worked out with g = 9.8 to three or more significant figures, where no accuracy is asked",L1-46,(b),gives,81,the scheme's own answer
-P53,Printed answers and presentation,"Gives a final answer worked out with g = 9.8 to three or more significant figures, where no accuracy is asked",L2-9,(b),gives,13,"the scheme's own answer, marked as to three figures"
-P54,Printed answers and presentation,Carries an earlier answer rounded to three figures into the next step,C-14,(c)(ii),refuses,15,report: using the tangent of the rounded angle instead of the exact ratio was a common error
-P54,Printed answers and presentation,Carries an earlier answer rounded to three figures into the next step,L1-7,(b)(ii),gives,13,uses the printed rounded force
+P53,Printed answers and presentation,"Gives a final answer worked out with g = 9.8 to three or more significant figures, where no accuracy is asked",L1-7,(b)(ii),gives-read,13,the scheme's own answer
+P53,Printed answers and presentation,"Gives a final answer worked out with g = 9.8 to three or more significant figures, where no accuracy is asked",L1-8,(b),gives-read,14,the scheme's own answer
+P53,Printed answers and presentation,"Gives a final answer worked out with g = 9.8 to three or more significant figures, where no accuracy is asked",L1-19,(b),gives-read,29,the scheme's own answer
+P53,Printed answers and presentation,"Gives a final answer worked out with g = 9.8 to three or more significant figures, where no accuracy is asked",L1-19,(c),gives-read,29–30,the scheme's own answer
+P53,Printed answers and presentation,"Gives a final answer worked out with g = 9.8 to three or more significant figures, where no accuracy is asked",L1-46,(b),gives-read,81,the scheme's own answer
+P53,Printed answers and presentation,"Gives a final answer worked out with g = 9.8 to three or more significant figures, where no accuracy is asked",L2-9,(b),gives-read,13,"the scheme's own answer, marked as to three figures"
+P54,Printed answers and presentation,Carries an earlier answer rounded to three figures into the next step,C-14,(c)(ii),refuses-read,15,report: using the tangent of the rounded angle instead of the exact ratio was a common error
+P54,Printed answers and presentation,Carries an earlier answer rounded to three figures into the next step,L1-7,(b)(ii),gives-read,13,uses the printed rounded force
 P54,Printed answers and presentation,Carries an earlier answer rounded to three figures into the next step,L1-12,(c),gives,20,the value from rounded distances is listed as an alternative
-P54,Printed answers and presentation,Carries an earlier answer rounded to three figures into the next step,L1-19,(d),gives,30,the scheme's own solution does this
-P54,Printed answers and presentation,Carries an earlier answer rounded to three figures into the next step,L1-44,(b)(iii),gives,78,the scheme's own solution does this
-P54,Printed answers and presentation,Carries an earlier answer rounded to three figures into the next step,L1-44,(c),gives,78–79,the scheme's own solution does this
-P54,Printed answers and presentation,Carries an earlier answer rounded to three figures into the next step,L2-9,(b),gives,13,the scheme's own solution does this
+P54,Printed answers and presentation,Carries an earlier answer rounded to three figures into the next step,L1-19,(d),gives-read,30,the scheme's own solution does this
+P54,Printed answers and presentation,Carries an earlier answer rounded to three figures into the next step,L1-44,(b)(iii),gives-read,78,the scheme's own solution does this
+P54,Printed answers and presentation,Carries an earlier answer rounded to three figures into the next step,L1-44,(c),gives-read,78–79,the scheme's own solution does this
+P54,Printed answers and presentation,Carries an earlier answer rounded to three figures into the next step,L2-9,(b),gives-read,13,the scheme's own solution does this
 P55,Printed answers and presentation,Gives the answer without the reason or explanation the question asks for,L1-21,(d),refuses,35,neither mark is given without a reason
-P55,Printed answers and presentation,Gives the answer without the reason or explanation the question asks for,L1-25,(b)(ii),refuses,41,one of the 2 marks is for the reason; the value keeps the other
-P55,Printed answers and presentation,Gives the answer without the reason or explanation the question asks for,L2-17,(b)(ii),refuses,23,one of the 2 marks is for the reason; the value keeps the other
+P55,Printed answers and presentation,Gives the answer without the reason or explanation the question asks for,L1-25,(b)(ii),refuses-read,41,one of the 2 marks is for the reason; the value keeps the other
+P55,Printed answers and presentation,Gives the answer without the reason or explanation the question asks for,L2-17,(b)(ii),refuses-read,23,one of the 2 marks is for the reason; the value keeps the other
 P56,Forces and moments,"Uses the wrong position vector in a three-dimensional moment about a point that is not the origin (reversed, or taken from the origin)",L1-25,(b)(i),refuses,40;104,"a reversed vector earns 3 of the 4 marks, one from the origin 2 of the 4"
-P56,Forces and moments,"Uses the wrong position vector in a three-dimensional moment about a point that is not the origin (reversed, or taken from the origin)",L2-17,(b)(i),refuses,23;44,the first mark is for the displacement from the point
-P56,Forces and moments,"Uses the wrong position vector in a three-dimensional moment about a point that is not the origin (reversed, or taken from the origin)",L2-24,,refuses,30,two marks are for the displacement from the point
+P56,Forces and moments,"Uses the wrong position vector in a three-dimensional moment about a point that is not the origin (reversed, or taken from the origin)",L2-17,(b)(i),refuses-read,23;44,the first mark is for the displacement from the point
+P56,Forces and moments,"Uses the wrong position vector in a three-dimensional moment about a point that is not the origin (reversed, or taken from the origin)",L2-24,,refuses-read,30,two marks are for the displacement from the point

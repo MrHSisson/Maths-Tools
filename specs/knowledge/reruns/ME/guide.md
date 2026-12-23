@@ -8,7 +8,7 @@ What this topic folder holds:
 |---|---|
 | [roadmap.md](roadmap.md) | The readable layer: scope, the ideas in the order students meet them, how to choose a method, how the topic is examined, how students go wrong |
 | [catalogues.md](catalogues.md) | The lookup layer: where each book starts, vocabulary, formulae with their conditions, question styles, exam chains counted over all 108 entries, errors, a pointer to the marking counts, printed defects |
-| [counts.md](counts.md) | **Start here for "does this get the mark?"** Generated counts: which question parts give, refuse or say nothing about each marking point, with pages; and counts of forms, command words, contexts, routes and report errors |
+| [counts.md](counts.md) | **Start here for "does this get the mark?"** Generated counts: which question parts give, refuse or say nothing about each marking point, with pages, and whether the scheme or report **states** it or it is **read** from what a mark is for; and counts of forms, command words, contexts, routes and report errors |
 | [parts.csv](parts.csv), [points.csv](points.csv) | The two tables behind counts.md: one row per exam part, and one row per marking point per part. Change these, then run `python3 specs/knowledge/reruns/tools/count.py ME` |
 | [cases.md](cases.md) | The textbook evidence table: 570 rows from the worked examples and exercises, grouped by what is asked |
 | [books-notes.md](books-notes.md) | Book by book: sequence, printed conditions, warnings, defects |

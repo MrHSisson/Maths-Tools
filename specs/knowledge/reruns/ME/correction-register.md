@@ -245,3 +245,23 @@ A third agent, which had not worked on the topic, tried to overturn every markin
 **Minor, not changed.** L2-23's second method prints +168r² in its last line where the question and first method have −168r². In parts.csv, L2-15 is labelled "applied force at a limit" although nothing is about to slip.
 
 **Not checked.** Textbook claims, textbook page references and the maths of the conditions (a second auditor has those); the wording of each exam record row; Oxford print pp 800–801 (not supplied).
+
+## Stated rulings apart from readings
+
+Every give and refuse verdict (474 of 1109 rows) was checked again against its cited scheme or report page and labelled **stated** or **read**. This is an agent pass, not an approval by a person.
+
+| | Stated | Read | Total |
+|---|---:|---:|---:|
+| Gives | 179 | 133 | 312 |
+| Refuses | 84 | 78 | 162 |
+| All | 263 | 211 | 474 |
+
+The 635 silent rows keep their verdicts and were not reopened. No verdict changed direction.
+
+**Rule used (J).** Stated: a guidance note (condone, accept, must see, special case), a printed alternative, a printed "ft" mark where only that earlier value can be followed through, or a report saying marks were earned or lost or calling the answer itself incorrect. Read: the scheme's own solution doing it, a mark worded for something else ("use of tan", "correct angle", "from correct working"), or a report that only calls it an error without saying what it cost.
+
+**Changed most.** The complementary angle [P22] is 6 stated and 26 read. The general integral formulae [P07] are 7 stated and 17 read. Full marks without the density [P01] are stated in one part; the four current refusals are all stated. Quoting a standard centre of mass where only the position is needed [P05], and refusal of it in C-3(a) [P04], are readings only.
+
+**Wording changed** in roadmap.md (opening note, §2 and §4), catalogues.md (§3 and §7.2) and guide.md, so that both kinds show. No blocker was found.
+
+**Not checked.** Silent rows; parts.csv; the exam record rows; every textbook claim. Scheme text was read in full; pages were viewed as images only where the guidance is printed as a formula or diagram that decides the label.
