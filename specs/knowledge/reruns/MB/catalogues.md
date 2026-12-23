@@ -21,10 +21,10 @@ Sections: 1 starting points · 2 specification and scope · 3 vocabulary · 4 fo
 |---|---|---|
 | Cambridge 3 (A-level book, chapter "Momentum and collisions 1") | prerequisite questions on equations, speed from a drop, F = ma and KE (C3 p1); momentum and constant-force impulse (C3 p3–4) | impulse, vectors, variable force, Ex 3A → conservation (from Newton's third law, p12), coalescing, several collisions, Ex 3B → Newton's experimental law, fixed surfaces, further collisions, Ex 3C → checklist (p33), Mixed practice 3 (p34–37) |
 | Cambridge 6 ("Momentum and collisions 2") | six prerequisite questions (C6 p1) | variable force and vector form, Ex 6A → oblique impacts and the impulse–momentum triangle, Ex 6B → checklist (p14), Mixed practice 6 (p15–18) |
-| Hodder 6 ("Impulse and momentum") | opener on breaking a board (H p120); impulse (p121) | impulse, Ex 6.1 → conservation, Ex 6.2 → Newton's law of impact, Ex 6.3 → variable force (p139) → impulse and momentum in more than one dimension, oblique impact on a plane, Ex 6.4 → oblique impact of spheres (p147, labelled extension), Ex 6.5 → key points (p153–154) |
+| Hodder 6 ("Impulse and momentum") | opener on breaking a board (H p120); impulse (p121) | impulse, Ex 6.1 → conservation, Ex 6.2 → Newton's law of impact, Ex 6.3 → return to variable force (p139; first derived at p123, practised in Ex 6.1 Q9–10, p125) → impulse and momentum in more than one dimension, oblique impact on a plane, Ex 6.4 → oblique impact of spheres (p147, labelled extension), Ex 6.5 → key points (p153–154) |
 | Oxford 8 ("Momentum") | opener and prerequisites (O p235); momentum and constant-force impulse, then conservation (p236) | 8.1 momentum, impulse, conservation, vectors → 8.2 collisions: experimental law, fixed planes → 8.3 impulses, constant and variable → summary (p254), review, exploration, assessment with marks (p257–260) |
 
-Order differs: Cambridge teaches variable force before conservation and oblique impacts in a later chapter; Hodder and Oxford teach variable force after restitution; Oxford introduces constant-force impulse first (8.1) and returns to impulse, including variable force, last (8.3) (books-notes, conflicts table).
+Order differs: Cambridge teaches variable force before conservation and oblique impacts in a later chapter; Oxford teaches variable force after restitution and Hodder introduces it with impulse (p123, p125) and returns to it after restitution (p139); Oxford introduces constant-force impulse first (8.1) and returns to impulse, including variable force, last (8.3) (books-notes, conflicts table).
 
 ## 2. Specification wording and scope
 
@@ -121,7 +121,7 @@ Case rows by group (my grouping, J; counted from [cases.md](cases.md); T0 is pre
 
 Worked examples: Cambridge 22 (ch. 3) and 7 (ch. 6), Hodder 15, Oxford 12 visible (books-notes counts).
 
-**Where the books put each exercise set.** C3: 3A p10–11 (heading at the foot of p9), 3B p19–20 (heading at the foot of p18), 3C p31–33, mixed p34–37. C6: 6A p3–5, 6B p12–13, mixed p15–18. H: 6.1 p123–125, 6.2 p130–131, 6.3 p135–138, 6.4 p145–147, 6.5 p151–153. O: 8.1A p238–239, 8.1B p240–241, 8.2A p244, 8.2B p246–247, 8.3A p249–250, 8.3B p252–253, review p254–255, assessment p257–260.
+**Where the books put each exercise set.** C3: 3A p10–11 (heading at the foot of p9), 3B p19–20 (heading at the foot of p18), 3C p31–33, mixed p34–37. C6: 6A p3–5, 6B p12–14, mixed p15–18. H: 6.1 p123–125, 6.2 p130–131, 6.3 p135–138, 6.4 p145–147, 6.5 p151–153. O: 8.1A p238–239, 8.1B p240–241, 8.2A p244, 8.2B p246–247, 8.3A p249–250, 8.3B p252–253, review p254–255, assessment p257–260.
 
 **Recurring question styles, with where they occur.**
 
@@ -309,7 +309,7 @@ Mark-type letters and objective numbers are copied as printed in the records; th
 
 ## 10. Conflicts, ambiguities and printed defects
 
-**Conflicts between books.** Restitution is stated with signed velocities (C3 p21), in speeds (H p132) and both ways (O p242). e = 0 is "perfectly inelastic" (C3, H) or "inelastic" (O). The range is "0 ≤ e ≤ 1" (C3 p21; O p242) but "in general 0 < e < 1" in Oxford's summary (O p254). Impulse is I (C, O) or J (H). Level labels for vector plane impacts and sphere items differ (§5).
+**Conflicts between books.** Restitution is stated with signed velocities (C3 p21), in speeds (H p132; signed-velocity form also at H p133) and both ways (O p242). e = 0 is "perfectly inelastic" (C3, H) or "inelastic" (O). The range is "0 ≤ e ≤ 1" (C3 p21; O p242) but "in general 0 < e < 1" in Oxford's summary (O p254). Impulse is I (C, O) or J (H). Level labels for vector plane impacts and sphere items differ (§5).
 
 **Data defects: do not reuse as printed.**
 
