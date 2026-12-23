@@ -24,7 +24,7 @@ export const readerTopics = new Map<string, Topic>([
   }],
   ["MD", {
     title: "Circular Motion", handoff: "MD-circular-motion",
-    status: "Audited by Sonnet agents (full) and Opus agents (focused); serious findings fixed. Not independently approved.",
+    status: "Audited by Sonnet and Opus agents; serious findings fixed. Not independently approved.",
     sections: [...start, ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
       ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],

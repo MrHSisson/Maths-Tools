@@ -1,6 +1,6 @@
 # MD correction register
 
-Self-checked, audited by Sonnet agents (full, §F) and Opus agents (focused, §G); not independently approved. Earlier findings are those in the old [review](../../mechanics/MD-circular-motion/review.md) and in the MD bullet of [brief.md](../brief.md). The old files were not edited.
+Self-checked, audited by Sonnet agents (full, §F) and Opus agents (all supplied pages, in two rounds: §G focused, §H the remainder); not independently approved. Earlier findings are those in the old [review](../../mechanics/MD-circular-motion/review.md) and in the MD bullet of [brief.md](../brief.md). The old files were not edited.
 
 ## A. Earlier findings F-MD-1 to F-MD-15
 
@@ -46,7 +46,7 @@ Self-checked, audited by Sonnet agents (full, §F) and Opus agents (focused, §G
 
 ## E. Open
 
-- The overview files and textbook case tables have had a full Sonnet-agent audit (§F) and a focused Opus-agent round (§G), not an independent approval.
+- The overview files and textbook case tables have had a full Sonnet-agent audit (§F) and two Opus-agent rounds (§G, §H), not an independent approval.
 - The AS/A-level reading of the exam entries rests on content only.
 
 ## F. Audit, Sonnet round
@@ -102,3 +102,27 @@ The "Not applied" note in §F, keeping L1-13(a) in E7, is **superseded** by the 
 **Not applied.** No finding was rejected.
 
 **What the reports say they did not check.** Neither was a full audit. Statements agent: all source pages other than those it lists; cases.md groups T0–T4, T9–T11 and T14–T16; textbook answers; page locators; the show/prove count; the matching of the 17 entries shared with MC; the figure table; the §6 row counts; the printed-defect list beyond the items it names; the exam entries were not re-solved apart from the elastic, conical and vertical-circle relations. Sources agent: the legacy question papers as images (text of a few L2 pages only) and the other legacy scheme pages; current scheme pages 1–4; all textbook pages not in its list, including most exercises and Oxford's banking pages; Oxford's notes in books-notes and the case rows one by one; counts and family totals; the specification clause for Hooke's law at AS.
+
+## H. Audit, second Opus round
+
+Two fresh-context Opus agents covered what the focused round (§G) left out, against `../audit-criteria.md` (reports `agent-audit/opus-rest-papers.md` and `agent-audit/opus-rest-books.md`). With §G, Opus agents have now viewed every supplied source page. The papers agent viewed every question, scheme and report page as an image, re-solved all 90 entries and checked all 243 part rows. The books agent viewed all 136 textbook pages and compared all 496 rows. Each finding was checked against the source page before the files were changed. This is an agent audit and its fixes, not an independent approval.
+
+| Part | Blockers | Discrepancies |
+|---|---|---|
+| Papers, schemes, reports and exam records (`opus-rest-papers.md`) | 0 | 6 |
+| Textbooks (`opus-rest-books.md`) | 0 | 6 |
+| Total | 0 | 12 |
+
+**Main fixes.**
+
+| Area | Fix |
+|---|---|
+| Threshold and inequalities | L1-26(a) is a string, not a track; the "keep the inequality" marking row now separates a printed inequality from a greatest or least value, where "=" is accepted; Cambridge's exercises ask for boundary values although its key points are strict |
+| Marking | L1-6(a) moved to the parts where constant-acceleration work earns nothing (scheme); force-diagram allowances for C-21(a) and L2-13(a) added |
+| L2-28(b)(i) | the scheme's own line gives +11/15 mg after a sign change; the answer 11mg/15 upward is unchanged |
+| Books | no supplied book page joins a vertical circle to a collision (roadmap, catalogues §6, T14 title); Cambridge refers to the angular constant-acceleration equations on a page not supplied; new printed defect C7-12; MD-F11 page locators and the cone-with-string cases; four rows of the figures table |
+| Exam records | C-1 "circle"; C-24 second sin or cos allowance; stray note on L1m p5 |
+
+**Not applied.** No finding was rejected. In the MD-F11 row the pages for a cone with a string are also split into inside (C4) and outside (O) surfaces, which goes slightly beyond the finding.
+
+**What was not reached.** Publisher answers, the Hodder note on p315 and the Cambridge "Focus on" pages are not in the files. The books agent compared C7 WE7.6(d) with the book's value only. The papers agent's re-solving was not blind (it had read the recorded answers first). The two supplied specification pages were viewed in the first round (§G), not again. No Opus agent checked the matching of the 17 entries shared with MC (the MC record was not opened), or the specification clause for Hooke's law at AS, which rests on the MC folder.

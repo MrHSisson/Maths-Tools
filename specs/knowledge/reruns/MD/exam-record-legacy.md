@@ -189,7 +189,7 @@ Question pages and scheme pages are given per entry as `q p.. / s p.. / r p..`.
 | L2-27 (b) (4) | Upper tension | PA at 30° to vertical: T cos 30° = 2g → T = 22.6 N | PB horizontal | — | B1 (printed "cos θ = √30/20 = √3/2"; should be √300/20), M1 (labelled "Resolving horizontally", meaning vertically) A1, A1 22.6 | A few had trouble finding the angles; some errors forming equations (extra terms or resolving wrongly) |
 | L2-27 (c) (5) | Lower tension | T_PB = 320 − 22.6 × ½ = 309 N | — | — | B1 sin θ = ½, M1 A1, m1, A1 309 | As (b) |
 | **L2-28 (a) (4)** q p20–21 / s p39–41 / r p49 | Bead on smooth ring; speed v at top is ¼ of that at bottom. Show v = √(4gr/15) | ½(16v²) − ½v² = 2gr | Smooth wire | Speed ratio | B1 (bottom 4v), M1 A1, A1 (SC2 for v and v/4) | Completed well; errors in directions of forces, centripetal acceleration especially |
-| L2-28 (b)(i) (3) | Reaction at top | mg + R = 4mg/15 (R towards O) → R = −11mg/15: **11mg/15 upward** | Wire can push up | — | M1 A1 (mv²/r = mg + R), A1 printed "11/5 mg"; its own line R = −(4/15)mg + mg gives 11/15 (printed value wrong) | As (a) |
+| L2-28 (b)(i) (3) | Reaction at top | mg + R = 4mg/15 (R towards O) → R = −11mg/15: **11mg/15 upward** | Wire can push up | — | M1 A1 (mv²/r = mg + R), A1 printed "11/5 mg"; its own line R = −(4/15)mg + mg gives +11/15 mg after a sign change from mv²/r = mg + R; with R towards O, R = −(11/15)mg (printed value wrong) | As (a) |
 | L2-28 (b)(ii) (5) | Reaction at r/2 below the top | u² = 19gr/15, 60° from upward vertical: R + mg/2 = 19mg/15 → R = 23mg/30 towards O | — | — | M1 A1, B1 θ = 60°, M1, A1 23mg/30 | As (a) |
 | **L2-29 (a)(i) (3)** q p21 / s p41–42 / r p49 | Conical pendulum 3 kg, l = 0.6 m, 30°. Tension | T cos 30° = 3g → 33.9 N | — | — | M1, A1 A1 (awrt 33.9) | Most common error: resolving the weight instead of the tension (e.g. 3g cos 30 = T) |
 | L2-29 (a)(ii) (4) | Show ω = 4.34 | T sin 30° = 3ω²(0.3) → ω = 4.343 | r = l sin 30° | — | B1 r = 0.3, m1 m1, m1 A1 (five codes printed for 4 marks) | Many got 4.34 but some without enough working; some quoted T = mlω² without resolving to show it |
@@ -247,6 +247,7 @@ Repeats and near-repeats (J): L2-1 is L2-3(a)(b) with the same stem; L2-22(a)–
 |---|---|---|---|
 | L1m p38, report 4 | ½m(2m)²; ½m2m²; one paragraph and the equation block printed twice; "0 ± R ± =" | ½m(2u)²; ½m2u²; once; a readable radial equation | Report only |
 | L1m p39, report 6 | "T_A = 5/2"; "part (c)" | (presumably) T_A = (5/2)T_B; (b)(ii) | Report only |
+| L1m p5, L1-4(a) | Note "M1A1 for finding h" beside a single M1, in a solution with no h | — | Stray note |
 | L1m p12, L1-10(b)(ii) | Two "A1" codes beside a note asking for "M1A1 either side correct", part worth 4 | Four codes | Split of the 4 marks not fully recoverable |
 | L1m p39, report 10 | "Part (c)" | (b)(ii) | Report only |
 | L1m p39, report 11 | maximum tension "m(5v)²/a = mg" | "+ mg" (or the error meant) | Report only |
@@ -273,7 +274,7 @@ Repeats and near-repeats (J): L2-1 is L2-3(a)(b) with the same stem; L2-22(a)–
 | L2m p49, report 25 | Speed comments headed "part (b)" | (a)(ii) | Part alignment uncertain |
 | L2m p38, L2-26(b) | One code (A1) for 2 marks; scheme calls the point S in (a) | two codes; P | Method mark not shown |
 | L2m p38, L2-27(b) | cos θ = √30/20 = √3/2; "Resolving horizontally" | √300/20; vertically | Scheme line wrong; answer right |
-| L2m p40, L2-28(b)(i) | Reaction "11/5 mg" | 11mg/15 (upward) | **Printed answer wrong** |
+| L2m p40, L2-28(b)(i) | Reaction "11/5 mg"; the line before turns mv²/r = mg + R into R = −mv²/r + mg | 11mg/15 (upward); R = mv²/r − mg | **Printed answer wrong** |
 | L2m p42, L2-29(a)(ii) | Five codes (B1 m1 m1 m1 A1) for 4 marks | four | Credit split unreliable |
 | L2m p49, reports 22 and 23 | Identical text; nothing on 23(d) | — | No report evidence for L2-23(d) |
 

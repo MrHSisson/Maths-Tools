@@ -2,7 +2,7 @@
 
 A readable route through the topic as the three textbook series and the exam papers present it. Every statement points to [catalogues.md](catalogues.md) (§, MD-S = scope reading, MD-F = formula, MD-C = vertical-circle condition, E = error, F = exam family), to an exam entry (C-n, L1-n, L2-n), to a textbook page (`C4 p`, `C7 p`, `H p`, `O p`), or is marked (J) as my judgement.
 
-**Status.** Built by Claude on 22 Dec 2026, overview first; self-checked, audited by Sonnet agents (full) and Opus agents (focused); **not independently approved.** It consolidates what the books and papers contain; it is not a design for any tool.
+**Status.** Built by Claude on 22 Dec 2026, overview first; self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); **not independently approved.** It consolidates what the books and papers contain; it is not a design for any tool.
 
 **Sources consolidated.** Cambridge chapters 4 and 7, Hodder chapters 7 and 12, Oxford chapters 9 and 24 (496 textbook rows in [cases.md](cases.md)); 90 exam entries, 243 part rows, 714 marks: 28 current (148 marks), 32 Legacy 1 (268 marks), 30 Legacy 2 (298 marks), with their schemes and examiner reports. Twelve of the Legacy 1 entries are also printed in Cambridge's mixed practice with AQA years 2006–2012 (catalogues §6.1).
 
@@ -53,7 +53,7 @@ The order below fits all three series (J); the books' own orders are in catalogu
 ### Stage 6. Vertical circles: the speed (A level)
 - The speed changes, so **use energy**, not constant-acceleration formulae: v² = u² − 2gr(1 − cos θ) with θ from the downward vertical and only the weight doing work (MD-F12; C7 p3, H p294).
 - The height change is r(1 − cos θ) from the lowest point, but r cos θ₁ − r cos θ₂ between two general positions, and it changes sign with where θ is measured from (C-23(a), L1-2(a), L2-7(a) report the errors).
-- Exam: constant-acceleration working earns nothing (reports L2-10(b)(i), L2-14(b)(i), L2-16(b)(i); scheme C-23(a)) and is called wrong or invalid elsewhere (C-12(a), L1-6(a), L1-32(a)), although one scheme (L2-14(a)) accepted it for a ball released level with the pivot (catalogues §10).
+- Exam: constant-acceleration working earns nothing (reports L2-10(b)(i), L2-14(b)(i), L2-16(b)(i); schemes C-23(a), L1-6(a)) and is called wrong or invalid elsewhere (C-12(a), L1-32(a)), although one scheme (L2-14(a)) accepted it for a ball released level with the pivot (catalogues §10).
 
 ### Stage 7. Vertical circles: the radial equation
 - At the point asked, F = ma towards the centre: T − mg cos θ = mv²/r (θ from the downward vertical), T + mg cos θ = mv²/r (from the upward vertical), and so on for reactions (MD-F13). There is also a tangential acceleration, which the radial equation does not contain (C7 p6, O p764).
@@ -73,11 +73,11 @@ State which object and which surface (catalogues §5):
 (u = speed at the lowest point; only weight and the constraint force act.) A string from the bottom oscillates if u² ≤ 2gr, goes slack if 2gr < u² < 5gr and completes if u² ≥ 5gr (J, MD-C3). After it goes slack or leaves, the particle is a projectile (C7 p16), although no exam entry follows it (MD-C6).
 
 - Exam: F10 (6 entries, conditions to go round) and F11 (10 entries, slack or leaving).
-- Books differ on whether equality is allowed at the threshold (MD-C1, MD-C2). The schemes differ too: strict for the string on a peg (L2-14(b)(iii)) and the wire (L1-13(a)); equality for L1-26(a) and L2-26(b) (tracks). Follow the sign the question prints. For the wire, L1-13(a) accepts v > 0 stated, or a comparison of bottom KE with top PE that deduces the inequality. "Just reaches the top" means v = 0, u² = 4gr (H p297; L2-5(a) is the exam version), while going round completely needs v > 0. Derive these results in a "show that" (catalogues §10).
+- Books differ on whether equality is allowed at the threshold (MD-C1, MD-C2). The schemes differ too: strict for the string on a peg (L2-14(b)(iii)) and the wire (L1-13(a)); equality for L1-26(a) (a string) and L2-26(b) (a track). Follow the sign the question prints. For the wire, L1-13(a) accepts v > 0 stated, or a comparison of bottom KE with top PE that deduces the inequality. "Just reaches the top" means v = 0, u² = 4gr (H p297; L2-5(a) is the exam version), while going round completely needs v > 0. Derive these results in a "show that" (catalogues §10).
 - Reports: kinetic energy taken as zero at the top, the need to stay taut ignored (L1-26(a)); forces at the slack point not considered (C-9(a): the report says a single issue dominated attempts).
 
 ### Stage 9. Beyond the named content (books)
-Banked tracks (extension, H p167), gravitation-law orbits, constant angular acceleration (H pp290–293; L2-17 is the one exam entry that uses it), rods linking two bodies, and vertical circles after a collision appear in the books (catalogues §6, MD-S3, S4, S6).
+Banked tracks (extension, H p167), gravitation-law orbits, constant angular acceleration (H pp290–293; L2-17 is the one exam entry that uses it), rods linking two bodies, and vertical circles started by an impulse, or joined to a projectile, a peg or a second particle, appear in the books (catalogues §6, MD-S3, S4, S6).
 
 ## 3. How to choose a method from what is given (J)
 
@@ -135,7 +135,7 @@ The reports' points, grouped in catalogues §9 (E1–E14); no proportions except
 ## 6. Boundaries with other topics
 
 - **MC (work, energy, power).** Energy conservation is used in every energy-from-height step; Hooke's law (MC4) appears in C-13, C-17, C-24, L1-17 and L2-13; elastic energy (MC6) only in L2-13(e). 17 MD entries are also recorded in the MC folder (catalogues §7); count each only once within a topic.
-- **MB (momentum and collisions).** C-9 starts from an impulse; some textbook problems (T14) join a collision to a vertical circle.
+- **MB (momentum and collisions).** C-9 starts from an impulse, and so do some textbook questions (C7 7A-6, O24 24.3B-13); no supplied book page joins a collision to a vertical circle.
 - **Mechanics basics.** Friction and F ≤ μR, resolving, projectiles (L2-12 continues into free flight) and, for L2-16, motion on a rough horizontal section.
 - **Not MD here:** banked tracks, gravitation laws and orbits beyond v = rω, and tangential or angular acceleration, constant or variable (L2-17(b) is the one entry that asks it) (MD-S3, S4, S6).
 

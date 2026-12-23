@@ -423,7 +423,7 @@ Books in these tables: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Hodder ch
 | C7 7A-3a, b, c | C7 p12 | bead, radius a, u² = ga; 2ga/3; 4ga | full circle? else greatest height | no, a/2; no, a/3; reaches only zero speed at the top (2a), so no complete circle | — | borderline case in c |
 | C7 7A-4b | C7 p13 | same | tension at lowest point | 14.7 N | — | T − mg = mv²/r |
 | C7 7A-6a, b, c | C7 p13 | 400 g, 30 cm string, impulse gives u² = 2g, g, 0.5g | describe the motion from the tension | a: complete circles (T at top 6.53 N); b: slack at cos θ = −4/9 (116° from down), then projectile; c: swings ±80.4° | — | classify three regimes (needs numbers: 2gr, 5gr) |
-| C7 7A-7 | C7 p13 | 1.2 kg on light rod 1.5 m | least u (in g) for a full circle | √(6g) | rod | u² = 4gr |
+| C7 7A-7 | C7 p13 | 1.2 kg on light rod 1.5 m | least u (in g) for a full circle | √(6g) | rod | u² = 4gr, a limiting value: strictly u > √(6g) |
 | C7 7A-8 | C7 p13 | string circles; bottom speed twice the top speed | top tension in m, g | mg/3 | string | ratio condition |
 | C7 7A-9b | C7 p13 | projected down from horizontal at √(2g) | T at angle θ to the horizontal | g(1 + 3 sin θ)/2 | — | angle measured from the horizontal |
 | C7 7A-9c | C7 p13 | string breaks at T = g N | angle at breaking | sin θ = 1/3, 19.5° below horizontal | — | breaking-tension condition |
@@ -524,7 +524,7 @@ Books in these tables: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Hodder ch
 | O24 As-13 [5] | O p776 | 0.01 kg from top of sphere r 0.5 | angle AOB | 48.2° | — | |
 | O24 As-18 [6] | O p777 | projected at top of sphere, leaves at 30° | v | √(ga(3√3/2 − 2)) = 0.773√(ga) | — | reverse |
 
-## T14. Vertical circle joined to other content (collisions, projectiles, elastic strings)
+## T14. Vertical circle joined to other content (projectiles, pegs, impulses, connected particles)
 
 | Item | Where | Given | Asked | Answer | Conditions | What differs |
 |---|---|---|---|---|---|---|

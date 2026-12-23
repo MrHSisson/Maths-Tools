@@ -1,6 +1,6 @@
 # MD Circular motion: entry page (rerun)
 
-Status: **self-checked, audited by Sonnet agents (full) and Opus agents (focused); not independently approved.** Built overview first on 22 Dec 2026. No claim is made that any generator or tool can be built from this without further work, and nothing here designs a tool.
+Status: **self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved.** Built overview first on 22 Dec 2026. No claim is made that any generator or tool can be built from this without further work, and nothing here designs a tool.
 
 What this topic folder holds:
 

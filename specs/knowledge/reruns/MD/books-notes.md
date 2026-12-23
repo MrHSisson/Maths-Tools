@@ -109,6 +109,7 @@ Needs chapter 1 energy, chapter 4 v = rω and v²/r, projectiles and resolving o
 | C7-9 | Ex 7B Q1a(ii), p19 | speed on the surface at 22° with u = 5, r = 1.3 | u² = 25 > gr = 12.7, the particle leaves at the top | impossible case |
 | C7-10 | Mixed Q1, p24 | a "particle" of 750 kg on a rope | about 750 g (J) | unrealistic data |
 | C7-11 | WIO7.2 stem, p18 | "normal reaction force on the sphere on the particle" | of the sphere on the particle | wording |
+| C7-12 | Ex 7B Q11, p22–23 | O_AB, O_BC, A, B and C all lie on a vertical line | only O_AB, B and O_BC (see the figure) | stem contradicts the figure |
 
 ## Hodder chapter 7 "Circular motion 1"
 
@@ -285,8 +286,8 @@ Needs ch 9, conservation of energy, projectiles (assessment and Ex 24.3B), frict
 | # | Matter | Cambridge | Hodder | Oxford |
 |---|---|---|---|---|
 | 1 | Banked tracks | one A-level mixed question (C4 MP4-13, p25) | taught, labelled "extension, beyond the specification" (H p167) | taught and examined with no level label (O p757–759, p775–776) |
-| 2 | Tangential acceleration | mentioned, "not included" (C7 p6) | taught, with constant angular acceleration equations (H p290–293) | said not needed (O p764), yet one question needs it (O p777) |
-| 3 | Condition to go right round | strict: T > 0 (string), speed > 0 (rod) (C7 p9, p11) | ω² ≥ g/r stated for staying on the circle (H p299, H12-2) | ≥ at the threshold (O p767) |
+| 2 | Tangential acceleration | mentioned, "not included" (C7 p6) | taught, with constant angular acceleration equations (H p290–293); Cambridge also refers to a proof of the angular equations in pages not supplied (C4 p9) | said not needed (O p764), yet one question needs it (O p777) |
+| 3 | Condition to go right round | strict: T > 0 (string), speed > 0 (rod) (C7 p9, p11) in the key points and examples; exercise questions still ask for a least u at the boundary (C7 p13 Q7, p28 Q16) | ω² ≥ g/r stated for staying on the circle (H p299, H12-2) | ≥ at the threshold (O p767) |
 | 4 | Level of μ friction | marked A level (badge on the p11 box; Ex 4B Q6–9; Mixed Q5, p23); the reprinted past question Mixed Q18 (p26) is unbadged | used with no level label (H p161) | stated to be an A level topic (O p267) |
 | 5 | Vector treatment | A level only (C4 p7) | components only, derivation in an appendix not supplied (H p159) | ch 24 section and exercises (O p754–756) |
 | 6 | Acceleration notation | vω, rω², v²/r | rω², v²/r, rθ̇² and rθ̈ | rω², v²/r |
