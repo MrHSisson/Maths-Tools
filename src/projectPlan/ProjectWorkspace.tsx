@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { PAGE_BG } from "../shared/colors";
-import { clearPlanParam, onOpenProjectPlan, planRequestedByUrl } from "./openPlan";
+import { clearPlanParam, planRequestedByUrl } from "./openPlan";
 import PlanLogin from "./PlanLogin";
 import PlanLauncher from "./PlanLauncher";
 import { useLayoutMode } from "../shared/layoutMode";
@@ -63,7 +63,7 @@ export default function ProjectWorkspace({ enabled, children }: { enabled: boole
     setOpen(next);
   }, [docked]);
 
-  // opened from a menu item, a `?plan` link (kept until Developing tools is unlocked, so the link also works from a locked device), or Alt+P
+  // opened from a `?plan` link (kept until Developing tools is unlocked, so the link also works from a locked device), or Alt+P
   const wantsPlan = useRef(planRequestedByUrl());
   const openRef = useRef(open);
   openRef.current = open;
@@ -83,12 +83,11 @@ export default function ProjectWorkspace({ enabled, children }: { enabled: boole
   useEffect(() => {
     if (!enabled) return;
     if (wantsPlan.current) { wantsPlan.current = false; clearPlanParam(); changeOpen(true); }
-    const stopListening = onOpenProjectPlan(() => changeOpen(true));
     const shortcut = (event: KeyboardEvent) => {
       if (event.altKey && !event.ctrlKey && !event.metaKey && event.code === "KeyP") { event.preventDefault(); changeOpen(!openRef.current); }
     };
     document.addEventListener("keydown", shortcut);
-    return () => { stopListening(); document.removeEventListener("keydown", shortcut); };
+    return () => document.removeEventListener("keydown", shortcut);
   }, [enabled, changeOpen]);
 
   return <>

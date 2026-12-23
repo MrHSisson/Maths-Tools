@@ -1,11 +1,5 @@
-// How the rest of the site asks for the project dashboard: a menu item calls openProjectPlan(); ProjectWorkspace (which owns the panel) listens. Only a phone has a floating button (PlanLauncher); there it opens as a pop-up.
-const EVENT = "mt-open-project-plan";
-
-export const openProjectPlan = () => window.dispatchEvent(new Event(EVENT));
-export const onOpenProjectPlan = (handler: () => void) => {
-  window.addEventListener(EVENT, handler);
-  return () => window.removeEventListener(EVENT, handler);
-};
+// How the project dashboard is asked for without a menu item: the keyboard (Ctrl+I, Alt+P), the phone's floating button (PlanLauncher, where it opens as a
+// pop-up) or a `?plan` link. There is no burger-menu entry.
 
 /** `?plan` on any address opens the plan (a link to keep on a phone's home screen). */
 const PLAN_PARAM = "plan";
