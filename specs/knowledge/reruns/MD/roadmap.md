@@ -54,13 +54,13 @@ The order below fits all three series (J); the books' own orders are in catalogu
 - The acceleration along the circle is not constant, so **use energy**, not constant-acceleration formulae: v² = u² − 2gr(1 − cos θ) with θ from the downward vertical and only the weight doing work (MD-F12; C7 p3, H p294).
 - The height change is r(1 − cos θ) from the lowest point, but r cos θ₁ − r cos θ₂ between two general positions, and it changes sign with where θ is measured from (C-23(a), L1-2(a), L2-7(a) report the errors).
 - Exam: a speed on the curve from a constant-acceleration formula: 5 of 44 refuse the mark [P01] (C-23(a), L1-6(a), L2-10(b)(i), L2-14(b)(i), L2-16(b)(i)), 1 of 44 gives it [P01] (L2-14(a), a ball released level with the pivot), 38 of 44 don't say [P01]; two of those silent parts have a report calling the method incorrect or not valid (C-12(a), L1-32(a)). On a straight section or in free flight, 3 of 3 give it [P02].
-- A height error costs marks but not always all of them: 3 of 44 print some credit for a wrong height [P04]; 1 of 44 needs the height shown correctly for its last mark [P04]. Leaving out one of two kinetic energy terms: 15 of 29 refuse the method mark [P05], 2 of 29 give an early mark [P05], 12 of 29 don't say [P05].
+- A height error costs marks but not always all of them: 12 of 44 print some credit for a wrong height [P04], usually the energy method mark or a mark for one correct term; 1 of 44 needs the height shown correctly for its last mark [P04]; 31 of 44 don't say [P04]. Leaving out one of two kinetic energy terms: 14 of 29 refuse the method mark [P05], 4 of 29 give at least one mark [P05], 11 of 29 don't say [P05]. One of the four is L1-13(a), whose alternative compares kinetic energy at the bottom with potential energy at the top and earns full marks if the inequality is correctly deduced.
 
 ### Stage 7. Vertical circles: the radial equation
 - At the point asked, F = ma towards the centre: T − mg cos θ = mv²/r (θ from the downward vertical), T + mg cos θ = mv²/r (from the upward vertical), and so on for reactions (MD-F13). There is also a tangential acceleration, which the radial equation does not contain (C7 p6, O p764).
 - The speed can also be given, or follow a constant angular speed (L2-20).
 - Exam: F9 (20 entries), the largest family: speed then tension or reaction, or a ratio of speeds or tensions between top and bottom.
-- Marks: a wrong sign with all terms present still earns the method mark in 10 of 38 [P06] (all legacy) and 28 of 38 don't say [P06]; leaving out the weight or the acceleration loses the method mark in 12 of 29 [P07], 1 of 29 still gives it [P07], 16 of 29 don't say [P07]. Reaction of a ring or wire: 7 of 7 credit an answer with no direction stated [P11].
+- Marks: a wrong sign with all terms present still earns the method mark in 12 of 38 [P06] (all legacy) and 26 of 38 don't say [P06]; leaving out the weight or the acceleration loses the method mark in 12 of 29 [P07], 1 of 29 still gives it [P07], 16 of 29 don't say [P07]. Reaction of a ring or wire: 7 of 7 credit an answer with no direction stated [P11].
 - Reports: leaving out the acceleration or a force, wrong sign of the weight component, vertical resolution at instantaneous rest where the acceleration is tangential (L1-16(b)).
 
 ### Stage 8. Staying on, completing, slack and leaving
@@ -89,7 +89,7 @@ Banked tracks (extension, H p167), gravitation-law orbits, constant angular acce
 | horizontal circle, one horizontal force | that force = mv²/r or mrω² |
 | "about to slip" or "greatest speed without skidding" | friction at its maximum: given force, or μR at A level |
 | string at an angle, angle or tension given | vertical balance, then horizontal to the centre; radius from the triangle |
-| string at an angle, ω or v given, angle wanted | write both equations; if l is known sin θ cancels, so find T first; if r is known divide them: tan θ = rω²/g = v²/(rg) |
+| string at an angle, ω or v given, angle wanted | write both equations; if r is known divide them: tan θ = rω²/g = v²/(rg); if l and ω are known sin θ cancels, so find T first; if l and v are known it does not cancel: sin²θ/cos θ = v²/(gl), a quadratic in cos θ |
 | string at an angle, particle also on a smooth table | N + T cos θ = mg; about to lift when N = 0 (H p163) |
 | string breaks at a given tension | T = T_max in the radial equation for the limit; keep the inequality T ≤ T_max (L2-15(c)(i); O p264); once broken, the particle leaves along the tangent (H p299) |
 | two strings | vertical with both, horizontal with both; check each is taut |

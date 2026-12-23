@@ -121,13 +121,14 @@ Could arise in 36 parts.
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
 | Gives the mark | 8 of 36 | 0 | 8 | L1-6(b)(i), L1-6(b)(ii), L2-1(b), L2-3(b), L2-10(b)(ii), L2-14(a), L2-14(b)(ii), L2-16(b)(iii) |
-| Refuses the mark | 3 of 36 | 0 | 3 | L1-13(b)(i), L2-1(a), L2-3(a) |
-| Scheme doesn't say | 25 of 36 | 1 | 24 | C-24, L1-4(b), L1-11(a), L1-15(b), L1-23(a), L1-23(b), L1-24(a), L1-24(b), L1-26(b), L1-27(b), L1-28(b), L1-29(b), L2-3(c), L2-5(a), L2-5(b), L2-7(b), L2-16(a), L2-19(b), L2-21(b)(i), L2-21(b)(ii), L2-22(c), L2-23(c), L2-28(b)(i), L2-28(b)(ii), L2-30(b) |
+| Refuses the mark | 4 of 36 | 0 | 4 | L1-13(b)(i), L1-29(b), L2-1(a), L2-3(a) |
+| Scheme doesn't say | 24 of 36 | 1 | 23 | C-24, L1-4(b), L1-11(a), L1-15(b), L1-23(a), L1-23(b), L1-24(a), L1-24(b), L1-26(b), L1-27(b), L1-28(b), L2-3(c), L2-5(a), L2-5(b), L2-7(b), L2-16(a), L2-19(b), L2-21(b)(i), L2-21(b)(ii), L2-22(c), L2-23(c), L2-28(b)(i), L2-28(b)(ii), L2-30(b) |
 
 - L1-6(b)(i) (p. L1m 6-7): √(9ag)
 - L1-6(b)(ii) (p. L1m 7): 1.34 : 1 or 1 : 0.745
 - L1-13(b)(i) (p. L1m 16): last mark needs a simplified form
 - L1-28(b) (p. L1m 31, 43): the report says many could not give a suitably simplified expression
+- L1-29(b) (p. L1m 34, 43): (1 − 1/12)mg earns three of the four marks
 - L2-1(a) (p. L2m 2): last mark needs a simplified form
 - L2-3(a) (p. L2m 4): last mark needs a simplified form
 - L2-7(b) (p. L2m 9, 46): must be rearranged to N = …
@@ -136,6 +137,31 @@ Could arise in 36 parts.
 - L2-14(b)(ii) (p. L2m 22): equivalent forms
 - L2-22(c) (p. L2m 34, 49): the report notes a few left cos 30° unevaluated
 - L2-23(c) (p. L2m 35, 49): the report notes a few left cos 30° unevaluated
+
+**[P50] Gives a decimal without π where the question asks for the answer in terms of π**
+
+Could arise in 2 parts.
+
+| | Count | Current | Legacy | Question parts |
+|---|---:|---:|---:|---|
+| Gives the mark | 0 of 2 | 0 | 0 | none |
+| Refuses the mark | 1 of 2 | 0 | 1 | L2-8(a) |
+| Scheme doesn't say | 1 of 2 | 0 | 1 | L1-28(b) |
+
+- L2-8(a) (p. L2m 10): 1.3π is accepted, but π must be left in
+- L1-28(b) (p. L1m 31): 0.356π² is accepted, which still has π
+
+**[P51] Leaves the final angle as an inverse sine, cosine or tangent**
+
+Could arise in 14 parts.
+
+| | Count | Current | Legacy | Question parts |
+|---|---:|---:|---:|---|
+| Gives the mark | 0 of 14 | 0 | 0 | none |
+| Refuses the mark | 1 of 14 | 0 | 1 | L1-21(b) |
+| Scheme doesn't say | 13 of 14 | 3 | 10 | C-16(c), C-17(b), C-28(b), L1-1(a), L1-13(b)(ii), L1-14(b), L1-28(c)(iii), L1-30(b), L1-32(b), L2-7(c), L2-8(c)(ii), L2-15(c)(ii), L2-29(b) |
+
+- L1-21(b) (p. L1m 25): special case, 3 of 4 for the inverse sine of 1/3
 
 ### Energy and speed on a vertical circle
 
@@ -182,17 +208,25 @@ Could arise in 44 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark | 3 of 44 | 0 | 3 | L1-2(a), L2-5(a), L2-5(b) |
+| Gives the mark | 12 of 44 | 0 | 12 | L1-2(a), L1-9(a), L1-15(a), L1-16(a), L2-5(a), L2-5(b), L2-7(a), L2-10(b)(i), L2-12(a)(i), L2-14(b)(i), L2-16(b)(i), L2-19(b) |
 | Refuses the mark | 1 of 44 | 1 | 0 | C-28(a) |
-| Scheme doesn't say | 40 of 44 | 5 | 35 | C-9(a), C-12(a), C-12(c), C-16(c), C-23(a), L1-4(a), L1-4(b), L1-6(a), L1-9(a), L1-11(a), L1-13(a), L1-13(b)(i), L1-15(a), L1-16(a), L1-19(a), L1-21(a), L1-23(a), L1-24(a), L1-26(a), L1-26(b), L1-27(a), L1-29(a), L1-32(a), L2-1(a), L2-3(a), L2-7(a), L2-10(b)(i), L2-12(a)(i), L2-14(a), L2-14(b)(i), L2-16(b)(i), L2-19(b), L2-19(c), L2-21(a), L2-21(b)(ii), L2-24(a), L2-26(a), L2-28(a), L2-28(b)(ii), L2-30(b) |
+| Scheme doesn't say | 31 of 44 | 5 | 26 | C-9(a), C-12(a), C-12(c), C-16(c), C-23(a), L1-4(a), L1-4(b), L1-6(a), L1-11(a), L1-13(a), L1-13(b)(i), L1-19(a), L1-21(a), L1-23(a), L1-24(a), L1-26(a), L1-26(b), L1-27(a), L1-29(a), L1-32(a), L2-1(a), L2-3(a), L2-14(a), L2-19(c), L2-21(a), L2-21(b)(ii), L2-24(a), L2-26(a), L2-28(a), L2-28(b)(ii), L2-30(b) |
 
 - C-12(a) (p. Cm 6, 21-22): the report names the error
 - C-23(a) (p. Cm 15, 23): the report calls it the main error
 - C-28(a) (p. Cm 19): last mark: needs the change in height shown clearly and correctly
 - L1-2(a) (p. L1m 3): a method mark for 1.2(1 − cos 25°) with sine in place of cosine; not the accuracy marks
-- L1-9(a) (p. L1m 10, 39): height has its own method and accuracy marks
+- L1-9(a) (p. L1m 10, 39): the energy method mark comes before the height, which has its own method and accuracy marks
+- L1-15(a) (p. L1m 18, 40): the energy method mark is for ½mu² = ½mv² − mgh; finding the height has its own marks
+- L1-16(a) (p. L1m 19, 40): method mark for ½mv² = mgh
 - L2-5(a) (p. L2m 6): the last mark follows through a slip such as h = 2a
 - L2-5(b) (p. L2m 6-7): one accuracy mark follows through errors in height
+- L2-7(a) (p. L2m 9, 46): one mark for any one term considered, and the method mark for an equation with kinetic and potential energy; the report names the error
+- L2-10(b)(i) (p. L2m 13, 46): method mark for one correct term
+- L2-12(a)(i) (p. L2m 16, 47): first mark for a correct kinetic or potential energy term; the report names the error
+- L2-14(b)(i) (p. L2m 21, 47): first mark for a correct kinetic or potential energy term
+- L2-16(b)(i) (p. L2m 25, 47-48): method mark for the attempt and an accuracy mark for one correct term
+- L2-19(b) (p. L2m 29, 48): first mark for any kinetic or potential energy term seen
 
 **[P05] Leaves out one of the two kinetic energy terms when both speeds are non-zero**
 
@@ -200,14 +234,15 @@ Could arise in 29 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark | 2 of 29 | 0 | 2 | L2-10(b)(i), L2-19(b) |
-| Refuses the mark | 15 of 29 | 1 | 14 | C-9(a), L1-2(a), L1-4(a), L1-6(a), L1-11(a), L1-13(a), L1-13(b)(i), L1-15(a), L1-19(a), L1-21(a), L1-23(a), L1-24(a), L1-26(a), L1-32(a), L2-5(b) |
-| Scheme doesn't say | 12 of 29 | 0 | 12 | L1-4(b), L1-26(b), L1-29(a), L2-1(a), L2-3(a), L2-16(b)(i), L2-21(a), L2-21(b)(ii), L2-26(a), L2-28(a), L2-28(b)(ii), L2-30(b) |
+| Gives the mark | 4 of 29 | 0 | 4 | L1-13(a), L2-10(b)(i), L2-16(b)(i), L2-19(b) |
+| Refuses the mark | 14 of 29 | 1 | 13 | C-9(a), L1-2(a), L1-4(a), L1-6(a), L1-11(a), L1-13(b)(i), L1-15(a), L1-19(a), L1-21(a), L1-23(a), L1-24(a), L1-26(a), L1-32(a), L2-5(b) |
+| Scheme doesn't say | 11 of 29 | 0 | 11 | L1-4(b), L1-26(b), L1-29(a), L2-1(a), L2-3(a), L2-21(a), L2-21(b)(ii), L2-26(a), L2-28(a), L2-28(b)(ii), L2-30(b) |
 
-- L1-13(a) (p. L1m 15): the alternative method compares kinetic energy at the bottom with potential energy at the top
+- L1-13(a) (p. L1m 15): only by the alternative method: kinetic energy at the bottom compared with potential energy at the top earns full marks if the inequality is correctly deduced; the main method mark needs both kinetic energies
 - L2-1(a) (p. L2m 2, 45): method mark is for a three or four term equation; the report names the error
 - L2-3(a) (p. L2m 4, 45): method mark is for a three or four term equation; the report names the error
 - L2-10(b)(i) (p. L2m 13): method mark for one correct term
+- L2-16(b)(i) (p. L2m 25, 47-48): method mark for the attempt and an accuracy mark for one correct term
 - L2-19(b) (p. L2m 29): first mark only: any kinetic or potential energy term seen
 
 ### Force diagrams
@@ -359,13 +394,13 @@ Could arise in 10 parts.
 
 **[P31] Names air resistance as ignored, or as the refinement**
 
-Could arise in 12 parts.
+Could arise in 13 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark | 12 of 12 | 6 | 6 | C-5(c), C-9(b), C-12(d), C-13(d), C-21(c), C-23(c), L1-26(c), L2-8(d), L2-9(c), L2-12(c), L2-14(c), L2-19(d) |
-| Refuses the mark | 0 of 12 | 0 | 0 | none |
-| Scheme doesn't say | 0 of 12 | 0 | 0 | none |
+| Gives the mark | 12 of 13 | 6 | 6 | C-5(c), C-9(b), C-12(d), C-13(d), C-21(c), C-23(c), L1-26(c), L2-8(d), L2-9(c), L2-12(c), L2-14(c), L2-19(d) |
+| Refuses the mark | 1 of 13 | 0 | 1 | L2-6(b) |
+| Scheme doesn't say | 0 of 13 | 0 | 0 | none |
 
 - C-9(b) (p. Cm 5): first mark; the inequality earns the second
 - C-12(d) (p. Cm 7): explained as lowering the speed and the tension
@@ -373,6 +408,7 @@ Could arise in 12 parts.
 - C-23(c) (p. Cm 15): as the reason
 - L2-12(c) (p. L2m 18): with its effect
 - L2-19(d) (p. L2m 48): named as a suggested improvement
+- L2-6(b) (p. L2 3; L2m 8): the question says "without referring to air resistance"
 
 **[P32] Names the string as light or inextensible**
 
@@ -465,22 +501,23 @@ Could arise in 38 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark | 10 of 38 | 0 | 10 | L1-2(b), L1-6(b)(i), L1-9(b), L1-13(b)(i), L1-15(b), L1-19(b), L1-24(b), L1-29(b), L2-12(a)(ii), L2-14(b)(ii) |
+| Gives the mark | 12 of 38 | 0 | 12 | L1-2(b), L1-6(b)(i), L1-9(b), L1-13(b)(i), L1-15(b), L1-19(b), L1-23(b), L1-24(b), L1-29(b), L2-12(a)(ii), L2-14(b)(ii), L2-16(b)(iii) |
 | Refuses the mark | 0 of 38 | 0 | 0 | none |
-| Scheme doesn't say | 28 of 38 | 5 | 23 | C-9(a), C-12(c), C-16(c), C-23(b), C-28(b), L1-4(b), L1-11(b), L1-21(a), L1-23(b), L1-26(a), L1-27(b), L1-32(b), L2-1(b), L2-3(b), L2-3(c), L2-5(b), L2-7(b), L2-10(b)(ii), L2-16(b)(iii), L2-19(a), L2-20(c), L2-21(b)(i), L2-21(b)(ii), L2-24(b), L2-26(a), L2-28(b)(i), L2-28(b)(ii), L2-30(a) |
+| Scheme doesn't say | 26 of 38 | 5 | 21 | C-9(a), C-12(c), C-16(c), C-23(b), C-28(b), L1-4(b), L1-11(b), L1-21(a), L1-26(a), L1-27(b), L1-32(b), L2-1(b), L2-3(b), L2-3(c), L2-5(b), L2-7(b), L2-10(b)(ii), L2-19(a), L2-20(c), L2-21(b)(i), L2-21(b)(ii), L2-24(b), L2-26(a), L2-28(b)(i), L2-28(b)(ii), L2-30(a) |
 
 - L1-2(b) (p. L1m 4): method mark; the accuracy mark needs correct signs
 - L1-6(b)(i) (p. L1m 6-7): method mark; the accuracy mark needs correct signs
 - L1-9(b) (p. L1m 10): method mark; the accuracy mark needs correct signs
 - L1-13(b)(i) (p. L1m 16): method mark; the accuracy mark needs correct signs
-- L1-15(b) (p. L1m 18): method mark; the accuracy mark needs correct signs
+- L1-15(b) (p. L1m 18): method mark; the accuracy mark accepts the reaction with either sign
 - L1-19(b) (p. L1m 23): method mark; the accuracy mark needs correct signs
-- L1-23(b) (p. L1m 27, 42): method mark for three terms, two correct
+- L1-23(b) (p. L1m 27, 42): method mark is for three terms, two correct
 - L1-24(b) (p. L1m 28): method mark; the accuracy mark needs correct signs
 - L1-29(b) (p. L1m 34): method mark; the accuracy mark needs correct signs
 - L2-7(b) (p. L2m 9, 46): the report names a wrong direction and a sum for a difference
 - L2-12(a)(ii) (p. L2m 17): first mark accepts either sign of the resultant
 - L2-14(b)(ii) (p. L2m 22): method mark for any attempt at mv²/r, whatever the force
+- L2-16(b)(iii) (p. L2m 26, 47-48): an error in the resultant force loses its own mark, then is followed through
 - L2-28(b)(i) (p. L2m 40, 49): the report names direction errors
 
 **[P07] Leaves the weight or the acceleration out of the radial equation when neither is zero**
@@ -569,13 +606,27 @@ Could arise in 7 parts.
 
 **[P12] Gives the answer with the opposite sign**
 
-Could arise in 7 parts.
+Could arise in 8 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark | 4 of 7 | 0 | 4 | L1-13(b)(i), L1-29(b), L2-16(d), L2-20(a) |
-| Refuses the mark | 0 of 7 | 0 | 0 | none |
-| Scheme doesn't say | 3 of 7 | 0 | 3 | L1-4(b), L2-21(b)(i), L2-28(b)(i) |
+| Gives the mark | 4 of 8 | 0 | 4 | L1-13(b)(i), L1-29(b), L2-16(d), L2-20(a) |
+| Refuses the mark | 1 of 8 | 0 | 1 | L1-7(d) |
+| Scheme doesn't say | 3 of 8 | 0 | 3 | L1-4(b), L2-21(b)(i), L2-28(b)(i) |
+
+- L1-7(d) (p. L1m 8): k = 9 for −9 earns one of the two marks
+
+**[P53] Shows that contact is lost by finding a negative reaction at one position, instead of solving for zero reaction**
+
+Could arise in 1 part.
+
+| | Count | Current | Legacy | Question parts |
+|---|---:|---:|---:|---|
+| Gives the mark | 1 of 1 | 0 | 1 | L2-10(b)(iii) |
+| Refuses the mark | 0 of 1 | 0 | 0 | none |
+| Scheme doesn't say | 0 of 1 | 0 | 0 | none |
+
+- L2-10(b)(iii) (p. L2m 15, 46): the reaction at the end of the bridge is negative, with the interpretation
 
 ### Resolving and strings at an angle
 
@@ -585,9 +636,9 @@ Could arise in 65 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark | 13 of 65 | 1 | 12 | C-24, L1-1(a), L1-1(b), L1-2(b), L1-12(a), L1-12(b), L1-13(b)(i), L1-14(b), L1-16(b), L1-20(b), L1-21(a), L1-30(c), L2-21(b)(ii) |
+| Gives the mark | 17 of 65 | 1 | 16 | C-24, L1-1(a), L1-1(b), L1-2(b), L1-12(a), L1-12(b), L1-13(b)(i), L1-14(b), L1-16(b), L1-18(b), L1-18(c), L1-20(b), L1-21(a), L1-22(c), L1-30(c), L2-16(b)(iii), L2-21(b)(ii) |
 | Refuses the mark | 0 of 65 | 0 | 0 | none |
-| Scheme doesn't say | 52 of 65 | 10 | 42 | C-3(a), C-3(b), C-9(a), C-12(c), C-16(c), C-17(a), C-17(c), C-27(a), C-27(b), C-28(b), L1-4(b), L1-15(b), L1-18(b), L1-18(c), L1-19(b), L1-20(a), L1-22(b), L1-22(c), L1-28(c)(iii), L1-30(b), L1-31(a), L1-31(b), L1-32(b), L2-1(b), L2-3(b), L2-4(a), L2-4(b), L2-5(b), L2-7(b), L2-8(c)(ii), L2-10(b)(ii), L2-12(a)(ii), L2-13(b), L2-13(d), L2-15(a), L2-15(b), L2-16(b)(iii), L2-22(b), L2-22(c), L2-23(b), L2-23(c), L2-24(b), L2-25(a)(i), L2-25(a)(ii), L2-26(a), L2-27(b), L2-27(c), L2-28(b)(ii), L2-29(a)(i), L2-29(a)(ii), L2-29(b), L2-30(a) |
+| Scheme doesn't say | 48 of 65 | 10 | 38 | C-3(a), C-3(b), C-9(a), C-12(c), C-16(c), C-17(a), C-17(c), C-27(a), C-27(b), C-28(b), L1-4(b), L1-15(b), L1-19(b), L1-20(a), L1-22(b), L1-28(c)(iii), L1-30(b), L1-31(a), L1-31(b), L1-32(b), L2-1(b), L2-3(b), L2-4(a), L2-4(b), L2-5(b), L2-7(b), L2-8(c)(ii), L2-10(b)(ii), L2-12(a)(ii), L2-13(b), L2-13(d), L2-15(a), L2-15(b), L2-22(b), L2-22(c), L2-23(b), L2-23(c), L2-24(b), L2-25(a)(i), L2-25(a)(ii), L2-26(a), L2-27(b), L2-27(c), L2-28(b)(ii), L2-29(a)(i), L2-29(a)(ii), L2-29(b), L2-30(a) |
 
 - C-24 (p. Cm 16): method mark only
 - L1-1(a) (p. L1m 2): method mark only
@@ -602,7 +653,9 @@ Could arise in 65 parts.
 - L1-18(c) (p. L1m 22, 41): method mark for one term each side, one correct
 - L1-20(b) (p. L1m 24): method mark only
 - L1-21(a) (p. L1m 25): method mark only
+- L1-22(c) (p. L1m 26, 41): method mark for three terms, two correct
 - L1-30(c) (p. L1m 35): method mark only
+- L2-16(b)(iii) (p. L2m 26, 47-48): an error in the resultant force loses its own mark, then is followed through
 - L2-21(b)(ii) (p. L2m 32-33): method mark for a wrong angle, no accuracy mark
 
 **[P14] Uses only one of the two strings' tensions in a two-string equation**
@@ -710,6 +763,23 @@ Could arise in 9 parts.
 
 - C-13(c) (p. Cm 8, 22): x = 0.2 earns the method mark; the radius is needed for the other
 - L1-1(c) (p. L1m 38): ω alone is not credited, since the period is as easy from v
+
+**[P52] Shows the work or answer for one part inside another part**
+
+Could arise in 6 parts.
+
+| | Count | Current | Legacy | Question parts |
+|---|---:|---:|---:|---|
+| Gives the mark | 6 of 6 | 0 | 6 | L1-8(b), L2-8(b)(ii), L2-8(c)(i), L2-11(b), L2-11(c), L2-13(a) |
+| Refuses the mark | 0 of 6 | 0 | 0 | none |
+| Scheme doesn't say | 0 of 6 | 0 | 0 | none |
+
+- L1-8(b) (p. L1m 9): marks for (b) can be awarded in (a)
+- L2-8(b)(ii) (p. L2m 11): may share one diagram with (c)(i)
+- L2-8(c)(i) (p. L2m 11): may share one diagram with (b)(ii)
+- L2-11(b) (p. L2m 47): full marks when the structure of (b) and (c) was ignored
+- L2-11(c) (p. L2m 47): full marks when the structure of (b) and (c) was ignored
+- L2-13(a) (p. L2m 19, 47): two different tensions may be made clear in the later working
 
 ### Show that and proof
 

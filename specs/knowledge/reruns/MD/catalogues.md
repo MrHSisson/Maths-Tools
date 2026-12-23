@@ -258,16 +258,19 @@ Difficulties that are not one of these kinds: L1-3 and L1-5 (worry that the mass
 
 ## 10. Marking evidence, counted
 
-The full tables, with every part, page and condition, are in [counts.md](counts.md) (49 points, from [points.csv](points.csv)). Lines below pick out what a teacher is likely to ask. "Don't say" means neither scheme nor report settles it for that part; it is not a refusal.
+The full tables, with every part, page and condition, are in [counts.md](counts.md) (53 points, from [points.csv](points.csv)). Lines below pick out what a teacher is likely to ask. "Don't say" means neither scheme nor report settles it for that part; it is not a refusal.
 
 **Methods**
 - Speed on a curve from a constant-acceleration formula: 5 of 44 refuse [P01], 1 of 44 gives [P01] (L2-14(a), whose own (b)(i) refuses it), 38 of 44 don't say [P01] (C-12(a) and L1-32(a) have reports calling it incorrect or not valid).
 - The same formula on a straight section or in free flight: 3 of 3 give [P02] (L2-12(b), L2-16(a), L2-16(d)).
 - A potential energy term at each point instead of one height change: 7 of 44 print an allowance [P03]; none refuses.
-- Sine for cosine, or the reverse: 13 of 65 still give the method mark [P13] (1 current, 12 legacy), 52 of 65 don't say [P13].
-- Wrong sign with every term present: 10 of 38 still give a method mark [P06]; 28 of 38 don't say [P06].
+- A wrong height change in an energy equation: 12 of 44 still give some credit [P04], 1 of 44 refuses the last mark [P04] (C-28(a)), 31 of 44 don't say [P04].
+- One of two kinetic energy terms left out: 14 of 29 refuse the method mark [P05], 4 of 29 give at least one mark [P05] (L1-13(a) by its alternative method, L2-10(b)(i), L2-16(b)(i), L2-19(b)), 11 of 29 don't say [P05].
+- Sine for cosine, or the reverse: 17 of 65 still give the method mark [P13] (1 current, 16 legacy), 48 of 65 don't say [P13].
+- Wrong sign with every term present: 12 of 38 still give a method mark [P06]; 26 of 38 don't say [P06].
 - Only one string's tension in a two-string equation: 5 of 8 refuse [P14]; 3 of 8 don't say [P14].
-- Setting T or R to zero at the critical point: 15 of 15 give [P09].
+- Setting T or R to zero at the critical point: 15 of 15 give [P09]. Showing instead that the reaction is negative at the end of the arc: 1 of 1 gives [P53] (L2-10(b)(iii)).
+- Work for one part shown inside another: 6 of 6 give [P52] (L1-8(b), L2-8(b)(ii), L2-8(c)(i), L2-11(b), L2-11(c), L2-13(a)); the other parts were not counted, as their schemes do not raise it.
 
 **Quoting**
 - Starting from a = v²/r, rω², mv²/r or mrω² without proof: 25 of 25 give [P16].
@@ -287,7 +290,7 @@ The full tables, with every part, page and condition, are in [counts.md](counts.
 - A force or acceleration in the wrong direction: 2 of 12 refuse [P28] (L2-9(a), friction towards the centre; C-10(b)(ii)); 10 of 12 don't say [P28]. Missing arrows or labels: 2 of 10 refuse [P29].
 
 **Modelling and explanation**
-- The object is a particle: 8 of 10 credit it [P30]; 2 of 10 don't say [P30]. Air resistance ignored or added: 12 of 12 credit it [P31].
+- The object is a particle: 8 of 10 credit it [P30]; 2 of 10 don't say [P30]. Air resistance ignored or added: 12 of 13 credit it [P31]; 1 of 13 rules it out [P31] (L2-6(b), where the question says not to refer to air resistance).
 - An assumption or decision with no effect or reason: 12 of 18 give full marks [P34]; 6 of 18 do not [P34] (C-21(c), C-23(c), L2-6(b), L2-6(c), L2-12(c), L2-25(b)(ii)). C-21(c), C-23(c), L2-6(b), L2-6(c) and L2-25(b)(ii) ask for the effect or reason; L2-12(c) asks only for a comment.
 - Repeating the question: 1 of 12 refuses [P33] (C-13(d)); 11 of 12 don't say [P33], with the L2-6(b) and L2-9(c) reports naming it as a weakness.
 - Not stating equilibrium when explaining a force: 2 of 3 refuse [P35] (C-21(a), L1-30(a)); 1 of 3 doesn't say [P35].
@@ -298,7 +301,9 @@ The full tables, with every part, page and condition, are in [counts.md](counts.
 - Last figure out through rounding: 12 of 62 accept a stated value [P44]; 6 of 62 refuse full marks [P44] (L1-8(c), L1-16(a), L1-30(b), L1-30(c), L2-15(c)(ii), L2-29(b)); 44 of 62 don't say [P44].
 - g = 9.81 for 9.8: 2 of 46 print an answer for it [P46] (L1-12(a), L1-12(b)); 44 of 46 don't say [P46]. C-17 itself tells students to use 9.81.
 - With g = 10 given, C-12(a) asks for 1 significant figure with no allowance; C-23(a)(b) ask for 1 but condone AWRT 1.2 and 5.6. The questions do not ask for 1 significant figure (current record §9).
-- An algebraic answer left unsimplified: 8 of 36 accept it [P49]; 3 of 36 refuse the last mark [P49] (L1-13(b)(i), L2-1(a), L2-3(a)); 25 of 36 don't say [P49].
+- An algebraic answer left unsimplified: 8 of 36 accept it [P49]; 4 of 36 refuse the last mark [P49] (L1-13(b)(i), L1-29(b), L2-1(a), L2-3(a)); 24 of 36 don't say [P49].
+- A final angle left as an inverse sine, cosine or tangent: 1 of 14 refuses the last mark [P51] (L1-21(b)); 13 of 14 don't say [P51].
+- A decimal without π where the question asks for the answer in terms of π: 1 of 2 refuses [P50] (L2-8(a)); 1 of 2 doesn't say [P50].
 
 ## 11. Printed defects and source conflicts
 
@@ -308,6 +313,8 @@ Full lists: current record §9, legacy record "Printed defects", books-notes def
 |---|---|
 | L2-28(b)(i) | Scheme prints reaction 11/5 mg. Its own line R = −(4/15)mg + mg gives +11/15 mg, after a sign change from mv²/r = mg + R. Rederived with R towards the centre (v² = 4gr/15, mg + R = mv²/r): R = −(11/15)mg, so **11mg/15 upward** |
 | L2-16 | (b)(i) misses a ½; parts add to 15 against [16] |
+| L2-2(b) | Scheme ends with a stray μ ≤ 0.4; its own line gives μ ≥ 4704/11760, so μ ≥ 0.4 as the question prints |
+| L2-9(b)(ii) | Fraction printed upside down (784/392); it should be 392/784 = 0.5 |
 | L2-27(b) | cos θ written √30/20 (should be √300/20) |
 | L2-13(b), L2-29(a)(ii), L2-26(b), L1-10(b)(ii) | Printed code counts do not match the part marks |
 | C-16 | Scheme total printed 6; parts are 9 |

@@ -129,7 +129,7 @@ Two fresh-context Opus agents covered what the focused round (§G) left out, aga
 
 ## I. Counted evidence pass (23 Dec 2026)
 
-Every scheme and report page in the three packs was read again as an image. The result is [parts.csv](parts.csv) (243 parts, 714 marks), [points.csv](points.csv) (49 points, 1119 verdicts) and [counts.md](counts.md), built by `tools/count.py`. The exam records, cases.md and books-notes.md were not changed.
+Every scheme and report page in the three packs was read again as an image. The result is [parts.csv](parts.csv) (243 parts, 714 marks), [points.csv](points.csv) (49 points and 1119 verdicts then; see §J) and [counts.md](counts.md), built by `tools/count.py`. The exam records, cases.md and books-notes.md were not changed.
 
 **Changed.** Marking statements in the roadmap (stages 4 to 8, sections 4 and 5) and catalogues §10 now give counts with a point id. The §10 table of marking expectations is replaced by counted lines. Claims of the form "all three books" in catalogues §6 now name each book and page.
 
@@ -150,3 +150,22 @@ Every scheme and report page in the three packs was read again as an image. The 
 - A route the scheme itself uses is counted as "gives" (for example P09, P16), so those points show practice, not an explicit ruling.
 - The labels for forms, givens, contexts, routes and errors in parts.csv are my grouping (J), self-checked only. Ids, part letters and marks were matched to the exam records by script.
 - "Doesn't say" is common: for units, 76 of 95 parts, and for g = 9.81, 44 of 46.
+
+## J. Independent check of the counted evidence (23 Dec 2026)
+
+Made by a second agent (Claude) against the source pages. Not an approval.
+
+**What was checked.** Every scheme page of the three packs as images (Cm pp2–19, L1m pp2–37, L2m pp2–44), all the examiner reports, and the extracted question text of all three packs. Every "gives" and "refuses" verdict was compared with its page, and the "silent" verdicts were searched for missed rulings. The marking, method and formula statements in the roadmap and catalogues were read against those pages, and the vertical-circle, cone, conical-pendulum and elastic-string conditions were re-derived.
+
+**Blockers found and fixed**
+
+| Was | Now |
+|---|---|
+| Method table: with the string length known, sin θ cancels whether ω or v is given | True for ω only. With l and v given, sin²θ/cos θ = v²/(gl), a quadratic in cos θ |
+| P31: naming air resistance is credited in 12 of 12 | L2-6(b) rules it out in the question: 12 of 13 credit, 1 of 13 refuses |
+| P05: L1-13(a) counted as refusing work with no kinetic energy at the top | Its alternative method credits exactly that comparison, with a correct deduction of the inequality |
+| P04: only 3 of 44 give any credit after a wrong height | 12 of 44 do: nine more schemes award the energy method mark, or a mark for one correct term, before the height is judged |
+
+**Other changes.** P05 also gains L2-16(b)(i). P06 gains L1-23(b) and L2-16(b)(iii); P13 gains L1-18(b), L1-18(c), L1-22(c) and L2-16(b)(iii), all from "one correct", "two correct" or follow-through wording. P49 gains a refusal (L1-29(b)), P12 a refusal (L1-7(d)). New points P50 (decimal where π is asked for), P51 (angle left as an inverse function), P52 (work shown in another part) and P53 (negative reaction as proof of losing contact). Two printed defects added (L2-2(b), L2-9(b)(ii)). There are now 53 points and 1144 verdicts.
+
+**Not checked.** Most report pages (Cm pp20–24, L1m pp40–43, L2m p49) and all question pages were read as extracted text only, so symbols and diagrams lost there were not seen. Textbook claims were compared with the pages for C7 pp9–11 (text), H pp163, 297–299 and O pp267, 767 only; the rest stand on the earlier audits. The style counts in catalogues §6, the family table, the labels in parts.csv and the choice of parts in which each point could arise were read for sense, not recounted.
