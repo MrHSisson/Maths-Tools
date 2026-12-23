@@ -2,9 +2,9 @@
 
 The readable route through the topic. Look things up in [catalogues.md](catalogues.md) (S = formulae, F = exam families, D = cross-cutting demands, T = report error themes, W = book warnings); evidence is in [cases.md](cases.md) and the three exam records.
 
-Status: built overview first; **self-checked, audited by Sonnet agents (full) and Opus agents (focused); not independently approved.** (J) marks judgement.
+Status: built overview first; **self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved.** (J) marks judgement.
 
-**Sources consolidated:** AQA 7367 section 3.3.5 (ME1–ME6); 108 exam entries, 290 part rows, 969 marks (current pack 16 entries, two legacy packs 92); Cambridge chapters 8–9, Hodder chapters 10–11, Oxford chapter 25 (570 case rows from 346 numbered questions, worked examples and activities). Gaps are listed in [coverage.md](coverage.md), the largest being Oxford print pp 800–801.
+**Sources consolidated:** AQA 7367 section 3.3.5 (ME1–ME6); 108 exam entries, 290 part rows, 969 marks (current pack 16 entries, two legacy packs 92); Cambridge chapters 8–9, Hodder chapters 10–11, Oxford chapter 25 (570 case rows from 346 numbered questions, plus 92 worked examples and the activities and discussion points). Gaps are listed in [coverage.md](coverage.md), the largest being Oxford print pp 800–801.
 
 ## 1. Where the topic sits
 
@@ -28,7 +28,7 @@ So toppling, sliding, suspension, the inclined plane, moments and couples are **
 | Item | Current pack | Legacy packs and books |
 |---|---|---|
 | A uniformity assumption to be stated | asked: C-4(b), C-13, C-14(a) | uniformity explained: L1-12(e), 23(d), 40(d) |
-| Ladders and supports | C-13 (ladder on a wall top), C-15 (two supports) | common (F-H) |
+| Ladders and supports | C-9(b) (loaded rod leaning on a smooth wall, foot on a block), C-13 (ladder on a wall top), C-15 (two supports) | common (F-H) |
 | 3D vector moment **r** × **F** | **asked: C-2** | 13 further legacy entries, including 3D couples; Cambridge ch 9 and Oxford p803 teach it, Hodder ch 10 does not |
 | 3D couples and systems of forces | none | L1-6, 14, 22, 25, 37, 42; L2-12, 17, 22, 28 (F-J). Whether a current paper would set them is not settled (J) |
 | Line of action, reducing a system to one force | none (D-LOA) | 11 legacy entries; Cambridge ch 9, Hodder ch 10, Oxford 25.5B |
@@ -68,7 +68,7 @@ The books disagree on the order: Cambridge does centres of mass before further m
 ### 2.4 Vector moments
 
 - **M** = **r** × **F** with **r** from the point moments are taken about to any point on the line of action; resultant Σ**r** × **F** (S11).
-- Where students go wrong: **F** × **r** (C-2 report; E68; many L1 entries); the scalar product instead (C-2); the wrong **r** (E40); sign and numerical slips (E41, E55, E56) (T12).
+- Where students go wrong: **F** × **r** (C-2 report; E68; many L1 entries); the scalar product taken as the moment (C-2; using it to find the angle, then |**r**||**F**| sin θ, is valid for a magnitude); the wrong **r** (E40); sign and numerical slips (E41, E55, E56) (T12).
 - Exam family F-J: 14 entries, 117 marks; one current (C-2, 3 marks).
 
 ### 2.5 Centres of mass of particles (ME1)
@@ -100,7 +100,7 @@ The books disagree on the order: Cambridge does centres of mass before further m
 - Read where the answer is measured from: the vertex, the plane face or the y-axis (C-4(a)(ii) and C-16(b) need the distance from the face; C-7(a) gives it directly).
 - Quote a standard result when the position is only needed, stated or found and no derivation is asked. When a part asks you to **show or prove the standard result itself**, or names integration, integrate: integration need not be named (C-3(a)). For a region or solid given by a curve that is not a standard shape, integrate. C-4(a)(i), C-14(b) and W3 name integration. Where the standard result is to be derived, the booklet **centre-of-mass** result earns nothing on the current paper, though a standard area or volume may be quoted (C-3(a), C-14(b) reports). The general integral formulae (S21, S25) may be quoted as the starting point (L1-44(a)(i) scheme and report); the L1-20 and L1-26 reports say candidates who started from first principles instead made more errors. Keep the density (and π) in a show or prove argument: it is required for the last mark in C-3(a), C-4(a)(i), C-7(a), C-14(b) (M1).
 - State the integrals with their limits; a calculator may evaluate them unless the question asks for the integration itself (C-7(a) report; the exception is J).
-- Where students go wrong: lamina integrals for a solid or the reverse (R8, R17, E31, E18); density left out (R16, R30); no concluding statement about independence of k (R10); ½ omitted (E63, L1-20(c)(i)); (0.4x)² written as 0.4x² (E33) (T4–T6).
+- Where students go wrong: lamina integrals for a solid (R8, R17, E31, E18) or the reverse (E62); density left out (R16, R30); no concluding statement about independence of k (R10); ½ omitted (E63, L1-20(c)(i)); (0.4x)² written as 0.4x² (E33) (T4–T6).
 - Exam: F-B (2, 18), and integration is the first stage in much of F-D and F-E (D-INTL 9 entries, D-INTS 10).
 - Books: C8 pp 25–34; H pp 267–286; O pp 794–798.
 
@@ -110,7 +110,7 @@ The books disagree on the order: Cambridge does centres of mass before further m
 - Then use the right-angled triangle on the two distances of G **from the pivot**, and check which line the angle is asked against and whether it is the vertical or the horizontal. In D-SUS, 20 entries ask against the vertical and 4 against the horizontal; L1-49 and L1-55 ask for a couple or a mass.
 - If an added mass or force holds the body in a set position, take moments about the pivot (S28).
 - Where students go wrong: horizontal for vertical or the complement (R7, R20, E52, L1-1(c), 12(c)); distances taken from the wrong side or edge (E28, L1-40(c)); wrong triangle (E8) (T2, T3).
-- Books: C8 pp 35–39; H pp 272–273; O pp 786–787, 797–798. Hodder and Oxford have no separately headed suspension section: Hodder teaches it through worked examples (Example 11.14(ii), H p272–273), and Oxford in Example 2 (O p786–787) and, with a key point and Example 3, inside 25.4 (O p797–798).
+- Books: C8 pp 35–39; H pp 251–252, 255, 272–273; O pp 786–787, 797–798. Hodder and Oxford have no separately headed suspension section: Hodder teaches it through worked examples (Examples 11.5, 11.8 and 11.14(ii); H pp 251–252, 255, 272–273), and Oxford in Example 2 (O p786–787) and, with a key point and Example 3, inside 25.4 (O p797–798).
 
 ### 2.9 Sliding and toppling (ME5)
 

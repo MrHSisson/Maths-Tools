@@ -17,14 +17,14 @@ Topic: centres of mass and moments (AQA Further Mechanics). This file holds the 
 | Code | Idea | Cambridge ch 8 | Cambridge ch 9 | Hodder ch 10 | Hodder ch 11 | Oxford ch 25 | All |
 |---|---|---|---|---|---|---|---|
 | MO | Moment of a force; resultant moment | 0 | 8 | 6 | 0 | 21 | 35 |
-| ME | Parallel forces: equilibrium of rods, beams and similar (supports, ties, tilting) | 0 | 2 | 13 | 2 | 0 | 17 |
+| ME | Parallel forces: equilibrium of rods, beams and similar (supports, ties, tilting) | 0 | 2 | 13 | 0 | 0 | 15 |
 | NE | Equilibrium with non-parallel forces: hinges, ladders, strings, limiting friction | 0 | 22 | 10 | 0 | 21 | 53 |
 | CP | Couples | 0 | 20 | 1 | 0 | 15 | 36 |
 | FS | Systems of forces in a plane: resultant, line of action, reduction | 0 | 18 | 3 | 0 | 5 | 26 |
 | PL | Centre of mass of particles on a line | 6 | 0 | 0 | 11 | 3 | 20 |
 | PP | Centre of mass of particles in a plane or in space | 6 | 0 | 0 | 9 | 12 | 27 |
 | ST | Standard shapes used directly (rod, rectangle, triangle, sector, arc, standard solids) | 15 | 0 | 0 | 2 | 8 | 25 |
-| AD | Composite of particles with rods, laminas or solids | 10 | 0 | 0 | 10 | 1 | 21 |
+| AD | Composite of particles with rods, laminas or solids | 10 | 0 | 0 | 12 | 1 | 23 |
 | CL | Composite laminas built by adding shapes | 12 | 0 | 0 | 8 | 8 | 28 |
 | RM | Laminas with parts removed | 8 | 0 | 0 | 6 | 10 | 24 |
 | WF | Wires and rod frameworks | 4 | 0 | 0 | 0 | 7 | 11 |
@@ -105,8 +105,6 @@ Forces at points on a light or weighted rod or beam in equilibrium. (J)
 | H 10.1-8(i) | H10 p228 | uniform 9 m, 80 kg plank on strings at 1 m and 8 m | end mass making one tension vanish | 280 kg | tipping about the nearer string | limit case |
 | H 10.1-8(ii) | H10 p228 | same | end mass making one tension double the other | 28 kg | the nearer tension is the larger | choose which is double |
 | H 10.1-11(i, ii) | H10 p229 | non-uniform 10 kg rod on two strings, particles at both ends; each string can just bear the rod's weight | show a tension formula, find the other; m₁, m₂ when both about to break | g(25 + 5m₁ − m₂)/4; m₁ = 25/6, m₂ = 35/6 | both strings at 10g | algebraic tensions |
-| H 11.1-2 | H11 p249 | uniform see-saw 4 m, 10 kg; children 20 kg and 25 kg at the ends | position of pivot for balance | 24/11 = 2.18 m from the 20 kg end | uniform | pivot at centre of mass |
-| H 11.1-3 | H11 p249 | bar 1 m, 10 kg; 50 kg and 60 kg at the ends | how far from the middle to grip to balance | 1/24 m (4.2 cm) towards the 60 kg | uniform bar | weightlifting context |
 
 ## NE. Equilibrium with non-parallel forces: hinges, ladders, strings, limiting friction
 
@@ -229,7 +227,7 @@ Resultant and position of its line of action. (J)
 | C 9C-12 | C9 p20 | moment r × F | prove independent of the point chosen on the line of action | (r + λF) × F = r × F | – | proof |
 | C WE9.14(a, b) | C9 p22–23 | forces along the sides of a 6 × 3 rectangle | single equivalent force; where its line cuts AB | √10 ≈ 3 N at 71.6°; AP = 7 m (beyond A) | equate force and moment | reduction to one force |
 | C WE9.15(a–c) | C9 p23–24 | two forces on a light rod at angles; add P to make a couple | P; largest couple; sense | 2√2 N perpendicular to rod; 6√2 N m; acw | P applied anywhere on rod | optimise position |
-| C 9D-1(a–c) | C9 p25 | forces along sides of three rectangles | resultant magnitude; AP | √17 N, 12 m; √13 N, 14/3 m; √149 N, 10.2 m | P on the line AB produced where needed | routine set |
+| C 9D-1(a–c) | C9 p25 | forces along sides of three rectangles | resultant magnitude; AP | √17 N, 12 m on BA produced, beyond A; √13 N, 14/3 m beyond A; √149 N, 10.2 m on AB produced, beyond B | P on the line AB produced where needed | routine set |
 | C 9D-8(a, b) | C9 p27 | two forces on a crate; force and couple at centre | their sizes; where a third 400 N force goes to leave a single force at O | 600 N and 300 N m cw; 1.75 m from A if upward (0.25 m if downward) | direction of third force not stated | inverse: cancel a couple |
 | C MP9-3 | C9 p29 | two 3D forces; point P | magnitude about P (multiple choice) | C (6√11) | – | multiple choice |
 | C MP9-10(a, b) | C9 p31 | three 2D forces equivalent to force at O plus couple 24 N m | two values of a; F for each | a = 3 or −21; (7, 0) or (7, −24) | sense of couple not given | AQA 2013 reprint |
@@ -266,7 +264,7 @@ Masses at positions on a line or light rod. (J)
 | H 11.1-1(vii) | H11 p249 | O at right end with 5 kg; 3 kg at 2.2 m, 2 kg at 1.2 m, 3 kg at 1.0 m left | centre of mass | 12/13 = 0.92 m left of O | all to one side | origin at end |
 | H 11.1-1(viii) | H11 p249 | 8 kg at 0.6 m left, 4 kg at O, 3 kg at 1.3, 1.6, 2.0 m right | centre of mass | 33/70 = 0.47 m right of O | signed positions | five masses |
 | H 11.1-4 | H11 p249 | Earth 5.98e24 kg, Moon 7.38e22 kg, separation 3.84e5 km | centre of mass from Earth's centre | about 4.68e3 km | bodies as points | standard-form data |
-| H 11.1-10 | H11 p250 | masses m1 and m2 at the ends of a light rod length l | show centre of mass divides the rod; distance from m1 | m2 l/(m1 + m2) | light rod | algebraic proof |
+| H 11.1-10 | H11 p250 | masses m1 and m2 at the ends of a light rod length l | position of the centre of mass | m2 l/(m1 + m2) | light rod | algebraic answer |
 | O 25.2A-1(a–c) | O25 p785 | three or four masses on one axis | coordinates of the centre of mass | (a) (6.6, 0); (b) (4.1, 0); (c) (0, 3.9) | particles | x-axis and y-axis versions |
 | O 25.2A-3 | O25 p785 | 2 kg and 3 kg on the x-axis; 4 kg to be placed | position of the 4 kg so the centre is at (4, 0) | (4.5, 0) | particles | unknown position |
 | O A-1(a) | O25 p811 | 1, 2, 3, 4 kg on a light rod | distance of G from A | 0.9 m | light rod | 3 marks |
@@ -281,7 +279,7 @@ Masses at coordinates. (J)
 | C 8A-5 | C8 p5 | 3 particles read from a grid diagram | CoM | (4.30, 3.70) | – | data read from diagram |
 | C 8A-6 | C8 p5 | 4 particles, masses as multiples of m, grid | CoM | (29/7, 32/7) | – | symbolic masses |
 | C 8A-7 | C8 p5–6 | 4 particles incl. m/2, grid | CoM | (44/9, 47/9) | – | fractional mass |
-| C 8A-8 | C8 p6 | 3 particles, position vectors, one negative entry | position vector of CoM | (−1.25, 2.25) cm | – | negative coordinates |
+| C 8A-8 | C8 p6 | 3 particles, position vectors, two negative entries | position vector of CoM | (−1.25, 2.25) cm | – | negative coordinates |
 | C 8A-9 | C8 p6 | 3 particles, one position (x, y) unknown, CoM given | x, y | (5, 3) | – | inverse: unknown position |
 | H E11.6 | H11 p252–253 | square plate side 2 m, 3 kg, with 1, 2, 4, 5 kg at corners | centre of mass | (1, 1.4) | uniform plate | column-vector layout |
 | H 11.2-1(i) | H11 p257 | 2m (1,1), 3m (3,0), 4m (2,−2), m (4,3) | centre of mass | (2.3, −0.3) | – | negative coordinate |
@@ -357,6 +355,8 @@ A body of known mass with particles attached. (J)
 | H D247 | H11 p247 | same system | check balance at 1 2/15 m from A | moments balance | – | discussion point |
 | H E11.3 | H11 p247–248 | rod 1.1 kg, 1.2 m, centre of mass 0.48 m from A | mass at B to move centre of mass to midpoint | 0.22 kg | non-uniform rod with known centre of mass | unknown mass; two choices of origin |
 | H E11.4 | H11 p248–249 | squash racquet as 150 g at 20 cm and 50 g at 55 cm | centre of mass | 28.75 cm (about 29 cm) | model as two point masses | parts replaced by their centres of mass; printed working mixes m and cm |
+| H 11.1-2 | H11 p249 | uniform see-saw 4 m, 10 kg; children 20 kg and 25 kg at the ends | centre of mass of plank and children | 24/11 = 2.18 m from the 20 kg end | uniform | two loads on a weighted plank |
+| H 11.1-3 | H11 p249 | bar 1 m, 10 kg; 50 kg and 60 kg at the ends | distance of the centre of mass from the centre of the bar | 1/24 m (4.2 cm) towards the 60 kg | uniform bar | weightlifting context |
 | H 11.1-5 | H11 p249 | uniform rod 1.5 m, 1 kg; disc radius 0.25 m, 0.2 kg at one end | centre of mass from the free end | 11/12 = 0.92 m | disc touches rod end so its centre is 1.75 m along | part's own centre of mass needed |
 | H 11.1-6 | H11 p250 | rod 2 m, 3 kg whose centre of mass is off centre, corrected by a 200 g mass placed 5 cm from the middle | where is the rod's own centre of mass | 1/300 m = 3.3 mm from the middle, on the side away from the added mass | combined centre of mass at the middle | inverse: unknown centre of mass of the body |
 | H 11.1-7 | H11 p250 | four uniform coaxial discs, thickness 2 cm, radii 6, 5, 4, 3 cm, stacked | height of centre of mass | 127/43 = 2.95 cm above the base | same material; mass proportional to r² | stack; heights 1, 3, 5, 7 cm |
@@ -414,7 +414,7 @@ A hole or cut-out treated as negative mass. (J)
 | C 8C-1(h) | C8 p22 | semicircle + triangle with square hole, grid | CoM | (4.18, 4.57) | uniform | three components, one negative |
 | C 8E-7(a) | C8 p45 | equilateral lamina side 25 with corner triangle side 10 removed | distance from AB | 5.57 cm | areas ∝ side² | similar-shape removal |
 | C 8E-8(a) | C8 p45–46 | rectangle with quarter disc removed from a corner | distances from AB and DE | 4.09 cm; 8.64 cm | negative mass | sector formula inside removal |
-| H E11.7 | H11 p253–254 | disc radius 15 cm with hole radius 5 cm centred 20 cm from the left edge | centre of mass | 14.375 cm from the left edge (0.6 cm left of centre) | uniform | uncut = remaining + removed |
+| H E11.7 | H11 p253–254 | disc radius 15 cm with hole radius 5 cm centred 20 cm from the left edge | centre of mass | 14.375 cm from the left edge (0.6 cm left of centre) | uniform (stated in the solution only; J) | uncut = remaining + removed |
 | H 11.2-6(ii) | H11 p259 | 3 × 4 cm rectangle with a 1 cm square hole 1 cm from top and left | centre of mass relative to top-left corner | 1.5 cm across, 2.05 cm down (45/22) | uniform card | hole |
 | H 11.2-10 | H11 p260 | solid cylinder height 25, radius 10 with a cylinder height 22, radius 9 removed (vase) | centre of mass | 8.78 cm above the base on the axis | open end upward (from picture) | 3D hollow by subtraction |
 | H 11.2-13 | H11 p260 | semicircle radius 4 with a radius-2 semicircle removed on the right and one added below on the left | centre of mass | (−1, 4/π) | uniform | add and remove curved parts |
@@ -627,15 +627,15 @@ The centre of mass is vertically below the point of suspension. (J)
 | C WE8.28(b) | C8 p39 | composite, hung from E | angle EB to vertical | 28.1° | free suspension | chain |
 | C 8E-7(b) | C8 p45 | truncated triangle hung from A | angle AB to vertical | 24.0° | – | chain from removal |
 | C 8E-9(a,b) | C8 p46 | sign: rectangle (10 kg) + disc (5 kg) fixed on it; hung from mid DC | distances; angle AD to vertical | AB 20 cm, AD 33⅓ cm; 9.46° | disc is added mass | chain |
-| C 8E-13(a) | C8 p46 | wire bent to quarter circle, hung from end A | angle of chord AB to vertical | 15.3° | uniform wire | arc formula then geometry |
+| C 8E-13(a) | C8 p46 | wire bent to quarter circle, hung from end A | angle of chord AB to vertical | 15.3° | wire; uniform not printed (J) | arc formula then geometry |
 | C MP8-4(b) | C8 p50 | two-rectangle lamina hung from C | angle BC to vertical | 43.2° | – | chain |
 | C MP8-5(c) | C8 p50 | composite hung from D | angle DC to vertical | 32.6° | – | chain |
 | C MP8-14(c) | C8 p56 | semicircle+triangle hung from A | angle AB to vertical, nearest degree | 18° | – | chain |
 | C MP8-15(d) | C8 p57 | quarter ellipse hung from origin | point on curve vertically below O | (a/√2, b/√2) | G below O (ȳ given in tip) | reverse: find boundary point on the vertical |
-| H E11.5 | H11 p251–252 | letter J pendant of three rectangles (5 × 1, 1 × 2.5, 3 × 1 cm) | centre of mass; angle when hung from corner M; ring position to hang level | (2.2, 2.6); 8.5° unrounded (book prints 9°); 2.2 cm from A | uniform; hangs freely | premature rounding changes the angle |
+| H E11.5 | H11 p251–252 | letter J pendant of three rectangles (5 × 1, 1 × 2.5, 3 × 1 cm) | centre of mass; angle when hung from M, the midpoint of AB; ring position to hang level | (2.2, 2.6); 8.5° unrounded (book prints 9°); 2.2 cm from A | uniform; hangs freely | premature rounding changes the angle |
 | H E11.8 | H11 p255 | uniform triangle (4,4), (1,1), (5,1) hung from (4,4) | angle of the base to the horizontal | G = (10/3, 2); 18.4° | freely suspended | centroid from medians |
 | H 11.2-7(i–ii) | H11 p259 | pendant disc 4m radius 2 cm with edging m whose centre of mass is 1 cm below centre; ring misplaced at 10° round | centre of mass; angle of diameter to vertical when hung from the ring | 0.2 cm below O; 9.1° | symmetry about diameter | suspension point off the axis |
-| H 11.2-8 | H11 p259 | 5 × 8 cm rectangle with triangle ABE removed (E midpoint of BC), hung from A | angle of AD to vertical | G = (20/9, 44/9); 24.4° | uniform plate | removal then suspension |
+| H 11.2-8 | H11 p259 | 5 × 8 cm rectangle with triangle ABE removed (E midpoint of BC), hung from A | angle of AD to vertical | G = (20/9, 44/9); 24.4° | plate; uniform not printed (J) | removal then suspension |
 | H 11.2-9(i–iii) | H11 p259 | rectangle a × 2a, mass 10m, with m, 2m, 3m, 4m at corners | centre of mass; angle of diagonal AC when hung from A; mass at D that makes AC vertical | (a/2, 6a/5); 3.9°; 2m | [MEI] | inverse: unknown mass |
 | H E11.14(ii) | H11 p272–273 | light handle 18 cm from a rim point, along a diameter; hung from its end | angle of handle to vertical | 9.65° (about 10°), with OB = 28 cm | handle light; rim point taken at outer radius (not stated) | light part changes nothing but the pivot |
 | H 11.5-9(i–iii) | H11 p286 | letter P: 1 × 6 rectangle with half ring radii 2 and 1 | areas and centres; centre of mass; angle of AO when hung from A | (1.156, 3.440); 24.3° | uniform; [MEI] | semicircles |

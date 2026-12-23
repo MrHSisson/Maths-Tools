@@ -168,7 +168,7 @@ Running counts and the error and defect lists are at the end.
 | L1-45(a) | 2 | Solid cylinder (weight W, diameter d, height 3d) on rough inclined plane, angle variable (Q p31) → forces diagram | W, normal, friction up the plane, concurrent | Equilibrium, three forces concurrent | B1 three forces (N and F may be combined); B1 through one point (p79) | [Q] Few drew it correctly; many did not realise the three forces must pass through one point (p107) |
 | L1-45(b) | 3 | Rough enough not to slide → maximum α | tan α = (d/2)/(3d/2) = 1/3, α = 18.4° | Toppling: centre of mass over lower edge | M1 tan α with d/3d or 3d/d; A1 18.4° (accept 18). Only two marks' codes are printed for the three marks (p79) | Structure did not help: many answered (b) inside (c) (credited); errors often an inverted ratio, 3 instead of 1/3 (p107) |
 | L1-45(c) | 5 | μ = 2/9, α increased from 0 → show it slides first | tan α = 2/9 (12.5°) < 1/3 | Compare critical angles | M1 resolve; A1 both; M1 F ≤ μN; A1 tan α ≤ 2/9; A1 comparison 2/9 < 1/3 or 13° < 18° and conclusion (CAO; (b), (c) in either order) (p80) | (see (b)) |
-| L1-46(a) | 1 | Ladder 3 m, 35 kg, floor 60°, smooth wall, 90 kg man at C, about to slip, μ = 0.3 (Q p32) → force diagram | N at wall, 35g, 90g, R and F at foot | | B1 all forces, correct directions, no extras (p81) | [Q] Popular, many full marks; (a) often good but some omitted a force at the foot, others drew reactions perpendicular to the ladder (p107) |
+| L1-46(a) | 1 | Ladder 3 m, 35 kg, floor 60°, smooth wall, 90 kg man at C, about to slip, μ = 0.3 (Q p32) → force diagram | N at wall, 35g, 90g, R up and F towards the wall at the foot (the scheme diagram draws F the wrong way: defect) | | B1 all forces, correct directions, no extras (p81) | [Q] Popular, many full marks; (a) often good but some omitted a force at the foot, others drew reactions perpendicular to the ladder (p107) |
 | L1-46(b) | 3 | → friction at the ground | R = 125g = 1225, F = 0.3R = 367.5 N | Limiting | B1 125g; M1 F = 0.3R (inequality condoned); A1F 367.5 (g missing: B0 M1 A1F) (p81) | Mostly successful (p107) |
 | L1-46(c) | 6 | → show the man is just over halfway | x = (37.5g·3 sin 60 − 52.5g·cos 60)/(90g cos 60) = 1.58 m > 1.5 | Reverse ask: position from limiting friction | M1A2 moments about foot (one force may be missing; −1 per term); B1 F = N; m1 substitute; A1 x = 1.582 (1.6 accepted) (pp81–82) | Many highly competent attempts; commonest errors trigonometric or later slips (p107) |
 | L1-47(a) | 4 | Pass 4d × 3d (mass 4M) along AB, centred, inside wallet 6d × 4d (mass M) (Q pp32–33) → show 1.6d above AB | (4M·1.5d + M·2d)/5M = 1.6d | Two laminas of different masses, overlapping | M1A2 three terms (M1 A0 if areas used; ratios condoned; −1 per wrong term); A1 (p82) | [Q] Popular; (a) done well by most; most frequent error: masses taken as proportional to areas (p107) |
@@ -190,12 +190,12 @@ Running counts and the error and defect lists are at the end.
 
 | Entry / part | Marks | Given → asked | My answer (solved first) | Conditions / assumptions; what differs | Scheme points and codes (scheme page) | Examiner report (report page) |
 |---|---|---|---|---|---|---|
-| L1-51(a) | 2 | Uniform ladder AB (W₁, length 2a), rough ground, smooth wall at A, tan θ = 3; man W₂ a distance x from the bottom (Q p35) → forces on ladder | W₁, W₂, R and F at B, horizontal S at A | Man's centre over his feet, hand forces negligible (stated) | A2,1,0 (−1 each error; F, R may be combined; −1 for a vertical force at A unless said to be zero) (p87) | [Q] Competently answered by many; confident with inequalities; weak efficiency with data such as tan θ = 3: after dividing by cos θ only tan θ is needed, yet many worked out sin θ and cos θ (p107) |
+| L1-51(a) | 2 | Uniform ladder AB (W₁, length 2a), rough ground, smooth wall at A, tan θ = 3; man W₂ a distance x from the bottom (Q p35) → forces on ladder | W₁, W₂, R and F at B, horizontal S at A | Man's centre over his feet, hand forces negligible (stated) | A2,1,0 (−1 each error; F, R may be combined; −1 for a vertical force at A unless said to be zero) (p87) | [Q] Competently answered by many; confident with inequalities; (about the moments in (b)) weak efficiency with data such as tan θ = 3: after dividing by cos θ only tan θ is needed, yet many worked out sin θ and cos θ (p107) |
 | L1-51(b) | 4 | → wall force at A | S = (aW₁ + xW₂)/(6a) | | M1A1 moments about B (printed with W for W₁, W₂); m1A1 S = (W₁ + W₂x/a)/6 (p87) | (see (a)) |
 | L1-51(c) | 4 | μ = 3/10 → show x ≤ a(4W₁ + 9W₂)/(5W₂) | F = S ≤ 0.3(W₁ + W₂) rearranges to it | Limiting friction | B1 R = W₁ + W₂; B1 F = S; M1 F ≤ μR; A1 CAO AG (p88). Printed with subscripts and the factor 3/10 missing (defect) | (see (a)) |
 | L1-51(d) | 3 | → deduce the man can stand at the top if W₂ ≤ 4W₁ | x = 2a allowed iff 10W₂ ≤ 4W₁ + 9W₂ | "Deduce" from (c) | M1 2a ≤ bound; A1; A1 W₂ ≤ 4W₁ (p88; subscripts missing) | (see (a)) |
 | L1-52 | 5 | Earring: circle radius 2, centre O, diameter NP, with circle radius 1 (diameter OP) removed (Q p36) → distance of centre of mass from N | (4π·2 − π·3)/3π = 5/3 cm | Lamina with a hole (subtraction) | M1 area of one circle; M1 (difference of areas)·x̄; M1 one other moment; A1; A1 5/3 (p89). Scheme table swaps the two distances (defect) | [Q] More demanding than expected: several did not know circle area (2πr, 2πr², πr/2 seen); many added the moments, or used 5π as the remaining total; ratio arguments scored little; fully correct not common (p107) |
-| L1-53(a) | 2 | Beam 50 kg, 2 m, hinged at A, rope at C (0.8 m) to wall above, 40 kg at B (Q p36) → forces diagram | 50g at midpoint, 40g at B, T along CD, hinge reaction | | B2,1,0 (−1 each error; components allowed) (p89) | Rope tension and beam weight clear; direction of the wall reaction beyond most (p108) |
+| L1-53(a) | 2 | Beam 50 kg, 2 m, hinged at A, rope at C (0.8 m) to wall above, 40 kg at B (Q p36) → forces diagram | 50g at midpoint, 40g at B, T along CD, hinge reaction (it acts away from the wall and downwards: T sin θ = 162.5g against 90g of weight; J) | | B2,1,0 (−1 each error; components allowed) (p89) | Rope tension and beam weight clear; direction of the wall reaction beyond most (p108) |
 | L1-53(b) | 6 | Breaking tension 2000 N → show θ at least 53° (nearest degree) | T = 130g/(0.8 sin θ) ≤ 2000, sin θ ≥ 0.796, θ ≥ 52.8° | g = 9.8; inequality | M1A2 moments about A (−1 each error); M1 T < 2000; M1 substituted inequality; A1F θ > 52.8 (ft one error in T, needs both M1s) (p90) | Only a minority handled the inequality clearly; most could find the angle but gave no reason why θ must be larger (p108) |
 | L1-54(a) | 3 | Forces (2,−8), (a,b), (−3,−4) at (0,0), (3,2), (4,−2) equivalent to (3,−6) (Q p37) → a, b | a = 4, b = 6 | 2D | M1; A1; A1 (p90) | [Q] (a) competent (p108) |
 | L1-54(b)(i) | 4 | → magnitude of total moment about O | 10 − 22 = −12, magnitude 12 | | M1; A1 two LHS terms; A1 RHS; A1 "magnitude = 12" stated (p91). Printed line totals "= 12" where its terms give −12 (defect) | Moments hard for weaker candidates; many omitted to state the magnitude, which was asked for (p108) |
@@ -268,6 +268,8 @@ Ambiguities, not misprints (J): L1-21(c) gives no range for θ (the inequality �
 | L1-1(b), p2 | "total marks" | total mass |
 | L1-11(b)(ii), p19 | "Max P value" | minimum |
 | L1-15(a), p24 | x(x²/8) | x(x/8)² |
+| L1-14(c), p23 | stray repeated line "O is non zero ⇒ couple" | delete |
+| L1-16(a), pp26–27 | "no 'd' ⇒ independent", "'d' cancels" | a |
 | L1-16(b)(ii), p27 | 10 = 5d, then d = −2 | −10 = 5d |
 | L1-20(c)(i), p32 | 64k/7 | 64k²/7 |
 | L1-21, p34 | refers to "(a)(ii)" | no such part |
@@ -276,9 +278,11 @@ Ambiguities, not misprints (J): L1-21(c) gives no range for θ (the inequality �
 | L1-32, p55 | moment unit "N" | N m |
 | L1-33(b), p58 | cone mass (πr³/3)(2r)kρ | (πr²/3)(2r)kρ |
 | L1-34(b)(ii), p60 | "u ≥" | μ ≥ |
+| L1-43(a)(ii), p74 | 12d = −24, then d = 2 | −12d = −24 |
 | L1-44(a)(i), p76 | x̄ = 21; dy | 2 × integral; dx |
 | L1-44(c), p78 | "tan q" | tan θ |
 | L1-45(b), p79 | two mark codes for three marks | one code is missing |
+| L1-46(a), p81 | friction at the foot drawn away from the wall | towards the wall (opposite to N) |
 | L1-48(c), p84 | 8/27 "or 0.0296"; diagram 0.027 | 0.296; 0.27 |
 | L1-49(a)(iii), p85 | one A1 for two marks | one code is missing |
 | L1-51(b)–(d), pp87–88 | W for W₁ and W₂; inequality right side (W + W) | subscripts, and the factor 3/10 |
@@ -297,6 +301,8 @@ Ambiguities, not misprints (J): L1-21(c) gives no range for θ (the inequality �
 | L1-7, p102 | part "(c)" | (b)(ii) |
 | L1-9, p102 | "with the determinant of the use of F × r" | garbled |
 | L1-34, p105 | part "(c)"; stray ".foot." | (b)(ii) |
+| L1-2, p101 | AC "in terms of l and a" | a and θ |
+| L1-44, p106 | "inspection of substitution" | inspection or substitution (J) |
 | L1-52, p107 | "5p" | 5π |
 
 ## Disagreements with the schemes

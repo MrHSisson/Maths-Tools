@@ -106,6 +106,8 @@ A Level only, stated for the whole chapter (p1). No section is separately marked
 | p45, 8E preamble | x-axis horizontal, y-axis vertical for Q1–4 | a freely hung lamina has GX vertical, so these axes cannot describe the hanging position (J) | read the questions as angles within the lamina |
 | p53, Mixed Q10(c) | θ is not restricted | the inequality μ < cos θ/(cos θ − sin θ) assumes θ < 45° | missing condition |
 | p56, Mixed Q14 diagram | point labelled (x, 0) | (x̄, 0) | label only |
+| p31, WE 8.22 | first line has π in the numerator, ∫πx(rx/h)² dx, but not in the denominator | ∫π(rx/h)² dx below | none on the answer 3h/4; matters because π must be kept in a derivation |
+| pp22, 26, 40, 41, 45, 46: WE 8.18, 8.29, 8.30; 8C Q3, the rod in Q5; 8E Q8, Q11–13 (lamina, rod, cones, wire) | "uniform" not printed | uniform | uniform not printed; assumed (J). The answer needs it |
 
 ### 1.8 Coverage and exercise counts
 
@@ -348,6 +350,7 @@ Masses on a light rod with signed distances; point masses on axes; shapes on squ
 | p279, 11.4 Q12(iii) | the scooped-out block is "similar" | the same curve y = kx² cut at a smaller depth (J) | geometric similarity gives 3.96 cm, not the printed 4.45 cm |
 | p282 Figure 11.57, p288 Figures 11.71–11.72 | the strip position on the axis is labelled δ | the general value of x or y | labelling only |
 | p286, margin note on the salinon | refers to "the circle with AB as diameter" and "this figure" | no such figure or points are on the page (J: note misplaced) | none for the mathematics |
+| p253 Example 11.7 (only the solution says uniform); p259, 11.2 Q8 | "uniform" not printed | uniform | uniform not printed; assumed (J). The answer needs it |
 
 ### 4.8 Coverage and exercise counts
 
@@ -436,6 +439,8 @@ Force arrows on arms with right-angle marks; force resolved on a rod and the per
 | p804, 25.5B Q5(a) | square removed of side 2 cm from a square with AB = 4 m | one unit throughout | as printed there is effectively no change to the square |
 | p811, Assessment Q3 | AB = 5 cm and BC = 3 m | AB = 5 m (J) | 42.0° becomes 89.4° as printed |
 | p813, Assessment Q23 | hole radius "r cm" with every length and the values of r used in metres | r m | unit clash |
+| p798, 25.4B Q2, Q3; p804, 25.5B Q2–4; p809, Review Q7 | "uniform" not printed | uniform | uniform not printed; assumed (J). The answer needs it |
+| p811, Assessment Q4(b) | "coordinates of the uniform solid formed by …" | coordinates of the centre of mass of the solid | wording only; answer (14/5, 0) |
 
 ### 5.8 Coverage and exercise counts
 
@@ -456,6 +461,6 @@ No two books were found to disagree on a standard centre of mass result they bot
 | Vector moments r × F | ch 9, 2D and 3D | not in ch 10 | p803 and 25.5B, mainly 3D |
 | Couples | ch 9 section; rolling friction couple (WE 9.16) | brief (pp 220–221) | full treatment, including clamped cantilevers |
 
-Reprints and near-repeats (count once where the brief asks): C8 8E Q16 and C9 Mixed Q15 are word for word the same. Within Oxford, 25.2B Q5 and Assessment Q10 use the same data; 25.3B Q3(a) and Assessment Q15(a) are the same triangle with the two legs relabelled; Review Q1 is 25.2B Q1 with one mass changed; Assessment Q3 (p811) uses the data of 25.2B Q1 and adds suspension from A.
+Reprints and near-repeats (count once where the brief asks): C8 8E Q16 and C9 Mixed Q15 are word for word the same. Within Oxford, 25.2B Q5 and Assessment Q10 use the same data; 25.3B Q3(a) and Assessment Q15(a) are the same triangle with the two legs relabelled; Review Q1 is 25.2B Q1 with one mass changed; Assessment Q3 (p811) uses the data of 25.2B Q1 and adds suspension from A; Review Q4 (p809) uses the lamina of 25.4A Q2(a) (p796) and adds suspension from (4, 2).
 
 One solving difference to watch: the groove-cylinder couple model in C9 (WE 9.16, Mixed Q11) and Oxford 25.5B Q23 are the same situation. In each, when μ exceeds tan of the plane angle, the body leaves one plane before both contacts slip (section 2.7).

@@ -2,7 +2,7 @@
 
 What this rerun did with each earlier finding (F-ME-1 to F-ME-20 and the brief's ME instructions), and what it found wrong in the older records and in its own first-reading files. The older records in `specs/knowledge/mechanics/ME-centres-of-mass-and-moments/` were left unchanged; do not reuse them.
 
-Status: **self-checked, audited by Sonnet agents (full) and Opus agents (focused); not independently approved.**
+Status: **self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved.**
 
 ## Earlier findings
 
@@ -107,3 +107,43 @@ This was a **focused** audit of rules, scope and targeted sources by two Opus ag
 **Not applied:** nothing.
 
 **What the reports say they did not check:** the specification and AS pages as images; most scheme, report and textbook pages (statements viewed 6 pages, sources 12, with other pages read as text or OCR only); Cm pp 3–6, 8, 9, 12 and 13; most legacy questions, schemes and reports, including the major defects L1-6 and L2-19, which were not re-solved; textbook answers and exercise pages; family, demand-list and Q-family counts; T-theme entries against report pages; the printed-defect list, reprint table and D-EXP list; Oxford print pp 800–801 (not supplied).
+
+## Audit, second Opus round (remaining pages)
+
+Three Opus agents covered what the focused round had not: reports `agent-audit/opus-rest-papers-a.md` (current pack and Legacy 2), `opus-rest-papers-b.md` (Legacy 1) and `opus-rest-books.md` (textbooks). Each finding was checked against the source page (the arithmetic by hand) before the files were changed. This is an agent audit and its fixes, not an independent approval.
+
+**Coverage, as the reports state it.**
+
+| Report | Pages viewed as images |
+|---|---|
+| Current and Legacy 2 | C 1–9, Cm 1–15, L2 1–18, L2m 1–46 (all); every entry solved |
+| Legacy 1 | L1 1–41, L1m 1–108 (all); every entry solved |
+| Textbooks | C8 1–57, C9 1–32, Hodder print 217–288, Oxford print 779–799 and 802–814 (all supplied); all 570 rows re-solved |
+
+With the focused round, Opus agents have now covered every supplied exam-pack and textbook page.
+
+| Part | Blockers | Discrepancies |
+|---|---|---|
+| Current and Legacy 2 | 2 | 8 |
+| Legacy 1 | 0 | 6 |
+| Textbooks | 0 | 13 |
+| **All** | **2** | **27** |
+
+**Blocker 1: the 3D moment marking point refused a creditable method.** M2 said the reasoning mark requires **r** × **F**. The C-2 report also gives full marks for finding the angle by the scalar product and then |**r**||**F**| sin θ (magnitude only, kept exact). **Fixed** in catalogues M2 and roadmap §2.4.
+
+**Blocker 2: the "line of action given" question was missing.** L1-10 and L2-27 give the line and ask for unknowns, but were listed as questions that ask for a resultant or line. **Fixed:** a new F-I shape in catalogues §5.1 (the family still has 17 entries) and D-LOA split into asked (9) and given (2).
+
+**Main other fixes.**
+
+| Area | Fix |
+|---|---|
+| M5, M6 | Density in a printed-answer integration is a current-pack requirement, not a Legacy 2 one; a printed answer may not be assumed to prove it; "before" needs a strict inequality |
+| Themes and examples | E36 moved from T13 to T6; 51(b) in T3; 57(a), (b)(i) in T13 and T15; horizontal strips are accepted in L1-26(a) (S23); E62 added to roadmap §2.7; S10 examples; F-F and F-J wording; C-9(b) noted as a leaning rod |
+| Exam records | Added defects: L1-14(c), 16(a), 43(a)(ii), 46(a) (scheme diagram draws friction the wrong way), reports on L1-2 and L1-44, L2-12(a)(i) (new D15). Notes added at L1-51(a) and L1-53(a); the L2-32 description corrected |
+| Cases | H 11.1-2 and 11.1-3 ask for a centre of mass, not a balance point: moved from ME to AD (ME 15, AD 23, total still 570, recounted by script). Corrected C 8A-8, C 9D-1 (which side of A or B), H E11.5 (M is the midpoint of AB), H 11.1-10 |
+| Textbook notes | Questions that need "uniform" without printing it are now listed for all three publishers; new defects at C8 p31 and O p811; one more near-repeat in Oxford |
+| Locators and wording | Q-WF example ids; Hodder suspension teaching from H p251; S26 on H p287; the case-row count sentence in the roadmap |
+
+**Not applied:** nothing.
+
+**What was not reached:** Oxford print pp 800–801 (not supplied); publisher answers (none supplied); the specification and AS pages as images; the textbook side of the AQA reprint table (whether each matched entry is the same question in the book); a systematic search for repeats between the exam packs and the books. Within each report, statements that rest on a different source type were not rechecked there.

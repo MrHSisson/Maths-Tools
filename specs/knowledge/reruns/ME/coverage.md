@@ -1,6 +1,6 @@
 # ME Centres of mass and moments: coverage
 
-Status: **self-checked, audited by Sonnet agents (full) and Opus agents (focused); not independently approved.** "Read" means viewed as page images and, where the source has a text layer, searched as well. Source files are private and not in Git.
+Status: **self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved.** "Read" means viewed as page images and, where the source has a text layer, searched as well. Source files are private and not in Git.
 
 ## Specification
 

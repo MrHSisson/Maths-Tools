@@ -1,6 +1,6 @@
 # ME Centres of mass and moments: catalogues
 
-Lookup layer for the rerun. Status: built overview first; **self-checked, audited by Sonnet agents (full) and Opus agents (focused); not independently approved.** The readable route is in [roadmap.md](roadmap.md).
+Lookup layer for the rerun. Status: built overview first; **self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved.** The readable route is in [roadmap.md](roadmap.md).
 
 **Locators.** Textbook: **C8 p**, **C9 p** = chapter PDF page of Cambridge chapters 8 and 9 (no print numbers); **H p** = Hodder printed page (chapters 10, 11); **O p** = Oxford printed page (chapter 25). Item ids such as C 8E-14 or H 11.2-7 are rows of [cases.md](cases.md). Exams: **C-n** current pack, **L1-n** and **L2-n** legacy packs; part rows and page locators are in the three exam records. Grouping into ids, families and themes is judgement (J). Counts were recounted by script from the records.
 
@@ -55,7 +55,7 @@ Exam entries named in the last column are examples, not complete lists.
 | S7 | Three non-parallel forces in equilibrium have concurrent lines of action | Exactly three forces | H p239 | L2-8(a), L1-60(c) |
 | S8 | A freely hinged joint can exert a force in any direction but no moment; a clamped end (cantilever) exerts a force and a couple | Hinge: negligible friction. Clamp: end held fixed | H p222; O p781 Example 2 | hinge: L1-53, L1-60; no clamped exam entry seen (J) |
 | S9 | A system of coplanar forces is replaced by one force by matching both the resultant and the moment about a point | Resultant non-zero | C9 p22–23 (worked example); H p224–225 (parallel forces); no boxed formula in C9 | L2-1, L2-19, L1-57 |
-| S10 | Force at a chosen point plus a couple: the force is the resultant, the couple is the original moment about that point | – | used in exercises (C 9B-7, O 25.5B-22) (J: statement is mine) | L1-10(c), L1-43(b), L2-30 |
+| S10 | Force at a chosen point plus a couple: the force is the resultant, the couple is the original moment about that point | – | used in exercises (C 9B-7, O 25.5B-22) (J: statement is mine) | L1-10(c), L1-43(b), L2-1(c) (plain case), L2-30 (inverse) |
 | S11 | Vector moment **M** = **r** × **F**; resultant moment Σ**r**ᵢ × **F**ᵢ | **r** from the point moments are taken about to a point on that force's line of action; order matters | C9 p17 (KP 9.5); O p803, p808 | C-2, L2-12, L2-28 |
 
 ### 3.2 Centres of mass
@@ -75,16 +75,16 @@ Quote a standard result (S16–S20) when the position is only needed, stated or 
 | S20 | Uniform solid cone or pyramid h/4 above the base; uniform conical shell h/3; solid hemisphere 3r/8 from the plane face; hemispherical shell r/2 | Uniform; "hollow" results are for the curved surface with no base | C8 p17–18; H p256, p271–272; O p792 (shells) | L2-8, L2-4, L2-16 |
 | S21 | Lamina under y = f(x): A x̄ = ∫x y dx, A ȳ = ∫½y² dx, A = ∫y dx | Uniform; region between the curve, the x-axis and two ordinates (C8 prints 0 to a) | C8 p25 (KP 8.11); H p280, p288; O p794 | C-11, L1-20, L2-29 |
 | S22 | Region symmetric about the x-axis: strip length 2y, ȳ = 0 | Symmetry about the axis | O p795; needed in H 11.5 Q1(b), (c) | L1-44(a) (the 2 must be explained); L1-26 and C-3(a) use the same idea about the y-axis |
-| S23 | Horizontal strips: A = ∫x dy, A x̄ = ∫½x² dy, A ȳ = ∫y x dy | Region between the curve and the **y-axis**; a strip not starting on the axis needs adapting (H 11.5 Q5, J) | H p283, p288 | none found |
+| S23 | Horizontal strips: A = ∫x dy, A x̄ = ∫½x² dy, A ȳ = ∫y x dy | Region between the curve and the **y-axis**; a strip not starting on the axis needs adapting (H 11.5 Q5, J) | H p283, p288 | not required by any entry; accepted as an alternative in L1-26(a) (strip width 2x; L1m pp43–44) |
 | S24 | Region between two curves: strip height f − g, strip centre at (f + g)/2 | No formula for this was found printed (rule pages C8 p25, H p280–283, p287–288, O p794–795 read); it is practised in H 11.5 Q10–13 (J: statement is mine) | exercises only | none found |
 | S25 | Solid of revolution about the x-axis: x̄ = ∫πx y² dx / ∫πy² dx; G on the axis | **Uniform** solid; rotation about the x-axis | C8 p29 (KP 8.12); H p268, p287; O p796 | C-4, C-7, C-14, C-16, L1-11 |
-| S26 | About the y-axis: (∫πx² dy) ȳ = ∫πy x² dy | Outside the ME4 wording ("about the x-axis") | H p287–288; H 11.4 Q2, Q4, Q12 | none found |
+| S26 | About the y-axis: (∫πx² dy) ȳ = ∫πy x² dy | Outside the ME4 wording ("about the x-axis") | H p287; H 11.4 Q2, Q4, Q12 | none found |
 
 ### 3.3 Suspension, toppling, sliding
 
 | Id | Statement | Conditions | Printed | Exam examples |
 |---|---|---|---|---|
-| S27 | A freely suspended body hangs with G vertically below the point of suspension | Freely suspended; only weight and the support act | C8 p35 (KP 8.13); H p272–273; O p797 | L1-23, C-3(b) |
+| S27 | A freely suspended body hangs with G vertically below the point of suspension | Freely suspended; only weight and the support act | C8 p35 (KP 8.13); H pp 251–252, 255, 272–273; O p797 | L1-23, C-3(b) |
 | S28 | Held by an added mass or force: take moments about the point of suspension | – | C8 p36–39 (examples) | L1-12(d), L1-49(b) |
 | S29 | On a slope with no sliding, a body topples if the vertical through G falls outside the line of contact; limiting when G is vertically above the lower end of contact | **Sufficient friction to prevent sliding**; gravity and contact the only forces | C8 p39–40 (KP 8.14); H p238–239, p274; O p808 | C-14(c)(i), C-16(b), L2-14(b) |
 | S30 | F ≤ μR; F = μR when about to slide. With only weight and contact on a slope, it slides when tan α > μ | No applied force for the tan form | C8 p42–43; H p239–240 | L1-15(c), C-4(c) |
@@ -98,17 +98,17 @@ Quote a standard result (S16–S20) when the position is only needed, stated or 
 | Id | Idea (rows: C8/C9/H10/H11/O = all) | Variants seen, with examples |
 |---|---|---|
 | Q-MO | Moments (0/8/6/0/21 = 35) | Perpendicular distance or components (C9 WE9.1, H E10.4, O E25.1-3); redraw to find the angle (C9 WE9.2); choose and correct a solution (C9 WIO9.1); unknown force for balance (O E25.1-4); vector force at a point, about a point other than the origin (O 25.1A-2); 3D magnitude (O 25.5B-24, 25, 30) |
-| Q-ME | Parallel forces on rods and beams (0/2/13/2/0 = 17) | Two support forces (H E10.2, H 10.1-3); tipping limit (H 10.1-4, 10.1-6); one tension vanishing or doubled (H 10.1-8); non-uniform rod (H 10.1-11); levers (H Lever); balance point (H 11.1-2, 3) |
+| Q-ME | Parallel forces on rods and beams (0/2/13/0/0 = 15) | Two support forces (H E10.2, H 10.1-3); tipping limit (H 10.1-4, 10.1-6); one tension vanishing or doubled (H 10.1-8); non-uniform rod (H 10.1-11); levers (H Lever) |
 | Q-NE | Non-parallel forces: hinges, ladders, strings, friction (0/22/10/0/21 = 53) | Ladders and limiting friction (C9 WE9.12, 9D-2, O 25.5B-10, 16); hinged beams and signs (H E10.5, 10.2-5); crane or jib (C9 WE9.13, H 10.2-6); step or peg (C9 9D-6, MP9-9); couple at a clamp or with friction (O 25.5B-8, C9 WE9.16); show-that with a general result (C9 MP9-8, O R-10) |
 | Q-CP | Couples (0/20/1/0/15 = 36) | Couple or not, moment and sense (C9 9B-1, 2); design forces to make a couple (9B-3); show a system is a couple (WE9.6, 9C-3 to 5); unknowns from the couple condition (9C-8, 9; O 25.5B-27); force and couple at a clamp (O E25.1-2, 25.1A-4); 3D couples (O 25.5B-26, 28); proofs of independence (C9 9C-13, O 25.1A-6) |
 | Q-FS | Systems of forces in a plane (0/18/3/0/5 = 26) | Resultant moment about a point (C9 WE9.7, 9.9); single equivalent force and its line (WE9.14, 9D-1, H E10.3, H 10.1-10, O R-12); where a third force goes (9D-8); largest couple by position (WE9.15); prove equilibrium or independence (9C-11, 12) |
-| Q-PL | Particles on a line (6/0/0/11/3 = 20) | Find G (C8 WE8.1, H 11.1-1); unknown mass, position or length (WE8.2, 8A-2 to 4); algebraic proof (H 11.1-10) |
+| Q-PL | Particles on a line (6/0/0/11/3 = 20) | Find G (C8 WE8.1, H 11.1-1); unknown mass, position or length (WE8.2, 8A-2 to 4); algebraic answer (H 11.1-10) |
 | Q-PP | Particles in a plane or space (6/0/0/9/12 = 27) | Column vectors (WE8.3, H E11.6); data from a diagram (8A-5); symbolic or fractional masses (8A-6, 7); unknown position or mass (8A-9, O 25.2A-4 to 6, O A-13); answer as distances from sides (O 25.2B-1) |
 | Q-ST | Standard shapes (15/0/0/2/8 = 25) | Rectangle and triangle by mean of vertices (WE8.4–8.7); sector and arc, angle given or derived (WE8.8, 8.9, 8B-8, 9; O 25.3A-1, 2); reverse problems (O 25.3A-6) |
-| Q-AD | Particles with rods, laminas, solids (10/0/0/10/1 = 21) | Body has its own mass (WE8.11, H E11.2); where to add a mass (8C-4, 5); unknown centre or mass of the body (H 11.1-6, 9); least mass, an inequality (H 11.1-8) |
+| Q-AD | Particles with rods, laminas, solids (10/0/0/12/1 = 23) | Body has its own mass (WE8.11, H E11.2); where to add a mass (8C-4, 5); two loads on a plank or bar, find the centre of mass (H 11.1-2, 3); unknown centre or mass of the body (H 11.1-6, 9); least mass, an inequality (H 11.1-8) |
 | Q-CL | Composite laminas, adding (12/0/0/8/8 = 28) | Rectangles, triangles, semicircles (8C-1, H 11.2-5); trapezium split (8C-10); grid shapes (H 11.5-6); show G lies on a line (O 25.2B-4); condition on a dimension (O 25.4B-8(a)) |
 | Q-RM | Parts removed (8/0/0/6/10 = 24) | Hole or notch (WE8.13, H E11.7, O E25.3-3); reverse: where is the hole (O 25.3B-5); region removed found by integration (H 11.5-8(iii)) |
-| Q-WF | Wires and frameworks (4/0/0/0/7 = 11) | Straight sections as particles at midpoints (WE8.14, 8C-6); arc in a frame (WE8.15); frame differs from triangular lamina (8C-7); different line densities (O 25.2B-7, 8) |
+| Q-WF | Wires and frameworks (4/0/0/0/7 = 11) | Straight sections as particles at midpoints (WE8.14, 8C-6); arc in a frame (WE8.15); frame differs from triangular lamina (8C-7); different line densities (O 25.2B-6, 8) |
 | Q-WO | Mixed wire and lamina (1/0/0/0/1 = 2) | Choose the correct equation (C8 WIO8.1); sector and arc together (O A-21) |
 | Q-3D | Composite solids and shells (6/0/0/5/4 = 15) | Shell plus disc or annulus (WE8.16, 8C-13); solid minus solid (8C-12, H 11.4-12); frustum by removing a cone (O 25.3B-10); find a dimension ratio (8C-14, H 11.4-7); thick shell, negative mass (H E11.14) |
 | Q-VR | Volumes of revolution only (0/0/0/19/0 = 19) | Prerequisite; no centre of mass asked (H 11.3, H E11.10–11.11) |
@@ -193,7 +193,7 @@ Textbooks supply no answer sections; the answers in cases.md are working done fo
 
 | Shape | Members |
 |---|---|
-| Forces diagram, maximum angle (or show tan θ), show it slides first | L1-45, L2-8 |
+| Forces diagram, maximum angle (or show tan θ), show, or decide (L2-8(c)), which happens first | L1-45, L2-8 |
 | Solid with a part removed: show G, then toppling angle | L2-4 |
 | Two parts of different densities: a toppling condition fixes a height or gives an equation | L2-16, L2-23 |
 
@@ -222,7 +222,8 @@ Textbooks supply no answer sections; the answers in cases.md are working done fo
 
 | Shape | Members |
 |---|---|
-| Resultant (magnitude or components), then line of action, couple or both | L1-10, L1-27, L1-43, L1-50, L1-54, L1-57, L2-1, L2-19, L2-27 |
+| Resultant (magnitude or components), then line of action, couple or both | L1-27, L1-43, L1-50, L1-54, L1-57, L2-1, L2-19 |
+| Line of action given (parallel to an axis): a zero component gives one unknown, moments give the other; L1-10 then asks the couple at O | L1-10, L2-27 |
 | Force-and-couple equivalence or a system that is a couple: find unknowns | L1-4, L1-16, L1-31, L2-7, L2-15, L2-30 |
 | One-mark moment or couple | C-5, C-10 |
 
@@ -230,7 +231,7 @@ Textbooks supply no answer sections; the answers in cases.md are working done fo
 
 | Shape | Members |
 |---|---|
-| Moment of a force about a point by **r** × **F**, then magnitude, angle or reasoning | C-2, L1-9, L1-25, L1-32, L2-17, L2-24 |
+| Moment of a force about a point by **r** × **F**, then magnitude, angle or reasoning (L2-24 stops at the moment vector) | C-2, L1-9, L1-25, L1-32, L2-17, L2-24 |
 | Forces forming a couple: resultant, or unknown force or constants, then the moment (L1-14 also explains why it is a couple; L2-22 stops at the force) | L1-14, L1-37, L1-42, L2-12, L2-22, L2-28 |
 | Equivalent force and couple, or the extra force for equilibrium | L1-6 (defective, §8), L1-22 |
 
@@ -251,8 +252,8 @@ Each list is complete for the 108 entries; an entry can be in several. Counts by
 | D-EXP | A reason or explanation in words (16 parts in 15 entries) | L1-1(a), 2(a), 12(e), 14(c), 18(a), 21(d), 23(d), 25(b)(ii), 28(a), 35(b), 36(a), 40(a)(d); L2-5(a), 17(b)(ii), 25(b) |
 | D-ASM | A modelling assumption asked (3) | C-4(b), C-13, C-14(a) |
 | D-FD | A force or line-of-action diagram asked (14) | L1-2, 7, 15, 19, 29, 45, 46, 51, 53, 58, 60; L2-3, 6, 8 |
-| D-LAD | Ladder (8) | L1-7, 24, 29, 46, 51, 56; L2-6; C-13 |
-| D-LOA | Line of action, a point on it or its axis intercept asked (11) | L1-10, 16, 27, 43, 50, 54, 57, 60; L2-1, 19, 27 |
+| D-LAD | Described as a ladder (8); C-9(b) is also a loaded rod leaning on a smooth wall | L1-7, 24, 29, 46, 51, 56; L2-6; C-13 |
+| D-LOA | Line of action, a point on it or its axis intercept (11): asked (9) or given (2: L1-10, L2-27) | L1-10, 16, 27, 43, 50, 54, 57, 60; L2-1, 19, 27 |
 
 No current-pack entry asks for the line of action of a resultant (D-LOA has no C member).
 
@@ -266,19 +267,19 @@ Current-report errors are R1–R36 ([exam-record-current §4](exam-record-curren
 |---|---|---|---|---|
 | T1 | Wrong mass model: areas not used or used wrongly, thickness or density dropped, a part or particle omitted or added twice, Σmx = (Σm)x̄ not used | R1 (x̄ = ȳ) | E5, E7, E37, E38, E54, E58 | L1-12(a)(b) areas for masses, triangle's centre; 17 lamina ignored; 18(b) areas (condoned); 23(a) masses from areas unasked; 30 masses halved or lamina treated, x̄ and ȳ swapped; 47(a) areas as masses; 48(b)(i) wrong centre for combined rods, rectangle's area; 49(a)(ii)(iii) double thickness ignored; 52 circle areas, hole added, 5π remainder; 55(b); 59(a) other methods less successful |
 | T2 | Wrong distance or reference point | R11, R14, R19, R21 | E20, E28, E29, E34, E35, E39 | L1-1(c) distance from the top edge; 18(b) 6 for 8 cm; 33(b)(i) 3.5r for 2.5r; 35(c) placing X and G; 36(b) 5 for 35 cm; 40(c) not subtracted from 10; 55(a) sometimes 3 cm |
-| T3 | Wrong angle or trigonometry; rounding instruction | R7, R13, R20, R32, R33 | E8, E30, E51, E52, E76 | L1-1(c) vertical for horizontal, not nearest degree; 8(b) angles to a point distance; 12(c) vertical for horizontal; 15(b)(ii) r/d ratio; 36(c) nearest degree; 41(c) sine or cosine for tangent, inverted; 45(b) inverted ratio; 47(b) trigonometry; 51(a) sin and cos where tan suffices; 55(c) triangle, cancelling; 56 calculator angle; 60(b) hinge-force direction for rod's angle |
+| T3 | Wrong angle or trigonometry; rounding instruction | R7, R13, R20, R32, R33 | E8, E30, E51, E52, E76 | L1-1(c) vertical for horizontal, not nearest degree; 8(b) angles to a point distance; 12(c) vertical for horizontal; 15(b)(ii) r/d ratio; 36(c) nearest degree; 41(c) sine or cosine for tangent, inverted; 45(b) inverted ratio; 47(b) trigonometry; 51(b) sin and cos where tan suffices; 55(c) triangle, cancelling; 56 calculator angle; 60(b) hinge-force direction for rod's angle |
 | T4 | Wrong kind of formula or method: lamina formula for a solid or solid for lamina, quoting where integration or derivation is required, hand integration where not needed | R5, R6, R8, R17, R18 | E18, E31, E43, E62 | L1-3(a) 3D formulae; 26(a) first principles; 33(a) 2D formula |
 | T5 | Integration, algebra and arithmetic slips | R31 | E19, E32, E33, E44, E59, E63, E64, E65, E69 | L1-2(c) algebra to reach the result; 9(c) squaring, quadratic; 11(a) volume recalculated, π left in; 20(a) integral not evaluated; 20(c)(i) ½ lost; 26(a) limits, unfinished; 38(b) π lost; 44(a)(ii) integration; 44(b)(iii) semicircle area; 46(c) later slips |
-| T6 | "Show that" or "prove": conclusion, density, π, full working | R9, R10, R16, R30 | E21 | L1-3(a), 27(a), 32(c), 37(a)(ii) full working; 5 reason for the inequality; 15(a) formulae before cancelling π; 34(a) result not related to the line CH; 53(b) no reason the angle must be larger |
+| T6 | "Show that" or "prove": conclusion, density, π, full working | R9, R10, R16, R30 | E21, E36 | L1-3(a), 27(a), 32(c), 37(a)(ii) full working; 5 reason for the inequality; 15(a) formulae before cancelling π; 34(a) result not related to the line CH; 53(b) no reason the angle must be larger |
 | T7 | Explanation in words missing or wrong | R29 (accepted; wording preference) | E6, E60, E61 | L1-1(a) symmetry not stated; 2(a) smoothness not given; 12(e) "centre of mass" for "centre of the lamina"; 18(a) uniformity for symmetry; 23(d); 36(a) "symmetrical" or equal area; 40(a) a moment equation |
 | T8 | Forces diagram and contact forces | – | E2, E4, E10, E11, E46, E72 | L1-2(b) reaction not through O; 7(a), 29(a) friction wrong way; 15(b)(i), 45(a) not concurrent; 19(a) friction at the wrong contact; 46(a) force omitted or wrong direction; 53(a) hinge reaction; 56(a) ladder's weight omitted; 58(a) block drawn turned 45° |
 | T9 | Moment equations: distance, angle or force missing; wrong pairing; no moments at all; choice of point | R15, R23, R24, R26, R27, R28 | E1, E13, E14, E15, E16, E47, E48, E73 | L1-4(a) non-perpendicular distance; 7(b)(i), 19(b), 24(b), 29(c) distance or angle missing; 21(a) P sin θ; 31(b) midpoint gives three moments; 34(b)(i) force omitted; 54(b)(i) weak with moments |
 | T10 | g omitted or misused | – | E17 | L1-5 (0.4 for 0.4g); 8(b) |
 | T11 | Signs, senses and conventions | – | E9, E25, E71 | L1-4(a) sign errors and ±d; 10(b)(ii) senses mixed; 16(a) sign or magnitude; 27(b)(i) inconsistent directions; 31(a) signs |
 | T12 | Vector moments: **F** × **r**, scalar product, determinant slips, wrong vector **r**, magnitude for vector | R2, R3, R4 | E26, E40, E41, E55, E56, E57, E68 | L1-4(a) order of **r** × **F**; 4(b) magnitudes for vectors; 6(b) signs, **F** × **r**; 6(c) signs not reversed, magnitudes, x = z = 0 missed; 9(a), 14(b), 22(a), 25(b)(i), 32(b), 42(b) order or determinant slips; 10(b)(ii), 43(a)(ii) **r** × **F** used where a 2D moment was quicker; 32(d) scalar and vector products mixed; 37(b) a determinant missing |
-| T13 | Resultants, equivalent systems and couples; conditions not set up | – | E3, E36, E45, E53, E66, E67, E70 | L1-10(c) couple not understood; 14(c) zero resultant and moment not both cited; 16(a) cancelling not commented; 16(b)(i) a left in; 16(b)(ii) "8d"; 27(b)(i) magnitude for x-component; 27(b)(ii) vector equation; 37(a)(i) sum given for F; 43(a)(ii) total resultant for x-component; 49(b) couple; 50 superimposed diagrams, unasked working; 54(b)(i) magnitude not stated; 54(c) no sketch; 57(a) not tackled |
+| T13 | Resultants, equivalent systems and couples; conditions not set up | – | E3, E45, E53, E66, E67, E70 | L1-10(c) couple not understood; 14(c) zero resultant and moment not both cited; 16(a) cancelling not commented; 16(b)(i) a left in; 16(b)(ii) "8d"; 27(b)(i) magnitude for x-component; 27(b)(ii) vector equation; 37(a)(i) sum given for F; 43(a)(ii) total resultant for x-component; 49(b) couple; 50 superimposed diagrams, unasked working; 54(b)(i) magnitude not stated; 54(c) no sketch; 57(a), (b)(i) not tackled |
 | T14 | Toppling, sliding and inequalities | R12, R34, R35, R36 | E12, E22, E23, E24, E74, E75 | L1-5, 21(c) reversed; 15(c) no explicit comparison; 34(b)(ii) handling inequalities; 39(b)(c) "=" or wrong sign; 53(b) inequality |
-| T15 | Not attempted or no strategy | R22, R25 | E27, E42, E50, E77 | L1-57(a) |
+| T15 | Not attempted or no strategy | R22, R25 | E27, E42, E50, E77 | L1-57(a), (b)(i) |
 
 E49 is in no theme: that part was generally done well and the report records no error. Reports also record strengths; they are in the record rows, not here.
 
@@ -287,11 +288,11 @@ E49 is in no theme: that part was generally done well and the report records no 
 | Id | Expectation | Evidence |
 |---|---|---|
 | M1 | In the current pack, method marks often condone a missing density, but the final reasoning mark of each show/prove integration requires it: C-3(a), C-4(a)(i), C-14(b); C-7(a) requires density **and π** | Cm pp 2, 3, 5, 10; reports R9, R16, R30 |
-| M2 | The reasoning mark for a 3D moment requires **r** × **F**, not **F** × **r** | C-2 (Cm p2, report p14) |
+| M2 | If the vector product is used it must be **r** × **F**: **F** × **r** loses the final reasoning mark. When only the magnitude is asked, finding the angle by the scalar product and then \|**r**\|\|**F**\| sin θ also gained full marks (the report says most who tried it could not give an exact answer, a few did) | C-2 (Cm p2; report p14) |
 | M3 | "Uniform" earns its own mark; other wording was accepted but the word is preferred | C-4(b), C-13, C-14(a); R29 |
 | M4 | Follow-through is given from a wrong centre of mass into later parts in some entries, sometimes only if earlier method marks were earned | C-4(a)(ii), C-11(b), C-15(b), C-16 |
-| M5 | A printed answer needs a complete argument: the integrals or equations stated, with density (and π for a solid) in an integration proof, and the conclusion. The integration itself need not be worked by hand on the current paper: C-7(a), a "show that", allowed the stated integrals to be evaluated on a calculator for full marks. Legacy reports asked for full working | C-7(a) report (Cm p15); legacy reports L1-3(a), 27(a), 32(c), 37(a)(ii) |
-| M6 | Slide-or-topple answers need both cases and an explicit comparison and reason | L1-5, L1-15(c), C-9(b)(iii) ("fully justify") |
+| M5 | A printed answer needs a complete argument: the integrals or equations stated, with density (and π for a solid) in an integration proof on the current paper (M1; the Legacy 2 schemes for L2-14(a), 18(b), 26(b)(i) and 29(b) do not require it), and the conclusion. A printed answer may not be assumed in order to prove it (L2-15 scheme: M1 A1 only), though it may be carried into later parts (L2-4 report). The integration itself need not be worked by hand on the current paper: C-7(a), a "show that", allowed the stated integrals to be evaluated on a calculator for full marks. Legacy reports asked for full working | C-7(a) report (Cm p15); legacy reports L1-3(a), 27(a), 32(c), 37(a)(ii) |
+| M6 | Slide-or-topple answers need both cases and an explicit comparison and reason. "Before" needs a strict inequality: ≤ lost one mark in L2-11(c); μ ≥ 2 is called incorrect in C-14(c)(ii) | L1-5, L1-15(c), C-9(b)(iii) ("fully justify"); L2-11(c) scheme (L2m p16); C-14 report (Cm p15) |
 | M7 | Accuracy instructions are enforced: nearest degree; a 2 significant figure decimal for 7/34 not accepted | R33; L1-36(c); E76 |
 | M8 | Units can be insisted on where the question prints none | L1-49(b) scheme (J: harsh) |
 | M9 | A defective question can carry an allowance: C-12 accepts 2.5 m without incorrect working | Cm p8 |

@@ -238,6 +238,7 @@ Each row is one error or difficulty the report names; wording is mine. Page = L2
 | D12 | L2-28(b) scheme (p35) | "−2i − 11j + 30k + −1li − 3j − 16k" | −2i + 11j + 30k and −11i − 3j − 16k; the total −13i + 8j + 14k is right |
 | D13 | L2-4(b) scheme (p5), L2-8(b) scheme (p11) | tan⁻¹ applied to the numerator only ("tan⁻¹ r" over 43r/32; "tan⁻¹ a" over 3a/2); L2-4(b) answer left as > 36.7° | tan⁻¹ of the whole fraction; the question asks for the nearest degree, 37° |
 | D14 | L2-6(b)(ii) scheme (p9) | "≈ 3.71 (3.5051)" | 3.71; the bracketed value is unexplained |
+| D15 | L2-12(a)(i) scheme (p16) | F = {(8i + j − 2k) + (−4i + 2j + 14k)} = −4i − 3j − 12k | A minus sign is missing before the braces, F = −{…}; the answer is right |
 | D15 | L2-6(b)(i) question (p4) | "the force in the ladder at A" | The wall's reaction on the ladder at A |
 | D16 | L2-16(b) scheme note (p21) | "for r/5 or 5r = result in (a)" | 5r follows from tan θ = r/x̄; r/5 does not |
 | D17 | L2-28 report (p45) | "In part (c)" | No part (c) exists |
@@ -277,7 +278,7 @@ No question figure: L2-1, 12, 17, 18, 19, 22, 24, 26, 27, 28 and 30 (L2-30 has a
 
 - Same template with changed data: L2-12 and L2-28 (force completing a couple, its magnitude, the couple's moment); L2-22 is the first two parts alone.
 - L2-11 and L2-31: block pulled at a top edge; L2-11(c) bounds tan θ for toppling first, L2-31(c) bounds μ for sliding first. L2-20 is the inclined-plane, horizontal-force version.
-- L2-13 and L2-32: two-rectangle laminas with the same three-part chain.
+- L2-13 and L2-32: rectangle composites (two rectangles; three identical rectangles) with the same three-part chain.
 
 ## Not done or not verified
 
