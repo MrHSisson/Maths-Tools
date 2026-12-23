@@ -1,0 +1,128 @@
+# MD correction register
+
+Self-checked, audited by Sonnet agents (full, §F) and Opus agents (all supplied pages, in two rounds: §G focused, §H the remainder); not independently approved. Earlier findings are those in the old [review](../../mechanics/MD-circular-motion/review.md) and in the MD bullet of [brief.md](../brief.md). The old files were not edited.
+
+## A. Earlier findings F-MD-1 to F-MD-15
+
+| Finding | How it is handled now |
+|---|---|
+| F-MD-1 (C-12 and C-28 whole chains) | The current record has all parts of both (C-12 (a)–(d), 12 marks; C-28 (a)–(d), 8 marks); each sits whole in one family (F9a, F11c) |
+| F-MD-2 (printed totals against code counts) | L2-13(b) four codes for 3 marks, L2-29(a)(ii) five for 4, L2-16(b)(i) 3 shown for 4 and parts 15 against [16], C-16 total 6 against 9: kept in the records and catalogues §11. L2-16, L2-26, L2-27, C-16 and C-18 scheme pages viewed again |
+| F-MD-3 (reports 22 and 23 repeat) | Recorded in the legacy record; catalogues §9.1 states there is no report evidence for L2-23(d) |
+| F-MD-4 (O24 worked examples, section start, exercises) | Cases use separate IDs for worked examples (Eg), exercise questions and assessment questions, with printed pages |
+| F-MD-5 (L2-28(b)(i)) | 11mg/15 upward; scheme page viewed again and re-derived; catalogues §11 |
+| F-MD-6 (L2-16(b)(i) missing ½) | Confirmed on the page (L2m p25); catalogues §11 |
+| F-MD-7 (L2-27(b) √300/20) | Confirmed on the page (L2m p38); catalogues §11 |
+| F-MD-8 to F-MD-15 | The old review gives them only as one grouped line, so they cannot be traced one by one. The five matters it names are handled as: theory and figure spans (books-notes and cases page locators); angular acceleration split from constraint work (T15 and MD-S4 against T12 and T13); banking isolated (T9, MD-S3, MD-F10); orbit questions excluded from MD content (MD-S6); L1-6, L1-7 and L1-11 recomputed (the legacy record solves every entry from the question; these three were also rechecked while writing: u = 3√(ag) and u:v = 3:√5; k = −9; v = ½√(ag) and 29:5) |
+
+## B. Items in the brief
+
+| Item | Handling |
+|---|---|
+| H12 12.1 angular acceleration against constraints | Exercise 12.1 rows are in T15 (outside the named content, MD-S4); tension, reaction and completion rows are in T12 and T13. H12 12.1-5(iii), a force at the top of a wheel, is in T12 |
+| O24 24.1B banking against vector description | 24.1B banking rows are in T9 and vector rows (24.1A) in T10; other 24.1B questions are in T3, T4, T8 and T16 |
+| Level labels | Only Cambridge (A badge, chapter openers) and Oxford ("Full A Level") print levels; Hodder prints none (books-notes). Exam packs print none |
+| Orbital exclusions | MD-S6 |
+| C7 Q11 continuation | Cambridge 7B-11 runs over pp22–23 (parts in T11, T13, T14). Mixed Q11 (p26) is L1-21 |
+| Projectile transitions | MD-C6; only L2-12(b) has free flight, after a deliberate release |
+| C-16 total; L2-13, 16, 27, 28, 29; reports 22–23 | As F-MD-2, 3, 5, 6, 7 |
+| L2-28(b)(i) top reaction | Re-derived: 11mg/15, upward |
+| L1-6, 7, 11 | As F-MD-8 to 15 |
+
+## C. Changes made to this rerun's evidence records while writing
+
+| Record | Was | Now | Checked against |
+|---|---|---|---|
+| books-notes (level labels) | "elastic energy and Hooke's law belong to MC6" | Hooke's law is MC4, elastic energy MC6 | MC catalogues §3 |
+| books-notes (AQA tags) | "not matched to papers" | the tagged Cambridge questions match Legacy 1 entries (catalogues §6.1); original papers still unchecked | C4 pp26–27, C7 pp26–28 |
+| exam-record-legacy (errors by kind) | some report statements were not in the grouped table (L1-21(b), L1-26(b), L2-3(c), L2-5(b), L2-7(a), L2-12(c), L2-20(b), L2-21, L2-25(a)(ii), L2-30(b)) | six rows added | the record's own Report column |
+
+## D. Points settled in this rewrite (judgements, marked in the catalogues)
+
+- Banked tracks, friction, tangential and angular acceleration and elastic strings: MD-S1 to S4.
+- The complete-circle condition is named in MD6, is not asked in the current pack and is asked in the legacy packs: MD-S7.
+- Strict inequality against equality at the threshold: stated per object, MD-C1 and MD-C2.
+- Hodder's "ω² ≥ g/r throughout" applies to complete circles only (H12-2).
+
+## E. Open
+
+- The overview files and textbook case tables have had a full Sonnet-agent audit (§F) and two Opus-agent rounds (§G, §H), not an independent approval.
+- The AS/A-level reading of the exam entries rests on content only.
+
+## F. Audit, Sonnet round
+
+Three fresh-context Sonnet agents audited the rebuild on 22 Dec 2026 against `../audit-criteria.md` (reports in `agent-audit/`). Findings were checked against the source page or recomputed before the files were changed. This is an agent audit and its fixes, not an independent approval.
+
+| Part | Blockers | Discrepancies |
+|---|---|---|
+| Current papers and specification (`sonnet-current.md`) | 1 | 7 |
+| Legacy papers (`sonnet-legacy.md`) | 0 | 14 |
+| Textbooks (`sonnet-books.md`) | 1 (the same point) | 2 |
+| Total, counting the shared blocker once | 1 | 23 |
+
+**Blocker: the level of numerical friction.** The folder said Cambridge used μ freely and that one book marked it A level. Cambridge marks it too (the badged coefficient-of-friction box and Ex 4B Q6–9, C4 pp11–12; Mixed Q5, p23), though its reprinted past question Mixed Q18 (p26) is unbadged; Oxford states that μ is an A level topic (O p267); Hodder prints no level (H p161). The specification clauses read name neither friction nor μ, so the reading that F = μR is A level and that an AS question gives friction as a force is a judgement (J). **Fixed** in catalogues (MD-S1, MD-F9, §7.2 totals, §11), roadmap (Stage 3, §3 and §7) and books-notes (chapter 4 note, level labels, conflicts row 4). The AS-content group of 26 entries and 130 marks now says that six of them use μ (42 marks), leaving 20 entries and 88 marks. The case rows already carried the books' level marks; the exam records, coverage and guide made no level claim about μ.
+
+**Main discrepancies fixed.**
+
+| Area | Fix |
+|---|---|
+| Error table (catalogues §9.1) | rows that did not show a kind of error removed from E7 and moved to the kinds they do show; missing entries added to E1, E2, E4, E5, E11, E13 and E14; L1-5, L1-31(b) and the radius-direction wording removed; C#13 moved from E4 to E1; the legacy record's summary row for taut and contact conditions reworded |
+| Marking and figures | the L2-14(a) conflict wording, the force-diagram row, the 1 s.f. point for C-23, L1-9 added to the figure table, L2-14(b)(iii) added to MD-S7 |
+| Roadmap | angular acceleration added to "Not MD here"; elastic energy only in L2-13(e); C-21 no longer cited for a μ inequality; a paraphrase no longer quoted as report wording; L1-20(b) |
+| Books | C7-1 is a rounded 0.12g, not a dropped g; friction as a given force appears in Oxford before Example 9.2-1 |
+| Exam records | scheme and report page locators; C-28(d) in the friction list; the C-13 report's opening remark; L2-19 and the conical pendulum list in the repeats paragraph |
+
+**Not applied.** Legacy D4 named only L1-16(b), L1-26(a) and L2-19(a) as the legacy entries to keep in E7. L1-13(a) is kept there as well: its report says candidates equated the energies at the lowest and highest points, which takes the speed at the top as zero, and the finding did not list it among the rows that fail to show the error.
+
+## G. Audit, Opus round (focused)
+
+This was a **focused** audit, not a full one: two fresh-context Opus agents checked the rules, the scope readings and targeted source pages against `../audit-criteria.md` (reports `agent-audit/opus-statements.md` and `agent-audit/opus-sources.md`). Each finding was checked against the source page or recomputed before the files were changed. This is an agent audit and its fixes, not an independent approval.
+
+| Part | Blockers | Discrepancies |
+|---|---|---|
+| Statements (`opus-statements.md`) | 2 | 7 |
+| Sources (`opus-sources.md`) | 0 | 6 |
+| Total as reported (some discrepancies overlap between the two) | 2 | 13 |
+
+**Blocker 1: the conical pendulum chain.** Vertical-first was given for all nine F5a entries, but three (31 marks) ask for the angle with neither angle nor tension given. **Fixed:** F5a is now the six angle-or-tension-given entries (45 marks) and a new F5e holds L1-14, L1-28 and L2-8 (31 marks), split by whether l or r is known; tan θ = rω²/g added to MD-F6 and roadmap Stage 5; the roadmap §3 row split in two. The F5 family totals (14 entries, 120 marks) do not change.
+
+**Blocker 2: the elastic string equation.** "Usually a quadratic in x" holds only with the speed given; with ω given it is linear (O p268, 20 rpm, x = 4.7 cm recomputed). **Fixed** in roadmap Stage 3 and §3, MD-F8 (both forms, and mlω² < λ as a judgement) and F4a.
+
+**Main other fixes.**
+
+| Area | Fix |
+|---|---|
+| Deriving results | new §10 row and roadmap notes: quoting k = 2.5 from memory failed; T = mlω² quoted without resolving criticised; one scheme credits a quoted tan θ relation |
+| Vertical circle | strict T > 0 in L2-14(b)(iii) and Cambridge Key points 7.3, 7.4; "just reaches the top" (H p297); general form for MD-C5; θ below the horizontal in MD-F13; constant-ω exception in roadmap §3 |
+| Other conditions | breaking tension; particle on a table with a string at an angle; spherical bowl |
+| Errors and marking | L1-13(a) removed from E7 (its scheme accepts comparing energies) and §10 gives both routes; L1-5 added to E2 and E4, the R = mg wording to E4, L1-17 to E5, L1-19(a) to E11; the constant-acceleration row now separates "earns nothing" from "wrong or invalid" |
+
+The "Not applied" note in §F, keeping L1-13(a) in E7, is **superseded** by the row above.
+
+**Not applied.** No finding was rejected.
+
+**What the reports say they did not check.** Neither was a full audit. Statements agent: all source pages other than those it lists; cases.md groups T0–T4, T9–T11 and T14–T16; textbook answers; page locators; the show/prove count; the matching of the 17 entries shared with MC; the figure table; the §6 row counts; the printed-defect list beyond the items it names; the exam entries were not re-solved apart from the elastic, conical and vertical-circle relations. Sources agent: the legacy question papers as images (text of a few L2 pages only) and the other legacy scheme pages; current scheme pages 1–4; all textbook pages not in its list, including most exercises and Oxford's banking pages; Oxford's notes in books-notes and the case rows one by one; counts and family totals; the specification clause for Hooke's law at AS.
+
+## H. Audit, second Opus round
+
+Two fresh-context Opus agents covered what the focused round (§G) left out, against `../audit-criteria.md` (reports `agent-audit/opus-rest-papers.md` and `agent-audit/opus-rest-books.md`). With §G, Opus agents have now viewed every supplied source page. The papers agent viewed every question, scheme and report page as an image, re-solved all 90 entries and checked all 243 part rows. The books agent viewed all 136 textbook pages and compared all 496 rows. Each finding was checked against the source page before the files were changed. This is an agent audit and its fixes, not an independent approval.
+
+| Part | Blockers | Discrepancies |
+|---|---|---|
+| Papers, schemes, reports and exam records (`opus-rest-papers.md`) | 0 | 6 |
+| Textbooks (`opus-rest-books.md`) | 0 | 6 |
+| Total | 0 | 12 |
+
+**Main fixes.**
+
+| Area | Fix |
+|---|---|
+| Threshold and inequalities | L1-26(a) is a string, not a track; the "keep the inequality" marking row now separates a printed inequality from a greatest or least value, where "=" is accepted; Cambridge's exercises ask for boundary values although its key points are strict |
+| Marking | L1-6(a) moved to the parts where constant-acceleration work earns nothing (scheme); force-diagram allowances for C-21(a) and L2-13(a) added |
+| L2-28(b)(i) | the scheme's own line gives +11/15 mg after a sign change; the answer 11mg/15 upward is unchanged |
+| Books | no supplied book page joins a vertical circle to a collision (roadmap, catalogues §6, T14 title); Cambridge refers to the angular constant-acceleration equations on a page not supplied; new printed defect C7-12; MD-F11 page locators and the cone-with-string cases; four rows of the figures table |
+| Exam records | C-1 "circle"; C-24 second sin or cos allowance; stray note on L1m p5 |
+
+**Not applied.** No finding was rejected. In the MD-F11 row the pages for a cone with a string are also split into inside (C4) and outside (O) surfaces, which goes slightly beyond the finding.
+
+**What was not reached.** Publisher answers, the Hodder note on p315 and the Cambridge "Focus on" pages are not in the files. The books agent compared C7 WE7.6(d) with the book's value only. The papers agent's re-solving was not blind (it had read the recorded answers first). The two supplied specification pages were viewed in the first round (§G), not again. No Opus agent checked the matching of the 17 entries shared with MC (the MC record was not opened), or the specification clause for Hooke's law at AS, which rests on the MC folder.

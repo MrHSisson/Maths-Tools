@@ -31,6 +31,23 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-22 — Further Mechanics extraction corrections
+
+Updated the textbook locators and exercise comparisons for dimensional analysis, momentum and collisions, circular motion, and centres of mass and moments. The exam lookups now flag errors in the printed sources. All four topics await independent recheck.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, Mechanics Layer 1b corrections.
+
+## 2026-12-22 — Knowledge Base tab shows the rebuilt Mechanics records
+
+The Knowledge Base tab now shows the rebuilt records for Dimensional Analysis, Momentum and Collisions, Work, Energy and Power, Circular Motion, and Centres of Mass and Moments. It opens on the roadmap, hides page and entry references until asked for, and has an "On this page" list. Each topic states its audit status. None is independently approved.
+
+Agent: Claude Code
+
+The Mechanics MA to ME records were audited by further agents before merging, and two reports compare them with the current tools (specs/ideas).
+
+Notes: Maths Tools — Build Log, Mechanics Knowledge Base reruns.
+
 ## 2026-12-22 — Network Flows diagrams
 
 Network Flows now uses the small junctions and separate italic letters from Networks. Capacities and min–max pairs sit beside the arcs, leaving the lines visible alongside the circled flows.

@@ -329,7 +329,7 @@ export default function LandingPage(): JSX.Element {
                         <button type="button" onClick={() => { setMenuOpen(false); openProjectPlan(); }}
                           className="flex w-full items-center gap-3 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-800 px-4 py-3 text-left text-white shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lift">
                           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/15"><MapIcon size={20} /></span>
-                          <span className="min-w-0 flex-1"><span className="block text-base font-semibold leading-tight">Project plan</span><span className="block text-xs text-indigo-100">Tools, decks and what is next</span></span>
+                          <span className="min-w-0 flex-1"><span className="block text-base font-semibold leading-tight">Project dashboard</span><span className="block text-xs text-indigo-100">Tools, decks and what is next</span></span>
                         </button>
                         <button type="button" onClick={() => { void lockDevMode(); }} className="flex w-full items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100">
                           <LogOut size={16} /> Log out of admin
@@ -441,6 +441,8 @@ export default function LandingPage(): JSX.Element {
           if (q && visibleTools.length === 0) return null;
           // Within the Classroom tab, a strand with nothing to show (Workshop outside Developing-tools mode) is left out rather than saying "Coming soon".
           if (category.subject === 'Classroom' && visibleTools.length === 0) return null;
+          // The Workshop pages are development spaces, reached from the Project dashboard (Workbench), never listed beside the classroom tools.
+          if (category.name === 'Workshop') return null;
 
           return (
             <section key={category.name} className="mb-10 sm:mb-12">

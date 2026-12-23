@@ -197,7 +197,7 @@ export function WhiteboardView(props: WhiteboardViewProps) {
   );
 
   const makeRightPanel = (isFS: boolean) => (
-    <div style={{ flex: 1, height: "100%", position: "relative", overflow: "hidden", backgroundColor: presenterMode ? "#000" : (isFS ? fsWorkingBg : stepBg), borderRadius: isFS ? 0 : undefined }} className={isFS ? "" : `flex-1 rounded-xl border border-slate-300 shadow-pane${presenterMode ? "" : " ts-work"}`}>
+    <div style={{ flex: 1, height: "100%", position: "relative", overflow: "hidden", backgroundColor: presenterMode ? "#000" : (isFS ? fsWorkingBg : stepBg), borderRadius: isFS ? 0 : undefined }} className={isFS ? (presenterMode ? "" : "ts-work") : `flex-1 rounded-xl border border-slate-300 shadow-pane${presenterMode ? "" : " ts-work"}`}>
       {presenterMode && <CameraBoard camera={props.vis}/>}
       {workingScaffold && workingScaffold.placement === "workingCorner" && !presenterMode && !scaffoldHidden && (
         <div style={{ position: "absolute", top: 10, left: 10, width: (workingScaffold.cornerWidth ?? 190) * (isFS ? 1.4 : 1), zIndex: 5 }}>

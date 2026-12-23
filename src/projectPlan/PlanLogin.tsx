@@ -19,7 +19,7 @@ export default function PlanLogin({ onClose, onUnlocked }: { onClose: () => void
         }}
         className="flex h-full w-full max-w-sm flex-col bg-white p-6 shadow-2xl">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-slate-500"><Lock size={16} /><span className="text-sm font-semibold">Project plan</span></div>
+          <div className="flex items-center gap-2 text-slate-500"><Lock size={16} /><span className="text-sm font-semibold">Project dashboard</span></div>
           <button type="button" onClick={onClose} aria-label="Close" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><X size={20} /></button>
         </div>
         <h2 className="mt-4 text-2xl font-semibold text-slate-900">Log in</h2>

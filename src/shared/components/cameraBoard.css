@@ -27,3 +27,19 @@
 @container (max-width: 540px) {
   .camera-stage { flex-direction:column; }
 }
+
+/* Full-screen stage with a slim floating bar: the picture is the page, the controls stay out of its way. Everything else is in More. */
+.camera-bar { position:absolute; left:50%; bottom:12px; transform:translateX(-50%); z-index:5; max-width:calc(100% - 16px); flex-wrap:nowrap; gap:2px; padding:4px 6px; background:#101b30ec; border:1px solid #334155; border-radius:16px; box-shadow:0 6px 20px rgba(0,0,0,.45); }
+.camera-bar .camera-control > span { display:none; }
+.camera-bar .camera-control { min-height:40px; min-width:40px; padding:6px; }
+.camera-zoom { min-width:2.6em; text-align:center; font-size:12px; color:#cbd5e1; }
+.camera-panel { position:absolute; left:50%; bottom:68px; transform:translateX(-50%); z-index:6; max-width:calc(100% - 16px); border:1px solid #334155; border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,.45); }
+.camera-panel .camera-control > span { display:inline; }
+.camera-board > .camera-tools:not(.camera-bar) { position:absolute; left:50%; bottom:68px; transform:translateX(-50%); z-index:6; border:1px solid #334155; border-radius:14px; }
+@container (max-width: 540px) {
+  .camera-bar { gap:0; padding:3px 4px; }
+  .camera-bar .camera-control { min-width:36px; padding:5px; }
+}
+.camera-panel.camera-more { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:2px; width:min(620px,calc(100% - 16px)); max-height:65%; justify-items:stretch; }
+.camera-panel.camera-more .camera-control[aria-label] { flex-direction:row; justify-content:flex-start; gap:8px; font-size:13px; padding:6px 10px; }
+.camera-panel.camera-more .camera-control[aria-label] > span { display:inline; }

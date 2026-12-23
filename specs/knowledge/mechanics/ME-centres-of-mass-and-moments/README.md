@@ -1,6 +1,6 @@
 # ME · Centres of mass and moments
 
-**Layer 1b awaits Claude.** [Private index](https://drive.google.com/file/d/1-uqcg-vmjkf49Y11iTkCD4rrAh5QMrhd/view) · [Scope and gaps](review.md) · [Machine handoff](handoff.json)
+**Layer 1b corrections await Claude’s recheck.** [Private index](https://drive.google.com/file/d/1-uqcg-vmjkf49Y11iTkCD4rrAh5QMrhd/view) · [Scope and gaps](review.md) · [Machine handoff](handoff.json)
 
 Centres of mass and moments. ME1–6 at A-level only. A-level PDF 21–22, print 22–23. 434 supplied page positions across 15 working PDFs, 108 exam entries and 101 numbered reports. Exclude surrounding clauses and unavailable material.
 

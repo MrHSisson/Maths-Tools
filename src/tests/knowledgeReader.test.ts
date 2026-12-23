@@ -1,38 +1,46 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { GET } from "../../api/knowledge";
 import { devCookie } from "../../api/_devSession";
+import { readerTopics } from "../../api/_knowledgeTopics";
+import { isCitation } from "../knowledge/citations";
 
 afterEach(() => vi.unstubAllEnvs());
-const request = (id: string, cookie = "") => GET(new Request("https://example.org/api/knowledge?section=" + encodeURIComponent(id), { headers: { cookie } }));
+const get = (query: string, cookie = "") => GET(new Request("https://example.org/api/knowledge?" + query, { headers: { cookie } }));
+const request = (id: string, cookie = "") => get("section=" + encodeURIComponent(id), cookie);
 
 it("keeps records private and restricts reads to the catalogue", async () => {
   vi.stubEnv("DEVELOPING_TOOLS_PASSWORD", "test-only");
-  expect((await request("review")).status).toBe(401);
-  expect((await request("review", devCookie("invalid"))).status).toBe(401);
-  for (const id of ["../workflow", "manifest", "handoff", "constructor"])
+  expect((await request("roadmap")).status).toBe(401);
+  expect((await request("roadmap", devCookie("invalid"))).status).toBe(401);
+  for (const id of ["../workflow", "../brief", "manifest", "handoff", "constructor"])
     expect((await request(id, devCookie("test-only"))).status).toBe(404);
 });
 
-it("serves each reader section from the repository with scoped review limits", async () => {
+it("serves every listed section of every topic from the repository, with its status", async () => {
   vi.stubEnv("DEVELOPING_TOOLS_PASSWORD", "test-only");
   const cookie = devCookie("test-only");
-  const page = await (await request("mathematics", cookie)).json();
-  expect(page.markdown).toContain("MC-K3");
-  expect(page.limits.length).toBeGreaterThan(0);
-  for (const [id] of page.sections) {
-    const result = await request(id, cookie);
-    expect(result.headers.get("cache-control")).toContain("no-store");
-    expect((await result.json()).markdown).toMatch(/^#/);
+  for (const [topic, entry] of readerTopics) {
+    expect(entry.status).toContain("Not independently approved");
+    for (const [id] of entry.sections) {
+      const result = await get("topic=" + topic + "&section=" + id, cookie);
+      expect(result.headers.get("cache-control")).toContain("no-store");
+      expect((await result.json()).markdown).toMatch(/^#/);
+    }
   }
 });
 
 it("only opens registered topics, with or without a section", async () => {
   vi.stubEnv("DEVELOPING_TOOLS_PASSWORD", "test-only");
-  const get = (query: string) => GET(new Request("https://example.org/api/knowledge?" + query, {
-    headers: { cookie: devCookie("test-only") },
-  }));
-  expect(await (await get("topic=MC")).json()).toMatchObject({ topic: "MC", id: "mathematics" });
-  expect(await (await get("topic=MC&section=reports")).json()).toMatchObject({ topic: "MC", id: "reports" });
-  for (const topic of ["MA", "constructor", "../MC", ""])
-    expect((await get("topic=" + topic)).status).toBe(404);
+  const cookie = devCookie("test-only");
+  expect(await (await get("topic=MC", cookie)).json()).toMatchObject({ topic: "MC", id: "roadmap" });
+  expect(await (await get("topic=MB&section=catalogues", cookie)).json()).toMatchObject({ topic: "MB", id: "catalogues" });
+  for (const topic of ["DA", "constructor", "../MC", ""])
+    expect((await get("topic=" + topic, cookie)).status).toBe(404);
+});
+
+it("hides bracketed source references but keeps judgements and worked content", () => {
+  for (const body of ["C3 p3–4", "P1; C3 p3–4", "H p122", "E5", "C-11(b), L1-25(b)", "P7; C3 p21–22; H p132; O p242", "O 8.3"])
+    expect(isCitation(body), body).toBe(true);
+  for (const body of ["J", "J from F3", "1 + e", "A level", "i", "C-1 scored zero for it", "1/2", "no kinetic energy lost"])
+    expect(isCitation(body), body).toBe(false);
 });

@@ -363,7 +363,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
   const newBtn = <button onClick={() => show(sub, level, chosen, freshQuestion(sub, level, chosen))} className="inline-flex h-10 items-center gap-2 rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-xl shadow-indigo-300/60 transition hover:bg-indigo-700"><RefreshCw size={16} /> New question</button>;
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-100 to-slate-200/70 text-slate-900 lg:h-dvh lg:overflow-hidden">
-      <main className="mx-auto max-w-5xl px-4 pt-3 pb-28 lg:flex lg:h-full lg:flex-col lg:pb-20">
+      <main className="mx-auto max-w-[1500px] px-4 pt-3 pb-28 lg:flex lg:h-full lg:flex-col lg:pb-20">
         {/* one header card, balanced: laptop = title on the left, the level in the middle, the options on the right; phone = a centred title between back and more, then the level full width. The level's meaning is behind the (i), never written under the title. */}
         <header className="rounded-2xl bg-white px-3 py-2.5 shadow-md ring-1 ring-slate-200 sm:px-4">
           <div className="hidden items-center gap-4 lg:grid lg:grid-cols-[1.35fr_auto_1fr]">
@@ -409,7 +409,7 @@ function StudioSkillPage({ generate, solve, renderCanvas, config, condense, back
         </div>
       </main>
 
-      {projected && <ProjectCard actions={<>{!working && workingBtn}{answerBtn}</>} label={tool.label} wide={!!qs?.studio?.wide?.(problem)} prompt={problem.prompt} onClose={() => setProjected(false)}
+      {projected && <ProjectCard actions={<>{!working && <span onClickCapture={() => setProjected(false)} className="contents">{workingBtn}</span>}{answerBtn && <span onClickCapture={() => setProjected(false)} className="contents">{answerBtn}</span>}</>} label={tool.label} wide={!!qs?.studio?.wide?.(problem)} prompt={problem.prompt} onClose={() => setProjected(false)}
         figure={showFigure ? (qs?.studio ? qs.studio.figure?.(problem, true) : stageFig && qs?.figure ? qs.figure(problem) : canvasFigure) : undefined} extra={studioExtra} />}
 
       {sheet}

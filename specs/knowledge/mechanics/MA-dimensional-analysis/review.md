@@ -1,8 +1,18 @@
 # MA review
+## 2026-12-22 · Layer 1b corrections for recheck
+
+Claude’s independent audit of 84d00f196171b3842f833a8e1d4825c1a688ea89 on 21–22 December passed the exam extraction and provenance within the reported scope. The comparison table required changes. Claude viewed the exam figures and read the named exercise sets. Textbook answers were outside the recomputation. The notes below distinguish print from recomputation.
+
+- F-MA-1–4. C-12 concerns displacement. Exercise 2D ends on C2 p 21. The indeterminacy argument uses a dimensionless product. Claude confirmed the scheme totals and original sample.
+- F-MA-5. C-10(b) prints 1 = −2a. The time exponent is −1, giving a = 1/2.
+- F-MA-6. L1-11 starts with LT² for acceleration and gravity. Use LT⁻², giving inverse length for λ.
+- F-MA-7–12. Split mixed demands, linked Hodder definitions and limits, separated unit conversion from fitting constants and identified reprints. Claude recomputed every exam item.
+
+Codex corrected the private textbook locator, checked the downloaded revision and updated the manifest. The PDF and page-image records, exam allocations, totals and report starts are unchanged. Recheck the revised locator against print and the related draft references before closing these findings. No Layer 2 approval is implied.
 
 ## 2026-12-21 · Codex author check
 
-Pending independent two-way Layer 1b audit. No receipt. Harry requested early drafts in this batch. Keep drafts outside the audit decision and recheck them against approved inputs before use.
+At the author check, the independent audit was pending. Harry requested early drafts in this batch. Keep drafts outside the audit decision and recheck them against approved inputs before use.
 
 MA1–2 at AS and A-level. AS PDF and print 16. A-level PDF 19, print 20. Cambridge 2, Hodder 9, Oxford 7.3. Hodder print 201–213, Oxford 224–227. MA C2 PDF 7 has an empty search block. Use chapter PDF positions for Cambridge. No reliable printed folios assigned.
 

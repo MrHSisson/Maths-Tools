@@ -78,6 +78,11 @@ export function WorkedExampleView(props: WorkedExampleViewProps) {
   // box) — so it gets a plain, uncapped wrapper here instead of the
   // "single" box's overflow/maxHeight.
   const stacked = workedExampleLayout === "stacked";
+  // Laptop, New design: the question sits in a panel on the left (like the Whiteboard) and the working fills the right.
+  // DECISION(Harry): the three diagram cases. For now the question panel holds the whole question as the tool draws it (text and any diagram),
+  // and a picture that builds through the working appears with the steps on the right. Still to decide: when the diagram IS the question (find x),
+  // drop the separate question text; when it only supports the question, whether it sits under the text. See the dashboard task "GCSE Worked Example: question on one side, working on the other".
+  const split = restyle && !compact;
   const stepsEl = (fullscreen: boolean) => (
     <WorkedExampleSteps
       working={currentQuestion.working}
@@ -155,8 +160,8 @@ export function WorkedExampleView(props: WorkedExampleViewProps) {
 
   return (
     <div className={compact || (restyle && !compact && stacked) ? "h-full" : stacked ? undefined : "overflow-y-auto"} style={compact || stacked ? undefined : { maxHeight: "120vh" }}>
-      <div className={compact ? (restyle ? "px-5 pt-4 pb-3 w-full h-full flex flex-col min-h-0" : "p-3 w-full h-full flex flex-col min-h-0") : (restyle && !compact && stacked ? "px-8 pt-6 pb-4 w-full h-full flex flex-col min-h-0" : "p-8 w-full")} style={{ backgroundColor: qBg }}>
-        <div data-we-question="" className={compact ? (restyle ? "text-center py-3 relative shrink-0" : "text-center py-2 relative shrink-0") : (restyle && !compact && stacked ? "text-center py-2 relative shrink-0" : "text-center py-4 relative")}>
+      <div className={compact ? (restyle ? "px-5 pt-4 pb-3 w-full h-full flex flex-col min-h-0" : "p-3 w-full h-full flex flex-col min-h-0") : (split ? "px-5 py-4 w-full h-full flex flex-row gap-4 min-h-0" : "p-8 w-full")} style={{ backgroundColor: qBg }}>
+        <div data-we-question="" className={split ? "ts-q relative flex w-[480px] shrink-0 flex-col items-center justify-center overflow-y-auto p-8 text-center" : compact ? (restyle ? "text-center py-3 relative shrink-0" : "text-center py-2 relative shrink-0") : (restyle && !compact && stacked ? "text-center py-2 relative shrink-0" : "text-center py-4 relative")}>
           {weScaffoldBtn}
           {(!compact && (!hideFontControls || !compact)) && <div style={{ position: "absolute", top: 0, right: 0, display: "flex", gap: 6 }}>
             {!hideFontControls && <>
@@ -172,7 +177,11 @@ export function WorkedExampleView(props: WorkedExampleViewProps) {
           }
           {weScaffold}
         </div>
-        {showAnswer && <div className={compact ? "flex-1 min-h-0" : restyle && !compact && stacked ? "flex-1 min-h-0" : undefined}>{stepsEl(false)}</div>}
+        {split
+          ? <div className="relative min-h-0 min-w-0 flex-1 overflow-y-auto rounded-2xl bg-white p-4 shadow-[0_0_0_1px_#e2e8f0]">
+              {showAnswer ? stepsEl(false) : <p className="mt-16 text-center text-sm text-slate-500">The working appears here. Press Show the working to step through it.</p>}
+            </div>
+          : showAnswer && <div className={compact ? "flex-1 min-h-0" : undefined}>{stepsEl(false)}</div>}
       </div>
     </div>
   );

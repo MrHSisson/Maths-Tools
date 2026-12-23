@@ -104,6 +104,17 @@ const EnterCard = ({ children, style }: { children: ReactNode; style?: React.CSS
 // or a counter) whenever the caller wants position reset back to the start.
 // ═══════════════════════════════════════════════════════════════════════════════
 
+/** Progress through the working as a ring: fills blue step by step, full green at the answer. */
+function ProgressRing({ done, total, complete, size = 34 }: { done: number; total: number; complete: boolean; size?: number }) {
+  const r = (size - 6) / 2, c = 2 * Math.PI * r, frac = complete ? 1 : Math.min(1, Math.max(0, done / Math.max(1, total + 1)));
+  return (
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={complete ? "Answer reached" : `Step ${done} of ${total}`} className="shrink-0 -rotate-90">
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#e2e8f0" strokeWidth={4} />
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={complete ? "#16a34a" : "#4f46e5"} strokeWidth={4} strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - frac)} style={{ transition: "stroke-dashoffset .3s ease, stroke .3s ease" }} />
+    </svg>
+  );
+}
+
 export interface WorkedExampleStepsProps {
   working: WorkingStep[];
   /** Renders the final answer box's content. */
@@ -421,7 +432,7 @@ export const WorkedExampleSteps = ({
           className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold"
           style={{ background: on ? accent : "#fff", color: on ? "#fff" : "#475569", border: on ? `2px solid ${accent}` : "2px solid #cbd5e1", boxShadow: on ? `0 0 0 4px rgba(${accentRgb},0.15)` : "none" }}
         >{i + 1}</span>
-        <p className={compact ? "text-base leading-snug pt-1" : big ? "text-xl leading-snug pt-0.5" : "text-xl leading-snug pt-0.5"} style={{ color: on ? "#0f172a" : "#334155", fontWeight: on ? 600 : 400 }}>{s.plain}</p>
+        <p className={compact ? "text-base leading-snug pt-1" : big ? "text-2xl leading-snug pt-0.5" : "text-2xl leading-snug pt-0.5"} style={{ color: on ? "#0f172a" : "#334155", fontWeight: on ? 600 : 400 }}>{s.plain}</p>
       </div>
     );
   };
@@ -431,8 +442,8 @@ export const WorkedExampleSteps = ({
     const on = state === "current";
     const isAnswer = hideAnswerStep && i === totalSteps - 1;
     const custom = stepRenderer ? stepRenderer(s, qoSnapshot, reveal) : null;
-    const text = compact ? "text-base leading-snug" : "text-xl leading-snug";
-    const maths = compact ? "text-2xl" : "text-3xl";
+    const text = compact ? "text-base leading-snug" : "text-2xl leading-snug";
+    const maths = compact ? "text-2xl" : "text-4xl";
     const dotBg = isAnswer ? "#16a34a" : on ? accent : "#fff";
     const dotBorder = isAnswer ? "#16a34a" : on ? "#1e3a8a" : "#cbd5e1";
     return (
@@ -574,7 +585,7 @@ export const WorkedExampleSteps = ({
   // The answer is the same size as the line of working it follows: where the steps carry maths rows (keep-working, or a step
   // the picture doesn't claim) that is the maths size; where they are only captions it is the caption size.
   const mathsRows = working.some((s) => s.type !== "tStep" && (keepWorking || visualOf(s) === null));
-  const answerRowSize = mathsRows ? (compact ? "text-2xl pt-0.5" : "text-3xl") : (compact ? "text-base pt-1" : "text-xl pt-0.5");
+  const answerRowSize = mathsRows ? (compact ? "text-2xl pt-0.5" : "text-4xl") : (compact ? "text-base pt-1" : "text-2xl pt-0.5");
   const answerRow = (
     <div className="flex items-start gap-3 py-2">
       <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold" style={{ background: "#16a34a", color: "#fff", border: "2px solid #16a34a", boxShadow: "0 0 0 4px rgba(22,163,74,0.15)" }}>A</span>
@@ -591,14 +602,9 @@ export const WorkedExampleSteps = ({
         <button disabled={!canPrev} onClick={() => canPrev && (captureFooterTop(), goPrevBeat())} aria-label="Previous step" className="h-10 shrink-0 rounded-full bg-white px-5 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-300 transition hover:bg-slate-50 disabled:opacity-30">‹ Back</button>
         <div className="flex min-w-0 flex-1 flex-col items-center gap-2">
           <div className="flex items-center gap-3">
-            <span className="whitespace-nowrap text-sm font-semibold text-slate-700">{atAnswer ? "Answer" : `Step ${stepIdx + 1} of ${totalSteps}`}</span>
+            <ProgressRing done={atAnswer ? totalSteps : stepIdx + 1} total={totalSteps} complete={atAnswer} />
+            <span className="whitespace-nowrap text-base font-semibold text-slate-700">{atAnswer ? "Answer" : `Step ${stepIdx + 1} of ${totalSteps}`}</span>
             <button onClick={() => setSteppedMode(m => !m)} className="h-7 whitespace-nowrap rounded-full px-3 text-xs font-semibold text-slate-600 ring-1 ring-slate-300 transition hover:bg-slate-50">{steppedMode ? "Show all" : "Step-by-step"}</button>
-          </div>
-          <div className="flex w-full max-w-sm gap-1.5">
-            {Array.from({ length: hideAnswerStep ? totalSteps : totalSteps + 1 }, (_, i) => (
-              <button key={i} aria-label={i === totalSteps ? "Answer" : `Step ${i + 1}`} title={i === totalSteps ? "Answer" : `Step ${i + 1}`} onClick={() => { captureFooterTop(); jumpToStep(i); }}
-                className="h-1.5 flex-1 rounded-full transition-colors" style={{ background: i <= (atAnswer ? totalSteps : stepIdx) ? "#4f46e5" : "#e2e8f0" }} />
-            ))}
           </div>
         </div>
         <button disabled={!(canNext && !atAnswer)} onClick={() => canNext && !atAnswer && (captureFooterTop(), goNextBeat())} aria-label="Next step" className="h-10 shrink-0 rounded-full bg-indigo-600 px-6 text-sm font-semibold text-white shadow shadow-indigo-200 transition hover:bg-indigo-700 disabled:opacity-30">Next step ›</button>
@@ -620,14 +626,9 @@ export const WorkedExampleSteps = ({
           // phone dock: label + toggle over a thin progress track, flanked by the two arrows (same columns as the action bar below)
           <div className="flex flex-1 min-w-0 flex-col items-center gap-1.5 px-3">
             <div className="flex items-center gap-2">
+              <ProgressRing done={atAnswer ? totalSteps : stepIdx + 1} total={totalSteps} complete={atAnswer} size={26} />
               <span className="text-sm font-semibold text-slate-600 whitespace-nowrap">{atAnswer ? "Answer" : `Step ${stepIdx + 1} of ${totalSteps}`}</span>
               {steppedToggle}
-            </div>
-            <div className="flex w-full gap-1">
-              {Array.from({ length: hideAnswerStep ? totalSteps : totalSteps + 1 }, (_, i) => (
-                <button key={i} aria-label={i === totalSteps ? "Answer" : `Step ${i + 1}`} onClick={() => { captureFooterTop(); jumpToStep(i); }}
-                  className="h-1.5 flex-1 rounded-full" style={{ background: i <= (atAnswer ? totalSteps : stepIdx) ? "#1e3a8a" : "#e2e8f0" }} />
-              ))}
             </div>
           </div>
         ) : (

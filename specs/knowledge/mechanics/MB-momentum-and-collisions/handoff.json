@@ -3,17 +3,29 @@
   "qualification": "AQA Further Mathematics 7366 and 7367",
   "scope": "Momentum and collisions. MB1–4 at AS and A-level. AS PDF and print 16–17. A-level PDF 20, print 21. 299 supplied page positions across 15 working PDFs, 111 exam entries and 100 numbered reports. Exclude surrounding clauses and unavailable material.",
   "sources": "https://drive.google.com/file/d/17A1PKx_IsK5idDvaJCMj9CY-HFWmP1dX/view",
-  "sourceRevision": "af13ca478a6e01a56c211c2f659af3d356607360f1b8d09d57f0a080b4284ee0",
+  "sourceRevision": "d7a370074b5631c91aeddfef39c101e28aad0a560ce1ceecf425bd990f6c48f4",
   "layer": "1b",
-  "step": "audit",
+  "step": "recheck",
   "extraction": null,
   "abstraction": null,
-  "findings": [],
-  "limits": [
-    "Oxford print 251 missing between O 16 and 17, including a break in 8.3A. Cm has no numbered reports for 19–24 or 30–34.",
-    "Use page images for notation. Search and OCR can omit content. No independent access or fidelity decision yet."
+  "findings": [
+    "F-MB-1",
+    "F-MB-2",
+    "F-MB-3",
+    "F-MB-4",
+    "F-MB-5",
+    "F-MB-6",
+    "F-MB-7",
+    "F-MB-8",
+    "F-MB-9",
+    "F-MB-10",
+    "F-MB-11"
   ],
-  "next": "Audit Layer 1b only. Compare every original with the extract and every extract with print, including question parts, scheme codes and reports. Return file and page ranges seen, unread ranges, stable findings and a scoped verdict. Stop before Layer 2 review.",
+  "limits": [
+    "Oxford print 251 missing between O 16 and 17, after worked Example 4 and before 8.3B. Exercise 8.3A Q1–6 is complete. Cm has no numbered reports for 19–24 or 30–34.",
+    "Use page images for notation. Search and OCR can omit content. The revised inventory needs independent recheck."
+  ],
+  "next": "Recheck the corrected textbook inventory against print, the affected references and adjacent cases. Reconcile each finding with review.md and return a scoped Layer 1b decision. Keep the provisional Layer 2 draft separate.",
   "dependsOn": [
     "specs/knowledge/methodology.md",
     "specs/knowledge/workflow.md",

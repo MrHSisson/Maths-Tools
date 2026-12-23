@@ -30,6 +30,14 @@
 .kb summary svg { flex:none }
 .kb summary svg:last-child { margin-left:auto }
 .kb details[open] summary svg:last-child { transform:rotate(90deg) }
+.kb-hide-sources .kb-cite,.kb-hide-sources[data-section="roadmap"] [data-front] { display:none }
+.kb article hr { display:none }
+.kb .kb-cite { color:#94a3b8; font-size:.88em }
+.kb p.kb-status { font-size:13px; color:#64748b; margin:.4em 0 }
+.kb-sources { display:flex; align-items:center; gap:8px; min-height:40px; font-size:14px; cursor:pointer }
+.kb .kb-sources input { width:auto; min-height:0 }
+.kb .kb-contents ul { margin:0; list-style:none; padding:0 }
+.kb .kb-contents li a { display:block; padding:5px 0; text-decoration:none }
 .kb pre,.kb-table,.kb .katex-display { overflow:auto }
 .kb-table { border:1px solid #e2e8f0; border-radius:10px; margin:18px 0 }
 .kb table { width:100%; font-size:14px; line-height:1.5; text-align:left; background:white; overflow-wrap:normal }

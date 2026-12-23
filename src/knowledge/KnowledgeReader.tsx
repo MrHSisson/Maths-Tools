@@ -1,19 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
-import { BookOpen, ChevronRight, ShieldCheck } from "lucide-react";
+import { BookOpen, ChevronRight } from "lucide-react";
 import Markdown from "react-markdown";
 import gfm from "remark-gfm";
 import math from "remark-math";
 import katex from "rehype-katex";
 import slug from "rehype-slug";
+import { citations } from "./citations";
 import { unlockDevMode, useDevMode } from "../devMode";
 import "katex/dist/katex.min.css";
 import "./reader.css";
 
-type Receipt = { by: string; date: string; verdict: string; scope: string; commit: string; report: string };
 type Page = {
-  topic: string; title: string; id: string; markdown: string; sections: [string, string][]; qualification: string;
-  scope: string; sources: string; limits: string[]; reviews: (Receipt | null)[];
+  topic: string; title: string; id: string; markdown: string; sections: [string, string][];
+  qualification: string; status: string; sources: string;
 };
 const address = (page: Page, section: string) => "/knowledge?" + new URLSearchParams({ topic: page.topic, section });
 
@@ -22,11 +22,6 @@ function reference(href: string, page: Page) {
   const [path, anchor] = href.split("#");
   const id = path.split("/").pop()?.replace(/\.md$/, "");
   if (id && page.sections.some(([key]) => key === id)) return address(page, id) + (anchor ? "#" + anchor : "");
-  if (path === "README.md" || path === "handoff.json") return "#verification";
-  const base = "https://github.com/MrHSisson/Maths-Tools/blob/" + (import.meta.env.VITE_VERCEL_GIT_COMMIT_SHA || "main") + "/specs/";
-  if (path === "../../../exam/spec/aqa-mechanics.md") return base + "exam/spec/aqa-mechanics.md";
-  if (path === "../../mc_inventory.py") return base + "knowledge/mc_inventory.py";
-  if (path === "templates/topic/handoff.json") return base + "knowledge/" + path;
 }
 
 function SignIn() {
@@ -48,6 +43,12 @@ type Navigation = { hash: string; openSection?: (url: string) => void };
 function Article({ page, hash, openSection }: { page: Page } & Navigation) {
   const [, select] = useSearchParams();
   const root = useRef<HTMLDivElement>(null);
+  const [showSources, setShowSources] = useState(false);
+  const [contents, setContents] = useState<{ id: string; text: string }[]>([]);
+  useEffect(() => {
+    const headings = root.current?.querySelectorAll<HTMLHeadingElement>("article h2[id]:not(.kb-title)") ?? [];
+    setContents([...headings].map(h => ({ id: h.id, text: h.textContent ?? "" })));
+  }, [page]);
   useEffect(() => {
     if (!hash) {
       if (openSection) root.current?.parentElement?.scrollTo(0, 0);
@@ -74,19 +75,20 @@ function Article({ page, hash, openSection }: { page: Page } & Navigation) {
       {page.sections.map(([id, title]) =>
         recordLink(address(page, id), title, page.id === id))}
     </nav>
-    <article>
+    <article data-section={page.id} className={showSources ? undefined : "kb-hide-sources"}>
       <small><span>{page.topic}</span> {page.qualification}</small>
       <h1>{page.title}</h1>
-      <details id="verification">
-        <summary><ShieldCheck size={17} />Layer 2 · {page.reviews[1]?.verdict ?? "Pending"} · Scope and limits<ChevronRight size={16} /></summary>
-        <p>{page.scope}</p>
-        {page.reviews.map((r, i) => <p key={i}><b>Layer {i ? "2" : "1b"} · </b>
-          {r ? <>{recordLink(reference(r.report, page) ?? address(page, "review"), [r.by, r.verdict, r.date, r.commit.slice(0, 8)].join(" · "))} — {r.scope}</> : "Pending"}</p>)}
-        <ul>{page.limits.map(limit => <li key={limit}>{limit}</li>)}</ul>
-        <a href={page.sources} target="_blank" rel="noreferrer">Private source index</a>
-      </details>
-      <Markdown remarkPlugins={[gfm, math]} rehypePlugins={[slug, katex]} components={{
-        h1: ({children, id}) => <h2 className="kb-title" id={id}>{children}</h2>,
+      <p className="kb-status">{page.status} <a href={page.sources} target="_blank" rel="noreferrer">Private source index</a></p>
+      <label className="kb-sources">
+        <input type="checkbox" checked={showSources} onChange={event => setShowSources(event.target.checked)} />
+        Show source references
+      </label>
+      {contents.length > 1 && <details className="kb-contents">
+        <summary>On this page<ChevronRight size={16} /></summary>
+        <ul>{contents.map(heading => <li key={heading.id}>{recordLink(address(page, page.id) + "#" + heading.id, heading.text)}</li>)}</ul>
+      </details>}
+      <Markdown remarkPlugins={[gfm, math]} rehypePlugins={[slug, katex, citations]} components={{
+        h1: ({node, children, id}) => <h2 className="kb-title" id={id} data-front={node?.properties.dataFront ? true : undefined}>{children}</h2>,
         a: ({href, children}) => {
           const url = reference(href ?? "", page);
           if (!url) return <>{children}</>;
@@ -114,7 +116,7 @@ function RecordPage({ search, ...navigation }: { search: string } & Navigation) 
       });
     return () => controller.abort();
   }, [search]);
-  if (error) return <p role="alert">{error} <a href="/knowledge">Open mathematics</a></p>;
+  if (error) return <p role="alert">{error} <a href="/knowledge">Open the first record</a></p>;
   return page ? <Article page={page} {...navigation} /> : <p role="status">Loading record…</p>;
 }
 
@@ -127,7 +129,7 @@ export default function KnowledgeReader({ topic }: { topic?: string }) {
   const content = active ? <RecordPage key={search} search={search} hash={hash} openSection={embedded ? setRecord : undefined} /> : <SignIn />;
   if (embedded) return <section aria-label="Knowledge Base" className="kb kb-panel">{content}</section>;
   return <main className="kb">
-    <header><a href="/">Maths Tools</a><ChevronRight size={14} />Knowledge Base <a href="/?plan">Project plan</a></header>
+    <header><a href="/">Maths Tools</a><ChevronRight size={14} />Knowledge Base <a href="/?plan">Project dashboard</a></header>
     {content}
   </main>;
 }

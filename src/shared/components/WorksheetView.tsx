@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import type React from "react";
 import { RefreshCw, Eye, ChevronUp, ChevronDown, Maximize2, Minimize2 } from "lucide-react";
 import type { AnyQuestion, DifficultyLevel, QOSnapshot } from "../types";
@@ -317,7 +318,8 @@ export function WorksheetView(props: WorksheetViewProps) {
       if (!wsFullscreen || worksheet.length === 0) return sheet;
       const colsNow = fsCols || Math.max(effCols, 3);
       const btn = "w-9 h-9 rounded-lg flex items-center justify-center bg-white border border-slate-200 text-blue-900 hover:bg-slate-50";
-      return (
+      // drawn on the page body, not inside the shell: a transformed ancestor (the New design's page) would otherwise make "fixed" mean "inside that box" and collapse the sheet
+      return createPortal(
         <div style={{ position: "fixed", inset: 0, zIndex: 200, backgroundColor: PAGE_BG, display: "flex", flexDirection: "column" }}>
           <div className="flex items-center justify-between gap-3 px-4 py-2 bg-white border-b border-slate-200 flex-shrink-0 flex-wrap">
             <div className="font-semibold text-gray-900 truncate">{config.tools[currentTool].name} — Worksheet</div>
@@ -340,7 +342,8 @@ export function WorksheetView(props: WorksheetViewProps) {
             </div>
           </div>
           <div ref={fsScrollRef} className="flex-1 overflow-y-auto" style={{ visibility: fsAuto && !fsSettled ? "hidden" : "visible" }}>{sheet}</div>
-        </div>
+        </div>,
+        document.body,
       );
     };
 

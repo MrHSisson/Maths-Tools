@@ -10,17 +10,14 @@ const GROUPS: { title: string; blurb: string; ids: string[] }[] = [
   { title: "Guides", blurb: "How a page is meant to be laid out.", ids: ["studio-layouts", "tool-shell"] },
 ];
 
-export default function Workbench() {
+/** The groups of cards on their own, so the Project dashboard can show them in its Workbench view as well as the /workbench page. */
+export function WorkbenchBody() {
   const all = CATEGORIES.find((c) => c.name === "Workshop")?.tools.filter((t) => t.id !== "workbench") ?? [];
   const used = new Set(GROUPS.flatMap((g) => g.ids));
   const groups = [...GROUPS.map((g) => ({ ...g, tools: g.ids.map((id) => all.find((t) => t.id === id)).filter(Boolean) as typeof all })), { title: "Other", blurb: "", ids: [], tools: all.filter((t) => !used.has(t.id)) }].filter((g) => g.tools.length);
   const extra = { href: "/grapher", name: "Grapher Lab", description: "Test bench for the embeddable SmartGrapher." };
   return (
-    <div className="min-h-screen px-4 py-6 sm:px-8 sm:py-8" style={{ background: PAGE_BG }}>
-      <div className="mx-auto max-w-4xl">
-        <a href="/" className="inline-flex h-10 items-center text-sm font-medium text-slate-500 hover:text-slate-800">‹ Home</a>
-        <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">Workbench</h1>
-        <p className="mt-2 text-sm text-slate-500">Internal pages for building the site. Not shown to teachers.</p>
+    <>
         {groups.map((g) => (
           <section key={g.title} className="mt-8">
             <h2 className="text-lg font-semibold text-slate-900">{g.title}</h2>
@@ -31,6 +28,18 @@ export default function Workbench() {
             </div>
           </section>
         ))}
+    </>
+  );
+}
+
+export default function Workbench() {
+  return (
+    <div className="min-h-screen px-4 py-6 sm:px-8 sm:py-8" style={{ background: PAGE_BG }}>
+      <div className="mx-auto max-w-4xl">
+        <a href="/" className="inline-flex h-10 items-center text-sm font-medium text-slate-500 hover:text-slate-800">‹ Home</a>
+        <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">Workbench</h1>
+        <p className="mt-2 text-sm text-slate-500">Internal pages for building the site. Not shown to teachers.</p>
+        <WorkbenchBody />
       </div>
     </div>
   );

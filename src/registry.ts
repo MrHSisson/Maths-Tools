@@ -252,7 +252,7 @@ export const CLASSIC_ROUTE: Record<string, string> = {
   ...Object.fromEntries(["/studio-flows", "/studio-flow-cuts", "/studio-flow-max", "/studio-flow-augment", "/studio-flow-refine", "/studio-flow-exam"].map((p) => [p, "/network-flows"])),
 };
 
-/** Routes that are not tools: the Studio pages (the New design of each Decision and Mechanics tool), the old dashboard address (it opens the Project plan) and the technique previews. Never on the landing page; reachable by address. */
+/** Routes that are not tools: the Studio pages (the New design of each Decision and Mechanics tool), the old dashboard address (it opens the Project dashboard) and the technique previews. Never on the landing page; reachable by address. */
 export const PAGES: ToolMeta[] = [
       { id: 'studio-formulating', path: '/studio-formulating', name: 'Studio Formulating', description: 'Formulating Linear Programmes shown in the Studio design: the same generator, working and Question Options, on the new page', enabled: false, load: () => import('./tools/TeacherTools/StudioFormulating') },
       { id: 'studio-graphical', path: '/studio-graphical', name: 'Studio Graphical LP', description: 'Graphical Linear Programming shown in the Studio design: the same generator, working and Question Options, on the new page', enabled: false, load: () => import('./tools/TeacherTools/StudioGraphical') },
@@ -285,7 +285,7 @@ export const PAGES: ToolMeta[] = [
       { id: 'studio-power', path: '/studio-power', name: 'Studio Power', description: 'Power shown in the Studio design: the same generator, working and Question Options, on the new page', enabled: false, load: () => import('./tools/TeacherTools/StudioPower') },
       { id: 'studio-elastic', path: '/studio-elastic', name: 'Studio Elastic Strings', description: 'Elastic Strings and Springs shown in the Studio design: the same generator, working and Question Options, on the new page', enabled: false, load: () => import('./tools/TeacherTools/StudioElastic') },
   { id: 'printables', path: '/printables', name: 'Printables', description: 'Ready-made A4 sheets to print and cut out or fill in: number lines for pupils and for the whiteboard, blank tables and grids.', load: () => import('./tools/TeacherTools/Printables') },
-  { id: 'admin', path: '/admin', name: 'Tools dashboard (moved)', description: 'The old address of the dashboard, now the full-screen Project plan: opens the plan', load: () => import('./projectPlan/OldDashboard') },
+  { id: 'admin', path: '/admin', name: 'Tools dashboard (moved)', description: 'The old address of the dashboard, now the full-screen Project dashboard: opens it', load: () => import('./projectPlan/OldDashboard') },
 ];
 
 for (const [id, studio] of Object.entries(NEW_PAGE)) {
