@@ -44,6 +44,13 @@ The Knowledge Base tab now shows the rebuilt records for Dimensional Analysis, M
 
 Agent: Claude
 
+## 2026-12-22 — Network Flows diagrams
+
+Network Flows now uses the small junctions and separate italic letters from Networks. Capacities and min–max pairs sit beside the arcs, leaving the lines visible alongside the circled flows.
+
+Agent: Codex
+Notes: Maths Tools — Build Log, Network Flows diagrams.
+
 ## 2026-12-21 — Working sweep, second pass
 
 Agent: Claude Code

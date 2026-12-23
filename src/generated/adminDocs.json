@@ -5427,6 +5427,10 @@
    ],
    "changes": [
     {
+     "date": "2026-12-22",
+     "title": "Network Flows diagrams"
+    },
+    {
      "date": "2026-10-19",
      "title": "Network Flows, Explain and justify: the earlier parts' results are handed over"
     },
@@ -5441,10 +5445,6 @@
     {
      "date": "2026-10-17",
      "title": "Network Flows: one collapsible topic chooser"
-    },
-    {
-     "date": "2026-10-17",
-     "title": "Network Flows: exam format simplified, exam-sized networks"
     }
    ]
   },
