@@ -1,6 +1,6 @@
 # ME Centres of mass and moments: catalogues
 
-Lookup layer for the rerun. Status: built overview first; **self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved.** The readable route is in [roadmap.md](roadmap.md).
+Lookup layer for the rerun. Status: built overview first; **self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved.** The readable route is in [roadmap.md](roadmap.md); marking points are counted in [counts.md](counts.md), built from [parts.csv](parts.csv) and [points.csv](points.csv) (that pass is not audited).
 
 **Locators.** Textbook: **C8 p**, **C9 p** = chapter PDF page of Cambridge chapters 8 and 9 (no print numbers); **H p** = Hodder printed page (chapters 10, 11); **O p** = Oxford printed page (chapter 25). Item ids such as C 8E-14 or H 11.2-7 are rows of [cases.md](cases.md). Exams: **C-n** current pack, **L1-n** and **L2-n** legacy packs; part rows and page locators are in the three exam records. Grouping into ids, families and themes is judgement (J). Counts were recounted by script from the records.
 
@@ -60,7 +60,7 @@ Exam entries named in the last column are examples, not complete lists.
 
 ### 3.2 Centres of mass
 
-Quote a standard result (S16–S20) when the position is only needed, stated or found and no derivation is asked. When a part asks you to show or prove the standard result itself, or names integration, integrate: integration need not be named (M10). For a region or solid given by a curve that is not a standard shape, integrate.
+Where only the position is needed, quoting a standard result (S16–S20) earns the mark in 8 of 8 parts [P05]. Where the standard result itself is to be shown or proved, or integration is named, integrate: quoting is refused in 1 of 9 parts and not mentioned in 8 of 9 [P04] (M10). For a region or solid given by a curve that is not a standard shape, integrate.
 
 | Id | Statement | Conditions | Printed | Exam examples |
 |---|---|---|---|---|
@@ -72,12 +72,12 @@ Quote a standard result (S16–S20) when the position is only needed, stated or 
 | S17 | Uniform sector, angle 2α: 2r sin α/(3α) from the centre on the axis of symmetry | α half the angle, radians | C8 p10; O p788. Not found in H11 | none needed it; C-3(a) reports students quoting it instead of integrating |
 | S18 | Uniform wire arc, angle 2α: r sin α/α from the centre | α half the angle, radians | C8 p11; O p788 | none found |
 | S19 | Uniform semicircular lamina: 4r/(3π) from the straight edge | Uniform lamina (a semicircular wire is 2r/π: S18 with α = π/2, J) | H p256 | C-3(a) (derive), L1-44 |
-| S20 | Uniform solid cone or pyramid h/4 above the base; uniform conical shell h/3; solid hemisphere 3r/8 from the plane face; hemispherical shell r/2 | Uniform; "hollow" results are for the curved surface with no base | C8 p17–18; H p256, p271–272; O p792 (shells) | L2-8, L2-4, L2-16 |
-| S21 | Lamina under y = f(x): A x̄ = ∫x y dx, A ȳ = ∫½y² dx, A = ∫y dx | Uniform; region between the curve, the x-axis and two ordinates (C8 prints 0 to a) | C8 p25 (KP 8.11); H p280, p288; O p794 | C-11, L1-20, L2-29 |
-| S22 | Region symmetric about the x-axis: strip length 2y, ȳ = 0 | Symmetry about the axis | O p795; needed in H 11.5 Q1(b), (c) | L1-44(a) (the 2 must be explained); L1-26 and C-3(a) use the same idea about the y-axis |
+| S20 | Uniform solid cone or pyramid h/4 above the base; uniform conical shell h/3; solid hemisphere 3r/8 from the plane face; hemispherical shell r/2 from the plane of the rim | Uniform; "hollow" results are for the curved surface with no base | C8 p17–18; H p256, p271–272; O p792 (shells) | L2-8, L2-4, L2-16 |
+| S21 | Lamina under y = f(x): A x̄ = ∫x y dx, A ȳ = ∫½y² dx, A = ∫y dx | Uniform; region between the curve, the x-axis and two ordinates, with f(x) ≥ 0 (J: sign condition not printed as such) (C8 prints 0 to a) | C8 p25 (KP 8.11); H p280, p288; O p794 | C-11, L1-20, L2-29 |
+| S22 | Region symmetric about the x-axis: strip length 2y, ȳ = 0 | Symmetry about the axis | O p795; needed in H 11.5 Q1(b), (c) | L1-44(a) (the last mark is for explaining the 2); L1-26 and C-3(a) use the same idea about the y-axis |
 | S23 | Horizontal strips: A = ∫x dy, A x̄ = ∫½x² dy, A ȳ = ∫y x dy | Region between the curve and the **y-axis**; a strip not starting on the axis needs adapting (H 11.5 Q5, J) | H p283, p288 | not required by any entry; accepted as an alternative in L1-26(a) (strip width 2x; L1m pp43–44) |
 | S24 | Region between two curves: strip height f − g, strip centre at (f + g)/2 | No formula for this was found printed (rule pages C8 p25, H p280–283, p287–288, O p794–795 read); it is practised in H 11.5 Q10–13 (J: statement is mine) | exercises only | none found |
-| S25 | Solid of revolution about the x-axis: x̄ = ∫πx y² dx / ∫πy² dx; G on the axis | **Uniform** solid; rotation about the x-axis | C8 p29 (KP 8.12); H p268, p287; O p796 | C-4, C-7, C-14, C-16, L1-11 |
+| S25 | Solid of revolution about the x-axis: x̄ = ∫πx y² dx / ∫πy² dx; G on the axis | **Uniform** solid; the region reaches the x-axis, so the solid has no hole (J); rotation about the x-axis | C8 p29 (KP 8.12); H p268, p287; O p796 | C-4, C-7, C-14, C-16, L1-11 |
 | S26 | About the y-axis: (∫πx² dy) ȳ = ∫πy x² dy | Outside the ME4 wording ("about the x-axis") | H p287; H 11.4 Q2, Q4, Q12 | none found |
 
 ### 3.3 Suspension, toppling, sliding
@@ -87,7 +87,7 @@ Quote a standard result (S16–S20) when the position is only needed, stated or 
 | S27 | A freely suspended body hangs with G vertically below the point of suspension | Freely suspended; only weight and the support act | C8 p35 (KP 8.13); H pp 251–252, 255, 272–273; O p797 | L1-23, C-3(b) |
 | S28 | Held by an added mass or force: take moments about the point of suspension | – | C8 p36–39 (examples) | L1-12(d), L1-49(b) |
 | S29 | On a slope with no sliding, a body topples if the vertical through G falls outside the line of contact; limiting when G is vertically above the lower end of contact | **Sufficient friction to prevent sliding**; gravity and contact the only forces | C8 p39–40 (KP 8.14); H p238–239, p274; O p808 | C-14(c)(i), C-16(b), L2-14(b) |
-| S30 | F ≤ μR; F = μR when about to slide. With only weight and contact on a slope, it slides when tan α > μ | No applied force for the tan form | C8 p42–43; H p239–240 | L1-15(c), C-4(c) |
+| S30 | F ≤ μR; F = μR when about to slide. With only weight and contact on a slope, it slides when tan α > μ | No applied force for the tan form; the body starts at rest and has not already toppled | C8 p42–43; H p239–240 | L1-15(c), C-4(c) |
 | S31 | Which happens first: find both critical values and compare. Slides first if the sliding value is reached first | The inequality is strict; equality gives both at once (H p241 discussion) | H p239–240; C8 p43–45 | L1-21(c), L2-31(c), C-9(b)(iii) |
 | S32 | Under an applied force at the point of toppling, normal reaction and friction act at the edge turned about | – | H p239; C8 p42 | L1-5, L2-11 |
 
@@ -285,18 +285,18 @@ E49 is in no theme: that part was generally done well and the report records no 
 
 ### 7.2 Marking expectations (from schemes and reports)
 
-| Id | Expectation | Evidence |
-|---|---|---|
-| M1 | In the current pack, method marks often condone a missing density, but the final reasoning mark of each show/prove integration requires it: C-3(a), C-4(a)(i), C-14(b); C-7(a) requires density **and π** | Cm pp 2, 3, 5, 10; reports R9, R16, R30 |
-| M2 | If the vector product is used it must be **r** × **F**: **F** × **r** loses the final reasoning mark. When only the magnitude is asked, finding the angle by the scalar product and then \|**r**\|\|**F**\| sin θ also gained full marks (the report says most who tried it could not give an exact answer, a few did) | C-2 (Cm p2; report p14) |
-| M3 | "Uniform" earns its own mark; other wording was accepted but the word is preferred | C-4(b), C-13, C-14(a); R29 |
-| M4 | Follow-through is given from a wrong centre of mass into later parts in some entries, sometimes only if earlier method marks were earned | C-4(a)(ii), C-11(b), C-15(b), C-16 |
-| M5 | A printed answer needs a complete argument: the integrals or equations stated, with density (and π for a solid) in an integration proof on the current paper (M1; the Legacy 2 schemes for L2-14(a), 18(b), 26(b)(i) and 29(b) do not require it), and the conclusion. A printed answer may not be assumed in order to prove it (L2-15 scheme: M1 A1 only), though it may be carried into later parts (L2-4 report). The integration itself need not be worked by hand on the current paper: C-7(a), a "show that", allowed the stated integrals to be evaluated on a calculator for full marks. Legacy reports asked for full working | C-7(a) report (Cm p15); legacy reports L1-3(a), 27(a), 32(c), 37(a)(ii) |
-| M6 | Slide-or-topple answers need both cases and an explicit comparison and reason. "Before" needs a strict inequality: ≤ lost one mark in L2-11(c); μ ≥ 2 is called incorrect in C-14(c)(ii) | L1-5, L1-15(c), C-9(b)(iii) ("fully justify"); L2-11(c) scheme (L2m p16); C-14 report (Cm p15) |
-| M7 | Accuracy instructions are enforced: nearest degree; a 2 significant figure decimal for 7/34 not accepted | R33; L1-36(c); E76 |
-| M8 | Units can be insisted on where the question prints none | L1-49(b) scheme (J: harsh) |
-| M9 | A defective question can carry an allowance: C-12 accepts 2.5 m without incorrect working | Cm p8 |
-| M10 | When the standard result itself is to be shown or proved, it must be derived by integration, even when integration is not named; a standard area or volume may be quoted, and so may the general integral formulae (S21, S25) as the starting point | C-3(a) (Cm p2; report p14, R5); C-14(b) report (p15); L1-44(a)(i) scheme and report (L1m pp75, 106) |
+The full table is [counts.md](counts.md): every point, the parts it could arise in, and the page each verdict was read on. The M ids are kept because other files use them; each line below only points to its counts.
+
+- **M1 Density and π.** Full marks without the density: 20 of 25 parts give them, 4 of 25 refuse, all four current [P01]. Method marks without it: 24 of 25 give them [P02]. π cancelled from the start: 5 of 10 accept, 1 of 10 refuses [P03].
+- **M2 Vector product order.** **F** × **r**: 10 of 13 parts refuse full marks [P39]; 10 of 13 still give some marks [P40]. Reaching the angle by the scalar product: 2 of 2 give the marks (C-2 needs an exact final answer) [P42].
+- **M3 Uniform.** 3 of 3 parts give the assumption mark for "uniform" [P19]; 1 of 3 says other wording is accepted, and its report prefers "uniform" [P20].
+- **M4 Follow-through.** From a wrong centre of mass: 24 of 44 later parts give marks, 20 of 44 do not say [P21]. From a wrong force or moment: 27 of 40 give marks, 13 of 40 do not say [P43].
+- **M5 Printed answers.** A missing key line or argument loses a mark in 28 of 76 parts [P44]. Checking the printed value: 2 of 76 limit the marks, 1 of 76 allows it [P45]. Using it later after failing to show it: 2 of 34 say yes, 32 of 34 do not say [P46]. Calculator evaluation: 1 of 29 credits it [P09].
+- **M6 Slide or topple.** No closing comparison or statement: 9 of 13 parts refuse a mark [P28]. Equality in the final answer where the scheme is strict: 3 of 8 refuse, 5 of 8 do not say [P26]. Limiting equation used in the working: 12 of 15 accept [P25].
+- **M7 Accuracy.** More figures than asked: 4 of 15 parts refuse the last mark, 3 of 15 accept [P24]. Two figures where no accuracy is asked: 7 of 40 accept, 2 of 40 refuse [P48].
+- **M8 Units.** An answer in N cm where no unit is named is refused in 1 of 1 part (L1-49(b), the accuracy mark) [P50]. No other units instruction was noted in the schemes.
+- **M9 A defective question.** C-12 accepts 2.5 m without incorrect working (1 of 8 parts where a body could be left out) [P15].
+- **M10 Quoting.** A standard result to be proved: 1 of 9 refuses a quotation, 8 of 9 do not say [P04]. A standard area or volume inside the working: 7 of 16 accept [P06]. The general integral formulae as a start: 24 of 24 accept [P07].
 
 The Legacy 2 pack prints no assessment objective codes.
 

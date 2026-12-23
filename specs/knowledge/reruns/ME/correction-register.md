@@ -147,3 +147,35 @@ With the focused round, Opus agents have now covered every supplied exam-pack an
 **Not applied:** nothing.
 
 **What was not reached:** Oxford print pp 800–801 (not supplied); publisher answers (none supplied); the specification and AS pages as images; the textbook side of the AQA reprint table (whether each matched entry is the same question in the book); a systematic search for repeats between the exam packs and the books. Within each report, statements that rest on a different source type were not rechecked there.
+
+## Counted evidence pass
+
+General statements about marking were replaced by counts of question parts. Every scheme and report page of the three packs was opened again. This pass is self-checked only; nobody has audited the new tables.
+
+**Added.** `parts.csv` (290 parts, 969 marks, matching the exam records), `points.csv` (50 marking points, 1,053 verdicts) and the generated `counts.md`. The exam records, cases.md and books-notes.md were not changed.
+
+**How a verdict was given.** "Gives" means the scheme or report credits it, or the scheme's own full-mark solution does exactly that (the note says so). "Refuses" means the scheme or report says a mark is lost; the note says how much. Anything else is "silent". A part that earns only a method mark is noted, not counted as full marks.
+
+**Older rules that were wrong or too wide.**
+
+| Old statement | What the pages show | Now |
+|---|---|---|
+| Where a standard result is to be derived, the booklet result earns nothing on the current paper (roadmap §2.7) | Only C-3(a) ties its method marks to an integral in words; no page says a quoted result scores nothing | [P04] |
+| **F** × **r** loses the final reasoning mark (M2) | True of C-2 only. Ten parts refuse full marks, the loss runs from one mark to two or more, and all ten still give some marks | [P39], [P40] |
+| Keep the density in a show or prove argument (roadmap §2.7, stated without the era) | Four current parts require it for the last mark; no legacy part does, and C-11(a) condones it | [P01], [P02] |
+| Lamina integrals for a solid treated as simply wrong | C-7(a) still gives the method mark; L1-33(a) lost every mark | [P10] |
+| "Before" needs a strict inequality (M6) | Three parts take a mark for equality in the final answer; five do not say; equality is accepted inside the working | [P25], [P26] |
+| Accuracy instructions are enforced (M7) | Four parts refuse the last mark for extra figures, three accept them | [P24], [P48] |
+| Units can be insisted on (M8) | One part, and it is an answer in N cm rather than a missing unit | [P50] |
+| Other wording than "uniform" was accepted (M3) | Said for C-14(a) only | [P20] |
+| Areas used for given masses listed only as an error | L1-18(b) condones it; L1-47(a) refuses it | [P13] |
+
+**Maths conditions tightened.** S20 (hemispherical shell measured from the plane of the rim), S21 (f(x) ≥ 0), S25 (region reaches the x-axis), S30 (starts at rest and has not toppled).
+
+**Still uncertain.**
+
+- For most points the schemes are silent on many parts. Silence is not a refusal, and small totals (for example 1 of 9 or 1 of 10) should not be read as a trend.
+- "Could arise in" is a judgement for each point (J), and so are the shared labels in `parts.csv`.
+- The size of a loss is in the notes, not in the counts.
+- Report comments printed for a whole Legacy 2 question were attached to the part they describe (J).
+- L1-6 and L2-19 are counted although they are unusable as printed.

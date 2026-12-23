@@ -805,6 +805,18 @@ Could arise in 2 parts.
 - L1-50(a) (p. 107): report: it earns nothing and takes time
 - L2-1(a) (p. 42): report: no extra credit
 
+**[P50] Gives a moment in newton centimetres where the lengths are in centimetres and the question names no unit**
+
+Could arise in 1 part.
+
+| | Count | Current | Legacy | Question parts |
+|---|---:|---:|---:|---|
+| Gives the mark | 0 of 1 | 0 | 0 | none |
+| Refuses the mark | 1 of 1 | 0 | 1 | L1-49(b) |
+| Scheme doesn't say | 0 of 1 | 0 | 0 | none |
+
+- L1-49(b) (p. 85): the method mark only
+
 ### Sliding, toppling and friction
 
 **[P25] Works with the limiting equation (friction equal to its greatest value) before forming an inequality**

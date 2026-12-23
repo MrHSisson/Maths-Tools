@@ -1051,3 +1051,4 @@ P48,Printed answers and presentation,Rounds a decimal answer to two significant 
 P48,Printed answers and presentation,Rounds a decimal answer to two significant figures where no accuracy is asked,L2-32,(c),silent,41,
 P49,Printed answers and presentation,Works out something that was not asked (such as a line of action),L1-50,(a),refuses,107,report: it earns nothing and takes time
 P49,Printed answers and presentation,Works out something that was not asked (such as a line of action),L2-1,(a),refuses,42,report: no extra credit
+P50,Printed answers and presentation,Gives a moment in newton centimetres where the lengths are in centimetres and the question names no unit,L1-49,(b),refuses,85,the method mark only
