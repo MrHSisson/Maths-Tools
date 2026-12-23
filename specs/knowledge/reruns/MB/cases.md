@@ -4,7 +4,7 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 
 ## Reading it
 
-- One row per worked example, activity, exercise question or question part, and assessment question. Exception: of Hodder's discussion points only those on H p121 and p127 have rows; those on p131, p141 and p143 do not. Where one question has several independent parts, each part has its own row or its values are listed together in one row when the parts differ only in numbers (the part letters are then named).
+- One row per worked example, activity, exercise question or question part, and assessment question. Exception: of Hodder's discussion points only those on H p120 (the opener row), p121 and p127 have rows; those on p131, p141 and p143 do not. Where one question has several independent parts, each part has its own row or its values are listed together in one row when the parts differ only in numbers (the part letters are then named).
 - **Answer** is this agent's own working, done from the question; the books' printed answers were not supplied. Where a printed worked solution differs, the row says so.
 - **Grouping** into T0–T13 is this agent's own judgement (J). A question whose parts span two ideas is placed with its main idea, or split with each part's ID.
 - **Locator**: `C3 p` = page of Cambridge chapter 3 PDF (p32–37 are `C3b.pdf` p1–6); `C6 p` = page of Cambridge chapter 6 PDF; `H6 p` = Hodder printed page (PDF page = printed − 119); `O p` = Oxford printed page. Hodder exercise rows give the exercise's page range, not the single page.
@@ -74,7 +74,7 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 |---|---|---|---|---|---|---|
 | C3 WE3.7 | C3 p6–7 | 800 g boat, force 0.25i+0.5j N, from rest, 10 s | velocity | 3.125i + 6.25j m/s | constant F | component or column form |
 | C3 3A-15 | C3 p11 | 250 kg at 40i+30j, force 50i+60j N, 10 s | velocity | 42i + 32.4j m/s | constant F | u ≠ 0 |
-| C3 3A-16 | C3 p11 | 200 kg, 40i+50j → 20i+15j in 10 s | braking force | −400i − 700j N (|F| ≈ 806 N) | constant F | find F |
+| C3 3A-16 | C3 p11 | 200 kg, 40i+50j → 20i+15j in 10 s | braking force | −400i − 700j N (magnitude ≈ 806 N) | constant F | find F |
 | C6 6A-3 row 1 | C6 p4 | m=2, u=0, v=8i+10j, t=5 | F | 3.2i + 4j N | constant F | unknown F |
 | C6 6A-3 row 2 | C6 p4 | m=1, u=2i−j, v=14i+15j, F=3i+4j | t | 4 s | — | unknown t |
 | C6 6A-3 row 3 | C6 p4 | u=−3i+5j, v=−7i+11j, F=−2i+3j, t=4 | m | 2 kg | — | unknown m |
@@ -83,7 +83,7 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 | C6 MP6-2 | C6 p15 | 2 kg at 3i−2j, force 2i+j for 3 s | velocity (multiple choice) | 6i − 0.5j | — | MCQ |
 | O A-3 [3] | O p257 | 5 kg at 4i+j, impulse 2i−7j | velocity | 4.4i − 0.4j | — | v = u + I/m |
 | O A-4 [4] | O p257 | 3 kg, 2i−3j → 0.5i under −i+2j N | time | 4.5 s | constant F | solve for t; both components agree |
-| O A-25 [4] | O p260 | 5 kg, 2i+3j → 4i+7j | I; show |I| = 10√5 | I = 10i + 20j | — | magnitude show |
+| O A-25 [4] | O p260 | 5 kg, 2i+3j → 4i+7j | I; show its magnitude is 10√5 | I = 10i + 20j | — | magnitude show |
 
 ## T3. Variable force: graphs and integration (one dimension)
 
@@ -194,7 +194,7 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 | H6 6.2-5(i–iii) | H6 p130–131 | 50 g bullet at 200 into 16 kg block | speed; impulse on block; average force on bullet over 0.01 s | 0.623 m/s; 9.97 N s; 997 N | embed | force follow-up |
 | H6 6.2-6 | H6 p130–131 | 50 000 kg ship at 5000 throws 5 kg back at 10 relative | speeds | ship ≈ 5000.001, box ≈ 4990.001 m/s | ship mass read as including the box (J) | relative velocity |
 | H6 6.2-7(i),(ii) | H6 p130–131 | 500 kg gun, 5 kg shell at 300 | recoil; effect if shoulder-fired | 3 m/s (2.97 if 300 is relative); far larger recoil | muzzle speed read as absolute (J) | judgement |
-| H6 6.2-8(i–iv) | H6 p130–131 | 70 kg and 50 kg skaters push off, 35 N for 1.5 s | momentum; velocities; impulses; total | 0; −0.75 and +1.05 m/s; ∓52.5 N s; 0 | from rest | internal force |
+| H6 6.2-8(i–iv) | H6 p130–131 | 70 kg and 50 kg skaters push off, 35 N for 1.5 s | momentum; velocities; momentum of each; total | 0; −0.75 and +1.05 m/s; ∓52.5 N s; 0 | from rest | internal force |
 | H6 6.2-9(i) | H6 p130–131 | 2000 kg truck from rest down 50 m, sin α = 0.05 | PE lost | 49 000 J | g = 9.8 | prerequisite energy |
 | H6 6.2-9(ii–iv) | H6 p130–131 | then couples with 1500 kg | speed; coupled speed; % KE loss | 7 m/s; 4 m/s; 42.9% | — | energy then collision |
 | H6 6.2-10(i–iv) | H6 p130–131 | 40 kg, 30 kg riders on 10 kg sledge at 5; jumps backwards at 4 relative, one then other, or together | speeds | 3 m/s; 7 m/s; 10 m/s; both together 8.5 m/s (sledge) | relative velocity to sledge after | successive vs simultaneous |
@@ -349,7 +349,7 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 | H6 6.3-13(i–vi) | H6 p135–138 | ball dropped from h, e, repeated bounces | time and speed; heights; times; total time; total distance | √(2h/g), √(2gh); e²h, e²ⁿh; √(2h/g)(1+2e(1−eⁿ⁻¹)/(1−e)); √(2h/g)(1+e)/(1−e); h(1+e²)/(1−e²) | vertical | infinite series |
 | H6 6.4-12(i),(ii) | H6 p145–147 | ball leaves table height h at u; bounces, e | time moving; horizontal distance | bouncing ends after √(2h/g)(1+e)/(1−e); u times it | smooth floor | ball keeps sliding after bouncing stops (J) |
 | O 8.2B-1a,b | O p246 | dropped 4 m, rebounds 3 m | speeds; e | 8.85, 7.67; 0.866 | g = 9.8 printed with wrong unit | defect O-6 |
-| O 8.2B-10 | O p247 | dropped 5 m, e = 0.5, g = 10 | time to rest | 3 s | — | geometric series |
+| O 8.2B-10 | O p247 | dropped 5 m, e = 0.5, g = 10 | show the first impact speed; time between impacts 1 and 2; time to rest | 10 m/s; 1 s; 3 s | — | geometric series |
 | O R-5 | O p255 | dropped 9 m, rebounds 1 m, g = 10 | e; distance to third impact | 1/3; 101/9 ≈ 11.2 m | — | distance series |
 
 ## T10. Successive collisions and conditions for further collisions
@@ -371,7 +371,7 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 | H6 6.3-10 | H6 p138 | three identical, e = ½, first at 2 | final speeds | 13/32, 15/32, 9/8 after three impacts | line | find when collisions stop |
 | H6 6.3-11 | H6 p135–138 | two balls and a cushion (figure); e_cushion 0.5, e_balls 0.75; A at 8 | velocities after second ball–ball impact | A 2.94 away from cushion, B 0.44 toward it | equal masses assumed (figure) | cushion then ball |
 | O 8.2-Eg3 | O p245 | P 1 kg at 10 into Q 3 kg (e = 0.4), Q to wall e | e for second collision | −0.5, 3.5; e > 1/7 | — | inequality |
-| O 8.2-Eg4 | O p246 | 3, 2, 1 kg; first e = 1, second e | range for no more collisions | printed 0 < e < 4/11; correct range includes e = 0 | — | defect O-3 |
+| O 8.2-Eg4 | O p246 | 3, 2, 1 kg; first e = 1, second e | range for no more collisions | printed 0 < e < 4/11; correct range 0 ≤ e ≤ 4/11 | — | defect O-3 |
 | O 8.2B-2 | O p246 | P 2 kg at rest; Q 4 kg at 10 hits wall e = ½, couples with P | speed | 10/3 | — | wall then coalesce |
 | O 8.2B-3 | O p247 | Y 4 kg 2 m/s and Z m 4 m/s to opposite walls, e = ⅓; then both stop | m | 2 kg | — | both to rest implies e = 0 between them |
 | O 8.2B-6 | O p247 | R 2 kg at rest; S m at u to wall, returns, stops on hitting R; wall e = 0.75 | m | 1.5 kg | e_RS = 0.75 (all impacts) | — |
@@ -381,7 +381,7 @@ Status: built by Claude (agent `mb-books`, Sonnet 5.6) on 22 Dec 2026 from page 
 | O A-12a [4] | O p258 | A 2 kg at 10 catches B 1 kg at 5, e = 0.5 | velocities | 7.5, 10 | — | — |
 | O A-12b [4] | O p258 | B bounces off wall e = 0.75, hits A | velocities | A 0, B 7.5 toward wall | — | — |
 | O A-12c [4] | O p258 | — | what next | B returns from wall at 5.625 and hits A again | — | open-ended |
-| O A-13a [4] | O p258 | 3, 2, 1 kg at 3, 2, 1; first impact elastic | A, B | 2.2, 3.2 | — | — |
+| O A-13a [4] | O p258 | 3, 2, 1 kg at 3, 2, 1; first impact elastic | A, B | 2.2, 3.2 | — | 8.2 Eg4 with speeds halved |
 | O A-13b,c [3+3] | O p258 | B–C with e | v_B; show none more if e ≤ 4/11 | (7.4−2.2e)/3 | — | inequality |
 | O A-21a,b [3+2] | O p260 | 4 kg at 1, 2 kg at 10 toward wall (e = 0.4); A–B e = 0.2 | show B stops; A speed | B 0; A 1 away from wall | — | — |
 
@@ -440,7 +440,7 @@ Energy questions are placed with the impact they belong to; kinetic-energy proof
 | C6 WE6.6 | C6 p10–11 | 160 g ball at 30 m/s sent back at 40 m/s, 40° to the line of approach (deflected 140°) | impulse | 10.5 N s | **A** | 140° triangle |
 | C6 WE6.7 | C6 p11 | 5 kg at 4i, blow 15 N s along j | velocity | 5 m/s at 36.9° | **A** | inset axes drawn swapped (defect C6-3) |
 | C6 6B-7 | C6 p13 | 2 kg 4i, impulse −6j | velocity | 4i−3j: 5 at 36.9° | **A** | — |
-| C6 6B-8 | C6 p13 | 6 kg 8i, impulse 10 j | KE change | gain 8.33 J | **A** | energy from |I|²/2m |
+| C6 6B-8 | C6 p13 | 6 kg 8i, impulse 10 j | KE change | gain 8.33 J | **A** | energy from I²/2m |
 | C6 6B-9 | C6 p13 | 400 g 20 → 25 at 30° to original path | impulse | 5.04 N s | **A** | — |
 | C6 MP6-9a,b | C6 p17–18 | disc 3 m/s; perpendicular impulse; after 5 m/s; then wall, leaves at 3√2 | impulse; e | 2 N s; 3/4 | no A badge | AQA 2015 tag; two stages, uses perpendicular impulse then wall |
 | H6 Eg6.10 | H6 p140–141 | 0.2 kg cue ball 0.8 → 0.6, turned 30° | impulse | 0.082 N s at 133° | — | vector diagram |

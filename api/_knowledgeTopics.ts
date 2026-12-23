@@ -13,7 +13,7 @@ export const readerTopics = new Map<string, Topic>([
   }],
   ["MB", {
     title: "Momentum and Collisions", handoff: "MB-momentum-and-collisions",
-    status: "Audited by Sonnet and Opus agents; no serious findings open; minor ones are logged. Not independently approved.",
+    status: "Audited by Sonnet and Opus agents, then a pre-merge check; findings fixed. Not independently approved.",
     sections: [...start, ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
       ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],

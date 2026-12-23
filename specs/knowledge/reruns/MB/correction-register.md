@@ -104,4 +104,47 @@ Three fresh-context Opus agents audited the folder after the Sonnet fixes, with 
 | legacy D4 | the deflection rule says both angles are measured to the surface |
 | legacy D3 | the uncited "along-wall component changed" error replaced by the two the reports name |
 
-**Logged, not applied** (36 findings that would not change anything built; details in the reports): current D1, D2, D4 to D13; legacy D1, D2, D6 to D13; books X2 to X15.
+**Logged in this round, applied in the pre-merge pass (§F)** (36 findings; details in the reports): current D1, D2, D4 to D13; legacy D1, D2, D6 to D13; books X2 to X15.
+
+## F. Pre-merge pass (23 Dec 2026)
+
+One agent checked every rule in roadmap.md and catalogues.md against the scheme and report pages of all three packs, asking whether each rule is stricter, looser, narrower or wider than its sources. This is a self-check by the building side, not an independent approval.
+
+**Read:** every scheme page (current pp2–29, Legacy 1 pp2–41, Legacy 2 pp2–42) and the current and Legacy 2 report pages as images; the Legacy 1 report pages as text, with p42 partly as an image; and the pages behind the book rules and the logged book findings (C3 pp8, 9, 15, 25; C6 pp4, 9; H pp120, 122, 126, 130, 131, 133, 150; O pp236, 239–242, 244, 246, 247, 250, 253–255, 258–260). Other book pages were not re-read.
+
+**Corrected: rules that were too strict, too loose or incomplete**
+
+| # | Rule | Was | Now | Evidence |
+|---|---|---|---|---|
+| M-1 | Several collisions (roadmap Stage 2) | always one at a time | one equation for the whole system is credited when all the bodies end joined and only that velocity is wanted | L2-17(b), L2-36(a) schemes; both reports |
+| M-2 | Range of e (M4, Stage 4) | give both ends | both ends when the range is asked; one end for a printed one-sided result; equality allowed for the method mark; when e = 0 is in or out | C-3(b), 7(c), 20(b), 23(b), 24(b), 25(b); L1-4(b), 23(b)(c); L2-4(a)(ii) |
+| M-3 | Integrals (Stage 6, M5) | "for a printed integral, write it with limits and dt" | write the integral with dt and limits, with the parts that condone an omission, and when a calculator may evaluate it (new row M12) | C-2(a)(i), 6(a), 15(a), 24(a), 32(b); L1-12(b) |
+| M-4 | "Fully justify" (M5) | one meaning, partly from a part without the phrase | the six parts that print it, each with its own deciding step | C-15(b), 18(d), 23(b), 24(a)(b), 26(b) |
+| M-5 | Restitution mark (M2) | usually its own B1 | B1 in seven current parts; M1 then A1 elsewhere | schemes of the parts listed in M2 |
+| M-6 | Printed results (M3) | using the printed value loses marks | verification is accepted in one part and penalised in two; any valid algebra is credited | L1-35(b)(i); L2-10, 13(a); C-7(b) report |
+| M-7 | Smoothness (M6) | components needed | numerical values needed for the last mark | C-26(b) |
+| M-8 | Units and signs (M7) | a list of requirements only | also where units are condoned and negative answers accepted | parts listed in M7 |
+| M-9 | Refinement (M8), weight for mass (M10), combined mass (M1), follow-through (M9) | generalised from one or two parts | the parts each rests on, with L2-13(c)(iii) asking for a criticism and L2-14(b) costing two marks | parts listed |
+| M-10 | Choosing a method (roadmap §2) | momentum and restitution always together; the unknown always e | the law alone when all velocities are known; the unknown may be a mass | C-12(a), L2-28(b)(ii); L1-16(c), L2-27(c) |
+| M-11 | Books' warning on energy | "kinetic energy is not conserved", cited to Hodder | "mechanical energy", with Hodder's e = 1 exception | H p122, p126, p132 |
+| M-12 | Example lists | L1-25(b) as a speed found after a collision | it is a speed before one | L1 p9 |
+
+Also added: credited alternative methods for variable force, tan β = e tan α and two-bound arguments; rows M13 (inadmissible roots) and M14 (what explanations are marked on).
+
+**Corrected: chain shapes (catalogues §6).** Lead-ins and endings that no shape described: total momentum asked first; a blow that starts the motion; later impacts in a chain; a final speed given so that momentum comes before e; greatest force; e from angles or from the path; angle turned through; why the along-surface component is unchanged; percentage of kinetic energy lost; stopping force. The roadmap's Stage 3 chain now names the other starts.
+
+**Logged findings applied: all 36.** Each was checked against its page or recomputed and found right. Most serious: examiner-report errors attached to the wrong part or missing (legacy D1, D2, D7, D8; current D1, D2, D4); printed defects added (PD-17 in the current record, three legacy scheme lines, C3-6, C6-5, H6-10, O-12); three case rows (books X7, X8, X10); the wall-momentum clause that C3 p25 does not print (books X2).
+
+**Also fixed:** three cases.md rows (C3 3A-16, C6 6B-8, O A-25) whose modulus bars split the table.
+
+**Totals unchanged:** 111 entries, 269 parts, 827 marks; 390 textbook rows.
+
+**Still open, because the source is not supplied**
+
+| Item | Why |
+|---|---|
+| Oxford printed p251 | not in the file |
+| Textbook answers | no answer pages supplied; answers are own working |
+| Paper level, and the years of the entries Cambridge does not reprint | not printed in the packs |
+| Whether AQA has set restitution between two spheres meeting obliquely since these packs | needs later papers; the scope reading stays (J) |
+| Independent audit | not done |

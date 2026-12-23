@@ -84,6 +84,7 @@ Other statements (book sequences, most exercise-row contents, most printed defec
 ## 4. Not covered
 
 - No textbook answer pages were supplied, so book answers were not compared. Every answer in cases.md is the reader's own working; a script re-checked only a subset (books-notes).
-- The packs were not compared with published AQA papers; paper year, series and level are unprinted and unconfirmed. Legacy reprints in Cambridge mixed practice were matched on data (catalogues §6).
+- The packs were not compared with published AQA papers; paper year, series and level are unprinted in the packs and unconfirmed. Legacy reprints in Cambridge mixed practice were matched on data (catalogues §6); that book prints a year (2010 to 2013) beside each of the thirteen, listed in catalogues §11.
 - Oxford printed p251.
-- Sonnet-agent audit on 22 Dec 2026 (current papers, legacy papers, textbooks); its findings are handled in correction-register.md §D. No independent audit.
+- Sonnet-agent audit on 22 Dec 2026 (current papers, legacy papers, textbooks); its findings are handled in correction-register.md §D. The Opus round is in §E.
+- Pre-merge pass, 23 Dec 2026: every scheme and report page of the three packs, and the book pages behind the rules checked, were read again against roadmap.md and catalogues.md (correction-register.md §F). No independent audit.

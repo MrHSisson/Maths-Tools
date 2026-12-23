@@ -1,6 +1,6 @@
 # MB Momentum and collisions: entry page (rerun)
 
-Status: **built overview first, self-checked and audited by Sonnet and Opus agents; not independently approved.** Built on 22 Dec 2026. No claim is made that any generator or tool can be built from this without further work, and nothing here designs a tool.
+Status: **built overview first, self-checked, audited by Sonnet and Opus agents, then checked once more before merge; not independently approved.** Built on 22 Dec 2026. No claim is made that any generator or tool can be built from this without further work, and nothing here designs a tool.
 
 What this topic folder holds:
 
@@ -13,7 +13,7 @@ What this topic folder holds:
 | [exam-record-current.md](exam-record-current.md) | The 34 current-pack entries (84 parts, 216 marks), each solved from print before the scheme, with the specification wording |
 | [exam-record-legacy.md](exam-record-legacy.md) | The 77 legacy entries (185 parts, 611 marks), the same way |
 | [coverage.md](coverage.md) | What was read, page by page, and what was not |
-| [correction-register.md](correction-register.md) | How the earlier audit findings are handled, errors found while rebuilding, and the Sonnet and Opus audit rounds |
+| [correction-register.md](correction-register.md) | How the earlier audit findings are handled, errors found while rebuilding, the Sonnet and Opus audit rounds, and the pre-merge pass (§F) |
 
 Read before use:
 - **Scope:** restitution between two spheres meeting obliquely is treated here as outside the specification's stated content. That is a judgement from the wording and the supplied papers, not a confirmed board ruling (catalogues S7).

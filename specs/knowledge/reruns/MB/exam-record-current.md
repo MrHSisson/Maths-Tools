@@ -211,13 +211,13 @@ Only what a report in Cm says. Proportions are the report's own words.
 | ER-2 | Sign or direction errors in momentum or impulse | C-5(b); C-5(c) (sign from (b) not reversed); C-9(a)(iii); C-15(b); C-16(a); C-18(b,c) ("most common"); C-28(a,d); C-29(a) ("most common issue") |
 | ER-3 | Combined mass not added or not divided by | C-1 ("small number"); C-14 (commonest wrong option); C-27 (commonest wrong option) |
 | ER-4 | Masses omitted or mismatched with velocities | C-5(a) ("small number"); C-25(c)(i) ("some") |
-| ER-5 | Impulse–momentum relation not recognised or misused | C-2(b); C-5(b) (mu − mv, "a few"); C-6(a) ("a few") |
+| ER-5 | Impulse–momentum relation not recognised or misused | C-2(b); C-5(b) (mu − mv, "a few"); C-6(a) ("a few"); C-13(a) (impulse formula quoted but hard to apply) |
 | ER-6 | Force × time used for a variable force | C-15(a) ("a few"); C-8 and C-17 commonest wrong options are consistent with this (J; the reports give only the values) |
 | ER-7 | Integral written without dt or limits; t and T mixed; too few steps in a show-that | C-2(a)(i) ("small number"); C-15(a) |
 | ER-8 | Inadmissible root not rejected | C-2(a)(ii) ("very small number"); C-15(b) |
 | ER-9 | Change in kinetic energy equated to impulse | C-15(b) |
 | ER-10 | Force from impulse: multiplied by the time instead of divided | C-5(c) |
-| ER-11 | Restitution equation wrong (missing factor or sign, or inverted) | C-4(b) (u/7 = 5/8, giving 4.38); C-16(b)(i) ("unusually"); C-25(a) ("very few") |
+| ER-11 | Restitution equation wrong (missing factor or sign, or inverted) | C-4(b) (u/7 = 5/8, giving 4.38); C-16(b)(i) (errors "often seen", which the report calls unusual for this type); C-25(a) ("very few") |
 | ER-12 | Inequality solved the wrong way round or signs mixed | C-3(b); C-7(c) ("several") |
 | ER-13 | Direction condition: not knowing how to use the velocity, or not justifying a direction with 0 ≤ e ≤ 1 | C-7(c) ("many"); C-12(a)(i); C-28(c) ("many") |
 | ER-14 | Speed left negative, or velocity given when speed asked (and speeds not both stated) | C-3(a) ("many"); C-11(b) ("small number"); C-13(b) (negative magnitude, "some") |
@@ -228,11 +228,11 @@ Only what a report in Cm says. Proportions are the report's own words.
 | ER-19 | Third-law pair misunderstood (forces instead of impulse; zero or unequal impulse) | C-25(c)(ii) ("significant number"); C-13(b) (reason missing, "often") |
 | ER-20 | Model criticism offered instead of a refinement | C-18(e) ("some cases") |
 | ER-21 | Extreme value of e not used or not identified | C-25(b), C-25(c)(i) |
-| ER-22 | e = 0 used for perfectly elastic; general comment not answering | C-16(c) |
+| ER-22 | General comment not answering the question ("more common"); e = 0 used for perfectly elastic ("a few") | C-16(c) |
 | ER-23 | Units of the final mass omitted | C-12(b) |
 | ER-24 | No attempt | C-28(d) ("significant number"); C-29(b)(ii) ("many") |
 | ER-25 | Momentum equation not correctly applied after finding components | C-13(a) ("many") |
-| ER-26 | Algebra or arithmetic slips | C-1; C-12(b); C-15(b) (quadratic); C-25(a)(ii); C-26(a) (evaluation) |
+| ER-26 | Algebra or arithmetic slips | C-1; C-11(a) (squaring −5, the commonest error); C-12(b); C-15(b) (quadratic); C-25(a)(ii); C-26(a) (evaluation) |
 
 Also reported: clear labelled diagrams went with the best work (C-28); improvement over earlier sessions is noted for C-2(a), C-3, C-12, C-15, C-16 and C-25.
 
@@ -265,6 +265,7 @@ Also reported: clear labelled diagrams went with the best work (C-28); improveme
 | PD-14 | Cm p 36, report 29 | "Part (c)"; "Part (b) was the most successfully answered" | (b)(ii); (b)(i) | Map before use |
 | PD-15 | Cm pp 30, 32, reports 2 and 13 | Wording slips ("This show that", "there working", "lMany") | — | None |
 | PD-16 | Cm p 19, C-23(c) | "4u + 10e + 6u = 19u" | 4u + 10ue + 6u = 19u | e = 9/10 is right |
+| PD-17 | Cm p 20, C-24(a) A1 | the integral, with k in the integrand, set equal to 1/3 000 000 | k/3 000 000 | None on the answer |
 
 ## 9. Limits
 
