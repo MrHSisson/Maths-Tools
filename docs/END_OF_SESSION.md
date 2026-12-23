@@ -12,11 +12,11 @@ Work down it in order. Tick each line in your head, and say in the final message
 
 ## 2. The repo says what is true
 - **Patch note:** one file in `docs/patch-notes/` for the session, ending `Agent:` and `Notes:` lines.
-- **Plan:** the playbook you moved (its decisions and rules, workflow and `Updated`), and the cards in the Project plan for any task or item that changed (`docs/TASKS.md` only for recurring jobs and the done log). Never add a task, playbook or routine unprompted: suggest it in chat.
+- **Plan:** the playbook you moved (its decisions and rules, workflow and `Updated`), and the cards in the Project dashboard for any task or item that changed (`docs/TASKS.md` only for recurring jobs and the done log). Never add a task, playbook or routine unprompted: suggest it in chat.
 - **Rules and references:** a new rule or API goes in `CLAUDE.md` or `docs/reference/`, not only in the patch note. A feature added or changed goes in `docs/FEATURES.md`.
 - **Specs:** a brief you implemented is marked `implemented` in the same commit.
 
-## 3. The project plan says what is true
+## 3. The project dashboard says what is true
 - Tick the to-dos you finished on their cards.
 - Anything you found and did not fix is added to the right card as a fix or a progression (with Harry's approval).
 - The plan, not your memory, is where the next session finds it.

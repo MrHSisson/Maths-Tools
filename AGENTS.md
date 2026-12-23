@@ -52,22 +52,22 @@ A session is not finished until build, tests and lint pass. Prefer cheap checks 
 - **Deck data format: merge the code before the content.** The live server validates every deck question with the code on `main`, so a deck that uses a new shape or field (`api/_rectilinear.ts`, deck validators) is refused until that code is merged; a branch preview is behind the Vercel login. Put the code that changes the data format in its own small merge, then push the deck content. See `docs/TASKS.md` ("Decks: see and push deck changes before they are merged") for the plan to make previews pushable. **Since 2026-11-20 the server keeps what only newer code understands** (an unfamiliar question format or rectilinear shape or version), so a push of such content is accepted, prints what it kept, and the site shows "This needs a newer version of the site" until the code is merged; it still refuses anything else malformed. Prefer merging the format code first, but it is no longer blocking.
 - **Do not open a pull request unless Harry asks.** Commit and push to your own branch. **Merging is Harry's decision each time** (no auto-merge, no merge queue): when a branch is ready, say so plainly, with what passed, what is not done, and anything that should be deployed or checked after the merge, and let Harry decide.
 
-## The record: repo, project plan, planner
+## The record: repo, project dashboard, planner
 
-### How the three sources work together (repo · notes · project plan)
+### How the three sources work together (repo · notes · project dashboard)
 
-The repo, Harry's planner notes and the Project plan are three views of the same project. Each has a job, and each points to the others:
+The repo, Harry's planner notes and the Project dashboard are three views of the same project. Each has a job, and each points to the others:
 
 | Source | Its job | What goes in it |
 |---|---|---|
 | **The repo** | **Everything needed to continue successfully.** A fresh session should be able to pick the work up from the repo alone. | The rules (`CLAUDE.md`), the plan (`docs/TASKS.md`, `docs/playbooks/`), what shipped (`docs/PATCH_NOTES.md`, older in `docs/history/`), the specs and the code itself. |
 | **The notes** (Harry's planner) | **The deeper record, session by session**, that the repo can reference. | The Build Log (what changed, what we decided and why, what is next — one block per session), Overview (every tool, what is in progress, what is new), Features (plain English, by section), Representations (picture decisions), Characters, Handoff, and the archive of settled decisions. |
-| **The Project plan** (full screen, Developing-tools mode) | **The site and its development at a glance, and what needs doing.** | Facts generated from the code (every tool, its state, what it has) in the Features matrix, the decks overview, playbooks and tasks, and each card's Fixes and Progressions. |
+| **The Project dashboard** (full screen, Developing-tools mode) | **The site and its development at a glance, and what needs doing.** | Facts generated from the code (every tool, its state, what it has) in the Features matrix, the decks overview, playbooks and tasks, and each card's Fixes and Progressions. |
 
 How they stay in step:
-- **Link, don't restate.** A `docs/PATCH_NOTES.md` entry ends with a `Notes:` line naming its Build Log block, and the Build Log block names the branch and links back to the repo entry. A doc or note that needs a number the code can produce (how many tools are live, which tools have Depth) points to the Project plan or says "as of <date>" — its facts are generated, so they cannot drift.
+- **Link, don't restate.** A `docs/PATCH_NOTES.md` entry ends with a `Notes:` line naming its Build Log block, and the Build Log block names the branch and links back to the repo entry. A doc or note that needs a number the code can produce (how many tools are live, which tools have Depth) points to the Project dashboard or says "as of <date>" — its facts are generated, so they cannot drift.
 - **Each source can go deeper than the others, but they must not disagree.** If they do: the code is right, then the repo docs, then the notes. Fix the one that is wrong in the same session.
-- **The Project plan is the front door:** the place to see where the site is and what to do next, with the repo and the notes one click behind it.
+- **The Project dashboard is the front door:** the place to see where the site is and what to do next, with the repo and the notes one click behind it.
 
 ---
 
@@ -85,7 +85,7 @@ but only in chat; never write it into a doc.
 
 **End of a session — keep the three sources in step** (see "How the three sources work together"):
 1. **Repo:** add the patch-notes session file `docs/patch-notes/YYYY-MM-DD-<slug>.md` (see "Patch notes are one file per session"; the entry ending with an `Agent: Claude Code` or `Agent: Codex` line and a `Notes:` line that names the Build Log block) and update the playbook file in `docs/playbooks/` (as above); move or add the task in `docs/TASKS.md` if one changed.
-2. **Project plan:** run `npm run facts` if a tool or the registry changed (the facts are generated), then tick the to-dos you finished on their cards and add what you found and did not fix as a fix or a progression (with Harry's approval).
+2. **Project dashboard:** run `npm run facts` if a tool or the registry changed (the facts are generated), then tick the to-dos you finished on their cards and add what you found and did not fix as a fix or a progression (with Harry's approval).
 3. **Notes (planner)** — use the planner tools (`mcp__Harry_s_Planner__*`; load via ToolSearch):
    - **Build Log** — one block at the top of `Maths Tools — Build Log` for every session that changes something, tagged `agent:claude-code` or `agent:codex` (with an `Agent:` first line and the agent in the title; `AGENTS.md` says how when one agent writes for the other): *What changed for teachers*, *What we decided and why*, *Still to do / next*, branch name, and the matching `docs/PATCH_NOTES.md` entry. This is the deeper record the repo points to.
    - **Overview** — when a tool goes live or a feature ships, update `Maths Tools — Overview` (tools index, being worked on now, added in the last month; drop anything older than a month into the Build Log).
@@ -97,13 +97,13 @@ but only in chat; never write it into a doc.
 
 | When | Do |
 |---|---|
-| **Start** | Read the planner note **Maths Tools — Handoff** and add your branch's block. Read `docs/TASKS.md` and the playbook files for what you will touch, the newest 2–3 `docs/PATCH_NOTES.md` entries, and — if you will touch tools — that tool's card in the Project plan. Run `npm run facts` and check `git status`: a changed `toolFacts.json` means the code moved under the docs. |
-| **As you change something** | One change, one home. A rule or API → `CLAUDE.md`. A decision about direction → the playbook file (its Decisions and rules, or Workflow). A small task → that tool's card in the Project plan; an across-the-board item → an Action on the playbook's card. A tool gained or lost a feature → run `npm run facts` and commit the JSON (the Project plan updates itself). Keep proposals separate from decisions. Put Further Maths ideas in `specs/ideas/`. Only add tasks Harry has requested or approved. |
-| **End** | The three-step routine above (repo entry → project plan → planner Build Log and the pages you touched), then say in the final message what you updated in each, and what you chose not to. |
+| **Start** | Read the planner note **Maths Tools — Handoff** and add your branch's block. Read `docs/TASKS.md` and the playbook files for what you will touch, the newest 2–3 `docs/PATCH_NOTES.md` entries, and — if you will touch tools — that tool's card in the Project dashboard. Run `npm run facts` and check `git status`: a changed `toolFacts.json` means the code moved under the docs. |
+| **As you change something** | One change, one home. A rule or API → `CLAUDE.md`. A decision about direction → the playbook file (its Decisions and rules, or Workflow). A small task → that tool's card in the Project dashboard; an across-the-board item → an Action on the playbook's card. A tool gained or lost a feature → run `npm run facts` and commit the JSON (the Project dashboard updates itself). Keep proposals separate from decisions. Put Further Maths ideas in `specs/ideas/`. Only add tasks Harry has requested or approved. |
+| **End** | The three-step routine above (repo entry → project dashboard → planner Build Log and the pages you touched), then say in the final message what you updated in each, and what you chose not to. |
 
 What belongs where, so nothing is typed twice:
 
-| Event | Repo | Project plan | Planner notes |
+| Event | Repo | Project dashboard | Planner notes |
 |---|---|---|---|
 | New or changed tool (options, levels, sub-tools, state) | `npm run facts` + commit; spec status; `docs/PATCH_NOTES.md` | Facts update by themselves; set its Review if it was reviewed | Build Log block; the Overview and Features if teachers see it |
 | Something teachers see changed (not tied to one tool) | `docs/PATCH_NOTES.md` | — | Features section; Build Log |
@@ -112,15 +112,15 @@ What belongs where, so nothing is typed twice:
 | A rule for building (convention, shared API) | `CLAUDE.md` | — | — |
 | Depth bank, lesson or Teach deck added | `docs/PATCH_NOTES.md`, the Depth or Decks playbook | — | Characters if the cast changed |
 
-**Where the working record lives (decided 2026-10-24).** What needs doing about a tool is kept **on its card in the Project plan** (fixes and progressions) and updated there as the work happens. The planner is brought up to date **at each session end**: the Build Log block says what changed and what was decided, and the Overview is kept current. There are no per-tool pages in the planner any more (retired 2026-10-28).
+**Where the working record lives (decided 2026-10-24).** What needs doing about a tool is kept **on its card in the Project dashboard** (fixes and progressions) and updated there as the work happens. The planner is brought up to date **at each session end**: the Build Log block says what changed and what was decided, and the Overview is kept current. There are no per-tool pages in the planner any more (retired 2026-10-28).
 
 Rules for the habit:
-1. **Never type what the code can count.** How many tools are live, which have Depth, which hide the answer step: read it from the Project plan's Features view / `toolFacts.json`, or write "as of <date>" beside it. Hand-typed counts rot first.
+1. **Never type what the code can count.** How many tools are live, which have Depth, which hide the answer step: read it from the Project dashboard's Features view / `toolFacts.json`, or write "as of <date>" beside it. Hand-typed counts rot first.
 2. **If the sources disagree, the code is right, then the repo docs, then the notes.** Fix the wrong one in the same session; do not leave a note saying they differ.
-3. **Link, don't restate.** A `docs/PATCH_NOTES.md` entry ends with a `Notes:` line naming its Build Log block; the Build Log block names the branch and the repo entry. Notes point to the Project plan for current facts.
+3. **Link, don't restate.** A `docs/PATCH_NOTES.md` entry ends with a `Notes:` line naming its Build Log block; the Build Log block names the branch and the repo entry. Notes point to the Project dashboard for current facts.
 4. **Planner mechanics.** Read a block's `version` first; one edit per block per `batch` call (versions do not advance inside a batch — a second edit to the same block fails the whole batch); locked blocks are left alone; say before deleting (deleted blocks sit in the trash for 30 days); keep language plain, in bullets, table cells holding several items bulleted inside the cell.
 5. **A session is not done until** `npm run build` and `npm test` pass, the repo entry exists, the facts are regenerated, and the planner reflects what changed. If time runs out, write the missing steps into the Build Log block under "Still to do / next" rather than leaving them silent.
-6. **Check before ending:** `npm run facts` leaves no diff; grep the docs for the old name of anything you renamed; open the Features view of the Project plan and confirm a tool you set to "live" really is.
+6. **Check before ending:** `npm run facts` leaves no diff; grep the docs for the old name of anything you renamed; open the Features view of the Project dashboard and confirm a tool you set to "live" really is.
 
 **The kickoff recipe (used both at session end and on demand).** When the user asks for a
 "kickoff for `<playbook>`" — e.g. when firing off several sessions in a sitting — build one from
@@ -143,11 +143,11 @@ the old `>>>` … `<<<` delimiters — they render as nested blockquotes and bre
 
 **Say who did the work.** Every `docs/PATCH_NOTES.md` entry carries an `Agent: Codex` or `Agent: Claude Code` line (before its `Notes:` line). Every planner Build Log block carries the matching tag, `agent:codex` or `agent:claude-code`, begins with the same `Agent:` line and ends its title with "(Codex)" or "(Claude Code)", so the log can be filtered by agent (`query_blocks` with that tag). Tag the agent that did the work, not the one writing it up: if one agent writes the record for the other, say so in the block's first line ("written by Claude Code on Codex's behalf"). If a session is shared, tag both.
 
-If a step cannot be done (no network to the Project plan, the planner tool is unavailable), write it under *Still to do / next* in your patch-notes entry so the next session picks it up. Never leave it silent, and never state in a final message that something was updated when it was not.
+If a step cannot be done (no network to the Project dashboard, the planner tool is unavailable), write it under *Still to do / next* in your patch-notes entry so the next session picks it up. Never leave it silent, and never state in a final message that something was updated when it was not.
 
-## The project plan
+## The project dashboard
 
-In Developing tools mode, open the live plan from the burger menu (landing page, tool and Decision shells: "Project plan"), with Alt+P, or with a `?plan` link on any address (keep `/?plan` on a phone's home screen). Nothing floats on the page. On laptop-sized screens, drag the divider to resize the dock or use the expand button for full screen. Full screen is the dashboard's layout: a left menu (Site, Playbooks, Tasks, Features, Decks), the list in the middle and the open card beside it; the Features matrix and Decks overview are full screen only, and the panel keeps your list and open card when it changes shape. Tool pages open their plan card. Home and hubs open the Site tree. Use Tasks for the shared checklist, Playbooks for how we handle each chunk of the site and Features for the tracker and guides. Use the arrow to expand an item or its title to open the card. The tree starts from the tool registry. Use Edit to change an item's details and Location and links in the card menu to change its parent or dependencies. Pin is in the card menu; a pinned card or task shows under Now on the Site and Playbooks views. A card has two lists, **Fixes** (something wrong here) and **Progressions** (something to build or improve here); a task with no list is a progression. A sub-tool card is the lowest level: it has the two lists and no sub-tree. In a sub-tool the panel opens that sub-tool's card. Review requests no longer exist.
+In Developing tools mode, open the live plan from the burger menu (landing page, tool and Decision shells: "Project dashboard"), with Alt+P, or with a `?plan` link on any address (keep `/?plan` on a phone's home screen). Nothing floats on the page on a laptop; a phone has a small draggable button (logged in only) and the dashboard opens there as a pop-up. On laptop-sized screens, drag the divider to resize the dock or use the expand button for full screen. Full screen is the dashboard's layout: a left menu (Site, Playbooks, Tasks, Features, Decks), the list in the middle and the open card beside it; the Features matrix and Decks overview are full screen only, and the panel keeps your list and open card when it changes shape. Tool pages open their plan card. Home and hubs open the Site tree. Use Tasks for the shared checklist, Playbooks for how we handle each chunk of the site and Features for the tracker and guides. Use the arrow to expand an item or its title to open the card. The tree starts from the tool registry. Use Edit to change an item's details and Location and links in the card menu to change its parent or dependencies. Pin is in the card menu; a pinned card or task shows under Now on the Site and Playbooks views. A card has two lists, **Fixes** (something wrong here) and **Progressions** (something to build or improve here); a task with no list is a progression. A sub-tool card is the lowest level: it has the two lists and no sub-tree. In a sub-tool the panel opens that sub-tool's card. Review requests no longer exist.
 
 Use one action per task. Keep overviews to three short bullets at most. In Developments, record what changed and what comes next in plain language.
 
@@ -159,12 +159,12 @@ Set a fresh server-only `DEVELOPING_TOOLS_PASSWORD` in Vercel. The site’s Deve
 
 ## What replaced the Tools dashboard
 
-The Tools dashboard (`/admin`) was retired on 2026-12-04; `/admin` now opens the Project plan. Its jobs moved:
+The Tools dashboard (`/admin`) was retired on 2026-12-04; `/admin` now opens the Project dashboard. Its jobs moved:
 
-- **The tools matrix, Features and the guides:** the **Features** view of the full-screen Project plan. The tool facts it shows are read from the code and never edited by hand.
-- **The decks overview:** the **Decks** view of the full-screen Project plan (`src/admin/DecksSection.tsx`).
+- **The tools matrix, Features and the guides:** the **Features** view of the full-screen Project dashboard. The tool facts it shows are read from the code and never edited by hand.
+- **The decks overview:** the **Decks** view of the full-screen Project dashboard (`src/admin/DecksSection.tsx`).
 - **Playbooks and tasks:** the **Playbooks** and **Tasks** views. Playbooks read `docs/playbooks/*.md`; Tasks lists every task on every card, with filters for fixes, progressions and "waiting on Harry".
-- **Per-tool Review status and notes:** deleted, with the notes service. What needs doing about a tool is a fix or a progression on its card in the Project plan.
+- **Per-tool Review status and notes:** deleted, with the notes service. What needs doing about a tool is a fix or a progression on its card in the Project dashboard.
 
 Facts and docs still come from the scripts, so **edit the docs, then run `npm run facts`**; never edit the generated JSON:
 

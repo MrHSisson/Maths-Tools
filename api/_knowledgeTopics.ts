@@ -1,4 +1,4 @@
-// Public navigation metadata only. The chapter list itself comes from the Project plan.
+// Public navigation metadata only. The chapter list itself comes from the Project dashboard.
 // Each topic reads the rebuilt records in specs/knowledge/reruns/<code>/; a section id is its file name.
 type Topic = { title: string; handoff: string; status: string; sections: [string, string][] };
 

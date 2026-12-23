@@ -567,10 +567,9 @@ function AddTaskToCard({ plan, index, save }: { plan: ProjectPlan; index: PlanIn
 
 const INBOX_ID = "inbox";
 
-/** Quick capture: type a line and move on, with no card to pick. Items sit on a hidden Inbox card until Harry asks for them to be sorted onto real cards. */
-function QuickCapture({ plan, index, save }: { plan: ProjectPlan; index: PlanIndex; save: Save }) {
+/** Quick capture: type a line and move on, with no card to pick. Items sit on a Unsorted card (the Inbox branch) until Harry asks for them to be sorted onto real cards. */
+function QuickCapture({ plan, save }: { plan: ProjectPlan; save: Save }) {
   const [text, setText] = useState("");
-  const items = (index.children.get(INBOX_ID) ?? []).filter(node => node.kind === "task");
   async function add(event: FormEvent) {
     event.preventDefault();
     const title = text.trim();
@@ -586,11 +585,25 @@ function QuickCapture({ plan, index, save }: { plan: ProjectPlan; index: PlanInd
       <input className={`${input} min-w-0 flex-1`} aria-label="Quick to-do" placeholder="Jot a to-do (no card needed)" value={text} onChange={event => setText(event.target.value)} />
       <button type="submit" className={control} disabled={!text.trim()}>Add</button>
     </form>
-    {items.length > 0 && <>
-      <p className="text-xs text-slate-600">Unsorted ({items.filter(task => !task.done).length} open). Ask Claude to file these on the right cards.</p>
-      <Checklist children={items} plan={plan} save={save} index={index} />
-    </>}
   </div>;
+}
+
+/** The quick to-dos not yet filed on a card, folded into a card of their own. */
+function Unsorted({ plan, index, save }: { plan: ProjectPlan; index: PlanIndex; save: Save }) {
+  const [shown, setShown] = useState(false);
+  const items = (index.children.get(INBOX_ID) ?? []).filter(node => node.kind === "task");
+  if (!items.length) return null;
+  return <div className="overflow-hidden rounded-xl border border-slate-300 bg-white px-3 py-1 shadow-card">
+      <button type="button" className="flex min-h-11 w-full items-center gap-2 text-left text-sm font-semibold" aria-expanded={shown} onClick={() => setShown(value => !value)}>
+        {shown ? <ChevronDown size={14} aria-hidden /> : <ChevronRight size={14} aria-hidden />}
+        <span className="min-w-0 flex-1">Unsorted</span>
+        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-normal tabular-nums text-slate-700">{items.filter(task => !task.done).length}</span>
+      </button>
+      {shown && <>
+        <p className="text-xs text-slate-600">Ask Claude to file these on the right cards.</p>
+        <Checklist children={items} plan={plan} save={save} index={index} />
+      </>}
+    </div>;
 }
 
 type TaskFilter = "all" | "fix" | "progression";
@@ -651,7 +664,7 @@ function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIn
       <h3 className="text-sm font-semibold">To-Do's</h3>
       <AddTaskToCard plan={plan} index={index} save={save} />
     </div>
-    <QuickCapture plan={plan} index={index} save={save} />
+    <QuickCapture plan={plan} save={save} />
     <div className="flex rounded-lg bg-slate-100 p-0.5" role="group" aria-label="Scope">
       {(["tasks", "playbooks"] as const).map(item => <button key={item} type="button" className={`min-h-9 flex-1 rounded-md px-3 text-sm ${scope === item ? "bg-white font-semibold text-slate-900 shadow-card" : "text-slate-600 hover:text-slate-900"}`}
         aria-pressed={scope === item} onClick={() => setScope(item)}>{item === "tasks" ? "Tasks" : "Playbooks"}</button>)}
@@ -664,6 +677,7 @@ function Tasks({ plan, index, save, select }: { plan: ProjectPlan; index: PlanIn
       {taskFilters.map(item => <button key={item.key} type="button" className={`-mb-px min-h-9 border-b-2 text-sm ${filter === item.key ? "border-teal-700 font-semibold text-slate-900" : "border-transparent text-slate-600 hover:text-slate-900"}`}
         aria-pressed={filter === item.key} onClick={() => setFilter(item.key)}>{item.label}</button>)}
     </div>
+    <Unsorted plan={plan} index={index} save={save} />
     {nothing && <p className="py-2 text-sm text-slate-600">{needle || filter !== "all" ? "No matching tasks." : "No tasks yet."}</p>}
     <ul className="space-y-2">{roots.map(node => <li key={node.id} className="overflow-hidden rounded-xl border border-slate-300 bg-white px-3 py-1 shadow-card"><ul>{branch(node)}</ul></li>)}</ul>
   </section>;
@@ -1076,6 +1090,8 @@ interface PanelProps {
   setOpen: (open: boolean) => void;
   panelWidth: number;
   fullscreen: boolean;
+  /** a phone: a pop-up over the page rather than the whole screen */
+  popup: boolean;
   canDock: boolean;
   minWidth: number;
   maxWidth: number;
@@ -1147,7 +1163,7 @@ function KnowledgeMenu({ read }: { read: (topic: string) => void }) {
   </section>;
 }
 
-export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen, canDock, minWidth, maxWidth, setFullscreen, onResize }: PanelProps) {
+export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen, canDock, popup, minWidth, maxWidth, setFullscreen, onResize }: PanelProps) {
   // Keep the underlying card mounted so returning from the reader preserves its position.
   const [knowledge, setKnowledge] = useState<{ topic?: string; fromCard?: boolean } | null>(null);
   const reading = knowledge !== null;
@@ -1258,7 +1274,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
         {error && <div role="alert" className="mb-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm">
           {error} <button className="ml-1 underline" onClick={reload}>Reload plan</button>
         </div>}
-        {!plan && !error && <p role="status" className="text-sm text-slate-600">Loading project plan…</p>}
+        {!plan && !error && <p role="status" className="text-sm text-slate-600">Loading project dashboard…</p>}
         {saving && <p role="status" className="mb-2 text-xs text-slate-600">Saving…</p>}
         {plan && <fieldset disabled={saving || loadFailed} className="min-w-0">
           {features && <nav aria-label="Feature views" className="mb-3 flex gap-2 border-b border-slate-200">
@@ -1300,7 +1316,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
         {error && <div role="alert" className="m-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm">
           {error} <button className="ml-1 underline" onClick={reload}>Reload plan</button>
         </div>}
-        {!plan && !error && <p role="status" className="p-4 text-sm text-slate-600">Loading project plan…</p>}
+        {!plan && !error && <p role="status" className="p-4 text-sm text-slate-600">Loading project dashboard…</p>}
         {saving && <p role="status" className="px-4 pt-2 text-xs text-slate-600">Saving…</p>}
         {plan && <fieldset disabled={saving || loadFailed} className="flex min-h-0 min-w-0 flex-1">
           {(fsView === "site" || fsView === "developments" || fsView === "tasks") && <>
@@ -1336,8 +1352,9 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
   );
 
   return <div className="print:hidden">
+    {open && popup && <div className="fixed inset-0 z-[2009] bg-slate-900/40" aria-hidden onClick={() => setOpen(false)} />}
     {open && <aside id="project-plan-panel" aria-label="Project dashboard"
-      className={`fixed inset-y-0 left-0 z-[2010] flex w-full flex-col ${panelWidth || fullscreen ? "" : "bg-slate-50 shadow-lift"}`}
+      className={`fixed z-[2010] flex flex-col ${popup ? "inset-x-2 bottom-2 top-14 overflow-hidden rounded-2xl border border-slate-300" : "inset-y-0 left-0 w-full"} ${panelWidth || fullscreen ? "" : "bg-slate-50 shadow-lift"}`}
       style={panelWidth ? { width: panelWidth, backgroundColor: PAGE_BG } : fullscreen ? { backgroundColor: PAGE_BG } : undefined}>
       <header className="border-b border-slate-200 bg-white px-3 sm:px-4">
         <div className="flex items-center gap-1 pt-1">
@@ -1347,7 +1364,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
             aria-label={fullscreen ? "Return to side panel" : "Expand Project dashboard to full screen"}
             title={fullscreen ? "Return to side panel" : "Full screen"}
             onClick={() => setFullscreen(!fullscreen)}>{fullscreen ? <Minimize2 size={17} /> : <Maximize2 size={17} />}</button>}
-          <button ref={closeButton} className={iconButton} aria-label="Close project plan" onClick={() => {
+          <button ref={closeButton} className={iconButton} aria-label="Close project dashboard" onClick={() => {
             setOpen(false);
               }}><X size={19} /></button>
         </div>
@@ -1368,7 +1385,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
           </div>}
           {knowledge?.topic && <>
             <button className="flex min-h-11 items-center gap-2 border-b border-slate-200 bg-white px-4 text-sm font-semibold text-teal-800 hover:bg-teal-50" onClick={leaveReader}>
-              <ArrowLeft size={16} aria-hidden />Back to {knowledge.fromCard ? selected?.title ?? "project plan" : "topics"}
+              <ArrowLeft size={16} aria-hidden />Back to {knowledge.fromCard ? selected?.title ?? "project dashboard" : "topics"}
             </button>
             <Suspense fallback={<p role="status" className="p-4 text-sm">Loading reader…</p>}><KnowledgeReader key={knowledge.topic} topic={knowledge.topic} /></Suspense>
           </>}

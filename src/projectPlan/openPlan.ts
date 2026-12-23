@@ -1,4 +1,4 @@
-// How the rest of the site asks for the project plan: a menu item calls openProjectPlan(); ProjectWorkspace (which owns the panel) listens. Nothing floats on the page.
+// How the rest of the site asks for the project dashboard: a menu item calls openProjectPlan(); ProjectWorkspace (which owns the panel) listens. Only a phone has a floating button (PlanLauncher); there it opens as a pop-up.
 const EVENT = "mt-open-project-plan";
 
 export const openProjectPlan = () => window.dispatchEvent(new Event(EVENT));

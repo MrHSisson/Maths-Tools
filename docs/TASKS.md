@@ -1,6 +1,6 @@
 # Tasks
 
-This file now keeps only the recurring jobs and a short log of tasks done recently. Open tasks live on their cards in the Project plan. A task is small and about one tool, sub-tool, deck or screen; it may fall under a playbook in `docs/playbooks/`, but it is not across the board (that is a playbook item, on the playbook's card in the Project plan). Tool-level tasks also live on that tool's card in the Project plan.
+This file now keeps only the recurring jobs and a short log of tasks done recently. Open tasks live on their cards in the Project dashboard. A task is small and about one tool, sub-tool, deck or screen; it may fall under a playbook in `docs/playbooks/`, but it is not across the board (that is a playbook item, on the playbook's card in the Project dashboard). Tool-level tasks also live on that tool's card in the Project dashboard.
 
 **A task is added only when Harry asks for it, or when it has been suggested in chat and Harry approves.** Do not add tasks (or pathway next steps) on your own initiative; suggest them in chat instead.
 
@@ -12,7 +12,7 @@ Nothing at the moment.
 
 ## Open
 
-None here. Open tasks live on their cards in the Project plan (a task is small and about one tool, sub-tool, deck or screen).
+None here. Open tasks live on their cards in the Project dashboard (a task is small and about one tool, sub-tool, deck or screen).
 
 ## Recurring
 

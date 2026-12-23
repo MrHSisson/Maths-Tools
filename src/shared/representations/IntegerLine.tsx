@@ -1,5 +1,6 @@
 import {useId} from "react";
 import {validIntegerJump} from "../integerJump";
+import {useLayoutMode} from "../layoutMode";
 
 export function BlankNumberLineSVG() {
   const width = 750, height = 100, padding = 50, lineY = 50, numSlots = 14;
@@ -19,6 +20,7 @@ export function BlankNumberLineSVG() {
 /** `stage` 0 = just the start point; 1 (default) = the jump and where it lands. */
 export function IntegerLine({start:a, change, stage=1}:{start:number;change:number;stage?:number}) {
   const markerId = "integer-jump-"+useId().replace(/:/g,"");
+  const {phone} = useLayoutMode();
   if (!validIntegerJump(a,change)) return null;
   const answer = a+change;
   const direction = change>0 ? "right" : change<0 ? "left" : "none";
@@ -26,10 +28,15 @@ export function IntegerLine({start:a, change, stage=1}:{start:number;change:numb
   const minVal = Math.min(a, answer) - 3;
   const maxVal = Math.max(a, answer) + 3;
   const range = maxVal - minVal;
-  const width = 750, height = 180, padding = 50, lineY = height * 0.65;
+  // a phone draws on a narrow canvas, so the numbers are not shrunk to unreadable
+  const width = phone ? 360 : 750, height = 180, padding = phone ? 30 : 50, lineY = height * 0.65;
   const getX = (val: number) => padding + ((val - minVal) / range) * (width - 2 * padding);
   const ticks: number[] = [];
   for (let i = minVal; i <= maxVal; i++) ticks.push(i);
+  // on a long line, label only every few ticks so the numbers never overlap; 0, the start and the landing point are always labelled
+  const every = Math.ceil(24 / ((width - 2 * padding) / range));
+  const key = [0, a, answer];
+  const labelled = (tick: number) => key.includes(tick) || (tick % every === 0 && key.every(k => Math.abs(k - tick) >= every));
   const arrowColor = direction === "right" ? "#059669" : direction === "left" ? "#dc2626" : "#6b7280";
   const arrowLabel = direction === "right" ? `+${steps}` : direction === "left" ? `−${steps}` : "0";
   const startX = getX(a), endX = getX(answer), midX = (startX + endX) / 2;
@@ -47,7 +54,7 @@ export function IntegerLine({start:a, change, stage=1}:{start:number;change:numb
       {ticks.map((tick) => (
         <g key={tick}>
           <line x1={getX(tick)} y1={lineY - (tick === 0 ? 12 : 8)} x2={getX(tick)} y2={lineY + (tick === 0 ? 12 : 8)} stroke={tick === 0 ? "#1e40af" : "#4b5563"} strokeWidth={tick === 0 ? 3 : 2} />
-          <text x={getX(tick)} y={lineY + 28} textAnchor="middle" fontSize={15} fill={tick === 0 ? "#1e40af" : "#374151"} fontWeight={tick === 0 ? "bold" : "500"}>{tick}</text>
+          {labelled(tick) && <text x={getX(tick)} y={lineY + 28} textAnchor="middle" fontSize={15} fill={tick === 0 ? "#1e40af" : "#374151"} fontWeight={tick === 0 ? "bold" : "500"}>{tick}</text>}
         </g>
       ))}
       <circle cx={startX} cy={lineY} r={10} fill="#7c3aed" stroke="#5b21b6" strokeWidth={2} />

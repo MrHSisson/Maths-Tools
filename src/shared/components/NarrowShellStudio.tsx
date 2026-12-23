@@ -1,7 +1,7 @@
 // The restyled phone layout (Developing-tools mode): see NarrowShell.tsx for the layout everyone else still gets.
 import type React from "react";
 import { useEffect, useState } from "react";
-import { RefreshCw, Eye, SlidersHorizontal, X } from "lucide-react";
+import { RefreshCw, Eye, SlidersHorizontal, X, ListOrdered } from "lucide-react";
 import { useLayoutMode } from "../layoutMode";
 import type { AnyQuestion, DifficultyLevel, QOSnapshot, ToolConfig, InfoSection, ToolEntry } from "../types";
 import type { QuestionKeeperMenu } from "../questionKeeper";
@@ -96,6 +96,7 @@ export function NarrowShellStudio(props: NarrowShellStudioProps) {
   const { numQuestions, setNumQuestions, worksheet, showWorksheetAnswers, setShowWorksheetAnswers, worksheetFontSize, narrowRevealed, setNarrowRevealed, handleGenerateWorksheet } = props.sheet;
   const toolName = config.tools[currentTool].name;
   const [qOpen, setQOpen] = useState(false);
+  const [answerShown, setAnswerShown] = useState(false);   // the answer on its own, without the working
   // a tool with one sub-tool has no menu of them: straight to the question
   useEffect(() => { if (!narrowStarted && toolKeys.length < 2) setNarrowStarted(true); }, [narrowStarted, toolKeys.length, setNarrowStarted]);   // the question folded to one line on the working page
   // Depth (and, on a phone, Worksheet) has no narrow layout: an old link or saved mode lands on Worked example instead
@@ -228,8 +229,24 @@ export function NarrowShellStudio(props: NarrowShellStudioProps) {
                 {!showAnswer && renderWorkedExample(true)}
               </div>
               <div className="mt-4 flex flex-wrap items-center gap-3">
-                <button onClick={() => setShowAnswer(true)} className={`${pill} bg-indigo-600 text-white shadow-indigo-200`}><Eye size={16} /> Show answer</button>
+                <button onClick={() => setShowAnswer(true)} className={`${pill} bg-indigo-600 text-white shadow-indigo-200`}><ListOrdered size={16} /> Show the working</button>
+                <button onClick={() => setAnswerShown(true)} className={`${pill} bg-white text-slate-700 ring-1 ring-slate-200`}><Eye size={16} /> Reveal answer</button>
               </div>
+              {answerShown && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4" onClick={() => setAnswerShown(false)}>
+                  <div role="dialog" aria-modal="true" aria-label="Answer" onClick={e => e.stopPropagation()} className="max-h-full w-full overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl ring-1 ring-slate-200">
+                    <div className="mb-2 flex items-center justify-between">
+                      <div className="text-sm font-semibold text-slate-900">Answer</div>
+                      <button onClick={() => setAnswerShown(false)} aria-label="Close the answer" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 active:bg-slate-100"><X size={20} /></button>
+                    </div>
+                    <div className="text-center">
+                      {questionRenderer
+                        ? questionRenderer(currentQuestion, true, undefined, undefined, getQOSnapshot(), "text-2xl")   // as the laptop Whiteboard reveals it
+                        : <div className="text-xl font-semibold text-green-800">{answerRenderer ? answerRenderer(currentQuestion, getQOSnapshot()) : <AnswerDisplay q={currentQuestion} />}</div>}
+                    </div>
+                  </div>
+                </div>
+              )}
               {showAnswer && (
                 // like the Decision tools: the working opens as a page of its own (X to come back to the question), not squeezed under the question
                 <div role="dialog" aria-modal="true" aria-label="Working" className="fixed inset-0 z-50 flex flex-col bg-white">

@@ -1,6 +1,6 @@
 # Playbooks
 
-A playbook records how we approach a recurring part of the project. Each active Markdown file here creates one card in Project Plan. Keep the ID (the filename) stable when changing a display name so existing actions and links stay attached.
+A playbook records how we approach a recurring part of the project. Each active Markdown file here creates one card in Project dashboard. Keep the ID (the filename) stable when changing a display name so existing actions and links stay attached.
 
 ## Current playbooks
 
