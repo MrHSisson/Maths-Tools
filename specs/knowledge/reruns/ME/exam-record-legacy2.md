@@ -236,12 +236,13 @@ Each row is one error or difficulty the report names; wording is mine. Page = L2
 | D10 | L2-27 scheme note (p34) | About (0,0): "33 + b + 5a" with no right-hand side | 33 + 5a + b = −8 (the resultant's moment about O is not zero) |
 | D11 | L2-28(a)(i) scheme (p34) | F = −5i − 4j − 3k | −5i − 4j + 3k. Magnitude and (b) unaffected |
 | D12 | L2-28(b) scheme (p35) | "−2i − 11j + 30k + −1li − 3j − 16k" | −2i + 11j + 30k and −11i − 3j − 16k; the total −13i + 8j + 14k is right |
-| D13 | L2-4(b) scheme (p5) | "tan⁻¹ r" written as a numerator over 43r/32; answer left as > 36.7° | tan⁻¹ of the whole fraction; the question asks for the nearest degree, 37° |
+| D13 | L2-4(b) scheme (p5), L2-8(b) scheme (p11) | tan⁻¹ applied to the numerator only ("tan⁻¹ r" over 43r/32; "tan⁻¹ a" over 3a/2); L2-4(b) answer left as > 36.7° | tan⁻¹ of the whole fraction; the question asks for the nearest degree, 37° |
 | D14 | L2-6(b)(ii) scheme (p9) | "≈ 3.71 (3.5051)" | 3.71; the bracketed value is unexplained |
 | D15 | L2-6(b)(i) question (p4) | "the force in the ladder at A" | The wall's reaction on the ladder at A |
 | D16 | L2-16(b) scheme note (p21) | "for r/5 or 5r = result in (a)" | 5r follows from tan θ = r/x̄; r/5 does not |
 | D17 | L2-28 report (p45) | "In part (c)" | No part (c) exists |
 | D18 | L2-20 and L2-26 question text (pp12, 15) | Second sentence of L2-20 starts "cuboid has" (no "The"); L2-26 gives C as "(9. 6)" | "The cuboid"; C (9, 6) |
+| D19 | L2-17 question (p10) | the three forces act "in the x, y, z plane" | in x, y, z space (their points and components are three-dimensional) |
 
 ## What each figure shows
 

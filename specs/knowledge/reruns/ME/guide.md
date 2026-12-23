@@ -1,6 +1,6 @@
 # ME Centres of mass and moments: entry page (rerun)
 
-Status: **built overview first and self-checked; not yet audited; not independently approved.** No claim is made that any generator or tool can be built from this without further work, and nothing here designs a tool.
+Status: **built overview first; self-checked and audited by Sonnet agents; not independently approved.** No claim is made that any generator or tool can be built from this without further work, and nothing here designs a tool.
 
 What this topic folder holds:
 

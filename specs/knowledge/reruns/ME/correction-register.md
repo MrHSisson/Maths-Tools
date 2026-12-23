@@ -2,7 +2,7 @@
 
 What this rerun did with each earlier finding (F-ME-1 to F-ME-20 and the brief's ME instructions), and what it found wrong in the older records and in its own first-reading files. The older records in `specs/knowledge/mechanics/ME-centres-of-mass-and-moments/` were left unchanged; do not reuse them.
 
-Status: self-checked; **not yet audited; not independently approved.**
+Status: **self-checked and audited by Sonnet agents; not independently approved.**
 
 ## Earlier findings
 
@@ -52,3 +52,28 @@ The older review records F-ME-11 to F-ME-20 as one combined line, so their indiv
 ## Textbook errors found (not previously recorded)
 
 Listed with their corrections in catalogues §8 and books-notes. Checked again at synthesis: C9 WE 9.7 (15 N m, not 8), C9 WE 9.16 (model wrong), C8 WE 8.32 (18/49, not 18/19), O p804 Example 5 (−27i − j, not −27i + 17j + 24k).
+
+## Audit, Sonnet round
+
+Four fresh-context Sonnet agents, one per part; reports in [agent-audit](agent-audit/). Each finding was checked against the source page or by recomputation before anything was changed.
+
+| Part | Blockers | Discrepancies |
+|---|---|---|
+| Current: specification, current questions, schemes, reports | 1 | 6 |
+| Legacy 1 | 0 | 9 |
+| Legacy 2 | 0 | 3 |
+| Textbooks | 0 | 8 |
+| **All** | **1** | **26** |
+
+**The blocker.** roadmap §3 said a named standard shape with no integration asked means quoting the standard result. C-3(a) asks for the semicircle result to be shown, does not name integration, and gives no credit for the quoted formula. The rule now says: quote a standard result only when it is being used; integrate when a position is to be found, shown or proved. Carried into roadmap §2.7 and §3, catalogues §3.2 and §7.2 (M10) and the cases.md standard-shapes note. The one legacy part that accepted a quoted result, L1-44(a)(i), is named as an exception not to rely on.
+
+**Main fixes.** All 26 discrepancies were applied.
+
+- Booklet restriction narrowed to the centre-of-mass result (areas and volumes may be quoted); long-chain summary no longer implies every chain ends with friction.
+- Demand lists: D-LOA now 11 (adds L1-16, L1-60); D-FD now 14 (adds L1-60).
+- Report themes: E20, E25, E27, E42, E76, E77 moved; E49 removed (no error reported); R15 moved; R29 marked as accepted; L1-34(a) added; the L1-44(a)(i) strip remark and the reversed-order wording for L1-10(b)(ii), L1-43(a)(ii) corrected.
+- Current record: C-13 asks only for "uniform"; one scheme misprint added; "fully justify" added.
+- Legacy records: three printed slips added or extended (L1 D7, L2 D13, L2 D19).
+- Textbooks: 8E-15 and 8E-16 use a horizontal force; the Oxford hole in Example 3 is off centre; Example 2(b) is 2.18, not the printed 2.17; removal is on O p791; suspension teaching in Hodder and Oxford; one more near-repeat; one more unread example.
+
+**Not applied:** nothing.

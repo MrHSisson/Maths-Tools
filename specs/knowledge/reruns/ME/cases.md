@@ -307,7 +307,7 @@ Masses at coordinates. (J)
 
 ## ST. Standard shapes used directly (rod, rectangle, triangle, sector, arc, standard solids)
 
-A single uniform body; quote its centre of mass. (J)
+A single uniform body; quote its centre of mass where the question only uses it. (J)
 
 | Item | Where | Given | Asked | Answer | Conditions | What differs |
 |---|---|---|---|---|---|---|
@@ -420,7 +420,7 @@ A hole or cut-out treated as negative mass. (J)
 | H 11.2-13 | H11 p260 | semicircle radius 4 with a radius-2 semicircle removed on the right and one added below on the left | centre of mass | (−1, 4/π) | uniform | add and remove curved parts |
 | H 11.5-8(iii) | H11 p285 | quarter disc with the region under the parabola removed | centre of mass to 3 d.p. | (0.447, 0.516) | uniform | removal of an integrated region |
 | H 11.5-10(iii) | H11 p286 | region A removed from region B (pendant) | centre of mass | (9/8, 0) | uniform | removal |
-| O E25.3-3 | O25 p791 | 6 m by 4 m rectangle with a 2 m by 1 m hole at the centre | distances of G from A | (2.91, 2.05) m | uniform | moment of whole = hole + remainder |
+| O E25.3-3 | O25 p791 | 6 m by 4 m rectangle with a 2 m by 1 m hole that has one corner at the centre (hole centre (4, 1.5)) | distances of G from A | (2.91, 2.05) m | uniform | moment of whole = hole + remainder |
 | O 25.3B-1(c)(ii) | O25 p792 | rectangle with a circular hole | coordinates of G | (5, 3.27) with the hole alone; (5, 5.39) if the semicircle stays (J: wording open) | uniform | circle removed |
 | O 25.3B-5 | O25 p793 | disc radius 9 cm, hole radius 3 cm; G moved 0.5 cm | position of hole centre | 4 cm from the disc centre, opposite side to G | uniform | reverse |
 | O 25.3B-6(a) | O25 p793 | 5 m square with 2 m corner square removed | distance of G from that corner | 3.94 m | uniform | diagonal distance |
@@ -603,7 +603,7 @@ Density or thickness differs between parts (each part uniform; no row has a dens
 |---|---|---|---|---|---|---|
 | H 11.2-12 | H11 p260 | hemisphere radius R joined to cone radius R height H; hemisphere twice as dense | show distance from common face | (H² − 6R²)/(4(H + 4R)) towards the cone | uniform parts | density ratio; algebraic |
 | H 11.4-11(i) | H11 p279 | cone length 10 density ρ on hemisphere radius 4 density 8; centre of mass 11 from tip | ρ | 32/35 | uniform parts | inverse density |
-| O E25.3-2 | O25 p790–791 | rectangle, semicircle and triangle; then rectangle twice as dense | G for both | (3.49, 2.51); (3.33, 2.17) | uniform parts | density change |
+| O E25.3-2 | O25 p790–791 | rectangle, semicircle and triangle; then rectangle twice as dense | G for both | (3.49, 2.51); (3.33, 2.18) | uniform parts | density change |
 | O 25.3B-8 | O25 p793 | square 6 cm plus triangle height 4.5 cm of twice the thickness | distance of G from PQ | 4.93 cm | uniform parts | thickness as density |
 | O 25.3B-9 | O25 p793 | solid cone and cylinder, radius 5, height 9 cm; cylinder twice as dense | distance of G from the vertex | 12.5 cm | solids | density ratio |
 | O A-11 | O25 p812 | handle and blade rectangles of different densities | m so G is on a given edge; distance from base | 4.5; 0.1125 m | area densities | unknown density |

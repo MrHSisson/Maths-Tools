@@ -322,7 +322,7 @@ Key point 1 (p287) states the defining property: the moment about any point of t
 - Leave π in unless a decimal is asked (p263); substitute constants late (p271); check the answer against the diagram (p271).
 - Hint: cos²x identity (p265). Hint: rotate the page instead of redrawing the hanging diagram (p273).
 - Find the area first (p282); choose the strip direction that gives the easier integral, writing x in terms of y for horizontal strips (p283).
-- A trap the text does not flag (J): for a region symmetric about the x-axis the strip height is 2y, and for a strip that does not start at the axis the p283 and p288 formulae must be adapted (11.5 Q1(b), (c), Q5).
+- A trap the text flags only once, at 11.5 Q1(c) on p283 ("Take care over the length of the strip"), and not at Q1(b) or Q5 (J): for a region symmetric about the x-axis the strip height is 2y, and for a strip that does not start at the axis the p283 and p288 formulae must be adapted.
 
 ### 4.5 Level labels
 
@@ -429,6 +429,7 @@ Force arrows on arms with right-angle marks; force resolved on a rod and the per
 |---|---|---|---|
 | p790, Example 2 | lamina named OABCD; A is not marked on the figure | label A at the foot of the triangle's upright | naming only |
 | p785, 25.2A Q5 | masses "placed on coordinates axes" at points that are not on the axes | "in the coordinate plane" | none on the answer |
+| p791, Example 2(b) | y = 2.17 | 2.18 from unrounded values (the book rounds 14.1 and 4.27 first) | rounding carried into the answer |
 | p798, 25.4B Q8(b) | hole of radius 5 cm centred on AB, 5 cm from O, in a pendant of half-width 7.5 cm | a hole that fits | the hole crosses the edge; the formal answer 12.4° describes no real object |
 | p802, Example 3 | cos 73.8° | 73.7° (2θ from unrounded θ) | rounding only |
 | p804, Example 5 | **M** = −27**i** + 17**j** + 24**k**, magnitude 39.9 N m | **M** = −27**i** − **j**, magnitude 27.0 N m (checked by script) | **wrong worked answer** |
@@ -455,6 +456,6 @@ No two books were found to disagree on a standard centre of mass result they bot
 | Vector moments r × F | ch 9, 2D and 3D | not in ch 10 | p803 and 25.5B, mainly 3D |
 | Couples | ch 9 section; rolling friction couple (WE 9.16) | brief (pp 220–221) | full treatment, including clamped cantilevers |
 
-Reprints and near-repeats (count once where the brief asks): C8 8E Q16 and C9 Mixed Q15 are word for word the same. Within Oxford, 25.2B Q5 and Assessment Q10 use the same data; 25.3B Q3(a) and Assessment Q15(a) are the same triangle with the two legs relabelled; Review Q1 is 25.2B Q1 with one mass changed.
+Reprints and near-repeats (count once where the brief asks): C8 8E Q16 and C9 Mixed Q15 are word for word the same. Within Oxford, 25.2B Q5 and Assessment Q10 use the same data; 25.3B Q3(a) and Assessment Q15(a) are the same triangle with the two legs relabelled; Review Q1 is 25.2B Q1 with one mass changed; Assessment Q3 (p811) uses the data of 25.2B Q1 and adds suspension from A.
 
 One solving difference to watch: the groove-cylinder couple model in C9 (WE 9.16, Mixed Q11) and Oxford 25.5B Q23 are the same situation. In each, when μ exceeds tan of the plane angle, the body leaves one plane before both contacts slip (section 2.7).

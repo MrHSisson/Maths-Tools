@@ -28,4 +28,10 @@ export const readerTopics = new Map<string, Topic>([
     sections: [...start, ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
       ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
+  ["ME", {
+    title: "Centres of Mass and Moments", handoff: "ME-centres-of-mass-and-moments",
+    status: "Audited by Sonnet agents; serious findings fixed. Not independently approved.",
+    sections: [...start, ["exam-record-current", "Exam questions: current"], ["exam-record-legacy1", "Exam questions: legacy 1"],
+      ["exam-record-legacy2", "Exam questions: legacy 2"], ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
+  }],
 ]);

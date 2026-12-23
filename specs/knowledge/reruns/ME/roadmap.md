@@ -2,7 +2,7 @@
 
 The readable route through the topic. Look things up in [catalogues.md](catalogues.md) (S = formulae, F = exam families, D = cross-cutting demands, T = report error themes, W = book warnings); evidence is in [cases.md](cases.md) and the three exam records.
 
-Status: built overview first and self-checked; **not yet audited; not independently approved.** (J) marks judgement.
+Status: built overview first; **self-checked and audited by Sonnet agents; not independently approved.** (J) marks judgement.
 
 **Sources consolidated:** AQA 7367 section 3.3.5 (ME1–ME6); 108 exam entries, 290 part rows, 969 marks (current pack 16 entries, two legacy packs 92); Cambridge chapters 8–9, Hodder chapters 10–11, Oxford chapter 25 (570 case rows from 346 numbered questions, worked examples and activities). Gaps are listed in [coverage.md](coverage.md), the largest being Oxford print pp 800–801.
 
@@ -31,7 +31,7 @@ So toppling, sliding, suspension, the inclined plane, moments and couples are **
 | Ladders and supports | C-13 (ladder on a wall top), C-15 (two supports) | common (F-H) |
 | 3D vector moment **r** × **F** | **asked: C-2** | 13 further legacy entries, including 3D couples; Cambridge ch 9 and Oxford p803 teach it, Hodder ch 10 does not |
 | 3D couples and systems of forces | none | L1-6, 14, 22, 25, 37, 42; L2-12, 17, 22, 28 (F-J). Whether a current paper would set them is not settled (J) |
-| Line of action, reducing a system to one force | none (D-LOA) | 9 legacy entries; Cambridge ch 9, Hodder ch 10, Oxford 25.5B |
+| Line of action, reducing a system to one force | none (D-LOA) | 11 legacy entries; Cambridge ch 9, Hodder ch 10, Oxford 25.5B |
 | Wires, rods as frameworks | none | L1-28, 41, 48; Cambridge ch 8, Oxford 25.2–25.3; a bent wire is a composite body (J: within ME2) |
 | Sector and arc formulae | none needed them | Cambridge and Oxford teach them; C-3(a)'s report notes students quoting the sector formula where integration was wanted |
 | Rotation about the y-axis | none | Hodder ch 11 only. **ME4 names the x-axis** |
@@ -68,7 +68,7 @@ The books disagree on the order: Cambridge does centres of mass before further m
 ### 2.4 Vector moments
 
 - **M** = **r** × **F** with **r** from the point moments are taken about to any point on the line of action; resultant Σ**r** × **F** (S11).
-- Where students go wrong: **F** × **r** (C-2 report; E68; many L1 entries); the scalar product instead (C-2); the wrong **r** (E40); sign slips in the determinant (E41, E55) (T12).
+- Where students go wrong: **F** × **r** (C-2 report; E68; many L1 entries); the scalar product instead (C-2); the wrong **r** (E40); sign and numerical slips (E41, E55, E56) (T12).
 - Exam family F-J: 14 entries, 117 marks; one current (C-2, 3 marks).
 
 ### 2.5 Centres of mass of particles (ME1)
@@ -98,7 +98,7 @@ The books disagree on the order: Cambridge does centres of mass before further m
 
 - Why the ½y²: a vertical strip has its own centre of mass half way up. A region symmetric about the x-axis has strips of length 2y and ȳ = 0 (S22); between two curves use height f − g and strip centre (f + g)/2 (S24, not printed as a formula).
 - Read where the answer is measured from: the vertex, the plane face or the y-axis (C-4(a)(ii) and C-16(b) need the distance from the face; C-7(a) gives it directly).
-- "Show" or "use integration": the integral must appear; a booklet result cannot be quoted (W3). Keep the density (and π) in a show or prove argument: it is required for the last mark in C-3(a), C-4(a)(i), C-7(a), C-14(b) (M1).
+- Quote a standard result only when it is being used. When a centre of mass is to be found, shown or proved, integrate: integration need not be named (C-3(a); C-4(a)(i), C-14(b) and W3 name it). The booklet **centre-of-mass** result then earns nothing on the current paper, though a standard area or volume may be quoted (C-3(a), C-14(b) reports). One legacy report accepted a quoted result on a "show" part (L1-44(a)(i)); do not rely on that. Keep the density (and π) in a show or prove argument: it is required for the last mark in C-3(a), C-4(a)(i), C-7(a), C-14(b) (M1).
 - Where students go wrong: lamina integrals for a solid or the reverse (R8, R17, E31, E18); density left out (R16, R30); no concluding statement about independence of k (R10); ½ omitted (E63, L1-20(c)(i)); (0.4x)² written as 0.4x² (E33) (T4–T6).
 - Exam: F-B (2, 18), and integration is the first stage in much of F-D and F-E (D-INTL 9 entries, D-INTS 10).
 - Books: C8 pp 25–34; H pp 267–286; O pp 794–798.
@@ -109,7 +109,7 @@ The books disagree on the order: Cambridge does centres of mass before further m
 - Then use the right-angled triangle on the two distances of G **from the pivot**, and check which line the angle is asked against and whether it is the vertical or the horizontal. In D-SUS, 20 entries ask against the vertical and 4 against the horizontal; L1-49 and L1-55 ask for a couple or a mass.
 - If an added mass or force holds the body in a set position, take moments about the pivot (S28).
 - Where students go wrong: horizontal for vertical or the complement (R7, R20, E52, L1-1(c), 12(c)); distances taken from the wrong side or edge (E28, L1-40(c)); wrong triangle (E8) (T2, T3).
-- Books: C8 pp 35–39; H pp 272–273; O pp 786–787, 797–798. Hodder and Oxford have no suspension section of their own: it sits inside exercises on composite bodies, integration and mixed work.
+- Books: C8 pp 35–39; H pp 272–273; O pp 786–787, 797–798. Hodder and Oxford have no separately headed suspension section: Hodder teaches it through worked examples (Example 11.14(ii), H p272–273), and Oxford in Example 2 (O p786–787) and, with a key point and Example 3, inside 25.4 (O p797–798).
 
 ### 2.9 Sliding and toppling (ME5)
 
@@ -134,7 +134,8 @@ The books disagree on the order: Cambridge does centres of mass before further m
 |---|---|
 | Particles or parts with masses or sizes, position wanted | Σmx = (Σm)x̄ (2.5, 2.6); symmetry first |
 | Curve or region, "use integration" | strip or disc integrals (2.7); decide lamina or solid first |
-| Standard shape named, no integration asked | standard result (S16–S20) |
+| Standard shape whose position is only to be **used** (in a composite, a suspension or a toppling step) | quote the standard result (S16–S20) |
+| The position of a standard shape is to be **found, shown or proved** | derive it by integration (2.7), even if integration is not mentioned (C-3(a)) |
 | "Hangs freely from …" | G below the pivot (2.8) |
 | "Placed on a plane, angle increased" | critical angles for toppling and for sliding (2.9) |
 | Force applied until the body moves | two critical forces and compare (2.9) |
@@ -162,7 +163,7 @@ Chain shapes and every member: catalogues §5.
 
 **Current pack (16 entries, 85 marks).** Six one-mark multiple-choice entries (C-1, 5, 6, 8, 10, 12). The other ten are: one 3D moment (C-2); six chains that find a centre of mass by integration and then hang or tip the body (C-3, 4, 7, 11, 14, 16); the block-and-rod problem, which starts from a composite centre of mass (C-9, 12 marks); a ladder proof (C-13); and a centre of mass followed by support forces (C-15).
 
-**A typical long chain:** establish G (integration or parts) → state an assumption or a distance → hang it (an angle) or tip it (a toppling angle) → bring in friction (which happens first, or a range for μ or a shape constant).
+**A typical long chain:** establish G (integration or parts) → sometimes an assumption or a distance → hang it (an angle) **or** tip it (a toppling angle). Some tipping chains then bring in friction (which happens first, or a range for μ or a shape constant): C-4 and C-14 among the six current integration chains; C-3, 7, 11 stop at the angle of hang and C-16 at the toppling angle.
 
 ## 5. How students go wrong: the short list
 

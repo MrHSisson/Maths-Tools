@@ -1,6 +1,6 @@
 # ME Centres of mass and moments: coverage
 
-Status: self-checked; **not yet audited; not independently approved.** "Read" means viewed as page images and, where the source has a text layer, searched as well. Source files are private and not in Git.
+Status: **self-checked and audited by Sonnet agents; not independently approved.** "Read" means viewed as page images and, where the source has a text layer, searched as well. Source files are private and not in Git.
 
 ## Specification
 
@@ -48,7 +48,7 @@ The case rows not listed above were not viewed a second time.
 
 ## Not read or not available
 
-- **Oxford print pp 800–801** are missing from the supplied file. Any Exercise 25.5A and the end of section 25.5 Example 1 are unread.
+- **Oxford print pp 800–801** are missing from the supplied file. Any Exercise 25.5A, the end of section 25.5 Example 1 and Example 2 are unread.
 - No textbook answer sections were supplied.
 - The formulae booklet, the Cambridge "Focus on" proof page referred to on C8 p8, and the exercise colour keys were not supplied.
 - No original paper was available to settle L2-19.
