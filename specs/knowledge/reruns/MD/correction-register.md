@@ -126,3 +126,27 @@ Two fresh-context Opus agents covered what the focused round (§G) left out, aga
 **Not applied.** No finding was rejected. In the MD-F11 row the pages for a cone with a string are also split into inside (C4) and outside (O) surfaces, which goes slightly beyond the finding.
 
 **What was not reached.** Publisher answers, the Hodder note on p315 and the Cambridge "Focus on" pages are not in the files. The books agent compared C7 WE7.6(d) with the book's value only. The papers agent's re-solving was not blind (it had read the recorded answers first). The two supplied specification pages were viewed in the first round (§G), not again. No Opus agent checked the matching of the 17 entries shared with MC (the MC record was not opened), or the specification clause for Hooke's law at AS, which rests on the MC folder.
+
+## I. Counted evidence pass (23 Dec 2026)
+
+Every scheme and report page in the three packs was read again as an image. The result is [parts.csv](parts.csv) (243 parts, 714 marks), [points.csv](points.csv) (49 points, 1119 verdicts) and [counts.md](counts.md), built by `tools/count.py`. The exam records, cases.md and books-notes.md were not changed.
+
+**Changed.** Marking statements in the roadmap (stages 4 to 8, sections 4 and 5) and catalogues §10 now give counts with a point id. The §10 table of marking expectations is replaced by counted lines. Claims of the form "all three books" in catalogues §6 now name each book and page.
+
+**Earlier rules that were wrong or too wide** (worst first)
+
+| Earlier rule | What the pages say |
+|---|---|
+| Constant-acceleration work on a curve earns nothing | 5 of 44 parts refuse it, 1 gives full marks (L2-14(a)), 38 do not say; on straight sections or in free flight 3 of 3 accept it |
+| Derive standard results in a "show that"; quoting is not credited | 1 of 14 gives marks for quoting (L1-28(c)(iii)), 1 refuses (L2-19(c)), 12 do not say; the L2-29(a)(ii) report only criticises it |
+| "=" is not accepted where an inequality is to be shown | 3 of 5 refuse the last mark, but L2-14(b)(iii) gives its method mark for T = 0 and L2-15(c)(i) accepts ω_max or a clear explanation; 2 do not say |
+| Force diagrams must show only real forces | 1 of 10 schemes says so (C-5(a)); five reports name extra forces as an error without stating the mark |
+| The direction of a reaction is not required, L2-21(b)(i) | The page has no such statement. The credited answers simply give no direction (7 of 7) |
+| C-12(a) requires 1 significant figure | The scheme asks for it and prints no allowance; whether 2.3 loses the mark is not stated |
+| Pegs, projectiles and impulse starts are in the books and not the papers | They are also in C-9, C-16, L2-12(b) and L2-14 |
+
+**Still uncertain.**
+- The total M of each point depends on which parts the behaviour "could arise in", which is a judgement (J). Totals may shift by a few; the parts that give or refuse are firmer.
+- A route the scheme itself uses is counted as "gives" (for example P09, P16), so those points show practice, not an explicit ruling.
+- The labels for forms, givens, contexts, routes and errors in parts.csv are my grouping (J), self-checked only. Ids, part letters and marks were matched to the exam records by script.
+- "Doesn't say" is common: for units, 76 of 95 parts, and for g = 9.81, 44 of 46.

@@ -33,14 +33,14 @@ A-level 7367 §3.3.4 "MD: Circular motion" (spec p22); AS 7366 §3.3.4 (AS p18) 
 
 | ID | Matter | What the specification says | What the papers ask (all 90 entries) | What the books say | Reading (J) |
 |---|---|---|---|---|---|
-| MD-S1 | Friction | Not named in MD1–MD6 | Friction supplies or supports the circle in 11 entries (family F3); a further qualitative μ part in C-28(d). Current: given as a force in C-5, C-15, C-25 and found by equilibrium in C-21. Numerical μ appears only in legacy entries: L1-3, L1-5, L1-10, L2-2, L2-9, L2-11 | Cambridge marks its μ exercise and mixed questions A level (badge on the coefficient-of-friction box and Ex 4B Q6–9, C4 pp11–12; Mixed Q5, p23), though its reprinted past question Mixed Q18 (p26) is unbadged; Oxford states that μ is an A level topic (O p267); Hodder uses it with no level label (H p161) | Friction is examined as part of circular motion, but treat F = μR as A-level content: a question meant for AS gives friction as a force, or finds it by equilibrium, as the current pack does. The specification clauses read name neither friction nor μ, so this level rests on the two books |
+| MD-S1 | Friction | Not named in MD1–MD6 | Friction supplies or supports the circle in 11 entries (family F3); a further qualitative μ part in C-28(d). Current: given as a force in C-5, C-15, C-25 and found by equilibrium in C-21. Numerical μ appears only in legacy entries: L1-3, L1-5, L1-10, L2-2, L2-9, L2-11 | Cambridge marks its μ exercise and mixed questions A level (badge on the coefficient-of-friction box and Ex 4B Q6–9, C4 pp11–12; Mixed Q5, p23), though its reprinted past question Mixed Q18 (p26) is unbadged; Oxford states that μ is an A level topic (O p267); Hodder uses it with no level label (H p161) | Friction is examined as part of circular motion. Of the four current F3 entries, 3 give the limit as a force (C-5, C-15, C-25) and 1 finds friction by equilibrium (C-21); none gives a value of μ. The specification clauses read name neither friction nor μ, so calling F = μR A-level content rests on Cambridge and Oxford |
 | MD-S2 | Elastic strings | Not named in MD; Hooke's law is MC4 and elastic energy MC6 (see the MC record) | C-13, C-17, C-24, L1-17, L2-13 (the C-13 report says it was the first time the two were tested in one question) | Used in Oxford chapters 9 and 24; one flagged Cambridge mixed question (C4 MP4-20) | Cross-topic content (MC inside MD), examined |
 | MD-S3 | Banked tracks and vehicles | Not named | No entry among the 90 asks it | Hodder: "extension, stretching beyond the specification" (H p167). Oxford teaches and assesses it with no level label (O pp757–759, 775–776). Cambridge: one A-level mixed question (C4 MP4-13) | Not evidenced as examined; treat as extension |
-| MD-S4 | Tangential and angular acceleration | MD1 is constant speed; MD6 gives vertical circles with energy | Only L2-17 (constant angular acceleration of a drum) asks angular acceleration; the vertical-circle entries need only the radial equation; in L1-16(b) the acceleration at instantaneous rest is tangential | Hodder teaches constant angular acceleration (H pp290–293); Cambridge refers to a proof of the angular equations in its "Focus on" pages (C4 p9; not supplied); Oxford says the tangential component is not needed (O p764) yet one question needs it (O p777 Q17) | L2-17(b) is outside the current named content. Students must still know that a radial equation is not all the acceleration when the speed changes |
-| MD-S5 | Smooth cones, bowls and hemispheres in horizontal circles | Not named (MD5 names conical pendulums) | Smooth cone: L2-22, L2-23, L2-25 only | All three use cones, bowls or spheres | A-level (resolving a force at an angle, as in MD5), legacy evidence only |
-| MD-S6 | Orbits | Not named | C-18 and L2-18 use only v = rω (no gravitation law) | Several book questions use a gravitation law (for example H pp171–172, O p269 Q11, O p271 Q14) | Orbit speed from a period is in scope; a gravitation law is not MD content |
-| MD-S7 | Conditions to complete a vertical circle | Named in MD6 | No current-pack entry asks it; legacy entries do: L1-13(a), L1-26(a), L2-14(b)(iii), L2-19, L2-26(b); L2-5(a) asks the least speed to reach the top | All three | In scope. The current pack's silence is a sampling fact, not a scope limit |
-| MD-S8 | Modelling assumptions and comments | Not named in MD | Asked in 17 entries: C-5(c), C-9(b), C-12(b)(d), C-13(d), C-15(b), C-21(c), C-23(c), C-25(b), C-27(c), C-28(c)(d), L1-26(c), L2-6(b), L2-8(d), L2-9(c), L2-12(c), L2-14(c), L2-19(d) | Occasional | Examined |
+| MD-S4 | Tangential and angular acceleration | MD1 is constant speed; MD6 gives vertical circles with energy | Only L2-17 (constant angular acceleration of a drum) asks angular acceleration; the vertical-circle entries need only the radial equation; in L1-16(b) the acceleration at instantaneous rest is tangential | Hodder teaches constant angular acceleration (H pp290–293); Cambridge refers to a proof of the angular equations in its "Focus on" pages (C4 p9; not supplied); Oxford says the tangential component is not needed (O p764) yet one question needs it (O p777 Q17) | L2-17(b) is outside the current named content. When the speed changes, the radial equation does not give the whole acceleration |
+| MD-S5 | Smooth cones, bowls and hemispheres in horizontal circles | Not named (MD5 names conical pendulums) | Smooth cone: L2-22, L2-23, L2-25 only | Cambridge: a bowl (Ex 4C Q6, C4 p21) and a cone with a string (C4 MP4-14). Hodder: a hollow sphere (Ex 7.2 Q12, H p173). Oxford: cones and bowls (O pp759, 762–763, 773, 777) | A-level (resolving a force at an angle, as in MD5), legacy evidence only |
+| MD-S6 | Orbits | Not named | C-18 and L2-18 use only v = rω (no gravitation law) | Gravitation-law questions: Hodder (H pp171–172), Oxford (O p269 Q11, O p271 Q14); none recorded in the Cambridge pages (its Moon question, C4 p6 Q7, uses v = rω) | Orbit speed from a period is in scope; a gravitation law is not MD content |
+| MD-S7 | Conditions to complete a vertical circle | Named in MD6 | No current-pack entry asks it; legacy entries do: L1-13(a), L1-26(a), L2-14(b)(iii), L2-19, L2-26(b); L2-5(a) asks the least speed to reach the top | Cambridge (C7 pp9–11), Hodder (H pp297–299), Oxford (O p767) | In scope. The current pack's silence is a sampling fact, not a scope limit |
+| MD-S8 | Modelling assumptions and comments | Not named in MD | Asked in 17 entries: C-5(c), C-9(b), C-12(b)(d), C-13(d), C-15(b), C-21(c), C-23(c), C-25(b), C-27(c), C-28(c)(d), L1-26(c), L2-6(b), L2-8(d), L2-9(c), L2-12(c), L2-14(c), L2-19(d) | Cambridge: C4 p6 Q7, p12 Q9, p24 Q10; C7 p15, p28 Q16. Hodder: H pp158, 171–172, 305–306. Oxford: O pp757–758, 762–763, 770, 776, 778 (rows in [cases.md](cases.md)) | Examined |
 
 The packs name no year or level, so no AS/A-level setting is claimed for any entry. Cambridge attributes some of the same questions to AQA years (§6.1).
 
@@ -88,7 +88,7 @@ u = speed at the lowest point, r = radius, smooth, no air resistance, only weigh
 
 | ID | Situation | Condition | Source and limits |
 |---|---|---|---|
-| MD-C1 | **String, or the inside of a smooth surface or track** (the force can only point towards the centre): complete circles | need v² ≥ gr at the top, so u² ≥ 5gr from the lowest point; at exactly u² = 5gr the tension or reaction is zero at the single top point (J) | Cambridge writes the strict T > 0 at the top (C7 p9); Oxford allows equality (O p767); exam L1-26(a) "least u" √(5ag), L2-26(b) u ≥ √(5ag), L2-19(a) "just in contact" means N = 0 at C. But L2-14(b)(iii), a string on a peg, uses the strict T > 0 (d < 2a), accepting T = 0 only if fully justified; Cambridge prints the strict rules as Key points 7.3 and 7.4 (C7) |
+| MD-C1 | **String, or the inside of a smooth surface or track** (the force can only point towards the centre): complete circles | need v² ≥ gr at the top, so u² ≥ 5gr from the lowest point; at exactly u² = 5gr the tension or reaction is zero at the single top point (J) | Cambridge writes the strict T > 0 at the top (C7 p9); Oxford allows equality (O p767); exam L1-26(a) "least u" √(5ag), L2-26(b) u ≥ √(5ag), L2-19(a) "just in contact" means N = 0 at C. But L2-14(b)(iii), a string on a peg, prints T > 0 (d < 2a): T = 0 also earns the method mark, and the last mark then needs full justification; Cambridge prints the strict rules as Key points 7.3 and 7.4 (C7) |
 | MD-C2 | **Light rod, or bead on a smooth wire or ring, or particle in a tube** (force can act either way): complete circles | need v > 0 at the top, so u² > 4gr; at u² = 4gr it only approaches the top and never goes over (J) | Cambridge strict (C7 p11), though Ex 7A Q7 (C7 p13) asks for a minimum u whose answer √(6g) is the limiting value u² = 4gr; Oxford writes u² ≥ 4gr (O p767, defect O24-4); exam L1-13(a) requires u > 2√(ag), argued either by stating v > 0 at the top or by comparing KE at the bottom with PE at the top and deducing the inequality; the report rejects writing u = 2√(ag) and then changing to ">". "Just reaches the top" is a different question: v = 0 and u² = 4gr (H p297 Example 12.3); L2-5(a) (start level with the centre): least U = √(2ga) is a limiting value |
 | MD-C3 | String from the lowest point, the three outcomes | u² ≤ 2gr: oscillates, taut, never above the level of the centre. 2gr < u² < 5gr: goes slack above that level while still moving, then moves as a projectile. u² ≥ 5gr: complete circles (J, from MD-F12 and MD-F13) | cases C7 7A-6, O24 24.3B-3; rod or wire case: u² ≤ 4gr does not complete the circle |
 | MD-C4 | **Outside** of a sphere or hump: stays on while mg cos θ ≥ mv²/r; leaves when R = 0, cos θ = v²/(gr) | from rest at the top cos θ = 2/3; from the top with speed u, cos α = (u² + 2ga)/(3ga), valid for u² ≤ ga; if u² > ga it leaves at once at the top (J) | C7 p16; L2-24, L1-15(b), C7 MP7-9 |
@@ -137,7 +137,7 @@ Twelve Legacy 1 entries are printed again in the Cambridge mixed practice, each 
 
 So the textbook rows and the exam entries are not independent for these twelve, and the C4 copy of L1-8 changes g to 9.81. No check was made for copies in the Hodder or Oxford books, or of the other 78 entries elsewhere in them.
 
-Books carry many styles the 90 entries do not: banked tracks (T9), rods linked to two bodies and beads in bowls (T7, T8), gravitation-law orbits, vertical circle joined to a peg or a connected particle, and some non-uniform motion (T15). The exam styles missing or rare in the books were not separately checked (J).
+Styles in the books and in none of the 90 entries: banked tracks (T9), rods linked to two bodies and beads in bowls (T7, T8), gravitation-law orbits, and a vertical circle with a second connected particle. A string wrapping on a peg or bar is in both (C-16, L2-14 in the papers). Constant angular acceleration (T15) is in one entry (L2-17(b)). The exam styles missing or rare in the books were not separately checked (J).
 
 ## 7. Exam chains, counted over every entry
 
@@ -224,7 +224,7 @@ Student-drawn figures asked for: force diagrams (C-5(a), C-21(a), L1-28(c)(i), L
 
 ### 9.1 From the examiner reports
 
-Current-pack numbered errors are `C#1`–`C#55` (current record §8, with the report's own frequency words). Legacy entries are cited by part; the report text is in the legacy record. Reports name errors without proportions unless stated. No report exists for C-15 to C-19, C-26 to C-28, L2-4, or for L2-23(d).
+Current-pack numbered errors are `C#1`–`C#55` (current record §8, with the report's own frequency words). Legacy entries are cited by part; the report text is in the legacy record. Reports name errors without proportions unless stated; the number of parts naming each error is counted in [counts.md](counts.md) ("Errors named in examiner reports"), under shorter labels than E1–E14. No report exists for C-15 to C-19, C-26 to C-28, L2-4, or for L2-23(d).
 
 | ID | Error | Sources |
 |---|---|---|
@@ -232,7 +232,7 @@ Current-pack numbered errors are `C#1`–`C#55` (current record §8, with the re
 | E2 | Forces wrong: an extra force (centripetal or centrifugal, weight in a horizontal equation); a force left out (tension term, weight, the second string); weight given as the tension; friction missing or drawn the wrong way; T = mg at a point of a circle; the resultant as a sum instead of a difference or the reverse; a force drawn tangentially or outwards; tension taken as mass × acceleration, or R = mv²/r, so the weight is left out; friction thought to change with the radius; extra mg cos θ terms on a flat surface | C#7, C#8, C#9, C#15, C#22, C#48; L1-5, L1-6(b)(i), L1-8(a), L1-19(b), L1-30(b), L1-30(c), L1-22(c), L1-27(b), L1-29(b), L1-23(b), L1-24(b), L2-1(b), L2-3(b), L2-6(a)(ii), L2-6(c), L2-7(b), L2-9(a), L2-10(b)(ii), L2-11(a), L2-13(a), L2-13(d), L2-20(b), L2-20(c), L2-21(b)(i), L2-22(a), L2-23(a), L2-28(a), L2-28(b)(i), L2-28(b)(ii) |
 | E3 | Radius or geometry: radius taken as the extension or as l; an elastic string not seen to be horizontal; radius substitution giving tan θ; angle measured at the wrong end | C#31, C#50; L1-17, L2-8(c)(ii), L2-27(b), L2-29(b) |
 | E4 | Formula or quantity wrong: a = ω²/r or other misquotation; v and ω confused; T cos θ for the horizontal equation; m left out or put into an acceleration; v not squared; weight used as mass; finding one quantity and stopping when another was asked, or stopping before solving; friction left in terms of R, with R = mg not seen | C#1, C#6, C#14, C#21, C#23, C#32, C#33; L1-1(c), L1-5, L1-8(b), L1-10(a), L1-13(b)(ii), L1-18(c), L1-25(d), L1-28(b), L2-8(b)(i), L2-20(a), L2-27(a) |
-| E5 | Energy: wrong change of height (often r cos θ for r(1 − cos θ)); KE terms missing or given the wrong speeds; energies taken at different points; zero kinetic energy assumed at the top; energy not used at all, or used where it is not needed | C#24, C#26, C#27, C#47, C#51; L1-2(a), L1-4(a), L1-4(b), L1-9(a), L1-13(b)(i), L1-15(a), L1-17, L1-19(a), L1-21(a), L1-23(a), L1-26(a), L1-29(a), L2-1(a), L2-3(a), L2-7(a), L2-10(b)(i), L2-12(a)(i), L2-19(b), L2-19(c), L2-21(a) |
+| E5 | Energy: wrong change of height (for example r cos θ for r(1 − cos θ)); KE terms missing or given the wrong speeds; energies taken at different points; zero kinetic energy assumed at the top; energy not used at all, or used where it is not needed | C#24, C#26, C#27, C#47, C#51; L1-2(a), L1-4(a), L1-4(b), L1-9(a), L1-13(b)(i), L1-15(a), L1-17, L1-19(a), L1-21(a), L1-23(a), L1-26(a), L1-29(a), L2-1(a), L2-3(a), L2-7(a), L2-10(b)(i), L2-12(a)(i), L2-19(b), L2-19(c), L2-21(a) |
 | E6 | Constant-acceleration equations on a curved path (invalid) | C#25; L1-6(a), L1-32(a), L2-10(b)(i), L2-14(b)(i), L2-16(b)(i) |
 | E7 | Critical condition: forces not considered at the slack or contact point; speed taken as zero there; the tension or reaction not set to zero; vertical resolution at instantaneous rest; the need to stay taut at the top ignored | C#18; L1-16(b), L1-26(a), L2-19(a) |
 | E8 | Inequalities and limits: inequality dropped, turned round, or added only at the end; "=" changed to ">" with no argument; wrong end of a friction range | C#19, C#54; L1-13(a), L2-2(b) |
@@ -256,24 +256,49 @@ Difficulties that are not one of these kinds: L1-3 and L1-5 (worry that the mass
 | Radius in metres; one revolution is 2π radians; vertical forces do not contribute to the centripetal force | O p263, p264, p266, p268 |
 | Energy is conserved only with no friction or other external work; state the correct condition for completing a circle or leaving it | O p765, p769 |
 
-## 10. Marking expectations
+## 10. Marking evidence, counted
 
-Only what the printed schemes and reports show.
+The full tables, with every part, page and condition, are in [counts.md](counts.md) (49 points, from [points.csv](points.csv)). Lines below pick out what a teacher is likely to ask. "Don't say" means neither scheme nor report settles it for that part; it is not a refusal.
 
-| Point | Source |
-|---|---|
-| Speed on a curved path must come from energy. Constant-acceleration work earns nothing (reports; C-23(a) scheme) or is reported as wrong or invalid | earns nothing: L2-10(b)(i), L2-14(b)(i), L2-16(b)(i) (reports), C-23(a), L1-6(a) (schemes); wrong or invalid: C-12(a), L1-32(a) |
-| Derive standard results (T = mlω², cos θ = g/(lω²), u² ≥ 5gr, h = 5r/2) from resolving and energy, above all in a "show that": quoting k = 2.5 from memory failed to score and T = mlω² quoted without resolving was criticised; L2-15(a)(b), L1-26(a) and L2-26(b) give their marks for the derivation. One scheme does credit a quoted tan θ relation (first three marks) | L2-19(c), L2-29(a)(ii); L1-28(c)(iii) |
-| **Conflict:** the L2-14(a) scheme accepts v² = u² + 2as for a ball released level with the pivot, speed found directly below the pivot (a curved path); straight segments (L2-16(a)) are fine | L2-14(a), L2-16(a) |
-| "Show that": show the working that reaches the printed value; L2-18(a) requires four significant figures to be seen; L1-20(a) no marks if g is left out | L2-18(a), L1-20(a), L1-31(a) |
-| When the printed result is an inequality, keep it through the working, or justify it fully from the limiting case. When a greatest or least value is asked, working at the limit with "=" is accepted | inequality printed: L2-2(b), L2-15(c)(i), L2-14(b)(iii); limit value: L1-10(a), L1-10(b)(ii), L2-9(b)(ii), C-15(a) |
-| Force diagrams: only real forces, correctly directed. L2-9(a): friction drawn towards the centre scores B0 (the report also names an added force); C-5(a): weight, normal reaction, friction and no other forces; L1-28(c)(i): T and mg. Allowances: a missing normal reaction was condoned in C-21(a); in L2-13(a) two distinct tensions may be shown in the working instead of on the diagram | L2-9(a), C-5(a), L1-28(c)(i) |
-| A complete-circle argument must say why: for a wire, either state v > 0 at the top, or compare KE at the bottom with PE at the top and deduce the inequality; changing "=" to ">" with no argument is not accepted | L1-13(a) |
-| Angles: L1-30(b) "do not condone 53°" | L1-30(b) |
-| Direction is not always required with a reaction's size | L1-29(b), L2-21(b)(i) |
-| Modelling answers must add something not already in the stem; an assumption with "explain its effect" needs the effect | C-13(d), L2-9(c), C-21(c), L2-12(c) |
-| With g = 10, C-12(a) requires 1 s.f. with no allowance, and C-23(a)(b) state 1 s.f. but condone AWRT 1.2 and 5.6, although the questions do not ask for it (scheme caution) | current record §9 |
-| Using Hooke's law in a "show that" must be visible: T = λx/l, not a bare T = kx with k stated | C-13(a) |
+**Methods**
+- Speed on a curve from a constant-acceleration formula: 5 of 44 refuse [P01], 1 of 44 gives [P01] (L2-14(a), whose own (b)(i) refuses it), 38 of 44 don't say [P01] (C-12(a) and L1-32(a) have reports calling it incorrect or not valid).
+- The same formula on a straight section or in free flight: 3 of 3 give [P02] (L2-12(b), L2-16(a), L2-16(d)).
+- A potential energy term at each point instead of one height change: 7 of 44 print an allowance [P03]; none refuses.
+- Sine for cosine, or the reverse: 13 of 65 still give the method mark [P13] (1 current, 12 legacy), 52 of 65 don't say [P13].
+- Wrong sign with every term present: 10 of 38 still give a method mark [P06]; 28 of 38 don't say [P06].
+- Only one string's tension in a two-string equation: 5 of 8 refuse [P14]; 3 of 8 don't say [P14].
+- Setting T or R to zero at the critical point: 15 of 15 give [P09].
+
+**Quoting**
+- Starting from a = v²/r, rω², mv²/r or mrω² without proof: 25 of 25 give [P16].
+- Quoting a derived result for the situation: 1 of 14 gives [P17] (L1-28(c)(iii): tan θ = ω²r/g, first three of five marks), 1 of 14 refuses [P17] (L2-19(c): k = 2.5 from memory), 12 of 14 don't say [P17] (the L2-29(a)(ii) report criticises quoting T = mlω²).
+
+**Show that and inequalities**
+- A missing or invalid step on the way to the printed result: 24 of 63 refuse at least the last mark [P18]; 39 of 63 don't say [P18]. L1-20(a) gives no marks if g is left out. In C-13(a) T = kx with k = 200 just stated is refused; λ/l must be seen.
+- Only the printed figures: 3 of 22 refuse [P19] (C-3(a) needs 2.26… or the full expression, L2-12(b) needs 1.…, L2-18(a) needs four figures).
+- No concluding statement: 2 of 7 refuse the last mark [P20] (C-14(a), L2-10(b)(iii)), 1 of 7 says it is not needed [P20] (C-14(b)), 4 of 7 don't say [P20].
+- Working with "=" at a greatest or least value: 12 of 12 give [P21].
+- Bringing a printed inequality in only at the end, unjustified: 3 of 5 refuse the last mark [P22]; 2 of 5 don't say [P22] (the L2-2(b) report advises keeping the inequality throughout).
+- ≥ for >: 1 of 6 condones it [P23] (C-9(b)); 5 of 6 don't say [P23].
+
+**Diagrams**
+- An added force: 1 of 10 refuses in the scheme [P26] (C-5(a)); 9 of 10 don't say [P26], though five of those reports name it as an error.
+- A real force left off: 2 of 10 refuse [P27] (C-5(a), L2-13(a)); 1 of 10 condones a missing normal reaction [P27] (C-21(a)); 7 of 10 don't say [P27].
+- A force or acceleration in the wrong direction: 2 of 12 refuse [P28] (L2-9(a), friction towards the centre; C-10(b)(ii)); 10 of 12 don't say [P28]. Missing arrows or labels: 2 of 10 refuse [P29].
+
+**Modelling and explanation**
+- The object is a particle: 8 of 10 credit it [P30]; 2 of 10 don't say [P30]. Air resistance ignored or added: 12 of 12 credit it [P31].
+- An assumption or decision with no effect or reason: 12 of 18 give full marks [P34]; 6 of 18 do not [P34] (C-21(c), C-23(c), L2-6(b), L2-6(c), L2-12(c), L2-25(b)(ii)). C-21(c), C-23(c), L2-6(b), L2-6(c) and L2-25(b)(ii) ask for the effect or reason; L2-12(c) asks only for a comment.
+- Repeating the question: 1 of 12 refuses [P33] (C-13(d)); 11 of 12 don't say [P33], with the L2-6(b) and L2-9(c) reports naming it as a weakness.
+- Not stating equilibrium when explaining a force: 2 of 3 refuse [P35] (C-21(a), L1-30(a)); 1 of 3 doesn't say [P35].
+
+**Follow-through, accuracy, units and g**
+- A wrong earlier value carried on correctly: 44 of 94 give at least one mark [P41] (20 current, 24 legacy); 4 of 94 refuse an accuracy mark as correct answer only [P41]; 46 of 94 don't say [P41].
+- Units left off: 19 of 95 condone it [P43] (17 current, 2 legacy); 76 of 95 don't say [P43]; none refuses.
+- Last figure out through rounding: 12 of 62 accept a stated value [P44]; 6 of 62 refuse full marks [P44] (L1-8(c), L1-16(a), L1-30(b), L1-30(c), L2-15(c)(ii), L2-29(b)); 44 of 62 don't say [P44].
+- g = 9.81 for 9.8: 2 of 46 print an answer for it [P46] (L1-12(a), L1-12(b)); 44 of 46 don't say [P46]. C-17 itself tells students to use 9.81.
+- With g = 10 given, C-12(a) asks for 1 significant figure with no allowance; C-23(a)(b) ask for 1 but condone AWRT 1.2 and 5.6. The questions do not ask for 1 significant figure (current record §9).
+- An algebraic answer left unsimplified: 8 of 36 accept it [P49]; 3 of 36 refuse the last mark [P49] (L1-13(b)(i), L2-1(a), L2-3(a)); 25 of 36 don't say [P49].
 
 ## 11. Printed defects and source conflicts
 
@@ -301,6 +326,7 @@ Full lists: current record §9, legacy record "Printed defects", books-notes def
 ## 12. Limits
 
 - Self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved. Families and shapes are my grouping (J).
+- Counted evidence: every scheme and report page was read again for the tables. Which parts a point "could arise in", and the labels in parts.csv, are my grouping (J), so the totals M can shift by a few; the parts that give or refuse are the firmer half. A method credited because it is the scheme's own route is counted as given.
 - The paper identities, years and levels of the 90 entries are unconfirmed; no frequency is claimed beyond these 90 entries, and they are a collection, not a balanced sample of papers.
 - Textbook answers have no publisher check (books-notes); the formula table states conditions from the books and from my own derivation, marked (J) where not printed.
 - The specification pages supplied cover §3.3.4 only; other clauses were read through the MC record, not independently.
