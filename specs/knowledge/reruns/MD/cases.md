@@ -37,7 +37,7 @@ Books in these tables: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Hodder ch
 | C4 4A-2a, b, c | C4 p6 | period 15 s with v = 30; 20 rev in 30 s with v = 10; period 1 min with v = 5 | ω (rad/s); r | 2π/15 = 0.419, 71.6 m; 4π/3 = 4.19, 2.39 m; π/30 = 0.105, 47.7 m | constant speed | period or frequency given instead of ω |
 | C4 4A-3a, b | C4 p6 | cyclist, r = 75 m, v = 8 m/s | ω; time for a lap | 0.107 rad/s; 58.9 s | — | context |
 | C4 4A-4a, b, c | C4 p6 | disc r = 10 cm, 1 rev per 45 s | ω; rim speed; radius of a disc whose rim moves at 1 m/s (same ω, J) | 0.140 rad/s; 1.40 cm/s; 7.16 m | — | part c changes the disc without saying ω is kept |
-| C4 4A-5 | C4 p6 | connected gear wheels, radii 5 cm and 10 cm, A at 0.5 rad/s | ω of B | 0.25 rad/s (meshed, equal rim speeds, J) | "connected" not defined | gears: equal v, not equal ω |
+| C4 4A-5 | C4 p6 | connected gear wheels, radii 5 cm and 10 cm, A at 0.5 rad/s | ω of B | 0.25 rad/s if A is the 5 cm wheel, 1 rad/s if not (meshed, equal rim speeds, J) | "connected" not defined | gears: equal v, not equal ω |
 | C4 4A-6a, b | C4 p6 | running track: two 100 m straights, semicircles of diameter 64 m, 7 m/s (diagram) | lap time; ω on the bends | (200 + 64π)/7 = 57.3 s; 7/32 = 0.219 rad/s | inside lane | straight plus circular parts; diameter given |
 | C4 4A-7a | C4 p6 | moon: orbit about 7 h, mean distance 128 000 km | modelling assumptions | circular orbit, constant speed, moon a particle, distance = radius | — | modelling words |
 | C4 4A-7b(i, ii) | C4 p6 | same | ω in rev/min and rad/s; v in km/s | 0.00238 rev/min = 2.49×10⁻⁴ rad/s; 31.9 km/s | — | large-scale units |
@@ -538,7 +538,7 @@ Books in these tables: Cambridge ch. 4, Cambridge ch. 7, Hodder ch. 7, Hodder ch
 | O24 24.3B-10 | O p771 | sphere r 2 on a plane, 3 kg from top | distance from B where it lands | 2.92 m | — | circle then projectile |
 | O24 24.3B-11(a) | O p771 | string 2 m from horizontal, peg x below O | x for just completing about the peg | 1.2 m | u² = 4g ≥ 5g(2 − x) | peg changes radius |
 | O24 24.3B-11(b) | O p771 | same | tension ratio before and after peg | 3mg : 6mg = 1 : 2 | — | jump in tension |
-| O24 24.3B-12 | O p771 | string a, u² = 7ag/2 | show slack then projectile returns to A | slack at 60° past top side; returns | — | full chain |
+| O24 24.3B-12 | O p771 | string a, u² = 7ag/2 | show slack then projectile returns to A | slack at 60° to the upward vertical, before the top; returns | — | full chain |
 | O24 24.3B-13 | O p771 | 10 kg, string 2 m, impulse 50 N s, breaks at 60°, O 3 m above A | distance AB | 2.75 m | — | impulse, circle, projectile |
 | O24 As-24 [8] | O p778 | 2 kg, 1 m from horizontal, pin x below O (diagram) | x to just complete about pin | 0.6 m | u² = 2g ≥ 5g(1 − x) | |
 | O24 As-25 [8] | O p778 | bob at √(7gr/2), peg P level with O | closest P to O | r/2 | v² = 3gr/2 at O level | peg at side |

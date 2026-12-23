@@ -719,7 +719,7 @@ Compare the friction condition with the toppling condition. (J)
 | H E11.16 | H11 p275 | solid cone height h radius r on a tilting rough plane, topples before sliding | possible values of μ | μ > 4r/h (book writes ≥) | angle slowly increased | algebraic condition |
 | H 11.4-8(iii–iv) | H11 p277 | frustum placed on a rough slope on either end; μ = 0.6 | limiting angle without sliding for each end; comment on no-sliding assumption | large end 51.8°, small end 22.4°; large end slides first at 31.0°, small end topples first | wording says minimum where maximum is meant | compare with friction |
 | O 25.5B-3 | O25 p804 | right-angled triangle, 6 cm side on the slope, 12 cm side upright at the lower end | angle to topple; least μ not to slide then | 26.6°; μ = 0.5 | rough | adds friction condition |
-| O 25.5B-4 | O25 p804 | cone, solid then hollow, on a rough slope | greatest angle before toppling; least μ for the hollow cone to topple first | tan θ = 4r/h; 3r/h; μ ≥ 3r/h | rough | solid against shell |
+| O 25.5B-4 | O25 p804 | cone, solid then hollow, on a rough slope | greatest angle before toppling; least μ for the hollow cone to topple first | tan θ = 4r/h; 3r/h; μ > 3r/h (at equality both happen together) | rough | solid against shell |
 
 ## TF. Sliding or toppling under an applied force
 

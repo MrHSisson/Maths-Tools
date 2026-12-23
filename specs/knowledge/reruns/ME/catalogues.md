@@ -18,7 +18,7 @@ Cambridge teaches centres of mass before further moments; Hodder and Oxford teac
 
 | Id | Term or notation | Meaning as used | Where |
 |---|---|---|---|
-| V1 | Moment, turning effect; torque | Turning effect of a force about a point; units N m | C9 p1–3; H p220; O p780 |
+| V1 | Moment, turning effect; torque | Turning effect of a force about a point; units N m | C9 p1–3; H p220; O p780; the word "torque" at C9 p11 and O p780 |
 | V2 | Line of action | The line along which a force acts; moment distances are measured to it | C9 p2; H p220; O p803 |
 | V3 | Sense; anticlockwise positive | Sign convention for moments ("usually" in H) | H p220, p244; O p780 |
 | V4 | Couple; like / unlike forces | Zero resultant force with a non-zero moment; the pair form is two equal unlike forces on different lines | C9 p11–12; H p220–221; O p780 |
