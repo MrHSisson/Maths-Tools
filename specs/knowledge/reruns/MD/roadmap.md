@@ -2,7 +2,7 @@
 
 A readable route through the topic as the three textbook series and the exam papers present it. Every statement points to [catalogues.md](catalogues.md) (§, MD-S = scope reading, MD-F = formula, MD-C = vertical-circle condition, E = error, F = exam family), to an exam entry (C-n, L1-n, L2-n), to a textbook page (`C4 p`, `C7 p`, `H p`, `O p`), or is marked (J) as my judgement.
 
-**Status.** Built by Claude on 22 Dec 2026, overview first; self-checked and audited by Sonnet agents; **not independently approved.** It consolidates what the books and papers contain; it is not a design for any tool.
+**Status.** Built by Claude on 22 Dec 2026, overview first; self-checked, audited by Sonnet agents (full) and Opus agents (focused); **not independently approved.** It consolidates what the books and papers contain; it is not a design for any tool.
 
 **Sources consolidated.** Cambridge chapters 4 and 7, Hodder chapters 7 and 12, Oxford chapters 9 and 24 (496 textbook rows in [cases.md](cases.md)); 90 exam entries, 243 part rows, 714 marks: 28 current (148 marks), 32 Legacy 1 (268 marks), 30 Legacy 2 (298 marks), with their schemes and examiner reports. Twelve of the Legacy 1 entries are also printed in Cambridge's mixed practice with AQA years 2006–2012 (catalogues §6.1).
 
@@ -32,9 +32,9 @@ The order below fits all three series (J); the books' own orders are in catalogu
 
 ### Stage 3. What can provide the force
 - **A string on a table, a wall, a rim or a hanging weight:** name the single horizontal force (L1-8 takes the tension from a hanging particle).
-- **Friction** on a flat bend or turntable: friction is only as large as needed, up to its maximum. At the limit F = F_max (given as a force) or, at A level, F = μR: on a flat surface v² ≤ μgr or ω² ≤ μg/r. Cambridge and Oxford mark μ as A level and Hodder prints no level, so an AS question gives friction as a force (J) (MD-S1, MD-F9; C4 p11, H pp161–162, O p267).
+- **Friction** on a flat bend or turntable: friction is only as large as needed, up to its maximum. At the limit F = F_max (given as a force) or, at A level, F = μR: on a flat surface R = mg, so v² ≤ μgr or ω² ≤ μg/r (reports: F = μR left in terms of R, L1-5, L1-10(a)). Cambridge and Oxford mark μ as A level and Hodder prints no level, so an AS question gives friction as a force (J) (MD-S1, MD-F9; C4 p11, H pp161–162, O p267).
 - **A vertical wall:** the normal reaction turns the rider and friction holds the weight (C-21: friction = mg and N = mrω², no μ). With μ (A level, MD-S1) this gives μ ≥ g/(rω²) (L2-9).
-- **An elastic string:** Hooke's law gives T = λx/l, and the radius is l + x, so the circle equation is usually a quadratic in x (MD-F8; C-13, L1-17).
+- **An elastic string:** Hooke's law gives T = λx/l, and the radius is l + x, and the circle equation then depends on what is given: with the **speed** it is a quadratic in x (C-13, L1-17); with ω, rev per minute or the period it is linear in x (O p268) (MD-F8).
 - Exam: F3 (11 entries) and F4 (2 entries). Reports: wrong radius (often x), the wrong end of a friction range, friction drawn the wrong way or a second horizontal force (C-5(a), C-13(b), C-25(a), L2-9(a)).
 
 ### Stage 4. Vectors (A level)
@@ -44,16 +44,16 @@ The order below fits all three series (J); the books' own orders are in catalogu
 
 ### Stage 5. The conical pendulum and strings at an angle (A level)
 - Resolve **vertically** (forces balance, no vertical acceleration) and **horizontally** (towards the centre = mrω² or mv²/r). The radius is l sin θ, not l (MD-F6; C4 pp14–15, H p163).
-- With one inextensible string this gives T = mlω² and cos θ = g/(lω²); it needs ω² > g/l (J), and the mass cancels from θ (MD-F6).
+- With one inextensible string this gives T = mlω² and cos θ = g/(lω²); it needs ω² > g/l (J), and the mass cancels from θ (MD-F6). Dividing the two equations gives tan θ = rω²/g, the form to use when r rather than l is known (L1-28, L2-8). Derive these in a "show that" (catalogues §10).
 - **Two strings** (MD5): the vertical equation includes every vertical component, with a lower string's downward part on the weight side; every string must be taut (T ≥ 0), which limits ω. A smooth ring or bead on one string has the same tension on both sides (MD-F7; L1-30, O p761).
-- **Cones and bowls:** the reaction is perpendicular to the surface; with semi-vertical angle α, v² = rg/tan α (MD-F11; L2-22, L2-23, L2-25). Read which angle is given.
+- **Cones and bowls:** the reaction is perpendicular to the surface. Cone with semi-vertical angle α: v² = rg/tan α (MD-F11; L2-22, L2-23, L2-25); read which angle is given. Spherical bowl: the normal passes through the centre of the sphere, so its angle φ to the vertical changes with the circle (r = R sin φ, v² = rg tan φ); bowls appear in the books, not in the exam entries (cases C4 4C-6, H7 7.2-12, O24 24.2B-4).
 - Exam: F5 (14 entries), F6 (6), F7 (3).
 - Reports: wrong component (E1 in many parts, for example C-3(b), C-7, L2-29(a)(i)); only one string's component used (L1-12(a), L1-20(b)); radius not substituted (L2-29(b)).
 
 ### Stage 6. Vertical circles: the speed (A level)
 - The speed changes, so **use energy**, not constant-acceleration formulae: v² = u² − 2gr(1 − cos θ) with θ from the downward vertical and only the weight doing work (MD-F12; C7 p3, H p294).
 - The height change is r(1 − cos θ) from the lowest point, but r cos θ₁ − r cos θ₂ between two general positions, and it changes sign with where θ is measured from (C-23(a), L1-2(a), L2-7(a) report the errors).
-- Exam: constant-acceleration working is not credited (C-12(a), C-23(a), L2-10(b)(i), L2-14(b)(i), L2-16(b)(i)), although one scheme (L2-14(a)) accepted it for a ball released level with the pivot (catalogues §10).
+- Exam: constant-acceleration working earns nothing (reports L2-10(b)(i), L2-14(b)(i), L2-16(b)(i); scheme C-23(a)) and is called wrong or invalid elsewhere (C-12(a), L1-6(a), L1-32(a)), although one scheme (L2-14(a)) accepted it for a ball released level with the pivot (catalogues §10).
 
 ### Stage 7. Vertical circles: the radial equation
 - At the point asked, F = ma towards the centre: T − mg cos θ = mv²/r (θ from the downward vertical), T + mg cos θ = mv²/r (from the upward vertical), and so on for reactions (MD-F13). There is also a tangential acceleration, which the radial equation does not contain (C7 p6, O p764).
@@ -73,7 +73,7 @@ State which object and which surface (catalogues §5):
 (u = speed at the lowest point; only weight and the constraint force act.) A string from the bottom oscillates if u² ≤ 2gr, goes slack if 2gr < u² < 5gr and completes if u² ≥ 5gr (J, MD-C3). After it goes slack or leaves, the particle is a projectile (C7 p16), although no exam entry follows it (MD-C6).
 
 - Exam: F10 (6 entries, conditions to go round) and F11 (10 entries, slack or leaving).
-- Books differ on whether equality is allowed at the threshold (MD-C1, MD-C2). The exam's L1-13(a) wants a strict inequality for a wire with v > 0 stated; L2-26(b) gives u ≥ √(5ag) for a track.
+- Books differ on whether equality is allowed at the threshold (MD-C1, MD-C2). The schemes differ too: strict for the string on a peg (L2-14(b)(iii)) and the wire (L1-13(a)); equality for L1-26(a) and L2-26(b) (tracks). Follow the sign the question prints. For the wire, L1-13(a) accepts v > 0 stated, or a comparison of bottom KE with top PE that deduces the inequality. "Just reaches the top" means v = 0, u² = 4gr (H p297; L2-5(a) is the exam version), while going round completely needs v > 0. Derive these results in a "show that" (catalogues §10).
 - Reports: kinetic energy taken as zero at the top, the need to stay taut ignored (L1-26(a)); forces at the slack point not considered (C-9(a): the report says a single issue dominated attempts).
 
 ### Stage 9. Beyond the named content (books)
@@ -86,11 +86,14 @@ Banked tracks (extension, H p167), gravitation-law orbits, constant angular acce
 | a period, rev per minute or ω | convert to rad s⁻¹; v = rω |
 | horizontal circle, one horizontal force | that force = mv²/r or mrω² |
 | "about to slip" or "greatest speed without skidding" | friction at its maximum: given force, or μR at A level |
-| string at an angle, particle in a horizontal circle | vertical balance, then horizontal to the centre; radius from the triangle |
+| string at an angle, angle or tension given | vertical balance, then horizontal to the centre; radius from the triangle |
+| string at an angle, ω or v given, angle wanted | write both equations; if l is known sin θ cancels, so find T first; if r is known divide them: tan θ = rω²/g = v²/(rg) |
+| string at an angle, particle also on a smooth table | N + T cos θ = mg; about to lift when N = 0 (H p163) |
+| string breaks at a given tension | T = T_max in the radial equation for the limit; keep the inequality T ≤ T_max (L2-15(c)(i); O p264); once broken, the particle leaves along the tangent (H p299) |
 | two strings | vertical with both, horizontal with both; check each is taut |
-| elastic string | T = λx/l and radius l + x, solve for x |
+| elastic string | T = λx/l and radius l + x, solve for x (quadratic if v is given, linear if ω is) |
 | position vector | differentiate once for velocity, twice for acceleration |
-| vertical circle, speed wanted elsewhere | energy between the two points |
+| vertical circle, speed wanted elsewhere | energy between the two points (not when the circle is driven at constant ω: L2-20, cases H12 12.1-5) |
 | vertical circle, tension or reaction wanted | speed (given or from energy), then the radial equation |
 | "completes the circle", "reaches the top" | condition at the top for that object (MD-C1 or MD-C2), then energy back |
 | "string goes slack", "leaves" | T or R = 0 in the radial equation, with energy |

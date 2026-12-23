@@ -1,6 +1,6 @@
 # MD correction register
 
-Self-checked and audited by Sonnet agents (§F); not independently approved. Earlier findings are those in the old [review](../../mechanics/MD-circular-motion/review.md) and in the MD bullet of [brief.md](../brief.md). The old files were not edited.
+Self-checked, audited by Sonnet agents (full, §F) and Opus agents (focused, §G); not independently approved. Earlier findings are those in the old [review](../../mechanics/MD-circular-motion/review.md) and in the MD bullet of [brief.md](../brief.md). The old files were not edited.
 
 ## A. Earlier findings F-MD-1 to F-MD-15
 
@@ -46,7 +46,7 @@ Self-checked and audited by Sonnet agents (§F); not independently approved. Ear
 
 ## E. Open
 
-- The overview files and textbook case tables have had a Sonnet-agent audit (§F), not an independent approval.
+- The overview files and textbook case tables have had a full Sonnet-agent audit (§F) and a focused Opus-agent round (§G), not an independent approval.
 - The AS/A-level reading of the exam entries rests on content only.
 
 ## F. Audit, Sonnet round
@@ -73,3 +73,32 @@ Three fresh-context Sonnet agents audited the rebuild on 22 Dec 2026 against `..
 | Exam records | scheme and report page locators; C-28(d) in the friction list; the C-13 report's opening remark; L2-19 and the conical pendulum list in the repeats paragraph |
 
 **Not applied.** Legacy D4 named only L1-16(b), L1-26(a) and L2-19(a) as the legacy entries to keep in E7. L1-13(a) is kept there as well: its report says candidates equated the energies at the lowest and highest points, which takes the speed at the top as zero, and the finding did not list it among the rows that fail to show the error.
+
+## G. Audit, Opus round (focused)
+
+This was a **focused** audit, not a full one: two fresh-context Opus agents checked the rules, the scope readings and targeted source pages against `../audit-criteria.md` (reports `agent-audit/opus-statements.md` and `agent-audit/opus-sources.md`). Each finding was checked against the source page or recomputed before the files were changed. This is an agent audit and its fixes, not an independent approval.
+
+| Part | Blockers | Discrepancies |
+|---|---|---|
+| Statements (`opus-statements.md`) | 2 | 7 |
+| Sources (`opus-sources.md`) | 0 | 6 |
+| Total as reported (some discrepancies overlap between the two) | 2 | 13 |
+
+**Blocker 1: the conical pendulum chain.** Vertical-first was given for all nine F5a entries, but three (31 marks) ask for the angle with neither angle nor tension given. **Fixed:** F5a is now the six angle-or-tension-given entries (45 marks) and a new F5e holds L1-14, L1-28 and L2-8 (31 marks), split by whether l or r is known; tan θ = rω²/g added to MD-F6 and roadmap Stage 5; the roadmap §3 row split in two. The F5 family totals (14 entries, 120 marks) do not change.
+
+**Blocker 2: the elastic string equation.** "Usually a quadratic in x" holds only with the speed given; with ω given it is linear (O p268, 20 rpm, x = 4.7 cm recomputed). **Fixed** in roadmap Stage 3 and §3, MD-F8 (both forms, and mlω² < λ as a judgement) and F4a.
+
+**Main other fixes.**
+
+| Area | Fix |
+|---|---|
+| Deriving results | new §10 row and roadmap notes: quoting k = 2.5 from memory failed; T = mlω² quoted without resolving criticised; one scheme credits a quoted tan θ relation |
+| Vertical circle | strict T > 0 in L2-14(b)(iii) and Cambridge Key points 7.3, 7.4; "just reaches the top" (H p297); general form for MD-C5; θ below the horizontal in MD-F13; constant-ω exception in roadmap §3 |
+| Other conditions | breaking tension; particle on a table with a string at an angle; spherical bowl |
+| Errors and marking | L1-13(a) removed from E7 (its scheme accepts comparing energies) and §10 gives both routes; L1-5 added to E2 and E4, the R = mg wording to E4, L1-17 to E5, L1-19(a) to E11; the constant-acceleration row now separates "earns nothing" from "wrong or invalid" |
+
+The "Not applied" note in §F, keeping L1-13(a) in E7, is **superseded** by the row above.
+
+**Not applied.** No finding was rejected.
+
+**What the reports say they did not check.** Neither was a full audit. Statements agent: all source pages other than those it lists; cases.md groups T0–T4, T9–T11 and T14–T16; textbook answers; page locators; the show/prove count; the matching of the 17 entries shared with MC; the figure table; the §6 row counts; the printed-defect list beyond the items it names; the exam entries were not re-solved apart from the elastic, conical and vertical-circle relations. Sources agent: the legacy question papers as images (text of a few L2 pages only) and the other legacy scheme pages; current scheme pages 1–4; all textbook pages not in its list, including most exercises and Oxford's banking pages; Oxford's notes in books-notes and the case rows one by one; counts and family totals; the specification clause for Hooke's law at AS.
