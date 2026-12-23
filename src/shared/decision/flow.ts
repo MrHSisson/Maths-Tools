@@ -303,7 +303,7 @@ export function simpleForwardPaths(net: FlowNet): string[][] {
 /** Where an arc\'s three labels sit: a fraction along the arc from its tail, plus (for the flow circle and the
  *  potential arrows) which side of the line — +1 above it (right of a vertical arc), −1 below it. */
 export interface ArcLabelPos {
-  label: number; // "min, max" pill — on the line
+  label: number; // bounds label — fraction along the arc, offset to one side
   flow: [t: number, side: 1 | -1]; // circled flow — beside the line
   pot: [t: number, side: 1 | -1]; // the two potential arrows — beside the line, further out
 }
