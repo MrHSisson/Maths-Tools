@@ -87,7 +87,7 @@ The baseline guide's Part 2 and later parts are replaced rather than patched, be
 
 None. I did not find an audit finding that I could show was wrong. Where an audit item concerned a claim I no longer make, I recorded the claim as removed instead of repairing it.
 
-## G. What remains uncertain
+## G. What remains uncertain (as it stood after the first audit; the current list is in §K)
 
 - 123 exam entries and all textbook exercises have not been independently re-solved.
 - Hodder and Oxford were checked by Codex at targeted points only. I re-viewed only a few pages of them in this pass (the opening pages of H5, H8 and O).
@@ -105,11 +105,11 @@ Codex's second review returned the rerun for correction (17 criteria fail, one c
 | Record L2-18: part marks 2+4+3, not 2+3+4 | A | Corrected in exam-record | Question page text layer: (a)2 (b)4 (c)3 | Fixed |
 | Record L1-33(b): "PE gained" | A | Reworded: PE is lost on the descent and becomes kinetic energy; 247.5 + 9335.7 ≈ 9580 J | Scheme text layer L1m48 | Fixed |
 | Record C-17(c), C-18(a), C-30 credit sequences | C | C-18(a) corrected to B1 B1 M1 R1 (verified on the scheme text). C-17(c) and C-30 sequences not changed: credit codes are outside this pass (Harry, 22 Dec: nothing can be done about the credit codes) | C-18 scheme text | C-18 fixed; others deferred |
-| Record C-16, C-17(a), C-31, C-50 working versus final precision | C | Not changed | — | Open (minor) |
+| Record C-16, C-17(a), C-31, C-50 working versus final precision | C | Not changed | — | Closed 23 Dec (§K) |
 | Written responses missing: C-12(b), C-18(b), C-22(d), C-27(c), C-42(b)(ii) | A/B | Added to each Record row | Scheme and report text read for C-12, C-18, C-22, C-27, C-42 | Fixed |
-| L2-15(a)(ii) graph shape and axes; L2-19(a), L2-20(b)(ii), L2-24(a) force diagrams | B | Not yet added | — | Open |
+| L2-15(a)(ii) graph shape and axes; L2-19(a), L2-20(b)(ii), L2-24(a) force diagrams | B | Not yet added | — | Fixed 23 Dec (§K) |
 | §8.2: printed 43/55 = 3.44 (C-9(c)(ii)), 30 × 40 = 120 (C-50(a)) | C | Added as printed defects | Page image Cm p6; Cm text layer for C-50 | Fixed |
-| §8.2: C-51 √3.6 significant figures | C | Not changed (marking instruction kept as printed) | — | Open (minor) |
+| §8.2: C-51 √3.6 significant figures | C | Not changed (marking instruction kept as printed) | — | Closed 23 Dec (§K): the scheme accepts only 2 or 2.0 |
 | §8.2: L2-20(b)(i) loses the ½ on mu² | A | Added to §8.2 and the Record row | Scheme image L2m p26 | Fixed |
 | FM15 / §8.3: friction loss ignored kinetic energy where the body is still moving (L2-12(c)) | A | §8.3 note replaced by the full energy equation, with the at-rest case as a special case; FM15 row states KE stays on both sides | Recomputed L2-12(c): 50.7 − 3.528 = 47.172 J, v = 6.87 | Fixed |
 | FM17: momentum for O 7.2B Q6 and Q11 | A | Rewritten: total momentum conserved; equal and opposite only from rest (Q6); Q11 has total momentum m₁u and equal velocities at maximum extension | O pp222–223 page images | Fixed |
@@ -118,23 +118,23 @@ Codex's second review returned the rerun for correction (17 criteria fail, one c
 | FM18: static friction at most μR (C-54) | A | FM18 row rewritten | Record C-54: 4.8 N needed, 10.184 N limit | Fixed |
 | FM1–3, FM6–9: conditions on work, h from a datum, H5 p92 does not give mgh | A/B | FM2 states the component along the displacement; FM6 now cites H5 printed p100 (page image) and notes p92 gives kinetic energy and momentum; FM8 variants reassigned (C-4 force from power; C-23 power; C-47 speed) | H5 PDF10, O p207 images; Record rows | Fixed |
 | FM8, FM10, FM11: unknown reassigned, k source corrected | B | FM8 and FM10 variants rewritten (C-38, L2-34: k from a resistance at a speed; C-50, L2-5: k supplied) | Question text for C-38, C-50, L2-3, L2-34 | Fixed |
-| FM11 pump references (C1 WE 1.16 "8 m per minute"; O p214 Q13–14) | B | Not yet changed | — | Open |
+| FM11 pump references (C1 WE 1.16 "8 m per minute"; O p214 Q13–14) | B | Not yet changed | — | Fixed 23 Dec (§K) |
 | FM14, E40, roadmap proof advice | B | Rewritten: integral with limits for L1-3, L1-20; L1-42, L1-44 also credit a justified area; O Q7 asks the same result | Scheme text L1m58, L1m61 and the reports | Fixed |
 | §1 H5 sequence and page ranges | B | Rewritten: potential energy at printed p100, two-dimensional work at p104, power at p108, variable force from p111 | H5 PDF10–21 page images | Fixed |
-| §1 H8 sequence (multiple springs p182, elastic energy p188, vertical motion pp193–194, calculus p195) | B | Rewritten; p182, p188, p194 header viewed. The start of the calculus section (p195) is stated as the audit's and not re-viewed | H8 PDF8, 14, 17, b-3 images | Fixed (p195 unconfirmed) |
+| §1 H8 sequence (multiple springs p182, elastic energy p188, vertical motion pp193–194, calculus p195) | B | Rewritten; p182, p188, p194 header viewed. The start of the calculus section (p195) is stated as the audit's and not re-viewed | H8 PDF8, 14, 17, b-3 images | Fixed (p195 viewed 23 Dec) |
 | §4.1 O: Full A Level boundary, AS variable work, "by/against" paraphrase | B | Boundary now Example 1(c) only; the book's own by/against wording quoted | O pp206–207 images | Fixed |
-| §4.1 C1 WE 1.16 throughput and head | B | Not yet changed | — | Open |
-| §4, §7 individual coverage of H5, H8, O worked examples; C5 PDF10 warning | B | Not yet added | — | Open |
-| Report rows E10, E15, E18, E24, E40/43, E55, E65, E67/74/79, E73 and the cross references (E80, E68, E27, E20) | B | Not yet changed | — | Open |
-| Five historical observations not represented (C-4, C-5, C-8, C-47, L2-2); E-row from L2m61 | B | Not yet mapped | — | Open |
+| §4.1 C1 WE 1.16 throughput and head | B | Not yet changed | — | Fixed (§I) |
+| §4, §7 individual coverage of H5, H8, O worked examples; C5 PDF10 warning | B | Not yet added | — | Fixed (§4.1a; the C5 p10 warning 23 Dec, §K) |
+| Report rows E10, E15, E18, E24, E40/43, E55, E65, E67/74/79, E73 and the cross references (E80, E68, E27, E20) | B | Not yet changed | — | Fixed 23 Dec (§K) |
+| Five historical observations not represented (C-4, C-5, C-8, C-47, L2-2); E-row from L2m61 | B | Not yet mapped | — | Fixed 23 Dec (E84–E102, §K) |
 | Roadmap and catalogue anchors, (J) labels, frequency words | C | Frequency words in the roadmap replaced with entries or removed; the K-tags paragraph states they are not a count of every operation. Anchors and (J) labels on the remaining synthesis sentences not yet added | — | Partly fixed |
 | Legend "did not re-view" and coverage on L2-20 contradict | C | Coverage L2-20 bullet rewritten (re-read on the image). Catalogue legend rewritten to separate who first found a point from who later re-viewed it | L2m image p26 | Fixed |
 | F2 (two assumptions), F4 (C-25 only), F8 (C-11, C-36), F11–12 (slopes), F14 (not one sequence), F15 (L1-40 separate) | B | Descriptions rewritten; counts unchanged | Record rows | Fixed |
-| K-tag conventions (K3a/K3b, K6 part-level, dominant step or every operation) | C | Stated in catalogues §6 that tags are my judgement, not a count; no recount | — | Fixed (wording) |
-| §4.2 first-listed step precedence; S descriptions cut to prefixes; obsolete S references | C | Not yet changed | — | Open |
+| K-tag conventions (K3a/K3b, K6 part-level, dominant step or every operation) | C | Stated in catalogues §6 that tags are my judgement, not a count; no recount | — | Fixed; recounted 23 Dec (§K) |
+| §4.2 first-listed step precedence; S descriptions cut to prefixes; obsolete S references | C | Not yet changed | — | Fixed 23 Dec (§K) |
 | Correction register: individual keys for earlier findings (area-proof distinction, E10, graph detail) | C | This section lists each second-audit finding on its own row; the earlier grouped rows in A–E are kept for history | — | Partly fixed |
 
-Open items after this pass: the rows marked Open or Partly fixed above. None changes a formula or a worked answer. The audit's own limits stand (it did not re-solve the 267 exercises or the 109 S classifications).
+Open items after that pass (closed since, see §K): the rows marked Open or Partly fixed above. None changes a formula or a worked answer. The audit's own limits stand (it did not re-solve the 267 exercises or the 109 S classifications).
 
 ## I. Agent audit, Sonnet round (22 Dec 2026)
 
@@ -163,3 +163,39 @@ Both rounds are agent audits, not independent approval.
 - **Structure (Opus, `agent-audit/opus-structure.md`):** 1 borderline blocker, fixed: F8 was written as a quadratic-in-the-extension chain, but 8 of its 19 entries need none (4 of the 7 current-paper ones); catalogues §5 now has F8a, F8b, F8c and the roadmap line says so. Open discrepancies (32): L1-39 is on a 30° slope and may belong in F8 (family sizes would change to F7 11, F8 20); L2-34 and L2-40 may swap between F11 and F12; step tags L1-8 (K3a), L1-40 and L2-3 (K5); six roadmap error citations (E25, E27, E41, E46, E68, E80) and "constant-acceleration equations score nothing" being too general; C5 5D Q7 has inconsistent data (do not copy it); Cambridge A-level badges not recorded; no error row from L2m p61; 53 of 109 S descriptions are cut off. None would change what is built beyond the F8 wording.
 
 MC state after the Sonnet and Opus rounds: all blockers fixed; agent-audited on Sonnet and Opus, no independent approval.
+
+## K. Pre-merge pass (23 Dec 2026)
+
+A self-check by one agent. It is not an audit and not independent approval.
+
+**Checked.** Every statement in the roadmap and catalogues about marking, a required method, an order of steps, a family, a "usually / never / only" or a scope, against all 138 questions, the three schemes and the 24 report pages. All question, scheme and report text was read; all 24 report pages and the scheme pages behind the rules in catalogues §7.3 were viewed as images. The textbook pages behind each logged textbook finding were viewed too. Textbook exercises were not solved again.
+
+| # | Was | Now | Checked against |
+|---|---|---|---|
+| N1 | Constant-acceleration equations "score nothing" where energy is involved (roadmap Stage 3 and §4, FM5, E73) | True of some entries only. It is a credited alternative in at least ten, including one whose stem names energy (L1-21(b)). Table in §7.3 | Cm pp16, 29, 41, 46; L1m pp29, 40, 55, 64, 67; L2m pp16, 19, 23, 26, 28–30, 39–41, 49, 61, 63 |
+| N2 | C-15(c): commenting on the resistances listed as an error (E18) | Removed. The scheme credits it and the report calls such comments the majority of the valid ones | Cm pp10, 43 |
+| N3 | Taking the larger root because x > 22 listed as an error (E55) | Reversed: that reason is needed for full credit | L1m pp38, 67 |
+| N4 | L1-41, L1-43: printed value given as 80 000 (E65) | The printed value is 100 000; 80 000 was the students' figure | L1m p69 |
+| N5 | Energy "cannot settle" C-11(d) (Stage 7, E15) | A few energy and SHM arguments were credited; comparing forces is the direct way | Cm p42 |
+| N6 | "Fully justify" means stating drive = resistance (Stage 6, C-10, C-41) | Zero acceleration is accepted as well in C-10 and C-21 | Cm pp7, 14, 27, 44 |
+| N7 | "Resistance forces" is never good enough for air resistance (Stage 9) | Refused in C-6(b)(iii) and L1-27(d), accepted in L2-7(d) and L2-10(b)(iii) | Cm p4; L1m p40; L2m pp8, 12 |
+| N8 | "Determine" needs a reflection on the assumptions (E32, Stage 9) | The report says "very likely"; four entries need only a comparison and a conclusion | Cm pp31–33, 39, 46; L2m p22 |
+| N9 | One rule for "show that" (§2, roadmap §4) | Requirements listed by entry | Cm pp2, 6, 14, 15, 28, 39; L1m pp66, 68 |
+| N10 | E40 and FM14: the area under the line marked down in the elastic proof | Credited in L1-42 and L1-44; the unjustified "maximum force × half the distance" is what was refused | L1m pp58, 61, 69–70 |
+| N11 | E66, E67: excluding x = 0 and showing both roots treated as required | The L1-44 scheme prints "not required"; L2-11(c)(ii) gives 2 of 3 for the right answer alone | L1m p62; L2m p14 |
+| N12 | Typical orders for F2 to F5, F7, F9 to F13, F15 left out members | Rewritten with the other shapes named | C, L1, L2 |
+| N13 | L1-39 filed as horizontal (F7) | It is on a 30° slope: F8b. F7 is 11, F8 is 20. L2-34 and L2-40 change places between F12 and F11 | L1 p19; L2 pp17–20 |
+| N14 | Step tags uneven | One rule for K2 and one for K6 applied to all entries. K2 84, K3a 30, K3b 43, K4 3, K5 28, K6 46; 74 entries have more than one tag | exam-record.md |
+| N15 | "Every exam stem says light" (FM12) | Many do, not all | C, L1, L2 |
+| N16 | Other conditions: O p207 limits average power to a constant force; parallel stiffnesses always add | Only C1 KP 1.7 has that condition; equal natural lengths are needed | C1 p15; O p207; C5 p9 |
+
+**Logged findings applied.** From `opus-formulas.md`: D5 to D25. From `opus-structure.md`: 1 to 32, except that the mislabels in item 6 of the list below stay in the counts. That includes 19 new error rows (E84 to E102, so 103 rows), 53 S descriptions restored from the corpus file, the Cambridge A-level badges (coverage.md), the impossible data in C5 5D Q7, the exercise order in §1 and the six wrong error citations in the roadmap. From §H: the rows now marked fixed or closed. From §I and §J: the final accuracy of C-17(a), C-31 and C-51, and the force diagrams for L2-19, L2-20 and L2-24, which are now in the Record.
+
+**Stays open.**
+1. Textbook answers: the chapter files supplied have none, so there is no publisher check.
+2. Legacy credit codes are incomplete, by an earlier decision to leave them.
+3. All 138 entries have been solved again by later auditors, but with this Record available. A blind check has not been done.
+4. The S-to-step mapping, the step tags and the families are judgements.
+5. Paper identities and dates are not confirmed.
+6. Nine exercise questions are labelled wrongly in the historical lookup. That file is history and is not edited, so the §4.2 counts keep them, with a note beside the table.
+7. The L2-24 scheme page is defective, so its mark codes and the required diagram are not known from print.

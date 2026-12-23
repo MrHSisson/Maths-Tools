@@ -13,7 +13,7 @@ Read in this rerun against the originals. Counts compare the printed exercise wi
 | Oxford 7 | 7.1A / 7.1B / 7.2A / 7.2B | 15 / 28 / 10 / 14 = 67 | 67 | yes |
 | **Total** | | **267** | **267** | yes |
 
-Source labels to follow: Hodder 5.2 Q9–10 and Hodder 5.3 Q12–13 are printed as needing A-level content (seen on the pages). Hodder 8.4 carries no such flag on its pages. Oxford 7.1A Q13–15 and 7.1B Q20–28 sit in "Full A Level" panels, and 7.2B Q12–14 likewise. Cambridge 5 contains Proof 1 and 5B Q18 as proofs. Hodder 5 also prints page-level A-level panels on p104 (work with a force resolved, Example 5.11) and p111 (power with a force resolved, Example 5.15); the book's own flags are not complete (see catalogues §4.1a), so level tags rest on the AQA wording. The 18 Hodder 5, 8 Hodder 8 (7 examples and Activity 8.1) and 11 Oxford worked-example rows are in catalogues §4.1a.
+Source labels to follow: Hodder 5.2 Q9–10 and Hodder 5.3 Q12–13 are printed as needing A-level content (seen on the pages). Hodder 8.4 carries no such flag on its pages. Oxford 7.1A Q13–15 and 7.1B Q20–28 sit in "Full A Level" panels, and 7.2B Q12–14 likewise. Cambridge prints an "A" badge for A-level content on C1 1D Q7 and Mixed practice 1 Q14 (both use vectors), on the headings of C5 section 3 (work by an angled force, with Exercise 5C) and section 4 (problem solving, with Exercise 5D), on C5 Mixed practice 5 Q1, 2, 3, 6, 8 and 15–19, and on the checklist line for force × cosθ × distance (page images viewed 23 Dec 2026). Cambridge 5 contains Proof 1 and 5B Q18 as proofs. Hodder 5 also prints page-level A-level panels on p104 (work with a force resolved, Example 5.11) and p111 (power with a force resolved, Example 5.15); the book's own flags are not complete (see catalogues §4.1a), so level tags rest on the AQA wording. The 18 Hodder 5, 8 Hodder 8 (7 examples and Activity 8.1) and 11 Oxford worked-example rows are in catalogues §4.1a.
 
 ## Exam entries
 
@@ -27,6 +27,8 @@ Source labels to follow: Hodder 5.2 Q9–10 and Hodder 5.3 Q12–13 are printed 
 - Legacy 1 L1-34: the scheme prints 8330 kW for 347 000×24 = 8 328 000 W (8330 kW to 3 s.f.): consistent, not an error.
 - L2-20 (b)(i) scheme: a stray printed subtotal 3 follows M1 A1 A1 and the printed-answer A1 follows it, so the part is worth 4 (re-read on the scheme image 22 Dec 2026). The same line prints mu² + mgr sinθ = ½mv², missing the ½ on mu².
 - C-9(c)(ii) scheme (Cm p6) prints R = 43/55 = 3.44; 43/55 ≈ 0.782 and R = 3.44/4.4, so "= 3.44" is a slip and the answer 0.78 stands. C-50(a) scheme (Cm p35) prints 30 × 40 = 120; it is 1200 N, and the power 48 000 W is correct. Both confirmed on the page images 22 Dec 2026.
+
+- C5 5D Q7 (p23): the printed lengths cannot give equilibrium when both strings have the same modulus (catalogues §8.2). Do not copy the data.
 
 ## Status after the audit
 
