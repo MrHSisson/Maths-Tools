@@ -193,3 +193,19 @@ Made by a fresh agent (Claude) that trusted neither §I nor §J. An agent audit 
 **No contradiction found** in the other points, the family table and chain shapes, the form and "show that" counts, the lists of modelling, friction and figure entries, or the errors cited from reports. These were compared while viewing the pages, not recounted; the error citations (catalogues §9.1) were spot-matched, not checked one by one.
 
 **Not checked.** Textbook claims, formula derivations and the maths of the entries (left to the second auditor). Verdicts drawn from the wording of a mark are a reading (J): no script or examiner has confirmed them. Where a scheme prints bare codes only, the verdict stays "don't say". The parts a point could arise in were tested for omissions but remain a judgement.
+
+## L. Stated rulings split from readings (23 Dec 2026)
+
+Every "gives" and "refuses" verdict in points.csv (520) was compared again with its page: Cm 2–19, L1m 2–37 and L2m 2–44 as images and text, the reports (Cm 20–24, L1m 38–43, L2m 45–49) as text.
+
+**Rule used.** *Stated*: the scheme or report names the behaviour or a plain equivalent (condone, allow, accept, do not accept, must, needed, "their", follow through, a printed alternative, a listed modelling answer, a report saying it earned or lost marks). *Read*: inferred from what a mark is described as being for, from bare codes, or from the scheme's own working. A report that only calls something an error or incorrect does not make a stated ruling. Doubtful cases are read.
+
+| | Stated | Read | Total |
+|---|---:|---:|---:|
+| Gives | 207 | 141 | 348 |
+| Refuses | 65 | 107 | 172 |
+| Doesn't say | | | 628 |
+
+**Blockers fixed (marking layer only).** The roadmap and catalogues gave readings as rulings. The widest gaps, stated against read: P01 5 and 27; P04 3 and 29; P05 1 and 13 (refusals); P06 5 and 17; P07 1 and 16 (refusals); P08 2 and 13; P13 12 and 18; P34 0 and 12 (full marks) with 4 and 6 (refusals). No scheme states P11 (direction of a reaction not needed), a refusal for a force left off a diagram (P27) or for a missing conclusion (P20). Every counted line now shows both kinds. No gives or refuses verdict changed direction.
+
+**Not checked.** The 628 "doesn't say" verdicts, the choice of parts for each point, the question pages, the textbooks and the maths. The line between stated and read is a judgement (J).

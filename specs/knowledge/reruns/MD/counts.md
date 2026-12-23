@@ -37,8 +37,8 @@ Could arise in 62 parts.
 |---|---:|---:|---:|---|
 | Gives the mark: stated | 12 of 62 | 2 | 10 | C-3(b), C-11, L1-1(b), L1-2(a), L1-2(b), L1-9(a), L1-9(b), L1-10(b)(ii), L1-12(b), L1-18(c), L1-21(b), L1-22(c) |
 | Gives the mark: read from the mark's wording | 0 of 62 | 0 | 0 | none |
-| Refuses the mark: stated | 6 of 62 | 0 | 6 | L1-8(c), L1-16(a), L1-30(b), L1-30(c), L2-15(c)(ii), L2-29(b) |
-| Refuses the mark: read from the mark's wording | 0 of 62 | 0 | 0 | none |
+| Refuses the mark: stated | 4 of 62 | 0 | 4 | L1-8(c), L1-16(a), L1-30(b), L1-30(c) |
+| Refuses the mark: read from the mark's wording | 2 of 62 | 0 | 2 | L2-15(c)(ii), L2-29(b) |
 | Scheme doesn't say | 44 of 62 | 16 | 28 | C-2, C-5(b), C-10(a), C-10(b)(i), C-12(a), C-15(a), C-16(c), C-17(b), C-17(c), C-18, C-21(b), C-23(a), C-23(b), C-25(a), C-27(b), C-28(b), L1-1(a), L1-1(c), L1-3, L1-5, L1-10(a), L1-10(b)(i), L1-12(a), L1-13(b)(ii), L1-14(b), L1-16(b), L1-19(a), L1-19(b), L1-20(b), L1-28(c)(iii), L1-31(b), L1-32(b), L2-7(c), L2-8(b)(i), L2-8(c)(ii), L2-12(a)(ii), L2-17(a), L2-17(b), L2-18(b), L2-20(c), L2-25(a)(ii), L2-27(b), L2-27(c), L2-29(a)(i) |
 
 - C-3(b) (p. Cm 3): AWRT 1.9 from T = 2.3
@@ -117,8 +117,8 @@ Could arise in 6 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark: stated | 2 of 6 | 0 | 2 | L1-14(b), L1-21(b) |
-| Gives the mark: read from the mark's wording | 0 of 6 | 0 | 0 | none |
+| Gives the mark: stated | 1 of 6 | 0 | 1 | L1-14(b) |
+| Gives the mark: read from the mark's wording | 1 of 6 | 0 | 1 | L1-21(b) |
 | Refuses the mark: stated | 0 of 6 | 0 | 0 | none |
 | Refuses the mark: read from the mark's wording | 0 of 6 | 0 | 0 | none |
 | Scheme doesn't say | 4 of 6 | 0 | 4 | L1-1(a), L1-13(b)(ii), L1-30(b), L1-32(b) |
@@ -134,8 +134,8 @@ Could arise in 36 parts.
 |---|---:|---:|---:|---|
 | Gives the mark: stated | 8 of 36 | 0 | 8 | L1-6(b)(i), L1-6(b)(ii), L2-1(b), L2-3(b), L2-10(b)(ii), L2-14(a), L2-14(b)(ii), L2-16(b)(iii) |
 | Gives the mark: read from the mark's wording | 0 of 36 | 0 | 0 | none |
-| Refuses the mark: stated | 4 of 36 | 0 | 4 | L1-13(b)(i), L1-29(b), L2-1(a), L2-3(a) |
-| Refuses the mark: read from the mark's wording | 0 of 36 | 0 | 0 | none |
+| Refuses the mark: stated | 1 of 36 | 0 | 1 | L1-29(b) |
+| Refuses the mark: read from the mark's wording | 3 of 36 | 0 | 3 | L1-13(b)(i), L2-1(a), L2-3(a) |
 | Scheme doesn't say | 24 of 36 | 1 | 23 | C-24, L1-4(b), L1-11(a), L1-15(b), L1-23(a), L1-23(b), L1-24(a), L1-24(b), L1-26(b), L1-27(b), L1-28(b), L2-3(c), L2-5(a), L2-5(b), L2-7(b), L2-16(a), L2-19(b), L2-21(b)(i), L2-21(b)(ii), L2-22(c), L2-23(c), L2-28(b)(i), L2-28(b)(ii), L2-30(b) |
 
 - L1-6(b)(i) (p. L1m 6-7): √(9ag)
@@ -191,8 +191,8 @@ Could arise in 44 parts.
 |---|---:|---:|---:|---|
 | Gives the mark: stated | 1 of 44 | 0 | 1 | L2-14(a) |
 | Gives the mark: read from the mark's wording | 0 of 44 | 0 | 0 | none |
-| Refuses the mark: stated | 32 of 44 | 6 | 26 | C-9(a), C-12(a), C-12(c), C-16(c), C-23(a), C-28(a), L1-2(a), L1-4(a), L1-6(a), L1-9(a), L1-11(a), L1-13(a), L1-13(b)(i), L1-15(a), L1-19(a), L1-21(a), L1-23(a), L1-24(a), L1-26(a), L1-27(a), L1-32(a), L2-1(a), L2-3(a), L2-5(a), L2-5(b), L2-7(a), L2-10(b)(i), L2-12(a)(i), L2-14(b)(i), L2-16(b)(i), L2-19(b), L2-19(c) |
-| Refuses the mark: read from the mark's wording | 0 of 44 | 0 | 0 | none |
+| Refuses the mark: stated | 5 of 44 | 1 | 4 | C-23(a), L1-6(a), L2-10(b)(i), L2-14(b)(i), L2-16(b)(i) |
+| Refuses the mark: read from the mark's wording | 27 of 44 | 5 | 22 | C-9(a), C-12(a), C-12(c), C-16(c), C-28(a), L1-2(a), L1-4(a), L1-9(a), L1-11(a), L1-13(a), L1-13(b)(i), L1-15(a), L1-19(a), L1-21(a), L1-23(a), L1-24(a), L1-26(a), L1-27(a), L1-32(a), L2-1(a), L2-3(a), L2-5(a), L2-5(b), L2-7(a), L2-12(a)(i), L2-19(b), L2-19(c) |
 | Scheme doesn't say | 11 of 44 | 0 | 11 | L1-4(b), L1-16(a), L1-26(b), L1-29(a), L2-21(a), L2-21(b)(ii), L2-24(a), L2-26(a), L2-28(a), L2-28(b)(ii), L2-30(b) |
 
 - C-9(a) (p. Cm 5, 21): by the wording of the method mark: it is for an energy equation
@@ -231,8 +231,8 @@ Could arise in 3 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark: stated | 3 of 3 | 0 | 3 | L2-12(b), L2-16(a), L2-16(d) |
-| Gives the mark: read from the mark's wording | 0 of 3 | 0 | 0 | none |
+| Gives the mark: stated | 2 of 3 | 0 | 2 | L2-12(b), L2-16(a) |
+| Gives the mark: read from the mark's wording | 1 of 3 | 0 | 1 | L2-16(d) |
 | Refuses the mark: stated | 0 of 3 | 0 | 0 | none |
 | Refuses the mark: read from the mark's wording | 0 of 3 | 0 | 0 | none |
 | Scheme doesn't say | 0 of 3 | 0 | 0 | none |
@@ -257,8 +257,8 @@ Could arise in 44 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark: stated | 32 of 44 | 6 | 26 | C-9(a), C-12(a), C-12(c), C-16(c), C-23(a), C-28(a), L1-2(a), L1-4(a), L1-6(a), L1-9(a), L1-11(a), L1-13(a), L1-13(b)(i), L1-15(a), L1-16(a), L1-19(a), L1-21(a), L1-23(a), L1-24(a), L1-26(a), L1-27(a), L1-32(a), L2-1(a), L2-3(a), L2-5(a), L2-5(b), L2-7(a), L2-10(b)(i), L2-12(a)(i), L2-14(b)(i), L2-16(b)(i), L2-19(b) |
-| Gives the mark: read from the mark's wording | 0 of 44 | 0 | 0 | none |
+| Gives the mark: stated | 3 of 44 | 0 | 3 | L1-2(a), L2-5(a), L2-5(b) |
+| Gives the mark: read from the mark's wording | 29 of 44 | 6 | 23 | C-9(a), C-12(a), C-12(c), C-16(c), C-23(a), C-28(a), L1-4(a), L1-6(a), L1-9(a), L1-11(a), L1-13(a), L1-13(b)(i), L1-15(a), L1-16(a), L1-19(a), L1-21(a), L1-23(a), L1-24(a), L1-26(a), L1-27(a), L1-32(a), L2-1(a), L2-3(a), L2-7(a), L2-10(b)(i), L2-12(a)(i), L2-14(b)(i), L2-16(b)(i), L2-19(b) |
 | Refuses the mark: stated | 0 of 44 | 0 | 0 | none |
 | Refuses the mark: read from the mark's wording | 0 of 44 | 0 | 0 | none |
 | Scheme doesn't say | 12 of 44 | 0 | 12 | L1-4(b), L1-26(b), L1-29(a), L2-14(a), L2-19(c), L2-21(a), L2-21(b)(ii), L2-24(a), L2-26(a), L2-28(a), L2-28(b)(ii), L2-30(b) |
@@ -302,10 +302,10 @@ Could arise in 29 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark: stated | 4 of 29 | 0 | 4 | L1-13(a), L2-10(b)(i), L2-16(b)(i), L2-19(b) |
-| Gives the mark: read from the mark's wording | 0 of 29 | 0 | 0 | none |
-| Refuses the mark: stated | 14 of 29 | 1 | 13 | C-9(a), L1-2(a), L1-4(a), L1-6(a), L1-11(a), L1-13(b)(i), L1-15(a), L1-19(a), L1-21(a), L1-23(a), L1-24(a), L1-26(a), L1-32(a), L2-5(b) |
-| Refuses the mark: read from the mark's wording | 0 of 29 | 0 | 0 | none |
+| Gives the mark: stated | 1 of 29 | 0 | 1 | L1-13(a) |
+| Gives the mark: read from the mark's wording | 3 of 29 | 0 | 3 | L2-10(b)(i), L2-16(b)(i), L2-19(b) |
+| Refuses the mark: stated | 1 of 29 | 1 | 0 | C-9(a) |
+| Refuses the mark: read from the mark's wording | 13 of 29 | 0 | 13 | L1-2(a), L1-4(a), L1-6(a), L1-11(a), L1-13(b)(i), L1-15(a), L1-19(a), L1-21(a), L1-23(a), L1-24(a), L1-26(a), L1-32(a), L2-5(b) |
 | Scheme doesn't say | 11 of 29 | 0 | 11 | L1-4(b), L1-26(b), L1-29(a), L2-1(a), L2-3(a), L2-21(a), L2-21(b)(ii), L2-26(a), L2-28(a), L2-28(b)(ii), L2-30(b) |
 
 - L1-13(a) (p. L1m 15): only by the alternative method: kinetic energy at the bottom compared with potential energy at the top earns full marks if the inequality is correctly deduced; the main method mark needs both kinetic energies
@@ -325,8 +325,8 @@ Could arise in 10 parts.
 |---|---:|---:|---:|---|
 | Gives the mark: stated | 0 of 10 | 0 | 0 | none |
 | Gives the mark: read from the mark's wording | 0 of 10 | 0 | 0 | none |
-| Refuses the mark: stated | 4 of 10 | 2 | 2 | C-5(a), C-21(a), L2-22(a), L2-23(a) |
-| Refuses the mark: read from the mark's wording | 0 of 10 | 0 | 0 | none |
+| Refuses the mark: stated | 1 of 10 | 1 | 0 | C-5(a) |
+| Refuses the mark: read from the mark's wording | 3 of 10 | 1 | 2 | C-21(a), L2-22(a), L2-23(a) |
 | Scheme doesn't say | 6 of 10 | 0 | 6 | L1-28(c)(i), L2-8(c)(i), L2-9(a), L2-11(a), L2-13(a), L2-16(b)(ii) |
 
 - C-5(a) (p. Cm 3): no other forces
@@ -345,8 +345,8 @@ Could arise in 10 parts.
 |---|---:|---:|---:|---|
 | Gives the mark: stated | 1 of 10 | 1 | 0 | C-21(a) |
 | Gives the mark: read from the mark's wording | 0 of 10 | 0 | 0 | none |
-| Refuses the mark: stated | 4 of 10 | 1 | 3 | C-5(a), L2-13(a), L2-22(a), L2-23(a) |
-| Refuses the mark: read from the mark's wording | 0 of 10 | 0 | 0 | none |
+| Refuses the mark: stated | 0 of 10 | 0 | 0 | none |
+| Refuses the mark: read from the mark's wording | 4 of 10 | 1 | 3 | C-5(a), L2-13(a), L2-22(a), L2-23(a) |
 | Scheme doesn't say | 5 of 10 | 0 | 5 | L1-28(c)(i), L2-8(c)(i), L2-9(a), L2-11(a), L2-16(b)(ii) |
 
 - C-21(a) (p. Cm 14, 23): the normal reaction may be left out; weight and friction may not
@@ -363,8 +363,8 @@ Could arise in 12 parts.
 |---|---:|---:|---:|---|
 | Gives the mark: stated | 0 of 12 | 0 | 0 | none |
 | Gives the mark: read from the mark's wording | 0 of 12 | 0 | 0 | none |
-| Refuses the mark: stated | 6 of 12 | 3 | 3 | C-5(a), C-10(b)(ii), C-21(a), L2-9(a), L2-22(a), L2-23(a) |
-| Refuses the mark: read from the mark's wording | 0 of 12 | 0 | 0 | none |
+| Refuses the mark: stated | 1 of 12 | 0 | 1 | L2-9(a) |
+| Refuses the mark: read from the mark's wording | 5 of 12 | 3 | 2 | C-5(a), C-10(b)(ii), C-21(a), L2-22(a), L2-23(a) |
 | Scheme doesn't say | 6 of 12 | 0 | 6 | L1-28(c)(i), L2-8(b)(ii), L2-8(c)(i), L2-11(a), L2-13(a), L2-16(b)(ii) |
 
 - C-5(a) (p. Cm 3, 20): the one mark asks for a correct diagram
@@ -397,8 +397,8 @@ Could arise in 7 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark: stated | 5 of 7 | 0 | 5 | L1-5, L1-10(a), L2-2(b), L2-9(b)(ii), L2-11(c) |
-| Gives the mark: read from the mark's wording | 0 of 7 | 0 | 0 | none |
+| Gives the mark: stated | 1 of 7 | 0 | 1 | L1-5 |
+| Gives the mark: read from the mark's wording | 4 of 7 | 0 | 4 | L1-10(a), L2-2(b), L2-9(b)(ii), L2-11(c) |
 | Refuses the mark: stated | 0 of 7 | 0 | 0 | none |
 | Refuses the mark: read from the mark's wording | 0 of 7 | 0 | 0 | none |
 | Scheme doesn't say | 2 of 7 | 0 | 2 | L1-3, L1-10(b)(ii) |
@@ -415,8 +415,8 @@ Could arise in 6 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark: stated | 6 of 6 | 1 | 5 | C-16(c), L1-3, L1-5, L1-10(a), L1-10(b)(ii), L1-16(a) |
-| Gives the mark: read from the mark's wording | 0 of 6 | 0 | 0 | none |
+| Gives the mark: stated | 1 of 6 | 1 | 0 | C-16(c) |
+| Gives the mark: read from the mark's wording | 5 of 6 | 0 | 5 | L1-3, L1-5, L1-10(a), L1-10(b)(ii), L1-16(a) |
 | Refuses the mark: stated | 0 of 6 | 0 | 0 | none |
 | Refuses the mark: read from the mark's wording | 0 of 6 | 0 | 0 | none |
 | Scheme doesn't say | 0 of 6 | 0 | 0 | none |
@@ -431,8 +431,8 @@ Could arise in 12 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark: stated | 12 of 12 | 3 | 9 | C-5(b), C-15(a), C-25(a), L1-3, L1-5, L1-10(a), L1-10(b)(ii), L1-26(a), L2-5(a), L2-6(a)(ii), L2-9(b)(ii), L2-15(c)(ii) |
-| Gives the mark: read from the mark's wording | 0 of 12 | 0 | 0 | none |
+| Gives the mark: stated | 3 of 12 | 1 | 2 | C-15(a), L1-10(a), L2-9(b)(ii) |
+| Gives the mark: read from the mark's wording | 9 of 12 | 2 | 7 | C-5(b), C-25(a), L1-3, L1-5, L1-10(b)(ii), L1-26(a), L2-5(a), L2-6(a)(ii), L2-15(c)(ii) |
 | Refuses the mark: stated | 0 of 12 | 0 | 0 | none |
 | Refuses the mark: read from the mark's wording | 0 of 12 | 0 | 0 | none |
 | Scheme doesn't say | 0 of 12 | 0 | 0 | none |
@@ -495,10 +495,10 @@ Could arise in 13 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark: stated | 12 of 13 | 6 | 6 | C-5(c), C-9(b), C-12(d), C-13(d), C-21(c), C-23(c), L1-26(c), L2-8(d), L2-9(c), L2-12(c), L2-14(c), L2-19(d) |
-| Gives the mark: read from the mark's wording | 0 of 13 | 0 | 0 | none |
-| Refuses the mark: stated | 1 of 13 | 0 | 1 | L2-6(b) |
-| Refuses the mark: read from the mark's wording | 0 of 13 | 0 | 0 | none |
+| Gives the mark: stated | 11 of 13 | 6 | 5 | C-5(c), C-9(b), C-12(d), C-13(d), C-21(c), C-23(c), L1-26(c), L2-8(d), L2-9(c), L2-12(c), L2-14(c) |
+| Gives the mark: read from the mark's wording | 1 of 13 | 0 | 1 | L2-19(d) |
+| Refuses the mark: stated | 0 of 13 | 0 | 0 | none |
+| Refuses the mark: read from the mark's wording | 1 of 13 | 0 | 1 | L2-6(b) |
 | Scheme doesn't say | 0 of 13 | 0 | 0 | none |
 
 - C-9(b) (p. Cm 5): first mark; the inequality earns the second
@@ -517,8 +517,8 @@ Could arise in 6 parts.
 |---|---:|---:|---:|---|
 | Gives the mark: stated | 2 of 6 | 2 | 0 | C-12(b), C-13(d) |
 | Gives the mark: read from the mark's wording | 0 of 6 | 0 | 0 | none |
-| Refuses the mark: stated | 1 of 6 | 1 | 0 | C-27(c) |
-| Refuses the mark: read from the mark's wording | 0 of 6 | 0 | 0 | none |
+| Refuses the mark: stated | 0 of 6 | 0 | 0 | none |
+| Refuses the mark: read from the mark's wording | 1 of 6 | 1 | 0 | C-27(c) |
 | Scheme doesn't say | 3 of 6 | 0 | 3 | L1-26(c), L2-8(d), L2-14(c) |
 
 - C-12(b) (p. Cm 7): either one
@@ -547,10 +547,10 @@ Could arise in 22 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark: stated | 12 of 22 | 5 | 7 | C-5(c), C-12(b), C-13(d), C-15(b), C-27(c), L1-26(c), L2-8(d), L2-9(c), L2-14(c), L2-19(d), L2-23(d), L2-25(b)(i) |
-| Gives the mark: read from the mark's wording | 0 of 22 | 0 | 0 | none |
-| Refuses the mark: stated | 10 of 22 | 5 | 5 | C-21(c), C-23(c), L2-6(b), L2-6(c), L2-12(c), L2-25(b)(ii), C-9(b), C-25(b), C-28(c), L2-10(b)(iii) |
-| Refuses the mark: read from the mark's wording | 0 of 22 | 0 | 0 | none |
+| Gives the mark: stated | 0 of 22 | 0 | 0 | none |
+| Gives the mark: read from the mark's wording | 12 of 22 | 5 | 7 | C-5(c), C-12(b), C-13(d), C-15(b), C-27(c), L1-26(c), L2-8(d), L2-9(c), L2-14(c), L2-19(d), L2-23(d), L2-25(b)(i) |
+| Refuses the mark: stated | 4 of 22 | 2 | 2 | C-21(c), L2-6(c), L2-12(c), C-25(b) |
+| Refuses the mark: read from the mark's wording | 6 of 22 | 3 | 3 | C-23(c), L2-6(b), L2-25(b)(ii), C-9(b), C-28(c), L2-10(b)(iii) |
 | Scheme doesn't say | 0 of 22 | 0 | 0 | none |
 
 - C-21(c) (p. Cm 14): one of the two marks only
@@ -572,8 +572,8 @@ Could arise in 3 parts.
 |---|---:|---:|---:|---|
 | Gives the mark: stated | 0 of 3 | 0 | 0 | none |
 | Gives the mark: read from the mark's wording | 0 of 3 | 0 | 0 | none |
-| Refuses the mark: stated | 2 of 3 | 1 | 1 | C-21(a), L1-30(a) |
-| Refuses the mark: read from the mark's wording | 0 of 3 | 0 | 0 | none |
+| Refuses the mark: stated | 1 of 3 | 0 | 1 | L1-30(a) |
+| Refuses the mark: read from the mark's wording | 1 of 3 | 1 | 0 | C-21(a) |
 | Scheme doesn't say | 1 of 3 | 0 | 1 | L1-28(c)(ii) |
 
 - L1-30(a) (p. L1m 34, 43): "at rest" or "not moving" is enough
@@ -586,8 +586,8 @@ Could arise in 25 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark: stated | 25 of 25 | 8 | 17 | C-5(b), C-8(a), C-10(b)(i), C-11, C-13(b), C-15(a), C-21(b), C-25(a), L1-3, L1-5, L1-8(a), L1-10(a), L1-10(b)(ii), L1-17, L1-22(a), L1-28(b), L2-2(a), L2-6(a)(i), L2-6(a)(ii), L2-8(b)(i), L2-9(b)(iii), L2-11(b), L2-20(a), L2-20(b), L2-27(a) |
-| Gives the mark: read from the mark's wording | 0 of 25 | 0 | 0 | none |
+| Gives the mark: stated | 12 of 25 | 7 | 5 | C-5(b), C-8(a), C-10(b)(i), C-13(b), C-15(a), C-21(b), C-25(a), L2-6(a)(i), L2-8(b)(i), L2-9(b)(iii), L2-11(b), L2-20(a) |
+| Gives the mark: read from the mark's wording | 13 of 25 | 1 | 12 | C-11, L1-3, L1-5, L1-8(a), L1-10(a), L1-10(b)(ii), L1-17, L1-22(a), L1-28(b), L2-2(a), L2-6(a)(ii), L2-20(b), L2-27(a) |
 | Refuses the mark: stated | 0 of 25 | 0 | 0 | none |
 | Refuses the mark: read from the mark's wording | 0 of 25 | 0 | 0 | none |
 | Scheme doesn't say | 0 of 25 | 0 | 0 | none |
@@ -616,8 +616,8 @@ Could arise in 38 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark: stated | 22 of 38 | 2 | 20 | C-12(c), C-23(b), L1-2(b), L1-6(b)(i), L1-9(b), L1-13(b)(i), L1-15(b), L1-19(b), L1-21(a), L1-23(b), L1-24(b), L1-27(b), L1-29(b), L2-1(b), L2-3(b), L2-3(c), L2-7(b), L2-10(b)(ii), L2-12(a)(ii), L2-14(b)(ii), L2-16(b)(iii), L2-20(c) |
-| Gives the mark: read from the mark's wording | 0 of 38 | 0 | 0 | none |
+| Gives the mark: stated | 5 of 38 | 0 | 5 | L1-2(b), L1-6(b)(i), L1-13(b)(i), L1-19(b), L2-14(b)(ii) |
+| Gives the mark: read from the mark's wording | 17 of 38 | 2 | 15 | C-12(c), C-23(b), L1-9(b), L1-15(b), L1-21(a), L1-23(b), L1-24(b), L1-27(b), L1-29(b), L2-1(b), L2-3(b), L2-3(c), L2-7(b), L2-10(b)(ii), L2-12(a)(ii), L2-16(b)(iii), L2-20(c) |
 | Refuses the mark: stated | 0 of 38 | 0 | 0 | none |
 | Refuses the mark: read from the mark's wording | 0 of 38 | 0 | 0 | none |
 | Scheme doesn't say | 16 of 38 | 3 | 13 | C-9(a), C-16(c), C-28(b), L1-4(b), L1-11(b), L1-26(a), L1-32(b), L2-5(b), L2-19(a), L2-21(b)(i), L2-21(b)(ii), L2-24(b), L2-26(a), L2-28(b)(i), L2-28(b)(ii), L2-30(a) |
@@ -654,8 +654,8 @@ Could arise in 29 parts.
 |---|---:|---:|---:|---|
 | Gives the mark: stated | 1 of 29 | 0 | 1 | L2-14(b)(ii) |
 | Gives the mark: read from the mark's wording | 0 of 29 | 0 | 0 | none |
-| Refuses the mark: stated | 17 of 29 | 2 | 15 | C-12(c), C-23(b), L1-9(b), L1-13(b)(i), L1-15(b), L1-19(b), L1-21(a), L1-23(b), L1-24(b), L1-27(b), L1-29(b), L2-1(b), L2-3(b), L2-3(c), L2-7(b), L2-10(b)(ii), L2-12(a)(ii) |
-| Refuses the mark: read from the mark's wording | 0 of 29 | 0 | 0 | none |
+| Refuses the mark: stated | 1 of 29 | 0 | 1 | L1-27(b) |
+| Refuses the mark: read from the mark's wording | 16 of 29 | 2 | 14 | C-12(c), C-23(b), L1-9(b), L1-13(b)(i), L1-15(b), L1-19(b), L1-21(a), L1-23(b), L1-24(b), L1-29(b), L2-1(b), L2-3(b), L2-3(c), L2-7(b), L2-10(b)(ii), L2-12(a)(ii) |
 | Scheme doesn't say | 11 of 29 | 0 | 11 | L1-2(b), L1-4(b), L1-6(b)(i), L1-11(b), L2-16(b)(iii), L2-20(c), L2-21(b)(i), L2-21(b)(ii), L2-26(a), L2-28(b)(i), L2-28(b)(ii) |
 
 - C-12(c) (p. Cm 7): method mark needs all three terms
@@ -685,8 +685,8 @@ Could arise in 15 parts.
 |---|---:|---:|---:|---|
 | Gives the mark: stated | 0 of 15 | 0 | 0 | none |
 | Gives the mark: read from the mark's wording | 0 of 15 | 0 | 0 | none |
-| Refuses the mark: stated | 15 of 15 | 3 | 12 | C-9(a), C-16(c), C-28(b), L1-15(b), L1-21(b), L1-26(a), L1-32(b), L2-5(b), L2-7(c), L2-10(b)(iii), L2-14(b)(iii), L2-19(a), L2-24(b), L2-26(b), L2-30(a) |
-| Refuses the mark: read from the mark's wording | 0 of 15 | 0 | 0 | none |
+| Refuses the mark: stated | 2 of 15 | 0 | 2 | L2-5(b), L2-19(a) |
+| Refuses the mark: read from the mark's wording | 13 of 15 | 3 | 10 | C-9(a), C-16(c), C-28(b), L1-15(b), L1-21(b), L1-26(a), L1-32(b), L2-7(c), L2-10(b)(iii), L2-14(b)(iii), L2-24(b), L2-26(b), L2-30(a) |
 | Scheme doesn't say | 0 of 15 | 0 | 0 | none |
 
 - C-9(a) (p. Cm 5, 21): the marks for the condition are for the equation or statement about the forces at that point; the report says this one issue dominated attempts
@@ -711,13 +711,16 @@ Could arise in 15 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark: stated | 15 of 15 | 3 | 12 | C-9(a), C-16(c), C-28(b), L1-15(b), L1-21(b), L1-26(a), L1-32(b), L2-5(b), L2-7(c), L2-10(b)(iii), L2-14(b)(iii), L2-19(a), L2-24(b), L2-26(b), L2-30(a) |
-| Gives the mark: read from the mark's wording | 0 of 15 | 0 | 0 | none |
+| Gives the mark: stated | 4 of 15 | 0 | 4 | L2-7(c), L2-10(b)(iii), L2-14(b)(iii), L2-19(a) |
+| Gives the mark: read from the mark's wording | 11 of 15 | 3 | 8 | C-9(a), C-16(c), C-28(b), L1-15(b), L1-21(b), L1-26(a), L1-32(b), L2-5(b), L2-24(b), L2-26(b), L2-30(a) |
 | Refuses the mark: stated | 0 of 15 | 0 | 0 | none |
 | Refuses the mark: read from the mark's wording | 0 of 15 | 0 | 0 | none |
 | Scheme doesn't say | 0 of 15 | 0 | 0 | none |
 
+- L2-7(c) (p. L2m 10): the method mark is printed as "N = 0 and solve"
+- L2-10(b)(iii) (p. L2m 14-15): the method mark is for solving an equation or an inequality
 - L2-14(b)(iii) (p. L2m 22): method mark for T > 0 or T = 0; with T = 0 the last mark needs full justification
+- L2-19(a) (p. L2m 28): a mark for no reaction there, stated or implied
 
 **[P10] Takes the speed at the top of a ring or wire as zero**
 
@@ -740,8 +743,8 @@ Could arise in 7 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark: stated | 7 of 7 | 0 | 7 | L1-4(b), L1-13(b)(i), L1-29(b), L2-21(b)(i), L2-21(b)(ii), L2-28(b)(i), L2-28(b)(ii) |
-| Gives the mark: read from the mark's wording | 0 of 7 | 0 | 0 | none |
+| Gives the mark: stated | 0 of 7 | 0 | 0 | none |
+| Gives the mark: read from the mark's wording | 7 of 7 | 0 | 7 | L1-4(b), L1-13(b)(i), L1-29(b), L2-21(b)(i), L2-21(b)(ii), L2-28(b)(i), L2-28(b)(ii) |
 | Refuses the mark: stated | 0 of 7 | 0 | 0 | none |
 | Refuses the mark: read from the mark's wording | 0 of 7 | 0 | 0 | none |
 | Scheme doesn't say | 0 of 7 | 0 | 0 | none |
@@ -790,8 +793,8 @@ Could arise in 65 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark: stated | 30 of 65 | 2 | 28 | C-12(c), C-24, L1-1(a), L1-1(b), L1-2(b), L1-12(a), L1-12(b), L1-13(b)(i), L1-14(b), L1-16(b), L1-18(b), L1-18(c), L1-20(b), L1-21(a), L1-22(c), L1-30(c), L1-31(a), L1-31(b), L1-32(b), L2-1(b), L2-3(b), L2-16(b)(iii), L2-21(b)(ii), L2-22(c), L2-23(c), L2-25(a)(i), L2-25(a)(ii), L2-27(b), L2-27(c), L2-29(a)(i) |
-| Gives the mark: read from the mark's wording | 0 of 65 | 0 | 0 | none |
+| Gives the mark: stated | 12 of 65 | 1 | 11 | C-24, L1-1(a), L1-1(b), L1-2(b), L1-12(a), L1-12(b), L1-13(b)(i), L1-14(b), L1-16(b), L1-20(b), L1-21(a), L1-30(c) |
+| Gives the mark: read from the mark's wording | 18 of 65 | 1 | 17 | C-12(c), L1-18(b), L1-18(c), L1-22(c), L1-31(a), L1-31(b), L1-32(b), L2-1(b), L2-3(b), L2-16(b)(iii), L2-21(b)(ii), L2-22(c), L2-23(c), L2-25(a)(i), L2-25(a)(ii), L2-27(b), L2-27(c), L2-29(a)(i) |
 | Refuses the mark: stated | 0 of 65 | 0 | 0 | none |
 | Refuses the mark: read from the mark's wording | 0 of 65 | 0 | 0 | none |
 | Scheme doesn't say | 35 of 65 | 9 | 26 | C-3(a), C-3(b), C-9(a), C-16(c), C-17(a), C-17(c), C-27(a), C-27(b), C-28(b), L1-4(b), L1-15(b), L1-19(b), L1-20(a), L1-22(b), L1-28(c)(iii), L1-30(b), L2-4(a), L2-4(b), L2-5(b), L2-7(b), L2-8(c)(ii), L2-10(b)(ii), L2-12(a)(ii), L2-13(b), L2-13(d), L2-15(a), L2-15(b), L2-22(b), L2-23(b), L2-24(b), L2-26(a), L2-28(b)(ii), L2-29(a)(ii), L2-29(b), L2-30(a) |
@@ -835,8 +838,8 @@ Could arise in 8 parts.
 |---|---:|---:|---:|---|
 | Gives the mark: stated | 0 of 8 | 0 | 0 | none |
 | Gives the mark: read from the mark's wording | 0 of 8 | 0 | 0 | none |
-| Refuses the mark: stated | 5 of 8 | 1 | 4 | C-24, L1-12(a), L1-12(b), L1-22(c), L2-13(d) |
-| Refuses the mark: read from the mark's wording | 0 of 8 | 0 | 0 | none |
+| Refuses the mark: stated | 2 of 8 | 0 | 2 | L1-12(a), L1-12(b) |
+| Refuses the mark: read from the mark's wording | 3 of 8 | 1 | 2 | C-24, L1-22(c), L2-13(d) |
 | Scheme doesn't say | 3 of 8 | 0 | 3 | L1-20(a), L1-20(b), L2-27(c) |
 
 - C-24 (p. Cm 16): method mark needs both tensions
@@ -874,8 +877,8 @@ Could arise in 6 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark: stated | 4 of 6 | 2 | 2 | C-2, C-18, L1-1(c), L1-8(c) |
-| Gives the mark: read from the mark's wording | 0 of 6 | 0 | 0 | none |
+| Gives the mark: stated | 3 of 6 | 2 | 1 | C-2, C-18, L1-8(c) |
+| Gives the mark: read from the mark's wording | 1 of 6 | 0 | 1 | L1-1(c) |
 | Refuses the mark: stated | 0 of 6 | 0 | 0 | none |
 | Refuses the mark: read from the mark's wording | 0 of 6 | 0 | 0 | none |
 | Scheme doesn't say | 2 of 6 | 0 | 2 | L2-4(c), L2-18(b) |
@@ -902,8 +905,8 @@ Could arise in 94 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark: stated | 44 of 94 | 20 | 24 | C-2, C-3(a), C-8(b), C-10(b)(i), C-12(c), C-12(d), C-13(b), C-14(b), C-15(a), C-16(c), C-17(c), C-18, C-19(b), C-19(c), C-19(d), C-23(b), C-23(c), C-24, C-27(b), C-28(b), L1-1(b), L1-1(c), L1-11(b), L1-12(b), L1-13(b)(ii), L1-23(b), L1-24(b), L1-25(d), L1-27(b), L1-28(c)(iii), L2-5(a), L2-5(b), L2-7(c), L2-8(b)(i), L2-8(c)(ii), L2-10(b)(iii), L2-11(c), L2-13(d), L2-14(b)(ii), L2-16(b)(iii), L2-16(c), L2-19(c), L2-20(b), L2-20(c) |
-| Gives the mark: read from the mark's wording | 0 of 94 | 0 | 0 | none |
+| Gives the mark: stated | 41 of 94 | 20 | 21 | C-2, C-3(a), C-8(b), C-10(b)(i), C-12(c), C-12(d), C-13(b), C-14(b), C-15(a), C-16(c), C-17(c), C-18, C-19(b), C-19(c), C-19(d), C-23(b), C-23(c), C-24, C-27(b), C-28(b), L1-1(b), L1-11(b), L1-13(b)(ii), L1-23(b), L1-24(b), L1-25(d), L1-27(b), L1-28(c)(iii), L2-5(a), L2-5(b), L2-7(c), L2-8(b)(i), L2-8(c)(ii), L2-10(b)(iii), L2-11(c), L2-13(d), L2-16(b)(iii), L2-16(c), L2-19(c), L2-20(b), L2-20(c) |
+| Gives the mark: read from the mark's wording | 3 of 94 | 0 | 3 | L1-1(c), L1-12(b), L2-14(b)(ii) |
 | Refuses the mark: stated | 4 of 94 | 0 | 4 | L1-6(b)(i), L1-10(b)(ii), L2-15(c)(ii), L2-29(b) |
 | Refuses the mark: read from the mark's wording | 0 of 94 | 0 | 0 | none |
 | Scheme doesn't say | 46 of 94 | 2 | 44 | C-13(c), C-25(a), L1-2(b), L1-4(b), L1-6(b)(ii), L1-8(b), L1-8(c), L1-9(b), L1-14(b), L1-15(b), L1-18(c), L1-19(b), L1-20(b), L1-21(b), L1-22(c), L1-25(f), L1-26(b), L1-29(b), L1-30(c), L1-31(b), L1-32(b), L2-1(b), L2-3(b), L2-7(b), L2-9(b)(iii), L2-10(b)(ii), L2-12(a)(ii), L2-12(b), L2-15(b), L2-15(c)(i), L2-16(d), L2-17(b), L2-18(b), L2-19(b), L2-21(b)(i), L2-21(b)(ii), L2-22(c), L2-23(c), L2-24(b), L2-25(a)(ii), L2-26(b), L2-27(c), L2-28(b)(i), L2-28(b)(ii), L2-29(a)(ii), L2-30(b) |
@@ -917,15 +920,18 @@ Could arise in 94 parts.
 - C-17(c) (p. Cm 12): method mark or marks
 - C-18 (p. Cm 12): method mark or marks
 - C-23(b) (p. Cm 15): method mark or marks
+- L1-1(c) (p. L1m 3): bare follow-through code
 - L1-6(b)(i) (p. L1m 6-7): an accuracy mark is correct answer only
 - L1-10(b)(ii) (p. L1m 12): an accuracy mark is correct answer only
 - L1-11(b) (p. L1m 13): only a positive tension; the final ratio is correct answer only
+- L1-12(b) (p. L1m 14): bare follow-through code
 - L1-13(b)(ii) (p. L1m 17): method mark or marks
 - L1-25(d) (p. L1m 29): method mark or marks
 - L1-27(b) (p. L1m 31): only if T > 0
 - L2-7(c) (p. L2m 10): only if 30° < α < 90°
 - L2-11(c) (p. L2m 16): method mark or marks
 - L2-13(d) (p. L2m 20): method mark or marks
+- L2-14(b)(ii) (p. L2m 22): bare follow-through code
 - L2-15(c)(ii) (p. L2m 24): an accuracy mark is correct answer only
 - L2-16(c) (p. L2m 26): method mark
 - L2-29(b) (p. L2m 42): an accuracy mark is correct answer only
@@ -936,8 +942,8 @@ Could arise in 9 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark: stated | 8 of 9 | 7 | 1 | C-2, C-8(c), C-11, C-13(c), C-15(a), C-18, C-25(a), L2-2(a) |
-| Gives the mark: read from the mark's wording | 0 of 9 | 0 | 0 | none |
+| Gives the mark: stated | 2 of 9 | 2 | 0 | C-8(c), C-13(c) |
+| Gives the mark: read from the mark's wording | 6 of 9 | 5 | 1 | C-2, C-11, C-15(a), C-18, C-25(a), L2-2(a) |
 | Refuses the mark: stated | 1 of 9 | 0 | 1 | L1-1(c) |
 | Refuses the mark: read from the mark's wording | 0 of 9 | 0 | 0 | none |
 | Scheme doesn't say | 0 of 9 | 0 | 0 | none |
@@ -974,8 +980,8 @@ Could arise in 63 parts.
 |---|---:|---:|---:|---|
 | Gives the mark: stated | 0 of 63 | 0 | 0 | none |
 | Gives the mark: read from the mark's wording | 0 of 63 | 0 | 0 | none |
-| Refuses the mark: stated | 24 of 63 | 6 | 18 | C-3(a), C-13(a), C-14(b), C-17(a), C-21(a), C-28(a), L1-7(a), L1-13(a), L1-20(a), L1-25(b), L1-30(a), L1-31(a), L1-32(a), L2-2(a), L2-2(b), L2-12(b), L2-14(b)(iii), L2-15(c)(i), L2-16(c), L2-18(a), L2-19(c), L2-22(b), L2-23(b), L2-29(a)(ii) |
-| Refuses the mark: read from the mark's wording | 0 of 63 | 0 | 0 | none |
+| Refuses the mark: stated | 17 of 63 | 5 | 12 | C-3(a), C-13(a), C-14(b), C-17(a), C-28(a), L1-7(a), L1-13(a), L1-20(a), L1-25(b), L1-30(a), L1-31(a), L2-12(b), L2-14(b)(iii), L2-15(c)(i), L2-16(c), L2-18(a), L2-19(c) |
+| Refuses the mark: read from the mark's wording | 7 of 63 | 1 | 6 | C-21(a), L1-32(a), L2-2(a), L2-2(b), L2-22(b), L2-23(b), L2-29(a)(ii) |
 | Scheme doesn't say | 39 of 63 | 6 | 33 | C-8(c), C-9(a), C-12(c), C-13(b), C-14(a), C-27(a), L1-4(a), L1-6(a), L1-15(a), L1-18(a), L1-18(b), L1-21(a), L1-22(b), L1-25(c), L1-26(a), L1-27(a), L1-28(a), L1-29(a), L2-4(a), L2-4(b), L2-4(c), L2-7(a), L2-9(b)(iii), L2-10(b)(i), L2-11(c), L2-12(a)(i), L2-13(b), L2-13(d), L2-14(b)(i), L2-15(b), L2-16(b)(i), L2-19(a), L2-21(a), L2-24(a), L2-25(a)(i), L2-26(a), L2-26(b), L2-28(a), L2-30(a) |
 
 - C-3(a) (p. Cm 2-3): must show 2.26… or the full expression
@@ -991,7 +997,7 @@ Could arise in 63 parts.
 - L1-25(b) (p. L1m 29): two values of t earn a special-case 1 of 3
 - L1-29(a) (p. L1m 33, 43): the report says many reached the printed result despite errors
 - L1-30(a) (p. L1m 34, 43): that the hanging particle is in equilibrium or at rest must be stated
-- L1-31(a) (p. L1m 36): last mark needs the result from correct working
+- L1-31(a) (p. L1m 36, 43): last mark needs the result from correct working; the report says a right answer without enough working did not justify the marks
 - L1-32(a) (p. L1m 36-37): last mark needs the result from correct working
 - L2-2(a) (p. L2m 3): last mark needs the result from correct working
 - L2-2(b) (p. L2m 3): last mark needs the result from correct working
@@ -1031,11 +1037,11 @@ Could arise in 7 parts.
 |---|---:|---:|---:|---|
 | Gives the mark: stated | 1 of 7 | 1 | 0 | C-14(b) |
 | Gives the mark: read from the mark's wording | 0 of 7 | 0 | 0 | none |
-| Refuses the mark: stated | 2 of 7 | 1 | 1 | C-14(a), L2-10(b)(iii) |
-| Refuses the mark: read from the mark's wording | 0 of 7 | 0 | 0 | none |
+| Refuses the mark: stated | 0 of 7 | 0 | 0 | none |
+| Refuses the mark: read from the mark's wording | 2 of 7 | 1 | 1 | C-14(a), L2-10(b)(iii) |
 | Scheme doesn't say | 4 of 7 | 1 | 3 | C-12(c), L1-7(a), L1-25(b), L1-25(c) |
 
-- C-14(a) (p. Cm 9): last mark: must say the vectors are perpendicular
+- C-14(a) (p. Cm 9): by the wording of the last mark: it is for showing zero and explaining that the vectors are perpendicular
 - C-14(b) (p. Cm 9): the conclusion need not be stated
 - L2-10(b)(iii) (p. L2m 14-15): last mark is for the interpretation
 

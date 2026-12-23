@@ -260,56 +260,56 @@ Difficulties that are not one of these kinds: L1-3 and L1-5 (worry that the mass
 
 The full tables, with every part, page and condition, are in [counts.md](counts.md) (53 points, from [points.csv](points.csv)). Lines below pick out what a teacher is likely to ask. "Don't say" means neither scheme nor report settles it for that part; it is not a refusal.
 
-**How a verdict is read.** Some schemes name the error. Others say what the method mark is for ("a three-term energy equation", "resolves towards the centre") and then have a separate mark for a correct equation. Work without the named content does not earn that method mark; work with it, but with an error, does. Where only bare codes are printed (M1 A1), the verdict is "don't say". The note beside each part in counts.md says "by the wording" where this reading was used.
+**Stated and read verdicts.** A verdict is **stated** when the scheme or report names the behaviour or a plainly equivalent one: a guidance note ("condone", "allow", "do not accept", "must show"), a printed alternative carrying the mark, or a report saying it earned or lost marks. It is **read** (J) when it is only inferred: from what a mark is described as being for ("three-term energy equation", "resolves towards the centre", with a separate mark for a correct equation), from bare codes, or because the scheme's own solution does it. Below, "stated" and "outright" mean the first kind; "by the mark's wording" and "by the scheme's own working" mean the second. No examiner has confirmed a reading. Where neither kind is possible the verdict is "don't say".
 
 **Methods**
-- Speed on a curve from a constant-acceleration formula: 32 of 44 refuse the method mark [P01] (5 outright, 27 because the mark is for an energy equation), 1 of 44 gives [P01] (L2-14(a), whose own (b)(i) refuses it), 11 of 44 don't say [P01]. The C-12(a) and L1-32(a) reports call it incorrect or not valid.
-- The same formula on a straight section or in free flight: 3 of 3 give [P02] (L2-12(b), L2-16(a), L2-16(d)).
-- A potential energy term at each point instead of one height change: 7 of 44 print an allowance [P03]; none refuses.
-- A wrong height change in an energy equation: 32 of 44 still give the method mark or a first mark [P04], 12 of 44 don't say [P04]. The mark for a correct equation or answer is lost; C-28(a) also needs the height correct for its last mark.
-- One of two kinetic energy terms left out: 14 of 29 refuse the method mark [P05], 4 of 29 give at least one mark [P05] (L1-13(a) by its alternative method, L2-10(b)(i), L2-16(b)(i), L2-19(b)), 11 of 29 don't say [P05].
-- Sine for cosine, or the reverse: 30 of 65 still give the method mark [P13] (2 current, 28 legacy), 35 of 65 don't say [P13].
-- Wrong sign with every term present: 22 of 38 still give a method mark [P06]; 16 of 38 don't say [P06].
-- The weight or the acceleration left out of the radial equation: 17 of 29 refuse a method mark [P07], 1 of 29 gives it [P07] (L2-14(b)(ii)), 11 of 29 don't say [P07].
-- The forces at the slack, leaving or top point not considered, for example speed taken as zero there: 15 of 15 refuse the marks for the condition [P08]. For a ring or wire, speed zero at the top is the limiting case and is credited: 2 of 2 give [P10]; going right round then needs v > 0 stated or deduced.
-- Only one string's tension in a two-string equation: 5 of 8 refuse [P14]; 3 of 8 don't say [P14].
-- Setting T or R to zero at the critical point: 15 of 15 give [P09]. Showing instead that the reaction is negative at the end of the arc: 1 of 1 gives [P53] (L2-10(b)(iii)).
-- Work for one part shown inside another: 6 of 6 give [P52] (L1-8(b), L2-8(b)(ii), L2-8(c)(i), L2-11(b), L2-11(c), L2-13(a)); the other parts were not counted, as their schemes do not raise it.
+- Speed on a curve from a constant-acceleration formula: 5 of 44 refuse it outright [P01] (C-23(a), L1-6(a), L2-10(b)(i), L2-14(b)(i), L2-16(b)(i)); another 27 of 44 refuse the method mark only by its wording, which is for an energy equation [P01]; 1 of 44 states that it earns the marks [P01] (L2-14(a), whose own (b)(i) refuses it); 11 of 44 don't say [P01]. The C-12(a) report calls the attempt incorrect and the L1-32(a) report calls the method not valid, without saying what was lost.
+- The same formula on a straight section or in free flight: 2 of 3 state it [P02] (L2-12(b), L2-16(a)); 1 of 3 gives it by the scheme's own working [P02] (L2-16(d)).
+- A potential energy term at each point instead of one height change: 7 of 44 state an allowance [P03]; 37 of 44 don't say [P03].
+- A wrong height change in an energy equation: 3 of 44 state that a mark survives [P04] (L1-2(a), L2-5(a), L2-5(b)); in another 29 of 44 the method mark or a first mark survives only by the mark's wording [P04]; 12 of 44 don't say [P04]. By the same wording the mark for a correct equation is lost; C-28(a) states that the last mark needs the height shown correctly.
+- One of two kinetic energy terms left out: 1 of 29 states that both are needed [P05] (C-9(a)); another 13 of 29 refuse the method mark by its wording [P05]. 1 of 29 prints an alternative that earns the marks [P05] (L1-13(a)); another 3 of 29 give one or two marks by their wording [P05] (L2-10(b)(i), L2-16(b)(i), L2-19(b)); 11 of 29 don't say [P05].
+- Sine for cosine, or the reverse: 12 of 65 state that the method mark is still given [P13] (C-24 and 11 legacy parts); another 18 of 65 give it by the mark's wording [P13] (C-12(c) and 17 legacy parts); 35 of 65 don't say [P13].
+- Wrong sign with every term present: 5 of 38 state that a method mark is still given [P06] (L1-2(b), L1-6(b)(i), L1-13(b)(i), L1-19(b), L2-14(b)(ii)); another 17 of 38 give one by the mark's wording [P06]; 16 of 38 don't say [P06].
+- The weight or the acceleration left out of the radial equation: 1 of 29 states that all terms are needed for the method mark [P07] (L1-27(b)); another 16 of 29 refuse a method mark by its wording [P07]; 1 of 29 states that anything will do for the force [P07] (L2-14(b)(ii), so the weight may be missing but not mv²/r); 11 of 29 don't say [P07].
+- The forces at the slack, leaving or top point not considered, for example speed taken as zero there: 2 of 15 reports say marks were lost [P08] (L2-5(b), L2-19(a)); in another 13 of 15 the marks for the condition are refused by their wording [P08]. For a ring or wire, speed zero at the top is the limiting case: 2 of 2 state that it is credited [P10]; going right round then needs v > 0 stated or deduced.
+- Only one string's tension in a two-string equation: 2 of 8 refuse it outright [P14] (L1-12(a), L1-12(b)); another 3 of 8 by the mark's wording [P14]; 3 of 8 don't say [P14].
+- Setting T or R to zero at the critical point: 4 of 15 state that it earns a mark [P09] (L2-7(c), L2-10(b)(iii), L2-14(b)(iii), L2-19(a)); another 11 of 15 give it by the scheme's own working [P09]. Showing instead that the reaction is negative at the end of the arc: 1 of 1 states it as an alternative [P53] (L2-10(b)(iii)).
+- Work for one part shown inside another: 6 of 6 state that it is credited [P52] (L1-8(b), L2-8(b)(ii), L2-8(c)(i), L2-11(b), L2-11(c), L2-13(a)); the other parts were not counted, as their schemes do not raise it.
 
 **Quoting**
-- Starting from a = v²/r, rω², mv²/r or mrω² without proof: 25 of 25 give [P16].
-- Quoting a derived result for the situation: 1 of 14 gives [P17] (L1-28(c)(iii): tan θ = ω²r/g, first three of five marks), 1 of 14 refuses [P17] (L2-19(c): k = 2.5 from memory), 12 of 14 don't say [P17] (the L2-29(a)(ii) report criticises quoting T = mlω²).
+- Starting from a = v²/r, rω², mv²/r or mrω² without proof: 12 of 25 state a mark for recalling or using the formula [P16]; the other 13 of 25 start from it in the scheme's own working [P16].
+- Quoting a derived result for the situation: 1 of 14 states that it earns marks [P17] (L1-28(c)(iii): tan θ = ω²r/g, first three of five marks), 1 of 14 states that it does not [P17] (L2-19(c): k = 2.5 from memory), 12 of 14 don't say [P17] (the L2-29(a)(ii) report criticises quoting T = mlω²).
 
 **Show that and inequalities**
-- A missing or invalid step on the way to the printed result: 24 of 63 refuse at least the last mark [P18]; 39 of 63 don't say [P18]. L1-20(a) gives no marks if g is left out. In C-13(a) T = kx with k = 200 just stated is refused; λ/l must be seen.
-- Only the printed figures: 3 of 22 refuse [P19] (C-3(a) needs 2.26… or the full expression, L2-12(b) needs 1.…, L2-18(a) needs four figures).
-- No concluding statement: 2 of 7 refuse the last mark [P20] (C-14(a), L2-10(b)(iii)), 1 of 7 says it is not needed [P20] (C-14(b)), 4 of 7 don't say [P20].
-- Working with "=" at a greatest or least value: 12 of 12 give [P21].
-- Bringing a printed inequality in only at the end, unjustified: 3 of 5 refuse the last mark [P22]; 2 of 5 don't say [P22] (the L2-2(b) report advises keeping the inequality throughout).
-- ≥ for >: 1 of 6 condones it [P23] (C-9(b)); 5 of 6 don't say [P23].
+- A missing or invalid step on the way to the printed result: 17 of 63 state that at least the last mark is refused [P18]; another 7 of 63 refuse it by the mark's wording, mostly "from correct working" [P18]; 39 of 63 don't say [P18]. L1-20(a) states no marks if g is left out. The C-13(a) report says T = kx with k = 200 just stated was not enough; λ/l had to be seen.
+- Only the printed figures: 3 of 22 state that this is refused [P19] (C-3(a) needs 2.26… or the full expression, L2-12(b) needs 1.…, L2-18(a) needs four figures); 19 of 22 don't say [P19].
+- No concluding statement: 1 of 7 states that it is not needed [P20] (C-14(b)); no scheme states that its absence loses a mark, but 2 of 7 refuse the last mark by its wording [P20] (C-14(a), L2-10(b)(iii)); 4 of 7 don't say [P20].
+- Working with "=" at a greatest or least value: 3 of 12 state that it is accepted [P21] (C-15(a), L1-10(a), L2-9(b)(ii)); the other 9 of 12 do it in the scheme's own working [P21].
+- Bringing a printed inequality in only at the end, unjustified: 3 of 5 state that the last mark is refused [P22]; 2 of 5 don't say [P22] (the L2-2(b) report advises keeping the inequality throughout).
+- ≥ for >: 1 of 6 states that it is condoned [P23] (C-9(b)); 5 of 6 don't say [P23].
 
 **Diagrams**
-- An added force: 4 of 10 refuse [P26] (C-5(a) outright; C-21(a), L2-22(a) and L2-23(a) ask for an accurate or correct diagram); 6 of 10 don't say [P26], though three of those reports name it as an error.
-- A real force left off: 4 of 10 refuse [P27] (C-5(a), L2-13(a), L2-22(a), L2-23(a)); 1 of 10 condones a missing normal reaction [P27] (C-21(a)); 5 of 10 don't say [P27].
-- A force or acceleration in the wrong direction: 6 of 12 refuse [P28] (L2-9(a), friction towards the centre; C-10(b)(ii); and C-5(a), C-21(a), L2-22(a), L2-23(a), which ask for a correct or accurate diagram); 6 of 12 don't say [P28]. Missing arrows or labels: 2 of 10 refuse [P29].
+- An added force: 1 of 10 refuses it outright [P26] (C-5(a)); another 3 of 10 by the mark's wording, which asks for an accurate or correct diagram [P26] (C-21(a), L2-22(a), L2-23(a)); 6 of 10 don't say [P26], though three of those reports name it as an error.
+- A real force left off: none states a refusal; 4 of 10 refuse it by the mark's wording [P27] (C-5(a), L2-13(a), L2-22(a), L2-23(a)); 1 of 10 states that a missing normal reaction is condoned [P27] (C-21(a)); 5 of 10 don't say [P27].
+- A force or acceleration in the wrong direction: 1 of 12 refuses it outright [P28] (L2-9(a), friction towards the centre); another 5 of 12 by the mark's wording [P28] (C-10(b)(ii), a force towards the centre; C-5(a), C-21(a), L2-22(a), L2-23(a), a correct or accurate diagram); 6 of 12 don't say [P28]. Missing arrows or labels: 2 of 10 state that they are required [P29]; 8 of 10 don't say [P29].
 
 **Modelling and explanation**
-- The object is a particle: 8 of 10 credit it [P30]; 2 of 10 don't say [P30]. Air resistance ignored or added: 12 of 13 credit it [P31]; 1 of 13 rules it out [P31] (L2-6(b), where the question says not to refer to air resistance).
-- An assumption or decision with no effect or reason: 12 of 22 give full marks [P34]; 10 of 22 do not [P34] (C-9(b), C-21(c), C-23(c), C-25(b), C-28(c), L2-6(b), L2-6(c), L2-10(b)(iii), L2-12(c), L2-25(b)(ii)). Read the question and its marks: "state one" for 1 mark needs no reason; a 2-mark part that asks to explain, give a reason or comment needs one. Exceptions: L2-12(c) is 1 mark for a comment and needs the effect; L2-23(d) says explain, but "decrease" and "¼" earn both marks.
-- Light or inextensible as an assumption about the string: 2 of 6 credit either one [P32]; 1 of 6 needs both for its one mark [P32] (C-27(c), which asks for two); 3 of 6 don't say [P32].
-- Repeating the question: 1 of 12 refuses [P33] (C-13(d)); 11 of 12 don't say [P33], with the L2-6(b) and L2-9(c) reports naming it as a weakness.
-- Not stating equilibrium when explaining a force: 2 of 3 refuse [P35] (C-21(a), L1-30(a)); 1 of 3 doesn't say [P35].
+- The object is a particle: 8 of 10 state the credit [P30]; 2 of 10 don't say [P30]. Air resistance ignored or added: 11 of 13 state the credit [P31]; another 1 of 13 is read from the report's praise [P31] (L2-19(d)); 1 of 13 is ruled out by the question, not by the scheme [P31] (L2-6(b), "without referring to air resistance").
+- An assumption or decision with no effect or reason: 4 of 22 state that full marks need more [P34] (C-21(c), C-25(b), L2-6(c), L2-12(c)); another 6 of 22 by the marks' wording [P34] (C-9(b), C-23(c), C-28(c), L2-6(b), L2-10(b)(iii), L2-25(b)(ii)). 12 of 22 give full marks, all by the mark's wording [P34]: it asks only for the statement. Read the question and its marks (J): "state one" for 1 mark needs no reason; a 2-mark part that asks to explain, give a reason or comment needs one. Exceptions: L2-12(c) is 1 mark for a comment and needs the effect; L2-23(d) says explain, but its two marks are for "decrease" and "¼".
+- Light or inextensible as an assumption about the string: 2 of 6 state that one is enough [P32]; 1 of 6 needs two assumptions for its one mark, by the mark's wording [P32] (C-27(c), which asks for two); 3 of 6 don't say [P32].
+- Repeating the question: 1 of 12 states that it is not a valid limitation [P33] (C-13(d) report); 11 of 12 don't say [P33], with the L2-6(b) and L2-9(c) reports naming it as a weakness.
+- Not stating equilibrium when explaining a force: 1 of 3 states that it is needed [P35] (L1-30(a) report); another 1 of 3 by the mark's wording [P35] (C-21(a)); 1 of 3 doesn't say [P35].
 
 **Follow-through, accuracy, units and g**
-- A wrong earlier value carried on correctly: 44 of 94 give at least one mark [P41] (20 current, 24 legacy); 4 of 94 refuse an accuracy mark as correct answer only [P41]; 46 of 94 don't say [P41].
-- Units left off: 19 of 95 condone it [P43] (17 current, 2 legacy); 76 of 95 don't say [P43]; none refuses.
-- Last figure out through rounding: 12 of 62 accept a stated value [P44]; 6 of 62 refuse full marks [P44] (L1-8(c), L1-16(a), L1-30(b), L1-30(c), L2-15(c)(ii), L2-29(b)); 44 of 62 don't say [P44].
-- g = 9.81 for 9.8: 2 of 46 print an answer for it [P46] (L1-12(a), L1-12(b)); 44 of 46 don't say [P46]. C-17 itself tells students to use 9.81.
+- A wrong earlier value carried on correctly: 41 of 94 state that at least one mark follows through ("their", "follow through", "ft from (a)") [P41]; another 3 of 94 print only a bare follow-through code [P41] (L1-1(c), L1-12(b), L2-14(b)(ii)); 4 of 94 state an accuracy mark as correct answer only [P41]; 46 of 94 don't say [P41].
+- Units left off: 19 of 95 state that it is condoned or that units are not required [P43] (17 current, 2 legacy); 76 of 95 don't say [P43]; none refuses.
+- Last figure out through rounding: 12 of 62 state another value they accept [P44]; 4 of 62 state that full marks are refused [P44] (L1-8(c), L1-16(a), L1-30(b), L1-30(c)); another 2 of 62 by "correct answer only" [P44] (L2-15(c)(ii), L2-29(b)); 44 of 62 don't say [P44].
+- g = 9.81 for 9.8: 2 of 46 state an answer they accept for it [P46] (L1-12(a), L1-12(b)); 44 of 46 don't say [P46]. C-17 itself tells students to use 9.81.
 - With g = 10 given, C-12(a) asks for 1 significant figure with no allowance; C-23(a)(b) ask for 1 but condone AWRT 1.2 and 5.6. The questions do not ask for 1 significant figure (current record §9).
-- An algebraic answer left unsimplified: 8 of 36 accept it [P49]; 4 of 36 refuse the last mark [P49] (L1-13(b)(i), L1-29(b), L2-1(a), L2-3(a)); 24 of 36 don't say [P49].
+- An algebraic answer left unsimplified: 8 of 36 state that it is accepted [P49]; 1 of 36 states that it loses the last mark [P49] (L1-29(b)); another 3 of 36 refuse the last mark by its wording, "simplified" [P49] (L1-13(b)(i), L2-1(a), L2-3(a)); 24 of 36 don't say [P49].
 - A number put in for g where the answer is asked in terms of g: the C-24 and L1-23(a) reports name it as a weakness and L1-13(b)(i) needs g in its answer, but no scheme or report states the mark lost.
-- A final angle left as an inverse sine, cosine or tangent: 1 of 14 refuses the last mark [P51] (L1-21(b)); 13 of 14 don't say [P51].
-- A decimal without π where the question asks for the answer in terms of π: 1 of 2 refuses [P50] (L2-8(a)); 1 of 2 doesn't say [P50].
+- A final angle left as an inverse sine, cosine or tangent: 1 of 14 states that the last mark is refused [P51] (L1-21(b)); 13 of 14 don't say [P51].
+- A decimal without π where the question asks for the answer in terms of π: 1 of 2 refuses it outright [P50] (L2-8(a)); 1 of 2 doesn't say [P50].
 
 ## 11. Printed defects and source conflicts
 
@@ -339,7 +339,7 @@ Full lists: current record §9, legacy record "Printed defects", books-notes def
 ## 12. Limits
 
 - Self-checked, audited by Sonnet agents (full) and Opus agents (all supplied pages, in two rounds); not independently approved. Families and shapes are my grouping (J).
-- Counted evidence: every scheme and report page was read again for the tables. Which parts a point "could arise in", and the labels in parts.csv, are my grouping (J), so the totals M can shift by a few; the parts that give or refuse are the firmer half. A method credited because it is the scheme's own route is counted as given.
+- Counted evidence: every scheme and report page was read again for the tables. Which parts a point "could arise in", and the labels in parts.csv, are my grouping (J), so the totals M can shift by a few; the stated verdicts are the firmest, then the readings (J), which no script or examiner has confirmed. A method credited only because it is the scheme's own route is counted as a reading.
 - The paper identities, years and levels of the 90 entries are unconfirmed; no frequency is claimed beyond these 90 entries, and they are a collection, not a balanced sample of papers.
 - Textbook answers have no publisher check (books-notes); the formula table states conditions from the books and from my own derivation, marked (J) where not printed.
 - The specification pages supplied cover §3.3.4 only; other clauses were read through the MC record, not independently.

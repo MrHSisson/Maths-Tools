@@ -8,7 +8,7 @@ What this topic folder holds:
 |---|---|
 | [roadmap.md](roadmap.md) | The readable layer: the ideas in the order students meet them, how to choose a method, how the topic is examined, how students go wrong, AS against A level |
 | [catalogues.md](catalogues.md) | The lookup layer: where each book starts, scope, vocabulary, formulas with conditions, vertical-circle conditions, question styles, exam chains over all 90 entries, errors, marking, defects |
-| [counts.md](counts.md) | How many exam parts give, refuse or are silent on each marking point, and counts of question forms, givens, contexts, routes and reported errors. Built by script from [parts.csv](parts.csv) and [points.csv](points.csv) |
+| [counts.md](counts.md) | How many exam parts give, refuse or are silent on each marking point, with what the scheme or report states kept apart from what is only read from a mark's wording, and counts of question forms, givens, contexts, routes and reported errors. Built by script from [parts.csv](parts.csv) and [points.csv](points.csv) |
 | [cases.md](cases.md) | The textbook evidence table: 496 rows from worked examples, exercises and assessments |
 | [books-notes.md](books-notes.md) | The textbooks: starting points, vocabulary, formulas, warnings, conflicts, printed defects |
 | [exam-record-current.md](exam-record-current.md) | C-1 to C-28 (62 part rows, 148 marks), with schemes and reports |
