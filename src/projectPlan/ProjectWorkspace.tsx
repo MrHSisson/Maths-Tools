@@ -1,7 +1,9 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { PAGE_BG } from "../shared/colors";
-import { clearPlanParam, onOpenProjectPlan, planRequestedByUrl } from "./openPlan";
+import { clearPlanParam, planRequestedByUrl } from "./openPlan";
 import PlanLogin from "./PlanLogin";
+import PlanLauncher from "./PlanLauncher";
+import { useLayoutMode } from "../shared/layoutMode";
 
 const ProjectPlanPanel = lazy(() => import("./ProjectPlanPanel"));
 const OPEN_KEY = "mt-project-plan-open";
@@ -24,6 +26,7 @@ export default function ProjectWorkspace({ enabled, children }: { enabled: boole
   const visible = enabled && open;
   const width = useSyncExternalStore(visible ? subscribeToResize : ignoreResize, viewportWidth);
   const canDock = width >= DOCK_MIN_WIDTH;
+  const { phone } = useLayoutMode();
   const expanded = visible && canDock && fullscreen;
   const docked = visible && canDock && !expanded;
   const defaultWidth = Math.min(384, Math.round(width * 0.27));
@@ -60,7 +63,7 @@ export default function ProjectWorkspace({ enabled, children }: { enabled: boole
     setOpen(next);
   }, [docked]);
 
-  // opened from a menu item, a `?plan` link (kept until Developing tools is unlocked, so the link also works from a locked device), or Alt+P
+  // opened from a `?plan` link (kept until Developing tools is unlocked, so the link also works from a locked device), or Alt+P
   const wantsPlan = useRef(planRequestedByUrl());
   const openRef = useRef(open);
   openRef.current = open;
@@ -80,18 +83,18 @@ export default function ProjectWorkspace({ enabled, children }: { enabled: boole
   useEffect(() => {
     if (!enabled) return;
     if (wantsPlan.current) { wantsPlan.current = false; clearPlanParam(); changeOpen(true); }
-    const stopListening = onOpenProjectPlan(() => changeOpen(true));
     const shortcut = (event: KeyboardEvent) => {
       if (event.altKey && !event.ctrlKey && !event.metaKey && event.code === "KeyP") { event.preventDefault(); changeOpen(!openRef.current); }
     };
     document.addEventListener("keydown", shortcut);
-    return () => { stopListening(); document.removeEventListener("keydown", shortcut); };
+    return () => document.removeEventListener("keydown", shortcut);
   }, [enabled, changeOpen]);
 
   return <>
     {login && !enabled && <PlanLogin onClose={() => setLogin(false)} onUnlocked={() => { setLogin(false); changeOpen(true); }} />}
+    {enabled && phone && !open && <PlanLauncher onOpen={() => changeOpen(true)} />}
     {enabled && <Suspense fallback={null}>
-      <ProjectPlanPanel open={open} setOpen={changeOpen} panelWidth={panelWidth} fullscreen={expanded} canDock={canDock}
+      <ProjectPlanPanel open={open} setOpen={changeOpen} panelWidth={panelWidth} fullscreen={expanded} canDock={canDock} popup={phone && !canDock}
         minWidth={minWidth} maxWidth={maxWidth}
         onResize={next => setPreferredWidth(Math.max(minWidth, Math.min(Math.round(next), maxWidth)))}
         setFullscreen={setFullscreen} />

@@ -1,0 +1,244 @@
+id,part,era,marks,family,form,command,given,asked,context,route,report_errors,scheme_page,report_page
+C-1,,current,1,F1,multiple choice,state,radius;angular speed,acceleration,particle on a horizontal circle,acceleration formula,formula misquoted,2,20
+C-2,,current,3,F1,find a value,find,radius;period,speed,fairground or gym ride,unit or period conversion;v = rω,angular speed found wrongly,2,20
+C-3,(a),current,3,F5,show or prove,show that,string length;radius;mass,tension,string at an angle,resolve vertically,,2-3,20
+C-3,(b),current,3,F5,find a value,find,string length;radius;mass,speed,string at an angle,resolve towards the centre,force not resolved;wrong component;extra force,3,20
+C-4,,current,1,F1,multiple choice,find,radius;speed,angular speed,vehicle or cyclist on a bend,v = rω,formula misquoted,3,20
+C-5,(a),current,1,F3,draw,draw,radius;mass,force diagram,turntable,force diagram,extra force;force left out,3,20
+C-5,(b),current,4,F3,find a value,find,radius;mass;friction limit,angular speed,turntable,friction as the force to the centre,unit conversion wrong,3,20
+C-5,(c),current,1,F3,state,state,,assumption or limitation,turntable,modelling comment,comment not about the context,4,20
+C-6,,current,1,F8,multiple choice,find,position vector,velocity vector,motion given by vectors,differentiate vectors,vector component wrong,4,20
+C-7,,current,1,F5,multiple choice,tick,angle;radius;angular speed;mass,equation of motion,string at an angle,resolve towards the centre,wrong component,4,20
+C-8,(a),current,2,F2,find a value,find,radius;speed,acceleration,string on a smooth table,acceleration formula,formula misquoted,4,21
+C-8,(b),current,1,F2,find a value,find,radius;speed;mass,tension,string on a smooth table,one horizontal force,extra force,4,21
+C-8,(c),current,2,F2,show or prove,show that,radius;speed,angular speed,string on a smooth table,v = rω;unit or period conversion,stopped early or gave another quantity,5,21
+C-9,(a),current,6,F11,show or prove,show that,impulse;angle;string length;mass,launch speed,string in a vertical circle,zero tension or reaction;energy,forces at the critical point not considered;speed taken as zero at the critical point,5,21
+C-9,(b),current,2,F11,explain or comment,explain;state,,inequality;assumption or limitation,string in a vertical circle,modelling comment,inequality reversed or not handled,5,21
+C-10,(a),current,1,F2,find a value,find,revolutions;radius;mass,angular speed,skater,unit or period conversion,unit conversion wrong,6,21
+C-10,(b)(i),current,2,F2,find a value,find,revolutions;radius;mass,resultant force,skater,one horizontal force,formula misquoted,6,21
+C-10,(b)(ii),current,1,F2,draw,show,,direction,skater,direction towards the centre,force direction wrong,6,21
+C-11,,current,2,F2,find a value,calculate,radius;speed;mass,resultant force,vehicle or cyclist on a bend,one horizontal force,stopped early or gave another quantity,6,21
+C-12,(a),current,3,F9,find a value,find,release from rest;angle;string length;mass,speed,string in a vertical circle,energy,wrong height change;constant-acceleration formula used,6,21-22
+C-12,(b),current,1,F9,state,state,,assumption or limitation,string in a vertical circle,modelling comment,,7,21-22
+C-12,(c),current,6,F9,show or prove,find;show that,release from rest;angle;string length;mass,tension;position of greatest tension,string in a vertical circle,energy;radial equation,energy not used;wrong height change;conclusion assumed at the start,7,21-22
+C-12,(d),current,2,F9,explain or comment,explain,measured tension,comparison with a measurement,string in a vertical circle,radial equation;modelling comment,comment without the reason or effect,7,21-22
+C-13,(a),current,1,F4,show or prove,show that,modulus or stiffness;natural length,tension,elastic string on a table,Hooke's law,too little working,7,22
+C-13,(b),current,4,F4,show or prove,show that,modulus or stiffness;natural length;speed;mass,equation,elastic string on a table,Hooke's law;one horizontal force,wrong radius;speed not squared;mass and weight confused,8,22
+C-13,(c),current,2,F4,find a value,deduce,printed equation,radius,elastic string on a table,solve a quadratic,stopped early or gave another quantity,8,22
+C-13,(d),current,1,F4,explain or comment,describe,,assumption or limitation,elastic string on a table,modelling comment,left blank;repeats the question,8,22
+C-14,(a),current,4,F8,show or prove,prove,position vector;mass,perpendicular directions,motion given by vectors,differentiate vectors;scalar product or gradients,integrated or differentiated wrongly;required step not attempted,9,22
+C-14,(b),current,3,F8,show or prove,prove,position vector;mass,resultant force,motion given by vectors,differentiate vectors;constant magnitude,too little working,9,22
+C-15,(a),current,4,F3,find a value,work out,radius;mass;friction limit,speed,vehicle or cyclist on a bend,friction as the force to the centre;unit or period conversion,,10,
+C-15,(b),current,1,F3,explain or comment,describe,,assumption or limitation,vehicle or cyclist on a bend,modelling comment,,10,
+C-16,(a),current,2,F11,state,state,diagram to criticise,criticism,string wrapping on a peg or bar,energy,,10,
+C-16,(b),current,1,F11,draw,sketch,diagram to criticise,improved sketch,string wrapping on a peg or bar,energy,,10,
+C-16,(c),current,6,F11,find a value,find,release from rest;angle;string length,angle,string wrapping on a peg or bar,zero tension or reaction;energy,,11,
+C-17,(a),current,5,F5,show or prove,show that,modulus or stiffness;natural length;radius;mass,equation,elastic string at an angle,Hooke's law;resolve vertically,,11,
+C-17,(b),current,1,F5,find a value,find,printed equation,angle,elastic string at an angle,calculator solve,,11,
+C-17,(c),current,4,F5,find a value,find,radius;mass,speed,elastic string at an angle,resolve towards the centre,,12,
+C-18,,current,3,F1,find a value,find,period;radius,speed,moon's orbit,unit or period conversion;v = rω,,12,
+C-19,(a),current,2,F8,find a value,calculate,period,angular speed,motion given by vectors,unit or period conversion,,13,
+C-19,(b),current,2,F8,find an expression,write down,radius;centre and start described,position vector,motion given by vectors,build a position vector,,13,
+C-19,(c),current,3,F8,find an expression,find,,acceleration vector,motion given by vectors,differentiate vectors,,13,
+C-19,(d),current,1,F8,state,state,,acceleration,motion given by vectors,constant magnitude,,13,
+C-19,(e),current,1,F8,state,state,,time,motion given by vectors,direction towards the centre,,13,
+C-20,,current,1,F1,multiple choice,find,revolutions,angular speed,turntable,unit or period conversion,unit conversion wrong,13,22
+C-21,(a),current,2,F3,explain or comment,explain,mass;normal reaction,friction;force diagram,rider on a cylinder wall,resolve vertically;force diagram,friction and weight relation not understood;force diagram missing or wrong,14,23
+C-21,(b),current,3,F3,find a value,find,radius;mass;normal reaction,angular speed,rider on a cylinder wall,one horizontal force,wrong value substituted;algebra or arithmetic,14,23
+C-21,(c),current,2,F3,explain or comment,state;explain,,assumption or limitation,rider on a cylinder wall,modelling comment,comment without the reason or effect,14,23
+C-22,,current,1,F1,multiple choice,find,revolutions,angular speed,no setting,unit or period conversion,unit conversion wrong,15,23
+C-23,(a),current,3,F9,find a value,calculate,release from rest;angle;string length;mass,speed,string in a vertical circle,energy,wrong height change,15,23
+C-23,(b),current,3,F9,find a value,find,release from rest;angle;string length;mass,tension,string in a vertical circle,radial equation,acceleration left out,15,23
+C-23,(c),current,2,F9,explain or comment,state,,comparison with reality,string in a vertical circle,modelling comment,energy loss not recognised,15,23
+C-24,,current,9,F6,find an expression,find,string length;angular speed;mass;natural length,modulus,two strings,resolve vertically;resolve towards the centre;Hooke's law,geometry of the string misread;energy used where it is not needed;algebra or arithmetic;numerical g used,16,23
+C-25,(a),current,4,F3,find a value,calculate;explain,radius;mass;friction limit,speed,vehicle or cyclist on a bend,friction as the force to the centre;unit or period conversion,wrong value substituted;unit conversion wrong,17,24
+C-25,(b),current,2,F3,explain or comment,comment,friction limit,criticism,vehicle or cyclist on a bend,modelling comment,,17,24
+C-26,,current,1,F2,multiple choice,find,radius;speed;mass,resultant force,fairground or gym ride,one horizontal force,,17,
+C-27,(a),current,2,F5,show or prove,show that,angle;string length;mass,tension,string at an angle,resolve vertically,,18,
+C-27,(b),current,3,F5,find a value,find,angle;string length;mass,angular speed,string at an angle,resolve towards the centre,,18,
+C-27,(c),current,1,F5,state,state,,assumption or limitation,string at an angle,modelling comment,,18,
+C-28,(a),current,3,F11,show or prove,show that,release from rest;radius,speed,outside of a smooth surface,energy,,19,
+C-28,(b),current,2,F11,find a value,find,printed equation,angle,outside of a smooth surface,zero tension or reaction,,19,
+C-28,(c),current,2,F11,explain or comment,explain,,effect of air resistance,outside of a smooth surface,modelling comment,,19,
+C-28,(d),current,1,F11,explain or comment,explain,coefficient of friction,friction,outside of a smooth surface,modelling comment,,19,
+L1-1,(a),legacy,3,F5,find a value,find,tension;radius;mass,angle,string at an angle,resolve vertically,wrong component,2,38
+L1-1,(b),legacy,3,F5,find a value,find,tension;radius;mass,speed,string at an angle,resolve towards the centre,wrong component,2,38
+L1-1,(c),legacy,2,F5,find a value,find,radius,period,string at an angle,unit or period conversion,stopped early or gave another quantity,3,38
+L1-2,(a),legacy,4,F9,find a value,find,speed;angle;string length;mass,speed,string in a vertical circle,energy,wrong height change;energy terms missing or mixed,3,38
+L1-2,(b),legacy,3,F9,find a value,find,speed;angle;string length;mass,tension,string in a vertical circle,radial equation,wrong component,4,38
+L1-3,,legacy,4,F3,find a value,find,coefficient of friction;speed,radius,object in a turning vehicle,limiting friction,worried that the mass was not given,4,38
+L1-4,(a),legacy,4,F9,show or prove,show that,speed ratio;radius,speed,bead on a ring or wire,energy,speed not squared,4-5,38
+L1-4,(b),legacy,5,F9,find an expression,find,speed ratio;angle,reaction,bead on a ring or wire,energy;radial equation,energy not used;wrong height change;wrong component,5,38
+L1-5,,legacy,6,F3,find a value,find,coefficient of friction;radius,speed,object in a turning vehicle,limiting friction,worried that the mass was not given;extra force;friction left in terms of R,6,38
+L1-6,(a),legacy,2,F9,show or prove,show that,speed;string length,speed relation,string in a vertical circle,energy,constant-acceleration formula used,6,39
+L1-6,(b)(i),legacy,7,F9,find an expression,find,tension ratio;string length,launch speed,string in a vertical circle,energy;radial equation,acceleration left out;ratio misused;points not identified,6-7,39
+L1-6,(b)(ii),legacy,2,F9,find a value,find,,speed ratio,string in a vertical circle,energy,ratio misused,7,39
+L1-7,(a),legacy,2,F8,show or prove,prove,position vector,circle,motion given by vectors,constant magnitude,shown only at particular times,8,39
+L1-7,(b),legacy,2,F8,find an expression,find,position vector,velocity vector,motion given by vectors,differentiate vectors,i and j left out,8,39
+L1-7,(c),legacy,2,F8,find an expression,find,position vector,acceleration vector,motion given by vectors,differentiate vectors,i and j left out,8,39
+L1-7,(d),legacy,2,F8,find a value,find,,constant in a = kr,motion given by vectors,compare vectors,vectors divided,8,39
+L1-7,(e),legacy,1,F8,state,state,,direction,motion given by vectors,direction towards the centre,i and j read as compass directions,8,39
+L1-8,(a),legacy,4,F2,find a value,find,mass;radius,angular speed,string through a hole with a hanging particle,one horizontal force,mass and weight confused,8-9,39
+L1-8,(b),legacy,2,F2,find a value,find,radius,speed,string through a hole with a hanging particle,v = rω,required step not attempted,9,39
+L1-8,(c),legacy,2,F2,find a value,find,radius,period,string through a hole with a hanging particle,unit or period conversion,,9,39
+L1-9,(a),legacy,4,F9,find a value,find,release from rest;angle;string length;mass,speed,string in a vertical circle,energy,wrong height change;rounding or accuracy,10,39
+L1-9,(b),legacy,3,F9,find a value,calculate,string length;mass,tension,string in a vertical circle,radial equation,,10,39
+L1-10,(a),legacy,4,F3,find a value,find,coefficient of friction;radius,angular speed,turntable,limiting friction,friction left in terms of R,11,39
+L1-10,(b)(i),legacy,2,F3,find a value,find,revolutions,angular speed,turntable,unit or period conversion,,11,39
+L1-10,(b)(ii),legacy,4,F3,find a value,find,angular speed;radius,coefficient of friction,turntable,limiting friction,,12,39
+L1-11,(a),legacy,4,F9,find an expression,find,speed ratio;string length,speed,string in a vertical circle,energy,algebra or arithmetic,12,39
+L1-11,(b),legacy,5,F9,find a value,find,speed ratio;string length,tension ratio,string in a vertical circle,radial equation,sign wrong;wrong value substituted,13,39
+L1-12,(a),legacy,4,F6,find a value,find,angle;tension;mass,tension,two strings,resolve vertically,only one string used,13,40
+L1-12,(b),legacy,4,F6,find a value,find,angle;tension;mass;speed,radius,two strings,resolve towards the centre,,14,40
+L1-13,(a),legacy,3,F10,show or prove,show that,speed;radius;mass,condition for a complete circle,bead on a ring or wire,energy;speed at the top,inequality reversed or not handled,15,40
+L1-13,(b)(i),legacy,5,F10,find an expression,find,launch speed;mass,reaction,bead on a ring or wire,energy;radial equation,wrong height change;wrong component,16,40
+L1-13,(b)(ii),legacy,2,F10,find a value,find,,angle,bead on a ring or wire,zero tension or reaction,stopped early or gave another quantity,17,40
+L1-14,(a),legacy,1,F5,find an expression,find,string length,radius,string at an angle,geometry,,17,40
+L1-14,(b),legacy,6,F5,find a value,find,string length;angular speed;mass,angle,string at an angle,resolve vertically;resolve towards the centre,force not resolved,17,40
+L1-15,(a),legacy,5,F11,show or prove,show that,launch speed;radius,speed,outside of a smooth surface,energy,wrong height change,18,40
+L1-15,(b),legacy,5,F11,find an expression,find,launch speed;radius,angle,outside of a smooth surface,zero tension or reaction,wrong component,18,40
+L1-16,(a),legacy,4,F9,find a value,find,angle;string length,launch speed,string in a vertical circle,energy,rounding or accuracy,19,40
+L1-16,(b),legacy,3,F9,find a value,find,tension;angle,mass,string in a vertical circle,radial equation,resolved vertically instead of radially,19,40
+L1-17,,legacy,8,F4,find a value,find,modulus or stiffness;natural length;speed;mass,radius,elastic string on a table,Hooke's law;one horizontal force;solve a quadratic,energy used where it is not needed;wrong radius,20-21,40
+L1-18,(a),legacy,2,F5,show or prove,show that,revolutions,angular speed,string at an angle,unit or period conversion,,21,41
+L1-18,(b),legacy,3,F5,show or prove,show that,angle;mass,tension,string at an angle,resolve vertically,,21,41
+L1-18,(c),legacy,4,F5,find a value,find,angle;mass;angular speed,radius,string at an angle,resolve towards the centre,mass left out;v and ω confused;rounding or accuracy,22,41
+L1-19,(a),legacy,3,F9,find a value,find,speed;height;radius;mass,speed,inside of a smooth surface,energy,sign wrong;rounding or accuracy,22,41
+L1-19,(b),legacy,4,F9,find a value,find,speed;height;radius;mass,reaction,inside of a smooth surface,radial equation,force left out;force diagram missing or wrong,23,41
+L1-20,(a),legacy,4,F6,show or prove,show that,angle;mass,tension,two strings,resolve vertically,only one string used,23,41
+L1-20,(b),legacy,4,F6,find a value,find,angle;mass;height,speed,two strings,resolve towards the centre,only one string used,24,41
+L1-21,(a),legacy,6,F11,show or prove,show that,launch speed;radius;mass,reaction,inside of a smooth surface,energy;radial equation,wrong height change;wrong component;printed answer forced,25,41
+L1-21,(b),legacy,4,F11,find a value,find,launch speed,angle,inside of a smooth surface,zero tension or reaction,algebra or arithmetic,25,41
+L1-22,(a),legacy,2,F6,find a value,calculate,speed;radius,acceleration,two strings,acceleration formula,,26,41
+L1-22,(b),legacy,4,F6,show or prove,show that,string length;mass,tension,two strings,resolve vertically,,26,41
+L1-22,(c),legacy,3,F6,find a value,find,speed;mass,tension,two strings,resolve towards the centre,only one string used;force diagram missing or wrong,26,41
+L1-23,(a),legacy,4,F9,find an expression,find,speed;string length,speed,string in a vertical circle,energy,algebra or arithmetic,27,42
+L1-23,(b),legacy,4,F9,find an expression,find,mass,tension,string in a vertical circle,radial equation,sign wrong;force diagram missing or wrong,27,42
+L1-24,(a),legacy,4,F9,find an expression,find,speed;string length,speed,string in a vertical circle,energy,,28,42
+L1-24,(b),legacy,3,F9,find an expression,find,mass,tension,string in a vertical circle,radial equation,sign wrong,28,42
+L1-25,(a),legacy,2,F8,find an expression,find,position vector,velocity vector,motion given by vectors,differentiate vectors,integrated or differentiated wrongly,28,42
+L1-25,(b),legacy,3,F8,show or prove,show that,position vector,speed,motion given by vectors,constant magnitude,algebra or arithmetic,29,42
+L1-25,(c),legacy,2,F8,show or prove,prove,position vector,circle,motion given by vectors,constant magnitude,too little working,29,42
+L1-25,(d),legacy,2,F8,find a value,find,,angular speed,motion given by vectors,v = rω,formula misquoted;vectors divided,29,42
+L1-25,(e),legacy,2,F8,find an expression,find,,acceleration vector,motion given by vectors,differentiate vectors,,29,42
+L1-25,(f),legacy,1,F8,state,state,,acceleration,motion given by vectors,constant magnitude,,30,42
+L1-26,(a),legacy,5,F10,show or prove,show that,string length,condition for a complete circle,string in a vertical circle,zero tension or reaction;energy,speed taken as zero at the critical point;forces at the critical point not considered;printed answer forced,30,42
+L1-26,(b),legacy,3,F10,find an expression,find,launch speed;mass,tension,string in a vertical circle,energy;radial equation,required step not attempted,30,42
+L1-26,(c),legacy,1,F10,state,state,,assumption or limitation,string in a vertical circle,modelling comment,,31,42
+L1-27,(a),legacy,3,F9,show or prove,show that,release from rest;string length,speed,string in a vertical circle,energy,,31,42
+L1-27,(b),legacy,3,F9,find an expression,find,string length;mass,tension,string in a vertical circle,radial equation,acceleration left out;force left out;sign wrong,31,42
+L1-28,(a),legacy,2,F5,show or prove,show that,revolutions,angular speed,string at an angle,unit or period conversion,,31,43
+L1-28,(b),legacy,2,F5,find a value,find,radius,acceleration,string at an angle,acceleration formula,formula misquoted;v and ω confused;algebra or arithmetic,31,43
+L1-28,(c)(i),legacy,1,F5,draw,draw,,force diagram,string at an angle,force diagram,,32,43
+L1-28,(c)(ii),legacy,1,F5,explain or comment,explain,,vertical balance,string at an angle,resolve vertically,,32,43
+L1-28,(c)(iii),legacy,5,F5,find a value,find,radius,angle,string at an angle,resolve vertically;resolve towards the centre,,32,43
+L1-29,(a),legacy,5,F9,show or prove,show that,speed ratio;radius,speed,bead on a ring or wire,energy,energy not used;speed not squared;printed answer forced,33,43
+L1-29,(b),legacy,4,F9,find an expression,find,mass,reaction,bead on a ring or wire,radial equation,sign wrong,34,43
+L1-30,(a),legacy,2,F5,explain or comment,explain,mass,tension,ring with a hanging particle,equilibrium of the hanging particle,equilibrium not stated,34,43
+L1-30,(b),legacy,3,F5,find a value,find,mass,angle,ring with a hanging particle,resolve vertically,extra force,35,43
+L1-30,(c),legacy,4,F5,find a value,find,mass;speed,radius,ring with a hanging particle,resolve towards the centre,extra force,35,43
+L1-31,(a),legacy,3,F5,show or prove,show that,angle;mass,tension,string at an angle,resolve vertically,too little working;printed answer forced,36,43
+L1-31,(b),legacy,4,F5,find a value,find,angle;mass;radius,speed,string at an angle,resolve towards the centre,,36,43
+L1-32,(a),legacy,4,F11,show or prove,show that,launch speed;radius,speed,outside of a smooth surface,energy,constant-acceleration formula used;printed answer forced,36-37,43
+L1-32,(b),legacy,5,F11,find a value,find,launch speed;radius,angle,outside of a smooth surface,zero tension or reaction,force not resolved;wrong component,37,43
+L2-1,(a),legacy,4,F9,find an expression,find,launch speed;angle;string length,speed,string in a vertical circle,energy,energy terms missing or mixed;algebra or arithmetic,2,45
+L2-1,(b),legacy,5,F9,find an expression,find,launch speed;angle;string length;mass,tension,string in a vertical circle,radial equation,force left out;wrong component;algebra or arithmetic,2,45
+L2-2,(a),legacy,4,F3,show or prove,show that,speed;radius;mass,friction,vehicle or cyclist on a bend,friction as the force to the centre,,3,45
+L2-2,(b),legacy,3,F3,show or prove,show that,mass,coefficient of friction,vehicle or cyclist on a bend,limiting friction,inequality reversed or not handled,3,45
+L2-3,(a),legacy,4,F9,find an expression,find,launch speed;angle;string length,speed,string in a vertical circle,energy,energy terms missing or mixed;algebra or arithmetic,4,45
+L2-3,(b),legacy,5,F9,find an expression,find,launch speed;angle;string length;mass,tension,string in a vertical circle,radial equation,force left out;wrong component;algebra or arithmetic,4,45
+L2-3,(c),legacy,2,F9,find an expression,find,launch speed;string length;mass,tension,string in a vertical circle,radial equation,wrong value substituted,5,45
+L2-4,(a),legacy,3,F5,show or prove,show that,angle;mass,tension,string at an angle,resolve vertically,,5,
+L2-4,(b),legacy,5,F5,show or prove,show that,angle;height;mass,angular speed,string at an angle,resolve towards the centre,,5,
+L2-4,(c),legacy,1,F5,show or prove,show that,angular speed,period,string at an angle,unit or period conversion,,6,
+L2-5,(a),legacy,3,F10,find an expression,find,radius,launch speed,bead on a ring or wire,energy;speed at the top,,6,45
+L2-5,(b),legacy,8,F10,find an expression,find,launch speed;radius,height,bead on a ring or wire,zero tension or reaction;energy,equations not linked,6-7,45
+L2-6,(a)(i),legacy,2,F3,find a value,calculate,speed;radius,acceleration,vehicle or cyclist on a bend,acceleration formula,,7,46
+L2-6,(a)(ii),legacy,3,F3,find a value,find,radius;mass;friction limit,speed,vehicle or cyclist on a bend,friction as the force to the centre,extra force,8,46
+L2-6,(b),legacy,2,F3,explain or comment,state;explain,,assumption or limitation,vehicle or cyclist on a bend,modelling comment,repeats the question,8,46
+L2-6,(c),legacy,2,F3,explain or comment,state;give a reason,,radius,vehicle or cyclist on a bend,friction as the force to the centre,friction thought to change with the radius,8,46
+L2-7,(a),legacy,4,F11,show or prove,show that,release from rest;angle;radius,speed,outside of a smooth surface,energy,wrong height change,9,46
+L2-7,(b),legacy,5,F11,find an expression,find,radius;mass,reaction,outside of a smooth surface,radial equation,wrong component;sign wrong;force direction wrong,9,46
+L2-7,(c),legacy,2,F11,find a value,find,,angle,outside of a smooth surface,zero tension or reaction,earlier result wrong,10,46
+L2-8,(a),legacy,2,F5,find a value,find,period,angular speed,string at an angle,unit or period conversion,angular speed found wrongly,10,46
+L2-8,(b)(i),legacy,2,F5,find a value,determine,radius,acceleration,string at an angle,acceleration formula,wrong value substituted,10,46
+L2-8,(b)(ii),legacy,1,F5,draw,show,,direction,string at an angle,direction towards the centre,,11,46
+L2-8,(c)(i),legacy,1,F5,draw,draw,,force diagram,string at an angle,force diagram,,11,46
+L2-8,(c)(ii),legacy,6,F5,find a value,find,radius;mass,angle,string at an angle,resolve vertically;resolve towards the centre,wrong angle measured,11,46
+L2-8,(d),legacy,1,F5,state,state,,assumption or limitation,string at an angle,modelling comment,,12,46
+L2-9,(a),legacy,1,F3,draw,draw,mass,force diagram,rider on a cylinder wall,force diagram,force direction wrong;extra force,12,46
+L2-9,(b)(i),legacy,1,F3,state,state,mass,friction,rider on a cylinder wall,resolve vertically,,12,46
+L2-9,(b)(ii),legacy,2,F3,find a value,find,normal reaction,coefficient of friction,rider on a cylinder wall,limiting friction,,12,46
+L2-9,(b)(iii),legacy,3,F3,show or prove,show that,normal reaction;radius;mass,angular speed,rider on a cylinder wall,one horizontal force,,12,46
+L2-9,(c),legacy,1,F3,state,state,,assumption or limitation,rider on a cylinder wall,modelling comment,repeats the question,13,46
+L2-10,(a),legacy,3,F11,find a value,calculate,radius;angle;mass,potential energy,outside of a smooth surface,energy,,13,46
+L2-10,(b)(i),legacy,4,F11,show or prove,show that,speed;radius;mass,speed,outside of a smooth surface,energy,energy terms missing or mixed;constant-acceleration formula used,13,46
+L2-10,(b)(ii),legacy,4,F11,find an expression,find,radius;mass,reaction,outside of a smooth surface,radial equation,sign wrong;acceleration left out,14,46
+L2-10,(b)(iii),legacy,3,F11,decide and justify,determine,angle,whether contact is kept,outside of a smooth surface,zero tension or reaction,,14-15,46
+L2-11,(a),legacy,1,F3,draw,draw,mass,force diagram,turntable,force diagram,extra force;force left out,15,47
+L2-11,(b),legacy,2,F3,find an expression,find,radius;mass,friction,turntable,friction as the force to the centre,,15,47
+L2-11,(c),legacy,4,F3,show or prove,show that,coefficient of friction;mass,angular speed,turntable,limiting friction,,16,47
+L2-12,(a)(i),legacy,4,F9,show or prove,show that,release from rest;angle;string length;mass,speed,string in a vertical circle,energy,wrong height change,16,47
+L2-12,(a)(ii),legacy,5,F9,find a value,find,angle;string length;mass,tension,string in a vertical circle,radial equation,wrong component;force direction wrong;wrong value substituted,17,47
+L2-12,(b),legacy,4,F9,show or prove,show that,angle,height,string in a vertical circle,projectile after release,,18,47
+L2-12,(c),legacy,1,F9,explain or comment,comment,,assumption or limitation,string in a vertical circle,modelling comment,comment without the reason or effect,18,47
+L2-13,(a),legacy,1,F6,draw,draw,,force diagram,two strings,force diagram,force left out;extra force;two tensions shown as equal,19,47
+L2-13,(b),legacy,3,F6,show or prove,show that,string length;mass,tension,two strings,resolve vertically,printed answer forced,19,47
+L2-13,(c),legacy,1,F6,state,write down,modulus or stiffness;natural length,tension,two strings,Hooke's law,,19,47
+L2-13,(d),legacy,5,F6,show or prove,show that,radius;angular speed;mass,stiffness,two strings,resolve towards the centre,force direction wrong,20,47
+L2-13,(e),legacy,2,F6,find a value,find,modulus or stiffness;natural length,elastic energy,two strings,elastic energy,,20,47
+L2-14,(a),legacy,2,F10,find an expression,find,release from rest;string length,speed,string wrapping on a peg or bar,energy,,21,47
+L2-14,(b)(i),legacy,4,F10,show or prove,show that,string length,speed,string wrapping on a peg or bar,energy,constant-acceleration formula used,21,47
+L2-14,(b)(ii),legacy,4,F10,find an expression,find,string length;mass,tension,string wrapping on a peg or bar,radial equation,,22,47
+L2-14,(b)(iii),legacy,2,F10,show or prove,show that,,condition for a complete circle,string wrapping on a peg or bar,zero tension or reaction,,22,47
+L2-14,(c),legacy,1,F10,state,state,,assumption or limitation,string wrapping on a peg or bar,modelling comment,,22,47
+L2-15,(a),legacy,4,F5,find an expression,find,string length;angular speed;mass,tension,string at an angle,resolve towards the centre,theory not known,23,47
+L2-15,(b),legacy,3,F5,show or prove,show that,string length;angular speed,angle,string at an angle,resolve vertically,printed answer forced,23,47
+L2-15,(c)(i),legacy,2,F5,show or prove,show that,breaking tension;string length;mass,angular speed,string at an angle,tension limit,,23,47
+L2-15,(c)(ii),legacy,2,F5,find a value,find,breaking tension;string length;mass,angle,string at an angle,tension limit,wrong value substituted,24,47
+L2-16,(a),legacy,2,F9,find an expression,find,release from rest;height,speed,inside of a smooth surface,energy,,24,47-48
+L2-16,(b)(i),legacy,4,F9,show or prove,show that,radius,speed,inside of a smooth surface,energy,constant-acceleration formula used,25,47-48
+L2-16,(b)(ii),legacy,1,F9,draw,draw,,force diagram,inside of a smooth surface,force diagram,,26,47-48
+L2-16,(b)(iii),legacy,4,F9,find an expression,find,radius;mass,reaction,inside of a smooth surface,radial equation,,26,47-48
+L2-16,(c),legacy,2,F9,show or prove,show that,,change in reaction,inside of a smooth surface,radial equation;resolve vertically,,26,47-48
+L2-16,(d),legacy,3,F9,find a value,find,distance,deceleration,inside of a smooth surface,straight-line motion,,27,47-48
+L2-17,(a),legacy,2,F1,find a value,express,revolutions,angular speed,rotating drum or tube,unit or period conversion,,27,48
+L2-17,(b),legacy,2,F1,find a value,calculate,angular speed;time,angular acceleration,rotating drum or tube,constant angular acceleration,,27,48
+L2-18,(a),legacy,3,F1,show or prove,show that,period,angular speed,moon's orbit,unit or period conversion,rounding or accuracy,28,48
+L2-18,(b),legacy,2,F1,find a value,find,radius,speed,moon's orbit,v = rω,,28,48
+L2-19,(a),legacy,3,F10,show or prove,show that,contact just kept,speed,inside of a smooth surface,zero tension or reaction,forces at the critical point not considered,28,48
+L2-19,(b),legacy,4,F10,find an expression,find,radius,speed,inside of a smooth surface,energy,energy terms missing or mixed,29,48
+L2-19,(c),legacy,3,F10,show or prove,show that,release from rest,height,inside of a smooth surface,energy,energy terms missing or mixed;result quoted from memory,29,48
+L2-19,(d),legacy,1,F10,state,suggest,,assumption or limitation,inside of a smooth surface,modelling comment,request not understood,29,48
+L2-20,(a),legacy,2,F9,find a value,calculate,angular speed;radius,acceleration,rotating drum or tube,acceleration formula,mass included in an acceleration,30,48
+L2-20,(b),legacy,2,F9,find a value,find,mass,reaction,rotating drum or tube,one horizontal force,only the weight considered,30,48
+L2-20,(c),legacy,3,F9,find a value,find,mass,reaction,rotating drum or tube,radial equation,sign wrong,30,48
+L2-21,(a),legacy,4,F9,show or prove,show that,speed ratio;radius,speed,bead on a ring or wire,energy,points not identified,31,48
+L2-21,(b)(i),legacy,3,F9,find an expression,find,mass,reaction,bead on a ring or wire,radial equation,wrong value substituted;sign wrong,31,48
+L2-21,(b)(ii),legacy,5,F9,find an expression,find,height;mass,reaction,bead on a ring or wire,energy;radial equation,wrong value substituted;sign wrong,32-33,48
+L2-22,(a),legacy,1,F7,draw,draw,angle,force diagram,inside of a smooth cone,force diagram,extra force,33,49
+L2-22,(b),legacy,2,F7,show or prove,show that,angle;mass,reaction,inside of a smooth cone,resolve vertically,weight resolved instead of the unknown force;printed answer forced,33,49
+L2-22,(c),legacy,4,F7,find an expression,find,speed,radius,inside of a smooth cone,resolve towards the centre,answer left unevaluated,34,49
+L2-23,(a),legacy,1,F7,draw,draw,angle,force diagram,inside of a smooth cone,force diagram,extra force,34,49
+L2-23,(b),legacy,2,F7,show or prove,show that,angle;mass,reaction,inside of a smooth cone,resolve vertically,weight resolved instead of the unknown force;printed answer forced,34,49
+L2-23,(c),legacy,4,F7,find an expression,find,speed,radius,inside of a smooth cone,resolve towards the centre,answer left unevaluated,35,49
+L2-23,(d),legacy,2,F7,explain or comment,explain,,effect on the radius,inside of a smooth cone,proportional reasoning,,35,49
+L2-24,(a),legacy,3,F11,show or prove,show that,release from rest;radius,speed,outside of a smooth surface,energy,printed answer forced,35,49
+L2-24,(b),legacy,4,F11,find a value,find,radius,angle,outside of a smooth surface,zero tension or reaction,force diagram missing or wrong,36,49
+L2-25,(a)(i),legacy,3,F7,show or prove,show that,angle;mass,reaction,inside of a smooth cone,resolve vertically,too little working,36,49
+L2-25,(a)(ii),legacy,4,F7,find a value,find,angle;mass;radius,speed,inside of a smooth cone,resolve towards the centre,force not resolved,36,49
+L2-25,(b)(i),legacy,1,F7,state,what happens,,effect on the reaction,inside of a smooth cone,proportional reasoning,,37,49
+L2-25,(b)(ii),legacy,2,F7,explain or comment,what happens;explain,,effect on the speed,inside of a smooth cone,proportional reasoning,,37,49
+L2-26,(a),legacy,6,F10,show or prove,show that,launch speed;radius;mass,reaction,inside of a smooth surface,energy;radial equation,printed answer forced,37,49
+L2-26,(b),legacy,2,F10,show or prove,show that,,condition for a complete circle,inside of a smooth surface,zero tension or reaction,printed answer forced,38,49
+L2-27,(a),legacy,2,F6,find a value,calculate,speed;radius,acceleration,two strings,acceleration formula,stopped early or gave another quantity,38,49
+L2-27,(b),legacy,4,F6,find a value,find,string length;mass,tension,two strings,resolve vertically,wrong angle measured;extra force;wrong component,38,49
+L2-27,(c),legacy,5,F6,find a value,find,speed;radius;mass,tension,two strings,resolve towards the centre,wrong angle measured;extra force;wrong component,39,49
+L2-28,(a),legacy,4,F9,show or prove,show that,speed ratio;radius,speed,bead on a ring or wire,energy,force direction wrong,39,49
+L2-28,(b)(i),legacy,3,F9,find an expression,find,mass,reaction,bead on a ring or wire,radial equation,force direction wrong,40,49
+L2-28,(b)(ii),legacy,5,F9,find an expression,find,height;mass,reaction,bead on a ring or wire,energy;radial equation,force direction wrong,40-41,49
+L2-29,(a)(i),legacy,3,F5,find a value,find,angle;mass,tension,string at an angle,resolve vertically,weight resolved instead of the unknown force,41,49
+L2-29,(a)(ii),legacy,4,F5,show or prove,show that,angle;string length;mass,angular speed,string at an angle,resolve towards the centre,too little working;result quoted from memory,42,49
+L2-29,(b),legacy,6,F5,find a value,find,string length;angular speed;mass,angle,string at an angle,resolve vertically;resolve towards the centre,wrong radius,42,49
+L2-30,(a),legacy,3,F11,show or prove,show that,angle;string length,speed,string in a vertical circle,zero tension or reaction,,43,49
+L2-30,(b),legacy,4,F11,find an expression,find,angle;string length,launch speed,string in a vertical circle,energy,algebra or arithmetic,44,49

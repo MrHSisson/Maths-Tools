@@ -1010,7 +1010,7 @@
    "blocks": [
     {
      "t": "p",
-     "s": "**For:** reusable blocks of worked-example steps (solving a linear equation, substituting back) so many tools explain the same move the same way. **Status:** the wording of each move is in the Techniques guide (Project plan); tools are being brought into line with it one at a time."
+     "s": "**For:** reusable blocks of worked-example steps (solving a linear equation, substituting back) so many tools explain the same move the same way. **Status:** the wording of each move is in the Techniques guide (Project dashboard); tools are being brought into line with it one at a time."
     }
    ]
   },
@@ -1040,12 +1040,32 @@
    "blocks": []
   },
   {
+   "title": "Dashboard button on a phone",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "**For:** reaching the Project dashboard from any page on a phone. Logged in, a small button floats at the bottom left; drag it out of the way. It opens the dashboard as a pop-up."
+    }
+   ]
+  },
+  {
+   "title": "Reveal answer on a phone",
+   "level": 3,
+   "blocks": [
+    {
+     "t": "p",
+     "s": "**For:** checking an answer without the full working. Worked Example on a phone has Show the working and Reveal answer as separate buttons."
+    }
+   ]
+  },
+  {
    "title": "MC reader",
    "level": 3,
    "blocks": [
     {
      "t": "p",
-     "s": "Open the Knowledge Base tab in the Project plan. Expand an option and choose an available chapter. Back returns to the topic list or the card you opened it from. Choose a section to read the existing mathematics, tables and evidence. Expand the review panel to see limitations and reach the private source index."
+     "s": "Open the Knowledge Base tab in the Project dashboard. Expand an option and choose an available chapter. Back returns to the topic list or the card you opened it from. Choose a section to read the existing mathematics, tables and evidence. Expand the review panel to see limitations and reach the private source index."
     }
    ]
   }
@@ -1206,7 +1226,7 @@
         "Pure A–I can appear on all three papers. Vectors J joins Mechanics P–S on Paper 2. Statistics K–O joins Pure A–I on Paper 3.",
         "Use 7356 for AS boundaries and 7357 for the complete course.",
         "Treat the specification as an index. Record textbook reading, assessment evidence and independent review separately.",
-        "Use the same chapter grid and Practise view as Further Maths. Keep source links, search and filters in Project plan → Knowledge Base. There, search by skill, AQA point or Cambridge reference such as Book 1 Ch 22. Reading suggestions remain provisional."
+        "Use the same chapter grid and Practise view as Further Maths. Keep source links, search and filters in Project dashboard → Knowledge Base. There, search by skill, AQA point or Cambridge reference such as Book 1 Ch 22. Reading suggestions remain provisional."
        ]
       }
      ]
@@ -1220,7 +1240,7 @@
        "items": [
         "Open a strand and check the statement against the AQA PDF.",
         "Use the shared Knowledge Base workflow for source records and independent checks.",
-        "Keep the Project plan aligned with the evidence and actual tool coverage."
+        "Keep the Project dashboard aligned with the evidence and actual tool coverage."
        ]
       }
      ]
@@ -1314,7 +1334,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Use the same chapter record in the hub and Project plan. Keep changes to teaching resources separate from evidence."
+       "s": "Use the same chapter record in the hub and Project dashboard. Keep changes to teaching resources separate from evidence."
       }
      ]
     }
@@ -1384,7 +1404,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Use the same chapter record in the hub and Project plan. Keep changes to teaching resources separate from evidence."
+       "s": "Use the same chapter record in the hub and Project dashboard. Keep changes to teaching resources separate from evidence."
       }
      ]
     }
@@ -1454,7 +1474,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Use the same chapter record in the hub and Project plan. Keep changes to teaching resources separate from evidence."
+       "s": "Use the same chapter record in the hub and Project dashboard. Keep changes to teaching resources separate from evidence."
       }
      ]
     }
@@ -1854,7 +1874,7 @@
       {
        "t": "ul",
        "items": [
-        "The end goal is a tool for each skill. Nothing here is on the live site: the cards are provisional, in the Project plan only, with no route and no registry entry.",
+        "The end goal is a tool for each skill. Nothing here is on the live site: the cards are provisional, in the Project dashboard only, with no route and no registry entry.",
         "The structure follows the MathsLinks skill list (155 skills, codes 1A–8P, I and O unused). Four groups are merged as Maths Genie merges them: 1A+1B, 1C+1D, 3S–3W and 4E+4F. That gives 148 targets.",
         "Two targets were created by us because their Corbett topics fit no skill and are real gaps: **NEW-A Collecting Data** and **NEW-B Money**. They have no code or grade yet. Binary and Dimensional Analysis were left out as not GCSE Maths.",
         "The sub-tools are the Corbett Maths topic names, verbatim, each placed under one best-fit tool (478 of 480 topics). They are provisional; a built tool may group them differently.",
@@ -1873,7 +1893,7 @@
       {
        "t": "ul",
        "items": [
-        "Open the GCSE target tools group in the site view of the Project plan. Pick a thread, then a target.",
+        "Open the GCSE target tools group in the site view of the Project dashboard. Pick a thread, then a target.",
         "When Harry chooses a target to build, check its status and the tool paired to it.",
         "Build it as a normal tool from a brief (`docs/reference/building-a-tool.md`), behind `enabled: false`, with the provisional sub-tools as the starting point for its sub-tools.",
         "When it is built, move its card's state in the plan and re-pair the target to the new tool. Do not delete provisional cards."
@@ -2362,7 +2382,7 @@
       {
        "t": "ul",
        "items": [
-        "In Project plan, choose Knowledge Base, expand Further Mechanics and open MC. Only registered topics open in the reader. Direct links to `/knowledge` also work. One Layer 2 record supplies both the structured and teacher-facing views.",
+        "In Project dashboard, choose Knowledge Base, expand Further Mechanics and open MC. Only registered topics open in the reader. Direct links to `/knowledge` also work. One Layer 2 record supplies both the structured and teacher-facing views.",
         "Keep private sources behind their existing permissions. Never embed extracted material in the public website bundle."
        ]
       }
@@ -2757,7 +2777,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Use printables.ts and printableLibrary.ts for sheets. Check seed replay and the saved question fingerprint when changing a generator. Track open print jobs and real-printer checks in Actions on this playbook’s Project Plan card."
+       "s": "Use printables.ts and printableLibrary.ts for sheets. Check seed replay and the saved question fingerprint when changing a generator. Track open print jobs and real-printer checks in Actions on this playbook’s Project dashboard card."
       }
      ]
     }
@@ -2901,7 +2921,7 @@
      "blocks": [
       {
        "t": "p",
-       "s": "Keep the Studio map in each hub and onStudio in src/projectPlan/catalogue.ts aligned. Separate migration work from later design changes. Check the Layout guide under Features in Project Plan when reviewing pictures and working layouts."
+       "s": "Keep the Studio map in each hub and onStudio in src/projectPlan/catalogue.ts aligned. Separate migration work from later design changes. Check the Layout guide under Features in Project dashboard when reviewing pictures and working layouts."
       }
      ]
     }
@@ -2975,7 +2995,7 @@
       {
        "t": "ul",
        "items": [
-        "Every tool, page and chapter card in the Project plan has a Devices row (Desktop, Mobile) of green dots. Generators and the two whiteboard sandboxes (Algebra Tiles, Negative Counters) are desktop only: the sandboxes show a \"needs a larger screen\" notice on a phone (`DesktopOnly`, `src/shared/components/SandboxChrome.tsx`)."
+        "Every tool, page and chapter card in the Project dashboard has a Devices row (Desktop, Mobile) of green dots. Generators and the two whiteboard sandboxes (Algebra Tiles, Negative Counters) are desktop only: the sandboxes show a \"needs a larger screen\" notice on a phone (`DesktopOnly`, `src/shared/components/SandboxChrome.tsx`)."
        ]
       }
      ]
@@ -3053,7 +3073,7 @@
        "t": "ul",
        "items": [
         "The ToolShell Lab was reworked for phone and laptop on 2026-12-18 (one device frame at a time, scaled to fit, pill controls, a mode dropdown, an all-modes row). The Workbench hub and Print Elements still show their first layout.",
-        "**Actions** (rework the hub and Print Elements for the phone, one shared look, and the viewport check) are on this playbook's card in the Project plan."
+        "**Actions** (rework the hub and Print Elements for the phone, one shared look, and the viewport check) are on this playbook's card in the Project dashboard."
        ]
       }
      ]

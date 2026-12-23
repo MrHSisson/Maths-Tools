@@ -199,3 +199,25 @@ A self-check by one agent. It is not an audit and not independent approval.
 5. Paper identities and dates are not confirmed.
 6. Nine exercise questions are labelled wrongly in the historical lookup. That file is history and is not edited, so the §4.2 counts keep them, with a note beside the table.
 7. The L2-24 scheme page is defective, so its mark codes and the required diagram are not known from print.
+
+## L. Final blocker audit: question style and method (23 Dec 2026)
+
+A blocker here is a general statement that is categorically wrong, so that questions would be built on a false picture or a wrong method taught. Marking was out of scope. This is a check by the building side, not an independent approval.
+
+**Coverage.** Every exam question page was viewed as an image: current pp1–25, Legacy 1 pp1–21, Legacy 2 pp1–20, all 138 entries. Every mark scheme page was viewed for method: current pp2–39, Legacy 1 pp2–62, Legacy 2 pp2–60. Every general statement on question style and method in guide.md, roadmap.md and catalogues.md was tested against these: the stages, FM1 to FM16, the families and their order, repeats, the step tags, the stems that name energy, and where constant acceleration is refused or credited. The s-register.md rows were read for general claims. A script recounted the family sizes, the step tags (74 entries have more than one) and the marks of every entry in the Record: all agree with the lists and the papers.
+
+**Blockers: two, both question style, both fixed. No wrong method was found.**
+
+| Statement | What was wrong | Now |
+|---|---|---|
+| Catalogues §6: power is "itself asked" only in C-2, C-28, L1-18 | A power is asked for in 19 entries; in C-28 it is given. The low K4 count is a filing choice, not a sign that power is rare | The 19 are listed and the filing rule stated |
+| Catalogues FM13: "the exam case" of energy in a compressed spring is C-29 | C-36, L2-18 and L2-4(c) also use it, in long questions | All four named |
+
+**Corrected, not blockers.**
+- L2-9 was filed as starting on a slope. Part (a) is on a horizontal road and only (b) is on the slope, so it moves from F12 to F11: F11 is 19, F12 is 5. This replaces the F11 and F12 sizes in earlier sections.
+- §5.1 F7: L2-12 as well as L2-23 asks for a speed while the string is still stretched.
+- FM9 gains L1-5; §5.2 gains three near-repeat pairs.
+
+**Left as it is.** L2-15 carries the K6 tag, but its nearest part is a speed–time sketch, which the K6 rule does not clearly cover. The tags are judgements.
+
+**Not checked here.** The examiner report pages were not read again. Marking statements, textbook statements and the mathematics of the formulas were left to the other audits.

@@ -1,7 +1,7 @@
 import { ARCHIVED_CATEGORIES } from "../archive/computerScience";
 import type { ProjectPlan } from "../../api/_projectPlan";
 
-// Archived strands (Computer Science, benched 2026-12-13) are hidden from the Project plan, never deleted: the server keeps the cards,
+// Archived strands (Computer Science, benched 2026-12-13) are hidden from the Project dashboard, never deleted: the server keeps the cards,
 // their fixes and progressions, so un-benching the strand brings them back as they were.
 
 const seeds = new Set(ARCHIVED_CATEGORIES.flatMap(category => [`section:${category.name}`, ...category.tools.map(tool => tool.id)]));

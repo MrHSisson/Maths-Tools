@@ -25,4 +25,4 @@ A place for Harry and Claude to look at the site's building blocks on their own,
 
 ## For agents
 - The ToolShell Lab was reworked for phone and laptop on 2026-12-18 (one device frame at a time, scaled to fit, pill controls, a mode dropdown, an all-modes row). The Workbench hub and Print Elements still show their first layout.
-- **Actions** (rework the hub and Print Elements for the phone, one shared look, and the viewport check) are on this playbook's card in the Project plan.
+- **Actions** (rework the hub and Print Elements for the phone, one shared look, and the viewport check) are on this playbook's card in the Project dashboard.

@@ -2,7 +2,7 @@ import { hasDevSession, matchesSecret } from "./_devSession.js";
 import { get, head, put, BlobNotFoundError, BlobPreconditionFailedError } from "@vercel/blob";
 import { emptyBingoStore, isBingoStore, type BingoStore } from "./_bingoBank.js";
 
-// The shared edits to the Maths Words Bingo question bank, in one private JSON file (the same pattern as the project plan).
+// The shared edits to the Maths Words Bingo question bank, in one private JSON file (the same pattern as the project dashboard).
 // Anyone can read it (the games load it); only a Developing-tools session or the admin key can change it.
 const path = "bingo-questions.json";
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "cache-control": "no-store" } });

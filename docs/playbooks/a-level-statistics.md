@@ -19,4 +19,4 @@ Connect sampling, data, probability, distributions and inference to real investi
 - `specs/knowledge/aqa-7357/README.md`
 
 ## For agents
-Use the same chapter record in the hub and Project plan. Keep changes to teaching resources separate from evidence.
+Use the same chapter record in the hub and Project dashboard. Keep changes to teaching resources separate from evidence.

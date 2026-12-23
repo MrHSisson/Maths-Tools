@@ -12,7 +12,7 @@ async function request(init: RequestInit = {}): Promise<ProjectPlan> {
   const result: unknown = await response.json().catch(() => null);
   if (!response.ok || !isProjectPlan(result)) {
     const error = result as { error?: string } | null;
-    throw Object.assign(new Error(error?.error ?? "Could not reach the shared project plan."), { status: response.status });
+    throw Object.assign(new Error(error?.error ?? "Could not reach the shared project dashboard."), { status: response.status });
   }
   return withCatalogue(result);
 }
@@ -37,7 +37,7 @@ export function useProjectPlan(open: boolean) {
       setLoadError("");
     } catch (error) {
       if (signal?.aborted) return;
-      setLoadError(error instanceof Error ? error.message : "Could not load the shared project plan.");
+      setLoadError(error instanceof Error ? error.message : "Could not load the shared project dashboard.");
     }
   }, []);
 

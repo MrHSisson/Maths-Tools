@@ -378,7 +378,7 @@ export const WorkedExampleSteps = ({
     if (compact && !fullscreen) {
       return (
         <div className="flex h-full min-h-0 flex-col gap-2.5">
-          {vis && <div className="w-full flex-none rounded-2xl border border-slate-200 bg-white" style={{ height: "22dvh" }}><ScaleToFit maxScale={0.85}><div className="px-20">{vis}</div></ScaleToFit></div>}
+          {vis && <div className="w-full flex-none rounded-2xl border border-slate-200 bg-white" style={{ height: "22dvh" }}><ScaleToFit maxScale={0.85}><div className="px-2 sm:px-20">{vis}</div></ScaleToFit></div>}
           {phoneList}
         </div>
       );

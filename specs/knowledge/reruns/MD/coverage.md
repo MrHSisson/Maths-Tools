@@ -51,6 +51,7 @@ The worked-example and question counts are from books-notes; the case-row counts
 
 ## 4. Not covered or not verified
 
+- The final exam-side blocker audit (correction register §K) viewed every question, scheme and report page as an image; its own limits are listed there.
 - Textbook answers in [cases.md](cases.md) have no publisher check; only the pages listed above were looked at again.
 - The Hodder derivation note on p315 and the Cambridge "Focus on" pages are not in the files.
 - Paper identities, sittings and levels are not printed on the packs. The AQA years Cambridge prints for 12 Legacy 1 entries were not checked against original papers.

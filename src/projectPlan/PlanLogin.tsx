@@ -2,14 +2,14 @@ import { useState } from "react";
 import { Lock, X } from "lucide-react";
 import { unlockDevMode } from "../devMode";
 
-/** The side panel Ctrl+I shows when you are not logged in: the same password as Developing tools; on success the project plan opens. */
+/** The side panel Ctrl+I shows when you are not logged in: the same password as Developing tools; on success the project dashboard opens. */
 export default function PlanLogin({ onClose, onUnlocked }: { onClose: () => void; onUnlocked: () => void }) {
   const [password, setPassword] = useState("");
   const [wrong, setWrong] = useState("");
   const [busy, setBusy] = useState(false);
   return (
     <div className="fixed inset-0 z-[600] flex justify-end bg-slate-900/30" onClick={onClose}>
-      <form role="dialog" aria-modal="true" aria-label="Log in to the project plan" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => { if (e.key === "Escape") onClose(); }}
+      <form role="dialog" aria-modal="true" aria-label="Log in to the project dashboard" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => { if (e.key === "Escape") onClose(); }}
         onSubmit={async (e) => {
           e.preventDefault();
           setBusy(true);

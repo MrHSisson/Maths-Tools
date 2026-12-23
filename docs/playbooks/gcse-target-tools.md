@@ -6,7 +6,7 @@
 Give the site one tool for every GCSE skill from grade 1 to 9, laid out as provisional cards so we can build towards it slowly.
 
 ## Decisions and rules
-- The end goal is a tool for each skill. Nothing here is on the live site: the cards are provisional, in the Project plan only, with no route and no registry entry.
+- The end goal is a tool for each skill. Nothing here is on the live site: the cards are provisional, in the Project dashboard only, with no route and no registry entry.
 - The structure follows the MathsLinks skill list (155 skills, codes 1A–8P, I and O unused). Four groups are merged as Maths Genie merges them: 1A+1B, 1C+1D, 3S–3W and 4E+4F. That gives 148 targets.
 - Two targets were created by us because their Corbett topics fit no skill and are real gaps: **NEW-A Collecting Data** and **NEW-B Money**. They have no code or grade yet. Binary and Dimensional Analysis were left out as not GCSE Maths.
 - The sub-tools are the Corbett Maths topic names, verbatim, each placed under one best-fit tool (478 of 480 topics). They are provisional; a built tool may group them differently.
@@ -16,7 +16,7 @@ Give the site one tool for every GCSE skill from grade 1 to 9, laid out as provi
 - **No splits for now (Harry, 2026-12-21).** Several of our tools cover more than one thread: Indices (powers and roots, index laws), Percentages (percentages of amounts, percentage change and reverse), Expanding Brackets (expanding, quadratic expressions) and Algebra Tiles (simplifying, expanding). They stay as one collective tool. When the level structure rolls out, a target links to the sub-tools, or the collection of sub-tools, that serve it. Nothing is split to match the target cards.
 
 ## Workflow
-1. Open the GCSE target tools group in the site view of the Project plan. Pick a thread, then a target.
+1. Open the GCSE target tools group in the site view of the Project dashboard. Pick a thread, then a target.
 2. When Harry chooses a target to build, check its status and the tool paired to it.
 3. Build it as a normal tool from a brief (`docs/reference/building-a-tool.md`), behind `enabled: false`, with the provisional sub-tools as the starting point for its sub-tools.
 4. When it is built, move its card's state in the plan and re-pair the target to the new tool. Do not delete provisional cards.

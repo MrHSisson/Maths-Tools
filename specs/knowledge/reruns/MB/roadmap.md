@@ -139,7 +139,12 @@ Counts are entries by main method, my classification (catalogues §6; each entry
 | F10 strings jerking taut | 0 | 2 | 0 |
 | Total | 34 | 77 | 216 |
 
-The current pack differs from the legacy packs (J) in having multiple-choice items (C-8, 10, 14, 17, 27, 30, 33) and no strings. Explanation and modelling parts occur in both: current C-9(b), C-12(a)(i), C-13(b)(d), C-16(c), C-18(a)(d)(e), C-20(c)(ii), C-24(b), C-25(c)(ii), C-26(b), C-28(c), C-31(c), C-34(b); legacy L1-9(d), L1-13(d), L1-18(a), L1-37(c), L2-1(d), L2-2(a), L2-6(b)(iv), L2-13(c)(iii). These describe the supplied packs, not all papers.
+How the current pack differs from the legacy packs (J, from every question page):
+
+- **Only in the current pack:** multiple-choice items (C-8, 10, 14, 17, 27, 30, 33); two bodies meeting at given speeds and angles (C-13, C-18); "fully justify" (six parts, catalogues M5); an open request for the range of e (C-3(b), 7(c), 20(b), 23(b)), where the legacy packs always print the bound to be shown; a request to refine the model (C-18(e), C-34(b)).
+- **Only in the legacy packs:** strings (L2-18, L2-36); chains of three bodies (L1-16, L1-36, L2-1, L2-27, L2-28, L2-32) and repeated captures (L2-17, L2-31, L2-37); repeated bounces (L1-13); where or when the next collision happens (L2-8(d), L2-28(b)(iii), L2-35(d)); an unknown direction giving two answers (L1-1, L1-26(b)); restitution between two spheres meeting obliquely (L1-18).
+
+Explanation and modelling parts occur in both: current C-9(b), C-12(a)(i), C-13(b)(d), C-16(c), C-18(a)(d)(e), C-20(c)(ii), C-24(b), C-25(c)(ii), C-26(b), C-28(c), C-31(c), C-34(b); legacy L1-9(d), L1-13(d), L1-18(a), L1-37(c), L2-1(d), L2-2(a), L2-6(b)(iv), L2-13(c)(iii). These describe the supplied packs, not all papers.
 
 ## 5. Where students go wrong, in one list
 

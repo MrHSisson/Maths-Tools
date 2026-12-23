@@ -10,7 +10,7 @@ const json = (body: unknown, status = 200) => Response.json(body, {
 function authorised(req: Request) {
   if (hasDevSession(req)) return null;
   const key = process.env.DEVELOPING_TOOLS_API_KEY;
-  if (!key && !process.env.DEVELOPING_TOOLS_PASSWORD) return json({ error: "The project plan service is not configured." }, 503);
+  if (!key && !process.env.DEVELOPING_TOOLS_PASSWORD) return json({ error: "The project dashboard service is not configured." }, 503);
   return matchesSecret(req.headers.get("x-admin-key"), key) ? null : json({ error: "Not authorised." }, 401);
 }
 
@@ -20,9 +20,9 @@ async function read(forWrite = false): Promise<{ plan: ProjectPlan; etag?: strin
     const etag = forWrite ? (await head(path)).etag : undefined;
     const result = await get(path, { access: "private", useCache: false });
     if (!result) return { plan: emptyPlan };
-    if (result.statusCode !== 200) throw new Error("Unexpected project plan response");
+    if (result.statusCode !== 200) throw new Error("Unexpected project dashboard response");
     const plan: unknown = await new Response(result.stream).json();
-    if (!isProjectPlan(plan)) throw new Error("Invalid stored project plan");
+    if (!isProjectPlan(plan)) throw new Error("Invalid stored project dashboard");
     return { plan: withoutReviews(plan) as ProjectPlan, etag };
   } catch (error) {
     if (error instanceof BlobNotFoundError) return { plan: emptyPlan };

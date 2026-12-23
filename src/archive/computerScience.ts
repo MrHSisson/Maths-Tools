@@ -2,7 +2,7 @@
 // ARCHIVE — Computer Science (benched 2026-12-13)
 //
 // The Computer Science strand is finished with, so it is NOT in `CATEGORIES`: no route, no landing-page tab, no
-// Developing-tools listing, no Project plan card. Nothing is deleted — the tools are still in `src/tools/ComputerScience/`
+// Developing-tools listing, no Project dashboard card. Nothing is deleted — the tools are still in `src/tools/ComputerScience/`
 // and `src/tools/Binary/`, the shell in `src/shared/cs/`, and the tests still run on them.
 //
 // To bring it back: move this category into `CATEGORIES` in `src/registry.ts` (change `../tools/` to `./tools/`), add

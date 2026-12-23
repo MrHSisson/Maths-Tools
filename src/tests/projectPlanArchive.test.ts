@@ -15,7 +15,7 @@ const plan = (): ProjectPlan => ({
   ],
 });
 
-describe("project plan hides archived strands without deleting them", () => {
+describe("project dashboard hides archived strands without deleting them", () => {
   it("hides the strand, its tools and everything filed under them", () => {
     expect([...archivedIds(plan())].sort()).toEqual(["cpu-architecture", "fix-cpu", "number-bases", "section:Computer Science", "subtool:number-bases:denBin"]);
     expect(visiblePlan(plan()).nodes.map(n => n.id)).toEqual(["section:Algebra", "indices"]);

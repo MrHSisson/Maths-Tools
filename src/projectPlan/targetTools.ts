@@ -2,7 +2,7 @@ import { makeNode, type PlanNode } from "../../api/_projectPlan";
 import data from "./targetTools.json";
 
 /**
- * The GCSE target tools: the end goal of one tool per skill, built up slowly. Everything here is a PROVISIONAL card in the Project plan
+ * The GCSE target tools: the end goal of one tool per skill, built up slowly. Everything here is a PROVISIONAL card in the Project dashboard
  * (the site tree, its own group); nothing here is a route, a registry entry or on the live site. The data (targetTools.json) comes from
  * the MathsLinks skill list 1A–8P (the structure), the Corbett Maths topic list (the provisional sub-tools, verbatim) and our own live tools
  * (the pairing). It is documented in docs/playbooks/gcse-target-tools.md.

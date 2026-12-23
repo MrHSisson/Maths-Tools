@@ -20,4 +20,4 @@ Keep pages readable and usable on phones, tablets and laptops.
 ## For agents
 Check each size with a real viewport (headless Chromium); the layout follows the screen, there is no "View as" setting. Follow the current sizing rules in CLAUDE.md. Use screenshots for visual judgement when needed.
 
-- Every tool, page and chapter card in the Project plan has a Devices row (Desktop, Mobile) of green dots. Generators and the two whiteboard sandboxes (Algebra Tiles, Negative Counters) are desktop only: the sandboxes show a "needs a larger screen" notice on a phone (`DesktopOnly`, `src/shared/components/SandboxChrome.tsx`).
+- Every tool, page and chapter card in the Project dashboard has a Devices row (Desktop, Mobile) of green dots. Generators and the two whiteboard sandboxes (Algebra Tiles, Negative Counters) are desktop only: the sandboxes show a "needs a larger screen" notice on a phone (`DesktopOnly`, `src/shared/components/SandboxChrome.tsx`).

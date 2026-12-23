@@ -147,3 +147,121 @@ With the focused round, Opus agents have now covered every supplied exam-pack an
 **Not applied:** nothing.
 
 **What was not reached:** Oxford print pp 800–801 (not supplied); publisher answers (none supplied); the specification and AS pages as images; the textbook side of the AQA reprint table (whether each matched entry is the same question in the book); a systematic search for repeats between the exam packs and the books. Within each report, statements that rest on a different source type were not rechecked there.
+
+## Counted evidence pass
+
+General statements about marking were replaced by counts of question parts. Every scheme and report page of the three packs was opened again. This pass is self-checked only; nobody has audited the new tables.
+
+**Added.** `parts.csv` (290 parts, 969 marks, matching the exam records), `points.csv` (50 marking points, 1,053 verdicts) and the generated `counts.md`. The exam records, cases.md and books-notes.md were not changed.
+
+**How a verdict was given.** "Gives" means the scheme or report credits it, or the scheme's own full-mark solution does exactly that (the note says so). "Refuses" means the scheme or report says a mark is lost; the note says how much. Anything else is "silent". A part that earns only a method mark is noted, not counted as full marks.
+
+**Older rules that were wrong or too wide.**
+
+| Old statement | What the pages show | Now |
+|---|---|---|
+| Where a standard result is to be derived, the booklet result earns nothing on the current paper (roadmap §2.7) | Only C-3(a) ties its method marks to an integral in words; no page says a quoted result scores nothing | [P04] |
+| **F** × **r** loses the final reasoning mark (M2) | True of C-2 only. Ten parts refuse full marks, the loss runs from one mark to two or more, and all ten still give some marks | [P39], [P40] |
+| Keep the density in a show or prove argument (roadmap §2.7, stated without the era) | Four current parts require it for the last mark; no legacy part does, and C-11(a) condones it | [P01], [P02] |
+| Lamina integrals for a solid treated as simply wrong | C-7(a) still gives the method mark; L1-33(a) lost every mark | [P10] |
+| "Before" needs a strict inequality (M6) | Three parts take a mark for equality in the final answer; five do not say; equality is accepted inside the working | [P25], [P26] |
+| Accuracy instructions are enforced (M7) | Four parts refuse the last mark for extra figures, three accept them | [P24], [P48] |
+| Units can be insisted on (M8) | One part, and it is an answer in N cm rather than a missing unit | [P50] |
+| Other wording than "uniform" was accepted (M3) | Said for C-14(a) only | [P20] |
+| Areas used for given masses listed only as an error | L1-18(b) condones it; L1-47(a) refuses it | [P13] |
+
+**Maths conditions tightened.** S20 (hemispherical shell measured from the plane of the rim), S21 (f(x) ≥ 0), S25 (region reaches the x-axis), S30 (starts at rest and has not toppled).
+
+**Still uncertain.**
+
+- For most points the schemes are silent on many parts. Silence is not a refusal, and small totals (for example 1 of 9 or 1 of 10) should not be read as a trend.
+- "Could arise in" is a judgement for each point (J), and so are the shared labels in `parts.csv`.
+- The size of a loss is in the notes, not in the counts.
+- Report comments printed for a whole Legacy 2 question were attached to the part they describe (J).
+- L1-6 and L2-19 are counted although they are unusable as printed.
+
+## Independent check of the counted evidence
+
+A separate agent checked the counted pass against the source pages. This is an agent check and its fixes, not an approval by a person.
+
+**Checked.** Every scheme and report page of the three packs read as text, with 76 of the 151 scheme pages (all 12 current ones, 42 Legacy 1, 22 Legacy 2, chosen where symbols, ticks or layout decide a verdict) also viewed as images; every question of the three packs read as text; every "gives" and "refuses" verdict and the "silent" lists of all points; every general statement in roadmap.md and catalogues.md §3 and §7.2 read for its maths; the specification wording; textbook page references for a sample of the conditions and warnings.
+
+**Blockers found and fixed.**
+
+| Where | Was | Now |
+|---|---|---|
+| Leaving out g [P29], roadmap §2.2 | "Loses a mark in 3 of 24" | L1-8(b) scores zero and L1-29(b) gives no mark at all without g: 4 of 24, with the size stated |
+| A right answer from wrong working [P47], roadmap §2.8 and §4.1 | Not mentioned beside the "no working" counts | L1-1(c) gives no marks for the right angle from wrong distances; C-9(b)(iii) needs correct working |
+
+**Verdicts changed.**
+
+| Point | Change |
+|---|---|
+| P02 | C-16(a) gives (25 of 25) |
+| P11 | L1-26(a) gives (2 of 7) |
+| P21 | L1-15(b)(ii) and L1-47(b) silent: the centre of mass is printed there and only a ratio or subtraction slip is followed through (22 of 44) |
+| P22 | C-3(b), L1-15(b)(ii), 35(c), 44(c), 45(b) refuse (11 of 32) |
+| P23 | L1-1(c), L1-44(c) give (9 of 31) |
+| P27 | C-14(c)(ii), L1-34(b)(ii) refuse (5 of 11) |
+| P32 | L1-60(c) added, refuses (4 of 9) |
+| P33 | L2-6(b)(ii) gives (16 of 39); the note is printed at the foot of the page before |
+| P39 | L1-25(b)(i) loses one mark, not two; roadmap §2.4 now lists which parts lose one |
+
+**Points added.** P51 (sine or cosine instead of tangent) and P52 (a decimal where an exact form is asked). Wording of P21 and P44 widened to match what their rows record.
+
+**Not checked.** The remaining scheme pages as images; the context column of parts.csv (its other columns were read through once against the questions and reports, with no error found); the textbook question tables, family and demand-list counts, and most textbook page references, which earlier rounds covered; Oxford print pp 800–801 (not supplied).
+
+## Final blocker audit: exam side
+
+A third agent, which had not worked on the topic, tried to overturn every marking point and every general statement about the exams. This is an agent check and its fixes, not an approval by a person. A blocker here means a general statement that would make a teacher mark wrongly or build questions on a false picture.
+
+**Coverage.** Every page of the three packs viewed as an image: questions (C 9, L1 41, L2 18), schemes and reports (Cm 15, L1m 108, L2m 46). Every one of the 52 points was tested against those pages for a part where the opposite verdict is true and for missing parts. The family tables, the demand lists (catalogues §6), the ladder count and the exam statements in roadmap.md, catalogues.md and guide.md were compared with the question pages.
+
+**Blockers found and fixed.**
+
+| Where | Was | Now |
+|---|---|---|
+| Integrals evaluated with no antiderivative [P09], roadmap §2.7 | "Credited in 1 of 29", and C-4(a)(i) said to need the integration shown | 9 of 29, four current: the schemes' own solutions do it. C-4(a)(i) is one of them, since its constant comes outside |
+| Lamina integral for a solid [P10] | One part keeps the method mark, one loses all, eight do not say | 7 of 10 refuse the method mark: it is worded for the integral of xy² |
+| Complementary angle [P22] | 21 of 32 "do not say" | 32 of 32 lose at least one mark: one is always for the angle asked |
+| Accuracy when g = 9.8 is given, roadmap §4.1 | Only two-figure answers were counted, so three figures looked safe | C-15(b), the only current case, refuses three figures at the last mark [P53] |
+| No working [P47] | "0 refuse" | C-9(b)(iii) refuses the last mark |
+| Reversed inequality [P27] | 6 of 11 "do not say" | 11 of 11 lose at least the last mark |
+
+**Other changes.**
+
+| Point | Change |
+|---|---|
+| P21 | C-9(b)(iii) added; L1-36(c), L2-13(c), 26(c), 32(c) give the method mark (27 of 45) |
+| P23 | 16 parts whose method mark is for using tangent now give (25 of 31) |
+| P51 | Report comments on L2-5(c) and L2-13(c) noted; verdicts unchanged |
+| Added | P53 (figures with g), P54 (rounded value carried on), P55 (no reason given), P56 (wrong position vector). These four list only parts where a page shows the case |
+| Roadmap | "Do not say" is not permission; wrong contact forces in L1-19(c); leaving out g where the answer is a force; ≥ condoned in L1-19(d); unsimplified fraction in L1-13 |
+
+**Held up.** Every other verdict count, the family tables, the demand lists and the ladder count. Nothing in them needed changing.
+
+**Reading rule used (J).** "Use of tan" with a separate mark for the expression was read as giving the method mark to an inverted ratio. A final mark for a named angle or inequality was read as refusing the complement or the reversed inequality.
+
+**Minor, not changed.** L2-23's second method prints +168r² in its last line where the question and first method have −168r². In parts.csv, L2-15 is labelled "applied force at a limit" although nothing is about to slip.
+
+**Not checked.** Textbook claims, textbook page references and the maths of the conditions (a second auditor has those); the wording of each exam record row; Oxford print pp 800–801 (not supplied).
+
+## Stated rulings apart from readings
+
+Every give and refuse verdict (474 of 1109 rows) was checked again against its cited scheme or report page and labelled **stated** or **read**. This is an agent pass, not an approval by a person.
+
+| | Stated | Read | Total |
+|---|---:|---:|---:|
+| Gives | 179 | 133 | 312 |
+| Refuses | 84 | 78 | 162 |
+| All | 263 | 211 | 474 |
+
+The 635 silent rows keep their verdicts and were not reopened. No verdict changed direction.
+
+**Rule used (J).** Stated: a guidance note (condone, accept, must see, special case), a printed alternative, a printed "ft" mark where only that earlier value can be followed through, or a report saying marks were earned or lost or calling the answer itself incorrect. Read: the scheme's own solution doing it, a mark worded for something else ("use of tan", "correct angle", "from correct working"), or a report that only calls it an error without saying what it cost.
+
+**Changed most.** The complementary angle [P22] is 6 stated and 26 read. The general integral formulae [P07] are 7 stated and 17 read. Full marks without the density [P01] are stated in one part; the four current refusals are all stated. Quoting a standard centre of mass where only the position is needed [P05], and refusal of it in C-3(a) [P04], are readings only.
+
+**Wording changed** in roadmap.md (opening note, §2 and §4), catalogues.md (§3 and §7.2) and guide.md, so that both kinds show. No blocker was found.
+
+**Not checked.** Silent rows; parts.csv; the exam record rows; every textbook claim. Scheme text was read in full; pages were viewed as images only where the guidance is printed as a formula or diagram that decides the label.

@@ -29,7 +29,7 @@ function Seg({ label, value, onPick, options }: { label: string; value: string; 
   );
 }
 
-/** the guide itself (the switches and the real page): the layouts page wraps it, and the Project plan shows it under Features */
+/** the guide itself (the switches and the real page): the layouts page wraps it, and the Project dashboard shows it under Features */
 export function LayoutGuide() {
   const [count, setCount] = useState<Count>("one");
   const [mobile, setMobile] = useState(false);

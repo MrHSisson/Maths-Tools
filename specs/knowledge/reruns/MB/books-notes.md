@@ -71,7 +71,7 @@ Ch. 3 assumes F = ma, suvat, KE and simultaneous equations; ch. 6 assumes ch. 3,
 
 ### Start and sequence
 Opener and discussion (p120) → §1 impulse (p121–125, Ex 6.1) → §2 conservation of momentum, collisions and explosions (p125–131, Ex 6.2) → §3 Newton's law of impact, with a drop experiment, fixed surfaces and direct collisions (p131–138, Ex 6.3) → impulse of a variable force (p139) → §4 impulse and momentum in more than one dimension, including oblique impact on a plane (p139–147, Ex 6.4) → §5 oblique impact of smooth spheres (p147–153, Ex 6.5) → key points (p153–154) and learning outcomes (p154).
-Note that variable force sits **after** restitution in Hodder, as in Oxford and unlike Cambridge.
+Note that variable force is introduced with impulse in Hodder (p123, Ex 6.1 Q9–10) and returned to after restitution (p139); Oxford places it after restitution.
 
 ### Vocabulary and notation
 impulse `J`; momentum; "impulse–momentum equation"; "average force"; "explosions"; "Newton's law of impact"; speed of approach / separation; `v_a`, `v_s`; "perfectly elastic", "perfectly inelastic", "coalesce"; line of centres; components of velocity; `α`, `β` angles to the plane.
@@ -93,7 +93,7 @@ impulse `J`; momentum; "impulse–momentum equation"; "average force"; "explosio
 | Key points 1–9 | Ft; J vector; mv; N s; impulse = change; conservation; e; fixed-plane components and KE loss; sphere equations | — | H6 p153–154 |
 
 ### Printed warnings
-"Contact time" is needed before a force can be found (p121). Impact does not conserve mechanical energy; gravity's impulse is neglected over a very short contact (p122, p126). Always draw before and after (p126). J the impulse symbol is not J the joule (p127). Draw diagrams in every collision question (p135, margin).
+"Contact time" is needed before a force can be found (p121). Impact does not conserve mechanical energy; gravity's impulse is neglected over a very short contact (p122, p126). Always draw before and after (p126). J the impulse symbol is not J the joule (p127). Ex 6.3 opens by saying diagrams are helpful in collision questions (p135).
 
 ### Level labels
 "A level only" at oblique impact of a sphere on a plane (p142). §5 oblique spheres is labelled **extension, beyond the specification** (p147); Ex 6.5 belongs to it. Exercise bars are colour-graded for difficulty.
@@ -134,13 +134,13 @@ Before / during / after ball diagrams with impulse arrow; collision strips with 
 
 | Point | Cambridge | Hodder | Oxford |
 |---|---|---|---|
-| Restitution statement | signed velocities (v2 − v1)/(u1 − u2) (C3 p21) | separation = e × approach, in speeds (p132) | both (p242) |
+| Restitution statement | signed velocities (v2 − v1)/(u1 − u2) (C3 p21) | separation = e × approach, in speeds (p132); signed velocities also (p133) | both (p242) |
 | e = 0 name | "perfectly inelastic" (C3 p21) | "perfectly inelastic" (p132) | "inelastic" (p242, p254) |
 | e range wording | 0 ≤ e ≤ 1, then "other" collisions have 0 < e < 1 | constant between 0 and 1 | 0 ≤ e ≤ 1 (p242), but "in general" 0 < e < 1 in the summary (p254) |
 | Impulse symbol | I | J | I |
 | Momentum unit | kg m s⁻¹ (N s equivalent) | N s | N s |
 | Variable force integral | limits t1 to t2 (C3 p8) | first written with δt, then 0 to T (p139) | 0 to t (p248) |
-| Order of teaching | impulse, variable force, conservation, restitution; oblique later | impulse, conservation, restitution, variable force, 2D, spheres | momentum with constant-force impulse and conservation (8.1), restitution (8.2), impulse including variable force (8.3) |
+| Order of teaching | impulse, variable force, conservation, restitution; oblique later | impulse (variable force first, p123), conservation, restitution, variable force again, 2D, spheres | momentum with constant-force impulse and conservation (8.1), restitution (8.2), impulse including variable force (8.3) |
 | Oblique wall impacts | A badge for speed-and-angle form only | all "A level only" (p142) | i, j form unflagged; speed-and-angle (review Q13) and inclined-plane (8.2B Q12–13) items flagged |
 | Oblique sphere–sphere | not taught | extension beyond specification (p147) | set, not taught on the supplied pages (p251 missing); mostly unflagged |
 

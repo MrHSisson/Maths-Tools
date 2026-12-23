@@ -65,7 +65,7 @@ export function ToolsSection({ phone, onOpen, compact = false }: {
   const [feat, setFeat] = useState<Partial<Record<FeatureKey, Tri>>>({});
 
   const featureOptions = FEATURES;
-  // The Project plan's feature tracker lists only the standard ToolShell tools: Depth, representations,
+  // The Project dashboard's feature tracker lists only the standard ToolShell tools: Depth, representations,
   // calibration and the rest do not exist for Decision, Studio pages, sandboxes or workshop pages.
   const scoped = useMemo(() => TOOLS.filter(t => t.kind === kind && (!compact || t.shell === "ToolShell")), [kind, compact]);
   const strands = useMemo(() => [...new Set(scoped.map(t => t.category))], [scoped]);

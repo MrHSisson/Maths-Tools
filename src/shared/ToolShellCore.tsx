@@ -394,7 +394,7 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
   const [narrowDrawerOpen, setNarrowDrawerOpen] = useState(false);
   // Phone: a click-through start (topic → mode) before the tool itself; a shared link that already names a setup skips it.
   // the restyled laptop opens a tool with sub-tools on a Topics page that lists them (as the Decision tools do); a link that names a tool, mode or level goes straight in
-  const [topicsOpen, setTopicsOpen] = useState(() => typeof window !== "undefined" && !/[?&](mode|tool|level)=/.test(window.location.search));
+  const [topicsOpen, setTopicsOpen] = useState(() => typeof window !== "undefined" && Object.keys(config.tools).length > 1 && !/[?&](mode|tool|level)=/.test(window.location.search));   // one sub-tool has nothing to choose
   const [narrowStarted, setNarrowStarted] = useState(() => typeof window !== "undefined" && /[?&](mode|tool|level)=/.test(window.location.search));
   const [launchStep, setLaunchStep] = useState<"topic" | "mode">(() => (Object.keys(config.tools).length > 1 ? "topic" : "mode"));
   // Phone Back: the start screens (topic → mode → tool) are React state, so the phone's Back swipe would skip
@@ -1003,13 +1003,13 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
     </div>
   );
   const topRow = onTopics ? (
-    <div className="flex items-center gap-3">
+    <div className="mx-auto flex max-w-2xl items-center gap-4 pt-6">
       {homeBtn}
       <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{config.pageTitle}</h1>
     </div>
   ) : (
     <div className="flex items-center gap-x-8 rounded-2xl border border-slate-300 bg-white px-8 py-5 shadow-card [&_.qo-pill]:h-10 [&_.qo-pill]:py-0 [&_[data-saved-split]>button]:h-10 [&_button]:whitespace-nowrap">
-      {!onTopics
+      {hasSubs
         ? <button onClick={() => setTopicsOpen(true)} className="shrink-0 text-sm font-medium text-slate-500 hover:text-slate-800">‹ Topics</button>
         : homeBtn}
       <div className="min-w-0 shrink-0">
@@ -1029,14 +1029,23 @@ export const ToolShellCore = ({ config, infoSections, generateQuestion, generate
       </div>
     </div>
   );
+  // the laptop's topic menu: a centred stack of large cards, one per sub-tool, saying what it is for (as the phone's menu does)
   const topicsPage = (
-    <div>
-      <p className="mb-4 text-sm text-slate-500">{hasSubs ? "Choose a topic to practise." : "Open the tool."}</p>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="mx-auto max-w-2xl">
+      {config.purpose && <p className="mb-2 max-w-2xl text-lg leading-snug text-slate-600">{config.purpose}</p>}
+      <p className="mb-6 text-sm font-semibold uppercase tracking-wider text-slate-400">Choose a topic</p>
+      <div className="flex flex-col gap-4">
         {toolKeys.map(k => (
-          <div key={k} className="relative rounded-2xl border border-slate-300 bg-white shadow-card transition hover:shadow-lift">
-            <button onClick={() => { selectTool(k); setTopicsOpen(false); }} className="block w-full rounded-2xl p-5 pr-14 text-left text-lg font-semibold text-slate-900">{config.tools[k].name}</button>
-            <button onClick={() => { setAboutAt(k); setIsInfoOpen(true); }} title={`About ${config.tools[k].name}`} aria-label={`About ${config.tools[k].name}`} className="absolute right-3 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-800"><Info size={18} /></button>
+          <div key={k} className="group relative overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-card transition hover:-translate-y-0.5 hover:shadow-lift">
+            <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-indigo-600" />
+            <button onClick={() => { selectTool(k); setTopicsOpen(false); }} className="flex min-h-[104px] w-full items-center gap-4 py-5 pl-8 pr-16 text-left">
+              <span className="min-w-0 flex-1">
+                <span className="block text-2xl font-semibold leading-tight text-slate-900">{config.tools[k].name}</span>
+                {config.tools[k].purpose && <span className="mt-2 block text-base leading-snug text-slate-500">{config.tools[k].purpose}</span>}
+              </span>
+              <span aria-hidden className="text-2xl text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-indigo-600">›</span>
+            </button>
+            <button onClick={() => { setAboutAt(k); setIsInfoOpen(true); }} title={`About ${config.tools[k].name}`} aria-label={`About ${config.tools[k].name}`} className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-800"><Info size={18} /></button>
           </div>
         ))}
       </div>

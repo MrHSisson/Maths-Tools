@@ -185,7 +185,7 @@ Ink gestures that start on controls pass through without dots, even beside recen
 **For:** the same picture meaning the same thing wherever a student meets it. **How it works:** bar model, number line, area model, algebra tiles, negative counters, prime factor tiles, place value table and ratio table are the site's visual vocabulary; new pictures must start from one of them. The Matrix shows which tool uses which.
 
 ### Techniques guide
-**For:** reusable blocks of worked-example steps (solving a linear equation, substituting back) so many tools explain the same move the same way. **Status:** the wording of each move is in the Techniques guide (Project plan); tools are being brought into line with it one at a time.
+**For:** reusable blocks of worked-example steps (solving a linear equation, substituting back) so many tools explain the same move the same way. **Status:** the wording of each move is in the Techniques guide (Project dashboard); tools are being brought into line with it one at a time.
 
 ### Smoke tests
 **For:** catching a broken question before a teacher meets it. **How it works:** every tool is run through 40 questions per tab and level; the tests fail on a crash, a repeated question key or any maths that will not draw. The Matrix shows which tools are covered.
@@ -210,5 +210,11 @@ Deck authoring includes **Lesson thread**: every slide in order with one optiona
 
 ## Knowledge Base
 
+### Dashboard button on a phone
+**For:** reaching the Project dashboard from any page on a phone. Logged in, a small button floats at the bottom left; drag it out of the way. It opens the dashboard as a pop-up.
+
+### Reveal answer on a phone
+**For:** checking an answer without the full working. Worked Example on a phone has Show the working and Reveal answer as separate buttons.
+
 ### MC reader
-Open the Knowledge Base tab in the Project plan. Expand an option and choose an available chapter. Back returns to the topic list or the card you opened it from. Choose a section to read the existing mathematics, tables and evidence. Expand the review panel to see limitations and reach the private source index.
+Open the Knowledge Base tab in the Project dashboard. Expand an option and choose an available chapter. Back returns to the topic list or the card you opened it from. Choose a section to read the existing mathematics, tables and evidence. Expand the review panel to see limitations and reach the private source index.

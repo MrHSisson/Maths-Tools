@@ -32,7 +32,7 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllEnvs());
 
-describe("shared project plan", () => {
+describe("shared project dashboard", () => {
   it("opens from a ?plan link on any address", () => {
     expect(planRequestedByUrl("?plan")).toBe(true);
     expect(planRequestedByUrl("?mode=example&plan=1")).toBe(true);
