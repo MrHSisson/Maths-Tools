@@ -102,7 +102,7 @@ Letters used for the unknown powers: a, b, c; α, β, γ; x, y, z; a fourth is �
 | P5 | Only quantities of the same dimensions can be added or subtracted, and the result has those dimensions | same dimensions need not mean same units | C2 p8 |
 | P6 | An equation is consistent when all its terms have the same dimensions | an inconsistent equation is certainly wrong; a consistent one is not necessarily right | H p206–207; L1m report on L1-1 |
 | P7 | Replacing a dimensional constant by its value hides its dimensions: h = 5t² no longer looks consistent | | H p207 |
-| P8 | A formula may be predicted as a product of powers with a dimensionless constant, by equating the powers of M, L and T | only when the quantity is a product of powers; a sum such as ut + ½at² cannot be predicted. Forms in the sources also have a constant with dimensions (C-6(b)), no constant (C-9(b), C-10(b), L1-10(b), MP-8, 2C-13) or ∝ (C-19, OB-6) | C2 p16; H p207–209; O p226 |
+| P8 | A formula may be predicted as a product of powers with a dimensionless constant, by equating the powers of M, L and T | only when the quantity is a product of powers; a sum such as ut + ½at² cannot be predicted. Forms in the sources also have a constant with dimensions (C-6(b)), no constant (C-9(b), C-10(b), L1-10(b), MP-8, MP-9(b), 2C-13, 2C-14) or ∝ (C-19, OB-6) | C2 p16; H p207–209; O p226 |
 | P9 | The right-hand side can involve no more than three independent quantities | with four or more unknown powers there are only three equations | H p209 |
 | P10 | The choice of quantities is a modelling assumption and may need review | | H p209 |
 | P11 | The method does not give the dimensionless constant | it needs data or mechanics (H Ex 9.5, H-3, H-4, H-5); with data, keep one consistent set of units | H p208 |
@@ -134,9 +134,9 @@ Variations inside styles that are easy to miss (each is a case row):
 - the left side is dimensionless (2C-13, 2C-14);
 - the answer is a family in terms of one power (2C-13(a));
 - the equation is a quotient to rearrange (MP-18);
-- the constant in the form has dimensions (C-6(b)), or no constant is printed (C-9(b), C-10(b), L1-10(b), MP-8);
+- the constant in the form has dimensions (C-6(b)), or no constant is printed (C-9(b), C-10(b), L1-10(b), MP-8, MP-9(b), 2C-14);
 - the form has a negative sign (C-3);
-- a bracketed difference or product carries the power (2C-11, C-9(b));
+- a bracketed difference or product carries the power (2C-11, C-9(b), H Ex 9.5);
 - the unknown power sits in a denominator (L1-10(b), MP-18);
 - the left side must be worked out from words (L1-9(b));
 - repair an inconsistent term (2B-10);
@@ -180,7 +180,7 @@ By set: current paper F1 4, F2 2, F3 4, F4 2, F5 5, F6 2, F7 1 (20 entries, 64 m
 
 ### 5.2 Repeats and shared contexts
 - L1-5 is MP-13 (printed "© AQA 2009"); L1-6 is MP-16 ("© AQA 2008"). Identical questions.
-- Same context, different question (J): height reached by a ball (C-2 thrown up; L1-5 and H-5 bouncing); waves (L1-6, H-2, OB-9 speed; C-9 wavelength); leaking tank (C-19, L1-4, OB-6, H-3); flow in a pipe (L1-9, H-7, OB-10); pendulum (C-18(b), L1-8, WE 2.10, H p207, O Ex 2); path of a projectile (C-7, 2B-10, H-6); lifetime of a planet or star (C-14, L1-7, H-10).
+- Same context, different question (J): height reached by a ball (C-2 thrown up; L1-5 and H-5 bouncing); waves (L1-6, H-2, OB-9 speed; C-9 wavelength); leaking tank (C-19, L1-4, OB-6, H-3); flow in a pipe (L1-9, H-7, OB-10); pendulum (C-18(b), L1-8, WE 2.10, H p207, O Ex 2); path of a projectile (C-7, 2B-10, H-6); lifetime of a planet or star (C-14, L1-7, H-10); vibrating string (L1-3, 2C-12, MP-12, OB-8); sphere falling through liquid (H Ex 9.5, H-8, MP-14(c), OA-10); orbits (C-5, C-10, L1-10, H-11).
 
 ## 6. Exam entries by working step
 
