@@ -169,3 +169,27 @@ Made by a second agent (Claude) against the source pages. Not an approval.
 **Other changes.** P05 also gains L2-16(b)(i). P06 gains L1-23(b) and L2-16(b)(iii); P13 gains L1-18(b), L1-18(c), L1-22(c) and L2-16(b)(iii), all from "one correct", "two correct" or follow-through wording. P49 gains a refusal (L1-29(b)), P12 a refusal (L1-7(d)). New points P50 (decimal where π is asked for), P51 (angle left as an inverse function), P52 (work shown in another part) and P53 (negative reaction as proof of losing contact). Two printed defects added (L2-2(b), L2-9(b)(ii)). There are now 53 points and 1144 verdicts.
 
 **Not checked.** Most report pages (Cm pp20–24, L1m pp40–43, L2m p49) and all question pages were read as extracted text only, so symbols and diagrams lost there were not seen. Textbook claims were compared with the pages for C7 pp9–11 (text), H pp163, 297–299 and O pp267, 767 only; the rest stand on the earlier audits. The style counts in catalogues §6, the family table, the labels in parts.csv and the choice of parts in which each point could arise were read for sense, not recounted.
+
+## K. Final blocker audit: exam side (23 Dec 2026)
+
+Made by a fresh agent (Claude) that trusted neither §I nor §J. An agent audit and its fixes, not an approval.
+
+**Coverage.** Every page of the three packs was viewed as an image: question pages C 1–16, L1 1–21, L2 1–22; scheme and report pages Cm 2–24, L1m 2–43, L2m 2–49 (page 1 of each scheme pack is blank). All 53 points were read against those pages, looking for parts with the opposite verdict and for missing parts. The exam statements in the roadmap, catalogues and guide were read against the same pages.
+
+**Reading rule now used throughout.** Where a scheme says what its method mark is for and has a separate mark for a correct equation, that wording settles the verdict. P05, P07 and P14 already used it; P01, P04, P06, P08 and P13 did not, so silence was overstated and neighbouring points disagreed. The rule is stated in catalogues §10, and the notes in points.csv say "by the wording" where it was used.
+
+**Blockers found and fixed**
+
+| Was | Now |
+|---|---|
+| P08: ignoring the forces at a slack, leaving or top point, 2 of 15 refuse and 13 silent. With P10 (speed zero at the top is credited for a wire) this invited crediting speed zero for a string or track | 15 of 15 refuse the marks for the condition; the string and wire cases are now contrasted in the text |
+| P01: a constant-acceleration formula on a curve, 5 of 44 refuse and 38 silent | 32 refuse the method mark (5 outright, 27 because the mark is for an energy equation), 1 gives, 11 silent |
+| P04: a wrong height, 12 of 44 give and 31 silent, no current part giving | 32 give the method mark or a first mark (6 current), 12 silent, none refuses. C-28(a) moved: it gives its method mark and refuses its last |
+| P06: a wrong sign with every term present, 12 of 38 give, "all legacy" | 22 give (2 current), 16 silent |
+| P34: an assumption or decision with no reason, 12 of 18 give full marks | 12 of 22: C-9(b), C-25(b), C-28(c) and L2-10(b)(iii) were missing and all refuse. The text now says how to tell from the question and its marks |
+
+**Other changes.** P07: 12 to 17 refuse. P13: 17 to 30 give. P26, P27 and P28: a scheme that asks for a "correct" or "accurate" diagram now counts as refusing the error (4 of 10, 4 of 10, 6 of 12), which replaces the "1 of 10" in §I. P32 reworded to naming only one of light and inextensible; C-27(c) refuses, because it needs both. P07, P08, P10 and P32 now have lines in catalogues §10, and a line on a number used for g was added. There are 53 points and 1148 verdicts.
+
+**No contradiction found** in the other points, the family table and chain shapes, the form and "show that" counts, the lists of modelling, friction and figure entries, or the errors cited from reports. These were compared while viewing the pages, not recounted; the error citations (catalogues §9.1) were spot-matched, not checked one by one.
+
+**Not checked.** Textbook claims, formula derivations and the maths of the entries (left to the second auditor). Verdicts drawn from the wording of a mark are a reading (J): no script or examiner has confirmed them. Where a scheme prints bare codes only, the verdict stays "don't say". The parts a point could arise in were tested for omissions but remain a judgement.

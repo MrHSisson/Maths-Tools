@@ -260,14 +260,18 @@ Difficulties that are not one of these kinds: L1-3 and L1-5 (worry that the mass
 
 The full tables, with every part, page and condition, are in [counts.md](counts.md) (53 points, from [points.csv](points.csv)). Lines below pick out what a teacher is likely to ask. "Don't say" means neither scheme nor report settles it for that part; it is not a refusal.
 
+**How a verdict is read.** Some schemes name the error. Others say what the method mark is for ("a three-term energy equation", "resolves towards the centre") and then have a separate mark for a correct equation. Work without the named content does not earn that method mark; work with it, but with an error, does. Where only bare codes are printed (M1 A1), the verdict is "don't say". The note beside each part in counts.md says "by the wording" where this reading was used.
+
 **Methods**
-- Speed on a curve from a constant-acceleration formula: 5 of 44 refuse [P01], 1 of 44 gives [P01] (L2-14(a), whose own (b)(i) refuses it), 38 of 44 don't say [P01] (C-12(a) and L1-32(a) have reports calling it incorrect or not valid).
+- Speed on a curve from a constant-acceleration formula: 32 of 44 refuse the method mark [P01] (5 outright, 27 because the mark is for an energy equation), 1 of 44 gives [P01] (L2-14(a), whose own (b)(i) refuses it), 11 of 44 don't say [P01]. The C-12(a) and L1-32(a) reports call it incorrect or not valid.
 - The same formula on a straight section or in free flight: 3 of 3 give [P02] (L2-12(b), L2-16(a), L2-16(d)).
 - A potential energy term at each point instead of one height change: 7 of 44 print an allowance [P03]; none refuses.
-- A wrong height change in an energy equation: 12 of 44 still give some credit [P04], 1 of 44 refuses the last mark [P04] (C-28(a)), 31 of 44 don't say [P04].
+- A wrong height change in an energy equation: 32 of 44 still give the method mark or a first mark [P04], 12 of 44 don't say [P04]. The mark for a correct equation or answer is lost; C-28(a) also needs the height correct for its last mark.
 - One of two kinetic energy terms left out: 14 of 29 refuse the method mark [P05], 4 of 29 give at least one mark [P05] (L1-13(a) by its alternative method, L2-10(b)(i), L2-16(b)(i), L2-19(b)), 11 of 29 don't say [P05].
-- Sine for cosine, or the reverse: 17 of 65 still give the method mark [P13] (1 current, 16 legacy), 48 of 65 don't say [P13].
-- Wrong sign with every term present: 12 of 38 still give a method mark [P06]; 26 of 38 don't say [P06].
+- Sine for cosine, or the reverse: 30 of 65 still give the method mark [P13] (2 current, 28 legacy), 35 of 65 don't say [P13].
+- Wrong sign with every term present: 22 of 38 still give a method mark [P06]; 16 of 38 don't say [P06].
+- The weight or the acceleration left out of the radial equation: 17 of 29 refuse a method mark [P07], 1 of 29 gives it [P07] (L2-14(b)(ii)), 11 of 29 don't say [P07].
+- The forces at the slack, leaving or top point not considered, for example speed taken as zero there: 15 of 15 refuse the marks for the condition [P08]. For a ring or wire, speed zero at the top is the limiting case and is credited: 2 of 2 give [P10]; going right round then needs v > 0 stated or deduced.
 - Only one string's tension in a two-string equation: 5 of 8 refuse [P14]; 3 of 8 don't say [P14].
 - Setting T or R to zero at the critical point: 15 of 15 give [P09]. Showing instead that the reaction is negative at the end of the arc: 1 of 1 gives [P53] (L2-10(b)(iii)).
 - Work for one part shown inside another: 6 of 6 give [P52] (L1-8(b), L2-8(b)(ii), L2-8(c)(i), L2-11(b), L2-11(c), L2-13(a)); the other parts were not counted, as their schemes do not raise it.
@@ -285,13 +289,14 @@ The full tables, with every part, page and condition, are in [counts.md](counts.
 - ≥ for >: 1 of 6 condones it [P23] (C-9(b)); 5 of 6 don't say [P23].
 
 **Diagrams**
-- An added force: 1 of 10 refuses in the scheme [P26] (C-5(a)); 9 of 10 don't say [P26], though five of those reports name it as an error.
-- A real force left off: 2 of 10 refuse [P27] (C-5(a), L2-13(a)); 1 of 10 condones a missing normal reaction [P27] (C-21(a)); 7 of 10 don't say [P27].
-- A force or acceleration in the wrong direction: 2 of 12 refuse [P28] (L2-9(a), friction towards the centre; C-10(b)(ii)); 10 of 12 don't say [P28]. Missing arrows or labels: 2 of 10 refuse [P29].
+- An added force: 4 of 10 refuse [P26] (C-5(a) outright; C-21(a), L2-22(a) and L2-23(a) ask for an accurate or correct diagram); 6 of 10 don't say [P26], though three of those reports name it as an error.
+- A real force left off: 4 of 10 refuse [P27] (C-5(a), L2-13(a), L2-22(a), L2-23(a)); 1 of 10 condones a missing normal reaction [P27] (C-21(a)); 5 of 10 don't say [P27].
+- A force or acceleration in the wrong direction: 6 of 12 refuse [P28] (L2-9(a), friction towards the centre; C-10(b)(ii); and C-5(a), C-21(a), L2-22(a), L2-23(a), which ask for a correct or accurate diagram); 6 of 12 don't say [P28]. Missing arrows or labels: 2 of 10 refuse [P29].
 
 **Modelling and explanation**
 - The object is a particle: 8 of 10 credit it [P30]; 2 of 10 don't say [P30]. Air resistance ignored or added: 12 of 13 credit it [P31]; 1 of 13 rules it out [P31] (L2-6(b), where the question says not to refer to air resistance).
-- An assumption or decision with no effect or reason: 12 of 18 give full marks [P34]; 6 of 18 do not [P34] (C-21(c), C-23(c), L2-6(b), L2-6(c), L2-12(c), L2-25(b)(ii)). C-21(c), C-23(c), L2-6(b), L2-6(c) and L2-25(b)(ii) ask for the effect or reason; L2-12(c) asks only for a comment.
+- An assumption or decision with no effect or reason: 12 of 22 give full marks [P34]; 10 of 22 do not [P34] (C-9(b), C-21(c), C-23(c), C-25(b), C-28(c), L2-6(b), L2-6(c), L2-10(b)(iii), L2-12(c), L2-25(b)(ii)). Read the question and its marks: "state one" for 1 mark needs no reason; a 2-mark part that asks to explain, give a reason or comment needs one. Exceptions: L2-12(c) is 1 mark for a comment and needs the effect; L2-23(d) says explain, but "decrease" and "¼" earn both marks.
+- Light or inextensible as an assumption about the string: 2 of 6 credit either one [P32]; 1 of 6 needs both for its one mark [P32] (C-27(c), which asks for two); 3 of 6 don't say [P32].
 - Repeating the question: 1 of 12 refuses [P33] (C-13(d)); 11 of 12 don't say [P33], with the L2-6(b) and L2-9(c) reports naming it as a weakness.
 - Not stating equilibrium when explaining a force: 2 of 3 refuse [P35] (C-21(a), L1-30(a)); 1 of 3 doesn't say [P35].
 
@@ -302,6 +307,7 @@ The full tables, with every part, page and condition, are in [counts.md](counts.
 - g = 9.81 for 9.8: 2 of 46 print an answer for it [P46] (L1-12(a), L1-12(b)); 44 of 46 don't say [P46]. C-17 itself tells students to use 9.81.
 - With g = 10 given, C-12(a) asks for 1 significant figure with no allowance; C-23(a)(b) ask for 1 but condone AWRT 1.2 and 5.6. The questions do not ask for 1 significant figure (current record §9).
 - An algebraic answer left unsimplified: 8 of 36 accept it [P49]; 4 of 36 refuse the last mark [P49] (L1-13(b)(i), L1-29(b), L2-1(a), L2-3(a)); 24 of 36 don't say [P49].
+- A number put in for g where the answer is asked in terms of g: the C-24 and L1-23(a) reports name it as a weakness and L1-13(b)(i) needs g in its answer, but no scheme or report states the mark lost.
 - A final angle left as an inverse sine, cosine or tangent: 1 of 14 refuses the last mark [P51] (L1-21(b)); 13 of 14 don't say [P51].
 - A decimal without π where the question asks for the answer in terms of π: 1 of 2 refuses [P50] (L2-8(a)); 1 of 2 doesn't say [P50].
 

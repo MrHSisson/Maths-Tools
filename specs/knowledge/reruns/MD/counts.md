@@ -172,13 +172,38 @@ Could arise in 44 parts.
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
 | Gives the mark | 1 of 44 | 0 | 1 | L2-14(a) |
-| Refuses the mark | 5 of 44 | 1 | 4 | C-23(a), L1-6(a), L2-10(b)(i), L2-14(b)(i), L2-16(b)(i) |
-| Scheme doesn't say | 38 of 44 | 5 | 33 | C-9(a), C-12(a), C-12(c), C-16(c), C-28(a), L1-2(a), L1-4(a), L1-4(b), L1-9(a), L1-11(a), L1-13(a), L1-13(b)(i), L1-15(a), L1-16(a), L1-19(a), L1-21(a), L1-23(a), L1-24(a), L1-26(a), L1-26(b), L1-27(a), L1-29(a), L1-32(a), L2-1(a), L2-3(a), L2-5(a), L2-5(b), L2-7(a), L2-12(a)(i), L2-19(b), L2-19(c), L2-21(a), L2-21(b)(ii), L2-24(a), L2-26(a), L2-28(a), L2-28(b)(ii), L2-30(b) |
+| Refuses the mark | 32 of 44 | 6 | 26 | C-9(a), C-12(a), C-12(c), C-16(c), C-23(a), C-28(a), L1-2(a), L1-4(a), L1-6(a), L1-9(a), L1-11(a), L1-13(a), L1-13(b)(i), L1-15(a), L1-19(a), L1-21(a), L1-23(a), L1-24(a), L1-26(a), L1-27(a), L1-32(a), L2-1(a), L2-3(a), L2-5(a), L2-5(b), L2-7(a), L2-10(b)(i), L2-12(a)(i), L2-14(b)(i), L2-16(b)(i), L2-19(b), L2-19(c) |
+| Scheme doesn't say | 11 of 44 | 0 | 11 | L1-4(b), L1-16(a), L1-26(b), L1-29(a), L2-21(a), L2-21(b)(ii), L2-24(a), L2-26(a), L2-28(a), L2-28(b)(ii), L2-30(b) |
 
-- C-12(a) (p. Cm 6, 21-22): the report calls the attempt incorrect without stating the mark
+- C-9(a) (p. Cm 5, 21): by the wording of the method mark: it is for an energy equation
+- C-12(a) (p. Cm 6, 21-22): by the wording of the method mark: it is for an energy equation; the report calls the attempt incorrect
+- C-12(c) (p. Cm 7, 21-22): by the wording of the method mark: it is for an energy equation
+- C-16(c) (p. Cm 11): by the wording of the method mark: it is for an energy equation
+- C-28(a) (p. Cm 19): by the wording of the method mark: it is for an energy equation
+- L1-2(a) (p. L1m 3, 38): by the wording of the method mark: it is for an energy equation
+- L1-4(a) (p. L1m 4-5, 38): by the wording of the method mark: it is for an energy equation
 - L1-6(a) (p. L1m 6): the energy method mark is not given for it
-- L1-32(a) (p. L1m 36-37, 43): the report says the method is not valid, although it reaches the printed result, without stating the mark
+- L1-9(a) (p. L1m 10, 39): by the wording of the method mark: it is for an energy equation
+- L1-11(a) (p. L1m 12, 39): by the wording of the method mark: it is for an energy equation
+- L1-13(a) (p. L1m 15, 40): by the wording of the method mark: it is for an energy equation
+- L1-13(b)(i) (p. L1m 16, 40): by the wording of the method mark: it is for an energy equation
+- L1-15(a) (p. L1m 18, 40): by the wording of the method mark: it is for an energy equation
+- L1-19(a) (p. L1m 22, 41): by the wording of the method mark: it is for an energy equation
+- L1-21(a) (p. L1m 25, 41): by the wording of the method mark: it is for an energy equation
+- L1-23(a) (p. L1m 27, 42): by the wording of the method mark: it is for an energy equation
+- L1-24(a) (p. L1m 28, 42): by the wording of the method mark: it is for an energy equation
+- L1-26(a) (p. L1m 30, 42): by the wording of the method mark: it is for an energy equation
+- L1-27(a) (p. L1m 31, 42): by the wording of the method mark: it is for an energy equation
+- L1-32(a) (p. L1m 36-37, 43): by the wording of the method mark: it is for an energy equation; the report says the method is not valid, although it reaches the printed result
+- L2-1(a) (p. L2m 2, 45): by the wording of the method mark: it is for an energy equation
+- L2-3(a) (p. L2m 4, 45): by the wording of the method mark: it is for an energy equation
+- L2-5(a) (p. L2m 6, 45): by the wording of the method mark: it is for an energy equation
+- L2-5(b) (p. L2m 6-7, 45): by the wording of the method mark: it is for an energy equation
+- L2-7(a) (p. L2m 9, 46): by the wording of the method mark: it is for an energy equation
+- L2-12(a)(i) (p. L2m 16, 47): by the wording of the method mark: it is for an energy equation
 - L2-14(a) (p. L2m 21): ball released level with the pivot, speed found directly below it
+- L2-19(b) (p. L2m 29, 48): by the wording of the method mark: it is for an energy equation
+- L2-19(c) (p. L2m 29, 48): by the wording of the method mark: it is for an energy equation
 
 **[P02] Uses a constant-acceleration formula on a straight section or in free flight**
 
@@ -202,23 +227,40 @@ Could arise in 44 parts.
 | Refuses the mark | 0 of 44 | 0 | 0 | none |
 | Scheme doesn't say | 37 of 44 | 6 | 31 | C-9(a), C-12(a), C-12(c), C-16(c), C-23(a), C-28(a), L1-2(a), L1-4(b), L1-6(a), L1-11(a), L1-16(a), L1-19(a), L1-21(a), L1-23(a), L1-24(a), L1-26(a), L1-26(b), L1-27(a), L1-29(a), L1-32(a), L2-5(a), L2-5(b), L2-7(a), L2-10(b)(i), L2-12(a)(i), L2-14(a), L2-14(b)(i), L2-16(b)(i), L2-19(b), L2-19(c), L2-21(a), L2-21(b)(ii), L2-24(a), L2-26(a), L2-28(a), L2-28(b)(ii), L2-30(b) |
 
-**[P04] Has a wrong height change in the energy equation**
+**[P04] Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark)**
 
 Could arise in 44 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark | 12 of 44 | 0 | 12 | L1-2(a), L1-9(a), L1-15(a), L1-16(a), L2-5(a), L2-5(b), L2-7(a), L2-10(b)(i), L2-12(a)(i), L2-14(b)(i), L2-16(b)(i), L2-19(b) |
-| Refuses the mark | 1 of 44 | 1 | 0 | C-28(a) |
-| Scheme doesn't say | 31 of 44 | 5 | 26 | C-9(a), C-12(a), C-12(c), C-16(c), C-23(a), L1-4(a), L1-4(b), L1-6(a), L1-11(a), L1-13(a), L1-13(b)(i), L1-19(a), L1-21(a), L1-23(a), L1-24(a), L1-26(a), L1-26(b), L1-27(a), L1-29(a), L1-32(a), L2-1(a), L2-3(a), L2-14(a), L2-19(c), L2-21(a), L2-21(b)(ii), L2-24(a), L2-26(a), L2-28(a), L2-28(b)(ii), L2-30(b) |
+| Gives the mark | 32 of 44 | 6 | 26 | C-9(a), C-12(a), C-12(c), C-16(c), C-23(a), C-28(a), L1-2(a), L1-4(a), L1-6(a), L1-9(a), L1-11(a), L1-13(a), L1-13(b)(i), L1-15(a), L1-16(a), L1-19(a), L1-21(a), L1-23(a), L1-24(a), L1-26(a), L1-27(a), L1-32(a), L2-1(a), L2-3(a), L2-5(a), L2-5(b), L2-7(a), L2-10(b)(i), L2-12(a)(i), L2-14(b)(i), L2-16(b)(i), L2-19(b) |
+| Refuses the mark | 0 of 44 | 0 | 0 | none |
+| Scheme doesn't say | 12 of 44 | 0 | 12 | L1-4(b), L1-26(b), L1-29(a), L2-14(a), L2-19(c), L2-21(a), L2-21(b)(ii), L2-24(a), L2-26(a), L2-28(a), L2-28(b)(ii), L2-30(b) |
 
-- C-12(a) (p. Cm 6, 21-22): the report names the error
-- C-23(a) (p. Cm 15, 23): the report calls it the main error
-- C-28(a) (p. Cm 19): last mark: needs the change in height shown clearly and correctly
+- C-9(a) (p. Cm 5, 21): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+- C-12(a) (p. Cm 6, 21-22): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct; the report names the error
+- C-12(c) (p. Cm 7, 21-22): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct, and it must involve cos θ
+- C-16(c) (p. Cm 11): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+- C-23(a) (p. Cm 15, 23): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct; the report calls the wrong height the main error
+- C-28(a) (p. Cm 19): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct, and the last mark needs the change in height shown clearly and correctly
 - L1-2(a) (p. L1m 3): a method mark for 1.2(1 − cos 25°) with sine in place of cosine; not the accuracy marks
+- L1-4(a) (p. L1m 4-5, 38): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+- L1-6(a) (p. L1m 6, 39): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
 - L1-9(a) (p. L1m 10, 39): the energy method mark comes before the height, which has its own method and accuracy marks
+- L1-11(a) (p. L1m 12, 39): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+- L1-13(a) (p. L1m 15, 40): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+- L1-13(b)(i) (p. L1m 16, 40): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct, and it must include a sin θ term
 - L1-15(a) (p. L1m 18, 40): the energy method mark is for ½mu² = ½mv² − mgh; finding the height has its own marks
 - L1-16(a) (p. L1m 19, 40): method mark for ½mv² = mgh
+- L1-19(a) (p. L1m 22, 41): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+- L1-21(a) (p. L1m 25, 41): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+- L1-23(a) (p. L1m 27, 42): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+- L1-24(a) (p. L1m 28, 42): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+- L1-26(a) (p. L1m 30, 42): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+- L1-27(a) (p. L1m 31, 42): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+- L1-32(a) (p. L1m 36-37, 43): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+- L2-1(a) (p. L2m 2, 45): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct, and it must include a trig term
+- L2-3(a) (p. L2m 4, 45): by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct, and it must include a trig term
 - L2-5(a) (p. L2m 6): the last mark follows through a slip such as h = 2a
 - L2-5(b) (p. L2m 6-7): one accuracy mark follows through errors in height
 - L2-7(a) (p. L2m 9, 46): one mark for any one term considered, and the method mark for an equation with kinetic and potential energy; the report names the error
@@ -254,15 +296,16 @@ Could arise in 10 parts.
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
 | Gives the mark | 0 of 10 | 0 | 0 | none |
-| Refuses the mark | 1 of 10 | 1 | 0 | C-5(a) |
-| Scheme doesn't say | 9 of 10 | 1 | 8 | C-21(a), L1-28(c)(i), L2-8(c)(i), L2-9(a), L2-11(a), L2-13(a), L2-16(b)(ii), L2-22(a), L2-23(a) |
+| Refuses the mark | 4 of 10 | 2 | 2 | C-5(a), C-21(a), L2-22(a), L2-23(a) |
+| Scheme doesn't say | 6 of 10 | 0 | 6 | L1-28(c)(i), L2-8(c)(i), L2-9(a), L2-11(a), L2-13(a), L2-16(b)(ii) |
 
 - C-5(a) (p. Cm 3): no other forces
+- C-21(a) (p. Cm 14, 23): the one diagram mark asks for an accurate diagram
 - L2-9(a) (p. L2m 12, 46): the report names it as an error without stating the mark
 - L2-11(a) (p. L2m 15, 47): the report names it as an error without stating the mark
 - L2-13(a) (p. L2m 19, 47): the report names it as an error without stating the mark
-- L2-22(a) (p. L2m 33, 49): the report names it as an error without stating the mark
-- L2-23(a) (p. L2m 34, 49): the report names it as an error without stating the mark
+- L2-22(a) (p. L2m 33, 49): the one diagram mark asks for a correct diagram; the report names it as an error
+- L2-23(a) (p. L2m 34, 49): the one diagram mark asks for a correct diagram; the report names it as an error
 
 **[P27] Leaves a real force off the diagram**
 
@@ -271,12 +314,14 @@ Could arise in 10 parts.
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
 | Gives the mark | 1 of 10 | 1 | 0 | C-21(a) |
-| Refuses the mark | 2 of 10 | 1 | 1 | C-5(a), L2-13(a) |
-| Scheme doesn't say | 7 of 10 | 0 | 7 | L1-28(c)(i), L2-8(c)(i), L2-9(a), L2-11(a), L2-16(b)(ii), L2-22(a), L2-23(a) |
+| Refuses the mark | 4 of 10 | 1 | 3 | C-5(a), L2-13(a), L2-22(a), L2-23(a) |
+| Scheme doesn't say | 5 of 10 | 0 | 5 | L1-28(c)(i), L2-8(c)(i), L2-9(a), L2-11(a), L2-16(b)(ii) |
 
 - C-21(a) (p. Cm 14, 23): the normal reaction may be left out; weight and friction may not
 - L2-11(a) (p. L2m 15, 47): the report names missing friction as an error
 - L2-13(a) (p. L2m 19): three forces must be evident; two distinct tensions may be shown in the calculations instead
+- L2-22(a) (p. L2m 33, 49): the one mark asks for a correct diagram
+- L2-23(a) (p. L2m 34, 49): the one mark asks for a correct diagram
 
 **[P28] Draws a force or acceleration in the wrong direction**
 
@@ -285,11 +330,15 @@ Could arise in 12 parts.
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
 | Gives the mark | 0 of 12 | 0 | 0 | none |
-| Refuses the mark | 2 of 12 | 1 | 1 | C-10(b)(ii), L2-9(a) |
-| Scheme doesn't say | 10 of 12 | 2 | 8 | C-5(a), C-21(a), L1-28(c)(i), L2-8(b)(ii), L2-8(c)(i), L2-11(a), L2-13(a), L2-16(b)(ii), L2-22(a), L2-23(a) |
+| Refuses the mark | 6 of 12 | 3 | 3 | C-5(a), C-10(b)(ii), C-21(a), L2-9(a), L2-22(a), L2-23(a) |
+| Scheme doesn't say | 6 of 12 | 0 | 6 | L1-28(c)(i), L2-8(b)(ii), L2-8(c)(i), L2-11(a), L2-13(a), L2-16(b)(ii) |
 
+- C-5(a) (p. Cm 3, 20): the one mark asks for a correct diagram
 - C-10(b)(ii) (p. Cm 6, 21): must be towards the centre
+- C-21(a) (p. Cm 14, 23): the one diagram mark asks for an accurate diagram
 - L2-9(a) (p. L2m 12): friction towards the centre scores nothing
+- L2-22(a) (p. L2m 33, 49): the one diagram mark asks for a correct diagram
+- L2-23(a) (p. L2m 34, 49): the one diagram mark asks for a correct diagram
 
 **[P29] Leaves arrows or labels off the diagram**
 
@@ -410,19 +459,19 @@ Could arise in 13 parts.
 - L2-19(d) (p. L2m 48): named as a suggested improvement
 - L2-6(b) (p. L2 3; L2m 8): the question says "without referring to air resistance"
 
-**[P32] Names the string as light or inextensible**
+**[P32] Names only one of light and inextensible as an assumption about the string**
 
 Could arise in 6 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark | 3 of 6 | 3 | 0 | C-12(b), C-13(d), C-27(c) |
-| Refuses the mark | 0 of 6 | 0 | 0 | none |
+| Gives the mark | 2 of 6 | 2 | 0 | C-12(b), C-13(d) |
+| Refuses the mark | 1 of 6 | 1 | 0 | C-27(c) |
 | Scheme doesn't say | 3 of 6 | 0 | 3 | L1-26(c), L2-8(d), L2-14(c) |
 
 - C-12(b) (p. Cm 7): either one
 - C-13(d) (p. Cm 8): as a limitation: the string may not be light
-- C-27(c) (p. Cm 18): both are needed for the one mark
+- C-27(c) (p. Cm 18): the question asks for two assumptions, and both are needed for the one mark
 
 **[P33] Repeats something already stated in the question as an assumption or limitation**
 
@@ -440,13 +489,13 @@ Could arise in 12 parts.
 
 **[P34] Gives an assumption, limitation or decision with no effect or reason (full marks)**
 
-Could arise in 18 parts.
+Could arise in 22 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark | 12 of 18 | 5 | 7 | C-5(c), C-12(b), C-13(d), C-15(b), C-27(c), L1-26(c), L2-8(d), L2-9(c), L2-14(c), L2-19(d), L2-23(d), L2-25(b)(i) |
-| Refuses the mark | 6 of 18 | 2 | 4 | C-21(c), C-23(c), L2-6(b), L2-6(c), L2-12(c), L2-25(b)(ii) |
-| Scheme doesn't say | 0 of 18 | 0 | 0 | none |
+| Gives the mark | 12 of 22 | 5 | 7 | C-5(c), C-12(b), C-13(d), C-15(b), C-27(c), L1-26(c), L2-8(d), L2-9(c), L2-14(c), L2-19(d), L2-23(d), L2-25(b)(i) |
+| Refuses the mark | 10 of 22 | 5 | 5 | C-21(c), C-23(c), L2-6(b), L2-6(c), L2-12(c), L2-25(b)(ii), C-9(b), C-25(b), C-28(c), L2-10(b)(iii) |
+| Scheme doesn't say | 0 of 22 | 0 | 0 | none |
 
 - C-21(c) (p. Cm 14): one of the two marks only
 - C-23(c) (p. Cm 15): one of the two marks only
@@ -454,6 +503,10 @@ Could arise in 18 parts.
 - L2-6(c) (p. L2m 8): special case, one of the two marks
 - L2-12(c) (p. L2m 18, 47): the only mark needs the effect
 - L2-25(b)(ii) (p. L2m 37): one of the two marks only
+- C-9(b) (p. Cm 5): one of the two marks only: the inequality is needed as well
+- C-25(b) (p. Cm 17, 24): one of the two marks only: a reduced friction on a wet day and the comparison are both needed
+- C-28(c) (p. Cm 19): one of the two marks only: lower speed and the change in the angle are both needed
+- L2-10(b)(iii) (p. L2m 14-15): a decision needs the angle or the reaction worked out first
 
 **[P35] Does not state equilibrium (or no acceleration) when explaining a force**
 
@@ -501,23 +554,32 @@ Could arise in 38 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark | 12 of 38 | 0 | 12 | L1-2(b), L1-6(b)(i), L1-9(b), L1-13(b)(i), L1-15(b), L1-19(b), L1-23(b), L1-24(b), L1-29(b), L2-12(a)(ii), L2-14(b)(ii), L2-16(b)(iii) |
+| Gives the mark | 22 of 38 | 2 | 20 | C-12(c), C-23(b), L1-2(b), L1-6(b)(i), L1-9(b), L1-13(b)(i), L1-15(b), L1-19(b), L1-21(a), L1-23(b), L1-24(b), L1-27(b), L1-29(b), L2-1(b), L2-3(b), L2-3(c), L2-7(b), L2-10(b)(ii), L2-12(a)(ii), L2-14(b)(ii), L2-16(b)(iii), L2-20(c) |
 | Refuses the mark | 0 of 38 | 0 | 0 | none |
-| Scheme doesn't say | 26 of 38 | 5 | 21 | C-9(a), C-12(c), C-16(c), C-23(b), C-28(b), L1-4(b), L1-11(b), L1-21(a), L1-26(a), L1-27(b), L1-32(b), L2-1(b), L2-3(b), L2-3(c), L2-5(b), L2-7(b), L2-10(b)(ii), L2-19(a), L2-20(c), L2-21(b)(i), L2-21(b)(ii), L2-24(b), L2-26(a), L2-28(b)(i), L2-28(b)(ii), L2-30(a) |
+| Scheme doesn't say | 16 of 38 | 3 | 13 | C-9(a), C-16(c), C-28(b), L1-4(b), L1-11(b), L1-26(a), L1-32(b), L2-5(b), L2-19(a), L2-21(b)(i), L2-21(b)(ii), L2-24(b), L2-26(a), L2-28(b)(i), L2-28(b)(ii), L2-30(a) |
 
+- C-12(c) (p. Cm 7, 21-22): by the wording of the method mark: it is for forming the equation; a later mark needs it correct
+- C-23(b) (p. Cm 15, 23): by the wording of the method mark: it is for forming the equation; a later mark needs it correct
 - L1-2(b) (p. L1m 4): method mark; the accuracy mark needs correct signs
 - L1-6(b)(i) (p. L1m 6-7): method mark; the accuracy mark needs correct signs
 - L1-9(b) (p. L1m 10): method mark; the accuracy mark needs correct signs
 - L1-13(b)(i) (p. L1m 16): method mark; the accuracy mark needs correct signs
 - L1-15(b) (p. L1m 18): method mark; the accuracy mark accepts the reaction with either sign
 - L1-19(b) (p. L1m 23): method mark; the accuracy mark needs correct signs
+- L1-21(a) (p. L1m 25, 41): by the wording of the method mark: it is for forming the equation; a later mark needs it correct
 - L1-23(b) (p. L1m 27, 42): method mark is for three terms, two correct
 - L1-24(b) (p. L1m 28): method mark; the accuracy mark needs correct signs
+- L1-27(b) (p. L1m 31, 42): by the wording of the method mark: it is for forming the equation; a later mark needs it correct
 - L1-29(b) (p. L1m 34): method mark; the accuracy mark needs correct signs
-- L2-7(b) (p. L2m 9, 46): the report names a wrong direction and a sum for a difference
+- L2-1(b) (p. L2m 2, 45): by the wording of the method mark: it is for forming the equation; a later mark needs it correct
+- L2-3(b) (p. L2m 4, 45): by the wording of the method mark: it is for forming the equation; a later mark needs it correct
+- L2-3(c) (p. L2m 5, 45): by the wording of the method mark: it is for forming the equation; a later mark needs it correct
+- L2-7(b) (p. L2m 9, 46): by the wording of the method mark: it is for forming the equation; a later mark needs it correct; the report names a wrong direction and a sum for a difference
+- L2-10(b)(ii) (p. L2m 14, 46): by the wording of the method mark: it is for forming the equation; a later mark needs it correct
 - L2-12(a)(ii) (p. L2m 17): first mark accepts either sign of the resultant
 - L2-14(b)(ii) (p. L2m 22): method mark for any attempt at mv²/r, whatever the force
 - L2-16(b)(iii) (p. L2m 26, 47-48): an error in the resultant force loses its own mark, then is followed through
+- L2-20(c) (p. L2m 30, 48): by the wording of the method mark: it is for forming the equation; a later mark needs it correct
 - L2-28(b)(i) (p. L2m 40, 49): the report names direction errors
 
 **[P07] Leaves the weight or the acceleration out of the radial equation when neither is zero**
@@ -527,11 +589,11 @@ Could arise in 29 parts.
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
 | Gives the mark | 1 of 29 | 0 | 1 | L2-14(b)(ii) |
-| Refuses the mark | 12 of 29 | 1 | 11 | C-12(c), L1-9(b), L1-13(b)(i), L1-15(b), L1-19(b), L1-21(a), L1-23(b), L1-24(b), L1-27(b), L1-29(b), L2-1(b), L2-3(b) |
-| Scheme doesn't say | 16 of 29 | 1 | 15 | C-23(b), L1-2(b), L1-4(b), L1-6(b)(i), L1-11(b), L2-3(c), L2-7(b), L2-10(b)(ii), L2-12(a)(ii), L2-16(b)(iii), L2-20(c), L2-21(b)(i), L2-21(b)(ii), L2-26(a), L2-28(b)(i), L2-28(b)(ii) |
+| Refuses the mark | 17 of 29 | 2 | 15 | C-12(c), C-23(b), L1-9(b), L1-13(b)(i), L1-15(b), L1-19(b), L1-21(a), L1-23(b), L1-24(b), L1-27(b), L1-29(b), L2-1(b), L2-3(b), L2-3(c), L2-7(b), L2-10(b)(ii), L2-12(a)(ii) |
+| Scheme doesn't say | 11 of 29 | 0 | 11 | L1-2(b), L1-4(b), L1-6(b)(i), L1-11(b), L2-16(b)(iii), L2-20(c), L2-21(b)(i), L2-21(b)(ii), L2-26(a), L2-28(b)(i), L2-28(b)(ii) |
 
 - C-12(c) (p. Cm 7): method mark needs all three terms
-- C-23(b) (p. Cm 15, 23): the report calls leaving out the acceleration the main issue
+- C-23(b) (p. Cm 15, 23): the method mark uses the speed from (a), so leaving out the acceleration loses it; the report calls this the main issue
 - L1-9(b) (p. L1m 10): method mark needs all three terms
 - L1-13(b)(i) (p. L1m 16): method mark needs all three terms
 - L1-15(b) (p. L1m 18): method mark needs all three terms
@@ -543,23 +605,37 @@ Could arise in 29 parts.
 - L1-29(b) (p. L1m 34): method mark needs all three terms
 - L2-1(b) (p. L2m 2): method mark needs all three terms
 - L2-3(b) (p. L2m 4): method mark needs all three terms
-- L2-10(b)(ii) (p. L2m 14, 46): the report calls taking the acceleration as zero worrying
+- L2-3(c) (p. L2m 5, 45): the method mark is for Newton’s second law with U²/l
+- L2-7(b) (p. L2m 9, 46): the method mark is for resultant force = mv²/r
+- L2-10(b)(ii) (p. L2m 14, 46): one mark is for using mv²/r, so leaving out the acceleration loses it; the report calls taking it as zero worrying
+- L2-12(a)(ii) (p. L2m 17, 47): the method mark is for resultant force = mv²/r; a correct resultant alone still earns the first mark
 - L2-14(b)(ii) (p. L2m 22): method mark only, for any attempt at mv²/r
 
-**[P08] Works at the slack, leaving or top point without considering the forces there**
+**[P08] Works at the slack, leaving or top point without considering the forces there, for example by taking the speed there as zero (the marks for the condition)**
 
 Could arise in 15 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
 | Gives the mark | 0 of 15 | 0 | 0 | none |
-| Refuses the mark | 2 of 15 | 0 | 2 | L2-5(b), L2-19(a) |
-| Scheme doesn't say | 13 of 15 | 3 | 10 | C-9(a), C-16(c), C-28(b), L1-15(b), L1-21(b), L1-26(a), L1-32(b), L2-7(c), L2-10(b)(iii), L2-14(b)(iii), L2-24(b), L2-26(b), L2-30(a) |
+| Refuses the mark | 15 of 15 | 3 | 12 | C-9(a), C-16(c), C-28(b), L1-15(b), L1-21(b), L1-26(a), L1-32(b), L2-5(b), L2-7(c), L2-10(b)(iii), L2-14(b)(iii), L2-19(a), L2-24(b), L2-26(b), L2-30(a) |
+| Scheme doesn't say | 0 of 15 | 0 | 0 | none |
 
-- C-9(a) (p. Cm 5, 21): the report says this one issue dominated attempts
-- L1-26(a) (p. L1m 30, 42): the report says staying taut at the top was usually ignored
+- C-9(a) (p. Cm 5, 21): the marks for the condition are for the equation or statement about the forces at that point; the report says this one issue dominated attempts
+- C-16(c) (p. Cm 11): the marks for the condition are for the equation or statement about the forces at that point
+- C-28(b) (p. Cm 19): the marks for the condition are for the equation or statement about the forces at that point
+- L1-15(b) (p. L1m 18, 40): the marks for the condition are for the equation or statement about the forces at that point
+- L1-21(b) (p. L1m 25, 41): the marks for the condition are for the equation or statement about the forces at that point
+- L1-26(a) (p. L1m 30, 42): the marks for the condition are for the equation or statement about the forces at that point; the report says staying taut at the top was usually ignored
+- L1-32(b) (p. L1m 37, 43): the marks for the condition are for the equation or statement about the forces at that point
 - L2-5(b) (p. L2m 45): a general position is needed for both energy and the equation of motion
+- L2-7(c) (p. L2m 10, 46): the marks for the condition are for the equation or statement about the forces at that point
+- L2-10(b)(iii) (p. L2m 14-15, 46): the marks for the condition are for the equation or statement about the forces at that point
+- L2-14(b)(iii) (p. L2m 22, 47): the marks for the condition are for the equation or statement about the forces at that point
 - L2-19(a) (p. L2m 48): some scored zero
+- L2-24(b) (p. L2m 36, 49): the marks for the condition are for the equation or statement about the forces at that point
+- L2-26(b) (p. L2m 38, 49): the marks for the condition are for the equation or statement about the forces at that point
+- L2-30(a) (p. L2m 43, 49): the marks for the condition are for the equation or statement about the forces at that point
 
 **[P09] Sets the tension or reaction to zero at the point where contact or tension is lost, or is only just kept**
 
@@ -636,10 +712,11 @@ Could arise in 65 parts.
 
 | | Count | Current | Legacy | Question parts |
 |---|---:|---:|---:|---|
-| Gives the mark | 17 of 65 | 1 | 16 | C-24, L1-1(a), L1-1(b), L1-2(b), L1-12(a), L1-12(b), L1-13(b)(i), L1-14(b), L1-16(b), L1-18(b), L1-18(c), L1-20(b), L1-21(a), L1-22(c), L1-30(c), L2-16(b)(iii), L2-21(b)(ii) |
+| Gives the mark | 30 of 65 | 2 | 28 | C-12(c), C-24, L1-1(a), L1-1(b), L1-2(b), L1-12(a), L1-12(b), L1-13(b)(i), L1-14(b), L1-16(b), L1-18(b), L1-18(c), L1-20(b), L1-21(a), L1-22(c), L1-30(c), L1-31(a), L1-31(b), L1-32(b), L2-1(b), L2-3(b), L2-16(b)(iii), L2-21(b)(ii), L2-22(c), L2-23(c), L2-25(a)(i), L2-25(a)(ii), L2-27(b), L2-27(c), L2-29(a)(i) |
 | Refuses the mark | 0 of 65 | 0 | 0 | none |
-| Scheme doesn't say | 48 of 65 | 10 | 38 | C-3(a), C-3(b), C-9(a), C-12(c), C-16(c), C-17(a), C-17(c), C-27(a), C-27(b), C-28(b), L1-4(b), L1-15(b), L1-19(b), L1-20(a), L1-22(b), L1-28(c)(iii), L1-30(b), L1-31(a), L1-31(b), L1-32(b), L2-1(b), L2-3(b), L2-4(a), L2-4(b), L2-5(b), L2-7(b), L2-8(c)(ii), L2-10(b)(ii), L2-12(a)(ii), L2-13(b), L2-13(d), L2-15(a), L2-15(b), L2-22(b), L2-22(c), L2-23(b), L2-23(c), L2-24(b), L2-25(a)(i), L2-25(a)(ii), L2-26(a), L2-27(b), L2-27(c), L2-28(b)(ii), L2-29(a)(i), L2-29(a)(ii), L2-29(b), L2-30(a) |
+| Scheme doesn't say | 35 of 65 | 9 | 26 | C-3(a), C-3(b), C-9(a), C-16(c), C-17(a), C-17(c), C-27(a), C-27(b), C-28(b), L1-4(b), L1-15(b), L1-19(b), L1-20(a), L1-22(b), L1-28(c)(iii), L1-30(b), L2-4(a), L2-4(b), L2-5(b), L2-7(b), L2-8(c)(ii), L2-10(b)(ii), L2-12(a)(ii), L2-13(b), L2-13(d), L2-15(a), L2-15(b), L2-22(b), L2-23(b), L2-24(b), L2-26(a), L2-28(b)(ii), L2-29(a)(ii), L2-29(b), L2-30(a) |
 
+- C-12(c) (p. Cm 7, 21-22): by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
 - C-24 (p. Cm 16): method mark only
 - L1-1(a) (p. L1m 2): method mark only
 - L1-1(b) (p. L1m 2): method mark only
@@ -655,8 +732,20 @@ Could arise in 65 parts.
 - L1-21(a) (p. L1m 25): method mark only
 - L1-22(c) (p. L1m 26, 41): method mark for three terms, two correct
 - L1-30(c) (p. L1m 35): method mark only
+- L1-31(a) (p. L1m 36, 43): by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
+- L1-31(b) (p. L1m 36, 43): by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
+- L1-32(b) (p. L1m 37, 43): by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
+- L2-1(b) (p. L2m 2, 45): by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
+- L2-3(b) (p. L2m 4, 45): by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
 - L2-16(b)(iii) (p. L2m 26, 47-48): an error in the resultant force loses its own mark, then is followed through
 - L2-21(b)(ii) (p. L2m 32-33): method mark for a wrong angle, no accuracy mark
+- L2-22(c) (p. L2m 34, 49): by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
+- L2-23(c) (p. L2m 35, 49): by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
+- L2-25(a)(i) (p. L2m 36, 49): by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
+- L2-25(a)(ii) (p. L2m 36, 49): by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
+- L2-27(b) (p. L2m 38, 49): by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
+- L2-27(c) (p. L2m 39, 49): by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
+- L2-29(a)(i) (p. L2m 41, 49): by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
 
 **[P14] Uses only one of the two strings' tensions in a two-string equation**
 

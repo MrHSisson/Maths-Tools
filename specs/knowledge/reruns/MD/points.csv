@@ -1,41 +1,41 @@
 point,group,statement,id,part,verdict,page,note
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,C-9,(a),silent,"Cm 5, 21",
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,C-12,(a),silent,"Cm 6, 21-22",the report calls the attempt incorrect without stating the mark
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,C-12,(c),silent,"Cm 7, 21-22",
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,C-16,(c),silent,Cm 11,
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,C-9,(a),refuses,"Cm 5, 21",by the wording of the method mark: it is for an energy equation
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,C-12,(a),refuses,"Cm 6, 21-22",by the wording of the method mark: it is for an energy equation; the report calls the attempt incorrect
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,C-12,(c),refuses,"Cm 7, 21-22",by the wording of the method mark: it is for an energy equation
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,C-16,(c),refuses,Cm 11,by the wording of the method mark: it is for an energy equation
 P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,C-23,(a),refuses,Cm 15,
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,C-28,(a),silent,Cm 19,
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-2,(a),silent,"L1m 3, 38",
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-4,(a),silent,"L1m 4-5, 38",
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,C-28,(a),refuses,Cm 19,by the wording of the method mark: it is for an energy equation
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-2,(a),refuses,"L1m 3, 38",by the wording of the method mark: it is for an energy equation
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-4,(a),refuses,"L1m 4-5, 38",by the wording of the method mark: it is for an energy equation
 P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-4,(b),silent,"L1m 5, 38",
 P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-6,(a),refuses,L1m 6,the energy method mark is not given for it
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-9,(a),silent,"L1m 10, 39",
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-11,(a),silent,"L1m 12, 39",
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-13,(a),silent,"L1m 15, 40",
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-13,(b)(i),silent,"L1m 16, 40",
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-15,(a),silent,"L1m 18, 40",
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-9,(a),refuses,"L1m 10, 39",by the wording of the method mark: it is for an energy equation
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-11,(a),refuses,"L1m 12, 39",by the wording of the method mark: it is for an energy equation
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-13,(a),refuses,"L1m 15, 40",by the wording of the method mark: it is for an energy equation
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-13,(b)(i),refuses,"L1m 16, 40",by the wording of the method mark: it is for an energy equation
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-15,(a),refuses,"L1m 18, 40",by the wording of the method mark: it is for an energy equation
 P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-16,(a),silent,"L1m 19, 40",
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-19,(a),silent,"L1m 22, 41",
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-21,(a),silent,"L1m 25, 41",
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-23,(a),silent,"L1m 27, 42",
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-24,(a),silent,"L1m 28, 42",
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-26,(a),silent,"L1m 30, 42",
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-19,(a),refuses,"L1m 22, 41",by the wording of the method mark: it is for an energy equation
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-21,(a),refuses,"L1m 25, 41",by the wording of the method mark: it is for an energy equation
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-23,(a),refuses,"L1m 27, 42",by the wording of the method mark: it is for an energy equation
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-24,(a),refuses,"L1m 28, 42",by the wording of the method mark: it is for an energy equation
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-26,(a),refuses,"L1m 30, 42",by the wording of the method mark: it is for an energy equation
 P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-26,(b),silent,"L1m 30, 42",
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-27,(a),silent,"L1m 31, 42",
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-27,(a),refuses,"L1m 31, 42",by the wording of the method mark: it is for an energy equation
 P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-29,(a),silent,"L1m 33, 43",
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-32,(a),silent,"L1m 36-37, 43","the report says the method is not valid, although it reaches the printed result, without stating the mark"
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-1,(a),silent,"L2m 2, 45",
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-3,(a),silent,"L2m 4, 45",
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-5,(a),silent,"L2m 6, 45",
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-5,(b),silent,"L2m 6-7, 45",
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-7,(a),silent,"L2m 9, 46",
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L1-32,(a),refuses,"L1m 36-37, 43","by the wording of the method mark: it is for an energy equation; the report says the method is not valid, although it reaches the printed result"
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-1,(a),refuses,"L2m 2, 45",by the wording of the method mark: it is for an energy equation
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-3,(a),refuses,"L2m 4, 45",by the wording of the method mark: it is for an energy equation
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-5,(a),refuses,"L2m 6, 45",by the wording of the method mark: it is for an energy equation
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-5,(b),refuses,"L2m 6-7, 45",by the wording of the method mark: it is for an energy equation
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-7,(a),refuses,"L2m 9, 46",by the wording of the method mark: it is for an energy equation
 P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-10,(b)(i),refuses,L2m 46,
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-12,(a)(i),silent,"L2m 16, 47",
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-12,(a)(i),refuses,"L2m 16, 47",by the wording of the method mark: it is for an energy equation
 P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-14,(a),gives,L2m 21,"ball released level with the pivot, speed found directly below it"
 P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-14,(b)(i),refuses,L2m 47,
 P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-16,(b)(i),refuses,L2m 47-48,
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-19,(b),silent,"L2m 29, 48",
-P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-19,(c),silent,"L2m 29, 48",
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-19,(b),refuses,"L2m 29, 48",by the wording of the method mark: it is for an energy equation
+P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-19,(c),refuses,"L2m 29, 48",by the wording of the method mark: it is for an energy equation
 P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-21,(a),silent,"L2m 31, 48",
 P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-21,(b)(ii),silent,"L2m 32-33, 48",
 P01,Energy and speed on a vertical circle,Finds a speed on a curved path from a constant-acceleration formula,L2-24,(a),silent,"L2m 35, 49",
@@ -90,50 +90,50 @@ P03,Energy and speed on a vertical circle,Writes the energy equation with a pote
 P03,Energy and speed on a vertical circle,Writes the energy equation with a potential energy term at each point instead of one height change,L2-28,(a),silent,"L2m 39, 49",
 P03,Energy and speed on a vertical circle,Writes the energy equation with a potential energy term at each point instead of one height change,L2-28,(b)(ii),silent,"L2m 40-41, 49",
 P03,Energy and speed on a vertical circle,Writes the energy equation with a potential energy term at each point instead of one height change,L2-30,(b),silent,"L2m 44, 49",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,C-9,(a),silent,"Cm 5, 21",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,C-12,(a),silent,"Cm 6, 21-22",the report names the error
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,C-12,(c),silent,"Cm 7, 21-22",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,C-16,(c),silent,Cm 11,
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,C-23,(a),silent,"Cm 15, 23",the report calls it the main error
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,C-28,(a),refuses,Cm 19,last mark: needs the change in height shown clearly and correctly
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L1-2,(a),gives,L1m 3,a method mark for 1.2(1 − cos 25°) with sine in place of cosine; not the accuracy marks
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L1-4,(a),silent,"L1m 4-5, 38",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L1-4,(b),silent,"L1m 5, 38",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L1-6,(a),silent,"L1m 6, 39",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L1-9,(a),gives,"L1m 10, 39","the energy method mark comes before the height, which has its own method and accuracy marks"
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L1-11,(a),silent,"L1m 12, 39",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L1-13,(a),silent,"L1m 15, 40",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L1-13,(b)(i),silent,"L1m 16, 40",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L1-15,(a),gives,"L1m 18, 40",the energy method mark is for ½mu² = ½mv² − mgh; finding the height has its own marks
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L1-16,(a),gives,"L1m 19, 40",method mark for ½mv² = mgh
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L1-19,(a),silent,"L1m 22, 41",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L1-21,(a),silent,"L1m 25, 41",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L1-23,(a),silent,"L1m 27, 42",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L1-24,(a),silent,"L1m 28, 42",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L1-26,(a),silent,"L1m 30, 42",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L1-26,(b),silent,"L1m 30, 42",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L1-27,(a),silent,"L1m 31, 42",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L1-29,(a),silent,"L1m 33, 43",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L1-32,(a),silent,"L1m 36-37, 43",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L2-1,(a),silent,"L2m 2, 45",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L2-3,(a),silent,"L2m 4, 45",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L2-5,(a),gives,L2m 6,the last mark follows through a slip such as h = 2a
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L2-5,(b),gives,L2m 6-7,one accuracy mark follows through errors in height
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L2-7,(a),gives,"L2m 9, 46","one mark for any one term considered, and the method mark for an equation with kinetic and potential energy; the report names the error"
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L2-10,(b)(i),gives,"L2m 13, 46",method mark for one correct term
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L2-12,(a)(i),gives,"L2m 16, 47",first mark for a correct kinetic or potential energy term; the report names the error
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L2-14,(a),silent,"L2m 21, 47",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L2-14,(b)(i),gives,"L2m 21, 47",first mark for a correct kinetic or potential energy term
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L2-16,(b)(i),gives,"L2m 25, 47-48",method mark for the attempt and an accuracy mark for one correct term
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L2-19,(b),gives,"L2m 29, 48",first mark for any kinetic or potential energy term seen
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L2-19,(c),silent,"L2m 29, 48",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L2-21,(a),silent,"L2m 31, 48",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L2-21,(b)(ii),silent,"L2m 32-33, 48",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L2-24,(a),silent,"L2m 35, 49",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L2-26,(a),silent,"L2m 37, 49",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L2-28,(a),silent,"L2m 39, 49",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L2-28,(b)(ii),silent,"L2m 40-41, 49",
-P04,Energy and speed on a vertical circle,Has a wrong height change in the energy equation,L2-30,(b),silent,"L2m 44, 49",
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),C-9,(a),gives,"Cm 5, 21",by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),C-12,(a),gives,"Cm 6, 21-22",by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct; the report names the error
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),C-12,(c),gives,"Cm 7, 21-22","by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct, and it must involve cos θ"
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),C-16,(c),gives,Cm 11,by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),C-23,(a),gives,"Cm 15, 23",by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct; the report calls the wrong height the main error
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),C-28,(a),gives,Cm 19,"by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct, and the last mark needs the change in height shown clearly and correctly"
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L1-2,(a),gives,L1m 3,a method mark for 1.2(1 − cos 25°) with sine in place of cosine; not the accuracy marks
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L1-4,(a),gives,"L1m 4-5, 38",by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L1-4,(b),silent,"L1m 5, 38",
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L1-6,(a),gives,"L1m 6, 39",by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L1-9,(a),gives,"L1m 10, 39","the energy method mark comes before the height, which has its own method and accuracy marks"
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L1-11,(a),gives,"L1m 12, 39",by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L1-13,(a),gives,"L1m 15, 40",by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L1-13,(b)(i),gives,"L1m 16, 40","by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct, and it must include a sin θ term"
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L1-15,(a),gives,"L1m 18, 40",the energy method mark is for ½mu² = ½mv² − mgh; finding the height has its own marks
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L1-16,(a),gives,"L1m 19, 40",method mark for ½mv² = mgh
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L1-19,(a),gives,"L1m 22, 41",by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L1-21,(a),gives,"L1m 25, 41",by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L1-23,(a),gives,"L1m 27, 42",by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L1-24,(a),gives,"L1m 28, 42",by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L1-26,(a),gives,"L1m 30, 42",by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L1-26,(b),silent,"L1m 30, 42",
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L1-27,(a),gives,"L1m 31, 42",by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L1-29,(a),silent,"L1m 33, 43",
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L1-32,(a),gives,"L1m 36-37, 43",by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L2-1,(a),gives,"L2m 2, 45","by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct, and it must include a trig term"
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L2-3,(a),gives,"L2m 4, 45","by the wording of the method mark: it is for the equation with its terms; a later mark needs it correct, and it must include a trig term"
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L2-5,(a),gives,L2m 6,the last mark follows through a slip such as h = 2a
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L2-5,(b),gives,L2m 6-7,one accuracy mark follows through errors in height
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L2-7,(a),gives,"L2m 9, 46","one mark for any one term considered, and the method mark for an equation with kinetic and potential energy; the report names the error"
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L2-10,(b)(i),gives,"L2m 13, 46",method mark for one correct term
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L2-12,(a)(i),gives,"L2m 16, 47",first mark for a correct kinetic or potential energy term; the report names the error
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L2-14,(a),silent,"L2m 21, 47",
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L2-14,(b)(i),gives,"L2m 21, 47",first mark for a correct kinetic or potential energy term
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L2-16,(b)(i),gives,"L2m 25, 47-48",method mark for the attempt and an accuracy mark for one correct term
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L2-19,(b),gives,"L2m 29, 48",first mark for any kinetic or potential energy term seen
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L2-19,(c),silent,"L2m 29, 48",
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L2-21,(a),silent,"L2m 31, 48",
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L2-21,(b)(ii),silent,"L2m 32-33, 48",
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L2-24,(a),silent,"L2m 35, 49",
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L2-26,(a),silent,"L2m 37, 49",
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L2-28,(a),silent,"L2m 39, 49",
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L2-28,(b)(ii),silent,"L2m 40-41, 49",
+P04,Energy and speed on a vertical circle,Has a wrong height change in an energy equation that is otherwise complete (method mark or first mark),L2-30,(b),silent,"L2m 44, 49",
 P05,Energy and speed on a vertical circle,Leaves out one of the two kinetic energy terms when both speeds are non-zero,C-9,(a),refuses,Cm 5,
 P05,Energy and speed on a vertical circle,Leaves out one of the two kinetic energy terms when both speeds are non-zero,L1-2,(a),refuses,L1m 3,
 P05,Energy and speed on a vertical circle,Leaves out one of the two kinetic energy terms when both speeds are non-zero,L1-4,(a),refuses,L1m 4-5,
@@ -164,9 +164,9 @@ P05,Energy and speed on a vertical circle,Leaves out one of the two kinetic ener
 P05,Energy and speed on a vertical circle,Leaves out one of the two kinetic energy terms when both speeds are non-zero,L2-28,(b)(ii),silent,"L2m 40-41, 49",
 P05,Energy and speed on a vertical circle,Leaves out one of the two kinetic energy terms when both speeds are non-zero,L2-30,(b),silent,"L2m 44, 49",
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),C-9,(a),silent,"Cm 5, 21",
-P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),C-12,(c),silent,"Cm 7, 21-22",
+P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),C-12,(c),gives,"Cm 7, 21-22",by the wording of the method mark: it is for forming the equation; a later mark needs it correct
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),C-16,(c),silent,Cm 11,
-P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),C-23,(b),silent,"Cm 15, 23",
+P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),C-23,(b),gives,"Cm 15, 23",by the wording of the method mark: it is for forming the equation; a later mark needs it correct
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),C-28,(b),silent,Cm 19,
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L1-2,(b),gives,L1m 4,method mark; the accuracy mark needs correct signs
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L1-4,(b),silent,"L1m 5, 38",
@@ -176,24 +176,24 @@ P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation w
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L1-13,(b)(i),gives,L1m 16,method mark; the accuracy mark needs correct signs
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L1-15,(b),gives,L1m 18,method mark; the accuracy mark accepts the reaction with either sign
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L1-19,(b),gives,L1m 23,method mark; the accuracy mark needs correct signs
-P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L1-21,(a),silent,"L1m 25, 41",
+P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L1-21,(a),gives,"L1m 25, 41",by the wording of the method mark: it is for forming the equation; a later mark needs it correct
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L1-23,(b),gives,"L1m 27, 42","method mark is for three terms, two correct"
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L1-24,(b),gives,L1m 28,method mark; the accuracy mark needs correct signs
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L1-26,(a),silent,"L1m 30, 42",
-P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L1-27,(b),silent,"L1m 31, 42",
+P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L1-27,(b),gives,"L1m 31, 42",by the wording of the method mark: it is for forming the equation; a later mark needs it correct
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L1-29,(b),gives,L1m 34,method mark; the accuracy mark needs correct signs
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L1-32,(b),silent,"L1m 37, 43",
-P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-1,(b),silent,"L2m 2, 45",
-P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-3,(b),silent,"L2m 4, 45",
-P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-3,(c),silent,"L2m 5, 45",
+P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-1,(b),gives,"L2m 2, 45",by the wording of the method mark: it is for forming the equation; a later mark needs it correct
+P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-3,(b),gives,"L2m 4, 45",by the wording of the method mark: it is for forming the equation; a later mark needs it correct
+P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-3,(c),gives,"L2m 5, 45",by the wording of the method mark: it is for forming the equation; a later mark needs it correct
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-5,(b),silent,"L2m 6-7, 45",
-P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-7,(b),silent,"L2m 9, 46",the report names a wrong direction and a sum for a difference
-P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-10,(b)(ii),silent,"L2m 14, 46",
+P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-7,(b),gives,"L2m 9, 46",by the wording of the method mark: it is for forming the equation; a later mark needs it correct; the report names a wrong direction and a sum for a difference
+P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-10,(b)(ii),gives,"L2m 14, 46",by the wording of the method mark: it is for forming the equation; a later mark needs it correct
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-12,(a)(ii),gives,L2m 17,first mark accepts either sign of the resultant
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-14,(b)(ii),gives,L2m 22,"method mark for any attempt at mv²/r, whatever the force"
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-16,(b)(iii),gives,"L2m 26, 47-48","an error in the resultant force loses its own mark, then is followed through"
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-19,(a),silent,"L2m 28, 48",
-P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-20,(c),silent,"L2m 30, 48",
+P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-20,(c),gives,"L2m 30, 48",by the wording of the method mark: it is for forming the equation; a later mark needs it correct
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-21,(b)(i),silent,"L2m 31, 48",
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-21,(b)(ii),silent,"L2m 32-33, 48",
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-24,(b),silent,"L2m 36, 49",
@@ -202,7 +202,7 @@ P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation w
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-28,(b)(ii),silent,"L2m 40-41, 49",
 P06,Radial equation on a vertical circle,Has a wrong sign in a radial equation whose terms are all present (method mark),L2-30,(a),silent,"L2m 43, 49",
 P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,C-12,(c),refuses,Cm 7,method mark needs all three terms
-P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,C-23,(b),silent,"Cm 15, 23",the report calls leaving out the acceleration the main issue
+P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,C-23,(b),refuses,"Cm 15, 23","the method mark uses the speed from (a), so leaving out the acceleration loses it; the report calls this the main issue"
 P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L1-2,(b),silent,"L1m 4, 38",
 P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L1-4,(b),silent,"L1m 5, 38",
 P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L1-6,(b)(i),silent,"L1m 6-7, 39",
@@ -218,10 +218,10 @@ P07,Radial equation on a vertical circle,Leaves the weight or the acceleration o
 P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L1-29,(b),refuses,L1m 34,method mark needs all three terms
 P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L2-1,(b),refuses,L2m 2,method mark needs all three terms
 P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L2-3,(b),refuses,L2m 4,method mark needs all three terms
-P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L2-3,(c),silent,"L2m 5, 45",
-P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L2-7,(b),silent,"L2m 9, 46",
-P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L2-10,(b)(ii),silent,"L2m 14, 46",the report calls taking the acceleration as zero worrying
-P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L2-12,(a)(ii),silent,"L2m 17, 47",
+P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L2-3,(c),refuses,"L2m 5, 45",the method mark is for Newton’s second law with U²/l
+P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L2-7,(b),refuses,"L2m 9, 46",the method mark is for resultant force = mv²/r
+P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L2-10,(b)(ii),refuses,"L2m 14, 46","one mark is for using mv²/r, so leaving out the acceleration loses it; the report calls taking it as zero worrying"
+P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L2-12,(a)(ii),refuses,"L2m 17, 47",the method mark is for resultant force = mv²/r; a correct resultant alone still earns the first mark
 P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L2-14,(b)(ii),gives,L2m 22,"method mark only, for any attempt at mv²/r"
 P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L2-16,(b)(iii),silent,"L2m 26, 47-48",
 P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L2-20,(c),silent,"L2m 30, 48",
@@ -230,21 +230,21 @@ P07,Radial equation on a vertical circle,Leaves the weight or the acceleration o
 P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L2-26,(a),silent,"L2m 37, 49",
 P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L2-28,(b)(i),silent,"L2m 40, 49",
 P07,Radial equation on a vertical circle,Leaves the weight or the acceleration out of the radial equation when neither is zero,L2-28,(b)(ii),silent,"L2m 40-41, 49",
-P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there",C-9,(a),silent,"Cm 5, 21",the report says this one issue dominated attempts
-P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there",C-16,(c),silent,Cm 11,
-P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there",C-28,(b),silent,Cm 19,
-P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there",L1-15,(b),silent,"L1m 18, 40",
-P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there",L1-21,(b),silent,"L1m 25, 41",
-P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there",L1-26,(a),silent,"L1m 30, 42",the report says staying taut at the top was usually ignored
-P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there",L1-32,(b),silent,"L1m 37, 43",
-P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there",L2-5,(b),refuses,L2m 45,a general position is needed for both energy and the equation of motion
-P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there",L2-7,(c),silent,"L2m 10, 46",
-P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there",L2-10,(b)(iii),silent,"L2m 14-15, 46",
-P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there",L2-14,(b)(iii),silent,"L2m 22, 47",
-P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there",L2-19,(a),refuses,L2m 48,some scored zero
-P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there",L2-24,(b),silent,"L2m 36, 49",
-P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there",L2-26,(b),silent,"L2m 38, 49",
-P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there",L2-30,(a),silent,"L2m 43, 49",
+P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there, for example by taking the speed there as zero (the marks for the condition)",C-9,(a),refuses,"Cm 5, 21",the marks for the condition are for the equation or statement about the forces at that point; the report says this one issue dominated attempts
+P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there, for example by taking the speed there as zero (the marks for the condition)",C-16,(c),refuses,Cm 11,the marks for the condition are for the equation or statement about the forces at that point
+P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there, for example by taking the speed there as zero (the marks for the condition)",C-28,(b),refuses,Cm 19,the marks for the condition are for the equation or statement about the forces at that point
+P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there, for example by taking the speed there as zero (the marks for the condition)",L1-15,(b),refuses,"L1m 18, 40",the marks for the condition are for the equation or statement about the forces at that point
+P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there, for example by taking the speed there as zero (the marks for the condition)",L1-21,(b),refuses,"L1m 25, 41",the marks for the condition are for the equation or statement about the forces at that point
+P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there, for example by taking the speed there as zero (the marks for the condition)",L1-26,(a),refuses,"L1m 30, 42",the marks for the condition are for the equation or statement about the forces at that point; the report says staying taut at the top was usually ignored
+P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there, for example by taking the speed there as zero (the marks for the condition)",L1-32,(b),refuses,"L1m 37, 43",the marks for the condition are for the equation or statement about the forces at that point
+P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there, for example by taking the speed there as zero (the marks for the condition)",L2-5,(b),refuses,L2m 45,a general position is needed for both energy and the equation of motion
+P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there, for example by taking the speed there as zero (the marks for the condition)",L2-7,(c),refuses,"L2m 10, 46",the marks for the condition are for the equation or statement about the forces at that point
+P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there, for example by taking the speed there as zero (the marks for the condition)",L2-10,(b)(iii),refuses,"L2m 14-15, 46",the marks for the condition are for the equation or statement about the forces at that point
+P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there, for example by taking the speed there as zero (the marks for the condition)",L2-14,(b)(iii),refuses,"L2m 22, 47",the marks for the condition are for the equation or statement about the forces at that point
+P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there, for example by taking the speed there as zero (the marks for the condition)",L2-19,(a),refuses,L2m 48,some scored zero
+P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there, for example by taking the speed there as zero (the marks for the condition)",L2-24,(b),refuses,"L2m 36, 49",the marks for the condition are for the equation or statement about the forces at that point
+P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there, for example by taking the speed there as zero (the marks for the condition)",L2-26,(b),refuses,"L2m 38, 49",the marks for the condition are for the equation or statement about the forces at that point
+P08,Radial equation on a vertical circle,"Works at the slack, leaving or top point without considering the forces there, for example by taking the speed there as zero (the marks for the condition)",L2-30,(a),refuses,"L2m 43, 49",the marks for the condition are for the equation or statement about the forces at that point
 P09,Radial equation on a vertical circle,"Sets the tension or reaction to zero at the point where contact or tension is lost, or is only just kept",C-9,(a),gives,Cm 5,
 P09,Radial equation on a vertical circle,"Sets the tension or reaction to zero at the point where contact or tension is lost, or is only just kept",C-16,(c),gives,Cm 11,
 P09,Radial equation on a vertical circle,"Sets the tension or reaction to zero at the point where contact or tension is lost, or is only just kept",C-28,(b),gives,Cm 19,
@@ -280,7 +280,7 @@ P12,Radial equation on a vertical circle,Gives the answer with the opposite sign
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",C-3,(a),silent,"Cm 2-3, 20",
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",C-3,(b),silent,"Cm 3, 20",
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",C-9,(a),silent,"Cm 5, 21",
-P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",C-12,(c),silent,"Cm 7, 21-22",
+P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",C-12,(c),gives,"Cm 7, 21-22",by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",C-16,(c),silent,Cm 11,
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",C-17,(a),silent,Cm 11,
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",C-17,(c),silent,Cm 12,
@@ -309,11 +309,11 @@ P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in 
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L1-28,(c)(iii),silent,"L1m 32, 43",
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L1-30,(b),silent,"L1m 35, 43",
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L1-30,(c),gives,L1m 35,method mark only
-P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L1-31,(a),silent,"L1m 36, 43",
-P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L1-31,(b),silent,"L1m 36, 43",
-P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L1-32,(b),silent,"L1m 37, 43",
-P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-1,(b),silent,"L2m 2, 45",
-P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-3,(b),silent,"L2m 4, 45",
+P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L1-31,(a),gives,"L1m 36, 43",by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
+P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L1-31,(b),gives,"L1m 36, 43",by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
+P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L1-32,(b),gives,"L1m 37, 43",by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
+P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-1,(b),gives,"L2m 2, 45",by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
+P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-3,(b),gives,"L2m 4, 45",by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-4,(a),silent,L2m 5,
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-4,(b),silent,L2m 5,
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-5,(b),silent,"L2m 6-7, 45",
@@ -328,17 +328,17 @@ P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in 
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-16,(b)(iii),gives,"L2m 26, 47-48","an error in the resultant force loses its own mark, then is followed through"
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-21,(b)(ii),gives,L2m 32-33,"method mark for a wrong angle, no accuracy mark"
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-22,(b),silent,"L2m 33, 49",
-P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-22,(c),silent,"L2m 34, 49",
+P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-22,(c),gives,"L2m 34, 49",by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-23,(b),silent,"L2m 34, 49",
-P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-23,(c),silent,"L2m 35, 49",
+P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-23,(c),gives,"L2m 35, 49",by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-24,(b),silent,"L2m 36, 49",
-P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-25,(a)(i),silent,"L2m 36, 49",
-P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-25,(a)(ii),silent,"L2m 36, 49",
+P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-25,(a)(i),gives,"L2m 36, 49",by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
+P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-25,(a)(ii),gives,"L2m 36, 49",by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-26,(a),silent,"L2m 37, 49",
-P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-27,(b),silent,"L2m 38, 49",
-P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-27,(c),silent,"L2m 39, 49",
+P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-27,(b),gives,"L2m 38, 49",by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
+P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-27,(c),gives,"L2m 39, 49",by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-28,(b)(ii),silent,"L2m 40-41, 49",
-P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-29,(a)(i),silent,"L2m 41, 49",
+P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-29,(a)(i),gives,"L2m 41, 49",by the wording of the marks: the method mark is for resolving; a separate mark is for the correct equation
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-29,(a)(ii),silent,"L2m 42, 49",
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-29,(b),silent,"L2m 42, 49",
 P13,Resolving and strings at an angle,"Uses sine for cosine, or the reverse, in a component of a force (method mark)",L2-30,(a),silent,"L2m 43, 49",
@@ -529,15 +529,15 @@ P25,Friction,Uses a letter for a mass that is not given,L1-10,(a),gives,L1m 11,
 P25,Friction,Uses a letter for a mass that is not given,L1-10,(b)(ii),gives,L1m 12,
 P25,Friction,Uses a letter for a mass that is not given,L1-16,(a),gives,L1m 19,
 P26,Force diagrams,"Adds a force that does not exist, such as a centripetal or centrifugal force",C-5,(a),refuses,Cm 3,no other forces
-P26,Force diagrams,"Adds a force that does not exist, such as a centripetal or centrifugal force",C-21,(a),silent,"Cm 14, 23",
+P26,Force diagrams,"Adds a force that does not exist, such as a centripetal or centrifugal force",C-21,(a),refuses,"Cm 14, 23",the one diagram mark asks for an accurate diagram
 P26,Force diagrams,"Adds a force that does not exist, such as a centripetal or centrifugal force",L1-28,(c)(i),silent,"L1m 32, 43",
 P26,Force diagrams,"Adds a force that does not exist, such as a centripetal or centrifugal force",L2-8,(c)(i),silent,"L2m 11, 46",
 P26,Force diagrams,"Adds a force that does not exist, such as a centripetal or centrifugal force",L2-9,(a),silent,"L2m 12, 46",the report names it as an error without stating the mark
 P26,Force diagrams,"Adds a force that does not exist, such as a centripetal or centrifugal force",L2-11,(a),silent,"L2m 15, 47",the report names it as an error without stating the mark
 P26,Force diagrams,"Adds a force that does not exist, such as a centripetal or centrifugal force",L2-13,(a),silent,"L2m 19, 47",the report names it as an error without stating the mark
 P26,Force diagrams,"Adds a force that does not exist, such as a centripetal or centrifugal force",L2-16,(b)(ii),silent,"L2m 26, 47-48",
-P26,Force diagrams,"Adds a force that does not exist, such as a centripetal or centrifugal force",L2-22,(a),silent,"L2m 33, 49",the report names it as an error without stating the mark
-P26,Force diagrams,"Adds a force that does not exist, such as a centripetal or centrifugal force",L2-23,(a),silent,"L2m 34, 49",the report names it as an error without stating the mark
+P26,Force diagrams,"Adds a force that does not exist, such as a centripetal or centrifugal force",L2-22,(a),refuses,"L2m 33, 49",the one diagram mark asks for a correct diagram; the report names it as an error
+P26,Force diagrams,"Adds a force that does not exist, such as a centripetal or centrifugal force",L2-23,(a),refuses,"L2m 34, 49",the one diagram mark asks for a correct diagram; the report names it as an error
 P27,Force diagrams,Leaves a real force off the diagram,C-5,(a),refuses,Cm 3,
 P27,Force diagrams,Leaves a real force off the diagram,C-21,(a),gives,"Cm 14, 23",the normal reaction may be left out; weight and friction may not
 P27,Force diagrams,Leaves a real force off the diagram,L1-28,(c)(i),silent,"L1m 32, 43",
@@ -546,11 +546,11 @@ P27,Force diagrams,Leaves a real force off the diagram,L2-9,(a),silent,"L2m 12, 
 P27,Force diagrams,Leaves a real force off the diagram,L2-11,(a),silent,"L2m 15, 47",the report names missing friction as an error
 P27,Force diagrams,Leaves a real force off the diagram,L2-13,(a),refuses,L2m 19,three forces must be evident; two distinct tensions may be shown in the calculations instead
 P27,Force diagrams,Leaves a real force off the diagram,L2-16,(b)(ii),silent,"L2m 26, 47-48",
-P27,Force diagrams,Leaves a real force off the diagram,L2-22,(a),silent,"L2m 33, 49",
-P27,Force diagrams,Leaves a real force off the diagram,L2-23,(a),silent,"L2m 34, 49",
-P28,Force diagrams,Draws a force or acceleration in the wrong direction,C-5,(a),silent,"Cm 3, 20",
+P27,Force diagrams,Leaves a real force off the diagram,L2-22,(a),refuses,"L2m 33, 49",the one mark asks for a correct diagram
+P27,Force diagrams,Leaves a real force off the diagram,L2-23,(a),refuses,"L2m 34, 49",the one mark asks for a correct diagram
+P28,Force diagrams,Draws a force or acceleration in the wrong direction,C-5,(a),refuses,"Cm 3, 20",the one mark asks for a correct diagram
 P28,Force diagrams,Draws a force or acceleration in the wrong direction,C-10,(b)(ii),refuses,"Cm 6, 21",must be towards the centre
-P28,Force diagrams,Draws a force or acceleration in the wrong direction,C-21,(a),silent,"Cm 14, 23",
+P28,Force diagrams,Draws a force or acceleration in the wrong direction,C-21,(a),refuses,"Cm 14, 23",the one diagram mark asks for an accurate diagram
 P28,Force diagrams,Draws a force or acceleration in the wrong direction,L1-28,(c)(i),silent,"L1m 32, 43",
 P28,Force diagrams,Draws a force or acceleration in the wrong direction,L2-8,(b)(ii),silent,"L2m 11, 46",
 P28,Force diagrams,Draws a force or acceleration in the wrong direction,L2-8,(c)(i),silent,"L2m 11, 46",
@@ -558,8 +558,8 @@ P28,Force diagrams,Draws a force or acceleration in the wrong direction,L2-9,(a)
 P28,Force diagrams,Draws a force or acceleration in the wrong direction,L2-11,(a),silent,"L2m 15, 47",
 P28,Force diagrams,Draws a force or acceleration in the wrong direction,L2-13,(a),silent,"L2m 19, 47",
 P28,Force diagrams,Draws a force or acceleration in the wrong direction,L2-16,(b)(ii),silent,"L2m 26, 47-48",
-P28,Force diagrams,Draws a force or acceleration in the wrong direction,L2-22,(a),silent,"L2m 33, 49",
-P28,Force diagrams,Draws a force or acceleration in the wrong direction,L2-23,(a),silent,"L2m 34, 49",
+P28,Force diagrams,Draws a force or acceleration in the wrong direction,L2-22,(a),refuses,"L2m 33, 49",the one diagram mark asks for a correct diagram
+P28,Force diagrams,Draws a force or acceleration in the wrong direction,L2-23,(a),refuses,"L2m 34, 49",the one diagram mark asks for a correct diagram
 P29,Force diagrams,Leaves arrows or labels off the diagram,C-5,(a),silent,"Cm 3, 20",
 P29,Force diagrams,Leaves arrows or labels off the diagram,C-21,(a),silent,"Cm 14, 23",
 P29,Force diagrams,Leaves arrows or labels off the diagram,L1-28,(c)(i),silent,"L1m 32, 43",
@@ -593,12 +593,12 @@ P31,Modelling and explanation,"Names air resistance as ignored, or as the refine
 P31,Modelling and explanation,"Names air resistance as ignored, or as the refinement",L2-14,(c),gives,L2m 22,
 P31,Modelling and explanation,"Names air resistance as ignored, or as the refinement",L2-19,(d),gives,L2m 48,named as a suggested improvement
 P31,Modelling and explanation,"Names air resistance as ignored, or as the refinement",L2-6,(b),refuses,L2 3; L2m 8,"the question says ""without referring to air resistance"""
-P32,Modelling and explanation,Names the string as light or inextensible,C-12,(b),gives,Cm 7,either one
-P32,Modelling and explanation,Names the string as light or inextensible,C-13,(d),gives,Cm 8,as a limitation: the string may not be light
-P32,Modelling and explanation,Names the string as light or inextensible,C-27,(c),gives,Cm 18,both are needed for the one mark
-P32,Modelling and explanation,Names the string as light or inextensible,L1-26,(c),silent,"L1m 31, 42",
-P32,Modelling and explanation,Names the string as light or inextensible,L2-8,(d),silent,"L2m 12, 46",
-P32,Modelling and explanation,Names the string as light or inextensible,L2-14,(c),silent,"L2m 22, 47",
+P32,Modelling and explanation,Names only one of light and inextensible as an assumption about the string,C-12,(b),gives,Cm 7,either one
+P32,Modelling and explanation,Names only one of light and inextensible as an assumption about the string,C-13,(d),gives,Cm 8,as a limitation: the string may not be light
+P32,Modelling and explanation,Names only one of light and inextensible as an assumption about the string,C-27,(c),refuses,Cm 18,"the question asks for two assumptions, and both are needed for the one mark"
+P32,Modelling and explanation,Names only one of light and inextensible as an assumption about the string,L1-26,(c),silent,"L1m 31, 42",
+P32,Modelling and explanation,Names only one of light and inextensible as an assumption about the string,L2-8,(d),silent,"L2m 12, 46",
+P32,Modelling and explanation,Names only one of light and inextensible as an assumption about the string,L2-14,(c),silent,"L2m 22, 47",
 P33,Modelling and explanation,Repeats something already stated in the question as an assumption or limitation,C-5,(c),silent,"Cm 4, 20",
 P33,Modelling and explanation,Repeats something already stated in the question as an assumption or limitation,C-12,(b),silent,"Cm 7, 21-22",
 P33,Modelling and explanation,Repeats something already stated in the question as an assumption or limitation,C-13,(d),refuses,Cm 22,smooth table and circular path not accepted
@@ -629,6 +629,10 @@ P34,Modelling and explanation,"Gives an assumption, limitation or decision with 
 P34,Modelling and explanation,"Gives an assumption, limitation or decision with no effect or reason (full marks)",L2-23,(d),gives,L2m 35,
 P34,Modelling and explanation,"Gives an assumption, limitation or decision with no effect or reason (full marks)",L2-25,(b)(i),gives,L2m 37,
 P34,Modelling and explanation,"Gives an assumption, limitation or decision with no effect or reason (full marks)",L2-25,(b)(ii),refuses,L2m 37,one of the two marks only
+P34,Modelling and explanation,"Gives an assumption, limitation or decision with no effect or reason (full marks)",C-9,(b),refuses,Cm 5,one of the two marks only: the inequality is needed as well
+P34,Modelling and explanation,"Gives an assumption, limitation or decision with no effect or reason (full marks)",C-25,(b),refuses,"Cm 17, 24",one of the two marks only: a reduced friction on a wet day and the comparison are both needed
+P34,Modelling and explanation,"Gives an assumption, limitation or decision with no effect or reason (full marks)",C-28,(c),refuses,Cm 19,one of the two marks only: lower speed and the change in the angle are both needed
+P34,Modelling and explanation,"Gives an assumption, limitation or decision with no effect or reason (full marks)",L2-10,(b)(iii),refuses,L2m 14-15,a decision needs the angle or the reaction worked out first
 P35,Modelling and explanation,Does not state equilibrium (or no acceleration) when explaining a force,C-21,(a),refuses,Cm 14,
 P35,Modelling and explanation,Does not state equilibrium (or no acceleration) when explaining a force,L1-28,(c)(ii),silent,"L1m 32, 43",
 P35,Modelling and explanation,Does not state equilibrium (or no acceleration) when explaining a force,L1-30,(a),refuses,"L1m 34, 43","""at rest"" or ""not moving"" is enough"
