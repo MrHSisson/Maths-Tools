@@ -1,6 +1,6 @@
 # ME Centres of mass and moments: catalogues
 
-Lookup layer for the rerun. Status: built overview first; **self-checked and audited by Sonnet agents; not independently approved.** The readable route is in [roadmap.md](roadmap.md).
+Lookup layer for the rerun. Status: built overview first; **self-checked, audited by Sonnet agents (full) and Opus agents (focused); not independently approved.** The readable route is in [roadmap.md](roadmap.md).
 
 **Locators.** Textbook: **C8 p**, **C9 p** = chapter PDF page of Cambridge chapters 8 and 9 (no print numbers); **H p** = Hodder printed page (chapters 10, 11); **O p** = Oxford printed page (chapter 25). Item ids such as C 8E-14 or H 11.2-7 are rows of [cases.md](cases.md). Exams: **C-n** current pack, **L1-n** and **L2-n** legacy packs; part rows and page locators are in the three exam records. Grouping into ids, families and themes is judgement (J). Counts were recounted by script from the records.
 
@@ -23,7 +23,7 @@ Cambridge teaches centres of mass before further moments; Hodder and Oxford teac
 | V3 | Sense; anticlockwise positive | Sign convention for moments ("usually" in H) | H p220, p244; O p780 |
 | V4 | Couple; like / unlike forces | Zero resultant force with a non-zero moment; the pair form is two equal unlike forces on different lines | C9 p11–12; H p220–221; O p780 |
 | V5 | Rigid body; particle | A body with size whose forces need not act at one point | C8 p35; H p219 |
-| V6 | Centre of mass, G, (x̄, ȳ), r̄ | Single point where the mass can be modelled as located | C8 p2; H p246, p287; O p784 |
+| V6 | Centre of mass, G, (x̄, ȳ), r̄ | Single point where the mass can be modelled as located. *Centroid*: in Hodder, the centre of mass of a lamina of the same shape as a plane region, with negligible thickness (used in Example 11.18 and Exercise 11.5); in Oxford, the point where a triangle's medians intersect | C8 p2; H p246, p279, p287; O p784, p788 |
 | V7 | Centre of gravity | Appears once in Cambridge (KP 8.6, C8 p8); not seen in Oxford | books-notes §1.2, §5.2 |
 | V8 | Uniform (rod, lamina, solid) | Constant mass per unit length, area or volume | C8 p7, p25; H p268, p279 |
 | V9 | Lamina; wire; framework; shell | Flat body of negligible thickness; one-dimensional body; joined rods; hollow body with negligible wall | C8 p7, p10, p17; H p271, p279 |
@@ -53,14 +53,14 @@ Exam entries named in the last column are examples, not complete lists.
 | S5 | A rigid body in equilibrium has zero resultant force **and** zero total moment about any point | One moment point is enough once the forces sum to zero (H p221) | C8 p35; C9 p3; H p221, p244; O p799 | all ladder and beam entries |
 | S6 | Coplanar equivalent conditions: resolve once and take moments about two points | The line joining the two points must not be perpendicular to the resolving direction. **Not printed** on O p799, which says only that equivalent conditions exist (J) | O p799 | – |
 | S7 | Three non-parallel forces in equilibrium have concurrent lines of action | Exactly three forces | H p239 | L2-8(a), L1-60(c) |
-| S8 | A freely hinged joint can exert a force in any direction but no moment | Negligible friction in the hinge | H p222 | L1-53, L1-60 |
+| S8 | A freely hinged joint can exert a force in any direction but no moment; a clamped end (cantilever) exerts a force and a couple | Hinge: negligible friction. Clamp: end held fixed | H p222; O p781 Example 2 | hinge: L1-53, L1-60; no clamped exam entry seen (J) |
 | S9 | A system of coplanar forces is replaced by one force by matching both the resultant and the moment about a point | Resultant non-zero | C9 p22–23 (worked example); H p224–225 (parallel forces); no boxed formula in C9 | L2-1, L2-19, L1-57 |
 | S10 | Force at a chosen point plus a couple: the force is the resultant, the couple is the original moment about that point | – | used in exercises (C 9B-7, O 25.5B-22) (J: statement is mine) | L1-10(c), L1-43(b), L2-30 |
 | S11 | Vector moment **M** = **r** × **F**; resultant moment Σ**r**ᵢ × **F**ᵢ | **r** from the point moments are taken about to a point on that force's line of action; order matters | C9 p17 (KP 9.5); O p803, p808 | C-2, L2-12, L2-28 |
 
 ### 3.2 Centres of mass
 
-Quote a standard result (S16–S20) only when it is being used. When the position is to be found, shown or proved, derive it by integration (M10).
+Quote a standard result (S16–S20) when the position is only needed, stated or found and no derivation is asked. When a part asks you to show or prove the standard result itself, or names integration, integrate: integration need not be named (M10). For a region or solid given by a curve that is not a standard shape, integrate.
 
 | Id | Statement | Conditions | Printed | Exam examples |
 |---|---|---|---|---|
@@ -74,7 +74,7 @@ Quote a standard result (S16–S20) only when it is being used. When the positio
 | S19 | Uniform semicircular lamina: 4r/(3π) from the straight edge | Uniform lamina (a semicircular wire is 2r/π: S18 with α = π/2, J) | H p256 | C-3(a) (derive), L1-44 |
 | S20 | Uniform solid cone or pyramid h/4 above the base; uniform conical shell h/3; solid hemisphere 3r/8 from the plane face; hemispherical shell r/2 | Uniform; "hollow" results are for the curved surface with no base | C8 p17–18; H p256, p271–272; O p792 (shells) | L2-8, L2-4, L2-16 |
 | S21 | Lamina under y = f(x): A x̄ = ∫x y dx, A ȳ = ∫½y² dx, A = ∫y dx | Uniform; region between the curve, the x-axis and two ordinates (C8 prints 0 to a) | C8 p25 (KP 8.11); H p280, p288; O p794 | C-11, L1-20, L2-29 |
-| S22 | Region symmetric about the x-axis: strip length 2y, ȳ = 0 | Symmetry about the axis | O p795; needed in H 11.5 Q1(b), (c) | none found (L1-26 and C-3(a) use the same idea about the y-axis) |
+| S22 | Region symmetric about the x-axis: strip length 2y, ȳ = 0 | Symmetry about the axis | O p795; needed in H 11.5 Q1(b), (c) | L1-44(a) (the 2 must be explained); L1-26 and C-3(a) use the same idea about the y-axis |
 | S23 | Horizontal strips: A = ∫x dy, A x̄ = ∫½x² dy, A ȳ = ∫y x dy | Region between the curve and the **y-axis**; a strip not starting on the axis needs adapting (H 11.5 Q5, J) | H p283, p288 | none found |
 | S24 | Region between two curves: strip height f − g, strip centre at (f + g)/2 | No formula for this was found printed (rule pages C8 p25, H p280–283, p287–288, O p794–795 read); it is practised in H 11.5 Q10–13 (J: statement is mine) | exercises only | none found |
 | S25 | Solid of revolution about the x-axis: x̄ = ∫πx y² dx / ∫πy² dx; G on the axis | **Uniform** solid; rotation about the x-axis | C8 p29 (KP 8.12); H p268, p287; O p796 | C-4, C-7, C-14, C-16, L1-11 |
@@ -114,7 +114,7 @@ Quote a standard result (S16–S20) only when it is being used. When the positio
 | Q-VR | Volumes of revolution only (0/0/0/19/0 = 19) | Prerequisite; no centre of mass asked (H 11.3, H E11.10–11.11) |
 | Q-IL | Lamina integration (12/0/0/16/7 = 35) | Both coordinates (WE8.20, H E11.18); symmetry gives one (WE8.19, H 11.5-1); parametric (C8 MP8-15, O A-26(a)); horizontal strips (H 11.5-5); two or three boundaries (H 11.5-10 to 13); derive a standard result (8D-9, MP8-14, H 11.5-2) |
 | Q-IR | Solid of revolution integration (11/0/0/18/11 = 40) | Show-that or derive standard result (WE8.21, 8.22, O A-12); frustum (WE8.23, 8D-6); by parts or trigonometric (WE8.24, 8D-10, H 11.4-1); about the y-axis (H 11.4-2, 4, 12) |
-| Q-NU | Different densities or thicknesses (0/0/0/2/5 = 7) | Density ratio given or unknown (H 11.2-12, 11.4-11(i), O A-11, A-20). No row has a density that varies with position |
+| Q-NU | Different densities or thicknesses (0/0/0/2/5 = 7) | Density ratio given or unknown (H 11.2-12, 11.4-11(i), O A-11, A-20). No row has a density that varies with position; it is only mentioned, in a tip (C8 p25) and a warning (O p790) |
 | Q-SU | Freely suspended, angle of hang (17/0/0/8/16 = 41) | Angle of a named side, chord or line with the vertical (WE8.25, 8E-1 to 6); angle with the horizontal (H E11.8); suspension point off an axis (H 11.2-7); unknown mass from the angle (H 11.2-9); reverse: which point is below (C8 MP8-15(d)); solid and shell compared (O 25.4B-1). In exercise sets: C8 8E and Mixed 8; H 11.2 Q7–9, 11.5 Q9–10; O 25.2B, 25.4B, Review, Assessment |
 | Q-SF | Held by an added mass or force (5/0/0/1/3 = 9) | Mass to make a side horizontal (WE8.26(c), 8.28(c)); force to hold an orientation (8E-13(b)); strings and hinge (C8 MP8-7, O A-22); three concurrent forces (H 11.4-10(iii)) |
 | Q-TI | Toppling on a slope, no sliding (8/0/0/7/10 = 25) | Maximum angle (WE8.29, O 25.5B-1, 2); inverse dimension (8E-12); stack of bricks (H 11.2-11); which face or end downhill changes it (O 25.5B-5(b), 12); slant face contact (O R-7); level-ground stability (O A-25). Locations: C8 8E and Mixed 8; H 11.2 Q11, 11.4; O 25.5B, Review, Assessment |
@@ -290,12 +290,12 @@ E49 is in no theme: that part was generally done well and the report records no 
 | M2 | The reasoning mark for a 3D moment requires **r** × **F**, not **F** × **r** | C-2 (Cm p2, report p14) |
 | M3 | "Uniform" earns its own mark; other wording was accepted but the word is preferred | C-4(b), C-13, C-14(a); R29 |
 | M4 | Follow-through is given from a wrong centre of mass into later parts in some entries, sometimes only if earlier method marks were earned | C-4(a)(ii), C-11(b), C-15(b), C-16 |
-| M5 | A printed answer needs every step shown | reports L1-3(a), 27(a), 32(c), 37(a)(ii) |
+| M5 | A printed answer needs a complete argument: the integrals or equations stated, with density (and π for a solid) in an integration proof, and the conclusion. The integration itself need not be worked by hand on the current paper: C-7(a), a "show that", allowed the stated integrals to be evaluated on a calculator for full marks. Legacy reports asked for full working | C-7(a) report (Cm p15); legacy reports L1-3(a), 27(a), 32(c), 37(a)(ii) |
 | M6 | Slide-or-topple answers need both cases and an explicit comparison and reason | L1-5, L1-15(c), C-9(b)(iii) ("fully justify") |
 | M7 | Accuracy instructions are enforced: nearest degree; a 2 significant figure decimal for 7/34 not accepted | R33; L1-36(c); E76 |
 | M8 | Units can be insisted on where the question prints none | L1-49(b) scheme (J: harsh) |
 | M9 | A defective question can carry an allowance: C-12 accepts 2.5 m without incorrect working | Cm p8 |
-| M10 | A standard shape's position that is to be shown or proved must be derived by integration, even when integration is not named; a standard area or volume may be quoted | C-3(a) (Cm p2; report p14, R5); C-14(b) report (p15). Legacy L1-44(a)(i) accepted the quoted result (report p106) |
+| M10 | When the standard result itself is to be shown or proved, it must be derived by integration, even when integration is not named; a standard area or volume may be quoted, and so may the general integral formulae (S21, S25) as the starting point | C-3(a) (Cm p2; report p14, R5); C-14(b) report (p15); L1-44(a)(i) scheme and report (L1m pp75, 106) |
 
 The Legacy 2 pack prints no assessment objective codes.
 

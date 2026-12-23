@@ -2,7 +2,7 @@
 
 The readable route through the topic. Look things up in [catalogues.md](catalogues.md) (S = formulae, F = exam families, D = cross-cutting demands, T = report error themes, W = book warnings); evidence is in [cases.md](cases.md) and the three exam records.
 
-Status: built overview first; **self-checked and audited by Sonnet agents; not independently approved.** (J) marks judgement.
+Status: built overview first; **self-checked, audited by Sonnet agents (full) and Opus agents (focused); not independently approved.** (J) marks judgement.
 
 **Sources consolidated:** AQA 7367 section 3.3.5 (ME1–ME6); 108 exam entries, 290 part rows, 969 marks (current pack 16 entries, two legacy packs 92); Cambridge chapters 8–9, Hodder chapters 10–11, Oxford chapter 25 (570 case rows from 346 numbered questions, worked examples and activities). Gaps are listed in [coverage.md](coverage.md), the largest being Oxford print pp 800–801.
 
@@ -35,7 +35,7 @@ So toppling, sliding, suspension, the inclined plane, moments and couples are **
 | Wires, rods as frameworks | none | L1-28, 41, 48; Cambridge ch 8, Oxford 25.2–25.3; a bent wire is a composite body (J: within ME2) |
 | Sector and arc formulae | none needed them | Cambridge and Oxford teach them; C-3(a)'s report notes students quoting the sector formula where integration was wanted |
 | Rotation about the y-axis | none | Hodder ch 11 only. **ME4 names the x-axis** |
-| Density varying with position | none | no book row has it; only different uniform parts |
+| Density varying with position | none | mentioned in a tip (C8 p25) and a warning (O p790); no question sets it. Rows have only different uniform parts |
 
 **Comes from elsewhere:** moments of perpendicular forces, resolving, and F ≤ μR from A level Mathematics (C8 p1, C9 p1); the vector product from Further Mathematics (C9 p1); volumes of revolution (Hodder gives them a section of their own, H p261–267).
 
@@ -53,7 +53,7 @@ The books disagree on the order: Cambridge does centres of mass before further m
 
 - Two conditions together: resultant force zero **and** total moment zero (S5). Resolving once with two moment equations also works if the line joining the two points is not perpendicular to the resolving direction (S6, J: the condition is not printed).
 - Take moments where unknown forces act (W7).
-- Contact forces carry the modelling: at a **smooth** contact the force is along the normal; at a **rough** one there is friction as well; a **freely hinged** joint gives a force in any direction and no moment (S8). At a wall top or peg the **normal** reaction is perpendicular to the ladder or rod, with friction along it if the contact is rough (C-13, L1-19).
+- Contact forces carry the modelling: at a **smooth** contact the force is along the normal; at a **rough** one there is friction as well; a **freely hinged** joint gives a force in any direction and no moment; a **clamped** end (cantilever) gives a force and a couple (O p781 Example 2; no exam entry seen, J) (S8). At a wall top or peg the **normal** reaction is perpendicular to the ladder or rod, with friction along it if the contact is rough (C-13, L1-19).
 - Three non-parallel forces in equilibrium are concurrent (S7).
 - Where students go wrong: friction drawn the wrong way (reports L1-7(a), 29(a)); a force left out or a reaction in the wrong direction (L1-46(a)); a distance or angle missing from a moment equation (L1-7(b)(i), 19(b), 29(c)); g left out (E17); the unknown not multiplied by a distance (E15) (T8–T10).
 - Exam family F-H: 16 entries, 151 marks. Books: C9 pp 21–27; H pp 221–237; O pp 799–807.
@@ -98,7 +98,8 @@ The books disagree on the order: Cambridge does centres of mass before further m
 
 - Why the ½y²: a vertical strip has its own centre of mass half way up. A region symmetric about the x-axis has strips of length 2y and ȳ = 0 (S22); between two curves use height f − g and strip centre (f + g)/2 (S24, not printed as a formula).
 - Read where the answer is measured from: the vertex, the plane face or the y-axis (C-4(a)(ii) and C-16(b) need the distance from the face; C-7(a) gives it directly).
-- Quote a standard result only when it is being used. When a centre of mass is to be found, shown or proved, integrate: integration need not be named (C-3(a); C-4(a)(i), C-14(b) and W3 name it). The booklet **centre-of-mass** result then earns nothing on the current paper, though a standard area or volume may be quoted (C-3(a), C-14(b) reports). One legacy report accepted a quoted result on a "show" part (L1-44(a)(i)); do not rely on that. Keep the density (and π) in a show or prove argument: it is required for the last mark in C-3(a), C-4(a)(i), C-7(a), C-14(b) (M1).
+- Quote a standard result when the position is only needed, stated or found and no derivation is asked. When a part asks you to **show or prove the standard result itself**, or names integration, integrate: integration need not be named (C-3(a)). For a region or solid given by a curve that is not a standard shape, integrate. C-4(a)(i), C-14(b) and W3 name integration. Where the standard result is to be derived, the booklet **centre-of-mass** result earns nothing on the current paper, though a standard area or volume may be quoted (C-3(a), C-14(b) reports). The general integral formulae (S21, S25) may be quoted as the starting point (L1-44(a)(i) scheme and report); the L1-20 and L1-26 reports say candidates who started from first principles instead made more errors. Keep the density (and π) in a show or prove argument: it is required for the last mark in C-3(a), C-4(a)(i), C-7(a), C-14(b) (M1).
+- State the integrals with their limits; a calculator may evaluate them unless the question asks for the integration itself (C-7(a) report; the exception is J).
 - Where students go wrong: lamina integrals for a solid or the reverse (R8, R17, E31, E18); density left out (R16, R30); no concluding statement about independence of k (R10); ½ omitted (E63, L1-20(c)(i)); (0.4x)² written as 0.4x² (E33) (T4–T6).
 - Exam: F-B (2, 18), and integration is the first stage in much of F-D and F-E (D-INTL 9 entries, D-INTS 10).
 - Books: C8 pp 25–34; H pp 267–286; O pp 794–798.
@@ -120,7 +121,7 @@ The books disagree on the order: Cambridge does centres of mass before further m
 
 **Under an applied force.**
 
-1. Sliding: resolve both ways and put F = μR. The applied force usually changes R.
+1. Sliding: resolve both ways and put F = μR. The applied force changes R when it has a component perpendicular to the surface (an angled force, or a horizontal force on a slope); a horizontal force on level ground does not.
 2. Toppling: the reaction acts at the edge turned about (S32); take moments there.
 3. Compare the two values of the force. If toppling is impossible for some direction of the force, say so: an inequality such as μ < cos θ/(cos θ − sin θ) holds only for θ < 45° (J; L1-21(c)).
 
@@ -134,9 +135,9 @@ The books disagree on the order: Cambridge does centres of mass before further m
 |---|---|
 | Particles or parts with masses or sizes, position wanted | Σmx = (Σm)x̄ (2.5, 2.6); symmetry first |
 | Curve or region, "use integration" | strip or disc integrals (2.7); decide lamina or solid first |
-| Standard shape whose position is only to be **used** (in a composite, a suspension or a toppling step) | quote the standard result (S16–S20) |
-| The position of a standard shape is to be **found, shown or proved** | derive it by integration (2.7), even if integration is not mentioned (C-3(a)) |
-| "Hangs freely from …" | G below the pivot (2.8) |
+| A standard shape's position is to be **used, stated or found** (alone, or in a composite, a suspension or a toppling step) | quote the standard result (S16–S20) |
+| The **standard result itself** is to be shown or proved, or integration is named | derive it by integration (2.7); integration need not be mentioned (C-3(a)) |
+| "Suspended (or hangs) in equilibrium from …", "freely suspended" | G below the pivot (2.8) |
 | "Placed on a plane, angle increased" | critical angles for toppling and for sliding (2.9) |
 | Force applied until the body moves | two critical forces and compare (2.9) |
 | Body at rest under several forces, unknown forces or μ | force diagram, moments about the point with most unknowns, then resolve (2.2) |

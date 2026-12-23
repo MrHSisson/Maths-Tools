@@ -2,7 +2,7 @@
 
 What this rerun did with each earlier finding (F-ME-1 to F-ME-20 and the brief's ME instructions), and what it found wrong in the older records and in its own first-reading files. The older records in `specs/knowledge/mechanics/ME-centres-of-mass-and-moments/` were left unchanged; do not reuse them.
 
-Status: **self-checked and audited by Sonnet agents; not independently approved.**
+Status: **self-checked, audited by Sonnet agents (full) and Opus agents (focused); not independently approved.**
 
 ## Earlier findings
 
@@ -65,7 +65,7 @@ Four fresh-context Sonnet agents, one per part; reports in [agent-audit](agent-a
 | Textbooks | 0 | 8 |
 | **All** | **1** | **26** |
 
-**The blocker.** roadmap §3 said a named standard shape with no integration asked means quoting the standard result. C-3(a) asks for the semicircle result to be shown, does not name integration, and gives no credit for the quoted formula. The rule now says: quote a standard result only when it is being used; integrate when a position is to be found, shown or proved. Carried into roadmap §2.7 and §3, catalogues §3.2 and §7.2 (M10) and the cases.md standard-shapes note. The one legacy part that accepted a quoted result, L1-44(a)(i), is named as an exception not to rely on.
+**The blocker.** roadmap §3 said a named standard shape with no integration asked means quoting the standard result. C-3(a) asks for the semicircle result to be shown, does not name integration, and gives no credit for the quoted formula. The fix applied then was too wide and also named a legacy exception that does not exist; the Opus round below corrects both.
 
 **Main fixes.** All 26 discrepancies were applied.
 
@@ -77,3 +77,33 @@ Four fresh-context Sonnet agents, one per part; reports in [agent-audit](agent-a
 - Textbooks: 8E-15 and 8E-16 use a horizontal force; the Oxford hole in Example 3 is off centre; Example 2(b) is 2.18, not the printed 2.17; removal is on O p791; suspension teaching in Hodder and Oxford; one more near-repeat; one more unread example.
 
 **Not applied:** nothing.
+
+## Audit, Opus round (focused)
+
+This was a **focused** audit of rules, scope and targeted sources by two Opus agents, **not a full one** (reports `agent-audit/opus-statements.md` and `agent-audit/opus-sources.md`). Each finding was checked against the source page before the files were changed. This is an agent audit and its fixes, not an independent approval.
+
+| Part | Blockers | Discrepancies |
+|---|---|---|
+| Statements (`opus-statements.md`) | 1 | 2 |
+| Sources (`opus-sources.md`) | 1 | 5 |
+| Total | 2 | 7 |
+
+**Blocker 1: the quote-or-integrate rule was too wide.** "Integrate when a position is found, shown or proved" would refuse the formula where L1-44(b)(i) asks to state a triangle's distance (1 mark), L1-44(b)(ii) shows the semicircle's distance from the result already proved, and the books' standard-shape exercises ask for a position. **Fixed:** one rule, in roadmap §2.7 and §3, catalogues §3.2 and M10 and the cases.md ST note: quote a standard result when the position is only needed, stated or found and no derivation is asked; integrate when the standard result itself is to be shown or proved, or integration is named (it need not be, C-3(a)); integrate for a curve that is not a standard shape.
+
+**Blocker 2: M5 was too general.** "A printed answer needs every step shown" contradicts the current report on C-7(a) (Cm p15), which allowed the stated integrals to be evaluated on a calculator for full marks. **Fixed** in catalogues M5 and roadmap §2.7.
+
+**Main other fixes.**
+
+| Area | Fix |
+|---|---|
+| L1-44(a)(i) | The "exception" added in the Sonnet round was false: (a)(i) asks for the integral equation, not the position, and the formula its report accepts is the general x̄ = ∫xy dx / ∫y dx (scheme first M1, L1m p75; report p106). Removed from roadmap, catalogues and this register |
+| S22 | L1-44(a) added as the exam example (the 2 must be explained) |
+| Applied force and R | Condition added: R changes only if the force has a component perpendicular to the surface |
+| Clamped support | Added to roadmap §2.2 and S8 (force and couple; no exam entry seen, J) |
+| Suspension cue | "Suspended (or hangs) in equilibrium from", "freely suspended": the three current parts do not say "freely" |
+| Non-uniform density | Noted as mentioned in a tip (C8 p25) and a warning (O p790), with no question |
+| "Centroid" | Added to V6 with Hodder's and Oxford's meanings |
+
+**Not applied:** nothing.
+
+**What the reports say they did not check:** the specification and AS pages as images; most scheme, report and textbook pages (statements viewed 6 pages, sources 12, with other pages read as text or OCR only); Cm pp 3–6, 8, 9, 12 and 13; most legacy questions, schemes and reports, including the major defects L1-6 and L2-19, which were not re-solved; textbook answers and exercise pages; family, demand-list and Q-family counts; T-theme entries against report pages; the printed-defect list, reprint table and D-EXP list; Oxford print pp 800–801 (not supplied).

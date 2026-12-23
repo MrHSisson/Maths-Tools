@@ -307,7 +307,7 @@ Masses at coordinates. (J)
 
 ## ST. Standard shapes used directly (rod, rectangle, triangle, sector, arc, standard solids)
 
-A single uniform body; quote its centre of mass where the question only uses it. (J)
+A single uniform body; quote its centre of mass unless the question asks for the result itself to be shown or proved, or names integration. (J)
 
 | Item | Where | Given | Asked | Answer | Conditions | What differs |
 |---|---|---|---|---|---|---|
