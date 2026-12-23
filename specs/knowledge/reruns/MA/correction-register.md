@@ -90,3 +90,17 @@ A self-check by one agent, not an audit and not independent approval.
 - Textbook answers: the supplied files print none, so they remain my own.
 - How Oxford means "temperature" in 7.3A Q1(g): the book's answer was not supplied.
 - Only the MA page of each specification was supplied.
+
+## G. Final blocker audit: question style and method (23 Dec 2026)
+One agent, working from page images. Marking was out of scope. It is not independent approval. A blocker here is a general statement that is categorically wrong, so that a teacher would build questions on a false picture or teach a wrong method.
+
+**Coverage.**
+- Viewed: all 11 question pages (C pp1-7, L1 pp1-4), all scheme and report pages (Cm pp2-14, L1m pp2-13), C2 pp3-25, H pp201-213 and O pp224-227.
+- Tested against them: every statement in guide.md, roadmap.md and catalogues.md about question style or method, and the exam-record rows they rest on. The family counts and marks in catalogues §5 and §6 were added again by entry and by set (20 current, 64 marks; 13 Legacy 1, 74 marks), as were the counts of unknown powers, zero and fractional powers, entries giving units, and forms with a constant with dimensions, no constant or a proportion sign.
+- The exam answers in the record were compared with the printed solutions; the printed slips are those already in catalogues §8.2.
+
+**Blockers found: none**, in question style or in method.
+
+**Small addition, not a blocker.** The style index in catalogues §4 gave only C-2(a) as an exam question on dimensionless quantities; C-9(a) also asks for it, and is now named.
+
+**Not checked.** What earns or loses marks; the recomputed answers to the textbook exercises and the wording of textbook claims beyond question style and method (a second auditor's ground); C2 pp1-2, read from the text layer only; the coverage.md exercise map.

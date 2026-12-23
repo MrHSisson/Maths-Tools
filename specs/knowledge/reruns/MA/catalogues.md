@@ -121,7 +121,7 @@ Every item is a row in [cases.md](cases.md); the table below is the index.
 | Style | Table in cases.md | Seen in |
 |---|---|---|
 | Find the dimensions from a name, definition, formula or unit | T1 | all books; exam |
-| Decide or explain that a quantity is dimensionless | T2 | all books; C-2(a) |
+| Decide or explain that a quantity is dimensionless | T2 | all books; C-2(a); C-9(a), shown from an equation (row in T5) |
 | Give the dimensions of a sum, difference, integral or root (as a task of its own) | T3 | Cambridge only |
 | Check, show, or choose by consistency | T4 | all books; exam |
 | Find the dimensions of a constant from an equation | T5 | all books; exam |
