@@ -1,5 +1,7 @@
 # DA textbook notes
 
+Status: audited by agents (round 1), corrections applied; round 2 pending; not independently approved.
+
 Sources: C1 (Cambridge ch.1, 27 pages), H1 (Hodder ch.1, 21 pages), O12 (Oxford ch.12, printed pp.345-359), O28 (Oxford ch.28, section 28.1, printed pp.855-863). Every page was viewed as an image. C1 page numbers are PDF pages; the others are printed pages. The rows behind these notes are in `cases.md`.
 
 Judgements are marked (J). Books are compared with each other here, not overruled. Where a printed statement is false on its mathematics, it is listed as a defect. The current specification leads on what is examined.
@@ -17,6 +19,7 @@ Do not copy these printed answers or statements. Each was checked against the pa
 | C1-D6 | C1 WE1.23b p18-19 | The described crossing-free drawing still has AD crossing BF and BE. Moving AD outside as well fixes it. |
 | C1-D11 | C1 MP9 p26 | Asks for a proof that a graph is Eulerian. The centre cell is isolated, so the graph is not connected and not Eulerian. |
 | C1-D9 | C1 Ex1A Q11c p11 | The number of edges asked for is not unique (6, 7, 8 or 9). |
+| O28-D9 | O28 p857 | Isomorphism is defined by adjacency alone. This is wrong for graphs with multiple edges or loops; the matrix sentence on the same page is the correct test. |
 
 ## C1 (Cambridge)
 
@@ -25,7 +28,7 @@ Do not copy these printed answers or statements. Each was checked against the pa
 1. Opener p1: says A level adds planarity and isomorphism; a mapping-diagram recall question.
 2. Section 1, language of graphs, pp.2-9 (Ex1A pp.10-11): vertex, edge; walk, trail, cycle; adjacent, connected; loop, multiple edge, simple; degree and degree sum; subgraph, subdivision; complete; bipartite; adjacency matrix; complement.
 3. Section 2, properties, pp.12-14 (Ex1B pp.14-15): simple-connected, tree; traversable, Eulerian, semi-Eulerian; Hamiltonian.
-4. Section 3, pp.16-20, marked as second-year (Ex1C pp.20-22): planarity, Euler, Kuratowski, isomorphism. Note (J): Euler's formula (DA3, examined at AS) sits inside this block, so the second-year badge must not be read as making DA3 A level only.
+4. Section 3, pp.16-20 (Ex1C pp.20-22): planarity, Euler, Kuratowski, isomorphism. The second-year badge starts at the Kuratowski paragraph on p18 and runs over isomorphism; planarity and Euler (DA3, examined at AS) are not badged. In Ex1C only Q2, Q5 and Q8-11 are badged.
 5. Checklist pp.22-24; mixed practice pp.25-27 (MP12 is an AQA 2016 question).
 
 It starts from naming the parts of a drawn graph.
@@ -45,7 +48,7 @@ It starts from naming the parts of a drawn graph.
 | Subgraph | Some or all vertices with some or all of the edges joining them; may leave a vertex unjoined, though "usually connected". | 5 |
 | Subdivision | Inserting a vertex of degree 2 into an edge: one more vertex, one more edge. | 5 |
 | Complete graph | Simple graph with the most edges; n(n-1)/2 of them. | 6 |
-| Bipartite | **A simple graph** whose vertices split into two sets with no edge inside a set. K_m,n has mn edges. | 7 |
+| Bipartite | **A simple graph** whose vertices split into two sets with no edge inside a set. $K_{m,n}$ has mn edges. | 7 |
 | Adjacency matrix | Number of edges directly joining each pair; works without labels; a loop counts 2; symmetric. | 7-8 |
 | Complement | For a simple graph: the set of edges that must be added to make it complete. Matrix: swap 0 and 1 off the diagonal. | 9 |
 | Simple-connected, tree | Tree: simple-connected with the fewest possible edges; n-1 edges on n vertices. | 12 |
@@ -72,7 +75,6 @@ It starts from naming the parts of a drawn graph.
 |---|---|---|
 | C1-D1 | 2-3 | Minor, not wrong: WE1.2e rejects a cycle for a repeated vertex only; an edge is repeated too. |
 | C1-D2 | 12 | The text after WE1.14 gives an n-vertex tree at least 2 and at most n-1 vertices of degree 1. This fails for n = 2 (two such vertices, n-1 = 1). |
-| C1-D3 | 9 | WE1.13: the printed complement matrix is cut off; a column is missing. |
 | C1-D4 | 5 | WE1.5: one graph with two components is described as two disconnected graphs (wording). |
 | C1-D5 | 17-18 | WE1.22b counts cycles as "faces" of non-planar graphs. A non-planar graph has no faces; the counts given do not show what they claim to. |
 | C1-D6 | 18-19 | WE1.23b: the described redrawing leaves AD crossing BF and BE. |
@@ -82,7 +84,6 @@ It starts from naming the parts of a drawn graph.
 | C1-D10 | 25 | MP5 says "simply connected" where the chapter's term is "simple-connected". |
 | C1-D11 | 26 | MP9b: the graph is disconnected (centre cell collinear with all 26 others), so it is not Eulerian. The neighbour counts are: corner 12, mid-edge 18, face centre 16, centre 0. |
 | C1-D12 | 15 | Ex1B Q12c does not say whether disconnected graphs count (16 with, 9 without). |
-| C1-D13 | 11 | Ex1A Q13 lists nine states that omit the finished state, so the final crossing has no edge in the graph (J). |
 
 ## H1 (Hodder)
 
@@ -96,7 +97,7 @@ It starts from naming the parts of a drawn graph.
 6. Section 4 pp.13-15: isomorphism.
 7. Section 5 pp.16-21: Kuratowski; learning outcomes and 19 key points p21.
 
-It starts from moving around a graph (walk, trail, path) before the static features.
+It opens with a drawing puzzle and takes vertex and edge from a town network (pp.1-2), then treats moving around a graph (walk, trail, path) before the other static features.
 
 ### Key points and definitions, with their conditions
 
@@ -131,11 +132,11 @@ It starts from moving around a graph (walk, trail, path) before the static featu
 | H1-D1 | 2 | Glosses "connected" as having no isolated vertex. False: two separate edges have no isolated vertex and are not connected. |
 | H1-D2 | 5 | The degree rules for Eulerian and semi-Eulerian omit "connected". |
 | H1-D3 | 9 | Calls an adjacency matrix an incidence matrix; an incidence matrix is a different object (vertices against edges). |
-| H1-D4 | 8 | Fig 1.16 (Ex1.2 Q3) has dots where the diagonals cross. Read as vertices, the drawing is already plane (V 8, E 15, F 9); read without them it is a different question (V 6, E 11, F 7). |
+| H1-D4 | 8 | Fig 1.16 (Ex1.2 Q3) has dots where the diagonals cross. Read as vertices, the drawing is already plane (V 8, E 15, F 9); read without them it is a different question (V 6, E 11, F 7) (J). |
 | H1-D5 | 8 | Fig 1.17 misspells the island name (Kneiphof). |
 | H1-D6 | 10 | E1.4 drawing does not match its matrix. |
 | H1-D7 | 12 | Discussion point says a complete bipartite graph is not complete; K1,1 is both. |
-| H1-D8 | 17 | The search advice is unsafe (J): a bipartite graph cannot contain K5 itself but can contain a subdivision of K5 (K5 with every edge subdivided once is bipartite). |
+| H1-D8 | 17 | The search advice is unsafe both ways (J): a bipartite graph cannot contain K5 itself but can contain a subdivision of K5 (K5 with every edge subdivided once is bipartite); and a graph that is not bipartite need not contain a K5 subdivision to be non-planar (K3,3 with one extra edge inside a set). |
 | H1-D9 | 21 | Key point 12 states Euler's formula with no conditions (the body, p6, has them). |
 | H1-D10 | 19 | E1.11 first graph is non-planar, not planar. |
 | H1-D11 | 6 | Describes the infinite face as having no boundary; it has a boundary, it is unbounded (J). |
@@ -158,7 +159,7 @@ It starts from drawing and representing a graph; movement comes last.
 | Connected | Can travel from any vertex to any other. | 346 |
 | Simple, subgraph | No loops or multiple edges; a subgraph uses only some of the vertices and edges. | 346 |
 | Subdivision | Extra vertices added along edges. | 347 |
-| Complete | A **simple** graph with every pair joined, K_n. | 347 |
+| Complete | A **simple** graph with every pair joined, $K_n$. | 347 |
 | Bipartite | Two distinct sets, each edge between them (**no "simple" condition**); complete when every possible edge is present. | 347 |
 | Degree | Also "order": edges meeting at the vertex. | 347 |
 | Handshaking lemma | Degree total is twice the number of edges. | 348 |
@@ -181,9 +182,7 @@ Strategy box p358: model if needed, use a diagram or table, use correct terms, a
 | O12-D3 | 357 | The key-point degree tests omit "connected". |
 | O12-D4 | 349 | E4: the edge set lists CD once although there are two CD edges (the matrix is right). |
 | O12-D5 | 347 | Typo: a word is repeated in the sentence introducing the bipartite picture. |
-| O12-D6 | 348 | Side box says a lemma may be quoted without proof; a lemma is a proved result used on the way to others (J). |
 | O12-D7 | 348 | E2 says "no common factor"; it means no common factor other than 1. |
-| O12-D8 | 355 | Ex12.1B Q5 does not say which traffic streams conflict, so the graph is not determined (J). |
 
 ## O28 (Oxford, section 28.1; A level)
 
@@ -201,11 +200,11 @@ Orientation p855; a one-page recap of first-year terms p856; vertex and edge set
 | Tree, spanning tree | Connected with no cycles; a spanning tree has n-1 edges. | 856 |
 | Subdivision | Adding vertices of degree 2 along edges. | 856 |
 | Adjacency matrix | An undirected loop is recorded as 2. | 857 |
-| Complement | Of a simple graph: same vertices, only the edges not in it; written G' (or G with a bar). G with its complement makes K_n. | 857 |
+| Complement | Of a simple graph: same vertices, only the edges not in it; written G' (or G with a bar). G with its complement makes $K_n$. | 857 |
 | Isomorphic | A vertex correspondence that keeps edges both ways; matrices are then identical in matching order. | 857 |
 | Degrees | Equal degrees help but do not prove isomorphism. | 858 |
 | Euler | V + F - E = 2, stated for a **simple** connected graph drawn in the plane. | 859 |
-| Non-planar families | K_n for n >= 5; K_m,n for m, n >= 3. | 859 |
+| Non-planar families | $K_n$ for n >= 5; $K_{m,n}$ for m, n >= 3. | 859 |
 | Edge-count tests | E <= 3V - 6; for bipartite E <= 2V - 4. Passing the first does not prove planarity. | 859-860 |
 | Kuratowski | Non-planar exactly when a subgraph is a subdivision of K5 or K3,3. | 860 |
 
@@ -223,8 +222,8 @@ The edge-count tests are a route that none of the other three books sets out (J)
 | O28-D4 | 859 | E1d: the reason for degrees 2,2,1,1 does not rule out 3,2,1,0 or 3,3,0,0 (neither is a simple graph); the conclusion is right. |
 | O28-D5 | 862 | Ex28.1B Q3b asks for which d a 6-vertex d-regular simple connected graph is planar. For d = 3 one such graph is planar (prism) and another is not (K3,3). |
 | O28-D6 | 862 | Ex28.1B Q2a: the wording about ignoring isomorphisms is ambiguous (J). |
-| O28-D7 | 859 | A face is called a region bounded by edges; the outside face is not a bounded region (J). |
 | O28-D8 | 856 | A trail is glossed only as a sequence of edges, with no "no repeated edge" condition. |
+| O28-D9 | 857 | Isomorphism is defined by a vertex correspondence that keeps edges both ways, with no condition on the number of edges or loops. Enough for simple graphs only (C1 Ex1C Q5 is a counter-case). The matrix sentence beside it is right. |
 
 ## Where the books differ
 
@@ -257,5 +256,5 @@ The specification writes "simple-connected" (DA6), as C1 does; the other three w
 
 - Read: C1 pp.1-27, H1 pp.1-21, O12 pp.345-359, O28 pp.855-863. Nothing in the four files was left unread.
 - The O12 file ends at Exercise 12.2B; any chapter review after it was not supplied. The O28 file holds section 28.1 only.
-- None of the four extracts prints exercise answers. Exercise results in `cases.md` are this pass's own and have had no second independent check.
+- None of the four extracts prints exercise answers. Exercise results in `cases.md` are this pass's own; the round 1 textbook audit agent re-solved them and found no wrong answer. The C1 WE1.18 cube cycle and the Platonic-solids investigation were checked by eye or standard result, not by script.
 - Open-ended answers (drawings, "give an example" asks) have one valid instance recorded, not every one.

@@ -1,5 +1,7 @@
 # DA textbook cases
 
+Status: audited by agents (round 1), corrections applied; round 2 pending; not independently approved.
+
 Sources: C1 (Cambridge ch.1, 27 pages), H1 (Hodder ch.1, 21 pages), O12 (Oxford ch.12, printed pp.345-359), O28 (Oxford ch.28, printed pp.855-863). Every page of the four extracts was viewed as an image. C1 page numbers are PDF pages; the others are printed pages. No extract prints answers to its exercises: for exercise rows the last column is this pass's own result, and for worked examples it records the check of the printed solution. Defect codes are listed in books-notes.md. Textbook questions carry no marks.
 
 The grouping is a judgement (J). Each worked example, exercise question, mixed question, activity and prompt has one row, placed under its main ask; other asks are listed in the same row. No rows are merged.
@@ -118,17 +120,17 @@ Rows: C1 6, H1 5, O12 1, O28 0 (total 12).
 | Locator | Given | Asked | Conditions | What differs | Result found here |
 |---|---|---|---|---|---|
 | C1 WE1.7 p6 | n = 4 | Draw K4 | - | - | 6 edges |
-| C1 WE1.8 p6 | K_n | Explain why n(n-1)/2 edges | Simple graph | Counting argument | Agrees |
+| C1 WE1.8 p6 | $K_n$ | Explain why n(n-1)/2 edges | Simple graph | Counting argument | Agrees |
 | C1 WE1.9 p7 | K4,2 | Draw it | Two sets shown as rows | - | 8 edges |
-| C1 WE1.10 p7 | K_m,n | Explain why mn edges | - | Two arguments (direct, degree sum) | Agrees |
+| C1 WE1.10 p7 | $K_{m,n}$ | Explain why mn edges | - | Two arguments (direct, degree sum) | Agrees |
 | C1 Ex1A Q4 p10 | K5 | Number of edges | - | - | 10 |
 | C1 Ex1B Q7 p15 | Seven named K graphs | a edge counts; b which are Eulerian | - | Says six graphs, lists seven (C1-D8) | 3,6,10,6,8,9,12; K3, K5, K2,4 |
-| H1 E1.5 p10 | K_n | Number of edges | - | Sum argument | n(n-1)/2 |
-| H1 discussion p12 (first) | K_m,n | Number of edges | - | - | mn |
+| H1 E1.5 p10 | $K_n$ | Number of edges | - | Sum argument | n(n-1)/2 |
+| H1 discussion p12 (first) | $K_{m,n}$ | Number of edges | - | - | mn |
 | H1 discussion p12 (second) | Complete bipartite graph | Why not a complete graph | False for K1,1 (H1-D7) | - | Same-side vertices are not joined |
 | H1 Ex1.1 Q3 p4 | 8 objects joined when same colour | (i) add the certain edges; (ii) edges if two groups merge | Same colour is transitive | Complete components | Add 6; 28 |
-| H1 Ex1.3 Q5 p13 | K_n | Another proof of the edge count | - | Proof | Handshake |
-| O12 12.1B Q3 p355 | K_n | a degree; b edges by handshake | - | - | n-1; n(n-1)/2 |
+| H1 Ex1.3 Q5 p13 | $K_n$ | Another proof of the edge count | - | Proof | Handshake |
+| O12 12.1B Q3 p355 | $K_n$ | a degree; b edges by handshake | - | - | n-1; n(n-1)/2 |
 
 ## Adjacency matrices
 
@@ -155,7 +157,7 @@ Rows: C1 2, H1 2, O12 3, O28 2 (total 9).
 
 | Locator | Given | Asked | Conditions | What differs | Result found here |
 |---|---|---|---|---|---|
-| C1 WE1.13 p9 | Friendship graph of six people | Draw complement; say what it means | Simple graph | Context meaning | 9 edges; printed matrix is cut off (C1-D3) |
+| C1 WE1.13 p9 | Friendship graph of six people | Draw complement; say what it means | Simple graph | Context meaning | 9 edges |
 | C1 Ex1A Q11 p11 | K2,5 | a edges in complement; b meaning; c edges of a connected 7-vertex subgraph with fewer edges | - | Part c not unique (C1-D9) | a 11; b pairs in the same set; c any of 6 to 9 |
 | H1 Ex1.3 Q3 p13 | 5 by 5 matrix | Matrix of complement | Simple | From matrix | AB, AD, BC, BD, BE |
 | H1 Ex1.3 Q6 p13 | Which person does which of 6 tasks | (i) conflict graph; (ii) complement and use it; (iii) further information | - | Complement cliques give sessions | 11 edges; complement AB, AD, BD, CE; three sessions; durations |
@@ -185,14 +187,14 @@ Rows: C1 11, H1 4, O12 7, O28 0 (total 22).
 | H1 p1 opening puzzle | House shape: crossed square with a roof | Draw without lifting or repeating | - | Motivation | Possible: two odd bottom corners |
 | H1 Ex1.2 Q1 p8 | Four graphs | Eulerian, semi-Eulerian, Hamiltonian? | - | Combined properties | G1 semi and H; G2 E not H; G3 H only; G4 semi and H |
 | H1 Ex1.2 Q4 p8 | Seven bridges | (i) graph model; (ii) why no walk | - | Context | Degrees 5,3,3,3 |
-| H1 Ex1.3 Q4 p13 | K_n and K_m,n | When Eulerian or semi-Eulerian | - | General conditions | K_n: n odd / n = 2; K_m,n: both even / one side 2 and other odd, or K1,1 |
+| H1 Ex1.3 Q4 p13 | $K_n$ and $K_{m,n}$ | When Eulerian or semi-Eulerian | - | General conditions | $K_n$: n odd / n = 2; $K_{m,n}$: both even / one side 2 and other odd, or K1,1 |
 | O12 p357 prompt | Circle with two diameters | Try to draw without repeating | - | In-text prompt | Impossible: four odd vertices |
 | O12 12.2 E1 p357 | 8-vertex graph | a show Hamiltonian; b show semi-Eulerian, ends; c make Eulerian | - | Solution wrong twice (O12-D1, O12-D2) | All degrees even (Eulerian); cycle AECGHDFBA |
 | O12 12.2A Q3 p358 | Six graphs | Eulerian, semi-Eulerian or neither | - | - | a neither; b E; c semi; d E; e E; f neither |
 | O12 12.2B Q1 p359 | Floor plan, 7 rooms, 3 outside doors | a circulation graph; b classify | Two doors between one pair of rooms | Context | 12 edges, six odd: neither |
 | O12 12.2B Q3 p359 | 7-vertex graph | a why semi-Eulerian; b edge to add; c an Eulerian trail | - | - | Odd B, D; add BD |
 | O12 12.2B Q4 p359 | Seven bridges | Model and decide | - | Context | Four odd vertices |
-| O12 12.2B Q6 p359 | K_n | When traversable | - | - | n odd (n = 2 semi) |
+| O12 12.2B Q6 p359 | $K_n$ | When traversable | - | - | n odd (n = 2 semi) |
 
 ## Hamiltonian cycles
 
@@ -204,13 +206,13 @@ Rows: C1 5, H1 5, O12 1, O28 0 (total 11).
 | C1 WE1.18 p14 | Edge graph of a cube | Draw a Hamiltonian cycle | - | Many answers | Printed cycle valid |
 | C1 p14 investigation box | Dodecahedron and the other Platonic solids | Draw the skeleton graph; show all are Hamiltonian | Optional investigation | Open task | All five are Hamiltonian (J: standard result, not recomputed) |
 | C1 Ex1B Q8 p15 | - | Example Hamiltonian not Eulerian, and the reverse | - | Open | K4; two triangles sharing a vertex |
-| C1 Ex1B Q10 p15 | K_n and K_m,n | Which are Hamiltonian | - | General conditions | K_n for n >= 3; K_m,n iff m = n >= 2 |
+| C1 Ex1B Q10 p15 | $K_n$ and $K_{m,n}$ | Which are Hamiltonian | - | General conditions | $K_n$ for n >= 3; $K_{m,n}$ iff m = n >= 2 |
 | H1 E1.3 p7-8 | 6-vertex graph | Find a Hamiltonian cycle; redraw from it to show planar | - | Cycle-first planarity method | Agrees |
-| H1 E1.6 p11 | K_n | Number of different Hamiltonian cycles | n >= 3 (J) | Reversals counted once | (n-1)!/2 |
+| H1 E1.6 p11 | $K_n$ | Number of different Hamiltonian cycles | n >= 3 (J) | Reversals counted once | (n-1)!/2 |
 | H1 Activity 1.2 p6 | Town graph of p1 | Which town to remove to make it Hamiltonian | - | - | The pendant town (only choice that works, checked) |
 | H1 Ex1.2 Q6 p9 | 6-vertex, 12-edge graph | (i) Hamiltonian cycle; (ii) use it to show planar | - | Method of E1.3 | ABDCEFA; planar |
 | H1 Ex1.2 Q7 p9 | K5 | Number of Hamiltonian cycles | Directions counted separately (differs from E1.6) | Convention | 24 |
-| O12 12.2B Q7 p359 | K_m,n | When Hamiltonian | - | - | m = n >= 2 |
+| O12 12.2B Q7 p359 | $K_{m,n}$ | When Hamiltonian | - | - | m = n >= 2 |
 
 ## Planarity by drawing, faces and Euler's formula
 
@@ -254,7 +256,7 @@ Rows: C1 5, H1 7, O12 0, O28 5 (total 17).
 | H1 E1.11 p19 | Two graphs | Show both planar by Kuratowski | A level | Argument by not finding the two graphs | First graph is NOT planar (H1-D10); second is |
 | H1 Ex1.5 Q1 p19 | Four graphs | Decide planarity by Kuratowski | A level | Mixed outcomes | G1, G2 planar; G3, G4 not |
 | H1 Ex1.5 Q2 p20 | 8 or fewer edges | Show planar | A level | Edge-count corollary of the theorem | K3,3 has 9, K5 has 10 |
-| H1 Ex1.5 Q3 p20 | K4,2 | (i) planar by theorem and drawing; (ii) extend to K_n,2 | A level | General case | Planar |
+| H1 Ex1.5 Q3 p20 | K4,2 | (i) planar by theorem and drawing; (ii) extend to $K_n$,2 | A level | General case | Planar |
 | H1 Ex1.5 Q4 p20 | K5 less an edge, one edge subdivided | (i) to (v): subdivision of K5? subgraph of K5? of a subdivision? contains one? planar? | A level | Separates subgraph from subdivision | no, no, yes, no, yes |
 | H1 Ex1.5 Q5 p20 | K5 less an edge, two edges subdivided | Planar? | A level | Justify | Planar |
 | O28 E2 p861-862 | 6 vertices, 13 edges | a non-planar from the counts; b still non-planar without CE, by Kuratowski | A level | Edge bound then subdivision | Agrees: K5 on A,B,C,E,F via D |
@@ -286,7 +288,7 @@ Rows: C1 8, H1 6, O12 1, O28 4 (total 19).
 | O12 p346 prompt | Three drawings of one 5-vertex graph | Check they are the same graph | Flagged full A level | In-text prompt | Verified the same |
 | O28 E1 p858-859 | Star on 4 vertices | a matrix; b complement; c not isomorphic to it; d a 4-vertex graph isomorphic to its complement | A level; simple | Self-complement | Path on 4; reasoning in d incomplete (O28-D4) |
 | O28 28.1A Q4 p860 | Four graphs | Find isomorphic pairs with correspondence | A level | Vertex and edge matching | G1 with G4; G2 with G3 |
-| O28 28.1B Q1 p862 | Spanning tree of K_n and its complement | a edges; b which n allow isomorphism; example | A level for b | Edge halving | n - 1; n = 4 (n = 1 trivially) |
+| O28 28.1B Q1 p862 | Spanning tree of $K_n$ and its complement | a edges; b which n allow isomorphism; example | A level for b | Edge halving | n - 1; n = 4 (n = 1 trivially) |
 | O28 28.1B Q6 p863 | Self-complementary graphs | a on 4; b two on 5; c (i) why not n = 6 (ii) which n | A level | Generalisation | P4; C5 and the bull; 15 odd; n = 0 or 1 mod 4 |
 
 ## Model a context with a graph
@@ -296,11 +298,11 @@ Rows: C1 2, H1 0, O12 4, O28 1 (total 7).
 | Locator | Given | Asked | Conditions | What differs | Result found here |
 |---|---|---|---|---|---|
 | C1 p1 before-you-start | Mapping diagram from four number words to numbers | Name the relationship | GCSE recall | Not graph theory | Number of letters in the word |
-| C1 Ex1A Q13 p11 | River-crossing puzzle | a list 9 states; b bipartite graph; c solve | Safety rules | State graph | 7 crossings; finished state is not among the 9 (C1-D13) |
+| C1 Ex1A Q13 p11 | River-crossing puzzle | a list 9 states; b bipartite graph; c solve | Safety rules | State graph | 7 crossings; the 9 states listed are those at the start of a crossing |
 | O12 E9 p354 | Four people and four ice-cream flavours | a bipartite model; b allocate | - | Matching by deduction | Unique allocation |
 | O12 12.2 E2 p358-359 | Floor plan, 5 rooms | Can every door be used once and return outside | - | Circulation graph | No: B and E odd |
 | O12 12.1B Q1 p355 | Leg preferences of four runners | a bipartite graph; b list the three allocations | - | Matchings | Three verified |
-| O12 12.1B Q5 p355 | Road junction with six traffic streams | a compatibility graph; b most at once; c three phases | Conflict rule not stated (O12-D8) | Modelling | Model-dependent (J) |
+| O12 12.1B Q5 p355 | Road junction with six traffic streams | a compatibility graph; b most at once; c three phases | Conflicts are left for the solver to work out from the diagram | Modelling | Model-dependent (J) |
 | O28 28.1B Q4 p862-863 | 3-bit codes joined when one bit apart | a complete the graph; b two shortest path lengths; c draw planar | - | Cube graph | 2 and 3 |
 
 ## Outside DA (directed graphs, networks, colouring, pigeonhole and similar)
@@ -318,4 +320,4 @@ Rows: C1 0, H1 4, O12 6, O28 0 (total 10).
 | O12 E10 p354 | 4-node network | a triangle inequality fails; b shortest times; c K4 of them | Network | Weights | Agrees |
 | O12 12.1A Q9 p353 | From-to matrix | Draw directed graph | Directed | - | - |
 | O12 12.1A Q10 p353 | From-to distance matrix | Draw directed network | Directed | - | - |
-| O12 12.1B Q2 p355 | Bus fares network | a matrix; b triangle inequality; c cheapest costs; d K5 | Network | - | One direct fare 15 beats by 12 |
+| O12 12.1B Q2 p355 | Bus fares network | a matrix; b triangle inequality; c cheapest costs; d K5 | Network | - | The direct Ayr to Edinburgh fare of 15 is beaten by 4 + 8 = 12 via Glasgow |

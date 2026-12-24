@@ -1,6 +1,6 @@
 # DA Graphs: coverage
 
-Status: self-checked at synthesis; audit pending; not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+Status: audited by agents (round 1), corrections applied; round 2 pending; not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
 
 ## Specification
 
@@ -41,11 +41,25 @@ Exercise, example and activity numbering was checked by script for gaps and dupl
 - Specification scope was read from the three specification page images.
 - Entries were **not** all re-solved at synthesis. The re-computations above and the record entries used for the catalogues' citations were checked; the other solutions rest on one pass by the agent that built each record.
 
+## Audit round 1 (agents, fresh context)
+
+| Part | Pages viewed | Report |
+|---|---|---|
+| Current pack and specification | `spec.pdf` 2/2, `AS.pdf` 1/1, `C.pdf` 19/19, `Cm.pdf` 24/24 | [agent-audit/round1-current.md](agent-audit/round1-current.md): no blockers, 14 discrepancies |
+| Legacy pack | `L1.pdf` 37/37, `L1m.pdf` 59/59 | [agent-audit/round1-legacy.md](agent-audit/round1-legacy.md): 2 blockers, 9 discrepancies; all 59 entries re-solved |
+| Textbooks | C1 1-27, H1 1-21, O12 345-359, O28 855-863 | [agent-audit/round1-books.md](agent-audit/round1-books.md): 2 blockers, 17 discrepancies; exercise results re-solved |
+
+Not checked by any auditor, as their reports state: the C1 WE1.18 cube cycle and the Platonic-solids investigation by script; every possible answer to open-ended asks.
+
+## Fixing round 1
+
+The fixer viewed every supplied page again (all the files in the table above) and checked each finding against the page before applying it. Planarity, isomorphism and cube-labelling claims were re-run by script. Handling is in [correction-register.md](correction-register.md). The corrected text itself has not been audited: that is round 2.
+
 ## Not read, not available, not done
 
 - No supplied page is unread.
-- No textbook extract prints exercise answers, so the textbook results in cases.md have no publisher check and no second check.
+- No textbook extract prints exercise answers, so the textbook results in cases.md have no publisher check. The round 1 textbook audit re-solved them.
 - Textbook coverage is one chapter or section per book; review or mixed exercises elsewhere in those books were not supplied.
 - chains.md (mark-by-mark chains) has not been written.
-- The earlier first pass and the older topic records were deliberately not opened.
-- **No independent audit has been run.**
+- The earlier first pass and the older topic records were not used to build or correct these records. After the round 1 corrections, the fixer opened only `decision/DA-graphs/handoff.json` (topic scope and source link, no findings or draft text), because the Knowledge Base reader takes the qualification and private source link from it.
+- **Audit round 2 has not been run, and no person has approved the folder.**

@@ -1,6 +1,6 @@
 # DA graphs: legacy exam record
 
-Status: built by one agent from page images. Not audited. Not independently approved.
+Status: audited by agents (round 1), corrections applied; round 2 pending; not independently approved.
 
 ## Sources, coverage and counts
 
@@ -15,7 +15,7 @@ Status: built by one agent from page images. Not audited. Not independently appr
 
 The L1 figures and most L1m figures were also checked as images extracted from the PDFs. Several of those images have **lost thin vertical lines** (L-38, L-41, L-58 scheme figures; L-59 question figure). See the defect list.
 
-Method: every part was solved from the question and figure (with scripts where counting or comparing was needed) before L1m was opened; further script checks were run afterwards. "Own check" lines say whether that solution agreed. Entries were then re-read against the question, scheme and report page images; this re-reading was by the same agent and is not an audit.
+Method: every part was solved from the question and figure (with scripts where counting or comparing was needed) before L1m was opened; further script checks were run afterwards. "Own check" lines say whether that solution agreed. Entries were then re-read against the question, scheme and report page images; this re-reading was by the same agent and is not an audit. A later audit agent (round 1) re-solved all 59 entries and found one wording slip, in the L-57 defect note (corrected).
 
 Topic labels are judgement (J) from what the question asks, not from the specification:
 **DA** graphs; **DB-MST** minimum spanning tree; **DB-RI** route inspection (Chinese postman); **DB-TSP** travelling salesman; **DB-SP** shortest path; **BIP** bipartite graph / adjacency matrix for a matching context.
@@ -677,7 +677,7 @@ Givens: three pumps, one switched at a time; states such as (A,B,C) and (~A,B,C)
 **(a) 3.** Draw the 8-state graph (a cube). M1; A2, −1 each error or omission; a 3-D cube accepted.
 **(b) 2.** Show isomorphic to a drawn cube with vertices 1–8, edges 12, 13, 14, 25, 26, 35, 37, 46, 47, 58, 68, 78. A correct map: (A,B,C)→1; ~A, ~B, ~C singly → 2, 3, 4; (~A,~B,C)→5, (~A,B,~C)→6, (A,~B,~C)→7; all off → 8. Any of the 48 cube symmetries is valid. M1 A1.
 **(c) 2.** Paths of three edges from all-on to all-off: 6. M1 A1. **(d) 2.** Paths of five edges, none repeated: 6 (same whether edges or vertices may not repeat; checked). M1 A1.
-**Printed defect:** the scheme's map sends (~A,~B,C)→5 and (A,~B,~C)→7 while sending ~C→2 and ~A→4; then 2–5 and 4–7 are not edges, so it is not an isomorphism. Swapping 5 and 7 repairs it.
+**Printed defect:** the scheme's map sends (~A,~B,C)→5 and (A,~B,~C)→7 while sending ~C→2 and ~A→4; then the drawn cube's edges 2–5 and 4–7 join states that differ in all three pumps (not one switch apart), while the one-switch pairs that map to 2–7 and 4–5 are not edges of it. So the map is not an isomorphism. Swapping 5 and 7 repairs it.
 Report: answered well; some thought a degree count proved isomorphism; many correct counts in (c), (d) with no working, which risks all method marks if wrong.
 Own check: disagrees with the scheme's (b) map only.
 
@@ -710,5 +710,5 @@ Own check: agrees for true K4,4.
 
 ## Not done, unresolved
 
-- No page was skipped. Figures were read by eye and from embedded images; this record has had no independent audit.
+- No page was skipped. Figures were read by eye and from embedded images; this record has been audited by an agent (round 1) and is not independently approved.
 - To settle (not settled by these sources): whether a Hamiltonian cycle and its reverse count once (L-30, L-34 against L-59); whether "graph" in L-13 allows multiple edges.

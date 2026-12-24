@@ -34,7 +34,8 @@ it("only opens registered topics, with or without a section", async () => {
   const cookie = devCookie("test-only");
   expect(await (await get("topic=MC", cookie)).json()).toMatchObject({ topic: "MC", id: "roadmap" });
   expect(await (await get("topic=MB&section=catalogues", cookie)).json()).toMatchObject({ topic: "MB", id: "catalogues" });
-  for (const topic of ["DA", "constructor", "../MC", ""])
+  expect(await (await get("topic=DA", cookie)).json()).toMatchObject({ topic: "DA", id: "roadmap", qualification: "AQA Further Mathematics 7366 and 7367" });
+  for (const topic of ["DB", "constructor", "../MC", ""])
     expect((await get("topic=" + topic, cookie)).status).toBe(404);
 });
 
