@@ -593,12 +593,17 @@ function Unsorted({ plan, index, save }: { plan: ProjectPlan; index: PlanIndex; 
   const [shown, setShown] = useState(false);
   const items = (index.children.get(INBOX_ID) ?? []).filter(node => node.kind === "task");
   if (!items.length) return null;
+  const open = items.filter(task => !task.done).length;
+  const toggle = () => setShown(value => !value);
+  // the same shell and header row as the strand cards below it
   return <div className="overflow-hidden rounded-xl border border-slate-300 bg-white px-3 py-1 shadow-card">
-      <button type="button" className="flex min-h-11 w-full items-center gap-2 text-left text-sm font-semibold" aria-expanded={shown} onClick={() => setShown(value => !value)}>
-        {shown ? <ChevronDown size={14} aria-hidden /> : <ChevronRight size={14} aria-hidden />}
-        <span className="min-w-0 flex-1">Unsorted</span>
-        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-normal tabular-nums text-slate-700">{items.filter(task => !task.done).length}</span>
-      </button>
+      <div className="relative flex min-h-11 min-w-0 items-center gap-1">
+        <button type="button" className={`${iconButton} size-8`} aria-expanded={shown} aria-label={`${shown ? "Collapse" : "Expand"} Unsorted`} onClick={toggle}>
+          {shown ? <ChevronDown size={14} aria-hidden /> : <ChevronRight size={14} aria-hidden />}
+        </button>
+        <button type="button" className="min-w-0 flex-1 break-words py-1 text-left text-sm font-semibold hover:underline" onClick={toggle}>Unsorted</button>
+        {open > 0 && <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs tabular-nums text-slate-700" aria-label={`${open} open`}>{open}</span>}
+      </div>
       {shown && <>
         <p className="text-xs text-slate-600">Ask Claude to file these on the right cards.</p>
         <Checklist children={items} plan={plan} save={save} index={index} />

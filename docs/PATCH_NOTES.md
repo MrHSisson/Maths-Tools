@@ -31,6 +31,13 @@ Keep the split even when a session only touches one.
 
 # Maths
 
+## 2026-12-24 — Project dashboard fixes
+
+- To-Do's: the **Unsorted** card now looks the same as the strand cards (same chevron button, spacing and count; no count when nothing is open).
+
+Agent: Claude Code
+Notes: branch `claude/beautiful-albattani-gc03wy`; `src/projectPlan/ProjectPlanPanel.tsx` only.
+
 ## 2026-12-23 — Phone answer button, dashboard button and pop-up, number line
 
 - On a phone, a tool's Worked Example now has **Show the working** and **Reveal answer** as separate buttons.
