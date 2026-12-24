@@ -115,4 +115,8 @@ State: `/dimensional-analysis-exam` is built (commit 120aafd), developing-tools 
 - MA to ME: done. Sixteen marking points across their chains are still unsettled. Old general marking rules remain in some MA to MC files and counted evidence in MD and ME: build from chains, not those.
 - DB to DG: not started. Old record folders there are unaudited drafts; builders write from the originals.
 - Not done for DA: Project dashboard records; checking the DA reader tab on the live site.
-- Next step: not yet decided. The owner wants to plan it first.
+- **Next topic: DG (Binary operations), not DB** (owner, 24 Dec 2026).
+  - AQA 7366 PDF 23-24, 7367 PDF 30-31. DG1-6 at AS; A level adds DG7-12. 131 page positions in 9 PDFs, 26 exam entries, 17 numbered reports. Index link in `DG-binary-operations/handoff.json`.
+  - **No dedicated legacy question and scheme pair is in the collection.** Say so in the folder; do not treat it as "never examined". Overlap with legacy MFP1 and D1 items was noted in an earlier audit.
+  - So builders are two (current exams with specification; textbooks), and audits have two parts.
+  - Rough size (a judgement): a third to a half of DA.
