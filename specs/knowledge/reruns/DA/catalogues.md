@@ -1,6 +1,6 @@
 # DA Graphs: catalogues
 
-Status: audited by agents (round 1), corrections applied; round 2 pending; not independently approved.
+Status: audited by agents (two rounds), corrections applied; the round 2 fixes are being checked; not independently approved.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark chains are not in this folder yet (chains.md, to be written later).
 
@@ -10,7 +10,7 @@ The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md
 
 | Book | Starts from | Order | A level marking | Extract |
 |---|---|---|---|---|
-| C1 (Cambridge) | Naming the parts of a drawn graph | Language of graphs pp.2-9, Ex1A pp.10-11; properties (simple-connected, tree, traversable, Eulerian, Hamiltonian) pp.12-14, Ex1B pp.14-15; planarity, Euler, Kuratowski, isomorphism pp.16-20, Ex1C pp.20-22; checklist pp.22-24; mixed practice pp.25-27 | p1 says A level adds planarity and isomorphism. The second-year badge starts at the Kuratowski paragraph on p18 (and on Ex1C Q2, Q5, Q8-11), so Euler's formula, which is AS (DA3), is not badged | 27 pages |
+| C1 (Cambridge) | Naming the parts of a drawn graph | Language of graphs pp.2-9, Ex1A pp.10-11; properties (simple-connected, tree, traversable, Eulerian, Hamiltonian) pp.12-14, Ex1B pp.14-15; planarity, Euler, Kuratowski, isomorphism pp.16-20, Ex1C pp.20-22; checklist pp.22-24; mixed practice pp.25-27 | p1 says A level adds planarity and isomorphism. The second-year badge starts at the Kuratowski paragraph on p18 (and on Ex1C Q2, Q5, Q8-11 and mixed practice Q4, Q6, Q7, Q11), so Euler's formula, which is AS (DA3), is not badged | 27 pages |
 | H1 (Hodder) | A drawing puzzle, then vertex and edge from a network of towns, then walks, trails and paths | Language pp.1-5 (Ex1.1 pp.4-5); Eulerian, Hamiltonian, planar, Euler pp.5-9 (Ex1.2); matrices, complete, complement, subdivision, bipartite pp.9-13 (Ex1.3); isomorphism pp.13-15 (Ex1.4); Kuratowski pp.16-21 (Ex1.5); learning outcomes and 19 key points p21 | none noted | 21 pages |
 | O12 (Oxford ch.12) | Drawing and representing a graph; movement comes last | 12.1 pp.346-355: graph, connected, loop, multiple edge, simple, subgraph, subdivision, complete, bipartite, degree, handshaking, planar and Euler, adjacency matrices, complement, network and distance matrices. 12.2 pp.356-359: walk, trail, path, cycle, tree, Hamiltonian, traversable and Eulerian | Isomorphic drawings flagged full A level (p346) | 15 pages, pp.345-359 |
 | O28 (Oxford 28.1) | A one-page recap of first-year terms p856 | Adjacency matrix, complement, isomorphism pp.856-858; planarity, Euler, two edge-count bounds, Kuratowski pp.859-860; exercises and a second example pp.860-863 | second-year section | 9 pages, pp.855-863 |
@@ -81,27 +81,28 @@ The current pack prints no series, year or level on any page. Entries whose sche
 |---|---|---|---|
 | vertex, edge | DA1 | all four | current and legacy. Networks entries also say arc (DB1: node, arc) |
 | trail | DA1 | C1 p2, H1 p2, O12 p356; O28 p856 glosses it loosely (O28-D8) | The word is not printed in the current question pack (text search of `C.pdf`); C-1(b)(ii) says "path" for a route that must repeat vertices. Legacy: L-15(b), L-16(b), L-38(c), L-46(b), L-53(b) |
-| cycle | DA1 | all four | Not printed in the current question pack; used in its schemes and reports (C-4(c)(ii)). Legacy: "Hamiltonian cycle", and also "Eulerian cycle" for a closed trail that repeats vertices (L-8(c)(iv), L-31(a)(ii), L-33) |
+| cycle | DA1 | all four | Not printed in the current question pack; used in its schemes and reports (C-4(c)(ii)). Legacy: "Hamiltonian cycle", and also "Eulerian cycle" for a closed trail that repeats vertices (L-8(c)(iv), L-22(c), L-31(a)(ii), L-33) |
 | walk | not listed | C1 p2, H1 p2, O12 p356 | L-47 ("closed walk") |
-| path | not listed | **books disagree**: H1 p2 no repeated vertex; O12 p356 and O28 p856 allow a return to the start; C1 does not define it | C-1(b)(ii) and L-33(b)(iii) print "path" for a trail that repeats vertices. L-48(c), L-53(d) and L-57(c) use it in the ordinary sense, for paths that repeat no vertex |
+| path | not listed | **books disagree**: H1 p2 no repeated vertex; O12 p356 and O28 p856 allow a return to the start; C1 does not define it | C-1(b)(ii) and L-33(b)(iii) print "path" for a trail that repeats vertices. L-48(c), L-53(d) and L-57(c) use it in the ordinary sense, for paths that repeat no vertex. L-57(d) asks for paths with "none repeated" said of edges, so there the word alone does not exclude repeated vertices. The L-34(a) and L-48(d) schemes call a cycle a "closed path" |
 | connected | DA1 | all four (H1 gloss defective, H1-D1) | both packs |
 | loop, multiple edge | DA1 | all four | C-7, C-10, C-14, C-20, C-31 use drawings with them |
+| adjacent (joined by an edge) | not listed | C1 p3 | C-27(c) (Ore's condition speaks of vertices not adjacent); used in the schemes of C-18(a), C-27 and C-28(b)(iii) |
 | simple | DA6 | C1 p3, H1 p3, O12 p346, O28 p856 | C-13(a)(i), C-18, C-27(c), C-28(b)(ii); L-11, L-12, L-37, L-38, L-40, L-43, L-50, L-54 |
-| simple-connected / simple connected | DA6 writes "simple-connected" | C1 writes it hyphenated (p12); H1, O12, O28 write two words; C1 MP5 writes "simply connected" (C1-D10) | current pack uses both: C-9, C-12, C-14, C-28 hyphenated; C-2, C-10 two words. Legacy: two words (L-12, L-37) |
+| simple-connected / simple connected | DA6 writes "simple-connected" | C1 writes it hyphenated (p12); H1 uses both (hyphenated in the learning outcomes p21, two words elsewhere); O12 and O28 write two words; C1 MP5 writes "simply connected" (C1-D10) | current pack uses both: C-9, C-12, C-14, C-28 hyphenated; C-2, C-10 two words. Legacy: two words (L-12, L-37, L-50(b)) |
 | degree / order | DA1 "degree" | H1 p4 and O12 p347 give "order" as another word | legacy schemes and reports also say "order" (L-8, L-15, L-19) |
-| odd vertex, even vertex | not listed | H1 p4 | both packs |
+| odd vertex, even vertex | not listed | H1 p4; O12 p357 | both packs |
 | subgraph | DA1 | C1 p5, H1 p3, O12 p346, O28 p856 | C-10, C-14, C-16, C-25(b)(iii); L-58(c) |
 | subdivision | DA1 | C1 p5 (one degree-2 vertex inserted), H1 p11 (once or more, zero allowed), O12 p347, O28 p856 | C-26 |
 | tree, spanning tree | DA6, DB2 | C1 p12, H1 p3, O12 p356, O28 p856 | both packs |
 | complete graph, Kₙ | DA5 | C1 p6, H1 p10, O12 p347, O28 p856 | L-8, L-11, L-15(b), L-16(b), L-21, L-23, L-30, L-55; C-9, C-16, C-18(a), C-19(b). L-32 and L-34 say "fully connected" (L-32 defines it) |
-| bipartite, $K_{m,n}$ | DA5 | C1 p7 (**requires simple**), H1 p12, O12 p347, O28 p856 (no such condition) | C-6, C-25(a) asks for a definition; L-59 |
+| bipartite, $K_{m,n}$ | DA5 | C1 p7 (**requires simple**), H1 p12, O12 p347, O28 p856 (no such condition) | C-3(a), C-4(b)(ii), C-6, C-25(a) asks for a definition; L-59 |
 | adjacency matrix | DA5 | C1 p7, H1 p9, O12 p349 (reduced bipartite form p350), O28 p857 (H1 also says "incidence matrix", which is wrong, H1-D3) | C-9, C-18, C-27. L-1, L-4, L-5, L-9, L-26 use it for a two-set table (rows one set, columns the other). L-31 says "vertex to vertex table" |
 | complement | DA5 | C1 p9 (a set of edges to add), H1 p11 (a graph, also "inverse"), O12 p351 (G′), O28 p857 (G′ or G with a bar) | C-18(c); L-55(c) describes it without the word |
 | Eulerian, semi-Eulerian | DA2 | C1 p12, H1 p5, O12 pp.356-357, O28 p856 (Eulerian only) | both packs |
 | traversable | not listed | **books disagree**: C1 p12 includes semi-Eulerian; O12 p356 and O28 mean Eulerian; semi-Eulerian is "semi-traversable" in O12 | not printed in the current pack |
 | Hamiltonian cycle, tour | DA2 | C1 p13, H1 p5, O12 p356 ("tour"), O28 p856 | both packs; "tour" in L-14's scheme |
 | planar, face (region) | DA3, DA4 | C1 pp.16-17, H1 p6, O12 p348, O28 p859 | both packs |
-| isomorphic | DA7 | C1 p19, H1 p13, O12 p346, O28 p857 | C-13(b), C-16; L-39(d), L-45, L-50, L-57(b) |
+| isomorphic | DA7 | C1 p19, H1 p13, O12 p346, O28 p857 | C-13(b), C-16; L-39(d), L-45, L-50, L-57(b), L-58(c) |
 | Chinese postman (postperson), route inspection | DB3 | not in these extracts' DA pages | legacy route entries, e.g. L-7, L-47 |
 
 Notation: Kₙ and $K_{m,n}$ throughout. Euler's formula is written v − e + f = 2 (C1 p17), F + V = E + 2 (H1 p6), V + F − E = 2 (O12 p348, O28 p859).
@@ -113,9 +114,9 @@ Notation: Kₙ and $K_{m,n}$ throughout. Euler's formula is written v − e + f 
 | ID | Fact, with its conditions | Books | Exam | Variants and cautions |
 |---|---|---|---|---|
 | F-1 | Sum of degrees = 2 × edges; a loop adds 2 to its vertex | C1 p5; O12 p348; O28 p856; H1 p4 gives the loop rule and Ex1.1 Q6 asks why a given degree sum is 14 | C-11, C-28(c), C-29, L-31(b) | |
-| F-2 | The number of odd vertices is even | C1 p5; O12 p357; H1 p4 sets it as a proof | used in L-40, L-43 | |
+| F-2 | The number of odd vertices is even | C1 p5; O12 p357; H1 p4 sets it as a proof | used (as an even degree sum) in L-12 (alternative), L-40(a), L-54(a) | |
 | F-3 | Simple graph on n vertices: each degree ≤ n − 1. Connected with n ≥ 2: each degree ≥ 1 | C1 Ex1A Q8 p10 | C-28(b), L-12, L-37, L-40(b) | |
-| F-4 | Simple graph, n ≥ 2: the degrees cannot all be different | none found | L-40(b)(ii) | |
+| F-4 | Simple graph, n ≥ 2: the degrees cannot all be different | no statement found; asked as a proof in a handshake setting, H1 Ex1.5 Q8 p21 | L-40(b)(ii) | |
 | F-5 | Tree on n vertices has n − 1 edges; a connected graph on n vertices has at least n − 1 | C1 p12; O28 p856 (spanning tree) | C-2, C-22(a), L-17(a), L-36(a) | |
 | F-6 | Kₙ has n(n − 1)/2 edges and every degree n − 1 | C1 p6; H1 p10; O28 p856; O12 asks it, Ex12.1B Q3 p355 | L-8, L-11, L-21, L-23 | |
 | F-7 | $K_{m,n}$ has mn edges; degrees n (on the m side) and m | C1 p7; O28 p856; H1 p12 asks it | C-6 | |
@@ -127,7 +128,7 @@ Notation: Kₙ and $K_{m,n}$ throughout. Euler's formula is written v − e + f 
 | F-13 | Kₙ (n ≥ 3) has (n − 1)!/2 Hamiltonian cycles when a cycle and its reverse count once | H1 E1.6 p11 | L-59 (says not to count the reverse) | **Conflict:** L-30 and L-34 schemes give (n − 1)!; H1 Ex1.2 Q7 asks for directions to be counted. The convention is not settled by the sources |
 | F-14 | $K_{m,n}$ is Hamiltonian exactly when m = n ≥ 2 | exercises: C1 Ex1B Q10 p15, O12 Ex12.2B Q7 p359 | L-41(b)(ii) (a disguised case) | |
 | F-15 | Ore: a simple graph with n ≥ 3 vertices in which every non-adjacent pair has degree sum at least n is Hamiltonian | none found | C-27(c), stated in the question | sufficient, not necessary: a 5-cycle fails the test and is Hamiltonian (J) |
-| F-16 | Connected planar graph drawn without crossings: v − e + f = 2, counting the outer face | C1 p17 (also convex polyhedra); H1 p6; O12 p348; O28 p859 | C-4, C-5, C-11, C-12, C-13(c), C-15, C-17, C-19, C-21, C-24, C-27, C-30 | O28 states it for simple graphs only (O28-D3); it holds with loops and multiple edges (H1 Ex1.2 Q2, O12 E3). H1 p21 key point omits the conditions (H1-D9) |
+| F-16 | Connected planar graph drawn without crossings: v − e + f = 2, counting the outer face | C1 p17 (also convex polyhedra); H1 p6; O12 p348; O28 p859 | C-4, C-5, C-11, C-12, C-13(c), C-15, C-17, C-19, C-21, C-24, C-27, C-30 | O28 states it for simple graphs only (O28-D3); it holds with loops and multiple edges (H1 Ex1.2 Q2, O12 E3; O12 p349 proves it by removing edges one at a time, on a graph with a loop and a double edge). H1 p21 key point omits the conditions (H1-D9) |
 | F-17 | Kₙ is non-planar for n ≥ 5; $K_{m,n}$ for m, n ≥ 3 | O28 p859 | C-16, C-19(b) | |
 | F-18 | Simple connected planar graph with V ≥ 3: E ≤ 3V − 6; if also bipartite, E ≤ 2V − 4. Breaking a bound proves non-planar; meeting it proves nothing | O28 pp.859-860 (conditions printed incompletely, O28-D1, D2) | not in any scheme | beyond the DA wording (J) |
 | F-19 | Kuratowski: a finite graph is non-planar exactly when some subgraph is a subdivision of K₅ or $K_{3,3}$ (each counts as a subdivision of itself) | C1 p18; H1 pp.17-18; O28 p860 | C-13(c), C-19(b), L-59(c) | a bipartite graph cannot contain K₅ itself but can contain a subdivision of it (H1-D8); $K_{3,3}$ plus one edge inside a set is not bipartite yet has no K₅ subdivision (derived, J) |
@@ -136,7 +137,7 @@ Notation: Kₙ and $K_{m,n}$ throughout. Euler's formula is written v − e + f 
 | F-22 | Isomorphic: a matching of vertices that keeps the number of edges between each pair and the number of loops at each vertex. Equal numbers of vertices and edges and equal degree lists are needed but do not prove it | C1 pp.19-20; H1 p13; O28 pp.857-858 | C-13(b), L-50, L-57(b) | O28 p857 states adjacency only, which is enough for simple graphs only (O28-D9; C1 Ex1C Q5 is the counter-case) |
 | F-23 | Every cycle in a bipartite graph has an even number of edges; so a bipartite graph whose sets differ in size has no Hamiltonian cycle (derived, J) | O28 p860 uses faces of at least four edges in a bipartite graph | L-48(c)-(d) | |
 | F-24 | A Hamiltonian graph has no vertex of degree 0 or 1, no edge and no vertex whose removal disconnects it (derived, J) | none found as a statement | L-39(b), L-42(c)(ii), L-43, L-47(c)(ii) | necessary, not sufficient |
-| F-25 | A subdivision of K₅ has at least 10 edges and five vertices of degree at least 4; a subdivision of $K_{3,3}$ at least 9 edges and six of degree at least 3. A graph that can hold neither is planar (derived from F-19, J) | C1 WE1.23a p18-19 uses the degree count for K₅ | none found | ruling out only the direct subgraphs is not enough (H1-D10) |
+| F-25 | A subdivision of K₅ has at least 10 edges and five vertices of degree at least 4; a subdivision of $K_{3,3}$ at least 9 edges and six of degree at least 3. A graph that can hold neither is planar (derived from F-19, J) | C1 WE1.23a p18-19 uses the degree count for K₅ | none found | ruling out only the direct subgraphs is not enough (H1-D10). Vertex-by-vertex elimination (the owner's method) and its limits: roadmap 2.10 |
 
 Route-inspection fact from the networks topic, printed in a legacy scheme: an even number n of odd vertices can be paired in (n − 1)(n − 3)…1 ways (L-29(b); L-24(b) asks the six-vertex case, 15).
 
@@ -194,11 +195,11 @@ Rows and locators are in [cases.md](cases.md). Counts of rows per group are in s
 | F6 | State or use the definition; write cycles; count | four-vertex and n-vertex complete graph (L-34); cube (L-44); $K_{4,4}$ with a non-planarity proof (L-59) |
 | F7 | Edge, spanning-tree and cycle counts, Eulerian condition, draw an example | numbers or general n; L-19 works with m vertices and n edges |
 | F8 | Degree sum, parity and the limits of a simple or connected graph fix the unknowns; then draw or count | opens from linear programming (C-28); inequalities (L-12); regular graphs (L-37); d-expressions (L-40, L-43); count the graphs (L-54) |
-| F9 | Count components and odd vertices; add the fewest edges for connected, Hamiltonian, Eulerian or semi-Eulerian | four squares (L-15), three triangles (L-16), two triangles with simple and non-simple cases (L-38), square and segment (L-51) |
+| F9 | Count components and odd vertices; add the fewest edges for connected, Hamiltonian, Eulerian or semi-Eulerian | four squares (L-15), three triangles (L-16), two triangles with simple and non-simple cases (L-38), square and segment (L-51). All start disconnected; rules in roadmap 3.2 |
 | F10 | Turn a rule or situation into a graph; classify it; find cycles, trails or paths | number labels (L-41, L-48, L-53), floor plans (L-49, L-52), a complement for pairing people (L-55), switch states and a cube isomorphism (L-57) |
 | F11 | Read one representation and produce another; sometimes allocate or test a property | allocation (C-3), allocation with a definition and a reason (C-25), matrix to completeness, status and complement (C-18), plain conversions (L-4, L-5, L-9, L-26), no matching (L-1), table with multiple edges (L-31) |
 | F12 | Find spanning trees or a correspondence; decide isomorphism; make a non-isomorphic example | spanning trees then compare (L-45); mapping then a non-isomorphic example (L-50) |
-| F13 | Sort the lengths; take the cheapest or dearest allowed; sketch a graph achieving a value | multiple edges are assumed by the scheme in L-13 and L-30 and are not announced |
+| F13 | Settle what the graph may have (loops, multiple edges); sort the lengths; least tree: the shortest ones; greatest: depends on what is allowed (roadmap 3.2); sketch a graph achieving a value | multiple edges are assumed by the scheme in L-13 and L-30 and are not announced |
 | F14-F16 | Networks algorithms; see the entries | recorded for completeness; they belong to the networks topic |
 
 ### Demands that cut across families (J tags; an entry can carry several)
@@ -229,6 +230,7 @@ Judging or explaining a printed claim appears in the current pack at C-1(b), C-4
 | Drawings compared as options (which is …?) | one of four figures | C-7, C-10, C-26, C-31 |
 | Dot template for a drawing | vertex dots given, edges drawn by the student | C-15(b), C-28(c)(ii) |
 | Two-column bipartite drawing | one set in each column | C-3, C-25; L-1, L-4, L-5, L-9, L-26 |
+| Coordinate grid with partly drawn boundary lines and a region to label | a linear programming region, not a graph in this topic's sense | C-28(a) |
 | Full 0/1 or count matrix | adjacency between all vertices, with multiplicity | C-9, C-18, C-27; L-31 |
 | Reduced (two-set) 0/1 table | edges of a bipartite graph, rows one set and columns the other | L-1, L-4, L-5, L-9, L-26; O12 pp.350, 353 |
 | Blank degree table | the degree of each vertex, filled in | C-1(a) |
@@ -299,13 +301,20 @@ Figures and judgements in this table are the reports' own. Current reports are `
 | Greatest length given as 65 (13 + 17 + 17 + 18), the almost universal wrong answer | L-13(b), p55 |
 | Second correct allocation not found | C-3(b), p21 |
 | Harder term: fewer right than for "tree" (the report's suggestion) | C-14(b), p22 |
-| Vertices and their edges removed from a redraw that the report counts as a mistake | C-25(b)(iii), p23 |
+| The leftover bipartite graph drawn instead of the two one-to-one assignments | C-25(b)(iii), p23 |
+| Linear programming: wrong feasible region or y = x not drawn; wrong vertex | C-28(a)(i)-(ii), p24 |
+| Two inequalities added together, or an earlier one repeated | C-28(b)(iv), p24 |
+| Cycle not closed back to its start (no marks lost) | L-42(a), p58 |
+| Edge count and Eulerian condition the hardest parts | L-21(a)(i), (b)(ii), p56 |
+| Condition for a complete graph to be Eulerian often missed | L-23(c)(iii), p56 |
+| The three pairing totals thought to be equal | L-20(b), p56 |
+| Order not shown when working on the matrix | L-14, p55 |
 | Links quoted without saying why they block a matching | L-1(b), p54 |
 | One edge left out when drawing a bipartite graph from a matrix | L-4, p54 |
 | The part on the least number of edges of a connected graph was beyond nearly all | L-19(a)(ii), p56 |
 | Definition of a Hamiltonian cycle incomplete; count on n vertices not known | L-34, p57 |
 | Number of ways of pairing odd vertices not known | L-24(b) p56; L-29(b) p57 |
-| Spanning tree: a rejected edge included, or vertices unlabelled; Kruskal used when Prim was asked | L-17 p56; L-36 p57 |
+| Spanning tree: an edge not in the tree (FH) included, or vertices unlabelled; Kruskal used when Prim was asked | L-17 p56; L-36 p57 |
 | Reason for an unsymmetrical table (directed graph) not seen | L-31(c), p57 |
 | Counts given with no working; algorithm working not shown | L-57 p59; L-56 p58 |
 | Route inspection: direct road used instead of the shortest path; pairings not all shown; no route given; semi-Eulerian variants not handled | L-7, L-10 p54; L-18, L-20, L-24 p56; L-29, L-35 p57; L-56 p58 |
@@ -332,6 +341,8 @@ Report slips: L-26's report talks about alternating paths, which the question do
 |---|---|
 | H1 E1.11 p19 | a graph containing $K_{3,3}$ is said to be planar (H1-D10) |
 | H1 E1.4 p10 | drawing does not match its matrix (H1-D6) |
+| C-22(a) scheme, Cm p12 | the typical argument does not show that fewer than 6 is impossible (J) |
+| C-18(b) scheme, Cm p9 | "two vertices of odd degree" offered as a reason for not Eulerian, which does not by itself give "neither" (J) |
 | H1 p2 | "connected" glossed as having no isolated vertex (H1-D1) |
 | O28 p859 | "every edge borders two faces" is false when there is a bridge (O28-D1) |
 | O28 p857 | isomorphism defined by adjacency alone, wrong for multiple edges and loops (O28-D9) |
@@ -346,7 +357,7 @@ Report slips: L-26's report talks about alternating paths, which the question do
 | L-26, L-38, L-41 scheme figures | a line or lines missing |
 | L-12 scheme | an inequality printed the wrong way round |
 
-Full lists: books C1 (11 items), H1 (11), O12 (6) and O28 (8) in [books-notes.md](books-notes.md); codes withdrawn after audit round 1 (C1-D3, C1-D13, O12-D6, O12-D8, O28-D7) are not reused. Current pack 8 items and legacy 21 items are in the two exam records.
+Full lists: books C1 (11 items), H1 (12), O12 (6) and O28 (8) in [books-notes.md](books-notes.md); codes withdrawn after audit round 1 (C1-D3, C1-D13, O12-D6, O12-D8, O28-D7) are not reused. Current pack 9 items and legacy 26 items are in the two exam records.
 
 ### 9.2 Conflicts the sources leave open
 
@@ -365,4 +376,4 @@ Full lists: books C1 (11 items), H1 (11), O12 (6) and O28 (8) in [books-notes.md
 - Exams: the current pack prints no series, year or level, so no entry is assigned to AS or A level from the source, and counts by year or paper are not possible.
 - The legacy pack shows an earlier specification's styles. It is not evidence of what the current specification includes.
 - Families and demand tags are one classifier's judgement (J).
-- Audited by agents (round 1: current pack and specification, legacy pack, textbooks), corrections applied; a second round is pending. Not independently approved. See [correction-register.md](correction-register.md).
+- Audited by agents (rounds 1 and 2: current pack and specification, legacy pack, textbooks), corrections applied; the round 2 fixes are being checked. Not independently approved. See [correction-register.md](correction-register.md).

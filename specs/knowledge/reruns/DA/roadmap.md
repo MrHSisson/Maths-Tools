@@ -1,12 +1,12 @@
 # DA Graphs: the combined textbook
 
-Status: audited by agents (round 1), corrections applied; round 2 pending; not independently approved.
+Status: audited by agents (two rounds), corrections applied; the round 2 fixes are being checked; not independently approved.
 
 This is the readable account of the topic, put together from the specification, four textbook extracts and two exam packs. Lookup tables, counts and defects are in [catalogues.md](catalogues.md). Source codes (`C1`, `H1`, `O12`, `O28`, `C-n`, `L-n`) are explained there. **(J)** marks a judgement or grouping made here.
 
 ## 1. What the topic is
 
-A graph is a set of points (vertices) and links between them (edges). Only which vertices are joined matters; where they are drawn does not (C1 p3, O12 p346). The topic asks students to name the parts of a graph, recognise special kinds of graph, decide whether a graph can be travelled in certain ways or drawn without crossings, and justify the decision.
+A graph is a set of points (vertices) and links between them (edges). Only which vertices are joined, and by how many edges, matters; where they are drawn does not (J; C1 p3 and O12 p346 speak only of which are joined). The topic asks students to name the parts of a graph, recognise special kinds of graph, decide whether a graph can be travelled in certain ways or drawn without crossings, and justify the decision.
 
 | | AS | A level |
 |---|---|---|
@@ -48,7 +48,7 @@ The three textbook series start in different places. C1 and O12 begin with the p
 
 A graph is **connected** when you can get from every vertex to every other (C1 p3, O12 p346).
 
-The specification names trail and cycle, not walk or path. The word "path" is the weak one: H1 p2 allows no repeated vertex, O12 p356 allows a return to the start, and two exam questions use it for a trail that does repeat vertices (C-1(b)(ii), L-33(b)(iii)). Legacy papers also say "Eulerian cycle" for a closed trail that repeats vertices (L-8, L-31, L-33). Students have to read the intent (J).
+The specification names trail and cycle, not walk or path. The word "path" is the weak one: H1 p2 allows no repeated vertex, O12 p356 allows a return to the start, and two exam questions use it for a trail that does repeat vertices (C-1(b)(ii), L-33(b)(iii)). Legacy papers also say "Eulerian cycle" for a closed trail that repeats vertices (L-8, L-22, L-31, L-33). Students have to read the intent (J).
 
 ### 2.4 Parts of graphs
 
@@ -98,6 +98,8 @@ Both conditions are needed. Some printed statements drop "connected" (H1 p5, O12
 - For a **connected planar** graph drawn without crossings, v − e + f = 2, where f counts the faces **including the outside one**.
 - Loops and multiple edges do not break the formula; disconnection does.
 - To show a graph is planar, redraw it with no crossings (C-15(b)). At A level a written Kuratowski argument also shows it (2.10).
+- One way to redraw (H1 E1.3 pp.7-8, Ex1.2 Q6 p9): find a Hamiltonian cycle, draw it as the outline, then place every other edge inside or outside it without crossing. It needs a Hamiltonian cycle. If no such split exists the graph is not planar (J), but at A level non-planarity is argued with Kuratowski (2.10).
+- While drawing, edges to degree-1 vertices, multiple edges and loops can be set aside and added back afterwards (O28 p859).
 
 Twelve current entries use the formula. Four of them run it backwards (C-4, C-11, C-19, C-21): v, e and f are given as expressions, the formula becomes an equation, and a second fact rejects unwanted values: counts and unknowns must be positive (C-4, C-19), or an Eulerian graph forces an even degree (C-11, C-21).
 
@@ -111,12 +113,19 @@ A finite graph is **non-planar** exactly when it has a subgraph that is a subdiv
 - When counting does not rule one out, checking only whether K₅ or $K_{3,3}$ is itself a subgraph is **not enough**, because a subdivision may be there. Removing a degree-2 vertex and joining its two neighbours does not change whether a graph is planar (C1 p18 advises removing such vertices; keep one edge if the neighbours were already joined). If exactly six vertices are then left, a $K_{3,3}$ subdivision could only be $K_{3,3}$ itself. Otherwise draw the graph without crossings (J).
 - The printed solution of H1 E1.11 looks for the two graphs directly and after one reduction only, and calls a non-planar graph planar (H1-D10). C1 WE1.23a is complete: its degree count rules out K₅, and after one reduction six vertices remain (J).
 - A bipartite graph contains no K₅ itself but can contain a subdivision of it, so "bipartite, so only look for $K_{3,3}$" is not safe (H1-D8). The reverse shortcut fails too: $K_{3,3}$ with one extra edge inside a set is not bipartite, is non-planar and contains no subdivision of K₅ (J).
+- **Ruling out $K_{3,3}$ vertex by vertex** (the owner's method, (J); not from any of the books):
+  1. Only a vertex of degree 3 or more can be one of the six main vertices (the three in each group). With fewer than six such vertices there is no $K_{3,3}$ subdivision.
+  2. Take one candidate and assume it is a main vertex. Follow where the three opposite vertices, and then the other two on its own side, would have to be. A vertex of degree 4 or more has several choices of three edges; cover them all.
+  3. If every way ends in a contradiction, cross the vertex off the list of candidates.
+  4. Stop when fewer than six candidates remain: there is no $K_{3,3}$ subdivision.
+  5. Rule out K₅ separately. This is immediate with fewer than five vertices of degree 4 or more.
+- **Limits of that method** (J, checked by script). Taking three neighbours of the vertex as the opposite group only rules out an exact $K_{3,3}$, with nine direct edges. In a subdivision the opposite vertices may lie further along paths: put one extra vertex in one edge of $K_{3,3}$ (7 vertices, 10 edges) and the neighbour test fails at every vertex, yet the graph is non-planar. So step 2 must follow the paths, not just the edges. A crossed-off vertex may still lie on a path, so it stays in the graph: give the extra vertex of that example one pendant edge; it now has degree 3 and is a main vertex of no subdivision, but deleting it leaves a planar graph.
 - Failing to spot a subgraph by eye does not show planarity (J).
 - Counting faces does not prove non-planarity: it was the commonest zero-mark attempt (C-13(c) report). The count f only has a meaning for a planar drawing (J).
 
 ### 2.11 Isomorphism (A level)
 
-Two graphs are **isomorphic** when their vertices can be matched so that every pair is joined by the **same number** of edges as the matched pair, and every vertex has the same number of loops as its match (J). The books' wording (the same structure, C1 p19; connected the same way, H1 p13; an edge in one matched by an edge in the other, O28 p857) is enough for simple graphs only. The two graphs of C1 Ex1C Q5 have the same degrees, and match if repeated edges are ignored, yet they are not isomorphic.
+Two graphs are **isomorphic** when their vertices can be matched so that every pair is joined by the **same number** of edges as the matched pair, and every vertex has the same number of loops as its match (J). Only O28 p857 spells out a test by adjacency alone (an edge in one matched by an edge in the other), and that is enough for simple graphs only. C1 p19 (the same structure) and H1 p13 (connected in the same way) are informal descriptions. The two graphs of C1 Ex1C Q5 have the same degrees, and match if repeated edges are ignored, yet they are not isomorphic.
 
 - To show it: give the matching.
 - To disprove it: find one property the matching would have to keep and that differs: vertex count, edge count, degrees, the number of edges between a matched pair or of loops at a vertex (C1 Ex1C Q5), which degrees are next to which, a triangle against a 4-cycle (O28 Ex28.1A Q7).
@@ -130,9 +139,9 @@ Two graphs are **isomorphic** when their vertices can be matched so that every p
 | Is it Hamiltonian | try to write a cycle; if none, look for a vertex of degree 0 or 1, a bridge, a cut vertex, or unequal sets in a bipartite graph | no degree test unless the question gives one (Ore, C-27(c)) |
 | Can it have these degrees | degree sum is even; then the limits for simple or connected | then draw one |
 | How many edges, vertices or faces | degree sum, Kₙ or $K_{m,n}$ counts, tree size, Euler | Euler needs connected and planar |
-| Is it planar | redraw it; at A level look for a subdivision of K₅ or $K_{3,3}$, or rule both out by counting edges and degrees | a crossing drawing proves nothing |
+| Is it planar | redraw it (2.9); at A level look for a subdivision of K₅ or $K_{3,3}$, or rule both out: by counting edges and degrees, and when counting is not enough by removing degree-2 vertices and testing the six that are left, or vertex by vertex (2.10) | a crossing drawing proves nothing; counting alone does not always settle it |
 | Are these isomorphic | compare counts, degrees and numbers of repeated edges, then build or rule out a matching | equal degrees only permit it |
-| Make it connected, Eulerian or Hamiltonian | connected: count the components; Eulerian: the odd vertices; Hamiltonian: degree-1 vertices, bridges and cut vertices (J) | simple or not changes the answer (L-38) |
+| Make it connected, Eulerian, Hamiltonian or a tree by adding or removing edges; a least or greatest number | count the components **first**, for every target, then the odd vertices (3.2) | what is allowed (simple or not) can change the answer (L-13, L-38) |
 | Is a claim right | test what is claimed on this graph, then give the verdict | what earns the marks differs by entry: compare C-1(b)(i), C-4(b)(ii) and C-24(b) |
 
 ### 3.1 How to show a property, and how to rule it out (J)
@@ -150,8 +159,37 @@ A mathematical guide gathered from the ideas above, not a marking rule. For what
 | Eulerian | connected and no odd vertex | disconnected, or any odd vertex |
 | Semi-Eulerian | connected and exactly two odd vertices | disconnected, or a number of odd vertices other than two |
 | Hamiltonian | write a cycle through every vertex once, or use Ore if the question gives it | degree 0 or 1; a bridge; a cut vertex; bipartite with unequal sets; forced edges that cannot be completed (2.8) |
-| Planar | draw it with no crossings; A level: rule out both subdivisions by counting | A level: a subgraph that is a subdivision of K₅ or $K_{3,3}$; counting faces does not work (2.10) |
+| Planar | draw it with no crossings; A level: rule out both subdivisions, by counting, or after removing degree-2 vertices by testing the six that are left, or vertex by vertex (2.10) | A level: a subgraph that is a subdivision of K₅ or $K_{3,3}$; counting faces does not work (2.10) |
 | Isomorphic (A level) | give the matching; numbers of edges and loops must agree | one property that differs (2.11); equal degrees settle nothing |
+
+### 3.2 Adding or removing edges; least and greatest numbers (J)
+
+Worked out here and checked by script on small graphs; not taken from a book or a scheme. First settle what the graph may have (simple, multiple edges, loops) and **count the components**, then the odd vertices. The result must meet every condition of the target.
+
+**Adding edges.** k is the number of components.
+
+| Target | Fewest edges to add | Cautions |
+|---|---|---|
+| Connected | k − 1 | each new edge joins two separate parts |
+| Eulerian, multiple edges allowed | k = 1: half the number of odd vertices. k ≥ 2: add up, over the parts, half the odd vertices in each, counting never less than 1 for a part | the new edges must join the parts **and** leave every degree even (L-15: 4; L-16: 3; L-38 and L-51: 2) |
+| Eulerian, must stay simple | no rule given here | may need more (L-38: 4, not 2), or be impossible (K₄ has no edge left to add) |
+| Semi-Eulerian, multiple edges allowed | one fewer than for Eulerian; one if the graph is already Eulerian | L-38: 1 |
+| Hamiltonian (at least 3 vertices) | k ≥ 2: at least k, and exactly k when each part has a path through all its vertices (join the paths end to end into a ring). k = 1: none if there is a Hamiltonian cycle; one if there is a path through all vertices but no cycle; otherwise at least two | degree-1 vertices, bridges and cut vertices show what is still in the way (L-15: 4; L-16: 3; L-38 and L-51: 2) |
+| Tree | a graph with no cycle: k − 1 | a cycle cannot be removed by adding |
+
+**Removing edges.**
+
+- Never connects a disconnected graph, and never makes a graph Hamiltonian (removing a vertex can: H1 Activity 1.2).
+- Eulerian or semi-Eulerian: each removed edge changes the degree at both its ends; what is left must have no odd vertex (or two) and still be connected (L-42(c)(i)).
+- Tree: a connected graph with n vertices and e edges loses e − n + 1 edges, each time one on a cycle. With k parts, cut the cycles and then add k − 1 edges.
+- Simple: delete the loops and all but one of each set of multiple edges; connectedness is unchanged.
+- Planar: adding never helps. Edges must be removed until no subdivision of K₅ or $K_{3,3}$ is left. No entry in either pack asks for this.
+
+**Least and greatest numbers.**
+
+- Edges on n vertices: connected needs at least n − 1 (C-2, L-19(a)(ii)); simple allows at most n(n − 1)/2; simple and planar with n ≥ 3 at most 3n − 6 (the bound is O28 p859; C1 WE1.20 has 12 on six vertices).
+- A closed route covering every edge is at least the total of all the lengths; a Hamiltonian cycle on n vertices is at least the n shortest (L-22).
+- Minimum spanning tree from a list of lengths, graph to be chosen. Least: the n − 1 shortest, drawn as the tree. Greatest: it depends on what is allowed. A spanning tree is a minimum one exactly when every other edge is at least as long as each tree edge on the path between its ends. In a simple graph the two shortest lengths are always used; with multiple edges but no loops only the shortest is sure; with loops none is. For L-13 the greatest is 46 if simple, 60 with multiple edges and no loops (the scheme), 65 with loops.
 
 ## 4. How it is examined
 
@@ -181,7 +219,7 @@ All from examiner reports unless marked; entry-by-entry table in [catalogues.md 
 6. **Vertex and edge ideas swapped.** Eulerian with Hamiltonian (L-15, L-16, L-53); naming a vertex when an edge is asked (L-2, L-3, L-6).
 7. **Drawings that miss a condition.** Too many or too few edges (C-28(c)(ii)), a doubled edge in a "simple" graph (L-11(b)), no vertex dots (C-4(b)(i)).
 8. **Roots not rejected**, or rejected for a wrong reason (C-4(a), C-11(b)).
-9. **Part of the task missed.** The second allocation not found (C-3(b)); vertices and edges removed from a redraw although the report counts that as a mistake (C-25(b)(iii)).
+9. **Part of the task missed.** The second allocation not found (C-3(b)). On C-25(b)(iii) the leftover bipartite graph was drawn instead of the two one-to-one assignments.
 10. **A harder term.** The report suggests "simple-connected" was more demanding than "tree" (C-14(b)).
 
 ## 6. Points the sources leave open

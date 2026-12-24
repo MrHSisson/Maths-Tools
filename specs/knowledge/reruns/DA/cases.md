@@ -1,6 +1,6 @@
 # DA textbook cases
 
-Status: audited by agents (round 1), corrections applied; round 2 pending; not independently approved.
+Status: audited by agents (two rounds), corrections applied; the round 2 fixes are being checked; not independently approved.
 
 Sources: C1 (Cambridge ch.1, 27 pages), H1 (Hodder ch.1, 21 pages), O12 (Oxford ch.12, printed pp.345-359), O28 (Oxford ch.28, printed pp.855-863). Every page of the four extracts was viewed as an image. C1 page numbers are PDF pages; the others are printed pages. No extract prints answers to its exercises: for exercise rows the last column is this pass's own result, and for worked examples it records the check of the printed solution. Defect codes are listed in books-notes.md. Textbook questions carry no marks.
 
@@ -75,7 +75,7 @@ Rows: C1 1, H1 2, O12 3, O28 1 (total 7).
 | H1 Ex1.1 Q4 p4 | 6 vertices all degree 3 | Draw one not connected and not simple | - | Open | Many answers |
 | H1 Ex1.1 Q5 p4 | Degree-count table for four graphs | Draw each | Last two need loops or multiple edges | Table to graph | Star; wheel; loop plus double edge; loop plus two pendants |
 | O12 E1 p347 | 4 vertices, degrees 4,2,1,1 | Draw one | Loops and multiple edges allowed | Says others exist | 6 graphs up to isomorphism: 2 connected, 4 not |
-| O12 12.1A Q1 p352 | Four lists of vertex orders | a to d: draw a connected graph | b and c need loops or multiple edges | Simple graphs impossible for b, c, d | Each possible |
+| O12 12.1A Q1 p352 | Four lists of vertex orders | a to d: draw a connected graph | b, c and d need loops or multiple edges | Simple graphs impossible for b, c, d | Each possible |
 | O12 12.2A Q4 p358 | 5 vertices, simple connected | Four graphs for the four Eulerian and Hamiltonian combinations | Simple connected | - | Two triangles at a vertex; C5 plus chord; star; C5 |
 | O28 28.1B Q2 p862 | Small graphs | a simple on 3; b simple connected on 4; c 3 vertices of degree 4, connected and not | Wording of a ambiguous (O28-D6) | Enumeration | 4; 6; 4 connected and 3 more (enumerated) |
 
@@ -314,7 +314,7 @@ Rows: C1 0, H1 4, O12 6, O28 0 (total 10).
 | H1 Ex1.3 Q7 p13 | Ski lifts and runs (directed) | Which lift must be repeated | Directed | Route-inspection flavour | The lift out of the village |
 | H1 Ex1.5 Q6 p20 | Greedy vertex-colouring method | (i) to (iii): colour, improve, loops and repeated edges, timetable | Not in DA | Algorithm | 4 colours then 3 |
 | H1 Ex1.5 Q7 p21 | Six people | Three mutual acquaintances or strangers | Not in DA | Ramsey proof | - |
-| H1 Ex1.5 Q8 p21 | Handshakes at a party | Two people with the same count | Not in DA (J: could be read as a degree argument) | Pigeonhole | - |
+| H1 Ex1.5 Q8 p21 | Handshakes at a party | Two people with the same count | Not in DA (J: it is the degree fact F-4, examined at L-40(b)(ii)) | Pigeonhole | - |
 | O12 E6 p350 | Mixed directed and undirected graph | Matrix | Directed | Directed loop 1, undirected loop 2 | Agrees |
 | O12 E8 p352 | Town travel times | Distance matrix | Network | Weights | Agrees with diagram |
 | O12 E10 p354 | 4-node network | a triangle inequality fails; b shortest times; c K4 of them | Network | Weights | Agrees |

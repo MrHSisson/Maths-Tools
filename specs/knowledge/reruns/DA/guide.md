@@ -1,6 +1,6 @@
 # DA Graphs: entry page
 
-Status: **audited by agents (round 1), corrections applied; round 2 pending; not independently approved.** Nothing here designs a tool or claims that one can be built from it.
+Status: **audited by agents (two rounds), corrections applied; the round 2 fixes are being checked; chains pending; not independently approved.** Nothing here designs a tool or claims that one can be built from it.
 
 AQA Further Maths, Decision, section DA. AS covers DA1 to DA3, DA5 and DA6. A level adds DA4 (Kuratowski) and DA7 (isomorphism).
 
@@ -14,7 +14,7 @@ AQA Further Maths, Decision, section DA. AS covers DA1 to DA3, DA5 and DA6. A le
 | [exam-record-legacy.md](exam-record-legacy.md) | 59 legacy entries, 424 marks |
 | [coverage.md](coverage.md) | What was read, what was checked, what was not |
 | [correction-register.md](correction-register.md) | Faults found in this folder |
-| [agent-audit/](agent-audit/) | The round 1 audit reports as written, before correction |
+| [agent-audit/](agent-audit/) | The audit reports of rounds 1 and 2 as written, before correction |
 
 Mark-by-mark chains (chains.md) are not written yet.
 
@@ -28,10 +28,11 @@ Mark-by-mark chains (chains.md) are not written yet.
 | What is the key vocabulary? | catalogues section 3 |
 | What are the common errors, and where are they reported? | catalogues section 8; roadmap section 5 |
 | How is a property shown or ruled out? | roadmap section 3.1 |
+| How many edges must be added or removed; least and greatest numbers? | roadmap section 3.2 |
 
 ## Before relying on it
 
-- Three agents audited the folder once (current pack and specification, legacy pack, textbooks). Their findings are applied; the corrected text has not had a second round. No person has approved it.
+- Agents audited the folder in two rounds (current pack and specification, legacy pack, textbooks). The findings of both are applied; the round 2 fixes are being checked. No person has approved it.
 - The current exam pack prints no series, year or level.
 - Several printed answers and figures in the sources are wrong: read [catalogues.md section 9](catalogues.md) before copying anything from a book or scheme.
 - The counting of Hamiltonian cycles (with or without reverses) differs between the sources.

@@ -1,6 +1,6 @@
 # DA graphs: legacy exam record
 
-Status: audited by agents (round 1), corrections applied; round 2 pending; not independently approved.
+Status: audited by agents (two rounds), corrections applied; the round 2 fixes are being checked; not independently approved.
 
 ## Sources, coverage and counts
 
@@ -117,6 +117,14 @@ Report problems:
 19. **L-26 report** (p57) discusses alternating paths; the question only asks for a drawing.
 20. **L-54 report** (p58) discusses non-planarity, which the question does not ask.
 21. **L-58 report** (p59) prints "K" where K5 is meant. **L-25 report** (p57) gives 72 as a common wrong answer to (a)(ii); nothing in the question explains that figure (J).
+
+Further defects, also recorded inside their entries:
+
+22. **L-29 scheme** (p29) writes "BD+CE = 12.5 + 10.5", the values in the opposite order to the labels.
+23. **L-30(c) scheme** (p30) shows four codes for 3 marks.
+24. **L-48(c) scheme** (p43) answers only "none of length 4", although the question is about every even length.
+25. **L-50(b) scheme** (p44): a note on the A1 breaks off after "not isomorphic to".
+26. **L-31 report** (p57) gives "a look at a vertex" as a wrong answer; probably "a loop at a vertex" (J).
 
 ---
 
@@ -380,7 +388,7 @@ Own check: agrees.
 ### L-25 — five-vertex graph with several properties
 DA. 4 marks. Q p18; scheme pp26-27; report p57.
 **(a) 3.** (i) connected: MST arcs 4. (ii) Eulerian with every degree d: least d = 2. (iii) Hamiltonian cycle edges 5. B1 each.
-**(b) 1.** Draw a graph with all these properties: a pentagon, or K5 (any 2- or 4-regular connected graph). B1.
+**(b) 1.** Draw a graph with all these properties: a pentagon, or K5 (any **simple** connected 2- or 4-regular graph). B1. The question does not say simple; without it the degrees do not force a Hamiltonian cycle: ab three times, de three times and ac, bc, dc, ec once each is connected with every degree 4, but c is a cut vertex.
 Report: generally high marks, full marks rare; "many" answered 72 to (a)(ii) (the question gives no visible route to 72, J).
 Own check: agrees.
 

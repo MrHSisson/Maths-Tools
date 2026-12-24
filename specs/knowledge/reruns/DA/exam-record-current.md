@@ -1,6 +1,6 @@
 # DA Graphs: current exam record and specification
 
-Status: audited by agents (round 1), corrections applied; round 2 pending; not independently approved.
+Status: audited by agents (two rounds), corrections applied; the round 2 fixes are being checked; not independently approved.
 
 Sources: `spec.pdf` (A level 7367, version 1.1, 19 October 2017, printed pages 27-28), `AS.pdf` (AS 7366, version 1.2, 11 January 2018, printed page 21), `C.pdf` (questions, 19 pages), `Cm.pdf` (schemes and reports, 24 pages). Page numbers below are PDF page numbers: `Q p` = `C.pdf`, `S p` = `Cm.pdf` scheme, `R p` = `Cm.pdf` report.
 
@@ -533,6 +533,7 @@ Simple-connected G, seven vertices with degrees 1, 2, 3, v, w, x, y.
 |---|---|---|
 | C-1(b)(ii) | Q p1, S p2 | "path" used for a route that must repeat vertices (a trail) |
 | C-4(a)(i) | S p3 | unmatched ")" in the worked line |
+| C-15(a) | Q p10, S p8 | typical solution labels its working "For graph J", but (a) is about an unnamed graph and J is introduced in (b); the value 13 is unaffected |
 | C-18(b) | S p9 | M1 line offers "two vertices of odd degree" as a reason for not Eulerian, which does not itself give "neither" (J) |
 | C-19(a) | S p10 | missing ")" in "(x + 1²" |
 | C-22(a) | S p12 | typical argument does not prove that fewer than 6 is impossible (J) |

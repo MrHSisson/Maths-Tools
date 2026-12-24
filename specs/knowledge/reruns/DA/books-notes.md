@@ -1,6 +1,6 @@
 # DA textbook notes
 
-Status: audited by agents (round 1), corrections applied; round 2 pending; not independently approved.
+Status: audited by agents (two rounds), corrections applied; the round 2 fixes are being checked; not independently approved.
 
 Sources: C1 (Cambridge ch.1, 27 pages), H1 (Hodder ch.1, 21 pages), O12 (Oxford ch.12, printed pp.345-359), O28 (Oxford ch.28, section 28.1, printed pp.855-863). Every page was viewed as an image. C1 page numbers are PDF pages; the others are printed pages. The rows behind these notes are in `cases.md`.
 
@@ -28,7 +28,7 @@ Do not copy these printed answers or statements. Each was checked against the pa
 1. Opener p1: says A level adds planarity and isomorphism; a mapping-diagram recall question.
 2. Section 1, language of graphs, pp.2-9 (Ex1A pp.10-11): vertex, edge; walk, trail, cycle; adjacent, connected; loop, multiple edge, simple; degree and degree sum; subgraph, subdivision; complete; bipartite; adjacency matrix; complement.
 3. Section 2, properties, pp.12-14 (Ex1B pp.14-15): simple-connected, tree; traversable, Eulerian, semi-Eulerian; Hamiltonian.
-4. Section 3, pp.16-20 (Ex1C pp.20-22): planarity, Euler, Kuratowski, isomorphism. The second-year badge starts at the Kuratowski paragraph on p18 and runs over isomorphism; planarity and Euler (DA3, examined at AS) are not badged. In Ex1C only Q2, Q5 and Q8-11 are badged.
+4. Section 3, pp.16-20 (Ex1C pp.20-22): planarity, Euler, Kuratowski, isomorphism. The second-year badge starts at the Kuratowski paragraph on p18 and runs over isomorphism; planarity and Euler (DA3, examined at AS) are not badged. In Ex1C only Q2, Q5 and Q8-11 are badged; in mixed practice Q4, Q6, Q7 and Q11 are (pp.25-27).
 5. Checklist pp.22-24; mixed practice pp.25-27 (MP12 is an AQA 2016 question).
 
 It starts from naming the parts of a drawn graph.
@@ -42,7 +42,7 @@ It starts from naming the parts of a drawn graph.
 | Trail | Walk with no repeated edge; vertices may repeat. | 2 |
 | Cycle | Trail that starts and finishes at one vertex, with no other vertex repeated. | 2 |
 | Adjacent, connected | Adjacent: joined by an edge. Connected: every vertex reachable from every other, directly or indirectly. | 3 |
-| Layout | Positions, edge shapes and crossings do not matter; only adjacency does. | 3 |
+| Layout | Positions, edge shapes and crossings do not matter; only adjacency does. With multiple edges, how many edges join a pair matters too (see O28-D9). | 3 |
 | Loop, multiple edge, simple | Simple means no loops and no multiple edges. | 3 |
 | Degree sum | For any graph the degree sum is twice the number of edges, so the number of odd vertices is even. | 5 |
 | Subgraph | Some or all vertices with some or all of the edges joining them; may leave a vertex unjoined, though "usually connected". | 5 |
@@ -76,7 +76,7 @@ It starts from naming the parts of a drawn graph.
 | C1-D1 | 2-3 | Minor, not wrong: WE1.2e rejects a cycle for a repeated vertex only; an edge is repeated too. |
 | C1-D2 | 12 | The text after WE1.14 gives an n-vertex tree at least 2 and at most n-1 vertices of degree 1. This fails for n = 2 (two such vertices, n-1 = 1). |
 | C1-D4 | 5 | WE1.5: one graph with two components is described as two disconnected graphs (wording). |
-| C1-D5 | 17-18 | WE1.22b counts cycles as "faces" of non-planar graphs. A non-planar graph has no faces; the counts given do not show what they claim to. |
+| C1-D5 | 17-18 | WE1.22b counts cycles as "faces" of non-planar graphs. A non-planar graph has no faces; the counts given do not show what they claim to. Its count of five four-edge "faces" for Graph 4 also does not match the drawing, which has nine 4-cycles. |
 | C1-D6 | 18-19 | WE1.23b: the described redrawing leaves AD crossing BF and BE. |
 | C1-D7 | 14 | Ex1B Q1: two corners of graph A have no vertex dots. |
 | C1-D8 | 15 | Ex1B Q7b refers to six graphs; seven are listed. |
@@ -140,6 +140,7 @@ It opens with a drawing puzzle and takes vertex and edge from a town network (pp
 | H1-D9 | 21 | Key point 12 states Euler's formula with no conditions (the body, p6, has them). |
 | H1-D10 | 19 | E1.11 first graph is non-planar, not planar. |
 | H1-D11 | 6 | Describes the infinite face as having no boundary; it has a boundary, it is unbounded (J). |
+| H1-D12 | 18 | Fig 1.40 (E1.10) also darkens the line from 2 to A, although vertex 2 is not in the K3,3 being picked out. The conclusion is not affected. |
 
 ## O12 (Oxford, chapter 12)
 
@@ -171,7 +172,9 @@ It starts from drawing and representing a graph; movement comes last.
 | Traversable | Eulerian means traversable with a closed trail; semi-Eulerian is "semi-traversable". | 356 |
 | Degree tests | Eulerian if all degrees even; semi-Eulerian if two are odd, which are the ends; more than two odd means neither (but see O12-D3). | 357 |
 
-Strategy box p358: model if needed, use a diagram or table, use correct terms, answer in context.
+Strategy box pp.353 and 358: model if needed, use a diagram or table, use correct terms, answer in context.
+
+Proof (p349): Euler's formula is proved by removing edges one at a time, without disconnecting the graph, while V + F - E stays the same; the graph used has a loop and a double edge.
 
 ### Printed defects
 
@@ -223,14 +226,14 @@ The edge-count tests are a route that none of the other three books sets out (J)
 | O28-D5 | 862 | Ex28.1B Q3b asks for which d a 6-vertex d-regular simple connected graph is planar. For d = 3 one such graph is planar (prism) and another is not (K3,3). |
 | O28-D6 | 862 | Ex28.1B Q2a: the wording about ignoring isomorphisms is ambiguous (J). |
 | O28-D8 | 856 | A trail is glossed only as a sequence of edges, with no "no repeated edge" condition. |
-| O28-D9 | 857 | Isomorphism is defined by a vertex correspondence that keeps edges both ways, with no condition on the number of edges or loops. Enough for simple graphs only (C1 Ex1C Q5 is a counter-case). The matrix sentence beside it is right. |
+| O28-D9 | 857 | Isomorphism is defined by a vertex correspondence that keeps edges both ways, with no condition on the number of edges or loops. Enough for simple graphs only (C1 Ex1C Q5 is a counter-case). The matrix sentence beside it is right. The layout remarks of C1 p3 and O12 p346 (only which vertices are joined matters) make the same slip. |
 
 ## Where the books differ
 
 | Point | C1 | H1 | O12 | O28 |
 |---|---|---|---|---|
 | Walk | edges joined end to end, a "set" | a sequence | a continuous journey | not defined in the extract |
-| Path | not defined | trail, no repeated vertex | may return to the start | may return to the start |
+| Path | not defined | trail, no repeated vertex (read strictly no path returns to its start, yet a cycle is called a closed path) | may return to the start | may return to the start |
 | Cycle | closed trail, no other repeated vertex | closed path | closed path | closed path |
 | Tree | simple-connected, fewest edges | simple, connected, no cycles | connected, no cycles | connected, no cycles |
 | Bipartite | must be simple | no such condition | no such condition | no such condition |
@@ -244,7 +247,7 @@ The edge-count tests are a route that none of the other three books sets out (J)
 
 All four give an undirected loop an entry of 2 in the adjacency matrix.
 
-The specification writes "simple-connected" (DA6), as C1 does; the other three write "simple connected" in words.
+The specification writes "simple-connected" (DA6), as C1 does. H1 uses both (hyphenated in the learning outcomes p21, two words elsewhere); O12 and O28 write two words.
 
 ## Spec fit (J)
 
@@ -256,5 +259,5 @@ The specification writes "simple-connected" (DA6), as C1 does; the other three w
 
 - Read: C1 pp.1-27, H1 pp.1-21, O12 pp.345-359, O28 pp.855-863. Nothing in the four files was left unread.
 - The O12 file ends at Exercise 12.2B; any chapter review after it was not supplied. The O28 file holds section 28.1 only.
-- None of the four extracts prints exercise answers. Exercise results in `cases.md` are this pass's own; the round 1 textbook audit agent re-solved them and found no wrong answer. The C1 WE1.18 cube cycle and the Platonic-solids investigation were checked by eye or standard result, not by script.
+- None of the four extracts prints exercise answers. Exercise results in `cases.md` are this pass's own; the round 1 textbook audit agent re-solved them and found no wrong answer. The round 2 textbook audit agent traced the C1 WE1.18 cube cycle by eye and found a Hamiltonian cycle for all five Platonic solids by script.
 - Open-ended answers (drawings, "give an example" asks) have one valid instance recorded, not every one.

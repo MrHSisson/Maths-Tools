@@ -1,6 +1,6 @@
 # DA Graphs: correction register
 
-Status: audited by agents (round 1), corrections applied; round 2 pending; not independently approved.
+Status: audited by agents (two rounds), corrections applied; the round 2 fixes are being checked; not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), and the two exam records). This register is for faults found **in this folder**.
 
@@ -24,7 +24,7 @@ None before round 1. This folder was built without opening the earlier first pas
 
 ## Audit findings
 
-Round 1, three fresh-context agents. Reports are in [agent-audit/](agent-audit/). Each finding was checked against the source page before it was applied. "Applied" covers every place the same claim appeared. Round 2 has not been run.
+Round 1, three fresh-context agents. Reports are in [agent-audit/](agent-audit/). Each finding was checked against the source page before it was applied. "Applied" covers every place the same claim appeared. Round 2 is recorded at the end.
 
 ### Blockers
 
@@ -79,3 +79,53 @@ Round 1, three fresh-context agents. Reports are in [agent-audit/](agent-audit/)
 | Books D11 to D15 | Locators and question lists | Applied: catalogues 2.2, section 3, section 5, section 7, 8.2 |
 | Books D16 | H1-D1 and O28-D1 missing from 9.1 | Applied |
 | Books D17 | O12 12.1B Q2 result garbled | Applied: cases.md |
+
+## Audit round 2
+
+Three fresh-context agents: [current](agent-audit/round2-current.md) (0 blockers, 6 discrepancies), [legacy](agent-audit/round2-legacy.md) (1 blocker, 8 discrepancies), [textbooks](agent-audit/round2-books.md) (0 blockers, 11 discrepancies, 4 notes). Each finding was checked against the source page before it was applied. No finding was rejected.
+
+### Blocker
+
+| ID | Finding | Handling |
+|---|---|---|
+| Legacy B1 | The "Make it connected, Eulerian or Hamiltonian" row did not say to count components first, so it gave wrong numbers for L-15, L-16, L-38 and L-51 | Applied: roadmap section 3 row rewritten; new roadmap 3.2 (adding and removing edges, least and greatest numbers); catalogues F9 and F13 rows point to it |
+
+**Family checked:** every "how to do X" row and method list in roadmap.md and catalogues.md (make connected, Eulerian, semi-Eulerian, Hamiltonian, planar or a tree; add or remove edges; least or greatest numbers; show or rule out planarity). The new rules were tested by script on small graphs and against L-13, L-15, L-16, L-38, L-42(c), L-51, H1 Activity 1.2, H1 discussion p3, C1 WE1.20, O12 12.2 E1(c) and 12.2B Q3(b). C-22(c) and C-23 are network-algorithm parts and are not covered by 3.2.
+
+### Discrepancies and notes
+
+| ID | Finding | Handling |
+|---|---|---|
+| Current D1 | C-25(b)(iii) error worded as removing vertices from a redraw | Applied: roadmap section 5; catalogues 8.1 |
+| Current D2 | C-15 slip not listed | Applied: current record defect table (9 items) |
+| Current D3 | Two scheme reasoning faults not in 9.1 | Applied: catalogues 9.1, marked (J) |
+| Current D4 | C-28 report errors missing | Applied: catalogues 8.1 |
+| Current D5 | No "adjacent" row; two entries missing from "bipartite" | Applied: catalogues section 3 |
+| Current D6 | Coordinate grid not listed | Applied: catalogues section 7 |
+| Legacy D1 | F-2 cited L-43 wrongly | Applied: cites L-12, L-40(a), L-54(a) |
+| Legacy D2 | FH described as a rejected edge | Applied: catalogues 8.1 |
+| Legacy D3 | L-25(b) answer lacked "simple" | Applied: legacy record; counterexample re-run by script |
+| Legacy D4 | Defect list incomplete | Applied: items 22-25, and 26 (a garbled phrase in the L-31 report) found while checking; 26 items |
+| Legacy D5 | "Path" row missed two uses | Applied: catalogues section 3 |
+| Legacy D6 | Lists missed L-22(c), L-50(b), L-58(c) | Applied: roadmap 2.3; catalogues section 3 |
+| Legacy D7 | Report difficulties missing | Applied: catalogues 8.1 |
+| Legacy D8 | F13 did not say what is allowed | Applied: catalogues F13; roadmap 3.2 |
+| Books 1 | "Only which vertices are joined matters" | Applied: roadmap section 1; books-notes |
+| Books 2 | All three books' isomorphism wording treated as adjacency-only | Applied: roadmap 2.11 |
+| Books 3 | Planarity rows said "by counting" only | Applied: roadmap sections 3 and 3.1 |
+| Books 4, 5 | Hamiltonian-cycle redraw and set-aside step missing | Applied: roadmap 2.9 |
+| Books 6 | Proof of Euler's formula at O12 p349 missing | Applied: books-notes; catalogues F-16 |
+| Books 7 | F-4 has a textbook exercise | Applied: catalogues F-4; cases H1 Ex1.5 Q8 |
+| Books 8 | H1 uses both spellings of simple-connected | Applied: books-notes; catalogues section 3 |
+| Books 9 | O12 12.1A Q1 conditions cell | Applied: cases.md |
+| Books 10 | Second-year badge also on mixed practice | Applied: catalogues section 1; books-notes |
+| Books 11 | H1 Fig 1.40 slip not listed | Applied: H1-D12; H1 now 12 items |
+| Books notes | Path and cycle wording; C1 WE1.22b count; strategy box pages; "odd vertex" page | Applied: books-notes; catalogues section 3 |
+
+## Added in round 2 fixing
+
+| What | Where | Source |
+|---|---|---|
+| Ruling out K₃,₃ vertex by vertex, with its limits | roadmap 2.10; pointer at catalogues F-25 | The owner's method (J), not from a book. The limits were checked by script: K₃,₃ with one edge subdivided, and the same graph with a pendant edge |
+
+This addition has not been audited.

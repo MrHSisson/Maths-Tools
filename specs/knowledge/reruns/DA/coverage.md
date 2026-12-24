@@ -1,6 +1,6 @@
 # DA Graphs: coverage
 
-Status: audited by agents (round 1), corrections applied; round 2 pending; not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+Status: audited by agents (two rounds), corrections applied; the round 2 fixes are being checked; not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
 
 ## Specification
 
@@ -49,11 +49,25 @@ Exercise, example and activity numbering was checked by script for gaps and dupl
 | Legacy pack | `L1.pdf` 37/37, `L1m.pdf` 59/59 | [agent-audit/round1-legacy.md](agent-audit/round1-legacy.md): 2 blockers, 9 discrepancies; all 59 entries re-solved |
 | Textbooks | C1 1-27, H1 1-21, O12 345-359, O28 855-863 | [agent-audit/round1-books.md](agent-audit/round1-books.md): 2 blockers, 17 discrepancies; exercise results re-solved |
 
-Not checked by any auditor, as their reports state: the C1 WE1.18 cube cycle and the Platonic-solids investigation by script; every possible answer to open-ended asks.
+Not checked by the round 1 auditors: the C1 WE1.18 cube cycle and the Platonic-solids investigation by script (see round 2); every possible answer to open-ended asks.
 
 ## Fixing round 1
 
-The fixer viewed every supplied page again (all the files in the table above) and checked each finding against the page before applying it. Planarity, isomorphism and cube-labelling claims were re-run by script. Handling is in [correction-register.md](correction-register.md). The corrected text itself has not been audited: that is round 2.
+The fixer viewed every supplied page again (all the files in the table above) and checked each finding against the page before applying it. Planarity, isomorphism and cube-labelling claims were re-run by script. Handling is in [correction-register.md](correction-register.md). The corrected text was audited in round 2.
+
+## Audit round 2 (agents, fresh context)
+
+| Part | Pages viewed | Report |
+|---|---|---|
+| Current pack and specification | `spec.pdf` 2/2, `AS.pdf` 1/1, `C.pdf` 19/19, `Cm.pdf` 24/24 | [agent-audit/round2-current.md](agent-audit/round2-current.md): no blockers, 6 discrepancies; all 31 entries re-solved |
+| Legacy pack | `L1.pdf` 37/37, `L1m.pdf` 59/59 | [agent-audit/round2-legacy.md](agent-audit/round2-legacy.md): 1 blocker, 8 discrepancies; all 59 recorded solutions hold |
+| Textbooks | C1 1-27, H1 1-21, O12 345-359, O28 855-863, three specification pages | [agent-audit/round2-books.md](agent-audit/round2-books.md): no blockers, 11 discrepancies, 4 notes; all 190 rows compared |
+
+The textbook auditor traced the C1 WE1.18 cube cycle by eye and found a Hamiltonian cycle for all five Platonic solids by script. Every possible answer to open-ended asks is still unchecked.
+
+## Fixing round 2
+
+The fixer rendered `C.pdf`, `Cm.pdf`, `L1.pdf`, `L1m.pdf`, C1, H1, O12 and O28 and viewed the pages each finding rests on, not every page again. New statements about added and removed edges, spanning-tree bounds, the Hamiltonian-cycle redraw and the vertex-by-vertex K₃,₃ method were tested by script. Handling is in [correction-register.md](correction-register.md). The round 2 fixes and the added method have not been audited.
 
 ## Not read, not available, not done
 
@@ -62,4 +76,4 @@ The fixer viewed every supplied page again (all the files in the table above) an
 - Textbook coverage is one chapter or section per book; review or mixed exercises elsewhere in those books were not supplied.
 - chains.md (mark-by-mark chains) has not been written.
 - The earlier first pass and the older topic records were not used to build or correct these records. After the round 1 corrections, the fixer opened only `decision/DA-graphs/handoff.json` (topic scope and source link, no findings or draft text), because the Knowledge Base reader takes the qualification and private source link from it.
-- **Audit round 2 has not been run, and no person has approved the folder.**
+- **The round 2 fixes are still to be checked, and no person has approved the folder.**

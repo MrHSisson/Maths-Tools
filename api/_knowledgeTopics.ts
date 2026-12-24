@@ -37,7 +37,7 @@ export const readerTopics = new Map<string, Topic>([
   }],
   ["DA", {
     title: "Graphs", handoff: "decision/DA-graphs",
-    status: "Audited once by agents; findings fixed; a second audit round is still to run. Exam chains and question styles are not yet written. Not independently approved.",
+    status: "Audited by agents, two rounds; the round 2 fixes are being checked. Exam chains and question styles are pending. Not independently approved.",
     sections: [...start, ["exam-record-current", "Exam questions: current"], ["exam-record-legacy", "Exam questions: legacy"],
       ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
