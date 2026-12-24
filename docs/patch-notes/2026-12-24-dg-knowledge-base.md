@@ -1,6 +1,6 @@
 Strand: Maths
 
-### 2026-12-24 — DG Binary operations knowledge base
+## 2026-12-24: DG Binary operations knowledge base
 
 - **New knowledge base, on the Knowledge Base tab:** DG (binary operations and group theory) in `specs/knowledge/reruns/DG/`: guide, roadmap, catalogues, 26 exam chains with guide marks, question styles, the exam record, 258 textbook rows and book notes.
 - **Sources:** the specification pages, 26 current exam entries (135 marks) and five textbook chapters (131 pages). There is no legacy pack for DG.
