@@ -1,6 +1,6 @@
 # Maths Tools — Claude Code Instructions
 
-Knowledge Base work follows [the handoff workflow](specs/knowledge/workflow.md). Run `node specs/knowledge/handoff.mjs MC` with the requested topic code. Stop at the assigned gate.
+Knowledge Base work follows [the handoff workflow](specs/knowledge/workflow.md). Run `node specs/knowledge/handoff.mjs MC` with the requested topic code. Stop at the assigned gate. **Decision Maths topics and new knowledge base work are different: read [the handover](specs/knowledge/decision/HANDOVER.md), then [the runbook](specs/knowledge/decision/RUNBOOK.md), before planning.**
 
 ## What this file is
 
