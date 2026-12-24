@@ -1,6 +1,6 @@
 # DG Binary operations: exam chains
 
-Status: written by one agent from the question and scheme pages; not yet checked by another. Not independently approved.
+Status: two audit rounds and a chain check found no blocker; the final fixes have not been rechecked. Not independently approved.
 
 A chain is a set of asks that a real exam question put in a set order. Use these to build new exam-style questions.
 
@@ -12,6 +12,7 @@ A chain is a set of asks that a real exam question put in a set order. Use these
 - No series, year or level is printed on the papers, so "most recent" cannot be used to settle a difference.
 - **AS or A level only is a judgement (J)**, from what each part asks against the specification: DG1 to DG6 are AS and A level, DG7 to DG12 are A level only. "AS" means every part can be done with DG1 to DG6.
 - **Every chain rests on one question.** Where two groupings were possible I took the narrower one. This splits chains 5 and 6 (both show the identity, then find an inverse), 7, 8 and 9 (all test commutativity, then associativity), 10 and 11 (both build a table, then state the identity), and 13 and 14 (both end with a commutative table that is not associative). [styles.md](styles.md) puts them side by side.
+- "Other current forms" points to other chains with much the same asks. "None" means no other whole chain is like it; single asks that recur are gathered in [styles.md](styles.md).
 - No question belongs mainly to another Decision topic.
 - Matrices are written row by row, so [0 −1; 1 0] has top row 0, −1. Tables are "row operation column".
 
@@ -125,7 +126,7 @@ AS chains: 1 to 15 (15 questions, 61 marks). A level only chains: 16 to 26 (11 q
 
 ## 6. Prove the identity, then find an inverse, for pairs
 
-**Level (J).** AS. The question uses the word "group", but each part needs only identity and inverse. **Set-up.** S is all pairs (a, b) of real numbers except (0, 0). The group G is S under (a, b) ◊ (c, d) = (ad + bc, bd − ac).
+**Level (J).** AS. The question uses the word "group", but each part needs only identity and inverse. For an AS version, say the set S under ◊, not the group G. **Set-up.** S is all pairs (a, b) of real numbers except (0, 0). The group G is S under (a, b) ◊ (c, d) = (ad + bc, bd − ac).
 
 | Part | What is asked, and what is given | Marks | What each mark is for | Source |
 |---|---|---:|---|---|
@@ -231,7 +232,7 @@ AS chains: 1 to 15 (15 questions, 61 marks). A level only chains: 16 to 26 (11 q
 - C-11(b): the report says answers using left multiplication only did not get the mark. The scheme's solution says the row and the column for B match the headings.
 - C-11(c): the scheme does not ask for a counterexample. The report wants a final comment on whether the statement is true or false.
 
-**Other current forms.** None.
+**Other current forms.** No other chain has the same asks. Part (b) explains an identity from a table: see "To settle", no. 5.
 
 ## 13. Identity and self-inverses, then a commutative table that is not associative
 
@@ -282,7 +283,7 @@ AS chains: 1 to 15 (15 questions, 61 marks). A level only chains: 16 to 26 (11 q
 - C-17(b): the scheme's argument is that no two different elements of Figure 2 give 1, but in Figure 1 the inverse of b is d, a different element.
 - There is no examiner report for C-17 in our copy.
 
-**Other current forms.** None.
+**Other current forms.** No other chain has the same asks. Part (a)(i) proves an identity, as chain 5 (a), chain 6 (a) and chain 23 (c) do.
 
 ---
 
@@ -350,7 +351,7 @@ AS chains: 1 to 15 (15 questions, 61 marks). A level only chains: 16 to 26 (11 q
 | (a) | The set of integers under subtraction. By considering associativity, show that this is not a group. Fully justify | 2 | M1: sets up (x − y) − z and x − (y − z) with integers and simplifies one of them. R1: a full counterexample, in numbers or algebra, and concludes that the integers do not form a group under subtraction | C-8 |
 | (b)(i) | G is {1, 7, 8, 11, 12, 18} under multiplication mod 19, with the part-filled table. Complete the Cayley table | 3 | M1: at least one fully correct row or column. M1: at least three fully correct rows or columns. A1: the whole table correct | C-8 |
 | (b)(ii) | Same G and its table. State the inverse of 11 in G | 1 | B1: 7 | C-8 |
-| (c)(i) | Same G, of order 6. State, with a reason, the possible orders of the proper subgroups of G | 2 | M1: at least two correct orders. A1: 1, 2 and 3 only (not 6), explained as divisors of 6, naming or explaining Lagrange's theorem | C-8 |
+| (c)(i) | Same G (6 elements; the order is not stated). State, with a reason, the possible orders of the proper subgroups of G | 2 | M1: at least two correct orders. A1: 1, 2 and 3 only (not 6), explained as divisors of 6, naming or explaining Lagrange's theorem | C-8 |
 | (c)(ii) | Same G. Find all the proper subgroups, in the form (⟨g⟩, ×₁₉) with g in G | 3 | M1: at least one correct proper subgroup; poor notation or another form is condoned. A1: at least two, with the same condoned. A1: all three distinct ones and no others, all in the correct form | C-8 |
 | (c)(iii) | Same G, and a group H that is isomorphic to G. State a possible name for H | 1 | B1: a correct full name, such as the cyclic group of order 6 | C-8 |
 
@@ -360,7 +361,7 @@ AS chains: 1 to 15 (15 questions, 61 marks). A level only chains: 16 to 26 (11 q
 - C-8(c)(ii): the answers are ⟨1⟩, ⟨18⟩ and ⟨7⟩. ⟨11⟩ is the same subgroup as ⟨7⟩, so the scheme does not count it as another one.
 - C-8(c)(iii): the report also counts the rotations of a regular hexagon as right. The full symmetry group of the equilateral triangle was a common wrong answer.
 
-**Other current forms.** None.
+**Other current forms.** No other chain has the same asks. Part (c)(ii) lists subgroups, as chain 23 (d), chain 25 (b)(ii) and chain 26 (b) do ("To settle", no. 6). Part (c)(iii) names an isomorphic group, as chain 21 (a)(ii), chain 22 (b)(ii) and chain 24 (c) do.
 
 ## 21. Cyclic, inverse, not isomorphic, then judge a Lagrange claim
 
@@ -380,7 +381,7 @@ AS chains: 1 to 15 (15 questions, 61 marks). A level only chains: 16 to 26 (11 q
 - C-10(b)(i): the identity (1, 1) is not given. The report says using a wrong identity was the most common error.
 - C-10(c): the scheme's conclusion is that we cannot tell whether the student is right, not that the student is wrong.
 
-**Other current forms.** None.
+**Other current forms.** No other chain has the same asks. Part (a)(i) shows that an element generates the group, as chain 25 (a)(i) does ("To settle", no. 11).
 
 ## 22. A group of prime order
 
@@ -421,7 +422,7 @@ AS chains: 1 to 15 (15 questions, 61 marks). A level only chains: 16 to 26 (11 q
 - C-16(d): the scheme gives ⟨9⟩ and ⟨12⟩. ⟨3⟩ is the same subgroup as ⟨9⟩. The trivial subgroup is not wanted here.
 - There is no examiner report for C-16 in our copy.
 
-**Other current forms.** None.
+**Other current forms.** No other chain has the same asks. Part (c) proves an identity ("To settle", no. 5). Part (d) lists subgroups, as chain 20 (c)(ii), chain 25 (b)(ii) and chain 26 (b) do (no. 6).
 
 ## 24. A group of order 6 given by rules
 
@@ -448,17 +449,18 @@ AS chains: 1 to 15 (15 questions, 61 marks). A level only chains: 16 to 26 (11 q
 | Part | What is asked, and what is given | Marks | What each mark is for | Source |
 |---|---|---:|---|---|
 | (a)(i) | G is the four matrices A, B, C and D above under matrix multiplication. Prove that B is a generator of G. Fully justify | 3 | M1: finds Bⁿ correctly for n = 2, 3 or 4. A1: worded exactly as the M1 (see "To settle", no. 8). R1: concludes that multiplying B by itself repeatedly gives every element of G, which proves B is a generator | C-21 |
-| (a)(ii) | Same G, generated by B, and H = (⟨i⟩, ×) with i² = −1. Show that G is isomorphic to H. Fully justify | 4 | B1: at least one correct pair in a mapping from G to H, with poor notation condoned, or states that G is cyclic of order 4. B1: each correct pair of the mapping in correct notation or language, or identifies i as a generator of H. E1: deduces and states that the mapping is one-to-one, or deduces that H is cyclic of order 4. R1: completes a rigorous argument that G is isomorphic to H | C-21 |
+| (a)(ii) | Same G, generated by B, and H = (⟨i⟩, ×) with i² = −1. Show that G is isomorphic to H. Fully justify | 4 | B1: at least one correct pair in a mapping from G to H, with poor notation condoned, or states that G is cyclic of order 4. B1: each correct pair of the mapping in correct notation or language, or identifies i as a generator of H (the report condones other ways of writing "maps to"). E1: deduces and states that the mapping is one-to-one, or deduces that H is cyclic of order 4. R1: completes a rigorous argument that G is isomorphic to H | C-21 |
 | (b)(i) | H = (⟨i⟩, ×), i² = −1. Explain why H has no subgroups of order 3. Fully justify | 2 | B1: the order of H (4). E1: explains that the order of H is not divisible by 3, so by Lagrange's theorem H has no subgroup of order 3 | C-21 |
 | (b)(ii) | Same H. Find **all** of the subgroups of H | 3 | M1: one subgroup; poor notation, such as round brackets, is condoned. A1: a second, with the same condoned. A1: all three and no others, including H and the trivial subgroup, in correct notation | C-21 |
 
 **This chain's own requirements**
 - C-21(a)(i): the report says students found the powers but often did not say why that makes B a generator.
 - C-21(a)(ii): there are two routes, a mapping or "both are cyclic of order 4". The scheme's mapping sends B, C, D, A to i, −1, −i, 1, and its solution says the structure is preserved. The report praises the second route.
+- C-21(a)(ii): the report says different notations for "maps to" were condoned. It describes the last two marks as for saying the matching is one-to-one and preserves the group structure, then concluding that G and H are isomorphic.
 - C-21(b)(i): the report says "3 is not a factor of 4" on its own was not quite enough, and that some answers did not state the order 4 or Lagrange's theorem.
-- C-21(b)(ii): the subgroups are {1}, {1, −1} and {1, i, −1, −i}. The scheme prints the last one with a sign missing.
+- C-21(b)(ii): the subgroups are {1}, {1, −1} and {1, i, −1, −i}. The scheme prints the last one with −1 where −i is needed.
 
-**Other current forms.** None.
+**Other current forms.** No other chain has the same asks. Part (a)(i) shows a generator, as chain 21 (a)(i) does ("To settle", no. 11). Part (a)(ii) shows an isomorphism, as chain 26 (c) does (no. 7). Part (b)(ii) lists subgroups, as chain 20 (c)(ii), chain 23 (d) and chain 26 (b) do (no. 6).
 
 ## 26. Show a group, list proper subgroups, decide isomorphic
 
@@ -476,7 +478,7 @@ AS chains: 1 to 15 (15 questions, 61 marks). A level only chains: 16 to 26 (11 q
 - C-26(c): the scheme prints "the generator" of G and uses 1, but 3 is also a generator. Its mapping sends 1, 0, 5, 4, 3, 2 to 3, 9, 13, 11, 5, 1.
 - There is no examiner report for C-26 in our copy.
 
-**Other current forms.** None.
+**Other current forms.** No other chain has the same asks. Part (b) lists subgroups, as chain 20 (c)(ii), chain 23 (d) and chain 25 (b)(ii) do ("To settle", no. 6). Part (c) decides an isomorphism, as chain 25 (a)(ii) does (no. 7).
 
 ---
 
@@ -490,13 +492,14 @@ No series or year is printed, so "most recent" cannot decide any of these.
 
 | No. | Chain | Where they differ | Suggested choice |
 |---:|---|---|---|
-| 1 | 10, 11, 12, 14 and 22, filling in a table | The M1 needs two correct rows or columns in C-5, C-11 and C-14, but three in C-20. A grid with no headings gets 3 marks in C-14, one of them for the headings, but 1 mark in total in C-12, even though its table is bigger. No earlier part explains either | Two rows or columns for the M1, then an A1. Add a B1 when students write the headings (C-14) |
-| 2 | 7, 8 and 9, showing an operation is commutative | C-6 and C-15 give 2 marks, one for writing the reversed form and one for the argument. C-13 gives 1 mark for both. No earlier part explains this | 2 marks (C-6, C-15). Use 1 only when it opens a longer question like C-13 |
+| 1 | 10, 11, 12, 14, 20, 22 and 24, filling in a table | The M1 needs two correct rows or columns in C-5, C-11 and C-14, but three in C-20. A grid with no headings gets 3 marks in C-14, one of them for the headings, but 1 mark in total in C-12, even though its table is bigger. The two larger part-filled tables get 3 marks: C-8(b)(i) is M1 for one row or column, M1 for three and A1; C-19(b) is B1 for two entries, B1 for six and B1 for all. No earlier part explains these | For a small table (4 by 4): two rows or columns for the M1, then an A1, with a B1 when students write the headings (C-14). For a larger part-filled table, follow C-8 or C-19 |
+| 2 | 7, 8 and 9, showing an operation is commutative | C-6 and C-15 give 2 marks, one for writing the reversed form and one for the argument. C-13 gives 1 mark for both. The wording differs: C-13(a)(i) says "Show", C-6(a) "Determine if ... Fully justify" and C-15(a) "Prove". No earlier part explains the marks | 2 marks for "Prove" or "Determine ... Fully justify" (C-15, C-6), 1 for a plain "Show" (C-13) |
 | 3 | 7 and 9, showing an operation is associative | C-6 gives 3 marks: write both, expand one, finish. C-13 gives 2, with the first two joined. C-6 has products to expand and C-13 only has sums, which may be why (J). In C-26 it is 1 of the 5 marks for showing a group | 3 when there are products to expand, 2 for sums only |
 | 4 | 4, 8, 13, 14 and 20, showing an operation is not associative | C-9 and C-15 give 3 marks: set up, two correct values, argument. C-8, C-20 and C-24 give 2, with no separate mark for the values. C-9 and C-20 are almost the same question | Follow the wording: 3 for "Prove that it is not associative" (C-9, C-15), 2 for "Determine whether", "Show" or "Disprove" (C-20, C-8, C-24) |
-| 5 | 5, 6, 15 and 23, proving an identity | C-16 and C-17 accept "the operation is commutative" in place of the second side. C-2 and C-4 ask for both sides and do not mention this, although both operations are commutative. For the first mark, C-2 only needs 0 put into the formula; C-4 needs the element shown to be unchanged. C-16's extra mark is for stating the identity | Ask for both sides, and accept commutativity if it is stated |
+| 5 | 5, 6, 12, 15 and 23, proving an identity | C-16 and C-17 accept "the operation is commutative" in place of the second side. C-2 and C-4 ask for both sides and do not mention this, although both operations are commutative. For the first mark, C-2 only needs 0 put into the formula; C-4 needs the element shown to be unchanged. C-16's extra mark is for stating the identity. C-11(b) gives 1 mark for both sides together, and its report refuses left multiplication only, although the operation is commutative on that set | Ask for both sides, and accept commutativity if it is stated |
 | 6 | 20, 23, 25 and 26, listing subgroups | C-8, C-16 and C-21 have as many marks as there are subgroups to find. C-26 gives 2 marks for three. C-8 and C-21 also need correct notation for the last mark; C-16 and C-26 do not say so | One mark for each subgroup, with correct notation for the last |
-| 7 | 25 and 26, showing two groups are isomorphic | C-21 gives 4 marks and its solution says the structure is preserved. C-26 gives 3, and its solution concludes from a one-to-one mapping alone, which is not a full reason. C-26 also has more to do, as no earlier part finds a generator | Use C-21's 4 marks, and expect a statement that the structure is preserved |
+| 7 | 25 and 26, showing two groups are isomorphic | C-21 gives 4 marks and its solution says the structure is preserved. C-26 gives 3, and its solution concludes from a one-to-one mapping alone, which is not a full reason. The C-21 report describes the last two marks as for a one-to-one matching that preserves the structure, and a conclusion. C-26 also has more to do, as no earlier part finds a generator | Use C-21's 4 marks, and expect a statement that the structure is preserved |
 | 8 | 25, the first two marks in (a)(i) | The scheme words the M1 and the A1 in the same way, so it does not say what separates them | M1 for one correct power of B, A1 for the rest |
 | 9 | 21 and 24, the words "symmetries of a polygon" | C-10 asks for a "group of symmetries" but only accepts the rotations. In C-19 "symmetry group" means the rotations and reflections together | Say "rotational symmetries" when only rotations are meant |
 | 10 | 11 and 13, the word "self-inverse" | C-9 defines it, C-5 does not, and it is not in the specification. The marks also differ (2 and 1), but C-5 has a finished table to read from, which explains it (J) | Define it (C-9) |
+| 11 | 21 and 25, showing that one element generates the group | C-10(a)(i) gives 2 marks: M1 for looking for a generator, A1 for showing it and concluding. C-21(a)(i) gives 3: M1, A1 for powers and R1 for the conclusion. No earlier part explains this; matrix products are more work than adding mod 4, which may be why (J) | 3 when the powers need real working, such as matrices (C-21), 2 for a quick check (C-10) |

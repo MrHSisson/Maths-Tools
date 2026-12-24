@@ -1,8 +1,8 @@
 # DG Binary operations: catalogues
 
-Status: audited twice by agents, no blocker found; the round 2 fixes have not been rechecked. Not independently approved.
+Status: two audit rounds and a chain check found no blocker; the final fixes have not been rechecked. Not independently approved.
 
-The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark chains are in [chains.md](chains.md), and similar parts are grouped in [styles.md](styles.md) (neither yet checked by a second agent).
+The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark chains are in [chains.md](chains.md), and similar parts are grouped in [styles.md](styles.md).
 
 **Reading the citations.** `C7` = Cambridge chapter 7 and `C8` = Cambridge chapter 8 (PDF page numbers). `H7` = Hodder chapter 7, `O15` = Oxford chapter 15, `O31` = Oxford chapter 31 (printed page numbers). `C-n` = entry in [exam-record-current.md](exam-record-current.md). Textbook rows such as `H7 Ex7.5 Q1` are in [cases.md](cases.md), where mixed practice is written `MP` and a chapter's opening recap "Before you start". Defect codes such as `O31-D2` are in [books-notes.md](books-notes.md). **(J)** marks a judgement, grouping or reasoning made here.
 
@@ -71,7 +71,7 @@ Three textbook rows carry no DG code (C7 recall, O15 and O31 explorations).
 | Modular arithmetic, matrix multiplication | AS and A level: named in DG1. |
 | Closure | Named only in DG8, as a group axiom (A level). O15's definition of binary operation includes it (p468); H7 (p106), C7 (p2) and O31 (p941) keep it separate. The AS specification does not name closure. |
 | Self-inverse | Not named. C-9 defines it in the question; C-5 (AS) uses it without defining it. |
-| The word "group" at AS | C-4 calls its set and operation a group but asks only for identity and inverse, which are DG5 and DG6. |
+| The word "group" at AS | C-4 calls its set and operation a group but asks only for identity and inverse, which are DG5 and DG6. For an AS version, say the set S under ◊, not the group G. |
 | Infinite groups and subgroups | In scope at A level (DG9). |
 | Isomorphism of infinite groups | Outside DG12, which says finite order. Textbook rows: H7 Ex7.6 Q2, Q3; O31 Ex31.3B Q8. No exam entry. |
 | Non-abelian, dihedral, coset | Not named in any clause. A non-abelian group of order 6 is examined (C-19), and its scheme accepts "dihedral". |
@@ -86,7 +86,7 @@ Three textbook rows carry no DG code (C7 recall, O15 and O31 explorations).
 The pack prints no series, year or level. An entry is called AS when every part can be done with DG1 to DG6.
 
 - **AS (15 entries, 61 marks):** C-2, C-4, C-5, C-6, C-9, C-11, C-13, C-14, C-15, C-17, C-18, C-20, C-22, C-23, C-24. C-17(b) is in effect an isomorphism argument but can be done with identity and inverses, as the question directs.
-- **A level (11 entries, 74 marks):** C-1, C-3, C-7, C-8, C-10, C-12, C-16, C-19, C-21, C-25, C-26. Some have parts that need only AS skills, such as C-8(a), (b)(i), (b)(ii).
+- **A level (11 entries, 74 marks):** C-1, C-3, C-7, C-8, C-10, C-12, C-16, C-19, C-21, C-25, C-26. Some have parts that need only AS skills, such as C-8(b)(i) and (b)(ii). C-8(a) is not one: the associativity test is AS, but its last mark needs the conclusion that the set is not a group, which is DG8.
 
 ## 3. Vocabulary and notation
 

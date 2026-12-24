@@ -1,6 +1,6 @@
 # DG Binary operations: coverage
 
-Status: audited twice by agents, no blocker found; the round 2 fixes have not been rechecked. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+Status: two audit rounds and a chain check found no blocker; the final fixes have not been rechecked. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
 
 ## Specification
 
@@ -52,12 +52,18 @@ No extract prints answers to its exercises, so exercise results in `cases.md` ar
 - Textbook part: all 82 textbook pages viewed again; all 258 rows compared. No blocker; 7 discrepancies and 3 notes.
 - The fixer re-opened only the pages needed to check the findings, not every page, and recorded the outcome in [correction-register.md](correction-register.md).
 
+## Chains, styles and chain check
+
+- [chains.md](chains.md) and [styles.md](styles.md) were written after the audits by one agent, who viewed all 17 question pages and `Cm.pdf` p2-28 as images. Part marks and totals were compared by script with the question pages and the exam record (26 entries, 70 parts, 135 marks).
+- A fresh agent then checked every chain against all 17 question pages, `Cm.pdf` p1-28 and the four specification pages. No blocker; 13 discrepancies ([report](agent-audit/round-chains.md)).
+- The fixer re-opened only the pages those findings rest on.
+
 ## Not checked
 
-- The round 2 fixes have not been rechecked by a separate agent.
+- The round 2 fixes, and the fixes made after the chain check, have not been rechecked by a separate agent.
 - Proof rows in `cases.md` were checked by argument, not written out in full. Finite tables were transcribed from page images, so a transcription slip cannot be ruled out in every case.
 - The locators in catalogues.md section 3 were not checked one by one, and not every single page locator elsewhere was re-opened.
 - Demand tags, clause codes, levels and family groupings are judgements. The audit checked family membership, the chain table and demand tags; textbook rows' clause codes were not separately judged.
 - Whether an exam formula sheet supplies any DG result: no such sheet is among the sources.
 - Exam packs other than this one, including any legacy papers: not available.
-- [chains.md](chains.md) and [styles.md](styles.md) were written after the audits by one agent, who viewed all 17 question pages and `Cm.pdf` p2-28 as images. Part marks and totals were compared by script with the question pages and the exam record (26 entries, 70 parts, 135 marks). No second agent has checked them yet.
+- The chain check did not cover the textbooks, `cases.md`, `books-notes.md`, the solutions in the exam record, or most of `roadmap.md` and `catalogues.md`.

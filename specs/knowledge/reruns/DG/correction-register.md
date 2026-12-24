@@ -1,6 +1,6 @@
 # DG Binary operations: correction register
 
-Status: audited twice by agents, no blocker found; the round 2 fixes have not been rechecked. Not independently approved.
+Status: two audit rounds and a chain check found no blocker; the final fixes have not been rechecked. Not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), and the exam record). This register is for faults found **in this folder**.
 
@@ -84,6 +84,26 @@ No blocker. Seven discrepancies and three notes ([report](agent-audit/round2-boo
 | Note | C8 page locators | Fixed: p11 and p14 |
 | Note | Small printed slips | Added to books-notes for C8 WE8.10, O15 Assessment Q2 and Q10, O31 p950 and p953. **Rejected** for C8 WE8.7a: it cites WE8.6 for the set, which WE8.6 does introduce as a subgroup of WE8.5; its own note cites WE8.5 for the table |
 | Note | C8-D5 may refer to the cyclic group in Q4(b) | Added as (J); the verdict "false as printed" is unchanged |
+
+## Chain check: chains.md and styles.md
+
+No blocker. Thirteen discrepancies ([report](agent-audit/round-chains.md)); each was checked against the source page and accepted.
+
+| No. | Finding | Handling |
+|---|---|---|
+| 1 | C-8(a) listed as needing only AS skills | Fixed (catalogues 2.3 and the exam record) |
+| 2 | C-4 "group" wording for an AS version | Warning added (chain 6, catalogues 2.3). No other AS question uses the word |
+| 3 | C-21 scheme misprint described wrongly | Fixed (chain 25) |
+| 4 | To settle no. 1 left out the 3-mark tables | Added; suggestion limited to small tables |
+| 5 | To settle no. 2 left out the command words | Added; suggestion now follows the wording |
+| 6 | To settle no. 5 left out C-11(b) | Added |
+| 7 | No item on marks for showing a generator | Added as no. 11 |
+| 8 | C-21 report on notation and the last two marks | Added (chain 25, to settle no. 7) |
+| 9 | "Other current forms. None" not consistent | Cross-references added and the meaning of "None" stated |
+| 10 | C-8(c)(i) order read as a given | Fixed (chain 20) |
+| 11 | Generator style: C-12(b)(i) and C-26(c) | Fixed (styles) |
+| 12 | Not associative may be shown in letters | Fixed (styles) |
+| 13 | C-26(a) inverse mark not mentioned | Added (styles) |
 
 ## Open points (not faults that can be fixed from the sources)
 

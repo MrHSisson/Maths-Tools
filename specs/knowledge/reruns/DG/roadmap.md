@@ -1,6 +1,6 @@
 # DG Binary operations: the combined textbook
 
-Status: audited twice by agents, no blocker found; the round 2 fixes have not been rechecked. Not independently approved.
+Status: two audit rounds and a chain check found no blocker; the final fixes have not been rechecked. Not independently approved.
 
 This is the readable account of the topic, put together from the specification, five textbook extracts and the current exam pack. There is no legacy exam pack for DG. Lookup tables, counts and printed defects are in [catalogues.md](catalogues.md). Source codes (`C7`, `C8`, `H7`, `O15`, `O31`, `C-n`) are explained there. **(J)** marks a judgement, grouping or reasoning made here rather than printed in a source.
 
@@ -225,7 +225,7 @@ The exam pack prints no general guidance on this. Where the operation is built f
 
 ## 4. How it is examined
 
-The current pack has 26 entries worth 135 marks, all about DG. It prints no series, year or paper level. Judged from what each part asks, 15 entries (61 marks) need only AS content and 11 (74 marks) need A level content (J). Real parts, order and marks are in [chains.md](chains.md) (not yet checked by a second agent).
+The current pack has 26 entries worth 135 marks, all about DG. It prints no series, year or paper level. Judged from what each part asks, 15 entries (61 marks) need only AS content and 11 (74 marks) need A level content (J). Real parts, order and marks are in [chains.md](chains.md).
 
 - **Short questions**: eight entries have one part. Seven of them are one-mark choose-the-answer questions: C-1, C-3, C-7, C-18, C-22, C-23, C-25. The eighth is the two-mark disproof C-24.
 - **Longer questions** run as chains on one set and operation. Common shapes, with every entry of that shape:

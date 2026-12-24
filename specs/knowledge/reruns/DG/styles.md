@@ -1,6 +1,6 @@
 # DG Binary operations: question styles
 
-Status: written by one agent alongside [chains.md](chains.md); not yet checked by another. Not independently approved.
+Status: two audit rounds and a chain check found no blocker; the final fixes have not been rechecked. Not independently approved.
 
 This is a loose layer on top of the chains, for finding related questions. It is a judgement, not a rule, and it changes nothing in the chains. The first table groups whole chains that look alike. The sections after it gather single parts that keep coming back in different chains, with each part's own marks in square brackets. Marks differ from question to question, so take them from the chain you are building from.
 
@@ -69,6 +69,8 @@ C-26(a) [5] also needs the identity, as one mark of showing a group. C-13(b) [3]
 | A particular element, with a reason | C-10(b)(i) [2] |
 | Prove a given element is the inverse | C-19(a)(ii) [3] |
 
+C-26(a) [5] also needs every inverse, as one mark of showing a group.
+
 ### Find the self-inverse elements
 
 **Shared:** Every one is needed, and no others. The identity is always one of them.
@@ -101,7 +103,7 @@ C-26(a) [5] also needs this, as one mark of showing a group.
 
 ### Show not associative
 
-**Shared:** Work out both bracketings for one choice of three elements, say the two are different, and conclude.
+**Shared:** Work out both bracketings for one choice of three elements (or in letters), say the two are different, and conclude.
 
 **Differences:** The operation is given by a formula or a table. C-20 asks students to decide first. C-8 goes on to say "so not a group". C-24 answers someone's claim.
 
@@ -124,11 +126,13 @@ C-26(a) [5] also needs this, as one mark of showing a group.
 
 **Shared:** Combine one element with itself until every element appears.
 
+**Differences:** C-12(b)(i) does no combining: it only asks for the word "generator".
+
 | Where | Parts |
 |---|---|
 | Current | C-10(a)(i) [2], C-12(b)(i) [1], C-16(b)(ii) [2], C-21(a)(i) [3], C-25 [1] |
 
-C-16(b)(ii) uses the same work to find the order of the group.
+C-16(b)(ii) uses the same work to find the order of the group. In C-26(c) [3] the first mark is for a generator.
 
 ### Use Lagrange's theorem
 

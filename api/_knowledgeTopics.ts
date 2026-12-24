@@ -43,7 +43,7 @@ export const readerTopics = new Map<string, Topic>([
   }],
   ["DG", {
     title: "Binary Operations", handoff: "decision/DG-binary-operations",
-    status: "Built and audited twice by agents; no blocker found. Round 2 fixes and the exam chains not yet checked. Not independently approved.",
+    status: "Two audit rounds and a chain check found no blocker; final fixes not yet rechecked. Not independently approved.",
     sections: [...start, ["styles", "Question styles"], ["chains", "Exam chains"], ["exam-record-current", "Exam questions: current"], ["cases", "Textbook questions"], ["books-notes", "Textbook notes"], ...end],
   }],
 ]);

@@ -1,6 +1,6 @@
 # DG Binary operations: current exam record and specification
 
-Status: audited twice by agents, no blocker found; the round 2 fixes have not been rechecked. Not independently approved.
+Status: two audit rounds and a chain check found no blocker; the final fixes have not been rechecked. Not independently approved.
 
 Sources: `spec.pdf` (A level 7367, version 1.1, 19 October 2017, printed pages 31-32), `AS.pdf` (AS 7366, version 1.2, 11 January 2018, printed pages 23-24), `C.pdf` (questions, 17 pages), `Cm.pdf` (mark schemes and examiner reports, 28 pages). Page numbers below are PDF page numbers: `Q p` = `C.pdf`, `S p` = `Cm.pdf` scheme, `R p` = `Cm.pdf` report.
 
@@ -69,7 +69,7 @@ All 26 entries are DG; none belongs mainly to another Decision topic. Clauses an
 | C-25 | 1 | 16 | 21 | none | pick a generator | DG1, DG11 | A |
 | C-26 | 10 | 16-17 | 22-23 | none | show a group; proper subgroups; isomorphism | DG1, DG3, DG5-DG8, DG11, DG12 | A |
 
-26 entries, 135 marks. By level (J): 15 entries (61 marks) AS, 11 entries (74 marks) A. Totals by script from the question pages; every scheme total agrees. Parts of an "A" entry may use only AS skills (for example C-8(a), (b)(i), (b)(ii)).
+26 entries, 135 marks. By level (J): 15 entries (61 marks) AS, 11 entries (74 marks) A. Totals by script from the question pages; every scheme total agrees. Parts of an "A" entry may use only AS skills (for example C-8(b)(i) and (b)(ii)). In C-8(a) the associativity test is AS, but the last mark needs the conclusion that the set is not a group (DG8).
 
 Report coverage: reports exist for C-1 to C-13 and C-20 to C-23 (R p24-28). There is **no report** for C-14 to C-19 or C-24 to C-26. `Cm.pdf` p1 is blank apart from the footer.
 
