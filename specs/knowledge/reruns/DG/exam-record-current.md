@@ -1,6 +1,6 @@
 # DG Binary operations: current exam record and specification
 
-Status: built by one agent from the source pages; not yet audited and not independently approved.
+Status: audited once by agents (round 1); the fixes have not yet been rechecked. Not independently approved.
 
 Sources: `spec.pdf` (A level 7367, version 1.1, 19 October 2017, printed pages 31-32), `AS.pdf` (AS 7366, version 1.2, 11 January 2018, printed pages 23-24), `C.pdf` (questions, 17 pages), `Cm.pdf` (mark schemes and examiner reports, 28 pages). Page numbers below are PDF page numbers: `Q p` = `C.pdf`, `S p` = `Cm.pdf` scheme, `R p` = `Cm.pdf` report.
 
@@ -49,25 +49,25 @@ All 26 entries are DG; none belongs mainly to another Decision topic. Clauses an
 | C-5 | 4 | 3 | 3-4 | 24 | Cayley table mod 5, identity, self-inverses | DG1, DG4, DG5, DG6 | AS |
 | C-6 | 5 | 3 | 4 | 24 | commutative and associative proofs | DG2, DG3 | AS |
 | C-7 | 1 | 4 | 4 | 24 | which set and operation is a group | DG1, DG8 | A |
-| C-8 | 12 | 4-5 | 5-6 | 25 | not a group; table mod 19; subgroups; isomorphism | DG3, DG4, DG6-DG12 | A |
+| C-8 | 12 | 4-5 | 5-6 | 25 | not a group; table mod 19; subgroups; isomorphism | DG1, DG3, DG4, DG6-DG12 | A |
 | C-9 | 7 | 5 | 6-7 | 25 | identity, self-inverses, table, non-associativity | DG1-DG6 | AS |
-| C-10 | 9 | 6 | 7-8 | 25-26 | cyclic, symmetries, inverse, isomorphism, Lagrange claim | DG6, DG7, DG9-DG12 | A |
+| C-10 | 9 | 6 | 7-8 | 25-26 | cyclic, symmetries, inverse, isomorphism, Lagrange claim | DG1, DG6, DG7, DG9-DG12 | A |
 | C-11 | 5 | 6-7 | 8-9 | 26 | matrix table, identity, commutativity claim | DG1, DG2, DG4, DG5 | AS |
-| C-12 | 8 | 7-8 | 9-10 | 26 | group of prime order | DG4, DG6-DG12 | A |
+| C-12 | 8 | 7-8 | 9-10 | 26 | group of prime order | DG1, DG4, DG6-DG12 | A |
 | C-13 | 6 | 8 | 10-11 | 27 | commutative, associative, identity with unknown modulus | DG1, DG2, DG3, DG5 | AS |
 | C-14 | 4 | 9 | 12 | none | Cayley table mod 8, identity | DG1, DG4, DG5 | AS |
 | C-15 | 5 | 9 | 12 | none | commutative; not associative | DG2, DG3 | AS |
-| C-16 | 11 | 9-10 | 13-14 | none | axioms, cyclic group mod 13, identity, subgroups | DG5, DG7-DG9, DG11 | A |
+| C-16 | 11 | 9-10 | 13-14 | none | axioms, cyclic group mod 13, identity, subgroups | DG1, DG2, DG5, DG7-DG9, DG11 | A |
 | C-17 | 6 | 10-11 | 15 | none | identity and inverse from a table; disprove a claim | DG1, DG4-DG6 | AS |
 | C-18 | 1 | 11 | 15 | none | matrix multiplication properties | DG1-DG3 | AS |
 | C-19 | 8 | 12 | 16-17 | none | order-6 group from relations | DG4, DG6, DG7, DG9, DG12 | A |
 | C-20 | 5 | 13-14 | 18 | 27 | table mod 4; complete a commutative table; associativity | DG1-DG4 | AS |
-| C-21 | 12 | 14-15 | 19-20 | 28 | generator, isomorphism, Lagrange, subgroups | DG7, DG9-DG12 | A |
+| C-21 | 12 | 14-15 | 19-20 | 28 | generator, isomorphism, Lagrange, subgroups | DG1, DG7, DG9-DG12 | A |
 | C-22 | 1 | 15 | 20 | 28 | identify modular operations from a part table | DG1, DG4 | AS |
 | C-23 | 1 | 16 | 20 | 28 | solve an equation under a modular operation | DG1 | AS |
 | C-24 | 2 | 16 | 21 | none | disprove associativity of a "min" operation | DG3 | AS |
-| C-25 | 1 | 16 | 21 | none | pick a generator | DG11 | A |
-| C-26 | 10 | 16-17 | 22-23 | none | show a group; proper subgroups; isomorphism | DG1, DG7, DG8, DG11, DG12 | A |
+| C-25 | 1 | 16 | 21 | none | pick a generator | DG1, DG11 | A |
+| C-26 | 10 | 16-17 | 22-23 | none | show a group; proper subgroups; isomorphism | DG1, DG3, DG5-DG8, DG11, DG12 | A |
 
 26 entries, 135 marks. By level (J): 15 entries (61 marks) AS, 11 entries (74 marks) A. Totals by script from the question pages; every scheme total agrees. Parts of an "A" entry may use only AS skills (for example C-8(a), (b)(i), (b)(ii)).
 
@@ -83,14 +83,14 @@ Report coverage: reports exist for C-1 to C-13 and C-20 to C-23 (R p24-28). Ther
 - **Scheme (S p2).** B1 (2.2a): the second option. A circled answer with no working is the whole mark.
 - **Report (R p24).** "The vast majority" got the mark.
 
-## C-2 (4 marks) Identity and inverse for a*b = a + b − 2ab
+## C-2 (4 marks) Identity and inverse for a∗b = a + b − 2ab
 
-**Given.** S = all real x except 1/2; a*b = a + b − 2ab. It is stated that S has exactly one identity element.
+**Given.** S = all real x except 1/2; a∗b = a + b − 2ab. It is stated that S has exactly one identity element.
 
 ### (a) 2 marks
 - **Ask.** Show that 0 is the identity.
-- **Steps.** a*0 = a + 0 − 0 = a and 0*a = a; 0 is in S.
-- **Scheme (S p2).** M1 (1.1a): puts 0 in place of a or b in the expression. R1 (2.1): full argument that a*0 = a and 0*b = b, with the conclusion that 0 is the identity.
+- **Steps.** a∗0 = a + 0 − 0 = a and 0∗a = a; 0 is in S.
+- **Scheme (S p2).** M1 (1.1a): puts 0 in place of a or b in the expression. R1 (2.1): full argument that a∗0 = a and 0∗b = b, with the conclusion that 0 is the identity.
 - **Report (R p24).** "Most students" managed one side; "just over one-third" completed both sides and the conclusion.
 
 ### (b) 2 marks
@@ -100,12 +100,12 @@ Report coverage: reports exist for C-1 to C-13 and C-20 to C-23 (R p24-28). Ther
 - **Scheme (S p2).** M1 (3.1a): equation a + b − 2ab = 0. A1 (1.1b): a/(2a − 1), any correct form (ACF). Scheme silent on an answer with no equation.
 - **Accepted alternatives.** Any equivalent form, e.g. −a/(1 − 2a).
 - **Report.** "Most students" formed the equation; "Just over one-quarter" got both marks. "By far the most common mistake" was taking the inverse to be 1/a.
-- **Note (J).** Closure is not asked. It holds: (1 − 2a)(1 − 2b) = 1 − 2(a*b), so a*b = 1/2 only if a or b is 1/2.
+- **Note (J).** Closure is not asked. It holds: (1 − 2a)(1 − 2b) = 1 − 2(a∗b), so a∗b = 1/2 only if a or b is 1/2.
 
 ## C-3 (1 mark) Pick the completed Cayley table
 
-- **Given.** An abelian group of order 4, elements e (identity), a, b, c, with a 4 by 4 table (row * column) missing three shaded cells: b*a, c*a, c*b. Shown: a*a = b*b = c*c = e, a*b = c, a*c = b, b*c = a. Four completed tables; tick one.
-- **Steps.** Abelian, so the table is symmetric: b*a = c, c*a = b, c*b = a. That is the bottom-right table.
+- **Given.** An abelian group of order 4, elements e (identity), a, b, c, with a 4 by 4 table (row ∗ column) missing three shaded cells: b∗a, c∗a, c∗b. Shown: a∗a = b∗b = c∗c = e, a∗b = c, a∗c = b, b∗c = a. Four completed tables; tick one.
+- **Steps.** Abelian, so the table is symmetric: b∗a = c, c∗a = b, c∗b = a. That is the bottom-right table.
 - **Layout.** Two options by two; the shaded cells are the only differences.
 - **Check.** By script only the bottom-right option is commutative; it is the Klein four-group and the only associative one of the four.
 - **Scheme (S p2).** B1 (1.1b): bottom right.
@@ -360,7 +360,7 @@ Report coverage: reports exist for C-1 to C-13 and C-20 to C-23 (R p24-28). Ther
 - **Carries forward.** Commutativity from (a)(i) means one side is enough (J).
 - **Scheme (S p11).** M1 (3.1a): applies the operation to 3 and another positive integer (missing modulus condoned). A1 (2.2a): deduces the modulus is 11. A1 (3.2a): both values of k and no others.
 - **Report.** "Over half" got all 3, "just under three-quarters" at least 1; occasional slips gave irrational k.
-- **Printed defect (J).** With reduced residues, 3 ⊕ x cannot equal x for x above the modulus (e.g. 3 ⊕ 20 = 31, which is 9 mod 11). "3 is an identity" for all positive integers only makes sense with equality read as congruence.
+- **Note (J).** With reduced residues, 3 ⊕ x cannot equal x for x above the modulus (e.g. 3 ⊕ 20 = 31, which is 9 mod 11). "3 is an identity" for all positive integers is read with equality as congruence, the same convention as C-23 and C-26.
 
 ## C-14 (4 marks) Addition mod 8 on {0, 2, 4, 6}
 
@@ -374,25 +374,25 @@ Report coverage: reports exist for C-1 to C-13 and C-20 to C-23 (R p24-28). Ther
 - **Scheme (S p12).** B1 (1.2).
 - **Report.** None printed for this entry.
 
-## C-15 (5 marks) a*b = ab + 1 on the reals
+## C-15 (5 marks) a∗b = ab + 1 on the reals
 
 ### (a) 2 marks
 - **Ask.** Prove commutativity.
-- **Steps.** b*a = ba + 1 = ab + 1 = a*b.
-- **Scheme (S p12).** M1 (1.1a): test with two distinct elements by considering b*a. R1 (2.1): rigorous argument.
+- **Steps.** b∗a = ba + 1 = ab + 1 = a∗b.
+- **Scheme (S p12).** M1 (1.1a): test with two distinct elements by considering b∗a. R1 (2.1): rigorous argument.
 
 ### (b) 3 marks
-- **Ask.** Prove * is **not** associative.
-- **Steps.** (1*2)*3 = 3*3 = 10; 1*(2*3) = 1*7 = 8.
-- **Alternatives.** Algebra: (a*b)*c = abc + c + 1, a*(b*c) = abc + a + 1; any a ≠ c gives a counterexample.
+- **Ask.** Prove ∗ is **not** associative.
+- **Steps.** (1∗2)∗3 = 3∗3 = 10; 1∗(2∗3) = 1∗7 = 8.
+- **Alternatives.** Algebra: (a∗b)∗c = abc + c + 1, a∗(b∗c) = abc + a + 1; any a ≠ c gives a counterexample.
 - **Scheme (S p12).** M1 (1.1a): test with 3 elements. A1 (1.1b): two correct values for a counterexample, or two correct simplified expressions. R1 (2.1): rigorous argument. (J) Unequal-looking expressions alone still need a case where they differ.
 - **Report.** None printed.
 
 ## C-16 (11 marks) Group axioms; the group generated by 10 mod 13
 
 ### (a) 3 marks
-- **Ask.** The conditions for a set S under * to form a group.
-- **Answer.** Closure; associativity; an identity e in S with e*a = a*e = a for all a; every a has an inverse b in S with a*b = b*a = e.
+- **Ask.** The conditions for a set S under ∗ to form a group.
+- **Answer.** Closure; associativity; an identity e in S with e∗a = a∗e = a for all a; every a has an inverse b in S with a∗b = b∗a = e.
 - **Scheme (S p13).** B1 (1.1b): names at least three conditions, or describes at least one. B1 (1.1b): describes at least two. B1 (1.1b): describes all four and no others.
 
 ### (b)(i) 1 mark
@@ -416,7 +416,7 @@ Report coverage: reports exist for C-1 to C-13 and C-20 to C-23 (R p24-28). Ther
 - **Alternatives.** ⟨3⟩ in place of ⟨9⟩.
 - **Scheme (S p14).** B1 (1.1b): one such subgroup, poor notation condoned. B1 (1.1b): both and no others.
 - **Report.** None printed.
-- **Printed defect (J).** The question only requires g to be an integer below 13; g must in fact be taken from G (e.g. ⟨5⟩ is not a subgroup of G).
+- **Note (J).** "An integer below 13" only sets the answer form: asking for subgroups of G already puts g in G (⟨5⟩ is not a subgroup of G).
 
 ## C-17 (6 marks) Identity and inverse from a table; can it be ×₄?
 
@@ -449,7 +449,7 @@ Report coverage: reports exist for C-1 to C-13 and C-20 to C-23 (R p24-28). Ther
 
 ## C-19 (8 marks) A group of order 6 given by relations
 
-**Given.** (G, ▲) with elements e, r, r², q, qr, qr² (e identity); r▲r▲r = e, q▲q = e, r²▲q = q▲r.
+**Given.** (G, ▲) with elements e, r, r², q, qr, qr² (e identity), where r² = r▲r, qr = q▲r and qr² = q▲r²; r▲r▲r = e, q▲q = e, r²▲q = q▲r.
 
 ### (a)(i) 1 mark
 - **Ask.** Order of G. **Answer** 6.
@@ -557,12 +557,12 @@ Report coverage: reports exist for C-1 to C-13 and C-20 to C-23 (R p24-28). Ther
 - **Scheme (S p21).** B1 (AO1.1b).
 - **Report.** None printed.
 
-## C-26 (10 marks) a*b = a + b + 4 (mod 6)
+## C-26 (10 marks) a∗b = a + b + 4 (mod 6)
 
 **Given.** Operation on integers; the set {0,1,2,3,4,5}.
 
 ### (a) 5 marks
-- **Ask.** Show the set forms a group G under *.
+- **Ask.** Show the set forms a group G under ∗.
 - **Steps.** Closure: every result is reduced mod 6. Associativity: both bracketings give a + b + c + 8 (mod 6). Identity: a + e + 4 ≡ a gives e = 2. Inverses: a + b + 4 ≡ 2, so b ≡ 4 − a: pairs 0↔4, 1↔3, and 2, 5 self-inverse. Conclude.
 - **Scheme (S p22).** R1 (AO2.1): closure, showing that mod 6 the result can only be in the set. B1 (AO1.1b): identity identified. B1 (AO1.1b): the inverse of each element (PI), follow-through from their identity. R1 (AO2.1): associativity. R1 (AO2.1): concluding statement that G is a group, only for a completely correct, clear solution with no slips.
 
@@ -597,10 +597,9 @@ Facts about these pages only; marking detail is per entry above and nothing here
 
 | Entry | Where | Defect |
 |---|---|---|
+| C-4(b) | S p3 | Typical solution divides by b, so does not cover b = 0 (the final formula still holds) |
 | C-6 | S p4 | Scheme says "on P"; the set is the reals |
 | C-10(a)(ii) | Q p6 | "Group of symmetries" wording, but only the rotations of a square fit (J) |
-| C-13(b) | Q p8 | Identity for all positive integers under a modulus only holds as a congruence (J) |
-| C-16(d) | Q p10 | Condition on g does not say g is in G (J) |
 | C-21(a)(i) | S p19 | M1 and A1 rows worded identically |
 | C-21(b)(ii) | S p20 | H listed as {1, −1, i, −1} |
 | C-24 | Q p16 | Definition of min laid out without brace or spacing |

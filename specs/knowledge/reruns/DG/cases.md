@@ -1,6 +1,6 @@
 # DG textbook cases
 
-Status: built by one agent; not yet audited and not independently approved.
+Status: audited once by agents (round 1); the fixes have not yet been rechecked. Not independently approved.
 
 Sources: C7 (Cambridge ch.7, 12 pages), C8 (Cambridge ch.8, 16 pages), H7 (Hodder ch.7, printed pp.106-121), O15 (Oxford ch.15, printed pp.467-482), O31 (Oxford ch.31, printed pp.939-960). All 82 pages of the five extracts were viewed as images. C7 and C8 page numbers are PDF pages; the others are printed pages. No extract prints answers to its exercises: for exercise rows the last column is this pass's own result, and for worked examples it records the check of the printed solution. Finite tables, sets and matrix sets were checked by script; infinite cases by hand argument. Defect codes are listed in books-notes.md. Textbook questions carry no marks (marks printed by a book are not recorded).
 
@@ -17,10 +17,10 @@ The grouping is a judgement (J). Each worked example, exercise question, review 
 | Show or disprove that a set and operation form a group (DG8) | 0 | 3 | 10 | 0 | 9 | 22 |
 | Order, period and other group language (DG7) | 0 | 5 | 4 | 0 | 1 | 10 |
 | Subgroups (DG7, DG9) | 0 | 8 | 9 | 0 | 10 | 27 |
-| Lagrange's theorem (DG10) | 0 | 4 | 3 | 0 | 10 | 17 |
+| Lagrange's theorem (DG10) | 0 | 4 | 2 | 0 | 10 | 16 |
 | Cyclic groups and generators (DG11) | 0 | 7 | 9 | 0 | 8 | 24 |
 | Symmetry and other named groups (DG9) | 0 | 6 | 4 | 0 | 4 | 14 |
-| Isomorphism (DG12) | 0 | 3 | 8 | 0 | 17 | 28 |
+| Isomorphism (DG12) | 0 | 3 | 9 | 0 | 17 | 29 |
 | Recall or outside the specification | 1 | 0 | 0 | 1 | 1 | 3 |
 | **Total** | 38 | 42 | 64 | 51 | 63 | 258 |
 
@@ -131,7 +131,7 @@ Rows: C7 7, C8 2, H7 4, O15 15, O31 2 (total 30).
 | H7 opening prompt p106 | DG4 | Empty 3x3 grid | Fill with 1,2,3, none repeated in a line | - | Latin square idea | several (12 squares) |
 | H7 E7.4 p109 | DG4, DG6 | x4 on {0,1,2,3} | Cayley table | - | 0 and 2 lack inverses | Agrees |
 | H7 Ex7.1 Q3 p109 | DG4 | +5; x7 | Write both tables | - | - | cyclic pattern; mod 7 table includes 0 |
-| H7 Ex7.1 Q4 p109 | DG4, DG3, DG5, DG6 | abs(x-y) on {0..4} | table; closed?; associative?; identity?; inverses? | - | All self-inverse yet not associative | closed; (1~1)~2 = 2, 1~(1~2) = 0; identity 0; each self-inverse |
+| H7 Ex7.1 Q4 p109 | DG4, DG3, DG5, DG6 | abs(x-y) on {0..4} | table; closed?; associative?; identity?; inverses? | - | All self-inverse yet not associative | closed; (1\~1)\~2 = 2, 1\~(1\~2) = 0; identity 0; each self-inverse |
 | O15 Ex15.1B Q3 p472-473 | DG4, DG5, DG6, DG3 | {1,-1,i,-i} | table; identity; inverses; associative? | - | Complex numbers | 1; ±1 self, i and -i; yes |
 | O15 Ex15.1B Q4 p473 | DG1, DG4, DG5, DG6 | Rotation matrices n pi/2 | members; is + a binary operation; table; identity; inverses; geometry | - | Table headed by n | no for +; n = 0; 1 and 3, 2 self; rotations of a square |
 | O15 Ex15.1B Q5 p473 | DG1, DG4, DG6 | Rotation matrices 2n pi/5, n = 1..k | smallest k for closure; table; inverses | - | - | k = 5; n and 5-n, n = 5 self |
@@ -175,7 +175,7 @@ Rows: C7 8, C8 3, H7 4, O15 12, O31 1 (total 28).
 | O15 Ex15.1A Q7 p470 | DG5, DG6 | Same seven | identity; which elements have inverses | Two-sided identity | Identity of min on Z- is -1 | a none; b 0, all; c 1, only 1; d none; e 1, only 1; f -1, only -1; g 1, all but 0 |
 | O15 Ex15.1A Q9 p470 | DG5, DG6 | × on {1,0,-1}; max on {2..5}; + on evens; × on odds | identity and inverses | - | - | 1 (±1 self, 0 none); 2 (only 2); 0 (-a); 1 (only ±1) |
 | O15 p471 worked text | DG4, DG5, DG6 | {1,-1} under × | Read identity and inverses from a table | - | Three-step strategy | Agrees |
-| O15 E5 p472 | DG5, DG6 | Table on {a,b,c,d} | identity; self-inverses | - | - | d; b and d. Agrees |
+| O15 E5 p472 | DG5, DG6 | Table on {a,b,c,d} | identity; self-inverses | - | - | d; b and d. Answers agree, but the printed working says c∗d = d where the table gives c∗d = c (O15-D7) |
 | O15 Ex15.1B Q1 p472 | DG5, DG6 | Four tables (i-iv) | identity and inverse of each element | - | orders 3, 4, 4, 5 | i c (a-b); ii a (b-d); iii B, all self; iv A (B-D, C-E) |
 | O15 Ex15.1B Q7 p473 | DG1, DG5, DG6, DG2 | Eight 3x3 diagonal ±1 matrices (boxed Full A Level) | why binary; identity; self-inverses; commutative | - | 3x3 | closed; I; all eight; commute |
 | O15 Ex15.2B Q3 p476 | DG5, DG6 | Tables of Q1, Q2 | identity; which have inverses | - | - | 0,0,0,1,1; every element |
@@ -267,7 +267,7 @@ Rows: C7 0, C8 8, H7 9, O15 0, O31 10 (total 27).
 
 ## Lagrange's theorem (DG10)
 
-Rows: C7 0, C8 4, H7 3, O15 0, O31 10 (total 17).
+Rows: C7 0, C8 4, H7 2, O15 0, O31 10 (total 16).
 
 | Locator | DG code | Given | Asked | Conditions | What differs | Result found here |
 |---|---|---|---|---|---|---|
@@ -277,7 +277,6 @@ Rows: C7 0, C8 4, H7 3, O15 0, O31 10 (total 17).
 | C8 MP6 p15 | DG10 | Subgroups of orders 3 and 4 | a order is multiple of 12; b has a subgroup of order 2 | - | b: subgroup of a subgroup | by Lagrange; order-4 group always has an element of period 2 |
 | H7 Discussion p117 | DG10 | Prime order | Why cyclic by Lagrange | - | - | period divides p |
 | H7 Ex7.5 Q6 p118 | DG10, DG7 | p = 2^k + 1 prime | period of 2 is 2k; k a power of 2 | - | Number theory; case m = k needs a separate line | uses 2k divides 2^k |
-| H7 E7.10 p119 | DG12 | (Z4,+) and {1,i,-1,-i} | Show isomorphic | - | Printed reason is only "one-to-one correspondence" (H7-D3) | isomorphic: 0-1, 1-i, 2-(-1), 3-(-i) |
 | O31 E3 p949 | DG7, DG10, DG9 | +6 | order; possible subgroup orders; all proper subgroups | Lagrange | **Printed solution wrong (O31-D2)** | proper subgroups {0}, {0,3}, {0,2,4}; {0,1,5} is NOT closed (1+1 = 2); book's whole-group list also includes 6 |
 | O31 Ex31.2B Q1 p949 | DG10 | Order 90 | possible subgroup orders | - | Necessary condition only | 1,2,3,5,6,9,10,15,18,30,45,90 |
 | O31 Ex31.2B Q2 p949 | DG10 | Order 30; candidate orders 5, 3, 12, 10 | which cannot be a subgroup | - | - | order 12 |
@@ -343,13 +342,14 @@ Rows: C7 0, C8 6, H7 4, O15 0, O31 4 (total 14).
 
 ## Isomorphism (DG12)
 
-Rows: C7 0, C8 3, H7 8, O15 0, O31 17 (total 28).
+Rows: C7 0, C8 3, H7 9, O15 0, O31 17 (total 29).
 
 | Locator | DG code | Given | Asked | Conditions | What differs | Result found here |
 |---|---|---|---|---|---|---|
 | C8 WE8.11 p11-12 | DG12 | {1,2} x3 vs WE8.2; two order-4 subgroups; rotations vs Z4 | a, b not isomorphic; c isomorphic | - | Three arguments: order, self-inverses or subgroup count, mapping generator to generator | Agrees: O-0, P-1, Q-2, R-3 (P-3, R-1 also works) |
 | C8 Ex8B Q3 p13 | DG10, DG12 | Group of Q2 | Use Lagrange to show isomorphic to C3 | - | Prime order | order 3, so cyclic |
 | C8 Ex8B Q5 p13 | DG11, DG12 | <3> under x10 | a construct; b show isomorphic to a group of Q4 | - | - | a {1,3,7,9}, cyclic of order 4; **b is false** against Q4's group (C8-D5) |
+| H7 E7.10 p119 | DG12 | (Z4,+) and {1,i,-1,-i} | Show isomorphic | - | Printed reason is only "one-to-one correspondence" (H7-D3) | isomorphic: 0-1, 1-i, 2-(-1), 3-(-i) |
 | H7 Ex7.6 Q1 p119 | DG12 | Abelian, non-abelian | Cannot be isomorphic | - | Proof | - |
 | H7 Ex7.6 Q2 p119 | DG12, DG9 | R+ under x, R under + | Isomorphic | Infinite groups (beyond DG12) | log map | - |
 | H7 Ex7.6 Q3 p119 | DG12, DG9 | diag(a,a) under +; (1 0; b 1) under x | Isomorphic | Infinite (beyond DG12) | - | a to b |

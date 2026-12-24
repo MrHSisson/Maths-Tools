@@ -1,6 +1,6 @@
 # DG Binary operations: entry page
 
-Status: **self-checked, audit pending, not independently approved.** Nothing here designs a tool or claims that one can be built from it.
+Status: **audited once by agents (round 1); the fixes have not yet been rechecked. Not independently approved.** Exam chains and question styles are not yet written. Nothing here designs a tool or claims that one can be built from it.
 
 AQA Further Maths, Decision, section DG. AS covers DG1 to DG6 (operations, commutativity, associativity, Cayley tables, identity, inverses). A level adds DG7 to DG12 (groups, subgroups, Lagrange, generators, isomorphism of finite groups).
 
@@ -10,7 +10,7 @@ AQA Further Maths, Decision, section DG. AS covers DG1 to DG6 (operations, commu
 |---|---|
 | [roadmap.md](roadmap.md) | The readable layer: scope, the ideas in the order students meet them, choosing a method, how it is examined, how students go wrong |
 | [catalogues.md](catalogues.md) | The lookup layer: where each book starts, scope, vocabulary, facts with where printed, textbook question styles, exam chains over all 26 entries, representations, errors, printed defects |
-| `chains.md` | Exam chains: parts, order and guide marks of real questions. Written separately |
+| `chains.md` | Exam chains: parts, order and guide marks of real questions. Not yet written |
 | [cases.md](cases.md) | 258 textbook rows from worked examples, exercises and prompts |
 | [books-notes.md](books-notes.md) | Book by book: sequence, definitions, where books differ, warnings, defects |
 | [exam-record-current.md](exam-record-current.md) | 26 current entries, 135 marks, and the specification clauses |
@@ -23,7 +23,7 @@ AQA Further Maths, Decision, section DG. AS covers DG1 to DG6 (operations, commu
 |---|---|
 | What is AS and what is A level? | roadmap section 1; catalogues section 2 |
 | Where does each textbook start, and in what order? | catalogues section 1 |
-| What parts and marks did a real question have? | `chains.md`; catalogues section 6.2 |
+| What parts and marks did a real question have? | catalogues section 6.2; exam-record-current.md |
 | What chain families are there, and how many entries? | catalogues section 6 |
 | What facts and definitions are used, with variants, and where printed? | catalogues section 4 |
 | What is the key vocabulary and notation? | catalogues section 3 |
@@ -33,8 +33,8 @@ AQA Further Maths, Decision, section DG. AS covers DG1 to DG6 (operations, commu
 
 ## Before relying on it
 
-- One agent built the exam record, one the textbook rows and notes, and one the combined files. **No audit has run yet** and no person has approved any of it.
-- Several printed statements in the textbooks are wrong, including a definition of period and three false tasks or answers. Read [catalogues.md section 9](catalogues.md) before copying anything from a book.
+- One agent built the exam record, one the textbook rows and notes, and one the combined files. Two agents then audited them once and found no blocker; the fixes since have not been rechecked. No person has approved any of it.
+- Several printed statements in the textbooks are wrong, including a definition of period, three false tasks or answers and a test for non-isomorphism stated too strongly. Read [catalogues.md section 9](catalogues.md) before copying anything from a book.
 - The books disagree on two things that change answers: whether closure is part of "binary operation", and which of two composed transformations a table does first.
 - The current exam pack prints no series, year or level, and has no examiner report for nine entries.
 - Clause, level and family labels are judgements.

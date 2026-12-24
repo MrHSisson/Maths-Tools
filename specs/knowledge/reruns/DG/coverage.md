@@ -1,6 +1,6 @@
 # DG Binary operations: coverage
 
-Status: self-checked, audit pending, not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+Status: audited once by agents (round 1); the fixes have not yet been rechecked. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
 
 ## Specification
 
@@ -40,12 +40,18 @@ No extract prints answers to its exercises, so exercise results in `cases.md` ar
 - Recounted by script: textbook rows by group, book and code (258); entries, marks and AS / A level split (26, 135; 15 and 11); clause counts; family membership (each entry exactly once); demand-tag totals against their own lists; chain marks against the record; every exam entry ID cited exists.
 - Tested by script on small cases: identity and inverses under addition and multiplication mod n and under a + b + c (mod n), n from 2 to 39; the inverse formula for a + b + kab; that a commutative table need not be associative; that a table with a two-sided identity can have a one-sided inverse; the subgroup count of the square's symmetry group (10, of which 7 are powers of one element); that a − b (mod 3) gives a Latin table that is not associative; the generator condition in cyclic groups.
 
+## Round 1 audit (two agents)
+
+- Exam part: all specification and exam pages viewed; all 26 entries re-solved and checked against schemes and reports. No blocker; 9 discrepancies.
+- Textbook part: all 82 textbook pages and 4 specification pages viewed; all 258 rows re-derived by hand, some tables by script. No blocker; 15 discrepancies.
+- The findings were applied and are listed in [correction-register.md](correction-register.md). When applying them, the clause lists in catalogues.md 2.1 and the row counts were compared again by script.
+
 ## Not checked
 
-- **No audit** has run on any file in this folder.
-- Exam entries were not all re-solved at synthesis; the solutions are the record builder's.
-- The 258 textbook rows were not all re-derived at synthesis; finite tables were transcribed and script-checked by the textbook builder, and a transcription slip cannot be ruled out in every case.
-- Demand tags, clause codes, levels and family groupings are judgements and were not independently checked.
+- The round 1 fixes have not been rechecked by a separate agent.
+- Proof rows in `cases.md` were checked by argument, not written out in full. Finite tables were transcribed from page images, so a transcription slip cannot be ruled out in every case.
+- The locators in catalogues.md section 3 were not checked one by one, and not every single page locator elsewhere was re-opened.
+- Demand tags, clause codes, levels and family groupings are judgements. The audit checked family membership, the chain table and demand tags; textbook rows' clause codes were not separately judged.
 - Whether an exam formula sheet supplies any DG result: no such sheet is among the sources.
 - Exam packs other than this one, including any legacy papers: not available.
-- `chains.md` is written separately and is not covered here.
+- `chains.md` and `styles.md` are not in this folder yet, so no exam chain has been written or checked here.

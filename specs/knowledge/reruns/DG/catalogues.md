@@ -1,8 +1,8 @@
 # DG Binary operations: catalogues
 
-Status: self-checked, audit pending, not independently approved.
+Status: audited once by agents (round 1); the fixes have not yet been rechecked. Not independently approved.
 
-The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark chains are in `chains.md` (written separately).
+The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark chains are to be in `chains.md` (written separately; not yet in this folder).
 
 **Reading the citations.** `C7` = Cambridge chapter 7 and `C8` = Cambridge chapter 8 (PDF page numbers). `H7` = Hodder chapter 7, `O15` = Oxford chapter 15, `O31` = Oxford chapter 31 (printed page numbers). `C-n` = entry in [exam-record-current.md](exam-record-current.md). Textbook rows such as `H7 Ex7.5 Q1` are in [cases.md](cases.md), where mixed practice is written `MP` and a chapter's opening recap "Before you start". Defect codes such as `O31-D2` are in [books-notes.md](books-notes.md). **(J)** marks a judgement, grouping or reasoning made here.
 
@@ -38,8 +38,6 @@ Differences in order (J): C7 and H7 bring in modular arithmetic at the start, be
 | Recall or outside the specification | 1 | 0 | 0 | 1 | 1 | 3 |
 | **All** | **38** | **42** | **64** | **51** | **63** | **258** |
 
-`cases.md` files the row `H7 E7.10` (show two groups isomorphic) under Lagrange; it is counted here under isomorphism ([correction-register.md](correction-register.md)).
-
 ## 2. Scope
 
 ### 2.1 Specification clauses, with where each appears
@@ -48,18 +46,20 @@ Clause wording: A level 7367 v1.1 printed pp.31-32; AS 7366 v1.2 printed pp.23-2
 
 | Clause | Content (in our words) | AS | Exam entries using it | Entries | Textbook rows using it |
 |---|---|---|---|---:|---:|
-| DG1 | Binary operations, modular arithmetic, matrix multiplication | yes | C-5, C-7, C-9, C-11, C-13, C-14, C-17, C-18, C-20, C-22, C-23, C-26 | 12 | 41 |
-| DG2 | Commutativity, with proof | yes | C-6, C-9, C-11, C-13, C-15, C-18, C-20 | 7 | 27 |
-| DG3 | Associativity, with proof | yes | C-6, C-8, C-9, C-13, C-15, C-18, C-20, C-24 | 8 | 33 |
+| DG1 | Binary operations, modular arithmetic, matrix multiplication | yes | C-5, C-7, C-8, C-9, C-10, C-11, C-12, C-13, C-14, C-16, C-17, C-18, C-20, C-21, C-22, C-23, C-25, C-26 | 18 | 41 |
+| DG2 | Commutativity, with proof | yes | C-6, C-9, C-11, C-13, C-15, C-16, C-18, C-20 | 8 | 27 |
+| DG3 | Associativity, with proof | yes | C-6, C-8, C-9, C-13, C-15, C-18, C-20, C-24, C-26 | 9 | 33 |
 | DG4 | Construct a Cayley table | yes | C-3, C-5, C-8, C-9, C-11, C-12, C-14, C-17, C-19, C-20, C-22 | 11 | 47 |
-| DG5 | Identity, with proof of existence | yes | C-2, C-4, C-5, C-9, C-11, C-13, C-14, C-16, C-17 | 9 | 49 |
-| DG6 | Find inverses | yes | C-2, C-4, C-5, C-8, C-9, C-10, C-12, C-17, C-19 | 9 | 51 |
+| DG5 | Identity, with proof of existence | yes | C-2, C-4, C-5, C-9, C-11, C-13, C-14, C-16, C-17, C-26 | 10 | 49 |
+| DG6 | Find inverses | yes | C-2, C-4, C-5, C-8, C-9, C-10, C-12, C-17, C-19, C-26 | 10 | 51 |
 | DG7 | Language of groups | no | C-1, C-8, C-10, C-12, C-16, C-19, C-21, C-26 | 8 | 44 |
 | DG8 | Group axioms, Cayley tables | no | C-3, C-7, C-8, C-12, C-16, C-26 | 6 | 35 |
 | DG9 | Finite and infinite groups; symmetry, cyclic, abelian | no | C-3, C-8, C-10, C-12, C-16, C-19, C-21 | 7 | 62 |
 | DG10 | Lagrange | no | C-1, C-8, C-10, C-12, C-21 | 5 | 25 |
 | DG11 | Generators | no | C-8, C-10, C-12, C-16, C-21, C-25, C-26 | 7 | 29 |
 | DG12 | Isomorphism, groups of finite order | no | C-8, C-10, C-12, C-19, C-21, C-26 | 6 | 39 |
+
+An exam entry is listed under DG1 when its work uses modular arithmetic or matrix multiplication (every entry uses a binary operation of some kind).
 
 Three textbook rows carry no DG code (C7 recall, O15 and O31 explorations).
 
@@ -105,7 +105,7 @@ The pack prints no series, year or level. An entry is called AS when every part 
 | Order of a group | Number of elements | n(G) (H7 p110) |
 | Period of an element | Smallest positive n with xⁿ = e | "order" of an element (H7 p112; O31 p942) |
 | Subgroup; trivial; non-trivial; proper; improper | Roadmap section 2.10 | improper = the group itself (C8 p5) |
-| Generator, cyclic | One element produces all the others | ⟨g⟩, <g>, ⟨g, ∗⟩ (H7 p112) |
+| Generator, cyclic | One element produces all the others | ⟨g⟩, `<g>`, ⟨g, ∗⟩ (H7 p112) |
 | Symmetry group | Symmetries of a shape under "followed by" | Dₙ, "dihedral" (H7 p114; O31 p943); Cₙ for rotations |
 | Klein four-group | The non-cyclic group of order 4 | V (H7 p114) |
 | Isomorphic | Same structure | ≅ |
@@ -135,9 +135,9 @@ No formula sheet is among the sources, so whether any of these is supplied in an
 | Abelian | C8 p3; H7 p110; O31 p942 | table symmetric (O31 p942) |
 | Order of a group; period of an element | C8 pp.3-4; H7 pp.110, 112; O31 p942 | period: smallest **positive** n (C8); H7 and O31 misprint "non-negative" |
 | Subgroup test | C8 p4; O31 p946; H7 p116 | {e} is proper in C8, H7, O31 |
-| Symmetry group of a regular n-gon has order 2n | C8 p5; H7 p114 | rotations alone form Cₙ (C8 p6) |
+| Symmetry group of a regular n-gon has order 2n | C8 p5; H7 p114; O31 p943 | rotations alone form Cₙ (C8 pp.6-7); H7 p121 omits "regular" |
 | Lagrange: a subgroup's order divides the order of a finite group | C8 p9; H7 p117; O31 p948 | converse false (H7 p117); period divides order (H7 p117; O31 p948) |
-| No proper non-trivial subgroup means cyclic of prime order | C8 p6 | for a non-trivial group |
+| No proper non-trivial subgroup means cyclic of prime order | C8 p7 | for a non-trivial group |
 | Generator; cyclic group | C8 pp.6, 9; H7 p112; O31 p943 | H7: gⁿ = e and no smaller power, n the order; key point 8 (p121) drops "no smaller" |
 | Order 4: cyclic or Klein | H7 pp.114, 119; C8 p10 | |
 | Order 6: cyclic or D₃ | H7 pp.119, 121 | |
@@ -274,7 +274,7 @@ C-3, C-9, C-17 and C-20 also give commutativity as a property to use; they are n
 | Two-row permutation notation | O31 p940; H7 p120 |
 | Mapping of elements written with arrows or in two columns | C8 pp.11-12; O31 pp.951-953 |
 
-**Operations are given** as a formula, a rule in words (C7 Ex7A Q1; C-24's min), a table, a set of matrices, or composition of transformations or functions.
+**Operations are given** as a formula, a rule in words (C7 Ex7A Q1; C-24's min), a table, a set of matrices, composition of transformations or functions, or defining relations between elements (C-19).
 
 ## 8. Errors and pitfalls
 
@@ -291,10 +291,12 @@ C-3, C-9, C-17 and C-20 also give commutativity as a property to use; they are n
 | Too little working, poor notation or incomplete argument | C-6, C-13(a) |
 | Bracket expansions wrong, or commutativity tested instead of associativity | C-8(a) |
 | Failed axiom not linked to "not a group" | C-8(a) |
-| Two expressions evaluated but not stated to differ | C-9(b)(ii), C-20(b)(ii) |
+| Two expressions evaluated but the argument not completed | C-9(b)(ii) |
+| Two expressions evaluated but not stated to differ | C-20(b)(ii) |
 | Symmetric table taken to mean associative | C-20(b)(ii) |
 | Proper confused with non-trivial | C-8(c)(i) |
 | Lagrange not named or not explained; group order not stated | C-8(c)(i), C-12(a), C-21(b)(i) |
+| Loose wording with no mention of order ("the subgroup must divide the group") | C-21(b)(i) |
 | Lagrange believed to count subgroups | C-10(c) |
 | Subgroups in the wrong form, extra ones, trivial one or whole group missing | C-8(c)(ii), C-21(b)(ii) |
 | Triangle symmetries named for a cyclic group of order 6 | C-8(c)(iii) |
@@ -319,6 +321,11 @@ C-3, C-9, C-17 and C-20 also give commutativity as a property to use; they are n
 | Division is not a binary operation on ℤ | H7 p106 |
 | Test associativity last | H7 p110 |
 | Definitions of proper and trivial differ between books | H7 p116 |
+| Associativity may be asserted for ordinary and modular addition and multiplication and for composition of functions; otherwise prove it | H7 p111 |
+| One counter-example disproves commutativity | O15 p468 |
+| An identity must work on both sides | O15 p470 |
+| One counter-example is enough to show a condition fails | O31 p947 |
+| The matching between isomorphic groups need not be unique | O31 p952 |
 
 ## 9. Printed defects and source conflicts
 
@@ -331,13 +338,17 @@ C-3, C-9, C-17 and C-20 also give commutativity as a property to use; they are n
 | O31-D2 | O31 E3 p949 | {0, 1, 5} called a subgroup under +₆; it is not closed |
 | H7-D1, O31-D1 | H7 pp.112, 121; O31 pp.942, 955 | Period "smallest non-negative n"; must be positive |
 | C8-D2 | C8 WE8.9 pp.9-10 | Faulty proof of a true result |
+| O15-D7 | O15 Example 5 p472 | Working says c∗d = d; the table gives c∗d = c |
+| O31-D12 | O31 pp.954, 956 | Three tests for non-isomorphism stated as necessary; they are only sufficient |
+| H7-D7 | H7 p117 | Positive powers said to give a subgroup in infinite groups too |
+| H7-D8 | H7 p121 | Order 2n stated for any n-sided polygon; it needs "regular" |
 | H7-D2 | H7 Table 7.6 p113 | One entry printed −1 for −i |
 | O15-D5 | O15 Check Q5 p478 | One table entry breaks the pattern |
 | C7-D4 | C7 p5 | "Commutative" printed where "associative" is meant |
 | C7-D2 | C7 p4 | "positive integer k" should be any integer |
-| H7-D3 | H7 E7.10 p119 | Isomorphism concluded from a one-to-one matching alone |
+| H7-D3 | H7 E7.10 p119 | Isomorphism concluded from a one-to-one matching alone (the printed tables are in matching order) |
 
-The other printed defects (C7-D1, D5, S1; C8-D1, D3, D4, D6-D9; H7-D4-D6; O15-D1-D4, D6; O31-D3-D11) are described in [books-notes.md](books-notes.md).
+The other printed defects (C7-D1, D5, S1; C8-D1, D3, D4, D6-D10; H7-D5, D6; O15-D1-D4, D6; O31-D3-D11) are described in [books-notes.md](books-notes.md).
 
 One further point, beyond the specification (J): C8 p9 says a group of order 12 might or might not have subgroups of orders 2, 3, 4 and 6. By results outside this course, those of orders 2, 3 and 4 always exist; only 6 can be missing. Nothing in DG depends on it.
 
@@ -345,10 +356,9 @@ One further point, beyond the specification (J): C8 p9 says a group of order 12 
 
 | Entry | Defect |
 |---|---|
+| C-4(b) | The scheme's typical solution divides by b, so does not cover b = 0 (the final formula still holds) |
 | C-6 | The scheme says the properties hold "on P"; the set is the reals |
 | C-10(a)(ii) | "Group of symmetries" of a polygon, but only a rotation group fits (J) |
-| C-13(b) | "3 is an identity" for all positive integers only holds reading equality as congruence (J) |
-| C-16(d) | The condition on g does not say g is in the group (J) |
 | C-21(a)(i) | Two scheme rows are worded identically |
 | C-21(b)(ii) | The scheme lists the group as {1, −1, i, −1}; the last element should be −i |
 | C-24 | The definition of min is set out without a brace or spacing |
@@ -362,6 +372,7 @@ One further point, beyond the specification (J): C8 p9 says a group of order 12 
 | Inverses at AS | C7 says second year; the AS specification includes them |
 | Period or order of an element | C8 says period; H7 and O31 "period (or order)" |
 | Proper subgroup | All three group chapters and the schemes count {e}; H7 warns that other books differ |
+| Saying a matching preserves the operation | The C-21 scheme and report look for more than a one-to-one matching; the C-26(c) scheme gives all 3 marks for a generator, a one-to-one matching and a conclusion, with no preservation statement |
 
 ## 10. Limits
 

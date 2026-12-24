@@ -1,6 +1,6 @@
 {
   "functions": {
-    "api/knowledge.ts": { "includeFiles": "specs/knowledge/{reruns/{MA,MB,MC,MD,ME,DA}/*.md,mechanics/{MA-dimensional-analysis,MB-momentum-and-collisions,MC-work-energy-and-power,MD-circular-motion,ME-centres-of-mass-and-moments}/handoff.json,decision/DA-graphs/handoff.json}" },
+    "api/knowledge.ts": { "includeFiles": "specs/knowledge/{reruns/{MA,MB,MC,MD,ME,DA,DG}/*.md,mechanics/{MA-dimensional-analysis,MB-momentum-and-collisions,MC-work-energy-and-power,MD-circular-motion,ME-centres-of-mass-and-moments}/handoff.json,decision/{DA,DG}-*/handoff.json}" },
     "api/migrate-decks.ts": { "maxDuration": 60 }
   },
   "rewrites": [

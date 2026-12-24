@@ -1,6 +1,6 @@
 # DG Binary operations: correction register
 
-Status: self-checked, audit pending, not independently approved.
+Status: audited once by agents (round 1); the fixes have not yet been rechecked. Not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), and the exam record). This register is for faults found **in this folder**.
 
@@ -8,9 +8,50 @@ Defects printed **in the sources** are listed elsewhere ([catalogues.md section 
 
 | ID | Where | What | Handling |
 |---|---|---|---|
-| S-1 | cases.md, "Lagrange's theorem" group and the counts table | The row `H7 E7.10` asks to show two groups isomorphic (its code is DG12) but is filed under Lagrange. Counts should be: H7 Lagrange 2, not 3; H7 isomorphism 9, not 8; all books Lagrange 16, isomorphism 29 | Counted correctly in catalogues.md section 1; cases.md unchanged |
-| S-2 | exam-record-current.md, C-19 "Given" | The question also states what r², qr and qr² mean (r▲r, q▲r, q▲r²); the record leaves this out | Nothing in the combined files rests on the omission; record unchanged |
-| S-3 | books-notes.md, "What may be quoted" | Leaves out the note on H7 p111, which allows associativity to be asserted for ordinary and modular addition and multiplication and for composition of functions | Included in roadmap.md 3.2; books-notes.md unchanged |
+| S-1 | cases.md, Lagrange and isomorphism tables and counts | Row `H7 E7.10` (show two groups isomorphic) was filed under Lagrange | **Fixed.** Row moved; H7 Lagrange 2 (all books 16), H7 isomorphism 9 (all books 29). Note in catalogues.md section 1 removed |
+| S-2 | exam-record-current.md, C-19 "Given" | What r², qr and qr² mean was left out | **Fixed** |
+| S-3 | books-notes.md, "What may be quoted" | The H7 p111 note on asserting associativity was left out | **Fixed**, also in the H7 warnings and catalogues.md 8.2 |
+
+## Found while applying the fixes
+
+| ID | Where | What | Handling |
+|---|---|---|---|
+| F-1 | exam-record-current.md (asterisk operations), cases.md (one tilde row), roadmap.md and catalogues.md (`<g>`) | The reader showed these symbols as formatting, so operations such as a∗0 = a lost their sign | **Fixed.** Asterisk operations now use ∗; the others are escaped |
+
+## Round 1 audit: current exam pack and specification
+
+No blocker. Nine discrepancies ([report](agent-audit/round1-current.md)); each was checked against the source page.
+
+| No. | Finding | Handling |
+|---|---|---|
+| 1 | Clause tags incomplete | Fixed. DG1 added to C-8, C-10, C-12, C-16, C-21, C-25; DG3, DG5, DG6 added to C-26; DG2 also added to C-16 (same family: catalogues 6.3 already listed it). DG1 rule now stated |
+| 2 | C-16(d) is not a printed defect; C-13(b) is a convention | Fixed. Both removed from the defect lists and kept as notes |
+| 3 | C-26(c) scheme does not ask for the matching to preserve the operation | Fixed in roadmap 2.14 and catalogues 9.3 |
+| 4 | Commutativity of modular multiplication missing from "may be quoted" | Fixed (roadmap 3.2) |
+| 5 | An A level bullet sat in an AS section | Fixed (roadmap 2.7, and the group-table bullet in 2.5) |
+| 6 | Command words incomplete | Fixed. One detail rejected: C-10(c) does say "comment on the validity" |
+| 7 | Defining relations missing from the forms of operation | Fixed (catalogues 7) |
+| 8 | C-9 report remark attributed wrongly | Fixed (catalogues 8.1, roadmap 5) |
+| 9 | C-21(b)(i) loose wording and C-4(b) b = 0 missing from the lists | Fixed |
+
+## Round 1 audit: textbooks
+
+No blocker. Discrepancies 1 to 15 ([report](agent-audit/round1-books.md)); each was accepted after checking the source page.
+
+| No. | Finding | Handling |
+|---|---|---|
+| 1-4 | Four printed errors not recorded (O15 p472; O31 pp.954, 956; H7 p117; H7 p121) | Recorded as O15-D7, O31-D12, H7-D7, H7-D8; roadmap 2.10 and 2.12 now say what infinite groups need |
+| 5 | Row counts differed between cases.md and catalogues.md | Fixed with S-1 |
+| 6 | H7 p111 note missing in places | Fixed with S-3 |
+| 7 | O15's order of topics misstated | Fixed (books-notes) |
+| 8 | Repeated entries in two rows, not one | Fixed (books-notes) |
+| 9 | C7 inverse badge is also on p1 | Fixed |
+| 10 | C8 page locators | Fixed: p7, or pp.6-7 |
+| 11 | H7-D4 is not a printed defect | Removed from the defect lists; the code is left unused |
+| 12 | Warnings from O15 and O31 missing | Added (books-notes, catalogues 8.2) |
+| 13 | C8 p12 prints O for 0 | Recorded as C8-D10 |
+| 14 | H7 p106 cited for something it does not say | Fixed (roadmap 2.1) |
+| 15 | H7 E7.10 tables are in matching order | Added to H7-D3 |
 
 ## Open points (not faults that can be fixed from the sources)
 
@@ -21,7 +62,4 @@ Defects printed **in the sources** are listed elsewhere ([catalogues.md section 
 | O-3 | C-10(a)(ii) asks for a group of symmetries that only a rotation group can supply |
 | O-4 | The current pack prints no series, year or level |
 | O-5 | No legacy pack |
-
-## Audit findings
-
-None yet.
+| O-6 | The C-26(c) scheme gives full marks without saying the matching preserves the operation; the C-21 scheme and report look for more |
