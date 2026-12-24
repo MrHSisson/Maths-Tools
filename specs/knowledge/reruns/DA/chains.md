@@ -608,11 +608,11 @@ L-34 and L-30(b)(ii) count a cycle and its reverse as two. L-59 tells students n
 - **L-25**: five vertices. (a)(i) [1] spanning tree arcs if connected. (a)(ii) [1] least equal degree if Eulerian with all degrees equal. (a)(iii) [1] cycle edges if it has a Hamiltonian cycle. (b) [1] draw a graph with all these properties.
 
 **Unknown degrees**
-- **L-12**: simple connected graph, six vertices. (a) [2] greatest and least degree: B1 B1. (b) [2] degrees in terms of x; find x with a reason: M1 one correct inequality or a check of the values 1 to 5, A1 a full argument to x = 4. Alternative printed in the scheme: M1 the degree sum 11x − 24 is even, so x is even, and x > 2; A1 x ≤ 5, hence x = 4. The scheme prints one inequality sign the wrong way round.
+- **L-12**: simple connected graph, six vertices. (a) [2] greatest and least degree: B1 B1. (b) [2] degrees x − 2, x − 2, x, 2x − 4, 2x − 4, 4x − 12; find x with a reason: M1 one correct inequality or a check of the values 1 to 5, A1 a full argument to x = 4. Alternative printed in the scheme: M1 the degree sum 11x − 24 is even, so x is even, and x > 2; A1 x ≤ 5, hence x = 4. The scheme prints one inequality sign the wrong way round.
 - **L-37**: (a) [2] draw a simple connected graph with nine vertices, all of degree 2. (b)(i) [2] a simple connected graph, nine vertices, all of degree d: possible values of d. (b)(ii) [3] number of edges for each: M1 for 9d/2, A2 with 1 off for each error.
 - **L-40**: (a)(i) [2] a simple graph on five vertices with degrees d, d + 1, d + 1, d + 2, d + 3; show d is odd: B1 the sum 5d + 7, B1 it must be even. (a)(ii) [3] deduce d = 1 and draw: B1, then M1 A1 for the graph. (b)(i) [1] why degrees in a simple graph on 10 vertices run from 0 to 9. (b)(ii) [2] why they cannot all be different: M1 they would be 0 to 9, A1 a vertex joined to none and one joined to all cannot both exist.
 - **L-43**: a simple graph with six vertices of degrees d, d + 3 (four times) and d + 4. (i) [1] why d is 0 or 1. (ii) [2] which value is semi-Eulerian: B1 d = 1, B1 the reason. (iii) [2] show it is never Hamiltonian: B1 for each case.
-- **L-54**: a simple graph on A to F, one vertex of degree m, five of degree 2m. (a) [2] show m is even, then m = 2: B1 B1. (b) [3] draw one: M1, A1 for the degree of A, A1 the rest. (c) [2] how many such graphs: M1 A1 for 10, counting labelled graphs.
+- **L-54**: a simple graph on A to F, A has degree m and B to F have degree 2m, where m is a positive integer. (a) [2] show m is even, then m = 2: B1 B1. (b) [3] draw one: M1, A1 for the degree of A, A1 the rest. (c) [2] how many such graphs: M1 A1 for 10, counting labelled graphs.
 
 **Add the fewest edges**
 - **L-15**: four separate squares. (a)(i) [1] make it connected: 3. (a)(ii) [2] Hamiltonian: M1 four edges, A1 placed correctly. (a)(iii) [2] Eulerian: M1 four edges, A1 every degree even. (b)(i) [1] when a complete graph is Eulerian. (b)(ii) [2] when its Hamiltonian cycle and Eulerian trail have equal numbers of edges: B2 for n = 3, B1 for only a triangle.
@@ -621,18 +621,18 @@ L-34 and L-30(b)(ii) count a cycle and its reverse as two. L-59 tells students n
 - **L-51**: a square and a separate edge. (a) [1] connected. (b) [2] Hamiltonian, with the cycle shown. (c) [2] Eulerian.
 
 **Properties of drawn graphs**
-- **L-28**: three graphs; in (b) every edge has length 1. (a) [4] explain whether each is Eulerian: M1 for considering the vertices, then B1 for each graph. (b) [4] length of the best route from A along every edge, for each graph. Part (b) is route inspection (DB). The scheme prints no total for the first graph, which is 9.
+- **L-28**: three graphs; in (b) every edge has length 1. (a) [4] explain whether each is Eulerian: M1 for considering the vertices, then B1 for each graph. (b) [4] length of the best route starting and finishing at A along every edge, for each graph. Part (b) is route inspection (DB). The scheme prints no total for the first graph, which is 9.
 - **L-39**: four graphs. (a) [2] which are Eulerian, (b) [2] Hamiltonian, (c) [2] planar: each loses 1 for an error or omission. (d) [2] which pair is isomorphic: B2.
 - **L-42**: two linked "houses". (a) [2] a Hamiltonian cycle with a given start. (b) [2] Eulerian, semi-Eulerian or neither: B1 neither, B1 more than two odd vertices. (c)(i) [1] the edge removed to make it semi-Eulerian. (c)(ii) [2] why the new graph is not Hamiltonian: M1 only one edge joins the two halves, A1 so you cannot return.
 
 **Build a graph from a rule or a situation, then test it**
 - **L-41**: labels 1 to n, joined when their sum is odd. (a) [2] draw the graph for 6. (b)(i) [2] a Hamiltonian cycle. (b)(ii) [2] for which n it is Hamiltonian: B2 for even n, B1 for only 4 and 6. (c) [1] the degree when n is even. (d) [3] for which n it is Eulerian: M1 A1 for n even, B1 for n odd. The scheme's drawing is missing one edge.
-- **L-48**: vertices 51, 52, 53, 61 to 64, joined when the two labels use four different digits. (a) [2] draw. (b) [1] why it is neither Eulerian nor semi-Eulerian. (c) [4] a path of three edges, the number of paths of even length, and why every cycle is even: B1 B1 M1 A1. (d) [2] deduce that it is not Hamiltonian.
+- **L-48**: vertices 51, 52, 53, 61 to 64, joined when the two labels use four different digits. (a) [2] draw. (b) [1] why it is neither Eulerian nor semi-Eulerian. (c) [4] a path of three edges from 51 to 61, the number of paths from 51 to 61 with an even number of edges, and why every cycle is even: B1 B1 M1 A1. (d) [2] deduce that it is not Hamiltonian.
 - **L-49**: museum rooms and doors. (a) [3] draw. (b) [2] Eulerian status with a reason. (c) [2] a Hamiltonian cycle. (d) [2] which property suits a museum: M1 A1 for Hamiltonian with a reason, or any sensible alternative. The scheme's graph has a door that is not on the plan, so its answers to (b) and (c) do not fit the plan.
 - **L-52**: two floors of a building. (a) [2] and (b) [2] draw each graph. (c) [3] show one is Eulerian and the other semi-Eulerian, and say what each means: B1 B1 B1.
 - **L-53**: labels 1 to 8, joined when they differ by 1 or 2. (a) [3] draw. (b) [3] why it is semi-Eulerian, with a trail: B1, then M1 A1. (c) [2] a Hamiltonian cycle. (d) [3] every path of length four from 1 to 8: M1, A1 for two, A1 for the rest.
 - **L-55**: who has worked with whom. (a) [3] draw: M1, A2 with 1 off for each error. (b) [1] draw K₆. (c) [3] draw the edges of K₆ that are not in G, and say how this helps: M1 A1, then B1 it shows the pairs still allowed.
-- **L-57**: three pumps switched one at a time. (a) [3] draw the graph of states. (b) [2] show it is isomorphic to a drawn cube. (c) [2] number of paths of three edges between two states. (d) [2] number of paths of five edges, none repeated. The scheme's matching in (b) has two labels the wrong way round.
+- **L-57**: three pumps switched one at a time. (a) [3] draw the graph of states. (b) [2] show it is isomorphic to a drawn cube. (c) [2] number of paths of three edges from all three pumps on to all off. (d) [2] number of paths of five edges, none repeated, between the same two states. The scheme's matching in (b) has two labels the wrong way round.
 
 **Isomorphism and subgraphs (A level content)**
 - **L-45**: (a) [6] draw three more spanning trees that meet a degree condition: M1 A1 A1 A1 are printed, which is 4 codes for 6 marks. (b) [3] say which given tree each is isomorphic to, or neither: B1 each, following through.
@@ -645,7 +645,7 @@ L-34 and L-30(b)(ii) count a cycle and its reverse as two. L-59 tells students n
 - **L-26**: whole [2] draw from a 5 × 5 matrix: M1 A1, with at least 8 correct edges and at most 1 wrong. The scheme's drawing is missing one edge.
 - **L-5**: whole [2] write the matrix from a bipartite graph: M1 labelled with at least 9 entries, A1.
 - **L-9**: whole [2] the same: M1 labelled with some entries, A1.
-- **L-31**: table with some 2s. (a)(i) [2] draw the graph. (a)(ii) [1] why it has no Eulerian cycle. (b) [1] link between the total of the table and the number of edges. (c) [1] when such a table is not symmetrical: the graph is directed.
+- **L-31**: table with some 2s. (a)(i) [2] draw the graph. (a)(ii) [1] why it has no Eulerian cycle. (b) [1] for a table that is symmetrical with zeros on the leading diagonal, link between the total of the table and the number of edges. (c) [1] when such a table is not symmetrical: the graph is directed.
 
 **Listed edge lengths, no graph given (part networks, DB)**
 - **L-13**: a connected graph, five vertices, eight given edge lengths. (a) [2] least length of a minimum spanning tree: M1 four edges, A1 39. (b) [2] greatest: M1 for 8, 18 and two others, A1 60. (c) [3] sketch a graph whose tree has length 53: M1 connected with 5 vertices, A1 the tree, A1 the other edges. The answers 60 and 53 need multiple edges, which the question does not say are allowed.
@@ -668,7 +668,7 @@ L-34 and L-30(b)(ii) count a cycle and its reverse as two. L-59 tells students n
 - **L-18**: (a) [1] reason. (b) [5] length: M1, A2 for the totals, E1 the pairs repeated, B1 2590. (c) [2] how many times a statue is passed.
 - **L-20**: (a) [1] reason. (b) [6] a route and its length: M1, A2 for the totals, E1 the pairs repeated, B1 114, B1 the route.
 - **L-24**: (a)(i) [1] reason. (a)(ii) [7] length and visits to each vertex: M1, A2 for the totals, B1 repeats, M1 A1 visits, B1F 1850. (b) [2] ways of pairing 6 odd vertices.
-- **L-27**: (a)(i) [1] shortest distance. (a)(ii) [2] minimum spanning tree length. (b)(i) [4] best route. (b)(ii) [1] edges used twice. (b)(iii) [2] new length after two edges are removed.
+- **L-27**: (a)(i) [1] shortest distance. (a)(ii) [2] minimum spanning tree length. (b)(i) [4] with every edge still of length 1, best route starting and finishing at A. (b)(ii) [1] edges used twice. (b)(iii) [2] new length, again from and back to A, after two edges are removed.
 - **L-29**: (a)(i) [1] reason. (a)(ii) [6] route and length. (b)(i) [1] ways of pairing 6 odd vertices. (b)(ii) [2] ways for n odd vertices.
 - **L-35**: (a)(i) [2] roads used twice. (a)(ii) [2] a route. (a)(iii) [3] redraw with a two-way road and find a new route: B1 two directed edges, M1 A1 the route. (b) [2] how a pen can draw the original network without retracing.
 
