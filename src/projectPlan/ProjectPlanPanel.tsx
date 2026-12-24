@@ -1359,7 +1359,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
   return <div className="print:hidden">
     {open && popup && <div className="fixed inset-0 z-[2009] bg-slate-900/40" aria-hidden onClick={() => setOpen(false)} />}
     {open && <aside id="project-plan-panel" aria-label="Project dashboard"
-      className={`fixed z-[2010] flex flex-col ${popup ? "inset-x-2 bottom-2 top-14 overflow-hidden rounded-2xl border border-slate-300" : "inset-y-0 left-0 w-full"} ${panelWidth || fullscreen ? "" : "bg-slate-50 shadow-lift"}`}
+      className={`fixed z-[2010] flex flex-col ${popup ? "inset-2 overflow-hidden rounded-2xl border border-slate-300" : "inset-y-0 left-0 w-full"} ${panelWidth || fullscreen ? "" : "bg-slate-50 shadow-lift"}`}
       style={panelWidth ? { width: panelWidth, backgroundColor: PAGE_BG } : fullscreen ? { backgroundColor: PAGE_BG } : undefined}>
       <header className="border-b border-slate-200 bg-white px-3 sm:px-4">
         <div className="flex items-center gap-1 pt-1">
