@@ -47,6 +47,7 @@ Notes: branch `claude/beautiful-albattani-gc03wy`; `ProjectPlanPanel`, `SpecLand
 - Project dashboard: the Unsorted to-do container now matches the others, and the gap at its top is gone.
 
 Agent: Claude Code
+Notes: Build Log block "2026-12-24 · Claude Code · DA knowledge base and exam tab". Still to do: Project dashboard records for DA.
 
 ## 2026-12-23 — Phone answer button, dashboard button and pop-up, number line
 
