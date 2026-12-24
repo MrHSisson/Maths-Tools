@@ -13,9 +13,9 @@ Status: built by one agent from page images. Not audited. Not independently appr
 | Mark-code key | None printed. M, A, B, E, m, F/ft, OE, CSO, CAO, PI, SC, AG appear and are recorded as printed. |
 | Examiner reports | 52 entries have one. None for L-38, L-39, L-40, L-43, L-49, L-50, L-52. |
 
-Figures were also checked against the images embedded in both PDFs. Several of those images have **lost thin vertical lines** (L-38, L-41, L-58 scheme figures; L-59 question figure). See the defect list.
+The L1 figures and most L1m figures were also checked as images extracted from the PDFs. Several of those images have **lost thin vertical lines** (L-38, L-41, L-58 scheme figures; L-59 question figure). See the defect list.
 
-Method: every part was solved from the question and figure (with scripts where counting or comparing was needed) before L1m was opened. "Own check" lines say whether that solution agreed.
+Method: every part was solved from the question and figure (with scripts where counting or comparing was needed) before L1m was opened; further script checks were run afterwards. "Own check" lines say whether that solution agreed. Entries were then re-read against the question, scheme and report page images; this re-reading was by the same agent and is not an audit.
 
 Topic labels are judgement (J) from what the question asks, not from the specification:
 **DA** graphs; **DB-MST** minimum spanning tree; **DB-RI** route inspection (Chinese postman); **DB-TSP** travelling salesman; **DB-SP** shortest path; **BIP** bipartite graph / adjacency matrix for a matching context.
@@ -84,7 +84,7 @@ Topic labels are judgement (J) from what the question asks, not from the specifi
 | L-58 | K5, K3,3, find a subgraph | DA | 4 | 36-37 | 52 | 59 |
 | L-59 | K4,4: Hamiltonian cycles, non-planarity | DA | 7 | 37 | 52-53 | 59 |
 
-Total marks printed across the 59 entries: 433.
+Total marks printed across the 59 entries: 424 (sum of the column above).
 
 ## Printed defects and clashes (read before using any entry)
 
@@ -107,7 +107,7 @@ Wording, conventions and ambiguity:
 12. **L-32 scheme** uses "loop" to mean a cycle (pp31-32).
 13. **L-45 scheme** (p40): the codes shown for (a) add to 4 against 6 marks.
 14. **L-41 scheme** (p38): "By (i)" should point to (c); "visible by 4" should be "divisible by 4".
-15. Garbled print: L-17 scheme p19 (a stray line "111 1Z,"), L-18 scheme p20 ("(at 4 B, C, I)", A lost), L-36 p34 ("Prior's???"), L-37 p35 ("9 Ч d/2"), L-53 p46 ("two D"), L-54 p47 ("1lm" for 11m; "SA").
+15. Garbled print: L-17 scheme p19 (a stray line "111 1Z,"), L-18 scheme p20 ("(at 4 B, C, I)", A lost), L-36 p34 ("Prior's???"), L-37 p35 ("9 Ч d/2"), L-53 p46 ("two D"), L-54 p47 ("1lm" for 11m; "SA"), L-19 p21 ("m(=n)").
 16. **L-28 scheme** (p29) prints no total for Graph 1.
 
 Report problems:
@@ -263,7 +263,7 @@ Givens: connected graph, 5 vertices, 8 edges of lengths 8, 10, 10, 11, 13, 17, 1
 **(a) 2.** Least MST length: four smallest, 8+10+10+11 = 39. M1 four edges; A1 39.
 **(b) 2.** Greatest MST length. Scheme: 8+17+17+18 = 60 (M1 8, 18 and two others; A1 60). This puts 10, 10, 11, 13 parallel to the 8 edge.
 **(c) 3.** Ask: sketch a possible G whose MST is 53. MST can be 8,11,17,17 or 8,10,17,18. Scheme sketch: two 10s parallel to the 8; 11 with 13 parallel; 17 with 18 parallel; a 17 pendant. M1 connected, 5 vertices, all edges numbered from the list; A1 an MST of 53; A1 the other edges placed without changing it. Other layouts are possible (the scheme says so).
-Own check: (a) agrees. (b) and (c): the question does not say simple. In a simple graph the greatest MST is 46 (8+10+11+17) and 53 is impossible (checked over every simple graph). With loops allowed (b) could reach 65. The scheme assumes multiple edges and no loops.
+Own check: (a) agrees. (b) and (c): the question does not say simple. In a simple graph the greatest MST is 46 (8+10+11+17) and 53 is impossible (checked over every simple graph). With loops allowed (b) could reach 65. The scheme assumes multiple edges and no loops. This record's own first answer to (b) was 46 (it assumed a simple graph); the wording does not require that, so the scheme's 60 stands.
 Report: usual mark 4 of 7; very few got (b) or the last mark of (c). (a) usually correct. (b) usually wrong, with 13+17+17+18 = 65 almost universal. (c) most spotted one of the two MSTs; many who added the other edges changed the MST; some drew only the tree; a few drew separate diagrams.
 
 ### L-14 — one-way travel times between six places
@@ -323,7 +323,7 @@ Own check: agrees.
 DA. 6 marks. Q p15; scheme p21; report p56.
 Givens: connected graph, m vertices, n edges.
 **(a)(i) 1.** MST edges m−1. B1. **(ii) 2.** Inequality: n ≥ m−1. B2 (B1 for n > m−1 or n ≥ m).
-**(b) 1.** Edges in a Hamiltonian cycle: m. B1.
+**(b) 1.** Edges in a Hamiltonian cycle: m. B1. (The scheme prints "m(=n)"; the bracket is wrong in general, since n is the number of edges of G.)
 **(c) 2.** Draw an Eulerian G with m = 6, n = 12. M1 six vertices and Eulerian; A1 all correct.
 Alternatives: the only simple answer is the octahedron (all degrees 4; checked by search). The scheme's drawing is not simple: two edges join the left and right vertices.
 Report: discriminated, with many showing little understanding; (a)(ii) beyond nearly all; in (c) a significant number said all degrees must be even and then drew odd vertices.
@@ -504,9 +504,9 @@ Givens: triangles AFE and BCD, no other edges.
 **(b) 2.** Edges to make Hamiltonian, with a set: 2, e.g. AB and ED. B1, B1.
 **(c)(i) 3.** Semi-Eulerian: add 1 (e.g. AB) (B1); a trail such as AEFABCDB (M1 A1; checked).
 **(c)(ii) 1.** Add two edges between the same pair (AB twice) to make Eulerian. B1.
-**(c)(iii) 3.** Simple Eulerian: 4 edges (B1) and a drawing (M1 A1). E.g. AB, BE, EC, CA... any four that keep the graph simple and make every degree even. Minimum 4 checked by search.
+**(c)(iii) 3.** Simple Eulerian: 4 edges (B1) and a drawing (M1 A1). E.g. AB, BE, EC, CA (any four that keep the graph simple and make every degree even will do). Minimum 4 checked by search.
 Printed defect: the scheme drawing shows only 8 edges; the vertical edges A–E and B–D are missing, so as printed it is not Eulerian.
-Note: two added edges such as AB and ED would give degrees 3 at four vertices, so connecting both triangles twice is not enough.
+Note: the two edges used in (b), AB and ED, leave A, B, D and E odd, so that graph is not yet Eulerian.
 Own check: agrees.
 
 ### L-39 — classify four five-vertex graphs
@@ -604,7 +604,7 @@ DA. 9 marks. Q pp32-33; scheme pp43-44; no report.
 Givens: plan of rooms A–F with doors as gaps in walls. Doors read from the figure: AF, AB, AC, AD, BF, CE, DE, DF, EF (9). The wall between B and C has no door.
 **(a) 3.** Draw the graph (the question gives DE as an edge, AE as not). M1 A1 A1.
 **(b) 2.** Eulerian, semi-Eulerian or neither, with reason. **From the plan: semi-Eulerian** (only D and E odd). Scheme: neither, more than 2 odd vertices (B1ft, B1ft).
-**(c) 2.** A Hamiltonian cycle: ACEDFBA, or ABFDECA reversed (the only cycle of the printed plan, read two ways). Scheme: ACEDBFA (M1ft A1ft).
+**(c) 2.** A Hamiltonian cycle: ACEDFBA, or its reverse ABFDECA (the one cycle of the printed plan). Scheme: ACEDBFA (M1ft A1ft).
 **(d) 2.** Preferred property for a museum: Hamiltonian, a round tour without revisiting a room (M1 A1; any sensible alternative).
 **Printed defects (major):** the scheme graph has 10 edges, adding B–C; its (b) follows from that; its cycle ACEDBFA uses D–B, which is in neither graph, so it is not a cycle at all. The follow-through codes may protect a correct graph (J).
 Own check: disagrees with the scheme in (a)–(c) as above.
