@@ -593,12 +593,17 @@ function Unsorted({ plan, index, save }: { plan: ProjectPlan; index: PlanIndex; 
   const [shown, setShown] = useState(false);
   const items = (index.children.get(INBOX_ID) ?? []).filter(node => node.kind === "task");
   if (!items.length) return null;
+  const open = items.filter(task => !task.done).length;
+  const toggle = () => setShown(value => !value);
+  // the same shell and header row as the strand cards below it
   return <div className="overflow-hidden rounded-xl border border-slate-300 bg-white px-3 py-1 shadow-card">
-      <button type="button" className="flex min-h-11 w-full items-center gap-2 text-left text-sm font-semibold" aria-expanded={shown} onClick={() => setShown(value => !value)}>
-        {shown ? <ChevronDown size={14} aria-hidden /> : <ChevronRight size={14} aria-hidden />}
-        <span className="min-w-0 flex-1">Unsorted</span>
-        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-normal tabular-nums text-slate-700">{items.filter(task => !task.done).length}</span>
-      </button>
+      <div className="relative flex min-h-11 min-w-0 items-center gap-1">
+        <button type="button" className={`${iconButton} size-8`} aria-expanded={shown} aria-label={`${shown ? "Collapse" : "Expand"} Unsorted`} onClick={toggle}>
+          {shown ? <ChevronDown size={14} aria-hidden /> : <ChevronRight size={14} aria-hidden />}
+        </button>
+        <button type="button" className="min-w-0 flex-1 break-words py-1 text-left text-sm font-semibold hover:underline" onClick={toggle}>Unsorted</button>
+        {open > 0 && <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs tabular-nums text-slate-700" aria-label={`${open} open`}>{open}</span>}
+      </div>
       {shown && <>
         <p className="text-xs text-slate-600">Ask Claude to file these on the right cards.</p>
         <Checklist children={items} plan={plan} save={save} index={index} />
@@ -1354,7 +1359,7 @@ export default function ProjectPlanPanel({ open, setOpen, panelWidth, fullscreen
   return <div className="print:hidden">
     {open && popup && <div className="fixed inset-0 z-[2009] bg-slate-900/40" aria-hidden onClick={() => setOpen(false)} />}
     {open && <aside id="project-plan-panel" aria-label="Project dashboard"
-      className={`fixed z-[2010] flex flex-col ${popup ? "inset-x-2 bottom-2 top-14 overflow-hidden rounded-2xl border border-slate-300" : "inset-y-0 left-0 w-full"} ${panelWidth || fullscreen ? "" : "bg-slate-50 shadow-lift"}`}
+      className={`fixed z-[2010] flex flex-col ${popup ? "inset-2 overflow-hidden rounded-2xl border border-slate-300" : "inset-y-0 left-0 w-full"} ${panelWidth || fullscreen ? "" : "bg-slate-50 shadow-lift"}`}
       style={panelWidth ? { width: panelWidth, backgroundColor: PAGE_BG } : fullscreen ? { backgroundColor: PAGE_BG } : undefined}>
       <header className="border-b border-slate-200 bg-white px-3 sm:px-4">
         <div className="flex items-center gap-1 pt-1">

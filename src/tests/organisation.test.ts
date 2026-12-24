@@ -77,6 +77,7 @@ const STANDALONE_BY_DESIGN = [
   "Decision/GamePayoffs",
   "Decision/GamePlaySafe", "Decision/GameDominance", "Decision/GameMixed", "Decision/GameLp",
   "FurtherMechanics/DimensionalAnalysis",
+  "FurtherMechanics/DimensionalAnalysisExam",
   "FurtherMechanics/WorkDone",
   "FurtherMechanics/Energy",
   "FurtherMechanics/Power",

@@ -114,7 +114,18 @@ export const LIBRARY: Quantity[] = [
   Q("visc", "viscosity", "η", [1, -1, -1], "kg m⁻¹ s⁻¹", [["force", 1], ["dep", 1], ["area", -1], ["speed", -1]], { formula: "\\eta = \\frac{Fd}{Av}", say: "viscous force is viscosity times area times speed, over the distance; rearrange for viscosity" }),
   Q("G", "the gravitational constant", "G", [-1, 3, -2], "N m² kg⁻²", [["force", 1], ["dep", 2], ["mass", -2]], { formula: "G = \\frac{Fd^{2}}{m^{2}}", say: "gravitational force is G times the two masses over the distance squared; rearrange for G" }),
 ];
-export const QBY: Record<string, Quantity> = Object.fromEntries(LIBRARY.map((q) => [q.id, q]));
+/** constants of invented (simulated) models, known only by their units: they are not quantities a student recalls, so they are not in the library */
+export const SIM_CONSTANTS: Quantity[] = [
+  Q("c_damp", "the constant", "c", [1, 0, -1], "kg s⁻¹"),
+  Q("c_sheet", "the constant", "c", [1, -2, 0], "kg m⁻²"),
+  Q("c_line", "the constant", "c", [1, -1, 0], "kg m⁻¹"),
+  Q("c_pull", "the constant", "c", [1, 0, -2], "N m⁻¹"),
+  Q("c_spread", "the constant", "c", [0, 2, -1], "m² s⁻¹"),
+  Q("c_rise", "the constant", "c", [0, -1, 1], "s m⁻¹"),
+  Q("c_flow", "the constant", "c", [1, -1, -1], "kg m⁻¹ s⁻¹"),
+  Q("c_heft", "the constant", "c", [-1, 2, 0], "m² kg⁻¹"),
+];
+export const QBY: Record<string, Quantity> = Object.fromEntries([...LIBRARY, ...SIM_CONSTANTS].map((q) => [q.id, q]));
 export const qDim = (id: string): Dim3 => { const q = QBY[id]; return dimOf(q.dim[0], q.dim[1], q.dim[2]); };
 /** the quantity library read from its first-principles definition (a test compares it to `dim`) */
 export function defDim(id: string): Dim3 {

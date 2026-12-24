@@ -15,7 +15,7 @@ export async function GET(req: Request) {
   if (!entry.sections.some(([key]) => key === id)) return new Response(null, { status: 404, headers });
   const [markdown, record] = await Promise.all([
     readFile(`specs/knowledge/reruns/${topic}/${id}.md`, "utf8"),
-    readFile(`specs/knowledge/mechanics/${entry.handoff}/handoff.json`, "utf8"),
+    readFile(`specs/knowledge/${entry.handoff}/handoff.json`, "utf8"),
   ]);
   const { qualification, sources } = JSON.parse(record);
   const { title, status, sections } = entry;
