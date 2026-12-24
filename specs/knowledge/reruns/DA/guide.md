@@ -1,6 +1,6 @@
 # DA · Graphs: entry page (rerun)
 
-Status: **built from the textbooks and exam packs; self-checked only; no independent approval, no agent audit, no generator-readiness claim.** Nothing here designs a tool.
+Status: **first pass only, to be rebuilt under [the Decision runbook](../../decision/RUNBOOK.md); do not build from it. Known error: roadmap §4 says the Euler algebra questions are 4 to 7 marks and always end the same way; they run to 10 marks. built from the textbooks and exam packs; self-checked only; no independent approval, no agent audit, no generator-readiness claim.** Nothing here designs a tool.
 
 | File | Job |
 |---|---|
