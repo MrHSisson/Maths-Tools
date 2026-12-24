@@ -200,8 +200,8 @@ export function genDimsExpr(level: number, circle: boolean): DimQuestion {
 }
 
 // the relations the constant questions are drawn from: a formula in words (maths between $…$), the quantity on the left, the other factors, and the power of the constant
-interface ConstRel { text: string; lhs: string; lhsSym: string; others: Factor[]; kSym: string; kName: string; kexp: number; formula: string; num?: string; arg?: string }
-const CR = (text: string, lhs: string, lhsSym: string, others: Array<[string, string, number]>, kSym: string, kName: string, kexp = 1, num?: string, arg?: string): ConstRel => {
+export interface ConstRel { text: string; lhs: string; lhsSym: string; others: Factor[]; kSym: string; kName: string; kexp: number; formula: string; num?: string; arg?: string }
+export const CR = (text: string, lhs: string, lhsSym: string, others: Array<[string, string, number]>, kSym: string, kName: string, kexp = 1, num?: string, arg?: string): ConstRel => {
   // the formula is the first $…$ in the wording that has an equals sign
   const formula = (text.match(/\$([^$]*=[^$]*)\$/) ?? [])[1] ?? "";
   return { text, lhs, lhsSym, others: others.map(([sym, q, p]) => ({ sym, q, p: fr(p) })), kSym, kName, kexp, formula, num, arg };
@@ -320,14 +320,16 @@ function establish(ids: Array<string | null>, dims: Dim3[], mode: "given" | "uni
 }
 const termRows = (f: Formula): DimRow[] => termsOf(f).map((t) => ({ sym: termTex(t), name: "", dim: termDim(t), given: false, role: "term" }));
 
+/** "show that this formula is consistent", for any consistent formula */
+export function consistentShow(base: Formula): DimQuestion {
+  const dims = termsOf(base).map(termDim);
+  return { data: { kind: "consShow", rows: termRows(base), unknowns: [], answerPowers: [], eqs: [], ask: "find", formula: formulaTex(base), answerDim: dims[0], terms: termInfo(base), needs: quantitiesOf([base]), title: "Is the formula dimensionally consistent?" }, prompt: `${symLine(factorQuantities(base))} Show that the formula ${M(formulaTex(base))} is dimensionally consistent.`, answerText: `every term has dimensions ${M(dimTex(dims[0]))}` };
+}
 export function genConsistent(level: number, ask: "show" | "odd" | "missing" | "pick", numbers: boolean): DimQuestion {
   const plain = (f: Formula) => numbers || !termsOf(f).some((t) => t.num || t.f.some((x) => !fint(x.p)));
   const pool = FORMULAS.filter((f) => (level === 1 ? f.level === 1 : true) && plain(f));
   const base = pickOne(pool.length ? pool : FORMULAS.filter((f) => f.level === 1));
-  if (ask === "show") {
-    const dims = termsOf(base).map(termDim);
-    return { data: { kind: "consShow", rows: termRows(base), unknowns: [], answerPowers: [], eqs: [], ask: "find", formula: formulaTex(base), answerDim: dims[0], terms: termInfo(base), needs: quantitiesOf([base]), title: "Is the formula dimensionally consistent?" }, prompt: `${symLine(factorQuantities(base))} Show that the formula ${M(formulaTex(base))} is dimensionally consistent.`, answerText: `every term has dimensions ${M(dimTex(dims[0]))}` };
-  }
+  if (ask === "show") return consistentShow(base);
   if (ask === "odd") {
     // "one term differs from the others" needs at least three terms to mean anything
     const three = FORMULAS.filter((f) => termsOf(f).length >= 3 && plain(f));

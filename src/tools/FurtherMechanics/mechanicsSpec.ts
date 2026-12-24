@@ -4,6 +4,9 @@
 
 import type { SpecChapter, SpecResource } from "../../shared/components/SpecLanding";
 
+import { EXAM_CATEGORIES } from "../../shared/decision/dimExamBank";
+import type { ExamPlan } from "../../shared/components/ExamPlanTab";
+
 const P = "https://pmt.physicsandmathstutor.com/download/Maths/A-level/";
 const enc = (path: string) => P + path.split("/").map(encodeURIComponent).join("/");
 const aqaFm = (name: string): SpecResource => ({ label: name, from: "AQA Further", url: enc(`Further/Mechanics/AQA/Cheat-Sheets/${name}.pdf`) });
@@ -190,13 +193,16 @@ export const MECHANICS_EXAM: Record<string, { text: string; ref: MechSubRef }> =
   MA: { text: "A short multi-part question in the style of the paper: state or show dimensions, check a formula, or find the powers in a model.", ref: da("exAny", "Exam-style questions", "exam") },
 };
 
-/** the planned Exam Questions tab, by category and exact type (a mock-up, Developing-tools mode only). The types are the exam chains of
- *  specs/knowledge/reruns/MA/chains.md; chains 7 to 13 are one question, predict a formula, with a different opening part. */
-export const MECHANICS_EXAM_PLAN: Record<string, { name: string; text: string; types: string[] }[]> = {
-  MA: [
-    { name: "Circle your answer", text: "One mark, one choice from four.", types: ["A dimension", "The consistent formula"] },
-    { name: "Consistency", text: "Argue that a formula works dimensionally.", types: ["Show it is consistent"] },
-    { name: "Dimensions from a formula", text: "Find or show dimensions using a given formula.", types: ["A constant", "A constant and what it is", "A quantity"] },
-    { name: "Predict a formula", text: "Find the powers in a model, often after an opening part.", types: ["Powers only", "Show a dimension first", "Dimensionless constant", "Explain [k] = 1", "State force first", "Recall a constant first", "Reject a model"] },
-  ],
+/** the Exam Questions tab in Developing-tools mode: the categories and types of the exam bank, which DimensionalAnalysisExam opens */
+const CATEGORY_TEXT: Record<string, string> = {
+  catCircle: "One mark, one choice from four.",
+  catConsistent: "Argue that a formula works dimensionally.",
+  catDims: "Find or show dimensions using a given formula.",
+  catPredict: "Find the powers in a model, often after an opening part.",
+};
+export const MECHANICS_EXAM_PLAN: Record<string, ExamPlan> = {
+  MA: {
+    path: "/dimensional-analysis-exam",
+    categories: EXAM_CATEGORIES.map((c) => ({ key: c.key, name: c.label, text: CATEGORY_TEXT[c.key], types: c.types.map(([key, name]) => ({ key, name })) })),
+  },
 };

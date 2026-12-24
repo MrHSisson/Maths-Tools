@@ -5860,6 +5860,14 @@
     }
    ]
   },
+  "dimensional-analysis-exam": {
+   "changes": [
+    {
+     "date": "2026-12-24",
+     "title": "Dashboard fixes, exam tab mock-up"
+    }
+   ]
+  },
   "work-done": {
    "subTools": [
     {

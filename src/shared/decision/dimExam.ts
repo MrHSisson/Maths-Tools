@@ -21,13 +21,13 @@ const the = (name: string): string => `${/^the /.test(name) ? "" : "the "}${name
 /** a situation factor's symbol: the library's, or the one the situation names */
 const facSym = (f: Situation["factors"][number]): string => f[3] ?? QBY[f[0]].sym;
 
-function part(label: string, prompt: string, scheme: ExamMark[], model: string[], data?: DimProblemData, practise?: ExamPart["practise"], partId?: string, explain?: string[]): ExamPart {
+export function part(label: string, prompt: string, scheme: ExamMark[], model: string[], data?: DimProblemData, practise?: ExamPart["practise"], partId?: string, explain?: string[]): ExamPart {
   const working = data ? solveDim(asProblem(data, prompt)) : undefined;
   return { label, prompt, marks: scheme.length, scheme, model, working, stepView: working ? finalStep(working) : undefined, practise, partId, explain };
 }
 
 /** the exam question as the shell expects it: the intro, the parts, and one picture (the grid of the question's main model) */
-function build(chain: string, intro: string, parts: ExamPart[], main: DimProblemData, level: number): DecisionProblem {
+export function build(chain: string, intro: string, parts: ExamPart[], main: DimProblemData, level: number): DecisionProblem {
   const totalMarks = parts.reduce((a, x) => a + x.marks, 0);
   return {
     kind: "dimExam", level, prompt: intro, answer: { text: "" }, matrixMode: "off", templateId: chain,
@@ -37,7 +37,7 @@ function build(chain: string, intro: string, parts: ExamPart[], main: DimProblem
 }
 
 /** the formal chain for a dimension question, one line of TeX each, as the model answer */
-const chainModel = (d: DimProblemData): string[] => modelChains(d).map(M);
+export const chainModel = (d: DimProblemData): string[] => modelChains(d).map(M);
 
 const stateDims = (qid: string, partLabel: string) => {
   const q = genDimsNameFor(qid, false, false);
@@ -46,13 +46,13 @@ const stateDims = (qid: string, partLabel: string) => {
 };
 
 const modelIntro = (d: DimProblemData): string => `${d.context} It is suggested that ${M(d.formula!)}, where ${M("k")} is a dimensionless constant and ${andTex(d.unknowns)} are constants.`;
-const powersScheme = (q: DimQuestion): ExamMark[] => [
+export const powersScheme = (q: DimQuestion): ExamMark[] => [
   m("M1", "Forms equations by comparing the powers of M, L and T on both sides"),
   m("M1", "Obtains the value of at least one power from the equations"),
   m("A1", `Obtains all the correct powers: ${q.answerText}`),
 ];
 /** the model answer for a find-the-powers part: the equations, then the powers */
-const powersModel = (q: DimQuestion): string[] => [
+export const powersModel = (q: DimQuestion): string[] => [
   ...q.data.eqs.map((e) => M(`${e.col === 0 ? "M" : e.col === 1 ? "L" : "T"}: ${eqLine(e, q.data.unknowns)}`)),
   q.answerText,
 ];
