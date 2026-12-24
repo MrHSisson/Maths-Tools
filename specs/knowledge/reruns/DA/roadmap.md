@@ -1,6 +1,6 @@
 # DA Graphs: the combined textbook
 
-Status: built and audited by agents; final fixes being checked; not independently approved.
+Status: built and audited by agents, last check found no blocker; not independently approved.
 
 This is the readable account of the topic, put together from the specification, four textbook extracts and two exam packs. Lookup tables, counts and defects are in [catalogues.md](catalogues.md). Source codes (`C1`, `H1`, `O12`, `O28`, `C-n`, `L-n`) are explained there. **(J)** marks a judgement or grouping made here.
 

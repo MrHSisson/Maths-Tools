@@ -1,6 +1,6 @@
 # DA textbook cases
 
-Status: audited by agents (two rounds), corrections applied; the round 2 fixes are being checked; not independently approved.
+Status: built and audited by agents, last check found no blocker; not independently approved.
 
 Sources: C1 (Cambridge ch.1, 27 pages), H1 (Hodder ch.1, 21 pages), O12 (Oxford ch.12, printed pp.345-359), O28 (Oxford ch.28, printed pp.855-863). Every page of the four extracts was viewed as an image. C1 page numbers are PDF pages; the others are printed pages. No extract prints answers to its exercises: for exercise rows the last column is this pass's own result, and for worked examples it records the check of the printed solution. Defect codes are listed in books-notes.md. Textbook questions carry no marks.
 

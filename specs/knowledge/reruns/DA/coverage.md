@@ -1,6 +1,6 @@
 # DA Graphs: coverage
 
-Status: built and audited by agents; final fixes being checked; not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+Status: built and audited by agents, last check found no blocker; not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
 
 ## Specification
 
@@ -84,4 +84,4 @@ The final fixer viewed the pages each finding rests on, not every page: O28 859-
 - No textbook extract prints exercise answers, so the textbook results in cases.md have no publisher check. The round 1 textbook audit re-solved them.
 - Textbook coverage is one chapter or section per book; review or mixed exercises elsewhere in those books were not supplied.
 - The earlier first pass and the older topic records were not used to build or correct these records. After the round 1 corrections, the fixer opened only `decision/DA-graphs/handoff.json` (topic scope and source link, no findings or draft text), because the Knowledge Base reader takes the qualification and private source link from it.
-- **The final fixes are still to be checked, and no person has approved the folder.**
+- **The final fixes were checked in rounds 4 and 5 (no blocker left), and no person has approved the folder.**

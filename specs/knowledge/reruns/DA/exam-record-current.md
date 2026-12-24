@@ -1,6 +1,6 @@
 # DA Graphs: current exam record and specification
 
-Status: audited by agents (two rounds), corrections applied; the round 2 fixes are being checked; not independently approved.
+Status: built and audited by agents, last check found no blocker; not independently approved.
 
 Sources: `spec.pdf` (A level 7367, version 1.1, 19 October 2017, printed pages 27-28), `AS.pdf` (AS 7366, version 1.2, 11 January 2018, printed page 21), `C.pdf` (questions, 19 pages), `Cm.pdf` (schemes and reports, 24 pages). Page numbers below are PDF page numbers: `Q p` = `C.pdf`, `S p` = `Cm.pdf` scheme, `R p` = `Cm.pdf` report.
 

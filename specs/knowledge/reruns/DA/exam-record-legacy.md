@@ -1,6 +1,6 @@
 # DA graphs: legacy exam record
 
-Status: audited by agents (two rounds), corrections applied; the round 2 fixes are being checked; not independently approved.
+Status: built and audited by agents, last check found no blocker; not independently approved.
 
 ## Sources, coverage and counts
 

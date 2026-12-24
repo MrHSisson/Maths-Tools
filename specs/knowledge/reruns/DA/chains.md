@@ -1,6 +1,6 @@
 # DA Graphs: exam chains
 
-Status: built and audited by agents; final fixes being checked; not independently approved. Written by one agent from the question and scheme pages and checked once, mark by mark, by another.
+Status: built and audited by agents, last check found no blocker; not independently approved. Written by one agent from the question and scheme pages and checked once, mark by mark, by another.
 
 A chain is a set of asks that a real exam question put in a set order. Use these to build new exam-style questions.
 

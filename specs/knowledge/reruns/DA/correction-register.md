@@ -1,6 +1,6 @@
 # DA Graphs: correction register
 
-Status: built and audited by agents; final fixes being checked; not independently approved.
+Status: built and audited by agents, last check found no blocker; not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), and the two exam records). This register is for faults found **in this folder**.
 
