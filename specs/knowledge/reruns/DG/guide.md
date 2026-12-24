@@ -1,6 +1,6 @@
 # DG Binary operations: entry page
 
-Status: **audited twice by agents, no blocker found; the round 2 fixes have not been rechecked. Not independently approved.** Exam chains and question styles are not yet written. Nothing here designs a tool or claims that one can be built from it.
+Status: **audited twice by agents, no blocker found; the round 2 fixes have not been rechecked. Not independently approved.** Exam chains and question styles were written afterwards by one agent and have not been checked by another. Nothing here designs a tool or claims that one can be built from it.
 
 AQA Further Maths, Decision, section DG. AS covers DG1 to DG6 (operations, commutativity, associativity, Cayley tables, identity, inverses). A level adds DG7 to DG12 (groups, subgroups, Lagrange, generators, isomorphism of finite groups).
 
@@ -10,7 +10,8 @@ AQA Further Maths, Decision, section DG. AS covers DG1 to DG6 (operations, commu
 |---|---|
 | [roadmap.md](roadmap.md) | The readable layer: scope, the ideas in the order students meet them, choosing a method, how it is examined, how students go wrong |
 | [catalogues.md](catalogues.md) | The lookup layer: where each book starts, scope, vocabulary, facts with where printed, textbook question styles, exam chains over all 26 entries, representations, errors, printed defects |
-| `chains.md` | Exam chains: parts, order and guide marks of real questions. Not yet written |
+| [chains.md](chains.md) | Exam chains: 26 chains with the parts, order and guide marks of real questions; points to settle. Not yet checked by a second agent |
+| [styles.md](styles.md) | Question styles: which chains and single parts look alike. Not yet checked by a second agent |
 | [cases.md](cases.md) | 258 textbook rows from worked examples, exercises and prompts |
 | [books-notes.md](books-notes.md) | Book by book: sequence, definitions, where books differ, warnings, defects |
 | [exam-record-current.md](exam-record-current.md) | 26 current entries, 135 marks, and the specification clauses |
@@ -23,7 +24,7 @@ AQA Further Maths, Decision, section DG. AS covers DG1 to DG6 (operations, commu
 |---|---|
 | What is AS and what is A level? | roadmap section 1; catalogues section 2 |
 | Where does each textbook start, and in what order? | catalogues section 1 |
-| What parts and marks did a real question have? | catalogues section 6.2; exam-record-current.md |
+| What parts and marks did a real question have? | chains.md; exam-record-current.md for the full solutions |
 | What chain families are there, and how many entries? | catalogues section 6 |
 | What facts and definitions are used, with variants, and where printed? | catalogues section 4 |
 | What is the key vocabulary and notation? | catalogues section 3 |

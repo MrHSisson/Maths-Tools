@@ -60,4 +60,4 @@ No extract prints answers to its exercises, so exercise results in `cases.md` ar
 - Demand tags, clause codes, levels and family groupings are judgements. The audit checked family membership, the chain table and demand tags; textbook rows' clause codes were not separately judged.
 - Whether an exam formula sheet supplies any DG result: no such sheet is among the sources.
 - Exam packs other than this one, including any legacy papers: not available.
-- `chains.md` and `styles.md` are not in this folder yet, so no exam chain has been written or checked here.
+- [chains.md](chains.md) and [styles.md](styles.md) were written after the audits by one agent, who viewed all 17 question pages and `Cm.pdf` p2-28 as images. Part marks and totals were compared by script with the question pages and the exam record (26 entries, 70 parts, 135 marks). No second agent has checked them yet.

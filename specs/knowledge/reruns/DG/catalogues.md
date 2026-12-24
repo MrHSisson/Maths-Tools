@@ -2,7 +2,7 @@
 
 Status: audited twice by agents, no blocker found; the round 2 fixes have not been rechecked. Not independently approved.
 
-The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark chains are to be in `chains.md` (written separately; not yet in this folder).
+The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark chains are in [chains.md](chains.md), and similar parts are grouped in [styles.md](styles.md) (neither yet checked by a second agent).
 
 **Reading the citations.** `C7` = Cambridge chapter 7 and `C8` = Cambridge chapter 8 (PDF page numbers). `H7` = Hodder chapter 7, `O15` = Oxford chapter 15, `O31` = Oxford chapter 31 (printed page numbers). `C-n` = entry in [exam-record-current.md](exam-record-current.md). Textbook rows such as `H7 Ex7.5 Q1` are in [cases.md](cases.md), where mixed practice is written `MP` and a chapter's opening recap "Before you start". Defect codes such as `O31-D2` are in [books-notes.md](books-notes.md). **(J)** marks a judgement, grouping or reasoning made here.
 

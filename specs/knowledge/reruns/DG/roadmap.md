@@ -225,7 +225,7 @@ The exam pack prints no general guidance on this. Where the operation is built f
 
 ## 4. How it is examined
 
-The current pack has 26 entries worth 135 marks, all about DG. It prints no series, year or paper level. Judged from what each part asks, 15 entries (61 marks) need only AS content and 11 (74 marks) need A level content (J). Real parts, order and marks are to be in `chains.md` (written separately; not yet in this folder).
+The current pack has 26 entries worth 135 marks, all about DG. It prints no series, year or paper level. Judged from what each part asks, 15 entries (61 marks) need only AS content and 11 (74 marks) need A level content (J). Real parts, order and marks are in [chains.md](chains.md) (not yet checked by a second agent).
 
 - **Short questions**: eight entries have one part. Seven of them are one-mark choose-the-answer questions: C-1, C-3, C-7, C-18, C-22, C-23, C-25. The eighth is the two-mark disproof C-24.
 - **Longer questions** run as chains on one set and operation. Common shapes, with every entry of that shape:
