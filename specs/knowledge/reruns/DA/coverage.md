@@ -1,6 +1,6 @@
 # DA Graphs: coverage
 
-Status: audited by agents (two rounds), corrections applied; the round 2 fixes are being checked; not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+Status: built and audited by agents; final fixes being checked; not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
 
 ## Specification
 
@@ -67,13 +67,21 @@ The textbook auditor traced the C1 WE1.18 cube cycle by eye and found a Hamilton
 
 ## Fixing round 2
 
-The fixer rendered `C.pdf`, `Cm.pdf`, `L1.pdf`, `L1m.pdf`, C1, H1, O12 and O28 and viewed the pages each finding rests on, not every page again. New statements about added and removed edges, spanning-tree bounds, the Hamiltonian-cycle redraw and the vertex-by-vertex K₃,₃ method were tested by script. Handling is in [correction-register.md](correction-register.md). The round 2 fixes and the added method have not been audited.
+The fixer rendered `C.pdf`, `Cm.pdf`, `L1.pdf`, `L1m.pdf`, C1, H1, O12 and O28 and viewed the pages each finding rests on, not every page again. New statements about added and removed edges, spanning-tree bounds, the Hamiltonian-cycle redraw and the vertex-by-vertex K₃,₃ method were tested by script. Handling is in [correction-register.md](correction-register.md).
+
+## After round 2 (agents, fresh context)
+
+| Part | Pages viewed | Report |
+|---|---|---|
+| Methods, add/remove-edge claims, the owner's method | O28 859-862; H1 7-9, 13, 17-20; C1 16-19, 21; O12 357-358; L1 9-12, 26, 33; L1m 35, 36, 45; no current-pack pages | [agent-audit/round3-focused.md](agent-audit/round3-focused.md): 1 blocker, 5 discrepancies |
+| chains.md and styles.md | `C.pdf` 1-19, `Cm.pdf` 1-24, `L1.pdf` 1-37, `L1m.pdf` 1-59; no textbooks | [agent-audit/round-chains.md](agent-audit/round-chains.md): 1 blocker, 6 discrepancies |
+
+The final fixer viewed the pages each finding rests on, not every page: O28 859-862, H1 19, C1 25-26, `C.pdf` 1-5, 7-10 and 12-18, `Cm.pdf` 19, 22 and 24, `L1.pdf` 9, 10, 15, 16, 18, 20-22, 25, 27, 29, 32, 34 and 35, `L1m.pdf` 12, 15, 21 and 50. The final fixes have not been audited.
 
 ## Not read, not available, not done
 
 - No supplied page is unread.
 - No textbook extract prints exercise answers, so the textbook results in cases.md have no publisher check. The round 1 textbook audit re-solved them.
 - Textbook coverage is one chapter or section per book; review or mixed exercises elsewhere in those books were not supplied.
-- chains.md (mark-by-mark chains) has not been written.
 - The earlier first pass and the older topic records were not used to build or correct these records. After the round 1 corrections, the fixer opened only `decision/DA-graphs/handoff.json` (topic scope and source link, no findings or draft text), because the Knowledge Base reader takes the qualification and private source link from it.
-- **The round 2 fixes are still to be checked, and no person has approved the folder.**
+- **The final fixes are still to be checked, and no person has approved the folder.**

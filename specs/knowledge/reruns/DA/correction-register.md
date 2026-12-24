@@ -1,6 +1,6 @@
 # DA Graphs: correction register
 
-Status: audited by agents (two rounds), corrections applied; the round 2 fixes are being checked; not independently approved.
+Status: built and audited by agents; final fixes being checked; not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), and the two exam records). This register is for faults found **in this folder**.
 
@@ -129,3 +129,25 @@ Three fresh-context agents: [current](agent-audit/round2-current.md) (0 blockers
 | Ruling out K₃,₃ vertex by vertex, with its limits | roadmap 2.10; pointer at catalogues F-25 | The owner's method (J), not from a book. The limits were checked by script: K₃,₃ with one edge subdivided, and the same graph with a pendant edge |
 
 This addition has not been audited.
+
+## Round 3 focused check and chain check
+
+[agent-audit/round3-focused.md](agent-audit/round3-focused.md) (1 blocker, 5 discrepancies) and [agent-audit/round-chains.md](agent-audit/round-chains.md) (1 blocker, 6 discrepancies). Each finding was checked against its source page before it was applied. No finding was rejected.
+
+| ID | Finding | Handling |
+|---|---|---|
+| R3 B1 | "Counting faces" stated as unable to rule out planarity; the edge bound left out (O28 pp.859-862) | Applied: roadmap 2.10, section 3 and 3.1; chains 23; styles "Planar or not". The exam record for C-13 already said the bound is not broken |
+| R3 D1 | H1 E1.11 used as evidence about subdivisions; its K₃,₃ is direct | Applied: roadmap 2.10; catalogues F-25 and section 5; books-notes H1-D10 |
+| R3 D2 | Six-vertex test must check K₅ too, after deleting loops and repeated edges; step 5 of the owner's method incomplete | Applied: roadmap 2.10, section 3 and 3.1. Re-run by script on all simple six-vertex graphs with no degree-2 vertex |
+| R3 D3 | Degree lists that pass both checks can still fail (C1 MP5) | Applied: roadmap section 3 |
+| R3 D4 | Writing a trail, and the edge count of a tree, missing from 3.1 | Applied: roadmap 3.1 |
+| R3 D5 | "Degree-2 vertices" means degree 2 in the subgraph | Applied: roadmap 2.10 |
+| Chains B1 | Chain 27 (c)(i) left out that the inequalities of (a)(i), including y ≥ x, apply to G | Applied: chains 27 (c)(i) row and requirement |
+| Chains D1 to D3 | L-56(a) algorithm, L-12(b) alternative, L-14(c) order | Applied: chains.md legacy styles |
+| Chains D4 | L-19(a) missing from chain 1 | Applied: chains.md chain 1 |
+| Chains D5, D6 | C-13(b) listed as a claim; parts missing from lists | Applied: styles.md |
+| Chains, outside note | Four files still said chains.md was not written | Applied: roadmap, catalogues, guide, coverage |
+
+**Family checked for chains B1 (a given carried from an earlier part or the stem).** Every multi-part current chain against its question page, and the legacy rows against their questions. Also added: chain 27 (c)(ii) (eight edges and v + w = 4 still apply), and the missing stem conditions in the legacy rows for L-13, L-19, L-22, L-25, L-28, L-30, L-32, L-37, L-40, L-43, L-48 and L-54. The legacy rows are summaries of other styles, not full questions: the exact lists of lengths are in the exam record.
+
+These fixes have not been audited.

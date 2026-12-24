@@ -1,6 +1,6 @@
 # DA Graphs: question styles
 
-Status: written by one agent alongside [chains.md](chains.md); not independently approved.
+Status: built and audited by agents; final fixes being checked; not independently approved. Written by one agent alongside [chains.md](chains.md).
 
 This is a loose layer on top of the chains, for finding related questions. It is a judgement, not a rule, and it changes nothing in the chains. The first table groups whole chains that look alike. The sections after it gather single parts that keep coming back in different chains, with each part's own marks in square brackets. Marks differ from question to question, so take them from the chain you are building from.
 
@@ -28,7 +28,7 @@ This is a loose layer on top of the chains, for finding related questions. It is
 | Where | Parts |
 |---|---|
 | Current | C-1(b)(i) [1], C-7 [1], C-13(a)(ii) [2], C-18(b) [2], C-20 [1], C-24(b) [2] |
-| Legacy | L-28(a) [4], L-31(a)(ii) [1], L-33(b)(i) [1], L-42(b) [2], L-46(a) [1], L-48(b) [1], L-49(b) [2], L-52(c) [3], L-53(b) [3] |
+| Legacy | L-8(b)(ii) [1], L-21(b)(i) [1], L-23(b)(iii) [1], L-28(a) [4], L-31(a)(ii) [1], L-33(b)(i) [1], L-39(a) [2], L-42(b) [2], L-43(ii) [2], L-46(a) [1], L-48(b) [1], L-49(b) [2], L-52(c) [3], L-53(b) [3] |
 
 ### Write a trail or a cycle
 
@@ -40,17 +40,17 @@ This is a loose layer on top of the chains, for finding related questions. It is
 |---|---|
 | Current | C-1(b)(ii) [1] |
 | Legacy, trail | L-33(b)(iii) [1], L-38(c)(i) [3], L-46(b) [3], L-53(b) [3] |
-| Legacy, Hamiltonian cycle | L-41(b)(i) [2], L-42(a) [2], L-44 [3], L-49(c) [2], L-53(c) [2] |
+| Legacy, Hamiltonian cycle | L-14(a) [2], L-41(b)(i) [2], L-42(a) [2], L-44 [3], L-49(c) [2], L-51(b) [2], L-53(c) [2], L-59(a) [3] |
 
 ### Comment on someone's claim
 
 **Shared:** Give the reason and then say whether the claim is right.
 
-**Differences:** The claim can be right or wrong, and C-13(b) cannot be decided.
+**Differences:** The claim can be right or wrong.
 
 | Where | Parts |
 |---|---|
-| Current | C-1(b)(i) [1], C-4(b)(ii) [2], C-4(c)(ii) [2], C-13(a)(ii) [2], C-13(b) [2], C-24(b) [2] |
+| Current | C-1(b)(i) [1], C-4(b)(ii) [2], C-4(c)(ii) [2], C-13(a)(ii) [2], C-24(b) [2] |
 
 ### Find the number of faces from known counts
 
@@ -118,7 +118,7 @@ This is a loose layer on top of the chains, for finding related questions. It is
 
 ### Planar or not
 
-**Shared:** Redraw without crossings to show planar. Find K₅ or K₃,₃ to show not planar.
+**Shared:** Redraw without crossings to show planar. Find K₅, K₃,₃ or a subdivision of one to show not planar. A broken edge bound also proves it (roadmap 2.10), but no scheme here lists it.
 
 **Differences:** Recognise it, redraw, or give a proof that refers to Kuratowski's theorem.
 
@@ -132,16 +132,16 @@ This is a loose layer on top of the chains, for finding related questions. It is
 | Where | Parts |
 |---|---|
 | Current | C-13(b) [2] |
-| Legacy | L-39(d) [2], L-45(b) [3], L-50(a) [3], L-57(b) [2] |
+| Legacy | L-39(d) [2], L-45(b) [3], L-50(a) [3], L-50(b) [2], L-57(b) [2] |
 
 ### Show Hamiltonian, or not
 
-**Differences:** The current question proves it from a stated theorem. The legacy questions show that no such cycle exists.
+**Differences:** The current question proves it from a stated theorem. The legacy questions show that no such cycle exists, or ask which graphs or values of n have one.
 
 | Where | Parts |
 |---|---|
 | Current | C-27(c) [3] |
-| Legacy | L-42(c)(ii) [2], L-43(iii) [2], L-48(d) [2] |
+| Legacy | L-39(b) [2], L-41(b)(ii) [2], L-42(c)(ii) [2], L-43(iii) [2], L-48(d) [2] |
 
 ### Change the network and look again (networks, DB)
 

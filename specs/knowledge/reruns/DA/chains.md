@@ -1,6 +1,6 @@
 # DA Graphs: exam chains
 
-Status: written by one agent from the question and scheme pages; the separate mark-by-mark check is still to come; not independently approved.
+Status: built and audited by agents; final fixes being checked; not independently approved. Written by one agent from the question and scheme pages and checked once, mark by mark, by another.
 
 A chain is a set of asks that a real exam question put in a set order. Use these to build new exam-style questions.
 
@@ -62,7 +62,7 @@ A chain is a set of asks that a real exam question put in a set order. Use these
 
 **Other current forms.** None.
 
-**Legacy variations.** None as a whole question. Longer legacy questions ask for the number of edges in a minimum spanning tree as one part, for example L-17(a) and L-36(a).
+**Legacy variations.** None as a whole question. L-19(a) is the closest: for a connected graph with m vertices and n edges, give the minimum spanning tree size [1], then an inequality between m and n [2]. Longer legacy questions ask for the number of edges in a minimum spanning tree as one part, for example L-17(a) and L-36(a).
 
 ## 2. Sum of the degrees
 
@@ -437,7 +437,7 @@ A chain is a set of asks that a real exam question put in a set order. Use these
 **This chain's own requirements**
 - C-13(a)(ii): the report says fewer than 10% also said that G is connected.
 - C-13(b): the degrees of H match those of G, so the honest answer is "maybe".
-- C-13(c): the report says the commonest way to score nothing was to count faces and compare with the formula.
+- C-13(c): the report says the commonest way to score nothing was to count faces and compare with the formula. An edge-bound argument (E ≤ 3V − 6) is a different thing, but G, with 14 edges on 8 vertices, does not break the bound (J).
 - C-13(c): the scheme does not ask for the two sets of vertices of K₃,₃ to be named.
 
 **Other current forms.** None.
@@ -512,13 +512,14 @@ A chain is a set of asks that a real exam question put in a set order. Use these
 | (b)(ii) | Explain why x ≤ 6 and y ≤ 6 | 1 | B1: G is simple, so a vertex is joined at most once to each of the other six | C-28(b)(ii) |
 | (b)(iii) | Explain why x + y ≤ 11 | 2 | E1: x and y cannot both be 6. R1: a complete argument to x + y ≤ 11 | C-28(b)(iii) |
 | (b)(iv) | State one more constraint on x and y in this context | 1 | B1: both must be integers | C-28(b)(iv) |
-| (c)(i) | G has eight edges and v + w = 4. Find all the feasible values of x and y | 3 | M1: uses degree sum 2 × 8 to get x + y. M1: sees there is more than one solution and gives two correct pairs. A1: all three pairs, (1, 5), (2, 4), (3, 3), and no others | C-28(c)(i) |
-| (c)(ii) | G is also semi-Eulerian. Draw G on seven given dots | 2 | M1: a connected graph with exactly 8 edges, or lists the degrees 1, 2, 2, 2, 2, 3, 4. A1: a correct graph with those degrees | C-28(c)(ii) |
+| (c)(i) | G has eight edges. The inequalities from (a)(i), including y ≥ x, are said to apply to G. Given v + w = 4, find all the feasible values of x and y | 3 | M1: uses degree sum 2 × 8 to get x + y. M1: sees there is more than one solution and gives two correct pairs. A1: all three pairs, (1, 5), (2, 4), (3, 3), and no others | C-28(c)(i) |
+| (c)(ii) | G is also semi-Eulerian (the eight edges and v + w = 4 from (c) still apply). Draw G on seven given dots | 2 | M1: a connected graph with exactly 8 edges, or lists the degrees 1, 2, 2, 2, 2, 3, 4. A1: a correct graph with those degrees | C-28(c)(ii) |
 
 **This chain's own requirements**
 - C-28(a)(ii): the best point does not have integer coordinates, and here that is allowed. Part (b)(iv) then adds the integer condition.
 - C-28(b)(i): the word "connected" must appear. C-28(b)(ii): the word "simple" must appear.
 - C-28(b)(iii): if both were 6, no vertex could have degree 1. The report says only 6% got both marks.
+- C-28(c)(i): y ≥ x is what cuts the answers to three pairs. Without it, (4, 2) and (5, 1) would also fit. The report says some answers included pairs that broke an inequality.
 - C-28(c)(i): pairs written as coordinates are condoned.
 - C-28(c)(ii): several different graphs are correct, so mark by counting degrees.
 
@@ -601,17 +602,17 @@ L-34 and L-30(b)(ii) count a cycle and its reverse as two. L-59 tells students n
 **Complete graphs and counts of edges**
 - **L-8**: (a) [1] draw K₄. (b) [2] edges of K₈, and why it is not Eulerian: the word "odd" must appear. (c) [4] for Kₙ: edges, spanning tree edges, when it is Eulerian, and when a Hamiltonian and an Eulerian cycle have the same number of edges (n = 3).
 - **L-11**: (a)(i) [1] edges of K₅. (a)(ii) [1] spanning tree edges. (a)(iii) [1] Hamiltonian cycle edges. (b) [2] sketch a simple Eulerian graph with six vertices and nine edges: M1 simple with 6 vertices, A1 Eulerian with 9 edges.
-- **L-19**: (a)(i) [1] spanning tree edges for m vertices. (a)(ii) [2] an inequality between m vertices and n edges: B2 for n ≥ m − 1, B1 for n > m − 1 or n ≥ m. (b) [1] Hamiltonian cycle edges. (c) [2] draw an Eulerian graph with 6 vertices and 12 edges: M1 six vertices and Eulerian, A1 all correct.
+- **L-19**: a connected graph with m vertices and n edges. (a)(i) [1] spanning tree edges for m vertices. (a)(ii) [2] an inequality between m vertices and n edges: B2 for n ≥ m − 1, B1 for n > m − 1 or n ≥ m. (b) [1] Hamiltonian cycle edges. (c) [2] draw an Eulerian graph with 6 vertices and 12 edges: M1 six vertices and Eulerian, A1 all correct.
 - **L-21**: (a)(i) [1], (a)(ii) [1], (a)(iii) [1] the same three counts for K₇. (b)(i) [1] why it is Eulerian. (b)(ii) [1] when Kₙ is. (c) [2] draw a connected Eulerian graph with 6 vertices and 10 edges: M1 six vertices, A1.
 - **L-23**: (a) [2] draw K₄. (b)(i) [1] edges of K₆. (b)(ii) [1] spanning tree edges. (b)(iii) [1] why it is not Eulerian. (c)(i) [1], (c)(ii) [1], (c)(iii) [1] edges, spanning tree edges and the Eulerian condition for Kₙ.
-- **L-25**: five vertices. (a)(i) [1] spanning tree arcs. (a)(ii) [1] least equal degree if Eulerian. (a)(iii) [1] Hamiltonian cycle edges. (b) [1] draw a graph with all these properties.
+- **L-25**: five vertices. (a)(i) [1] spanning tree arcs if connected. (a)(ii) [1] least equal degree if Eulerian with all degrees equal. (a)(iii) [1] cycle edges if it has a Hamiltonian cycle. (b) [1] draw a graph with all these properties.
 
 **Unknown degrees**
-- **L-12**: simple connected graph, six vertices. (a) [2] greatest and least degree: B1 B1. (b) [2] degrees in terms of x; find x with a reason: M1 one correct inequality or a check of the values 1 to 5, A1 a full argument to x = 4. The scheme prints one inequality sign the wrong way round.
-- **L-37**: (a) [2] draw a simple connected graph with nine vertices, all of degree 2. (b)(i) [2] possible values of an equal degree d. (b)(ii) [3] number of edges for each: M1 for 9d/2, A2 with 1 off for each error.
-- **L-40**: (a)(i) [2] degrees in terms of d; show d is odd: B1 the sum 5d + 7, B1 it must be even. (a)(ii) [3] deduce d = 1 and draw: B1, then M1 A1 for the graph. (b)(i) [1] why degrees on 10 vertices run from 0 to 9. (b)(ii) [2] why they cannot all be different: M1 they would be 0 to 9, A1 a vertex joined to none and one joined to all cannot both exist.
-- **L-43**: six degrees in terms of d. (i) [1] why d is 0 or 1. (ii) [2] which value is semi-Eulerian: B1 d = 1, B1 the reason. (iii) [2] show it is never Hamiltonian: B1 for each case.
-- **L-54**: one vertex of degree m, five of degree 2m. (a) [2] show m is even, then m = 2: B1 B1. (b) [3] draw one: M1, A1 for the degree of A, A1 the rest. (c) [2] how many such graphs: M1 A1 for 10, counting labelled graphs.
+- **L-12**: simple connected graph, six vertices. (a) [2] greatest and least degree: B1 B1. (b) [2] degrees in terms of x; find x with a reason: M1 one correct inequality or a check of the values 1 to 5, A1 a full argument to x = 4. Alternative printed in the scheme: M1 the degree sum 11x − 24 is even, so x is even, and x > 2; A1 x ≤ 5, hence x = 4. The scheme prints one inequality sign the wrong way round.
+- **L-37**: (a) [2] draw a simple connected graph with nine vertices, all of degree 2. (b)(i) [2] a simple connected graph, nine vertices, all of degree d: possible values of d. (b)(ii) [3] number of edges for each: M1 for 9d/2, A2 with 1 off for each error.
+- **L-40**: (a)(i) [2] a simple graph on five vertices with degrees d, d + 1, d + 1, d + 2, d + 3; show d is odd: B1 the sum 5d + 7, B1 it must be even. (a)(ii) [3] deduce d = 1 and draw: B1, then M1 A1 for the graph. (b)(i) [1] why degrees in a simple graph on 10 vertices run from 0 to 9. (b)(ii) [2] why they cannot all be different: M1 they would be 0 to 9, A1 a vertex joined to none and one joined to all cannot both exist.
+- **L-43**: a simple graph with six vertices of degrees d, d + 3 (four times) and d + 4. (i) [1] why d is 0 or 1. (ii) [2] which value is semi-Eulerian: B1 d = 1, B1 the reason. (iii) [2] show it is never Hamiltonian: B1 for each case.
+- **L-54**: a simple graph on A to F, one vertex of degree m, five of degree 2m. (a) [2] show m is even, then m = 2: B1 B1. (b) [3] draw one: M1, A1 for the degree of A, A1 the rest. (c) [2] how many such graphs: M1 A1 for 10, counting labelled graphs.
 
 **Add the fewest edges**
 - **L-15**: four separate squares. (a)(i) [1] make it connected: 3. (a)(ii) [2] Hamiltonian: M1 four edges, A1 placed correctly. (a)(iii) [2] Eulerian: M1 four edges, A1 every degree even. (b)(i) [1] when a complete graph is Eulerian. (b)(ii) [2] when its Hamiltonian cycle and Eulerian trail have equal numbers of edges: B2 for n = 3, B1 for only a triangle.
@@ -620,13 +621,13 @@ L-34 and L-30(b)(ii) count a cycle and its reverse as two. L-59 tells students n
 - **L-51**: a square and a separate edge. (a) [1] connected. (b) [2] Hamiltonian, with the cycle shown. (c) [2] Eulerian.
 
 **Properties of drawn graphs**
-- **L-28**: three graphs. (a) [4] explain whether each is Eulerian: M1 for considering the vertices, then B1 for each graph. (b) [4] length of the best route from A along every edge, for each graph. Part (b) is route inspection (DB). The scheme prints no total for the first graph, which is 9.
+- **L-28**: three graphs; in (b) every edge has length 1. (a) [4] explain whether each is Eulerian: M1 for considering the vertices, then B1 for each graph. (b) [4] length of the best route from A along every edge, for each graph. Part (b) is route inspection (DB). The scheme prints no total for the first graph, which is 9.
 - **L-39**: four graphs. (a) [2] which are Eulerian, (b) [2] Hamiltonian, (c) [2] planar: each loses 1 for an error or omission. (d) [2] which pair is isomorphic: B2.
 - **L-42**: two linked "houses". (a) [2] a Hamiltonian cycle with a given start. (b) [2] Eulerian, semi-Eulerian or neither: B1 neither, B1 more than two odd vertices. (c)(i) [1] the edge removed to make it semi-Eulerian. (c)(ii) [2] why the new graph is not Hamiltonian: M1 only one edge joins the two halves, A1 so you cannot return.
 
 **Build a graph from a rule or a situation, then test it**
 - **L-41**: labels 1 to n, joined when their sum is odd. (a) [2] draw the graph for 6. (b)(i) [2] a Hamiltonian cycle. (b)(ii) [2] for which n it is Hamiltonian: B2 for even n, B1 for only 4 and 6. (c) [1] the degree when n is even. (d) [3] for which n it is Eulerian: M1 A1 for n even, B1 for n odd. The scheme's drawing is missing one edge.
-- **L-48**: two-digit labels. (a) [2] draw. (b) [1] why it is neither Eulerian nor semi-Eulerian. (c) [4] a path of three edges, the number of paths of even length, and why every cycle is even: B1 B1 M1 A1. (d) [2] deduce that it is not Hamiltonian.
+- **L-48**: vertices 51, 52, 53, 61 to 64, joined when the two labels use four different digits. (a) [2] draw. (b) [1] why it is neither Eulerian nor semi-Eulerian. (c) [4] a path of three edges, the number of paths of even length, and why every cycle is even: B1 B1 M1 A1. (d) [2] deduce that it is not Hamiltonian.
 - **L-49**: museum rooms and doors. (a) [3] draw. (b) [2] Eulerian status with a reason. (c) [2] a Hamiltonian cycle. (d) [2] which property suits a museum: M1 A1 for Hamiltonian with a reason, or any sensible alternative. The scheme's graph has a door that is not on the plan, so its answers to (b) and (c) do not fit the plan.
 - **L-52**: two floors of a building. (a) [2] and (b) [2] draw each graph. (c) [3] show one is Eulerian and the other semi-Eulerian, and say what each means: B1 B1 B1.
 - **L-53**: labels 1 to 8, joined when they differ by 1 or 2. (a) [3] draw. (b) [3] why it is semi-Eulerian, with a trail: B1, then M1 A1. (c) [2] a Hamiltonian cycle. (d) [3] every path of length four from 1 to 8: M1, A1 for two, A1 for the rest.
@@ -647,10 +648,10 @@ L-34 and L-30(b)(ii) count a cycle and its reverse as two. L-59 tells students n
 - **L-31**: table with some 2s. (a)(i) [2] draw the graph. (a)(ii) [1] why it has no Eulerian cycle. (b) [1] link between the total of the table and the number of edges. (c) [1] when such a table is not symmetrical: the graph is directed.
 
 **Listed edge lengths, no graph given (part networks, DB)**
-- **L-13**: (a) [2] least length of a minimum spanning tree: M1 four edges, A1 39. (b) [2] greatest: M1 for 8, 18 and two others, A1 60. (c) [3] sketch a graph whose tree has length 53: M1 connected with 5 vertices, A1 the tree, A1 the other edges. The answers 60 and 53 need multiple edges, which the question does not say are allowed.
-- **L-22**: (a) [1] least spanning tree, (b) [1] least Hamiltonian cycle, (c) [1] least Eulerian cycle. (d) [3] sketch a graph with a tree of length 26: M1 5 vertices, M1 8 edges, A1 all correct.
-- **L-30**: (a) [1] spanning tree edges for four vertices. (b)(i) [1] for n vertices. (b)(ii) [2] number of Hamiltonian cycles in Kₙ: M1 a factorial, A1 (n − 1)!. (c) [3] sketch a graph with a tree of length 17. The scheme shows four codes for these 3 marks, and the graph needs repeated edges.
-- **L-32**: (a) [1] why a graph with these edges cannot be fully connected. (b)(i) [1] least spanning tree. (b)(ii) [1] why that might not apply. (b)(iii) [3] sketch a graph with a tree of length 34.
+- **L-13**: a connected graph, five vertices, eight given edge lengths. (a) [2] least length of a minimum spanning tree: M1 four edges, A1 39. (b) [2] greatest: M1 for 8, 18 and two others, A1 60. (c) [3] sketch a graph whose tree has length 53: M1 connected with 5 vertices, A1 the tree, A1 the other edges. The answers 60 and 53 need multiple edges, which the question does not say are allowed.
+- **L-22**: a connected graph, five vertices, eight given arc lengths. (a) [1] least spanning tree, (b) [1] least Hamiltonian cycle, (c) [1] least Eulerian cycle. (d) [3] sketch a graph with a tree of length 26: M1 5 vertices, M1 8 edges, A1 all correct.
+- **L-30**: (a) [1] spanning tree edges for a connected graph on four vertices. (b)(i) [1] for a complete graph on n vertices. (b)(ii) [2] number of Hamiltonian cycles in Kₙ: M1 a factorial, A1 (n − 1)!. (c) [3] a connected graph on four vertices with seven given arc lengths: sketch one with a tree of length 17. The scheme shows four codes for these 3 marks, and the graph needs repeated edges.
+- **L-32**: a connected graph, five vertices, nine given edge lengths. (a) [1] why a graph with these edges cannot be fully connected. (b)(i) [1] least spanning tree. (b)(ii) [1] why that might not apply. (b)(iii) [3] sketch a graph with a tree of length 34.
 
 ### Legacy questions that belong to other Decision topics
 
@@ -673,10 +674,10 @@ L-34 and L-30(b)(ii) count a cycle and its reverse as two. L-59 tells students n
 
 **Two or more network algorithms (DB)**
 - **L-47**: (a) [5] shortest closed walk using every edge. (b) [4] nearest neighbour from S. (c) [4] three steps that prove the cycle in (b) is the shortest. (d)(i) [2] and (d)(ii) [3] times with a delay at each centre.
-- **L-56**: (a) [5] shortest route by a stated algorithm. The question says the answer alone gets no credit. (b) [6] why it is not Eulerian, the pairings, a route and its length.
+- **L-56**: (a) [5] shortest route by an algorithm of the student's choice, not by listing every route (the scheme uses Dijkstra's). The question says the answer alone gets no credit. (b) [6] why it is not Eulerian, the pairings, a route and its length.
 
 **Travelling salesman (DB)**
-- **L-14**: one-way travel times. (a) [2] an example of a Hamiltonian cycle in context: M1 a tour, A1 every vertex. (b)(i) [3] show that nearest neighbour from F gives 95. (b)(ii) [2] why this is an upper bound: E1 it is a tour, E1 it may be improved. (c) [3] an improved upper bound with a fixed order.
+- **L-14**: one-way travel times. (a) [2] an example of a Hamiltonian cycle in context: M1 a tour, A1 every vertex. (b)(i) [3] show that nearest neighbour from F gives 95. (b)(ii) [2] why this is an upper bound: E1 it is a tour, E1 it may be improved. (c) [3] an improved upper bound with E next after F, and B before D.
 
 ---
 

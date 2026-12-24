@@ -12,7 +12,7 @@ Do not copy these printed answers or statements. Each was checked against the pa
 
 | Code | Where | What is wrong |
 |---|---|---|
-| H1-D10 | H1 E1.11 p19 | The first graph is said to be planar. It contains K3,3 with branch sets {A,C,E} and {B,D,F}, so it is **non-planar**. |
+| H1-D10 | H1 E1.11 p19 | The first graph is said to be planar. It contains K3,3 directly (nine edges, no subdivision needed) on {A,C,E} and {B,D,F}, so it is **non-planar**. |
 | H1-D6 | H1 E1.4 p10 | The drawing puts the second loop at B. The matrix puts it at C. |
 | O12-D1 | O12 12.2 E1 p357 | The printed "Hamiltonian cycle" leaves out F. |
 | O12-D2 | O12 12.2 E1 p357 | The graph has every vertex even, so it is Eulerian. The solution gives B and D degree 3, calls it semi-Eulerian and tells the reader to add BD, which is already there. |

@@ -1,6 +1,6 @@
 # DA Graphs: the combined textbook
 
-Status: audited by agents (two rounds), corrections applied; the round 2 fixes are being checked; not independently approved.
+Status: built and audited by agents; final fixes being checked; not independently approved.
 
 This is the readable account of the topic, put together from the specification, four textbook extracts and two exam packs. Lookup tables, counts and defects are in [catalogues.md](catalogues.md). Source codes (`C1`, `H1`, `O12`, `O28`, `C-n`, `L-n`) are explained there. **(J)** marks a judgement or grouping made here.
 
@@ -108,20 +108,20 @@ Twelve current entries use the formula. Four of them run it backwards (C-4, C-11
 A finite graph is **non-planar** exactly when it has a subgraph that is a subdivision of K₅ or $K_{3,3}$; either graph itself counts (C1 p18, H1 pp.17-18, O28 p860).
 
 - To show non-planarity: name the subgraph, say which theorem, conclude.
-- $K_{3,3}$ shows as two groups of three with all nine links; K₅ as five vertices each linked to the other four. In both, any link may run through extra degree-2 vertices, provided the links share nothing else (J).
-- To show planarity by Kuratowski (the books ask for this: C1 WE1.23a and Ex1C Q11a, H1 E1.11 and Ex1.5), show that neither kind of subdivision can be there. A subdivision of K₅ needs at least 10 edges and five vertices of degree 4 or more. A subdivision of $K_{3,3}$ needs at least 9 edges and six vertices of degree 3 or more. If both are ruled out on these grounds, the graph is planar (J).
-- When counting does not rule one out, checking only whether K₅ or $K_{3,3}$ is itself a subgraph is **not enough**, because a subdivision may be there. Removing a degree-2 vertex and joining its two neighbours does not change whether a graph is planar (C1 p18 advises removing such vertices; keep one edge if the neighbours were already joined). If exactly six vertices are then left, a $K_{3,3}$ subdivision could only be $K_{3,3}$ itself. Otherwise draw the graph without crossings (J).
-- The printed solution of H1 E1.11 looks for the two graphs directly and after one reduction only, and calls a non-planar graph planar (H1-D10). C1 WE1.23a is complete: its degree count rules out K₅, and after one reduction six vertices remain (J).
+- $K_{3,3}$ shows as two groups of three with all nine links; K₅ as five vertices each linked to the other four. In both, any link may run through extra vertices, provided the links share nothing else. Those vertices have degree 2 in the subgraph; in the whole graph they may have higher degree (J).
+- To show planarity by Kuratowski (the books ask for this: C1 WE1.23a and Ex1C Q11a, H1 E1.11, where one of the two graphs is in fact non-planar, and Ex1.5), show that neither kind of subdivision can be there. A subdivision of K₅ needs at least 10 edges and five vertices of degree 4 or more. A subdivision of $K_{3,3}$ needs at least 9 edges and six vertices of degree 3 or more. If both are ruled out on these grounds, the graph is planar (J).
+- When counting does not rule one out, checking only whether K₅ or $K_{3,3}$ is itself a subgraph is **not enough**, because a subdivision may be there (K₃,₃ with one edge subdivided is an example). First delete loops and all but one of each set of multiple edges. Removing a degree-2 vertex and joining its two neighbours does not change whether a graph is planar (C1 p18 advises removing such vertices; keep one edge if the neighbours were already joined), so repeat this while degree-2 vertices remain. If exactly six vertices are then left, test for **both** K₅ and $K_{3,3}$ as subgraphs: the graph is planar if neither is there and non-planar if either is (J, checked by script on simple six-vertex graphs with no degree-2 vertex). For example, K₅ with one pendant edge leaves six vertices with no $K_{3,3}$ and is non-planar through K₅. If more than six are left, draw the graph without crossings, or rule out the subdivisions vertex by vertex (J).
+- The printed solution of H1 E1.11 calls a non-planar graph planar (H1-D10): its first graph contains $K_{3,3}$ directly, on {A, C, E} and {B, D, F}, and the book missed it. C1 WE1.23a is complete: its degree count rules out K₅, and after one reduction six vertices remain, where a $K_{3,3}$ subdivision could only be $K_{3,3}$ itself (J).
 - A bipartite graph contains no K₅ itself but can contain a subdivision of it, so "bipartite, so only look for $K_{3,3}$" is not safe (H1-D8). The reverse shortcut fails too: $K_{3,3}$ with one extra edge inside a set is not bipartite, is non-planar and contains no subdivision of K₅ (J).
 - **Ruling out $K_{3,3}$ vertex by vertex** (the owner's method, (J); not from any of the books):
   1. Only a vertex of degree 3 or more can be one of the six main vertices (the three in each group). With fewer than six such vertices there is no $K_{3,3}$ subdivision.
   2. Take one candidate and assume it is a main vertex. Follow where the three opposite vertices, and then the other two on its own side, would have to be. A vertex of degree 4 or more has several choices of three edges; cover them all.
   3. If every way ends in a contradiction, cross the vertex off the list of candidates.
   4. Stop when fewer than six candidates remain: there is no $K_{3,3}$ subdivision.
-  5. Rule out K₅ separately. This is immediate with fewer than five vertices of degree 4 or more.
+  5. Rule out K₅ separately. This is immediate with fewer than five vertices of degree 4 or more. With five or more, this method gives no test for K₅ (for example the planar graph of C1 WE1.20, 6 vertices and 12 edges): draw the graph, or use the six-vertex test above where exactly six vertices are left.
 - **Limits of that method** (J, checked by script). Taking three neighbours of the vertex as the opposite group only rules out an exact $K_{3,3}$, with nine direct edges. In a subdivision the opposite vertices may lie further along paths: put one extra vertex in one edge of $K_{3,3}$ (7 vertices, 10 edges) and the neighbour test fails at every vertex, yet the graph is non-planar. So step 2 must follow the paths, not just the edges. A crossed-off vertex may still lie on a path, so it stays in the graph: give the extra vertex of that example one pendant edge; it now has degree 3 and is a main vertex of no subdivision, but deleting it leaves a planar graph.
 - Failing to spot a subgraph by eye does not show planarity (J).
-- Counting faces does not prove non-planarity: it was the commonest zero-mark attempt (C-13(c) report). The count f only has a meaning for a planar drawing (J).
+- Counting the faces of your own drawing of a graph does not prove non-planarity: it was the commonest zero-mark attempt (C-13(c) report), and the count f only has a meaning for a planar drawing (J). The **edge bound** is different and does prove it: a simple connected planar graph with V ≥ 3 has E ≤ 3V − 6 (if also bipartite, E ≤ 2V − 4), so a graph that breaks the bound is non-planar; meeting it proves nothing (O28 pp.859-862; catalogues F-18). This is beyond the DA wording (J): no scheme in either pack lists it, and the C-19(b) scheme uses Kuratowski. C-13's graph, 14 edges on 8 vertices, does not break it.
 
 ### 2.11 Isomorphism (A level)
 
@@ -137,9 +137,9 @@ Two graphs are **isomorphic** when their vertices can be matched so that every p
 |---|---|---|
 | Eulerian, semi-Eulerian or neither | is it connected, then count odd vertices | connectivity first |
 | Is it Hamiltonian | try to write a cycle; if none, look for a vertex of degree 0 or 1, a bridge, a cut vertex, or unequal sets in a bipartite graph | no degree test unless the question gives one (Ore, C-27(c)) |
-| Can it have these degrees | degree sum is even; then the limits for simple or connected | then draw one |
+| Can it have these degrees | degree sum is even; then the limits for simple or connected | passing both is not enough, so draw one: in a simple graph on n vertices each vertex of degree n − 1 joins all the others, so k such vertices force every degree to be at least k (degrees 1, 3, 3, 3 fail, C1 MP5) |
 | How many edges, vertices or faces | degree sum, Kₙ or $K_{m,n}$ counts, tree size, Euler | Euler needs connected and planar |
-| Is it planar | redraw it (2.9); at A level look for a subdivision of K₅ or $K_{3,3}$, or rule both out: by counting edges and degrees, and when counting is not enough by removing degree-2 vertices and testing the six that are left, or vertex by vertex (2.10) | a crossing drawing proves nothing; counting alone does not always settle it |
+| Is it planar | redraw it (2.9); at A level look for a subdivision of K₅ or $K_{3,3}$, or rule both out: by counting edges and degrees, and when counting is not enough by removing degree-2 vertices and, if exactly six are left, testing them for both, or vertex by vertex (2.10) | a crossing drawing proves nothing; counting alone does not always settle it; a broken edge bound does rule planarity out (2.10) |
 | Are these isomorphic | compare counts, degrees and numbers of repeated edges, then build or rule out a matching | equal degrees only permit it |
 | Make it connected, Eulerian, Hamiltonian or a tree by adding or removing edges; a least or greatest number | count the components **first**, for every target, then the odd vertices (3.2) | what is allowed (simple or not) can change the answer (L-13, L-38) |
 | Is a claim right | test what is claimed on this graph, then give the verdict | what earns the marks differs by entry: compare C-1(b)(i), C-4(b)(ii) and C-24(b) |
@@ -153,13 +153,13 @@ A mathematical guide gathered from the ideas above, not a marking rule. For what
 | Connected | every vertex can be reached from any one vertex | a vertex or group with no edge to the rest |
 | Simple | no loops **and** no multiple edges | one loop, or one repeated edge |
 | Simple-connected | simple and connected, both | fail either one |
-| Tree | connected with no cycle, or connected with n − 1 edges on n vertices | a cycle, or disconnected |
+| Tree | connected with no cycle, or connected with n − 1 edges on n vertices | a cycle, disconnected, or an edge count other than n − 1 |
 | Complete | simple with every pair joined; full matrix 1 everywhere off the diagonal, 0 on it | one missing pair, a loop or a repeated edge |
 | Bipartite | give two sets with no edge inside either | a cycle with an odd number of edges |
-| Eulerian | connected and no odd vertex | disconnected, or any odd vertex |
-| Semi-Eulerian | connected and exactly two odd vertices | disconnected, or a number of odd vertices other than two |
+| Eulerian | connected and no odd vertex; or write a closed trail using every edge once | disconnected, or any odd vertex |
+| Semi-Eulerian | connected and exactly two odd vertices; or write a trail using every edge once that ends elsewhere (C-1(b)(ii) asks for one) | disconnected, or a number of odd vertices other than two |
 | Hamiltonian | write a cycle through every vertex once, or use Ore if the question gives it | degree 0 or 1; a bridge; a cut vertex; bipartite with unequal sets; forced edges that cannot be completed (2.8) |
-| Planar | draw it with no crossings; A level: rule out both subdivisions, by counting, or after removing degree-2 vertices by testing the six that are left, or vertex by vertex (2.10) | A level: a subgraph that is a subdivision of K₅ or $K_{3,3}$; counting faces does not work (2.10) |
+| Planar | draw it with no crossings; A level: rule out both subdivisions, by counting, or, after removing degree-2 vertices, by testing for both if exactly six are left, or vertex by vertex (2.10) | A level: a subgraph that is a subdivision of K₅ or $K_{3,3}$; counting the faces of a drawing does not work, a broken edge bound does (2.10) |
 | Isomorphic (A level) | give the matching; numbers of edges and loops must agree | one property that differs (2.11); equal degrees settle nothing |
 
 ### 3.2 Adding or removing edges; least and greatest numbers (J)
@@ -193,7 +193,7 @@ Worked out here and checked by script on small graphs; not taken from a book or 
 
 ## 4. How it is examined
 
-No mark-by-mark chains are in this folder yet (chains.md, to be written later). The entry records give each part's scheme.
+Mark-by-mark chains are in [chains.md](chains.md), loosely grouped in [styles.md](styles.md). The entry records give each part's scheme.
 
 **Current pack** (31 entries, 119 marks; reports for 21; series, year and level are not printed).
 

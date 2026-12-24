@@ -1,8 +1,8 @@
 # DA Graphs: catalogues
 
-Status: audited by agents (two rounds), corrections applied; the round 2 fixes are being checked; not independently approved.
+Status: built and audited by agents; final fixes being checked; not independently approved.
 
-The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark chains are not in this folder yet (chains.md, to be written later).
+The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark chains are in [chains.md](chains.md) and loose question styles in [styles.md](styles.md).
 
 **Reading the citations.** `C1` = Cambridge chapter 1 (PDF page numbers). `H1` = Hodder chapter 1, `O12` = Oxford chapter 12, `O28` = Oxford section 28.1 (printed page numbers). `C-n` = current-pack entry in [exam-record-current.md](exam-record-current.md). `L-n` = legacy entry in [exam-record-legacy.md](exam-record-legacy.md). Textbook rows such as `C1 Ex1A Q7` are in [cases.md](cases.md). Defect codes such as `H1-D10` are in [books-notes.md](books-notes.md). **(J)** marks a judgement or a grouping made here, not a printed statement.
 
@@ -137,7 +137,7 @@ Notation: Kₙ and $K_{m,n}$ throughout. Euler's formula is written v − e + f 
 | F-22 | Isomorphic: a matching of vertices that keeps the number of edges between each pair and the number of loops at each vertex. Equal numbers of vertices and edges and equal degree lists are needed but do not prove it | C1 pp.19-20; H1 p13; O28 pp.857-858 | C-13(b), L-50, L-57(b) | O28 p857 states adjacency only, which is enough for simple graphs only (O28-D9; C1 Ex1C Q5 is the counter-case) |
 | F-23 | Every cycle in a bipartite graph has an even number of edges; so a bipartite graph whose sets differ in size has no Hamiltonian cycle (derived, J) | O28 p860 uses faces of at least four edges in a bipartite graph | L-48(c)-(d) | |
 | F-24 | A Hamiltonian graph has no vertex of degree 0 or 1, no edge and no vertex whose removal disconnects it (derived, J) | none found as a statement | L-39(b), L-42(c)(ii), L-43, L-47(c)(ii) | necessary, not sufficient |
-| F-25 | A subdivision of K₅ has at least 10 edges and five vertices of degree at least 4; a subdivision of $K_{3,3}$ at least 9 edges and six of degree at least 3. A graph that can hold neither is planar (derived from F-19, J) | C1 WE1.23a p18-19 uses the degree count for K₅ | none found | ruling out only the direct subgraphs is not enough (H1-D10). Vertex-by-vertex elimination (the owner's method) and its limits: roadmap 2.10 |
+| F-25 | A subdivision of K₅ has at least 10 edges and five vertices of degree at least 4; a subdivision of $K_{3,3}$ at least 9 edges and six of degree at least 3. A graph that can hold neither is planar (derived from F-19, J) | C1 WE1.23a p18-19 uses the degree count for K₅ | none found | ruling out only the direct subgraphs is not enough (K₃,₃ with one edge subdivided, J). Vertex-by-vertex elimination (the owner's method) and its limits: roadmap 2.10 |
 
 Route-inspection fact from the networks topic, printed in a legacy scheme: an even number n of odd vertices can be paired in (n − 1)(n − 3)…1 ways (L-29(b); L-24(b) asks the six-vertex case, 15).
 
@@ -155,7 +155,7 @@ Rows and locators are in [cases.md](cases.md). Counts of rows per group are in s
 | Convert a representation | Graph to adjacency matrix and back; bipartite reduced matrix; complement matrix | C1 WE1.11-12; H1 E1.4; O12 E4-E7 |
 | Classify | Eulerian, semi-Eulerian or neither; Hamiltonian; give a trail; what edge to add | C1 WE1.15, Ex1B Q4; H1 Ex1.2 Q1; O12 Ex12.2A Q3, 12.2B Q3 |
 | Redraw or apply Euler | Redraw with no crossings; verify v − e + f = 2; find a missing count | C1 Ex1C Q3-4, Q6-7; H1 E1.8-1.9; O12 Ex12.1A Q2 |
-| Kuratowski | Decide planarity of a drawing or matrix; name the K₅ or $K_{3,3}$ subdivision, or argue that there is none (C1 WE1.23a, Ex1C Q11a; H1 E1.11, Ex1.5) | C1 WE1.23, Ex1C Q10-11, MP6, MP11; H1 Ex1.5 Q1-5; O28 Ex28.1A Q5, Q8 |
+| Kuratowski | Decide planarity of a drawing or matrix; name the K₅ or $K_{3,3}$ subdivision, or argue that there is none (C1 WE1.23a, Ex1C Q11a; H1 E1.11, whose first graph is in fact non-planar, H1-D10; Ex1.5) | C1 WE1.23, Ex1C Q10-11, MP6, MP11; H1 Ex1.5 Q1-5; O28 Ex28.1A Q5, Q8 |
 | Isomorphism | Give the relabelling; show two graphs are not isomorphic; drawing against matrix; self-complementary graphs | C1 Ex1C Q2, Q5, Q9; H1 Ex1.4 Q1-5; O28 Ex28.1B Q6 |
 | Context | Bridges, floor plans, circuit wiring, hydrocarbons, state puzzles, conflict graphs, allocations | H1 Ex1.2 Q4-5, Ex1.3 Q6; O12 Ex12.2B Q1-2, E2; C1 Ex1A Q13 |
 
@@ -376,4 +376,4 @@ Full lists: books C1 (11 items), H1 (12), O12 (6) and O28 (8) in [books-notes.md
 - Exams: the current pack prints no series, year or level, so no entry is assigned to AS or A level from the source, and counts by year or paper are not possible.
 - The legacy pack shows an earlier specification's styles. It is not evidence of what the current specification includes.
 - Families and demand tags are one classifier's judgement (J).
-- Audited by agents (rounds 1 and 2: current pack and specification, legacy pack, textbooks), corrections applied; the round 2 fixes are being checked. Not independently approved. See [correction-register.md](correction-register.md).
+- Built and audited by agents (two full rounds on the current pack and specification, legacy pack and textbooks, then a focused check and a chain check); final fixes being checked; not independently approved. See [correction-register.md](correction-register.md).
