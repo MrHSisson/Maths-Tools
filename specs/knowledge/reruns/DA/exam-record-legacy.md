@@ -338,3 +338,377 @@ Scheme: M1; A2,1,0 pairing totals; E1 repeat AF and DI (may be implied); B1 114;
 Working expected: route written as a vertex list; A counted at both ends.
 Report: nearly all correct in (a). (b) candidates must show the 3 pairings and justify the choice; a number thought the three sums were equal and any could be chosen; some with the right pairing gave no matching route. The report advises listing vertex degrees after the repeats.
 Own check: agrees.
+
+### L-21 — K7 and Kn
+DA. 7 marks. Q p16; scheme pp22-23; report p56.
+**(a) 3.** K7: edges 21; MST edges 6; Hamiltonian cycle edges 7. B1 each.
+**(b) 2.** (i) why K7 is Eulerian: every vertex has even degree (E1, OE). (ii) condition for Kn: n odd (E1).
+**(c) 2.** Draw a connected Eulerian graph with 6 vertices and 10 edges. M1 graph with 6 vertices; A1. Scheme drawing: hexagon plus four chords, degrees 4,4,4,4,2,2.
+Alternatives: up to isomorphism there is one simple answer (checked by search). The question does not say simple, so non-simple drawings would also meet the wording (J).
+Report: discriminated; most attempted all parts; (a)(i) and (b)(ii) the most challenging.
+Own check: agrees.
+
+### L-22 — least lengths for a graph with given arc lengths
+DA / DB-MST. 6 marks. Q p16; scheme pp23-24; report p56.
+Givens: connected graph, 5 vertices, arc lengths 4, 7, 7, 7, 8, 8, 9, 12.
+**(a) 1.** Least MST length: 25 (four smallest). B1.
+**(b) 1.** Least Hamiltonian cycle: 33 (five smallest). B1.
+**(c) 1.** Least Eulerian cycle: 62 (every arc once). B1.
+**(d) 3.** Sketch a graph whose MST is 26 (for example 4,7,7,8). M1 5 vertices; m1 8 edges; A1 all correct. Scheme sketch is a chain of four doubled links (4&7, 7&8, 7&9, 8&12), not simple; a simple graph with MST 26 also exists (checked).
+Note (J): (b) and (c) are lower bounds that assume such a cycle exists.
+Report: good discriminator; (a) well answered; correct (b) and (c) rarely seen; (d) started well, then the extra arcs often dropped the MST to 25.
+Own check: agrees.
+
+### L-23 — K4, K6, Kn
+DA. 8 marks. Q pp16-17; scheme pp24-25; report p56.
+**(a) 2.** Draw K4: M1 correct graph; A1 4 vertices.
+**(b) 3.** K6: edges 15; MST edges 5; why not Eulerian: every vertex has odd degree. B1 each.
+**(c) 3.** Kn in terms of n: edges n(n−1)/2; MST edges n−1; Eulerian when n is odd. B1 each, OE.
+Report: the least well answered question on its paper; most could do (a), (b)(ii), (c)(ii); complete graphs not understood; total edges poorly answered; many failed (c)(iii).
+Own check: agrees.
+
+### L-24 — route inspection for a fish van
+DB-RI. 10 marks. Q pp17-18; scheme p26; report p56.
+Givens: A–G, metres. AF 100, AB 125, BF 250, BG 175, EF 150, EG 100, CG 100, BC 100, DG 100, DE 50, CD 250. Total 1500 (not printed). Start and finish A. Odd: C, D, E, F.
+**(a)(i) 1.** Odd vertices. E1.
+**(a)(ii) 7.** Ask: length, and number of times each vertex is visited. CD+EF = 200+150 = 350 (CD by C-G-D, not the 250 road); CE+DF = 200+200 = 400; CF+DE = 325+50 = 375. Length 1850. Repeated CG, GD, EF. Visits: A2 (start and finish), B2, C2, D2, E2, F2, G3.
+Scheme: M1 first pairing; A2,1,0 the others; B1 repeat CGD and EF; M1 a tour; A1 the visit numbers; B1F 1850.
+**(b) 2.** Number of ways to pair 6 odd vertices: 5×3×1 = 15. M1 A1.
+Report: (a)(i) majority correct; in (a)(ii) many failed to find the minimum pairing; many who found 350 then repeated the direct road CD. (b) poorly answered, standard bookwork.
+Own check: agrees.
+
+### L-25 — five-vertex graph with several properties
+DA. 4 marks. Q p18; scheme pp26-27; report p57.
+**(a) 3.** (i) connected: MST arcs 4. (ii) Eulerian with every degree d: least d = 2. (iii) Hamiltonian cycle edges 5. B1 each.
+**(b) 1.** Draw a graph with all these properties: a pentagon, or K5 (any 2- or 4-regular connected graph). B1.
+Report: generally high marks, full marks rare; "many" answered 72 to (a)(ii) (the question gives no visible route to 72, J).
+Own check: agrees.
+
+### L-26 — matrix to bipartite graph
+BIP. 2 marks. Q p18; scheme p27; report p57.
+Givens: rows A–E, columns 1–5: A{1,3}; B{3,4}; C{2,4}; D{3,4}; E{1,2,5}. 11 edges.
+Scheme: at least 8 correct links and not more than 1 incorrect; M1 A1.
+Printed defect: the scheme figure has 10 edges; E–2 is missing.
+Report: usually done well, but the text talks about alternating paths, which this question does not ask (report attached to the wrong question, J).
+Own check: agrees with the matrix, not with the scheme figure.
+
+### L-27 — 16-vertex triangular lattice
+DB (shortest path, MST, route inspection). 10 marks. Q pp19-20; scheme pp27-28; report p57.
+Givens: rhombus lattice A–P, 33 edges, each 1 unit. Degrees: A and P 3 (the only odd ones); G and J 2.
+**(a) 3.** (i) shortest A to K: 3 (B1; ABDK, also ABHK, AEHK). (ii) MST length 15 (M1 n−1; A1).
+**(b)(i) 4.** Route from A: 33 + 3 = 36 (A to P is 3 edges, only by A-E-L-P). M1 M1 (all edges plus repeats; answer above 30); A1 all + 3; B1 36.
+**(b)(ii) 1.** Repeated AE, EL, LP. B1.
+**(b)(iii) 2.** Remove AE and LP: A and P become even, E and L odd (joined by one edge): 31 + 1 = 32. M1 E and L odd; A1F (their 33 − 2 + 1).
+Report: (a) well answered; (b)(i) good attempts but a significant number used 16 + 2 or 3; (ii) common omission EL; (iii) good discriminator, many did not see that E and L become odd.
+Own check: agrees.
+
+### L-28 — three related graphs
+DA / DB-RI. 8 marks. Q p20; scheme pp28-29; report p57.
+Givens: Graph 1: AB, BC, CD, DE, EF, FA, BG, CG (8 edges). Graph 2: Graph 1 plus FG, EG (10). Graph 3: Graph 2 plus BF, CE (12). Unit edges.
+**(a) 4.** For each, is it Eulerian and why. 1: no (B, C odd; semi-Eulerian). 2: no (B, C, E, F odd). 3: yes (all even). M1 B1 (considering degrees, graph 1), B1, B1.
+**(b) 4.** Optimal route length from A: 9, 12, 12. Graph 2 repeats BC and FE (checked: B to C and E to F are single edges). Scheme codes M1/B1, B1, B1; "considering repeats on 1 or 2"; listings allowed.
+Printed defect: the scheme writes only "8 edges" for graph 1 and never states 9.
+Report: well answered, many full marks; "semi-Eulerian" accepted for graph 1; listing a route when only the length was wanted was not penalised.
+Own check: agrees (9 for graph 1 is this record's value).
+
+### L-29 — gritting route; number of pairings
+DB-RI. 10 marks. Q p21; scheme pp29-30; report p57.
+Givens: A–F, miles. AB 5, BF 12.5, EF 16, BE 9, BC 6, BD 14, AC 7, CD 4.5, DE 8. Total 82. Odd: B, C, D, E.
+**(a)(i) 1.** Why not each road once: odd vertices, so repeats ("not Eulerian" alone is noted as not enough). E1.
+**(a)(ii) 6.** BC+DE = 6+8 = 14; BD+CE = 10.5+12.5 = 23; BE+CD = 9+4.5 = 13.5. Length 95.5; repeat BE and CD. Scheme: M1 considering odd vertices; A2,1,0; M1 82 + their least; A1F; B1 a route (ABCDEFBEBDCA or equivalent; checked, 95.5).
+**(b)(i) 1.** Six odd vertices: 15. B1. **(b)(ii) 2.** n odd vertices: (n−1)(n−3)…×1. M1 (n−1)(n−3); A1 full product.
+Printed defect: the scheme writes "BD+CE = 12.5 + 10.5", the values in the opposite order to the labels.
+Report: disappointing number failed to pair correctly; a surprising number with the right length gave no route; (b)(ii) the most difficult part of the paper.
+Own check: agrees.
+
+### L-30 — MST edges, count of Hamiltonian cycles, sketch
+DA / DB-MST. 7 marks. Q pp21-22; scheme p30; report p57.
+**(a) 1.** MST edges for 4 vertices: 3. B1.
+**(b)(i) 1.** Kn: n−1. B1. **(b)(ii) 2.** Number of Hamiltonian cycles in Kn. Scheme: (n−1)! (M1 factorial, A1).
+**Own disagreement:** (n−1)! counts the two directions separately; as sets of edges there are (n−1)!/2 (for n ≥ 3). The question does not say which. Contrast L-59.
+**(c) 3.** Four vertices, arcs 4, 4.5, 5, 6.5, 7, 8, 9; MST 17 (4+5+8). Sketch. 7 arcs exceed the 6 of a simple graph; the scheme sketch doubles two pairs (4 and 4.5 parallel; 5 and 6.5 parallel; 7, 8, 9 single). Checked: MST 17.
+Scheme codes: M1; connected graph M1; MST 17 A1; all other arcs A1 (four codes for 3 marks: printed defect).
+Report: reasonable attempts, very few full marks; many did not link (a) and (b)(i); many drew a correct tree but very few added the remaining arcs successfully.
+Own check: (a), (b)(i), (c) agree.
+
+### L-31 — vertex-to-vertex table
+DA. 5 marks. Q p22; scheme p31; report p57.
+Givens: symmetric table on A–D: AB 1, AC 2, AD 1, BC 2, BD 1, CD 1, zero diagonal.
+**(a)(i) 2.** Draw (8 edges, two doubled pairs). M1 correct graph; A1 all correct (may be directed).
+**(a)(ii) 1.** Why no Eulerian cycle: odd vertices (C 5, D 3). B1.
+**(b) 1.** Sum of entries = 2 × number of edges. B1.
+**(c) 1.** Table not symmetric: the graph is directed (A→B differs from B→A). E1, OE.
+Report: answered well; a significant number failed (c), many believing that "a look at a vertex" was a correct answer (probably "a loop at a vertex" garbled, J; a loop would not break symmetry).
+Own check: agrees.
+
+### L-32 — fully connected; least MST; sketch
+DA / DB-MST. 6 marks. Q pp22-23; scheme pp31-32; report p57.
+Givens: connected graph, 5 vertices, edge lengths 7, 7, 7, 9, 11, 12, 13, 15, 16.
+**(a) 1.** "Fully connected" is defined in the question (every vertex joined at least once to every other). Why not: needs 10 edges, only 9. E1.
+**(b)(i) 1.** Least possible MST length: 7+7+7+9 = 30. B1.
+**(b)(ii) 1.** Why that may not apply: the three 7s might form a cycle. E1 (scheme says "loop").
+**(b)(iii) 3.** Sketch G with MST 34 = 7+7+9+11: the 7s form a triangle, no cycle forced by 9 and 11. Codes as printed: "must include loop with" M1, "7s" M1, "no loop with 9 & 11" A1. Scheme sketch: CA 7, AB 7, CB 7, BD 9, AE 11, AD 15, BE 12, CD 13, ED 16 (checked: 34).
+Report: discriminating; all could attempt, very few correct answers to (b)(iii).
+Own check: agrees.
+
+### L-33 — Eulerian cycle and trail
+DA. 4 marks. Q p23; scheme p32; report p57.
+Givens: graph with edges AB, AE, AD, BE, BD, BC, CD, ED. Degrees A3, B4, C2, D4, E3.
+**(a) 1.** Meaning of Eulerian cycle: each edge exactly once, ending at the start. E1.
+**(b)(i) 1.** Why this graph has none: odd vertices. E1. (The part total "3" is printed beside this line.)
+**(b)(ii) 1.** Start vertices for drawing without lifting the pen: A or E. B1.
+**(b)(iii) 1.** A trail, e.g. ADBCDEBAE (checked). B1, or equivalent.
+Report: well answered; a significant number too vague in (a).
+Own check: agrees.
+
+### L-34 — Hamiltonian cycles: meaning and count
+DA. 6 marks. Q p23; scheme pp32-33; report p57.
+**(a) 2.** Closed path (E1) through every vertex once (E1).
+**(b) 2.** Number in a complete graph on 4 vertices. Scheme 3! = 6 (M1 A1).
+**(c) 2.** On n vertices: (n−1)! (M1 for n−1 or a factorial; A1).
+**Own disagreement:** without counting direction the answers are 3 and (n−1)!/2 (n ≥ 3). See L-30, L-59.
+Report: standard bookwork, correct solutions rare; only two correct answers to (c); (b) had four vertices so that candidates could list all cycles.
+
+### L-35 — snow plough: route inspection, then a two-way road
+DB-RI. 9 marks. Q p24; scheme pp33-34; report p57.
+Givens: A–F, km. AB 5, BC 4, CD 3, DE 3, EF 5, AF 8, BF 9, BE 13, CE 7. Total 57. Base A. Odd: C, F.
+**(a)(i) 2.** Roads driven twice: CD, DE, EF (C to F, 11). M1 any C–F route; A1 CDEF as shortest.
+**(a)(ii) 2.** A route, e.g. ABCDEFEDCEBFA (checked, 68). M1 from A with C–F repeated; A1F.
+**(a)(iii) 3.** BE becomes a dual carriageway, cleared once each way. Redraw with two directed BE edges, one each way (B1); route from A with BE and EB (M1); complete, now repeating BC and EF (A1), e.g. ABEBCDECBFEFA (checked, 79; BE once each way). Odd pairing changes to B, C, E, F: BC + EF = 9.
+**(b) 2.** How a pen can draw the original network without lifting or repeating: two of "start and finish need not be the same", "exactly two odd vertices C and F" (E1); the third, start at one and finish at the other (E1). Or give the whole trail, e.g. FABFEBCEDC (E2; checked).
+Report: candidates handled the odd vertices but did not find the shortest route between them, also in (a)(iii); (b) correctly answered.
+Own check: agrees.
+
+### L-36 — Prim with a sketch at each stage
+DB-MST. 7 marks. Q pp24-25; scheme pp34-35; report p57.
+**(a) 1.** MST edges for n vertices: n−1. B1.
+**(b) 5.** Givens: A (Accrington), S, W, R, P, H, miles. AS 4, SW 4, SR 3, RW 3, AR 5, AP 2, PR 5, RH 6, PH 3, WH 5. Ask: Prim, a sketch at each stage. No start vertex named; the scheme starts at A: AP, PH, AS, SR, RW (unique tree).
+Scheme: five cumulative sketches; M1, A1 (second), A1F (third), A1F (fourth), A1 cao (all).
+**(c) 1.** Length 15. B1.
+Printed defect: the M1 note reads "Prior's???" (Prim's).
+Report: well answered; those not scoring full marks often used Kruskal.
+Own check: agrees.
+
+### L-37 — regular simple graphs on 9 vertices
+DA. 7 marks. Q p25; scheme p35; report p58.
+**(a) 2.** Draw a simple connected graph, 9 vertices, all degree 2: a 9-cycle. M1 A1 or equivalent.
+**(b)(i) 2.** Possible d: 2, 4, 6, 8 (9d even; 2 ≤ d ≤ 8). M1 A1.
+**(b)(ii) 3.** Edges 9d/2: 9, 18, 27, 36 (scheme prints the 9 in brackets). M1 for 9d/2 (multiplication sign garbled); A2F, −1 each error.
+Report: the most challenging question on its paper; many gave odd d or values that are not simple; (b)(ii) standard but poorly answered, some non-integer edge counts. The report says d could not exceed 9; it cannot exceed 8.
+Own check: agrees.
+
+### L-38 — add edges to two triangles
+DA. 10 marks. Q p26; scheme pp35-36; no report.
+Givens: triangles AFE and BCD, no other edges.
+**(a) 1.** Edges to connect: 1. B1.
+**(b) 2.** Edges to make Hamiltonian, with a set: 2, e.g. AB and ED. B1, B1.
+**(c)(i) 3.** Semi-Eulerian: add 1 (e.g. AB) (B1); a trail such as AEFABCDB (M1 A1; checked).
+**(c)(ii) 1.** Add two edges between the same pair (AB twice) to make Eulerian. B1.
+**(c)(iii) 3.** Simple Eulerian: 4 edges (B1) and a drawing (M1 A1). E.g. AB, BE, EC, CA... any four that keep the graph simple and make every degree even. Minimum 4 checked by search.
+Printed defect: the scheme drawing shows only 8 edges; the vertical edges A–E and B–D are missing, so as printed it is not Eulerian.
+Note: two added edges such as AB and ED would give degrees 3 at four vertices, so connecting both triangles twice is not enough.
+Own check: agrees.
+
+### L-39 — classify four five-vertex graphs
+DA. 8 marks. Q p27; scheme p36; no report.
+Givens: E two triangles sharing a vertex; F a K4 (drawn with crossing diagonals) plus a path through a fifth vertex joining two opposite corners; G a K4 with a fifth vertex joined to two of its vertices; H K5.
+**(a) 2.** Eulerian: E, H. **(b) 2.** Hamiltonian: F, G, H. **(c) 2.** Planar: E, F, G. Each B2,1,0, losing 1 per error or omission.
+**(d) 2.** Isomorphic pair: F and G. B2 (or M1 A1; "2 cao, or sensible working towards a wrong answer ½").
+Own check: agrees (F and G have the same edges up to relabelling: the two joined corners of F are adjacent).
+
+### L-40 — degree arguments
+DA. 8 marks. Q p27; scheme p37; no report.
+**(a)(i) 2.** Degrees d, d+1, d+1, d+2, d+3. Sum 5d+7 (B1) must be even, so d is odd (B1).
+**(a)(ii) 3.** Deduce d = 1 and draw: d ≥ 3 makes d+3 > 4 (B1); a graph with degrees 1,2,2,3,4 (M1 A1; scheme figure checked).
+**(b)(i) 1.** Why degrees lie in 0–9 on 10 vertices: at most 9 neighbours. B1.
+**(b)(ii) 2.** Why not all different: they would be 0,…,9 (M1), but a vertex of degree 9 and one of degree 0 cannot both exist (A1).
+Own check: agrees.
+
+### L-41 — vertices 1 to n, joined when the label sum is odd
+DA. 10 marks. Q p28; scheme pp37-38; report p58.
+Givens: definition, with G4 and G5 drawn.
+**(a) 2.** Draw G6 (= K3,3, odd labels against even). M1 A1.
+**(b)(i) 2.** A Hamiltonian cycle, e.g. 1234561. M1 A1. **(b)(ii) 2.** Values of n: even n greater than 2. B2,1 (B1 for "4 and 6"; "greater than 2" not expected).
+**(c) 1.** Degree when n even: n/2. B1.
+**(d) 3.** Eulerian: n a multiple of 4. M1 even case; A1 n/2 even; B1 n odd never (some vertices have odd degree).
+Alternative detail (J): n = 1 gives a single vertex, a trivial case the scheme ignores. For odd n ≥ 3 the even labels have degree (n+1)/2 and odd labels (n−1)/2, so one set is always odd.
+Printed defects: the scheme figure for (a) lacks edge 3–4 (8 edges shown of 9); "By (i)" should refer to (c); "visible by 4" for "divisible".
+Report: most drew G6, gave a cycle, said even n (not penalised for G2), saw G6 = K3,3 and found the degrees.
+Own check: agrees.
+
+### L-42 — two "houses" joined
+DA. 7 marks. Q pp28-29; scheme p39; report p58.
+Givens: vertices A,B,C,D,E,F,J,K,L,M; edges AC, AD, CD, DE, BE, BF, EF, CJ, DK, EL, FM, JK, KL, LM.
+**(a) 2.** Hamiltonian cycle starting CA: CADEBFMLKJC (the only one; checked). M1 A1.
+**(b) 2.** Neither Eulerian nor semi-Eulerian (B1): more than two odd vertices (C, F, K, L) (B1).
+**(c)(i) 1.** Remove one edge to leave a semi-Eulerian graph: KL. B1.
+**(c)(ii) 2.** Why then not Hamiltonian: DE is the only link between the two halves. M1 from one side you reach the other only along DE; A1 and cannot return.
+Report: first parts well done; many did not close the cycle back to C (no marks lost); many lost the last two marks: "it has no cycle through every vertex" is not an answer, DE had to be used.
+Own check: agrees.
+
+### L-43 — six degrees in d
+DA. 5 marks. Q p29; scheme p39; no report.
+Givens: simple graph, degrees d, d+3 (four times), d+4.
+**(i) 1.** d is 0 or 1: the maximum degree is 5. B1.
+**(ii) 2.** Semi-Eulerian when d = 1 (B1): exactly two odd degrees, while d = 0 gives more than two (or an isolated vertex) (B1).
+**(iii) 2.** Never Hamiltonian: d = 0 leaves an isolated vertex (B1); d = 1 a dead end (B1).
+Own check: agrees; both values give a possible simple graph.
+
+### L-44 — Hamiltonian cycles of a cube
+DA. 3 marks. Q p29; scheme p40; report p58.
+Givens: cube with faces ABCD and EFGH, A–E, B–F, C–G, D–H. Ask: two Hamiltonian cycles beginning ABC.
+Answers: ABCDHGFEA and ABCGFEHDA (the only two; checked). M1 A1 A1.
+Report: a more standard graph, performance much improved, most scored well.
+Own check: agrees.
+
+### L-45 — spanning trees and isomorphism
+DA. 9 marks. Q pp29-30; scheme p40; report p58.
+Givens: G with AB, AC, BC, BD, CE, DE. T1 = {AC, BC, CE, DE}; T2 = {AB, AC, BD, DE}.
+**(a) 6.** Three other spanning trees with deg A = deg D: {AB, BC, BD, CE}, {AC, BC, BD, CE}, {AB, BC, CE, DE}. These are the only three (G has 11 spanning trees; checked). Printed codes: M1 (subgraphs), A1 ×3, for a part total of 6 (defect: 4 codes).
+**(b) 3.** For each found tree, isomorphic to T1, T2 or neither: the first two to T1, the third to T2. B1 ×3, follow through sensible answers.
+Report: very good attempts at the trees; only the best spotted the isomorphic pairs.
+Own check: agrees.
+
+### L-46 — which of three graphs is semi-Eulerian
+DA. 4 marks. Q p30; scheme p40; report p58.
+Givens: G1 (A–F): AB, AE, AC, CF, BC, CD, DE, BF, DF, EF; odd A, B, D, E. G2 (H–M): HI, HL, IM, LM, HJ, JM, IJ, JL, HK, KM; odd I, L. G3 (P–U): PQ, PT, QU, TU, PR, RS, SU, QS, ST, RU; odd P, Q, R, T.
+**(a) 1.** None is Eulerian: each has an odd vertex. B1.
+**(b) 3.** Only G2 (B1); a trail between L and I, e.g. LMIHLJHKMJI (M1 A1; checked).
+Report: understanding shown was a very pleasant surprise.
+Own check: agrees.
+
+### L-47 — computer network: route inspection, nearest neighbour, optimality, timing
+DB (route inspection, TSP). 18 marks. Q pp31-32; scheme pp41-42; report p58.
+Givens: P–V. PQ 2, QR 2, PS 3, QS 2, RS 1, PT 4, RV 4, ST 3, SU 2, SV 3, TU 3, UV 3, TV 2 (curve). Total 34. Odd: P, Q, R, U.
+**(a) 5.** Shortest closed walk using all edges: PQ+RU = 2+3 = 5; PR+QU = 4+4 = 8; PU+QR = 5+2 = 7. Repeat PQ and R-S-U: 39. Scheme table of pairings and extra lengths; B1 odd vertices, M1, A1, A1, A1 39.
+**(b) 4.** Nearest neighbour from S: S R Q P T V U S, length 16 (the note in the question says it works although the network is not complete). M1 A1 A1; B1 16. No tie occurs on this path.
+**(c) 4.** (i) a Hamiltonian cycle uses two edges at U, so at least one of length 3 (B1). (ii) without PT and RV the "bottleneck" at S prevents a Hamiltonian cycle, so one of length 4 is used (B1). (iii) so length ≥ 4+3+1+2+2+2+2 = 16 (M1 A1). Checked: minimum is 16.
+**(d)(i) 2.** 20 s delay at each relay; visit every centre and return: 16 + 6×20 = 136 s. M1 Hamiltonian route; A1ft (156 allowed).
+**(d)(ii) 3.** Use every link: 39 + 20 × (times passing through a centre, 15) = 339 s. M1; A1ft; A1 (359 allowed).
+Own check: agrees, including 339 by a delay-weighted route inspection.
+Report: very well done; good working knowledge of both algorithms.
+
+### L-48 — graph on two-digit labels
+DA. 9 marks. Q p32; scheme pp42-43; report p58.
+Givens: vertices 51, 52, 53, 61, 62, 63, 64; joined when the two labels use four different digits. 9 edges: 51–62,63,64; 52–61,63,64; 53–61,62,64. Bipartite.
+**(a) 2.** Draw. M1 A1 (a correctly labelled graph in the scheme's two-row style can earn marks for (a) and (b)).
+**(b) 1.** Neither Eulerian nor semi-Eulerian: more than two odd vertices. B1.
+**(c) 4.** A 3-edge path 51 to 61, e.g. 51-62-53-61 (B1); number of paths with an even number of edges: none (B1); cycles are even because every edge joins {51,52,53} to {61,…,64} (M1 A1; "bipartite" accepted).
+**(d) 2.** Deduce not Hamiltonian: the cycle would need 7 edges, odd. M1 A1 or alternative.
+Printed defects: the scheme's (c) answer says only "none of length 4" for any even length; the report says the even-cycle fact was met in (b), it is (c).
+Report: quite well done; most struggled to give a convincing reason for not Hamiltonian.
+Own check: agrees.
+
+### L-49 — museum floor plan
+DA. 9 marks. Q pp32-33; scheme pp43-44; no report.
+Givens: plan of rooms A–F with doors as gaps in walls. Doors read from the figure: AF, AB, AC, AD, BF, CE, DE, DF, EF (9). The wall between B and C has no door.
+**(a) 3.** Draw the graph (the question gives DE as an edge, AE as not). M1 A1 A1.
+**(b) 2.** Eulerian, semi-Eulerian or neither, with reason. **From the plan: semi-Eulerian** (only D and E odd). Scheme: neither, more than 2 odd vertices (B1ft, B1ft).
+**(c) 2.** A Hamiltonian cycle: ACEDFBA, or ABFDECA reversed (the only cycle of the printed plan, read two ways). Scheme: ACEDBFA (M1ft A1ft).
+**(d) 2.** Preferred property for a museum: Hamiltonian, a round tour without revisiting a room (M1 A1; any sensible alternative).
+**Printed defects (major):** the scheme graph has 10 edges, adding B–C; its (b) follows from that; its cycle ACEDBFA uses D–B, which is in neither graph, so it is not a cycle at all. The follow-through codes may protect a correct graph (J).
+Own check: disagrees with the scheme in (a)–(c) as above.
+
+### L-50 — isomorphism
+DA. 5 marks. Q p33; scheme p44; no report.
+Givens: G1: two triangles BCD and AFE joined by BA, CF, DE. G2: triangles 1-2-3 and 4-5-6 joined by 15, 26, 34.
+**(a) 3.** Show isomorphic. A↔1, B↔5, C↔6, D↔4, E↔3, F↔2 (all 9 edges map; checked), or equivalent. M1 mapping; A1 triangles to triangles; A1 all correct.
+**(b) 2.** A simple connected 3-regular graph on 6 vertices not isomorphic to these: K3,3 (the only other; checked). M1 meets the specification; A1 not isomorphic.
+Printed defect: the A1 note for (b) breaks off after "not isomorphic to".
+Own check: agrees.
+
+### L-51 — add edges to a square and a segment
+DA. 5 marks. Q p33; scheme p45; report p58.
+**(a) 1.** Connected: 1 edge, with a drawing. B1.
+**(b) 2.** Hamiltonian: 2 edges, any Hamiltonian extension, cycle shown. B1 B1.
+**(c) 2.** Eulerian: 2 edges, both ends of the segment to the same corner of the square. B1 B1.
+Report: generally good; only a minority saw that two edges suffice for Eulerian.
+Own check: agrees.
+
+### L-52 — two floor plans
+DA. 7 marks. Q p34; scheme pp45-46; no report.
+Givens: plans with doors. Ground floor (corridor Gc): G5–Gc, G5–G4, G4–G3, G3–Gc, G2–Gc, G1–Gc, G1–G2. First floor (Fc): F5–F6, F6–Fc, F5–F4, F4–F1, F4–F3, F3–F2, F2–F1, F1–Fc.
+**(a) 2, (b) 2.** Draw both graphs. M1 corridor vertex, A1 ground floor; M1 F1 correct, A1 first floor (a combined "4" is printed part-way down the list).
+**(c) 3.** Ground floor Eulerian, all degrees even (B1); first floor semi-Eulerian, F1 and F4 odd (B1); interpretation (B1): ground floor, every door once in a round tour; first floor, only as a path from F1 to F4 or back, otherwise door F1–F4 is used twice.
+Own check: agrees (graphs match the plans).
+
+### L-53 — 1 to 8 joined when they differ by 1 or 2
+DA. 11 marks. Q p34; scheme pp46-47; report p58.
+Givens: 13 edges; degrees 2,3,4,4,4,4,3,2.
+**(a) 3.** Draw (chain of triangles). M1; A1 ("two D", probably two triangles, J); A1 rest.
+**(b) 3.** Why semi-Eulerian: two odd vertices, 2 and 7 (B1). A trail, e.g. 23124354657687 (M1 A1; checked).
+**(c) 2.** A Hamiltonian cycle, e.g. 124687531 (M1 A1). It is the only one, up to direction.
+**(d) 3.** All paths of length 4 from 1 to 8: 13578, 13568, 13468, 12468 (checked). M1; A1 for two; A1 rest.
+Report: some confused Eulerian trails and Hamiltonian cycles; some who knew the terms struggled to write them down.
+Own check: agrees.
+
+### L-54 — degrees m and 2m
+DA. 7 marks. Q pp34-35; scheme p47; report p58.
+Givens: simple graph on A–F; deg A = m, the other five 2m.
+**(a) 2.** Sum 11m is even so m is even (B1); 0 < 2m < 6 so m = 2 (B1); ½ for a sensible incomplete argument.
+**(b) 3.** Draw: degrees 2,4,4,4,4,4 (11 edges). M1; A1 (degree of A = 2 and an attempt at the rest); A1 rest. Scheme figure: K5 on B–F with edge DE replaced by D-A-E.
+**(c) 2.** Number of graphs: 10, one for each choice of A's two neighbours (checked: 10 labelled graphs, all isomorphic). M1 A1.
+Printed defects: "1lm" for 11m; "SA" in a mark note.
+Report: reasoning in (a) rather poor; the report's remark about showing non-planarity does not belong to this question; the last part discriminated well.
+Own check: agrees. (J) "number of graphs" means labelled graphs; unlabelled there is one.
+
+### L-55 — who has not worked together
+DA. 7 marks. Q p35; scheme pp48-49; report p58.
+Givens: students a–f; worked-together pairs ab, ad, ae, bd, bf, cd, ce, cf, ef.
+**(a) 3.** Draw G. M1; A2, −1 each error.
+**(b) 1.** Draw K6. B1.
+**(c) 3.** Draw the complement: ac, af, bc, be, de, df (a 6-cycle), M1 A1; say it shows the allowed pairings (B1). Two full pairings exist: {ac, be, df} and {af, bc, de}.
+Report: caused few problems.
+Own check: agrees.
+
+### L-56 — shortest path, then route inspection
+DB (shortest path, route inspection). 11 marks. Q pp35-36; scheme pp50-51; report p58.
+Givens: A–G, metres. AC 200, CD 400, AB 150, BC 450, CF 400, CE 500, DE 75, DG 200, EF 50, EG 100, BF 75, FG 200. Total 2800.
+**(a) 5.** Shortest A to G with a "simple algorithm (not complete enumeration)"; the question says the answer alone gets no credit.
+Working expected: Dijkstra label boxes (order, final value, working values). Order and labels: A 1 (0), B 2 (150), C 3 (200), F 4 (225), E 5 (275; 700 replaced), D 6 (350; 600 replaced), G 7 (375; 425 replaced). Route ABFEG, 375.
+Scheme: M1 Dijkstra; A1 working values; A1 labels; B1 route; B1 length.
+**(b) 6.** Why not Eulerian: odd vertices B, C, D, G (B1). BC+DG = 350+175 = 525 (B1); BD+CG = 200+550 (B1); BG+CD = 225+400 (B1). Route from A, e.g. ACABCDEDGEGFECFBA (B1; checked). Length 2800+525 = 3325 (B1).
+Report: (a) evidence of the algorithm often lacking; (b) only a minority considered all pairings systematically.
+Own check: agrees.
+
+### L-57 — pump states
+DA. 9 marks. Q p36; scheme pp51-52; report p59.
+Givens: three pumps, one switched at a time; states such as (A,B,C) and (~A,B,C).
+**(a) 3.** Draw the 8-state graph (a cube). M1; A2, −1 each error or omission; a 3-D cube accepted.
+**(b) 2.** Show isomorphic to a drawn cube with vertices 1–8, edges 12, 13, 14, 25, 26, 35, 37, 46, 47, 58, 68, 78. A correct map: (A,B,C)→1; ~A, ~B, ~C singly → 2, 3, 4; (~A,~B,C)→5, (~A,B,~C)→6, (A,~B,~C)→7; all off → 8. Any of the 48 cube symmetries is valid. M1 A1.
+**(c) 2.** Paths of three edges from all-on to all-off: 6. M1 A1. **(d) 2.** Paths of five edges, none repeated: 6 (same whether edges or vertices may not repeat; checked). M1 A1.
+**Printed defect:** the scheme's map sends (~A,~B,C)→5 and (A,~B,~C)→7 while sending ~C→2 and ~A→4; then 2–5 and 4–7 are not edges, so it is not an isomorphism. Swapping 5 and 7 repairs it.
+Report: answered well; some thought a degree count proved isomorphism; many correct counts in (c), (d) with no working, which risks all method marks if wrong.
+Own check: disagrees with the scheme's (b) map only.
+
+### L-58 — K5, K3,3 and a subgraph
+DA. 4 marks. Q pp36-37; scheme p52; report p59.
+**(a) 1.** Sketch K5. B1. **(b) 1.** Sketch K3,3. B1.
+**(c) 2.** Givens: G with AE, AG, AH, BC, BE, BG, BH, CF, DE, DH, EF, FG, FH. Draw a subgraph isomorphic to K5 or K3,3: K3,3 on {A, B, F} and {E, G, H} (the only one; no K5; checked). M1 K3,3; A1 correct.
+**Printed defects:** the scheme labels the top row A, B, C; C is joined only to B and F, so the third label must be F. The small drawings in (b) and (c) lack the middle vertical edge.
+Report: almost all drew K5 and K3,3; most looked for K3,3 and were credited for that reasoning even without finding it. ("K" is printed for K5.)
+Own check: agrees in substance; disagrees with the printed label.
+
+### L-59 — K4,4
+DA. 7 marks. Q p37; scheme pp52-53; report p59.
+Givens: "the graph is K4,4", parts A–D and P–S.
+**Printed defect (major):** the figure lacks edges B–Q and C–R.
+**(a) 3.** Meaning of Hamiltonian cycle with an example from G. B1 closed; B1 B1 for "every vertex exactly once" (the scheme prints no example). An example valid in the figure as drawn and in K4,4: APBRDQCSA.
+**(b) 2.** Number of Hamiltonian cycles, not counting reversal: (4×3×3×2×2)/2 = 72 (M1, A1). For the drawn figure it is 20 (by script).
+**(c) 2.** Meaning of non-planar: edge crossings cannot be avoided (B1); a K3,3 subgraph, e.g. delete D and S with their edges (B1). In the figure as drawn that deletion does not give K3,3, but {A,B,D}|{P,R,S} and {A,C,D}|{P,Q,S} are K3,3 subgraphs, so the drawn graph is still non-planar (checked).
+Report: (a) well answered, (b) not: very few could do the count; most knew Kuratowski's theorem.
+Own check: agrees for true K4,4.
+
+---
+
+## Across the entries
+
+- **Bare answers.** The schemes do not say what a correct answer without working earns, except: L-14(b)(i) (and by its note (c)) need the order shown when only the matrix is marked; L-56(a) says on the question that the answer alone gets no credit. Where a scheme gives a separate B1 for a length or total (L-2, L-3, L-6, L-20, L-24, L-56), that mark appears to stand alone (J).
+- **Working layouts seen in schemes.** Minimum spanning tree: edge list in selection order with lengths, then a labelled drawing (L-2, L-3, L-6); struck-through rejected edges (L-17); a cumulative sketch per stage (L-36). Route inspection: odd vertices, the three pairings with totals, the repeated edges, total, then a vertex list or vertex counts (L-7, L-10, L-20, L-24, L-29, L-47, L-56). Shortest path: label boxes with order, final and working values (L-56 only).
+- **Ties.** No algorithm question in this pack has a tie that changes a result.
+- **Topic spread (J).** Entries mainly on other Decision topics (spanning trees, route inspection, travelling salesman, shortest path) or bipartite matching representation are labelled in the index; all were solved and recorded.
+
+## Not done, unresolved
+
+- No page was skipped. Figures were read by eye and from embedded images; this record has had no independent audit.
+- To settle (not settled by these sources): whether a Hamiltonian cycle and its reverse count once (L-30, L-34 against L-59); whether "graph" in L-13 allows multiple edges.
