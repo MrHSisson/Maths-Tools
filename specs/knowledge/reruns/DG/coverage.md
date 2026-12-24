@@ -1,6 +1,6 @@
 # DG Binary operations: coverage
 
-Status: audited once by agents (round 1); the fixes have not yet been rechecked. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+Status: audited twice by agents, no blocker found; the round 2 fixes have not been rechecked. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
 
 ## Specification
 
@@ -46,9 +46,15 @@ No extract prints answers to its exercises, so exercise results in `cases.md` ar
 - Textbook part: all 82 textbook pages and 4 specification pages viewed; all 258 rows re-derived by hand, some tables by script. No blocker; 15 discrepancies.
 - The findings were applied and are listed in [correction-register.md](correction-register.md). When applying them, the clause lists in catalogues.md 2.1 and the row counts were compared again by script.
 
+## Round 2 audit (fresh agents) and its fixes
+
+- Exam part: all specification and exam pages viewed again; all 26 entries recomputed. No blocker; 8 discrepancies.
+- Textbook part: all 82 textbook pages viewed again; all 258 rows compared. No blocker; 7 discrepancies and 3 notes.
+- The fixer re-opened only the pages needed to check the findings, not every page, and recorded the outcome in [correction-register.md](correction-register.md).
+
 ## Not checked
 
-- The round 1 fixes have not been rechecked by a separate agent.
+- The round 2 fixes have not been rechecked by a separate agent.
 - Proof rows in `cases.md` were checked by argument, not written out in full. Finite tables were transcribed from page images, so a transcription slip cannot be ruled out in every case.
 - The locators in catalogues.md section 3 were not checked one by one, and not every single page locator elsewhere was re-opened.
 - Demand tags, clause codes, levels and family groupings are judgements. The audit checked family membership, the chain table and demand tags; textbook rows' clause codes were not separately judged.

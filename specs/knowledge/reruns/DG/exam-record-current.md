@@ -1,6 +1,6 @@
 # DG Binary operations: current exam record and specification
 
-Status: audited once by agents (round 1); the fixes have not yet been rechecked. Not independently approved.
+Status: audited twice by agents, no blocker found; the round 2 fixes have not been rechecked. Not independently approved.
 
 Sources: `spec.pdf` (A level 7367, version 1.1, 19 October 2017, printed pages 31-32), `AS.pdf` (AS 7366, version 1.2, 11 January 2018, printed pages 23-24), `C.pdf` (questions, 17 pages), `Cm.pdf` (mark schemes and examiner reports, 28 pages). Page numbers below are PDF page numbers: `Q p` = `C.pdf`, `S p` = `Cm.pdf` scheme, `R p` = `Cm.pdf` report.
 
@@ -589,7 +589,7 @@ Report coverage: reports exist for C-1 to C-13 and C-20 to C-23 (R p24-28). Ther
 Facts about these pages only; marking detail is per entry above and nothing here is a general marking rule.
 
 - **Cayley tables.** Asked in C-5, C-8, C-9, C-11, C-12, C-14, C-19, C-20; chosen from options in C-3; read in C-17, C-22. Entries are row operation column. C-19 is the only entry whose completed table is not symmetric, and its printed cells show that order (other tables are unaffected by it). Grids arrive with headings (C-5, C-8, C-9, C-11, C-19, C-20), or without headings (C-12(d)(ii), C-14). The order of headings is fixed where printed.
-- **Commutativity or associativity proofs from a formula:** C-6, C-13, C-15, C-24, and as one axiom in C-26. Counterexample for non-associativity: C-8(a), C-9, C-15, C-20, C-24.
+- **Commutativity or associativity proofs from a formula:** C-6, C-13, C-15, and as one axiom in C-26. Counterexample for non-associativity: C-8(a), C-9, C-15, C-20, C-24.
 - **One-mark choose-the-answer entries:** C-1, C-3, C-7, C-18, C-22, C-23, C-25. A right choice with no working is the whole mark.
 - **Tie handling and order of choices:** no DG entry has a stepwise algorithm with ties. Where several answers are valid (generators, counterexamples, isomorphisms), they are listed in the entry.
 
@@ -603,6 +603,7 @@ Facts about these pages only; marking detail is per entry above and nothing here
 | C-21(a)(i) | S p19 | M1 and A1 rows worded identically |
 | C-21(b)(ii) | S p20 | H listed as {1, −1, i, −1} |
 | C-24 | Q p16 | Definition of min laid out without brace or spacing |
+| C-26(c) | S p23 | The concluding sentence infers isomorphism from a one-to-one mapping alone, with no preservation statement (the mapping shown does preserve it). The first mark is for "the generator" of G, which has two (1 and 3) |
 
 ## Read and not read
 

@@ -1,6 +1,6 @@
 # DG Binary operations: the combined textbook
 
-Status: audited once by agents (round 1); the fixes have not yet been rechecked. Not independently approved.
+Status: audited twice by agents, no blocker found; the round 2 fixes have not been rechecked. Not independently approved.
 
 This is the readable account of the topic, put together from the specification, five textbook extracts and the current exam pack. There is no legacy exam pack for DG. Lookup tables, counts and printed defects are in [catalogues.md](catalogues.md). Source codes (`C7`, `C8`, `H7`, `O15`, `O31`, `C-n`) are explained there. **(J)** marks a judgement, grouping or reasoning made here rather than printed in a source.
 
@@ -46,7 +46,7 @@ To show closure: show that a general result has the required form (a matrix of t
 
 - a ≡ b (mod n) means a − b is a multiple of n, so a = b + kn for an integer k (H7 p106; O15 p474).
 - The **residue** is the remainder, 0 ≤ r < n (C7 p3; O15 p475). This includes negative numbers: −2 ≡ 3 (mod 5).
-- +ₙ and ×ₙ work on {0, 1, …, n − 1}: add or multiply as usual, then reduce (H7 p106; O15 p476). Sums, differences, products and powers may be reduced before or after calculating (O15 pp.474-475).
+- +ₙ and ×ₙ work on {0, 1, …, n − 1}: add or multiply as usual, then reduce (H7 p106; O15 p476). Sums, differences and products may be reduced before or after calculating. In a power only the base may be reduced, never the exponent: a ≡ b gives aᵏ ≡ bᵏ with the same k (O15 pp.474-475). For example 2⁶ ≡ 4 (mod 5), but reducing the exponent to 1 would give 2.
 - **Division is not one of the rules.** 2x ≡ 4y (mod 12) does not give x ≡ 2y (mod 12) (H7 Ex7.1 Q7).
 - A question's set need not be all the residues: {1, 2, 3, 4} mod 5 (C-5), {0, 2, 4, 6} mod 8 (C-14), {1, 7, 8, 11, 12, 18} mod 19 (C-8). The exam also writes operations such as x + y + 8 (mod m) on all the integers or positive integers, and then "equals" means "is congruent to" (C-13, C-23, C-26; J).
 
@@ -70,14 +70,14 @@ To show closure: show that a general result has the required form (a matrix of t
   - it is carried over from another associative operation by an invertible function (H7 Ex7.1 Q2);
   - a small table matches a known associative operation after renaming (C7 Ex7B Q6);
   - check every triple in a very small table (O15 Ex15.1B Q2).
-- **To disprove it**: one triple, both sides worked out, shown to differ, and a conclusion (C-9(b)(ii), C-15(b), C-20(b)(ii), C-24).
+- **To disprove it**: one triple, both sides worked out, shown to differ, and a conclusion (C-8(a), C-9(b)(ii), C-15(b), C-20(b)(ii), C-24).
 - Trying one triple and finding the sides equal proves nothing (H7 Ex7.3 Q6 asks for one case, then assumes the rest).
 - A symmetric table does **not** make an operation associative (C-20; C7 mixed practice Q7). Commutative and associative are independent: ab + 1 is commutative and not associative (C-15); matrix multiplication is associative and not commutative (C-18).
 
 ### 2.5 Cayley tables (AS)
 
 - A **Cayley table** shows a∗b for every pair from a finite set. H7 (p108) also calls it a combination table.
-- **Reading order**: the entry in **row a, column b** is a∗b (C7 p7; H7 p108 and p115; O15 p471). The exam prints no sentence saying so. The one exam table where it matters (C-19) has printed cells that fix it the same way.
+- **Reading order**: the entry in **row a, column b** is a∗b (C7 p7; H7 p115; O15 p471). The exam prints no sentence saying so. The one exam table where it matters (C-19) has printed cells that fix it the same way.
 - **Composition of transformations or functions is different.** Row then column means "a followed by b" in C8 (p5-6) and O15 (p473), but the **column** one is done **first** in H7 (p115) and in O31 (pp.940, 944). Read the book's or question's own statement each time.
 - What a finished table shows: closure (every entry in the set), commutativity (symmetry), identity (a row and column repeating the headings), inverses (where the identity appears), self-inverses (identity on the leading diagonal). It does not show associativity at a glance.
 - (A level: groups) In a **group** table every element appears exactly once in each row and each column (C8 p4; H7 p111 note: a "Latin square"). This catches errors. The property is necessary, not sufficient: the table of a − b (mod 3) has it and is not a group (J).
@@ -89,6 +89,7 @@ To show closure: show that a general result has the required form (a matrix of t
 - **Show a given element is the identity**: combine it with a general element on each side (or one side and quote commutativity), get the element back, conclude (C-2(a), C-4(a), C-16(c)).
 - **Find it from a formula**: solve a∗e = a; the answer must not depend on a, must be in S, and must work on the other side too (C-26(a); C7 Ex7B Q1).
 - **Find it from a table**: the element whose row repeats the column headings and whose column repeats the row headings (C-5(b), C-11(b), C-17(a)(i); O15 p471).
+- **Find an unknown modulus, given the identity** (C-13(b)): x∗e ≡ x for every x makes the constant left over a multiple of the modulus, so the modulus **divides** it. In C-13 it divides 11, and (k − 8)² + 10 ≥ 10 rules out 1, leaving 11. "Modulus = the constant" is not a general rule: a left-over constant of 12 would give several divisors to test.
 - **Show there is none**: the only candidate is not in the set (C7 WE7.9b); e would have to change with a, or works on one side only (H7 E7.3, Ex7.1 Q10; O15 assessment Q7); no row and column repeat the headings (C7 Ex7B Q5).
 
 ### 2.7 Inverses (AS)
@@ -147,7 +148,7 @@ H7 (pp.112, 121) and O31 (pp.942, 955) print "smallest **non-negative** n". That
 ### 2.11 Lagrange's theorem
 
 - For a **finite** group, the order of every subgroup divides the order of the group (C8 p9; H7 p117; O31 p948).
-- **It only rules orders out.** A factor need not be the order of any subgroup (H7 p117; C8 p9), and it says nothing about how many subgroups there are (C-10(c)).
+- **It only rules orders out.** A factor need not be the order of any subgroup (H7 p117; C8 p9), and in general it does not tell you how many subgroups there are (C-10(c)). Prime order is the exception, because only orders 1 and p are possible (C-12(a)).
 - Consequences: the period of an element divides the order of the group (H7 p117; O31 p948). A group of prime order p has only the two subgroups {e} and itself, is cyclic, and every element except e generates it (C-12(a); C8 pp.7, 9-10; H7 p117 discussion).
 - **To use it in an answer**: give the order of the group, name the theorem (or state it), and say what divides or does not divide (C-8(c)(i), C-12(a), C-21(b)(i)).
 
@@ -188,7 +189,7 @@ A polygon's **full** symmetry group has order 2n, so "symmetries of a square" (o
 - O31 (p952) says to choose the matching of some elements "arbitrarily". Elements must first have the same period, and the table check is what makes the choice safe (J).
 - **To show two groups are not isomorphic**, find a property that isomorphism keeps and they do not share: order; one cyclic and one not; one abelian and one not; different numbers of self-inverse elements; different periods; different numbers of subgroups of a given order (H7 p118; O31 p954; C8 WE8.11). Then conclude (C-10(b)(ii)).
 - Sharing these properties does not by itself prove isomorphism (J).
-- **To name a group isomorphic to G**: find whether it is cyclic first, then use the table above (C-8(c)(iii), C-12(b)(ii), C-19(c)).
+- **To name a group isomorphic to G**: find whether it is cyclic first, then use the table above (C-8(c)(iii), C-10(a)(ii), C-12(b)(ii), C-19(c)).
 
 ## 3. Choosing a method (J)
 
@@ -201,7 +202,9 @@ A polygon's **full** symmetry group has order 2n, so "symmetries of a square" (o
 | A formula | identity or inverse | the equation a∗e = a, or a∗x = e |
 | A rule and a small set | anything about identity, inverses, closure | building the table |
 | A table | identity | the row and column that repeat the headings |
-| A partly filled table | complete it | commutativity (mirror cells), the Latin property in a group, or associativity on a known triple |
+| A partly filled table | complete it | the rule or relations, if given; then commutativity (mirror cells), the Latin property in a group, or associativity on a known triple |
+| An element or a group | a generator, whether cyclic, or the order of ⟨g⟩ | successive powers until the identity appears |
+| The identity and an unknown modulus | find the modulus | x∗e ≡ x: the modulus divides the constant left over |
 | "Group?" | show | all four axioms and a conclusion |
 | "Group?" | disprove | the quickest axiom to break (closure, then identity, then inverses, then associativity) |
 | A group | possible subgroup orders | Lagrange |
@@ -243,7 +246,7 @@ From the examiner reports (there are reports for C-1 to C-13 and C-20 to C-23 on
 - **Identity**: checking one side only, or no concluding statement (C-2(a), C-4(a), C-11(b)); using the wrong identity (C-10(b)(i)).
 - **Inverses and equations**: assuming the inverse of a is 1/a (C-2(b)); algebra slips (C-4(b), C-13(b)); missing one self-inverse (C-5(c)) or adding extra ones (C-9(a)(ii)).
 - **Modular work**: not reducing, or adding instead of multiplying, and the reverse (C-5(a), C-12(d)(ii), C-20(a)); arithmetic slips or not understanding multiplication mod 19 (C-8(b)(i)).
-- **Commutativity and associativity**: too little working (C-13(a)(i)); incomplete argument or poor notation (C-6); expansion errors, or testing commutativity when associativity was asked (C-8(a)); working out both expressions and not completing the argument (C-9(b)(ii)) or not stating that they differ (C-20(b)(ii)); not showing both sides reach the same expression (C-13(a)(ii)); taking a symmetric table to mean associative (C-20(b)(ii)).
+- **Commutativity and associativity**: too little working (C-13(a)(i)); incomplete argument or poor notation (C-6); expansion errors, or testing commutativity when associativity was asked (C-8(a)); working out both expressions and not completing the argument (C-9(b)(ii)) or not stating that they differ (C-20(b)(ii)); not understanding the associativity test, or not showing both sides reach the same expression (C-13(a)(ii)); taking a symmetric table to mean associative (C-20(b)(ii)).
 - **Concluding**: no final statement that the failed property means "not a group" (C-8(a)), or that the claim is true or false (C-11(c)).
 - **Closure**: quoting the general definition instead of saying why this set is closed (C-12(d)(i)).
 - **Cyclic and generators**: a full table with a bare claim of "cyclic" (C-10(a)(i)); finding all the powers but not saying why that makes a generator (C-21(a)(i)).

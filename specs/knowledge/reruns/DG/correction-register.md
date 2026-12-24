@@ -1,6 +1,6 @@
 # DG Binary operations: correction register
 
-Status: audited once by agents (round 1); the fixes have not yet been rechecked. Not independently approved.
+Status: audited twice by agents, no blocker found; the round 2 fixes have not been rechecked. Not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), and the exam record). This register is for faults found **in this folder**.
 
@@ -52,6 +52,38 @@ No blocker. Discrepancies 1 to 15 ([report](agent-audit/round1-books.md)); each 
 | 13 | C8 p12 prints O for 0 | Recorded as C8-D10 |
 | 14 | H7 p106 cited for something it does not say | Fixed (roadmap 2.1) |
 | 15 | H7 E7.10 tables are in matching order | Added to H7-D3 |
+
+## Round 2 audit: current exam pack and specification
+
+No blocker. Eight discrepancies ([report](agent-audit/round2-current.md)); all accepted.
+
+| No. | Finding | Handling |
+|---|---|---|
+| 1 | "Says nothing about how many subgroups" too absolute | Fixed: prime order is the exception (roadmap 2.11) |
+| 2 | Reducing powers: only the base | Fixed (roadmap 2.2) |
+| 3 | No method for an unknown modulus (C-13(b)) | Added (roadmap 2.6 and 3.1) |
+| 4 | Partly filled table: given rule missing | Added first (roadmap 3.1) |
+| 5 | No method row for generators | Added (roadmap 3.1) |
+| 6 | C-26(c) scheme fault missing from the defect lists | Added to the record and catalogues 9.2 |
+| 7 | C-24 listed among proofs | Removed (record) |
+| 8 | Incomplete example lists | Fixed (catalogues 7 and 8.1; roadmap 2.4, 2.14, 5) |
+
+## Round 2 audit: textbooks
+
+No blocker. Seven discrepancies and three notes ([report](agent-audit/round2-books.md)).
+
+| No. | Finding | Handling |
+|---|---|---|
+| 1 | O31 p947: a wrong printed reason | Recorded as O31-D13; row in cases.md changed |
+| 2 | ⊕ written as + (C7 WE7.3) | Fixed |
+| 3 | × written as x | Fixed in the C7, C8 and H7 rows; "2x2" and "3x3" also changed in all books |
+| 4 | ^ used for both powers and the book's operation | The operation is now ∧ in those rows and in catalogues 7 |
+| 5 | Powers: base only | Fixed (same as current finding 2) |
+| 6 | C7 row and column warning misworded | Fixed (books-notes) |
+| 7 | H7 p108 cited for table layout | p115 cited (books-notes, roadmap 2.5) |
+| Note | C8 page locators | Fixed: p11 and p14 |
+| Note | Small printed slips | Added to books-notes for C8 WE8.10, O15 Assessment Q2 and Q10, O31 p950 and p953. **Rejected** for C8 WE8.7a: it cites WE8.6 for the set, which WE8.6 does introduce as a subgroup of WE8.5; its own note cites WE8.5 for the table |
+| Note | C8-D5 may refer to the cyclic group in Q4(b) | Added as (J); the verdict "false as printed" is unchanged |
 
 ## Open points (not faults that can be fixed from the sources)
 

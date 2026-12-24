@@ -1,6 +1,6 @@
 # DG textbook cases
 
-Status: audited once by agents (round 1); the fixes have not yet been rechecked. Not independently approved.
+Status: audited twice by agents, no blocker found; the round 2 fixes have not been rechecked. Not independently approved.
 
 Sources: C7 (Cambridge ch.7, 12 pages), C8 (Cambridge ch.8, 16 pages), H7 (Hodder ch.7, printed pp.106-121), O15 (Oxford ch.15, printed pp.467-482), O31 (Oxford ch.31, printed pp.939-960). All 82 pages of the five extracts were viewed as images. C7 and C8 page numbers are PDF pages; the others are printed pages. No extract prints answers to its exercises: for exercise rows the last column is this pass's own result, and for worked examples it records the check of the printed solution. Finite tables, sets and matrix sets were checked by script; infinite cases by hand argument. Defect codes are listed in books-notes.md. Textbook questions carry no marks (marks printed by a book are not recorded).
 
@@ -50,15 +50,15 @@ Rows: C7 9, C8 0, H7 3, O15 15, O31 0 (total 27).
 
 | Locator | DG code | Given | Asked | Conditions | What differs | Result found here |
 |---|---|---|---|---|---|---|
-| C7 Before you start Q2 p1 | DG1 | Two 2x2 matrices | a sum; b product | - | Matrix recall | (13 2; -3 3); (36 10; -12 -1) |
+| C7 Before you start Q2 p1 | DG1 | Two 2×2 matrices | a sum; b product | - | Matrix recall | (13 2; -3 3); (36 10; -12 -1) |
 | C7 WE7.1 p2 | DG1 | Six expressions in x, y, z, positive integers | Which are binary operations | Two inputs, one output | x^2 and x^2+y^2+z^2 rejected for input count, not closure | Agrees (J: x^2 read as a one-input rule) |
-| C7 WE7.2 p2-3 | DG1 | + - x ÷ | Which are closed on Z+ | Closure = output in the set | Counterexample for - and ÷ | Agrees |
-| C7 WE7.3 p3 | DG1 | Unit-edge polygons &lt;N>; join along one edge | <3>+<4>; &lt;x>+&lt;y>; closed? | Not along more than one edge | Non-numerical set | &lt;x>+&lt;y> = &lt;x+y-2> as printed; ignores edges that become collinear (C7-D1) |
+| C7 WE7.2 p2-3 | DG1 | + - × ÷ | Which are closed on Z+ | Closure = output in the set | Counterexample for - and ÷ | Agrees |
+| C7 WE7.3 p3 | DG1 | Unit-edge polygons &lt;N>; join along one edge | <3>⊕<4>; &lt;x>⊕&lt;y>; closed? | Not along more than one edge | Non-numerical set | &lt;x>⊕&lt;y> = &lt;x+y-2> as printed; ignores edges that become collinear (C7-D1) |
 | C7 WE7.4 p3 | DG1 | Matrices (k 0; 0 1), k real | Closed under addition? multiplication? | - | Form of the result | Addition no (corner becomes 2); multiplication yes. Agrees |
-| C7 WE7.5 p4 | DG1 | Modulus N >= 2 | Show +_N and x_N are closed | - | General proof by x = kN + a | Result true; printed "positive integer k" wrong (C7-D2) |
-| C7 Ex7A Q1 p6 | DG1 | {a,b,c}: equal inputs give itself, unequal give the third | a^c | - | Rule in words | b |
+| C7 WE7.5 p4 | DG1 | Modulus N >= 2 | Show +_N and ×_N are closed | - | General proof by x = kN + a | Result true; printed "positive integer k" wrong (C7-D2) |
+| C7 Ex7A Q1 p6 | DG1 | {a,b,c}: equal inputs give itself, unequal give the third | a∧c | - | Rule in words | b |
 | C7 MP1 p11 | DG1 | x⊕y = (4x+3y) mod 5 | 2⊕4 (choice) | - | - | 0 (A) |
-| C7 MP2 p11 | DG1 | Table on {0,1,2,3} | (1^2)^3 (choice) | - | - | 3 (D) |
+| C7 MP2 p11 | DG1 | Table on {0,1,2,3} | (1∧2)∧3 (choice) | - | - | 3 (D) |
 | H7 E7.1 p107 | DG1 | abs(x-y) on R; + on Z-; x/(1-y) on R; scalar product in 2D | Binary operation? closed? | Defined for every pair | Separates "not a binary operation" from "not closed" | yes/yes; yes/yes; not binary; binary, not closed. Agrees |
 | H7 Ex7.1 Q6 p109 | DG1 | Day of week, train time, 14-digit number | Answer and link to modular arithmetic | - | Context | Wednesday; 03:17; no (ends in 3) |
 | H7 Ex7.1 Q7 p110 | DG1 | Two congruence implications mod 12 | Prove or disprove | - | Division is not allowed | (i) true; (ii) false, x = 6, y = 0 |
@@ -87,7 +87,7 @@ Rows: C7 13, C8 1, H7 6, O15 8, O31 0 (total 28).
 | C7 WE7.6 p4 | DG2 | Matrices (k 0; 0 1) | Prove multiplication commutative | Real commutativity may be quoted | Special matrix form | Agrees |
 | C7 WE7.7 p5 | DG3 | Polygon operation of WE7.3 | Prove associative | Real associativity may be quoted | Both bracketings reduce to &lt;x+y+z-4> | Agrees |
 | C7 Ex7A Q2 p6 | DG2 | Same operation | Commutative? | - | - | Yes |
-| C7 Ex7A Q3 p6 | DG3 | Same operation | Show not associative using a^b^c | - | Counterexample with three different letters | (a^b)^c = c, a^(b^c) = a |
+| C7 Ex7A Q3 p6 | DG3 | Same operation | Show not associative using a∧b∧c | - | Counterexample with three different letters | (a∧b)∧c = c, a∧(b∧c) = a |
 | C7 Ex7A Q4 p6 | DG2 | Subtraction mod 3 | Show not commutative | - | Counterexample | 1-2 = 2, 2-1 = 1 |
 | C7 Ex7A Q5 p6 | DG1, DG2 | Matrices (0 a; a 2a) | a closed under +; b commutative | a real | General proof | Sum is (0 a+b; a+b 2(a+b)); commutes |
 | C7 Ex7A Q6 p6 | DG3 | x#y = (x+2y) mod 4 on {0,1,2,3} | a (2#1)#2, 2#(1#2); b prove (a#b)#0 = a#(b#0); c not associative | - | The test values in a agree, so a different counterexample is needed for c | a both 0; b both a+2b; c (0#0)#1 = 2, 0#(0#1) = 0 |
@@ -98,16 +98,16 @@ Rows: C7 13, C8 1, H7 6, O15 8, O31 0 (total 28).
 | C7 MP7 p12 | DG2, DG6, DG3 | Table on {1..5} | a commutative?; b inverses (Y2); c associative? | - | Commutative with identity and inverses but not associative, not a Latin square | yes; identity 3, 1-5, 2-4, 3 self; no: (1∘1)∘2 = 4, 1∘(1∘2) = 2 |
 | C7 MP8 p12 | DG2, DG3 | A@B = (A+2B)^2 mod 4 | a not commutative; b only values 0, 1; c associative or not | Set not stated (C7-D5) | A@B = A^2 mod 4 | 0@1 = 0, 1@0 = 1; associative since A^4 = A^2 mod 4 |
 | C8 Before you start Q2 p2 | DG2 | Table on {a,b,c} | Commutative? | - | Not the third-letter table of C7 | No |
-| H7 E7.2 p107-108 | DG2, DG3 | 2x2 matrix product; abs(x-y); + on Z-; scalar product | Commutative? associative? | - | Scalar product: bracketed triple undefined | no/yes; yes/no; yes/yes; yes/no. Agrees |
+| H7 E7.2 p107-108 | DG2, DG3 | 2×2 matrix product; abs(x-y); + on Z-; scalar product | Commutative? associative? | - | Scalar product: bracketed triple undefined | no/yes; yes/no; yes/yes; yes/no. Agrees |
 | H7 Discussion p109 | DG2, DG4 | A Cayley table | How to see commutativity | - | - | symmetry in the leading diagonal |
-| H7 Ex7.1 Q1 p109 | DG1, DG2, DG3 | +m and xm | Prove closed, commutative, associative | General m | - | inherited from integer arithmetic through remainders |
+| H7 Ex7.1 Q1 p109 | DG1, DG2, DG3 | +m and ×m | Prove closed, commutative, associative | General m | - | inherited from integer arithmetic through remainders |
 | H7 Ex7.1 Q2 p109 | DG3, DG1 | x◇y = f^-1(f(x)•f(y)), • associative | Prove ◇ associative; find x◇y for two f | f invertible; domain not stated (H7-D5) | Transported operation | (x+3)(y+3)-3; (3xy-2x-2y+1)/(2xy-x-y) |
 | H7 Ex7.1 Q9 p110 | DG3 | Union, intersection | Associative? | - | Sets | both associative |
 | H7 Ex7.1 Q10 p110 | DG3, DG5 | (a1,a2)∘(b1,b2) = (a1+b2, a2+b1) | associative?; right and left identities; criticise a cancellation argument | - | Right identity only; argument rebrackets | not associative; P = (0,0); Q depends on A; no J; the conclusion B = C is true but step 2 is invalid |
 | O15 E2 p468 | DG2 | a^b; a+b on N | Commutative? | - | Counterexample against a general reason | no; yes. Agrees |
 | O15 E3 p469 | DG3 | 2a+b; ab on R | Associative? | - | Both bracketings expanded | no; yes. Agrees |
 | O15 Ex15.1A Q6 p470 | DG2, DG3 | Seven operations (a-g) on number sets | associative? commutative? | - | min and max included | a neither; d neither; b, c, e, f, g both |
-| O15 Ex15.1A Q8 p470 | DG2, DG3, DG5, DG6 | Real 2x2 matrices | a product not commutative; b sum associative, commutative; c identities and general inverses | - | Matrix proofs | I, adjugate over determinant when det not 0; zero matrix, -M |
+| O15 Ex15.1A Q8 p470 | DG2, DG3, DG5, DG6 | Real 2×2 matrices | a product not commutative; b sum associative, commutative; c identities and general inverses | - | Matrix proofs | I, adjugate over determinant when det not 0; zero matrix, -M |
 | O15 Ex15.1B Q2 p472 | DG3 | Tables i, ii | Verify associative | - | Exhaustive or by recognising a cyclic pattern | associative |
 | O15 Check and review Q2 p477 | DG3 | a/b on R; a^2+b^2 on Z; ab/(a+b) on R+ | Associative? | a/b is not defined on all of R (O15-D4) | - | no; no; yes |
 | O15 Check and review Q3 p477 | DG2 | Same three | Commutative? | - | - | no; yes; yes |
@@ -128,9 +128,9 @@ Rows: C7 7, C8 2, H7 4, O15 15, O31 2 (total 30).
 | C7 MP10 p12 | DG4 | As MP9 with columns instead of rows | What happens | - | Still unique, different table | rows 331, 212, 123 |
 | C8 Ex8A Q2 p8 | DG4 | +5 | Table | - | - | cyclic pattern |
 | C8 MP12 p16 | DG3, DG12, DG4 | Part table on {1..6}; group like the triangle group; identity 4, {1,4,6} a subgroup | a, b use 1\*2\*3 and 2\*1\*3; c complete | - | Deduce entries from associativity | 3\*3 = 4; 5\*3 = 1; unique completion rows 635124, 546213, 214365, 123456, 361542, 452631 |
-| H7 opening prompt p106 | DG4 | Empty 3x3 grid | Fill with 1,2,3, none repeated in a line | - | Latin square idea | several (12 squares) |
-| H7 E7.4 p109 | DG4, DG6 | x4 on {0,1,2,3} | Cayley table | - | 0 and 2 lack inverses | Agrees |
-| H7 Ex7.1 Q3 p109 | DG4 | +5; x7 | Write both tables | - | - | cyclic pattern; mod 7 table includes 0 |
+| H7 opening prompt p106 | DG4 | Empty 3×3 grid | Fill with 1,2,3, none repeated in a line | - | Latin square idea | several (12 squares) |
+| H7 E7.4 p109 | DG4, DG6 | ×4 on {0,1,2,3} | Cayley table | - | 0 and 2 lack inverses | Agrees |
+| H7 Ex7.1 Q3 p109 | DG4 | +5; ×7 | Write both tables | - | - | cyclic pattern; mod 7 table includes 0 |
 | H7 Ex7.1 Q4 p109 | DG4, DG3, DG5, DG6 | abs(x-y) on {0..4} | table; closed?; associative?; identity?; inverses? | - | All self-inverse yet not associative | closed; (1\~1)\~2 = 2, 1\~(1\~2) = 0; identity 0; each self-inverse |
 | O15 Ex15.1B Q3 p472-473 | DG4, DG5, DG6, DG3 | {1,-1,i,-i} | table; identity; inverses; associative? | - | Complex numbers | 1; ±1 self, i and -i; yes |
 | O15 Ex15.1B Q4 p473 | DG1, DG4, DG5, DG6 | Rotation matrices n pi/2 | members; is + a binary operation; table; identity; inverses; geometry | - | Table headed by n | no for +; n = 0; 1 and 3, 2 self; rotations of a square |
@@ -146,7 +146,7 @@ Rows: C7 7, C8 2, H7 4, O15 15, O31 2 (total 30).
 | O15 Assessment Q4 p480 | DG4, DG5, DG6 | ab/2 on {-2,2} | table; identity; inverses | - | - | 2; both self |
 | O15 Assessment Q6 p481 | DG4, DG5, DG6, DG1 | +5; 18^12 | table; identity; inverses; remainder mod 5 | - | - | 0; 1-4, 2-3; remainder 1 |
 | O15 Assessment Q8 p481 | DG4, DG6 | Rotation matrices 90, 180, 270, 0 | table; inverses | Stem calls S a group (A level word) | - | A-C, B and D self |
-| O15 Assessment Q10 p482 | DG4, DG5, DG6 | 3x3 rotation matrices n pi/3, n = 1..6 (Full A Level) | table; identity; inverse of M2; the self-inverse element | - | Two elements are self-inverse (O15-D6) | M_a M_b = M_(a+b mod 6); M6; M4; M3 (and M6) |
+| O15 Assessment Q10 p482 | DG4, DG5, DG6 | 3×3 rotation matrices n pi/3, n = 1..6 (Full A Level) | table; identity; inverse of M2; the self-inverse element | - | Two elements are self-inverse (O15-D6) | M_a M_b = M_(a+b mod 6); M6; M4; M3 (and M6) |
 | O31 p940-941 opening demonstration | DG4, DG5, DG6, DG3, DG8 | Six permutations of 1, 2, 3 and their table | compose two; identity; inverses; associativity of one triple | Columns are applied first, rows second | Worked illustration | table verified as a non-abelian group of order 6; a, b, f self-inverse, c and d inverse |
 | O31 E1 p941 | DG4, DG5, DG6, DG8 | +4 on {0,1,2,3} | table; closed; identity; inverses | - | - | yes; 0; 0 and 2 self, 1-3. Agrees |
 
@@ -177,7 +177,7 @@ Rows: C7 8, C8 3, H7 4, O15 12, O31 1 (total 28).
 | O15 p471 worked text | DG4, DG5, DG6 | {1,-1} under × | Read identity and inverses from a table | - | Three-step strategy | Agrees |
 | O15 E5 p472 | DG5, DG6 | Table on {a,b,c,d} | identity; self-inverses | - | - | d; b and d. Answers agree, but the printed working says c∗d = d where the table gives c∗d = c (O15-D7) |
 | O15 Ex15.1B Q1 p472 | DG5, DG6 | Four tables (i-iv) | identity and inverse of each element | - | orders 3, 4, 4, 5 | i c (a-b); ii a (b-d); iii B, all self; iv A (B-D, C-E) |
-| O15 Ex15.1B Q7 p473 | DG1, DG5, DG6, DG2 | Eight 3x3 diagonal ±1 matrices (boxed Full A Level) | why binary; identity; self-inverses; commutative | - | 3x3 | closed; I; all eight; commute |
+| O15 Ex15.1B Q7 p473 | DG1, DG5, DG6, DG2 | Eight 3×3 diagonal ±1 matrices (boxed Full A Level) | why binary; identity; self-inverses; commutative | - | 3×3 | closed; I; all eight; commute |
 | O15 Ex15.2B Q3 p476 | DG5, DG6 | Tables of Q1, Q2 | identity; which have inverses | - | - | 0,0,0,1,1; every element |
 | O15 Check and review Q4 p477-478 | DG5, DG6 | Same three | identity and inverses where they exist | - | None of the three has a two-sided identity | none, so no inverses |
 | O15 Check and review Q5 p478 | DG5, DG6, DG2 | Table on {A..E} | identity; inverses; why commutative | - | One entry looks misprinted (O15-D5) | E; A-D, B-C, E self; symmetric |
@@ -191,19 +191,19 @@ Rows: C7 0, C8 3, H7 10, O15 0, O31 9 (total 22).
 
 | Locator | DG code | Given | Asked | Conditions | What differs | Result found here |
 |---|---|---|---|---|---|---|
-| C8 WE8.1 p3 | DG8 | {1,2} under x3 | Show it is a group | Associativity inherited from reals | Full four-axiom check with table | Agrees |
+| C8 WE8.1 p3 | DG8 | {1,2} under ×3 | Show it is a group | Associativity inherited from reals | Full four-axiom check with table | Agrees |
 | C8 Ex8A Q7 p8 | DG8, DG9 | Diagonal matrices (a 0; 0 b), a, b nonzero | Show a group under multiplication | - | Infinite matrix group | identity I, inverse (1/a, 1/b) |
 | C8 MP11 p16 | DG4, DG8 | x\*y = (x+3y) mod 6 on {0..5} | a table; b why not a group; c all subsets T giving a group | - | Associative but no identity | {0}, {2}, {4}, {0,3}, {1,4}, {2,5} |
 | H7 E7.5 p111 | DG8, DG4 | +5 | Table; group? | - | Associativity quoted | group (Z5,+). Agrees |
-| H7 Ex7.2 Q3 p111 | DG8, DG4 | {1,2,3,4} x5 | Group? | - | - | yes |
+| H7 Ex7.2 Q3 p111 | DG8, DG4 | {1,2,3,4} ×5 | Group? | - | - | yes |
 | H7 Ex7.2 Q4 p111 | DG8 | Four rotation matrices | Group? | - | - | yes (cyclic, order 4) |
 | H7 Ex7.2 Q5 p111 | DG8 | {1,i,-1,-i} | Group? | - | Complex numbers | yes |
 | H7 Ex7.2 Q6 p111 | DG6, DG8 | Two rectangles of entries in a group table | x, y in terms of a, b | - | Non-commutative care | x = a^-1 b, y = ab |
-| H7 Ex7.2 Q7 p111 | DG8, DG9, DG2 | Four families of 2x2 matrices | Which are groups; which abelian | - | Infinite groups | (i) not; (ii) group, not abelian; (iii) abelian group; (iv) group, not abelian |
-| H7 Ex7.3 Q6 p113 | DG3, DG8, DG7, DG9 | {1,3,9,11} x16 | one associativity instance; group; periods; cyclic | Associativity assumed after (i) | Demonstration is not proof | periods 1,4,2,4; generator 3 |
-| H7 Ex7.4 Q2 p116 | DG8, DG9 | Sets mod 15; {1..7} x8 | show two abelian groups and one not; why x8 set fails; find subgroups of orders 2, 4 | - | Identity need not be 1 | {3,6,9,12} has identity 6; {2,5,8,14} not closed; {1,3}, {1,5}, {1,7}; {1,3,5,7} |
+| H7 Ex7.2 Q7 p111 | DG8, DG9, DG2 | Four families of 2×2 matrices | Which are groups; which abelian | - | Infinite groups | (i) not; (ii) group, not abelian; (iii) abelian group; (iv) group, not abelian |
+| H7 Ex7.3 Q6 p113 | DG3, DG8, DG7, DG9 | {1,3,9,11} ×16 | one associativity instance; group; periods; cyclic | Associativity assumed after (i) | Demonstration is not proof | periods 1,4,2,4; generator 3 |
+| H7 Ex7.4 Q2 p116 | DG8, DG9 | Sets mod 15; {1..7} ×8 | show two abelian groups and one not; why ×8 set fails; find subgroups of orders 2, 4 | - | Identity need not be 1 | {3,6,9,12} has identity 6; {2,5,8,14} not closed; {1,3}, {1,5}, {1,7}; {1,3,5,7} |
 | H7 Ex7.4 Q3 p116 | DG8, DG9, DG12 | Four functions | group; not Klein; nature | x not -1, 0, 1 | - | cyclic of order 4 |
-| H7 Ex7.4 Q4 p116 | DG8, DG7 | Four 2x2 matrices with 0.6, 0.8 | group; periods | Associativity assumed | Reflections that are not axis reflections | Klein: 1,2,2,2 |
+| H7 Ex7.4 Q4 p116 | DG8, DG7 | Four 2×2 matrices with 0.6, 0.8 | group; periods | Associativity assumed | Reflections that are not axis reflections | Klein: 1,2,2,2 |
 | O31 Ex31.1A Q1 p942 | DG4, DG5, DG6, DG8 | ×5 on {0,..,4} | table; closed; identity; inverses; is it a group | 0 kept in the set | Non-example | closed; 1; 1 and 4 self, 2-3, 0 none; not a group |
 | O31 Ex31.1A Q2 p942 | DG4, DG5, DG8, DG9 | +6 on {0,..,5} | table; closed; identity; show group; abelian | - | - | 0; group; abelian (symmetric) |
 | O31 Ex31.1A Q3 p942 | DG4, DG5, DG3, DG8 | abs(x-y) on {0,1,2,3} | table; closed; identity; claim it is a group | - | Fails only on associativity | closed; 0; each self-inverse; not a group: (1,2,3) gives 2 and 0 |
@@ -237,7 +237,7 @@ Rows: C7 0, C8 8, H7 9, O15 0, O31 10 (total 27).
 
 | Locator | DG code | Given | Asked | Conditions | What differs | Result found here |
 |---|---|---|---|---|---|---|
-| C8 WE8.3 p4-5 | DG7, DG8 | ({B,D}, x) in WE8.2 | Show subgroup | Associativity inherited | - | Agrees |
+| C8 WE8.3 p4-5 | DG7, DG8 | ({B,D}, ×) in WE8.2 | Show subgroup | Associativity inherited | - | Agrees |
 | C8 WE8.4 p5 | DG7 | Same group | a proper or improper: {B,D}, {B,C,D}; b trivial subgroup | - | One set is not a subgroup at all | proper; neither; {B}. Agrees |
 | C8 WE8.6 p6 | DG9 | Same group | Subgroups of order 1 and 2 | - | Five of order 2 | Agrees |
 | C8 Ex8A Q5 p8 | DG9 | Square group of WE8.5 | Proper subgroup containing X and Y | - | - | {O,Q,X,Y} |
@@ -255,14 +255,14 @@ Rows: C7 0, C8 8, H7 9, O15 0, O31 10 (total 27).
 | H7 Ex7.5 Q5 p118 | DG9, DG7 | Eight matrices with A^4 = I, B^2 = I, BA = A^3 B | simplify products; periods; the three order-4 subgroups; cyclic? | - | Abstract D4 | A, A^3 periods 4; other non-identity 2; only &lt;A> cyclic |
 | H7 Ex7.6 Q9 p120 | DG9, DG6, DG7, DG12 | Units mod 20 | table; inverses; periods; all subgroups and which are isomorphic; two other sets | - | - | 8 subgroups; {1,3,7,9} and {1,9,13,17} cyclic, {1,9,11,19} Klein; J not a group; K cyclic, not isomorphic |
 | O31 E1 p946-947 | DG9, DG7 | (Q,+) in (R,+); {x >= 1} in non-zero reals under × | show subgroup; show not | Subgroup test: non-empty, identity, closed, inverses | Infinite groups | second fails on inverses. Agrees |
-| O31 E2 p947 | DG7, DG9 | Table on {a,b,c,d} | all non-trivial subgroups | Group itself counts as non-trivial | Lists all subsets containing a | {a,b} and the whole group. Agrees |
+| O31 E2 p947 | DG7, DG9 | Table on {a,b,c,d} | all non-trivial subgroups | Group itself counts as non-trivial | Lists all subsets containing a | {a,b} and the whole group. Answer agrees; one printed reason is wrong (O31-D13) |
 | O31 Ex31.2A Q1 p948 | DG9 | (Z,+) in (R,+) | Show subgroup | Infinite | - | follows the test |
 | O31 Ex31.2A Q2 p948 | DG9 | Rotations within all symmetries of the triangle | Show subgroup | - | - | C3 inside D3 |
 | O31 Ex31.2A Q3 p948 | DG7, DG9 | {1,2,3,4} under ×5 | all proper subgroups | Trivial subgroup counts as proper | - | {1}, {1,4} |
 | O31 Ex31.2A Q4 p948 | DG7, DG9 | +4 | all non-trivial subgroups | Whole group counts | - | {0,2} and the group |
 | O31 Ex31.2A Q5 p948 | DG7, DG12 | C4; group of Q4 | only one proper non-trivial subgroup; relation to C4 | - | Isomorphism asked before 31.3 | {e, r2}; isomorphic |
 | O31 Ex31.2A Q6 p948 | DG7, DG9 | Klein group table | all proper subgroups | Trivial counts | - | {a}, {a,b}, {a,c}, {a,d} |
-| O31 Ex31.2A Q7 p948 | DG9 | {I, -I} in invertible real 2x2 matrices | Show subgroup | - | Matrix group | closed, I, -I self-inverse |
+| O31 Ex31.2A Q7 p948 | DG9 | {I, -I} in invertible real 2×2 matrices | Show subgroup | - | Matrix group | closed, I, -I self-inverse |
 | O31 Check and review Q3 p957 | DG10, DG7, DG9 | D3 table | possible orders; trivial subgroup; all proper subgroups | - | - | 1,2,3,6; {r0}; {r0}, three of order 2, rotations |
 
 ## Lagrange's theorem (DG10)
@@ -297,17 +297,17 @@ Rows: C7 0, C8 7, H7 9, O15 0, O31 8 (total 24).
 | C8 WE8.9 p9-10 | DG11, DG10 | Cyclic group of prime order p | Show every non-identity element generates | - | Proof | Statement true; printed proof faulty (C8-D2) |
 | C8 WE8.10 p10 | DG11 | Square group | Show no single element generates it | - | Periods | Agrees |
 | C8 Ex8B Q2 p13 | DG11 | <2> under +6 | Construct | - | - | {0,2,4} |
-| C8 Ex8B Q7 p13 | DG11, DG8, DG12 | 3 under x7 | a table; b verify group; c isomorphic to C6 | - | - | order 3,2,6,4,5,1; 3 generates |
+| C8 Ex8B Q7 p13 | DG11, DG8, DG12 | 3 under ×7 | a table; b verify group; c isomorphic to C6 | - | - | order 3,2,6,4,5,1; 3 generates |
 | C8 Ex8B Q8 p13 | DG11, DG8 | 1 under x\*y = (x+2y) mod 6 | a table generated; b not a group | "Generated" by a non-associative operation (C8-D6) | Powers taken from the left | {1,3,5}: rows 315, 531, 153; no identity, not associative |
 | C8 MP3 p15 | DG11 | 5 under x\*y = (x+3y) mod 6 | Table generated | Operation on Z6 not a group | - | {2,5}, identity 2 |
 | C8 MP9 p16 | DG11, DG9 | Order 15, a of period 3, b not a power of a | a elements; b powers of ab; c proper non-trivial subgroups | Under-specified (C8-D7) | - | with b of period 5: a^i b^j; (ab)^n = a^n b^n; {1,a,a^2}, {1,b,..,b^4} |
 | H7 Discussion p112 | DG9 | - | Are cyclic groups always abelian | - | - | yes, powers commute |
-| H7 Activity 7.1 p112 | DG9, DG4 | {1,2,4,8} x15 | Show cyclic by table | - | - | generator 2 (or 8) |
+| H7 Activity 7.1 p112 | DG9, DG4 | {1,2,4,8} ×15 | Show cyclic by table | - | - | generator 2 (or 8) |
 | H7 E7.7 p113 | DG11 | {1,i,-1,-i} | Generators | - | - | i, -i; printed table has one wrong entry (H7-D2) |
-| H7 Ex7.3 Q2 p113 | DG11, DG4 | <4> under x7 | Table | - | - | {1,4,2} |
+| H7 Ex7.3 Q2 p113 | DG11, DG4 | <4> under ×7 | Table | - | - | {1,4,2} |
 | H7 Ex7.3 Q4 p113 | DG11 | C5, C6, C7, C8, Cn | which elements generate; condition for a^k | - | Leads to coprimality | C5, C7 all non-identity; C8 a, a^3, a^5, a^7; gcd(k,n) = 1 |
 | H7 Ex7.3 Q5 p113 | DG11, DG1 | Wheel with 20 seats, steps of n pi/10 | Why n = 9 is safe; other n | - | Context | n coprime to 20 (1,3,7,9,11,13,17,19 mod 20) |
-| H7 opening of section 4, p114 | DG9 | {1,3,5,7} x8 | Is it cyclic | - | Introduces Klein group | no |
+| H7 opening of section 4, p114 | DG9 | {1,3,5,7} ×8 | Is it cyclic | - | Introduces Klein group | no |
 | H7 Ex7.4 Q5 p116 | DG11 | D4 | express all in R, X; defining relations | - | Two generators | H = R^2, S = R^3, A = RX, Y = R^2 X, B = R^3 X |
 | H7 Ex7.4 Q6 p116 | DG11 | D_n | generated by R, X with relations | - | General proof | 2n elements R^k, X R^k |
 | O31 Ex31.1B Q2 p945 | DG11, DG9 | Rotations of a regular hexagon (C6) | all generators; abelian claim | - | - | r1, r5; yes |
@@ -325,7 +325,7 @@ Rows: C7 0, C8 6, H7 4, O15 0, O31 4 (total 14).
 
 | Locator | DG code | Given | Asked | Conditions | What differs | Result found here |
 |---|---|---|---|---|---|---|
-| C8 WE8.5 p5-6 | DG9, DG8 | Square | Construct symmetry group | "followed by": row then column | Diagrams and 8x8 table; associativity assumed | Table checked by script: all 64 entries agree with row-then-column |
+| C8 WE8.5 p5-6 | DG9, DG8 | Square | Construct symmetry group | "followed by": row then column | Diagrams and 8×8 table; associativity assumed | Table checked by script: all 64 entries agree with row-then-column |
 | C8 WE8.7 p7 | DG9 | Rotations {O,P,Q,R}; Z4 | Write both tables | - | Set up for isomorphism | Agrees |
 | C8 Ex8A Q1 p8 | DG9 | Regular hexagon | Order of symmetry group (choice) | - | - | 12 (D) |
 | C8 Ex8A Q8 p8 | DG9, DG2 | Equilateral triangle | a construct symmetry group; b abelian? | - | - | order 6; not abelian |
@@ -346,13 +346,13 @@ Rows: C7 0, C8 3, H7 9, O15 0, O31 17 (total 29).
 
 | Locator | DG code | Given | Asked | Conditions | What differs | Result found here |
 |---|---|---|---|---|---|---|
-| C8 WE8.11 p11-12 | DG12 | {1,2} x3 vs WE8.2; two order-4 subgroups; rotations vs Z4 | a, b not isomorphic; c isomorphic | - | Three arguments: order, self-inverses or subgroup count, mapping generator to generator | Agrees: O-0, P-1, Q-2, R-3 (P-3, R-1 also works) |
+| C8 WE8.11 p11-12 | DG12 | {1,2} ×3 vs WE8.2; two order-4 subgroups; rotations vs Z4 | a, b not isomorphic; c isomorphic | - | Three arguments: order, self-inverses or subgroup count, mapping generator to generator | Agrees: O-0, P-1, Q-2, R-3 (P-3, R-1 also works) |
 | C8 Ex8B Q3 p13 | DG10, DG12 | Group of Q2 | Use Lagrange to show isomorphic to C3 | - | Prime order | order 3, so cyclic |
-| C8 Ex8B Q5 p13 | DG11, DG12 | <3> under x10 | a construct; b show isomorphic to a group of Q4 | - | - | a {1,3,7,9}, cyclic of order 4; **b is false** against Q4's group (C8-D5) |
+| C8 Ex8B Q5 p13 | DG11, DG12 | <3> under ×10 | a construct; b show isomorphic to a group of Q4 | - | - | a {1,3,7,9}, cyclic of order 4; **b is false** against Q4's group (C8-D5) |
 | H7 E7.10 p119 | DG12 | (Z4,+) and {1,i,-1,-i} | Show isomorphic | - | Printed reason is only "one-to-one correspondence" (H7-D3) | isomorphic: 0-1, 1-i, 2-(-1), 3-(-i) |
 | H7 Ex7.6 Q1 p119 | DG12 | Abelian, non-abelian | Cannot be isomorphic | - | Proof | - |
-| H7 Ex7.6 Q2 p119 | DG12, DG9 | R+ under x, R under + | Isomorphic | Infinite groups (beyond DG12) | log map | - |
-| H7 Ex7.6 Q3 p119 | DG12, DG9 | diag(a,a) under +; (1 0; b 1) under x | Isomorphic | Infinite (beyond DG12) | - | a to b |
+| H7 Ex7.6 Q2 p119 | DG12, DG9 | R+ under ×, R under + | Isomorphic | Infinite groups (beyond DG12) | log map | - |
+| H7 Ex7.6 Q3 p119 | DG12, DG9 | diag(a,a) under +; (1 0; b 1) under × | Isomorphic | Infinite (beyond DG12) | - | a to b |
 | H7 Ex7.6 Q4 p119 | DG12, DG4 | Order 4 {e,a,b,c} | four cases for ab, ba; tables | - | Classification | (a) one table, (d) three; (b), (c) impossible (checked by search) |
 | H7 Ex7.6 Q5 p119 | DG12 | Z6, D3 | Isomorphic? | - | - | no |
 | H7 Ex7.6 Q6 p120 | DG12, DG4 | Orders 2 and 3 | all isomorphic; Latin square | - | - | e.g. {1, w, w^2} |

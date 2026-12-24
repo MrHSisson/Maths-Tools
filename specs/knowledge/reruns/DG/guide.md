@@ -1,6 +1,6 @@
 # DG Binary operations: entry page
 
-Status: **audited once by agents (round 1); the fixes have not yet been rechecked. Not independently approved.** Exam chains and question styles are not yet written. Nothing here designs a tool or claims that one can be built from it.
+Status: **audited twice by agents, no blocker found; the round 2 fixes have not been rechecked. Not independently approved.** Exam chains and question styles are not yet written. Nothing here designs a tool or claims that one can be built from it.
 
 AQA Further Maths, Decision, section DG. AS covers DG1 to DG6 (operations, commutativity, associativity, Cayley tables, identity, inverses). A level adds DG7 to DG12 (groups, subgroups, Lagrange, generators, isomorphism of finite groups).
 
@@ -33,7 +33,7 @@ AQA Further Maths, Decision, section DG. AS covers DG1 to DG6 (operations, commu
 
 ## Before relying on it
 
-- One agent built the exam record, one the textbook rows and notes, and one the combined files. Two agents then audited them once and found no blocker; the fixes since have not been rechecked. No person has approved any of it.
+- One agent built the exam record, one the textbook rows and notes, and one the combined files. Agents then audited them in two rounds and found no blocker; the round 2 fixes have not been rechecked. No person has approved any of it.
 - Several printed statements in the textbooks are wrong, including a definition of period, three false tasks or answers and a test for non-isomorphism stated too strongly. Read [catalogues.md section 9](catalogues.md) before copying anything from a book.
 - The books disagree on two things that change answers: whether closure is part of "binary operation", and which of two composed transformations a table does first.
 - The current exam pack prints no series, year or level, and has no examiner report for nine entries.

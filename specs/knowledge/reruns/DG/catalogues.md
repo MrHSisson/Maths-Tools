@@ -1,6 +1,6 @@
 # DG Binary operations: catalogues
 
-Status: audited once by agents (round 1); the fixes have not yet been rechecked. Not independently approved.
+Status: audited twice by agents, no blocker found; the round 2 fixes have not been rechecked. Not independently approved.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark chains are to be in `chains.md` (written separately; not yet in this folder).
 
@@ -111,7 +111,7 @@ The pack prints no series, year or level. An entry is called AS when every part 
 | Isomorphic | Same structure | ≅ |
 | Number sets | ℕ, ℤ, ℤ⁺, ℤ⁻, ℚ, ℝ | ℕ starts at 1 (O15 p468); ℤₙ with addition (H7) |
 
-**Operation symbols.** The exam invents a new symbol for most questions: ∗ (C-2, C-3, C-12, C-15, C-26), ◊ (C-4), ∇ (C-6), ♦ (C-9), ⊗ (C-10, C-23), ⊕ (C-13), ⊙ (C-17), ▲ (C-19), • (C-20), Δ (C-24), and ×ₙ, +ₙ. The books add others (∘, ■, ◇, ★, #, @, ^). A symbol means only what the question says (C7 p2).
+**Operation symbols.** The exam invents a new symbol for most questions: ∗ (C-2, C-3, C-9(a)(ii), C-12, C-15, C-16(a), C-26), ◊ (C-4), ∇ (C-6), ♦ (C-9), ⊗ (C-10, C-23), ⊕ (C-13), ⊙ (C-17), ▲ (C-19), • (C-20), Δ (C-24), and ×ₙ, +ₙ. The books add others (∘, ■, ◇, ★, #, @, and a small caret, written ∧ here). A symbol means only what the question says (C7 p2).
 
 **Symmetry labels differ by book.** C8: O, P, Q, R (rotations), W, X, Y, Z (reflections of a square). H7: I, P, Q, U, V, W (triangle); I, R, H, S, X, Y, A, B (square). O31: r₀, r₁, r₂, m₁, m₂, m₃.
 
@@ -289,6 +289,7 @@ C-3, C-9, C-17 and C-20 also give commutativity as a property to use; they are n
 | Not reducing, wrong modular operation, arithmetic | C-5(a), C-8(b)(i), C-12(d)(ii), C-20(a) |
 | One self-inverse missed, or extra ones claimed | C-5(c), C-9(a)(ii) |
 | Too little working, poor notation or incomplete argument | C-6, C-13(a) |
+| Associativity test not understood | C-13(a)(ii) |
 | Bracket expansions wrong, or commutativity tested instead of associativity | C-8(a) |
 | Failed axiom not linked to "not a group" | C-8(a) |
 | Two expressions evaluated but the argument not completed | C-9(b)(ii) |
@@ -348,7 +349,7 @@ C-3, C-9, C-17 and C-20 also give commutativity as a property to use; they are n
 | C7-D2 | C7 p4 | "positive integer k" should be any integer |
 | H7-D3 | H7 E7.10 p119 | Isomorphism concluded from a one-to-one matching alone (the printed tables are in matching order) |
 
-The other printed defects (C7-D1, D5, S1; C8-D1, D3, D4, D6-D10; H7-D5, D6; O15-D1-D4, D6; O31-D3-D11) are described in [books-notes.md](books-notes.md).
+The other printed defects (C7-D1, D5, S1; C8-D1, D3, D4, D6-D10; H7-D5, D6; O15-D1-D4, D6; O31-D3-D11, D13) are described in [books-notes.md](books-notes.md).
 
 One further point, beyond the specification (J): C8 p9 says a group of order 12 might or might not have subgroups of orders 2, 3, 4 and 6. By results outside this course, those of orders 2, 3 and 4 always exist; only 6 can be missing. Nothing in DG depends on it.
 
@@ -362,6 +363,7 @@ One further point, beyond the specification (J): C8 p9 says a group of order 12 
 | C-21(a)(i) | Two scheme rows are worded identically |
 | C-21(b)(ii) | The scheme lists the group as {1, −1, i, −1}; the last element should be −i |
 | C-24 | The definition of min is set out without a brace or spacing |
+| C-26(c) | The scheme concludes isomorphism from a one-to-one mapping alone (the same fault as H7-D3 in a textbook), and speaks of "the generator" of a group that has two |
 
 ### 9.3 Conflicts the sources leave open
 
