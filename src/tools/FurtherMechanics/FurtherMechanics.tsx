@@ -2,7 +2,7 @@ import { SpecLanding, type SpecChapter, type SpecLink } from "../../shared/compo
 import { ALL_TOOLS, STUDIO_PAGE } from "../../registry";
 import { useMemo } from "react";
 import { useRestyle } from "../../shared/useRestyle";
-import { CHAPTERS, GENERAL_RESOURCES, CHECK_NOTES, MECHANICS_TOOLS, MECHANICS_PAIRINGS, MECHANICS_PLANNED, MECHANICS_GROUPS, MECHANICS_EXAM, type MechSubRef } from "./mechanicsSpec";
+import { CHAPTERS, GENERAL_RESOURCES, CHECK_NOTES, MECHANICS_TOOLS, MECHANICS_PAIRINGS, MECHANICS_PLANNED, MECHANICS_GROUPS, MECHANICS_EXAM, MECHANICS_EXAM_PLAN, type MechSubRef } from "./mechanicsSpec";
 
 // Further Mechanics: the landing page for the AQA 7367 mechanics option (MA–ME). The look and behaviour are the shared
 // SpecLanding page (the same as Decision Maths); this file supplies the words and reads each chapter's tools from the registry,
@@ -42,6 +42,7 @@ const buildChapters = (studio: boolean): SpecChapter[] => CHAPTERS.map((c) => ({
   ...(c.id === "MC" ? REVISION : [])],
   groups: (MECHANICS_GROUPS[c.id] ?? []).filter((g) => !g.hidden).map((g) => ({ heading: g.heading, devOnly: g.devOnly, links: g.links.flatMap(linkOf(studio)) })),
   exam: MECHANICS_EXAM[c.id] ? (l => (l[0] ? { text: MECHANICS_EXAM[c.id].text, link: l[0] } : undefined))(linkOf(studio)(MECHANICS_EXAM[c.id].ref)) : undefined,
+  examPlan: MECHANICS_EXAM_PLAN[c.id],
 }));
 
 

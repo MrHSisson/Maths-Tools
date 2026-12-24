@@ -189,3 +189,14 @@ export const MECHANICS_PLANNED: Record<string, { label: string; a2?: boolean }[]
 export const MECHANICS_EXAM: Record<string, { text: string; ref: MechSubRef }> = {
   MA: { text: "A short multi-part question in the style of the paper: state or show dimensions, check a formula, or find the powers in a model.", ref: da("exAny", "Exam-style questions", "exam") },
 };
+
+/** the planned Exam Questions tab, by category and exact type (a mock-up, Developing-tools mode only). The types are the exam chains of
+ *  specs/knowledge/reruns/MA/chains.md; chains 7 to 13 are one question, predict a formula, with a different opening part. */
+export const MECHANICS_EXAM_PLAN: Record<string, { name: string; text: string; types: string[] }[]> = {
+  MA: [
+    { name: "Circle your answer", text: "One mark, one choice from four.", types: ["A dimension", "The consistent formula"] },
+    { name: "Consistency", text: "Argue that a formula works dimensionally.", types: ["Show it is consistent"] },
+    { name: "Dimensions from a formula", text: "Find or show dimensions using a given formula.", types: ["A constant", "A constant and what it is", "A quantity"] },
+    { name: "Predict a formula", text: "Find the powers in a model, often after an opening part.", types: ["Powers only", "Show a dimension first", "Dimensionless constant", "Explain [k] = 1", "State force first", "Recall a constant first", "Reject a model"] },
+  ],
+};

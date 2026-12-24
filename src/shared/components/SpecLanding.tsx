@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { rememberHubView } from "../homeTarget";
+import { ExamPlanMockup, type ExamCategory } from "./ExamPlanMockup";
 import { Home, ChevronLeft, ChevronRight, Info, FileText, ExternalLink, Lock } from "lucide-react";
 import { PAGE_BG } from "../colors";
 import { useLayoutMode } from "../layoutMode";
@@ -64,6 +65,8 @@ export interface SpecChapter {
   groups?: { heading: string; links: SpecLink[]; /** shown in Developing-tools mode only */ devOnly?: boolean }[];
   /** the chapter's exam-style practice: one prominent card, with the one generator it opens */
   exam?: { text: string; link: SpecLink; /** every kind of exam question, one row each (the mixed question first); defaults to `link` alone */ links?: SpecLink[] };
+  /** the new Exam Questions tab, still a mock-up: in Developing-tools mode it is shown in place of `exam` */
+  examPlan?: ExamCategory[];
 }
 
 interface SpecLandingProps {
@@ -370,9 +373,10 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
           const showsA2 = chapter.statements.some(x => !x.as || x.a2Adds) || cards.some(t => t.skills.some(l => !l.as));
           const practiseCards = cards.filter(t => !t.revision), revisionCards = cards.filter(t => t.revision);
           const examShown = !!chapter.exam && (planning || chapter.exam.link.live);
+          const examMock = planning && !!chapter.examPlan;
           const hasLegacy = planning && chapter.statements.some(x => x.legacy.length > 0 || x.note);
           const hasBanks = planning && SHOW_OLDER_PAPERS && chapter.resources.length > 0;
-          const has: Record<SectionKey, boolean> = { glance: !!chapter.glance, practise: practiseCards.length > 0 || uncovered.length > 0, flashcards: revisionCards.length > 0, exam: examShown || hasLegacy || hasBanks };
+          const has: Record<SectionKey, boolean> = { glance: !!chapter.glance, practise: practiseCards.length > 0 || uncovered.length > 0, flashcards: revisionCards.length > 0, exam: examShown || examMock || hasLegacy || hasBanks };
           const current: SectionKey = showGlance ? "glance" : section && has[section] ? section : (["practise", "flashcards", "exam"] as const).find(k => has[k]) ?? "practise";
           return (
             <div>
@@ -430,7 +434,9 @@ export function SpecLanding(p: SpecLandingProps): JSX.Element {
                   </section>
                 )}
 
-                {current === "exam" && examShown && chapter.exam && (() => {
+                {current === "exam" && examMock && <ExamPlanMockup categories={chapter.examPlan!} />}
+
+                {current === "exam" && !examMock && examShown && chapter.exam && (() => {
                   const rows = (chapter.exam.links ?? [chapter.exam.link]).filter(l => planning || l.live);
                   return (
                     <section className={`${card} overflow-hidden`}>
