@@ -1,6 +1,6 @@
 # DG Binary operations: correction register
 
-Status: two audit rounds and a chain check found no blocker; the final fixes have not been rechecked. Not independently approved.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker; only the four small fixes made after the last check have not been rechecked. Not independently approved.
 
 Defects printed **in the sources** are listed elsewhere ([catalogues.md section 9](catalogues.md), [books-notes.md](books-notes.md), and the exam record). This register is for faults found **in this folder**.
 
@@ -104,6 +104,17 @@ No blocker. Thirteen discrepancies ([report](agent-audit/round-chains.md)); each
 | 11 | Generator style: C-12(b)(i) and C-26(c) | Fixed (styles) |
 | 12 | Not associative may be shown in letters | Fixed (styles) |
 | 13 | C-26(a) inverse mark not mentioned | Added (styles) |
+
+## Changed-lines check
+
+| No. | Finding | Handling |
+|---|---|---|
+| 1 | Unknown-modulus method assumed only a constant is left over | Condition stated (roadmap 2.6 and method table) |
+| 2 | "Never the exponent" too strong on its own | Now "reduce only the base by the modulus" |
+| 3 | Powers reach the identity only in a group | "In a group" added |
+| 4 | Chains 25 and 26 did not point to chain 21 (b)(ii) | Cross-reference added |
+
+Not changed: chain 18 does not list the values in the three wrong tables, so its distractors cannot be copied from the chain (see the question page).
 
 ## Open points (not faults that can be fixed from the sources)
 

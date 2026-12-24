@@ -1,6 +1,6 @@
 # DG Binary operations: catalogues
 
-Status: two audit rounds and a chain check found no blocker; the final fixes have not been rechecked. Not independently approved.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker; only the four small fixes made after the last check have not been rechecked. Not independently approved.
 
 The lookup layer for the folder. The readable account is [roadmap.md](roadmap.md). Mark-by-mark chains are in [chains.md](chains.md), and similar parts are grouped in [styles.md](styles.md).
 

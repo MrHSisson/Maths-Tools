@@ -1,6 +1,6 @@
 # DG Binary operations: current exam record and specification
 
-Status: two audit rounds and a chain check found no blocker; the final fixes have not been rechecked. Not independently approved.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker; only the four small fixes made after the last check have not been rechecked. Not independently approved.
 
 Sources: `spec.pdf` (A level 7367, version 1.1, 19 October 2017, printed pages 31-32), `AS.pdf` (AS 7366, version 1.2, 11 January 2018, printed pages 23-24), `C.pdf` (questions, 17 pages), `Cm.pdf` (mark schemes and examiner reports, 28 pages). Page numbers below are PDF page numbers: `Q p` = `C.pdf`, `S p` = `Cm.pdf` scheme, `R p` = `Cm.pdf` report.
 

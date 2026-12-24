@@ -1,6 +1,6 @@
 # DG Binary operations: question styles
 
-Status: two audit rounds and a chain check found no blocker; the final fixes have not been rechecked. Not independently approved.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker; only the four small fixes made after the last check have not been rechecked. Not independently approved.
 
 This is a loose layer on top of the chains, for finding related questions. It is a judgement, not a rule, and it changes nothing in the chains. The first table groups whole chains that look alike. The sections after it gather single parts that keep coming back in different chains, with each part's own marks in square brackets. Marks differ from question to question, so take them from the chain you are building from.
 

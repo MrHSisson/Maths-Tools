@@ -1,6 +1,6 @@
 # DG Binary operations: entry page
 
-Status: **two audit rounds and a chain check found no blocker; the final fixes have not been rechecked. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
+Status: **two audit rounds, a chain check and a changed-lines check found no blocker; only the four small fixes made after the last check have not been rechecked. Not independently approved.** Nothing here designs a tool or claims that one can be built from it.
 
 AQA Further Maths, Decision, section DG. AS covers DG1 to DG6 (operations, commutativity, associativity, Cayley tables, identity, inverses). A level adds DG7 to DG12 (groups, subgroups, Lagrange, generators, isomorphism of finite groups).
 
@@ -34,7 +34,7 @@ AQA Further Maths, Decision, section DG. AS covers DG1 to DG6 (operations, commu
 
 ## Before relying on it
 
-- One agent built the exam record, one the textbook rows and notes, and one the combined files. Agents then audited them in two rounds and found no blocker. A further agent wrote the chains and styles, and a fresh one checked them and found no blocker. The fixes made after that check, and the round 2 fixes, have not been rechecked. No person has approved any of it.
+- One agent built the exam record, one the textbook rows and notes, and one the combined files. Agents then audited them in two rounds and found no blocker. A further agent wrote the chains and styles, and a fresh one checked them and found no blocker. A last agent checked the lines changed by the round 2 and chain fixes and found no blocker. Only its four small fixes have not been rechecked. No person has approved any of it.
 - Several printed statements in the textbooks are wrong, including a definition of period, three false tasks or answers and a test for non-isomorphism stated too strongly. Read [catalogues.md section 9](catalogues.md) before copying anything from a book.
 - The books disagree on two things that change answers: whether closure is part of "binary operation", and which of two composed transformations a table does first.
 - The current exam pack prints no series, year or level, and has no examiner report for nine entries.

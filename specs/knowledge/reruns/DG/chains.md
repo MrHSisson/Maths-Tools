@@ -1,6 +1,6 @@
 # DG Binary operations: exam chains
 
-Status: two audit rounds and a chain check found no blocker; the final fixes have not been rechecked. Not independently approved.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker; only the four small fixes made after the last check have not been rechecked. Not independently approved.
 
 A chain is a set of asks that a real exam question put in a set order. Use these to build new exam-style questions.
 
@@ -460,7 +460,7 @@ AS chains: 1 to 15 (15 questions, 61 marks). A level only chains: 16 to 26 (11 q
 - C-21(b)(i): the report says "3 is not a factor of 4" on its own was not quite enough, and that some answers did not state the order 4 or Lagrange's theorem.
 - C-21(b)(ii): the subgroups are {1}, {1, −1} and {1, i, −1, −i}. The scheme prints the last one with −1 where −i is needed.
 
-**Other current forms.** No other chain has the same asks. Part (a)(i) shows a generator, as chain 21 (a)(i) does ("To settle", no. 11). Part (a)(ii) shows an isomorphism, as chain 26 (c) does (no. 7). Part (b)(ii) lists subgroups, as chain 20 (c)(ii), chain 23 (d) and chain 26 (b) do (no. 6).
+**Other current forms.** No other chain has the same asks. Part (a)(i) shows a generator, as chain 21 (a)(i) does ("To settle", no. 11). Part (a)(ii) shows an isomorphism, as chain 26 (c) does (no. 7). Part (b)(ii) lists subgroups, as chain 20 (c)(ii), chain 23 (d) and chain 26 (b) do (no. 6). Chain 21 (b)(ii) also decides an isomorphism (not isomorphic).
 
 ## 26. Show a group, list proper subgroups, decide isomorphic
 
@@ -478,7 +478,7 @@ AS chains: 1 to 15 (15 questions, 61 marks). A level only chains: 16 to 26 (11 q
 - C-26(c): the scheme prints "the generator" of G and uses 1, but 3 is also a generator. Its mapping sends 1, 0, 5, 4, 3, 2 to 3, 9, 13, 11, 5, 1.
 - There is no examiner report for C-26 in our copy.
 
-**Other current forms.** No other chain has the same asks. Part (b) lists subgroups, as chain 20 (c)(ii), chain 23 (d) and chain 25 (b)(ii) do ("To settle", no. 6). Part (c) decides an isomorphism, as chain 25 (a)(ii) does (no. 7).
+**Other current forms.** No other chain has the same asks. Part (b) lists subgroups, as chain 20 (c)(ii), chain 23 (d) and chain 25 (b)(ii) do ("To settle", no. 6). Part (c) decides an isomorphism, as chain 25 (a)(ii) does (no. 7). Chain 21 (b)(ii) also decides an isomorphism (not isomorphic).
 
 ---
 

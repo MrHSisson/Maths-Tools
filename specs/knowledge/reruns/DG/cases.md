@@ -1,6 +1,6 @@
 # DG textbook cases
 
-Status: two audit rounds and a chain check found no blocker; the final fixes have not been rechecked. Not independently approved.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker; only the four small fixes made after the last check have not been rechecked. Not independently approved.
 
 Sources: C7 (Cambridge ch.7, 12 pages), C8 (Cambridge ch.8, 16 pages), H7 (Hodder ch.7, printed pp.106-121), O15 (Oxford ch.15, printed pp.467-482), O31 (Oxford ch.31, printed pp.939-960). All 82 pages of the five extracts were viewed as images. C7 and C8 page numbers are PDF pages; the others are printed pages. No extract prints answers to its exercises: for exercise rows the last column is this pass's own result, and for worked examples it records the check of the printed solution. Finite tables, sets and matrix sets were checked by script; infinite cases by hand argument. Defect codes are listed in books-notes.md. Textbook questions carry no marks (marks printed by a book are not recorded).
 

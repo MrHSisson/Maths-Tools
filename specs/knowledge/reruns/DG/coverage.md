@@ -1,6 +1,6 @@
 # DG Binary operations: coverage
 
-Status: two audit rounds and a chain check found no blocker; the final fixes have not been rechecked. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker; only the four small fixes made after the last check have not been rechecked. Not independently approved. "Read" means viewed as page images. Source files are private and not in Git.
 
 ## Specification
 
@@ -58,9 +58,14 @@ No extract prints answers to its exercises, so exercise results in `cases.md` ar
 - A fresh agent then checked every chain against all 17 question pages, `Cm.pdf` p1-28 and the four specification pages. No blocker; 13 discrepancies ([report](agent-audit/round-chains.md)).
 - The fixer re-opened only the pages those findings rest on.
 
+## Changed-lines check
+
+A fresh agent checked the lines changed by the round 2 and chain-check fixes against their pages, testing rules by script. No blocker; 4 discrepancies ([report](agent-audit/round-changed.md)), all applied.
+
 ## Not checked
 
-- The round 2 fixes, and the fixes made after the chain check, have not been rechecked by a separate agent.
+- The four small fixes made after the changed-lines check have not been rechecked.
+- The changed-lines check covered only the lines changed by the round 2 and chain-check fixes, and the pages they rest on.
 - Proof rows in `cases.md` were checked by argument, not written out in full. Finite tables were transcribed from page images, so a transcription slip cannot be ruled out in every case.
 - The locators in catalogues.md section 3 were not checked one by one, and not every single page locator elsewhere was re-opened.
 - Demand tags, clause codes, levels and family groupings are judgements. The audit checked family membership, the chain table and demand tags; textbook rows' clause codes were not separately judged.

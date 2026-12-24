@@ -1,6 +1,6 @@
 # DG Binary operations: the combined textbook
 
-Status: two audit rounds and a chain check found no blocker; the final fixes have not been rechecked. Not independently approved.
+Status: two audit rounds, a chain check and a changed-lines check found no blocker; only the four small fixes made after the last check have not been rechecked. Not independently approved.
 
 This is the readable account of the topic, put together from the specification, five textbook extracts and the current exam pack. There is no legacy exam pack for DG. Lookup tables, counts and printed defects are in [catalogues.md](catalogues.md). Source codes (`C7`, `C8`, `H7`, `O15`, `O31`, `C-n`) are explained there. **(J)** marks a judgement, grouping or reasoning made here rather than printed in a source.
 
@@ -46,7 +46,7 @@ To show closure: show that a general result has the required form (a matrix of t
 
 - a ≡ b (mod n) means a − b is a multiple of n, so a = b + kn for an integer k (H7 p106; O15 p474).
 - The **residue** is the remainder, 0 ≤ r < n (C7 p3; O15 p475). This includes negative numbers: −2 ≡ 3 (mod 5).
-- +ₙ and ×ₙ work on {0, 1, …, n − 1}: add or multiply as usual, then reduce (H7 p106; O15 p476). Sums, differences and products may be reduced before or after calculating. In a power only the base may be reduced, never the exponent: a ≡ b gives aᵏ ≡ bᵏ with the same k (O15 pp.474-475). For example 2⁶ ≡ 4 (mod 5), but reducing the exponent to 1 would give 2.
+- +ₙ and ×ₙ work on {0, 1, …, n − 1}: add or multiply as usual, then reduce (H7 p106; O15 p476). Sums, differences and products may be reduced before or after calculating. In a power, reduce only the base by the modulus, never the exponent: a ≡ b gives aᵏ ≡ bᵏ with the same k (O15 pp.474-475). For example 2⁶ ≡ 4 (mod 5), but reducing the exponent to 1 would give 2.
 - **Division is not one of the rules.** 2x ≡ 4y (mod 12) does not give x ≡ 2y (mod 12) (H7 Ex7.1 Q7).
 - A question's set need not be all the residues: {1, 2, 3, 4} mod 5 (C-5), {0, 2, 4, 6} mod 8 (C-14), {1, 7, 8, 11, 12, 18} mod 19 (C-8). The exam also writes operations such as x + y + 8 (mod m) on all the integers or positive integers, and then "equals" means "is congruent to" (C-13, C-23, C-26; J).
 
@@ -89,7 +89,7 @@ To show closure: show that a general result has the required form (a matrix of t
 - **Show a given element is the identity**: combine it with a general element on each side (or one side and quote commutativity), get the element back, conclude (C-2(a), C-4(a), C-16(c)).
 - **Find it from a formula**: solve a∗e = a; the answer must not depend on a, must be in S, and must work on the other side too (C-26(a); C7 Ex7B Q1).
 - **Find it from a table**: the element whose row repeats the column headings and whose column repeats the row headings (C-5(b), C-11(b), C-17(a)(i); O15 p471).
-- **Find an unknown modulus, given the identity** (C-13(b)): x∗e ≡ x for every x makes the constant left over a multiple of the modulus, so the modulus **divides** it. In C-13 it divides 11, and (k − 8)² + 10 ≥ 10 rules out 1, leaving 11. "Modulus = the constant" is not a general rule: a left-over constant of 12 would give several divisors to test.
+- **Find an unknown modulus, given the identity** (C-13(b)): x∗e ≡ x for every x makes the constant left over a multiple of the modulus, so, when only a constant is left over (as in x + y + c), the modulus **divides** it; if terms in x are left too, it must divide every coefficient as well. In C-13 it divides 11, and (k − 8)² + 10 ≥ 10 rules out 1, leaving 11. "Modulus = the constant" is not a general rule: a left-over constant of 12 would give several divisors to test.
 - **Show there is none**: the only candidate is not in the set (C7 WE7.9b); e would have to change with a, or works on one side only (H7 E7.3, Ex7.1 Q10; O15 assessment Q7); no row and column repeat the headings (C7 Ex7B Q5).
 
 ### 2.7 Inverses (AS)
@@ -203,8 +203,8 @@ A polygon's **full** symmetry group has order 2n, so "symmetries of a square" (o
 | A rule and a small set | anything about identity, inverses, closure | building the table |
 | A table | identity | the row and column that repeat the headings |
 | A partly filled table | complete it | the rule or relations, if given; then commutativity (mirror cells), the Latin property in a group, or associativity on a known triple |
-| An element or a group | a generator, whether cyclic, or the order of ⟨g⟩ | successive powers until the identity appears |
-| The identity and an unknown modulus | find the modulus | x∗e ≡ x: the modulus divides the constant left over |
+| An element or a group | a generator, whether cyclic, or the order of ⟨g⟩ | in a group, successive powers until the identity appears |
+| The identity and an unknown modulus | find the modulus | x∗e ≡ x: the modulus divides what is left over (every coefficient, if more than a constant) |
 | "Group?" | show | all four axioms and a conclusion |
 | "Group?" | disprove | the quickest axiom to break (closure, then identity, then inverses, then associativity) |
 | A group | possible subgroup orders | Lagrange |
