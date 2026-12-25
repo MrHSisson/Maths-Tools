@@ -75,7 +75,7 @@ If the best vertex is not a pair of integers, look at integer points near it, **
 
 ### 2.6 Changing the problem
 
-- **A second objective** on the same region, such as profit after income or a new price, or two or three objectives on one region (16 entries).
+- **A second objective** on the same region, such as profit after income or a new price, or two or three objectives on one region (17 entries).
 - **An extra or changed constraint**: redraw that line, find the new vertices, test again (L-46, M-16 and others).
 - **More or less of a resource or budget**: move that line, or run Simplex again with the new value, and say what changes, which may be nothing (M-7(b)(v), M-33(c); H3 Ex3.1 Q7(iii)-(iv), Ex3.3 Q8(iv)). A change can leave no feasible point at all (H3 Ex3.1 Q10(iii)).
 - **A price or requirement worked backwards** from the graph: the selling price that gives a stated maximum profit (M-4(d)), the smallest new price that moves the best plan (M-10(c)(ii)), the price that makes two plans equal (M-18(c)(ii)), the plan when the minimum total has risen to a stated number (M-25(d)), how far a percentage in a constraint can rise before the income changes (M-35(d)), a multi-buy offer (M-14(d)).
@@ -174,7 +174,7 @@ Changing the model: say which constraint changed and what happened in the situat
 |---|---|
 | Two variables | Graph: objective line or vertex testing |
 | Three variables with a linking equation or a fixed value | Reduce to two, then graph |
-| Three or more variables | Simplex (A level) |
+| Three or more variables, with no reduction available, or where the question names Simplex | Simplex (A level). AS entries reduce or fix a variable first (M-20 by algebra; M-22(e) graphically after trying z = 0) |
 | Few vertices, or integer or several optima in question | Evaluate vertices and nearby integer points |
 | Question about a changing coefficient | Compare the objective gradient with the edge gradients |
 | Minimise, with origin feasible, by Simplex | Maximise the negative |
@@ -230,6 +230,8 @@ From the examiner reports in the records (each record entry quotes its own).
 | Pivot | Not justified or not stated; wrong column or row; negative entry chosen; pivoting on a row whose entry is 0 | L-3, L-5, L-29, L-13, M-23, C-5 |
 | Stopping and reading | "Positive" for "non-negative"; objective row not named; maximum not declared; zero variables or slacks left out; stopping with negatives left | C-8, L-16, L-9, L-30, M-28, M-3, L-58 |
 | Arithmetic | Fraction slips in row operations | M-3, L-58, L-51 |
+| Method | A graph drawn where Simplex was asked; the point matching a tableau not found; no systematic way to minimise x + y; equations used in place of a tableau | M-36, M-38, M-25, M-37 |
+| Explaining | Chosen vertex not justified; slacks poorly explained; a given expression not justified | M-39, M-22 |
 | Judging the model | No plausible reason or suitable limitation given | C-3, C-9 |
 | Explaining in context | An expression or a changed constraint not explained (16x read as cloves per square metre) | C-9 |
 | Finishing | Stopping at x, y or P without giving the original minimum Q; a second condition on k not combined with the first; a slack given the right-hand value | C-8, C-15 |

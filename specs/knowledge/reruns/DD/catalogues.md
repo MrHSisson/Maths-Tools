@@ -37,7 +37,7 @@ An entry can count under several clauses. DF6 (A level, game as a linear program
 | Item | Where it appears | Standing (J) |
 |---|---|---|
 | Integer solutions | All four books' graphical work; 10 exam entries | Not named; inside DD2 through context |
-| Parameter or range for a coefficient | C4 WE4.7b; C-10, M-4, M-10, M-18, M-19 | Inside DD2 |
+| Parameter or range for a coefficient | C4 WE4.7b; C-10, M-4, M-10, M-18, M-19, M-35 | Inside DD2 |
 | Unbounded Simplex problem | L-19; C4 Ex4C Q5; H3 WE3.7 | Inside DD4 |
 | Minimisation by Simplex | C-8; C4 WE4.17; O30 p915 | Named in DD3 |
 | ≥ constraints in Simplex with infeasible origin | O30 p917, WE4, Ex30.1B Q9, Q10, Q12 | Not named; no exam entry needs it; O30 calls general methods outside its syllabus |
@@ -151,7 +151,7 @@ Each of the 117 entries has one main family (J), counted by script. Marks are wh
 | S4 Unknown k | (write the inequalities from the tableau) → iterate with k → sign conditions → substitute → finish; C-15 has no iteration (optimal tableau with k → sign conditions → read a slack) | 5 | 62 |
 | S5 Unbounded | tableau → why no pivot → iterate → conclude → changed objective | 1 | 15 |
 | S6 Minimisation | state the change of objective → tableau → iterate → minimum | 1 | 8 |
-| S7 Simplex with graph | match tableaux to vertices | 2 | 24 |
+| S7 Simplex with graph | M-21: match tableaux to vertices. M-38: solve graphically → one iteration → say which point the new tableau is → slacks there | 2 | 24 |
 | S8 Game as a linear programme | payoffs → constraints in v → tableau → iterate → strategy | 3 | 38 |
 
 Entries by family:
@@ -177,14 +177,14 @@ Entries by family:
 | Feature | Entries |
 |---|---|
 | Objective line named or used (24; the C-12 and C-13 schemes also accept one) | C-3, C-17, L-40, C-7, L-4, L-12, L-17, L-20, L-26, L-31, L-35, L-37, L-38, L-42, L-44, L-46, L-57, L-59, M-2, M-5, M-6, M-7, M-8, M-9 |
-| "Show that" or justify a constraint (31; C-16(b) justifies constraints from properties of a graph, a DA part) | C-9, C-12, C-16, L-28, L-40, L-4, L-8, L-10, L-17, L-20, L-21, L-31, L-37, L-38, L-42, L-44, L-46, M-4, M-6, M-7, M-9, M-12, M-14, M-16, M-18, M-19, M-20, M-22, M-24, M-29, M-35 |
-| Second objective (16) | L-32, L-54, L-55, L-1, L-4, L-6, L-14, L-23, L-35, L-37, L-42, M-5, M-8, M-12, M-24, M-32 |
+| "Show that" or justify a constraint (33; C-16(b) justifies constraints from properties of a graph, a DA part) | M-8, M-10, C-9, C-12, C-16, L-28, L-40, L-4, L-8, L-10, L-17, L-20, L-21, L-31, L-37, L-38, L-42, L-44, L-46, M-4, M-6, M-7, M-9, M-12, M-14, M-16, M-18, M-19, M-20, M-22, M-24, M-29, M-35 |
+| Second objective (17; M-10, M-18 and M-19 also re-price the objective and are counted under Parameter) | M-14, L-32, L-54, L-55, L-1, L-4, L-6, L-14, L-23, L-35, L-37, L-42, M-5, M-8, M-12, M-24, M-32 |
 | Integer search beyond the continuous optimum (10) | L-26, L-42, L-46, L-57, M-5, M-6, M-12, M-22, M-24, M-32 |
 | Several optima: all, two or a count asked (6); any one accepted in L-26 and L-44 | L-21, L-37, L-42, L-50, M-4, M-18 |
 | Changed or added condition (13) | C-9, C-13, C-18, L-19, L-46, L-52, M-7, M-14, M-16, M-25, M-29, M-33, M-35 |
 | Three variables reduced to two (13) | L-4, L-8, L-10, L-17, L-20, L-21, L-44, M-1, M-7, M-19, M-20, M-22, M-31 |
-| Parameter (11) | C-10, C-15, L-7, L-9, L-13, L-18, L-22, M-4, M-10, M-18, M-19 |
-| Full tableau printed in the question (21); part of one in C-5, C-11, L-9 | L-51, C-2, C-8, C-15, L-7, L-11, L-13, L-16, L-22, L-25, L-27, L-30, L-36, L-39, L-45, L-56, M-11, M-17, M-21, M-23, M-26 |
+| Parameter (12; M-35 moves a percentage in a constraint) | M-35, C-10, C-15, L-7, L-9, L-13, L-18, L-22, M-4, M-10, M-18, M-19 |
+| Full tableau printed in the question (22); part of one in C-5, C-11, L-9, M-13, M-15 | M-28, L-51, C-2, C-8, C-15, L-7, L-11, L-13, L-16, L-22, L-25, L-27, L-30, L-36, L-39, L-45, L-56, M-11, M-17, M-21, M-23, M-26 |
 | Explain the pivot (7) | L-3, L-7, L-11, L-19, L-27, L-29, L-36 |
 | Inequalities or objective read back from a printed initial tableau (9) | L-13, L-22, L-25, L-30, L-36, L-39, L-56, M-17, M-26 |
 | Which or how many original inequalities have slack (4) | L-7, L-11, L-27, M-17 |
@@ -227,10 +227,10 @@ Examiner reports (each record entry quotes its report) and book warnings.
 | Percentage or total constraints wrong | L-8, L-17, L-24, L-33, L-49, L-60, M-1 | |
 | Ratio inequality reversed | L-48 | |
 | Inequalities not simplified | L-2, L-10, L-15, L-21, L-24, M-1 | |
-| Strict or reversed signs, equations or slacks where inequalities are asked | C-15, L-13, L-22, L-25, L-30, L-39, L-56 | |
+| Strict or reversed signs, equations or slacks where inequalities are asked | C-15, L-13, L-22, L-25, L-30, L-39, L-56, M-4 | |
 | Line drawn wrongly or missing; scale misread | L-8, L-10, L-12, L-23, L-28, L-31, L-35, L-37, L-40, L-42, L-44, M-19, M-35 | C4 p4 (gradients) |
-| Wrong region, unclear shading, region not labelled | C-1, C-16, L-1, L-26, M-8, M-9, M-14, M-25 | |
-| No objective line, wrong gradient, or drawn through the origin and shaded against | L-4, L-17, L-20, L-31, L-59, L-35, L-37, L-38, L-40, L-46, M-2 | |
+| Wrong region, unclear shading, region not labelled, answer outside the region | M-6, C-1, C-16, L-1, L-26, M-8, M-9, M-14, M-25 | |
+| No objective line, unlabelled line, wrong gradient, or drawn through the origin and shaded against | M-7, L-4, L-17, L-20, L-31, L-59, L-35, L-37, L-38, L-40, L-46, M-2 | |
 | Read from the graph without solving | L-14, L-28 | C4 p9 |
 | Wrong vertex, or too few vertices tested | C-7, C-9, C-16, L-31, L-32, L-35, L-48, L-54 | |
 | Income maximised for profit, wrong total maximised | L-10, L-17 | |
@@ -238,7 +238,14 @@ Examiner reports (each record entry quotes its report) and book warnings.
 | Integers ignored, or assumed when not needed | M-5, L-57, L-1, L-6, L-26, L-31 | C4 p11 |
 | Integer points on an optimal edge miscounted (160 for 161; 2, 1 or 40 for 41) | L-37, L-50 | |
 | Relying on axis intercepts, or unable to draw a line that does not cross the axes | L-31, L-35 | |
-| Could not show the substitution that reduces three variables to two | L-44 | |
+| Could not show the substitution that reduces three variables to two | L-44, M-19 | |
+| Graph used and the Simplex parts left out | M-36 | |
+| Point on the graph matching a tableau not identified | M-38 | |
+| Equations used in place of a tableau did worse | M-37 | |
+| Chosen vertex not justified, or slacks poorly explained | M-39 | |
+| No systematic method for the minimum of x + y | M-25 | |
+| A given expression or inequality not justified | M-9, M-22 | |
+| Optimal point found but the practical conclusion not stated | M-16 | |
 | Slack values not related back to the original inequalities | L-27 | |
 | Slack variables missing, no tableau, sign errors | C-5, C-8, L-3, L-5, L-9, L-18, L-19, L-29, L-41, L-43, L-47 | |
 | Pivot not justified or not stated | L-3, L-5, L-7, L-11, L-22, L-27, L-29, L-30, L-34, L-36 | C4 p17, H3 p50 (show the ratios) |
@@ -279,6 +286,7 @@ Full tables: [books-notes.md](books-notes.md) (C4-D1 to D14, H3-D1 to D5) and [b
 | L-53 | objective value 20 for 0 |
 | L-54 | region boundary drawn at x = 2.5 beside the label 2 |
 | M-1 | cost given in thousands though defined in pounds |
+| M-28 | the given tableau prints 1 for 10 in the t column of the objective row, and the scheme carries it into the next tableau |
 | M-4 | scheme's price range includes values at which the plan is not the maximum (J) |
 | M-5 | scheme misses the best integer point (7, 54) |
 | M-6 | machine line drawn as x + y = 15 |

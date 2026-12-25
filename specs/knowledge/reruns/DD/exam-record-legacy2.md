@@ -368,6 +368,7 @@ By level (J): AS 24 entries, A 15 entries. Reports exist for 24 entries; there i
 ### (b) 4 marks
 - **Steps.** Corners (0, 0), (20, 0), (13⅓, 16⅔), (10, 20), (0, 25).
 - **Scheme (S p24).** B1ft (no description beside it), B1ft one per line, B1ft region.
+- **Printed defect (S p24).** Three mark codes are printed for this 4-mark part.
 
 ### (c) 4 marks
 - **Given.** Profit £1 and £1.50.
@@ -472,6 +473,7 @@ By level (J): AS 24 entries, A 15 entries. Reports exist for 24 entries; there i
 
 ### (a) 2 marks
 - **Answer.** From the sketch: Line 1 is 3x + 2y = 42 (steepest), Line 2 is x + 2y = 30, Line 3 is x + y = 16.
+- **Printed defect (Q p16).** The sketch is not to scale: C is drawn near (8, 8.5) instead of (10, 6), and Line 1 meets the y axis near 20 instead of 21.
 - **Scheme (S p29).** B1: one. B1: the other two.
 
 ### (b) 3 marks
@@ -767,6 +769,7 @@ By level (J): AS 24 entries, A 15 entries. Reports exist for 24 entries; there i
 ### (c)(i) 2 marks
 - **Given.** Columns P, x, y, z, s, t, u: (1, 0, −20, −30, 0, 1, 0 | 400), (0, 0, 10, 3, 1, −1, 0 | 60), (0, 1, 2, 1, 0, 1, 0 | 40), (0, 0, 3, 2, 0, 0, 1 | 30).
 - **Answer.** s = 60, t = 0, u = 30. **Scheme (S p47).** M1 A1.
+- **Printed defect (Q p29).** The t entry of the objective row is printed 1; it should be 10 (from P = 10x + 40y + 40z, adding 10 times the x pivot row). The values asked for are unaffected.
 - **Report (R p66).** The most common error: reading s and u but not seeing t = 0.
 
 ### (c)(ii) 1 mark
@@ -774,8 +777,8 @@ By level (J): AS 24 entries, A 15 entries. Reports exist for 24 entries; there i
 
 ### (c)(iii) 4 marks
 - **Given.** Pivot in the z column. Ratios 20, 40, 15; pivot 2 in the last row.
-- **Answer.** Rows (1, 0, 25, 0, 0, 1, 15 | 850), (0, 0, 11/2, 0, 1, −1, −3/2 | 15), (0, 1, 1/2, 0, 0, 1, −1/2 | 25), (0, 0, 3/2, 1, 0, 0, 1/2 | 15).
-- **Scheme (S p48).** M1 M1 A1 A1: pivot and rows.
+- **Answer.** Rows (1, 0, 25, 0, 0, 10, 15 | 850), (0, 0, 11/2, 0, 1, −1, −3/2 | 15), (0, 1, 1/2, 0, 0, 1, −1/2 | 25), (0, 0, 3/2, 1, 0, 0, 1/2 | 15).
+- **Scheme (S p48).** M1 M1 A1 A1: pivot and rows. Its printed table carries the question's wrong entry on (objective row t = 1 for 10).
 
 ### (c)(iv) 3 marks
 - **Answer.** £850 with 25, 0 and 15 items (s = 15, t = u = 0).
