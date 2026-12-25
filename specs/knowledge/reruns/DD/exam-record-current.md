@@ -1,0 +1,190 @@
+# DD Linear programming: current exam record and specification
+
+Status: built by one agent, not audited.
+
+Sources: `spec.pdf` (A level Further Mathematics 7367, version 1.1, 19 October 2017, printed page 29), `AS.pdf` (AS page, printed page 22; no code or version is visible on it), `C.pdf` (questions, 22 pages), `Cm.pdf` (mark schemes and examiner reports, 24 pages). Page numbers below are PDF page numbers unless marked as printed: `Q p` = `C.pdf`, `S p` = `Cm.pdf` scheme, `R p` = `Cm.pdf` report. All pages of all four files were viewed as images. `Cm.pdf` p1 is blank apart from the footer, p2-21 are schemes, p22-24 are reports.
+
+Every entry was solved from the question pages before any scheme page was opened, by an exact-fraction script (vertex enumeration, integer search, and Simplex with every tied pivot). Judgements are marked (J). Questions are described, not copied.
+
+**Series, year and level:** neither `C.pdf` nor `Cm.pdf` prints a series, year or paper level on any page. No entry can be dated, or assigned to an AS or A level paper, from the pack itself. Two weak clues, not dates (J): S p2-15 (C-1 to C-13) prints assessment-objective codes as `1.1b` and S p16-21 (C-14 to C-18) as `AO1.1b`; the C-16 report speaks of "the new specification" (R p24).
+
+**Scheme conventions:** `Cm.pdf` prints no general marking guidance and no key to its codes (M1, A1, B1, B1F, A1F, E1, R1, PI, CAO, OE, ACF, AWRT, NB). Where an entry says "scheme silent", the page says nothing on that point.
+
+## Specification (spec p1; AS p1)
+
+The section is headed "3.5.4 DD: Linear programming" on both pages (spec p1, printed p29; AS p1, printed p22). Simplex is named in DD3 and DD4 only, not in the heading.
+
+| Clause | Specification wording | AS | A level | Page |
+|---|---|---|---|---|
+| DD1 | "Formulate constrained optimisation problems." | yes | yes | spec p1; AS p1 |
+| DD2 | "Solve constrained optimisation problems via graphical methods." | yes | yes | spec p1; AS p1 |
+| DD3 | "Use the Simplex algorithm for optimising (maximising and minimising) an objective function including the use of slack variables." | **no** | yes | spec p1 |
+| DD4 | "Interpret a Simplex tableau." | **no** | yes | spec p1 |
+
+Notes on the wording:
+- The AS page goes from DD2 straight to DE1, so everything Simplex is A level only (AS p1).
+- DD3 names minimising as well as maximising, and slack variables. Neither page names surplus or artificial variables, two-stage or big-M methods, integer solutions, or "objective line" (spec p1; AS p1).
+- DF6 (A level only, not on the DD pages) turns a game into a linear programme; C-5 and C-11 are questions of that kind.
+
+## Index of entries
+
+18 entries in `C.pdf`, 128 marks (totals added from the part marks; every scheme total agrees). Topic, clauses and level are judgements (J) from what each part asks against the clauses; the pack prints none of them. "AS" means every part can be done with DD1-DD2; "A" means at least one part needs DD3, DD4 or DF6.
+
+| ID | Marks | Q p | S p | R p | What is examined | Topic and clauses (J) | Level (J) |
+|---|---:|---|---|---|---|---|---|
+| C-1 | 7 | 1 | 2 | 22 | draw feasible region; maximise | DD2 | AS |
+| C-2 | 1 | 2 | 2 | 22 | read optimum from a tableau | DD4 | A |
+| C-3 | 6 | 3-4 | 2-3 | 22 | add a line and region to a graph; integer optimum; limitation | DD2 | AS |
+| C-4 | 4 | 4 | 4 | 22 | formulate from a context | DD1 | AS |
+| C-5 | 6 | 4-6 | 4-5 | 22 | game: dominance, initial tableau, one iteration, missing probability | DF with DD3, DD4 | A |
+| C-6 | 4 | 6 | 5 | 22 | formulate from a context | DD1 | AS |
+| C-7 | 1 | 7 | 6 | 22 | pick the optimal vertex from an objective line | DD2 | AS |
+| C-8 | 8 | 7-9 | 6-7 | 22-23 | minimisation by Simplex; optimality; original objective | DD3, DD4 | A |
+| C-9 | 10 | 9-11 | 7-8 | 23 | explain an expression; formulate; limitation; changed constraint; optimum from graph | DD1, DD2 | AS |
+| C-10 | 5 | 11 | 9 | none | range of P when a vertex stays optimal | DD2 | AS |
+| C-11 | 14 | 12-14 | 9-11 | none | game as LP; initial tableau; one iteration; read final tableau; exploit opponent | DF with DD3, DD4 | A |
+| C-12 | 10 | 14-15 | 11-13 | none | identify a drawn constraint; complete the graphical solution; assumption | DD1, DD2 | AS |
+| C-13 | 11 | 16-18 | 14-15 | none | full graphical solution on blank grid; limitation; remove constraints | DD1, DD2 | AS |
+| C-14 | 4 | 18 | 16 | 23 | formulate from a context | DD1 | AS |
+| C-15 | 4 | 18 | 16 | 24 | optimality condition with unknown k; value of a slack | DD4 | A |
+| C-16 | 14 | 18-20 | 17-18 | 24 | feasible region and maximum; degrees of a graph | part (a) DD2 (4 marks); (b)-(c) graph theory, DA (10 marks) | AS |
+| C-17 | 8 | 20-21 | 19-20 | none | full graphical solution from a context | DD1, DD2 | AS |
+| C-18 | 11 | 22 | 20-21 | none | three-variable formulation; Simplex; optimality; modify the model | DD1, DD3, DD4 | A |
+
+By level (J): 12 entries (84 marks) AS; 6 entries (44 marks) A (C-2, C-5, C-8, C-11, C-15, C-18). Parts of an A entry may use only AS skills (C-5(a), C-11(d), C-18(a)). No entry belongs mainly to spanning trees, route inspection, travelling salesman or shortest path. C-5 and C-11 are mainly game theory (DF); C-16 is mainly graph theory (DA) by marks.
+
+Report coverage: reports exist for C-1 to C-9 and C-14 to C-16 (R p22-24). There is **no report** for C-10 to C-13, C-17 or C-18.
+
+---
+
+## C-1 (7 marks) Draw the feasible region and maximise
+
+**Given.** Maximise P = 3x + 2y subject to x + y ≤ 20, 3x + y ≥ 30, 2y ≥ x. No x ≥ 0 or y ≥ 0 is written. Blank grid, both axes 0 to 30 (Q p1).
+
+### (a) 4 marks
+- **Ask.** Draw the feasible region R.
+- **Steps.** Line x + y = 20 through (0, 20) and (20, 0). Line 3x + y = 30 through (0, 30) and (10, 0). Line 2y = x through (0, 0) and (30, 15). R is below the first, on or above the second, on or above the third: a triangle with vertices (5, 15), (40/3, 20/3), (60/7, 30/7).
+- **Scheme (S p2).** B1 (1.1b): x + y = 20. B1 (1.1b): 3x + y = 30. B1 (1.1b): 2y = x. R1 (2.2a): fully correct region, identified. The printed figure shades the unwanted side and writes R in the triangle.
+- **Report (R p22).** "just under three-quarters" got all four; "The vast majority" drew all three lines, then "some students" chose the wrong region.
+- **Note (J).** The missing non-negativity conditions do not matter: the three constraints already force x ≥ 5 and y ≥ 30/11 or more.
+
+### (b) 3 marks
+- **Ask.** Solve: state x, y and P.
+- **Steps.** P at the vertices: (5, 15) 45; (40/3, 20/3) 160/3; (60/7, 30/7) 240/7. Maximum at x = 40/3, y = 20/3, P = 160/3. An objective line of gradient −3/2 pushed outwards leaves at the same vertex (J). No integer condition.
+- **Scheme (S p2).** M1 (3.1a): coordinates of at least one vertex; PI by correct x and y. A1 (2.2a): (40/3, 20/3) as optimal vertex (AWRT 13.3, 6.7). A1 (1.1b): P = 160/3 (AWRT 53.3).
+- **Working expected.** Vertex coordinates and P at them; the typical solution lists all three vertices and evaluates two.
+- **Bare answer (J).** Correct x, y and P with no working imply M1, so could take all 3.
+- **Report (R p22).** "just under half" got all 3; "the vast majority" at least 1.
+
+## C-2 (1 mark) Read the optimum from a tableau
+
+**Given.** A final tableau, columns P, x, y, r, s, value (Q p2):
+
+| P | x | y | r | s | value |
+|---|---|---|---|---|---|
+| 1 | 2/3 | 0 | 5/3 | 0 | 25 |
+| 0 | 5/3 | 0 | −1/3 | 1 | 7 |
+| 0 | 1/3 | 1 | 1/3 | 0 | 5 |
+
+- **Ask.** Tick the box with the optimal P, x, y. Options: (1, 2/3, 0); (1, 5/3, 1); (25, 0, 5); (25, 7, 5).
+- **Answer.** P = 25, x = 0, y = 5 (third box). y and s are basic (y = 5, s = 7); x and r are non-basic, so zero.
+- **Scheme (S p2).** B1 (2.5): third box.
+- **Report (R p22).** "Over three-quarters" got the mark.
+
+## C-3 (6 marks) Two-loaf bakery: complete the graph, integer optimum
+
+**Given.** x malt loaves, y rye loaves. Maximise P = 2x + 3y (pounds) subject to x + 2y ≤ 150, 3x + 2y ≤ 210, x ≥ 20, y ≥ 40, x and y integers. Grid with x from 20 to 80 and y from 40 to 80 (so x = 20 and y = 40 are the axes), with 3x + 2y = 210 already drawn, from (20, 75) to (43⅓, 40) (Q p3-4).
+
+### (a)(i) 1 mark
+- **Ask.** Draw x + 2y = 150. **Answer.** Through (20, 65) and (70, 40).
+- **Scheme (S p2).** B1 (1.1b).
+
+### (a)(ii) 1 mark
+- **Ask.** Identify the feasible region. **Answer.** Below both lines, inside the axes: vertices (20, 40), (20, 65), (30, 60), (43⅓, 40).
+- **Scheme (S p3).** B1F (1.1b): their correct region.
+- **Report (R p22).** "The vast majority" got the marks in (a)(i) and (a)(ii).
+
+### (b)(i) 2 marks
+- **Ask.** Number of each loaf to make.
+- **Steps.** P at the vertices: (20, 40) 160; (20, 65) 235; (30, 60) 240; (43⅓, 40) 206⅔. So 30 malt and 60 rye. The vertex is already integer.
+- **Scheme (S p3).** M1 (1.1a): an objective line, or at least two vertices of their region tested; PI by correct answer. A1 (1.1b): optimal vertex and both numbers.
+- **Report (R p22).** "over three-quarters" correct; the most common method was an objective line.
+
+### (b)(ii) 1 mark
+- **Answer.** £240. **Scheme (S p3).** B1F (3.2a): their maximum from their numbers; missing units condoned.
+- **Report (R p22).** "Over 90%" got it.
+
+### (b)(iii) 1 mark
+- **Ask.** Why the profit may not be accurate.
+- **Scheme (S p3).** B1 (2.2b): the figure assumes every loaf made is sold; if not, profit is lower.
+- **Accepted alternatives.** Scheme silent on other reasons (for example changing costs or prices).
+- **Report (R p22).** "Just under half" gave a plausible reason.
+
+## C-4 (4 marks) Formulate: two kinds of cake
+
+**Given.** At most 200 cakes sold in total; at least twice as many blueberry as chocolate; profit 20p per blueberry and 15p per chocolate cake; aim to maximise profit (Q p4).
+
+- **Ask.** Formulate as a linear programming problem.
+- **Answer.** x = number of blueberry, y = number of chocolate. Maximise 20x + 15y (pence) subject to x + y ≤ 200, x ≥ 2y, x ≥ 0, y ≥ 0, x and y integers.
+- **Scheme (S p4).** B1 (3.1b): two variables defined as the **number of** each cake. M1 (1.1a): one of x + y ≤ 200, x ≥ 2y, or the objective 20x + 15y (OE); strict inequality condoned. A1 (1.1b): both inequalities. A1 (2.5): complete formulation with "maximise", a correct objective and all constraints fully correct.
+- **Accepted alternatives.** OE objective, for example 0.2x + 0.15y in pounds (J).
+- **Report (R p22).** "Around a quarter" got all 4; the common losses were incomplete variable definitions, a missing or wrong inequality, or no statement that the variables are integers.
+
+## C-5 (6 marks) Game: dominance, tableau, one iteration (DF with Simplex)
+
+**Given.** Zero-sum game, row player's matrix, rows J1: 2, 7, 6. J2: 5, 5, 1. J3: 4, 3, 8. J4: 1, 6, 4 (columns S1, S2, S3). LP printed: maximise P = v subject to 2p1 + 5p2 + 4p3 ≥ v, 7p1 + 5p2 + 3p3 ≥ v, 6p1 + p2 + 8p3 ≥ v, p1 + p2 + p3 ≤ 1, p1, p2, p3 ≥ 0 (Q p4-5).
+
+### (a) 1 mark
+- **Ask.** Why J4 is never played. **Answer.** J1 is better in every column (2 > 1, 7 > 6, 6 > 4).
+- **Scheme (S p4).** B1 (2.4): J4 dominated by J1, OE.
+- **Report (R p22).** "The vast majority" got it, with J1 named and "dominates" or "is dominated by" used.
+
+### (b)(i) 2 marks
+- **Ask.** Complete the initial tableau in a grid headed P, v, p1, p2, p3, four blank headings, value; five rows (Q p5).
+- **Answer.** Slack variables named here s1 to s4 (the scheme uses r, s, t, u).
+
+| P | v | p1 | p2 | p3 | s1 | s2 | s3 | s4 | value |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | −1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 0 | 1 | −2 | −5 | −4 | 1 | 0 | 0 | 0 | 0 |
+| 0 | 1 | −7 | −5 | −3 | 0 | 1 | 0 | 0 | 0 |
+| 0 | 1 | −6 | −1 | −8 | 0 | 0 | 1 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
+
+- **Scheme (S p4).** M1 (3.1a): four slack headings and at least two correct rows. A1 (1.1b): all rows.
+- **Report (R p22).** "just over half" succeeded; "The vast majority" used four slack variables; most mistakes were signs, often in the slack entries.
+
+### (b)(ii) 2 marks
+- **Ask.** One iteration.
+- **Steps.** Only v has a negative objective entry. Ratios: 0/1 in each of the first three constraint rows (a three-way tie at 0); the sum row has 0 in v. So any of those three rows may be the pivot row, and each gives a correct tableau with value 0.
+- **Pivot on the first constraint row (the scheme's tableau):**
+
+| P | v | p1 | p2 | p3 | s1 | s2 | s3 | s4 | value |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 0 | −2 | −5 | −4 | 1 | 0 | 0 | 0 | 0 |
+| 0 | 1 | −2 | −5 | −4 | 1 | 0 | 0 | 0 | 0 |
+| 0 | 0 | −5 | 0 | 1 | −1 | 1 | 0 | 0 | 0 |
+| 0 | 0 | −4 | 4 | −4 | −1 | 0 | 1 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
+
+- **Pivot on the second constraint row (also valid):** rows (1, 0, −7, −5, −3, 0, 1, 0, 0 | 0), (0, 0, 5, 0, −1, 1, −1, 0, 0 | 0), (0, 1, −7, −5, −3, 0, 1, 0, 0 | 0), (0, 0, 1, 4, −5, 0, −1, 1, 0 | 0), (0, 0, 1, 1, 1, 0, 0, 0, 1 | 1).
+- **Pivot on the third constraint row (also valid):** rows (1, 0, −6, −1, −8, 0, 0, 1, 0 | 0), (0, 0, 4, −4, 4, 1, 0, −1, 0 | 0), (0, 0, −1, −4, 5, 0, 1, −1, 0 | 0), (0, 1, −6, −1, −8, 0, 0, 1, 0 | 0), (0, 0, 1, 1, 1, 0, 0, 0, 1 | 1).
+- **Scheme (S p5).** M1 (3.1a): at least one non-pivot row correct. A1 (1.1b): all rows. It prints only the first-row pivot and says nothing about the other two.
+- **Report (R p22).** "less than half" got both; the most common mistake was pivoting on the probability-sum row (which has 0 in the v column).
+
+### (c) 1 mark
+- **Given.** Part of the final tableau: p1 = 1/12, p2 = 1/2 (Q p6).
+- **Answer.** p3 = 1 − 1/12 − 1/2 = 5/12.
+- **Scheme (S p5).** B1 (2.2a): 5/12.
+- **Report (R p22).** "the vast majority" correct; a common wrong answer was 0.
+- **Check (script, not asked).** Every tie choice reaches the optimum after four iterations, value 13/3, p = (1/12, 1/2, 5/12).
+
+## C-6 (4 marks) Formulate: two kinds of egg box
+
+**Given.** A Town box holds 10 chicken and 2 duck eggs; a Country box 4 chicken and 8 duck. 253 chicken and 151 duck eggs available; pack as many boxes as possible (Q p6).
+
+- **Ask.** Formulate as a linear programming problem, defining variables.
+- **Answer.** x = number of Town boxes, y = number of Country boxes. Maximise P = x + y subject to 10x + 4y ≤ 253, 2x + 8y ≤ 151, x, y ≥ 0, integers.
+- **Scheme (S p5).** B1 (3.1b): both variables as **number of** boxes. M1 (1.1a): one correct non-trivial constraint; strict condoned. A1 (1.1b): both. A1 (2.5): complete, with maximising x + y and all constraints fully correct.
+- **Report (R p22).** "over half" got 3 or more; the most common loss was variables for numbers of eggs instead of boxes.
+- **Note (script, not asked).** Integer maximum 33, at (19, 14) or (20, 13); the real optimum is (355/18, 251/18).
