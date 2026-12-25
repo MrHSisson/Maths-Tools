@@ -351,3 +351,184 @@ Q p43-44; S p77-79; R p123. Topic (J): DD1, DD2; AS.
 - **Answer.** 970 with 30 wooden, 170 plastic.
 - **Scheme (S p79).** M1: extreme point(s) considered. A1: x = 30, y = 170. B1: 970.
 - **Report (R p123).** "only the best" argued (a) convincingly; (b) reasonably well; "Many" failed to draw the ratio line (the report prints it as y = 2/3x; the line is y = 3x/2, a printed defect) and this caused errors in (c); "Many" had no correct objective line; (d) was usually well answered by those who persevered.
+
+## L-41 (11 marks) Two variables, three constraints: Simplex to exact fractions, with a tie
+
+Q p45; S p79-80; R p123. Topic (J): DD3, DD4; A level.
+
+**Given.** Maximise P = 2x + 3y subject to 2x + y ≤ 20, x + 2y ≤ 20, 5x + 4y ≤ 60. (x, y ≥ 0 is not written.)
+
+### (a) 2 marks
+- **Ask.** Initial tableau.
+- **Scheme (S p79).** M1 A1. The scheme layout is columns x, y, s, t, u, P, value with the objective row (−2, −3, ..., 1 | 0) at the bottom; the pivot 2 (row x + 2y) is bracketed.
+- **Report (R p123).** "A surprising number" lost these two marks by introducing slacks without displaying a tableau.
+
+### (b) 9 marks
+- **Ask.** Solve by Simplex, answers as exact fractions.
+- **Steps.** y first: ratios 20, 10, 15; pivot 2 in the second row; P = 30. Then x: ratios 20/3, 20, 20/3, a **tie** between the first and third constraint rows. Either gives the optimum P = 100/3, x = y = 20/3, all slacks 0 (one basic variable is zero).
+- **Scheme (S p80).** M1: correct use of their pivot; M1: row reduction; A1 (first iteration). M1, M1, A1 the same for the second. B1: P = 100/3. B1 B1: x = 20/3, y = 20/3. The scheme takes the third constraint row on the tie and works in integer multiples of rows; its final objective row is (0, 0, 0, 7, 1, 6 | 200).
+- **Alternative routes (J, script).** y then the first row on the tie: objective row (1, 0, 0, 1/3, 4/3, 0 | 100/3). x first (pivot 2, first row, ratios 10, 20, 12) then y ties 20/3 between the second and third rows: taking the third row leaves −7/3 in the objective row although the values are already optimal, and a third pivot with ratio 0 is needed.
+- **Report (R p123).** Several pivot orders were seen, all able to reach the answer; the largest negative coefficient is advised; check that no slack comes out negative.
+
+## L-42 (15 marks) Crackers: graph, then an integer day total
+
+Q p45-46; S p81-82; R p123. Topic (J): DD1, DD2; AS.
+
+**Given.** x luxury, y standard boxes per hour. At least 5 of each, at most 25 standard; 20 and 10 toys, 600 an hour; standard at least half of luxury; profit £3 and £1. Grid x 0 to 45, y 0 to 85.
+
+### (a) 2 marks
+- **Ask.** Show 2y ≥ x and 2x + y ≤ 60.
+- **Scheme (S p81).** B1 each: y ≥ x/2 rearranged; 20x + 10y ≤ 600 divided by 10.
+
+### (b) 2 marks
+- **Answer.** Maximise P = 3x + y; x ≥ 5, y ≥ 5, y ≤ 25, with the two shown.
+- **Scheme (S p81).** B1: the three simple bounds, all correct. B1: P = 3x + y.
+
+### (c) 5 marks
+- **Steps.** Region vertices (5, 5), (5, 25), (17.5, 25), (24, 12), (10, 5).
+- **Scheme (S p81).** B1 × 2: the sloping lines. B1: the three lines parallel to axes. B1: region. B1: objective line.
+
+### (d) 2 marks
+- **Answer.** £84 at x = 24, y = 12.
+- **Scheme (S p82).** M1: x = 24, y = 12. A1: 84.
+
+### (e) 4 marks
+- **Ask.** £2 a box; boxes are made for exactly 7 hours and only complete boxes sold: maximum profit and two combinations.
+- **Steps.** Hourly maximum of 2x + 2y is £85 at (17.5, 25), not whole. If half-made boxes carry over, the day limits are 7 times the hourly ones: maximum 297 boxes, £594, at (122, 175) or (123, 174) boxes in the day.
+- **Scheme (S p82).** M1: P = 2x + 2y, maximum at (17.5, 25). B1 B1: the hourly points (17, 25) and (18, 24). A1: £594 (CAO), built as £510 for six hours plus £84 for one.
+- **Disagreement (J).** The wording is ambiguous. The scheme lets six hours earn the fractional rate and needs whole boxes only in the seventh; if every hour must finish whole boxes, the day maximum is 7 × 84 = £588. The "two combinations" the scheme accepts are hourly ones, not day totals.
+- **Report (R p123).** (c) well answered but "a significant number" could not draw 2y = x; "very few" got (e); integers were needed "only for the seventh hour".
+
+## L-43 (12 marks) Three variables, a negative objective coefficient
+
+Q p47; S p82-83; R p123. Topic (J): DD3, DD4; A level.
+
+**Given.** Maximise P = 2x − 3y + z subject to 3x + 6y + z ≤ 72, 4x + 2y + z ≤ 48, x − y + z ≤ 36. (No non-negativity is written.)
+
+### (a) 2 marks
+- **Ask.** Initial tableau.
+- **Steps.** Objective row has −2, +3, −1.
+- **Scheme (S p82).** M1: a tableau. A1.
+- **Report (R p123).** "a surprising number" added slacks without displaying a tableau.
+
+### (b) 10 marks
+- **Ask.** Solve, stating P, x, y, z and the slacks.
+- **Steps.** x first: ratios 24, 12, 36, pivot 4 (second row). Then z: ratios 144, 48, 32, pivot 3/4 (third row). P = 40, x = 4, y = 0, z = 32, r = 28, s = t = 0.
+- **Scheme (S p83).** M1: pivot 4 in x; M1: row reduction; A1. "Pivot z, 3"; M1: row reduction; A1. E1: all non-negative in the P row, so optimal. B1: P = 40. B1: x, y, z. B1: the slacks. Integer row multiples are used (the pivot shows as 3).
+- **Printed defect (S p83).** The listed awards add to 9 for a 10-mark part; no mark is printed against the second pivot choice.
+- **Alternative (J, script).** z first (pivot 1, third row), then x (pivot 3, second row) reaches the same values.
+- **Report (R p123).** Pivot orders varied, all usable; "Many" omitted the slack values although asked; say why the solution is optimal.
+
+## L-44 (15 marks) Ironing: three variables reduced to two, maximum with several optima
+
+Q p47-48; S p84-86; R p124. Topic (J): DD1, DD2; AS.
+
+**Given.** x dresses, y shirts, z jackets. At least 2, 5, 2; at most 28 items; 3, 2, 2 minutes each; iron used at least 40 and at most 60 minutes. Grid x 0 to 22, y 0 to 42.
+
+### (a) 4 marks
+- **Answer.** x ≥ 2, y ≥ 5, z ≥ 2, x + y + z ≤ 28, 3x + 2y + 2z ≥ 40, 3x + 2y + 2z ≤ 60.
+- **Scheme (S p84).** B1: the three minimums. B1: the total. B1 + 1: the two time limits, written as one double inequality.
+
+### (b)(i) 2 marks
+- **Ask.** With as many jackets as dresses, show x ≥ 2, y ≥ 5, 2x + y ≤ 28, 40 ≤ 5x + 2y ≤ 60.
+- **Scheme (S p84).** Two B1: each only if the substitution (x + z = 2x and so on) is shown.
+
+### (b)(ii) 7 marks
+- **Steps.** Region is a pentagon: (2, 15), (2, 24), (4, 20), (10, 5), (6, 5). The number of items is 2x + y.
+- **Scheme (S p85).** B1: x = 2, y = 5. B1 × 3: other lines. B1F: region (a pentagon). M1: objective line. A1: correct. (The raised 3 in "x ³ 2" is a printing fault for ≥.)
+
+### (b)(iii) 2 marks
+- **Ask.** How many of each achieve the maximum.
+- **Answer.** 28 items: (dresses, shirts, jackets) = (2, 24, 2), (3, 22, 3) or (4, 20, 4).
+- **Scheme (S p86).** M1: an attempt at a maximum extreme point of their graph. A1: any one of the three.
+- **Printed note.** The scheme text reads "Iron 28" (S p86).
+- **Report (R p124).** "Many" scored full marks in (a) but could not explain the reduction in (b)(i); "Many" scored full marks in (b)(ii); weaker candidates misread the scales.
+
+## L-45 (12 marks) Read an optimal tableau, then solve a three-variable problem
+
+Q p49; S p86-87; R p124. Topic (J): DD3, DD4; A level.
+
+**Given (a).** A tableau, columns P, x, y, z, r, s, value: (5, 0, 0, 8, 1, 9 | 12); (0, 5, 0, −2, 1, −1 | 2); (0, 0, 15, 12, −1, 6 | 3). **Given (b).** Maximise P = 3x + 6y + 2z subject to 3x + 4y + 2z ≤ 2, x + 3y + 2z ≤ 1, x, y, z ≥ 0.
+
+### (a)(i) 1 mark
+- **Answer.** No negative entry in the objective row.
+- **Scheme (S p86).** B1: all ≥ 0.
+
+### (a)(ii) 2 marks
+- **Answer.** Divide by the basic coefficients: P = 2.4, x = 0.4, y = 0.2, z = 0.
+- **Scheme (S p86).** B1: P = 2.4. B1: x, y, z all three. The x is printed as "n = 0.4" (printed defect).
+
+### (b) 9 marks
+- **Steps.** y first: ratios 1/2, 1/3, pivot 3 (second row). Then x: ratios 2/5 and 1, pivot 5/3 (first row). In fifths and fifteenths the correct final rows are (5, 0, 0, 8, 3, 6 | 12), (0, 5, 0, −2, 3, −4 | 2), (0, 0, 15, 12, −3, 9 | 3). P = 2.4, x = 0.4, y = 0.2, z = 0, both slacks 0.
+- **Scheme (S p87).** M1 A1: tableau. M1: pivot. M1: row reduction. A1: all correct. M1, M1, A1: the second iteration. B1: all positive, so P = 2.4, x = 0.4, y = 0.2, z = 0.
+- **Printed defect, important (Q p49; S p87; checked at zoom and by script).** The part (a) tableau is the final tableau of the part (b) problem, but its r and s entries are wrong in all three rows: it prints (1, 9), (1, −1), (−1, 6) where the correct entries are (3, 6), (3, −4), (−3, 9). The scheme's working for (b) carries the same error from its first iteration (row printed 5, 0, −2, **1, −1** for 5, 0, −2, **3, −4**). The value column, the x, y, z columns, the answers and the optimality conclusion are unaffected. A candidate with correct working will not match the scheme's slack columns.
+- **Report (R p124).** Well answered; "most" chose the correct pivot at each stage.
+
+## L-46 (16 marks) Florist: show, graph, maximise, then an extra strict condition
+
+Q p49-50; S p88-89; R p124. Topic (J): DD1, DD2; AS.
+
+**Given.** x standard, y luxury bouquets. Roses 3 and 6, carnations 6 and 3, lilies 4 and 4; 600, 600, 480 available; profit £1.50 and £2.50. Grid 0 to about 250 on each axis.
+
+### (a) 3 marks
+- **Ask.** Show x + 2y ≤ 200, 2x + y ≤ 200, x + y ≤ 120.
+- **Scheme (S p88).** B1 × 3: one for each flower, from the unsimplified inequality or naming it; x, y ≥ 0 may be left out.
+
+### (b) 7 marks
+- **Steps.** Region (0, 0), (0, 100), (40, 80), (80, 40), (100, 0). Objective P = 1.5x + 2.5y.
+- **Scheme (S p88).** B1: P = 1.5x + 2.5y (may appear in (c)). B1 × 3: lines. B1: region. M1: objective line of negative gradient. A1.
+
+### (c) 2 marks
+- **Answer.** £260 at (40, 80).
+- **Scheme (S p89).** M1: an extreme point checked. A1: 260.
+
+### (d) 4 marks
+- **Ask.** More standard than luxury: maximum profit.
+- **Steps.** Need x > y. The boundary optimum (60, 60) is excluded; the best whole point is (61, 59), P = £239.
+- **Scheme (S p89).** M1: x > y, or y = x drawn. M1: maximum at (60, 60) and points tried round it. A1: x = 61, y = 59. A1: 239.
+- **Report (R p124).** "Only the best" argued (a) convincingly; (b), (c) well answered; "Many" had no correct objective line; "very few" got (d).
+
+## L-47 (10 marks) Three variables, two constraints: tableau and full solution
+
+Q p50-51; S p89-92; R p124. Topic (J): DD3, DD4; A level.
+
+**Given.** Maximise 3x + 6y + 2z subject to x + 3y + 2z ≤ 11, 3x + 4y + 2z ≤ 21, x, y, z ≥ 0.
+
+### (a) 2 marks
+- **Ask.** Initial tableau.
+- **Scheme (S p89).** B2,1,0 "or equivalent". An alternative layout with P first is printed (S p91).
+
+### (b) 8 marks
+- **Ask.** Solve.
+- **Steps.** y first: ratios 11/3, 21/4, pivot 3. Then x: ratios 11, 19/5, pivot 5/3. P = 129/5 (25.8), x = 19/5, y = 12/5, z = 0, slacks 0.
+- **Scheme (S p90; alternative S p92).** M1: row reduction. M1: pivot. A1. The same three for the second iteration. B1: P = 129/5. B1: z = 0, x = 19/5, y = 12/5.
+- **Alternative routes (J, script).** x first, then y: two pivots. z first: three pivots (z, y, x), same answer.
+- **Report (R p124).** "A surprising number" lost the two tableau marks by not displaying one; the largest negative is advised; a slack with a negative value signalled an error when z was pivoted first.
+
+## L-48 (10 marks) Given feasible region: six inequalities and a maximum
+
+Q p51; S p93; R p124. Topic (J): DD1, DD2; AS.
+
+**Given.** A drawn region with six lines: x = 7, y = 7, a line through (0, 0) and the marked point (10, 20), a line through (0, 0) and (30, 10), one from (0, 20) to (40, 0), one from (0, 15) to (20, 0).
+
+### (a) 7 marks
+- **Answer.** x ≥ 7, y ≥ 7, y ≤ 2x, y ≥ x/3, x + 2y ≤ 40, 3x + 4y ≥ 60.
+- **Scheme (S p93).** B1: x ≥ 7 and y ≥ 7. B1: y ≤ 2x. B1: y ≥ x/3. M1 A1: x + 2y ≤ 40 (M for a negative gradient). M1 A1: 3x + 4y ≥ 60 (same).
+
+### (b) 3 marks
+- **Ask.** Maximum of 2x + 5y and where.
+- **Answer.** 96 at (8, 16).
+- **Scheme (S p93).** M1 A1 beside "max at (8, 16)"; M1 is for considering extremes. A1: 96.
+- **Report (R p124).** Better answered than before, "a large number" with full marks; "A number" reversed the two-variable ratio inequalities; "many" failed to find (8, 16).
+
+## L-49 (7 marks) Wine: seven inequalities with two percentages
+
+Q p51; S p94; R p124. Topic (J): DD1; AS.
+
+**Given.** x ordinary red, y vintage red, z white. At least 10 of each and 100 in total; £2, £5, £3 with at most £400; vintage red at least 40% of all bottles; white at most 60% of the reds.
+
+- **Ask (7 marks).** Seven inequalities, simplified where possible.
+- **Answer.** x ≥ 10, y ≥ 10, z ≥ 10, x + y + z ≥ 100, 2x + 5y + 3z ≤ 400, 3y ≥ 2x + 2z, 5z ≤ 3x + 3y.
+- **Scheme (S p94).** B1: the three minimums. B1: total. B1: cost. M1: y ≥ (2/5)(x + y + z). A1: its simplified form, any three-term version accepted. M1 A1: z ≤ (3/5)(x + y), with no further simplification shown.
+- **Printed defect (S p94).** The simplified line reads "3y ≥ 2<x + 2z" for 3y ≥ 2x + 2z.
+- **Report (R p124).** "The majority" found the three simple inequalities; the other two were harder (percentages, and x + y + z as the total).
