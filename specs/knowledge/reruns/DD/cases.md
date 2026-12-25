@@ -78,7 +78,7 @@ Sources: C4 (Cambridge ch.4, PDF pages 1-29), H3 (Hodder ch.3). Oxford (O14, O30
 | C4 Ex4C Q8b p23 | DD3 | Same | First pivot from y | - | Two iterations (pivots 3 then 1/3) | P = 5, x = 3, y = 2, slacks 0 |
 | C4 Ex4C Q8c p23 | DD4, DD2 | Both results | Interpret against the original problem | - | Multiple optima | Every point of the segment from (5,0) to (3,2) is optimal: the objective is parallel to x+y = 5 |
 | C4 Ex4C Q9 p23 | DD3, DD4 | min −x+z+2; constraints of Q7 | Solve by Simplex | Q = −P; constant term | Constant in the objective; non-unique optimum | min 3/2 at x = 1/2, z = 0, with y any value from 0 to 7 (t = 7−y). The columns of y and t are identical unit columns, so reading both as basic (KP4.6) would wrongly give y = t = 7 |
-| C4 Ex4C Q10 p23-24 | DD1, DD3, DD4 | 12 h; specialist 3 points per hour, general 2, sleep 0.1; at least 60% of study on general; sleep at least 4 h | Solve by Simplex | z ≥ 4 is not in standard form | Needs z eliminated (J) before a tableau can be written | With z = 12−x−y: max 2.9x+1.9y+1.2; x+y ≤ 8, 3x−2y ≤ 0. x = 3.2, y = 4.8, z = 4, increase 19.6 (two iterations in either order) |
+| C4 Ex4C Q10 p23-24 | DD1, DD3, DD4 | 12 h; specialist 3 points per hour, general 2, sleep 0.1; at least 60% of study on general; sleep at least 4 h | Solve by Simplex | z ≥ 4 is not in standard form | Needs z eliminated or shifted (J) to reach standard form | With z = 12−x−y: max 2.9x+1.9y+1.2; x+y ≤ 8, 3x−2y ≤ 0. x = 3.2, y = 4.8, z = 4, increase 19.6 (two iterations in either order) |
 
 ### Mixed practice 4
 

@@ -37,13 +37,14 @@ An entry can count under several clauses. DF6 (A level, game as a linear program
 | Item | Where it appears | Standing (J) |
 |---|---|---|
 | Integer solutions | C4, H3 and O14 graphical work; O30 Ex30.1B Q5, Q8 after Simplex; 10 exam entries | Not named; inside DD2 through context |
-| Parameter or range for a coefficient | C4 WE4.7b, Ex4A Q8, Ex4B Q6, MP4 Q7, MP4 Q12; C-10, M-4, M-10, M-18, M-19, M-35 | Inside DD2 |
+| Parameter or range for a coefficient | C4 WE4.7b, Ex4A Q8, Ex4B Q6, MP4 Q7; C-10, M-4, M-10, M-18, M-19, M-35 | Inside DD2 |
+| Unknown coefficient inside a Simplex tableau | C4 MP4 Q12; C-15, L-7, L-9, L-13, L-18, L-22 | Inside DD3 and DD4 (A level) |
 | Unbounded Simplex problem | L-19; C4 Ex4C Q5; H3 WE3.7; O30 Ex30.1B Q12c | Inside DD4 |
-| Minimisation by Simplex | C-8; C4 WE4.17; O30 p915 | Named in DD3 |
+| Minimisation by Simplex | C-8; C4 WE4.17, Ex4C Q9, MP4 Q14; H3 WE3.7; O30 p915 | Named in DD3 |
 | ≥ constraints in Simplex with infeasible origin | O30 p917, WE4, Ex30.1B Q9, Q10, Q11, Q12 | Not named; no exam entry needs it; O30 calls general methods outside its syllabus |
 | Two-stage, big-M, artificial variables | Named only, H3 p51 | Not named; no exam entry |
 | Equality (a linking equation or a fixed value) used to remove a variable, usually before a graph | L-4, L-8, L-10, L-17, L-20, L-21, L-44, M-1, M-7, M-19, M-22, M-29, M-31; C4 WE4.6; H3 Ex3.1 Q8; O14 WE4, Ex14.1B Q6, Q7, Assessment Q6 | Not named; inside DD1 and DD2 through context. **Examined** |
-| Equality constraint inside Simplex, shifted origin, diagnosing infeasibility | O30 Ex30.1B Q2, Q11, Q12; H3 Ex3.1 Q10(iii) (a graphical case with no feasible point) | Not named; no exam entry |
+| Equality constraint inside Simplex, shifted origin, diagnosing infeasibility | O30 Ex30.1B Q2, Q11, Q12; C4 Ex4C Q10 (a lower bound on one variable); H3 Ex3.1 Q10(iii) (a graphical case with no feasible point) | Not named; no exam entry |
 | Spreadsheet solver | O14 p464 | Outside |
 
 ### 2.3 Level of exam entries (J)
@@ -88,14 +89,14 @@ A level: C-2, C-5, C-8, C-11, C-15, C-18; L-3, L-5, L-7, L-9, L-11, L-13, L-16, 
 | A linear programme: linear objective, linear inequality constraints, non-negative variables | C4 KP4.1 p3; H3 p43; O14 p432 | |
 | Feasible region | C4 KP4.2 p3; H3 p44; O14 p435 | C4, H3, O14 shade the unwanted side; C4 WE4.7 shades the region |
 | Optimum by sliding the objective line; a whole edge is optimal if it is parallel to the objective line **and is the last edge reached** | objective line: C4 KP4.3 p9; H3 pp44, 46; O14 p436. Whole edge: C4 p9; O14 p436 | O14 p436 gives the parallel rule without the condition (O14-D5); H3 never states that a whole edge is optimal, and its p44 wording is inexact (H3-D3) |
-| Vertex testing | C4 p10; O14 p437 | |
+| Vertex testing | C4 KP4.3 p9, p10; H3 pp44-45; O14 p437 | |
 | Gradient of the objective line P = ax + by is −a/b | used in C4 p10 WE4.7 | C4 KP4.3 states a y = mx + c form that needs a positive y coefficient (C4-D6) |
 | A vertex stays optimal while the objective there is at least as good as at both neighbouring vertices (J; script) | examples: C-10, C4 WE4.7b, MP4 Q7, M-19(c)(iii) | along an edge without end the objective must not improve; "gradient between the edge gradients" holds only for some vertices (roadmap §2.6) |
 | Integer solutions: test nearby points against every constraint | C4 pp10-12; H3 p45; O14 p441 | H3: no guarantee |
 | Slack variable s ≥ 0 | C4 KP4.4 p15; H3 p48; O30 p906 | |
 | Standard form | C4 KP4.5 p15; H3 p51; O30 pp907, 915 | maximise; ≤ non-negative constant; variables ≥ 0 |
 | Objective row from P − (objective) = 0 | C4 p15; H3 pp48-49; O30 pp907-908 | some schemes put the row last (L-41, L-53, L-58, M-3); a constant term in the objective goes in the value column (C4 p15, Ex4C Q9, MP4 Q8) |
-| Pivot column: a negative objective entry, usually the most negative | C4 p16; H3 p49; O30 p910 | column tie: C4 takes the earlier; H3, O30 silent |
+| Pivot column: a negative objective entry, usually the most negative | C4 p16; H3 p49; O30 p910 | any negative column is allowed (C4 p16; H3 p49; O30 p908). Column tie: C4 takes the earlier; H3 p49 either (WE3.5 is a tie); O30 gives no tie rule |
 | Pivot row: smallest ratio over positive entries | C4 p16; H3 pp49, 52; O30 pp908-910 | row tie: either |
 | Basic variables | C4 KP4.6 p17; H3 pp50, 53; O30 p907 | H3 p50 and p53 define it differently. One per constraint row: if two unit columns share a row only one is basic (C4 Ex4C Q7, Q9) |
 | Reading values | C4 KP4.7 pp17-18; H3 pp50, 53 | |
@@ -122,10 +123,10 @@ Facts that no book states, with our check (J): a zero objective entry under a no
 | T4 Graphical optimum from a context | 4 | 8 | 15 | 0 | 27 |
 | T5 Parameter, reverse or sensitivity | 4 | 0 | 0 | 0 | 4 |
 | T6 Slack variables and initial tableau | 4 | 0 | 0 | 0 | 4 |
-| T7 Pivot choice or a set number of iterations | 8 | 0 | 0 | 0 | 8 |
-| T8 Read or interpret a tableau | 7 | 0 | 0 | 0 | 7 |
-| T9 Solve by Simplex, constraints given | 7 | 5 | 0 | 12 | 24 |
-| T10 Solve by Simplex from a context | 2 | 10 | 0 | 7 | 19 |
+| T7 Pivot choice or a set number of iterations | 9 | 0 | 0 | 0 | 9 |
+| T8 Read or interpret a tableau | 6 | 0 | 0 | 0 | 6 |
+| T9 Solve by Simplex, constraints given | 8 | 5 | 0 | 12 | 25 |
+| T10 Solve by Simplex from a context | 1 | 10 | 0 | 7 | 18 |
 | T11 Non-standard: minimise, ≥, equality, shift, unbounded, infeasible | 3 | 1 | 0 | 14 | 18 |
 | T12 Spot the error; software | 1 | 0 | 1 | 0 | 2 |
 | **All** | **72** | **31** | **26** | **33** | **162** |
@@ -308,7 +309,7 @@ Smaller misprints and mark-code slips are noted entry by entry in the records.
 | Point | Difference |
 |---|---|
 | Shading | unwanted side (books) against C4 WE4.7 shading the region |
-| Column tie | C4 earliest column; H3, O30 silent |
+| Column tie | C4 earliest column; H3 p49 either; O30 no rule |
 | Objective-row position | first in books; last in some schemes |
 | Missing integer condition | C-9 report: mark lost; C-14 scheme: condoned |
 | Negative quotient in a pivot explanation | must be rejected explicitly (L-7 scheme); L-11 report asks for it though its scheme does not |
