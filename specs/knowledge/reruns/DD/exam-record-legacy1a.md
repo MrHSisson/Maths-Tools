@@ -8,7 +8,44 @@ Every entry was solved from the question pages before any scheme page was opened
 
 **Series, year and level:** none is printed on any page of the pack read for this file (J: the pack gives no way to date an entry).
 
-**Scheme conventions:** the pages read carry mark codes (M1, A1, B1, B1ft, E1, B2,1,0, OE, CAO, PI) with no general marking guidance. "Scheme silent" means the page says nothing on that point.
+**Scheme conventions:** the pages read carry mark codes (M1, A1, B1, B1ft, E1, B2,1,0, OE, CAO, CSO, PI, ISW, SC, AG) with no general marking guidance. "Scheme silent" means the page says nothing on that point.
+
+## Index of entries
+
+28 entries, 366 marks (header totals; each agrees with the pack total and the scheme total). Topic, clauses and level are judgements (J); the pack prints none. "AS" means no part needs DD3 or DD4; "A" means at least one does: 16 entries (202 marks) AS, 12 entries (164 marks) A. No entry belongs mainly to another Decision topic (spanning trees, route inspection, travelling salesman, shortest path). Every entry has a report comment (R p113-121).
+
+| ID | Marks | Q p | S p | R p | What is examined | Clauses (J) | Level (J) |
+|---|---:|---|---|---|---|---|---|
+| L-1 | 10 | 1-2 | 2-3 | 113 | draw region; two maxima | DD2 | AS |
+| L-2 | 8 | 2 | 3-4 | 113 | formulate three variables | DD1 | AS |
+| L-3 | 13 | 2-3 | 4-7 | 113 | Simplex, two iterations; interpret | DD3, DD4 | A |
+| L-4 | 16 | 3-4 | 7-9 | 113 | formulate, reduce, graph, second objective | DD1, DD2 | AS |
+| L-5 | 11 | 5 | 9-12 | 113 | Simplex, two iterations; interpret | DD3, DD4 | A |
+| L-6 | 10 | 6-7 | 12-13 | 113 | draw region; two minima | DD2 | AS |
+| L-7 | 13 | 7 | 14-15 | 114 | continue tableau; find objective coefficient k | DD3, DD4 | A |
+| L-8 | 14 | 8-9 | 15-18 | 114 | formulate, reduce, graph, maximum total | DD1, DD2 | AS |
+| L-9 | 14 | 10 | 17-19 | 115 | Simplex with k in the objective | DD3, DD4 | A |
+| L-10 | 13 | 11-12 | 19-22 | 115 | formulate, reduce, graph, maximum total | DD1, DD2 | AS |
+| L-11 | 15 | 12-13 | 22-24 | 115-116 | Simplex, two iterations; slack inequality | DD3, DD4 | A |
+| L-12 | 12 | 13-14 | 24-25 | 116 | formulate and solve a minimisation graphically | DD1, DD2 | AS |
+| L-13 | 15 | 14-15 | 25-28 | 116 | Simplex with k: range of k | DD3, DD4 | A |
+| L-14 | 10 | 15-17 | 29-30 | 117 | draw region; two maxima | DD2 | AS |
+| L-15 | 8 | 17 | 30 | 117 | formulate three variables | DD1 | AS |
+| L-16 | 14 | 17-18 | 31-32 | 117 | Simplex, two iterations; name slacks | DD3, DD4 | A |
+| L-17 | 17 | 18-20 | 33-35 | 117 | formulate, reduce, profit graph | DD1, DD2 | AS |
+| L-18 | 15 | 20 | 35-37 | 118 | Simplex with k in a constraint | DD3, DD4 | A |
+| L-19 | 15 | 20-21 | 38-39 | 118 | unbounded problem; changed objective | DD3, DD4 | A |
+| L-20 | 18 | 21-22 | 40-42 | 119 | formulate, fix one variable, graph | DD1, DD2 | AS |
+| L-21 | 21 | 23-24 | 43-46 | 119 | formulate, reduce, parallel objective, all integer optima | DD1, DD2 | AS |
+| L-22 | 14 | 25 | 46-47 | 119 | Simplex with k: range of k | DD3, DD4 | A |
+| L-23 | 9 | 25-26 | 48-49 | 120 | draw region; two maxima | DD2 | AS |
+| L-24 | 8 | 27 | 49 | 120 | formulate three variables | DD1 | AS |
+| L-25 | 14 | 27-28 | 50-51 | 120 | Simplex, two iterations; interpret | DD3, DD4 | A |
+| L-26 | 15 | 28-29 | 52-54 | 120 | formulate, graph, two integer optima | DD1, DD2 | AS |
+| L-27 | 11 | 29-30 | 54-55 | 121 | finish a four-constraint tableau; slacks | DD3, DD4 | A |
+| L-28 | 13 | 30-32 | 56-57 | 121 | formulate, graph, largest width | DD1, DD2 | AS |
+
+**Read for this file:** `L1.pdf` p1-32 (p32 only to finish L-28 and see where the next question starts), `L1m.pdf` p1-58 (p1 blank apart from the footer; p58 only to see that the scheme for question 29 starts) and p113-121, all as images, with zooms where a symbol was in doubt. Not read for this file: `L1.pdf` p33-62, `L1m.pdf` p59-112 and p122-125.
 
 ---
 
