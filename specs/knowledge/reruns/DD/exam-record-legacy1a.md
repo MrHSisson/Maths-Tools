@@ -505,6 +505,7 @@ Q p14-15; S p25-28; R p116. Topic DD3, DD4 (J).
 
 ### (c)(ii) 3 marks
 - **Answer.** Maximum P = 30 with x = 0, y = 5/2, z = 3/4; s = 0, t = 10, u = 0.
+- **Also optimal (added at synthesis, not in the scheme).** x = 0, y = 0, z = 3/2 also gives P = 30 (s = 0, t = 22, u = 3): u is non-basic with a zero objective entry, so the whole edge to (0, 5/2, 3/4) is optimal (checked by vertex enumeration).
 - **Scheme (S p28).** E1: maximum now reached (no negatives in their top row). B1ft: P, x, y, z (needs 2 marks in (c)(i)). B1 cao: s, t, u (up to 2 slips in the tableau condoned).
 - **Report (R p116).** Very few said the maximum was reached; some left out x = 0; many slack values wrong.
 
@@ -652,6 +653,7 @@ Q p20; S p35-37; R p118. Topic DD3, DD4 (J).
 | 0 | 0 | 2 | 1 | −2/3 | 1/3 | 1/3 |
 
 Optimal: P = 51, x = 25/3, y = 0, z = 1/3 (s = t = 0).
+- **Also optimal (added at synthesis, not in the scheme).** x = 0, y = 0, z = 17 also gives P = 51 (s = 25, t = 0): s is non-basic with a zero objective entry, so the whole edge to (25/3, 0, 1/3) is optimal (checked by vertex enumeration).
 - **Scheme (S p37).** M1: correct new pivot from their tableau with row operations. A1: two rows (usually pivot row and one other; multiples allowed). A1: all (follow through one slip from (b)(i)). E1: maximum now achieved (no negatives in top row). B1ft: P = 51. B1: x, y, z all three (one slip condoned; 8.33 or better accepted).
 - **Report (R p118).** Some left out y = 0 or z; many did not say the optimum had been reached.
 

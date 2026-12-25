@@ -412,6 +412,7 @@ By level (J): AS 24 entries, A 15 entries. Reports exist for 24 entries; there i
 
 ### (e) 3 marks
 - **Answer.** £700 with 30, 0 and 25 batches; people who want Yourelax get none.
+- **Also optimal (added at synthesis, not in the scheme).** x = 140/3, y = 0, z = 0 also gives 700 (t is non-basic with a zero objective entry), so the whole edge to (30, 0, 25) is optimal; nine whole-number plans give £700, (30, 0, 25), (32, 0, 22), ... (46, 0, 1).
 - **Scheme (S p26).** B1ft: £700. B1ft: the batches. B1: a reason such as no Yourelax is made.
 
 ## M-14 (16 marks) Mixed packs of nails, screws and hooks
@@ -462,6 +463,7 @@ By level (J): AS 24 entries, A 15 entries. Reports exist for 24 entries; there i
 
 ### (e) 3 marks
 - **Answer.** 25 stools, 0 armchairs, 30 settees; impractical, since buyers would want armchairs to match.
+- **Also optimal (added at synthesis, not in the scheme).** x = 0, y = 0, z = 140/3 also gives 1400 (s is non-basic with a zero objective entry), so the whole edge to (25, 0, 30) is optimal; nine whole-number plans give £1400, (1, 0, 46), (4, 0, 44), ... (25, 0, 30).
 - **Scheme (S p29).** M1ft A1ft B1: numbers and a comment.
 
 ## M-16 (15 marks) Two tractors
