@@ -23,7 +23,7 @@ Every entry was solved from the question pages before any scheme page was opened
 | L-5 | 11 | 5 | 9-12 | 113 | Simplex, two iterations; interpret | DD3, DD4 | A |
 | L-6 | 10 | 6-7 | 12-13 | 113 | draw region; two minima | DD2 | AS |
 | L-7 | 13 | 7 | 14-15 | 114 | continue tableau; find objective coefficient k | DD3, DD4 | A |
-| L-8 | 14 | 8-9 | 15-18 | 114 | formulate, reduce, graph, maximum total | DD1, DD2 | AS |
+| L-8 | 14 | 8-9 | 15-17 | 114 | formulate, reduce, graph, maximum total | DD1, DD2 | AS |
 | L-9 | 14 | 10 | 17-19 | 115 | Simplex with k in the objective | DD3, DD4 | A |
 | L-10 | 13 | 11-12 | 19-22 | 115 | formulate, reduce, graph, maximum total | DD1, DD2 | AS |
 | L-11 | 15 | 12-13 | 22-24 | 115-116 | Simplex, two iterations; slack inequality | DD3, DD4 | A |
@@ -293,7 +293,7 @@ Q p7; S p14-15; R p114. Topic DD3, DD4 (J).
 
 ## L-8 (14 marks) Pillows: formulate, reduce to two variables, maximise a total
 
-Q p8-9; S p15-18; R p114. Topic DD1, DD2 (J).
+Q p8-9; S p15-17; R p114. Topic DD1, DD2 (J).
 
 **Given.** Soft, medium, firm pillows (x, y, z): at least 100 soft and 200 medium; at least 400 in all; £4, £3, £4 each with at most £1800 spent; at least 40% medium.
 
@@ -371,7 +371,7 @@ Q p11-12; S p19-22; R p115. Topic DD1, DD2 (J).
 ### (a) 4 marks
 - **Answer.** 2x + 3y + 3z ≤ 200; 3x + 2y + 3z ≤ 200; x + 2y + 3z ≥ 80.
 - **Scheme (S p19-20).** M1: any one correct, simplified or not (strict condoned). A1 CAO for each of the three simplified.
-- **Report (R p115).** Commonest errors: not simplifying, and not seeing that one inequality goes the other way.
+- **Report (R p115).** Commonest errors: not simplifying, and not seeing that one inequality goes the other way. In (b)(i) a minority did not show clearly where the last two inequalities came from.
 
 ### (b)(i) 2 marks
 - **Ask.** With y = z, show x + 3y ≤ 100, 3x + 5y ≤ 200, x + 5y ≥ 80.
@@ -592,7 +592,7 @@ Q p18-20; S p33-35; R p117. Topic DD1, DD2 (J).
 ### (a) 4 marks
 - **Answer.** x ≥ 190, y ≥ 50, z ≥ 50; x + y + z ≥ 300; 2.5x + 2y + 2z ≤ 1000; x ≥ 0.6(x + y + z), that is 2x ≥ 3y + 3z.
 - **Scheme (S p33).** B1: the three minimums. B1: total. B1: cost. B1: percentage. Strict signs penalised on the first two instances only.
-- **Report (R p117).** The total caused more trouble than expected; the percentage was beyond most, some working back from the next part.
+- **Report (R p117).** The total caused more trouble than expected; the percentage was beyond most, some working back from the next part. In (b)(i) most did not earn the method mark, often after failing with the percentage.
 
 ### (b)(i) 2 marks
 - **Ask.** With y = z, show x ≥ 190, y ≥ 50, x + 2y ≥ 300, 5x + 8y ≤ 2000, y ≤ x/3.
@@ -807,7 +807,7 @@ Q p25; S p46-47; R p119. Topic DD3, DD4 (J).
 ### (c)(ii) 3 marks
 - **Answer.** Optimal: P = 24, x = 1, y = 0, z = 2 (s = t = 0).
 - **Scheme (S p47).** B1ft: P = 24 (no negatives in top row). E1: optimum now reached. B1ft: x, y, z (follow through only with at most 2 slips).
-- **Report (R p119).** Some left out y = 0 or z, or the statement that the optimum was reached.
+- **Report (R p119).** Some left out y = 0 or z. The report names the statement that the optimum was reached as part of the interpretation; it does not say students left it out.
 
 ## L-23 (9 marks) Draw a region and maximise two objectives
 
@@ -835,7 +835,7 @@ Q p27; S p49; R p120. Topic DD1 (J).
 - **Answer.** 2x + 4y + 3z ≤ 360; 3x + 2y + 4z ≤ 270; x + 3y + 5z ≤ 450; 2x + 3y + 4z ≥ 240; 2y ≥ 2x + 9z.
 - **Scheme (S p49).** M1: any correct left side in an inequality. A2,1,0: the three availabilities. M1: 6x + 9y + 12z ≥ 720. A1: simplified. M1 A1: 2x + 4y + 3z ≥ (2/5)(6x + 9y + 12z), three parts correct. A1: 2y ≥ 2x + 9z, OE (further correct simplification allowed).
 - **Printed defect (S p49, zoom).** The simplified total is printed as x + 3y + 4z ≥ 240; it should be 2x + 3y + 4z ≥ 240.
-- **Report (R p120).** A number got the first three and many the fourth; the last, simplified, only a few of the best.
+- **Report (R p120).** A number got the first three and many the fourth; the last, simplified, only a few of the best. The weakest could not tell A, B, C from x, y, z, and others confused rows with columns.
 
 ## L-25 (14 marks) Simplex, two iterations
 
@@ -890,7 +890,7 @@ Q p28-29; S p52-54; R p120. Topic DD1, DD2 (J).
 
 ### (a) 5 marks
 - **Answer.** Minimise C = 1.5x + 3y subject to x ≤ 100, y ≤ 80, x + y ≥ 60, x < y, 2x + 8y ≥ 320.
-- **Scheme (S p52).** "All inequalities must be as below": B1: x ≤ 100 and y ≤ 80. B1: x + y ≥ 60. B1: x < y. B1: 2x + 8y ≥ 320, OE. B1: minimise 1.5x + 3y.
+- **Scheme (S p52).** "All inequalities must be as below": B1: x ≤ 100 and y ≤ 80. B1: x + y ≥ 60. B1: x < y. B1: 2x + 8y ≥ 320, OE. B1: 1.5x + 3y, with "minimise C =" printed in brackets.
 - **Report (R p120).** Done quite well, but a considerable number did not state the function to be minimised.
 
 ### (b) 6 marks
@@ -966,6 +966,7 @@ Q p30-32; S p56-57; R p121. Topic DD1, DD2 (J).
 ### (c) 6 marks
 - **Steps.** Grid x 0 to 11, y 0 to 21. Region vertices (2, 5), (2, 6), (18/5, 54/5), (9/2, 9), (5/2, 5).
 - **Scheme (S p57).** B1: x = 2 and y = 5. B1: 2x + y = 18. M1: a line y = mx. A1: y = 2x. A1: y = 3x. B1: feasible region.
+- **Printed defect (S p57, zoom; J).** The scheme graph draws y = 3x too shallow (about y = 2.9x): it reaches y = 20 near x = 7 instead of 6⅔, and meets x = 2 below y = 6. The recorded vertices are right.
 - **Report (R p121).** y = 2x and y = 3x were beyond a significant number.
 
 ### (d) 3 marks
